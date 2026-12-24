@@ -18,7 +18,7 @@
 {"t":12.0,"s":"syn:tink","g":-22,"k":{"f":1048,"q":0.04},"pan":0.25,"note":"it rocks on the edge"},
 {"t":12.125,"s":"syn:tink","g":-20,"k":{"f":1176,"q":0.04},"pan":0.25},
 {"t":12.25,"s":"syn:breath","g":-29,"k":{"d":0.3,"seed":1774,"lo":600,"hi":2400,"up":0},"pan":0.25,"note":"it slips in, and never lands"},
-{"t":12.75,"s":"hold","len":2.2,"max":-49,"note":"GREAT SILENCE 3. The crown falls and never lands. Do not fill it"},
+{"t":12.75,"s":"hold","len":2.2,"max":-47,"note":"GREAT SILENCE 3. The crown falls and never lands. Do not fill it"},
 {"t":13.5,"s":"syn:breath","g":-33,"k":{"d":0.9,"seed":1775,"lo":250,"hi":1300,"up":0},"pan":-0.1,"note":"he sighs, far below everything"},
 {"t":15.0,"s":"syn:bell","g":-14.5,"pan":-0.8,"key":"ONE SMALL BELL"},
 {"t":16.0,"s":"syn:bell","g":-10.5,"pan":-0.7,"key":"nearer"},

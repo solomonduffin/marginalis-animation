@@ -292,7 +292,7 @@ def hall(S,t,p,dk):
     if p>=11.375: dot(S,x+4,y+2,250,46,(.012,.004,.006),1.,z=z); dot(S,x-30,y+8,360,60,(.012,.004,.006),.8,z=z)
     if edge: q['root']=(0,0,0,.40,1)
     M=S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2)      # his cuff is the painter's own now (bake_hold.py)
-SHOW=('robe','crown','compass','openL'); XK=[(11.0,95),(11.125,90),(11.25,60),(11.375,0)]      # XK: his first steps lie further right, so that fist and Compass stay clear of the left door post
+SHOW=('robe','crown','compass','openL'); XK=[(11.0,107),(11.125,101),(11.25,64),(11.375,0)]      # XK: his first steps lie further right, so that fist and Compass stay clear of the left door post
 # ------------------------------------------------ the mirror, close: his head on the left, the other one on the right
 TM=11.75; FX,FY,FH_=468.,34.,1110.                                                  # the frame: middle and height
 QX,QY=452.,-44.; R1=66.                                                             # where the face in the glass is, and the ring in it

@@ -108,3 +108,7 @@ The worst point was the cut at 16.95: the close shot ended in a burst, the wide 
 
 Before round 1 nothing had moved; new then were the small circle at 5.25-5.875 and the lean at 12.375.
 MOVED: 17.375 -> 16.95, he is thrown back (at 17.375 there is a second, smaller blow). All other events are at the old times.
+
+## Last touch (24 Dec, 09:35): the torn page is held. The version before is in out/versions/s09_touch/
+The whole page stays in the frame from 18.45 to 19.25 (before: to 18.75); in that time the hole opens and the flaps lift and curl; then the camera goes in to him, 19.25-20.0. Only `zoom3` and the pan in `scene.py` and the pose times in `acts.tear_act` changed. The tear, the leaves, the light and the white are at their old times. The time comes from his landing (one pose shorter) and from his standing still before 21.25. The list of sound cues above still gives the OLD times for the events in the next line.
+MOVED (his poses, all 0.375 later unless noted): 18.5 -> 18.875, the Compass is stabbed into the floor; 18.75, 19.25, 19.75 -> 19.125, 19.625, 20.125, the three slips (at the third his right hand is torn off); 20.375 -> 20.75, the pull lets go; 20.5 -> 20.875, he lands; 20.75 -> 21.0, he pulls the Compass out. From 21.25 on everything is at the old times.

@@ -11,7 +11,7 @@ from kit.hands import fists          # his new closed hands: put on once, here; 
 import moves as dm
 GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
 HARE=4.125,4.375,5.125; OFF=4.125                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
-PUFF=3.75                                            # the smoke of the last light (nine drawings, puff.py); snail and stitches stay in the picture (the director, 06:23)
+PUFF=3.625                                           # .25 s after the snail has covered it: the smoke of the last light (eleven drawings, puff.py); snail and stitches stay in the picture (the director, 06:23)
 FLARE=0.                                             # the violet beams are out (the director, 05:25): small cut-paper gold rays in both scenes; s18 takes them over with its next render. FLARE=1: the beams of old up to t=0, gone by .5
 def pink(t): return FLARE*(1-smooth(max(0.,min(1.,t/.5))))
 TB=(330.,950.,620.,1290.)                            # the box of the snail's trail on the page
@@ -82,7 +82,7 @@ class Margin:
         if p<OFF: s.rays(p,lk*(1-k_)); hole(S,HX,HY,15,t,.12,light=(1.-.07*k_,.86+.03*k_,.55+.45*k_) if lk>.05 else None,seed=3,power=max(.05,lk*(.35+.65*k_)))
         else: s.trail(p,t)
         s.lk=lk; i=int(round((p-PUFF)*8))
-        if 0<=i<9: S.sprite(f'assets/cut/s19/puff{i}.png',HX+34,HY-28,h=620/1.6,anchor=(.5,.97),shadow=.22,shadow_off=(3,5),shadow_blur=7)          # the light is out: its smoke curls up from behind the snail
+        if 0<=i<11: S.sprite(f'assets/cut/s19/puff{i}.png',HX+32,HY-14,h=860/1.6,anchor=(.25,.98),shadow=.20,shadow_off=(3,5),shadow_blur=7)          # the light is out: its smoke curls up from behind the snail
         if p<OFF: s._snail(p,t)
         elif p<OFF+2.: g=s._layer(p,t,1.); c=S.cam; S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),LIP=LIP))          # the paper snail ends at the edge of the leaf; the rest is drawn by cross()
         s._fool(p,t); return lk

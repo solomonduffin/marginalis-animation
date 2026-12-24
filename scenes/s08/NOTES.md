@@ -65,3 +65,7 @@ scene.py · bake_folk.py, bake_r2.py, bake_r3.py, look_bk.py · eyes_table.py, w
 One new picture cut at 11.75, on the old sound cue "the hall: no room tone". New for the sound: the soldier's boots pause 7.875-9.0; 14.5 one small metal click (the Compass opens).
 
 MOVED: 14.125 -> 14.25, the Compass is up (new: 14.5 it springs open)
+
+**Last touch, 24 December 09:35 (the king at the window).** He stands 36 units further right from 10.0 to 11.0 (about 45 px on the screen, Compass and shadow with him; the fist with the Compass a little closer to the body), so his raised arm no longer ends in a straight cut at the left door post. The turn on the paper's edge lasts ONE frame (11.0), was three; at 11.04 he already stands turned away. His first three steps (11.04-11.33) lie further right (XK in scene.py), so fist and Compass, which the post cut off before at 11.125, stay whole. From 11.375 on he is where he was, except for the last few units of the walk. Nothing else is changed. The state before: out/versions/s08_touch.
+
+MOVED: 11.125 -> 11.04, he has turned away (the turn still begins at 11.0, so the sound of the cloth at 11.0 stays)

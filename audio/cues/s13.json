@@ -44,7 +44,7 @@
 {"t":11.25,"s":"syn:capbells","g":-15,"k":{"n":2,"spread":0.16,"seed":142},"rev":0.2,"note":"delighted"},
 {"t":11.5,"s":"syn:breath","g":-20,"k":{"d":0.45,"seed":1330,"lo":900,"hi":4000},"note":"cloth, he reaches"},
 {"t":11.62,"s":"syn:capbells","g":-18,"k":{"n":2,"spread":0.1,"seed":1352},"rev":0.2,"note":"he gives his empty hand"},
-{"t":12.05,"s":"hold","len":0.35,"max":-30,"note":"A FINGER'S WIDTH APART"},
+{"t":12.05,"s":"hold","len":0.35,"max":-29,"note":"A FINGER'S WIDTH APART"},
 {"t":12.5,"s":"syn:flat","g":-15,"k":{"d":1.75,"f":2404,"g":[1,0.2]},"a":0.5,"r":0.25,"bus":"music","pan":-0.1,"env":[[0,-4],[0.62,1],[1.4,0],[1.7,-6]],"note":"a light from above, the Compass shines: one thin tone a third of a semitone above the choir"},
 {"t":12.5,"s":"syn:tink","g":-15,"k":{"f":2404,"q":0.5},"rev":0.4,"sp":"cosmos","key":"THE COMPASS SHINES"},
 {"t":13.65,"s":"syn:breath","g":-20,"k":{"d":0.25,"seed":1333,"lo":900,"hi":4000},"note":"he lifts it away and gives his empty hand"},

@@ -45,7 +45,7 @@ SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d; unifo
 vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float n=.10*(fbm(p*2.2)-.5); float a=smoothstep(r*1.35,r*.45,length(q)+n); a=max(a,w2*smoothstep(r2*1.35,r2*.45,length(p-c2)+n)); vec3 lo=mix(vec3(1),mix(vec3(.50,.53,.70),vec3(.86,.78,.68),e),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
 GLOW='''uniform vec2 c; uniform float r; uniform float k;
 vec4 image(vec2 p){ float d=length(p-c)/r; float g=exp(-pow(max(d-.82,0.)*1.05,1.)*1.5); vec3 col=mix(vec3(.62,.05,.03),vec3(1.0,.42,.12),exp(-max(d-1.,0.)*2.2)); return vec4(col*g*k,0.); }'''
-def warm(R): return smoother(clamp((R-3.9)/.75))*(1-smoother(clamp((R-6.95)/.65)))+smoother(clamp((R-10.95)/.5)) if R<CUT0 else 0.      # 1 in the two wide shots of the town: the edge is then a light warm brown, not the strong blue grey; it changes only while the camera moves
+def warm(R): return smoother(clamp((R-3.9)/.75))*(1-smoother(clamp((R-7.12)/.48)))+smoother(clamp((R-10.95)/.5)) if R<CUT0 else 0.      # 1 in the two wide shots of the town: the edge is then a light warm brown, not the strong blue grey; it changes only while the camera moves
 def spot(S,t):
     x,y,r=keys(t,FOC); px,py=S.project(x,y,150); qx,qy=S.project(FX_,FY_-70,3000); r2=250*ramp(t,12.75,13.05)*(1-ramp(t,14.1,14.6))+.01; k=keys(t,LIT)*(.70+.30*ramp(t,4.4,5.) if t<8 else 1.); w2=1.; R=S.R_
     if 10.9<R<CUT0:      # the light leaves the painter and finds him; a second, weaker one finds the Marotte, everything else falls into shadow
@@ -95,6 +95,7 @@ def babel(S,t):
         with S.group(keep=True) as g: S.w10.rift(S,x0,y0,rr*1.75,side=1.)
         with S.group(keep=True) as h: S.w10.tear(S,x0,y0,rr,R,.85,5,g)
         S.layer(h,tint=(1-.30*d,1-.52*d,1-.42*d))
+    S.fool.parts['robe']['img']='robe_darkshoes.png' if R>=CUT1 else 'robe.png'      # the last wide shot belongs to s12, too: its picture stays as it was, dark shoes in the dusk
     ftower(S,R,x,y,k_,3000,f,dict(flat=lerp(.05,.52,d),flatcol=(lerp(.46,.12,d),lerp(.60,.01,d),lerp(.78,.02,d))),add(dangle(R,1.3,1.5),q),fc,fp)
 def sunrise(S,t):
     """he goes on pulling: the sun sinks beside him, along the line of his arm, to its place behind the roofs (0,-60)"""

@@ -1930,6 +1930,30 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s04/0933_pk4.jpg)
 
+**09:34  s12.** s12: final version 11
+
+[watch the clip](s12/0934_final.mp4)
+
+**09:34  s12.** Scene 12: the fall into the body full of stars
+
+![](s12/0934_leap.jpg)
+
+**09:38  s09.** s09: final version 11
+
+[watch the clip](s09/0938_final.mp4)
+
+**09:38  s09.** Scene 9: the book itself tears
+
+![](s09/0938_tear.jpg)
+
+**09:39  s08.** s08: final version 9
+
+[watch the clip](s08/0939_final.mp4)
+
+**09:39  s08.** Scene 8: the king at his window, then alone with the mirror
+
+![](s08/0939_door.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

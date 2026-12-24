@@ -120,3 +120,10 @@ MOVED: 22.6 -> 21.6 the ring closes, chord; 22.85-23.85 -> 21.85-22.85 three hop
 MOVED: 22.6-25.1 -> 21.6-24.1 paint (broad strokes from 22.0). The hat-and-beam joke stays at 24.0-24.75 and is now seen on the finished picture
 MOVED: 25.0-25.9 -> 24.5-25.375 flesh (gold flakes); 25.75 -> 25.375 draws back; 25.9-26.15 -> 25.5-25.75 the sniff; 27.0 -> 26.75 breath out
 MOVED: 27.45-29.1 -> 26.7-28.1 camera goes back; 28.1-29.4 the finished page, still; 27.7 -> 29.45 the pinhole opens as a point of gold light, full at 29.95, thin tone with it
+
+## The last touch (24 December, 09:33-)
+- **Who frees the golden poet.** `helper18.py`: the Fool's own hand (arm, sleeve and closed hand of scene 19's puppet, `S.mgfool`) with his brush, its tip blue (assets/cut/s18/brush_blue.png, the brush of scene 19), comes up from the lower edge at 24.125, touches the hem at 24.375, and from 24.5 the blue spreads from the tip: four touches (`SPOTS`: 24.5 hem, 24.75, 25.0, 25.125), each a spot that grows pose by pose; the hand follows (`ROWS`), all blue at 25.25, the brush is out of the picture at 25.625. Before, the gold fell off from the hat down by itself. `val18.poet` takes the spots from `S.blots` (nothing before 24.5; the finished page and fullpage() get none).
+- **The gold circle behind the hat**: the page with the hole is now assets/plates/s17/vellum_gap.png (`N.W.plate` in setup), without the piece that ran behind the tip of the hat. First frame: only that spot has changed. Scene 17 must use the same plate. The last frame is as it was.
+- The state before is in out/versions/s18_touch (code and video).
+
+MOVED: nothing (the flesh stays 24.5-25.375, now from the hem up). NEW for the sound: 24.125 the brush comes up, 24.375 touches the hem (small wet touch), further touches 24.75, 25.0, 25.125, gone at 25.625

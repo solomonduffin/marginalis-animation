@@ -207,3 +207,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **09:31** 09:31 resumed after the pause
 
 **09:33** 09:35 s04 final 09:32 approved: close shot of the child losing its colour at the ring; match cut to s05 exact. 10-11 checked frame by frame: the shell rolls evenly through the cut. Seven interrupted repairs restarted (close.js), lock about 10:10.
+
+**09:34** 09:36 s12 final 09:34 approved: tipping point held, the whole fall in one shot until the Fool is a star; joins 11-12 (1.3) and 12-13 (0.9) seamless.
+
+**09:39** 09:39 s09 final 09:38 approved: the torn page is held 0.8 s while the flaps curl; joins 8-9 and 9-10 seamless. s17_gap.mp4 ready, goes in together with s18.
+
+**09:39** 09:40 s08 final 09:39 approved: arm no longer cut by the door post, the turn takes one frame.

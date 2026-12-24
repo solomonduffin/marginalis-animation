@@ -114,7 +114,7 @@ def lodger(S,t,p,back,frnt):
     c=q.mean((0,1)); x,y=c[0]+16,c[1]+21+dy; v=(ay-.58*H-(dy-6)/s)/T.size[1]; S.sprite_m(T,np.array([[s*fl,0,x-s*fl*ax],[0,s,y+.58*h-s*ay],[0,0,1.]]),z=VZ,crop=(0,0,1,v),shadow=.3,shadow_blur=6,shadow_off=(4,5),rim=.25)
     hp,(kx,ky)=hatpos(u,130)
     if hp is not None and not on: g=mat(x+2,y-.40*h,-4,.20*kx,.20*ky,174,180); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,edge=.85,z=VZ,shadow=.35,shadow_blur=5,rim=.3)
-SHEEP=[('sheep1',300,500,64,(2,0)),('sheep2',735,452,60,(5,2)),('lamb1',350,512,42,(2,2)),('sheep3',455,540,62,(4,1)),('sheep1',760,300,46,(3,2)),('sheep2',-60,400,50,(-1,1)),('lamb2',-20,414,34,(-2,0))]
+SHEEP=[('sheep1',610,498,64,(2,0)),('sheep2',735,452,60,(5,2)),('lamb1',661,511,42,(2,2)),('sheep3',516,532,62,(4,1)),('sheep1',760,300,46,(3,2)),('sheep2',-60,400,50,(-1,1)),('lamb2',-20,414,34,(-2,0))]
 NEIGH=[('vil_orange',352,300,(2,1),True,11),('vil_rosegown',800,452,(5,1),True,12)]
 def neighbours(S,t,p,L):
     """two people of the valley: they see it coming, are put on their tiles, and stand there"""
@@ -382,18 +382,18 @@ def stem(L,bend,n=26,a0=0.,x=0.,y=FB):
 def drawstem(S,P,th,w=17,v0=0.,v1=1.,sh=0.):
     n=np.stack([np.cos(th),np.sin(th)],1); q=np.stack([P-n*w/2,P+n*w/2],1)[::-1]; v=np.linspace(v0,v1,len(P)); uv=np.stack([np.stack([np.zeros(len(P)),np.ones(len(P))],1),np.stack([v,v],1)],-1)
     S.mesh(C+'poppy_stem.png',q+np.array([14,10]),np.zeros((len(P),2)),uv=uv,opacity=.28); S.mesh(C+'poppy_stem.png',q,uv=uv)
-SHO=(806.,140.); L1,L2=400.,360.      # his shoulder; upper arm, forearm
+SHO=(1050.,106.); L1,L2=600.,360.      # his shoulder stands outside the picture at the right, where the tunic's shoulder is; upper arm, forearm
 def arm(S,hx,hy,ha,k,front=False,dx=0.):
     """his left arm: rigid upper arm and forearm, the elbow finds its own place, the wrist turns. The hand holds what runs through (hx,hy); ha its angle; k fingers are open (0 to 4)"""
-    TI=dict(tint=(.97,.90,.84),edge=.85); g=mat(hx,hy,ha,.5,.5,340,360)
+    TI=dict(tint=(.97,.90,.84),edge=.85); CL=dict(tint=(.95,.88,.82)); g=mat(hx,hy,ha,.5,.5,340,360)
     if front:
         if k<4: S.sprite_m(C+f'hf{k}.png',g,shadow=.42,shadow_blur=5,shadow_off=(-3,6),**TI)
         return
     c,s=math.cos(math.radians(ha)),math.sin(math.radians(ha)); wx,wy=hx+144*c-151*s,hy+144*s+151*c; sx,sy=SHO[0]+dx,SHO[1]; vx,vy=wx-sx,wy-sy; d=math.hypot(vx,vy); m=min(1.,(L1+L2-2)/d); D=d*m; q=(L1*L1-L2*L2+D*D)/(2*D); h=math.sqrt(max(0,L1*L1-q*q)); ux,uy=vx/d,vy/d; ex,ey=sx+ux*q+uy*h*(1 if ux>0 else 1),sy+uy*q-ux*h
     r1=math.degrees(math.atan2(-(ex-sx),ey-sy)); r2=math.degrees(math.atan2(-(wx-ex),wy-ey)); l2=math.hypot(wx-ex,wy-ey)/L2
-    S.sprite_m(C+'sl_up.png',mat(sx,sy,r1,1/1.5,1/1.5,165,150),shadow=.5,shadow_blur=22,shadow_off=(-12,20),**TI)
+    S.sprite_m(C+'sl_up2.png',mat(sx,sy,r1,1/1.5,1/1.5,165,150),shadow=.5,shadow_blur=22,shadow_off=(-12,20),**CL)
     S.sprite_m(C+f'hb{k}.png',g,shadow=.5,shadow_blur=14,shadow_off=(-8,14),**TI)
-    S.sprite_m(C+'sl_fore.png',mat(ex,ey,r2,1/1.5,l2/1.5,165,150),shadow=.5,shadow_blur=16,shadow_off=(-9,16),**TI)
+    S.sprite_m(C+'sl_fore2.png',mat(ex,ey,r2,1/1.5,l2/1.5,165,150),shadow=.5,shadow_blur=16,shadow_off=(-9,16),**CL)
 def limb(x0,y0,a0,a1,L,n=12):
     """a cut flower's stem from its end (x0,y0), its angle running from a0 to a1"""
     tr=lerp(a0,a1,np.linspace(0,1,n)); d=L/(n-1); return np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1),tr
@@ -430,7 +430,7 @@ def close(S,t):
         ox,oy=lens(S.fool,'head',573,900,650+off,-70-off*.16,hh,pose=dict(torso=-6),rot=-8,jitter=0); S.fool.draw(ox,oy,hh,t=t,pose=pose,rot=-8,jitter=0 if p>=17.375 else .5,face=fc,swap=sw,show=('crown',),hide=('armL','foreL','foreLo','handL','tasA'),shadow=.6,shadow_blur=60,shadow_off=(-46,40),tint=(.95,.88,.82),parts_fx={'eyes':dict(emit=.15 if p<18.75 else .5)})
     if g>0:
         if not snap:
-            P,th=stem(LEN*g,bend+sway); G_=P[-7]; j=int(round((p-16.375)*8)); ha=(G_[0]+{0:270,1:96}.get(j,0),G_[1]+{0:300,1:84}.get(j,0),{0:26,1:4}.get(j,math.degrees(th[-7])*.42),4 if j<2 else 0); far=dict(dx=off if i<5 else 0.)      # the open hand comes up, then closes round the stem
+            P,th=stem(LEN*g,bend+sway); G_=P[-7]; j=int(round((p-16.375)*8)); ha=(G_[0]+{0:270,1:96}.get(j,0),G_[1]+{0:300,1:84}.get(j,0),{0:26,1:4}.get(j,math.degrees(th[-7])*.42),4 if j<2 else 0); far=dict(dx=off*(.5 if off>0 else 1.) if i<5 else 0.)      # the open hand comes up, then closes round the stem
             if p>=16.375: arm(S,*ha,**far)
             drawstem(S,P,th,W*(.6+.4*g)); k=(.30+.70*clamp((g-.35)/.65)) if g<1 else 1.
             if g>.6: leaf(P[8],th[8],g)

@@ -10,7 +10,7 @@ import clock19 as CK
 from clock19 import clock,hold as holdk,WAIT,EYES          # the clock of the 3D set; from 6.2 s on there is one 3D frame for every frame of the film (out/frames3d/s19_f, 1000 + number of the frame; made by book3d19.py)
 F3='out/frames3d/s19_f'
 OUT=PT.film(PT.OUTAT)+WAIT          # the candle is out: 14.17
-VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.60,-88),(4.15,-84),(4.95,-70),(5.55,110),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.60,880),(4.15,985),(4.95,1000),(5.55,1050),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.60,1.19),(4.15,1.08),(4.95,1.11),(5.55,1.17),(PT.T3N,.405)]
+VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.60,-88),(4.00,-88),(4.55,-80),(4.95,-70),(5.55,110),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.60,868),(4.00,868),(4.55,988),(4.95,1000),(5.55,1050),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.60,1.21),(4.00,1.21),(4.55,1.08),(4.95,1.11),(5.55,1.17),(PT.T3N,.405)]
 def flat19(t):
     """out from the page of s18 to the view of s01 at 6 s; down to the foot of the page; over to the Fool and the hare who sees him; out again"""
     P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(math.exp(PT.spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*PT.pg(PT.spline(t,VX),PT.spline(t,VY)),PT.H)); return P
@@ -31,11 +31,10 @@ def cream(m):
         try: f(S,t)
         finally: m.ramp=r
     m.flock=flock; m._cream=1
-PIN='out/versions/s18_r1_0522'          # the code of the s18 final of 05:07
+PIN='out/versions/s19_s18page'          # the code of the s18 final of 05:55: its last frame is the first frame of this scene (touch round, 09:35)
 def s18dir():
-    """the page must be the last frame of s18's FINAL. While somebody is working on scene 18 (its code is newer than its video) the page comes from the kept code of that final; as soon as a new final is there, the page is live again"""
-    L='scenes/s18'; F=[f'{L}/{n}.py' for n in('scene','layout','pagecast','acts18','val18','skin')]; m='out/scenes/s18.mp4'
-    live=not os.path.isdir(PIN) or (os.path.exists(m) and max(os.path.getmtime(f) for f in F if os.path.exists(f))<=os.path.getmtime(m)); d=L if live else PIN; print('page of scene 18 from',d,flush=True); return d
+    """the page is the last frame of s18's final of 05:55, from the kept code of that final, so that nobody's later work on scene 18 can move the join. S18LIVE=1: the page of scenes/s18 as it is now"""
+    d='scenes/s18' if os.environ.get('S18LIVE') or not os.path.isdir(PIN) else PIN; print('page of scene 18 from',d,flush=True); return d
 def setup(S):
     """The page is scene 18's own, alive (its fullpage()). If that scene cannot be loaded: the baked page with the people drawn over it."""
     S._blm.repeat_x=S._blm.repeat_y=False          # or the glow of the bright page on the left comes in again at the right edge
