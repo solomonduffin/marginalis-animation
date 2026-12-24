@@ -8,6 +8,8 @@ A wandering Fool finds the golden compasses that drew the world, uses them to ma
 
 ![The foot of the last page: the snail is on its way out of the book](history/s19/the_margin.jpg)
 
+**The Margin**, 6 minutes 16 seconds, 1080p, 24 frames a second, 19 scenes, no words. A small version to watch here: [`history/film/`](history/film/) (the newest file). The full version (`film.mp4`, 1.5 GB) is on the computer where it was made.
+
 ## How it looks
 
 - **The people of the page** are paper puppets. Heads, sleeves, hats and hands were cut from high-resolution scans of manuscripts, playing cards and early prints (about 1200 to 1600), jointed with pins and moved at **8 poses a second**, like stop motion.

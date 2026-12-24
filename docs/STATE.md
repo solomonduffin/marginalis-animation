@@ -4,7 +4,7 @@
 
 - To build it again: `python audio/mix.py`, then `python edit/film.py build --name film`. The finals in `out/scenes/` are what the film is cut from.
 - To change one scene: `render.py sNN --final`, keep length, first frame and last frame, then `audio/retime.py`, `audio/mix.py --patch sNN`, `audio/sync.py sNN`, then build.
-- s19 shows the last page of s18. If that page changes: `S18LIVE=1`, `scenes/s19/pagebake.py`, then the book frames in Blender (scenes/s19/NOTES.md).
+- s19 shows the last page of s18, from the kept code in `out/versions/s19_s18page3`. If that page changes: `S18LIVE=1`, `scenes/s19/pagebake.py`, then the book frames in Blender (scenes/s19/NOTES.md).
 
 ## What is still weak, as the last critics saw it (docs/watch_0957.md)
 - No scene won its blind comparison with the museum pictures (docs/LOG.md, history/). Most repaired versions won against their own older version.
