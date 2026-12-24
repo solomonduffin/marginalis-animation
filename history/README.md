@@ -793,3 +793,19 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:36  film.** Ten moments from the first finished scenes, just before the blind critics see them.
 
 ![](film/2136_k.jpg)
+
+**21:38  s01.** The book opens: real 3D book, painted page, first final.
+
+![](s01/2138_xs01.jpg)
+
+**21:38  s11.** First version of the town besieged.
+
+![](s11/2138_xs11.jpg)
+
+**21:38  s15.** First version of the still sea where the world folds itself into a ball.
+
+![](s15/2138_xs15.jpg)
+
+**21:38  s18.** First version of the mending: everybody he met becomes the border of the page.
+
+![](s18/2138_xs18.jpg)

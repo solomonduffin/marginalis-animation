@@ -73,3 +73,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:16** Correction to the last entry: 13 of 18 joins have both sides (not 12). Real count at 21:16: 15 scenes play (9 at final quality: 02 03 04 05 08 09 13 14 17), 4 are still slates (01 11 18 19).
 
 **21:37** 21:37 check: 15 finals, builders of 04 08 13 17 finished. Fixed: render.py now loads scene code when the slot is granted (old: edits made while waiting were left out). Walters W.102 licence checked: museum's current site says CC0, older page BY-SA; kept, both recorded. Scenes 04 08 13 17 sent into the gauntlet.
+
+**21:38** Watched 01 11 15 18: all tell their story; 18 is the emotional ending I wanted. Only 19 has no picture yet.

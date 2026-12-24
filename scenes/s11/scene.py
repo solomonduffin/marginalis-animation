@@ -137,7 +137,7 @@ def sitting(S,t):
     painter(S,t,p,g,z,f); sitter(S,t,p,g,z,f)
     if p>=10.25:      # the painter gets some of it
         for j,(a,b,r_,c) in enumerate(((385,430,17,(.80,.14,.08)),(432,285,14,(.10,.28,.62)),(494,405,12,(.93,.72,.20)))):
-            if p>=10.25+.25*j: q=S.painter.point(S.M_p,'head',a,b); k=1-.9*dusk(t); S.points([q,[q[0]+1,q[1]+r_*.8]],[[r_,r_],[r_*.5,r_*1.1]],(c[0]*k,c[1]*k,c[2]*k,1),z=z)
+            if p>=10.25+.25*j: q=S.painter.point(S.M_p,'head',a,b); k=1-.9*dusk(t); S.points([q],[[r_*1.5,r_*1.5]],(c[0]*k,c[1]*k,c[2]*k,1),rot=70*j,img=C+'splat.png',z=z)
     a=p-11.375
     if 0<=a<.5: k=[.7,1.,.75,.35][int(a*8)]; X,Y=ex+52,ey-300; S.points([[X,Y],[X,Y],[X,Y]],[[150*k,13],[13,150*k],[46*k,46*k]],(1.6*k,1.35*k,.8*k,1),z=z-5,blend='add')
     if 10.1<=p<11.4:
@@ -170,7 +170,7 @@ EYES=[(405,-174,40,0,ZT,12.375),(455,-174,40,0,ZT,12.375),(296,-48,44,0,ZT,12.5)
 def eyes(S,t):
     p=step(t); fx_,fy_,_=keys(t,FOC); d=dusk(t)
     for i,(x,y,w,ro,z,t0) in enumerate(EYES):
-        a=p-t0; last=i==len(EYES)-1; again=14.875+(i*7%18)*.035<=p<16.375; f=FX(t,.6); 
+        a=p-t0; last=i==len(EYES)-1; again=14.875+(i*7%18)*.035<=p<16.375; f=FX(t,.95); 
         if again: f=dict(emit=.55*d,bright=1-.1*d,tint=(1,lerp(1,.62,d),lerp(1,.30,d)))
         S.points([[x,y]],[[w*1.25,w*.95]],(.05,.02,.03,.8*(1-d)),z=z)
         if a<0 or again or (last and .5<=a<1.):
@@ -198,17 +198,17 @@ def _bird(up):
     return f
 BIRDS=[_bird(True),_bird(False)]
 def birds(S,t):
-    p=step(t); r=np.random.RandomState(12)
+    p=step(t); r=np.random.RandomState(12); k=1-ramp(p,15.5,16.6)      # they shrink into the distance: the sky is empty at the cut
     for i in range(13):
         x0=r.uniform(-150,190); d=1 if i%3 else -1; t0=14.5+.125*(i//2)+(i%2)*.0625; vx=d*r.uniform(230,430); vy=-r.uniform(120,250); w=r.uniform(17,30); q=p-t0
         if q<0: continue
-        x=x0+vx*q; y=-40+vy*q-46*sin(min(q,1.2)*2.4)+8*sin(q*9+i); S.draw2d(BIRDS[int(p*8+i)%2],key=f'bird{int(p*8+i)%2}',w=64,h=40,x=x,y=y,z=800,rot=-14*d,**dict(opacity=1.)) if abs(x)<1050 and y>-620 else None
+        x=x0+vx*q; y=-40+vy*q-46*sin(min(q,1.2)*2.4)+8*sin(q*9+i); S.draw2d(BIRDS[int(p*8+i)%2],key=f'bird{int(p*8+i)%2}',w=64*k,h=40*k,x=x,y=y,z=800,rot=-14*d) if abs(x)<1050 and y>-620 and k>.12 else None
 # ------------------------------------------------ near things
 def near(S,t):
     d=dusk(t); f=dict(flat=.12+.85*d,flatcol=(.045,.02,.035)); S.sprite('assets/plates/s02/near_grass.png',-560,706,w=2300,anchor=(.5,1),z=-230,**f); S.sprite('assets/plates/s02/near_grass.png',990,710,w=2100,anchor=(.5,1),flip=True,z=-230,**f)
     if 7.9<t<8.75: S.sprite('assets/plates/s02/fg_tree.png',40,640,h=1500,anchor=(.148,1),z=-480,sharp=2.2,flat=.5,flatcol=(.03,.03,.03))      # the pan passes behind a near tree
     u=ramp(t,11.9,13.2)
-    if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-722-130*(1-u),w=640,anchor=(.05,0),flip=True,rot=-3+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
+    if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-734-130*(1-u),w=640,anchor=(.05,0),flip=True,rot=-3+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
 def shell(S,t):
     if t>2.4: return
     u=prog(t,.30,1.95); e=u*u*(3-2*u)*.5+.5*u**1.6; dm.shell_fill(S,3600,x=-3150*e,y=26*sin(e*9)*e,rot=-7*e,screen=True,shadow=.55 if t>.2 else 0,shadow_blur=40,shadow_off=(34,20))

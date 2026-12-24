@@ -5,7 +5,7 @@ Five shots: the valley obeys (0 to 10.25), the crooked house and the man who liv
 ## Decisions
 - The beat is 0.625 s (five poses), as DIRECTOR.md, docs/SOUND.md and audio/cues/s06.json say. The first brief said 0.615; that would drift off the eight poses a second.
 - The village of scene 5 is a painted cloth on a batten. The three sheets are baked from scene 5's own draw() (`bake_flat.py`). **Run `bake_flat.py` again whenever scene 5's last frame changes.**
-- Fool throws the compass from the far hand to the near hand, because scene 5 leaves it in the hand that points away from the valley.
+- The Fool flips the compass once in the air and catches it in the same hand, because scene 5 already leaves it in the hand that points at the valley.
 - The canal, the flower's stem and the last gold line all stand on x = 0.
 - The first hat of Order falls on the man in the flat house, so that joke and the next one are one joke.
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, as in the Nuremberg Chronicle.

@@ -170,7 +170,7 @@ if __name__=='__main__':
     else:
         bpy.app.handlers.frame_change_pre.append(update); f0,f1=int(a[5]),int(a[6]); st=int(a[7]) if len(a)>7 else 1; ch=float(a[8]) if len(a)>8 else 85
         out=AP(out); t0=time.time()
-        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0]+(f%2==1 and not any(a_<=f<=b_ for a_,b_ in ((8,78),(122,180),(214,336),(354,436)))),f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
+        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0]+(0 if f%2==0 else next((r for r,L in enumerate((((10,70),(370,436),(276,322)),((122,180),(214,336),(354,370)))) if any(a_<=f<=b_ for a_,b_ in L)),2)),f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
         for f in fr:
             p=os.path.join(out,f'{f:05d}.png')
             if os.path.exists(p): continue
