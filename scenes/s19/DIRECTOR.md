@@ -1,0 +1,2 @@
+From the director, 21:39, after watching the final of scene 01. A magnificent opening: I believe this book exists. One must:
+1. MUST. The two metal clasps (about 3 to 7 s, clearest at 6.0 s) carry raised gothic letters. The film has no letters anywhere. Replace the relief with ornament (a vine, a row of beads or lozenges, from the same or another cleared scan) in the texture used by BOTH scene 01 and scene 19, BEFORE rendering more of scene 19. Then re-render only the frames of scene 01 in which the clasps can be seen.

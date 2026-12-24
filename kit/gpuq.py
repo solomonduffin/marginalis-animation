@@ -58,5 +58,9 @@ if __name__=='__main__':
             for f in _tickets(q): print(q,open(os.path.join(QD,f)).read(),'pid',f.split('-')[2])
         sys.exit()
     q={'run':'gpu','cpu':'cpu'}[sys.argv[1]]; i=sys.argv.index('--')
+    import re
+    for x in sorted(set(re.findall(r's\d\d',sys.argv[2]))):
+        n=os.path.join(ROOT,'scenes',x,'DIRECTOR.md')
+        if os.path.exists(n): print(f'--- note from the director, scenes/{x}/DIRECTOR.md ---\n'+open(n,encoding='utf-8').read().strip()+'\n---',flush=True)
     with (gpu_slot(sys.argv[2]) if q=='gpu' else cpu_slot(sys.argv[2])): c=sys.argv[i+1:]; e=os.path.normpath(c[0]); e=os.path.abspath(e) if os.path.exists(e) else e; rc=subprocess.call([e]+c[1:])
     sys.exit(rc)
