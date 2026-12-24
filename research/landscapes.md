@@ -1,6 +1,6 @@
 # landscapes
 
-Plates for scenes 02, 03, 05, 06 and 18. Boxes are `[x0, y0, x1, y1]` in the saved file. They were cropped and looked at (sheets/landscapes_check1.jpg, check2.jpg, check3.jpg). Boxes are generous: they include neighbours that still need masking.
+Plates for scenes 02, 03, 05, 06 and 18. Boxes are `[x0, y0, x1, y1]` in the saved file. They were cropped and looked at (sheets/landscapes_check1.jpg, check2.jpg, check3.jpg, check4.jpg). Boxes are generous: they include neighbours that still need masking.
 
 ## How to build the wide valley (02)
 1. Sky: `patinir_jerome_prado` clouds, or `bles_john_baptist_cleveland` sky (7400 px wide).
@@ -428,6 +428,41 @@ A straight rank of identical trees over two rectangular wheat blocks. Repeat acr
 - wheat block left: `[645, 2300, 1638, 2929]`
 - wheat block right: `[2093, 2466, 2759, 3078]`
 
+### trh_march_lusignan (1280x1824)
+`research/raw/landscapes/trh_march_lusignan.jpg` | Tres Riches Heures du duc de Berry, March, Limbourg brothers and later hand, c. 1411-1440s | Musee Conde, Chantilly, Ms. 65, fol. 3v | Public domain | scenes 06, 02
+
+White paths divide the fields into quarters below a castle; ploughman. Small scan: benchmark and far plane only.
+- castle: `[300, 505, 1100, 775]`
+- fields cut by white paths: `[262, 690, 1118, 1160]`
+- ox plough and ploughman: `[375, 1130, 1045, 1402]`
+- zodiac half-circle: `[262, 68, 1125, 506]`
+
+### trh_june_paris (1280x1824)
+`research/raw/landscapes/trh_june_paris.jpg` | Tres Riches Heures du duc de Berry, June, Limbourg brothers and later hand, c. 1411-1440s | Musee Conde, Chantilly, Ms. 65, fol. 6v | Public domain | scenes 02, 06
+
+Row of willows, mown strips, palace wall. Small scan.
+- palace and chapel: `[226, 480, 1088, 930]`
+- raker, left: `[228, 1075, 410, 1458]`
+- raker in blue: `[455, 1048, 805, 1446]`
+- three mowers: `[738, 905, 1065, 1135]`
+- willow row and haycocks: `[228, 880, 1000, 1250]`
+
+### trh_july_poitiers (1280x1824)
+`research/raw/landscapes/trh_july_poitiers.jpg` | Tres Riches Heures du duc de Berry, July, Limbourg brothers and later hand, c. 1411-1440s | Musee Conde, Chantilly, Ms. 65, fol. 7v | Public domain | scenes 02
+
+White castle in water, golden hill, wheat field with reapers, shearers and sheep. Small scan.
+- triangular castle: `[262, 505, 1055, 985]`
+- golden hill: `[770, 480, 1085, 770]`
+- wheat field and reapers: `[240, 900, 880, 1250]`
+- shearers and flock: `[480, 1060, 1082, 1450]`
+
+### trh_december_vincennes (1280x1824)
+`research/raw/landscapes/trh_december_vincennes.jpg` | Tres Riches Heures du duc de Berry, December, Limbourg brothers and later hand, c. 1411-1440s | Musee Conde, Chantilly, Ms. 65, fol. 12v | Public domain | scenes 03
+
+Brown forest wall under white towers. Small scan.
+- forest wall: `[290, 705, 1130, 1200]`
+- white towers: `[318, 535, 1126, 726]`
+
 ## 18 Making room, and circle motifs
 
 ### bles_paradise_round (5743x5667)
@@ -446,8 +481,10 @@ Bonus, outside this subject: burning city, a mouth-cave and organic towers.
 
 ## Rejected or not reached
 - Hennessy Hours on Commons (GD001224): a black-and-white glass slide. The colour scans there are three pages at about 2000x3000 (March, June, December), not fetched.
+- Tres Riches Heures April, September and October: on Commons at 1684x2400 in the same series as March, June, July and December, not fetched (download limits).
 - Exhibition photos of the Tres Riches Heures (June 2025): shot at an angle behind glass.
 - Flemish Calendar, Munich Clm 23638: no usable open scan found; one aggregator marks it in copyright.
 - Gallica refused automated access, so the Rustican (Arsenal Ms. 5064) was only seen on Commons at about 2400x3300 (category "Rustican de Crescenzi - Bibliotheque de l'Arsenal Ms5064"), not fetched.
+- `claesz_book_skull` sits in this folder and log but was filed here by someone else; it belongs with the book props.
 - Livre du coeur d'amour epris: thirteen folios on Commons at about 2100x2800 (category "Livre du coeur d'amour epris - ONB - Cod.Vid.2597"), not fetched. Worth a second pass for 03 and dawn light.
 - Wikimedia limited downloads, so Commons images came at its standard sizes (3840, 1920 or 1280 px wide). The source log gives each original size.
