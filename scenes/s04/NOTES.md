@@ -5,6 +5,7 @@
 - `ending(p)` holds his poses, `tight(t)` the ring, `game(t)` the painted ones, `FEND` their places in this shot (the child is a third larger), `visitor()` the star in the room.
 - **The face (13.875-17.5):** three bodies instead of one: wonder upright; 15.625 he hunches forward over it, open hand bent in; 16.5 he shrinks back from the violet star, open hand before him. The fist is further from his head, so cock, hinge and fist are three things.
 - **The star comes first:** 16.375 it unfolds and wipes off the grin, 16.65 its light reaches his cheek, both stay until the cut at 17.5; the eye stays on it.
+- 5.4-6.5: the camera rises later, so he is in the picture down to his shoes while he climbs.
 - Chips of stone are seen only from the moment they break off (no more rubble in the air at 1.5-6.4). No glints of water after the touch. The floor shot fades into the dark at the left edge.
 - Old version: out/versions/s04_r1_0529.
 

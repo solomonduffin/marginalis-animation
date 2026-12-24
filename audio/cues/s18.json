@@ -80,7 +80,7 @@
 {"t":13.55,"s":"syn:polyhedron","g":-15,"k":{"d":0.85},"a":0.3,"r":0.3,"pan":0.4,"note":"an O opens round the small polyhedron"},
 {"t":14.125,"s":"sfx_cow_horn","g":-15,"in":0.55,"len":0.12,"a":0.01,"r":0.05,"rate":1.176,"rev":0.7,"sp":"hall","note":"a tiny fanfare on nothing"},
 {"t":14.285,"s":"sfx_cow_horn","g":-15,"in":0.55,"len":0.16,"a":0.01,"r":0.06,"rate":1.568,"rev":0.7,"sp":"hall"},
-{"t":14.455,"s":"mute","len":0.11,"a":0.12,"r":0.02,"of":["fx","music","amb"],"note":"nobody there"},
+{"t":14.39,"s":"mute","len":0.11,"a":0.12,"r":0.02,"of":["fx","music","amb"],"note":"nobody there"},
 {"t":14.52,"s":"syn:hop","g":-15,"pan":-0.35,"key":"they all look up at him","note":"two rabbits and the Marotte: one soft hop"},
 {"t":14.675,"s":"syn:snail","g":-15,"k":{"d":0.3,"n":1,"seed":1883},"pan":-0.4,"note":"the snail looks up"},
 {"t":14.95,"s":"syn:hum","g":-14,"k":{"d":2.0,"at":109.5,"seed":181},"in":0.4,"len":1.6500000000000008,"a":0.4,"r":0.4,"bus":"music","rev":0.3,"note":"he smiles"},

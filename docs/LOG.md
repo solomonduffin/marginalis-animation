@@ -161,3 +161,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:36** s14 cut to 18 s and ring of light added by the director; final rendering. s16 final 05:35 with the hinge: right.
 
 **05:39** README written (honest about the two small local models: SAM for cutting, LaMa for holes). s14 final 18 s watched: good. s17 hug: right.
+
+**05:42** s15 final 05:42 watched: superb.

@@ -54,7 +54,7 @@
 {"t":9.72,"s":"syn:groan","g":-6,"k":{"d":0.27,"p":0.85,"seed":172},"pan":0.3,"note":"the big heave"},
 {"t":9.75,"s":"syn:pluck","g":-14,"k":{"f":349.6,"d":0.9,"seed":3,"soft":0.4},"bus":"music","pan":0.2},
 {"t":10.0,"s":"syn:pluck","g":-14,"k":{"f":233.1,"d":0.9,"seed":4,"soft":0.4},"bus":"music","pan":0.2},
-{"t":10.0,"s":"syn:tock","g":-12,"k":{"p":1.8},"pan":-0.3,"key":"LET GO"},
+{"t":10.0,"s":"syn:tock","g":-6.5,"k":{"p":1.8},"pan":-0.3,"key":"LET GO"},
 {"t":10.1,"s":"syn:whoosh","g":-7,"k":{"d":0.17,"lo":500,"hi":6000,"l":-0.3,"r":0.5,"peak":0.85,"seed":173},"note":"the scroll whips through the air"},
 {"t":10.25,"s":"syn:snap","g":-6,"k":{"seed":174,"p":0.8},"pan":0.45,"duck":4,"key":"SMACK"},
 {"t":10.25,"s":"syn:hat","g":-9,"k":{"seed":175},"pan":0.3,"note":"and the devil is flat on his back"},

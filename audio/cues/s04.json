@@ -50,7 +50,7 @@
 {"t":9.02,"s":"syn:capbells","g":-12,"k":{"n":8,"spread":0.25,"seed":73},"pan":-0.1},
 {"t":9.5,"s":"sfx_stone_on_stone","g":-11,"in":4.48,"len":0.27,"a":0.03,"r":0.03,"rate":1.5,"hp":700,"pan":0.1,"note":"metal scrapes out of the stone","rev":0.35,"sp":"stone"},
 {"t":9.5,"s":"sfx_light_rockslide","g":-14,"in":16,"len":1.05,"a":0.3,"r":0.15,"back":true,"hp":300,"note":"pebbles lift: gravel played backwards","rev":0.35,"sp":"stone"},
-{"t":9.75,"s":"syn:circle","g":-5,"k":{"d":1.55,"hold":2.2},"bus":"music","rev":0.2,"note":"THE PERFECT CIRCLE draws itself and closes at 11.3 into an exact fifth","env":[[0,-3],[1.5,0]]},
+{"t":9.75,"s":"syn:circle","g":-3,"k":{"d":1.55,"hold":2.2},"bus":"music","rev":0.2,"note":"THE PERFECT CIRCLE draws itself and closes at 11.3 into an exact fifth","env":[[0,-3],[1.5,0]]},
 {"t":9.75,"s":"syn:tink","g":-9,"k":{"f":1960,"q":0.08},"pan":0.1,"rev":0.35,"sp":"stone","key":"its leg lands"},
 {"t":11.25,"s":"amb_wind_singing","g":-19,"in":1,"len":10,"a":1.5,"r":2.5,"rate":1.14,"rev":0.4,"bus":"amb"},
 {"t":11.3,"s":"syn:bloom","g":-3,"k":{"d":2.2},"bus":"music","rev":0.35,"key":"THE RING CLOSES","note":"the gold chord"},

@@ -63,6 +63,8 @@
 {"t":13.25,"s":"syn:tink","g":-10,"k":{"f":1176,"q":0.3},"rev":0.35,"key":"the ring lights up in the hole"},
 {"t":13.25,"s":"bell_glass","g":-13,"in":0.1,"hit":0.17,"len":2.1,"r":1.3,"rate":0.974,"hp":400,"rev":0.35},
 {"t":13.75,"s":"syn:capbells","g":-19,"k":{"n":3,"spread":0.25,"seed":861},"note":"only then he smiles"},
-{"t":14.125,"s":"syn:tink","g":-17,"k":{"f":1960,"q":0.1},"pan":0.1,"note":"the compass between him and the glass"},
+{"t":14.25,"s":"syn:tink","g":-17,"k":{"f":1960,"q":0.1},"pan":0.1,"note":"the compass is up, like a sceptre"},
+{"t":14.5,"s":"syn:tock","g":-14,"k":{"p":1.9},"pan":0.1,"key":"the Compass springs open"},
+{"t":14.5,"s":"syn:tink","g":-15,"k":{"f":1391,"q":0.1},"pan":0.1},
 {"t":15.37,"s":"syn:blink","g":-13,"k":{"seed":843},"note":"the ring blinks"}
 ]

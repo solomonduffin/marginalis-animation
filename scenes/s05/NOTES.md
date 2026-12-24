@@ -1,5 +1,16 @@
 # s05 MIRACLES (16.0 s)
 
+**GAUNTLET ROUND 1, 05:25 to 05:50, 24 December.** Old version: out/versions/s05_r1 (its older contents of 01:12 are kept in out/versions/s05_r1_0112). Length and sound events as before, except the lines MOVED at the very end.
+- **The bust (11.125 to 15.7), `bake_bust.py`.** His free arm is one painting per pose (assets/cut/s05/fool_big/a_*.png), all by one function: sleeve set into the armhole, upper arm, a real elbow, fore-arm with folds and pen hatching, his gold cuff, hand. Cloth = the worn blue of his own jacket. The closed hand is the shared new fist (`kit.hands`), the same that holds the Compass; the open and the flat hand are drawn over its skin with its line. Where the fist takes the crown is worked out from the pose (`RIM`), so after changing a pose of `take set set2 hook push find` run `bake_bust.py NAME` again. The tan half of the jacket has folds, hatching and no smudge (fool_big/torso.png). `bake_arm.py` (sleeves of the Knave) is no longer used.
+- **Cap and crown are one shape:** the crown sits lower, and the cock's-head cap rises through it and curls out of its top (`UPC`).
+- **His own colours from the first frame** (shared puppet, thin ink edge, middle tones 4 percent darker); `fool_sun` is retired. The sleeping face behind him is darker instead.
+- **10.0 to 10.6: he turns himself to gold** inside his ring (two poses before the cut, then it ebbs away while they kneel). Before: an unexplained change of costume in one frame.
+- 2.5: his toes touch the lid of the barrel, squash, 2.875 a hop back, 3.125 he stands behind it. 5.5 to 6.2: the bender and the two women walk in from the sides. 13.25: the crown flies in an arc (three frames). 11.875: the bearers rise in four poses.
+- House: a footing of stones and grass along the lower edge (`footing`); a shadow under each of his shoes. Gold-leaf rays (`burst`) instead of a soft lamp at the pops. Clouds at both sides of the close-up (they part at 15.4). No tree without a trunk before 10.25; the bunting is tied to the chapel.
+- The bearded man with the open book is out of the scene until 15.4 (nobody's belief is to be laughed at); in the last wide he kneels hidden behind the bearers, as scene 06 has him.
+- For s06: the last frame is the same picture, pose, camera, sun, people; only his two closed hands are the new shared ones (`fists`).
+- Not touched: the barrel (its base is cut on a slant; it is in the last picture), frozen balcony faces, the same villagers on both sides, the last wide is short (length is locked; s06 continues it).
+
 **LAST ROUND, 04:35 to 05:10, 24 December. No event has moved: the table below holds.** What is new in the picture, same times:
 - **0.35-0.85** the Fool himself draws the first ring: his arm goes round with the Compass, a thin gold thread runs from its point to the head of the light. The same thread at 4.08, 7.31 and 9.58.
 - **1.375-3.0** he comes down with his knees drawn up, stretches his feet to the ground at 2.875, lands 3.125 as before.
@@ -123,3 +134,7 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - audio/cues/s05.json: 8.5 to 10.08 needs the new times (table).
 
 Older versions: out/versions/s05_last0 (04:36: the video of 00:59 with the unfinished code of 01:24), out/versions/s05_r1, out/versions/s05_r0014.mp4, out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.
+
+MOVED: 3.125 -> 2.5, first touch of his toes on the lid of the barrel (soft wooden tap; the landing behind it stays at 3.125)
+MOVED: 5.75 and 6.0 -> 5.5 and 5.625, the bender and the two women now walk in (no sound needed)
+MOVED: 12.0 -> 11.875, the crown shows at the lower edge one pose earlier (its glint stays at 12.15)

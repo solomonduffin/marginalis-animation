@@ -210,7 +210,6 @@ def statue(S,t):
     contact(S,X-(100 if down else 0),Y-(0 if down else 5),190 if down else 104,16,.55,z=z)
     if q in(3,4): dust(S,X-120,Y+2,q-3,z)
     S.sprite(STAT,X,Y+(6 if down else 0),h=HS,rot=ro,anchor=(.5,1),z=z,glint=gl,**{**f,**back_})
-    if R<7.3: [S.sprite(C+'bushB.png',SX+a_,SY+b_,h=h_,anchor=(.5,1),flip=fl_,rot=ro_,z=z-3,**FX(t,.95,shadow=.25,shadow_blur=6,shadow_off=(3,4))) for a_,b_,h_,fl_,ro_ in((-34,2,30,False,-4),(-6,4,24,True,3),(32,1,34,True,5))]      # he stands among low bushes
     if R<CUT0:      # the snail goes up his front, foot on the gold, pale so that one sees it at once; its weight brings him down, and it rides him to the ground
         c=min(7.2,(p-.5)*1.5); n=math.floor(c); u=n+smooth(c-n); pale=dict(flat=.16,flatcol=(1.,.98,.80),bright=1.42,tint=(1.10,1.04,.86)); sh_=dict(flat=.22,flatcol=(1.,.92,.86),bright=1.35,tint=(1.1,.92,.92)); pose=dm.snail_crawl(p,1.5); sx_,sy_,sr=SX-40-1.2*u,SY-20-18*u,81+(ro+2); fc_='happy'
         if q>=0: k=(.2,.6,1.,1.,1.)[min(4,q)]; a_=math.radians(ro); lx,ly=lerp(-48,30,k),-150; sx_,sy_=X+lx*cos(a_)-ly*sin(a_),Y+lx*sin(a_)+ly*cos(a_)-(20,46,30,0,8)[min(4,q)]*(q<5); sr=(60,34,8,0,0)[min(4,q)]; pose=dm.snail_hide(1. if q<5 else .5 if q<6 else 0.) if q<7 else {}; fc_='shock' if q<3 else 'blink' if q<6 else 'happy'
@@ -274,7 +273,7 @@ def hunt(S,t):
     dip=((14,-6,16,4,12,-4,8,0)[int((p-1.875)*8+1e-6)]*k_ if hit else 0); py=py0+bob; sw=4.*sin(2*pi*(p-.18)*1.25) if mv else 1.4*sin(p*2); sw+=(9*sin(p*19) if hit else 0); roll=dip*.32+.8*sin(p*5)
     xs=x-385*k_
     for dx,w_ in((-385,90),(-205,95),(228,95),(392,90),(10,250)):
-        if not(solo and dx==392): contact(S,x+dx*k_,g-(6*k_ if dx!=-385 else 11*k_) if dx!=10 else g+2,w_*k_,16*k_,.5 if dx!=10 else .22,z=z)
+        if not(solo and dx==392): contact(S,x+dx*k_,g-((13 if solo else 6)*k_ if dx!=-385 else 11*k_) if dx!=10 else g+2,w_*k_,16*k_,.5 if dx!=10 else .22,z=z)
     S.rabbit_spear.draw(xs,g+1,h*.93,t=t,pose=low(add(w(.3,1.0,.9),dict(head=7,earL=-26,earR=-20,spear=6))),face=pick(p,[(0,'angry'),(14.4,'shock')]),z=z,seed=5,**f)
     # carriers: in front a proud one with upright ears, behind a tired one with one ear down. The front one is the one who shares the joke with us
     e=8*sin(p*31); fw=pick(p,[(0,'smug'),(1.875,'shock'),(2.125,'front'),(2.5,'front_blink'),(2.625,'front'),(2.75,'front_happy'),(3.125,'happy'),(4.0,'front_happy'),(4.375,'front_blink'),(4.5,'front_happy'),(4.75,'smug'),(14.4,'shock')])

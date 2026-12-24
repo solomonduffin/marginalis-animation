@@ -70,9 +70,9 @@ def spoke(S,t,cx,cy,r,t0,t1,z=0,M=None):
 def flash(S,x,y,r,k,z=0):
     if k>.01: S.points([[x,y],[x,y]],[[r*2.6]*2,[r*1.1]*2],[(1.*k*.34,.66*k*.34,.24*k*.34,1),(1.*k*.3,.78*k*.3,.4*k*.3,1)],z=z,blend='add')
 def burst(S,x,y,r,t,t0,z=0):
-    """three poses of cut gold rays round the thing that has just become"""
+    """two poses of cut gold rays round the thing that has just become"""
     n=int(round((step(t)-t0)*8))
-    if 0<=n<3: S.sprite(S.c_sun2_rays,x,y,scale=r/660*(.86,1.12,1.3)[n],rot=(0,11.25,4)[n],z=z,gild=1.,shadow=.35,shadow_blur=8,shadow_off=(4,8),opacity=(1.,1.,.55)[n])
+    if 0<=n<2: S.sprite(S.c_sun2_rays,x,y,scale=r/660*(1.,1.10)[n],rot=(0,11.25)[n],z=z,gild=1.,shadow=.35,shadow_blur=8,shadow_off=(4,8))
 # ---- sun, clouds, birds ----
 def sunpos(t):      # at-rest place at z 3000; it leaves room for the Fool
     if t>=CR:       # his head is its middle, whatever the camera does; at the end it stands where scene 06 begins
@@ -123,6 +123,7 @@ def town(S,t):
     p=step(t)
     if 2.2<t<7.4: u=smooth(clamp((t-2.3)/.95)); S.sprite(S.p_cloud1,-6-1300*(1-u)+6*sin(p*.7),-60+3*sin(p*.9),w=760,anchor=(.5,.5),flip=True,z=2200,bright=1.12,sat=.75,add=(.05,.04,.02),shadow=.35,shadow_blur=14,shadow_off=(6,12))
     if 7.15<t<CUT: cx,cy,_=cam(t); S.sprite(S.p_cloud1,FX-.579*cx+6*sin(p*.7),2-1.06*cy+3*sin(p*.9),w=600,anchor=(.5,.5),z=2200,bright=1.18,sat=.7,add=(.06,.05,.02),shadow=.35,shadow_blur=14,shadow_off=(6,12))
+    if T1<=t<CR: [S.sprite(getattr(S,'p_'+n),x,y,w=w,flip=f,z=2200,flat=.42,flatcol=(.20,.36,.64),bright=1.05,sat=.7,shadow=.25,shadow_blur=14,shadow_off=(6,12)) for n,x,y,w,f in(('cloud1',-560,-262,470,True),('cloud2',-640,40,300,True))]      # weather over the Marotte's side of the picture
     HZ=(.62,.74,.86); [S.sprite(S.far,k*1056+140,486,w=1600,anchor=(.5,1),z=1900,flat=.34,flatcol=(.13,.27,.55),bright=.9,crop=(.17,0,.83,1),flip=k%2==1) for k in(-1,0,1)]
     k=dict(shadow=.40,shadow_blur=16,shadow_off=(9,9),z=420)
     if t>=CUT: S.sprite(S.p_tree,960,340,h=430,anchor=(.5,1),flip=True,wave=(2.5,170,p*1.7,1),wave_pin='bottom',**{**k,'z':800})
@@ -254,7 +255,7 @@ VPOSE=dict(armL=46,foreL=-88,armR=-128,foreR=10,head=9,torso=-8,h_compass=40,leg
 def frame(S,t):
     """13.5 to 15.8: clouds of the manna page left and right of the sun, near us; they part when we go back"""
     if not CR<=t<TO+OUT: return
-    u=smooth(clamp((t-TO)/OUT)); dm=dim(t); n=int(round((min(step(t),TO)-CR)*8)); fx=dict(screen=True,shadow=.45,shadow_blur=18,shadow_off=(8,14),bright=1.0*(.72+.28*dm),sat=.8,contrast=1.1,tint=(1.05,1.,.95))
+    u=smooth(clamp((t-TO)/OUT)); dm=dim(t); n=int(round((min(step(t),TO)-CR)*8)); fx=dict(screen=True,shadow=.45,shadow_blur=18,shadow_off=(8,14),bright=1.0*(.72+.28*dm),sat=.8,contrast=1.06,tint=(1.05,1.,.95),flat=.16,flatcol=(.26,.38,.60))
     for im,x,y,w,d,f,r in(('cloud1',-820,392,900,-1,False,-3),('cloud2',-905,120,560,-1,True,4),('cloud1',838,412,900,1,True,3),('cloud2',930,170,600,1,False,-4),('cloud0',-880,-505,900,-1,False,2),('cloud2',900,-500,720,1,True,0)):
         S.sprite(getattr(S,'p_'+im),x+d*(980*u+.7*n),y+(120 if y>0 else -160)*u,w=w,flip=f,rot=r,**fx)
 def fool(S,t):
@@ -268,7 +269,7 @@ def fool(S,t):
         gd=0. if t<GOLD[0][0] else pick(step(t),GOLD); k9=dict(bright=.96,contrast=1.04,edge=.9,**(dict(gild=gd) if gd else {}))
         nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.1/cam(t)[2]**.5; dk=t<2.6
         for i in range(10): a=i*pi/5; who.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=(.10,.06,.045),shadow=(.62 if dk else .42) if i==2 else 0.,shadow_blur=13 if dk else 9,shadow_off=(17,20) if dk else (5,8),edge=0.)
-        return who.draw(x,y,520,t=t,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']),**k9)
+        return who.draw(x,y,520,t=t,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx={**(eyefx(f['face']) or {}),**({'head':dict(gild=.55*gd),'eyes':dict(gild=0.,emit=.5),'brows':dict(gild=0.),'mouth':dict(gild=0.)} if gd else {})} or None,**k9)
     return who.draw(x,y,520,t=t,**f,**kw)
 # ---- miracle 2: bread ----
 LX,LY=0,196
@@ -453,12 +454,12 @@ def draw(S,t):
     w=11.9 if T1<=t<CR else t      # in the two-shot the world holds its breath
     sky(S,t); clouds(S,w); town(S,t); birds(S,t)
     th=t+SH3
-    if 6.65<t<CUT: burst(S,HX,HY-330,330,th,POP3); house(S,th); footing(S,th)
+    if 6.65<t<CUT: burst(S,HX,HY-430,262,th,POP3); house(S,th); footing(S,th)
     if t<CUT:
         folk(S,t,(0,400)); rain(S,t,False)
         if t<2.99: tub(S); ground(S,0,LID+2,130 if step(t)>2.4 else 60,14,.42*clamp((t-1.7)/.7)); M=fool(S,t)
         else: M=fool(S,t) if t<6.97 else None; tub(S)
-        burst(S,LX,LY-40,150,t,POP2); bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
+        burst(S,LX,LY-34,104,t,POP2); bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
         M9=fool(S,t) if t>=6.97 else None; M=M or M9; spoke(S,t+SH3,HX,HY-430,262,8.06,8.55,0,M9)
     else:
         folk(S,w,(0,400)); rain(S,w,False); tub(S); frame(S,t); M=fool(S,t); folk(S,w,(400,999)); rain(S,w,True); kneelers(S,w); marotte(S,t); bearers(S,t); crown(S,t,M); marotte_big(S,t)

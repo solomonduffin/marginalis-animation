@@ -1,3 +1,19 @@
+# ROUND OF THE BLIND CRITIC, 05:18 to 05:50 (24 Dec). Where this part and the older text below differ, this part holds
+Old version: out/versions/s07_r1_0518/ (s07_r1 was already taken by the version of 00:28). New art: `bake_r2.py` (torso train arms hands compass). king2/rig.json now uses aged/head_r2.png.
+
+- **The emperor is painted by the hand of his face.** All his cloth is the real robe of the shared rig (`assets/cut/fool/motley/robe.png`, Cloisters card, CC0), the same garment as in s08: chest = the scan; lap and train = that cloth led over the old knees; and **every arm pose is one drawing** (28 of them, `king2/arm_NN.png`, index `arms.json`): shoulder to cuff in one piece, the folds of the scan follow the bent arm and bunch at the elbow, cuff = the ermine of his own hem. No joint, no black felt-pen lines, no coral.
+  **If a key of armR/foreR/armL/foreL or mh changes in scene.py, run `bake_r2.py arms` again**, or `sleeve()` finds no drawing.
+- Hands: closed and open hand in one skin colour and one brown line; the wristbands are gold with pearls (the zigzag read as letters).
+- At rest his right hand lies on his knee, away from the Compass. The reach is in the frame now (13.5 to 13.875).
+- **The turn has five poses:** 15.375 the Compass is wide open, gold on his cheek, his eyes are gold and he is STILL smiling at the Marotte's cheek | 15.5 the smile is gone | 15.625 the head lifts | 15.75 it has turned away | 15.875 upright. The Compass stays open to the end. From 15.0 he smiles with closed eyes (was the wavy mouth).
+- The arc of the Compass ends at its second leg at every opening; a larger hub covers the raw ends.
+- **The fall goes in steps** with a quarter of the blur: throne to 17.1, cloud 17.35 to 17.5, trumpeters 17.75 to 18.0 (the Marotte's screaming face comes close, 1300 high), carriers 18.2 to 18.4, wheel 18.52 to 18.7. The streaks come up as torn strips from 18.56 and are full at 18.76. First and last frame unchanged (contract with s08).
+- After the hand opens the stick stands one beat in clear air, sinks upright, tips slowly, then spins; it no longer swings back to his cuff.
+- Gone: the dark patches on the wall beside the robe and the braces without posts at 10.5; the row of white dots at 3.0; the blue veiled woman among the courtiers (now a bearded pilgrim); the pale notch under his chin.
+- Not done: stretcher group, repeated carriers and trumpeters, the round clouds, tub in the air at 7.75, one snail per storey, tower width, the man with the moon.
+
+**Event times are the same** (SN 15.375, hand opens 16.375, slips 16.5). Only the storeys of the fall moved, see the last lines of this file.
+
 # THE LAST ROUND (24 Dec, 04:35). Where this part and the older text below differ, this part holds
 Old version: out/versions/s07_last0/. New art: `bake_last.py` (train cushion aged planks; it also points king2/rig.json to the aged cap parts).
 
@@ -99,3 +115,6 @@ babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchron
 
 ## Sound cues (times marked * are NEW or moved since 23:38)
 *0.04-0.50 quick steps on earth, one man | *0.75 he jumps: small yelp, feet land 1.0 | 0.50-2.40 stones clicking into place, faster and faster, low to high | 2.00 wooden clap (platform), 2.12 2.25 2.37 small pops | 3.25 wet slap, 3.37 a laugh inside the wall | 2.4-4.5 pulleys, rope | 3.6-4.5 wooden wheel, running feet, eight steps a second | 4.5-4.875 wheel and feet slow down and stop, the music may drag with them | 4.875-5.125 two puffs of breath, a laugh in the window | 5.125-5.5 the wheel creaks backwards | 5.5 a yelp, then feet and wheel twice as fast, and everything starts to hurry (until 6.8) | *6.3-8.8 many feet, NOT in step any more, a stick beating time against them; *7.0 one long "oh" (the man who sees the gold) | *8.1 a soft bump | 9.0 trumpets, wings | 9.75 small creak (moon) | 10.6-11.9 soft rush of cloud, choir opens | 12.0-13.0 halo ratchet, eight clicks a second | 12.875 three cap bells (his head turns) | 13.00 ratchet stops, silence | *13.875 tiny bell (Marotte held) | *14.25-14.875 one warm held note | *14.875-15.375 the Marotte's little laugh, alone from 15.125 on | *15.125 clunk, steel snap: the Compass springs open, ratchet starts again | *15.5 and 15.875 one questioning bell each (puzzled) | *16.125 silence but for the ratchet, 16.25-16.625 a fast shiver of bells (horror) | *16.375 hand opens, no sound | *16.625 bell, thin scream falling away | *16.70-18.4 wind rising, all the storeys backwards and too fast: cloud 17.5, trumpets 17.9, feet 18.3, wheel 18.5 | 18.36-19.0 only the roar, no slap | 19.0 no cut in the sound: s08 falls on
+
+MOVED: 18.3 -> 18.2, the feet of the carriers in the fall (floors now come one by one: cloud 17.4, trumpets 17.8, feet 18.2, wheel 18.55; a short whoosh between two floors)
+MOVED: 18.36 -> 18.56, the red-brown streaks begin (as torn paper: a rip fits)

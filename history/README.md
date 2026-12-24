@@ -1650,6 +1650,18 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s17/0538_before_after_hug.jpg)
 
+**05:40  s16.** s16: final version 11
+
+[watch the clip](s16/0540_final.mp4)
+
+**05:42  s15.** s15: final version 6
+
+[watch the clip](s15/0542_final.mp4)
+
+**05:42  s15.** Scene 15: the valley folds itself up like a letter, ground engraved, moon inked
+
+![](s15/0542_q15.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

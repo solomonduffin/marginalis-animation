@@ -55,11 +55,11 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | | |
 |---|---|
 | Loudness of the whole film | -16.0 LUFS |
-| True peak | -2.77 dBTP, and -2.38 dBTP after AAC encoding |
-| Music, while sounding | -17.9 LUFS |
+| True peak | -2.20 dBTP, and -2.21 dBTP after AAC encoding |
+| Music, while sounding | -18.0 LUFS |
 | Effects, while sounding | -19.1 LUFS |
-| Beds, while sounding | -30.2 LUFS |
-| Cues | 1354, none failed |
+| Beds, while sounding | -30.3 LUFS |
+| Cues | 1357, none failed |
 | Unplanned holes | none |
 <!-- measured end -->
 
@@ -80,14 +80,16 @@ Written by the last full mix; the long version is out/audio/report.txt.
 11. **Low notes on small speakers.** The deep sounds in 09, 12 and 14 will not exist on a laptop.
 
 ## Known weak spots
-- Footsteps, needle, snail, puncture and throats are synthetic. A real sponge, card and needle recorded at a desk would be better.
-- The marching is one 11 second recording cut into steps.
-- 10 and 11 are the loudest and densest scenes. If the picture is as busy as the sound, take out the second bagpipe and the quarrel first.
+- **Nobody has heard it.** Every choice was made from measurements and from what the recordings are known to be.
+- Footsteps, needle, snail, puncture, breaths and throats are synthetic. A real sponge, card and needle recorded at a desk would be better.
+- The animal and human throats (02, 07, 10, 11, 18: growl, grunt, groan, laugh, cough) are the most likely to sound like a computer. The jokes work without them: take out `syn:throat`, `syn:laugh` and `syn:groan` first.
+- The marching in 08 is one 11 second recording cut into steps.
+- 10 and 11 are the densest scenes. If they feel like noise, take out the bagpipe of 10 first.
 - The two pipers and the street drums were recorded outdoors with people around them. No voices were found in the parts used, but only by looking at spectrograms.
-- `sfx_demons_scream` is titled "for Sinbad" and `drone_ominous_storm` mentions Paramount. The archive offers both as CC0; both are easy to replace.
+- `drone_ominous_storm` mentions Paramount in its title. The archive offers it as CC0; it is easy to replace.
+- A limiter holds down the hardest knocks, by about 7 dB at most (06 around 2 and 11, 10 around 15, 12 around 6). If those sound flat, lower the knock, not the ceiling.
+- About 80 quiet sounds are partly covered by others; `--check` lists them. They are meant as texture.
 - Wikimedia Commons refused more downloads, so a dozen recordings in research/sound_pending.jsonl are still missing. Nothing in the mix waits for them.
-- A limiter holds down the hardest knocks, by about 6 dB at most (08 where it lands, 06 around 12). If those sound flat, lower the knock, not the ceiling.
-- About 45 quiet sounds are partly covered by others; `--check` lists them. Most are meant as texture.
 
 ## Working with it
     python audio/mix.py              mixes the film, writes out/audio/mix.wav, stems and report.txt

@@ -84,6 +84,7 @@ All times below are SCREEN times.
 - The Fool stands 58 px higher in the locked shot 16.7 to 19.6, and his piece of the ball is a little smaller (.80 of his height), so that the whole folded half-ball is in the picture.
 - In the collapse (28.22 to 29.2) the last plaster picture of the wide shot (03077) stays; before, the old hands came back there.
 - 05:35, 24 December, MISTAKE of the builder: the director's final with the Marotte in the eye (done 05:35:27) was overwritten at 05:35:52 with a patched copy of the older final of 05:29, without the Marotte. No copy of it was left. The director renders it again from the same code (log `logs/s16_final_hinge2.log`, copy in `out/versions/s16_hinge/`). A video of `out/scenes/s16.mp4` dated 05:35:52 is the wrong one.
+- Final in place: 05:40:17, 708 frames, 29.5 s, with the Marotte from 21.8 to 23.7. First frame identical to the video before this round, last frame the same picture (only fine grain differs). Only `render.py` writes `out/scenes/s16.mp4`, never a copy or a patch.
 - Seen, not touched: the last frame of s15 and the first of this scene show the folded ball a little differently (some pleats further open). It was so before this round.
 - Plaster frames made by optical flow, not rendered: the odd ones of the first wings (11.4 to 12.4), of the hands opening (12.9 to 13.9) and of the slow parts up to 18.6 and after 26.4. Blinks, the close shot and the knot are all real.
 
