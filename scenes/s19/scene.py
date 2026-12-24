@@ -26,7 +26,7 @@ def draw(S,t):
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         P3=PT.s19(PT.T3); k=P['dist']/P3['dist']; f=2666.667/P3['dist']; win=(.5+(P['target'][0]-P3['target'][0])*f/1920,.5-(P['target'][1]-P3['target'][1])*f/1080,k)
         flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame']*(1+.30*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),flat=flat+(1-flat)*(.10+.06*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
-        a=flat; mx=lambda u,v:u+(v-u)*a; S.post.update(paper=mx(0.,.55),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
+        a=flat; mx=lambda u,v:u+(v-u)*a; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
     t3=min(t,PT.TEND); f=int(round(t3*24)); pg=None
     if t<13.3:
         S.camera(0,80,0,.4655)

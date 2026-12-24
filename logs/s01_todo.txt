@@ -1,3 +1,4 @@
-45 render.py s01 --preview
+20 scenes/s01/pages.py ivy assets/plates/s01/page_ivy.png
+60 render.py s01 --final
 3d s19 --a 264 --b 469 --step 2 --w 1600 --samples 32 --out out/frames3d/s19
 3d s19 --a 264 --b 469 --w 1600 --samples 32 --out out/frames3d/s19

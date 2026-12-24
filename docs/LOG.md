@@ -69,3 +69,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:13** Designed the shared pose FLOAT for the Fool (end of 04, start of 05). It replaces the arms-out pose that read as a cross.
 
 **21:16** Checked the joins between scenes in the draft film (12 of 18 have both sides): all flow except 16 to 17, where the page colour jumps. Note written. New tool tools/joins.py.
+
+**21:16** Correction to the last entry: 13 of 18 joins have both sides (not 12). Real count at 21:16: 15 scenes play (9 at final quality: 02 03 04 05 08 09 13 14 17), 4 are still slates (01 11 18 19).
