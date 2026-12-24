@@ -1920,6 +1920,16 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s10/0631_final.mp4)
 
+## 2026-12-24 09:00
+
+**09:32  s04.** s04: final version 12
+
+[watch the clip](s04/0932_final.mp4)
+
+**09:33  s04.** Scene 4: the ring takes the child's colour
+
+![](s04/0933_pk4.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

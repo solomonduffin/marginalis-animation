@@ -203,3 +203,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:29** 06:30 s16 final 06:28 approved and locked (decision 22.4 to 24.25 s). Robe part of the shared rig: red shoes, blue stocking like everywhere else (old one: robe_darkshoes.png); s10 final again, s08 s11 s12 pick it up.
 
 **06:31** 06:31 PAUSE for the usage limit. All agents stopped; docs/STATE.md says how to go on. Complete film: out/film/film.mp4 of 06:16.
+
+**09:31** 09:31 resumed after the pause
+
+**09:33** 09:35 s04 final 09:32 approved: close shot of the child losing its colour at the ring; match cut to s05 exact. 10-11 checked frame by frame: the shell rolls evenly through the cut. Seven interrupted repairs restarted (close.js), lock about 10:10.

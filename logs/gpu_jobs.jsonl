@@ -1129,3 +1129,4 @@
 {"at": "06:30:43", "label": "s15 final", "wait": 617.6, "run": 100.6, "setup": 0.7}
 {"at": "06:31:27", "label": "s10 final", "wait": 91.6, "run": 44.5, "setup": 2.4}
 {"at": "06:31:29", "label": "s15_pk frames", "wait": 292.3, "run": 1.9, "setup": 0.8}
+{"at": "09:32:28", "label": "s04 final", "wait": 0.0, "run": 15.1, "setup": 3.5}
