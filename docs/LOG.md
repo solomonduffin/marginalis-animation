@@ -83,3 +83,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:51** THREE FRESH CRITICS on the whole film (watch1). Beginning and end excellent, but the hero vanishes from 2:35 to 4:56. Checked their main claims in the picture: true. DECISION: one spine, 'the open hand' (docs/DIRECTION.md, THE SPINE): he wants to be seen; he refuses the angel's and the giant's hand; he folds his own home; he gives the Compass back; he chooses the margin. Crown stays on until 17, colour is lost only in 16, one tower, new lengths (film about 6:19). Notes written for 17 scenes.
 
 **21:56** Fool's shoulders rebuilt (brass pins from the Compass joint), slit behind the fist, robe over the arms. Live in the shared rig; old one in out/versions/fool_v2.
+
+**21:58** The Fool can open his hand: new forearms for both arms, in colour and as a drawing (from the salute arm of scene 02, same playing card).

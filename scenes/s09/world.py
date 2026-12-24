@@ -6,7 +6,7 @@ RB=1000.                                                           # radius of t
 def load(S):
     for n in ('d_black','d_face','d_band','d_sun','d_hours','d_stars','d_wheel','d_floor','p_sun','p_moon','p_half','p_half2','p_gear','p_red','dragon','crown','shaft',): setattr(S,'w_'+n,S.tex(A+n+'.png'))
     S.w_city_l=S.tex(A+'city_l_s.png'); S.w_city_r=S.tex(A+'city_r_s.png')
-    S.fool=Puppet(S,FD); S.c_A=S.tex('assets/cut/fool/compass/legA.png'); S.c_B=S.tex('assets/cut/fool/compass/legB.png'); S.c_J=S.tex('assets/cut/fool/compass/joint.png'); S.robe=S.tex(FD+'/robe.png')
+    S.fool=Puppet(S,FD); S.c_A=S.tex('assets/cut/fool/compass/legA.png'); S.c_B=S.tex('assets/cut/fool/compass/legB.png'); S.c_J=S.tex('assets/cut/fool/compass/joint.png'); S.cape=S.tex('assets/cut/s09/cape.png'); S.robe=S.tex(FD+'/robe.png')
 def ell(img,S,cx,cy,a,b,rot=0,n=40,shade=None,persp=.10,**k):
     """a paper disc lying on the ground"""
     g=np.linspace(-1,1,n); X,Y=np.meshgrid(g,g); r=math.radians(rot); c,s=math.cos(r),math.sin(r); U,V=X*c+Y*s,-X*s+Y*c; P=np.stack([cx+X*a*(1+persp*Y),cy+Y*b*(1+persp*Y*.5)],-1); uv=np.stack([U*.5+.5,V*.5+.5],-1); m=1.42 if rot%90 else 1.; 
@@ -52,8 +52,8 @@ def contact(S,x,y,w,h,a): S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-w/2,-
 def fool(S,t,x,y,h=340,pose=None,face='power',flip=True,wind=1.,dim=(1,1,1),seed=2,swap=None,rot=0,squash=1.,eyes=.9,show=('robe','crown'),cape=True,wdir=-1,**k):
     p=step(t); s=h/3130.; w=wind
     if cape:                                              # a second robe streams away from the shoulders in the wind
-        for i,(a,o,l) in enumerate(((52,.86,.80),(74,.72,.66))):
-            an=(a+7*w*math.sin(p*5.2+i*1.7))*(-wdir)*w; S.sprite(S.robe,x+wdir*4*s*30,y-h*.675,h=2568*1.03*s*l,rot=an,anchor=(.47,.03),tint=(.72*o*dim[0],.60*o*dim[1],.62*o*dim[2]),shadow=.4,shadow_off=(4,7),shadow_blur=9,wave=(46*w,900,-p*13+i*2,1),wave_pin='top',contrast=1.1)
+        for i,(a,o,l) in enumerate(((50,.90,.84),(76,.70,.72))):
+            an=(a+7*w*math.sin(p*5.2+i*1.7))*(-wdir)*w; S.sprite(S.cape,x+wdir*4*s*30,y-h*.675,h=2568*1.03*s*l,rot=an,flip=i==1,anchor=(.47 if i==0 else .53,.03),tint=(.72*o*dim[0],.60*o*dim[1],.62*o*dim[2]),shadow=.4,shadow_off=(4,7),shadow_blur=9,wave=(46*w,900,-p*13+i*2,1),wave_pin='top',contrast=1.1)
     return S.fool.draw(x,y,h,t=t,pose=add(dangle(t,1.+1.2*wind,1.5),pose or {}),face=face,flip=flip,show=show,seed=seed,swap=swap,rot=rot,squash=squash,shadow=.5,shadow_off=(5,8),shadow_blur=9,rim=.35,tint=dim,parts_fx=dict(robe=dict(wave=(26*w,760,-p*12,1),wave_pin='top'),eyes=dict(emit=eyes),crown=dict(glint=.5)),**k)
 # ------------------------------------------------ the compass
 CS=.112; HA=math.atan2(-2523,855)                                   # leg A: from its point up to the hinge

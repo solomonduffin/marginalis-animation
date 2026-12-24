@@ -901,3 +901,15 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:55  fool.** The robe now lies over his arms.
 
 ![](fool/2155_t_pose_pin_1.20.jpg)
+
+**21:56  s11.** The town besieged, final: the red sun comes up and even the houses open their eyes
+
+![](s11/2156_s11_final_15.7.jpg)
+
+**21:58  s06.** s06: final version 4
+
+[watch the clip](s06/2158_final.mp4)
+
+**21:58  fool.** The open hand: the gesture the whole film turns on. Left the king in colour, right the drawing he becomes.
+
+![](fool/2158_t_pose_open_1.20.jpg)

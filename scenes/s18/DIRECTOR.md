@@ -9,3 +9,4 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 6. The poet turning from gold to blue: hold 1 s longer and let him finish smelling the daisy. In the last wide shot the Fool in the margin looks up at the picture.
 7. In the repainted valley a grove and a stone gable grow out of the roof beams of the unfinished house: move or remove them (this picture is held).
 8. When creatures climb out at the start, the Fool holds out his open HAND to each: the same gesture the angel made to him.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for helping each creature out: the same gesture the angel made.

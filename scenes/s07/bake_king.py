@@ -58,3 +58,6 @@ P['robe']['img']='robe.png'
 P['armR']=dict(img='up.png',pivot=[130,130],z=7.6,parent='torso',at=[598,262],scale=1.); P['foreR']=dict(img='fore.png',pivot=[150,95],z=7.8,parent='armR',at=[130,530],scale=1.); P['handR']=dict(img='fist.png',pivot=[160,120],z=12,parent='foreR',at=[150,560],scale=.62)
 P['armL']=dict(img='upL.png',pivot=[130,130],z=7.6,parent='torso',at=[-6,318],scale=1.); P['foreL']=dict(img='foreL.png',pivot=[150,95],z=7.8,parent='armL',at=[130,530],scale=1.); P['handL']=dict(img='fistL.png',pivot=[160,120],z=12,parent='foreL',at=[150,560],scale=.62)
 json.dump(r,open(K_+'rig.json','w',encoding='utf-8')); print(list(P))
+# ---- the open hand: by the same card painter (cloisters_king_nooses, CC0), cut for scene 13
+import shutil; shutil.copy('assets/cut/s13/fool13/hand_open.png',K_+'open.png'); P['openR']=dict(img='open.png',pivot=[48,238],z=7.7,parent='foreR',at=[150,520],scale=.86,rest=125,grp='open')
+P['armL']['at']=[8,306]; json.dump(r,open(K_+'rig.json','w',encoding='utf-8'))

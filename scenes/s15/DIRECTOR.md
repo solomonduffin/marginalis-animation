@@ -3,3 +3,4 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 2. The empty plain is the cheapest picture in the film: 1.5 s at most. Painted ground with visible brushwork, a horizon with one or two real forms, shadows that belong to something, and the hanging wedges turned so that we see two faces from the start.
 3. The moon keeps rising through the cut from s14; it does not park.
 If 3D time is short, composite the Fool as a 2D puppet over the finished frames; keep the folding you have.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand reaching after the valley as it folds away.

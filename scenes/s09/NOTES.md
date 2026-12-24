@@ -4,6 +4,7 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 
 ## Files
 - `scene.py` timing and staging. `world.py` heavens, city, tower, Fool with streaming robes, compass. `macro.py` the dimple, the hole, the first rips (height field shader). `tear.py` the page as a real 3D sheet: eight cracks, seven sectors rolled back on the ring, vellum backs, light from below. `loose.py` leaves and stems that come unstitched.
+- `words.py` takes the words off the wheels, `cape.py` cuts the cape. Order: `prep.py`, `words.py`, `cape.py`.
 - `measure.py`, `centres.json`, `prep.py` cut the wheels (`prep.py SHEET.jpg` writes a contact sheet). `try.py` renders single test frames through the GPU queue.
 - Cuts: `assets/cut/s09/`. Plate: `assets/plates/s09/black_clean.jpg`.
 
@@ -15,6 +16,8 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - Shared: the Fool puppet, his compass, the page kit (vellum, ivy border, frame).
 
 ## Changes made to the scans
+- No readable words (`words.py`, run after `prep.py`; the lettered originals are kept in `assets/cut/s09/lettered/`). Month names on the calendar ring are covered with turned copies of number sectors of the same ring; the text round the gold face, on the hour wheel, the star map, the red floor wheel and the small planet wheels is painted out or covered. Numerals and single letters stay. The small star wheel at the far left still has its print, about 3 px high on screen.
+- The streaming cape (`cape.py`, `cape.png`) is one piece of the robe's own red cloth with its own ermine, not a copy of the robe.
 - `apian_black_rays` has a real red silk thread hanging across the disc. It is removed: painted out on the gold face, and covered with a turned copy of the same rays on the black. A faint dark stroke is left on the nose.
 - All discs are cut round with a slightly wobbling edge and a warm paper rim.
 
@@ -46,6 +49,9 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards
 - 17.6-21.2 seven curls, starting at 17.57, 17.79, 17.91, 18.23, 18.35, 18.72 and 18.92 (heavy, leathery); from 17.7 the whole page starts to crease; 18.3-22.0 leaves and stems pulled off (stitches popping, then a rush)
 - 20.9-22.3 his feet leave the floor (robe flapping hard); 21.7-22.86 everything swells to white
+
+## Shared with other scenes
+- The tower of the film: `assets/cut/s09/crown.png` (parapet), `shaft.png`, `d_floor.png` (red wheel on top); drawn by `world.tower()`. Do not rename.
 
 ## Weak spots
 - 17.1-18.3: the eight bright rips are drawn as torn, lifted skin, but in the first half second they can still remind one of lightning.

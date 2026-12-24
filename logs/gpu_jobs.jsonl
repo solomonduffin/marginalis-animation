@@ -276,3 +276,6 @@
 {"at": "21:53:46", "label": "t_pose_pin frames", "wait": 32.4, "run": 8.5, "setup": 7.8}
 {"at": "21:55:50", "label": "blender s16 hi", "wait": 865.9, "run": 123.3}
 {"at": "21:55:54", "label": "t_pose_pin frames", "wait": 86.1, "run": 4.2, "setup": 3.7}
+{"at": "21:56:22", "label": "s11 final", "wait": 936.8, "run": 27.7, "setup": 3.8}
+{"at": "21:58:10", "label": "s06 final", "wait": 809.9, "run": 108.6, "setup": 2.7}
+{"at": "21:58:17", "label": "t_pose_open frames", "wait": 13.9, "run": 6.1, "setup": 5.1}

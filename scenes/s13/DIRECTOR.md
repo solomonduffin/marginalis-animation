@@ -4,3 +4,4 @@ From the director, 21:37, after watching the final. The gold rings on moving lap
 NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
 2. LENGTH 22.0 s. The refusal is the moral centre of the film and takes half a second. He measures her hand with the Compass; draws the circle round himself over 1.0 s; the closed circle with her hand still open holds 0.75 s, camera locked; only then he drifts up. After he has gone hold on her open hand and the gap in the ring 1.0 s, her face turning after him. He is small and alone against the sun.
 3. The crown stays on his cap (show includes 'crown').
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand when he almost takes the angel's hand, then pulls it back and measures with the Compass instead.

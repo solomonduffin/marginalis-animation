@@ -44,7 +44,7 @@ def torn(m,d,seed):
     w=6+5*noise(*d.shape,9,seed); k=np.clip(d*Q*.8+.5,0,1); e=np.clip((w-d)/2.,0,1)*(m[...,3]>.5); fib=.84+.2*noise(*d.shape,3,seed+1); m=m.copy(); a=m[...,3:]; m[...,:3]=m[...,:3]*(1-e[...,None])+np.array([.93,.87,.74])*fib[...,None]*e[...,None]*a; cr=np.exp(-((d-w-3)/3.)**2)[...,None]; m[...,:3]*=1-.38*cr; return m*k[...,None]
 def jag(x,pts,seed,amp=1.):
     """a height line through points, with steps like broken masonry"""
-    px,py=zip(*pts); base=np.interp(x,px,py); st=np.floor(noise(1,x.shape[1],40*Q/2,seed)[0]*5)*9*amp; return base+st[None]+(noise(1,x.shape[1],9,seed+3)[0]*8)[None]
+    px,py=zip(*pts); base=np.interp(x,px,py); st=np.floor(noise(1,x.shape[1],40*Q/2,seed)[0]*5)*9*amp; return base+st[None]+(noise(1,x.shape[1],22,seed+3)[0]*9)[None]
 def tower():
     x,y=grid(); cr=pm('assets/cut/s09/crown.png'); sh=pm('assets/cut/s09/shaft.png'); fl=pm('assets/cut/s09/d_floor.png'); warm=np.array([1.0,.90,.74],np.float32)
     # front: shaft, parapet
@@ -55,16 +55,16 @@ def tower():
     front=over(body,torn(cap,d1,31))
     # cracks running down from the break
     im=np.zeros(x.shape,np.uint8); r=np.random.default_rng(8)
-    for sx,sy,n in((60,150,9),(170,170,11),(-30,100,8)):
+    for sx,sy,n in((60,150,20),(170,170,24),(-24,70,18)):
         P=[(sx,sy)]
-        for i in range(n): P.append((P[-1][0]+r.uniform(-16,16),P[-1][1]+r.uniform(12,26)))
-        for i in range(n): cv2.line(im,tuple(int(c) for c in((P[i][0]-X0)*Q,(P[i][1]-Y0)*Q)),tuple(int(c) for c in((P[i+1][0]-X0)*Q,(P[i+1][1]-Y0)*Q)),255,max(1,int(7*(1-i/n))),cv2.LINE_AA)
+        for i in range(n): P.append((P[-1][0]+r.uniform(-9,9),P[-1][1]+r.uniform(5,13)))
+        for i in range(n): cv2.line(im,tuple(int(c) for c in((P[i][0]-X0)*Q,(P[i][1]-Y0)*Q)),tuple(int(c) for c in((P[i+1][0]-X0)*Q,(P[i+1][1]-Y0)*Q)),255,max(1,int(4.6*(1-i/n))),cv2.LINE_AA)
     cz=(im/255.)[...,None]*front[...,3:]; front[...,:3]*=1-.86*cz; front[...,:3]*=warm; g=np.clip((y-300)/300,0,1)[...,None]; front[...,:3]*=1-.45*g
     # back: wall behind, the wheel as a floor
     bw,_,_=cyl(cr,268,78,-6,62,0.,.30,False,.40); d2=np.where(x<70,40,40-(x-70)*1.1+26*(noise(*x.shape,30,12)-.5)); d2=np.minimum(d2,y-jag(x,[(-330,-200),(0,-200),(40,-120),(110,-80),(330,-20)],14)); bw=torn(bw,d2,41); bw[...,:3]*=.62
     R=.765; xx,yy=x/252,(y+0)/74; rr=np.hypot(xx,yy); H=fl.shape[0]; f=cv2.remap(fl,((xx*R*.5+.5)*H).astype(np.float32),((yy*R*.5+.5)*H).astype(np.float32),cv2.INTER_AREA); f*=(rr<=1)[...,None]; d3=(205-x)*.9+34*(noise(*x.shape,46,51)-.5)+16*(noise(*x.shape,14,52)-.5); f=torn(f,d3,61); f[...,:3]*=np.array([.98,.86,.72])
-    # shadow on the floor from the back wall
-    back=over(bw,f); back[...,:3]*=warm
+    # the thickness of the tower under the wheel: dark stone, seen where the parapet is gone
+    un,_,_=cyl(br,250,74,190,190,0.,.45,True,.45); un=torn(un,d3+6,63); un[...,:3]*=(.50-.22*np.clip(y/200,0,1))[...,None]; f[...,:3]*=(1-.5*np.exp(-np.clip(1-rr,0,1)/.035)*(yy>0))[...,None]; back=over(over(bw,un),f); back[...,:3]*=warm
     # fallen stones: pieces of the same wall
     for (cx,cy,s,a,sx,sy) in((118,30,1.,20,360,300),(150,8,.8,-30,250,200),(86,46,.6,50,700,320),(-150,38,.55,12,980,300),(176,40,.7,75,420,330)):
         t=cr[sy:sy+90,sx:sx+110].copy(); h_,w_=t.shape[:2]; m=np.zeros((h_,w_),np.uint8); P=np.array([(8,20),(40,4),(96,12),(106,50),(80,84),(26,82),(4,54)]); cv2.fillPoly(m,[P.astype(np.int32)],255,cv2.LINE_AA); t*=(m/255.)[...,None]; ed=cv2.dilate(m,np.ones((3,3)))-cv2.erode(m,np.ones((7,7))); t[...,:3]*=(1-.75*ed/255.)[...,None]; ss=s*Q*.42; M=cv2.getRotationMatrix2D((w_/2,h_/2),a,ss); M[0,2]+=(cx-X0)*Q-w_/2; M[1,2]+=(cy-Y0)*Q-h_/2; o=cv2.warpAffine(t,M,(x.shape[1],x.shape[0]),flags=cv2.INTER_LINEAR); sd=cv2.warpAffine(o[...,3],np.float32([[1,0,-7],[0,1,9]]),(x.shape[1],x.shape[0])); sd=cv2.GaussianBlur(sd,(0,0),4)*.6*back[...,3]; back[...,:3]*=(1-sd)[...,None]; o[...,:3]*=warm*np.linspace(1.05,.8,1); back=over(back,o)

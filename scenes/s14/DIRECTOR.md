@@ -5,3 +5,4 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 4. The pale ball at the end keeps rising slowly through the cut into s15; it must not park.
 5. If you can: the Marotte hops along the green strip among the little people, under one second.
 Everything else is magnificent. Do not touch the gods.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand held up to the giant palm.

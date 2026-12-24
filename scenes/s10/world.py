@@ -10,9 +10,9 @@ RIFT='''
 uniform vec2 c; uniform float r,white,pw;
 vec4 image(vec2 p){ vec2 q=(vec2(p.x*540.,-p.y*540.)-c)/r; float d=length(q); float a=atan(q.y,q.x); float t=T;
  float f1=fbm(q*1.5+vec2(0.,t*.13)); float f2=fbm(q*2.6+vec2(4.-t*.17,f1*2.)); 
- vec3 W=vec3(1.03,.99,1.10),V=vec3(.55,.34,1.03),D=vec3(.22,.09,.62),Cy=vec3(.24,.86,1.04),K=vec3(1.06,.30,.74);
- vec3 o=mix(W,V,smoothstep(.04,.86,d+.35*(f1-.5))); o=mix(o,D,smoothstep(.85,1.75,d+.3*(f2-.5)));
- o=mix(o,Cy,.62*smoothstep(.50,.72,f1+.12*sin(a*2.+t*.5))*smoothstep(.12,.7,d)); o=mix(o,K,.55*smoothstep(.52,.74,f2)*smoothstep(.15,.8,d));
+ vec3 W=vec3(1.03,.99,1.10),V=vec3(.42,.19,1.04),D=vec3(.25,.06,.80),Cy=vec3(.06,.80,1.05),K=vec3(1.12,.16,.68);
+ vec3 o=mix(W,V,smoothstep(.05,.52,d+.28*(f1-.5))); o=mix(o,D,smoothstep(.85,1.75,d+.3*(f2-.5)));
+ o=mix(o,Cy,.90*smoothstep(.44,.62,f1+.13*sin(a*2.+t*.5))*smoothstep(.14,.52,d)); o=mix(o,K,.92*smoothstep(.46,.64,f2+.09*sin(a*3.-t*.4))*smoothstep(.16,.55,d));
  // two sets of drawn rings that cross: moire, the way an engraver would show light
  float w1=.5+.5*sin(62.*(length(q-vec2(.10*sin(t*.5),.07*cos(t*.4)))+.05*f1)-t*5.); float w2=.5+.5*sin(62.*(length(q+vec2(.11*cos(t*.37),.08*sin(t*.46)))+.05*f2)-t*4.2); float m=w1*w2; float ln=smoothstep(.30,.0,w1)*.5+smoothstep(.30,.0,w2)*.5;
  float k=smoothstep(.06,.55,d); o=mix(o,o*vec3(.60,.50,.90),ln*.42*k); o+=vec3(.95,.92,1.05)*smoothstep(.72,1.,m)*.26*k;
