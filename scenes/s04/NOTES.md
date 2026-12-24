@@ -1,12 +1,28 @@
 # s04 THE RELIC, 20 s
 
+## Last round, 24 December, 04:35 to 05:10 (holds over older lines below)
+- **One pair of arms in the whole scene.** Close shots (motley2, motley2s, motley2g): bake_arm.py, the fist of the card painter with a wrist, growing out of the forearm sleeve with the rope cuff. Wide shots (motley_w): the same drawings, bake_wide.py, with the dark ink edge the small figure has. Lengths and angles are those of the shared rig of 01:24, so FLOAT in the last frame is FLOAT in s05 (fist 3 to 4 px further out). The gold cuff that read as letters is gone everywhere.
+- Order of the bakes: bake_touch, bake_clutch, bake_eyes, bake_arm, bake_wide, bake_wear. bake_fist.py is no longer used.
+- Groups of motley_w: `openL` long reaching arm with open hand (climb and lift-off), `openS` short arm with open hand (from the ring to 18.125), without a group the hand is a fist: it closes at 18.125, when the compass pulls.
+- 2.625-3.875: he holds the stick upright beside him, so that her face and his fist are in the picture.
+- 5.875-6.375, the climb: his hand lies on the top of the first finger in all three poses (solve_climb.py), a foot pushes against the stone.
+- 6.5-9.5: masonry behind his hand instead of a black hole.
+- 9.5 he stands on the knuckle, 9.625 his knees give, 9.75 he is off it.
+- 9.5-12.75: the camera goes left, so ring and painted ones fill the picture. After the ring is lit the stone hand and the right wall sink into the dark; in the last wide roots hang across the finger. In the floor shot the hand is still seen.
+- 11.5-11.9: he looks after the falling stick, his empty hand still open to that side.
+- The ragged shadow between the back wall and the pier (bake_wear.py) replaces the ruled edge.
+- 15.5-16.5: the orange comes as firelight from below left, over the wall first; no more switch.
+- 16.4: the violet light falls on his cheek and wipes off the grin; 16.625 the crystal unfolds (now flat washes with pen lines, `folded()`), then only the one eye moves.
+- 18.875: the ring springs outward and takes the child in; it throws up its arms, then hides its eyes, then looks.
+- The ring line has breaks, swells and sparks of gold leaf. In the face shot it is off centre, no halo.
+
 ## Sources (all cleared for film in research/sources/architecture.jsonl)
 - `ruin_piranesi_maecenas_vault` (CC0, Art Institute of Chicago): the whole room, cut into far wall, right wall, left wall and floor. Piranesi's little people and lettering were removed.
 - `ruin_piranesi_apollo` (CC0): the big column. `column_piranesi_severus` (CC0): drum and block.
 - `hand_constantine_thumb` (public domain, Musei Capitolini): the stone hand. It is relit and redrawn as an engraving (bake_hand.py), so it belongs to the same print as the walls.
 - Marotte, compasses: shared cast, unchanged. Fool: the shared rig with redrawn joints (bake_fool.py writes assets/cut/s04/motley): whole blue sleeve with a round shoulder cap, stitched seam and gold button; soft elbow; a slit in the hanging sleeve for the hand; feathers of cap and hood run into each other; a second pair of shoes that stand flat (`show='flat'`).
 - Painted figures and hand stencils: my own drawing (bake_figs.py). Rock art scans were looked at only. No Wandjina, no copied figure.
-- Close shots: open hand and forearm from the card painter (`cloisters_king_nooses`, `cloisters_knave_tethers`, CC0, cut for s13); the right fist, the clutching painted hand and the eye are my own drawing (bake_fist.py, bake_clutch.py).
+- Close and wide shots: open hand and forearms from the card painter (`cloisters_king_nooses`, `cloisters_knave_tethers`, CC0, cut for s13); the fist is the one on the Fool's own card, lines traced once more (bake_arm.py); the clutching painted hand and the eye are my own drawing (bake_clutch.py).
 - Roots, pebbles, light, ring: drawn by code.
 
 ## Decisions
@@ -18,13 +34,13 @@
 - Clock: from 9.5 to 13.875 the functions run on t - 0.875 (`SH`). The face (13.875-17.75) has its own clock `cclock()`; its poses are in `cpose()`. The last wide (17.75-20) runs on real time. The climb leaves out two resting poses (`climb()`).
 - The compasses draw the circle: 9.5-9.75 they swing out of the stone fist round their glowing point, plant the other leg in the middle, walk round 9.75-11.175, now CLOCKWISE (the other way they stood upright like a letter A). Smooth 24 fps, because the power moves them. Then the stick falls (11.5), two poses later they come to his hand (11.75-12.375).
 - 11.125 he curls up, 11.25 opens into FLOAT on the snap.
-- The face, 13.875-17.75: both arms go up beside the head. The left one is the open hand of the shared rig (`openL`), the right one holds the compasses. 'mad' for 15.625-16.375 only (6 poses).
+- The face, 13.875-17.75: both arms go up beside the head, one open hand, one fist with the compasses. 'mad' for 15.625-16.375 only (6 poses).
 - The crystal, 16.625-17.425 (0.8 s, one size). His face is still from 16.5 on (sad brows, wobbling mouth). Only the ringed eye at screen right moves: half way at 16.75, down to the crystal 16.875-17.375, back at 17.5 (bake_eyes.py). The cheek on that side, the sleeve and the coat turn violet as long as it is there.
-- 17.75-20, the last wide, 2.25 s: 18.0-18.5 the compass jerks his arm, the ring tightens, he looks at his own hand; the painted ones hide their faces and then peep. 19.0 he smiles again. Sway is 0 from 19.625: the last frame is plain FLOAT.
+- 17.75-20, the last wide, 2.25 s: 18.0-18.5 the compass jerks his arm, the ring tightens, he looks at his own hand; 18.375-18.75 the painted ones hide their faces one by one; 18.875 the ring springs out over the child; 19.0-19.375 they peep. Sway is 0 from 19.625: the last frame is plain FLOAT.
 - Daylight on the small Fool (0-6.5 s) and in the closer shot: `daylight()` paints the whole puppet as one sheet, dark on the side away from the hole in the roof, and lays his real outline as a shadow on the floor, down to the left. A pool of daylight lies on the floor so that the shadow is seen.
 - Sharpness: the engravings are read softer (`SOFT`), post sharpen is off. Measured: fine detail .061-.073 of the local tone, was .10-.126; the neighbours have .04-.05.
 - Gold light on puppets goes through `solid()`: one sheet, so no joint shines through another.
-- The small Fool of the wide shots is motley_w (dark ink edge), tinted by the room; the close ones use motley2 (whole shoulder, open hand, sleeve that can be pulled). bake_touch.py first, then `bake_clutch.py 165,215 320,-235 check.jpg`, then `bake_fist.py`. In the wide shots he has the same bare left hand (`openL`) from 5.625 up to the cut to the last wide (17.75); there he has the tasselled sleeve that s05 starts with. solve_touch.py finds the angles of the reaching arm.
+- The small Fool of the wide shots is motley_w (dark ink edge), tinted by the room; the close ones use motley2s (stick) and motley2g (compass). solve_touch.py finds the angles of the reaching arm.
 - Steps are measured with the puppet (path()), so the standing foot does not slide. `posecheck.py` draws poses on the CPU. `reach.py` solves the touch.
 
 ## Sound cues
@@ -78,7 +94,11 @@
 ## Weak spots
 - 0-2.6 s: he is still small in the wide shot.
 - 1-5.5 s: his shadow on the floor is clear at 2.25 and 5.25; in between the dark plants printed in the Piranesi floor break it up. At 4.5-5.0 his chest is only a little darker on the far side; the arm and leg are clearly dark.
-- 17.75: at the cut his left arm changes from the open hand (face shot) to the tasselled sleeve, because s05 starts with the sleeve.
-- 9.5-10.5: compass, stick and Fool are small and cross the painted ones.
+- 18.125: his open left hand becomes a fist in one pose (s05 starts with the fist).
+- 9.75-11.0: compass, stick and Fool still cross each other for some poses.
+- 6.0-6.4: he is small and his feet leave the picture at the bottom.
+- 12.625 to 12.75: the stick is small in one shot and huge in the next.
 - At 11.1 and 12.0 the compass stands upright for one pose.
-- Old versions: out/versions/s04_r3 (00:10, before the shadows and the raised blue arm), out/versions/s04_r1, out/versions/s04_dir2 (21 s, video and code).
+- Old versions: out/versions/s04_last0 (04:36, video of 01:04 and the code as found), out/versions/s04_r3 (00:10, before the shadows and the raised blue arm), out/versions/s04_r1, out/versions/s04_dir2 (21 s, video and code).
+
+MOVED: none. All times in the table of sound cues are as before.

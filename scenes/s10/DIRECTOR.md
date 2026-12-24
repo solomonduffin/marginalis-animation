@@ -24,3 +24,8 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+1. He gives one clear order at 1.6 to 3.6 s: the open palm, HALT; a hare walks straight past it. (If the hare is already there: make the palm readable.)
+2. Hold the trumpeter's puff 0.4 s longer and push the second row behind him back.
+3. If scene 9 ends with the Compass in his hand, keep your start.

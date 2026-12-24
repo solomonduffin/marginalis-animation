@@ -165,7 +165,7 @@ def fool(p,t):
     elif 16.75<=p<17.0: o['view']='turn'; o['head']='front'; o['cflip']=False; o['c']=pick(p,[(16.75,1.15),(16.875,.9)]); o['swap']=dict(eyes='gold',brows='up',mouth='flat'); o['pose']=dict(torso=pick(p,[(16.75,4),(16.875,-3)]),neck=pick(p,[(16.75,(2,2,2)),(16.875,(-7,-6,8))]),earL=-10,earR=14); turned(o,o['pose'],p)
     elif 17.0<=p<LEAVE:
         q=dict({k:v for k,v in SIT0.items() if k[:3] not in('arm','for')}); o['view']='emb'; o['pose']=q; o['head']='front'; o['crown']=False; o['cflip']=False; br=math.sin(p*1.5)
-        L=pick(p,[(17.,'open'),(21.125,'hug')]); Rr=pick(p,[(17.,'open'),(21.25,'hug'),(HAIL,'open'),(HAIL+.75,'card')]); o['arms']=('armL',)+(('foreL','handL') if L=='hug' else ('foreLo',))+('armR',)+dict(open=('foreRo','flank'),hug=('foreRh','handRh','flank'),card=('foreR','handR'))[Rr]
+        L=pick(p,[(17.,'open'),(21.125,'hug')]); Rr=pick(p,[(17.,'open'),(21.25,'hug'),(HAIL,'open'),(HAIL+.75,'card')]); o['arms']=('armL',)+(('foreL','handL') if L=='hug' else ('foreLo',))+('armR',)+dict(open=('foreRo','flank'),hug=('foreRh','handRh','flank'),card=('foreR','handR','flank'))[Rr]
         q['torso']=pick(p,[(17.,3),(17.125,-5),(17.875,-6),(18.,-3),(18.125,2),(18.375,8),(18.5,6),(18.625,-7),(18.75,-10),(19.0,-9),(19.125,7),(19.25,4),(19.5,0),(20.0,-3),(20.25,1),(20.375,4),(20.5,5),(20.625,-2),(20.75,-4),(21.125,8),(21.25,12),(21.375,-7),(21.5,-5),(25.875,-1),(26.,2),(26.25,-1),(26.625,-3)])+.5*br
         q['neck']=pick(p,[(17.,(2,2,6)),(17.125,(-7,-6,8)),(18.,(-8,-6,6)),(18.125,(2,4,0)),(18.5,(-4,0,4)),(18.625,(-12,-10,12)),(18.875,(-15,-12,14)),(19.125,(6,8,-4)),(19.25,(0,2,2)),(19.5,(-6,-4,4)),(20.,(-12,-8,10)),(20.25,(-4,-2,4)),(20.5,(3,2,-2)),(20.75,(-6,-6,2)),(21.125,(7,6,-4)),(21.25,(4,2,2)),(21.375,(-15,-10,17)),(21.5,(-12,-8,14)),(25.875,(2,2,8)),(26.,(-3,8,2,-1,1)),(26.125,(3,14,-2,-1,1)),(26.25,(0,12,2,-1,1)),(HAIL+.5,(-3,14,2,-1,1)),(HAIL+.625,(-4,0,12)),(26.875,(-13,-8,13))]); o['cflip']=26.<=p<HAIL+.625
         if p>=26.75 and p<27.25: o['jog']=1
@@ -190,7 +190,7 @@ def fool(p,t):
     if p>=LEAVE:
         q=dict(SIT0); o['view']='sit'; o['pose']=q; o['head']='front'; o['crown']=False; o['cflip']=False
         OPEN=dict(armL=(30,46,0),foreL=22,armR=-34,foreR=-14,torso=2,neck=(-2,0,6)); HOLD=dict(armL=(-13,0,0),foreL=-44,armR=16,foreR=66,torso=-4,neck=(-13,-8,14))
-        if p<LEAVE+LETGO: o['view']='emb'; o['arms']=('armL',)+(('foreL','handL') if p<LEAVE+LIFT else ('foreLo',))+('armR','foreR','handR')
+        if p<LEAVE+LETGO: o['view']='emb'; o['arms']=('armL',)+(('foreL','handL') if p<LEAVE+LIFT else ('foreLo',))+('armR','foreR','handR','flank')
         a=pick(p,[(20.25,.55),(20.375,.9),(20.5,1.),(21.125,.8),(21.25,.35),(21.375,-.06),(21.5,.0)])
         for k in OPEN: q[k]=tuple(lerp(h,w,a) for h,w in zip(HOLD[k],OPEN[k])) if isinstance(OPEN[k],tuple) else lerp(HOLD[k],OPEN[k],a)
         if 21.125<=p<21.375: q['torso']+=5; q['neck']=(q['neck'][0]+6,6,q['neck'][2]-4)        # the bump
@@ -209,7 +209,7 @@ def fool(p,t):
                 for k,v in dict(armL=pick(p,[(LEAVE+.5,53),(LEAVE+.75,56),(28.375,66),(28.5,61),(28.625,63)]),foreL=pick(p,[(LEAVE+.5,52),(LEAVE+.75,56),(28.375,50),(28.5,58),(28.625,55)]),armR=10,foreR=pick(p,[(LEAVE,68),(LEAVE+.125,58)]),torso=pick(p,[(LEAVE,-2),(LEAVE+.125,-6),(LEAVE+.25,-7),(LEAVE+LIFT,-4),(LEAVE+.5,-2),(28.0,0),(28.375,-5),(28.5,-3)])).items(): q[k]=v
                 i=round((p-LEAVE)*8)
                 if i<3: _F.reach(q,p,'foreL',at(q,p,'seat',((800,1452),(610,1392),(520,1552))[i]),CARRYRO[i])
-                elif p<LEAVE+LETGO: _F.reach(q,p,'foreLo',at(q,p,'seat',((360,1500),(330,1390))[i-3]))          # and opens his hand
+                elif p<LEAVE+LETGO: _F.reach(q,p,'foreLo',at(q,p,'seat',((506,1536),(352,1400))[i-3]))          # and opens his hand
         o['swap']=dict(eyes=e,brows=b,mouth=m)
     return o
 ON=next(i/8 for i in range(8*24,8*26) if tau(i/8)>1.02)
@@ -280,6 +280,13 @@ def silk(S,t,p,o,m):
     pts=[a]+[(lerp(a[0],h1[0],v),lerp(a[1],h1[1],v)+(sag if not tight else vib)*math.sin(math.pi*v)) for v in(.17,.33,.5,.67,.83)]+[h1]
     wv=wind(t); q=[(lerp(h1[0],h2[0],v),lerp(h1[1],h2[1],v)+(1-u)*34*math.sin(math.pi*v)) for v in(.33,.66)]+[h2]; tl=[(h2[0]+L*u*.98,h2[1]-10*u*L/90+(9+4*wv)*math.sin(L*.045-t*5.5)*L/110) for L in(24,48,72,96,120,146)]
     thread(S,pts+q+tl,width=w,shadow=.42)
+def fists(S,t,p,o,kw,tint=(1.,1.,1.)):
+    """the thread runs THROUGH his closed hands: the fists once more, over it"""
+    F=S.F; n=[h for h,t0 in(('handR',27.),('handL',LEAVE+LETGO)) if p>=t0]
+    if not n: return
+    M=F.M
+    with S.group(keep=True) as g: F.draw(o['view'],'col',o['pose'],t,hide=[k for k in F.p[o['view'],'col'].parts if k not in n],**{**kw,'arms':None})
+    F.M=M; S.layer(g,tint=tint)
 # ================================================================ drawing
 def setup(S):
     S.W=World(S); S.F=globals()['_F']=Fool(S); S.M=Puppet(S,A+'marotte')
@@ -309,6 +316,6 @@ def draw(S,t):
             else: S.layer(L[0]); mar(); S.layer(L[1])
             cp=crownpos(p)
             if cp: S.sprite(S.F.crown,cp[0],cp[1],w=519*.80*K*cp[3],rot=cp[2],shadow=.25*(cp[3]>.95),tint=(cp[3]**1.6,)*3)
-        S.W.page(t,U,soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),**mood(t)); others(S,t,p); mt=ramp(t,TOUCH,24.); S.layer(U,tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night']))*(1-.10*(ramp(t,12.7,14.4)-ramp(t,15.2,17.5))) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))))
-        silk(S,t,p,o,m)
+        S.W.page(t,U,soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),**mood(t)); others(S,t,p); mt=ramp(t,TOUCH,24.); tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night']))*(1-.10*(ramp(t,12.7,14.4)-ramp(t,15.2,17.5))) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))); S.layer(U,tint=tint)
+        silk(S,t,p,o,m); fists(S,t,p,o,kw,tint)
     S.W.fibres(t,wind=.75+.25*wind(t),op=ramp(zm,.55,1.1) if t>3.7 else ramp(zm,.28,.85)); S.W.dust(t,ramp(t,2.8,4.2))

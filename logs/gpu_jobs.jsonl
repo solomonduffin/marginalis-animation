@@ -877,3 +877,22 @@
 {"at": "04:49:35", "label": "s17_b frames", "wait": 54.0, "run": 5.3, "setup": 3.0}
 {"at": "04:49:38", "label": "s04_L2 frames", "wait": 46.1, "run": 3.3, "setup": 2.1}
 {"at": "04:49:41", "label": "s13_e frames", "wait": 29.9, "run": 2.5, "setup": 0.7}
+{"at": "04:50:08", "label": "s05 frames", "wait": 23.3, "run": 27.3, "setup": 2.7}
+{"at": "04:50:11", "label": "s08 frames", "wait": 43.1, "run": 2.7, "setup": 1.2}
+{"at": "04:50:16", "label": "s11_n frames", "wait": 38.1, "run": 4.7, "setup": 2.5}
+{"at": "04:50:27", "label": "s14 frames", "wait": 38.4, "run": 11.1, "setup": 7.8}
+{"at": "04:50:31", "label": "s04_L2 frames", "wait": 46.2, "run": 3.6, "setup": 2.3}
+{"at": "04:50:39", "label": "s18_n5 frames", "wait": 33.2, "run": 8.3, "setup": 5.9}
+{"at": "04:50:44", "label": "s16_n2 frames", "wait": 34.4, "run": 4.8, "setup": 2.0}
+{"at": "04:50:47", "label": "s04_L2 frames", "wait": 11.2, "run": 3.2, "setup": 1.9}
+{"at": "04:52:36", "label": "blender s16 hi", "wait": 224.0, "run": 108.8}
+{"at": "04:52:39", "label": "s04_L2 frames", "wait": 107.1, "run": 2.7, "setup": 1.8}
+{"at": "04:52:47", "label": "s14 frames", "wait": 101.9, "run": 7.9, "setup": 5.9}
+{"at": "04:52:51", "label": "s11_n frames", "wait": 88.3, "run": 3.5, "setup": 2.1}
+{"at": "04:52:57", "label": "s09_try frames", "wait": 81.4, "run": 5.8}
+{"at": "04:53:03", "label": "s18_n6 frames", "wait": 83.5, "run": 6.8, "setup": 5.1}
+{"at": "04:53:10", "label": "s05 frames", "wait": 58.2, "run": 6.6, "setup": 2.4}
+{"at": "04:53:12", "label": "s04_L3 frames", "wait": 55.7, "run": 2.3, "setup": 1.7}
+{"at": "04:53:16", "label": "s17_d frames", "wait": 24.9, "run": 3.5, "setup": 2.2}
+{"at": "04:53:24", "label": "s14 frames", "wait": 16.6, "run": 7.5, "setup": 6.3}
+{"at": "04:54:52", "label": "s15 final", "wait": 316.9, "run": 88.2, "setup": 0.4}

@@ -19,3 +19,9 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 04:49.
 The seam in the lower margin is CLOSED (red zigzag, puckered paper, the daisy; no black hole). Scene 18 is repairing it now; when its new final is there, take over the same page and render once more.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+1. One glance: while we are close to him, the man with the daisy (or a hare) turns the head to him for 0.8 s, and he lifts the needle in greeting. He is seen at last, by one.
+2. In the last view of the page the painted snail is GONE from its place; a thin shining trail leads off the edge. Then the living snail on the table is understood.
+3. The pink flare on the thread looks like a stock light effect: a small warm glint without beams, or a few cut-paper gold rays.
+4. The candle burns 1 s longer after the snail has lifted its eyes; take it from the black at the end. Same length.

@@ -140,7 +140,7 @@ def leg_sprite(S,img,J,tip,pv,tp,**k):
     """one leg: from the joint to its point, a third broader than the scan, so that it still reads from afar"""
     s=FH/3130; W=1.34; v=np.subtract(tp,pv).astype(float); l=np.hypot(*v); w=v*(W,1.); f=l/np.hypot(*w); a=math.degrees(math.atan2(tip[1]-J[1],tip[0]-J[0])-math.atan2(w[1],w[0])); S.sprite_m(img,mat(J[0],J[1],a,s*W*f,s*f,pv[0],pv[1]),**k)
 def divider(S,J,A,B,lum):
-    K=.4415; fx=dict(tint=(.70*lum[0],.60*lum[1],.50*lum[2]),contrast=1.15,shadow=.8,shadow_off=(-4,8),shadow_blur=6,rim=.5); a,b,c=S.pp['div']
+    K=.4415; fx=dict(tint=(.74*lum[0],.65*lum[1],.55*lum[2]),contrast=1.15,shadow=.8,shadow_off=(-4,8),shadow_blur=6,rim=.5); a,b,c=S.pp['div']
     leg_sprite(S,a,J,A,(871*K,52*K),(8*K,2579*K),**fx); leg_sprite(S,b,J,B,(78*K,-52*K),(943*K,2454*K),**fx); s=FH/3130*1.15; S.sprite_m(c,mat(J[0],J[1],0,s,s,144*K,129*K),**fx)
 # ---- the Fool, pose by pose (native angles: he faces left; 'f' 1 = turned to the hand with his open hand towards it, 0 = turned so that the Compass is towards it)
 def P_(x,f,face,swap=None,dy=0,**po): return dict(x=x,f=f,face=face,swap=swap or {},dy=dy,po=po)
@@ -154,11 +154,13 @@ KEY=[(0.000,P_(-520,1,'shock',torso=7,head=12,crest=18,armL=70,foreLo=70,armR=-3
      (2.375,P_(-418,1,'happy',torso=-11,head=8,crest=-12,armL=66,foreLo=22,armR=-10,foreR=-12,h_compass=8,legL=22,shinL=-12,legR=-22,shinR=8)),      # his open hand, almost there
      (2.750,P_(-422,1,'curious',{'eyes':'right'},torso=-7,head=-2,crest=-4,armL=54,foreLo=34,armR=-56,foreR=-46,h_compass=44,legL=20,shinL=-12,legR=-20,shinR=8)),   # but the other hand holds the Compass
      (3.125,P_(-372,0,'curious',torso=3,head=3,crest=6,armR=-96,foreR=-22,h_compass=96,armL=22,foreL=14,legL=14,legR=-18,shinR=10)),        # he turns: the Compass goes where the hand was going
+     (3.250,P_(-304,0,'concentrate',torso=6,head=7,crest=-8,armR=-90,foreR=-14,h_compass=90,armL=2,foreL=24,legL=26,shinL=-14,legR=-28,shinR=16)),             # one long step to the finger
      (3.375,P_(0,0,'concentrate',torso=8,head=10,crest=10,foreR=0,armL=-14,foreL=30,legL=16,legR=-22,shinR=12)),                             # FIRST TRY: one point on the near end of the nail, the other ...
      (3.500,P_(0,0,'concentrate',torso=9,head=12,crest=4,foreR=0,armL=-6,foreL=34,legL=16,legR=-22,shinR=12)),
      (3.625,P_(0,0,'worry',torso=10,head=13,crest=10,foreR=0,armL=2,foreL=40,legL=18,legR=-24,shinR=12)),                                  # it does not reach. Held
      (3.875,P_(-352,0,'shock',{'eyes':'wide'},torso=-9,head=-12,crest=30,armR=-112,foreR=-34,armL=40,foreL=-24,legL=10,legR=-16,shinR=10)),      # it slips and snaps shut
      (4.000,P_(-356,0,'worry',torso=-5,head=-4,crest=12,armR=-104,foreR=-44,armL=28,foreL=-40,legL=10,legR=-16,shinR=10)),                   # he looks at it: that cannot be
+     (4.125,P_(-300,0,'angry',torso=9,head=6,crest=-12,armR=-112,foreR=-20,armL=44,foreL=-56,legL=28,shinL=-16,legR=-30,shinR=16)),                      # once more! a step back to it
      (4.250,P_(0,0,'concentrate',{'mouth':'tongue'},torso=13,head=11,crest=2,foreR=0,armL=58,foreL=-64,legL=20,legR=-26,shinR=10)),               # SECOND TRY: with all his strength
      (4.375,P_(0,0,'worry',{'mouth':'tongue'},torso=16,head=9,crest=-6,foreR=0,armL=74,foreL=-72,legL=24,legR=-30,shinR=10)),
      (4.500,P_(0,0,'worry',{'mouth':'wobble','eyes':'wide'},torso=18,head=7,crest=-14,foreR=0,armL=84,foreL=-78,legL=26,legR=-32,shinR=8)),   # as wide as it goes, and it trembles, and it does not reach
@@ -190,6 +192,6 @@ def fool(S,d,t,p,lum):
     if snapped(u): g=np.array(fist(F,M)); e=np.array([.45,-.89]); q=np.array([.89,.45]); J=g-e*LEG*.14; A,B=J+e*LEG-q*9,J+e*LEG+q*9          # shut
     foot=[F.point(M,s,150,1150) for s in('shinL','shinR')]; mx=(foot[0][0]+foot[1][0])/2; ww=abs(foot[0][0]-foot[1][0])/2+34
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(mx-ww-14,FY+36*TS-11,2*ww,20),skia.Paint(Color=skia.Color(40,14,12,150),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,6))),key=('blob',round(mx),round(ww)))
-    F.draw(x,y,H,t=t,pose=po,face=K['face'],swap=K['swap'],show=show,flip=f,seed=3,tint=lum,shadow=.14,shadow_off=(-4,5),shadow_blur=7,rim=.42,jitter=.5)
+    F.draw(x,y,H,t=t,pose=po,face=K['face'],swap=K['swap'],show=show,flip=f,seed=3,tint=lum,parts_fx={'h_compass':dict(tint=(.80*lum[0],.72*lum[1],.62*lum[2]))},shadow=.14,shadow_off=(-4,5),shadow_blur=7,rim=.42,jitter=.5)
     if trying(u) or snapped(u):
         divider(S,J,A,B,lum); F.draw(x,y,H,t=t,pose=po,flip=f,seed=3,tint=lum,shadow=.25,shadow_off=(-2,3),shadow_blur=4,rim=.42,jitter=.5,hide=[n_ for n_ in F.parts if n_!='handR'])     # and his fist closes round the leg.                                                                                           # held in front of him: it must read against the dark finger

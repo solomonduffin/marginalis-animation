@@ -6,7 +6,8 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - `getty_starnina_musical_angels` (heavenhell, CC0): seven heads, all hands, the dotted gold cloth, the green and red robes (gilded), the feathered wings, one halo rim, and every star in the sky (the star on the Virgin's shoulder).
 - `montepulciano_angel_musicians` (heavenhell, CC0): three heads, one halo with rays, one robe (gilded).
 - `getty_michael_devil` (heavenhell, CC0): the long yellow wing with the blue star border.
-- The Fool and the Compass: `assets/cut/fool/motley`, with new forearms and hands (`build/arms.py`, rig in `assets/cut/s13/fool13`) by the same card painter: sleeve and gold cuff of `cloisters_knave_tethers`, open hand of `cloisters_king_nooses` (both CC0).
+- The Fool and the Compass: `assets/cut/fool/motley`. Since 24 Dec 04:50 with his REAL forearms (`build/arms3.py`, rig in `assets/cut/s13/fool13v3`): the fitted sleeves with the gold cuff are cut out of the shared `foreL_open` / `foreR_open`, the fists are the shared `handL_v3` / `handR_v3`, the right upper arm is `armR_v3`, the small tassels hang from the elbows. One part stays this scene's own: the open hand in profile (`cloisters_king_nooses`, CC0), because it is much better drawn than the shared open palm and it is the hand of the key gesture. The old rig `fool13` stays, s04 and s07 mention it.
+- The wide sleeves of the three angels near the lens (`build/sleeve.py`, `parts/sl_d.png`): the pleated dotted skirt of Starnina's golden angel, one piece from shoulder to wrist, with painted folds, gold hem and dark red lining.
 - The sky is computed: about 28,000 brush strokes that ride one steady flow. It replaces `heaven.glsl` in this scene; the director's palette and the idea of currents are kept.
 
 ## Decisions
@@ -18,7 +19,7 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - The Compass in this scene has real legs (parts q_A, q_B, q_J, group 'divider', added to the Fool's rig in `setup`); `both()` puts both fists on it.
 - The crown in the fall: he falls upside down, so the crown drops off his head (1.75-2.125), hangs in the air below him while he stares at it (2.125-2.375), he snatches it (2.5) and claps it on again crooked (2.75), and holds it so with one hand until 4.25. The camera goes nearer for this (zoom 1.62 at 2.1-3.0) and is back out at 4.5. From 7.0 the crown sits straight. So the crown is off his head for about three quarters of a second; that is the joke.
 - The camera is locked from 14.5 to 19.25.
-- The crown stays on his cap. His hand is my own open hand from the rig fool13 (made before the shared `openL` existed, same idea).
+- The crown stays on his cap.
 - He never stands with his arms straight out: in the centre he passes through three dancing poses (both arms up; one up and one down with a bent knee; one over the head with a raised knee).
 - The light in the opening is where the Fool is drawn to: he goes on past her and ends as a small black figure in the orange.
 - Angels, Fool and rings move at 8 poses a second. Sky, stars, light and camera are smooth.
@@ -74,12 +75,21 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - The Fool crosses in front of the inner rings once (9.4-10.2 going down). The rings now step back into shadow just before (8.8-9.7), so he reads, but it is still the busiest moment.
 - The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
 - Close to the lens (11-19 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
-- In the pull (17.25-18) one shoe touches or just crosses his gold line.
+- His forearm with a fist is as long here as the shared arm with the open hand (elbow to middle of the fist about 390 rig units); the shared closed arm is shorter (240). Kept on purpose: the Compass must reach her hand and draw the circle.
+- The quadrant arc of the Compass crosses his gold line while he holds the picture (16.0-16.875).
 - `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
-- The angels' arms are still tubes with a round overlap at the elbow, and five heads serve three rings; at the edges of the frame at 20.5-22 s neighbours can match.
+- The little angel and her two neighbours have one-piece wide sleeves now. The other nine near angels and the small rings still have tube arms with a round overlap at the elbow (seen at 4-8 s and at the edges at 20.5-22 s); five heads serve three rings, so there neighbours can match.
 - While he hangs from the Compass (17.1-18.2) his left arm comes from behind his neck, so his left shoulder is bare: the paper arm is too short to reach over his head from its own pin.
 
 ## The two joins (checked)
 - IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
 - OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (checked again against s14's final of 24 Dec 00:13: every band within a few levels). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.
 - Checked again on the final of 24 Dec 01:18: 528 frames, 22.0 s; first frame unchanged, against s12's last (00:37) every star in place; last frame's sun against s14's first (00:38) same centre and radius. out/handover/s13_first.png and s13_last.png are from this final.
+
+## Last round, 24 Dec 04:36-04:55 (backup: out/versions/s13_last0)
+- Found nothing half done: code of 01:12 and video of 01:18 belonged together. CRITIC.md speaks of the version of 00:35; circle, measuring, look at the Compass, falling crown and her look up after him were already on screen in the one of 01:18. Checked again frame by frame.
+- His real forearms in every shot. He stands about 25 units nearer to her at 11.75-13.5, so that his fingers are again a finger's width from hers.
+- The held picture: the circle is a little smaller (radius about 407 px instead of 432) and a little higher, so it no longer touches the bottom of the frame and clears the hand of the upper left angel. Her hand is outside it by about 40 px.
+- She and her two neighbours react when it closes: at 16.0-16.125 her face goes down to the line in front of her fingers and stays there until 16.875; the neighbours bend their heads. Then she looks up after him as before.
+- In the pull he draws up his knees, so his shoes stay inside the circle.
+- No event has moved. Length 528 frames.

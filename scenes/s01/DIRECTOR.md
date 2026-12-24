@@ -8,3 +8,6 @@ b. The picture in the book must be the first picture of the present scene 02 (ou
 
 FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
 1. The empty snail shell should have half a second of candle light on its own (it is alive at the end of the film).
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+The whole page with its plain ivy border (6 s) stands still for half a second before we go in: the ending needs us to remember it. Same length.

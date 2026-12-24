@@ -263,8 +263,15 @@ def kings():
      ('k_grin1',dict(torso=2,head=4,crest=6),'power',((-420,330),(-420,240)),((350,330),(480,330)),4),('k_comp1',dict(torso=6,head=-10,crest=12,earL=8,earR=-8),'power',((-330,400),(-330,520)),((430,130),(560,-330)),-14),('k_comp2',dict(torso=8,head=-15,crest=-8,earL=-6,earR=8),'power',((-330,390),(-350,480)),((430,90),(550,-400)),-10)]
     with ThreadPoolExecutor(3) as ex: list(ex.map(lambda j:king(j[0],.52,{**j[1],**{q:4 for q in('tasL','tasR')}},j[2],j[3],j[4],2300,2050,(1080,1790),compass=j[5] or .01,turn=-34 if 'comp' in j[0] else 0,swap=j[6] if len(j)>6 else {}),[j for j in J_+MR(J_) if not ONLY or j[0] in ONLY]))
 def colossus():
-    K=.36
-    for i,v in enumerate((0,.5,1.)): king(f'col_{i}',K,dict(torso=-1,head=4-6*v,crest=12-18*v,earL=-10+14*v,earR=10-12*v,tasL=8-14*v,tasR=-8+16*v),'power',((-470,-30),(-560-120*v,-640+150*v)),((430,-60),(560+90*(1-v),-560-120*v)),1400,1500,(680,1300),swap=dict(mouth='grin',brows='wild',eyes='goldwide'),big=1.34,compass=-28+8*v,goldit=True)
+    """his golden image on the litter: the same puppet with his real forearms (last round), the head 1.2 times larger, then gold()"""
+    K=.36; W,Hh=1400,1500; O=(680,1300); big=1.2; P=Puppet(_D,FOOL[:-1]); col=border([FOOL+f for f in('head.png','crown.png','armL.png','foreL.png')]); sw=dict(mouth='grin',brows='wild',eyes='goldwide'); HD=('head','crest','earL','tasL','earR','tasR','eyes','brows','mouth','crown'); hid=set(P.rig['hides']['robe'])|set(P.rig['hides']['openL'])
+    for i,v in enumerate((0,.5,1.)):
+        c=Cv(W,Hh); q=dict(torso=-1,head=4-6*v,crest=12-18*v,earL=-10+14*v,earR=10-12*v,tasL=8-14*v,tasR=-8+16*v,armL=92+4*v,foreLo=52-12*v,armR=-92-4*v,foreR=-30+12*v); q['h_compass']=(-28+8*v)-(q['torso']+q['armR']+q['foreR']); M=P.solve(O[0],O[1],P.h*K,q,jitter=0); pt=lambda M_,x,y:tuple((M_@np.array([x,y,1.]))[:2]); nk=pt(M['head'],573,1150); Z=mat(*nk,0,big,big,*nk)
+        for n in sorted(P.parts,key=lambda n:P.parts[n].get('z',0)):
+            a=P.parts[n]
+            if n in hid or n in('tasA','tasB') or a.get('grp') not in(None,'robe','crown','compass','openL'): continue
+            f=a.get('faces',{}); im=f.get(sw.get(n,'power'),a['img']) if f else a['img']; D=Z@M[n] if n in HD else M[n]; c.over(c.warp(part(P,im,col,16),D,math.hypot(D[0,0],D[1,0])),0 if n in('eyes','brows','mouth') else .42)
+        h=M['head']; pts=dict(foot=O,face=pt(Z@h,325,655),eL=pt(Z@M['eyes'],172,172),eR=pt(Z@M['eyes'],502,172),tL=pt(M['foreLo'],192,560),tR=pt(M['handR'],78,106)); save(f'col_{i}',edge(gold(c.c),3.,(.50,.28,.06)),pts,P.h*K,ang=math.degrees(math.atan2(h[1,0],h[0,0])),fs=math.hypot(h[0,0],h[1,0])*big)
 if __name__=='__main__':
     if len(sys.argv)>2: ONLY|=set(sys.argv[2].split(','))
     for j in (sys.argv[1].split(',') if len(sys.argv)>1 else ['poet','crowd','kings','colossus']): J.clear(); J.update(json.load(open(OUT+f'bk_{j}.json')) if ONLY and os.path.exists(OUT+f'bk_{j}.json') else {}); globals()[j](); json.dump(J,open(OUT+f'bk_{j}.json','w')); print(j,len(J))

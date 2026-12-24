@@ -30,3 +30,10 @@ MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last sec
 
 FROM THE DIRECTOR, 04:49.
 MUST, before anything else: in the final of 01:26 the hole stays OPEN and black behind the stitches (11.5 s, and still at 28.5 s on the finished page). The sewing must CLOSE it, as in the version of 00:34 (history/s18, 7.5 s to 9 s): the thread pulls the two edges together until only a puckered seam with the red zigzag and the daisy is left, no black at all from about 7.5 s to the end of the scene. This is what the ending means: the wound is mended and stays visible as a seam. Probably the hole now comes live from scene 17; take your own closing back. The seam on your last page must be the one scene 19 shows.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST 1: the hole (see the note above this one). All three stopped at the black hole that fades back in after the last stitch; one calls it the only thing that breaks the film. CLOSED at the last stitch, and it stays closed.
+MUST 2: the rescue is rushed (1 to 3 s). The first three come out one at a time, each recognisable, each held for two poses (hare, gong spirit, angel, about 0.6 s each), then the others tumble out. Take up to 1.5 s from the border race: drop the station with the blue cat at the right corner.
+3. Before he jumps: he looks DOWN, the hares and the Marotte look UP at him (0.8 s), then the leap. Take it from the growing border.
+4. The top zigzags of the seam cross the gold frame and lie on the grass of the finished miniature: keep the seam below the frame.
+5. The last 1.5 s: behind the page lies already the same table, left page and clasps as in scene 19 (use its plates), so the camera simply pulls back over one table.

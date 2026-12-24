@@ -19,3 +19,7 @@ The light behind the tear is now a wonder. Nothing more from me.
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+When the page bursts (19.6 to 22.4 s) the parchment turns into a grey-brown embossed mass with pink and teal everywhere: half the relief, keep the parchment colour and the painted vine visible, coloured light only in a band along the torn edges.
+2. At the end the Compass stands in the tower and he falls backwards; scene 10 begins with him upright and the Compass in his hand. Let him snatch it out in your last poses, before the white.

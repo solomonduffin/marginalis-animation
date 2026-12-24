@@ -1,1 +1,31 @@
 [queue] s08 frames: waiting for gpu, 8 in line
+--- note from the director, scenes/s08/DIRECTOR.md ---
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+1. MUST. LENGTH 17.0 s. Your first 0.42 s repeat the dissolve that s07 already does. Start at the red-brown streaks (out/handover/s07_last.png, or your own state at 0.42 s) with the city already rising. Give 0.5 s of it to the Marotte after it lands. Take 1.0 s from the locked parade shot (2 to 7 s).
+2. Who turns the poet to gold? Let the big eye behind him light up with the ring just before the gold starts.
+3. The mirror: he leans in, touches his own face, sees nothing there, and then smiles and turns to the Compass. One clear reaction, then the ring.
+4. The palace wall (10.5 to 12 s) is an even brown brick pattern with the same window twelve times and a digital glow. Use the hatched masonry of your city and start closer to the arch.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for the mirror moment (he touches his own face).
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The join plays the fall twice (critics: a wrong version cut in): your first frame is the last frame of scene 07, Marotte at the same angle and speed.
+2. STORY. He never sees what he did. At the palace window he looks down, sees the poet standing there in gold among the turned faces; his smile drops for 3 poses; then he turns AWAY to the mirror. 1.5 s in all. That is his guilt, and why the mirror is empty.
+3. The wide procession at the start: understood after 4 s, so 1 s shorter.
+4. His blue arm was pinned on top of the robe like a third arm: the kit now draws the robe over the arm; check it at 11 to 16 s.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The gilding, the look from the window, turning away to the mirror: the best scene of the first half. Small: at 1.2 s a second red stick (a piece of the Marotte) flies past at the right while she already stands on the heap: only one Marotte. Do not change anything else unless a critic names it.
+---
+setup 1.2s
+out/frames/s08_0.00.png
+out/frames/s08_7.10.png
+out/frames/s08_7.80.png
+out/frames/s08_8.80.png
+out/frames/s08_9.70.png
+out/frames/s08_10.10.png
+out/frames/s08_11.80.png
+out/frames/s08_12.30.png
+out/frames/s08_13.05.png
+out/frames/s08_15.60.png
+out/frames/s08_16.20.png
+out/frames/s08_16.96.png

@@ -14,6 +14,7 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - Four designs: the Lifter (tower crown, pale stone), the Looker (fan of obelisks), a seated one with four arms and a wheel halo in front of the sun, a horned one in the haze.
 - **The second open hand** (8.625-14.5), a cut to the tower top: he stands before the sun, 44 percent of the frame high. The giant opens its palm and waits; its fingerprints are knots by Durer. He gives his empty hand, almost; remembers the Compass; turns. The giant sees it, turns its hand over and patiently holds out ONE finger: a round fingertip with a long gold nail and a pale moon at its root (`plate`, `nailform` in `close.py`), as large as he is. He sets the Compass on the nail (12.0): opened as far as it goes it covers a third of it and scratches a small arc: so far, no further. It snaps shut (12.5). He tries again with all his strength (12.875-13.6): a second arc, still less than half of the nail. It snaps shut, he falls back and crouches behind it. The giant shuts its eyes, sighs, takes the hand away, with the two scratches on the nail.
 - `close.HBIG` is the size of the one finger, `close.TRY` holds the openings and where his fist sits on the leg, `close.fit` turns his arm until the fist is on the leg, `close.scratch` makes the arcs (measured from the Compass itself at the first picture). The Compass that opens is `assets/cut/s14/divider`; its legs are drawn a third broader and darker, so that it reads from afar. His fist is painted again over the leg: it closes round it.
+- The pointing finger of the wide shots wears the same nail (`close.widenail`, laid over the Looker's finger, bone 20; `gods.py` is untouched), and after the cut it still has the two scratches.
 - **His arms** are the shared ones everywhere (real forearms, closed hand, the shared open hand). The scene has no private arm; the fist is found with `parts['handR']['at']`.
 - **The print** (after three strangers saw the film): paper grain as in the painted scenes, colours a little faded, contours thinner and dark brown, a rim of cut paper and a dropped shadow round clouds, heads and buildings (`cut`, `ink` in `ink3d.py`; `FADE`, `BROWN` in `scene.py`). All of it fades out with the colours before the last picture, so the join to scene 15 is as it was.
 - **The slow push** (`push_in`, `near` in `clock.py`): the view has drawn back by 2.6; from 2.3 to the cut the lens goes to his tower in one even speed. The tower doubles, comes nearer to the middle and stands before one calm red cloud; the gods grow slowly. The town and the left arm of the Looker are at rest before the giant wakes (6.5), so nothing else leads the eye away.
@@ -62,10 +63,11 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - Last picture: pale sphere, centre (0, +0.6), radius 300, moving up 14 px a second, so it is exactly in the centre on the first frame of scene 15. `out/handover/s14_last.png`.
 
 ## Weak spots
-- From 3.7 to 5.6 little happens in the wide view except the slow push towards his tower.
-- 6.1-8.0 and 16.5-18.7: the giant moves fast for something so heavy.
-- The faces of the crowd are only about 15 pixels high in the wide view (there are a quarter fewer people now, a fifth larger). The Marotte is about 200 pixels high there and larger than the people, but she has only 1.1 seconds beside a face that fills the sky.
+- 11.5-11.9: the hand turns over and comes nearer in half a second. It is fast for stone; the shutter blurs it.
+- 6.7-8.5 and 16.5-18.7: the giant moves fast for something so heavy.
+- The faces of the crowd are only about 15 pixels high in the wide view. The Marotte is about 200 pixels high there, but she has only 1.1 seconds beside a face that fills the sky.
 - In the close shot the Fool is drawn in soft paint and the giant in hard ink. It is meant (paper against another world), but the lines have different weights.
+- The floor of the shared tower carries small old numerals (a calendar wheel). They are no words, but in the close shot single figures can be made out.
 
 ## Moved events (for the sound; the full list with the new times is above)
 MOVED: 5.35 -> 5.8, the town is set on nothing

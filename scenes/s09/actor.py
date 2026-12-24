@@ -9,11 +9,11 @@ LEG=('legR','shinR','footR','legL','shinL','footL'); AR=dict(L=('foreLo','slFL',
 ANK=(146.,838.); HEEL=(-128.,300.); PALM=(214.,560.); FIST=(214.,452.)
 def _two(S,E,W,T,out):
     A,B=np.hypot(*(E-S)),np.hypot(*(W-E)); d=T-S; D=min(max(np.hypot(*d),abs(A-B)+1),A+B-.3); g=math.atan2(d[1],d[0]); k=math.acos(np.clip((A*A+D*D-B*B)/(2*A*D),-1,1)); f1=g+out*k; e=S+A*np.array([math.cos(f1),math.sin(f1)]); w=S+D*np.array([math.cos(g),math.sin(g)]); f2=math.atan2(*(w-e)[::-1]); r1=f1-math.atan2(*(E-S)[::-1]); r2=f2-math.atan2(*(W-E)[::-1]); n=lambda v:(math.degrees(v)+180)%360-180; return n(r1),n(r2-r1)
-INK='''uniform sampler2D g; uniform vec2 px,Ld; uniform float w,lit,sh,vio; uniform vec3 hot,cool,inkc;
+INK='''uniform sampler2D g; uniform vec2 px,Ld; uniform float w,lit,sh,vio; uniform vec3 hot,cool,inkc,mul;
 vec4 image(vec2 p){ vec2 u=vec2(p.x*R.y/R.x,p.y)*.5+.5; vec4 c=texture(g,u); float mx=c.a,mn=c.a; for(int i=0;i<16;i++){ float a=6.2832*float(i)/16.; vec2 d=vec2(cos(a),sin(a))*px; mx=max(mx,texture(g,u+d*w).a); mn=min(mn,texture(g,u+d*w*1.25).a); }
- if(mx<.004) return vec4(0.); vec3 k=c.rgb/max(c.a,1e-3); float e=0.,s=0.; for(int i=1;i<=6;i++){ float q=float(i); e+=1.-texture(g,u+Ld*px*w*1.5*q).a; s+=1.-texture(g,u-Ld*px*w*3.6*q).a; } e/=6.; s/=6.;
- k*=mix(vec3(1.),cool,sh*(.35+.65*s)); k+=hot*lit*pow(e,1.3)*(.35+k); k=mix(inkc,k,smoothstep(.15,.95,mn)*.86+.14); return vec4(mix(inkc,k,smoothstep(.2,.9,c.a)),mx); }'''
-def actor(S,t,x,y,q,h=372.,face='wonder',swap=None,flip=True,wind=.4,dim=(1,1,1),capes=((60,.95,.86),),wave=.7,front='L',gripL=False,gripR=False,hs=1.16,es=1.15,ms=1.2,seed=2,eyes=.2,light=(1.,.2),lit=0.,shade=0.,hot=(1.5,.75,1.3),cool=(.42,.34,.62),hold=None,after=None):
+ if(mx<.004) return vec4(0.); vec3 k=c.rgb/max(c.a,1e-3)*mul; float e=0.,s=0.; for(int i=1;i<=6;i++){ float q=float(i); e+=1.-texture(g,u+Ld*px*w*1.5*q).a; s+=1.-texture(g,u-Ld*px*w*3.6*q).a; } e/=6.; s/=6.;
+ k*=mix(vec3(1.),cool,sh*(.10+.90*s)); k+=hot*lit*pow(e,1.3)*(.35+k); k=mix(inkc,k,smoothstep(.15,.95,mn)*.86+.14); return vec4(mix(inkc,k,smoothstep(.2,.9,c.a)),mx); }'''
+def actor(S,t,x,y,q,h=372.,face='wonder',swap=None,flip=True,wind=.4,dim=(1,1,1),capes=((60,.95,.86),),wave=.7,front='L',gripL=False,gripR=False,hs=1.25,es=1.34,ms=1.35,seed=2,eyes=.2,light=(1.,.2),lit=0.,shade=0.,hot=(1.5,.75,1.3),cool=(.42,.34,.62),hold=None,after=None):
     """q: hx,hy (hip moved right, down) lean head crest fL fR (feet) hL hR (hands) sk (skirt angle) fw (flare) ls (length of the skirt). hold(fists): paints what the hands hold, between arms and fists. Returns {'L':(x,y),'R':(x,y)}"""
     if not hasattr(S,'kingP'): S.kingP=Puppet(S,KD); S.gown=S.tex(KD+'/gown.png')
     P=S.kingP; p=step(t); s=h/3130.; k=h/372.; fx=-1 if flip else 1; o=np.array([x,y]); G=lambda v:o+np.array(v,float)*k
@@ -51,5 +51,5 @@ def actor(S,t,x,y,q,h=372.,face='wonder',swap=None,flip=True,wind=.4,dim=(1,1,1)
         for d,gr in (('L',gripL),('R',gripR)):
             if gr: S.sprite('assets/cut/fool/motley/handR_v3.png',*f[d],scale=s*1.28,rot=q.get('g'+d,0.),flip=(d=='L')==flip,shadow=.45,shadow_off=(2*k,3*k),shadow_blur=3*k,edge=.9)
         if after: after(f)
-    S.shader(INK,dict(g=g['tex'],px=(1/S.RW,1/S.RH),Ld=(light[0],light[1]),w=float(np.clip(1.5*S.cam[3]*k,1.,2.4)*S.ss),lit=lit,sh=shade,hot=hot,cool=cool,inkc=(.075,.035,.05)),opacity=1.)
+    S.shader(INK,dict(g=g['tex'],px=(1/S.RW,1/S.RH),Ld=(light[0],light[1]),w=float(np.clip(1.15*S.cam[3]*k,.9,1.9)*S.ss),lit=lit,sh=shade,hot=hot,cool=cool,inkc=(.075,.035,.05),mul=tuple(dim)),opacity=1.)
     return f,g

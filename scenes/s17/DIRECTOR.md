@@ -20,3 +20,6 @@ The hole sits in exactly the same place, but the page jumps: scene 16 ends on a 
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST: at the cut at 16.6 to 17.1 s the blank Fool changes his body (round collar and pleats before, open collar, buttons and crossed legs after). Use the second body from the moment he turns round (about 16.4 s), so that the change hides in the turn; if time is left, give the front views at 6 to 12.6 s its collar and torso too. The hold with his back to us at 13 to 16.4 s stays untouched: all three call it perfect.

@@ -7,3 +7,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 Beautiful, and the story is there. Small: the plough team turns from white and red to grey within the first second; that reads as a fault. Let the change be half as strong and spread over 3 s, or keep the horse white and let the butterfly fly below it, over the dark furrows.
 At 17.5 to 19 s his dropped face must be big enough to read for 4 poses before he turns to the wood.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST: his hurt face is the reason for everything that follows, and it gets 0.6 s. Hold it 1 s longer (17.5 to 18.5 s) while the men behind him still do not look, then he goes, with three more poses. Take the time from the still camera on the dog waiting for the sheet (5.5 to 6.75 s). At his landing pose (16.1 s) nobody near him moves for half a second, nobody is turned towards him.

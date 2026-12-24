@@ -29,7 +29,7 @@ in vec3 pos; in vec2 rest; in vec3 nor; in vec3 P3; in vec2 edge; out vec2 p; ou
 LIGHT='''
 uniform sampler2D page,vel; uniform sampler2D shadow; uniform float amb,rift,T; uniform vec2 RR;
 vec3 iris(float a,float r){ vec3 v=vec3(.56,.30,1.0),c=vec3(.10,.86,1.0),k=vec3(1.0,.22,.66); float s=.5+.5*sin(a*2.+T*.7+r*.0016); float q=.5+.5*sin(a*3.-T*.9+1.7+r*.0023); vec3 o=mix(v,c,smoothstep(.45,1.,s)); return mix(o,k,smoothstep(.50,1.,q)); }
-vec4 pagetex(vec2 p){ vec2 u=vec2((p.x*%VK%+960.)/1920.,(p.y*%VK%+540.)/1080.); return texture(page,vec2(u.x,1.-u.y)); }
+uniform vec3 pv; vec4 pagetex(vec2 p){ vec2 u=vec2(((p.x-pv.x)*pv.z+960.)/1920.,((p.y-pv.y)*pv.z+540.)/1080.); return texture(page,vec2(u.x,1.-u.y)); }
 vec3 vellum(vec2 p){ vec2 u=vec2(p.x/3300.+.5,p.y/2320.+.5); u=1.-abs(1.-mod(u,2.)); return texture(vel,.04+.92*u).rgb; }   // mirrored: the lookup must never run off the sheet
 vec3 lit(vec3 col,vec3 n,vec3 W,float trans,float shadowv){        // n faces the viewer; W relative to C (y down, z to the viewer)
  vec3 key=normalize(vec3(-.45,-.62,.72)); float k=max(dot(n,key),0.)/key.z; float a=amb*(.30+.70*k)*shadowv;
@@ -104,10 +104,10 @@ class Tear:
     # ---- one frame
     def draw(s,S,page,cam,st):
         """page: a kept group painted with camera (0,80,0,VK). cam=(cx,cy,zoom,(shake)). st: dict of the tear's state (see scene.py)"""
-        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(buck=float(st['buck']),lip=float(st['lip']),glo=float(st['glo']),aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
+        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(pv=tuple(st.get('pv',(0.,0.,VK))),buck=float(st['buck']),lip=float(st['lip']),glo=float(st['glo']),aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
         U['Rh']=[float(h) if h>30 else 0. for h in U['Rh']]
         with S.group(keep=True) as L:
-            S.shader(SKY,dict(c=((C[0]-cam[0])*cam[2]+cam[3][0],(C[1]-cam[1])*cam[2]+cam[3][1]),hr=1000.*cam[2],r=float(st['rr'])*cam[2],white=float(st.get('flood',0)),pw=float(st.get('pow',1)),side=1.,N=30.,sp=.55,ink=.85,px=1.,hc=(st.get('hc',(0,0))[0]*cam[2]+cam[3][0],st.get('hc',(0,0))[1]*cam[2]+cam[3][1]),hs=335.*cam[2],hk=float(st.get('halo',0))))
+            S.shader(SKY,dict(c=((C[0]-cam[0])*cam[2]+cam[3][0],(C[1]-cam[1])*cam[2]+cam[3][1]),hr=1000.*st.get('hsc',1.)*cam[2],r=float(st['rr'])*cam[2],white=float(st.get('flood',0)),pw=float(st.get('pow',1)),side=1.,N=30.,sp=.55,ink=.85,px=1.,hc=(st.get('hc',(0,0))[0]*cam[2]+cam[3][0],st.get('hc',(0,0))[1]*cam[2]+cam[3][1]),hs=335.*cam[2],hk=float(st.get('halo',0))))
         pet=[(i,s.petal(i,H[i],st['curl'][i],t,st['buck'])) for i in range(NJ-1) if H[i]>40]
         # shadows thrown outwards by the curls
         c.disable(moderngl.BLEND); f=s.q[0]; f.use(); f.clear()

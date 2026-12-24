@@ -1,7 +1,7 @@
 """s05 MIRACLES, 16 s. Circle, pause, pop, reaction, three times; then the crown.
-0-4 the sleeping sun wakes; 4-6.9 one loaf becomes forty; 7-9.2 the crooked house puts its roof on; 9.2-10.25 he twirls and draws the circle round HIMSELF;
+0-4 the sleeping sun wakes; 4-6.9 one loaf becomes forty; 7-9.2 the crooked house puts its roof on; 9.5-10.25 he twirls and draws the circle round HIMSELF;
 10.25 (cut on the flash of that circle) he stands on the barrel, they kneel; 11.125 (cut) low and close: the Marotte, big, looks up at him, he glances down, turns away to the crown and never looks back;
-13.5 (cut) very close, his head in the middle of the sun: the crown sits as it should, 14.0 it tips, 14.125 slides, 14.25-15.0 it sits over his eyes, he gropes with an open hand, 15.0 pushes it up, 15.125 crowned; 15.4 out to the wide.
+13.5 (cut) very close, his head in the middle of the sun: the crown is on, his hand at its rim; 14.0 it tips, 14.125 slides, 14.25-15.0 it sits over his eyes, he gropes with an open hand, 15.0 the fingers hook under the rim, 15.125 crowned; 15.4 out to the wide.
 The house has its own clock th = t+SH3 (pop 8.875, sits 9.25 on that clock)."""
 import os,sys; H0=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H0); sys.path.insert(0,os.path.join(os.path.dirname(H0),'t_villagers'))
 from kit import *
@@ -26,7 +26,7 @@ class Aged:
     def tex(s,a,key=None): return s.S.tex(age(a,max(3.,a.shape[0]*.0125)),key=('s05aged',)+tuple(key or ()))
 def setup(S):
     from PIL import Image; old=lambda f,w:S.tex(age(Image.open(f).convert('RGBA'),w),key=('s05aged',f))
-    S.fool=Puppet(S,FO+'motley'); S.solid=Puppet(S,C+'fool_sun'); S.big=Puppet(S,C+'fool_big'); S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange')
+    S.fool=Puppet(S,FO+'motley'); S.solid=Puppet(S,C+'fool_sun'); S.big=Puppet(S,C+'fool_big'); S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange'); S.cpB=Puppet(S,C+'bearer_pink'); S.coB=Puppet(S,C+'bearer_orange')
     S.crowd=Crowd(Aged(S),TOWN,seed=5); S.loaf=[S.tex(C+f'loaf{i}.png') for i in range(27)]; S.birds=[S.tex(C+f'bird{i}.png') for i in range(1,8)]
     for n in('sky','ground','cloud','cloud0','cloud1','cloud2','hut','chapel','tree'): setattr(S,'p_'+n,S.tex(P+n+'.png'))
     for n in('sun2q_asleep','sun2q_awake','b1_wow','b2_wow','sun2_awake','sun2_asleep','sun2_happy','sun2_disc','sun2_ring','sun2_rays','palace'): setattr(S,'c_'+n,S.tex(C+n+'.png'))
@@ -171,11 +171,17 @@ def tub(S): ground(S,4,378,250,34,.5); S.sprite(S.c_tub_lid,0,384,h=272,anchor=(
 def eyefx(f): return {'eyes':dict(emit=.3)} if f in('power','mad','blank','cruel') else None
 X1=dict(FLOAT,armL=140,foreL=-14,armR=-72,foreR=-30,torso=-6,legL=26,shinL=-14,legR=-14,shinR=8)      # the two joyful poses: always an X, never a cross,
 X2=dict(FLOAT,armL=98,foreL=26,armR=-112,foreR=-14,torso=7,head=-6,legL=14,shinL=-6,legR=-28,shinR=22)  # one arm always higher than the other
+def FALL(p):
+    """on the way down: the air lifts cap, bells and coat; first the knees come up, then the feet reach for the ground"""
+    if p<1.36 or p>=3.1: return {}
+    if p<1.6: return dict(armL=-10,foreL=8,armR=12,foreR=-6,torso=5,head=-6,legL=26,shinL=-44,legR=-22,shinR=44,crest=-10)
+    if p<2.8: k=1 if int(round(p*8))%4<2 else -1; return dict(armL=-8+8*k,foreL=8,armR=14+8*k,foreR=-8,torso=3*k,head=8,legL=24+4*k,shinL=-46,legR=-22+4*k,shinR=48,crest=-26-5*k)
+    return dict(armL=-4,armR=16,torso=-2,head=12,legL=4,shinL=-6,legR=-3,shinR=5,crest=-30)
 def fool_state(t):
     p=step(t); d=dangle(p,1.1); C1=('compass',)
     if p<3.125:        # floats down out of the ring, exactly as he left the cave; the sway fades in
         k=ramp(p,.375,.875)*(1 if p>POP1+.3 else .3); y=keys(p,[(0,-51),(1.25,-51),(1.5,-68),(3.0,GY-6),(3.125,GY)],ease=lambda u:u*u*(3-2*u)); sw=sin(p*2.6)*k; w=sin(p*1.7)*k; g=smooth(clamp((p-1.5)/.4))*smooth(clamp((3.1-p)/.4))
-        return dict(x=0,y=y+3*w,flip=False,pose=add(FLOAT,dict(torso=2.5*sw,head=3*w,armL=5*sw+4*g,armR=5*w,legL=4*sw-8*g*sw,legR=-3*w,shinR=5*g),{a:b*k for a,b in dangle(p,1.5).items()}),face='power',show=C1) if not R1[0]<p<1.12 else dict(x=0,y=y,flip=False,pose=dict(FLOAT,armR=-180+360*clamp((p-R1[0])/(R1[1]-R1[0])),foreR=0,h_compass=12,head=(-10,10,12,-4,-10)[min(4,int(round((p-R1[0])*8)))],armL=122,torso=(-7,-2,5,-1,-7)[min(4,int(round((p-R1[0])*8)))]),face='power',show=C1)
+        return dict(x=0,y=y+3*w,flip=False,pose=add(FLOAT,dict(torso=2.5*sw,head=3*w,armL=5*sw+4*g,armR=5*w,legL=4*sw-8*g*sw,legR=-3*w,shinR=5*g),{a:b*k for a,b in dangle(p,1.5).items()},FALL(p)),face='power',show=C1) if not R1[0]<p<1.12 else dict(x=0,y=y,flip=False,pose=dict(FLOAT,armR=-180+360*clamp((p-R1[0])/(R1[1]-R1[0])),foreR=0,h_compass=12,head=(-10,10,12,-4,-10)[min(4,int(round((p-R1[0])*8)))],armL=122,torso=(-7,-2,5,-1,-7)[min(4,int(round((p-R1[0])*8)))]),face='power',show=C1)
     if p<3.375: return dict(x=0,y=GY,flip=False,pose=add(dict(torso=3,head=6,armL=22,foreL=-6,armR=-12,foreR=-24,legL=14,legR=-12,h_compass=62,root=(0,0,10 if p<3.25 else 0)),d),face='blink' if p<3.25 else 'happy',show=C1)
     if p<POP2-.01:     # behind the tub: sees the loaf, lifts the compass high, draws
         if p<4.: a=dict(armL=12,foreL=22,armR=-22,foreR=-62,h_compass=50,head=7,torso=4,legL=10,legR=-10); f='curious'
@@ -187,7 +193,7 @@ def fool_state(t):
         return dict(x=0,y=GY,flip=False,pose=add(X2 if k else X1,dict(head=4*sin(p*5),torso=1.5*sin(p*5),crest=12*sin(p*6),root=(0,0,hop if p<6.85 else 44)),dangle(p,1.6)),face='shock' if p<POP2+.25 else 'delight' if p<5.75 else ('laugh' if int(p*2)%3 else 'delight'),show=C1)
     if t>=9.47 and t<CUT:       # the circle round himself: crouch, up, a paper turn, and there he stands
         q=int(round((p-9.5)*8)); up=dict(armL=70,foreL=-40,armR=-128,foreR=6,h_compass=44,head=8,torso=-4,legL=24,shinL=-16,legR=-15,shinR=5)
-        a=[dict(armL=48,foreL=-78,armR=-6,foreR=-58,h_compass=56,head=12,torso=9,legL=22,shinL=-20,legR=-18,shinR=18,root=(0,0,10)),dict(up,root=(0,0,-20,.42,1)),dict(up,root=(0,0,-20,.42,1))][min(max(q,0),2)] if q<3 else dict(BASE,**VPOSE)
+        a=[dict(armL=48,foreL=-78,armR=-6,foreR=-58,h_compass=56,head=12,torso=9,legL=22,shinL=-20,legR=-18,shinR=18,root=(0,0,10)),dict(up,root=(0,0,-20,.42,1)),dict(up,root=(0,0,-14,.74,1))][min(max(q,0),2)] if q<3 else dict(BASE,**VPOSE)
         return dict(x=FX,y=FY,flip=q>=2,pose=add(a,dangle(p,1.5 if q<4 else .7)),face='smug' if q<1 else 'power',swap={'mouth':'grin'} if q>=3 else None,show=C1)
     if t<CUT:          # over the roof he comes, lands on the free side of the house and conducts
         p+=SH3
@@ -195,7 +201,7 @@ def fool_state(t):
         if p<7.81: a=dict(armL=66,foreL=24,armR=-150,foreR=-8,h_compass=30,torso=16,head=-18,legL=62,shinL=24,legR=44,shinR=40,crest=26,root=(14,0,0))      # he shoots off, legs trailing
         elif p<8.06: a=dict(armL=74 if p<7.94 else 118,foreL=-96 if p<7.94 else -40,armR=-34,foreR=-96,h_compass=60,torso=20,head=16,legL=-84,shinL=128,legR=-62,shinR=112,crest=30,root=(12 if p<7.94 else 40,0,-30))      # a tuck over the roof
         elif p<8.2: a=dict(armL=150,foreL=-10,armR=-128,foreR=-6,h_compass=40,torso=-6,head=12,legL=-22,shinL=26,legR=-40,shinR=30,crest=-34,root=(-8,0,0))      # legs forward, arms up
-        elif p<8.36: a=dict(armL=58,foreL=-30,armR=-42,foreR=-40,h_compass=58,torso=16,head=14,legL=46,shinL=-62,legR=-46,shinR=60,crest=30,root=(0,0,62,1.08,.96))      # down: knees out
+        elif p<8.36: a=dict(armL=58,foreL=-30,armR=-42,foreR=-40,h_compass=58,torso=16,head=14,legL=50,shinL=-46,legR=-46,shinR=44,crest=30,root=(0,0,44,1.06,.94))      # down: knees out
         elif p<POP3+.125: a=dict(armL=118+3*sin(p*9),foreL=2,armR=-8,foreR=-44,h_compass=56,head=12,torso=-9,legL=22,shinL=-8,legR=-16,shinR=4)
         elif p<SIT3-.1: a=dict(armL=148,foreL=-6,armR=-20,foreR=-60,h_compass=56,head=16,torso=6,legL=14,legR=-24,shinR=18,root=(0,0,-8))
         elif p<SIT3+.2: a=dict(armL=112,foreL=14,armR=-14,foreR=-52,h_compass=58,head=4,torso=-9,legL=20,shinL=-16,legR=-14,shinR=12,root=(0,0,6))
@@ -247,7 +253,7 @@ def fool(S,t):
     if t>=CUT: ground(S,x,y+2,130,18,.5)
     b=3.2/cam(t)[2]**.7 if t<CR else 0.       # a paper edge like the villagers have: he stands clear of sky, sun and crowd
     if t<3.:            # before the disc he is russet and whole blue with an ink contour, and throws a real shadow on the gold; in the sky he gets his own colours and his paper edge back
-        u=ramp(t,2.35,3.); nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.3+.9*u; col=tuple(float(lerp(a,c,u)) for a,c in zip((.085,.035,.02),(.95,.90,.78)))
+        u=1. if step(t)>=2.7 else 0.; nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.3+.9*u; col=tuple(float(lerp(a,c,u)) for a,c in zip((.085,.035,.02),(.95,.90,.78)))
         for i in range(10): a=i*pi/5; S.solid.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=col,shadow=.62-.2*u if i==2 else 0.,shadow_blur=13-4*u,shadow_off=(17-12*u,20-12*u),edge=0.)
         M=S.solid.draw(x,y,520,t=t,**f,seed=4,edge=0.,rim=0.,shadow=.5*(1-u),shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']))
         return M
@@ -371,8 +377,8 @@ def bearers(S,t):
     p=step(t)
     if p<T1+.875: return
     q=[]; kn=clamp((p-T1-.625)/.375)
-    for k,(P_,X,f,s) in enumerate(((S.cp,CX-143,False,21),(S.co,CX+123,True,22))):
-        ground(S,X,BY-2,230,22,.42*kn); M=P_.draw(X,BY+330*(1-kn)**2,BH,t=T1 if t<CR-.375 else t,pose=bearer_pose(t,k),face='happy' if p<CR else 'calm',hide=('crown',),flip=f,seed=s,**SH); q.append(P_.point(M,'crown',P_.parts['crown']['pivot'][0],P_.parts['crown']['pivot'][1]))
+    for k,(P_,X,f,s) in enumerate(((S.cpB if t<CR else S.cp,CX-143,False,21),(S.coB if t<CR else S.co,CX+123,True,22))):
+        ground(S,X,BY-2,230,22,.42*kn); M=P_.draw(X,BY+330*(1-kn)**2,BH,t=T1 if t<CR-.375 else t,pose=bearer_pose(t,k),face='calm',hide=('crown',),flip=f,seed=s,**SH); q.append(P_.point(M,'crown',P_.parts['crown']['pivot'][0],P_.parts['crown']['pivot'][1]))
     S.hands=((q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2)
 def crown(S,t,M):
     """from their four hands through the air into his one"""

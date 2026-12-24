@@ -27,3 +27,9 @@ FROM THE DIRECTOR, 01:03: scene 11's new final is in out/scenes/s11.mp4 and ends
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+1. While the ring bleaches the crowd, background plates fade as blocks with straight edges (pale rectangle in the sea below the tower at 12.1 s; rectangular landscape right of the king at 12.6 to 13.4 s). Everything must be bleached by the same growing circle.
+2. The bleached crowd keeps its clean cream until the end; no brown gradient over the lower fifth, no grey haze over the many arms (15.6 to 23 s): the greatest arrival of the film must shine.
+3. The first complete view of the great form holds 1 s longer (17.5 s); take it from the gong spirit before the red sun (2.5 to 3.8 s).
+4. Why does he fall? He steps back, shocked, and his heel goes over the broken edge.

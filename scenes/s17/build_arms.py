@@ -66,6 +66,7 @@ def build():
             e=lambda p,x,y:[P[p]['pivot'][0]-R3[p]['pivot'][0]+x,P[p]['pivot'][1]-R3[p]['pivot'][1]+y]; h=lambda n:(lambda pv,a:[pv[0]+(a[0]-pv[0])*NEAR,pv[1]+(a[1]-pv[1])*NEAR])(P[n]['pivot'],e(n,*R3['hand'+n[-1]]['at']))
             Q['foreL'].update(parent='armL',at=e('armL',104,436),z=9.6); Q['handL'].update(parent='foreL',at=h('foreL'),z=9.65,scale=.9,rest=62); Q['foreR'].update(parent='armR',at=e('armR',189,373),z=9.2); Q['handR'].update(parent='foreR',at=h('foreR'),z=9.4,scale=.9)
             if v=='emb': Q['foreLo'].update(parent='armL',at=e('armL',104,436),z=9.6); Q['foreRo'].update(parent='armR',at=e('armR',189,373),z=9.2); Q['foreRh'].update(parent='armR',at=e('armR',189,373),z=9.2); Q['handRh'].update(parent='foreRh',at=[P['foreRh']['pivot'][0],P['foreRh']['pivot'][1]+384.],z=9.4,scale=.9)
+            if v=='sit': shutil.copy(f'{O}emb_{k}/flank.png',d+'flank.png'); Q['flank']=json.load(open(f'{O}emb_{k}/rig.json'))['parts']['flank']          # the side of the jacket behind the arm: no torn edge when he lifts it
             json.dump(r,open(d+'rig.json','w'))
         print(v,'ok')
     d=O+'turn_line/'; r=json.load(open(d+'rig.json')); Q=r['parts']; [Q.pop(n) for n in list(Q) if n[:3] in('arm','for','han')]          # the turned view: the same arms, near = armL, far = armR

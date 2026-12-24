@@ -29,3 +29,8 @@ Leave your last page exactly as it is: scene 17 now starts from it.
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST 1, THE HINGE OF THE FILM: nobody understands WHY he gives the Compass away. After he has clutched it to his chest, the outline of the Compass in the great pupil fades, and in its place beside his own reflection stands the MAROTTE: small, alone, looking for him (0.8 to 1 s, clearly readable, a little warm light on it). He sees it. He looks at the Compass in his hand. Only then he opens the hand. Take the time from the pure shapes at 8.6 to 11.1 s (the badly cropped ones): the funnel goes straight to the round form.
+2. No red and blue colour fringes on the rings (4 to 6 s): cream lines only. A faint grain of black paper over all the black.
+3. The last 0.5 s of your page already uses scene 17's smooth warm paper, so that nothing pops at the join.

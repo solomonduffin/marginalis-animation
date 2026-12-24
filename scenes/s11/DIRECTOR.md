@@ -25,3 +25,8 @@ Now it is his city, and I understand it at once. The shell, the hats flying off,
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST: his only moment here is nearly invisible (13.2 to 15 s). Head and shoulders of him, large (the face of scene 7 or the shared one at 2 to 3 times the size). He commands; the eyes of the houses look at him, and then, slowly, CLOSE. His face falls exactly as in scene 2, then his eyes turn gold. 1.5 s at least. Take the time from the start of the snail and tower gag (4.6 to 6 s) and the portrait gag. That is why he draws the ring in the next scene.
+2. The tower is the broken one with the orange floor and the rubble, as in scenes 10 and 12.
+3. The black and red dusk holds 0.4 s longer before the end, if you can find it.

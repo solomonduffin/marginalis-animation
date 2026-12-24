@@ -25,3 +25,6 @@ The Marotte beside him, laughing, then worried, never looked at: exactly right. 
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+He looks like a sticker: a thick cream rim with a second line inside, and paler than in the neighbouring scenes. Rim as in scene 13 (half), middle tones 10 to 15 percent darker, the white cloud behind him slightly greyer.

@@ -13,3 +13,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 The gilding, the look from the window, turning away to the mirror: the best scene of the first half. Small: at 1.2 s a second red stick (a piece of the Marotte) flies past at the right while she already stands on the heap: only one Marotte. Do not change anything else unless a critic names it.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+The crowd sinks into the brown wall: lift only the crowd by about 20 percent and cool it a little towards grey green, or darken the wall behind their heads. Leave the sky and the man in blue alone. If scene 7 changes its last frame, begin from the new one.

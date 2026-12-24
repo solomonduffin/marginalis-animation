@@ -12,3 +12,8 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+MUST: they call the ground the only thing that looks like stock 3D. The folding land is superb. In the composite, without new 3D frames: (a) a sharp engraved or parchment line texture over the plain, laid in correct perspective, same size everywhere, no smear towards the camera; (b) the moon keeps the ink outline and the hatching it has in the first frame, all through the scene; (c) a dark ink edge and hatching on the hanging stones and the far rocks; (d) the small people 30 percent stronger in colour, half the pale rim.
+2. The Marotte on top of the finished ball, twice as large, in the light, looking up at him as his little island leaves (15.8 to 16.8 s). He does not look back. This is the loss that scene 16 answers.
+3. The island does not fade out in mid air: it keeps its light and drifts out of the picture at the top right.

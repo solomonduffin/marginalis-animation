@@ -16,3 +16,6 @@ He draws a circle round himself beside her open hand: that is the whole film in 
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+Protect the end: the hand that stays open in the empty blue is called the best hold in the film. Only: a slow push of 10 to 15 percent towards him from 11 to 17 s, and at 20.6 s the sun turns from glowing to flat over 4 poses instead of one.

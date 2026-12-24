@@ -21,3 +21,7 @@ The measured finger, the withdrawn hand, the straightened tower: story and joke 
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
+NEW LENGTH 18.0 s (432 frames), the only scene that changes length. Cut 2 s out of 2.8 to 6.1 s (the big face begins to turn as soon as the tower has risen) and 1 s out of 15.1 to 16.4 s.
+MUST: one clear event at the finger. He sets the Compass on the fingertip and draws his small circle there: a gold spark, a gold ring no bigger than a coin on that huge finger. The giant's eyes widen, look at the ring, half a second. Then the hand closes gently and withdraws. He looks at his Compass: it was too small. The tower is the broken one with the orange floor and the rubble (the same cut-out as in scenes 10 and 12), not a whole one. First and last frame unchanged.

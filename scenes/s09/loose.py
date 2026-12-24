@@ -23,12 +23,13 @@ class Loose:
             for m in np.split(m,np.where(np.diff(m)>1)[0]+1):
                 if len(m)>1 and q[m].min()<1: fl.append((r,m,q[m]))
         L.rib=rs; return L,fl,u
-    def fly(s,S,t,fl,u,dark=0.,glint=.5):
-        V=s.V; C=s.C; byt={}
+    def fly(s,S,t,fl,u,dark=0.,glint=.5,clear=None,rib=1.):
+        """clear: (x,y,rx,ry), the place round the king that stays free"""
+        V=s.V; C=s.C; byt={}; free=lambda P: 1. if clear is None else (lambda v: v*v*(3-2*v))(np.clip((np.hypot((P[:,0]-clear[0])/clear[2],(P[:,1]-clear[1])/clear[3])-.62)/.45,0,1))
         for r,m,q in fl:
-            q=np.clip(q,0,1); p=r['p'][m]; d=p-C; R0=np.hypot(*d.T); f=np.arctan2(d[:,1],d[:,0]); e=q**2.1; R1=R0*(1-e)*(1+.05*np.sin(q*3.14)); f=f+.85*e+.10*np.sin(q*6.3+r['v']*9)*q; P=C+np.stack([np.cos(f),np.sin(f)],1)*R1[:,None]; k=q<.985
+            q=np.clip(q,0,1); p=r['p'][m]; d=p-C; R0=np.hypot(*d.T); f=np.arctan2(d[:,1],d[:,0]); e=q**2.1; R1=R0*(1-e)*(1+.05*np.sin(q*3.14)); f=f+.85*e+.10*np.sin(q*6.3+r['v']*9)*q; P=C+np.stack([np.cos(f),np.sin(f)],1)*R1[:,None]; k=q<.985; fr=free(P)*np.ones(len(P))
             if k.sum()<2: continue
-            byt.setdefault(r['tex'],[]).append((P[k],r['w'][m][k]*1.45*(1-.55*e[k]),r['v']))
+            byt.setdefault(r['tex'],[]).append((P[k],r['w'][m][k]*1.45*(1-.55*e[k])*np.maximum(fr[k]*rib,.001),r['v']))
         ti=tuple(1-dark*v for v in(.72,.80,.45))
         for tx,L in byt.items(): pg._ribbons(S,S.pagekit['soft'],[(p,w*1.7,0.) for p,w,v in L],1.,0,.30,(.12,.05,.07),off=(5,10)); pg._ribbons(S,A+f'stem_{tx}.png',L,1.,0,1.,ti)
         m=(u>0)&(u<1)
@@ -36,5 +37,5 @@ class Loose:
         a=V.arr[m].copy(); q=u[m]; h=s.h[m]; ip=V.ip[m]; lift=np.clip(q/.16,0,1); e=np.clip((q-.13)/.87,0,1)**2.0; d=ip-C; R0=np.hypot(*d.T); f=np.arctan2(d[:,1],d[:,0])+(.75+.5*(h[:,2]-.4))*e; R1=R0*(1-e)*(1+.20*(h[:,3]-.2)*np.sin(q*3.14)); P=C+np.stack([np.cos(f),np.sin(f)],1)*R1[:,None]
         P[:,1]-=26*np.sin(np.clip(q/.3,0,1)*1.57)*(1-e); sp=(h[:,4]-.5)*15*e+.35*np.sin(q*30+h[:,5]*9)*lift*(1-e); fl_=np.where(e>0,np.cos(e*(9+14*h[:,5])),1.); fl_=np.where(np.abs(fl_)<.18,.18*np.sign(fl_+1e-6),fl_); sc=(1+.28*np.sin(np.clip(e*1.3,0,1)*3.14))*(1-.72*e**1.3)*(1+.12*lift); c,n=np.cos(sp),np.sin(sp)
         rel=a[:,0:2]-ip; ux,uy,vx,vy=a[:,2]*fl_,a[:,3]*fl_,a[:,4],a[:,5]; rx=rel[:,0]; ry=rel[:,1]; a[:,0]=P[:,0]+(c*rx-n*ry)*sc; a[:,1]=P[:,1]+(n*rx+c*ry)*sc; a[:,2]=(c*ux-n*uy)*sc; a[:,3]=(n*ux+c*uy)*sc; a[:,4]=(c*vx-n*vy)*sc; a[:,5]=(n*vx+c*vy)*sc
-        over=np.clip((s.R*.97-R1)/220,0,1); a[:,11]*=(1-.30*(1-np.abs(fl_)))*(1-dark*.30-over*.24); a[:,10]*=np.clip((1-q)/.05,0,1); a[:,13]=1+lift*3+e*5; o=np.argsort(-R1); a=a[o]
+        over=np.clip((s.R*.97-R1)/220,0,1); a[:,11]*=(1-.30*(1-np.abs(fl_)))*(1-dark*.30-over*.24); a[:,10]*=np.clip((1-q)/.05,0,1)*free(P); a[:,13]=1+lift*3+e*5; o=np.argsort(-R1); a=a[o]
         pg._inst(S,a,0,.34,(3.2,6.),9.,glint,(1.,1-.10*dark,1.),1.)

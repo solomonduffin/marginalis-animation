@@ -13,7 +13,7 @@ class NS:
     def __init__(s,S): object.__setattr__(s,'_S',S)
     def __getattr__(s,k): return getattr(object.__getattribute__(s,'_S'),k)
 def setup(S):
-    N=NS(S); s02.setup(N); return N
+    N=NS(S); s02.setup(N); N.poet=Puppet(S,'assets/cut/cast/poet_rig'); return N          # the man in blue of scene 08, who was turned to gold there
 def planes():
     P=dict(valley.PLANES); g=lambda n,**k:P.__setitem__(n,tuple(k.get(a,v) for a,v in zip(('f','x','y','s','z','h','fl'),P[n])))
     g('castle',x=P['castle'][1]+1010.,y=P['castle'][2]-10); return P

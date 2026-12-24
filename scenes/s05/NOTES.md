@@ -1,5 +1,14 @@
 # s05 MIRACLES (16.0 s)
 
+**LAST ROUND, 04:35 to 05:10, 24 December. No event has moved: the table below holds.** What is new in the picture, same times:
+- **0.35-0.85** the Fool himself draws the first ring: his arm goes round with the Compass, a thin gold thread runs from its point to the head of the light. The same thread at 4.08, 7.31 and 9.58.
+- **1.375-3.0** he comes down with his knees drawn up, stretches his feet to the ground at 2.875, lands 3.125 as before.
+- **6.375** the loaf lands on the green townsman LEFT of the barrel (before: the bearded scholar on the right; nobody's belief is to be laughed at). For the sound: the same second, but it is heard a little to the left now.
+- **6.97-7.5** the flight to the house has four poses (shoots off, tucks, legs forward, knees bent) instead of one.
+- **13.375-13.625** one hand: it takes the crown at the rim, sets it on (13.5, crown sound), lets go. **13.75** the hand goes to his breast, he grins. (Before: fist on the hip at 13.625.)
+- **14.625 / 14.75** he gropes low / high; **14.875** the fingers touch the rim; **15.0** they hook under it, he grits his teeth, the crown moves a little; **15.125** up.
+
+**Changed for s06, 24 December, 05:00:** only his forearms (the shared rig of 01:24). Pose, place, camera, sun, people, ground: as before.
 **Hand-over to s06 (last frame):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, seed 4, pose `LAST` in scene.py = `dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4)` + dangle(p,.7), face 'power' with mouth 'smirk', eyes emit .3, show=('compass','crown'). NEW since 00:30: compass high, fist on the hip, legs apart, one knee bent; the old pose (both arms sloping down) read as a saint's statue. Scene 06 still has the old one in `fool_wide` (i<2). The compass is in the hand at screen left from the cut at 10.25 to the last frame. He holds this pose from 15.625. Halo centre (0,-236), radius 231. Horizon of the ground y 262.
 **Changed for s06, 00:30:** the pose (above) and the sky: no pale flakes and no scraps of cloud along the top edge. The cloth of s06 must be baked again (out/frames/s05_empty_15.96.png is new).
 **Changed for s06, 23:50:** pose, camera, people, sun: all as before. New: the ground (sharper, drawn) and brown instead of white paper edges. out/handover/s05_last.png is the true last frame; out/handover/s05_last_nofool.png is the same picture without the Fool (made with scenes/s05/last_nofool.py), to be lifted away behind him.
@@ -17,7 +26,7 @@
 | 4.08-4.58 | circle round the loaf; pause | same |
 | 4.875 | POP: 4, 11, 23, 40 loaves on four poses | same |
 | 5.375 | the heap goes up like a fountain, it rains bread until the camera leaves | same |
-| 6.375 | one loaf hits the scholar on the head and stays | same |
+| 6.375 | one loaf hits the green townsman (left of the barrel) on the head and stays | same |
 | **6.85-7.37** | whip pan right; the Fool flies over the roof, lands **7.5** | 7.62, 8.25 |
 | **7.31-7.80** | circle over the crooked house; pause | 8.06 |
 | **8.125** | POP: a whole roof hangs in the air. Both builders jump, eyes and mouths wide open; the red one's cap flies off (small whistle) | 8.125 |
@@ -42,7 +51,7 @@
 | **12.875** | looks at the crown again; only the ears of his cap twitch (tiny bell) | 13.125 |
 | **13.125** | leans, hand out, bearers wind up. The Marotte's head sinks, its ears fall: sad until the cut | 13.375 |
 | **13.25 / 13.375** | the crown flies / is in his hand, beside his face | 13.5 / 13.625 |
-| **13.5** | CUT on the movement, very close; the frame stands still until 15.4. His head is the middle of the sun. THE CROWN IS ON, on top of the cap (crown sound, small proud chord); 13.625 fist on the hip | 13.75 |
+| **13.5** | CUT on the movement, very close; the frame stands still until 15.4. His head is the middle of the sun. THE CROWN IS ON, on top of the cap (crown sound, small proud chord), his hand still at the rim; 13.75 the hand goes to his breast | 13.75 |
 | 13.625-14.0 | the beat: he is pleased, nothing moves | 13.875 |
 | **14.0** | it tips (a tiny creak) | 14.25 |
 | **14.125** | it slides to his brow; his eyes go up, mouth open (short slide down) | 14.375 |
@@ -86,7 +95,17 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
   House: the rest is paid for with the hats (gone: from a distance they were floppy things in the way of the house) and with a quicker crouch and turn. The heads b1_wow, b2_wow are painted over the builders' own heads.
   Last pose: see the hand-over.
 
+- **04:35, the last round.** Found unfinished work of 01:24: the crown shot with a new arm, a new clock that took 1 s out of the bread and the house, a drawn thread at the rings, new flight poses. The clock is undone (times are locked); the rest is kept and finished.
+  THE ARM of the two-shot and the close-up (11.125 to 15.7), `bake_arm.py`, rig assets/cut/s05/fool_big: one sleeve, by the painter of the Fool himself (Knave of Tethers, same pack, Met, CC0): gold band at the shoulder, puffed blue sleeve, gathers, plain gold cuff. It bends (the Knave's one arm) or stretches (his other arm, made as wide and as blue, with the same gold band). New: `cap.png`, a rounded tan shoulder that grows out of his jacket, so that the sleeve comes from a shoulder and is not pinned to the chest. One hand, drawn in the pack's pen on its bare card: open, or hooked over the rim; on the breast it is the hand of the King of Horns. `hold()` works out shoulder and wrist so that the fingers stay on the rim wherever the crown goes.
+  I kept this private arm because it is plainly better drawn at 2100 px than the shared tubes; everywhere else (0 to 11.125 and from 15.75) his arms are the shared ones with the real forearms, also in the russet copy (`bake_solid.py fool`) and at his right arm in the close-up.
+  In the close-up he has no extra paper band any more, only the thin edge of his own parts; the Compass hangs so that no loose end of its arc shows in the corner.
+  `bake_bearer.py`: the two bearers' raised sleeves run softly into the shoulder in the two-shot (before: a hard brown polygon on the chest).
+  0 to 2.7: he stays dark with an ink contour until he is behind the barrel; the change to the cream edge is one snap there, no fade.
+
 ## Weak spots
+- 15.625 to 15.75: in the middle of the move out his sleeve changes from the painter's one to the shared one (the last frame must be the shared rig, for s06).
+- The kneeling people at the right are the shared villagers: the green man kneels badly (upright body, short legs). Not touched, they stand in the last frame.
+- The rings are still smooth light, the thread is gold leaf: two materials.
 - 9.5 to 10.25 is dense now: pan, crouch, turn, circle, flash in 0.75 s. It is the fourth circle, so we know the trick, but there is no pause in it.
 - The man in red stands near the left edge in the rest; his face is about 80 px wide.
 - The kneeling man in red hides part of the barrel, so the Marotte stands beside his back as much as beside the barrel.
@@ -97,7 +116,6 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - The dust when the house lands (8.5 to 8.8) is soft round puffs, softer than the drawing around it.
 - The house's ink is made from its own scan lines; seen close (9.5 to 10.2) the roof looks a little rough.
 - In the close-up there is only blue sky beside the sun: a clear emblem, but no life at the edges for 1.9 s.
-- The kneeling bearer in pink has a hard brown line inside his sleeve (the joint of the shared rig), plain at 12.0 to 13.5.
 
 ## Joins, 24 December, third round
 - s04 (final of 00:10) -> s05 (final of 00:59): same pose, same ring, same place. Checked side by side.

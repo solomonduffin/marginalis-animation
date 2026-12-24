@@ -1,3 +1,22 @@
+# THE LAST ROUND (24 Dec, 04:35). Where this part and the older text below differ, this part holds
+Old version: out/versions/s07_last0/. New art: `bake_last.py` (train cushion aged planks; it also points king2/rig.json to the aged cap parts).
+
+State found: the round of 00:28 was complete, nothing half done (video 01:20 = code 01:16). CRITIC.md speaks about the version BEFORE that round; what it says about the cream cloud bank, the ladder man, the praying hands, the hinge at 14.88 and the birds had been answered there.
+
+- **The emperor sits.** `train_last.png` replaces `train.png`: two knees apart, each King Avenir's own drawn knee (`throne_getty_josaphat_avenir`, CC0; the second one turned and with one fold more), the cloth hanging in bows between them, thighs coming from the belt, folds going on into the train where his folds end, no straight join, no blurred bar. The mantle now goes up behind his back.
+- **A seat:** planks on the stone block and, sticking out on both sides, the king's own green bolster with tassels from the same leaf (`cushion.png`).
+- **Real forearms:** out of each wide ermine sleeve comes the fitted sleeve of the shared rig with its gold cuff (blue on the left, ochre on the right: foreL_open.png, foreR_open.png, read only). The open hand is now the shared one. The card's open palm is no longer used. KEPT on purpose: the private closed fist (king2/fist.png), because it has fingers, nails and a thumb and the shared one is an oval.
+- His hand closes on the Marotte where it stands (13.75 open palm behind the stick, 13.875 fist). Before, the Marotte jumped to the hand.
+- **They react:** the six courtiers stop bowing when he wakes (12.875, amazed, then happy) and throw up their arms when he lets go (16.375 to the end of the fall).
+- The clouds behind the throne are darker and cooler, so the red king stands out.
+- The man in yellow now looks at something: from 6.3 to 9.2 the gold line on the tower is bright, with sparks running up it.
+- Marotte, ribbons, ear, cock's head: the bare pale paper is aged brown (`marotte_aged/`, `king2/aged/`). From 17.9 on the shared Marotte is used again, so the last picture is the contract with s08.
+- Planks: the small dark stamps that looked like script are painted over (`plat*_l.png`).
+
+**All event times are unchanged.** Sound: nothing new is needed; possible extras: a small gasp of six people at 12.9 and at 16.4, a faint shimmer 6.3 to 9.2.
+
+Not done: the faster climb right after the wheel (it would move the times of all storeys, and they are locked); stretcher group; repeated carriers; the men in the doorways and the man with the moon stay unexplained; tower width; the Compass is still a photograph of metal; no bounce in the fall; the stick is small in the last frames (contract).
+
 # ROUND 1 OF THE BLIND CRITIC (24 Dec, 00:28 to 01:20). Where this part and the older text below differ, this part holds
 Old version: out/versions/s07_r1/. New art: `bake_r1.py` (sleeve torso fist train rig clouds redbank throne), new folder assets/cut/s07/king2.
 

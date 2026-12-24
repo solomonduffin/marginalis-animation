@@ -147,7 +147,7 @@ def lev_(p): return 0. if p<G0 else pick(p,LEV)
 # the witnesses, left to right. who, x where they stop, when they stop, [time, pose, step from there], when they go on. Poses: WIT in bake_folk.py
 WT=[('vil_rosegown',-1190,6.5,[],9.75),('vil_pointer',-1010,6.625,[],9.875),
  ('vil_green',-652,6.5,[(6.75,'y0',0),(7.125,'y1',-4),(7.375,'y2',-10),(7.75,'y3',-10),(8.,'y2',-10),(8.25,'y3',-10),(8.5,'y2',-10),(8.875,'y4',-10)],9.875),      # throws his hands up before his face
- ('vil_redhood',-474,6.625,[(6.75,'y0',0),(7.0,'y1',-8),(7.25,'y2',-22),(7.625,'y3',-26),(7.875,'y2',-26),(8.125,'y3',-26),(8.375,'y2',-26),(8.625,'y3',-26),(9.0,'y4',-26)],9.75),      # starts back, palms out: not me
+ ('vil_redhood',-490,6.625,[(6.75,'y0',0),(7.0,'y1',-8),(7.25,'y2',-22),(7.625,'y3',-26),(7.875,'y2',-26),(8.125,'y3',-26),(8.375,'y2',-26),(8.625,'y3',-26),(9.0,'y4',-26)],9.75),      # starts back, palms out: not me
  ('vil_orange',306,6.5,[(6.625,'x0',0),(7.0,'x1',12),(7.25,'x2',24),(7.5,'x3',34),(8.875,'x4',34)],9.75),      # hand to her cheek, open-mouthed
  ('vil_pilgrim',536,6.625,[(6.75,'x0',0),(7.25,'x1',10),(7.375,'x1',22),(7.625,'x2',30),(8.125,'x3',30),(8.375,'x2',30),(8.625,'x3',30),(9.0,'x4',30)],9.875),      # is it on me too? looks at his own hands
  ('sol_red',772,6.5,'time',9.625),                                                                              # goes on marking time; at 7.875 he sees it and stops dead, at 9.0 he is a soldier again
@@ -183,7 +183,7 @@ def rays(S,P,yl,o,k,lev):
 def beam_(S,P,yl,o):
     P=np.array(P,float); c=np.array([PX+4,(PY+8+yl)/2]); d=c-P; nn=np.array([-d[1],d[0]])/np.hypot(*d); hw=70+.36*(PY-yl); S.mesh(S.glowt,np.stack([np.stack([P-nn*12,c-nn*hw]),np.stack([P+nn*12,c+nn*hw])]),uv=np.array([[[.1,0],[.9,0]],[[.1,1],[.9,1]]]),tint=(1.,.60,.20),opacity=.20*o,blend='add')
 def B(S,t):
-    p=step(t); z=keys(t,[(5,440),(5.55,440),(6.3,500),(6.42,500),(6.82,0),(7.2,0),(9.3,170),(10.25,195)]); cx=keys(t,[(5,PX+130),(5.5,PX+130),(5.95,PX+70),(6.42,PX+70),(6.82,-24),(7.2,-24),(9.3,-34),(10.25,-38)]); cy=keys(t,[(5,PY-272),(5.5,PY-280),(5.95,PY-395),(6.42,PY-400),(6.82,6),(7.2,6),(9.3,26),(10.25,30)]); S.camera(cx,cy,z,1); S.sun=(.2,.35)
+    p=step(t); z=keys(t,[(5,440),(5.55,440),(6.3,500),(6.42,500),(6.82,0),(7.2,0),(9.3,110),(10.25,132)]); cx=keys(t,[(5,PX+130),(5.5,PX+130),(5.95,PX+70),(6.42,PX+70),(6.82,-24),(7.2,-24),(9.3,-34),(10.25,-38)]); cy=keys(t,[(5,PY-272),(5.5,PY-280),(5.95,PY-395),(6.42,PY-400),(6.82,6),(7.2,6),(9.3,26),(10.25,30)]); S.camera(cx,cy,z,1); S.sun=(.2,.35)
     for y_ in(-860,-560,-260,40): S.sprite(S.wall,-700,y_,w=2000,anchor=(.5,0),z=520,bright=.42)
     S.sprite(S.low,380*SB+BX,1180*SB+BY,scale=SB,anchor=(0,0),z=500,flat=.26,flatcol=(.105,.062,.072),sat=.9)
     E=S.T_*SB; E=np.stack([E[:,0]+BX,E[:,1]+BY,E[:,2]*1.12],1); kp=(np.abs(E[:,0])<1250)&(E[:,1]>-760)&(E[:,1]<230)&~((np.abs(E[:,0]-PX-60)<300)&(E[:,1]>-215)); slots(S,E[S.nb:][kp[S.nb:]],(.72,.56,.47),500); E=E[kp]; n=len(E); big=int(np.argmax(E[:,2]-np.abs(E[:,0]+650)*.1)); face=(PX+30,PY-560)
@@ -287,7 +287,7 @@ def hall(S,t,p,dk):
     u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))]); x,y,h,z=[a+(b-a)*u for a,b in((-86,-150),(806,338),(890,528),(-868,0))]; w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
     if 11.125<=p<11.625: q['torso']=q['torso']+1.6*w_; q['head']=q['head']-2*w_; bob=5.*(w_>0)
     if p>=11.375: dot(S,x+4,y+2,250,46,(.012,.004,.006),1.,z=z); dot(S,x-30,y+8,360,60,(.012,.004,.006),.8,z=z)
-    S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2)
+    M=S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2); cuff(S,M,z=z,tint=(1.02,.97,.90))
 SHOW=('robe','crown','compass','openL')
 # ------------------------------------------------ the mirror, close: his head on the left, the other one on the right
 TM=11.75; FX,FY,FH_=468.,34.,1110.                                                  # the frame: middle and height
@@ -306,11 +306,14 @@ def kingAt(S,where,h,pose,flip,t,jit,glow=None,**k):
     """draw him so that the middle of his face is at a given place. comp: (tilt, opening) of the raised Compass, held up between his face and the glass"""
     q=dict(pose); comp=q.pop('comp',None); P=S.kingC if comp else S.king; P.parts['foreLo']['z']=18 if q.pop('front',0) else 9; 
     if comp: q['Rs']=(-150,20)
-    q=arms(P,q); M=P.solve(0,0,h,q,flip=flip,jitter=0); a=P.point(M,'head',325,655); X,Y=where[0]-a[0],where[1]-a[1]; M=P.draw(X,Y,h,t=t,pose=q,flip=flip,jitter=jit,show=SHOW if not comp else('robe','crown','openL'),hide=() if not comp else('handR',),sleeves='front',**k)
+    q=arms(P,q); M=P.solve(0,0,h,q,flip=flip,jitter=0); a=P.point(M,'head',325,655); X,Y=where[0]-a[0],where[1]-a[1]; M=P.draw(X,Y,h,t=t,pose=q,flip=flip,jitter=jit,show=SHOW if not comp else('robe','crown','openL'),hide=() if not comp else('handR',),sleeves='front',**k); cuff(S,M,bool(comp),**{a_:b_ for a_,b_ in k.items() if a_ in('tint','sat')})
     if comp:
         s_=h/P.h; c=P.point(M,'handR',78,106); C=S.comp; k={a_:b_ for a_,b_ in k.items() if a_ in('tint','sat','rim')}; r0=C.parts[C.root]['pivot']; H=C.h*s_*KC; ro=(198+comp[0])*(1 if flip else -1); hg=C.point(C.solve(0,0,H,{'legB':comp[1]},flip=flip,rot=ro,jitter=0),'legA',871,52); C.draw(c[0]-hg[0],c[1]-hg[1],H,t=t,pose={'legB':comp[1]},rot=ro,flip=flip,jitter=0,shadow=.35,shadow_off=(-8,12),shadow_blur=14,glint=.25,**k); S.sprite_m('assets/cut/fool/motley/handR_v3.png',M['handR'],edge=.85,**k)
     return M
 KC=.215
+def cuff(S,M,right=False,**k):
+    """plain gold over the zigzag of his cuffs: small, the zigzag looks like letters (W A V)"""
+    for part,x,y,a,w,h in(('foreLo',200,376,0,94,29),)+((('foreR',187,177,-40.6,108,29),) if right else ()): S.sprite_m(S.beam,M[part]@mat(x,y,a,w/92.8,h/74,.35*928,37),crop=(.30,0,.40,1),gild=1.,**k)
 def close(S,t):
     p=step(t); e=ramp(t,14.4,16.7,0,1,lambda u:ease_io(u,2.05)); Z=(300/R1)**e; k=1-smooth(prog(t,14.4,15.95)); cx=keys(t,[(TM,18),(14.4,34,lin)]); cy=keys(t,[(TM,-2),(14.4,-8,lin)]); Z0=1+.035*smooth(prog(t,TM,14.4)); Z=Z0*(300/(R1*Z0))**e; X,Y=QX-(QX-cx)*k*Z0/Z,QY-(QY-cy)*k*Z0/Z; S.camera(X,Y,0,Z); S.sun=(.45+.03*(t-10),.35)
     dk=1-smooth(prog(t,15.3,16.45)); g=lambda v:(v*dk,v*dk*.94,v*dk*.86); _,fc,sw,at,q=[c for c in CL if p>=c[0]][-1]; q=dict(q); q['tasL']=q['tasR']=4+3*math.sin(p*9); gone=keys(p,[(12.125,0),(12.25,.6),(12.375,1.)]); on=ramp(t,ON,ON+.25)
@@ -323,10 +326,10 @@ def close(S,t):
         with S.group(keep=True) as m: S.sprite(S.glass,FX,FY,h=FH_)
         with S.group(keep=True) as r:
             S.sprite(S.sq,FX,FY,scale=1,sx=mw/7,sy=FH_/7,tint=(.020*dk,.010*dk,.014*dk)); S.sprite(S.cope,FX+60,FY-10,h=FH_*1.15,tint=g(.15),sat=.5); dot(S,FX,FY,mw*1.9,FH_*1.1,(.012,.006,.01),.45)
-            fa=(QX+(-352-at[0])*.22*(1-smooth(prog(p,13.125,13.375))),QY+(at[1]+46)*.3*(1-smooth(prog(p,13.125,13.375)))); M=kingAt(S,fa,HR,q,False,t,.35 if p<13.125 else 0,face=fc if p<12.25 else 'blank',swap=sw if p<12.25 else {},tint=g(.70),sat=.80)
+            fa=(QX+(-352-at[0])*.22*(1-smooth(prog(p,13.125,13.375))),QY+(at[1]+46)*.3*(1-smooth(prog(p,13.125,13.375)))); M=kingAt(S,fa,HR,q,False,t,.35 if p<13.125 else 0,face=fc if p<12.375 else 'blank',swap=sw if p<12.375 else {},tint=g(.70),sat=.80)
             if gone>0:
                 c=S.king.point(M,'head',325,655); hs=HR/3130/3; an=math.degrees(math.atan2(M['head'][1,0],M['head'][0,0]))
-                S.sprite(S.hole,c[0],c[1],scale=1,sx=600*hs/512*1.12,sy=830*hs/512*1.12,rot=an,opacity=gone)
+                S.sprite(S.hole,c[0],c[1],scale=1,sx=600*hs/512*1.12*gone,sy=830*hs/512*1.12*gone,rot=an)      # it opens from the middle of the face; never a dark veil over a face
             if lit>0: dot(S,QX,QY,760,760,(1.,.55,.16),.16*lit*dk,blend='add')
             S.mesh(S.sq,np.array([[[FX-330,FY+470],[FX-190,FY+470]],[[FX+110,FY-520],[FX+250,FY-520]]]),tint=(.8,.75,.7),opacity=.045*dk)
         S.layer(r,mask=m['tex']); S.sprite(S.frame,FX,FY,h=FH_,shadow=.6,shadow_off=(-14,18),shadow_blur=30,tint=g(.70),glint=.10*dk)

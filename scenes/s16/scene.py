@@ -58,7 +58,7 @@ vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,108
  float sl=0.,sa=0.; for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ vec4 e=texture(pic,uv+vec2(i,j)*4.*px); sl+=dot(e.rgb,vec3(.3,.59,.11)); sa+=e.a; } float ab=sa/49.;
  b=mix(b,mx,.8*hk*step(0.,mr)); b=(b-.5)*ct+.5; float L=clamp((sl/max(sa,1e-3)-.5)*ct+.5,0.,1.); float hs=smoothstep(.45,.9,ab); float L1=clamp(dot(b,vec3(.3,.59,.11)),0.,1.);
  vec2 s0=p*vec2(540.,-540.),s=s0-anc; float w1=.5+.5*sin(6.28318*(s.y*.80+s.x*.42+L*58.)/7.5); float w2=.5+.5*sin(6.28318*(s.y*.55-s.x*.75-L*40.)/7.5);      // two sets of ruled lines that bend with the light on the form
- float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8);
+ float d1=clamp((.80-L)*1.25,0.,.92),d2=0.;      // one set of lines only, nothing crosses
  float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
  if(on>0.){      // THE GREAT EYE: circles round the pupil, like the rings an engraver cuts on a globe. They lie on the ball itself (the true sphere, met by the ray of sight) and turn with it.
   vec3 d=normalize(vec3(p.x*540.,FF,p.y*540.)); float b0=dot(oc,d),q2=dot(oc,oc)-b0*b0; float in_=1.-smoothstep(1.068,1.080,sqrt(q2)); if(in_>0.){
@@ -156,7 +156,7 @@ def fool_face(p):
     if any(a<=p<a+b for a,b in((21.0,.125),(24.5,.125),(27.13,.055))): sw={'eyes':'closed'}
     return f,sw
 PAINT=(24.95,26.1)
-HAND=dict(foreRo=dict(tint=(.93,.87,.765)))
+HAND={n:dict(tint=(.979,.933,.822)) for n in('foreL','foreR','foreLo','foreRo')}      # the paper of the forearms is a little greyer than the body: brought to one paper
 def late(): return NOW[0]>=tl.S0
 def ink_fool(S,x,y,h,p,t,**fx):
     """the drawn Fool, from the giving on: crown and all"""
@@ -173,7 +173,7 @@ def fool(S,t):
     if late(): return fool_late(S,t)
     p=step(t); x,y,h,rot=fool_place(t,p); pose=fool_pose(p); face,sw=fool_face(p); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); k=dict(t=t,pose=pose,face=face,swap=sw,flip=p<FRONT,rot=rot,seed=5,jitter=1. if h>250 else .5); isl=h*.80
     if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.1),dissolve_col=(.75,.70,.60),bright=.95,opacity=1-s3(cl(g*2.7-.30)))
-    ink=dict(tint=(.93,.90,.83)); allp=set(S.fool.parts)
+    ink=dict(tint=(.93,.90,.83),parts_fx=HAND); allp=set(S.fool.parts)
     if g>0: S.inkf.draw(x,y,h,hide=('handR',),show=('crown',),**k,**ink)
     if g<1: M=S.fool.draw(x,y,h,rim=.25,dissolve=g*1.0,dissolve_col=(1.,.96,.86),hide=('handR',),show=('crown',),**k)
     else: M=S.fool.solve(x,y,h,pose,p<FRONT,rot,1.,k['jitter'],5,t)

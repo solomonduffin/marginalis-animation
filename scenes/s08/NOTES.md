@@ -1,4 +1,4 @@
-# s08 THE CITY OF EYES (17.0 s, round 4: gauntlet round 1 answered)
+# s08 THE CITY OF EYES (17.0 s, last round, 24 December 04:36-05:10)
 
 ## What happens
 - 0.00-0.62 The Marotte falls on from the last frame of s07: frame 0 has the same angle (-126 deg) and place, the red-brown streaks go on at y=327-1760 t. The city comes up through them from 0.1 on and is clear at 0.34. No second dissolve.
@@ -10,14 +10,15 @@
 - 6.375 the city blinks, 6.5 stares; the march stops. 6.625 he looks up, afraid.
 - 6.75 The ring lights up in the great eye behind him; the other eyes grow dim. 6.875 gold rays reach his shoes.
 - **7.0-9.125 the gold climbs, 2.1 s. The rays come down IN FRONT of him and end on the edge of the gold.** He looks at his feet (7.0), crouches and heaves (7.25-7.5), **7.625 tries to step away: the heel lifts, the shoe does not come; 7.875 he falls back**, 8.0-8.5 lifts the daisy away from the gold. It waits at the heart (8.4-8.7) and under the chin (8.9-9.1); one last slow blink (8.875). 9.375 his eyes go last.
-- **The witnesses, 6.6-9.6, left to right** (table WT in scene.py, poses WIT in bake_folk.py): a man in green takes a woman by the shoulders and drags her back; she holds her cheek, open-mouthed. A man in yellow shields his eyes. A fair young man stares at his own hands: is it on me too? A soldier marks time and has seen nothing (one frightened look at 8.0-8.25). A greybeard hides his face. From about 8.9 they are sad and look down. The gold lights the side of each that faces him. Behind them only a dark mass.
+- 8.375-8.875 he goes on straining: head back, mouth open, the daisy as far away as his arm goes; 8.75 only his head can still move; then the last blink.
+- **The witnesses, 6.6-9.6: five, all different, air between them** (table WT in scene.py, poses WIT in bake_folk.py), left to right: a man in green shades his eyes; a man in a red hood starts back, palms out (not me); a woman, hand to her cheek; a fair young man stares at his own hands (is it on me too?); a soldier marks time, at 7.875 sees it and stops dead, at 9.0 is a soldier again. From 8.875-9.0 the others are sad and look down. The gold light lies on the side that faces him and grows with the gold. The dark crowd behind them runs off (7.25-8.3).
 - 9.25-10.0 one petal falls, larger, and the daisy keeps the gap (also in the window shot). 9.625 the march goes on round him.
-- 10.0 CUT, the palace window from outside: the Fool waves to his people. 10.25 he looks down: the golden man with his living daisy, among people who all look the other way. **10.5-11.0 his smile drops**, hand on his heart. 11.0 he turns AWAY, and walks in; the camera follows through the arch (11.0-11.75).
-- 11.75 leans to the mirror: there he still has a face. 12.0 hand to his own face; 12.125-12.375 the face in the glass goes out. 12.5-13.125 shock, held. 13.125 the hands sink. **13.25 the ring lights up in the hole; 13.375 he looks; 13.5 it shines in his eyes; only then, 13.75, he smiles.** 14.125 he turns to the raised Compass.
-- 14.3-16.7 push into the ring; it blinks once (15.35-15.84). 16.7-17.0 gold ring, centre, radius 300, on black = first frame of s09.
+- 10.0 CUT, the palace window from outside, closer than before: the Fool waves to his people. 10.25 he looks down: the golden man with his living daisy. **10.5-11.0 his smile drops**, 10.625 hand at his throat. 11.0 he turns AWAY and walks in; the camera follows through the arch (11.0-11.75).
+- **11.75 CUT (new), close: his head on the left, the mirror on the right.** There he still has a face. 12.0 hand up, 12.125 on his cheek; 12.125-12.375 the face in the glass goes out. 12.5 shock, recoils; 12.875-13.125 feels his own cheek: is it there? **13.25 the ring lights up in the hole; 13.375 he looks; from 13.25 its gold creeps over him; 13.5 it is in his eyes; only then, 13.75, he smiles.** 14.0 blinks, 14.125 the Compass is up between him and the glass, held to 14.8.
+- 14.4-16.7 push into the ring; it blinks once (15.35-15.84). 16.7-17.0 gold ring, centre, radius 300, on black = first frame of s09.
 
 ## How people are made
-bake_folk.py makes every pose of every person into one finished drawing (assets/cut/s08/bk) with a thin old edge. The man in blue has painted faces (down, shut, look, dread, last, lift). The king has sleeves of his own robe. Gold (`gold()`) keeps the brush strokes. Contact sheet: look_bk.py. bake_r2.py: roof, palace wall and arch, mirror, lids. bake_r3.py: banner without the gap that looked like a crescent, the near tower with cut stones and hatching, the pale line taken off the citizens' feet (run it again after `bake_folk.py crowd`). bake_r4.py: the daisy with a whole stem (flower2, flower_g cut at the ground, flower_h with one petal gone; the old flower.png is untouched because s18 uses it), tuft and crack, gilded rays, the hole in the mirror face. glow() in bake_folk.py makes the gold light (`*_r.png`). clean() and trim() take the old paper off crown, crest and tassels.
+bake_folk.py makes every pose of every person into one finished drawing (assets/cut/s08/bk) with a thin old edge. The man in blue has painted faces (down, shut, look, dread, last, lift). **The king is no longer a baked drawing: he is the shared Fool puppet, live, with his real forearms** (window, hall, mirror, reflection). arms() in scene.py puts a hand or fist where it should be (measured from his face); kingAt() places him by his face. The k_* and m_* pictures in bk/ are not used any more; the golden colossus is baked from the same puppet (colossus(), new arms). cuff() lays plain gold over the zigzag of his cuffs, because at small size it looks like the letters W A V (true for the shared rig in every scene). The hole in the glass opens from the middle of the face; no dark veil over a face. Gold (`gold()`) keeps the brush strokes. Contact sheet: look_bk.py. bake_r2.py: roof, palace wall and arch, mirror, lids. bake_r3.py: banner without the gap that looked like a crescent, the near tower with cut stones and hatching, the pale line taken off the citizens' feet (run it again after `bake_folk.py crowd`). bake_r5.py: feet of the red-hooded man. bake_r4.py: the daisy with a whole stem (flower2, flower_g cut at the ground, flower_h with one petal gone; the old flower.png is untouched because s18 uses it), tuft and crack, gilded rays, the hole in the mirror face. glow() in bake_folk.py makes the gold light (`*_r.png`). clean() and trim() take the old paper off crown, crest and tassels.
 
 ## Sources (all "use":"film")
 | name | used for | licence |
@@ -48,9 +49,12 @@ Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hat
 ## Files
 scene.py · bake_folk.py, bake_r2.py, bake_r3.py, look_bk.py · eyes_table.py, win_auto.json, win_small.json (where the eyes are) · crop.py, bake_city.py, bake_rest.py (scans to parts, round 1; window, frame, eye_shut, city, banner and dtower are replaced by bake_r2 and bake_r3)
 
-## Known weak spots (round 4)
-- The witnesses at the edges are cut: the man in green by the tower from about 8.3, the soldier and the greybeard by the right edge as the camera moves in.
-- The two men right of the gap still have touching cap tips at 7.5-8.8.
+## Known weak spots (last round)
+- The man in green stands half behind the tower from about 8.5, the soldier is cut by the right edge from about 9.3, as the camera moves in.
 - His right foot slides about 30 px in the failed step (7.625).
-- The king still leans on the hem of his robe at 11.75-12.4, with a stronger shadow only. The wide shot (2-5 s) is the old staging with fewer open eyes.
+- The king walks in with a rocking robe, not with steps (1 s, his feet leave the frame at the bottom).
+- In the shock (12.5-12.75) his elbow lies over the edge of the mirror frame.
+- The gold man is still a recoloured drawing. The wide shot (2-5 s) is the old staging; eyes repeat.
 - City lines are still thicker and softer than the figures in the close shots.
+
+No event moved. One new picture cut at 11.75, on the old sound cue "the hall: no room tone".

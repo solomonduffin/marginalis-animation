@@ -50,7 +50,7 @@ RUN0,LEAPT,SEAT,DOWN,OFF,SHUT=8.5,10.25,10.5,11.875,13.875,15.75        # he run
 GONE=17.75
 def where(t):
     """his place on the paper (row, ridge) in shot C"""
-    s=step(t); return keys(s,[(0,(.8,13.)),(RUN0,(.8,13.)),(9.25,(4.2,13.)),(9.75,(7.2,13.6)),(LEAPT,(10.4,14.4)),(SEAT,(11.5,17.)),(99,(11.5,17.))],ease=False)
+    s=step(t); return keys(s,[(0,(1.7,13.)),(RUN0,(1.7,13.)),(9.25,(4.2,13.)),(9.75,(7.2,13.6)),(LEAPT,(10.4,14.4)),(SEAT,(11.5,17.)),(99,(11.5,17.))],ease=False)
 def fool(t):
     s=step(t); sh=shot(t); CF=camF(t); ex={}
     if t<.75 or t>=GONE: return None
