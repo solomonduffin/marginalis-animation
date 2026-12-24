@@ -11,7 +11,7 @@ class Fake:
     def tex(s,*a): return None
     def sprite_m(s,p,M,z=0,**fx):
         a=tx(p.replace('\\','/')); A=np.array([[s.k,0,s.im.shape[1]/2-s.k*s.cx],[0,s.k,s.im.shape[0]/2-s.k*s.cy],[0,0,1.]])@M; sc=abs(np.linalg.det(A[:2,:2]))**.5
-        while sc<.5: a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); A=A@np.diag([2,2,1.]); sc*=2
+        while sc<.5 and min(a.shape[:2])>3: a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); A=A@np.diag([2,2,1.]); sc*=2
         b=cv2.warpAffine(a,A[:2],(s.im.shape[1],s.im.shape[0]),flags=cv2.INTER_LINEAR); s.im=s.im*(1-b[...,3:])+b[...,:3]
 def shot(t,w=380,h=420,k=1.75):
     S=Fake(w,h,k,0,0); S.fool=Puppet(S,m.C+'motley'); m.paths(S); f=dict(m.fool_state(t)); x,y,pose,flip=[f.pop(q) for q in('x','y','pose','flip')]; f.setdefault('show',('marotte',)); sq=f.get('squash',1.); S.cx,S.cy=x,(449 if t<5.5 else y)-88; gy=y

@@ -16,7 +16,7 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - Her face: down to her measured hand (14.0), level while he turns, up after him (17.25-18.25), and once more, far up, when he is out of the picture (18.25-18.5).
 - Two older versions are kept whole, code and video: `out/versions/s13_measure/` (circle, without the crown joke and the two fists) and `out/versions/s13_hands/` (three steps, no measuring and no circle).
 - The Compass in this scene has real legs (parts q_A, q_B, q_J, group 'divider', added to the Fool's rig in `setup`); `both()` puts both fists on it.
-- The crown in the fall: he falls upside down, so the crown drops off his head (1.75-2.125), hangs in the air below him while he stares at it (2.125-2.375), he snatches it (2.5) and claps it on again crooked (2.75), and holds it so with one hand until 4.25. The camera goes nearer for this (zoom 1.62 at 2.1-3.0) and is back out at 4.5. From 7.0 the crown sits straight.
+- The crown in the fall: he falls upside down, so the crown drops off his head (1.75-2.125), hangs in the air below him while he stares at it (2.125-2.375), he snatches it (2.5) and claps it on again crooked (2.75), and holds it so with one hand until 4.25. The camera goes nearer for this (zoom 1.62 at 2.1-3.0) and is back out at 4.5. From 7.0 the crown sits straight. So the crown is off his head for about three quarters of a second; that is the joke.
 - The camera is locked from 14.5 to 19.25.
 - The crown stays on his cap. His hand is my own open hand from the rig fool13 (made before the shared `openL` existed, same idea).
 - He never stands with his arms straight out: in the centre he passes through three dancing poses (both arms up; one up and one down with a bent knee; one over the head with a raised knee).
@@ -82,3 +82,4 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 ## The two joins (checked)
 - IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
 - OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (checked again against s14's final of 24 Dec 00:13: every band within a few levels). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.
+- Checked again on the final of 24 Dec 01:18: 528 frames, 22.0 s; first frame unchanged, against s12's last (00:37) every star in place; last frame's sun against s14's first (00:38) same centre and radius. out/handover/s13_first.png and s13_last.png are from this final.

@@ -34,7 +34,7 @@ vec4 image(vec2 p){ vec2 u=v; vec4 c=texture(tx,u); vec2 px=1./R; float s=R.y/10
  if(so>0.){ vec4 m=vec4(0); for(int i=0;i<16;i++){ float q=sqrt((float(i)+.5)/16.)*7.5; float a=float(i)*2.39996; m+=texture(tx,u+vec2(cos(a),sin(a))*q*px*s); } vec3 av=m.rgb/max(m.a,.01); float bl=smoothstep(-.02,.10,av.b-av.r); float pl=smoothstep(.02,-.25,r.b-r.r-.16); 
   r=mix(r,r*vec3(.42,.70,1.00),so*bl*(.35+.60*pl)); float y=dot(r,vec3(.3,.59,.11)); float y2=mix(y,smoothstep(.03,1.12,y)*1.05,.85*so); r*=(y2+.004)/(y+.004); r=mix(vec3(y2),r,1.+.08*so); r=max(r,0.); }
  float l=dot(r,vec3(.3,.59,.11)); float e=0.; for(int i=1;i<=3;i++) e+=c.a-texture(tx,u+dir*px*s*float(i)*(1.5+.9*bk)*sc).a; e=clamp(e/3.,0.,1.); float wr=0.; if(bk>0.){ for(int i=1;i<=8;i++) wr+=(1.-texture(tx,u+dir*px*s*sc*float(i)*4.2).a)*(1.-float(i)/10.); wr=clamp(wr/3.,0.,1.); wr*=wr; }
- float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*(i%2==0?3.4:2.0)).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*mix(cc,cc*vec3(.80,.96,1.04),bk)*(.60+.55*f*(1.-.6*min(bk,1.)))*dk*(1.-.80*ed*(1.-.80*f))*max(.16,1.-.34*bk-max(0.,bk-1.)*.7); o+=r*gc*gk*(.10+1.1*f*f)*(1.-.86*min(bk,1.)); o+=r*gc*gk*wr*bk*2.6; o+=(gc*gk*(1.1+1.5*bk)+vec3(.35,.62,.6)*ck*(1.-.75*so))*e*(.35+.65*l+.3*f); float A=c.a+ink*(1.-c.a); return vec4((o*c.a+inkc*ink*(1.-c.a))/max(A,.001),A); }'''
+ float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*(i%2==0?3.4:2.0)).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*mix(cc,cc*vec3(.80,.96,1.04),bk)*(.60+.55*f*(1.-.6*min(bk,1.)))*dk*(1.-.80*ed*(1.-.80*f))*max(.30,1.-.24*bk-max(0.,bk-1.)*.75); o+=r*gc*gk*(.10+1.1*f*f)*(1.-.86*min(bk,1.)); o+=r*gc*gk*wr*bk*1.55; o+=(gc*gk*(1.1-.15*bk)+vec3(.35,.62,.6)*ck*(1.-.75*so))*e*(.35+.65*l+.3*f); float A=c.a+ink*(1.-c.a); return vec4((o*c.a+inkc*ink*(1.-c.a))/max(A,.001),A); }'''
 # his own soft shadow on the mist right behind him, as every sheet of this paper wood throws one
 BACKSH='''uniform sampler2D tx; uniform float k; uniform vec2 of; uniform float bl; vec4 image(vec2 p){ float s=0.,j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<24;i++){ float q=sqrt((float(i)+.5)/24.)*bl; float a=float(i)*2.39996+j; s+=texture(tx,v+(of+vec2(cos(a),sin(a))*q)/vec2(R.x/R.y*1080.,1080.)).a; } return vec4(.004,.030,.036,s/24.*k); }'''
 BANK='''uniform vec2 c; uniform float amt; uniform vec3 mc; vec4 image(vec2 p){ vec2 q=p*vec2(1.3,3.1)+vec2(CAM.x*.0006,0.); float n=fbm(q+vec2(T*.05,1.7)+.7*fbm(q*1.9+3.)); n=smoothstep(.18,.80,n*.85+.15*fbm(p*vec2(6.,17.)));
@@ -48,7 +48,7 @@ SHUT=TURN+1      # the eyes shut on the very pose after the edge-on one: nobody 
 GO,BROW,OVER=62,67,71      # he sets off; he stands on the brow of the hill before the light; he is over it
 def turned(n): return TURN<=n<BACK      # the whole paper Fool is turned over on his toe: he faces left, the way he came
 FWD=(0,0,0,-1,1); EDGE=.40      # how broad the paper figure looks on the one pose in which it is seen nearly edge on
-STK=1.14; PL=590.      # his stick, a hand longer than in the rig, so that it stands on the ground while he holds it
+STK=1.14; PL=590.; PQ=470.      # his stick, a hand longer than in the rig, so that it stands on the ground while he holds it
 # Arms are given the way one sees them: angles from hanging straight down, 90 = level in front of him, 180 = up.  far=(upper, fore) of the far arm, whose shoulder is hidden behind the chest;
 # grip=('carry',hx,hy,w): the near fist at hx,hy of the torso picture, the stick leaning w (minus = forward);  grip=('plant',d,w): the stick stands on the ground d in front of him
 def _leg(s,a,b,c,d,wa=0,wb=0): o='R' if s=='L' else 'L'; return {f'leg{s}':a,f'shin{s}':b,f'leg{o}':c,f'shin{o}':d,f'shoe{s}':wa,f'shoe{o}':wb}
@@ -81,16 +81,16 @@ def film():
         elif n<40:   # puts the foot down again, very quietly, and feels something on the back of his neck
             q=dict(_leg('L',6,-7,-20,-32,0,-30) if n<39 else STD); q['torso']=-3; far=(30,58); st='L'; f='worry'; sw={'eyes':'up'} if n<39 else {'eyes':'right'}; cr=(8,0,0,-1,1); hd=3; m='shock'; mh=(5 if n%2 else -5,-1.12); grip=('carry',70,420,-24) if n<39 else ('plant',PL,3)
         elif n<48:   # the glint. He throws his arm up against it; then it sinks, and he forgets that he has one
-            q=dict(STD); q['torso']=[9,8,6,1,-4,-6,-7,-7][n-40]; hd=[8,7,5,0,-3,-4,-4,-4][n-40]; f='shock' if n<43 else 'wonder'; far=[(112,186),(116,182),(114,178),(104,158),(86,124),(72,104),(66,96),(66,94)][n-40]; m='shock' if n<44 else 'worry'; grip=('plant',PL,[7,7,6,5,4,3,3,3][n-40]); cr=(-26,0,-10,-1,1.12) if n<43 else (-10 if n%4 else -16,0,0,-1,1.06)
+            q=dict(STD); q['torso']=[9,8,6,1,-4,-6,-7,-7][n-40]; hd=[8,7,5,0,-3,-4,-4,-4][n-40]; f='shock' if n<43 else 'wonder'; far=[(112,186),(116,182),(114,178),(104,158),(86,124),(72,104),(66,96),(66,94)][n-40]; m='shock' if n<44 else 'worry'; grip=('plant',[PL,PL,PL,PL-30,PL-60,PL-90,PQ,PQ][n-40],[7,7,6,4,1,-2,-4,-5][n-40]); cr=(-26,0,-10,-1,1.12) if n<43 else (-10 if n%4 else -16,0,0,-1,1.06)
         elif n<59:   # the quarrel, near enough to read: he shows it the light, the Marotte says no, twice
             q=dict(STD); q['torso']=-8 if n<50 else -5 if n<57 else -7; f='wonder' if n<50 else 'curious'; cr=(-10,0,0,-1,1.06) if n<50 else (6,0,0,-1,1)
             no={48:(0,-1),49:(9,1),50:(-9,-1),51:(9,1),52:(-6,-1),53:(0,-1),54:(-4,-1),55:(15,1),56:(-15,-1),57:(15,1),58:(-8,-1)}[n]
             mh=(no[0],1.18*no[1]); m='worry' if n<49 else ('blink' if n in(49,50,51,52,55,56,57) else ('stare' if n<55 else 'angry')); hd=-3 if n<49 else (-13 if n<53 else -15); sw={} if n<49 else {'eyes':'down'}
-            far=(66,94) if n<49 else (58,88) if n<53 else (80,100) if n<55 else (40,70) if n<57 else (24,44); grip=('plant',PL,3+no[0]*.12)
+            far=(66,94) if n<49 else (58,88) if n<53 else (80,100) if n<55 else (40,70) if n<57 else (24,44); grip=('plant',PQ,-5+no[0]*.12)
             if n in(53,54): hd=-3; f='delight'; sw={}      # but look at it!
             if n>=55: f='sad'
         elif n<GO:   # looks at it, looks at the light... draws back for a run
-            o=n<60; q=dict(STD) if o else dict(_leg('L',14,-26,-10,-12,0,0)); q['torso']=-4 if o else 8; hd=-2 if o else 4; f='smug' if o else 'delight'; cr=(-8,0,0,-1,1) if o else (-22,0,-6,-1,1.1); m='stare'; mh=(0,-1.18); far=(48,96) if o else (62,118); grip=('plant',PL,3 if o else 6)
+            o=n<60; q=dict(STD) if o else dict(_leg('L',14,-26,-10,-12,0,0)); q['torso']=-4 if o else 8; hd=-2 if o else 4; f='smug' if o else 'delight'; cr=(-8,0,0,-1,1) if o else (-22,0,-6,-1,1.1); m='stare'; mh=(0,-1.18); far=(48,96) if o else (62,118); grip=('plant',PQ,-5 if o else 3)
         elif n<BROW or n>=OVER:        # ...and goes anyway: big strides up the path
             k=[1,3][(n-GO)%2]; i=(n-GO)//2; s='LR'[i%2]; q=_step(s,k); q['torso']-=7; st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; cr=(-12,0,0,-1,1.08); m='shock'; mh=(-8 if n%2 else 8,-1.18); far=(92,100) if k==1 else (84,92); grip=('carry',40,380,-34); hd=4
         else:        # on the brow, black against the light, reaching for it
@@ -160,7 +160,7 @@ def paint(S,t,T0=None):
     def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,lx=None,op_=1.,**fx):
         d=F+z-cz
         if d<90: return
-        r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=op_*(1. if d>300 else (d-90)/210.)
+        r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=op_*(1. if d>190 else (d-90)/100.)
         nl=.52 if z<=0 else .78; near=1. if d>1500 else nl+(1-nl)*smooth((d-300)/1200); soft=0. if d>1000 else min(2.4,(1000-d)/300)
         sx,sy=S.project(x if lx is None else lx,y-h*.5*ay,z); edge=1-.42*smooth(abs(sx-gx*.5)/1150); b=dk*br*near*edge; mc=tuple(m*dk*(.55+.45*edge) for m in MIST)
         kw=dict(h=h,flip=flip,anchor=(ax,ay),z=z,rot=rot,sharp=soft-.5,opacity=op)
@@ -234,7 +234,7 @@ def paint(S,t,T0=None):
     if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[50,50],[21,21]],[(GOLD[0]*.34*r,GOLD[1]*.36*r,GOLD[2]*.40*r,1.),(1.5*r,1.1*r,.52*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
-    pc('t_giant',-900,900,-420,1700,ax=.30,br=1.1); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
+    pc('t_giant',-900,900,-420,1700,ax=.30,br=1.25); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
     if t<2.6: pc('f_top',-900,-788,-420,340,ax=.30,br=1.1,sh=0)      # the giant's crown goes on above the edge of the scan
     row(-560,640,((-720,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
     if t<3: curtain(S,t,dk)
@@ -254,7 +254,7 @@ def fox(S,n,pc,dk):
     jx,jy=X+dx,Y-435*s+dy; w=(F+z)/F
     S.points([[X+dx-640*s,Y+2],[X+dx-60*s,Y-46*s]],[[760*s,40*s],[560*s,34*s]],(0.,.012,.016,.62),z=z); 
     st='_w' if walk_ and n%2 and f'{nm}_{rh}_w'.replace('-','m') in FOX else ''
-    pc(f'{nm}_{rh}{st}'.replace('-','m'),jx,jy,z,1000*s,ax=1440/1900,ay=525/1000,rot=rb,hz=.10,br=.70,sh=.45,gk=.7,sat=.86)      # one piece: bake_r4.py bends the neck
+    pc(f'{nm}_{rh}{st}'.replace('-','m'),jx,jy,z,1000*s,ax=1440/1900,ay=525/1000,rot=rb,hz=.10,br=.82,sh=.45,gk=.7,sat=.92)      # one piece: bake_r4.py bends the neck
 def owl(S,n,pc):
     '''sits behind him. It is the sound. When he looks, it is asleep.'''
     if n<9: return      # behind the Fool his head would sit on the Fool's shoulders
@@ -287,7 +287,7 @@ def eye(c,kind,shut,lx,ly):
         c.save(); c.translate(s*20,0); c.scale(s,1); w,h,tl={'owl':(12,12,0),'cat':(14,8.5,-14),'dog':(12,8,10),'sly':(14,5.5,-8)}[kind]; c.rotate(tl); P=skia.Path()
         if kind=='owl': P.addOval(skia.Rect.MakeXYWH(-w,-h,2*w,2*h))
         else: P.moveTo(-w,0); P.quadTo(-w*.2,-h*1.75,w,-h*.1); P.quadTo(w*.1,h*1.45,-w,0)
-        if shut: c.drawPath(P,skia.Paint(Color=skia.Color(26,48,48),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,0); q.quadTo(0,h*.9,w,0); c.drawPath(q,W(2.6,(122,150,120)))
+        if shut: c.drawPath(P,skia.Paint(Color=skia.Color(40,56,50),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,0); q.quadTo(0,h*.9,w,0); c.drawPath(q,W(2.6,(16,24,24))); q=skia.Path(); q.moveTo(-w*.8,-h*.45); q.quadTo(0,h*.42,w*.8,-h*.4); c.drawPath(q,W(1.5,(134,150,112)))
         else:
             c.drawPath(P,skia.Paint(Color=skia.Color(226,214,150),AntiAlias=True)); c.save(); c.clipPath(P,True); px,py=(lx*s*w*.34,ly*h*.30); r=h*(.82 if kind!='sly' else 1.1)
             c.drawCircle(px,py,r,skia.Paint(Color=skia.Color(196,140,44),AntiAlias=True)); c.drawCircle(px,py,r,W(1.4,(92,58,20)))
@@ -305,7 +305,7 @@ def eyes(S,t,n,g,dk):
         if n<4+int(rnd('open',i)*9) or n>45+go: continue
         shut=(SHUT<=n<AWAY) or n==45+go or (not trick and (b==0 or (b==3 and i%3==0))); pop=1.26 if n==AWAY else 1.14 if AWAY<n<40 else 1.
         tx,ty=(GX,GY) if 39<=n<56 else (-318,170); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4); far=z>2600
-        S.points([[x,y]],[[150*s,84*s]],(.004,.022,.028,.62),z=z)
+        S.points([[x,y]],[[(120 if shut else 150)*s,(56 if shut else 84)*s]],(.004,.022,.028,.34 if shut else .62),z=z)
         S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05*pop,z=z,bright=(1.12 if not shut else .72)*dk*(.86 if far else 1.),flat=(.05 if not shut else .22)+.10*far,flatcol=MIST)
 def byhand(a,seed,shut):
     '''drawn by a pen, not by a compass: the line wobbles, the paint is thin, streaky and a little dirty'''
@@ -328,8 +328,8 @@ def fool(S,t,n,g,dk,gx,gy,lo=-1,hi=300):
     y=yg+dy; h=H0*r; far=F+z-S.cam[2]; fd=1-smooth(prog(t,9.95,10.3))
     if far<130 or fd<=0: return
     tt=n/8+1e-4; lift=keys(t,[(0,1.),(4.85,1.),(5.08,.5),(5.4,.42)]); sh_=keys(t,[(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose. lift: how solid he is before the mist
+    if z==0: snail(S,n,tt,g,dk,gx,gy)
     with S.group(keep=True) as G:
-        if 8<n<GO: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if SHUT<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
         S.fool.draw(x,y,h,t=tt,pose=add(q,{k:v*.6 for k,v in dangle(tt).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL'),hide=GONE,mface=m,flip=not turned(n),seed=3,z=z)
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
     fx,fy=S.project(ft_+6*r,yg+2,z); vis=min(1.,(far-130)/260)
@@ -339,6 +339,13 @@ def fool(S,t,n,g,dk,gx,gy,lo=-1,hi=300):
     bk=min(1.,g*1.2)*(1. if n<GO else 1.+.5*min(1.,(n-GO)/4.))      # how much the light is behind him: his front in cool shade, his edge hot; on the brow almost black
     warm=lambda a,b:tuple(x+(y-x)*lift for x,y in zip(a,b))
     S.shader(LIT,dict(so=float(lift),ol=float(max(.35,lift)*.92),tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,bk=float(bk),sc=float(min(2.2,max(.5,h*k/640))),gk=float(g*.58),ck=.42*dk,dk=(1.14+.06*lift)*dk,gc=GOLD,cc=warm((.66,.86,.84),(.90,.90,.84))),opacity=fd*min(1.,(far-130)/260))
+def snail(S,n,tt,g,dk,gx,gy):
+    if not 8<n<BROW: return
+    x,y=-600+snail_x(n/8),YG+26; S.points([[x+8,y+1]],[[118,17]],(0.,.010,.014,.75),z=-40)
+    with S.group(keep=True) as G: S.snail.draw(x,y,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if SHUT<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
+    sx,sy=S.project(x,y-20,-40); k=S.cammat(-40)[0,0]/S.ss; nn=math.hypot(gx-sx,gy-sy); b=min(1.,g*1.2)
+    S.shader(LIT,dict(so=.3,ol=.4,bk=float(b),sc=.6,tx=G['tex'],dir=((gx-sx)/nn,-(gy-sy)/nn),ctr=(sx/540,-sy/540),siz=60*k/540,gk=float(g*.40),ck=.42*dk,dk=.95*dk,gc=GOLD,cc=(.72,.84,.80)))
+    pc_=S.tx['g_fringe']; S.sprite(pc_,x+6,y+17,h=34,anchor=(.5,1),z=-44,bright=.80*dk); S.sprite(pc_,x-46,y+20,h=30,anchor=(.5,1),z=-46,flip=True,bright=.74*dk)
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left2',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front

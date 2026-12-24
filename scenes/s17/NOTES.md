@@ -4,19 +4,14 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 
 Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new pen, new cloth, the embrace, shoes, crest, the busts at the edge; targets `emb sit crest bust back`) and `tears.py` (the torn lines and the worn gold circle, baked into `assets/plates/s17/vellum.png`; the plate without them is `vellum_plain.png`). `assets/cut/s17/_motley0` is a copy of the older card-coloured Fool, so that the arms equal those of the last second. The state before round 3 is in `out/versions/s17_dir2`.
 
-**State, 24 Dec 00:40:** finished. `out/scenes/s17.mp4` rendered 00:39, 696 frames, 29.0 s. Version before the direction of 00:24: `out/versions/s17_dir3`. For the cuts to s16 and s18 see `out/handover/s17_NOTE.txt`; both cuts were compared with s16's video of 00:30 and s18's of 00:34. `build_hug.py sit` writes `sit2_*`; copy it over `sit_*` by hand after a rebuild, because s18 reads `sit_*`.
-
-**Pause, 24 Dec 00:46 (round 5):**
-- Done: nothing changed yet; code and video are the finished state of 00:39.
-- Half done: nothing.
-- Next: gold flake larger, with a glint and a path away from the yellow light; near sleeve of the hug with cloth and folds, smaller fists; the change of arms at 27.0-27.5; parchment at frame 0 as in s16's last frame; daisy white from its first pose and clear of his costume 12.75-16.6.
+**State, STATEHERE** Version before round 5: `out/versions/s17_dir4` (code, parts, video); before the direction of 00:24: `out/versions/s17_dir3`. For the cuts to s16 and s18 see `out/handover/s17_NOTE.txt`; CUTSHERE `build_hug.py sit` writes `sit2_*`; copy it over `sit_*` by hand after a rebuild, because s18 reads `sit_*`.
 
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
 - The Fool, his crown and the Marotte: the shared puppets in `assets/cut/fool`, Cloisters Playing Cards, about 1475-80 (Met, CC0). The back view, the crossed legs and the raised arm are drawn new in the same ink and pigments.
 - At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); dog `w102_f075v_dog_bagpipe` (same book). The wing over the edge is the cock's. The Ethiopian angel (W.835) is no longer in this scene: a holy figure must not be one of the monsters.
 - The daisy: scene 8's flower, `border_isabella_4v_green` and `border_isabella_276v_strip` (CC0), copied from `assets/cut/s18/daisy.png`.
-- Cloth and fists of the embrace: `deck_knave_nooses` (Cloisters card, CC0), the same scan as his face and jacket.
+- Cloth, sleeves and fists of the embrace, and the flake of gold leaf: `deck_knave_nooses` (Cloisters card, CC0), the same scan as his face and jacket (the gold is his belt).
 
 ## Decisions
 - The outline Fool is his own ink: lines lifted from the card by a black-hat filter, laid on bare skin. Line, pigment and arrival time are three rigs with the same joints, so the colour can soak from the lap outwards at any pose.
@@ -35,6 +30,11 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 - Round 3, the story: he looks left, nobody (6.1). The daisy comes up out of the hole (7.25), he follows it down to his knee (9.1) and looks at it for seven poses. Only then he takes the crown off, looks at it, and throws it in. The hold after it is shorter by the same time; the scene is still 29.0 s and the bell still comes at 15.0.
 - Round 3, the embrace: near arm bent round the stick, both fists cut from the card and closed round the wood; legs, skirt and sleeves in the card's own cloth with a thin, uneven, broken brown line; shoes, tassels and crest with tighter scissors. `sit_*` has the same joints as before but the new legs and skirt, so nothing changes at 27.25 except the arms he moves.
 - Direction of 00:24: the near sleeve is a bent forearm with a fold at the elbow and a blue cuff before the fist, about half the old area. The camera goes closer from 6.9 s (zoom 1.56 at 8.75), stays with him until the crown has gone (12.6), and draws back during the silence (15.25). The page gets a little darker from 6.7 s, so that the daisy, white from its first pose, is the brightest small thing on it.
+- Round 5 (24 Dec, after 00:46): **the hug.** The near forearm is the card's own hanging sleeve (`strip()` in `build_hug.py` lays it along a bent arm) with its own folds and ticks; its elbow goes in under the card's upper arm, a blue cuff holds the wrist. The fists are the card's fist, traced with a pen as thin as the pen of the face, and 14 percent smaller.
+- Round 5, **no change of arms within one pose:** the near arm changes once, while it comes down from the greeting (26.875), and is the arm of the last picture from then on. The far arm keeps its fist on the stick, lifts the little one out of his lap (27.25), sets it on the ground (27.5), and only then opens the hand (27.625, new part `aL_carry`). The stick never hangs in the air without a hand, except when it hops by itself.
+- Round 5, **the flake:** torn gold leaf seen from four sides (`others/leaf_0..3.png`, glint `star.png`), about twice as large. It rises after the flower, stays on the black until 9.4, slips over the lower lip where the page is dark, never crosses the yellow light, and lies down at 9.875. His hand goes to the gold crown at 10.0, on its last glint.
+- Round 5, **the first second:** the page starts as exactly the page of s16's last frame (the house's paper tile at .30, now fixed to the page: `veins` in `world.py`) and turns into this scene's page as we fall. `World.page()` has it off by default, so s16 and s18 are not touched.
+- Round 5, **the daisy:** white from its first pose; in the dark hold it is a little whiter, the Fool's paper a little darker (10 percent), and the tassel of his right shoe lies towards us, so that nothing of his clothes touches the flower.
 - He no longer pats the Marotte on the back; he shakes with laughter, because both fists are closed.
 - Before the thread he and the ones in the hole look at each other: his head turns to them (26.0) and he holds out an open hand (26.125 to 26.75).
 - The first colour is gold where he holds the stick, not red all over (it read as blood).
@@ -43,7 +43,7 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 ## Weak spots
 - The crossed legs and the back view are plainer than the parts cut from the card.
 - The creatures now have necks and shoulders that sink into the dark, but those are plain; the cat's head lies sideways, as in the manuscript.
-- At 27.25 s the arms still change from the drawn to the card's own sleeves; cloth and colour now agree and the hand lies open under the stick first.
+- The open greeting hand (26.125 to 26.75) is still the plainer drawn sleeve. The crossed legs under the hug are plainer than the new forearm.
 - The back view keeps the older, heavier pen.
 - While he lifts the crown (10.0 to 10.4) the sleeve covers part of his face.
 - The left hand is one fixed cut from the card: it rests on the thread, it does not close round it.
@@ -62,7 +62,9 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 | 7.25 | the daisy rises in the hole: almost nothing, one breath of air |
 | 7.6, 8.0 | dry paper: his head turns, then he turns to it |
 | 9.125 | the daisy lands at his knee, the softest touch |
-| 9.9 | the flake of gold lands: one tiny high glint |
+| 8.5, 9.25 | the flake of gold turns in the dark: a tiny glint each time |
+| 9.875 | the flake lands beside the flower |
+| 10.0 | its last, clearest glint: one tiny high note, as his hand starts for the crown |
 | 10.0-10.4 | his hand goes to the crown / it is lifted off, a small dry tick at 10.375 |
 | 11.375 | he throws the crown |
 | 11.875 | it catches on the edge (tick) |
@@ -84,5 +86,7 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 | 26.25 | wing-tip, rustle |
 | 26.75 | claw, scratch |
 | 26.625, 27.0 | it shakes the silk loose / his hand takes the end |
-| 27.25 / 27.75 | the Marotte hops off / lands |
+| 27.25 | sleeve: he lifts the Marotte out of his lap |
+| 27.5 | he sets it down: wood on skin, one bell |
+| 27.75 / 28.125 | it hops off by itself / lands |
 | 28.4 | the thread snaps taut: one clear plucked note, ringing into s18 |

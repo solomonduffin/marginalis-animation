@@ -17,7 +17,7 @@ def setup(S):
 def planes():
     P=dict(valley.PLANES); g=lambda n,**k:P.__setitem__(n,tuple(k.get(a,v) for a,v in zip(('f','x','y','s','z','h','fl'),P[n])))
     g('castle',x=P['castle'][1]+1010.,y=P['castle'][2]-10); return P
-PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge','cliff','patmos'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
+PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge','cliff','patmos'); FX,FY,FH=-164.,372.,408.        # the poet's place in the picture
 def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                                       # there and back, so that s02's people loop in 4 s
 def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
 def poet(N,t,cx,k=1.,u=0.):
@@ -34,15 +34,22 @@ def poet(N,t,cx,k=1.,u=0.):
     F=M['foreR']@mat(66,96,14,1,1)@mat(0,0,-4,.56,.56,372,640); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
     return M
 TAU=2*math.pi
+def cream(S,t):
+    """s02's flock, without the shadow that falls on it there"""
+    r=s02.ramp; s02.ramp=lambda *a,**k:0.
+    try: s02.flock(S,t)
+    finally: s02.ramp=r
 def acts(N,poet_k=1.,poet_u=0.,cx=None,people=True):
     cx=CX if cx is None else cx
     def river(S,t): 
-        if people: at(S,s02.river_acts,pong(t,6.),1239,-430,430)
+        if people: at(S,s02.river_acts,pong(t,6.),1239,-606,430)
     def stage(S,t):
         zonec.house(S,t)
+        for i in range(15):                                              # the grass has grown up along the foot of the wall: the house stands in the meadow, not on it
+            u=i/14.; S.sprite(f'assets/plates/s02/tuft{i%3}.png',cx+150+366*u+rnds(-8,8,'tf',i),178+134*u**1.05+rnds(4,14,'tg',i),scale=rnds(.42,.60,'ts',i),anchor=(.5,.86),flip=bool(i%2),rot=6+rnds(-5,5,'tr',i),tint=(1.10,1.02,.86))
         if not people: return
         q=pong(t); c=list(N._S.cam)
-        at(S,s02.flock,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,632); N._S.cam=c
+        at(S,cream,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,632); N._S.cam=c
     return dict(river=river,stage=stage)
 def draw(N,t,ac=None,cx=CX):
     S=N; N._S.camera(x=cx); valley.draw_valley(S,t,S.V,acts=ac if ac is not None else acts(N,cx=cx),skip=SKIP,planes=PL)

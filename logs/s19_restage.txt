@@ -1,1 +1,1 @@
-s19 --a 384 --b 469 --w 1920 --samples 18 --out out/frames3d/s19_r2
+s19 --a 384 --b 469 --w 1920 --samples 24 --out out/frames3d/s19_r2

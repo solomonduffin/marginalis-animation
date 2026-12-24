@@ -11,7 +11,7 @@ KN=[(-158,205),(-92,137)]             # knuckles used as stairs
 CJ=(0.,57.); CL=150.; CROT=168.       # compass in the stone hand: joint, length, lean
 def setup(S):
     for n in 'inner_c inner_a right_c right_a left_c left_a ground_c ground_a hand_c hand_a handf_c handf_a col1_c col1_a col2_c col2_a cap_c cap_a drum_c drum_a block_c block_a root1_c root1_a root2_c root2_a'.split(): setattr(S,n,S.tex(P+n+'.png'))
-    S.fool=Puppet(S,C+'motley_w'); S.fool2=S.foolc=Puppet(S,C+'motley2'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
+    S.fool=Puppet(S,C+'motley_w'); S.fool2=S.foolc=Puppet(S,C+'motley2s'); S.fool3=Puppet(S,C+'motley2g'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
     S.figs={(k,p):S.tex(C+f'fig{k}_{p}.png') for k in 'ABCD' for p in('still','lean','reachL','reachR','awe','hide')}; S.heads={(k,l):S.tex(C+f'head{k}_{l}.png') for k in 'ABCD' for l in('shut','dl','dr','d','ul','ur','u')}; S.dgrab=S.tex(C+'figD_grab.png'); S.grab=[S.tex(C+f'grab{i}.png') for i in(0,1)]; S.eyes=[S.tex(C+f'eye{i}.png') for i in range(4)]
     S.sten=[S.tex(C+f'stencil{i}.png') for i in range(5)]; S.peb=[S.tex(C+f'pebble{i}.png') for i in range(4)]; paths(S)
 # ---- time and light ----
@@ -61,7 +61,8 @@ def game(t):
         elif t<17:
             s=('reach' if p<8.75 and n in 'ce' else 'lean','look') if p<8.875+.125*(i%4) else ('awe','look')
             if 15.0<=p<15.75: s=('hide','shut')
-        else: s=('awe','look') if p<18.375+.125*(i%4) else ('hide','shut' if p<19.0+.125*(i%4) else 'look')      # they cheered too early: the thing pulls his arm. They cover up, then dare one look
+        elif n=='e': s=('awe','look') if p<18.125 else ('lean','look') if p<18.875 else ('awe','look') if p<19.0 else ('hide','shut') if p<19.5 else ('hide','look')      # the line goes over the child
+        else: s=('awe','look') if p<18.0+.125*(i%4) else ('lean','look') if p<18.875 else ('hide','shut') if p<19.375+.125*(i%4) else ('hide','look')      # they cheered too early. Now it has one of them
         o[n]=s
     return o
 def look(fx,fy,x,y):
@@ -74,6 +75,7 @@ def figures(S,t,zs,fpos,lum=1.,blurry=-.5,only=None):
     with S.group(blend='mul'):
         for n,k,x,y,h,z,fl in FIG:
             if z not in zs: continue
+            x+=FSH[n] if t>=17 else 0
             po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; q=S.project(x,hy,z); l=hd if hd=='shut' else look(*q,*ff); toL=ff[0]<q[0]
             if po=='reach': po='reachL' if toL else 'reachR'
             lean=0 if po=='still' else (-3 if toL else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,emit=1.5*lum,sharp=blurry)
@@ -98,7 +100,7 @@ def motes(S,t,kc,kg,rc):
         m=(z>=lo)&(z<hi); S.points(np.stack([x,y],1)[m],r.uniform(2.0,4.6,n)[m],np.stack([.55*kc*b+1.6*g*b,.75*kc*b+1.05*g*b,.70*kc*b+.40*g*b,np.full(n,.55)],1)[m],z=(lo+hi)/2,blend='add')
 RING='''uniform vec2 CC; uniform float RD,PX,A0,PR,K,HD,DR;
 vec4 image(vec2 p){ vec2 q=p-CC; float r=length(q); float a=atan(q.y,q.x); float da=mod(DR*(a-A0),6.2831853); float on=PR>=1.?1.:smoothstep(PR*6.2831853+.004,PR*6.2831853-.004,da)*step(.0001,PR);
- float d=abs(r-RD); float core=smoothstep(PX*1.25,PX*.35,d); float halo=exp(-d/(PX*7.))*.34+exp(-d/(PX*30.))*.10; float lf=fbm(vec2(cos(a),sin(a))*RD/PX*.045+3.); float fk=smoothstep(.62,.80,fbm(vec2(cos(a),sin(a))*RD/PX*.16+vec2(r/PX*.10,9.))); core=smoothstep(PX*(1.05+.55*lf),PX*(.25+.35*lf),d)*(.62+.62*lf); float dust=fk*smoothstep(PX*5.5,PX*1.2,d)*.55; float k=(core*2.7+dust+halo*.62)*on;
+ float hw=fbm(vec2(cos(a),sin(a))*2.6+1.7); float gap=smoothstep(.36,.47,fbm(vec2(cos(a),sin(a))*RD/PX*.05+vec2(r/PX*.06,4.))); float d=abs(r-RD+PX*(hw-.5)*1.1); float core; float halo=exp(-d/(PX*7.))*.34+exp(-d/(PX*30.))*.10; float lf=fbm(vec2(cos(a),sin(a))*RD/PX*.045+3.); float fk=smoothstep(.62,.80,fbm(vec2(cos(a),sin(a))*RD/PX*.16+vec2(r/PX*.10,9.))); core=smoothstep(PX*(.55+1.5*hw*lf+.45*lf),PX*(.10+.95*hw*lf),d)*(.50+.80*lf)*(.42+.58*gap); float dust=fk*smoothstep(PX*5.5,PX*1.2,d)*.55; float k=(core*2.7+dust+halo*.62)*on;
  vec3 c=mix(vec3(1.,.54,.13),mix(vec3(1.,.76,.32),vec3(1.,.93,.70),lf),clamp(core+dust,0.,1.)); vec3 o=c*k*K; 
  if(HD>0.){ float h=A0+DR*PR*6.2831853; vec2 e=CC+RD*vec2(cos(h),sin(h)); float l=length(p-e); o+=HD*(vec3(1.,.86,.5)*(smoothstep(PX*3.6,0.,l)*3.+exp(-l/(PX*9.))*.7)); }
  float m=max(max(o.r,o.g),max(o.b,1e-4)); return vec4(o/m,1.)*vec4(vec3(m),1.); }'''
@@ -127,7 +129,7 @@ def drawing_compass(t):
     A,B=legs(OPEN); ch=math.degrees(math.atan2(*(B-A)[::-1])); f0=math.degrees(math.atan2(TY-RC[1],TX-RC[0])); r0=f0-ch
     if t<T_PEN[0]:
         u=pick(step(t),[(8.5,.03),(8.625,.16),(8.75,.62),(8.875,1.)]); op=OPEN*u; _,B=legs(op); r=lerp(CROT,r0,u); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,op
-    if t>=T_PEN[1]: r=r0+80*ramp(t,10.4,10.7); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,OPEN      # done: it lifts the middle leg out and leans on the stone
+    if t>=T_PEN[1]: r=r0+50*ramp(t,10.4,10.7); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,OPEN      # done: it lifts the middle leg out and leans on the stone
     r=r0+360*pen(t); J=np.array(RC)-turn(A,r); return J[0],J[1],r,OPEN
 # ---- the Fool ----
 FH=184.
@@ -170,16 +172,19 @@ def fool_state(t):
     if p<5.75: return dict(x=-270,y=392,flip=True,squash=1.08,pose=up(),face='concentrate',mface='shock')
     if p<6.0: return dict(F,x=-240,y=366,flip=True,squash=.90 if p<5.875 else .97,pose=crouch(armL=30,foreL=50) if p<5.875 else crouch(torso=12,legL=34,shinL=-54,legR=20,shinR=-48,armL=60,foreL=40,head=-24,crest=-8),face='concentrate')
     if p<6.125: return dict(F,x=-236,y=366,flip=True,squash=1.07,pose=dict(torso=6,armL=152,foreL=8,armR=-20,foreR=-24,legL=4,legR=-10,head=-20,crest=-10),face='concentrate')
-    if p<6.375: i=int(p*8+.5)%2; return dict(x=-194,y=302-8*i,flip=True,squash=1.04,pose=dict(torso=-6,armL=136,foreL=14,armR=-20,foreR=-30,legL=40 if i else -14,shinL=-50 if i else 10,legR=-28 if i else 34,shinR=20 if i else -44,head=-14),face='worry',mface='shock')
-    if p<6.5: return dict(x=-176,y=236,flip=True,pose=dict(torso=34,head=-30,armL=70,foreL=-40,armR=-60,foreR=-20,legL=84,shinL=-96,legR=-6,shinR=16,crest=16),face='concentrate',mface='shock')
+    # solve_climb.py: his open hand lies on the first finger in all three; a foot pushes against the stone
+    if p<6.25: return dict(x=-194,y=394,flip=True,squash=1.05,pose=dict(torso=8,armL=136,foreL=-22,armR=-24,foreR=-30,legL=34,shinL=-52,legR=-6,shinR=8,head=-22,crest=-8),face='concentrate',mface='shock')
+    if p<6.375: return dict(x=-190.7,y=379.4,flip=True,squash=1.02,pose=dict(torso=26,armL=106,foreL=-30,armR=-44,foreR=-24,legL=74,shinL=-60,legR=-14,shinR=4,head=-34,crest=14),face='worry',mface='shock')
+    if p<6.5: return dict(x=-182,y=337,flip=True,squash=.97,pose=dict(torso=50,armL=40,foreL=-34,armR=-54,foreR=-20,legL=104,shinL=-98,legR=-8,shinR=-26,head=-46,crest=20),face='concentrate',mface='shock')
     if p<6.75: return dict(F,x=-160,y=206,flip=True,squash=.91 if p<6.625 else .98,pose=crouch() if p<6.625 else crouch(torso=8,legL=30,shinL=-48,legR=18,shinR=-44,armL=44,foreL=40,head=-26,crest=-8),face='happy' if p<6.625 else 'wonder',mface='shock')
     if p<6.875: return dict(x=-128,y=132,flip=True,squash=1.08,pose=dict(torso=8,armL=120,foreL=20,armR=-60,foreR=-20,legL=36,shinL=-20,legR=-30,shinR=18,head=-14,crest=18),face='concentrate',mface='shock')
     x,y=-97,139; G=dict(F,x=x,y=y,flip=True)
     if p<8.0: return dict(G,squash=.92,pose=crouch(armL=50,foreL=30),face='concentrate',mface='shock')
     if t<8.5: return dict(x=HOP[0],y=HOP[1],flip=True,squash=TSQ,pose=TOUCH,face='wonder',mface='shock')
-    # lifted
-    u=smooth(prog(p,8.625,10.375)); cy=RC[1]+.52*FH; x,y=HOP; x=x+(RC[0]-x)*u; y=y+(cy-y)*u
-    if p<8.875: v=prog(p,8.5,8.875); return dict(x=x,y=y,flip=True,squash=TSQ,pose={**TOUCH,'head':-24+10*v,'legR':-24-12*v,'shinR':52-20*v,'legL':3+14*v,'crest':-16+26*v},face='shock',mface='shock')
+    # lifted: he stands, his knees give, he goes up on his toes, he is off
+    if p<8.75: return dict(G,squash=1. if p<8.625 else .87,pose=crouch(torso=-6,legL=22,shinL=-34,legR=-4,shinR=-22,armL=96,foreL=34,armR=-44,foreR=-30,head=-20,crest=-26) if p<8.625 else crouch(torso=16,legL=58,shinL=-92,legR=40,shinR=-86,armL=58,foreL=44,armR=-20,foreR=-46,head=-30,crest=18),face='shock',mface='shock')
+    u=smooth(prog(p,8.875,10.375)); cy=RC[1]+.52*FH; x,y=HOP; x=x+(RC[0]-x)*u; y=y+(cy-y)*u
+    if p<9.0: return dict(x=x,y=y,flip=True,squash=TSQ,pose={**TOUCH,'head':-10,'legR':-12,'shinR':26,'legL':6,'shinL':0,'armR':-70,'foreR':-30,'crest':24},face='shock',mface='shock')
     i=int(p*8+.5)//2%2
     if p<10.25: return dict(x=x,y=y,flip=True,pose=add(dict(torso=-8,head=-12,armL=128,foreL=28,armR=-52,foreR=-26,legL=44,shinL=-52,legR=-20,shinR=30,crest=-14) if i else dict(torso=7,head=6,armL=150,foreL=-8,armR=-22,foreR=-50,legL=8,shinL=-14,legR=-38,shinR=8,crest=14),dangle(p,1.7)),face='shock',mface='cry')
     if p<10.375: return dict(x=x,y=y+6,flip=False,squash=.95,pose=dict(torso=16,head=14,armL=36,foreL=86,armR=-30,foreR=-96,legL=66,shinL=-104,legR=34,shinR=-92,crest=26),face='shock',swap={'eyes':'tight'},mface='cry')      # curls up, and opens like a star when the circle shuts
@@ -188,7 +193,9 @@ def fool_state(t):
     if 11.25<=p<11.625: o=add(o,dict(armR=pick(p,[(11.25,-10),(11.5,12)]),torso=pick(p,[(11.25,-3),(11.5,4)]))) 
     if 18.0<=p<19.0:      # the compass pulls. He did not do that.
         o=pick(p,[(18.0,dict(armR=-14,foreR=-12,torso=4)),(18.125,dict(armR=-20,foreR=26,torso=9,head=-20,legL=14,legR=-10,crest=-24)),(18.25,dict(armR=38,foreR=24,torso=-8,head=-14,legL=-8,legR=10,crest=20)),(18.375,dict(armR=-16,foreR=30,torso=8,head=-20,legL=14,legR=-12,crest=-22)),(18.5,dict(armR=20,foreR=-14,torso=-3,head=-18,legL=-4,legR=4,crest=-8)),(18.75,dict(armR=6,foreR=-16,torso=-2,head=-6))]); f='power'; sws={'eyes':'goldwide','brows':'sad','mouth':'o' if p<18.5 else 'wobble'}
+    if 10.625<=p<11.25: f='worry' if p<10.875 else 'sad' if p<11.125 else 'wonder'; o=pick(p,[(10.625,dict(torso=5,armR=26,foreR=28,legL=6)),(10.75,dict(torso=9,armR=34,foreR=34,legL=8,legR=-6)),(11.0,dict(torso=7,armR=30,foreR=22,legL=5)),(11.125,dict(torso=0,armR=2))])
     P_=add(FLOAT,o,{a:b*k for a,b in dangle(p,1.5).items()})
+    if 10.625<=p<11.125: P_['head']=((-20 if p<10.75 else -26),0,0,-1,1)      # after the stick, down to the right
     if 18.125<=p<18.25 or 18.375<=p<18.75: P_['head']=(-8,0,0,-1,1)      # he looks at his own hand
     return dict(x=x,y=y+3*sin(p*1.9)*k,flip=False,pose=P_,face=f,swap=sws,show=('marotte',) if p<10.625 else () if p<11.5 else ('compass',),mface=mf)
 def tiptoe(p,d=1,sp=1.):
@@ -214,8 +221,8 @@ def draw_fool(S,t,st=None,z=0,**kw):
     if (5.625<=t<T0 or 8.5<=t<13.5) and 'openL' not in f.get('show',()): f['show']=tuple(f.get('show',('marotte',)))+('openL',); pose=dict(pose,foreLo=pose.get('foreL',0)+(42 if step(t)>=10.375 else 0))      # the same bare hand as in the close shot
     f.setdefault('show',('marotte',)); k=dict(t=8. if fr else t,pose=pose,flip=flip,z=z,seed=4,sharp=.3,shadow=.45,shadow_off=(3,6),shadow_blur=8,rim=0.,sat=ramp(t,8.8,10.2,.74,1.),**f); k.update(kw)
     if t<T0:
-        k.update(shadow=0.,sat=.66); flat='flat' in k['show']; fx_=x; near=t<5.5
-        M=daylight(S,lambda:S.fool.draw(x,y,FH,**k),x,y,FH,tuple(a*b for a,b in zip(tint,(1.30,1.48,1.36))),tuple(a*b for a,b in zip(tint,(.12,.21,.24))),cast=(x,gy-3,.56 if near else .4,.26 if near else .07,.21) if flat else None); return x,y,M,k
+        k.update(shadow=0.,sat=.86); flat='flat' in k['show']; fx_=x; near=t<5.5
+        M=daylight(S,lambda:S.fool.draw(x,y,FH,**k),x,y,FH,tuple(a*b for a,b in zip(tint,(1.86,1.66,1.30))),tuple(a*b for a,b in zip(tint,(.12,.21,.24))),cast=(x,gy-3,.56 if near else .4,.26 if near else .07,.21) if flat else None); return x,y,M,k
     M=S.fool.draw(x,y,FH,tint=tint,parts_fx=eyefx(f.get('face')),**k); 
     c=.62*kcold(t)*ramp(t,9,10,1,.0)
     if c>.02: k3={a:b for a,b in k.items() if not a.startswith('shadow') and a!='rim'}; solid(S,lamp(S,x-34,y-FH*1.02,46,pw=1.7),lambda:S.fool.draw(x,y,FH,tint=(.72*c,1.0*c,.94*c),**k3))
@@ -257,12 +264,13 @@ def stage(S,t,actor=True):
         S.points([[-490,474],[-520,462]],[[1000,250],[620,120]],[(.105*kc,.180*kc,.164*kc,1),(.075*kc,.125*kc,.112*kc,1)],blend='add')      # daylight from the roof lies on the floor where he walks
     lit(S,'col1',-556,424,kc*1.3,kg*.8,m1,z=230,anchor=(.5,1),scale=.40,shadow=.5,shadow_blur=20,shadow_off=(-8,8)); shade(S,-556,424,130,14,.7,z=230)
     shade(S,560,443,190,18,.8,z=60); lit(S,'col2',560,446,kc*1.3,kg*.8,m1,z=60,anchor=(.5,1),scale=.46,shadow=.5,shadow_blur=20)
-    shade(S,20,446,470,26,.85); hand_c(S,kc,kg,m1)
+    shade(S,20,446,470,26,.85); hs=1. if t<8.9 else ramp(t,8.9,9.9,1.,.10) if t<17 else .11; hand_c(S,kc*(.22+.78*hs),kg*hs,m1)
     # compass in the stone hand, until it lets go
     if t<8.5:
         cx,cy=CJ; r=CROT; compass(S,cx,cy,CL,r,t,op=0,opacity=ramp(t,.04,.5,0,1),tint=tuple(a*ramp(t,.08,1.1,.05,1) for a in (.98,.88,.66)),contrast=1.2,emit=.12,shadow=.5)
         hand_c(S,kc,kg,m1,front=True)
     shade(S,-240,446,190,18,.8); lit(S,'block',-240,452,kc*1.5,kg*.9,m1,anchor=(.5,1),scale=.50,shadow=.5,shadow_blur=14); lit(S,'drum',-318,458,kc*1.4,kg*.9,m1,z=-10,anchor=(.5,1),scale=.36,rot=-8,shadow=.4)
+    if t>=17: lit(S,'root1',62,-352,kc*.5,kg*.16,m1,z=-40,anchor=(.5,0),scale=.30,shadow=.6,shadow_blur=16,shadow_off=(-10,8)); lit(S,'root1',126,-352,kc*.4,kg*.10,m1,z=-60,anchor=(.5,0),scale=.24,flip=True,shadow=.5,shadow_blur=16)      # roots hang across the dark finger
     drops(S,t); pebbles(S,t,False)
     rr=RR*tight(t)
     if t>8.8: night(S,*RC,rr*(1 if t>=10.3 else 1.12),.92*ramp(t,8.8,9.7),ed=.985 if t>=10.3 else .45)
@@ -270,7 +278,7 @@ def stage(S,t,actor=True):
     if True:
         st=fool_state(t)
         if st.get('flat'): shade(S,st['x']+(6 if st['flip'] else -6),st['y']+1,84 if t<5.5 else 60,9 if t<5.5 else 7,.95); shade(S,st['x'],st['y']+1,34,5,.9)
-        elif 8<=t<9: shade(S,-94,140,46,6,.85*(1-prog(t,8.5,8.9)))
+        elif 8<=t<9.4: shade(S,-94,140,46,6,.85*(1-prog(t,8.95,9.4)))
         x,y,M,k=draw_fool(S,t,st)
         if t>=17:      # his eyes are still rings of gold, however small he is
             for ex in(145,458): star(S,*S.fool.point(M,'eyes',ex,163),5.5,.75)
@@ -308,19 +316,21 @@ TX,TY=tipxy()
 def marotte(S,t,x,y,rot,h=None,face='shock',z=0,gain=1.,**fx):
     h=h or 104.; a=math.radians(rot); hh=h*.5; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,h,t=t,rot=rot,face=face,seed=9,tint=tuple(gain*c for c in light_at(t,x,y)),shadow=.45,z=z,**fx)
 def tight(t):
-    """the ring shrinks round him when the compass pulls"""
-    return 1-.10*(ramp(t,18.0,18.17)-ramp(t,18.5,19.1))
+    """last wide: the ring is close about him, squeezes when the compass pulls, then springs outward and takes the child in"""
+    if t<17: return 1.
+    return .87-.08*(ramp(t,18.0,18.17)-ramp(t,18.7,18.875))+.13*back_out(prog(t,18.875,19.3))
+FSH={'a':-12,'b':-24,'c':-33,'e':-5}      # last wide: the flower stands clear of the ring, the child is taken whole
 def cam_wide(t):
     q=tw(t)+(.45*smooth(prog(t,5.4,6.5)) if t<T0 else 0)
-    x=keys(q,[(0,TX),(.8,TX),(2.6,-330),(3.6,-318),(5.0,-296),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(.8,TY+40),(2.6,185),(5.0,185),(5.75,156),(7.0,14),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(.8,0),(2.6,690),(5.0,700),(5.75,690),(7.0,900),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x+3*jolt(t),y+9*jolt(t),z+26*jolt(t)
+    x=keys(q,[(0,TX),(.8,TX),(2.6,-330),(3.6,-318),(5.0,-296),(7.0,-84),(8.0,-118),(8.45,-126),(9.9,-300),(20.5,-306)]); y=keys(q,[(0,TY+40),(.8,TY+40),(2.6,185),(5.0,185),(5.75,156),(7.0,14),(8.0,-4),(8.45,-8),(9.9,-104),(20.5,-108)]); z=keys(q,[(0,0),(.8,0),(2.6,690),(5.0,700),(5.75,690),(7.0,900),(8.0,955),(8.45,955),(9.9,1030),(20.5,1050)]); return x+3*jolt(t),y+9*jolt(t),z+26*jolt(t)
 def medium(S,t):
     """his head in front, theirs behind: the joke in one look"""
     p=step(t); u=smooth(prog(t,2.625,3.875)); S.camera(x=-905+16*u,y=12,z=1370+40*u); ff=(-1200,60) if p<3.25 else (-300,60)
     kc,kg=kcold(t),kgold(t); m0=lamp(S,CJ[0]-20,CJ[1]-60,rgold(t)*1.6,z=1400); k=dict(anchor=(0,0),scale=.66)
     lit(S,'inner',-1013.8,-653.3,kc*1.25,kg*.95,m0,z=1400,**k); stencils(S,(1400,)); st=fool_state(t); S.fpx=(-520,-60); figures(S,t,(1400,),(0,0)); S.fpx=None
     S.shader('vec4 image(vec2 p){ float d=smoothstep(-.1,-1.05,p.y)*.75+smoothstep(.9,1.9,abs(p.x-.1))*.55; return vec4(.004,.014,.018,clamp(d,0.,.92)); }',{})
-    S.camera(x=-6*u,y=0,z=20*u); H=2150; f=dict(st); [f.pop(q) for q in('x','y','flat','flip')]; pose=dict(f.pop('pose'),armL=-6 if p<3.5 else 12,foreL=14 if p<3.5 else 26); bob={2.625:-14,2.75:4}.get(p,0) if p<2.875 else 0
-    kw=dict(t=t,pose=pose,flip=True,seed=4,show=('marotte',),shadow=.5,shadow_blur=26,shadow_off=(14,16),rim=.16,**f); X=-420+(-40 if p<2.75 else 0); Y=2040+bob
+    S.camera(x=-6*u,y=0,z=20*u); H=2150; f=dict(st); [f.pop(q) for q in('x','y','flat','flip')]; pose=dict(f.pop('pose'),armL=-6 if p<3.5 else 12,foreL=14 if p<3.5 else 26); pose.update(foreLh=pose['foreL'],handLh=(-118,0,0,-1,1),foreRs=pose['foreR']+(12 if p>=2.875 else 0)); pose['m_stick']=pose.get('m_stick',0)-(34 if p>=2.875 else 0); f['swap']={**(f.get('swap') or {}),'handLh':'open'}; bob={2.625:-14,2.75:4}.get(p,0) if p<2.875 else 0
+    kw=dict(t=t,pose=pose,flip=True,seed=4,show=('marotte','gripS','reach'),shadow=.5,shadow_blur=26,shadow_off=(14,16),rim=.16,**f); X=-420+(-40 if p<2.75 else 0); Y=2040+bob
     [kw.pop(q) for q in('shadow','shadow_blur','shadow_off','rim')]; daylight(S,lambda:S.foolc.draw(X,Y,H,**kw),X,Y-H*.55,H*.45,(.80,.98,.95),(.17,.25,.28),dw=.02,rk=.10,gx=.42,ek=.6); mm=lamp(S,640,-160,560); solid(S,mm,lambda:S.foolc.draw(X,Y,H,tint=tuple(.50*g for g in GOLD),**kw))
 # ---- the turning point, close: 6.5 to 9.0. They beg him not to; he does it anyway with his bare hand; it wakes
 T0,TC,TW,T1=6.5,8.125,8.625,9.5         # cut in, contact, it wakes, cut out
@@ -366,7 +376,8 @@ def touch(S,t):
     hd='shut' if let else 'dr' if p>=7.0 and p<7.125 else 'ur' if p<7.125 or no>0 or p>=7.625 else 'u'
     with S.group(blend='mul'):
         S.sprite(S.dgrab if out else S.figs['D','lean'],cx,cy,scale=cs,anchor=(.5,1350/1400),rot=ln,emit=1.5,sharp=0); S.sprite(S.heads['D',hd],hx,hy,scale=cs*1.62,rot=ln*1.2+no-2,emit=1.5,sharp=0)
-    S.shader('uniform float K; vec4 image(vec2 p){ float d=smoothstep(-.45,.45,p.x)*.94; d=max(d,smoothstep(-.35,-1.15,p.y)*.8); return vec4(.004,.012,.016,clamp(d*K,0.,.95)); }',dict(K=1-.25*wk))
+    S.shader('uniform float K; vec4 image(vec2 p){ float d=smoothstep(-.45,.45,p.x)*(.72+.14*smoothstep(.5,-.9,p.y)); d=max(d,smoothstep(-.35,-1.15,p.y)*.8); return vec4(.004,.012,.016,clamp(d*K,0.,.95)); }',dict(K=1-.25*wk))
+    S.camera(x=172-OFF+8*u,y=-52,z=2050+30*u); S.sprite(S.inner_a,-1013.8,-653.3,z=1400,tint=tuple(c*(1+.8*wk) for c in (.085,.135,.128)),blend='add',mask=lamp(S,230,-60,620,z=1400,pw=1.5),**wall); S.camera(x=-OFF,z=24*u)      # a whisper of masonry behind his hand
     # the finger of the stone king, far right, black until the light comes
     hk=dict(anchor=(0,0),scale=1.12); hx0,hy0=HANDP; S.sprite(S.hand_c,hx0,hy0,tint=(.22,.27,.27),**hk); S.sprite(S.hand_a,hx0,hy0,tint=tuple(.55*kg*g for g in GOLD),blend='add',mask=lamp(S,tx,ty,reach*.8,pw=1.2),**hk)
     if 8.95<=t<9.42: ring(S,tx,ty,60+1950*ease_in(prog(t,8.95,9.4),1.4),k=1.1*(1-.8*prog(t,9.1,9.4)),px=3.2)      # the first circle runs out over the wall
@@ -383,8 +394,8 @@ def touch(S,t):
         solid(S,lamp(S,ex,ey,110,pw=2.),metal)
     for nm in ('handf',): S.sprite(S.handf_c,hx0,hy0,tint=(.22,.27,.27),shadow=.5,shadow_blur=24,**hk); S.sprite(S.handf_a,hx0,hy0,tint=tuple(.55*kg*g for g in GOLD),blend='add',mask=lamp(S,tx,ty,reach*.8,pw=1.2),**hk)
     # him: cold on the side of the wall, gold on the side of the light
-    pose,sw,dx,dy,pull=tpose(p); shk=pick(p,[(T0,-6),(6.75,10),(6.875,-16),(7.0,14),(7.125,-15),(7.25,15),(7.375,-15),(7.5,15),(7.625,-10),(7.875,8),(8.0,-10),(TC,-4)]); pose={**pose,'m_stick':58,'m_head':shk,'m_crest':-.9*shk}; X,Y=TXY[0]+dx,TXY[1]+dy; op=p<6.75 or 6.875<=p<7.625 or p>=8.75
-    kw=dict(t=q,pose=pose,flip=True,seed=4,swap={**sw,'handLh':'open' if op else 'point','armR':'pull' if pull else 'rest'},mface='worry' if p<8.5 else 'shock',show=('reach','marotte'),jitter=0 if p>=7.875 else .5)
+    pose,sw,dx,dy,pull=tpose(p); shk=pick(p,[(T0,-6),(6.75,10),(6.875,-16),(7.0,14),(7.125,-15),(7.25,15),(7.375,-15),(7.5,15),(7.625,-10),(7.875,8),(8.0,-10),(TC,-4)]); pose={**pose,**RARM,'armR':pose['armR'],'m_stick':MST-pose['armR']-RARM['foreRs']-RARM['handRs'],'m_head':shk,'m_crest':-.9*shk}; X,Y=TXY[0]+dx,TXY[1]+dy; op=p<6.75 or 6.875<=p<7.625 or p>=8.75
+    kw=dict(t=q,pose=pose,flip=True,seed=4,swap={**sw,'handLh':'open' if op else 'point','armR':'pull' if pull else 'rest'},mface='worry' if p<8.5 else 'shock',show=('reach','gripS','marotte'),jitter=0 if p>=7.875 else .5)
     M=F.draw(X,Y,TH,tint=tuple(c*(1-.5*wk) for c in (.42,.57,.59)),sat=.9,shadow=.6,shadow_blur=30,shadow_off=(-20,14),rim=.0,**kw)
     solid(S,lamp(S,tx-70,ty+50,reach*1.12,pw=1.15),lambda:F.draw(X,Y,TH,tint=tuple(min(1.02,.86*kg+.12)*g for g in (1.,.70,.36)),**kw))
     if out:      # the painted arm has left the wall
@@ -393,7 +404,7 @@ def touch(S,t):
     S.points([[tx,ty],[tx,ty]],[[70+26*sin(q*4)*(not fr)+90*hot]*2,[20+30*hot]*2],[(.55+.5*hot,.36+.36*hot,.13+.14*hot,1),(1.5+.8*hot,1.2+.7*hot,.7+.5*hot,1)],blend='add')
     if ed==3: S.points([[ex,ey]],[[420,420]],[(.16,.10,.035,1)],blend='add')
     motes_touch(S,q)
-HANDP=(-128,-560); OFF=48
+HANDP=(-128,-560); OFF=48; RARM=dict(foreRs=-68,handRs=2); MST=9
 def motes_touch(S,q):
     r=np.random.RandomState(9); n=46; x=r.uniform(-500,960,n)+14*np.sin(q*.6+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)+q*r.uniform(6,26,n))%1150)-575; d=np.hypot(x-560,y+160); g=np.clip(1.3-d/600,.08,1); S.points(np.stack([x,y],1),r.uniform(2.5,7,n),np.stack([1.2*g,.85*g,.42*g,r.uniform(.2,.7,n)],1),blend='add')
 def floor_shot(S,t):
@@ -404,37 +415,51 @@ def floor_shot(S,t):
     for k in K:
         if p>=k[0]-1e-6: v=k
     _,x,y,r=v; S.camera(); S.points([[x+420,520],[x+300,505]],[[1500,120],[900,60]],[(0,.01,.01,.8),(0,.01,.01,.8)],screen=True)
+    # it comes to rest with its neck on a broken stone, and its shadow lies under the stick
+    for im_,c_,b_ in((S.block_c,(.22,.24,.20),'over'),(S.block_a,(.62,.40,.16),'add')): S.sprite(im_,-300,628,w=560,rot=-5,anchor=(.5,1),tint=c_,blend=b_,screen=True)
+    n=11; near=pick(p,[(11.875,.15),(12.0,.9),(12.125,.4),(12.25,.95),(12.375,.7),(12.5,1.)]); S.points([[-250+i*62,428+i*13.4+26*(1-near)] for i in range(n)],[[190,58]]*n,[(0,.006,.006,.55*near)]*n,rot=12,screen=True); S.points([[-262,412]],[[330,84]],[(0,.006,.006,.85*near)],rot=14,screen=True)
     H=2000; a=math.radians(r); hh=H*.86; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,H,t=t,rot=r,face='shock',swap={'eyes':'up','brows':'sad','mouth':'wobble'} if p>=12.625 else {},pose=dict(head=pick(p,[(11.875,18),(12.0,-22),(12.125,14),(12.25,-10),(12.375,14),(12.5,24),(12.625,27)]),crest=pick(p,[(11.875,-24),(12.0,30),(12.125,-16),(12.25,14),(12.5,0)]),earL=pick(p,[(11.875,30),(12.0,-30),(12.25,12),(12.5,0)]),earR=pick(p,[(11.875,-30),(12.0,30),(12.25,-10),(12.5,0)]),thread=pick(p,[(11.875,60),(12.0,-40),(12.25,20),(12.5,4)])),seed=9,tint=(1.0,.80,.56),shadow=.55,shadow_blur=22,shadow_off=(-10,18),rim=.25,screen=True)
 def stage_back(S,t): stage(S,min(max(t,12.3),12.9))
 def cpose(c):
-    """the face, 13.125 to 17.125 in its own numbers: pose, faces, is he mad"""
-    p=step(c); mad=15.0<=p<15.75
-    e=pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(16.125,'golddn1'),(16.25,'golddn2'),(16.75,'golddn1'),(16.875,'goldwide')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'sad')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'wobble')])
-    cr=pick(p,[(13,(0,0,0)),(13.25,(3,-8,10)),(13.75,(9,-24,30)),(13.875,(12,-30,38)),(14.0,(-20,5,20)),(14.125,(-36,8,34)),(14.25,(-21,5,20)),(14.375,(-26,6,25)),(15.0,(-32,7,30)),(15.75,(-14,3,13)),(15.875,(-22,5,21))]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.625,6),(15.75,8),(15.875,5)])
+    """the face in its own numbers: pose, faces, how mad he is (0..1)"""
+    p=step(c); mad=15.0<=p<15.75; ml=pick(p,[(13,0),(14.75,.18),(14.875,.45),(15.0,1.),(15.625,.72),(15.75,.35),(15.875,.12),(16.0,0)])
+    e=pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(15.75,'golddn1'),(15.875,'golddn2'),(17.0,'golddn1'),(17.125,'goldwide')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.875,'up'),(16.0,'sad')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.25,'laugh'),(15.0,'mad'),(15.75,'flat'),(16.0,'wobble')])
+    cr=pick(p,[(13,(0,0,0)),(13.25,(3,-8,10)),(13.5,(7,-18,22)),(13.625,(12,-30,38)),(14.0,(-20,5,20)),(14.125,(-36,8,34)),(14.25,(-21,5,20)),(14.375,(-26,6,25)),(15.0,(-32,7,30)),(15.75,(-20,5,20)),(16.0,(-8,2,8)),(16.125,(-14,3,13)),(17.125,(-22,5,21))]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.625,4),(15.75,7),(16.0,9),(16.25,8),(17.125,3)])
     # both arms go up beside the head: left upper arm, left forearm, right arm, shoulders up or down, torso
-    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(16,14,-26,-62,-6)),(15.125,(13,10,-22,-50,-5)),(15.625,(4,3,-6,-10,-1)),(15.75,(-8,-6,4,40,4)),(15.875,(-2,2,-5,12,2))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
-    j=1 if int(p*8)%2 else -1; pose=add(dict(torso=-3+q[4],head=hd+3,armL=CA[0]+q[0]+br,foreLo=CA[1]+q[1]+(5*j if mad else 0),armR=-104+q[2]-br,foreR=-20,h_compass=50+(9*j if mad else 0),root=(0,0,q[3])),{} if mad else dangle(p,.9 if p<15.75 else .35)); pose['crest']=cr
-    return pose,{'eyes':e,'brows':b,'mouth':mo},mad
-CA=(101,78); CH,CXY=3230,(-90,2790)
-def cclock(t): return t-.75 if t<15.625 else t-.625
+    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(16,14,-20,-62,-6)),(15.125,(13,10,-17,-50,-5)),(15.625,(8,5,-9,-30,-3)),(15.75,(2,0,0,0,0)),(16.0,(-10,-10,8,44,5)),(16.125,(-6,-4,4,28,3)),(17.125,(-2,2,-3,12,2))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
+    j=1 if int(p*8)%2 else -1; d_={} if mad else dangle(p,.9 if p<15.75 else .35); d_.pop('tasB',0); fi=pick(p,[(13,0),(13.5,-9),(14.125,3),(14.375,-6),(14.5,3),(14.625,-7),(14.75,3),(15.0,-14),(15.75,0),(16.0,14),(16.125,9)])
+    pose=add(dict(torso=-3+q[4],head=hd+3,armL=CA[0]+q[0]+br,foreLh=CA[1]+q[1]+(5*j if mad else 0),armR=CB[0]+q[2]-br,foreRh=CB[1]-q[2]*.6,handRh=CB[2],h_compass=CB[3]+(9*j if mad else 0),root=(0,0,q[3]*(.55 if q[3]<-40 else 1))),d_); pose['crest']=cr; pose['handLh']=(CA[2]+fi+(6*j if mad else 0),0,0,CA[3],1)
+    return pose,{'eyes':e,'brows':b,'mouth':mo,'handLh':'open'},ml
+CA=(84,92,-125,-1); CB=(-72,-118,0,116); CH,CXY=3230,(-90,2790)
+def cclock(t): return t-.75 if t<14.5 else t-.375 if t<15.25 else t-.25      # shorter shock, longer violet light
+INKED="""uniform sampler2D FT; uniform vec2 CC; uniform float SR;
+vec4 image(vec2 p){ vec2 q=(p-CC)/SR; if(dot(q,q)>4.) return vec4(0); vec4 c=texture(FT,v); if(c.a<.02) return vec4(0); vec3 k=c.rgb/max(c.a,.01); vec2 e=vec2(1.6)/vec2(R.x,R.y); vec4 a=texture(FT,v+vec2(e.x,0.)),b=texture(FT,v-vec2(e.x,0.)),f=texture(FT,v+vec2(0.,e.y)),g=texture(FT,v-vec2(0.,e.y));
+ float ed=length(a.rgb-b.rgb)+length(f.rgb-g.rgb)+1.6*(abs(a.a-b.a)+abs(f.a-g.a)); float l=dot(k,vec3(.35,.45,.2)); float cool=smoothstep(-.12,.16,k.b-k.r+.10); vec3 lo=vec3(.17,.07,.30),mi=mix(vec3(.74,.25,.62),vec3(.36,.28,.84),cool),hi=mix(vec3(1.,.70,.80),vec3(.62,.90,.98),cool); float n=fbm(q*7.+3.); float h=smoothstep(.40,.62,abs(fract((q.x+q.y*.7+n*.10)*9.)-.5)*2.); 
+ float w=l+(n-.5)*.22; vec3 o=mix(lo,mi,smoothstep(.10,.30,w)); o=mix(o,hi,smoothstep(.55,.85,w)); o=mix(o,lo,h*.55*smoothstep(.46,.20,w)); o*=.86+.30*n; o=mix(o,vec3(.09,.03,.14),smoothstep(.28,.75,ed)*.92); return vec4(o,c.a); }"""
+def folded(S,t,x,y,size,op):
+    """the outsider as the painters would fold it: flat washes of violet and pale blue, hatched shadow, a pen line on every fold. It still turns without a jerk"""
+    with S.group(keep=True) as g: outsider(S,t,x,y,size,open=op)
+    a,b=S.project(x,y); S.shader(INKED,dict(FT=g['tex'],CC=(a/540,-b/540),SR=(S.project(x+100,y)[0]-a)/100*size/540))
 def close(S,t):
     """the face. 13.875 to 17.75"""
-    c=cclock(t); t=c; pose,sw,mad=cpose(c); e=sw['eyes']; S.camera(x=-150-10*smooth(prog(t,13,17)),y=-60,z=830+60*(t-13)); kg=kgold(t)*(.95 if not mad else .62)
+    T=t; c=cclock(t); t=c; pose,sw,ml=cpose(c); e=sw['eyes']; u=smooth(prog(T,TD,TF)); S.camera(x=-150-10*u,y=-60,z=830+60*(T-TD)); kg=kgold(t)*(1-.30*ml)
     m0,m1,kc,_=scene_set(S,t,blurry=1.9,fpos=(0,0),only_back=True)
-    S.camera(zoom=1+.05*smooth(prog(t,13,17)),y=2)
+    S.shader('uniform float M; vec4 image(vec2 p){ float d=length(p-vec2(-1.5,-1.0)); return vec4(1.,.30,.05,M*.34*exp(-d*d*.75)); }',dict(M=float(ml)),blend='add')      # the fire lies on the wall first
+    S.camera(zoom=1+.05*u,y=2)
     S.shader('uniform float K; vec4 image(vec2 p){ float d=length(p-vec2(-.05,.0)); return vec4(.02,.012,.01,K*smoothstep(.2,1.9,d)+.18); }',dict(K=.6))
-    night(S,-40,10,500,.55)
-    ring(S,-40,10,(500 if not mad else 474)+2*sin(t*2),k=(1.25 if not mad else 1.7),px=3.4,z=0)
+    rx,ry,rr=RCL; rr=rr*(1-.045*ml)+2*sin(t*2); night(S,rx,ry,rr,.50); ring(S,rx,ry,rr,k=1.25+.45*ml,px=4.2,z=0,a0=.6)
     motes_close(S,t)
-    hx,hy=CXY; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36); kw=dict(pose=pose,swap=sw,seed=4,show=('compass','openL'))
-    M=S.fool2.draw(hx,hy,CH,t=15. if mad else t,parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.18,**kw)
-    if OUT0<=t<OUT1:      # tiny and steady. Its light turns his cheek violet, and one eye goes to it, alone
-        o=smooth(prog(t,OUT0,OUT0+.15))*(1-smooth(prog(t,OUT1-.15,OUT1)))
-        with S.group(keep=True) as g: S.fool2.draw(hx,hy,CH,t=t,tint=(.62,.38,1.72),sat=.75,**kw)
-        ck=S.fool2.point(M,'head',*CK); S.layer(g,mask=lamp(S,ck[0],ck[1],140,pw=1.9),opacity=.92*o); S.layer(g,mask=lamp(S,OX-120,OY-30,190,pw=1.7),opacity=.75*o)
-        S.fool2.draw(hx,hy,CH,t=t,tint=tint,parts_fx={'eyes':dict(emit=.30)},hide=[n for n in S.fool2.parts if n!='eyes'],**kw)      # the eyes stay gold
-        S.points([[OX,OY],[OX,OY]],[[230,230],[104,104]],[(.17*o,.07*o,.36*o,1),(.26*o,.16*o,.58*o,1)],blend='add'); outsider(S,t*1.1,OX,OY,34,open=o)
-OUT0,OUT1,OX,OY=16.0,16.8,452,346
+    hx,hy=CXY; tint=tuple(lerp(a,b,.55*ml) for a,b in zip((1.12,.90,.62),(1.0,.66,.36))); kw=dict(pose=pose,swap=sw,seed=4,show=('compass','reach','grip')); gold=e.startswith('gold')
+    M=S.fool3.draw(hx,hy,CH,t=15. if ml>.7 else t,parts_fx={'eyes':dict(emit=(.30 if gold else 0)*(1+.5*ml))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.12,**kw)
+    if ml>.02: solid(S,lamp(S,-760,560,560,pw=1.6),lambda:S.fool3.draw(hx,hy,CH,t=15. if ml>.7 else t,tint=(.85*ml,.26*ml,.05*ml),**kw))      # then on him, from below
+    if OUT0<=t<OUT1:      # its light is on his arm and cheek before he has found it with his eye
+        o=smooth(prog(t,OUT0,OUT0+.18))*(1-smooth(prog(t,OUT1-.10,OUT1)))
+        with S.group(keep=True) as g: S.fool3.draw(hx,hy,CH,t=t,tint=(.62,.38,1.72),sat=.75,**kw)
+        ck=S.fool3.point(M,'head',*CK); S.layer(g,mask=lamp(S,ck[0]+40,ck[1]+20,120,pw=1.9),opacity=.80*o); S.layer(g,mask=lamp(S,OX-110,OY-10,250,pw=1.6),opacity=.90*o)
+        S.fool3.draw(hx,hy,CH,t=t,tint=tint,parts_fx={'eyes':dict(emit=.30)},hide=[n for n in S.fool3.parts if n!='eyes'],**kw)      # the eyes stay gold
+        S.points([[OX,OY],[OX,OY]],[[620,620],[190,190]],[(.09*o,.04*o,.19*o,1),(.20*o,.12*o,.44*o,1)],blend='add'); folded(S,t*1.1,OX,OY,OS,o)
+RCL=(150,430,900)
+OUT0,OUT1,OX,OY,OS=15.625,16.875,712,352,62.
 CK=(545,800)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')

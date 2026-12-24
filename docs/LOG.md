@@ -135,3 +135,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **01:10** 3D renders lost their place in the line after every 2-minute turn (s15 waited 21 min); tools/blend.py now keeps the place. Missing frames of s15 rendered first.
 
 **01:15** NEW COMPLETE FILM 01:15: 6:21.4, 9153 frames, 1080p, -16.1 LUFS, peak -2.6 dBFS. All 18 joins checked in the picture: 05-06 and 07-08 are repaired; only the page tone jumps a little at 16-17 (note written).
+
+**01:17** Whole-film critics (third time) started on the 01:15 film, copy out/film/watch3.mp4.
+
+**01:24** User: pause for usage limit. PAUSE is on; all workflows are being stopped.

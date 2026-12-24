@@ -18,6 +18,7 @@ CAST=('oni','red_one','cloak_one','rake_dog','mask_lady','tengu_toy','nurikabe',
 def setup(S):
     v,e='out/scenes/s11.mp4',PL+'end11.png' # the last picture of s11 is always the newest one
     if os.path.getmtime(v)>os.path.getmtime(e): import subprocess; subprocess.run([sys.executable,os.path.join(H_,'last11.py')],check=False)
+    S.tail=[q for q in (f'out/handover/s11_tail/{i:02d}.jpg' for i in range(18)) if os.path.exists(q)]; S.tail=S.tail if len(S.tail)==18 and os.path.getmtime(S.tail[0])>os.path.getmtime(v)-900 else []; [S.tex(q) for q in S.tail]
     S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png')
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 HA,HB=18.375,20.0                   # the third time close to him: the robe falls, he is a small man in blue and tan
@@ -287,7 +288,8 @@ def edge_x(t): return keys(t,[(.12,1090),(1.5,-1120)],ease=lambda u:ease_io(u,1.
 def dusk_town(S,t):
     """the evening over the town (the last picture of s11, one sheet of paper) lies on a painted scroll; it is rolled away, and the sun was on the scroll all the time"""
     if t>=1.5: return
-    e=edge_x(t); S.sprite(PL+'end11.png',-960,0,w=1920,anchor=(0,.5),screen=True,crop=(0,0,clamp((e+960)/1920),1)) if e<960 else S.sprite(PL+'end11.png',0,0,w=1920,screen=True)
+    e=edge_x(t); im=S.tail[min(17,int(t*24+.5))] if S.tail else PL+'end11.png' # s11 goes on living on the sheet: its next 18 frames, then still
+    S.sprite(im,-960,0,w=1920,anchor=(0,.5),screen=True,crop=(0,0,clamp((e+960)/1920),1)) if e<960 else S.sprite(im,0,0,w=1920,screen=True)
     S.draw2d(lambda c:roll(c,27),key='roll',x=e,y=0,w=260,h=1120,screen=True)
 def roll(c,r):
     import skia

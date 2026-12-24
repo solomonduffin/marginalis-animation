@@ -193,3 +193,10 @@
 {"at": "01:14:01", "label": "s19 snail patches", "wait": 30.8, "run": 132.7}
 {"at": "01:14:27", "label": "s17 hug parts", "wait": 166.5, "run": 166.0}
 {"at": "01:14:35", "label": "s07 bake red", "wait": 18.0, "run": 34.0}
+{"at": "01:16:49", "label": "s19 snail patches", "wait": 25.6, "run": 141.8}
+{"at": "01:19:10", "label": "s19 snail patches", "wait": 0.0, "run": 140.5}
+{"at": "01:20:01", "label": "s17 hug parts", "wait": 0.0, "run": 215.8}
+{"at": "01:22:06", "label": "s19 snail patches", "wait": 49.7, "run": 125.3}
+{"at": "01:22:20", "label": "s03 bake r7", "wait": 0.0, "run": 87.8}
+{"at": "01:23:09", "label": "s03 bake r7", "wait": 0.0, "run": 7.1}
+{"at": "01:23:30", "label": "s03 bake r7 fox", "wait": 0.0, "run": 20.0}

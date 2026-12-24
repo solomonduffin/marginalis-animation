@@ -192,7 +192,7 @@ def crownpos(p):
 HB=dict(cat=383.,dog=365.,cock=346.,rabbit=449.)          # head heights in the bust pictures; the head's lower edge is at (420,560) of 840 x 1080
 DPATH=[(6,74,.34),(2,34,.46),(-4,-14,.60),(-14,-66,.74),(-34,-118,.88),(-64,-160,1.),(-100,-182,1.),(-134,-176,1.),(-156,-146,1.),(-154,-104,1.),(-168,-62,1.),(-200,-26,1.),(-226,16,1.),(-222,66,1.),(-204,112,1.),(-206,162,1.),(-206,194,1.)]          # where the flower's head is, pose by pose; light as a feather
 LEAF=[(20,92,.34),(32,66,.44),(24,36,.55),(6,12,.66),(-14,-4,.78),(-22,-16,.90),(-10,-22,1.),(8,-20,1.),(16,-8,1.),(6,8,1.),(-14,20,1.),(-36,32,1.),(-46,52,1.),(-44,80,1.),(-84,110,1.),(-126,142,1.),(-150,178,1.),(-168,214,1.),(-161,226,1.)]; LEAF0=7.75          # the flake: slower than the flower it stays on the black, turns over twice, slips over the lower lip, where the page is dark, and lies down beside it
-TURN=[(0,20),(1,48),(2,70),(3,96),(1,130),(0,160),(0,185),(1,214),(2,236),(3,250),(1,276),(0,300),(0,322),(1,350),(2,372),(0,398),(1,420),(0,372),(0,378)]          # which side of it we see, and how it lies
+TURN=[(0,20),(1,48),(2,70),(3,96),(1,130),(0,160),(0,185),(1,214),(2,236),(3,250),(1,276),(0,300),(0,322),(1,350),(2,372),(0,398),(1,420),(0,404),(0,411)]          # which side of it we see, and how it lies
 GLINT={8.5:.8,8.625:.35,9.125:.55,9.25:1.,9.375:.4,9.875:.5,10.:1.,10.125:.45}
 def daisy(S,p):
     """the poet's daisy (scene 8) comes up out of the hole and lies down at his knee, and a flake of gold leaf after it. It stays there: s18 sews it into the seam"""
@@ -255,7 +255,7 @@ def setup(S):
 def draw(S,t):
     p=step(t); cx,cy,zm=camera(t); S.camera(cx,cy,0,zm); S.post.update(paper=.55*ramp(t,1.6,3.),vig=.35,bloom=.35*ramp(t,.1,1.))
     a=(p-ON-.75)/1.5; S.F.tear=a if 0<=a<1 else None
-    if t<3.7: S.W.page(t,None,veins=ramp(t,.2,1.5,.30,.46),**mood(t))
+    if t<3.7: S.W.page(t,None,veins=ramp(t,.2,1.5,.30,.42),**mood(t))
     else:
         o=fool(p,t); m=marotte(p); view=o['view']; kw=dict(head=o['head'],c=o['c'],lag=o['lag'],cflip=o['cflip'],crown=o['crown'],up=o['up'],swap=o['swap'],zo=o['zo'],held=o['held'],arms=o['arms'],flip=o['flip'],worn=o['worn']); kn=near(t); fx=dict(shadow=.26,shadow_off=(4+3*kn,6+2*kn),shadow_blur=9-5*kn,rim=.25-.15*kn); tt=tau(t) if view in('sit','emb') else -1.
         lap=m is not None and m[6]=='lap'; ranges=['body','arms'] if lap else ['all']; L=[]

@@ -1,6 +1,6 @@
 """the close shot of the touch on the CPU: tcheck.py out.png t,t,t ; without times: solve the reaching arm"""
 import sys,math,types; sys.path.insert(0,'.'); sys.path.insert(0,'scenes/s04'); import posecheck as pc; from posecheck import *
-def F_(): S=pc.Fake(960,540,.5,0,0); S.fool2=Puppet(S,m.C+'motley2'); return S
+def F_(): S=pc.Fake(960,540,.5,0,0); S.fool2=Puppet(S,m.C+'motley2s'); return S
 if len(sys.argv)<3:
     S=F_(); X,Y=m.TXY; b=None
     for a in range(5,80,4):
@@ -12,6 +12,6 @@ if len(sys.argv)<3:
 else:
     R=[]
     for t in [float(v) for v in sys.argv[2].split(',')]:
-        S=F_(); p=m.step(t); pose,sw,dx,dy=m.tpose(p); S.fool2.draw(m.TXY[0]+dx,m.TXY[1]+dy,m.TH,t=t,pose=pose,flip=True,seed=4,swap={**sw,'handLh':'point' if p>=7.25 else 'open'},show=('reach',)); o=np.ascontiguousarray((S.im.clip(0,1)*255).astype(np.uint8)); cv2.putText(o,f'{t:.3f}',(8,20),0,.6,(255,255,255),1); R.append(o)
+        S=F_(); p=m.step(t); pose,sw,dx,dy=m.tpose(p)[:4]; pose={**pose,**m.RARM,'m_stick':m.MST-pose['armR']-m.RARM['foreRs']-m.RARM['handRs']}; S.fool2.draw(m.TXY[0]+dx,m.TXY[1]+dy,m.TH,t=t,pose=pose,flip=True,seed=4,swap={**sw,'handLh':'point' if p>=7.25 else 'open'},show=('reach','gripS','marotte')); o=np.ascontiguousarray((S.im.clip(0,1)*255).astype(np.uint8)); cv2.putText(o,f'{t:.3f}',(8,20),0,.6,(255,255,255),1); R.append(o)
     while len(R)%3: R.append(R[0]*0)
     cv2.imwrite(sys.argv[1],np.vstack([np.hstack(R[i:i+3]) for i in range(0,len(R),3)]))

@@ -770,3 +770,26 @@
 {"at": "01:15:45", "label": "s07 frames", "wait": 63.7, "run": 3.6, "setup": 2.9}
 {"at": "01:15:52", "label": "s17_r5b frames", "wait": 63.5, "run": 7.0, "setup": 4.9}
 {"at": "01:16:05", "label": "s18 frames", "wait": 48.0, "run": 13.1}
+{"at": "01:16:15", "label": "s14_d5 frames", "wait": 13.6, "run": 9.1, "setup": 7.7}
+{"at": "01:16:22", "label": "s03 frames", "wait": 16.8, "run": 6.9, "setup": 2.9}
+{"at": "01:16:32", "label": "s14_d5 frames", "wait": 3.3, "run": 10.3, "setup": 7.6}
+{"at": "01:16:37", "label": "s17_r5c frames", "wait": 5.8, "run": 4.7, "setup": 3.0}
+{"at": "01:17:42", "label": "blender s19 restage", "wait": 286.5, "run": 64.8}
+{"at": "01:17:53", "label": "s14_d5 frames", "wait": 64.5, "run": 10.9, "setup": 7.7}
+{"at": "01:17:58", "label": "s09_try frames", "wait": 49.2, "run": 5.7}
+{"at": "01:18:49", "label": "s13 final", "wait": 310.9, "run": 50.3, "setup": 0.7}
+{"at": "01:18:53", "label": "s18 pen frames", "wait": 44.9, "run": 3.7}
+{"at": "01:19:14", "label": "s18 frames", "wait": 46.5, "run": 21.8}
+{"at": "01:19:24", "label": "s14_d6 frames", "wait": 68.2, "run": 9.6, "setup": 7.4}
+{"at": "01:20:27", "label": "s10 final", "wait": 373.5, "run": 62.6, "setup": 2.9}
+{"at": "01:20:36", "label": "s14_d6 frames", "wait": 58.1, "run": 8.7, "setup": 7.7}
+{"at": "01:20:51", "label": "s07 final", "wait": 360.0, "run": 15.1, "setup": 2.9}
+{"at": "01:20:56", "label": "s04_w1 frames", "wait": 70.9, "run": 4.9, "setup": 3.8}
+{"at": "01:21:03", "label": "s17_r5d frames", "wait": 43.9, "run": 7.2, "setup": 5.3}
+{"at": "01:21:07", "label": "s18 pen frames", "wait": 23.9, "run": 3.7}
+{"at": "01:21:29", "label": "s18 frames", "wait": 24.6, "run": 22.1}
+{"at": "01:23:38", "label": "s12 final", "wait": 336.2, "run": 129.0, "setup": 7.5}
+{"at": "01:23:40", "label": "t_arm frames", "wait": 1.7, "run": 2.1, "setup": 1.7}
+{"at": "01:24:30", "label": "t_arm frames", "wait": 20.0, "run": 1.0, "setup": 0.8}
+{"at": "01:24:33", "label": "s17_r5d frames", "wait": 202.7, "run": 2.8, "setup": 1.7}
+{"at": "01:25:08", "label": "s19 final", "wait": 429.4, "run": 35.2, "setup": 4.1}

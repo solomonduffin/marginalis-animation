@@ -1366,6 +1366,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s16/0109_final.mp4)
 
+**01:11  s13.** He measures the hand he is offered, then draws a circle round himself beside it
+
+![](s13/0111_s13_b_16.50.jpg)
+
 **01:12  s11.** s11: final version 5
 
 [watch the clip](s11/0112_final.mp4)
@@ -1389,6 +1393,30 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **01:15  film.** All joins of the 01:15 film
 
 ![](film/0115_joins.jpg)
+
+**01:15  film.** The complete film of 01:15: new direction in every scene but 15, all joins repaired
+
+[watch the clip](film/0115_watch3.mp4)
+
+**01:18  s13.** s13: final version 10
+
+[watch the clip](s13/0118_final.mp4)
+
+**01:20  s10.** s10: final version 7
+
+[watch the clip](s10/0120_final.mp4)
+
+**01:20  s07.** s07: final version 7
+
+[watch the clip](s07/0120_final.mp4)
+
+**01:23  s12.** s12: final version 8
+
+[watch the clip](s12/0123_final.mp4)
+
+**01:23  fool.** The Fool gets real forearms: fitted sleeve, gold cuff, the hand at the end (top: before, bottom: after)
+
+![](fool/0123_arm_ab.jpg)
 
 ## 2026-12-24 23:00
 

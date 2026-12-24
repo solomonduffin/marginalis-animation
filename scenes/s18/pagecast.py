@@ -27,7 +27,7 @@ SH=dict(shadow=.40,shadow_off=(4,6),shadow_blur=7,rim=.25)
 WHO=dict(
  rabbitA=('rabbit',-1098,1012,262,0,('hop',420,-120,4)), rabbitB=('rabbit_horn',-858,1016,258,1,('hop',520,-150,4)),
  worrier=('worrier',-1430,912,225,0,('hop',500,-160,5)), nurikabe=('nurikabe',-1352,1118,176,0,('slide',420,60,3)), whome=('whome',-1246,896,200,0,('hop',430,-60,4)),
- laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1276,262,262,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
+ laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1280,232,258,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
  lord=('lord_feather',-1228,-206,262,0,('hop',520,140,4)), simurgh=('simurgh',-1322,-752,240,0,('fly',900,420,0)), cloak=('cloak_one',-1006,-618,216,0,('hop',150,330,3)),
  green=('ethiopian_green',-326,-640,156,0,('fly',60,520,0)), sun=('nasca_sun',60,-634,280,0,('rise',0,300,0)), halo=('ethiopian_halo',372,-632,160,0,('fly',-60,520,0)),
  tengu=('tengu_toy',706,-706,232,1,('hop',-160,330,3)), elA=('sheep',1046,-612,226,0,('hop',-260,340,3)), elB=('bull',1398,-742,226,1,('fly',-420,520,0)),

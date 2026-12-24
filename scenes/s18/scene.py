@@ -11,8 +11,8 @@ from kit.outsider import outsider
 from kit.puppet import mat
 from skin import SKIN,Closing
 _a='vec4 pl=textureGrad(plate,u,dFdx(v)/vec2(2500.,1520.)*.76,dFdy(v)/vec2(2500.,1520.)*.76);'; assert _a in SKIN
-_b='float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333));'; assert _b in SKIN; SKIN=SKIN.replace(_b,_b+' if(heal>0.) em=mix(em,dot(texture(plain,u+e/vec2(2500.,1520.)).rgb-texture(plain,u-e/vec2(2500.,1520.)).rgb,vec3(.333)),heal);')
-SKIN=SKIN.replace(_a,_a+' if(heal>0.) pl=mix(pl,textureGrad(plain,u,dFdx(v)/vec2(2500.,1520.)*.76,dFdy(v)/vec2(2500.,1520.)*.76),heal);').replace('uniform sampler2D plate','uniform sampler2D plain; uniform float heal; uniform sampler2D plate',1)          # his torn lines and the gold trace of his circle fade while the skin heals
+_b='float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333));'; assert _b in SKIN; SKIN=SKIN.replace(_b,_b+' if(heal>0.) em=mix(em,dot(texture(plain,PU(w)+e/vec2(2500.,1520.)).rgb-texture(plain,PU(w)-e/vec2(2500.,1520.)).rgb,vec3(.333)),heal);')
+SKIN=SKIN.replace(_a,_a+' if(heal>0.) pl=mix(pl,textureGrad(plain,PU(w),dFdx(w)/vec2(2500.,1520.)*.76,dFdy(w)/vec2(2500.,1520.)*.76),heal);').replace('uniform sampler2D plate','uniform sampler2D plain; uniform float heal; uniform sampler2D plate',1)          # his torn lines and the gold trace of his circle fade while the skin heals; the healed skin lies at its own place, so it is not stretched beside the seam
 HX,HY,F=LY.HX,LY.HY,LY.F; DUR=30.; OLD=28.          # OLD: the length on the inner clock, see warp()
 s17=PC._load('s17_scene','scenes/s17/scene.py'); MG=PC._load('s19_margin','scenes/s19/margin.py')
 class NS(VA.NS): pass
@@ -22,14 +22,14 @@ LINE=(10.9,11.9); UP=12.0; IN=12.625; LEAP=15.625; SHELL=16.0; SEAT=16.5        
 CUT1,CUT2=AC.CUT1,AC.CUT2                                                              # the way round the page is told in three close shots; both cuts are on the growing tip
 def _clock(kn):
     t=np.arange(-1.,34.,1/240.); v=np.interp(t,[a for a,_ in kn],[b for _,b in kn]); h=np.hanning(97); h/=h.sum(); return t,np.convolve(np.pad(v,48,mode='reflect',reflect_type='odd'),h,'valid')
-_cA=_clock([(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(17.4,12.80),(18.5,13.30),(34.,20.)]); _cB=_clock([(-1.,15.86-.74*19.5),(34.,15.86+.74*15.5)]); _cC=_clock([(-1.,18.80-.23*21.),(21.5,19.145),(22.0,19.62),(22.45,20.45),(22.95,20.95),(34.,32.)])
+_cA=_clock([(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(17.15,13.15),(18.5,13.6),(34.,20.)]); _cB=_clock([(-1.,16.02-1.1*19.5),(19.4,17.01),(20.,17.2),(34.,20.)]); _cC=_clock([(-1.,18.52-.36*21.),(21.4,19.024),(22.0,19.62),(22.45,20.45),(22.95,20.95),(34.,32.)])
 def warp(t):
     """film time -> the inner clock of the vine. It nearly stops while he chooses; the three close shots (16.2-18.5 lower left, -20 top, -22.95 right and home to the seam) each see their own stretch of the way; exactly 2 s behind from 22.95 to the end"""
     return float(t) if t<11.25 else float(t)-2. if t>22.95 else float(np.interp(t,*(_cA if t<CUT1 else _cB if t<CUT2 else _cC)))
 _wt=np.arange(-1.,32.,1/240.); _wv=np.maximum.accumulate(np.array([warp(float(q)) for q in _wt]))
-def grow(t):
-    """how far round the page the vine has come"""
-    p=step(t); return keys(p,[(WOB,.012),(9.75,.0155,lambda u:u),(10.1,.022),(10.5,.030),(RUN,.034),(12.0,.115,lambda u:u*u),(19.6,.93,lambda u:u),(END,1.0,ease_out)])
+def grow(t,inner=False):
+    """how far round the page the vine has come. inner: t is an exact inner time (eight poses a second of film time, whatever the clock does)"""
+    p=t if inner else step(t); return keys(p,[(WOB,.012),(9.75,.0155,lambda u:u),(10.1,.022),(10.5,.030),(RUN,.034),(12.0,.115,lambda u:u*u),(19.6,.93,lambda u:u),(END,1.0,ease_out)])
 _K=np.arange(int(WOB*8),int(END*8)+9)/8.; _G=np.array([grow(float(q)) for q in _K])
 def when(k): return float(np.interp(k,_G,_K))
 # ================================================================ camera, in page units: x, y, zoom (page scale; .4655 = the whole page)
@@ -43,9 +43,9 @@ def camera(S,t):
     """film time"""
     if t<=RUN: return camera0(S,t)
     lin=lambda u:u
-    if t<CUT1: return _go(t,[(RUN,HX-200,HY+62,1.58),(12.15,-70,316,.598,smoother),(12.7,-60,318,.60,lin),(14.3,-22,324,.672,smooth),(15.4,-36,332,.69,smooth),(15.95,-90,350,.68,smooth),(17.0,-930,846,1.86,smoother),(17.75,-1090,836,1.96,smooth),(CUT1,-1100,806,2.02,lin)])          # with the little ones to the lower left corner
-    if t<CUT2: return _go(t,[(CUT1,-40,-770,1.72),(19.5,360,-768,1.80,smooth),(CUT2,440,-764,1.86,lin)])                 # along the top with the tip
-    return _go(t,[(CUT2,1196,322,2.16),(21.4,1202,330,2.20,lin),(22.2,900,884,1.80,smoother),(22.8,872,884,1.78,lin),(23.75,-10,0,.955,smoother),(24.6,-40,20,1.0,smooth),(25.7,-150,96,1.36,smoother),(OUT+2.,-150,96,1.40,lin),(REST+2.,0,PAGE_DY,.4655,smoother),(DUR,0,PAGE_DY,.4655)])          # down the right side, home to the seam, and out to the picture
+    if t<CUT1: return _go(t,[(RUN,HX-200,HY+62,1.58),(12.15,-70,316,.598,smoother),(12.7,-60,318,.60,lin),(14.3,-22,324,.672,smooth),(15.4,-36,332,.69,smooth),(15.95,-90,350,.68,smooth),(17.0,-930,836,1.84,smoother),(17.75,-1090,834,1.94,smooth),(CUT1,-1100,806,2.02,lin)])          # with the little ones to the lower left corner
+    if t<CUT2: return _go(t,[(CUT1,-110,-770,1.76),(19.45,352,-762,1.86,smooth),(CUT2,392,-758,1.92,lin)])                 # along the top with the tip
+    return _go(t,[(CUT2,1196,322,2.16),(21.4,1202,330,2.20,lin),(22.15,838,918,1.98,smoother),(22.85,812,920,2.02,lin),(23.75,-10,0,.955,smoother),(24.6,-40,20,1.0,smooth),(25.7,-150,96,1.36,smoother),(OUT+2.,-150,96,1.40,lin),(REST+2.,0,PAGE_DY,.4655,smoother),(DUR,0,PAGE_DY,.4655)])          # down the right side, home to the seam, and out to the picture
 def camera0(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.85,W0),(1.9,(HX-150,HY-40,.90),e),(2.8,(HX-240,HY-6,1.10),e),(3.25,(HX-238,HY-8,1.105),lin),(3.9,(HX-130,HY-50,1.06),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(6.95,(HX-104,HY-20,1.16),ease_out),(7.55,(HX-120,HY-84,.86),e),(8.25,(HX-119,HY-85,.852),lin),(8.95,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
@@ -162,7 +162,7 @@ def marotte(S,t,p,cl):
     if p<WOB+.0:
         i=round((p-LACED-.125)*8); A=[(100,221),(40,262),(-60,276),(-160,252),(-232,234)]; j=min(4,i); x,y=w2p(*A[j]); lo=pick(p,[(0,0.),(7.25,1.),(8.5,0.)]); x+=26*lo; y+=108*lo; f=pick(p,[(0,'worry'),(HEAVE[0],'cruel'),(SNAP,'shock'),(DOWN+.25,'laugh'),(7.5,'happy'),(8.25,'smug'),(8.5,'calm'),(8.75,'blink'),(8.875,'calm')]); b=int(p*8)%2 if HEAVE[0]-.2<p<SNAP else 0
         return x,y-(12*b if j==4 else 22*(j%2)),(-4 if p<SNAP else pick(p,[(SNAP,-24),(SNAP+.25,-10),(DOWN+.25,4),(7.5,9),(8.25,-6),(8.75,3)])),1.05 if b else 1.,f
-    k=grow(t); V=S.V
+    k=S.k; V=S.V
     if p<RUN-.2: x,y=w2p(-232,234); i=round((p-WOB)*8); return x,y-(20*hopy(((p-10.)*2)%1) if p>10. else 0),pick(p,[(WOB,8),(9.75,14),(10.,-6)]),1.,pick(p,[(WOB,'curious'),(10.,'shock'),(10.25,'delight')])
     if p<END+.25:                                                      # rides the growing tip all the way round
         u=clamp((p-RUN+.2)/.5); i=min(len(V.stem)-9,int(k*V.G/6)); a=V.stem[i]; d=V.stem[min(len(V.stem)-1,i+7)]-V.stem[max(0,i-9)]; an=math.degrees(math.atan2(d[1],d[0])); lean=((an+180)%360-180); r=clamp(d[0]/120.,-1,1)*13+4*(int(p*8)%2); x,y=a[0],a[1]-8; x0,y0=w2p(-232,234); h=130*hopy(u) if u<1 else (14 if int(p*8)%3==0 else 0)
@@ -191,6 +191,7 @@ def helped(S,k,p,W):
     else: q=dict(armL=pick(p,[(0,20),(3.125,40)]),foreL=pick(p,[(0,-92),(3.125,-80)]),head=pick(p,[(0,8),(3.25,-4)]),legs=pick(p,[(0,0),(3.125,-12),(3.25,14),(3.375,0)])); part,px,py='foreL',172,92; ro=pick(p,[(0,0),(3.125,8),(3.25,-8),(3.375,0)])
     P=S.cast.P[k]; fl=k=='rabbitA'; M=P.solve(0,0,h,q,flip=fl,rot=ro,jitter=0); a=P.point(M,part,px,py); return HX+S.palm[0]-a[0]+(16 if fl else 8),HY+S.palm[1]-a[1]+(16 if fl else 6),ro,1.,q,fl
 CP={k:(t0,xy) for k,t0,xy in CROWD}
+SIDE=dict(cat=70,oni=84,cock=-40,dog=62,rabbitB=-92,stocking=-14,worrier=88,laundry=-60,giant=84,sulker=4,green=66,halo=-76)
 def outpath(k,p):
     """x,y,rot,squash,inside for somebody coming out; None before"""
     t0,(X,Y)=CP[k]; i=round((p-t0)*8)
@@ -199,7 +200,7 @@ def outpath(k,p):
         T1=HELP[k][1]; xs,ys=dict(rabbitA=(150,1000),whome=(196,1010))[k]; n=2 if k=='rabbitA' else 3; f=round((p-T1)*8)/4.+.25; j=int(f); u=f-j
         if f>=n: return X,Y,0,[.88,1.04,1.][min(2,round((f-n)*4))],0
         return lerp(xs,X,f/n),lerp(ys,Y,f/n)-110*4*u*(1-u),-(-8+16*u),1.06 if u>.1 else .86,0
-    d=1 if X>HX else -1; hx,hy=HX+14*d,HY; fly=k in('green','halo')
+    d=1 if X>HX else -1; hx,hy=HX+SIDE.get(k,14*d),HY; fly=k in('green','halo')          # side by side out of the hole, never one on top of the other
     if i==0: return hx-14*d,hy+190,8*d,.94,1
     if i==1: return hx,hy+80,-6*d,1.08,1
     if fly: u=ease_out(clamp((i-1)/9),2.); return lerp(hx,X,u),lerp(hy+40,Y,u)-60*math.sin(3.14*u),10*d*(1-u),1.,0
@@ -254,7 +255,7 @@ def timing(S):
     for k,W in PC.WHO.items(): PC.WHO[k]=(*W[:5],('slide',0,0,1)); C.dur[k]=.01; C.T[k]=OFFSTAGE          # whoever is not acted (acts18.py) sits down while we look at the picture: a surprise when we step back
     for k in list(C.T):
         if k not in PC.WHO: C.T[k]=OFFSTAGE
-    C.T.update(rabbitA=14.5,rabbitB=14.5,whome=14.5,green=18.,halo=18.,cat=warp(AC.UNTIL['cat'])); PC.WHO['sun']=(*PC.WHO['sun'][:5],('bloom',0,0,1)); C.dur['sun']=.625; C.T['sun']=round(8*warp(18.75))/8.+.625
+    C.T.update(rabbitA=14.5,rabbitB=14.5,whome=14.5,green=18.,halo=18.,cat=warp(AC.UNTIL['cat'])); PC.WHO['sun']=(*PC.WHO['sun'][:5],('bloom',0,0,1)); C.dur['sun']=.625; C.T['sun']=16.125+.625
     C.T['cards']=OFFSTAGE; C.T['line']=OFFSTAGE
     near=lambda x,y: int(np.argmin(np.hypot(V.stem[:260,0]-x,V.stem[:260,1]-y)))
     S.hang=[(q,when(g[near(q[1],q[2])]/V.G)+.25) for q in S.mg.rows if -640<q[1]<330 and q[3]>0]      # what scene 19 hangs on the branch opens as the thread passes
@@ -264,7 +265,7 @@ def skin(S,t,c,fig=None):
     S.shader(SKIN,u)
 def draw(S,t):
     """t: film time; the vine, the arrivals and everything after them run on warp(t)"""
-    c=camera(S,t); S.r=t; t=warp(t); p=step(t); S.cl=closing(t); N=S.N; V=S.V; C=S.cast
+    c=camera(S,t); S.r=t; S.k=grow(warp(step(t)),True); t=warp(t); p=step(t); S.cl=closing(t); N=S.N; V=S.V; C=S.cast
     a=smooth(prog(t,9.,13.)); S.post.update(paper=lerp(.55,.18,a),vig=.35,bloom=lerp(.35,.55,a),expo=1.,sat=1.,contrast=1.)
     if t>=4.5: pagecam(S,c); S.sprite(S.wood,0,80,w=5200,shadow=0); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30)
     if t<WOB+2: opening(S,t,p,c)
@@ -335,11 +336,11 @@ def sprout(S,t,p):
     if rows: leaves(S,rows,shadow=.4,glint=.4)
 LEAF=(2,3); TAU=2*math.pi
 def later(S,t,p,c):
-    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=grow(t); pv=prog(t,20.6,23.1)
+    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=S.k; pv=prog(t,20.6,23.1)
     if t>=WOB+2: skin(S,t,c)
     if pv>0: valley(S,t,p,c,pv); pagecam(S,c)
     frame(S,0,0,1,k=ramp(step(S.r),*LINE)); seated=S.r>=SEAT
-    if p>=RUN: AC.bent(S,S.r,lambda: V.draw(k,red=900.,glint=.55,shadow=.12))
+    if p>=RUN: AC.bent(V,S.r,lambda: V.draw(k,red=900.,glint=.55,shadow=.12))
     s=S.C.fwd(PRK[-1],S.cl); wcam(S,c)
     if t>=WOB+2: stitches(S,t,S.cl)
     st=(V.stem[0]-[HX,HY])/F
@@ -355,7 +356,7 @@ def later(S,t,p,c):
         rows=[(q[0],q[1],q[2],q[3]+14*(1-u)*math.sin(p*20),q[4]*back_out(u),*q[5:]) for q,T0 in S.hang for u in[clamp((p-T0)/.5)] if u>0]
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
     if not seated and t>=WOB+2: choice(S,t,S.r)
-    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.); S.mg.lk*=smooth(prog(t,27.15,27.97)); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
+    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.,light=smooth(prog(t,27.15,27.95))); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
     m=marotte(S,t,p,S.cl)
     if m and p<RUN: drawmar(S,t,p,m)
     if p<13.: sprout(S,t,p)

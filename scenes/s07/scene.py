@@ -37,7 +37,7 @@ def setup(S):
     S.sky=t(PL+'sky.jpg'); S.wall=[t(f'{PL}wall{i}.png') for i in range(6)]; S.hole={i:t(f'{PL}hole{i}.png') for i in(1,2,3)}; S.plat=[t(f'{PL}plat{i}.png') for i in range(5)]
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand','drop'): setattr(S,'t_'+n,t(C+n+'.png'))
     S.t_train=t(C+'train.png'); S.t_stone=t(CA+'wrk_hod/load.png'); S.t_grip=S.t_gripL=t(C+'king2/fist.png'); S.t_hedge=t(C+'hedge_soft.png'); S.veil=t(PL+'veil_r1.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank=dict(blue=t(PL+'bank_blue.png'),red=t(PL+'bank_red_r1.png'),gold=t(PL+'bank_gold_r1.png')); S.t_throne=t(C+'throne_r1.png'); S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
-    P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood')
+    P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood'); S.lady=P('vil_bluelady')
     S.king=Puppet(S,C+'king2'); S.comp=Puppet(S,C+'compass'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10,edge=.85)
 SK=.30; SZ=1600/SK-1600
@@ -89,9 +89,9 @@ def clouds(S,t):
 HG=dict(black=((.41,.273),(.70,.34),1.373),green=((.43,.315),(.56,.37),.873))
 def bird(S,kind,x,y,w,t,flip=False,rot=0,ph=0,z=0,**fx):
     """a painted bird of three pieces; the wings turn on their hinges"""
-    p=step(t); n=(int(p*8)+ph)%4; q=(-15,-3,13,4)[n]; ha,hb,asp=HG[kind]; h=w*asp; s=-1 if flip else 1; r=math.radians(rot); y+=(6,-4,-9,2)[n]*w/160
+    p=step(t); n=(int(p*8)+ph)%4; q=(-24,-4,22,6)[n]; ha,hb,asp=HG[kind]; h=w*asp; s=-1 if flip else 1; r=math.radians(rot); y+=(6,-4,-9,2)[n]*w/160
     def part(k,hinge,ang):
-        dx,dy=(hinge[0]-.5)*w*s,(hinge[1]-.5)*h; S.sprite(S.bd[kind][k],x+dx*math.cos(r)-dy*math.sin(r),y+dx*math.sin(r)+dy*math.cos(r),w=w,rot=rot+ang*s,anchor=(hinge if not flip else (1-hinge[0],hinge[1])),flip=flip,z=z,**{**dict(shadow=.3,shadow_off=(6,10),shadow_blur=10,edge=.85),**fx})
+        dx,dy=(hinge[0]-.5)*w*s,(hinge[1]-.5)*h; S.sprite(S.bd[kind][k],x+dx*math.cos(r)-dy*math.sin(r),y+dx*math.sin(r)+dy*math.cos(r),w=w,rot=rot+ang*s,anchor=hinge,flip=flip,z=z,**{**dict(shadow=.3,shadow_off=(6,10),shadow_blur=10,edge=.85),**fx})
     part('wingA',ha,-q); part('body',(.5,.5),0); part('wingB',hb,q)
 def birds(S,t,front=False):
     """two cross the wheel storey; six go up when the trumpets blow; a pair is still there when the fall comes back"""
@@ -296,7 +296,7 @@ def top(S,t,falling=False):
     S.sprite(S.t_halo,0,y-140,w=690,rot=saw(t),shadow=.6,shadow_off=(8,14),shadow_blur=18,glint=.6)
     q=add(poseF(p),{k:v*.5 for k,v in dangle(t).items()}); held=13.875<=p<OP; loose=p<13.875
     # the congregation, each the size of a thumb
-    for i,(x,h,P) in enumerate(((-640,176,S.runner),(-556,168,S.redl),(-466,182,S.over),(-388,170,S.green),(694,178,S.redl),(612,172,S.crank))):
+    for i,(x,h,P) in enumerate(((-640,176,S.runner),(-556,168,S.redl),(-466,182,S.over),(-388,170,S.green),(694,176,S.lady),(612,172,S.crank))):
         b=smooth(clamp(math.sin(p*1.5+i*1.9)*1.6+.55)); yy=TOPF+YO(x)*.55+YI(x*.76)*.45-10; foot(S,x,yy,h*.5); P.draw(x,yy,h,t=t,pose=dict(torso=8+36*b,head=6+10*b,armR=-28*b,foreR=-46*b,armL=-10*b,legL=-4,legR=5),face=pickf(t,'blink' if b>.6 else 'calm'),flip=x>0,seed=80+i,shadow=.4,rim=.1,edge=.85)
     fx=dict(shadow=.5,shadow_off=(7,12),shadow_blur=14); H=1250; fy=y+950
     body=('hips','torso','robe'); kw=dict(t=t,pose=q,face=faceF(p),swap=swapF(p),show=('robe','crown')+(('open',) if not held else ()),seed=7,jitter=.35)

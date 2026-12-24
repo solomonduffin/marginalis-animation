@@ -5,7 +5,7 @@ Old version: out/versions/s07_r1/. New art: `bake_r1.py` (sleeve torso fist trai
 - The bars of blurred shade across lap and chest are gone. A gold belt closes the chest over the lap.
 - Orange cloud, gold bank and red bank: painted new, every cloud another shape. The BLUE banks of the rise are the old ones.
 - No angels, no crosses over the throne (dark grilles). No praying hands: six small courtiers bow and look up.
-- Ladder man climbs with both hands on the rails, the stone on his back. Bird wings swing less, so that they stay on the body.
+- Ladder man climbs with both hands on the rails, the stone on his back. The wings of the birds that fly to the right hang on the body again (their hinge was mirrored twice).
 - Smear of the fall: 56 samples in place of 30.
 
 New times: camera goes in from 12.0 (1.52 at 12.7), so the gold eyes are seen before he wakes at 12.875; before that, at 12.75, a blink with a dip of the head | 13.5 one pose more in the reach | **14.625 the Compass stirs and glows, 14.75 his smile goes and he looks towards it, 15.0 he shuts his eyes and presses against the Marotte, 15.375 it springs open and takes him** (was 15.125) | the Marotte: laughing to 15.5, puzzled 15.625 to 16.125, horrified from 16.125 | 16.375 the hand opens | **16.5 it slips (was 16.625)**, spins from 16.625 | the last frame is unchanged.
