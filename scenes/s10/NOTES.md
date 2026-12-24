@@ -3,6 +3,11 @@ Spiral centre moves in a straight line to the LEFT at a constant **1400 px per s
 s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
 Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
 
+## STATE AT THE PAUSE, 24 Dec 00:06 (remove when the final is made)
+DONE: all shots staged and looked at as stills and strips; painted shell, new snail skin, notes, sound cues. out/scenes/s10.mp4 is STILL THE OLD VIDEO of 22:19.
+HALF DONE: last small changes (rabbit's eye larger at 3.625, riders higher until 3.875, Marotte smaller in the wide view, gold notes darker, shell rim browner) are in the code but not yet seen in a picture.
+NEXT: `render.py s10 --at 3.62,4.0,4.12,7.5,9.62,11.38,12.12,12.88,16.75,17.33 --tag n7`, look, `render.py s10 --final`, check 18.0 s, first and last frame, write out/handover/s10_first.png and s10_last.png.
+
 # s10 THE FLOOD (18.0 s), version of 24 Dec, 00:05
 
 One painted page (lapis with gold stars) is torn open by the outside light. The Fool stands on what is left of his tower and sees what he did. Nobody looks at him. Then the drolleries pour out, wave by wave; an angel and a devil fight over a scroll of music until the angel opens its hands; the Marotte tries to get to him against the stream.

@@ -51,3 +51,8 @@ Read only from other folders: assets/cut/s09/tower.png (the one tower), the Fool
 
 ## Files
 scene.py (the scene; the small turret in `middle()` hides a seam of the plate) · bake.py (scans to plates; `bake.py NAME`) · cuts1-4.json (outlines for tools/cut.py) · cpu.py (quick look without the GPU) · _patch.py, _patch2.py, _p3.py, _p4.py, _p5.py (edits already applied to scene.py, kept as a record: do not run them again) · late.py (old, not needed)
+
+## State at the pause, 00:06
+- Done and in out/scenes/s11.mp4 (00:02): 16.5 s, the s09 tower, the insert, four rabbit gags, throws from the hands. Copy with its code: out/versions/s11_dir2/s11_0002.mp4, scene_0002.py.
+- Half done, in scene.py, not yet rendered (_p6.py, applied): the painted shell of s10, portraits, golden statue with a snail, the red hat blown off and the laugh, the painter's longer joy, eyes in groups.
+- Next: look at stills of that, then director 00:03 c (the Fool 2 s, three poses: command, nothing, shakes the Compass) and d (small torn hole instead of the violet streak), then the final.

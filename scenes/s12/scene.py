@@ -274,7 +274,7 @@ def draw(S,t):
     p=step(t); x,y,zm=camera(t); cz=ramp(t,22.0,24.1,0,900,ease_in); S.camera(x,y,cz,zm)
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=SILK); c=smooth(prog(zm,1.4,1.9))
     if c>0 and t<9: S.sprite(PL+'silk.jpg',-380,60,w=1180,z=880,tint=SILK,opacity=c)
-    if GA<=t<GB or FA<=t<FB: S.sprite(PL+'silk.jpg',-50,-60,w=1420,z=880,tint=SILK)
+    if GA<=t<GB or FA<=t<FB: S.sprite(PL+'silk.jpg',-135,-60,w=1520,z=880,tint=SILK)
     if t<17.7: S.W.japan_far(t,p)
     sun(S,t)
     if t<11: far_ones(S,t,p)

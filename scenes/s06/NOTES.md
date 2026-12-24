@@ -1,5 +1,9 @@
 # s06 ORDER, 19.375 s
 
+**State at the pause, 24 Dec 00:07.** Done (stills good, scene.py runs): compass stays in the right hand (acting.py), the painter's poppy, guilt at the flower, the man in the hatch, muted crowd.
+Half done: join from scene 5. bake_fine.py corrects the cloth sheets from the real last frame; out/scenes/s06.mp4 is still the old 20 s version, a new final waits in the GPU line.
+Next: director's points of 23:41: one cloth made of scene 5's real last frame, its bar moving from frame 1, the Marotte staying where she stands; town blocks with gaps; one compass gesture fewer. Then the final.
+
 19.375 s = 31 beats of .625. Five shots: the valley obeys (0 to 7.125), the crooked house and the man who lives in it (7.125 to 9.375), the parade and forty canvases (9.375 to 13.125), the painter alone among them (13.125 to 15), the last flower (15 to 19.375).
 
 ## Decisions

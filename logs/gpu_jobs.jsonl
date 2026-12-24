@@ -655,3 +655,6 @@
 {"at": "00:04:55", "label": "s06_z frames", "wait": 70.3, "run": 5.4, "setup": 1.0}
 {"at": "00:04:57", "label": "s17 frames", "wait": 75.1, "run": 2.0, "setup": 1.4}
 {"at": "00:05:01", "label": "s15_b frames", "wait": 67.4, "run": 3.7, "setup": 0.4}
+{"at": "00:05:12", "label": "s12 frames", "wait": 70.8, "run": 11.3, "setup": 2.7}
+{"at": "00:05:15", "label": "s07_d6 frames", "wait": 73.8, "run": 2.5, "setup": 2.0}
+{"at": "00:05:21", "label": "s18_chk frames", "wait": 41.3, "run": 5.7, "setup": 5.0}

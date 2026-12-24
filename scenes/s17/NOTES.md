@@ -2,10 +2,16 @@
 
 Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hole, fibres, dust, shadows; importable), `poses.py` (rest poses, the bending cock's crest), `plate.py` (builds the skin plate), `build_fool.py` (builds the seated Fool as ink and as pigment, the crown, the muddy Marotte, the ones at the edge), `look_fool.py` (pose check on the CPU, no queue), `mont.py`, `round.sh`. Round 2 added `build_turn.py` (the special drawings for the turn, the crown and the embrace; the clean pen for head, ears and tassels), `look_turn.py` (stills of those drawings) and `cpu_poses.py` (flick book of the real acting on the CPU: use this before waiting for the GPU).
 
+Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new pen, new cloth, the embrace, shoes, crest, the busts at the edge; targets `emb sit crest bust back`) and `tears.py` (the torn lines and the worn gold circle, baked into `assets/plates/s17/vellum.png`; the plate without them is `vellum_plain.png`). `assets/cut/s17/_motley0` is a copy of the older card-coloured Fool, so that the arms equal those of the last second. The state before round 3 is in `out/versions/s17_dir2`.
+
+**State, 24 Dec 00:10:** picture work done and judged in stills and strips. Half done: the final render (stopped by the pause of the render queue). Next: `render.py s17 --final`, check 29.0 s and the first and last frame, export `out/handover/s17_last.png`.
+
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
 - The Fool, his crown and the Marotte: the shared puppets in `assets/cut/fool`, Cloisters Playing Cards, about 1475-80 (Met, CC0). The back view, the crossed legs and the raised arm are drawn new in the same ink and pigments.
-- At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); angel head and wing-tip `w835_michael_yellow` (Walters W.835, Ethiopia; as `ethiopian_green` in the cast).
+- At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); dog `w102_f075v_dog_bagpipe` (same book). The wing over the edge is the cock's. The Ethiopian angel (W.835) is no longer in this scene: a holy figure must not be one of the monsters.
+- The daisy: scene 8's flower, `border_isabella_4v_green` and `border_isabella_276v_strip` (CC0), copied from `assets/cut/s18/daisy.png`.
+- Cloth and fists of the embrace: `deck_knave_nooses` (Cloisters card, CC0), the same scan as his face and jacket.
 
 ## Decisions
 - The outline Fool is his own ink: lines lifted from the card by a black-hat filter, laid on bare skin. Line, pigment and arrival time are three rigs with the same joints, so the colour can soak from the lap outwards at any pose.
@@ -21,10 +27,19 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 - The camera moves in on him from 15.9 s, so the fall, the fainting and the faces are readable, and has settled again (25.75 s) before the paw arrives.
 - In the close shot the paper shadow is thinner and falls down and to the right (`near()`).
 
+- Round 3, the story: he looks left, nobody (6.1). The daisy comes up out of the hole (7.25), he follows it down to his knee (9.1) and looks at it for seven poses. Only then he takes the crown off, looks at it, and throws it in. The hold after it is shorter by the same time; the scene is still 29.0 s and the bell still comes at 15.0.
+- Round 3, the embrace: near arm bent round the stick, both fists cut from the card and closed round the wood; legs, skirt and sleeves in the card's own cloth with a thin, uneven, broken brown line; shoes, tassels and crest with tighter scissors. `sit_*` has the same joints as before but the new legs and skirt, so nothing changes at 27.25 except the arms he moves.
+- He no longer pats the Marotte on the back; he shakes with laughter, because both fists are closed.
+- Before the thread he and the ones in the hole look at each other: his head turns to them (26.0) and he holds out an open hand (26.125 to 26.75).
+- The first colour is gold where he holds the stick, not red all over (it read as blood).
+- The page has its skin from frame 0. The house paper tile (`paper`) is off until 1.6 s, because on an empty page it showed as a grid.
+
 ## Weak spots
 - The crossed legs and the back view are plainer than the parts cut from the card.
-- The creatures in the hole are loose heads without bodies. Their final look belongs to the last second, which s18 continues, so only their arrival was changed.
-- At 27.25 s the drawn sleeves change to the card's sleeves in one pose, inside a big movement.
+- The creatures now have necks and shoulders that sink into the dark, but those are plain; the cat's head lies sideways, as in the manuscript.
+- At 27.25 s the arms still change from the drawn to the card's own sleeves; cloth and colour now agree and the hand lies open under the stick first.
+- The back view keeps the older, heavier pen.
+- While he lifts the crown (10.0 to 10.4) the sleeve covers part of his face.
 - The left hand is one fixed cut from the card: it rests on the thread, it does not close round it.
 - The look over the shoulder uses the card's three-quarter face, so the head turns less than a real one would.
 - The four rips added to the hole are a little regular.
@@ -37,12 +52,16 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 |---|---|
 | 0.0-0.3 | nothing at all |
 | 0.3-3.3 | air, rising slowly, low; the draught through the hole |
-| 6.1, 7.1 | dry paper: he looks left, looks right |
-| 8.25 | the crown is lifted off, a small dry tick |
-| 9.0 | gust, the crown leaves his hand |
-| 9.5 | it catches on the edge (tick) |
-| 9.9-10.2 | it slips in; no sound of landing, ever |
-| 10.4-15.0 | the hold: only wind, thinner and thinner |
+| 6.1 | dry paper: he looks left, nobody |
+| 7.25 | the daisy rises in the hole: almost nothing, one breath of air |
+| 7.6, 8.0 | dry paper: his head turns, then he turns to it |
+| 9.125 | the daisy lands at his knee, the softest touch |
+| 9.9 | the flake of gold lands: one tiny high glint |
+| 10.0-10.4 | his hand goes to the crown / it is lifted off, a small dry tick at 10.375 |
+| 11.375 | he throws the crown |
+| 11.875 | it catches on the edge (tick) |
+| 12.25-12.6 | it slips in; no sound of landing, ever |
+| 12.75-15.0 | the hold: only wind, thinner and thinner; he sighs 13.5-14.5 |
 | 15.0 | one small bell |
 | 16.0 | the bell again, nearer |
 | 17.1, 17.75 | the Marotte lands: wood on skin, with bell |
@@ -53,11 +72,11 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 | 20.6 / 21.1 | leaps / he catches it, a hand closes on the wood |
 | 21.1-23.9 | the colour soaks in: a warm chord that opens |
 | 23.6 | he closes his eyes; opens them 23.9 |
-| 24.4-25.8 | he laughs or cries |
-| 24.5-25.75 | he pats it on the back, four soft pats a second |
+| 24.4-25.8 | he laughs or cries, shaking (the pats on the back are gone) |
 | 25.75 | a paw slaps over the edge |
+| 26.125 | sleeve: he holds out an open hand to them |
 | 26.25 | wing-tip, rustle |
 | 26.75 | claw, scratch |
-| 26.75, 27.0 | it shakes the silk loose / his hand takes the end |
+| 26.625, 27.0 | it shakes the silk loose / his hand takes the end |
 | 27.25 / 27.75 | the Marotte hops off / lands |
 | 28.4 | the thread snaps taut: one clear plucked note, ringing into s18 |

@@ -113,3 +113,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **23:59** Midnight: 15 builders at work, GPU line healthy (154 short jobs in 15 min, longest wait 71 s), final renders cost 30-140 s each.
 
 **00:04** User: internet and power will drop for a moment in about 10 minutes. Bringing all work to a safe pause.
+
+**00:07** Safe point reached: pause on, 6 helpers wait locally, the rest wait for renders already in line (finish on battery without harm, files are only replaced when complete). Waiting for the user's word.

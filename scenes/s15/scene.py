@@ -47,7 +47,7 @@ def line(S,t):
     """as in scene 6: from the point of the Compass one thin gold line runs over the land. This time the land folds along it"""
     q=t-geo.TOUCH
     if q<-.02 or t>geo.TC+.9: return
-    CF=geo.camF(t); V=geo.paper(t); M=geo.body(geo.told(t)); n=min(max(q,0.)/.20,1.)*(geo.NI-1); I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/1.0,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
+    CF=geo.camF(t); V=geo.paper(t); M=geo.body(geo.told(t)); n=min(max(q,0.)/.20,1.)*11.6; I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/1.0,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
     P=geo.pxc(o,CF); P=P[P[:,2]>.5]
     if len(P)<2: P=np.repeat(P,2,0)
     al=1-ramp(t,geo.TC+.1,geo.TC+.8); tip=P[0]; K=viewscale=geo.viewc(CF)[4]
@@ -56,8 +56,8 @@ def line(S,t):
             for wd,co in ((.075,(1.,.55,.12,.20)),(.022,(1.,.70,.24,1.))): cv.drawLine(float(x0),float(y0),float(x1),float(y1),skia.Paint(AntiAlias=True,StrokeWidth=max(1.6 if wd<.05 else 5.,K*wd/((z0+z1)/2)),StrokeCap=skia.Paint.kRound_Cap,Color=skia.Color4f(*co).toColor()))
     S.draw2d(f,key=None,screen=True,opacity=al,emit=.35)
     if q<.8:
-        h=P[-1] if n<geo.NI-1 else tip; S.points([tip[:2]],[max(26,120*(1-q/.35))],(1.4,1.0,.42,.75*(1-q/.8)),blend='add',screen=True)
-        if n<geo.NI-1: S.points([h[:2]],[46],(1.5,1.1,.5,.9),blend='add',screen=True)
+        h=P[-1]; S.points([tip[:2]],[max(26,120*(1-q/.35))],(1.4,1.0,.42,.75*(1-q/.8)),blend='add',screen=True)
+        if q<.45: S.points([h[:2]],[46 if n<11.5 else 90*(1-(q-.2)/.25)],(1.5,1.1,.5,.9),blend='add',screen=True)
 def scrap(S,a,t,k):
     """the last piece, which does not go into the ball: the same one on which he comes into scene 16"""
     S.sprite(S.island,a['x'],a['y'],w=a['h']*1.0,rot=a['rot']*1.1,anchor=(.60,.455),tint=(k*.86,k*.82,k*.76),sat=.74,opacity=a.get('isl',1.))

@@ -1134,6 +1134,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ## 2026-12-24 23:00
 
+**23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
+
+![](s12/2357_s12_12.38.jpg)
+
+**23:57  s12.** the robe is gone: a small man before the starry breast of the Form
+
+![](s12/2357_s12_19.50.jpg)
+
 **23:59  s07.** The hand opens. He does not look; the Marotte does (its three faces: laughing, puzzled, horrified)
 
 ![](s07/2359_s07_d3_16.50.jpg)

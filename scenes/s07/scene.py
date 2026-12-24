@@ -153,7 +153,7 @@ def props0(S,t):
     for i,kd in enumerate(('pile','beam','hod')):
         x=930-w*(p-.4)-i*240
         if x>-160: yy=470+max(0,x-300)*.09; foot(S,x,yy,150); carrier(S,kd,x,yy,(345,352,340)[i],t,ph=(0,2.2,4.1)[i],rate=1.25,flip=True,seed=5+i,face=pickf(t,'calm'),order=False,**K(x))
-    if p<1.75:                                # one is crossing the light when the slit opens; the first stones jump out of the line behind his back
+    if p<2.75:                                # one is crossing the light when the slit opens; the first stones jump out of the line behind his back
         q=clamp((p-.625)*8/3); x=106-380*p if p<.5 else -84 if p<.625 else -98-150*ease_out(q)-50*clamp((p-1.0)/.75); air=0<q<1; yy=486; foot(S,x,yy,150,.45*min(1,lit(x,t)['tint'][0]*2)); up_=p>=1.0
         ps=VWALK(S.hod,p,345,rate=1.8,arms=0,amp=1.1) if p<.5 else dict(torso=-8 if p<.625 else 12,head=-14 if p<.625 else -4,legL=-34 if air else -10,legR=30 if air else 12,shinL=40 if air else 0,shinR=20 if air else 0,root=(0,0,-58*math.sin(math.pi*q))) if not up_ else dict(torso=-9+1.5*math.sin(p*9),head=-19+2*math.sin(p*7),legL=8,legR=-10,shinL=6)
         S.hod.draw(x,yy,345,t=t,pose=ps,face='calm' if p<.5 else 'shock',flip=not (.5<=p<.625 or up_),seed=15,**K(x))

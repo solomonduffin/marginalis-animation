@@ -1,4 +1,3 @@
-[queue] s11_c frames: waiting for gpu, 19 in line
 --- note from the director, scenes/s11/DIRECTOR.md ---
 NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
 1. LENGTH 16.5 s. The shell slides off at the same steady speed as it came in s10; cut 0.5 s there.
@@ -15,11 +14,16 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 2. The devil who paints the lady is the best gag: she who had to paint only HIM gets her own picture. Hold her pleasure half a second longer.
 3. The windows' eyes shut in small groups over 0.8 s, not all at once.
 4. The shell at the start: the same painted one as in scene 10.
+
+FROM THE DIRECTOR, 00:03, after watching your new final (16.5 s). Much better: the gags read, the Fool commands and nobody listens, the eyes close. Still open:
+a. MUST. The shell of the first second still looks like fur. Scene 10 now has a painted, engraved shell (newest files in assets/cut/s10 and scenes/s10): take it from there with the same place, size and angle on the cut (compare with the last frame of scene 10, out/handover/s10_last.png).
+b. MUST. It is not yet HIS city (points 1 to 3 of the 23:41 section): red hats, a corner of the portrait wall, the golden statue with a snail on it; one person whose red hat is knocked off laughs.
+c. The Fool at 14 s is a third of the frame high for barely a second: 2 s, and three poses: command, nothing happens, he shakes the Compass.
+d. The violet spark beside his tower in the wide shots is a hard digital streak: make it the small torn hole with the drawn light.
 ---
-setup 2.1s
-out/frames/s11_c_13.12.png
-out/frames/s11_c_13.88.png
-out/frames/s11_c_14.12.png
-out/frames/s11_c_14.38.png
-out/frames/s11_c_14.62.png
-out/frames/s11_c_14.83.png
+=== PAUSE, from the director ===
+The laptop loses power and internet for a few minutes. No render starts now. Nothing is wrong with your scene and nothing is lost.
+1. At once: leave your scene.py so that it runs, and write three lines into scenes/sNN/NOTES.md: what is done, what is half done, what comes next.
+2. Then run exactly this, with a Bash timeout of 600000 ms:   .venv/Scripts/python.exe tools/hold.py
+   It waits here on the laptop. If it says STILL PAUSED, run it again the same way. When it says GO, carry on where you were.
+Do nothing else until then.

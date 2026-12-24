@@ -40,3 +40,8 @@ The snail on the desk was rendered into the finished 3D frames 345 to 468 (only 
 - 11.95 one horn of the snail, 12.05 the other; 12.15 to 12.55 a small step (one soft wet slide); 12.5 it looks at the candle. Nothing else moves
 - 12.85 the flame flutters; 13.125 it goes out, a breath; ember and smoke until 15.3
 - 15.3 one small bell, in the dark; black from 15.35
+
+## State at 00:06 on Dec 24 (pause of the laptop)
+- Done: all code of s19 and s01, all 3D frames (snail 345 to 468, clasps of s01), stills checked. `scene.py` of both runs.
+- Half done: the finals. `scenes/s19/both.py` waits in the GPU line; it renders a scene only if `logs/ready_s01` / `logs/ready_s19` exists (taken away for the pause).
+- Next: put the two flags back, render both finals, compare first and last frames with s18 and s02, export `out/handover` files.

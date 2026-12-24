@@ -9,3 +9,5 @@
 [queue] s14 final: waiting for gpu, 23 in line
 [queue] s14 final: waiting for gpu, 24 in line
 [queue] s14 final: waiting for gpu, 23 in line
+[queue] s14 final: waiting for gpu, 15 in line
+[queue] s14 final: waiting for gpu, 15 in line
