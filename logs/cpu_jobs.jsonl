@@ -419,3 +419,16 @@
 {"at": "15:30:41", "label": "acting s09", "wait": 0.0, "run": 29.2}
 {"at": "15:32:38", "label": "acting s19", "wait": 0.0, "run": 37.4}
 {"at": "15:32:41", "label": "acting s13", "wait": 0.0, "run": 22.2}
+{"at": "15:34:16", "label": "acting s07", "wait": 0.0, "run": 8.6}
+{"at": "15:34:34", "label": "acting s11", "wait": 0.0, "run": 22.2}
+{"at": "15:35:05", "label": "acting s25", "wait": 1.1, "run": 48.7}
+{"at": "15:37:29", "label": "s24 snow", "wait": 0.0, "run": 45.1}
+{"at": "15:38:53", "label": "acting s03", "wait": 0.0, "run": 12.8}
+{"at": "15:39:27", "label": "acting s11", "wait": 0.0, "run": 7.4}
+{"at": "15:41:03", "label": "acting s04", "wait": 0.0, "run": 2.0}
+{"at": "15:43:39", "label": "acting s17", "wait": 0.0, "run": 3.9}
+{"at": "15:43:49", "label": "acting s18", "wait": 0.0, "run": 16.5}
+{"at": "15:45:22", "label": "s15 ink", "wait": 0.0, "run": 63.7}
+{"at": "15:47:14", "label": "s15 ink", "wait": 0.0, "run": 85.1}
+{"at": "15:47:39", "label": "acting s18", "wait": 13.4, "run": 24.9}
+{"at": "15:47:49", "label": "acting s15", "wait": 0.0, "run": 62.5}

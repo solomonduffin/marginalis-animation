@@ -1,3 +1,11 @@
-[queue] acting s11 frames: waiting for gpu, 21 in line
-[queue] acting s11 frames: waiting for gpu, 21 in line
-[queue] acting s11 frames: waiting for gpu, 23 in line
+  0.02  film 4:51.0   9.50 s            worry
+  9.52  film 5:00.5   1.50 s            worry eyes:left
+ 11.02  film 5:02.0   1.00 s            concentrate eyes:left
+ 12.02  film 5:03.0   1.38 s            concentrate brows:up eyes:up mouth:smile
+ 13.39  film 5:04.4   1.62 s            concentrate eyes:left
+ 15.02  film 5:06.0   1.00 s            happy
+ 16.02  film 5:07.0   1.75 s            shock eyes:left
+ 17.77  film 5:08.8   2.25 s            shock
+
+s11: on screen 20.0 s, 8 faces (0.40 a second, limit 0.70), 0 too short, half of the faces last over 1.56 s, body at rest 96 % of the time (aim: 40 or more; walking and falling count as moving)
+PASS

@@ -13,12 +13,12 @@ Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_gr
 | 0.75 to 2.375 | the point runs up the line; the light opens; the stones jump out under it, 0.9 to 3.1 | one rising scratch; stones clap into place, low to high |
 | 1.2 to 4.2 | three men carry stones **in at the door**: the first is swallowed by the dark at 2.75 to 3.0, the second at 3.9 | slow heavy steps, two a second |
 | 3.25 | the planks land like a lid; the rope has come down with them to three stones that wait on a board | heavy wood; the rope tightens |
-| 3.4 to 4.5 | we leave the ground, the stones with us | |
-| 4.0 to 6.5 | the treadwheel hoists the stones past us. Camera stands 4.5 to 5.625 | creak of the wheel, steps, rope |
-| 5.9 | the hem of the red robe | |
+| 3.4 to 9.5 | THE RISE, one movement: slower beside the wheel (4.6 to 5.5) and beside the trumpeters (6.8 to 7.4), it never stops (director, 15:10) | |
+| 4.0 to 6.4 | the treadwheel hoists the stones; they go up beside us | creak of the wheel, steps, rope |
+| 5.6 | the hem of the red robe | |
 | 6.75 to 8.25 | two trumpeters, one long blast | trumpets, TWO |
 | 7.5 to 8.3 | nothing but the robe | |
-| 8.3 to 9.2 | up through the gold cloud; he appears | soft wind |
+| 8.2 to 9.2 | up through the gold cloud; he appears | soft wind |
 | 9.5 to 10.75 | THE THRONE, wide and still; the halo is a saw blade and turns | ratchet of the saw, low, from 9.0 as long as we are at the throne |
 | 9.75 to 10.125 | the three on the left bow together, once, and stay bowed | cloth, three together |
 | 10.75 to 11.375 | nearer: his face and hers. From here the camera stands still until 17.75 | |
@@ -35,11 +35,12 @@ Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_gr
 | 17.75 to 18.25 | his other arm drifts out, she hangs beyond the edge of the dais over the dark; the camera draws back | cloth |
 | 18.625, 18.75 | the hand opens, she drops. He looks at the Compass | almost nothing |
 | 18.75 | she screams | one bell, a thin scream falling |
-| 19.0 to 22.0 | the fall: cloud 19.6, trumpeters 20.1, wheel 20.7, yard 21.0 | wind, growing; trumpets 20.1, wheel 20.7 |
+| 19.0 to 22.0 | the fall: cloud 19.6, trumpeters 20.1, wheel 20.7, yard 21.1 | wind, growing; trumpets 20.1, wheel 20.7 |
 | 21.2 to 21.8 | the ground of the yard ends in a torn vellum edge; stones in the earth; she is under the ground | 21.25 a tearing thud, then the wind swallows all |
 | 21.9583 | last frame: the contract with s08, unchanged (rot -126, 300 tall, centre, streaks y=400 moving 1760 a second) | no cut in the sound |
 
 ## Changed against version 3, and why
+- Director, 15:10 ("one grin on the throne is enough before he touches the Marotte; the rise should not stop at the wheel"): there is no grin at all now, one stare; from the throne to his hand on her it is 3.75 s (was 5.1). The rise is a table of speeds (`_RV`).
 - One face; the Compass, not a grin, is the reason: flare, turn, and only then the arm and the hand.
 - She rests larger and nearer beside him (680) and is 920 in his hand (was 640 to 1150): no swelling. The two faces share one still frame for 6.4 s.
 - The tilt goes towards her, like a bird that looks at a thing; the cock's head falls over the crown where one can see it.
@@ -47,6 +48,12 @@ Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_gr
 - The open hand lies BEHIND the stick (it is drawn in `top`, so it is blurred with him) and she drops straight away from it. The single pointing finger is out.
 - Out: the man in the basket, the grey ring, the bucket, the two courtiers on the right, the red spikes behind the clouds (`sky_c2.jpg`).
 - The smear of the fall has a soft kernel: no double outlines. She gets smaller all the way down, not in the last half second.
+
+## Weak
+- The turn of his head is still a card that gets narrow for two poses.
+- The stones in the earth are all the same stone.
+- The last picture is small and brown: the contract with s08.
+- `python tools/acting.py s07`: PASS, 1 face, at rest 85 %.
 
 # VERSION 3 (24 Dec, 13:30, round 1 of repairs after the stranger). 28.0 s, 672 frames. This part holds over everything below
 Before: out/versions/s07_c1r1/ (21.5 s). New art: `bake_c1.py` (wheel_rim, marotte_c1, king3/arm_long, hedge_c1). `python tools/acting.py s07`: PASS.
@@ -276,3 +283,8 @@ MOVED: 18.36 -> 18.60, the red-brown streaks begin (as torn paper: a rip fits)
 06:14, THE LETTING GO (backup: out/versions/s07_peak; new code: bake_peak.py, letgo() and the first part of tumble() in scene.py; new pictures: king2/let_a..d.png, king2/eyes_onegold.png). His eyes: 15.25 he glances at the Compass, still smiling; 15.375 one eye gold, the other his own, the mouth trembles; 15.5 both gold; 15.625 wide and empty.
 The hand, in the pen and size of his fist: 16.25 the forefinger lifts, 16.375 (hand opens, as before) two fingers and the thumb, 16.5 all open, 16.625 wide. It stays in front of the staff; the Marotte slides down behind it, its face slips off his fingertips at 16.75 to 16.9 and it falls clear of his arm and robe before it turns over. The empty hand stays in the air.
 No event, no length moved; the last five poses of the fall, first and last frame are as they were (no new MOVED line). Weak: the falling head covers one of the two small people on the right for two poses (16.9 to 17.05); at 17.25 to 17.3 it still crosses the ermine edge of the train.
+
+# Temporary sound, round 1 (24 December, for the 22.0 s version)
+audio/cues/s07.json, 41 lines, about 26 events. The table before: out/versions/cues_before/s07.json. Measured, not heard by a person.
+**What plays.** Place: wind of the height, 0.75 to 0.45 s past the end. Feeling: the four-part organum carries us up, opens on the throne (9.25 to 10.75, the loudest music) and is gone at 11.5. From there he has no music, only the slow ratchet of his halo (9.0 to 19), which stops for nobody. Hits: point on the line 0.5, scratch to 2.375, seven stones 1.0 to 3.0, planks 3.25, treadwheel 3.9, two trumpets 6.75, bow 9.75, her bell asks 11.375, fist 13.25, flare 17.125, she drops 18.75, trumpet 20.04, wheel 20.54, through the torn ground 21.46.
+**For a composer.** Her tune (Strela do Dia, one gut string) begins when he lifts her, 13.375; its last note, D, would fall on 16.25. There her smile falls instead: music and wind are cut for 0.85 s, only the ratchet. The thin note of the Compass (D, 1176 Hz) is the same as the beam in s08; it stops when the hand opens (18.625). The torn ground is ordinary paper, not `syn:rip`: that sound belongs to 09 and 17. The fall runs over the cut into s08.

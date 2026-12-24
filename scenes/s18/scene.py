@@ -58,7 +58,7 @@ def sitfool(P,_t=None):
     if h is not None: S17._F.reach(q,P,'foreRo',(h[0]+O17[0],h[1]+O17[1])); 
     return o
 def sitmar(P):
-    m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q); r+=S17.go(p,[(0,0.),(THREAD+.125,27.,3),(PLUCK+.25,-7.,4)])          # she bends over to the torn sleeve, takes the end of the thread, comes up with it
+    m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q); r+=S17.go(p,[(0,0.),(THREAD+.125,21.,3),(PLUCK+.25,-7.,4)])          # she bends over to the torn sleeve, takes the end of the thread, comes up with it
     q['head']=q.get('head',0)+S17.go(p,[(0,0.),(.875,-6.),(HELLG+.25,0.),(FORM+.25,8.),(FORMG,0.),(CLOSE1+.375,10.),(WIDE1,0.),(GEO+.375,8.),(GEOG,0.),(THREAD+.125,10.,3),(PLUCK+.25,-6.,3)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(.875,'worry'),(HELLG+.25,'calm'),(TAKE+.25,'happy'),(THREAD,'concentrate'),(SEES-.125,'happy')]),wh
 def seated(S,t):
     c=S.cc; S17.camera=lambda _t:(c[0]+O17[0],c[1]+O17[1],c[2]); S17.fool=sitfool; S17.marotte=sitmar; S17.tau=lambda _t:2.; S17.curl=lambda _p:0.
@@ -66,8 +66,8 @@ def seated(S,t):
 def pagecam(S): c=S.cc; S.camera(c[0],c[1],0,c[2])
 # ================================================================ the page with the tear in it
 def glow(t):
-    g=keys(t,[(0,.25),(1.75,.30),(ANGEL-.25,.55),(ANGEL+1.,.40),(SEW,.42),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])
-    for q in GONE: g+=.34*(smooth(prog(t,q-1.25,q-.45))-smooth(prog(t,q+.05,q+.8)))*(t<SEW)          # the light opens for each of the great ones BEFORE it goes in, and goes on shining until it is home
+    g=keys(t,[(0,.25),(1.75,.32),(ANGEL-.25,.18),(ANGEL+1.,.24),(SEW,.36),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])
+    for q,a in zip(GONE,(.40,.33,.26,.19)): g+=a*(smooth(prog(t,q-1.25,q-.45))-smooth(prog(t,q+.05,q+.8)))*(t<SEW)          # the light opens for each of the great ones BEFORE it goes in, goes on shining until it is home, and gets calmer and darker with every farewell
     return g
 def fire(u): return S17.ember(u) if u<T0 else glow(u-T0)          # the flames sum the glow up from their first second: with the fire of s17 before T0 they go on where s17 stopped
 _grab0=TR.grab

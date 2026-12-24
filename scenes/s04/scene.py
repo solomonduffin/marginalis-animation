@@ -19,7 +19,7 @@ def setup(S):
     S.figs.update({(k,n):S.tex(C+f'v2_{k}_{n}.png') for k,n in(('C','hold'),('D','hold'),('D','wave0'),('D','wave1'),('D','wave2'))}); S.heads['D','smile']=S.tex(C+'v2_hD_smile.png'); S.rh={n:S.tex(C+f'rh_{n}.png') for n in('fist','half','open','palm','thumb')}; S.sleeve=S.tex(C+'motley2/foreRh.png'); S.arm={n:S.tex(C+f'c1_arm_{n}.png') for n in('a','b','hold','long','open')}; S.figs['D','torn']=S.pk['+D_torn']; S.figs['C','lost']=S.pk['+C_lost']; S.figs['C','pull']=S.pk['+C_pull']; S.heads['D','us']=S.pk['+hD_us']; S.c2={n:S.tex(C+f'c2_{n}.png') for n in('body','stick','open','palm','fing')}; S.figs['D','end']=S.tex(C+'pg_D_end.png')
     S.sten=[S.tex(C+f'stencil{i}.png') for i in range(5)]; S.peb=[S.tex(C+f'pebble{i}.png') for i in range(4)]; paths(S)
 # ---- version 2: the shots. Everything of the room still runs on its old light clock (s); the Fool and the painted ones get their state from the shot (S.ST, S.G)
-CA_,CB_,CC_,CD_,CE_,CF_,CG_,CH_,CI_=0.,2.75,7.875,9.,13.,16.5,19.5,22.375,24.75; T0,PK0,PK1=6.5,18.,19.625      # cuts: wide | painted wall | climb | reach | hand | floor | face | child | last wide
+CA_,CB_,CC_,CD_,CE_,CF_,CG_,CH_,CI_=0.,2.75,7.875,8.875,12.75,16.5,19.5,22.375,24.75; T0,PK0,PK1=6.5,18.,19.625      # cuts: wide | painted wall | climb | reach | hand | floor | face | child | last wide
 # ---- time and light ----
 def tw(t): return t
 def kcold(t): return ramp(t,.05,1.5,0,1)*(1 if t<8.5 else ramp(t,8.7,11.2,.60,.24))
@@ -336,7 +336,7 @@ def medium(S,t):
     kw=dict(t=t,pose=pose,seed=4,show=('marotte','gripS','reach'),mface='worry' if p<SEEN+.5 or p>=TURN2 else 'happy',**f)
     daylight(S,lambda:S.foolc.draw(X,Y,MH,**kw),X,Y-MH*.55,MH*.45,tuple(c*(1.22 if p>=SEEN else 1.10) for c in (.86,1.0,.95)),(.60,.70,.67),dw=.02,rk=.10,gx=.95,ek=.6)
     if gl>.01: solid(S,lamp(S,MTX-60,MTY+170,520,pw=1.3),lambda:S.foolc.draw(X,Y,MH,tint=tuple(.85*gl*g for g in (1.,.68,.32)),**kw)); S.points([[MTX,MTY],[MTX,MTY]],[[110*gl+30]*2,[34*gl+8]*2],[(.7*gl,.44*gl,.16*gl,1),(1.9*gl,1.5*gl,.85*gl,1)],blend='add')
-# ---- 7.875 to 9: near enough to see him: he pulls himself up on the first stone finger, sets one foot on the next, stands; the light is before him, the child is on the wall right behind him
+# ---- 7.875 to 8.875: near enough to see him: he pulls himself up on the first stone finger, sets one foot on the next, stands; the light is before him, the child is on the wall right behind him
 def climb(S,t):
     p=step(t); s=6.2; S.camera(x=-20,y=92,z=960); S.G=ALL('still','look')
     W=dict(face='wonder',mface='worry',flip=True); q=p-CC_
@@ -345,8 +345,8 @@ def climb(S,t):
     else:
         k=pick(q,[(0,0),(.625,.5),(.75,1.)]); S.ST=dict(W,x=-81,y=143,flat=True,pose=add(dict(torso=4,head=back(-8),armL=26,foreL=14,armR=lerp(-20,-56,k),foreR=lerp(-40,-62,k),legL=4,legR=-6,crest=-6),dangle(p,1. if q<.875 else .4))); S.ST['flip']=False; po=S.ST['pose']; po['m_stick']=26-4-po['armR']-po['foreR']
     S.lift=1.4 if q<.625 else 1.15; stage(S,s); S.lift=1.
-# ---- 9 to 13, close: the hand that holds the Marotte reaches for the light; the child takes his other wrist, its fingers close round the sleeve; he looks back at it; he looks at the light; he leans away with his whole weight, both arms stretch, and he pulls himself free
-GRAB,LOOK1,LOOK2,PULL=9.75,10.25,11.25,11.875; FREE=PULL+.5; CHX,CHY,CHS=-745.,560.,.80
+# ---- 8.875 to 12.75, close: the hand that holds the Marotte reaches for the light; the child takes his other wrist, its fingers close round the sleeve; he looks back at it; he looks at the light; he leans away with his whole weight, both arms stretch, and he pulls himself free
+GRAB,LOOK1,LOOK2,PULL=9.625,10.125,11.125,11.75; FREE=PULL+.5; CHX,CHY,CHS=-745.,560.,.80
 TH,TY_=2150,1794.; TTX,TTY=790.,-200.
 def reach_to(F,X,Y,H,pose,W,at=(98.,440.)):
     """angles of his left arm so that the cuff is at W on the screen, elbow down"""
@@ -391,8 +391,8 @@ def relic(S,jx,jy,r,L,eye,mk,gain=1.,dim=1.):
     kw=dict(t=8.,rot=r,pose=dict(legB=0),jitter=0); f=leg_pt(jx,jy,r,(-855,2523),L); e=.44*L/1800; S.comp.draw(*f,L,tint=(.42*dim,.42*dim,.38*dim),contrast=1.15,shadow=.5*dim,**kw); S.sprite(S.eyes[0],*eye,scale=e,rot=24,tint=(.86*dim,.80*dim,.66*dim),shadow=.4*dim,shadow_blur=8)
     def metal(): S.comp.draw(*f,L,tint=tuple(gain*c for c in (1.,.74,.38)),**kw); S.sprite(S.eyes[0],*eye,scale=e,rot=24,tint=(1.,.80,.46))
     solid(S,mk,metal)
-# ---- 13 to 16.5: the same hand and nothing else. The fingers loosen; she takes fright; the palm is open, only the thumb still lies on her: held; the thumb lifts and she falls; the empty palm, held; it closes round the Compass
-HOPEN,HSCARE,HPALM,HFALL,HGO,HSHUT=13.5,13.625,13.875,14.75,15.75,16.
+# ---- 12.75 to 16.5: the same hand and nothing else. The fingers loosen; she takes fright; the palm is open, only the thumb still lies on her: held; the thumb lifts and she falls; the empty palm, held; it closes round the Compass
+HOPEN,HSCARE,HPALM,HFALL,HGO,HSHUT=13.25,13.375,13.5,14.5,15.75,16.
 def hand(S,t):
     p=step(t); S.camera(x=172-OFF+130,y=-52,z=2050); wall=dict(anchor=(0,0),scale=.66,sharp=.6); S.sprite(S.inner_c,-1013.8,-653.3,z=1400,tint=(.40,.50,.50),**wall); S.camera()
     on_=ramp(t,HSHUT+.04,HSHUT+.3); L=2350; lx,ly=250.,150.; r=CROT; tx,ty=0.,-570.; jx,jy=leg_pt(tx,ty,r,(-PIN[0],-PIN[1]),L); k=(ly-ty)/max(1,jy-ty); lx=tx+(jx-tx)*k

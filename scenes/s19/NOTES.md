@@ -12,7 +12,7 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 | 4.0-5.125 | a little down with the snail (`EDGE`) | 4.125 (`CRAWL`) it crawls down the page (where it sat the seam is shut: a welt with a hair line), 4.6 its head is over the edge: paper becomes flesh; 5.25 (`REST`) it stands whole, golden and wet, on the table, 5.375 it looks at us |
 | 5.875-10 | the ONE movement back (`BACK`); 3D frames from 7.0 (`TN`) | 6.125 (`ON`) the snail goes on, to the left, along the lower edge of the picture, and leaves a shining trail; it is out of the picture at about 8.4 |
 | | | 7.54 the first leaf rises; 8.2-8.9 the green beast, the ape and the bishop lie open, nearly still; then two quick leaves; 9.8-10.0 the school of apes, the candle finds it (`pool`) |
-| 10.04-16 | the 3D frames of version 1 in a new time (`_nv`) | 11.5 thud, the snail ducks; 12.83 it is up again; 13.04 its nose at the book, 13.25-13.67 eyes shut; 14.08 it draws breath and holds it; 14.58 it blows (one sees the breath), the flame lies down; 14.96 out; 15.29 the snail lies down, still seen; 15.5-15.9 black |
+| 10.04-16 | the 3D frames of version 1 in a new time (`_nv`) | 11.5 thud, the snail ducks; 12.83 it is up again; 13.04 its nose at the book, 13.25-13.67 eyes shut; 14.08 it draws breath and holds it; 14.58 it blows (one sees the breath), the flame lies down; 15.0-15.2 out; 15.29 the snail lies down, still seen; 15.5-15.9 black |
 
 ## Sound (seconds of the scene). ALL TIMES ARE NEW
 - 0.125 a wet dab of the brush, it stays on the shell
@@ -29,7 +29,7 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 - 11.92 and 12.29 the clasps click
 - 12.17 one horn of the snail, 12.25 the other; 12.38 to 12.67 a small step; 12.83 it is up
 - 13.04 its nose at the book, 13.25 to 13.67 eyes shut: the quietest and tenderest moment
-- 14.08 it draws breath, holds it 14.3 to 14.5; 14.58 it blows; 14.96 the candle goes out; ember and smoke until 15.9
+- 14.08 it draws breath, holds it 14.3 to 14.5; 14.58 it blows (until 15.0); 15.08 the candle goes out; ember and smoke until 15.9
 - 15.7 one small bell, in the dark; it rings on into the black after the film
 
 ## The three changes
@@ -46,7 +46,7 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 ## Acting
 - The Fool: `calm`, one blink at 2.25, one at 4.875; three gestures: paints / brush in his lap / brush lifted (`PAINT`, kit/acting.py beats). Nobody else acts while he does.
 - Snail: calm; bends down to the light; eyes shut while it sits; looks back at him; looks at us on the table. Marotte happy, child smiles, hare stands.
-- `t<=0` in margin.py is what s18 shows on its last frames: unchanged, bit for bit the same calls.
+- `t<=0` in margin.py is what s18 shows on its last frames: meant to be unchanged. The cut measures 3.06 of 255 now, 3.05 before (join.py).
 
 ## Round 1: what was changed and why
 - The light is large enough to be seen as a hole with torn lips; nothing swells when the snail sits down (`glow`). The solid in the initial above stops and goes out by 1.0 s.

@@ -3,7 +3,7 @@ Two extra rows stand before his painted edge; each swing of the scythes lays one
 import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
-SW=[.375,1.625]
+SW=[.375,1.625,2.875]
 LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(176,176,116),(162,168,106),(150,160,102),(188,184,130)]
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
@@ -38,7 +38,7 @@ class G:
         s.fl=[dict(x=R.uniform(930,3200),y=(lambda u:880+u*u*330)(R.random()),c=R.choice((PINK,PINK,YEL,YEL,YEL,(214,208,178))),r=R.random()) for _ in range(150)]
         s.fl=[f for f in s.fl if not (1230<f['x']<1700 and f['y']<1120) and not (2200<f['x']<2650)]
     def wind(s,x,p,r):
-        g=.35+.65*smooth(prog(p,4.75,5.5))+.25*smooth(prog(p,0,.3)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))
+        g=.6+.5*smooth(prog(p,3.75,5.0)); gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(.2,4.6,6.9)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))+17*gust      # a breath of wind runs over the meadow from left to right
     def row(s,c,pt,T,p,lying):
         for b in T:
             u=(p-b['t'])*8
@@ -47,8 +47,8 @@ class G:
             if u<0: ex,ey=blade(c,pt,b['x'],b['y'],b['L'],b['th']+wd,b['cu'],b['w'],b['c'],.34 if b['k']=='d' else .5 if b['k']=='m' else .82)
             else:   # struck, tipping, down
                 q=min(3,int(u)); th=(34,66,b['f']-6,b['f'])[q]; dx=(10,34,48,52)[q]; dy=(-10,-8,4,8)[q]
-                if b['k']=='d' and q>=2: continue
-                L=b['L']*(1,1,.92,.88)[q]; ex,ey=blade(c,pt,b['x']+dx,b['y']+dy+10*(b['r']-.5),L,th,(b['cu'] if q<2 else abs(b['cu'])*.35),b['w'],b['c2'] if q>=1 else b['c'],.9 if b['k']=='l' else .52)
+                if b['k']=='d' and q>=2 and b['r']<.45: continue
+                L=b['L']*(1,1,.92,.88)[q]; ex,ey=blade(c,pt,b['x']+dx,b['y']+dy+10*(b['r']-.5),L,th,(b['cu'] if q<2 else abs(b['cu'])*.35),b['w'],b['c2'] if q>=1 else b['c'],.95 if b['k']=='l' else .72)
             if b['fl'] and (u<2 or b['r']<.6): dab(c,pt,ex,ey,4.2,b['fl'],.85,b['r'])
     def paint(s,S,p,fn,z=40.,box=(860,1040,3240,1545)):
         x0,y0,x1,y1=box; cx,cy=(x0+x1)/2,(y0+y1)/2; pt=skia.Paint(AntiAlias=True)
@@ -65,16 +65,22 @@ class G:
         return s.gc[k]
     def tail(s,S,p,z):
         """the grey's tail: hangs behind the bay's neck, flicks up twice"""
-        a=keys(p,[(0,0),(1.125,0),(1.25,1,'hold'),(1.375,.55,'hold'),(1.5,.9,'hold'),(1.625,.2,'hold'),(1.75,0,'hold'),(2.75,0),(2.875,1,'hold'),(3.,.55,'hold'),(3.125,.9,'hold'),(3.25,.2,'hold'),(3.375,0,'hold')])
+        u=[p-t for t in(.75,5.0)]; q=max([int(round(v*8)) for v in u if 0<=v<1.25] or [-1]); a,cu=((.0,-34),(.30,-20),(.62,8),(.86,44),(.92,62),(.74,20),(.46,-16),(.22,-34),(.08,-40),(.0,-34))[q] if 0<=q<10 else (0,-34)
         def f(c,pt):
             R=random.Random(5)
-            for i in range(58): u=i/57; blade(c,pt,466+R.uniform(-5,5),900+u*24,R.uniform(100,150)*(1-.25*abs(u-.5)),-(168-78*a)+(u-.5)*26+R.uniform(-4,4),-34+64*a,R.uniform(5.,8.),R.choice(((196,186,164),(212,204,184),(168,156,136),(142,130,112))),.95)
+            for i in range(84): u=i/83; blade(c,pt,462+R.uniform(-6,6),892+u*34,R.uniform(118,182)*(1-.3*abs(u-.5)),-(172-100*a)+(u-.5)*34+R.uniform(-5,5),cu+(u-.5)*16,R.uniform(4.5,8.),R.choice(((176,162,136),(196,184,158),(150,136,112),(126,112,92))),.92)
         s.paint(S,p,f,z=z,box=(300,740,560,1080))
+    def tuft(s,S,p,x,y,seed):
+        """a few blades out of which a butterfly comes"""
+        def f(c,pt):
+            R=random.Random(seed)
+            for i in range(17): X=x+R.uniform(-34,34); blade(c,pt,X,y+R.uniform(-6,8),R.uniform(52,96),R.gauss(0,13)+s.wind(X,p,.5),R.choice((-1,1))*R.uniform(18,60),R.uniform(3.4,5.2),R.choice(LIGHT[:2]+MID+DARK[:1]),.92)
+        s.paint(S,p,f,box=(int(x)-140,int(y)-150,int(x)+140,int(y)+30))
     def cur(s,p): return sum(p>=v+1.0 for v in SW[:-1])
     def flowers(s,S,p,sun):
         def f(c,pt):
             for a in s.fl:
-                sc=lerp(2.6,4.8,(a['y']-880)/330); dx=s.wind(a['x'],p,a['r'])*.35; k=sun*smooth(prog(p,3.4+a['r']*1.4,4.6+a['r']*1.4)); col=tuple(int(min(255,v*(1+.16*k))) for v in a['c']); dab(c,pt,a['x']+dx,a['y'],sc*(1+.12*k),col,.88,a['r'])
+                sc=lerp(2.6,4.8,(a['y']-880)/330); dx=s.wind(a['x'],p,a['r'])*.35; k=sun*(.45+.55*smooth(prog(p,3.4+a['r']*1.4,4.6+a['r']*1.4))); col=tuple(int(min(255,v*(1+.16*k))) for v in a['c']); dab(c,pt,a['x']+dx,a['y'],sc*(1+.12*k),col,.88,a['r'])
         s.paint(S,p,f,z=430.,box=(900,860,3240,1240))
     def back(s,S,p):
         n=s.cur(p)

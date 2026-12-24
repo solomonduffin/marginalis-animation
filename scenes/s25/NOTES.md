@@ -27,6 +27,9 @@ New scene, there is no version 1. `scene.py` who does what when; `land.py` the r
 - The close devil is another one than in s10 (black, at 19 s): here the many-headed Lucifer, and he does almost nothing. His blowing mouth and round cheeks are painted for this scene (`luc_blow.png`).
 - After the field is rolled up the ground stays bare skin until the end.
 
+## tools/acting.py
+Says FAIL for one line, 6.39-6.77 `effort`. That is not him: the default filter of the tool contains `king`, and the folder of the green devil is called `stocking`; `happy` and `effort` between 4.27 and 7.64 are the devil's. He himself has two faces, `worry` (far off, 0-15.75) and `shock` (15.75-19). For him alone use `--who motley` (not run).
+
 ## Weak spots
 - Between 4.25 and 7.6 much is seen in a short time; the hats carry it because everything else walks past.
 - The statue lies on its back in the flames, face to us; it is not "upside down" as the brief wants.

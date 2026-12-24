@@ -34,7 +34,7 @@ def poet(N,t,cx,k=1.,u=0.):
         if bl:
             R=np.random.RandomState(int(p*8)); a,b,r=bl[-1] if bl[-1][2]>50 or len(bl)<2 else bl[-2]; q=R.rand(70,5); g=q[:,0]*TAU; X=a+np.cos(g)*r*(.92+.18*q[:,1]); Y=b+np.sin(g)*r*(.98+.18*q[:,1])+26*q[:,4]**2; ok=(abs(X-x)<84)&(Y>y-H+20)&(Y<y-30); q=q[ok]
             if len(q): S.points(np.stack([X[ok],Y[ok]],1),np.stack([5+9*q[:,2],3+6*q[:,3]],1),np.array([(1.5,1.08,.36,.95),(1.1,.78,.25,.9)])[(q[:,2]>.5).astype(int)],rot=q[:,3]*360)
-    F=M['foreR']@mat(66,96,14+66*o,1+.12*o,1+.12*o)@mat(0,0,-4,.56,.56,372,640+90*o); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
+    F=M['foreR']@mat(66,96,14+22*o,1+.12*o,1+.12*o)@mat(0,0,-4,.56,.56,372,640+90*o); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
     return M
 TAU=2*math.pi
 def cream(S,t):

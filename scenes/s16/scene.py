@@ -106,8 +106,6 @@ def frame_of(t):
     if t>90: return (*two('hi',t*24),'hi')
     if tl.C0<=s<tl.C1: return (*one('clo',(s-tl.C0)*24),'clo')
     if s>=tl.C1:
-        w=1-(s-tl.C1)/.21
-        if w>.02: return one('q',t*240)[0],one('clo',tl.NCLO)[0],w,'q'      # the closed ball goes over into the being's ball
         return (*(two if s>tl.GO1+.2 else one)('q',t*240),'q')
     return (*one('hi',t*24),'hi')
 def plaster(S,t,op=1.,**fx):
@@ -166,7 +164,7 @@ def fall(S,t,g):
     with S.group(keep=True) as l:
         S.points([(x+.62*h,y-.62*h)],[1.5*h],(*(float(v) for v in c),.62),blend='add')
         w=wave_op(T)
-        if w>0 and T<9.75: waves(S,T,.55*w)
+        if w>0 and T<9.75: waves(S,T,1.1*w)
     S.layer(l,mask=g['tex'],blend='add')
 def ink(S,x,y,h,a,t,has,tint=(.93,.90,.83),comp=True,**fx):
     """the drawn Fool; the Compass keeps its gold"""

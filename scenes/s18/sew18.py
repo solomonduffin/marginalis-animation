@@ -45,14 +45,14 @@ def taking(S,t,p):
     for (n,t0,a,b,h1),pm in sorted(L,key=lambda v:v[0][3][1]):
         if p<t0-1e-6 or n not in gone(p) and p>=t0+.125: continue
         if p<t0+.125: continue          # the crouch is played behind the edge
-        x,y,h,r,sq,on=spring(p,t0,a,b,350,h1,pm); S.folk[n].draw(x,y,h,t=p,pose=dict(PC.dm.hop(p)) if not on and n in('rabbit','cock') else {},face=FACE_[n] if p>=t0+.25 else 'calm',flip=n not in('dog','cock'),rot=r,squash=sq,seed=len(n)*7,jitter=.6,**SHF)
-CK=1.5          # its size
+        x,y,h,r,sq,on=spring(p,t0,a,b,350,h1,pm); S.folk[n].draw(x,y,h,t=p,pose=dict(PC.dm.hop(p)) if n in('rabbit','cock') and round((p-t0)*8) in((1,6,7) if pm else (1,2,3)) else {},face=FACE_[n] if p>=t0+.25 else 'calm',flip=n not in('dog','cock'),rot=r,squash=sq,seed=len(n)*7,jitter=.6,**SHF)
+CK=1.65          # its size
 def child(S,p,back):
     """the painted child of scene 4 (he drained it grey there), alone: it looks over the edge; his hand is open; it takes the hand and hangs on it; the red runs from that hand through all of it; it smiles. back: still behind the torn edge"""
     if not CHILD<=p<THREAD or back!=(p<GRIP): return
-    H=150*CK; px,py=CPALM; X,Y=px+57*CK+4,py+178*CK
+    H=150*CK; px,py=CPALM; X,Y=px+57*CK+14,py+178*CK
     if p<GRIP:
-        i=round((p-CHILD)*8); y=Y+pick(p,[(0,150),(CHILD+.25,74),(CHILD+.375,58),(CHILD+.5,64)]); CH.put(S,X+30,y,'still','fear' if p<CHILD+.625 else 'up',4,-6 if p<CHILD+.625 else 5,0,1,c='g',h=H,shadow=0); return
+        i=round((p-CHILD)*8); y=Y+pick(p,[(0,170),(CHILD+.25,60),(CHILD+.375,22),(CHILD+.5,30)]); CH.put(S,X+74,y,'still','fear' if p<CHILD+.625 else 'up',4,-6 if p<CHILD+.625 else 5,0,1,c='g',h=H,shadow=0); return
     j=round((p-GRIP)*8); ln,ti=[(7,-6),(-6,5),(4,-3),(0,2)][min(j,3)]; k=dict(lean=ln,tilt=ti,flip=1,hf=1,h=H); hd='o' if p<RED else 'see' if p<RED+.5 else 'up' if p<SMILE else 'smile'
     R=[34,58,84,112,142,176,220,280,420][min(8,round((p-RED)*8))] if p>=RED else 0
     if R<400: CH.put(S,X,Y,'hang',hd,c='g',**k)
@@ -61,7 +61,7 @@ def behind(S,t,p):
     """the little angel stands behind him and looks where he looks"""
     GR.turned(S,-890.,lambda X:S.an.draw(X,62+3*math.sin(p*1.6),420.,-2,look=0,hl=(X-34,205),hr=(X+34,200),head=8,wing=2*math.sin(p*2),shadow=.3))
 # ================================================================ where the thread comes from: out of his own torn sleeve
-NICK=(-566.,128.)          # the torn seam at his shoulder, page units
+NICK=(-578.,84.)          # the torn seam at his shoulder, page units
 def thread(S,S17,t,p):
     """a red end sticks out of the seam of his sleeve; the Marotte takes it, pulls it out and holds it up; he looks at it"""
     a=np.array(NICK); m=S.mM; q=S.M.point(m,'mouth',154,150); b=np.array([q[0]-S17.OX,q[1]-S17.OY]); tail=[(0,0),(16,14),(20,34),(12,50)]
@@ -118,15 +118,15 @@ def crew(S,t,p):
     x,y=-774-24*h,120.; a=-7*h; GR.turned(S,x,lambda X:S.an.draw(X,y,430.,-a,look=0,hl=(X-34,266) if not e else (X-40,262),hr=(X+30,300) if not e else (X+34,264),head=4,wing=3*h,shadow=.3))
     fool(S,t,p)
     for n,x,y,hh in ROW1: S.folk[n].draw(x-24*h,y,hh,t=p,face=F[n],flip=True,rot=-9*h,seed=len(n)*7,jitter=.6,hide=HIDE[n] if not e else (),**SHF)
-    flag(S,p)
+    if p<CLOSE2: flag(S,p)          # at the last stitch it walks in front of the thread: see front()
 KW=dict(h=190.)
 def kid(p):
     """the painted child brings the daisy. x, y of its feet, how it stands. In the wide view it holds the flower up; for the last stitch it goes to the seam, jumps, and puts it in"""
     h=heave(p); a=(-436-14*h,FYG+36)
-    if p<CLOSE2: return (*a,-9*h,'see')
+    if p<CLOSE2: return (*a,-9*h,'smile')
     X0,X1,Y=-436.,-118.,FYG+36; i=round((p-CLOSE2-.125)*8)
-    if i<0: return X0,Y,0,'see'
-    if i<12: u=min(1.,(i//2*2+1+(i%2))/12.); return lerp(X0,X1,u),Y-(16 if i%2==0 else 0),(5 if i%4<2 else -4),'see'          # six small steps
+    if i<0: return X0,Y,0,'smile'
+    if i<12: u=min(1.,(i//2*2+1+(i%2))/12.); return lerp(X0,X1,u),Y-(16 if i%2==0 else 0),(5 if i%4<2 else -4),'smile'          # six small steps
     j=round((p-PUT)*8); return X1+(12 if -1<=j<=1 else 0),Y-([40,92,60,0][j+1] if -1<=j<=2 else 0),0,'smile'
 PUT=LASTPULL+.875          # the flower goes in just before the light is out
 def handof(x,y,ln): a=math.radians(ln); X,Y=57*1.267,-176*1.267; return x+X*math.cos(a)-Y*math.sin(a),y+X*math.sin(a)+Y*math.cos(a)
@@ -153,6 +153,7 @@ def front(S,T,t,p):
     elif e: mx,my,mr,sq=-200.,FYG-60,16.,1.06
     else: side=1 if .3<u<GAP-.3 or p>=LASTPULL else -1; mx,my=nx,ny+6; mr=24*side*(1 if not taut else .6); sq=.90 if u<.125 or .375<=u<.5 else 1.04
     if not e: Q=[(mx,my-20),((mx+f2[0])/2,(my+f2[1])/2+(0 if taut else 60)),f2,((f1[0]+f2[0])/2,(f1[1]+f2[1])/2+4),f1]+rope(p); KP.thread(S,Q,width=13.,shadow=.42,fray=True); paws(S,p)
+    if p>=CLOSE2: flag(S,p)
     flower(S,p,T); flower(S,p,T,True) if p>=PUT else None
     S.N.M.draw(mx,my,310,t=t,pose=dangle(t,.8,1.6),face='concentrate' if not e else 'happy',flip=True,rot=mr,squash=sq,seed=11,shadow=.36,shadow_off=(6,10),shadow_blur=10,rim=.3)
 def bars(S,T,u,prick=True):

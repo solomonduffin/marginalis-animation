@@ -24,3 +24,9 @@
 **Director, 13:40: longest length 7 s.** Clear is not slow (docs/ACTING.md, rule 11).
 
 **Director, 14:46: good.** Up to 8.5 s are allowed (longest length 8.5 s) if the look towards the woman with the basket needs a rest at the end. The butterflies are lovely.
+
+**Director, 15:39, for the last repair: LESS. It is a painting that breathes, not a comedy with parts.**
+- **The red mower keeps his own painted head, hat and face all the time.** No exchanged head, no mirrored or squeezed head for the second mower either (his own painted profile, always). What cannot be done with the painted head is not done: a tilt of a few degrees is enough.
+- Order: two swings in step, hold; the woman stands at the fence and LIFTS THE JUG (3.0 to 3.6 s, slowly); THEN, half a second later, the red mower stops, sets the scythe upright and leans on it, his head tilts towards her; half a second later the second one stops. After that nobody moves: wind in the grass, butterflies, 2.5 s. That is the whole scene.
+- Out: the man on the cart sitting down, the bread, the grass falling in rows, the arm to the hat.
+- The jug as soft and pale as the woman; her arm without a halo.

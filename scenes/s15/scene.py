@@ -112,7 +112,7 @@ def foolC(S,t):
             for i in range(12): S.layer_sprite(g,e_*math.cos(i*math.pi/6),e_*math.sin(i*math.pi/6),flat=1.,flatcol=(.055,.035,.03),opacity=ed)
         S.layer(gg,**M_)
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
-def calm_k(t): return 1-ramp(t,18.5,19.1)      # while the folds carry him: a dark edge round him, the folds behind him a little quieter; on the top he sits against the sky
+def calm_k(t): return 1-ramp(t,TC+1.625,TC+2.225)      # while the folds carry him: a dark edge round him, the folds behind him a little quieter; on the top he sits against the sky
 def calm(S,t):
     """the folds behind him lie in quiet shade, so that his blue and ochre stand before them; only the paper, soft towards the outside, never the sky"""
     k=calm_k(t); a=act2.fool(t)
@@ -184,7 +184,7 @@ def put(S,a):
 wp=lambda a,H:cv2.warpPerspective(a,H,(1920,1080),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def plate(S,t):
     """the land at its own time, the camera at the time of the film: far things turn, the ground slides as a plane"""
-    if t<T1:
+    if t<TP:
         o=old(t); n=int(round(o*24)); a=pic(S,n); c0,c1=geo.camF(n/24.),geo.camA(camt(t))
         if abs(n/24.-camt(t))<1e-6: return a
         A=wp(a,homog(c0,c1)); G=wp(a,homog(c0,c1,np.array([0,0,1.]),0.)); p,r,u,f,F=geo.viewc(c1); hy=int(540+F*f[2]/math.hypot(f[0],f[1]))
@@ -248,8 +248,12 @@ def folk(S,t,CF,mode,k=0,pic=None,V=None):
     p=step(t); N0=geo.camN(100.); L=[]
     for n,xy,h,bk,sd in FOLK:
         g=ground(N0,*xy); P=S.folk[n]; up=P.rig['up']; q=1. if mode=='afraid' else 0. if mode=='home' else min(max(round((p-T_FOLK)*8)+1,0),4)/4.
+        sc=1. if not k else geo.stands(k,g[0],g[1])
+        if sc is None: continue
+        h=h*sc
         if mode=='home':
             u=min(max(round((p-GREET)*8)+1,0),3)/3. if t<T1 else 1.; pose={j:v*u for j,v in up.items()}; w=[0,9,-9,9,-9,0][min(max(round((p-GREET-.5)*8)//2+1,0),5)] if u>=1 else 0; pose.update({j:pose[j]+w for j in up if 'arm' in j}); pose.update(head=-4*u,torso=2*u); face='happy' if u>0 else 'calm'; hop=.04*(0<u<1)
+            if k: u=0.; pose={j:0. for j in up}; face='calm'; hop=0.
         else:
             u=1-min(q*2,1.); pose={j:v*u for j,v in up.items()}; pose.update(torso=-9*q,head=6*q); hop=[0,.05,0,.05,0][int(q*4)] if q<1 else 0.; face='scared' if q>0 else 'happy'
             if q>0 and 'armR' in P.parts and n!='vil_orange': pose.update(armL=-62*q,foreL=-58*q)      # the arm comes up before him
@@ -278,29 +282,28 @@ def pic_(p,size=(1920,1080)): im=Image.open(os.path.join(R,p)).convert('RGB'); i
 def near_rig(S): return fists(S,Puppet(S,'assets/cut/fool/motley'))
 def shotH(S,t):
     q=(t-TH)/(T1-TH); z=1+.02*q; S.camera(); S.sprite(home(S),0,0,w=1970*z,screen=True); CF=geo.camN(100.); K=HRX*z; folk(S,t,CF,'home',pic=lambda x,y:((((x+960)-HX)*K,((y+540)-HY)*K),K))
-    B=[dict(t=TH,pose=dict(torso=-8,head=-4,armL=8,foreLo=10,armR=-26,foreR=20,earL=-6,earR=6),face='sad',swap=dict(eyes='left')),dict(t=T_HAPPY,pose=dict(torso=-8,head=6,armL=8,foreLo=10,armR=-26,foreR=20,earL=4,earR=-3),face='happy',swap=dict(eyes='left'),mv=3),dict(t=T_LAUGH,pose=dict(torso=-8,head=10,armL=62,foreLo=38,armR=-26,foreR=20,earL=4,earR=-3),face='happy',mv=4,fs=2)]
+    B=[dict(t=TH,pose=dict(torso=-8,head=6,armL=8,foreLo=10,armR=-26,foreR=20,earL=4,earR=-3),face='happy',swap=dict(eyes='left'),mv=3),dict(t=T_LAUGH,pose=dict(torso=-8,head=10,armL=30,foreLo=118,armR=-26,foreR=20,earL=4,earR=-3),face='happy',mv=4,fs=2)]
     b=beats(t,B,seed=3); P=S.near; x,y=P.point(P.solve(0,0,HH,pose=dict(torso=-8),rot=-6,jitter=0),'head',573,900)
     P.draw(480-x,-70-y,HH,t=t,pose=b['pose'],rot=-6,jitter=.35,seed=3,face=b['face'],swap=b['swap'],show=('crown','openL'),hide=['crest','tasA','handR','foreR'],shadow=.55,shadow_blur=46,shadow_off=(-30,34),tint=(.97,.93,.87))
     S.post.update(bloom=.12,vig=.36,paper=.13,grain=.02,sat=1.0,contrast=1.03,sharpen=.16,vcol=(.34,.36,.40))
 # ---------------------------------------------------------------- N: the crack
-IC=np.arange(0,10.6,.125)
-def seam(k):
-    """the middle of the crack on the land in state k: along a ridge of the later folding, with the small angles of a tear"""
-    V=geo.paperN(k); return np.array([geo.bil(V,float(i),float(geo.TJN)) for i in IC])
-def half(op): return op*(.05+.40*(1-IC/11.)**.8)*(.80+.40*np.array([rnd('hw',int(i*8)) for i in IC]))
-WX=np.array([.11*(rnd('wx',int(i*4))-.5)+.05*(rnd('wy',int(i*8))-.5) for i in IC])
-def wound(S,CF,t,run=1.,op=1.):
-    """the crack of kit/tear.py laid on the land: it runs from the far fields to his feet (run), and gapes (op). The heart of the light lies up and to the left of it in both shots, so the crack is violet in both"""
-    I=np.arange(48,-1,-4); M=seam(geo.K2)[I]; q=geo.pxc(M,CF); w=.62*half(1.)[I]*geo.viewc(CF)[4]/q[:,2]; near=CF[0][0]>1.; r=float(w.max())*3.6 if near else 330.; c=q[-2,:2]+[-.95*r,-.55*r] if near else q[0,:2]+[-.36*r,-.62*r]
-    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,2.6)*(1. if near else 1.12),amb=(.96,.93,.88),seed=4,jag=.6,r=r,center=c)
-def gold(S,CF,k,run,t,al=1.):
-    """the shut crack: one line of gold leaf; later it is the edge of the first fold"""
-    if run<=0 or al<=0: return
-    P=geo.pxc(seam(k)+np.stack([WX*(k<=geo.K2),0*IC,0*IC+.02],-1),CF); P=P[:max(int(len(P)*run),3)]; F=geo.viewc(CF)[4]
-    S.draw2d(lambda cv:leaf(cv,P[:,:2],np.maximum(F*.045/P[:,2],3.2),5,1.,(t*.9)%1.8-.2),key=None,opacity=al,emit=.08)
+HI,HJ=np.linspace(1.42,2.72,7),np.linspace(15.92,15.22,7)      # where the hole lies in the land: rows and columns of the paper
+def hole(S,CF,t,V,op=1.,run=1.):
+    """the hole of the film, small, in the middle of the valley: kit/tear.py, short and wide, laid on the ground. The heart of its light lies up and to the left in both shots, so it is violet in both"""
+    M=np.array([geo.bil(V,float(i),float(j)) for i,j in zip(HI,HJ)]); q=geo.pxc(M,CF); w=.27*np.array([.45,.85,1.,1.05,.95,.75,.4])*geo.viewc(CF)[4]/q[:,2]; r=float(w.max())*3.8; c=q[3,:2]+[-.80*r,-.50*r]
+    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,3.),amb=(.96,.93,.88),seed=4,jag=.14,r=r,center=c)
+def flapmask(k):
+    """the outline of the lifted flap in the picture: what lies behind it is not seen"""
+    CF=geo.camN(100+geo.K2/24.); E=[[geo.pxc(p,CF)[:2] for p in geo.edgeF(k,float(i))] for i in np.arange(0,4.51,.5)]
+    def f(cv):
+        pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=2.)
+        for a,b in zip(E,E[1:]):
+            for m in (0,1): p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in (a[m],a[m+1],b[m+1],b[m])],True); cv.drawPath(p,pa)
+        for a in E[:1]: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in a],True); cv.drawPath(p,pa)
+    return f
 def shotN1(S,t):
     p=step(t); CF=geo.camN(100.); a=pic(S,2400); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); moon(S,a,CF,5.,5.)
-    if p>=CRACK: wound(S,CF,t,min((p-CRACK+.125)/RUN,1.))
+    if p>=HOLE: n=int(round((p-HOLE)*8)); hole(S,CF,t,geo.FV[0],[.30,.66,1.10,1.][min(n,3)],[.55,.85,1.,1.][min(n,3)])
     folk(S,t,CF,'start')
     w=geo.bil(geo.paperN(0),*geo.MAN); q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo.FH/q[2]; b=beats(t,B1,seed=3); A=dict(x=float(q[0]),y=float(q[1]),h=h,world=w,up=np.array([0,0,1.])); pose=scaled(b['pose'],h)
     if b['i']>0:      # his hand goes to his mouth
@@ -315,50 +318,72 @@ def legs(S,ap_,pl,pr,fx):
     for n,pv,tp,to in (('legB',(78,-52),(943,2454),pr),('legA',(871,52),(16,2575),pl)):
         v=np.array(tp,float)-pv; u=np.asarray(to,float)-ap_; s=float(np.hypot(*u)/np.hypot(*v)); r=math.atan2(u[1],u[0])-math.atan2(v[1],v[0]); c,q=s*math.cos(r),s*math.sin(r); S.sprite_m(d+n+'.png',np.array([[c,-q,ap_[0]-c*pv[0]+q*pv[1]],[q,c,ap_[1]-q*pv[0]-c*pv[1]],[0,0,1.]]),**fx)
     v=(np.asarray(pl)+pr)/2-ap_; s=float(np.hypot(*(np.asarray(pl)-ap_))/2664.); r=math.atan2(v[1],v[0])-math.pi/2; c,q=s*math.cos(r),s*math.sin(r); S.sprite_m(d+'joint.png',np.array([[c,-q,ap_[0]-c*144+q*129],[q,c,ap_[1]-q*144-c*129],[0,0,1.]]),**fx)
-def tools(p,CF,h,chest,V):
-    """where the Compass is in N2: hinge, left point, right point. chest: he hugs it; then it stands on both edges of the crack; then it lies along the fold, he presses with it"""
-    op=opening(p); hw=float(half(1.)[5])*op+.02+.05*op; c=seam(geo.K2)[5]; pl,pr=(geo.pxc(c+[s*hw,0,0],CF)[:2] for s in(-1,1)); L=.335*h; m=(pl+pr)/2; d=pr-pl; D=np.hypot(*d); n=np.array([d[1],-d[0]])/D; ap_=m+n*math.sqrt(max(L*L-D*D/4,1.)); on=(ap_,pl,pr)
-    legs_=lambda f,ax,hf:(np.asarray(f,float),*(np.asarray(f,float)+L*np.array([-math.sin(ax+s*hf),math.cos(ax+s*hf)]) for s in(1,-1))); held=legs_(chest,math.radians(14),math.radians(7))
-    mixp=lambda A,B,u:tuple(np.asarray(a)*(1-u)+np.asarray(b)*u for a,b in zip(A,B)); up=lambda A,z:tuple(np.asarray(a)-[0,z] for a in A)
-    if p<SET-.375: return held
-    q=int(round((p-(SET-.375))*8))
-    if q<3: return [mixp(held,up(on,.12*h),.4),mixp(held,up(on,.10*h),.85),up(on,.045*h)][q]
-    if p<T_HOPE: return on
-    if p<PRESS-.375: u=int(round((p-T_HOPE)*8)); return up(on,.05*h) if u==0 else mixp(up(on,.10*h),held,min(u/3.,1))
-    f0,f1=(geo.pxc(geo.bil(V,i,17.)+[0,0,.02],CF)[:2] for i in(1.5,3.6)); d=(f1-f0)/np.hypot(*(f1-f0)); a=math.atan2(-d[0],d[1]); pr_=legs_(f0+[0,-.012*h],a,math.radians(3)); u=[.4,.85,1.][min(int(round((p-(PRESS-.375))*8)),2)]; return mixp(held,pr_,u)
-def opening(p): return 1. if p<CLOSE else [.84,.66,.48,.30,.14,.05,.0][min(int(round((p-CLOSE)*8)),6)]
+TH0,THS=48.,(74.,100.,126.,152.,178.,202.)      # the sweep of the arc, in degrees on the ground
+def sweep(p): return TH0 if p<DRAW else THS[min(int(round((p-DRAW)*8)),5)]
+def onarc(a,r=None): r=geo.RAD if r is None else r; a=math.radians(a); return geo.ARC+[r*math.cos(a),r*math.sin(a),0]
+def held(chest,h):
+    f=np.asarray(chest,float); L=.335*h; ax,hf=math.radians(14),math.radians(7); return (f,*(f+L*np.array([-math.sin(ax+q*hf),math.cos(ax+q*hf)]) for q in(1,-1)))
+mixp=lambda A,B,u:tuple(np.asarray(a)*(1-u)+np.asarray(b)*u for a,b in zip(A,B))
+def toolsP(p,CF,h,chest):
+    """P: hinge, the point that stands, the point that draws"""
+    H_=held(chest,h); a=geo.pxc(geo.ARC,CF)[:2]; b=geo.pxc(onarc(sweep(p)),CF)[:2]; on=(a+[0,-.275*h]+(b-a)*.07,a,b); up=lambda A,z:tuple(np.asarray(e)-[0,z] for e in A)
+    if p<SET-.125: return H_
+    if p<DRAW: return [mixp(H_,up(on,.10*h),.6),up(on,.045*h),on][min(int(round((p-(SET-.125))*8)),2)]
+    if p<T_HAPPY-.125: return on
+    return mixp(up(on,.09*h),H_,min(.35+int(round((p-(T_HAPPY-.125))*8))*.33,1.))
 def nearer(t):
-    """N2: close to the wound and his face; the folds push the page away again while he presses"""
-    u=1-float(geo.ss(t,FOLD1+.5,BURST)); z=1+.24*u; return z,(960-1100)*z*u,-(540*(z-1)-1.5*u)      # the lower edge of the picture stays the lower edge of the frame
+    """N2: close to the hole and his face; when the folds run on, the page goes back"""
+    u=1-float(geo.ss(t,RUN1,BURST+.5)); z=1+.13*u; return z,-(960*(z-1)-2*u),-(540*(z-1)-1.5*u)      # the lower edge of the picture stays the lower edge of the frame
+def man(S,t,CF,B,T_of,right=None,V=None,k=6,holes=()):
+    """on his knees, large: the Compass in his left fist all the time, the right hand open"""
+    p=step(t); w=geo.bil(geo.paperN(geo.K2),*geo.MAN); q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo.FH/q[2]; x,y=float(q[0]),float(q[1]); b=beats(t,B,seed=3); pose=scaled(b['pose'],h); P=S.fool; up=B is B2 and p>=BURST
+    if up:      # the fold springs up under him and takes him with it
+        r=geo.pxc(geo.bil(V,1.0,19.),CF); u=[.45,.85,1.][min(int(round((p-BURST)*8)),2)]; x,y=x+(float(r[0])+.02*h-x)*u,y+(float(r[1])-y)*u
+    SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t); pt=lambda part,a,b_:np.array(P.point(SO({}),part,a,b_))
+    if up: f=pt('handL',*P.parts['handL']['pivot']); L=.335*h; T_=(f,*(f+L*np.array([-math.sin(v),math.cos(v)]) for v in(math.radians(150),math.radians(112))))
+    else:
+        chest=pt('head',*P.parts['head']['pivot'])+[-.085*h,.135*h]; T_=T_of(p,CF,h,chest); pose.update(ik(P,SO,T_[0],'Lc',1)); rest_=T_[0]*.86+(T_[1]+T_[2])*.07+[.035*h,.02*h]; g_=None if right is None else right(p); pose.update(ikR(P,SO,rest_ if g_ is None else rest_*(1-g_[1])+g_[0]*g_[1]))
+    A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.])); fx=dict(sat=.92,contrast=1.02,tint=(.95,.93,.88)); kw=dict(t=t,pose=pose,face=b['face'],swap=b['swap'],show=('crown','openR'),seed=3,jitter=.5,**fx); lay=dict(tint=(.98,.95,.88),shadow=.4,shadow_off=(3,5),shadow_blur=6)
+    for e in holes(p,T_) if holes else (): S.draw2d(lambda c,e=e:c.drawOval(skia.Rect(float(e[0])-9,float(e[1])-4,float(e[0])+9,float(e[1])+5),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.03,.04,.85))),key=None)
+    with S.group(keep=True) as g:
+        P.draw(x,y,h,hide=('handL',),shadow=.32,shadow_off=(3,5),shadow_blur=7,**kw); legs(S,*T_,lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handL'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)
+        if not up: P.draw(x,y,h,hide=[n for n in P.parts if n!='foreRo'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
+    if k==geo.KE or k<=geo.K2 or 31<=k<=46: shadow(S,g,A,CF)
+    if not up: contact(S,x-.02*h,y+.012*h,h*.17,h*.02)
+    S.layer(g)
+def arcline(S,CF,a0,a1,al=1.):
+    """the arc on the ground: bone-white, like the line of light of the old valley"""
+    P=np.array([geo.pxc(onarc(a),CF) for a in np.linspace(a0,a1,max(int(abs(a1-a0)/4),2))]); F=geo.viewc(CF)[4]
+    def f(cv):
+        for i,k,co in [(i,1.45,(.10,.08,.07,.6)) for i in range(len(P)-1)]+[(i,1.,(1.,.96,.84,1.)) for i in range(len(P)-1)]:
+            w=max(F*.04/P[i,2],2.5); dy=w*.4*(k>1); cv.drawLine(float(P[i,0]),float(P[i,1]+dy),float(P[i+1,0]),float(P[i+1,1]+dy),skia.Paint(AntiAlias=True,StrokeWidth=float(w*k),StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(*co[:3],1.) if k==1. else skia.Color4f(*co[:3],.6)))
+    S.draw2d(f,key=None,opacity=al,emit=.25)
+def shotP(S,t):
+    """he kneels in the foreground, draws one arc, and the valley stands up out of the ground: he has made it"""
+    p=step(t); k=landP(p); CF=geo.camN(100+geo.K2/24.); a=pic(S,2400+k); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); moon(S,a,CF,5.,5.)
+    if DRAW<=p<RUNS: arcline(S,CF,TH0,sweep(p))
+    if k!=geo.KE: folk(S,t,CF,'home',k=k if k!=geo.K2 else 40)
+    man(S,t,CF,BP,toolsP,k=k,holes=lambda p,T:(T[1],) if SET+.125<=p<T_HAPPY-.125 else ()); finish(S)
 def shotN2(S,t):
     z,X_,Y_=nearer(t); S.camera()
     with S.group(keep=True) as G: paintN2(S,t)
     S.layer_sprite(G,X_,Y_,w=1920*z); finish(S); S.post.update(sharpen=.10+.35*(z-1))
 def paintN2(S,t):
-    p=step(t); k=land2(p); CF=geo.camN(100+geo.K2/24.); a=pic(S,2400+k); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); moon(S,a,CF,5.,5.); op=opening(p); V=geo.paperN(k)
-    if op>0: wound(S,CF,t,1.,op)
+    """he takes hold of the land beside the hole and folds it over, once: gone. Then the folds run on by themselves"""
+    p=step(t); k=land2(p); CF=geo.camN(100+geo.K2/24.); a=pic(S,2400+k); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); moon(S,a,CF,5.,5.); V=geo.paperN(k)
+    if p<GONE:
+        hole(S,CF,t,V)
+        if k in (43,44,45):      # the flap comes over it
+            with S.group(keep=True) as g: S.sprite(S.ft,0,0,w=1920)
+            with S.group(keep=True) as m: S.draw2d(flapmask(k),key=None)
+            S.layer(g,mask=m['tex'])
     folk(S,t,CF,'afraid',V=V)
-    if p>=SHUT: gold(S,CF,k,min((p-SHUT+.125)/.5,1.),t,1-ramp(p,BURST+.25,BURST+.75))
-    w=geo.bil(geo.paperN(geo.K2),*geo.MAN); q=geo.pxc(w,CF); F=geo.viewc(CF)[4]; h=F*geo.FH/q[2]; x,y=float(q[0]),float(q[1]); b=beats(t,B2,seed=3); pose=scaled(b['pose'],h); P=S.fool; up=p>=BURST; press=PRESS-.375<=p<BURST; show=('crown','openR')
-    if up:      # the ridge springs up under him and takes him with it
-        r=geo.pxc(geo.bil(V,1.0,17.),CF); u=[.45,.85,1.][min(int(round((p-BURST)*8)),2)]; x,y=x+(float(r[0])+.02*h-x)*u,y+(float(r[1])-y)*u
-    SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t); pt=lambda part,a,b_:np.array(P.point(SO({}),part,a,b_))
-    # round 1: the Compass never leaves his left fist: he hugs it, he closes the wound with it, he presses the fold with it, it goes up with him
-    if up: f=pt('handL',*P.parts['handL']['pivot']); L=.335*h; T_=(f,*(f+L*np.array([-math.sin(v),math.cos(v)]) for v in(math.radians(150),math.radians(112))))
-    else:
-        chest=pt('head',*P.parts['head']['pivot'])+[-.085*h,.135*h]; T_=tools(p,CF,h,chest,V); pose.update(ik(P,SO,T_[0],'Lc',1)); on=SET-.25<=p<T_HOPE
-        if press: c2=geo.pxc(geo.bil(V,.62,17.)+[.06,0,.02],CF)[:2]; u=[.4,.85,1.][min(int(round((p-(PRESS-.375))*8)),2)]; pose.update(ikR(P,SO,(chest+[.05*h,.03*h])*(1-u)+c2*u))
-        elif on: pose.update(ikR(P,SO,T_[0]*.62+T_[2]*.38+[.035*h,0]))
-        else: pose.update(ikR(P,SO,T_[0]*.86+(T_[1]+T_[2])*.07+[.035*h,.02*h]))      # both hands on it
-    A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.])); fx=dict(sat=.92,contrast=1.02,tint=(.95,.93,.88)); kw=dict(t=t,pose=pose,face=b['face'],swap=b['swap'],show=show,seed=3,jitter=.5,**fx); lay=dict(tint=(.98,.95,.88),shadow=.4,shadow_off=(3,5),shadow_blur=6)
-    if not up and SET<=p<T_HOPE:      # the points stand in the paper: a small dark hole and a raised crumb at each
-        for e in T_[1:]: S.draw2d(lambda c,e=e:(c.drawOval(skia.Rect(float(e[0])-9,float(e[1])-4,float(e[0])+9,float(e[1])+5),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.03,.04,.85))),c.drawArc(skia.Rect(float(e[0])-12,float(e[1])-5,float(e[0])+12,float(e[1])+8),20,140,False,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=3.2,Color4f=skia.Color4f(.86,.78,.62,1.)))),key=None)
-    with S.group(keep=True) as g:
-        P.draw(x,y,h,hide=('handL',),shadow=.32,shadow_off=(3,5),shadow_blur=7,**kw); legs(S,*T_,lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handL'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)
-        if not up: P.draw(x,y,h,hide=[n for n in P.parts if n!='foreRo'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
-    if k<=geo.K2: shadow(S,g,A,CF)
-    if not up: contact(S,x-.02*h,y+.012*h,h*.17,h*.02)
-    S.layer(g)
+    def right(p):
+        if p<GRIP or p>=T_GLAD: return None
+        e=geo.edgeF(min(k,46),.9) if k>=geo.KF0 else geo.edgeF(41,.9); T=geo.pxc(e[1],CF)[:2]
+        if k<geo.KF0: T=geo.pxc(geo.bil(V,.9,17.),CF)[:2]
+        return T,min((p-GRIP)*8+1,3)/3.
+    man(S,t,CF,B2,lambda p,CF,h,chest:held(chest,h),right=right,V=V,k=k)
 def ikR(P,SO,T):
     """the open right hand (openR)"""
     q=SO(dict(armR=0.,foreRo=0.)); s=np.array(P.point(q,'armR',*P.parts['armR']['pivot'])); e=np.array(P.point(q,'foreRo',220,70)); h=np.array(P.point(q,'foreRo',220,640)); a,b=e-s,h-e; la,lb=np.hypot(*a),np.hypot(*b); D=min(max(np.hypot(*(T-s)),abs(la-lb)+2),la+lb-1); an=lambda v:math.atan2(v[1],v[0]); ph=math.acos(max(-1,min(1,(D*D-la*la-lb*lb)/(2*la*lb)))); be=ph-(an(b)-an(a)); c,z=math.cos(be),math.sin(be); r=a+np.array([c*b[0]-z*b[1],z*b[0]+c*b[1]]); w=lambda x:(math.degrees(x)+180)%360-180; return dict(armR=w(an(T-s)-an(r)),foreRo=w(be))
@@ -366,7 +391,7 @@ def ikR(P,SO,T):
 def lens(t):
     """the page comes nearer while he is carried up; near for the moment the cap breaks off; then she and he in one picture; at the end the ball alone"""
     s=lambda a,b:float(geo.ss(t,a,b))
-    K=[np.array([1.62,-150.,235.]),np.array([1.72,-371.,385.]),np.array([1.,0,0])]; u=s(TC+.6,19.2); a0=s(18.9,19.9); a=s(LOOSE+.375,21.75); b=s(GO,24.625); c=1-s(TC+.2,18.3); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
+    K=[np.array([1.62,-150.,235.]),np.array([1.72,-371.,385.]),np.array([1.,0,0])]; u=s(TC+.6,LOOSE-1.05); a0=s(LOOSE-1.35,LOOSE-.35); a=s(LOOSE+.375,LOOSE+1.5); b=s(GO,GO+1.3); c=1-s(TC+.2,TC+1.425); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
 def tearline(S,t):
     """the cap breaks loose: a dark crack runs over the folds from both sides, with crumbs"""
     if not LOOSE-.625<=step(t)<LOOSE: return
@@ -383,8 +408,8 @@ def tearline(S,t):
 def marotte(S,t):
     """she has climbed after him and comes too late: on top of the ball, large enough to see her face; she looks after him"""
     s=step(t)
-    if not 21.5<=s<23.75: return
-    o=old(t); c=geo.pxc(geo.ap(geo.body(geo.told(o)),geo.BC),geo.camF(o)); F=geo.viewc(geo.camF(o))[4]; r=geo.SOLR*F/c[2]; up=pick(s,[(0,.60),(21.625,.74),(21.75,.90),(21.875,1.05),(22.,1.),(23.25,.90),(23.375,.76),(23.5,.62),(23.625,.48)]); H=720.; hd=236.; x=float(c[0])-r*.40; y=float(c[1])-r*1.02+(1-up)*hd*1.3; lean=0 if s<22.25 else 13      # she comes up, sees him, leans after him
+    if not MAR<=s<GO+.5: return
+    o=old(t); c=geo.pxc(geo.ap(geo.body(geo.told(o)),geo.BC),geo.camF(o)); F=geo.viewc(geo.camF(o))[4]; r=geo.SOLR*F/c[2]; up=pick(s,[(0,.60),(MAR+.125,.74),(MAR+.25,.90),(MAR+.375,1.05),(MAR+.5,1.),(GO,.90),(GO+.125,.76),(GO+.25,.62),(GO+.375,.48)]); H=720.; hd=236.; x=float(c[0])-r*.40; y=float(c[1])-r*1.02+(1-up)*hd*1.3; lean=0 if s<T_SEES-.125 else 13      # she comes up, sees him, leans after him
     with S.group(keep=True) as g: M=S.mar.solve(0,0,H,flip=True); q=S.mar.point(M,'head',*S.mar.parts['head']['pivot']); S.mar.draw(x-q[0],y-q[1],H,t=t,pose=add(dict(head=-5-lean,crest=-10-lean*.5),dangle(t,.5)),face='sad',swap={'eyes':'left'},flip=True,seed=8,jitter=.4,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.0,.96,.88))
     with S.group(keep=True) as m: S.draw2d(rest(o),key=None)
     S.layer(g,mask=m['tex'],invert=True)
@@ -401,4 +426,4 @@ def paintC(S,t):
     foolC(S,t); chips(S,t)
 
 def draw(S,t):
-    shotA(S,t) if t<TH else shotH(S,t) if t<T1 else shotN1(S,t) if t<T2 else shotN2(S,t) if t<TC else shotC(S,t)
+    shotA(S,t) if t<TP else shotP(S,t) if t<TH else shotH(S,t) if t<T1 else shotN1(S,t) if t<T2 else shotN2(S,t) if t<TC else shotC(S,t)

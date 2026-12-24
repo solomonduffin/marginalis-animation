@@ -22,3 +22,17 @@ Solomon: "traditional old European demonic chaos for sure at first", "generally 
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. The scene does not exist yet in that version, and everybody missed it: "all the fear together is five seconds, nothing bad is done to anybody". So it carries the fear of the whole film. What I have seen of it is superb. One wish from the editor: ONE quiet picture in the middle of it (for example a single house, a light in the window, and the shadow of the great head coming over it, 1.5 s), so that the noise has something to break.
+
+**Director, 15:38: superb. Longest length 22 s now**, and the three seconds have an owner:
+- The end: his face, near, 3 s before the shell comes. First `shock` at the crown that lies there; then his hand goes slowly up to the crown on his own head and stays: "mine is next".
+- One quiet picture, 1.5 s, before the giant blows out the light: one small house with a lit window; the shadow of the many heads slides over it; the window goes dark.
+- The mouth spitting out the crown is the best joke of the second half: keep its silence.
+
+**Director, 15:45, after the first blind viewer. In this order, longest length 23 s:**
+1. The end (his face, the slow hand to the crown, held). Same night, same darkness, same place as the shot before: the hole in the sky is still OUT or only glows dark red; no new stars; the spat-out crown lies at the lower edge, he looks down at it.
+2. The giant's breath: his head must not hide the hole. One sees the blazing hole beside his head, he blows AT IT, it goes out like a candle, then it is dark.
+3. The roll of land: it goes INTO the mouth, seen, the mouth shuts on it and swallows; the people on it jump off just before and run away to the left (nobody is eaten).
+4. The people whose caps are taken: shocked, not laughing; they run. Three caps are enough, one after the other.
+5. The tree: the devil's hands ON the trunk, pull, out comes the carrot, held up for a moment, thrown.
+6. The statue stands ON its platform, on shoulders, and slides down it.
+If the length is not enough: the caps go out, not the end.

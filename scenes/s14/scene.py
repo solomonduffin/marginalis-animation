@@ -189,7 +189,7 @@ def dust(S,I,t,ecl):
     z,cx,cy=pcam(t); u=t-CUT1-2.5; cam=Cam((0,0,0),foc=B); r=lambda a,b:sm(t,a,b); L=[]
     for i,(x,y,w,k,f,tone) in enumerate([(-330,474,300,1,1,0),(-60,476,270,3,-1,0),(-455,482,220,0,-1,0),(70,482,220,4,1,0),(-190,484,270,5,1,0)]):
         g=.70+.30*sm(t,17.4,18.6); q=cam.unproj((x-cx)*z,(y-w*g*I.casp[k][1]/I.casp[k][0]*.5-cy)*z,12.); L.append((q[0],q[1],12.+.01*i,w*g*z/B*12.,k,f,tone,.2+.13*i,.12))
-    I.draw(cam,[],PAL,cl=np.array(L,'f4'),cpal=CPAL,shadow=False,haze=(0,1,0,0),lw=.85,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=gone(t))
+    I.draw(cam,[],PAL,cl=np.array(L,'f4'),cpal=CPAL,shadow=False,haze=(0,1,0,0),lw=.85,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-ss(t,19.4,20.6))
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):

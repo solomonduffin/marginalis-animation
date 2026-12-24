@@ -73,11 +73,14 @@ class Moved:
         if s.k==round(v,4): return s.t
         import cv2; B=s.S.book; n=int(math.floor(v+1e-6)); n=min(n,LASTF); n-=304<n<337 and n%2; o=min(clock(v/24),PT.TEND)
         if os.path.exists(f'{F3}/{1000+n:05d}.npz'): f,oo=1000+n,min(clock(n/24),PT.TEND)
-        else: f=int(math.floor(o*24+1e-6)); oo=f/24
+        else:
+            f=int(math.floor(o*24+1e-6))
+            while f>264 and not any(os.path.exists(f'{d}/{f:05d}.npz') for d in B.dirs): f-=1          # never the mean of two neighbours: it shows every drawing twice
+            oo=f/24
         a,g=B.raw(f); h,w=a.shape[:2]
         if abs(o-oo)>1e-4 and n<304:
             pts=[(.05,-.45,PT.H*.8),(1.38,-.45,PT.H*.8),(1.38,.45,PT.H*.8),(.05,.45,PT.H*.8)]; J=[np.float32([[q[0]*w/1920+w/2,q[1]*w/1920+h/2] for q in (PT.project(PT.s19(c),p) for p in pts)]) for c in(oo,o)]; M=cv2.getPerspectiveTransform(*J)
-            wp=lambda i,b:cv2.warpPerspective(i,M,(w,h),flags=cv2.INTER_LINEAR,borderMode=b); a=wp(a.astype(np.float32),cv2.BORDER_REPLICATE).astype(np.float16); g=np.clip(wp(g.astype(np.float32),cv2.BORDER_REPLICATE),0,65535).round().astype(np.uint16)
+            wp=lambda i,b:cv2.warpPerspective(i,M,(w,h),flags=cv2.INTER_LINEAR,borderMode=b); a=wp(a.astype(np.float32),cv2.BORDER_REFLECT_101).astype(np.float16); g=np.clip(wp(g.astype(np.float32),cv2.BORDER_REFLECT_101),0,65535).round().astype(np.uint16)
         for q in s.t: q.release()
         c=s.S._gl; s.t=(c.texture((w,h),3,np.ascontiguousarray(a).tobytes(),dtype='f2',alignment=2),c.texture((g.shape[1],g.shape[0]),3,np.ascontiguousarray(g).tobytes(),dtype='nu2',alignment=2)); s.k=round(v,4)
         for q in s.t: q.repeat_x=q.repeat_y=False
@@ -118,8 +121,8 @@ def breath(S,d,P):
     a=PT.project(P,SNOUT); b=PT.project(P,PT.flame_pos(P)); A,B_=np.array(a[:2])+BR,np.array(b[:2])+np.array([0,-6.]); D=B_-A; N=np.array([-D[1],D[0]])/np.hypot(*D); r=np.random.default_rng(3); E=PT.sm(PT.pr(d,0,.30)); k=min(1.,d*14)*(1-PT.sm(PT.pr(d,.40,.72)))
     n=420; u=np.linspace(0,1,n); head=E*1.06; tail=1.05*PT.sm(PT.pr(d,.28,.70)); env=np.clip((head-u)/.12,0,1)*np.clip((u-tail)/.16,0,1); bow=N*(-46*np.sin(math.pi*u))[:,None]          # it rises in a bow, clear of the book
     for j in range(5):
-        c=(j-2)/2.; q=A+D*u[:,None]+bow+N*(c*(5+30*u)+(4+9*u)*np.sin(u*7+j*1.7-d*13))[:,None]; on=env*(.55+.45*np.sin(u*9+j*2.1-d*17)); S.points(q,3.4+5.*u,np.stack([np.full(n,1.),np.full(n,.88),np.full(n,.70),.17*k*on],1),blend='add')
-    S.points(A+D*u[:,None]+bow,26.+64.*u,np.stack([np.full(n,.95),np.full(n,.78),np.full(n,.56),.013*k*env],1),blend='add')
+        c=(j-2)/2.; q=A+D*u[:,None]+bow+N*(c*(5+30*u)+(4+9*u)*np.sin(u*7+j*1.7-d*13))[:,None]; on=env*(.55+.45*np.sin(u*9+j*2.1-d*17)); S.points(q,3.4+5.*u,np.stack([np.full(n,1.),np.full(n,.88),np.full(n,.70),.12*k*on],1),blend='add')
+    S.points(A+D*u[:,None]+bow,26.+64.*u,np.stack([np.full(n,.95),np.full(n,.78),np.full(n,.56),.020*k*env],1),blend='add')
 BR=np.array([4.,26.]); FADE=15.5
 def draw(S,t):
     sm,pr=PT.sm,PT.pr; S.t19=t

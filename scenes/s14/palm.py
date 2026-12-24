@@ -20,8 +20,8 @@ ARR=6.375                                                     # the palm stands 
 SEE=6.5                                                       # it is there: he shuffles away from it as far as he can (until 7.125)
 T3=8.                                                         # cut near: he on the left, the whole open hand on the right
 LOOK=8.375                                                    # he bows his head to the Compass in his arms
-HUGT=9.125                                                    # he hugs it, his eyes on the hand
-TURN=9.75                                                     # he turns his back to it (until 10.0); his face still looks at it
+HUGT=9.375                                                    # he hugs it, his eyes on the hand
+TURN=9.875                                                    # he turns his back to it (until 10.125); his face still looks at it
 T4=10.875                                                     # cut to both
 LID,SHUT,TA,GO=11.,12.,13.,13.25                              # the giant's eyes sink (until 11.65) and it only looks; the hand closes, finger by finger (until 13.2); the head turns away; both go
 OUT=14.25                                                     # they are gone; the sky is empty
@@ -105,6 +105,7 @@ FRONT=[(-4.0,-2.95,7.2,3.6,3,1,1,.21,-.05),(-1.6,-3.10,7.0,3.2,5,-1,3,.63,.02),(
 DUST=[(-3.0,-2.6,6.2,3.4,1,1,3,.17,.10),(-1.4,-2.5,6.0,3.0,3,-1,3,.27,.14),(.3,-2.7,6.1,2.8,5,1,3,.37,.10),(-4.1,-2.4,6.1,2.6,0,1,3,.47,.12),(-2.2,-2.9,5.8,3.4,4,1,3,.57,.06)]
 def draw(S,t,SKY,PAL,CPAL):
     d=S.d; I=d['I']; q=S.pp; p=step(t); k,cx,cy=view(t); cam=View(k,cx,cy); kw=dict(light=(-.62,.55,-.56),sun=(-40,8,300),hazec=((1.,.70,.32),(.95,.50,.22)),lowc=(1.,.74,.40),lw=.85,ink=(.150,.072,.048),cut=1.)
+    if t<T2: PAL=[*PAL]; PAL[1]=[*PAL[1][:3],(.435,.64,.58),PAL[1][4]]          # his lit stones stay blue-green when he looks up
     S.shader(SKY,dict(T=t,sr=.86*k,ecl=0.,warm=.25,calm=0.,off=((-432.-cx)*k/540.,(92.+cy)*k/540.)))
     if t<T2: S.camera(cx,cy,0,k); TR.small(S,*HOLE,t,amb=(.86,.70,.58))
     P,kind=giant(t); near_=T3<=t<T4 or t>=T45 or t>OUT+.15; it=[] if near_ else [(d['look'],P)]          # near, only he and the hand
@@ -116,7 +117,7 @@ def draw(S,t,SKY,PAL,CPAL):
     S.camera(cx,cy,0,k); S.light=(-1.6,-2.); r,dy=tower(p)
     n_=1 if p<J0 else 2; kw_=dict(rot=r,tint=LUM,sat=.95,opacity=1. if p<DROP+.74 else 0.); S.sprite(q['tw3'][n_],FX,FY+dy,scale=TS,anchor=(.5,267/2148),shadow=.45,shadow_off=(-10,8),shadow_blur=22,rim=.25,**kw_); S.sprite(q['fine'][n_],FX,FY+dy,scale=TS/2.5,anchor=(.5,267/900),shadow=0,**kw_)          # over it the same wall, finely drawn
     if T2<=t<OUT:
-        sh=1/48 if t<SHUT or t>GO+.2 else 1/130; a_,b_=palm(t-sh/2),palm(t+sh/2); v=max(np.hypot(*np.subtract(cam.proj((a_[j]@np.array([0,-.3,0,1.]))[:3])[:2],cam.proj((b_[j]@np.array([0,-.3,0,1.]))[:3])[:2])) for j in(C.K0,C.K0+3,C.K0+9,C.K0+14)); n=min(10,1+int(v/2.4))
+        sh=1/48 if t<SHUT else 1/120; a_,b_=palm(t-sh/2),palm(t+sh/2); v=max(np.hypot(*np.subtract(cam.proj((a_[j]@np.array([0,-.3,0,1.]))[:3])[:2],cam.proj((b_[j]@np.array([0,-.3,0,1.]))[:3])[:2])) for j in(C.K0,C.K0+3,C.K0+9,C.K0+14)); n=min(10,1+int(v/2.4))
         for i in range(n): I.draw(cam,[(d['hand'],palm(t+((i+.5)/n-.5)*sh))],PAL,acc=(i,n),bounds=((2.2,-1.2,8.),5.),haze=(0,1,0,0),low=(-1e9,-1e9,0),**{**kw,'lw':.95,'amb':.29,'kkey':.47})
     S.camera(cx,cy,0,k); stones(S,p,k); fool(S,t,p,k)
     # the clouds in front: he and the stones go down behind them

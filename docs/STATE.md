@@ -1,3 +1,16 @@
+# WHERE THE WORK STANDS (24 December, 15:48): round 1 after Solomon's first critique, NOT finished
+The film is being rebuilt (24 scenes, about 9:15). Rules: docs/ACTING.md. What was promised: docs/CHANGELIST_1.md. Diary: docs/LOG_round1.md. First viewing of the whole new film by three strangers: docs/views/whole_film_1.txt; its findings are the last section of every scenes/sNN/DIRECTOR.md. The film Solomon criticised is safe in out/versions/critique1_before/ and out/film/old/.
+
+**Finished pictures:** s01 (dives into May), s03, s05, s06, s08, s11, s13.
+**In the last repairs** (check the final in out/scenes/ against the last section of its DIRECTOR.md): s02, s04, s07, s09, s12 (its last frame must equal out/handover/s13_first.png, with the hole), s14, s17, s19, s21, s22, s23, s24 (11 s wanted).
+**Still to do in pictures, most important first:** s10 (the outburst: six lit beings, one by one; the flap goes out; no stars after the horn), s18 (the great ones say goodbye; the child alone; where the thread comes from; somebody looks at him), s15 (one want: home), s16 (the shapes as one thought), s25 (his face at the end, the quiet window, the giant blows at the hole).
+**Temporary sound** (docs/SOUND_TEMP.md): done for s05, s06, s07, s08, s11; begun for s01, s03, s13; all others still have old tables, s21 to s25 are empty.
+
+**Then:** 1. s18 final, then s19 again with the three commands in scenes/s19/NOTES.md. 2. tools/lengths.py. 3. Sound for the remaining scenes, audio/mix.py (full), audio/sync.py. 4. edit/film.py build, tools/joins.py, look at every join. 5. One more viewing of the whole film by strangers, repair what breaks the story. 6. Small copy into history/, credits, commit.
+A rough cut without the last changes and without the demons' hour: out/film/draft_a.mp4 (its sound belongs to the old film).
+
+---
+
 # Finished, 24 December 2026
 
 **The film:** `out/film/film.mp4` (only on the laptop, too large for the repository). Small copy: `history/film/`. Length 6:16.4, 1080p, 24 frames a second, 19 scenes. Older complete versions: `out/film/old/`.

@@ -54,7 +54,7 @@ def camera(t):
 def dusk(t): return smooth(prog(ot(t),13.4,17.6))
 def night(t,k=1.): d=dusk(t)*k; return (lerp(1.,.97,d),lerp(1.,.95,d),lerp(1.,.93,d))      # the blank crowd keeps its clean cream
 # ------------------------------------------------------------------ his circle runs outwards; what it passes is blank paper
-RC=(90.,-175.)                                       # the point of his Compass in the wide picture
+RC=(-11.,-167.)                                       # the point of his Compass in the wide picture
 def RT(t): return lerp(14,1330,prog(t,RING0,RING1)**1.35)
 def ringtime(x,y):
     """the pose at which the circle has passed this place (plane z=0)"""
@@ -71,10 +71,10 @@ def ends(k): return (abs(k)*0+TX_+k*TR,TY_+TR*(1.05-.22*k*k))  # a place on the 
 q_=lambda **k:k
 WHO=dict( # name: wide (x,y,h,z), arrival (x,y,h), t0, sill, mirrored, paper, eyes, pose
  oni=q_(w=(-640,196,270,'ZA'),a=(-840,440,330),t0=0,k=0.,fl=False,pp='J',ey='right',q=q_(head=6,hand=20)),
- mask_lady=q_(w=(-300,200,300,'ZA'),a=(-140,450,430),t0=2.75,k=.45,fl=True,pp='J',ey='left',q=q_(head=6,hand=8)),
- lord_jaguar=q_(w=(330,205,300,'ZA'),a=(735,480,470),t0=3.25,k=.35,fl=False,pp='M',ey='left',q=q_(torso=-2,head=8)),
- elephant_pink=q_(w=(-470,452,280,'ZB'),a=(-590,515,370),t0=3.75,k=-.1,fl=True,pp='P',ey='left',q=q_(torso=3,head=12,trunk=20,armA=12,armB=10)),
- ethiopian_halo=q_(w=(735,-95,300,'ZC'),a=(745,-235,330),t0=4.25,k=.2,fl=False,pp='E',ey='left',q={}))
+ mask_lady=q_(w=(-300,200,300,'ZA'),a=(-140,450,430),t0=2.75,k=.5,fl=True,pp='J',ey='left',q=q_(head=6,hand=8)),
+ lord_jaguar=q_(w=(330,205,300,'ZA'),a=(735,480,470),t0=3.25,k=.1,fl=False,pp='M',ey='left',q=q_(torso=-2,head=8)),
+ elephant_pink=q_(w=(-470,452,280,'ZB'),a=(-590,515,370),t0=3.75,k=-.45,fl=True,pp='P',ey='left',q=q_(torso=3,head=12,trunk=20,armA=12,armB=10)),
+ ethiopian_halo=q_(w=(735,-95,300,'ZC'),a=(745,-235,330),t0=4.25,k=.6,fl=False,pp='E',ey='left',q={}))
 JUMPQ=dict(mask_lady=q_(footL=12,footR=-12,hand=16,sleeve=-14),lord_jaguar=q_(legL=16,legR=-16,torso=4),elephant_pink=q_(legL=-18,legR=18,wingA=16,wingB=-16,armA=20,armB=-16),oni=q_(legL=12,legR=-12,sleeve=-14,hand=20))
 def put(S,n,x,y,h,z,t,p,flip,seed,paper,q,f,sq=1.,hot=0.,**fx):
     """one of them at a place of the picture plane. When his circle has passed he spins once like a card and is blank paper; and there he stays, as he stood"""
@@ -166,7 +166,7 @@ def hole_wide(S,t):
     z=WIDE[2]; u=smoother(prog(t,E0+.125,RISEN)); far_hole(S,lerp(TX_*z,-690,u),lerp((TY_-WIDE[1])*z,-345,u),math.exp(lerp(math.log(TR*z),math.log(84),u)),t,u)
 def hole_fall(S,t):
     """above him, up to the right; he falls away from it: it gets smaller and moves towards the middle, as far things do"""
-    u=smooth(prog(t,I0+.1,DUR-.05)); r=66*math.exp(.36*(1-u)); far_hole(S,640*r/66,-262*r/66,r,t)
+    u=prog(t,I0,DUR)**1.2; far_hole(S,lerp(735,640,u),lerp(-272,-262,u),lerp(100,66,u),t)
 # ------------------------------------------------------------------ shot N: he in front, afraid; behind him they come out of the tear, one at a time, land round him and look at him
 NTX,NTY,NTR=-650.,-175.,300.
 NF=[dict(t=0,pose=dict(HUGQ,torso=3,head=-6),x=285),dict(t=WHO['lord_jaguar']['t0']+1.375,pose=dict(HUGQ,torso=8,head=-3),x=305,mv=3)]      # now there is one behind his back as well: he draws in

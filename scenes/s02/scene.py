@@ -99,7 +99,7 @@ def river(S,t):
     """the boat has its own place now: it comes down the river from the right in the first seconds and lies open on the water between the horse and the painter, no reeds before it; behind the poet the water is empty"""
     bankside(S,t); p=step(t); sk=slow(t)
     x=1185 if p<.125 else keys(t,[(0,1500),(2.6,BOATX+40),(4.4,BOATX-10),(12,BOATX-60)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=1-.14*sk,tint=(1-.08*sk,1-.08*sk,1-.06*sk))
-    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-68,0),('swan2',842,226,.44,74,1))): S.sprite(C+'v2/'+n+'.png',x0+v*min(p,4.),y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))      # the two swans make room for it
+    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-68,0),('swan2',842,226,.44,19,1))): S.sprite(C+'v2/'+n+'.png',x0+v*min(p,4.),y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))      # the two swans make room for it
 BOATX=700
 MY=valley.meadow_y
 def hop(k):
@@ -224,7 +224,7 @@ def draw(S,t):
         if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
         if n=='far' and q>0: towns(S,q)
     acts.update({'ink_'+n:(lambda S,t,n=n:over(S,t,n)) for n in INKED}); valley.ORDER=[x for n in order for x in ([n,'@ink_'+n] if n in INKED else [n])]
-    edge=valley.EDGE; valley.EDGE=[q for q in edge if not 1590<q[0]<1920]      # no reeds behind the page and the dog
+    edge=valley.EDGE; valley.EDGE=[(-9999,)+tuple(q[1:]) if 1590<q[0]<1920 else q for q in edge]      # no reeds behind the page and the dog
     try: valley.draw_valley(S,t,S.V,acts=acts,planes=SET,skip=('near_branch','flowers'),fx=fx)
     finally: valley.ORDER=order; valley.EDGE=edge
 TOWNS=[(228,-26,0,.215,0),(585,-62,1,.27,0),(1075,-30,0,.23,1),(1345,-60,1,.25,1)]

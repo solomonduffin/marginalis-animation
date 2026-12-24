@@ -1,11 +1,12 @@
-"""s10, 15.0 to 19.875: the devils come. A closed snout pushes in through the tear, opens: fire. One after the other: the black devil with his hook comes out at us; the green one tears a strip off the border of the page and leaps away with it; a face at the lens. He stands on his tower at the left the whole time."""
+"""s10, 15.75 to 22.125: the devils come. A closed snout pushes in through the tear, opens: fire. One after the other: the black devil with his hook comes out at us; the green one tears a strip off the border of the page and leaps away with it; a face at the lens. He stands on his tower at the left the whole time."""
 from world import *
 import skia
 from act1 import ktear,TR,shake,mix_,foot_shadow,END
 from far import tower_far
-D0,D1=END,END+4.875
+D0,D1=END,END+6.375
 HX,HY,HS=478.,18.,.90; HC=(505.,30.); HR=345.          # hinge of the jaws on the stage, scale; the tear
-OPEN=1.0; W1,W2,STRIP,FACE,GRIN=1.5,2.375,3.0,3.625,4.0; X0,X1=-330.,300.
+OPEN=1.0; W1,W2,STRIP,FACE,UP_,PAST,GRIN=1.5,2.375,3.0,3.625,4.0,4.875,5.5;          # the great face: rises | stands and looks at us | looks past us, at him | looks at us again and grins
+X0,X1=-330.,300.
 RED='''uniform sampler2D g; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); float l=clamp(dot(c.rgb,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,c.b-c.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); return vec4(k,c.a); }'''
 def paths(S):
     if not hasattr(S,'hellp'): S.hellp=np.load(C+'hell_paths.npy',allow_pickle=True).item()
@@ -105,7 +106,7 @@ def smoke(S,u,t):
         if not 0<v<1: continue
         x=lerp(HX-250,HX-560-60*(i%2),v**.8); y=lerp(-190,-640,v); S.sprite(C+f'smoke{(1,4,3,1)[i]}.png',x,y,scale=lerp(.25,1.0,v**.7)*(1.,.75,1.,.95)[i],rot=-16*v+(i*47)%40-20,anchor=(.5,.5),opacity=min(1.,v*9),edge=0,tint=(1.,.92,.95),flip=bool(i%2))
 def hell(S,t):
-    p=step(t); u=p-D0; tu=t-D0; S.hm=None; zz=keys(tu,[(0,1.),(OPEN,1.),(1.5,1.03),(FACE,1.03),(4.2,1.08),(4.9,1.10)]); S.camera(keys(tu,[(0,0),(4.9,-14)]),keys(tu,[(0,0),(4.9,-6)]),0,zz); [shake(S,t,D0+a,b) for a,b in((.125,6),(.625,8),(1.125,13),(2.0,4),(2.25,6),(2.75,9),(3.25,5),(3.5,7),(3.75,9))]
+    p=step(t); u=p-D0; tu=t-D0; S.hm=None; zz=keys(tu,[(0,1.),(OPEN,1.),(1.5,1.03),(FACE,1.03),(4.2,1.08),(6.4,1.12)]); S.camera(keys(tu,[(0,0),(6.4,-16)]),keys(tu,[(0,0),(6.4,-6)]),0,zz); [shake(S,t,D0+a,b) for a,b in((.125,6),(.625,8),(1.125,13),(2.0,4),(2.25,6),(2.75,9),(3.25,5),(3.5,7),(3.75,9))]
     S.sprite(S.sky3,40,0,w=2500,bright=.72,glint=.5); k=smooth(prog(tu,OPEN,OPEN+.6)); amb=(lerp(1.,1.05,k),lerp(.94,.74,k),lerp(.92,.68,k)); L=S.project(HX-300,HY+60)
     bd=lambda:blackdevil(S,*pick(u,BD)[:3],p,*pick(u,BD)[3:]); red=lambda t0:tuple(lerp(a,b,min(1.,max(0.,(u-t0)/.5))) for a,b in((.62,.96),(.34,.72),(.32,.68)))        # they come out of the fire dark red and get their own colours step by step
     def inside():
@@ -133,7 +134,7 @@ def devil2(S,u,p):
     S.stocking.draw(x,y,h,t=p,pose=ps,face=fc,rot=ro,seed=31)
 def lens(S,u,p,L):
     """one of them puts his face to the glass and grins"""
-    v=pick(u,[(FACE,.0),(3.75,.40),(3.875,.80),(GRIN,1.02),(4.125,1.)]); h=lerp(760,1080,v); y=lerp(1240,84,v)+4*math.sin(p*3); x=lerp(330,215,v); ro=pick(u,[(FACE,12),(3.75,8),(3.875,2),(GRIN,-5)]); n='lens_grin' if u>=GRIN+.125 else 'lens_wait'
+    v=pick(u,[(FACE,.0),(3.75,.40),(3.875,.80),(UP_,1.02),(UP_+.125,1.)]); h=lerp(760,1080,v); y=lerp(1240,84,v)+pick(u,[(FACE,0),(PAST,-8),(PAST+.125,0),(GRIN,16),(GRIN+.125,6),(GRIN+.25,0)]); x=lerp(330,215,v)+pick(u,[(FACE,0),(PAST,-10),(PAST+.125,-16),(GRIN,0)]); ro=pick(u,[(FACE,12),(3.75,8),(3.875,2),(UP_,0),(PAST,-4),(PAST+.125,-7),(GRIN,-2),(GRIN+.125,4),(GRIN+.25,3)]); n='lens_us' if u<PAST else 'lens_past' if u<GRIN else 'lens_us_grin'
     def fn():
         S.sprite('assets/cut/cast/sitter/torso.png',x-10,y+h*.18,w=h*1.0,anchor=(.5,.06),edge=0,bright=.8)
         S.sprite(C+n+'.png',x,y,h=h,rot=ro,anchor=(.5,.62),edge=.6)

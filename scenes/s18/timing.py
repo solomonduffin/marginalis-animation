@@ -6,7 +6,7 @@ CLOSE1=6.5; WIDE1=8.5; HANDG=9.75  # close: the giant's hand passes over them; i
 GEO=9.75; GEOG=11.75               # the white Geometer, last
 GONE=(HELLG,FORMG,HANDG,GEOG)
 ANGEL=11.75; TAKE=13.125; PASS=15.0           # the little angel comes; he takes her hand; she goes behind him and stays
-HAND=15.625; HARE=16.0; MONK=16.875; WORR=17.75; REST=18.625
+HAND=15.625; HARE=16.0; MONK=16.875; WORR=17.75; REST=18.375
 CHILD=19.5; GRIP=20.375; RED=20.875; SMILE=21.875          # the painted child, alone: it looks over the edge; it has his hand; the red begins; it smiles
 THREAD=22.5; PLUCK=23.0; SEES=23.5            # the torn sleeve; the Marotte has the end of the thread; he understands
 SEW=24.5; ST0=25.0; GAP=1.125; PULL=.5; N=5   # the first prick; from stitch to stitch; from the prick to the pull

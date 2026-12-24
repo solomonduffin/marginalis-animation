@@ -1,7 +1,7 @@
 """round 2 of repairs: new parts, once. python scenes/s17/build_r2.py [arm] [back] [eyes] [border] [rags]
  arm: a left forearm of full length with a fist (foreLh, handLh) for the drawing that takes the crown and the one that catches her; before, the fist sat on a stump
  back: seen from behind he has his real arms and hands, no more two sacks (he looked like a vase)
- eyes: he looks down and to the side, at the hare and the flower (emb_col eyes 'dl')
+ eyes: he looks down and to the side, at the hare and the flower (emb_col eyes 'dl'), and at the crown (turn_line)
  border: the painted leaves are gone in the whole left margin that the close view of 13 to 25 s shows; nothing soft stands beside the sharp figures
  rags: what is left of scene 9's picture when we come back: a few islands of paint, the rest is bare skin (lost.png -> rags.png). They do not move"""
 import sys,os,json,shutil; sys.path.insert(0,os.getcwd())
@@ -33,6 +33,11 @@ if 'eyes' in W:
         n=noise(H_,W_,((9,.5),(3,.5)),5)[...,None]*5; o[m,:3]=(sc+n)[m]
         M=np.float32([[1,0,tx-lx],[0,1,ty-ly]]); q=cv2.warpAffine(L,M,(W_,H_)); d=np.hypot(X-tx,Y-ty); k=np.clip(r+1-d,0,1)*np.clip((ins-9)/3,0,1)*q[...,3]/255.; o[...,3]=np.maximum(o[...,3],255*k); o[...,:3]=o[...,:3]*(1-k[...,None])+q[...,:3]*k[...,None]
     wr(A+'emb_col/eyes_dl.png',o.clip(0,255).astype(np.uint8)); rig('emb_col',lambda q:q['eyes']['faces'].__setitem__('dl','eyes_dl.png'))
+    # the same look in bare ink, for the crown (turn_line): only strokes, no white
+    L=rd(A+'turn_line/eyes_left.png').astype(np.float32); D=rd(A+'turn_line/eyes_down.png').astype(np.float32); o=D.copy()
+    for (lx,ly,r),(dx,dy),(tx,ty) in(((117,163,42),(148,189),(122,186)),((418,168,48),(459,198),(424,195))):
+        o[(np.hypot(X-dx,Y-dy)<r+7)&(ins>12),3]=0; M=np.float32([[1,0,tx-lx],[0,1,ty-ly]]); q=cv2.warpAffine(L,M,(W_,H_)); d=np.hypot(X-tx,Y-ty); k=np.clip(r+1-d,0,1)*np.clip((ins-9)/3,0,1)*q[...,3]/255.; n=k>o[...,3]/255.; o[n,:3]=q[n,:3]; o[...,3]=np.maximum(o[...,3],255*k)
+    wr(A+'turn_line/eyes_dl.png',o.clip(0,255).astype(np.uint8)); rig('turn_line',lambda q:q['eyes']['faces'].__setitem__('dl','eyes_dl.png'))
 if 'border' in W:
     a=rd('assets/plates/tear/border.png'); H,W_=a.shape[:2]; k=1.25; Y,X=np.mgrid[0:H,0:W_].astype(np.float32); x=X/k-1650; y=Y/k-1080; n=noise(H,W_,((260,.55),(90,.3),(30,.15),(9,.06)),17)
     d=np.maximum(np.abs(x+1262)-330,np.abs(y-140)-470)+n*46; d=np.maximum(d,(x+1003)*50); m=np.clip(-d/5.,0,1); a[...,3]=(a[...,3]*(1-m)).astype(np.uint8); wr(P+'border17.png',a)

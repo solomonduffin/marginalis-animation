@@ -14,7 +14,7 @@ UP=.375; HIT=.625; LEAF=.75; FIRST=1.5; LOOK=1.625; LETGO=1.75; HAND=1.875; LAND
 GOB=5.625; GO2=5.875; LAMP=6.25; OPEN=7.75; INB=8.; INR=8.5; SHUT=8.75; FAR2=8.875; FAR3=9.125; BOAT=6.75
 def lin(u): return u
 def dusk(p): return keys(p,[(0,0.),(1.5,0.),(3.4,.13),(5.6,.46),(7.5,.82),(9.1,1.)],ease=lin)      # the snow cloud takes the light first, then the evening comes; a little with every pose
-def lying(p): return keys(p,[(0,0.),(2.8,0.),(4.,.16),(5.5,.33),(7.,.50),(8.8,.66),(11,.72)],ease=lin)
+def lying(p): return keys(p,[(0,0.),(3.2,0.),(4.3,.15),(5.6,.32),(7.,.50),(8.8,.66),(11,.72)],ease=lin)
 def setup(S):
     for n in('bg2','ltree','oak','house','house_open','room','doorlow','woman','lit2','man','wife','s2_bg','s2_ltree','s2_oak','s2_house'): setattr(S,n,S.tex(P+n+'.png'))
     S.J={n:json.load(open(P+n+'.json')) for n in('ltree','oak','house','room','doorlow','woman','lit','man','wife')}; S.J['pole']=json.load(open(C+'pole.json'))
@@ -40,8 +40,10 @@ def field():
     """every flake of the picture: when it comes in, where, how near (0 far .. 1 near), which drawing"""
     r=np.random.RandomState(1510); L=[]; t=2.
     while t<DUR:
-        rate=np.interp(t,[2.,2.6,3.4,5.,7.,11.],[2.,3.5,8.,17.,24.,24.]); t+=r.exponential(1/rate); n=r.rand()**1.7
-        L.append((t,r.uniform(-1000,1000),n,r.randint(0,6),r.uniform(0,6.28),r.uniform(.6,1.4),r.uniform(0,360)))
+        rate=np.interp(t,[2.,2.6,3.3,4.2,6.,11.],[2.,4.,13.,26.,29.,27.]); t+=r.exponential(1/rate); n=r.rand()**1.7
+        x=r.uniform(-1000,1000)
+        if t<3.6 and -470<x<-60: x+=520 if x>-265 else -420      # nothing falls across his face and his hand while he looks at the one flake
+        L.append((t,x,n,r.randint(0,6),r.uniform(0,6.28),r.uniform(.6,1.4),r.uniform(0,360)))
     return L
 def snowfall(S,p,near):
     by={}; k_=dusk(p); base=np.array([1.,1.,1.])*(1-k_)+np.array([.70,.79,.93])*k_
@@ -204,12 +206,12 @@ def cottage(S,p,lamp=False):
     if not lit:
         if not lamp: lay(S,S.house,S.J['house'],ZH)
         return
-    lay(S,S.room,S.J['room'],ZH,**(g(1.02) if lamp else {}))
-    if p<OPEN: lay(S,S.woman,S.J['woman'],ZH,**(g(.24) if lamp else dict(tint=(.98,.78,.58))))
+    lay(S,S.room,S.J['room'],ZH,**(g(.80) if lamp else {}))
+    if p<OPEN: lay(S,S.woman,S.J['woman'],ZH,**(g(.18) if lamp else dict(tint=(.66,.50,.37))))
     men(S,p,p,None if not lamp else .15,inside=True)
     if not(OPEN<=p<SHUT): lay(S,S.doorlow,S.J['doorlow'],ZH,**(dict(tint=(0,0,0)) if lamp else {}))
-    if not lamp: lay(S,S.house_open,S.J['house'],ZH)
-    lay(S,S.lit2,S.J['lit'],ZH,**(g(1.02) if lamp else {}))
+    lay(S,S.house_open,S.J['house'],ZH,**(dict(tint=(0,0,0)) if lamp else {}))      # the wall in front: nobody inside shows through it
+    if not lamp: lay(S,S.lit2,S.J['lit'],ZH)
 GRADE='''
 uniform sampler2D A; uniform sampler2D N; uniform sampler2D Lm; uniform float k; uniform float amt; uniform float hor;
 vec4 image(vec2 p){ vec2 u=gl_FragCoord.xy/R; vec3 c=texture(A,u).rgb; vec4 n=texture(N,u); float T=1.02-amt;
@@ -227,11 +229,11 @@ def lights(S,p):
     """where the lamp falls, multiplied into the paint: the wall, the snow before the door, the heap of wood; then what shines itself, and who stands in front of it"""
     a=[.55,.8,1.][min(2,int(round((p-LAMP)*8)))] if p>=LAMP else 0.; fl=1+.035*math.sin(math.floor(p*4)*2.4)
     if a:
-        z=ZH; op=1.35 if OPEN<=p<SHUT else 1.; q=[((3950,1700),(560,380),.50),((3782,1760),(300,330),.38),((3850,2050),(880,230),.50*op),((3700,2080),(620,170),.33*op),((4090,1850),(420,300),.18),((3775,2010),(300,150),.42*(op-1)*2.8)]
+        cottage(S,p,True); z=ZH; op=1.16 if OPEN<=p<SHUT else 1.; q=[((3950,1700),(560,380),.50),((3782,1760),(300,330),.38),((3850,2050),(880,230),.50*op),((3700,2080),(620,170),.33*op),((4090,1850),(420,300),.18),((3775,2010),(300,150),.30*(op>1))]
         S.points([(sx(x),sy(y)) for (x,y),_,_ in q],[(w*K*1.5,h*K*1.5) for _,(w,h),_ in q],[(1.*e*a*fl,.60*e*a*fl,.20*e*a*fl,1) for *_,e in q],z=z,blend='add')
     for t0,X,Y,r in((FAR2,2262,1652,190),(FAR3,1672,1040,120)):
         if p>=t0: S.points([(sx(X),sy(Y))],[(r*K*1.7,r*K*1.1)],(.62*min(1,.5+(p-t0)*4),.36*min(1,.5+(p-t0)*4),.11,1),z=zy(Y),blend='add')
-    if a: cottage(S,p,True); men(S,p,p,.16); lay(S,S.oak,S.J['oak'],ZO,tint=(0,0,0))
+    if a: lay(S,S.lit2,S.J['lit'],ZH,tint=(.94*a*fl,)*3); men(S,p,p,.16); lay(S,S.oak,S.J['oak'],ZO,tint=(0,0,0))
 def lamps(S,p):
     if p>=LAMP: a=[.55,.8,1.][min(2,int(round((p-LAMP)*8)))]; S.points([(sx(3950),sy(1700)),(sx(3780),sy(1760))],[(380*K,270*K),(230*K,330*K)],[(.20*a,.105*a,.03*a,1),(.12*a,.062*a,.016*a,1)],z=ZH,blend='add')
     def pane(ps,col):

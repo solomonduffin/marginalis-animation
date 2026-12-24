@@ -139,14 +139,17 @@ def pushers(S,p):
     if k<.8:
         for P_ in([(300,60),(300,-60),(HD[0],HD[1]+90)],[(-300,170),(-470,60),(HA_[0],HA_[1])],[(420,190),(600,80),(HB_[0],HB_[1])]): x,y=path(u,P_); lump(S,x,y,.9*(1-k),210,150,0)
     if k>0:
-        TR.hand(S,*HA_,560*s_,n=5,spread=1.1,claw=1.,rot=-6-w,wrist=2.2,flip=True,opacity=.92*k,contrast=.7); TR.hand(S,*HB_,470*s_,n=5,spread=1.1,claw=1.,rot=8+w,wrist=2.2,opacity=.85*k,contrast=.7); horned(S,*HD,640*s_,5+w,k)
-HD,HA_,HB_=(190.,-262.),(-470.,-130.),(640.,-40.)
+        TR.hand(S,*HA_,560*s_,n=5,spread=1.1,claw=1.,rot=-6-w,wrist=2.2,flip=True,opacity=.92*k,contrast=.7); TR.hand(S,*HB_,470*s_,n=5,spread=1.1,claw=1.,rot=8+w,wrist=2.2,opacity=.85*k,contrast=.7); horned(S,*HD,585*s_,5+w,k)
+HD,HA_,HB_=(212.,-274.),(-470.,-130.),(640.,-40.)
 def sky(S,t,G):
     p=step(t); cx,cy,z=sky_cam(t); S.camera(cx,cy,0,z); S.sun=(.5,.5); q0,dy=G['world_pic'](S,12.7,1.); G['night'](S,12.7,q0,.35)
     ck=smooth(prog(t,T3+1.25,T3+1.9)); tr=ck*(1.5+1.5*prog(t,T3+1.5,TB)); S.shake=(tr*math.sin(t*67),tr*math.cos(t*59)); S.camera(cx,cy,0,z)
     # where the skin is stretched the painting pales to bare vellum: the shapes stand clear of the wheels
     with S.group(keep=True) as g: pushers(S,p)
     g['tex'].build_mipmaps(); S.layer_sprite(g,0,0,w=1920,screen=True,flat=1.,flatcol=(.62,.44,.29),opacity=.22,sharp=4.6); S.layer_sprite(g,0,0,w=1920,screen=True,flat=1.,flatcol=(.66,.48,.32),opacity=.22,sharp=1.5)
+    if p>=T3+.25:                                                  # the face lies before the dark wheel: there the skin is stretched palest
+        with S.group(keep=True) as gh: horned(S,*HD,585*(.9+.1*rise(p,T3+.25)),5+2*math.sin(p*7),rise(p,T3+.25))
+        gh['tex'].build_mipmaps(); S.layer_sprite(gh,0,0,w=1920,screen=True,flat=1.,flatcol=(.70,.50,.33),opacity=.42,sharp=1.5)
     TR.bulge(S,g,1.,height=1.25,crack=ck,wrinkle=.8,hatch=.8,thin=0.,detail=1.4)
     Wd.tower(S,12.7,0,1.,'back',shaft=False); hole(S,G,t)
     q,fl,(fc,sw),held=beat(p,B2); q=acts.wob(p,q,.4 if p>=T3+.75 else .12); x=q['x']; Wd.contact(S,x-4,113,200,30,.55)
@@ -177,7 +180,7 @@ def his_circle(S,t):
     u=ease_io(prog(t,RUN0,RUN1),1.15); C=np.array(Wd.CP); hd=-90+360*u
     if u<1: Wd.ring(S,C,1000.,hd,270.,6.2,1.7,1.,col=(1.35,.95,.40))
     for i in range(6):                                             # the page itself gives way along the line, as far as the light has come
-        a=np.radians(np.linspace(-90+60*i-3,-90+60*(i+1)+3,20)); TR.crack(S,C+1000*np.stack([np.cos(a),np.sin(a)],1),t,open=1.,run=clamp(u*6-i) if u<1 else 1.,width=17.,seed=11+i,jag=.8,center=tuple(C),r=1500.)
+        a=np.radians(np.linspace(-90+60*i-3,-90+60*(i+1)+3,20)); TR.crack(S,C+1000*np.stack([np.cos(a),np.sin(a)],1),t,open=1.,run=clamp(u*6-i) if u<1 else 1.,width=17.,seed=11+i,jag=.6,center=tuple(C),r=2500.)
     f=1-smooth(prog(t,RUN1,RUN1+.3))
     if 0<u and f>0:
         for i in range(26):                                        # what still glows behind the head: it cools without steps
@@ -230,14 +233,14 @@ def waiting(S,p,near,pale=0.,over=False):
     z=1+near*(.55 if not over else .55); zn=1+near*1.25; pn=1+near*.30; X=lambda x:TX+x*z; Y=lambda y:TY+(y-100)*z+100; XN=lambda x:TX+x*pn; L_=np.array([.95,.88,1.02]); far,mid,close_=(tuple(np.array(c)*(1-pale)+L_*pale) for c in((.40,.24,.66),(.22,.09,.44),(.085,.025,.19))); f=lambda c:dict(flat=1.,flatcol=c,edge=0.,rim=0.,shadow=0.); w=lambda s:1.4*math.sin(p*1.7+s); W=skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True)
     if not over: behind_(S,p,z,X,Y,far,mid,f,w,W)
     # the fan of arms
-    fx,fy=72,258; FXN,FYN=XN(fx),TY+fy
+    fx,fy=72,258; FXN,FYN=TX+fx-26*min(near,1.),TY+fy; zh,zn=zn,1+.62*near
     for i in range(7): a=math.radians(-78+i*26+w(i)); r=112.; TR.hand(S,FXN+r*zn*math.sin(a),FYN-r*zn*math.cos(a),104*zn,n=5,spread=.45,rot=math.degrees(a),wrist=.9,**f(close_))
     def disc(c): c.drawCircle(0,0,50,W); q=skia.Path(); q.moveTo(-44,20); q.lineTo(44,20); q.lineTo(90,890); q.lineTo(-90,890); q.close(); c.drawPath(q,W)
     if not over: S.draw2d(disc,key='s09disc3',w=200,h=1800,x=FXN,y=FYN,sx=zn,sy=zn,**f(close_))
     # horns
-    if not over: S.sitter.draw(TX+252-70*min(near,1.),TY+462,390*(1+.55*near),t=p,pose=dict(head=w(1)*2,armR=-30),face='waiting',seed=11,**f(close_))
+    if not over: S.sitter.draw(TX+252-18*min(near,1.),TY+462,390*(1+.50*near),t=p,pose=dict(head=w(1)*2,armR=-30),face='waiting',seed=11,**f(close_))
     # the giant hand, over him
-    hx,hy=-236,-100; r=33+w(2)*1.5-26*min(near,1.); HXN,HYN=XN(hx),TY+hy+40*near
+    zn=zh; hx,hy=-236,-100; r=33+w(2)*1.5-26*min(near,1.); HXN,HYN=XN(hx),TY+hy+40*near
     if not over: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeLTRB(-50,0,50,900),W),key='s09arm',w=120,h=1900,x=HXN-math.sin(math.radians(r))*180*zn,y=HYN+math.cos(math.radians(r))*180*zn,rot=r,sx=zn,sy=zn,**f(close_))
     TR.hand(S,HXN,HYN,360*zn,n=5,spread=.95,rot=r,wrist=1.1 if not over else .1,**f(close_))
 def behind_(S,p,z,X,Y,far,mid,f,w,W):

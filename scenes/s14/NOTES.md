@@ -1,14 +1,14 @@
 # s14 THE BUILDERS OF THE IMPOSSIBLE, VERSION 6 (24 December, after the first viewing of the whole film): 22.0 s
 **Only this part holds. Everything below the line "OLDER" is history.** The version before (26 s, with its notes): out/versions/s14_c1r2/.
 The short echo of the angel, that ends with the new thing. He falls out of the sun on a piece of his tower; a giant holds out a hand to save him; he will not let go of the Compass; and then, too late, he stretches out his own.
-His faces: `shock` 0-6.5 | `worry` 6.5-15.875 (eyes down on the Compass 8.375-9.125) | `shock` 15.875-18.9.
+His faces: `shock` 0-6.5 | `worry` 6.5-15.875 (eyes down on the Compass 8.375-9.375) | `shock` 15.875-18.9.
 
 | s | what is on screen |
 |---|---|
 | 0-3.0 | Wide. A black speck in the sun grows: he, on his knees on the upper part of his tower, falls out of the light with stones round him, turns coloured (1.0-1.4), comes over our heads (1.5) and drops into the city. **2.0 the piece lands between two houses**, pushes them apart, rocks (until 2.5), dust; the crowd throws up its arms (2.1-2.4). The camera flies backwards at the same time (0-2.4). The tear hangs small above the sun. |
 | 3.0-5.25 | The giant's face, he below it at the left, the tear above him. 3.25 its eyes open: they are on the tear. 3.75 they go down to him, the head follows (until 4.5). **4.625 the piece of tower sinks a jerk**, stones fall. |
 | 5.25-8.0 | THE SECOND HAND. It comes in from the right and stands still from 6.375 to 12.0. The giant smiles. **6.5-7.125 he shuffles away from it**: `worry`. |
-| 8.0-10.875 | Near: he on the left, the whole open hand on the right. 8.375-8.75 he bows his head to the Compass in his arms; 9.125-9.5 he hugs it, his eyes on the hand; 9.75-10.0 he turns his back to it, once; his face still looks at it. Hold. No head shake any more (the director: one turn, not three). |
+| 8.0-10.875 | Near: he on the left, the whole open hand on the right. 8.375-8.75 he bows his head to the Compass in his arms; 9.375-9.75 he hugs it, his eyes on the hand; 9.875-10.125 he turns his back to it, once; his face still looks at it. Hold. No head shake any more (the director: one turn, not three). |
 | 10.875-14.375 | Both. 11.0-11.65 the giant's eyes sink, its smile goes, it only looks until 12.0. The hand closes, little finger first (until 13.2). 13.0-13.75 it turns its face away, 13.25-14.2 hand and giant go. The sky is empty. |
 | 14.375-16.375 | Near, alone, his back still turned (no change of side in the cut). 14.625-15.0 he turns round and leans after it; hold. **15.875 the tower cracks**: `shock`. |
 | 16.375-19.25 | Very near: his face and his open hand. 16.75-18.25 held for 1.5 s while the tower sinks under him, slowly. **18.25 it falls**; from 18.875 only his hand stands above the cloud. |
@@ -18,7 +18,7 @@ His faces: `shock` 0-6.5 | `worry` 6.5-15.875 (eyes down on the Compass 8.375-9.
 0.0 cut on the sun, wind, low note | 0.3-1.9 he falls: a rush of air that grows, bells, his cry from 1.0 | **2.0 THUD, the piece lands between the houses** (stone on stone, all bells, many small roofs), second knock 2.125, third 2.25; stones until 2.7; the crowd cries out 2.15 |
 3.0 cut to the giant: near silence, the tear hums far away | 3.25 its eyelids open (stone) | 3.875-4.5 its head turns down to him (one slow stone hinge) | **4.625 the piece sinks a jerk** (crack, groan, bells), stones until 5.3 |
 5.25-6.375 the great hand comes (stone sliding, slowing down) | **6.375 it stands still: near silence**, a warm low hum until 11.0 | 6.5 and 6.875 he shuffles away on his knees, two pushes (cloth, leather, bells) |
-8.375 he bows his head to the Compass (one thin gold ping at 8.75, let it ring) | 9.125 he hugs it (cloth, bells, brass) | 9.75-10.0 he turns his back (cloth, bells) |
+8.375 he bows his head to the Compass (one thin gold ping at 8.75, let it ring) | 9.375 he hugs it (cloth, bells, brass) | 9.875-10.125 he turns his back (cloth, bells) |
 11.0-11.65 eyelids sink (stone), the hum ends | 12.0-13.2 the hand closes, four fingers one after the other: 12.1, 12.22, 12.34, 12.46, thumb 12.8 (stone joints), shut 13.2 | 13.0-13.75 the head turns away | 13.25-14.2 they go (stone sliding away) | 14.25-15.875 SILENCE, wind | 14.625 he turns round (cloth, one bell) |
 **15.875 the tower cracks** | 16.375 his arm (bells) | 16.75-18.25 creaking, slowly sinking, breath held; single stones 16.875, 17.5 | **18.25 it falls**: long rumble, stones, bells going down until 18.9 | 18.875-19.25 only the hand: wind |
 19.25 dust, last small stones until 19.8 | 20.25-21.7 all colour drains into one high cold tone, goes on through the cut | 20.4 the pale ball looks out behind the clouds, rises to the end

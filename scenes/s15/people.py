@@ -14,7 +14,7 @@ walker('vil_green',[(7.0,2.6,9),(20,11.5,9)],ph=2,h=1.8)
 walker('poet_rig',[(7.0,12.8,19),(20,19.6,19)],ph=1,h=1.85)      # further back: the place beside the castle belongs to the Fool
 walker('wrk_hod',[(7.0,8.0,3),(20,-.6,3)],ph=6,h=1.75)
 walker('vil_redhood',[(7.0,6.5,23),(20,15.,23)],ph=4,h=1.75)
-walker('marotte',[(8.61,1.6,19),(14.6,9.6,19),(20,11.4,19)],ph=0,h=3.3)      # it follows him up the folding land
+walker('marotte',[(8.61,1.6,19),(14.6,9.6,19),(20,11.4,19)],ph=0,h=3.3,out=15.75)      # it follows him up the folding land
 walker('vil_pilgrim',[(7.0,1.0,5),(20,10.2,5)],ph=7,h=1.75)
 walker('vil_astronomer',[(7.0,6.4,15),(20,16.0,15)],ph=2,h=1.8)
 walker('vil_pointer',[(7.0,1.4,23),(20,9.0,23)],ph=3,h=1.75)

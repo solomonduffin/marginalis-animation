@@ -1,6 +1,7 @@
 """s18 version 3: the wind, the great ones who go home into the violet light, the little angel who stays. Page units.
  draw(S,t,p,inside): inside=True is called behind the torn edge (kit/tear.py, between), False in front of the page. Every one comes, stands for a good second, and goes home into the depth of the light: it lies over the edge while it is large, and gets small in the middle."""
 import math,sys
+from PIL import Image
 from kit import *
 from kit.motion import clamp,smooth
 import numpy as np
@@ -25,8 +26,8 @@ def bank(S,L,x,y,k,**fx):
 SH=dict(shadow=.42,shadow_off=(26,44),shadow_blur=26)
 # ---------------------------------------------------------------- the hellmouth of scene 10 (assets/cut/s10/hell_*.png), the first that came: a great head, its jaws, the fire, the black devil with his hook. Here one sees that it has a body
 # rows: time, x and y of the hinge of the jaws, scale, turn of the whole, upper jaw, lower jaw, 1 = open with fire and devils, how deep (-1 = still on the page)
-SHUT_=(11,-9); H_=HELL; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
-HM=[(H_,1300,60,.52,0,-10,5,1,-1),(H_+.125,1190,52,.52,0,-7,3,1,-1),(H_+.25,1080,60,.52,0,-10,5,1,-1),(H_+.375,985,52,.52,0,-7,3,1,-1),(H_+.5,915,60,.52,0,-5,2,1,-1),(H_+.625,880,60,.52,0,4,-3,1,-1),(H_+.75,884,60,.52,0,0,0,1,-1)]+[(H_+1.25+.125*i,*v) for i,v in enumerate([(890,60,.52,2,SHUT_[0]*.6,SHUT_[1]*.6,0,-1),(880,66,.52,4,*SHUT_,0,-1),(880,66,.52,4,*SHUT_,0,-1),(700,30,.47,-4,*SHUT_,0,-1),(520,16,.40,-8,*SHUT_,0,-1),(370,24,.33,-10,*SHUT_,0,-1),(250,38,.26,-10,*SHUT_,0,-1),(160,52,.195,-8,*SHUT_,0,-1),(100,64,.14,-6,*SHUT_,0,.45),(60,72,.085,-4,*SHUT_,0,.75)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
+SHUT_=(-13,11); H_=HELL; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
+HM=[(H_,1300,60,.52,0,-10,5,1,-1),(H_+.125,1190,52,.52,0,-7,3,1,-1),(H_+.25,1080,60,.52,0,-10,5,1,-1),(H_+.375,985,52,.52,0,-7,3,1,-1),(H_+.5,915,60,.52,0,-5,2,1,-1),(H_+.625,880,60,.52,0,4,-3,1,-1),(H_+.75,884,60,.52,0,0,0,1,-1)]+[(H_+1.25+.125*i,*v) for i,v in enumerate([(890,60,.52,2,-6,5,1,-1),(884,66,.52,4,*SHUT_,1,-1),(880,66,.52,4,*SHUT_,1,-1),(700,30,.47,-4,*SHUT_,1,-1),(520,16,.40,-8,*SHUT_,1,-1),(370,24,.33,-10,*SHUT_,1,-1),(250,38,.26,-10,*SHUT_,1,-1),(160,52,.195,-8,*SHUT_,1,-1),(100,64,.14,-6,*SHUT_,1,.45),(60,72,.085,-4,*SHUT_,1,.75)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
 RED='''uniform sampler2D g; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); float l=clamp(dot(c.rgb,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,c.b-c.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); return vec4(k,c.a); }'''
 def _turn(q,a): r=math.radians(a); c,s=math.cos(r),math.sin(r); q=np.asarray(q,float); return np.stack([q[...,0]*c-q[...,1]*s,q[...,0]*s+q[...,1]*c],-1)
 def beast(S,v,p,t):
@@ -55,7 +56,7 @@ def devil(S,x,y,h,p,st=0.,lean=0.):
     f('leg',-54-24*st+lean*.3,22,6,bright=.72); f('leg',-18+24*st+lean*.3); f('body',lean+3*st)
 def body(S,v,p,rim=None):
     """behind the head: a long body of the same hide, thinner and thinner. rim: only what still lies on the page to the right of this x"""
-    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; cx=20+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u; c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
+    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; cx=20+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u; c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560+2.5*max(0.,-v[4])-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
     g=_turn(c[:,None]+N[:,None]*(w[:,None]*k[None])[...,None],r)*s+np.array([x,y]); uv=np.stack([np.repeat(u[:,None],11,1),np.repeat((k*.5+.5)[None],n,0)],-1); sh=np.repeat((.42+.62*(1-k**2)**.5-.10*k)[None],n,0)
     if rim is not None:
         m=np.where(g[:,5,0]>=rim)[0]
@@ -70,6 +71,7 @@ def hell(S,p,ins,t):
 # ---------------------------------------------------------------- the Form: x, y of the heart, stage units per scan pixel, arms open 0..1, deep
 F_=FORM
 FO=[(F_,0,-700,.162,1.,-1),(F_+.125,0,-440,.162,1.,-1),(F_+.25,0,-230,.162,1.,-1),(F_+.375,0,-90,.162,1.,-1),(F_+.5,0,-50,.162,1.,-1),(F_+1.,0,-46,.162,.80,-1),(F_+1.125,0,-46,.162,.55,-1),(F_+1.25,0,-46,.162,.28,-1),(F_+1.375,0,-46,.162,0.,-1)]+[(F_+1.625+.125*i,*v) for i,v in enumerate([(0,-20,.142,0.,-1),(0,14,.120,0.,-1),(0,44,.097,0.,-1),(0,64,.074,0.,.35),(0,80,.050,0.,.6),(0,92,.028,0.,.85)])]+[(FORMG,0,130,0,0,2.)]
+NOD={8:10,9:22,10:26,11:20,12:6}          # it bows its heads to him, in eighths after FORM
 SEATC=[(2,-150,20,300,-6),(1,150,24,320,5),(0,0,52,330,0)]          # the clouds he sits on (the scan ends there in a straight line)
 def form(S,p,ins):
     v=row(p,FO)
@@ -77,11 +79,11 @@ def form(S,p,ins):
     x,y,k,o,d=v; F=S.form; fx=deep(d) if d>=0 else {}
     with S.group(keep=True) as g:
         if o>0: F.wheel(x,y,k,o*1.2,0.,.08,.55,dict(bright=1.12,sat=1.15,**fx),dict(bright=1.02))
-        F.body(x,y,k,**fx); F.part('breast',x,y-F.YH*k,k,**fx); F.part('hair',x,y-F.YH*k,k,**fx); F.heads(x,y,k,lambda r:1.,fx); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
+        F.body(x,y,k,**fx); F.part('breast',x,y-F.YH*k,k,**fx); n=NOD.get(round((p-FORM)*8),0)*k/.162 if FORM+.99<p<FORM+1.51 else 0; F.part('hair',x,y+n-F.YH*k,k,**fx); F.heads(x,y+n,k,lambda r:1.,fx); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
     flat(S,g,**(SH if d<0 else {}))
 # ---------------------------------------------------------------- the giant's hand (scene 14): x, y of its middle, width, turn, picture, deep
 CL_=CLOSE1; W_=WIDE1
-HA=[(CL_+.25+.125*i,lerp(-1500.,330.,i/14.),-292+6*math.sin(i*.45),760,-3,0,-1) for i in range(15)]+[(W_-.125,2000,0,10,0,0,-1),(W_,-60,-60,860,0,0,-1),(W_+.375,-30,-40,860,3,1,-1),(W_+.5,0,10,760,6,2,-1),(W_+.75,0,26,600,8,2,-1),(W_+.875,0,40,450,9,2,-1),(W_+1.,0,62,310,10,2,.35),(W_+1.125,0,80,180,11,2,.7),(HANDG,0,0,0,0,0,2.)]
+HA=[(CL_+.25+.125*i,lerp(-1500.,330.,i/14.),-292+6*math.sin(i*.45),760,-3,0,-1) for i in range(15)]+[(W_-.125,2000,0,10,0,0,-1),(W_,-60,-60,860,0,0,-1),(W_+.25,-46,-52,860,2,1,-1),(W_+.5,-46,-52,860,2,0,-1),(W_+.625,-30,-30,820,4,1,-1),(W_+.75,0,26,640,8,2,-1),(W_+.875,0,40,450,9,2,-1),(W_+1.,0,62,310,10,2,.35),(W_+1.125,0,80,180,11,2,.7),(HANDG,0,0,0,0,0,2.)]
 CUFF=[[(2,-.03,-.17,.30,88),(1,-.02,.05,.30,96),(0,.05,-.06,.26,84)],[(2,-.03,-.13,.30,88),(1,-.02,.08,.30,96),(0,.05,-.02,.26,84)],[(2,-.02,-.10,.44,88),(1,-.01,.17,.44,96),(0,.08,.04,.36,84)]]          # the cloud it comes out of, like the hand of God in old books. Parts of the width, from the middle of the wrist side
 def hand(S,p,ins):
     v=row(p,HA)
@@ -89,12 +91,30 @@ def hand(S,p,ins):
     x,y,w,r,n,d=v; close=p<W_; fx=deep(d) if d>=0 else dict(shadow=.55,shadow_off=(40,250),shadow_blur=34) if close else SH
     S.sprite(A+f'giant_hand{n}.png',x,y,w=w,flip=True,rot=r,**fx); a=math.radians(r); X,Y=x-.5*w*math.cos(a),y-.5*w*math.sin(a); f=fx.get('tint'); bank(S,[(i,dx*w*math.cos(a)-dy*w*math.sin(a),dx*w*math.sin(a)+dy*w*math.cos(a),q*w,g+r) for i,dx,dy,q,g in CUFF[n]],X,Y,1.,**(dict(tint=tuple(u*v for u,v in zip(f,(1.1,1.02,.92))),bright=fx['bright']) if f else {}))
 # ---------------------------------------------------------------- the white Geometer with the Compass, last
-G_=GEO
+G_=GEO; IMGW,IMGH=Image.open(A+'geometer.png').size; EYE=(830.,478.)          # the middle of its one eye in the picture
 GE=[(G_,0,-760,1060,-1),(G_+.125,0,-500,1060,-1),(G_+.25,0,-300,1060,-1),(G_+.375,0,-170,1060,-1),(G_+.5,0,-130,1060,-1)]+[(G_+1.125+.125*i,*v) for i,v in enumerate([(0,-70,880,-1),(0,-20,700,-1),(0,24,530,.1),(0,52,380,.3),(0,74,250,.55),(0,92,140,.8)])]+[(GEOG,0,0,0,2.)]
+def eye(S,x,y,w,p,fx):
+    """its one eye: it looks at him (left and down), then the lid comes down"""
+    import skia
+    k=w/IMGW; X,Y=x+(EYE[0]-IMGW/2)*k,y+(EYE[1]-IMGH/2)*k; q=[(0,0,0.),(-16,10,0.),(-30,18,0.),(-30,18,.55),(-30,18,1.)]; a,b,l=q[0] if p<GEO+.5 else q[1] if p<GEO+.625 else q[2] if p<GEO+.875 else q[3] if p<GEO+1. else q[4]
+    if (a,b,l)==(0,0,0.): return
+    def f(c):
+        P=lambda col,**z:skia.Paint(AntiAlias=True,Color=col,**z); W=skia.Color(232,234,238); R=78.
+        c.save(); c.scale(k,k); c.drawCircle(0,0,R,P(W)); ln=P(skia.Color(120,124,132),Style=skia.Paint.kStroke_Style,StrokeWidth=2.)
+        c.save(); clip=skia.Path(); clip.addCircle(0,0,R); c.clipPath(clip,True)
+        for i in range(9): c.drawCircle(a*.9,b*.9,46+i*8,ln)
+        c.drawCircle(a,b,40,P(skia.Color(22,24,30))); c.drawCircle(a-13,b-14,8,P(W))
+        if l:
+            yb=-R+2*R*(.5+.32*l) if l<1 else 26.; lid=skia.Path(); lid.moveTo(-R-4,-R-4); lid.lineTo(R+4,-R-4); lid.lineTo(R+4,-6); lid.quadTo(0,2*yb+6,-R-4,-6); lid.close(); c.drawPath(lid,P(skia.Color(214,217,222))); c.save(); c.clipPath(lid,True)
+            for i in range(9): z=skia.Path(); z.moveTo(-R-4,-90+i*11); z.quadTo(0,2*yb-168+i*22,R+4,-90+i*11); c.drawPath(z,ln)
+            c.restore(); z=skia.Path(); z.moveTo(-R-4,-6); z.quadTo(0,2*yb+6,R+4,-6); c.drawPath(z,P(skia.Color(20,22,28),Style=skia.Paint.kStroke_Style,StrokeWidth=9.))
+            if l==1: [c.drawLine(u,g,u*1.16,g+20,P(skia.Color(20,22,28),Style=skia.Paint.kStroke_Style,StrokeWidth=6.)) for u,g in((-48,16),(-24,24),(0,27),(24,24),(48,16))]
+        c.restore(); c.drawCircle(0,0,R,P(skia.Color(70,74,82),Style=skia.Paint.kStroke_Style,StrokeWidth=2.)); c.restore()
+    S.draw2d(f,w=200*k,h=200*k,x=X,y=Y,res=2,**{a_:b_ for a_,b_ in fx.items() if a_ in('tint','bright')})
 def geometer(S,p,ins):
     v=row(p,GE)
     if not v or v[3]>=2 or (v[3]>=0)!=ins: return
-    x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); q=w/1060.; S.comp18.draw(x,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
+    x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); eye(S,x,y,w,p,fx); q=w/1060.; S.comp18.draw(x-106*q,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
 def draw(S,t,p,ins):
     if p<HELL or p>=ANGEL: return
     hell(S,p,ins,t); [f(S,p,ins) for f in(form,hand,geometer)]
@@ -112,7 +132,7 @@ def wind(S,t,p):
 # ---------------------------------------------------------------- the little angel
 PALM=(-476.,150.)          # where the two hands meet: over the bright skin, clear of the hole and of the hare
 AN=[(ANGEL,190,-200,10),(ANGEL+.125,40,-140,9),(ANGEL+.25,-110,-90,8),(ANGEL+.375,-230,-50,6),(ANGEL+.5,-300,-28,3),(ANGEL+.625,-326,-22,0)]
-AWAY=[(PASS,-340,-90,-4,0),(PASS+.125,-430,-190,-8,0),(PASS+.25,-570,-240,-6,0),(PASS+.375,-730,-190,4,1),(PASS+.5,-850,-60,4,1),(PASS+.625,-890,52,1,1)]          # she lets go and goes behind him; there she turns to where he looks
+AWAY=[(PASS,-350,-60,-4,0),(PASS+.125,-440,-92,-8,0),(PASS+.25,-580,-100,-6,0),(PASS+.375,-730,-74,4,1),(PASS+.5,-850,-4,4,1),(PASS+.625,-890,52,1,1)]          # she lets go and goes behind him; there she turns to where he looks
 def turned(S,x,fn):
     """fn(x) drawn in a mirror that stands at x: she can look to the right, too"""
     with S.group(keep=True) as g: fn(x)
@@ -124,4 +144,4 @@ def angel(S,t,p,front):
         x,y,r,f=row(p,AWAY); fl=math.sin(p*9); fn=lambda X:S.an.draw(X,y,440.,r if not f else -r,look=0,hl=(X-70,y+130),hr=(X+50,y+140),head=0,wing=10*fl*(p<PASS+.6),skirt=8 if p<PASS+.6 else 0,shadow=.3)
         return turned(S,x,fn) if f else fn(x)
     x,y,r=row(p,AN); off=p>=ANGEL+.75; fl=math.sin(p*7)*(1-.8*ramp(p,ANGEL+.5,ANGEL+1.)); hit=p>=TAKE; tg=(PALM[0]+24,PALM[1]-10) if hit else (PALM[0]+34,PALM[1]-22) if off else (x-86,y+130)
-    S.an.draw(x,y,520.,r,look=0,hl=tg,hr=(x+58,y+190),head=(-7 if off else 3),wing=9*fl,skirt=2*math.sin(p*3)*(not hit),hands=('hand_offer' if off else 'hand_a','hand_a'),hrot=(-6 if off else 0,0),hs=(1.0,.86),shadow=.34)
+    S.an.draw(x,y,520.,r,look=0,hl=tg,hr=(x+58,y+190),head=(-7 if off else 3),wing=9*fl,skirt=2*math.sin(p*3)*(not hit),hands=(('hand_offer_1' if p<TAKE+.125 else 'hand_offer_2') if hit else 'hand_offer' if off else 'hand_a','hand_a'),hrot=(-6 if off else 0,0),hs=(1.0,.86),shadow=.34,wspread=(26 if off else 0))          # her wings are folded back: nothing crosses the two hands

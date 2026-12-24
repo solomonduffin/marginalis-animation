@@ -33,7 +33,8 @@
 
 **How:** the pose numbers stand at the top of the Fool's part of scene.py (STOP UP SHUT LIGHT COCK OPEN NO DOWN BACK GO BROW), FLY and TE next to the camera. ACT is the list of his held poses, SHAKE the list of her head: turn, tilt, eyes, brows, mouth. `bake_c2.py` makes the far arm anew in two pieces that join without a disc, and the light masks of his face and of the cock. ROAD is the gold on the grass (g_slope8 and g_blades8 drawn once more, added, under a mask). Once he is over the brow he is painted before the hill, so that it hides his feet. eye() draws three states with one outline: open, half, shut (a lid with one dark line below). `eyecheck.py out.png` shows them large, `posecheck.py` the poses.
 **Taken out:** the stump, the red lantern berries, the hand on his breast, laying the Marotte on his shoulder, standing still on the brow, the second push of the camera.
-@@STATE@@
+**Weak spots:** in the wide view (1.1 to 3.3) his face is small and only his posture tells that he is afraid; the flight past him is short (he is large for about a quarter of a second, 13.5 to 13.75); the pair of eyes at the far right touches the edge of the picture from 4.0 to 5.6 (EYES, 872: about 845 would clear it); the grass hills in the flight are still plain strips; tools/acting.py counts his walk up the hill as movement, as it should.
+**State (15:40, 24 December):** final rendered 15:38, 348 frames, 14.5 s (before 18.0). acting.py: PASS, 5 faces, none too short, at rest 54 % of the time. First frame against the last frame of s02 (video of 14:50): same picture, no shift, only the grain differs. Last frame against the first of s04 (video of 13:51): mean difference 0.08 of 255, glint at the same place. Version before: out/versions/s03_c1r2. Nothing is half done. If s02 changes its last frame: fit_in.py.
 
 ---
 # Version 3 (24 December, repairs round 1, 18.0 s), older
@@ -215,3 +216,9 @@ MOVED: 8.9 -> 8.625, his second step (he lands on the brow of the hill and reach
 MOVED: 8.1 -> 8.9, start of the rushing air (the camera now waits until he is on the brow, then flies after him)
 MOVED: 9.7 -> 9.3, start of the darkening at the end, even until 10.44
 MOVED: none in round 8. New without a cue: 7.05 the light sinks, 7.58 it jumps up again (a very soft swell of the glint would fit, not needed)
+
+## Temporary sound, round 1 (24 December, 15:48; picture of 15:38, 14.5 s)
+Table: audio/cues/s03.json, 32 cues; the one before: out/versions/cues_before/s03.json. The owl, the fox and every pose of the old picture are out.
+What plays: wind in trees from 1.5 s before the cut, two slow creaks as the trunks part, crickets and a held low G from 1.0; his steps; seven tiny clicks for the seven pairs of eyes; 4.625 one click, all lids shut, and nothing at all until 5.625. Then one tone, G and D (`syn:ringtone`, the closed circle of the Compass heard from far away), which only swells and is loudest at 13.8; over it his gasp (6.375), the Marotte's bell four times for her NO (8.75, 9.125, 9.5, 9.875), his sleeve (11.0), four steps in the grass, the air as we fly past him (13.7). A thread of the tone runs 0.8 s into s04.
+For a composer: two halves, fear and wanting, with the silence between them; the light must never flicker or pulse. The swell carries the scene from 5.6 to 13.8. The scene may not end on a chord: it sinks into the glint.
+For the neighbours: s02 needs no wind of its own in its last second; s04 may bring its high tone for the glint at 0.0.

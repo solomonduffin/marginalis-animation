@@ -23,7 +23,7 @@ def floor(k,x,d=.55): return FL[k]+YI(x*.76)*(1-d)+YO(x)*d
 # ---------- the beats (clock of the film, seconds) ----------
 OPEN,DONE=.75,2.5                            # the point begins to run up the line and the light opens with it | the hand has gone
 LID,CLB=3.25,3.4                             # the planks land on storey 0 | the camera leaves the ground
-W0,W1=4.5,5.625                              # the camera stands before the treadwheel
+W0,W1=4.5,5.625                              # the camera goes slowly up past the treadwheel; it does not stop
 BLOW=6.75                                    # the trumpets
 TPT=9.5                                      # the camera has arrived before the throne
 BOW=9.75                                     # the three on the left bow, one movement
@@ -35,18 +35,14 @@ yard=lambda t:max(0.,t-OPEN+.04)             # clock of the yard: 0 = dark
 VF,VE,TV=1535.,1760.,.5                      # the fall never waits: TV seconds to VF, then faster and faster to VE, the speed of the streaks of scene 8
 TL=DUR-1/24                                  # the last frame
 # ---------- camera ----------
-def _trap(t,a,b,ia,ib):
-    """from 0 to 1 between a and b with a soft start of ia and a soft stop of ib seconds, steady in between"""
-    t=clamp(t,a,b)-a; T=b-a; v=1./(T-ia/2-ib/2)
-    if t<ia: return v*t*t/ia/2
-    if t<T-ib: return v*(ia/2+t-ia)
-    q=T-t; return 1.-v*q*q/ib/2
+# the rise is ONE movement: slower beside the wheel and beside the trumpeters, but it never stops (director, 15:10)
+_RT=np.arange(CLB,TPT+.0025,.005); _RV=np.interp(_RT,[CLB,3.9,4.2,4.6,5.5,6.0,6.35,6.8,7.4,8.0,8.6,TPT],[0,900,800,265,265,900,900,330,330,900,850,0]); _RY=np.concatenate([[0],np.cumsum((_RV[1:]+_RV[:-1])/2)]); _RY=_RY/_RY[-1]*YE
 def camy(t):
     if t>=T0:
         u=t-T0; a=min(u,TV); y=YE+.5*VF*a*a/TV
         if u>TV: v=u-TV; y+=VF*v+.5*(VE-VF)*v*v/(TL-T0-TV)
         return y
-    return -800*_trap(t,CLB,W0,.4,.45)-860*_trap(t,W1,6.85,.4,.4)-130*_trap(t,6.65,7.5,.2,.2)-(-YE-1790)*_trap(t,7.3,TPT,.45,.8)
+    return float(np.interp(t,_RT,_RY))
 def vel(t): return (camy(t+.02)-camy(t-.02))/.04
 def camera(t):
     """it is still while a face changes. At the wheel a little nearer; at the throne first wide and still, then the two faces, and there it stands until he holds her out: then back, so that the edge and the depth are seen"""

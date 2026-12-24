@@ -18,3 +18,4 @@
 | 15:10 | Their findings went into the last section of every DIRECTOR.md. Main decisions: the flap of sky in s10 goes out and its time goes to six beings that push through the hole one by one; the hole stays in the sky of every world; the giant becomes a short echo that ends with his hand stretched out too late; s15 has one want (home); the shapes in s16 become one thought; the payoffs in s18 get more time |
 | 15:20 | s06: two holds of 0.75 s added (the painter's tear, his own eyes). s05, s07, s08 finished |
 | 15:32 | s25, the demons' hour, has its first final: the fear the film was missing. Quick stills now go far ahead of long finals in the queue. Temporary sound started for s05 to s08 (docs/SOUND_TEMP.md) |
+| 15:48 | s03, s11, s13 finished; the hole hangs in heaven and over the giants' city now. Sound for s05 to s08 and s11 done. Work interrupted by a usage limit; docs/STATE.md says exactly what is left |

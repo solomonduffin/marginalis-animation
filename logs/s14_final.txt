@@ -1,1 +1,12 @@
-[queue] s14 final: waiting for gpu, 18 in line
+[queue] s14 final: waiting for gpu, 16 in line
+[queue] s14 final: waiting for gpu, 17 in line
+[queue] s14 final: waiting for gpu, 13 in line
+[queue] s14 final: waiting for gpu, 14 in line
+[queue] s14 final: waiting for gpu, 13 in line
+[queue] s14 final: waiting for gpu, 12 in line
+[queue] s14 final: waiting for gpu, 13 in line
+[queue] s14 final: waiting for gpu, 12 in line
+[queue] s14 final: waiting for gpu, 13 in line
+[queue] s14 final: waiting for gpu, 13 in line
+[queue] s14 final: waiting for gpu, 12 in line
+[queue] s14 final: waiting for gpu, 13 in line

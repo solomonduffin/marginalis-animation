@@ -35,7 +35,7 @@ def go(p,B,n0=3):
     """B: [(t,value) or (t,value,poses)]. The value (number or tuple) is reached in so many poses after t, with a small wind-up, and then stands"""
     i=max([k for k,b in enumerate(B) if p>=b[0]-1e-6] or [0]); b=B[i][1]; a=B[i-1][1] if i else b; n=B[i][2] if len(B[i])>2 else n0; k=round((p-B[i][0])*8)+1; u=1. if i==0 or k>=n else k/n; e=1. if u>=1 else -.10 if k==1 and n>=3 else u*u*(3-2*u)
     return tuple(x+(y-x)*e for x,y in zip(a,b)) if isinstance(b,tuple) else a+(b-a)*e
-SAD=dict(eyes='left',brows='sad',mouth='frown'); SADC=dict(eyes='down',brows='sad',mouth='frown'); SADL=dict(eyes='half',brows='sad',mouth='frown'); SHOCK=dict(eyes='wide',brows='up',mouth='o'); JOY=dict(eyes='fwd',brows='up',mouth='smile'); CRYS=dict(eyes='tight',brows='sad',mouth='smile'); CALM=dict(eyes='left',brows='up',mouth='smirk')
+SAD=dict(eyes='left',brows='sad',mouth='frown'); SADC=dict(eyes='dl',brows='sad',mouth='frown'); SADL=dict(eyes='half',brows='sad',mouth='frown'); SHOCK=dict(eyes='wide',brows='up',mouth='o'); JOY=dict(eyes='fwd',brows='up',mouth='smile'); CRYS=dict(eyes='tight',brows='sad',mouth='smile'); CALM=dict(eyes='left',brows='up',mouth='smirk')
 _F=None
 def tau(t): return ramp(t,TOUCH,TOUCH+2.9,-.05,1.16,lambda u:u**.92)
 HUGS=[(0,(954,1654,-10)),(TOUCH+.125,(960,1650,-10)),(TOUCH+.375,(962,1650,-10))]; CAT=(268,1560,-6)          # where her stick stands against his chest (card pixels, lean)
@@ -113,15 +113,15 @@ def marotte(p):
     """x,y,rot,squash,pose,face,where. One feeling: she has come for him"""
     if p<BELL1: return None
     x=y=r=0.; sq=1.; q={}; f='worry'; wh='ground'; X0,X1,X2,XF,XS=-1250.,-1115.,-965.,-862.,-1010.          # where the foot of her stick is: in the door, two hops, where she slips to, where she stands again
-    def hop(t0,x0,x1,h,r0=-9,n=4):
+    def hop(t0,x0,x1,h,r0=-9,n=4,ra=-7):
         i=round((p-t0)*8)
         if i<=0: return x0,0,r0,.86
-        if i<=n: v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(-7,9,v),1.07
+        if i<=n: v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(ra,9,v),1.07
         return x1,0,(6 if i==n+1 else 2),(.84 if i==n+1 else 1.)
     if p<BELL2: return None                                # the first bell is only heard: the cock on his cap lifts its head
     if p<HOP1:                                             # her head comes in at the edge of the picture; she rings
         i=round((p-BELL2)*8); x=X0-[30][i] if i<1 else X0; r=27.; r+=ring(p,(-7,7,-6,4,-2)); q=dict(head=ring(p,(20,-20,16,-12,4)),earL=ring(p,(-26,26,-20,14,-6)),earR=ring(p,(26,-26,20,-14,6)))
-    elif p<HOP2: x,y,r,sq=hop(HOP1,X0,X1,96,18)
+    elif p<HOP2: x,y,r,sq=hop(HOP1,X0,X1,96,18,ra=20)
     elif p<FALL: x,y,r,sq=hop(HOP2,X1,X2,104)
     elif p<HAPPY:                                          # her foot slips away under her: she goes over backwards, lies on her back, scrambles up
         i=round((p-FALL)*8); j=round((p-RISE)*8); r=[-16,-42,-72,-94,-84,-90][min(i,5)]; x=[-930,-895,-870,XF,XF,XF][min(i,5)]; y=[0,-6,-8,0,-14,0][min(i,5)]; q=dict(head=[14,20,14,-10,10,0][min(i,5)],earL=[20,30,30,-20,10,0][min(i,5)],earR=[20,30,30,-20,10,0][min(i,5)]); f='shock'

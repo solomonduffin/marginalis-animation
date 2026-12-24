@@ -37,3 +37,8 @@ The last frame was compared with the first frame of `out/scenes/s02.mp4`: same p
 - 3.62, 4.02, 4.46 one vellum leaf each: lift, air, fall (about 1 s each)
 - 4.25 the board lands: a deep soft thud, table and dust
 - 5.5 to 8.5 falling into the page: air, the room goes away
+
+## Temporary sound, round 1 (24 December, 15:48)
+Table: audio/cues/s01.json, 25 cues; the one before: out/versions/cues_before/s01.json. Everything up to 5.3 is unchanged. The larks and the sheep bells are gone. New: from 5.3 the May river (`sfx_river_gentle`), muffled at first and open when the picture fills the frame at 8.0; a light wind in leaves from 6.4; three gut strings G D G at 7.0, 7.5 and 8.0, far and dull, then nearer.
+For the sound of s21: my river is gone 1.3 s after the cut, my leaves 1.1 s after it; the river of s21 should be there from its 0.0. The three strings stand half a second apart and ask for the lute of s21 at its 0.5. No flute here: it begins in s21.
+For a composer: the G and D of the page (5.4, almost nothing) is the first music of the film; the lute comes out of it. Loudest moment: the board at 4.25.

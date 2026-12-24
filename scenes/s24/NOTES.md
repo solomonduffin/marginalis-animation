@@ -22,7 +22,7 @@ Before: 8.0 s, whole in out/versions/s24_c1r1/ (code and film). One picture, no 
 - 6.25 THE WINDOW and the half door light up, the woman dark against the light. 7.75 she has opened. 8.0 the younger goes in, 8.5 the older, 8.75 the lower door is shut.
 - 8.875 a window in the middle cottage, 9.125 one on the far hill. From 6.75 a small lantern on the boat.
 - 9.125 to 11.0 nothing but snow and smoke.
-- The light: untouched to 1.5, a little greyer under the snow cloud to 3.4, then evenly down to blue at 9.1, a rose strip at the horizon about 4.5 to 7. The snow begins to lie at 3.
+- The light: untouched to 1.5, a little greyer under the snow cloud to 3.4, then evenly down to blue at 9.1, a rose strip at the horizon about 4.5 to 7. The snow begins to lie at about 3.6.
 
 ## Sound events
 Background: cold open air, hardly any wind, one crow far off in the first 1.5 s; from 4 s on softer and softer, as air is when snow lies.

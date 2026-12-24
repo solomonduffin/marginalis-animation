@@ -215,8 +215,8 @@ def village(S,t):
     p=step(t)
     if p<WORK or S.cam[0]<2900: return
     TURN_=(0,0,-1,1); dk=ramp(t,CLOSE,CLOSE+.8)*(1-.6*ramp(t,CAMOUT,CAMSTILL)); FX=dict(SH,tint=(1-.13*dk,1-.14*dk,1-.11*dk),sat=1-.24*dk)
-    w=min(p,LEAP)+max(0.,p-BACK); st=sin(w*4.2); y=Z.RY; PXV=2926      # the poet stands well away from the man in red
-    x=PXV; ground(S,x,y-6,160,18); m=int(round((p-BOOK)*8)); po=dict(torso=2,armL=-14,head=9 if m<0 else ((9,0,10),(9,0,10),(11,0,26),(12,0,40))[min(m,3)])
+    w=min(p,LEAP)+max(0.,p-BACK); st=sin(w*4.2); y=Z.RY; PXV=2926      # the poet stands well away from the man in red; while the camera is close he is quite out of the picture
+    x=PXV-70*(CLOSE+.5<=p<CAMOUT); ground(S,x,y-6,160,18); m=int(round((p-BOOK)*8)); po=dict(torso=2,armL=-14,head=9 if m<0 else ((9,0,10),(9,0,10),(11,0,26),(12,0,40))[min(m,3)])
     if m>=0: po['armUp'],po['bookUp']=(((12,4,10),(-12,16,190)),((12,4,10),(-12,16,190)),((5,0,4),(-5,6,112)),((0,0,0),(0,0,46)))[min(m,3)]      # up to his nose: he looks over the edge for two poses; then up, and he is gone behind it
     S.poet.draw(x,y-6,436,t=t,pose=po,flip=True,seed=4,show=('hideface',) if m>=0 else (),**FX)
     x=3282; g=GLANCE<=p<BACKD; po=dict(torso=3.4*st+(3 if p>=BACK else 0),shovel=6*sin(w*4.2+.9),head=25+2*st); f='work'      # bent over his spade, his own face, turned away from the Fool

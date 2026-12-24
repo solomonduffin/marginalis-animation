@@ -28,3 +28,5 @@ Leave out the boatman in the orange hood with ears: he would be taken for our Fo
 **Director, 13:40: longest length 7.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
 
 **Director, 14:46: good, keep the first frame exactly as it is** (s01 is rendered to dive into it). Longest length 8.5 s.
+
+**Director, 15:42, for the last repair: LESS. This is a painting that breathes, not a comedy with parts.** Repair what a viewer sees at normal speed (a limb that breaks, a thing that pops, a jump), and take out rather than add. No exchanged, mirrored or squeezed heads: the painted head stays, a tilt of a few degrees is enough. One event, clearly seen, with rest before and after it. If the length allowed is not needed, leave it; if a rest is too short, use it.

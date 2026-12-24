@@ -195,13 +195,13 @@ def place(p,t): # his breast (he turns about it), his height, his tilt
     l=lambda u:u; C=CATCH; hip=735-.19*1050; d=DRIFT # where his breast is when he sits on their arms
     x=keys(p,[(.25,170),(1.25,120,ease_out),(C-.125,10),(C,0),(DOWN,0),(DOWN+1.5,-392),(REACH,-392),(REACH+.625,-360),(STRETCH,-360),(STRETCH+.375,-348),(SNATCH-.125,-348),(GOT,-322),(HUGS,-322),(HUGS+.5,-372),(d,-372),(d+1.375,LIGHT[0]+10,ease_io)])
     y=keys(p,[(.125,-1250),(1.2,-40,ease_out),(2.4,70,l),(C-.125,hip-120,ease_in),(C,hip+20,l)]) if p<C else hip+sag(p)*1.05 if p<C+.5 else keys(p,[(C+.5,hip+26),(4.75,130,ease_out),(6.375,-129),(DOWN,-129),(DOWN+1.5,666),(REACH,666),(REACH+.625,674),(SNATCH-.125,674),(GOT,738),(HUGS,738),(HUGS+.5,666),(d,666),(d+1.375,LIGHT[1]-10,ease_io)])
-    h=keys(p,[(0,1480.),(1.5,1480.),(C,1050.),(C+.5,1050.),(4.5,1360.),(6.375,FH),(d,FH),(d+.625,410.),(d+1.25,215.),(d+1.625,185.),(d+2.125,150.),(d+2.5,84.),(d+2.875,32.),(d+3.125,14.)],ease=l); y+=5*math.sin(p*1.5)*(h/FH)*smooth(prog(p,4.25,5.))*(1-smooth(prog(p,DOWN+1.,DOWN+1.5)))
+    h=keys(p,[(0,1480.),(1.5,1480.),(C,1050.),(C+.5,1050.),(4.5,1360.),(6.375,FH),(d,FH),(d+.625,410.),(d+1.25,215.),(d+1.625,185.),(d+2.125,150.),(d+2.5,84.),(d+2.875,34.),(d+3.125,16.)],ease=l); y+=5*math.sin(p*1.5)*(h/FH)*smooth(prog(p,4.25,5.))*(1-smooth(prog(p,DOWN+1.,DOWN+1.5)))
     rot=keys(p,[(.25,200),(C-.125,14,lambda u:u**1.15),(C+.25,-4),(C+.75,4),(6.125,-6),(7.375,5),(DOWN+.4,10),(DOWN+1.5,0),(REACH,0),(REACH+.625,7),(STRETCH,7),(STRETCH+.375,10),(SNATCH-.125,10),(GOT,27),(HUGS,27),(HUGS+.5,-4),(SAD+.375,1),(d,1),(d+.75,7),(d+3.25,12)])
     if d<p<=d+1.5: ox,oy=heart(t); k=smooth(prog(p,d+.375,d+1.125)); x+=(ox-LIGHT[0])*k; y+=(oy-LIGHT[1])*k # the light moves back to the middle, and he with it
     if p>d+1.5: ox,oy=heart(t); k=smooth(prog(p,d+1.5,d+2.)); x,y=ox+10*(1-k),oy-10*(1-k)-.23*h*k
     return x,y,h,rot
 def fool(S,t,p):
-    if p<.25 or p>=DRIFT+3.125: return
+    if p<.25: return # he stays to the last frame, a black speck in the light: s14 begins with it
     x,y,h,rot=place(p,t); F=S.fool; q=beats(t,B,soft=0); face,swap=q['face'],q['swap']; q=dict(q); q['rot']=rot; q['C']=compass(F,p,t,q); w=p*2*math.pi
     if STRETCH<=p<SHOCK: q['dL']=run(p)[1]
     q['HT']=keys(p,[(0,172),(2.6,168),(CATCH,150),(CATCH+.25,0),(CATCH+.5,-26),(CATCH+.875,8),(DOWN,0),(DOWN+.65,30),(DOWN+1.6,0),(SNATCH,0),(GOT,24),(HUGS+.25,40),(HUGS+.625,-14),(SAD+.25,0),(DRIFT,0),(DRIFT+.5,-14)])+(7 if p<4.5 else 3)*math.sin(w*.55); q['crest']=4*math.sin(w*.7)

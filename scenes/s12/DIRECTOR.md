@@ -20,3 +20,5 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. He must strike the guests in PANIC, not in pride: eyes open, not shut, no lordly raised palm. The guests may come in one breath. **The hole stays in the picture to the end:** when the many-faced one opens, the hole hangs small but bright at the upper left behind the arms; when he falls into the dark blue, it is the last thing we see above him, getting small. Longest length 31 s.
+
+**Director, 15:48: the cut to s13.** s13 is finished, and the hole hangs in its first frame at the upper right, small, far away (out/handover/s13_first.png; code: scenes/s13/scene.py, hole()). So your last frame is that picture: when he falls into the dark blue, the hole is above him, gets smaller, and arrives exactly at that place and size. Compare your last frame with out/handover/s13_first.png.

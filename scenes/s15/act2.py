@@ -32,21 +32,21 @@ B1=[dict(t=T1,pose=JOY,face='happy'),dict(t=T_WORRY,pose=FEAR,face='worry',mv=4)
 # ---------------------------------------------------------------- N2: on his knees
 K_=dict(legL=34,shinL=-112,legR=2,shinR=-80)
 KNEE=P(dy=386,dx=0,hips=-6,torso=-8,head=-14,crest=-8,armL=34,foreL=30,armR=20,foreRo=60,**K_)
-OVER=P(dy=390,dx=-22,hips=-10,torso=-32,head=-6,crest=-14,armL=52,foreL=30,armR=40,foreRo=40,**K_)
+OVER=P(dy=390,dx=-26,hips=-12,torso=-38,head=0,crest=-14,armL=52,foreL=30,armR=40,foreRo=40,**K_)
 HOPE=P(dy=380,dx=6,hips=-4,torso=-4,head=-10,crest=14,armL=34,foreL=34,armR=30,foreRo=34,**K_)
 BACK=P(dy=384,dx=34,hips=-2,torso=12,head=-12,crest=22,armL=-12,foreL=112,armR=-30,foreRo=-20,**K_)
-PUSHD=P(dy=386,dx=-20,hips=-10,torso=-26,head=-8,crest=-16,armL=40,foreL=40,armR=40,foreRo=40,**K_)
+PUSHD=P(dy=386,dx=-24,hips=-10,torso=-30,head=-8,crest=-16,armL=40,foreL=40,armR=40,foreRo=40,**K_)
 DOWNH=P(dy=392,dx=-62,hips=-16,torso=-54,head=6,crest=-22,armL=40,foreL=40,armR=40,foreRo=40,**K_)
 UP  =P(dy=440,dx=0,hips=4,torso=6,legL=88,shinL=-74,legR=52,shinR=-66,head=-4,crest=26,armL=78,foreL=34,armR=-84,foreRo=-34,h_compass=60)
 # P: he draws the arc
-SWEEP=P(dy=390,dx=-34,hips=-10,torso=-40,head=2,crest=-20,armL=52,foreL=30,armR=40,foreRo=40,**K_)
+SWEEP=P(dy=390,dx=-44,hips=-14,torso=-48,head=8,crest=-20,armL=52,foreL=30,armR=40,foreRo=40,**K_)
 LOOK=P(dy=380,dx=10,hips=-4,torso=-2,head=8,crest=16,armL=34,foreL=34,armR=30,foreRo=34,**K_)
 BP=[dict(t=TP,pose=KNEE,face='sad'),dict(t=SET-.125,pose=OVER,face='concentrate'),dict(t=DRAW+.25,pose=SWEEP,face='concentrate'),dict(t=T_HAPPY,pose=LOOK,face='happy',swap=dict(eyes='left'),mv=3)]
 def landP(p):
     if p<RUNS: return geo.KE
     n=int(round((p-RUNS)*8)); return [31,31,32,33,34,35,36,37,38,39,40][n] if n<11 else geo.K2
 # N2: one fold
-LEAN=P(dy=388,dx=-10,hips=-8,torso=-22,head=-8,crest=-10,armL=34,foreL=30,armR=40,foreRo=40,**K_)
+LEAN=P(dy=388,dx=-20,hips=-10,torso=-32,head=-2,crest=-10,armL=34,foreL=30,armR=40,foreRo=40,**K_)
 B2=[dict(t=T2,pose=KNEE,face='worry'),dict(t=T_CARE,pose=LEAN,face='concentrate'),dict(t=FOLD+.25,pose=PUSHD,face='concentrate',mv=2),dict(t=GONE-.125,pose=DOWNH,face='concentrate',mv=2),dict(t=T_GLAD,pose=HOPE,face='happy',swap=dict(eyes='down'),mv=3),dict(t=RUN1,pose=BACK,face='shock',mv=2,ant=False),dict(t=BURST,pose=UP,face='shock',mv=3,ant=False)]
 def land2(p):
     if p<FOLD: return geo.K2

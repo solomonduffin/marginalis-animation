@@ -62,7 +62,7 @@ def asp(p):
     return _sz[p]
 POP=[]; WK=[]; AWAY=('vil_astronomer','vil_orange')
 def pop(name,i,j,h,crop=(0,0,1,1),dy=0.,flip=False): p=f'assets/cut/s15/p_{name}.png'; POP.append(dict(tex=p,i=i,j=j,dy=dy,h=h,w=h*asp(p)*(crop[2]-crop[0]),crop=(crop[2],crop[1],crop[0],crop[3]) if flip else crop,s=len(POP),t0=passed(float(np.interp(i,np.arange(NI),Y0[:,0])))))
-def walker(name,path,h=1.55,side=1,ph=0,out=17.9): p='assets/cut/s15/w_'+name+'_%d.png'; WK.append(dict(name=name,tex=p,path=path,h=h,w=h*asp(p%0),side=side,ph=ph,out=out))
+def walker(name,path,h=1.55,side=1,ph=0,out=14.0): p='assets/cut/s15/w_'+name+'_%d.png'; WK.append(dict(name=name,tex=p,path=path,h=h,w=h*asp(p%0),side=side,ph=ph,out=out))
 exec(open(AP('scenes/s15/people.py'),encoding='utf-8').read())
 def _steep():
     """when the land under a tree gets steep, the tree closes like a page of a pop-up book; the castle stays longest"""
@@ -157,7 +157,7 @@ def paper(t):
 
 # ------------------------------------------------------------------ VERSION 2 (24 December, 12:50): two new shots of the crack, frames 2400 and up (T = 100 + k/24)
 #   k 0 to 5: N1, the closer view: the people stand (0) and step back (1 to 5).  k 6: N2, he kneels at the crack: flat.  7 to 10 the first ridge.  11, 12 pressed down where his hands are.  13 to 22 the neighbours spring up
-NP=5; K2=6; TJN=17; XN=float(X0[:,TJN].mean()); MAN=(.62,18.)      # the ridge the crack runs along; where he kneels (row, ridge)
+NP=5; K2=6; TJN=17; XN=float(X0[:,TJN].mean()); MAN=(.62,18.5)      # the ridge the crack runs along; where he kneels (row, ridge)
 #            where he stands (x,y), how far he steps back, which way he looks (1 right, -1 left), which picture of his walk
 NMEN={'vil_green':((2.55,-14.6),1.25,1,0),'vil_yellow':((2.75,-9.6),1.3,1,0),'vil_orange':((4.9,-13.6),1.45,-1,0),'vil_redhood':((5.6,-8.4),1.3,-1,0),'vil_pilgrim':((-7.2,-12.5),0.,1,0)}
 def camN(t):
@@ -187,7 +187,7 @@ def paperN(k):
 # ------------------------------------------------------------------ VERSION 4 (24 December, 15:30, the brief after the first viewing): he makes the valley with one arc, he folds it once over the hole
 #   k 30: the empty plain in the view of N2.  31 to 40: the land has run out from his arc as far as RING; what stands on it stands up, near things first.
 #   41 to 46: one fold, on the ridge TJN, goes up (3) and over to the left (3) and lies.  47 to 49: beside it other folds spring up by themselves; then 16 to 22 as before
-ARC=np.array([3.05,-20.45,0.]); RAD=1.32; KE,KR0,KR1,KF0,KF1,KS1=30,31,40,41,46,49
+ARC=np.array([4.42,-20.42,0.]); RAD=1.32; KE,KR0,KR1,KF0,KF1,KS1=30,31,40,41,46,49
 RING=[1.36,2.1,3.2,4.8,7.2,10.8,16.,24.,60.,120.]
 OPEN_=(.30,.72,1.07,1.)
 def kN(t): return int(round((t-100)*24)) if t>=100 else -1
@@ -199,7 +199,7 @@ def stands(k,x,y):
 FOLDS={41:(26.,0),42:(56.,0),43:(83.,0),44:(56.,1),45:(20.,1),46:(-6.,1),47:(-6.,1),48:(-5.,1),49:(4.,1)}      # the angle of the flap over the ground; 1: it has gone over
 def paperF(k):
     a,over=FOLDS[k]; a=math.radians(a); V=FV[0].copy(); J=TJN; W=np.diff(X0,axis=1); H=np.zeros((NI,NJ)); i=np.arange(NI)
-    f=np.clip((6.3-i)/2.9,0,1); f=f*f*(3-2*f)
+    f=np.clip((4.7-i)/1.8,0,1); f=f*f*(3-2*f)
     if k>=47:
         u0=k-47
         for n in (1,2,3):
