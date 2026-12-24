@@ -1,9 +1,16 @@
 # s15 THE FOLDED LAND, 18.0 s (second direction)
 
-**State.** Done: story, acting, painted ground and sky, etched forms, film clock, notes. Half done: the 3D frames (see Render). Next: missing 3D frames, `render.py s15 --final`, check both cuts.
+**State (last round, 24 December).** Finished: all 432 3D frames are there and untouched, story, acting, real forearms, final. Changed in the last round, only in `act.py` and `scene.py` (the version before is in `out/versions/s15_last0`):
+- Every pose that touches something is solved again for the new forearms: the point of the Compass on the edge of the valley (6.75), his open hand on the ground beside his knee, hands and Compass on the paper when he clings.
+- 6.6: he kneels on both knees (before, one leg stuck up in the air). 6.5 is now a crouch, the pose between standing and kneeling. 5.9 to 6.5: he holds the Compass up in front of his eyes, against the sky.
+- 10.5 to 11.9 and 13.9 to 15.75: he really clings, on all fours, then flat on his belly. Before, he hung in the air. 11.9 to 13.9: he sits in the fold.
+- From 12 s on he is about a third larger (about 225 px instead of 170).
+- The mask of the folds in front of him had holes (front and back faces cancelled each other): white threads lay over his legs from 11 s on. Repaired; the folds now cover him as they should.
+- He runs past the lady in red, no longer over her. His shadow no longer falls on the sky (10 to 10.5).
+- 15.75: the last scrap comes out from between the folds; he is still on all fours on it, and stands up at 16.0.
 
 ## Files
-`geo.py` where everything is at time t: the paper clock of the first version (`fold`, `cam`, `body`, 0 to 20 s) and at the end THE FILM CLOCK (`told(t)` film time to paper time, three shots A, B, C, their cameras, the first fold `ridge`/`pleat`). `act.py` what the Fool does: poses, faces, where he stands. `world.py` the Blender picture. `scene.py` puts the Fool in: puppet, long shadow carried along the sun to the ground, folds in front of him (mask from the paper mesh), the gold line, the last scrap; also the paper, the grain and the inked moon of s14. `people.py` pop-ups and walkers. `ground.py` the painting on the paper, `plain.py` the painted ground, `etch.py` the brush marks of the sky and the etched paper of the hanging forms, `rocks.py` the two rocks. `sim.py`, `smooth.py`, `settle.py` the paper, see `fold_recipe.txt`; result `fold12.npz` (unchanged). `soft.py` quick pictures without the GPU, now on film time. `fold.py`, `look.py`: the director's first test.
+`geo.py` where everything is at time t: the paper clock of the first version (`fold`, `cam`, `body`, 0 to 20 s) and at the end THE FILM CLOCK (`told(t)` film time to paper time, three shots A, B, C, their cameras, the first fold `ridge`/`pleat`). `act.py` what the Fool does: poses, faces, where he stands. `world.py` the Blender picture. `scene.py` puts the Fool in: puppet, long shadow carried along the sun to the ground, folds in front of him (mask from the paper mesh), the gold line, the last scrap; also the paper, the grain and the inked moon of s14. `people.py` pop-ups and walkers. `ground.py` the painting on the paper, `plain.py` the painted ground, `etch.py` the brush marks of the sky and the etched paper of the hanging forms, `rocks.py` the two rocks. `sim.py`, `smooth.py`, `settle.py` the paper, see `fold_recipe.txt`; result `fold12.npz` (unchanged). `soft.py` quick pictures without the GPU, now on film time. `pose.py` the Fool on the finished 3D frames without the GPU (seconds, not minutes: use it for poses), `ik.py` and `ikset.py` where his joints are and the arm angles that bring hand or Compass to a point, `crops.py` crops of him out of a video. `fold.py`, `look.py`: the director's first test.
 
 Render: `python tools/blend.py "s15 final" scenes/s15/world.py final out/frames3d/s15_d2 1920 1080 14 0 432 1 112`, then `python render.py s15 --final`. The frame numbers are film frames (24 a second). It renders coarse to fine (every 40th, 8th, 4th, 2nd, then the rest); `scene.py` takes the nearest frame where one is missing. The Fool needs no new 3D frames. The frames of the first version are untouched in `out/frames3d/s15`. Do not edit `geo.py`, `world.py`, `people.py` while it runs.
 
@@ -29,7 +36,7 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 | 5.0 | cut, closer |
 | 5.4 to 5.9 | his foot over the edge, not set down. The tune waits |
 | 5.9 to 6.5 | he stops, looks at the Compass. The tune breaks off |
-| 6.6 | he goes down on one knee |
+| 6.5 to 6.6 | he crouches, goes down on his knees |
 | 6.75 | the Compass touches the paper: metal on paper, small and dry |
 | 6.75 to 6.95 | the gold line runs over the land to the castle, the sound of the line in scene 6 |
 | 6.92 | the first fold rises along the line: one hard crack of card |
@@ -67,4 +74,6 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 ## Weak spots
 - The paper still passes through itself in places from 11 s on, as before (`seen.py`).
 - The first fold is exact across the sheet, but its running front stretches the paper a little for a tenth of a second.
-- His shadow is cast on a flat ground plane; over the pleats it does not bend. He is small from 12 s on.
+- His shadow is cast on a flat ground plane; over the pleats it does not bend.
+- Walkers are in the 3D frames: some pass right behind or in front of him (12.5, 14.0 to 14.7) and touch his outline; at 15.75 the scrap covers the head of one of them for a few frames.
+- Nobody in the valley reacts to the folding; that would need new 3D frames.

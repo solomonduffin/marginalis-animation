@@ -1,8 +1,8 @@
 """Scene 16, the plaster. python tools/blend.py "s16" scenes/s16/render3d.py lo|hi t0 t1 [step]      frames -> out/frames3d/s16/lo|hi/NNNNN.png (RGBA, 24 per second, number = scene time * 24)
                        python tools/blend.py "s16" scenes/s16/render3d.py at 14.5,20.9 [name]      stills -> out/frames3d/s16/at/"""
 import sys,os; sys.path[:0]=['tools','scenes/s16']; import bpy,math,time,numpy as np,mathutils; from blend_common import *; from mathforms import grid_mesh,set_grid; import tl
-A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
-gpu(s,16 if mode in('hi','at') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
+A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose','knot'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
+gpu(s,16 if mode in('hi','at','knot') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
 def N(m,t,**k):
     n=m.node_tree.nodes.new(t)
     for a,b in k.items(): setattr(n,a,b)
@@ -14,6 +14,7 @@ def math2(m,op,a,b=None,c=None):
         if isinstance(x,(int,float)): n.inputs[i].default_value=x
         else: m.node_tree.links.new(x,n.inputs[i])
     return n.outputs[0]
+WIRE=[]
 def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785,.745)):
     """old plaster: engraved curvature lines, the marks of the scraper, stains, small pits, and a breath of spectrum where it is thinnest"""
     m=bpy.data.materials.new(name); m.use_nodes=True; l=m.node_tree.links; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.62; b.inputs['Specular IOR Level'].default_value=.22
@@ -21,6 +22,7 @@ def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785
     at=N(m,'ShaderNodeAttribute',attribute_name='met'); mq=N(m,'ShaderNodeSeparateXYZ'); l.new(at.outputs['Vector'],mq.inputs[0]); MU,MV=mq.outputs[0],mq.outputs[1]   # world length per unit u, v: lines keep one width
     def ln(x,k,M): f=math2(m,'MULTIPLY',math2(m,'PINGPONG',math2(m,'MULTIPLY',x,float(k)),.5),math2(m,'DIVIDE',M,float(k))); r=N(m,'ShaderNodeMapRange',interpolation_type='SMOOTHSTEP'); l.new(f,r.inputs[0]); r.inputs[1].default_value=0; r.inputs[2].default_value=width; r.inputs[3].default_value=1; r.inputs[4].default_value=0; return r.outputs[0]
     L=math2(m,'MAXIMUM',ln(U,lines[0],MU),ln(V,lines[1],MV))
+    wv=N(m,'ShaderNodeValue'); wv.outputs[0].default_value=1.; WIRE.append(wv); L=math2(m,'MULTIPLY',L,wv.outputs[0])      # 0 in the close shot: there the engraving is drawn by scene.py and curves with the ball
     def noise(sx,sy,det=4,ro=.6):
         mp=N(m,'ShaderNodeMapping'); l.new(u,mp.inputs[0]); mp.inputs['Scale'].default_value=(sx,sy,1); n=N(m,'ShaderNodeTexNoise'); l.new(mp.outputs[0],n.inputs['Vector']); n.inputs['Scale'].default_value=1; n.inputs['Detail'].default_value=det; n.inputs['Roughness'].default_value=ro; return n.outputs[0]
     k=lines[0]/40.; stain=noise(5*k,4,5,.62); scrape=noise(230*k,7,3,.7); scrape2=noise(16*k,150,3,.7); pits=noise(150*k,95,2,.5); pit=N(m,'ShaderNodeMapRange'); l.new(pits,pit.inputs[0]); pit.inputs[1].default_value=.70; pit.inputs[2].default_value=.76; pit.inputs[3].default_value=0; pit.inputs[4].default_value=1
@@ -40,9 +42,9 @@ def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785
 def emit(name,col,e): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; n.remove(n['Principled BSDF']); q=n.new('ShaderNodeEmission'); q.inputs[0].default_value=(*col,1); q.inputs[1].default_value=e; m.node_tree.links.new(q.outputs[0],n['Material Output'].inputs[0]); return m
 O={}
 def obj(n,nu,nv,mat): me=grid_mesh(n,nu,nv); me.materials.append(mat); o=bpy.data.objects.new(n,me); s.collection.objects.link(o); O[n]=(o,nu,nv); return o
-Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008)
+Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008); Mh=plaster('hand',(8,12),scr=.35,line=0.)
 obj('main',480,280,Mm); SP=tl.parts_spec()
-for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mf,finger=Mf)[sp[3]])
+for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mh,finger=Mh)[sp[3]])
 ring=emit('ring',(1,.95,.86),3.); ringh=emit('ringh',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ringh)
 blk=bpy.data.materials.new('pupil'); blk.use_nodes=True; b=blk.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0,.0,.0,1); b.inputs['Roughness'].default_value=.05; b.inputs['Specular IOR Level'].default_value=.5; obj('pupil',80,60,blk)
 SOL=[]
@@ -84,6 +86,7 @@ def setup(t):
         for v in vs: v.outputs[0].default_value=ck if t>=solid.T0 else -.1
         z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
         C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); z=tl.ramp(t,.1,3.2); KEY.data.energy=2150-250*z; KEY.data.color=(1,.925+.06*z,.82+.14*z); KEY.data.size=.5+1.1*z; BNC.data.energy=1.5+8.5*z; FIL.data.energy=600*(1-z); return
+    for v in WIRE: v.outputs[0].default_value=0. if t>=tl.NOWIRE or tl.KS[0] is not None else 1.
     if SOLID: SOLID[0].hide_render=True
     FIL.data.energy=0; KEY.data.color=(1,.985,.96)
     for n,(o,_,_) in O.items(): o.hide_render=True
@@ -92,6 +95,7 @@ def setup(t):
     if t<16.95:
         P=tl.main(t,O['main'][1],O['main'][2]); put('main',P); q=tl.project(P.reshape(-1,3),t)[0]; a0,b0=q.min(0)-14; a1,b1=q.max(0)+14; s.render.use_border=True; s.render.use_crop_to_border=False; k=lambda x:min(1.,max(0.,float(x)))
         s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=k(.5+a0/1920),k(.5+a1/1920),k(.5-b1/1080),k(.5-b0/1080)
+        if tl.KS[0] is not None: s.render.use_border=False
     else:
         for sp in SP:
             P=tl.part(sp,t)
@@ -130,13 +134,18 @@ if mode=='at':
     os.makedirs(OUT+'at',exist_ok=True)
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
-d=OUT+mode; os.makedirs(d,exist_ok=True); t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
+d=OUT+(A[2] if mode=='knot' else mode); os.makedirs(d,exist_ok=True); t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
 if A[1].endswith('.txt'): PL=[l.split('#')[0].strip().split(':') for l in open(A[1]) if l.split('#')[0].strip()]      # a plan file: lines a:b:step
-else: PL=[(A[1],A[2],A[3] if len(A)>3 else 1)]
+elif mode!='knot': PL=[(A[1],A[2],A[3] if len(A)>3 else 1)]
+if mode=='knot': PL=[]      # knot x name step: the third form, numbered by the screen
 seen=set(); JOB=[f for a,b,st in PL for f in range(round(float(a)*24),round(float(b)*24),int(st)) if not(f in seen or seen.add(f))]
+if mode=='knot': JOB=[f for st in(8,4,2,1) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1,st) if not(f in seen or seen.add(f))]
 for f in JOB:
     p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
-    q=time.time(); setup(f/24); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-q,2)); sys.stdout.flush()
+    q=time.time()
+    if mode=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
+    else: setup(f/24)
+    s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-q,2)); sys.stdout.flush()
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

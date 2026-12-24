@@ -7,11 +7,11 @@
 |---|---|
 | 0 to 1.5 | s11's last picture is rolled up from the right to the left |
 | 1.5 to 5 | close: the night parade. Three far ones cross the sun as dark shapes, one with a rake passes low in front, below the sun (1.4 to 3.1), the camera comes up to the oni, who stops (2.375), blinks, looks straight into the camera with both pupils (2.625 to 4.0, quite still), grins (3.375), a green one runs by near the lens (4 to 6.2) |
-| 5 to 8.3 | one long move back; the lords jump down from their folded book; Persian rocks, Ethiopian arch, our own meadow slide in |
+| 5 to 8.3 | one long move back; the lords jump down from above, out of their folded book (the first three before the book itself is in the picture); Persian rocks, Ethiopian arch, our own meadow slide in |
 | 8.3 to 10.25 | the full page; everybody has come |
 | 10.25 to 11.875 | close to the Fool (45 percent of the frame high): proud, winds up, lifts the Compass, draws a small ring. Left of the tower the frog-faced lady looks at him (10.5) and smiles (11.0) |
-| 11.875 to 13.5 | wide: the ring runs outwards; blank paper behind it (12.0 to 13.0), the red sun too; half a second of nothing |
-| 13.5 to 17.5 | one shot. Close, blank backs, the sun a pale disc: still pleased (13.5); he bends to the blank face of the lady who had smiled at him, whole in the picture beside his hand, and the smile goes (13.75 to 14.0); calls her with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (from 14.5), then the crown and the veiled faces (15.0 to 15.7), and he does not see it. He looks aside (15.375), gapes (15.625), turns (15.75), his face over his shoulder, looking up (15.875 to 16.25); from 16.25 we see him from behind, head laid back, the Compass sinking. From 16.375 to 17.5 the camera draws back until the whole Form is there |
+| 11.875 to 13.5 | wide: the ring runs outwards; hills, clouds, rocks, arch, sea and strips lose their paint exactly inside the ring, the figures turn round as it passes (12.0 to 13.0), the red sun too; half a second of nothing |
+| 13.5 to 17.5 | one shot. Close, blank backs, the sun a pale disc: still pleased (13.5); he bends to the blank face of the lady who had smiled at him, whole in the picture beside his hand, and the smile goes (13.75 to 14.0); calls her with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (from 14.5), then the crown and the veiled faces (15.0 to 15.7), and he does not see it. He looks aside (15.375), gapes (15.625), his left hand open, turns (15.75), his face over his shoulder, looking up (15.875 to 16.375, four poses); from 16.375 we see him from behind, head laid back, the Compass sinking. From 16.375 to 17.5 the camera draws back until the whole Form is there |
 | 17.5 to 18.375 | wide: nothing moves but the gold |
 | 18.375 to 20.0 | close, from behind, the starry breast before him: still (to 18.75); the robe slides off (18.75 to 19.4), he looks after it over his shoulder, then down at himself (19.125); from 19.5 he looks up again, a small man in blue and tan |
 | 20.0 to 21.875 | wide: the arms open (seen from 20.1 to 21.4), then still |
@@ -42,7 +42,7 @@
 - 14.5: very low breath begins; the blue ground rises until 17.3
 - 15.0 to 15.7: the crown and the first faces come up behind him; 15 to 17.4 the four tiers unfold; the crowd bows, paper creak, from the middle outwards
 - 15.375: he hears it: the breath gets a tone. 15.625 he breathes in, sharp
-- **15.75: he turns round, one swish of the heavy robe; 16.25 he stands and looks up**
+- **15.75: he turns round, one swish of the heavy robe; 15.875 he stands and looks up**
 - 16.375 to 17.5: we draw back, the tone opens until the whole Form is there
 - **17.5 to 18.75: a held breath**
 - 18.75 to 19.4: the heavy robe slides down and over the edge
@@ -55,14 +55,16 @@
 
 ## Decisions
 - The Form keeps its own calm camera and 24 poses a second; everybody else is paper at 8. No joke is played on it. In the two close shots its camera follows ours.
-- Each figure, leaf, cloud and strip has its own moment of turning (`tturn(x,y)`), taken from the radius of the ring (`RT(t)`).
+- The living turn round, each at its own moment (`tturn(x,y)`, from the radius of the ring `RT(t)`); the leaves of the book too. What is painted on the page does not turn: a blank copy lies over it, cut by a soft disc that grows with the ring (`World.wash`, `World.disc`).
+- His arms are the shared ones (rig v3) in all shots; `bake_back.py` copies them into assets/cut/s12/fool_back: run it again if the shared arms change. His left hand is open from 13.75 to 21.875.
 - From 15.75 on he is seen from behind. `bake_back.py` makes the parts (assets/cut/s12/fool_back): the clean left panel of his own robe laid out twice, his own ermine, a hood of his own blue and tan cloth, the coat without buttons. Same joints and names as the shared rig, which is only read. It also gives the oni the face `us`.
 - The Form has its own camera in that shot too (`formcam`): close to him it is only twice as large as in the wide picture, so it stays far away and huge.
 - He falls out of this scene upwards, feet first, because s13 brings him in that way.
 
 ## Weak spots
-- 5.1 to 6.6: the lords jump down before the book they come from is in the picture.
-- 12.0 to 12.9: the painted strips lose their colour in upright columns; at full size the steps can be seen.
+- 5.75 to 6.75: the first lords drop in from above before the book they come from is in the picture.
+- 12.1 to 12.7: some figures are still in colour a pose or two after the ring has passed them; the ground under them is already blank.
+- The wheel floor of the tower carries small number signs of the old print (the tower is shared by the whole film).
 - The outer rings of arms repeat the painted arms; a patient eye will find it.
 - 15.1 to 15.5: the crown of the Form passes right behind his head.
 - 14.6 to 16.3 the blue ground is enlarged about two and a half times and a little soft.
@@ -74,3 +76,4 @@
 - s13's stars: run `bake_stars.py`, then render s12 again.
 - The parts: `bake_world.py`, `bake_world2.py`, `bake_world3.py`, `bake_back.py`, in this order.
 
+MOVED: 16.25 -> 16.375, he shows us the back of his head (his look up over the shoulder is held four poses, from 15.875); no sound hangs on it

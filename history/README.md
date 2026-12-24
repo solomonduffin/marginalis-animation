@@ -1436,6 +1436,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](fool/0434_arms_all.jpg)
 
+**04:36  s15.** Scene 15: his line folds his own valley into a ball, 04:34
+
+![](s15/0436_r_s15.jpg)
+
+**04:49  film.** All joins of the 04:47 film
+
+![](film/0449_joins2.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

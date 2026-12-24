@@ -62,7 +62,10 @@ def wave(S,t,items,L,road=None,sh=.42,Ls=None,shk=.6,drop=.30,off=(13,20),hm=Non
             for p,x,y,h,k in items:
                 if k.get('air'): continue
                 q={a:b for a,b in k.items() if a not in('air','shadow','gy')}; p.S=_Sh(S,(x,k.get('gy',y)-2),shadow_dir((x,y),Ls,shk),1.); p.draw(x,y,h,t=t,**q); p.S=S
-        g['tex'].build_mipmaps(); S.layer_sprite(g,3,3,opacity=sh,sharp=2.6,screen=True,mask=road['tex'] if road else None)
+        if getattr(S,'cpu',0): S.layer_sprite(g,3,3,opacity=sh,sharp=2.6,screen=True,mask=road['tex'] if road else None)
+        else:
+            g['tex'].build_mipmaps()
+            with S.group(mask=road['tex'] if road else None): S.shader(SHIFT,dict(g=g['tex'],off=(3.,3.),lo=2.6,k=float(sh),col=(.09,.04,.14)))
     if road and contact>0: S.points([(x,k.get('gy',y)-1) for p,x,y,h,k in items if not k.get('air')],[(h*w_,h*w_*.17) for w_,h in ((1.5 if p in(getattr(S,'snail',0),getattr(S,'snail_knight',0)) else .46,h) for p,x,y,h,k in items if not k.get('air'))],(.05,.02,.06,contact))
     with S.group(keep=True) as g:
         for p,x,y,h,k in items: q={a:b for a,b in k.items() if a not in('air','gy')}; p.draw(x,y,h,t=t,**q)
@@ -70,11 +73,13 @@ def wave(S,t,items,L,road=None,sh=.42,Ls=None,shk=.6,drop=.30,off=(13,20),hm=Non
         if not getattr(S,'cpu',0): g['tex'].build_mipmaps()
         dropsh(S,g,off,drop,hm)
     lit(S,g,L,**lk); return g
+SHIFT='uniform sampler2D g; uniform vec2 off; uniform float lo,k; uniform vec3 col; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5-vec2(off.x/1920.,-off.y/1080.); return vec4(col,k*clamp(textureLod(g,v,lo).a,0.,1.)); }'        # a layer as its own moved shadow; it goes on at the edge of the frame, so nothing is cut off there
 def dropsh(S,g,off,k,hm=None,sharp=2.4):
     """paper shadow on the page, but never on the light"""
-    q=dict(opacity=k,flat=1.,flatcol=(.02,.01,.08),sharp=sharp,screen=True)
-    if hm is None or getattr(S,'cpu',0): S.layer_sprite(g,off[0],off[1],**q); return
-    with S.group(mask=hm['tex'],invert=True): S.layer_sprite(g,off[0],off[1],**q)
+    if getattr(S,'cpu',0): S.layer_sprite(g,off[0],off[1],opacity=k,flat=1.,flatcol=(.02,.01,.08),sharp=sharp,screen=True); return
+    q=dict(g=g['tex'],off=(float(off[0]),float(off[1])),lo=float(sharp),k=float(k),col=(.02,.01,.08))
+    if hm is None: S.shader(SHIFT,q); return
+    with S.group(mask=hm['tex'],invert=True): S.shader(SHIFT,q)
 def bwalk(p,rate=2.,amp=1.,ph=0.):
     """the W.102 beasts are drawn in mid stride, so a swing round that pose hardly shows. This one closes the legs (body up) and opens them again (body down)"""
     q=dm.beast_walk(p+ph,rate,amp); a=math.sin(2*math.pi*(p+ph)*rate); q['legL']=(-5+12*a)*amp; q['legR']=(6-12*a)*amp; q['root']=(1.6*math.sin(math.pi*(p+ph)*rate)*amp,0,(-13 if a<-.3 else -4 if a<.3 else 0)*amp); return q

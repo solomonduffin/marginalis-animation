@@ -143,3 +143,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **04:31** User: continue. PAUSE is off.
 
 **04:35** Last round started for 18 scenes (edit/workflows/finish.js): interrupted work, new forearms, worst critic point, then blind critic, repair, blind old/new. Lengths locked. New finish about 07:45.
+
+**04:49** Complete film of 04:47: 6:19.4, 9105 frames, all joins hold, -16.1 LUFS. s18: hole must be sewn shut (note). Sound editor starts on the locked picture; whole-film critics running on watch4.mp4.

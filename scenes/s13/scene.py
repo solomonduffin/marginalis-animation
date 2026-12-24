@@ -11,9 +11,9 @@ DK=.4415; JO=(871*DK,52*DK); GRIP=(JO[0]-18.5,JO[1]+226.); TA=(16*DK,2575*DK); T
 def divider(F): # give this Fool the Compass whose legs open and close
     D='../divider/'; F.parts.update(q_A=dict(img=D+'legA.png',pivot=GRIP,parent='handR',at=F.parts['h_compass']['at'],z=11,grp='divider',scale=.86),q_B=dict(img=D+'legB.png',pivot=(78*DK,-52*DK),parent='q_A',at=JO,z=11.1,grp='divider'),q_J=dict(img=D+'joint.png',pivot=(144*DK,129*DK),parent='q_A',at=JO,z=11.2,grp='divider')); [F.S.tex('assets/cut/s13/divider/'+n+'.png') for n in('legA','legB','joint')]; return F
 def setup(S):
-    S.sky=Sky(S); S.an=Angels(S); S.fool=divider(Puppet(S,'assets/cut/s13/fool13')); S.foolC=divider(Puppet(S,'assets/cut/s13/fool13')); S.foolP=divider(Puppet(S,'assets/cut/s13/fool13')); q=S.foolP.parts; q['armL']['z'],q['foreL']['z'],q['tasA']['z']=3.4,3.5,3.45; q=S.foolC.parts; q['foreL']['z'],q['handL']['z']=19.9,19.8 # C: his left hand lies on the crown, in front of it; P: pulled up, his left arm reaches from behind his neck
-    for F in(S.fool,S.foolC,S.foolP): F.parts['q_F']=dict(img='fist.png',pivot=(25.,106.),parent='foreL',at=F.parts['handL']['at'],z=12.4,grp='fistL'); F.parts['eyes']['faces'].update(goldup='eyes_goldup.png',downside='eyes_downside.png'); [S.tex('assets/cut/s13/fool13/'+n+'.png') for n in('eyes_goldup','eyes_downside')]
-    #   # the Fool with arms that end in a hand (build/arms.py)
+    S.sky=Sky(S); S.an=Angels(S); S.fool=divider(Puppet(S,'assets/cut/s13/fool13v3')); S.foolC=divider(Puppet(S,'assets/cut/s13/fool13v3')); S.foolP=divider(Puppet(S,'assets/cut/s13/fool13v3')); q=S.foolP.parts; q['armL']['z'],q['foreL']['z'],q['tasA']['z']=3.4,3.5,3.45; q=S.foolC.parts; q['foreL']['z'],q['handL']['z']=19.9,19.8 # C: his left hand lies on the crown, in front of it; P: pulled up, his left arm reaches from behind his neck
+    for F in(S.fool,S.foolC,S.foolP): F.parts['q_F']=dict(img='../../fool/motley/handL_v3.png',pivot=(8.,106.),parent='foreL',at=(F.parts['handL']['at'][0],F.parts['handL']['at'][1]+7),z=12.4,grp='fistL'); F.parts['eyes']['faces'].update(goldup='../fool13/eyes_goldup.png',downside='../fool13/eyes_downside.png'); [S.tex('assets/cut/s13/fool13/'+n+'.png') for n in('eyes_goldup','eyes_downside')]
+    # fool13v3: the shared Fool with his real forearms (build/arms3.py); only the open hand in profile is this scene's own
 # ------------------------------------------------------------------ camera (smooth)
 def camera(t):
     ez=smoother; x=keys(t,[(0,0),(.5,0),(2.125,10),(3.0,10),(4.5,0),(8.9,0),(10.9,-212),(14.5,-232),(19.25,-232),(21.2,0,ez)],ease=smooth); y=keys(t,[(0,0),(.5,0),(2.125,215),(3.0,205),(4.4,0),(8.9,0),(10.9,698),(14.5,674),(19.25,674),(21.2,0,ez)],ease=smooth)
@@ -72,10 +72,10 @@ def near_ring(S,t,p,warm,front=False):
         if j==0:
             o=offer(p); g=smooth(prog(p,8.9,10.2))*(1-smooth(prog(p,19.9,20.8))); hl=(lerp(hl[0],x+o[0],g),lerp(hl[1],y+o[1],g))
             if g>.4: hands[0]='hand_offer'; hrot[0]=keys(p,[(10.125,-25),(10.5,-30),(11.0,10),(19.25,12),(19.875,-30)])*(-1)
-            head=lerp(head,keys(p,[(9.6,-4),(10.125,-4),(10.375,7),(11.2,7),(11.75,9),(13.5,9),(13.875,-8),(14.125,-14),(14.75,-14),(15.0,0),(16.875,2),(17.25,7),(17.625,15),(18.0,23),(18.25,26),(18.5,38),(19.25,39),(19.875,-9),(20.3,-9),(20.8,0)]),g); sway=lerp(sway,keys(p,[(10.125,0),(10.375,3),(11.0,-7),(11.75,-9),(13.875,-5),(16.875,-5),(18.0,-4),(19.25,-4),(19.875,2)]),g)
-        if j and gap>0: near_=max(0,1-(abs(off)-1)/3.); head+=near_*gap*(1 if off>0 else -1)*keys(p,[(10.9,0),(11.3,8),(12.75,11),(13.75,-3),(15.0,-3),(15.5,4),(16.75,4),(17.75,-10),(19.3,-12),(20.4,-10),(20.9,0)]) # the ones beside the gap watch it all
+            head=lerp(head,keys(p,[(9.6,-4),(10.125,-4),(10.375,7),(11.2,7),(11.75,9),(13.5,9),(13.875,-8),(14.125,-14),(14.75,-14),(15.0,0),(15.875,1),(16.125,-13),(16.875,-13),(17.125,0),(17.25,7),(17.625,15),(18.0,23),(18.25,26),(18.5,38),(19.25,39),(19.875,-9),(20.3,-9),(20.8,0)]),g); sway=lerp(sway,keys(p,[(10.125,0),(10.375,3),(11.0,-7),(11.75,-9),(13.875,-5),(16.875,-5),(18.0,-4),(19.25,-4),(19.875,2)]),g)
+        if j and gap>0: near_=max(0,1-(abs(off)-1)/3.); head+=near_*gap*(1 if off>0 else -1)*keys(p,[(10.9,0),(11.3,8),(12.75,11),(13.75,-3),(15.0,-3),(15.5,4),(15.875,4),(16.125,12),(16.875,12),(17.75,-10),(19.3,-12),(20.4,-10),(20.9,0)]) # the ones beside the gap watch it all
         gl=.5+.5*math.sin(k*2-p*1.1); f=dict(bright=.90+.16*gl,opacity=min(1,e*6),tint=(1+.08*warm,1-.03*warm,1-.16*warm),rim=.35)
-        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.,shut=j==0 and pick(p,[(0,False),(6.5,True),(6.625,False),(10.375,True),(10.5,False),(11.25,True),(11.375,False),(14.375,True),(14.5,False),(17.0,True),(17.125,False),(19.75,True),(20.5,False)]))
+        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.,one=j in(0,1,11),shut=j==0 and pick(p,[(0,False),(6.5,True),(6.625,False),(10.375,True),(10.5,False),(11.25,True),(11.375,False),(14.375,True),(14.5,False),(17.0,True),(17.125,False),(19.75,True),(20.5,False)]))
         info[j]=dict(x=x,y=y,hl=hl)
     S.tip=None
     for a,M,k in late:
@@ -90,7 +90,7 @@ def near_ring(S,t,p,warm,front=False):
     return info
 # ------------------------------------------------------------------ the Fool
 FH=560.
-CX,CY,ROT0,SH=-456.,744.,4.,520. # the middle of his circle, his tilt and height in it
+CX,CY,ROT0,SH=-446.,736.,4.,520. # the middle of his circle, his tilt and height in it
 T0=15. # here he begins to draw; one second later the circle is closed
 sink=lambda u:ease_in(u,2.4)
 def deg(v): return math.degrees(math.atan2(v[1],v[0]))
@@ -133,16 +133,16 @@ ACT=[(0.5,dict(AL=232,FL=262,HL=258,AR=-48,FR=-84,legL=10,shinL=8,legR=-14,shinR
  (13.625,dict(AL=112,FL=22,HL=0,AR=-30,FR=-88,torso=3,head=6,G=222,HT=14,cl=6)),(13.75,dict(AR=-14,FR=-104,G=286,cl=12)),(13.875,dict(AL=102,FL=-13,HL=-6,AR=-24,FR=-26,torso=8,head=13,legL=22,shinL=26,legR=-10,shinR=24,G=335,HT=0,cl=18)),(14.75,dict()), # 3. his hand goes to his own breast, the Compass goes to hers: he measures it
  (14.875,dict(AL=130,FL=0,HL=0,AR=-26,FR=-38,G=338,cl=10,torso=4,head=6)),(15.0,SPIN),(16.25,SPIN),(16.375,dict(head=15)),(16.75,dict()), # 4. he draws the circle; it closes; he sees her hand outside it
  (16.875,dict(two=1.,torso=-5,head=17,G=218,GX=262.,GY=205.,legL=30,shinL=-20,legR=-26,shinR=48,HT=-10)),(17.0,dict(HT=0)), # 5. both fists on the Compass
- (17.125,dict(GX=290.,GY=-260.,SX=120.,G=192,torso=2,head=-6,legL=26,shinL=-10,legR=-10,shinR=40,HT=-20)),(17.25,dict(GX=300.,GY=-560.,SX=270.,G=188,torso=4,head=2,legL=44,shinL=-66,legR=-24,shinR=54,HT=30)),(17.5,dict(G=184,torso=0,head=16,legL=40,shinL=-52,legR=-30,shinR=62,HT=24)), # it pulls, he hangs from it and looks back
- (17.75,dict(G=188,head=20,legL=46,shinL=-64)),(18.1,dict(legL=38,shinL=-50,HT=18)),(19.4,dict(G=226,head=4,legL=22,shinL=14,legR=-14,shinR=24,torso=-3)),(21.3,dict(legL=30,legR=-22))]
+ (17.125,dict(GX=290.,GY=-260.,SX=120.,G=192,torso=2,head=-6,legL=26,shinL=-10,legR=-10,shinR=40,HT=-20)),(17.25,dict(GX=300.,GY=-560.,SX=270.,G=188,torso=4,head=2,legL=54,shinL=-94,legR=-20,shinR=78,HT=30)),(17.5,dict(G=184,torso=0,head=16,legL=48,shinL=-84,legR=-26,shinR=88,HT=24)), # it pulls, he hangs from it and looks back
+ (17.75,dict(G=188,head=20,legL=56,shinL=-94)),(18.1,dict(legL=48,shinL=-82,HT=18)),(19.4,dict(G=226,head=4,legL=22,shinL=14,legR=-14,shinR=24,torso=-3)),(21.3,dict(legL=30,legR=-22))]
 KEY=[]; _q=dict(P0,HR=0)
 for _t,_d in ACT: _q={**_q,**_d}; KEY.append((_t,_q))
 def crown(p): # upside down his crown falls off his head (that is: up is down); he snatches it and claps it on again, crooked. (tilt, sideways, away from the cap)
     return [keys(p,k) for k in([(0,8),(1.625,8),(1.75,-4),(1.875,-16),(2.0,-26),(2.5,-40),(2.625,-34),(2.75,30),(4.375,30),(4.625,12),(6.5,12),(7.0,0)],[(1.625,0),(1.875,-40),(2.0,-80),(2.5,-150),(2.625,-120),(2.75,60),(4.375,60),(4.625,0)],[(1.625,0),(1.75,-160),(1.875,-560),(2.0,-960),(2.125,-1150),(2.5,-1290),(2.625,-1050),(2.75,-30),(4.375,-30),(4.625,0)])]
 def place(p):
     """middle of his body, tilt, height, how far he has turned while drawing, middle of his circle"""
-    cx=keys(p,[(0.5,190),(1.75,70),(2.5,16),(3.0,4),(4.6,-14),(6.4,10),(7.4,-10),(8.6,0),(9.0,10),(10.5,-500),(10.75,-486),(11.125,-490),(11.25,-508),(11.75,-338),(12.375,-332),(13.125,-328),(13.5,-332),(13.625,-344),(13.875,-336),(14.75,-336),(15.0,CX),(17.0,CX),(18.3,-190,sink),(19.2,-60),(20.6,-6),(21.4,0)])
-    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.75,790),(12.375,792),(12.625,776),(13.125,776),(13.25,788),(13.5,790),(13.875,786),(14.75,786),(15.0,CY),(17.0,CY),(18.3,-60,sink),(19.2,20),(20.6,4),(21.4,0)]); cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
+    cx=keys(p,[(0.5,190),(1.75,70),(2.5,16),(3.0,4),(4.6,-14),(6.4,10),(7.4,-10),(8.6,0),(9.0,10),(10.5,-500),(10.75,-486),(11.125,-490),(11.25,-508),(11.75,-314),(12.375,-306),(13.125,-304),(13.5,-306),(13.625,-330),(13.875,-336),(14.75,-336),(15.0,CX),(17.0,CX),(18.3,-190,sink),(19.2,-60),(20.6,-6),(21.4,0)])
+    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.75,798),(12.375,802),(12.625,786),(13.125,786),(13.25,798),(13.5,801),(13.875,786),(14.75,786),(15.0,CY),(17.0,CY),(18.3,-60,sink),(19.2,20),(20.6,4),(21.4,0)]); cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
     rot=keys(p,[(0.5,204),(1.75,170),(2.5,184),(3.0,192),(3.5,104,ease_out),(4.25,14),(4.75,-17),(5.5,6),(6.0,8),(6.75,-9),(7.375,-7),(8.0,9),(8.625,7),(9.0,-6),(9.5,30),(10.4,26),(10.75,7),(11.125,7),(11.25,-3),(11.75,17),(12.375,18),(12.5,9),(13.125,8),(13.25,17),(13.5,17),(13.875,13),(14.75,13),(15.0,ROT0),(17.0,ROT0),(17.125,8),(17.25,20),(17.5,6),(18.1,14),(19.4,34),(21.4,64)])
     h=keys(p,[(0,FH),(8.8,FH),(9.75,FH*1.13),(10.75,FH),(14.75,FH),(15.0,SH),(17.0,SH),(18.3,330),(19.5,225),(20.7,150),(21.4,26)])
     turn=360*ease_io(prog(p,T0,T0+1),1.35) if p<T0+1 else 0.; rot-=turn; r=math.radians(rot); of=keys(p,[(16.875,0),(17.0,6),(17.125,34),(17.25,62),(18.4,62),(18.9,0)])*h/SH; return cx-math.sin(r)*of,cy+math.cos(r)*of,rot,h,turn,(cx,cy)

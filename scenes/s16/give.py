@@ -40,9 +40,14 @@ def at_rest(P):
     """where the hollow of the hand is in the pose GIVE"""
     if 'g' not in _g: _g['g']=palm(P.solve(*PLACE,pose(23.),False,0,1.,0,5,0))
     return _g['g']
+HINGE=(.40,.045)      # the round head of the Compass in its picture
+def stand(p): return pick(p,[(0,-107.),(22.75,-142.),(22.875,-170.)])      # it lies on the palm; when he holds it out it rises on its round head, towards the eye: the hand below stays free to see
+def hinge_off(size,a,k):
+    r=math.radians(a); dx,dy=(HINGE[0]-.42)*size[0]*k,(HINGE[1]-.45)*size[1]*k; return np.array([math.cos(r)*dx-math.sin(r)*dy,math.sin(r)*dx+math.cos(r)*dy])
+FLY=[(0.,(0.,0.,-170.)),(.45,(6.,-44.,-160.)),(1.0,(70.,-178.,-84.)),(1.55,(190.,-400.,-24.)),(2.05,(290.,-720.,-4.))]      # after it has left the hand: how far, which way up (the eye follows tl.comp_path, the same way)
 def compass_matrix(s,size,P,M):
     """on the palm it moves with the hand (8 poses a second); in the air it is smooth"""
-    w,h=size; x,y,a=tl.comp_path(max(s,tl.LEAVE)); q=at_rest(P)
-    if s<tl.LEAVE: x,y=palm(M)+np.array([-19.,-50.])
-    else: k=max(0.,1-(s-tl.LEAVE)/.45); x+=(q[0]-19-tl.PALM[0])*k; y+=(q[1]-50-tl.PALM[1])*k
-    k=.86*PLACE[2]/3130*1.06; r=math.radians(a); c,q=math.cos(r)*k,math.sin(r)*k; px,py=w*.42,h*.45; return np.array([[c,-q,x-(c*px-q*py)],[q,c,y-(q*px+c*py)],[0,0,1.]])
+    w,h=size; k=.86*PLACE[2]/3130*1.06; p=math.floor(s*8+1e-6)/8; lift=np.array([4.,-20.])
+    if s<tl.LEAVE: a=stand(p); x,y=palm(M)+lift-hinge_off(size,a,k)
+    else: q=at_rest(P)+lift-hinge_off(size,stand(23.),k); dx,dy,a=(float(v) for v in tl.spline(s-tl.LEAVE,FLY)); x,y=q[0]+dx,q[1]+dy
+    r=math.radians(a); c,q=math.cos(r)*k,math.sin(r)*k; px,py=w*.42,h*.45; return np.array([[c,-q,x-(c*px-q*py)],[q,c,y-(q*px+c*py)],[0,0,1.]])

@@ -1,6 +1,6 @@
 """s18 THE MENDING. 28 s. Out, sewn, awkward; then the thread runs on and becomes the whole border, and everybody gets a place in it. See NOTES.md
  Two coordinate systems share one camera: PAGE units (kit/page.py, frame centre = 0,0) and s17's own units (hole centre = 0,0): page = H + F*w."""
-import sys,os,math,importlib.util
+import sys,os,math,json,copy,importlib.util
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from kit import *
 from kit.motion import clamp,smooth
@@ -22,7 +22,7 @@ LINE=(10.9,11.9); UP=12.0; IN=12.625; LEAP=15.625; SHELL=16.0; SEAT=16.5        
 CUT1,CUT2=AC.CUT1,AC.CUT2                                                              # the way round the page is told in three close shots; both cuts are on the growing tip
 def _clock(kn):
     t=np.arange(-1.,34.,1/240.); v=np.interp(t,[a for a,_ in kn],[b for _,b in kn]); h=np.hanning(97); h/=h.sum(); return t,np.convolve(np.pad(v,48,mode='reflect',reflect_type='odd'),h,'valid')
-_cA=_clock([(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(17.15,13.15),(18.5,13.6),(34.,20.)]); _cB=_clock([(-1.,16.02-1.1*19.5),(19.4,17.01),(20.,17.2),(34.,20.)]); _cC=_clock([(-1.,18.52-.36*21.),(21.4,19.024),(22.0,19.62),(22.45,20.45),(22.95,20.95),(34.,32.)])
+_cA=_clock([(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(17.15,13.15),(18.5,13.6),(34.,20.)]); _cB=_clock([(-1.,16.02-1.1*19.5),(19.4,17.01),(20.,17.2),(34.,20.)]); _cC=_clock([(-1.,18.72-.38*21.),(21.4,19.252),(21.9,19.76),(22.3,20.27),(22.6,20.6),(22.95,20.95),(34.,32.)])
 def warp(t):
     """film time -> the inner clock of the vine. It nearly stops while he chooses; the three close shots (16.2-18.5 lower left, -20 top, -22.95 right and home to the seam) each see their own stretch of the way; exactly 2 s behind from 22.95 to the end"""
     return float(t) if t<11.25 else float(t)-2. if t>22.95 else float(np.interp(t,*(_cA if t<CUT1 else _cB if t<CUT2 else _cC)))
@@ -43,9 +43,9 @@ def camera(S,t):
     """film time"""
     if t<=RUN: return camera0(S,t)
     lin=lambda u:u
-    if t<CUT1: return _go(t,[(RUN,HX-200,HY+62,1.58),(12.15,-70,316,.598,smoother),(12.7,-60,318,.60,lin),(14.3,-22,324,.672,smooth),(15.4,-36,332,.69,smooth),(15.95,-90,350,.68,smooth),(17.0,-930,836,1.84,smoother),(17.75,-1090,834,1.94,smooth),(CUT1,-1100,806,2.02,lin)])          # with the little ones to the lower left corner
-    if t<CUT2: return _go(t,[(CUT1,-110,-770,1.76),(19.45,352,-762,1.86,smooth),(CUT2,392,-758,1.92,lin)])                 # along the top with the tip
-    return _go(t,[(CUT2,1196,322,2.16),(21.4,1202,330,2.20,lin),(22.15,838,918,1.98,smoother),(22.85,812,920,2.02,lin),(23.75,-10,0,.955,smoother),(24.6,-40,20,1.0,smooth),(25.7,-150,96,1.36,smoother),(OUT+2.,-150,96,1.40,lin),(REST+2.,0,PAGE_DY,.4655,smoother),(DUR,0,PAGE_DY,.4655)])          # down the right side, home to the seam, and out to the picture
+    if t<CUT1: return _go(t,[(RUN,HX-200,HY+62,1.58),(12.15,-70,316,.598,smoother),(12.7,-60,318,.60,lin),(14.3,-22,324,.672,smooth),(15.4,-36,332,.69,smooth),(15.95,-90,350,.68,smooth),(17.0,-968,812,1.90,smoother),(17.75,-1122,802,2.06,smooth),(CUT1,-1134,794,2.12,lin)])          # with the little ones to the lower left corner
+    if t<CUT2: return _go(t,[(CUT1,-100,-798,2.02),(19.45,330,-796,2.06,smooth),(CUT2,372,-794,2.10,lin)])                 # along the top with the tip
+    return _go(t,[(CUT2,1232,384,2.42),(20.5,1232,376,2.43,lin),(21.125,1230,286,2.45,smooth),(21.45,1228,292,2.45,lin),(22.1,850,916,2.06,smoother),(22.85,836,916,2.12,lin),(23.75,-10,0,.955,smoother),(24.6,-40,20,1.0,smooth),(25.7,-150,96,1.36,smoother),(OUT+2.,-150,96,1.40,lin),(REST+2.,0,PAGE_DY,.4655,smoother),(DUR,0,PAGE_DY,.4655)])          # down the right side, home to the seam, and out to the picture
 def camera0(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.85,W0),(1.9,(HX-150,HY-40,.90),e),(2.8,(HX-240,HY-6,1.10),e),(3.25,(HX-238,HY-8,1.105),lin),(3.9,(HX-130,HY-50,1.06),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(6.95,(HX-104,HY-20,1.16),ease_out),(7.55,(HX-120,HY-84,.86),e),(8.25,(HX-119,HY-85,.852),lin),(8.95,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
@@ -214,7 +214,11 @@ def crowdface(k,p):
     if 7.5<=p<HOLD[1]: return dict(rabbitA='happy',rabbitB='happy',cat='happy',oni='happy',worrier='relief',giant='happy',sewer='happy',stocking='happy',laundry='happy',whome='happy',sulker='peek',cock='calm',dog='calm',green='left',halo='right').get(k,'calm')
     if k=='rabbitA' and p<2.: return pick(p,[(0,'shock'),(.875,'happy')])
     if k=='whome' and p<5.: return pick(p,[(0,'innocent'),(2.5,'who'),(3.0,'shock'),(3.25,'happy')])
-    A=dict(oni=[(0,'happy'),(7.0,'shock'),(7.5,'happy'),(8.0,'left'),(8.5,'right'),(9.0,'calm')],cat=[(0,'happy'),(7.,'shock'),(7.5,'calm'),(8.375,'us'),(9.3,'shock')],rabbitA=[(0,'shock'),(3.0,'calm'),(7.,'front_shock'),(7.5,'front_happy'),(8.25,'front'),(8.625,'front_blink'),(8.75,'front'),(9.375,'calm')],rabbitB=[(0,'shock'),(3,'calm'),(8.125,'us'),(8.875,'blink'),(9.0,'us')],worrier=[(0,'shock'),(3.2,'worry'),(6.75,'shut'),(7.5,'peek'),(8.0,'relief'),(8.5,'worry')],giant=[(0,'shock'),(3,'shy'),(7,'shock'),(7.5,'happy'),(8.25,'shy')],sewer=[(0,'happy'),(3.0,'concentrate'),(SNAP,'shock'),(7.5,'happy'),(8.5,'worry')],stocking=[(0,'happy'),(3.0,'effort'),(SNAP,'shock'),(7.5,'happy'),(8.625,'worry')],laundry=[(0,'worry'),(3.,'tired'),(7,'shock'),(7.5,'happy'),(8.375,'tired')],whome=[(0,'shock'),(3,'innocent'),(7,'shock'),(7.5,'happy'),(8.25,'who'),(9.,'innocent')],sulker=[(0,'shock'),(3,'sulk'),(7.,'peek'),(7.5,'sulk')],cock=[(0,'shock'),(3,'calm'),(8.5,'us'),(9.2,'calm')],dog=[(0,'calm'),(8.2,'us'),(8.8,'blink'),(8.95,'us')],green=[(0,'fwd'),(3,'down'),(7.5,'left'),(8.5,'right'),(9.3,'down')],halo=[(0,'fwd'),(3,'down'),(7.6,'right'),(8.4,'blink'),(8.5,'right')]); r=A.get(k); return pick(p,r) if r else 'calm'
+    A=dict(oni=[(0,'happy'),(7.0,'shock'),(7.5,'happy'),(8.0,'left'),(8.5,'right'),(9.0,'calm')],cat=[(0,'happy'),(7.,'shock'),(7.5,'calm'),(8.375,'us'),(9.3,'shock')],rabbitA=[(0,'shock'),(3.0,'calm'),(7.,'front_shock'),(7.5,'front_happy'),(8.25,'front'),(8.625,'front_blink'),(8.75,'front'),(9.375,'calm')],rabbitB=[(0,'shock'),(3,'calm'),(8.125,'us'),(8.875,'blink'),(9.0,'us')],worrier=[(0,'shock'),(3.2,'worry'),(6.75,'shut'),(7.5,'peek'),(8.0,'relief'),(8.5,'worry')],giant=[(0,'shock'),(3,'shy'),(7,'shock'),(7.5,'happy'),(8.25,'shy')],sewer=[(0,'happy'),(3.0,'concentrate'),(SNAP,'shock'),(7.5,'happy'),(8.5,'worry')],stocking=[(0,'happy'),(3.0,'effort'),(SNAP,'shock'),(7.5,'happy'),(8.625,'worry')],laundry=[(0,'worry'),(3.,'tired'),(7,'shock'),(7.5,'happy'),(8.375,'tired')],whome=[(0,'shock'),(3,'innocent'),(7,'shock'),(7.5,'happy'),(8.25,'who'),(9.,'innocent')],sulker=[(0,'shock'),(3,'sulk'),(7.,'peek'),(7.5,'sulk')],cock=[(0,'shock'),(3,'calm'),(8.5,'us'),(9.2,'calm')],dog=[(0,'calm'),(8.2,'us'),(8.8,'blink'),(8.95,'us')],green=[(0,'fwd'),(3,'down'),(7.5,'left'),(8.5,'right'),(9.3,'down')],halo=[(0,'fwd'),(3,'down'),(7.6,'right'),(8.4,'blink'),(8.5,'right')]); r=A.get(k); return pick(p,r+REACT.get(k,[])) if r else 'calm'
+# they are with him: the first leaf (9.95), the golden line (11), he stands in the picture (12.625), nobody there (14.125), his hand comes down to them (15), the leap (15.625), the landing (16)
+REACT=dict(oni=[(9.75,'left'),(10.0,'shock'),(10.5,'happy'),(11.0,'up'),(14.25,'left'),(15.0,'happy'),(15.625,'up'),(16.0,'happy')],cat=[(10.125,'happy'),(10.875,'calm'),(11.25,'shock'),(12.0,'calm'),(12.75,'us'),(13.5,'calm'),(15.0,'happy'),(15.625,'shock'),(16.125,'happy')],rabbitA=[(9.875,'shock'),(10.375,'happy'),(11.125,'front_shock'),(11.75,'front'),(12.625,'shock'),(13.25,'calm'),(14.5,'front'),(15.0,'happy'),(15.5,'shock')],rabbitB=[(9.875,'shock'),(10.5,'happy'),(12.5,'shock'),(13.25,'calm'),(15.0,'happy'),(15.5,'shock')],worrier=[(9.75,'peek'),(10.0,'shut'),(10.25,'peek'),(10.5,'relief'),(12.5,'shock'),(13.25,'worry'),(15.125,'relief'),(15.625,'shut'),(16.125,'relief')],
+ giant=[(10.0,'shock'),(10.5,'happy'),(11.25,'shy'),(12.625,'shock'),(13.25,'shy'),(14.25,'sad'),(15.0,'happy'),(15.625,'shock'),(16.0,'happy')],sewer=[(9.625,'worry'),(9.875,'shock'),(10.375,'happy'),(12.5,'shock'),(13.25,'worry'),(15.0,'happy'),(15.625,'shock'),(16.0,'happy')],stocking=[(9.75,'worry'),(10.0,'shock'),(10.5,'happy'),(12.625,'shock'),(13.25,'worry'),(15.0,'happy'),(15.625,'shock'),(16.125,'happy')],laundry=[(10.0,'shock'),(10.5,'happy'),(12.75,'shock'),(13.375,'tired'),(15.125,'happy'),(15.625,'shock'),(16.0,'happy')],whome=[(9.75,'who'),(10.0,'shock'),(10.5,'happy'),(11.25,'who'),(13.5,'innocent'),(15.0,'happy'),(15.5,'shock')],sulker=[(10.125,'peek'),(10.75,'sulk'),(12.75,'peek'),(14.25,'sulk'),(15.75,'shock'),(16.125,'happy')],cock=[(9.875,'shock'),(10.5,'happy'),(11.125,'calm'),(12.625,'shock'),(13.25,'calm'),(15.625,'shock'),(16.0,'happy')],dog=[(10.0,'shock'),(10.5,'happy'),(11.125,'calm'),(12.75,'us'),(13.5,'calm'),(15.625,'shock'),(16.0,'happy')],
+ green=[(10.0,'wide'),(10.75,'left'),(11.0,'up'),(12.0,'left'),(12.5,'wide'),(13.0,'left'),(14.25,'down'),(15.0,'left'),(15.625,'wide')],halo=[(9.875,'wide'),(10.75,'right'),(11.0,'up'),(12.0,'right'),(12.5,'wide'),(13.0,'right'),(14.25,'down'),(15.0,'right')])
 def drawcrowd(S,t,p,which,leave=None):
     C=S.cast; C.M.clear()
     for k,t0,(X,Y) in sorted(CROWD,key=lambda c:c[2][1]):
@@ -233,14 +237,25 @@ def drawcrowd(S,t,p,which,leave=None):
         if k=='stocking' and 2.9<p<SNAP+.4: h=heave(p); x=HX+180-66*S.cl-8*h; q=dict(head=5*h,arms=6*h,tail=-10*h); r=-8*h; sq=1-.03*h
         if k in('sewer','stocking') and SNAP<=p<7.75: i=round((p-SNAP)*8); s=1 if k=='sewer' else -1; r=s*[20,26,-6,-14,-10,-4,0,0][min(7,i)]; x=(HX-86 if s>0 else HX+106)-s*[-14,-6,18,36,46,52,54,56][min(7,i)]; y=Y-[0,8,14,4,0,0,0,0][min(7,i)]
         if k in('sewer','stocking') and p>=7.75: s=1 if k=='sewer' else -1; x=(HX-142 if s>0 else HX+162)
+        if k not in('green','halo') and 9.8<p<17.: x,y,r,sq=start(k,p,x,y,r,sq)
         C.M[k]=C.P[k].draw(x,y,W[3],t=t,pose=q,face=crowdface(k,p),flip=bool(fl),rot=r,squash=sq,seed=sum(map(ord,k))%97,jitter=.5,**fx)
+def start(k,p,x,y,r,sq):
+    """a small start at the first leaf; and when he lands on the snail the branch throws them all up, the near ones first and highest"""
+    u=p-(10.125 if abs(x-HX)>420 else 10.0); a=.6
+    if p>15.: d=abs(x+215)/1500.; u=p-(SHELL+round(d*2.6)*.125); a=1.25-.5*d
+    i=round(u*8); return (x,y,r,sq) if not 0<=i<4 else (x,y-a*(0,34,20,0)[i],r+a*(0,-5,4,0)[i]*(1 if x>HX else -1),1+a*(-.09,.07,.02,-.05)[i])
 def heave(p): return pick(p,[(0,.25),(HEAVE[0],1.),(HEAVE[0]+.25,.4),(HEAVE[1],1.2),(HEAVE[1]+.25,.6),(HEAVE[2]-.125,.2),(HEAVE[2],1.5)])
 def dm_hop(k,p): return PC.dm.hop(p,2.) if k in('rabbitA','rabbitB','cock') else dict(legL=14*math.sin(p*25),legR=-14*math.sin(p*25),armL=-20,tail=14*math.sin(p*20),wingL=10,head=-5)
 # ================================================================
 def setup(S):
-    N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); f.p={('sit','col'):P,('sit','line'):P}; f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
+    N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); realarms(S,P); f.p={('sit','col'):P,('sit','line'):P}; f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
     N.W=s17.World(S); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
-    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); S.pen=S.tex('assets/cut/s18/pen.png'); q='assets/plates/s17/vellum_plain.png'; S.plain=S.tex(q) if os.path.exists(q) else S.N.W.plate
+    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); S.pen=S.tex('assets/cut/s18/pen.png'); q='assets/plates/s18/vellum_healed.png'; S.plain=S.tex(q) if os.path.exists(q) else S.N.W.plate
+def realarms(S,P):
+    """the seated one of s17 gets the arms he has in the whole film (docs/cast/FOOL.md, 01:24): fitted sleeve, gold cuff, the hand at the end of the arm"""
+    m='../../fool/motley/'; r=json.load(open('assets/cut/fool/motley/rig.json'))['parts']; q=P.parts=copy.deepcopy(P.parts); g=lambda n,z,**k: q.__setitem__(n,dict({a:b for a,b in r[n].items() if a in('pivot','parent','at','scale','rest')},img=m+r[n]['img'],z=z,**k))
+    q['armL'].update(img=m+r['armL']['img'],pivot=[265.,82.]); q['armR'].update(img=m+r['armR']['img'],pivot=[82.,71.]); g('foreL',9.6); g('handL',9.7); g('foreR',9.2); g('handR',9.4); g('tasA',9.5); g('tasB',9.1)
+    for n in('armL','armR','foreL','handL','foreR','handR','tasA','tasB'): S.tex(os.path.join(P.dir,q[n]['img']))
 def PC_pagekit(S):
     from kit import page as KP; return KP._P(S)
 OFFSTAGE=21.95; LEAVE=dict(whome=15.875)          # inner time; film time
@@ -295,8 +310,8 @@ def opening(S,t,p,c):
     if 7.5<=p<HOLD[1]: S.sprite_m('assets/cut/fool/motley/foreR_open.png',S.handM,edge=.85,**fx)          # his hand lies ON the seam
     pagecam(S,c); drawcrowd(S,t,p,[k for k,t0,_ in CROWD if p>=t0 and not inhole(k,p) and k in hand])
     # the thread between the seam, the Fool's hands and the Marotte
-    wcam(S,c); F_=N.F; h1=F_.pt(M,'sit','foreL',900,1885); h2=F_.pt(M,'sit','handR',1612,1560); w=10.5
-    if p<GO: s17.silk(_Silk(N,M),t17,29.,None,m0)
+    wcam(S,c); F_=N.F; h1=F_.p['sit','col'].point(M,'handL',84,112); h2=F_.p['sit','col'].point(M,'handR',80,112); w=10.5
+    if p<GO: taut(S,t17,N.M.point(N.mM,'coil',122,150),h1,h2)
     elif p<RUN-.2 or p<WOB: 
         if mar is not None and p<WOB: pagecam(S,c); S.mm=drawmar(S,t,p,mar); carry(S,p); a=S.N.M.point(S.mm,'coil',122,150); a=((a[0]-HX)/F,(a[1]-HY)/F); wcam(S,c); loose(S,t,p,a,h1,h2,e,w)
     if .75<=t<WOB+2 and t>1.5: pagecam(S,c); u=smoother(prog(t,1.55,3.2)); x,y=lerp(HX+22,HX+222,u),lerp(HY-80,HY-262,u)+9*math.sin(t*1.7); outsider(S,t-25.,x,y-60*math.sin(3.14*u),lerp(7,36,u),open=1.,opacity=lerp(.85,1,u))
@@ -307,10 +322,10 @@ class Few(NS):
     def sprite(s,img,*a,**k):
         n=os.path.basename(str(img)).replace('bust_','')
         if not any(n.startswith(g) for g in s._gone): object.__getattribute__(s,'_S').sprite(img,*a,**k)
-class _Silk:
-    """what s17.silk() wants to find on its stage"""
-    def __init__(s,N,M): s.N=N; s.F=N.F; s.F.M=M; s.M=N.M; s.mM=N.mM
-    def __getattr__(s,k): return getattr(s.N,k)
+def taut(S,t,a,h1,h2):
+    """the thread as s17 leaves it: from the stick to his left hand, across to the right one, and its loose end in the wind"""
+    vib=15*math.exp(-(t-28.375)*7)*math.cos((t-28.375)*62); wv=s17.wind(t); P=[a]+[(lerp(a[0],h1[0],v),lerp(a[1],h1[1],v)+vib*math.sin(math.pi*v)) for v in(.17,.33,.5,.67,.83)]+[h1]+[(lerp(h1[0],h2[0],v),lerp(h1[1],h2[1],v)) for v in(.33,.66)]+[h2]
+    thread(S,P+[(h2[0]+L*.98,h2[1]-10*L/90+(9+4*wv)*math.sin(L*.045-t*5.5)*L/110) for L in(24,48,72,96,120,146)],width=9.,shadow=.42)
 def loose(S,t,p,a,h1,h2,e,w):
     mid=lambda q,r,s:((q[0]+r[0])/2,(q[1]+r[1])/2+s)
     if p<LACE: b=0.; n_=mid(a,h1,60-b*1.15); n_=(n_[0]-b*.95,n_[1])          # swings round behind his cap, not across his face
@@ -363,12 +378,15 @@ def later(S,t,p,c):
     if m and p>=RUN: drawmar(S,t,p,m)
 BIG=960.; SMALL=510.
 class LookUp:
-    """scene 19's Fool, but in the last wide shot he looks up at the picture for a moment"""
-    def __init__(s,P,t): s.P=P; s.p=step(t); s.on=25.75<=s.p<27.375
+    """scene 19's Fool, but in the last wide shot he puts his head back and looks up at the picture, from 27.75 to 29.75"""
+    OLD='292,432' in open('scenes/s19/margin.py',encoding='utf-8').read()          # where the brush was held before he had his real forearms
+    def __init__(s,P,t): s.P=P; s.p=step(t); s.on=25.75<=s.p<27.75
     def __getattr__(s,k): return getattr(s.P,k)
     def draw(s,x,y,h,pose=None,face='calm',swap=None,**k):
-        if s.on: pose={**pose,'head':(pick(s.p,[(0,8),(25.875,17),(26.0,14)])+1.5*math.sin(s.p*1.9),0,0),'crest':-12.,'torso':(-3,0,0)}; face=pick(s.p,[(0,'wonder'),(26.5,'blink'),(26.625,'happy')]); swap=dict(eyes='up') if face=='wonder' else {}
-        return s.P.draw(x,y,h,pose=pose,face=face,swap=swap or {},**k)
+        if s.on: pose={**pose,'head':(pick(s.p,[(0,12),(25.875,25),(26.0,22),(27.5,24),(27.625,14)])+1.5*math.sin(s.p*1.9),0,0),'crest':-14.,'torso':(-6,0,0)}; face=pick(s.p,[(0,'wonder'),(26.75,'blink'),(26.875,'delight')]); swap=dict(eyes='up',brows='up') if face!='blink' else {}
+        M=s.P.draw(x,y,h,pose=pose,face=face,swap=swap or {},**k)
+        if s.OLD and 'handL' in M: M=dict(M); a=s.P.parts['handL']['at']; M['foreL']=M['foreL']@mat(a[0]-292,a[1]-432)          # the brush goes into the hand
+        return M
 CRAWL=(10.875,13.625,-930.,-205.,9)
 def snail(S,r):
     """the snail of scene 19 comes crawling along the branch, behind the others, and stops on its spot; it looks up at him; he lands on it"""

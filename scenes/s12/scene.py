@@ -12,7 +12,7 @@ A='assets/cut/s12/'; PL='assets/plates/s12/'
 STOP,TURN,RISE=10.25,12.0,13.375    # they have all come; his circle runs over them, from 12.0 on, and they turn to blank paper; it rises
 FA,FB=10.25,11.875                  # the closer shot of the Fool on his tower: he lifts the Compass
 GA,GB=13.5,17.5                  # the same shot again: nobody looks at him any more; the blue rises behind him and he does not see it. Then he does: he turns round, looks up, and we draw back with his eyes
-EDGE,OVER,UP=15.75,15.875,16.25     # he turns: one narrow pose; from behind, his face over the shoulder; from behind, the head laid back
+EDGE,OVER,UP=15.75,15.875,16.375     # he turns: one narrow pose; from behind, his face over the shoulder; from behind, the head laid back
 PULL=16.375
 CAST=('oni','red_one','cloak_one','rake_dog','mask_lady','tengu_toy','nurikabe','lantern','div','simurgh','persian_wings','elephant_blue','elephant_pink','lord_plain','lord_jaguar','lord_feather','borgia_earth','ethiopian_green','ethiopian_halo','nasca_dancer','paracas_flyer')
 def setup(S):
@@ -104,7 +104,7 @@ def foldpage(S,t,p):
     if p>=14: S.foldb.draw(FX,FY,FH,1.,z=520); return
     for i in range(5):
         c=FX+w*(i+.5); sx,bk=turned(p,tturn(c,FY+FH*.5)); F=S.foldb if bk else S.fold; yy=FY+FH*(.5+.02*i); S.sprite(F.p[i],c,yy,h=FH,sx=sx,z=520,shadow=.3)
-LORDS=[('lord_jaguar',5.125,(-690,-118),-590,262,1),('lord_feather',5.625,(-440,-118),-392,268,2),('borgia_earth',6.125,(-200,-150),-205,226,3),('lord_plain',6.625,(235,-112),318,262,4),('nasca_dancer',7.125,(440,-150),560,250,5)]
+LORDS=[('lord_jaguar',5.125,(-690,-292),-590,262,1),('lord_feather',5.625,(-440,-292),-392,268,2),('borgia_earth',6.125,(-200,-288),-205,226,3),('lord_plain',6.625,(235,-292),318,262,4),('nasca_dancer',7.125,(440,-150),560,250,5)]
 def tierB(S,t,p):
     if p<4.75: return
     dy=keys(t,[(4.75,340),(5.5,0)],ease=smoother); tn=night(t); fb=tuple(a*b for a,b in zip(BACK['M'],tn)); W_=S.tex(PL+'stripB.png').size[0]*.86; S.W.wash(p,0,W_,YB+70,lambda q,c,first:S.sprite(PL+'stripB.png',0,YB-10+dy,anchor=(.5,0),scale=.86,z=ZB,tint=tn,flat=.62*q,flatcol=fb,sat=1-.5*q,crop=c,**(dict(shadow=.4,shadow_off=(0,-6),shadow_blur=14) if first else {})))
@@ -158,8 +158,8 @@ q_=lambda **k:k
 PROUD=q_(root=(-2,0,0),torso=-4,head=-8,armL=26,foreL=12,armR=-52,foreR=-44,h_compass=60,crest=10)
 PROUD2=q_(root=(3,0,0),torso=4,head=10,armL=20,foreL=8,armR=-56,foreR=-40,h_compass=60,crest=-8)
 WIND=q_(root=(6,0,3,1.03,.96),torso=9,head=6,armL=44,foreL=42,armR=30,foreR=20,h_compass=30,crest=-22,earL=12,earR=-12)
-LIFT=q_(root=(-5,0,-3,.985,1.05),torso=-7,head=-13,armL=14,foreL=8,armR=-142,foreR=-12,h_compass=50,crest=24,earL=-14,earR=14)
-LIFT2=q_(root=(-3,0,0),torso=-4,head=-10,armL=18,foreL=10,armR=-134,foreR=-14,h_compass=48,crest=14)
+LIFT=q_(root=(-5,0,-3,.985,1.05),torso=-7,head=-13,armL=14,foreL=8,armR=-106,foreR=4,h_compass=0,crest=24,earL=-14,earR=14)
+LIFT2=q_(root=(-3,0,0),torso=-4,head=-10,armL=18,foreL=10,armR=-100,foreR=2,h_compass=0,crest=14)
 SINK=q_(root=(0,0,0),torso=0,head=-6,armL=18,foreL=10,armR=-92,foreR=-30,h_compass=56,crest=6)
 LOOKL=q_(root=(-3,0,0),torso=-5,head=-13,armL=16,foreL=10,armR=-52,foreR=-34,h_compass=66,crest=-14)
 LOOKR=q_(root=(4,0,0),torso=5,head=15,armL=16,foreL=10,armR=-28,foreR=-24,h_compass=70,crest=14)
@@ -181,7 +181,7 @@ MOOD=[(0,('smug',{})),(4.,('delight',{})),(7.,('smug',{})),(10.25,('smug',dict(e
 def fool_at(p):
     """pose, face, swap, groups. He faces screen left; the Compass is in his right hand (screen right)"""
     q=dict(pick(p,ACTS)); f,sw=pick(p,MOOD); sh=('robe','crown','compass') if p<RB else ('crown','compass')
-    if 13.75<=p<15.375: sh=sh+('openL',)
+    if 13.75<=p<LIFT0: sh=sh+('openL',)                      # from the moment he reaches out to her his left hand stays open
     if p<4.7: q=add(q,dict(head=2*math.sin(p*2.6)))
     elif p<10.25: q=add(q,dict(head=5*math.sin(p*2.1),armL=6*math.sin(p*3.1),torso=2*math.sin(p*1.7))) # he receives them, one people after another
     return q,f,sw,sh
@@ -192,7 +192,7 @@ def behind(S,p):
     if p<UP: k=p>=16.0; return dict(root=(-3,0,0,1.,1.),torso=-3,head=(31 if k else 15,0,6),armL=22 if k else 14,foreL=12,armR=-34 if k else -24,foreR=-24,h_compass=64,crest=20 if k else 4),S.foolo,'wonder',dict(eyes='up' if k else 'right',mouth='o')
     if RB<=p<19.5: # the robe goes: he looks after it over his shoulder, then at himself
         return pick(p,[(RB,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(3,0,3,1.02,.98),torso=4,head=(-16,0,8),armL=34,foreL=22,armR=-32,foreR=-20,h_compass=68,crest=-20)),(19.125,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(1,0,4,1.01,.985),torso=2,head=(-24,0,12),armL=14,foreL=26,armR=-13,foreR=-8,h_compass=75,crest=-26))]),S.foolo,'shock',pick(p,[(RB,dict(eyes='down')),(19.125,dict(eyes='down',brows='sad',mouth='wobble'))])
-    b=keys(p,[(UP,.45),(16.5,.8),(17.0,1.)]); low=p>=RB
+    b=keys(p,[(UP,.6),(16.5,.8),(17.0,1.)]); low=p>=RB
     q=dict(root=(-2*b,0,2*b),torso=-3*b,head=(4,0,8+12*b,1.26,1.10-.10*b),armL=20-9*b,foreL=6,armR=-34+22*b,foreR=-22+15*b,h_compass=66+9*b); c=back['crown']; q['crown']=(-4,0,10+44*b,1.,1.+.06*b); q['crest']=(14*b,0,40*b)
     if low: q=add(q,dict(armL=6,armR=-4,legL=-8,shinL=6,legR=9,shinR=-7))
     return q,S.foolb,None,{}
@@ -201,6 +201,7 @@ def tower(S,t,p):
     S.sprite(A+'ftower_back.png',TX,y0,**f); q,face,sw,sh=fool_at(p); P=S.fool; turn=p>=EDGE; pf={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)}; fo=dict(tint=tuple(c*(1.+.10*smooth(prog(t,18.3,18.6))) for c in night(t,.10)))
     if turn:                                                    # he notices last. From here on we see him from behind, as small as we are
         q,P,face,sw=behind(S,p)
+    if 'openL' in sh: q.setdefault('foreLo',q.get('foreL',0))
     up=dx=0
     if p>=LIFT0:                                              # he falls upwards, feet first, as he comes into the next scene
         P=S.fool; fo['tint']=(1.12,1.10,1.06); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,0),(22.125,-34),(22.25,-70),(22.5,-116),(22.75,-150),(23.0,-168),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,3),(22.125,28),(22.25,68),(22.5,206),(22.75,352),(23.0,478),(23.25,601),(23.5,644),(23.75,600),(24.0,470)],ease=lambda u:u); dx=keys(p,[(LIFT0,0),(22.125,-8),(22.5,-40),(22.875,-26),(23.25,8),(23.6,14)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.375,('wonder',{}))])
@@ -300,7 +301,7 @@ def roll(c,r):
 SILK=(1.03,.95,.80)
 def czoom(t): return ramp(t,22.0,24.1,0,900,ease_in)
 def draw(S,t):
-    p=step(t); x,y,zm=camera(t); cz=czoom(t); S.camera(x,y,cz,zm)
+    p=step(t); x,y,zm=camera(t); cz=czoom(t); S.camera(x,y,cz,zm); S.W._dt=None; S.W.t0,S.W.radius,S.W.centre=FB,RT,RC
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=SILK); c=smooth(prog(zm,1.4,1.9))
     if c>0 and t<9: S.sprite(PL+'silk.jpg',-380,60,w=1180,z=880,tint=SILK,opacity=c)
     if GA<=t<17. or FA<=t<FB: S.sprite(PL+'silk.jpg',-135,-60,w=1520,z=880,tint=SILK)

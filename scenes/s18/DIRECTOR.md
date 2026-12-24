@@ -27,3 +27,6 @@ Standing alone in the frame, the leap, the hand in the hole, the daisy in the se
 
 FROM THE DIRECTOR, 04:35.
 MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.
+
+FROM THE DIRECTOR, 04:49.
+MUST, before anything else: in the final of 01:26 the hole stays OPEN and black behind the stitches (11.5 s, and still at 28.5 s on the finished page). The sewing must CLOSE it, as in the version of 00:34 (history/s18, 7.5 s to 9 s): the thread pulls the two edges together until only a puckered seam with the red zigzag and the daisy is left, no black at all from about 7.5 s to the end of the scene. This is what the ending means: the wound is mended and stays visible as a seam. Probably the hole now comes live from scene 17; take your own closing back. The seam on your last page must be the one scene 19 shows.

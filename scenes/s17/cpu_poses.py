@@ -20,7 +20,7 @@ def frame(p,box,W):
     o=X.fool(p,p); m=X.marotte(p); v=o['view']; kind='col' if X.tau(p)>.5 else 'line'; P=F.p[v,kind]; M=F.M=F.solve(v,o['pose'],p,flip=o['flip']); hid=set(NOSL)|(ARMS-set(o['arms']) if o['arms'] else set())
     if v=='back': hid|=set(FRONTHEAD+(() if o['up'] else ('cape',)) if o['head']=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if o['up'] else 'armUp'}
     its=sorted([(o['zo'].get(n,q.get('z',0)) if n!='crest' else (17 if v=='back' and o['head']=='hood' else 11.9),n) for n,q in P.parts.items() if n not in hid]); lap=m and m[6]=='lap'
-    if o['held'] or o['crown']: its=sorted(its+[(o['zo'].get('crown',16.5 if o['worn'] else 8.9) if v=='turn' else 17.6 if o['held'] else 16.5,'CROWN')])
+    if o['held'] or o['crown']: its=sorted(its+[(o['zo'].get('crown',16.5),'CROWN')])
     if lap: its=[i for i in its if not 9.15<=i[0]<=9.7]+[(0,'MAR')]+[i for i in its if 9.15<=i[0]<=9.7]
     elif m: its=its+[(0,'MAR')]
     class SS:
@@ -32,9 +32,7 @@ def frame(p,box,W):
                 g=r[k]; f=g.get('faces',{}); (None if k=='thread' and p>=26.625 else comp(im,os.path.join(X_M.dir,f.get(m[5],g['img']) if f else g['img']),T@mm[k]))
             continue
         if n=='CROWN':
-            if v=='turn' and not o['worn']: oo=F.orig(v)['armH']; mm=M['armH']@X.crownhold(oo)
-            elif o['held']: oo=F.orig('back')['armUp']; mm=M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]])
-            else: mm=M['neck']@np.array([[.784,0,1138-4-1131-.80*259],[0,.80,1040-4-1036-.80*382-318],[0,0,1.]])
+            mm=X.crownworn(M) if not o['held'] else X.crownin(F.palm(M,v,'handL'),F.tilt)
             comp(im,A+'crown_line.png',T@mm); continue
         if n=='crest': crest(im,kind,T@M[n],o['c'],o['lag'],o['head'],o['cflip'],z); continue
         q=P.parts[n]; f=q.get('faces',{}); i=f.get(o['swap'].get(n),q['img']) if f else q['img']; comp(im,os.path.join(P.dir,i),T@M[n])

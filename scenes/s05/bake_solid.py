@@ -21,8 +21,8 @@ def fool():
             tan=A(.13,.055,.025)*(1-u)+A(.68,.36,.115)*u; skin=ss(.47,.36,hu)*ss(.05,.12,R-B)
             if n=='head':
                 y,x=np.mgrid[0:h,0:w]; e=((x-368)/350.)**2+((y-640)/450.)**2; skin=ss(1.04,.94,e)
-            elif n=='handR': skin=skin*0+1
-            elif n!='foreL': skin=skin*0
+            elif n in('handR','handL'): skin=skin*0+1
+            else: skin=skin*0
             sk=np.clip((c-.5)*1.22+.44,0,1)*A(.97,.88,.80); w3=warm[...,None]; q=c*(1-w3)+(tan*(1-skin[...,None])+sk*skin[...,None])*w3
             bb=bl(blue*m,24*h/600)/np.maximum(bl(m,24*h/600),.05); worn=np.maximum(ss(.30,.48,bb)*ss(.46,.34,s),ss(.60,.80,bb))*warm*(1-skin); wv=A(.20,.45,.60)*(.55+.55*l[...,None]); q=q*(1-worn[...,None])+wv*worn[...,None]
             d=blue[...,None]; q=q*(1-d)+np.clip(q*A(.72,.86,.98)*(1.06),0,1)*d

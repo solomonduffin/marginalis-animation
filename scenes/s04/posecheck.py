@@ -14,7 +14,8 @@ class Fake:
         while sc<.5 and min(a.shape[:2])>3: a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); A=A@np.diag([2,2,1.]); sc*=2
         b=cv2.warpAffine(a,A[:2],(s.im.shape[1],s.im.shape[0]),flags=cv2.INTER_LINEAR); s.im=s.im*(1-b[...,3:])+b[...,:3]
 def shot(t,w=380,h=420,k=1.75):
-    S=Fake(w,h,k,0,0); S.fool=Puppet(S,m.C+'motley'); m.paths(S); f=dict(m.fool_state(t)); x,y,pose,flip=[f.pop(q) for q in('x','y','pose','flip')]; f.setdefault('show',('marotte',)); sq=f.get('squash',1.); S.cx,S.cy=x,(449 if t<5.5 else y)-88; gy=y
+    S=Fake(w,h,k,0,0); S.fool=Puppet(S,m.C+'motley_w'); m.paths(S); f=dict(m.fool_state(t)); x,y,pose,flip=[f.pop(q) for q in('x','y','pose','flip')]; f.setdefault('show',('marotte',)); sq=f.get('squash',1.); S.cx,S.cy=x,(449 if t<5.5 else y)-88; gy=y
+    q=m.step(t); o=5.625<=t<m.T0 or 8.5<=q<10.375; f['show']=tuple(f['show'])+(('openL',) if o else ('openS',) if 10.375<=q<18.125 else ()); pose=dict(pose,foreLo=pose.get('foreL',0))
     if f.pop('flat',False): pose=m.flatpose(pose); f['show']=tuple(f['show'])+('flat',); y=y+1-(max(v[1] for g in m.soles(S,pose,flip,x,y,sq) for v in g)-y); cv2.line(S.im,(0,int(h/2+k*(gy-S.cy))),(w,int(h/2+k*(gy-S.cy))),(.1,.1,.1),1)
     S.fool.draw(x,y,m.FH,t=t,pose=pose,flip=flip,seed=4,**f); o=np.ascontiguousarray((S.im.clip(0,1)*255).astype(np.uint8)); cv2.putText(o,f'{t:.3f} x{x:.0f}',(4,14),0,.45,(255,255,255),1,cv2.LINE_AA); return o
 if __name__=='__main__':

@@ -34,10 +34,15 @@ def wear(c,m,x0,y0):
     c=np.clip(c*np.where((b>.3)[...,None],A(1.06,1.10,1.10),1),0,1); return c*(1-k)+L*k
 c,a,oR=cut(KT,SR,fn=wear); wr('sleeveR.png',c,a); wr('sleeveRm.png',c[:,::-1],a[:,::-1]); wR=c.shape[1]
 def widen(img):
-    """his stretched sleeve is thin at the shoulder; the bent one is not: 1.75 times wider at the top, nothing changed from the elbow down"""
-    h,w=img.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); f=1+.75*ss(1620,1290,yy); cx=788-(yy-1240)*.03; return cv2.remap(img,cx+(xx-cx)/f,yy,cv2.INTER_CUBIC)
-SL=[(float((788-(y-1240)*.03)+(x-(788-(y-1240)*.03))*(1+.75*ss(1620,1290,np.float32(y)))),y) for x,y in SL]
-c,a,oL=cut(widen(KT[:2100]),SL); wr('sleeveL.png',c,a)
+    """his stretched sleeve is thin at the shoulder; the bent one is not: 2.3 times wider at the top, nothing changed from the elbow down"""
+    h,w=img.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); f=1+1.3*ss(1640,1290,yy); cx=788-(yy-1240)*.03; return cv2.remap(img,cx+(xx-cx)/f,yy,cv2.INTER_CUBIC)
+SL=[(float((788-(y-1240)*.03)+(x-(788-(y-1240)*.03))*(1+1.3*ss(1640,1290,np.float32(y)))),y) for x,y in SL]
+def calm(c,m,x0,y0):
+    """the rubbed places of the stretched sleeve go half back to blue, so that it is as blue as the bent one"""
+    k=ss(.40,.66,c[...,0])*ss(.45,.25,c[...,0]-c[...,2])*m; w=bl(((c[...,2]-c[...,0]>.12)*m).astype(np.float32),30); B=np.dstack([bl(c[...,i]*(c[...,2]-c[...,0]>.12)*m,30)/np.maximum(w,.02) for i in range(3)]); g=c.mean(-1,keepdims=True); q=B*(.55+.9*g); return c*(1-.55*k[...,None])+np.clip(q,0,1)*.55*k[...,None]
+c,a,oL=cut(widen(KT[:2100]),SL,fn=calm); wr('sleeveL.png',c,a)
+BD=[(1334,1268),(1323,1238),(1342,1208),(1382,1181),(1440,1164),(1490,1159),(1512,1172),(1521,1203),(1480,1206),(1432,1216),(1385,1237),(1352,1270)]
+c,a,oD=cut(KT,BD,ink=2.2); wr('band.png',c,a)      # his gold shoulder band, the same piece for every pose
 SK=(1.10,.93,.84)          # the bare card becomes flesh, like his face
 def flesh(c,m,x0,y0):
     h,w=m.shape; g=bl(np.random.RandomState(8).randn(h,w).astype(np.float32),26); g/=g.std(); r=(.5+.5*ss(-1,1.6,g))[...,None]; return c*(1-r*A(0,.045,.05))
@@ -81,12 +86,22 @@ for p in P.values():
     p['img']='../../fool/motley/'+p['img']
     if p.get('faces'): p['faces']={k:'../../fool/motley/'+v for k,v in p['faces'].items()}
 rel=lambda o,x,y:[float(x-o[0]),float(y-o[1])]; mir=lambda w,q:[float(w-1-q[0]),q[1]]
-AT=[52.,156.]                                   # the shoulder on his jacket
+def cap():
+    """the shoulder: the tan half of his jacket goes on into a rounded cap, as on the Knave's own card, and the sleeve with its gold band comes out of it. Tan paint and pen line of the jacket itself"""
+    t=cv2.imread(F+'torso.png',-1).astype(np.float32)/255; c0,a0=t[...,2::-1],t[...,3]; Q=100; h,w=520,420; T=np.zeros((h,w),np.uint8); T[Q:,Q:]=(a0[:h-Q,:w-Q]>.5)*255
+    D=T.copy(); cv2.circle(D,(Q+58,Q+172),76,255,-1); e=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(181,181)); D=cv2.copyMakeBorder(D,100,100,100,100,cv2.BORDER_REPLICATE); D=cv2.morphologyEx(D,cv2.MORPH_CLOSE,e)[100:-100,100:-100]; m=ss(.35,.65,bl(D.astype(np.float32)/255,3.))
+    yy,xx=np.mgrid[0:h,0:w].astype(np.float32); X,Y=xx-Q,yy-Q; tx=np.clip(52+np.abs(np.mod(X+34,176)-88),0,624); ty=np.clip(158+(Y+20)*.9,0,657); c=cv2.remap(c0,tx,ty,cv2.INTER_CUBIC)
+    n=bl(np.random.RandomState(4).randn(h,w).astype(np.float32),7); n/=n.std(); di=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); k=ss(6.2,3.,di+n*.7)*(m>.5); l=c.mean(-1); c=c*(1-k[...,None])+(A(.30,.20,.13)+.08*(l[...,None]-.5))*k[...,None]
+    do=cv2.distanceTransform((m<=.5).astype(np.uint8),cv2.DIST_L2,5); a=np.maximum(m,ss(5.,3.,do+n*.5)); c=np.where((m>.5)[...,None],c,A(.60,.47,.33))
+    d=np.hypot(X-50,(Y-178)*.9)+n*5; a=a*ss(150,122,d)*ss(212,186,X+n*3); wr('cap.png',c,a); return [float(Q+52),float(Q+156)]
+AT=[52.,156.]; CAP=cap()                                   # the shoulder on his jacket
 P['sB']=dict(img='sleeveRm.png',pivot=mir(wR,rel(oR,1440,1215)),z=8.2,parent='torso',at=AT,scale=.9,grp='aBreast'); P['hB']=dict(img='handBm.png',pivot=mir(wB,rel(oB,1240,1535)),z=8.1,parent='sB',at=mir(wR,rel(oR,1262,1620)),scale=1.15,grp='aBreast')
 P['sL']=dict(img='sleeveR.png',pivot=rel(oR,1440,1215),z=18.2,parent='torso',at=AT,scale=.9,grp='aLift'); P['hG']=dict(img='handG.png',pivot=[150.,288.],z=18.1,parent='sL',at=rel(oR,1264,1620),scale=1.25,grp='aLift')
 P['sO']=dict(img='sleeveL.png',pivot=rel(oL,790,1240),z=8.2,parent='torso',at=AT,scale=.9,grp='aReach'); P['hO']=dict(img='handO.png',pivot=[150.,288.],z=8.1,parent='sO',at=rel(oL,580,1866),scale=1.25,grp='aReach')
-for g,s in(('aBreast','sB'),('aLift','sL'),('aReach','sO')): r['hides'][g]=['armL','foreL','tasA']
+P['bO']=dict(img='band.png',pivot=rel(oD,1428,1192),z=8.3,parent='sO',at=rel(oL,790,1226),scale=1.,rest=27,grp='aReach')
+for g,s in(('aBreast','sB'),('aLift','sL'),('aReach','sO')): r['hides'][g]=['armL','foreL','handL','tasA']; r['hides'].setdefault('cap',[])
 P['hO2']=dict(P['hO'],parent='sL',at=P['hG']['at'],z=18.05,scale=1.25,grp='aFind')
 r['hides']['aFind']=['hG']
 for k,p,at,g in(('tB','sB',mir(wR,rel(oR,1652,1762)),'aBreast'),('tL','sL',rel(oR,1652,1762),'aLift'),('tO','sO',rel(oL,884,1745),'aReach')): P[k]=dict(img='../../fool/motley/tasA.png',pivot=[153.,45.],z=P[p]['z']-.12,parent=p,at=at,scale=1/.9,grp=g)      # the bell loops of his own sleeve hang at the elbow
+P['cap']=dict(img='cap.png',pivot=CAP,z=5.5,parent='torso',at=AT,scale=1.,grp='cap')
 json.dump(r,open(O+'rig.json','w',encoding='utf-8')); print('rig',len(P))

@@ -16,3 +16,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. After the candle goes out: the wick glows and the smoke lives 2 to 2.5 s, 1 s of black, not more.
 2. The snail moves BEFORE the light goes: horns out, looks at the candle; then the light goes out.
 3. The facing page and the clasps fade up out of nowhere at 0.4 s: let them be there in the dark from the start.
+
+FROM THE DIRECTOR, 04:49.
+The seam in the lower margin is CLOSED (red zigzag, puckered paper, the daisy; no black hole). Scene 18 is repairing it now; when its new final is there, take over the same page and render once more.

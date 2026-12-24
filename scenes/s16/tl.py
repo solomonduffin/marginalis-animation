@@ -87,15 +87,28 @@ def _form(n,nu,nv,t):
     return _C[k]
 def catk(t): return ramp(t,11.35,12.2,math.pi/2,0.)
 def tiltwave(t): return ramp(t,7.9,9.9,90,37)
+# The third form (24 December): from the spiral straight into the knot; it comes so near that it leaves the frame, then closes into the ball.
+# These pictures are numbered by the SCREEN: out/frames3d/s16/knot, number = screen second x 24. KS[0] is that second while one of them is made.
+KN0,KN1=8.77,11.34; KS=[None]
+KZ=[(8.25,(1.58,120.,0.)),(8.77,(1.60,330.,-20.)),(9.35,(1.85,190.,10.)),(10.05,(2.75,-250.,60.)),(10.45,(2.35,-160.,40.)),(10.95,(1.35,-20.,5.)),(11.35,(1.,0.,0.)),(11.8,(1.,0.,0.))]      # zoom, place on the screen
+def kz(s): return [float(v) for v in spline(s,KZ)]
+def kT(s): return float(np.interp(s,[5.3,9.15,10.4,10.72,11.35],[8.75,12.80,16.55,17.25,17.90]))
 def main_pose(t):
     """rotation and size of the single surface; the turning never stops"""
     T=[(9.9,(tiltwave(9.9),0,-60,RMAX))]+[(k,(x,y,q,s)) for a,b,n,x,y,z,s in FORMS[1:] for k,q in((a,z[0]),(b,z[1]))]
     if t<9.9: return rx(tiltwave(t)*D2R),RMAX
-    x,y,z,s=spline(t,T+[(18.4,(80,0,372,1.5))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
+    T=T+[(18.4,(80,0,372,1.5))]; x,y,z,s=spline(t,T)
+    if KS[0] is not None and KS[0]<10.4: a=spline(16.55,T); x,y,z,s=spline(KS[0],[(8.25,(16,8,2,1.66)),(8.77,(12,14,14,1.66)),(10.4,(a[0],a[1],a[2]-240,a[3])),(10.72,(a[0]+6,a[1]-3,a[2]-216,a[3]))])      # the knot looks the same after every third of a turn
+    return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
 def main_local(t,nu,nv):
     def get(n):
         if n in('cat','heli'): return fit(catenoid(nu,nv,catk(t)))
         return _form(n,nu,nv,t)
+    if KS[0] is not None:
+        k=s3((KS[0]-8.80)/.86); A,B=get('heli'),_form('boy',nu,nv,t)
+        if k<=0: return A
+        if k>=1: return B
+        M=A*(1-k)+B*k; q=lambda X:math.sqrt(float((X[::4,::4]**2).sum(-1).mean())); mr=math.sqrt(float((M[::3,::3]**2).sum(-1).max())); return M*min(1.45,(q(A)*(1-k)+q(B)*k)/q(M),1.0/mr if .05<k<.95 else 9.)
     for i,(a,b,n,*_) in enumerate(FORMS):
         if t<=b or i==len(FORMS)-1: return get(n)
         a2,n2=FORMS[i+1][0],FORMS[i+1][2]
@@ -133,6 +146,7 @@ def tube(nu,nv,R,r,a0,a1): u,v=uv(nu,nv); a=a0+(a1-a0)*u; b=2*np.pi*v; q=R+r*np.
 def spire(nu,nv,L,r,cur):
     """one finger: a pseudosphere, base in the palm, needle outward along +z, bending by cur"""
     u,v=uv(nu,nv); a=2*np.pi*u; w=4.4*v**1.15; s=1/np.cosh(w); z=(w-np.tanh(w))/(4.4-1); x=r*s*np.cos(a); y=r*s*np.sin(a); th=cur*z; R=L*z; xx=np.where(abs(cur)<1e-6,0,1)*0+x*np.cos(th); return np.stack([xx+0*z,y*1.+(R*np.sinc(th/2/np.pi)*np.sin(th/2)),R*np.sinc(th/2/np.pi)*np.cos(th/2)],-1)
+NOWIRE=19.0      # from here on the plaster is rendered without its thin grid: every line you see is the engraver's (scene.py, PL)
 HALO_R=4.75; HOME=90*D2R; NSOL=11
 def halo_at(a): return np.array([HALO_R*math.cos(a),1.7,HALO_R*math.sin(a)])
 
@@ -176,8 +190,8 @@ def parts_spec():
             for sd in(-1,1): S.append((f'w{i}{k}{"LR"[sd>0]}',100,84,'wing',(i,k,sd),17.35+[.12,0,.42][i]+.20*k))
     S+=[('body',330,80,'body',(),17.5),('collar',200,60,'collar',(),17.45),('lidU',64,64,'lid',(True,),17.9),('lidD',64,64,'lid',(False,),17.9)]
     for h in 'LR':
-        S.append((f'p{h}',40,48,'palm',(h,),18.9))
-        for i in range(5): S.append((f'f{h}{i}',30,64,'finger',(h,i),19.05+.10*i))
+        S.append((f'p{h}',64,96,'palm',(h,),18.9))
+        for i in range(5): S.append((f'f{h}{i}',32,72,'finger',(h,i),19.05+.10*i))
     return S
 FING=[(-47,.66,.10),(-17,.94,-.02),(-2,1.06,-.06),(13,1.0,-.04),(29,.84,.02)]      # angle, length, offset towards us: a thumb set apart and four fingers
 def hand(h,t):
@@ -190,6 +204,24 @@ def hand(h,t):
     a=FOOL+[.86,-.05,.26]
     K=[(25.7,(*(rest+R0),*r0)),(26.75,(*(a+[.10,0,-.06]),10,-14,27,.50,.86)),(28.0,(*a,6,-16,29,.55,.86)),(28.30,(*a,6,-16,29,.55,.86)),(28.44,(*(a+[0,0,-.07]),6,-16,31,.6,.86)),(28.62,(*(a+[.02,0,.03]),6,-12,36,.6,.86)),(29.4,(*(rest),*r0)),(31,(*rest,*r0))]
     k=keys(t,K); return k[:3],k[3:]
+# ---- THE OPEN HAND (24 December, 04:45). The being holds out both hands, palm up, as the little angel of scene 13 does: a second chance.
+def palm2(nu,nv):
+    """palm, wrist and the horn it grows out of; z along the fingers, x across, -y the side of the palm. Length 1 = one hand"""
+    u,v=uv(nu,nv); z=-1.9+2.47*v; W=np.interp(z,[-1.9,-1.4,-.8,-.42,-.22,0,.2,.38,.50,.55,.57],[.004,.05,.115,.155,.185,.265,.315,.315,.27,.17,.0]); D=np.interp(z,[-1.9,-1.4,-.8,-.42,-.22,0,.2,.38,.50,.55,.57],[.004,.05,.11,.13,.125,.12,.115,.10,.075,.045,.0]); k=np.array([1,4,6,4,1.])/16
+    for A in(W,D): 
+        for _ in range(2): A[:,2:-2]=sum(k[j]*A[:,j:A.shape[1]-4+j] for j in range(5))
+    a=2*np.pi*u; x=W*np.cos(a); y=D*np.sin(a); hol=.055*np.exp(-((z-.16)/.20)**2)*np.exp(-(x/.17)**2)*(np.sin(a)<0); bend=.10*np.clip(-z-.3,0,2)**1.6; return np.stack([x+bend*1.2,y+hol+bend*.8,z],-1)
+FIN2=[(-.215,.02,-40,.66,.082,.35),(-.225,.44,-7,.80,.066,.42),(-.075,.50,-2,.93,.070,.46),(.075,.49,3,.86,.067,.52),(.21,.42,9,.66,.058,.60)]      # root x, root z, angle, length, radius, how much it closes: a thumb set apart and four fingers
+def finger2(nu,nv,i,b=0.):
+    x0,z0,an,L,r,cu=FIN2[i]; u,v=uv(nu,nv); a=2*np.pi*u; q=v**.92; rad=r*(1-.38*q)*np.sqrt(np.clip(1-np.clip((q-.86)/.14,0,1)**2,0,1))*(1+.10*np.exp(-((q-.36)/.07)**2)+.08*np.exp(-((q-.66)/.06)**2)); S=np.linspace(0,1,120); th=(cu+b)*np.interp(S,[0,.30,.42,.60,.72,1],[0,.10,.45,.55,.95,1.05]); cz=np.concatenate([[0],np.cumsum(np.cos(th[1:])*(S[1]-S[0]))])*L; cy=-np.concatenate([[0],np.cumsum(np.sin(th[1:])*(S[1]-S[0]))])*L
+    Z,Y,T=np.interp(q,S,cz),np.interp(q,S,cy),np.interp(q,S,th); P=np.stack([rad*np.cos(a),Y+rad*np.sin(a)*np.cos(T),Z+rad*np.sin(a)*np.sin(T)],-1); return P@ry(an*D2R).T+[x0,.0 if i else -.03,z0]
+def hand2(h,t):
+    """centre, turn, size of an open hand. Local: z the fingers, -y the palm"""
+    sd=1 if h=='R' else -1; w=tp(t); b=math.sin(w*1.2+sd); rest=np.array([sd*5.60,-2.0,-3.52+.07*b]); k=np.array((*rest,8.+1.5*b,-48.,1.5))      # x y z, how far the fingers point down, how far the palm turns up, size
+    if t>90 and t-100<G1: k[:3]=RB+[sd*8.,3.,-6.]
+    elif t<90 and h=='L': k=keys(t,[(21.4,k),(23.1,(-6.62,-2.0,-5.02+.04*b,6.+1.2*b,-46.,1.5))])      # it stays beside him while he is measured
+    elif t<90: k[:3]+=root(t)
+    M=ry((90+k[3])*D2R)@rz(k[4]*D2R); M=np.diag([1. if sd<0 else -1.,1,1])@M; return k[:3],M,k[5]
 def eye_rot(t):
     e=root(t); d=look_at(t)-e; d=d/np.linalg.norm(d); return rz(math.atan2(d[0],-d[1]))@rx(-math.asin(cl(d[2],-1,1))*1.)     # turns -y towards d
 def part(sp,t):
@@ -205,11 +237,7 @@ def part(sp,t):
     elif kind=='body': g=ramp(t,t0,t0+2.4); P=body(nu,nv,t)*[max(g,.02)**.7,max(g,.02)**.7,max(g,.02)]; P=P@ry(tilt(t-.35)*D2R*.18).T+R0
     elif kind=='collar': P=collar(nu,nv,t,ramp(t,t0,t0+2.2)*(.30 if t>90 and t-100<G1 else 1.))
     elif kind in('palm','finger'):
-        c,q=hand(a[0],t); sd=1 if a[0]=='R' else -1; g=max(ramp(t,t0,t0+1.3),.02); r=.115*q[4]*g**.5
-        if kind=='palm': P=spire(nu,nv,q[4]*.80*g,r*1.35,.25)*[1,1,-1]
-        else:
-            i=a[1]; f,L,of=FING[i]; sp_=q[2]/25.; P=spire(nu,nv,q[4]*L*g,r*(.80 if i else .74),q[3]*(1.15 if i==0 else .9)); P=P@rz(-math.radians(f)*1.2*0).T@ry(math.radians(f*sp_)*sd+.03*math.sin(tp(t)*1.4+i)).T+[math.sin(math.radians(f*sp_))*sd*r*.75,-of*q[4],-.02*q[4]]
-        P=P@rx(q[1]*D2R).T@ry(q[0]*D2R).T+c
+        c,M,z=hand2(a[0],t); g=max(ramp(t,t0,t0+1.3),.02); P=palm2(nu,nv) if kind=='palm' else finger2(nu,nv,a[1],.10*math.sin(tp(t)*1.4+a[1]*.8)+.9*(1-ramp(t,t0+.5,t0+1.7))); P=P@M.T*z*g**.7+c      # the hand comes closed and opens
     if kind in('eye','lid','collar'): P=P@ry(ti).T+R0
     if kind=='eye' and t<18.75:      # the last surface breathes out into a perfect ball, every point along its own ray
         g=ramp(t,16.95,18.35); B=main_cached(nu,nv,t); q=np.linalg.norm(B,axis=-1,keepdims=True); P=B/np.maximum(q,1e-6)*(q*(1-g)+g)

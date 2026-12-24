@@ -43,16 +43,16 @@ TX,TY=-575,92; FH=480
 def foolpose(p):
     """pose, face, swap. He faces the light (screen right). armL + foreLo is the open hand on the light side, armR holds the Compass"""
     q=lambda **k:k
-    A=q(root=(9,0,0),torso=7,head=9,armL=84,foreLo=42,armR=-62,foreR=-46,h_compass=64,crest=16,earL=14,earR=-16)       # thrown back, an open hand against the light
+    A=q(root=(9,0,0),torso=7,head=9,armL=84,foreLo=42,armR=-68,foreR=-40,h_compass=76,crest=16,earL=14,earR=-16)       # thrown back, an open hand against the light
     A2=dict(A,root=(12,0,0),head=13,armL=92,foreLo=52)
-    B=q(root=(2,0,0),torso=4,head=-14,armL=52,foreLo=100,armR=-74,foreR=-62,h_compass=66,crest=-6,earL=4,earR=-4)      # what have I done: looks at the Compass
-    B2=dict(B,head=-17,foreR=-66)
-    E=q(root=(6,0,0),torso=6,head=-6,armL=40,foreLo=66,armR=-60,foreR=-52,h_compass=66,crest=8,earL=10,earR=-12)       # holds quite still while somebody walks past
+    B=q(root=(2,0,0),torso=4,head=-14,armL=52,foreLo=100,armR=-84,foreR=-34,h_compass=112,crest=-6,earL=4,earR=-4)      # what have I done: holds the Compass away from himself and looks at it
+    B2=dict(B,head=-17,foreR=-39,h_compass=120)
+    E=q(root=(6,0,0),torso=6,head=-6,armL=40,foreLo=66,armR=-70,foreR=-36,h_compass=88,crest=8,earL=10,earR=-12)       # holds quite still while somebody walks past
     F=q(root=(-9,-6,0),torso=-9,head=-6,armL=70,foreLo=10,armR=-26,foreR=-30,h_compass=72,crest=-8)                   # an open hand out after it: wait
     F2=dict(F,root=(-11,-10,0),armL=76,foreLo=14)
-    G=q(root=(-2,-4,0),torso=-2,head=-15,armL=26,foreLo=2,armR=-18,foreR=-18,h_compass=78,crest=-18,earL=-10,earR=10)  # nobody looked. the hand sinks
-    H=q(root=(10,8,0),torso=9,head=10,armL=88,foreLo=58,armR=-74,foreR=-70,h_compass=60,crest=16,earL=16,earR=-18)     # the cavalry
-    J=q(root=(5,4,0),torso=6,head=-4,armL=60,foreLo=96,armR=-66,foreR=-60,h_compass=66)
+    G=q(root=(-2,-4,0),torso=-2,head=-15,armL=26,foreLo=2,armR=-26,foreR=-20,h_compass=52,crest=-18,earL=-10,earR=10)  # nobody looked. the hand sinks
+    H=q(root=(10,8,0),torso=9,head=10,armL=88,foreLo=58,armR=-80,foreR=-38,h_compass=62,crest=16,earL=16,earR=-18)     # the cavalry
+    J=q(root=(5,4,0),torso=6,head=-4,armL=60,foreLo=96,armR=-74,foreR=-38,h_compass=88)
     pose=pick(p,[(0,A),(.75,A2),(.875,A),(1.0,B),(1.5,B2),(1.75,E),(2.75,F),(3.0,F2),(3.125,F),(3.5,G),(4.375,H),(5.25,J),(5.5,H)])
     face=pick(p,[(0,'shock'),(1.0,'worry'),(1.75,'shock'),(2.0,'wonder'),(2.75,'worry'),(3.5,'sad'),(4.375,'shock'),(5.5,'worry'),(6.0,'shock')])
     sw=pick(p,[(0,dict(eyes='wide')),(1.0,dict(eyes='right')),(1.75,dict(eyes='down')),(2.25,dict(eyes='left')),(2.75,dict(eyes='left')),(3.5,dict(eyes='down')),(4.375,dict(eyes='wide')),(5.5,dict(eyes='left'))])
@@ -63,7 +63,7 @@ def tower_far(S,p,x,y,k,L,**lk):
     """the same tower and the same Fool, small, at the edge of the tear: this is where the Marotte is going. (x,y) = middle of the wheel"""
     with S.group(keep=True) as g:
         S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); i=int(p*8+.01)//5%3
-        q=[dict(root=(9,0,0),head=9,armL=84,foreLo=42,armR=-62,foreR=-46,h_compass=64),dict(root=(3,0,0),head=-10,armL=52,foreLo=100,armR=-70,foreR=-58,h_compass=66),dict(root=(-6,-6,0),head=-6,armL=74,foreLo=10,armR=-30,foreR=-34,h_compass=70)][i]
+        q=[dict(root=(9,0,0),head=9,armL=84,foreLo=42,armR=-68,foreR=-40,h_compass=76),dict(root=(3,0,0),head=-10,armL=52,foreLo=100,armR=-84,foreR=-34,h_compass=112),dict(root=(-6,-6,0),head=-6,armL=74,foreLo=10,armR=-30,foreR=-34,h_compass=70)][i]
         S.fool.draw(x-34*k,y+16*k,FH*k*1.12,t=p,pose=add(dangle(p,1.4,1.5),q),face=('shock','worry','sad')[i],flip=True,show=('robe','crown','compass','openL'),seed=2); S.sprite(S.twf,x,y-150*k,w=660*k,anchor=(.5,0))
     if not getattr(S,'cpu',0): g['tex'].build_mipmaps(); dropsh(S,g,(9,14),.42,S.hm,2.6)
     lit(S,g,L,**{**dict(rw=4,rim=.7,dark=.16,amb=(.94,.86,.86),inhole=True,rr=2.2),**lk})
@@ -224,8 +224,10 @@ def parade3(S,t,p,rm,L):
         u=.445-i*.092+(p-9.0)*.018
         if u<=0.01 or u>=1: continue
         x,y,h=onroad(u); fl=n in('snail_knight','neck','snail'); k=.62 if n in('snail','boar') else 1.
-        ps=dm.snail_crawl(p+i) if n=='snail' else dm.gallop(p+i*.3) if n in('centaur','boar') else bwalk(p,1.7,1.,i*.21)
-        it.append((getattr(S,n),x,y,h*k,dict(pose=ps,flip=fl,seed=60+i,face='happy' if i%3==0 else None,**WARM.get(n,{}))))
+        see=i<4 and HIT<=p<HIT+.75; p_=HIT if see else p        # the first four stop and stare at the blow
+        ps=dm.snail_crawl(p+i) if n=='snail' else dm.gallop(p_+i*.3) if n in('centaur','boar') else bwalk(p_,1.7,1.,i*.21)
+        if see: ps=add(ps,dict(earL=34,earR=-30,armR=22) if n=='rabbit_horn' else dict(head=-8))
+        it.append((getattr(S,n),x,y,h*k,dict(pose=ps,flip=fl,seed=60+i,face='shock' if see else 'happy' if i%3==0 else None,**WARM.get(n,{}))))
     wave(S,p,grounded(S,p,it[::-1]),L,rm,.42,shk=.7,rw=4,hm=S.hm)
 def tugstate(p):
     """everything in the tug of war at pose time p"""
@@ -270,7 +272,7 @@ def tug(S,t,p,rm,L):
     for i in range(6):
         a=((p*.55+i/6)%1); born=p-a/.55
         if HIT<=born<HIT+.5: continue           # nothing comes out while she is startled
-        note(S,mx+16+330*a,my+2-12*a-24*math.sin(a*8.5),(.55+.75*min(1,a*2.4))*min(1,a*12+.3)*min(1,(1-a)*7),16*math.sin(a*8+i),i%2,'red')
+        note(S,mx+16+330*a,my+2-12*a-24*math.sin(a*8.5),(.80+.50*min(1,a*2.4))*min(1,a*16+.45)*min(1,(1-a)*7),16*math.sin(a*8+i),i%2,'red')
     # the friend: he only stands there. Nobody in front of him, nobody behind him
     sr=pick(p,[(0,0),(9.375,-3),(9.75,2),(REL,-5),(10.125,-8),(HIT,5),(10.375,9),(10.5,-6),(10.625,5),(10.75,-3),(10.875,2),(11.0,0)]); sf=pick(p,[(0,'peek'),(9.25,'happy'),(9.625,'peek'),(REL,'happy'),(10.125,'shock'),(10.875,'sad'),(11.25,'sulk')])
     hd=pick(p,[(0,(0,0,0)),(10.125,(-14,0,-6)),(HIT,(10,0,26,1.12,.80)),(10.375,(6,0,16,1.07,.88)),(10.5,(-8,0,0)),(10.625,(6,0,0)),(10.75,(-4,0,0)),(10.875,(0,0,0)),(11.25,(8,0,0))])
@@ -280,10 +282,10 @@ def tug(S,t,p,rm,L):
     wave(S,p,[(S.stocking,X,Y,HD,kd)],L,rm,.42,shk=.7,hm=S.hm,amb=(1.08,1.04,1.))
     if not o['free'] and o['pull']>30: S.points([(X-30-14*i,Y+6-5*i) for i in range(3)],[(26-5*i,12) for i in range(3)],(.80,.74,.62,.6))        # dust where he digs his heels in
     wave(S,p,[(S.helper,x,y,HA,ka)],L,None,0,rw=5,drop=.36,hm=S.hm,off=(16,30),amb=(1.08,1.03,1.))
-    # the blow knocks notes off the page: away from his face, up into the bare sky and off to the right
+    # the blow knocks notes off the page: up into the bare sky, never over his face or the scroll
     if 0<=hit<.9:
-        for i in range(8):
-            a=math.radians(-128+19*i+8*rnd('na',i)); d=62+(330+260*rnd('nb',i))*hit; note(S,940+math.cos(a)*d*1.1,crown(HIT)-52+math.sin(a)*d+560*hit*hit,1.15*min(1,(.9-hit)*5),700*(hit+.04)*(rnd('nc',i)-.5),i%3==0,'ink')
+        for i in range(6):
+            a=math.radians(-116+20*i+8*rnd('na',i)); d=120+(330+260*rnd('nb',i))*hit; note(S,934+math.cos(a)*d*1.15,crown(HIT)-70+math.sin(a)*d+430*hit*hit,1.15*min(1,(.9-hit)*5),700*(hit+.04)*(rnd('nc',i)-.5),i%3==0,'ink')
 S_=[None]
 def ribbon(S,p,o,ctl,L,mid=None):
     """mid(): who stands between the scroll and its shadow, so that the shadow does not fall on his face"""

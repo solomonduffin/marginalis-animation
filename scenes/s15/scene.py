@@ -24,24 +24,38 @@ def before(S,a,t,CF):
     """the folds that stand between him and us"""
     X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; z=a['z']; h=a['h']; m=(q[...,2].max(1)<z-.35)&(q[...,2].min(1)>.3)&(q[...,0].min(1)<a['x']+h)&(q[...,0].max(1)>a['x']-h)&(q[...,1].min(1)<a['y']+h*.5)&(q[...,1].max(1)>a['y']-h*1.4); q=q[m]
     def f(c):
-        p=skia.Path()
-        for k in q: p.addPoly([skia.Point(float(x),float(y)) for x,y in k[:,:2]],True)
-        pa=skia.Paint(AntiAlias=True,Color=0xffffffff); c.drawPath(p,pa); pa.setStyle(skia.Paint.kStroke_Style); pa.setStrokeWidth(1.2); c.drawPath(p,pa)
+        pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.2)
+        for k in q: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in k[:,:2]],True); c.drawPath(p,pa)      # one by one: in one path front and back faces cancel each other
     return f if len(q) else None
+def land(t,CF):
+    """where a shadow may fall: the paper, and the plain below the horizon; never the sky"""
+    X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; q=q[q[...,2].min(1)>.3]; c,r,u,f,F=geo.viewc(CF); hy=float(F*f[2]/math.hypot(f[0],f[1]))
+    def d(cv):
+        pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.2); cv.drawRect(skia.Rect(-970,hy+2,970,560),pa)
+        for k in q: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in k[:,:2]],True); cv.drawPath(p,pa)
+    return d
 def fool(S,t):
     a=act.fool(t)
     if a is None: return
     CF=geo.camF(t); s=step(t); A=a['shot']!='C'; mask=None; h=a['h']; d=ramp(geo.told(t),15.2,18.9); a['z']=a['depth']
-    if not A and 'isl' not in a:
+    if not A:
         fn=before(S,a,t,CF)
         if fn:
             with S.group(keep=True) as mk: S.draw2d(fn,key=None,screen=True)
             mask=mk['tex']
     k=(1.-.10*d)*a.get('dim',1.)
-    if 'isl' in a: scrap(S,a,t,k)
+    if 'isl' in a:      # the scrap comes out from between the folds: those nearer to us stay in front of it
+        with S.group(keep=True) as sc: scrap(S,a,t,k)
+        S.layer(sc,**(dict(mask=mask,invert=True) if mask is not None else {}))
     with S.group(keep=True) as g: S.fool.draw(a['x'],a['y'],h,t=t,pose=a['pose'],face=a['face'],swap=a['swap'],show=a['show'],rot=a['rot'],seed=3,jitter=.6,shadow=.30,shadow_off=(1.5,2.5),shadow_blur=max(2.,h*.010),sat=.90,contrast=1.02,tint=(k*.97,k*.95,k*.90))
     on=0. if 'isl' in a else 1. if A else 1-ramp(geo.told(t),11.6,12.6)
-    if on>0: a['sh']=.62*on; shadow(S,g,a,CF)
+    if on>0:
+        a['sh']=.62*on
+        if A: shadow(S,g,a,CF)
+        else:
+            with S.group(keep=True) as lm: S.draw2d(land(t,CF),key=None,screen=True)
+            with S.group(keep=True) as sg: shadow(S,g,a,CF)
+            S.layer(sg,mask=lm['tex'])
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
 def line(S,t):
     """as in scene 6: from the point of the Compass one thin gold line runs over the land. This time the land folds along it"""

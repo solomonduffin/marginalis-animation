@@ -53,18 +53,24 @@ def Image_open(p):
     from PIL import Image; return Image.open(p)
 def LAND(): return next(p for p in('assets/plates/s15/land.jpg','assets/plates/s16/land.jpg','out/frames/s02_7.50.png') if os.path.exists(p))
 D3='out/frames3d/s16/'
-PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk,bl; uniform float mr; uniform vec2 anc;
-vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,1080.),uv=q*px+.5; vec4 c=texture(pic,uv); float a=c.a; vec3 b=PRE; vec3 mx=b; for(int i=0;i<8;i++){ float an=float(i)*.7854; vec4 e=texture(pic,uv+vec2(cos(an),sin(an))*2.3*px); if(e.a>.9) mx=max(mx,e.rgb/e.a); if(mr>0.){ e=texture(pic,uv+vec2(cos(an+.39),sin(an+.39))*mr*px); if(e.a>.9) mx=max(mx,min(e.rgb/e.a,vec3(1.35)*max(mx,vec3(.02)))); } }
+PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk; uniform float mr,on; uniform vec3 oc,gz; uniform float FF; uniform vec2 anc;
+vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,1080.),uv=q*px+.5; vec4 c=texture(pic,uv); float a=c.a; vec3 b=PRE; vec3 mx=b; if(mr>=0.) for(int i=0;i<8;i++){ float an=float(i)*.7854; vec4 e=texture(pic,uv+vec2(cos(an),sin(an))*2.3*px); if(e.a>.9) mx=max(mx,e.rgb/e.a); if(mr>0.){ e=texture(pic,uv+vec2(cos(an+.39),sin(an+.39))*mr*px); if(e.a>.9) mx=max(mx,min(e.rgb/e.a,vec3(1.35)*max(mx,vec3(.02)))); } }
  float sl=0.,sa=0.; for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ vec4 e=texture(pic,uv+vec2(i,j)*4.*px); sl+=dot(e.rgb,vec3(.3,.59,.11)); sa+=e.a; } float ab=sa/49.;
- b=mix(b,mx,.8*hk); b=(b-.5)*ct+.5; float L=clamp((sl/max(sa,1e-3)-.5)*ct+.5,0.,1.); float hs=smoothstep(.45,.9,ab); float L1=clamp(dot(b,vec3(.3,.59,.11)),0.,1.);
+ b=mix(b,mx,.8*hk*step(0.,mr)); b=(b-.5)*ct+.5; float L=clamp((sl/max(sa,1e-3)-.5)*ct+.5,0.,1.); float hs=smoothstep(.45,.9,ab); float L1=clamp(dot(b,vec3(.3,.59,.11)),0.,1.);
  vec2 s0=p*vec2(540.,-540.),s=s0-anc; float w1=.5+.5*sin(6.28318*(s.y*.80+s.x*.42+L*58.)/7.5); float w2=.5+.5*sin(6.28318*(s.y*.55-s.x*.75-L*40.)/7.5);      // two sets of ruled lines that bend with the light on the form
  float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8);
- vec2 bn=(s0-bl.xy)/bl.z; float on=bl.w*(1.-smoothstep(.985,1.,length(bn))); if(on>0.){ vec3 N=vec3(bn,sqrt(max(0.,1.-dot(bn,bn)))); float la=acos(clamp(dot(N,normalize(vec3(.42,.80,-.43))),-1.,1.)); w1=mix(w1,.5+.5*sin(6.28318*(la*bl.z/8.2+L*1.6)),on); d1=mix(d1,clamp((.84-L)*1.12,0.,.86),on); d2*=1.-on; }
  float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
+ if(on>0.){      // THE GREAT EYE: circles round the pupil, like the rings an engraver cuts on a globe. They lie on the ball itself (the true sphere, met by the ray of sight) and turn with it.
+  vec3 d=normalize(vec3(p.x*540.,FF,p.y*540.)); float b0=dot(oc,d),q2=dot(oc,oc)-b0*b0; float in_=1.-smoothstep(1.068,1.080,sqrt(q2)); if(in_>0.){
+   float la; vec3 N=normalize(oc*-1.+d*(b0-sqrt(max(0.,1.0-q2)))); la=acos(clamp(dot(N,gz),-1.,1.)); if(q2>1.) la+=(sqrt(q2)-1.)*1.2;
+   float ph=la*52.+(fbm3(N*2.3)-.5)*.55; float tri=abs(fract(ph)-.5)*2.; float aw=clamp(1.9*fwidth(ph),.10,1.); float dk1=clamp((.86-L)*1.16,0.,.80); dk1*=smoothstep(.0,.06,dk1);
+   float i1=clamp((dk1-tri)/aw+.5*smoothstep(0.,.12,dk1),0.,1.); i1=mix(i1,dk1,smoothstep(.38,.62,fwidth(ph))); i1*=smoothstep(.56,.60,la); ink=mix(ink,i1,in_*on); } }
+
  float g=fbm3(vec3(q*.012,1.)),g2=fbm3(vec3(q*.11,4.)); vec3 pap=vec3(1.05,1.0,.90)*(.90+.13*g+.10*g2); vec3 e=pow(L1,.80)*pap*1.06; e*=1.-ink*.66*hs; b*=1.; vec2 dd=(s0-dk.xy)/dk.z; e*=1.-dk.w*exp(-dot(dd,dd)); return vec4(mix(b,e,hk),a*op); }'''
 def ball(t):
-    if not(t>90 and NOW[0]<tl.S1): return (0.,0.,1.,0.)
-    e,d=tl.project(tl.root(t),t); return (float(e[0]),float(e[1]),float(tl.FB/d*1.085),1.)
+    """the great eye for the shader: is it there, its centre seen from the lens (right, forward, up), where the pupil looks"""
+    if not(t>90 and NOW[0]<tl.S1): return dict(on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.)
+    E=tl.root(t); C=tl.CB; g=tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-1.,0])); return dict(on=1.,oc=tuple(float(v) for v in E-C),gz=tuple(float(v) for v in g),FF=float(tl.FB))
 def dark(S,t):      # the plaster behind his open hand steps back: x, y, size, how much
     if not(t>90 and NOW[0]<tl.S1): return (0.,0.,1.,0.)
     return (-20.,150.,210.,.62)
@@ -78,11 +84,19 @@ def plaster(S,t,op=1.,**fx):
         if p: break
     hf=f'{D3}half/{int(t*24+1e-6):05d}.png'
     if abs((t*24)%1-.5)<=.25 and os.path.exists(hf): p=hf      # between two frames, where the clock runs slowly
+    kf=int(round(NOW[0]*24))
+    if tl.KN0*24<=kf<=tl.KN1*24:      # the third form, rendered near the lens
+        for g in(0,-1,1,-2,2,-3,3,-4,4):
+            q=f'{D3}knot/{kf+g:05d}.png'
+            if os.path.exists(q): p=q; break
     if not p: return
     if S._last and S._last[0]!=p: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(p,S.tex(Image_open(p).convert('RGBA'),key='plaster'))
+    kn=p.startswith(D3+'knot')
     if t<5.4: S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx}); return
-    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else (ox,oy))),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),bl=ball(t),mr=5.5 if t>90 and NOW[0]<tl.S1 else 0.,hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
+    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); an=(ox,oy)
+    if kn: an=tuple(tl.kz(NOW[0])[1:]); z,ox,oy=1.,0.,0.
+    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else an)),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),mr=-1. if t>=tl.NOWIRE or kn else 0.,**ball(t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)
@@ -117,7 +131,7 @@ def waves(S,t,op):
 ARR=[(17.9,-8.2),(20.2,0.)]
 def fool_place(t,p):
     """screen point of his feet and his height; the camera is smooth, he is not"""
-    x=float(tl.keys(p,[(17.45,-8.),(19.75,0.)],lambda u:1-(1-cl(u))**2.2)); bob=.07*math.sin(p*2.1)+.05*math.sin(p*3.4+1); fade=1-tl.ramp(p,20,23)*.75; W=tl.FOOL+[x,0,bob*fade+x*.05]; xy,d=tl.project(W,t); return xy[0],xy[1],tl.FOOLH*tl.cam(t)[4]/d,(2.2*math.sin(p*1.9)+1.4*math.sin(p*3.1))*fade
+    x=float(tl.keys(p,[(17.45,-8.),(19.75,0.)],lambda u:1-(1-cl(u))**2.2)); bob=.07*math.sin(p*2.1)+.05*math.sin(p*3.4+1); fade=1-tl.ramp(p,20,23)*.75; up=58.*tl.ramp(p,22.2,23.1); W=tl.FOOL+[x,0,bob*fade+x*.05]; xy,d=tl.project(W,t); return xy[0],xy[1]-up,tl.FOOLH*tl.cam(t)[4]/d,(2.2*math.sin(p*1.9)+1.4*math.sin(p*3.1))*fade
 def fool_pose(p):
     w=lambda f,a,s=0:a*math.sin(p*f+s)
     bal=dict(armL=104+w(9,20),foreL=16+w(7,14),armR=-24+w(8,16,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=13+w(5,6),legR=-9-w(5,6))
@@ -157,7 +171,7 @@ def fool_late(S,t):
     S.fm=(x,y,h,rot,M); return M
 def fool(S,t):
     if late(): return fool_late(S,t)
-    p=step(t); x,y,h,rot=fool_place(t,p); pose=fool_pose(p); face,sw=fool_face(p); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); k=dict(t=t,pose=pose,face=face,swap=sw,flip=p<FRONT,rot=rot,seed=5,jitter=1. if h>250 else .5); isl=h*.98
+    p=step(t); x,y,h,rot=fool_place(t,p); pose=fool_pose(p); face,sw=fool_face(p); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); k=dict(t=t,pose=pose,face=face,swap=sw,flip=p<FRONT,rot=rot,seed=5,jitter=1. if h>250 else .5); isl=h*.80
     if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.1),dissolve_col=(.75,.70,.60),bright=.95,opacity=1-s3(cl(g*2.7-.30)))
     ink=dict(tint=(.93,.90,.83)); allp=set(S.fool.parts)
     if g>0: S.inkf.draw(x,y,h,hide=('handR',),show=('crown',),**k,**ink)

@@ -109,7 +109,7 @@ def look(S,d,cam,rt,add):
     t=tau(rt); j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
     ball_=np.array([10.5,12.6-2.1*(sm(t,-.6,4.6)-sm(1.,-.6,4.6))+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
-    tilt=float(ks(t,[(11.6,0.),(12.5,-9.)])) if rt<CUT1 else float(ks(rt,[(TOUCH+.55,-9.),(TAP-.12,8.),(TAP+.25,8.),(TAP+.9,2.)]))          # after the push he puts his head on one side, to see whether it hangs straight
+    tilt=float(ks(t,[(11.6,0.),(12.5,-9.)])) if rt<CUT1 else float(ks(rt,[(TOUCH+.48,-9.),(TAP-.02,5.),(TAP+.25,5.),(TAP+.95,2.)]))          # after the push he puts his head on one side, to see whether it hangs straight
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.58,-.02,-.80]),sm(t,15.0,16.5)));       # done: it turns away from him
     hd=headto(root,chest,f,tilt)
@@ -128,6 +128,7 @@ def look(S,d,cam,rt,add):
     if reach>.02:                                                                      # put the real fingertip where it belongs
         for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
+    for m_ in d['nailw'][:1 if rt<CUT1 else 3]: add(m_,P)                                 # his long nail; after the close shot it keeps the two scratches of the Compass
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):
