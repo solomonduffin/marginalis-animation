@@ -22,7 +22,7 @@
 {"t":9.875,"s":"syn:flip","g":-12,"k":{"seed":24},"in":0.05,"pan":0.25,"key":"the page lands"},
 {"t":10.0,"s":"syn:step","g":-13,"k":{"seed":25,"w":0.7},"pan":0.3,"key":"the dog leaps on it"},
 {"t":10.125,"s":"syn:growl","g":-9,"k":{"d":0.72,"p":1.7},"pan":0.25,"note":"growl and tug"},
-{"t":10.2,"s":"sfx_paper_rattling","g":-15,"in":12.3,"len":0.65,"a":0.02,"r":0.15,"pan":0.25},
+{"t":10.2,"s":"sfx_paper_rattling","g":-12,"in":12.3,"len":0.65,"a":0.02,"r":0.15,"pan":0.25},
 {"t":10.9,"s":"syn:walk","g":-19,"k":{"n":12,"every":0.125,"seed":26,"w":0.6,"wob":0.006},"pan":[[0,0.3],[1.5,-0.6]],"note":"off with it"},
 {"t":11.44,"s":"syn:whoosh","g":-16,"k":{"d":0.4,"lo":300,"hi":1800,"l":0.3,"r":0,"peak":0.7},"note":"between his legs; the beam swings"},
 {"t":11.72,"s":"syn:bonk","g":-9,"k":{"p":0.72},"pan":-0.05,"rev":0.12,"sp":"air","key":"the beam meets the cap"},

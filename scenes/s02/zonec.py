@@ -126,9 +126,9 @@ def fool(S,t):
         q=[dict(torso=9,head=4,armR=-74,foreR=-46,armL=48,foreL=-30),dict(root=(4,0,0),torso=-12,head=10,armR=-52,foreR=-40,armL=20,foreL=26),dict(root=(-3,0,0),torso=-13,head=8,armR=-40,foreR=-26,armL=34,foreL=16),dict(root=(1,0,0),torso=3,head=-6,legL=9,legR=-9,armR=-18,foreR=-16,armL=12)][n]
         fd(S,t,x,q,g,T=[3,2,4,7][n],plant=True,face=['happy','blink','happy','happy'][n],mface='smug'); return
     q=p-UP-.5                                     # two steps; the shade of the wood falls on him: he stops and looks up at it, so does the Marotte; then in he goes
-    x=HX+22+keys(q,[(0,0),(.25,62),(.75,70),(1.5,318)],ease=lambda v:v); ground(S,x,Y,150,18)
-    if .25<=q<.75: i=int(round((q-.25)*8)); fd(S,t,x,dict(root=(-3-i%2,0,0),torso=-4,head=[-8,-14,-15,-13][min(i,3)],legL=12,legR=-12,armL=[30,44,46,40][min(i,3)],foreL=20,armR=-16,foreR=-14,crest=[0,-14,-8,-4][min(i,3)]),'stand',T=6,plant=True,face='curious' if i<3 else 'worry',mface='shock'); return
-    pose=add(walk(p,1.25,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,plant=True,face='happy' if q<.25 else 'curious',mface='smug' if q<.25 else 'worry')
+    x=HX+22+keys(q,[(0,0),(.125,40),(.375,46),(1.5,520)],ease=lambda v:v); ground(S,x,Y,150,18)
+    if .125<=q<.5: i=1+int(round((q-.125)*8)); fd(S,t,x,dict(root=(-3-i%2,0,0),torso=-4,head=[-8,-14,-15,-13][min(i,3)],legL=12,legR=-12,armL=[30,44,46,40][min(i,3)],foreL=20,armR=-16,foreR=-14,crest=[0,-14,-8,-4][min(i,3)]),'stand',T=6,plant=True,face='curious' if i<3 else 'worry',mface='shock'); return
+    pose=add(walk(p,1.25,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,plant=True,face='happy' if q<.125 else 'curious',mface='smug' if q<.125 else 'worry')
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
 _TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(58))

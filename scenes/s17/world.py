@@ -8,7 +8,7 @@ from kit.motion import clamp, smooth
 P='assets/plates/s17/'; GY=212.; Z0=14/168.7          # zoom at which the hole is a dot of radius 14
 SRC='''
 uniform vec2 cam; uniform float zoom, morph, far, tex_; uniform sampler2D plate, sdf, skin, fig; uniform int hasf;
-uniform vec4 pool; uniform vec3 dark, warm; uniform float relief, breathe, gy, shk, night; uniform vec4 glow; uniform vec2 ldir;
+uniform vec4 pool; uniform vec3 dark, warm; uniform float relief, breathe, gy, shk, night; uniform vec4 glow; uniform vec2 ldir; uniform float soft; uniform vec2 soff;
 vec2 PU(vec2 w){ return vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); }
 float H(vec2 w,float t){ return vnoise(w*.0021+vec2(t*.045,-t*.02)+3.1)*1.0+.45*vnoise(w*.0052+vec2(-t*.06,t*.03)+9.7); }
 float FA(vec2 w,float l){ vec2 s=(w-cam)*zoom/vec2(1920.,1080.); s.y=-s.y; s+=.5; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) return 0.; return texture(fig,s).a; }
@@ -16,7 +16,7 @@ vec3 stars(vec2 q){ vec3 c=vec3(0); for(int i=0;i<2;i++){ float k=i==0?26.:44.; 
 vec4 image(vec2 p){
  vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=PU(w); vec3 base=vec3(.914,.867,.753);
  // far away the skin has no scale: three octaves of the same pores fade through one another
- vec3 c=base; if(far>0.){ float L=log2(zoom)+8.; float f=fract(L); float n0=floor(L); float a=0.; for(int i=0;i<3;i++){ float x=float(i)+f; float k=sin(3.14159*x/3.); k*=k; float id=n0-float(i); vec2 o=hash22(vec2(id,id*1.7)); vec2 uv=q/(330.*exp2(x))+o; uv=abs(fract(uv*.5)*2.-1.); a+=k*(texture(skin,uv).r*2.-1.); } c=base*(1.+a*.42*tex_); }
+ vec3 c=base; if(far>0.){ float L=log2(zoom)+8.; float f=fract(L); float n0=floor(L); float a=0.; for(int i=0;i<3;i++){ float x=float(i)+f; float k=sin(3.14159*x/3.); k*=k; float id=n0-float(i); vec2 o=hash22(vec2(id,id*1.7)); vec2 uv=q/(330.*exp2(x))+o; vec2 v2=mat2(.80,.60,-.60,.80)*uv*.83+.37; uv=abs(fract(uv*.5)*2.-1.); v2=abs(fract(v2*.5)*2.-1.); float mx=smoothstep(.40,.60,vnoise(q/210.+id*3.7))*smoothstep(.16,.40,far); a+=k*(mix(texture(skin,uv).r,texture(skin,v2).r,mx)*2.-1.); } c=base*(1.+a*.42*tex_); }
  vec4 pl=texture(plate,clamp(u,0.,1.),-.4); vec3 near=pl.rgb/max(pl.a,.02);
  vec2 e=ldir*1.15; float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333)); near*=1.+em*relief;
  c=mix(near,c,far);
@@ -25,7 +25,7 @@ vec4 image(vec2 p){
  float o=(1.-far)*tex_; c*=1.+(rk>0.?.34:.60)*rk*o;
  vec2 pq=(w-pool.xy)/pool.zw; float fall=exp(-dot(pq,pq)); vec3 li=mix(dark,warm,fall); li+=glow.w*exp(-pow(length((w-glow.xy)/vec2(glow.z,glow.z*.72)),2.))*vec3(.30,.20,.09); c*=mix(vec3(1.182,1.078,1.004),li,night);   // the first factor makes the finished, graded frame exactly #E9DDC0
  // shadows: a soft one on the skin right behind the paper, a long one on the ground
- if(hasf>0){ float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<14;i++){ float r=sqrt((float(i)+.5)/14.)*17.; float a=float(i)*2.39996+j; s+=FA(w-vec2(13.,9.)+vec2(cos(a),sin(a))*r,0.); } s/=14.;
+ if(hasf>0){ float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<14;i++){ float r=sqrt((float(i)+.5)/14.)*soft; float a=float(i)*2.39996+j; s+=FA(w-soff+vec2(cos(a),sin(a))*r,0.); } s/=14.;
   float y=w.y-gy; float g=0.; if(y>-6.){ float yy=max(y,0.); float bl=3.+yy*.16; for(int i=0;i<18;i++){ float r=sqrt((float(i)+.5)/18.)*bl; float a=float(i)*2.39996+j; vec2 v=vec2(cos(a),sin(a))*r; g+=FA(vec2(w.x-yy*1.05+v.x,gy-8.-yy*1.75+v.y),0.); } g/=18.; g*=exp(-yy/210.)*smoothstep(-6.,4.,y); }
   float k=max(s*.36,g*.62)*shk; c*=1.-k*vec3(.78,.88,.95); }
  // the hole
@@ -44,9 +44,9 @@ class World:
         s.m=r.random((60,5))
     def at(s,u):
         c=s.con; i=int((u%1)*len(c)); j=(i+14)%len(c); k=(i-14)%len(c); t=c[j]-c[k]; t=t/max(1e-6,np.hypot(*t)); n=np.array([t[1],-t[0]]); n=n if (n@c[i])>0 else -n; return c[i],t,n       # n points away from the hole, into the skin
-    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.37,.255),warm=(1.06,1.0,.90),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY):
+    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.37,.255),warm=(1.06,1.0,.90),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY,soft=17.,soff=(13.,9.)):
         S=s.S; cx,cy,_,zm,_=S.cam; far=1-smooth((zm-.50)/.62); mo=smooth((math.log(zm)-math.log(Z0*1.25))/(math.log(.55)-math.log(Z0*1.25)))
-        u=dict(cam=(cx,cy),zoom=zm,far=far,morph=mo,tex_=tex,plate=s.plate,sdf=s.sdf,skin=s.skin,hasf=0,pool=tuple(map(float,pool)),dark=tuple(dark),warm=tuple(warm),relief=relief,breathe=breathe,gy=gy,shk=shk,night=night,glow=tuple(map(float,glow)),ldir=ldir)
+        u=dict(cam=(cx,cy),zoom=zm,far=far,morph=mo,tex_=tex,plate=s.plate,sdf=s.sdf,skin=s.skin,hasf=0,pool=tuple(map(float,pool)),dark=tuple(dark),warm=tuple(warm),relief=relief,breathe=breathe,gy=gy,shk=shk,night=night,glow=tuple(map(float,glow)),ldir=ldir,soft=float(soft),soff=tuple(map(float,soff)))
         if fig is not None: u['fig']=fig['tex'] if isinstance(fig,dict) else fig; u['hasf']=1
         S.shader(SRC,u)
     def ribbon(s,rows,tint,opacity=1.,z=0):

@@ -881,3 +881,23 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:50  s02.** s02: final version 7
 
 [watch the clip](s02/2150_final.mp4)
+
+**21:53  s09.** s09: final version 4
+
+[watch the clip](s09/2153_final.mp4)
+
+**21:53  s02.** s02: final version 8
+
+[watch the clip](s02/2153_final.mp4)
+
+**21:54  s09.** s09 second final: the Fool is lifted off the tower in front of the light
+
+![](s09/2154_Z_22.0.jpg)
+
+**21:55  fool.** The Fool's shoulders rebuilt: a real sleeve head, brass pins from the Compass, a slit for the fist. Left in colour, right as the drawing he becomes.
+
+![](fool/2155_t_pose_pin_0.20.jpg)
+
+**21:55  fool.** The robe now lies over his arms.
+
+![](fool/2155_t_pose_pin_1.20.jpg)

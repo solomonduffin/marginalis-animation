@@ -75,7 +75,7 @@ class Cast:
     def p_laundry(s,p,mv): return (dict(tail=10*L(p,2),head=3*L(p,1),armL=2*L(p,1),armR=2*L(p,1)) if not mv else dict(legL=11*math.sin(p*13),legR=-11*math.sin(p*13),tail=12*math.sin(p*9)),'tired' if mv else cyc(p,[(0,'happy'),(2.5,'tired'),(3.1,'happy')]),dict(show=('basket',)))
     def p_oni(s,p,mv): return (dict(hand=18*L(p,2),sleeve=4*L(p,2,.05),head=4*L(p,1),jaw=4*max(0,L(p,2))) if not mv else wm.stride('oni',p),cyc(p,[(0,'happy'),(1.8,'left'),(2.4,'right'),(3.0,'blink'),(3.125,'happy')]) if not mv else 'shock',{})
     def p_angel(s,p,mv):
-        if mv: w=math.sin(p*12); return dict(wingL=16*w,wingR=-16*w,armL=-24+6*w,armR=24-6*w,foreL=-10,foreR=10,skirt=5*math.sin(p*6),head=4),'calm',{}
+        if mv: w=math.sin(p*12); return dict(wingL=16*w,wingR=-16*w,armL=-24+6*w,armR=24-6*w,foreL=-10,foreR=10,skirt=5*math.sin(p*6),head=4),'calm',dict(flip=0)
         b=L(p,1); return dict(head=8+1.5*b,armL=-66,foreL=-96+2*b,handL=-14,armR=66,foreR=98-2*b,handR=14,wingL=-22+1.5*b,wingR=16-1.5*b,skirt=-3+b),'sleep',dict(rot=-80,sq=1+.012*b)          # the little gold one of scene 13, asleep on the scroll
     def p_cock(s,p,mv): return (dm.hop(p) if mv else dict(head=5*L(p,2),lamp=14*L(p,2,.8),tail=5*L(p,2,.3)),bl(p,.5),dict(parts_fx=dict(lamp=dict(glint=.5))))
     def p_lord(s,p,mv): u=ramp(p%4,.3,.8)-ramp(p%4,2.8,3.3); return (wm.stride('lord_feather',p) if mv else dict(torso=-3*u,head=-3*u+2*L(p,1),apron=3*L(p,1),shield=-6*u),bl(p,3.6,'down' if u>.3 else 'calm','down'),{})

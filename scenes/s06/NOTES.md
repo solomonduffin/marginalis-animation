@@ -40,3 +40,4 @@ bake_trees, bake_town, bake_misc, bake_hold, bake_ground, bake_order2, bake_clos
 bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower head, leaf, petal (after bake_flower).
 easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.
 bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder.
+Order when scene 5 changes: bake_flat.py, then bake_match.py PATH_OF_CPU_STILL (after scene 5's new final exists), then the final render.

@@ -173,7 +173,10 @@ def swell(d=6.,f=49.,seed=0): t=T(d); k=t/d; x=sum(np.sin(PI2*f*h*(1+.0015*np.si
 def march(step=.625,n=16,seed=0,same=0):
     """citizens in step: single steps cut from the real marching, each laid on the grid; same=1 uses one step for everybody"""
     r=np.random.RandomState(seed); src=[decode('sfx_marching_slow',.0+.6125*i,.6) for i in range(1,16)]; y=np.zeros((int((n*step+.4)*SR),2)); c=np.hanning(int(.42*SR))[:,None]**.8
-    for i in range(n): x=src[3 if same else r.randint(len(src))][:len(c)]*c; put(y,x*(np.array([1.15,.85]) if i%2 else np.array([.85,1.15])),i*step,.9 if i%2 else 1.); put(y,hat(i%2 if same else i),i*step+.17,.05)
+    def foot(x):   # where the foot comes down in this cut: that moment goes exactly on the grid
+        e=np.sqrt(np.convolve((filt(x,150,None)**2).sum(1),np.ones(240)/240,'same')); return int(np.argmax(e[480:-480]-e[:-960]))+480
+    down=[foot(x[:len(c)]*c) for x in src]
+    for i in range(n): j=3 if same else r.randint(len(src)); x=src[j][:len(c)]*c; q=int(i*step*SR)-down[j]; x=x[max(0,-q):]; put(y,x*(np.array([1.15,.85]) if i%2 else np.array([.85,1.15])),max(0,q)/SR,.9 if i%2 else 1.); put(y,hat(i%2 if same else i),i*step,.05)
     return y
 def grid(step=.625,bars=((0,8),),gate=.72,rate=.98282,start=52.21,beat=.50075):
     """the village dance of scene 05 made to march: beats of the branle, each clipped to the same length and set on the grid.

@@ -64,3 +64,19 @@ for n,fl,dots,k,off in(('skirt_h',True,0.,.62,8),('skirt_r',False,1.1,.55,0),('s
     c,al=op(n); te=ext_(cv2.GaussianBlur(al,(0,0),3)); l=sample(gl,ge,*al.shape,te,fl) if n!='skirt_g' else gl; l=126+(l-np.median(l[al>.9]))*k+off
     if dots: l=l+dots*sample(dh,de,*al.shape,te,not fl)
     q=np.clip(l,0,255); o=np.stack([np.interp(q,RP[:,0],RP[:,i]) for i in(1,2,3)],-1); e=cv2.erode((al>.6).astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32); e=cv2.GaussianBlur(e,(0,0),1.2)[...,None]; Image.fromarray(np.dstack([np.clip(o*e+c*(1-e),0,255),al*255]).astype(np.uint8),'RGBA').save(D+n+'.png')
+# ---- joints without pale cut lines, warm dark inside the cuffs, no dark notch at the waist, a girdle over the waist seam
+def seam(rgb,al,zone,k=11): # the paper edge inside `zone` takes the colour of the cloth beside it
+    core=cv2.erode((np.pad(al,20)>.6).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*k+1,)*2))[20:-20,20:-20]; _,lb=cv2.distanceTransformWithLabels(1-core,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); yy,xx=np.nonzero(core); lu=np.zeros((lb.max()+1,2),np.int64); lu[lb[yy,xx]]=np.stack([yy,xx],1); f=rgb[lu[lb][...,0],lu[lb][...,1]].astype(np.float32); f=cv2.GaussianBlur(f,(0,0),1.2)*(1-core[...,None])+rgb*core[...,None]; f*=(1+.05*np.random.RandomState(5).normal(0,1,al.shape))[...,None]; z=zone[...,None]; return rgb*(1-z)+f*z
+for n in('up_d','up_g','fo_d','fo_g','bodice_d','bodice_g'):
+    if not os.path.exists(B+n+'.png'): Image.open(D+n+'.png').save(B+n+'.png')
+    c,al=op(n); h_,w__=al.shape; X,Y=np.meshgrid(np.arange(w__,dtype=np.float32),np.arange(h_,dtype=np.float32))
+    if n[0]!='b':
+        c=seam(c,al,np.clip((118-X)/30,0,1))
+        if n[:2]=='fo': sat=c.max(-1)-c.min(-1); g=cv2.GaussianBlur(((sat<46)&(X>w__-75)&(X<w__-9)&(c.max(-1)<150)).astype(np.float32),(0,0),1.2)[...,None]; c=c*(1-g)+(np.array([74,40,18],np.float32)*(.6+c.mean(-1,keepdims=True)/160))*g
+    else: dk=((c.mean(-1)<42)&(Y>h_*.72)&(al>.5)).astype(np.uint8); dk=cv2.dilate(dk,np.ones((9,9),np.uint8)); c=np.where((dk>0)[...,None],cv2.inpaint(c.astype(np.uint8),dk,7,cv2.INPAINT_TELEA).astype(np.float32),c)
+    Image.fromarray(np.dstack([np.clip(c,0,255),al*255]).astype(np.uint8),'RGBA').save(D+n+'.png')
+g=np.random.RandomState(11); gw,gh=216,64; X,Y=np.meshgrid(np.arange(gw)-gw/2+.5,np.arange(gh)-26.); v=(Y-14*(1-(X/108)**2))/14.; a=np.clip((1-np.abs(v))*14+.5,0,1)*np.clip(102-np.abs(X)+.5,0,1); q=(.62+.5*(1-v**2)-.35*(np.abs(X)/108)**2.5)[...,None]*(1+.10*cv2.GaussianBlur(g.normal(0,1,(gh,gw)).astype(np.float32),(0,0),1.1)[...,None]*2); u=np.array([204,146,58],np.float32)*q*np.where(np.abs(v)>.80,.42,1.)[...,None]
+for i,x in enumerate(range(-88,89,22)): yc=int(26+14*(1-(x/108)**2)); band_u=u; bead_r=(6,4)[i%2]; dd=np.hypot(X-x,np.arange(gh)[:,None]-yc); A=np.clip(bead_r-dd+.5,0,1)[...,None]; Ao=np.clip(bead_r+2.5-dd+.5,0,1)[...,None]*.6; s_=np.clip(1.2-.5*np.hypot(X-x+2,np.arange(gh)[:,None]-yc+2)/bead_r,.5,1.3)[...,None]; u=u*(1-Ao)+np.array([70,34,10],np.float32)*Ao; u=u*(1-A)+np.array([238,204,128],np.float32)*s_*A
+Image.fromarray(np.dstack([np.clip(u,0,255),a*255]).astype(np.uint8),'RGBA').save(D+'girdle.png'); J=json.load(open(D+'parts.json')); J['girdle']=dict(piv=[gw/2,26.+7],size=[gw,gh]); json.dump(J,open(D+'parts.json','w'),indent=0)
+for n in('foreL','foreR'):
+    q=np.asarray(Image.open(OUT+n+'.png')).astype(np.float32); c,al=q[...,:3],q[...,3]/255; Y=np.arange(al.shape[0],dtype=np.float32)[:,None].repeat(al.shape[1],1); c=seam(c,al,np.clip((120-Y)/35,0,1),k=12); Image.fromarray(np.dstack([np.clip(c,0,255),al*255]).astype(np.uint8),'RGBA').save(OUT+n+'.png')

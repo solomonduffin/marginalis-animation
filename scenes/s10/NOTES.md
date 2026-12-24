@@ -1,3 +1,8 @@
+# CONTRACT WITH s11 (written 21:58, final): THE SHELL NEVER STOPS
+Spiral centre moves in a straight line to the LEFT at a constant **1400 px per second**, `y=0`, `rot=0`, `w=3600`, no easing.
+s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
+Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
+
 # s10 THE FLOOD (18.0 s)
 
 One painted page (lapis with gold stars) is torn open by the outside light. Drolleries pour out over a road of bare skin, wave by wave.

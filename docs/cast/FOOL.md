@@ -33,3 +33,8 @@ Faces SNAP. Never blend them. Hold a face at least 3 steps. Blink for one step n
 
 ## Sizes
 Resolution holds to about 1500 px figure height; for closer shots frame the head only (the face is stored at 3x) up to about 900 px head height.
+
+## New at 22:00
+- Shoulders: the left sleeve has a real rounded head now, and both shoulders are held by a brass pin (the joint of the Compass). The right fist comes out of a dark slit in the hanging sleeve. Same names, joints and sizes: nothing to change in your code.
+- With `show=('robe',...)` his left arm now comes from BEHIND the robe, like the right one. If a gesture must be in front of the cloth: `draw(..., sleeves='front')`.
+- The crown stays on his cap from s05 until he throws it away in s17: `show=('compass','crown')`.

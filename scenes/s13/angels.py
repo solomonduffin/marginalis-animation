@@ -37,6 +37,7 @@ class Angels:
         hm=s.P[hd]; HM=B@T(0,34)@R(head)@Z(-.98*headk if mi else .98*headk,.98*headk); hx,hy=ap(HM,hm['hc'][0]-hm['piv'][0],hm['hc'][1]-hm['piv'][1]); hk=h/1400.*.80*headk
         s.part(ha,T(hx,hy)@R(phi+head*.5)@Z(hk),**{**fx,**(sh if small else dict(shadow=shadow*.8,shadow_off=(3,5),shadow_blur=7,shadow_col=(.01,.015,.07)))})
         s.part(sk,B@T(0,296)@R(skirt),**{**f,**sh}); s.part('bodice_'+bo,B,**{**f,**({} if small else dict(shadow=.25,shadow_off=(2,4),shadow_blur=5,shadow_col=(.08,.03,.02)))})
+        s.part('girdle',B@T(0,300),**{**f,**({} if small else dict(shadow=.35,shadow_off=(1,3),shadow_blur=4,shadow_col=(.08,.03,.02)))})
         H=[]
         for sd,tg,hn,bd,lf,z,hr_ in((-1,hl,hands[0],bend[0],lift[0],hs[0],hrot[0]),(1,hr,hands[1],bend[1],lift[1],hs[1],hrot[1])):
             if tg is not None: H.append(s.arm(B,sd,tg[0],tg[1],sl,hn,bend=bd,lift=lf,fxs={**f,**({} if small else dict(shadow=.3,shadow_off=(3,5),shadow_blur=6,shadow_col=(.06,.02,.02)))},fxh=nos,hs=z,hrot=hr_))

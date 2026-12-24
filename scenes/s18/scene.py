@@ -22,7 +22,7 @@ def when(k): return float(np.interp(k,_G,_K))
 # ================================================================ camera, in page units: x, y, zoom (page scale; .4655 = the whole page)
 W0=(HX-292*F,HY+16*F,1/F); SWAP=16.75            # from here on the foot of the page is scene 19's (Fool, Marotte, snail, pinhole on their branch); nobody is looking there just then
 def _ride(V):
-    ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*.96,-535,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
+    ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*1.06,-590,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
 def camera(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.55,W0),(2.5,(HX-90,HY-70,.84),e),(3.6,(HX-120,HY-14,1.16),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(7.0,(HX-100,HY-24,1.10),ease_out),(8.0,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
@@ -174,7 +174,7 @@ def timing(S):
         x,y=W[1],W[2]-W[3]*.4; d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); G=pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+260
         T=when(min(1.,G/V.G))+.35; src=CP[k][1] if k in CP else (rnds(1180,1520,k,'x'),rnds(1000,1120,k,'y')); kind=W[5][0]
         ax,ay=src[0]-W[1],src[1]-W[2]; L=math.hypot(ax,ay); n=max(2,min(8,round(L/230))); C.T[k]=round(T*8)/8.; C.dur[k]=round((min(1.75,.45+L/1500.))*8)/8.; PC.WHO[k]=(*W[:5],(kind,ax,ay,n))
-    C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
+    C.T['angel']=13.75; C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
     for i,(x,y,*_) in enumerate(PC.BIRDS): C.T[f'bird{i}']=round(8*(when(min(1.,(g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+420)/V.G))+.9))/8.
     near=lambda x,y: int(np.argmin(np.hypot(V.stem[:260,0]-x,V.stem[:260,1]-y)))
     S.hang=[(q,when(g[near(q[1],q[2])]/V.G)+.25) for q in S.mg.rows if -640<q[1]<330 and q[3]>0]      # what scene 19 hangs on the branch opens as the thread passes

@@ -35,9 +35,9 @@ class CPU:
         if shadow>0:
             q=cv2.warpAffine(al[...,0],np.float32([[1,0,shadow_off[0]*s.ss],[0,1,shadow_off[1]*s.ss]]),(x1-x0,y1-y0)); q=cv2.GaussianBlur(q,(0,0),max(.5,shadow_blur*.5*s.ss))[...,None]*shadow; s._put(q*np.array([15,8,13],np.float32),q,x0,y0,'over')
         r=o[...,:3]*opacity
-        if tint!=(1,1,1) or bright!=1: r=r*np.array(tint,np.float32)*bright
+        if sat!=1: g=r@np.array([.3,.59,.11],np.float32)[:,None]; r=g+(r-g)*sat
         if contrast!=1: r=(r-118*al)*contrast+118*al
-        if sat!=1: g=r.mean(-1,keepdims=True); r=g+(r-g)*sat
+        if tint!=(1,1,1) or bright!=1: r=r*np.array(tint,np.float32)*bright
         if gild: g=r.mean(-1,keepdims=True); r=r*(1-gild)+g*np.array([1.7,1.2,.4],np.float32)*gild
         if any(add): r=r+np.array(add,np.float32)*255*al
         if flat: r=r*(1-flat)+np.array(flatcol,np.float32)*255*al*flat

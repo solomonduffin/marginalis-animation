@@ -14,7 +14,7 @@ Older versions are whole in out/versions/s02_r1 and out/versions/s02_r2 (sources
 - 12.875 the Fool looks round the corner of the house, over the dog. 13.125 the dog bolts with the page. 13.375 the Fool hops, 13.625 lands, walks after the dog with his eyes on it.
 - 14.25 the toe stops against the shell, 14.5 in the air, 14.625 flat; 15.0 to 15.25 one curled somersault, 15.375 sits.
 - 15.75 eye to eye with the snail, held. 16.375 to 16.875 hand to the cap, a bow. 16.875 the Marotte's dry look. (15.5 to 17 is as it was in round 2.)
-- 17.125 to 17.5 gets up. 17.6 the edge of a dark wood stands at the right. 17.875 he stops and looks up at it, 18.375 walks in behind the first tree; the trunk that scene 03 opens on fills the frame at the end, in its old place.
+- 17.125 to 17.5 gets up. 17.6 the edge of a dark wood stands at the right. 17.75 he stops and looks up at it, 18.125 walks on, and by 18.4 he is behind the first tree; the trunk that scene 03 opens on fills the frame at the end, in its old place.
 
 ## Sound cues
 0.0 plough and harness | 0.9 dog running (steady to 4.0) | 4.0 dog stops | 4.5 leap, sheep scatter | 6.5 bump, leaves | 6.875 paper lifts, 7.0 to 8.0 paper flutter | 8.125 paper lands | 8.375 leap | 8.5 to 8.875 growl and tug | 9.75 dog through legs | 10.0 grunt | 10.5 beam on cap | 10.875 cap flies | 11.5 pat, 11.625 cap on pig, pat, pat to 11.875 | 12.0 to 12.875 near SILENCE | 12.875 bell of the cap | 13.125 dog bolts | 13.375 hop, 13.625 landing | 14.25 toe on shell | 14.625 thud | 15.0 to 15.375 roll, bells | 15.75 to 16.375 SILENCE, only wind | 16.5 small bell | 17.125 stick on the ground | 17.6 a low breath from the wood | 18.3 to 18.95 dark whoosh of the trees
@@ -42,3 +42,7 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 - The horse is still one drawing with moving legs. The far blue distance is soft in the close looks.
 - The digger's arm and eyes are simpler drawing than his coat. The sheep slide a little as they scatter.
 - The camera runs fast from 8.9 to 10.1 s, because it follows the dog.
+- The last frame sits within 8 px of out/handover/s02_last.png; a few dark leaves of the crown still show in its top left corner (scene 03 opens without them).
+
+## Not done
+scenes/s02/DIRECTOR.md (written 21:51, while this round was being rendered) asks for a new beat after the snail: his best trick for the villagers, nobody looks, his face drops, he looks at the Marotte, then walks to the wood. This round does not have it. It needs about 2 s: about 1 s from 1 to 6.5 (the pan) and 1 s from 11.2 to 14 (the hat's hold and his entrance). Times to move: HIT, PEEL, LAND, T_STR, CAM, ZOOM in scene.py; the constants and _K in dog.py; BUMP, GAG, PEEK, OUT and those after it, and carrier() in zonec.py.

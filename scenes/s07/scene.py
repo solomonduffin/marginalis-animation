@@ -50,6 +50,7 @@ def person(S,P,k,x,h,t,pose,face='calm',flip=False,d=.6,seed=1,dy=0,**fx):
     y=floor(k,x,d)+dy; foot(S,x,y,h*.42); return P.draw(x,y,h,t=t,pose=pose,face=face,flip=flip,seed=seed,**{**K,**fx})
 def cycle(p,per,off=0.): return ((p+off)%per)
 # ---------- things far away ----------
+TS=18.36; TL=18.0+23/24                      # the streaks begin; the last frame
 def far(S,t,cy):
     S.sprite(S.sky,0,-840,scale=1.,z=SZ)
     if cy>-2600:
@@ -301,7 +302,10 @@ def draw(S,t):
         S.shader(BLUR,dict(tx=h['tex'],L=L/2))
         with S.group(keep=True) as n: near(S,t); (veil(S,t,cy) if t<18 else None)
         S.shader(BLUR,dict(tx=n['tex'],L=L*1.28/2))
-    e=clamp((t-18.42)/.54)                    # the streaks of the next scene come up under ours, on its clock
-    if e>0: S.sprite(S.streak,0,-(((t-19)*2600)%900)+300,w=1940,sy=1.35,screen=True,opacity=.95*smooth(e),bright=1-.12*e)
+    e=clamp((t-TS)/.40)                       # the only dissolve of the film's fall: red-brown streaks, full from TS+.40 to the cut. s08 goes on with y=327-1760*t
+    if e>0:
+        w=TL-t; y=400+1760*w+900*w*abs(w); H=1800*1940/1920*1.35
+        for k in(0,1):
+            if y-H*k-H/2<560 and y-H*k+H/2>-560: S.sprite(S.streak,0,y-H*k,w=1940,sy=1.35,flip=bool(k),rot=180*k,screen=True,opacity=smooth(e) if e<1 else 1.)
     if t>=15.75: tumble(S,t)
     red=smooth(clamp((-cy-1800)/2200)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),vcol=(L(.42,.32),L(.30,.17),L(.22,.18)),sat=1.03,expo=L(1.,1.06))

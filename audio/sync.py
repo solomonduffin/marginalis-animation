@@ -1,6 +1,6 @@
 """Does the sound land on the picture? Every cue with "key":"name of the hit" is looked for in the finished mix.
   python audio/sync.py            all scenes      python audio/sync.py s09 s12      some      --all prints every key hit, not only the misses
-Planned = the time in the picture ("at", else "t"). Measured = the sharpest rise in out/audio/mix.wav within 0.15 s of it, listened to only in the bands where this cue is stronger than what is around it.
+Planned = the time in the picture ("at", else "t"). Measured = the nearest clear attack in out/audio/mix.wav within 0.15 s of it (clear = at least 40 % as steep as the steepest there), listened to only in the bands where this cue is stronger than what is around it.
 own = the attack of the cue by itself. "covered": the cue is there on time, but something else hides its attack, so the mix gives no answer."""
 import sys,json; sys.argv,A=sys.argv[:1],sys.argv[1:]
 import mix; from mix import *
@@ -23,7 +23,7 @@ def check(ids=None,every=False,quiet=False):
             rest=np.maximum(np.median(Pm,0)-0*Py.mean(0),1e-9); ry=rise(Py,np.maximum(Py.max(0)/Py.max(),1e-6),1e-4*Py.max()+1e-9); own=tt[ok][ry[ok].argmax()]
             j=np.abs(tt-own)<.05; pk=Py[j].max(0); before=Pm[(tt>own-.09)&(tt<own-.02)].mean(0)+1e-9; w=np.clip(10*np.log10(pk/before+1e-9),0,30)*(pk>pk.max()*1e-3)
             if w.sum()<1: rows.append((s['id'],at,c['key'],c['s'],own,None,0.)); continue
-            r=rise(Pm,w,1e-3*Pm.max()+1e-9); k=np.flatnonzero(ok)[r[ok].argmax()]; rows.append((s['id'],at,c['key'],c['s'],own,tt[k],r[k]))
+            r=rise(Pm,w,1e-3*Pm.max()+1e-9); q=np.flatnonzero(ok); u=[i for i in q[1:-1] if r[i]>=r[i-1] and r[i]>r[i+1] and r[i]>.4*r[q].max()] or [q[r[q].argmax()]]; k=min(u,key=lambda i:abs(tt[i])); rows.append((s['id'],at,c['key'],c['s'],own,tt[k],r[k]))
     miss=[r for r in rows if r[5] is None or abs(r[5])>.06 or abs(r[4])>.06]; good=[abs(r[5]) for r in rows if r[5] is not None and abs(r[5])<=.06]
     if not quiet:
         print(f'{len(rows)} key hits, {len(good)} within 60 ms (half of them within {1000*np.median(good) if good else 0:.0f} ms), {len(miss)} to look at'); print('scene planned  measured   off    own   hit')

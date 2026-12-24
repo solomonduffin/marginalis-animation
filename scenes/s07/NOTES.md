@@ -17,7 +17,13 @@ Files: `scene.py` (everything on screen), `lib.py`, `bake_wall.py`, `bake_wood.p
 
 ## Handover
 - IN: line at x=0, full height, everything else at about a tenth of its light.
-- OUT: Marotte centre (0,0), 300 tall, pivot .52 from the foot, rotation -6-48*k with k=(p-15.75)*8, so k=25 on the last pose. s08 goes on with k=26. `out/handover/s07_last.png`.
+- **OUT (for s08, 21:55; this is now the only dissolve of the fall).** From 18.76 s to the cut the picture is nothing but the red-brown streaks of `assets/cut/s08/streak.png` at full opacity, with the Marotte in front. s08 must not show blue or daylight again.
+  - Marotte on the last pose (k=25, t 18.875 to 19.0): centre **(0,0)** of the screen, **300 tall**, turning point .52 from the foot, `rot` **-126 degrees** (= 234; the head points down to the left, the stick up to the right), face `shock`.
+  - Spin: **anticlockwise, 48 degrees a pose** (8 poses a second), formula `rot = -6 - 48*k`, `k = (p-15.75)*8`. The first frame of s08 is the next pose: **k=26, rot -174**.
+  - Head, crest and ears: `dict(head=16*sin(k*1.7), crest=24*sin(k*2.1), earL=26*sin(k*1.3), earR=-26*sin(k*1.9), thread=40*sin(k*1.1))`, seed 9, shadow .5 off (10,16) blur 18, rim .5.
+  - Streaks: `S.sprite(S.streak,0,y,w=1940,sy=1.35,screen=True)`; on my last frame (18.9583) y=400, and they move up 1760 a second, so s08 goes on with **y = 327 - 1760*t**. The sprite covers the screen while y > -688, so until t = .57; the city can come up through them from the first frame.
+  - Grade on the last frame: vig .44, vcol (.32,.17,.18), sat 1.03, expo 1.06, bloom .55, gain 1.
+  - Picture: `out/handover/s07_last.png`.
 
 ## Sources (names in research/sources)
 babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchronik_ark_carpenters, weltchronik_golden_image, alexandre_tomb_builders, manesse_basket_hoist (basket), manesse_poet_among_birds_flowers (birds), miracles_three_moons (moon), getty_ms101_rebel_angels_gold (cloud bands), throne_frondenberg_coronation (throne), gold_worn_luke (gold ground). Shared: villagers, trumpeters, snail, Fool, Marotte, valley planes of s02. Streak plate: assets/cut/s08/streak.png (read only).

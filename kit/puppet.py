@@ -35,11 +35,12 @@ class Puppet:
         return M
     def point(self,M,part,px,py):
         v=M[part]@np.array([px,py,1.]); return float(v[0]),float(v[1])
-    def draw(self,x,y,height,t=0,pose=None,face=None,swap=None,hide=(),show=(),mface=None,flip=False,z=0,rot=0,squash=1.,jitter=1.,seed=0,parts_fx=None,**fx):
-        """face: name used by any part that has 'faces'. swap: {part:facename}. show: optional groups to switch on, e.g. ('marotte',) or ('robe','crown','compass'); mface: the marotte's own face when the Fool holds it. fx goes to Stage.sprite (tint, gild, shadow...). parts_fx:{part:{...}}"""
+    def draw(self,x,y,height,t=0,pose=None,face=None,swap=None,hide=(),show=(),mface=None,flip=False,z=0,rot=0,squash=1.,jitter=1.,seed=0,parts_fx=None,sleeves='behind',**fx):
+        """face: name used by any part that has 'faces'. swap: {part:facename}. show: optional groups to switch on, e.g. ('marotte',) or ('robe','crown','compass'); mface: the marotte's own face when the Fool holds it. sleeves='front' puts his left arm over the robe. fx goes to Stage.sprite (tint, gild, shadow...). parts_fx:{part:{...}}"""
         M=self.solve(x,y,height,pose,flip,rot,squash,jitter,seed,t); swap=swap or {}; hidden=set(hide)
         for g in show: hidden|=set(self.rig.get('hides',{}).get(g,()))
-        for n in sorted(self.parts,key=lambda n:self.parts[n].get('z',0)):
+        under='robe' in show and sleeves=='behind'      # with the robe on, his left arm comes from behind the cloth, like the right one
+        for n in sorted(self.parts,key=lambda n:self.parts[n].get('zr' if under and 'zr' in self.parts[n] else 'z',0)):
             p=self.parts[n]
             if n in hidden or (p.get('grp') and p['grp'] not in show): continue
             f=p.get('faces',{}); img=f.get(swap.get(n,mface if p.get('grp')=='marotte' else face),p['img']) if f else p['img']

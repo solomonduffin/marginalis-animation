@@ -1,0 +1,2 @@
+[(dict(armL=0,foreL=0),'blank',None),(dict(armL=35,foreL=-120),'blank',None),(dict(armL=35,foreL=-130,armR=-45,foreR=-40),'shock',dict(eyes='right')),(dict(armL=30,foreL=-110,armR=-70,foreR=-20,head=(8,0,0,-1,1)),'wonder',None),
+(dict(armL=30,foreL=-110,armR=-40,foreR=-90,head=(8,0,0,-1,1)),'delight',None),(dict(armL=30,foreL=-110,armR=-35,foreR=-110,head=(18,0,0,-1,1)),'happy',None),(dict(armL=30,foreL=-110,armR=-20,foreR=-120,head=(14,0,0,-1,1)),'happy',None),(dict(armL=30,foreL=-110,armR=-80,foreR=-30,head=-3),'blank',None)]
