@@ -13,12 +13,12 @@
 - No words. No readable lettering is ever needed to follow the story (scan text in the background is fine as texture).
 
 ## Cast
-- **The Fool.** Never gendered. Cap with two ass's ears and bells, motley, a satchel. The ears act: up when curious, drooping when sad, rigid gold horns when mad. Silhouette must read at 60 pixels tall.
-- **The Marotte.** The Fool's bauble: a stick with a small carved fool's head. Its own face, its own bell. Friend and conscience. Dropped at 0:55, thrown away at the height of the madness, then seen hopping alone through the chaos of Act 2 in nearly every scene, looking for the Fool. It is the heart of the film.
+- **The Fool.** Never gendered. A real fool, cut from a playing card of about 1475: blue and ochre motley, tasselled sleeves and skirt, one blue leg and one ochre, red shoes, and a cap that ends in a **cock's head**. The cock's head is a second face: it swivels first when something is near, droops when the Fool is sad, rears up when the Fool is mad. Silhouette must read at 60 pixels tall.
+- **The Marotte.** The Fool's bauble: a red stick with a small fool's head in the same cap. Its own face, a coil of red silk round its neck. Its sound is one small bell. Friend and conscience. Dropped at 0:55, thrown away at the height of the madness, then seen hopping alone through the chaos of Act 2 in nearly every scene, looking for the Fool. It is the heart of the film.
 - **The Compass.** Golden dividers, the tool God uses to measure the world in the Bible moralisee (Vienna 2554). It draws perfect circles, and what it draws becomes so.
 - **The Geometer.** The mathematical being the compass belongs to. Vast, curious, not evil.
 - **The snail.** A running gag that turns out to matter.
-- **The red thread.** The Marotte's collar is tied with red silk. It is there from the first shot, and it is what mends the world. Medieval scribes really did sew holes in their pages with coloured silk; the film ends on that fact without saying it.
+- **The red thread.** It is coiled round the Marotte's neck. It is there from the first shot, and it is what mends the world. Medieval scribes really did sew holes in their pages with coloured silk; the film ends on that fact without saying it.
 - **Unnamed people** we meet early and keep meeting: a ploughman, a river painter, a poet, two builders with a crooked little house.
 
 ## The visual motif: the circle
@@ -46,7 +46,7 @@ Sun, halo, crown, city rings, ritual circle, rift, eye, sphere, planet, bell. Mo
 | 15 | 4:14-4:34 | The folded land | A silent fleet. The valley from scene 02 is lifted, unfolded and refolded like paper into forms with no name. | Kay Sage, Destiny pyramids, Sparth |
 | 16 | 4:34-5:04 | The Geometer | Colour separates into points, points into waves, waves into surfaces. A being made of mathematics turns its eye on the Fool, redraws the Fool as a handful of construction lines, and gently takes back its compass. Everything collapses to a dot. White. | Sugimoto, Fomenko, Jamnitzer, Villard de Honnecourt |
 | **ACT 3** |||||
-| 17 | 5:04-5:32 | The blank page | Bare vellum with one ragged hole in it, wind coming through. Silence. The Fool is an uncoloured outline, ears down. A long hold. Then one small bell. The Marotte hops in from the edge, still in colour. Colour creeps back into the cap. The Marotte's red collar has a loose thread. The Fool pulls it. | Empty vellum, real holes (e-codices, Lucerne) |
+| 17 | 5:04-5:32 | The blank page | Bare vellum with one ragged hole in it, wind coming through. Silence. The Fool is an uncoloured outline, the cock's head hanging. A long hold. Then one small bell. The Marotte hops in from the edge, still in colour. Colour creeps back into the cap. The red silk round the Marotte's neck has a loose end. The Fool pulls it. | Empty vellum, real holes (e-codices, Lucerne) |
 | 18 | 5:32-6:00 | The mending | With the red thread the two of them sew the hole shut, badly, in big crooked stitches, the way real scribes did. But everyone is still here, with nowhere to go. The thread runs on out of the last stitch, wobbling, and becomes a vine. It runs round the page, and everybody gets a perch: demons, angels, rabbits, gods at rest, pyramids as birdhouses, polyhedra as fruit. In the middle the valley comes back, crooked house and all. | Real silk-stitched parchment, rinceaux borders, full colour |
 | 19 | 6:00-6:20 | The book closes | We pull back: it is simply a medieval page with mad margins and an old red seam. One pinhole is left and light leaks from it. The snail climbs over and sits on it. In the margin a tiny polyhedron turns, smoothly, at 24. Pages turn, the book shuts. A bell. | Book, candlelight |
 

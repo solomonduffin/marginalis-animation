@@ -32,3 +32,15 @@ Affectionate, deadpan, a little mad. Python-ish comedy of stiff paper people hav
 
 ## What fails
 Collage soup. Halos of old background around cut-outs. Figures floating. Mixed resolution (one soft thing beside sharp things). Everything moving at once. Generic sci-fi glow. Default 3D look. A cut that jumps for no reason.
+
+## Cut edges
+Never a white sticker outline. The paper rim is warm vellum (#D8C6A0 or darker), 2 to 3 px on screen, slightly uneven. The shadow does the lifting. Small or distant figures get almost no rim.
+
+## Scale
+A big world with small busy people in it. In wide shots people are 25 to 40 percent of the frame height. Go close only for a face or a joke.
+
+## The beings from outside (designs by the director; build on them, do not replace them)
+- **Scene 14, the builder-gods:** `scenes/s14/god.glsl`, seen in `python render.py s14look --scene scenes/s14/look.py --at 2`. Robed figures made of architecture, four flat inks (dark teal, teal, burnt orange, gold), ink contour, hatching in the shadows, a posterised orange sky with ink cloud lines. It must look drawn, never like default 3D.
+- **Scene 16, the Geometer:** `scenes/s16/geometer.py`, seen in `out/frames/s16_geo0.png`. A six-winged seraph made of 19th-century plaster mathematical models (Dini, Kuen, Enneper, pseudospheres) with engraved curvature lines, one perfect ring-lit eye, black room, one hard light from the upper left. It is what medieval painters were trying to draw when they drew seraphim.
+- **Scene 15:** Kay Sage stillness. Bone, dusty blue, long shadows, matt surfaces. Tetrahedral ships, no lights, no glow.
+- **The outsider** (`kit/outsider.py`): the small iridescent star solid that foreshadows them all in 04 and survives in 17, 18 and 19.

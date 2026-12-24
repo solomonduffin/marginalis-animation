@@ -22,3 +22,8 @@
 **19:22** Lead character finished. The Fool is cut from the Knave of Nooses (Cloisters Playing Cards, about 1475-80, Met, CC0): 21 body parts plus 20 swappable expressions drawn in the card's own ink. Props built: the Marotte (whole and broken, with its own 20 faces), the Compass (1600s dividers, Cleveland, CC0, gilded), the emperor's robe and crown (King of Horns), and an ink-only version of the Fool for s16 and s17. Checked by eye in 15 poses.
 Decision: the crown sits on top of the fool's cap, so he is always readable as the same fool.
 Fixed: scene variables could overwrite engine internals (S.P and others). Internals renamed with a leading underscore.
+
+**19:28** Cosmic designs done while the cast is being built. Geometer: Blender Cycles on the GPU, 3 s a frame at 1080p with 64 samples, so 20 s of it costs about 25 minutes or less. Builder-god: a shader, near real time. Both checked as stills.
+Fixed: tools/blend.py could not start Blender because of forward slashes in the path. tools/mathforms.py had a clash between two arguments called n.
+Rule added after seeing scene 2's first frames: no white sticker outlines.
+Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 frames checked) with slates for missing scenes.

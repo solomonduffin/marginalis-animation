@@ -11,7 +11,7 @@ for y in range(835,1130):                  # left bar, copied along its own slop
     y0=y-300-((y-835)//300)*0; x=int(LX(y))-14; x0=int(LX(y0))-14; n=112
     if y0>150 and x>=0: o[y,x:x+n]=e[y0,x0:x0+n]
 bl=e[1060:1400,PAD+22:PAD+230].copy()      # bottom bar, extended to the hidden corner
-for k in (1,): yy,xx=1060-int(.5*168)*k,PAD+22-168*k; z=bl[...,3:]/255*(np.arange(bl.shape[1])[None,:,None]<172); q0=o[yy:yy+340,max(0,xx):xx+208]; o[yy:yy+340,max(0,xx):xx+208]=q0*(1-z)+bl*z
+for k in (1,): yy,xx=1060-int(.5*168)*k,PAD+22-168*k; z=bl[...,3:]/255*(np.arange(bl.shape[1])[None,:,None]<172)*((np.arange(340)[:,None]<128+.5*np.arange(208)[None])[...,None]); q0=o[yy:yy+340,max(0,xx):xx+208]; o[yy:yy+340,max(0,xx):xx+208]=q0*(1-z)+bl*z
 q=np.float32([[PAD+486,192],[PAD+1004,188],[PAD+470,1292],[PAD-30,1054]])
 pw,ph=900,1130; sk=src('assets/plates/s02/sky.png',(1200,40,1200+560,540)); sk=cv2.resize(sk,(pw,ph),interpolation=cv2.INTER_CUBIC); ca=src('assets/plates/s02/castle.png',None,.70); pic=sk.copy(); cy=30; cx=-20; hh=min(ph-cy,ca.shape[0]); ww=min(pw,ca.shape[1]+cx); C=ca[:hh,-cx:-cx+ww]; al=C[...,3:]/255; pic[cy:cy+hh,:ww,:3]=pic[cy:cy+hh,:ww,:3]*(1-al)+C[...,:3]*al
 g=src('research/raw/book/vellum_ljs225_endleaf.jpg',(400,400,400+pw,400+ph)); g=grade(g,(1.05,1.03,.98),.9)

@@ -1,0 +1,13 @@
+[{"src":"research/raw/landscapes/spinola_may_music.jpg","box":[2560,4250,3110,4630],"pos":[[2700,4400],[2950,4400],[2650,4590],[3040,4380]],"out":"assets/cut/s02/barn_may.png","border":0,"keep":2},
+ {"src":"research/raw/landscapes/spinola_may_music.jpg","box":[3420,4090,3830,4640],"pos":[[3560,4450],[3700,4300],[3800,4200]],"neg":[[3480,4200],[3900,4300]],"out":"assets/cut/s02/moathouse.png","border":0},
+ {"src":"research/raw/landscapes/bening_baptism.jpg","box":[620,1230,1900,2800],"pos":[[1200,1700],[1500,2100],[1000,1900]],"neg":[[900,2500],[1300,2700],[1850,1700]],"out":"assets/cut/s02/tree_bap_l.png","border":0},
+ {"src":"research/raw/landscapes/bening_baptism.jpg","box":[2920,2580,3720,3950],"pos":[[3300,3000],[3400,3400],[3150,3200]],"neg":[[3000,2600],[2850,3500]],"out":"assets/cut/s02/tree_bap_r.png","border":0},
+ {"src":"research/raw/landscapes/bening_baptism.jpg","box":[2850,5700,3250,6230],"pos":[[3050,5900],[3150,5880],[3130,6080]],"out":"assets/cut/s02/shrub_bap.png","border":0,"keep":4},
+ {"src":"research/raw/people/cleres_joanna.jpg","box":[190,1690,760,2270],"pos":[[320,1950],[620,2050],[400,2000]],"neg":[[650,1900]],"out":"assets/cut/s02/plant_joanna.png","border":0,"keep":3},
+ {"src":"research/raw/landscapes/lathem_patmos.jpg","box":[620,1770,1230,2520],"pos":[[950,2050],[1050,2200]],"out":"assets/cut/s02/tree_patmos.png","border":0,"keep":2},
+ {"src":"research/raw/landscapes/lathem_christopher_river.jpg","box":[2350,3900,3110,4330],"pos":[[2600,4050],[2700,4150]],"out":"assets/cut/s02/rock_near.png","border":0},
+ {"src":"research/raw/landscapes/spinola_may_music.jpg","box":[2100,4760,4060,5450],"pos":[[2300,5150],[3000,5300],[3700,5150],[2650,5100],[3250,5100],[2850,5100],[3560,5000],[2700,4950],[2950,5000],[3900,5050]],"neg":[[2400,5400],[3700,5350],[3950,4900]],"out":"assets/cut/s02/boat_full.png","border":0,"keep":5},
+ {"src":"research/raw/landscapes/spinola_jun_sheep.jpg","box":[2460,5060,2990,5210],"pos":[[2870,5150]],"out":"assets/cut/s02/duck1.png","border":0},
+ {"src":"research/raw/landscapes/spinola_jun_sheep.jpg","box":[2340,4900,2560,5090],"out":"assets/cut/s02/goose.png","border":0,"keep":2},
+ {"src":"research/raw/people/cleres_flora_garden.jpg","box":[330,650,650,1080],"pos":[[470,800]],"out":"assets/cut/s02/lily.png","border":0,"keep":3},
+ {"src":"research/raw/people/cleres_ceres_fields.jpg","box":[1650,180,2060,700],"pos":[[1800,350]],"out":"assets/cut/s02/tree_ceres.png","border":0}]
