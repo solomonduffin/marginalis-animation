@@ -1,6 +1,6 @@
 [
 {"t":-1.4,"s":"drone_aeolian_harp","g":-4,"in":36,"len":19.9,"a":1.6,"r":2.0,"rate":0.975,"bus":"music","env":[[0,0],[7.825,0],[8.825,-13],[15.9,-14],[17.5,-3],[19.9,-6]],"note":"WIND HARP, lowered to G. It holds its breath at the tower top"},
-{"t":-0.3,"s":"drone_ominous_storm","g":-16,"in":2,"len":6.975,"a":1,"r":0.15,"lp":500,"bus":"amb"},
+{"t":-0.3,"s":"drone_low_rumble","g":-16,"in":20,"len":6.975,"a":1,"r":0.15,"lp":500,"bus":"amb"},
 {"t":0,"s":"syn:sub","g":-1.5,"k":{"d":5,"f0":88,"f1":32},"rev":0.1,"key":"FIRST TRUE BREAK FROM THE PAGE","note":"the floor goes"},
 {"t":0.0,"s":"sfx_very_large_door_creaks","g":-8,"in":29.8,"len":2.3,"a":0.15,"r":0.5,"rate":0.36,"lp":1100,"pan":0.4,"note":"the sphere with the stair is lowered: the creak of a huge hinge","rev":0.4,"sp":"cosmos"},
 {"t":0.1,"s":"amb_wind_slow_howl","g":-16,"in":12,"len":6.525,"a":1.5,"r":0.1,"rate":0.6,"bus":"amb","note":"wind from below"},

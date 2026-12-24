@@ -1220,3 +1220,4 @@
 {"at": "10:21:39", "label": "s15_touch frames", "wait": 0.0, "run": 12.6, "setup": 0.5}
 {"at": "10:21:48", "label": "s15_touch frames", "wait": 0.0, "run": 7.6, "setup": 0.5}
 {"at": "10:25:00", "label": "s15 final", "wait": 0.0, "run": 180.1, "setup": 0.5}
+{"at": "10:37:55", "label": "s18 final", "wait": 0.0, "run": 45.1, "setup": 4.6}

@@ -408,7 +408,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - R28-05-Many Church Bells Ring, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - R04-36-Small Bell, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - G43-09-Low Muffled Rumble, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_43_Seismic_Effects>
-- DSGNRmbl_Low and ominous sound; gathering storm; Paramount, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_DESIGNED>
 - R05-03-Chinese Gong Crescendo, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Music>
 - R05-02-Gong Hit, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Music>
 - WOODImpt_Battering ram hits castle door; big wooden, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WOOD>

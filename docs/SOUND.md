@@ -106,7 +106,6 @@ And two things everywhere: **words** (the filter that takes them out of the sing
 - The marching in 08 is one 11 second recording cut into steps.
 - 10 and 11 are the densest scenes. If they feel like noise, take out the bagpipe of 10 first.
 - The two pipers and the street drums were recorded outdoors with people around them. No voices were found in the parts used, but only by looking at spectrograms.
-- `drone_ominous_storm` mentions Paramount in its title. The archive offers it as CC0; it is easy to replace.
 - A limiter holds down the hardest knocks, by about 7 dB at most. If those sound flat, lower the knock, not the ceiling.
 - About 110 quiet sounds are partly covered by others; `--check` lists them. They are meant as texture.
 - Wikimedia Commons refused more downloads, so a dozen recordings in research/sound_pending.jsonl are still missing. Nothing in the mix waits for them.
@@ -149,11 +148,11 @@ The film is CC BY-NC-SA 4.0, which all of these allow.
 | Sanctus, Messe de Nostre Dame, Guillaume de Machaut | Proyecto Machaut | CC BY-NC-SA 3.0 | [Internet Archive](https://archive.org/details/ProyectoMachaut_Sanctus) | `vox_machaut_sanctus` | 12 |
 | Deus misertus hominis (fragment), organum a 4, Notre Dame school | Auramundi (uploader) | CC BY-NC-SA 3.0 | [Internet Archive](https://archive.org/details/auramundiDeus_misertus_fragm) | `vox_perotin_deus_misertus` | 07 |
 
-**No credit required, thanked anyway (60 recordings).** Pages and titles are in research/sources/sound.jsonl.
+**No credit required, thanked anyway (59 recordings).** Pages and titles are in research/sources/sound.jsonl.
 
 | By | Licence | Files |
 |---|---|---|
-| USC Cinematic Arts / Sunset Editorial sound effects library | CC0 1.0 | `amb_birdsong_a`, `amb_crowd_low_murmur`, `amb_crowd_oohs_ahs`, `amb_crowd_outdoor`, `amb_crowd_whispers`, `amb_crowd_whispers_surreal`, `amb_wind_desolate`, `amb_wind_in_trees`, `amb_wind_singing`, `amb_wind_slow_howl`, `amb_wind_tonal`, `amb_wind_voices`, `bell_glass`, `bell_hand_chimes`, `bell_many_church`, `drone_low_rumble`, `drone_ominous_storm`, `perc_gong_crescendo`, `perc_gong_hit`, `sfx_battering_ram`, `sfx_blacksmith_anvil`, `sfx_cat_meows`, `sfx_children_laughing`, `sfx_chisel_mallet`, `sfx_cow_horn`, `sfx_creature_chatter`, `sfx_fire_kindling`, `sfx_giant_wings`, `sfx_heavy_cloth_shake`, `sfx_heavy_leather_wood`, `sfx_horse_gallop_bridle`, `sfx_horse_harness_bells`, `sfx_large_rock_rolls`, `sfx_large_wood_set_down`, `sfx_light_rockslide`, `sfx_marching_slow`, `sfx_meadowlark`, `sfx_owl`, `sfx_pages_turning`, `sfx_paper_heavy_crumple`, `sfx_paper_rattling`, `sfx_paper_rips`, `sfx_river_gentle`, `sfx_rooster`, `sfx_sheep_bells`, `sfx_sheet_movement`, `sfx_stone_on_stone`, `sfx_thunder_long_ring`, `sfx_torch`, `sfx_very_large_door_creaks`, `sfx_water_against_wood`, `sfx_wood_creaks_light`, `sfx_wood_pulley` |
+| USC Cinematic Arts / Sunset Editorial sound effects library | CC0 1.0 | `amb_birdsong_a`, `amb_crowd_low_murmur`, `amb_crowd_oohs_ahs`, `amb_crowd_outdoor`, `amb_crowd_whispers`, `amb_crowd_whispers_surreal`, `amb_wind_desolate`, `amb_wind_in_trees`, `amb_wind_singing`, `amb_wind_slow_howl`, `amb_wind_tonal`, `amb_wind_voices`, `bell_glass`, `bell_hand_chimes`, `bell_many_church`, `drone_low_rumble`, `perc_gong_crescendo`, `perc_gong_hit`, `sfx_battering_ram`, `sfx_blacksmith_anvil`, `sfx_cat_meows`, `sfx_children_laughing`, `sfx_chisel_mallet`, `sfx_cow_horn`, `sfx_creature_chatter`, `sfx_fire_kindling`, `sfx_giant_wings`, `sfx_heavy_cloth_shake`, `sfx_heavy_leather_wood`, `sfx_horse_gallop_bridle`, `sfx_horse_harness_bells`, `sfx_large_rock_rolls`, `sfx_large_wood_set_down`, `sfx_light_rockslide`, `sfx_marching_slow`, `sfx_meadowlark`, `sfx_owl`, `sfx_pages_turning`, `sfx_paper_heavy_crumple`, `sfx_paper_rattling`, `sfx_paper_rips`, `sfx_river_gentle`, `sfx_rooster`, `sfx_sheep_bells`, `sfx_sheet_movement`, `sfx_stone_on_stone`, `sfx_thunder_long_ring`, `sfx_torch`, `sfx_very_large_door_creaks`, `sfx_water_against_wood`, `sfx_wood_creaks_light`, `sfx_wood_pulley` |
 | Jean-Francois Cavro (radio aporee) | Public domain (uploader mark) | `mus_bagpipe_carnival`, `mus_biniou_bombarde` |
 | Frank Schulte (radio aporee) | Public domain (uploader mark) | `bell_village_bastendorf` |
 | Keith and Elena Johnson | CC0 1.0 | `drone_singing_bowl_e` |

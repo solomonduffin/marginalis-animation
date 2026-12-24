@@ -8,7 +8,7 @@ A wandering Fool finds the golden compasses that drew the world, uses them to ma
 
 ![The foot of the last page: the snail is on its way out of the book](history/s19/the_margin.jpg)
 
-**The Margin**, 6 minutes 16 seconds, 1080p, 24 frames a second, 19 scenes, no words. A small version to watch here: [`history/film/`](history/film/) (the newest file). The full version (`film.mp4`, 1.5 GB) is on the computer where it was made.
+**The Margin**, 6 minutes 16 seconds, 1080p, 24 frames a second, 19 scenes, no words. A small version to watch here: [`history/film/1041_the_margin_small.mp4`](history/film/1041_the_margin_small.mp4). The full version (`film.mp4`, 1.5 GB) is on the computer where it was made.
 
 ## How it looks
 

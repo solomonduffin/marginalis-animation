@@ -2072,6 +2072,22 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s15/1025_the_wish_before_the_fold.jpg)
 
+**10:31  film.** The finished film, one picture every six seconds
+
+![](film/1031_whole_final.jpg)
+
+**10:31  film.** All 18 cuts of the finished film
+
+![](film/1031_joins_final.jpg)
+
+**10:37  s18.** s18: final version 13
+
+[watch the clip](s18/1037_final.mp4)
+
+**10:41  film.** THE FINISHED FILM, small copy (854x480) with the final sound
+
+[watch the clip](film/1041_the_margin_small.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

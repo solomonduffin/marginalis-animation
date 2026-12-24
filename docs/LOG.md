@@ -239,3 +239,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **10:17** s19 final 10:16 approved: the child is on the page in all shots until the page turns; last frame unchanged.
 
 **10:25** s15 final 10:25 approved: the wish before the fold, the Fool free of the haze. PICTURE LOCKED. Last mix and last build follow.
+
+**10:31** 10:29 FINAL FILM built: 6:16.4, 9033 frames, -16.1 LUFS, LRA 10.5, peak -2.7 dBFS, 1484 MB. All 18 cuts checked, no frozen or stray black frames, sound offset 0.0 ms at 7 places. drone_ominous_storm (title names a film studio) taken out of the sound of s14.
+
+**10:43** FINISHED. Final film built 10:38 and checked: 6:16.4, 9033 frames, -16.1 LUFS, peak -2.7 dBFS, decodes without errors. s18 final 10:37: the child no longer pops in at 17.5. Small copy history/film/1041_the_margin_small.mp4.

@@ -433,7 +433,7 @@ def later(S,t,p,c):
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
     if not seated and t>=WOB+2: choice(S,t,S.r)
     if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if step(S.tv)>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.,light=smooth(prog(t,27.4,27.95))); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
-    if S.r>=17.5: CH.home(S,S.r-DUR)
+    if S.r>=18.25: CH.home(S,S.r-DUR)
     m=marotte(S,S.tv,step(S.tv),S.cl); r_=step(S.r)
     if m and 14.5<=r_<LEAP: m=(m[0],m[1]-(26 if r_<14.625 else 0),m[2]+15,1.06 if r_<14.625 else 1.,'curious' if r_<15. else 'delight')          # she looks up at him
     if m and p<RUN: drawmar(S,t,p,m)
