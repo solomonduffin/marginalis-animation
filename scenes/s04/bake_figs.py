@@ -35,25 +35,27 @@ ARMS=dict(still=(98,92,82,88),lean=(128,60,52,20),reachL=(140,128,118,136),reach
 SH=290   # shoulder height above top of canvas: neck at y 250, ground 1130
 def body(k,kind):
     g=GX
-    if kind=='A':    # broad shoulders, white ribs
-        k.shape([(g-96,268),(g-40,252),(g+40,252),(g+96,268),(g+92,420),(g+74,640),(g+56,900),(g+48,1118),(g+10,1130),(g+4,1000),(g-4,1000),(g-12,1130),(g-48,1118),(g-60,900),(g-76,640),(g-94,420)],OC)
-        for i in range(9): y=330+i*46; w=78-i*4; k.line([(g-w,y),(g-10,y+20)],WH,7,4); k.line([(g+w,y),(g+10,y+20)],WH,7,4)
-        k.line([(g,280),(g,760)],WH,8,5); k.line([(g-94,272),(g-92,420),(g-60,900),(g-50,1110)],WH,5); k.line([(g+94,272),(g+92,420),(g+58,900),(g+50,1110)],WH,5)
-    if kind=='B':    # very long, dark, dotted
-        k.shape([(g-62,262),(g+62,262),(g+74,420),(g+66,700),(g+46,1000),(g+40,1130),(g-40,1130),(g-46,1000),(g-66,700),(g-74,420)],DK)
-        for i in range(15):
-            y=300+i*54; w=58-i*1.6
-            for j in range(4): k.dot(g+(j-1.5)*w*.55+k.r.normal(0,3),y+k.r.normal(0,5),6.5,WH)
-        k.line([(g-66,266),(g-76,420),(g-68,700),(g-42,1126)],RD,9); k.line([(g+66,266),(g+76,420),(g+68,700),(g+42,1126)],RD,9)
-    if kind=='C':    # striped robe
-        k.shape([(g-60,262),(g+60,262),(g+88,560),(g+104,1000),(g+96,1124),(g-96,1124),(g-104,1000),(g-88,560)],RD)
-        for i in range(7): x=(i-3)/3; k.line([(g+x*46,290),(g+x*70,600),(g+x*88,1100)],WH if i%2 else OC,8,6)
-        k.line([(g-98,1010),(g+98,1010)],DK,14); k.line([(g-94,1050),(g+94,1050)],WH,7)
-    if kind=='D':    # wasp waist, two legs
-        k.shape([(g-86,264),(g+86,264),(g+70,430),(g+26,600),(g+56,760),(g+50,960),(g+44,1126),(g+14,1126),(g+16,900),(g,800),(g-16,900),(g-14,1126),(g-44,1126),(g-50,960),(g-56,760),(g-26,600),(g-70,430)],DK if 0 else OC)
-        for i in range(5): k.line([(g-72+i*7,310+i*48),(g,336+i*52),(g+72-i*7,310+i*48)],DK,10,8)
-        k.line([(g-52,770),(g,800),(g+52,770)],WH,9); 
-        for i in range(5): k.dot(g-30+i*15,720,6,WH)
+    # what they are painted with belongs to plants, fish and trees, and to no people on earth
+    if kind=='A':    # a leaf with shoulders: one midrib, veins that climb
+        k.shape([(g-96,268),(g-40,252),(g+40,252),(g+96,268),(g+104,420),(g+84,640),(g+52,900),(g+22,1100),(g,1132),(g-22,1100),(g-52,900),(g-84,640),(g-104,420)],OC); k.line([(g,268),(g+5,560),(g,1100)],WH,10,4)
+        for i in range(8):
+            y=430+i*82; w=88-i*9.5
+            for s in(-1,1): yy=y+(18 if s>0 else 0); k.line([(g,yy),(g+s*w*.5,yy-34),(g+s*w*.94,yy-88)],WH,7,3)
+    if kind=='B':    # a long dark fish: scales
+        k.shape([(g-62,262),(g+62,262),(g+80,420),(g+72,700),(g+40,960),(g+30,1040),(g+66,1130),(g,1096),(g-66,1130),(g-30,1040),(g-40,960),(g-72,700),(g-80,420)],DK)
+        for i in range(12):
+            y=318+i*56; w=[62,68,72,72,71,69,66,62,56,50,43,36][i]; n=3 if i%2 else 4 if i<9 else 2; q=2*w/n
+            for m in range(n): x=g-w+q*(m+.5); k.line([(x+q*.5*math.cos(a),y+30*math.sin(a)) for a in np.linspace(math.pi,0,9)],WH,6,6)
+        for s in(-1,1): k.line([(g+s*12,1046),(g+s*50,1118)],WH,5,3)
+    if kind=='C':    # a bell of a robe with one climbing vine
+        k.shape([(g-60,262),(g+60,262),(g+88,560),(g+112,1000),(g+118,1124),(g+58,1104),(g,1128),(g-58,1104),(g-118,1124),(g-112,1000),(g-88,560)],RD); st=[(g+math.sin(i*.52)*(16+i*2.6),1080-i*41) for i in range(19)]; k.line(st,WH,10,5)
+        for i in range(2,17,3):
+            x,y=st[i]; s=1 if (i//3)%2 else -1; R=21+(17-i)*1.5; k.line([(x,y)]+[(x+s*(R*1.15)+math.cos(a)*R*(1-a/9.5)*-s,y-R*.6-math.sin(a)*R*(1-a/9.5)) for a in np.linspace(0,7.6,18)],WH,7,3)
+    if kind=='D':    # two onions, one on the other, and small feet
+        k.shape([(g-86,264),(g+86,264),(g+96,360),(g+70,500),(g+24,600),(g+70,700),(g+84,820),(g+60,960),(g+42,1126),(g+12,1126),(g+10,1000),(g-10,1000),(g-12,1126),(g-42,1126),(g-60,960),(g-84,820),(g-70,700),(g-24,600),(g-70,500),(g-96,360)],OC)
+        for cy,b,a in((400,170,78),(808,170,68)):
+            for f in(.92,.62,.30): 
+                for s in(-1,1): k.line([(g+s*a*f*math.sin(u),cy-b*math.cos(u)*(.96 if f>.9 else .9)) for u in np.linspace(.12,3.02,9)],DK,8,5)
 def fig(kind,pose,seed,n):
     k=Ink(seed); a=ARMS[pose]; c={'A':OC,'B':DK,'C':RD,'D':OC}[kind]; sx={'A':90,'B':64,'C':62,'D':82}[kind]
     k.line([(GX,262),(GX,190)],c,34); body(k,kind); arm(k,GX-sx,286,a[0],a[1],c,n=n); arm(k,GX+sx,286,a[2],a[3],c,n=n+(kind=='B')); k.out(f'fig{kind}_{pose}',seed=seed)
@@ -62,20 +64,28 @@ for kind,s,n in (('A',1,7),('B',2,8),('C',3,7),('D',4,9)):
 # heads: 300x300, centre 150,150, r 96. Eyes slide round the ball
 def head(kind,look,seed):
     k=Ink(seed,300,300); r=96; g=150; c={'A':OC,'B':DK,'C':RD,'D':OC}[kind]; yaw,pit=dict(shut=(0,0),dl=(-.62,.34),dr=(.62,.34),d=(0,.55),ul=(-.55,-.42),ur=(.55,-.42),u=(0,-.6))[look]; mx,my=g+yaw*r*.55,g+pit*r*.6
+    q=lambda deg:((deg+180)%360)-180
+    def rad(d):      # d: degrees from straight up. a bulb, an owl's tufts, a flower, an acorn
+        if kind=='A': return r*(1+.40*math.exp(-(q(d-yaw*14)/19)**2)-.05*math.cos(math.radians(2*d)))
+        if kind=='B': return r*(1+sum(.42*math.exp(-(q(d-s*40-yaw*16)/11)**2) for s in(-1,1)))
+        if kind=='C': return r*(.98+.17*abs(math.cos(math.radians((d-yaw*24)*4.5))))
+        return r*(1.0+.06*math.cos(math.radians(2*d)))
+    ed=lambda f:[(g+math.sin(math.radians(d))*rad(d)*f,g-math.cos(math.radians(d))*rad(d)*f) for d in range(0,360,4)]
     if kind=='A':
-        for i in range(17): a=math.radians(-200+i*13.75+yaw*16); k.line([(g+math.cos(a)*r,g+math.sin(a)*r),(g+math.cos(a)*(r+30+6*(i%2)),g+math.sin(a)*(r+30+6*(i%2)))],c,7,4)
+        x0,y0=g+yaw*22,g-r*1.36
+        for s in(-1,1): k.line([(x0,y0),(x0+s*20,y0-16),(x0+s*38,y0-8)],c,12,4)
+    if kind=='D': k.line([(g+yaw*24,g-r),(g+yaw*24+10,g-r-34)],DK,15,11)
+    k.shape(ed(1.),c); pp=ed(.965); k.line(pp+pp[:2],WH if kind!='A' else RD,6)
+    if kind=='D':    # the cap of the acorn
+        cap=[(g+math.sin(math.radians(d))*r*1.05,g-math.cos(math.radians(d))*r*1.06) for d in range(-68,69,8)]; low=[(g+x*r*.97,g-r*.40+(1-x*x)*-r*.02+yaw*x*6) for x in np.linspace(1,-1,9)]; k.shape(cap+low,DK)
+        for i in range(-3,4): k.line([(g+i*24+yaw*16,g-r*.46),(g+i*17+yaw*22,g-r*.93)],OC,5,4)
     if kind=='B':
-        for s in(-1,1): k.line([(g+s*30+yaw*20,g-r*.9),(g+s*46+yaw*34,g-r-22),(g+s*30+yaw*50,g-r-44)],c,9,5)
-    if kind=='D':
-        for s in(-1,0,1): k.line([(g+s*34+yaw*24,g-r*.92),(g+s*50+yaw*30,g-r-38)],c,8,8); k.dot(g+s*50+yaw*30,g-r-40,9,WH)
-    k.ell(g,g,r,r*1.04,c); k.ell(g,g,r-3,r*1.04-3,WH if kind!='A' else RD,8 if kind!='B' else 6)
-    # a line of paint down the face turns with it
-    k.line([(g+yaw*30,g-r*.92),(mx,my-40),(mx,my+18)],WH if kind in'BC' else DK,8,6)
-    if kind in'CD': k.line([(g-r*.8,my+52),(mx,my+62),(g+r*.8,my+52)],DK if kind=='D' else WH,8)
-    else:
-        for i in range(5): k.dot(mx+(i-2)*17*(1-abs(yaw)*.3),my+58-abs(i-2)*3,5.5,WH)
+        for s in(-1,1): k.line([(mx+s*64,my-34),(mx+s*42,my-50),(mx+s*18,my-56)],WH,8,5)
+    if kind=='C':
+        for d in range(0,360,40): a=math.radians(d+20+yaw*24); k.line([(g+math.sin(a)*r*.80,g-math.cos(a)*r*.80),(g+math.sin(a)*r*.98,g-math.cos(a)*r*.98)],WH,6,3)
+    mo=[(mx-22,my+60),(mx-8,my+53),(mx+8,my+53),(mx+22,my+60)] if look!='shut' else [(mx-15,my+56),(mx,my+58),(mx+15,my+56)]; k.line(mo,WH if kind in'BC' else DK,8,7)      # one small worried mouth
     for s in(-1,1):
-        ex=mx+s*38*(1-abs(yaw)*.28)+(4*s if 0 else 0); ey=my-8; sq=1-.45*max(0,s*yaw) 
+        ex=mx+s*38*(1-abs(yaw)*.28)+(4*s if 0 else 0); ey=my-(8 if kind!='D' else -2); sq=1-.45*max(0,s*yaw) 
         if look=='shut': k.line([(ex-19,ey+2),(ex,ey+7),(ex+19,ey+2)],WH,8)
         else: k.ell(ex,ey,28*sq,29,WH); k.ell(ex+yaw*13*sq,ey+pit*13,12*sq,13,(.10,.08,.08)); k.ell(ex,ey,28*sq,29,(.2,.14,.14),5)
     k.out(f'head{kind}_{look}',flake=.33 if look=='shut' else .25,seed=seed)
@@ -86,3 +96,10 @@ for i in range(5):
     h=w=300; k=Ink(60+i,w,h); n=[6,7,6,8,7][i]; k.line([(150,290),(150,190)],WH,58,50); k.ell(150,175,40,44,WH)
     for j in range(n): a=math.radians(-90-62+124*j/(n-1)); l=[92,104,98,88,100][i]*(1-.22*abs(j/(n-1)-.5)*2); k.line([(150+math.cos(a)*26,170+math.sin(a)*26),(150+math.cos(a)*l,170+math.sin(a)*l)],WH,17,13)
     m=blur(k.a[...,3].astype(np.float32)/255,1.6); m=np.clip((m-.35)*3,0,1); yy,xx=np.mgrid[0:h,0:w]; d=np.hypot((xx-150)/1.0,(yy-155)/1.08); sp=ss(148,70,d+34*(noise(h,w,40,70+i,3)-.5)*2); sp*=ss(.30,.62,noise(h,w,4,80+i,2)*.6+.5*sp); c=[OC,RD,DK,OC,RD][i]; wr(C+f'stencil{i}.png',np.ones((h,w,3))*np.array(c)/2.5,np.clip(sp*(1-m)*.92,0,1))
+
+if len(sys.argv)>1:
+    S=np.zeros((1000,2300,3),np.float32)+.55
+    for i,kd in enumerate('ABCD'):
+        for (n,x,y,sc) in ((f'fig{kd}_still',i*560,150,.6),(f'fig{kd}_hide',i*560+270,150,.6),(f'head{kd}_dl',i*560+300-128+8,85+0,.85),(f'head{kd}_shut',i*560+300-128+278,85,.85)):
+            b=cv2.imread(C+n+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255; b=cv2.resize(b,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)[:,:2300-x]; b=b[:1000-y]; a=b[...,3:]; q=S[y:y+b.shape[0],x:x+b.shape[1]]; q[:]=q*(1-a)+q*b[...,2::-1]*2.5*a
+    cv2.imwrite(sys.argv[1],(np.clip(S,0,1)[...,::-1]*255).astype(np.uint8))

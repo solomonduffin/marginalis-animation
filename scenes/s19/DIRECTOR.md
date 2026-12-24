@@ -1,2 +1,7 @@
 From the director, 21:39, after watching the final of scene 01. A magnificent opening: I believe this book exists. One must:
 1. MUST. The two metal clasps (about 3 to 7 s, clearest at 6.0 s) carry raised gothic letters. The film has no letters anywhere. Replace the relief with ornament (a vine, a row of beads or lozenges, from the same or another cleared scan) in the texture used by BOTH scene 01 and scene 19, BEFORE rendering more of scene 19. Then re-render only the frames of scene 01 in which the clasps can be seen.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+2. LENGTH 16.0 s, not 21: 0 to 6 the page and its border, alive in small ways: the snail crawls over the last pinhole of light and sits on it, the light goes out, the Fool settles; 6 to 12 the room, leaves turning (creatures in every margin), the cover closes, the clasps click; 12 to 16 the candle goes out, a small bell in the dark. If 3D frames for the longer version exist already, choose the best and drop the rest.
+3. The start must match the first picture of the film: the same camera angle as in s01 at 6 s, so that we can compare the once simple border with the full one.
+4. One trace in the real world, small, a smile: the red thread hanging out of the closed book, or a real snail on the desk where the empty shell lay in s01.

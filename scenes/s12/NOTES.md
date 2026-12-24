@@ -42,5 +42,5 @@
 - The arms of the outer rings are the painted arms again, so a patient eye will find repeats.
 
 ## If a neighbour changes
-- s11's last frame: bake again with the command at the top of `last11.py`, then render s12 again.
+- s11's last frame: run `last11.py` (it takes the last frame out of `out/scenes/s11.mp4`, no GPU), then render s12 again.
 - s13's stars: run `bake_stars.py`, then render s12 again.

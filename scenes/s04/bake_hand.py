@@ -6,16 +6,24 @@ yy,xx=np.mgrid[0:h,0:w].astype(np.float32)
 T=dict(palm=[(1190,1230,100),(1170,1500,190),(1000,1850,360),(900,2100,360)],index=[(888,240,108),(941,500,126),(985,740,142),(1027,950,150),(1080,1250,160)],
  pinky=[(330,1470,102),(400,1600,118),(470,1760,112),(515,1880,92)],ring=[(540,1270,118),(570,1380,135),(640,1600,135),(735,1800,112),(760,1850,95)],
  middle=[(765,985,128),(765,1080,148),(815,1300,112),(880,1500,110),(915,1650,98)],thumb=[(1035,1070,95),(1025,1130,128),(1075,1310,165),(1080,1480,118)])
+def spline(p,n=9):
+    """one smooth bone instead of straight pieces, so the burin lines never break at a seam"""
+    q=np.array([2*np.array(p[0])-np.array(p[1])]+[np.array(v,float) for v in p]+[2*np.array(p[-1])-np.array(p[-2])],float); o=[]
+    for i in range(1,len(q)-2):
+        a,b,c,d=q[i-1],q[i],q[i+1],q[i+2]
+        for u in np.arange(n)/n: o.append(tuple(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3)))
+    return o+[tuple(q[-2])]
 Z=np.full((h,w),-1e3,np.float32); NX=np.zeros((h,w),np.float32); NY=NX.copy(); NZ=NX.copy()+1; PH=NX.copy(); PV=NX.copy(); ID=np.zeros((h,w),np.int32)
 base=dict(palm=-160,index=-60,pinky=40,ring=60,middle=80,thumb=130)
 for i,(n,p) in enumerate(T.items()):
-    p=[((x*K-OXY[0]),(y*K-OXY[1]),r*K) for x,y,r in p]; best=np.full((h,w),1e9,np.float32); sacc=0; V=np.zeros((h,w),np.float32); S=V.copy(); RR=V.copy()+1; DX=V.copy(); DY=V.copy()
+    p=spline([((x*K-OXY[0]),(y*K-OXY[1]),r*K) for x,y,r in p]); best=np.full((h,w),1e9,np.float32); sacc=0; V=np.zeros((h,w),np.float32); S=V.copy(); RR=V.copy()+1; DX=V.copy(); DY=V.copy()
     for q0,((x0,y0,r0),(x1,y1,r1)) in enumerate(zip(p,p[1:])):
         dx,dy=x1-x0,y1-y0; l=math.hypot(dx,dy); u=((xx-x0)*dx+(yy-y0)*dy)/l**2; uc=np.clip(u,0,1); ue=np.clip(u,-9 if q0==0 else 0,9 if q0==len(p)-2 else 1); px,py=x0+dx*uc,y0+dy*uc; r=r0+(r1-r0)*uc; ex,ey=xx-px,yy-py; d=np.hypot(ex,ey)/r; m=d<best-1e-4; best[m]=d[m]; DX[m]=(ex/r)[m]; DY[m]=(ey/r)[m]; RR[m]=r[m]; S[m]=(sacc+ue*l)[m]; V[m]=((ex*-dy+ey*dx)/l/r)[m]; sacc+=l
+    S,V,RR,DX,DY=blur(S,20),blur(V,12),blur(RR,20),blur(DX,6),blur(DY,6); best=blur(best,3)
     f=np.clip(1-best**2,0,None); z=base[n]+np.sqrt(f)*RR; m=(best<1.04)&(z>Z) if n!='palm' else np.ones((h,w),bool)
     q=np.sqrt(np.clip(1-np.clip(best,0,1)**2,.02,1)); Z[m]=z[m]; NX[m]=np.clip(DX,-1.1,1.1)[m]; NY[m]=np.clip(DY,-1.1,1.1)[m]; NZ[m]=q[m]; PH[m]=(S+.55*RR*np.sqrt(np.clip(1-V**2,0,1)))[m]; PV[m]=(V*RR)[m]; ID[m]=i
 nl=np.sqrt(NX**2+NY**2+NZ**2); NX/=nl; NY/=nl; NZ/=nl
-NXs,NYs,NZs=blur(NX,7),blur(NY,7),blur(NZ,7)
+PH=PH*1.; NXs,NYs,NZs=blur(NX,7),blur(NY,7),blur(NZ,7)
 # tone from the photograph: broad modelling + its own cracks and veins
 broad=blur(Lf,14); fine=Lf-blur(Lf,22); lo,hi=np.percentile(broad[A>.9],[2,99]); tone=np.clip((broad-lo)/(hi-lo),0,1)
 detail=np.clip(fine*5.5,-1,.6)

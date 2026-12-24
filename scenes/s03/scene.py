@@ -8,7 +8,7 @@ from scipy.interpolate import PchipInterpolator as PCH
 DUR=10.5
 F=1600.; C='assets/cut/s03/'
 TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left','t_two','t_thin','t_beh','t_r','t_trunk']
-LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag','p_stag_shut','b_a','b_b','b_c']
+LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag','p_stag_shut','f_top','b_a','b_b','b_c']
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
@@ -142,7 +142,7 @@ def paint(S,t,T0=None):
     row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',548,234,2450,305,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',415,292,2385,105); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
@@ -165,6 +165,7 @@ def paint(S,t,T0=None):
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
     pc('t_giant',-900,900,-420,1700,ax=.30,br=1.1); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
+    if t<2.6: pc('f_top',-900,-788,-420,340,ax=.30,br=1.1,sh=0)      # the giant's crown goes on above the edge of the scan
     row(-560,640,((-720,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
     if t<3: curtain(S,t,dk)
     if t<1.15: S.sprite(C+'in_trunk.png',-1060-(1150*t+1250*t*t),0,h=1290,anchor=(0,.5),screen=True,shadow=.8,shadow_blur=60,shadow_off=(10,6),shadow_col=(0,.012,.012))      # the trunk that closed s02 slides on
@@ -188,9 +189,9 @@ def raytex(S,v):
     if ('rays',v) not in S._texs:
         N=1400; a=np.zeros((N,N,4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(N/2,N/2); q=np.random.default_rng(5); M=44
         for i in range(M):
-            L=(640 if i%4==0 else 500 if i%2==0 else 400)*(1+.10*q.normal()); an=(i+.18*q.normal()+(.5 if v else 0)*.35)*360/M; c.save(); c.rotate(an); P=skia.Path(); r0=62; w=2.6 if i%2==0 else 2.1; X=np.linspace(r0,L,40); wv=np.zeros(40) if i%2==0 else 6.5*np.sin((X-r0)/(L-r0)*6.283*3.5+v*1.2)*np.linspace(.3,1,40); hw=w*(1-(X-r0)/(L-r0))**.7+.25
+            L=(640 if i%4==0 else 500 if i%2==0 else 400)*(1+.10*q.normal()); an=(i+.18*q.normal()+(.5 if v else 0)*.35)*360/M; c.save(); c.rotate(an); P=skia.Path(); r0=62; w=1.6 if i%2==0 else 1.35; X=np.linspace(r0,L,40); wv=np.zeros(40) if i%2==0 else 6.5*np.sin((X-r0)/(L-r0)*6.283*3.5+v*1.2)*np.linspace(.3,1,40); hw=w*(1-(X-r0)/(L-r0))**.7+.25
             P.moveTo(float(X[0]),float(wv[0]-hw[0])); [P.lineTo(float(x),float(y-h)) for x,y,h in zip(X[1:],wv[1:],hw[1:])]; [P.lineTo(float(x),float(y+h)) for x,y,h in zip(X[::-1],wv[::-1],hw[::-1])]; P.close(); c.drawPath(P,skia.Paint(Color=skia.Color(255,255,255),AntiAlias=True)); c.restore()
-        s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; al=a[...,3].astype(np.float32)/255; Y,X=np.mgrid[0:N,0:N]; r=np.hypot(X-N/2,Y-N/2)/(N/2); al*=np.clip(1.05-r,0,1)**1.1; o=np.dstack([np.full((N,N,3),255,np.uint8),(al*255).astype(np.uint8)]); S.tex(o,key=('rays',v))
+        s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; al=a[...,3].astype(np.float32)/255; Y,X=np.mgrid[0:N,0:N]; r=np.hypot(X-N/2,Y-N/2)/(N/2); al*=np.clip(1.05-r,0,1)**1.1*np.clip((r-.085)/.09,0,1); o=np.dstack([np.full((N,N,3),255,np.uint8),(al*255).astype(np.uint8)]); S.tex(o,key=('rays',v))
     return S._texs[('rays',v)]
 def eye(c,kind,shut,lx,ly):
     ink=skia.Paint(Color=skia.Color(10,14,16),AntiAlias=True); W=lambda w,col:skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)

@@ -95,7 +95,7 @@ SWELL=[(-5.2,-1.2,23.5,11.5,2,1,1,.11,-.05),(3.2,-3.1,22.,9.,0,1,0,.23,.02),(10.
 def look(S,d,cam,t,add):
     """The Looker. Hangs a sphere in the sky, notices something, leans down, looks, straightens it, leaves."""
     j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
-    ball_=np.array([10.5,12.6-1.6*sm(t,2.,5.4)+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
+    ball_=np.array([10.5,12.6-1.6*sm(t,1.6,4.8)+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
     tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,t); front=np.array([-.25,-.02,-1.])
@@ -103,7 +103,7 @@ def look(S,d,cam,t,add):
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(t)                                              # screen place of the tower's right side
     tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,480)])),9.6)
-    reach=sm(t,8.7,11.2)*(1-sm(t,14.9,16.7)); away=sm(t,6.6,9.); hold=ball_+np.array([7.0+1.6*sm(t,5.8,7.),-1.2+.5*sm(t,5.8,7.),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
+    reach=sm(t,8.7,11.2)*(1-sm(t,14.9,16.7)); away=sm(t,4.7,8.1); hold=ball_+np.array([7.0+1.6*sm(t,4.5,5.7),-1.2+.5*sm(t,4.5,5.7),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
     A_=[dict(space='world',to=mix(hold,low0,away),pole=mix((-.9,-.2,-.5),(-1,-.2,.2),away),hand=mix((-1.,.45,-.1),(-.2,-1,-.3),away),palm=mix((-.3,-.2,1.),(0,0,1.),away),curl=tuple(mix((14,16),(20,25),away)),thumb=(35,10)),
         dict(space='world',to=mix(work,wr,reach),pole=mix((1,-.3,.1),(1.,.1,.2),reach),hand=mix((0,-1,-.1),dirn@root[:3,:3]/2.45,reach),palm=mix((-.3,0,1.),np.array([0,-.25,1.])@root[:3,:3]/2.45,reach),curl=tuple(mix((28,30),(72,78),reach)),index=tuple(mix((16,20),(6,9),reach)),thumb=tuple(mix((30,20),(-58,32),reach)))]

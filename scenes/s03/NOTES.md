@@ -9,7 +9,7 @@
 - s03/harley4751_owl (British Library, Harley MS 4751, bestiary, 1230-40, CC0): the owl. Fetched for this scene.
 - assets/plates/s02/closing.png: the trunk that closes s02, copied to assets/cut/s03/in_trunk.png and given a right edge.
 - Shared puppets: the Fool, the Marotte, the snail (Ormesby Psalter, Bodleian Douce 366, CC BY-NC: needs its credit line).
-- Drawn by us: the pairs of eyes, the owl's shut lids, grass blades along the hill edges. Shaders: mist, light, cast shadow.
+- Drawn by us: the pairs of eyes, the owl's shut lids, grass blades along the hill edges, the gold rays, the stag's shut lid. Shaders: mist, light, cast shadow.
 
 ## How it is made
 `bake.py` cuts every piece, grades all books to one dusk palette and makes a second picture of each piece as it looks when lit from the left, the right or through the leaves. `scene.py` paints 18 depths and adds that light according to where the piece stands around the glint. `dry.py` runs all frames without a GPU to catch mistakes. Contact and cast shadows are made from the Fool's own outline. The standing foot never slides (`lock`).
@@ -19,7 +19,9 @@
 - The owl is the sound. It hoots, and when the Fool looks round it is asleep. So is everything else with eyes.
 - The snail from s02 follows him along the path, at its own speed.
 - The cock's head looks forward while he creeps and snaps backward at the hoot, half a second before he turns.
-- The camera flies the last 2.4 s with real motion blur (12 samples a frame). The stag stands still and watches us pass.
+- The camera flies the last 2.4 s with real motion blur (20 samples a frame). The stag stands still, blinks once (8.88) and watches us pass.
+- The glint opens as painters drew holy light: fine gold rays, one straight, one waved, behind the trunks. They are strongest at 5.08 and fade to a whisper.
+- The Marotte says no by really turning its head (mirror image on each pose), not by wobbling.
 
 ## Sound cues (seconds from the start of the scene)
 - 0.0-0.9 the big trunk slides off (wood, air); 0.3-1.7 trunks part (low creaks); insects and a held low note from 1.0
@@ -31,4 +33,10 @@
 - 8.1-10.3 rushing air as we fly past him; brush of leaves 9.1; near silence at 10.5 with the bell's ring left over
 
 ## Weak spots
-- see the end of the scene report; the bushes and tussocks repeat if one looks for it.
+- The dusk part (1.5 to 4.9) is held in one blue-green; it is meant to make the gold strike, but it is the plainest stretch.
+- The stag is only a head and neck in the source. The grass hides the cut; do not raise it.
+- Bushes and tussocks come from four cuts and repeat if one looks for it. The left end of the meadow is a mirror image for the first two seconds.
+- The bottom of the hill and the ground lit at 5.0 show the brush and weave of David's panel enlarged.
+
+## Commands
+`python scenes/s03/bake.py [names]`, `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)

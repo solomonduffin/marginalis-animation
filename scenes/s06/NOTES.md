@@ -39,3 +39,4 @@ Frame 0 uses scene 5's last pose (compass in the tan-sleeved hand), its glow (.4
 bake_trees, bake_town, bake_misc, bake_hold, bake_ground, bake_order2, bake_close, bake_faces, bake_portrait, bake_flower, bake_flat. `cpu.py` draws the scene without the GPU for layout.
 bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower head, leaf, petal (after bake_flower).
 easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.
+bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder.

@@ -27,7 +27,7 @@ SH=dict(shadow=.40,shadow_off=(4,6),shadow_blur=7,rim=.25)
 WHO=dict(
  rabbitA=('rabbit',-1098,1012,262,0,('hop',420,-120,4)), rabbitB=('rabbit_horn',-858,1016,258,1,('hop',520,-150,4)),
  worrier=('worrier',-1430,912,225,0,('hop',500,-160,5)), nurikabe=('nurikabe',-1352,1118,176,0,('slide',420,60,3)), whome=('whome',-1246,896,200,0,('hop',430,-60,4)),
- laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('violet',-1178,140,300,0,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
+ laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1192,150,318,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
  lord=('lord_feather',-1228,-206,262,0,('hop',520,140,4)), simurgh=('simurgh',-1322,-752,240,0,('fly',900,420,0)), cloak=('cloak_one',-1006,-618,216,0,('hop',150,330,3)),
  green=('ethiopian_green',-326,-640,156,0,('fly',60,520,0)), sun=('nasca_sun',60,-634,280,0,('rise',0,300,0)), halo=('ethiopian_halo',372,-632,160,0,('fly',-60,520,0)),
  tengu=('tengu_toy',706,-706,232,1,('hop',-160,330,3)), elA=('elephant_blue',1046,-612,238,0,('hop',-260,340,3)), elB=('elephant_pink',1398,-742,232,0,('fly',-420,520,0)),
@@ -74,7 +74,9 @@ class Cast:
     def p_whome(s,p,mv): return (dict(foreL=5*max(0,L(p,4))*(p%4<1.5)),bl(p,2.6,'who' if (p%4)<1.5 else 'innocent','innocent'),{})
     def p_laundry(s,p,mv): return (dict(tail=10*L(p,2),head=3*L(p,1),armL=2*L(p,1),armR=2*L(p,1)) if not mv else dict(legL=11*math.sin(p*13),legR=-11*math.sin(p*13),tail=12*math.sin(p*9)),'tired' if mv else cyc(p,[(0,'happy'),(2.5,'tired'),(3.1,'happy')]),dict(show=('basket',)))
     def p_oni(s,p,mv): return (dict(hand=18*L(p,2),sleeve=4*L(p,2,.05),head=4*L(p,1),jaw=4*max(0,L(p,2))) if not mv else wm.stride('oni',p),cyc(p,[(0,'happy'),(1.8,'left'),(2.4,'right'),(3.0,'blink'),(3.125,'happy')]) if not mv else 'shock',{})
-    def p_angel(s,p,mv): return (dict(head=6+1.5*L(p,1),armL=10,armR=-12,wingL=-10+2*L(p,1),wingR=10-2*L(p,1)) if not mv else hm.flap(p,1.6,12),'joy' if not mv else 'wonder',dict(rot=-80 if not mv else 0,sq=1+.012*L(p,1)))
+    def p_angel(s,p,mv):
+        if mv: w=math.sin(p*12); return dict(wingL=16*w,wingR=-16*w,armL=-24+6*w,armR=24-6*w,foreL=-10,foreR=10,skirt=5*math.sin(p*6),head=4),'calm',{}
+        b=L(p,1); return dict(head=8+1.5*b,armL=-66,foreL=-96+2*b,handL=-14,armR=66,foreR=98-2*b,handR=14,wingL=-22+1.5*b,wingR=16-1.5*b,skirt=-3+b),'sleep',dict(rot=-80,sq=1+.012*b)          # the little gold one of scene 13, asleep on the scroll
     def p_cock(s,p,mv): return (dm.hop(p) if mv else dict(head=5*L(p,2),lamp=14*L(p,2,.8),tail=5*L(p,2,.3)),bl(p,.5),dict(parts_fx=dict(lamp=dict(glint=.5))))
     def p_lord(s,p,mv): u=ramp(p%4,.3,.8)-ramp(p%4,2.8,3.3); return (wm.stride('lord_feather',p) if mv else dict(torso=-3*u,head=-3*u+2*L(p,1),apron=3*L(p,1),shield=-6*u),bl(p,3.6,'down' if u>.3 else 'calm','down'),{})
     def p_simurgh(s,p,mv): return (add(wm.flap('simurgh',p,1.4 if mv else .5,1. if mv else .55),wm.tailwave(p)) if mv else dict(wingL=10*L(p,1),wingR=-10*L(p,1),head=6*L(p,1,.3),tailA=6*L(p,1,.5),tailA2=10*L(p,1,.4),tailB=7*L(p,1,.45),tailC=6*L(p,1,.6),tailC2=10*L(p,1,.5)),'left',{})

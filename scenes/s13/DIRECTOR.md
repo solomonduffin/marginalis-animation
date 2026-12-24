@@ -1,2 +1,6 @@
 From the director, 21:37, after watching the final. The gold rings on moving lapis are the most beautiful picture in the film. One change:
 1. In the centre of the rings (about 6 to 9 s) the Fool stands with both arms straight out and legs together: inside a ring of angels it reads as a crucifixion. Use the shared pose FLOAT from kit.motion (comes with "from kit import *"; picture: out/frames/t_pose_0.50.png, far right), with your own small drift on top. Better still: he slowly passes through two or three such dancing poses. The pose at 12.9 s with the little angel is perfect, keep it.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+2. LENGTH 22.0 s. The refusal is the moral centre of the film and takes half a second. He measures her hand with the Compass; draws the circle round himself over 1.0 s; the closed circle with her hand still open holds 0.75 s, camera locked; only then he drifts up. After he has gone hold on her open hand and the gap in the ring 1.0 s, her face turning after him. He is small and alone against the sun.
+3. The crown stays on his cap (show includes 'crown').

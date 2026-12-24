@@ -2,3 +2,10 @@ From the director, 21:08, after watching the preview. The scene tells its story 
 1. MOST IMPORTANT. From 0.0 to 5 s the Fool hangs before the sun with arms straight out and legs together: it reads as a crucifixion, which is not our story. Make an X, not a T: arms up in a V, legs apart, one knee bent, weight on one foot, Marotte or compass in one hand. A delighted show-off, never the same arm height left and right. The X also rhymes with the Geometer's measuring of the Fool in s16. Same rule for every later pose in this scene.
 2. The Fool is often lost against sun and crowd (blue sleeve on blue sky, 8 to 11 s). Keep a clear gap around the figure, and let the face, not the profile of the cap, be what we see at 4.5 s and 14 s.
 3. (21:13) For the lifted Fool use the shared pose `FLOAT` from kit.motion (it comes with `from kit import *`). Picture: out/frames/t_pose_0.50.png, far right. YOUR FIRST FRAME is FLOAT with no sway (sway fades in over the first half second): s04 ends on exactly that pose. If out/handover/s04_last.png still shows the old pose, trust FLOAT, not the picture.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+4. The crown slips over his eyes: that is the joke and the warning, and it is gone in half a second. Hold it 0.7 s longer (take it from the falling bread). Total stays 16 s.
+5. The Compass jumps to the left hand at 15.6 s and back at the cut to s06. Keep it in the right hand to the last frame.
+6. The Marotte: one clear second near the barrel in open space, looking up at him, ignored. Now it is lost at the left edge.
+7. The sun face is the largest thing here and the softest. Use a sharper painted or engraved sun, with a leaf-gold ring like the throne in s07. Less speckle in the sky.
+8. At 11.2 s he teleports from the house to the barrel: put the cut on the flash of a compass ring.

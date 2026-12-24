@@ -186,7 +186,7 @@ def edge_x(t): return keys(t,[(.12,1090),(1.5,-1120)],ease=lambda u:ease_io(u,1.
 def dusk_town(S,t):
     """the evening over the town (the last picture of s11, one sheet of paper) lies on a painted scroll; it is rolled away, and the sun was on the scroll all the time"""
     if t>=1.5: return
-    e=edge_x(t); S.sprite(PL+'last11.png',-960,0,w=1920,anchor=(0,.5),screen=True,crop=(0,0,clamp((e+960)/1920),1)) if e<960 else S.sprite(PL+'last11.png',0,0,w=1920,screen=True)
+    e=edge_x(t); S.sprite(PL+'end11.png',-960,0,w=1920,anchor=(0,.5),screen=True,crop=(0,0,clamp((e+960)/1920),1)) if e<960 else S.sprite(PL+'end11.png',0,0,w=1920,screen=True)
     S.draw2d(lambda c:roll(c,27),key='roll',x=e,y=0,w=260,h=1120,screen=True)
 def roll(c,r):
     import skia
@@ -206,7 +206,7 @@ def draw(S,t):
     tierB(S,t,p); marotte(S,t,p); flyers(S,t,p); tierC(S,t,p); rabbits(S,t,p)
     d=dusk(t)*(1-smooth(prog(t,21.7,23.4)))
     if d>0: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.7*d)
-    g=1-smooth(prog(t,.1,1.4)); S.post.update(bloom=.4,paper=.5-.05*g,vig=.34,sat=1+.05*g,contrast=1+.02*g,vcol=(.42-.08*g,.30-.04*g,.22+.12*g)) # begins with the finish of s11
+    g=smooth(prog(t,.15,1.3)); S.post.update(bloom=.4*g,paper=.5*g,vig=.34*g,sharpen=.12*g,grain=.022*g) # frame 0 is the finished last frame of s11, so its finish is not laid on twice
 def sun(S,t):
     f=F_(600); sy=ramp(t,12.9,16.5,0,330,ease_in); S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600)
 def F_(z): return 1600/(1600+z)

@@ -71,7 +71,7 @@ def abs0():
             p=KIT[k]['parent']
             if p in o: a=KIT[k]['at']; sc[k]=sc[p]*KIT[k].get('scale',1); q=(o[p][0]+a[0]*sc[p],o[p][1]+a[1]*sc[p]); o[k]=(q[0]-KIT[k]['pivot'][0]*sc[k],q[1]-KIT[k]['pivot'][1]*sc[k]); todo.remove(k)
     return o,sc
-KO,KS=abs0(); TM={}
+KO,KS=abs0(); TM={}; DRAWN={}; CLEAN=False          # DRAWN: pieces whose bare ink is drawn anew (build_turn.py), because the ink lifted from the card was blotchy
 def kit(n,face=None):
     """a piece of the shared puppet: rgb, alpha, origin on the card, pixels per card pixel"""
     f=KIT[n]['img'] if not face else face; a=np.asarray(Image.open(M+f).convert('RGBA')).astype(np.float32); rgb=a[...,:3].copy(); al=a[...,3]/255; h,w=al.shape; ox,oy=KO[n]
@@ -112,7 +112,7 @@ class Set:
         st=STROKES.get(n)
         if st:
             h,w=al.shape; sh=Sheet((0,0,w,h)); [sh.line([(x-o[0],y-o[1]) for x,y in q],ww,aa,.2) for q,ww,aa in st]; [sh.line([(x-o[0]+12*np.cos(t),y-o[1]+12*np.sin(t)) for t in np.linspace(.4,6.5,9)],6,.9) for x,y in (((1036,1322),(1016,1381)) if n=='torso' else ())]; ex=np.maximum(sh.ink,ex if ex is not None else 0)
-        pv=pivot or (KO[n][0]+KIT[n]['pivot'][0]*KS[n],KO[n][1]+KIT[n]['pivot'][1]*KS[n]); s.add(name or n,lined(rgb,al,k,ex),rgb,al,o,pv,parent,z,k,arr,**kw)
+        pv=pivot or (KO[n][0]+KIT[n]['pivot'][0]*KS[n],KO[n][1]+KIT[n]['pivot'][1]*KS[n]); s.add(name or n,DRAWN[n](al,o,k) if CLEAN and n in DRAWN else lined(rgb,al,k,ex),rgb,al,o,pv,parent,z,k,arr,**kw)
     def faces(s,z):
         for n,zz in(('mouth',.1),('eyes',.2),('brows',.3)):
             d=dict(KIT[n]); d['z']=z+zz; s.p[n]=dict(d,_kit=1); 
@@ -202,14 +202,14 @@ def shoe():
     """the card's second shoe, seen from the side, toe to the left"""
     from cv2 import grabCut
     b=(1160,3030,1530,3330); a=I[b[1]:b[3],b[0]:b[2]]; p=[(1186,3300),(1190,3262),(1216,3232),(1262,3180),(1300,3148),(1330,3128),(1400,3130),(1440,3108),(1452,3066),(1478,3070),(1500,3120),(1510,3170),(1500,3206),(1468,3228),(1400,3240),(1330,3262),(1280,3300),(1236,3316),(1200,3312)]; m=polym(a.shape,p,(b[0],b[1])); return a.astype(np.float32),G(cv2.dilate(m,np.ones((9,9),np.uint8)),1.),b
-def sit():
-    s=Set('sit'); s.node('seat',(1130,1700))
+def sit(name='sit',arms=True,rim=3):
+    s=Set(name); s.node('seat',(1130,1700))
     def base(d):
         o=[(960,1600),(860,1660),(760,1760),(720,1850),(900,1868),(1130,1880),(1400,1868),(1560,1850),(1500,1760),(1400,1660),(1300,1600)]; d.shape(o,'ochre2'); d.line(o[:4],8); d.line(o[7:],8)
     draw(s,'under',(680,1570,1600,1910),base,(1130,1700),'seat',.5,(1130,1650,.05,1130,1880,.2))
     TL=[(1080,1640),(960,1622),(820,1630),(690,1676),(604,1742),(580,1806),(622,1850),(740,1858),(900,1846),(1040,1812),(1130,1750)]; TR=[(1180,1640),(1300,1622),(1440,1630),(1570,1676),(1656,1742),(1682,1806),(1640,1850),(1520,1858),(1360,1846),(1220,1812),(1130,1750)]
-    def thL(d): d.shape(TL,'blue2',rim=3); d.line(TL[:10],9.5); d.hatch([(600,1790),(640,1846),(760,1852),(900,1842)],40,13,-66,seed=31); d.line([(760,1660),(690,1720),(664,1790)],6,.6,.1); d.line([(1000,1660),(900,1690),(830,1740)],6,.5,.1)
-    def thR(d): d.shape(TR,'ochre2',rim=3); d.line(TR[:10],9.5); d.hatch([(1676,1790),(1630,1846),(1510,1852),(1370,1842)],44,12,66,seed=32); d.line([(1500,1660),(1570,1720),(1596,1790)],6,.6,.1); d.hatch([(1664,1750),(1590,1690),(1480,1645)],30,15,-70,seed=33)
+    def thL(d): d.shape(TL,'blue2',rim=rim); d.line(TL[:10],9.5); d.hatch([(600,1790),(640,1846),(760,1852),(900,1842)],40,13,-66,seed=31); d.line([(760,1660),(690,1720),(664,1790)],6,.6,.1); d.line([(1000,1660),(900,1690),(830,1740)],6,.5,.1)
+    def thR(d): d.shape(TR,'ochre2',rim=rim); d.line(TR[:10],9.5); d.hatch([(1676,1790),(1630,1846),(1510,1852),(1370,1842)],44,12,66,seed=32); d.line([(1500,1660),(1570,1720),(1596,1790)],6,.6,.1); d.hatch([(1664,1750),(1590,1690),(1480,1645)],30,15,-70,seed=33)
     draw(s,'legL',(540,1590,1170,1890),thL,(1080,1720),'seat',1,(1100,1700,.05,600,1800,.24)); draw(s,'legR',(1090,1590,1720,1890),thR,(1180,1720),'seat',1.1,(1180,1700,.05,1660,1800,.24))
     SL=[(640,1782),(760,1800),(920,1826),(1080,1850),(1200,1862),(1290,1866),(1300,1926),(1190,1934),(1040,1926),(860,1902),(720,1882),(620,1850),(596,1812)]; SR=[(1620,1782),(1500,1800),(1340,1826),(1180,1850),(1060,1866),(960,1874),(956,1934),(1060,1942),(1210,1932),(1390,1904),(1540,1882),(1640,1850),(1664,1812)]
     def shL(d): d.shape(SL,'blue2',rim=3); d.line(SL[:6],9); d.line(SL[6:]+[SL[0]],9.5); d.hatch([(1280,1924),(1100,1922),(900,1900),(740,1878)],34,13,68,seed=34)
@@ -228,13 +228,14 @@ def sit():
         for f in([(1200,1660),(1300,1700),(1420,1790)],[(930,1640),(860,1720),(800,1800)]): d.line(f,6,.6,.1)
     draw(s,'skirt',(700,1500,1570,1890),skirt,(1130,1600),'seat',4,(1130,1700,.0,1130,1560,.12))
     s.kitpart('torso','seat',7,(1130,1610,.10,1130,1000,.44),pivot=(1112,1600),edge=.75)
-    s.kitpart('armR','torso',8,(1505,1437,.12,1398,1120,.36)); s.kitpart('foreR','armR',9.2,(1612,1540,.0,1700,1800,.16)); s.kitpart('handR','foreR',9.4,(1612,1540,.0,1650,1640,.03)); s.kitpart('tasB','foreR',9.1,(1750,1930,.16,1750,2300,.28),edge=.9)
-    s.kitpart('armL','torso',9,(727,1482,.12,888,1100,.36),edge=.85); s.kitpart('foreL','armL',9.6,(905,1880,.0,640,1600,.14),edge=.55); s.kitpart('tasA','foreL',9.5,(572,1925,.16,560,2300,.28),edge=.9)
+    if arms: s.kitpart('armR','torso',8,(1505,1437,.12,1398,1120,.36)); s.kitpart('foreR','armR',9.2,(1612,1540,.0,1700,1800,.16)); s.kitpart('handR','foreR',9.4,(1612,1540,.0,1650,1640,.03)); s.kitpart('tasB','foreR',9.1,(1750,1930,.16,1750,2300,.28),edge=.9)
+    if arms: s.kitpart('armL','torso',9,(727,1482,.12,888,1100,.36),edge=.85); s.kitpart('foreL','armL',9.6,(905,1880,.0,640,1600,.14),edge=.55); s.kitpart('tasA','foreL',9.5,(572,1925,.16,560,2300,.28),edge=.9)
     s.node('neck',(1150,1015),'torso'); s.kitpart('head','neck',12,(1150,1060,.44,1150,620,.60),pivot=(1150,1015)); s.faces(12); headgear(s)
     s.kitpart('earL','neck',11,(1024,668,.58,970,600,.64)); s.kitpart('tasL','earL',14,(957,600,.64,870,860,.74),edge=.9); s.kitpart('earR','neck',11,(1255,782,.58,1340,700,.64)); s.kitpart('tasR','earR',14,(1370,692,.64,1500,980,.74),edge=.9)
     for n,pv,z,src in(('tasC',(746,1840),4.2,'tasC'),('tasD',(1522,1850),4.2,'tasD')):
         rgb,al,o,k=kit(src); q=(KO[src][0]+KIT[src]['pivot'][0],KO[src][1]+KIT[src]['pivot'][1]); s.add(n,lined(rgb,al,1,cord_ink(src)),rgb,al,(o[0]+pv[0]-q[0],o[1]+pv[1]-q[1]),pv,'skirt',z,1.,(pv[0],pv[1],.24,pv[0],pv[1]+330,.36))
-    s.save((1130,1850),1250)
+    if arms: s.save((1130,1850),1250)
+    return s
 def mud():
     src='assets/cut/fool/marotte_short/'; O=OUT+'marotte/'; os.makedirs(O,exist_ok=True)
     for f in os.listdir(src):

@@ -825,3 +825,59 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:41  s10.** s10: the quarrel opens close, an angel hauls a demon by the foot
 
 ![](s10/2141_s10_9.60.jpg)
+
+**21:44  s03.** The glint opens like a painter's holy light: gold rays, drawn behind the trunks
+
+![](s03/2144_f51.jpg)
+
+**21:45  s05.** s05: final version 4
+
+[watch the clip](s05/2145_final.mp4)
+
+**21:45  s06.** Order: the big sleeve gets a rounded shoulder, like a jointed puppet
+
+![](s06/2145_cpu.jpg)
+
+**21:45  s05.** s05 final 3, X poses and paper edge after the director's notes, 4.5 s
+
+![](s05/2145_G4.5.jpg)
+
+**21:45  s05.** s05 final 3, X poses and paper edge after the director's notes, 6.5 s
+
+![](s05/2145_G6.5.jpg)
+
+**21:45  s05.** s05 final 3, X poses and paper edge after the director's notes, 9.04 s
+
+![](s05/2145_G9.04.jpg)
+
+**21:45  s05.** s05 final 3, X poses and paper edge after the director's notes, 14.3 s
+
+![](s05/2145_G14.3.jpg)
+
+**21:46  s14.** s14: final version 6
+
+[watch the clip](s14/2146_final.mp4)
+
+**21:46  s07.** s07: final version 4
+
+[watch the clip](s07/2146_final.mp4)
+
+**21:47  s14.** The nudge in the finished version: the giant's fingertip on the Fool's tower, pushed a little to the left.
+
+![](s14/2147_h2.jpg)
+
+**21:48  s18.** s18: final version 2
+
+[watch the clip](s18/2148_final.mp4)
+
+**21:48  s07.** The tower, final: above the clouds
+
+![](s07/2148_s07_11.20.jpg)
+
+**21:48  s07.** The tower, final: the people of storey 1 stand up like a pop-up book
+
+![](s07/2148_s07_2.30.jpg)
+
+**21:50  s02.** s02: final version 7
+
+[watch the clip](s02/2150_final.mp4)

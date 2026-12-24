@@ -204,6 +204,6 @@ def draw(S,t):
     e=cl((t-STOP)/DR); S.post.update(vig=.35*e,vcol=(.42,.30,.22),grain=.022,bloom=.42*(1-e),sharpen=0.)
     if e<1:
         with S.group(keep=True) as g: world(S,t); full_stop()
-        q=e; Rb=14+(1420-14)*(1-ease_io(q,2.1))**1.45; S.shader(DRAIN,dict(pic=g['tex'],Rb=float(Rb),sw=float(2.6*q**1.6),ink=float(min(1,q*7)*(1-tl.ramp(q,.80,.985))),raw=float(q),vel=VEL))
+        q=e; Rb=14+(1420-14)*(1-ease_io(q,2.1))**1.45; S.shader(DRAIN,dict(pic=g['tex'],Rb=float(Rb),sw=float(2.6*q**1.6),ink=float(min(1,q*7)*(1-tl.ramp(q,.68,.95))),raw=float(q),vel=VEL))
     else:
         w=t-(STOP+DR); r=14*(1+.22*math.exp(-w*13)*math.sin(w*34)); S.shader('uniform float r; uniform vec3 vel; vec4 image(vec2 p){ float a=clamp((r-length(p)*540.)/1.05*(R.y/1080.)+.5,0.,1.); return vec4(mix(vel,vec3(.012,.010,.010),a),1); }',dict(r=float(r),vel=VEL))

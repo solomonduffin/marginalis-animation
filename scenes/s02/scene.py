@@ -81,7 +81,7 @@ def hop(k):
 def flock(S,t):
     p=step(t); L=[]
     for i,(n,x,dy,h,f) in enumerate((('sheep1',800,120,88,0),('sheep2',905,152,102,1),('lamb1',842,172,60,0),('sheep3',985,122,96,0),('sheep1',1082,146,92,1),('lamb2',1010,176,58,1))):
-        g=(rnd(i,int(p*.9))-.5)*3; k=(p-dg.SCARE)*8-int(rnd(i,3)*3); lift,sq=0,1.; d=1 if x>950 else -1
+        g=(rnd(i,int(p*.9))-.5)*3; k=(p-dg.SCARE)*8-int(rnd(i,3)*3); lift,sq=0,1.; d=.72 if 950<x<1050 else -1
         if 0<=k<16: a,b=hop(k%8); lift,sq=a*(1 if k<8 else .6),b; x+=d*62*min(2,(int(k)//8)+min(1,(k%8)/5.)); f=0 if d>0 else 1; g=(-9 if k%8 in(1,2) else 7 if k%8 in(4,) else 0)*d
         elif k>=16: x+=d*124; f=0 if d>0 else 1
         elif dg.SHEEP+.125<=p: g=-6 if f==0 else 6          # heads up: they have seen it
@@ -99,10 +99,10 @@ def page_fall(S,t):
     """peels off the book, stands up, comes free, sails out over the open grass to the dog. Nothing else moves meanwhile."""
     p=step(t)
     if not PEEL<=p<dg.GRAB: return
-    n=int(round((p-PEEL)*8)); bx,by=book_at(S,PEEL)
-    if n<3: a=[(0,0,-26,.45,52),(-4,-8,-12,.72,58),(-10,-20,2,.94,64)][n]; S.sprite(P2+'page.png',bx+a[0],by+a[1]+18,h=a[4],anchor=(.1,1.),rot=a[2],sx=a[3],shadow=.45,shadow_blur=7,shadow_off=(5+3*n,8+4*n)); return
-    k=[(-26,-34,-14,1.),(-66,-24,-34,.9),(-112,16,-8,1.),(-118,64,22,.95),(-96,104,38,.85),(-122,158,4,1.),(-152,206,-30,.9)]; m=min(n-3,6)
-    if p<LAND: q=k[m]; S.sprite(P2+'page.png',bx+q[0],by+q[1],h=70,rot=q[2],sx=q[3],shadow=.42,shadow_blur=12,shadow_off=(12,22),wave=(3,50,p*9,1)); return
+    n=int(round((p-PEEL)*8)); bx,by=book_at(S,PEEL)      # lifts, slides down over the lower edge of the book, hangs a moment on the robe, then sails off to the left
+    if p<LAND:
+        dx,dy,ro,sx,h=[(0,0,-24,.80,58),(-3,12,-15,.92,64),(-12,40,-4,1.,70),(-24,72,10,1.,72),(-58,90,36,.92,72),(-100,100,18,1.,72),(-132,120,-14,1.,72),(-116,160,-38,.9,72),(-128,204,-8,1.,72),(-152,240,26,.92,72)][min(n,9)]
+        S.sprite(P2+'page.png',bx+dx,by+dy,h=h,rot=ro,sx=sx,shadow=.45,shadow_blur=6+min(n,6),shadow_off=(4+min(n,6),6+2.5*min(n,6)),wave=(3 if n>2 else 1,50,p*9,1)); return
     ground(S,1846,404,104,13,.45); S.sprite(P2+'page.png',1846,397,h=68,rot=76,sx=.72,shadow=.38,shadow_blur=6,shadow_off=(3,4))
 STR=json.load(open(C+'strokes/strokes.json')); T_STR=[1.25+.5*i for i in range(9)]+[9.,9.5,10.,10.5,11.]
 def painter(S,t):
@@ -172,7 +172,7 @@ zonec.WOOD=curve([(17.1,1010),(17.4,820),(17.7,600),(18.1,450),(18.35,0),(18.7,-
 def cam(t): return CAM(t)
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
-_move('cliff',430,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
+_move('cliff',550,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
     zm=ZOOM(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),zoom=zm); S.post.update(paper=.30,vig=.26,sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
     valley.draw_valley(S,t,S.V,acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing),planes=SET,skip=('near_branch','flowers'))

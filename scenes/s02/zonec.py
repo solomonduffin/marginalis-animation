@@ -21,10 +21,10 @@ def pig(S,t):
     if abs(x-S.cam[0])>1100: return
     ground(S,x,y,160,14,.4*(1+hop/70)); S.sprite(C+'v2/pig.png',x,y+hop,h=h,anchor=(.5,1),rot=rot,**SH)
     if u>=.75: q=math.radians(rot); c,d=math.cos(q),math.sin(q); ax,ay=.30*280*s,-.80*h; S.sprite(C+'b_cap.png',x+c*ax-d*ay,y+hop+d*ax+c*ay,scale=.44,rot=rot+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
-BX0=2350; BX1=2480
+BX0=2350; BX1=2430
 def carrier(p):
     """stands and rests; 8.625 takes up his walk; 9.75 the dog is between his legs; pitches forward, throws himself back, and the beam goes up"""
-    x=keys(p,[(8.625,BX0),(9.75,BX1),(9.875,BX1),(10.,BX1+8),(10.125,BX1+12),(10.25,BX1+10),(10.375,BX1+34),(10.5,BX1+104),(10.625,BX1+122),(10.75,BX1+143),(10.875,BX1+134),(11.,BX1+84),(11.125,BX1+24),(11.25,BX1)],ease=lambda v:v)
+    x=keys(p,[(8.625,BX0),(9.75,BX1),(9.875,BX1),(10.,BX1+6),(10.125,BX1+10),(10.25,BX1+34),(10.375,BX1+84),(10.5,BX1+154),(10.625,BX1+172),(10.75,BX1+193),(10.875,BX1+184),(11.,BX1+134),(11.125,BX1+62),(11.25,BX1+34)],ease=lambda v:v)
     if p<=8.625: return x,dict(torso=2+.8*sin(p*1.8),beam=3+.6*sin(p*1.8),head=2*sin(p*1.1),legL=-10,legR=9),None
     if p<9.75: q=(x-BX0)/156.; return x,add(dict(walk(q,1.,.6,4),armL=0,armR=0),dict(beam=-1+1.4*sin(q*12.6),head=2*sin(p*3))),None
     n=int(round((p-9.75)*8)); T=[6,12,15,13,-2,-9,-10,-11,-12,-14,-9,-4,0][min(n,12)]; B=[1,1,1,1,6,9,4.2,4.8,5.6,-3,9,12,11][min(n,12)]      # 6 to 8 is the blow, held: the end of the beam stays against the cap and pushes it over
@@ -75,7 +75,7 @@ def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,ar
     if toe is not None: x+=toe-F.point(M,'shinL',72,1185)[0]
     elif grp in('sit','prone'): x+=x-F.point(M,'hips',358,168)[0]      # x is where the hips are, however he is turned
     if toe is not None or grp in('sit','prone'): M=F.solve(x,Y,FH,po,flip=True,seed=9,t=t)
-    if plant: h=F.point(M,'foreR',196,208); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))))
+    if plant: h=F.point(M,'foreR',196,208); need=(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-need); more=min(420.,max(0.,need-1610)); Q=F.solve(x,Y,FH,po,flip=True,seed=9,t=t)['m_stick']; S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,0],[0,1,more],[0,0,1.]]),crop=(0,.62,1,1),opacity=float(more>6),**(SH if more>6 else {}))
     F.draw(x,Y,FH,t=t,pose=po,flip=True,seed=9,show=show,**{**SH,**kw}); F.parts['m_stick']['pivot'][1]=155.; return x,M
 LOOK=(-1,1)                                       # mirrors the head only: he looks back over his shoulder
 def fool_behind(S,t):
@@ -110,8 +110,8 @@ def fool(S,t):
         if n<6:                                   # flat on his front, heels in the air; the heels come down; a long moment
             k=n-3; ground(S,3850,Y+4,470,26,.55); fd(S,t,3764+6*k,dict(root=([-92,-86,-88][k],0,0),torso=[6,16,10][k],head=[-14,34,24][k],legL=[-6,2,0][k],shinL=[-96,-60,-24][k],legR=[4,-2,2][k],shinR=[-62,-84,-12][k],armL=[128,134,132][k],foreL=[14,8,10][k],armR=[96,92,92][k],foreR=10,crest=[-24,16,0][k],earL=[30,-14,0][k],earR=[-30,14,0][k]),'prone',T=[-84,-74,-82][k],grip=[1150,1100,1150][k],slv=-60,lift=[0,9,0][k],face=['shock','shock','stare'][k],mface='shock' if k<2 else 'worry')
             dust(S,t,TRIP+.375,3790,Y); return
-        k=n-6; rot,x,l=[(-140,3846,0),(-232,3896,0),(-338,3936,-14)][k]; ground(S,x+10,Y+4,300,26,.55)          # over he goes: head down, on his back, up on his seat
-        fd(S,t,x,dict(root=(rot,0,0),torso=[-22,-16,-10][k],head=[-30,-26,-14][k],armL=[70,60,50][k],foreL=[40,34,20][k],armR=[20,-20,-30][k],foreR=0,crest=[30,40,20][k],earL=[-30,-40,-20][k],earR=[30,40,20][k]),'sit',T=[-52,-14,34][k],grip=[1250,1300,900][k],lift=l,slv=[0,0,-50][k],face=['shock','shock','blink'][k],mface='shock'); dust(S,t,TRIP+.375,3790,Y); return
+        k=n-6; rot,x,l=[(-112,3838,0),(-196,3880,0),(-286,3922,0)][k]; ground(S,x+10,Y+4,250,26,.55)          # one round ball: knees to the chest, chin tucked, the stick held along his back; over he goes and up on his seat
+        fd(S,t,x,dict(root=(rot,0,0),torso=[40,44,30][k],head=[34,38,26][k],armL=[30,34,30][k],foreL=[-64,-70,-50][k],armR=[34,38,24][k],foreR=[-40,-44,-30][k],crest=[-30,-34,20][k],earL=[-20,-24,-10][k],earR=[20,24,10][k]),'sit',T=rot+[100,100,96][k],grip=[620,620,500][k],lift=l,slv=[0,0,-30][k],face=['shock','blink','blink'][k],mface='shock'); dust(S,t,TRIP+.375,3790,Y); return
     if p<UP:                                      # sits; the stars go; he looks round; the two consider each other; hand to the cap, a bow, a flourish
         v=int(round((p-SEAT)*8)); w=int(round((p-TIP)*8)); back=v>=3; ground(S,HX+26,Y+6,450,40,.70); ground(S,HX+2,Y-2,300,30,.70)
         pose=dict(root=([-7,3,0][min(v,2)],0,0),torso=[-9,5,-2][min(v,2)]+1.*sin(p*2.4),armR=6,foreR=-14,armL=46,foreL=-34,tasA=-20,head=[10,-8,-2][min(v,2)]); hv=[10,-8,-2][min(v,2)]; T=[62,70,74][min(v,2)]; arm=None
@@ -148,4 +148,4 @@ def front(S,t):
 def closing(S,t):
     """the edge of the dark wood: two trees with roots and a hanging crown come in from the right and wait while he looks up at them; he walks in; then the old trunk of the hand-over fills the frame"""
     if t<17.1: return
-    z=-900; k=1600/(1600+z); edge=WOOD(t); S.sprite(P2+'closing3.png',edge+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.45,shadow_blur=34,shadow_off=(-20,6))
+    z=-900; k=1600/(1600+z); edge=WOOD(t)/S.cam[3]; S.sprite(P2+'closing3.png',edge+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.45,shadow_blur=34,shadow_off=(-20,6))

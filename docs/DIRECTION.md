@@ -51,3 +51,15 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 - **The Fool never stands with both arms straight out and legs together.** It reads as a crucifixion. Use an X, a V, one arm up and one down, a lean, a bent knee.
 - **No legible words or letters anywhere**, not even Latin on a ribbon, a book page or a banner. Use music notes, ornament, ruled lines or scribble too small to read. Numbers on instruments are fine.
 - **Big foreground shapes must be recognisable** within half a second, or go.
+
+## THE SPINE (decided 21:51, after three fresh critics watched the whole film). Every scene serves this.
+1. **His wish: to be seen.** s02: he does his trick, nobody looks, his face drops. That is why the light tempts him.
+2. **His fault: he puts a circle round things.** With the Compass he measures what he should touch.
+3. **THE OPEN HAND, three times refused.** s13 the angel offers a hand: he measures it. s14 the giant offers a palm: he measures it. s15 his own valley lies at his feet: he sets the Compass on it, and it folds up. s16 at last he opens his OWN hand and gives the Compass back. s17 the Marotte jumps into his lap. s18 he reaches his hand into the hole for the others. Then he chooses the margin.
+4. **We never lose him.** In every scene of act 2 there is one shot of 1.5 to 3 s in which the Fool is at least a third of the frame high, face readable, Compass in hand, one clear feeling.
+5. **The crown stays on his cap from s05 until he throws it away in s17** (Fool rig: show=('compass','crown')). The robe falls in s12. His COLOUR goes only once: in s16.
+6. **One tower.** From s09 on it is the round printed tower with the red wheel on top (assets/cut/s09/tower*.png, shaft.png). It only gets smaller.
+7. **The Marotte is looking for him.** One small, clear sighting in s10, s11, s12, s14 or s15, always going his way.
+8. The compass is in his right hand unless the scene is about changing hands.
+
+New lengths in seconds: s04 20, s06 19.375, s08 17, s11 16.5, s13 22, s15 18, s16 29.5, s18 30, s19 16. All others as before. If you own one of these: change DUR, keep IN and OUT frames.

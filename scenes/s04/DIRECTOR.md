@@ -1,3 +1,9 @@
 From the director, 21:13, after watching the preview. Superb: the hand, the watching painted figures, the falling Marotte, the spiral eyes. One change:
 1. From 10 s to the end the lifted Fool has both arms straight out and legs together: it reads as a crucifixion. Use the shared pose `FLOAT` from kit.motion (it comes with `from kit import *`), plus your small sways and dangle(). Picture: out/frames/t_pose_0.50.png, far right. Go into it on the snap when the circle closes. In the close-up (13.5 to 17 s) raise the arms the same way so the hands frame the head and leave the picture upwards.
    THE LAST FRAME must be FLOAT with no sway (sway fades to 0 over the last half second): s05 starts on exactly that pose. Export out/handover/s04_last.png again.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+1. LENGTH 20.0 s: the floating ring in the wide shot (17 to 20.75 s) loses 1.0 s. Last frame as described above.
+2. In the wide shots he looks like a pale sticker on a dark photograph. Tint him with the green of the room, give him a shadow side away from the hole in the roof, halve the pale edge, and take some sharpness off the whole scene (it is two to three times crisper than its neighbours).
+3. The little star that flashes at 16.2 to 16.5 s reads as a render fault. Make it one steady tiny size for 0.75 s, and let ONE of the Fool's ringed eyes swivel to it and back. Still tiny.
+4. First big close-up: his shoulder is a bare round disc on his chest. The shared rig is getting a brass pin there (assets/cut/fool/motley); re-render picks it up.

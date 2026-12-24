@@ -296,5 +296,89 @@ def dot():
     """one full stop"""
     t=T(.5); return fade(st(np.sin(PI2*D_*t)*np.exp(-t/.016)*.8+np.sin(PI2*G/8*t)*np.exp(-t/.075)*1.3+np.sin(PI2*D_*4*t)*np.exp(-t/.004)*.4),.0004,.08)
 def ghost(src='sfx_skylark_malton',a=10.,d=6.,rate=.25): return fade(decode(src,a,d,rate),.8,1.2)
+# ------------------------------------------------------------ second round: what the finished pictures asked for
+def many(kind='step',at=(0,.125),g=None,seed=0,l=0.,r=0.,p=1.,dp=0.,**k):
+    """the same small sound at a list of moments, a little different each time: many('hop',[0,.5,.9])"""
+    F=globals()[kind]; import inspect; q=inspect.signature(F).parameters; n=len(at); y=np.zeros((int((max(at)+1.8)*SR),2)); e=0
+    for i,t in enumerate(at):
+        w=dict(k); 
+        if 'seed' in q: w['seed']=seed+i
+        if 'p' in q: w['p']=p+dp*i/max(1,n-1)
+        x=np.asarray(F(**w)); x=x if x.ndim==2 else st(x); a=l+(r-l)*i/max(1,n-1); put(y,x*np.array([np.cos((a+1)*np.pi/4),np.sin((a+1)*np.pi/4)])*1.414,t,(g[i] if g else 1.)); e=max(e,int(t*SR)+len(x))
+    return fade(y[:e],.0004,.05)
+def wet(p=1.,seed=0):
+    """a wet eyelid opening: a lip click with a drop in it"""
+    t=T(.12); x=np.sin(gl(p*(1500*np.exp(-t/.012)+520)))*np.exp(-t/.014)+band(len(t),seed,1800,8000)*np.exp(-t/.0016)*.7; put(x,damp(T(.05),((980*p,.5,.006),(2300*p,.25,.004))),.028); return fade(st(x),.0004,.03)
+def tock(p=1.): t=T(.3); return fade(st(damp(t,((640*p,1,.022),(1490*p,.5,.012),(210*p,.8,.03),(2900*p,.2,.005)))+band(len(t),17,900,6000)*np.exp(-t/.0022)*.8),.0004,.08)
+def tink(f=2960.,q=.09): t=T(max(.3,q*5)); return fade(st(damp(t,((f,1,q),(f*1.503,.5,q*.7),(f*2.76,.35,q*.35)))+band(len(t),23,4000,12000)*np.exp(-t/.0012)*.5),.0004,.06)
+def crack(seed=0,p=1.):
+    """a dry stick breaking: fibres first, then the snap"""
+    r=np.random.RandomState(seed); y=np.zeros((int(.5*SR),2)); t=T(.2)
+    put(y,st(damp(t,((880*p,1,.012),(2150*p,.7,.007),(390*p,.8,.02)))+band(len(t),seed,900,9000)*np.exp(-t/.004)*1.2),.012)
+    for i in range(7): put(y,pan(band(int(.006*SR),r.randint(9999),1500,9000)*np.exp(-T(.006)/.0014),r.uniform(-.3,.3)),.012+r.exponential(.03),r.uniform(.15,.5))
+    return fade(y,.001,.1)
+def throat(d=.5,f0=90.,f1=80.,F=(500,1100,2400),rough=0.,breathy=.1,seed=0,a=.03,r=.08,v0=1.,v1=1.):
+    """an animal's or a painted creature's throat: pulses through three resonances (v0 to v1 moves them). It has no words"""
+    n=int(d*SR); t=np.arange(n)/SR; k=t/d; q=np.random.RandomState(seed); f=np.interp(k,[0,1],[f0,f1])*(1+.03*np.interp(t,np.arange(0,d+.05,.03),q.normal(0,1,len(np.arange(0,d+.05,.03))))); ph=gl(f)/PI2; x=np.where((ph%1)<.12,1.,0)*(1+rough*.8*np.sin(gl(27+4*np.sin(5*t)))); x=np.diff(x,prepend=0)+breathy*noise(n,seed+1)*.4
+    m=8; y=np.zeros(n); h=n//m+1
+    for i in range(m+1):   # resonances in small steps, crossfaded
+        v=v0+(v1-v0)*i/m; w=np.clip(1-np.abs(np.arange(n)/h-i),0,1); z=sum(g*sosfilt(butter(1,[max(60,c*v*.88),c*v*1.13],'bandpass',fs=SR,output='sos'),x) for c,g in zip(F,(1.,.7,.35))); y+=z*w
+    return fade(st(y),a,r)
+def growl(d=.7,p=1.,seed=0): return throat(d,72*p,88*p,(420*p,980*p,2300),1.,.5,seed,.06,.12,.9,1.15)
+def grunt(p=1.,seed=0): return throat(.17,115*p,78*p,(380,900,1900),.6,.6,seed,.008,.07,1.2,.8)
+def groan(p=1.,seed=0,d=.32): return throat(d,150*p,118*p,(520,950,2300),.15,.25,seed,.03,.1,.85,1.1)
+def laugh(n=4,p=1.,seed=0,every=.13):
+    y=np.zeros((int((n*every+.25)*SR),2))
+    for i in range(n): put(y,throat(.1,230*p*(1-.06*i),190*p*(1-.06*i),(760,1250,2600),.1,.9,seed+i,.012,.05),i*every,1-.13*i)
+    return y
+def belch(d=.7,seed=0): return throat(d,62,44,(330,760,1700),1.,.35,seed,.02,.15,1.25,.7)
+def gulp(): t=T(.3); x=np.sin(gl(340*np.exp(-t/.05)+110+260*smooth((t-.12)/.05)*np.exp(-np.maximum(t-.14,0)/.04)))*(np.exp(-((t-.04)/.03)**2)+.8*np.exp(-((t-.16)/.03)**2)); return fade(st(x),.003,.05)
+def cough(seed=0):
+    y=np.zeros((int(.6*SR),2))
+    for i,t0 in enumerate((0,.23)): t=T(.16); put(y,st(band(len(t),seed+i,500,3200)*np.exp(-t/.035)*(1-np.exp(-t/.002)))*.7+throat(.16,170,110,(600,1200,2500),.5,1.,seed+i,.004,.08)*.5,t0,1-.25*i)
+    return y
+def breath(d=.5,up=1,seed=0,lo=500,hi=2600): n=int(d*SR); k=np.linspace(0,1,n); return fade(moving(np.stack([noise(n,seed),noise(n,seed)*.8+noise(n,seed+1)*.3],1),[[0,lo if up else lo*1.6],[d,lo*1.8 if up else lo]],[[0,hi*.6 if up else hi],[d,hi*1.3 if up else hi*.5]],2)*(np.sin(np.pi*k**(1.6 if up else .55))**1.5)[:,None],.01,.06)
+def flutter(d=1.5,r0=9.,r1=7.,seed=0,size=1.):
+    """wings or a cloth line: soft claps of air"""
+    n=int(d*SR); t=T(d); f=np.interp(t,[0,d],[r0,r1]); e=np.maximum(np.sin(gl(f)),0)**3; return fade(np.stack([band(n,seed,180/size,2600/size,1)*e,band(n,seed+1,180/size,2600/size,1)*np.roll(e,int(.004*SR))],1),.05,.2)
+import threading
+_SL={}; _LK=threading.Lock()
+def slices(names=(('sfx_paper_rattling',11.2,5.6),('sfx_paper_rattling',23.2,6.4),('sfx_paper_heavy_crumple',0.,12.),('sfx_sheet_movement',11.5,5.2)),l=.12):
+    """the crispest moments of three real sheets of paper, cut out at their attacks"""
+    with _LK:
+      if not _SL:
+        o=[]
+        for nm,a,d in names:
+            x=decode(nm,a,d); e=np.sqrt((filt(x,1500,None)**2).sum(1)); m=len(e)//240; E=e[:m*240].reshape(m,240).max(1); D=E-np.maximum.accumulate(np.concatenate([[E[0]],E[:-1]])*0+np.concatenate([[E[0]],E[:-1]])); last=-99
+            for i in np.argsort(D)[::-1][:60]:
+                j=max(0,i*240-60); s=x[j:j+int(.26*SR)]
+                if len(s)==int(.26*SR) and all(abs(i-q)>14 for q,_ in o if _ is nm) : o.append((i,nm)); _SL.setdefault('s',[]).append(s/(np.abs(s).max()+1e-9))
+    return _SL['s']
+def crease(size=1.,seed=0,sharp=1.):
+    """ONE FOLD in a big sheet: the paper gives (real paper), the crease runs along it, and it locks with a dry card click. size 2 = a hill, .3 = a matchbox"""
+    r=np.random.RandomState(seed); S=slices(); d=.10+.26*min(size,2.2)**.8; n=int((d+.35)*SR); y=np.zeros((n,2)); t=0.; m=0
+    while t<d: s=S[r.randint(len(S))]; rate=np.clip(1.15/size**.45,.55,2.)*r.uniform(.9,1.12); i=np.arange(0,min(len(s),int(.13*SR*rate))-1,rate); q=np.stack([np.interp(i,np.arange(len(s)),s[:,c]) for c in(0,1)],1)*np.exp(-np.arange(len(i))/SR/.03)[:,None]; put(y,q,t,.18+.5*(t/d)**1.5); t+=r.uniform(.016,.034)*(1.5-t/d)*size**.35
+    t=T(.12); f=(520/size**.6)*r.uniform(.9,1.1); k=damp(t,((f,1.,.011*size**.3),(f*2.3,.6,.006),(f*4.1,.3,.003)))+band(len(t),seed+3,1300/size**.4,9000)*np.exp(-t/.0028)*1.1*sharp; put(y,st(k),d,.95); s=S[r.randint(len(S))]; put(y,s[:int(.09*SR)]*np.exp(-np.arange(int(.09*SR))/SR/.02)[:,None],d+.004,.5)
+    if size>1.2: put(y,thud(80/size,.3,seed),d,.35)
+    return fade(y,.004,.08)
+def folds(at=(0,.5),size=(1.,.5),seed=0,l=-.5,r=.5,g0=.8,g1=1.):
+    """a sequence of creases. at = the moments they LOCK; size runs from the first to the last value; they jump from side to side like the picture"""
+    n=len(at); q=np.random.RandomState(seed); y=np.zeros((int((max(at)+1.)*SR),2))
+    for i,t in enumerate(at):
+        k=i/max(1,n-1); z=size[0]*(size[1]/size[0])**k; x=crease(z,seed*100+i); d=.10+.26*min(z,2.2)**.8; j=int((t-d)*SR); x=x[max(0,-j):]; w=(l+r)/2+(r-l)/2*(1 if i%2 else -1)*q.uniform(.4,1); put(y,x*np.array([np.cos((w+1)*np.pi/4),np.sin((w+1)*np.pi/4)])*1.414,max(0,j)/SR,(g0+(g1-g0)*k)*q.uniform(.75,1.))
+    return y
+def lace(at=(0,.25),notes=None,seed=0):
+    """the Marotte sews: a prick on every moment, the thread zips after it, each zip pulled a little higher"""
+    n=len(at); y=np.zeros((int((max(at)+1.6)*SR),2)); F=notes or [294*2**(q/12) for q in (0,2,4,5,7,9,10,12,14,16,17,19,21,22,24,26,28,29,31,33)]
+    for i,t in enumerate(at): r=np.random.RandomState(seed+i); z=np.zeros(int(1.3*SR)); put(z,damp(T(.1),((310*r.uniform(.9,1.1),1.,.014),(820,.5,.007)))+band(int(.1*SR),seed+i,800,5200)*np.exp(-T(.1)/.004)*.8,0); q=T(.1); put(z,band(len(q),seed+i+40,1500+90*i,6500+120*i)*np.sin(np.pi*(q/.1)**.7)**2*(.6+.4*np.sin(gl(80+150*q/.1))),.03,.25); z=st(z); put(z,pluck(F[i%len(F)],.7,seed+i,soft=.35),.055,.6); put(y,pan(z[:,0],.25*(1 if i%2 else -1)),t,.8+.2*i/n)
+    return y
+def bloom(d=1.2,f=G): 
+    """a closed ring lighting up the room: the fifth G and D in five octaves, struck soft and left to ring"""
+    t=T(d+3.); L=0; R=0
+    for i,(h,g) in enumerate(((.25,.8),(.5,.9),(.75,.6),(1,1),(1.5,.8),(2,.5),(3,.35),(4,.18),(6,.1))): e=(1-np.exp(-t/(.006+.004*i)))*np.exp(-t/(d*(1.8-.14*i))); L=L+g*e*np.sin(PI2*f*h*t+i); R=R+g*e*np.sin(PI2*f*h*t*1.0004+i*1.3)
+    return fade(st(L,R),.002,1.)
+def flat(d=12.,f=G*3,g=(1,.35)): t=T(d); return fade(st(sum(a*np.sin(PI2*f*h*t+h) for a,h in zip(g,(1,2,3)))),1.,1.)
+def shimmer(d=1.,seed=0): r=np.random.RandomState(seed); return fade(goldleaf(d,seed),.01,.02)
+def gust(d=3.,seed=0,lo=120,hi=1400,peak=.6): return whoosh(d,seed,True,lo,hi,0,0,peak)
 def make(name,**k):
     x=np.asarray(globals()[name](**k)); return level(x if x.ndim==2 else st(x))

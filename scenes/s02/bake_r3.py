@@ -40,7 +40,7 @@ def cast():
     base=np.zeros_like(a); yy,xx=np.mgrid[0:h,0:w].astype(np.float32); sh=np.clip(1.10-.42*np.hypot((xx-275)/215,(yy-190)/270),.5,1.1)[...,None]; base[...,:3]=np.array([214,172,134])*sh+tile*.9; patch=poly((h,w),[(40,205),(150,200),(158,300),(128,330),(122,440),(46,412)],5); patch=np.maximum(patch,poly((h,w),[(120,120),(170,120),(170,300),(120,300)],10)*.8); a[...,:3]=a[...,:3]*(1-patch[...,None])+base[...,:3]*patch[...,None]
     line=np.exp(-((yy-295)/9)**2)*((xx>120)&(xx<400)); bl=cv2.GaussianBlur(a[...,:3],(0,0),9); a[...,:3]=a[...,:3]*(1-.75*line[...,None])+bl*.75*line[...,None]
     def ear(c):
-        c.drawOval(skia.Rect.MakeXYWH(74,300,54,86),fl((206,160,124))); c.drawOval(skia.Rect.MakeXYWH(74,300,54,86),st(4.5)); c.drawPath(path([(112,318),(88,330),(96,352),(108,368)]),st(3.5,(120,74,54)))
+        c.drawOval(skia.Rect.MakeXYWH(74,300,54,86),fl((170,132,104))); c.drawOval(skia.Rect.MakeXYWH(74,300,54,86),st(4.,(84,56,44))); c.drawPath(path([(112,318),(88,330),(96,352),(108,368)]),st(3.5,(120,74,54)))
         for x,y,dx in((66,284,-14),(80,270,-10),(60,300,-18),(74,392,-14),(88,402,-8)): c.drawPath(path([(x+20,y+8),(x+6,y),(x+dx,y+12)]),st(5,(96,86,80)))
         for y,k in((262,1.),(240,.8)): c.drawPath(path([(200,y+4),(275,y-8*k),(360,y+4)]),st(3.2,(150,104,80),170))
     a=lay(a,sk(w,h,ear)); a=thin(a,20,.42)
@@ -51,20 +51,20 @@ def cast():
     T=src(d+'torso.png'); T[560:]=0; h,w=T.shape[:2]; B=T.copy(); B[...,3]*=1-poly((h,w),[(322,30),(383,30),(383,420),(246,420),(262,330),(248,236),(290,228),(300,150)],1.2); robe=np.zeros_like(T); skirt=T[215:400,24:150][:,::-1]; robe[215:400,206:332]=skirt; robe[...,:3]*=.86; m=poly((h,w),[(238,212),(292,212),(304,300),(318,388),(256,404),(188,408),(214,330),(244,300)],1.); B=lay(B,robe,m*(robe[...,3]>40)); hand=poly((h,w),[(160,238),(206,240),(246,292),(246,322),(206,334),(164,300)],1.5); B=lay(B,T,hand)
     def hem(c): c.drawPath(path([(292,214),(304,300),(318,390)]),st(2.4,(92,24,22))); c.drawPath(path([(270,230),(280,310),(284,396)]),st(1.8,(120,34,30))); c.drawPath(path([(244,330),(250,360),(248,398)]),st(1.8,(120,34,30)))
     save(d+'torso_b.png',lay(B,sk(w,h,hem))); r['parts']['torso']['faces']=dict(two='torso.png',one='torso_b.png')
-    k=2; W,H=360*k,320*k; cloth=T[40:200,60:190,:3]; cloth=np.concatenate([np.concatenate([cloth,cloth[:,::-1]],1),np.concatenate([cloth[::-1],cloth[::-1,::-1]],1)],0); cloth=cv2.resize(np.tile(cloth,(2,3,1)),None,fx=1.4,fy=1.4)[:H,:W]; cloth=np.pad(cloth,((0,max(0,H-cloth.shape[0])),(0,max(0,W-cloth.shape[1])),(0,0)),mode='reflect')
-    S0,E0,W0=(120,232),(222,122),(134,72); Y,X=np.mgrid[0:H,0:W].astype(np.float32)/k; best=np.full((H,W),-99,np.float32)
-    for (ax,ay),(bx,by),r0,r1 in((S0,E0,42,33),(E0,W0,33,27)): n=(bx-ax)**2+(by-ay)**2; u=np.clip(((X-ax)*(bx-ax)+(Y-ay)*(by-ay))/n,0,1); best=np.maximum(best,r0+(r1-r0)*u-np.hypot(X-ax-u*(bx-ax),Y-ay-u*(by-ay)))
+    k=2; W,H=360*k,320*k; cloth=T[62:196,66:150,:3]; cloth=np.concatenate([np.concatenate([cloth,cloth[:,::-1]],1),np.concatenate([cloth[::-1],cloth[::-1,::-1]],1)],0); cloth=cv2.resize(np.tile(cloth,(2,4,1)),None,fx=1.8,fy=1.5)[:H,:W]; cloth=np.pad(cloth,((0,max(0,H-cloth.shape[0])),(0,max(0,W-cloth.shape[1])),(0,0)),mode='reflect')
+    S0,E0,W0=(128,226),(222,122),(134,72); Y,X=np.mgrid[0:H,0:W].astype(np.float32)/k; best=np.full((H,W),-99,np.float32)
+    for (ax,ay),(bx,by),r0,r1 in((S0,E0,33,30),(E0,W0,30,25)): n=(bx-ax)**2+(by-ay)**2; u=np.clip(((X-ax)*(bx-ax)+(Y-ay)*(by-ay))/n,0,1); best=np.maximum(best,r0+(r1-r0)*u-np.hypot(X-ax-u*(bx-ax),Y-ay-u*(by-ay)))
     m=np.clip(best*k+.5,0,1); s=np.clip(.62+.5*np.clip(best/22,0,1),0,1.08)[...,None]; A=np.dstack([np.clip(cloth*s,0,255),m*255])
     def fingers(c):
-        c.scale(k,k); skin=(206,162,126)
+        c.scale(k,k); skin=(182,143,112)
         for x0,y0,x1,y1 in((104,62,58,46),(102,70,48,62),(102,78,50,78),(106,86,62,93),(116,60,96,34)): c.drawLine(x0,y0,x1,y1,st(17,INK)); 
         c.drawOval(skia.Rect.MakeXYWH(84,48,52,50),fl(INK))
         for x0,y0,x1,y1 in((104,62,58,46),(102,70,48,62),(102,78,50,78),(106,86,62,93),(116,60,96,34)): c.drawLine(x0,y0,x1,y1,st(12.5,skin))
         c.drawOval(skia.Rect.MakeXYWH(87,51,46,44),fl(skin))
         for x0,y0,x1,y1 in((100,66,58,55),(100,74,52,70),(102,83,58,86)): c.drawLine(x0,y0,x1,y1,st(1.8,(120,74,54)))
     def folds(c): c.scale(k,k); [c.drawPath(path(q),st(2.2,(104,26,24))) for q in([(196,120),(214,134),(232,140)],[(188,106),(200,120),(206,142)],[(150,190),(168,206),(180,204)],[(160,84),(158,98),(166,108)],[(132,206),(150,226),(160,226)])]; c.drawLine(140,46,122,96,st(5,(120,36,30)))
-    F=lay(lay(sk(W,H,fingers),A),sk(W,H,folds)); al=F[...,3]/255; d1=cv2.distanceTransform((al<.5).astype(np.uint8),cv2.DIST_L2,5); rim=np.dstack([np.tile(np.array([176,152,112],np.float32),(H,W,1)),np.clip(5.5-d1+.5,0,1)*255]); ink=np.dstack([np.tile(np.array([84,22,22],np.float32),(H,W,1)),np.clip(1-np.abs(best*k-2)/2.4,0,1)*220*(al>.5)]); F=lay(lay(rim,F),ink); save(d+'arm_up.png',F)
-    r['parts']['arm_up']=dict(img='arm_up.png',pivot=[S0[0]*k,S0[1]*k],parent='torso',at=[322.,84.],scale=1/k,z=8,rest=0,grp='feel'); r.setdefault('hides',{})['feel']=[]; json.dump(r,open(d+'rig.json','w'))
+    F=lay(lay(sk(W,H,fingers),A),sk(W,H,folds)); al=F[...,3]/255; d1=cv2.distanceTransform((al<.5).astype(np.uint8),cv2.DIST_L2,5); rim=np.dstack([np.tile(np.array([176,152,112],np.float32),(H,W,1)),np.clip(5.5-d1+.5,0,1)*255]); ink=np.dstack([np.tile(np.array([84,22,22],np.float32),(H,W,1)),np.clip(1-np.abs(best*k-2)/2.4,0,1)*220*(al>.5)]); sh_=np.clip((np.hypot(X-S0[0]+8,Y-S0[1]-8)-40)/16,0,1); rim[...,3]*=sh_; ink[...,3]*=sh_; F=lay(lay(rim,F),ink); F[...,3]*=np.clip(np.hypot(X-S0[0]+26,Y-S0[1]-26)/16-.6,0,1); save(d+'arm_up.png',F)
+    r['parts']['arm_up']=dict(img='arm_up.png',pivot=[S0[0]*k,S0[1]*k],parent='torso',at=[312.,76.],scale=1/k,z=8,rest=0,grp='feel'); r.setdefault('hides',{})['feel']=[]; json.dump(r,open(d+'rig.json','w'))
 def butterfly():
     """the white butterfly of July (Isabella Hours, CC0): wing keyed out of the blue border; the second wing is the same one, darker, behind"""
     a=src('research/raw/book/border_isabella_8v_blue.jpg',(500,4040,760,4440)); c=cv2.GaussianBlur(a[...,:3],(0,0),1.2); m=1-np.clip((c[...,2]-c[...,0]-14)/26,0,1); m*=poly(m.shape,[(20,10),(80,10),(170,90),(205,190),(222,330),(190,352),(110,340),(60,300),(20,180)],2); q=np.clip((c[...,0]-c[...,1]-38)/14,0,1); m=specks(m*(1-q),2500); a=defringe(a,m,2); a=grade(a,(1.06,1.04,.98),.9,1.05,10); save(C+'bfly.png',a,m)

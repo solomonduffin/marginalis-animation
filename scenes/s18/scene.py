@@ -22,14 +22,14 @@ def when(k): return float(np.interp(k,_G,_K))
 # ================================================================ camera, in page units: x, y, zoom (page scale; .4655 = the whole page)
 W0=(HX-292*F,HY+16*F,1/F); SWAP=16.75            # from here on the foot of the page is scene 19's (Fool, Marotte, snail, pinhole on their branch); nobody is looking there just then
 def _ride(V):
-    ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*.9,-470,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
+    ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*.96,-535,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
 def camera(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.55,W0),(2.5,(HX-90,HY-70,.84),e),(3.6,(HX-120,HY-14,1.16),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(7.0,(HX-100,HY-24,1.10),ease_out),(8.0,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
     else:
         ts,r=S.ride; a=np.array([np.interp(t,ts,r[:,0]),np.interp(t,ts,r[:,1])]); u=smoother(prog(t,RUN,12.3)); c0=np.array([HX-200,HY+62]); z=lerp(math.log(1.58),math.log(.92),u); a=c0*(1-u)+a*u; c=(a[0],a[1],math.exp(z))
         if t>END-.6:
-            u=smoother(prog(t,END-.6,PAINT+.9)); q=keys(t,[(PAINT,(0,-6,.93)),(23.1,(-40,20,1.0),smooth),(24.2,(-150,96,1.36),e),(OUT,(-150,96,1.40),lin),(REST,(0,PAGE_DY,.4655),e),(DUR,(0,PAGE_DY,.4655))]); c=(lerp(c[0],q[0],u),lerp(c[1],q[1],u),math.exp(lerp(math.log(c[2]),math.log(q[2]),u)))
+            u=smoother(prog(t,END-.6,PAINT+.5)); q=keys(t,[(PAINT,(0,-6,.93)),(23.1,(-40,20,1.0),smooth),(24.2,(-150,96,1.36),e),(OUT,(-150,96,1.40),lin),(REST,(0,PAGE_DY,.4655),e),(DUR,(0,PAGE_DY,.4655))]); c=(lerp(c[0],q[0],u),lerp(c[1],q[1],u),math.exp(lerp(math.log(c[2]),math.log(q[2]),u)))
     return c
 def pagecam(S,c): S.camera(c[0],c[1],0,c[2])
 def wcam(S,c): S.camera((c[0]-HX)/F,(c[1]-HY)/F,0,c[2]*F)          # the same view, for things in s17's units
@@ -50,13 +50,21 @@ def closing(t):
     if p<HEAVE[1]: return .05+keys(p,[(HEAVE[0],0.),(HEAVE[0]+.125,.17),(HEAVE[0]+.25,.10)])
     if p<SNAP: return .15+keys(p,[(HEAVE[1],0.),(HEAVE[1]+.125,.38),(HEAVE[1]+.25,.30),(HEAVE[2],.27)])
     return pick(p,[(SNAP,.86),(SNAP+.125,1.035),(SNAP+.25,.97),(SNAP+.375,1.0)])*.985
+DAISY=4.125
+def daisy(S,p,u,top):
+    """the daisy the poet smelled in scene 8 comes out last of all and is sewn into the seam: the stalk under the thread, the flower over it. s17's units"""
+    g=pick(p,[(0,0.),(DAISY,.4),(DAISY+.125,1.2),(DAISY+.25,.92),(DAISY+.375,1.)])
+    if g<=0: return
+    x,y=S.C.fwd((106,138),u); r=lerp(-24,-4,u)+(pick(p,[(0,0),(DAISY,-16),(DAISY+.125,7),(DAISY+.25,-3),(DAISY+.375,0),(SNAP,14),(SNAP+.125,-9),(SNAP+.25,4),(SNAP+.375,0)])); fx=dict(shadow=.30,shadow_off=(3,5),shadow_blur=6) if not top else {}
+    S.sprite('assets/cut/s18/daisy_top.png' if top else 'assets/cut/s18/daisy.png',x,y,w=112*g,anchor=(.617,.985),rot=r,**fx)
 def stitches(S,t,cl):
     """thread through the needle holes, in s17's units. Returns where the thread is now"""
     p=step(t); u=cl; P=[S.C.fwd(q,u) for q in PRK]; n=sum(1 for h in HIT if p>=h); end=None; w=lerp(9.5,10.5,u)
     if n==0: return None
+    daisy(S,p,u,False)
     for i in range(n-1):
         a,b=np.array(P[i]),np.array(P[i+1]); d=b-a; s=(1-u)*(16+10*rnd('sg',i))*(1. if p<HEAVE[0] else .25) if i%2==0 else (1-u)*8; m=(a+b)/2+np.array([rnds(-3,3,'mx',i),s+rnds(-2,2,'my',i)]); q=(a-d*.05,m,b+d*.05); thread(S,[tuple(v) for v in q],width=w,shadow=.42,lift=lerp(2.4,.8,u) if i%2==0 else 1,fray=False,v0=i*.13)
-    return P[n-1]
+    daisy(S,p,u,True); return P[n-1]
 # ================================================================ the seated Fool
 def pal(p,rows): return pick(p,rows)
 def foolact(p):
@@ -155,7 +163,7 @@ def dm_hop(k,p): return PC.dm.hop(p,2.) if k in('rabbitA','rabbitB','cock') else
 def setup(S):
     N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); f.p={('sit','col'):P,('sit','line'):P}; f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
     N.W=s17.World(S); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
-    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg')
+    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg')
 def PC_pagekit(S):
     from kit import page as KP; return KP._P(S)
 def timing(S):

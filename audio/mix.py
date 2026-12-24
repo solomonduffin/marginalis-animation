@@ -163,7 +163,7 @@ def credits():
     for s in scenes():
         for c in json.load(open(f"audio/cues/{s['id']}.json",encoding='utf-8')):
             if c.get('s','mute') in('mute','hold') or c.get('off'): continue
-            n=c['s']; k=c.get('k',{}); q=[n] if not n.startswith('syn:') else {'freeze':[k.get('src','vox_dufay_ave_regina')],'hum':['vox_dufay_ave_regina'],'cluster':['vox_dufay_ave_regina'],'grid':['mus_branle_chandelier_chevaux'],'march':['sfx_marching_slow'],'rip':['sfx_paper_rips'],'gongrev':['perc_gong_crescendo'],'ghost':[k.get('src','sfx_skylark_malton')]}.get(n[4:],[])
+            n=c['s']; k=c.get('k',{}); q=[n] if not n.startswith('syn:') else {'freeze':[k.get('src','vox_dufay_ave_regina')],'hum':['vox_dufay_ave_regina'],'cluster':['vox_dufay_ave_regina'],'grid':['mus_branle_chandelier_chevaux'],'march':['sfx_marching_slow'],'rip':['sfx_paper_rips'],'gongrev':['perc_gong_crescendo'],'crease':['sfx_paper_rattling','sfx_paper_heavy_crumple','sfx_sheet_movement'],'folds':['sfx_paper_rattling','sfx_paper_heavy_crumple','sfx_sheet_movement'],'ghost':[k.get('src','sfx_skylark_malton')]}.get(n[4:],[])
             for x in q: used.setdefault(x,set()).add(s['id'][1:])
     need=[n for n in used if LIC[n]['license'].upper().startswith('CC BY') ]; free=[n for n in used if n not in need]; row=lambda n:f"| {LIC[n]['title'].split(':')[0][:90].replace('|','/')} | {LIC[n]['creator'].replace('|','/')} | {LIC[n]['license']} | [{LIC[n]['holder']}]({LIC[n]['page']}) | `{n}` | {', '.join(sorted(used[n]))} |"
     T=['| Recording | By | Licence | Source | File | Scenes |','|---|---|---|---|---|---|']; who={}

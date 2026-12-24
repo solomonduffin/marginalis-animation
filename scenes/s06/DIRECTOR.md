@@ -3,3 +3,8 @@ The beat of this scene is **0.625 s** (15 frames, exactly 5 poses), not 0.615. T
 
 From the director, 21:08, after watching the preview. The march of order, the hats, the wall of portraits and the poppy are superb. One change:
 1. From 1.6 to 10.8 s the Fool keeps the same T pose while only the compass moves. Give one clear new pose per command, held hard on the beat: point with the whole body, lean back to judge, stamp a foot, hand on hip, chest out, a small smug nod to the Marotte. Never both arms straight out to the sides (it reads as a cross). Each pose a little stiffer and prouder than the last: the Fool turns into a ruler while we watch.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+2. LENGTH 19.375 s (31 beats). The ruling of the land gets faster as it goes: river 1.5 s, trees 1 s, grid 0.75 s, houses and castle 0.75 s. The PAINTER forced to paint only him is the heart of the scene and lasts 0.63 s: give her close-up 1.7 s. The squashed house 0.5 s longer before the man climbs out.
+3. The Compass stays in his right hand (first frame from s05).
+4. The city is one panel repeated with bare vertical cut edges against the sky: finish each edge with a wall, tower or tree, and make the castle a clean symmetrical front.

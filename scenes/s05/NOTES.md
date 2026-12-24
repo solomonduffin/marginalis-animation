@@ -13,7 +13,7 @@
 | 1.25-3.5 | 18 birds burst out of the sun; crowd: shock, then half a second later joy. Camera tilts down, the Fool floats down behind the tub and lands 3.125 |
 | 3.25 | one loaf lies on the tub. Push in to hungry faces |
 | 4.08-4.58 | circle round the loaf; pause (the loaf trembles from 4.7) |
-| 4.875 | POP: 4, 11, 23, 40 loaves on four poses; the Fool vanishes behind them |
+| 4.875 | POP: 4, 11, 23, 40 loaves on four poses, heaped up to the Fool's waist; he throws his arms up |
 | 5.375 | the heap goes up like a fountain; the cloud bank comes down and it rains bread to 7.9 |
 | 6.375 | one loaf hits the scholar on the head and stays there (small optional tock) |
 | 7.65-8.12 | whip pan right; the Fool flies over the roof, lands 8.25 |
@@ -51,3 +51,7 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - The crowd are the shared villagers; the same green man and blue lady stand twice in the wide shots.
 - The ground is the page's own ochre wash enlarged about 1.9 times: soft in the push-ins.
 - Final render: about 0.25 s a frame at ss 2.
+
+## Joins, measured 21:46 against the files then on disk
+- s04 -> s05: ring and size match, but s04 (final 21:34, preview 21:35) still ends in the old straight-arm pose and its scene.py has no FLOAT yet. s05 frame 0 is FLOAT as the director asked, so the Fool's arms jump at the cut until s04 is rendered with it.
+- s05 -> s06: pose, crown, crowd and Marotte match. s06 (final 21:32) opens about 7 % brighter, most in the sky just left of the sun (BGR 148,102,68 against 138,82,44 here). Reference: out/handover/s05_last.png.

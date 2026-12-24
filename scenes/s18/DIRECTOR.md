@@ -2,3 +2,10 @@ From the director, 21:37. Three things that tie you to your neighbours:
 1. If a little angel appears, use the one from scene 13 (assets/cut/s13/little_gold, a Puppet with parts armL armR foreL foreR handL handR head halo skirt), not the cast's ink one: the viewer has met her there. Render it once first, nobody has tested that rig alone.
 2. Your first frame is out/handover/s17_last.png (made by the finished scene 17). Match its page colour: the grade in the engine turns bright vellum slightly olive; scenes/s17/scene.py corrects it by multiplying the page by (1.182,1.078,1.004).
 3. The daisy that the poet smelled in scene 8 was not turned to gold. If you have a moment for it, let it be here: small, white, sewn into the seam.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+4. STORY, MUST. LENGTH 30.0 s. The meaning of the ending happens off screen: at 14 s he sits large in the middle, at 19 s he is suddenly small in the margin. We must SEE him choose. When the frame line has drawn itself round the empty middle, he stands before it: the best place on the page, he could sit there again. He looks at it. He looks at the snail. He steps out over the line onto the vine and climbs onto the snail, his place. Then the camera follows the border. About 3 s.
+5. The race round the page has one even speed: slow down twice for half a second, at the top where the winged heads settle and at the lower right where the vine meets the red seam.
+6. The poet turning from gold to blue: hold 1 s longer and let him finish smelling the daisy. In the last wide shot the Fool in the margin looks up at the picture.
+7. In the repainted valley a grove and a stone gable grow out of the roof beams of the unfinished house: move or remove them (this picture is held).
+8. When creatures climb out at the start, the Fool holds out his open HAND to each: the same gesture the angel made to him.

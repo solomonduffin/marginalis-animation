@@ -24,7 +24,7 @@ Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 
 The last frame was compared with the first frame of `out/scenes/s02.mp4`: same place to the pixel, mean difference in colour and light 0.2 of 255 (after a blur that removes the grain).
 
 ## Weak spots
-- Between 6.5 and 7.5 the border moves fast under the camera and its fine lines shimmer a little.
+- Only the falling board has motion blur. The turning leaves and the fast approach at the end are sharp in every frame.
 - The brass of the clasps is dark; the opening of the clasps is a small event in the picture and needs its sound.
 
 ## Sound cues

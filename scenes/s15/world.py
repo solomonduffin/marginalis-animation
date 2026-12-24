@@ -174,7 +174,7 @@ if __name__=='__main__':
         for f in fr:
             p=os.path.join(out,f'{f:05d}.png')
             if os.path.exists(p): continue
-            if time.time()-t0>ch: print('CHUNK DONE',f,flush=True); os._exit(3)
+            if time.time()-t0>ch: print('CHUNK DONE',f,flush=True); os._exit(0 if os.path.exists(AP('out/frames3d/s15/stop')) else 3)      # an empty file named stop ends the job after this visit
             q=time.time(); s.frame_set(f); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p)
             if f%24==0: print('FRAME',f,round(time.time()-q,2),flush=True)
         print('ALL DONE',flush=True); os._exit(0)

@@ -1,3 +1,9 @@
 From the director, 21:08, after watching the preview. This is the revelation I hoped for: the colour leaves everybody else as the great form rises. Keep it. Two changes:
 1. When the figures go blank (12.5 to 16 s) the two large winged heads turn into plain beige arches: nobody can tell what they were. Keep a faint engraved ink line on all blanked figures (eyes, feathers, folds at about 15 to 25 percent), strongest on those two.
 2. At 17 to 19 s give the great form a full second of stillness once all the heads are there, before the arms open. Awe needs a pause.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+3. STORY, MUST. HE causes the turning. At about 11 s: a closer shot of the Fool on the tower (a third of the frame high, robe, crown), proud, lifting the Compass to put his circle round all these peoples. At that gesture they turn their backs, all of them. Then silence, and the Form rises behind him; he notices last.
+4. When the robe falls he KEEPS HIS COLOUR (blue and gold) and his crown. No white. Darken the chest of the Form right behind him and move the small heads and hands away from him. Hold half a second.
+5. The tower: use the round printed one from s09 (assets/cut/s09/tower*.png), small. The square post goes.
+6. The deity is shown with awe: still, calm, never grotesque.

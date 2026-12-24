@@ -11,12 +11,12 @@ KN=[(-158,205),(-92,137)]             # knuckles used as stairs
 CJ=(0.,57.); CL=150.; CROT=168.       # compass in the stone hand: joint, length, lean
 def setup(S):
     for n in 'inner_c inner_a right_c right_a left_c left_a ground_c ground_a hand_c hand_a handf_c handf_a col1_c col1_a col2_c col2_a cap_c cap_a drum_c drum_a block_c block_a root1_c root1_a root2_c root2_a'.split(): setattr(S,n,S.tex(P+n+'.png'))
-    S.fool=Puppet(S,FO+'motley'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
+    S.fool=Puppet(S,C+'motley'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
     S.figs={(k,p):S.tex(C+f'fig{k}_{p}.png') for k in 'ABCD' for p in('still','lean','reachL','reachR','awe','hide')}; S.heads={(k,l):S.tex(C+f'head{k}_{l}.png') for k in 'ABCD' for l in('shut','dl','dr','d','ul','ur','u')}
     S.sten=[S.tex(C+f'stencil{i}.png') for i in range(5)]; S.peb=[S.tex(C+f'pebble{i}.png') for i in range(4)]
 # ---- time and light ----
 def tw(t): return t if t<8 else 8. if t<8.5 else t-.5        # the world stops for half a second at the touch
-def kcold(t): return ramp(t,.05,1.5,0,1)*ramp(t,8.7,11.2,1,.15)
+def kcold(t): return ramp(t,.05,1.5,0,1)*ramp(t,8.7,11.2,1,.24)
 def kgold(t):
     if t<8.5: return .42*ramp(t,0,1.3,.12,1)*(1+.05*sin(tw(t)*5.1)+.03*sin(tw(t)*8.7))
     return keys(t,[(8.5,.42),(9.2,.62),(10.3,1.05),(10.45,1.75),(11.1,1.30),(21,1.30)])
@@ -44,7 +44,7 @@ def ground(S,kc,kg,m):
         with S.group(mask=m,blend='add'): ground_mesh(S,S.ground_a,tuple(.62*kg*g for g in GOLD))
 def shade(S,x,y,w,h=10,k=.6,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.6,h*.55]],[(.0,.01,.015,k*.8),(.0,.01,.015,k)],z=z)
 # ---- the painted ones ----  name, kind, x, foot y, height, z, flip
-FIG=[('a','A',-464,54,226,1400,0),('b','B',-366,128,302,1400,0),('c','C',-262,100,238,1400,0),('e','D',-172,96,176,1400,0),('f','B',392,44,232,200,0),('g','D',508,52,292,200,0),('h','C',622,48,200,200,0)]
+FIG=[('a','A',-476,58,222,1400,0),('b','B',-390,128,296,1400,0),('c','C',-300,100,236,1400,0),('e','D',-222,98,172,1400,0),('f','B',392,44,232,200,0),('g','D',508,52,292,200,0),('h','C',622,48,200,200,0)]
 def game(t):
     """state of every painted figure: (pose, head). They look only when the Fool does not."""
     p=step(t); o={}
@@ -52,14 +52,14 @@ def game(t):
         s=('still','shut')
         if t<8.5:
             if 1.25+.125*(i%4)<=p<2.0: s=('still','look')
-            elif 2.875<=p<(3.5 if n=='c' else 3.375): s=('lean','look')
+            elif 2.875+.125*min(i,3)<=p<(3.625 if n=='c' else 3.5): s=('lean','look')
             elif 4.0+.125*(i%2)<=p<4.5: s=('reach','look')
             elif 5.75+.125*(i%3)<=p<6.875: s=('still','look')
             elif p>=7.25+.125*(i%4): s=('lean','look')
         elif t<17:
             s=('lean','look') if p<8.875+.125*(i%4) else ('awe','look')
             if 15.0<=p<15.75: s=('hide','shut')
-        else: s=('still','shut') if 18.5<=p<19.375+.125*(i%4) else ('awe','look')      # one more round of the game: he looks, they freeze, then they give in
+        else: s=('awe','look') if p<18.5+.125*(i%4) else ('hide','shut' if p<19.375+.25*(i%4) else 'look')      # they cheered too early: the thing pulls his arm. They cover up, then dare one look
         o[n]=s
     return o
 def look(fx,fy,x,y):
@@ -113,13 +113,35 @@ def star(S,x,y,s,k,z=0):
 def compass(S,x,y,L,rot,t,op=0.,z=0,**fx):
     """x,y = the joint. rot 0 hangs points down, 180 stands points up"""
     s=L/2660; a=math.radians(rot); vx,vy=16-871,2575-52; fx_,fy_=x+s*(vx*cos(a)-vy*sin(a)),y+s*(vx*sin(a)+vy*cos(a)); S.comp.draw(fx_,fy_,L,t=t,rot=rot,pose=dict(legB=op),jitter=0,z=z,**fx); return fx_,fy_
+# the glowing leg is the pen. It swings out of the stone fist round its own tip, plants the other leg in the middle, and walks the circle
+OPEN=-8.5
+def legs(op=0.): a=math.radians(op); k=CL/2660; return np.array([-855.,2523.])*k,np.array([855*cos(a)-2523*sin(a),855*sin(a)+2523*cos(a)])*k
+def turn(v,deg): a=math.radians(deg); return np.array([v[0]*cos(a)-v[1]*sin(a),v[0]*sin(a)+v[1]*cos(a)])
+T_PEN=(8.875,10.3)
+def pen(t): return ease_io(prog(t,*T_PEN),1.7)
+def drawing_compass(t):
+    """joint x,y, rot, opening while it works (8.5 to 10.875)"""
+    A,B=legs(OPEN); ch=math.degrees(math.atan2(*(B-A)[::-1])); f0=math.degrees(math.atan2(TY-RC[1],TX-RC[0])); r0=f0-ch
+    if t<T_PEN[0]:
+        u=pick(step(t),[(8.5,.03),(8.625,.16),(8.75,.62),(8.875,1.)]); op=OPEN*u; _,B=legs(op); r=lerp(CROT,r0,u); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,op
+    r=r0-360*pen(t); J=np.array(RC)-turn(A,r); return J[0],J[1],r,OPEN
 # ---- the Fool ----
 FH=184.
-TOUCH=dict(torso=14,head=-24,armL=145,foreL=12,armR=-26,foreR=-24,legL=26,shinL=-44,legR=-16,shinR=24,crest=-16)
-def touch_xy(S):
-    """where he must hang so that his open hand is exactly on the compass tip"""
-    M=S.fool.solve(0,0,FH,TOUCH,True,seed=4,t=8.); q=S.fool.point(M,'foreL',384,372); return TX-q[0]+1,TY-q[1]+2
-HOP=[-97.0,115.7]    # from reach.py
+TOUCH=dict(torso=6,head=-24,armL=150,foreL=6,armR=-34,foreR=-24,legL=3,shinL=0,legR=-24,shinR=52,crest=-16); TSQ=1.07
+HOP=[-97.0,115.7]    # from reach.py: toe on the knuckle, open hand on the compass tip
+SOLE=((66,872),(250,950),(420,945))    # ball, middle, heel of the standing shoe, in shin px (see bake_fool.py)
+def soles(S,pose,flip,x=0.,y=0.,sq=1.):
+    M=S.fool.solve(x,y,FH,pose,flip,squash=sq,jitter=0); return [[S.fool.point(M,k,*q) for q in SOLE] for k in('shinLF','shinRF')]
+def flatpose(p): return dict(p,shinLF=p.get('shinL',0),shinRF=p.get('shinR',0))
+def path(S,name,p0,p1,fn,xend,flip):
+    """walk without sliding: the foot that carries him stays where it is"""
+    n=int(round((p1-p0)*8)); X=[0.]; prev=None; sg=1 if flip else -1
+    for i in range(n+1):
+        q=soles(S,flatpose(fn(p0+i/8)),flip); k=int(max(q[1],key=lambda v:v[1])[1]>max(q[0],key=lambda v:v[1])[1]); c=[sum(v[0] for v in f)/3 for f in q]
+        if prev: X.append(X[-1]+sg*max(0.,min(34.,sg*(prev[k]-c[k]))))
+        prev=c
+    d=xend-X[-1]; S.paths[name]=[v+d for v in X]; return S.paths[name]
+def on(S,name,p,p0): v=S.paths[name]; return v[max(0,min(len(v)-1,int(round((p-p0)*8))))]
 def fool_state(t):
     """x, y, flip, pose, face kwargs, for the wide and middle shots"""
     p=step(t); tip=lambda q:tiptoe(q); base=dict(show=('marotte',),mface='worry',face='worry')

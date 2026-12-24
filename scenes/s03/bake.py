@@ -198,6 +198,10 @@ def p_dock(): ext('p_dock','dock',1.3)
 @J
 def p_blue(): ext('p_blue','blue',1.3)
 @J
+def f_top():
+    """the giant's crown goes on above the edge of the scan: the same leaves turned over"""
+    for k in('','_g'): a=np.asarray(Image.open(OUT+'t_giant'+k+'.png')); h=int(a.shape[0]*.2); Image.fromarray(a[:h][::-1].copy()).save(OUT+'f_top'+k+'.png',compress_level=3)
+@J
 def in_trunk():
     """the trunk that closes s02, given a right edge so that it can slide on out of the frame here"""
     a=np.asarray(Image.open('assets/plates/s02/closing.png').convert('RGBA')).astype(np.float32)/255; a=a[:,:-20]; al=a[...,3]; r=np.roll(al[:,::-1],217,0); X=np.linspace(0,1,a.shape[1],dtype=np.float32)[None]; al2=np.minimum(al,r); d=G(al2,28); a[...,:3]*=(1-.75*ss(.86,1.,X)*1.)[...,None]*(.35+.65*ss(.5,.98,d))[...,None]**np.where(X>.5,1.,0.)[...,None]

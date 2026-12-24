@@ -22,9 +22,9 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 
 ## Sound cues (seconds in the scene)
 - 0.00 cut on the sun (held still until 0.7), then the view draws back 0.5-5.2: one endless low note, wind from below.
-- 0.0-5.4 the sphere with the stair is lowered into place (creak of a huge hinge), hand lets go 6.6-9.0.
+- 1.6-4.8 the sphere with the stair is lowered into place (creak of a huge hinge), the hand lets go and sinks into the clouds 4.7-8.1 (fastest at 6.4).
 - 1.6-6.2 the Lifter raises a town: grinding stone, loudest at 3.9. Tiny bells of the town shaken now and then.
-- 7.75 (7.4-8.1) the town is set on nothing: a deep, soft thud where there is no floor.
+- 7.75 (7.4-8.1) the town is set on nothing: a deep, soft thud where there is no floor. Nothing else moves much here. The Lifter's hands come away 7.9-11.6.
 - Towers growing down from the sky, one course at a time, each a dull stone knock: 2.0, 4.2, 6.4, 8.6, 10.8, 13.0, 15.2, 17.4 (left) and 2.5, 4.7, 6.9, 9.1, 11.3, 13.5, 15.7 (right).
 - 8.2-8.6 the Looker's eyes slide to the little tower. 8.5-8.8 stone eyelids open.
 - 8.75-11.25 it leans down: the lowest sound of the film, swelling. 9.0-10.1 birds leave the shoulder towns. 9.3-10.6 the crowd cries out and ducks. 9.6 a hat blows off, lands 11.6.

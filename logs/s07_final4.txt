@@ -7,3 +7,8 @@
 [queue] s07 final: waiting for gpu, 14 in line
 [queue] s07 final: waiting for gpu, 12 in line
 [queue] s07 final: waiting for gpu, 12 in line
+[queue] s07 final: waiting for gpu, 11 in line
+[queue] s07 final: waiting for gpu, 12 in line
+[queue] s07 final: waiting for gpu, 11 in line
+setup 3.2s
+out/scenes/s07.mp4 456 frames in 17.5s, encoding finished 0.7s later

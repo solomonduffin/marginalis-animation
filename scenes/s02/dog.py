@@ -3,7 +3,7 @@ It thinks four times: 4.0 the sheep / 7.125 the page (ears up, a long held beat)
 from kit import *; import math, json
 D='assets/cut/s02/dog/'; J=json.load(open(D+'poses.json')); SC=.33; sin=math.sin; X0=J['cx']; G=J['ground']; MW,MH=J['size']; P2='assets/plates/s02/'
 SHEEP=4.0; SCARE=4.5; SPOT=7.125; CROUCH=8.0; LEAP=8.375; GRAB=8.5; OFF=8.875; HITS=9.75; REST=10.75; FLEE=13.125
-_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1590),(SPOT+.25,1632),(CROUCH,1632),(LEAP,1622),(GRAB,1738),(OFF,1744),(HITS-.125,2368),(HITS,2462),(HITS+.125,2494),(HITS+.25,2650),(REST,3440),(REST+.25,3492),(FLEE,3492),(FLEE+.125,3560),(14.5,5000)]
+_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1590),(SPOT+.25,1632),(CROUCH,1632),(LEAP,1622),(GRAB,1738),(OFF,1744),(HITS-.125,2322),(HITS,2412),(HITS+.125,2444),(HITS+.25,2620),(REST,3385),(REST+.25,3432),(FLEE,3432),(FLEE+.125,3520),(14.5,5000)]
 def x(p): return keys(p,_K,ease=lambda u:u)
 def y(p): return keys(p,[(0,430),(OFF,430),(9.75,428),(10.4,436),(13.,434),(14.5,436)],ease=lambda u:u)
 def pose(p):
@@ -39,7 +39,10 @@ def butterfly(S,t):
     """the white butterfly: just out of the dog's reach all the way, then at rest on the poet's hat (scene.py gives the place)"""
     p=step(t)
     if p<.5: return
-    n=int(round(p*8)); on=p>=SPOT-.25; u=ramp(p,SPOT-1.,SPOT-.25); hx,hy=S.perch; fx,fy=x(max(p,.9))+(p-.9 if p<.9 else 0)*530+215+34*sin(p*3.1),300-60*sin(p*2.3)-26*(n%3==0)+18*(n%3==1); X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
+    n=int(round(p*8)); on=p>=SPOT-.25; u=ramp(p,SPOT-1.,SPOT-.25); hx,hy=S.perch; fx,fy=x(max(p,.9))+(p-.9 if p<.9 else 0)*530+196+26*sin(p*3.1),338-46*sin(p*2.3)-24*(n%3==0)+16*(n%3==1); X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
     if abs(X-S.cam[0])>1100: return
-    f=(.30+.05*sin(p*1.7)) if on else (1.,.42,.12,.55)[n%4]; ro=8 if on else 14+10*sin(p*4); k=.115
-    S.sprite('assets/cut/s02/bfly.png',X,Y,scale=k,sx=f*.8+.12,anchor=(.86,.84),flip=True,rot=ro+16,tint=(.80,.80,.86)); S.sprite('assets/cut/s02/bfly.png',X,Y,scale=k,sx=max(.16,f),anchor=(.86,.84),rot=ro-6,shadow=.35,shadow_blur=5,shadow_off=(4,8))
+    f=(.92 if int(p*2)%3 else .66) if on else (1.,.42,.12,.55)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u
+    B='assets/cut/s02/bfly.png'; q=dict(scale=k,anchor=(.86,.84))
+    if on: S.sprite(B,X,Y,sx=f*.95,rot=ro-24,tint=(.78,.78,.84),**q)          # at rest the wings are closed, one behind the other
+    else: S.sprite(B,X,Y,sx=f*.8+.12,flip=True,rot=ro+16,tint=(.80,.80,.86),**q)
+    S.sprite(B,X,Y,sx=max(.16,f),rot=ro-6,shadow=.35,shadow_blur=5,shadow_off=(4,8),**q); S.points([[X+1,Y-1]],[[5.5,17]],(.10,.08,.08,1.),rot=ro+34)
