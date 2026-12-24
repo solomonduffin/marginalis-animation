@@ -10,23 +10,23 @@ LAP=(.05,.10,.34)
 def setup(S): S.sky=Sky(S); S.an=Angels(S); S.fool=Puppet(S,'assets/cut/fool/motley')
 # ------------------------------------------------------------------ camera (smooth)
 def camera(t):
-    x=keys(t,[(0,0),(9.0,0),(11.0,-70),(17.05,-52),(19.7,0)],ease=smoother); y=keys(t,[(0,0),(9.0,0),(11.0,745),(17.05,728),(19.7,0)],ease=smoother)
-    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.5)),(9.0,math.log(.51)),(11.0,math.log(1.52)),(17.05,math.log(1.62)),(19.8,0.)],ease=smoother); return x,y,math.exp(lz)
+    x=keys(t,[(0,0),(9.0,0),(11.0,-75),(14.7,-132),(15.3,-132),(17.3,-40),(19.85,0)],ease=smooth); y=keys(t,[(0,0),(9.0,0),(11.0,752),(14.7,768),(15.3,768),(17.3,742),(19.85,0)],ease=smooth)
+    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.5)),(9.0,math.log(.51)),(11.0,math.log(1.48)),(14.7,math.log(1.98)),(15.3,math.log(1.98)),(17.3,math.log(1.46)),(19.9,0.)],ease=smooth); return x,y,math.exp(lz)
 def skyclock(t): # the currents wake slowly
     return t-1.1*(1-math.exp(-t/1.1)) if t<60 else t
 # ------------------------------------------------------------------ rings: neck radius, angel height, angle, haze
 def ring_state(i,t,p):
-    g=smoother(prog(t,17.2,19.9)) # the closing
+    g=smoother(prog(t,17.3,19.95)) # the closing
     if i==0:
-        a=keys(p,[(0,-26),(9.4,0),(17.4,0)],ease=ease_out)+(0 if p<17.4 else 3.4*(p-17.4)**1.3/1.5); rn=lerp(808,782,g); return rn,480,a,0.
+        a=keys(p,[(0,-66),(8.9,-7.5,lambda u:u),(10.6,0,ease_out),(17.4,0)])+(0 if p<17.4 else 3.4*(p-17.4)**1.3/1.5); rn=lerp(808,782,g); return rn,480,a,0.
     if i==1:
-        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.0,19.3))); r=lerp(lerp(150,500,up),278,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-9*p*.55-3,lerp(.75,.16,up)+.42*far
-    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.0,19.3))); r=lerp(lerp(70,374,up),160,far); r=lerp(r,341,g); return r,r*lerp(.30,.236,g),6.5*p*.6,lerp(.9,.30,up)+.42*far
+        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(150,500,up),278,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-6.6*p-3,lerp(.75,.10,up)+.42*far
+    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(70,374,up),160,far); r=lerp(r,341,g); return r,r*lerp(.30,.236,g),7.2*p,lerp(.9,.17,up)+.42*far
 N=(12,24,48)
 def draw_far_ring(S,i,t,p,warm):
     rn,h,a0,hz=ring_state(i,t,p); al=smooth(prog(p,3.4+i*.9,5.2+i*.9))
     if al<=0: return
-    n=N[i]; hr=rn+h*.075; fxb=dict(flat=clamp(hz-.10*warm),flatcol=LAP,opacity=al,tint=(1+.10*warm,1-.03*warm,1-.22*warm),shadow=0); late=[]
+    n=N[i]; hr=rn+h*.075; fxb=dict(flat=clamp(hz-.10*warm),flatcol=LAP,opacity=al,tint=((.97 if i==1 else .90)+.18*warm,(.96 if i==1 else .85)+.02*warm,(.94 if i==1 else .78)-.18*warm),shadow=0); late=[]
     for j in range(n):
         th=math.radians(a0+360*j/n+90); x,y=rn*math.cos(th),rn*math.sin(th); phi=math.degrees(th)-90; k=2*math.pi*j/n
         def hand(m): q=th+math.pi/n*m; rr=hr+h*.022*math.sin(p*2.1+(j+(m-1)/2)*2*math.pi*(3 if i==1 else 6)/n); return rr*math.cos(q),rr*math.sin(q)
@@ -44,7 +44,7 @@ def near_ring(S,t,p,warm,front=False):
     for j in range(n):
         off=j if j<=6 else j-12 # signed place, 0 = the little angel at six o'clock; the gap is between 0 and 1 (to its left on screen)
         sh=(23*(1-abs(off-1)/6.) if j>=1 and j<=6 else (-3.5*(1-abs(off)/6.)))*gap
-        th=a0+360*j/n+90+sh; e=smooth(prog(p,ARR[j]-1.9,ARR[j])); A.append((th-55*(1-e)*(1 if j%2 else -1)*.6,rn+(1-e)*820,e))
+        th=a0+360*j/n+90+sh; e=smooth(prog(p,ARR[j]-1.9,ARR[j])); A.append((th-46*(1-e),rn+(1-e)*860,e))
     late=[]; info={}
     for j in range(n):
         th,r,e=A[j]

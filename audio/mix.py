@@ -19,6 +19,13 @@ Two cues make no sound, they protect silence:
 import json,os,sys,glob,argparse,time,hashlib,concurrent.futures as cf,numpy as np,soundfile as sf
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0]=['audio','edit']; import synth; from dsp import *; from film import scenes
 os.makedirs('out/audio/stems',exist_ok=True); BUS=('music','amb','fx','solo'); PRE=4; POST=12
+def slate(c):
+    """does this excerpt touch seconds where the log hears a voice announcing the take?"""
+    if c['s'].startswith('syn:') or c.get('voice'): return None
+    import re; n=re.search(r'VOICE or slate at seconds ([\d,\- ]+)',LIC.get(c['s'],{}).get('notes') or ''); a=c.get('in',0); b=a+(c.get('len') or 4)*c.get('rate',1.)
+    for q in (n[1].split(',') if n else []):
+        q=q.strip().split('-')
+        if len(q)==2 and q[0] and q[1] and a<float(q[1])+.0 and b>float(q[0]): return f"{c['s']} {a:g}-{b:.1f} s touches a spoken slate at {q[0]}-{q[1]}"
 CODE=hashlib.md5(open('audio/synth.py','rb').read()).hexdigest()[:8]+hashlib.md5(open('audio/dsp.py','rb').read()).hexdigest()[:8]
 SRC=('s','in','len','rate','k','a','r','hp','lp','env','pan','back')
 def curve(q,n): q=np.array(q,float); return np.interp(np.arange(n)/SR,q[:,0],q[:,1])
@@ -38,7 +45,7 @@ def render(c):
     if c.get('env'): x=x*(10**(curve(c['env'],len(x))/20))[:,None]
     p_=c.get('pan',0.); a=(curve(p_,len(x)) if isinstance(p_,list) else np.float64(p_))+1; w=np.stack(np.broadcast_arrays(np.cos(a*np.pi/4),np.sin(a*np.pi/4)),-1)*1.414
     if np.any(np.abs(a-1)>.02): m=x.mean(1,keepdims=True); d=np.minimum(np.abs(a-1),1)[...,None]; x=x*(1-d*.75)+m*d*.75   # a wide recording must narrow before it can be placed
-    x=(x*w).astype(np.float32); t=f'{p}.{os.getpid()}.{time.time_ns()}.npy'; np.save(t,x); os.replace(t,p); return x
+    x=(x*w).astype(np.float32); keep(p,x); return x
 FR=2400; EDGE=40*2**(np.arange(19)*.5)
 def bands(x):
     """energy in 18 half-octave bands for every 50 ms: what the ear would sort it into"""
@@ -82,7 +89,7 @@ def main(only=None,check=False):
     def wet(q):
         (sp_,b),x=q; o=np.zeros((N,2),np.float32); L=len(ir(sp_))
         for i,j in zip(edges[b],edges[b][1:]):
-            y=x[i:j]; nz=np.flatnonzero(np.abs(y).max(1)>1e-7)
+            y=x[i:j]; nz=np.flatnonzero(np.maximum(np.abs(y[:,0]),np.abs(y[:,1]))>1e-7)
             if len(nz): e=min(N,i+nz[-1]+1+L); s=np.zeros((e-i,2),np.float32); s[:min(j,e)-i]=y[:min(j,e)-i]; w=reverb(s,sp_); w[max(0,j-i):]*=(0 if j<N else 1); o[i:e]+=w
         return b,o
     with cf.ThreadPoolExecutor(4) as ex:
@@ -102,7 +109,7 @@ def main(only=None,check=False):
     y=y.astype(np.float32); sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
-    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]
+    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]+[f'  SLATE? {i} t={c["t"]}: {slate(c)}' for _,c,i in J if slate(c)]
     w=[(float(red[i:i+10].max()),i/10) for i in range(0,len(red)-9,10)]; L.append('limiter above 3 dB: '+(' '.join(f"{[s for s in S if s['start']<=t+.5][-1]['id']}+{t-[s for s in S if s['start']<=t+.5][-1]['start']:.0f}({v:.0f})" for v,t in w if v>3) or 'nowhere'))
     L.append('while sounding: '+', '.join(f'{b} {act(bus[b]*g):.1f}' for b in BUS if np.abs(bus[b]).max()>0)+' LUFS'); L.append('scene   total  music    amb     fx'); q=lambda z:(lambda v:'     .' if v<-60 else f'{v:6.1f}')(lufs(z))
     for s in S: u=slice(int(s['start']*SR),int((s['start']+s['len'])*SR)); L.append(f"{s['id']}    {q(y[u])} {q(bus['music'][u]*g)} {q(bus['amb'][u]*g)} {q((bus['fx'][u]+bus['solo'][u])*g)}")

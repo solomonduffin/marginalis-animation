@@ -29,18 +29,18 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
 | **snail** | THE snail. Patient, unhurried, slightly concerned | Ormesby Psalter, Bodleian MS Douce 366 f. 38r, about 1310 (CC BY-NC). 150 px in the scan, so every stroke and dot was drawn again in ink over the enlarged original | left | foot (root), neck (-16..16, may slide dx -40..190), head (-16..16), shell (-6..6, dy), eyeL eyeR (-25..25), feelL feelR (+-20), mouth | 60 to 1900; the shell alone is 1560 px wide and holds up filling the frame | A |
 | **snail_knight** | A blue-shelled snail ridden by a knight with kettle hat, lion shield and an unreasonable spear | same snail repainted after the blue snail of Walters W.90 f. 134r; the knight is the real man from that page (CC BY-SA) | left | as snail, plus rider (-10..10), lance (-12..8), shield (+-10), riderhead (+-10), riderlegL riderlegR (+-8). Snail's own faces and the rider's follow the same `face=`; split them with swap={'ridereye':'shock'} | 150 to 650 | A |
 | **rabbit** | Brown rabbit, upright. The one that looks at us | Walters W.102 f. 81r, about 1300 (CC BY-SA) | right | head (-12..12), earL earR (+-25), armR (-15..12), legL legR, tail. Extra faces that TURN THE HEAD to the camera: `front`, `front_blink`, `front_shock`, `front_happy`, `front_angry` (drawn new, in the page's ink) | 120 to 950 | A |
-| **rabbit_horn** | Red-gold hare blowing a horn | same hare, retinted; horn from f. 74r | right | as rabbit, plus horn (+-10). The horn vanishes in the `front` faces | 120 to 950 | B |
+| **rabbit_horn** | Red-gold hare blowing a horn | same hare, retinted; horn from f. 74r | right | as rabbit, plus horn (+-10). The horn vanishes in the `front` faces | 120 to 950 | A |
 | **rabbit_spear** | Grey hare with a boar spear | same hare, retinted; spear built from f. 73v staff and f. 82v arrowhead | right | as rabbit, plus spear (+-30) | 120 to 950 | B |
 | **hellmouth** | The mouth of hell on four chicken legs, with three resigned passengers | Barlaam und Josaphat, workshop of Diebold Lauber, 1469, Getty Ms. Ludwig XV 9 (CC0); legs from the W.102 cock | left | head = upper jaw (-32 shut .. +8 wide), flames (+-5), demon woman manR (move with dy -25..25), legL legR legL2 legR2 (+-20) | 200 to 1400 | A |
 | **dog** | Pink dog with animal-headed bagpipe | W.102 f. 75v | right | head (+-8), armR = arms and bagpipe (-10..6), legs, tail (+-15) | 150 to 1500 | A |
 | **pig** | The same piper with a boar's head and curly tail | W.102 f. 75v and f. 80v | right | as dog | 150 to 1100 | B |
 | **cat** | Blue striped cat beating a square cymbal, both eyes on one side | W.102 f. 78v | right | head (+-10), armR = beating paw (-14..8), drum (+-6), legs, tail (+-15) | 150 to 1500 | A |
 | **bull** | Trumpeter with a monstrous horn | W.102 f. 74r | right | head (-10..8), horn (+-6, scale it to blow), armR (+-8), legs, tail | 150 to 1700 | A |
-| **wolf** | Ysengrin the wolf as a bishop. Mitre, crozier, no mercy | W.102 f. 78r | right | head (+-8), earL = mitre ribbons (-10..25), armR = blessing paw (-20..8), staff (+-6), legs, tail | 150 to 1700 | A |
+| **wolf** | Ysengrin the wolf as a bishop. Mitre, crozier, deadpan | W.102 f. 78r | right | head (+-8), earL = mitre ribbons (-10..25), armR = blessing paw (-20..8), staff (+-6), legs, tail | 150 to 1700 | A |
 | **elephant** | Pilgrim elephant with satchel and staff; the trunk goes up and back | W.102 f. 73v | right | head (+-6), trunk (-10..25), armR with staff (-10..6), staff (+-12), legs, tail | 150 to 1500 | A |
 | **cock** | Chanticleer carrying a gold lamp in his beak. `glint=.4` on part lamp shines | W.102 f. 77v | right | head (+-12), lamp (+-25), wing (0..40), tail (+-10), legs | 100 to 950 | A |
 | **sheep** | Sheep ringing two hand bells | W.102 f. 73r | right | head (+-10), armR (+-15), bellR (+-25), armL (-15..8), legs, tail | 150 to 1450 | B |
-| **centaur** | Blue dappled centaur archer | W.102 f. 82v | faces left, SHOOTS RIGHT over his own back | torso (-8..5), legF legB (+-10), tail. No swappable face | 150 to 1000 | B |
+| **centaur** | Blue dappled centaur archer | W.102 f. 82v | faces left, SHOOTS RIGHT over his own back | torso (-8..5), legF (-1..11, never lower: a gap opens), legB (+-10), tail (-2..14). No swappable face | 150 to 1000 | B |
 | **boar** | Boar with a mattock in its mouth | W.102 f. 80v | right | head with tool (-4..5), armR armL (+-5), legL legR (+-12), tail (+-15) | 100 to 700 | B |
 | **neck** | Dog-headed, all neck, orange stockings | Walters W.90 f. 155r | left | neckB (+-16), neckA (+-15), head (-20..20), legs (+-12), tail | 100 to 850 | A |
 | **hood** | A face in a very long hood on two red legs | W.90 f. 67v | left | head (+-10), horn = the hood's tail (+-15), legs (+-12) | 100 to 750 | B |
@@ -60,4 +60,9 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
     S.snailman.draw(x, ground, 300, t=t, pose=dict(armL=10*s, armR=-10*s, head=3*s), shadow=.38, rim=.35, seed=10)   # s = math.sin(p*7)
 
 ## The shell that fills the frame (end of s10, start of s11)
-The spiral's centre sits at (1235, 478) in the snail's drawing grid; in the rig, find it with `M=S.snail.solve(...); S.snail.point(M,'shell',SPX,SPY)` where SPX,SPY = SPIRAL (see `moves.SPIRAL`). To put it at (0,0) with the shell filling the frame, use `dm.shell_fill(height)`, which gives the x and y to draw at.
+`assets/cut/cast/snail_shell.png` is the same shell redrawn at twice the size (3123 x 2693 px, no snail), so the spiral stays pen-sharp when it fills the screen.
+
+    dm.shell_fill(S, w=3600, rot=0)          # big shell, centre of the spiral exactly at (0,0); 3600 covers the whole frame
+    dx,dy = dm.spiral_offset(height)         # where the spiral's centre is, measured from the snail's feet (snail facing left)
+
+To push in on the live snail until it becomes the big shell: draw the snail at (-dx,-dy) with the growing height, and cut to `shell_fill` with w = height*2.03 on a step. The painted strokes are the same shapes but not the same seed grain, so cut on a pose change, do not dissolve.

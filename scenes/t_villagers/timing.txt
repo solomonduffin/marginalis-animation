@@ -1,0 +1,1 @@
+Measured in scenes/t_villagers (60 people, 90 to 102 px, still quality with 2x supersampling): 22 to 31 ms a frame once the poses are cut, 0.3 to 2 s in the first frame of a new action.

@@ -1,5 +1,5 @@
 [
-{"t":-0.8,"s":"amb_wind_desolate","in":8,"len":20.5,"g":-20,"a":1.5,"r":2.5,"lp":1400,"bus":"amb","note":"wide air, nearly nothing"},
+{"t":-0.8,"s":"amb_wind_desolate","in":8,"len":20.5,"g":-23,"a":1.5,"r":2.5,"lp":1400,"bus":"amb","note":"wide air, nearly nothing"},
 {"t":0.8,"s":"syn:presence","k":{"d":18.5,"rise":8},"g":-15,"lp":160,"bus":"music","note":"the fleet: not arriving, simply there. More felt than heard"},
 {"t":3.2,"s":"syn:rule","k":{"d":1.7,"up":1.5},"g":-13,"pan":[[0,-0.9],[1.8,0.9]],"rev":0.5,"sp":"cosmos","note":"a line of light runs across the plain"},
 {"t":3.6,"s":"drone_waterphone_river","in":62,"len":16.0,"g":-11,"a":3,"r":1.2,"rate":0.89,"bus":"music","rev":0.15,"note":"river strings, lowered to D"},

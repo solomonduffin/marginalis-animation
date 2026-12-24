@@ -1,6 +1,6 @@
 from kit import *
 from scenes.t_heavenhell.moves import *
-DUR=10.
+DUR=11.
 C='assets/cut/cast/'
 N='sitter laundry sewer worrier sulker whome stocking giant little helper violet lute trumpeter waver golden'.split()
 def setup(S):
@@ -22,6 +22,11 @@ def draw(S,t):
         S.sprite(S.bg,0,0,w=2600,tint=(.075,.13,.42)); G=dict(gild=1.,glint=.4,rim=.2,shadow=.5)
         for a in((48,900,-3.),(24,500,5.),(12,235,-8.)):
             for q in hold_hands_ring(a[0],a[1],p,turn=a[2]): P['golden'].draw(t=p,**G,**q)
-    elif n==8: d('little',330,1560,2300,0,face='smile',pose=offer(1.4))
-    else:
+    elif n==8: d('little',330,1560,2300,0,face=pick(t-8,[(0,'smile'),(.6,'calm'),(.7,'blink'),(.8,'wonder')]),pose=offer(1.4))
+    elif n==9:
         S.sprite(S.bg,0,0,w=2600,tint=(.075,.13,.42)); P['golden'].draw(-420,500,950,t=p,gild=1.,glint=.4,rim=.2,shadow=.5); P['golden'].draw(480,500,950,t=p,gild=.55,face='smile',pose=flap(.6),shadow=.5)
+    if n==10:    # the family sheet
+        for q,x,y,h in SHEET:
+            if q=='sitter': seat(S,x,y,h,**k)
+            d(q,x,y,h,SHEET.index((q,x,y,h)),**(dict(show=('basket',)) if q=='laundry' else {}))
+SHEET=[('sitter',-745,-65,390),('laundry',-425,-65,335),('sewer',-215,-65,390),('worrier',15,-65,380),('sulker',275,-65,400),('whome',455,-65,400),('stocking',650,-65,400),('giant',845,-65,410),('little',-770,455,430),('helper',-590,455,410),('violet',-350,455,420),('lute',-150,455,400),('trumpeter',85,455,380),('waver',440,455,400),('golden',720,455,390)]

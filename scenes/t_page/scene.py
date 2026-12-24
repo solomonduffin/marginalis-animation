@@ -39,8 +39,16 @@ def draw(S,t):
     elif t<14:                      # a free vine on bare skin, half grown and whole; sprigs
         page(S,'bare',0,0,1.05); V=vine(S,[(-900,330),(-560,120),(-160,300),(260,120),(620,300),(900,160)],keys(f,[(0,0.),(.9,1.)]),seed=6,width=380,red=500,rooms=3)
         for i,n in enumerate(('ivy_a','ivy_b','ivy_c','acanthus_a','acanthus_b')): S.sprite(A+f'sprig_{n}.png',-760+i*370,-300,h=300 if n[-1]!='c' else 200,shadow=.4)
-        for q in V.perches:
-            if q['k']<=f: pass
     elif t<15:                      # the hole in the bare page, wind in it
         with S.group(keep=True) as g: page(S,'bare',0,0,1.05); hole(S,-60,60,250,t,.9,seed=11)
         buckle(S,g,-60,60,.25,t,250,wind=.8); leaves(S,spiral_in(S,f,60,at=(-60,60),r=250))
+    elif t<16:                      # real openings: a world behind, a creature-sized thing between back and lip
+        S.sprite('research/raw/book/page_landscape_james_acanthus.jpg',-400,300,w=1500); H=[(-430,0,230,.7,5,0,0),(420,0,260,1.,8,0,0)]
+        with punched(S,H[:1]): page(S,'bare',0,0,1.05)
+        hole(S,-430,0,230,t,.7,seed=5,behind=False)
+        hole(S,420,0,260,t,1.,seed=8,behind=lambda:S.sprite('research/raw/book/page_landscape_james_acanthus.jpg',420,200,w=1100),part='back'); S.sprite(A+'sprig_acanthus_b.png',560,-60,h=560,rot=12,shadow=.4); hole(S,420,0,260,t,1.,seed=8,part='lip')
+        for i,k in enumerate((.35,.7,1.)): dimple(S,-120+i*120,-400,60,k)
+    elif t<18:                      # the prick, the jerks; silk pulled taut with a twang
+        page(S,'bare',0,0,1.05)
+        for i in range(5): r,q=tear_open(i*1.05+.05,0,5,170,1.,3.2); hole(S,-760+i*380,-240,r,t,q,seed=9)
+        for i in range(4): thread(S,tug(.2+i*.22,.2,(-800,60+i*110),(800,60+i*110)))

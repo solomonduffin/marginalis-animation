@@ -58,8 +58,9 @@ def guide(t):
     """middle surface (NI,NJ,3) that leads the land at time t"""
     n=400; Y=np.linspace(Y0.min(),Y0.max(),n); r=Y-yp; d=np.abs(r); far=r>0
     lag=lambda k:k*np.where(far,.35,1.)*(d/LY)      # every part of the land has its own clock: the fold travels like weather, the far side first
-    g=ss(t-lag(2.6),8.0,13.2)               # gathering: flat -> standing drape
-    b=ss(t-lag(.9),11.2,17.9)               # curling: drape -> ball
+    g=ss(t-lag(2.4),7.9,12.8)               # gathering: flat -> standing drape
+    tb=float(kf(t,[(11.0,11.2),(13.4,13.95),(15.1,14.75),(16.6,16.1),(18.6,17.95),(20,18.8)]))   # it stands a while, then goes on
+    b=ss(tb-lag(.9),11.2,17.9)              # curling: drape -> ball
     dn=ss(t,16.2,19.8)                      # it keeps folding, denser
     phi_d=np.radians(82)*(-np.tanh(r/1.5))*np.exp(-(d/9.5)**4.)   # up on the near side, down behind
     R=3.80+.75*(1-dn); cl_ball=2*np.pi*R*.985/LY; phi_b=-r*cl_ball/R
@@ -77,20 +78,20 @@ def guide(t):
     ex=np.maximum(np.abs(X0)-LX/2+6.5,0)/6.5; ey=np.maximum(np.abs(Y0)-LY/2+6.5,0)/6.5
     M[...,2]+=lift*(2.6*ex**2+np.where(Y0>0,3.6,1.3)*ey**2)
     # twist and lean of the standing cloth
-    s=ss(t,10.,14.)*(1-ss(t,14.6,17.6)); h=np.clip(M[...,2]/9.,0,1.2); a=np.radians(38)*s*h**1.3; co,si=np.cos(a),np.sin(a); x,y=M[...,0].copy(),M[...,1].copy(); M[...,0]=co*x-si*y-1.8*s*h**2; M[...,1]=si*x+co*y
-    gr=ss(t,14.6,17.0); return M,gr
+    s=ss(t,10.,13.6)*(1-ss(tb,14.6,17.6)); h=np.clip(M[...,2]/9.,0,1.2); a=np.radians(38)*s*h**1.3; co,si=np.cos(a),np.sin(a); x,y=M[...,0].copy(),M[...,1].copy(); M[...,0]=co*x-si*y-1.8*s*h**2; M[...,1]=si*x+co*y
+    gr=ss(tb,14.6,17.0); return M,gr
 def pleats(M):
     """what a Miura fold does to follow M: the alternating part of every vertex"""
     mx=np.gradient(M,axis=1)/A; my=np.gradient(M,axis=0); lx=np.linalg.norm(mx,axis=-1); tx=mx/lx[...,None]; nn=np.cross(mx,my); nn/=np.linalg.norm(nn,axis=-1)[...,None]+1e-9
     s2=np.clip((1-lx**2)/np.sin(G)**2,.0004,.995); h=A*np.sqrt(s2)*np.sin(G)/2; q=np.sqrt(1+(1-s2)*np.tan(G)**2); v=B/q/2
     ry=tx-0; return ((j%2)*2-1)[...,None]*h[...,None]*nn+((i%2)*2-1)[...,None]*v[...,None]*ry
-def solve(fps=12,iters=260,wg=.02,wb=.03,verbose=True):
+def solve(fps=12,iters=260,wg=.02,wb=float(sys.argv[3]) if len(sys.argv)>3 else .10,verbose=True):
     ts=np.arange(int(DUR*fps)+1)/fps; I=np.eye(N)
     M0=np.zeros((N,N)); T_.mat(M0); Q_.mat(M0); D=I-S_; wm=.004; SS,DD=S_.T@S_,D.T@D
     X=np.stack([X0,Y0,0*X0],-1).reshape(-1,3); out=[]; t0=time.time()
     for n,t in enumerate(ts):
         if t<7.0: out.append(np.stack([X0,Y0,0*X0],-1)); continue
-        k=1+4.*float(ss(t,14.8,18.)); Mi=np.linalg.inv(M0+k*wg*SS+k*wb*DD+wm*I); SG=k*wg*S_.T; DG=k*wb*D.T
+        k=1+4.*float(ss(t,15.1,18.4)); Mi=np.linalg.inv(M0+k*wg*SS+k*wb*DD+wm*I); SG=k*wg*S_.T; DG=k*wb*D.T
         m,gr=guide(t); g=m.reshape(-1,3); base=SG@g+DG@pleats(m).reshape(-1,3); fl=-60*gr
         for it in range(iters):
             R=base+wm*X; T_.rhs(X,R); Q_.rhs(X,R); Xn=Mi@R; X=X+1.6*(Xn-X) if it<iters-30 else Xn; X[:,2]=np.maximum(X[:,2],fl)

@@ -41,3 +41,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **19:46** CPU was at 98 percent with nine builders, five cast makers and the researchers cutting at once. The CPU queue (two places) existed but was not in the builders' orders and had a path bug: fixed, tested, documented. No more builders until the cast is delivered.
 
 **20:03** Scene 02, first 10 seconds, rendered final (240 frames, 1080p) 97 minutes before the limit. Sent to a blind critic against the Bening benchmark.
+
+**20:09** Blind critic, scene 02 round 1: story fully understood, picture loses to Bening (reads as an assembly; the dog is one frozen drawing; the joke is thrown away). Notes sent to the builder. The GPU queue had grown to 13 jobs with 3 to 4 minutes' wait because every job decoded its textures while holding the GPU: added a ready-made texture cache to the engine (19 times faster loading in a test, pixels identical in the loader test).

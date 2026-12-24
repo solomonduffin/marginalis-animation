@@ -10,7 +10,7 @@ import os,sys,math,json; import numpy as np,cv2; from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit.puppet import Puppet; from kit.motion import step
 from moves import KNEEL,VWALK,MARCH,CHEER,POINT,TREMBLE,LOOKUP,IDLE
-CITIZENS=['vil_green','vil_redlady','vil_yellow','vil_pointer','vil_orange','vil_overseer','vil_redhood','vil_pilgrim','vil_pinkrobe','vil_astronomer']
+CITIZENS=['vil_green','vil_redlady','vil_yellow','vil_pointer','vil_orange','vil_overseer','vil_redhood','vil_pilgrim','vil_pinkrobe','vil_astronomer']; TOWN=CITIZENS+['vil_bluelady','vil_rosegown']   # TOWN: with the two dyed gowns, best for crowds
 WORKERS=['wrk_hod','wrk_mason','wrk_crank']; GUARDS=['sol_red','sol_green']
 class _D: tex=staticmethod(lambda *a:None)
 def _h(*k):
@@ -29,7 +29,7 @@ class Crowd:
         if r and k>1 and o[0]==sorted(range(k),key=lambda q:_h(self.seed,r-1,q))[-1]: o=o[1:]+o[:1]
         return self.names[o[j]]
     @staticmethod
-    def speed(height,rate=1.25): return .50*height*rate
+    def speed(height,rate=1.25): return .60*height*rate
     def _part(self,n,f,H):
         k=(n,f,H)
         if k not in self.px:

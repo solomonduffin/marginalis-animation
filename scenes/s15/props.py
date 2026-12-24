@@ -12,12 +12,12 @@ def pop(name,i,j,h,crop=(0,0,1,1),dy=0.,flip=False,w=None):
 CI=12.0; CH=6.6
 for k,j in enumerate((9,11,13,15)): pop('castle',CI,j,CH,(max(0,k/4-.006),0,min(1,(k+1)/4+.006),1),dy=.06*(k%2))
 rg=np.random.default_rng(4)
-for i,j,h in [(14.5,5,3.4),(14.2,7,4.1),(15.6,17,4.2),(15.,19,3.6),(15.4,21,4.4),(14.8,23,3.5),(15.3,25,4.0),(16.4,3,3.7),(16.8,1,4.3),(16.5,27,3.9)]: pop('tree_round' if rg.random()<.62 else 'tree_flora',i,j,h*(.8 if rg.random()<.5 else .95),flip=rg.random()<.5)
-for i,j,h in [(8.6,21,2.8),(9.1,23,3.2),(8.7,25,2.7),(6.4,17,2.5),(9.6,3,3.0),(9.2,1,2.6)]: pop('tree_round' if rg.random()<.75 else 'tree_flora',i,j,h,flip=rg.random()<.5)
+for i0,js,h0 in [(14.6,(3,5,7,17,19,21,23,25,27),2.9),(15.8,(1,3,5,7,9,17,19,21,23,25),3.1),(9.0,(23,25,27),2.3),(8.2,(1,3),2.4),(6.3,(25,27),2.0),(17.2,(1,4,8,18,22,26),2.7)]:
+    for j in js: pop('tree_round' if rg.random()<.62 else 'tree_flora',i0+rg.uniform(-.35,.35),j,h0*rg.uniform(.82,1.18),flip=rg.random()<.5)
 pop('moathouse',10.4,20,3.9); pop('barn_may',7.6,5,2.1); pop('sheep1',4.6,19,.95); pop('sheep2',4.1,21,1.0); pop('sheep1',5.3,21,.9,flip=True); pop('cow1',5.0,7,.85)
 # ---- the people. path: (t, i, j) keys; side -1 = on the underside
 WK=[]
-def walker(name,path,h=1.55,side=1,ph=0,out=17.2):
+def walker(name,path,h=1.55,side=1,ph=0,out=17.4):
     ms=[]
     for k in range(8): ms.append(cutmat(f'assets/cut/s15/w_{name}_{k}.png'))
     o=card('w_'+name,[ms[0][0],ms[0][1]],h*asp(f'assets/cut/s15/w_{name}_0.png'),h,n=3,th=.03); o.data.materials.append(ms[0][0]); o.data.polygons[3].material_index=2; WK.append(dict(o=o,m=ms,path=path,h=h,side=side,ph=ph,out=out))
@@ -30,7 +30,7 @@ def props(t,V,Mw,cp,yl):
         o.hide_render=False; q.setdefault('t0',None)
         if q['t0'] is None: g=np.linspace(LN[0],LN[1],400); q['t0']=float(g[np.argmax(np.array([line_y(x) for x in g])<=y)])
         u=(t-q['t0']-.04*(q['s']%4))/.75; u=min(max(u,0),1); op=1+2.4*(u-1)**3+1.4*(u-1)**2 if u<1 else 1.
-        c=float(ss(t,15.0+.05*(q['s']%16)+.02*q['i'],16.5+.05*(q['s']%16)+.02*q['i'])); a=math.radians(90)*(1-op)+math.radians(86)*c
+        c=float(ss(t,15.3+.04*(q['s']%16)+.02*q['i'],16.6+.04*(q['s']%16)+.02*q['i'])); a=math.radians(90)*(1-op)+math.radians(86)*c
         x,al,up=bil(R3,q['i'],q['j']),bil(A3,q['i'],q['j']),bil(U3,q['i'],q['j']); x=x/np.linalg.norm(x); up=up-x*(up@x); up/=np.linalg.norm(up); al=np.cross(up,x)
         z=up*math.cos(a)+al*math.sin(a); y_=np.cross(z,x); k=max(1-c,.0)**.6; p=bil(V,q['i'],q['j'])+al*q['dy']-up*.05
         o.hide_render=k<.03; o.matrix_world=Mw@mat4(x*k,y_*k,z*k,p)

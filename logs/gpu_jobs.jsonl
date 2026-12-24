@@ -81,3 +81,21 @@
 {"at": "20:02:25", "label": "s02_first10 final", "wait": 162.6, "run": 28.5}
 {"at": "20:02:33", "label": "blender s15 still", "wait": 188.8, "run": 7.2}
 {"at": "20:04:01", "label": "s13 preview", "wait": 183.6, "run": 88.1}
+{"at": "20:04:18", "label": "blender s01 keys", "wait": 234.9, "run": 17.4}
+{"at": "20:04:47", "label": "s04 frames", "wait": 212.7, "run": 20.9}
+{"at": "20:05:04", "label": "s16 frames", "wait": 220.3, "run": 17.3}
+{"at": "20:05:09", "label": "s14t frames", "wait": 224.7, "run": 5.0}
+{"at": "20:05:24", "label": "s03 frames", "wait": 228.3, "run": 14.7}
+{"at": "20:05:38", "label": "s17 frames", "wait": 172.5, "run": 14.0}
+{"at": "20:05:54", "label": "t_villagers frames", "wait": 155.3, "run": 16.1}
+{"at": "20:05:59", "label": "s02_handover frames", "wait": 150.7, "run": 5.2}
+{"at": "20:06:12", "label": "blender s15 stills", "wait": 123.5, "run": 12.5}
+{"at": "20:06:27", "label": "t_world frames", "wait": 122.1, "run": 14.9}
+{"at": "20:06:37", "label": "t_heavenhell frames", "wait": 137.0, "run": 10.5}
+{"at": "20:06:41", "label": "s01 frames", "wait": 138.4, "run": 3.6}
+{"at": "20:07:11", "label": "t_page frames", "wait": 117.6, "run": 9.3}
+{"at": "20:07:46", "label": "s04 frames", "wait": 120.6, "run": 35.2}
+{"at": "20:08:24", "label": "s14 frames", "wait": 164.2, "run": 15.4}
+{"at": "20:08:37", "label": "page sprigs", "wait": 154.0, "run": 13.7}
+{"at": "20:10:33", "label": "blender s01 final 3D", "wait": 87.0, "run": 115.3}
+{"at": "20:10:48", "label": "t_drolleries frames", "wait": 194.3, "run": 15.0}

@@ -12,7 +12,7 @@ uniform vec4 pool; uniform vec3 dark, warm; uniform float relief, breathe, gy, s
 vec2 PU(vec2 w){ return vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); }
 float H(vec2 w,float t){ return vnoise(w*.0021+vec2(t*.045,-t*.02)+3.1)*1.0+.45*vnoise(w*.0052+vec2(-t*.06,t*.03)+9.7); }
 float FA(vec2 w,float l){ vec2 s=(w-cam)*zoom/vec2(1920.,1080.); s.y=-s.y; s+=.5; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) return 0.; return texture(fig,s).a; }
-vec3 stars(vec2 q){ vec3 c=vec3(0); for(int i=0;i<2;i++){ float k=i==0?26.:44.; vec2 g=q*k+vec2(T*.10*(i+1),-T*.05); vec2 id=floor(g); vec2 h=hash22(id+7.3*float(i)); vec2 f=fract(g)-.2-.6*h; float b=step(.72,hash12(id+3.)); c+=b*exp(-dot(f,f)*260.)*(.5+.5*sin(T*(.6+h.x)+h.y*6.28))*mix(vec3(.55,.62,.85),vec3(.85,.78,.62),h.x)*.42; } return c; }
+vec3 stars(vec2 q){ vec3 c=vec3(0); for(int i=0;i<2;i++){ float k=i==0?26.:44.; vec2 g=q*k+vec2(T*.10*(i+1),-T*.05); vec2 id=floor(g); vec2 h=hash22(id+7.3*float(i)); vec2 f=fract(g)-.2-.6*h; float b=step(.86,hash12(id+3.)); c+=b*exp(-dot(f,f)*mix(620.,150.,h.y*h.y))*(.5+.5*sin(T*(.6+h.x)+h.y*6.28))*mix(vec3(.55,.62,.85),vec3(.85,.78,.62),h.x)*.42; } return c; }
 vec4 image(vec2 p){
  vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=PU(w); vec3 base=vec3(.914,.867,.753);
  // far away the skin has no scale: three octaves of the same pores fade through one another
@@ -38,11 +38,13 @@ class World:
     def __init__(s,S):
         s.S=S; s.plate=S.tex(P+'vellum.png'); s.sdf=S.tex(P+'sdf.png'); s.skin=S.tex(P+'skin.png'); s.con=np.load(P+'hole_contour.npy'); c=s.con; d=np.hypot(*np.diff(np.vstack([c,c[:1]]),axis=0).T); s.L=np.r_[0,np.cumsum(d)]
         a=np.zeros((8,16,4),np.uint8); x=np.abs(np.arange(16)-7.5)/7.5; a[...,:3]=255; a[...,3]=(np.clip((1.-x)*2.2,0,1)*255); s.hairtex=S.tex(a,'s17hair')
-        r=np.random.default_rng(12); s.f=[dict(u=r.random(),l=r.uniform(16,52)*(1.5 if r.random()<.2 else 1),w=r.uniform(.8,2.0),b=r.uniform(-1.1,1.1),p=r.random()*9,c=r.uniform(-1,1),k=r.uniform(.6,1.2)) for _ in range(74)]
+        r=np.random.default_rng(12); s.f=[dict(u=r.random(),l=r.uniform(7,26)*(1.9 if r.random()<.13 else 1),w=r.uniform(.45,1.25),b=r.normal()*.8,p=r.random()*9,c=r.normal()*1.6,k=r.uniform(.6,1.2),g=r.uniform(-1,1)) for _ in range(150)]
+        for i in range(0,150,3):                                  # hairs come away in tufts
+            for j in(1,2): s.f[i+j]['u']=s.f[i]['u']+r.normal()*.006; s.f[i+j]['b']=s.f[i]['b']+r.normal()*.35
         s.m=r.random((60,5))
     def at(s,u):
         c=s.con; i=int((u%1)*len(c)); j=(i+14)%len(c); k=(i-14)%len(c); t=c[j]-c[k]; t=t/max(1e-6,np.hypot(*t)); n=np.array([t[1],-t[0]]); n=n if (n@c[i])>0 else -n; return c[i],t,n       # n points away from the hole, into the skin
-    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.415,.32),warm=(1.06,1.03,.97),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY):
+    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.37,.255),warm=(1.06,1.0,.90),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY):
         S=s.S; cx,cy,_,zm,_=S.cam; far=1-smooth((zm-.50)/.62); mo=smooth((math.log(zm)-math.log(Z0*1.25))/(math.log(.55)-math.log(Z0*1.25)))
         u=dict(cam=(cx,cy),zoom=zm,far=far,morph=mo,tex_=tex,plate=s.plate,sdf=s.sdf,skin=s.skin,hasf=0,pool=tuple(map(float,pool)),dark=tuple(dark),warm=tuple(warm),relief=relief,breathe=breathe,gy=gy,shk=shk,night=night,glow=tuple(map(float,glow)),ldir=ldir)
         if fig is not None: u['fig']=fig['tex'] if isinstance(fig,dict) else fig; u['hasf']=1
@@ -58,8 +60,11 @@ class World:
         A=[];B=[]
         for f in s.f:
             c,tn,n=s.at(f['u']); g=wind*(.55+.45*math.sin(t*1.25+c[0]*.013)+.35*noise1(t*1.9+f['p'],f['p'])); fl=wind*.16*math.sin(t*(7.+3*f['k'])+f['p']*3)
-            a=f['b']*(1-.35*wind)+fl; d=-n*math.cos(a)+tn*math.sin(a); d=d+np.array([.35,-.12])*g; d/=np.hypot(*d); e=np.array([-d[1],d[0]]); v=np.linspace(0,1,9)[:,None]; bend=f['c']*.35+fl*1.6; q=c+n*2+d*f['l']*v+e*f['l']*bend*v*v; w=f['w']*np.linspace(1.,.25,9); (A if (f['p']*7)%1<.6 else B).append((q,w))
+            a=f['b']*(1-.35*wind)+fl; d=-n*math.cos(a)+tn*math.sin(a); d=d+np.array([.35,-.12])*g; d/=np.hypot(*d); e=np.array([-d[1],d[0]]); v=np.linspace(0,1,9)[:,None]; bend=f['c']*.35+fl*1.6; q=c+n*2+d*f['l']*v+e*f['l']*(bend*v*v+f['g']*.22*np.sin(v*5.)); w=f['w']*np.linspace(1.,.25,9); (A if (f['p']*7)%1<.6 else B).append((q,w))
         s.ribbon([(q+np.array([2.4,3.2]),w*1.2) for q,w in A+B if 1],(.08,.05,.04),.22*op); s.ribbon(A,(.80,.71,.54),.95*op); s.ribbon(B,(.60,.49,.35),.9*op)
     def dust(s,t,k=1.):
         """pigment dust and skin flakes travelling into the dark; smooth, because the wind is not of the page"""
         m=s.m; u=(m[:,0]+t*(.030+.035*m[:,1]))%1; x0=-1250+m[:,2]*900; y0=-480+m[:,3]*840; e=u**1.7; x=x0*(1-e); y=y0*(1-e)+np.sin(t*.9+m[:,4]*6.28)*16*(1-e)+np.sin(u*9+m[:,1]*6)*24*(1-e); a=np.clip(u*6,0,1)*np.clip((1-u)*7,0,1)*(.30+.45*m[:,4])*k; C=np.stack([a*0+.36,a*0+.27,a*0+.19,a],1); s.S.points(np.stack([x,y],1),2.2+3.6*m[:,1]**2,C)
+
+MASK='uniform vec2 cam; uniform float zoom; uniform sampler2D plate,sdf; uniform float mode; vec4 image(vec2 p){ vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); float sd=(texture(sdf,u).r-.5)*320.; float h=(1.-texture(plate,u).a)*smoothstep(2.,-2.,sd-3.); if(mode<.5) return vec4(1.,1.,1.,h); float k=smoothstep(-12.,-112.,sd)*.97*step(sd,6.); return vec4(.026,.023,.027,k*(mode<1.5?1.:mode-1.5)); }'
+def hole_layer(S,W,mode): cx,cy,_,zm,_=S.cam; S.shader(MASK,dict(cam=(cx,cy),zoom=zm,plate=W.plate,sdf=W.sdf,mode=float(mode)))      # 0 = mask of the opening, 1 = the dark swallowing what is deep inside, 1.5..2.5 the same, weaker

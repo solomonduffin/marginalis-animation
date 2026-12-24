@@ -26,7 +26,7 @@
 {"t":9.4,"s":"amb_wind_singing","in":1,"len":10,"g":-17,"a":2,"r":2.5,"rate":1.14,"rev":0.4,"sp":"hall","bus":"amb","note":"cave voices, one step higher"},
 {"t":11.0,"s":"syn:clatter","k":{"seed":3},"g":-7,"pan":-0.25,"rev":0.3,"sp":"stone","note":"THE MAROTTE SLIPS and falls"},
 {"t":11.03,"s":"syn:bell","g":-9,"pan":-0.25,"rev":0.25,"sp":"stone","duck":5},
-{"t":13.6,"s":"syn:snap","k":{"seed":41,"p":1.7},"g":-3,"note":"eyes snap to gold","duck":4},
+{"t":13.6,"s":"syn:snap","k":{"seed":41,"p":1.7},"g":-4.9,"note":"eyes snap to gold","duck":4},
 {"t":13.6,"s":"syn:stars","k":{"d":0.35,"n":5,"seed":41,"lo":24},"g":-10,"rev":0.3,"note":"ring pupils"},
 {"t":14.1,"s":"syn:ratchet","k":{"d":0.2,"r0":30,"r1":40,"f":1500,"seed":2},"g":-10,"note":"the cock's head rears bolt upright"},
 {"t":14.13,"s":"sfx_rooster","in":0.4,"len":0.42,"g":-9,"r":0.08,"rate":1.18,"rev":0.2,"note":"half a crow, strangled"},

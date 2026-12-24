@@ -54,7 +54,7 @@ BLUR='''#version 430
 in vec2 v; out vec4 o; uniform sampler2D tex; uniform vec2 dir; void main(){ vec4 s=vec4(0); float w=0.; for(int i=-8;i<=8;i++){ float g=exp(-float(i*i)/26.); s+=texture(tex,v+dir*float(i))*g; w+=g; } o=s/w; }'''
 RAYS='''#version 430
 '''+LIB+'''
-in vec2 v; out vec4 o; uniform sampler2D tex; uniform vec2 c; uniform float len; uniform float T; void main(){ vec2 d=(c-v)*len/40.; vec2 u=v+d*hash12(gl_FragCoord.xy); vec3 s=vec3(0); float w=0.; for(int i=0;i<40;i++){ float g=1.-float(i)/46.; s+=texture(tex,clamp(u,.002,.998)).rgb*g; w+=g; u+=d; } o=vec4(s/w,0.); }'''
+in vec2 v; out vec4 o; uniform sampler2D tex; uniform vec2 c; uniform float len; void main(){ vec2 d=(c-v)*len/40.; vec2 u=v+d*hash12(gl_FragCoord.xy); vec3 s=vec3(0); float w=0.; for(int i=0;i<40;i++){ float g=1.-float(i)/46.; s+=texture(tex,clamp(u,.002,.998)).rgb*g; w+=g; u+=d; } o=vec4(s/w,0.); }'''
 BRIGHT='''#version 430
 in vec2 v; out vec4 o; uniform sampler2D li,pa; void main(){ float a=textureLod(pa,v,2.).a; o=vec4(textureLod(li,v,2.).rgb*(1.-a),1.); }'''
 SKY='''
@@ -115,7 +115,7 @@ class Tear:
         for i,(P,rest,E) in pet: n=s.normals(P); n=-n if np.median(n[-4:,:,2])<0 else n; s.draw_mesh(s.petal_,P,rest,n,E,cam,page=0,vel=1,shadow=2,seed=float(i)*1.7,**U)
         c.disable(moderngl.DEPTH_TEST)
         s.col.build_mipmaps(); L['tex'].build_mipmaps(); f=s.r[0]; f.use(); L['tex'].use(0); s.col.use(1); s.bri['li']=0; s.bri['pa']=1; s.va['bri'].render(moderngl.TRIANGLE_STRIP); cs=(((C[0]-cam[0])*cam[2]+cam[3][0])/1920+.5,.5-((C[1]-cam[1])*cam[2]+cam[3][1])/1080)
-        for k in range(2): a,b=s.r[k%2],s.r[1-k%2]; b.use(); a.color_attachments[0].use(0); s.rays['tex']=0; s.rays['c']=cs; s.rays['len']=.62 if k==0 else .16; s.rays['T']=t; s.va['rays'].render(moderngl.TRIANGLE_STRIP)
+        for k in range(2): a,b=s.r[k%2],s.r[1-k%2]; b.use(); a.color_attachments[0].use(0); s.rays['tex']=0; s.rays['c']=cs; s.rays['len']=.62 if k==0 else .16; s.va['rays'].render(moderngl.TRIANGLE_STRIP)
         c.enable(moderngl.BLEND); S._cur=prev; prev.use(); S.layer(L); prev.use(); S._comp(s.col); 
         s.raytex=s.r[0].color_attachments[0]; return L
     def add_rays(s,S,k=1.): S._cur.use(); S._comp(s.raytex,opacity=k,blend='add')

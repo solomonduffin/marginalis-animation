@@ -2,10 +2,10 @@
 from kit import *
 import os,sys; sys.path.insert(0,'scenes/t_drolleries'); import moves as dm
 DUR=15.
-PG=[[('snail',-590,-40,330,0),('hellmouth',30,-30,480,0),('rabbit',400,-50,400,0),('rabbit_horn',600,-50,400,0),('rabbit_spear',830,-50,400,0),
+PG=[[('snail',-590,-40,330,0),('hellmouth',30,-30,480,0),('rabbit',330,-50,360,0),('rabbit_horn',530,-50,360,0),('rabbit_spear',800,-50,340,0),
      ('snail_knight',-600,500,430,0),('dog',-60,490,460,0),('pig',190,490,460,0),('cat',430,490,460,0),('bull',710,490,470,0)],
-    [('wolf',-780,-50,460,0),('elephant',-530,-50,440,0),('cock',-240,-50,340,0),('neck',40,-50,440,0),('hood',290,-50,400,0),('sheep',520,-50,440,0),('knight',850,-50,330,0),
-     ('centaur',-650,480,400,0),('boar',-60,480,270,0),('snailman',560,480,330,0)]]
+    [('wolf',-780,-50,460,0),('elephant',-530,-50,440,0),('cock',-240,-50,340,0),('neck',40,-50,440,0),('hood',250,-50,390,0),('sheep',480,-50,430,0),('knight',880,-50,230,0),
+     ('centaur',-650,480,400,0),('boar',-60,480,250,0),('snailman',650,480,320,0)]]
 A=dict(snail=(dict(neck=10,head=8,eyeL=-10,eyeR=12),'patient'),hellmouth=(dict(head=-20,legL=18,legR=-16,legL2=-16,legR2=14,demon=(0,0,-14)),'angry'),rabbit=(dict(legL=8,legR=-8),'front'),rabbit_horn=(dict(head=-10,armR=-10,legR=-12),'happy'),rabbit_spear=(dict(armR=8,legL=14,legR=-12,earL=12),'angry'),snail_knight=(dict(neck=-8,head=-6,rider=-6,lance=-8,riderhead=6),'angry'),dog=(dm.play(.3,'dog'),'happy'),pig=(dm.play(.1,'pig'),'blink'),cat=(dm.play(.35,'cat'),'us'),bull=(dm.play(.1,'bull'),'shock'),
  wolf=(dict(armR=-16,head=-6,earL=12),'smug'),elephant=(dict(trunk=22,armR=-6,legL=12,legR=-10),'happy'),cock=(dict(wing=34,head=-10,lamp=18,legL=14),'shock'),neck=(dict(neckB=-14,neckA=-12,head=14,legL=10),'us'),hood=(dict(horn=14,head=-8,legL=10,legR=-10),'calm'),sheep=(dm.play(.12,'sheep'),'happy'),knight=(dict(lance=8,head=8,legL=8),'shock'),centaur=(dict(torso=-7,legF=8,legB=-8,root=-6),'calm'),boar=(dict(head=4,legL=12,legR=-8,tail=20),'angry'),snailman=(dict(head=5,armL=10,armR=-8),'calm'))
 B=dict(snail=(dm.snail_hide(1),'blink'),hellmouth=(dict(head=8,legL=-16,legR=18,legL2=16,legR2=-16,woman=(0,0,-16)),'shock'),rabbit=(dict(armR=14,earL=0),'front_shock'),rabbit_horn=(dict(armR=20),'front_angry'),rabbit_spear=(dict(armR=-10,legL=-12,legR=12),'front'),snail_knight=(dict(neck=12,head=10,rider=8,lance=6,shield=-8),'shock'),dog=(dm.beast_walk(.55),'us'),pig=(dm.beast_walk(.2),'shock'),cat=(dm.beast_walk(.2),'smug'),bull=(dm.beast_walk(.55),'angry'),
@@ -18,8 +18,8 @@ def draw(S,t):
         for i,(n,x,y,h,f) in enumerate(PG[int(t)%2]):
             if n in S.pp: q,fc=({},'calm') if t<2 else (A if t<4 else B)[n]; S.pp[n].draw(x,y,h,t=t,pose=q,face=fc,seed=i,**k)
     elif t<7: S.pp['snail'].draw(330,430,880,t=t,pose=dict(neck=4,head=2),face='patient',**k)
-    elif t<8: S.pp['snail'].draw(560,760,1250,t=t,face='us',**k)
-    elif t<9: S.pp['snail'].draw(-60,680,1900,t=t,face='calm',**k)
+    elif t<8: S.pp['snail'].draw(-60,680,1900,t=t,face='calm',**k)
+    elif t<9: dm.shell_fill(S,3600)
     else:
         u=p-9
         S.pp['hellmouth'].draw(760-u*150,60,460,t=t,pose=add(dm.trot(u),dm.chomp(u,1.)),face='us',seed=3,**k)

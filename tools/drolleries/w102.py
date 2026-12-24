@@ -44,10 +44,15 @@ def build(name,sp):
     for p in sp.get('add',[]): a=np.maximum(a,polym(sh,p))
     for p in sp.get('sub',[]): a=a*(1-polym(sh,p))
     for p in sp.get('heal',[]): c=lama(np.clip(c,0,255).astype(np.uint8),polym(sh,p)*(1 if sp.get('healout') else 1),name+'h').astype(np.float32)
+    c0=c.copy()
     if sp.get('re'): c=np.clip(recolour(c,a,sp['re']),0,255)
     pg=pagefill(c,a); base=c*a[...,None]+pg*(1-a[...,None])
     for l in sp.get('ink',[]): rg,al=vector(w,h,lambda q:stroke(q,l,sp.get('lw',9),INK,235,.6)); base=over(base,rg,al)
     if sp.get('paint'): rg,al=vector(w,h,sp['paint']); base=over(base,rg,al); a=np.maximum(a,(al>.4)*al)
+    bfr=base
+    if sp.get('re'):   # a repainted beast gets its ink back: the outline, then the darkest strokes of the original
+        di=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5); wn=cv2.GaussianBlur(np.random.RandomState(5).normal(0,1,sh).astype(np.float32),(0,0),5); wn/=wn.std(); rk=cv2.GaussianBlur(((di>0)&(di<6.5*(1+.28*wn))).astype(np.float32),(0,0),1.1)
+        L0=cv2.GaussianBlur(c0@np.array([.3,.59,.11],np.float32),(0,0),1.2); bg=cv2.GaussianBlur(L0,(0,0),14); dk=np.clip((bg-L0-9)/16,0,1)*(a>.5)*.75; q_=np.maximum(rk*.9,dk)[...,None]; base=base*(1-q_)+np.array(INK,np.float32)*q_
     a1=a; M=dil(a1,sp.get('rim',8)); dt=cv2.distanceTransform((a1>.5).astype(np.uint8),cv2.DIST_L2,5); P=sp['parts']; rig=Rig(name)
     for n,p in P.items():
         p['m']=np.maximum.reduce([polym(sh,q) for q in [p['poly']]+p.get('more',[])]); p['r']=p.get('r') or float(dt[int(p['piv'][1]),int(p['piv'][0])])
@@ -79,7 +84,7 @@ def build(name,sp):
         for q in [q for q in P.values() if q.get('par')==n]: m=np.maximum(m*(1-(q['m'] if not q.get('over') else 0)),circ(sh,q['piv'],q['r'])*M)
         m=main(m,4 if p.get('over') and not p.get('thin') else 0,p['piv'],p.get('keep',1))
         if p.get('key') is not None: m=m*p['key'](base)
-        if sp.get('front') and n in('head','earL','earR'): rig.add(n,base,m,p['piv'],p.get('par','body'),z=p['z'],faces=sp['front'](base,a1,sh,n,(sp.get('pad') or (0,0))[:2])); continue
+        if sp.get('front') and n in('head','earL','earR'): rig.add(n,base,m,p['piv'],p.get('par','body'),z=p['z'],faces=sp['front'](bfr,a1,sh,n,(sp.get('pad') or (0,0))[:2])); continue
         rig.add(n,hbase if n in sp.get('healover',[]) else base,m,p['piv'],p.get('par','body'),z=p['z'],**({'rest':p['rest']} if p.get('rest') else {}))
     e=sp.get('eye')
     if e:
@@ -105,6 +110,7 @@ RAB=dict(
  tail=dict(poly=[(200,650),(236,665),(238,735),(180,770),(165,700)],piv=(222,688),r=14,z=1))
 RABS=dict(body=dict(piv=(320,720),z=2),parts=RAB,fill=[[(320,320),(405,328),(420,380),(421,434),(330,440),(300,400)]],edge=[[(412,300),(422,370),(424,440)]],eye=dict(c=[(345,158)],w=19,h=15,d=1),foot=(380,1030))
 import copy
+BSH=[(1196,428),(1150,466),(1106,514),(1064,568),(1022,622),(978,672)]   # the boar's mattock shaft, as it bends behind the paws
 SPEC=dict(
  dog=dict(add=[[(905,440),(985,430),(1075,700),(1122,905),(1048,925),(1010,760),(955,560)]],body=dict(piv=(530,950),z=2),foot=(640,1640),
   parts=dict(head=dict(poly=[(430,90),(620,85),(800,130),(812,230),(796,310),(690,336),(652,392),(560,420),(440,400),(425,250)],piv=(548,385),z=6),
@@ -163,14 +169,14 @@ SPEC=dict(
   fill=[[(630,634),(700,624),(790,622),(850,640),(800,730),(690,730)],[(240,600),(400,600),(402,705),(370,790),(320,804),(276,786),(238,700)]],edge=[[(636,628),(720,616),(830,628)]],eye=None),
  boar=dict(healover=['armR','armL'],add=[[(320,200),(440,120),(620,100),(850,117),(1012,186),(1000,215),(850,160),(620,135),(440,155)]],body=dict(piv=(620,480),z=2),foot=(560,775),
   parts=dict(head=dict(poly=[(1030,255),(1052,165),(1110,155),(1150,225),(1230,215),(1310,262),(1362,285),(1420,310),(1455,340),(1455,395),(1335,410),(1290,425),(1165,425),(1050,455),(1010,400)],piv=(1085,345),r=95,z=6),
-   tool=dict(poly=[(1325,320),(1345,235),(1450,130),(1510,130),(1640,320),(1650,560),(1530,610),(1500,580),(1580,420),(1490,305),(1390,310),(1360,345),(1290,395),(1170,535),(1125,560),(1040,660),(940,755),(895,730),(1010,620),(1120,520),(1240,400)],piv=(1330,360),thin=1,r=16,z=5.5,par='head',over=1),
+   tool=dict(poly=[(1325,320),(1345,235),(1450,130),(1510,130),(1640,320),(1650,560),(1530,610),(1500,580),(1580,420),(1490,305),(1390,310),(1360,345),(1290,395),(1170,535),(1125,560),(1040,660),(940,755),(895,730),(956,662),(1002,610),(1044,554),(1086,498),(1134,446),(1182,405),(1240,368)],piv=(1330,360),thin=1,r=16,z=5.5,par='head',over=1),
    armR=dict(poly=[(735,470),(800,440),(862,480),(872,545),(1000,590),(1110,585),(1110,700),(1040,722),(890,668),(690,612),(685,550)],piv=(798,505),r=52,z=7),
    armL=dict(poly=[(850,520),(960,482),(1060,480),(1150,448),(1192,540),(1130,592),(1010,582),(880,590)],piv=(885,540),r=28,z=1),
    legL=dict(poly=[(290,500),(380,445),(480,440),(450,520),(405,580),(480,680),(640,712),(630,795),(470,805),(380,720),(285,590)],piv=(378,505),r=60,z=3),
    legR=dict(poly=[(195,480),(290,430),(300,540),(248,640),(240,672),(370,730),(360,785),(230,800),(120,705),(170,580)],piv=(258,500),r=38,z=0),
    tail=dict(poly=[(105,230),(200,230),(330,240),(325,312),(215,350),(200,420),(195,520),(130,440),(105,330)],piv=(306,285),r=28,z=1)),
   fill=[[(1080,400),(1160,400),(1150,480),(1060,500),(1000,490)]],edge=[],lw=9,
-  paint=lambda q:(stroke(q,[(1215,452),(1000,662)],36,INK,245,.98),stroke(q,[(1215,452),(1000,662)],20,(198,66,44),255,.98)),eye=dict(c=[(1200,312)],w=26,h=13,ang=-10)),
+  paint=lambda q:(stroke(q,BSH,37,INK,245,.35),stroke(q,BSH,17,(192,64,44),255,.35),stroke(q,[(x+7,y+7) for x,y in BSH],3.5,(196,178,184),200,.35)),eye=dict(c=[(1200,312)],w=26,h=13,ang=-10)),
  sheep=dict(add=[[(735,458),(898,456),(908,520),(872,595),(740,585)],[(690,855),(795,880),(785,1015),(645,1005),(690,930)]],body=dict(piv=(330,900),z=2),foot=(450,1530),
   parts=dict(head=dict(poly=[(150,130),(330,95),(490,80),(565,180),(510,265),(445,318),(250,318),(235,272),(160,268)],piv=(342,315),r=82,z=6),
    armR=dict(poly=[(270,440),(350,400),(455,500),(500,600),(560,650),(700,690),(850,705),(875,880),(790,905),(690,850),(620,790),(470,725),(400,650),(320,600),(275,530)],piv=(358,508),r=78,z=5,over=1),
@@ -244,5 +250,6 @@ SPEC['snailman']=dict(wb=.6,up=3,rim=7,lw=7,body=dict(piv=(300,180),z=2),foot=(2
 SPEC['rabbit_spear']=dict(copy.deepcopy(RABS),src='rabbit',re=tintmap((38,32,28),(172,164,148),(244,238,222),1.15,41))
 SPEC['rabbit_horn']=dict(copy.deepcopy(RABS),src='rabbit',re=tintmap((44,28,16),(198,138,70),(248,220,166),1.15,41))
 SPEC['pigparts']=dict(copy.deepcopy(SPEC['boar']),src='boar',healover=['head','armR','armL'],re=tintmap((34,20,18),(214,150,132),(246,206,182),1.75,33)); SPEC['pigparts'].pop('paint'); SPEC['pigparts']['add']=[]
+SPEC['boar_new']=dict(copy.deepcopy({k:v for k,v in SPEC['boar'].items() if k!='paint'}),paint=SPEC['boar']['paint'],src='boar')
 if __name__=='__main__':
     for n in (sys.argv[1:] or SPEC): build(n,copy.deepcopy(SPEC[n]))

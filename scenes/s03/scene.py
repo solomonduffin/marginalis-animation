@@ -21,7 +21,7 @@ vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); 
 LIT='''uniform sampler2D tx; uniform vec2 dir,ctr; uniform float gk,ck,dk,siz; uniform vec3 gc,cc;
 vec4 image(vec2 p){ vec2 u=v; vec4 c=texture(tx,u); if(c.a<.002) return vec4(0); vec3 r=c.rgb/c.a; float l=dot(r,vec3(.3,.59,.11));
  vec2 px=1./R; float s=R.y/1080.; float e=0.; for(int i=1;i<=3;i++) e+=c.a-texture(tx,u+dir*px*s*float(i)*1.5).a; e=clamp(e/3.,0.,1.);
- float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*cc*(.60+.55*f)*dk; o+=r*gc*gk*(.10+1.1*f*f); o+=(gc*gk*1.1+vec3(.35,.62,.6)*ck)*e*(.35+.65*l+.3*f); return vec4(o,c.a); }'''
+ float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*2.4).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*cc*(.60+.55*f)*dk*(1.-.66*ed*(1.-.75*f)); o+=r*gc*gk*(.10+1.1*f*f); o+=(gc*gk*1.1+vec3(.35,.62,.6)*ck)*e*(.35+.65*l+.3*f); return vec4(o,c.a); }'''
 # ------------------------------------------------------------------ the Fool: every pose of the scene, feet locked to the ground
 H0=335.; YG=372.
 def _A(m=0,h=(0,0,0,1,1)): return dict(armR=(82,-300,40),foreR=8,m_stick=-92+m,m_head=h)
@@ -79,9 +79,16 @@ def setup(S):
     for n in TR:
         for k in('_l','_r'): S.lt[n+k]=S.tex(C+n+k+'.png')
     for n in LV: S.lt[n+'_g']=S.tex(C+n+'_g.png')
+    for k in('owl_body','owl_head','owl_shut'): S.tx['p_'+k]=S.tex(C+'p_'+k+'.png'); S.lt['p_'+k+'_g']=S.tex(C+'p_'+k+'_g.png')
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,0]+=STAND-S.path[36,0]
 def draw(S,t):
-    p=step(t); n=int(round(p*8)); cx,cy,cz=cam(t); S.camera(cx,cy,cz); g=gold(t); dk=dark(t)
+    v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
+    K=1 if v<900 else 3 if v<2600 else 5
+    if K==1: return paint(S,t)
+    for i in range(K):
+        with S.group(opacity=1./(i+1)): paint(S,min(DUR,t+(i/K-.5+.5/K)*.024),t)
+def paint(S,t,T0=None):
+    p=step(t if T0 is None else T0); n=int(round(p*8)); cx,cy,cz=cam(t); S.camera(cx,cy,cz); g=gold(t); dk=dark(t)
     gx,gy=S.project(GX,GY,GZ); gn=(gx/540,-gy/540)
     S.post.update(paper=.40,vig=.34,vcol=(.26,.30,.36),bloom=.5,grain=.024,contrast=1.05,expo=1.02)
     def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,dx=0,**fx):
@@ -119,24 +126,34 @@ def draw(S,t):
     row(3000,-150,((-300,'f_wallA',520,1),(470,'f_wallB',470,0)))
     row(2700,176,((-900,'t_ivy',1500,0),(-560,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag',-560,170,2450,235,ax=.3); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag',500,150,2450,250,flip=True); pc('f_low',560,262,2380,215,flip=True); pc('f_low',-640,275,2380,250,flip=True)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
     row(1200,300,((-700,'t_main',1700,0),(860,'t_left',1500,1)))
     row(1000,330,((560,'g_tuss1',240,0),(-560,'g_tuss2',210,0),(850,'g_tuss2',230,1),(-960,'g_tuss1',300,1)))
     # ---- the stage
+    row(520,215,((-560,'f_low',190,0),(-190,'f_low2',150,1),(120,'f_low',165,1),(420,'g_tuss1',150,0)))
     pc('g_slope',1650,1075,330,960,flip=True,sh=.5); pc('g_slope',-1640,1075,330,960,flip=True,sh=.5); pc('g_slope',0,1050,300,1000,sh=.6,gk=1.3)
+    row(280,176,((-420,'g_tuss2',95,0),(-90,'p_blue',62,0),(60,'g_tuss2',84,1),(330,'g_tuss0',88,0)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1)))
     pc('p_mush',250,392,60,44); pc('p_mush',318,398,50,34,flip=True)
-    eyes(S,t,n,g,dk)
+    pc('p_stump',-640,388,420,330,flip=True,br=1.05); owl(S,n,pc); eyes(S,t,n,g,dk)
     fool(S,t,n,g,dk,gx,gy)
-    row(-60,500,((760,'p_stump',360,0),(-880,'g_tuss1',380,0),(420,'g_tuss0',170,0)))
+    row(-60,500,((760,'p_stump',360,0),(-880,'g_tuss1',380,0),(430,'g_tuss0',150,0)))
+    row(-120,540,((60,'g_tuss2',150,1),(-150,'p_blue',110,1),(560,'g_tuss2',190,0)))
     mist(6,.10,-.75,.25)
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
     pc('t_giant',-900,900,-420,1700,ax=.30,br=1.1); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
     row(-560,640,((-560,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
     if t<3: curtain(S,t,dk)
+def owl(S,n,pc):
+    '''sits behind him. It is the sound. When he looks, it is asleep.'''
+    x,y,z,h=-662,176,430,205; k=h/654.; hy=y-h+211*k       # bottom of the head picture
+    shut=(29<=n<35) or n in(12,20,44,62); fl=-1 if (n in(6,7,8,9) or 41<=n<56 or n>=70) else 1; bob={22:-3,23:4,24:3,25:2}.get(n,0)
+    pc('p_owl_body',x,y,z,h,br=1.0); nm='p_owl_shut' if shut else 'p_owl_head'
+    # head turns about the neck (u=.71 of the picture)
+    hk=dict(h=211*k,ax=.71 if fl>0 else .71); pc(nm,x+(.71-.5)*302*k,hy+bob,z,211*k,flip=fl<0,ax=.71,rot=[0,-6,5,0][min(3,max(0,n-22))] if 22<=n<26 else 0,sh=.2)
 def glint(S,t,g,dk):
     k=.82+.18*math.sin(t*5.1)*math.sin(t*3.3); f=1.
     S.points([[GX,GY]],[[190,190]],(GOLD[0]*.8*g,GOLD[1]*.75*g,GOLD[2]*.8*g,.5*g),z=GZ,blend='add'); S.points([[GX,GY]],[[34,34]],(2.3*g*k,1.6*g*k,.75*g*k,1.),z=GZ,blend='add')
@@ -162,7 +179,7 @@ def eyes(S,t,n,g,dk):
         if 29<=n<(34+int(rnd('re',i)*7)) and not (late and n<32): shut=True
         tx,ty=(GX,GY) if 40<=n<54 else (-318+(n-24)*2,250); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4)
         if not op: continue
-        S.draw2d(lambda c:eye(c,kind,shut,lx,ly),key=('eye',kind,shut,q%8 if not shut else 0),w=90,h=44,res=3,x=x,y=y,z=z,bright=(1.02 if not shut else 1.)*dk*(1-.25*(z>2600)),opacity=.95) if False else S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05,z=z,bright=(1.05 if not shut else 1.)*dk*(.72 if z>2600 else .92),flat=.12+.25*(z>2600),flatcol=MIST)
+        S.points([[x,y]],[[150*s,96*s]],(.004,.022,.028,.80),z=z); S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05,z=z,bright=(1.05 if not shut else 1.)*dk*(.72 if z>2600 else .92),flat=.12+.25*(z>2600),flatcol=MIST)
 def eyetex(S,kind,shut,q,lx,ly):
     k=('eye',kind,shut,0 if shut else q)
     if k not in S._texs:
@@ -176,9 +193,14 @@ def fool(S,t,n,g,dk,gx,gy):
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-90,-10,180,20),skia.Paint(Color=skia.Color(0,14,16,205),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,8))),key='cs',w=300,h=100,x=x+4,y=YG*F/(F+z)+3,z=z,res=1)
     S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.8),ck=.42*dk,dk=.92*dk,gc=GOLD,cc=(.66,.86,.84)))
-CUR=[(-1130,'t_two',2100,0,.55,1.25),(1120,'t_dl2',3000,1,.52,1.25),(-830,'t_ivy',2900,0,.42,1.35),(820,'t_two',2100,1,.40,1.35),(-500,'t_dl2',3000,0,.26,1.5),(480,'t_left',1750,1,.24,1.5),(-215,'t_spin1',3000,1,.12,1.7),(130,'t_spin1',3000,0,.06,1.7)]
+CUR=[# behind
+(-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
+# in front
+(-900,'t_two',1500,0,.50,1.25,.85),(-690,'t_dl',3300,0,.40,1.3,.9),(890,'t_ivy',2900,1,.46,1.25,.85),(660,'t_left',1560,0,.36,1.3,.9),(-455,'t_left',1520,1,.26,1.45,.95),(425,'t_dl2',2900,1,.22,1.45,.95),(-190,'t_spin1',2500,0,.12,1.65,1.),(150,'t_giant',2700,0,.05,1.75,1.05)]
 def curtain(S,t,dk):
-    for x,nm,h,fl,t0,far in CUR:
-        u=ease_io(prog(t,t0*.7,t0*.7+1.75),2.2); s=1+.55*u; X=(x+(1 if x>0 else -1)*u*1050*far)*1.; b=.62-.25*u
-        kw=dict(h=h*s,anchor=(.5,.5),flip=bool(fl),screen=True,sharp=.1+1.2*u); S.sprite(S.tx[nm],X,40*u,bright=b,shadow=.75,shadow_blur=40,shadow_off=(0,6),shadow_col=(0,.02,.03),**kw)
-        k=nm+(('_r' if (X<0)!=bool(fl) else '_l')); S.sprite(S.lt[k],X,40*u,tint=tuple(c*.55*min(1,u*3) for c in COOL),blend='add',**kw)
+    for x,nm,h,fl,t0,far,br in CUR:
+        u=ease_io(prog(t,t0*.7+.04,t0*.7+1.75),2.2); s=1+.5*u; sg=1 if x>-70 else -1; ax,ay=(.292,.54) if nm=='t_giant' else (.5,.5)
+        if u>=1: continue
+        X=x+sg*u*1050*far; kw=dict(h=h*s,anchor=(ax,ay),flip=bool(fl),screen=True,sharp=.3+1.*u); k=nm+('_g' if nm not in TR else '_r' if (X<0)!=bool(fl) else '_l')
+        S.sprite(S.tx[nm],X,50*u,bright=(.62-.2*u)*br,flat=.10,flatcol=(.03,.07,.075),shadow=.8,shadow_blur=46,shadow_off=(0,6),shadow_col=(0,.012,.018),**kw)
+        S.sprite(S.lt[k],X,50*u,tint=tuple(c*.6*min(1,u*3) for c in COOL),blend='add',**kw)

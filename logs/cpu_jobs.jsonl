@@ -1,2 +1,5 @@
 {"at": "19:46:18", "label": "test ok", "wait": 0.0, "run": 0.1}
 {"at": "20:03:04", "label": "s15 sim full", "wait": 0.0, "run": 228.3}
+{"at": "20:06:32", "label": "s02 bake house", "wait": 0.0, "run": 2.5}
+{"at": "20:07:10", "label": "s02 bake house", "wait": 0.0, "run": 2.4}
+{"at": "20:10:51", "label": "s02 bake trunk", "wait": 0.0, "run": 5.1}

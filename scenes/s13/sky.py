@@ -1,6 +1,7 @@
 """The blue heaven as painted strokes. Everything is a function of the sky clock tau: strokes ride precomputed streamlines of one steady flow, so frames can be drawn in any order. Smooth 24."""
 import numpy as np,cv2,math,os,pickle,hashlib
 from kit import *
+CODE=open(os.path.abspath(__file__),'rb').read()   # read at import, so the cache always belongs to the code that made it
 U=540.; X0,X1,Y0,Y1=-3.1,3.1,-2.1,2.1; G=.0125
 class Flow:
     def __init__(s,seed=3):
@@ -46,7 +47,7 @@ def lapis(v): v=np.clip(v,0,1); return np.stack([np.interp(v,PAL[:,0],PAL[:,i]) 
 class Sky:
     def __init__(s,S,quality=1.):
         # the slow part (streamlines, washes) is kept in a small cache next to this file, keyed by the code itself
-        here=os.path.dirname(os.path.abspath(__file__)); k=hashlib.md5(open(os.path.abspath(__file__),'rb').read()+str(quality).encode()).hexdigest()[:12]; c=os.path.join(here,'build',f'sky_{k}.pkl')
+        here=os.path.dirname(os.path.abspath(__file__)); k=hashlib.md5(CODE+str(quality).encode()).hexdigest()[:12]; c=os.path.join(here,'build',f'sky_{k}.pkl')
         if os.path.exists(c): s.__dict__.update(pickle.load(open(c,'rb')))
         else:
             s.S=S; s.make(S,quality); [os.remove(os.path.join(here,'build',f)) for f in os.listdir(os.path.join(here,'build')) if f.startswith('sky_')]

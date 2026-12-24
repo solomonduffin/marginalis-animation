@@ -126,3 +126,8 @@ class Screenfold:
         for p,q,b in reversed(out):
             g=np.stack([np.linspace(q[0,0],q[0,1],9),np.linspace(q[1,0],q[1,1],9)]); s.S.mesh(p,g,np.full((2,9),b),z=z)
         return X,Y
+
+# rake_dog hops on one leg: arm, rake and raised knee are one piece with the body (the handle crosses the knee in the painting)
+ACT['rake_dog']=[({},'calm'),(dict(body=(-6,0,-30),head=10,legR=10),'happy'),(dict(body=6,head=-10,legR=-9),'shock')]
+KNEEL['rake_dog']=(dict(body=(10,0,200),head=22,legR=(-38,0,-190)),'down')
+LEGS['rake_dog']=('legR','legR','body','head',())

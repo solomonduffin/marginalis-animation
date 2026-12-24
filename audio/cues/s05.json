@@ -28,6 +28,6 @@
 {"t":12.9,"s":"syn:stars","k":{"d":0.4,"n":4,"seed":58,"lo":16},"g":-15,"rev":0.4,"note":"the crown is held up"},
 {"t":13.55,"s":"syn:capbells","k":{"n":1,"spread":0.1,"seed":59},"g":-17,"note":"looks at us"},
 {"t":14.25,"s":"syn:bell","g":-10,"pan":-0.75,"rev":0.1,"sp":"air","note":"the Marotte, on the ground at the left, unnoticed"},
-{"t":15.1,"s":"syn:crown","g":-3,"rev":0.25,"note":"PUTS IT ON"},
+{"t":15.1,"s":"syn:crown","g":-4.9,"rev":0.25,"note":"PUTS IT ON"},
 {"t":15.1,"s":"syn:thud","k":{"f":46,"d":1.2},"g":-8}
 ]

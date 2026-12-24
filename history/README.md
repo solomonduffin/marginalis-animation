@@ -114,6 +114,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s03/1947_s03_5.60.jpg)
 
+**19:47  s03.** Scene 3: the dark wood, first version. Some planes still end in straight cuts.
+
+![](s03/1947_s03_5.60_2.jpg)
+
 **19:53  s13.** First complete rose window: 12, 24 and 48 golden angels cut from Starnina and Montepulciano, on a sky of painted strokes
 
 ![](s13/1953_s13_8.30.jpg)
@@ -126,12 +130,80 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s09/1956_s09_4.50.jpg)
 
+**19:56  s04.** Scene 4: the power switches on, first version.
+
+![](s04/1956_s04_15.20.jpg)
+
+**19:56  s09.** Scene 9: the ritual under Peter Apian's paper sky of 1540, first version.
+
+![](s09/1956_s09_4.50_2.jpg)
+
 **19:59  s15.** The folded land, first render of the solved fold: the valley of scene 2 as one sheet of paper, gathered into a pleated mountain. Ships still pale, light still muddy.
 
 ![](s15/1959_s15_first_fold.jpg)
+
+**19:59  s01.** Scene 1: the book by candlelight, first Blender stills.
+
+![](s01/1959_s01_0.83.jpg)
 
 ## 2026-12-23 20:00
 
 **20:02  s02.** First ten seconds of the good valley at final quality: plough team, painter, poet and the dog that steals a page
 
 [watch the clip](s02/2002_s02_first10.mp4)
+
+**20:04  s13.** s13: preview version 1
+
+[watch the clip](s13/2004_preview.mp4)
+
+**20:04  s04.** Close-up: the eyes snap to gold
+
+![](s04/2004_s04_14.60.jpg)
+
+**20:04  s04.** The painted ones now stand on old plaster, so their game can be read
+
+![](s04/2004_s04_3.10.jpg)
+
+**20:05  s14.** Four builder-gods rebuilt as real architecture: every wall carries etched ornament by Piranesi (1769), Aldegrever and Durer, inked in flat colours.
+
+![](s14/2005_s14t_1.50.jpg)
+
+**20:05  s17.** s17 first still of the hold: the Fool as bare ink, turned away, beside the real needle-pricked hole
+
+![](s17/2005_s17_12.00.jpg)
+
+**20:05  s17.** s17 first test of colour soaking back into the drawing, red first
+
+![](s17/2005_s17_21.90.jpg)
+
+**20:05  s03.** Second pass: leafy edges, the Fool creeps in, eyes in the dark, a gold glint
+
+![](s03/2005_s03_6.75.jpg)
+
+**20:05  s16.** the Geometer, reshaped into a six-winged seraph of plaster, measures the Fool
+
+![](s16/2005_s16_25.60.jpg)
+
+**20:05  s16.** first full view of the Geometer, the Fool on his scrap of the valley
+
+![](s16/2005_s16_20.90.jpg)
+
+**20:06  s01.** Scene 1, first good stills: the real book of about 1500, one candle, and the thread that will mend the world
+
+![](s01/2006_s01_2.00.jpg)
+
+**20:06  s01.** Scene 1: the painted page is laid into the 3D book afterwards, with candlelight and glinting gold
+
+![](s01/2006_s01_6.00.jpg)
+
+**20:06  s09.** s09: the circle that is too big crosses the frame and the border
+
+![](s09/2006_s09_11.20.jpg)
+
+**20:07  s09.** s09: the point presses into the sun on the tower floor, the vellum dimples
+
+![](s09/2007_s09_14.40.jpg)
+
+**20:08  s14.** First full frame of the orange world: gods, causeways that all run to the sun, towns on nothing, clouds cut from Durer's Apocalypse.
+
+![](s14/2008_s14_3.00.jpg)

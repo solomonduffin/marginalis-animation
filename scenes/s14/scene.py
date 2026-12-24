@@ -3,10 +3,11 @@ from kit import *
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
+from paper import paper,psetup,tower_at
 DUR=21.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
-PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('000000','000000','000000','000000','000000')]*4+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0')]
+PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('000000','000000','000000','000000','000000')]*4+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5)]
 CPAL=[hx('ffe9b4','f9bd62','dd7a30','3a1a20'),hx('f6a94c','d9672a','9c3420','2a1018'),hx('9fc0a8','4c8f8a','1f5558','0b1a22'),hx('fff4d4','ffd98e','f0a24c','4a2420')]
 SKY=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky.glsl')).read()
 sm=lambda t,a,b:(lambda u:u*u*u*(u*(u*6-15)+10))(min(1.,max(0.,(t-a)/(b-a))))        # the slow ease of heavy things
@@ -27,10 +28,11 @@ def cloudbank():
     for x,y,z,w,k,f,tone in [(-150,92,430,120,2,1,2),(-95,70,470,90,3,1,1),(170,98,440,130,4,-1,2),(235,60,480,110,2,-1,1),(-260,40,450,120,5,1,1),(90,120,500,100,3,1,2)]: out.append((x,y,z,w,k,f,tone,r.random(),0)); dr.append(.8)
     return np.array(out,'f4'),np.array(dr,'f4')
 def setup(S):
+    psetup(S)
     at=A.atlas(); I=Ink(S,at,sm=4096); d=S.d=dict(I=I); d['cl'],d['dr']=cloudbank(); I.clouds([f'assets/cut/s14/cl_{n}.png' for n in CL]); U=I.upload
     d['lift']=U(god(at,'tower',2,mat=STONE,mat2=TEAL)); d['look']=U(god(at,'fan',1,mat=TEAL,mat2=RUST)); d['seat']=U(god(at,'wheel',4,mat=RUST,mat2=TEAL,arms=4)); d['horn']=U(god(at,'horns',3,mat=TEAL,mat2=STONE))
     d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['beam']=[U(beam(at,440,5.,3,n=44,mat=STONE,mat2=RUST)),U(beam(at,440,5.,6,n=44,mat=TEAL,mat2=STONE))]
-from paper import paper,psetup,tower_at
+
 def camera(t):
     foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
 def draw(S,t):

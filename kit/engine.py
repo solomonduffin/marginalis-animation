@@ -69,6 +69,21 @@ in vec2 pos; in vec2 uv; in float shade; uniform vec2 R; out vec2 v; out float s
 MF='''#version 430
 in vec2 v; in float s; out vec4 o; uniform sampler2D tex; uniform float opacity; uniform vec3 tint; void main(){ vec4 c=texture(tex,v,-.3); o=vec4(c.rgb*max(s,0.)*tint,c.a)*opacity; }'''
 BL={'over':(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA),'add':(moderngl.ONE,moderngl.ONE),'screen':(moderngl.ONE,moderngl.ONE_MINUS_SRC_COLOR),'mul':(moderngl.DST_COLOR,moderngl.ONE_MINUS_SRC_ALPHA)}
+def _premul(a): a=a.astype(np.uint16); al=a[...,3:4]; rgb=(a[...,:3]*al+127)//255; return np.concatenate([rgb,al],-1).astype(np.uint8)
+def _premul_file(p):
+    """decoded, premultiplied pixels of an image file, kept ready on disk (out/texcache) so jobs hold the GPU for as short as possible"""
+    import hashlib,shutil
+    st=os.stat(p); d=os.path.join(ROOT,'out','texcache'); f=os.path.join(d,hashlib.md5(f'{os.path.normcase(os.path.abspath(p))}|{st.st_mtime_ns}|{st.st_size}'.encode()).hexdigest()+'.npy')
+    try: return np.ascontiguousarray(np.load(f))
+    except (OSError,ValueError,EOFError): pass
+    a=np.ascontiguousarray(_premul(np.asarray(Image.open(p).convert('RGBA'))))
+    try:
+        if a.nbytes>4e5 and shutil.disk_usage(ROOT).free>80e9:
+            os.makedirs(d,exist_ok=True); tmp=f'{f}.{os.getpid()}.tmp'
+            with open(tmp,'wb') as g: np.save(g,a)
+            os.replace(tmp,f)
+    except OSError: pass
+    return a
 class Stage:
     def __init__(self,ss=1,w=W,h=H):
         self._gl=moderngl.create_standalone_context(require=430)
@@ -115,12 +130,13 @@ class Stage:
         if isinstance(img,str):
             p=img if os.path.isabs(img) else os.path.join(ROOT,img); k=os.path.normpath(p)
             if k in self._texs: return self._texs[k]
-            a=np.asarray(Image.open(p).convert('RGBA'))
+            a=_premul_file(p)
+            t=self._gl.texture((a.shape[1],a.shape[0]),4,a); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; self._texs[k]=t; return t
         else:
             k=key or id(img)
             if k in self._texs: return self._texs[k]
             a=np.asarray(img.convert('RGBA') if isinstance(img,Image.Image) else img)
-        a=a.astype(np.uint16); al=a[...,3:4]; rgb=(a[...,:3]*al+127)//255; a=np.concatenate([rgb,al],-1).astype(np.uint8)
+        a=_premul(a)
         t=self._gl.texture((a.shape[1],a.shape[0]),4,np.ascontiguousarray(a).tobytes()); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; self._texs[k]=t; return t
     # ---------- sprites ----------
     def sprite(self,img,x=0,y=0,scale=None,w=None,h=None,rot=0,anchor=(.5,.5),flip=False,z=0,sx=1,sy=1,**fx):

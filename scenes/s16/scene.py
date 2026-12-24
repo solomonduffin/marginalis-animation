@@ -7,18 +7,17 @@ DUR=31.0
 VEL=(0xE9/255,0xDD/255,0xC0/255)
 SPEC=np.array([(1.,.10,.06),(1.,.42,.05),(.85,.80,.08),(.18,.95,.22),(.06,.75,.85),(.12,.35,1.),(.50,.10,.95)]); SPEC=SPEC/SPEC.sum(0)
 WAVE='''
-uniform vec3 C,rt,up,fw,ex,ey,ez; uniform float FF,wt,LAM,ring,cont,amp,glow; uniform vec2 s0,s1,s2; uniform vec3 AA; uniform vec3 sp[7];
+uniform vec3 C,rt,up,fw,ex,ey,ez; uniform float FF,wt,LAM,ring,cont,amp,lvl,only; uniform vec2 s0,s1,s2; uniform vec3 AA; uniform vec3 sp[7];
 float hh(vec2 q){ float h=0.; vec2 S[3]=vec2[3](s0,s1,s2); for(int j=0;j<3;j++){ vec2 d=q-S[j]; float r=sqrt(dot(d,d)+.0025); h+=AA[j]*sin(6.2831853*r/LAM-wt)/(1.+1.5*r);} return h; }
 vec4 image(vec2 p){
  vec3 d=fw+(rt*p.x+up*p.y)*540./FF; float cn=dot(C,ez),dn=dot(d,ez); float s=-cn/dn; vec3 P=C+d*s; vec2 q=vec2(dot(P,ex),dot(P,ey));
  for(int i=0;i<5;i++){ float h=amp*hh(q); s=(h-cn)/dn; P=C+d*s; q=vec2(dot(P,ex),dot(P,ey)); }
- vec2 S[3]=vec2[3](s0,s1,s2); vec3 o=vec3(0); float W=R.y/1080.; float asum=AA.x+AA.y+AA.z; float px=length(vec2(length(dFdx(q)),length(dFdy(q))))*.7071;
- for(int i=0;i<7;i++){ float lam=LAM*(1.+.0085*float(3-i)); float psi=0.; float L=0.;
-  for(int j=0;j<3;j++){ float r=length(q-S[j]); float ph=r/lam-wt/6.2831853; psi+=AA[j]*sin(6.2831853*ph); float e=abs(fract(ph-.25+.5)-.5)*lam/max(px,1e-6)/W; L+=AA[j]*exp(-e*e*1.1)*(1./(1.+.10*r)); }
-  psi/=max(asum,1e-3); float fw_=max(fwidth(psi),1e-4)/1.; float K=0.; for(int k=0;k<5;k++){ float lv=-.66+.33*float(k); float e=abs(psi-lv)/fw_/W; K+=exp(-e*e*1.0)*(k==4?1.35:.55+.12*float(k)); }
-  K*=smoothstep(.9,.25,fwidth(psi)*W); float an=pow(max(psi,0.),9.);
-  o+=sp[i]*(L*ring*1.05+K*cont*.80+an*glow*.75); }
- float far=exp(-pow(length(q)/5.2,4.)); return vec4(o*far,1.); }'''
+ vec2 S[3]=vec2[3](s0,s1,s2); vec3 o=vec3(0); float W=R.y/1080.; float asum=AA.x+AA.y+AA.z; float px=length(vec2(length(dFdx(q)),length(dFdy(q))))*.7071*W;   // world units per 1080p pixel
+ for(int i=0;i<7;i++){ float k=float(3-i); float lam=LAM*(1.+.0062*k); float psi=0.; float L=0.;
+  for(int j=0;j<3;j++){ float r=length(q-S[j]); float ph=r/lam-wt/6.2831853; psi+=AA[j]*sin(6.2831853*ph); float w=max(1.25,.0062*r/max(px,1e-6)*.62); float e=abs(fract(ph-.25+.5)-.5)*lam/max(px,1e-6)/w; L+=AA[j]*exp(-e*e)*pow(1.25/w,.62)/(1.+.05*r); }
+  psi/=max(asum,1e-3); float fw_=max(length(vec2(dFdx(psi),dFdy(psi))),1e-4)*W; float cell=clamp((psi-lvl)/fw_*.8+.5,0.,1.); cell*=.34+.66*smoothstep(lvl,1.,psi);
+  o+=sp[i]*(L*ring+cell*cont); }
+ float far=exp(-pow(length(q)/5.2,4.)); float disc=mix(1.,smoothstep(2.02+.02,2.02-.02,length(q)),only); return vec4(o*far*disc,1.); }'''
 ROOM='''uniform float k; uniform vec2 c; vec4 image(vec2 p){ float r=length((p-c)*vec2(.62,.9)); float g=exp(-r*r*1.15); vec3 a=mix(vec3(.0165,.0165,.0185),vec3(.060,.060,.064),g*k); return vec4(a,1); }'''
 DRAIN='''uniform sampler2D pic; uniform float Rb,sw,ink,raw; uniform vec3 vel;
 vec4 image(vec2 p){ float r=length(p)*540.; float th=atan(p.y,p.x); vec2 u=vec2(cos(th),sin(th));
@@ -53,7 +52,7 @@ def plaster(S,t,op=1.,**fx):
     if not p: return
     if S._last and S._last[0]!=p: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(p,S.tex(Image_open(p).convert('RGBA'),key='plaster'))
-    S.sprite(S._last[1],0,0,w=1920,opacity=op,**fx)
+    S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx})
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)
@@ -80,8 +79,8 @@ def paint_points(S,t):
     w=np.clip((u-.15)/.7,0,1); col=np.clip(c*1.25+.04,0,1.3)*(1-w)+np.array([.86,.90,1.])*w; al=np.minimum(a[:,0]*8,1)*(1-tl.ramp(t,5.45,6.05))*(.95-.25*w[:,0]); al=np.where(hid,0,al); sz=(3.4+3.2*r[2]**3*2)*(12./d)*(1-.35*u[:,0]); o=np.argsort(-d); S.points(xy[o],sz[o]*1.35,np.concatenate([col,al[:,None]],1)[o])
 # ------------------------------------------------------------------ 5-10 waves
 def waves(S,t,op):
-    C,r,u,f,F=tl.cam(t); R,_=tl.main_pose(t); (a,b,c),A=tl.sources(t); k=tl.ramp(t,6.9,8.2)
-    S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(F),wt=tl.OM*t,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(t,5.3,6.0)*(1-.86*k)),cont=float(k),glow=float(tl.ramp(t,6.2,7.4)),amp=float(.075*tl.ramp(t,7.9,8.9))),opacity=op,blend='add')
+    C,r,u,f,F=tl.cam(t); R,_=tl.main_pose(t); (a,b,c),A=tl.sources(t); k=tl.ramp(t,6.5,8.0)
+    S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(F),wt=tl.OM*t,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(t,5.3,6.0)*(1.05-.80*k)),cont=float(.92*tl.ramp(t,6.2,7.0)),lvl=float(.965-.40*k),only=float(tl.ramp(t,8.7,9.6)),amp=float(.075*tl.ramp(t,7.9,8.9))),opacity=op,blend='add')
 # ------------------------------------------------------------------ the Fool
 ARR=[(17.9,-8.2),(20.2,0.)]
 def fool_place(t,p):
@@ -107,7 +106,7 @@ def fool_face(p):
 PAINT=(24.95,26.1)
 def fool(S,t):
     p=step(t); x,y,h,rot=fool_place(t,p); pose=fool_pose(p); face,sw=fool_face(p); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); k=dict(t=t,pose=pose,face=face,swap=sw,flip=True,rot=rot,seed=5,jitter=1. if h>250 else .5); isl=h*.98
-    if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.25),dissolve_col=(1.,.96,.86),bright=.95)
+    if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.1),dissolve_col=(.75,.70,.60),bright=.95,opacity=1-s3(cl(g*1.5-.35)))
     ink=dict(tint=(.93,.90,.83)); allp=set(S.fool.parts); has=t<28.33
     if g>0: S.inkf.draw(x,y,h,hide=('handR',) if has else (),**k,**ink)
     if g<1: M=S.fool.draw(x,y,h,rim=.25,dissolve=g*1.0,dissolve_col=(1.,.96,.86),hide=('handR',) if has else (),**k)
@@ -170,7 +169,7 @@ def compass(S,t):
         S.points([home],[520],(1.,.86,.55,.42*k),blend='add'); an=np.linspace(0,2*np.pi,1400); w2=np.exp(-((np.abs(((an-tl.HOME+np.pi)%(2*np.pi))-np.pi)-(t-29.24)*9)/.35)**2); L,_=tl.project(np.stack([(tl.HALO_R+.3)*np.cos(an),an*0+1.75,(tl.HALO_R+.3)*np.sin(an)],-1)@th.T+tl.root(t),t); S.points(L,7,np.concatenate([np.tile([1.4,1.25,.95],(1400,1)),(w2*.55)[:,None]],1),blend='add')
 def eye_light(S,t):
     if t<20.3: return
-    E=tl.root(t)+tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-.90,0])); e,d=tl.project(E,t); F=tl.cam(t)[4]; k=F/d; o=tl.lids(t)*tl.ramp(t,20.35,20.9); S.points([e],[k*3.4],(.80,.86,1.,.16*o),blend='add'); S.points([e],[k*7.5],(.60,.72,1.,.05*o),blend='add')
+    E=tl.root(t)+tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-.90,0])); e,d=tl.project(E,t); F=tl.cam(t)[4]; k=F/d; o=tl.lids(t)*tl.ramp(t,20.35,20.9); S.points([e],[k*3.4],(.80,.86,1.,.045*o),blend='add'); S.points([e],[k*7.5],(.60,.72,1.,.028*o),blend='add')
     if 21.8<t<28.9:      # he is in its eye
         x,y,h,_,_=S.fm; q=np.array([x,y-.5*h])-e; q=q/np.hypot(*q); p=step(t); c=e+q*k*.17; f,sw=fool_face(p); hh=k*.30; op=.42*o*tl.ramp(t,21.8,22.6)*(1-tl.ramp(t,28.5,28.9)); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); kw=dict(t=t,pose=fool_pose(p),face=f,flip=False,seed=5,jitter=0,rot=-math.degrees(math.atan2(q[0],q[1]))*.25)
         (S.fool if g<.6 else S.inkf).draw(c[0],c[1]+hh*.5,hh,show=('compass',) if t<28.33 and g<.6 else (),opacity=op,**kw)
@@ -179,10 +178,10 @@ def world(S,t):
     S.shader(ROOM,dict(k=float(tl.ramp(t,8.6,10.6)*(.75+.25*tl.ramp(t,17,20))),c=(0.,.05)))
     if t<5.35: plaster(S,t); 
     if t<6.1: paint_points(S,t)
-    w=tl.ramp(t,5.25,5.9)*(1-tl.ramp(t,9.0,10.0))
+    w=tl.ramp(t,5.25,5.9)*(1-tl.ramp(t,8.95,9.75))
     if w>0 and t<9.0: waves(S,t,w)
-    if 8.7<=t: plaster(S,t,tl.ramp(t,8.75,9.7))
-    if 9.0<=t<10.0: waves(S,t,w)
+    if 8.7<=t: plaster(S,t,tl.ramp(t,8.75,9.5))
+    if 9.0<=t<9.75: waves(S,t,w)
     if t>=18.: eye_light0(S,t); fool(S,t); flakes(S,t); measure(S,t); eye_light(S,t); compass(S,t)
 def eye_light0(S,t): pass
 STOP=29.72

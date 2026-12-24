@@ -48,16 +48,19 @@ class Model:
         if tex=='plain' or tex=='mason': k=s.at.asp[lay]; return lay,max(.2,w/k),max(.2,h/k)
         if r>=a: return lay,max(1,round(r/a)),1
         return lay,1,max(1,round(a/r)) if tex in('pil',) else 1
-    def lathe(s,prof,n=12,x=0,y=0,z=0,tex=None,mat=None,smooth=True,reps=4,rot=0.,arc=360.,size=None,ao=1.,flat_id=True):
+    def lathe(s,prof,n=12,x=0,y=0,z=0,tex=None,mat=None,smooth=True,reps=4,rot=0.,arc=360.,size=None,ao=1.,flat_id=True,nprof=None):
         """turned solid. prof: [(radius,y),..] going up"""
         mat=s.mat if mat is None else mat; pr=np.asarray(prof,float); a=np.radians(rot+np.linspace(0,arc,n+1)); eid=s.rng.random(); tot=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(pr,axis=0),axis=1))]); tot/=max(tot[-1],1e-9); lay=s.pick(tex,1,1)[0] if tex is not None else -1
-        am=(a[:-1]+a[1:])/2; A0,A1=(a[:-1],a[1:]) if smooth else (am,am); P=[];N=[];U=[]
+        am=(a[:-1]+a[1:])/2; A0,A1=(a[:-1],a[1:]) if smooth else (am,am); P=[];N=[];U=[]; sg=np.diff(pr,axis=0); sn=np.stack([sg[:,1],-sg[:,0]],1); sn/=np.maximum(np.linalg.norm(sn,axis=1,keepdims=True),1e-9); lo=sn.copy(); hi=sn.copy()
+        for i in range(1,len(sn)):
+            if smooth and sn[i]@sn[i-1]>.8: q=sn[i]+sn[i-1]; q/=np.linalg.norm(q); lo[i]=q; hi[i-1]=q
+        for i,w in((0,nprof[0]),(-1,nprof[1])) if nprof else (): (lo if i==0 else hi)[i]=w
         for i in range(len(pr)-1):
-            (r0,y0),(r1,y1)=pr[i],pr[i+1]; d=np.array([y1-y0,-(r1-r0)]); d/=max(np.linalg.norm(d),1e-9)
+            (r0,y0),(r1,y1)=pr[i],pr[i+1]; 
             def pt(r,yy,an): return np.stack([x+r*np.sin(an),np.full_like(an,y+yy),z-r*np.cos(an)],-1)
-            def nn(an): return np.stack([d[0]*np.sin(an),np.full_like(an,d[1]),-d[0]*np.cos(an)],-1)
-            p00,p10,p11,p01=pt(r0,y0,a[:-1]),pt(r0,y0,a[1:]),pt(r1,y1,a[1:]),pt(r1,y1,a[:-1]); n0,n1=nn(A0),nn(A1); u0=np.arange(n)/n*reps; u1=(np.arange(n)+1)/n*reps
-            for q,m,u,v in((p00,n0,u0,tot[i]),(p11,n1,u1,tot[i+1]),(p10,n1,u1,tot[i]),(p00,n0,u0,tot[i]),(p01,n0,u0,tot[i+1]),(p11,n1,u1,tot[i+1])): P.append(q);N.append(m);U.append(np.stack([u,np.full(n,v)],-1))
+            def nn(an,d): return np.stack([d[0]*np.sin(an),np.full_like(an,d[1]),-d[0]*np.cos(an)],-1)
+            p00,p10,p11,p01=pt(r0,y0,a[:-1]),pt(r0,y0,a[1:]),pt(r1,y1,a[1:]),pt(r1,y1,a[:-1]); b0,b1,t0,t1=nn(A0,lo[i]),nn(A1,lo[i]),nn(A0,hi[i]),nn(A1,hi[i]); u0=np.arange(n)/n*reps; u1=(np.arange(n)+1)/n*reps
+            for q,m,u,v in((p00,b0,u0,tot[i]),(p11,t1,u1,tot[i+1]),(p10,b1,u1,tot[i]),(p00,b0,u0,tot[i]),(p01,t0,u0,tot[i+1]),(p11,t1,u1,tot[i+1])): P.append(q);N.append(m);U.append(np.stack([u,np.full(n,v)],-1))
         k=len(pr)-1; P=np.array(P).reshape(k,6,n,3).transpose(0,2,1,3).reshape(-1,3); N=np.array(N).reshape(k,6,n,3).transpose(0,2,1,3).reshape(-1,3); U=np.array(U).reshape(k,6,n,2).transpose(0,2,1,3).reshape(-1,2)
         s._emit(P,N,U,lay,eid,mat,size or pr[:,0].max(),np.full(len(P),ao))
     def disc(s,x,y,z,r,tex,mat=None,n=40,depth=.1,face=-1):
@@ -65,6 +68,9 @@ class Model:
         mat=s.mat if mat is None else mat; a=np.linspace(0,2*np.pi,n+1); eid=s.rng.random(); c=np.stack([x+r*np.sin(a),y+r*np.cos(a),np.full(n+1,z)],-1); u=np.stack([.5+.5*np.sin(a),.5+.5*np.cos(a)],-1); lay=s.pick(tex,1,1)[0] if tex is not None else -1
         P=np.stack([np.repeat([[x,y,z]],n,0),c[1:],c[:-1]],1).reshape(-1,3); U=np.stack([np.repeat([[.5,.5]],n,0),u[1:],u[:-1]],1).reshape(-1,2); s._emit(P,np.repeat([[0,0,-1.]],len(P),0),U,lay,eid,mat,r,np.ones(len(P)))
         s.push(T(x,y,z)@Rx(-90)); s.lathe([(r*1.08,-depth*1.6),(r*1.08,depth*.4),(r,depth*.4),(r,0)][::-1],n,tex=None,mat=mat); s.pop()
+    def poly(s,pts,z,mat,size=9.):
+        '''flat shape facing -z, convex, given as (x,y) points'''
+        p=np.asarray(pts,float); c=p.mean(0); q=np.roll(p,-1,0); n=len(p); P=np.stack([np.repeat(c[None],n,0),p,q],1).reshape(-1,2); P=np.concatenate([P,np.full((len(P),1),z)],1); s._emit(P,np.repeat([[0,0,-1.]],len(P),0),np.zeros((len(P),2)),-1,s.rng.random(),mat,size,np.ones(len(P)))
     def merge(s,o,M,bone=None):
         s.push(M,bone)
         for v in o.v:

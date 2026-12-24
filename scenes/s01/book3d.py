@@ -77,7 +77,7 @@ def metal(name,col,ro,scr=.25):
     M=Mat(name).set(Base_Color=(*col,1),Metallic=1.,Roughness=ro); n=M.n('TexNoise',_Scale=9.,_Detail=9.,_Roughness=.7); r=M.n('ValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.66; r.color_ramp.elements[0].color=(*(x*.30 for x in col),1); r.color_ramp.elements[1].color=(*col,1); M.l(n.outputs[0],r.inputs[0]); M.l(r.outputs[0],M.b.inputs['Base Color'])
     q=M.n('Math',operation='MULTIPLY_ADD',_1=-.30,_2=ro+.20); M.l(n.outputs[0],q.inputs[0]); M.l(q.outputs[0],M.b.inputs['Roughness']); n2=M.n('TexNoise',_Scale=70.,_Detail=3.); M.bump(n2.outputs[0],scr,.0016); return M
 brass=metal('brass',(.70,.45,.16),.27); pewter=metal('pewter',(.32,.31,.29),.34)
-strap=Mat('strap'); c=strap.tex('strap.jpg'); strap.bump(c.outputs[0],.6,.008); strap.set(Roughness=.36); tc=strap.n('TexCoord'); sx=strap.n('SeparateXYZ'); strap.l(tc.outputs['UV'],sx.inputs[0]); lt=strap.n('Math',operation='LESS_THAN',_1=.855); strap.l(sx.outputs[0],lt.inputs[0]); strap.l(lt.outputs[0],strap.b.inputs['Metallic']); mxs=strap.n('MixRGB'); mxs.inputs[1].default_value=(.10,.025,.010,1); strap.l(lt.outputs[0],mxs.inputs[0]); hs=strap.n('HueSaturation',_Saturation=1.15,_Value=1.7); strap.l(c.outputs[0],hs.inputs['Color']); strap.l(hs.outputs[0],mxs.inputs[2]); strap.l(mxs.outputs[0],strap.b.inputs['Base Color'])
+strap=Mat('strap'); c=strap.tex('strap.jpg'); strap.bump(c.outputs[0],.45,.004); strap.set(Roughness=.36); tc=strap.n('TexCoord'); sx=strap.n('SeparateXYZ'); strap.l(tc.outputs['UV'],sx.inputs[0]); lt=strap.n('Math',operation='LESS_THAN',_1=.855); strap.l(sx.outputs[0],lt.inputs[0]); strap.l(lt.outputs[0],strap.b.inputs['Metallic']); mxs=strap.n('MixRGB'); mxs.inputs[1].default_value=(.10,.025,.010,1); strap.l(lt.outputs[0],mxs.inputs[0]); hs=strap.n('HueSaturation',_Hue=.485,_Saturation=.95,_Value=1.45); strap.l(c.outputs[0],hs.inputs['Color']); strap.l(hs.outputs[0],mxs.inputs[2]); strap.l(mxs.outputs[0],strap.b.inputs['Base Color'])
 edge=Mat('edge'); c=edge.tex('edge.jpg'); hs=edge.n('HueSaturation',_Saturation=.80,_Value=1.05); edge.l(c.outputs[0],hs.inputs['Color']); edge.l(hs.outputs[0],edge.b.inputs['Base Color']); edge.bump(c.outputs[0],1.,.016); edge.set(Roughness=.72)
 def paper(name,front,back,hero=False):
     """two-sided vellum that lets a little candle through"""
@@ -148,13 +148,13 @@ def spinev(op):
     top=mix(H+BT-.002,H-.036,op); r=(.062+.020*op+.014*band); w=np.clip(np.cos(th),0,1)**.75; zz=.002+(np.sin(th)*.5+.5)*(top-.002); xx=HX+.010-w*r-.012*op*np.exp(-((th-1.1)/.4)**2); return np.stack([xx,np.broadcast_to(yy,(ny,nx)),np.broadcast_to(zz,(ny,nx))],-1)
 spineo=grid('spine',spinev(0),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1)); caps=[]
 def capv(op,j): P=spinev(op)[j]; yc=P[0,1]+(.003 if j==0 else -.003); return np.vstack([np.c_[P[:,0],np.full(nx,yc),P[:,2]],[(.012,yc,min(P[-1,2],H-.03)),(.012,yc,.03)]])
-for j in(0,ny-1): caps.append((mesh('cap',capv(0,j),[tuple(range(nx+2))],plain,smooth=False),j)); sg=-1 if j==0 else 1; tube('headband',[(HX-.02,sg*.512,BT+.03),(HX-.030,sg*.515,zc),(HX-.02,sg*.512,H-.05)],.012,silk,10)
+for j in(0,ny-1): caps.append((mesh('cap',capv(0,j),[tuple(range(nx+2))],plain,smooth=False),j))
 # page block sides, with real wandering edges
 def side(name,A,B,n,uv0=0.,uv1=1.,hollow=0.):
     rz,cx=70,260; z=np.linspace(BT-.002,H-.001,rz); u=np.linspace(0,1,cx); A,B=np.array(A,float),np.array(B,float); q=A+(B-A)*u[:,None]; R=np.random.default_rng(len(name)); lay=np.cumsum(R.normal(0,1,(rz,)))*.0; k=R.normal(0,1,(rz,9)); wob=sum(k[:,i:i+1]*np.cos(np.pi*i*u)[None] for i in range(9))/3.; wob=.0030*wob+.0035*R.normal(0,1,(rz,1)); dep=-hollow*np.sin(np.pi*(z-BT)/(H-BT))[:,None]
     P=np.zeros((rz,cx,3)); P[...,:2]=q[None]+(wob+dep)[...,None]*np.array(n)[None,None]; P[...,2]=z[:,None]; return grid(name,P,edge,uv=np.stack(np.meshgrid(np.linspace(uv0,uv1,cx),np.linspace(0,1,rz)),-1))
 side('tail',(.0,-.496),(PW-.004,-.496),(0,-1.)); side('head_',(PW-.004,.496),(.0,.496),(0,1.)); side('fore',(PW-.004,-.496),(PW-.004,.496),(1.,0),.1,.78,.022)
-grid('blocktop',np.stack([*np.meshgrid(np.linspace(.05,PW-.012,20),np.linspace(-.49,.49,14)),np.full((14,20),H-.010)],-1),paper('bt','vel_d.jpg','vel_d.jpg'))
+grid('blocktop',np.stack([*np.meshgrid(np.linspace(.05,PW-.012,20),np.linspace(-.49,.49,14)),np.full((14,20),H-.010)],-1),paper('bt',*([os.path.join(ROOT,'assets/plates/s19/school.jpg')]*2 if LATE else ['vel_d.jpg']*2)),uv=np.stack(np.meshgrid(np.linspace(.035,.99,20),np.linspace(.01,.99,14)),-1))
 # leaves, top first
 if LATE: import json; LV=json.load(open(os.path.join(ROOT,'scenes','s19','leaves.json')))
 else: LV=[['vel_d.jpg','vel_a.jpg'],['vel_b.jpg','vel_c.jpg'],['vel_a.jpg','vel_b.jpg'],[None,'vel_c.jpg']]
@@ -229,7 +229,7 @@ def thread(P,mat=silk,r=.0026):
 def dish(x,y,mat,s=1.,seed=0):
     p=tb(x,y); lathe('dish',np.array([(0,.0),(.040,.0),(.046,.006),(.075,.022),(.096,.042),(.100,.050),(.095,.051),(.070,.032),(.035,.018),(0,.016)])*s,clay if seed else pewter,p,72); lathe('pig',np.array([(0,.030),(.03,.029),(.055,.031),(.078,.037)])*s,mat,p,60,lambda R,Z,th:(R*(1+.10*np.sin(th*3+seed)+.05*np.sin(th*7)),Z+.004*np.sin(th*4+seed)*R/.08),6)
 inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); dish(-1.10,-1.04,pig('vermilion',(.62,.050,.015)),.72,1)
-snailshell(tb(-.86,-.74),.088,.5)
+snailshell(tb(-.86,-.74) if not LATE else tb(.02,-1.08),.088,.5 if not LATE else 1.1)
 e=spool(tb(1.50,-.02),PSI+.35,1. if not LATE else .55); q=[e]+[np.array(tb(*v)) for v in((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.18,-1.22,.003),(.86,-1.10,.003),(.60,-1.24,.004))]
 thread(q); nd=np.array([tb(.60,-1.24,.006),tb(.33,-1.17,.005)]); tube('needle',np.vstack([nd[0]+(nd[1]-nd[0])*u for u in np.linspace(0,1,14)]),[.0036]*2+list(np.linspace(.0038,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
 # ------------------------------------------------------------ camera and one frame
@@ -241,7 +241,7 @@ def pose(P):
     n=len(leaves)
     for i,ob in enumerate(leaves):
         E=P['leaves'][i] if i<len(P['leaves']) else 0.
-        if P.get('close',0)>0: s=np.linspace(0,1,56)[None]; fE=min(1.,P['theta']/TMAX); e=np.clip(fE**(1.+.10*(n-i)+.35*s*(1-fE))*np.ones((22,1)),0,1)*(1. if E>.5 else 0.)
+        if P.get('close',0)>0: s=np.linspace(0,1,56)[None]; fE=min(1.,P['theta']/TMAX); e=np.clip(fE**(1.+.07*(i+1)+.30*s*(1-fE))*np.ones((22,1)),0,1)*(1. if E>.5 else 0.)
         else: e=prog_leaf(E,i)
         setv(ob,curve_leaf(e,.030-.0016*i-.0005,i*1.9+.4,lay=.004+.0022*i))
     for ob,e in zip(straps,P['straps']): setv(ob,strapmesh(e))
@@ -254,15 +254,19 @@ def outputs(tmp):
     if 'page' not in [x.name for x in vl.aovs]: q=vl.aovs.add(); q.name='page'; q.type='COLOR'
     nt=S.node_tree; nt.nodes.clear(); rl=nt.nodes.new('CompositorNodeRLayers'); fo=nt.nodes.new('CompositorNodeOutputFile'); fo.base_path=tmp; fo.format.file_format='OPEN_EXR'; fo.format.color_depth='32'; fo.format.exr_codec='NONE'; fo.file_slots.clear(); fo.file_slots.new('rgb_'); fo.file_slots.new('page_'); nt.links.new(rl.outputs['Image'],fo.inputs[0]); nt.links.new(rl.outputs['page'],fo.inputs[1])
 if o.dry:
-    for x in(0.,1.3,3.7,4.3,5.,8.): pose(getattr(PT,o.which)(x))
+    for x in((0.,1.3,3.7,4.3,5.,8.) if not LATE else (11.,12.6,14.,16.,17.3,19.,19.5)): pose(getattr(PT,o.which)(x))
     print('DRY OK'); sys.stdout.flush(); os._exit(0)
-HH=o.h or round(o.w*9/16); gpu(S,o.samples,o.w,HH,adaptive=.03); S.cycles.max_bounces=5; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=2; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=3.; S.view_settings.view_transform='Raw'
+HH=o.h or round(o.w*9/16); gpu(S,o.samples,o.w,HH,adaptive=.04); S.cycles.max_bounces=5; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=2; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=3.; S.view_settings.view_transform='Raw'
 S.render.image_settings.file_format='PNG'; S.render.use_compositing=True
 fn=getattr(PT,o.which.split('_')[0]) if o.which!='plate' else None
 os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
 if o.blend: pose(fn(1.)); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
-def shoot(P,dst,f):
-    pose(P); S.frame_set(f); t=time.time(); S.render.filepath=os.path.join(tmp,'x.png'); bpy.ops.render.render(); D={}
+def shoot(P,dst,f,t=None):
+    hinge.animation_data_clear(); S.render.use_motion_blur=False
+    if t is not None and abs(fn(t+.02)['theta']-fn(t-.02)['theta'])>.02:                      # the heavy board blurs as it falls
+        S.render.use_motion_blur=True; S.render.motion_blur_shutter=.5
+        for k in(-1,0,1): hinge.rotation_euler=(0,-fn(t+k/24)['theta'],0); hinge.keyframe_insert('rotation_euler',frame=f+k)
+    S.frame_set(f); pose(P); t=time.time(); S.render.filepath=os.path.join(tmp,'x.png'); bpy.ops.render.render(); D={}
     for k in('rgb','page'):
         p=os.path.join(tmp,f'{k}_{f:04d}.exr'); i=bpy.data.images.load(p); i.colorspace_settings.name='Non-Color'; q=np.empty(o.w*HH*4,np.float32); i.pixels.foreach_get(q); D[k]=q.reshape(HH,o.w,4)[::-1,:,:3]; bpy.data.images.remove(i); os.remove(p)
     np.savez(dst+'.tmp.npz',rgb=D['rgb'].astype(np.float16),page=np.clip(D['page']*65535,0,65535).astype(np.uint16)); os.replace(dst+'.tmp.npz',dst+'.npz'); print('FRAME',os.path.basename(dst),round(time.time()-t,2),flush=True)
@@ -274,5 +278,5 @@ else:
         d=os.path.abspath(os.path.join(o.out,f'{f:05d}'))
         if os.path.exists(d+'.npz'): continue
         if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
-        shoot(fn(f/24),d,f+1)
+        shoot(fn(f/24),d,f+1,f/24)
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

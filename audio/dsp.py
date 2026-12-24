@@ -1,5 +1,5 @@
 """Shared tools for mix.py, synth.py and look.py: decoding, loudness (BS.1770), filters that move, spaces, the limiter. Everything is float32 stereo (n,2) at 48 kHz."""
-import os,glob,json,hashlib,subprocess as sp,numpy as np
+import os,glob,json,hashlib,uuid,subprocess as sp,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt,oaconvolve,stft,istft
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
 from numba import njit
@@ -8,6 +8,11 @@ LIC={}
 for _f in glob.glob('research/sources/*.jsonl'):
     for _l in open(_f,encoding='utf-8'):
         if '"audio/raw' in _l: _d=json.loads(_l); LIC[os.path.splitext(os.path.basename(_d['file']))[0]]=_d
+def keep(p,x):
+    """write a cache file whole; two threads making the same sound do not get in each other's way"""
+    t=f'{p}.{uuid.uuid4().hex}.npy'; np.save(t,x)
+    try: os.replace(t,p)
+    except OSError: os.path.exists(t) and os.remove(t)
 def path(name):
     p=[q for q in glob.glob(f'audio/raw/{glob.escape(name)}.*')]
     if not p: raise FileNotFoundError('no recording '+name)
@@ -21,7 +26,7 @@ def decode(name,a=0.,l=None,rate=1.):
     x=np.frombuffer(r,np.float32).reshape(-1,2).copy()
     if len(x)<100: raise ValueError(f'{name}: nothing at {a}s')
     if l: x=x[:int(l*SR)]
-    x-=x.mean(0); t=f'{c}.{os.getpid()}.tmp.npy'; np.save(t,x); os.replace(t,c); return x
+    x-=x.mean(0); keep(c,x); return x
 # ---- loudness, exactly as broadcast meters do it
 _K=np.array([[1.53512485958697,-2.69169618940638,1.19839281085285,1.,-1.69065929318241,.73248077421585],[1.,-2.,1.,1.,-1.99004745483398,.99007225036621]])
 @njit(cache=True,nogil=True)
@@ -33,9 +38,21 @@ def _bq(x,sos,y):
                 v=x[i,c] if s==0 else y[i,c]; o=b0*v+z1; z1=b1*v-a1*o+z2; z2=b2*v-a2*o; y[i,c]=o
 def biquads(x,sos): y=np.empty(x.shape,np.float64); _bq(x,np.asarray(sos,np.float64),y); return y
 def kw(x): return biquads(x,_K)
+@njit(cache=True,nogil=True)
+def _hops(x,sos,h):
+    m=(x.shape[0]+h-1)//h; e=np.zeros(m)
+    for c in range(x.shape[1]):
+        z=np.zeros((2,2))
+        for i in range(x.shape[0]):
+            v=float(x[i,c])
+            for s in range(2): b0,b1,b2,_,a1,a2=sos[s]; o=b0*v+z[s,0]; z[s,0]=b1*v-a1*o+z[s,1]; z[s,1]=b2*v-a2*o; v=o
+            e[i//h]+=v*v
+    return e
 def moment(x,win=.4,hop=.1):
     """K-weighted loudness in LUFS for every window"""
-    n,h=int(win*SR),int(hop*SR); y=kw(np.concatenate([x,np.zeros((max(0,n-len(x)),2),x.dtype)]) if len(x)<n else x); c=np.concatenate([[0.],np.cumsum((y.astype(np.float64)**2).sum(1))]); i=np.arange(0,len(y)-n+1,h); return -.691+10*np.log10(np.maximum(c[i+n]-c[i],0)/n+1e-15)
+    h=int(round(hop*SR)); k=int(round(win/hop)); e=_hops(np.ascontiguousarray(x),_K,h); full=len(x)//h; e=e[:max(full,1)]
+    if len(e)<k: e=np.pad(e,(0,k-len(e)))
+    c=np.concatenate([[0.],np.cumsum(e)]); return -.691+10*np.log10(np.maximum(c[k:]-c[:-k],0)/(k*h)+1e-15)
 def lufs(x):
     m=moment(x); e=lambda q:10*np.log10(np.mean(10**(q/10))+1e-15) if len(q) else -99.; g=m[m>-70]; return e(g[g>e(g)-10]) if len(g) else -99.
 def level(x,target=-20.,peak=.7):
@@ -68,7 +85,7 @@ def reverb(x,space):
 def truepeak(x):
     """4 times oversampled peak, looking only where it can matter"""
     from scipy.signal import resample_poly
-    b=2400; n=len(x)//b*b; p=np.abs(x[:n]).max(1).reshape(-1,b).max(1); m=0.
+    b=2400; n=len(x)//b*b; p=np.maximum(np.abs(x[:n,0]),np.abs(x[:n,1])).reshape(-1,b).max(1); m=0.
     for i in np.argsort(p)[::-1][:400]:
         a=max(0,i*b-256); m=max(m,np.abs(resample_poly(x[a:i*b+b+256],4,1,axis=0)).max())
     return 20*np.log10(m+1e-9)

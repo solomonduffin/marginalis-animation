@@ -5,7 +5,7 @@ Head, crest, ears, tassels, sleeves, hands and shoes are the card's own; the fol
 All coordinates are card pixels. Ground is y=1850, middle x=1130.   python scenes/s17/build_fool.py"""
 import sys,os; sys.path[:0]=['tools/fool']
 from common import *
-M='assets/cut/fool/motley/'; OUT='assets/cut/s17/'; INK=np.array([82,57,42],np.float32); PAPER=np.array([239,229,206],np.float32); CREAM=np.array([233,214,180],np.float32); rg=np.random.default_rng(3)
+M='assets/cut/fool/motley/'; OUT='assets/cut/s17/'; INK=np.array([82,57,42],np.float32); PAPER=np.array([244,231,203],np.float32); CREAM=np.array([233,214,180],np.float32); rg=np.random.default_rng(3)
 G=lambda a,s:cv2.GaussianBlur(a,(0,0),s)
 I=card('deck_knave_nooses')
 skin=np.asarray(Image.open('assets/plates/s17/skin.png').convert('L')).astype(np.float32)/127.5; skin=np.tile(np.block([[skin,skin[:,::-1]],[skin[::-1],skin[::-1,::-1]]]),(2,2))
@@ -58,7 +58,7 @@ class Sheet:
     def knob(s,x,y,r=13):
         a=np.linspace(0,6.28,18); q=np.stack([x+r*np.cos(a),y+r*np.sin(a)],1); m=s.poly(q); s.col=s.col*(1-m[...,None])+PG['gold'][:s.h,:s.w][...,:3]*m[...,None] if s.h<=1500 and s.w<=1500 else s.col; s.line([(x+r*np.cos(t),y+r*np.sin(t)) for t in np.linspace(.4,6.5,9)],6,.9); s.line([(x+r+2,y+2),(x+r+22,y+4)],5,.75)
     def done(s,ink_grain=True):
-        g=np.clip(1-.16*np.clip(nz(s.h,s.w,2.2,11),-1,2)-.12*nz(s.h,s.w,26,12),.45,1.08); k=np.clip(s.ink*g,0,1); sk=skin[:s.h,:s.w,None]; line=(PAPER*(1+(sk-1)*.55))*(1-k[...,None])+INK*k[...,None]; c=s.col*(1+(sk-1)*.35); c=c*(1-k[...,None]*.95)+INK*.80*k[...,None]*.95; return line.clip(0,255),c.clip(0,255),s.al
+        g=np.clip(1-.16*np.clip(nz(s.h,s.w,2.2,11),-1,2)-.12*nz(s.h,s.w,26,12),.45,1.08); k=np.clip(s.ink*g,0,1); sk=skin[:s.h,:s.w,None]; line=(PAPER*(1+(sk-1)*.55))*(1-k[...,None])+INK*k[...,None]; c=s.col*(1+(sk-1)*.35); ci=np.array([88,64,50],np.float32); c=c*(1-k[...,None]*.84)+ci*k[...,None]*.84; return line.clip(0,255),c.clip(0,255),s.al
 # ------------------------------------------------ taking the ink off the card's own pieces
 def inkmap(rgb,al,s=1):
     a=rgb.astype(np.float32)*al[...,None]+CREAM*(1-al[...,None]); L=cv2.cvtColor(a.clip(0,255).astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); l=G(L[...,0],1.*s); r=int(9*s); k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,)*2); bh=cv2.morphologyEx(l,cv2.MORPH_CLOSE,k)-l; blue=G(np.clip((130-L[...,2])/12,0,1),5*s); g=G(l,1.5*s); gx=cv2.Sobel(g,cv2.CV_32F,1,0); gy=cv2.Sobel(g,cv2.CV_32F,0,1); A,B,C=[G(v,5*s) for v in(gx*gx,gx*gy,gy*gy)]; co=np.sqrt((A-C)**2+4*B*B)/(A+C+20/s**2)

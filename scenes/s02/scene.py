@@ -1,9 +1,9 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-import numpy as np, skia, math, valley
+import numpy as np, skia, math, valley, zonec
 DUR=19.; C='assets/cut/s02/'; K='assets/cut/cast/'
 def setup(S):
-    S.V=valley.load(S)
+    S.V=valley.load(S); zonec.setup(S)
     for n,d in dict(plough=K+'ploughman_rig',horse=K+'ploughhorse_rig',painter=K+'painter_rig',poet=K+'poet_rig',sower=C+'sower_rig').items(): setattr(S,n,Puppet(S,d))
 def ground(S,x,y,w,h=22,k=.40,z=0):
     """contact shadow: a wide soft one and a small dark one"""
@@ -45,7 +45,7 @@ def river_acts(S,t):
     p=step(t); x=1390+13*t; S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8))
     for i,(n,x0,y,s,v) in enumerate((('swan1',760,236,.50,-9),('swan2',842,226,.44,-8),('swan1',1900,232,.46,-11))): S.sprite(C+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s,anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5))
 MY=valley.meadow_y
-def dogx(p): return -900+345*max(0,p-.9) if p<GRAB else 2136+8*(p-GRAB) if p<GRAB+.75 else 2142+520*(p-GRAB-.75)
+def dogx(p): return -900+345*max(0,p-.9) if p<GRAB else 2136+8*(p-GRAB) if p<GRAB+1. else 2142+430*(p-GRAB-1.)*(p>GRAB+1.)
 GRAB=9.7
 def flock(S,t):
     p=step(t); dx=dogx(p); L=[]
@@ -58,7 +58,7 @@ def flock(S,t):
         ground(S,x,y,h*1.2,10,.34*(1+hop/70)); S.sprite(C+n+'.png',x,y+hop,h=h,anchor=(.5,1),flip=bool(f),rot=g,tint=(1,1,1) if n=='dog' else (1.16,1.13,1.06),shadow=.35,shadow_blur=6,shadow_off=(3,4))
 def dog(S,t):
     """runs through the whole valley, scatters the sheep, and at 9.7 steals the page that fell out of the poet's book"""
-    p=step(t); x=dogx(p); y=keys(x,[(300,424),(700,min(424,MY(700)+62)),(1000,MY(1000)+66),(1600,MY(1600)+62),(2080,398),(2500,404)],ease=lambda u:u); u=(p*2.5)%1; run=p<GRAB or p>=GRAB+.75
+    p=step(t); x=dogx(p); y=keys(x,[(300,424),(700,min(424,MY(700)+62)),(1000,MY(1000)+66),(1600,MY(1600)+62),(2080,398),(2380,412),(3000,424),(3400,430)],ease=lambda u:u); u=(p*2.5)%1; run=p<GRAB or p>=GRAB+1.
     hop=-24*abs(sin(u*math.pi)) if run else (-10 if p<GRAB+.12 else 0); rot=-9*math.cos(u*2*math.pi)-(9 if 330<x<760 else 0) if run else (16 if p<GRAB+.25 else (-7 if int((p-GRAB)*8)%2 else 5))
     if abs(x-S.cam[0])>1150: return
     h=80; ground(S,x,y,h*1.35,11,.38*(1+hop/60)); S.sprite(C+'dog.png',x,y+hop,h=h,anchor=(.5,1),rot=rot,shadow=.38,shadow_blur=6,shadow_off=(3,5))
@@ -90,10 +90,10 @@ def poet(S,t):
         r=np.random.RandomState(5); u=p-hit; n=46; a=r.uniform(-190,60,n); d=r.uniform(0,.5,n); v=r.uniform(70,150,n); f=np.clip(u-d,0,9); xy=np.stack([tree+a+14*np.sin(f*4+a),np.minimum(-60+r.uniform(-30,60,n)+v*f,372+r.uniform(-14,40,n))],1); g=f>0
         if g.any(): S.points(xy[g],np.array([[24,12]]),(.16,.62,.50,1.),rot=(a+np.minimum(f,3)*150)[g])
 def stage(S,t):
-    flock(S,t); far=dogx(step(t))<1650
+    zonec.stage(S,t); flock(S,t); far=dogx(step(t))<1650
     if far: dog(S,t)
-    painter(S,t); poet(S,t); page_fall(S,t)
+    painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t)
     if not far: dog(S,t)
 def draw(S,t):
     S.camera(x=valley.pan(t)); S.post.update(paper=.30,vig=.28,sat=1.06,contrast=1.03)
-    valley.draw_valley(S,t,S.V,acts=dict(mid=mid_acts,river=river_acts,field=team,stage=stage))
+    valley.draw_valley(S,t,S.V,acts=dict(mid=mid_acts,river=river_acts,field=team,stage=stage,front=zonec.closing),skip=('near_tree',))

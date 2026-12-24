@@ -1,5 +1,5 @@
 [
-{"t":0,"s":"sfx_fire_kindling","in":5,"len":10.5,"g":-15,"a":1.2,"r":3.5,"bus":"amb","rev":0.12,"sp":"room","note":"one candle, near-dark"},
+{"t":0,"s":"sfx_fire_kindling","in":5,"len":10.5,"g":-18,"a":1.2,"r":3.5,"bus":"amb","rev":0.12,"sp":"room","note":"one candle, near-dark"},
 {"t":0,"s":"syn:air","k":{"d":10,"lp":420},"g":-26,"a":0.8,"r":3,"bus":"amb","note":"the room itself"},
 {"t":0.55,"s":"sfx_wood_creaks_light","in":15.05,"len":0.6,"g":-19,"a":0.03,"r":0.2,"rate":0.8,"rev":0.3,"sp":"room","note":"the table settles"},
 {"t":1.2,"s":"syn:clasp","k":{"seed":1},"g":-9,"pan":-0.3,"rev":0.35,"sp":"room","note":"first clasp falls open: CLICK EXACTLY ON THE PICTURE (the click sits 0.10 s into the sound, hence the next field)","in":0.1},
@@ -11,8 +11,8 @@
 {"t":4.3,"s":"syn:thud","k":{"f":58,"d":0.9},"g":-14,"note":"its weight"},
 {"t":4.45,"s":"sfx_pages_turning","in":2.45,"hit":2.65,"len":1.5,"g":-6,"a":0.05,"r":0.3,"pan":[[0,0.4],[1.5,-0.4]],"rev":0.2,"sp":"room","note":"blank leaves follow"},
 {"t":5.3,"s":"sfx_pages_turning","in":4.2,"hit":4.39,"len":1.9,"g":-7,"a":0.05,"r":0.7,"pan":[[0,0.4],[1.6,-0.5]],"rev":0.2,"sp":"room","note":"more leaves"},
-{"t":5.5,"s":"syn:whoosh","k":{"d":3.2,"lo":160,"hi":2600,"l":0,"r":0,"peak":0.86,"seed":11},"g":-9,"note":"we fall towards the page"},
 {"t":5.4,"s":"syn:ringtone","k":{"d":3.6},"g":-25,"bus":"music","rev":0.4,"note":"G and D, almost nothing: the page has a tone"},
+{"t":5.5,"s":"syn:whoosh","k":{"d":3.2,"lo":160,"hi":2600,"l":0,"r":0,"peak":0.86,"seed":11},"g":-9,"note":"we fall towards the page"},
 {"t":5.6,"s":"sfx_skylark_malton","in":10,"len":9,"g":-9,"a":2.6,"r":3,"hp":1500,"bus":"amb","env":[[0,-8],[3,0]],"rev":0.15,"sp":"air","note":"BIRDS ARRIVE BEFORE THE PICTURE DOES; carries over the cut"},
 {"t":6.6,"s":"sfx_sheep_bells","in":2,"len":9.5,"g":-15,"a":1.8,"r":3,"hp":160,"bus":"amb","pan":-0.2,"note":"sheep in zone A of s02"}
 ]

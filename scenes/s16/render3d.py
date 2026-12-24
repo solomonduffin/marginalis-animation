@@ -43,7 +43,7 @@ def obj(n,nu,nv,mat): me=grid_mesh(n,nu,nv); me.materials.append(mat); o=bpy.dat
 Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008)
 obj('main',480,280,Mm); SP=tl.parts_spec()
 for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mf,finger=Mf)[sp[3]])
-ring=emit('ring',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ring)
+ring=emit('ring',(1,.95,.86),3.); ringh=emit('ringh',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ringh)
 blk=bpy.data.materials.new('pupil'); blk.use_nodes=True; b=blk.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0,.0,.0,1); b.inputs['Roughness'].default_value=.05; b.inputs['Specular IOR Level'].default_value=.5; obj('pupil',80,60,blk)
 SOL=[]
 for i in range(tl.NSOL):
@@ -85,7 +85,7 @@ def setup(t):
         for sp in SP:
             P=tl.part(sp,t)
             if P is not None: put(sp[0],P)
-    on=t>17.6
+    on=t>17.6; ringh.node_tree.nodes['Emission'].inputs[1].default_value=3.*(1-.965*tl.ramp(t,21.7,22.8)*(1-tl.ramp(t,28.2,29.0)))
     if on:
         E=tl.eye_rot(t); T=tl.ry(tl.tilt(t)*tl.D2R); e=tl.ramp(t,17.6,18.8); P=tl.tube(O['iris'][1],O['iris'][2],.535,.014,0,2*math.pi)+[0,-.858,0]; o=0
         put('iris',P@E.T@T.T+R0); O['iris'][0].hide_render=t<19.7 

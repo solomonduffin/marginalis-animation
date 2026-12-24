@@ -18,3 +18,5 @@ tools/bin/
 tools/models/
 logs/net/
 logs/queue/
+scenes/*/build/*.pkl
+logs/net/

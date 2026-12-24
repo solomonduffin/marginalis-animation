@@ -1,28 +1,28 @@
 # The page: vellum, holes, silk, borders that grow
 
-The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, `sprigs.py` (CPU, 20 s; sprigs uses the GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.4` and `out/frames/cast_page.jpg`.
+The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, then `prelayout.py` (lays the two big borders out, 1 to 2 minutes, no GPU) and `sprigs.py` (GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.45` (no perch dots there; 11.5 shows the perches) and `out/frames/cast_page.jpg`.
 
 ```python
 from kit import *
 from kit.page import *          # page frame vine Vine hole hole_mask punched dimple seam seam_points thread leaves names rays buckle ...
 ```
 
-All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (OUT of s01, IN of s02). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.6.
+All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (OUT of s01, IN of s02). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.4.
 
 Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `S.post['expo']=1.04`. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
 
 ## page
-`V = page(S, state, x, y, scale, k=1, suck=None, red=0, framed=None, sheet=True, shadow=.5, seed=4)`
+`V = page(S, state, x, y, scale, k=1, suck=None, red=0, framed=None, sheet=True, shadow=0, seed=4)`
 - `'ivy'`: act 1 (s01, s09). Ivy on all four sides, gold, red and blue leaves, little bell flowers. **Leaves only.**
 - `'bare'`: s17. Skin, faint brown ruling, toned edges. Nothing else.
 - `'full'`: s18, s19. The great acanthus border, grown to `k` 0..1. The gold frame draws itself in the first third.
-- `framed=True/False` forces the gold frame on or off; `sheet=False` draws only border and frame (to put them over something).
+- `shadow=.5` puts a soft shadow under the sheet when it lies on a desk. `framed=True/False` forces the gold frame on or off; `sheet=False` draws only border and frame (to put them over something).
 - Returns the Vine (None for `'bare'`), which knows its perches.
 - Put your miniature under the border like this: `page(S,'ivy',..)`, then your picture as a sprite of w=1920*scale at (x,y), then `frame(S,x,y,scale)` again on top.
 
 ## vine: the happiest moment
 `V = vine(S, path, k, seed=1, width=460, style='acanthus' | 'ivy', x=0, y=0, scale=1, glint=.55, red=0, clip=None, avoid=(), rooms=2, dense=1)`
-- `path`: a few points; it is smoothed. The stem swings along it, throws a scroll into every bay, and everything else is packed in round them so nothing overlaps: big leaves, flowers, berries on stalks, gold dots with ink rays, squiggles. A new path is laid out once (5 to 20 s) and then kept on disk, so the second run is instant.
+- `path`: a few points; it is smoothed. The stem swings along it, throws a scroll into every bay, and everything else is packed in round them so nothing overlaps: big leaves, flowers, berries on stalks, gold dots with ink rays, squiggles. A new path is laid out once (8 to 50 s, on the CPU) and then kept in `assets/cut/page/cache/`, so the second run is instant. **Lay yours out before you render**, so the GPU does not wait: `python -c "from kit.page import *; plan(None, path, seed=1, width=460)"` with exactly the arguments you will give `vine`. `plan` and `page_plan(None,'full')` also return the Vine without drawing, for its perches.
 - `k` 0..1: the stem runs ahead, leaves pop open behind it with a small overshoot, then gold, then ink. **Use k from step(t)**. The whole border needs 7 to 12 s to be enjoyed.
 - `red=900`: the first 900 units of stem are still the red silk thread, thinning out as it turns into painted stem.
 - `V.tip(k,x,y,scale)`: where the growing end is (for the Marotte, a spark, or the camera). `loop_path()[0]` is where the page border starts, at the foot of the page: end your thread there.
@@ -63,6 +63,15 @@ leaves(S,gust(S,t,40))                                                    # move
 ## Motion helpers
 `scenes/t_page/moves.py`: `import sys; sys.path.insert(0,'scenes/t_page'); from moves import *`
 `gust(S,t,n)` leaves blown across, `spiral_in(S,u,n,at)` leaves going down the hole, `tug(t,t0,a,b)` points of a thread pulled taut with a twang, `tear_open(t,t0,r0,r1)` gives (r,tear): a prick, one second of nothing, then rips in jerks.
+
+## Facing
+Nothing here faces a side: no creatures. Sprigs grow from lower left to upper right (`flip=True` for the other hand).
+
+## Known limits
+- Pieces are cut from a page where leaves overlap, so some acanthus leaves have one straight scissor edge or a scrap of a neighbour's colour. Invisible at page size; from about scale 1.3 up you can see it. For a close-up choose your spot.
+- Ivy leaves are 60 to 90 px in the scan: soft from scale 1.4 up.
+- `hole` at r above 700: only the edges carry detail, so keep some edge in the picture.
+- `rays` is light on top of the page: with k near 1 and a white light the page bleaches. That is meant for the climax; elsewhere k .3 to .6.
 
 ## Sources
 - Vellum: Walters W.75 flyleaf (skin), Penn LJS 225 (toning). Public domain.

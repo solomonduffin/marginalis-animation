@@ -32,4 +32,12 @@ for kn,nn in dict(body='rider',lance='lance',shield='shield',head='riderhead',le
     d['z']=7+d['z']*.1; d['parent']='shell' if kn=='body' else dict(eye='riderhead').get(kn,'rider')
     if kn=='body': d['scale']=q; ft=k['foot']; pv=d['pivot']; d['at']=[sh[0]+(1160-1090)-(1108-1108)*q,sh[1]+(112-712)]; d['pivot']=[ft[0]+28,ft[1]]
     p[nn]=d
-j['height']=(820-58)+540; wr(n,j); print('extras ok')
+j['height']=(820-58)+540; wr(n,j); 
+# finishing: these cuts carry their own paper rim, so the kit's rim light is off (it drew pale arcs across every joint); the snails' mouths sit a little further in
+for n in 'snail snail_knight rabbit rabbit_horn rabbit_spear hellmouth dog pig cat bull wolf elephant cock sheep centaur boar neck hood snailman knight'.split():
+    j=J(n)
+    for k_,d in j['parts'].items():
+        d['fx']={**d.get('fx',{}),'rim':0}
+        if k_=='mouth' and not j.get('mouth_in'): d['at'][0]+=24 if n=='snail' else 12; j['mouth_in']=1
+    wr(n,j)
+print('extras ok')

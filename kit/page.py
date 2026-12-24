@@ -353,7 +353,8 @@ def dimple(S,x,y,r,k,z=0):
     """the skin giving way under a point, before it breaks. k 0..1"""
     P=_P(S)
     if 'dimple' not in P:
-        u=np.linspace(-1,1,256); X,Y=np.meshgrid(u,u); d=np.hypot(X,Y); h=-np.exp(-(d/.42)**1.55); gy,gx=np.gradient(h,u,u); l=(-gx*.62-gy*.78)*-.55; w=np.clip((1-d)/.5,0,1); rgb=np.where(l[...,None]>0,255,np.array([48,28,20.])); al=np.clip(np.abs(l)*np.where(l>0,.42,.62),0,.8)*w; P['dimple']=S.tex(np.dstack([rgb,al*255]).astype(np.uint8),key='pk_dimple')
+        u=np.linspace(-1,1,384); X,Y=np.meshgrid(u,u); d=np.hypot(X,Y); th=np.arctan2(Y,X); fold=(np.sin(th*5+1.3*np.sin(th*2+1))+.5*np.sin(th*9+2.))*np.exp(-((d-.40)/.20)**2)*.030*np.clip(d/.2,0,1)
+        h=-np.exp(-(d/.36)**1.5)*.75+fold; gy,gx=np.gradient(cv2.GaussianBlur(h,(0,0),3),u,u); l=(gx*.62+gy*.78)*.30; w=np.clip((1-d)/.6,0,1)**1.5; l=np.clip(l,-.5,.5)-.16*np.exp(-(d/.055)**2); rgb=np.where(l[...,None]>0,np.array([255,250,236.]),np.array([104,66,38.])); al=np.abs(l)*w; P['dimple']=S.tex(np.dstack([rgb,al*255]).clip(0,255).astype(np.uint8),key='pk_dimple3')
     S.sprite(P['dimple'],x,y,w=r*2,opacity=clamp(k),z=z)
 # ---------------------------------------------------------------- red silk
 def thread(S,points,k=1.,width=12.,z=0,shadow=.38,lift=1.,fray=True,smoothing=True,v0=.0,tint=(1,1,1),opacity=1.):
@@ -404,7 +405,7 @@ def leaves(S,rows,z=0,shadow=.3,off=(4,8),blur=9,glint=.5,tint=(1,1,1),sat=1.):
 # ---------------------------------------------------------------- for scene 09 and 17: light and wind
 _RAYS="""uniform vec2 c; uniform float r; uniform vec3 col; uniform float k;
 vec4 image(vec2 p){ vec2 d=p-c; float l=length(d)+1e-4; vec2 u=d/l; float t=T*.22; float n=vnoise3(vec3(u*2.6,t))*.45+vnoise3(vec3(u*7.,t*1.7+5.))*.33+vnoise3(vec3(u*17.,t*2.3+9.))*.22; float ws=smoothstep(.44,.80,n);
- float f=exp(-max(l-r,0.)*(2.6-1.5*k))*smoothstep(r*.90,r*1.03,l); float core=exp(-max(l-r,0.)*6./(.4+r)); vec3 q=col*(ws*f*.62+core*.16*smoothstep(r*.9,r,l)+.10*ws*smoothstep(r,r*.6,l))*k; return vec4(q,1.); }"""
+ float f=exp(-max(l-r,0.)*(2.6-1.5*k))*smoothstep(r*.90,r*1.03,l); float core=exp(-max(l-r,0.)*6./(.4+r)); vec3 q=col*(ws*f*.62+core*.16*smoothstep(r*.9,r,l)+.10*ws*smoothstep(r,r*.6,l)*smoothstep(r*.25,r*.8,l))*k; return vec4(q,1.); }"""
 def rays(S,x,y,r,light=(.93,.89,1.),k=1.,z=0,res=.5):
     """shafts of light standing up out of the hole. Smooth time: it comes from outside the page."""
     a=S.project(x,y,z); b=S.project(x+r,y,z); S.shader(_RAYS,dict(c=(a[0]/540.,-a[1]/540.),r=max(.01,math.hypot(b[0]-a[0],b[1]-a[1])/540.),col=tuple(np.minimum(light,1.)),k=k),blend='add',res=res)

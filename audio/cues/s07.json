@@ -1,6 +1,6 @@
 [
-{"t":-0.04,"s":"vox_perotin_deus_misertus","in":16.0,"len":16.06,"g":0,"a":0.03,"r":0.02,"rate":0.9576,"bus":"music","rev":0.22,"lp":[[0,16000],[12.6,16000],[13.5,1500],[16,900]],"env":[[0,0],[2,-1],[7,-3],[9,-1],[12.6,0],[13.4,-9],[16,-13]],"note":"FOUR-PART ORGANUM, lowered to C and G. Its great entry (file 16.1) is the first stone. Steps back when the Fool sees the Marotte"},
-{"t":0,"s":"syn:thud","k":{"f":44,"d":1.6},"g":-5,"rev":0.2},
+{"t":-0.04,"s":"vox_perotin_deus_misertus","in":16.0,"len":16.06,"g":0,"a":0.03,"r":0.02,"rate":0.9576,"bus":"music","rev":0.22,"lp":[[0,16000],[12.6,16000],[13.5,1500],[16,900]],"env":[[0,0],[2,-3],[6,-4],[9,-2],[12.4,1],[13.4,-9],[16,-13]],"note":"FOUR-PART ORGANUM, lowered to C and G. Its great entry (file 16.1) is the first stone. Steps back when the Fool sees the Marotte"},
+{"t":0,"s":"syn:thud","k":{"f":44,"d":1.6},"g":-5.4,"rev":0.2},
 {"t":0,"s":"sfx_stone_on_stone","in":2.58,"hit":2.66,"len":0.7,"g":-6,"r":0.3,"rate":0.7,"rev":0.2,"note":"stones assemble outward from the gold line"},
 {"t":0.4,"s":"sfx_stone_on_stone","in":0.15,"hit":0.22,"len":0.5,"g":-7,"r":0.2,"rate":0.8,"pan":-0.4,"rev":0.15},
 {"t":0.72,"s":"sfx_stone_on_stone","in":4.48,"hit":4.56,"len":0.5,"g":-7,"r":0.2,"rate":0.86,"pan":0.45,"rev":0.15},

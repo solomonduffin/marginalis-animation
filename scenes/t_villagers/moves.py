@@ -4,6 +4,9 @@ Give every move the STEPPED time p=step(t)."""
 import math
 def clampu(u): return 0. if u<0 else 1. if u>1 else u
 def _own(P,o): return {k:v for k,v in o.items() if k in P.parts or k=='root'}
+def _leg(P,n,fwd):
+    """leg n so that it stands fwd degrees forward of straight down, whatever the painter drew"""
+    return (P.rig.get('leg0',{}).get(n,0)-fwd,P.rig.get('hip',{}).get(n,0),0)
 def KNEEL(P,height,u=1.):
     """Kneel on both knees. u 0 standing .. 1 down. Works for every rig; for a big slow shot of a gown use the painted kneeling twin P.rig['kneeler']"""
     r=P.rig.get('kneel') or {}; o={}
@@ -14,17 +17,17 @@ def KNEEL(P,height,u=1.):
     elif u>0: o=dict(root=(7*u,0,0,1+.06*u,1-.2*u))
     return o
 def VWALK(P,p,height,rate=1.4,amp=1.,ph=0.,arms=1.):
-    """Walk to the right. A gown rocks and hops instead of stepping. A spear stays upright."""
+    """Walk to the right. The legs really pass each other. A gown rocks and hops instead of stepping. A spear stays upright."""
     a=p*rate*2*math.pi+ph; s,c=math.sin(a),math.cos(a); o=dict(head=3*math.sin(2*a),torso=1.5*s,tail=10*math.sin(a-.8))
-    if 'legL' in P.parts: o.update(legL=17*amp*s,legR=-17*amp*s,shinL=max(0,24*amp*-c),shinR=max(0,24*amp*c),root=(0,0,-abs(c)*.010*height*amp))
+    if 'legL' in P.parts: o.update(legL=_leg(P,'legL',2+22*amp*s),legR=_leg(P,'legR',2-22*amp*s),shinL=max(0,26*amp*c),shinR=max(0,-26*amp*c),root=(0,0,-abs(c)*.012*height*amp))
     else: o['root']=(3.2*s*amp,0,-abs(s)*.016*height*amp)
-    k=arms*(.35 if 'spear' in P.parts else 1); o.update(armL=-11*s*k,armR=11*s*k,foreL=-6*s*k,foreR=6*s*k)
+    k=arms*(.35 if 'spear' in P.parts else 1); o.update(armL=11*s*k,armR=-11*s*k,foreL=6*s*k,foreR=-6*s*k)
     if 'spear' in P.parts: o['spear']=-(o['arm'+P.parts['spear']['parent'][-1]]+o['torso'])
     return _own(P,o)
 def MARCH(P,p,height,rate=1.5,ph=0.):
     """Goose step, everybody the same: stiff knee, snap, hold. Same p and ph = perfect unison."""
-    u=(p*rate+ph)%1; L=u<.5; k=(1. if (u%.5)<.3 else .35); o=dict(torso=-2,head=0,root=(0,0,-.012*height*k))
-    if 'legL' in P.parts: o.update(legL=-26*k if L else 12*k,legR=-26*k if not L else 12*k,shinL=0 if L else 10*k,shinR=0 if not L else 10*k)
+    u=(p*rate+ph)%1; L=u<.5; k=(1. if (u%.5)<.3 else .3); o=dict(torso=-2,head=0,root=(0,0,-.012*height*k))
+    if 'legL' in P.parts: up,dn=46*k-6,-6*k; o.update(legL=_leg(P,'legL',up if L else dn),legR=_leg(P,'legR',dn if L else up))
     else: o['root']=(4*k*(1 if L else -1),0,-.016*height*k)
     o.update(armL=8*k*(1 if L else -1),armR=-8*k*(1 if L else -1))
     if 'spear' in P.parts: o['spear']=-(o['arm'+P.parts['spear']['parent'][-1]]+o['torso'])

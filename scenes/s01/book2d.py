@@ -9,7 +9,7 @@ uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform samp
 vec3 toL(vec3 c){ return pow(max(c,0.),vec3(2.2)); }
 vec3 curve(vec3 L){ L*=EX; L*=vec3(.93,1.01,1.10); float l=dot(L,vec3(.3,.6,.1)); vec3 c=1.-exp(-L*1.55); c=pow(c,vec3(1./2.2)); float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.97); c=mix(c,c*c*(3.-2.*c),.42); return c; }
 vec3 unclip(vec3 c){ return mix(c,.8-log(max(1.-(min(c,.9985)-.8)/.2,.002))/3.,step(vec3(.8),c)); }
-vec4 pageat(vec2 q,vec2 gx,vec2 gy){ vec2 u=vec2(q.x,1.-q.y); vec4 c=textureGrad(PGT,vec2(u.x,pgflip.x>.5?1.-u.y:u.y),gx,gy); vec2 m=(u-minr.xy)/(minr.zw-minr.xy); if(hasmin>.5&&m.x>0.&&m.y>0.&&m.x<1.&&m.y<1.){ vec2 k=1./(minr.zw-minr.xy); vec2 e=min(m,1.-m)*vec2(1920.,1080.); vec4 z=textureGrad(MIN,m,gx*k,gy*k); c=mix(c,z,smoothstep(0.,2.,min(e.x,e.y))); } return c; }
+vec4 pageat(vec2 q,vec2 gx,vec2 gy){ vec2 u=vec2(q.x,1.-q.y); vec4 c=textureGrad(PGT,vec2(u.x,pgflip.x>.5?1.-u.y:u.y),gx,gy); vec2 m=(u-minr.xy)/(minr.zw-minr.xy); if(hasmin>.5&&abs(m.x-.5)<.5016&&abs(m.y-.5)<.5028){ m=clamp(m,.0008,.9992); vec2 k=1./(minr.zw-minr.xy); vec4 z=textureGrad(MIN,m,gx*k,gy*k); c=z; } return c; }
 vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); vec3 L=texture(RGB,u).rgb; vec3 h=texture(PG,u).rgb; vec3 disp;
  vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx,-lim,lim); gy=clamp(gy,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
  if(h.b>.004){ vec4 pc=pageat(q,gx,gy); vec3 pl=toL(pc.rgb); vec3 S=L/.75;

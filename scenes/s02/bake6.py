@@ -22,3 +22,11 @@ look(SP+'/k10.jpg',*[P+n+'.png' for n in('near_tree','near_branch','near_grass',
 if on('wheel'):
     a=grade(src(K+'wheel.png'),(1.14,1.,.84),1.1,1.25,6); h,w=a.shape[:2]; cx,cy,R0=218,226,210; Y,X=np.mgrid[0:h,0:w]; d=np.hypot(X-cx,Y-cy); s=2*R0+8; o=np.zeros((s,s,4),np.float32); y0,x0=cy-s//2,cx-s//2; q=a[max(0,y0):y0+s,max(0,x0):x0+s]; o[max(0,-y0):max(0,-y0)+q.shape[0],max(0,-x0):max(0,-x0)+q.shape[1]]=q; Y,X=np.mgrid[0:s,0:s]; d=np.hypot(X-s/2,Y-s/2); save(P+'wheel_turn.png',o,np.clip((R0-d)/2,0,1)*(o[...,3]/255))
     b=src(K+'plough_v.png',(760,330,920,490)); Y,X=np.mgrid[0:160,0:160]; save(P+'wheel_hub.png',b,np.clip((58-np.hypot(X-78,Y-79))/5,0,1))
+if on('closing'):
+    # the dark trunk that closes the scene: bark ridges from the field's brush strokes turned upright, near black-green, lit moss edge
+    F=src(P+'field2.png')[190:470,480:1720,:3]; h,w=1500,2700; r=np.random.RandomState(2); out=None
+    for i in range(14): b=cv2.rotate(F[r.randint(0,60):][:200,r.randint(0,300):][:, :900],cv2.ROTATE_90_CLOCKWISE); b=cv2.resize(b,(260,h+0),interpolation=cv2.INTER_CUBIC); b=b[:,::-1] if r.rand()<.5 else b; out=b if out is None else seam(out,b,60)
+    b=out[:,:w]; l=b.mean(-1,keepdims=True); l=(l-cv2.GaussianBlur(l,(0,0),60)[...,None])/max(1,l.std()); Y,X=np.mgrid[0:h,0:w].astype(np.float32)
+    def nz(sx,sy,s): q=np.random.RandomState(s).normal(0,1,(h//sy+3,w//sx+3)).astype(np.float32); return cv2.resize(q,(w,h),interpolation=cv2.INTER_CUBIC)
+    warp=22*nz(90,420,1)+9*nz(30,160,2); ridge=np.sin((X+warp)*2*np.pi/74)+.6*np.sin((X+1.7*warp)*2*np.pi/31+1); crack=np.clip(-ridge-.55,0,1)
+    v=.5+.16*l[...,0]+.20*ridge-.42*crack; c=np.array([30,38,27],np.float32)*(.55+1.05*np.clip(v,0,1.6))[...,None]; moss=np.clip(nz(200,260,5)-.4,0,1)*np.clip(v,0,1); c+=moss[...,None]*np.array([26,38,10]); edge=60+26*nz(400,300,7)[:,0:1]+8*nz(400,60,8)[:,0:1]; d=X-edge; c*=(.62+.38*np.exp(-((d-120)/170)**2)*1.9)[...,None]*np.where(d<18,.45+.03*d,1)[...,None]; m=np.clip(d/2.2+.5,0,1); c=cv2.GaussianBlur(c,(0,0),1.1); save(P+'closing.png',c,m); look(sys.argv[1]+'/cl.jpg',P+'closing.png',H=1000)

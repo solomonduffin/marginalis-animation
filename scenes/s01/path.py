@@ -69,3 +69,32 @@ def project(P,p,w=1920):
     return f*sum(q[i]*r[i] for i in range(3))/z,-f*sum(q[i]*u[i] for i in range(3))/z,z
 def flame_pos(P): return (CANDLE[0],CANDLE[1],.40+P['candle_h']+.055)
 THUD=2.5+LIFT+.50
+
+# ---------------------------------------------------------------- scene 19: the same book, later that night
+T3=11.0; TEND=19.5; THUD19=16.95; CLICKS=(17.45,17.90); OUTAT=19.12
+def pg(X,Y): return FC[0]+X/2320.,FC[1]-Y/2320.          # page units (frame centre, y down) -> book units
+def zd(z): return 50/36*1920/(2320.*z)                    # page scale on screen -> camera distance
+CX=[(0,0),(.7,0),(3.1,-190),(5.1,-150),(8.0,430),(9.4,470),(11.0,0)]; CY=[(0,80),(.7,80),(3.1,905),(9.4,905),(11.0,80)]
+CZ=[(0,.4655),(.7,.468),(3.1,1.26),(5.1,1.32),(8.0,1.38),(9.4,1.42),(11.0,.405)]
+def close_board(t,t0=15.15):
+    d=t-t0; M=TMAX; A=math.radians(84); n=1.20
+    if d<=0: return M
+    if d<n: u=d/n; return M+(A-M)*(u*u*(1.9-.9*u))
+    v=(A-M)*1.1/n; e=d-n; du=THUD19-t0-n; u=e/du
+    if u<1: return max(0.,A*(1-u**1.7)*(1-.25*u*(1-u)))
+    e-=du
+    if e<.20: q=e/.20; return .020*4*q*(1-q)
+    return 0.
+def strapclose(t,tc):
+    """lifts off the table, swings over, clicks home at tc"""
+    d=tc-t
+    if d>.62: return 1.
+    if d>0: u=1-d/.62; return 1-smr(u**1.25)*.985
+    if d>-.10: return .015*(1+d/.10)
+    return 0.
+def s19(t):
+    X,Y=spline(t,CX),spline(t,CY); w=sm(pr(t,T3,13.4)); lz=[(a,math.log(zd(b))) for a,b in CZ[:-1]]+[(11.0,math.log(zd(.405))),(12.7,math.log(3.75)),(14.6,math.log(4.45)),(16.6,math.log(4.75)),(19.,math.log(4.6))]
+    x,y=pg(X,Y); el=math.radians(spline(t,[(10.95,90),(12.5,70),(14.4,38),(16.4,18),(19.,16.5)])); az=math.radians(spline(t,[(10.95,0),(12.5,8),(14.4,23),(16.4,30.5),(19.,31.5)]))
+    k=sm(pr(t,T3,15.8)); tg=(mix(x,.42,k),mix(y,.02,k),mix(H,.27,k)); lv=[1.,1.,1.]+[leaf_t(t,a,d) for a,d in((12.0,1.15),(12.72,1.05),(13.36,1.0),(13.92,1.0))]
+    puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.45*puff)*(1-.35*sm(pr(t,18.75,19.0))*(.5+.5*math.sin(t*19)))*(1-smr(a)); lit=1.
+    return dict(az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.5*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.9*sm(pr(t,18.8,OUTAT+.1))*math.sin(t*11),.12*nz(t*1.3,18)),lit=lit,fill=mix(1.,.30,smr(a)),candle_h=.20,ember=mix(2.,14.,smr(a)))

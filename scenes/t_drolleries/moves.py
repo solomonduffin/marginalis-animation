@@ -29,7 +29,7 @@ def trot(t,rate=2.2,amp=1.):
     return dict(root=(2.6*a*amp,0,-16*abs(a)*amp),legL=20*a*amp,legR=-20*a*amp,legL2=-18*a*amp,legR2=18*a*amp,head=-3+3*b*amp,flames=4*c*amp,demon=(2*b,0,-14*abs(b)*amp),woman=(3*c,0,-10*abs(c)*amp),manR=(-3*b,0,-12*abs(a)*amp))
 def gallop(t,rate=1.8,amp=1.):
     """centaur and boar"""
-    a=S(TAU*t*rate); b=S(TAU*(t-.125)*rate); return dict(root=(6*a*amp,0,-26*max(0,a)*amp),legF=12*a*amp,legB=-14*a*amp,legL=14*a*amp,legR=-10*b*amp,torso=-4*b*amp,tail=12*b*amp,armR=4*a*amp,armL=-3*b*amp)
+    a=S(TAU*t*rate); b=S(TAU*(t-.125)*rate); return dict(root=(6*a*amp,0,-26*max(0,a)*amp),legF=(5+6*a)*amp,legB=-10*a*amp,legL=14*a*amp,legR=-10*b*amp,torso=-4*b*amp,tail=(5+7*b)*amp,armR=4*a*amp,armL=-3*b*amp)
 def play(t,who='dog',rate=2.,amp=1.):
     """who: dog pig cat bull sheep rabbit_horn hood. Foot taps, instrument works, head keeps time."""
     a=S(TAU*t*rate); h=S(TAU*t*rate/2); hit=max(0,a)**.5*(1 if a>0 else 0)
@@ -49,7 +49,7 @@ def charge(t,rate=1.1,amp=1.):
     o=snail_crawl(t,rate,amp); a=S(TAU*t*rate); b=S(TAU*(t-.125)*rate); o.update(rider=(4*b*amp,0,-6*abs(b)*amp),lance=3*a*amp,riderhead=-5*b*amp,shield=3*b*amp); return o
 
 # ---- the shell filling the frame (end of s10, start of s11). snail_shell.png is the same shell at twice the size, 3122 px wide, sharp up to w=3100 and beyond.
-SHELL='assets/cut/cast/snail_shell.png'; SHELL_ANCHOR=(1986/3130,1715/2700)
+SHELL='assets/cut/cast/snail_shell.png'; SHELL_ANCHOR=(1986/3123,1715/2693)
 def shell_fill(S,w=3600,rot=0,x=0,y=0,**fx):
     """draws the big shell with the centre of its spiral exactly at (x,y). w=3600 covers a 1920x1080 frame."""
     S.sprite(SHELL,x,y,w=w,anchor=SHELL_ANCHOR,rot=rot,**fx)
