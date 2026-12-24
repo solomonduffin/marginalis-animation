@@ -1,0 +1,1 @@
+import subprocess,sys; sys.exit(subprocess.call(['tools/bin/blender-4.5.18-windows-x64/blender.exe'.replace('/','\\'),'-b','--factory-startup','--python-exit-code','1','-P','scenes/s01/book3d.py','--',*sys.argv[1:]]))

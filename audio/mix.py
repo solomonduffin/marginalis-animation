@@ -73,6 +73,8 @@ def main(only=None,check=False,patch=False):
         p=f"audio/cues/{s['id']}.json"
         if os.path.exists(p): read(p,s['start']-s['a'],s['id'])
     if os.path.exists('audio/cues/film.json'): read('audio/cues/film.json',0,'film')
+    wrong=[f"{sid} {c['t']:.2f} {c['s']}: {w}" for _,c,sid in J for w in ([f"no echo space called {c['sp']}"] if c.get('sp') and c['sp'] not in SPACES else [])+([f"no such sound"] if (not hasattr(synth,c['s'][4:]) if c['s'].startswith('syn:') else c['s'] not in LIC) else [])]
+    if wrong: sys.exit('Nothing was mixed. Mend these cues first:\n  '+'\n  '.join(wrong))
     if only: s=[q for q in S if q['id']==only][0]; A,B=s['start']-2,s['start']+s['len']+2; J=[j for j in J if j[0]+j[1]['t']<B+1 and j[0]+j[1]['t']>A-40]
     bus={k:np.zeros((N,2),np.float32) for k in BUS}; send={}; duck=np.zeros(N//480+2,np.float32); bad=[]; E=[]
     def job(j):

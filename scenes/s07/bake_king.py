@@ -38,6 +38,7 @@ def sleeve(name,w,h,sil,cuff=None,light=1.,open_top=True,seed=1):
     # the round end at a joint has no line, so that the cloth runs on
     top=ss(h*.10,h*.26,yy) if open_top else np.ones((h,w),np.float32); bot=np.ones((h,w),np.float32) if cuff else 1-ss(h*.72,h*.86,yy)
     k=top*bot; over(c,INK,ink*k*.9); over(c,CREAM,rim*k); a=m.astype(np.float32)/255; a=np.where((rim>.5)&(k<.5),a*0,a) if False else a
+    if name=='up': inner=(1-ss(-.35,.0,u))*(1-ss(190,300,yy)); a=a*(1-inner*(1-ss(4,62,d)))     # on the side of the body the shoulder melts into the robe
     wr(K_+name+'.png',c,blur(a,.6))
 rgb,a=body(); wr(K_+'robe.png',rgb,a)
 # upper arm: shoulder ball at (130,130), elbow at (130,520). forearm: elbow (125,115), wrist (125,470), cuff wide
@@ -49,9 +50,9 @@ for n in('up','fore'):
 hd=cv2.imread(D+'handR.png',-1); h,w=hd.shape[:2]; hd=cv2.resize(hd,(w*2,h*2),interpolation=cv2.INTER_CUBIC); m=np.zeros((h*2,w*2),np.uint8); cv2.fillPoly(m,[np.round(curve([(150,14),(236,40),(290,130),(300,250),(278,340),(222,396),(120,398),(52,350),(26,260),(32,130),(74,40)])).astype(np.int32)],255); f=blur(m.astype(np.float32)/255,1.5); d=cv2.distanceTransform((m>127).astype(np.uint8),cv2.DIST_L2,5); hh=hd.astype(np.float32)/255; rr=(1-ss(5,8,d))[...,None]; hh[...,:3]=hh[...,:3]*(1-rr)+CREAM[::-1]*rr; hh[...,3]=f
 cv2.imwrite(K_+'fist.png',np.clip(hh*255+.5,0,255).astype(np.uint8)); cv2.imwrite(K_+'fistL.png',np.clip(hh[:,::-1]*255+.5,0,255).astype(np.uint8))
 # ---- the rig
-r=json.load(open(D+'rig.json',encoding='utf-8')); P=r['parts']; pre='../../fool/motley/'
+r=json.load(open(D+'rig.json',encoding='utf-8')); r['hides']=dict(robe=['hips']); P=r['parts']; pre='../../fool/motley/'
 for k in list(P):
-    if k in('tasA','tasB','legL','legR','shinL','shinR','tasC','tasD') or P[k].get('grp') in('marotte','compass'): del P[k]; continue
+    if k in('foreLo','foreRo','tasA','tasB','legL','legR','shinL','shinR','tasC','tasD') or P[k].get('grp') in('marotte','compass'): del P[k]; continue
     P[k]['img']=pre+P[k]['img']; 
     if 'faces' in P[k]: P[k]['faces']={a_:pre+b_ for a_,b_ in P[k]['faces'].items()}
 P['robe']['img']='robe.png'
@@ -60,4 +61,4 @@ P['armL']=dict(img='upL.png',pivot=[130,130],z=7.6,parent='torso',at=[-6,318],sc
 json.dump(r,open(K_+'rig.json','w',encoding='utf-8')); print(list(P))
 # ---- the open hand: by the same card painter (cloisters_king_nooses, CC0), cut for scene 13
 import shutil; shutil.copy('assets/cut/s13/fool13/hand_open.png',K_+'open.png'); P['openR']=dict(img='open.png',pivot=[48,238],z=7.7,parent='foreR',at=[150,520],scale=.86,rest=125,grp='open')
-P['armL']['at']=[8,306]; json.dump(r,open(K_+'rig.json','w',encoding='utf-8'))
+P['armL']['at']=[-22,262]; json.dump(r,open(K_+'rig.json','w',encoding='utf-8'))

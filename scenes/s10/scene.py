@@ -8,6 +8,7 @@ CAST=('snail','snail_knight','rabbit','rabbit_horn','rabbit_spear','hellmouth','
 HH=('laundry','sewer','worrier','sulker','whome','stocking','giant','violet','helper','golden','trumpeter','lute')
 def setup(S):
     for n in CAST+HH: setattr(S,n,Puppet(S,'assets/cut/cast/'+n))
+    S.cat.parts['drum']['img']='../../s10/cat_drum.png'
     S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.scroll=S.tex(C+'scroll.png'); S.scrollb=S.tex(C+'scroll_back.png'); S.ivy=names('ivy'); S.vin=plan(S,VP,seed=7,width=300,style='ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
 def sky(S,x=0,y=0,w=2400,img=None,**k): S.sprite(img or S.skyt,x,y,w=w,glint=.55,**k)
 def shake(S,t,t0,a,dur=.5):
@@ -24,9 +25,9 @@ BOX1=(-1000,120,1300,760); H1=(-110,-790,1000.)
 def crawl_k(t,rate): n=math.floor(t*rate); u=(t*rate)%1; return n+(0 if u<.6 else smooth((u-.6)/.4))
 def ghosts(S,t,p):
     """what is coming: one flat dark group far off in the white. It grows, sharpens, and goes down behind the lip"""
-    a=smooth(prog(t,.35,.85))
+    a=smooth(prog(t,.42,.66))
     if a<=0 or t>5.1: return
-    g=keys(p,[(.375,.22),(1.5,.36),(3.5,.60),(5.0,.80)],lambda u:u); cx=keys(p,[(.375,20),(1.75,60),(3.375,430),(5,520)],lambda u:u); cy=keys(p,[(.375,-150),(2.0,-110),(3.75,60),(5.0,420,ease_in)],lambda u:u)
+    g=keys(p,[(.375,.22),(1.5,.36),(3.5,.60),(5.0,.80)],lambda u:u); cx=keys(p,[(.375,20),(1.75,60),(3.375,490),(5,560)],lambda u:u); cy=keys(p,[(.375,-150),(2.0,-110),(3.75,60),(5.0,420,ease_in)],lambda u:u)
     F=[(S.snail_knight,-560,-70,400,dict(flip=True,seed=31,pose=dm.charge(p+.4,1.2))),(S.snail_knight,-90,0,600,dict(flip=True,seed=33,pose=dm.charge(p+.8,1.2))),(S.bull,470,-30,520,dict(seed=35,pose=dm.beast_walk(p,1.6)))]
     with S.group(keep=True) as gg:
         for q,x,y,h,k in F: q.draw(cx+x*g,cy+y*g,h*g,t=p,flat=1.,flatcol=(.13,.04,.30),**k)
@@ -51,6 +52,14 @@ def foolpose(p):
     return pose,face,sw
 def fool_item(p):
     ps,f,sw=foolpose(p); return (S_[0].fool,TX-34,TY+16,FH,dict(pose=add(dangle(p,1.6,1.5),ps),face=f,swap=sw,flip=True,show=('robe','crown','compass'),seed=2,parts_fx=dict(robe=dict(wave=(20,760,-p*9,1),wave_pin='top'),crown=dict(glint=.5))))
+def tower_far(S,p,x,y,k,L,**lk):
+    """the same tower and the same Fool, small, at the edge of the tear: this is where the Marotte is going. (x,y) = middle of the wheel"""
+    with S.group(keep=True) as g:
+        S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); i=int(p*8+.01)//5%3
+        q=[dict(root=(9,0,0),head=9,armL=76,foreL=34,armR=-62,foreR=-46,h_compass=64),dict(root=(3,0,0),head=-10,armL=62,foreL=92,armR=-70,foreR=-58,h_compass=66),dict(root=(-6,-6,0),head=-6,armL=74,foreL=6,armR=-30,foreR=-34,h_compass=70)][i]
+        S.fool.draw(x-34*k,y+16*k,FH*k*1.12,t=p,pose=add(dangle(p,1.4,1.5),q),face=('shock','worry','sad')[i],flip=True,show=('robe','crown','compass'),seed=2); S.sprite(S.twf,x,y-150*k,w=660*k,anchor=(.5,0))
+    if not getattr(S,'cpu',0): g['tex'].build_mipmaps(); dropsh(S,g,(9,14),.42,S.hm,2.6)
+    lit(S,g,L,**{**dict(rw=4,rim=.6,dark=.16,wash=.12,amb=(.86,.76,.78)),**lk})
 def rabbit1(t,p):
     """where the rabbit is: (layer, x, y, h, pose, face, rot). layer 0 behind the tower, 1 on the tower in front of him, 2 on the road"""
     f='calm'; ear=lambda a,b:dict(earL=a,earR=b); h=292; bx=TX-196
@@ -91,7 +100,7 @@ def lip(S,t):
         S.layer(g,mask=m['tex'])
     else: S.hm=tear(S,H1[0],H1[1],H1[2],t,.85,5,g)
     S.sprite(P+'road_lip.png',(BOX1[0]+BOX1[2])/2,(BOX1[1]+BOX1[3])/2,w=BOX1[2]-BOX1[0],tint=(1.,.985,.99)); rm=road_mask(S,'road_lip',BOX1)
-    if not getattr(S,'cpu',0): pour(S,S.project(-110,120),760,.42,mask=None)
+    if not getattr(S,'cpu',0): pour(S,S.project(-110,120),760,.42,mask=rm['tex'])
     dusk(S,.42)
     rb=(S.rabbit,r[1],r[2],r[3],dict(pose=r[4],face=r[5],rot=r[6],seed=3)); tw=lambda im:S.sprite(im,TX,TY-150,w=660,anchor=(.5,0))
     # the broken tower at the edge of the tear, and him on it
@@ -145,8 +154,8 @@ def band(S,t):
     # leaves of the border near the lens
     fore2(S,t,p)
     S.post.update(vig=.42,vcol=(.24,.20,.40),bloom=.40,paper=.28,sat=1.06)
-def rift_corner(S,t,x,y,r,k):
-    with S.group(keep=True) as g: rift(S,x,y,r*1.15)
+def rift_corner(S,t,x,y,r,k,side=-1.):
+    with S.group(keep=True) as g: rift(S,x,y,r*1.15,side=side)
     if getattr(S,'cpu',0): S.disc(x,y,r,(.85,.8,1.))
     else: S.hm=tear(S,x,y,r,t,.9,11,g)
 ST=[(rnd('sx',i),rnd('sy',i),rnd('ss',i),rnd('sr',i)) for i in range(60)]
@@ -178,7 +187,7 @@ BOX3=(-760,60,1300,760); H3=(-470,-190,300.)
 RIB=[(-470,-170),(-350,-330),(-120,-410),(150,-370),(340,-250),(520,-150),(800,-150),(1250,-330)]
 def quarrel(S,t):
     p=step(t); S.hm=None; z=keys(t,[(9.25,1.62),(10.0,1.56),(10.75,1.0),(11.5,1.03)]); S.camera(keys(t,[(9.25,400),(10.0,430),(10.75,0),(11.5,-20)]),keys(t,[(9.25,-150),(10.0,-120),(10.75,0),(11.5,16)]),0,z); sky(S,0,0,2300,bright=.86)
-    with S.group(keep=True) as g: rift(S,H3[0],H3[1],H3[2]*1.2)
+    with S.group(keep=True) as g: rift(S,H3[0],H3[1],H3[2]*1.2,side=1.); tower_far(S,p,-585,-14,.235,S.project(H3[0],H3[1]),rw=3)
     if getattr(S,'cpu',0): S.disc(*H3,(.85,.8,1.))
     else: S.hm=tear(S,*H3,t,.9,5,g)
     pour(S,S.project(H3[0],H3[1]),900,.40)
@@ -240,14 +249,14 @@ def marotte3(S,t,p,L):
 #        x    jump rot  squash face
 AG=[(690,46,-14,1.05,'worry'),(560,0,-4,.84,'worry'),(545,0,2,.90,'worry'),(420,80,-16,1.07,'concentrate'),(320,0,-4,.86,'shock'),(375,30,22,1.05,'shock'),(445,8,35,.98,'shock'),(500,0,25,.92,'angry'),(505,0,-6,1.02,'angry'),(500,0,3,.84,'angry'),(400,96,-18,1.08,'concentrate'),(250,0,-3,.85,'concentrate')]
 def against(S,t):
-    p=step(t); S.hm=None; n=min(len(AG)-1,int((p-T35)*8+.01)); u=(p-T35); S.camera(keys(t,[(T35,120),(T4,60)],lambda v:v),34,0,1.13); sky(S,60,20,2400,bright=.80,z=200); rift_corner(S,t,-420,-250,700,.8); L=S.project(-420,-250)
-    S.sprite(P+'road_side.png',0,350,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1500,.34); dusk(S,.30); shake(S,t,T35+.625,8,.4)
-    far=[('cock',-960,270),('sheep',-640,320),('cat',-250,336),('wolf',170,340),('dog',760,330)]
+    p=step(t); S.hm=None; n=min(len(AG)-1,int((p-T35)*8+.01)); u=(p-T35); S.camera(keys(t,[(T35,120),(T4,60)],lambda v:v),34,0,1.13); sky(S,60,20,2400,bright=.80,z=200); rift_corner(S,t,-420,-250,700,.8,side=.8); L=S.project(-420,-250); tower_far(S,p,-600,-14,.42,L)
+    S.sprite(P+'road_side.png',0,350,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1500,.34,mask=rm['tex']); dusk(S,.30); shake(S,t,T35+.625,8,.4)
+    far=[('cock',-1000,262),('sheep',-650,300),('cat',-250,336),('wolf',170,340),('dog',760,330)]
     wave(S,p,[(getattr(S,a),x+300*u,ground2(x+300*u)-22,h,dict(pose=dm.beast_walk(p+i*.3,2.),seed=80+i,face='happy' if i%2 else 'calm',**WARM.get(a,{}))) for i,(a,x,h) in enumerate(far)],L,rm,.40,shk=.7,hm=S.hm,amb=(1.02,1.,1.))
     ex=EX0+EXV*u; wave(S,p,[(S.elephant,ex,470,820,dict(pose=add(dm.beast_walk(p,2.),dict(trunk=-6)),face='calm',seed=71,**WARM['elephant']))],L,rm,.46,shk=.7,hm=S.hm,rw=8,off=(18,28),amb=(1.06,1.,.98))
-    x,j,ro,sq,f=AG[n]; gy=496+(14 if n in(6,7,8,9) else 0); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+(-14 if ro>20 else 6),earL=.2*j-6+(16 if ro>20 else 0),earR=-.2*j+6-(16 if ro>20 else 0),thread=18*math.sin(p*7),head=(-.35*ro))
+    gust(S,t,(-420,-250),8,460,1900,84,(0,120),2.8,6); x,j,ro,sq,f=AG[n]; gy=496+(14 if n in(6,7,8,9) else 0); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+(-14 if ro>20 else 6),earL=.2*j-6+(16 if ro>20 else 0),earR=-.2*j+6-(16 if ro>20 else 0),thread=18*math.sin(p*7),head=(-.35*ro))
     wave(S,p,[(S.mar,x,gy-j,770,dict(rot=ro,face=f,squash=sq,pose=q,seed=8))],L,None,0,rw=8,hm=S.hm,off=(16,24),drop=.42,amb=(1.10,1.03,.98))
-    gust(S,t,(-420,-250),8,460,1900,84,(0,120),2.8,6); S.post.update(vig=.42,vcol=(.24,.20,.40),bloom=.40,paper=.28,sat=1.06)
+    S.post.update(vig=.42,vcol=(.24,.20,.40),bloom=.40,paper=.28,sat=1.06)
 EX0,EXV=-390,960.
 # ------------------------------------------------ 13 - 18: the border is eaten; the giant snail
 VP=[(1500,-300),(1200,-190),(900,-60),(560,-20),(200,-70),(-150,0),(-480,-40)]; VM=[(-1350,150),(-700,185),(0,130),(700,185),(1350,150)]
@@ -292,7 +301,7 @@ def giant(S,t,p,L):
     """slides past the lens at one steady speed while the lens falls into the spiral. At t=18.0 the centre would be exactly at (0,0); s11 goes on with x=-VSH*t"""
     S.camera(0,0,0,1); X=VSH*(18.0-t)
     if t>=17.6: S.shake=(0,0); dm.shell_fill(S,3600,x=X,screen=True); return
-    zq=smooth(prog(t,16.3,17.5)); H=1480*(HF/1480)**zq; dx,dy=dm.spiral_offset(H); Y=lerp(150,0,smooth(prog(t,15.9,17.3))); q=smooth(prog(t,16.4,17.3)); a=.8*(1-q)
+    zq=smooth(prog(t,16.3,17.5)); H=1480*(HF/1480)**zq; dx,dy=dm.spiral_offset(H); Y=lerp(300,0,smooth(prog(t,16.4,17.4))); q=smooth(prog(t,16.4,17.3)); a=.5*(1-q)
     S.shake=(S.shake[0]*(1-q),S.shake[1]*(1-q)); ps=dm.snail_crawl(p,1.0,a); ps['shell']=0; ps['foot']=0        # the shell itself does not rock: one steady slide
     wave(S,p,[(S.snail,X-dx,Y-dy,H,dict(pose=ps,face=pick(p,[(0,'us'),(16.375,'blink'),(16.5,'us')]),jitter=.4*(1-q),seed=1))],L,None,0,off=(26,44),drop=.42*(1-.3*q),rw=13,rim=.85*(1-q),wash=.7*(1-q),dark=.26*(1-q),hem=.8*(1-q),amb=(1.,1.,1.))
     k=smooth(prog(t,17.1,17.5))

@@ -18,8 +18,8 @@ def valleys(ss,ts):
     return o
 def render(mode):
     D='out/handover/'; jobs=[]; ex=ThreadPoolExecutor(4); os.makedirs(D+'page_alive',exist_ok=True)
-    if mode=='still': ts=[28.,28.]; k=4000/W; V=valleys(1.5,[28.])*2
-    else: ts=[28.+i/8. for i in range(32)]; k=.8; V=valleys(1,ts)
+    if mode=='still': ts=[X.DUR]*2; k=4000/W; V=valleys(1.5,[X.OLD])*2
+    else: ts=[X.DUR+i/8. for i in range(32)]; k=.8; V=valleys(1,[t-X.DUR+X.OLD for t in ts])
     S=Stage(ss=k,w=W,h=H); X.setup(S); S.v2=None; old=X.valley
     for i,(t,v) in enumerate(zip(ts,V)):
         S.begin(t,(.83,.77,.65)); vt=S._gl.texture((v.shape[1],v.shape[0]),3,np.ascontiguousarray(v[::-1]).tobytes(),alignment=1); X.valley=lambda S,t,p,c,pv,poet=None:(X.pagecam(S,c),S.layer_sprite(vt,0,0,w=1920))

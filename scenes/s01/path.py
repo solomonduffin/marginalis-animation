@@ -97,4 +97,14 @@ def s19(t):
     x,y=pg(X,Y); el=math.radians(spline(t,[(10.95,90),(12.5,70),(14.4,38),(16.4,18),(19.,16.5)])); az=math.radians(spline(t,[(10.95,0),(12.5,8),(14.4,23),(16.4,30.5),(19.,31.5)]))
     k=sm(pr(t,T3,15.8)); tg=(mix(x,.42,k),mix(y,.02,k),mix(H,.27,k)); lv=[1.,1.,1.]+[leaf_t(t,a,d) for a,d in((12.0,1.15),(12.72,1.05),(13.36,1.0),(13.92,1.0))]
     puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.45*puff)*(1-.35*sm(pr(t,18.75,19.0))*(.5+.5*math.sin(t*19)))*(1-smr(a)); lit=1.
-    return dict(az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.5*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.9*sm(pr(t,18.8,OUTAT+.1))*math.sin(t*11),.12*nz(t*1.3,18)),lit=lit,fill=mix(1.,.30,smr(a)),candle_h=.20,ember=mix(2.,14.,smr(a)))
+    return dict(now=t,az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.5*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.9*sm(pr(t,18.8,OUTAT+.1))*math.sin(t*11),.12*nz(t*1.3,18)),lit=lit,fill=mix(1.,.30,smr(a)),candle_h=.20,ember=mix(2.,14.,smr(a)))
+
+# ================================================================ s19 as it is cut now (16 s): 0 to T3N flat over the big light picture, then the 3D frames, SH seconds earlier than their own clock
+SH=4.625; T3N=T3-SH; ZP=.35
+def plate(t=0):
+    """the camera of the big light picture: straight down, a little wider than the widest view"""
+    P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(ZP),target=(*pg(0,40),H)); return P
+VX=[(0,0),(1.,0),(1.5,0),(2.75,-95),(4.5,-70),(5.0,-60),(T3N,0)]; VY=[(0,80),(1.,0),(1.5,0),(2.75,868),(4.5,864),(5.0,856),(T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.5,.363),(2.75,1.13),(4.5,1.22),(5.0,1.21),(T3N,.405)]
+def flat19(t):
+    """out from the page of s18 to the view of s01 at 6 s, down to the foot of the page, out again"""
+    P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(math.exp(spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*pg(spline(t,VX),spline(t,VY)),H)); return P

@@ -41,7 +41,8 @@ for i,(s0,q0,s1,q1,s2,q2) in enumerate([(96,40,190,52,300,40),(120,8,220,-6,330,
 seam=np.zeros((H,W),np.float32); arc=[at(52*math.cos(a)+4,78*math.sin(a)) for a in np.linspace(-1.35,1.35,15)]; stroke(seam,arc,5,9,False); st=np.zeros((H,W),np.float32)
 for a in np.linspace(-1.2,1.2,13): c=at(52*math.cos(a)+4,78*math.sin(a)); e=np.array([c-np.array(pv)]).ravel(); e=e/np.hypot(*e)*10; stroke(st,[c-e,c+e],4,int(a*50)+99,False)
 con=ss(4.2,1.4,np.abs(d+1.5)+(noise(H,W,26,21,2)-.5)*2.4); rgb=mix(rgb,INK*.8,np.clip(ink*.60,0,1)); rgb=mix(rgb,INK*.6,np.clip(blur(seam,.7)*.85,0,1)); rgb=mix(rgb,(.86,.77,.56),np.clip(st*.9,0,1)); rgb=mix(rgb,VEL*(.92+.2*noise(H,W,9,5,2))[...,None],ss(-.5,2.,d)); rgb=mix(rgb,INK*1.15,con*.86*(.62+.5*noise(H,W,30,8,2)))
-button(rgb,A,pv[0]-2,pv[1]-2); wp('armL',rgb,A)
+pin,_=rda('armL'); px_,py_=map(int,PT['armL']['pivot']); q=pin[py_-34:py_+34,px_-34:px_+34]; gy,gx=grid(68,68); pm=ss(26.5,24.,np.hypot(gx-34,gy-34)); sh=np.zeros((H,W),np.float32); cv2.circle(sh,(pv[0]+3,pv[1]+5),25,1.,-1,cv2.LINE_AA); rgb=mix(rgb,INK*.4,blur(sh,5)*.6); y0,x0=pv[1]-34,pv[0]-34; rgb[y0:y0+68,x0:x0+68]=mix(rgb[y0:y0+68,x0:x0+68],q,pm)      # the same gold pin as on the shared puppet
+wp('armL',rgb,A)
 PT['armL'].update(pivot=list(map(float,pv)),at=[80.,178.]); PT['foreL']['at']=list(map(float,el))
 # ---- foreL: the elbow end melts into the upper sleeve ----
 T=100; fr2,fa2=pad(fr,T,0,0,0),pad(fa,T,0,0,0); h,w=fa2.shape; px,py=177,14+T; dd=np.hypot(*(grid(h,w)[::-1]-np.array([172,py]).reshape(2,1,1))); yy,xx=grid(h,w); tx=cv2.remap(blue,xx-172+blue.shape[1]//2,yy-py+300,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
@@ -54,12 +55,13 @@ def cream_fill(rgb,a,m,seed):
     src=rda('armR')[0][92:190,42:118]; t=np.pad(src,((rgb.shape[0],)*2,(rgb.shape[1],)*2,(0,0)),mode='reflect')[rgb.shape[0]-40:][:rgb.shape[0],:rgb.shape[1]]; t=t/np.maximum(blur(t,26),1e-3); ok=((a>.98)&(m<.5)).astype(np.float32); sm=min(30,20+0*seed); t=t*(blur(rgb*ok[...,None],sm)+1e-3*np.array([.84,.66,.42]))/(blur(ok,sm)+1e-3)[...,None]; return mix(rgb,np.clip(t,0,1),blur(m.astype(np.float32),2.2))
 def redmask(rgb): return cv2.dilate(((rgb[...,0]-rgb[...,1]>.30)&(rgb[...,1]<.55)).astype(np.uint8),np.ones((9,9)))
 for n,(jx,jy) in (('armR',(189,373)),('foreR',(65,81))):
-    rgb,a=rda(n); h,w=a.shape; yy,xx=grid(h,w); dj=np.hypot(xx-jx,yy-jy); m=(redmask(rgb)>0)|(dj<64); rgb=cream_fill(rgb,a,m,1)
+    rgb,a=rda(n) if n=='armR' else rda('../../../../out/versions/fool_v1/motley/foreR');      # the sleeve without the shared slit: this one gets its own
+    h,w=a.shape; yy,xx=grid(h,w); dj=np.hypot(xx-jx,yy-jy); m=(redmask(rgb)>0)|(dj<64); rgb=cream_fill(rgb,a,m,1)
     if n=='foreR':
         # the hand comes out of a slit in the hanging sleeve: dark opening, turned-back cuff
         c,s=.45,.89; X,Y=xx-170,yy-178; U,V=X*c+Y*s,-X*s+Y*c; e=np.hypot(U/112,V/90)+(noise(h,w,40,4,2)-.5)*.05; r2=np.hypot((U+4)/96,V/76)+(noise(h,w,30,6,2)-.5)*.05
         rgb=mix(rgb,INK*.5,blur((e<1.12).astype(np.float32),9)*.45); cuff=cream_fill(rgb,a,(e<1.1).astype(np.float32),2)*(1.10-.35*ss(-.2,1,U/112))[...,None]; ang=np.arctan2(V,U); pl=ss(.55,.9,np.abs(np.sin(ang*13+noise(h,w,50,9)*3))); cuff=mix(cuff,INK,pl*.30*ss(.7,1.,e)); rgb=mix(rgb,cuff,ss(1.01,.99,e)); rgb=mix(rgb,INK*.75,ss(.035,.012,np.abs(e-1))*.9); rgb=mix(rgb,INK*.28,ss(1.02,.97,r2)*.94)
-        a=a*np.maximum(ss(60,22,dj),ss(84,122,xx+.10*(yy-81)))      # the elbow end melts into the upper sleeve
+        a=a*np.maximum(np.maximum(ss(60,22,dj),ss(84,122,xx+.10*(yy-81))),ss(128,150,yy))      # the elbow end melts into the upper sleeve
     wp(n,rgb,a)
 rgb,a=rda('handR'); h,w=a.shape; yy,xx=grid(h,w); m=redmask(rgb)>0; m&=(yy<30)|(yy>175); hd=np.hypot((xx-83)/68,(yy-106)/93); hd=np.maximum(hd,0)+(noise(h,w,40,2,2)-.5)*.06; rgb=mix(rgb,(.80,.60,.49),blur(m.astype(np.float32),2)); rgb=mix(rgb,INK,ss(.07,.03,np.abs(hd-.96))*.85); wp('handR',rgb,ss(1.02,.99,hd))
 # ---- cap: neck feathers of the cock and of the hood are one drawing ----

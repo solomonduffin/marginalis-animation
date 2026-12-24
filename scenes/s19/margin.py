@@ -8,7 +8,7 @@ from kit.page import page,hole,rays,leaves,names,_ribbons,resample,A as PA
 from kit.outsider import outsider
 from kit.puppet import mat
 import moves as dm
-GO=3.75; SIT=7.75; DARK=8.40                          # the snail sets off, arrives, the light is out
+GO=.5; SIT=4.375; DARK=4.875                          # the snail sets off, arrives, the light is out
 HX,HY=385.,979.                                      # the last pinhole
 IX,IY=95.,692.                                        # the initial
 def by(x): return 1022-20*np.sin((np.asarray(x,float)+500)/330.)+.000045*(np.asarray(x,float))**2      # the branch
@@ -37,34 +37,33 @@ class Margin:
         else: leaves(S,[q for q in s.rows if -640<q[1]<330 and q[3]>0],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
         # ---- light from the last pinhole, and the snail that sits on it
-        lk=light*pick(p,[(0,1.),(SIT+.25,.75),(SIT+.375,.5),(SIT+.5,.22),(DARK,0.)]); hole(S,HX,HY,15,t,.12,light=(.93,.89,1.) if lk>.05 else None,seed=3,power=max(.05,lk))
+        lk=light*pick(p,[(0,1.),(SIT+.125,.75),(SIT+.25,.5),(SIT+.375,.22),(DARK,0.)]); hole(S,HX,HY,15,t,.12,light=(.93,.89,1.) if lk>.05 else None,seed=3,power=max(.05,lk))
         s.lk=lk; s._snail(p,t); s._fool(p,t); return lk
     def snailx(s,p):
         x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=6; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
     def _snail(s,p,t,only=False):
         S=s.S; x=s.snailx(p); H=208; mv=GO<=p<SIT; rate=6/(SIT-GO)
         pose=dm.snail_crawl(p-GO,rate) if mv else dict(neck=(2*math.sin(p*1.7),0,0),eyeL=6*math.sin(p*2.1),eyeR=-5*math.sin(p*1.6+1),feelL=10*math.sin(p*3),feelR=-9*math.sin(p*2.6))
-        if 3.0<=p<GO: pose=dict(neck=(-7,-14,0),head=(-7,0,0),eyeL=(-14,0,0,1,1.18),eyeR=(-12,0,0,1,1.18))
         if p>=SIT: k=pick(p,[(0,0.),(SIT+.125,-.35),(SIT+.25,.5),(SIT+.375,1.),(DARK,.75),(DARK+.25,.45)]); pose=dict(shell=(0,0,46*max(0,k)),foot=(0,0,0,1.02+.03*k,1-.10*k),neck=(-4*k,0,20*max(0,k)),eyeL=-8*k,eyeR=9*k)
-        face=pick(p,[(0,'happy'),(1.75,'calm'),(3.0,'us'),(3.25,'blink'),(3.375,'calm'),(5.6,'blink'),(5.75,'calm'),(SIT+.25,'asleep'),(DARK+.5,'us'),(DARK+.95,'blink'),(DARK+1.075,'us'),(DARK+1.6,'happy')])
+        face=pick(p,[(0,'happy'),(GO,'calm'),(2.4,'blink'),(2.525,'calm'),(SIT+.25,'asleep'),(DARK+.25,'us'),(DARK+.625,'blink'),(DARK+.75,'us'),(DARK+1.125,'happy')])
         y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40,shadow_off=(4,7),shadow_blur=9,rim=.35)
         M=s.snail.draw(x,y,H,t=t,pose=pose,face=face,flip=True,seed=1,rot=rt,**a)
-        n=pick(p,[(0,5),(1.375,6),(2.375,7),(3.375,8)]); SP=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
+        n=pick(p,[(0,5),(.375,6)]); SP=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
         for i in range(min(n,len(SP))): q=SP[i]; S.sprite_m(s.dab[i%4],M['shell']@mat(q[0],q[1],i*47,.62,.62,130,130),opacity=.96)
         s.M=M; s.sp=SP; return M
     def _fool(s,p,t):
         S=s.S; H=510; a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); go=p>=GO
         # dab: draw back, touch, back. After the snail has left, one more dab at nothing, and a look at the brush
-        TC=[(5,59,23),(11,32,44),(5,32,44),(9,40,38)]; to,AL,FL=3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)
-        for q,c in zip((1.25,2.25,3.25,4.5),TC):
+        TC=[(5,59,23),(11,32,44),(9,40,38)]; to,AL,FL=3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)
+        for q,c in zip((.375,1.625,2.5),TC):
             if q-.375<=p<q: to,AL,FL=c[0]-5,c[1]+13,c[2]+20
             elif q<=p<q+.25: to,AL,FL=c
-        sw=math.sin(p*2.6); arm=pick(p,[(0,None),(4.75,'look'),(5.6,'rest'),(8.75,'up'),(9.5,'rest')])
+        sw=math.sin(p*2.6); arm=pick(p,[(0,None),(2.75,'look'),(3.5,'rest'),(DARK+.25,'up'),(DARK+1.,'rest')])
         if arm: to,AL,FL=dict(look=(-3,58,92),rest=(-3,24,60),up=(-5,105-6*math.sin(p*12),48))[arm]
-        pose=dict(root=(8 if arm is None else 4,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(4.75,-2),(5.0,8),(5.6,3),(8.6,-3)])+2*math.sin(p*1.9),0,0),crest=(pick(p,[(0,0),(3.0,-14),(3.6,-4),(6,4),(DARK,-16),(DARK+.5,0)]),0,0))
-        pose=add(pose,dangle(t,.8)); face=pick(p,[(0,'concentrate'),(1.5,'happy'),(1.875,'concentrate'),(2.5,'happy'),(2.875,'concentrate'),(4.625,'curious'),(5.0,'shock'),(5.5,'happy'),(6.25,'blink'),(6.375,'happy'),(7.0,'wonder'),(DARK+.125,'delight')])
+        pose=dict(root=(8 if arm is None else 4,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(2.75,-2),(3.0,8),(3.5,3),(DARK+.125,-3)])+2*math.sin(p*1.9),0,0),crest=(pick(p,[(0,0),(1.875,-14),(2.5,-4),(3.5,4),(DARK,-16),(DARK+.5,0)]),0,0))
+        pose=add(pose,dangle(t,.8)); face=pick(p,[(0,'concentrate'),(2.625,'curious'),(2.875,'shock'),(3.375,'happy'),(3.875,'blink'),(4.,'happy'),(4.25,'wonder'),(DARK+.125,'delight')])
         M=s.fool.solve(0,0,H,pose,True,0,1.,1.,11,t); hx,hy=s.fool.point(M,'hips',390,455); x0=-505.; y0=float(by(x0))-2
-        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(pick(p,[(0,6),(3.,14),(5.5,8),(DARK,-6),(DARK+.4,8)]),0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face=pick(p,[(0,'happy'),(2.0,'blink'),(2.125,'happy'),(3.1,'curious'),(4.6,'laugh'),(5.7,'happy'),(7.2,'wonder'),(DARK+.25,'delight'),(DARK+1.,'happy')]),flip=True,seed=12,**a)
+        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(pick(p,[(0,6),(2.,14),(3.4,8),(DARK,-6),(DARK+.4,8)]),0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face=pick(p,[(0,'happy'),(1.0,'blink'),(1.125,'happy'),(2.0,'curious'),(2.75,'laugh'),(3.75,'happy'),(4.375,'wonder'),(DARK+.125,'delight'),(DARK+1.,'happy')]),flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap={} ,flip=True,seed=11,**a)
         S.sprite_m(s.brush,M['foreL']@mat(292,432,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
         s.F=M

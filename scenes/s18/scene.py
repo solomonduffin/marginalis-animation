@@ -8,12 +8,19 @@ import numpy as np
 import layout as LY, pagecast as PC, val18 as VA
 from kit.page import thread,leaves,names,frame,PAGE_DY,A as PA
 from kit.outsider import outsider
+from kit.puppet import mat
 from skin import SKIN,Closing
-HX,HY,F=LY.HX,LY.HY,LY.F; DUR=28.
+HX,HY,F=LY.HX,LY.HY,LY.F; DUR=30.; OLD=28.          # OLD: the length on the inner clock, see warp()
 s17=PC._load('s17_scene','scenes/s17/scene.py'); MG=PC._load('s19_margin','scenes/s19/margin.py')
 class NS(VA.NS): pass
 # ================================================================ time table
-POP=.62; LACE=3.0; HEAVE=(5.875,6.25,6.625); SNAP=6.75; DOWN=7.0; AWK=7.75; WOB=9.25; RUN=10.75; END=20.6; PAINT=21.1; FLESH=23.75; SNIFF=24.375; OUT=25.05; REST=26.9
+POP=.62; LACE=3.0; HEAVE=(5.875,6.25,6.625); SNAP=6.75; DOWN=7.0; AWK=7.75; WOB=9.25; RUN=10.75; END=20.6; PAINT=21.1; FLESH=23.125; SNIFF=23.75; OUT=25.45; REST=27.1
+UP=12.5; IN=12.625; LEAP=14.5; SHELL=14.875; SEAT=15.375                 # the choice, in film time: he jumps up, stands in the empty picture, leaps out of it, lands on the snail, sits down in the margin
+_wk=[(-1.,-1.),(11.6,11.6),(12.2,12.05),(14.95,12.5),(15.45,12.8),(18.7,16.9),(19.3,17.1),(21.9,20.2),(22.4,20.36),(22.62,20.62),(32.,30.)]
+_wt=np.arange(-1.,32.,1/240.); _wv=np.interp(_wt,[a for a,_ in _wk],[b for _,b in _wk]); _wh=np.hanning(121); _wh/=_wh.sum(); _wv=np.convolve(np.pad(_wv,60,mode='reflect',reflect_type='odd'),_wh,'valid')
+def warp(t):
+    """film time -> the inner clock of the vine. It nearly stops while he chooses, slows down where the winged heads settle and where the ring closes, and runs exactly 2 s behind from 22.9 to the end"""
+    return float(t) if t<11.25 else float(t)-2. if t>22.95 else float(np.interp(t,_wt,_wv))
 def grow(t):
     """how far round the page the vine has come"""
     p=step(t); return keys(p,[(WOB,.012),(9.75,.0155,lambda u:u),(10.1,.022),(10.5,.030),(RUN,.034),(12.0,.115,lambda u:u*u),(19.6,.93,lambda u:u),(END,1.0,ease_out)])
@@ -24,12 +31,18 @@ W0=(HX-292*F,HY+16*F,1/F); SWAP=16.75            # from here on the foot of the 
 def _ride(V):
     ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*1.06,-590,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
 def camera(S,t):
+    """film time"""
+    if t<=RUN: return camera0(S,t)
+    w=keys(t,[(RUN,(HX-200,HY+62,1.58)),(12.35,(-70,316,.598),smoother),(14.375,(-70,316,.600),lambda u:u),(15.1,(-90,345,.640),smooth),(17.,(-90,345,.640))]); u=smoother(prog(t,14.9,16.7))
+    if u<=0: return w
+    c=camera0(S,warp(t)); return lerp(w[0],c[0],u),lerp(w[1],c[1],u),math.exp(lerp(math.log(w[2]),math.log(c[2]),u))
+def camera0(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.55,W0),(2.5,(HX-90,HY-70,.84),e),(3.6,(HX-120,HY-14,1.16),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(7.0,(HX-100,HY-24,1.10),ease_out),(8.0,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
     else:
         ts,r=S.ride; a=np.array([np.interp(t,ts,r[:,0]),np.interp(t,ts,r[:,1])]); u=smoother(prog(t,RUN,12.3)); c0=np.array([HX-200,HY+62]); z=lerp(math.log(1.58),math.log(.92),u); a=c0*(1-u)+a*u; c=(a[0],a[1],math.exp(z))
         if t>END-.6:
-            u=smoother(prog(t,END-.6,PAINT+.5)); q=keys(t,[(PAINT,(0,-6,.93)),(23.1,(-40,20,1.0),smooth),(24.2,(-150,96,1.36),e),(OUT,(-150,96,1.40),lin),(REST,(0,PAGE_DY,.4655),e),(DUR,(0,PAGE_DY,.4655))]); c=(lerp(c[0],q[0],u),lerp(c[1],q[1],u),math.exp(lerp(math.log(c[2]),math.log(q[2]),u)))
+            u=smoother(prog(t,END-.6,PAINT+.5)); q=keys(t,[(PAINT,(0,-6,.93)),(22.6,(-40,20,1.0),smooth),(23.7,(-150,96,1.36),e),(OUT,(-150,96,1.40),lin),(REST,(0,PAGE_DY,.4655),e),(DUR,(0,PAGE_DY,.4655))]); c=(lerp(c[0],q[0],u),lerp(c[1],q[1],u),math.exp(lerp(math.log(c[2]),math.log(q[2]),u)))
     return c
 def pagecam(S,c): S.camera(c[0],c[1],0,c[2])
 def wcam(S,c): S.camera((c[0]-HX)/F,(c[1]-HY)/F,0,c[2]*F)          # the same view, for things in s17's units
@@ -93,7 +106,12 @@ def foolact(p):
         L=PC.L; q=dict(b['pose']); q.update(SIT); q.update(armR=-30+10*L(p,2),foreR=-30+14*L(p,2,.05),torso=1.5*L(p,1),neck=(pick(p%4,[(0,-7),(1.5,5),(2.75,-3)]),0,6)); u=p%4; e=pick(u,[(0,'left'),(.75,'happy'),(1.5,'right'),(2.625,'closed'),(2.75,'happy')]); br='up'; m=pick(u,[(0,'smile'),(.75,'laugh'),(2.0,'smile'),(2.75,'laugh')]); c=1.+.05*L(p,1)
     d=PC.L(p,1,.1) if p>11.2 else math.sin(p*5); q['earL']=-10+6*d; q['earR']=14-6*d; q['root']=root; return q,dict(eyes=e,brows=br,mouth=m),c,lag,root
 def drawfool(S,t,p,fx):
-    q,sw,c,lag,_=foolact(p); return S.N.F.draw('sit','col',q,t,head='front',c=c,lag=lag,swap=sw,fx=fx,zo=dict(armL=6.5) if p<2.875 else {},x=s17.FX,y=s17.GY)
+    q,sw,c,lag,_=foolact(p); r=step(S.r)
+    if r>=11.5:          # he follows the golden line round the empty middle, then gathers himself
+        q.update(armR=14,foreR=60); q['neck']=pick(r,[(0,(3,0,6)),(11.625,(9,2,2)),(12.25,(-6,0,14))]); q['torso']=pick(r,[(0,0),(11.625,3),(12.25,-9),(12.375,-13)]); q['root']=pick(r,[(0,(0,0,0)),(12.25,(0,0,10)),(12.375,(0,0,18))]); sw=dict(eyes=pick(r,[(0,'left'),(11.75,'up'),(12.25,'down'),(12.375,'closed')]),brows='up',mouth=pick(r,[(0,'smile'),(11.75,'o'),(12.25,'smile')])); c=pick(r,[(0,1.),(11.75,1.2),(12.25,.8)])
+    give=.625<=p<2.875; M=S.N.F.draw('sit','col',q,t,head='front',c=c,lag=lag,swap=sw,fx=fx,zo=dict(armL=6.5) if p<2.875 else {},x=s17.FX,y=s17.GY,hide=('foreR','handR','tasB') if give else ())
+    if give: S.sprite_m('assets/cut/fool/motley/foreR_open.png',M['armR']@mat(189,373,q['foreR']-9,1,1,220,70),**fx)          # the open hand: the gesture the angel made to him
+    return M
 # ================================================================ the Marotte: needle, then surfer, then friend. Page units
 KMP=1156*s17.KM*F
 def marotte(S,t,p,cl):
@@ -141,10 +159,10 @@ def outpath(k,p):
 def crowdface(k,p):
     """the awkward second. Blinks and glances, one at a time"""
     A=dict(oni=[(0,'happy'),(7.0,'shock'),(7.5,'happy'),(8.0,'left'),(8.5,'right'),(9.0,'calm')],cat=[(0,'happy'),(7.,'shock'),(7.5,'calm'),(8.375,'us'),(9.3,'shock')],rabbitA=[(0,'shock'),(3.0,'calm'),(7.,'front_shock'),(7.5,'front_happy'),(8.25,'front'),(8.625,'front_blink'),(8.75,'front'),(9.375,'calm')],rabbitB=[(0,'shock'),(3,'calm'),(8.125,'us'),(8.875,'blink'),(9.0,'us')],worrier=[(0,'shock'),(3.2,'worry'),(6.75,'shut'),(7.5,'peek'),(8.0,'relief'),(8.5,'worry')],giant=[(0,'shock'),(3,'shy'),(7,'shock'),(7.5,'happy'),(8.25,'shy')],sewer=[(0,'happy'),(3.0,'concentrate'),(SNAP,'shock'),(7.5,'happy'),(8.5,'worry')],stocking=[(0,'happy'),(3.0,'effort'),(SNAP,'shock'),(7.5,'happy'),(8.625,'worry')],laundry=[(0,'worry'),(3.,'tired'),(7,'shock'),(7.5,'happy'),(8.375,'tired')],whome=[(0,'shock'),(3,'innocent'),(7,'shock'),(7.5,'happy'),(8.25,'who'),(9.,'innocent')],sulker=[(0,'shock'),(3,'sulk'),(7.,'peek'),(7.5,'sulk')],cock=[(0,'shock'),(3,'calm'),(8.5,'us'),(9.2,'calm')],dog=[(0,'calm'),(8.2,'us'),(8.8,'blink'),(8.95,'us')],green=[(0,'fwd'),(3,'down'),(7.5,'left'),(8.5,'right'),(9.3,'down')],halo=[(0,'fwd'),(3,'down'),(7.6,'right'),(8.4,'blink'),(8.5,'right')]); r=A.get(k); return pick(p,r) if r else 'calm'
-def drawcrowd(S,t,p,which):
+def drawcrowd(S,t,p,which,leave=None):
     C=S.cast; C.M.clear()
     for k,t0,(X,Y) in sorted(CROWD,key=lambda c:c[2][1]):
-        if k not in which or p<t0 or p>=C.T[k]-C.dur[k]: continue
+        if k not in which or p<t0 or (p if leave is None else leave)>=C.T[k]-C.dur[k]: continue
         x,y,r,sq,ins=outpath(k,p); mv=p<t0+.9 or ins; W=PC.WHO[k]; q,_,kw=getattr(C,'p_'+k)(p,False); kw=dict(kw); kw.pop('rot',0); kw.pop('sq',0); fx={**PC.SH,**kw}; fl=(x>HX) if k not in('stocking','sewer') else {'stocking':0,'sewer':0}[k]
         if k in('laundry','worrier','cock','cat','dog','rabbitA','rabbitB'): fl=X>HX
         if k=='whome': fl=1
@@ -163,7 +181,7 @@ def dm_hop(k,p): return PC.dm.hop(p,2.) if k in('rabbitA','rabbitB','cock') else
 def setup(S):
     N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); f.p={('sit','col'):P,('sit','line'):P}; f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
     N.W=s17.World(S); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
-    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg')
+    S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg')
 def PC_pagekit(S):
     from kit import page as KP; return KP._P(S)
 def timing(S):
@@ -174,7 +192,8 @@ def timing(S):
         x,y=W[1],W[2]-W[3]*.4; d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); G=pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+260
         T=when(min(1.,G/V.G))+.35; src=CP[k][1] if k in CP else (rnds(1180,1520,k,'x'),rnds(1000,1120,k,'y')); kind=W[5][0]
         ax,ay=src[0]-W[1],src[1]-W[2]; L=math.hypot(ax,ay); n=max(2,min(8,round(L/230))); C.T[k]=round(T*8)/8.; C.dur[k]=round((min(1.75,.45+L/1500.))*8)/8.; PC.WHO[k]=(*W[:5],(kind,ax,ay,n))
-    C.T['angel']=13.75; C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
+    for k in PC.WHO: C.dur[k]=max(.5,min(C.dur[k],C.T[k]-12.625))
+    C.T['angel']=13.875; C.dur['angel']=1.25; C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
     for i,(x,y,*_) in enumerate(PC.BIRDS): C.T[f'bird{i}']=round(8*(when(min(1.,(g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+420)/V.G))+.9))/8.
     near=lambda x,y: int(np.argmin(np.hypot(V.stem[:260,0]-x,V.stem[:260,1]-y)))
     S.hang=[(q,when(g[near(q[1],q[2])]/V.G)+.25) for q in S.mg.rows if -640<q[1]<330 and q[3]>0]      # what scene 19 hangs on the branch opens as the thread passes
@@ -183,7 +202,8 @@ def skin(S,t,c,fig=None):
     if fig is not None: u['fig']=fig['tex']; u['hasf']=1
     S.shader(SKIN,u)
 def draw(S,t):
-    p=step(t); c=camera(S,t); S.cl=closing(t); N=S.N; V=S.V; C=S.cast
+    """t: film time; the vine, the arrivals and everything after them run on warp(t)"""
+    c=camera(S,t); S.r=t; t=warp(t); p=step(t); S.cl=closing(t); N=S.N; V=S.V; C=S.cast
     a=smooth(prog(t,9.,13.)); S.post.update(paper=lerp(.55,.18,a),vig=.35,bloom=lerp(.35,.55,a),expo=1.,sat=1.,contrast=1.)
     if t>=4.5: pagecam(S,c); S.sprite(S.wood,0,80,w=5200,shadow=0); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30)
     if t<WOB+2: opening(S,t,p,c)
@@ -214,7 +234,7 @@ def opening(S,t,p,c):
     if p<.5: s17.silk(_Silk(N,M),t17,29.,None,m0)
     elif p<RUN-.2 or p<WOB: 
         if mar is not None and p<WOB: pagecam(S,c); S.mm=drawmar(S,t,p,mar); a=S.N.M.point(S.mm,'coil',122,150); a=((a[0]-HX)/F,(a[1]-HY)/F); wcam(S,c); loose(S,t,p,a,h1,h2,e,w)
-    if .75<=t<WOB+2 and t>1.5: pagecam(S,c); u=smoother(prog(t,1.55,3.2)); x,y=lerp(HX+22,HX+222,u),lerp(HY-80,HY-262,u)+9*math.sin(t*1.7); outsider(S,t,x,y-60*math.sin(3.14*u),lerp(7,36,u),open=1.,opacity=lerp(.85,1,u)*(1-prog(t,WOB+1.4,WOB+2)))
+    if .75<=t<WOB+2 and t>1.5: pagecam(S,c); u=smoother(prog(t,1.55,3.2)); x,y=lerp(HX+22,HX+222,u),lerp(HY-80,HY-262,u)+9*math.sin(t*1.7); outsider(S,t-25.,x,y-60*math.sin(3.14*u),lerp(7,36,u),open=1.,opacity=lerp(.85,1,u))
 class _Silk:
     """what s17.silk() wants to find on its stage"""
     def __init__(s,N,M): s.N=N; s.F=N.F; s.F.M=M; s.M=N.M; s.mM=N.mM
@@ -222,6 +242,7 @@ class _Silk:
 def loose(S,t,p,a,h1,h2,e,w):
     mid=lambda q,r,s:((q[0]+r[0])/2,(q[1]+r[1])/2+s)
     if p<LACE: b=pick(p,[(0,0.),(1.75,60.),(1.875,120.),(2.0,170.),(2.75,190.),(2.875,150.)]); n_=mid(a,h1,60-b*1.15); n_=(n_[0]-b*.95,n_[1])          # swings round behind his cap, not across his face
+    if .625<=p<2.875: thread(S,[a,n_,h1,(h1[0]+26,h1[1]+44),(h1[0]+14+8*math.sin(p*9),h1[1]+92)],width=w); return          # his other hand is open, for them
     if p<LACE: thread(S,[a,n_,h1,mid(h1,h2,16),h2,(h2[0]+40,h2[1]-6+6*math.sin(p*9)),(h2[0]+84,h2[1]+10)],width=w); return
     if p<=LACED+.13: thread(S,[e,mid(e,a,18),a],width=w,shadow=.4,fray=False); q=PRK[0]; thread(S,[h1,mid(h1,h2,20),h2,mid(h2,S.C.fwd(q,S.cl),34*(p<3.6)),S.C.fwd(q,S.cl)],width=w,fray=False); return
     s=S.C.fwd(PRK[-1],S.cl)
@@ -236,17 +257,17 @@ def sprout(S,t,p):
     ex,ey=P[-1]
     if p<RUN+.375: ex,ey,ea=thread(S,[s,tuple(st[4])]+[tuple(v) for v in st[7:]]+[tuple(v) for v in P[1:]],width=10.5,shadow=.42,lift=1+2*A,fray=p<9.95,smoothing=True)
     N=names('leaf'); d=math.degrees(an); mid=P[17]
-    g=lambda t0:pick(p,[(0,0.),(t0,.45),(t0+.125,1.18),(t0+.25,.94),(t0+.375,1.)]); rows=[]; sw=3*math.sin(p*5)
+    away=1-ramp(step(S.r),UP,UP+.25); g=lambda t0:away*pick(p,[(0,0.),(t0,.45),(t0+.125,1.18),(t0+.25,.94),(t0+.375,1.)]); rows=[]; sw=3*math.sin(p*5)
     if g(9.95): rows.append((N[LEAF[0]],ex,ey,d+6+sw+(16 if p<10.07 else 0),150*g(9.95)))
     if g(10.3): rows.append((N[LEAF[1]],mid[0],mid[1],-28-sw,120*g(10.3),True))
     if g(10.5): rows.append((names('bud')[0],P[9][0],P[9][1],-128+sw,64*g(10.5)))
     if rows: leaves(S,rows,shadow=.4,glint=.4)
 LEAF=(2,3); TAU=2*math.pi
 def later(S,t,p,c):
-    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=grow(t); pv=prog(t,20.7,23.7)
+    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=grow(t); pv=prog(t,20.6,23.1)
     if t>=WOB+2: skin(S,t,c)
     if pv>0: valley(S,t,p,c,pv); pagecam(S,c)
-    frame(S,0,0,1,k=ramp(p,12.4,16.5)); wig=0
+    frame(S,0,0,1,k=ramp(step(S.r),11.3,12.45)); seated=S.r>=SEAT
     if p>=RUN: V.draw(k,red=900.,glint=.55,shadow=.12)
     s=S.C.fwd(PRK[-1],S.cl); wcam(S,c)
     if t>=WOB+2: stitches(S,t,S.cl)
@@ -254,26 +275,55 @@ def later(S,t,p,c):
     if p>=RUN: seam(S)
     pagecam(S,c)
     if t>=WOB+2:
-        if t<SWAP: wcam(S,c); drawfool(S,t,p,dict(shadow=.40,shadow_off=(4,6),shadow_blur=9,rim=.25)); pagecam(S,c)
-        drawcrowd(S,t,p,list(CP))
+        if step(S.r)<UP: wcam(S,c); drawfool(S,t,p,dict(shadow=.40,shadow_off=(4,6),shadow_blur=9,rim=.25)); pagecam(S,c)
+        drawcrowd(S,S.r,step(S.r),list(CP),leave=p)
     C.draw(S,t,p=p) if t>=WOB+1 else None
-    if RUN<=p<SWAP:
+    if p>=RUN and not seated:
         rows=[(q[0],q[1],q[2],q[3]+14*(1-u)*math.sin(p*20),q[4]*back_out(u),*q[5:]) for q,T0 in S.hang for u in[clamp((p-T0)/.5)] if u>0]
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
-    if t>=SWAP: S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-DUR,veil=0.); S.mg.lk*=smooth(prog(t,25.7,27.3)); S.mg.glow(t-DUR)          # the pinhole of scene 19 only starts to shine when we step back
+    if not seated and t>=WOB+2: choice(S,t,S.r)
+    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.); S.mg.lk*=smooth(prog(t,25.7,27.3)); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
     m=marotte(S,t,p,S.cl)
     if m and p<RUN: drawmar(S,t,p,m)
-    if p<SWAP: sprout(S,t,p)
+    if p<13.: sprout(S,t,p)
     if m and p>=RUN: drawmar(S,t,p,m)
+BIG=960.; SMALL=510.
+class LookUp:
+    """scene 19's Fool, but in the last wide shot he looks up at the picture for a moment"""
+    def __init__(s,P,t): s.P=P; s.p=step(t); s.on=25.75<=s.p<27.375
+    def __getattr__(s,k): return getattr(s.P,k)
+    def draw(s,x,y,h,pose=None,face='calm',swap=None,**k):
+        if s.on: pose={**pose,'head':(pick(s.p,[(0,8),(25.875,17),(26.0,14)])+1.5*math.sin(s.p*1.9),0,0),'crest':-12.,'torso':(-3,0,0)}; face=pick(s.p,[(0,'wonder'),(26.5,'blink'),(26.625,'happy')]); swap=dict(eyes='up') if face=='wonder' else {}
+        return s.P.draw(x,y,h,pose=pose,face=face,swap=swap or {},**k)
+def snail(S,r,k):
+    """the snail of scene 19 on the same spot, before it is his. k: pressed down by somebody landing on it"""
+    g=S.mg; x=-205.; by=lambda v:float(LY.by(v)); p=step(r)
+    M=g.snail.draw(x,by(x)+7,208,t=r,pose=dict(shell=(0,0,46*k),foot=(0,0,0,1.02+.03*k,1-.10*k),neck=(pick(p,[(0,0),(12.875,-9),(14.875,4)])+2*math.sin(p*1.7),0,20*k),eyeL=6*math.sin(p*2.1),eyeR=-5*math.sin(p*1.6+1),feelL=10*math.sin(p*3),feelR=-9*math.sin(p*2.6)),face=pick(p,[(0,'calm'),(12.875,'us'),(13.25,'calm'),(13.625,'blink'),(13.75,'calm'),(14.125,'happy'),(SHELL,'shock'),(SHELL+.25,'happy')]),flip=True,seed=1,rot=math.degrees(math.atan2(by(x+60)-by(x-60),120))*.8,shadow=.40,shadow_off=(4,7),shadow_blur=9,rim=.35)
+    for i,q in enumerate([(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590)]): S.sprite_m(g.dab[i%4],M['shell']@mat(q[0],q[1],i*47,.62,.62,130,130),opacity=.96)
+def choice(S,t,r):
+    """film time r. The golden line has closed round the empty middle. He jumps up into it: the best place on the page is his. He shows himself. Nobody and nothing there. Then he looks over the line at the snail, leaps out, gets as small as the others, and has a place"""
+    p=step(r); x0,y0=HX+222,HY-262; u=smoother(prog(r,13.6,14.8)); g=pick(p,[(0,0.),(14.625,.5),(14.75,1.12),(14.875,.96),(15.,1.)])
+    if g>0: S.sprite(S.mg.ini,95.,692.,w=248*g,shadow=.35,shadow_off=(3,5),shadow_blur=8)
+    if p>=UP: snail(S,r,pick(p,[(0,0.),(SHELL,1.),(SHELL+.125,-.2),(SHELL+.25,.1),(SHELL+.375,.5),(SHELL+.5,0.)]))
+    if p>=UP:
+        K=lambda *rows:pick(p,list(rows)); b=int(p*8)%2
+        x,y,H,ro,sq=K((0,(-75,690,1040,-7,1.10)),(IN,(-30,518,BIG,0,.84)),(12.75,(-30,518,BIG,0,1.05)),(12.875,(-30,518,BIG,0,1.)),(14.25,(-30,520,BIG,2,.93)),(14.375,(-34,524,BIG,4,.82)),(LEAP,(-66,330,840,-8,1.10)),(14.625,(-120,330,700,-12,1.06)),(14.75,(-172,560,590,-5,1.06)),(SHELL,(-215,834,SMALL,3,.78)),(15.0,(-215,830,SMALL,-3,1.06)),(15.125,(-215,830,SMALL,0,1.)),(15.25,(-372,850,SMALL,-10,1.08)))
+        aL,fL,aR,fR=K((0,(70,40,-70,-40)),(IN,(40,20,-40,-20)),(12.875,(18,14,-18,-14)),(13.125,(-6,-10,6,10)),(13.25,(98,30,-98,-30)),(13.375,(88,44,-88,-44)),(13.75,(52,20,-52,-20)),(13.875,(16,6,-16,-6)),(14.375,(-14,-10,14,10)),(LEAP,(104,26,-104,-26)),(SHELL,(74,50,-74,-50)),(15.0,(94,34,-94,-34)),(15.25,(100,20,-60,-20)))
+        lL,sL,lR,sR=K((0,(34,-52,20,-44)),(IN,(10,-18,-8,-14)),(12.75,(0,0,0,0)),(14.25,(8,-14,-6,-12)),(14.375,(20,-34,8,-30)),(LEAP,(38,-60,-22,-40)),(SHELL,(24,-40,10,-36)),(15.0,(3,-4,-3,-4)),(15.25,(44,-50,20,-40)))
+        hd=K((0,6),(IN,-4),(12.875,12),(13.125,2),(13.25,15),(13.75,4),(13.875,-2),(14.0,-15),(14.375,-9),(LEAP,8),(SHELL,-6),(15.0,8)); to=K((0,0),(IN,-6),(12.75,2),(13.125,-5),(13.25,5),(13.75,0),(14.0,-7),(14.375,-13),(LEAP,3),(SHELL,-8),(15.0,3))
+        q=dict(torso=(to,0,0),head=(hd,0,0),armL=(aL+3*b,0,0),armR=(aR-3*b,0,0),foreLo=(fL,0,0),foreRo=(fR,0,0),legL=(lL,0,0),shinL=(sL,0,0),legR=(lR,0,0),shinR=(sR,0,0),crest=K((0,-14),(12.875,10),(13.25,16),(13.75,-6),(14.0,-16),(LEAP,14),(15.0,6)))
+        fc=K((0,'happy'),(IN,'shock'),(12.875,'wonder'),(13.125,'blink'),(13.25,'delight'),(13.75,'calm'),(14.0,'curious'),(14.25,'happy'),(LEAP,'laugh'),(SHELL,'shock'),(15.0,'delight')); sw=K((0,{}),(12.875,dict(eyes='up')),(13.,dict(eyes='left')),(13.125,{}),(13.625,dict(eyes='right')),(13.75,dict(eyes='left',mouth='flat')),(13.875,dict(eyes='right',mouth='flat',brows='sad')),(14.0,dict(eyes='down')),(14.25,{}))
+        S.mgfool.draw(x,y,H,t=r,pose=add(q,dangle(r,.9)),face=fc,swap=sw,show=('openL','openR'),flip=True,seed=11,rot=ro,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
+    outsider(S,t-25.,lerp(x0,95.,u),lerp(y0,692.,u)+9*math.sin(t*1.7)*(1-u)-70*math.sin(3.14*u),lerp(36,56,u),open=1.)
 def seam(S):
     """the bit of thread from the last stitch to the foot of the vine. s17's units"""
     V=S.V; s=S.C.fwd(PRK[-1],S.cl); st=(V.stem[0]-[HX,HY])/F; thread(S,[s,((s[0]+st[0])/2,s[1]+10),tuple(st),tuple((V.stem[4]-[HX,HY])/F)],width=10.5,shadow=.42,fray=False)
 def fullpage(S,t,margin=True,c=(0.,float(PAGE_DY),1.)):
-    """the finished page alone, for handover.py and for anybody who wants it alive: all movements loop in 4 seconds"""
-    p=step(t); S.cl=closing(20.); S.cast.T.update({k:-99. for k in S.cast.T}); pagecam(S,c); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=0); skin(S,28.,c); pagecam(S,c); frame(S,0,0,1); valley(S,t,p,c,1.,(1.,.3)); pagecam(S,c); S.V.draw(1.,red=900.,glint=.55,shadow=.12); wcam(S,c); stitches(S,28.,S.cl); seam(S); pagecam(S,c); S.cast.draw(S,t,p=p)
-    if margin: S.mg.mar=S.mgmar; S.mg.draw(0.,veil=0.); S.mg.glow(0.)
+    """the finished page alone, for handover.py and for anybody who wants it alive: all movements loop in 4 seconds. t goes on from the end of the scene: DUR+0, DUR+1/8 ..."""
+    t=t-(DUR-OLD); p=step(t); S.cl=closing(20.); S.cast.T.update({k:-99. for k in S.cast.T}); pagecam(S,c); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=0); skin(S,28.,c); pagecam(S,c); frame(S,0,0,1); valley(S,t,p,c,1.,(1.,.3)); pagecam(S,c); S.V.draw(1.,red=900.,glint=.55,shadow=.12); wcam(S,c); stitches(S,28.,S.cl); seam(S); pagecam(S,c); S.cast.draw(S,t,p=p)
+    if margin: S.mg.mar=S.mgmar; S.mg.fool=getattr(S,'mgfool',S.mg.fool); S.mg.draw(0.,veil=0.); S.mg.glow(0.)
 def valley(S,t,p,c,pv,poet=None):
-    k,u=poet or (ramp(p,FLESH-.125,FLESH+.75),keys(p,[(SNIFF,0),(SNIFF+.125,-.25),(SNIFF+.375,1.),(SNIFF+1.,1.08),(SNIFF+1.375,.3)]))
+    k,u=poet or (ramp(p,FLESH-.125,FLESH+.75),keys(p,[(SNIFF,0),(SNIFF+.125,-.25),(SNIFF+.375,1.),(SNIFF+1.,1.08),(SNIFF+1.375,.35)]))
     with S.group(keep=True) as g: VA.draw(S.v2,t,VA.acts(S.v2,k,u))
     if pv<1:
         with S.group(keep=True) as h: S.shader(PAINTIN,dict(pic=g['tex'],tau=pv))

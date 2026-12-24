@@ -1,0 +1,3 @@
+[queue] s08 final: waiting for gpu, 14 in line
+[queue] s08 final: waiting for gpu, 14 in line
+[queue] s08 final: waiting for gpu, 13 in line

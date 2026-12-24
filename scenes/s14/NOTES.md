@@ -18,7 +18,7 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - The hands of the Looker are solved so that the real fingertip touches the real tower (`chk.py` prints the distance).
 - In the joke the background loses its inks (haze closes in), so that the face, the finger and the tower are alone.
 - The far gods look at the little tower too.
-- The world drains to blue and dissolves behind the pale sphere; the last frame holds the sphere and an empty blue sky only. From 18.8 that sky settles into the colours scene 15 opens with (measured on its preview of 20:37; `calm` in `sky.glsl`). If the opening sky of s15 changes, change k0-k4 there.
+- The world drains to blue and dissolves behind the pale sphere; the last frame holds the sphere and an empty blue sky only. Scene 15 opens on a copy of this sky (`SKY14` in its `scene.py`) and dissolves it itself, so do not change the last sky here (`calm` in `sky.glsl` stays 0).
 
 ## Sound cues (seconds in the scene)
 - 0.00 cut on the sun (held still until 0.7), then the view draws back 0.5-5.2: one endless low note, wind from below.

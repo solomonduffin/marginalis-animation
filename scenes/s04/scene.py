@@ -124,6 +124,7 @@ def drawing_compass(t):
     A,B=legs(OPEN); ch=math.degrees(math.atan2(*(B-A)[::-1])); f0=math.degrees(math.atan2(TY-RC[1],TX-RC[0])); r0=f0-ch
     if t<T_PEN[0]:
         u=pick(step(t),[(8.5,.03),(8.625,.16),(8.75,.62),(8.875,1.)]); op=OPEN*u; _,B=legs(op); r=lerp(CROT,r0,u); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,op
+    if t>=T_PEN[1]: r=r0+80*ramp(t,10.4,10.7); J=np.array([TX,TY])-turn(B,r); return J[0],J[1],r,OPEN      # done: it lifts the middle leg out and leans on the stone
     r=r0-360*pen(t); J=np.array(RC)-turn(A,r); return J[0],J[1],r,OPEN
 # ---- the Fool ----
 FH=184.
@@ -250,7 +251,7 @@ def stage(S,t,actor=True):
             mm=lamp(S,CJ[0]-20,CJ[1]-70,60) if t<9.5 else lamp(S,RC[0],RC[1]+20,RR*1.2,pw=1.)
             k2={a:b for a,b in k.items() if not a.startswith('shadow') and a!='rim'}; S.fool.draw(x,y,FH,tint=tuple((.42*kg if t<9.5 else .05)*g for g in GOLD),blend='add',mask=mm,**k2)
     if 10.875<=t<11.5:          # it comes to the open hand, two poses after the stick has gone
-        u=smooth(prog(step(t),10.75,11.5)); M0=S.fool.point(M,'foreR',172,184); jx,jy,jr,op=drawing_compass(10.8); compass(S,lerp(jx,M0[0],u),lerp(jy,M0[1]-10,u)-16*sin(pi*u),lerp(CL,64,u),jr+(396-jr)*u,t,op=op*(1-u),tint=(1.35,1.10,.74),gild=.35,emit=.35,shadow=.4)
+        u=smooth(prog(step(t),10.75,11.5)); M0=S.fool.point(M,'foreR',172,184); jx,jy,jr,op=drawing_compass(10.8); compass(S,lerp(jx,M0[0],u),lerp(jy,M0[1]-10,u)-16*sin(pi*u),lerp(CL,64,u),jr+(270-jr)*u,t,op=op*(1-u),tint=(1.35,1.10,.74),gild=.35,emit=.35,shadow=.4)
     if t>=10.625 and t<12.25:
         _,(mx,my),r=fall(t); marotte(S,t,mx,my,r,h=lerp(110,178,prog(step(t),10.625,11.0)),z=-90*prog(step(t),10.625,11.0),gain=1.1,rim=.2)
     elif t>=12.25: marotte(S,t,-330,462,96,face='worry')
@@ -293,7 +294,7 @@ def medium(S,t):
     S.shader('vec4 image(vec2 p){ float d=smoothstep(-.1,-1.05,p.y)*.75+smoothstep(.9,1.9,abs(p.x-.1))*.55; return vec4(.004,.014,.018,clamp(d,0.,.92)); }',{})
     S.camera(x=-6*u,y=0,z=20*u); H=2150; f=dict(st); [f.pop(q) for q in('x','y','flat','flip')]; pose=dict(f.pop('pose'),armL=-6 if p<3.5 else 12,foreL=14 if p<3.5 else 26); bob={2.625:-14,2.75:4}.get(p,0) if p<2.875 else 0
     kw=dict(t=t,pose=pose,flip=True,seed=4,show=('marotte',),shadow=.5,shadow_blur=26,shadow_off=(14,16),rim=.16,**f); X=-420+(-40 if p<2.75 else 0); Y=2040+bob
-    S.fool.draw(X,Y,H,tint=(.92*1.05,1.10*1.05,1.10*1.05),**kw); mm=lamp(S,640,-160,560); [kw.pop(q) for q in('shadow','shadow_blur','shadow_off','rim')]; S.fool.draw(X,Y,H,tint=tuple(.62*g for g in GOLD),blend='add',mask=mm,**kw)
+    S.fool.draw(X,Y,H,tint=(.70,.86,.88),**kw); mm=lamp(S,640,-160,560); [kw.pop(q) for q in('shadow','shadow_blur','shadow_off','rim')]; S.fool.draw(X,Y,H,tint=tuple(.50*g for g in GOLD),blend='add',mask=mm,**kw)
 def floor_shot(S,t):
     """the Marotte on the floor, close; far above, the ring"""
     S.camera(x=-150,y=34,z=60+30*(t-11.9)); S.floor=1; stage_back(S,t); S.floor=0; p=step(t)
@@ -320,7 +321,7 @@ def close(S,t):
     pose=add(dict(torso=-3+q[3],head=hd+3,armL=132+q[0]+br,foreL=-20,armR=-104+q[1]-br,foreR=-20,h_compass=50+(0 if not mad else 9*(1 if int(p*8)%2 else -1)),root=(0,0,q[2])),{} if mad else dangle(p,.9)); pose['crest']=cr
     S.fool.draw(hx,hy,H,t=15. if mad else t,pose=pose,swap={'eyes':e,'brows':b,'mouth':mo},parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.18,seed=4,show=('compass',))
     if OUT0<=t<OUT1:
-        u=(t-OUT0)/(OUT1-OUT0); o=smooth(prog(u,0,.25))*(1-smooth(prog(u,.75,1.))); S.points([[OX,OY],[OX,OY]],[[760,760],[430,430]],[(.16*o,.07*o,.32*o,1),(.26*o,.16*o,.58*o,1)],blend='add'); outsider(S,t*1.7,OX,OY,128,open=o)
+        u=(t-OUT0)/(OUT1-OUT0); o=smooth(prog(u,0,.25))*(1-smooth(prog(u,.75,1.))); S.points([[OX,OY],[OX,OY]],[[430,430],[300,300]],[(.16*o,.07*o,.32*o,1),(.26*o,.16*o,.58*o,1)],blend='add'); outsider(S,t*1.7,OX,OY,128,open=o)
 OUT0,OUT1,OX,OY=16.125,16.708,700,338
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')

@@ -3,11 +3,11 @@
 **Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books walks past on its own strip of its own paper. At 12.0 they stop, at 12.25 they all turn round together, and we see what no reader sees: the blank backs of the cut-outs. Only the Fool, the Marotte and the sun keep their colour. Then the Universal Form unfolds, smooth and slow, and we fly into the night in its breast, at the side of its heart.
 
 ## Sources (all "use": film)
-- The Form: `vishvarupa_mia` (Minneapolis Institute of Art). Cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py` into 26 arms, 50-odd faces, 13 pieces of crown, body. Nothing in it is redrawn; the brown strands turn to lapis, that is all. The rings behind repeat its own arms.
+- The Form: `vishvarupa_mia` (Minneapolis Institute of Art). Cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py` into 26 arms, 50-odd faces, 13 pieces of crown, body. Faces, arms and crown are the painter's own pixels. What is NOT in the painting: the black back of one round shield is painted in where two hands hid it; the brown strands turn to lapis with stars; the rings of arms behind repeat its own arms, somewhat longer; the blue ground is rebuilt from patches of its ground; the gold rays are drawn by `bake_sky.py`.
 - Night parade: `night_parade_mia` (silk, strip, four extra demons) and the cast puppets of docs/cast/world.md.
 - Book strip and folded book: `nuttall_75`, the cast screenfold (Codex Borgia).
 - Front strips: `w659_archangel_michael` (Walters W.659, CC BY-NC-SA, credit Walters Art Museum), `w838_canon_table_birds` (Walters W.838).
-- Tower: `babel_weltchronik_tall`. Rabbits: Walters W.102. Opening picture: s11's own last frame, baked without its finish (`last11.py`).
+- Tower: `babel_weltchronik_tall`. Rabbits: Walters W.102. Opening picture: the finished last frame of `out/scenes/s11.mp4` (`last11.py`).
 - Looked at, not used on screen: `vishvarupa_bilaspur`. One hand, one style.
 
 ## Sound cues (seconds)
@@ -40,6 +40,8 @@
 - 1.5 to 4.7: the parade is charming but plain; the upper half of the silk is empty on purpose.
 - 15.5 to 16.0: the Fool stands for a moment in front of the rising faces.
 - The arms of the outer rings are the painted arms again, so a patient eye will find repeats.
+- 14.9 to 17.5: the faces unfold faster than the script's "slowly"; that is the price of the pause at 17.6.
+- 19.2 to 19.5: the square-cut shoulders of the first arms show at the sides of the body.
 
 ## If a neighbour changes
 - s11's last frame: run `last11.py` (it takes the last frame out of `out/scenes/s11.mp4`, no GPU), then render s12 again.

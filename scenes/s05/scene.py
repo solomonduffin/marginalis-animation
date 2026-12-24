@@ -82,7 +82,7 @@ def town(S,t):
     HZ=(.62,.74,.86); [S.sprite(S.far,k*1056+140,486,w=1600,anchor=(.5,1),z=1900,flat=.34,flatcol=(.13,.27,.55),bright=.9,crop=(.17,0,.83,1),flip=k%2==1) for k in(-1,0,1)]
     k=dict(shadow=.40,shadow_blur=16,shadow_off=(9,9),z=420)
     S.sprite(S.p_tree,960,340,h=430,anchor=(.5,1),flip=True,wave=(2.5,170,p*1.7,1),wave_pin='bottom',**{**k,'z':800})
-    c=t>=CUT; S.sprite(S.p_tree,-700,344,h=330,anchor=(.5,1),flip=True,wave=(2.2,150,p*1.8,1),wave_pin='bottom',**{**k,'z':425}) if c else None; S.sprite(S.p_chapel,-545 if c else -430,330,h=560,anchor=(.5,1),**k); c or S.sprite(S.p_tree,-272,344,h=350,anchor=(.5,1),wave=(2.2,150,p*1.8,1),wave_pin='bottom',**{**k,'z':415}); S.sprite(S.p_hut,-905,346,h=430,anchor=(.5,1),**k);
+    c=t>=CUT; S.sprite(S.p_chapel,-545 if c else -430,330,h=560,anchor=(.5,1),**k); S.sprite(S.p_tree,-476 if c else -272,344,h=350,anchor=(.5,1),wave=(2.2,150,p*1.8,1),wave_pin='bottom',**{**k,'z':415}); S.sprite(S.p_hut,-905,346,h=430,anchor=(.5,1),**k);
     S.sprite(S.c_palace,515,346,h=640,anchor=(.5,1),crop=(0,0,1,.935),**k); S.sprite(S.p_hut,2330,350,h=440,anchor=(.5,1),flip=True,**k);
     bunting(S,t)
     S.sprite(S.p_ground,500,258,w=4700,anchor=(.5,0),z=230)
@@ -163,7 +163,7 @@ def fool_state(t):
     # on the tub, over all of them
     base=BASE; br=1.2*sin(p*1.6)*(CUT+.3<p<15.4)
     DOWN=dict(crown=(7,14,446)); L=dict(eyes='left')
-    F=[(CUT,'power',VPOSE,{'mouth':'grin'}),(10.75,'delight',dict(armL=96,foreL=10,armR=-40,foreR=-30,head=3,torso=3),None),(11.125,'happy',dict(armL=24,foreL=40,head=-2),L),(11.625,'wonder',dict(armL=30,foreL=66,head=-15,torso=-5,crest=-16),{'eyes':'left','brows':'up','mouth':'o'}),
+    F=[(CUT,'power',VPOSE,{'mouth':'grin'}),(10.75,'delight',dict(armL=138,foreL=-8,armR=-2,foreR=-34,head=6,torso=6,legL=22,shinL=-14),None),(11.125,'happy',dict(armL=24,foreL=40,head=-2),L),(11.625,'wonder',dict(armL=30,foreL=66,head=-15,torso=-5,crest=-16),{'eyes':'left','brows':'up','mouth':'o'}),
        (12.625,'calm',dict(armL=26,foreL=60,head=8,torso=1,crest=14),{'eyes':'fwd','brows':'flat','mouth':'flat'}),(13.125,'calm',dict(armL=26,foreL=60,head=7,torso=1,crest=14),{'eyes':'closed','brows':'flat','mouth':'flat'}),(13.25,'calm',dict(armL=26,foreL=60,head=-14,torso=-4,crest=-16),{'eyes':'left','brows':'flat','mouth':'flat'}),
        (13.75,'curious',dict(armL=62,foreL=2,head=-13,torso=-7,crest=-16),{'eyes':'left','brows':'up','mouth':'smirk'}),(14.0,'delight',dict(armL=74,foreL=-6,armR=0,head=-14,torso=14,crest=-16),L),(14.125,'power',dict(armL=164,foreL=8,armR=0,head=3,torso=1),{'eyes':'up'}),
        # it is too big for him: it drops over his eyes. He stands quite still. Then he likes it

@@ -119,7 +119,7 @@ def poet():
     col=border([PD+f for f in('head.png','torso.png')]); T=strip(load(PD+'torso.png'),col,18); T[:40,:0]=0; hh,ww=T.shape[:2]; Yy,Xx=np.mgrid[0:hh,0:ww].astype(np.float32); PIV=(345.,700.); d=np.hypot(Xx-PIV[0],Yy-PIV[1]); T[530:620,20:75]=0; tf=pre(T); up=np.maximum((Yy<PIV[1]).astype(np.float32),ss(238,214,d)); ch=tf*up[...,None]; sk=tf*np.maximum((Yy>PIV[1]-1),(d<232)).astype(np.float32)[...,None]
     A=strip(load(PD+'armL.png'),col,18); af=pre(A); y,x=np.mgrid[0:A.shape[0],0:A.shape[1]].astype(np.float32); af=af*ss(352,322,x+.12*np.abs(y-190))[...,None]; ar=af[:,::-1].copy(); R=load(PD+'foreR.png'); R=strip(R,col,18); pm=np.zeros(R.shape[:2],np.uint8); cv2.fillPoly(pm,[np.array([(36,48),(60,41),(100,40),(128,42),(150,45),(176,24),(196,24),(210,60),(207,100),(188,150),(152,190),(128,236),(70,238),(36,212),(48,178),(62,150),(38,112)])],255); fr=pre(R)*cv2.GaussianBlur(cv2.erode(pm,np.ones((5,5),np.uint8)).astype(np.float32)/255,(0,0),3)[...,None]; fist=np.zeros(R.shape[:2],np.uint8); cv2.fillPoly(fist,[np.array([(36,50),(62,42),(98,46),(112,62),(100,96),(74,112),(44,108)])],255); fs=pre(R)*cv2.GaussianBlur(fist.astype(np.float32)/255,(0,0),1.2)[...,None]
     hm=np.zeros(A.shape[:2],np.uint8); cv2.fillPoly(hm,[np.array([(0,300),(70,250),(112,262),(128,300),(80,400),(0,400)])],255); hf=(af*cv2.GaussianBlur(hm.astype(np.float32)/255,(0,0),1.5)[...,None])[:,::-1].copy()
-    au=ar*(ss(300,235,np.hypot((x-95)*1.25,y-40)))[...,None]; LL,LR=[pre(strip(load(PD+f'leg{s}.png'),col,18)) for s in 'LR']; F=faces(); K=.92; W_,H_=1900,1950; OX,OY=700.,1790.; Pk=np.zeros((230,330,4),np.float32); cv2.ellipse(Pk,(146,72),(100,70),0,0,360,(.19,.125,.10,1.),-1,cv2.LINE_AA); Pk=cv2.GaussianBlur(Pk,(0,0),2.); Pk[...,:3]*=(.8+.4*cv2.GaussianBlur(np.random.default_rng(5).random((230,330)).astype(np.float32),(0,0),2.2))[...,None]
+    au=ar*(ss(300,235,np.hypot((x-95)*1.25,y-40)))[...,None]; LL,LR=[pre(strip(load(PD+f'leg{s}.png'),col,18)) for s in 'LR']; F=faces(); K=.92; W_,H_=2200,1950; OX,OY=1000.,1790.; Pk=np.zeros((230,330,4),np.float32); cv2.ellipse(Pk,(146,72),(100,70),0,0,360,(.19,.125,.10,1.),-1,cv2.LINE_AA); Pk=cv2.GaussianBlur(Pk,(0,0),2.); Pk[...,:3]*=(.8+.4*cv2.GaussianBlur(np.random.default_rng(5).random((230,330)).astype(np.float32),(0,0),2.2))[...,None]
     def one(name,bend=0,dy=0,dx=0,rot=0,head=0,armL=0,armF=None,foreR=None,face='down',lL=0,lR=0,hL=0,hR=0,g=False,hx=0,hy=0,**kw):
         C=Cv(W_,H_); B=np.array([[K,0,OX-378*K],[0,K,OY-1383*K],[0,0,1.]]); q=lambda im,M,sh=.40,s=1.:C.over(C.warp(im,M,K*s),sh)
         q(LL,B@mat(233,1118+hL,lL,1,1,154,63),0); q(LR,B@mat(553,1113+hR,lR,1,1,79,63),0)
@@ -150,12 +150,12 @@ def tube(w,h,P,wd,tex,ink=(.20,.06,.05),st=6.,v0=0.,vs=1.,melt=False):
     """cloth swept along a curve: P points (canvas px), wd widths; tex RGBA uint8, u across, v along"""
     P=np.array(P,float); t=np.linspace(0,1,60); b=((1-t)**2)[:,None]*P[0]+(2*t*(1-t))[:,None]*P[1]+(t*t)[:,None]*P[2]; d=np.gradient(b,axis=0); n=np.stack([-d[:,1],d[:,0]],1); n/=np.linalg.norm(n,axis=1)[:,None]; ww=np.interp(t,np.linspace(0,1,len(wd)),wd)[:,None]/2; L,R=b+n*ww,b-n*ww; ln=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(b,axis=0),axis=1))]); buf=np.zeros((int(h),int(w),4),np.uint8); s=skia.Surface(buf,colorType=skia.kRGBA_8888_ColorType); c=s.getCanvas(); im=skia.Image.fromarray(np.ascontiguousarray(tex),colorType=skia.kRGBA_8888_ColorType); sh=im.makeShader(skia.TileMode.kMirror,skia.TileMode.kMirror,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)); pos=[]; uv=[]
     for i in range(60): pos+=[skia.Point(*L[i]),skia.Point(*R[i])]; uv+=[skia.Point(2,v0+ln[i]*vs),skia.Point(tex.shape[1]-2,v0+ln[i]*vs)]
-    p=skia.Path(); p.addPoly([skia.Point(*q) for q in L[3 if melt else 0:]],False); p.addPoly([skia.Point(*q) for q in R[3 if melt else 0:]],False); p.moveTo(*L[-1]); p.lineTo(*R[-1]); 
+    p=skia.Path(); p.addPoly([skia.Point(*q) for q in L[10 if melt else 0:]],False); p.addPoly([skia.Point(*q) for q in R[10 if melt else 0:]],False); p.moveTo(*L[-1]); p.lineTo(*R[-1]); 
     if not melt: p.moveTo(*L[0]); p.lineTo(*R[0])
     c.drawPath(p,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*ink,1),Style=skia.Paint.kStroke_Style,StrokeWidth=st*2,StrokeJoin=skia.Paint.kRound_Join,StrokeCap=skia.Paint.kRound_Cap)); vc=[skia.ColorSetARGB(*[int(255*min(1,max(0,(i-1)/8))) if melt else 255]*4) for i in range(60) for _ in(0,1)]; c.drawVertices(skia.Vertices(skia.Vertices.kTriangleStrip_VertexMode,pos,uv,vc),skia.Paint(Shader=sh,AntiAlias=True),skia.BlendMode.kModulate); s.flushAndSubmit(); f=buf.astype(np.float32)/255; x=d[-1]/np.linalg.norm(d[-1]); return f,b[-1],math.degrees(math.atan2(x[1],x[0]))
 ROBE=[(415,38),(560,30),(720,30),(815,48),(880,110),(905,215),(842,330),(822,400),(792,540),(772,700),(816,900),(858,1085),(866,1260),(878,1500),(930,1720),(1004,1905),(1050,1962),(1236,2098),(1062,2388),(1000,2392),(840,2210),(800,2262),(640,2262),(606,2350),(560,2450),(470,2535),(400,2548),(375,2490),(330,2470),(192,2412),(224,2290),(278,2140),(262,1990),(232,1760),(206,1500),(200,1180),(186,900),(170,640),(166,460),(186,290),(236,170),(320,86)]
 _K={}
-def king(name,K,pose,face,aL,aR,W,Hh,O,swap={},big=1.,fistL=False,compass=False,goldit=False,facehole=False):
+def king(name,K,pose,face,aL,aR,W,Hh,O,swap={},big=1.,fistL=False,turn=False,compass=False,goldit=False,facehole=False):
     """aL, aR: (elbow, hand) measured from the shoulder, in rig px, unflipped (he looks LEFT). O: where the feet stand on the canvas"""
     P=Puppet(_D,FOOL[:-1]); 
     if not _K:
@@ -170,20 +170,23 @@ def king(name,K,pose,face,aL,aR,W,Hh,O,swap={},big=1.,fistL=False,compass=False,
         for n in sorted(P.parts,key=lambda n:P.parts[n].get('z',0)):
             if n not in sel: continue
             q=P.parts[n]; fc=q.get('faces',{}); im=fc.get(swap.get(n,face),q['img']) if fc else q['img']; k=math.hypot(M[n][0,0],M[n][1,0]); D=M[n]
+            if turn: px=pt(M['head'],573,1150)[0]+turn; D=np.array([[-1,0,2*px],[0,1,0],[0,0,1.]])@D
             if big!=1: z=mat(*pt(M['head'],573,1150),0,big,big,*pt(M['head'],573,1150)); D=z@D; k*=big
             c.over(c.warp(part(P,im,_K['col'],16),D,k),0 if n in('eyes','brows','mouth') else shade)
     tR,hR=arm((560,265),aR,True)
     if compass: q=P.parts['h_compass']; D=mat(*tR,compass,K*1.15,K*1.15,*q['pivot']); c.over(c.warp(part(P,q['img'],_K['col']),D,K*1.15),.4)
     c.over(c.warp(_K['robe'],M['robe'],K*1.03),.35); g=['head','crest','earL','tasL','earR','tasR','eyes','brows','mouth','crown']; grp(g); tL,_=arm((8,250),aL,fistL)
-    z=mat(*pt(M['head'],573,1150),0,big,big,*pt(M['head'],573,1150)) if big!=1 else np.eye(3); pts=dict(foot=O,face=pt(z@M['head'],325,655),eL=pt(z@M['eyes'],172,172),eR=pt(z@M['eyes'],502,172),tL=tL,tR=tR); a=M['head']; ang=math.degrees(math.atan2(a[1,0],a[0,0]))
+    z=mat(*pt(M['head'],573,1150),0,big,big,*pt(M['head'],573,1150)) if big!=1 else np.eye(3); pts=dict(foot=O,face=pt(z@M['head'],325,655),eL=pt(z@M['eyes'],172,172),eR=pt(z@M['eyes'],502,172),tL=tL,tR=tR); a=M['head']
+    if turn: px=pt(M['head'],573,1150)[0]+turn; [pts.__setitem__(k,(2*px-pts[k][0],pts[k][1])) for k in('face','eL','eR')]; a=np.diag([1.,1.,1.])@a; a=a.copy(); a[1,0]*=-1
+    ang=math.degrees(math.atan2(a[1,0],a[0,0]))
     save(name,edge(gold(c.c),3.,(.50,.28,.06)) if goldit else edge(c.c,4.6),pts,P.h*K,ang=ang,fs=math.hypot(a[0,0],a[1,0])*big)
 def kings():
     dn=((-150,430),(-110,800)); dnR=((230,420),(210,740)); cheek=((-420,250),(120,-215))
     J_=[('k_stand',dict(torso=-3,head=-6),'smug',dn,dnR,0),('k_vain1',dict(torso=3,head=9,crest=-6),'smug',((-450,330),(-330,-120)),dnR,3),('k_vain2',dict(torso=1,head=-7,crest=8),'delight',((-470,300),(-390,-60)),dnR,-4),('k_lean',dict(torso=-10,head=-10,crest=-12),'curious',((-330,390),(-420,560)),((260,400),(300,700)),6),
      ('k_face1',dict(torso=-8,head=-4,crest=-6),'curious',((-450,280),(-70,-130)),dnR,3),('k_face2',dict(torso=-9,head=2,crest=2),'curious',cheek,dnR,2),
      ('k_shock1',dict(torso=14,head=18,crest=30,earL=-20,earR=22),'shock',((-430,60),(-520,-520)),((430,120),(590,-330)),-26),('k_shock2',dict(torso=17,head=13,crest=-14,earL=14,earR=-16),'shock',((-450,90),(-560,-470)),((440,120),(620,-290)),-18),('k_shock3',dict(torso=15,head=15,crest=10),'shock',((-450,110),(-570,-440)),((430,130),(600,-300)),-22),
-     ('k_grin1',dict(torso=2,head=4,crest=6),'power',((-420,330),(-420,240)),((350,330),(480,330)),4),('k_comp1',dict(torso=6,head=17,crest=12,earL=8,earR=-8),'power',((-330,400),(-330,520)),((430,130),(560,-330)),-14),('k_comp2',dict(torso=8,head=21,crest=-8,earL=-6,earR=8),'power',((-330,390),(-350,480)),((430,90),(550,-400)),-10)]
-    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda j:king(j[0],.52,{**j[1],**{q:4 for q in('tasL','tasR')}},j[2],j[3],j[4],1900,2050,(1080,1790),compass=j[5] or .01),J_))
+     ('k_grin1',dict(torso=2,head=4,crest=6),'power',((-420,330),(-420,240)),((350,330),(480,330)),4),('k_comp1',dict(torso=6,head=-10,crest=12,earL=8,earR=-8),'power',((-330,400),(-330,520)),((430,130),(560,-330)),-14),('k_comp2',dict(torso=8,head=-15,crest=-8,earL=-6,earR=8),'power',((-330,390),(-350,480)),((430,90),(550,-400)),-10)]
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda j:king(j[0],.52,{**j[1],**{q:4 for q in('tasL','tasR')}},j[2],j[3],j[4],2300,2050,(1080,1790),compass=j[5] or .01,turn=-34 if 'comp' in j[0] else 0),J_))
 def colossus():
     K=.36
     for i,v in enumerate((0,.5,1.)): king(f'col_{i}',K,dict(torso=-1,head=4-6*v,crest=12-18*v,earL=-10+14*v,earR=10-12*v,tasL=8-14*v,tasR=-8+16*v),'power',((-470,-30),(-560-120*v,-640+150*v)),((430,-60),(560+90*(1-v),-560-120*v)),1400,1500,(680,1300),swap=dict(mouth='grin',brows='wild',eyes='goldwide'),big=1.34,compass=-28+8*v,goldit=True)

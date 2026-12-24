@@ -7,7 +7,9 @@ import build_fool as B
 from build_fool import *
 def clothA(col,seed,amt=1.):
     n=.045*nz(1500,1500,70,seed)+.04*nz(1500,1500,16,seed+1)+.022*nz(1500,1500,5,seed+2); g=np.tile(skin[:750,:750],(2,2)); return np.array(col,np.float32)*(1+amt*n)[...,None]*(1+(g[...,None]-1)*.8)*(1+np.tanh(nz(1500,1500,100,seed+3))[...,None]*np.array([.02,.045,.08],np.float32))
-PG['ochreA']=clothA((226,172,104),71); PG['ochreB']=clothA((196,146,88),75); PG['fleshA']=clothA((246,188,146),79,.7)
+PG['ochreA']=clothA((226,170,112),71,.8); PG['ochreB']=clothA((196,146,88),75); PG['fleshA']=clothA((246,188,146),79,.7)
+_w=np.clip((nz(1500,1500,22,91)+.8*nz(1500,1500,7,92)-1.5)/.6,0,1)          # where the paint has rubbed thin
+GRAIN=np.clip(1+.045*nz(1500,1500,3.2,93)+.050*nz(1500,1500,1.2,94)+.035*nz(1500,1500,9,95)+.10*_w,.72,1.22).astype(np.float32)
 def paper(q,w,h): sk=skin[:h,:w,None] if h<=skin.shape[0] and w<=skin.shape[1] else 1.; return ((PAPER*(1+(sk-1)*.55))*(1-q[...,None])+INK*q[...,None]).clip(0,255)
 def inked(fn):
     def f(al,o,k):
@@ -37,7 +39,8 @@ DRAWN.update(head=inked(head_ink),torso=inked(torso_ink),earL=ear_ink('earL'),ea
 def smoothink(rgba,s=2.0): a=rgba.astype(np.float32); q=np.clip((PAPER.sum()-a[...,:3].sum(-1))/(PAPER.sum()-INK.sum()),0,1); q=np.clip((G(q,s)-.36)/.2,0,1); m=(q>.4).astype(np.uint8); n,lb,st,_=cv2.connectedComponentsWithStats(m,connectivity=8); kp=np.ones(n,bool); kp[1:]=np.hypot(st[1:,2],st[1:,3])>20; q=q*kp[lb]; h,w=q.shape; return np.dstack([paper(q*.94,w,h),a[...,3]]).clip(0,255).astype(np.uint8)
 # ------------------------------------------------ forms: a filled shape that hides what is behind it, with an even pen line round it
 def form(d,m,pig,w=8.5,shade=.18,rim=5,al=.92,seed=1):
-    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*rim+1,)*2); d.al=np.maximum(d.al,G(cv2.dilate(m,k),.9)); t=PG[pig][(np.arange(d.h)+d.y)%1500][:,(np.arange(d.w)+d.x)%1500]; b=(m>.5).astype(np.uint8); di=cv2.distanceTransform(b,cv2.DIST_L2,5); do=cv2.distanceTransform(1-b,cv2.DIST_L2,5); edge=np.exp(-di/16.)*shade; d.col=d.col*(1-m[...,None])+t*(1-edge[...,None])*m[...,None]; d.ink*=1-m
+    ct,_=cv2.findContours((m>.5).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); f=np.zeros((d.h,d.w),np.uint8); cv2.drawContours(f,ct,-1,1,-1); m=np.maximum(m,cv2.erode(f,np.ones((3,3),np.uint8)).astype(np.float32))
+    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*rim+1,)*2); d.al=np.maximum(d.al,G(cv2.dilate(m,k),.9)); mi=lambda a:np.where(a%3000<1500,a%3000,2999-a%3000); t=PG[pig][mi(np.arange(d.h)+d.y)][:,mi(np.arange(d.w)+d.x)]; b=(m>.5).astype(np.uint8); di=cv2.distanceTransform(b,cv2.DIST_L2,5); do=cv2.distanceTransform(1-b,cv2.DIST_L2,5); t=t*GRAIN[mi(np.arange(d.h)+d.y)][:,mi(np.arange(d.w)+d.x)][...,None] if pig[-1] in 'AB' else t*(1+(GRAIN[mi(np.arange(d.h)+d.y)][:,mi(np.arange(d.w)+d.x)][...,None]-1)*.4); edge=np.exp(-di/16.)*shade; d.col=d.col*(1-m[...,None])+t*(1-edge[...,None])*m[...,None]; d.ink*=1-m
     sd=di-do; ww=w*(1+.13*nz(d.h,d.w,34,seed)); d.ink=np.maximum(d.ink,np.clip((ww*.5-np.abs(sd-w*.30))/1.3+.5,0,1)*al); return m
 def tube(d,p,r,ss=3):
     c=spl(p,20); u=np.linspace(0,1,len(c)); R=np.interp(u,np.linspace(0,1,len(r)),r); z=np.zeros((d.h*ss,d.w*ss),np.uint8)
@@ -56,7 +59,7 @@ def hand_open(d,A,seed=1):
     for p in(((-46,-128),(-60,-124)),((-18,-150),(-32,-146)),((4,-152),(22,-152)),((40,-146),(56,-140)),((66,-72),(76,-64))): L(*p,w=4,a=.55)
 def hand_flat(d,A,spread=1.,seed=2,nails=True):
     """the back of the hand, laid flat. thumb on +x"""
-    k=A.k; m=d.poly(spl(A((-26,16),(-42,-34),(-48,-84),(-36,-106),(0,-114),(38,-106),(48,-70),(40,-26),(26,16)),closed=True)); form(d,m,'fleshA',7.5,seed=seed); s=spread
+    k=A.k; m=d.poly(spl(A((-26,16),(-42,-34),(-48,-84),(-36,-106),(0,-114),(38,-106),(48,-70),(40,-26),(26,16)),closed=True)); s=spread
     F=[(((26,-24),(62,-60),(84,-112)),(22,17,12.5)),(((-34,-86),(-34-22*s,-134),(-34-34*s,-176)),(16,14.5,12)),(((38,-88),(38+13*s,-146),(38+20*s,-196)),(17,15.5,12.5)),(((-12,-94),(-12-9*s,-154),(-12-15*s,-206)),(17,15.5,12.5)),(((13,-96),(13+2*s,-160),(13+3*s,-218)),(17.5,16,13))]
     m=np.zeros_like(m); 
     for p,r in F: m=np.maximum(m,tube(d,A(*p),[q*k for q in r]))

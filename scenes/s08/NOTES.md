@@ -29,7 +29,7 @@ bake_r2.py: the roof as a fool's cap (the gold dome could be taken for a real ho
 | gold_worn_luke | the gold leaf wall, the leaf on the statues | CC0 |
 | palace_getty_samson | the red columns | CC0 |
 
-Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hats (read only). Drawn by script: the eyes, rope, chequer floor, window tracery, the fool's-cap roof, the stones of the arch.
+Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hats (read only). Drawn by script: the eyes, rope, chequer floor, the fool's-cap roof, the stones of the arch.
 
 ## Decisions nobody could be asked about
 - All lettering of the woodcut is painted out: no words in the film.

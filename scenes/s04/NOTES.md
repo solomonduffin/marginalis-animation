@@ -59,3 +59,15 @@
 | 18.25, 18.375, 18.5, 18.625 | the compass jerks his arm: four short metal wrenches, ring groans; 18.5 on, four scrapes as they hide |
 | 19.375-20.125 | four tiny scrapes: they peep out |
 | 20.6-21.0 | hold on the ring |
+
+## State after round 1 of the gauntlet
+- out/preview/s04.mp4 is the new version (960x540, all 504 frames). out/scenes/s04.mp4 is still the OLD one: run `python render.py s04 --final` (about 20 s of GPU).
+- One change made after the preview: a smaller violet glow round the outsider, so that it does not light the edge of the pier.
+- bake_fool.py reads the forearm from out/versions/fool_v1 (the sleeve before the shared slit was cut); the gold pins come from the shared puppet.
+- Old plates and painted figures: out/versions/s04_r1/plates and /cut.
+
+## Weak spots
+- 0-2.6 s: he is still small in the wide shot.
+- The raised right arm of the Marotte hand is a hanging sleeve with a slit; close up the fist is still an oval cut-out.
+- 17-18.2 s: a quiet second before the compass jerks.
+- The third painted figure is crossed by the ring in the last shot.

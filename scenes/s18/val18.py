@@ -17,7 +17,7 @@ def setup(S):
 def planes():
     P=dict(valley.PLANES); g=lambda n,**k:P.__setitem__(n,tuple(k.get(a,v) for a,v in zip(('f','x','y','s','z','h','fl'),P[n])))
     g('castle',x=P['castle'][1]+1010.,y=P['castle'][2]-10); return P
-PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
+PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge','cliff'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
 def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                                       # there and back, so that s02's people loop in 4 s
 def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
 def poet(N,t,cx,k=1.,u=0.):
@@ -42,7 +42,7 @@ def acts(N,poet_k=1.,poet_u=0.,cx=None,people=True):
         zonec.house(S,t)
         if not people: return
         q=pong(t); c=list(N._S.cam)
-        at(S,s02.flock,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,560); N._S.cam=c
+        at(S,s02.flock,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,632); N._S.cam=c
     return dict(river=river,stage=stage)
 def draw(N,t,ac=None,cx=CX):
     S=N; N._S.camera(x=cx); valley.draw_valley(S,t,S.V,acts=ac if ac is not None else acts(N,cx=cx),skip=SKIP,planes=PL)

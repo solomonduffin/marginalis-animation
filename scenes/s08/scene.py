@@ -41,7 +41,7 @@ def put(S,name,x,y,h,flip=False,rot=0,z=0,**fx):
     q=S.J[name]; s=h/q['h']; M=mat(x,y,rot,-s if flip else s,s,*q['p']['foot']); S.sprite_m(BK+name+'.png',M,z=z,**{**dict(shadow=.42,shadow_off=(h*.018,h*.03),shadow_blur=max(2,h*.035)),**fx}); return M
 def pt(S,M,name,k): v=M@np.array([*S.J[name]['p'][k],1.]); return float(v[0]),float(v[1])
 def foot(S,x,y,h,a=.8,w=.6): dot(S,x+h*.02,y+h*.004,h*w,h*.085,(.02,.008,.01),a); dot(S,x,y+h*.006,h*w*.6,h*.045,(.01,.004,.006),a*.8)
-FR=['vil_green','vil_redlady','vil_yellow','vil_astronomer','sol_red','vil_redhood','vil_pilgrim','vil_overseer','vil_pinkrobe']; BA=['vil_pointer','sol_green','vil_overseer','vil_pinkrobe','vil_green','sol_red','vil_astronomer','vil_pilgrim','sol_green','vil_redlady','vil_yellow']; BE=['vil_redhood','vil_overseer','vil_yellow','vil_green','vil_pilgrim']
+FR=['vil_green','vil_redlady','vil_yellow','vil_astronomer','sol_red','vil_redhood','vil_pilgrim','vil_overseer','vil_orange']; BA=['vil_pointer','sol_green','vil_overseer','vil_redhood','vil_green','sol_red','vil_astronomer','vil_pilgrim','sol_green','vil_redlady','vil_yellow']; BE=['vil_redhood','vil_overseer','vil_yellow','vil_green','vil_pilgrim']
 def shade(i): v=rnd('cl',i); return ((1.0,.80,.66),(.92,.82,.70),(1.05,.74,.60),(.86,.76,.70))[int(v*3.99)]
 # ------------------------------------------------ the golden colossus on its litter
 def effigy(S,x,y,h,t,p,rot=0.,z=0):
@@ -94,6 +94,11 @@ def A(S,t):
 def grab(S,name,M,h,rot,gy=None,k=.42):
     """the daisy in his hand; with the fingers over the stem. gy: which point of the stem he holds (flower px)"""
     s=h/1651*.70; X,Y=pt(S,M,name,'hand'); gy=gy or 815; gx=372-(860-gy)*.0875; S.sprite_m(S.flower,mat(X,Y,rot,s,s,gx,gy),shadow=k,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.03,1.03)); return X,Y
+def aim(dx,dy,q):
+    """how to hold the daisy so that its head is (dx,dy) from the hand: turn and point of the stem"""
+    v=lambda g:(214-372+(860-g)*.0875,156-g); L=min(max(math.hypot(dx,dy)/q,150),720); a,b=290.,860.
+    for _ in range(24): g=(a+b)/2; a,b=(g,b) if math.hypot(*v(g))<L else (a,g)
+    w=v(g); return math.degrees(math.atan2(dx,-dy)-math.atan2(w[0],-w[1])),g
 def hand(S,name,M,**fx): S.sprite_m(BK+name+'_h.png',M@mat(*S.J[name]['p']['foot'],0,1,1,*S.J[name+'_h']['p']['foot']),**fx)
 def ground_flower(S,x,y,h,p,rot=0): s=h/1651*.70; S.sprite_m(S.flower,mat(x,y,rot,s,s,372,860),shadow=.4,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.02,1.))
 def reach(S,h): q=S.J['poet_grip']; s=h/q['h']; return (q['p']['hand'][0]-q['p']['foot'][0])*s,(q['p']['hand'][1]-q['p']['foot'][1])*s
@@ -182,11 +187,11 @@ def poetB(S,t,p):
         c0=pt(S,M,n,'hand'); bx=PX+hx; dv=(c0[0]-bx,c0[1]-PY); q=PH/1651*.70; dot(S,bx,PY+2,74,20,(.02,.008,.01),.85); S.sprite_m(S.flower,mat(bx,PY,(math.degrees(math.atan2(dv[0],-dv[1])) if p>=6.375 else 0),q,q*(math.hypot(*dv)/-hy if p>=6.375 else 1),372,860),shadow=.4,shadow_off=(4,7),shadow_blur=9,rim=.25,tint=(1.03,1.02,1.)); hand(S,n,M,**k); rot=0; X,Y=c0
     elif p<0: ground_flower(S,PX+hx,PY,PH,p,0 if p<6.125 else 3); hand(S,n,M,**k)
     else:
-        rot,gy={'free':(20,gm+70),'up':(16,720),'nose':(-4,640),'in1':(-9,628),'in2':(-12,622),'out':(-2,640),'hear':(10,690),'look':(22,770),'feet':(24,770),'pul1':(16,770),'pul2':(26,770),'pul3':(14,770),'turn':(-8,640),'shld':(-28,588),'end':(-34,578)}[n[5:]]; nod=3.5*math.sin((p-9.0)*5)*math.exp(-(p-9.0)*.8) if p>=9.0 else 0; X,Y=grab(S,n,M,PH,rot+nod,gy)
+        ox,oy={'free':(118,78),'up':(92,30),'nose':(56,66),'in1':(50,60),'in2':(46,56),'out':(54,64),'hear':(72,48),'look':(88,-4),'feet':(98,18),'pul1':(92,0),'pul2':(100,16),'pul3':(90,-6),'turn':(-58,78),'shld':(-96,62),'end':(-112,58)}[n[5:]]; ec=pt(S,M,n,'eyes'); hc=pt(S,M,n,'hand'); rot,gy=aim(ec[0]+ox-hc[0],ec[1]+oy-hc[1],PH/1651*.70); nod=3.5*math.sin((p-9.0)*5)*math.exp(-(p-9.0)*.8) if p>=9.0 else 0; X,Y=grab(S,n,M,PH,rot+nod,gy)
         if lev>.62 and n+'_h' in S.J: hand(S,n,M,gild=1.,bright=1.05,contrast=1.3)
         else: hand(S,n,M,**k)
         if 6.625<=p<7.1: v=prog(t,6.6,7.1); q=np.random.default_rng(8).random((22,3)); S.points(np.stack([PX+hx+(q[:,0]-.5)*150*(.3+v),PY-8-90*q[:,1]*math.sin(math.pi*min(1,v*1.1))+20*v],1),5+9*q[:,2],(.20,.10,.06,.9*(1-v)))
-    if p>=9.375: pb=min(step(t-9.375),.625); u=pb/.625; r=math.radians(rot); hd=(X+math.sin(r)*(gy-175)*PH/1651*.70,Y-math.cos(r)*(gy-175)*PH/1651*.70); S.sprite(S.petal,hd[0]+14+70*u+26*math.sin(pb*9),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=36,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.08,1.06,1.02))
+    if p>=9.375: pb=min(step(t-9.375),.625); u=pb/.625; r=math.radians(rot); hd=(ec[0]+ox,ec[1]+oy); S.sprite(S.petal,hd[0]+14+70*u+26*math.sin(pb*9),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=36,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.08,1.06,1.02))
 # ------------------------------------------------ C: the hall, the mirror
 MX,MY,MH=212.,-6.,408.; ZW=-900.                                                  # the mirror's middle and height at rest; the window wall
 RX,RY=MX,MY-44                                                                     # the ring in it

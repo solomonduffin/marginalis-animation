@@ -910,6 +910,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s11/2156_s11_final_15.7.jpg)
 
+**21:56  s11.** Scene 11 as its builder first finished it
+
+[watch the clip](s11/2156_s11.mp4)
+
 **21:58  s06.** s06: final version 4
 
 [watch the clip](s06/2158_final.mp4)
@@ -939,3 +943,71 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **22:03  s12.** s12: final version 4
 
 [watch the clip](s12/2203_final.mp4)
+
+**22:03  s12.** Scene 12 as its builder first finished it
+
+[watch the clip](s12/2203_s12.mp4)
+
+**22:04  s12.** The Form fully open: the heads now hold still for a breath before the arms rise
+
+![](s12/2204_final_2150.jpg)
+
+**22:04  s14.** s14: final version 7
+
+[watch the clip](s14/2204_final.mp4)
+
+**22:06  s15.** s15: final version 2
+
+[watch the clip](s15/2206_final.mp4)
+
+**22:06  s06.** Order: the city gets its towers and the castle is rebuilt from the woodcut's own gate
+
+![](s06/2206_cpu.jpg)
+
+**22:06  s15.** Scene 15 first complete version: the valley folds into a ball
+
+[watch the clip](s15/2206_s15.mp4)
+
+**22:07  s15.** The folded land, the whole scene in twelve pictures: moon, silent ships, the line of light that draws the valley, the folding, the mountain that stands, the solid on black.
+
+![](s15/2207_final_sheet.jpg)
+
+**22:08  s18.** s18: final version 3
+
+[watch the clip](s18/2208_final.mp4)
+
+**22:08  s04.** Scene 4 after the first blind test: redrawn arm, invented wall creatures, toe on the knuckle
+
+![](s04/2208_s04_r3_8.20.jpg)
+
+**22:10  s16.** s16: final version 4
+
+[watch the clip](s16/2210_final.mp4)
+
+**22:11  s19.** s19, the empty shell from scene 1 has a real snail in it now, with the Fool's red dots
+
+![](s19/2211_s19_snail_test.jpg)
+
+**22:13  s09.** above: cape made of robe copies with shoes, month names on the wheel; below: a real cape cut from red cloth and ermine, no words
+
+![](s09/2213_cape_before_after.jpg)
+
+**22:13  s04.** s04: preview version 7
+
+[watch the clip](s04/2213_preview.mp4)
+
+**22:13  s03.** s03: final version 4
+
+[watch the clip](s03/2213_final.mp4)
+
+**22:13  s03.** Scene 03 as its builder first finished it
+
+[watch the clip](s03/2213_s03.mp4)
+
+**22:15  s05.** s05: final version 5
+
+[watch the clip](s05/2215_final.mp4)
+
+**22:16  s05.** The crown is too big: it drops over his eyes, and he grins, blind. New engraved sun as his halo
+
+![](s05/2216_s05_crown_eyes.jpg)

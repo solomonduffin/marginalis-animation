@@ -76,3 +76,7 @@ def tower():
 if __name__=='__main__':
     if 'scroll' in sys.argv: scroll()
     if 'tower' in sys.argv: tower()
+    if 'drum' in sys.argv:       # the strap on the cat's cymbal looked like a letter: painted out with the olive paint beside it
+        a=np.asarray(Image.open('assets/cut/cast/cat/drum.png').convert('RGBA')).astype(np.float32); h,w=a.shape[:2]; m=np.zeros((h,w),np.uint8); cv2.polylines(m,[np.array([(206,300),(197,275),(193,240),(197,205),(206,182)],np.int32)],False,255,62,cv2.LINE_AA); cv2.circle(m,(213,178),36,255,-1,cv2.LINE_AA)
+        c=a[168:236,246:300,:3]; lo=cv2.GaussianBlur(c,(0,0),12); det=c-lo; det=np.concatenate([np.concatenate([det,det[:,::-1]],1),np.concatenate([det[::-1],det[::-1,::-1]],1)],0); t=np.tile(det,(h//det.shape[0]+1,w//det.shape[1]+1,1))[:h,:w]; fl=c.reshape(-1,3).mean(0)*1.04+t*1.1+(fbm(h,w,60,3,5)[...,None]-.5)*26; k=cv2.GaussianBlur(m,(0,0),2.2)[...,None]/255.
+        a[...,:3]=a[...,:3]*(1-k)+fl*k; save(a,C+'cat_drum.png')

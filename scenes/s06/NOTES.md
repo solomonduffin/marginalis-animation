@@ -41,3 +41,10 @@ bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower
 easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.
 bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder.
 Order when scene 5 changes: bake_flat.py, then bake_match.py PATH_OF_CPU_STILL (after scene 5's new final exists), then the final render.
+bake_city.py (after bake_town.py): town2.png, the city panel with a wall tower on each joint; castle.png, the town's own gate mirrored between its two bell towers. Same woodcut, no new source. keep.png is no longer used.
+bake_maytree.py: scene 2's tree_may_r with its sliced side rebuilt.
+bake_match.py also takes a still of scene 5 as reference: render.py s05 --at 15.95, render.py s06 --at 0, then bake_match.py out/frames/s06_0.00.png gpu out/frames/s05_15.95.png.
+
+## Open question for the director: the length
+This scene is 20 s, as its brief says, and audio/cues/s06.json is cut to these times. DIRECTOR.md and docs/DIRECTION.md (21:51) ask for 19.375 s with a faster ruling, 1.7 s for the painter's close-up and half a second more on the flat house. Not done: it contradicts the brief, and picture and cues must change together. The close-up of the painter is .625 s (15.0 to 15.625).
+The compass starts in his right hand, as scene 5 leaves it, and is thrown to the left at 0.5 in plain sight.

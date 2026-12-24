@@ -132,10 +132,12 @@ def sun(S,t,cam,glow=False):
     rad=300*smoother(prog(t,16.4,20.6))**1.15; 
     if rad<1: return 0
     x,y,z=cam; S.shader(SUN,dict(rad=rad,bd=clamp((step(t,12)-19.45)/.24,0,5),am=smooth(prog(t,16.6,20)),zoom=z,ce=((-x*z)/540,(y*z)/540))); return rad
-CALL='''uniform vec2 ce; uniform float am,lo; vec4 image(vec2 p){ vec2 q=p-ce; float r=length(q),an=atan(q.x,-q.y); float st=fbm(vec2(an*22.,r*1.3-T*.22))*.6+fbm(vec2(an*70.,r*2.6-T*.35))*.4; float g=exp(-max(r-.62,0.)*mix(1.75,1.35,lo)); float k=g*mix(smoothstep(.30,.72,st+.35*g),1.,.35+.5*lo); vec3 c=mix(vec3(.95,.34,.07),vec3(1.25,.80,.30),clamp(g*1.25,0.,1.)); return vec4(c,k*am); }'''
-def call(S,t,cam,over): # the light that calls him: it falls from the middle of the rings, long before we see where it comes from
-    a=smooth(prog(t,14.6,15.4))*(1-smooth(prog(t,16.9,18.3)))*(.93+.07*math.sin(t*5.))
-    if a>.004: x,y,z=cam; S.shader(CALL,dict(ce=(-x*z/540,y*z/540),am=a*(.34 if over else 1.0),lo=1. if over else 0.),blend='add')
+CALL='''uniform vec2 ce; uniform float am,fa,os,zoom; vec4 image(vec2 p){ vec2 q=p-ce; float lq=length(q); float r=lq/zoom*1.48; float an=atan(q.x,-q.y); float n=176.; float k=an/6.28318*n; float id=floor(k); float h=hash11(id+211.),h2=hash11(id+57.3); float fr=abs(fract(k)-.5)*6.28318/n*lq*540.;
+ float foc=exp(-(an+.5)*(an+.5)*11.); float len=(1.02+.55*h*h+.62*foc*(.45+.55*h2))*am; float wpx=(1.0+2.0*h2)*(1.-.75*smoothstep(.3*len,len+.001,r)); float ln=(1.-smoothstep(wpx-.7,wpx+.8,fr))*(1.-smoothstep(len-.10,len+.001,r))*smoothstep(.16,.26,r); ln*=.68+.32*smoothstep(.35,.60,fbm(vec2(id*3.7,r*14.)));
+ float st=fbm(vec2(an*22.,r*1.3-T*.22))*.6+fbm(vec2(an*64.,r*3.-T*.3))*.4; float g=exp(-max(r-.62,0.)*2.4)*am; float ok=smoothstep(.76,.84,st+g*.58)*smoothstep(.16,.36,g)*os; vec3 co=mix(vec3(.70,.30,.06),vec3(1.12,.64,.18),smoothstep(.35,.95,g+(st-.5))); vec3 c=mix(vec3(.88,.52,.13),vec3(1.24,.94,.46),h); return vec4(mix(co,c,ln),max(ok*.85*am,ln*.94)*fa); }'''
+def call(S,t,cam): # what calls him: thin rays of gold, as painters draw the light of heaven, shoot down from the middle of the rings long before we see where they come from
+    a=ease_out(prog(t,14.8,15.5)); f=1-smooth(prog(t,17.5,18.7))
+    if a>.004 and f>.004: x,y,z=cam; S.shader(CALL,dict(ce=(-x*z/540,y*z/540),am=a,fa=f,os=1-smooth(prog(t,16.3,17.3)),zoom=z))
 def spheres(t,p,z,hinge):
     a=smooth(prog(t,6.2,8.4))*(1-hinge)
     if a<=0: return ()
@@ -145,12 +147,11 @@ def draw(S,t):
     p=step(t); cam=camera(t); x,y,z=cam; S.tip=None; S.camera(x,y,0,z); warm=smooth(prog(t,16.8,20.4)); wake=smooth(prog(t,.25,3.0)); hinge=smooth(prog(t,9.4,11.2))*(1-smooth(prog(t,17.0,18.9)))
     calm=(lerp(0,-120,hinge),lerp(0,-30,hinge),lerp(420,760,hinge),lerp(.55*smooth(prog(t,4,8)),.92,hinge))
     S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35-14*t),zoom=z**.35,calm=calm,warm=warm*.9,wc=(-x*z,-y*z),t=t,rings=spheres(t,p,z,hinge))
-    sun(S,t,cam); call(S,t,cam,False)
+    sun(S,t,cam); call(S,t,cam)
     draw_far_ring(S,2,t,p,warm); draw_far_ring(S,1,t,p,warm*.7)
     S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.5,y*.5-14*t),zoom=z**.42,calm=calm,t=t)
     behind=p>=17.0
     if behind: fool(S,t,p)
     near_ring(S,t,p,warm*.5)
     if not behind: fool(S,t,p)
-    call(S,t,cam,True)
     S.post.update(bloom=.45,paper=.42,vig=.30)

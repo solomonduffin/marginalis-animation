@@ -51,3 +51,11 @@ One sheet, 21 by 28 folds (Miura-ori). Every triangle is kept rigid by a solver;
 - Ships neither come nor go. Three more stand out of the picture and send only their shadows.
 - Trees close when the land under them gets steep, or they would stand out like bristles. The castle stays longest and turns a little of its face to us.
 - The people go on over the edge and along the underside, and never look up.
+
+## Weak spots, honestly
+- The paper still passes through itself. Counted by `seen.py` with the final camera: nothing up to 10 s; at 13 s 263 places in all, nearly all hidden behind the front folds. Seen by the camera: about 10 at 12.0 s (the deepest 39 px), 5 at 14.5 s (31 px, the hem at the foot of the mountain, right of the middle), 7 at 15.0 s (17 px), and grazing contact of at most 4 px in the solid at the end.
+- Stretching: on average 1 to 2.5 percent, 4.3 percent in the solid; single edges reach 27 percent for a moment near 13 s.
+- The mountain never stands quite still between 13.4 and 15.0 s; it settles slowly.
+- The ships are plain dark grey; the turn of the largest one, 3.5 to 5.0 s, is quiet and can be missed.
+- The people are small from 13 s on.
+- Walkers keep their own pace: on steep ground a foot can hang a little over the fold.

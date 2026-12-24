@@ -12,7 +12,7 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 ## Decisions
 - The Fool falls upward feet first, upside down, and rights himself as the heaven calms.
 - "They make room" is played literally: a place opens in the ring of twelve next to the little angel. Her other hand is already held; the angel on the far side of the gap holds a hand out too. The Fool would complete the circle.
-- The refusal is staged as three clear actions (round 2). 1) He reaches with the fist that holds the Compass and a spike arrives in her palm. 2) He sees it, lifts the Compass out of the way and gives her his empty hand: the fingers stop a finger's width apart. 3) The Compass swings round like a needle, points to the middle of the rings and pulls him up; warm light falls from there; his eyes go gold; he looks back at her once. He never lets go of the Compass.
+- The refusal is staged as three clear actions (round 2). 1) He reaches with the fist that holds the Compass and a spike arrives in her palm. 2) He sees it, lifts the Compass out of the way and gives her his empty hand: the fingers stop a finger's width apart. 3) The Compass swings round like a needle, points to the middle of the rings and pulls him up; thin gold rays, as painters draw the light of heaven, shoot down from there; his eyes go gold; he looks back at her once. He never lets go of the Compass.
 - He never stands with his arms straight out: in the centre he passes through three dancing poses (both arms up; one up and one down with a bent knee; one over the head with a raised knee).
 - The light in the opening is where the Fool is drawn to: he goes on past her and ends as a small black figure in the orange.
 - Angels, Fool and rings move at 8 poses a second. Sky, stars, light and camera are smooth.
@@ -44,7 +44,7 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 | 13.25 | he sees what he has given her; she draws back a little | nothing |
 | 13.625-14.0 | he lifts the Compass away and swings his empty hand across | cloth, two cap bells |
 | 14.25-14.75 | his fingers and hers, a finger's width apart | the quietest moment of the scene |
-| 14.875-15.125 | the Compass swings round like a needle and pulls him up; the light falls | one pure sine-like tone, a little off the choir's note, held until 17.5 |
+| 14.875-15.125 | the Compass swings round like a needle and pulls him up; the gold rays shoot down | one pure sine-like tone, a little off the choir's note, held until 17.5 |
 | 15.125-15.6 | he looks up, eyes gold | the tone |
 | 15.625-16.5 | he looks back at her, hand still out | nothing else; hold the breath |
 | 16.5-18.5 | he is drawn up and through the rings | cap bells going away |

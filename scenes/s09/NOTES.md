@@ -16,7 +16,7 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - Shared: the Fool puppet, his compass, the page kit (vellum, ivy border, frame).
 
 ## Changes made to the scans
-- No readable words (`words.py`, run after `prep.py`; the lettered originals are kept in `assets/cut/s09/lettered/`). Month names on the calendar ring are covered with turned copies of number sectors of the same ring; the text round the gold face, on the hour wheel, the star map, the red floor wheel and the small planet wheels is painted out or covered. Numerals and single letters stay. The small star wheel at the far left still has its print, about 3 px high on screen.
+- No readable words (`words.py`, run after `prep.py`; the lettered originals are kept in `assets/cut/s09/lettered/`). Month names on the calendar ring are covered with turned copies of number sectors of the same ring; the text round the gold face, on the hour wheel, the star map, the red floor wheel and the small planet wheels is painted out or covered. Numerals and single letters stay. On the small star wheel the words are painted out area by area; the star, scale and numbers stay.
 - The streaming cape (`cape.py`, `cape.png`) is one piece of the robe's own red cloth with its own ermine, not a copy of the robe.
 - `apian_black_rays` has a real red silk thread hanging across the disc. It is removed: painted out on the gold face, and covered with a turned copy of the same rays on the black. A faint dark stroke is left on the nose.
 - All discs are cut round with a slightly wobbling edge and a warm paper rim.

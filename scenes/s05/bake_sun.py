@@ -62,7 +62,7 @@ def rays():
 def disc():
     """his halo: the same ring, the face gone. A dark red ground so that face, cap and crown stand clear"""
     global K; K=4.; n=2200; X,Y=grid(n); R=np.hypot(X,Y)/K; T=np.arctan2(Y,X); g=goldtex(n,n,33); q=g/np.array((.86,.635,.235)); u=np.clip(R/262,0,1)[...,None]; c=(np.array((.66,.15,.055))*(1-u**2)+np.array((.47,.055,.045))*u**2)*(.70+.30*q)
-    N=64; p=np.abs(np.mod(T/(2*np.pi)*N,1)-.5)*2; w=ss(.0,1.,R/262); long=(np.round(T/(2*np.pi)*N-.5).astype(int)%2==0); r1=np.where(long,250,205); ln=ss(1.15,.55,(1-p)*np.pi*R/N)*ss(74,96,R)*ss(r1+1,r1-1,R); lg=1; tip=dots(n,252,32,2.6)+dots(n,78,32,1.7); ln=np.clip(ln+np.roll(tip,0)*1.,0,1)[...,None]; c=c*(1-ln)+g*1.15*ln
+    N=64; p=np.abs(np.mod(T/(2*np.pi)*N,1)-.5)*2; w=ss(.0,1.,R/262); long=(np.round(T/(2*np.pi)*N).astype(int)%2==0); r1=np.where(long,250,205); ln=ss(1.15,.55,(1-p)*np.pi*R/N)*ss(74,96,R)*ss(r1+1,r1-1,R); lg=1; tip=dots(n,252,32,2.6)+dots(n,78,32,1.7); ln=np.clip(ln+np.roll(tip,0)*1.,0,1)[...,None]; c=c*(1-ln)+g*1.15*ln
     wr('sun2_disc',c,ss(268,266,R)); K=2.          # four pixels a unit: the camera comes close
 if __name__=='__main__':
     P=[a for a in sys.argv[1:] if a in globals()]; [globals()[a]() for a in (P or ('faces','ring','rays','disc'))]

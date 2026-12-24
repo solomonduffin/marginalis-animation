@@ -1,4 +1,3 @@
-[queue] s10 frames: waiting for gpu, 13 in line
 --- note from the director, scenes/s10/DIRECTOR.md ---
 From the director, 21:08, after watching the preview. The torn hole, the snail cavalry and the egg-hen are a delight. Three changes:
 1. MUST. The ribbon at 9 to 13 s carries readable Latin letters. The film has no words at all. Replace the letters with something that is not writing: square music notes on red staff lines (best, it is a parade), or a flower chain. Check every other prop for letters too.
@@ -11,21 +10,7 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 6. The Marotte against the stream: one clear shot of about 1 s, large, pushed aside, hopping on.
 7. The shell at the end must never stop: it slides at one steady speed through the cut into s11.
 ---
-setup 9.0s
-out/frames/s10_0.75.png
-out/frames/s10_1.25.png
-out/frames/s10_1.88.png
-out/frames/s10_2.38.png
-out/frames/s10_3.25.png
-out/frames/s10_3.88.png
-out/frames/s10_4.62.png
-out/frames/s10_5.50.png
-out/frames/s10_7.50.png
-out/frames/s10_9.50.png
-out/frames/s10_11.00.png
-out/frames/s10_11.75.png
+setup 2.1s
+out/frames/s10_11.25.png
 out/frames/s10_12.25.png
-out/frames/s10_12.75.png
-out/frames/s10_16.50.png
-out/frames/s10_17.25.png
-out/frames/s10_17.96.png
+out/frames/s10_12.88.png
