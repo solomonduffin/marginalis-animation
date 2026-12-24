@@ -19,7 +19,9 @@ class Fake:
     def sprite_m(s,im,M,z=0,opacity=1.,tint=(1,1,1),screen=False,blend='over',**k):
         t=s.tex(im); C=s.cammat(z,screen)
         if C is None: return
-        A=C@M; sc=math.sqrt(abs(np.linalg.det(A[:2,:2]))); l=min(len(t.m)-1,max(0,int(math.log2(max(1.,1/max(sc,1e-6))))));  a=t.m[l]; f=np.diag([t.size[0]/a.shape[1],t.size[1]/a.shape[0],1.]); q=(A@f)[:2]; o=cv2.warpAffine(a,q,(W,H),flags=cv2.INTER_LINEAR); al=o[...,3:]*opacity; s.img=s.img*(1-al)+o[...,:3]*np.array(tint)*opacity
+        A=C@M; sc=math.sqrt(abs(np.linalg.det(A[:2,:2]))); l=min(len(t.m)-1,max(0,int(math.log2(max(1.,1/max(sc,1e-6))))));  a=t.m[l]; f=np.diag([t.size[0]/a.shape[1],t.size[1]/a.shape[0],1.]); q=(A@f)[:2]; c=q@np.array([[0,a.shape[1],0,a.shape[1]],[0,0,a.shape[0],a.shape[0]],[1,1,1,1.]]); x0,y0,x1,y1=max(0,int(c[0].min())-1),max(0,int(c[1].min())-1),min(W,int(c[0].max())+2),min(H,int(c[1].max())+2)
+        if x1<=x0 or y1<=y0: return
+        q=q.copy(); q[0,2]-=x0; q[1,2]-=y0; o=cv2.warpAffine(a,q,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR); al=o[...,3:]*opacity; R_=s.img[y0:y1,x0:x1]; R_[:]=R_*(1-al)+o[...,:3]*np.array(tint)*opacity
     def shader(s,src,u=None,**k):
         yy,xx=np.mgrid[0:H,0:W]; px,py=(xx-W/2)/(H/2),(H/2-yy)/(H/2); r=np.hypot(px,py)
         if 'sr' in u: s.img[:]=np.array([.9,.42,.15])*(1-.25*py[...,None]); s.img[r<u['sr']]=(1,.93,.6)

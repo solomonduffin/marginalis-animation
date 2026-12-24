@@ -62,9 +62,15 @@ def near_ring(S,t,p,warm,front=False):
             if g>.4: hands[0]='hand_offer'; hrot[0]=keys(p,[(10.6,-25),(11.4,-30),(11.875,10),(16.5,10),(17.375,-30)])*(-1)
             head=lerp(head,keys(p,[(9.6,-4),(10.125,-4),(10.375,7),(12.3,7),(13.2,3),(14.25,5),(14.5,8),(15.4,8),(16.25,15),(16.625,19),(16.875,19),(17.375,-9),(18.4,-9),(18.9,0)]),g); sway=lerp(sway,keys(p,[(10.6,0),(11.25,3),(11.875,-7),(14.25,-7),(14.625,-9),(16.5,-9),(17.375,2)]),g)
         gl=.5+.5*math.sin(k*2-p*1.1); f=dict(bright=.90+.16*gl,opacity=min(1,e*6),tint=(1+.08*warm,1-.03*warm,1-.16*warm),rim=.35)
-        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.)
+        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.,shut=j==0 and pick(p,[(0,False),(6.5,True),(6.625,False),(10.375,True),(10.5,False),(12.25,True),(12.375,False),(14.0,True),(14.125,False),(17.375,True),(18.5,False)]))
         info[j]=dict(x=x,y=y,hl=hl)
     for a,M,k in late: S.an.part(a,M,**k)
+    G=[] # a small gold light where two hands meet
+    for j in info:
+        o=(j+1)%n; tl=max(ARR[j],ARR[o])-.12; a=math.exp(-(t-tl)*3.2)*smooth(prog(t,tl,tl+.08)) if t>tl else 0
+        if j==0 and t>18.8: a=math.exp(-(t-18.95)*3.2) if t>18.95 else 0
+        if a>.01: G.append((*info[j]['hl'],a))
+    if G: g=np.array(G); a=g[:,2]; S.points(g[:,:2],150+90*(1-a),np.stack([1.0*a,.62*a,.22*a,.7*a],1),blend='add'); S.points(g[:,:2],46,np.stack([2.2*a,1.7*a,.9*a,a],1),blend='add')
     return info
 # ------------------------------------------------------------------ the Fool
 FH=560.

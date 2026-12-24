@@ -16,6 +16,12 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Remains of the so-called Temple of Apollo at Hadrian's Villa, Tivoli, from Views of Rome | 1768 | Giovanni Battista Piranesi. CC0. <https://www.artic.edu/artworks/48195>
 - Another interior view of the Villa of Maecenas, Tivoli, from Views of Rome | 1767, published 1800–07 | Giovanni Battista Piranesi. CC0. <https://www.artic.edu/artworks/48071>
 
+### Bayerische Staatsbibliothek Munich
+
+- Hartmann Schedel, Liber chronicarum (Nuremberg Chronicle), coloured copy, 1493, scan 117. Public Domain Mark 1.0. <https://www.digitale-sammlungen.de/en/view/bsb00034024?page=117>
+- Hartmann Schedel, Liber chronicarum (Nuremberg Chronicle), coloured copy, 1493, scan 148. Public Domain Mark 1.0. <https://www.digitale-sammlungen.de/en/view/bsb00034024?page=148>
+- Hartmann Schedel, Liber chronicarum (Nuremberg Chronicle), coloured copy, 1493, scan 104. Public Domain Mark 1.0. <https://www.digitale-sammlungen.de/en/view/bsb00034024?page=104>
+
 ### Bodleian Libraries, University of Oxford
 
 - Ghent Psalter, MS. Douce 5, fol. 146r, detail: Crowd of apes tumbling and brawling before a hooded master, Ghent illuminator, ca. 1320-1330. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/3117d7e6-9e67-4c1f-ad42-b96544f1149a/>
@@ -72,8 +78,12 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### J. Paul Getty Museum
 
+- Construction of the Tower of Babel, Ms. 33, fol. 13. CC0. <https://www.getty.edu/art/collection/object/103RYH>
 - Villagers on Their Way to Church (Ms. 50 (93.MS.19), recto), Simon Bening, about 1550. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/103RXE>
+- Battle before Roussillon's Castle, Ms. Ludwig XIII 6. CC0. <https://www.getty.edu/art/collection/object/105W5D>
+- Miraculous Signs above Jerusalem, Ms. Ludwig XIII 5 v2 fol. 60. CC0. <https://www.getty.edu/art/collection/object/105W3X>
 - Soldiers Leading a Prisoner from a Walled City (Ms. 51, verso). CC0. <https://www.getty.edu/art/collection/object/108E4G>
+- Alexander Fights in the Town of the Sudracae (Ms. Ludwig XV 8, fol. 204). CC0. <https://www.getty.edu/art/collection/object/103SBJ>
 - Ceres Being Honored as the Goddess of the Harvest (Ms. 129 (2024.156), fol. 6), Etienne Colaud; Giovanni Boccaccio, about 1450–1475, illumination added about 1515–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1KA7CH>
 - Flora, the Courtesan and Goddess of Flowers, Sitting in a Garden (Ms. 129 (2024.156), fol. 49), Etienne Colaud; Giovanni Boccaccio, about 1450–1475, illumination added about 1515–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1KA7F5>
 - Irene Painting the Portrait of a Girl; Leontion, the Philosopher, Orating (Ms. 129 (2024.156), fol. 46v), Etienne Colaud; Giovanni Boccaccio, about 1450–1475, illumination added about 1515–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1KA7F0>
@@ -83,9 +93,22 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - King Avenir, Josaphat and Nachor Behold the Hell Mouth (Ms. Ludwig XV 9 (83.MR.179), fol. 261), Hans Schilling, workshop of Diebold Lauber, 1469. CC0. <https://www.getty.edu/art/collection/object/105X38>
 - The Fall of the Rebel Angels (Ms. 101 (2008.3), fol. 6), Unknown illuminator, about 1480-1490. CC0. <https://www.getty.edu/art/collection/object/109DK6>
 - Madonna and Child with Musical Angels (82.PB.108), Gherardo Starnina (Master of the Bambino Vispo), about 1410. CC0. <https://www.getty.edu/art/collection/object/103RF2>
+- Samson Pulling Down the Pillars of the Palace (Ms. 33 (88.MP.70), fol. 147). CC0. <https://www.getty.edu/art/collection/object/105T8B>
 - The Annunciation to the Shepherds (Ms. 10 (85.ML.80), fol. 67), Master of Guillaume Lambert, 1478. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105TSV>
 - September Calendar Page; Plowing and Sowing; Scorpio (Ms. Ludwig IX 18 (83.ML.114), fol. 5v), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVQ>
 - August Calendar Page; Reaping; Virgo (Ms. Ludwig IX 18 (83.ML.114), fol. 5), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVR>
+- Anne of Brittany Enthroned and Accompanied by Her Ladies-in-Waiting (Ms. 121, fol. 55). CC0. <https://www.getty.edu/art/collection/object/109Q8Z>
+- The Column of Sin; The Construction of the Ark (Ms. 33 (88.MP.70), fol. 8), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T4A>
+- The Casting of the Golden Calf; The Dance around the Golden Calf (Ms. 33 (88.MP.70), fol. 87v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T70>
+- Nebuchadnezzar Given Hospitality by a Family of Charcoal Burners (Ms. 33 (88.MP.70), fol. 216), Unknown; Jansen Enikel, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105TAA>
+- The Israelites Collecting Manna from Heaven (Ms. 33 (88.MP.70), fol. 81v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T6R>
+- Samson Working in the Corn Mill (Ms. 33 (88.MP.70), fol. 146v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T89>
+- Samson Carrying Off the City Gate of Gaza; Delilah Tying Up Samson (Ms. 33 (88.MP.70), fol. 145v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T88>
+- The Judgment of Solomon; The Building of Solomon's Temple (Ms. 33 (88.MP.70), fol. 206v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T9S>
+
+### J. Paul Getty Museum, Ms. 27, fol. 56v
+
+- A Hunter and a Dog Tracking between a Field and a Forest (Livre de la chasse), Unknown, French (Brittany), about 1430-1440. CC0. <https://www.getty.edu/art/collection/object/105TER>
 
 ### J. Paul Getty Museum, Ms. 27, fol. 57
 
@@ -130,6 +153,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 4v
 
 - July Calendar Page; Mowing; Leo, Workshop of the Master of the First Prayer Book of Maximilian, about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/105VVN>
+
+### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 5v
+
+- September Calendar Page; Plowing and Sowing; Scorpio, Workshop of the Master of the First Prayer Book of Maximilian, about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/105VVQ>
 
 ### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 6v
 
@@ -195,6 +222,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### The Cleveland Museum of Art
 
+- Hours of Queen Isabella the Catholic, f. 276v, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.276.b>
+- Hours of Queen Isabella the Catholic, f. 4v March, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.4.b>
+- Hours of Charles the Noble, King of Navarre, 1964.40.123.a: Green dragon with red ears; red hooded blue musician, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.123.a>
+- Hours of Charles the Noble, King of Navarre, 1964.40.24.a: Red and blue hybrid with a triangle; green bird-beast at a blue well, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.24.a>
 - Leaf from a Book of Hours: Saint James the Greater, Creator not recorded here; confirm on the museum page before crediting, c. 1440-50. CC0. <https://clevelandart.org/art/2011.59>
 - Hours of Charles the Noble, King of Navarre, f. 3r March, Creator not recorded here; confirm on the museum page before crediting, c. 1405. CC0. <https://clevelandart.org/art/1964.40.3.a>
 - Hours of Charles the Noble, King of Navarre, f. 80r, Creator not recorded here; confirm on the museum page before crediting, c. 1405. CC0. <https://clevelandart.org/art/1964.40.80.a>
@@ -244,6 +275,14 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - Homiliary on the Archangel Michael, W.835, image 6, Ethiopian scribe-painter, Gondar, late 17th century. CC0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/W835/>
 - Homiliary on the Archangel Michael, W.835, image 192, Ethiopian scribe-painter, Gondar, late 17th century. CC0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/W835/>
+
+### The Walters Art Museum, W.838
+
+- Canon tables leaves, W.838, image 1, Ethiopian scribe-painter, Lake Tana, late 14th or early 15th century. CC0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/W838/>
+
+### Universitaetsbibliothek Heidelberg
+
+- Codex Manesse (Cod. Pal. germ. 848), fol. 030r, Heinrich von Veldeke: poet seated among flowers and birds, Grundstockmaler and Nachtragsmaler, Zurich, c. 1300-1340. Public domain (Public Domain Mark 1.0). <https://digi.ub.uni-heidelberg.de/diglit/cpg848>
 
 ### University of Pennsylvania Libraries, Schoenberg Collection
 

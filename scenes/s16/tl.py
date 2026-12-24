@@ -26,7 +26,9 @@ D2R=math.pi/180
 # ------------------------------------------------------------------ camera
 CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(0,-20.2,-3.1, 0,0,-.75, 1640)),(23.1,(-1.05,-10.35,-3.67, -1.0,0,-3.60, 1640)),(26.0,(-1.05,-10.1,-3.67, -1.0,0,-3.64, 1640)),(28.2,(-1.0,-10.0,-3.67, -1.0,0,-3.62, 1640)),(29.35,(0,-19.6,-1.9, 0,0,0, 1640)),(31,(0,-19.6,-1.9, 0,0,0, 1640))]
 def cam(t):
-    k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]; f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); return C,r,u,f,F
+    k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]
+    if t<4.6: d=5.8+6.2*ramp(t,.4,4.5); C=np.array([0,-d,0.]); F=d*3200/12       # starts with scene 15's lens and draws back while it closes: the solid keeps its size
+    f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); return C,r,u,f,F
 def project(P,t):
     """world -> 1080p stage units (origin centre, y down), depth, pixels per unit"""
     C,r,u,f,F=cam(t); q=np.asarray(P,float)-C; d=q@f; return np.stack([F*(q@r)/d,-F*(q@u)/d],-1),d

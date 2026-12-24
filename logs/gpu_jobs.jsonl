@@ -122,3 +122,14 @@
 {"at": "20:18:12", "label": "t01_chk2 frames", "wait": 142.6, "run": 1.9, "setup": 1.5}
 {"at": "20:18:13", "label": "s13 frames", "wait": 138.3, "run": 1.7, "setup": 0.7}
 {"at": "20:19:36", "label": "blender s15 rough", "wait": 207.3, "run": 83.1}
+{"at": "20:20:32", "label": "s17 preview", "wait": 288.2, "run": 55.0, "setup": 10.1}
+{"at": "20:22:28", "label": "blender s01 final 3D", "wait": 298.1, "run": 116.6}
+{"at": "20:22:30", "label": "t_world_c frames", "wait": 323.9, "run": 2.0, "setup": 1.5}
+{"at": "20:22:35", "label": "s16 frames", "wait": 305.2, "run": 4.8, "setup": 2.2}
+{"at": "20:22:38", "label": "t01_chk2 frames", "wait": 262.5, "run": 2.3, "setup": 1.7}
+{"at": "20:22:40", "label": "s19 frames", "wait": 256.0, "run": 2.7, "setup": 2.0}
+{"at": "20:22:42", "label": "t_page frames", "wait": 241.7, "run": 1.6, "setup": 0.7}
+{"at": "20:22:45", "label": "s04 frames", "wait": 231.9, "run": 2.6, "setup": 1.8}
+{"at": "20:22:49", "label": "s03 frames", "wait": 225.9, "run": 3.8, "setup": 2.4}
+{"at": "20:22:56", "label": "s17 frames", "wait": 189.6, "run": 7.0, "setup": 3.3}
+{"at": "20:23:07", "label": "s09 try", "wait": 196.3, "run": 11.8}

@@ -39,14 +39,14 @@ def paper(S,t,cam):
     S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(.5,1),tint=tone(TX,1.02),sat=.95,shadow=.45,shadow_off=(5,4),shadow_blur=9,rim=.25)
     crowd(S,d,t,p,j,tone,x)
 def fool(S,d,t,p,top,rot,tint):
-    H=50; s=.5+.5*math.sin(p*9)
-    if p<8.6: pose=add(dict(head=4*math.sin(p*1.3),armR=-10,armL=12+4*math.sin(p*1.1),crest=8*math.sin(p*2)),dangle(p,8)); f='calm' if p<4 else 'curious'; fl=True; dy=0
-    elif p<10.: pose=add(dict(head=-14,crest=22,torso=-4,armL=30),dangle(p,14)); f='wonder'; fl=False if False else True; dy=0
-    elif p<13.5: k=1 if int(round(p*8))%2 else -1; pose=dict(head=-16+k*1.2,crest=26+k*3,torso=-6,armL=46+k*2,armR=-46-k*2,foreL=30,foreR=-30,root=(0,k*.5,0)); f='shock'; fl=True; dy=0
-    elif p<14.4: k=1 if int(round(p*8))%2 else -1; pose=dict(head=20*k,crest=-34*k,torso=9*k,armL=96,armR=-96,foreL=36,foreR=-36,tasA=40*k,tasB=-40*k,earL=30*k,root=(0,-k*3,-3 if k>0 else 0)); f='shock'; fl=True; dy=0
-    elif p<15.6: k=1 if int(round(p*4))%2 else -1; pose=dict(head=6*k,crest=-10,torso=3,armL=80,armR=-80,foreL=30,foreR=-30); f='shock'; fl=True; dy=0
-    else: pose=add(dict(head=-6,armL=60,armR=-60,foreL=30,foreR=-30,crest=-18),dangle(p,6)); f='worry'; fl=True; dy=0
-    d['fool'].draw(top[0],top[1]+16+dy,H,t=t,pose=pose,face=f,show=('compass',),flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
+    H=64; k=1 if int(round(p*8))%2 else -1; k2=1 if int(round(p*4))%2 else -1; dy=27; dx=0.
+    if p<8.6: pose=add(dict(head=5*math.sin(p*1.3),armR=-28-26*max(0,math.sin(p*1.05)),foreR=-20,armL=26,foreL=30,crest=8*math.sin(p*2),torso=2*math.sin(p*1.1)),dangle(p,8)); f='smug' if p<4.4 or 6.4<p<7.2 else 'delight'; dy=23      # proud of his tower, measures the air with the compass
+    elif p<10.: pose=add(dict(head=-15,crest=22,torso=-5,armL=30,foreL=20,armR=-24),dangle(p,14)); f='curious' if p<9.1 else 'wonder'; dy=23
+    elif p<13.5: pose=dict(head=-17+k*1.2,crest=27+k*3,torso=-7,armL=44+k*2,armR=-40-k*2,foreL=-34,foreR=30,tasA=6*k,tasB=-6*k); f='shock'; dy=28+.5*k        # frozen, both hands on the wall
+    elif p<14.45: pose=dict(head=22*k,crest=-36*k,torso=10*k,armL=128+14*k,armR=-122+14*k,foreL=24,foreR=-24,tasA=42*k,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dy=23-2.5*k; dx=2.4*k
+    elif p<15.6: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=48,armR=-46,foreL=-40,foreR=36,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if p<15.1 else 'blink'; dy=30
+    else: pose=add(dict(head=-9,armL=44,armR=-42,foreL=-34,foreR=32,crest=-20,torso=-3),dangle(p,7)); f='worry'; dy=29
+    d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=('compass',),flip=True,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
 def crowd(S,d,t,p,j,tone,tx):
     for i,(n,x,h,fl,ph) in enumerate(CROWD):
         P=d['cast'][n]; q=p+ph*3; near=math.exp(-((x-TX)/420)**2); t0=9.3+.0011*abs(x-650)+ph*.35; face='shock'; k=P.rig.get('up',{}); po=LOOKUP(P,q,ph*6)

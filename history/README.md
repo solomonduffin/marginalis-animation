@@ -264,6 +264,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s04/2017_preview.mp4)
 
+**20:17  cast.** The shared cast, labelled: heavenhell.
+
+![](cast/2017_cast_heavenhell.jpg)
+
 **20:18  s14.** The joke finds its face: the Looker leans through the clouds to a tower as big as its fingernail.
 
 ![](s14/2018_s14_11.40.jpg)
@@ -271,3 +275,19 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:18  s09.** s09: first working tear, far too much light (before)
 
 ![](s09/2018_f_19.80.jpg)
+
+**20:20  s17.** s17: preview version 1
+
+[watch the clip](s17/2020_preview.mp4)
+
+**20:22  s03.** The owl arrives (Harley bestiary, 1230s): it hoots, and is asleep when the Fool looks round
+
+![](s03/2022_s03_3.50.jpg)
+
+**20:22  s04.** Last frame: the ring closes round the Fool, the room inside it goes dark, the painted ones cheer
+
+![](s04/2022_s04_20.96.jpg)
+
+**20:22  cast.** The shared cast, labelled: world.
+
+![](cast/2022_cast_world.jpg)

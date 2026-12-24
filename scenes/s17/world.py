@@ -23,7 +23,7 @@ vec4 image(vec2 p){
  // light: the sheet is not flat, and it breathes a little when the wind comes through
  vec2 d=vec2(26.,0.); vec2 g=vec2(H(w+d,T*breathe)-H(w-d,T*breathe),H(w+d.yx,T*breathe)-H(w-d.yx,T*breathe)); float rk=dot(g,ldir)*2.1; float edge=length(vec2(w.x,w.y*.72)); rk+=.10*dot(normalize(vec2(w.x,w.y*.8)+1e-3),ldir)*smoothstep(330.,120.,edge)*(1.-far);
  float o=(1.-far)*tex_; c*=1.+(rk>0.?.34:.60)*rk*o;
- vec2 pq=(w-pool.xy)/pool.zw; float fall=exp(-dot(pq,pq)); vec3 li=mix(dark,warm,fall); li+=glow.w*exp(-pow(length((w-glow.xy)/vec2(glow.z,glow.z*.72)),2.))*vec3(.30,.20,.09); c*=mix(vec3(1.),li,night);
+ vec2 pq=(w-pool.xy)/pool.zw; float fall=exp(-dot(pq,pq)); vec3 li=mix(dark,warm,fall); li+=glow.w*exp(-pow(length((w-glow.xy)/vec2(glow.z,glow.z*.72)),2.))*vec3(.30,.20,.09); c*=mix(vec3(1.182,1.078,1.004),li,night);   // the first factor makes the finished, graded frame exactly #E9DDC0
  // shadows: a soft one on the skin right behind the paper, a long one on the ground
  if(hasf>0){ float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<14;i++){ float r=sqrt((float(i)+.5)/14.)*17.; float a=float(i)*2.39996+j; s+=FA(w-vec2(13.,9.)+vec2(cos(a),sin(a))*r,0.); } s/=14.;
   float y=w.y-gy; float g=0.; if(y>-6.){ float yy=max(y,0.); float bl=3.+yy*.16; for(int i=0;i<18;i++){ float r=sqrt((float(i)+.5)/18.)*bl; float a=float(i)*2.39996+j; vec2 v=vec2(cos(a),sin(a))*r; g+=FA(vec2(w.x-yy*1.05+v.x,gy-8.-yy*1.75+v.y),0.); } g/=18.; g*=exp(-yy/210.)*smoothstep(-6.,4.,y); }

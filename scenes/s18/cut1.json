@@ -1,0 +1,10 @@
+[
+{"src":"research/raw/drolleries/charles_f123r_red_eared_dragon.jpg","box":[680,405,1105,845],"out":"assets/cut/s18/finch.png","border":3},
+{"src":"research/raw/drolleries/charles_f123r_red_eared_dragon.jpg","box":[3420,1385,3830,1890],"out":"assets/cut/s18/bee_eater.png","border":3},
+{"src":"research/raw/drolleries/charles_f24r_triangle_player.jpg","box":[3577,2550,4430,3720],"out":"assets/cut/s18/triangle.png","border":6},
+{"src":"research/raw/drolleries/charles_f123r_red_eared_dragon.jpg","box":[3324,2655,4100,5040],"out":"assets/cut/s18/dragon.png","border":7},
+{"src":"research/raw/drolleries/charles_f123r_red_eared_dragon.jpg","box":[1390,4990,2570,6060],"out":"assets/cut/s18/jug.png","border":7},
+{"src":"research/raw/drolleries/charles_f24r_triangle_player.jpg","box":[1545,5200,2860,6000],"out":"assets/cut/s18/birdlady.png","border":7},
+{"src":"research/raw/africa_americas/w838_canon_table_birds.jpg","box":[1100,190,1420,520],"out":"assets/cut/s18/parrot_a.png","border":4},
+{"src":"research/raw/africa_americas/w838_canon_table_birds.jpg","box":[2380,490,2760,850],"out":"assets/cut/s18/parrot_b.png","border":4}
+]

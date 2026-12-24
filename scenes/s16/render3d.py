@@ -75,7 +75,7 @@ def setup(t):
         for q in SOL: q.hide_render=True
         if SOLID is None: SOLID=make_solid()
         o,v=SOLID; o.hide_render=False; v.outputs[0].default_value=max(0.,(t-solid.T0)/(solid.T1-solid.T0))**(1/.72) if t<solid.T1 else 1.1; z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
-        C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-8,-7.5,5),(0,0,0)); KEY.data.energy=1700; KEY.data.size=1.6; BNC.data.energy=10; return
+        C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); KEY.data.energy=1900; KEY.data.size=.5+1.1*tl.ramp(t,0,3); BNC.data.energy=10; return
     if SOLID: SOLID[0].hide_render=True
     for n,(o,_,_) in O.items(): o.hide_render=True
     C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920

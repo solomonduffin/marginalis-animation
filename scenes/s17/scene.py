@@ -54,12 +54,12 @@ vec4 image(vec2 p){ vec2 u=p/vec2(R.x/R.y,1.)*.5+.5; vec4 a=texture(ln,u); if(a.
 CAM=[(0,(0,0,0)),]
 def camera(t):
     """x, y, zoom. A long fall towards the dot, a rest at the hole, then a slow drift to the one who sits beside it."""
-    if t<3.3: u=ramp(t,.30,3.3,0,1,lambda q:smooth(q)**.92); return 0.,0.,math.exp(lerp(math.log(Z0),math.log(1.92),u))
-    k=keys(t,[(3.3,(0.,0.,math.log(1.92))),(4.3,(0.,0.,math.log(1.98))),(6.0,(-292.,16.,0.),smoother),(15.0,(-292.,16.,math.log(1.045)),lambda u:u),(20.7,(-300.,14.,math.log(1.05)),smooth),(22.7,(-470.,-46.,math.log(1.80)),smoother),(24.9,(-474.,-50.,math.log(1.90)),lambda u:u),(26.2,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
+    if t<3.3: u=ramp(t,.30,3.3,0,1,lambda q:smooth(q)**.92); z=math.exp(lerp(math.log(Z0),math.log(2.36),u)); q=smooth((z-.55)/1.8); return 138*q,-20*q,z
+    k=keys(t,[(3.3,(138.,-20.,math.log(2.36))),(4.0,(140.,-20.,math.log(2.42))),(6.0,(-292.,16.,0.),smoother),(15.0,(-292.,16.,math.log(1.045)),lambda u:u),(20.7,(-300.,14.,math.log(1.05)),smooth),(22.7,(-470.,-46.,math.log(1.80)),smoother),(24.9,(-474.,-50.,math.log(1.90)),lambda u:u),(26.2,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
     n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=ramp(t,10.2,14.6)-ramp(t,14.9,17.5)
-    return dict(night=n,dark=(.40-.07*d+.07*w,.275-.045*d+.03*w,.165-.015*d+.0*w),warm=(1.07-.10*d+.05*w,.985-.09*d+.02*w,.845-.05*d-.02*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.85*g))
+    return dict(night=n,dark=(.40-.07*d+.07*w,.275-.045*d+.03*w,.165-.015*d+.0*w),warm=(1.21-.13*d+.05*w,1.02-.10*d+.03*w,.835-.05*d-.01*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.85*g))
 def hopy(u): return 4*u*(1-u)
 def marotte(p):
     """x,y,rot,squash,pose,face,where"""
@@ -186,7 +186,7 @@ def setup(S):
 def draw(S,t):
     p=step(t); cx,cy,zm=camera(t); S.camera(cx,cy,0,zm); S.post.update(paper=.55*ramp(t,.3,2.5),vig=.35,bloom=.35*ramp(t,.1,1.))
     a=(p-ON-.75)/1.5; S.F.tear=a if 0<=a<1 else None
-    if t<4.0: S.W.page(t,None,tex=ramp(t,.15,1.4),**mood(t))
+    if t<3.7: S.W.page(t,None,tex=ramp(t,.15,1.4),**mood(t))
     else:
         o=fool(p,t); m=marotte(p); view=o['view']; kw=dict(head=o['head'],c=o['c'],lag=o['lag'],cflip=o['cflip'],crown=o['crown'],up=o['up'],swap=o['swap'],zo=o['zo'],held=o['held']); fx=dict(shadow=.26,shadow_off=(4,6),shadow_blur=9,rim=.25); tt=tau(t) if view=='sit' else -1.
         lap=m is not None and m[6]=='lap'; ranges=['body','arms'] if lap else ['all']; L=[]

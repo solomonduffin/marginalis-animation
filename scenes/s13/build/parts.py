@@ -35,6 +35,11 @@ def pmask(sh,ps):
     z=np.zeros(sh[:2],np.uint8)
     for p in ps: cv2.fillPoly(z,[np.array(p,np.int32)],255,lineType=cv2.LINE_AA)
     return z.astype(np.float32)/255
+def smooth_(P,n=10):
+    P=[np.array(a,float) for a in P]; q=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]]; o=[]
+    for i in range(1,len(q)-2):
+        a,b,c,d=q[i-1:i+3]; o+=[.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t**3) for t in np.arange(n)/n]
+    return np.array(o+[P[-1]])
 def sp(xs,ys,x):
     from numpy import interp
     # smooth interpolation (pchip-like through cubic on dense points)
@@ -57,7 +62,11 @@ if __name__=='__main__':
     # ---------- heads (pivot = base of the neck; hc = where the halo centre sits, in head pixels)
     H=dict(h_wreath=((185,470),(150,205),-1),h_green_r=((165,392),(175,175),-1),h_sing=((95,470),(150,185),-1),h_gold_l=((215,452),(140,190),1),h_green_l=((165,440),(130,180),1),h_red=((95,415),(165,175),1),h_m1=((108,238),(100,95),0),h_m3=((145,275),(115,105),-1),h_m2=((160,212),(95,95),1))
     for n,(p,hc,f) in H.items():
-        q=rgba(n); m=n.startswith('h_m'); c=warm(q[...,:3],.55 if m else 1.,1.12 if m else 1.16); a=q[...,3]/255
+        q=rgba(n); m=n.startswith('h_m')
+        if n=='h_wreath': # the little one is seen close: give her back the bridge of her nose, close the long cracks in her face, make a face with the eye shut
+            ox,oy=3082,3123; src=S_[oy:oy+q.shape[0],ox:ox+q.shape[1]]; add_=pmask(q.shape,[[(50,140),(47,152),(39,162),(29,173),(19,182),(22,190),(52,190),(56,150)]]); q[...,3]=np.maximum(q[...,3],add_*255); u=src.copy(); g=cv2.cvtColor(u.astype(np.uint8),cv2.COLOR_RGB2GRAY); bh=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,np.ones((9,9),np.uint8)); fm=pmask(q.shape,[[(50,118),(92,84),(118,120),(135,190),(140,300),(60,310),(18,262),(30,226),(14,206),(22,180),(46,186)]])>.5; em=pmask(q.shape,[[(50,146),(64,150),(86,176),(82,184),(50,182)]])>.5; cr=((bh>17)&fm&~em).astype(np.uint8); cr[(np.indices(cr.shape)[1]<44)&(np.indices(cr.shape)[0]>194)]=0; cr=cv2.dilate(cr,np.ones((3,3),np.uint8)); u=cv2.inpaint(u.astype(np.uint8),cr,4,cv2.INPAINT_TELEA).astype(np.float32); q[...,:3]=u
+            lid=pmask(q.shape,[[(53,152),(63,153),(85,175),(83,183),(66,184),(52,180)]]); sk=cv2.inpaint(u.astype(np.uint8),(cv2.dilate(lid,np.ones((5,5)))>.3).astype(np.uint8),9,cv2.INPAINT_TELEA).astype(np.float32); sk=cv2.GaussianBlur(sk,(0,0),2.2)+(u-cv2.GaussianBlur(u,(0,0),2.2))[60:60+q.shape[0]] if False else cv2.GaussianBlur(sk,(0,0),1.6)*1.06; la=cv2.GaussianBlur(lid,(0,0),1.5)[...,None]; shut=u*(1-la)+sk*la; z=np.zeros(q.shape[:2],np.uint8); cv2.polylines(z,[np.round(smooth_([(53,171),(60,176),(68,179),(77,179),(85,175)])*16).astype(np.int32)],False,255,2,cv2.LINE_AA,shift=4); z=cv2.GaussianBlur(z.astype(np.float32)/255,(0,0),.6)[...,None]; shut=shut*(1-.88*z)+np.array([52,34,22],np.float32)*.88*z; hc2=warm(shut,1.,1.16); r=4; save('h_wreath_shut',hc2,q[...,3]/255,p,r=r)
+        c=warm(q[...,:3],.55 if m else 1.,1.12 if m else 1.16); a=q[...,3]/255
         if m: # small scans are enlarged once, cleanly
             s=1.55; c=cv2.resize(c,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4); a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC); p=(p[0]*s,p[1]*s); hc=(hc[0]*s,hc[1]*s); a=np.clip(a,0,1); a0=a; a=cv2.morphologyEx(np.pad(a,40),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(35,35)))[40:-40,40:-40]; hole=((a0<.9)&(a>.3)).astype(np.uint8); c=cv2.inpaint(np.clip(c,0,255).astype(np.uint8),cv2.dilate(hole,np.ones((5,5),np.uint8)),7,cv2.INPAINT_TELEA).astype(np.float32)
         r=4; c2,a2,pad=rim(c,a,r); ys,xs=np.where(a2>.01); y0,x0=max(0,ys.min()-2),max(0,xs.min()-2); save(n,c,a,p,r=r,face=f,hc=[hc[0]+pad-x0,hc[1]+pad-y0])

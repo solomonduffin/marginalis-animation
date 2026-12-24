@@ -1,0 +1,5 @@
+[
+{"src":"research/raw/architecture/castle_getty_roussillon.jpg","box":[3060,680,3325,1740],"pos":[[3180,950],[3190,1130],[3180,1350],[3150,1600]],"neg":[[3400,1200],[3000,1400],[3280,1700]],"out":"assets/cut/s11/rtower.png","border":0},
+{"src":"research/raw/architecture/city_getty_sudracae.jpg","box":[1290,600,2090,1500],"pos":[[1480,720],[1500,1000],[1640,1100],[1850,900],[1950,800],[2080,680],[1950,1150],[1600,1300],[1850,1300],[1700,720]],"neg":[[1300,680],[1750,1480],[1400,560],[1950,620]],"out":"assets/cut/s11/pcity.png","border":0,"keep":3},
+{"src":"research/raw/architecture/city_getty_sudracae.jpg","box":[2990,850,3600,1700],"pos":[[3200,950],[3200,1300],[3430,1250],[3450,1450],[3200,1550],[3100,1100]],"neg":[[3400,950],[3300,1680],[3050,860]],"out":"assets/cut/s11/dome.png","border":0,"keep":2}
+]

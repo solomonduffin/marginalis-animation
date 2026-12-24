@@ -49,3 +49,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:18** tools/credits.py writes docs/CREDITS.md from the scans and recordings the code really names: 209 sources, all cleared for film use. Run it again before the final render.
 
 **20:20** Research complete (12 catalogues, 1068 licence-checked records). Temporary soundtrack for the whole film done and measured: 518 cues, -16 LUFS. Decisions: scene 06 runs on a 0.625 s beat; two seconds of black at the end for the last bell, so the film is 6:28. First complete draft assembled with sound (mostly title slates still).
+
+**20:23** Cast workflow finished: all five groups delivered with documents, labelled sheets and lists of weak spots.

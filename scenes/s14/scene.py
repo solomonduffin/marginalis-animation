@@ -73,7 +73,7 @@ def headto(root,chest,f,roll=0.):
     f=uni(f); R=(Ry(math.degrees(math.atan2(-f[0],-f[2])))@Rx(math.degrees(math.asin(f[1])))@Rz(roll))[:3,:3]; C=(root@chest)[:3,:3]; C=C/np.linalg.norm(C[:,0]); m=np.eye(4); m[:3,:3]=C.T@R; return m
 def tower_w(cam,t,z=12.): x,y=tower_at(t); return cam.unproj(x,y,z)
 # x, top, z, width, picture, flip, tone, id, shade
-SWELL=[(-5.2,-1.2,23.5,11.5,2,1,2,.11,.06),(3.2,-3.1,22.,9.,0,1,0,.23,.02),(10.5,-2.6,24.,11.,5,-1,3,.37,0.),(-13.,-2.2,25.,10.,3,1,3,.53,.02),(-1.,-4.2,20.5,8.,4,-1,3,.61,.02),(7.,-4.4,20.,9.,1,1,1,.71,.0)]
+SWELL=[(-5.2,-1.2,23.5,11.5,2,1,1,.11,-.05),(3.2,-3.1,22.,9.,0,1,0,.23,.02),(10.5,-2.6,24.,11.,5,-1,3,.37,0.),(-12.5,-2.6,22.,10.,3,1,2,.53,.02),(-1.,-4.2,20.5,8.,4,-1,3,.61,.02),(7.,-4.4,20.,9.,1,1,2,.71,.0)]
 def look(S,d,cam,t,add):
     """The Looker. Hangs a sphere in the sky, notices something, leans down, looks, straightens it, leaves."""
     j=sm(t,8.9,11.1)*(1-sm(t,15.1,17.3)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
