@@ -26,18 +26,20 @@ def finish(fg,al,m,keep=1,near=None):
     # solid inside
     h=(al>.5).astype(np.uint8); inv=1-h; n2,l2,s2,_=cv2.connectedComponentsWithStats(inv,connectivity=4)
     for i in range(1,n2):
-        if s2[i,4]<140 and s2[i,0]>0 and s2[i,1]>0: al[l2==i]=1
+        if s2[i,4]<240 and s2[i,0]>0 and s2[i,1]>0: al[l2==i]=1
     e=cv2.dilate((al>.9).astype(np.uint8),np.ones((3,3),np.uint8)); return np.dstack([fg,al*255]).clip(0,255).astype(np.uint8)
 items=[]
 def put(name,kind,rgba,base,tip):
     a=rgba[...,3]; ys,xs=np.where(a>12); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1; c=rgba[y0:y1,x0:x1]
     # bleed colour outwards so scaling never picks up vellum
     items.append(dict(name=name,kind=kind,img=c,base=(base[0]-x0,base[1]-y0),ang=math.atan2(tip[1]-base[1],tip[0]-base[0])))
-def poly(name,kind,view,pts,base,tip,sub=(),keep=1,lo=26,hi=70):
-    S,f,ox,oy=VW[view]; P=np.array(pts,float)*f+[ox,oy]; x0,y0=np.floor(P.min(0)).astype(int)-4; x1,y1=np.ceil(P.max(0)).astype(int)+4; x0=max(x0,0); y0=max(y0,0)
-    fg,al=alpha(S,x0,y0,x1,y1,lo,hi); m=np.zeros(al.shape,np.float32); cv2.fillPoly(m,[np.int32(P-[x0,y0])],1.)
+def poly(name,kind,view,pts,base,tip,sub=(),keep=1,lo=15,hi=44):
+    S,f,ox,oy=VW[view]; P=np.array(pts,float)*f+[ox,oy]; x0,y0=np.floor(P.min(0)).astype(int)-14; x1,y1=np.ceil(P.max(0)).astype(int)+14; x0=max(x0,0); y0=max(y0,0)
+    fg,al=alpha(S,x0,y0,x1,y1,30,72); rw=src[S][y0:y1,x0:x1].astype(np.float32); bb=BG[S][y0:y1,x0:x1]; ss=cv2.GaussianBlur(rw.max(-1)-rw.min(-1),(0,0),1.)-(bb.max(-1)-bb.min(-1)); al=np.maximum(al,np.clip((ss-11)/14,0,1)); fg=np.clip((rw-bb*(1-al[...,None]))/np.maximum(al[...,None],.3),0,255); m=np.zeros(al.shape,np.float32); cv2.fillPoly(m,[np.int32(P-[x0,y0])],1.)
     for s in sub: cv2.fillPoly(m,[np.int32(np.array(s,float)*f+[ox,oy]-[x0,y0])],0.)
-    m=cv2.GaussianBlur(m,(0,0),1.2); r=finish(fg,al,m,keep)
+    el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)); m=cv2.dilate(m,el(5)); m=np.clip((cv2.GaussianBlur(m,(0,0),7)-.5)*5+.5,0,1)
+    hard=((al*m)>.45).astype(np.uint8); hard=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el(4)); op=cv2.morphologyEx(hard,cv2.MORPH_OPEN,el(6)); keepm=cv2.GaussianBlur(cv2.dilate(op,el(2)).astype(np.float32),(0,0),1.); inn=cv2.erode(op,el(2)).astype(np.float32); inn=cv2.GaussianBlur(inn,(0,0),.8)
+    raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m*keepm,inn); fg=fg*(1-inn[...,None])+raw*inn[...,None]; r=finish(fg,al,np.ones_like(al),keep)
     if r is None: print('empty',name); return
     g=lambda p:np.array(p,float)*f+[ox,oy]-[x0,y0]; put(name,kind,r,g(base),g(tip))
 # ---------------- acanthus family -----------------
@@ -78,30 +80,49 @@ poly('redbud','bud','z5',[(790,345),(765,400),(595,548),(585,535),(640,450),(700
 def auto():
     im=src['J']; H,W=im.shape[:2]; fg,al=alpha('J',0,0,W,H,40,95); m=np.zeros((H,W),np.uint8)
     for x0,y0,x1,y1 in((130,380,1140,4000),(130,4000,1130,5500),(1130,4330,4250,5560),(3300,300,4260,1100),(3700,1000,4350,4300)): m[y0:y1,x0:x1]=1
-    f=im.astype(np.float32); n,lab,st,ce=cv2.connectedComponentsWithStats(((al>.4)&(m>0)).astype(np.uint8),connectivity=8); D=[];Q=[]
+    f=im.astype(np.float32); D=[];Q=[]; r,g,b=f[...,0],f[...,1],f[...,2]
+    au=((r-b>38)&(r>118)&(g>.62*r)&(g<.93*r)&(al>.5)&(m>0)).astype(np.uint8); au=cv2.morphologyEx(cv2.morphologyEx(au,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)),cv2.MORPH_OPEN,np.ones((9,9),np.uint8)); n,lab,st,ce=cv2.connectedComponentsWithStats(au)
+    ink=(f.max(-1)<95)&(f.max(-1)-f.min(-1)<45)
     for i in range(1,n):
         x,y,w,h,a=st[i]
-        if a<60 or w>230 or h>230 or a>16000 or x<140: continue
-        k=lab[y:y+h,x:x+w]==i; c=f[y:y+h,x:x+w][k]; mx=c.max(-1); mn=c.min(-1); sat=(mx-mn); r,g,b=c.T
-        gold=((r-b>45)&(r>120)&(g>.6*r)&(g<r)).mean(); ink=((mx<110)&(sat<42)).mean(); col=((sat>60)&~((r-b>45)&(g>.6*r)&(g<r))).mean()
-        if col>.10: continue
-        R=np.dstack([fg[y:y+h,x:x+w],al[y:y+h,x:x+w]*k*255]).astype(np.uint8)
-        if gold>.12 and a>900 and ink>.15: D.append((a,R))
-        elif ink>.55 and 150<a<2600 and max(w,h)<150 and max(w,h)>24: Q.append((a,R))
+        if a<420 or max(w,h)>125 or min(w,h)<20: continue
+        cx,cy=ce[i]; R=max(w,h)*.5+21; x0,y0=int(cx-R-3),int(cy-R-3); x1,y1=int(cx+R+3),int(cy+R+3)
+        if x0<0 or y0<0 or x1>W or y1>H: continue
+        yy,xx=np.mgrid[y0:y1,x0:x1]; dd=np.hypot((xx-cx),(yy-cy)); M=np.clip(R-dd,0,1).astype(np.float32); rgb=f[y0:y1,x0:x1]; sat=rgb.max(-1)-rgb.min(-1); go=(rgb[...,0]-rgb[...,2]>30)&(rgb[...,1]>.6*rgb[...,0])&(rgb[...,1]<rgb[...,0]); A=al[y0:y1,x0:x1]
+        colr=((sat>55)&~go&(A>.5)&(M>0)).sum()/max(1,((A>.5)&(M>0)).sum()); iq=ink[y0:y1,x0:x1][(A>.5)&(M>0)].mean()
+        gr=((rgb[...,1]>rgb[...,0]+4)&(rgb[...,1]>rgb[...,2]+8)&(M>0)).mean(); ed=ink[y0:y1,x0:x1][(dd>R-24)&(dd<R-8)].mean()
+        if colr>.08 or iq<.24 or gr>.02 or ed<.12: continue
+        F=fg[y0:y1,x0:x1].copy(); l=F.max(-1); gg=(np.clip((l-85)/40,0,1)*np.clip((F[...,0]-F[...,2]-14)/26,0,1))[...,None]; l2=np.clip((l-90)/130,0,1)[...,None]; F=F*(1-gg*.7)+gg*.7*(np.array([160,106,32.])*(1-l2)+np.array([253,212,116.])*l2)
+        R2=finish(F,A,M,1,near=np.array([cx-x0,cy-y0]))
+        if R2 is not None: D.append((a,R2))
+    n,lab,st,ce=cv2.connectedComponentsWithStats(((al>.4)&(m>0)).astype(np.uint8),connectivity=8)
+    for i in range(1,n):
+        x,y,w,h,a=st[i]
+        if a<150 or a>2600 or max(w,h)>150 or max(w,h)<=24 or x<140: continue
+        k=lab[y:y+h,x:x+w]==i; c=f[y:y+h,x:x+w][k]
+        if ((c.max(-1)<120)&(c.max(-1)-c.min(-1)<45)).mean()>.62: Q.append((a,np.dstack([fg[y:y+h,x:x+w],al[y:y+h,x:x+w]*k*255]).astype(np.uint8)))
     D.sort(key=lambda v:-v[0]); Q.sort(key=lambda v:-v[0]); print('dots',len(D),'squiggles',len(Q)); return D,Q
 D,Q=auto()
 for i,(a,R) in enumerate(D[:44]): h,w=R.shape[:2]; put(f'dot{i}','dot',R,(w/2,h/2),(w,h/2))
 for i,(a,R) in enumerate(Q[:60]): h,w=R.shape[:2]; put(f'squig{i}','squig',R,(w/2,h/2),(w,h/2))
 # ---------------- ivy family -----------------
-def leaf(name,view,base,tip,kind='ivy',rf=.66):
+def leaf(name,view,base,tip,kind='ivy',rf=.66,fill=500):
     S,f,ox,oy=VW[view]; b=np.array(base,float)*f+[ox,oy]; t=np.array(tip,float)*f+[ox,oy]; c=b+(t-b)*.5; L=np.hypot(*(t-b)); r=max(L*rf,30); x0,y0=np.int32(c-r-4); x1,y1=np.int32(c+r+4)
-    fg,al=alpha(S,x0,y0,x1,y1,52 if S=='N' else 60,100 if S=='N' else 112); yy,xx=np.mgrid[y0:y1,x0:x1]; d=(t-b)/L; m=((np.hypot(xx-c[0],yy-c[1])<r)&((xx-b[0])*d[0]+(yy-b[1])*d[1]>-3)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1.)
-    R=finish(fg,al,m,1,near=c-[x0,y0])
+    fg,al=alpha(S,x0,y0,x1,y1,60 if S=='N' else 62,106 if S=='N' else 114); yy,xx=np.mgrid[y0:y1,x0:x1]; d=(t-b)/L; m=((np.hypot(xx-c[0],yy-c[1])<r)&((xx-b[0])*d[0]+(yy-b[1])*d[1]>-3)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1.)
+    hard=((al*m)>.4).astype(np.uint8); el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)); cl=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el if kind!='bell' else cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); core=cv2.erode(cv2.morphologyEx(cl,cv2.MORPH_OPEN,el),np.ones((3,3),np.uint8)).astype(np.float32); core=cv2.GaussianBlur(core,(0,0),.8)
+    raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m,core*m); fg=fg*(1-core[...,None])+raw*core[...,None]
+    if 'gold' in kind:   # the leaf is real gold: show it lit, not in the shade it was photographed in
+        l=fg.max(-1); g=.85*np.clip((l-68)/26,0,1)[...,None]*np.clip((fg[...,0]-fg[...,2]-8)/24,0,1)[...,None]; l2=np.clip((l-50)/110,0,1)[...,None]; gold=np.array([150,98,26.])*(1-l2)+np.array([250,206,104.])*l2; fg=fg*(1-g)+gold*g
+    R=finish(fg,al,np.ones_like(al),1,near=c-[x0,y0])
     if R is not None: put(name,kind,R,b-[x0,y0],t-[x0,y0])
 IV=[('gold',(483,285),(493,160)),('gold',(1108,352),(1115,262)),('gold',(1387,350),(1400,245)),('blue',(1232,362),(1240,262)),('blue',(978,370),(960,270)),('blue',(930,440),(938,525)),('gold',(790,435),(770,512)),('gold',(1045,425),(1060,505)),('red',(1180,432),(1168,520)),('red',(715,378),(592,398)),('gold',(705,270),(600,215)),('blue',(778,215),(770,95)),('gold',(865,262),(995,235)),('red',(1655,175),(1610,90)),('gold',(1780,160),(1830,50)),('pink',(1830,215),(1915,185)),('red',(1757,310),(1755,395)),('gold',(1630,240),(1515,215)),('pink',(1640,365),(1535,340)),('blue',(1640,540),(1535,540)),('gold',(1715,555),(1815,510)),('gold',(1625,645),(1520,625)),('blue',(1680,655),(1780,690)),('red',(1600,775),(1495,770)),('gold',(1650,770),(1735,830)),('gold',(1600,900),(1495,900))]
-for i,(c,b,t) in enumerate(IV): leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c)
+for i,(c,b,t) in enumerate(IV):
+    if i in(12,18,25,20): continue
+    leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c)
 BU=[('n2',(425,162),(443,104)),('n2',(1492,205),(1497,131)),('n2',(1012,148),(931,143)),('n2',(588,112),(668,98)),('n1',(596,158),(511,167)),('n1',(363,165),(372,238)),('n1',(1608,152),(1532,136)),('n1',(938,196),(934,266)),('n1',(1118,228),(1130,300)),('n1',(1630,366),(1703,350)),('n1',(1668,480),(1588,470))]
-for i,(v,b,t) in enumerate(BU): leaf(f'bell{i}',v,b,t,'bell',.62)
+for i,(v,b,t) in enumerate(BU):
+    if i in(1,2): continue
+    leaf(f'bell{i}',v,b,t,'bell',.62)
 # ---------------- pack -----------------
 W=4096; pad=14; x=y=pad; row=0; items.sort(key=lambda d:-d['img'].shape[0]); place=[]
 for d in items:
@@ -134,3 +155,18 @@ def strip(name,S,f,ox,oy,pts,half,L=640):
 strip('green','J',1/.6,0,4100,[(1330,422),(1440,447),(1500,462),(1600,475),(1720,486),(1835,503)],24)
 strip('blue','J',1.5538,0,200,[(415,640),(440,720),(462,800),(478,870),(480,940),(470,1020),(450,1120)],24)
 strip('green2','J',1/.65,0,2400,[(395,585),(400,700),(405,800),(410,900)],24)
+
+def tile(name,raw,a,b):
+    r=np.asarray(Image.open(O+f'raw_{raw}.png')).astype(np.float32)[a:b]; al=r[...,3:]/255; al=np.stack([cv2.GaussianBlur(al[...,0],(3,1),0)],-1)
+    r=np.concatenate([r[...,:3],r[...,3:]],-1); m=np.zeros((len(r),64),np.float32); m[:,5:59]=1; m=cv2.GaussianBlur(m,(5,5),0); r[...,3]*=m; Image.fromarray(r.clip(0,255).astype(np.uint8)).save(O+f'stem_{name}.png'); os.remove(O+f'raw_{raw}.png') if raw!='green' else None
+tile('green','green',400,850); tile('blue','blue',0,240); os.remove(O+'raw_green2.png')
+# ivy stems are painted exactly as on the page: ink edge, flat body, one white hair line, a little uneven
+def paint(name,body,seed):
+    rg=np.random.default_rng(seed); L=1024; w=64; y,x=np.mgrid[0:L,0:w].astype(np.float32); n=lambda s:cv2.GaussianBlur(rg.normal(size=(L,w)).astype(np.float32),(0,0),s)*s*3.5; wob=lambda s,a:(cv2.GaussianBlur(rg.normal(size=(L,1)).astype(np.float32),(0,0),sigmaX=1,sigmaY=s)*s**.5*1.9*a)
+    c=31.5+wob(30,1.2); e=np.abs(x-c)-(21.5+wob(14,1.)); ink=np.clip(e/2.5+.5,0,1); out=np.clip((e-8.5-wob(10,1.2))/2.5+.5,0,1); col=np.array(body,np.float32)*(1+.10*n(2)[...,None]+.06*n(9)[...,None]); hl=np.clip(1-np.abs(x-c+7+wob(20,1.5))/(3.4+wob(8,.8)),0,1)*np.clip(1.+.5*n(5),.3,1); col=col*(1-hl[...,None]*.9)+np.array([246,240,232.])*hl[...,None]*.9
+    I=np.array([44,36,33.])*(1+.2*n(3)[...,None]); col=col*(1-ink[...,None])+I*ink[...,None]; Image.fromarray(np.dstack([col,(1-out)*255]).clip(0,255).astype(np.uint8)).save(O+f'stem_{name}.png')
+paint('ivyblue',(52,88,142),1); paint('ivypink',(134,84,98),2)
+def ink(name,body,seed):
+    rg=np.random.default_rng(seed); L=1024; w=32; y,x=np.mgrid[0:L,0:w].astype(np.float32); wob=lambda s,a:(cv2.GaussianBlur(rg.normal(size=(L,1)).astype(np.float32),(0,0),sigmaX=1,sigmaY=s)*s**.5*1.9*a); e=np.abs(x-15.5-wob(20,.8))-(9.5+wob(12,1.6)); n=cv2.GaussianBlur(rg.normal(size=(L,w)).astype(np.float32),(0,0),2)*7
+    Image.fromarray(np.dstack([np.array(body)*(1+.14*n[...,None]),np.clip(.5-e/3,0,1)*(235+16*n)]).clip(0,255).astype(np.uint8)).save(O+f'stem_{name}.png')
+ink('ink',(38,32,30.),3); ink('gold',(196,146,40.),4)

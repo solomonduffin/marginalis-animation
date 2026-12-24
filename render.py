@@ -32,4 +32,9 @@ with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'fra
         f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-',*v,'-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',tmp],stdin=subprocess.PIPE)
         run(S,[i/24 for i in range(n0,n1)],lambda i,t,fr:f.stdin.write(fr.tobytes())); f.stdin.close()
         if f.wait(): sys.exit('ffmpeg failed')
-        os.replace(tmp,p); print(p,f'{n1-n0} frames in {time.time()-tt:.1f}s')
+        os.replace(tmp,p); print(p,f'{n1-n0} frames in {time.time()-tt:.1f}s'); done=(p,'final' if o.final else 'preview')
+try: done
+except NameError: done=None
+if done and not o.tag and not o.scene and n0==0 and n1==round(D*24):
+    from tools.history import snap
+    snap(o.sid,*done)

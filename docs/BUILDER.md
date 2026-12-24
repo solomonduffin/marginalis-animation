@@ -32,3 +32,5 @@ You own one scene. You are a film-maker, not a coder filling a ticket: the goal 
 - out/scenes/sNN.mp4 (final quality) and out/preview/sNN.mp4
 - scenes/sNN/NOTES.md, short: sources used (by name in research/sources), decisions, known weak spots, sound cues with exact times (what is heard, at which second)
 - Your report: what happens second by second as it truly appears, weakest shot, anything unfinished. Be honest: a critic will look at the frames without seeing your report.
+
+**History.** The user wants to see how the film improved over time. `render.py --preview` and `--final` of a whole scene save a small copy in `history/` by themselves. When you reach a turning point (first good still, a before and after), add it: `python tools/history.py add FILE "one-line caption" --scene sNN`. Never add reference images.

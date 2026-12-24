@@ -1,0 +1,63 @@
+# How the film was made
+
+Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies.
+
+## 2026-12-23 18:00
+
+**18:59  kit.** First test of the picture engine: paper layers, gold, light and texture on scratch art.
+
+[watch the clip](kit/1859_t00.mp4)
+
+## 2026-12-23 19:00
+
+**19:12  fool.** The Fool stands up: the first five poses of a puppet cut from a playing card of about 1475.
+
+![](fool/1912_chk.jpg)
+
+**19:14  fool.** First faces for the Fool, drawn in the ink of the original card.
+
+![](fool/1914_f_0.00.jpg)
+
+**19:14  fool.** More faces: gold eyes, madness, the tongue of concentration.
+
+![](fool/1914_f_0.60.jpg)
+
+**19:14  fool.** Walking, skipping, raving, sad. Colours still dull, a red sliver on the arm.
+
+![](fool/1914_f_1.50.jpg)
+
+**19:19  fool.** The ink-only Fool, for the scenes where colour is taken away.
+
+![](fool/1919_p_2.50.jpg)
+
+**19:21  fool.** The Fool with the Marotte, the Compass, and the emperor's robe and crown.
+
+![](fool/1921_p_0.50.jpg)
+
+**19:21  fool.** The Marotte whole and broken, and the golden Compass (dividers from the 1600s).
+
+![](fool/1921_p_1.50.jpg)
+
+**19:25  s16.** Ten classic mathematical surfaces as plaster models. Raw material for the Geometer.
+
+![](s16/1925_s16_forms.jpg)
+
+**19:26  s16.** The Geometer, first design: a six-winged seraph made of mathematics.
+
+![](s16/1926_s16_geo0.jpg)
+
+**19:26  s16.** The Geometer tilts its head and reaches out.
+
+![](s16/1926_s16_geo1.jpg)
+
+**19:27  s14.** First look at a builder-god: a figure made of architecture, in flat inks.
+
+![](s14/1927_s14look_2.00.jpg)
+
+**19:27  s02.** Scene 2, very first assembly: hard seams, giant horse, white sticker outlines.
+
+![](s02/1927_s02_0.00.jpg)
+
+**19:27  s02.** Scene 2, first assembly: the painter by the river.
+
+![](s02/1927_s02_7.50.jpg)

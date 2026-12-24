@@ -4,6 +4,8 @@ python tools/fetch_audio.py --list items.jsonl      (each line: url,name,title,c
 Saves audio/raw/NAME.ext and appends research/sources/sound.jsonl: the fields of fetch.py (w,h are 0) plus dur (s), peak (dBTP), lufs, lra, codec, rate, ch.
 Licences allowed for --use film: public domain, CC0, CC BY, CC BY-NC(-SA). NEVER -ND, never plain BY-SA (cannot be mixed with NC). A NAME already logged is skipped, so a list can be re-run to rebuild audio/raw."""
 import argparse,requests,json,os,time,sys,hashlib,subprocess,re
+from urllib.parse import urlparse
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import net   # shared polite turns per host
 UA={'User-Agent':'Mozilla/5.0 (compatible; AssetResearch/1.0; generic research script)'}
 F=('title','creator','date','holder','page','license','notes')
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LOG=os.path.join(root,'research','sources','sound.jsonl')
@@ -22,7 +24,7 @@ def fetch(it):
     if it['use']=='film' and (not l or 'nd' in l.replace('-',' ').split() or 'all rights' in l or ('by' in l.replace('-',' ').split() and 'sa' in l.replace('-',' ').split() and 'nc' not in l.replace('-',' ').split()) or not it.get('page')): print('REFUSED licence/page',it['name']); return
     for i in range(6):
         try:
-            r=requests.get(it['url'],headers=UA,timeout=240)
+            net.turn(urlparse(it['url']).netloc); r=requests.get(it['url'],headers=UA,timeout=240)
             if r.status_code==200: break
             print('http',r.status_code,it['name'])
             if r.status_code in(401,403,404): return

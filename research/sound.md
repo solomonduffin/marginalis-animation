@@ -1,13 +1,13 @@
 # Sound: catalogue and cue sheet
 
-131 recordings are in `audio/raw/` (not in git): 119 cleared for the film, 12 on hold as `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. The timed cue list is `research/sound_cues.json`: film start and end, file, in-point, gain, fades. Every excerpt in it was cut and measured; none is silent or too short.
+131 recordings are in `audio/raw/` (not in git): 113 cleared for the film, 18 `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. The timed cue list is `research/sound_cues.json`: film start and end, file, in-point, gain, fades. Every excerpt in it was cut and measured; none is silent or too short.
 
 **How this was checked.** I cannot hear. Every file was decoded and measured with ffmpeg (EBU R128), tagged by an audio classifier (AST, AudioSet), and the main ones were viewed as spectrograms (`research/sheets/sound_spec1` to `5.jpg`). That confirms what is playing, not whether it is beautiful. A person must listen before anything is locked.
 
 ## Read first
-1. **Two licence lanes that do not mix.** Setting music to picture counts as an adaptation under Creative Commons, so ShareAlike applies to the whole film. BY-SA and BY-NC-SA cannot both be satisfied by one film. The cue list uses only the **NC lane**: public domain, CC0, BY, BY-NC, BY-NC-SA. Release the film as **CC BY-NC-SA 4.0**. Files marked **SA** below break this lane, so use them only if the BY-NC-SA files go. This is my reading, not legal advice.
+1. **Licences.** The film is CC BY-NC-SA 4.0, so plain BY-SA recordings are `refonly` (rows marked **SA** below: listen, do not use). Every cue uses public domain, CC0, BY, BY-NC or BY-NC-SA. All BY sources need a credit; names are in the log.
 2. **Freesound is on hold.** Eleven previews were fetched before I saw that freesound.org's robots.txt refuses automated agents. I stopped. They are logged as `refonly`, and no cue uses them. The licences (CC BY 4.0, CC0, BY-NC) are fine, and Kyster's medieval band is worth having: a person can download the originals from the logged pages, then switch `use` to `film`.
-3. **Commons is pending.** 26 chosen files are listed in `research/sound_pending.jsonl`, with the NC-lane ones first. Commons was rate-limiting us and asked for a 10 minute pause. Later, when no other job is using Commons, run `python tools/fetch_audio.py --list research/sound_pending.jsonl`. It stops itself when told to wait and skips what is done. Most wanted: `sfx_growing_plants_squelch` (squeezed sponge: the snail, and vines growing), `bell_sleigh` and `bell_tiny_jingles` (cap bells), `vox_dies_irae`.
+3. **Commons is pending.** 14 chosen files, all licence-safe, are listed in `research/sound_pending.jsonl`. Commons was rate-limiting us and asked for a 10 minute pause. Later, when no other job is using Commons, run `python tools/fetch_audio.py --list research/sound_pending.jsonl`. It stops itself when told to wait and skips what is done. Most wanted: `sfx_growing_plants_squelch` (squeezed sponge: the snail, and vines growing), `bell_sleigh` and `bell_tiny_jingles` (cap bells), `vox_dies_irae`.
 4. **Field recordings of players** carry the recordist's licence. Only the hurdy-gurdy page also states the player's permission. "Public domain (uploader mark)" means the uploader declared it.
 5. **Voices.** The old USC effects tapes often start with a spoken slate. Seconds to avoid are in each log entry's `notes`.
 
@@ -68,7 +68,7 @@ In and out are seconds in the file. Scenes in the last column.
 **Skip:** mus_tourdion_vvs, mus_spectaculum_vvs, mus_cantiga_23_chasma (sound sequenced), sfx_stone_carving_workshop (hum and talk), sfx_mud_severn (only rumble).
 
 ## Cue sheet
-Times are from the treatment. In-points and gains are in `sound_cues.json`. Levels aim at music -20, effects -22, beds -32 LUFS. Finish the mix at -16 LUFS, -1 dBTP.
+Times are from the treatment (6:20). The edit now runs 6:26, so shift them to match it. In-points and gains are in `sound_cues.json`. Levels aim at music -20, effects -22, beds -32 LUFS. Finish the mix at -16 LUFS, -1 dBTP.
 
 **One key.** Home is **G**, the centre of the Fool theme. The flood jumps to **B flat**, the shared key of both bagpipe cues. Raise the bowl by 3.21 semitones to sit on G. The last scene returns to G.
 
