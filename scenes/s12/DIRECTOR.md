@@ -19,3 +19,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 3. The body of the great form is a plain brown mound with wood grain, and an empty flat blue shape lies behind it: paint the body like the source (skin, cloth, ornament) or let it be starry blue from the start; the gold rays reach right up to the shoulders.
 4. The opening scroll is thin and pale after the red sunset: deeper paper, stronger ink on the pale figures; the Mexican figure must not walk across the Mexican book page of the same colours.
 5. The Marotte jumps after him when he falls (0.5 s).
+
+FROM THE DIRECTOR, 00:20, after watching your newest final.
+This is the picture people will remember. The ring as cause, the blank gods, the starry body, the robe that stays standing: all there. Only small things: (a) the first frame still shows the hard violet streak of the old scene 11; take scene 11's true last frame when its new final is in out/scenes. (b) The black demon crossing close to the camera at 2.5 s hides the red sun for a moment: let him pass lower or half as large. (c) At 13.75 to 15 s nothing happens for 1.5 s except him being proud: let his smile fade, he turns his head to one of the blank ones. Protect everything from 15 s on.

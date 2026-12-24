@@ -410,10 +410,10 @@ def cpose(c):
     e=pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(16.125,'golddn1'),(16.25,'golddn2'),(16.75,'golddn1'),(16.875,'goldwide')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'sad')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'wobble')])
     cr=pick(p,[(13,(0,0,0)),(13.25,(3,-8,10)),(13.75,(9,-24,30)),(13.875,(12,-30,38)),(14.0,(-20,5,20)),(14.125,(-36,8,34)),(14.25,(-21,5,20)),(14.375,(-26,6,25)),(15.0,(-32,7,30)),(15.75,(-14,3,13)),(15.875,(-22,5,21))]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.625,6),(15.75,8),(15.875,5)])
     # both arms go up beside the head: left upper arm, left forearm, right arm, shoulders up or down, torso
-    q=pick(p,[(13,(-10,-8,14,30,3)),(13.375,(-14,-12,18,44,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-3,-2,4,14,-1)),(14.125,(-6,-4,8,22,1)),(14.25,(-7,-5,10,30,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(16,14,-26,-62,-6)),(15.125,(13,10,-22,-50,-5)),(15.625,(4,3,-6,-10,-1)),(15.75,(-14,-10,22,50,5)),(15.875,(-8,-5,14,26,3))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
+    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(16,14,-26,-62,-6)),(15.125,(13,10,-22,-50,-5)),(15.625,(4,3,-6,-10,-1)),(15.75,(-8,-6,4,40,4)),(15.875,(-2,2,-5,12,2))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
     j=1 if int(p*8)%2 else -1; pose=add(dict(torso=-3+q[4],head=hd+3,armL=CA[0]+q[0]+br,foreLo=CA[1]+q[1]+(5*j if mad else 0),armR=-104+q[2]-br,foreR=-20,h_compass=50+(9*j if mad else 0),root=(0,0,q[3])),{} if mad else dangle(p,.9 if p<15.75 else .35)); pose['crest']=cr
     return pose,{'eyes':e,'brows':b,'mouth':mo},mad
-CA=(100,72); CH,CXY=3230,(-90,2790)
+CA=(101,78); CH,CXY=3230,(-90,2790)
 def cclock(t): return t-.75 if t<15.625 else t-.625
 def close(S,t):
     """the face. 13.875 to 17.75"""
@@ -425,14 +425,14 @@ def close(S,t):
     ring(S,-40,10,(500 if not mad else 474)+2*sin(t*2),k=(1.25 if not mad else 1.7),px=3.4,z=0)
     motes_close(S,t)
     hx,hy=CXY; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36); kw=dict(pose=pose,swap=sw,seed=4,show=('compass','openL'))
-    S.fool2.draw(hx,hy,CH,t=15. if mad else t,parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.18,**kw)
+    M=S.fool2.draw(hx,hy,CH,t=15. if mad else t,parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.18,**kw)
     if OUT0<=t<OUT1:      # tiny and steady. Its light turns his cheek violet, and one eye goes to it, alone
         o=smooth(prog(t,OUT0,OUT0+.15))*(1-smooth(prog(t,OUT1-.15,OUT1)))
         with S.group(keep=True) as g: S.fool2.draw(hx,hy,CH,t=t,tint=(.74,.40,1.62),sat=.75,**kw)
-        S.layer(g,mask=lamp(S,CK[0],CK[1],150,pw=1.9),opacity=.92*o); S.layer(g,mask=lamp(S,OX-120,OY-30,190,pw=1.7),opacity=.75*o)
+        ck=S.fool2.point(M,'head',*CK); S.layer(g,mask=lamp(S,ck[0],ck[1],150,pw=1.9),opacity=.92*o); S.layer(g,mask=lamp(S,OX-120,OY-30,190,pw=1.7),opacity=.75*o)
         S.points([[OX,OY],[OX,OY]],[[230,230],[104,104]],[(.17*o,.07*o,.36*o,1),(.26*o,.16*o,.58*o,1)],blend='add'); outsider(S,t*1.1,OX,OY,34,open=o)
 OUT0,OUT1,OX,OY=16.0,16.8,452,346
-CK=(40,0)      # his cheek, on the side of the crystal
+CK=(520,760)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
 def final(S,t):

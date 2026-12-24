@@ -1232,6 +1232,22 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s07/0019_r_s07.jpg)
 
+**00:20  s12.** s12: final version 6
+
+[watch the clip](s12/0020_final.mp4)
+
+**00:20  s11.** s11: final version 3
+
+[watch the clip](s11/0020_final.mp4)
+
+**00:20  s12.** Scene 12: his ring turns the gods of all peoples to blank paper, the Universal Form answers
+
+![](s12/0020_r_s12.jpg)
+
+**00:20  s12.** The Universal Form, 00:20
+
+![](s12/0020_a.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
