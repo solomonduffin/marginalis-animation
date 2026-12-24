@@ -1,5 +1,14 @@
 # Direction bible
 
+**READ FIRST: docs/ACTING.md** (24 December, 12:30, after Solomon's first critique). Where it differs from anything below, ACTING.md and the new scenes/sNN/DIRECTOR.md hold. The older director's notes are kept as DIRECTOR_v1.md: history, not orders.
+
+## THE SPINE, version 2
+1. **He wants to be seen** (s02). That is why the light tempts him.
+2. **The Compass gives him that, and takes him** (s04 to s08). Gold eyes = it has him. In the mirror he wipes out who he was.
+3. **He breaks the page** (s09), wakes up, and spends act 2 trying to shut what he opened. Every try makes it worse.
+4. **Three times a hand is held out to him.** To take it he must let go of the Compass. Twice he cannot. The third time he does.
+5. **What magic could not close, a thread, a friend and many hands do** (s17, s18). The great ones go home through the hole, the small ones stay in the margin. The scar stays visible.
+
 ## What every frame must have
 1. **One clear subject.** If you squint, you know where to look. Busy is welcome, muddled is not: keep the subject on the calmest, most contrasting ground, and push everything else back with haze, scale or tone.
 2. **Real drawing.** Scans carry the image. No flat vector shapes, no plain gradients as skies, no obvious repeated stamps. If a tree appears six times, it is six different trees.
@@ -16,7 +25,7 @@
 - 17 is bare vellum. The first colour back is the red of the Marotte. 18 has every colour in the film. 19 is candlelight.
 
 ## Motion
-- Figures: 8 poses a second, rigid limbs, no in-betweening of faces. Hold poses. A good hold beats constant wiggle. Anticipate, act, react: leave 3 or 4 poses for the reaction.
+- Figures: 8 poses a second, rigid limbs, no in-betweening of faces. Hold poses. A good hold beats constant wiggle. Anticipate, act, react: the reaction is held at least a second (docs/ACTING.md).
 - Camera: smooth, slow, motivated. It eases in and out, and never moves just to move. In the manuscript world it slides and pushes, as over a page. In the cosmos it may fly.
 - Outsiders: 24 frames, continuous, weightless, no jitter. The contrast is the point: put paper and cosmos in the same frame whenever you can.
 
@@ -52,7 +61,7 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 - **No legible words or letters anywhere**, not even Latin on a ribbon, a book page or a banner. Use music notes, ornament, ruled lines or scribble too small to read. Numbers on instruments are fine.
 - **Big foreground shapes must be recognisable** within half a second, or go.
 
-## THE SPINE (decided 21:51, after three fresh critics watched the whole film). Every scene serves this.
+## Old spine, replaced by version 2 above (decided 21:51, after three fresh critics watched the whole film). Every scene serves this.
 1. **His wish: to be seen.** s02: he does his trick, nobody looks, his face drops. That is why the light tempts him.
 2. **His fault: he puts a circle round things.** With the Compass he measures what he should touch.
 3. **THE OPEN HAND, three times refused.** s13 the angel offers a hand: he measures it. s14 the giant offers a palm: he measures it. s15 his own valley lies at his feet: he sets the Compass on it, and it folds up. s16 at last he opens his OWN hand and gives the Compass back. s17 the Marotte jumps into his lap. s18 he reaches his hand into the hole for the others. Then he chooses the margin.
@@ -64,6 +73,6 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 
 New lengths in seconds: s04 20, s06 19.375, s08 17, s11 16.5, s13 22, s15 18, s16 29.5, s18 30, s19 16. All others as before. If you own one of these: change DUR, keep IN and OUT frames.
 
-## The middle of the film needs one thread (23:41, after the second viewing by strangers)
+## Old thread, replaced by ACTING.md (23:41, after the second viewing by strangers)
 From scene 11 to 15 worlds followed each other by matching shapes, not by what the Fool does. The thread: **in every world he tries to put his circle round it, and each time the Compass does less and he is smaller.**
 11 the city is his, and the monsters free its people. 12 his ring turns the gods of all peoples to blank paper; the answer rises behind him. 13 a hand is offered, he holds on to the Compass. 14 the Compass cannot span one fingernail. 15 his line folds his own home. 16 he gives the Compass away. 17 the daisy comes out of the hole, he understands, the crown goes.

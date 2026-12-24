@@ -29,7 +29,7 @@ Marotte alone: stick (root), head, crest, earL, earR, thread. Compass: legA (roo
 calm (the 1475 original), delight, happy, curious, wonder, sad, cry, worry, shock, smug, blink, asleep, blank, power, mad, cruel, concentrate, angry, laugh, stare.
 Gold eyes: blank, power, mad, cruel. Make them glow with `parts_fx={'eyes':dict(emit=1.2)}`.
 Mix by part: `swap={'eyes':'left','brows':'up','mouth':'o'}`. Eyes: fwd left right up down wide tiny half closed happy asleep tight gold goldwide. Brows: calm up sad angry one flat wild. Mouth: smile laugh grin mad o flat frown wobble smirk tongue. `orig` is the original of each.
-Faces SNAP. Never blend them. Hold a face at least 3 steps. Blink for one step now and then.
+Faces SNAP. Never blend them. Hold a face at least 8 steps (docs/ACTING.md). Blink for one step now and then.
 
 ## Sizes
 Resolution holds to about 1500 px figure height; for closer shots frame the head only (the face is stored at 3x) up to about 900 px head height.
