@@ -71,6 +71,7 @@ def flame_pos(P): return (CANDLE[0],CANDLE[1],.40+P['candle_h']+.055)
 THUD=2.5+LIFT+.50
 
 # ---------------------------------------------------------------- scene 19: the same book, later that night
+END=(.13,-.33,.335); ENDEL=14.; ENDD=3.62; ENDF=3.05          # the last picture: what the camera looks at (book units), its height in degrees, its distance, what is sharp
 T3=11.0; TEND=19.5; THUD19=16.95; CLICKS=(17.45,17.90); OUTAT=19.12
 def pg(X,Y): return FC[0]+X/2320.,FC[1]-Y/2320.          # page units (frame centre, y down) -> book units
 def zd(z): return 50/36*1920/(2320.*z)                    # page scale on screen -> camera distance
@@ -83,7 +84,9 @@ def close_board(t,t0=15.15):
     v=(A-M)*1.1/n; e=d-n; du=THUD19-t0-n; u=e/du
     if u<1: return max(0.,A*(1-u**1.7)*(1-.25*u*(1-u)))
     e-=du
-    if e<.20: q=e/.20; return .020*4*q*(1-q)
+    if e<.20: q=e/.20; return .036*4*q*(1-q)
+    e-=.20
+    if e<.13: q=e/.13; return .010*4*q*(1-q)
     return 0.
 def strapclose(t,tc):
     """lifts off the table, swings over, clicks home at tc"""
@@ -93,23 +96,25 @@ def strapclose(t,tc):
     if d>-.10: return .015*(1+d/.10)
     return 0.
 def s19(t):
-    X,Y=spline(t,CX),spline(t,CY); w=sm(pr(t,T3,13.4)); lz=[(a,math.log(zd(b))) for a,b in CZ[:-1]]+[(11.0,math.log(zd(.405))),(12.7,math.log(3.75)),(14.6,math.log(4.45)),(16.6,math.log(5.0)),(19.,math.log(4.86))]
-    x,y=pg(X,Y); el=math.radians(spline(t,[(10.95,90),(12.5,70),(14.4,38),(16.4,18),(19.,16.5)])); az=math.radians(spline(t,[(10.95,0),(12.5,8),(14.4,23),(16.4,30.5),(19.,31.5)]))
-    k=sm(pr(t,T3,15.8)); tg=(mix(x,.42,k),mix(y,.02,k),mix(H,.27,k)); lv=[1.,1.,1.]+[leaf_t(t,a,d) for a,d in((12.0,1.15),(12.72,1.05),(13.36,1.0),(13.92,1.0))]
-    puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.45*puff)*(1-.35*sm(pr(t,18.75,19.0))*(.5+.5*math.sin(t*19)))*(1-smr(a)); lit=1.
-    return dict(now=t,az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.5*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.9*sm(pr(t,18.8,OUTAT+.1))*math.sin(t*11),.12*nz(t*1.3,18)),lit=lit,fill=mix(1.,.30,smr(a)),candle_h=.20,ember=mix(2.,14.,smr(a)))
+    X,Y=spline(t,CX),spline(t,CY); w=sm(pr(t,T3,13.4)); lz=[(a,math.log(zd(b))) for a,b in CZ[:-1]]+[(11.0,math.log(zd(.405))),(12.7,math.log(3.75)),(14.6,math.log(4.45)),(16.6,math.log(5.0)),(18.95,math.log(ENDD))]
+    x,y=pg(X,Y); el=math.radians(spline(t,[(10.95,90),(12.5,70),(14.4,38),(16.4,18),(19.,ENDEL)])); az=math.radians(spline(t,[(10.95,0),(12.5,8),(14.4,23),(16.4,30.5),(19.,31.5)]))
+    k=sm(pr(t,T3,15.8)); tg=(mix(x,.42,k),mix(y,.02,k),mix(H,.27,k)); n=smr(pr(t,16.3,18.95)); tg=tuple(mix(a,b,n) for a,b in zip(tg,END)); w=sm(pr(t,16.0,17.2))          # n: the last move, closer, to the snail and the flame. w: warm light spreads while the book shuts
+    lv=[1.,1.,1.]+[leaf_t(t,a,d) for a,d in((12.0,1.15),(12.72,1.05),(13.36,1.0),(13.92,1.0))]
+    puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.62*puff)*(1-.40*sm(pr(t,19.02,19.12)))*(1-smr(a)); lit=1.; bl=sm(pr(t,19.00,19.16))-.55*sm(pr(t,18.80,18.95))*(1-sm(pr(t,19.0,19.06)))          # bl: the snail draws breath, the flame leans to it; it blows, the flame leans away
+    return dict(now=t,az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.8*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.62*bl,.12*nz(t*1.3,18)+.42*bl),lit=lit,fill=mix(1.,.30,smr(a)),warm=w,focus=mix(math.exp(spline(t,lz))*.94,ENDF,n),candle_h=.20,ember=mix(2.,14.,smr(a)))
 
 def snail19(t):
-    """the real snail on the desk, on the clock of the 3D frames. h1,h2: how far each eye horn is out (the thud drives them in); head, body: a small step; duck: head pulled in; cand: head up, horns turned back to the candle, until it goes out"""
-    a=THUD19+.05; inn=smr(pr(t,a,a+.10)); h1=1-inn*(1-smr(pr(t,17.88,18.10))); h2=1-inn*(1-smr(pr(t,18.02,18.24))); d=smr(pr(t,OUTAT+.12,OUTAT+.36)); duck=inn*(1-smr(pr(t,17.90,18.16)))
-    return dict(h1=h1*(1-.5*d),h2=h2*(1-.5*d),head=.050*smr(pr(t,18.12,18.40)),body=.050*smr(pr(t,18.26,18.54)),duck=duck,cand=smr(pr(t,18.44,18.66))*(1-.6*d))
+    """the real snail on the desk, on the clock of the 3D frames. h1,h2: how far each eye horn is out (the thud drives them in); head, body: a small step; duck: head pulled in; cand: head up, horns turned to the candle. Then it draws breath (back and up), blows (forward), the candle goes out, and it goes to bed: horns and head in"""
+    a=THUD19+.05; inn=smr(pr(t,a,a+.10)); h1=1-inn*(1-smr(pr(t,17.70,17.92))); h2=1-inn*(1-smr(pr(t,17.84,18.06))); duck=inn*(1-smr(pr(t,17.72,17.98))); bed=smr(pr(t,OUTAT+.14,OUTAT+.34))
+    air=smr(pr(t,18.74,18.95))*(1-smr(pr(t,18.98,19.06))); blow=smr(pr(t,18.98,19.07))*(1-.6*smr(pr(t,19.14,19.30))); step_=.050*smr(pr(t,18.06,18.34))
+    return dict(h1=h1*(1-.6*bed),h2=h2*(1-.6*bed),head=step_-.045*air+.040*blow,body=.050*smr(pr(t,18.20,18.48))-.008*air,duck=min(1.,duck+.55*bed),cand=smr(pr(t,18.36,18.60))*(1+.35*air)*(1-.35*blow)*(1-.7*bed))
 
 # ================================================================ s19 as it is cut now (16 s): 0 to T3N flat over the big light picture, then the 3D frames, SH seconds earlier than their own clock
-T3N=6.; ZP=.35
+T3N=149/24; ZP=.35
 def _frames():
     """which 3D frame is seen when: two steps at a time while only the camera moves, one at a time while leaves and board are in the air; the speed changes slowly (broken numbers: the mix of two frames)"""
     F=[264.]; st=lambda n,v:[F.append(F[-1]+v) for _ in range(n)]; rp=lambda n,u,v:[F.append(F[-1]+u+(v-u)*(i+.5)/n) for i in range(n)]
-    st(8,2); rp(8,2,1); F[-1]=round(F[-1]); st(56,1); st(7,2); rp(8,2,1); F[-1]=round(F[-1])          # no broken numbers while a leaf is in the air: it would be seen twice
+    st(8,2); rp(8,2,1); F[-1]=round(F[-1]); n1=int(331-F[-1]); st(n1,1); st(15,2); [F.append(F[-1]+v) for v in(1,2,1,1)]          # whole numbers from the first leaf on: a mix of two frames shows a moving leaf or board twice. The last two leaves hurry (steps of two)
     while F[-1]<468: F.append(F[-1]+1)
     return F
 FR=_frames()

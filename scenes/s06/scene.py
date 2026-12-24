@@ -201,9 +201,9 @@ def cloth(S,r,cap=False):
     if f: S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=rot,shadow=.5)
 def fool_wide(S,t,p):
     x,y,h=-560,180,520; i=int(round(p*8)); d=dangle(t); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8))
-    if i<4:         # exactly as scene 5 leaves him (its fool_state from 15.45 on), compass in his right hand; then a wink of preparation
+    if i<4:         # exactly as scene 5 leaves him (LAST in its scene.py), compass high in his right hand, fist on the hip; then a wink of preparation
         ground(S,x,y+2,130,18,.5)
-        a=dict(armL=16,foreL=20,armR=-16,foreR=-30,h_compass=60,legL=-2,legR=3,head=-3,torso=-1.5) if i<2 else dict(armL=30,foreL=34,armR=14,foreR=-10,h_compass=30,legL=-2,legR=3,head=6,torso=3,crest=10)
+        a=dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4) if i<2 else dict(armL=30,foreL=-88,armR=-74,foreR=-30,h_compass=30,head=9,torso=4,crest=-6,legL=24,shinL=-26,legR=-8,shinR=8)
         S.fool.draw(x,y,h,t=t,pose=add(a,dangle(15.95+p,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)},**FX); return None
     if i<7:         # the compass goes once round in his fist, and grows; he drops off the vanished barrel on to the hill
         q=(A.TWIRL0,A.TWIRL1,A.TWIRL2)[i-4]; y=(172,166,196)[i-4]; ck=(1.12,1.24,1.36)[i-4]

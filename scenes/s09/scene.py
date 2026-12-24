@@ -46,7 +46,7 @@ def fool_pose(t):
     """(free right arm and head, (shin, thigh, upper body))"""
     p=step(t)
     P=lambda **k:k
-    up=P(armR=-112,foreRo=-34,head=12,crest=-12,b1=-3,b2=3,b3=-10); hold=P(armR=-34,foreRo=-46,head=0,b1=0,b2=0,b3=2); stab=P(armR=-92,foreRo=-24,head=-14,crest=16,b1=17,b2=-20,b3=25); push=P(armR=-104,foreRo=-34,head=10,crest=-14,b1=3,b2=-5,b3=-5)
+    up=P(armR=-112,foreRo=-34,head=12,crest=-12,b1=-3,b2=3,b3=-10); hold=P(armR=-34,foreRo=-46,head=0,b1=0,b2=0,b3=2); stab=P(armR=-92,foreRo=-24,head=-3,crest=16,b1=16,b2=-24,b3=11); push=P(armR=-104,foreRo=-34,head=10,crest=-14,b1=3,b2=-5,b3=-5)
     q=keys(p,[(0,hold),(3.6,hold),(4.0,add(hold,dict(b1=9,b2=-12,b3=12,head=-8))),(4.35,up),(4.85,add(up,dict(b3=-4,head=4))),(5.0,stab,ease_in),(5.5,stab),(5.9,hold),(6.25,add(hold,dict(b3=8,b1=6,b2=-7))),(6.6,push,ease_out),(7.4,push),(8.4,add(push,dict(b3=9))),(9.6,push),(10.8,add(push,dict(b3=-4,armR=-12))),(11.9,add(push,dict(b1=6,b2=-8,b3=10,armR=20,head=-6))),(12.0,add(push,dict(b3=-7,armR=-22,head=10)),ease_in)])
     if 7.35<p<12.: w=smooth(prog(p,7.35,8.))*(1-smooth(prog(p,11.6,12.))); c=math.radians(pen(p)[1]+sweep(p)); q=add(q,dict(b3=8*w*math.cos(c),b2=-3*w*math.cos(c),head=-8*w*math.cos(c),armR=26*w*math.sin(c)))     # he leans after the pen, the free arm conducts
     q=dict(add(q,dict(armR=4*math.sin(p*5),head=2*math.sin(p*3.1)) if t<12 else {})); return q,(q.pop('b1'),q.pop('b2'),q.pop('b3'))
@@ -143,12 +143,12 @@ def act3(p):
     over =K(x=-112,b1=16,b2=-16,b3=36,head=-6,crest=20,lx=30,ly=-176,rx=-52,ry=-228,cl=52,c1=-34,c2=-50)
     fling=K(x=-150,b1=8,b2=-20,b3=-34,head=6,crest=-30,lx=58,ly=-318,rx=-104,ry=-262,cl=96,c1=-92,c2=-112)
     cower=K(x=-170,b1=27,b2=-44,b3=-8,head=-16,crest=16,lx=52,ly=-306,rx=-92,ry=-232,cl=74,c1=-66,c2=-84)
-    tugA =K(x=-164,b1=-30,b2=-34,b3=12,head=4,crest=-24,lx=34,ly=-374,rx=-112,ry=-262,cl=112,c1=74,c2=92)
-    tugB =K(x=-140,b1=-22,b2=-46,b3=20,head=-8,crest=-34,lx=36,ly=-372,rx=-108,ry=-292,cl=124,c1=64,c2=84)
-    tugC =K(x=-122,b1=-38,b2=-22,b3=2,head=8,crest=-28,lx=33,ly=-374,rx=-116,ry=-240,cl=104,c1=82,c2=100)
+    tugA =K(x=-164,b1=-30,b2=-34,b3=12,head=-5,crest=-24,lx=12,ly=-378,rx=-112,ry=-262,cl=112,c1=74,c2=92)
+    tugB =K(x=-140,b1=-22,b2=-46,b3=20,head=-12,crest=-34,lx=20,ly=-374,rx=-108,ry=-292,cl=124,c1=64,c2=84)
+    tugC =K(x=-122,b1=-38,b2=-22,b3=2,head=1,crest=-28,lx=8,ly=-380,rx=-116,ry=-240,cl=104,c1=82,c2=100)
     drop =K(x=-124,b1=16,b2=-24,b3=14,head=-4,crest=6,lx=62,ly=-300,rx=-78,ry=-210,cl=66,c1=20,c2=34)
     rise =K(x=-128,b1=5,b2=-9,b3=3,head=8,crest=0,lx=86,ly=-268,rx=-84,ry=-214,cl=56,c1=-14,c2=-26)
-    open_=K(x=-132,b1=6,b2=-12,b3=-13,head=20,crest=-16,lx=106,ly=-352,rx=-116,ry=-236,cl=48,c1=-34,c2=-54)
+    open_=K(x=-132,b1=6,b2=-12,b3=-13,head=20,crest=-16,lx=106,ly=-352,rx=-112,ry=-232,cl=70,c1=-34,c2=-54)
     q=seq(p,[(TT,over),(17.375,fling),(18.125,cower),(18.75,tugA),(19.25,tugB),(19.75,tugC),(20.375,drop),(20.75,rise),(21.25,open_),(22.25,add(open_,dict(b3=-3,head=3,ly=-6)))])
     tr=keys(p,[(TT,.4),(17.25,.4),(17.375,1.),(20.25,1.),(20.375,.12),(23,.12)]); f=pick(p,[(0,'wonder'),(17.25,'shock'),(18.125,'worry'),(18.75,'shock'),(20.375,'worry'),(20.75,'wonder')]); e=pick(p,[(0,'goldwide'),(18.125,'closed'),(18.75,'goldwide')])
     if abs(p-20.875)<.01: e='closed'                                # he blinks once before he looks up
@@ -172,7 +172,7 @@ def shot3(S,t):
     sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); z=zoom3(t); u_=prog(math.log(z/WIDE),0,1.11); cy=80-152*u_; cx=-62*u_; cam=(cx,cy,z,shake); st['hc']=(-128.-cx,-62.-cy)
     S.camera(cx,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
     S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake
-    if t<18.1: Wd.ring(S,np.array(C),1000.,0,360,6.2,.92,1-smooth(prog(t,17.3,18.05)))          # his own line still burns until the paper gives way along it
+    if t<18.1: Wd.ring(S,np.array(C),1000.,0,360,6.2,1.,1-smooth(prog(t,17.3,18.05)),col=(1.50,.86,.27))          # his own line still burns until the paper gives way along it
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.46*k; S.tear.add_rays(S,.05+.17*k); S.camera(cx,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
     S.loose.fly(S,tl,fl,u,dark=.42*k)
@@ -182,7 +182,7 @@ def shot3(S,t):
         g=np.random.default_rng(int(p*8)).random((14,4)); S.points(np.stack([x+20-70*g[:,0],y+4-16*g[:,1]],1),3+5*g[:,2],(.62,.50,.40,.55))
     with S.group(keep=True) as g:
         front=17.25<p<20.7; (Lh,Rh),B=Kg.king(S,t,x,y,372,pose=dict(head=q['head'],crest=q['crest']),face=fa,swap=dict(eyes=ey),bend=(q['b1'],q['b2'],q['b3']),capes=((q['c1'],.95,.88),(q['c2'],.72,.74)),wind=.35+.75*pull,wave=.5+.7*pull,dim=dm,eyes=.3,gl=Kg.Bend(x,y,372,q['b1'],q['b2'],q['b3'])((x+q['lx'],y+q['ly'])),gr=Kg.Bend(x,y,372,q['b1'],q['b2'],q['b3'])((x+q['rx'],y+q['ry'])),gripR=True,front=front)
-        al=Kg.held(S,t,Rh,q['cl']-18.7,f=.80,sc=.72,open_=27); Kg.fist(S,Rh,dim=dm,along=al)
+        al=Kg.held(S,t,Rh,q['cl']-18.7,f=.80,sc=.72,open_=23); Kg.fist(S,Rh,dim=dm,along=al)
     S.layer(g)
     if k>.02:                                          # the light of the rift falls on him, from the point outwards
         with S.group(keep=True) as h: S.points([[C[0]-20,C[1]-20]],[[260,210]],(.30*k,.17*k,.40*k,1.),blend='add'); S.points([[C[0]+30,C[1]-230]],[[250,320]],(.12*k,.44*k,.66*k,1.),blend='add')

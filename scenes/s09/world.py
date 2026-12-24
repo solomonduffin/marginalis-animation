@@ -94,11 +94,11 @@ def rodtex(S):
     for x in range(512):
         k=abs(x-256)>232; m=(np.abs(y)<.98) if k else body; gg=np.interp(y/(1 if k else .5),[-1,-.55,-.2,.1,.5,1],[.25,.55,1.3,.95,.6,.2]); im[:,x,:3]=np.clip(col[None]*gg[:,None]+np.array([40,38,20])*(gg[:,None]>1),0,255); im[:,x,3]=m*255
     S.rodt=S.tex(im,key='rodt'); b=np.zeros((32,8,4),np.uint8); b[...,3]=(np.exp(-(y*2.2)**2)*200)[:,None]; S.rodsh=S.tex(b,key='rodsh')
-def ring(S,c,r,a0,a1,w=5.,gl=1.6,op=1.,z=0,head=True):
+def ring(S,c,r,a0,a1,w=5.,gl=1.6,op=1.,z=0,head=True,col=(1.35,.95,.40)):
     """the thin perfect ring of light, from angle a0 to a1 (degrees)"""
     if a1-a0<.05: return
     n=max(8,int(abs(a1-a0)*1.2)); a=np.radians(np.linspace(a0,a1,n)); d=np.stack([np.cos(a),np.sin(a)],1)
-    for ww,tx,t_,o_,bl in ((w*2.6,S.rodsh,(1,1,1),.35,'over'),(w*9,S.glowt,(1.0*gl*.35,.62*gl*.35,.16*gl*.35),1.,'add'),(w,S.white,(1.35*gl,.95*gl,.40*gl),1.,'over')):
+    for ww,tx,t_,o_,bl in ((w*2.6,S.rodsh,(1,1,1),.35,'over'),(w*9,S.glowt,(1.0*gl*.35,.62*gl*.35*col[1]/.95,.16*gl*.35*col[2]/.40),1.,'add'),(w,S.white,tuple(v*gl for v in col),1.,'over')):
         off=np.array([4,7.]) if tx is S.rodsh else 0; P=np.stack([c+d*(r-ww/2),c+d*(r+ww/2)])+off; uv=np.stack([np.stack([np.linspace(0,1,n),np.zeros(n)],1),np.stack([np.linspace(0,1,n),np.ones(n)],1)]); S.mesh(tx,P,uv=uv,tint=t_,opacity=o_*op,blend=bl,z=z)
 def glowtex(S):
     y=np.linspace(-1,1,64); a=np.exp(-(np.abs(y)*2.6)**1.3)-math.exp(-2.6**1.3); im=np.zeros((64,8,4),np.uint8); im[...,:3]=255; im[...,3]=(a.clip(0,1)*255)[:,None]; S.glowt=S.tex(im,key='glowt'); w=np.full((16,8,4),255,np.uint8); w[0,:,3]=w[-1,:,3]=0; w[1,:,3]=w[-2,:,3]=130; S.white=S.tex(w,key='wht')

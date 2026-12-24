@@ -4,6 +4,7 @@
   python edit/film.py times                           -> start time of every scene
 trim: {"s05":[in,out]} uses seconds in..out of that scene's file."""
 import json,os,subprocess as sp,sys,argparse,hashlib,concurrent.futures as cf
+import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1),0 if os.environ.get('FILM_FAST') else 0x4000)     # step back behind the scene renders (FILM_FAST=1: normal)
 from PIL import Image,ImageDraw,ImageFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); C=json.load(open('edit/film.json')); FPS=C['fps']; W='out/film/seg'; os.makedirs(W,exist_ok=True)
 def scenes():

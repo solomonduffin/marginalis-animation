@@ -69,7 +69,7 @@
 0.5 whirls it, 0.875 catches; 1.25 points it across his chest with his whole body; 1.75 knee up, 1.875 stamps, compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head, open hand forward; 3.125 one stroke for the trees, held; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands near to us at the left, where scene 5 left her, and does not nod back.
 
 ## Joins
-Frame 0 uses scene 5's last pose of the Fool and of the Marotte, its light and its grade, which blends into this scene's by 1.6, and its last picture as the cloth. Matched to scene 5's final of 00:14 (24 Dec). The last frame uses scene 7's own line sprite.
+Frame 0 uses scene 5's last pose of the Fool and of the Marotte, its light and its grade, which blends into this scene's by 1.6, and its last picture as the cloth. Matched to scene 5's third round (24 Dec, 00:30): new last pose (compass high, fist on the hip), plain blue sky. The last frame uses scene 7's own line sprite.
 clock() in scene.py turns film seconds into the seconds the later shots were first timed in.
 
 ## Weak spots

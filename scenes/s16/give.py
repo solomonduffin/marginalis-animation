@@ -12,24 +12,26 @@ LOOK2=dict(LOOK,head=23,torso=7,foreR=-100,root=(0,0,4))
 UPm  =dict(B,armR=-28,foreR=-104,h_compass=96,torso=0,head=4)
 UP   =dict(B,armR=-24,foreR=-92,h_compass=88,torso=-8,head=-19)                       # he looks up at the eye
 DRAW =dict(B,armR=-6,foreR=-128,h_compass=116,torso=-4,head=14,root=(0,-6,6))           # the breath before: it comes to his chest
+HUG  =dict(B,armR=-2,foreR=-134,h_compass=122,armL=-34,foreL=-78,torso=5,head=24,root=(0,-3,5))      # he does not want to: he holds it to his heart
 OPEN =dict(B,armR=-16,foreRo=-74,torso=-2,head=12,root=(0,-3,4))                       # the fist is a hand: it opens, close to him
 GIVEo=dict(B,armR=-84,foreRo=-22,torso=9,head=-6,root=(0,10,0))
 GIVE =dict(B,armR=-76,foreRo=-28,torso=6,head=-9,root=(0,5,0))                        # held out on the open hand
 LET  =dict(B,armR=-82,foreRo=-30,torso=4,head=-14,root=(0,3,0))                       # the weight is gone
 CALM =dict(B,armR=-74,foreRo=-24,torso=2,head=-10,root=(0,0,0))
-K=[(20.125,LOOK),(20.625,LOOK),(20.75,LOOK2),(21.125,LOOK2),(21.25,UPm),(21.375,UP),(22.0,UP),(22.125,DRAW),(22.25,DRAW),(22.375,OPEN),(22.625,OPEN),(22.75,GIVEo),(22.875,GIVE),(23.5,GIVE),(23.75,LET),(24.375,LET),(24.75,CALM),(26.,CALM)]
+K=[(19.625,LOOK),(20.25,LOOK),(20.375,LOOK2),(20.75,LOOK2),(20.875,UPm),(21.0,UP),(21.625,UP),(21.75,HUG),(22.25,HUG),(22.375,OPEN),(22.625,OPEN),(22.75,GIVEo),(22.875,GIVE),(23.5,GIVE),(23.75,LET),(24.375,LET),(24.75,CALM),(26.,CALM)]
 def pose(p):
     ks=sorted({k for _,d in K for k in d}); f=lambda d,k:np.array((lambda v:(v if isinstance(v,tuple) else (v,0,0)))(d.get(k,0)),float)
     o={k:tuple(float(x) for x in keys(p,[(t,f(d,k)) for t,d in K],smooth)) for k in ks}; o={k:(v if any(v[1:]) else v[0]) for k,v in o.items()}; h=o['head']; o['head']=H(h[0] if isinstance(h,tuple) else h); fr=o.get('foreRo',0.); o['foreRo']=0.; o=add(o,dangle(p,.16)); o['foreRo']=(fr,0,0,-1,1); return o      # the forearm is mirrored: thumb up, the palm is a cradle
 def lean(p): return 0.
 def face(p):
-    f=pick(p,[(0,'sad'),(21.25,'wonder'),(22.125,'sad'),(22.375,'worry'),(24.25,'calm')]); sw={}
-    if p<21.25 or 22.125<=p<22.375: sw={'eyes':'down'}
-    if 21.375<=p<22.125: sw={'eyes':'up'}
+    f=pick(p,[(0,'sad'),(20.875,'wonder'),(21.75,'sad'),(22.375,'worry'),(24.25,'calm')]); sw={}
+    if p<20.875: sw={'eyes':'down'}
+    if 21.75<=p<22.375: sw={'eyes':'closed'}
+    if 21.0<=p<21.75: sw={'eyes':'up'}
     if 22.375<=p<22.75: sw={'eyes':'down','brows':'sad','mouth':'flat'}
     if 22.75<=p<23.625: sw={'eyes':'up','brows':'up','mouth':'flat'}      # brave, and not sure
     if 23.625<=p<24.25: sw={'eyes':'up','brows':'up','mouth':'o'}          # it goes
-    if any(a<=p<a+.125 for a in(20.75,24.875)): sw={'eyes':'closed'}
+    if any(a<=p<a+.125 for a in(20.375,24.875)): sw={'eyes':'closed'}
     return f,sw
 HOLLOW=(210.,540.)
 def palm(M): return (M['foreRo']@np.array([*HOLLOW,1.]))[:2]

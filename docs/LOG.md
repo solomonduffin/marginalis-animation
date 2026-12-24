@@ -121,3 +121,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:14** GPU line: finals waited up to 18 min behind stills; now stills get 5 min head start instead of 15, finals wait at most about 6 min.
 
 **00:20** All scenes but 10, 15, 16, 17 have a new version with the new direction in place.
+
+**00:31** Blind critics this round: s07 r1, s08 r1, s09 r1 lost to their benchmarks (figures assembled from parts; witnesses do not react in 08; the Fool stiff in 09); fixes running. Fresh-eyes checks: 04 09 05 11 08 02 03 07 done.
+
+**00:42** User: power and internet go in about 5 minutes. PAUSE is on.

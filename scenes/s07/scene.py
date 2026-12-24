@@ -36,9 +36,9 @@ def setup(S):
     S.V=valley.load(S); t=S.tex
     S.sky=t(PL+'sky.jpg'); S.wall=[t(f'{PL}wall{i}.png') for i in range(6)]; S.hole={i:t(f'{PL}hole{i}.png') for i in(1,2,3)}; S.plat=[t(f'{PL}plat{i}.png') for i in range(5)]
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand','drop'): setattr(S,'t_'+n,t(C+n+'.png'))
-    S.t_lap=t(C+'lap.png'); S.t_grip=t(C+'king/grip.png'); S.t_gripL=t(C+'king/gripL.png'); S.t_hedge=t(C+'hedge_soft.png'); S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
+    S.t_train=t(C+'train.png'); S.t_grip=S.t_gripL=t(C+'king2/fist.png'); S.t_hedge=t(C+'hedge_soft.png'); S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood')
-    S.king=Puppet(S,C+'king'); S.comp=Puppet(S,C+'compass'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
+    S.king=Puppet(S,C+'king2'); S.comp=Puppet(S,C+'compass'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10,edge=.85)
 SK=.30; SZ=1600/SK-1600
 # ---------- helpers ----------
@@ -279,11 +279,11 @@ def poseM(p):
 def lightF(p):
     """the Compass and his eyes: gold while it rules him, dark while he is himself, a blow of light at SN"""
     return pick(p,[(0,.45),(12.625,.25),(12.75,.1),(12.875,0.),(SN,1.5),(SN+.125,1.1),(SN+.25,.8),(SN+.5,.55)])
-GP,WR,GS=(359.7,248.9),(55.2,357.8),.46        # in king/grip.png: where the staff goes through the hand, the middle of the wrist, its size beside the sleeve
+GP,WR,GS=(719.4,497.8),(120.,715.),.46        # in king2/fist.png: where the staff goes through the hand, the middle of the wrist, its size beside the sleeve
 def grip(S,M,fore,rot,out=30):
     """a real hand round a staff: the wrist sits in the ermine cuff, the hand turns with the staff. Returns the grip point and the matrix of the picture"""
-    m=M[fore]; s=math.hypot(m[0,0],m[1,0])*GS; wx,wy=S.king.point(M,fore,150,560-out); r=math.radians(rot); vx,vy=(GP[0]-WR[0])*s,(GP[1]-WR[1])*s; gx,gy=wx+vx*math.cos(r)-vy*math.sin(r),wy+vx*math.sin(r)+vy*math.cos(r); return gx,gy,mat(gx,gy,rot,s,s,*GP)
-def cuff(S,M,fore,**fx): S.sprite_m(C+'king/'+('fore' if fore=='foreR' else 'foreL')+'.png',M[fore],crop=(0,.735,1,1),**fx)
+    m=M[fore]; s=math.hypot(m[0,0],m[1,0])*GS; wx,wy=S.king.point(M,fore,300,1120-out*2); r=math.radians(rot); vx,vy=(GP[0]-WR[0])*s,(GP[1]-WR[1])*s; gx,gy=wx+vx*math.cos(r)-vy*math.sin(r),wy+vx*math.sin(r)+vy*math.cos(r); return gx,gy,mat(gx,gy,rot,s,s,*GP)
+def cuff(S,M,fore,**fx): S.sprite_m(C+'king2/'+('fore' if fore=='foreR' else 'foreL')+'.png',M[fore],crop=(0,.735,1,1),**fx)
 def top(S,t,falling=False):
     p=step(t); y=YC
     S.sprite(S.t_throne,0,y-700,w=1400,anchor=(.5,0),shadow=.45,shadow_blur=26,sat=.92)
@@ -296,10 +296,9 @@ def top(S,t,falling=False):
     row=[(-640,150),(-560,160),(-470,152),(-392,158),(690,150),(622,158)]; S.crowd.draw([(x,TOPF+YO(x)*.55+YI(x*.76)*.45-10,h,'stand','calm',x>0,0.) for x,h in row],t,shadow=.4,rim=.1,edge=.85)
     fx=dict(shadow=.5,shadow_off=(7,12),shadow_blur=14); H=1250; fy=y+950
     body=('hips','torso','robe'); kw=dict(t=t,pose=q,face=faceF(p),swap=swapF(p),show=('robe','crown')+(('open',) if not held else ()),seed=7,jitter=.35)
+    # lap and train are one drawing; the chest with its belt sits on it, then arms and head
+    S.sprite(S.t_train,0,y+100,w=860,anchor=(.5,0),wave=(6,520,p*2.4,1),wave_pin='top',shadow=.55,shadow_off=(8,12),shadow_blur=22,edge=.7)
     S.king.draw(-8,fy,H,hide=[k for k in S.king.parts if k not in body],**kw,**fx)
-    # the robe goes on without him; over it the lap, which grows out of his waist and rounds over the knees. Arms and head come after, so the hand lies on the lap
-    S.sprite(S.t_robe,0,y+196,w=980,anchor=(.5,0),wave=(7,520,p*2.4,1),wave_pin='top',shadow=.55,shadow_off=(8,12),shadow_blur=22,edge=.7)
-    S.sprite(S.t_lap,0,y+196,w=980,anchor=(.5,176/580),shadow=.42,shadow_off=(4,8),shadow_blur=16,edge=.7)
     M=S.king.draw(-8,fy,H,hide=('handR','handL')+body,parts_fx={'eyes':dict(emit=lightF(p))} if faceF(p)=='blank' else None,**kw,**fx)
     # the Compass, his sceptre, in his left fist
     r0=CR(p); lx,ly,GL=grip(S,M,'foreL',r0+12); r=math.radians(r0); d=CH*.60; hf=dict(shadow=.35,shadow_off=(5,8),shadow_blur=10,edge=.85); S.sprite_m(S.t_gripL,GL,**hf); cuff(S,M,'foreL')

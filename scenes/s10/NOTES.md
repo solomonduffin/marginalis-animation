@@ -3,7 +3,7 @@ Spiral centre moves in a straight line to the LEFT at a constant **1400 px per s
 s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
 Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
 
-# s10 THE FLOOD (18.0 s), version of 24 Dec, 00:30
+# s10 THE FLOOD (18.0 s), version of 24 Dec, 00:41
 
 One painted page (lapis with gold stars) is torn open by the outside light. The Fool stands on what is left of his tower and sees what he did. Nobody looks at him. Then the drolleries pour out, wave by wave; an angel and a devil fight over a scroll of music until the angel opens its hands; the Marotte tries to get to him against the stream.
 
@@ -56,6 +56,8 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 
 ## Known weak spots
 - In the tug of war the faces are small; it is told by the bodies.
+- The wide view rests 1.125 s (11.125-12.25); before it was 0.75 s. The director asked for a whole second more: the tug of war takes the rest of that time.
+- At the hit (10.375-10.75) the end of the scroll covers the friend's face and the fallen devil lies across his legs: who is hit is a little crowded.
 - At 4.25 the dark riders and the first real lance are both in the picture for one pose (1/8 s).
 - The elephant hides the far Fool for about three poses when it comes in (12.4-12.7).
 - In the wide shot of the cavalry (5-6.5) the Fool's face is small; the acting there is in the body.

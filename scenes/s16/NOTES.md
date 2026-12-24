@@ -18,8 +18,10 @@ If s15's last frame changes: `python scenes/s16/solid.py` (reads `scenes/s15/fol
 - The waves are spectral because each colour really has its own wavelength in the shader. The same wave heights then drive the plaster, so the light turns into plaster in place.
 - The inner ring of the halo has a gap at the top. It is the Compass's home. The ring closes when the Compass is back.
 - The Compass keeps its gold when the Fool loses his paint: the one colour left is the thing he gives away.
-- THE GIVING (20.125 to 25.875) is its own close, locked shot with its own plaster frames. He is unflipped there (from 18.1 on), head mirrored, so the Compass hand is on the side of the eye. The forearm of the open hand is mirrored: thumb up, the palm is a cradle. The being's own plaster hand is left out of this shot: it would compete with his.
+- THE GIVING (19.625 to 26.375) is its own close, locked shot with its own plaster frames. He is unflipped there (from 17.6 on), head mirrored, so the Compass hand is on the side of the eye. The forearm of the open hand is mirrored: thumb up, the palm is a cradle. The being's own plaster hand is left out of this shot: it would compete with his.
 - The measuring lines stay faintly round him and fade away as the Compass leaves his hand.
+- The ring is out of the picture in the close shot, so the empty place in the shape of the Compass shows in the pupil instead.
+- On the great eye the engraving is one set of circles that lie on the ball; the thin grid of the 3D picture is painted out there.
 - He sees himself in the pupil, and sees the Compass go there too.
 - The crown becomes a drawing together with him, and stays on.
 - The last page is drawn by scene 17's own code (`World.page`, its first camera and grade), so the cut to s17 is the same picture. If that import fails the page is flat, as before, and the log says so.
@@ -28,34 +30,35 @@ If s15's last frame changes: `python scenes/s16/solid.py` (reads `scenes/s15/fol
 
 ## Three clocks
 - T, the old clock (31 s): the plaster frames up to 713, `tl.py`, most times inside `scene.py`. `scene.py` turns screen time into T with `WARP`.
-- From 20.125 to 28.22 (`tl.G0`, `tl.G2`) there is a second clock: 100 + screen seconds. Plaster frames 02883 to 03077 in `out/frames3d/s16/hi`. Camera, eye, lids, lean and the path of the Compass for these two shots are in `tl.py` (look for `t>90`), the acting in `give.py`.
+- From 19.625 to 28.22 there is a second clock: 100 + plaster seconds. `tl.S0, S1, SCL` are the cut in, the cut out and the click on the SCREEN; `tl.G0, G1` the same moments in the plaster; `tl.pl()` turns one into the other (it runs a little slower at both ends of the close shot). Plaster frames 02883 to 03077 in `out/frames3d/s16/hi`. Camera, eye, lids, lean and the path of the Compass for these two shots are in `tl.py` (look for `t>90`), the acting in `give.py`.
 - Paper moves at 8 poses a second of screen time everywhere.
 All times below are SCREEN times.
 
 ## Sound cues (second: what is heard)
-- 0.0: the first grains leave the seam, very quiet. 0.6 to 0.9: the seam opens. 0.75: the paint begins to come off in clouds. 3.0: the last paint leaves.
-- 3.15 to 3.9: the bare ball shrinks to nothing.
-- 3.9: rings of light. 4.3: a second source. 5.0: a third.
-- 5.8 to 6.5: the light becomes plaster.
-- 7.95: first form, the saddle. 8.95: second form, the spiral, faster.
-- 9.65 to 10.9: a rush through many forms.
-- 10.9: third form, the knot. 11.85: it is a closed ball.
-- 12.15 to 13.95: wings open. 12.95: hands. 13.15: the Fool drifts in on his scrap of folded land; 14.05 he stops.
-- 13.65: the empty place in the ring begins to glow faintly, in the shape of the Compass. 14.9: it flares once.
-- 14.2 to 14.8: the eye opens. 15.4: blink. 15.7: the Fool starts back.
-- 16.2 to 17.2: the great head tilts.
-- 17.25: a line of light from the eye. 17.55 to 18.1: circle. 18.15 to 18.65: triangle. 18.75 to 19.25: square.
-- 18.9 to 20.05: his paint falls away.
-- 20.125: CUT, close: silence round him. 20.125 to 21.25: he looks at the Compass (blinks at 20.75).
-- 21.25: he looks up at the eye. 21.35 to 21.9: the eye closes and opens once, slowly.
-- 22.125: he draws the Compass to his chest, a breath. 22.375: his hand opens, the Compass lies on it.
+- 0.04: the first grains leave the seam, very quiet. 0.5 to 0.8: the seam opens. 0.59: the paint begins to come off in clouds. 2.52: the last paint leaves.
+- 2.65 to 3.4: the bare ball shrinks to nothing.
+- 3.4: rings of light. 3.81: a second source. 4.51: a third.
+- 5.3 to 6.01: the light becomes plaster.
+- 7.44: first form, the saddle. 8.44: second form, the spiral, faster.
+- 9.15 to 10.4: a rush through many forms.
+- 10.4: third form, the knot. 11.35: it is a closed ball.
+- 11.65 to 13.46: wings open. 12.45: hands. 12.05: the Fool drifts in on his scrap of folded land; 13.21 he stops.
+- 13.16: the empty place in the ring begins to glow faintly, in the shape of the Compass. 14.41: it flares once.
+- 13.71 to 14.31: the eye opens. 14.91: blink. 15.21: the Fool starts back.
+- 15.71 to 16.72: the great head tilts.
+- 16.77: a line of light from the eye. 17.09 to 17.62: circle. 17.69 to 18.19: triangle. 18.25 to 18.79: square.
+- 18.42 to 19.57: his paint falls away.
+- 19.625: CUT, close: silence round him. To 20.875 he looks at the Compass (blinks at 20.375).
+- 20.75 to 21.1: in the eye the empty shape of the Compass lights up: this is what is asked. 20.875: he looks up. 21.35 to 21.9: the eye closes and opens once, slowly.
+- 21.75: he hugs the Compass, eyes shut. He does not want to.
+- 22.375: his hand opens, the Compass lies on it.
 - 22.75: he holds it out to the eye.
 - 23.5: the Compass lifts off his palm, by itself. 23.5 to 25.3: it floats up past the pupil and out of the picture; the eye follows.
-- 24.25: his face is calm; the hand stays open and empty (blinks at 24.875).
-- 25.875: CUT, wide: the Compass rises to the ring.
-- 26.6: CLICK, it is home; light, the ring closes, a light runs round it.
-- 26.9 to 27.35: the eye comes down and looks at us.
-- 27.42: a line from the Compass. 27.6 to 28.2: it draws a circle round the pupil.
+- 24.25: his face is calm; the hand stays open and empty (blinks at 24.875). 25.4 to 26.375: nothing but his calm face.
+- 26.375: CUT, wide: the Compass rises to the ring.
+- 26.85: CLICK, it is home; light, the ring closes, a light runs round it.
+- 27.2 to 27.5: the eye comes down and looks at us.
+- 27.48: a line from the Compass. 27.66 to 28.2: it draws a circle round the pupil.
 - 28.22: everything goes, a spiral of ink. 29.22: the dot. Silence to 29.5.
 
 ## How the plaster frames were made
@@ -66,13 +69,9 @@ All times below are SCREEN times.
 - `t_give.py`: every pose of the giving on the CPU, over a plaster frame, no GPU.
 
 ## Known weak spots
+- Not done (director, 23:41, point 3): the being's own open, waiting hand, like the angel's in scene 13. It needs new plaster frames of the close shot (`tl.hand`, `t>90`).
 - Director's note 3b asked for three forms at different sizes and places, much closer. Closer is done by enlarging finished frames up to 1.62 times, not by new renders.
 - The ruled lines are drawn on the picture, not on the form: in fast turns they slide over the surface a little.
-- On the saddle (7.8 to 8.6) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
+- On the saddle (7.3 to 8.1) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).
 - The version before the close shot (22:30) is in `out/versions/s16_dir2/`, code and video.
-
-## Where the work stands (00:11, pause for power)
-- Done: the giving as a close shot (code, acting, plaster frames), the click as a wide shot, first grains on frame 1, the last page drawn with scene 17's page. `out/scenes/s16.mp4` is still the OLD version (22:30).
-- Half done: 19 slow plaster frames between 02883 and 03077 are still missing; `python -m kit.gpuq cpu "s16 tween" -- .venv/Scripts/python.exe scenes/s16/tween2.py` makes them. A missing frame shows its neighbour, so the scene runs as it is.
-- Next: tween2, stills and strips of 20 to 29.5 s, then `render.py s16 --final`, check first and last frame, export `out/handover/s16_*.png`.

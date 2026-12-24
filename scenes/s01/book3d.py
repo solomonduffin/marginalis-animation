@@ -230,8 +230,9 @@ def thread(P,mat=silk,r=.0026):
     tube('thread',np.vstack(q+[P[-1:]]),r,mat,7)
 def dish(x,y,mat,s=1.,seed=0):
     p=tb(x,y); lathe('dish',np.array([(0,.0),(.040,.0),(.046,.006),(.075,.022),(.096,.042),(.100,.050),(.095,.051),(.070,.032),(.035,.018),(0,.016)])*s,clay if seed else pewter,p,72); lathe('pig',np.array([(0,.030),(.03,.029),(.055,.031),(.078,.037)])*s,mat,p,60,lambda R,Z,th:(R*(1+.10*np.sin(th*3+seed)+.05*np.sin(th*7)),Z+.004*np.sin(th*4+seed)*R/.08),6)
-inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); dish(-1.10,-1.04,pig('vermilion',(.62,.050,.015)),.72,1)
-SNP=(.02,-1.08); STK=[]; SNV=np.zeros((0,3))
+inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); RD=(-1.10,-1.04) if not LATE else (-1.33,-.99); dish(*RD,pig('vermilion',(.62,.050,.015)),.72,1)
+SNP=(.02,-1.08) if not LATE else (-1.03,-.74);          # scene 19: in the strip of candlelight between the shadow of the inkwell and the shadow of the book
+STK=[]; SNV=np.zeros((0,3))
 if not LATE: snailshell(tb(-.86,-.74),.088,.5)
 SNOB={}
 def livesnail():
@@ -255,15 +256,22 @@ def livesnail():
         j=int(np.argmin(abs(ST_-(ST_[-1]-dT)))); sc=N_[j]@vd; a_=int(np.argmax(sc+(.12*np.sin(i*2.4+np.arange(48)*.13)))); 
         if sc[a_]<.45: continue
         o_=SP_[j,a_]; n_=N_[j,a_]; t1=np.cross(n_,(0,0,1.)); t1/=np.linalg.norm(t1); t2=np.cross(n_,t1); th_=np.linspace(0,2*np.pi,18,endpoint=False); R_=.0098*(1+.10*np.sin(th_*3+i)); rows=[o_+n_*h_+(np.cos(th_)*R_*k)[:,None]*t1+(np.sin(th_)*R_*k)[:,None]*t2 for h_,k in((-.006,1.),(.0002,1.),(.0016,.80),(.0021,.40),(.0022,.01))]; SNOB['shell'].append(grid('dot',np.array(rows),red,closed=True))
-    SNV=np.vstack([SP_.reshape(-1,3)[::40],Pb.reshape(-1,3)[::9],np.array([tb(SNP[0]+x,SNP[1]+y,z) for x,y,z in((.32,.0,.19),(.10,0,.21),(-.22,.05,0),(-.05,-.12,0),(.48,-.22,0),(.46,.20,0),(.2,-.28,0),(-.30,-.22,0),(-.30,.20,0))])])
+    SNV=np.vstack([SP_.reshape(-1,3)[::40],Pb.reshape(-1,3)[::9],np.array([tb(SNP[0]+x,SNP[1]+y,z) for x,y,z in((.32,.0,.19),(.10,0,.21),(-.22,.05,0),(-.05,-.12,0),(.48,-.22,0),(.46,.20,0),(.2,-.28,0),(-.30,-.22,0),(-.30,.20,0))]),np.array([tb(*v) for v in((-.22,-.95,0),(.02,-1.20,0),(.36,-1.08,.22),(.12,-1.08,.24),(.55,-1.30,0),(1.45,-1.25,0),(1.2,-1.05,0),(-1.25,-1.18,0),(-1.42,-1.08,0))])])          # and what lay here before
     # candlelight that comes round the corner of the book: it touches the snail, and a little of the wood it sits on
     def coll(n,obs): c=bpy.data.collections.new(n); [c.objects.link(x) for x in obs]; return c
     me=[SNOB['skin'],*SNOB['shell'],*[x[0] for x in STK],*[c for x in STK for c in x[0].children]]; cs,cb=coll('snail_only',me),coll('snail_wood',[bpy.data.objects['table']])
-    for nm,at,E_,ang,sz,rc in(('snailkey',(-1.15,.60,.85),SNL[0],34,.05,cs),('snailpool',(-1.15,.60,.85),SNL[1],24,.05,cb)):
+    for nm,at,E_,ang,sz,rc in(('snailkey',(-.75,-1.15,.75),SNL[0],34,.12,cs),('snailpool',(-.75,-1.15,.75),SNL[1],30,.12,cb)):
         L_=bpy.data.lights.new(nm,'SPOT'); L_.color=(1.,.60,.27); L_.spot_size=math.radians(ang); L_.spot_blend=1.; L_.shadow_soft_size=sz; q=bpy.data.objects.new(nm,L_); a_=mathutils.Vector(tb(SNP[0]+at[0],SNP[1]+at[1],at[2])); q.location=a_; q.rotation_euler=(mathutils.Vector(tb(SNP[0]+.05,SNP[1],.05))-a_).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(q); q.visible_camera=False; q.light_linking.receiver_collection=rc; q.light_linking.blocker_collection=cs; SNOB.setdefault('lights',[]).append((L_,E_))
-if LATE: import mathutils; SNL=[float(v) for v in os.environ.get('SNL','80,34').split(',')]; livesnail()
-e=spool(tb(1.50,-.02),PSI+.35,1. if not LATE else .55); q=[e]+[np.array(tb(*v)) for v in((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.18,-1.22,.003),(.86,-1.10,.003),(.60,-1.24,.004))]
-thread(q); nd=np.array([tb(.60,-1.24,.006),tb(.33,-1.17,.005)]); tube('needle',np.vstack([nd[0]+(nd[1]-nd[0])*u for u in np.linspace(0,1,14)]),[.0036]*2+list(np.linspace(.0038,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
+if LATE: import mathutils; SNL=[float(v) for v in os.environ.get('SNL','26,5').split(',')]; livesnail()
+e=spool(tb(1.50,-.02),PSI+.35,1. if not LATE else .55); q=[e]+[np.array(tb(*v)) for v in(((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.18,-1.22,.003),(.86,-1.10,.003),(.60,-1.24,.004)) if not LATE else ((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.10,-1.20,.003),(.62,-1.06,.003),(.16,-1.20,.003),(-.24,-1.04,.003),(-.50,-.86,.003),(-.62,-.62,.003),(-.86,-.50,.003),(-1.12,-.54,.003),(-1.29,-.70,.003),(-1.20,-.89,.003),(-1.00,-.945,.004)))]
+thread(q); nd=np.array([tb(.60,-1.24,.006),tb(.33,-1.17,.005)] if not LATE else [tb(-1.00,-.945,.007),tb(-.69,-.90,.006)]); tube('needle',np.vstack([nd[0]+(nd[1]-nd[0])*u for u in np.linspace(0,1,14)]),[.0036]*2+list(np.linspace(.0038,.0006,12)) if not LATE else [.0052]*2+list(np.linspace(.0050,.0008,12)),metal('steel',(.62,.60,.56) if not LATE else (.86,.84,.80),.2),8)
+if LATE:
+    # the glare of the candle on the leather is its own light, so that it can be turned down until the tooling shows
+    cf=bpy.data.collections.new('cover_only'); cf.objects.link(front); cr=bpy.data.collections.new('all_but_cover'); [cr.objects.link(x) for x in list(S.objects) if x.type=='MESH' and x!=front]; lo_.light_linking.receiver_collection=cr; CV=[]
+    for nm in('cover_d','cover_g'):
+        L_=bpy.data.lights.new(nm,'POINT'); L_.color=ld.color; L_.shadow_soft_size=.028; q_=bpy.data.objects.new(nm,L_); S.collection.objects.link(q_); q_.visible_camera=False; q_.light_linking.receiver_collection=cf; CV.append((L_,q_))
+    CV[0][1].visible_glossy=False; CV[1][1].visible_diffuse=False
+    WB=area('bounce',tb(-2.5,-2.3,.95),tb(-.2,-.5,.12),1.1,0.,(1.,.62,.32)); BNC=float(os.environ.get('BNC','30'))          # warm light thrown back by the table and the wall on the left: page edges, clasps, the shadow side of the shell
 # ------------------------------------------------------------ camera and one frame
 cam=bpy.data.cameras.new('cam'); co_=bpy.data.objects.new('cam',cam); S.collection.objects.link(co_); S.camera=co_; cam.sensor_width=36; cam.clip_start=.01
 import mathutils
@@ -277,7 +285,10 @@ def pose(P):
         else: e=prog_leaf(E,i)
         setv(ob,curve_leaf(e,.030-.0016*i-.0005,i*1.9+.4,lay=.004+.0022*i))
     for ob,e in zip(straps,P['straps']): setv(ob,strapmesh(e))
-    setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=105.*P['flame']*P.get('lit',1.);
+    setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=105.*P['flame']*P.get('lit',1.); w_=P.get('warm',0.); ld.shadow_soft_size=mix(.028,.075,w_)
+    if LATE:
+        for (L_,q_),e in zip(CV,(1.,mix(1.,.16,w_))): L_.energy=ld.energy*e; L_.shadow_soft_size=ld.shadow_soft_size; q_.location=lo_.location
+        WB.data.energy=BNC*w_*P['flame']
     for q,e in FL: q.data.energy=e*P.get('fill',1.)
     if STK:
         t_=P.get('now',19.); q=PT.snail19(t_); setv(SNOB['skin'],SNOB['body'](q)); ex,ey=SNOB['ex'],SNOB['ey']; still=1-.75*PT.sm(PT.pr(t_,PT.THUD19,PT.THUD19+.1))
@@ -318,7 +329,7 @@ def boxes(P):
         a,b_=o_; j=(min(a[0],b_[0]),max(a[1],b_[1]),min(a[2],b_[2]),max(a[3],b_[3])); A=lambda q:(q[1]-q[0])*(q[3]-q[2])
         if A(j)<1.25*(A(a)+A(b_)): o_=[j]
     return o_
-VER=4 if o.snail else 3
+VER=6 if o.snail else 3
 def shoot(P,dst,f,t=None,box=None):
     hinge.animation_data_clear(); S.render.use_motion_blur=False
     if t is not None and abs(fn(t+.02)['theta']-fn(t-.02)['theta'])>.02:                      # the heavy board blurs as it falls

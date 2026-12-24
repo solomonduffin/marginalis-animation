@@ -9,7 +9,7 @@ DUR=17.0; TB,TC=5.0,10.0; K='assets/cut/s08/'; CAST='assets/cut/cast/'; BK=K+'bk
 lin=lambda u:u
 def setup(S):
     for n in('low','wall','heap','cope','floor','column','leafwall','flower','petal','street','streak','ramp','rope','disc','slot','eye_white','eye_lid','eye_pup'): setattr(S,n,S.tex(K+n+'.png'))
-    S.flower=S.tex(K+'flower2.png'); S.tuft=[S.tex(K+f'tuft_{q}.png') for q in 'bf']; S.ray=S.tex(K+'ray.png'); S.hole=S.tex(K+'hole.png'); S.city=S.tex(K+'city2.png'); S.banner=S.tex(K+'banner2.png'); S.dtower=S.tex(K+'dtower2.png'); S.window=S.tex(K+'window2.png'); S.frame=S.tex(K+'mirror2.png'); S.glass=S.tex(K+'glass2.png'); S.eye_shut=S.tex(K+'eye_shut2.png'); S.crownt=S.tex('assets/cut/fool/motley/crown.png')
+    S.flower=S.tex(K+'flower2.png'); S.tuft=[S.tex(K+f'tuft_{q}.png') for q in 'bf']; S.ray=S.tex(K+'ray.png'); S.hole=S.tex(K+'hole.png'); S.flowerG=S.tex(K+'flower_g.png'); S.flowerH=S.tex(K+'flower_h.png'); S.city=S.tex(K+'city2.png'); S.banner=S.tex(K+'banner2.png'); S.dtower=S.tex(K+'dtower2.png'); S.window=S.tex(K+'window2.png'); S.frame=S.tex(K+'mirror2.png'); S.glass=S.tex(K+'glass2.png'); S.eye_shut=S.tex(K+'eye_shut2.png'); S.crownt=S.tex('assets/cut/fool/motley/crown.png')
     S.skyt=S.tex('assets/plates/s08/sky.png'); S.T_=np.array(table()+small()); S.nb=len(table()); S.beam=S.tex('assets/cut/s02/beam.png'); S.hats=[S.tex(CAST+f'hat_{n}.png') for n in('straw','mauve','grey')]+[S.tex('assets/cut/s02/cap_purple.png'),S.tex('assets/cut/s02/hat_pink.png')]; S.easel=S.tex('assets/cut/s02/easel_2.png'); S.book=S.tex('assets/cut/s02/book.png'); S.pot=S.tex('assets/cut/s02/pot.png'); S.basket=S.tex(CAST+'basket.png')
     S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marS=Puppet(S,'assets/cut/fool/marotte_short'); S.J={}; [S.J.update(json.load(open(os.path.join(ROOT,BK,f'bk_{n}.json')))) for n in('poet','crowd','kings','colossus')]
     S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); y=np.linspace(-1,1,64); a=np.exp(-(np.abs(y)*2.6)**1.3)-math.exp(-2.6**1.3); im=np.zeros((64,8,4),np.uint8); im[...,:3]=255; im[...,3]=(a.clip(0,1)*255)[:,None]; S.glowt=S.tex(im,key='glowt'); w=np.full((16,8,4),255,np.uint8); w[0,:,3]=w[-1,:,3]=0; w[1,:,3]=w[-2,:,3]=130; S.white_=S.tex(w,key='wht')
@@ -92,9 +92,9 @@ def A(S,t):
     if t<.42: S.sprite(S.streak,0,327-1760*t,w=1940,sy=1.35,screen=True,opacity=1-smooth(prog(t,.04,.34)))       # the last picture of s07 goes on
     marotte(S,t,p,cx,cy)
     S.post.update(vig=.44,vcol=(.32,.17,.18),bloom=.5,sat=1.03,expo=1.06)
-def grab(S,name,M,h,rot,gy=None,k=.42):
+def grab(S,name,M,h,rot,gy=None,k=.42,fl=None):
     """the daisy in his hand; with the fingers over the stem. gy: which point of the stem he holds (flower px)"""
-    s=h/1651*.70; X,Y=pt(S,M,name,'hand'); gy=gy or 815; gx=372-(860-gy)*.0875; S.sprite_m(S.flower,mat(X,Y,rot,s,s,gx,gy),shadow=k,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.03,1.03)); return X,Y
+    s=h/1651*.70; X,Y=pt(S,M,name,'hand'); gy=gy or 815; gx=372-(860-gy)*.0875; S.sprite_m(fl or S.flower,mat(X,Y,rot,s,s,gx,gy),shadow=k,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.03,1.03)); return X,Y
 def aim(dx,dy,q):
     """how to hold the daisy so that its head is (dx,dy) from the hand: turn and point of the stem"""
     v=lambda g:(214-372+(860-g)*.0875,156-g); L=min(max(math.hypot(dx,dy)/q,150),720); a,b=290.,860.
@@ -102,7 +102,7 @@ def aim(dx,dy,q):
     w=v(g); return math.degrees(math.atan2(dx,-dy)-math.atan2(w[0],-w[1])),g
 def hand(S,name,M,**fx): S.sprite_m(BK+name+'_h.png',M@mat(*S.J[name]['p']['foot'],0,1,1,*S.J[name+'_h']['p']['foot']),**fx)
 def tuft(S,x,y,h,i): S.sprite(S.tuft[i],x,y,scale=h/1651*.86,anchor=(.5,.81),tint=(.80,.70,.62),sat=.8)      # the crack in the boards it grows from
-def ground_flower(S,x,y,h,p,rot=0): s=h/1651*.70; S.sprite_m(S.flower,mat(x,y,rot,s,s,372,860),shadow=.4,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.02,1.))
+def ground_flower(S,x,y,h,p,rot=0): s=h/1651*.70; S.sprite_m(S.flowerG,mat(x,y,rot,s,s,372,860),shadow=.4,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.02,1.))
 def reach(S,h): q=S.J['poet_grip']; s=h/q['h']; dy=(q['p']['hand'][1]-q['p']['foot'][1])*s; return (q['p']['hand'][0]-q['p']['foot'][0])*s-.0875*dy+4,dy      # the stem leans: its foot stands a little to the right of the fist
 def poetA(S,t,p,e):
     """he marches with the others, passes a daisy between the stones, stops, turns round and goes down to it"""
@@ -146,12 +146,12 @@ GO=9.625; GAP=400.                                                              
 def lev_(p): return 0. if p<G0 else pick(p,LEV)
 # the witnesses, left to right. who, x where they stop, when they stop, [time, pose, step from there], when they go on. Poses: WIT in bake_folk.py
 WT=[('vil_rosegown',-1190,6.5,[],9.75),('vil_pointer',-1010,6.625,[],9.875),('vil_redhood',-830,6.5,[],9.75),
- ('vil_orange',-385,6.5,[(6.625,'x0',0),(7.125,'x1',-14),(7.375,'x2',-42),(7.625,'x3',-74),(7.75,'x3',-98),(8.0,'x3',-116),(8.875,'x4',-116)],9.875),      # hand to her cheek; she cannot go by herself
- ('vil_green',-606,6.625,[(6.75,'x0',0),(7.25,'x1',10),(7.5,'x2',14),(7.625,'x3',-16),(7.75,'x4',-42),(8.0,'x3',-54),(8.125,'x4',-58),(8.875,'x5',-58)],9.75),      # takes her by the shoulders and drags her back
- ('vil_yellow',292,6.5,[(6.75,'x0',0),(7.0,'x1',28),(7.25,'x1',56),(7.375,'x2',84),(7.75,'x3',104),(8.875,'x4',104)],9.75),                               # shields his eyes
- ('vil_pilgrim',508,6.625,[(6.75,'x0',0),(7.25,'x1',24),(7.375,'x1',52),(7.625,'x2',72),(8.125,'x3',72),(8.375,'x2',72),(8.625,'x3',72),(9.0,'x4',72)],9.875),      # is it on me too? looks at his own hands
- ('sol_red',722,6.5,'time',9.625),                                                                                                                    # goes on marking time and has seen nothing
- ('vil_overseer',868,6.625,[(6.75,'x0',0),(7.25,'x1',12),(7.5,'x2',34),(9.0,'x3',34)],9.75),                                                              # hides his face
+ ('vil_orange',-462,6.5,[(6.625,'x0',0),(7.0,'x1',-14),(7.25,'x2',-34),(7.5,'x3',-52),(7.75,'x3',-68),(8.0,'x3',-78),(8.875,'x4',-78)],9.875),      # hand to her cheek; she cannot go by herself
+ ('vil_green',-664,6.625,[(6.75,'x0',0),(7.25,'x1',10),(7.5,'x2',14),(7.625,'x3',0),(7.75,'x4',-14),(8.0,'x3',-22),(8.125,'x4',-26),(8.875,'x5',-26)],9.75),      # takes her by the shoulders and drags her back
+ ('vil_yellow',262,6.5,[(6.75,'x0',0),(7.0,'x1',24),(7.25,'x1',48),(7.375,'x2',70),(7.75,'x3',86),(8.875,'x4',86)],9.75),                               # shields his eyes
+ ('vil_pilgrim',548,6.625,[(6.75,'x0',0),(7.25,'x1',24),(7.375,'x1',52),(7.625,'x2',72),(8.125,'x3',72),(8.375,'x2',72),(8.625,'x3',72),(9.0,'x4',72)],9.875),      # is it on me too? looks at his own hands
+ ('sol_red',796,6.5,'time',9.625),                                                                                                                    # goes on marking time and has seen nothing
+ ('vil_overseer',955,6.625,[(6.75,'x0',0),(7.25,'x1',12),(7.5,'x2',34),(9.0,'x3',34)],9.75),                                                              # hides his face
  ('vil_rosegown',1075,6.5,[],9.75),('vil_redhood',1250,6.5,[],9.875)]
 def shine(p,x):
     """how much of the gold's light reaches somebody at x: grows with the gold, trembles from pose to pose"""
@@ -166,7 +166,7 @@ def crowdB(S,p):
         mv=p<s0 or p>=g0; fl=True if mv else d>0 if p>=t0 else True; put(S,f"{BA[(i*4+4)%11]}_{f'm{int(T*12+.01)%8}' if mv else 'f' if t0<=p<t0+.5 and ad<620 else 's'}",x,y,h,flip=fl,tint=(.30,.22,.21),sat=.35,contrast=.8,shadow=.2)
     y,h=396,432
     for n,xs,s0,A_,g0 in WT:
-        c=shade(len(n)*3+int(xs/50)); tn=.80; c=(tn*c[0],tn*c[1]*.93,tn*c[2]*.88)
+        c=shade(len(n)*3+int(xs/50)); tn=.72; c=(tn*c[0],tn*c[1]*.93,tn*c[2]*.88); c=(c[0]*.80,c[1]*1.04,c[2]*.92) if n in('vil_pilgrim','vil_green') else c
         if p<s0 or p>=g0:
             x=xs+v*(s0-p) if p<s0 else xs+(A_[-1][2] if A_ and A_!='time' else 0)-v*(p-g0)
             if -1250<x<1250: foot(S,x,y,h); put(S,f"{n}_m{int(p*12+.01)%8}",x,y,h,flip=True,tint=c,sat=.62)
@@ -176,20 +176,20 @@ def crowdB(S,p):
         else: k,dx=[q[1:] for q in A_ if p>=q[0]][-1]
         x=xs+dx; fl=x>PX; foot(S,x,y,h); m=f'{n}_{k}' if k else n+'_s'; fl=fl if k else True; put(S,m,x,y,h,flip=fl,tint=c,sat=.62)
         L=shine(p,x)
-        if k and L>.01: put(S,m+'_r',x,y,h,flip=fl,blend='add',shadow=0,opacity=min(1,L),tint=(1.25*max(1,L),.95*max(1,L),.62*max(1,L)))
+        if k and L>.01: put(S,m+'_r',x,y,h,flip=fl,blend='add',shadow=0,opacity=min(1,L)*.52,tint=(1.18,.90,.58))
 def rays(S,P,yl,o,k,lev):
     """gilded rays, as painters laid them: leaf on red bole, straight and flaming by turns, no two alike. They come down in front of him and end where the gold is climbing"""
-    P=np.array(P,float); n=7; hi=PX+104-88*smooth(prog(lev,.35,.75)); lo=PX-104+26*smooth(prog(lev,.5,.8))
+    P=np.array(P,float); n=9; hi=PX+108-92*smooth(prog(lev,.35,.75)); lo=PX-108+30*smooth(prog(lev,.5,.8))
     for i in range(n):
-        u=(i+.5)/n+rnds(-.05,.05,'rx',i); b=np.array([lo+(hi-lo)*u,yl+rnds(-3,9,'ry',i,k)]); d=b-P; L=np.hypot(*d); d/=L; nn=np.array([-d[1],d[0]]); s=np.linspace(0,1,26); a0=50+rnds(0,34,'ra',i); r=a0+(L-a0)*s; w=2.2+(rnds(9,15,'rw',i) if i%2==0 else rnds(6,9,'rw',i))*s**.8; w*=np.where(s>.965,.45,1.); wv=(0 if i%2==0 else 1)*6.5*np.sin(s*L/27.+k%2*1.2+i)*np.sin(np.pi*np.clip(s*1.06,0,1))**.6
-        c=P[None]+d[None]*r[:,None]+nn[None]*wv[:,None]; uv=np.stack([np.stack([rnds(0,.35,'ru',i)+s*.6,np.zeros(26)],1),np.stack([rnds(0,.35,'ru',i)+s*.6,np.ones(26)],1)]); S.mesh(S.ray,np.stack([c-nn*w[:,None]/2,c+nn*w[:,None]/2]),uv=uv,tint=(1.28,1.12,.84),opacity=o*rnds(.78,1.,'ro',i,k)); dot(S,b[0],b[1],46,30,(1.,.66,.24),.5*o,blend='add')
+        big=i%2==0; u=(i+.5)/n+rnds(-.035,.035,'rx',i); b=np.array([lo+(hi-lo)*u,yl+rnds(-2,9,'ry',i,k)]); d=b-P; L=np.hypot(*d); d/=L; nn=np.array([-d[1],d[0]]); s=np.linspace(0,1,20); a0=46+(0 if big else rnds(60,190,'ra',i)); r=a0+(L-a0)*s; w=1.6+(rnds(6.5,10.5,'rw',i) if big else rnds(2.6,4.,'rw',i))*s; w*=np.where(s>.97,.35,1.); c=P[None]+d[None]*r[:,None]; u0=(i*.137)%.38; uv=np.stack([np.stack([u0+s*.62,np.zeros(20)],1),np.stack([u0+s*.62,np.ones(20)],1)])
+        S.mesh(S.ray,np.stack([c-nn*w[:,None]/2,c+nn*w[:,None]/2]),uv=uv,tint=(1.34,1.16,.80),opacity=o*(rnds(.80,1.,'ro',i,k) if big else rnds(.5,.85,'ro',i,k))); dot(S,b[0],b[1],44,28,(1.,.66,.24),.45*o,blend='add')
 def beam_(S,P,yl,o):
     P=np.array(P,float); c=np.array([PX+4,(PY+8+yl)/2]); d=c-P; nn=np.array([-d[1],d[0]])/np.hypot(*d); hw=70+.36*(PY-yl); S.mesh(S.glowt,np.stack([np.stack([P-nn*12,c-nn*hw]),np.stack([P+nn*12,c+nn*hw])]),uv=np.array([[[.1,0],[.9,0]],[[.1,1],[.9,1]]]),tint=(1.,.60,.20),opacity=.20*o,blend='add')
 def B(S,t):
-    p=step(t); z=keys(t,[(5,440),(5.55,440),(6.3,500),(6.42,500),(6.82,0),(7.2,0),(9.3,170),(10.25,195)]); cx=keys(t,[(5,PX+130),(5.5,PX+130),(5.95,PX+70),(6.42,PX+70),(6.82,-24),(7.2,-24),(9.3,-34),(10.25,-38)]); cy=keys(t,[(5,PY-215),(5.5,PY-225),(5.95,PY-395),(6.42,PY-400),(6.82,6),(7.2,6),(9.3,26),(10.25,30)]); S.camera(cx,cy,z,1); S.sun=(.2,.35)
+    p=step(t); z=keys(t,[(5,440),(5.55,440),(6.3,500),(6.42,500),(6.82,0),(7.2,0),(9.3,170),(10.25,195)]); cx=keys(t,[(5,PX+130),(5.5,PX+130),(5.95,PX+70),(6.42,PX+70),(6.82,-24),(7.2,-24),(9.3,-34),(10.25,-38)]); cy=keys(t,[(5,PY-272),(5.5,PY-280),(5.95,PY-395),(6.42,PY-400),(6.82,6),(7.2,6),(9.3,26),(10.25,30)]); S.camera(cx,cy,z,1); S.sun=(.2,.35)
     for y_ in(-860,-560,-260,40): S.sprite(S.wall,-700,y_,w=2000,anchor=(.5,0),z=520,bright=.42)
-    S.sprite(S.low,380*SB+BX,1180*SB+BY,scale=SB,anchor=(0,0),z=500,flat=.20,flatcol=(.17,.062,.045))
-    E=S.T_*SB; E=np.stack([E[:,0]+BX,E[:,1]+BY,E[:,2]*1.12],1); kp=(np.abs(E[:,0])<1250)&(E[:,1]>-760)&(E[:,1]<230); slots(S,E[S.nb:][kp[S.nb:]],(.72,.56,.47),500); E=E[kp]; n=len(E); big=int(np.argmax(E[:,2]-np.abs(E[:,0]+650)*.1)); face=(PX+30,PY-560)
+    S.sprite(S.low,380*SB+BX,1180*SB+BY,scale=SB,anchor=(0,0),z=500,flat=.26,flatcol=(.105,.062,.072),sat=.9)
+    E=S.T_*SB; E=np.stack([E[:,0]+BX,E[:,1]+BY,E[:,2]*1.12],1); kp=(np.abs(E[:,0])<1250)&(E[:,1]>-760)&(E[:,1]<230)&~((np.abs(E[:,0]-PX-60)<300)&(E[:,1]>-215)); slots(S,E[S.nb:][kp[S.nb:]],(.72,.56,.47),500); E=E[kp]; n=len(E); big=int(np.argmax(E[:,2]-np.abs(E[:,0]+650)*.1)); face=(PX+30,PY-560)
     up=toward((100-626*(p-TB),-820)); me=toward(face); u=1.2 if SW<=p<SW+.12 else 1.
     look=up if p<SW else mixlook(up,me,u); op=np.array([not(rnd('c',i,math.floor(p*8))<.012 and not SW-.2<p<GO+.1) and p!=SW-.125 for i in range(n)])
     def lk(E_): L=look(E_).copy(); (L.__setitem__(big,me(E_)[big]) if SW-.375<=p<SW else None); return L
@@ -199,7 +199,7 @@ def B(S,t):
     bw=E[big,2]; bv=me(E)[big]; bc=(E[big,0]+bv[0]*.225*bw,E[big,1]+.095*bv[1]*bw+.012*bw)
     S.sprite(S.banner,470,-470,h=560,anchor=(.5,0),z=490,wave=(7,300,p*4.5,1),wave_pin='top',shadow=.5,tint=(.74,.60,.54))
     alone=smooth(prog(t,7.0,8.4)); veil(S,-60,330,(.035,.012,.018),.80,z=300); dot(S,PX+90,40,1050,1250,(.030,.011,.015),.34+.16*alone,z=300)
-    S.sprite(S.street,0,286,w=2700,sy=1.32,anchor=(.5,0),bright=.8); dot(S,PX,420,1900,420,(.85,.36,.10),.16,blend='add')
+    S.sprite(S.street,0,286,w=2700,sy=1.32,anchor=(.5,0),bright=.8,tint=(.90,.84,.88)); dot(S,PX,420,1900,420,(.85,.36,.10),.10,blend='add')
     lev=lev_(p); yl=PY+16-(PH+40)*lev; gw=keys(t,[(6.85,0),(7.4,.35),(9.1,1.),(9.8,.6)]); dot(S,PX+10,PY-300,1150,980,(1.,.42,.12),.17*gw,z=280,blend='add'); crowdB(S,p); dot(S,PX,PY+6,1500*(.4+.6*gw),150,(1.,.55,.18),.26*gw,blend='add')
     if lit>.01:
         P=S.project(*bc,500); f=S.cammat(500)[0,0]/S.cammat(0)[0,0]; P0=S.project(0,0,0); P1=S.project(100,0,0); m0=(P1[0]-P0[0])/100; Pw=((P[0]-P0[0])/m0,(P[1]-P0[1])/m0); r_=bw*.175*f*1.13
@@ -229,15 +229,15 @@ def poetB(S,t,p,lev,yl):
     # the daisy
     hx,hy=reach(S,PH); tuft(S,PX+hx,PY,PH,0)
     if p<5.625:
-        c0=pt(S,M,n,'hand'); bx=PX+hx; dv=(c0[0]-bx,c0[1]-PY); q=PH/1651*.70; pull=p>=5.25; dot(S,bx,PY+2,74,20,(.02,.008,.01),.85); S.sprite_m(S.flower,mat(bx,PY,(math.degrees(math.atan2(dv[0],-dv[1]))+5.0 if pull else 0),q,q*(math.hypot(*dv)/-hy if pull else 1),372,860),shadow=.4,shadow_off=(4,7),shadow_blur=9,rim=.25,tint=(1.03,1.02,1.)); tuft(S,PX+hx,PY,PH,1); hand(S,n,M,**k)
+        c0=pt(S,M,n,'hand'); bx=PX+hx; dv=(c0[0]-bx,c0[1]-PY); q=PH/1651*.70; pull=p>=5.25; dot(S,bx,PY+2,74,20,(.02,.008,.01),.85); S.sprite_m(S.flowerG,mat(bx,PY,(math.degrees(math.atan2(dv[0],-dv[1]))+5.0 if pull else 0),q,q*(math.hypot(*dv)/-hy if pull else 1),372,860),shadow=.4,shadow_off=(4,7),shadow_blur=9,rim=.25,tint=(1.03,1.02,1.)); tuft(S,PX+hx,PY,PH,1); hand(S,n,M,**k)
     else:
         tuft(S,PX+hx,PY,PH,1); ox,oy=FLW[a]; ec=pt(S,M,n,'eyes'); hc=pt(S,M,n,'hand'); rot,gy=aim(ec[0]+ox-hc[0],ec[1]+oy-hc[1],PH/1651*.70); nod=4.*math.sin((p-9.0)*5)*math.exp(-(p-9.0)*.6) if p>=9.0 else 0
         if a in('lift2','hold','holdb') or lev>.3: dot(S,ec[0]+ox,ec[1]+oy+6,250,250,(.025,.010,.014),.55*smooth(prog(t,7.9,8.5)))      # calm, dark air round the flower
-        X,Y=grab(S,n,M,PH,rot+nod,gy)
+        X,Y=grab(S,n,M,PH,rot+nod,gy,fl=S.flowerH if p>=9.25 else None)
         if hc[1]>yl+6: hand(S,n,M,gild=1.,bright=1.05,contrast=1.3)
         else: hand(S,n,M,**k)
         if p<6.1: v=prog(t,5.6,6.1); q=np.random.default_rng(8).random((22,3)); S.points(np.stack([PX+hx+(q[:,0]-.5)*150*(.3+v),PY-8-90*q[:,1]*math.sin(math.pi*min(1,v*1.1))+20*v],1),5+9*q[:,2],(.20,.10,.06,.9*(1-v)))
-        if p>=9.25: pb=min(step(t-9.25),.625); u=pb/.625; hd=(ec[0]+ox,ec[1]+oy); S.sprite(S.petal,hd[0]+14+60*u+30*math.sin(pb*8.5),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=36,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.08,1.06,1.02))
+        if p>=9.25: pb=min(step(t-9.25),.75); u=pb/.75; hd=(ec[0]+ox,ec[1]+oy); S.sprite(S.petal,hd[0]+14+60*u+30*math.sin(pb*8.5),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=50,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.12,1.09,1.03))
 # ------------------------------------------------ C: the hall, the mirror
 MX,MY,MH=212.,-6.,408.; ZW=-900.                                                  # the mirror's middle and height at rest; the window wall
 RX,RY=MX,MY-44                                                                     # the ring in it
@@ -247,7 +247,7 @@ def C(S,t):
     dk=1-smooth(prog(t,15.3,16.45))
     if dk>0: hall(S,t,p,dk)
     if cz<638:
-        S.sprite(S.window,0,-8,scale=1.,z=ZW,tint=(.84,.80,.78)); S.sprite(S.cope,0,322,scale=1,sx=560/(.46*1960),sy=64/(.21*882),crop=(.20,.395,.66,.605),anchor=(.43,.5),z=ZW,tint=(.62,.44,.40),shadow=.5); WE=np.array([[-470,-250,150],[-760,-120,96],[505,-395,118],[640,60,210],[-560,330,190],[-905,250,120],[880,-180,96],[560,420,92],[-430,60,70],[905,400,130],[-1050,-420,150],[1080,120,90]],float); eyes(S,WE,toward((0,20)),np.array([not(10.625<=p<10.75 and i%3==0) for i in range(len(WE))]),tint=(.86,.66,.50),z=ZW,glow=.05)
+        S.sprite(S.window,0,-8,scale=1.,z=ZW,tint=(.84,.80,.78)); S.sprite(S.cope,-2,516,scale=1,sx=600/(.46*1960),sy=78/(.21*882),crop=(.20,.395,.66,.605),anchor=(.43,.5),z=ZW,tint=(.62,.44,.40),shadow=.5); WE=np.array([[-470,-250,150],[-760,-120,96],[505,-395,118],[640,60,210],[-560,330,190],[-905,250,120],[880,-180,96],[560,420,92],[-430,60,70],[905,400,130],[-1050,-420,150],[1080,120,90]],float); eyes(S,WE,toward((0,20)),np.array([not(10.625<=p<10.75 and i%3==0) for i in range(len(WE))]),tint=(.86,.66,.50),z=ZW,glow=.05)
     if cz<430: below(S,p,X,Y,cz,Z); S.camera(X,Y,cz,Z)
     P=S.project(RX,RY); on=ramp(t,ON,ON+.25); bl=keys(t,[(15.35,1.),(15.52,.02,ease_in),(15.60,.02),(15.84,1.,ease_out)]); wd=keys(t,[(ON,2.2),(14.3,2.2),(16.7,5.,ease_io)]); R_=R0*f*Z
     if on>0:
@@ -262,7 +262,7 @@ def below(S,p,X,Y,cz,Z):
     S.sprite(S.street,0,G-92,w=2700,sy=1.32,anchor=(.5,0),bright=.62); dot(S,px+10,G-150,620,560,(.03,.010,.014),.62); dot(S,px,G-130,520,420,(1.,.55,.16),.20,blend='add')
     for i,(o,who,b,fl,h,dy) in enumerate(((-262,'vil_green','s',True,262,-20),(-372,'vil_redhood','d',True,270,-6),(196,'vil_overseer','s',False,262,-22),(300,'vil_redlady','d',False,268,-8),(408,'sol_red','s',False,276,-20),(520,'vil_yellow','s',False,264,-6),(640,'vil_orange','s',False,268,-20),(760,'vil_pilgrim','d',False,268,-8),(900,'vil_green','s',False,268,-20),(1040,'vil_rosegown','s',False,270,-6),(1170,'vil_overseer','d',False,268,-18),(1300,'vil_redhood','s',False,270,-6))):
         c=shade(i+7); foot(S,px+o,G+dy,h); put(S,f'{who}_{b}',px+o,G+dy,h,flip=fl,tint=(.60*c[0],.55*c[1],.53*c[2]),sat=.55)
-    [dot(S,px+q_,G+4,84,20,(.01,.004,.006),.85) for q_ in(-27,40)]; n='poet_hold_g'; M=put(S,n,px,G,hp,tint=(1.02,.97,.9)); ec=pt(S,M,n,'eyes'); hc=pt(S,M,n,'hand'); q=hp/PH; rot,gy=aim(ec[0]+250*q-hc[0],ec[1]-58*q-hc[1],hp/1651*.70); grab(S,n,M,hp,rot,gy)
+    [dot(S,px+q_,G+4,84,20,(.01,.004,.006),.85) for q_ in(-27,40)]; n='poet_hold_g'; M=put(S,n,px,G,hp,tint=(1.02,.97,.9)); ec=pt(S,M,n,'eyes'); hc=pt(S,M,n,'hand'); q=hp/PH; rot,gy=aim(ec[0]+250*q-hc[0],ec[1]-58*q-hc[1],hp/1651*.70); grab(S,n,M,hp,rot,gy,fl=S.flowerH)
 def hall(S,t,p,dk):
     g=lambda k:(k*dk,k*dk*.94,k*dk*.86)
     S.sprite(S.leafwall,0,-150,w=2300,z=900,tint=g(.60),glint=.12*dk); S.sprite(S.cope,-10,-60,w=1080,z=860,tint=(.30*dk,.20*dk,.22*dk),sat=.55,shadow=.6); S.sprite(S.beam,-10,-60-1080*.225-2,scale=1,sx=1130/928,sy=.34,z=855,gild=1.,tint=g(.8),shadow=.6); S.sprite(S.beam,-10,-60+1080*.225,scale=1,sx=1080/928,sy=.16,z=855,gild=1.,tint=g(.6),shadow=.5)

@@ -6,10 +6,10 @@ from tl import cl, sm, s3
 DUR=29.5
 VEL=(0xE9/255*1.143,0xDD/255*1.055,0xC0/255*.998)      # measured against the first frame of s17
 # Two clocks. t = the scene on screen. T = the clock everything in tl.py and the plaster frames were made on. WARP says which T is shown at t.
-WARP=[(0,0),(.5,.85),(3.25,4.5),(3.9,5.25),(5.8,8.75),(9.65,12.80),(10.9,16.55),(11.22,17.25),(11.85,17.90),(tl.G0,26.15),(tl.G2-1e-4,26.15),(tl.G2,29.72),(29.5,31.0)]
+WARP=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.3,8.75),(9.15,12.80),(10.4,16.55),(10.72,17.25),(11.35,17.90),(tl.S0,26.15),(tl.G2-1e-4,26.15),(tl.G2,29.72),(29.5,31.0)]
 # From G0 to G2 the giving has its own clock: T = 100 + t (see tl.py). give.py holds the acting.
 NOW=[0.]      # screen clock of this frame
-def W(t): return 100.+t if tl.G0<=t<tl.G2 else float(np.interp(t,[a for a,_ in WARP],[b for _,b in WARP]))
+def W(t): return tl.pl(t) if tl.S0<=t<tl.G2 else float(np.interp(t,[a for a,_ in WARP],[b for _,b in WARP]))
 _kstep=step
 def step(T): return W(_kstep(NOW[0]))      # paper keeps its 8 poses a second on the screen, whatever the other clock does
 SPEC=np.array([(1.,.10,.06),(1.,.42,.05),(.85,.80,.08),(.18,.95,.22),(.06,.75,.85),(.12,.35,1.),(.50,.10,.95)]); SPEC=SPEC/SPEC.sum(0)
@@ -20,7 +20,7 @@ vec4 image(vec2 p){
  vec3 d=fw+(rt*p.x+up*p.y)*540./FF; float cn=dot(C,ez),dn=dot(d,ez); float s=-cn/dn; vec3 P=C+d*s; vec2 q=vec2(dot(P,ex),dot(P,ey));
  for(int i=0;i<5;i++){ float h=amp*hh(q); s=(h-cn)/dn; P=C+d*s; q=vec2(dot(P,ex),dot(P,ey)); }
  vec2 S[3]=vec2[3](s0,s1,s2); vec3 o=vec3(0); float W=R.y/1080.; float asum=AA.x+AA.y+AA.z; float px=length(vec2(length(dFdx(q)),length(dFdy(q))))*.7071*W;   // world units per 1080p pixel
- for(int i=0;i<7;i++){ float k=float(3-i); float lam=LAM*(1.+.0062*k); float psi=0.; float L=0.;
+ for(int i=0;i<7;i++){ float k=float(3-i); float lam=LAM*(1.+(.0062-.0030*cont)*k); float psi=0.; float L=0.;
   for(int j=0;j<3;j++){ float r=length(q-S[j]); float ph=r/lam-wt/6.2831853; psi+=AA[j]*sin(6.2831853*ph); float w=max(1.25,.0062*r/max(px,1e-6)*.62); float e=abs(fract(ph-.25+.5)-.5)*lam/max(px,1e-6)/w; L+=AA[j]*exp(-e*e)*pow(1.25/w,.62)/(1.+.05*r); }
   psi/=max(asum,1e-3); float fw_=max(length(vec2(dFdx(psi),dFdy(psi))),1e-4)*W; float cell=clamp((psi-lvl)/fw_*.8+.5,0.,1.); cell*=.34+.66*smoothstep(lvl,1.,psi);
   o+=sp[i]*(L*ring+cell*cont); }
@@ -53,15 +53,20 @@ def Image_open(p):
     from PIL import Image; return Image.open(p)
 def LAND(): return next(p for p in('assets/plates/s15/land.jpg','assets/plates/s16/land.jpg','out/frames/s02_7.50.png') if os.path.exists(p))
 D3='out/frames3d/s16/'
-PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk; uniform vec2 anc;
-vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,1080.),uv=q*px+.5; vec4 c=texture(pic,uv); float a=c.a; vec3 b=PRE; vec3 mx=b; for(int i=0;i<8;i++){ float an=float(i)*.7854; vec4 e=texture(pic,uv+vec2(cos(an),sin(an))*2.3*px); if(e.a>.9) mx=max(mx,e.rgb/e.a); }
+PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk,bl; uniform float mr; uniform vec2 anc;
+vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,1080.),uv=q*px+.5; vec4 c=texture(pic,uv); float a=c.a; vec3 b=PRE; vec3 mx=b; for(int i=0;i<8;i++){ float an=float(i)*.7854; vec4 e=texture(pic,uv+vec2(cos(an),sin(an))*2.3*px); if(e.a>.9) mx=max(mx,e.rgb/e.a); if(mr>0.){ e=texture(pic,uv+vec2(cos(an+.39),sin(an+.39))*mr*px); if(e.a>.9) mx=max(mx,min(e.rgb/e.a,vec3(1.35)*max(mx,vec3(.02)))); } }
  float sl=0.,sa=0.; for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ vec4 e=texture(pic,uv+vec2(i,j)*4.*px); sl+=dot(e.rgb,vec3(.3,.59,.11)); sa+=e.a; } float ab=sa/49.;
  b=mix(b,mx,.8*hk); b=(b-.5)*ct+.5; float L=clamp((sl/max(sa,1e-3)-.5)*ct+.5,0.,1.); float hs=smoothstep(.45,.9,ab); float L1=clamp(dot(b,vec3(.3,.59,.11)),0.,1.);
  vec2 s0=p*vec2(540.,-540.),s=s0-anc; float w1=.5+.5*sin(6.28318*(s.y*.80+s.x*.42+L*58.)/7.5); float w2=.5+.5*sin(6.28318*(s.y*.55-s.x*.75-L*40.)/7.5);      // two sets of ruled lines that bend with the light on the form
- float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8); float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
+ float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8);
+ vec2 bn=(s0-bl.xy)/bl.z; float on=bl.w*(1.-smoothstep(.985,1.,length(bn))); if(on>0.){ vec3 N=vec3(bn,sqrt(max(0.,1.-dot(bn,bn)))); float la=acos(clamp(dot(N,normalize(vec3(.42,.80,-.43))),-1.,1.)); w1=mix(w1,.5+.5*sin(6.28318*(la*bl.z/8.2+L*1.6)),on); d1=mix(d1,clamp((.84-L)*1.12,0.,.86),on); d2*=1.-on; }
+ float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
  float g=fbm3(vec3(q*.012,1.)),g2=fbm3(vec3(q*.11,4.)); vec3 pap=vec3(1.05,1.0,.90)*(.90+.13*g+.10*g2); vec3 e=pow(L1,.80)*pap*1.06; e*=1.-ink*.66*hs; b*=1.; vec2 dd=(s0-dk.xy)/dk.z; e*=1.-dk.w*exp(-dot(dd,dd)); return vec4(mix(b,e,hk),a*op); }'''
+def ball(t):
+    if not(t>90 and NOW[0]<tl.S1): return (0.,0.,1.,0.)
+    e,d=tl.project(tl.root(t),t); return (float(e[0]),float(e[1]),float(tl.FB/d*1.085),1.)
 def dark(S,t):      # the plaster behind his open hand steps back: x, y, size, how much
-    if not(t>90 and NOW[0]<tl.G1): return (0.,0.,1.,0.)
+    if not(t>90 and NOW[0]<tl.S1): return (0.,0.,1.,0.)
     return (-20.,150.,210.,.62)
 ZOOM=[(10.2,(1.,0,0)),(11.25,(1.52,-250,30)),(11.85,(1.56,-300,50)),(12.4,(1.60,330,-20)),(12.85,(1.62,370,-40)),(13.6,(1.45,150,0)),(16.3,(1.32,0,0)),(17.0,(1.30,0,0)),(17.85,(1.,0,0))]
 def plaster(S,t,op=1.,**fx):
@@ -77,7 +82,7 @@ def plaster(S,t,op=1.,**fx):
     if S._last and S._last[0]!=p: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(p,S.tex(Image_open(p).convert('RGBA'),key='plaster'))
     if t<5.4: S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx}); return
-    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else (ox,oy))),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
+    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else (ox,oy))),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),bl=ball(t),mr=5.5 if t>90 and NOW[0]<tl.S1 else 0.,hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)
@@ -107,12 +112,12 @@ def paint_points(S,t):
 # ------------------------------------------------------------------ 5-10 waves
 def waves(S,t,op):
     C,r,u,f,F=tl.cam(t); R,_=tl.main_pose(t); (a,b,c),A=tl.sources(t); k=tl.ramp(t,6.5,8.0)
-    S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(F),wt=tl.OM*t,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(t,5.3,6.0)*(1.05-.80*k)),cont=float(.92*tl.ramp(t,6.2,7.0)),lvl=float(.965-.40*k),only=float(tl.ramp(t,8.7,9.6)),amp=float(.075*tl.ramp(t,7.9,8.9))),opacity=op,blend='add')
+    S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(F),wt=tl.OM*t,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(t,5.3,6.0)*(1.05-.80*k)),cont=float(.92*tl.ramp(t,6.2,7.0)),lvl=float(.965-.20*k),only=float(tl.ramp(t,8.7,9.6)),amp=float(.075*tl.ramp(t,7.9,8.9))),opacity=op,blend='add')
 # ------------------------------------------------------------------ the Fool
 ARR=[(17.9,-8.2),(20.2,0.)]
 def fool_place(t,p):
     """screen point of his feet and his height; the camera is smooth, he is not"""
-    x=float(tl.keys(p,[(18.0,-8.),(20.25,0.)],lambda u:1-(1-cl(u))**2.2)); bob=.07*math.sin(p*2.1)+.05*math.sin(p*3.4+1); fade=1-tl.ramp(p,20,23)*.75; W=tl.FOOL+[x,0,bob*fade+x*.05]; xy,d=tl.project(W,t); return xy[0],xy[1],tl.FOOLH*tl.cam(t)[4]/d,(2.2*math.sin(p*1.9)+1.4*math.sin(p*3.1))*fade
+    x=float(tl.keys(p,[(17.45,-8.),(19.75,0.)],lambda u:1-(1-cl(u))**2.2)); bob=.07*math.sin(p*2.1)+.05*math.sin(p*3.4+1); fade=1-tl.ramp(p,20,23)*.75; W=tl.FOOL+[x,0,bob*fade+x*.05]; xy,d=tl.project(W,t); return xy[0],xy[1],tl.FOOLH*tl.cam(t)[4]/d,(2.2*math.sin(p*1.9)+1.4*math.sin(p*3.1))*fade
 def fool_pose(p):
     w=lambda f,a,s=0:a*math.sin(p*f+s)
     bal=dict(armL=104+w(9,20),foreL=16+w(7,14),armR=-24+w(8,16,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=13+w(5,6),legR=-9-w(5,6))
@@ -138,13 +143,13 @@ def fool_face(p):
     return f,sw
 PAINT=(24.95,26.1)
 HAND=dict(foreRo=dict(tint=(.93,.87,.765)))
-def late(): return NOW[0]>=tl.G0
+def late(): return NOW[0]>=tl.S0
 def ink_fool(S,x,y,h,p,t,**fx):
     """the drawn Fool, from the giving on: crown and all"""
     f,sw=give.face(p); has=p<give.LAY; return S.inkf.draw(x,y,h,t=t,pose=give.pose(p),face=f,swap=sw,seed=5,jitter=1. if h>250 else .5,show=('crown',) if has else('crown','openR'),hide=('handR',) if has else(),parts_fx=HAND,**{**dict(tint=(.93,.90,.83)),**fx})
 def fool_late(S,t):
     s=NOW[0]; p=_kstep(s)
-    if s<tl.G1:
+    if s<tl.S1:
         x,y,h=give.PLACE; M=ink_fool(S,x,y,h,p,t); rot=0.
         if p<give.LAY: S.sprite_m(S.hct,M['h_compass'],glint=.35,emit=.08,shadow=.35,shadow_off=(4,7),shadow_blur=7); S.inkf.draw(x,y,h,t=t,pose=give.pose(p),seed=5,hide=set(S.inkf.parts)-{'handR'},tint=(.93,.90,.83))
     else:
@@ -164,8 +169,8 @@ def fool(S,t):
     S.fm=(x,y,h,rot,M); return M
 def flakes(S,t):
     """the paint, leaving"""
-    if late(): t=26.15+(NOW[0]-tl.G0)*.8      # the last of it still falls past him in the close shot
-    if not 24.9<t<28 or NOW[0]>tl.G0+1.6: return
+    if late(): t=26.15+(NOW[0]-tl.S0)*.8      # the last of it still falls past him in the close shot
+    if not 24.9<t<28 or NOW[0]>tl.S0+1.6: return
     if not hasattr(S,'fk'):
         from PIL import Image; rng=np.random.default_rng(8); C=[]; 
         x,y,h,rot=fool_place(25.5,25.5); M=S.fool.solve(x,y,h,fool_pose(25.5),False,rot,1.,0,5,25.5); buf=Image.new('RGBA',(1920,1080))
@@ -176,7 +181,7 @@ def flakes(S,t):
         a=np.asarray(buf); yy,xx=np.nonzero(a[...,3]>200); i=rng.choice(len(xx),7000); X=np.stack([xx[i]-960.,yy[i]-540.],1); c=a[yy[i],xx[i],:3]/255.; j=c.max(1)-c.min(1)>.10; X,c=X[j],c[j]; r=rng.random((4,len(X))); n=(X[:,1]-X[:,1].min())/np.ptp(X[:,1]); S.fk=dict(X=X,c=c,T=PAINT[0]+(PAINT[1]-PAINT[0])*(.10+.55*n+.35*r[0]),r=r,at=fool_place(25.5,25.5)[:3])
     k=S.fk; a=t-k['T']; on=(a>0)&(a<2.2); 
     if not on.any(): return
-    a=a[on]; r=k['r'][:,on]; X=k['X'][on].copy(); x,y,h=S.fm[:3]; s=h/k['at'][2]; X=(X-np.array(k['at'][:2]))*s; X[:,0]+=s*(-26*a*(.4+r[1])-22*a*a*r[2]+7*np.sin(5*a+6*r[3])); X[:,1]+=s*(30*a*(r[2]-.35)+70*a*a*(.5+r[1])); al=np.clip(1-a/(1.1+1.1*r[3]),0,1)*(1-tl.ramp(NOW[0],tl.G0+.8,tl.G0+1.55)); S.points(X+np.array([x,y]),(3.6+5*r[1]**2)*s,np.concatenate([k['c'][on]*1.15,al[:,None]],1))
+    a=a[on]; r=k['r'][:,on]; X=k['X'][on].copy(); x,y,h=S.fm[:3]; s=h/k['at'][2]; X=(X-np.array(k['at'][:2]))*s; X[:,0]+=s*(-26*a*(.4+r[1])-22*a*a*r[2]+7*np.sin(5*a+6*r[3])); X[:,1]+=s*(30*a*(r[2]-.35)+70*a*a*(.5+r[1])); al=np.clip(1-a/(1.1+1.1*r[3]),0,1)*(1-tl.ramp(NOW[0],tl.S0+.8,tl.S0+1.55)); S.points(X+np.array([x,y]),(3.6+5*r[1]**2)*s,np.concatenate([k['c'][on]*1.15,al[:,None]],1))
 # ------------------------------------------------------------------ measuring, after Villard
 def measure(S,t):
     lt=late(); s=NOW[0]
@@ -213,10 +218,10 @@ def upright(S,xy,s,a=0.):
 def compass(S,t):
     S_H[0]=float(S.hct.size[1]); empty_place(S,t); s=NOW[0]
     if s<give.LAY: return
-    if s<tl.G1:      # on the open hand, then in the air
+    if s<tl.S1:      # on the open hand, then in the air
         M=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); on=1-tl.ramp(s,tl.LEAVE,tl.LEAVE+.5); S.sprite_m(S.hct,M,glint=.35+.2*(1-on),emit=.08+.10*(1-on),shadow=.45*on,shadow_off=(4,7+22*(1-on)),shadow_blur=6+14*(1-on)); return
-    th,home,dh,sh=ring_place(t); F=tl.cam(t)[4]; dt=s-tl.CLICK
-    u=1-(1-cl((s-tl.G1)/(tl.CLICK-.09-tl.G1)))**2.4; off=0. if dt>=0 else (1-u)*2.55*F/dh+7*F/dh/84.; S.sprite_m(S.hct,upright(S,home+np.array([0,off]),sh*(1+.18*(1-u)),-7*(1-u) if dt<0 else 0.),glint=.6,emit=.14+1.1*math.exp(-max(0,dt)/.28)*(dt>=0))
+    th,home,dh,sh=ring_place(t); F=tl.cam(t)[4]; dt=s-tl.SCL
+    u=1-(1-cl((s-tl.S1)/(tl.SCL-.09-tl.S1)))**2.4; off=0. if dt>=0 else (1-u)*2.55*F/dh+7*F/dh/84.; S.sprite_m(S.hct,upright(S,home+np.array([0,off]),sh*(1+.18*(1-u)),-7*(1-u) if dt<0 else 0.),glint=.6,emit=.14+1.1*math.exp(-max(0,dt)/.28)*(dt>=0))
     if dt>=0:   # click: the ring closes, light runs round it
         k=math.exp(-dt/.30); g=tl.ramp(dt,0,.18)
         for sg in(-1,1):
@@ -224,18 +229,20 @@ def compass(S,t):
         S.points([home],[620],(1.,.86,.55,.60*k),blend='add'); S.points([home],[190],(1.,.92,.70,.55*k),blend='add'); an=np.linspace(0,2*np.pi,1400); w2=np.exp(-((np.abs(((an-tl.HOME+np.pi)%(2*np.pi))-np.pi)-dt*5.2)/.35)**2); L,_=tl.project(np.stack([(tl.HALO_R+.3)*np.cos(an),an*0+1.75,(tl.HALO_R+.3)*np.sin(an)],-1)@th.T+tl.root(t),t); S.points(L,7,np.concatenate([np.tile([1.4,1.25,.95],(1400,1)),(w2*.55)[:,None]],1),blend='add')
 def empty_place(S,t):
     """the gap in the ring has the shape of the Compass: something is missing there"""
-    if t<19.7 or late() and not tl.G1<=NOW[0]<tl.CLICK: return
+    if t<19.7 or late() and not tl.S1<=NOW[0]<tl.SCL: return
     th,home,dh,sh=ring_place(t); o=tl.ramp(t,19.7,20.4); pu=.5+.5*math.sin(tl.tp(t)*3.4-1.2); hi=math.exp(-((t-20.95)/.30)**2)+.5*late()
     S.sprite_m(S.hct,upright(S,home,sh),flat=1.,flatcol=(.62,.66,.78),opacity=o*(.20+.14*pu+.45*hi)); S.points([home],[230],(.55,.62,.85,o*(.05+.05*pu+.22*hi)),blend='add')
 def eye_light(S,t):
     if t<20.3: return
     E=tl.root(t)+tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-.90,0])); e,d=tl.project(E,t); F=tl.cam(t)[4]; k=F/d; o=tl.lids(t)*tl.ramp(t,20.35,20.9); S.points([e],[k*3.4],(.80,.86,1.,.045*o),blend='add'); S.points([e],[k*7.5],(.60,.72,1.,.028*o),blend='add')
-    if late() and NOW[0]<tl.G1:      # close: he sees himself in the eye, and the Compass leaving him
+    if late() and NOW[0]<tl.S1:      # close: he sees himself in the eye, and the Compass leaving him
         s=NOW[0]; p=_kstep(s); x,y,h=S.fm[:3]; q=np.array([-250.,40.])-e; q=q/np.hypot(*q); hh=k*.50; c=e+q*k*.10+np.array([0,hh*.42]); kk=hh/h; op=.46*tl.lids(t)**2
         with S.group(opacity=op):
             M=ink_fool(S,c[0],c[1],hh,p,t,edge=0.)
             if p<give.LAY: S.sprite_m(S.hct,M['h_compass'],emit=.1); S.inkf.draw(c[0],c[1],hh,t=t,pose=give.pose(p),seed=5,jitter=.5,hide=set(S.inkf.parts)-{'handR'},tint=(.93,.90,.83))
             else: m=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); T=np.array([[kk,0,c[0]-kk*x],[0,kk,c[1]-kk*y],[0,0,1.]]); S.sprite_m(S.hct,T@m,emit=.1,opacity=1-tl.ramp(s,tl.LEAVE+.55,tl.LEAVE+.95))
+        k2=tl.ramp(s,20.75,21.10)*(1-tl.ramp(s,22.05,22.45))*(tl.lids(t)/.92)**2
+        if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,205./S.hct.size[1]),flat=1.,flatcol=(.86,.91,1.),opacity=.85*k2,emit=.5); S.points([at],[430],(.55,.65,.95,.26*k2),blend='add')
         return
     if late(): return
     if 21.8<t<28.7:      # he is in its eye
@@ -250,7 +257,7 @@ def world(S,t):
     if w>0 and t<9.0: waves(S,t,w)
     if 8.7<=t: plaster(S,t,tl.ramp(t,8.75,9.5))
     if 9.0<=t<9.75: waves(S,t,w)
-    if t>=18.: eye_light0(S,t); fool(S,t); flakes(S,t); measure(S,t); eye_light(S,t); compass(S,t)
+    if t>=17.45: eye_light0(S,t); fool(S,t); flakes(S,t); measure(S,t); eye_light(S,t); compass(S,t)
 def eye_light0(S,t): pass
 STOP=29.72; DR=1.0
 def page(S):
@@ -268,9 +275,9 @@ def draw(S,t):
     NOW[0]=t; t=W(t)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.42,thresh=.94,grain=.020,contrast=1.,sharpen=.12)
     if t<2.4: z=1-tl.ramp(t,0,2.4); S.post.update(paper=.18*z,vig=.22+.18*z,bloom=.42-.30*z,contrast=1+.03*z,sharpen=.10*z,vcol=tuple(np.array([.5,.5,.55])*(1-z)+np.array([.34,.36,.40])*z))      # out of the light of scene 15
-    if t<29.72 or t>90 and NOW[0]<27.42: world(S,t); return
+    if t<29.72 or t>90 and NOW[0]<27.48: world(S,t); return
     def full_stop():       # the compass, home again, draws one circle round the pupil
-        th,home,dh,_=ring_place(t); F=tl.cam(t)[4]; tip=home+np.array([0,.5*F/dh]); e,d=tl.project(np.array([0,-.858,0]),t); r=.535*F/d+5; a=tl.ramp(NOW[0],27.62,28.18,0,1,s3); q=e+np.array([0,-r]); u=tl.ramp(NOW[0],27.42,27.62); a1=-math.pi/2+2*math.pi*a; pen=e+r*np.array([math.cos(a1),math.sin(a1)]); o=1-tl.ramp(NOW[0],tl.G2,tl.G2+.12)
+        th,home,dh,_=ring_place(t); F=tl.cam(t)[4]; tip=home+np.array([0,.5*F/dh]); e,d=tl.project(np.array([0,-.858,0]),t); r=.535*F/d+5; a=tl.ramp(NOW[0],27.66,28.19,0,1,s3); q=e+np.array([0,-r]); u=tl.ramp(NOW[0],27.48,27.66); a1=-math.pi/2+2*math.pi*a; pen=e+r*np.array([math.cos(a1),math.sin(a1)]); o=1-tl.ramp(NOW[0],tl.G2,tl.G2+.12)
         light(S,tip,(tip+(q-tip)*u) if a<=0 else pen,.7*o,1.4,1.2)
         if a>0: arc_light(S,e,r,-math.pi/2,a1,o,2.2,1.6); S.points([pen],[34],(.85,.92,1.,.7*o),blend='add')
     if t>90: world(S,t); full_stop(); return

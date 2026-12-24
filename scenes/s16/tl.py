@@ -28,7 +28,9 @@ CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(
 # ------------------------------------------------------------------ the giving: a second clock
 # From G0 on the screen the plaster has its own frames. There t = 100 + screen seconds. G0..G1: the close shot (locked). G1..G2: the wide shot in which the Compass comes home.
 G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVE=23.50
-def sc(t): return t-100. if t>90 else None
+S0,S1,SCL=19.625,26.375,26.85      # the same three moments on the screen
+PLK=[(S0,G0),(21.25,21.25),(25.6,25.6),(S1-1e-5,G1-.042),(S1,G1),(G2,G2)]      # screen second -> plaster second: slower at both ends of the close shot, a little faster in the wide shot
+def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
 def tp(t): return t-98.5 if t>90 else t      # the clock of everything that only breathes; meets the old clock again at G2
 EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye stands on the screen in the close shot, pixels per unit there, distance
 CB=RB-np.array([EB[0]/KB,DB,-EB[1]/KB]); CB=np.array([RB[0]-EB[0]/KB,RB[1]-DB,RB[2]+EB[1]/KB]); FB=KB*DB

@@ -1280,6 +1280,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s13/0027_s13_e2_15.75.jpg)
 
+**00:27  s14.** The Compass does not open wide enough: paper grain, brown ink, cut edges
+
+![](s14/0027_s14_h2_13.05.jpg)
+
 **00:30  s16.** s16: final version 6
 
 [watch the clip](s16/0030_final.mp4)
@@ -1287,6 +1291,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **00:30  s16.** Scene 16: he gives the Compass, 00:30
 
 ![](s16/0030_r_s16.jpg)
+
+**00:34  s18.** s18: final version 6
+
+[watch the clip](s18/0034_final.mp4)
+
+**00:35  s13.** s13: final version 9
+
+[watch the clip](s13/0035_final.mp4)
+
+**00:37  s12.** s12: final version 7
+
+[watch the clip](s12/0037_final.mp4)
+
+**00:38  s14.** s14: final version 10
+
+[watch the clip](s14/0038_final.mp4)
+
+**00:39  s17.** s17: final version 9
+
+[watch the clip](s17/0039_final.mp4)
+
+**00:39  s05.** Scene 5, before (left) and after: the Fool is solid on the sun; the finished house gets its rest and two speechless builders
+
+![](s05/0039_s05_before_after.jpg)
+
+**00:41  s10.** s10: final version 6
+
+[watch the clip](s10/0041_final.mp4)
 
 ## 2026-12-24 23:00
 

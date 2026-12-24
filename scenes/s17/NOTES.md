@@ -4,7 +4,7 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 
 Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new pen, new cloth, the embrace, shoes, crest, the busts at the edge; targets `emb sit crest bust back`) and `tears.py` (the torn lines and the worn gold circle, baked into `assets/plates/s17/vellum.png`; the plate without them is `vellum_plain.png`). `assets/cut/s17/_motley0` is a copy of the older card-coloured Fool, so that the arms equal those of the last second. The state before round 3 is in `out/versions/s17_dir2`.
 
-@@STATE@@
+**State, 24 Dec 00:40:** finished. `out/scenes/s17.mp4` rendered 00:39, 696 frames, 29.0 s. Version before the direction of 00:24: `out/versions/s17_dir3`. For the cuts to s16 and s18 see `out/handover/s17_NOTE.txt`; both cuts were compared with s16's video of 00:30 and s18's of 00:34. `build_hug.py sit` writes `sit2_*`; copy it over `sit_*` by hand after a rebuild, because s18 reads `sit_*`.
 
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.

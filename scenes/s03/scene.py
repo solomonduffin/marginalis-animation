@@ -291,7 +291,7 @@ def eyetex(S,kind,shut,q,lx,ly):
 def fool(S,t,n,g,dk,gx,gy):
     q,f,sw,m,st=S.film[n]; x,dy,pl=S.path[n]; ft_=x if not turned(n) and n!=BACK else pl+(S.path[HOOT,0]-S.path[HOOT,2]); y=YG+dy; z=0 if n<65 else 22*(n-65); y=(YG)*F/(F+z)+dy; h=H0*F/(F+z); far=F+z-S.cam[2]
     if far<130: return
-    tt=n/8+1e-4; lift=keys(t,[(0,1.),(4.85,1.),(5.3,.45)]); sh_=keys(t,[(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose. lift: how solid he is before the mist
+    tt=n/8+1e-4; lift=keys(t,[(0,1.),(4.85,1.),(5.08,.5),(5.4,.42)]); sh_=keys(t,[(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose. lift: how solid he is before the mist
     with S.group(keep=True) as G:
         if n>8: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if LOOK<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
         S.fool.draw(x,y,h,t=tt,pose=add(q,{k:v*.6 for k,v in dangle(tt).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL') if 'foreLo' in q else ('marotte',),mface=m,flip=not turned(n),seed=3,z=z)

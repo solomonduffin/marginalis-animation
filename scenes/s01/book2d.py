@@ -29,7 +29,7 @@ class Book:
             for g in((f,) if 'rough' not in d else (f,f-1,f+1)):
                 p=f'{d}/{g:05d}.npz'
                 if os.path.exists(p): z=np.load(p); return z['rgb'],z['page']
-        q=[np.load(f'{d}/{g:05d}.npz') for d in b.dirs[:1] for g in(f-1,f+1) if os.path.exists(f'{d}/{g:05d}.npz')]          # in the quiet moments every second frame is enough: the mean of its neighbours
+        q=[np.load(next(f'{d}/{g:05d}.npz' for d in b.dirs if os.path.exists(f'{d}/{g:05d}.npz'))) for g in(f-1,f+1) if any(os.path.exists(f'{d}/{g:05d}.npz') for d in b.dirs)]          # in the quiet moments every second frame is enough: the mean of its neighbours
         if len(q)==2: return ((q[0]['rgb'].astype(np.float32)+q[1]['rgb'])*.5).astype(np.float16),((q[0]['page'].astype(np.uint32)+q[1]['page'])//2).astype(np.uint16)
         if q: return q[0]['rgb'],q[0]['page']
         raise SystemExit(f'no 3D frame {f} in {b.dirs}')

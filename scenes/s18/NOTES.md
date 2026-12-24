@@ -9,7 +9,7 @@ Page units (kit/page.py: 0,0 = middle of the picture frame) and s17's units (0,0
 ## Two clocks
 Times below are film time. Inside `draw` the vine, the arrivals and everything after them run on `warp(t)`: the inner clock nearly stands still while the Fool chooses (12.2-16), slows down twice in the race (19.25-19.8 where the winged heads settle, 21.95-22.4 where the ring closes) and runs exactly 2 s behind from 22.95 to the end. Constants from RUN on (END, FLESH, SNIFF, OUT, REST) are inner time. `times18.py` prints everything in film time.
 
-## Timing (changed 23:58: the opening, the hold, the choice)
+## Timing (as in the final of 00:34)
 | s | what |
 |---|---|
 | 0.0-0.125 | s17's last picture, thread taut. The first move comes at 0.125 (no more than .7 s of stillness across the cut) |
