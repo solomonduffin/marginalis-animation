@@ -67,7 +67,7 @@ def draw(S,t):
         flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.4,2.5))*(1-sm(pr(t,5.30,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.2,PT.T3N)))
         S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
         mx=lambda u,v:u+(v-u)*flat; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
-    o=clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); pg=None; hold=sm(pr(t,EYES-.2,EYES+.2))*(1-sm(pr(t,EYES+WAIT,EYES+WAIT+.25)))          # o: the clock of the 3D frames
+    o=clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); f=float(round(f)) if 288<=f<440 else f; pg=None; hold=sm(pr(t,EYES-.2,EYES+.2))*(1-sm(pr(t,EYES+WAIT,EYES+WAIT+.25)))          # o: the clock of the 3D frames
     if o<13.3:
         with S.group(keep=True) as g: live(S,t,(0,80,.4655)); S.mg.glow(t,.8)
         pg=g['tex']; pg.build_mipmaps(); pg.filter=(9987,9729)
@@ -77,14 +77,14 @@ def draw(S,t):
     after=1-.62*sm(pr(t,OUT+.25,OUT+.75))-.38*sm(pr(t,OUT+.55,OUT+1.15)); last=1-sm(pr(t,15.0,15.62))
     S.camera(); B.draw(o,P,f=f,page=pg,mini=False,ex=(EX+(1.35-EX)*sm(pr(o,PT.T3,14.)))*(1+.55*(fl-1)*hold),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.,
         spot=(sx,sy,.40*px/1000*1.0,last*sm(pr(t,OUT-.1,OUT+.1))),pool=(sx,sy,.62*px/1080,late*(.75+1.5*gone)),poolc=(1.,.72-.10*gone,.42-.14*gone),
-        sway=(.010*hold*(PT.nz(t*1.6,31)+.5*PT.nz(t*4.3,32)),.006*hold*PT.nz(t*2.2,33)),nod=(sx+NOD[0]*px/1920,sy+NOD[1]*px/1080,.17*px/1080,.0024*hold*math.sin((t-EYES)*4.2)))
+        sway=(.010*hold*(PT.nz(t*1.6,31)+.5*PT.nz(t*4.3,32)),.006*hold*PT.nz(t*2.2,33)),nod=(sx+NOD[0]*px/1920,sy+NOD[1]*px/1080,.17*px/1080,.0024*hold*math.sin((t-EYES)*4.2)),emb=1-sm(pr(t,14.70,15.20)))
     if hold>0:          # the flame stands in its two black eyes
         sw=.0024*1920*.78*hold*math.sin((t-EYES)*4.2); tw=hold*(.80+.20*fl); S.points([(692-960+sw+2.5,758-540-3),(692-960+sw+2.5,789-540-3)],[7.,7.],[(1.7,1.25,.75,.95*tw)]*2,blend='add'); S.points([(692-960+sw,758-540),(692-960+sw,789-540)],[26.,26.],[(1.,.55,.20,.16*tw)]*2,blend='add')
     if clock(t)>18.98 and o<19.45 and t<OUT+.4: B.breath(o,P,(PT.SNOUT[0],PT.SNOUT[1],PT.SNOUT[2]),18.99)
     for n,c in enumerate(PT.CLICKS):          # the clasps catch the light as they click home
         d=t-PT.film(c)
         if 0<=d<.30: a=PT.project(P,CLASP[n]); k=math.exp(-d*11); S.points([a[:2]]*2,[70,17],[(1.,.60,.24,.42*k),(1.5,1.15,.7,.95*k)],blend='add')
-    if t>OUT+.03: B.smoke(PT.OUTAT+t-OUT,PT.s19(PT.TEND),PT.OUTAT+.05,1-sm(pr(t,15.15,15.6)),life=.8,em=1.5)
+    if t>OUT+.03: B.smoke(PT.OUTAT+t-OUT,PT.s19(PT.TEND),PT.OUTAT+.05,1-sm(pr(t,14.75,15.25)),life=.8,em=1.5)
     S.post.update(fade=sm(pr(t,15.25,15.65)))
 SNP=(.55-.93*math.cos(math.radians(31))+.80*math.sin(math.radians(31)),-.93*math.sin(math.radians(31))-.80*math.cos(math.radians(31)),.08); NOD=(.09,-.11);          # the middle of the snail on the table; from there to its horns
 CLASP=[(PT.HX+PT.BW*.93,(.5-.73)*PT.BH,PT.H+PT.BT+.01),(PT.HX+PT.BW*.93,(.5-.27)*PT.BH,PT.H+PT.BT+.01)]

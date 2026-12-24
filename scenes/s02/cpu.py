@@ -17,7 +17,7 @@ class CStage:
         q=os.path.normpath(i if isinstance(i,str) and os.path.isabs(i) else os.path.join(R,i))
         if q not in s.c: a=np.asarray(Image.open(q).convert('RGBA')).astype(np.float32)/255; a=a.copy(); a[...,:3]*=a[...,3:]; s.c[q]=T(a)
         return s.c[q]
-    def cm(s,z): f=1600/(1600+z); k=s.k*s.cam[3]; return np.array([[k,0,s.W/2-s.cam[0]*f*k],[0,k,s.H/2-s.cam[1]*f*k],[0,0,1.]])
+    def cm(s,z): f=1600/max(60.,1600+z-s.cam[2]); g=f*(1600+z)/1600.; k=s.k*s.cam[3]; return np.array([[k*g,0,s.W/2-s.cam[0]*f*k],[0,k*g,s.H/2-s.cam[1]*f*k],[0,0,1.]])      # with the camera going in (round 7)
     def over(s,c,o=1): s.F[:]=c[...,:3]*o+s.F*(1-c[...,3:]*o)
     def sprite(s,img,x=0,y=0,scale=None,w=None,h=None,rot=0,anchor=(.5,.5),flip=False,z=0,sx=1,sy=1,**fx):
         t=s.tex(img); tw,th=t.size; q=scale if scale is not None else (w/tw if w else (h/th if h else 1.)); r=math.radians(rot); c,d=math.cos(r),math.sin(r); a=q*sx*(-1 if flip else 1); b=q*sy; ax,ay=anchor[0]*tw,anchor[1]*th; s.sprite_m(t,np.array([[c*a,-d*b,x-(c*a*ax-d*b*ay)],[d*a,c*b,y-(d*a*ax+c*b*ay)],[0,0,1.]]),z=z,**fx)

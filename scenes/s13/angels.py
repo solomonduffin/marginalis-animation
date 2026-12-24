@@ -44,5 +44,6 @@ class Angels:
         for sd,tg,hn,bd,lf,z,hr_ in((-1,hl,hands[0],bend[0],lift[0],hs[0],hrot[0]),(1,hr,hands[1],bend[1],lift[1],hs[1],hrot[1])):
             if tg is not None: H.append(s.arm(B,sd,tg[0],tg[1],sl,hn,bend=bd,lift=lf,fxs={**f,**({} if small else dict(shadow=.3,shadow_off=(3,5),shadow_blur=6,shadow_col=(.06,.02,.02)))},fxh=nos,hs=z,hrot=hr_,one=one))
         s.part('h_wreath_shut' if shut and look==0 else hd,HM,**nos)
+        if not small: s.part('collar_'+bo,B,**{**f,'shadow':.3,'shadow_off':(1,3),'shadow_blur':4,'shadow_col':(.08,.03,.02),'rim':0.,'edge':0.}) # the yoke lies over the foot of the neck (build/collar.py)
         if late: [s.part(n,M,**k) for n,M,k in H]; return []
         return H

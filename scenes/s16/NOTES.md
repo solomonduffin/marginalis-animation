@@ -79,4 +79,9 @@ All times below are SCREEN times.
 - On the saddle (7.3 to 8.1) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).
 - The version before the close shot (22:30) is in `out/versions/s16_dir2/`, code and video.
-- Final of 01:09, 24 December: checked for length (708 frames), last frame against scene 17, first frame, and jumps from frame to frame.
+- The knot has three round lobes; while it draws back (10.6 to 11.2) it can look a little like a body. A turn of the form there would need new frames (`tl.knot`, about 75 s of GPU).
+- Code and video before this round: `out/versions/s16_last0/`.
+- The Fool stands 58 px higher in the locked shot 16.7 to 19.6, and his piece of the ball is a little smaller (.80 of his height), so that the whole folded half-ball is in the picture.
+- In the collapse (28.22 to 29.2) the last plaster picture of the wide shot (03077) stays; before, the old hands came back there.
+
+MOVED: 10.40 -> 9.65, the third form (the knot) is there; the rush through many forms before it is gone (8.80 to 9.65 is one smooth fold), and from 9.65 to 10.5 the knot is on top of us

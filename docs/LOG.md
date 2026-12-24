@@ -151,3 +151,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **04:55** Decision: s01 stays as it is. The ivy page is seen whole and nearly still from 5.25 to 6.75 s; a hold would need new 3D frames or would judder.
 
 **05:01** Watched new finals s05 s10 s12 s13: arms read well; s05 Fool too dark (note).
+
+**05:25** New closed hands for the Fool (kit/hands.py, opt-in), notes to all scenes with him. s14 still 21 s: first point for its next fix. s19 and s03 good.

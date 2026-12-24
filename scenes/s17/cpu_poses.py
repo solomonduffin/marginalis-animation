@@ -20,6 +20,7 @@ def frame(p,box,W):
     o=X.fool(p,p); m=X.marotte(p); v=o['view']; kind='col' if X.tau(p)>.5 else 'line'; P=F.p[v,kind]; M=F.M=F.solve(v,o['pose'],p,flip=o['flip']); hid=set(NOSL)|(ARMS-set(o['arms']) if o['arms'] else set())
     if v=='back': hid|=set(FRONTHEAD+(() if o['up'] else ('cape',)) if o['head']=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if o['up'] else 'armUp'}
     its=sorted([(o['zo'].get(n,q.get('z',0)) if n!='crest' else (17 if v=='back' and o['head']=='hood' else 11.9),n) for n,q in P.parts.items() if n not in hid]); lap=m and m[6]=='lap'
+    if v=='turn': its=sorted(its+[(11.95,'dome')])
     if o['held'] or o['crown']: its=sorted(its+[(o['zo'].get('crown',16.5),'CROWN')])
     if lap: its=[i for i in its if not 9.15<=i[0]<=9.7]+[(0,'MAR')]+[i for i in its if 9.15<=i[0]<=9.7]
     elif m: its=its+[(0,'MAR')]
@@ -31,11 +32,16 @@ def frame(p,box,W):
             for k in sorted(r,key=lambda k:r[k].get('z',0)):
                 g=r[k]; f=g.get('faces',{}); (None if k=='thread' and p>=26.625 else comp(im,os.path.join(X_M.dir,f.get(m[5],g['img']) if f else g['img']),T@mm[k]))
             continue
+        if n=='dome': comp(im,A+'others/dome.png',T@M['head']@np.array([[3.,0,-3.*F.dorg[0]],[0,3.,-3.*F.dorg[1]],[0,0,1.]])); continue
         if n=='CROWN':
             mm=X.crownworn(M) if not o['held'] else X.crownin(F.palm(M,v,'handL'),F.tilt)
             comp(im,A+'crown_line.png',T@mm); continue
         if n=='crest': crest(im,kind,T@M[n],o['c'],o['lag'],o['head'],o['cflip'],z); continue
         q=P.parts[n]; f=q.get('faces',{}); i=f.get(o['swap'].get(n),q['img']) if f else q['img']; comp(im,os.path.join(P.dir,i),T@M[n])
+    if X.curl(p):          # the bent back, by turning the map round (three steps are enough)
+        Yg,Xg=np.mgrid[0:H,0:W].astype(np.float32); D=np.stack([Xg/z+x0,Yg/z+y0],-1).astype(np.float64); Q=D.copy()
+        for _ in range(12): Q=Q-.8*(X.bend(Q,X.curl(p))-D)
+        im=cv2.remap(im,((Q[...,0]-x0)*z).astype(np.float32),((Q[...,1]-y0)*z).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     c=X.crownpos(p)
     if c: a=np.radians(c[2]); k=519*.8*X.K*c[3]/Image.open(A+'crown_line.png').width; w,h=Image.open(A+'crown_line.png').size; R=np.array([[np.cos(a)*k,-np.sin(a)*k,c[0]],[np.sin(a)*k,np.cos(a)*k,c[1]],[0,0,1.]])@np.array([[1,0,-w/2],[0,1,-h],[0,0,1.]]); comp(im,A+'crown_line.png',T@R)
     X.thread=lambda S,pts,width=9,**k: cv2.polylines(im,[np.round((np.array(pts,float)-[x0,y0])*z).astype(np.int32)],False,(205,40,30),max(2,int(width*z*.6)),cv2.LINE_AA)

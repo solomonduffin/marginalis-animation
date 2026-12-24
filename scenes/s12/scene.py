@@ -22,7 +22,9 @@ def setup(S):
     S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png')
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 HA,HB=18.375,20.0                   # the third time close to him: the robe falls, he is a small man in blue and tan
-LIFT0=21.875                        # his feet leave the floor: he falls upwards, into the night
+HC,HD=21.625,22.375                 # the fourth time: he steps back, shocked, and his heel goes over the broken edge
+close=lambda t: HA<=t<HB or HC<=t<HD
+LIFT0=22.375                        # his feet leave the floor: he falls upwards, into the night
 def RT(t): return lerp(235,1250,prog(t,FB,13.0)**1.3)                  # radius of his circle while it runs outwards
 def tturn(x,y):
     """the pose at which the circle passes this place"""
@@ -33,18 +35,19 @@ def camera(t):
     if GA<=t<GB: # close, then up to what he sees, then back, about one fixed point
         z0=keys(t,[(GA,3.05),(15.0,3.12),(16.3,2.95)]); x0=keys(t,[(GA,-62),(15.0,-46),(16.0,0)]); y0=keys(t,[(GA,-66),(14.9,-72),(16.2,-150)]); z=math.exp(lerp(math.log(z0),math.log(.985),smoother(prog(t,PULL,GB)))); w=(1/z-1/.985)/(1/z0-1/.985); return x0*w,lerp(-252,y0,w),z
     if HA<=t<HB: u=smooth(prog(t,HA,HB)); return 0.,lerp(-74,-80,u),lerp(3.15,3.40,u)
+    if HC<=t<HD: return 17.,-66.,3.30
     x=keys(t,[(0,-430),(1.1,-430),(3.0,-436),(3.8,-438),(5.0,-366),(8.3,0)]); y=keys(t,[(0,50),(1.0,50),(2.2,80),(3.0,72),(3.8,72),(5.0,76),(8.3,26),(13.4,26),(17.5,-252),(21.95,-256),(24.1,-860)])
     z=math.exp(keys(t,[(0,math.log(2.)),(.85,math.log(2.)),(2.2,math.log(2.72)),(3.0,math.log(3.35)),(3.8,math.log(3.42)),(5.0,math.log(2.45)),(8.3,math.log(1.10)),(13.4,math.log(1.10)),(17.5,math.log(.985)),(21.6,math.log(.972))]))
     return x,y,z
 def dusk(t): return smooth(prog(t,13.4,17.6))
-def night(t,k=1.): d=dusk(t)*k; return (lerp(1.,.80,d),lerp(1.,.74,d),lerp(1.,.72,d))
+def night(t,k=1.): d=dusk(t)*k; return (lerp(1.,.97,d),lerp(1.,.95,d),lerp(1.,.93,d))      # the blank crowd keeps its clean cream
 # ---------------------------------------------------------------- people
 BACK=dict(J=(.80,.775,.705),M=(.845,.775,.655),P=(.80,.735,.585),E=(.79,.70,.53),N=(.70,.60,.47))
 def turned(p,T=TURN):
     """(horizontal squash, is the back showing) : three poses; T is the moment the circle passes"""
     k=round((p-T)*8); return (1.,False) if k<0 else [(.55,False),(.10,False),(.55,True),(1.,True)][min(k,3)]
 INK=lambda name:.57 if name.startswith('ethiopian') else .67 if name in('persian_wings','simurgh','elephant_blue','elephant_pink') else .73 # how blank a back is; the rest is ink that shows through
-DEEP=lambda t,z:lerp(1.,{ZA:1.,ZB:.80,ZC:.60}.get(z,.86),dusk(t))
+DEEP=lambda t,z:lerp(1.,{ZA:1.,ZB:.97,ZC:.93}.get(z,.86),dusk(t))
 def person(S,name,x,y,h,t,p,flip=False,seed=1,paper='J',u=0.,move=1.,z=0,q=None,f=None,rate=1.,**fx):
     T=tturn(x,y-h*.5) if p<16 else TURN; sx,bk=turned(p,T); P=S.P[name]; own=f is not None
     if q is None and not bk: w_=2*math.pi*(min(p,STOP)+seed*.37)*rate; y-=h*.05*abs(math.sin(w_))*move; wad={'root':(4.2*math.sin(w_)*move,0,0)}
@@ -150,7 +153,7 @@ def flyers(S,t,p):
         person(S,'simurgh',x,y-14*math.sin(k*4.4)*(p<STOP),285,t,p,seed=31,paper='P',u=u,z=-60,q=add(flap('simurgh',k,.8),tailwave(k)),f='left')
     for n,t0,X,Y,h,sd,pp,sc in (('ethiopian_green',7.875,470,-46,200,32,'E',.8),('ethiopian_halo',8.25,752,-20,250,33,'E',.7),('persian_wings',7.5,-700,-120,112,34,'P',.9)):
         if p<t0: continue
-        g=ease_out(prog(k,t0,t0+1.5),2.4); y=lerp(-760,Y,g); x=X+(1-g)*160; y-=16*math.sin(2*math.pi*k*sc) if p<STOP else 16*math.sin(2*math.pi*STOP*sc)*(1-low(14.4,16.)); v=low(14.4+sd%3*.3,17.3+sd%3*.3); y+=v*{32:400,33:372,34:380}[sd]
+        g=ease_out(prog(k,t0,t0+1.5),2.4); y=lerp(-760,Y,g); x=X+(1-g)*160; y-=16*math.sin(2*math.pi*k*sc) if p<STOP else 16*math.sin(2*math.pi*STOP*sc)*(1-low(14.4,16.)); v=low(14.4+sd%3*.3,17.3+sd%3*.3); y+=v*{32:330,33:285,34:380}[sd]
         person(S,n,x,y,h,t,p,seed=sd,paper=pp,u=v,z=-40,q=flap(n,k+sd*.2,sc),f=look(k+sd,('fwd','left','fwd','right') if pp=='E' else ('calm','left','calm','right')))
 # ---------------------------------------------------------------- the tower and the Fool
 TX,TY=0,-20; FH=150; RB=18.75      # RB: the robe slides off by itself
@@ -167,8 +170,8 @@ CALLL=q_(root=(-7,-3,0),torso=-8,head=-10,armL=62,foreLo=34,armR=-18,foreR=-16,h
 CALL2=q_(root=(-9,-5,0),torso=-9,head=-13,armL=68,foreLo=24,armR=-20,foreR=-18,h_compass=74,crest=-20)
 HOLD=q_(root=(1,0,0),torso=2,head=-3,armL=16,foreL=10,armR=-70,foreR=-32,h_compass=60,crest=10)
 TURNL=q_(root=(-3,0,0),torso=-4,head=-14,armL=18,foreL=10,armR=-50,foreR=-30,h_compass=66,crest=0)
-BENDL=q_(root=(-8,2,-2,1.01,.98),torso=-11,head=-24,armL=28,foreLo=10,armR=-34,foreR=-24,h_compass=72,crest=-14)
-BENDL2=q_(root=(-10,3,-2,1.015,.975),torso=-13,head=-27,armL=44,foreLo=18,armR=-28,foreR=-20,h_compass=74,crest=-20)
+BENDL=q_(root=(-1,1,-1,1.01,.99),torso=-17,head=-25,robe=11,armL=30,foreLo=10,armR=-22,foreR=-20,h_compass=66,crest=-14)
+BENDL2=q_(root=(-2,2,-1,1.015,.985),torso=-21,head=-29,robe=14,armL=46,foreLo=16,armR=-14,foreR=-16,h_compass=66,crest=-20)
 FALTER=q_(root=(-2,-2,1),torso=-1,head=-11,armL=34,foreLo=24,armR=-14,foreR=-10,h_compass=76,crest=-26)
 DROP=q_(root=(0,0,3),torso=5,head=-22,armL=11,foreLo=4,armR=-10,foreR=-6,h_compass=76,crest=-36,earL=14,earR=-14)
 STARE=q_(root=(-2,0,0),torso=-4,head=-14,armL=16,foreLo=6,armR=-14,foreR=-8,h_compass=74,crest=16)
@@ -185,17 +188,29 @@ def fool_at(p):
     if p<4.7: q=add(q,dict(head=2*math.sin(p*2.6)))
     elif p<10.25: q=add(q,dict(head=5*math.sin(p*2.1),armL=6*math.sin(p*3.1),torso=2*math.sin(p*1.7))) # he receives them, one people after another
     return q,f,sw,sh
+BACKSTEP=[(21.75,dict(root=(4,3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,foreLo=40,armR=-58,foreR=-34,h_compass=64,crest=22,legL=-6,shinL=4,legR=7,shinR=-6)),   # a start
+ (21.875,dict(root=(-3,15,6,1.01,.98),torso=8,head=(-12,0,6),armL=66,foreLo=52,armR=-44,foreR=-40,h_compass=70,crest=10,legL=-20,shinL=6,legR=16,shinR=-20)),              # a step back, towards us
+ (22.0,dict(root=(-5,28,14,1.01,.98),torso=10,head=(-16,0,8),armL=74,foreLo=62,armR=-62,foreR=-50,h_compass=60,crest=-6,legL=-16,shinL=20,legR=20,shinR=-6)),               # another
+ (22.125,dict(root=(-13,40,21),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
+ (22.25,dict(root=(-34,47,23),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
 def behind(S,p):
     """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
     back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))
     if p<OVER: return dict(root=(2,0,0,.40,1.),torso=2,head=6,armL=16,foreL=8,armR=-20,foreR=-12,h_compass=70),S.foolb,None,{}
     if p<UP: k=p>=16.0; return dict(root=(-3,0,0,1.,1.),torso=-3,head=(31 if k else 15,0,6),armL=22 if k else 14,foreL=12,armR=-34 if k else -24,foreR=-24,h_compass=64,crest=20 if k else 4),S.foolo,'wonder',dict(eyes='up' if k else 'right',mouth='o')
+    if p>=21.75: return dict(pick(p,BACKSTEP)),S.foolo,'shock',dict(eyes='right' if p<22.0 else 'down',mouth='o')
     if RB<=p<19.5: # the robe goes: he looks after it over his shoulder, then at himself
         return pick(p,[(RB,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(3,0,3,1.02,.98),torso=4,head=(-16,0,8),armL=34,foreL=22,armR=-32,foreR=-20,h_compass=68,crest=-20)),(19.125,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(1,0,4,1.01,.985),torso=2,head=(-24,0,12),armL=14,foreL=26,armR=-13,foreR=-8,h_compass=75,crest=-26))]),S.foolo,'shock',pick(p,[(RB,dict(eyes='down')),(19.125,dict(eyes='down',brows='sad',mouth='wobble'))])
     b=keys(p,[(UP,.6),(16.5,.8),(17.0,1.)]); low=p>=RB
     q=dict(root=(-2*b,0,2*b),torso=-3*b,head=(4,0,8+12*b,1.26,1.10-.10*b),armL=20-9*b,foreL=6,armR=-34+22*b,foreR=-22+15*b,h_compass=66+9*b); c=back['crown']; q['crown']=(-4,0,10+44*b,1.,1.+.06*b); q['crest']=(14*b,0,40*b)
     if low: q=add(q,dict(armL=6,armR=-4,legL=-8,shinL=6,legR=9,shinR=-7))
     return q,S.foolb,None,{}
+def heap(S,t,p):
+    """the robe falls in on itself: the hem stays where it is, the cloth comes down in folds, spreads, and stays on the floor"""
+    v=p-RB; sy,sx=pick(v,[(0,(.99,1.)),(.125,(.86,1.03)),(.25,(.60,1.12)),(.375,(.33,1.30)),(.5,(.17,1.52)),(.625,(.23,1.40)),(.75,(.20,1.46))]); n,m=60,15; w,h=61.,124.7; c=1-sy; tn=night(t,.2)
+    S.draw2d(lambda q:q.drawOval(skia.Rect.MakeXYWH(-40,-7,80,14),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.10,.03,.02,.62),ImageFilter=skia.ImageFilters.Blur(4,4))),key='heapsh',x=TX+1,y=TY+24,w=130,h=50,res=3,z=ZT,opacity=c)
+    u=np.linspace(0,1,m)-.5; r=np.linspace(0,1,n); f=np.sin(r*2*math.pi*4.5+.6); y=-h*sy*(1-r)+f*5.2*c**1.5; bulge=(1+.30*c*np.cos(r*2*math.pi*4.5)*.6)*(.62*c+(1-c)+.75*c*r**.6); X=TX-2+w*sx*u[None]*bulge[:,None]+(4.*c*np.sin(r*19+1.))[:,None]; Y=TY+27+y[:,None]+(3.4*c*np.sin(u*17+r[:,None]*9)+6.*c*(1-4*u**2)*r[:,None]**2)
+    sh=1.02-.50*c*(.5-.5*np.cos(r*2*math.pi*4.5+.5))[:,None]*np.ones(m)+.16*c*np.sin(u*17+r[:,None]*9+1); S.mesh(A+'fool_back/robe.png',np.stack([X,Y],-1),shade=np.clip(sh,.3,1.2),z=ZT,tint=tn)
 def tower(S,t,p):
     tn=night(t,.8); k=292/792; f=dict(w=292,anchor=(393/792,0),z=ZT,tint=(tn[0]*1.08,tn[1]*1.0,tn[2]*.90),shadow=.4,shadow_off=(6,9),shadow_blur=12,rim=.25); y0=TY+18-182*k
     S.sprite(A+'ftower_back.png',TX,y0,**f); q,face,sw,sh=fool_at(p); P=S.fool; turn=p>=EDGE; pf={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)}; fo=dict(tint=tuple(c*(1.+.10*smooth(prog(t,18.3,18.6))) for c in night(t,.10)))
@@ -204,10 +219,10 @@ def tower(S,t,p):
     if 'openL' in sh: q.setdefault('foreLo',q.get('foreL',0))
     up=dx=0
     if p>=LIFT0:                                              # he falls upwards, feet first, as he comes into the next scene
-        P=S.fool; fo['tint']=(1.12,1.10,1.06); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,0),(22.125,-34),(22.25,-70),(22.5,-116),(22.75,-150),(23.0,-168),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,3),(22.125,28),(22.25,68),(22.5,206),(22.75,352),(23.0,478),(23.25,601),(23.5,644),(23.75,600),(24.0,470)],ease=lambda u:u); dx=keys(p,[(LIFT0,0),(22.125,-8),(22.5,-40),(22.875,-26),(23.25,8),(23.6,14)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.375,('wonder',{}))])
+        P=S.fool; fo['tint']=(1.12,1.10,1.06); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,-78),(22.5,-116),(22.75,-150),(23.0,-168),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,62),(22.5,190),(22.75,352),(23.0,478),(23.25,601),(23.5,644),(23.75,600),(24.0,470)],ease=lambda u:u); dx=keys(p,[(LIFT0,52),(22.5,50),(22.75,36),(23.0,24),(23.25,12),(23.6,14)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.625,('wonder',{}))])
+    if p>=21.75: heap(S,t,p)
     M=P.draw(TX+dx,TY+24-up,FH,t=t,pose=add(q,dangle(min(p,17.5) if p<RB else p,amp=1. if p<12.5 else .3)),face=face,swap=sw,show=sh,flip=turn,seed=5,z=ZT,shadow=.4,rim=.4,parts_fx=pf,jitter=0 if TURN<p<13 or 17.5<=p<HA else .6,**fo); S.tip=P.point(M,'h_compass',*TIP)
-    v=p-RB
-    if 0<=v<.875: S.sprite(A+'fool_back/robe.png',TX-3-16*v,TY+24-59+26*v+230*v*v,w=61,rot=-16*v,sy=1-.5*v,z=ZT,tint=night(t,.2),shadow=.3)
+    if p>=RB and p<21.75: heap(S,t,p)                          # it lies round his feet; when he steps back he steps over it
     S.sprite(A+'ftower_front.png',TX,y0,**f)
 TIP=(3,1168)
 # ---------------------------------------------------------------- his circle: the same thin ring of light as always
@@ -236,19 +251,16 @@ def formcam(S,main,t):
     w=math.log(main[3]/.985)/math.log(2.95/.985); z=FZ**w; v=(1/z-1)/(1/FZ-1); S.camera(1.27*main[0],FY0*v,0,z)
 def form(S,t):
     if t<RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or HA<=t<HB) else formcam(S,main,t) if t<GB else S.camera(0,145,0,main[3]/.985); M=max(M,S.cam[3] if HA<=t<HB else 0); g=smooth(prog(t,24.45,24.8))
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else 13,145,0,main[3]/.985); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
     F=S.form; rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
     dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.70*(1-smooth(prog(t,15.6,17.2))),flatcol=(.115,.20,.36)) # it comes out of the blue, and clears as it rises above him
     if g<1:
         S.sprite(PL+'blue.jpg',0,-960,anchor=(.5,0),w=2700,tint=(.52,.61,.80)) if dm>=1 else S.sprite(PL+'dome.png',0,lerp(400,-940,dm),anchor=(.5,0),w=2800,tint=(.52,.61,.80),shadow=.5,shadow_off=(0,-8),shadow_blur=40,shadow_col=(.10,.06,.04)); ga=smooth(prog(t,14.4,17.6)); breath=lambda ph:.5+.5*math.sin(2*math.pi*(t-16.)/4.6-ph)
-        for i,(sc,ph) in ((0,(.46,-.6)),(1,(.60,-.3)),(0,(.86,0.)),(1,(1.04,.9)),(2,(1.22,1.8))):   # the two inner ones reach right up to the shoulders
-            b=breath(ph); S.sprite(PL+f'rays{i}.png',0,Y-60,scale=sc*(.965+.035*b)*lerp(.55,1.,ga),opacity=ga*(.5+.5*b)*.95,bright=1.+.6*b,gild=.5,rot=(1.5 if i%2 else -1.5)*t*.35)
+        for i,ph in ((1,.9),(0,0.)): b=breath(ph); S.sprite(PL+f'sun{i}.png',0,Y-60,w=2520*(.985+.015*b)*lerp(.55,1.,ga),opacity=ga*(.62+.38*b)*lerp(1.,.62,smooth(prog(t,20.,21.))),bright=1.+.5*b,gild=.45,rot=(1. if i else -1.)*(t-20)*.12)   # long rays in one stroke from the shoulders to the edge
         S.points([(0,Y-80)],2300,(.95,.60,.20,.06*ga*(.6+.4*breath(.4))),blend='add')
         if M<7:
-            o=[smoother(prog(t,19.3,21.1)),smoother(prog(t,19.5,21.3)),smoother(prog(t,19.7,21.45))]
-            hz=(.20,.27,.36); fx=[dict(shadow=.45,shadow_off=(3,8),shadow_blur=14,bright=1.1,sat=1.1),dict(shadow=.4,shadow_off=(3,8),shadow_blur=14,flat=.04,flatcol=hz,sat=1.08),dict(shadow=.35,shadow_off=(3,8),shadow_blur=16,flat=.17,flatcol=hz,bright=.93)]
-            for r in (2,1,0):
-                for sd in 'LR': F.fan(sd,r,o[r],0,Y,k,t,dict(fx[r]))
+            sh_=dict(shadow=.5,shadow_off=(3,8),shadow_blur=14); F.halo(0,Y,k,t,20.55,.045,.5,dict(sh_,flat=.42,flatcol=(.08,.14,.27),sat=1.1,shadow=.35),((1.5,.72,.42),(1.45,1.12,.45),(1.2,1.2,1.2),(1.0,1.12,.52),(1.4,1.05,.72)))
+            F.wheel(0,Y,k,t,20.0,.075,.55,dict(sh_,bright=1.22,sat=1.28,contrast=1.04),dict(bright=1.08))
     F.body(0,Y,k,**veil,bright=1.06,sat=1.05,shadow=.5*al,shadow_off=(0,10),shadow_blur=24)
     if M>1.02: F.part('breast',0,Y-F.YH*k,k,bright=1.06,sat=1.05,opacity=smooth(prog(M,1.02,1.4)))
     if M<7: F.heads(0,Y,k,lambda r:smoother(prog(t,14.2+(3-r)*.22,16.6+(3-r)*.28)),dict(**veil,shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
@@ -261,7 +273,8 @@ def form(S,t):
         with S.group(mask=h['tex'] if g<1 else None):
             F.part('hair',0,Y-F.YH*k,k,opacity=n)
             if g>0: S.draw2d(flat_lapis,key='lapis',screen=True,opacity=g)
-            stars(S,t,math.exp(math.log(5.)*(u-1))*(3.3 if HA<=t<HB else 1.),st)
+            stars(S,t,math.exp(math.log(5.)*(u-1))*(3.3 if close(t) else 1.),st)
+    if M<7: X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
     S.camera(*main)
 def flat_lapis(c): import skia; c.drawColor(skia.Color4f(.063,.122,.361,1.))
 def stars(S,t,z,a):
@@ -299,7 +312,7 @@ def roll(c,r):
     P=skia.Paint(AntiAlias=True,Color=skia.Color(90,70,52,90),StrokeWidth=1.2,Style=skia.Paint.kStroke_Style)
     for i,u in enumerate((-.72,-.35,.2,.6)): c.drawLine(r*u,-560,r*u+2*math.sin(i*3),560,P)
 SILK=(1.03,.95,.80)
-def czoom(t): return ramp(t,22.0,24.1,0,900,ease_in)
+def czoom(t): return 0. if t<HD else ramp(t,22.0,24.1,0,900,ease_in)
 def draw(S,t):
     p=step(t); x,y,zm=camera(t); cz=czoom(t); S.camera(x,y,cz,zm); S.W._dt=None; S.W.t0,S.W.radius,S.W.centre=FB,RT,RC
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=SILK); c=smooth(prog(zm,1.4,1.9))
@@ -315,7 +328,7 @@ def draw(S,t):
     dusk_town(S,t)
     tierB(S,t,p); flyers(S,t,p); tierC(S,t,p); marotte(S,t,p); rabbits(S,t,p); circle(S,t,p)
     d=dusk(t)*(1-smooth(prog(t,21.8,23.4)))
-    if d>0 and not HA<=t<HB: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.7*d)
+    if 0 and d>0 and not HA<=t<HB: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.0*d)
     g=smooth(prog(t,.15,1.3)); S.post.update(bloom=.4*g,paper=.5*g,vig=.34*g,sharpen=.12*g,grain=.022*g) # frame 0 is the finished last frame of s11, so its finish is not laid on twice
 def sun(S,t):
     f=F_(600); sy=ramp(t,13.0,16.0,0,420,ease_in); T=tturn(-430*f,-30+50*f); k=clamp((step(t)-T)*8+1,0,3)/3.; tn=night(t) # his circle takes the sun as well: a blank paper disc

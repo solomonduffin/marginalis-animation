@@ -38,7 +38,7 @@ def border(S=None):
         if q['y']>860 and -960<q['x']<700: q['y']+=float(dy(q['x']))
     # the pen squiggles that look like figures and letters become plain hairlines and small tendrils; none of them stacks into a column
     from kit.page import _P
-    I=_P(S)['items']; own={tuple(v['box']):n for n,v in I.items() if v['kind']=='squig'}; hair=[I[n] for n in('squig9','squig16','squig36','squig13','squig15','squig10')]; a=V.arr.copy(); keep=np.ones(len(a),bool)
+    I=_P(S)['items'] if S is not None else __import__('json').load(open('assets/cut/page/atlas.json'))['items']; own={tuple(v['box']):n for n,v in I.items() if v['kind']=='squig'}; hair=[I[n] for n in('squig9','squig16','squig36','squig13','squig15','squig10')]; a=V.arr.copy(); keep=np.ones(len(a),bool)
     for i in range(len(a)):
         n=own.get(tuple(int(round(v)) for v in a[i,6:10]))
         if n is None: continue

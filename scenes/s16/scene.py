@@ -76,7 +76,8 @@ def dark(S,t):      # the plaster behind his open hand steps back: x, y, size, h
     return (-20.,150.,210.,.62)
 ZOOM=[(10.2,(1.,0,0)),(11.25,(1.52,-250,30)),(11.85,(1.56,-300,50)),(12.4,(1.60,330,-20)),(12.85,(1.62,370,-40)),(13.6,(1.45,150,0)),(16.3,(1.32,0,0)),(17.0,(1.30,0,0)),(17.85,(1.,0,0))]
 def plaster(S,t,op=1.,**fx):
-    f=int(round(t*24)) if t>90 else min(int(round(t*24)),713); p=None
+    f=int(round(t*24)) if t>90 else min(int(round(t*24)),628); p=None
+    if 29.5<t<90: f=3077      # the last picture of the wide shot stays while everything is drawn into the dot
     for g in(0,-1,1,-2,2,-3,3):
         for m in('hi','lo'):
             q=f'{D3}{m}/{f+g:05d}.png'

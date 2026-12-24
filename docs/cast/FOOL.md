@@ -44,3 +44,6 @@ Resolution holds to about 1500 px figure height; for closer shots frame the head
 - Both forearms are fitted sleeves with a gold cuff, and the hand sits at the END of the arm. The left arm has a closed hand (new part `handL`; `show='openL'` replaces it by the open hand, as before). The small tassel hangs from the elbow.
 - Same names, joints and angles. The right fist (and so the stick and the Compass) sits about 100 rig units (3 percent of his height) further out: check every contact (point of the Compass, stick on the ground). Find the fist with `P.point(M,'foreR',*P.parts['handR']['at'])`, never with fixed numbers (172,184).
 - Pictures: foreR_v3, foreL_v3, handR_v3, handL_v3, armR_v3.png in motley/ and outline/. Scenes with their own copy of his arms take these over, so that he is ONE drawing in the whole film. The old rig is kept as rig_v2.json; do not use it.
+
+## NEW HANDS (24 December, 05:25)
+`from kit.hands import fists; S.fool=fists(S,Puppet(S,...))` gives him closed hands with four fingers and a thumb round the shaft (made by `scenes/t_arm/build_fist.py`, drawn with the pen and brush of the emperor of scene 7, grain from the same scan, Getty Ms. Ludwig XV 9, CC0). Opt-in for each scene, because the picture is four times finer than the old one: the middle of the fist is `P.parts['handR']['pivot']`.

@@ -1,18 +1,16 @@
 # s15 THE FOLDED LAND, 18.0 s (second direction)
 
-**State (last round, 24 December).** Finished: all 432 3D frames are there and untouched, story, acting, real forearms, final. Changed in the last round, only in `act.py` and `scene.py` (the version before is in `out/versions/s15_last0`):
-- Every pose that touches something is solved again for the new forearms: the point of the Compass on the edge of the valley (6.75), his open hand on the ground beside his knee, hands and Compass on the paper when he clings.
-- 6.6: he kneels on both knees (before, one leg stuck up in the air). 6.5 is now a crouch, the pose between standing and kneeling. 5.9 to 6.5: he holds the Compass up in front of his eyes, against the sky.
-- 10.5 to 11.9 and 13.9 to 15.75: he really clings, on all fours, then flat on his belly. Before, he hung in the air. 11.9 to 13.9: he sits in the fold.
-- From 12 s on he is about a third larger (about 225 px instead of 170).
-- The mask of the folds in front of him had holes (front and back faces cancelled each other): white threads lay over his legs from 11 s on. Repaired; the folds now cover him as they should.
-- He runs past the lady in red, no longer over her. His shadow no longer falls on the sky (10 to 10.5).
-- 7.75 to 8.5: he stands one row further up, so that his front foot is no longer cut by the edge of the picture.
-- 15.75: the last scrap comes out from between the folds; he is still on all fours on it, and stands up at 16.0.
-- Checked: 432 frames, first frame identical, last frame the same picture (only encoding noise). No event moved. Best still: 6.88.
+**State (after critic round 1, 24 December).** The 432 3D frames are untouched; no new 3D. The version before is in `out/versions/s15_r1` (with its video as `s15.mp4`). New:
+- `ink.py` (run by `inkall.py`, CPU only, about 6 minutes) goes over every finished 3D frame with the pen and writes `out/frames3d/s15_ink`. `geo.py` knows where everything stands, so the masks are exact: engraved lines and small stones on the plain in true perspective (lines keep their distance on the page, they double and thin out with depth), ink contour and hatching on the hanging stones and the far rocks, the people in their own colours with half the pale rim, no black slots in the castle, from 15.0 on the small 3D Marotte painted out. `scene.py` takes these frames and falls back on the bare ones.
+- The moon keeps its outline and hatching to the end.
+- The turning point is caused now. He drives the Compass into the crest to hold on; from its point the gold line runs round him and the castle, as at 6.75; the cap comes off along that line with him and the castle on it and leaves a scar; he finds his balance, flies, and looks where he is going. The island keeps its light and leaves the picture at the upper right.
+- The Marotte (2D, large) comes over the edge of the ball too late, looks up at him, and the folds take it.
+- On the crest he is larger, the page comes 20 percent nearer (11 to 16 s), and he has three thoughts: how high; what lies under him; what he has done.
+- He kneels earlier and holds the Compass over the land before it touches. The climb has even footholds.
+- The gold line is burnished leaf in a scored groove. His shadow bends over the folds. A little clear air behind him in the busiest shot (7.75 to 10.4).
 
 ## Files
-`geo.py` where everything is at time t: the paper clock of the first version (`fold`, `cam`, `body`, 0 to 20 s) and at the end THE FILM CLOCK (`told(t)` film time to paper time, three shots A, B, C, their cameras, the first fold `ridge`/`pleat`). `act.py` what the Fool does: poses, faces, where he stands. `world.py` the Blender picture. `scene.py` puts the Fool in: puppet, long shadow carried along the sun to the ground, folds in front of him (mask from the paper mesh), the gold line, the last scrap; also the paper, the grain and the inked moon of s14. `people.py` pop-ups and walkers. `ground.py` the painting on the paper, `plain.py` the painted ground, `etch.py` the brush marks of the sky and the etched paper of the hanging forms, `rocks.py` the two rocks. `sim.py`, `smooth.py`, `settle.py` the paper, see `fold_recipe.txt`; result `fold12.npz` (unchanged). `soft.py` quick pictures without the GPU, now on film time. `pose.py` the Fool on the finished 3D frames without the GPU (seconds, not minutes: use it for poses), `ik.py` and `ikset.py` where his joints are and the arm angles that bring hand or Compass to a point, `crops.py` crops of him out of a video. `fold.py`, `look.py`: the director's first test.
+`geo.py` where everything is at time t: the paper clock of the first version (`fold`, `cam`, `body`, 0 to 20 s) and at the end THE FILM CLOCK (`told(t)` film time to paper time, three shots A, B, C, their cameras, the first fold `ridge`/`pleat`). `act.py` what the Fool does: poses, faces, where he stands. `world.py` the Blender picture. `scene.py` puts the Fool in: puppet, long shadow carried along the sun to the ground, folds in front of him (mask from the paper mesh), the gold line, the last scrap; also the paper, the grain and the inked moon of s14. `people.py` pop-ups and walkers. `ground.py` the painting on the paper, `plain.py` the painted ground, `etch.py` the brush marks of the sky and the etched paper of the hanging forms, `rocks.py` the two rocks. `sim.py`, `smooth.py`, `settle.py` the paper, see `fold_recipe.txt`; result `fold12.npz` (unchanged). `soft.py` quick pictures without the GPU, now on film time. `pose.py` the Fool on the finished 3D frames without the GPU (seconds, not minutes: use it for poses), `ik.py` and `ikset.py` where his joints are and the arm angles that bring hand or Compass to a point, `crops.py` crops of him out of a video. `fold.py`, `look.py`: the director's first test. `ink.py`, `inkall.py`: the pen (see above); run again after any change to the 3D frames, `geo.py` or `people.py`.
 
 Render: `python tools/blend.py "s15 final" scenes/s15/world.py final out/frames3d/s15_d2 1920 1080 14 0 432 1 112`, then `python render.py s15 --final`. The frame numbers are film frames (24 a second). It renders coarse to fine (every 40th, 8th, 4th, 2nd, then the rest); `scene.py` takes the nearest frame where one is missing. The Fool needs no new 3D frames. The frames of the first version are untouched in `out/frames3d/s15`. Do not edit `geo.py`, `world.py`, `people.py` while it runs.
 
@@ -37,8 +35,9 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 | 4.4 to 5.0 | he jumps for joy. Bells |
 | 5.0 | cut, closer |
 | 5.4 to 5.9 | his foot over the edge, not set down. The tune waits |
-| 5.9 to 6.5 | he stops, looks at the Compass. The tune breaks off |
-| 6.5 to 6.6 | he crouches, goes down on his knees |
+| 5.9 to 6.25 | he stops, looks at the Compass. The tune breaks off |
+| 6.25 to 6.4 | he crouches, goes down on his knees |
+| 6.4 to 6.75 | he holds the Compass over the edge of the land. Nothing is heard |
 | 6.75 | the Compass touches the paper: metal on paper, small and dry |
 | 6.75 to 6.95 | the gold line runs over the land to the castle, the sound of the line in scene 6 |
 | 6.92 | the first fold rises along the line: one hard crack of card |
@@ -53,10 +52,15 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 | 11.9 to 13.9 | the mountain stands. He sits on top and sees what he has done. SILENCE, only wind |
 | 14.1 | the land leaves the ground. No thud, a weight taken away |
 | 14.4 to 17.1 | night comes from everywhere at once |
-| 14.6 to 15.7 | the castle folds shut |
-| 15.75 | the last scrap breaks loose with him on it. A small tear |
+| 14.25 | he lifts the Compass |
+| 14.5 | he drives it into the crest to hold on: metal on paper, as at 6.75 |
+| 14.6 to 14.95 | the gold line runs round him and the castle, the sound of 6.75 |
+| 15.0 | the cap tears off along the line: one dry crack, then a long tear to 15.6 |
+| 15.4 to 16.0 | he finds his balance. Bells |
+| 15.9 to 16.1 | the Marotte hops up on the ball. One small bell, not his |
 | 15.2 to 17.4 | it folds smaller, fastest at 17.2. Dry clicks, closer and closer together |
-| 16.0 to 17.7 | he drifts off to the upper right, into the dark. One bell, far away |
+| 16.0 to 17.5 | he drifts out of the picture at the upper right, in full light. One bell, far away |
+| 16.9 to 17.2 | the folds take the Marotte |
 | 17.4 to 18.0 | nearly nothing |
 
 ## Scans on screen (all recorded as use "film", CC0 or public domain)
@@ -67,7 +71,7 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 
 ## Decisions
 - The line is ruled dead straight, as in scene 6; where the paper rises, it becomes the edge of the first fold.
-- He is not swallowed by the ball. The last scrap breaks off with him, because scene 16 finds him standing on it.
+- He is not swallowed by the ball. He cuts himself loose with his own line, without meaning to; scene 16 finds him standing on that piece.
 - The Marotte follows him up the land from 7.75 s (lane 19) and nearly reaches him. In the closer shot it is hidden: it would have stood behind his back.
 - Shadows of ships nobody sees are gone; every shadow now has an owner in the picture.
 - The folding screens on the plain are gone, two rocks stand there instead. The walkers are muted a little so that he stays the strongest colour.
@@ -76,6 +80,9 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 ## Weak spots
 - The paper still passes through itself in places from 11 s on, as before (`seen.py`).
 - The first fold is exact across the sheet, but its running front stretches the paper a little for a tenth of a second.
-- His shadow is cast on a flat ground plane; over the pleats it does not bend.
-- Walkers are in the 3D frames: some pass right behind or in front of him (12.5, 14.0 to 14.7) and touch his outline; at 15.75 the scrap covers the head of one of them for a few frames.
+- Walkers are in the 3D frames: some pass right behind or in front of him (12.5, 14.0 to 14.7) and touch his outline; from 15.0 the cap covers some of them.
 - Nobody in the valley reacts to the folding; that would need new 3D frames.
+MOVED: 6.5 -> 6.25, he crouches and kneels (the touch stays at 6.75)
+MOVED: 15.75 -> 15.0, the last scrap tears loose
+MOVED: 17.7 -> 17.5, he is out of the picture
+NEW: 14.5 the Compass goes into the crest; 14.6 to 14.95 the gold line round him; 15.9 to 17.2 the Marotte on top of the ball

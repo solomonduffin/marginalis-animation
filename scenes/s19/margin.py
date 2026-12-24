@@ -67,7 +67,7 @@ class Margin:
             s.S.sprite(s.ray[j%3],HX+19*math.cos(r),HY+19*math.sin(r),h=L,rot=a+90,anchor=(.5,.97),shadow=.32,shadow_off=(2,4),shadow_blur=4,glint=.7,bright=1.12)
     def trail(s,p,t):
         """where the snail sat: a thin shining trail over the foot of the page and off its edge"""
-        S=s.S; x0,y0,x1,y1=TB; S.sprite('assets/cut/s19/trail.png',x0,y0,w=x1-x0,anchor=(0,0)); u,P=trail(120); g=np.exp(-((u-((t*.42)%1.5-.2))/.07)**2)+.55*np.exp(-((u*7+t*.5)%1-.5)**2/.01); S.points(P+[-2.5,-1.5],7.,np.stack([np.full(120,1.25),np.full(120,1.15),np.full(120,.95),.34*g],1),blend='add')
+        S=s.S; x0,y0,x1,y1=TB; S.sprite('assets/cut/s19/trail.png',x0,y0,w=x1-x0,anchor=(0,0)); u,P=trail(120); g=np.exp(-((u-((t*.42)%1.5-.2))/.07)**2)+.55*np.exp(-((u*7+t*.5)%1-.5)**2/.01); S.points(P+[-2.5,-1.5],7.,np.stack([np.full(120,1.25),np.full(120,1.15),np.full(120,.95),.60*g],1),blend='add')
     def snailx(s,p):
         x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=5; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
     def _snail(s,p,t,only=False):

@@ -1,12 +1,12 @@
 # Sound
 
-The whole film has a soundtrack: one cue table per scene, about 980 sounds, mixed by a script and tied to the edit. Times follow the finished pictures: each builder's list in scenes/sNN/NOTES.md, checked here and there against the frames. **Nobody has listened to it yet.** It was checked with meters, a matched filter, spectrograms and contact sheets. Those say it is in time and at the right level. They cannot say whether it is beautiful.
+The whole film has a soundtrack: one cue table per scene, about 1300 sounds, mixed by a script and tied to the edit. Every time was taken from the finished pictures (24 December): each builder's list in scenes/sNN/NOTES.md, checked against strips of frames. **Nobody has listened to it yet.** It was checked with meters, a matched filter, spectrograms and contact sheets. Those say it is in time and at the right level. They cannot say whether it is beautiful.
 
 ## The five ideas
-1. **One key.** Home is G, with D. The light in 09 slides from G up to B flat, and 10 and 11 stay there with the pipes. The gong in 12 (19.05) is G again and brings us back.
-2. **One tune, never finished.** The Fool's tune is "Santa Maria, Strela do Dia" (13th century). It keeps being cut before its last note: by the fall in 02, by the owl in 03, by the laugh in 04, by the open hand in 07, by the full stop in 16. In 17 it reaches its end for the first time, at 23.9, when he opens his eyes with the Marotte in his arms. In 18 the band finishes it too, as the poet smells the flower (26.7 in the new cut, 24.7 in the old).
-3. **The bell is that last note.** The Marotte's bell is a D, the note the tune is always waiting for. One recipe (`syn:bell`), never changed in pitch or length.
-4. **The perfect circle is one sound** (`syn:circle`): four gliding tones that lock into an exact fifth. 04, the miracles in 05, too large in 09, and in 16 it turns out to be the Geometer's eye. In 17 and 18 it is drawn by hand: it wobbles and never locks.
+1. **One key.** Home is G, with D. The light in 09 slides from G up to B flat, and 10 and 11 stay there with the pipes. The gong in 12 (20.0) is G again and brings us back.
+2. **One tune, never finished.** The Fool's tune is "Santa Maria, Strela do Dia" (13th century). It keeps being cut before its last note: by the fall in 02, by the owl in 03, by the laugh in 04, by the open hand in 07, by the Compass in 15, and in 16 by the full stop: there it begins when he gives the Compass away. In 17 it reaches its end for the first time, at 23.9, when he opens his eyes with the Marotte in his arms. In 18 the band finishes it too, at 26.7, as the poet smells the flower.
+3. **The bell is that last note.** The Marotte's bell is a D, the note the tune is always waiting for. One recipe (`syn:bell`), never changed in pitch or length. In 05 it calls twice and nobody hears it.
+4. **The perfect circle is one sound** (`syn:circle`): four gliding tones that lock into an exact fifth. 04, the miracles in 05, too large in 09, the ring that turns the gods to paper in 12, his own small cage in 13, and in 16 it turns out to be the Geometer's eye. In 17 and 18 it is drawn by hand: it wobbles and never locks.
 5. **The page has echo, the outsiders have none.** Paper things sound in rooms, stone and air. Things from outside are dry and exact.
 
 **No words.** Singers and crowds are taken from recordings, but a filter removes the words: for singers the mouth shapes are flattened and everything quicker than about 0.17 s is dissolved; crowds are cut into 0.21 s pieces, each turned round on the spot. It is applied automatically to every `vox_*` and crowd file (`nowords` in audio/dsp.py).
@@ -15,23 +15,23 @@ The whole film has a soundtrack: one cue table per scene, about 980 sounds, mixe
 | | Idea |
 |---|---|
 | 01 | A candle, two clasps, leather, three leaves. Larks are heard before the valley is seen. |
-| 02 | Only the drone of the song, until the digger sees the pig in his cap. Then somebody behind the house has a tune; it opens as the Fool looks round the corner and is cut when he trips. |
-| 03 | The wood swallows the music. It hangs on its last note but one when the owl calls. Two bells mean no. |
-| 04 | A hum far under the roots; half a second of nothing at the touch; the circle closes at 10.45. At 16.1, half a second of something dry and wrong. |
-| 05 | Village dance, full band. It stops dead on the flash. The crown drops over his eyes with a dull thud; the big chord waits until he pushes it up. |
-| 06 | The same dance forced on to a grid of 0.625 s. Funny until the band sticks on two beats. A flower snaps. |
-| 07 | Four-part organum all the way up. It holds back while the man in the wheel is out of breath. Two notes of tenderness; then a clunk, and a long fall. |
-| 08 | A parade, three steps a second. The whole city stops for the gilding, then goes on as if nothing had happened. |
-| 09 | Paper wheels, a gong, the circle that is too big. It closes: silence. A tiny puncture: silence. Then the page tears. |
-| 10 | One rabbit. Then everybody. The Marotte's hops cut through the band. The snail slides over the cut without stopping. |
-| 11 | Carnival piper and four gags, one at a time. He runs out of breath when the sun comes. |
-| 12 | Shawm and slow drums, one more instrument for each people; hard stop at 12.0; one dry flap as all the paper turns; a held breath; at 19.05 one gong stroke at half speed and a choir that opens like a fan. |
-| 13 | Dufay without his words, no low notes. Twelve small glass notes as the angels join hands. A tone a third of a semitone too high pulls him away. |
-| 14 | A wind harp and a floor that drops away. After all that weight, one tiny scrape. |
-| 15 | Wide air. The valley's larks and tune, slowed until they are strange. Paper folds in two waves, a silence, then smaller and faster until nothing is left. |
-| 16 | Points, waves, surfaces, a breath, a presence. The tune in whole-number ratios. One full stop. |
-| 17 | A breath of air and nothing else from 10 to 15. One small bell. |
-| 18 | Corks, twenty pricks of a needle, three groans, a twang; an awkward silence with a cough. The thread runs and the band comes back with the high flute. |
+| 02 | Only the drone of the song, until the digger sees the pig in his cap. Then somebody behind the house has a tune, cut when he trips. His best trick gets one jingle, and the answer is a spade that goes on digging. |
+| 03 | The wood swallows the music; the owl cuts it. Crickets. Every eye shuts with one tiny click, and there is nothing, except a fox who pretends to snore. Two bells mean no. |
+| 04 | A hum far under the roots. A painted hand grabs his sleeve; half a second of nothing at the touch; one deep breath as the light runs out over the wall; the circle closes at 11.3. At 16.6, 0.8 s of something dry and wrong. |
+| 05 | Village dance, full band. It holds its breath while the finished house just stands there, and stops dead on the flash. The Marotte rings: here I am! Nobody hears. The crown slides over his eyes with a dull thud; the big chord waits until he pushes it up. |
+| 06 | The same dance forced on to a grid of 0.625 s. Funny until the band sticks on two beats. Three strokes over a poppy. A flower snaps, and the gold comes back as the note of the relic, low. |
+| 07 | Four-part organum all the way up. It holds back while the man in the wheel is out of breath. Two notes of tenderness; the Compass springs open; the Marotte asks twice; then a long fall with everything backwards. |
+| 08 | A parade, three steps a second. The whole city stops for the gilding: only leaf, one metal shoe that will not move, and one soldier's boots. Then it goes on as if nothing had happened. |
+| 09 | Paper wheels, a gong, the circle that is too big. It closes: silence. A tiny puncture: silence. Then the page tears, heavy as leather. |
+| 10 | One rabbit. Then everybody. One clear voice sings over a lute; a tug of war ends with a smack, and it sings on as if nothing had happened. The snail slides over the cut without stopping. |
+| 11 | Carnival piper and gags, one at a time. A rude horn, a belly laugh. The piper stops dead when the light flares by the tower. |
+| 12 | Shawm and slow drums, one more instrument for each people; one held chord; a ring runs out and a wave of paper leaves nothing. Silence, one small call. A held breath; a robe falls; at 20.0 one gong stroke at half speed and a choir that opens like a fan. |
+| 13 | Dufay without his words, no low notes. Twelve small glass notes as the angels join hands. He measures an open hand with three dry ticks. He draws a circle; silence; one voice alone. |
+| 14 | A wind harp and a floor that drops away. After all that weight, one tiny scrape. The last high tone runs on over the cut. |
+| 15 | Wide air. The larks and the tune of home, for two seconds. One ruled line, one crack of card, and the whole valley folds, large and dry, then smaller and faster until nothing is left. |
+| 16 | Points, waves, surfaces, a breath, a presence. The tune in whole-number ratios, from the moment the Compass leaves his hand. One full stop. |
+| 17 | A breath of air. The crown goes into the hole and never lands. One small bell. |
+| 18 | A hand in a hand, corks, twenty pricks of a needle, three groans, a twang; an awkward silence with a cough. The empty picture echoes. He laughs the laugh of 04, clean this time, and the band comes back with the high flute. |
 | 19 | One thin high tone, squeezed shut by a snail. Pages, boards, clasps, a puff. In the dark, one bell. |
 
 ## The silences
@@ -55,11 +55,11 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | | |
 |---|---|
 | Loudness of the whole film | -16.0 LUFS |
-| True peak | -1.97 dBTP, and -1.97 dBTP after AAC encoding |
-| Music, while sounding | -18.0 LUFS |
-| Effects, while sounding | -19.3 LUFS |
+| True peak | -1.79 dBTP, and -1.79 dBTP after AAC encoding |
+| Music, while sounding | -18.1 LUFS |
+| Effects, while sounding | -19.4 LUFS |
 | Beds, while sounding | -30.3 LUFS |
-| Cues | 1322, none failed |
+| Cues | 1329, none failed |
 | Unplanned holes | none |
 <!-- measured end -->
 
@@ -98,12 +98,9 @@ Written by the last full mix; the long version is out/audio/report.txt.
     python audio/retime.py s09 --list                   the cue table
     python audio/retime.py s09 12.0=12.25               move a hit
     python audio/retime.py s09 --from 14 --to 23 --by 0.25
-    python audio/retime.py all --match                  put the table in use that fits the picture on disk (see below)
-    python audio/retime.py s08 --use new                the same by hand, for one scene
     python audio/sync.py s09         where the hits really are in the mix
     python audio/look.py spec|on|key|tune|beat NAME     look at any sound
 
-- **Two tables.** In the critics' rounds ten scenes were re-cut (04, 05, 06, 07, 08, 10, 13, 16, 17, 18). audio/cues/alt has an `old` and a `new` table for each, and when.json says how to tell the pictures apart. `--match` chooses; it also says when a length in edit/film.json has to change (06 becomes 19.375, 08 17, 16 29.5, 18 30 s). It never touches a table that was edited by hand after the switch.
 - **When a picture changes:** retime, patch, sync. Before the final film run the full mix once, because a patch does not set the loudness of the whole film again.
 - `t` counts from the scene's start, so moving scenes needs nothing here. If a length changes in edit/film.json, run the full mix; `--patch` refuses.
 - `"hit"` says which second of a recording must land on `t`. `"at"` says which time a cue is for when it has to begin earlier.

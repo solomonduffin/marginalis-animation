@@ -4,22 +4,35 @@ import numpy as np, os, sys, glob, json, math, skia
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,os.path.join(R,'scenes/s15'))
 import importlib,geo,act; importlib.reload(geo); importlib.reload(act)
-DUR=18.0; DIRS=[os.path.join(R,'out/frames3d/s15_d2'),os.path.join(R,'out/frames3d/s15_d2_look')]
-MOON='''uniform vec3 mp; vec4 image(vec2 p){ p=(p-vec2(mp.x,-mp.y)/540.)*300./mp.z; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
- float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''      # the inked moon of scene 14, which turns into ours in the first second
+DUR=18.0; DIRS=[os.path.join(R,'out/frames3d/s15_ink'),os.path.join(R,'out/frames3d/s15_d2')]      # ink.py: the 3D frames gone over with the pen; the bare ones where one is missing
+MOON='''uniform vec3 mp; uniform float dm; vec4 image(vec2 p){ p=(p-vec2(mp.x,-mp.y)/540.)*300./mp.z; float R=.55556,r=length(p),a=1.5/540.*300./mp.z; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
+ float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float lv=clamp(log2(300./mp.z)*.86,0.,3.),l0=floor(lv),f0=46.*exp2(-l0),as=asin(clamp(lat,-1.,1.)); float h=mix(abs(fract(as*f0)-.5),abs(fract(as*f0*.5)-.5),smoothstep(.25,.75,lv-l0))*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c*dm,smoothstep(R+a*.7,R-a*.7,r)); }'''      # the inked moon of scene 14; it stays ours to the end: the same outline, the hatching always the same width on the page
 SKY14='''uniform vec3 mp; uniform float T14; vec4 image(vec2 p){ float r=length(p); float y=p.y+.05*sin(p.x*1.3+T14*.05); vec2 q=vec2(p.x*.55,y*1.9)+vec2(T14*.006,0.); float f=fbm(q*1.5+fbm(q*2.1+3.)*1.1); float g=y*.5+.5+(f-.5)*.42-.07*exp(-3.*max(r-.37037,0.));
  vec3 b=mix(vec3(.80,.80,.74),vec3(.60,.67,.69),smoothstep(.05,.42,g)); b=mix(b,vec3(.42,.51,.57),smoothstep(.42,.75,g)); b=mix(b,vec3(.33,.42,.50),smoothstep(.75,1.1,g)); return vec4(b,smoothstep(mp.z/540.-.004,mp.z/540.,length(p-vec2(mp.x,-mp.y)/540.))); }'''      # the last sky of scene 14 (scenes/s14/sky.glsl, ecl=1): it dissolves into ours, round the moon, while the lens opens
 SUN=np.array([.811,.507,-.292])       # the way the light travels in world.py
 def setup(S):
-    S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')} for d in DIRS]; S.ft=None; S.fool=Puppet(S,'assets/cut/fool/motley'); S.island=S.tex('assets/cut/s15/last_scrap.png')
+    S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')+glob.glob(d+'/?????.jpg')} for d in DIRS]; S.ft=None; S.fool=Puppet(S,'assets/cut/fool/motley'); S.island=S.tex('assets/cut/s15/last_scrap.png'); S.mar=Puppet(S,'assets/cut/fool/marotte')
 def frame(S,n):
-    H=S.have[0]; return H[n] if n in H else H[min(H,key=lambda q:(abs(q-n),q))]
+    for H in S.have:
+        if n in H: return H[n]
+    H=S.have[1]; return H[min(H,key=lambda q:(abs(q-n),q))]
 def shadow(S,g,a,CF):
     """the Fool's own long shadow: every point of the cut-out is carried along the light to the ground he stands on"""
     c,r,u,f,F=geo.viewc(CF); w=a['world']; n=a['up']; k=c-w; k[2]=0; k/=np.linalg.norm(k); X=np.linspace(a['x']-a['h']*.75,a['x']+a['h']*.75,25); Y=np.linspace(a['y']-a['h']*1.2,a['y']+a['h']*.03,33); gx,gy=np.meshgrid(X,Y)
     d=f[None,None]+gx[...,None]/F*r-gy[...,None]/F*u; q=((w-c)@k)/(d@k); P=c+d*q[...,None]; h=(P-w)@n; Q=P+SUN*(h/max(-(SUN@n),.12))[...,None]; e=Q-c; z=e@f
     if z.min()<.4: return
     S.mesh(g['tex'],np.stack([F*(e@r)/z,-F*(e@u)/z],-1),uv=np.stack([(gx+960)/1920,1-(gy+540)/1080],-1),tint=(.02,.03,.05),opacity=a.get('sh',.62))
+def pshadow(S,g,a,CF,t):
+    """the same shadow on the folded land: every facet that looks at the sun takes its own piece of it"""
+    c,r,u,f,F=geo.viewc(CF); w=a['world']; k=c-w; k[2]=0; k/=np.linalg.norm(k); X=geo.ap(geo.body(geo.told(t)),geo.paper(t)); s=((X-w)@k)/(SUN@k); B=X-SUN*s[...,None]; e=B-c; z=np.maximum(e@f,.4); sx,sy=F*(e@r)/z,-F*(e@u)/z; uv=np.stack([(sx+960)/1920,1-(sy+540)/1080],-1); q=geo.pxc(X,CF); h=a['h']
+    i0,i1=(uv[...,0]*1920-960),(540-uv[...,1]*1080)
+    for i in range(geo.NI-1):
+        for j in range(geo.NJ-1):
+            Q=(slice(i,i+2),slice(j,j+2)); A,D=i0[Q],(1-uv[...,1][Q])*1080-540
+            if s[Q].max()<=.02 or A.max()<a['x']-h or A.min()>a['x']+h or D.max()<a['y']-h*1.25 or D.min()>a['y']+h*.05 or q[Q][...,2].min()<.4: continue
+            P=X[Q]; n=np.cross(P[0,1]-P[0,0],P[1,0]-P[0,0]); n=n if n[2]>0 else -n; n/=np.linalg.norm(n)+1e-9
+            if n@SUN>-.03 or n@(c-P[0,0])<=0: continue      # turned away from the sun: dark already
+            S.mesh(g['tex'],q[Q][...,:2],uv=uv[Q],tint=(.02,.03,.05),opacity=a.get('sh',.62))
 def before(S,a,t,CF):
     """the folds that stand between him and us"""
     X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; z=a['z']; h=a['h']; m=(q[...,2].max(1)<z-.35)&(q[...,2].min(1)>.3)&(q[...,0].min(1)<a['x']+h)&(q[...,0].max(1)>a['x']-h)&(q[...,1].min(1)<a['y']+h*.5)&(q[...,1].max(1)>a['y']-h*1.4); q=q[m]
@@ -38,53 +51,120 @@ def fool(S,t):
     a=act.fool(t)
     if a is None: return
     CF=geo.camF(t); s=step(t); A=a['shot']!='C'; mask=None; h=a['h']; d=ramp(geo.told(t),15.2,18.9); a['z']=a['depth']
-    if not A:
+    if not A and 'isl' not in a:
         fn=before(S,a,t,CF)
         if fn:
             with S.group(keep=True) as mk: S.draw2d(fn,key=None,screen=True)
             mask=mk['tex']
     k=(1.-.10*d)*a.get('dim',1.)
-    if 'isl' in a:      # the scrap comes out from between the folds: those nearer to us stay in front of it
+    k=min(k*1.04,1.)
+    if 'isl' in a:      # he and the castle on the cap: it comes up out of the crest along the cut line
+        scar(S,t); k=1.
+        with S.group(keep=True) as ce: S.draw2d(cap(t,a['lift']),key=None,screen=True)
         with S.group(keep=True) as sc: scrap(S,a,t,k)
-        S.layer(sc,**(dict(mask=mask,invert=True) if mask is not None else {}))
-    with S.group(keep=True) as g: S.fool.draw(a['x'],a['y'],h,t=t,pose=a['pose'],face=a['face'],swap=a['swap'],show=a['show'],rot=a['rot'],seed=3,jitter=.6,shadow=.30,shadow_off=(1.5,2.5),shadow_blur=max(2.,h*.010),sat=.90,contrast=1.02,tint=(k*.97,k*.95,k*.90))
+        S.layer(sc,mask=ce['tex'])
+    elif t<10.4 and not A:      # clear air behind him in the busiest shot
+        q=ramp(t,geo.TC,geo.TC+.25)*(1-ramp(t,9.7,10.4)); S.points([[a['x'],a['y']-h*.48]],[[h*1.9,h*2.1]],(.76,.735,.66,.62*q),screen=True)
+    with S.group(keep=True) as g: S.fool.draw(a['x'],a['y'],h,t=t,flip=a.get('flip',False),pose=a['pose'],face=a['face'],swap=a['swap'],show=a['show'],rot=a['rot'],seed=3,jitter=.6,shadow=.30,shadow_off=(1.5,2.5),shadow_blur=max(2.,h*.010),sat=.90,contrast=1.02,tint=(k*.97,k*.95,k*.90))
     on=0. if 'isl' in a else 1. if A else 1-ramp(geo.told(t),11.6,12.6)
     if on>0:
         a['sh']=.62*on
         if A: shadow(S,g,a,CF)
         else:
             with S.group(keep=True) as lm: S.draw2d(land(t,CF),key=None,screen=True)
-            with S.group(keep=True) as sg: shadow(S,g,a,CF)
+            with S.group(keep=True) as sg: pshadow(S,g,a,CF,t)
             S.layer(sg,mask=lm['tex'])
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
+def leaf(cv,P,W0,seed=0,al=1.,glint=None):
+    """a line of burnished leaf in a scored crease: P screen points, W0 widths. Dark groove, gold of uneven width, light along the upper edge, broken"""
+    P=np.asarray(P,float); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; n=max(int(d[-1]/5),2); D=np.linspace(0,d[-1],n); X=np.interp(D,d,P[:,0]); Y=np.interp(D,d,P[:,1]); W_=np.interp(D,d,W0)*(.62+.62*np.array([.6*rnd(seed,int(q/23.))*(1-q/23.%1)+.6*rnd(seed,int(q/23.)+1)*(q/23.%1)+.4*rnd(seed,'b',int(q/7.)) for q in D])); tx,ty=np.gradient(X),np.gradient(Y); l=np.hypot(tx,ty)+1e-6; nx,ny=-ty/l,tx/l; s_=np.sign(ny.mean()) or 1.; nx,ny=nx*s_,ny*s_; tp=np.clip(np.minimum(D,d[-1]-D)/14.,.25,1)
+    def band(a_,b_,co):
+        p=skia.Path(); L=[(x+u*q*w,y+v*q*w) for x,y,u,v,w,q in zip(X,Y,nx,ny,W_,a_*tp)]+[(x+u*q*w,y+v*q*w) for x,y,u,v,w,q in list(zip(X,Y,nx,ny,W_,b_*tp))[::-1]]; p.addPoly([skia.Point(float(x),float(y)) for x,y in L],True); cv.drawPath(p,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*co)))
+    o=np.ones(n); band(-.62*o,1.15*o,(.16,.10,.06,.62*al)); band(-.5*o,.5*o,(.74,.52,.17,al)); band(.12*o,.5*o,(.50,.31,.08,.75*al))
+    for i in range(n-1):      # where the leaf catches the light
+        b=.25+.75*rnd(seed,'g',int(D[i]/17.)); b=min(b+(0 if glint is None else 1.4*math.exp(-((D[i]/d[-1]-glint)/.07)**2)),1.5) if d[-1]>0 else b
+        cv.drawLine(float(X[i]-nx[i]*W_[i]*.24*tp[i]),float(Y[i]-ny[i]*W_[i]*.24*tp[i]),float(X[i+1]-nx[i+1]*W_[i+1]*.24*tp[i+1]),float(Y[i+1]-ny[i+1]*W_[i+1]*.24*tp[i+1]),skia.Paint(AntiAlias=True,StrokeWidth=float(max(W_[i]*.34,.8)),Color4f=skia.Color4f(1.,.90,.60,float(min(b,1.)*al))))
 def line(S,t):
     """as in scene 6: from the point of the Compass one thin gold line runs over the land. This time the land folds along it"""
     q=t-geo.TOUCH
     if q<-.02 or t>geo.TC+.9: return
-    CF=geo.camF(t); V=geo.paper(t); M=geo.body(geo.told(t)); n=min(max(q,0.)/.20,1.)*11.6; I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/.05,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
+    CF=geo.camF(t); V=geo.paper(t); n=min(max(q,0.)/.20,1.)*11.6; I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/.05,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
     P=geo.pxc(o,CF); P=P[P[:,2]>.5]
-    if len(P)<2: P=np.repeat(P,2,0)
-    al=1-ramp(t,geo.TC+.1,geo.TC+.8); tip=P[0]; K=viewscale=geo.viewc(CF)[4]
+    if len(P)<2: return
+    al=1-ramp(t,geo.TC+.1,geo.TC+.8); K=geo.viewc(CF)[4]
+    S.draw2d(lambda cv:leaf(cv,P[:,:2],np.maximum(K*.036/P[:,2],3.),5,1.,(t*1.6)%1.6-.2),key=None,screen=True,opacity=al,emit=.08)
+    if q<.55:
+        h=P[-1]; tip=P[0]; S.points([tip[:2]],[max(16,60*(1-q/.35))],(1.3,.95,.42,.6*(1-q/.55)),blend='add',screen=True)
+        if q<.42: S.points([h[:2]],[30 if n<11.5 else 46*(1-(q-.2)/.22)],(1.4,1.05,.5,.8),blend='add',screen=True)
+def rim(t,n=61,k=1.):
+    """the cut line on the crest, the half that looks at us: it runs over the edges of the folds in teeth, like the edge of the cap"""
+    cx,cy,rx,ry=act.cut(t); a=np.linspace(math.pi,0,n); x=cx+rx*k*np.cos(a); tooth=np.abs(((x-cx)/(rx*k)*4.5)%1-.5)*2; return np.stack([x,cy+ry*k*np.sin(a)+(tooth-.5)*9*k],-1)
+def ring(S,t):
+    """the second line of his Compass: he only wanted to hold on"""
+    if not act.RING-.02<=t<act.TEAR+.05: return
+    q=ramp(t,act.RING,act.TEAR-.06); P=rim(t,121); i0=47; i1=max(int(i0*(1-q)),0); i2=min(int(i0+(120-i0)*q)+2,121); P=P[i1:i2]
+    S.draw2d(lambda cv:leaf(cv,P,np.full(len(P),7.),11,1.,q),key=None,screen=True,emit=.10)
+    for h in (P[0],P[-1]): S.points([h],[30],(1.4,1.05,.5,.8),blend='add',screen=True)
+def cap(t,lift):
+    """what of the cap is out of the ball already"""
+    P=rim(t); cx,cy,rx,ry=act.cut(t)
     def f(cv):
-        for (x0,y0,z0),(x1,y1,z1) in zip(P,P[1:]):
-            for wd,co in ((.075,(1.,.55,.12,.20)),(.022,(1.,.70,.24,1.))): cv.drawLine(float(x0),float(y0),float(x1),float(y1),skia.Paint(AntiAlias=True,StrokeWidth=max(1.6 if wd<.05 else 5.,K*wd/((z0+z1)/2)),StrokeCap=skia.Paint.kRound_Cap,Color=skia.Color4f(*co).toColor()))
-    S.draw2d(f,key=None,screen=True,opacity=al,emit=.35)
-    if q<.8:
-        h=P[-1]; S.points([tip[:2]],[max(26,120*(1-q/.35))],(1.4,1.0,.42,.75*(1-q/.8)),blend='add',screen=True)
-        if q<.45: S.points([h[:2]],[46 if n<11.5 else 90*(1-(q-.2)/.25)],(1.5,1.1,.5,.9),blend='add',screen=True)
+        p=skia.Path(); p.addPoly([skia.Point(-970,-2000),skia.Point(970+400,-2000),skia.Point(970+400,float(cy) if lift<200 else 900.),skia.Point(float(cx+rx),float(cy))]+[skia.Point(float(x),float(y)) for x,y in P[::-1]]+[skia.Point(-970,float(cy))],True); cv.drawPath(p,skia.Paint(AntiAlias=True,Color=0xffffffff))
+        if t>act.FREE: cv.drawRect(skia.Rect(-970,-2000,1400,900),skia.Paint(Color=0xffffffff))
+    return f
+def scar(S,t):
+    """where the cap was: a dark hollow with a torn edge. The folds close over it"""
+    k=1-ramp(t,16.5,17.1)
+    if k<=.02: return
+    k*=.80; P=rim(t,61,k); cx,cy,rx,ry=act.cut(t); a=np.linspace(0,math.pi,61); B=np.stack([cx+rx*k*np.cos(a),cy-ry*k*.8*np.sin(a)],-1); d=1-.35*ramp(geo.told(t),15.2,18.9)
+    def f(cv):
+        p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in np.r_[P,B]],True); cv.drawPath(p,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.045,.05,1.)))
+        for i in range(1,12):      # hatching inside the hollow
+            x=cx+rx*k*(-1+i/6.); h=ry*k*math.sqrt(max(1-((x-cx)/(rx*k))**2,0)); cv.drawLine(float(x),float(cy-h*.8),float(x+5),float(cy-h*.1),skia.Paint(AntiAlias=True,StrokeWidth=1.6,Color4f=skia.Color4f(.42*d,.33*d,.20*d,.8)))
+        q=skia.Path(); q.addPoly([skia.Point(float(x),float(y)) for x,y in B],False); cv.drawPath(q,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=3.,Color4f=skia.Color4f(.62*d,.52*d,.36*d,1.))); leaf(cv,P,np.full(len(P),6.5),11,1.,(t*.8)%1.4)
+    with S.group(keep=True) as m: S.draw2d(sil(t),key=None,screen=True)
+    with S.group(keep=True) as g: S.draw2d(f,key=None,screen=True)
+    S.layer(g,mask=m['tex'])
+def sil(t):
+    CF=geo.camF(t); X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; q=q[q[...,2].min(1)>.3]
+    def f(cv):
+        pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.2)
+        for k in q: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in k[:,:2]],True); cv.drawPath(p,pa)
+    return f
+def marotte(S,t):
+    """it has climbed after him and comes too late: alone on top of the finished ball, it looks up at him. He does not look back"""
+    s=step(t)
+    if not 15.75<=s<17.25: return
+    cx,cy,_,_=act.cut(t); up=pick(s,[(0,-.60),(15.875,-.25),(16.,.10),(16.125,0.),(16.875,-.0),(17.,-.35),(17.125,-.75)]); h=205.; x=cx-78; y=cy-4-up*h; al=1.
+    po=pick(s,[(0,dict(head=-10,stick=6)),(16.,dict(head=8,stick=-6,crest=16)),(16.125,dict(head=16,stick=7,crest=-14,earL=12,earR=-10)),(16.5,dict(head=20,stick=10,crest=-20)),(16.75,dict(head=2,stick=4,crest=20,earL=-14,earR=14))]); fa=pick(s,[(0,'curious'),(16.125,'wonder'),(16.5,'worry'),(16.75,'sad')])
+    with S.group(keep=True) as g: S.mar.draw(x,y,h,t=t,pose=add(po,dangle(t,.8)),face=fa,flip=True,seed=8,jitter=.5,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.08,1.04,.96))
+    if up<-.01 or y>cy: 
+        with S.group(keep=True) as m: S.draw2d(sil(t),key=None,screen=True)
+        S.layer(g,mask=m['tex'],invert=True)
+    else: S.layer(g)
 def scrap(S,a,t,k):
     """the last piece, which does not go into the ball: the same one on which he comes into scene 16"""
-    S.sprite(S.island,a['x'],a['y'],w=a['h']*1.0,rot=a['rot']*1.1,anchor=(.60,.455),tint=(k*.86,k*.82,k*.76),sat=.74,opacity=a.get('isl',1.))
+    S.sprite(S.island,a['x'],a['y'],w=a['iw'],rot=a['irot'],anchor=(.60,.455),tint=(k*.90,k*.86,k*.79),sat=.78,opacity=a.get('isl',1.))
+def near(t): return 1+.20*float(geo.ss(t,10.8,12.6))*(1-float(geo.ss(t,14.95,16.0)))      # the page comes nearer while he is alone up there, and draws back when the cap lifts
 def draw(S,t):
+    z=near(t)
+    if z>1.0005:
+        with S.group(keep=True) as G: paint(S,t)
+        S.layer_sprite(G,140*(1-z),-100*(1-z),w=1920*z,screen=True)
+    else: paint(S,t)
+def paint(S,t):
     n=min(int(round(t*24)),431); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im)); tb=geo.told(t)
     if S.ft is None: S.ft=S.tex(a,key='s15frame')
     else: S.ft.write(a.tobytes()); S.ft.build_mipmaps()
     S.camera(); S.sprite(S.ft,0,0,w=1920,screen=True); CF=geo.camF(min(t,1.99)); m=geo.pxc(geo.MOON,CF); mp=(float(m[0]),float(m[1]),float(geo.viewc(CF)[4]*geo.MR/np.linalg.norm(geo.MOON-CF[0])))
     e=ramp(t,.05,1.25)
     if e<1: S.shader(SKY14,dict(mp=mp,T14=21.+t),opacity=1-e)
-    o=1-ramp(t,.15,1.05)
-    if o>0: S.shader(MOON,dict(mp=mp),opacity=o)
-    line(S,t); fool(S,t)
+    CM=geo.camF(t); m=geo.pxc(geo.MOON,CM); mp=(float(m[0]),float(m[1]),float(geo.viewc(CM)[4]*geo.MR/np.linalg.norm(geo.MOON-CM[0]))); dm=1.
+    if m[2]>0 and abs(mp[0])<960+mp[2] and abs(mp[1])<540+mp[2]:
+        x,y=int(mp[0]+960),int(mp[1]+540); q=a[max(y-14,0):max(y+14,1),max(x-14,0):max(x+14,1),:3]
+        if t>3 and q.size: dm=float(np.clip(q.mean()/238.,0,1))      # night takes it with the rest
+        if dm>.03: S.shader(MOON,dict(mp=mp,dm=dm),opacity=1. if t>1.2 else 1.)
+    line(S,t); ring(S,t); fool(S,t); marotte(S,t)
     d=ramp(tb,15.2,18.9) if t>=geo.TC else 0.
     mix=lambda a,b:a+(b-a)*e; w0=(.42,.30,.22); w1=(.34,.36,.40)      # from the finish of scene 14 to ours
     S.post.update(bloom=mix(.30,.12),vig=.30+.1*d,paper=mix(.30,.13),grain=.02,sat=1.0,contrast=mix(1.,1.03),sharpen=.10,vcol=tuple(mix(a,b) for a,b in zip(w0,w1)))

@@ -1550,6 +1550,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](film/0517_q2c.jpg)
 
+**05:19  s14.** s14: final version 12
+
+[watch the clip](s14/0519_final.mp4)
+
+**05:20  s03.** s03: final version 8
+
+[watch the clip](s03/0520_final.mp4)
+
+**05:21  s03.** The Fool gets a body that holds together: two shoulders, one arm from each, an open hand towards the light; the quarrel with the Marotte seen from near
+
+![](s03/0521_f690.jpg)
+
+**05:21  s19.** s19: final version 7
+
+[watch the clip](s19/0521_final.mp4)
+
+**05:24  s09.** s09: final version 9
+
+[watch the clip](s09/0524_final.mp4)
+
+**05:24  fool.** The Fool gets real hands: four fingers and a thumb round the shaft
+
+![](fool/0524_hands.jpg)
+
+**05:24  film.** Scenes 19, 3 and 14, 05:24
+
+![](film/0524_q3b.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

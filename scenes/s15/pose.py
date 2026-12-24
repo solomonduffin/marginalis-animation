@@ -10,17 +10,17 @@ def img(p,s):
     if k not in IM: im=Image.open(p).convert('RGBA'); q=max(1,int(.5/s)); im=im.reduce(q) if q>1 else im; IM[k]=(skia.Image.fromarray(np.ascontiguousarray(np.asarray(im)),skia.kRGBA_8888_ColorType,skia.kUnpremul_AlphaType),q)
     return IM[k]
 def one(t):
-    a=act.fool(t); a['z']=a['depth']; bg=Image.open(f'out/frames3d/s15_d2/{min(int(round(t*24)),431):05d}.png').convert('RGBA').resize((1920,1080)); S=skia.Surface(1920,1080); c=S.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray(np.asarray(bg)),skia.kRGBA_8888_ColorType),0,0); c.translate(960,540); so=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
+    a=act.fool(t); a['z']=a['depth']; bg=Image.open((lambda n:f'out/frames3d/s15_ink/{n:05d}.jpg' if os.path.exists(f'out/frames3d/s15_ink/{n:05d}.jpg') else f'out/frames3d/s15_d2/{n:05d}.png')(min(int(round(t*24)),431))).convert('RGBA').resize((1920,1080)); S=skia.Surface(1920,1080); c=S.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray(np.asarray(bg)),skia.kRGBA_8888_ColorType),0,0); c.translate(960,540); so=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
     c.saveLayer()
     if 'isl' in a:
-        q=img('assets/cut/s15/last_scrap.png',.3); w=a['h']; c.save(); c.translate(a['x'],a['y']); c.rotate(a['rot']*1.1); k=w/q[0].width(); c.scale(k,k); c.drawImage(q[0],-.60*q[0].width(),-.455*q[0].height(),so); c.restore()
-    M=F.solve(a['x'],a['y'],a['h'],a['pose'],rot=a['rot'],jitter=.6,seed=3,t=t); hid=set()
+        q=img('assets/cut/s15/last_scrap.png',.3); w=a['iw']; c.save(); c.translate(a['x'],a['y']); c.rotate(a['irot']); k=w/q[0].width(); c.scale(k,k); c.drawImage(q[0],-.60*q[0].width(),-.455*q[0].height(),so); c.restore()
+    M=F.solve(a['x'],a['y'],a['h'],a['pose'],flip=a.get('flip',False),rot=a['rot'],jitter=.6,seed=3,t=t); hid=set()
     for g in a['show']: hid|=set(F.rig.get('hides',{}).get(g,()))
     for n in sorted(F.parts,key=lambda n:F.parts[n].get('z',0)):
         p=F.parts[n]
         if n in hid or (p.get('grp') and p['grp'] not in a['show']): continue
         f=p.get('faces',{}); im=f.get(a['swap'].get(n,a['face']),p['img']) if f else p['img']; m=M[n]; s=float(np.hypot(m[0,0],m[1,0])); im,q=img(os.path.join(F.dir,im),s); c.save(); c.concat(skia.Matrix([float(v) for v in m.reshape(-1)])); c.scale(q,q); c.drawImage(im,0,0,so); c.restore()
-    if a['shot']=='C':
+    if a['shot']=='C' and 'isl' not in a:
         fn=ns['before'](None,a,t,geo.camF(t))
         if fn: c.saveLayer(None,skia.Paint(BlendMode=skia.BlendMode.kDstOut)); fn(c); c.restore()
     c.restore(); im=Image.fromarray(S.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).convert('RGB')

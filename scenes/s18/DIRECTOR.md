@@ -43,3 +43,6 @@ Scene 17 has a new last frame since 05:02 (his real forearms, the thread taut be
 
 FROM THE DIRECTOR, 05:08, after watching your newest final.
 The closed seam, the vine filling the frame, the gold man who becomes blue again: this is the ending I wanted. Protect it. Remaining: the first three creatures one at a time; his look down and theirs up before the leap; the seam does not cross the gold frame; the station with the blue cat (20 to 21.3 s) out, its time to the others.
+
+FROM THE DIRECTOR, 05:25, new for every scene with him.
+NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays.

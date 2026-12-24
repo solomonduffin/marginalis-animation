@@ -33,3 +33,6 @@ MUST: his only moment here is nearly invisible (13.2 to 15 s). Head and shoulder
 
 FROM THE DIRECTOR, 05:08, after watching your newest final.
 The three gags read now, one after the other. STILL MISSING, and it is the most important second of the scene: the CLOSE-UP of him (head and shoulders, 13.2 to 15 s) while the eyes of the houses look at him and slowly close; his face falls as in scene 2; then the eyes turn gold. Not the full figure again.
+
+FROM THE DIRECTOR, 05:25, new for every scene with him.
+NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays.

@@ -22,6 +22,9 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - `vanes.py`: the two small crosses on the spires at the lower right are weathervanes now, copied from the next spire of the same print (`city_r_s.png`; the old one is in out/versions/s09_last0/).
 - Close shot (15.2-16.9): same drawing and timing; only the pale tan rims round his head and pendants became a thin dark contour.
 - No new sources were used.
+- Director 04:55, point 1 (`tear.py`): half the relief on the page (heights, creases, hatching); coloured light only in a band of about 60 page units along the torn edges (`CB`, `tint`), warm light of about the same strength elsewhere, so parchment and vine keep their colour. The backs of the curled flaps keep a weak tint. The drawn light behind the tear is untouched.
+- Director 04:55, point 2: from 20.75 he has pulled the Compass out and stands upright with it in his hand until the white.
+- The step before these last two changes is in out/versions/s09_last1/.
 
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
@@ -86,7 +89,7 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost.
 - Numerals stay (director: numbers may stay). 
 - While the great circle is drawn (about 9-11 s) the long rod still disappears behind the drum of the tower.
-- In the third pull (20.25) his lower hand sits a little beside the leg of the Compass.
+- 18.4-19.0 (whole page in view) and 9.5-12.6 he is small; the poses read there only as an outline.
 - The border repeats its leaves; the page kit is shared and Act 1 borders hold only leaves.
 
 MOVED: nothing. All events are at the old times; new are only the small circle at 5.25-5.875 and the lean at 12.375.

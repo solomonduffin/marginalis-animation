@@ -34,3 +34,6 @@ MUST: from 0 to 12 s he is now far too dark: his ochre has become chocolate brow
 
 FROM THE DIRECTOR, 05:11, after watching your newest final.
 STILL OPEN AND NOW THE FIRST POINT: the russet puppet `fool_sun` (S.solid, bake_solid.py) is retired as a colour. From 0 to 12 s he wears the colours of the shared puppet: sand ochre, not russet brown. Keep the solid body and the thin ink edge, change only its colour (take the ochre, skin and blue values straight from assets/cut/fool/motley). If he is hard to see before the sleeping gold face, darken the FACE behind him a little, not him. Then render the final again.
+
+FROM THE DIRECTOR, 05:25, new for every scene with him.
+NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays.

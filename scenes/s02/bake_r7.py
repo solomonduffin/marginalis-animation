@@ -73,4 +73,15 @@ def poet():
         c.restore(); c.drawPath(shape(),st(5,(44,26,20)))
     K=sk(bw,bh,cover); K[...,:3]=np.clip(K[...,:3]*L*1.08*(1.08-.3*np.abs((np.mgrid[0:bh,0:bw][1]-bw*.4)/bw)[...,None]),0,255); save(d+'bookUp.png',lay(lay(sk(bw,bh,pages),K),sk(bw,bh,lines)))
     r=json.load(open(d+'rig.json')); P=r['parts']; P['bookUp']=dict(img='bookUp.png',pivot=[bw/2,bh/2],parent='torso',at=[470.,-8.],scale=.92,z=8.5,grp='hideface',rest=8); P['armUp']=dict(img='armUp.png',pivot=[float(S[0]),float(S[1])],parent='torso',at=[float(S[0]+X0),float(S[1]-160)],scale=1.,z=8.6,grp='hideface'); r.setdefault('hides',{})['hideface']=['foreR','book']; json.dump(r,open(d+'rig.json','w'))
-if __name__=='__main__': digger(); poet()
+def belt():
+    """the torso without its left arm had a pale hole and a hard corner at the belt: cloth over it, and the belt goes on round the body"""
+    import sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H]
+    import numpy as np,skia,cv2; from bake_r3 import sk,st,lay; from bakelib import src,save
+    d='assets/cut/s02/cast4/builder1/'; a=src(d+'torso_b.png').copy(); h,w=a.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); al=a[...,3].copy()
+    k=np.zeros((h,w),np.float32); cv2.ellipse(k,(268,212),(34,17),0,0,360,1.,-1); k=cv2.GaussianBlur(k,(0,0),3.)[...,None]
+    c=cv2.remap(a[...,:3],X,np.clip(210-np.abs(Y-210)-34,0,h-1),cv2.INTER_LINEAR); a[...,:3]=a[...,:3]*(1-k)+c*k; a[...,3]=np.maximum(al,255*(k[...,0]>.4)*(X<297))
+    def line(c_):
+        q=skia.Path(); q.moveTo(205,231); q.cubicTo(232,235,262,230,293,222); c_.drawPath(q,st(6.5,(74,30,26))); q=skia.Path(); q.moveTo(212,234); q.cubicTo(236,238,264,233,292,225); c_.drawPath(q,st(2.,(40,18,18)))
+        for x0,y0,x1,y1 in((252,240,246,300),(272,238,274,290),(236,240,226,276)): q=skia.Path(); q.moveTo(x0,y0); q.quadTo((x0+x1)/2+3,(y0+y1)/2,x1,y1); c_.drawPath(q,st(2.2,(112,34,36),190))
+    save(d+'torso7_b.png',lay(a,sk(w,h,line),(al>40).astype(np.float32))); r=json.load(open(d+'rig.json')); r['parts']['torso']['faces']['one']='torso7_b.png'; json.dump(r,open(d+'rig.json','w'))
+if __name__=='__main__': digger(); poet(); belt()

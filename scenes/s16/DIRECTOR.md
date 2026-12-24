@@ -42,3 +42,6 @@ The open hands of the Geometer are wonderful. BUT THE HINGE OF THE FILM IS STILL
 - 23.4: he looks at it (head turned, face sad), 23.7: he looks down at the Compass in his hand, 24.1: he opens the hand and holds it out.
 - Everything after moves back by about 1 s; take that second from the pure shapes between 8.6 and 11.1 s, so the whole middle starts 1 s earlier. Same length, same last frame. Write the MOVED lines.
 Also: at 28.25 the open hands have become needles again; they stay hands to the end.
+
+FROM THE DIRECTOR, 05:25, new for every scene with him.
+NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays. Only for the closed fist round the Compass; the hinge with the Marotte comes first.

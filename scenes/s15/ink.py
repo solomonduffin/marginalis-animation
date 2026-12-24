@@ -3,7 +3,7 @@ The place of everything is known exactly (geo.py), so: engraved lines on the pla
 import sys,os,math; sys.path[:0]=['scenes/s15','.']
 import numpy as np,cv2,skia,geo
 from PIL import Image
-cv2.setNumThreads(3); W,H=1920,1080; SRC='out/frames3d/s15_d2/%05d.png'; CL=skia.BlendMode.kDstOut; ro=np.random.default_rng(7)
+cv2.setNumThreads(3); TAKE=15.; W,H=1920,1080; SRC='out/frames3d/s15_d2/%05d.png'; CL=skia.BlendMode.kDstOut; ro=np.random.default_rng(7)
 SO=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear); INK=np.array([.13,.12,.13],np.float32); SUN=np.array([.811,.507,-.292])
 sk=lambda a:skia.Image.fromarray(np.ascontiguousarray(a),skia.kRGBA_8888_ColorType,skia.kUnpremul_AlphaType).withDefaultMipmaps()
 TX={}
@@ -52,15 +52,23 @@ def frame(n):
         if sh=='B' and k in (2,5,7,8,9): continue
         P=ship(k,t); q=geo.pxc(P,CF)
         if q[:,2].min()>1: L.append((float(q[:,2].mean()),'ship',(k,P,q)))
-    slots=[]
+    slots=[]; gone=[]
     if tb>=geo.LN[0]:
         X=geo.ap(geo.body(tb),V.reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
+        if yl<-1e4:      # the cut edge of the sheet has a thickness
+            Mb=geo.body(tb); th=.003+.047*float(geo.ss(tb,7.,8.)); Lo=geo.ap(Mb,V-geo.frames_(V)[2]*th*1.35); Up=X.reshape(V.shape)
+            for sl in ((0,slice(None)),(-1,slice(None)),(slice(None),0),(slice(None),-1)):
+                a_,b_=geo.pxc(Up[sl],CF),geo.pxc(Lo[sl],CF)
+                for i in range(len(a_)-1):
+                    k=np.array([a_[i],a_[i+1],b_[i+1],b_[i]])
+                    if k[:,2].min()>.3: L.append((float(k[:,2].mean()),'tri',k[:,:2]))
         for w,M,K in geo.place(tb,geo.tpeople(t),V,CF[0]):
             if M is None: old=None; continue
             walk='path' in w; mar=w.get('name')=='marotte'
             if mar and sh!='C': continue
             p=w['tex']%K if walk else w['tex']; k=tex(p,walk); m,d=quadm(M,w['w'],w['h'],w.get('crop',(0,0,1,1)),CF,(k[0].width(),k[0].height()))
             if m is None: old=None; continue
+            if mar and t>=TAKE: gone.append((m,k)); continue
             L.append((d-(.25 if walk else .1),'walk' if walk else 'pop',(m,k)))
             if 'castle' in p:
                 e=geo.pxc(np.array([(-w['w']/2,0,0),(-w['w']/2,0,w['h']),(w['w']/2,0,0),(w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3],CF)[:,:2]+[960,540]
@@ -100,7 +108,7 @@ def frame(n):
                     pth=skia.Path(); mid=(x0+x1)/2+no*wd*.35; pth.moveTo(*map(float,x0)); pth.quadTo(*map(float,mid),*map(float,x1)); cs[1].drawPath(pth,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=wd,StrokeJoin=skia.Paint.kRound_Join,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(*map(float,INK),float(al*.95))))
     flush(); A_=[s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType) for s in (mk,ik,pk)]; M_=A_[0].astype(np.float32)/255; ink=A_[1].astype(np.float32)/255; src=A_[2]
     # the castle is one castle: no slots between its strips
-    if slots and tb<13.5:
+    if slots and tb<9.3:
         sl=np.zeros((H,W),np.uint8)
         for s in slots:
             wdt=float(np.mean(s[2:,0])-np.mean(s[:2,0]))
@@ -109,6 +117,10 @@ def frame(n):
             ys,xs=np.where(sl); y0,y1,x0,x1=max(ys.min()-6,0),min(ys.max()+7,H),max(xs.min()-14,0),min(xs.max()+15,W)
             if y1-y0>8 and x1-x0>8:
                 b=(im[y0:y1,x0:x1]*255).clip(0,255).astype(np.uint8); g=b.mean(-1); nb=np.minimum(cv2.erode(np.roll(g,12,1),np.ones((1,1))),np.roll(g,-12,1)); s=((sl[y0:y1,x0:x1]>0)&(g<nb*.86)).astype(np.uint8)*255; s=cv2.dilate(s,np.ones((3,5),np.uint8))&sl[y0:y1,x0:x1]; b=cv2.inpaint(np.ascontiguousarray(b),s,4,cv2.INPAINT_TELEA); q=(s>0)[...,None]; im[y0:y1,x0:x1]=np.where(q,b/255.+ro.normal(0,.02,b.shape[:2]+(1,)),im[y0:y1,x0:x1])
+    for m,k in gone:
+        sf=skia.Surface(W,H); cv=sf.getCanvas(); cv.clear(0); pic(cv,k[0],m); q=sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]; q=cv2.dilate((q>8).astype(np.uint8)*255,np.ones((7,7),np.uint8))
+        if q.any():
+            ys,xs=np.where(q); y0,y1,x0,x1=max(ys.min()-12,0),min(ys.max()+13,H),max(xs.min()-12,0),min(xs.max()+13,W); b=(im[y0:y1,x0:x1]*255).clip(0,255).astype(np.uint8); im[y0:y1,x0:x1]=cv2.inpaint(np.ascontiguousarray(b),q[y0:y1,x0:x1],5,cv2.INPAINT_TELEA)/255.
     # the people: their own colours again (the 3D paint was a third grey), half the rim
     G=M_[...,1]>.02
     if G.any():
@@ -120,7 +132,7 @@ def frame(n):
         R=M_[y0:,:,0]; sub=im[y0:]; sm=cv2.resize(sub,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA)
         for _ in range(2): sm=cv2.bilateralFilter(sm,11,.11,7)
         bg=cv2.blur(sm,(121,41)); dv=sm-bg; q=np.clip((np.abs(dv).max(-1,keepdims=True)-.09)/.12,0,1); sm=bg+dv*(.30+.70*q)      # clouds in the ground go, shadows stay
-        sm=cv2.resize(sm,(W,H-y0),interpolation=cv2.INTER_CUBIC); ed=np.abs(sm-sub).max(-1); cal=np.clip((.26-ed)/.08,0,1)[...,None]*.86; base=sub*(1-cal)+sm*cal      # the stretched brushwork goes, the shadows stay
+        sm=cv2.resize(sm,(W,H-y0),interpolation=cv2.INTER_CUBIC); ed=np.abs(sm-sub).max(-1); gm=cv2.morphologyEx(sm.mean(-1),cv2.MORPH_GRADIENT,np.ones((9,9),np.uint8)); ed=cv2.GaussianBlur(cv2.dilate(np.maximum((ed>.20),(gm>.13)).astype(np.float32),np.ones((9,9),np.uint8)),(0,0),4); cal=np.clip(1-ed*1.15,0,1)[...,None]*.86; base=sub*(1-cal)+sm*cal      # the stretched brushwork goes, the shadows stay
         X,Y=np.meshgrid(np.arange(W,dtype=np.float32)-959.5,np.arange(y0,H,dtype=np.float32)-539.5); D=(f[None,None]+X[...,None]/F*r-Y[...,None]/F*u).astype(np.float32); dz=np.minimum(D[...,2],-1e-4); k=-c[2]/dz; gx=c[0]+D[...,0]*k; gy=c[1]+D[...,1]*k; dist=k
         if tb<geo.LN[1]: R=R*np.clip(np.abs(gy-geo.line_y(tb))/(np.abs(np.gradient(gy,axis=0))+1e-6)-4,0,1)      # not over the line of light
         wob=lambda a:1.5*noise(gx/a,gy/a*1.6)+.6*noise(gx/a*2.7+9,gy/a*4.1)
@@ -136,7 +148,7 @@ def frame(n):
             q=F*z/d
             if q<1.6 or abs(x)>1000: continue
             tp=geo.pxc(w0+np.array([.811,.507,0])*z*3.2,CF)[:2]+[960,540]; x+=960; y+=540; cv.drawLine(float(x),float(y),float(tp[0]),float(tp[1]),skia.Paint(AntiAlias=True,StrokeWidth=q*.62,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(.12,.11,.13,.50*e))); rc=skia.Rect(float(x-q*.62),float(y-q*.72),float(x+q*.62),float(y+q*.12)); cv.drawOval(rc,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.66*(1-dusk*.8),.62*(1-dusk*.8),.54*(1-dusk*.8),e))); cv.drawArc(rc,-60,170,False,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=max(1.,q*.16),Color4f=skia.Color4f(.16,.14,.14,.9*e))); cv.drawArc(rc,110,190,False,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=max(.8,q*.07),Color4f=skia.Color4f(.16,.14,.14,.8*e)))
-        st=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[y0:].astype(np.float32)/255; a=st[...,3:]*R[...,None]; im[y0:]=im[y0:]*(1-a)+st[...,:3]*a
+        st=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[y0:].astype(np.float32)/255; a=st[...,3:]*R[...,None]; lt=np.clip(cv2.GaussianBlur(base.mean(-1),(0,0),3)/.60,.12,1)[...,None]; im[y0:]=im[y0:]*(1-a)+st[...,:3]*a*lt
     a=ink[...,3:]; im=im*(1-a)+ink[...,:3]*(1-.55*dusk)*a
     return im
 if __name__=='__main__':

@@ -26,3 +26,6 @@ When the page bursts (19.6 to 22.4 s) the parchment turns into a grey-brown embo
 
 FROM THE DIRECTOR, 05:17, after watching your newest final.
 The shield, the holding on with the flying cape, the small still figure before the light: exactly right, protect it. Only the parchment colour while it tears (18.4 s), if there is time.
+
+FROM THE DIRECTOR, 05:25, new for every scene with him.
+NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays.

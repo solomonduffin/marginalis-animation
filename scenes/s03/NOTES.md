@@ -65,8 +65,18 @@
 - bake_r7.py also: strokes instead of the woven smear on the meadow, bark on the near trunk, solid leaves on the lantern plant, chance letters of pale ivy taken off the trunks. The pictures as they were before lie in assets/cut/s03/before_r6.
 - The darkening of the end starts at 9.3 (was about 9.7) and falls in a straight line of screen brightness.
 
+## State (05:20, 24 December)
+- Final rendered 05:20: 252 frames, 10.5 s. First frame identical to the one before; last frame the same (mean difference 0.003 of 255) and equal to the first frame of s04 of 05:08 (0.12). s02 is still the video of 01:14: if its last frame changes, see "fit_in.py" below.
+- Brightness of the end (0 to 255): 9.29 45, 9.54 35, 9.67 29, 9.79 24, 9.92 18, 10.04 14, 10.17 9, 10.29 4, 10.42 0.
+- Not done: the eyelids of the wood are still one design in several sizes; the hills in the flight are still plain strips of grass; the snail and the stump are as before. Nothing is half done in the code.
+
 ## State (01:05), older
 - Final rendered 01:02 with round 5, 252 frames, 10.5 s. First frame against the last frame of s02 (video of 00:09): same picture, only the film grain differs. Last frame against the first frame of s04 (video of 00:10): glint 37 px wide at half height in both, centres within 0.3 px.
 - Measured on the video: he starts to turn at 2.625 and the eyes shut at 3.00; he starts to turn back at 3.875 and the eyes open at 4.25 (9 frames both times). Brightness (0 to 255) at 3.6: mist 101, tunic 66 (was 111), hood 155, face 160.
 - s02 and s04 were still being worked on at 01:02. If the last frame of s02 changes: `python render.py s03 --at 0`, then `python scenes/s03/fit_in.py`, then `--final`.
 - out/handover/s03_first.png and s03_last.png are exported from this final. Nothing is half done in the code.
+
+## Moved events (last round)
+MOVED: 8.9 -> 8.625, his second step (he lands on the brow of the hill and reaches for the light; 9.1 he is over it)
+MOVED: 8.1 -> 8.9, start of the rushing air (the camera now waits until he is on the brow, then flies after him)
+MOVED: 9.7 -> 9.3, start of the darkening at the end, even until 10.44
