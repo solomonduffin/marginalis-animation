@@ -219,3 +219,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **09:42** 09:43 s11: grey veil gone (builder); in the wide sunset the sun starts lower (me), final rendering.
 
 **09:42** 09:44 s19 final 09:41 approved: smoke under the snail, it crawls off the page, last lit picture 1 s longer. s11 final with one sunset 09:42.
+
+**09:46** 09:47 PICTURE LOCK. All 19 scenes final; s06 arm joint, sheep, green jacket; s02 poet in blue. Last mix ordered, picture build started.

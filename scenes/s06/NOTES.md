@@ -115,3 +115,5 @@ MOVED: 0.875 -> 1.125, the compass slaps into the hand and he lands
 MOVED: 14.25 -> 14.375, first brush stroke over the poppy
 MOVED: 14.5 -> 14.5 and 14.625, second and third stroke (it was one long stroke 14.5 to 14.625)
 MOVED: 18.125 -> 18.8, the last gold line is first SEEN (full height 19.0 -> 19.05, dark at 19.2 as before). The sound cue can stay where it is. No other event of the scene has moved.
+
+Touched by the director, 24 Dec 09:46: the beam carrier wears his green jacket of scenes 2 and 18 (assets/cut/s06/builder2_rig). No event moved.

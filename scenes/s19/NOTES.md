@@ -9,6 +9,8 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - The crossing below (cut off at 06:31) is finished: the last 29 3D frames (233 to 261) are made, `out/frames3d/s19_f` is complete, nothing of it was dropped.
 - The smoke (`puff.py`, eleven drawings, three inked strands that wind round each other and roll in at the end) starts at 3.625, .25 s after the snail has covered the light (`PUFF` in margin.py); it stands clear of the shell from 3.75 on, beside the stitches, and is gone by 5.0. The camera now stands still from 3.6 to 4.0 and only then sinks to the foot of the page (4.0 to 4.55); snail and stitches stay in the picture until 5.75.
 - The page of scene 18 comes from a kept copy of the code of its final of 05:55 (`out/versions/s19_s18page`, `s18dir()`), so that work on scene 18 cannot move the join. `S18LIVE=1` takes the page of `scenes/s18` as it is now: needed only if the LAST FRAME of scene 18 changes.
+- The breath of the snail is as faint as before (.05; .115 was a bright blot on the lit wood for two frames); its trail does not flash any more at 8.54 (`slime.py`, film frame 205).
+- First frame bit for bit the one of 05:58, last frame too, 384 frames.
 - To go back: `out/versions/s19_r1` (code and video of 05:58).
 
 ## The crossing (24 December, 05:55-06:35): the snail leaves the page and we see it

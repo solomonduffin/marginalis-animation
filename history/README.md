@@ -1982,6 +1982,30 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s11/0942_final.mp4)
 
+**09:42  s02.** s02: final version 14
+
+[watch the clip](s02/0942_final.mp4)
+
+**09:43  s06.** s06: final version 8
+
+[watch the clip](s06/0943_final.mp4)
+
+**09:44  s19.** s19: final version 12
+
+[watch the clip](s19/0944_final.mp4)
+
+**09:44  s06.** Scene 6: the poppy
+
+![](s06/0944_p6.jpg)
+
+**09:44  s02.** Scene 2: the poet in his blue coat
+
+![](s02/0944_q2.jpg)
+
+**09:45  s06.** s06: final version 9
+
+[watch the clip](s06/0945_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

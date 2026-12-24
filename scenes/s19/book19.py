@@ -72,7 +72,7 @@ class Book:
         d=t-t0; k=math.exp(-max(0,d-.16)*9.)*min(1,d*25)
         if k<.02: return
         r=np.random.default_rng(3); F=np.array(PT.flame_pos(P)); M=np.array(m); u=np.clip(d/.17,0,1.15)*r.uniform(.15,1.,90)**.6; Q=M+(F-M)*u[:,None]+r.normal(0,1,(90,3))*(.012+.05*u)[:,None]; q=[PT.project(P,tuple(v)) for v in Q]; px=2666.7/np.array([v[2] for v in q]); S=b.S
-        S.points(np.array([(v[0],v[1]) for v in q]),(.05+.10*u)*px,np.stack([np.full(90,.62),np.full(90,.50),np.full(90,.36),.115*k*(1.1-.6*u)],1),blend='add')
+        S.points(np.array([(v[0],v[1]) for v in q]),(.05+.10*u)*px,np.stack([np.full(90,.62),np.full(90,.50),np.full(90,.36),.05*k*(1.1-.6*u)],1),blend='add')
     def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.,spot=(0.,0.,.1,0.),pool=(0.,0.,.1,0.),poolc=(1.,.72,.42),sway=(0.,0.),nod=(0.,0.,.1,0.),emb=1.):
         """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page."""
         S=b.S; rgb,pg=f if isinstance(f,tuple) else b.frame(int(round(t*24)) if f is None else f); fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.01)); fx,fy=(q[0]/1920+.5,q[1]/1080+.5) if q else (-9,-9); ins=1. if q and -.1<fx<1.1 and -.15<fy<1.1 else 0.

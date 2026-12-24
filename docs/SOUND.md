@@ -17,7 +17,7 @@ The whole film has a soundtrack: one cue table per scene, about 1300 sounds, mix
 | 01 | A candle, two clasps, leather, three leaves. Larks are heard before the valley is seen. |
 | 02 | Only the drone of the song, until the digger sees the pig in his cap. Then somebody behind the house has a tune, cut when he trips. His best trick gets one jingle, and the answer is a spade that goes on digging. The tune leaves with him, stops when he stops to look back, and is swallowed by the wood. |
 | 03 | The wood swallows the music; the owl cuts it. Crickets. Every eye shuts with one tiny click, and there is nothing, except a fox who pretends to snore. Two bells mean no. |
-| 04 | A hum far under the roots. A painted hand grabs his sleeve; half a second of nothing at the touch; one deep breath as the light runs out over the wall; the circle closes at 11.3. At 16.4 something dry and wrong, for two seconds, until the violet star goes out; the ring is squeezed, scrapes over the stone and springs out with a thud. |
+| 04 | A hum far under the roots. A painted hand grabs his sleeve; half a second of nothing at the touch; one deep breath as the light runs out over the wall; the circle closes at 11.3. At 16.4 something dry and wrong, for two seconds, until the violet star goes out; the ring is squeezed, groans and springs out with a thud, over a painted child. Its small voice goes out with its colour, and there is almost nothing until the dance of 05. |
 | 05 | Village dance, full band. It holds its breath while the finished house just stands there, and stops dead on the flash. The Marotte rings: here I am! Nobody hears. The crown slides over his eyes with a dull thud; the big chord waits until he pushes it up. |
 | 06 | The same dance forced on to a grid of 0.625 s. Funny until the band sticks on two beats. Three strokes over a poppy. A flower snaps, and the gold comes back as the note of the relic, low. |
 | 07 | Four-part organum all the way up. It holds back while the man in the wheel is out of breath. Two notes of tenderness; the Compass springs open; the Marotte asks twice; then a long fall with everything backwards. |
@@ -29,7 +29,7 @@ The whole film has a soundtrack: one cue table per scene, about 1300 sounds, mix
 | 13 | Dufay without his words, no low notes. Twelve small glass notes as the angels join hands. She holds out her open hand; the answer is three dry ticks of the Compass. He draws a circle; silence; one voice alone. |
 | 14 | A wind harp and a floor that drops away. The tower creaks and sinks over; he slides and holds on. On the nail of a giant he draws a small gold ring: six dry strokes that climb, and one clear ping when it closes at 11.5. After all that weight, one tiny scrape, and very small people cheer. |
 | 15 | Wide air. The larks and the tune of home, for two seconds. One ruled line, one crack of card, and the whole valley folds, large and dry, then smaller and faster until nothing is left. |
-| 16 | Points, waves, surfaces, a breath, a presence. The great eye blinks, a lid more felt than heard; the Marotte stands in it, and her bell rings once in the dark. The tune in whole-number ratios, from the moment the Compass leaves his hand to the click on the ring. One full stop. |
+| 16 | Points, waves, surfaces, a breath, a presence. The great eye blinks, a lid more felt than heard; the Marotte stands in it, and her bell rings once in the dark; for a second and a half nothing else, until his hand opens. The tune in whole-number ratios, from the moment the Compass leaves his hand to the click on the ring. One full stop. |
 | 17 | A breath of air. The crown goes into the hole and never lands. One small bell. |
 | 18 | A hand in a hand, and three corks, one by one; then all of them at once. Twenty pricks of a needle, three groans, a twang; an awkward silence with a cough. The empty picture echoes. He laughs the laugh of 04, clean this time, and at 16.8 the band comes back and plays the tune to its last note, on the daisy (25.7). |
 | 19 | One thin high tone, squeezed shut by a snail. Pages, boards, clasps, a puff. In the dark, one bell. |
@@ -43,6 +43,7 @@ They are protected in the cue tables: a `mute` cue stops everything, echoes incl
 | 0:23.7 | 02 at 15.2 | his hurt face | 0.9 s | a far spade, wind | -35 dB |
 | 0:30.6 | 03 at 3.06 | every eye in the wood is shut | 0.3 s | nearly nothing | -88 dB |
 | 0:46.1 | 04 at 8.13 | the touch | 0.46 s | nothing | -97 dB |
+| 0:57.2 | 04 at 19.25 | the painted child is grey | 0.7 s | one very small movement | -45 dB |
 | 1:46.6 | 07 at 13.25 | the open hand; the tune stops | 0.5 s | nearly nothing | -52 dB |
 | 1:59.0 | 08 at 6.6 | the city stops for the gilding | 3 s | single small sounds, nothing between them | -25 dB |
 | 2:21.4 | 09 at 12.02 | the ring closes | 0.95 s | nothing | -87 dB |
@@ -51,14 +52,14 @@ They are protected in the cue tables: a `mute` cue stops everything, echoes incl
 | 3:20.0 | 12 at 13.1 | all the gods are blank paper | 0.6 s | nothing | below -100 dB |
 | 3:24.8 | 12 at 17.95 | before the arms open | 0.7 s | nothing | below -100 dB |
 | 3:48.2 | 13 at 16.34 | he is alone inside his circle | 0.5 s | nothing | below -100 dB |
-| 4:07.6 | 14 at 13.75 | the giant puts its head on one side and looks | 0.3 s | the last of the grinding, far away | -48 dB |
+| 4:07.6 | 14 at 13.75 | the giant puts its head on one side and looks | 0.3 s | the last of the grinding, far away | -47 dB |
 | 4:25.1 | 15 at 13.2 | one breath before the valley folds for the last time | 0.7 s | thin air | -46 dB |
 | 4:41.3 | 16 at 11.4 | before the Geometer | 0.2 s | nothing | below -100 dB |
-| 4:51.9 | 16 at 22 | the Marotte in the great eye | 0.7 s | only her bell, dying away | -28 dB |
+| 4:52.6 | 16 at 22.7 | he looks at the Marotte in the great eye, and decides | 0.75 s | nothing; before it only her bell (21.9) and one breath | -59 dB |
 | 4:58.2 | 16 at 28.3 | everything goes | 0.85 s | nothing | below -100 dB |
 | 5:12.1 | 17 at 12.75 | the crown falls and never lands | 2.2 s | a breath of air, so that it does not sound like a fault | -49 dB |
-| 5:37.3 | 18 at 8.9 | the seam holds | 0.45 s | nearly nothing | -52 dB |
-| 6:03.7 | 19 at 5.35 | he sits still | 0.35 s | the room | -42 dB |
+| 5:37.3 | 18 at 8.9 | the seam holds | 0.45 s | nearly nothing | -51 dB |
+| 6:03.7 | 19 at 5.35 | he sits still | 0.35 s | the room | -32 dB |
 
 ## Measurements
 <!-- measured start -->
@@ -67,37 +68,37 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | | |
 |---|---|
 | Loudness of the whole film | -16.0 LUFS |
-| True peak | -2.90 dBTP, and -2.50 dBTP after AAC encoding |
-| Music, while sounding | -17.9 LUFS |
-| Effects, while sounding | -18.8 LUFS |
-| Beds, while sounding | -30.2 LUFS |
-| Cues | 1433, none failed |
+| True peak | -2.16 dBTP, and -2.07 dBTP after AAC encoding |
+| Music, while sounding | -18.1 LUFS |
+| Effects, while sounding | -18.9 LUFS |
+| Beds, while sounding | -30.3 LUFS |
+| Cues | 1440, none failed |
 | Unplanned holes | none |
 <!-- measured end -->
 
 ### Is it in time?
 Three checks, because nobody here can hear.
 1. **Table against picture.** The times in the tables come from the builders' lists, compared with strips of frames, and with the strongest change in the picture around every named hit.
-2. **Mix against table.** `audio/sync.py` looks for the waveform of every named hit in the finished mix. 431 hits: 387 found, 377 of them within 60 ms, half within 5 ms; 10 further off; 44 uncertain. The ones further off are seven by nature (paper that lifts or gathers about 0.15 s before the moment that counts, in 15 and 19) and four wrong matches with a neighbour that sounds the same (04, 07, 14). Uncertain means that the same sound comes again within 0.4 s, or is a steady tone, or is covered by something louder; those hits are not proved. The test itself was tested (`--control`): looking 0.1 or 0.2 s beside the right place it passes only 2 to 8 hits instead of 377.
-3. **Mix against everything.** The strongest attacks of each scene, found in the finished mix without looking at the tables, were compared with the named events. 145 of 190 lie within 60 ms of a named event. The others are mostly steps, drums and pages, which are in the tables but have no name.
+2. **Mix against table.** `audio/sync.py` looks for the waveform of every named hit in the finished mix. 436 hits: 393 found, 382 of them within 60 ms, half within 5 ms; 11 further off; 43 uncertain. The ones further off are seven by nature (paper that lifts or gathers about 0.15 s before the moment that counts, in 15 and 19) and four wrong matches with a neighbour that sounds the same (04, 07, 14). Uncertain means that the same sound comes again within 0.4 s, or is a steady tone, or is covered by something louder; those hits are not proved. The test itself was tested (`--control`): looking 0.1 or 0.2 s beside the right place it passes only 1 to 8 hits instead of 382.
+3. **Mix against everything.** The strongest attacks of each scene, found in the finished mix without looking at the tables, were compared with the named events. 143 of 190 lie within 60 ms of a named event. The others are mostly steps, drums and pages, which are in the tables but have no name.
 
 These tests say when a sound happens. They do not say that it is the right sound.
 
 ## What a person should listen to first
 Ten moments, in the order of how much the film needs them. The times are film times.
 
-1. **4:51.8** (16 at 21.9). The great eye blinks, and the Marotte stands in it: one small dry bell, alone, for almost a second. It is the reason why he gives the Compass away. The most important second of the soundtrack: do you feel it, or only hear a bell?
+1. **4:51.8** (16 at 21.9). The great eye blinks, and the Marotte stands in it: one small dry bell, and then a second and a half of nothing until his hand opens (23.5). It is the reason why he gives the Compass away. The most important second of the soundtrack: do you feel it, or only hear a bell?
 2. **5:10.8** (17 at 11.4). The crown goes into the hole and never lands; more than two seconds of almost nothing; at 15.0 the small bell. Is the silence long enough to hurt, and does it sound meant, not broken?
 3. **0:21.5** (02 at 13). His best trick, a proud jingle, then nothing; two boots turn away, a book claps up, and the spade goes on. Sad and a little funny?
 4. **4:18.6** (15 at 6.7). The ruled line becomes a fold. The paper is real, cut and speeded up. Large and dry, or a packet of crisps?
 5. **4:03.9** (14 at 10). The gold ring on the giant's nail: measuring, a snap, six dry strokes that climb, one ping at 11.5. Is it a small wonder, or a ticking clock? And at 13.1, after all that weight, one tiny scrape: do people laugh?
 6. **5:29.4** (18 at 1). The rescue, twenty pricks of a needle, the last stitch at 6.75; then at 16.8 the band comes back and plays the tune to its end (25.7, he smells the daisy). Is it joy, or too much at once?
 7. **3:19.4** (12 at 12.5). The ring runs out and every god turns to paper; silence; at 20.0 the gong and a choir that opens like a fan. It must be awe, not a horror film.
-8. **0:46.1** (04 at 8.1). The touch: half a second of nothing, one deep breath, and at 11.3 the circle closes. Glass and light, or an organ exercise?
-9. **2:41.4** (10 at 9). One clear voice against the whole flood, the tug of war, the smack, and she sings on. Is the scene a feast, or noise?
-10. **3:32.4** (13 at 0.5). Dufay after the filter that removes the words, the calm centre. Still beautiful? Any word left?
+8. **0:56.5** (04 at 18.5). The ring runs over the painted child: groan, thud, two scrapes, a small voice that goes out, then almost nothing for most of a second, and the village band. Does it hurt before the band wipes it away, or is it too short to notice?
+9. **0:46.1** (04 at 8.1). The touch: half a second of nothing, one deep breath, and at 11.3 the circle closes. Glass and light, or an organ exercise?
+10. **2:41.4** (10 at 9). One clear voice against the whole flood, the tug of war, the smack, and she sings on. Is the scene a feast, or noise?
 
-And two things everywhere: **words** (the filter that takes them out of the singers was measured, not heard; if one survives, replace that cue with `syn:hum`), and **low notes** (the deepest sounds in 09, 12 and 14 will not exist on a laptop).
+And two things everywhere: **words** (the filter that takes them out of the singers was measured, not heard; if one survives, replace that cue with `syn:hum`; start with the singers of 13, at 3:32), and **low notes** (the deepest sounds in 09, 12 and 14 will not exist on a laptop).
 
 ## Known weak spots
 - **Nobody has heard it.** Every choice was made from measurements and from what the recordings are known to be.

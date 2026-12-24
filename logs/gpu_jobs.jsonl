@@ -1171,3 +1171,8 @@
 {"at": "09:41:59", "label": "s18_newcode frames", "wait": 4.1, "run": 5.0, "setup": 4.2}
 {"at": "09:42:04", "label": "s18_oldcode frames", "wait": 9.2, "run": 4.8, "setup": 4.0}
 {"at": "09:42:20", "label": "s11 final", "wait": 0.0, "run": 16.2, "setup": 1.9}
+{"at": "09:42:47", "label": "s02 final", "wait": 175.2, "run": 26.9, "setup": 2.6}
+{"at": "09:43:42", "label": "s06 final", "wait": 154.1, "run": 55.1, "setup": 1.2}
+{"at": "09:44:43", "label": "s19 final", "wait": 17.5, "run": 60.2, "setup": 5.8}
+{"at": "09:44:51", "label": "s06_green frames", "wait": 3.6, "run": 8.7, "setup": 1.2}
+{"at": "09:45:56", "label": "s06 final", "wait": 0.0, "run": 53.7, "setup": 1.1}
