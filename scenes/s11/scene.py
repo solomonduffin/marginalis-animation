@@ -35,7 +35,7 @@ WA,WA2=(58,-112,1.22),(64,-120,1.26)      # the shot in which he gives the order
 CAM=[(0,(-440,142,1.42)),(1.1,(-440,142,1.42)),(1.875,(-470,168,1.74)),(3.0,(-462,166,1.84)),(3.75,(-386,72,1.55)),(4.35,(-384,62,1.55)),(5.15,(-545,-140,1.88)),(7.5,(-574,-158,2.04)),(7.95,(-574,-158,2.06)),(8.6,(570,154,1.66)),(12.0,(580,163,1.90)),(12.72,WA),(13.25,WA2),(13.251,(-70,26,1.10)),(13.9,(-78,26,1.11)),(16.75,(0,0,1.)),(17,(0,0,1.))]
 def cam(t): return keys(t,CAM,smoother)
 FOC=[(0,(-60,110,560)),(1.2,(-120,130,560)),(1.7,(-440,235,330)),(3.1,(-420,220,330)),(3.7,(-170,60,470)),(4.4,(-170,60,500)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,195,430)),(11.7,(590,195,430)),(12.4,(40,-60,900)),(12.75,(40,-60,900)),(13.05,(50,330,330)),(13.3,(40,330,330)),(14.1,(-90,300,330)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
-LIT=[(0,0),(.5,.2),(1.6,1),(11.9,1),(12.2,1),(13.25,1),(13.251,.8),(14.0,.7),(14.6,0),(17,0)]
+LIT=[(0,0),(.5,.2),(1.6,1),(11.9,1),(12.2,.88),(13.25,.92),(13.251,.8),(14.0,.7),(14.6,0),(17,0)]
 def FX(t,near=1.,**k):
     """near 0..1: how black it goes when the sun stands behind it"""
     d=dusk(t); return dict(flat=d*(.55+.40*near),flatcol=(.24-.17*near,.065-.035*near,.10-.045*near),**k)
@@ -191,7 +191,7 @@ def missiles(S,t):
         if u<0 or (i==1 and p>=7.125): continue
         x0,y0=crew_solve(S,i,t0)
         if i==1: tx,ty=S.eyetop
-        if u<1: x,y=lerp(x0,tx,u),lerp(y0,ty,u*u if i!=1 else u)-(60 if i!=1 else 74)*sin(pi*u); ro=-24+(460*u if i!=1 else 379*u)
+        if u<1: x,y=lerp(x0,tx,u),lerp(y0,ty,u*u if i!=1 else u)-(74 if i==1 else 165 if i==2 else 60)*sin(pi*u); ro=-24+(460*u if i!=1 else 379*u)
         else: v=p-t0-.5; x,y=tx-60*min(v,.7),min(240+8*i,ty-80*v+560*v*v); ro=436+70*min(v,1)
         S.sprite(K+h+'.png',x,y,w=w,rot=ro,**sh)
     if p>=7.125: x,y=S.snail.point(S.M_snail,'eyeL',20,20); S.sprite(K+'hat_straw.png',x,y+3,w=104,rot=-5+4*sin(p*5),anchor=(.5,.74),z=235,edge=.85,**FX(t,.95,shadow=.35,shadow_blur=6,shadow_off=(3,4)))   # the straw hat stays on
@@ -401,6 +401,7 @@ def eyes(S,t):
         a=q-(WAVE0+.125*int(clamp((math.hypot(x+196,y+300)-150)/150,0,5))) if R>=9 else -9.; f=FX(t,.95); e1=15.42+(i*7%18)*.019; e2=15.94+.078*SHUT[i]; again=e1<=R<e2+.085
         if i in(12,17,18) and R>=9: a=-9. if R<CUT0 else 9.      # the house of the insert keeps its two eyes open until he commands it to look
         k=1. if a<-.13 else .46 if a<0 else 0.
+        if 11.<R<CUT0 and a<0: f=dict(f,bright=1.+.45*clamp((R-11.)/.6))      # in the shadow of the order the open eyes stay bright
         if again: f=dict(emit=.55*d,bright=1-.1*d,tint=(1,lerp(1,.62,d),lerp(1,.30,d))); k=.46 if R<e1+.07 or R>=e2 else 1.
         if i in(4,5) and R<CROWD_OUT: continue      # the women stand before this house
         S.points([[x,y]],[[w*1.25,w*.95]],(.05,.02,.03,.8*(1-d)),z=z)

@@ -1626,13 +1626,29 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s16/0535_q_s16.jpg)
 
-**05:36  s16.** The giving, last round: the Compass stands on his open hand, the engraved lines circle the eye
+**05:36  s16.** The giving as it was at 05:29, before the Marotte came into the eye: the Compass stands on his open hand, the engraved lines circle the eye
 
 ![](s16/0536_z_give.jpg)
 
 **05:36  s14.** Scene 14: he draws a small sun on the giant's nail and it stays
 
 ![](s14/0536_ring.jpg)
+
+**05:37  s17.** s17: final version 11
+
+[watch the clip](s17/0537_final.mp4)
+
+**05:38  s17.** Scene 17: the hug, cheek to cheek
+
+![](s17/0538_q17.jpg)
+
+**05:38  s14.** s14: final version 13
+
+[watch the clip](s14/0538_final.mp4)
+
+**05:38  s17.** The embrace, before and after: from holding a pole to holding a friend
+
+![](s17/0538_before_after_hug.jpg)
 
 ## 2026-12-24 23:00
 

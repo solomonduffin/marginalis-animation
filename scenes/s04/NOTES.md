@@ -1,5 +1,13 @@
 # s04 THE RELIC, 20 s
 
+## After blind critic round 1, 24 December, 05:29 (holds over everything below)
+- **The last shot is new (17.5-20), cause and effect in one view, near.** 17.5 the ring he has worn since it was drawn (full size), the painted child on the wall just outside it, the violet star low at the right edge, still there from the face shot. 18.0-18.375 four squeezes, the ring is at 78 percent, the star goes out at 18.25. 18.5 he curls up; 18.5-18.875 he pushes and the line crawls to the child, which holds it with both hands (18.5-18.75; a spark at its hands); 18.875 he breaks out like a star, the ring springs over the child. Inside the line the child has no colour: `INSIDE` masks a bone-grey copy of it over the dark. 19.0-19.125 flower and cat reach after it, too late; 19.375 its arms fall, it looks up at him, he looks away. 18.95-19.83 the camera goes back to the frame that scene 05 starts with (ring centre (0,-40), radius 330, plain FLOAT).
+- `ending(p)` holds his poses, `tight(t)` the ring, `game(t)` the painted ones, `FEND` their places in this shot (the child is a third larger), `visitor()` the star in the room.
+- **The face (13.875-17.5):** three bodies instead of one: wonder upright; 15.625 he hunches forward over it, open hand bent in; 16.5 he shrinks back from the violet star, open hand before him. The fist is further from his head, so cock, hinge and fist are three things.
+- **The star comes first:** 16.375 it unfolds and wipes off the grin, 16.65 its light reaches his cheek, both stay until the cut at 17.5; the eye stays on it.
+- Chips of stone are seen only from the moment they break off (no more rubble in the air at 1.5-6.4). No glints of water after the touch. The floor shot fades into the dark at the left edge.
+- Old version: out/versions/s04_r1_0529.
+
 ## Last round, 24 December, 04:35 to 05:10 (holds over older lines below)
 - **One pair of arms in the whole scene.** Close shots (motley2, motley2s, motley2g): bake_arm.py, the fist of the card painter with a wrist, growing out of the forearm sleeve with the rope cuff. Wide shots (motley_w): the same drawings, bake_wide.py, with the dark ink edge the small figure has. Lengths and angles are those of the shared rig of 01:24, so FLOAT in the last frame is FLOAT in s05 (fist 3 to 4 px further out). The gold cuff that read as letters is gone everywhere.
 - Order of the bakes: bake_touch, bake_clutch, bake_eyes, bake_arm, bake_wide, bake_wear. bake_fist.py is no longer used.
@@ -100,5 +108,13 @@
 - 12.625 to 12.75: the stick is small in one shot and huge in the next.
 - At 11.1 and 12.0 the compass stands upright for one pose.
 - Old versions: out/versions/s04_last0 (04:36, video of 01:04 and the code as found), out/versions/s04_r3 (00:10, before the shadows and the raised blue arm), out/versions/s04_r1, out/versions/s04_dir2 (21 s, video and code).
+- The rows of the table from 16.625 on are changed by the lines below.
 
-MOVED: none. All times in the table of sound cues are as before.
+MOVED: 16.625 -> 16.375, the violet star unfolds (its smooth reversed sound starts)
+MOVED: 17.425 -> 18.25, the star goes out (seen in the wide shot too; if its sound must stay short, let it fade after 17.5)
+MOVED: 17.5 (eye rolls back) -> no longer happens, take that click out
+MOVED: 17.75 -> 17.5, cut to the last shot
+MOVED: 18.375-18.75 four scrapes as they hide -> 18.625 one scrape (the leaf hides)
+NEW: 18.5-18.875 he strains, the ring crawls outward: low metal groan rising; two small painted hands scrape on it
+SAME: 18.0, 18.125, 18.25, 18.375 four wrenches; 18.875 the ring springs out (now the strongest hit of the shot: give it a thud and let one voice of the chord go out with the child's colour at 18.95)
+MOVED: 19.0-19.375 four scrapes as they peep -> 19.0 and 19.125 two dry scrapes, flower and cat reach after the child

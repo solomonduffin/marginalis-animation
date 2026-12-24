@@ -1,4 +1,4 @@
-# s08 THE CITY OF EYES (17.0 s, last round, 24 December 04:36-05:10)
+# s08 THE CITY OF EYES (17.0 s, last round, 24 December 04:36-05:10; hands and mirror 05:20-05:45)
 
 ## What happens
 - 0.00-0.62 The Marotte falls on from the last frame of s07: frame 0 has the same angle (-126 deg) and place, the red-brown streaks go on at y=327-1760 t. The city comes up through them from 0.1 on and is clear at 0.34. No second dissolve.
@@ -13,12 +13,14 @@
 - 8.375-8.875 he goes on straining: head back, mouth open, the daisy as far away as his arm goes; 8.75 only his head can still move; then the last blink.
 - **The witnesses, 6.6-9.6: five, all different, air between them** (table WT in scene.py, poses WIT in bake_folk.py), left to right: a man in green shades his eyes; a man in a red hood starts back, palms out (not me); a woman, hand to her cheek; a fair young man stares at his own hands (is it on me too?); a soldier marks time, at 7.875 sees it and stops dead, at 9.0 is a soldier again. From 8.875-9.0 the others are sad and look down. The gold light lies on the side that faces him and grows with the gold. The dark crowd behind them runs off (7.25-8.3).
 - 9.25-10.0 one petal falls, larger, and the daisy keeps the gap (also in the window shot). 9.625 the march goes on round him.
-- 10.0 CUT, the palace window from outside, closer than before: the Fool waves to his people. 10.25 he looks down: the golden man with his living daisy. **10.5-11.0 his smile drops**, 10.625 hand at his throat. 11.0 he turns AWAY and walks in; the camera follows through the arch (11.0-11.75).
-- **11.75 CUT (new), close: his head on the left, the mirror on the right.** There he still has a face. 12.0 hand up, 12.125 on his cheek; 12.125-12.375 the face in the glass goes out. 12.5 shock, recoils; 12.875-13.125 feels his own cheek: is it there? **13.25 the ring lights up in the hole; 13.375 he looks; from 13.25 its gold creeps over him; 13.5 it is in his eyes; only then, 13.75, he smiles.** 14.0 blinks, 14.125 the Compass is up between him and the glass, held to 14.8.
+- 10.0 CUT, the palace window from outside, closer than before: the Fool waves to his people. 10.25 he looks down: the golden man with his living daisy. **10.5-11.0 his smile drops**, 10.625 hand on his heart, 10.875 shuts his eyes and leans the other way. 11.0 one narrow pose (the paper turns on its edge), 11.125 he has turned AWAY and walks in; the camera follows through the arch (11.04-11.75). His reflection walks into the glass from its edge, 11.375-11.625.
+- **11.75 CUT (new), close: his head on the left, the mirror on the right.** There he still has a face. 12.0 hand up, 12.125 on his cheek; 12.125-12.375 the face in the glass goes out. 12.5 shock, recoils; 12.875-13.125 feels his own cheek: is it there? **13.25 the ring lights up in the hole; 13.375 he looks; from 13.25 its gold creeps over him; 13.5 it is in his eyes; only then, 13.75, he smiles.** **The Compass: 13.875 the open hand sinks, his golden eyes go down; 14.0 the points come up from the bottom edge, 14.125 the hinge, 14.25 the fist, too high, 14.375 it settles, 14.5 the legs spring open, 14.625 as wide as the ring in the glass (132 px): he takes its measure.** Held to the end of the shot.
 - 14.4-16.7 push into the ring; it blinks once (15.35-15.84). 16.7-17.0 gold ring, centre, radius 300, on black = first frame of s09.
 
 ## How people are made
 bake_folk.py makes every pose of every person into one finished drawing (assets/cut/s08/bk) with a thin old edge. The man in blue has painted faces (down, shut, look, dread, last, lift). **The king is no longer a baked drawing: he is the shared Fool puppet, live, with his real forearms** (window, hall, mirror, reflection). arms() in scene.py puts a hand or fist where it should be (measured from his face); kingAt() places him by his face. The k_* and m_* pictures in bk/ are not used any more; the golden colossus is baked from the same puppet (colossus(), new arms). cuff() lays plain gold over the zigzag of his cuffs, because at small size it looks like the letters W A V (true for the shared rig in every scene). The hole in the glass opens from the middle of the face; no dark veil over a face. Gold (`gold()`) keeps the brush strokes. Contact sheet: look_bk.py. bake_r2.py: roof, palace wall and arch, mirror, lids. bake_r3.py: banner without the gap that looked like a crescent, the near tower with cut stones and hatching, the pale line taken off the citizens' feet (run it again after `bake_folk.py crowd`). bake_r5.py: feet of the red-hooded man. bake_r4.py: the daisy with a whole stem (flower2, flower_g cut at the ground, flower_h with one petal gone; the old flower.png is untouched because s18 uses it), tuft and crack, gilded rays, the hole in the mirror face. glow() in bake_folk.py makes the gold light (`*_r.png`). clean() and trim() take the old paper off crown, crest and tassels.
+
+**bake_hold.py (05:20): his hands in the close shot are the card painter's own.** The fist that closes round the handle: King of Tethers; gathered sleeve and gold cuff: Knave of Tethers; gilt knob: King of Horns; open hand: the shared cut from s13. It also writes the Compass without the steps in its arc, golden eyes that look down, eyes, brows and mouths with the grain and the wavering line of the painted skin (hold/face), and the forearm he has in the window and the hall (hold/foreLo.png). kingAt() places them; the elbows are always below the picture, so nothing is pinned to his chest any more. Keys in CL: L, Lr (open hand), hold (Compass). bake_r2.py window(): the wall beside the arch is the woodcut at its own size (0.84, was 1.42); the old picture is out/versions/s08_r1_0520/window2.png. Run single parts as `bake_r2.py window`.
 
 ## Sources (all "use":"film")
 | name | used for | licence |
@@ -30,6 +32,7 @@ bake_folk.py makes every pose of every person into one finished drawing (assets/
 | mantle_cope_red_gold | the hanging, the litter cloth, the banners | CC0 |
 | gold_worn_luke | the gold leaf wall, the leaf on the statues | CC0 |
 | palace_getty_samson | the red columns | CC0 |
+| cloisters_king_tethers, cloisters_knave_tethers, cloisters_king_horns | his fist, sleeves, cuffs, the knob of the Compass | CC0 |
 
 Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hats (read only). Drawn by script: the eyes, rope, chequer floor, the fool's-cap roof, the stones of the arch.
 
@@ -38,7 +41,8 @@ Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hat
 - The brimmed hat with a knob is gone from the crowd (it could be read as a Jewish hat). Most wear a two-horned fool's cap, fitted to each skull and worn like the heads; helmets and hoods wear none.
 - "Nobody turns" of the script is changed: the near ones do see it, start back, then look away. That is worse.
 - The old man with turban and open book is out of this scene (he could be read as a scholar with scripture, mocked).
-- The Compass hangs in the hall (upright with wide legs it looked like a capital A). At 14.0-15.3 he holds it up, nearly shut and leaning, with its arc in the clear.
+- The Compass hangs in the hall (upright with wide legs it looked like a capital A). From 14.0 he holds it up by a short gold handle, points up, like a sceptre. The handle exists only in this shot.
+- Five bearers in front instead of eight, five different men with air between them; calm dark air behind the head of the colossus.
 - From 3.0 s about half of the windows close again, so that the man in blue can be found.
 - The mirror is dark while the Fool stands at the window.
 - The daisy is not gilded, so s18 can let him finish smelling it. **New end pose:** upright, daisy held out to the right at arm's length: bk/poet_hold.png, gold bk/poet_hold_g.png (copy with the daisy: out/handover/s08_poet_gold.png).
@@ -53,8 +57,11 @@ scene.py · bake_folk.py, bake_r2.py, bake_r3.py, look_bk.py · eyes_table.py, w
 - The man in green touches the tower's edge at 7.4-8.8 (the camera moves in less than before, so all five stay in the picture). At 6.9-7.3 the rays pass over the hands of the man in the red hood.
 - His right foot slides about 30 px in the failed step (7.625).
 - The king walks in with a rocking robe, not with steps (1 s, his feet leave the frame at the bottom).
-- In the shock (12.5-12.75) his elbow lies over the edge of the mirror frame.
+- In the window (10.0-11.0) the fist that holds the Compass is still the small shared one.
+- His nose and beard are the shared face of the whole film; a critic warned that nose, beard and gold together can recall an old hostile caricature. That can only be changed for all scenes at once.
 - The gold man is still a recoloured drawing. The wide shot (2-5 s) is the old staging; eyes repeat.
 - City lines are still thicker and softer than the figures in the close shots.
 
-No event moved. One new picture cut at 11.75, on the old sound cue "the hall: no room tone". New for the sound: the soldier's boots pause 7.875-9.0.
+One new picture cut at 11.75, on the old sound cue "the hall: no room tone". New for the sound: the soldier's boots pause 7.875-9.0; 14.5 one small metal click (the Compass opens).
+
+MOVED: 14.125 -> 14.25, the Compass is up (new: 14.5 it springs open)

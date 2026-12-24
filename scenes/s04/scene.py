@@ -452,6 +452,7 @@ def floor_shot(S,t):
     for k in K:
         if p>=k[0]-1e-6: v=k
     _,x,y,r=v; S.camera(); S.points([[x+420,520],[x+300,505]],[[1500,120],[900,60]],[(0,.01,.01,.8),(0,.01,.01,.8)],screen=True)
+    S.shader('vec4 image(vec2 p){ float n=fbm(p*vec2(5.,3.)+2.); return vec4(.004,.010,.012,smoothstep(-1.38,-1.66,p.x+(n-.5)*.30)*.97); }',{})      # the floor sinks into the dark on the left, so that its end is not seen
     # it comes to rest with its neck on a broken stone, and its shadow lies under the stick
     for im_,c_,b_ in((S.block_c,(.22,.24,.20),'over'),(S.block_a,(.62,.40,.16),'add')): S.sprite(im_,-300,628,w=560,rot=-5,anchor=(.5,1),tint=c_,blend=b_,screen=True)
     n=11; near=pick(p,[(11.875,.15),(12.0,.9),(12.125,.4),(12.25,.95),(12.375,.7),(12.5,1.)]); S.points([[-250+i*62,428+i*13.4+26*(1-near)] for i in range(n)],[[190,58]]*n,[(0,.006,.006,.55*near)]*n,rot=12,screen=True); S.points([[-262,412]],[[330,84]],[(0,.006,.006,.85*near)],rot=14,screen=True)
@@ -463,9 +464,9 @@ def cpose(c):
     e=pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(16.125,'golddn1'),(16.25,'golddn2')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'up'),(15.875,'sad')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'flat'),(15.875,'wobble')])
     cr=pick(p,[(13,(0,0,0)),(13.25,(3,-8,10)),(13.5,(7,-18,22)),(13.625,(12,-30,38)),(14.0,(-20,5,20)),(14.125,(-36,8,34)),(14.25,(-21,5,20)),(14.375,(-26,6,25)),(15.0,(-32,7,30)),(15.75,(-20,5,20)),(15.875,(-8,2,8)),(16.0,(-14,3,13)),(16.875,(-22,5,21))]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.625,4),(15.75,7),(15.875,9),(16.0,8),(16.875,3)])
     # both arms go up beside the head: left upper arm, left forearm, right arm, shoulders up or down, torso
-    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(24,30,-22,-40,-13)),(15.125,(20,24,-18,-26,-11)),(15.625,(12,12,-10,-20,-6)),(15.75,(-4,-4,4,10,0)),(15.875,(-44,16,-6,74,-9)),(16.0,(-40,12,-3,60,-8)),(16.875,(-38,14,-5,56,-8))])
+    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(24,30,-22,-40,-13)),(15.125,(20,24,-18,-26,-11)),(15.625,(12,12,-10,-20,-6)),(15.75,(-4,-4,4,10,0)),(15.875,(-50,68,-6,60,-9)),(16.0,(-47,70,-3,46,-8)),(16.5,(-46,66,-5,50,-9))])
     # mad: he hunches over it; afraid: he shrinks away from the violet thing, his open hand before him
-    bo=pick(p,[(13,(0,0)),(14.125,(14,0)),(14.75,(6,0)),(15.0,(40,34)),(15.625,(24,20)),(15.75,(0,6)),(15.875,(-96,22)),(16.0,(-84,18)),(16.25,(-90,20))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
+    bo=pick(p,[(13,(0,0)),(14.125,(14,0)),(14.75,(6,0)),(15.0,(40,34)),(15.625,(24,20)),(15.75,(0,6)),(15.875,(-66,22)),(16.0,(-54,18)),(16.25,(-60,20))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
     j=1 if int(p*8)%2 else -1; d_={} if mad else dangle(p,.9 if p<15.75 else .35); d_.pop('tasB',0); fi=pick(p,[(13,0),(13.5,-9),(14.125,3),(14.375,-6),(14.5,3),(14.625,-7),(14.75,3),(15.0,-14),(15.75,0),(15.875,14),(16.0,9)])
     pose=add(dict(torso=-3+q[4],head=(hd+3,0,bo[1]),armL=CA[0]+q[0]+br,foreLh=CA[1]+q[1]+(5*j if mad else 0),armR=CB[0]+q[2]-br,foreRh=CB[1]-q[2]*.6,handRh=CB[2],h_compass=CB[3]+(9*j if mad else 0),root=(0,bo[0],q[3]*(.55 if q[3]<-40 else 1))),d_); pose['crest']=cr; pose['handLh']=(CA[2]+fi+(6*j if mad else 0),0,0,CA[3],1)
     return pose,{'eyes':e,'brows':b,'mouth':mo,'handLh':'open'},ml
@@ -485,8 +486,8 @@ def close(S,t):
     m0,m1,kc,_=scene_set(S,t,blurry=1.9,fpos=(0,0),only_back=True)
     S.shader('uniform float M; vec4 image(vec2 p){ float d=length(p-vec2(-1.5,-1.0)); return vec4(1.,.30,.05,M*.34*exp(-d*d*.75)); }',dict(M=float(ml)),blend='add')      # the fire lies on the wall first
     S.camera(zoom=1+.05*u,y=2)
-    S.shader('uniform float K; vec4 image(vec2 p){ float d=length(p-vec2(-.05,.0)); return vec4(.02,.012,.01,K*smoothstep(.2,1.9,d)+.18); }',dict(K=.6))
-    rx,ry,rr=RCL; rr=rr*(1-.045*ml)+2*sin(t*2); night(S,rx,ry,rr,.50); ring(S,rx,ry,rr,k=1.25+.45*ml,px=4.2,z=0,a0=.6)
+    S.shader('uniform float K; vec4 image(vec2 p){ float d=length(p-vec2(-.05,.0)); return vec4(.02,.012,.01,K*smoothstep(.2,1.9,d)+.09); }',dict(K=.58))
+    rx,ry,rr=RCL; rr=rr*(1-.045*ml)+2*sin(t*2); night(S,rx,ry,rr,.40); ring(S,rx,ry,rr,k=1.25+.45*ml,px=4.2,z=0,a0=.6)
     motes_close(S,t)
     hx,hy=CXY; tj=15. if ml>.7 else t; tint=tuple(lerp(a,b,.55*ml) for a,b in zip((1.12,.90,.62),(1.0,.66,.36))); kw=dict(pose=pose,swap=sw,seed=4,show=('compass','reach','grip')); gold=e.startswith('gold')
     M=S.fool3.draw(hx,hy,CH,t=tj,parts_fx={'eyes':dict(emit=(.30 if gold else 0)*(1+.5*ml))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.12,**kw)

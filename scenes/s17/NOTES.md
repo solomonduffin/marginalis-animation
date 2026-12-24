@@ -16,6 +16,7 @@ Before it: `out/versions/s17_r1_0518` (code, rigs, video). New file `build_dome.
 - **The hood** has a round crown when the crown is off (`others/dome.png`).
 - **The gold circle** no longer touches his hat: `vellum_gap.png` until 24.95, then it fades to `vellum.png` during the camera move (25.7). The last frame still has the whole circle, for s18.
 - The crown rocks on the edge of the hole (11.875 to 12.125) instead of hanging still.
+- MOVED: nothing. Every event is at its old time; first and last frame as before.
 
 ## The last round (24 Dec, 04:35): his real forearms
 - `build_arms.py` (new) puts the shared arms (pins, fitted sleeves, gold cuffs, closed and open hands, `rig.json` v3) into this scene's three rigs: seated `emb`, `sit`, and the turned view `turn`. In colour they are the shared pictures untouched. In bare ink they are the same shapes, drawn with this scene's own pen, because the shared outline is blotchy beside his face. All private arms, sleeves and fists (`aL_* aR_* armF armN armG armH`) are out of the rigs.

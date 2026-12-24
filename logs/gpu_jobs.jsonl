@@ -980,3 +980,5 @@
 {"at": "05:36:20", "label": "s18_r2 frames", "wait": 187.2, "run": 8.3, "setup": 6.5}
 {"at": "05:36:29", "label": "s14_ring frames", "wait": 3.6, "run": 8.9, "setup": 7.2}
 {"at": "05:36:39", "label": "s07 frames", "wait": 137.0, "run": 9.9, "setup": 8.8}
+{"at": "05:37:37", "label": "s17 final", "wait": 412.7, "run": 57.4, "setup": 3.4}
+{"at": "05:38:28", "label": "s14 final", "wait": 42.2, "run": 51.1, "setup": 7.3}

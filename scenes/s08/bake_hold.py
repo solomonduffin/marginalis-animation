@@ -87,9 +87,18 @@ _,yy_,xx_=best; q=l[yy_:yy_+150,xx_:xx_+150]; gr=(q/bl(q,14)); gr=np.vstack([np.
 P_=json.load(open('assets/cut/fool/motley/rig.json'))['parts']; FACE={}
 for part in('eyes','brows','mouth'):
     for k_,f in P_[part]['faces'].items():
-        if k_=='orig' or os.path.exists(O+'face/'+f) and False: continue
+        if k_=='orig' or 'gold' in f: continue      # the golden rings are perfect in every scene
         a=cv2.imread('assets/cut/fool/motley/'+f,-1).astype(np.float32)/255; h,w=a.shape[:2]; sd=len(k_)*7+len(part); pm=a.copy(); pm[...,:3]*=pm[...,3:]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); D=lambda s_:(noise(h,w,46,sd+s_)-.5)*11+(noise(h,w,15,sd+s_+1)-.5)*6
         pm=cv2.remap(pm,xx+D(1),yy+D(3),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT); al=pm[...,3]; c=pm[...,2::-1]/np.maximum(al,1e-3)[...,None]; G=np.tile(gr,(h//300+1,w//300+1))[:h,:w]; lu=lum(c); line=ss(.50,.30,lu); gold=ss(.25,.45,c[...,0]-c[...,2])*(1-line)
         c=c*(np.clip(G,.5,1.5)**1.25)[...,None]; c=c*(1-.55*line[...,None])+np.array([.31,.20,.14])*(.75+.5*noise(h,w,9,sd))[...,None]*.55*line[...,None]; c=c*(1-(.10*(1-gold)*(1-line))[...,None]*np.array([.2,.7,1.4])); thin=1-line*(.38*ss(.52,.80,noise(h,w,26,sd+5))+.28*ss(.55,.9,noise(h,w,8,sd+6))); al=al*thin
         cv2.imwrite(O+'face/'+f,(np.dstack([c[...,::-1],al]).clip(0,1)*255+.5).astype(np.uint8)); FACE.setdefault(part,{})[k_]='../../s08/hold/face/'+f
 json.dump(FACE,open(O+'face.json','w'))
+# ---- the same sleeve and open hand as one hanging forearm for his rig (window, hall, mirror from afar): 2x the pixels of foreL_open.png, same elbow (200,70), same cuff height
+def rgba(p): a=cv2.imread(p,-1).astype(np.float32)/255; a[...,:3]*=a[...,3:]; return a
+def put_(dst,src,M,m=None):
+    s=cv2.warpAffine(src,np.float32(M),(dst.shape[1],dst.shape[0]),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_CONSTANT); s=s if m is None else s*m[...,None]; return s+dst*(1-s[...,3:])
+def aff(tx,ty,rot,sx,sy,px,py): r=math.radians(rot); c_,s_=math.cos(r),math.sin(r); return [[c_*sx,-s_*sy,tx-(c_*sx*px-s_*sy*py)],[s_*sx,c_*sy,ty-(s_*sx*px+c_*sy*py)]]
+H,W=1440,840; D_=np.zeros((H,W,4),np.float32); yy,xx=np.mgrid[0:H,0:W].astype(np.float32); o_=J['open']; ang=math.degrees(math.atan2(o_['tip'][1]-o_['wrist'][1],o_['tip'][0]-o_['wrist'][0]))
+D_=put_(D_,rgba(O+'open.png'),aff(400,742,90-ang,.70,.70,*o_['wrist']))
+ex_,ey_,R0=400.,140.,96.; half=np.interp(yy,[140,560,752],[96,104,70]); cap_=np.where(yy<ey_,R0-np.hypot(xx-ex_,yy-ey_),half-np.abs(xx-ex_)); cm=np.where(yy>650,1.,ss(0,2,cap_)); ed=np.where(yy>650,0,ss(9,5,cap_)*ss(0,2,cap_)); sl=rgba(O+'sleeveL.png'); sl=put_(np.zeros_like(D_),sl,aff(400,752,-90,.95,.66,92,272),cm); sl[...,:3]=sl[...,:3]*(1-.8*ed[...,None])+np.array([.14,.10,.06])*.8*ed[...,None]*sl[...,3:]
+D_=sl+D_*(1-sl[...,3:]); D_[...,:3]/=np.maximum(D_[...,3:],1e-3); cv2.imwrite(O+'foreLo.png',(D_.clip(0,1)*255+.5).astype(np.uint8))

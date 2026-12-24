@@ -358,7 +358,7 @@ def against(S,t):
     ex=108+1400*(u-KNOCK); 
     if ex<1300: wave(S,p,grounded(S,p,[(S.elephant,ex,486,820,dict(pose=add(bwalk(p,2.4),dict(trunk=-6)),face='calm',seed=71,**WARM['elephant']))]),L,rm,.46,shk=.7,hm=S.hm,rw=8,off=(18,28),amb=(1.06,1.,.98))
     gust(S,t,(-420,-250),8,460,1900,84,(0,120),2.8,6); x,j,ro,sq,f=AG[n]; gy=496+(14 if 6<=n<=13 else 0); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+(-14 if ro>20 else 6),earL=.2*j-6+(16 if ro>20 else 0),earR=-.2*j+6-(16 if ro>20 else 0),thread=18*math.sin(p*7),head=(-.35*ro))
-    wave(S,p,[(S.mar,x,gy-j,770,dict(rot=ro,face=f,squash=sq,pose=q,seed=8))],L,None,0,rw=8,hm=S.hm,off=(16,24),drop=.42,amb=(1.10,1.03,.98))
+    wave(S,p,[(S.mar,x,gy-j,770,dict(rot=ro,face=f,squash=sq,pose=q,seed=8,sat=.84,contrast=.94))],L,None,0,rw=8,hm=S.hm,off=(16,24),drop=.42,amb=(1.10,1.03,.98))
     S.post.update(vig=.24,vcol=(.26,.22,.40),bloom=.34,paper=.26,sat=1.06)
 # ------------------------------------------------ 14.75 - 18: the border is eaten; the giant snail
 VP=[(1500,-300),(1200,-190),(900,-60),(560,-20),(200,-70),(-150,0),(-480,-40)]; VM=[(-1350,150),(-700,185),(0,130),(700,185),(1350,150)]

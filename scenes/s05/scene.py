@@ -159,7 +159,7 @@ def folk_state(i,t):
 def folk(S,t,rows=(0,999),z=0):
     L=[]
     for i,(w,x,y,h,f) in enumerate(FOLK):
-        if not rows[0]<=y<rows[1]: continue
+        if not rows[0]<=y<rows[1] or (w=='vil_astronomer' and t<TO): continue      # the man with the open book is gone from the miracles: nobody's belief is to be laughed at (in the last wide he kneels hidden behind the bearers, as scene 06 has him)
         a,fc,dl=folk_state(i,t); dx=0
         if t>=CUT and x<0: x=-985+(x+985)*.62           # they leave open ground to the left of the barrel, for the Marotte
         if 4.0<t<5.4 and abs(x)<700: dx=-26*(1 if x>0 else -1)*smooth((step(t)-4.)/.5)
@@ -227,16 +227,16 @@ def fool_state(t):
        (T1+1.375,'calm',dict(US),{'eyes':FW,'brows':'flat','mouth':'flat'},'breast'),(T1+1.625,'calm',dict(US),{'eyes':'closed','brows':'flat','mouth':'flat'},'breast'),(T1+1.75,'calm',dict(US,head=-14,torso=-4,crest=-16),{'eyes':'left','brows':'flat','mouth':'flat'},'breast'),        # us; a blink; the crown again
        (CR-.375,'curious',dict(head=-13,torso=-7,crest=-16),{'eyes':'left','brows':'up','mouth':'smirk'},'reach2'),(CR-.25,'delight',dict(armR=0,head=-14,torso=14,crest=-16),L,'lean'),(CR-.125,'power',dict(armR=0,head=-12,torso=3,crown=HI(-1000,-250,-8)),{'eyes':'left','mouth':'grin'},'take'),
        # 13.5 the crown is on, his hand still at its rim; 13.75 the hand goes to his breast: how he likes himself
-       (CR,'power',dict(BB,head=3,torso=1,root=(0,0,14),crest=UPC(10,-300),crown=(0,0,-190,k,k*.95)),{'eyes':'up','brows':'up','mouth':'smirk'},'set'),(CR+.125,'power',dict(BB,head=-2,torso=-2,crest=UPC(-4),crown=(0,0,-205,k,k)),{'mouth':'grin'},'set2'),
-       (CR+.25,'power',dict(BB,head=-5,torso=-6,crest=UPC(6),crown=(0,0,-205,k,k)),{'mouth':'grin'},'breast'),
+       (CR,'power',dict(BB,head=3,torso=1,root=(0,0,14),crest=UPC(4,-300),crown=(0,0,-50,k,k*.95)),{'eyes':'up','brows':'up','mouth':'smirk'},'set'),(CR+.125,'power',dict(BB,head=-2,torso=-2,crest=UPC(-6,-330),crown=(0,0,-66,k,k)),{'mouth':'grin'},'set2'),
+       (CR+.25,'power',dict(BB,head=-5,torso=-6,crest=UPC(2,-330),crown=(0,0,-66,k,k)),{'mouth':'grin'},'breast'),
        # it is too big: for a moment his own eyes are back, and doubt; it tips, slides to the brow, drops over his eyes
-       (CR+.5,'worry',dict(BB,head=-3,torso=-5,crest=UPC(8,-290),crown=(9,40,-150,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'breast'),(BL-.125,'shock',dict(BB,head=-4,torso=-6,crest=UPC(14,-150),crown=(15,50,120,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'breast'),
+       (CR+.5,'worry',dict(BB,head=-3,torso=-5,crest=UPC(8,-290),crown=(9,40,-20,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'breast'),(BL-.125,'shock',dict(BB,head=-4,torso=-6,crest=UPC(12,-120),crown=(15,50,190,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'breast'),
        (BL,'blink',dict(BB,head=9,torso=2,root=(0,0,7),crown=(3,8,500,k,k*.92)),{'mouth':'o'},'breast'),(BL+.125,'blink',dict(BB,head=2,torso=-3,**CB),{'mouth':'flat'},'breast'),
        # blind, he feels for the world with his empty hand: low, high; the fingers find the rim
        (BL+.375,'blink',dict(BB,head=-9,torso=-7,**CB),{'mouth':'wobble'},'low'),(BL+.5,'blink',dict(BB,head=-5,torso=-4,**CB),{'mouth':'o'},'high'),(BL+.625,'blink',dict(BB,head=-3,torso=-3,**CB),{'mouth':'flat'},'find'),
        # 15.0 they hook under it, he pushes with all his might; 15.125 up it goes
        (BL+.75,'blink',dict(BB,head=8,torso=3,root=(0,0,12),crown=(10,8,410,k,k)),{'mouth':'mad'},'hook'),
-       (UPP,'power',dict(BB,head=-3,torso=-3,crest=UPC(6,-230),crown=(-4,0,-110,1.25,1.25)),{'mouth':'grin'},'push')]
+       (UPP,'power',dict(BB,head=-3,torso=-3,crest=UPC(4,-310),crown=(-4,0,-40,1.25,1.25)),{'mouth':'grin'},'push')]
     if p>=TO+.2:
         f=dict(x=0,y=180,flip=True,pose=add(LAST,dangle(p,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'))      # scene 06 begins with exactly this
         if p<TO+.3: f['pose']['t_breast']=9+dangle(p,1.)['tasA']; f['show']+=('a_breast',); f['big']=True                     # in the first pose of the move he is still large: still the arm of the close-up
@@ -254,7 +254,7 @@ VPOSE=dict(armL=46,foreL=-88,armR=-128,foreR=10,head=9,torso=-8,h_compass=40,leg
 def frame(S,t):
     """13.5 to 15.8: clouds of the manna page left and right of the sun, near us; they part when we go back"""
     if not CR<=t<TO+OUT: return
-    u=smooth(clamp((t-TO)/OUT)); dm=dim(t); n=int(round((min(step(t),TO)-CR)*8)); fx=dict(screen=True,shadow=.45,shadow_blur=18,shadow_off=(8,14),bright=.80*(.72+.28*dm),sat=.62,contrast=1.1)
+    u=smooth(clamp((t-TO)/OUT)); dm=dim(t); n=int(round((min(step(t),TO)-CR)*8)); fx=dict(screen=True,shadow=.45,shadow_blur=18,shadow_off=(8,14),bright=1.0*(.72+.28*dm),sat=.8,contrast=1.1,tint=(1.05,1.,.95))
     for im,x,y,w,d,f,r in(('cloud1',-820,392,900,-1,False,-3),('cloud2',-905,120,560,-1,True,4),('cloud1',838,412,900,1,True,3),('cloud2',930,170,600,1,False,-4),('cloud0',-880,-505,900,-1,False,2),('cloud2',900,-500,720,1,True,0)):
         S.sprite(getattr(S,'p_'+im),x+d*(980*u+.7*n),y+(120 if y>0 else -160)*u,w=w,flip=f,rot=r,**fx)
 def fool(S,t):
@@ -263,17 +263,12 @@ def fool(S,t):
     if t>=CUT: ground(S,x,y+2,130,18,.5)
     if t>=7.49 and t<CUT:        # one shadow under each shoe
         M0=who.solve(x,y,520,f['pose'],f['flip'],seed=4,t=t); q=[who.point(M0,n,100,1170) for n in('shinL','shinR')]; g9=y+4; [ground(S,X,g9-(4 if i else 0),92,15,.75*clamp(1-(g9-Y-20)/60)) for i,(X,Y) in enumerate(q)]
-    b=3.2/cam(t)[2]**.7 if t<CR else 0.       # a paper edge like the villagers have: he stands clear of sky, sun and crowd
     k9={}
-    if t<CUT:           # his own colours, middle tones a breath darker; a thin ink edge parts him from disc, sky and cloud
-        gd=0. if t<GOLD[0][0] else pick(step(t),GOLD); k9=dict(bright=.95,contrast=1.05,edge=.9,**(dict(gild=gd) if gd else {}))
+    if t<CR:            # his own colours, middle tones a breath darker; a thin ink edge parts him from disc, sky and cloud
+        gd=0. if t<GOLD[0][0] else pick(step(t),GOLD); k9=dict(bright=.96,contrast=1.04,edge=.9,**(dict(gild=gd) if gd else {}))
         nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.1/cam(t)[2]**.5; dk=t<2.6
         for i in range(10): a=i*pi/5; who.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=(.10,.06,.045),shadow=(.62 if dk else .42) if i==2 else 0.,shadow_blur=13 if dk else 9,shadow_off=(17,20) if dk else (5,8),edge=0.)
         return who.draw(x,y,520,t=t,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']),**k9)
-    if t<CUT+.75: gd=pick(step(t),GOLD); kw.update(gild=gd) if gd else None
-    if b>.2:
-        for i in range(10): a=i*pi/5; who.draw(x+b*cos(a),y+b*sin(a),520,t=t,**{**f,'hide':tuple(f.get('hide',()))+('h_compass',)},seed=4,flat=1.,flatcol=(.95,.90,.78),shadow=.42 if i==2 else 0.,shadow_blur=9,shadow_off=(5,8))
-        kw['shadow']=0.
     return who.draw(x,y,520,t=t,**f,**kw)
 # ---- miracle 2: bread ----
 LX,LY=0,196

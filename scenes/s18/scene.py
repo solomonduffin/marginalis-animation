@@ -11,6 +11,7 @@ from kit.outsider import outsider
 from kit.puppet import mat
 from skin import SKIN,Closing
 _a='vec4 pl=textureGrad(plate,u,dFdx(v)/vec2(2500.,1520.)*.76,dFdy(v)/vec2(2500.,1520.)*.76);'; assert _a in SKIN
+SKIN=SKIN.replace('c*=1.-.55*pk*exp(-dd*dd/60.); c*=1.-.16*pk*exp(-abs(dd)/30.);','{ float yt=smoothstep(ytop-6.,ytop+34.,w.y); c*=1.-.55*yt*pk*exp(-dd*dd/60.); c*=1.-.16*yt*pk*exp(-abs(dd)/30.); }').replace('uniform sampler2D plate','uniform float ytop; uniform sampler2D plate',1); assert 'ytop-6.' in SKIN          # above the first stitch the skin is whole
 _b='float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333));'; assert _b in SKIN; SKIN=SKIN.replace(_b,_b+' if(heal>0.) em=mix(em,dot(texture(plain,PU(w)+e/vec2(2500.,1520.)).rgb-texture(plain,PU(w)-e/vec2(2500.,1520.)).rgb,vec3(.333)),heal);')
 SKIN=SKIN.replace(_a,_a+' if(heal>0.) pl=mix(pl,textureGrad(plain,PU(w),dFdx(w)/vec2(2500.,1520.)*.76,dFdy(w)/vec2(2500.,1520.)*.76),heal);').replace('uniform sampler2D plate','uniform sampler2D plain; uniform float heal; uniform sampler2D plate',1)          # his torn lines and the gold trace of his circle fade while the skin heals; the healed skin lies at its own place, so it is not stretched beside the seam
 HX,HY,F=LY.HX,LY.HY,LY.F; DUR=30.; OLD=28.          # OLD: the length on the inner clock, see warp()
@@ -254,7 +255,7 @@ def drawcrowd(S,t,p,which,leave=None):
         if k in('sewer','stocking') and SNAP<=p<7.75: i=round((p-SNAP)*8); s=1 if k=='sewer' else -1; r=s*[20,26,-6,-14,-10,-4,0,0][min(7,i)]; x=(HX-86 if s>0 else HX+106)-s*[-14,-6,18,36,46,52,54,56][min(7,i)]; y=Y-[0,8,14,4,0,0,0,0][min(7,i)]
         if k in('sewer','stocking') and p>=7.75: s=1 if k=='sewer' else -1; x=(HX-142 if s>0 else HX+162)
         if 14.5<=p<LEAP and k in('rabbitA','rabbitB','whome','sewer','stocking'):          # the ones by the snail turn round and look up at him
-            q=dict(q,head=(15 if k in('rabbitA','rabbitB') else -14)+2*math.sin(p*5),earL=-12,earR=-8) if k in('rabbitA','rabbitB') else dict(q,head=-14); fl=1 if x<62 and k!='whome' else fl; y-=22*(p<14.625)
+            q=dict(q,head=-19+2*math.sin(p*5),earL=-12,earR=-8) if k in('rabbitA','rabbitB') else dict(q,head=-14); fl=0 if k=='whome' else fl; y-=22*(p<14.625)
         if k not in('green','halo') and 9.8<p<17.: x,y,r,sq=start(k,p,x,y,r,sq)
         C.M[k]=C.P[k].draw(x,y,W[3],t=t,pose=q,face=crowdface(k,p),flip=bool(fl),rot=r,squash=sq,seed=sum(map(ord,k))%97,jitter=.5,**fx)
 def start(k,p,x,y,r,sq):
@@ -293,7 +294,7 @@ def timing(S):
     near=lambda x,y: int(np.argmin(np.hypot(V.stem[:260,0]-x,V.stem[:260,1]-y)))
     S.hang=[(q,when(g[near(q[1],q[2])]/V.G)+.25) for q in S.mg.rows if -640<q[1]<330 and q[3]>0]      # what scene 19 hangs on the branch opens as the thread passes
 def skin(S,t,c,fig=None):
-    l=lightof(t); n=l['night']; C=S.C; u=dict(cam=(c[0],c[1]),zoom=c[2],WH=(float(S.w),float(S.h)),H=(HX,HY),F=F,plate=S.N.W.plate,plain=S.plain,heal=smooth(prog(t,SNAP,10.5)),sdf=S.N.W.sdf,sheet=S.vel,hasf=0,U=S.cl,night=n,tn=smooth(prog(t,1.0,3.2)),eg=1. if t>=4.5 else 0.,XL=C.xl,XR=C.xr,XC=C.xc,YA=C.ya,YB=C.yb,pool=tuple(map(float,l['pool'])),dark=tuple(l['dark']),warm=tuple(l['warm']),glow=tuple(map(float,l['glow'])) if t<9 else (0.,0.,1.,0.),relief=.9,far=.099*(1-smooth(prog(t,.4,2.))),gy=s17.GY,shk=1-smooth(prog(t,6.,8.5)))
+    l=lightof(t); n=l['night']; C=S.C; u=dict(cam=(c[0],c[1]),zoom=c[2],WH=(float(S.w),float(S.h)),H=(HX,HY),F=F,plate=S.N.W.plate,plain=S.plain,ytop=lerp(-900.,221-(221+243)*(1-.185),smooth(prog(t,SNAP+.25,9.))),heal=smooth(prog(t,SNAP,10.5)),sdf=S.N.W.sdf,sheet=S.vel,hasf=0,U=S.cl,night=n,tn=smooth(prog(t,1.0,3.2)),eg=1. if t>=4.5 else 0.,XL=C.xl,XR=C.xr,XC=C.xc,YA=C.ya,YB=C.yb,pool=tuple(map(float,l['pool'])),dark=tuple(l['dark']),warm=tuple(l['warm']),glow=tuple(map(float,l['glow'])) if t<9 else (0.,0.,1.,0.),relief=.9,far=.099*(1-smooth(prog(t,.4,2.))),gy=s17.GY,shk=1-smooth(prog(t,6.,8.5)))
     if fig is not None: u['fig']=fig['tex']; u['hasf']=1
     S.shader(SKIN,u)
 def draw(S,t):
@@ -392,7 +393,7 @@ def later(S,t,p,c):
         rows=[(q[0],q[1],q[2],q[3]+14*(1-u)*math.sin(p*20),q[4]*back_out(u),*q[5:]) for q,T0 in S.hang for u in[clamp((p-T0)/.5)] if u>0]
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
     if not seated and t>=WOB+2: choice(S,t,S.r)
-    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if step(S.tv)>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.,light=smooth(prog(t,27.4,27.95))); (S.mg.glow(t-OLD) if t>27.3 else None)          # the pinhole of scene 19 only starts to shine when we step back
+    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if step(S.tv)>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.,light=smooth(prog(t,27.4,27.95))); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
     m=marotte(S,S.tv,step(S.tv),S.cl); r_=step(S.r)
     if m and 14.5<=r_<LEAP: m=(m[0],m[1]-(26 if r_<14.625 else 0),m[2]+15,1.06 if r_<14.625 else 1.,'curious' if r_<15. else 'delight')          # she looks up at him
     if m and p<RUN: drawmar(S,t,p,m)
@@ -459,7 +460,10 @@ def seam(S):
     """the bit of thread from the last stitch to the foot of the vine. s17's units"""
     V=S.V; s=S.C.fwd(PRK[-1],S.cl); st=(V.stem[0]-[HX,HY])/F; e=(V.stem[7]-[HX,HY])/F; x1=max(s[0]+44,st[0]+16); thread(S,[s,(s[0]+(x1-s[0])*.62,s[1]+3),(x1,(s[1]+st[1])/2),(st[0]+2,st[1]+1),tuple(e)],width=10.5,shadow=.42,fray=False)          # one round loop, and the thread is the vine
 def vines(S,V,k):
-    V.draw(k,red=0.,glint=.40,shadow=.10,opacity=.86,sat=.84)
+    K_=PC_pagekit(S); old=K_['atlas']; K_['atlas']=S.tex('assets/cut/s18/atlas18.png')          # leafedge.py: no scissor edges
+    with S.group(keep=True) as gr: V.draw(k,red=0.,glint=.40,shadow=.10,sat=.86)
+    K_['atlas']=old
+    S.layer(gr,opacity=.87)          # as one sheet, so that no stem shows through a leaf
     from kit.page import _ribbons,_P
     g=k*V.G; red=900.; O=np.zeros(2)
     if g/V.G>.955:                                                       # the ring closes: the green end tapers and slips under the loop of the red thread

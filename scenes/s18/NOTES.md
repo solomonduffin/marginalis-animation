@@ -104,13 +104,15 @@ MOVED: picture cuts (no sound needed) at 18.5 and 20.0
 **The seam** (`pucker`, `Pull`): when the thread is pulled tight the seam also gets shorter from the top, so it ends below the golden line. Its foot is one round loop that runs on as the vine; the green end of the vine slips under that loop.
 **The pinhole** of scene 19 is not there before its light (29.3 s).
 **Table**: scene 19's own (`Margin.desk`).
+**Leaves**: assets/cut/s18/atlas18.png (leafedge.py) is the page kit's atlas with the straight scissor edges worn into a painted outline; only `vines()` uses it.
+**Scene 19 must be rendered again after this one**: it draws this page live (border, seam, people), otherwise the page changes at the cut.
 
 MOVED: 1.25 -> 1.25-1.875 the gong spirit, lifted out on his open hand (1.375 grip, 1.5 pull, 1.625-1.75 held up in the clear), hops over the hole 1.875, lands 2.75
 MOVED: 2.125 -> 1.875-2.5 the winged head with the halo (2.0 hand under it, 2.125 up, 2.25-2.375 held, wings open 2.25), flies 2.5
 MOVED: 1.0 -> 2.5 cat; 1.375 -> 2.625 cock; 1.5 -> 2.75 dog; 1.625 -> 2.625 second rabbit; 2.125 -> 2.75 giant; 1.75 -> 2.875 and 2.0 -> 2.875 two demons; 2.125 -> 3.0 and 1.875 -> 3.0 two more; 2.25 -> 2.875 second winged head: they tumble out together, one long cork-pop roll 2.5-3.1
 MOVED: 2.375-3.375 -> gone, the "second help" of the small green one; he comes out by himself 3.125
 MOVED: 1.55-3.2 -> 2.5-3.75 the polyhedron
-MOVED: 14.5 new: the two rabbits and the Marotte turn and look up at him (one soft hop), held to the leap at 15.625
+MOVED: 14.5 new: the two rabbits and the Marotte lift their heads and look up at him (one soft hop), held to the leap at 15.625
 MOVED: 20.375-21.25 -> gone, the cat in the leaf. Cut at 20.0 stays, now straight to the giant
 MOVED: 21.875/22.0/22.125 -> 20.875/21.0/21.125 giant's steps; 22.25 -> 21.25 jump; 22.375 -> 21.375 SITS; 22.5 -> 21.5 squeak; 22.75 -> 21.75 they land
 MOVED: 22.6 -> 21.6 the ring closes, chord; 22.85-23.85 -> 21.85-22.85 three hops of the Marotte
