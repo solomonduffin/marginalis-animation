@@ -43,3 +43,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:03** Scene 02, first 10 seconds, rendered final (240 frames, 1080p) 97 minutes before the limit. Sent to a blind critic against the Bening benchmark.
 
 **20:09** Blind critic, scene 02 round 1: story fully understood, picture loses to Bening (reads as an assembly; the dog is one frozen drawing; the joke is thrown away). Notes sent to the builder. The GPU queue had grown to 13 jobs with 3 to 4 minutes' wait because every job decoded its textures while holding the GPU: added a ready-made texture cache to the engine (19 times faster loading in a test, pixels identical in the loader test).
+
+**20:17** The shared cast is in: 90 jointed puppets (town, drolleries, heaven and hell, the wide world) and the living page. Audit: 109 scans named in code, all cleared for film use. Builders for the other eight scenes started (05 06 07 08 10 11 12 18), due 22:45. GPU queue rebuilt: tested with 14 competing processes and a deliberate crash, never two jobs at once; stills now go ahead of long 3D jobs, files are written after the GPU is released.

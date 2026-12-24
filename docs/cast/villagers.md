@@ -22,10 +22,10 @@ Every head has `calm` (the untouched painting), `happy`, `shock`, `scared`, `bli
 - `CHEER(P,p,height,ph)`, `POINT(P,p)`, `TREMBLE(P,p)`, `LOOKUP(P,p)`, `IDLE(P,p,ph)`, `WORK(P,p,'hod'|'mason'|'crank')`, `TIP_HAT(P,u)`.
 - `HAT_DROP(u)`: the hat of Order falls on a head: `P.draw(...,pose={**IDLE(P,p),'order_hat':HAT_DROP(u)},show=('order',))`. `show=('order',)` hides the own hat by itself.
 - Arm angles found by measuring: `P.rig['up']`, `P.rig['point']`, `P.rig['side']` are ready-made pose dicts.
-- Throwing a hat: `hide=('hat',)` and fly `assets/cut/cast/hat_mauve.png`, `hat_straw.png` or `hat_grey.png` as a sprite. The heads have painted hair under the hat.
+- Throwing a hat: `hide=('hat',)` and fly `assets/cut/cast/hat_mauve.png`, `hat_straw.png` or `hat_grey.png` as a sprite. The heads have invented hair under the hat.
 
 ## Crowd (crowd.py)
-`S.crowd.draw([(x,groundY,height,action,face,flip,delay),...],t)`; actions stand walk march kneel cheer point tremble look_up. One sprite a person, own phase and speed each; march is in unison; `unison=True` forces it for the rest; `order=True` puts the hat of Order on all. `delay` is the clock time at which the action starts (before it they stand): `delay=t0+x*.0004` makes a wave. Optional 8th item `dict(who='vil_yellow',order=True,rate=1.2,id=7)`. Up to about 300 px tall it is as sharp as the puppets. Poses are cut on first use (5 to 15 ms each), so call `S.crowd.warm(height,('march',),('order',),order=True)` in setup for a smooth preview.
+`S.crowd.draw([(x,groundY,height,action,face,flip,delay),...],t)`; actions stand walk march kneel cheer point tremble look_up. One sprite a person, own phase and speed each; march is in unison; `unison=True` forces it for the rest; `order=True` puts the hat of Order on all. `delay` is the clock time at which the action starts (before it they stand): `delay=t0+x*.0004` makes a wave. Optional 8th item `dict(who='vil_yellow',order=True,rate=1.2,id=7)`. Up to about 300 px tall it is as sharp as the puppets. Poses are cut on first use (10 to 20 ms each), so call `S.crowd.warm(height,('march',),('order',),order=True)` in setup for a smooth preview.
 Measured in scenes/t_villagers (60 people, 90 to 102 px, still quality with 2x supersampling): 22 to 31 ms a frame once the poses are cut, 0.3 to 2 s in the first frame of a new action.
 
 ## The hat of Order
@@ -45,7 +45,7 @@ def order_hat(S,P,M,x,y,scale,rot,dy=0):          # M = what P.draw returned; dy
 The two builders of scene 02 were not there yet when this was written.
 
 ## The people
-Height range: villagers, workers, soldiers, trumpeters 90 to 700 px (looked at closely up to 440); kneelers 60 to 500 px. A kneeler next to a standing person of height h is about .72*h.
+Height range: villagers, workers, soldiers, trumpeters 90 to 700 px (vil_green, vil_bluelady, vil_yellow, vil_redhood, vil_overseer, sol_red and trm_pink were looked at up to 880 px, the others up to 440); kneelers 60 to 500 px. A kneeler next to a standing person of height h is about .72*h.
 
 ### vil_green  (A)
 man, green coat, orange hose. Scenes: all; the best all-rounder. Source: weltchronik_golden_image.jpg. Faces right.
@@ -184,4 +184,4 @@ Parts: hips torso head armR. Use: as kneel_blue. Hat seat: 136,51 scale 0.92 rot
 - `gold` and `shock` eyes on faces that look up (vil_redhood, vil_pilgrim) are a little large; good for comedy, not for tenderness.
 
 ## Remaking them
-masks.py, build.py (specs.py holds all cutting lines), touch.py, faces.py, poses.py, dye.py, in this order. build.py overwrites rig.json, so the later steps must follow.
+masks.py, build.py (specs.py holds all cutting lines), touch.py (`touch.py cloth` repeats only the folds), faces.py, poses.py, dye.py, in this order. build.py overwrites rig.json, so the later steps must follow.

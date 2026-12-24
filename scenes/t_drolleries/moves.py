@@ -13,8 +13,8 @@ def snail_x(t,rate=.45,stride=60):
     """distance covered (always positive): it only moves while the shell catches up"""
     n=math.floor(t*rate); u=(t*rate)%1; return stride*(n+(0 if u<.6 else ((u-.6)/.4)**2*(3-2*(u-.6)/.4)))
 def snail_hide(k):
-    """k 0..1: pulls its head in under the shell. Use with face='blink'."""
-    return dict(neck=(-6*k,120*k,34*k,1-.42*k,1-.10*k),head=(-4*k,90*k,30*k,1-.2*k,1-.2*k),eyeL=(-10*k,0,0,1,1-.75*k),eyeR=(10*k,0,0,1,1-.75*k),shell=(0,0,14*k))
+    """k 0..1: flinches, drawing head and eyes in. Use with face='blink'."""
+    return dict(neck=(-3*k,68*k,18*k,1-.24*k,1-.06*k),head=(-3*k,50*k,17*k,1-.12*k,1-.12*k),eyeL=(-8*k,0,0,1,1-.5*k),eyeR=(8*k,0,0,1,1-.5*k),shell=(0,0,14*k))
 def hop(t,rate=1.6,height=70,amp=1.):
     """rabbits, cock, neck, hood. Two feet together, ears late."""
     u=(t*rate)%1; j=S(math.pi*min(1,u/.7)) if u<.7 else 0; l=S(TAU*(t-.125)*rate)
@@ -37,7 +37,7 @@ def play(t,who='dog',rate=2.,amp=1.):
     if who in('dog','pig'): o.update(armR=(-4+4*a*amp,0,0,1+.02*a,1-.03*a),head=(3*h-2)*amp)
     if who=='cat': o.update(armR=(-13+15*hit)*amp,drum=-3*hit*amp,head=5*h*amp)
     if who in('bull','rabbit_horn'): o.update(head=(-7+3*a)*amp,horn=(0,0,0,1+.05*hit,1+.10*hit),armR=(-5+2*a)*amp,earL=8*h,earR=-8*h)
-    if who=='sheep': o.update(armR=13*a*amp,bellR=-22*S(TAU*(t-.125)*rate),armL=-13*h*amp,head=5*h*amp)
+    if who=='sheep': o.update(armR=13*a*amp,bellR=-22*S(TAU*(t-.125)*rate),armL=-5*h*amp,head=5*h*amp)
     if who=='hood': o.update(horn=9*a*amp,head=4*h*amp)
     return o
 def chomp(t,rate=1.6,amp=1.):

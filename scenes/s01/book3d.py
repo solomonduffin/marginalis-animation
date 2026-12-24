@@ -82,10 +82,12 @@ edge=Mat('edge'); c=edge.tex('edge.jpg'); hs=edge.n('HueSaturation',_Saturation=
 def paper(name,front,back,hero=False):
     """two-sided vellum that lets a little candle through"""
     M=Mat(name); g=M.n('NewGeometry'); tc=M.n('TexCoord')
-    def side(p):
+    def side(p,mir=False):
         if p is None: r=M.n('RGB'); r.outputs[0].default_value=(.75,.75,.75,1); return r.outputs[0]
-        return M.tex(p).outputs[0]
-    A,B=side(front),side(back); mx=M.n('MixRGB'); M.l(g.outputs['Backfacing'],mx.inputs[0]); M.l(A,mx.inputs[1]); M.l(B,mx.inputs[2]); M.l(mx.outputs[0],M.b.inputs['Base Color']); M.set(Roughness=.62,Specular_IOR_Level=0. if hero else .25)
+        n=M.tex(p)
+        if mir and LATE: c=M.n('TexCoord'); m=M.n('Mapping'); m.inputs['Scale'].default_value=(-1,1,1); m.inputs['Location'].default_value=(1,0,0); M.l(c.outputs['UV'],m.inputs[0]); M.l(m.outputs[0],n.inputs[0])
+        return n.outputs[0]
+    A,B=side(front),side(back,True); mx=M.n('MixRGB'); M.l(g.outputs['Backfacing'],mx.inputs[0]); M.l(A,mx.inputs[1]); M.l(B,mx.inputs[2]); M.l(mx.outputs[0],M.b.inputs['Base Color']); M.set(Roughness=.62,Specular_IOR_Level=0. if hero else .25)
     n=M.n('TexNoise',_Scale=7.,_Detail=8.); b=M.bump(n.outputs[0],.32 if not hero else .22,.012); tr=M.n('BsdfTranslucent'); bl=M.n('MixRGB',blend_type='MULTIPLY',_0=1.); M.l(A,bl.inputs[1]); M.l(B,bl.inputs[2]); M.l(bl.outputs[0],tr.inputs[0]); M.l(b.outputs[0],tr.inputs['Normal']); ms=M.n('MixShader',_0=.0 if hero and not LATE else .22); M.l(M.b.outputs[0],ms.inputs[1]); M.l(tr.outputs[0],ms.inputs[2]); M.l(ms.outputs[0],M.out.inputs[0])
     if hero:
         sp=M.n('SeparateXYZ'); M.l(tc.outputs['UV'],sp.inputs[0]); inv=M.n('Math',operation='SUBTRACT',_0=1.); M.l(g.outputs['Backfacing'],inv.inputs[1]); cb=M.n('CombineXYZ',_2=1.) if False else M.n('CombineColor'); mu=M.n('Math',operation='MULTIPLY'); mv=M.n('Math',operation='MULTIPLY'); M.l(sp.outputs[0],mu.inputs[0]); M.l(inv.outputs[0],mu.inputs[1]); M.l(sp.outputs[1],mv.inputs[0]); M.l(inv.outputs[0],mv.inputs[1]); M.l(mu.outputs[0],cb.inputs[0]); M.l(mv.outputs[0],cb.inputs[1]); M.l(inv.outputs[0],cb.inputs[2]); ao=M.n('OutputAOV'); ao.aov_name='page'; M.l(cb.outputs[0],ao.inputs['Color'])

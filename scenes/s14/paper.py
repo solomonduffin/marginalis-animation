@@ -24,7 +24,7 @@ def push(t):
     """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
     return ks(t,[(13.55,0.),(14.15,-30.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
 def tower_at(t):
-    z,cx,cy=pcam(t); dx,_=push(t); return (TX+dx+TW*.5-cx)*z,(GY-TH*.62-cy)*z
+    z,cx,cy=pcam(t); dx,_=push(t); return (TX+dx+TW*.5-cx)*z,(GY-TH*.54-cy)*z
 def paper(S,t,cam):
     d=S.pp; p=step(t); z,cx,cy=pcam(t)
     if cy<-190: return

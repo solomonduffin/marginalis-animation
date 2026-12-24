@@ -18,7 +18,7 @@
 {"t":6.8,"s":"syn:stitch","k":{"seed":8,"f":261.3},"g":-5,"rev":0.06,"sp":"page","note":"C, and there it hangs"},
 {"t":8.0,"s":"syn:sniff","k":{"seed":7},"g":-18,"pan":0.35,"note":"DONE. Everyone stands about. Somebody sniffs"},
 {"t":8.5,"s":"syn:blink","k":{"seed":9},"g":-19,"pan":-0.3,"note":"somebody blinks"},
-{"t":9.0,"s":"mus_strela_do_dia","in":91.5,"hit":91.6,"len":19.35,"g":0,"a":0.05,"r":0.7,"bus":"music","rev":0.06,"env":[[0,-15],[1.2,-11],[4.9,-3],[9.6,0],[19,0]],"lp":[[0,1600],[2.4,3500],[6,15000],[19,15000]],"note":"THE THEME RETURNS with its high flute, out of the last stitch. Two full verses; the final D falls on 27.5, just before the page is complete"},
+{"t":9.0,"s":"mus_strela_do_dia","in":91.5,"hit":91.6,"len":19.26,"g":0,"a":0.05,"r":0.42,"bus":"music","rev":0.12,"env":[[0,-15],[1.2,-11],[4.9,-3],[9.6,0],[19,0]],"lp":[[0,1600],[2.4,3500],[6,15000],[19,15000]],"note":"THE THEME RETURNS with its high flute, out of the last stitch. Two full verses; the final D falls on 27.5, just before the page is complete"},
 {"t":9.0,"s":"syn:tune","k":{"notes":"A1","u":0.3,"o":-1,"soft":0.4},"g":-7,"bus":"music","env":[[0,0],[3,-3],[5,-12]],"note":"the thread itself starts it"},
 {"t":9.3,"s":"syn:vine","k":{"d":12.5,"seed":18,"dens":1.4},"g":-11,"note":"IT WOBBLES, SPROUTS A LEAF, runs round the page"},
 {"t":9.5,"s":"syn:whoosh","k":{"d":5.5,"lo":250,"hi":2600,"l":-0.9,"r":0.9,"peak":0.7,"seed":18},"g":-15,"note":"colour floods along it"},

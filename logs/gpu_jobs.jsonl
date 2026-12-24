@@ -99,3 +99,15 @@
 {"at": "20:08:37", "label": "page sprigs", "wait": 154.0, "run": 13.7}
 {"at": "20:10:33", "label": "blender s01 final 3D", "wait": 87.0, "run": 115.3}
 {"at": "20:10:48", "label": "t_drolleries frames", "wait": 194.3, "run": 15.0}
+{"at": "20:12:19", "label": "blender s16 lo", "wait": 191.0, "run": 91.3}
+{"at": "20:12:40", "label": "s04 frames", "wait": 265.5, "run": 20.9}
+{"at": "20:13:41", "label": "t_world frames", "wait": 286.9, "run": 48.1}
+{"at": "20:14:26", "label": "s17 frames", "wait": 342.7, "run": 23.7}
+{"at": "20:14:41", "label": "t_page frames", "wait": 347.7, "run": 15.1}
+{"at": "20:14:57", "label": "t_villagers frames", "wait": 357.0, "run": 16.2}
+{"at": "20:15:02", "label": "s13 frames", "wait": 369.3, "run": 5.1}
+{"at": "20:15:07", "label": "t01_cachecheck frames", "wait": 333.8, "run": 4.3}
+{"at": "20:15:10", "label": "t_page frames", "wait": 327.3, "run": 3.2}
+{"at": "20:15:22", "label": "s02_zc frames", "wait": 208.1, "run": 12.1}
+{"at": "20:15:33", "label": "blender s19 test", "wait": 216.8, "run": 10.7}
+{"at": "20:16:56", "label": "blender s16 lo", "wait": 193.9, "run": 83.4}

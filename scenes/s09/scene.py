@@ -143,7 +143,7 @@ def shot3(S,t):
     S.tear.draw(S,pg,cam,st); 
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.56*k; S.camera(0,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.)
-    hl=st['r0']; S.points([[C[0],C[1]]],(hl*5,hl*1.9),(1.1,.9,1.4,1.),blend='add') if a>0 else None
+    hl=st['r0']; S.points([[C[0],C[1]]],[[hl*5,hl*1.9]],(1.1,.9,1.4,1.),blend='add') if a>0 else None
     q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.7+1.0*k; Wd.contact(S,-150,112,190,30,.6)
     Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d*.95,d*.86,d*1.0),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)]))
     Wd.compass(S,t,C,-21+20*k+2*math.sin(p*13)*k,None,gl=.8,sc=1.08,open_=42); Wd.tower(S,12.7,0,d,'front')

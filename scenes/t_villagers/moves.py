@@ -21,7 +21,7 @@ def VWALK(P,p,height,rate=1.4,amp=1.,ph=0.,arms=1.):
     a=p*rate*2*math.pi+ph; s,c=math.sin(a),math.cos(a); o=dict(head=3*math.sin(2*a),torso=1.5*s,tail=10*math.sin(a-.8))
     if 'legL' in P.parts: o.update(legL=_leg(P,'legL',2+22*amp*s),legR=_leg(P,'legR',2-22*amp*s),shinL=max(0,26*amp*c),shinR=max(0,-26*amp*c),root=(0,0,-abs(c)*.012*height*amp))
     else: o['root']=(3.2*s*amp,0,-abs(s)*.016*height*amp)
-    k=arms*(.35 if 'spear' in P.parts else 1); o.update(armL=11*s*k,armR=-11*s*k,foreL=6*s*k,foreR=-6*s*k)
+    k=arms*(.35 if 'spear' in P.parts else 0 if 'tool' in P.parts or 'load' in P.parts else 1); o.update(armL=11*s*k,armR=-11*s*k,foreL=6*s*k,foreR=-6*s*k)
     if 'spear' in P.parts: o['spear']=-(o['arm'+P.parts['spear']['parent'][-1]]+o['torso'])
     return _own(P,o)
 def MARCH(P,p,height,rate=1.5,ph=0.):
@@ -29,7 +29,7 @@ def MARCH(P,p,height,rate=1.5,ph=0.):
     u=(p*rate+ph)%1; L=u<.5; k=(1. if (u%.5)<.3 else .3); o=dict(torso=-2,head=0,root=(0,0,-.012*height*k))
     if 'legL' in P.parts: up,dn=46*k-6,-6*k; o.update(legL=_leg(P,'legL',up if L else dn),legR=_leg(P,'legR',dn if L else up))
     else: o['root']=(4*k*(1 if L else -1),0,-.016*height*k)
-    o.update(armL=8*k*(1 if L else -1),armR=-8*k*(1 if L else -1))
+    if 'tool' not in P.parts and 'load' not in P.parts: o.update(armL=8*k*(1 if L else -1),armR=-8*k*(1 if L else -1))
     if 'spear' in P.parts: o['spear']=-(o['arm'+P.parts['spear']['parent'][-1]]+o['torso'])
     return _own(P,o)
 def CHEER(P,p,height,ph=0.,rate=1.7):

@@ -17,10 +17,12 @@ OP={}; CL={}
 def plume(n,box,name,thr=.42):
     g=cv2.imread(R+n+'.jpg',0)[box[1]:box[3],box[0]:box[2]].astype('f4')/255; m=(cv2.GaussianBlur(g,(0,0),9)>thr*.62).astype('u1'); k,l,s,_=cv2.connectedComponentsWithStats(m); b=1+np.argmax(s[1:,4]); m=(l==b).astype('f4'); m=cv2.GaussianBlur(m,(0,0),2.5); lo,hi=np.percentile(g[m>.5],[4,90]); ink=1-np.clip((g-lo)/(hi-lo),0,1); save(name,ink,np.clip((m-.35)/.3,0,1))
 def save(name,ink,a):
-    h,w=ink.shape; ys=np.where(a.max(1)>.1)[0]; xs=np.where(a.max(0)>.1)[0]; ink,a=ink[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1],a[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; h,w=ink.shape; gr=np.repeat(np.linspace(0,1,h)[:,None],w,1); Image.fromarray((np.dstack([ink,gr,np.zeros_like(ink),a])*255).astype('u1')).save(O+f'cl_{name}.png'); print(name,w,h)
+    h,w=ink.shape; ys=np.where(a.max(1)>.1)[0]; xs=np.where(a.max(0)>.1)[0]; ink,a=ink[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1],a[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; h,w=ink.shape; gr=np.repeat(np.linspace(0,1,h)[:,None],w,1); L=(cv2.GaussianBlur(ink,(0,0),2.2)>.45)|(a<.5); L=cv2.morphologyEx(L.astype('u1'),cv2.MORPH_OPEN,np.ones((3,3),'u1'))>0; run=np.zeros((h,w),'f4')
+    for y in range(1,h): run[y]=np.where(L[y],0,run[y-1]+1)
+    bel=np.clip(run/(.30*min(h,w)),0,1); k=max(6.,min(h,w)*.022); bel=cv2.GaussianBlur(bel,(0,0),k); wob=cv2.GaussianBlur(np.random.default_rng(3).normal(size=(h,w)).astype('f4'),(0,0),k*2.2); wob/=wob.std()+1e-6; gr=np.clip(.50*gr+.62*bel+.035*wob-.02,0,1); Image.fromarray((np.dstack([ink,gr,np.zeros_like(ink),a])*255).astype('u1')).save(O+f'cl_{name}.png'); print(name,w,h)
 if __name__=='__main__':
     for n,(src,poly) in C.items():
-        g=cv2.imread(R+src+'.jpg',0).astype('f4')/255; p=np.array(poly); x0,y0=p.min(0)-6; x1,y1=p.max(0)+6; g=g[y0:y1,x0:x1]; pts=(p-(x0,y0)).astype('f4'); M=np.zeros(g.shape,'u1')
+        g=cv2.imread(R+src+'.jpg',0).astype('f4')/255; p=np.array(poly); x0,y0=np.maximum(p.min(0)-60,0); x1,y1=p.max(0)+60; g=g[y0:y1,x0:x1]; pts=(p-(x0,y0)).astype('f4'); M=np.zeros(g.shape,'u1')
         q=pts; t=np.linspace(0,1,14,endpoint=False)[:,None]; s=[]
         for i in range(len(q)): a,b,c,d=q[i-1],q[i],q[(i+1)%len(q)],q[(i+2)%len(q)]; s.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
         cv2.fillPoly(M,[np.concatenate(s).astype(np.int32)],1); base=cv2.GaussianBlur(cv2.dilate(g,np.ones((25,25))),(0,0),20); k=np.clip((g/base-.42)/.42,0,1); ink=1-k

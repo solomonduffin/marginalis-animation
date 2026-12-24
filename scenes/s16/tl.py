@@ -56,10 +56,10 @@ def dini(nu,nv,tw=.2,turns=2.,v0=.02,v1=1.95):
 def boy(nu,nv):
     u,v=uv(nu,nv); z=(1e-3+.998*v)*np.exp(2j*np.pi*u); d=z**6+np.sqrt(5)*z**3-1; g1=-1.5*np.imag(z*(1-z**4)/d); g2=-1.5*np.real(z*(1+z**4)/d); g3=np.imag((1+z**6)/d)-.5; g=g1**2+g2**2+g3**2; return np.stack([g1/g,g2/g,g3/g],-1)
 # form keys: (hold from, hold to, name, tilt about x, lean about y, spin about z, size)
-FORMS=[(8.0,10.35,'wave',None,0,(0,0),1.),(11.0,11.4,'cat',24,-10,(-34,-20),1.58),(12.05,12.4,'heli',12,14,(4,14),1.66),(13.0,13.4,'enn',40,-16,(38,50),1.60),(14.05,15.0,'kuen',6,7,(136,166),1.74),(15.65,16.0,'dini',14,-20,(228,240),1.80),(16.6,16.95,'boy',58,12,(322,334),1.55)]
+FORMS=[(8.0,10.35,'wave',None,0,(0,0),RMAX),(11.0,11.4,'cat',24,-10,(-34,-20),1.58),(12.05,12.4,'heli',12,14,(4,14),1.66),(13.0,13.4,'enn',40,-16,(38,50),1.60),(14.05,15.0,'kuen',6,7,(108,138),1.74),(15.65,16.0,'dini',14,-20,(214,226),1.80),(16.6,16.95,'boy',58,12,(306,318),1.55)]
 _C={}
 def _form(n,nu,nv,t):
-    if n=='wave': return wave(nu,nv,t)@rz(60*D2R).T if t>=9.9 else wave(nu,nv,t)
+    if n=='wave': return (wave(nu,nv,t)@rz(60*D2R).T if t>=9.9 else wave(nu,nv,t))/RMAX
     if n in('cat','heli'): return None
     k=(n,nu,nv)
     if k not in _C: _C[k]=fit(dict(enn=enneper,kuen=kuen,dini=dini,boy=boy)[n](nu,nv))
@@ -68,9 +68,9 @@ def catk(t): return ramp(t,11.35,12.2,math.pi/2,0.)
 def tiltwave(t): return ramp(t,7.9,9.9,90,37)
 def main_pose(t):
     """rotation and size of the single surface; the turning never stops"""
-    T=[(9.9,(tiltwave(9.9),0,-60,1.))]+[(k,(x,y,q,s)) for a,b,n,x,y,z,s in FORMS[1:] for k,q in((a,z[0]),(b,z[1]))]
-    if t<9.9: return rx(tiltwave(t)*D2R),1.
-    x,y,z,s=spline(t,T+[(18.4,(80,0,400,1.5))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
+    T=[(9.9,(tiltwave(9.9),0,-60,RMAX))]+[(k,(x,y,q,s)) for a,b,n,x,y,z,s in FORMS[1:] for k,q in((a,z[0]),(b,z[1]))]
+    if t<9.9: return rx(tiltwave(t)*D2R),RMAX
+    x,y,z,s=spline(t,T+[(18.4,(80,0,372,1.5))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
 def main_local(t,nu,nv):
     def get(n):
         if n in('cat','heli'): return fit(catenoid(nu,nv,catk(t)))
@@ -78,7 +78,8 @@ def main_local(t,nu,nv):
     for i,(a,b,n,*_) in enumerate(FORMS):
         if t<=b or i==len(FORMS)-1: return get(n)
         a2,n2=FORMS[i+1][0],FORMS[i+1][2]
-        if t<a2: k=s3((t-b)/(a2-b)); return get(n)*(1-k)+get(n2)*k
+        if t<a2: 
+            k=s3((t-b)/(a2-b)); A,B=get(n),get(n2); M=A*(1-k)+B*k; q=lambda X:math.sqrt(float((X[::4,::4]**2).sum(-1).mean())); return M*min(1.45,(q(A)*(1-k)+q(B)*k)/q(M))      # it keeps its size while it changes
 def main(t,nu=420,nv=260):
     R,s=main_pose(t); return main_local(t,nu,nv)*s@R.T
 # ------------------------------------------------------------------ the Geometer
@@ -90,7 +91,7 @@ def shell(nu,nv,L,r0,r1,phi,bend,a0,spread,twist=0.,notch=.35,flare=2.2,thick=.0
     X,Z,P=np.interp(s,S,cx),np.interp(s,S,cz),np.interp(s,S,ph); r=r0+r1*s**flare-.12*r1*s**6; sp=(2*np.pi*(1-s**.5)*1.0+spread*s**.5)/2; a=a0+w*sp+twist*s; r=r-side*thick*(1-v**3)*np.minimum(1,s*6+.2)*(1-np.abs(w)**6)
     n=r*np.cos(a); y=-r*np.sin(a)+back*s**1.5; return np.stack([X-np.sin(P)*n,y,Z+np.cos(P)*n],-1)
 WINGS=[ # angle, bend, length, radius, a0, spread, twist, y offset, sweep back, notch
- (85,-26,5.4,1.12,1.5,2.5,1.9,.75,.8,.42),(8,16,9.3,1.60,1.35,2.5,2.0,.95,.5,.42),(-52,-32,5.5,1.15,1.5,2.5,1.9,.25,-.3,.42)]
+ (85,-26,5.4,1.12,1.5,2.5,1.9,.75,.8,.42),(8,16,9.3,1.60,1.35,2.5,2.0,.95,.5,.42),(-76,22,5.4,1.15,1.5,2.5,1.9,.25,-.3,.42)]
 LAY=[(1.,1.,0.,0.),(.79,.88,-11.,-.22),(.58,.76,-23.,-.42)]          # three feathers: length, radius, turn (deg), towards us
 def wing(i,k,side,t,nu,nv,op=1.,g=1.):
     """g: how far it has grown (0..1), op: how far the feathers are spread"""

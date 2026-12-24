@@ -160,8 +160,8 @@ def compass(S,t):
     if t<28.33: return
     p0=28.33; x,y,h,rot=fool_place(p0,28.25); M=S.fool.solve(x,y,h,fool_pose(28.25),True,rot,1.,0,5,p0)['h_compass']; w,H=S.hct.size; c0=M@np.array([w*.42,H*.45,1.]); s0=math.sqrt(abs(np.linalg.det(M[:2,:2]))); a0=math.degrees(math.atan2(-M[1,0],-M[0,0]))   # mirrored image
     hand,_=tl.hand('R',t); hp,d=tl.project(hand+np.array([0,-.05,.52]),t); th=tl.ry(tl.tilt(t-.3)*tl.D2R*.6); home,dh=tl.project(th@tl.halo_at(tl.HOME)+tl.root(t),t); F=tl.cam(t)[4]; sh=1.02*F/dh/H; s1=s0*.93
-    u=tl.ramp(t,28.33,28.62); v=tl.ramp(t,28.62,29.24); q=c0[:2]*(1-u)+hp*u; q=q*(1-v)+home*v+np.array([0,-46*math.sin(math.pi*v)]); s=(s0*(1-u)+s1*u)*(1-v)+sh*v; a=(a0 if a0>-180 else a0+360)*(1-tl.ramp(t,28.33,29.1)); r=math.radians(a); cc,ss=math.cos(r),math.sin(r); mx=-1
-    MM=np.array([[cc*s*mx,-ss*s,q[0]-(cc*s*mx*w*.42-ss*s*H*.45)],[ss*s*mx,cc*s,q[1]-(ss*s*mx*w*.42+cc*s*H*.45)],[0,0,1.]]); S.sprite_m(S.hct,MM,glint=.6,emit=.12+.5*math.exp(-((t-29.27)/.12)**2)); k=math.exp(-max(0,t-29.24)*5) if t>29.24 else 0
+    u=tl.ramp(t,28.33,28.62); v=tl.ramp(t,28.58,29.22); q=c0[:2]*(1-u)+hp*u; q=q*(1-v)+home*v+np.array([0,-46*math.sin(math.pi*v)]); s=(s0*(1-u)+s1*u)*(1-v)+sh*v; a=(a0 if a0>-180 else a0+360)*(1-tl.ramp(t,28.33,29.1)); r=math.radians(a); cc,ss=math.cos(r),math.sin(r); mx=-1
+    MM=np.array([[cc*s*mx,-ss*s,q[0]-(cc*s*mx*w*.42-ss*s*H*.45)],[ss*s*mx,cc*s,q[1]-(ss*s*mx*w*.42+cc*s*H*.45)],[0,0,1.]]); S.sprite_m(S.hct,MM,glint=.6,emit=.12+.5*math.exp(-((t-29.25)/.12)**2)); k=math.exp(-max(0,t-29.24)*5) if t>29.24 else 0
     if t>29.24:   # the ring closes, light runs round it
         g=tl.ramp(t,29.24,29.42); 
         for sg in(-1,1):
@@ -170,8 +170,8 @@ def compass(S,t):
 def eye_light(S,t):
     if t<20.3: return
     E=tl.root(t)+tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-.90,0])); e,d=tl.project(E,t); F=tl.cam(t)[4]; k=F/d; o=tl.lids(t)*tl.ramp(t,20.35,20.9); S.points([e],[k*3.4],(.80,.86,1.,.045*o),blend='add'); S.points([e],[k*7.5],(.60,.72,1.,.028*o),blend='add')
-    if 21.8<t<28.9:      # he is in its eye
-        x,y,h,_,_=S.fm; q=np.array([x,y-.5*h])-e; q=q/np.hypot(*q); p=step(t); c=e+q*k*.17; f,sw=fool_face(p); hh=k*.30; op=.42*o*tl.ramp(t,21.8,22.6)*(1-tl.ramp(t,28.5,28.9)); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); kw=dict(t=t,pose=fool_pose(p),face=f,flip=False,seed=5,jitter=0,rot=-math.degrees(math.atan2(q[0],q[1]))*.25)
+    if 21.8<t<28.7:      # he is in its eye
+        x,y,h,_,_=S.fm; q=np.array([x,y-.5*h])-e; q=q/np.hypot(*q); p=step(t); c=e+q*k*.17; f,sw=fool_face(p); hh=k*.30; op=.42*o*tl.ramp(t,21.8,22.6)*(1-tl.ramp(t,28.35,28.65)); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); kw=dict(t=t,pose=fool_pose(p),face=f,flip=False,seed=5,jitter=0,rot=-math.degrees(math.atan2(q[0],q[1]))*.25)
         (S.fool if g<.6 else S.inkf).draw(c[0],c[1]+hh*.5,hh,show=('compass',) if t<28.33 and g<.6 else (),opacity=op,**kw)
 # ------------------------------------------------------------------
 def world(S,t):
@@ -187,12 +187,15 @@ def eye_light0(S,t): pass
 STOP=29.72
 def draw(S,t):
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.42,thresh=.94,grain=.020)
-    if t<29.52: world(S,t); return
-    if t<STOP:
-        world(S,t); u=tl.ramp(t,29.52,29.64); S.points([(0,0)],[60*u],(1.6,1.6,1.7,.8*u*(1-tl.ramp(t,29.62,STOP))),blend='add'); S.points([(0,0)],[340*u],(.7,.8,1.,.25*u),blend='add'); return
-    e=cl((t-STOP)/.86); S.post.update(vig=0.,grain=.020*(1-e),bloom=.42*(1-e),sharpen=0.)
+    if t<29.36: world(S,t); return
+    def full_stop():       # the compass, home again, draws one circle round the pupil
+        th=tl.ry(tl.tilt(t-.3)*tl.D2R*.6); home,dh=tl.project(th@tl.halo_at(tl.HOME)+tl.root(t),t); F=tl.cam(t)[4]; tip=home+np.array([0,.5*F/dh]); e,d=tl.project(np.array([0,-.858,0]),t); r=.535*F/d+5; a=tl.ramp(t,29.44,29.70,0,1,s3); q=e+np.array([0,-r]); u=tl.ramp(t,29.36,29.46); a1=-math.pi/2+2*math.pi*a; pen=e+r*np.array([math.cos(a1),math.sin(a1)]); o=1-tl.ramp(t,29.72,29.84)
+        light(S,tip,(tip+(q-tip)*u) if a<=0 else pen,.7*o,1.4,1.2)
+        if a>0: arc_light(S,e,r,-math.pi/2,a1,o,2.2,1.6); S.points([pen],[34],(.85,.92,1.,.7*o),blend='add')
+    if t<STOP: world(S,t); full_stop(); return
+    e=cl((t-STOP)/.86); S.post.update(vig=.35*e,vcol=(.42,.30,.22),grain=.022,bloom=.42*(1-e),sharpen=0.)
     if e<1:
-        with S.group(keep=True) as g: world(S,t)
+        with S.group(keep=True) as g: world(S,t); full_stop()
         q=e; Rb=14+(1420-14)*(1-ease_io(q,2.6))**1.35; S.shader(DRAIN,dict(pic=g['tex'],Rb=float(Rb),sw=float(2.6*q**1.6),ink=float(min(1,q*7)*(1-tl.ramp(q,.80,.985))),raw=float(q),vel=VEL))
     else:
         w=t-(STOP+.86); r=14*(1+.22*math.exp(-w*13)*math.sin(w*34)); S.shader('uniform float r; uniform vec3 vel; vec4 image(vec2 p){ float a=clamp((r-length(p)*540.)/1.05*(R.y/1080.)+.5,0.,1.); return vec4(mix(vel,vec3(.012,.010,.010),a),1); }',dict(r=float(r),vel=VEL))

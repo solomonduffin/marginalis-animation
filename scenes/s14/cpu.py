@@ -29,7 +29,7 @@ MC=np.array([(.75,.42,.22),(.18,.45,.47),(.68,.25,.13),(.92,.70,.30),(.2,.18,.2)
 CLC=[]
 class FakeInk:
     def __init__(s,*a,**k): pass
-    def clouds(s,f): s.im=[np.asarray(Image.open(x).convert('RGBA')).astype('f4')/255 for x in f]
+    def clouds(s,f): s.im=[np.asarray(Image.open(x).convert('RGBA')).astype('f4')/255 for x in f]; s.casp=np.array([(a.shape[1],a.shape[0]) for a in s.im],'f4')
     def upload(s,m): d=m.data(); return (d[:,:3].reshape(-1,3,3),d[:,3:6].reshape(-1,3,3)[:,0],d[::3,10].astype(int),d[::3,11].astype(int),d[::3,12])
     def draw(s,cam,items,pal,cl=None,light=(-.6,.55,-.56),ecl=0.,haze=(0,1,0,0),**k):
         S=s.S; P=[];C=[];Z=[]; L=np.array(light)/np.linalg.norm(light)

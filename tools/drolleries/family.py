@@ -15,7 +15,7 @@ def put(nm,x,y,h,pose={},face='calm',flip=False,dry=False):
         m[0,2]-=x0; m[1,2]-=y0; b=cv2.warpAffine(pre,m[:2],(x1-x0,y1-y0),flags=cv2.INTER_LINEAR); al=b[...,3:]/255; T=S[y0:y1,x0:x1]; sh=cv2.GaussianBlur(np.roll(al[...,0],(5,4),(0,1)),(0,0),5)[...,None]; T*=1-.34*sh*(1-al); T[:]=T*(1-al)+b[...,:3]
     return box
 L=[]
-rows=[(690,[('snail','the snail',420),('hellmouth','hellmouth',560),('snail_knight','snail_knight',560),('centaur','centaur',400),('snailman','snailman',330)]),
+rows=[(690,[('snail','snail',420),('hellmouth','hellmouth',560),('snail_knight','snail_knight',560),('centaur','centaur',400),('snailman','snailman',330)]),
  (1310,[('rabbit','rabbit',410),('rabbit','rabbit, face=front',410),('rabbit_horn','rabbit_horn',410),('rabbit_spear','rabbit_spear',390),('dog','dog',440),('pig','pig',440),('cat','cat',440),('sheep','sheep',440)]),
  (1930,[('bull','bull',430),('wolf','wolf',440),('elephant','elephant',420),('cock','cock',330),('neck','neck',400),('hood','hood',380),('boar','boar',235),('knight','knight',290)])]
 for y,r in rows:

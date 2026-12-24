@@ -1,6 +1,6 @@
 """Test sheet of the world family. Pages of 1 s: each shows 2 puppets as rest, two acts and the lowered pose.
 0..11.x = pages, 12.x and 13.x = the family at rest (for the labelled sheet), 14..20 = parade that stops and kneels, 21..25 = the screenfold opens"""
-import sys,os; sys.path.insert(0,'scenes/t_world')
+import sys,os,json; sys.path.insert(0,'scenes/t_world')
 from kit import *
 import moves as M
 DUR=26.
@@ -8,7 +8,7 @@ ALL=['oni','red_one','cloak_one','rake_dog','mask_lady','tengu_toy','nurikabe','
 PAIRS=[ALL[i:i+2] for i in range(0,len(ALL),2)]
 def setup(S):
     S.vel='scenes/t_world/vellum.jpg'
-    S.P={n:Puppet(S,f'assets/cut/cast/{n}') for n in ALL}; S.fold=M.Screenfold(S)
+    S.P={n:Puppet(S,f'assets/cut/cast/{n}') for n in ALL}; S.fold=M.Screenfold(S); S.lay=json.load(open('scenes/t_world/layout.json'))
 def page(S): S.sprite(S.vel,0,0,w=1920)
 def put(S,n,x,y,h,q,f,t,flip=False,seed=1): S.P[n].draw(x-960,y-540-(h*.45 if n=='simurgh' else 0),h*M.SIZE.get(n,1.),t=t,pose=q,face=None if f=='calm' else f,flip=flip,seed=seed,shadow=.4,rim=.4)
 def draw(S,t):
@@ -18,7 +18,8 @@ def draw(S,t):
             y=505+r*545; h=430
             for c,(q,f) in enumerate(M.ACT[n]+[M.KNEEL[n]]): put(S,n,250+c*475,y,h,q,f,t,seed=c+r*7)
     elif i in(12,13):
-        for k,n in enumerate(ALL[(i-12)*12:(i-12)*12+12]): put(S,n,170+(k%6)*316,470+(k//6)*530,350 if n!='persian_wings' else 300,{},'calm',t,seed=k)
+        for k,o in enumerate(S.lay):
+            if o['page']==i-12: S.P[o['n']].draw(o['x']-960,o['y']-540,o['h'],t=t,seed=k,shadow=.4,rim=.4)
     elif 14<=t<21:
         u=t-14; b=smooth((u-3.6)/1.2)
         for k,(n,fl) in enumerate([('nurikabe',True),('lantern',False),('oni',False),('red_one',False),('lord_feather',False),('nasca_dancer',False),('elephant_pink',False),('ethiopian_green',False)]):

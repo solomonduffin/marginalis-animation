@@ -358,7 +358,6 @@ def lantern():
     w=W('lantern',A+'hokusai_lantern_oiwa.jpg',(310,850,2880,4380),.36,gain=1.06,sat=1.1).cut(rim=6,cream=.9,sub=[[(300,1850),(350,1850),(322,2300),(320,3000),(352,3480),(300,3480)]])
     w.part('body',pivot=(1700,1000),fill=['hair'],limit=[[(2040,3100),(2300,3000),(2520,2850),(2600,2700),(2560,2950),(2350,3160),(2080,3210)]])
     w.part('hair',[(2030,3195),(2200,3200),(2390,3060),(2500,2880),(2590,2690),(2700,2900),(2680,3300),(2520,3700),(2440,4000),(2300,4400),(2090,4260),(2050,3400)],(2380,3090),'body',-1,cap=90)
-    w.part('mane',[(780,3300),(1540,3300),(1540,3700),(1480,4120),(1180,4120),(1120,4420),(1040,4420),(900,3950)],(1180,3330),'body',2,over=[[(740,3180),(1540,3180),(1540,3320),(780,3320)]])
     w.build((1300,4250)); I=(36,32,38); PP=(222,210,182); X,Y=1965,2395; pt=[[(1865,2425),(1890,2350),(2040,2305),(2125,2340),(2080,2430),(1930,2465)],[(2545,2300),(2590,2280),(2690,2330),(2660,2420),(2590,2400)]]
     def ey(dx,dy,r=54,ry=44): return lambda p:(p.disc(X+dx,Y+dy,r,(34,40,84),ry=ry),p.disc(X+dx,Y+dy,r*.55,I,ry=ry*.55),p.disc(X+dx-14,Y+dy-12,8,(230,224,206)),p.disc(2600+dx*.4,2362+dy,34,(34,40,84),ry=ry*.8))
     for n,a in dict(left=(-170,60),right=(130,20),up=(60,-20),shock=(-30,20,30,30)).items(): w.face('body',n,ey(*a),patch=pt)
@@ -390,9 +389,14 @@ def screenfold():
     for i,n in enumerate((71,56,53,10,30)):
         a=src(f'{F}borgia_{n}.jpg')[28:1232,14:1268]; a=cv2.resize(a,(1000,960),interpolation=cv2.INTER_AREA).astype(np.float32); a=np.clip(a*np.array([.97,.94,.86]),0,255); m=np.zeros((960,1000),np.uint8); r=np.random.RandomState(i); top=[(x,6+r.randint(-3,4)) for x in range(0,1001,50)]; bot=[(x,953+r.randint(-3,4)) for x in range(1000,-1,-50)]; cv2.fillPoly(m,[np.array(top+bot)],255,cv2.LINE_AA); e=np.minimum(np.arange(1000),np.arange(1000)[::-1])/26.; a*=(.80+.20*np.clip(e,0,1))[None,:,None]; Image.fromarray(np.dstack([a.astype(np.uint8),m])).save(f'{o}/p{i}.png',compress_level=3); q.append(f'p{i}.png')
     json.dump(dict(panels=q,size=[1000,960],src=[f'{F}borgia_{n}.jpg' for n in(71,56,53,10,30)]),open(o+'/panels.json','w'),indent=1)
+RED=dict(elephant_blue=[('armA',1.),('armB',1.),('torso',.42)])
+BIG=dict(elephant_blue=('wingA','wingB'),elephant_pink=('wingA','wingB'))
+FADE=dict(elephant_blue=[('elephant_blue','armA',(700,2690),1.35,[(655,2690),(652,2642),(728,2642),(738,2672)],26)],elephant_pink=[('elephant_pink','armA',(1480,2700),1.35,[(1442,2672),(1442,2642),(1518,2642),(1519,2690)],26)],
+ red=[('red_one','head',(2330,2960),.9,[(2070,2768),(2090,2760),(2330,2860),(2360,2960),(2330,3080)],60),('red_one','legB',(2480,3010),.9,[(2385,3010),(2440,2940),(2560,2950)],50),('red_one','legF',(2290,3090),.9,[(2250,3075),(2370,3085)],35)],
+ cloak=[('cloak_one','hood',(3760,2060),.62,[(3530,2145),(3740,2170),(3940,2115)],100)])
 if __name__=='__main__':
     import time
     for n in (list(B) if sys.argv[1]=='all' else sys.argv[1:]):
         t=time.time()
-        try: B[n](); print('built',n,f'{time.time()-t:.1f}s',flush=True)
+        try: B[n](); [fade(*f) for f in FADE.get(n,())]; [strip_red(n,q,y) for q,y in RED.get(n,())]; [biggest(n,q) for q in BIG.get(n,())]; print('built',n,f'{time.time()-t:.1f}s',flush=True)
         except Exception as e: import traceback; traceback.print_exc()

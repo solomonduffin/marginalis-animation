@@ -11,6 +11,20 @@ All sizes are stage units. `scale=1` is the page at reading distance: **the pict
 
 Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `S.post['expo']=1.04`. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
 
+## At a glance
+| name | what | source | keys, useful range | natural size | one line |
+|---|---|---|---|---|---|
+| page | the vellum sheet with its border | W.75 + LJS 225; borders below | `scale` .4 to 1.4, `k` 0 to 1, `suck` u 0 to 1 | 3300 x 2320 | `page(S,'ivy',0,0,1)` |
+| frame | the gold and blue picture frame | Saint James leaf | `k` 0 to 1 | 1920 x 1080 | `frame(S,0,0,1)` |
+| vine | border that grows on any path | Saint James leaf / Charles the Noble 3r, 80r | `k` 0 to 1, `width` 300 to 560, `red` 0 to 1500 | stem 20, leaves 60 to 300 | `V=vine(S,path,k,seed=6,width=380)` |
+| hole | opening in the skin | Fribourg L 34, Lucerne P 33 | `r` 6 to 1100, `tear` 0 to 1, `slit` 0 to .95 | 40 to 900 | `hole(S,0,0,190,t,.6)` |
+| dimple | skin giving way | painted by code | `k` 0 to 1 | r 30 to 80 | `dimple(S,0,0,50,k)` |
+| seam | red stitches | Engelberg 16 f. 81r | `k` 0 to 1, `gap` 26 to 60, `size` 30 to 70 | width 7 to 16 | `e=seam(S,seam_points(0,0,190,-20),k)` |
+| thread | loose red silk | Engelberg 16 f. 81r | `k` 0 to 1, `width` 5 to 18 | width 12 | `thread(S,[(-300,0),(0,90),(300,-20)],k)` |
+| leaves | single painted leaves | as vine | rows, `glint` 0 to 1 | 40 to 300 long | `leaves(S,[(names('ivy')[0],0,0,-90,80)])` |
+| sprig_* | whole sprays, scissor rim | grown from the vine | `rot`, `flip` | h 200 to 700 | `S.sprite('assets/cut/page/sprig_ivy_a.png',0,0,h=300,shadow=.4)` |
+| rays, buckle | light, and the skin giving | code | `k` 0 to 1 | | `rays(S,0,0,300,k=.5)` |
+
 ## page
 `V = page(S, state, x, y, scale, k=1, suck=None, red=0, framed=None, sheet=True, shadow=0, seed=4)`
 - `'ivy'`: act 1 (s01, s09). Ivy on all four sides, gold, red and blue leaves, little bell flowers. **Leaves only.**
@@ -26,7 +40,8 @@ Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `
 - `k` 0..1: the stem runs ahead, leaves pop open behind it with a small overshoot, then gold, then ink. **Use k from step(t)**. The whole border needs 7 to 12 s to be enjoyed.
 - `red=900`: the first 900 units of stem are still the red silk thread, thinning out as it turns into painted stem.
 - `V.tip(k,x,y,scale)`: where the growing end is (for the Marotte, a spark, or the camera). `loop_path()[0]` is where the page border starts, at the foot of the page: end your thread there.
-- `V.perches`: list of dicts. `kind='scroll'`: an empty round room; (x,y) is the bottom inside it, `r` its free radius, about 100 units at scale 1. `kind='branch'`: the top of the stem, `rot` its slope. `k` = when it is ready to be sat on. Placed on screen: `p=V.perch(i,x,y,scale)`; a creature about `2*p['r']` tall fits a scroll, `1.5*p['r']` on a branch. Creatures may be bigger: they simply cover leaves, as in the real books.
+- `V.perches`: list of dicts. `kind='scroll'`: an empty round room; (x,y) is the bottom inside it, `r` its free radius, about 85 units at scale 1 on the big border. `kind='branch'`: the top of the stem, `rot` its slope. `k` = when it is ready to be sat on. Placed on screen: `p=V.perch(i,x,y,scale)`; a creature about `2*p['r']` tall fits a scroll, `1.5*p['r']` on a branch. Creatures may be bigger: they simply cover leaves, as in the real books.
+- The big border (`'full'`, seed 4) has 17, in order of growth (x, y, ready at k). Scrolls: (-656,995,.14) (-1322,827,.22) (-1332,118,.30) (-1323,-597,.38) (-637,-751,.45) (53,-748,.54) (737,-751,.62) (1328,-475,.70) (1336,219,.78) (1259,915,.85) (562,1005,.94). Branches: (-627,752,.07) (-1000,-889,.35) (-319,-880,.43) (376,-893,.51) (1065,-884,.59) (587,755,.87). Frames 11.5 of t_page shows them as dots.
 - `avoid=[(x0,y0,x1,y1)]` leaves holes in the foliage for big creatures (path coordinates).
 
 ## hole
@@ -37,7 +52,7 @@ Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `
 - To have whatever is already on the screen show through: `with punched(S,[(x,y,r,tear,seed)]): page(...)` then `hole(...,behind=False)` with the same numbers.
 - Creatures climbing out: `hole(...,part='back')`, creatures, `hole(...,part='lip')`.
 - `slit` 0..1 with `ang` pulls the hole together to a wound; `seam_points(x,y,r,ang)` is the line to sew.
-- `dimple(S,x,y,r,k)`: the skin giving way under the compass point, just before.
+- `dimple(S,x,y,r,k)`: the skin giving way under the compass point, just before. Small and quiet on purpose; put the point itself on top.
 - `buckle(S,g,x,y,k,t,r,wind=0)`: draws a kept group with the skin buckling towards the hole; `wind=.6` alone makes the sheet breathe (s17).
 - `page(...,suck=(hx,hy,u))`: u 0..1 pulls the whole border into the hole, nearest first; stems unravel like threads.
 

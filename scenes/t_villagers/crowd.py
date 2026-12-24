@@ -61,7 +61,7 @@ class Crowd:
         ys,xs=np.where(C[...,3]>2); y0,y1,x0,x1=max(ys.min()-3,0),ys.max()+4,max(xs.min()-3,0),xs.max()+4; C=C[y0:y1,x0:x1]; al=np.maximum(C[...,3:],1e-3); C=np.dstack([np.clip(C[...,:3]*255/al,0,255),C[...,3]]).astype(np.uint8)
         self.tx[k]=(self.S.tex(C.copy(),key=('crowd',)+k),X-x0,Y-y0); return self.tx[k]
     def warm(self,height,actions=('stand','walk'),faces=(None,),order=False):
-        """optional, in setup: cut all poses beforehand (about 5 to 15 ms each) so that no frame has to wait"""
+        """optional, in setup: cut all poses beforehand (about 10 to 20 ms each) so that no frame has to wait"""
         need=height*getattr(self.S,'ss',1)*1.25; H=next((b for b in(140,220,340,520,800) if b>=need),1100); [self.bake(n,a,j,f,order,H) for n in self.names for a in actions for f in faces for j in range(9 if a=='kneel' else 2 if a=='tremble' else 8)]
     def frame(self,i,n,a,t,delay,rate=1.,unison=False):
         """which baked pose person i shows at time t"""

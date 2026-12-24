@@ -38,7 +38,7 @@ def draw(S,t):
     elif t<13: page(S,'bare',0,0,1.05); leaves(S,gust(S,f*5,46),shadow=.35); 
     elif t<14:                      # a free vine on bare skin, half grown and whole; sprigs
         page(S,'bare',0,0,1.05); V=vine(S,[(-900,330),(-560,120),(-160,300),(260,120),(620,300),(900,160)],keys(f,[(0,0.),(.9,1.)]),seed=6,width=380,red=500,rooms=3)
-        for i,n in enumerate(('ivy_a','ivy_b','ivy_c','acanthus_a','acanthus_b')): S.sprite(A+f'sprig_{n}.png',-760+i*370,-300,h=300 if n[-1]!='c' else 200,shadow=.4)
+        for n,sx,sh in(('ivy_a',-740,210),('ivy_b',-380,280),('ivy_c',-20,150),('acanthus_a',400,220),('acanthus_b',760,280)): S.sprite(A+f'sprig_{n}.png',sx,-330,h=sh,shadow=.4)
     elif t<15:                      # the hole in the bare page, wind in it
         with S.group(keep=True) as g: page(S,'bare',0,0,1.05); hole(S,-60,60,250,t,.9,seed=11)
         buckle(S,g,-60,60,.25,t,250,wind=.8); leaves(S,spiral_in(S,f,60,at=(-60,60),r=250))

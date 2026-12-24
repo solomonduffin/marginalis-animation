@@ -67,14 +67,16 @@ def look(fx,fy,x,y):
     if abs(dx)<60: return 'd' if dy>0 else 'u'
     return ('d' if dy>-40 else 'u')+('l' if dx<0 else 'r')
 def figures(S,t,zs,fpos,lum=1.,blurry=-.5,only=None):
-    p=step(tw(t)); G=game(t)
-    for n,k,x,y,h,z,fl in FIG:
-        if z not in zs: continue
-        po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; l=hd if hd=='shut' else look(x,hy,*fpos)
-        if po=='reach': po='reachL' if fpos[0]<x else 'reachR'
-        lean=0 if po=='still' else (-3 if fpos[0]<x else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,blend='mul',emit=1.5*lum,sharp=blurry)
-        S.sprite(S.figs[k,po],x,y,scale=s,anchor=(.5,1350/1400),rot=lean+j,**kw)
-        a=math.radians(lean); hx=x+sin(a)*1010*s; S.sprite(S.heads[k,l],hx,y-cos(a)*1010*s,scale=s*1.42,rot=lean*2.2+(9 if l.endswith('l') else -9 if l.endswith('r') else 0)*(l[0]=='d')+j*2,**kw)
+    """paint them all on one sheet, then multiply that sheet into the stone"""
+    p=step(tw(t)); G=game(t); ff=S.project(fpos[0],fpos[1],0)
+    with S.group(blend='mul'):
+        for n,k,x,y,h,z,fl in FIG:
+            if z not in zs: continue
+            po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; q=S.project(x,hy,z); l=hd if hd=='shut' else look(*q,*ff); toL=ff[0]<q[0]
+            if po=='reach': po='reachL' if toL else 'reachR'
+            lean=0 if po=='still' else (-3 if toL else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,emit=1.5*lum,sharp=blurry)
+            S.sprite(S.figs[k,po],x,y,scale=s,anchor=(.5,1350/1400),rot=lean+j,**kw)
+            a=math.radians(lean); hx=x+sin(a)*1010*s; S.sprite(S.heads[k,l],hx,y-cos(a)*1010*s,scale=s*1.42,rot=lean*2.2+(9 if l.endswith('l') else -9 if l.endswith('r') else 0)*(l[0]=='d')+j*2,**kw)
 STEN=[(-690,-60,64,-250,0,-8),(-745,30,60,-250,1,12),(-700,120,56,-250,3,-4),(-760,200,62,-250,4,6),(-70,40,44,1400,1,10),(-318,-190,40,1400,3,-14),(-100,-170,46,1400,0,8),(300,-150,54,200,0,-10),(345,-236,50,200,1,8),(700,-150,56,200,3,14),(600,-215,48,200,2,-6),(455,-250,50,200,4,4),(250,40,46,200,3,-18),(745,30,54,200,1,-9)]
 def stencils(S,zs):
     for x,y,h,z,i,r in STEN:
@@ -162,7 +164,7 @@ def pebbles(S,t,front):
     p=step(t); T=p
     for i,(x,k,s,t0,v,h,b) in enumerate(PEB):
         if (b>.45)!=front: continue
-        y=ledge(x)-s*.3; u=max(0,T-t0) if t>=8.5 else 0; up=230*h*smooth(u/3.6)+4*u; xx=x+v*34*smooth(u/3)+5*sin(u*1.3+i); yy=y-up+3*sin(u*1.7+i); c=light_at(t,xx,yy); rock(S,xx,yy,k,s,(rnd(i,'r')*360+u*v*70),tuple(1.2*a for a in c),z=-8 if front else 6)
+        y=ledge(x)-s*.3; u=max(0,T-t0) if t>=8.5 else 0; up=230*h*smooth(u/3.6)+4*u; xx=x+v*34*smooth(u/3)+5*sin(u*1.3+i); yy=y-up+3*sin(u*1.7+i); c=light_at(t,xx,yy); rock(S,xx,yy,k,s,(rnd(i,'r')*360+u*v*70),tuple((.42+.5*smooth(u))*a for a in c),z=-8 if front else 6)
 def fall(t):
     """the Marotte on its way down the stone fingers: world x,y (middle of the stick), rot"""
     K=[(10.875,(-96,-120),0),(11.0,(-70,-74),38),(11.125,(-30,-8),84),(11.25,(-44,-14),150),(11.375,(-72,52),215),(11.5,(-92,106),262),(11.625,(-118,88),318),(11.75,(-150,168),392),(11.875,(-190,196),455),(12.0,(-226,300),520),(12.125,(-262,440),585)]
@@ -182,7 +184,7 @@ def hand_c(S,kc,kg,m,front=False): lit(S,'handf' if front else 'hand',-192.9,-21
 def stage(S,t,actor=True):
     m0,m1,kc,kg=scene_set(S,t); frz=8<=t<8.5
     lit(S,'root2',610,-690,kc*.9,kg*.5,m0,z=120,anchor=(.5,0),scale=.62,flip=True,shadow=.5,shadow_blur=24)
-    ground(S,kc*1.7,kg,m1)
+    ground(S,kc*1.7,kg*(1.9 if getattr(S,'floor',0) else 1),lamp(S,-330,430,520,pw=1.6) if getattr(S,'floor',0) else m1)
     lit(S,'col1',-556,424,kc*1.3,kg*.8,m1,z=230,anchor=(.5,1),scale=.40,shadow=.5,shadow_blur=20,shadow_off=(-8,8)); shade(S,-556,424,130,14,.7,z=230)
     shade(S,560,443,190,18,.8,z=60); lit(S,'col2',560,446,kc*1.3,kg*.8,m1,z=60,anchor=(.5,1),scale=.46,shadow=.5,shadow_blur=20)
     shade(S,20,446,470,26,.85); hand_c(S,kc,kg,m1)
@@ -191,7 +193,7 @@ def stage(S,t,actor=True):
         cx,cy=CJ; r=CROT+(1.2*sin(step(t)*30) if 9.9<t else 0); compass(S,cx,cy,CL,r,t,op=0,tint=tuple(a*ramp(t,0,1.1,.10,1) for a in (1.15,.98,.72)) if t<8.5 else (1.5,1.2,.8),gild=.35,emit=.25,shadow=.4)
         hand_c(S,kc,kg,m1,front=True)
     shade(S,-240,446,190,18,.8); lit(S,'block',-240,452,kc*1.5,kg*.9,m1,anchor=(.5,1),scale=.50,shadow=.5,shadow_blur=14); lit(S,'drum',-318,458,kc*1.4,kg*.9,m1,z=-10,anchor=(.5,1),scale=.36,rot=-8,shadow=.4)
-    pebbles(S,t,False)
+    drops(S,t); pebbles(S,t,False)
     if t>9.6: night(S,*RC,RR,.92*ramp(t,9.9,10.9))
     if True:
         st=fool_state(t)
@@ -204,7 +206,7 @@ def stage(S,t,actor=True):
     if 10.375<=t<11.25:          # it comes to the open hand
         u=smooth(prog(step(t),10.375,11.25)); M0=S.fool.point(M,'foreR',172,184); compass(S,lerp(CJ[0],M0[0]+3,u),lerp(CJ[1],M0[1]-12,u)-26*sin(pi*u),lerp(CL,64,u),lerp(CROT,60,u)-0*u,t,op=0,tint=(1.5,1.2,.8),gild=.35,emit=.25,shadow=.4)
     if t>=10.875 and t<12.25:
-        _,(mx,my),r=fall(t); marotte(S,t,mx,my,r)
+        _,(mx,my),r=fall(t); marotte(S,t,mx,my,r,h=150,z=-90)
     elif t>=12.25: marotte(S,t,-330,462,96,face='worry')
     pebbles(S,t,True)
     a0=math.atan2(-(tipxy()[1]-RC[1]),tipxy()[0]-RC[0]); 
@@ -216,6 +218,15 @@ def stage(S,t,actor=True):
     lit(S,'left',-1013.8,-653.3,kc*1.35,kg*.55,m1,z=-250,anchor=(0,0),scale=.66,shadow=.7,shadow_blur=40,shadow_off=(14,6)); stencils(S,(-250,))
     lit(S,'root1',-905,-600,kc*.55,kg*.35,m1,z=-420,anchor=(.5,0),scale=.62,shadow=.5,shadow_blur=26); lit(S,'root1',905,-600,kc*.5,kg*.3,m1,z=-460,anchor=(.5,0),scale=.78,flip=True,shadow=.5,shadow_blur=26)
     motes(S,t,kc,kg if t>8.5 else kg*.4,RC if t>9 else (CJ[0]-20,CJ[1]-60))
+DROPS=[(1.7,-330,150),(4.35,-330,150),(6.9,-330,150)]
+def drops(S,t):
+    """water from the roots. At the touch it hangs in the air; afterwards it falls up"""
+    T=tw(t); xy=[]; up=max(0,t-8.5)
+    for t0,x,z in DROPS:
+        u=T-t0
+        if 0<u<1.05 and t<8: xy.append((x,-330+720*u*u))
+    if t>=8: xy=[(-262,-150),(-262,-62),(-262,58)]; xy=[(x,y-90*up*up-20*up) for x,y in xy]
+    if xy and t<11.8: q=np.array(xy,float); S.points(np.repeat(q,2,0),np.tile([[7,15],[3,6]],(len(q),1)),np.tile([[.55,.80,.78,.8],[1.5,1.6,1.4,1.]],(len(q),1)),z=120)
 def tipxy():
     s=CL/2660; a=math.radians(CROT); vx,vy=855,2523; return CJ[0]+s*(vx*cos(a)-vy*sin(a)),CJ[1]+s*(vx*sin(a)+vy*cos(a))
 TX,TY=tipxy()
@@ -226,13 +237,13 @@ def cam_wide(t):
     x=keys(q,[(0,TX),(1.0,TX),(3.2,-250),(5.0,-235),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(1.0,TY+40),(3.2,75),(5.0,82),(7.0,6),(8.0,4),(9.8,-84),(20.5,-94)]); z=keys(q,[(0,0),(1.0,0),(3.2,360),(5.0,430),(7.0,960),(8.0,1000),(10.2,880),(20.5,880)]); return x,y,z
 def floor_shot(S,t):
     """the Marotte on the floor, close; far above, the ring"""
-    S.camera(x=-150,y=0,z=60+30*(t-11.9)); stage_back(S,t); p=step(t)
+    S.camera(x=-150,y=34,z=60+30*(t-11.9)); S.floor=1; stage_back(S,t); S.floor=0; p=step(t)
     # poses: falls in, hits, bounces, rolls, lies still
-    K=[(11.875,-420,-60,-118),(12.0,-400,300,-60),(12.125,-372,170,-34),(12.25,-352,322,-66),(12.375,-340,276,-55),(12.5,-334,330,-63)]; v=K[0]
+    K=[(11.875,-560,-120,-128),(12.0,-520,322,-74),(12.125,-480,190,-50),(12.25,-452,330,-77),(12.375,-430,286,-68),(12.5,-420,334,-75)]; v=K[0]
     for k in K:
         if p>=k[0]-1e-6: v=k
     _,x,y,r=v; S.camera(); S.points([[x+420,520],[x+300,505]],[[1500,120],[900,60]],[(0,.01,.01,.8),(0,.01,.01,.8)],screen=True)
-    H=2100; a=math.radians(r); hh=H*.86; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,H,t=t,rot=r,face='shock' if p<12.625 else 'worry',swap={'eyes':'up'} if p>=12.625 else None,pose=dict(head=pick(p,[(11.875,18),(12.0,-22),(12.125,14),(12.25,-10),(12.375,20),(12.5,30),(12.625,34)]),crest=pick(p,[(11.875,-24),(12.0,30),(12.125,-16),(12.25,14),(12.5,0)]),earL=pick(p,[(11.875,30),(12.0,-30),(12.25,12),(12.5,0)]),earR=pick(p,[(11.875,-30),(12.0,30),(12.25,-10),(12.5,0)]),thread=pick(p,[(11.875,60),(12.0,-40),(12.25,20),(12.5,4)])),seed=9,tint=(1.0,.80,.56),shadow=.55,shadow_blur=22,shadow_off=(-10,18),rim=.25,screen=True)
+    H=2000; a=math.radians(r); hh=H*.86; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,H,t=t,rot=r,face='shock' if p<12.625 else 'worry',swap={'eyes':'up'} if p>=12.625 else None,pose=dict(head=pick(p,[(11.875,18),(12.0,-22),(12.125,14),(12.25,-10),(12.375,24),(12.5,36),(12.625,42)]),crest=pick(p,[(11.875,-24),(12.0,30),(12.125,-16),(12.25,14),(12.5,0)]),earL=pick(p,[(11.875,30),(12.0,-30),(12.25,12),(12.5,0)]),earR=pick(p,[(11.875,-30),(12.0,30),(12.25,-10),(12.5,0)]),thread=pick(p,[(11.875,60),(12.0,-40),(12.25,20),(12.5,4)])),seed=9,tint=(1.0,.80,.56),shadow=.55,shadow_blur=22,shadow_off=(-10,18),rim=.25,screen=True)
 def stage_back(S,t): stage(S,min(max(t,12.3),12.9))
 def close(S,t):
     """the face"""
@@ -245,11 +256,11 @@ def close(S,t):
     motes_close(S,t)
     e='orig' if 0 else pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(15.75,'gold'),(16.625,'gold')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'calm')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'smile')])
     cr=pick(p,[(13,14),(13.25,18),(13.75,30),(13.875,34),(14.0,-30),(14.125,-46),(14.25,-36),(14.375,-40),(15.0,-52),(15.75,-38),(16.375,10),(16.5,6),(16.625,-6),(16.75,-28)]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.75,-3)])
-    H=2950; hx,hy=-70,2390; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36)
+    H=2950; hx,hy=-90,2436; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36)
     pose=add(dict(torso=0,head=hd,crest=cr,armL=42,foreL=20,armR=-44,foreR=-66,h_compass=62),{} if mad else dangle(p,.9)); pose['crest']=cr
     S.fool.draw(hx,hy,H,t=15. if mad else t,pose=pose,swap={'eyes':e,'brows':b,'mouth':mo},parts_fx={'eyes':dict(emit=(1.1 if e.startswith('gold') else 0)*(1.35 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.22,seed=4,show=('compass',))
     if 16.2<=t<16.54:
-        u=(t-16.2)/.333; o=smooth(prog(u,0,.38))*(1-smooth(prog(u,.62,1.))); S.points([[790,-40],[790,-40]],[[1500,1500],[620,620]],[(.22*o,.10*o,.42*o,1),(.35*o,.22*o,.75*o,1)],blend='add'); outsider(S,t*1.7,786,-40,150,open=o)
+        u=(t-16.2)/.333; o=smooth(prog(u,0,.38))*(1-smooth(prog(u,.62,1.))); S.points([[812,-330],[812,-330]],[[1500,1500],[620,620]],[(.22*o,.10*o,.42*o,1),(.35*o,.22*o,.75*o,1)],blend='add'); outsider(S,t*1.7,812,-330,138,open=o)
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
 def final(S,t):

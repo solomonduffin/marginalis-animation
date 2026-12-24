@@ -74,8 +74,8 @@ THUD=2.5+LIFT+.50
 T3=11.0; TEND=19.5; THUD19=16.95; CLICKS=(17.45,17.90); OUTAT=19.12
 def pg(X,Y): return FC[0]+X/2320.,FC[1]-Y/2320.          # page units (frame centre, y down) -> book units
 def zd(z): return 50/36*1920/(2320.*z)                    # page scale on screen -> camera distance
-CX=[(0,0),(.7,0),(3.1,-190),(5.1,-150),(8.0,430),(9.4,470),(11.0,0)]; CY=[(0,80),(.7,80),(3.1,905),(9.4,905),(11.0,80)]
-CZ=[(0,.4655),(.7,.468),(3.1,1.26),(5.1,1.32),(8.0,1.38),(9.4,1.42),(11.0,.405)]
+CX=[(0,0),(.7,0),(3.1,-190),(4.7,-165),(7.8,110),(9.4,135),(11.0,0)]; CY=[(0,80),(.7,80),(3.1,905),(9.4,905),(11.0,80)]
+CZ=[(0,.4655),(.7,.468),(3.1,1.20),(5.1,1.24),(8.0,1.32),(9.4,1.36),(11.0,.405)]
 def close_board(t,t0=15.15):
     d=t-t0; M=TMAX; A=math.radians(84); n=1.20
     if d<=0: return M
@@ -93,7 +93,7 @@ def strapclose(t,tc):
     if d>-.10: return .015*(1+d/.10)
     return 0.
 def s19(t):
-    X,Y=spline(t,CX),spline(t,CY); w=sm(pr(t,T3,13.4)); lz=[(a,math.log(zd(b))) for a,b in CZ[:-1]]+[(11.0,math.log(zd(.405))),(12.7,math.log(3.75)),(14.6,math.log(4.45)),(16.6,math.log(4.75)),(19.,math.log(4.6))]
+    X,Y=spline(t,CX),spline(t,CY); w=sm(pr(t,T3,13.4)); lz=[(a,math.log(zd(b))) for a,b in CZ[:-1]]+[(11.0,math.log(zd(.405))),(12.7,math.log(3.75)),(14.6,math.log(4.45)),(16.6,math.log(5.0)),(19.,math.log(4.86))]
     x,y=pg(X,Y); el=math.radians(spline(t,[(10.95,90),(12.5,70),(14.4,38),(16.4,18),(19.,16.5)])); az=math.radians(spline(t,[(10.95,0),(12.5,8),(14.4,23),(16.4,30.5),(19.,31.5)]))
     k=sm(pr(t,T3,15.8)); tg=(mix(x,.42,k),mix(y,.02,k),mix(H,.27,k)); lv=[1.,1.,1.]+[leaf_t(t,a,d) for a,d in((12.0,1.15),(12.72,1.05),(13.36,1.0),(13.92,1.0))]
     puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.45*puff)*(1-.35*sm(pr(t,18.75,19.0))*(.5+.5*math.sin(t*19)))*(1-smr(a)); lit=1.

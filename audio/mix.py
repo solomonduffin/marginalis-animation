@@ -1,6 +1,7 @@
 """The whole soundtrack, tied to the edit: cue times are inside a scene, so sound follows any change in edit/film.json.
   python audio/mix.py             -> out/audio/mix.wav (48 kHz, 24 bit) + stems + out/audio/report.txt with measured levels
   python audio/mix.py --check     also says which cues are buried under others, and in which band they would need room
+  python audio/mix.py --credits   -> rewrites the credit list in docs/SOUND.md from the cues as they are now
   python audio/mix.py --only s09  -> out/audio/s09.wav: one scene alone with 2 s before and after, same gain as the last full mix
 Cues live in audio/cues/sNN.json (or audio/cues/film.json with film time): a list of
  {"t":3.2,"s":"bell_small","in":0,"len":1.5,"g":-6,"pan":0,"a":0.01,"r":0.3,"rate":1,"rev":0.2,"hp":0,"lp":0,"bus":"fx","note":"..."}
@@ -106,7 +107,7 @@ def main(only=None,check=False):
     for _ in range(3): y,red=limit(x*10**(G/20)); e=-16.-lufs(y); G+=e;
     y,red=limit(x*10**(G/20)); tp=truepeak(y)
     if tp>-1.05: y*=10**((-1.05-tp)/20); tp=-1.05
-    y=y.astype(np.float32); sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
+    y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
     L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]+[f'  SLATE? {i} t={c["t"]}: {slate(c)}' for _,c,i in J if slate(c)]
@@ -119,6 +120,9 @@ def main(only=None,check=False):
         z=y[int(s['start']*SR):int((s['start']+s['len'])*SR)]; w=[20*np.log10(np.sqrt((z[i:i+SR]**2).mean())+1e-9) for i in range(0,len(z)-SR//2,SR)]; L.append(f"{s['id']} rms per second: "+' '.join(f'{v:.0f}' for v in w)); hole+=[f"{s['id']}+{i}" for i,v in enumerate(w) if v<-52 and not any(a-1<s['start']+i<b for a,b in quiet)]
     L.append('unplanned holes: '+(' '.join(hole) or 'none')); j=np.abs(np.diff(y,2,axis=0)).max(1);
     if check: L+=buried(E,N)
+    if os.path.exists('docs/SOUND.md') and not bad:
+        d=open('docs/SOUND.md',encoding='utf-8').read(); a_,b_='<!-- measured start -->','<!-- measured end -->'
+        if a_ in d: t_='\n'.join(['Written by the last full mix; the long version is out/audio/report.txt.','','| | |','|---|---|',f'| Loudness of the whole film | {lufs(y):.1f} LUFS |',f'| True peak | {tp:.2f} dBTP |',*[f'| {n}, while sounding | {act(bus[b]*g):.1f} LUFS |' for n,b in(('Music','music'),('Effects','fx'),('Beds','amb'))],f'| Cues | {len(J)}, none failed |',f"| Unplanned holes | {', '.join(hole) or 'none'} |"]); open('docs/SOUND.md','w',encoding='utf-8',newline='\n').write(d[:d.index(a_)+len(a_)]+'\n'+t_+'\n'+d[d.index(b_):])
     L.append(f'time: cues {t1-t0:.1f} s, spaces {t2-t1:.1f} s, all {time.time()-t0:.1f} s'); open('out/audio/report.txt','w',encoding='utf-8').write('\n'.join(L)); print('\n'.join(L))
 def buried(E,N):
     tot=np.zeros((N//FR+3,18));
@@ -129,4 +133,17 @@ def buried(E,N):
         n=min(len(P),len(tot)-i); p=P[:n]; w=p.sum(1); top=np.argsort(w)[::-1][:max(1,int(.3*(w>w.max()*.03).sum()))]; q=10*np.log10((p[top]+1e-9)/(tot[i:i+n][top]-p[top]+1e-9)); share=p[top]/p[top].sum(1,keepdims=True); q=np.where(share>.04,q,-99).max(1); v=float(np.median(q))
         if v<2: o.append((v,f"  {sid} {t:6.2f} {c['s']:32s} best band {v:+.0f} dB against the rest ({EDGE[int(np.argmax(p[top].sum(0)))]:.0f} Hz) {c.get('note','')[:60]}"))
     return [f'buried cues ({len(o)}):']+[q for _,q in sorted(o)]
-if __name__=='__main__': a=argparse.ArgumentParser(); a.add_argument('--check',action='store_true'); a.add_argument('--only'); o=a.parse_args(); main(o.only,o.check)
+def credits():
+    """rewrites the credit list in docs/SOUND.md from the cues as they are now"""
+    used={}
+    for s in scenes():
+        for c in json.load(open(f"audio/cues/{s['id']}.json",encoding='utf-8')):
+            if c.get('s','mute') in('mute','hold') or c.get('off'): continue
+            n=c['s']; k=c.get('k',{}); q=[n] if not n.startswith('syn:') else {'freeze':[k.get('src','vox_dufay_ave_regina')],'hum':['vox_dufay_ave_regina'],'cluster':['vox_dufay_ave_regina'],'grid':['mus_branle_chandelier_chevaux'],'march':['sfx_marching_slow'],'rip':['sfx_paper_rips'],'gongrev':['perc_gong_crescendo'],'ghost':[k.get('src','sfx_skylark_malton')]}.get(n[4:],[])
+            for x in q: used.setdefault(x,set()).add(s['id'][1:])
+    need=[n for n in used if LIC[n]['license'].upper().startswith('CC BY') ]; free=[n for n in used if n not in need]; row=lambda n:f"| {LIC[n]['title'].split(':')[0][:90].replace('|','/')} | {LIC[n]['creator'].replace('|','/')} | {LIC[n]['license']} | [{LIC[n]['holder']}]({LIC[n]['page']}) | `{n}` | {', '.join(sorted(used[n]))} |"
+    T=['| Recording | By | Licence | Source | File | Scenes |','|---|---|---|---|---|---|']; who={}
+    for n in sorted(free): who.setdefault((LIC[n]['creator'],LIC[n]['license']),[]).append(n)
+    out='\n'.join([f'**Must be credited ({len(need)}).**','',*T,*[row(n) for n in sorted(need)],'',f'**No credit required, thanked anyway ({len(free)} recordings).** Pages and titles are in research/sources/sound.jsonl.','','| By | Licence | Files |','|---|---|---|',*[f"| {w} | {l} | {', '.join(f'`{n}`' for n in q)} |" for (w,l),q in sorted(who.items(),key=lambda z:-len(z[1]))]])
+    p='docs/SOUND.md'; d=open(p,encoding='utf-8').read(); a,b='<!-- credits start -->','<!-- credits end -->'; d=d[:d.index(a)+len(a)]+'\n'+out+'\n'+d[d.index(b):]; open(p,'w',encoding='utf-8',newline='\n').write(d); print(len(need),'to credit,',len(free),'free')
+if __name__=='__main__': a=argparse.ArgumentParser(); a.add_argument('--check',action='store_true'); a.add_argument('--only'); a.add_argument('--credits',action='store_true'); o=a.parse_args(); credits() if o.credits else main(o.only,o.check)

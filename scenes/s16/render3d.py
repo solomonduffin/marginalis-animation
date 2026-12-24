@@ -102,6 +102,11 @@ OUT='out/frames3d/s16/'
 if mode=='time':
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); bpy.context.view_layer.update(); print('SETUP',t,round(time.time()-q,2),flush=True)
     os._exit(0)
+if mode=='prof':     # how long everything but the light takes: tiny picture, CPU, one sample (never for real frames)
+    s.cycles.device='CPU'; s.cycles.samples=1; s.cycles.use_denoising=False; s.render.resolution_x,s.render.resolution_y=64,36; s.render.threads_mode='FIXED'; s.render.threads=4; s.render.filepath=os.path.abspath(OUT+'prof.png')
+    for a in A[2:]: k,v=a.split('='); setattr(s.cycles if hasattr(s.cycles,k) else s.render,k,eval(v))
+    for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); q1=time.time(); bpy.ops.render.render(write_still=False); print('PROF',t,'setup',round(q1-q,2),'sync+render',round(time.time()-q1,2),flush=True)
+    os._exit(0)
 if mode=='pose':     # pose name tilt,lean,size spin1,spin2,...   look at one form from many sides
     x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=960,540; tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
     for z in A[3].split(','): tl.main_pose=lambda t,z=float(z):(tl.ry(y*tl.D2R)@tl.rx(x*tl.D2R)@tl.rz(z*tl.D2R),sz); setup(tt); s.render.filepath=os.path.abspath(f'{OUT}at/pose_{float(z):04.0f}.png'); bpy.ops.render.render(write_still=True)

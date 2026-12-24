@@ -37,7 +37,11 @@ def build():
     get=lambda n:C.setdefault(n,load(n))
     for n,b in FR: g=flat(get(n)[b[1]:b[3],b[0]:b[2]]); w,h=b[2]-b[0],b[3]-b[1]; m=np.concatenate([g,g[:,::-1]],1); add('frieze',fit(m),2*w/h)
     for n,b in PI: g=flat(get(n)[b[1]:b[3],b[0]:b[2]]); add('pil',fit(g),(b[2]-b[0])/(b[3]-b[1]))
-    for n,b in PA: g=flat(get(n)[b[1]:b[3],b[0]:b[2]]); add('panel',fit(g),(b[2]-b[0])/(b[3]-b[1]))
+    for i,(n,b) in enumerate(PA):
+        g=flat(get(n)[b[1]:b[3],b[0]:b[2]]); h,w=g.shape; box=lambda x0,y0,x1,y1,v:g.__setitem__((slice(int(y0*h),int(y1*h)),slice(int(x0*w),int(x1*w))),v)
+        if i==1: box(.105,.815,.305,.90,.92); box(.70,.815,.90,.90,.92)        # captions out: no words in this film
+        if i==8: box(0,.925,.135,1.,.12)
+        add('panel',fit(g),(b[2]-b[0])/(b[3]-b[1]))
     for n,b in FACE: g=flat(get(n)[b[1]:b[3],b[0]:b[2]]); add('face',fit(g),(b[2]-b[0])/(b[3]-b[1]))
     for n,(x,y,r) in DI: g=flat(get(n)[y-r:y+r,x-r:x+r],1. if 'durer' in n else .6); add('disc',fit(g),1.)
     for i,(c,w) in enumerate([(9,7),(13,9),(6,4)]): add('win',win(i,c,w,i!=1),1.4)

@@ -86,24 +86,35 @@ def fool(S,t,p):
         face=pick(p,[(9.9,'curious'),(11.75,'wonder'),(12.4,'delight'),(13.375,'curious'),(14.25,'sad'),(15.0,'worry'),(15.75,'sad'),(16.25,'sad'),(17.1,'blank')])
         swap=pick(p,[(9.9,{}),(13.375,{'eyes':'down','brows':'worry' if False else 'calm','mouth':'flat'}),(14.25,{'eyes':'left','brows':'sad','mouth':'flat'}),(15.0,{'eyes':'down','brows':'sad','mouth':'frown'}),(16.25,{'eyes':'left','brows':'sad','mouth':'flat'}),(17.1,{})])
         if a>.02 and mir and p<18.4: v=pose.get('head',0); pose['head']=(-v if False else v,0,0,-1,1)
+    gl=max(math.sin(math.pi*prog(p,13.4,14.2)),math.sin(math.pi*prog(p,14.9,16.4)))
     r=math.radians(rot); foot=(cx-math.sin(r)*h*.5,cy+math.cos(r)*h*.5)
     sil=smooth(prog(p,17.6,19.2)); fx=dict(shadow=.34,shadow_off=(6,10),shadow_blur=12,shadow_col=(.01,.015,.07),rim=.4,flat=.80*sil,flatcol=(.10,.025,.03))
-    return S.fool.draw(foot[0],foot[1],h,t=t,pose=pose,face=face,swap=swap,show=('compass',),rot=rot,seed=13,jitter=.7,**fx)
+    return S.fool.draw(foot[0],foot[1],h,t=t,pose=pose,face=face,swap=swap,show=('compass',),rot=rot,seed=13,jitter=.7,parts_fx={'h_compass':dict(glint=.9*gl,emit=.55*gl)},**fx)
+CIRC='''uniform vec2 ce; uniform float rad,am,sw,wd; vec4 image(vec2 p){ vec2 q=p-ce; float r=length(q); float a=fract(atan(q.x,q.y)/6.28318+.5); float on=smoothstep(sw,sw-.012,a); float d=abs(r-rad); float l=smoothstep(wd*1.6,wd*.5,d); float hd=exp(-pow(max(0.,sw-a)*9.,2.))*step(a,sw)*step(sw,.999); vec3 c=vec3(1.9,1.38,.58)*l*(1.+1.2*hd)+vec3(.9,.55,.16)*exp(-d*55.)*.35; return vec4(c*on*am,l*on*am); }'''
+def circle(S,t,M,cam): # the Fool's own perfect circle: one alone, against the ring of hands
+    a=smooth(prog(t,15.15,15.35))*(1-smooth(prog(t,16.7,17.5)))
+    if a<=0 or M is None: return
+    hx,hy=S.fool.point(M,'torso',300,300); x,y,z=cam; S.shader(CIRC,dict(ce=((hx-x)*z/540,-(hy-y)*z/540),rad=142*z/540,am=a,sw=smoother(prog(t,15.2,15.95))*1.02,wd=1.5/540),blend='add')
 # ------------------------------------------------------------------ the light in the opening
 SUN='''uniform float rad,am,zoom; uniform vec2 ce; vec4 image(vec2 p){ vec2 q=(p-ce)/zoom; float r=length(q); float R0=rad/540.; if(rad<=.5) return vec4(0); float e=fwidth(r); float d=1.-smoothstep(R0-e,R0+e,r); float u=r/R0; float an=atan(q.y,q.x); float br=fbm(vec2(an*9.,r*7.-T*.10))*.6+fbm(vec2(an*31.,r*16.-T*.16))*.4; vec3 c=mix(vec3(1.30,.98,.46),vec3(1.12,.58,.14),smoothstep(.10,.80,u+(br-.5)*.55)); c=mix(c,vec3(.92,.30,.05),smoothstep(.70,1.02,u+(br-.5)*.30)); c*=.86+.32*br; float k=an/6.28318*150.; float id=floor(k); float fr=abs(fract(k)-.5+.25*(hash11(id+3.)-.5)); float a0=.10+.30*hash11(id+.5),a1=.55+.45*hash11(id+7.); float ln=smoothstep(.13/u*.5,.03/u*.5,fr)*smoothstep(a0,a0+.05,u)*(1.-smoothstep(a1,a1+.12,u)); c*=1.-.30*ln; c*=1.-.35*smoothstep(.985,1.,u); float g=exp(-max(r-R0,0.)*5.5)*.55*am; vec3 G=vec3(1.0,.42,.10)*g; return vec4(mix(G,c,d),max(d,0.)); }'''
 def sun(S,t,cam,glow=False):
     rad=300*smoother(prog(t,16.4,20.6))**1.15; 
     if rad<1: return 0
     x,y,z=cam; S.shader(SUN,dict(rad=rad,am=smooth(prog(t,16.6,20)),zoom=z,ce=((-x*z)/540,(y*z)/540))); return rad
+def spheres(t,p,z,hinge):
+    a=smooth(prog(t,6.2,8.4))*(1-hinge)
+    if a<=0: return ()
+    r=[ring_state(i,t,p) for i in range(3)]; top=lambda q:q[0]-q[1]*.285; hem=lambda q:q[0]+q[1]*.70
+    return (((hem(r[2])+top(r[1]))/2*z,13*z**.6,a),((hem(r[1])+top(r[0]))/2*z,17*z**.6,a),((hem(r[0])+26)*z,20*z**.6,a*.9))
 def draw(S,t):
     p=step(t); cam=camera(t); x,y,z=cam; S.camera(x,y,0,z); warm=smooth(prog(t,16.8,20.4)); wake=smooth(prog(t,.25,3.0)); hinge=smooth(prog(t,9.4,11.2))*(1-smooth(prog(t,17.0,18.9)))
     calm=(lerp(0,-120,hinge),lerp(0,-30,hinge),lerp(420,760,hinge),lerp(.55*smooth(prog(t,4,8)),.92,hinge))
-    S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35-14*t),zoom=z**.35,calm=calm,warm=warm*.9,wc=(-x*z,-y*z),t=t)
+    S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35-14*t),zoom=z**.35,calm=calm,warm=warm*.9,wc=(-x*z,-y*z),t=t,rings=spheres(t,p,z,hinge))
     sun(S,t,cam)
     draw_far_ring(S,2,t,p,warm); draw_far_ring(S,1,t,p,warm*.7)
     S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.8,y*.8-34*t),zoom=z**.8,calm=calm,t=t)
     behind=p>=17.0
-    if behind: fool(S,t,p)
+    if behind: circle(S,t,fool(S,t,p),cam)
     near_ring(S,t,p,warm*.5)
-    if not behind: fool(S,t,p)
+    if not behind: circle(S,t,fool(S,t,p),cam)
     S.post.update(bloom=.45,paper=.42,vig=.30)

@@ -69,11 +69,24 @@ in vec2 pos; in vec2 uv; in float shade; uniform vec2 R; out vec2 v; out float s
 MF='''#version 430
 in vec2 v; in float s; out vec4 o; uniform sampler2D tex; uniform float opacity; uniform vec3 tint; void main(){ vec4 c=texture(tex,v,-.3); o=vec4(c.rgb*max(s,0.)*tint,c.a)*opacity; }'''
 BL={'over':(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA),'add':(moderngl.ONE,moderngl.ONE),'screen':(moderngl.ONE,moderngl.ONE_MINUS_SRC_COLOR),'mul':(moderngl.DST_COLOR,moderngl.ONE_MINUS_SRC_ALPHA)}
+USED=[]
+def warm(sid):
+    """while waiting for the GPU: make sure the textures this scene used last time are decoded and ready on disk"""
+    import shutil
+    f=os.path.join(ROOT,'out','texcache',sid+'.txt')
+    if not os.path.exists(f): return
+    for p in open(f,encoding='utf-8').read().split('\n'):
+        try:
+            if p and os.path.getsize(p)>5e4: _premul_file(p,only_make=True)
+        except OSError: pass
+def remember(sid):
+    d=os.path.join(ROOT,'out','texcache'); os.makedirs(d,exist_ok=True); open(os.path.join(d,sid+'.txt'),'w',encoding='utf-8').write('\n'.join(dict.fromkeys(USED)))
 def _premul(a): a=a.astype(np.uint16); al=a[...,3:4]; rgb=(a[...,:3]*al+127)//255; return np.concatenate([rgb,al],-1).astype(np.uint8)
-def _premul_file(p):
+def _premul_file(p,only_make=False):
     """decoded, premultiplied pixels of an image file, kept ready on disk (out/texcache) so jobs hold the GPU for as short as possible"""
     import hashlib,shutil
     st=os.stat(p); d=os.path.join(ROOT,'out','texcache'); f=os.path.join(d,hashlib.md5(f'{os.path.normcase(os.path.abspath(p))}|{st.st_mtime_ns}|{st.st_size}'.encode()).hexdigest()+'.npy')
+    if only_make and os.path.exists(f): return
     try: return np.ascontiguousarray(np.load(f))
     except (OSError,ValueError,EOFError): pass
     a=np.ascontiguousarray(_premul(np.asarray(Image.open(p).convert('RGBA'))))
@@ -130,7 +143,7 @@ class Stage:
         if isinstance(img,str):
             p=img if os.path.isabs(img) else os.path.join(ROOT,img); k=os.path.normpath(p)
             if k in self._texs: return self._texs[k]
-            a=_premul_file(p)
+            a=_premul_file(p); USED.append(p)
             t=self._gl.texture((a.shape[1],a.shape[0]),4,a); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; self._texs[k]=t; return t
         else:
             k=key or id(img)

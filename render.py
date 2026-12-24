@@ -16,16 +16,17 @@ path=o.scene or f'scenes/{o.sid}/scene.py'; sp=importlib.util.spec_from_file_loc
 D=m.DUR; t1=o.t1 or D; name=o.sid+(('_'+o.tag) if o.tag else ''); FR='out/frames/'; os.makedirs(FR,exist_ok=True)
 def run(S,ts,cb):
     for i,t in enumerate(ts): S.begin(t); m.draw(S,t); cb(i,t,S.finish())
-with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'frames')):
-    from kit.engine import Stage
-    ss=o.ss or (2 if (o.final or o.at) else 1); S=Stage(ss=ss); tt=time.time(); m.setup(S); print(f'setup {time.time()-tt:.1f}s'); tt=time.time()
+from kit.engine import Stage,warm,remember
+warm(o.sid); later=[]     # files are written after the GPU is free again
+with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'frames')) as info:
+    ss=o.ss or (2 if (o.final or o.at) else 1); S=Stage(ss=ss); tt=time.time(); m.setup(S); info['setup']=round(time.time()-tt,1); print(f'setup {time.time()-tt:.1f}s'); tt=time.time()
     if o.at:
-        def cb(i,t,f): p=o.out if o.out else f'{FR}{name}_{t:.2f}.png'; Image.fromarray(f).save(p); print(p)
+        def cb(i,t,f): p=o.out if o.out else f'{FR}{name}_{t:.2f}.png'; later.append((p,f.copy()))
         run(S,[float(x) for x in o.at.split(',')],cb)
     elif o.sheet or o.strip is not None:
         ts=[o.t0+(t1-o.t0)*(i+.5)/o.n for i in range(o.n)] if o.sheet else [o.strip+i/o.fps for i in range(o.n) if o.strip+i/o.fps<D]; c=4 if o.n>6 else 3; w,h=640,360; rows=(len(ts)+c-1)//c; im=Image.new('RGB',(c*w,rows*(h+18)),'#111'); d=ImageDraw.Draw(im)
-        def cb(i,t,f): x,y=(i%c)*w,(i//c)*(h+18); im.paste(Image.fromarray(f).resize((w-4,h-3),Image.LANCZOS),(x+2,y+17)); d.text((x+6,y+3),f'{t:.2f}s',fill='#fff')
-        run(S,ts,cb); p=o.out or (f'{FR}{name}_sheet.jpg' if o.sheet else f'{FR}{name}_strip_{o.strip:.1f}.jpg'); im.save(p,quality=90); print(p)
+        def put(i,t,f): x,y=(i%c)*w,(i//c)*(h+18); im.paste(Image.fromarray(f).resize((w-4,h-3),Image.LANCZOS),(x+2,y+17)); d.text((x+6,y+3),f'{t:.2f}s',fill='#fff')
+        run(S,ts,lambda i,t,f:later.append((i,t,f.copy()))); p=o.out or (f'{FR}{name}_sheet.jpg' if o.sheet else f'{FR}{name}_strip_{o.strip:.1f}.jpg'); sheet=(put,im,p)
     else:
         n0,n1=round(o.t0*24),round(t1*24); p=o.out or (f'out/scenes/{name}.mp4' if o.final else f'out/preview/{name}.mp4'); tmp=p[:-4]+'.part.mp4'
         v=['-vf','scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-threads','8']
@@ -33,6 +34,14 @@ with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'fra
         run(S,[i/24 for i in range(n0,n1)],lambda i,t,fr:f.stdin.write(fr.tobytes())); f.stdin.close()
         if f.wait(): sys.exit('ffmpeg failed')
         os.replace(tmp,p); print(p,f'{n1-n0} frames in {time.time()-tt:.1f}s'); done=(p,'final' if o.final else 'preview')
+if o.at:
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda q:Image.fromarray(q[1]).save(q[0],compress_level=2),later))
+    print('\n'.join(q[0] for q in later))
+elif o.sheet or o.strip is not None:
+    for q in later: sheet[0](*q)
+    sheet[1].save(sheet[2],quality=90); print(sheet[2])
+remember(o.sid)
 try: done
 except NameError: done=None
 if done and not o.tag and not o.scene and n0==0 and n1==round(D*24):

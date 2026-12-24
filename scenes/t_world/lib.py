@@ -143,3 +143,23 @@ def check(rows,path,H=430,cols=5,size={}):
             for k in sorted(p.parts,key=lambda k:p.parts[k].get('z',0)):
                 d=p.parts[k]; f=d.get('faces',{}); mesh_draw(bg,f"{CAST}/{n}/{f.get(sw.get(k,face),d['img'])}",M[k])
     Image.fromarray(np.clip(bg,0,255).astype(np.uint8)).save(path,quality=90); print('check',path,bg.shape)
+
+def fade(name,part,piv,k,line,width):
+    """Melt a cut that runs through the middle of a figure into the filled part below: alpha falls to 0 along `line` (source px) over `width` source px. Faces too."""
+    d=f'{CAST}/{name}'; q=json.load(open(d+'/rig.json'))['parts'][part]; L=((np.array(line,float)-piv)*k+q['pivot']); fs={q['img'],*q.get('faces',{}).values()}
+    for f in fs:
+        a=np.array(Image.open(f'{d}/{f}').convert('RGBA')); m=np.full(a.shape[:2],255,np.uint8); cv2.polylines(m,[np.round(L).astype(np.int32)],False,0,1); r=np.clip(cv2.distanceTransform(m,cv2.DIST_L2,5)/(width*k),0,1); r=r*r*(3-2*r)
+        a[...,3]=(a[...,3]*r).astype(np.uint8); Image.fromarray(a).save(f'{d}/{f}',compress_level=3)
+
+def strip_red(name,part,ymax=1.):
+    """Remove slivers of a red neighbour (and the rim round them) from a blue part; ymax = only the upper fraction of the part"""
+    d=f'{CAST}/{name}'; q=json.load(open(d+'/rig.json'))['parts'][part]; f=f"{d}/{q['img']}"; a=np.array(Image.open(f).convert('RGBA')); r,g,b,al=[a[...,i].astype(int) for i in range(4)]; H=int(len(a)*ymax)
+    red=((r-b>45)&(r-g>45)&(al>60)).astype(np.uint8); red[H:]=0; red=cv2.morphologyEx(red,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); keep=((b>=r)&(al>60)).astype(np.uint8); keep=cv2.morphologyEx(keep,cv2.MORPH_OPEN,np.ones((9,9),np.uint8)); keep=cv2.dilate(keep,np.ones((13,13),np.uint8))
+    z=cv2.dilate(red,np.ones((17,17),np.uint8)); z[H:]=0; m=((z>0)&(keep==0)|(red>0)); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.); a[...,3]=(al*(1-m)).astype(np.uint8); Image.fromarray(a).save(f,compress_level=3); return int(red.sum())
+
+def biggest(name,part,er=9):
+    """Keep only the main shape of a part: scraps joined by a thin neck or lying loose are dropped"""
+    d=f'{CAST}/{name}'; q=json.load(open(d+'/rig.json'))['parts'][part]; f=f"{d}/{q['img']}"; a=np.array(Image.open(f).convert('RGBA')); al=a[...,3]; sat=a[...,:3].max(2).astype(int)-a[...,:3].min(2)
+    m=((al>120)&((sat>50)|(a[...,:3].max(2)<90))).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); e=cv2.erode(m,np.ones((er,er),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(e)
+    if n<3: return 0
+    b=1+int(np.argmax(st[1:,4])); k=cv2.dilate((l==b).astype(np.uint8),np.ones((er+16,er+16),np.uint8)); k=cv2.GaussianBlur(k.astype(np.float32),(0,0),1.); lost=int(((al>120)&(k<.5)).sum()); a[...,3]=(al*k).astype(np.uint8); Image.fromarray(a).save(f,compress_level=3); return lost

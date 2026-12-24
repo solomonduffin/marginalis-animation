@@ -35,7 +35,7 @@ def film():
     for n in range(85):
         a=lambda x,y,z=1: x<=n<y; q=_A(); f='concentrate'; m='worry'; sw={}; st='R'
         if n<24:
-            k=(n-8)%4 if n>=8 else 3; i=max(0,(n-8)//4); s='LR'[i%2]; q=add(q,_step(s,k)); st=s if k==3 else ('R' if s=='L' else 'L')
+            k=n%4; i=n//4; s='LR'[i%2]; q=add(q,_step(s,k)); st=s if k==3 else ('R' if s=='L' else 'L')
             q['crest']=FWD; q['head']=[2,-3,3,0][k]; f='curious' if (n//8)%2 else 'concentrate'; q['m_stick']+= [0,4,-3,0][k]
         elif n<34:   # caught with one foot in the air. The cock looks round first, then the Fool
             q=add(q,_leg('L',50 if n<25 else 47,-72 if n<25 else -58,-6,-6),dict(torso=4 if n<27 else 1,armL=-34,foreL=-40)); st='R'; f='concentrate' if n<25 else 'stare'
@@ -188,11 +188,12 @@ def eyetex(S,kind,shut,q,lx,ly):
         al=a[...,3:4].astype(np.float32); a=np.concatenate([np.where(al>0,np.clip(a[...,:3]*255./np.maximum(al,1),0,255),0),al],-1).astype(np.uint8); S.tex(a,key=k)
     return S._texs[k]
 def fool(S,t,n,g,dk,gx,gy):
-    q,f,sw,m,st=S.film[n]; x,dy=S.path[n]; y=YG+dy; z=0 if n<65 else 22*(n-65); y=(YG)*F/(F+z)+dy; h=H0*F/(F+z)
+    q,f,sw,m,st=S.film[n]; x,dy=S.path[n]; y=YG+dy; z=0 if n<65 else 22*(n-65); y=(YG)*F/(F+z)+dy; h=H0*F/(F+z); far=F+z-S.cam[2]
+    if far<130: return
     with S.group(keep=True) as G: S.fool.draw(x,y,h,t=t,pose=add(q,{k:v*.6 for k,v in dangle(t).items() if k!='crest'}),face=f,swap=sw,show=('marotte',),mface=m,flip=True,seed=3,z=z)
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-90,-10,180,20),skia.Paint(Color=skia.Color(0,14,16,205),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,8))),key='cs',w=300,h=100,x=x+4,y=YG*F/(F+z)+3,z=z,res=1)
-    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.8),ck=.42*dk,dk=.92*dk,gc=GOLD,cc=(.66,.86,.84)))
+    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.8),ck=.42*dk,dk=.92*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front

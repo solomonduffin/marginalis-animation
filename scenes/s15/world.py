@@ -42,7 +42,7 @@ def cam(t):
     tg=spline(t,[(0,(1.5,5.,8.6)),(5.0,(1.5,5.,8.6)),(7.6,(1.5,3.,4.2)),(9.,(1.5,3.,4.4)),(12.6,(-2.4,1.,7.8)),(15.,(-2.8,1.,8.4)),(20,(-1.,1.,8.4))]); tg=tg*(1-e)+BEND*e
     a=float(ss(t,.25,3.4)); d1=(MOON-p)/np.linalg.norm(MOON-p); d2=(tg-p)/np.linalg.norm(tg-p); d=d1*(1-a)+d2*a; tg=p+d/np.linalg.norm(d)*40
     lens=math.exp(keys(t,[(.0,math.log(L0)),(.15,math.log(L0)),(3.5,math.log(29.)),(5,math.log(29.)),(20,math.log(29.))])); return p,tg,lens
-L0=300/1920*36*MD/MR; SOLR=4.75; DEND=29/36*1920*SOLR/200
+L0=300/1920*36*MD/MR; SOLR=4.62; DEND=29/36*1920*SOLR/200
 # ---------------------------------------------------------------- materials
 IM={}
 def img(p,cs='sRGB'):
@@ -181,6 +181,7 @@ def update(sc,dg=None):
     props(t,V,Mw,np.array(p),yl)
 FT_OVER=[None]
 def moon_px(t): p,tg,ln=cam(t); f=(tg-p)/np.linalg.norm(tg-p); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); q=MOON-p; F=ln/36*1920; return [float(F*(q@r)/(q@f)),float(-F*(q@u)/(q@f)),float(F*MR/np.linalg.norm(q))]
+json.dump(dict(body=[list(r) for r in body(20.)],cam=[list(map(float,x)) if hasattr(x,'__len__') else float(x) for x in cam(20.)]),open(AP('scenes/s15/last.json'),'w'))
 json.dump([moon_px(k/24) for k in range(48)],open(AP('scenes/s15/moon.json'),'w'))
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:]; mode,out,W_,H_,SMP=a[0],a[1],int(a[2]),int(a[3]),int(a[4]); gpu(s,SMP,W_,H_,adaptive=.03 if SMP<40 else .015); s.cycles.max_bounces=5; s.cycles.diffuse_bounces=3; s.cycles.glossy_bounces=2; s.cycles.transparent_max_bounces=24; s.cycles.sample_clamp_indirect=4; s.cycles.use_fast_gi=False

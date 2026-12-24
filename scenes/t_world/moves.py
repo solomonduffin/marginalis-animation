@@ -31,7 +31,7 @@ ACT={
  'cloak_one':[({},'calm'),(dict(hood=10,clawL=14,foot=-16,clawR=-22,train=10),'peek'),(dict(body=4,hood=-14,clawL=-14,foot=16,clawR=24,train=-14),'shock')],
  'div':[({},'calm'),(dict(torso=3,head=8,legL=-13,legR=11),'right'),(dict(torso=-3,head=-8,legL=11,legR=-11),'shock')],
  'persian_wings':[({},'calm'),(dict(wingL=16,wingR=-16,tipL=20,tipR=-20,head=5),'left'),(dict(wingL=-14,wingR=14,tipL=-24,tipR=24,head=-5),'shock')],
- 'elephant_blue':[({},'calm'),(dict(head=-12,trunk=-30,armA=-26,armB=16,legL=20,legR=-18,wingA=18,wingB=-10),'happy'),(dict(head=8,trunk=16,armA=22,armB=-20,legL=-16,legR=18,wingA=-16,wingB=14),'shock')],
+ 'elephant_blue':[({},'calm'),(dict(head=-12,trunk=-30,armA=-26,armB=16,legL=20,legR=-18,wingA=16,wingB=13),'happy'),(dict(head=8,trunk=16,armA=22,armB=-20,legL=-16,legR=18,wingA=-14,wingB=-11),'shock')],
  'elephant_pink':[({},'calm'),(dict(head=12,trunk=30,armA=26,armB=-16,legL=-18,legR=18,wingA=-14,wingB=12),'happy'),(dict(head=-8,trunk=-16,armA=-22,armB=20,legL=16,legR=-16,wingA=16,wingB=-14),'shock')],
 }
 W_=[({},'calm'),(dict(torso=-3,head=7,shield=12,armR=-14,legL=16,legR=-14),'up'),(dict(torso=3,head=-7,shield=-10,armR=12,legL=-14,legR=16),'shock')]
@@ -78,8 +78,8 @@ def tailwave(p,amp=1.,rate=.45):
     return dict(tailA=w(7,0),tailA2=w(13,1.1),tailB=w(10,.6),tailC=w(7,.4),tailC2=w(14,1.5),legs=w(5,.8))
 ACT['simurgh']=[({},'calm'),({**tailwave(.5),**dict(wingL=26,wingR=-24,head=-6)},'left'),({**tailwave(1.6),**dict(wingL=-22,wingR=20,head=8)},'shock')]
 KNEEL['simurgh']=(dict(body=(-18,0,60),head=-26,wingL=-34,wingR=30,tailA=10,tailA2=22,tailB=12,tailC=14,tailC2=20),'down')
-ACT['lantern']=[({},'calm'),(dict(body=8,hair=-12,mane=-3),'left'),(dict(body=-7,hair=13,mane=3),'shock')]
-KNEEL['lantern']=(dict(body=(12,0,60),hair=-14,mane=-5),'down')
+ACT['lantern']=[({},'calm'),(dict(body=8,hair=-12),'left'),(dict(body=-7,hair=13),'shock')]
+KNEEL['lantern']=(dict(body=(12,0,60),hair=-14),'down')
 ACT['borgia_earth']=[({},'calm'),(dict(torso=3,head=-6,armL=-16,armR=-12,legL=10,legR=8),'left'),(dict(torso=-3,head=6,armL=12,armR=16,legL=-8,legR=-10),'shock')]
 KNEEL['borgia_earth']=(dict(torso=(0,0,120),head=(0,0,34),armL=-58,armR=58,legL=(24,0,-90),legR=(-24,0,-90)),'down')
 SIZE.update(simurgh=.75,borgia_earth=.95)
@@ -123,6 +123,9 @@ class Screenfold:
             v=max(v,.0) if i else 1.; c=v*(1-slack*.12); d=(1-v)*.22*h+slack*.2*h*(1-.5*v); up=d if i%2 else -d
             if not i: up=0
             out.append((p,np.array([[[X,Y],[X+w*c,Y+up*.5]],[[X,Y+h],[X+w*c,Y+h+up*.5]]],float),1-.34*(1-v)*(1 if i%2 else .4)-(.07 if i%2 else 0))); X+=w*c; Y+=up*.5
+        for o,al in ((4,.16),(8,.12),(13,.08)):                 # soft contact shadow
+            for p,q,b in out:
+                g=np.stack([np.linspace(q[0,0],q[0,1],3),np.linspace(q[1,0],q[1,1],3)])+np.array([o*.7,o]); s.S.mesh(p,g,np.zeros((2,3)),z=z,opacity=al)
         for p,q,b in reversed(out):
             g=np.stack([np.linspace(q[0,0],q[0,1],9),np.linspace(q[1,0],q[1,1],9)]); s.S.mesh(p,g,np.full((2,9),b),z=z)
         return X,Y

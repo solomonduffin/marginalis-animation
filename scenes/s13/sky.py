@@ -66,7 +66,7 @@ class Sky:
             col=lapis(V); g=(q.uniform(0,1,nn)>(.985 if key==3 else .997))&(V>.34); col[g]=np.array([1.25,.86,.34])*q.uniform(.7,1.1,(g.sum(),1)); col*=q.uniform(.90,1.10,(nn,1)); col[:,0]*=q.uniform(.85,1.25,nn)
             sc=q.uniform(0,1,nn)**1.6; L=(l[0]+(l[1]-l[0])*sc); W=(w[0]+(w[1]-w[0])*q.uniform(0,1,nn)); W[g]*=.62; L[g]*=1.35
             ok=V>-.5; L[~ok]=0; W[~ok]=0; V=np.where(ok,V,0); s.L.append(dict(hz=q.uniform(0,1,nn),p=pa,mid=p,col=col,L=L,W=W,life=life*q.uniform(.8,1.25,nn),ph=q.uniform(0,1,nn),al=al*q.uniform(.7,1,nn),tx=q.randint(0,12,nn),V=V,gold=g))
-        q=np.random.RandomState(77); nn=430; p=np.stack([q.uniform(X0+.3,X1-.3,nn),q.uniform(Y0+.2,Y1-.2,nn)],1); g=q.uniform(0,1,nn)>.62; col=np.where(g[:,None],np.array([1.30,.90,.36]),lapis(q.uniform(.60,.90,nn))); s.N=dict(p=F.paths(p,.95,K=18),col=col*q.uniform(.75,1.1,(nn,1)),L=q.uniform(110,330,nn)*np.where(g,.9,1),W=np.where(g,q.uniform(2.5,5,nn),q.uniform(6,13,nn)),life=q.uniform(8,13,nn),ph=q.uniform(0,1,nn),al=np.where(g,.85,.42),tx=q.randint(0,12,nn))
+        q=np.random.RandomState(77); nn=430; p=np.stack([q.uniform(X0+.3,X1-.3,nn),q.uniform(Y0+.2,Y1-.2,nn)],1); g=q.uniform(0,1,nn)>.86; col=np.where(g[:,None],np.array([1.30,.90,.36]),lapis(q.uniform(.60,.90,nn))); s.N=dict(p=F.paths(p,.95,K=18),col=col*q.uniform(.75,1.1,(nn,1)),L=q.uniform(110,330,nn)*np.where(g,.55,1),W=np.where(g,q.uniform(2.5,5,nn),q.uniform(6,13,nn)),life=q.uniform(8,13,nn),ph=q.uniform(0,1,nn),al=np.where(g,.85,.42),tx=q.choice([2,3,4,5,8,9,10,11],nn))
         q=np.random.RandomState(55); N=620; p=[]
         while len(p)<N:
             c=q.uniform((X0+.2,Y0+.2),(X1-.2,Y1-.2))
@@ -74,7 +74,7 @@ class Sky:
         s.sp=np.array(p); s.spath=F.paths(s.sp,1.5,K=40); s.ssz=9+17*q.uniform(0,1,N)**2.4; s.sph=q.uniform(0,6.28,N); s.srot=q.uniform(-25,25,N)
         # start each star at its own place: the path is centred on it
     def val(s,p): u=((p[:,0]-X0)/G-.5).astype(np.float32)[None]; v=((p[:,1]-Y0)/G-.5).astype(np.float32)[None]; return cv2.remap(s.V,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[0]
-    def draw(s,tau,wake,cam=(0,0),zoom=1.,calm=(0,0,0,0),dark=0.,stars=1.,warm=0.,wc=(0,0),t=0.):
+    def draw(s,tau,wake,cam=(0,0),zoom=1.,calm=(0,0,0,0),dark=0.,stars=1.,warm=0.,wc=(0,0),t=0.,rings=()):
         """tau: sky clock; wake 0..1 strokes appear; cam: stage units the sky has slid; calm=(x,y,radius,amount) in screen units; warm: orange light from the centre"""
         S=s.S; z=zoom; c=np.array(cam,float); flat=np.array([.063,.122,.361])
         S.shader('vec4 image(vec2 p){ return vec4(.063,.122,.361,1.);}')
@@ -85,6 +85,11 @@ class Sky:
             e=np.sin(np.pi*a)**.6*l['al']*wake; col=l['col']
             if calm[3]>0:
                 r=np.hypot((xy[:,0]-calm[0])/1.25,xy[:,1]-calm[1]); k=np.clip(1.25-r/calm[2],0,1); k=k*k*(3-2*k)*calm[3]; deep=lapis(np.clip(.15+(l['V']-.36)*.42,0.02,.45)); col=col*(1-k[:,None])+deep*k[:,None]
+            if rings and i in(1,2): # the currents gather into thin pale circles between the rings of angels, like the spheres of heaven
+                r=np.hypot(xy[:,0]-wc[0],xy[:,1]-wc[1]); wob=(l['hz']-.5)
+                for Rr,ww,am in rings:
+                    k=np.clip(1.25-np.abs(r-Rr+wob*ww*.7)/ww,0,1)*am; k=k*k*(3-2*k); gd=(l['hz']*7.3)%1>.80; pale=np.where(gd[:,None],np.array([1.25,.86,.34]),np.array([.44,.66,.95])*(.72+.5*((l['hz']*13.7)%1))[:,None]); col=col*(1-.86*k[:,None])+pale*.86*k[:,None]
+                    dk=np.exp(-((r-Rr)/(ww*4.2))**2)*(1-k)*am*.42; col=col*(1-dk[:,None])
             if warm>0:
                 r=np.hypot(xy[:,0]-wc[0],xy[:,1]-wc[1]); k=np.exp(-np.maximum(r-290*z**.0,0)/150.)*warm; k2=np.clip((k-.10-.62*l['hz'])/.16,0,1)[:,None]; lv=np.clip((l['V']-.10)*2.1,0.05,1.15)[:,None]; em=np.stack([np.interp(lv[:,0],(0,.45,.8,1.2),c) for c in((.16,.66,1.15,1.45),(.03,.17,.52,1.0),(.02,.03,.08,.42))],1); col=col*(1-.45*k[:,None])*(1-k2)+em*k2
             col=col*(1-dark); C=np.concatenate([col*1.2,e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0]))
@@ -102,7 +107,7 @@ class Sky:
     def near(s,tau,wake,cam=(0,0),zoom=1.,calm=(0,0,0,0),t=0.):
         """the nearer current: few, long, light strokes and threads of gold that pass between the far rings and the near one, quicker and with more parallax"""
         S=s.S; l=s.N; z=zoom; c=np.array(cam,float); a=(tau/l['life']+l['ph'])%1.; K=l['p'].shape[1]; f=a*(K-1); j=np.minimum(f.astype(int),K-2); fr=(f-j)[:,None]; n=np.arange(len(a)); P=l['p'][n,j]*(1-fr)+l['p'][n,j+1]*fr; j2=np.clip(j,1,K-3); d=(l['p'][n,j2+1]-l['p'][n,j2-1])*(1-fr)+(l['p'][n,j2+2]-l['p'][n,j2])*fr; xy=(P*U*1.15-c)*z; e=np.sin(np.pi*a)**.8*l['al']*wake
-        if calm[3]>0: r=np.hypot((xy[:,0]-calm[0])/1.25,xy[:,1]-calm[1]); e=e*(1-.92*calm[3]*np.clip((1.35-r/calm[2])/.5,0,1))
+        if calm[3]>0: r=np.hypot((xy[:,0]-calm[0])/1.25,xy[:,1]-calm[1]); e=e*(1-calm[3]*np.clip((1.6-r/calm[2])/.5,0,1))
         C=np.concatenate([l['col'],e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0])); m=(np.abs(xy[:,0])<1200)&(np.abs(xy[:,1])<760)&(e>.01)
         for b in range(12):
             q=np.flatnonzero(m&(l['tx']==b)); th=s.brushes[b].shape[0]/s.brushes[b].shape[1]

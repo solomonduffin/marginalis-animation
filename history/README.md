@@ -207,3 +207,27 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:08  s14.** First full frame of the orange world: gods, causeways that all run to the sun, towns on nothing, clouds cut from Durer's Apocalypse.
 
 ![](s14/2008_s14_3.00.jpg)
+
+**20:15  s13.** The hinge: the little angel offers a hand, the Fool can only offer the Compass
+
+![](s13/2015_s13_14.50.jpg)
+
+**20:15  cast.** The shared cast: page, cut and jointed from real scans.
+
+![](cast/2015_cast_page.jpg)
+
+**20:15  cast.** The shared cast: demons and angels in motion tests.
+
+![](cast/2015_hh.jpg)
+
+**20:15  cast.** The shared cast: beings of Asia, Africa and the Americas.
+
+![](cast/2015_world.jpg)
+
+**20:16  cast.** The shared cast: drolleries, cut and jointed from real scans.
+
+![](cast/2016_cast_drolleries.jpg)
+
+**20:16  cast.** The shared cast: villagers, cut and jointed from real scans.
+
+![](cast/2016_cast_villagers.jpg)

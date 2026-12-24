@@ -1871,3 +1871,5 @@ CHUNK DONE
 Saved: 'C:\Users\Solomon\Documents\Projects\marginalis-animation\out\frames3d\s01\_tmp\rgb_0024.exr'
 Saved: 'C:\Users\Solomon\Documents\Projects\marginalis-animation\out\frames3d\s01\_tmp\page_0024.exr'
 [queue] blender s01 final 3D: waiting for gpu, 13 in line
+[queue] blender s01 final 3D: waiting for gpu, 12 in line
+[queue] blender s01 final 3D: waiting for gpu, 15 in line
