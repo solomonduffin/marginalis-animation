@@ -182,20 +182,30 @@ def curve(K):
     m[0],m[-1]=d[0],d[-1]
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
-# 0 the wide valley of scene 01; it sinks and closes in on the dog at once and runs with it; rests: the page (5.4 to 7.2), the hat (8.9 to 11.3), the snail (13.4 to 14.9), his trick (15.4 to 17.9)
-ZOOM=curve([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.55,1.90),(15.1,1.42),(15.9,1.50),(16.35,1.56),(16.8,1.15),(18.0,1.15),(18.45,1.05),(18.7,1.),(19,1.)])
-CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.55,3846),(15.15,3560),(15.875,3420),(16.4,3392),(16.8,3444),(17.2,3446),(17.4,3438),(17.55,3438),(17.75,3460),(18.05,3462),(18.45,3470),(18.7,3640),(19,3900)])
-LOW=curve([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.55,22),(15.15,0),(16.35,0),(16.8,24),(18.05,24),(18.45,24),(18.7,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
-DOLLY=curve([(0,0),(16.4,0),(16.8,612),(17.2,622),(18.05,632),(18.45,540),(18.7,0),(19,0)])      # the camera goes in to him, past the others
-_L=zonec.LEAD; zonec.ANCH[:]=[CAM(zonec.DROP),250*(ZOOM(zonec.DROP)-1)+LOW(zonec.DROP)]
-zonec.WOOD=curve([(17.6,1500),(18.0,1160),(18.125,760),(18.25,360),(18.375,150),(18.46,-70),(18.62,-960),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
+# ---- two clocks. The film time t; and the STORY time q=warp(t), in which dog.py and zonec.py are written (scene 18 uses them too). Fourteen poses of waiting are left out, one by one, so that his hurt face can stay:
+# the dog that waits for the page (8), one of the cap in the air, one pat on the bald head, one of the digger staring at the pig, four of the seated Fool.
+SKIP=(5.5,5.75,6.,6.125,6.375,6.5,6.75,7.125, 9.625,10.375,10.875, 13.5,14.125,14.25,14.375)
+POSES=[k/8. for k in range(200) if k/8. not in SKIP]
+def warp(t): k=int(math.floor(t*8+1e-6)); return POSES[k]+(t-k/8.)
+assert abs(warp(14.)-zonec.TADA)<1e-6 and abs(zonec.TADA-14.-zonec.LATE)<1e-6
+_W=[(0,0),(5.4,5.4),(6.4,7.4),(8.3,9.3),(9.05,10.175),(9.55,10.8),(10.1,11.475),(11.9,13.275),(12.2,13.6),(12.9,14.775),(14.,15.875)]
+def film(q): return float(np.interp(q,[b for a,b in _W],[a for a,b in _W]))      # when a camera key of the story comes in the film
+def path(old,new): return curve([(film(q),v) for q,v in old]+new)
+# 0 the wide valley of scene 01; it sinks and closes in on the dog at once and runs with it; rests: the page (5.4 to 6.2), the hat (7.9 to 9.9), the snail (12 to 12.8), his trick (13.5 to 15.4): there it goes nearer to the three men, the open hand between them and him; and in to his face
+ZOOM=path([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.55,1.90),(15.1,1.42),(15.9,1.50)],[(14.45,1.62),(14.75,1.84),(15.1,1.86),(15.375,1.80),(15.8,1.15),(17.7,1.15),(18.45,1.05),(18.7,1.),(19,1.)])
+CAM=path([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.55,3846),(15.15,3560),(15.875,3400)],[(14.45,3330),(14.75,3278),(15.1,3282),(15.375,3330),(15.8,3408),(16.85,3412),(17.0,3402),(17.2,3402),(17.4,3424),(17.75,3428),(18.45,3470),(18.7,3640),(19,3900)])
+LOW=path([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.55,22),(15.15,0),(15.875,-8)],[(14.45,-20),(14.75,-52),(15.1,-54),(15.375,-46),(15.8,38),(16.8,30),(17.7,38),(18.45,24),(18.7,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
+DOLLY=curve([(0,0),(15.375,0),(15.8,600),(16.8,640),(17.7,640),(18.0,600),(18.45,540),(18.7,0),(19,0)])      # the camera goes in to him, past the others, and creeps nearer still while his face stays as it is
+_L=zonec.LEAD; _D=zonec.DROP-zonec.LATE; zonec.ANCH[:]=[CAM(_D),250*(ZOOM(_D)-1)+LOW(_D)]
+zonec.WOOD=curve([(17.6,1100),(17.75,900),(17.9,845),(18.0,790),(18.125,640),(18.25,430),(18.375,150),(18.46,-70),(18.62,-960),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
 def cam(t): return CAM(t)
-zonec.CAMAT=lambda t:(CAM(t),250*(ZOOM(t)-1)+LOW(t),DOLLY(t),ZOOM(t))
+def _at(t): return CAM(t),250*(ZOOM(t)-1)+LOW(t),DOLLY(t),ZOOM(t)
+zonec.CAMAT=lambda q:_at(q-zonec.LATE)
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
 _move('cliff',550,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
-    zm=ZOOM(t); S.edge=old(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),z=DOLLY(t),zoom=zm); S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
+    zm=ZOOM(t); S.edge=old(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),z=DOLLY(t),zoom=zm); S.film=t; t=warp(t); S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
     k=slow(t); far_k=k*(1-ramp(t,4.3,5.6)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
     fx=dict(far=h('far',.03),castle=h('castle',.20,.12),patmos=h('patmos',.24,.10),cliff=h('cliff',.15),july=h('july',.14),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
     q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on

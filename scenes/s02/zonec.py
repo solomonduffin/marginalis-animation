@@ -3,7 +3,9 @@ from kit import *; import math, os, numpy as np, valley; from PIL import Image
 C='assets/cut/s02/'; K='assets/cut/cast/'; P2='assets/plates/s02/'; sin=math.sin
 BUMP=9.0; GAG=9.375     # the beam meets the cap; the cap leaves the beam
 PEEK=11.125; OUT=11.5; TRIP=12.375; FLAT=12.75; SEAT=13.5; SIT=13.75; TIP=14.; DRY=14.5; UP=14.625
-TRICK=15.; TADA=15.875; GLANCE=16.; BORED=16.375; DROP=16.5; LOOKH=17.25; LOOKM=17.625; GO=18.125      # he shows them what he can do / holds it / they look round / they turn back to their work / his face drops / he looks at the unfinished house / at the Marotte / he goes
+TRICK=15.; TADA=15.875
+# All times in this file are STORY times. scene.py plays the story faster in the middle (warp), so that from TADA on: time in the film = story time - LATE.
+LATE=1.875; GLANCE=16.375; READ=16.5; CARRY=16.625; BORED=16.875; DROP=17.25; LOOKH=18.75; LOOKM=19.125; GO=19.625      # there he stands: half a second in which nobody stirs / the digger turns round to him / the poet looks up / the carrier looks / they turn away, one after the other / his face drops, and stays so / he looks at the unfinished house / at the Marotte / he goes
 ZF=-800.; F0=1600/(1600+ZF); ANCH=[3400,115]      # from DROP on he stands nearer to us than everything else: the camera moves in (scene.py DOLLY) and he grows large while the house stays small behind him. ANCH: where the camera is at DROP, so that nothing jumps
 def near(x,y): return x+ANCH[0]*(F0-1),y+ANCH[1]*(F0-1)
 AWAY=13.5                                         # from here the villagers are at work further on, with their backs to him (the camera is close on the snail when they change places)
@@ -89,6 +91,7 @@ def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,ar
     if more>6: S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.90,1,1) if more<170 else (0,.62,1,1),edge=.85,z=z)      # and once more on top, so that no end of the shorter stick shows across it
     F.parts['m_stick']['pivot'][1]=155.; return x,M
 LEAD=1160
+TL,TM=22,22                                       # the bell on the near ear hangs away from his eye while we are close
 LOOK=(-1,1)                                       # mirrors the head only: he looks back over his shoulder
 def fool_behind(S,t):
     """drawn before the house: first the cock's head, then the delighted face, round the corner post; he looks after the dog"""
@@ -151,32 +154,51 @@ def trick(S,t,p,Y):
            dict(torso=-14,head=8,armL=62,foreLo=20,armR=-120,foreR=-20,crest=-24)][n]
         fd(S,t,X,q,g,T=[8,8,30,-60,-180,-300,-20][n],plant=n<3,grip=[0,0,0,560,620,560,420][n],lift=lift,arm='openL',flip=False,face=['delight','delight','happy','laugh','laugh','delight','happy'][n],swap={'eyes':'left'} if n<2 else None,mface=['calm','calm','shock','shock','shock','shock','happy'][n]); return
     x=3520
-    if p<DROP:                                    # there! one knee bent, the open hand out to them, the Marotte high, the chest forward. Held; only the tassels go on for a moment
-        n=int(round((p-TADA)*8)); ground(S,x,Y+2,210,20,.5); b=[1.12,1.,1.,1.,1.][n]
-        fd(S,t,x,dict(root=(-3,0,0),torso=-5*b,head=[-12,-9,-9,-9,-6][n],legL=26,shinL=-10,legR=-16,shinR=-8,armL=84*b,foreLo=[10,20,24,20,20][n],armR=-146,foreR=-18,crest=[26,-10,6,0,0][n]),'stand',T=[-26,-18,-18,-18,-18][n],grip=420,arm='openL',flip=False,face='delight',swap={'eyes':'left'} if n>=2 else None,mface='happy'); return
+    if p<DROP:                                    # there! one knee bent, the open hand out to them, the Marotte high, the chest forward. Held to the end of the refusals; only the tassels go on for a moment, and at last the brows
+        n=int(round((p-TADA)*8)); m=min(n,4); b=[1.12,1.,1.,1.,1.][m]; stuck=p>=BORED+.125; ground(S,x,Y+2,210,20,.5)
+        fd(S,t,x,dict(root=(-3,0,0),torso=-5*b,head=[-12,-9,-9,-9,-9][m]+(4 if stuck else 0),legL=26,shinL=-10,legR=-16,shinR=-8,armL=84*b,foreLo=[10,20,24,20,20][m],armR=-138,foreR=-22,crest=[26,-10,6,0,0][m]),'stand',T=[-26,-18,-18,-18,-18][m],grip=420,arm='openL',flip=False,face='delight',swap={'eyes':'wide','brows':'up'} if stuck else {'eyes':'left'} if n>=2 else None,mface='happy' if not stuck else 'calm'); return
     if p<GO:                                      # the camera goes in to him: a large face, and what he feels, one thing after the other
-        n=int(round((p-DROP)*8)); X,YY=near(x,Y); ground(S,X,YY+2,190,20,.5,z=ZF)
-        if p<LOOKH:                               # still smiling, he looks from one to the other; arm and face sink; and there it stays, four poses
-            m=min(n,5); q=[dict(root=(-2,0,0),torso=-3,head=-3,legL=22,shinL=-10,legR=-14,shinR=-8,armL=76,foreLo=8,armR=-128,foreR=-18),dict(root=(-1,0,0),torso=2,head=0,legL=14,shinL=-8,legR=-10,shinR=-6,armL=48,foreLo=-14,armR=-84,foreR=-22,crest=-14),
-               dict(torso=4,head=-5,legL=8,shinL=-6,legR=-8,shinR=-4,armL=14,foreLo=-6,armR=-22,foreR=-14,crest=-22,earL=-10,earR=12),dict(torso=5,head=-9,legL=7,shinL=-6,legR=-8,shinR=-4,armL=4,foreLo=-2,armR=-16,foreR=-14,crest=-32,earL=-16,earR=18),dict(torso=5,head=-9,legL=7,shinL=-6,legR=-8,shinR=-4,armL=3,foreLo=-2,armR=-16,foreR=-14,crest=-28,earL=-14,earR=16),dict(torso=5,head=-11,legL=7,shinL=-6,legR=-8,shinR=-4,armL=3,foreLo=-2,armR=-16,foreR=-14,crest=-30,earL=-14,earR=16)][m]
-            fd(S,t,X,q,'stand',T=[-14,-4,7,7,7,7][m],plant=n>=2,grip=[380,240,0,0,0,0][m],Y=YY,arm='openL',flip=False,z=ZF,face=['happy','worry','sad','sad','sad','sad'][m],swap=[{'eyes':'wide','mouth':'smile'},{'eyes':'left'},{'eyes':'left'},{'eyes':'left'},{'eyes':'downleft'},{'eyes':'downleft'}][m],mface=['calm','worry','worry','sad','sad','sad'][m]); return
+        n=int(round((p-DROP)*8)); X,YY=near(x,Y); ground(S,X,YY+2,190,20,.5,z=ZF); LG=dict(legL=7,shinL=-6,legR=-8,shinR=-4)
+        if p<LOOKH:                               # the smile goes, arm and face sink; and there it stays: his eyes on them (4 poses), a blink, once more up to them, hoping (3), and down (3)
+            H=[(-3,'happy',dict(eyes='wide',mouth='smile',brows='up'),0,'calm'),(0,'worry',dict(eyes='left'),-14,'worry'),(-5,'sad',dict(eyes='left'),-20,'worry'),(-6,'sad',dict(eyes='left'),-26,'sad'),(-6,'sad',dict(eyes='left'),-24,'sad'),(-6,'sad',dict(eyes='left'),-24,'sad'),(-7,'sad',dict(eyes='closed'),-26,'sad'),(1,'sad',dict(eyes='left',brows='up',mouth='wobble'),-12,'worry'),(2,'sad',dict(eyes='left',brows='up',mouth='wobble'),-16,'worry'),(-3,'sad',dict(eyes='left'),-20,'sad'),(-10,'sad',dict(eyes='downleft'),-30,'sad'),(-12,'sad',dict(eyes='downleft'),-34,'sad')][min(n,11)]
+            A=[(-2,-3,76,8,-128,-18),(-1,2,46,-10,-84,-22),(0,4,14,-6,-24,-30),(0,5,4,-2,-16,-34)][min(n,3)]
+            if n<2: LG=dict(legL=[22,14][n],shinL=-9,legR=[-14,-10][n],shinR=-7)
+            fd(S,t,X,dict(root=(A[0],0,0),torso=A[1]+(1.5 if n>=10 else 0),head=H[0],armL=A[2],foreLo=A[3],armR=A[4],foreR=A[5],crest=H[3],earL=TL,earR=14,**LG),'stand',T=[-14,-4,5,6][min(n,3)],plant=n>=2,grip=[380,240,0,0][min(n,3)],Y=YY,arm='openL',flip=False,z=ZF,face=H[1],swap=H[2],mface=H[4]); return
         if p<LOOKM:                               # up at the open rafters: that house has no roof. He will remember it (scene 05)
-            m=int(round((p-LOOKH)*8)); fd(S,t,X,dict(torso=3,head=[8,15,15][m],legL=7,shinL=-6,legR=-8,shinR=-4,armL=4,foreLo=-2,armR=-18,foreR=-16,crest=[-20,-8,-12][m],earL=6,earR=-4,m_head=[0,-8,-8][m]),'stand',T=7,plant=True,Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'upleft','mouth':['frown','flat','flat'][m]},mface='sad',**{}); return
+            m=int(round((p-LOOKH)*8)); fd(S,t,X,dict(torso=3,head=[8,15,15][m],armL=4,foreLo=-2,armR=-18,foreR=-32,crest=[-20,-8,-12][m],earL=6,earR=-4,m_head=[0,-8,-8][m],**LG),'stand',T=6,plant=True,Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'upleft','mouth':['frown','flat','flat'][m]},mface='sad'); return
         m=int(round((p-LOOKM)*8))                 # he lifts the Marotte to his face, bends his head down to her, and she looks up at him
-        fd(S,t,X,dict(torso=6,head=((4,13,16,16)[m],0,0,-1,1),legL=7,shinL=-6,legR=-8,shinR=-4,armL=2,foreLo=-2,armR=(-26,-35,-36,-36)[m],foreR=(-46,-76,-78,-78)[m],crest=(-10,-20,-14,-16)[m],earL=-12,earR=14,m_head=((0,-6,-12,-12)[m],0,0)),'stand',T=(6,-3,-4,-4)[m],grip=(0,20,20,20)[m],Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'downleft','m_eyes':'up'},mface='sad'); return
-    m=min(int(round((p-GO)*8)),4); cx,cy,cz,zm=CAMAT(p); x=ANCH[0]+(1600+ZF-cz)/800./zm*[120,250,410,520,600][m]+2*(cx-ANCH[0]); X,YY=near(x,Y); ground(S,X,YY,150,18,z=ZF)       # turns away from them, head down, and walks at an even pace (the numbers are his places on the screen); the first tree takes him
-    pose=add(walk(p,1.7,.9,3),dict(head=13,torso=5,crest=-22)); fd(S,t,X,pose,'stand',T=10,plant=True,Y=YY,z=ZF,face='sad',swap={'eyes':'downleft'},mface='sad')
+        fd(S,t,X,dict(torso=6,head=((4,13,16,16)[m],0,0,-1,1),armL=2,foreLo=-2,armR=(-24,-26,-26,-26)[m],foreR=(-52,-92,-98,-98)[m],crest=(-10,-20,-14,-16)[m],earL=TM,earR=14,m_head=((0,-6,-12,-12)[m],0,0),**LG),'stand',T=(6,-3,-4,-4)[m],grip=(0,20,20,20)[m],Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'downleft','m_eyes':'up'},mface='sad'); return
+    m=min(int(round((p-GO)*8)),6); cx,cy,cz,zm=CAMAT(p); x=ANCH[0]+(1600+ZF-cz)/800./zm*[140,140,215,265,345,455,600][m]+2*(cx-ANCH[0]); X,YY=near(x,Y); ground(S,X,YY,150,18,z=ZF)       # the numbers are his places on the screen
+    if m<2:                                       # he lets the Marotte sink and looks at the wood, still standing: shall he?
+        fd(S,t,X,dict(torso=4,head=([6,2][m],0,0,-1,1),legL=7,shinL=-6,legR=-8,shinR=-4,armL=3,foreLo=-2,armR=-18,foreR=[-46,-34][m],crest=[-20,-12][m],earL=TM,earR=14),'stand',T=6,plant=True,Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':['left','wide'][m]},mface=['sad','worry'][m]); return
+    w=add(walk([0,0,.0,.17,.25,.40,.55][m],1.7,.9,3),dict(torso=5,crest=-22,earL=8)); w['armR']=16; w['foreR']=-34
+    w['head']=(-6,0,0)+LOOK if m==3 else (13,0,0)                                   # one last look back over his shoulder; nobody
+    fd(S,t,X,w,'stand',T=8,plant=True,Y=YY,z=ZF,face='sad',swap={'eyes':'left' if m==3 else 'downleft'},mface='sad')
 def village(S,t):
-    """everybody goes on working, and every back is turned to him: the bald digger, the poet nose in book, the carrier with his beam; the pig trots off in its hat"""
+    """everybody works, and every back is turned to him. He lands: for half a second nobody stirs. Then three refusals, one after the other: the bald digger turns round to him, looks at his face, looks at his shoes, turns his back;
+    the poet looks up, and lifts his book in front of his face, where it stays; the carrier looks over his shoulder and walks away with his beam. The pig does not even turn round."""
     p=step(t)
-    if p<AWAY or S.cam[0]<3100: return
-    u=p-UP; st=sin(p*6.2); g=GLANCE<=p<BORED; g2=GLANCE+.125<=p<BORED+.125; TURN=(0,0,-1,1); dk=ramp(t,DROP-.1,DROP+.9); FX=dict(SH,tint=(1-.13*dk,1-.14*dk,1-.11*dk),sat=1-.24*dk)      # one look round, all of them; then back to work. After that the light leaves them
-    if g: st=0.
-    v=min(u,GLANCE-UP)+max(0.,p-BORED-.125)      # they stand still while they look
-    x=2868-34*v; BY_=RY-4; ground(S,x,BY_,170,18); S.b2.draw(x,BY_,BH*.97,t=t,pose=add(dict(walk(v*.8,1.,.55,4),armL=0,armR=0),dict(beam=-1+1.4*sin(v*5))),swap=dict(head='calm'),flip=True,seed=7,**FX) if not g2 else S.b2.draw(x,BY_,BH*.97,t=t,pose=add(dict(walk(v*.8,1.,.55,4),armL=0,armR=0),dict(beam=-1+1.4*sin(v*5),head=(-4,)+TURN)),swap=dict(head='calm'),flip=True,seed=7,**FX)
-    x=3052-18*v; ground(S,x,RY-6,160,18); po=add(dict(walk(v*.6,.85,.5,3),armL=-24+2*sin(p*1.7),armR=0),dict(torso=2)); po['head']=(-24,)+TURN if g2 else 9+2*sin(p*1.3); S.poet.draw(x,RY-6,436,t=t,pose=po,flip=True,seed=4,**FX)
-    x=3214; y=RY+8; ground(S,x,y,190,20); ground(S,x-100,y+30,110,14,.5); S.b1.draw(x,y,855*.5,t=t,pose=dict(torso=-2 if g else 3.4*st,shovel=0 if g else 6*sin(p*6.2+.9),head=(-9,)+TURN if g else 6+2*sin(p*3.1)),swap=dict(head='look' if g else 'calm',torso='two'),hide=('cap',),flip=True,seed=6,**FX)
-    h=104; s=h/245; x=3130-60*v; y=RY+42; b=0 if g2 else 3*abs(sin(p*12.5)); ro=0 if g2 else 2.5*sin(p*12.5); e=1 if g2 else -1; ground(S,x,y,150,13,.4); S.sprite(C+'v2/pig.png',x,y-b,h=h,anchor=(.5,1),flip=e<0,rot=ro,**FX); S.sprite(C+'b_cap.png',x+e*.30*280*s,y-b-.80*h,scale=.42,flip=e<0,rot=ro-8*e,shadow=.3,shadow_blur=5,shadow_off=(3,4))
+    if p<AWAY or S.cam[0]<2900: return
+    TURN=(0,0,-1,1); dk=ramp(t,DROP-.1,DROP+.9); FX=dict(SH,tint=(1-.13*dk,1-.14*dk,1-.11*dk),sat=1-.24*dk)      # after the refusals the light leaves them
+    q=min(p,TADA)+max(0.,p-DROP); st=sin(q*6.2); v=min(p,TADA)-UP; j=int(round((p-GLANCE)*8))      # q: the clock of their work; it stands still from his landing until his face drops
+    # the carrier
+    k=int(round((p-BORED-.125)*8)); x=2856-34*min(v,1.25)-(0 if k<0 else 26*(k+1)); BY_=RY-4; po=add(dict(walk((v*.8 if k<0 else 1.+.17*(k+1)),1.,.55 if k<0 else .9,4),armL=0,armR=0),dict(beam=-1+1.4*sin(v*5)))
+    if CARRY<=p<BORED+.125: po['head']=(-7,)+TURN
+    ground(S,x,BY_,170,18)
+    if x>2300: S.b2.draw(x,BY_,BH*.97,t=t,pose=po,swap=dict(head='calm'),flip=True,seed=7,**FX)
+    # the poet
+    x=3040-18*min(v,1.25); ground(S,x,RY-6,160,18); po=add(dict(walk(v*.6,.85,.5,3),armL=-24+2*sin(q*1.7),armR=0),dict(torso=2)); m=int(round((p-BORED)*8)); po['head']=(-24,)+TURN if READ<=p<BORED else 9+2*sin(q*1.3) if m<0 else 4; B=S.poet.parts
+    if m>=0:                                      # up goes the book, and there it stays: only the hat and the hair look over it
+        po['foreR']=((-6,-60,-150),(-4,-96,-268))[min(m,1)]; po['book']=((10,0,10),(12,10,20))[min(m,1)]; B['book']['z'],B['foreR']['z']=8.5,8.6
+    S.poet.draw(x,RY-6,436,t=t,pose=po,flip=True,seed=4,**FX); B['book']['z'],B['foreR']['z']=6,7
+    # the digger
+    x=3214; y=RY+8; to=1<=j<4; gone=max(0,min(j-3,3)); x-=[0,22,40,40][gone]      # to: he stands turned towards him
+    if j<0 or p>=DROP+.25: po=dict(torso=3.4*st,shovel=6*sin(q*6.2+.9),head=6+2*sin(q*3.1)); f='down'
+    elif j==0: po=dict(torso=-2,head=(-9,)+TURN); f='look7'
+    elif to: po=dict(torso=[0,-5,-5,4][j],shovel=[0,3,3,3][j],head=[0,-15,-13,13][j]); f=['','look7','look7','down'][j]      # the whole man: face first, then shoes
+    else: po=dict(torso=[-7,-6,-6][min(gone,3)-1],shovel=-2,head=[-20,-17,-17][min(gone,3)-1],legL=[14,-6,0][gone-1],legR=[-12,8,0][gone-1]); f='scorn'      # nose up, back turned, two steps away
+    ground(S,x,y,190,20); ground(S,x+(100 if to else -100),y+30,110,14,.5); S.b1.draw(x,y,855*.5,t=t,pose=po,swap=dict(head=f,torso='two'),hide=('cap',),flip=not to,seed=6,**FX)
+    h=104; s=h/245; x=3112-60*min(v,1.25); y=RY+44; b=3*abs(sin(q*12.5)); ro=2.5*sin(q*12.5); ground(S,x,y,150,13,.4); S.sprite(C+'v2/pig.png',x,y-b,h=h,anchor=(.5,1),flip=True,rot=ro,**FX); S.sprite(C+'b_cap.png',x-.30*280*s,y-b-.80*h,scale=.42,flip=True,rot=ro+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
 _TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(58))
@@ -189,12 +211,13 @@ def actors(S,t):
     if S.cam[0]<1700: return
     tufts(S); p=step(t); through=under(p)
     if through: import dog; dog.draw(S,t)                     # the dog goes between the plank man's legs: behind the near one
-    builders(S,t); pig(S,t); village(S,t); (snail(S,t) if DROP<=p<DROP+.375 else None); fool(S,t)
+    builders(S,t); pig(S,t); village(S,t); (snail(S,t) if DROP<=p<DROP+.5 else None); fool(S,t)
     if SEAT<=p<UP: [S.sprite(P2+f'tuft{n}.png',HX+dx,y,scale=k,flip=f,anchor=(.5,1),tint=(1.,1.02,.76),shadow=.2,shadow_blur=3,shadow_off=(1,2)) for n,dx,y,k,f in((2,-46,414,.20,False),(1,34,415,.26,True),(0,96,412,.16,False))]
 def front(S,t):
     if S.cam[0]>1700 and step(t)<DROP: snail(S,t)
 def closing(S,t):
     """the edge of the dark wood: two trees with roots and a hanging crown come in from the right and wait while he looks up at them; he walks in; then the old trunk of the hand-over fills the frame"""
+    t=S.film                                      # the time in the film, not in the story
     if t<17.6: return
     x=WOOD(t); S.sprite(P2+'closing4.png',x,0,h=1290,anchor=(0,.5),screen=True,shadow=.45,shadow_blur=34,shadow_off=(-20,6))
     o=1-ramp(t,18.62,18.84)          # engraved bark on the near edge of the last trunk; gone before scene 03 takes over

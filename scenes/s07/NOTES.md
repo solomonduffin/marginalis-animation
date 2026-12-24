@@ -15,6 +15,10 @@ State found: the round of 00:28 was complete, nothing half done (video 01:20 = c
 
 **All event times are unchanged.** Sound: nothing new is needed; possible extras: a small gasp of six people at 12.9 and at 16.4, a faint shimmer 6.3 to 9.2.
 
+Checked on the final of 05:02: 456 frames, 19.0 s; first frame identical to the old video, last frame the same picture (mean difference 0.05 of 255, compression); out/handover/s07_last.png exported again.
+
+For the director: the gold cuff of the shared forearms has a zigzag that, very large, comes near to V and A shapes (seen here from 13.75 to 16.9, about 60 px high). It is in the shared rig, so it was not changed here.
+
 Not done: the faster climb right after the wheel (it would move the times of all storeys, and they are locked); stretcher group; repeated carriers; the men in the doorways and the man with the moon stay unexplained; tower width; the Compass is still a photograph of metal; no bounce in the fall; the stick is small in the last frames (contract).
 
 # ROUND 1 OF THE BLIND CRITIC (24 Dec, 00:28 to 01:20). Where this part and the older text below differ, this part holds

@@ -202,3 +202,4 @@
 {"at": "01:23:30", "label": "s03 bake r7 fox", "wait": 0.0, "run": 20.0}
 {"at": "04:38:28", "label": "s18 heal", "wait": 0.0, "run": 6.0}
 {"at": "04:41:11", "label": "s17 arms", "wait": 0.0, "run": 11.9}
+{"at": "05:08:02", "label": "sound mix", "wait": 346.5, "run": 92.7}

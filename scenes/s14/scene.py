@@ -92,7 +92,7 @@ def world(S,t):
     ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
     # one calm bank of cloud behind the Fool's tower, always: he must be found at once
     cu=sm(t,2.4,5.0); cz=21.; w_=8.4+1.6*j; k_=2; top=1.35+2.75*j-12.*(1-cu)-9.*sm(rt,17.9,20.2); bx_=-2.85-1.75*j
-    if rt<CUT1: zp,_,cx_,cy_=near(rt); w_=8.4-1.5*j; q_=cam.unproj((-164.-cx_)*zp+6-85*j,(32.-cy_)*zp-128+10*(zp-1),cz-cam.eye[2]); bx_=q_[0]; top=q_[1]-12.*(1-cu)          # it stays behind him while the lens comes nearer
+    if rt<CUT1: zp,_,cx_,cy_=near(rt); dep=cz-cam.eye[2]; far_=float(ks(t,[(.5,17.),(5.2,0.)])); w_=(8.4-1.5*j)*dep/(dep+far_)/float(ks(t,[(.7,1.5),(4.8,1.)])); q_=cam.unproj((-164.-cx_)*zp+6-85*j,(32.-cy_+560.*(1-sm(t,1.9,4.6)))*zp-128+10*(zp-1),dep); bx_=q_[0]; top=q_[1]          # it comes into the picture together with his tower and stays behind him while the lens comes nearer
     c=np.concatenate([c,np.array([(bx_,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,1,.44,.20)],'f4')])
     ec2=sm(rt,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)

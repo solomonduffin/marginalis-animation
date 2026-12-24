@@ -314,6 +314,9 @@ def opening(S,t,p,c):
     if p<GO: taut(S,t17,N.M.point(N.mM,'coil',122,150),h1,h2)
     elif p<RUN-.2 or p<WOB: 
         if mar is not None and p<WOB: pagecam(S,c); S.mm=drawmar(S,t,p,mar); carry(S,p); a=S.N.M.point(S.mm,'coil',122,150); a=((a[0]-HX)/F,(a[1]-HY)/F); wcam(S,c); loose(S,t,p,a,h1,h2,e,w)
+    if p<SNAP+.13:          # his fingers close over the thread
+        wcam(S,c); P_=F_.p['sit','col']
+        for n in('handL',)+(('handR',) if handto(p) is None else ()): S.sprite_m(os.path.join(P_.dir,P_.parts[n]['img']),M[n],edge=.62,tint=(1.,.985,.945),shadow=0)
     if .75<=t<WOB+2 and t>1.5: pagecam(S,c); u=smoother(prog(t,1.55,3.2)); x,y=lerp(HX+22,HX+222,u),lerp(HY-80,HY-262,u)+9*math.sin(t*1.7); outsider(S,t-25.,x,y-60*math.sin(3.14*u),lerp(7,36,u),open=1.,opacity=lerp(.85,1,u))
 class Few(NS):
     """s17's stage without those who are out already"""

@@ -129,10 +129,10 @@ def way(n):
 def newparts(S,P):
     '''a body that holds together (bake_r6.py): closed chest, near arm from the near shoulder, one fist at the end of one sleeve, far arm from behind the chest, shoes that stand on their soles. In memory only; the shared rig stays as it is'''
     U='../../s03/'; Q=P.parts; J=__import__('os').path.join
-    for k in 'torso hips armN foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
+    for k in 'torso hips armN foreF foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
     Q['torso']['img']=U+'p_torso.png'; Q['hips']['img']=U+'p_hips.png'
     Q['armR'].update(img=U+'p_armN.png',pivot=[150.,95.],at=[508.,196.],z=8.); Q['foreR'].update(img=U+'p_foreN.png',pivot=[220.,70.],at=[150.,445.],z=9.); Q['handR'].update(img=U+'p_fist.png',pivot=[82.,104.],at=[236.,470.]); Q['m_stick']['at']=[236.,470.]
-    Q['armL'].update(at=[10.,152.],z=-2.); Q['foreLo'].update(z=-1.); Q['pinF']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armL',at=[262.,84.],z=-1.9,scale=.34,fx=dict(edge=0,rim=0))      # two shoulders, one arm from each: the far one stands out beyond the chest
+    Q['armL'].update(at=[10.,152.],z=-2.); Q['foreLo'].update(img=U+'p_foreF.png',z=-1.); Q['pinF']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armL',at=[262.,84.],z=-1.9,scale=.34,fx=dict(edge=0,rim=0))      # two shoulders, one arm from each: the far one stands out beyond the chest
     for s,z in(('L',2.5),('R',.5)): Q['shin'+s]['img']=U+f'p_hose{s}.png'; Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
     Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.40,fx=dict(edge=0,rim=0)); return P
 GONE=('foreL','tasA','tasB')
@@ -346,7 +346,7 @@ def snail(S,n,tt,g,dk,gx,gy):
     with S.group(keep=True) as G: S.snail.draw(x,y,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if SHUT<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
     sx,sy=S.project(x,y-20,-40); k=S.cammat(-40)[0,0]/S.ss; nn=math.hypot(gx-sx,gy-sy); b=min(1.,g*1.2)
     S.shader(LIT,dict(so=.3,ol=.4,bk=float(b),sc=.6,tx=G['tex'],dir=((gx-sx)/nn,-(gy-sy)/nn),ctr=(sx/540,-sy/540),siz=60*k/540,gk=float(g*.40),ck=.42*dk,dk=.95*dk,gc=GOLD,cc=(.72,.84,.80)))
-    pc_=S.tx['g_fringe']; S.sprite(pc_,x+6,y+17,h=34,anchor=(.5,1),z=-44,bright=.80*dk); S.sprite(pc_,x-46,y+20,h=30,anchor=(.5,1),z=-46,flip=True,bright=.74*dk)
+    pc_=S.tx['g_fringe']; S.sprite(pc_,x+6,y+11,h=34,anchor=(.5,1),z=-44,bright=.80*dk); S.sprite(pc_,x-46,y+13,h=30,anchor=(.5,1),z=-46,flip=True,bright=.74*dk)
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left2',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front

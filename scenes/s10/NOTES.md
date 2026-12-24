@@ -3,7 +3,16 @@ Spiral centre moves in a straight line to the LEFT at a constant **1400 px per s
 s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
 Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
 
-# s10 THE FLOOD (18.0 s), version of 24 Dec, 01:15
+# s10 THE FLOOD (18.0 s), version of 24 Dec, 04:55
+
+## The last round (24 Dec, 04:35-05:10). No event moved, length 432 frames
+- Checked again in the finished video: first frame identical; last frame the same picture (0.00 px shift, differences are only encoding noise); the step to the first frame of s11 is still -58.3 px.
+- The Fool has the shared real forearms in all three shots (lip, wide view, against). This scene has no private arms. Because the fist now sits further out, the hinge of the Compass ran into the tassel of his cap: all poses with a raised Compass are set anew, so that it hangs free, point down, beside his face (1.0-1.75 he holds it away from himself and looks at it; 1.75, 3.5, 4.375, 5.25 likewise; the small Fool on the far tower too).
+- The blow (10.25): six ink notes instead of eight. They start in the bare sky and fly up and to the right; nothing covers the end of the scroll or the head it lands on, and none crosses the singer.
+- Witnesses: the first four of the parade stop at 10.25 with wide eyes, the rabbit lets its horn sink; they walk on at 11.0.
+- The sung notes are large at once, so they are seen to leave her mouth.
+- Shadows no longer end in a straight line a few pixels from the left edge of the frame (`SHIFT` in world.py).
+- Of the points in CRITIC.md (collected 04:33), these were already solved in the 01:20 video and only checked now: dark riders from the first pose; the singer's open mouth and bare sky; the wide view rests 1.5 s.
 
 One painted page (lapis with gold stars) is torn open by the outside light. The Fool stands on what is left of his tower and sees what he did. Nobody looks at him. Then the drolleries pour out, wave by wave; an angel and a devil fight over a scroll of music until the angel opens its hands; the Marotte tries to get to him against the stream.
 
@@ -57,7 +66,8 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 
 ## Known weak spots
 - In the tug of war the faces of the two who pull are small; it is told by their bodies.
-- At the blow itself (one pose, 10.25) the friend's face is pressed low under the scroll; from 10.375 it is quite free.
+- At the blow itself (one pose, 10.25) the friend's face is pressed low under the scroll; from 10.375 it is quite free. The witnesses on the road are small.
+- From 1.5 to 4.2 the dark riders are large and hang in the air before the light, without ground, until they drop behind the lip.
 - The egg creature has only one bite left before it sees the snail.
 - At 4.25 the dark riders and the first real lance are both in the picture for one pose (1/8 s).
 - The elephant hides the far Fool for about three poses when it comes in (12.9-13.2).

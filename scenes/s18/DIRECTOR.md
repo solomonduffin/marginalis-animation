@@ -40,3 +40,6 @@ MUST 2: the rescue is rushed (1 to 3 s). The first three come out one at a time,
 
 FROM THE DIRECTOR, 05:03, after watching your newest final.
 Scene 17 has a new last frame since 05:02 (his real forearms, the thread taut between them): your first frame must be exactly that.
+
+FROM THE DIRECTOR, 05:08, after watching your newest final.
+The closed seam, the vine filling the frame, the gold man who becomes blue again: this is the ending I wanted. Protect it. Remaining: the first three creatures one at a time; his look down and theirs up before the leap; the seam does not cross the gold frame; the station with the blue cat (20 to 21.3 s) out, its time to the others.

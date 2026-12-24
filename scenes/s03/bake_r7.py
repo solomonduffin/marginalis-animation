@@ -12,24 +12,50 @@ def noise(sh,s,seed): n=G(np.random.default_rng(seed).normal(size=sh).astype(np.
 def lic(L,seed,n=9,s=7.):
     from bake_r4 import lic as f; return f(L,seed,n,s)
 FOX=['p_fox_'+k for k in('open_m4','open_2','wide_m16','wide_m14','wide_m11','wide_m10','wide_10','shut_24','shut_34','open_m4_w','open_2_w','wide_m11_w','wide_10_w')]
+def pen(m,p0,p1,w,bend=0.,a=1.):
+    """one stroke of a pen into a mask of twice the size: thin, full, thin"""
+    n=9; t=np.linspace(0,1,n); d=np.subtract(p1,p0); P=np.array(p0)+t[:,None]*d+(4*t*(1-t)*bend)[:,None]*np.array([-d[1],d[0]]); ww=w*(.45+.75*np.sin(np.pi*(.12+.76*t))); q=np.round(P*2*8).astype(int)
+    for k in range(n-1): cv2.line(m,tuple(q[k]),tuple(q[k+1]),int(255*a),max(1,int(round(2*ww[k]))),cv2.LINE_AA,3)
 def fox():
-    """no more felt: flat worn vermilion, a pen contour, and shade made of hatching like the jester's"""
+    """no more felt: flat worn vermilion, a pen contour as strong as the jester's, and shade made only of pen strokes: slanted hatching that hangs on the shadow side, short hairs along the back, fur that follows the body. Strokes are as wide as his on the screen."""
     for i,n in enumerate(FOX):
-        if os.path.exists(B+n+'.png') and os.path.getmtime(O+n+'.png')>os.path.getmtime(__file__): continue      # done already
+        if n in SKIP: continue
         c,a=rd(n); H,W=a.shape; Y,X=np.mgrid[0:H,0:W].astype(np.float32); mx=c.max(2); inn=cv2.erode((a>.5).astype(np.uint8),np.ones((9,9)))
         if 'shut' in n:      # the lashes go; a heavy lid stays
-            k=((mx<.17)&(inn>0)&(X>1380)).astype(np.uint8); m,l,st,ce=cv2.connectedComponentsWithStats(k); j=1+np.argmax([st[q,4] if st[q,2]>45 else 0 for q in range(1,m)]); e=(l==j).astype(np.uint8); arc=cv2.morphologyEx(e,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11))); c=(cv2.inpaint((c*255).astype(np.uint8),cv2.dilate(e,np.ones((9,9))),7,cv2.INPAINT_TELEA)/255.).astype(np.float32); lid=G(cv2.erode(arc,np.ones((5,5))).astype(np.float32),.9)[...,None].clip(0,1)
-        keep=((c[...,1]>.42)|((mx<.17)&(inn>0))).astype(np.uint8); keep=cv2.morphologyEx(keep,cv2.MORPH_OPEN,np.ones((5,5))); keep=G(cv2.dilate(keep,np.ones((7,7))).astype(np.float32),1.2)[...,None].clip(0,1)
-        L=c@LW; am=G(a,16)+1e-3; lo=(G(L*a,16)/am); d=(L-lo).clip(-.10,.10); base=np.array([.120,.200,.560],np.float32)*(1+.10*noise((H,W),30,9)[...,None]*a[...,None]); o=base*(1+2.2*d[...,None])
-        li=lic(np.where(a>.5,L,.0),5,8,6.); o*=np.clip(1+.10*li,.7,1.3)[...,None]
-        sh=ss(.215,.10,lo)*(a>.2); wob=noise((H,W),14,3)*1.6
-        for an,k in((-.55,1.),(.50,.75)):      # two sets of strokes, the second only in the deepest shade
-            u=(X*np.sin(an)+Y*np.cos(an)+wob)/7.2; t=.5+.5*np.cos(u*6.283); need=1-(sh if k==1 else ss(.45,1,sh))*.62; ink=ss(need-.12,need+.12,t)*k*(sh>.02); o=o*(1-.62*ink[...,None])
-        fl=ss(1.55,1.95,noise((H,W),2.6,4)+.55*noise((H,W),17,8))*.55; o=o*(1-fl[...,None])+np.array([.38,.52,.62],np.float32)*fl[...,None]      # paint worn down to the parchment
-        dist=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5); w=4.6+1.5*noise((H,W),20,6); ink=ss(w+1.2,w-1.2,dist)*(a>.02); o=o*(1-.9*ink[...,None])+np.array([.05,.04,.05],np.float32)*.9*ink[...,None]
+            k=((mx<.17)&(inn>0)&(X>1380)).astype(np.uint8); m,l,st,ce=cv2.connectedComponentsWithStats(k); j=1+np.argmax([st[q,4] if st[q,2]>45 else 0 for q in range(1,m)]); e=(l==j).astype(np.uint8); arc=cv2.morphologyEx(e,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11))); c=(cv2.inpaint((c*255).astype(np.uint8),cv2.dilate(e,np.ones((9,9))),7,cv2.INPAINT_TELEA)/255.).astype(np.float32); lid=G(arc.astype(np.float32),.9)[...,None].clip(0,1)
+        keep=((c[...,1]>.42)|((mx<.17)&(inn>0))).astype(np.uint8); keep=cv2.morphologyEx(keep,cv2.MORPH_OPEN,np.ones((5,5))); near=cv2.dilate(keep,np.ones((25,25))); keep=G(cv2.dilate(keep,np.ones((7,7))).astype(np.float32),1.2)[...,None].clip(0,1)
+        if 'shut' in n: near=np.maximum(near,cv2.dilate(arc,np.ones((31,31))))
+        base=np.array([.135,.215,.600],np.float32)*(1+.07*noise((H,W),30,9)[...,None]); o=base*(1+.05*lic(np.where(a>.5,c@LW,.0),5,8,6.))[...,None]
+        fl=ss(1.75,2.1,noise((H,W),4.5,4)+.55*noise((H,W),22,8))*.42; o=o*(1-fl[...,None])+np.array([.36,.50,.60],np.float32)*fl[...,None]
+        sm=G((a>.5).astype(np.float32),3.); solid=(sm>.5).astype(np.uint8); dist,lab=cv2.distanceTransformWithLabels(solid,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); dm=G(dist,2.); gx=cv2.Sobel(dm,cv2.CV_32F,1,0,ksize=5); gy=cv2.Sobel(dm,cv2.CV_32F,0,1,ksize=5); M=np.zeros((2*H,2*W),np.uint8); g=np.random.default_rng(40)
+        at=lambda A,p:A[min(H-1,max(0,int(p[1]))),min(W-1,max(0,int(p[0])))]
+        cs,_=cv2.findContours(solid,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+        for C in cs:
+            if len(C)<300: continue
+            C=C[:,0].astype(float); L=len(C); C=np.stack([cv2.GaussianBlur(np.concatenate([C[-40:,k],C[:,k],C[:40,k]])[None].astype(np.float32),(0,0),7)[0,40:-40] for k in(0,1)],1); T=np.roll(C,-6,0)-np.roll(C,6,0); T/=np.hypot(*T.T)[:,None]+1e-6; s=0.
+            while s<L:
+                p,t=C[int(s)],T[int(s)]; v=np.array([-t[1],t[0]]); v=v if at(solid,p+v*9) else -v; wd=0.
+                for r in range(8,170,8):
+                    if not at(solid,p+v*r): break
+                    wd=r
+                sh=float(np.dot(-v,(-.42,.91)))      # the light falls from the upper right: this side of the body lies in shade
+                if sh>.05 and wd>14: l=min(wd*.62,16+74*sh*min(1.,wd/110))*g.uniform(.72,1.12); d=v*.80+np.array([.60,-.15]); d/=np.hypot(*d); pen(M,p+v*3,p+v*3+d*l,3.6+1.5*sh,g.normal()*.03+.05,.95); s+=11.5+g.uniform(-1.5,1.5)
+                elif wd>46 and p[0]<1500:      # hairs along the back, lying towards the tail
+                    d=v*.42+np.array([-.85,.10]); d/=np.hypot(*d); pen(M,p+v*5,p+v*5+d*g.uniform(18,34),3.2,.08,.80); s+=g.uniform(20,34)
+                else: s+=9
+        for y in np.arange(20,H-20,27.):      # fur: rows of short strokes that run along the body
+            for x in np.arange(20,W-20,46.):
+                q=np.array([x+(int(y/27)%2)*23+g.normal()*6,y+g.normal()*4]); 
+                if at(dist,q)<24 or at(near,q): continue
+                d=np.array([-at(gy,q),at(gx,q)]); nn=np.hypot(*d)
+                if nn<1e-3: d=np.array([-1.,.12]); nn=1.01
+                d=d/nn; d=d if d[0]<0 else -d; d=d*.8+np.array([-.45,.12]); d/=np.hypot(*d); pen(M,q,q+d*g.uniform(20,36),2.9,.07*g.normal()+.05,.62)
+        M=cv2.resize(M,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; M*=(1-G(near.astype(np.float32),4)).clip(0,1); INKC=np.array([.055,.045,.075],np.float32); o=o*(1-.90*M[...,None])+INKC*.90*M[...,None]
+        w=8.2+1.9*noise((H,W),24,6); d2=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5); ink=ss(w+1.5,w-1.5,d2)*(a>.02); o=o*(1-.93*ink[...,None])+INKC*.8*.93*ink[...,None]
         o=o*(1-keep)+c*np.array([.86,.88,.90],np.float32)*keep
-        if 'shut' in n: o=o*(1-lid*.92)+np.array([.04,.03,.04],np.float32)*lid*.92
+        if 'shut' in n: o=o*(1-lid*.95)+np.array([.04,.03,.04],np.float32)*lid*.95
         wr(n,o,a)
+SKIP=[]      # names already done
 def stump():
     c,a=rd('p_stump2'); H,W=a.shape; Y,X=np.mgrid[0:H,0:W].astype(np.float32); m=ss(1.12,.92,np.hypot((X-610)/245,(Y-320)/185))[...,None]; L=(c@LW)[...,None]; k=1-.62*m*ss(.22,.5,L); wr('p_stump2',c*k*(1-m*np.array([.10,.05,.0],np.float32)),a)
 def giant():

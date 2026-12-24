@@ -30,3 +30,6 @@ FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They
 MUST: his only moment here is nearly invisible (13.2 to 15 s). Head and shoulders of him, large (the face of scene 7 or the shared one at 2 to 3 times the size). He commands; the eyes of the houses look at him, and then, slowly, CLOSE. His face falls exactly as in scene 2, then his eyes turn gold. 1.5 s at least. Take the time from the start of the snail and tower gag (4.6 to 6 s) and the portrait gag. That is why he draws the ring in the next scene.
 2. The tower is the broken one with the orange floor and the rubble, as in scenes 10 and 12.
 3. The black and red dusk holds 0.4 s longer before the end, if you can find it.
+
+FROM THE DIRECTOR, 05:08, after watching your newest final.
+The three gags read now, one after the other. STILL MISSING, and it is the most important second of the scene: the CLOSE-UP of him (head and shoulders, 13.2 to 15 s) while the eyes of the houses look at him and slowly close; his face falls as in scene 2; then the eyes turn gold. Not the full figure again.

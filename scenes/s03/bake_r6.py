@@ -78,9 +78,19 @@ def unghost(c,a,boxes):
 def ghosts():
     a=cv2.imread(O+'p_torso.png',-1).astype(np.float32)/255; wr('p_torso',unghost(a[...,:3],a[...,3],[(66,180,166,325)]),a[...,3])
     a=rd('hips'); wr('p_hips',unghost(a[...,:3],a[...,3],[(272,70,378,258),(205,185,272,280)]),a[...,3])
+def hand():
+    """the shared open hand (foreL_open), the same drawing: its own pen lines darker, the pale paper between the fingertips cut away, so that it is a hand from afar too"""
+    a=rd('foreL_open'); H,W=a.shape[:2]; c=a[...,:3].copy(); al=a[...,3].copy(); Y,X=np.mgrid[0:H,0:W].astype(np.float32); m=np.clip((Y-398)/6,0,1); L=c@np.array([.11,.59,.30],np.float32); am=cv2.GaussianBlur(al,(0,0),9)+1e-3; lo=np.maximum(cv2.GaussianBlur(np.nan_to_num(L)*al,(0,0),9)/am,.02); q1=cv2.GaussianBlur(np.nan_to_num(L),(0,0),1.7)/lo; q1=1-(1-q1)*1.35; k=np.clip((q1-.80)/.17,0,1)**1.3; k=.13+.87*k; k=1-(1-k)*m*np.clip((lo-.45)/.1,0,1); c=c*k[...,None]+np.array([.05,.03,.02],np.float32)*(1-k)[...,None]
+    p=lambda x,y:(x/2.4+100,y/2.4+370); K=4; cut=np.zeros((H*K,W*K),np.uint8)      # notches between the fingers: outer point, inner point, half width outside
+    for (ox,oy),(ix,iy),w in(((112,612),(142,500),17),((186,690),(192,520),15),((262,708),(256,530),15),((392,560),(334,420),26)):
+        o,i=np.array(p(ox,oy)),np.array(p(ix,iy)); d=(i-o)/np.hypot(*(i-o)); n=np.array([-d[1],d[0]])*w/2.4; cv2.fillPoly(cut,[np.round(np.array([o-d*14-n*1.5,o+n*0-n,o*.35+i*.65-n*.42,i,o*.35+i*.65+n*.42,o+n,o-d*14+n*1.5])*K).astype(np.int32)],255,cv2.LINE_AA)
+    cut=cv2.GaussianBlur(cv2.resize(cut,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255,(0,0),.7)
+    er=cv2.erode(al,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))); er=cv2.GaussianBlur(er,(0,0),.9); al=al*(1-m)+er*m; al=al*(1-cut*m)
+    d=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5); ink=np.clip((4.6-d)/1.6,0,1)*(al>.02)*np.clip((Y-408)/6,0,1)*.80; c=c*(1-ink[...,None])+np.array([.07,.05,.05],np.float32)*ink[...,None]; wr('p_foreF',c,al)
 if __name__=='__main__':
     if sys.argv[1:2]==['ghosts']: ghosts(); sys.exit()
-    torso(); arm(); fore(); fist(); legs(); ghosts()
+    if sys.argv[1:2]==['hand']: hand(); sys.exit()
+    torso(); arm(); fore(); fist(); legs(); ghosts(); hand()
     if len(sys.argv)>1:
         R=[]
         for n in('p_torso','p_armN','p_foreN','p_fist','p_shoe','p_hoseL','p_hoseR'):

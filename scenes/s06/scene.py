@@ -173,45 +173,51 @@ def floor(S,t,p):
             X=c*TS; quad(X-TS/2,X+TS/2,k,k+1,abs(m) if m<0 else m,.55 if m<0 or m==.22 else 1.12 if q<.5 else 1.)
 BACK='right'; MARX=(-822,506); FEET=205
 # One silhouette for each command, struck on the beat and held hard; every one a little stiffer and prouder, until he is a ruler himself. (pose number at 8 a second, pose from acting.py)
-A=A_; HB_=A.soft(A.HEELS,torso=2,head=-9); HB_['eyes']=BACK; HN_=A.soft(A.HEELS,torso=2,head=9); HN_['eyes']=BACK
-ACT=[(7,A.CATCH),(8,A.COIL),(10,A.POINT),(11,A.soft(A.POINT,torso=3,head=1,legL=-3,legR=2)),      # 1.25 points with his whole body
- (14,A.KNEE),(15,A.STAMP),(16,A.soft(A.STAMP,torso=4,head=-9)),      # 1.875 stamps; the river jumps
+A=A_; TURN=(46,47,48,49); HB_=A.LOOK; HN_=A.NOD; HU_=A.soft(A.LOOK,torso=2,head=3)
+ACT=[(9,A.CATCH),(10,A.POINT),(11,A.soft(A.POINT,torso=3,head=1,legL=-3,legR=2)),      # 1.25 points with his whole body
+ (13,A.KNEE),(14,A.KNEE2),(15,A.STAMP),(16,A.soft(A.STAMP,torso=4,head=-9)),      # 1.875 stamps; the river jumps
  (17,A.JUDGE),      # leans back and judges it
  (20,A.FENCE),(21,A.soft(A.FENCE,torso=3,head=2,legL=-3,legR=2)),      # 2.5 the fencer
  (25,A.BATD),(26,A.soft(A.BATD,torso=3,head=2,legL=-3,legR=2)),      # 3.125 one stroke for all the trees, held
  (30,A.FIELDS),(31,A.soft(A.FIELDS,torso=3,head=2,legL=-3,legR=2)),      # 3.75 deep, down at the fields
  (35,A.CHEST),(36,A.soft(A.CHEST,torso=5,head=-9)),      # 4.375 compass on the shoulder, chest out
  (39,A.UP),(40,A.SIGN),(41,A.soft(A.SIGN,torso=3,head=-2)),      # 5.0 a signpost
- (45,A.HEELS),(46,HB_),(48,HN_),(49,A.soft(A.HEELS,torso=2,head=-8)),      # 5.625 heels together; a glance and a small smug nod to the Marotte behind him
+ (45,A.HEELS),(46,HB_),(48,HN_),(49,HU_),      # 5.625 heels together; a glance and a small smug nod to the Marotte behind him
  (75,A.NARROW)]      # 6.25 (75 on the old clock)
 def marotte_hill(S,t,p):
     """she is no paint: she stays exactly where scene 5 leaves her, same place, same size, near to us, while the world behind her is changed; and she does not nod back"""
-    i=int(round(p*8)); f=[q for q in((0,'sad'),(2,'shock'),(6,'curious'),(15,'shock'),(18,'worry'),(25,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
+    i=int(round(p*8)); f=[q for q in((0,'sad'),(4,'shock'),(8,'curious'),(15,'shock'),(18,'worry'),(25,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
     x,y=MARX; FX=dict(flip=True,seed=12,rim=.2,shadow=.40,shadow_blur=9,shadow_off=(5,7)); ground(S,x+6,y+3,120,14,.45)
-    if i<2: S.mar.draw(x,y,375,t=15.95+t,pose=dict(root=(4,0,0),head=-7,earL=-6,earR=6,crest=12),face='sad',**FX); return      # scene 5's own last pose
-    b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(2,3,4,5) else 6 if i in(10,20,30,40) else 7; k=6 if i in(2,15,20,25,30,40,45) else 0
-    S.mar.draw(x,y-k,375,t=t,pose=dict(root=(lean+b,0,0),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b-(14 if i in(2,3,15) else 0),earR=10-4*b+(14 if i in(2,3,15) else 0),crest=-14 if 49<=i<75 else 5*b),face=f,**FX)
+    if i<4: S.mar.draw(x,y,375,t=15.95+t,pose=dict(root=(4,0,0),head=-7,earL=-6,earR=6,crest=12),face='sad',**FX); return      # scene 5's own last pose
+    b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(4,5,6,7) else 6 if i in(10,20,30,40) else 7; k=(11 if i==15 else 6) if i in(4,15,20,25,30,40,45) else 0
+    S.mar.draw(x,y-k,375,t=t,pose=dict(root=(lean+b,0,0),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b-(14 if i in(4,5,15) else 0),earR=10-4*b+(14 if i in(4,5,15) else 0),crest=-14 if 49<=i<75 else 5*b),face=f,**FX)
+HOLD=6      # frames in which the last picture of scene 5 simply stands
 def cloth(S,r,cap=False):
-    """scene 5 was only a painted cloth: from the very first frame its bar is pulled up"""
-    f=int(round(r*24)); k=f//3
+    """scene 5 was only a painted cloth: after a quarter of a second its bar is pulled up"""
+    f=max(0,int(round(r*24))-HOLD); k=f//3
     if k>5 or (cap and k): return
     d=0 if f==0 else (20,66,180,380,660,980)[k]; w=(1920,1920,1990,2000,2010,2010)[k]; rot=(0,0,-.7,.9,1.5,-1.)[k]; h=w*9/16; x0=-560; y0=-540-d-(h-1080)*.5
     if cap: S.sprite(P6+'cloth_cap.png',x0,y0,w=w,anchor=(.5,0)); return      # the kneeling man's cap hides the tips of his shoes, as in scene 5
     S.sprite(P6+'cloth.png',x0,y0,w=w,anchor=(.5,0),rot=rot,shadow=.6 if f else 0,shadow_blur=30,shadow_off=(0,16)); a=math.radians(rot); bx,by=x0-math.sin(a)*h,y0+math.cos(a)*h
     if f: S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=rot,shadow=.5)
+def stamp(S,x,y,j):
+    """earth and grass jump up round the red shoe"""
+    r=np.random.RandomState(9); n=70; an=r.uniform(-.05,1.05,n)*np.pi; v=(j+1)/8.; R=lerp(24,120,(v/.375)**.6)*r.uniform(.4,1.3,n); xy=np.stack([x+np.cos(an)*R*1.15,y-4-np.sin(an)*R*.62+150*v*v*r.uniform(.3,1.5,n)],1); c=np.array([(.45,.30,.14,1),(.62,.44,.22,1),(.40,.52,.16,1),(.80,.70,.46,1)])[r.randint(0,4,n)]; c[:,3]=(1.,.9,.5)[j]; S.points(xy,np.stack([r.uniform(4,13,n),r.uniform(3,8,n)],1),c,rot=an*57+j*40)
 def fool_wide(S,t,p):
     x,y,h=-560,180,520; i=int(round(p*8)); d=dangle(t); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8))
-    if i<4:         # exactly as scene 5 leaves him (LAST in its scene.py), compass high in his right hand, fist on the hip; then a wink of preparation
+    if i<6:         # exactly as scene 5 leaves him (LAST in its scene.py), compass high in his right hand, fist on the hip; then a wink of preparation
         ground(S,x,y+2,130,18,.5)
-        a=dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4) if i<2 else dict(armL=30,foreL=-88,armR=-74,foreR=-30,h_compass=30,head=9,torso=4,crest=-6,legL=24,shinL=-26,legR=-8,shinR=8)
+        a=dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4) if i<4 else dict(armL=30,foreL=-88,armR=-74,foreR=-30,h_compass=30,head=9,torso=4,crest=-6,legL=24,shinL=-26,legR=-8,shinR=8)
         S.fool.draw(x,y,h,t=t,pose=add(a,dangle(15.95+p,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)},**FX); return None
-    if i<7:         # the compass goes once round in his fist, and grows; he drops off the vanished barrel on to the hill
-        q=(A.TWIRL0,A.TWIRL1,A.TWIRL2)[i-4]; y=(172,166,196)[i-4]; ck=(1.12,1.24,1.36)[i-4]
+    if i<9:         # the compass goes once round in his fist, and grows; he drops off the vanished barrel on to the hill
+        q=(A.TWIRL0,A.TWIRL1,A.TWIRL2)[i-6]; y=(172,166,196)[i-6]; ck=(1.12,1.24,1.36)[i-6]
     else: n=max(j for j,q in enumerate(ACT) if q[0]<=i); q=ACT[n][1]; ck=1.45; y=FEET
     rul=any(a<=p<b for a,b in((1.25,1.875),(2.5,3.125),(3.75,4.375))); a=dict(q['pose'])
     if i>=75: u=clamp((i-75)/6); q=A.P(0,0,(lerp(-140,-166,u),27),180+(2 if i%2 else -2)*(1-u),(lerp(120,151,u),24),True,(-2,2),0,'concentrate','tight'); a=dict(q['pose'],root=(0,0,-14*u))      # he grows as narrow and as straight as the house
-    st=min(abs(a['legL']),abs(a['legR'])); dy=265*(1-math.cos(math.radians(st))) if i>=7 and not a['shinL']<-40 else 0; a['h_compass']=(a['h_compass'],0,0,ck,ck)
-    M=S.fool.draw(x,y+dy,h,t=t,pose=add(a,d),face=q['face'],swap={'eyes':q['eyes']},show=('compass','crown')+(('openL',) if q['open'] else ()),squash=.95 if i==7 or i==15 else 1.,parts_fx={'eyes':dict(emit=.2),'h_compass':dict(emit=.12 if rul else 0,bright=1.08)},**FX)
+    st=min(abs(a['legL']),abs(a['legR'])); dy=265*(1-math.cos(math.radians(st))) if i>=9 and not a['shinL']<-40 else 0; a['h_compass']=(a['h_compass'],0,0,ck,ck)
+    if i in TURN: FX=dict(FX,flip=False)      # he turns round to the Marotte: look at that; and nods
+    if i in(15,16,17): stamp(S,x+58,y,i-15)
+    M=S.fool.draw(x,y+dy,h,t=t,pose=add(a,d),face=q['face'],swap={'eyes':q['eyes']},show=('compass','crown')+(('openL',) if q['open'] else ()),squash=.95 if i==9 else .93 if i==15 else 1.,parts_fx={'eyes':dict(emit=.2),'h_compass':dict(emit=.12 if rul else 0,bright=1.08)},**FX)
     tips=[S.fool.point(M,'h_compass',*q) for q in((870,1160),(6,1160))]; return max(tips,key=lambda q:q[0])
 def front(p,t0,t1): return clamp((p-t0)/(t1-t0))
 def rules(S,t,p):
@@ -229,14 +235,14 @@ def rules(S,t,p):
             if u>0: x,y,s=gp(0,k); gold(S,(-1100,y),(lerp(-1100,1100,u),y),6*s,6*s,glow=1.6,opacity=a)
     if 4.375<=t<5.375: u=front(t,4.375,5.0); a=1-ramp(t,5.0,5.375); gold(S,(-1100,-74),(lerp(-1100,1100,u),-74),6,6,glow=1.8,opacity=a)
     return out
-RISE={4:1100,5:760,6:420,7:170,8:36,9:-20}
+RISE={6:1100,7:620,8:210,9:-24}
 def wide(S,t):
-    p=step(t); cx=keys(t,[(.5,-560),(1.25,-60),(1.6,0),(11.25,0)]); zm=1+.0035*max(0,S.rt-1.6); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
+    p=step(t); cx=keys(t,[(.7,-560),(1.35,-60),(1.7,0),(11.25,0)]); zm=1+.0035*max(0,S.rt-1.7); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
     med=t>=CUTM; cy=0.
     if med: u=(S.rt-7.125)/2.25; cx,cy,zm=lerp(724,690,smooth(u*1.4-.2)),lerp(318,468,smooth(u*1.5-.25)),lerp(2.02,2.62,smooth(u*1.4-.2)); cy+=(-9 if step(S.rt)==7.5 else 4 if step(S.rt)==7.625 else 0)      # closer: only the crooked house
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
-    if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
+    if t<1.9: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
     if i8<10: S.sprite(P6+'hill2.png',-420,300,scale=.62,anchor=(1,0),flip=True,bright=.8)      # the next hill, until the valley is up
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
     trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
@@ -247,16 +253,16 @@ def wide(S,t):
     if med: return
     # the hill he stands on
     cam()
-    if i8>=6: tip=fool_wide(S,t,p)
+    if i8>=8: tip=fool_wide(S,t,p)
     S.sprite(P6+'hill2.png',330,142,scale=.62,anchor=(1,0),z=0,shadow=.4,shadow_blur=24,shadow_off=(10,-2))
-    if t<1.7: S.sprite(P6+'hill2.png',-1094,142,scale=.62,anchor=(0,0),flip=True)
+    if t<1.9: S.sprite(P6+'hill2.png',-1094,142,scale=.62,anchor=(0,0),flip=True)
     r=np.random.RandomState(3)
     fl=[]
     for i in range(34): x=-960+r.rand()*820; top=190+max(0,(x+400))*.75; y=top+16+r.rand()*300; fl.append((y,x,valley.FL[int(r.randint(20))],r.rand()<.5,r.uniform(-8,8)))
     def flowers(a,b):
         for y,x,n,m,o in fl:
             if a<=y<b: S.sprite(P2+n+'.png',x,y,scale=.24+.0008*(y-180),anchor=(.5,1),flip=m,rot=o)
-    if i8>=6: flowers(0,MARX[1]); ground(S,-566,FEET+2,190,16,.34); marotte_hill(S,t,p); flowers(MARX[1],2000)
+    if i8>=8: flowers(0,MARX[1]); ground(S,-566,FEET+2,190,16,.34); marotte_hill(S,t,p); flowers(MARX[1],2000)
     else: flowers(0,2000); cloth(S,S.rt); tip=fool_wide(S,t,p); cloth(S,S.rt,True); marotte_hill(S,t,p)      # the cloth hangs behind the two of them
     if tip2 is not None and tip is not None:
         q=S.cammat(0)[:2]; k=S.cammat(VZ)@np.array([tip2[0],tip2[1],1.]); e=np.linalg.inv(S.cammat(0))@k; gold(S,tip,e[:2],3.2,1.6,z=0,glow=1.8,opacity=.8)
@@ -269,8 +275,8 @@ FY=470; FH=520
 def hatpos(u,h=300):
     """u seconds from the beat: falls for three poses, lands on it"""
     i=int(math.floor(u*8+1e-4)); return None if i<-3 else {-3:-h*1.5,-2:-h*.75,-1:-h*.22}.get(i,0),(1.05,.82) if i==0 else (1.,1.)
-# The painter alone, 15 poses (forearm, head, torso; + is down). She has painted one thing for herself, a small crooked poppy; the painted eyes find it; she looks up at them; she paints it out
-PLAY={0:(4,5,0),1:(-3,6,1),2:(3,7,1),3:(-2,6,1),4:(3,6,0),5:(20,-9,-2),6:(24,-12,-3),8:(17,-4,-1),9:(-10,8,1),10:(0,10,1),11:(-9,10,2),12:(2,13,2),13:(20,15,3)}
+# The painter alone, 15 poses (forearm, head, torso; + is down). She has painted one thing for herself, a small crooked poppy; the painted eyes find it (5); she looks up at them, and for a whole beat her brush stands over the red flower; then three strokes (10, 11, 12) and only the orange patch is left
+PLAY={0:(-15,5,0),1:(-12,7,1),2:(-16,6,1),3:(-12,7,1),4:(-16,6,0),5:(-18,-8,-2),6:(-18,-12,-3),7:(-17,-10,-2),8:(-16.5,4,0),9:(-17.5,7,1),10:(-17,9,1),11:(-10,10,2),12:(-3,12,2),13:(10,14,3),14:(16,15,3)}
 def person(S,n,x,tb,t,p):
     P=getattr(S,n); u=p-tb; on=u>=0; i=int(math.floor(u*8+1e-4)); sm=u-.3125; hop1=(.86,1.05,.985)[i] if 0<=i<3 else 1.
     H=dict(ploughman=505,poet=FH+4,builder1=500,builder2=505,painter=FH+10)[n]; y=FY; fl=False; hide=()
@@ -293,12 +299,12 @@ def person(S,n,x,tb,t,p):
     FX=dict(t=t,pose=pose,flip=fl,squash=hop1,seed=3,jitter=0 if on else 1,shadow=.42,shadow_blur=10,shadow_off=(6,9))
     ground(S,x,y+3,210,22,.5); M=P.draw(x,y,H,hide=hide+(('foreR',) if n=='painter' else ()),**FX)
     if n=='painter':      # her brush, between the fingers
-        S.sprite_m(C+('brush.png' if p<16. else 'brush2.png'),M['foreR']@mat(458,-46,-43,.6,.6,696,23),shadow=.35,shadow_blur=5,shadow_off=(4,7)); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
+        S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(478,-66,-43,.72,.80,696,23),shadow=.42,shadow_blur=5,shadow_off=(5,9)); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
     if n=='painter' and p>=15.875:      # the smile is painted on. This is not
-        v=clamp((p-16.125)/.75); z_=.62*min(1,.45+2.2*(p-15.875)); S.sprite_m(C+'tear.png',M['head']@mat(lerp(440,424,v),lerp(384,474,v**1.3),6,z_,z_,30,45),shadow=.25,shadow_blur=3,shadow_off=(2,3))
+        v=clamp((p-16.125)/.625); z_=.17*min(1,.55+2.*(p-15.875)); ty=lerp(388,480,v**1.2); S.sprite_m(C+'trail.png',M['head']@np.diag([1/3,1/3,1.]),crop=(0,0,1,(ty-2)/600)); S.sprite_m(C+'tear.png',M['head']@mat(float(np.interp(ty,[388,404,424,446,470,492],[437,433,428,425,421,420])),ty,5,z_,z_,92,178))
     hp,(kx,ky)=hatpos(u)
     if hp is not None:
         hx,hy,sc,rot=SEAT[n]; g=M['head']@mat(hx,hy,rot,sc*kx,sc*ky,174,180); g=g.copy(); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,edge=.85,shadow=.4,shadow_blur=8,rim=.3)
@@ -311,9 +317,8 @@ def easel(S,t,p,x):
         q=np.array([[[622,146],[1254,150]],[[56,1030],[652,1362]]],float)*s+[ex,ey]; m=.22 if p<13.125 else 1.; c=q.mean((0,1)); q=c+(q-c)*[m,1]; q=q if m<1 or p>=13.25 else c+(q-c)*1.07; S.mesh(C+('port0.png' if p<15.625 else 'portl.png'),q,np.full((2,2),.6 if m<1 else 1.02))
     if p>=CUTP:
         on_=lambda f,u0,v0,u1,v1:S.mesh(C+f,np.array([[(q[0,0]*(1-u)+q[0,1]*u)*(1-v)+(q[1,0]*(1-u)+q[1,1]*u)*v for u in np.linspace(u0,u1,5)] for v in np.linspace(v0,v1,5)]),np.full((5,5),1.02)); i=int(round((p-CUTP)*8))
-        if i<11: on_('ownflower.png',.115,.335,.115+.20*QF,.335+.24*QF)
-        if i>=9: on_('dab1.png',.07,.32,.352,.47 if i<10 else .615)
-        if i>=11: on_('dab2.png',.072,.315,.357,.47 if i<12 else .62)
+        if i<12: on_('ownflower.png',.115,.335,.115+.20*QF,.335+.24*QF)
+        if i>=10: on_(f'pat{min(3,i-9)}.png',.06,.30,.38,.64)      # orange: her red is still in it
 def canvases(S,t,p):
     w=190; h=w*680/528; 
     for j in range(40):
@@ -419,7 +424,7 @@ def close(S,t):
         u=ease_io((t-18.75)/1.0,2.2); d=ease_io((t-18.95)/.8,2); y0=stem(LEN,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-19.5)/.4); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=1-q)
         if ya-yb>2: S.sprite(S.goldline,0,(ya+yb)/2,w=63,sy=(ya-yb)/(8*63/64),anchor=(.5,.5),opacity=.55+.45*q,emit=.8*q,blend='add')      # the line as scene 7 begins with it
 def draw(S,t):
-    S.rt=r=t; t=clock(r); k=smooth((r-2)/5.5); j=smooth((t-.2)/1.4)      # j: from scene 5's print to this one
+    S.rt=r=t; t=clock(r); k=smooth((r-2)/5.5); j=smooth((t-.45)/1.2)      # j: from scene 5's print to this one
     S.post.update(paper=lerp(.34,.28,j),vig=lerp(.32,.26,j),sat=lerp(1.06,1.07,j),contrast=lerp(1.11,1.05,j),expo=lerp(1.,1.05,j),bloom=lerp(.35,.55,j),gain=(1+.035*k,1.,1-.10*k))
     if r<9.375: wide(S,t)
     elif r<15.: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)

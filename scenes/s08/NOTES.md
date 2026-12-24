@@ -38,23 +38,23 @@ Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hat
 - The brimmed hat with a knob is gone from the crowd (it could be read as a Jewish hat). Most wear a two-horned fool's cap, fitted to each skull and worn like the heads; helmets and hoods wear none.
 - "Nobody turns" of the script is changed: the near ones do see it, start back, then look away. That is worse.
 - The old man with turban and open book is out of this scene (he could be read as a scholar with scripture, mocked).
-- The Compass is never upright with open legs in the hall: it looked like a capital A.
+- The Compass hangs in the hall (upright with wide legs it looked like a capital A). At 14.0-15.3 he holds it up, nearly shut and leaning, with its arc in the clear.
 - From 3.0 s about half of the windows close again, so that the man in blue can be found.
 - The mirror is dark while the Fool stands at the window.
 - The daisy is not gilded, so s18 can let him finish smelling it. **New end pose:** upright, daisy held out to the right at arm's length: bk/poet_hold.png, gold bk/poet_hold_g.png (copy with the daisy: out/handover/s08_poet_gold.png).
 
 ## Sound, exact times (everything from 2.25 s on is new)
-0.00-0.60 falling air, bells of the Marotte · 0.625 thud, bell (no snap any more) · 1.0 small rattle (it shakes its head) · 1.25 one wet click (first eye) · 1.5-2.2 a rush of small clicks · 2.25 one hard "tock" (all eyes) · from about 1.6 trumpets and drum coming nearer, 3 steps a second · 2.5 stumble: wood creaks, a gasp, the beat misses · 3.1 it catches again · 3.875 the feet of one man stop · 5.0 close: feet, breath · 5.25-5.6 stem stretches, a grunt · 5.625 small pop, a little earth · 6.0-6.4 breath in · 6.375 blink · 6.5 one hard "tock", and march, drum and trumpets **stop dead: silence** · 6.75 the ring's note, very low · 6.875 the rays: a thin high string · 7.0-9.125 rising shimmer (leaf), it waits 8.4-8.7 and 8.9-9.1 · 7.125-7.6 the crowd starts back: gasp, bells, feet · 7.375 a dull knock, 7.625 metal scrapes (the heel), 7.875 one heavy knock (it falls back) · 6.5-9.6 one soldier's boots go on, alone, a step every half second · 9.375 small clink (the eyes) · 9.375-9.62 **silence**; the petal has no sound · 9.625 march again · 10.0 cut outside the window: wind, the march far below · 10.5 the march thins out, one low held note (he sees) · 11.0 cloth, he turns away; soft steps to 11.7 · 11.75 the hall: no room tone · 12.125 the note begins · 12.5 bells shiver · 13.25 the ring: note full · 13.75 he smiles, bells very soft · 15.35-15.84 the note drops out for the blink · 16.7-17.0 the note alone, into s09
+0.00-0.60 falling air, bells of the Marotte · 0.625 thud, bell (no snap any more) · 1.0 small rattle (it shakes its head) · 1.25 one wet click (first eye) · 1.5-2.2 a rush of small clicks · 2.25 one hard "tock" (all eyes) · from about 1.6 trumpets and drum coming nearer, 3 steps a second · 2.5 stumble: wood creaks, a gasp, the beat misses · 3.1 it catches again · 3.875 the feet of one man stop · 5.0 close: feet, breath · 5.25-5.6 stem stretches, a grunt · 5.625 small pop, a little earth · 6.0-6.4 breath in · 6.375 blink · 6.5 one hard "tock", and march, drum and trumpets **stop dead: silence** · 6.75 the ring's note, very low · 6.875 the rays: a thin high string · 7.0-9.125 rising shimmer (leaf), it waits 8.4-8.7 and 8.9-9.1 · 7.125-7.6 the crowd starts back: gasp, bells, feet · 7.375 a dull knock, 7.625 metal scrapes (the heel), 7.875 one heavy knock (it falls back) · 6.5-7.875 one soldier's boots go on, alone, a step every half second; **they stop dead 7.875-9.0 (new: he sees it)**; 9.0-9.6 they go on · 9.375 small clink (the eyes) · 9.375-9.62 **silence**; the petal has no sound · 9.625 march again · 10.0 cut outside the window: wind, the march far below · 10.5 the march thins out, one low held note (he sees) · 11.0 cloth, he turns away; soft steps to 11.7 · 11.75 the hall: no room tone · 12.125 the note begins · 12.5 bells shiver · 13.25 the ring: note full · 13.75 he smiles, bells very soft · 15.35-15.84 the note drops out for the blink · 16.7-17.0 the note alone, into s09
 
 ## Files
 scene.py · bake_folk.py, bake_r2.py, bake_r3.py, look_bk.py · eyes_table.py, win_auto.json, win_small.json (where the eyes are) · crop.py, bake_city.py, bake_rest.py (scans to parts, round 1; window, frame, eye_shut, city, banner and dtower are replaced by bake_r2 and bake_r3)
 
 ## Known weak spots (last round)
-- The man in green stands half behind the tower from about 8.5, the soldier is cut by the right edge from about 9.3, as the camera moves in.
+- The man in green touches the tower's edge at 7.4-8.8 (the camera moves in less than before, so all five stay in the picture). At 6.9-7.3 the rays pass over the hands of the man in the red hood.
 - His right foot slides about 30 px in the failed step (7.625).
 - The king walks in with a rocking robe, not with steps (1 s, his feet leave the frame at the bottom).
 - In the shock (12.5-12.75) his elbow lies over the edge of the mirror frame.
 - The gold man is still a recoloured drawing. The wide shot (2-5 s) is the old staging; eyes repeat.
 - City lines are still thicker and softer than the figures in the close shots.
 
-No event moved. One new picture cut at 11.75, on the old sound cue "the hall: no room tone".
+No event moved. One new picture cut at 11.75, on the old sound cue "the hall: no room tone". New for the sound: the soldier's boots pause 7.875-9.0.

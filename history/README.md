@@ -1494,6 +1494,30 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](film/0502_q3.jpg)
 
+**05:03  s07.** The emperor sits: two knees, a seat, his real sleeves
+
+![](s07/0503_f1225.jpg)
+
+**05:04  s08.** The king and the glass, close: his real arms, the Compass, and no face
+
+![](s08/0504_h2.jpg)
+
+**05:05  s14.** s14: final version 11
+
+[watch the clip](s14/0505_final.mp4)
+
+**05:06  s18.** s18: final version 8
+
+[watch the clip](s18/0506_final.mp4)
+
+**05:07  s11.** s11: final version 6
+
+[watch the clip](s11/0507_final.mp4)
+
+**05:08  film.** Scene 18: the hole stays sewn, close to the growing vine; scene 11: three gags in turn, 05:07
+
+![](film/0508_q2.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

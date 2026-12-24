@@ -127,9 +127,9 @@ def peek(S,t,p,li,tx,ty):
     if abs(p-15.875)<.01: sw['eyes']='closed'
     # the head pivot is at the neck: place the puppet so that the face lands at (x,y)
     r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny); pose=dict(crest=keys(p,[(15.2,-28),(15.375,26),(15.625,10),(15.875,16)]) if not rec else -30,head=6 if not rec else -8,earL=0,earR=0)
-    with S.group(keep=True) as g: S.fool.draw(X,Y,h,t=t,pose=add(pose,dangle(t,1.4 if rec else .7)),swap=sw,face=f,flip=True,rot=ro,show=('robe','crown'),hide=hd,seed=5,rim=.35,tint=tuple(c*(1-.55*clamp(li)) for c in(.86,.76,.68)),parts_fx=dict(eyes=dict(emit=.5)))
+    with S.group(keep=True) as g: S.fool.draw(X,Y,h,t=t,pose=add(pose,dangle(t,1.4 if rec else .7)),swap=sw,face=f,flip=True,rot=ro,show=('robe','crown'),hide=hd,seed=5,rim=0.,edge=1.,tint=tuple(c*(1-.55*clamp(li)) for c in(.86,.76,.68)),parts_fx=dict(eyes=dict(emit=.5)))
     # shadow on the skin, then the head
-    g['tex'].build_mipmaps(); S.layer_sprite(g,44,58,w=1920*1.12,flat=1.,flatcol=(.05,.02,.04),opacity=.50,sharp=4.2); S.layer(g)
+    g['tex'].build_mipmaps(); S.layer_sprite(g,44,58,w=1920*1.12,flat=1.,flatcol=(.05,.02,.04),opacity=.50,sharp=4.2); S.shader(Ac.INK,dict(g=g['tex'],px=(1/S.RW,1/S.RH),Ld=(.85,.52),w=3.2*S.ss,lit=0.,sh=.22,hot=(1.,.8,.6),cool=(.55,.42,.50),inkc=(.085,.045,.05),mul=(1.,1.,1.)))
     if li>0:
         with S.group(mask=g['tex'],blend='add'): S.shader('uniform vec2 h; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float r=length(q); vec3 c=mix(vec3(.50,.26,1.),vec3(.10,.8,1.),smoothstep(.3,.9,.5+.5*sin(r*.012-T*6.))); c=mix(c,vec3(1.,.25,.7),smoothstep(.4,1.,.5+.5*sin(r*.007+T*4.))); return vec4(c*k*exp(-r/420.)*1.25,1.); }',dict(h=(tx,ty),k=li))
 # ------------------------------------------------ shot 3: the page tears

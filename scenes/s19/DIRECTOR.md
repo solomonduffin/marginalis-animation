@@ -25,3 +25,6 @@ FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They
 2. In the last view of the page the painted snail is GONE from its place; a thin shining trail leads off the edge. Then the living snail on the table is understood.
 3. The pink flare on the thread looks like a stock light effect: a small warm glint without beams, or a few cut-paper gold rays.
 4. The candle burns 1 s longer after the snail has lifted its eyes; take it from the black at the end. Same length.
+
+FROM THE DIRECTOR, 05:08, after watching your newest final.
+Scene 18 has a new final (05:07) with the closed seam: your page must be exactly its last frame.

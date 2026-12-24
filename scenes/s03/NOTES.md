@@ -42,20 +42,30 @@
 - 3.875 he turns back: the same paper swish, softer. 4.00 a small breath of relief
 - 4.25 all eyes open: the same click, a little brighter, and the insects start again. 4.625, 4.875 two pads of the fox. 4.875 his foot is set down, very soft
 - 5.00 the glint: one soft bell, light comes up. 5.0-5.4 his gasp. 5.875-6.7 the fox pads backwards, quick and light; eyes click shut one by one
-- 6.00 the Marotte turns to him. First no 6.25-6.75 (4 small shakes, small bells). Second no 7.13-7.63 (4 larger shakes)
-- 7.88 he leans back; 8.13 he goes: steps 8.4 8.9
-- 8.1-10.3 rushing air as we fly past him; brush of leaves 9.1; near silence at 10.5 with the bell's ring left over
+- 6.00 the Marotte turns to him. First no 6.25-6.75 (4 small shakes, small bells). 6.75-7.1 he shows it the light, delighted. Second no 7.13-7.63 (4 larger shakes)
+- 7.88 he leans back; 8.13 he goes: steps 8.375, 8.625 (he lands on the brow of the hill and reaches for the light), 9.1 over the brow and away between the trees
+- 8.1-8.9 only a breath of air; 8.9-10.3 rushing air as we fly after him; brush of leaves 9.1-9.3; from 9.3 on everything sinks evenly; near silence at 10.5 with the bell's ring left over
 
 ## Weak spots
 - The fox walks on two poses only (LEGS and stride() in bake_r4.py); a plant in front hides half of it.
-- His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the turn of the whole figure and the eyes of the wood.
+- His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the turn of the whole figure and the eyes of the wood. (In the quarrel, 6.1 to 7.7, he is now seen from the knees up, face about 145 px high.)
 - Bushes and tussocks come from four cuts and repeat if one looks for it. The left end of the meadow is a mirror image for the first two seconds.
 - The painted ground under the drawn grass is still David's panel enlarged about 1.4 times.
 
 ## Commands
 `python scenes/s03/bake.py [names]`, `python scenes/s03/bake_r4.py [fox grass stump ivy lamp]`, `python scenes/s03/bake_r5.py` (pin), `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)
 
-## State (01:05)
+## Round 6 (begun 01:07, finished in the last round, 05:00)
+- **His body** (bake_r6.py, newparts() in scene.py; only in the memory of this scene, the shared rig is untouched). A closed three-quarter chest; the near ochre arm hangs from the near shoulder and its one fist, at the end of the sleeve, holds the stick; the far blue arm comes from a second shoulder that stands out beyond the chest. One brass pin on each shoulder. Shoes stand flat on their soles; the stick stands on the ground when he stands. Arms are given as one sees them (`far`, `grip` in film()), limbs() turns that into joint angles.
+- The near forearm p_foreN is the shared ochre forearm of 21:58 (foreR_open: fitted sleeve, gold cuff) with the shared fist at its end, not the shorter foreR_v3 of 01:24: with v3 the near arm is a fifth shorter than the far one and cannot reach a stick that stands on the ground. Same cloth, cuff and fist. The far hand p_foreF is the shared open hand; its own pen lines are darker and the paper between the fingertips is cut out, so that it is a hand and not a mitten against the light.
+- Grey letter-like show-through on the ochre cloth of chest and skirt is painted out (ghosts() in bake_r6.py).
+- **The quarrel** (6.1 to 7.7) is now near: the camera goes in to him between 5.45 and 6.15 and out again while he runs. **He is not left behind any more**: up the hill, four poses on the brow, black against the light and reaching for it, over it, and on before us between the trees until the light has him (way()).
+- He turns round at 2.625 with his head still turned away and his eyes screwed up; at 3.00 the head comes round and on that very pose every eye is shut.
+- **The fox** is drawn with a pen now (bake_r7.py): contour as thick as the Fool's, slanted hatching on the shadow side, short hairs along the back, no soft shading, no lashes.
+- bake_r7.py also: strokes instead of the woven smear on the meadow, bark on the near trunk, solid leaves on the lantern plant, chance letters of pale ivy taken off the trunks. The pictures as they were before lie in assets/cut/s03/before_r6.
+- The darkening of the end starts at 9.3 (was about 9.7) and falls in a straight line of screen brightness.
+
+## State (01:05), older
 - Final rendered 01:02 with round 5, 252 frames, 10.5 s. First frame against the last frame of s02 (video of 00:09): same picture, only the film grain differs. Last frame against the first frame of s04 (video of 00:10): glint 37 px wide at half height in both, centres within 0.3 px.
 - Measured on the video: he starts to turn at 2.625 and the eyes shut at 3.00; he starts to turn back at 3.875 and the eyes open at 4.25 (9 frames both times). Brightness (0 to 255) at 3.6: mist 101, tunic 66 (was 111), hood 155, face 160.
 - s02 and s04 were still being worked on at 01:02. If the last frame of s02 changes: `python render.py s03 --at 0`, then `python scenes/s03/fit_in.py`, then `--final`.
