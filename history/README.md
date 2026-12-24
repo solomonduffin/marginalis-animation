@@ -2064,6 +2064,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s19/1017_s19_child.jpg)
 
+**10:25  s15.** s15: final version 9
+
+[watch the clip](s15/1025_final.mp4)
+
+**10:25  s15.** Scene 15: fond of the little valley, then the ring eyes; and he can be found in the folds
+
+![](s15/1025_the_wish_before_the_fold.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

@@ -237,3 +237,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **10:15** s18 final 10:15 approved: the wall child comes home, the stitches are a scar, the hole shuts in heaves, the join from 17 is softer. s19 must follow with the same page.
 
 **10:17** s19 final 10:16 approved: the child is on the page in all shots until the page turns; last frame unchanged.
+
+**10:25** s15 final 10:25 approved: the wish before the fold, the Fool free of the haze. PICTURE LOCKED. Last mix and last build follow.

@@ -1,4 +1,5 @@
-"""s15: takes the two villagers nearest to him out of the folding shot (the astronomer in red on ridge 15, the lady in orange on ridge 17) so that he stands alone there. No new 3D: behind each of them every facet of the paper is known (geo.py), so it is painted again from the painting of the land in the light of that facet; the cut-outs in front stay.
+"""(frames 236 to 405: every facet painted in its own light, which stays quiet from frame to frame; before that see fewer1.py)
+s15: takes the two villagers nearest to him out of the folding shot (the astronomer in red on ridge 15, the lady in orange on ridge 17) so that he stands alone there. No new 3D: behind each of them every facet of the paper is known (geo.py), so it is painted again from the painting of the land in the light of that facet; the cut-outs in front stay.
 python scenes/s15/fewer.py f0 f1 step offset   -> out/frames3d/s15_few (scene.py looks there first)"""
 import sys,os; sys.path[:0]=['scenes/s15','.']
 import numpy as np,cv2,skia,geo
@@ -34,40 +35,42 @@ def frame(n):
             if d2<d:
                 cv.clear(0); pic(cv,k2[0],m2); b[s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]>90]=0
         todo|=b
-    # and the shadow each of them throws on the folds: every point of the paper looked back at along the sun
-    XT=X[T]; sh=np.zeros((H,W),np.uint8); vis=np.full((H,W),-1,np.int32)
+    card=todo.copy(); vis=np.full((H,W),-1,np.int32)      # their shadows stay: small, and in the shade behind him
+    if not todo.any(): return None,0
     for i in order: cv2.fillConvexPoly(vis,np.round(P[T[i]]*16).astype(np.int32),int(i),cv2.LINE_8,4)
-    for d,m,k,w,M in c_:
-        n_=M[:3,1]; o=M[:3,3]; e=SUN@n_
-        if abs(e)<.05: continue
-        s_=((XT-o)@n_)/e; B=XT-SUN*s_[...,None]-o; u=(B@M[:3,0])/(M[:3,0]@M[:3,0])/w['w']+.5; v=1-(B@M[:3,2])/(M[:3,2]@M[:3,2])/w['h']; al=np.asarray(Image.open(w['tex']%K0[w['name']]))[...,3]; hh,ww=al.shape
-        for i in np.where((s_.max(1)>.02)&(s_.min(1)<9)&(u.max(1)>-.1)&(u.min(1)<1.1)&(v.max(1)>-.1)&(v.min(1)<1.1)&ok)[0]:
-            x0,y0=np.maximum(np.floor(P[T[i]].min(0)).astype(int),0); x1,y1=np.minimum(np.ceil(P[T[i]].max(0)).astype(int)+1,[W,H])
-            if x1<=x0 or y1<=y0: continue
-            z=vis[y0:y1,x0:x1]==i
-            if not z.any(): continue
-            A=np.column_stack([P[T[i]],np.ones(3)])
-            if abs(np.linalg.det(A))<1e-3: continue
-            C=np.linalg.solve(A,np.column_stack([u[i]*ww,v[i]*hh,s_[i]])); yy,xx=np.where(z); g=np.column_stack([xx+x0,yy+y0,np.ones(len(xx))])@C; h=cv2.remap(al,g[:,0].astype(np.float32)[None],g[:,1].astype(np.float32)[None],cv2.INTER_LINEAR,borderValue=0)[0]; k_=(h>60)&(g[:,2]>.0); sh[yy[k_]+y0,xx[k_]+x0]=1
-    card=todo.copy(); todo|=cv2.dilate(sh,np.ones((11,11),np.uint8))&(vis>=0).astype(np.uint8)
     s=skia.Surface(W,H); cv=s.getCanvas(); cv.clear(0); [pic(cv,k[0],m) for d,m,k,w,M in oth]; ot=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]>6; [pic(cv,k[0],m) for d,m,k,w,M in c_]; solid=cv2.dilate((s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]>6).astype(np.uint8),np.ones((7,7),np.uint8))>0; solid|=todo>0
     ot_=cv2.dilate(ot.astype(np.uint8),np.ones((7,7),np.uint8))>0; todo[(card==0)&ot_]=0
     if not todo.any(): return None,0
-    L=lin(im); td=todo>0; best=np.zeros((H,W),np.float32); fill=np.zeros_like(im); NJ=geo.NJ; ii,jj=T//NJ,T%NJ; got=np.zeros((H,W),bool)
-    # each missing piece of a facet comes from the same facet further along or beside its fold: its light from there, its colour from the painting of the land
+    L=lin(im); td=todo>0; fill=np.zeros_like(im); NJ=geo.NJ; ii,jj=T//NJ,T%NJ; got=np.zeros((H,W),bool); LU={}
+    WT=np.array([.3,.5,.2],np.float32)
+    def light(i):
+        """how bright a facet is: what one sees of it against the painting of the land there; None if one sees too little"""
+        if i in LU: return LU[i]
+        p_=P[T[i]]; x0,y0=np.maximum(np.floor(p_.min(0)).astype(int),0); x1,y1=np.minimum(np.ceil(p_.max(0)).astype(int)+1,[W,H]); LU[i]=None
+        if x1-x0<2 or y1-y0<2: return None
+        z=(vis[y0:y1,x0:x1]==i)&~solid[y0:y1,x0:x1]; A=np.column_stack([p_,np.ones(3)])
+        if z.sum()<30 or abs(np.linalg.det(A))<1e-3: return None
+        yy,xx=np.where(z); uv=np.linalg.solve(A.T,np.column_stack([xx+x0,yy+y0,np.ones(len(xx))]).T).T@geo.UV[T[i]]; t_=smp(uv); LU[i]=(np.median((L[y0:y1,x0:x1][z]@WT))/max(float(np.median(t_@WT)),.004),int(z.sum()),np.median(L[y0:y1,x0:x1][z],0)/np.maximum(np.median(t_,0),.004),(lambda v:v/max(float(v@WT),1e-4))(np.median(L[y0:y1,x0:x1][z],0))); return LU[i]
+    smp=lambda q_:cv2.remap(LDL,(q_[:,0]*2048-.5).astype(np.float32)[None],((1-q_[:,1])*2048-.5).astype(np.float32)[None],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)[0]
+    key={tuple(sorted(t_)):i for i,t_ in enumerate(T.tolist())}
+    # one colour of the light for all: what the sunlit paper shows against its painting
+    al_=[light(int(i)) for i in np.argsort(-np.bincount(vis[vis>=0],minlength=len(T)))[:140]]; al_=[x for x in al_ if x and x[1]>300]; top=float(np.percentile([x[0] for x in al_],80)); su=[x for x in al_ if x[0]>.45*top]; cl=np.median([x[2]/max(float(x[2]@WT),1e-4) for x in su],0)
     for i in np.unique(vis[td]):
         if i<0: continue
         yy,xx=np.where((vis==i)&td); A=np.column_stack([P[T[i]],np.ones(3)])
         if abs(np.linalg.det(A))<1e-3: continue
-        g=np.column_stack([xx,yy,np.ones(len(xx))])@np.linalg.inv(A).T if 0 else np.linalg.solve(A.T,np.column_stack([xx,yy,np.ones(len(xx))]).T).T; uv=g@geo.UV[T[i]]; smp=lambda q_:cv2.remap(LDL,(q_[:,0]*2048-.5).astype(np.float32)[None],((1-q_[:,1])*2048-.5).astype(np.float32)[None],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)[0]
-        t0=smp(uv); left=np.ones(len(xx),bool); val=np.zeros((len(xx),3),np.float32)
-        for di,dj in ((2,0),(-2,0),(0,2),(0,-2),(4,0),(-4,0),(2,2),(-2,-2),(2,-2),(-2,2),(1,0),(-1,0),(6,0),(-6,0),(3,0),(-3,0),(0,4),(0,-4)):
-            a_,b_=ii[i]+di,jj[i]+dj
-            if a_.min()<0 or a_.max()>=geo.NI or b_.min()<0 or b_.max()>=NJ or not left.any(): continue
-            v_=a_*NJ+b_; c=g@P[v_]; cx,cy=c[:,0],c[:,1]; ins=(cx>1)&(cy>1)&(cx<W-2)&(cy<H-2); xi,yi=np.clip(cx,0,W-1).astype(int),np.clip(cy,0,H-1).astype(int); w_=vis[yi,xi]; same=(w_>=0)&(np.abs(ii[w_].min(-1)-a_.min())<=1)&(np.abs(jj[w_].min(-1)-b_.min())<=0); use=left&ins&same&~solid[yi,xi]
-            if use.sum()<1: continue
-            l=cv2.remap(L,cx.astype(np.float32)[None],cy.astype(np.float32)[None],cv2.INTER_LINEAR)[0]; r=np.clip((t0+.02)/(smp(g@geo.UV[v_])+.02),.4,2.5); r=r.mean(-1,keepdims=True)*.5+r*.5; val[use]=(l*r)[use]; left&=~use
-        k=~left; fill[yy[k],xx[k]]=srgb(val[k]); got[yy[k],xx[k]]=True
+        q_=light(i); src_=[(q_,3.)] if q_ else []
+        if not q_ or q_[1]<400:      # its neighbours along the fold that lie the same way
+            for di,w_ in ((2,1.),(-2,1.),(4,.4),(-4,.4)):
+                a_=ii[i]+di
+                if a_.min()<0 or a_.max()>=geo.NI: continue
+                n2=key.get(tuple(sorted((a_*NJ+jj[i]).tolist()))); r=light(n2) if n2 is not None and ok[n2] else None
+                if r: src_.append((r,w_*min(r[1]/400,1)))
+        if not src_: continue
+        w_=np.array([x[1]*min(x[0][1]/400,1)+1e-3 for x in src_]); lu=float(np.exp((np.log([max(x[0][0],1e-4) for x in src_])*w_).sum()/w_.sum())); lu=min(lu,top)
+        uv=np.linalg.solve(A.T,np.column_stack([xx,yy,np.ones(len(xx))]).T).T@geo.UV[T[i]]; k_=smp(uv)*lu*cl
+        if q_ and q_[1]>150: g_=k_@WT; o_=q_[3]; k_=k_*.4+.6*g_[:,None]*o_      # its own colour, where one sees enough of it
+        fill[yy,xx]=srgb(k_); got[yy,xx]=True
     # a tree or the castle behind them: its own cut-out again, in the light it has just beside the gap
     dm=min(d for d,*_ in c_); ring=cv2.dilate(td.astype(np.uint8),np.ones((61,61),np.uint8))>0; dz=np.full((H,W),1e9,np.float32)
     for i in np.unique(vis[td]):
@@ -76,9 +79,9 @@ def frame(n):
         if d2<dm: continue
         cv.clear(0); pic(cv,k2[0],m2); o_=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType); al=o_[...,3]>200; hit=al&td&(card>0)&(dz>d2)
         if not hit.any(): continue
-        fr=al&ring&~td&(cv2.erode((~td).astype(np.uint8),np.ones((5,5),np.uint8))>0); tl=lin(o_[...,:3].astype(np.float32)/255)
+        fr=al&ring&~td&(cv2.erode((~td).astype(np.uint8),np.ones((5,5),np.uint8))>0); tl=lin(cv2.GaussianBlur(o_[...,:3],(0,0),1.1).astype(np.float32)/255)
         if fr.sum()<8: continue
-        r=np.median((L[fr]+.004)/(tl[fr]+.012),0); fill[hit]=srgb(tl[hit]*np.clip(r,0,1.6)); got|=hit
+        r=np.median(L[fr],0)/np.maximum(np.median(tl[fr],0),.01); fill[hit]=srgb(tl[hit]*np.clip(r,0,1.6)); got|=hit
     # the sky behind them: a piece of the same sky from beside them
     free=(vis<0)&~solid; hole=td&~got&(vis<0); nc,cc,st,_=cv2.connectedComponentsWithStats(hole.astype(np.uint8))
     for c in range(1,nc):

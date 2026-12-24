@@ -1217,3 +1217,6 @@
 {"at": "10:15:23", "label": "s19 page texture", "wait": 0.0, "run": 9.0}
 {"at": "10:16:31", "label": "s19 final", "wait": 0.0, "run": 64.4, "setup": 6.6}
 {"at": "10:17:20", "label": "s15_touch frames", "wait": 0.0, "run": 19.2, "setup": 0.7}
+{"at": "10:21:39", "label": "s15_touch frames", "wait": 0.0, "run": 12.6, "setup": 0.5}
+{"at": "10:21:48", "label": "s15_touch frames", "wait": 0.0, "run": 7.6, "setup": 0.5}
+{"at": "10:25:00", "label": "s15 final", "wait": 0.0, "run": 180.1, "setup": 0.5}

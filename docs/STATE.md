@@ -1,19 +1,19 @@
-# PAUSED 06:31, 24 Dec (usage limit): how to go on
+# Finished, 24 December 2026
 
-Complete, in sync, playable: `out/film/film.mp4` (built 06:16, 6:16.4, 1080p). Finals newer than that film: s05 06:25, s16 06:28, s15 06:30, s17 06:21, s10 (red shoes, 06:31 or later).
-The mix (out/audio/mix.wav, 06:28) already has the moved events of s16. A new film from the present finals was started at the pause (log: logs/film_pause.log); it replaces out/film/film.mp4 when it is done and has NOT been watched or measured. The checked film of 06:16 is kept as out/film/old/film_0616.mp4.
+**The film:** `out/film/film.mp4` (only on the laptop, too large for the repository). Small copy: `history/film/`. Length 6:16.4, 1080p, 24 frames a second, 19 scenes. Older complete versions: `out/film/old/`.
 
-1. `rm logs/PAUSE`. All workflows are stopped (peaks.js, finish.js, last.js); their builders were cut off in the middle.
-2. Repairs that were finished in code but whose final had not run yet: s12 (leap held, whole fall), s04, s06 (arm in the poppy close-up). Look at stills, then `render.py sNN --final`.
-3. Half-done touches, check or restore from out/versions/sNN_touch: s02 (poet in blue), s18 (brush touches the golden poet; page vellum_gap.png), s09 (torn page +0.5 s), s11 (grey veil), s08 (elbow at the door), s19 (snail). s19 has no final after 05:58.
-4. s17 and s18 must go to the page vellum_gap.png TOGETHER (s17's code already has it, its final of 06:21 has the old page and fits s18's final of 05:55).
-5. Shared rig: motley/robe.png has red shoes now; s08, s11, s12 pick it up with their next final.
-6. Then: joins 11-12, 12-13, 17-18, 18-19; last sound pass (s16 above all); `edit/film.py build`; loudness; small copy to history; README file name and length; final report.
-What the critics said: docs/watch_0622.md.
+- To build it again: `python audio/mix.py`, then `python edit/film.py build --name film`. The finals in `out/scenes/` are what the film is cut from.
+- To change one scene: `render.py sNN --final`, keep length, first frame and last frame, then `audio/retime.py`, `audio/mix.py --patch sNN`, `audio/sync.py sNN`, then build.
+- s19 shows the last page of s18. If that page changes: `S18LIVE=1`, `scenes/s19/pagebake.py`, then the book frames in Blender (scenes/s19/NOTES.md).
 
-# RUNNING since 04:35, 24 December
-Pause for the usage limit was 01:25 to 04:31. New times: first pass of the last round 05:25, second 06:20, picture locked 06:30, sound until 07:00, final film, watch-through and report by about 07:45.
-Running: edit/workflows/finish.js (18 scenes); film build with s15 and all finals up to 04:35; then the whole-film critics (watch.js) on out/film/watch4.mp4; then the sound editor. If this session stops: finals are always complete files in out/scenes; build with tools/synclen.py, audio/mix.py, edit/film.py build.
+## What is still weak, as the last critics saw it (docs/watch_0957.md)
+- No scene won its blind comparison with the museum pictures (docs/LOG.md, history/). Most repaired versions won against their own older version.
+- s12: the crowd arrives too fast (3:12 to 3:17). s16: 13 seconds without the Fool, and one turning form too many.
+- s10: the king's robe loses its sleeves at the cut from s09. s18: the leaves are soft in the four close moves along the border.
+- s09 and s10: the flame feathers behind the tear are very regular.
+- Nobody has listened to the sound. It was made and checked by measurement only (docs/SOUND.md lists ten moments to listen to).
+
+# History of this file: notes from the night
 
 # How to pause everything (the user will announce a power and internet cut, time unknown)
 
