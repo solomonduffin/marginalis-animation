@@ -6,6 +6,8 @@ A wandering Fool finds the golden compasses that drew the world, uses them to ma
 
 ![The hug](history/s17/the_embrace.jpg)
 
+![The foot of the last page: the snail is on its way out of the book](history/s19/the_margin.jpg)
+
 ## How it looks
 
 - **The people of the page** are paper puppets. Heads, sleeves, hats and hands were cut from high-resolution scans of manuscripts, playing cards and early prints (about 1200 to 1600), jointed with pins and moved at **8 poses a second**, like stop motion.

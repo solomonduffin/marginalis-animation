@@ -104,7 +104,7 @@ def sunrise(S,t):
     x,y,w,e=sunpos(step(R)); k=dusk(t)
     S.shader(GLOW,dict(c=(x/540,-y/540),r=w/456*220/540,k=.85*k*lerp(.8,1.,e)),blend='add')
     S.sprite(P+'sun.png',x,y,w=w,rot=-70*(1-e),screen=True,emit=.10)
-def sunpos(p): q=clamp((p-15.25)/.875); e=1-(1-q)**1.7; return -40*(1-e),-60-420*(1-e),lerp(230,456,e),e
+def sunpos(p): q=clamp((p-15.25)/.875); e=1-(1-q)**1.7; return -40*(1-e),-60-235*(1-e),lerp(330,456,e),e      # it goes on from where he has pulled it: it never stands high again
 def ground(S,t):
     d=dusk(t); ys=np.linspace(212,820,9); q=np.array([[S.project(x,y,gz(y)) for x in np.linspace(-1720,1720,9)] for y in ys]); tn=tuple(lerp(a,b,d) for a,b in((1.,.86),(1.,.24),(1.,.15))); xx=np.linspace(-1,1,9)[None]*1.8; yy=np.linspace(0,1,9)[:,None]
     S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))

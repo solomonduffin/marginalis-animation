@@ -16,6 +16,7 @@
 {"t":2.82,"s":"syn:snail","g":-13,"k":{"d":0.5,"n":2,"seed":195},"pan":0.13,"at":2.88},
 {"t":3.5,"s":"syn:wet","g":-11,"k":{"p":0.45,"seed":1910},"pan":0.25,"key":"SQUEEZED SHUT"},
 {"t":3.63,"s":"syn:wet","g":-11,"k":{"p":0.39,"seed":1911},"pan":0.25},
+{"t":3.64,"s":"syn:breath","g":-22,"k":{"d":1.1,"seed":1970,"lo":2600,"hi":9000,"up":0},"pan":0.25,"note":"a tiny hiss: smoke behind the shell"},
 {"t":3.76,"s":"syn:wet","g":-11,"k":{"p":0.33,"seed":1912},"pan":0.25},
 {"t":4.1,"s":"syn:snail","g":-16,"k":{"d":0.42,"n":2,"seed":1960},"pan":0.05,"key":"the snail sets off again","note":"slow wet slides, down to the edge of the page"},
 {"t":4.125,"s":"syn:step","g":-21,"k":{"seed":1957,"w":0.5},"pan":-0.35,"key":"one head turns to him","note":"the hare: a rustle of ears"},

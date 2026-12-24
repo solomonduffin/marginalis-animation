@@ -5,6 +5,12 @@ Files: `margin.py` (Fool, Marotte, snail, pinhole, initial on their branch, and 
 0 to 6.0 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.2 s on every frame is 3D with the living page laid into it: `out/frames3d/s19_r2` first (round 2: the new desk, 325 to 468), then `out/frames3d/s19` (264 to 324; the older desk lies there too, unused).
 The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when. Whole numbers only from the first leaf on: a mix of two frames shows a moving leaf or board twice (that was the see-through parchment at 9.5 s).
 
+## The touch round (24 December, 09:32-09:45): the fuse joke ends in one shot
+- The crossing below (cut off at 06:31) is finished: the last 29 3D frames (233 to 261) are made, `out/frames3d/s19_f` is complete, nothing of it was dropped.
+- The smoke (`puff.py`, eleven drawings, three inked strands that wind round each other and roll in at the end) starts at 3.625, .25 s after the snail has covered the light (`PUFF` in margin.py); it stands clear of the shell from 3.75 on, beside the stitches, and is gone by 5.0. The camera now stands still from 3.6 to 4.0 and only then sinks to the foot of the page (4.0 to 4.55); snail and stitches stay in the picture until 5.75.
+- The page of scene 18 comes from a kept copy of the code of its final of 05:55 (`out/versions/s19_s18page`, `s18dir()`), so that work on scene 18 cannot move the join. `S18LIVE=1` takes the page of `scenes/s18` as it is now: needed only if the LAST FRAME of scene 18 changes.
+- To go back: `out/versions/s19_r1` (code and video of 05:58).
+
 ## The crossing (24 December, 05:55-06:35): the snail leaves the page and we see it
 - **On the page** (`margin.py`): when the light is out the snail turns (4.125), crawls down to the foot of the page while the Fool and the hare greet each other behind its back, puts head and horns over the edge onto the dark wood (4.9), stops on the edge and looks at us (5.4 to 5.6), then its own weight takes it (5.625 to 6.1). One camera holds hare, Fool and snail together (4.15 to 5.55); then the pull back as before.
 - **Paper becomes flesh** (`Margin.cross`, shader `CROSS`): the same drawing, but past the lip it is round, wet and lit by the candle, without its paper rim, bends down with the edge, throws a shadow on the wood. Above the lip it is still the cut-out. The trail (`props2.py`, `TRAIL`) is only where it has been.
@@ -63,6 +69,7 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - 0.375 a wet dab of the brush; 1.375 and 2.0 the same dab, no shell: a small swish
 - 0.5 to 3.375 the snail: five slow slides, one about every 0.58 s
 - 0 to 3.875 the pinhole: a very high thin tone; 3.5 to 3.875 squeezed out in three steps; then silence
+- 3.625 a tiny hiss as the light goes out, the smoke rises from behind the shell until 4.9
 - 4.125 the snail sets off again (slow wet slides, one every half second), 4.9 its head is over the edge of the page, 5.4 to 5.6 it stops, 5.625 to 6.1 it slides over the edge (a small wet slip, no fall)
 - 4.125 the hare turns its head (a rustle of ears), 4.375 he sees it, 4.5 to 4.875 he lifts the brush in greeting (tassels), it sinks to 5.375; 5.0 he looks at us; 5.75 he blinks
 - 6.2 the room opens: table, candle
@@ -95,3 +102,4 @@ MOVED: 13.17 -> 14.17, the candle goes out; ember and smoke until 15.1 -> 15.6
 MOVED: 15.2 -> 15.4, the bell; black from 15.35 -> 15.65
 NEW: 4.125 the hare turns its head; 4.375 the painted snail leaves (not seen)
 MOVED: 4.375 -> 4.125, the painted snail leaves (now seen); 4.9 head over the edge of the page; 5.625 to 6.1 it slides off
+NEW: 3.625 the smoke of the last light starts (gone by 5.0); MOVED: 3.6 -> 4.0, the camera begins to leave; no other event of the film of 06:22 has moved

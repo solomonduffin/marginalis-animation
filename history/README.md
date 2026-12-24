@@ -1954,6 +1954,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s08/0939_door.jpg)
 
+**09:40  s18.** s18: final version 11
+
+[watch the clip](s18/0940_final.mp4)
+
+**09:40  s11.** s11: final version 10
+
+[watch the clip](s11/0940_final.mp4)
+
+**09:40  s18.** Scene 18: the Fool's hand paints the poet free
+
+![](s18/0940_brush.jpg)
+
+**09:41  s19.** s19: final version 11
+
+[watch the clip](s19/0941_final.mp4)
+
+**09:41  s11.** Scene 11: one sunset, pulled down by the king
+
+![](s11/0941_sun.jpg)
+
+**09:42  s19.** Scene 19: the snail leaves the page and blows out the candle
+
+![](s19/0942_q_s19c.jpg)
+
+**09:42  s11.** s11: final version 11
+
+[watch the clip](s11/0942_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

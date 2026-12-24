@@ -213,3 +213,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **09:39** 09:39 s09 final 09:38 approved: the torn page is held 0.8 s while the flaps curl; joins 8-9 and 9-10 seamless. s17_gap.mp4 ready, goes in together with s18.
 
 **09:39** 09:40 s08 final 09:39 approved: arm no longer cut by the door post, the turn takes one frame.
+
+**09:40** 09:42 s18 final 09:40 approved: the Fool's brush frees the golden poet. s17 without the wire swapped in; join 17-18 seamless, 18-19 1.2.
+
+**09:42** 09:43 s11: grey veil gone (builder); in the wide sunset the sun starts lower (me), final rendering.
+
+**09:42** 09:44 s19 final 09:41 approved: smoke under the snail, it crawls off the page, last lit picture 1 s longer. s11 final with one sunset 09:42.

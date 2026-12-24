@@ -3,6 +3,9 @@
 19 s, one travelling shot to the right with four rests: the page, the hat, the snail, the trick; then in to his face, and out again to a wide view in which he goes. Files: scene.py (zones A and B, camera, far planes), dog.py (dog and butterfly), zonec.py (builders, pig, Fool, snail, the trick, the close look at his face, the way out, the wood), valley.py (the painted set, shared, unchanged), cpu.py (quick look without the graphics card), bake_r8.py (round 8: the Fool from behind, the first trunk as a layer, the digger's head turned away), bake_r7.py and older (earlier drawings).
 Older versions are whole in out/versions: s02_r1 (round 7, the version before this one), s02_r1_0122 (24 Dec, 01:22; the older notes call it s02_r1), s02_r1_2057, s02_r2, s02_r5, s02_last0 (round 6), s02_dir, s02_dir2.
 
+## Last touch (24 Dec, 09:40)
+The poet now wears the blue coat of scenes 08 and 18 in this whole scene: assets/cut/s02/cast5/poet, made by bake_touch.py from the undyed parts of the shared rig (assets/cut/cast/poet_rig, read only) with this scene's thin cut edge. The raised sleeve that holds the book before his face is sewn again from the blue cloth: as deep as the coat, a softer uneven outline, the brush lines of his other sleeve. The red hat, the white collar and the grass keep him apart from the painter, who also wears blue. Older lines below that call him old rose, or the painter the one blue figure, no longer hold. No event has moved; length, first and last frame are the same. Version before: out/versions/s02_touch.
+
 ## Second by second (film time, round 8)
 - 0.0 the wide valley, exactly the picture scene 01 ends on. 0.125 a white butterfly, 0.5 the dog bursts out after it; the camera sinks and runs with it.
 - 2.875 the dog stops at the sheep, 3.25 leaps, the flock hops apart. 4.0 the painter steps back to look.
