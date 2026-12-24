@@ -5,15 +5,15 @@ import numpy as np, math, skia
 from scipy.interpolate import PchipInterpolator as PCH
 DUR=10.5
 F=1600.; C='assets/cut/s03/'
-TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left','t_two','t_thin','t_beh','t_r']
+TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left','t_two','t_thin','t_beh','t_r','t_trunk']
 LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag']
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
 _cz=PCH([0,1.2,2.4,3.6,5,6.1,7.2,8.1,8.75,9.3,9.8,10.2,10.5],[-950,-700,-430,-230,0,300,440,540,1100,2350,4200,5700,ZEND]); _cx=PCH([0,3,6,8.1,9.4,10.5],[-190,-90,-55,-40,420,GXW]); _cy=PCH([0,3,5,6.5,8.1,9.2,10.5],[-40,-10,30,110,125,100,GYW+40*(GZ+F-ZEND)/F])
 def cam(t): return float(_cx(t)),float(_cy(t)),float(_cz(t))
-def gold(t): return keys(t,[(0,0),(4.95,0),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.15),(10.5,.55)])
-def dark(t): return keys(t,[(0,.50),(1.6,1.),(8.7,1.),(10.2,.24),(10.5,.15)])
+def gold(t): return keys(t,[(0,0),(4.95,0),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.9)])
+def dark(t): return keys(t,[(0,.50),(1.6,1.),(8.9,1.),(10.2,.32),(10.5,.22)])
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
 vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); float n=fbm(q+vec2(T*.03,0.)+.6*fbm(q*2.+seed)); float f=fbm(p*vec2(7.,19.)+seed); n=smoothstep(.22,.82,n*.8+f*.2);
  float g=exp(-pow((p.y-base)/wid,2.)); vec2 w=(p-gp)*vec2(.62,1.); float c=exp(-dot(w,w)*2.2); float a=amt*(.25+.95*n)*(g*.7+c*.75);
@@ -83,7 +83,7 @@ def setup(S):
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,0]+=STAND-S.path[36,0]
 def draw(S,t):
     v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
-    K=1 if v<900 else 3 if v<2600 else 5
+    K=1 if v<700 else 7
     if K==1: return paint(S,t)
     for i in range(K):
         with S.group(opacity=1./(i+1)): paint(S,min(DUR,t+(i/K-.5+.5/K)*.024),t)
@@ -102,45 +102,53 @@ def paint(S,t,T0=None):
         if n in TR: s=sx<gx; k=n+('_r' if s!=flip else '_l')
         else: k=n+'_g'
         dd=math.hypot(sx-gx,(sy-gy)*.5); back=1. if d<GZ+F-cz else .4
-        ga=g*gk*dk**.5*math.exp(-dd/560)*back*(1-hk*.45)*rim*(1.05 if n in TR else .50)*near; ca=(1-hk)*.40*dk*math.exp(-dd/1000)*rim*(1. if n in TR else .22)*near
+        ga=g*gk*dk**1.0*math.exp(-dd/560)*back*(1-hk*.45)*rim*(1.05 if n in TR else .50)*near; ca=(1-hk)*.40*dk*math.exp(-dd/1000)*rim*(1. if n in TR else .22)*near
         tint=tuple(GOLD[i]*ga+COOL[i]*ca for i in range(3))
         if max(tint)>.012: S.sprite(S.lt[k],x,y,tint=tint,blend='add',**kw,**{k:v for k,v in fx.items() if k in('wave','wave_pin','crop')})
+    def ground(z,top,h,xs,br):
+        for x,fl in xs: pc('g_slope',x,top+h,z,h,flip=bool(fl),br=br,gk=.8,sh=.3)
     def mist(seed,amt,base=-.12,wid=.30): S.shader(MISTSH,dict(seed=float(seed),amt=float(amt),base=base,wid=wid,mc=tuple(m*dk for m in MIST),gc=tuple(c*dk for c in GOLD),gp=gn,gg=float(g*.5)),res=.25)
     def row(z,y,L,**k):
         for a in L: pc(a[1],a[0],y,z,a[2],flip=bool(a[3]),**k)
     # ---- the far wood: 15500 to 6000 away
-    row(15500,118,((-1450,'w_far',640,0),(-480,'w_far',640,1),(490,'w_far',640,0),(1460,'w_far',640,1)),hz=.62,sh=0,rim=.4)
+    row(15500,135,((-1560,'w_far',800,0),(-520,'w_far',800,1),(520,'w_far',800,0),(1560,'w_far',800,1)),hz=.62,sh=0,rim=.4)
     mist(1,.42,-.08,.4)
     row(11500,58,((-820,'t_two',600,0),(-640,'t_thin',620,1),(-415,'t_beh',620,0),(-250,'t_r',620,0),(-95,'t_two',620,1),(45,'t_thin',640,0),(118,'t_beh',620,1),(268,'t_thin',640,0),(350,'t_left',640,1),(505,'t_r',640,1),(690,'t_two',640,0),(880,'t_beh',640,0)),sh=.2)
     row(11300,86,((-760,'f_low2',150,0),(-250,'f_low2',150,1),(260,'f_low2',140,0),(760,'f_low2',150,1)))
+    ground(11200,60,170,[(-620, 0), (-330, 1), (-40, 0), (250, 1), (540, 0), (830, 1)],0.80)
     if g>0: glint(S,t,g,dk)
     mist(2,.44)
     row(7300,84,((-900,'t_r',860,0),(-560,'t_left',880,0),(-330,'t_thin',860,1),(-165,'t_two',880,1),(20,'t_beh',860,1),(330,'t_thin',860,1),(445,'t_two',880,0),(640,'t_r',860,0),(960,'t_left',880,1)))
     row(7100,122,((-900,'f_low2',190,1),(-420,'f_low',170,0),(40,'f_low2',150,0),(520,'f_low',170,1),(960,'f_low2',190,1)))
+    ground(7000,88,260,[(-900, 1), (-450, 0), (0, 1), (450, 0), (900, 1)],0.80)
     mist(3,.36)
     row(5000,-190,((-640,'f_crown',560,0),(140,'f_crown',470,1),(860,'f_crown',560,1)))
     row(4600,112,((-1080,'t_dl2',1200,0),(-720,'t_thin',1100,1),(-430,'t_r',1120,1),(-110,'t_left',1100,0),(480,'t_dl2',1200,1),(760,'t_beh',1100,1),(1080,'t_two',1100,0)))
     row(4400,170,((-820,'f_low',240,0),(-260,'f_low2',220,1),(440,'f_low2',200,0),(900,'f_low',250,1)))
+    ground(4300,122,360,[(-1000, 0), (-400, 1), (200, 0), (800, 1), (1400, 0)],0.75)
     mist(4,.30)
     # ---- the middle wood
     row(3000,-150,((-300,'f_wallA',520,1),(470,'f_wallB',470,0)))
     row(2700,176,((-900,'t_ivy',1500,0),(-560,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
     pc('p_stag',500,150,2450,250,flip=True); pc('f_low',560,262,2380,215,flip=True); pc('f_low',-640,275,2380,250,flip=True)
+    ground(2330,182,520,[(-1200, 1), (-330, 0), (540, 1), (1400, 0)],0.75)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
     row(1200,300,((-700,'t_main',1700,0),(860,'t_left',1500,1)))
     row(1000,330,((560,'g_tuss1',240,0),(-560,'g_tuss2',210,0),(850,'g_tuss2',230,1),(-960,'g_tuss1',300,1)))
     # ---- the stage
+    ground(900,240,640,[(-1500, 0), (-420, 1), (660, 0), (1740, 1)],0.70)
     row(520,215,((-560,'f_low',190,0),(-190,'f_low2',150,1),(120,'f_low',165,1),(420,'g_tuss1',150,0)))
-    pc('g_slope',1650,1075,330,960,flip=True,sh=.5); pc('g_slope',-1640,1075,330,960,flip=True,sh=.5); pc('g_slope',0,1050,300,1000,sh=.6,gk=1.3)
-    row(280,176,((-420,'g_tuss2',95,0),(-90,'p_blue',62,0),(60,'g_tuss2',84,1),(330,'g_tuss0',88,0)))
+    pc('g_slope',1650,1075,330,960,flip=True,sh=.5,br=.62,gk=.6); pc('g_slope',-1640,1075,330,960,flip=True,sh=.5,br=.62,gk=.6); pc('g_slope',0,1050,300,1000,sh=.6,gk=.75,br=.68)
+    row(280,190,((-470,'g_tuss1',120,0),(-150,'g_tuss0',62,1),(350,'g_tuss0',88,0),(470,'g_tuss1',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1)))
     pc('p_mush',250,392,60,44); pc('p_mush',318,398,50,34,flip=True)
     pc('p_stump',-640,388,420,330,flip=True,br=1.05); owl(S,n,pc); eyes(S,t,n,g,dk)
     fool(S,t,n,g,dk,gx,gy)
     row(-60,500,((760,'p_stump',360,0),(-880,'g_tuss1',380,0),(430,'g_tuss0',150,0)))
-    row(-120,540,((60,'g_tuss2',150,1),(-150,'p_blue',110,1),(560,'g_tuss2',190,0)))
+    row(-120,540,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
+    pc('p_blue',-40,480,-100,105,flip=True)
     mist(6,.10,-.75,.25)
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
@@ -171,7 +179,7 @@ def eye(c,kind,shut,lx,ly):
             else: c.drawCircle(px,py,r*.50,ink)
             c.drawCircle(px-r*.3*s,py-r*.35,1.5,skia.Paint(Color=skia.Color(255,250,225),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,1.5); q.quadTo(-w*.2,-h*1.4,w,h*.2); c.drawPath(q,W(3.2,(60,60,30,120))); c.restore(); c.drawPath(P,W(2.,(12,16,16)))
         c.restore()
-EYES=[(-705,-70,2300,1.0,'cat',0),(-452,150,2350,.62,'dog',0),(820,-30,2250,.9,'owl',0),(555,200,2350,.55,'sly',0),(1010,170,900,.9,'cat',0),(-960,60,600,1.1,'sly',0),(700,300,240,.8,'dog',0),(-690,240,240,.8,'owl',1),(90,-250,2900,.55,'owl',0),(395,60,4300,.45,'cat',0),(-250,90,4300,.42,'dog',0),(-85,-260,2950,.5,'sly',0)]
+EYES=[(-705,-70,2300,1.0,'cat',0),(-452,150,2350,.62,'dog',0),(820,-30,2250,.9,'owl',0),(555,200,2350,.55,'sly',0),(1010,170,900,.9,'cat',0),(-960,60,600,1.1,'sly',0),(700,300,240,.8,'dog',0),(-690,240,240,.8,'owl',1),(70,-318,2900,.6,'owl',0),(395,60,4300,.45,'cat',0),(-250,90,4300,.42,'dog',0),(-250,-300,2250,.6,'sly',0)]
 def eyes(S,t,n,g,dk):
     for i,(x,y,z,s,kind,late) in enumerate(EYES):
         if F+z-cam(t)[2]<350: continue
@@ -193,14 +201,14 @@ def fool(S,t,n,g,dk,gx,gy):
     with S.group(keep=True) as G: S.fool.draw(x,y,h,t=t,pose=add(q,{k:v*.6 for k,v in dangle(t).items() if k!='crest'}),face=f,swap=sw,show=('marotte',),mface=m,flip=True,seed=3,z=z)
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-90,-10,180,20),skia.Paint(Color=skia.Color(0,14,16,205),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,8))),key='cs',w=300,h=100,x=x+4,y=YG*F/(F+z)+3,z=z,res=1)
-    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.8),ck=.42*dk,dk=.92*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
+    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.8),ck=.62*dk,dk=1.14*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front
-(-900,'t_two',1500,0,.50,1.25,.85),(-690,'t_dl',3300,0,.40,1.3,.9),(890,'t_ivy',2900,1,.46,1.25,.85),(660,'t_left',1560,0,.36,1.3,.9),(-455,'t_left',1520,1,.26,1.45,.95),(425,'t_dl2',2900,1,.22,1.45,.95),(-190,'t_spin1',2500,0,.12,1.65,1.),(150,'t_giant',2700,0,.05,1.75,1.05)]
+(-900,'t_two',1500,0,.50,1.25,.85),(-690,'t_dl',3300,0,.40,1.3,.9),(890,'t_ivy',2900,1,.46,1.25,.85),(660,'t_left',1560,0,.36,1.3,.9),(-455,'t_left',1520,1,.26,1.45,.95),(425,'t_dl2',2900,1,.22,1.45,.95),(-190,'t_spin1',2500,0,.12,1.65,1.),(150,'t_trunk',2350,0,.05,1.75,1.05)]
 def curtain(S,t,dk):
     for x,nm,h,fl,t0,far,br in CUR:
-        u=ease_io(prog(t,t0*.7+.04,t0*.7+1.75),2.2); s=1+.5*u; sg=1 if x>-70 else -1; ax,ay=(.292,.54) if nm=='t_giant' else (.5,.5)
+        u=ease_io(prog(t,t0*.7+.04,t0*.7+1.75),2.2); s=1+.5*u; sg=1 if x>-70 else -1; ax,ay=(.5,.5)
         if u>=1: continue
         X=x+sg*u*1050*far; kw=dict(h=h*s,anchor=(ax,ay),flip=bool(fl),screen=True,sharp=.3+1.*u); k=nm+('_g' if nm not in TR else '_r' if (X<0)!=bool(fl) else '_l')
         S.sprite(S.tx[nm],X,50*u,bright=(.62-.2*u)*br,flat=.10,flatcol=(.03,.07,.075),shadow=.8,shadow_blur=46,shadow_off=(0,6),shadow_col=(0,.012,.018),**kw)

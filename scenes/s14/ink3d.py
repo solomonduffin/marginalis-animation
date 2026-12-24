@@ -161,7 +161,9 @@ class Ink:
         c,r=np.array(bounds[0],float),bounds[1]; up=np.array([0,1.,0]); x=np.cross(up,-L); x/=np.linalg.norm(x); y=np.cross(-L,x); V=np.eye(4); V[:3,:3]=np.stack([x,y,-L]); V[:3,3]=-V[:3,:3]@(c+L*r*2.5); O=np.diag([1/r,1/r,2/(5*r),1.]); O[2,3]=-1.; SM=(O@V)
         if shadow:
             s.sf.use(); s.sf.clear(depth=1.); s.ps['VP'].write(SM.astype('f4').T.tobytes())
-            for (it,bo),b in zip(items,B): s.ps['bones'].write(b); it[1].render(moderngl.TRIANGLES)
+            for (it,bo),b in zip(items,B):
+                if id(it) in getattr(s,'nocast',()): continue
+                s.ps['bones'].write(b); it[1].render(moderngl.TRIANGLES)
         s.fb.use(); s.fb.clear(0,0,0,0,depth=1.); p=s.pf
         def u(P,k,v):
             if k in P: P[k]=v

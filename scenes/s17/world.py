@@ -22,7 +22,7 @@ vec4 image(vec2 p){
  c=mix(near,c,far);
  // light: the sheet is not flat, and it breathes a little when the wind comes through
  vec2 d=vec2(26.,0.); vec2 g=vec2(H(w+d,T*breathe)-H(w-d,T*breathe),H(w+d.yx,T*breathe)-H(w-d.yx,T*breathe)); float rk=dot(g,ldir)*2.1; float edge=length(vec2(w.x,w.y*.72)); rk+=.10*dot(normalize(vec2(w.x,w.y*.8)+1e-3),ldir)*smoothstep(330.,120.,edge)*(1.-far);
- float o=(1.-far)*tex_; c*=1.+rk*o*.62;
+ float o=(1.-far)*tex_; c*=1.+(rk>0.?.34:.60)*rk*o;
  vec2 pq=(w-pool.xy)/pool.zw; float fall=exp(-dot(pq,pq)); vec3 li=mix(dark,warm,fall); li+=glow.w*exp(-pow(length((w-glow.xy)/vec2(glow.z,glow.z*.72)),2.))*vec3(.30,.20,.09); c*=mix(vec3(1.),li,night);
  // shadows: a soft one on the skin right behind the paper, a long one on the ground
  if(hasf>0){ float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<14;i++){ float r=sqrt((float(i)+.5)/14.)*17.; float a=float(i)*2.39996+j; s+=FA(w-vec2(13.,9.)+vec2(cos(a),sin(a))*r,0.); } s/=14.;
@@ -66,5 +66,5 @@ class World:
         """pigment dust and skin flakes travelling into the dark; smooth, because the wind is not of the page"""
         m=s.m; u=(m[:,0]+t*(.030+.035*m[:,1]))%1; x0=-1250+m[:,2]*900; y0=-480+m[:,3]*840; e=u**1.7; x=x0*(1-e); y=y0*(1-e)+np.sin(t*.9+m[:,4]*6.28)*16*(1-e)+np.sin(u*9+m[:,1]*6)*24*(1-e); a=np.clip(u*6,0,1)*np.clip((1-u)*7,0,1)*(.30+.45*m[:,4])*k; C=np.stack([a*0+.36,a*0+.27,a*0+.19,a],1); s.S.points(np.stack([x,y],1),2.2+3.6*m[:,1]**2,C)
 
-MASK='uniform vec2 cam; uniform float zoom; uniform sampler2D plate,sdf; uniform float mode; vec4 image(vec2 p){ vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); float sd=(texture(sdf,u).r-.5)*320.; float h=(1.-texture(plate,u).a)*smoothstep(2.,-2.,sd-3.); if(mode<.5) return vec4(1.,1.,1.,h); float k=smoothstep(-12.,-112.,sd)*.97*step(sd,6.); return vec4(.026,.023,.027,k*(mode<1.5?1.:mode-1.5)); }'
-def hole_layer(S,W,mode): cx,cy,_,zm,_=S.cam; S.shader(MASK,dict(cam=(cx,cy),zoom=zm,plate=W.plate,sdf=W.sdf,mode=float(mode)))      # 0 = mask of the opening, 1 = the dark swallowing what is deep inside, 1.5..2.5 the same, weaker
+MASK='uniform vec2 cam; uniform float zoom; uniform sampler2D plate,sdf; uniform float mode; vec4 image(vec2 p){ vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); float sd=(texture(sdf,u).r-.5)*320.; float h=(1.-texture(plate,u).a)*smoothstep(2.,-2.,sd-3.); if(mode<-.5) return vec4(1.,1.,1.,1.-h); if(mode<.5) return vec4(1.,1.,1.,h); float k=smoothstep(-12.,-112.,sd)*.97*step(sd,6.); return vec4(.026,.023,.027,k*(mode<1.5?1.:mode-1.5)); }'
+def hole_layer(S,W,mode): cx,cy,_,zm,_=S.cam; S.shader(MASK,dict(cam=(cx,cy),zoom=zm,plate=W.plate,sdf=W.sdf,mode=float(mode)))      # -1 = mask of the skin, 0 = mask of the opening, 1 = the dark swallowing what is deep inside, 1.5..2.5 the same, weaker

@@ -12,6 +12,7 @@ def scenes():
         if s in C['skip']: continue
         a,b=C['trim'].get(s,[0,l]); o.append(dict(id=s,name=n,start=t,a=a,b=b,len=round((b-a)*FPS)/FPS)); t+=o[-1]['len']
     return o
+def total(S=None): S=S or scenes(); return S[-1]['start']+S[-1]['len']+C.get('tail',0)      # tail: black at the end while the last bell rings
 def probe(p):
     try: return int(sp.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().strip(','))
     except Exception: return 0
@@ -35,7 +36,11 @@ def seg(s,draft):
 def build(name,draft):
     S=scenes()
     with cf.ThreadPoolExecutor(2) as ex: segs=list(ex.map(lambda s:seg(s,draft),S))
-    L=f'{W}/{name}.txt'; open(L,'w').write(''.join(f"file '{os.path.basename(p)}'\n" for p,_,_ in segs)); out=f'out/film/{name}.mp4'; tmp=f'out/film/{name}.part.mp4'; mix='out/audio/mix.wav'; T=S[-1]['start']+S[-1]['len']
+    if C.get('tail'):
+        n=round(C['tail']*FPS); tp=f"{W}/tail_{n}_{'d' if draft else 'f'}.mp4"
+        if probe(tp)!=n: sp.run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i',f"color=black:s={'960x540' if draft else '1920x1080'}:r=24",'-frames:v',str(n),'-c:v','libx264','-preset','veryfast' if draft else 'slow','-crf','23' if draft else '15','-pix_fmt','yuv420p','-g','48','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','setsar=1','-video_track_timescale','24000',tp],check=True)
+        segs.append((tp,None,n))
+    L=f'{W}/{name}.txt'; open(L,'w').write(''.join(f"file '{os.path.basename(p)}'\n" for p,_,_ in segs)); out=f'out/film/{name}.mp4'; tmp=f'out/film/{name}.part.mp4'; mix='out/audio/mix.wav'; T=total(S)
     au=['-i',mix] if os.path.exists(mix) else ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
     sp.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',L,*au,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-af','apad','-t',f'{T:.4f}','-movflags','+faststart',tmp],check=True)
     want=sum(n for _,_,n in segs); got=probe(tmp)

@@ -12,8 +12,8 @@ Max height = where the scan reaches 1.6x on a 1080p screen.
 ## Moves
     from scenes.t_heavenhell.moves import *
 - `flap(t, rate=1.1, amp=14, seed=0)` wings of any angel and of the worrier. rate 2.5 flutters, .5 breathes.
-- `tumble(t, t0, t1, (ax,ay), (bx,by), height, turns=1.5)` a fall through the air, turning about the belly: `P.draw(t=p, face='shock', **tumble(p,0,2,(-300,-700),(200,300),500))`.
-- `argue(t, side, beat=1.5)` returns `(pose, talking)`. Give the two parties side 0 and side 1.
+- `tumble(t, t0, t1, (ax,ay), (bx,by), height, turns=1.5)` a fall through the air, turning about the belly: `P.draw(t=p, face='shock', **tumble(p,0,2,(-300,-700),(200,300),500))`. Whole turns land upright, 1.5 lands on the head.
+- `argue(t, side, beat=1.5, amp=1)` returns `(pose, talking)`. Give the two parties side 0 and side 1. amp 1 suits sitter, giant, violet, trumpeter; .5 sewer, helper; .3 whome, worrier.
 - `hold_hands_ring(n, radius, t, turn=6, heads='out', height=None)` list of placements for `golden`: `for q in hold_hands_ring(24,430,p): P.draw(t=p, gild=1, **q)`. Hands meet at `radius`. Natural height = radius*sin(180/n)/.427, so 12 at 430 gives 260, 24 at 430 gives 131, 48 at 860 gives 132. Pass a bigger `height` and the arms rise so that the hands still meet. `heads='in'` turns them round.
 - `offer(t, t0, dur=1.4)` the LITTLE ANGEL's shy half-reach, then the whole hand. `pull(t)` heave on a rope (sewer, stocking). `sew(t)` needle hand (sewer). `preen(t)` the SITTER arranging himself.
 
@@ -58,12 +58,13 @@ Faces: effort, happy, shock, worry. Pose: head +-8, arms -12..10, tail +-20, leg
 Faces: happy, shy, shock, sleep, sad. Pose: head +-7, crown +-5 (let it lag the head one step), armL -10..25, foreL +-20, armR -25..10, foreR +-20, legL/legR +-5.
 `S.giant.draw(0,480,1000,t=p,face='shy',pose=dict(head=5,crown=-3,foreL=12),shadow=.4,rim=.4)`
 
-Quarrel: `q,talk=argue(p,0); S.whome.draw(-260,480,800,t=p,face='who' if talk else 'innocent',pose=q)`.
+Quarrel: `q,talk=argue(p,0,amp=.3); S.whome.draw(-260,480,800,t=p,face='who' if talk else 'innocent',pose=q)`.
 
 ## Angels
 
 **little** THE LITTLE ANGEL, close-up quality. Holds out an open hand to screen LEFT, head tilted the same way (`flip=True` for the other side). Cloisters Apocalypse, about 1330 (Met, CC0): body from one angel, sleeve and hand from two others on the same page. Max 2300.
 Faces: smile, blink, joy (eyes shut, smiling), wonder, sad. Pose: head -12..6, armL -55..35, foreL -35..25, wingL -10..12, wingR -12..10, armR +-8.
+In a big close-up the head casts a hard V on the collar; `parts_fx=dict(head=dict(shadow=.15))` softens it.
 Open palm, for the Fool's hand: `P.point(M,'foreL',50,53)`. Close-up at height 2300: put the ground at y=1560.
 `M=S.little.draw(330,1560,2300,t=p,face='smile',pose=offer(p,.5),shadow=.4,rim=.4)`
 
@@ -83,7 +84,7 @@ Faces: smile, blink, joy, wonder, sad. Pose: head +-6, armR -10..12, armL -10..1
 Faces: smile, blink, joy, wonder, sad, sing. Pose: head +-8, armL +-15, armR +-15, wingL/wingR +-12.
 `S.violet.draw(0,480,860,t=p,face='sing',pose=flap(p,.5,10),shadow=.4,rim=.4)`
 
-**lute** plays the lute, faces right, gold halo. Panel by a Sienese-school painter (Met, CC0). It is a real panel painting, softer than the ink angels: best on gold or lapis, or as the one musician. Max 2000.
+**lute** plays the lute, faces right, gold halo. Panel by Pietro di Domenico da Montepulciano, 1420 (Met, CC0). It is a real panel painting, softer than the ink angels: best on gold or lapis, or as the one musician. Max 2000.
 Faces: smile, blink, sing. Pose: hand +-8 (strumming), head +-5, wingL -5..12, wingR -12..5.
 `S.lute.draw(0,480,800,t=p,face='blink',pose=add(flap(p,.4,6),dict(hand=7*math.sin(p*9))),shadow=.4,rim=.4)`
 

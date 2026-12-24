@@ -263,3 +263,11 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:17  s04.** s04: preview version 1
 
 [watch the clip](s04/2017_preview.mp4)
+
+**20:18  s14.** The joke finds its face: the Looker leans through the clouds to a tower as big as its fingernail.
+
+![](s14/2018_s14_11.40.jpg)
+
+**20:18  s09.** s09: first working tear, far too much light (before)
+
+![](s09/2018_f_19.80.jpg)

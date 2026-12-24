@@ -457,7 +457,7 @@
 "beam": {
 "img": "assets/cut/s02/beam.png",
 "pivot": [
-640,
+400,
 37
 ],
 "parent": "torso",

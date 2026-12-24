@@ -18,7 +18,7 @@ Two cues make no sound, they protect silence:
  {"s":"mute","t":12,"len":1,"a":0.03,"r":0.05,"of":["music","amb","fx"]}   everything stops, echoes too (bus "solo" does not). What rang before does not come back.
  {"s":"hold","t":10,"len":5,"max":-45}   nothing may be louder than max here; the report complains if something is."""
 import json,os,sys,glob,argparse,time,hashlib,concurrent.futures as cf,numpy as np,soundfile as sf
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0]=['audio','edit']; import synth; from dsp import *; from film import scenes
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0]=['audio','edit']; import synth; from dsp import *; from film import scenes,total
 os.makedirs('out/audio/stems',exist_ok=True); BUS=('music','amb','fx','solo'); PRE=4; POST=12
 def slate(c):
     """does this excerpt touch seconds where the log hears a voice announcing the take?"""
@@ -54,7 +54,7 @@ def bands(x):
     for c in(0,1): S=np.abs(np.fft.rfft(m[:,c].reshape(n,FR)*np.hanning(FR),axis=1))**2; np.add.at(P.T,k[g],S[:,g].T.astype(np.float32))
     return P
 def main(only=None,check=False):
-    t0=time.time(); S=scenes(); T=S[-1]['start']+S[-1]['len']; pre=PRE*SR; N=int((T+PRE+POST)*SR); J=[]; mutes=[]; holds=[]
+    t0=time.time(); S=scenes(); T=total(S); pre=PRE*SR; N=int((T+PRE+POST)*SR); J=[]; mutes=[]; holds=[]
     def read(p,s0,sid):
         for c in json.load(open(p,encoding='utf-8')):
             if c.get('off') or 's' not in c: continue

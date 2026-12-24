@@ -13,9 +13,10 @@ def tumble(t,t0,t1,a,b,height,turns=1.5,arc=-260,seed=0):
     u=clamp((t-t0)/max(1e-6,t1-t0)); r=360*turns*u; cx=lerp(a[0],b[0],u); cy=lerp(a[1],b[1],u*u)+arc*math.sin(math.pi*u)*(1-u*.4); q=math.radians(r); h=height*.5; k=22*(1 if u<1 else 0)
     f=lambda s,w: k*math.sin(t*w+s+seed)
     return dict(x=cx-h*math.sin(q),y=cy+h*math.cos(q),height=height,rot=r,seed=seed,pose=dict(armL=f(0,11),armR=f(2,10),foreL=f(1,13),foreR=f(3,12),legL=f(4,9)*.7,legR=f(5,9)*.7,head=f(6,7)*.5,wingL=f(1,15),wingR=f(3,15),tail=f(2,8)))
-def argue(t,side=0,beat=1.5,seed=0):
-    """two figures quarrel by turns: side 0 talks first, side 1 answers. Returns (pose, talking?)"""
-    k=int(t/beat); talk=(k%2)==side; u=(t/beat)%1; e=smooth(min(u/.15,(1-u)/.15,1)); j=math.sin(t*2*math.pi*2.6+seed)
+def argue(t,side=0,beat=1.5,seed=0,amp=1.):
+    """two figures quarrel by turns: side 0 talks first, side 1 answers. Returns (pose, talking?).
+    amp: 1 for sitter, giant, violet, trumpeter; .5 for sewer, helper; .3 for whome, worrier (their arms open at the shoulder beyond that)"""
+    k=int(t/beat); talk=(k%2)==side; u=(t/beat)%1; e=amp*smooth(min(u/.15,(1-u)/.15,1)); j=math.sin(t*2*math.pi*2.6+seed)
     if talk: return dict(head=(5+5*j)*e,torso=3*e,armL=(16+7*j)*e,foreL=(-14*j)*e,armR=(-16-7*j)*e,foreR=(12*j)*e,arms=4*j*e),True
     return dict(head=-7*e,torso=-3*e,armL=-6*e,armR=6*e,root=(0,0,3*abs(j)*e*(rnd(k,seed)>.6))),False
 def pull(t,rate=.8,amp=1.):

@@ -81,7 +81,7 @@ class Mat:
         else: m.L(c,m.b.inputs['Base Color'])
     def haze(m,dist,shader=None,swallow=False):
         """air: everything far away goes to the colour of the horizon"""
-        cd=m.N('ShaderNodeCameraData'); e=m.N('ShaderNodeEmission'); HAZE.append(e); f=m.math('SUBTRACT',1.,m.math('EXPONENT',m.math('MULTIPLY',cd.outputs['View Distance'],-1./dist))); lp=m.N('ShaderNodeLightPath'); f=m.math('MAXIMUM',f,m.val('night')) if swallow else f; f=m.math('MULTIPLY',f,lp.outputs['Is Camera Ray']); x=m.N('ShaderNodeMixShader'); m.L(f,x.inputs[0]); m.L(shader or m.b.outputs[0],x.inputs[1]); m.L(e.outputs[0],x.inputs[2]); m.L(x.outputs[0],m.out.inputs[0]); return m
+        cd=m.N('ShaderNodeCameraData'); e=m.N('ShaderNodeEmission'); HAZE.append((e,m.n is not None and getattr(m,'cool',False))); f=m.math('SUBTRACT',1.,m.math('EXPONENT',m.math('MULTIPLY',cd.outputs['View Distance'],-1./dist))); lp=m.N('ShaderNodeLightPath'); f=m.math('MAXIMUM',f,m.val('night')) if swallow else f; f=m.math('MULTIPLY',f,lp.outputs['Is Camera Ray']); x=m.N('ShaderNodeMixShader'); m.L(f,x.inputs[0]); m.L(shader or m.b.outputs[0],x.inputs[1]); m.L(e.outputs[0],x.inputs[2]); m.L(x.outputs[0],m.out.inputs[0]); return m
 def lin(c): return tuple(((x+.055)/1.055)**2.4 if x>.04045 else x/12.92 for x in c)
 BONE=lin((.90,.865,.79))
 def vellum(m,scale,world=True,tint=None,k=.75):
@@ -112,19 +112,19 @@ gn=mM.N('ShaderNodeNewGeometry').outputs['Normal']; dt=mM.N('ShaderNodeVectorMat
 def sst(a,b): n=mM.N('ShaderNodeMapRange',interpolation_type='SMOOTHSTEP'); mM.L(ml,n.inputs[0]); n.inputs[1].default_value=a; n.inputs[2].default_value=b; return n.outputs[0]
 mc=mM.mix(sst(.26,.42),lin((.60,.63,.63)),lin((.775,.77,.725))); mc=mM.mix(sst(.44,.66),mc,lin((.93,.90,.82))); vt=mM.tex('assets/plates/s15/land_back.jpg',mM.N('ShaderNodeTexCoord').outputs['UV'],ext='MIRROR'); mc=mM.mix(.35,mc,mM.mix(1.,vt.outputs[0],(1.6,1.6,1.62),'MULTIPLY'),'MULTIPLY'); em=mM.N('ShaderNodeEmission'); mM.L(mc,em.inputs[0]); em.inputs[1].default_value=1.; mM.haze(1e6,shader=em.outputs[0],swallow=True)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=80,radius=MR,location=MOON); moon=bpy.context.object; bpy.ops.object.shade_smooth(); moon.data.materials.append(mM.m); moon.rotation_euler=(.5,.4,.2)
-mD=Mat('ship',.62,.18); 
+mD=Mat('ship',.7,.12); mD.cool=True
 def shipmat():
     tc=mD.N('ShaderNodeTexCoord').outputs['Object']; mp=mD.N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.5,.5,.09); mD.L(tc,mp.inputs[0]); n=mD.N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9.; n.inputs['Detail'].default_value=8.; mD.L(mp.outputs[0],n.inputs[0])
     w=mD.N('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); w.inputs['Scale'].default_value=2.2; mp2=mD.N('ShaderNodeMapping'); mp2.inputs['Scale'].default_value=(1.,1.,.33); mD.L(tc,mp2.inputs[0]); mD.L(mp2.outputs[0],w.inputs[0]); l=mD.math('LESS_THAN',w.outputs[0],.012)
-    c=mD.mix(n.outputs[0],lin((.05,.062,.08)),lin((.135,.15,.17))); mD.color(mD.mix(mD.math('MULTIPLY',l,.55),c,lin((.06,.07,.085)))); mD.haze(2600,swallow=True)
+    c=mD.mix(n.outputs[0],lin((.20,.215,.235)),lin((.33,.345,.36))); mD.color(mD.mix(mD.math('MULTIPLY',l,.55),c,lin((.12,.13,.15)))); mD.haze(2300,swallow=True)
 shipmat(); SH=[]
 def ship(x,y,z,k,r,h=2.9):
     m=bpy.data.meshes.new('s'); m.from_pydata([(0,0,-h*.62),(.95,.5,h*.38),(-.95,.5,h*.38),(0,-1.05,h*.38)],[],[(0,1,3),(0,3,2),(0,2,1),(1,2,3)]); o=bpy.data.objects.new('s',m); m.materials.append(mD.m); col.objects.link(o); o.location=(x,y,z); o.scale=(k,)*3; o.rotation_euler=(math.radians(4),0,r); SH.append(o); return o
-def sky_at(az,el,d,k,r):
+def sky_at(az,el,d,k,dl):
     """a ship by where it hangs in the picture: azimuth and height in degrees, distance, size"""
-    A,E=math.radians(az),math.radians(el); return (CAM0[0]+d*math.sin(A),CAM0[1]+d*math.cos(A),CAM0[2]+d*math.tan(E),k,r)
-FLEET=[sky_at(18.,10.6,170,13.5,.35),sky_at(9.6,9.2,330,13,.9),sky_at(29.5,8.4,300,15,.1),sky_at(14.2,6.2,600,14,.55),sky_at(-2.2,2.5,900,14,1.1),sky_at(24.2,5.6,680,15,.75),sky_at(3.4,3.0,1000,14,.8),sky_at(37.,4.8,620,15,.2),sky_at(41.,9.2,330,14,.6),sky_at(49.,6.4,480,15,1.2),
- (-100,-26,31,8,.2),(-128,30,44,10,.6),(-30,-75,33,8,1.)]    # the last three are never seen, only their shadows
+    A,E=math.radians(az),math.radians(el); return (CAM0[0]+d*math.sin(A),CAM0[1]+d*math.cos(A),CAM0[2]+d*math.tan(E),k,math.radians(-az-1.5+dl))   # dl 0: an edge towards us, sunlit face left, dark face right
+FLEET=[sky_at(18.,10.6,170,13.5,-27.),sky_at(9.6,9.2,330,13,8.),sky_at(29.5,8.4,300,15,-14.),sky_at(14.2,6.2,600,14,16.),sky_at(-2.2,2.5,900,14,-10.),sky_at(24.2,5.6,680,15,5.),sky_at(3.4,3.0,1000,14,18.),sky_at(37.,4.8,620,15,-6.),sky_at(41.,9.2,330,14,12.),sky_at(49.,6.4,480,15,-12.),
+ (-100,-26,31,8,.2),(-128,30,44,10,.6),(-42,-75,33,8,1.)]    # the last three are never seen, only their shadows
 for q in FLEET: ship(*q)
 # folded strips standing far out on the plain, like books left open: scale, and shadows
 mF=Mat('leaf',.92,.08); mF.color(vellum(mF,1/9.,tint=lin((.74,.71,.64)))); mF.haze(700,swallow=True)
@@ -168,7 +168,8 @@ def update(sc,dg=None):
     d=dusk(t); 
     for k,(p,cc) in enumerate(SKY): a=np.array(lin(cc)); b=np.array(lin(NIGHT[k])); x=a**(1-d)*b**d; el[k].color=(*x,1)
     hz=np.array(lin((.80,.77,.69)))**(1-d)*np.array(lin(NIGHT[0]))**d
-    for h in HAZE: h.inputs[0].default_value=(*hz,1)
+    hc=np.array(lin((.585,.63,.64)))**(1-d)*np.array(lin(NIGHT[1]))**d
+    for h,cool in HAZE: h.inputs[0].default_value=(*(hc if cool else hz),1)
     bg.inputs[1].default_value=1.0-.2*d; sun.energy=4.7-.2*d
     yl=line_y(t); on=LN[0]<=t<LN[1]
     DYNV=dict(night=float(ss(t,15.8,18.9)),line=yl if t<LN[1] else -1e5,wear=float(.34*ss(t,7.6,11.5)))
@@ -177,7 +178,7 @@ def update(sc,dg=None):
     p,tg,ln=cam(t); CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
     strip.hide_render=not on; dist=max(yl-CAM0[1],1.); strip.location=(0,yl,.02); strip.scale=(max(60,6*dist),max(.035,.0042*dist),1); LE.inputs[1].default_value=7.
     for k,o in enumerate(SH):
-        q=FLEET[k]; o.rotation_euler=(math.radians(4),0,q[4]+(math.radians(13)*float(ss(t,3.5,4.9)) if k==0 else 0.)); o.location=(q[0],q[1],q[2]+.35*math.sin(t*.35+k*1.7)); o.hide_render=d>.995
+        q=FLEET[k]; o.rotation_euler=(math.radians(4),0,q[4]+(math.radians(19)*float(ss(t,3.5,5.0)) if k==0 else 0.)); o.location=(q[0],q[1],q[2]+.35*math.sin(t*.35+k*1.7)); o.hide_render=d>.995
     props(t,V,Mw,np.array(p),yl)
 FT_OVER=[None]
 def moon_px(t): p,tg,ln=cam(t); f=(tg-p)/np.linalg.norm(tg-p); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); q=MOON-p; F=ln/36*1920; return [float(F*(q@r)/(q@f)),float(-F*(q@u)/(q@f)),float(F*MR/np.linalg.norm(q))]

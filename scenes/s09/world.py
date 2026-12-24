@@ -38,10 +38,10 @@ def city(S,t,dy=0,dim=1.):
     S.sprite(S.w_city_r,545,760+dy*.55,w=900,anchor=(.5,1),z=0,shadow=.5,shadow_off=(0,-8),shadow_blur=26,**f)
 def wall(S,cx,cy,Aw,Bw,h,v0,v1,front=True,dim=1.,tint=(1,1,1),n=48,**k):
     u=np.linspace(0,1,n); q=2*u-1; x=.42*q+.58*np.sin(q*math.pi/2); yb=Bw*np.sqrt(np.clip(1-(x*.97)**2,0,1))*(1 if front else -1); top=cy+yb-h; P=np.stack([np.stack([cx+x*Aw,top+h*j/3.*1.],-1) for j in range(4)],0); uv=np.stack([np.stack([u,np.full(n,v0+(v1-v0)*j/3.)],-1) for j in range(4)],0); sh=(.56+.44*np.sqrt(np.clip(1-(q+.25)**2/1.7,0,1)))*dim; S.mesh(S.w_crown,P,uv=uv,shade=np.repeat(sh[None],4,0),tint=tint,**k)
-def tower(S,t,dy=0,dim=1.,part='back',frot=0.):
+def tower(S,t,dy=0,dim=1.,part='back',frot=0.,shaft=True):
     x,y=CP; y+=dy; T=(1.0,.86,.66)
     if part=='back':
-        S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.66*dim,.54*dim,.40*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
+        if shaft: S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.66*dim,.54*dim,.40*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
         wall(S,x,y-6,268,78,62,0.,.30,False,.52*dim,T)
         ell(S.w_dark,S,x,y+12,272,84,0,n=12); wall(S,x,y+66,252,74,62,.45,.95,True,.42*dim,T)
         ell(S.w_d_floor,S,x,y,252,74,frot,tint=(.98*dim,.86*dim,.72*dim))

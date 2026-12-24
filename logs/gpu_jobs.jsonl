@@ -115,3 +115,10 @@
 {"at": "20:17:12", "label": "t_world_b frames", "wait": 255.9, "run": 6.6}
 {"at": "20:17:19", "label": "t_drolleries frames", "wait": 258.9, "run": 7.9}
 {"at": "20:17:47", "label": "s04 preview", "wait": 231.9, "run": 27.4}
+{"at": "20:17:55", "label": "s03 frames", "wait": 240.8, "run": 8.0}
+{"at": "20:18:02", "label": "s09 try", "wait": 217.1, "run": 7.0}
+{"at": "20:18:03", "label": "t_page frames", "wait": 185.5, "run": 1.1, "setup": 0.5}
+{"at": "20:18:10", "label": "s14 frames", "wait": 149.1, "run": 6.0, "setup": 5.3}
+{"at": "20:18:12", "label": "t01_chk2 frames", "wait": 142.6, "run": 1.9, "setup": 1.5}
+{"at": "20:18:13", "label": "s13 frames", "wait": 138.3, "run": 1.7, "setup": 0.7}
+{"at": "20:19:36", "label": "blender s15 rough", "wait": 207.3, "run": 83.1}

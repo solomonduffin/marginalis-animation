@@ -1,6 +1,6 @@
 # Sound
 
-The whole film has a soundtrack: 19 cue files, about 520 cues, mixed by a script and tied to the edit. Every beat in docs/SCRIPT.md has its sound at its time. **Nobody has listened to it yet.** It was checked with meters, onset times, pitch measurements and spectrograms, so timing, tuning and level are facts and beauty is a guess.
+The whole film has a soundtrack: 19 cue files, 518 sounds, mixed by a script and tied to the edit. Times follow docs/SCRIPT.md, not finished pictures; only 13 has been moved to match its scene code so far. **Nobody has listened to it yet.** It was checked with meters, onset times, pitch measurements and spectrograms. Those say it is in time, in tune and at the right level. They cannot say whether it is beautiful.
 
 ## The five ideas
 1. **One key.** Home is G, with D. The light in 09 slides from G up to B flat, and 10 and 11 stay there with the pipes. The choir in 12 opens on G again and brings us back; 13 rests on its neighbours C and F, and from 14 to the end it is home.
@@ -50,8 +50,8 @@ Written by the last full mix; the long version is out/audio/report.txt.
 
 | | |
 |---|---|
-| Loudness of the whole film | -16.2 LUFS |
-| True peak | -1.05 dBTP |
+| Loudness of the whole film | -16.0 LUFS |
+| True peak | -1.08 dBTP |
 | Music, while sounding | -17.5 LUFS |
 | Effects, while sounding | -20.4 LUFS |
 | Beds, while sounding | -30.1 LUFS |
@@ -69,16 +69,19 @@ Written by the last full mix; the long version is out/audio/report.txt.
 7. **10, demons and cat.** The effects are old library recordings and may sound like a cartoon.
 8. **18, the join at 9.0**, from plucked string to full band.
 9. **Voices.** The crowds in 05, 08, 11 and 14 are supposed to be murmur, but a word of English could be hiding in them. The film has no words.
-10. **Low notes on small speakers.** The sub drops in 09, 12 and 14 will not exist on a laptop. Enough should remain without them.
+10. **Low notes on small speakers.** The sub drops in 09, 12 and 14 will not exist on a laptop. With everything below 150 Hz removed the film loses 0.9 dB overall, and about 2 dB in 02, 14 and 15.
 
 ## Known weak spots
-- Snail, footsteps, needle, vine, puncture and vellum are synthetic. They are in time and distinct from each other, but a real sponge, card and needle recorded at a desk would be better. That is one hour's work with a phone.
+- Snail, footsteps, needle, vine, puncture and vellum are synthetic. They are in time and distinct from each other, but a real sponge, card and needle recorded at a desk would be better.
 - The marching is one 11 second recording cut into steps.
 - 10 and 11 are the loudest and densest scenes. If the picture is as busy as the sound, take the swords and the second bagpipe out first.
 - The two pipers were recorded outdoors with people around them.
 - `sfx_demons_scream` is titled "for Sinbad" and `drone_ominous_storm` mentions Paramount. The archive offers both as CC0, but if anyone doubts that, both are easy to replace.
 - The last bell has one second before the film ends. Two more seconds of black would let it ring.
-- Wikimedia Commons refused the pending list again after one file, so no sleigh bells and no Dies irae. Neither is needed now.
+- Wikimedia Commons gave one more file (`bell_sleigh`, not used yet) and then asked for a 10 minute pause, so I stopped. Still missing from research/sound_pending.jsonl: `bell_tiny_jingles`, `bell_15cm_strikes`, `vox_deep_hum`, `vox_dies_irae`, `drone_ghostly_voices`, `inst_hurdy_gurdy_doodle`, `mus_douce_dame_jolie_solo`, `vox_puer_natus`, `vox_santa_maria_strela`, `amb_bells_and_birds`, `bell_death_knell`, `vox_veni_sancte_spiritus`. Nothing in the mix waits for them.
+- Music and effects sit about 2.5 dB and 1.5 dB above the levels asked for (-20 and -22). At those levels the sum would be near -18, not -16.
+- A limiter holds down the hardest knocks, by 6.5 dB at most (08 at 1.2, 10 at 3.0, 06 around 12). If those sound flat, lower the knock, not the ceiling.
+- Six quiet sounds are partly covered by others; `--check` lists them. The one that matters is the compass point in 09 at 5.0.
 
 ## Working with it
     python audio/mix.py              mixes the film, writes out/audio/mix.wav, stems and report.txt

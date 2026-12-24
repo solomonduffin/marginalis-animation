@@ -60,7 +60,7 @@ def silk():
     o=np.concatenate(out); o=cv2.resize(o,(48,int(len(o)*2.4)),interpolation=cv2.INTER_CUBIC); l=o.max(-1); l=l/G(l,40); x=(np.arange(48)-23.5)/23.5; body=np.clip((.70-np.abs(x))/.08,0,1)[None]
     tw=np.arange(len(o))[:,None]*.20+x[None]*2.6; twist=.5+.5*np.sin(tw); round_=np.sqrt(np.clip(1-(x/.72)**2,0,1))[None]; hl=np.exp(-((x+.22)/.16)**2)[None]
     L=(.42+.62*round_)*(l**.9)*(.86+.20*twist); col=np.stack([214*L,52*L**1.25,38*L**1.3],-1); col+=(hl*(.35+.65*twist))[...,None]*np.array([40,72,58.]); dark=np.clip((np.abs(x)-.54)/.14,0,1)[None,:,None]; col=col*(1-dark*.62)+np.array([74,16,18.])*dark*.62
-    al=body*np.clip(1.05+.0*l,0,1); jag=noise(len(o),48,3.5,3)*.035; al=np.clip((.70+jag-np.abs(x)[None])/.09,0,1); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)).save(O+'silk.png'); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)[:900].transpose(1,0,2).copy()).save('out/frames/_page/silk.png')
+    al=body*np.clip(1.05+.0*l,0,1); jag=noise(len(o),48,3.5,3)*.035; al=np.clip((.70+jag-np.abs(x)[None])/.09,0,1); col=np.clip(col*np.array([1.11,1.18,1.09]),0,255); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)).save(O+'silk.png'); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)[:900].transpose(1,0,2).copy()).save('out/frames/_page/silk.png')
 def flaps():
     """little tongues of torn skin for the curls round a hole, and one real needle prick"""
     p=np.asarray(Image.open(O+'patch.png')).astype(np.float32); y,x=np.mgrid[0:256,0:256].astype(np.float32)/255.

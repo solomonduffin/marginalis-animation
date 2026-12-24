@@ -77,18 +77,18 @@ def head(m,style,mat):
     """origin at the top of the neck. The mask looks along -z. About 3.2 high without the crown."""
     s=style; alt=RUST if mat!=RUST else TEAL; m.push(np.eye(4),2)
     m.box(0,.15,.40,1.62,2.5,1.45,top=1.10,tex=('panel','auto'),mat=mat)                                 # skull
-    m.box(0,-.30,-.30,.78,.62,.66,top=1.42,topz=1.1,tex=None,mat=mat); m.box(0,.32,-.32,1.12,.66,.74,top=1.40,topz=1.02,tex=None,mat=mat); m.box(0,.98,-.28,1.58,1.10,.62,top=1.10,tex=None,mat=mat)      # chin, muzzle, face
+    m.box(0,-.30,-.30,.78,.62,.66,top=1.42,topz=1.1,tex='mason',mat=mat); m.box(0,.32,-.32,1.12,.66,.74,top=1.40,topz=1.02,tex='mason',mat=mat); m.box(0,.98,-.28,1.58,1.10,.62,top=1.10,tex='mason',mat=mat)      # chin, muzzle, face
     m.box(0,2.02,-.34,1.86,.60,.80,top=.94,tex='frieze',mat=mat); ledge(m,0,2.60,-.1,1.8,1.3,.16,mat=GOLD,teeth=11)
     alm=[(-.36,-.02),(-.24,-.13),(-.08,-.185),(.10,-.175),(.26,-.10),(.37,.04),(.24,.15),(.06,.20),(-.12,.18),(-.27,.09)]
     for e in(-1,1):
         m.box(e*.47,1.36,-.61,.80,.56,.03,tex=None,mat=DARK)                                              # socket
         m.poly([(e*(.46+x),1.62+y) for x,y in alm][::e],-.640,EYE)
-        for i,(yy,ww,hh,xx) in enumerate([(.62,.40,.30,.44),(.92,.52,.30,.50),(1.22,.62,.13,.50)]): m.box(e*xx,yy,-.66+.015*i,ww,hh,.15+.03*i,top=1.12,tex=None,mat=[mat,mat,GOLD][i])          # cheek in three courses
+        for i,(yy,ww,hh,xx) in enumerate([(.62,.40,.30,.44),(.92,.52,.30,.50),(1.22,.62,.13,.50)]): m.box(e*xx,yy,-.66+.015*i,ww,hh,.15+.03*i,top=1.12,tex=['mason','win','frieze'][i],mat=[mat,mat,GOLD][i])          # cheek in three courses
         m.box(e*.98,.10,.10,.34,2.55,1.25,top=1.05,tex=('pil','pil'),mat=alt)                              # head-cloth
-        for i in range(8): m.box(e*(1.04+.022*i),-.10+i*.335,-.50+.012*i,.30,.27,.34,tex=None,mat=[GOLD,mat,alt][i%3])
+        for i in range(8): m.box(e*(1.04+.022*i),-.10+i*.335,-.50+.012*i,.30,.27,.34,tex=['frieze','win','mason'][i%3],mat=[GOLD,mat,alt][i%3])
         m.box(e*1.16,1.02,-.32,.10,.95,.40,tex=None,mat=mat); m.push(T(e*1.20,.80,-.42)@Rx(-90)); m.lathe([(.10,-.05),(.20,-.05),(.20,.05),(.10,.05)],16,mat=GOLD); m.pop()          # ear and ring
         m.box(e*.27,.56,-.80,.16,.20,.14,tex=None,mat=mat)
-    m.box(0,.86,-.84,.26,1.26,.32,top=.70,topz=.42,tex=None,mat=mat); m.box(0,.78,-.90,.44,.17,.36,top=.8,tex=None,mat=mat); m.box(0,.95,-1.015,.10,1.05,.06,top=.8,tex=None,mat=GOLD)     # nose
+    m.box(0,.86,-.84,.26,1.26,.32,top=.70,topz=.42,tex='pil',mat=mat); m.box(0,.78,-.90,.44,.17,.36,top=.8,tex=None,mat=mat); m.box(0,.95,-1.015,.10,1.05,.06,top=.8,tex=None,mat=GOLD)     # nose
     m.box(0,.50,-.73,.62,.075,.18,top=.86,tex=None,mat=alt); m.box(0,.455,-.71,.68,.045,.14,tex=None,mat=BLACK); m.box(0,.35,-.73,.50,.105,.18,top=1.18,tex=None,mat=alt)
     m.box(0,-1.65,-.52,.34,1.45,.32,top=1.60,tex='pil',mat=alt); m.box(0,-.24,-.52,.60,.10,.42,tex=None,mat=GOLD); m.box(0,-2.05,-.52,.05,.42,.05,top=5.,tex=None,mat=GOLD)                              # beard, a tower that hangs
     m.bone=3
@@ -129,11 +129,11 @@ def arm(m,k,mat,mat2,hs=1.35,LU=4.6,LF=4.4):
     for e in(-1,1): spire(m,e*.62,-1.0,.1,.16,1.1,mat=mat2,n=1,tex=None)
     m.bone=b+2; m.push(Sc(hs)); m.box(0,-1.15,0,1.02,1.15,.42,top=.72,topz=1.2,tex=('panel',None),mat=mat); m.box(0,-1.2,0,1.10,.14,.50,tex=None,mat=GOLD); m.pop()
     def fing(x,bones,L1,L2,w):
-        m.bone=bones[0]; m.box(x,-L1,0,w,L1,w*.95,top=1.06,tex=None,mat=mat); m.box(x,-L1-.02,0,w*1.12,.09,w*1.08,tex=None,mat=GOLD); m.box(x,-L1*.5,0,w*1.08,.06,w*1.04,tex=None,mat=mat2)
-        m.bone=bones[1]; m.box(x,-L2,0,w*.86,L2,w*.84,top=1.08,tex=None,mat=mat); m.box(x,-L2-w*.18,0,w*.55,w*.18,w*.6,top=1.5,tex=None,mat=mat); m.box(x,-L2+w*.02,w*.44,w*.66,L2*.60,.05,tex=None,mat=GOLD,size=1.); m.box(x,-L2+w*.09,w*.475,w*.5,L2*.44,.03,tex=None,mat=EYE if False else GOLD,size=1.)
+        m.bone=bones[0]; m.box(x,-L1,0,w,L1,w*.95,top=1.06,tex='pil',mat=mat); m.box(x,-L1-.02,0,w*1.12,.09,w*1.08,tex=None,mat=GOLD); m.box(x,-L1*.5,0,w*1.08,.06,w*1.04,tex=None,mat=mat2)
+        m.bone=bones[1]; m.box(x,-L2,0,w*.86,L2,w*.84,top=1.08,tex='mason',mat=mat); m.box(x,-L2-w*.18,0,w*.55,w*.18,w*.6,top=1.5,tex=None,mat=mat); m.box(x,-L2+w*.02,w*.44,w*.66,L2*.60,.05,tex=None,mat=GOLD,size=1.); m.box(x,-L2+w*.09,w*.475,w*.5,L2*.44,.03,tex=None,mat=EYE if False else GOLD,size=1.)
     s=hs; fing(0,(b+3,b+4),.62*s,.60*s,.235*s)
     for i,(x,l) in enumerate([(-.26,1.06),(-.51,1.),(-.76,.82)]): fing(x*s*side*-1 if False else x*s,(b+5,b+6),.62*s*l,.58*s*l,.225*s)
-    m.bone=b+7; m.box(0,-.62*s,0,.27*s,.62*s,.25*s,top=1.1,tex=None,mat=mat); m.box(0,-1.12*s,0,.22*s,.5*s,.21*s,top=1.1,tex=None,mat=mat); m.box(0,-.64*s,0,.29*s,.07,.27*s,tex=None,mat=GOLD); m.box(0,-1.08*s,.10*s,.15*s,.3*s,.03,tex=None,mat=GOLD)
+    m.bone=b+7; m.box(0,-.62*s,0,.27*s,.62*s,.25*s,top=1.1,tex='pil',mat=mat); m.box(0,-1.12*s,0,.22*s,.5*s,.21*s,top=1.1,tex=None,mat=mat); m.box(0,-.64*s,0,.29*s,.07,.27*s,tex=None,mat=GOLD); m.box(0,-1.08*s,.10*s,.15*s,.3*s,.03,tex=None,mat=GOLD)
     m.pop()
 def robe(m,mat,mat2,seated=False):
     m.push(np.eye(4),0); r=m.rng; y=0.; w=2.7

@@ -36,7 +36,7 @@ PLANES=dict(
 )
 ORDER=['sky','@sky','far','castle','patmos','cliff','@far','july','clump_far','water','clump_b','bank','hedge','bank2','clump_a','bush_a','bush_b','@river','@mid','field','@field','reeds','meadow','flowers','@stage','verge','near_grass','near_grass2','near_tree','near_branch','fg_hedge','@front']
 def load(S): return {k:S.tex(v[0]) for k,v in PLANES.items()}
-_V=[(0,0),(2.2,1.),(13.4,1.),(14.7,.30),(16.6,.30),(17.7,1.45),(19,1.2)]
+_V=[(0,0),(2.2,1.),(8.6,1.),(9.4,.78),(10.3,.78),(11.,1.22),(13.5,1.22),(14.7,.32),(16.6,.30),(17.6,1.15),(19,1.05)]
 _T=np.linspace(0,19,1901); _S=np.array([keys(float(t),_V) for t in _T]); _C=np.concatenate([[0],np.cumsum((_S[1:]+_S[:-1])/2)]); _C*=3800/_C[-1]
 def pan(t): return float(np.interp(t,_T,_C))
 def plane(S,V,n,planes=PLANES,**fx):

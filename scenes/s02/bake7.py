@@ -34,7 +34,7 @@ if __name__=='__main__':
     L=np.zeros((560,130,4),np.float32); L[...,:3]=(60,40,26)
     for i in range(10): L=beam(L,(20,30+i*55),(110,34+i*55),9,60+i,.9)
     L=beam(L,(30,0),(12,558),13,71); L=beam(L,(100,0),(118,558),13,72); save(P+'ladder.png',L)
-    B=np.dstack([wood(1120,46,81,(1.14,1.08,.96)),np.full((46,1120),255,np.float32)]); B[:, -34:,:3]=cv2.resize(endgrain(46,3),(34,46)); B,_=addrim(B,5,7); save(K+'beam.png',B)
+    B=np.dstack([wood(900,46,81,(1.14,1.08,.96)),np.full((46,900),255,np.float32)]); B[:, -34:,:3]=cv2.resize(endgrain(46,3),(34,46)); B,_=addrim(B,5,7); save(K+'beam.png',B)
     T=np.zeros((130,460,4),np.float32); T[...,:3]=(40,26,16)
     for i,(x,y,w) in enumerate(((10,92,400),(26,92,395),(30,58,360),(60,58,350),(70,24,300))):
         T=beam(T,(x,y+16),(x+w,y+16+2*(i%2)),32,90+i); g=endgrain(32,i); X=x+w-6; T[y:y+32,X:X+32,:3]=g; T[y:y+32,X:X+32,3]=255

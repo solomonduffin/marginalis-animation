@@ -1,6 +1,6 @@
 # The page: vellum, holes, silk, borders that grow
 
-The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, then `prelayout.py` (lays the two big borders out, 1 to 2 minutes, no GPU) and `sprigs.py` (GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.45` (no perch dots there; 11.5 shows the perches) and `out/frames/cast_page.jpg`.
+The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, then `prelayout.py` (lays the two big borders out, 1 to 2 minutes, no GPU) and `sprigs.py` (GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.45` and `out/frames/cast_page.jpg`.
 
 ```python
 from kit import *
@@ -9,7 +9,7 @@ from kit.page import *          # page frame vine Vine hole hole_mask punched di
 
 All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (OUT of s01, IN of s02). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.4.
 
-Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `S.post['expo']=1.04`. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
+Colour: measured on finished frames the vellum is about #E2D6BB with the whole page in view and about #D3C4A9 in close-up near the frame edge (the house vignette darkens it), a little under the #E9DDC0 of the brief; raise `S.post['expo']` slightly if a scene needs it paler. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
 
 ## At a glance
 | name | what | source | keys, useful range | natural size | one line |
@@ -41,7 +41,7 @@ Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `
 - `red=900`: the first 900 units of stem are still the red silk thread, thinning out as it turns into painted stem.
 - `V.tip(k,x,y,scale)`: where the growing end is (for the Marotte, a spark, or the camera). `loop_path()[0]` is where the page border starts, at the foot of the page: end your thread there.
 - `V.perches`: list of dicts. `kind='scroll'`: an empty round room; (x,y) is the bottom inside it, `r` its free radius, about 85 units at scale 1 on the big border. `kind='branch'`: the top of the stem, `rot` its slope. `k` = when it is ready to be sat on. Placed on screen: `p=V.perch(i,x,y,scale)`; a creature about `2*p['r']` tall fits a scroll, `1.5*p['r']` on a branch. Creatures may be bigger: they simply cover leaves, as in the real books.
-- The big border (`'full'`, seed 4) has 17, in order of growth (x, y, ready at k). Scrolls: (-656,995,.14) (-1322,827,.22) (-1332,118,.30) (-1323,-597,.38) (-637,-751,.45) (53,-748,.54) (737,-751,.62) (1328,-475,.70) (1336,219,.78) (1259,915,.85) (562,1005,.94). Branches: (-627,752,.07) (-1000,-889,.35) (-319,-880,.43) (376,-893,.51) (1065,-884,.59) (587,755,.87). Frames 11.5 of t_page shows them as dots.
+- The big border (`'full'`, seed 4) has 17, in order of growth (x, y, ready at k). Scrolls: (-656,995,.14) (-1322,827,.22) (-1332,118,.30) (-1323,-597,.38) (-637,-751,.45) (53,-748,.54) (737,-751,.62) (1328,-475,.70) (1336,219,.78) (1259,915,.85) (562,1005,.94). Branches: (-627,752,.07) (-1000,-889,.35) (-319,-880,.43) (376,-893,.51) (1065,-884,.59) (587,755,.87). Frame 11.5 of t_page shows them as dots.
 - `avoid=[(x0,y0,x1,y1)]` leaves holes in the foliage for big creatures (path coordinates).
 
 ## hole
@@ -57,7 +57,7 @@ Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `
 - `page(...,suck=(hx,hy,u))`: u 0..1 pulls the whole border into the hole, nearest first; stems unravel like threads.
 
 ## silk
-- `thread(S, points, k=1, width=12, shadow=.38, lift=1)`: the loose red thread, same as on the Marotte. Returns (x,y,angle) of its end. Around the Marotte use width about 0.028 x the Marotte's height.
+- `thread(S, points, k=1, width=12, shadow=.38, lift=1)`: the loose red thread. Its red is graded to the Marotte's own thread (#DE402A); the twist is a different real silk. Returns (x,y,angle) of its end. Around the Marotte use width about 0.028 x the Marotte's height.
 - `e = seam(S, points, k, width=11, gap=38, size=44)`: crooked stitches sewn one after another; each is laid loose, then snaps taut. `e['end']` is where the thread is now (attach the Marotte's thread there), `e['i']`, `e['n']` count stitches: use them for sound cues. Alone on whole skin add `wound=True`.
 
 ## loose leaves
@@ -83,7 +83,7 @@ leaves(S,gust(S,t,40))                                                    # move
 Nothing here faces a side: no creatures. Sprigs grow from lower left to upper right (`flip=True` for the other hand).
 
 ## Known limits
-- Pieces are cut from a page where leaves overlap, so some acanthus leaves have one straight scissor edge or a scrap of a neighbour's colour. Invisible at page size; from about scale 1.3 up you can see it. For a close-up choose your spot.
+- Pieces are cut from a page where leaves overlap, so some acanthus leaves have one straight scissor edge or a scrap of a neighbour's colour. Invisible with the whole page in view; at scale 1 you can find it if you look, and from 1.3 up it shows. For a close-up choose your spot.
 - Ivy leaves are 60 to 90 px in the scan: soft from scale 1.4 up.
 - `hole` at r above 700: only the edges carry detail, so keep some edge in the picture.
 - `rays` is light on top of the page: with k near 1 and a white light the page bleaches. That is meant for the climax; elsewhere k .3 to .6.

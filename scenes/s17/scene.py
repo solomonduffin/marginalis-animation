@@ -6,29 +6,31 @@ import numpy as np
 from world import World,GY,Z0,hole_layer
 from poses import *
 from kit.page import thread
-from kit.outsider import outsider
 DUR=29.0
 A='assets/cut/s17/'; K=.36; KM=.31; FX=-470.          # card pixel -> units, for the Fool and for the Marotte; where the Fool sits
 # ================================================================ the seated Fool
 class Fool:
     def __init__(s,S):
-        s.S=S; s.p={(v,k):Puppet(S,f'{A}{v}_{k}') for v in('back','sit') for k in('line','col','arr')}; s.crest={k:S.tex(f'{A}crest_{k}.png') for k in('line','col','arr')}; s.org=np.array(json.load(open(A+'crest.json'))['org']); s.crown=S.tex(A+'crown_line.png'); s.last=None
+        s.S=S; s.p={(v,k):Puppet(S,f'{A}{v}_{k}') for v in('back','sit') for k in('line','col','arr')}; s.crest={k:S.tex(f'{A}crest_{k}.png') for k in('line','col','arr')}; s.org=np.array(json.load(open(A+'crest.json'))['org']); s.crown=S.tex(A+'crown_line.png'); s.last=None; s.tear=None
     def solve(s,view,pose,t,x=FX,y=GY,seed=3): return s.p[view,'line'].solve(x,y,1250*K,pose,seed=seed,t=t,jitter=.55)
-    def draw(s,view,kind,pose,t,head='hood',c=0.,lag=0.,cflip=False,crown=False,up=False,face=None,swap=None,zr='all',x=FX,y=GY,seed=3,fx=None,hide=()):
+    def draw(s,view,kind,pose,t,head='hood',c=0.,lag=0.,cflip=False,crown=False,up=False,face=None,swap=None,zr='all',x=FX,y=GY,seed=3,fx=None,hide=(),zo={},held=False):
         P=s.p[view,kind]; S=s.S; s.M=M=s.solve(view,pose,t,x,y,seed); fx=fx or {}; fc=P.parts
         hid=set(hide)|set(NOSL)
-        if view=='back': hid|=set(FRONTHEAD if head=='hood' else BACKHEAD)|set(NOBR)|{'armR' if up else 'armUp'}
+        if view=='back': hid|=set(FRONTHEAD+('cape',) if head=='hood' else BACKHEAD)|set(NOBR)|{'armR' if up else 'armUp'}
         cz=17 if view=='back' and head=='hood' else 11.9
-        items=sorted([(fc[n].get('z',0) if n!='crest' else cz,n) for n in fc if n not in hid]+([(16.5,'crown')] if crown else []))
+        items=sorted([(zo.get(n,fc[n].get('z',0)) if n!='crest' else cz,n) for n in fc if n not in hid]+([(17.6 if held else 16.5,'crown')] if crown or held else []))
         for z,n in items:
-            if zr!='all' and ((7.9<=z<=10.)!=(zr=='arms')): continue
+            if zr!='all' and ((9.15<=z<=9.7)!=(zr=='arms')): continue
             if n=='crest':
                 g,u=crest_grid(c,lag); o=np.array([1186-4,640-4.]); 
                 if cflip: g=g.copy(); g[...,0]=2*1160-g[...,0]
                 q=(g-o)@M['crest'][:2,:2].T+M['crest'][:2,2]; tx=s.crest[kind]; uv=(u-s.org)/np.array(tx.size); S.mesh(tx,q,uv=uv); continue
+            if n=='crown' and held: oo=s.orig(view)['armUp']; S.sprite_m(s.crown,M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]]),**fx); continue
             if n=='crown':
                 m=M['neck']@np.array([[.80*.98,0,1138-4-1131-.80*259+0*0],[0,.80,1040-4-1036+ -.80*382-318],[0,0,1.]]); S.sprite_m(s.crown,m,**fx); continue
             q=fc[n]; f=q.get('faces',{}); img=f.get((swap or {}).get(n,face),q['img']) if f else q['img']; S.sprite_m(os.path.join(P.dir,img),M[n],**{**fx,**q.get('fx',{})})
+            if n=='eyes' and s.tear is not None and view=='sit' and kind=='col':          # one tear, sliding
+                u=s.tear; k=min(1.,.45+u*1.6); S.sprite_m(A+'others/tear.png',M['eyes']@np.array([[k*1.15,0,505-36*k*1.15+16*u],[0,k*1.15,214+u*330],[0,0,1.]]),opacity=min(1,(1.-u)*6))
         return M
     def pt(s,M,view,n,cx,cy):
         """a point given in card pixels on part n -> stage"""
@@ -53,15 +55,15 @@ CAM=[(0,(0,0,0)),]
 def camera(t):
     """x, y, zoom. A long fall towards the dot, a rest at the hole, then a slow drift to the one who sits beside it."""
     if t<3.3: u=ramp(t,.30,3.3,0,1,lambda q:smooth(q)**.92); return 0.,0.,math.exp(lerp(math.log(Z0),math.log(1.92),u))
-    k=keys(t,[(3.3,(0.,0.,math.log(1.92))),(4.3,(0.,0.,math.log(1.98))),(6.2,(-292.,16.,0.),smoother),(15.0,(-292.,16.,math.log(1.045)),lambda u:u),(20.6,(-300.,14.,math.log(1.05)),smooth),(22.9,(-478.,-22.,math.log(2.12)),smoother),(24.7,(-480.,-24.,math.log(2.2)),lambda u:u),(26.3,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
+    k=keys(t,[(3.3,(0.,0.,math.log(1.92))),(4.3,(0.,0.,math.log(1.98))),(6.0,(-292.,16.,0.),smoother),(15.0,(-292.,16.,math.log(1.045)),lambda u:u),(20.7,(-300.,14.,math.log(1.05)),smooth),(22.7,(-470.,-46.,math.log(1.80)),smoother),(24.9,(-474.,-50.,math.log(1.90)),lambda u:u),(26.2,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
     n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=ramp(t,10.2,14.6)-ramp(t,14.9,17.5)
-    return dict(night=n,dark=(.46-.07*d+.05*w,.335-.045*d+.015*w,.225-.02*d-.01*w),warm=(1.06-.10*d+.03*w,.995-.09*d+.01*w,.89-.06*d-.03*w),pool=(-330+40*d-30*w,-70,1010-150*d+30*w,650-90*d),glow=(-470,40,430,.75*g))
+    return dict(night=n,dark=(.40-.07*d+.07*w,.275-.045*d+.03*w,.165-.015*d+.0*w),warm=(1.07-.10*d+.05*w,.985-.09*d+.02*w,.845-.05*d-.02*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.85*g))
 def hopy(u): return 4*u*(1-u)
 def marotte(p):
     """x,y,rot,squash,pose,face,where"""
-    if p<16.75: return None
+    if p<16.625: return None
     x=y=r=0.; sq=1.; q={}; f='worry'; wh='ground'
     def hop(t0,x0,x1,h,n=4):
         i=round((p-t0)*8)
@@ -69,14 +71,14 @@ def marotte(p):
         if i<=n: u=i/(n+.0); v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(-7,9,v),1.07
         return x1,0,6,.84 if i==n+1 else .97
     ln=keys(p,[(0,0)])
-    if p<17.375: x,y,r,sq=hop(16.75,-1345,-1190,74); f='concentrate'
-    elif p<17.99: x,y,r,sq=hop(17.375,-1190,-1035,92); f='concentrate'
+    if p<17.25: x,y,r,sq=hop(16.625,-1300,-1175,78); f='concentrate'
+    elif p<17.99: x,y,r,sq=hop(17.25,-1175,-1060,96); f='concentrate'
     elif p<19.25:                                                       # over it goes
-        i=round((p-18.0)*8); R=[14,34,66,97,88,94,92,92,92,92,86,96,70,30,-14,5]; x=-1035+[0,4,10,16,18,18,18,18,18,18,18,20,14,6,0,0][min(i,15)]; r=R[min(i,15)]; y=[0,0,0,0,-7,0,0,0,0,0,-3,0,-10,-16,-4,0][min(i,15)]; f='shock' if i<4 else 'asleep' if i<6 else 'worry' if i<10 else 'concentrate'; q=dict(head=[0,-6,-14,10,-4,2,0,0,-10,-12,-22,14,-18,-10,8,0][min(i,15)])
-    elif p<20.0: x,y,r,sq=hop(19.25,-1035,-862,80); f='curious'
-    elif p<20.625: x=-862; f='wonder' if p>20.2 else 'worry'; q=dict(head=-8 if p>20.12 else 0); sq=.80 if p>=20.5 else 1.; r=-10 if p>=20.5 else 0
-    elif p<21.125: u=[.18,.45,.72,.93][min(3,round((p-20.625)*8))]; x=lerp(-862,LAP[0],u); y=lerp(0,LAP[1]-GY,u)-190*hopy(u); r=lerp(-6,-12,u); sq=1.08; f='delight'; wh='ground' if u<.8 else 'lap'
-    elif p<LEAVE: wh='lap'; x,y=LAP[0],LAP[1]-GY; r=[-6,-19,-14,-15][min(3,round((p-21.125)*8))]; f=pick(p,[(21,'delight'),(21.6,'happy'),(24.2,'laugh'),(25.0,'happy'),(25.9,'curious'),(26.25,'worry')])
+        i=round((p-18.0)*8); R=[14,34,66,97,88,94,92,92,92,92,86,96,70,30,-14,5]; x=-1060+[0,4,10,16,18,18,18,18,18,18,18,20,14,6,0,0][min(i,15)]; r=R[min(i,15)]; y=[0,0,0,0,-7,0,0,0,0,0,-3,0,-10,-16,-4,0][min(i,15)]; f='shock' if i<4 else 'asleep' if i<6 else 'worry' if i<10 else 'concentrate'; q=dict(head=[0,-6,-14,10,-4,2,0,0,-10,-12,-22,14,-18,-10,8,0][min(i,15)])
+    elif p<20.0: x,y,r,sq=hop(19.25,-1060,-868,84); f='curious'
+    elif p<20.625: x=-868; f='wonder' if p>20.2 else 'worry'; q=dict(head=-8 if p>20.12 else 0); sq=.80 if p>=20.5 else 1.; r=-10 if p>=20.5 else 0
+    elif p<21.125: u=[.18,.45,.72,.93][min(3,round((p-20.625)*8))]; x=lerp(-868,LAP[0],u); y=lerp(0,LAP[1]-GY,u)-190*hopy(u); r=lerp(-6,-12,u); sq=1.08; f='delight'; wh='ground' if u<.8 else 'lap'
+    elif p<LEAVE: wh='lap'; x,y=LAP[0],LAP[1]-GY; r=[-6,-19,-14,-15][min(3,round((p-21.125)*8))]; f=pick(p,[(21,'delight'),(21.6,'happy'),(23.9,'wonder'),(24.375,'laugh'),(25.25,'happy'),(25.9,'curious'),(26.25,'worry')])
     else:
         i=round((p-LEAVE)*8)
         if i<=4: v=[.0,.22,.52,.80,1.][i]; x=lerp(LAP[0],-905,v); y=lerp(LAP[1]-GY,0,v)-120*hopy(v); r=lerp(-14,-10,v); sq=1.06; wh='ground' if i>0 else 'lap'
@@ -85,34 +87,37 @@ def marotte(p):
         f='concentrate' if i<13 else 'happy'
     return x,y+GY,r,sq,q,f,wh
 LAP=(-500.,GY-8.); LEAVE=27.25
-TOUCH=21.25
-def tau(t): return ramp(t,TOUCH,24.55,-.05,1.16,lambda u:u**.92)
+TOUCH=21.125
+def tau(t): return ramp(t,TOUCH,23.95,-.05,1.16,lambda u:u**.92)
 def fool(p,t):
     """everything about the Fool at pose time p"""
-    o=dict(view='back',head='hood',c=0.,lag=0.,cflip=False,crown=p<8.55,up=False,swap=dict(eyes='gold',brows='up',mouth='flat'),pose=dict(BACK0)); q=o['pose']; br=1.6*math.sin(p*1.5)   # breath
+    o=dict(view='back',head='hood',c=0.,lag=0.,cflip=False,crown=p<8.25,held=False,zo={},up=False,swap=dict(eyes='gold',brows='up',mouth='flat'),pose=dict(BACK0)); q=o['pose']; br=1.6*math.sin(p*1.5)   # breath
     q['torso']=q['torso']+.35*math.sin(p*1.5); q['neck']=(1.0*math.sin(p*1.5-.6),0,14+br); dr=wind(p)
     q['tasBL']=22+5*dr; q['tasS2']=(-70-5*dr,0,0,TS,TS); q['earBL']=-25+2*dr
     def turn(side,face=None): o['head']='front'; q['neck']=((-5,0,8,1,1) if side<0 else (5,0,8,-1,1)); o['cflip']=False
-    if p<10:
-        if 6.375<=p<7.125: turn(-1); q['torso']=-2
-        elif 7.125<=p<7.375: q['neck']=(0,0,18)
-        elif 7.375<=p<8.0: turn(1); q['torso']=2
-        elif 8.0<=p<8.25: q['neck']=(0,0,20)
-        if 8.25<=p<9.5: o['up']=True; q['armUp']=pick(p,[(8.25,14),(8.375,2),(8.5,0),(8.75,18),(8.875,44),(9.0,52),(9.25,54),(9.375,30)])
-        if 8.875<=p<10.0: turn(1); q['torso']=2.5
-        if p>=9.75: q['neck']=(4,0,10,-1,1)
+    if p<10.375:
+        if 6.125<=p<6.875: turn(-1); q['torso']=-2
+        elif 6.875<=p<7.125: q['neck']=(0,0,18)
+        elif 7.125<=p<7.75: turn(1); q['torso']=2
+        elif 7.75<=p<8.0: q['neck']=(0,0,20)
+        if 7.875<=p<9.75: o['up']=True; q['armUp']=pick(p,[(7.875,22),(8.0,6),(8.125,-1),(8.25,0),(8.5,9),(8.625,33),(8.75,50),(8.875,47),(9.0,55),(9.125,50),(9.5,38),(9.625,22)])
+        o['held']=8.25<=p<9.0
+        if 8.625<=p<10.25: turn(1); q['neck']=(pick(p,[(8.625,1),(8.75,-3),(9.0,4),(9.375,8),(9.875,11)]),0,8,-1,1); q['torso']=pick(p,[(8.625,1),(9.0,4),(9.625,3)])
+        if p>=10.25: q['neck']=(2,0,16)
     elif p<16.5:
-        s=ramp(p,10.,10.6); q['neck']=(q['neck'][0]+3,0,q['neck'][2]+5*s); q['torso']+=1.2*s
+        s=ramp(p,10.375,11.0); q['neck']=(q['neck'][0]+3,0,q['neck'][2]+5*s); q['torso']+=1.2*s
     if 15.0<=p:      # the cock hears it first
         o['c'],o['lag']=pick(p,[(15.0,(.0,0)),(15.125,(-.06,.05)),(15.25,(.30,.35)),(15.375,(.78,.40)),(15.5,(1.14,.05)),(15.625,(1.04,-.16)),(15.75,(.97,.03)),(15.875,(1.,0))])
         if 16.0<=p: o['cflip']=True
         if 16.0<=p<16.125: o['c']=.86
         if 16.125<=p<16.25: o['c'],o['lag']=1.10,-.15
     if 16.5<=p<20.25:
+        o['cflip']=False
         turn(-1); q['neck']=pick(p,[(16.5,(-3,0,10,1,1)),(16.625,(-8,0,4,1,1)),(18.0,(-10,-6,2,1,1)),(18.4,(-6,-2,6,1,1)),(19.25,(-9,-4,3,1,1))]); q['torso']=pick(p,[(16.5,-1),(18.0,-5),(18.5,-2.5),(19.25,-4)]); o['cflip']=False; o['c']=pick(p,[(16.5,1.05),(18.0,1.2),(18.25,.8),(18.75,.95),(19.25,1.08)]); o['swap']=dict(eyes='gold',brows=pick(p,[(16.5,'up'),(18.0,'wild'),(18.4,'sad'),(19.8,'up')]),mouth=pick(p,[(16.5,'flat'),(18.,'o'),(18.6,'frown'),(19.9,'o')]))
     if p>=20.25:
         q=dict(SIT0); o['view']='sit'; o['pose']=q; o['head']='front'; o['crown']=False; o['cflip']=False
-        OPEN=dict(armL=26,foreL=22,armR=-34,foreR=-14,torso=2,neck=(-2,0,6)); HOLD=dict(armL=-13,foreL=-44,armR=16,foreR=66,torso=-4,neck=(-13,-8,14))
+        OPEN=dict(armL=(30,46,0),foreL=22,armR=-34,foreR=-14,torso=2,neck=(-2,0,6)); HOLD=dict(armL=(-13,0,0),foreL=-44,armR=16,foreR=66,torso=-4,neck=(-13,-8,14))
+        if p<21.25 or p>=LEAVE+.125: o['zo']=dict(armL=6.5)
         a=pick(p,[(20.25,.55),(20.375,.9),(20.5,1.),(21.125,.8),(21.25,.35),(21.375,-.06),(21.5,.0)])
         for k in OPEN: q[k]=tuple(lerp(h,w,a) for h,w in zip(HOLD[k],OPEN[k])) if isinstance(OPEN[k],tuple) else lerp(HOLD[k],OPEN[k],a)
         if 21.125<=p<21.375: q['torso']+=5; q['neck']=(q['neck'][0]+6,6,q['neck'][2]-4)        # the bump
@@ -121,53 +126,54 @@ def fool(p,t):
         e='gold'; b='up'; m='o' if p<21.375 else 'flat' if p<22.4 else 'wobble'
         if p>=22.4: b='sad'
         if on:
-            i=round((p-ON)*8); e='closed' if i<2 else 'wide' if i<5 else 'fwd' if i<8 else pick(p,[(0,'happy')]); m='wobble' if i<6 else 'laugh'; b='sad'
-            if i>=6 and p<25.9: s=[0,1,0,-1][i%4]; q['torso']+=1.5*s; q['neck']=(q['neck'][0]+[2.2,-.6,2.6,-.4][i%4],q['neck'][1],q['neck'][2]+[0,-5,1,-4][i%4]); q['armL']=q['armL']+1.2*s; o['c']+=.05*s
+            i=round((p-ON)*8); e='closed' if i<2 else 'wide' if i<4 else 'left' if i<7 else 'happy'; m='wobble' if i<5 else 'smile' if i<7 else 'laugh'; b='sad'
+            if i>=7 and p<25.875: s=[0,1,0,-1][i%4]; q['torso']+=1.5*s; q['neck']=(q['neck'][0]+[2.2,-.6,2.6,-.4][i%4],q['neck'][1],q['neck'][2]+[0,-5,1,-4][i%4]); q['armL']=(q['armL'][0]+1.2*s,*q['armL'][1:]); o['c']+=.05*s
         o['tear']=on
         if p>=25.9:
             e=pick(p,[(25.9,'wide'),(26.05,'right'),(27.0,'down'),(27.6,'left')]); b=pick(p,[(25.9,'up'),(27.,'calm'),(27.6,'up')]); m=pick(p,[(25.9,'smile'),(26.1,'o'),(26.7,'flat'),(27.9,'smile')]); o['c']=pick(p,[(25.9,1.2),(26.05,1.0)]); o['cflip']=False
             q['neck']=pick(p,[(25.9,(-4,0,6)),(26.05,(6,4,4)),(27.0,(-12,-6,12)),(27.6,(-6,-2,6)),(28.4,(-3,0,5))])
             if p>=LEAVE:
-                for k,v in dict(armL=pick(p,[(LEAVE,8),(LEAVE+.125,30),(LEAVE+.25,44),(28.375,52),(28.5,47)]),foreL=pick(p,[(LEAVE,-20),(LEAVE+.125,6),(LEAVE+.25,18),(28.375,26),(28.5,22)]),armR=10,foreR=58,torso=pick(p,[(LEAVE,-2),(28.0,0),(28.375,-5),(28.5,-3)])).items(): q[k]=v
+                for k,v in dict(armL=pick(p,[(LEAVE,(8,20,0)),(LEAVE+.125,(32,60,0)),(LEAVE+.25,(46,70,0)),(LEAVE+.5,(56,70,0)),(28.375,(66,58,0)),(28.5,(61,64,0)),(28.625,(63,62,0))]),foreL=pick(p,[(LEAVE,-10),(LEAVE+.125,20),(LEAVE+.25,46),(LEAVE+.5,56),(28.375,50),(28.5,58),(28.625,55)]),armR=10,foreR=58,torso=pick(p,[(LEAVE,-2),(28.0,0),(28.375,-5),(28.5,-3)])).items(): q[k]=v
         o['swap']=dict(eyes=e,brows=b,mouth=m)
     return o
 ON=next(i/8 for i in range(8*24,8*26) if tau(i/8)>1.02)
 def wind(t): return .6*math.sin(t*1.25)+.4*noise1(t*1.9,4)
 def crownpos(p):
-    """after it leaves the hand: hop, roll along the line, tip over the edge, gone"""
-    i=round((p-9.0)*8); T=[(-292,-10,18,1),(-262,40,52,1),(-228,128,96,1),(-196,150,150,1),(-160,96,214,.98),(-122,62,286,.94),(-84,44,350,.84),(-46,40,420,.66),(-14,34,500,.44),(6,26,590,.24)]
+    """the wind takes it out of the hand; it catches on the edge, thinks about it, and is gone"""
+    i=round((p-9.0)*8); T=[(-270,-236,68,1),(-232,-214,102,1),(-186,-146,148,1),(-150,-56,196,1),(-134,-30,206,1),(-139,-37,198,1),(-129,-28,211,1),(-92,-4,250,.90),(-50,18,312,.68),(-18,34,384,.44),(0,42,450,.24)]
     return T[i] if 0<=i<len(T) else None
 # ================================================================ the others, at the edge
-def bust(P,part,x,y,h,t,keep,face,seed,rot=0,flip=False,**fx):
-    """only the head of somebody (or an arm), its joint at (x,y)"""
-    M=P.solve(0,0,h,None,flip,rot,jitter=0); a=P.parts[part]['pivot']; ax,ay=P.point(M,part,*a); P.draw(x-ax,y-ay,h,t=t,face=face,hide=[n for n in P.parts if n not in keep],flip=flip,rot=rot,seed=seed,jitter=.7,**fx)
 def others(S,t,p):
-    if t<24.7: return
-    up=lambda t0,n=3:back_out(clamp((p-t0)/(n/8.)),1.1)
-    tr=lambda sd:rnds(-1.6,1.6,sd,p,'tr')                                     # they tremble a little
+    """they hang on at the edge and look in at the two in the light"""
+    if t<25.: return
+    O=A+'others/'; up=lambda t0,n=3:back_out(clamp((p-t0+.125)/(n/8.)),1.2) if p>=t0 else 0.
+    tr=lambda sd,a=1.:rnds(-1.3,1.3,sd,p,'tr')*a                             # small tremble
+    def limb(n,t0,x,y,dx,dy,**kw):
+        k=up(t0,2)
+        if k>0: S.sprite(O+n+'.png',x-dx*(1-k),y-dy*(1-k)+tr(len(n),.4),**kw)
+    def limbs(**fx):
+        limb('wing',26.0,88,-22,150,70,h=206,rot=-64+pick(p,[(0,0),(26.25,7),(26.375,-3),(26.5,0)])+tr(5),anchor=(.42,.05),tint=(.95,.90,.88),**fx)
+        limb('claw',26.375,34,112,80,40,h=112,rot=-58+pick(p,[(0,0),(26.625,-9),(26.75,0)]),anchor=(.22,.05),tint=(1.,.96,.90),**fx)
+        limb('paw',25.375,-50,86,-110,30,h=110,rot=-4+pick(p,[(0,0),(25.625,12),(25.75,-3),(25.875,0)])+tr(4,.6),anchor=(.12,.72),flip=True,tint=(1.,.97,.93),**fx)
+    def head(n,t0,x,y,h,faces,rot=0,flip=False,rise=80,tint=1.,sd=1):
+        k=up(t0,3); f=pick(p,faces)
+        if k>0: S.sprite(O+n+'_'+f+'.png',x+tr(sd,.5),y+rise*(1-k),h=h,rot=rot+tr(sd+9,.5),flip=flip,tint=(tint,tint*.96,tint*.93))
     with S.group(keep=True) as mk: hole_layer(S,S.W,0)
+    with S.group(keep=True) as mo: hole_layer(S,S.W,-1)
     with S.group(keep=True) as g:
-        k=up(26.0); outsider(S,t,34,-122,9*ramp(t,25.4,26.6),open=ramp(t,25.4,26.4),opacity=.8)
-        if k>0: bust(S.eth,'head',74+30*(1-k)+tr(1)*.6,-46+120*(1-k),205,t,('head',),pick(p,[(0,'down'),(26.0,'left'),(26.75,'shock'),(27.125,'left'),(28.0,'blink'),(28.125,'left')]),31,rot=9,tint=(.80,.74,.72))
-        k=up(26.625); 
-        if k>0: bust(S.oni,'head',4+tr(2)*.6,22+110*(1-k),200,t,('head','jaw'),pick(p,[(0,'down'),(26.625,'up'),(27.0,'shock'),(27.75,'left'),(28.4,'blink'),(28.525,'left')]),32,rot=-6,tint=(.62,.56,.55))
-        hole_layer(S,S.W,1.95)
-        k=up(25.5); d=pick(p,[(25.5,0),(26.375,26),(26.625,0)])
-        if k>0: bust(S.rab,'head',-58+tr(3)*.5,146+130*(1-k)+d,235,t,('head','earL','earR','eye'),pick(p,[(0,'front'),(25.875,'front_shock'),(26.625,'front'),(27.25,'front_blink'),(27.375,'front'),(28.25,'front_blink'),(28.375,'front')]),33,rot=-7,tint=(.93,.90,.88))
+        limbs(); hole_layer(S,S.W,1)
+        head('cat',25.75,-66,-28,112,[(0,'shock'),(26.625,'calm'),(27.375,'blink'),(27.5,'calm'),(28.375,'shock')],rot=6,flip=True,tint=.74,sd=2)
+        head('angel',26.25,82,-66,172,[(0,'shock'),(26.75,'left'),(27.75,'blink'),(27.875,'left'),(28.375,'shock')],rot=9,tint=.80,sd=3)
+        head('cock',26.625,70,92,100,[(0,'shock'),(27.125,'calm'),(28.0,'blink'),(28.125,'calm'),(28.375,'shock')],rot=-4,flip=True,tint=.76,sd=4)
+        hole_layer(S,S.W,1.92)
+        head('rabbit',26.875,-14,118,214,[(0,'shock'),(27.375,'front'),(27.625,'blink'),(27.75,'front'),(28.375,'shock'),(28.75,'front')],rot=-5,rise=130,tint=.90,sd=5)
     S.layer(g,mask=mk['tex'])
-    fx=dict(shadow=.42,shadow_off=(5,8),shadow_blur=9,rim=.25)
-    with S.group(keep=True) as h:                                           # hands over the edge: in front of the skin
-        k=up(25.125,2); j=[0,-5,3,0,0,0,0,0][int(max(0,(p-25.375)*8))] if 25.375<=p<26 else 0
-        if k>0: S.sprite(S.catarm,-84+88*(1-k),46+tr(4)*.4+j,h=74,rot=-14+18*(1-k)+j,anchor=(.12,.70),flip=True,**fx)
-        k=up(25.875,3); w_=[0,7,-4,3,0,0,-3,0][int((p*8)%8)]
-        if k>0: S.sprite(S.wing,86-10*(1-k),-108+150*(1-k),h=235,rot=205+w_*.5+tr(5)*.4,anchor=(.40,.06),**fx)
-        k=up(26.375,2)
-        if k>0: S.sprite(S.claw,86-70*(1-k),96+20*(1-k)+tr(6)*.4,h=100,rot=58,anchor=(.72,.86),**fx)
-    S.layer(h)
+    with S.group(keep=True) as h: limbs(shadow=.45,shadow_off=(6,9),shadow_blur=9)
+    S.layer(h,mask=mo['tex'])
 # ================================================================ the red silk
 def silk(S,t,p,o,m):
     if p<26.875 or m is None: return
-    F=S.F; a=S.M.point(S.mM,'coil',122,150); M=F.M; h1=F.pt(M,'sit','foreL',900,1885); h2=F.pt(M,'sit','handR',1612,1560); w=10.5
+    F=S.F; a=S.M.point(S.mM,'coil',122,150); M=F.M; h1=F.pt(M,'sit','foreL',900,1885); h2=F.pt(M,'sit','handR',1612,1560); w=9.
     if p<LEAVE:                                                             # two tugs at the loose end
         j=[0,1,.2,1][int((p-26.875)*8)%4]; e=(h1[0]*.0+a[0]+40+22*j,a[1]+46-10*j); thread(S,[a,((a[0]+e[0])/2,(a[1]+e[1])/2+14*(1-j)),e],width=w); return
     u=ramp(p,LEAVE,28.375); tight=p>=28.375; vib=0. if not tight else 15*math.exp(-(t-28.375)*7)*math.cos((t-28.375)*62); sag=(1-u)*120+18*(not tight)
@@ -176,12 +182,13 @@ def silk(S,t,p,o,m):
     thread(S,pts+q+tl,width=w,shadow=.42)
 # ================================================================ drawing
 def setup(S):
-    S.W=World(S); S.F=Fool(S); S.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; S.rab=Puppet(S,c+'rabbit'); S.oni=Puppet(S,c+'oni'); S.eth=Puppet(S,c+'ethiopian_green'); S.catarm=S.tex(c+'cat/armR.png'); S.wing=S.tex(c+'ethiopian_green/tipR.png'); S.claw=S.tex(c+'cock/legR.png')
+    S.W=World(S); S.F=Fool(S); S.M=Puppet(S,A+'marotte')
 def draw(S,t):
-    p=step(t); cx,cy,zm=camera(t); S.camera(cx,cy,0,zm); S.post.update(paper=.55*ramp(t,.3,2.5),vig=.35,bloom=.35)
+    p=step(t); cx,cy,zm=camera(t); S.camera(cx,cy,0,zm); S.post.update(paper=.55*ramp(t,.3,2.5),vig=.35,bloom=.35*ramp(t,.1,1.))
+    a=(p-ON-.75)/1.5; S.F.tear=a if 0<=a<1 else None
     if t<4.0: S.W.page(t,None,tex=ramp(t,.15,1.4),**mood(t))
     else:
-        o=fool(p,t); m=marotte(p); view=o['view']; kw=dict(head=o['head'],c=o['c'],lag=o['lag'],cflip=o['cflip'],crown=o['crown'],up=o['up'],swap=o['swap']); fx=dict(shadow=.26,shadow_off=(4,6),shadow_blur=9,rim=.25); tt=tau(t) if view=='sit' else -1.
+        o=fool(p,t); m=marotte(p); view=o['view']; kw=dict(head=o['head'],c=o['c'],lag=o['lag'],cflip=o['cflip'],crown=o['crown'],up=o['up'],swap=o['swap'],zo=o['zo'],held=o['held']); fx=dict(shadow=.26,shadow_off=(4,6),shadow_blur=9,rim=.25); tt=tau(t) if view=='sit' else -1.
         lap=m is not None and m[6]=='lap'; ranges=['body','arms'] if lap else ['all']; L=[]
         for zr in ranges:
             if tt<=-.02:
@@ -201,7 +208,7 @@ def draw(S,t):
             if not lap: [S.layer(g) for g in L]; mar()
             else: S.layer(L[0]); mar(); S.layer(L[1])
             cp=crownpos(p)
-            if cp: S.sprite(S.F.crown,cp[0],cp[1],w=519*.80*K*cp[3],rot=cp[2],shadow=.25)
+            if cp: S.sprite(S.F.crown,cp[0],cp[1],w=519*.80*K*cp[3],rot=cp[2],shadow=.25*(cp[3]>.95),tint=(cp[3]**1.6,)*3)
         S.W.page(t,U,**mood(t)); others(S,t,p); mt=ramp(t,TOUCH,24.); S.layer(U,tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night'])) for a,b in zip((.985,.955,.90),(1.0,.985,.945))))
         silk(S,t,p,o,m)
     S.W.fibres(t,wind=.75+.25*wind(t),op=ramp(zm,.55,1.1)); S.W.dust(t,ramp(t,2.8,4.2))

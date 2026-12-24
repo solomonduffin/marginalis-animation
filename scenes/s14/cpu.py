@@ -3,7 +3,7 @@ import sys,os,math; R=os.path.abspath('.'); sys.path[:0]=[R,os.path.join(R,'scen
 import numpy as np, cv2
 from PIL import Image
 import kit.engine as E
-K=1/3.; W,H=640,360; TX={}
+K=float(os.environ.get('CPUK',1/3.)); W,H=int(1920*K+.5),int(1080*K+.5); TX={}
 class Tex:
     def __init__(s,a):
         s.size=(a.shape[1],a.shape[0]); s.m=[a]
@@ -32,6 +32,7 @@ class FakeInk:
     def clouds(s,f): s.im=[np.asarray(Image.open(x).convert('RGBA')).astype('f4')/255 for x in f]; s.casp=np.array([(a.shape[1],a.shape[0]) for a in s.im],'f4')
     def upload(s,m): d=m.data(); return (d[:,:3].reshape(-1,3,3),d[:,3:6].reshape(-1,3,3)[:,0],d[::3,10].astype(int),d[::3,11].astype(int),d[::3,12])
     def draw(s,cam,items,pal,cl=None,light=(-.6,.55,-.56),ecl=0.,haze=(0,1,0,0),**k):
+        if os.environ.get('NOINK'): return
         S=s.S; P=[];C=[];Z=[]; L=np.array(light)/np.linalg.norm(light)
         for (p,n,b,m,sz),bo in items:
             bo=np.asarray(bo); M=bo[b]; w=np.einsum('nij,nkj->nki',M[:,:3,:3],p)+M[:,None,:3,3]; q=(w-cam.eye)@cam.R; z=q[...,2]; zc=z.mean(1); nn=np.einsum('nij,nj->ni',M[:,:3,:3],n); nn/=np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-9); face=np.einsum('ni,ni->n',nn,w[:,0]-cam.eye)<0
@@ -55,6 +56,6 @@ import scene as SC
 if __name__=='__main__':
     SC.Ink=FakeInk; S=Fake(); SC.setup(S); S.d['I'].S=S; ts=[float(x) for x in sys.argv[2].split(',')]; cols=int(sys.argv[3]) if len(sys.argv)>3 else 3; O=[]
     for t in ts:
-        S.reset(); S.T=t; SC.draw(S,t); im=(np.clip(S.img,0,1)*255).astype('u1').copy(); cv2.putText(im,f'{t:.2f}',(6,16),0,.5,(255,255,255),1,cv2.LINE_AA); O.append(im)
+        S.reset(); S.T=t; SC.draw(S,t); cr=os.environ.get('CROP'); x0,y0,x1,y1=[int(float(v)*K) for v in cr.split(',')] if cr else (0,0,W,H); im=(np.clip(S.img,0,1)*255).astype('u1')[y0:y1,x0:x1].copy(); cv2.putText(im,f'{t:.2f}',(6,16),0,.5,(255,255,255),1,cv2.LINE_AA); O.append(im)
     while len(O)%cols: O.append(np.zeros_like(O[0]))
     Image.fromarray(np.concatenate([np.concatenate(O[i:i+cols],1) for i in range(0,len(O),cols)],0)).save(sys.argv[1],quality=88)

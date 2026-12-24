@@ -44,7 +44,8 @@ def draw(S,t):
     add(d['beam'][0],[Mx(-10.5,-8.6,13)]); add(d['beam'][1],[Mx(15.5,14.6,15,1.,0,180)]); add(d['beam'][0],[Mx(-33,9,40,1.2,0,-90)])
     # far gods, flat with distance
     add(d['seat'],pose(Mx(0,-41-46*(1-sm(t,1.4,5.6)),260,5.2),headM=Rx(3+4*math.sin(t*.25)),wheel=t*2.,arms=[dict(to=(e*(7.4-.3*q),(6.6 if q==0 else 1.2)+.5*math.sin(t*.3+q),-2.5),pole=(e,-.6,.1),hand=(e*.2,1,-.1),palm=(0,.3,-1),curl=(8,10)) for q in(0,1) for e in(-1,1)]))
-    add(d['horn'],pose(Mx(-205,-108,430,11.5,24+3*math.sin(t*.12)),arms=[dict(to=(-4.5,5.5+.6*math.sin(t*.2),-4),pole=(-1,-.5,0)),dict(to=(5,8+.8*math.sin(t*.2+1),-3),pole=(1,-.4,0),hand=(0,1,0))])); add(d['blk'][1],[Mx(-150,18+4*math.sin(t*.2+1),395,9.,20)])
+    add(d['horn'],pose(Mx(-212,-100,430,11.5,-18+3*math.sin(t*.12)),arms=[dict(to=(-4.5,5.5+.6*math.sin(t*.2),-4),pole=(-1,-.5,0)),dict(to=(5,8+.8*math.sin(t*.2+1),-3),pole=(1,-.4,0),hand=(0,1,0))])); add(d['blk'][1],[Mx(-150,18+4*math.sin(t*.2+1),395,9.,20)])
+    add(d['horn'],pose(Mx(88,-62,420,8.6,14+3*math.sin(t*.1)),headM=Ry(10)@Rx(-3),arms=[dict(to=(-6.6,8.+.5*math.sin(t*.24),-3),pole=(-1,-.4,0),hand=(-.2,1,0),palm=(0,0,-1)),dict(to=(4.5,1.5,-4),pole=(1,-.4,0),hand=(-1,.1,-.2),palm=(0,1,0))]))
     add(d['lift'],pose(Mx(215,-118,450,12.,-26),arms=[dict(to=(-5,6+.7*math.sin(t*.22),-4),pole=(-1,-.5,0),hand=(0,1,0)),dict(to=(5,3,-4),pole=(1,-.5,0))]))
     # towers growing downward from the sky, course by course
     for i,(x,y,z,s,k,q) in enumerate([(-27,19,74,1.7,0,1.),(-16.5,27,120,2.1,1,2.),(33,31,132,2.3,2,.5),(9,41,185,2.7,0,1.7),(-58,40,200,3.2,2,2.6),(70,52,240,3.6,1,.2)]):
@@ -59,10 +60,10 @@ def draw(S,t):
     look(S,d,cam,t,add)
     j=sm(t,8.8,11.)*(1-sm(t,14.9,17.)); c=d['cl'].copy(); c[:,0]+=d['dr']*(t-8); sw=sm(t,9.2,11.4)*(1-sm(t,15.4,17.8)); asp=I.casp if hasattr(I,'casp') else np.ones((16,2))
     # the cloud deck swells up as the giant leans through it, and gives the small tower a quiet ground
-    ex=[(x+.12*(t-12),top-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
+    ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
     ec2=sm(t,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
-    I.draw(cam,W,PAL,cl=c,cpal=CPAL,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.6,20.8))
+    I.nocast={id(x) for x in d['beam']}; I.draw(cam,W,PAL,cl=c,cpal=CPAL,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.6,20.8))
     if ecl>0: moon(S,t,ecl)
     paper(S,t,cam)
     S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)

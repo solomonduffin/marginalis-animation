@@ -11,7 +11,7 @@ def setup(S): S.sky=Sky(S); S.an=Angels(S); S.fool=Puppet(S,'assets/cut/fool/mot
 # ------------------------------------------------------------------ camera (smooth)
 def camera(t):
     x=keys(t,[(0,0),(9.0,0),(11.0,-75),(14.7,-132),(15.3,-132),(17.3,-40),(19.85,0)],ease=smooth); y=keys(t,[(0,0),(9.0,0),(11.0,752),(14.7,768),(15.3,768),(17.3,742),(19.85,0)],ease=smooth)
-    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.5)),(9.0,math.log(.51)),(11.0,math.log(1.48)),(14.7,math.log(1.98)),(15.3,math.log(1.98)),(17.3,math.log(1.46)),(19.9,0.)],ease=smooth); return x,y,math.exp(lz)
+    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.475)),(9.0,math.log(.482)),(11.0,math.log(1.48)),(14.7,math.log(1.98)),(15.3,math.log(1.98)),(17.3,math.log(1.46)),(19.9,0.)],ease=smooth); return x,y,math.exp(lz)
 def skyclock(t): # the currents wake slowly
     return t-1.1*(1-math.exp(-t/1.1)) if t<60 else t
 # ------------------------------------------------------------------ rings: neck radius, angel height, angle, haze
@@ -112,7 +112,7 @@ def draw(S,t):
     S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35-14*t),zoom=z**.35,calm=calm,warm=warm*.9,wc=(-x*z,-y*z),t=t,rings=spheres(t,p,z,hinge))
     sun(S,t,cam)
     draw_far_ring(S,2,t,p,warm); draw_far_ring(S,1,t,p,warm*.7)
-    S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.8,y*.8-34*t),zoom=z**.8,calm=calm,t=t)
+    S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.5,y*.5-14*t),zoom=z**.42,calm=calm,t=t)
     behind=p>=17.0
     if behind: circle(S,t,fool(S,t,p),cam)
     near_ring(S,t,p,warm*.5)

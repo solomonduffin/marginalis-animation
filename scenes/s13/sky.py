@@ -106,7 +106,7 @@ class Sky:
 
     def near(s,tau,wake,cam=(0,0),zoom=1.,calm=(0,0,0,0),t=0.):
         """the nearer current: few, long, light strokes and threads of gold that pass between the far rings and the near one, quicker and with more parallax"""
-        S=s.S; l=s.N; z=zoom; c=np.array(cam,float); a=(tau/l['life']+l['ph'])%1.; K=l['p'].shape[1]; f=a*(K-1); j=np.minimum(f.astype(int),K-2); fr=(f-j)[:,None]; n=np.arange(len(a)); P=l['p'][n,j]*(1-fr)+l['p'][n,j+1]*fr; j2=np.clip(j,1,K-3); d=(l['p'][n,j2+1]-l['p'][n,j2-1])*(1-fr)+(l['p'][n,j2+2]-l['p'][n,j2])*fr; xy=(P*U*1.15-c)*z; e=np.sin(np.pi*a)**.8*l['al']*wake
+        S=s.S; l=s.N; z=zoom; c=np.array(cam,float); a=(tau/l['life']+l['ph'])%1.; K=l['p'].shape[1]; f=a*(K-1); j=np.minimum(f.astype(int),K-2); fr=(f-j)[:,None]; n=np.arange(len(a)); P=l['p'][n,j]*(1-fr)+l['p'][n,j+1]*fr; j2=np.clip(j,1,K-3); d=(l['p'][n,j2+1]-l['p'][n,j2-1])*(1-fr)+(l['p'][n,j2+2]-l['p'][n,j2])*fr; xy=(P*U-c)*z; e=np.sin(np.pi*a)**.8*l['al']*wake
         if calm[3]>0: r=np.hypot((xy[:,0]-calm[0])/1.25,xy[:,1]-calm[1]); e=e*(1-calm[3]*np.clip((1.6-r/calm[2])/.5,0,1))
         C=np.concatenate([l['col'],e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0])); m=(np.abs(xy[:,0])<1200)&(np.abs(xy[:,1])<760)&(e>.01)
         for b in range(12):

@@ -4,7 +4,7 @@ from kit.motion import dangle
 import numpy as np, math
 from vmoves import *
 from vmoves import _own
-C='assets/cut/cast/'; GY=436.                                       # the ground line in paper units
+C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
 TX=-196.; TH=158.; TW=TH*290/1347                                   # the tower: place, height, width
 sm=lambda t,a,b:(lambda u:u*u*u*(u*(u*6-15)+10))(min(1.,max(0.,(t-a)/(b-a))))
 def ks(t,K):
@@ -19,7 +19,7 @@ def psetup(S):
     d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower.png'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
-    z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,172*k-(1-sm(t,1.9,4.6))*230-sm(t,17.6,20.2)*300
+    z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*230-sm(t,17.6,20.2)*300
 def push(t):
     """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
     return ks(t,[(13.55,0.),(14.15,-30.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
@@ -46,7 +46,7 @@ def fool(S,d,t,p,top,rot,tint):
     elif p<14.4: k=1 if int(round(p*8))%2 else -1; pose=dict(head=20*k,crest=-34*k,torso=9*k,armL=96,armR=-96,foreL=36,foreR=-36,tasA=40*k,tasB=-40*k,earL=30*k,root=(0,-k*3,-3 if k>0 else 0)); f='shock'; fl=True; dy=0
     elif p<15.6: k=1 if int(round(p*4))%2 else -1; pose=dict(head=6*k,crest=-10,torso=3,armL=80,armR=-80,foreL=30,foreR=-30); f='shock'; fl=True; dy=0
     else: pose=add(dict(head=-6,armL=60,armR=-60,foreL=30,foreR=-30,crest=-18),dangle(p,6)); f='worry'; fl=True; dy=0
-    d['fool'].draw(top[0],top[1]+16+dy,H,t=t,pose=pose,face=f,show=('crown',),flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
+    d['fool'].draw(top[0],top[1]+16+dy,H,t=t,pose=pose,face=f,show=('compass',),flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
 def crowd(S,d,t,p,j,tone,tx):
     for i,(n,x,h,fl,ph) in enumerate(CROWD):
         P=d['cast'][n]; q=p+ph*3; near=math.exp(-((x-TX)/420)**2); t0=9.3+.0011*abs(x-650)+ph*.35; face='shock'; k=P.rig.get('up',{}); po=LOOKUP(P,q,ph*6)
@@ -69,4 +69,4 @@ def crowd(S,d,t,p,j,tone,tx):
         S.sprite(S.pp['blob'],x+run,GY+5,w=h*.62,opacity=.38,anchor=(.5,.5)) if 'blob' in S.pp else None
         P.draw(x+run,GY+5+5*math.sin(ph*40),h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.15)
     # one hat does not wait
-    if 9.6<p<14.: u=(p-9.6); S.sprite(d['hats'][0],520-170*u+20*math.sin(u*5),GY-66-60*math.sin(min(3.14,u*1.05))+18*math.sin(u*7),h=17,rot=-u*160,tint=tone(400),shadow=.3,shadow_off=(2,4),shadow_blur=4)
+    if p>9.6: u=min(2.,p-9.6); S.sprite(d['hats'][0],520-150*u,GY-66-70*math.sin(min(3.14,u*1.15))+(8*math.sin(u*9)+52*(u/2)**2),h=17,rot=-u*165-30,tint=tone(400),shadow=.3,shadow_off=(2,4),shadow_blur=4)

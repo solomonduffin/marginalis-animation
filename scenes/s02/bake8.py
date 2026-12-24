@@ -30,7 +30,7 @@ if __name__=='__main__':
       head=dict(poly=q([(110,102),(120,40),(200,-20),(300,-20),(350,40),(350,72),(322,84),(314,112),(298,132),(268,142),(236,136),(212,112),(170,106),(140,102)]),pivot=pt(232,126),parent='torso',z=6,cap=16),
       legL=dict(poly=q([(84,484),(170,478),(172,520),(168,560),(186,630),(192,700),(40,700),(40,600),(84,560)]),pivot=pt(146,494),parent='torso',z=0,cap=30),
       legR=dict(poly=q([(160,478),(258,470),(276,560),(284,650),(360,680),(350,745),(188,745),(192,690),(186,630),(168,560),(172,520)]),pivot=pt(208,494),parent='torso',z=1,cap=36)),
-      extra=dict(hands=dict(img=K+'b_hands.png',pivot=pt(384,140),parent='torso',at=pt(384,140),z=5),beam=dict(img=K+'beam.png',pivot=[640,37],parent='torso',at=pt(384,118),z=4))))
+      extra=dict(hands=dict(img=K+'b_hands.png',pivot=pt(384,140),parent='torso',at=pt(384,140),z=5),beam=dict(img=K+'beam.png',pivot=[400,37],parent='torso',at=pt(384,118),z=4))))
     json.dump(rig,open('scenes/s02/rig4.json','w'),indent=0,default=lambda v:v.item())
     a=grade(src(K+'pig0.png'),(1.05,1.0,.97),.92,1.12,8); a,_=addrim(a,4,6); save(K+'pig.png',a)
     look(sys.argv[1]+'/k8.jpg',K+'builder1.png',K+'b_cap.png',K+'builder2.png',K+'pig.png',H=900)

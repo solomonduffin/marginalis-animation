@@ -243,22 +243,22 @@ def floor_shot(S,t):
     for k in K:
         if p>=k[0]-1e-6: v=k
     _,x,y,r=v; S.camera(); S.points([[x+420,520],[x+300,505]],[[1500,120],[900,60]],[(0,.01,.01,.8),(0,.01,.01,.8)],screen=True)
-    H=2000; a=math.radians(r); hh=H*.86; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,H,t=t,rot=r,face='shock' if p<12.625 else 'worry',swap={'eyes':'up'} if p>=12.625 else None,pose=dict(head=pick(p,[(11.875,18),(12.0,-22),(12.125,14),(12.25,-10),(12.375,24),(12.5,36),(12.625,42)]),crest=pick(p,[(11.875,-24),(12.0,30),(12.125,-16),(12.25,14),(12.5,0)]),earL=pick(p,[(11.875,30),(12.0,-30),(12.25,12),(12.5,0)]),earR=pick(p,[(11.875,-30),(12.0,30),(12.25,-10),(12.5,0)]),thread=pick(p,[(11.875,60),(12.0,-40),(12.25,20),(12.5,4)])),seed=9,tint=(1.0,.80,.56),shadow=.55,shadow_blur=22,shadow_off=(-10,18),rim=.25,screen=True)
+    H=2000; a=math.radians(r); hh=H*.86; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,H,t=t,rot=r,face='shock',swap={'eyes':'up','brows':'sad','mouth':'wobble'} if p>=12.625 else {},pose=dict(head=pick(p,[(11.875,18),(12.0,-22),(12.125,14),(12.25,-10),(12.375,14),(12.5,24),(12.625,27)]),crest=pick(p,[(11.875,-24),(12.0,30),(12.125,-16),(12.25,14),(12.5,0)]),earL=pick(p,[(11.875,30),(12.0,-30),(12.25,12),(12.5,0)]),earR=pick(p,[(11.875,-30),(12.0,30),(12.25,-10),(12.5,0)]),thread=pick(p,[(11.875,60),(12.0,-40),(12.25,20),(12.5,4)])),seed=9,tint=(1.0,.80,.56),shadow=.55,shadow_blur=22,shadow_off=(-10,18),rim=.25,screen=True)
 def stage_back(S,t): stage(S,min(max(t,12.3),12.9))
 def close(S,t):
     """the face"""
     p=step(t); S.camera(x=-150-10*smooth(prog(t,13,17)),y=-60,z=830+60*(t-13)); mad=15.0<=p<15.75; kg=kgold(t)*(.95 if not mad else .62)
     m0,m1,kc,_=scene_set(S,t,blurry=1.9,fpos=(0,0),only_back=True)
-    S.camera(); fl=.0
+    S.camera(zoom=1+.09*smooth(prog(t,13,17)),y=12)
     dim=.62; S.shader('uniform float K; vec4 image(vec2 p){ float d=length(p-vec2(-.05,.0)); return vec4(.02,.012,.01,K*smoothstep(.2,1.9,d)+.18); }',dict(K=.6))
-    night(S,-40,-10,486,.55)
-    ring(S,-40,-10,486+2*sin(t*2),k=(1.25 if not mad else 1.7),px=3.4,z=0)
+    night(S,-40,10,500,.55)
+    ring(S,-40,10,500+2*sin(t*2),k=(1.25 if not mad else 1.7),px=3.4,z=0)
     motes_close(S,t)
     e='orig' if 0 else pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(15.75,'gold'),(16.625,'gold')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'calm')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'smile')])
     cr=pick(p,[(13,14),(13.25,18),(13.75,30),(13.875,34),(14.0,-30),(14.125,-46),(14.25,-36),(14.375,-40),(15.0,-52),(15.75,-38),(16.375,10),(16.5,6),(16.625,-6),(16.75,-28)]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.75,-3)])
-    H=2950; hx,hy=-90,2436; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36)
+    H=3500; hx,hy=-96,2905; tint=(1.12,.90,.62) if not mad else (1.0,.66,.36)
     pose=add(dict(torso=0,head=hd,crest=cr,armL=42,foreL=20,armR=-44,foreR=-66,h_compass=62),{} if mad else dangle(p,.9)); pose['crest']=cr
-    S.fool.draw(hx,hy,H,t=15. if mad else t,pose=pose,swap={'eyes':e,'brows':b,'mouth':mo},parts_fx={'eyes':dict(emit=(1.1 if e.startswith('gold') else 0)*(1.35 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.22,seed=4,show=('compass',))
+    S.fool.draw(hx,hy,H,t=15. if mad else t,pose=pose,swap={'eyes':e,'brows':b,'mouth':mo},parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.22,seed=4,show=('compass',))
     if 16.2<=t<16.54:
         u=(t-16.2)/.333; o=smooth(prog(u,0,.38))*(1-smooth(prog(u,.62,1.))); S.points([[812,-330],[812,-330]],[[1500,1500],[620,620]],[(.22*o,.10*o,.42*o,1),(.35*o,.22*o,.75*o,1)],blend='add'); outsider(S,t*1.7,812,-330,138,open=o)
 def motes_close(S,t):

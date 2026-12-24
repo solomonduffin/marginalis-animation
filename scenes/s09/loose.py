@@ -17,7 +17,8 @@ class Loose:
             q=(t-s.t0-s.when(r['p'])-.55)/1.7
             if q.max()<=0: rs.append(r); continue
             k=np.where(q<=0)[0]
-            if len(k)>2: rs.append(dict(r,p=r['p'][k],g=r['g'][k],w=r['w'][k]))
+            if len(k)>2 and not (len(q)<16 and q.max()>.10): rs.append(dict(r,p=r['p'][k],g=r['g'][k],w=r['w'][k]))
+            if len(q)<16 and q.max()>.10: continue
             m=np.where(q>-.02)[0]
             if len(m)>1 and q.min()<1: fl.append((r,m,q[m]))
         L.rib=rs; return L,fl,u
