@@ -151,7 +151,7 @@ def fore2(S,t,p):
 BOX3=(-760,60,1300,760); H3=(-470,-190,300.)
 RIB=[(-470,-170),(-350,-330),(-120,-410),(150,-370),(340,-250),(520,-150),(800,-150),(1250,-330)]
 def quarrel(S,t):
-    p=step(t); S.hm=None; z=keys(t,[(9.25,1.12),(10.9,1.0),(12.9,1.34)]); S.camera(keys(t,[(9.25,-80),(10.9,0),(12.9,-200)]),keys(t,[(9.25,-45),(10.9,0),(12.9,125)]),0,z); sky(S,0,0,2300,bright=.86)
+    p=step(t); S.hm=None; z=keys(t,[(9.25,1.62),(10.0,1.56),(11.0,1.0),(12.9,1.34)]); S.camera(keys(t,[(9.25,400),(10.0,430),(11.0,0),(12.9,-200)]),keys(t,[(9.25,-150),(10.0,-120),(11.0,0),(12.9,125)]),0,z); sky(S,0,0,2300,bright=.86)
     with S.group(keep=True) as g: rift(S,H3[0],H3[1],H3[2]*1.2)
     if getattr(S,'cpu',0): S.disc(*H3,(.85,.8,1.))
     else: S.hm=tear(S,*H3,t,.9,5,g)
@@ -163,7 +163,6 @@ def quarrel(S,t):
     q=np.array(S.project(H3[0],H3[1])); S.points([q],[[430,430]],(1.02,.97,1.10,.92),screen=True); S.points([q],[[900,900]],(.50,.40,.62,.30),blend='add',screen=True)
     gust(S,t,(H3[0],H3[1]),16,250,1500,64,(-50,150),3.2,8)
     marotte3(S,t,p,L)
-    if p<10.9: near3(S,t,p)
     S.post.update(vig=.40,vcol=(.24,.20,.40),bloom=.42,paper=.28,sat=1.06)
 def near3(S,t,p):
     x=lerp(560,1560,prog(p,9.25,10.75)); S.elephant.draw(x,1010,1240,t=p,pose=dm.beast_walk(p,1.5),flip=False,bright=.46,tint=(.80,.76,1.12),sharp=.9,seed=71)
@@ -197,7 +196,7 @@ def quarrellers(p,t):
     return out[::-1]
 S_=[None]
 def scroll3(S,t,p,L):
-    n=130; hd=keys(p,[(9.25,.46),(10.6,1.0,lambda u:u)]); us=np.linspace(0,hd,n); Pt=np.array([ribpt(u,p) for u in us]); T_=np.gradient(Pt,axis=0); T_/=np.maximum(np.hypot(*T_.T),1e-6)[:,None]; N=np.stack([-T_[:,1],T_[:,0]],1); s=np.r_[0,np.cumsum(np.hypot(*np.diff(Pt,axis=0).T))]
+    n=130; hd=1.0; us=np.linspace(0,hd,n); Pt=np.array([ribpt(u,p) for u in us]); T_=np.gradient(Pt,axis=0); T_/=np.maximum(np.hypot(*T_.T),1e-6)[:,None]; N=np.stack([-T_[:,1],T_[:,0]],1); s=np.r_[0,np.cumsum(np.hypot(*np.diff(Pt,axis=0).T))]
     w=8+76*us**1.35; tw=np.cos(us*13-p*1.6)*.5+.62; tw=np.clip(tw,.12,1.); off=(p-9.25)*170; tex=S.scroll; W_=13210.; sc=196./np.maximum(2*w,1); U=np.cumsum(np.r_[0,np.diff(s)]*sc)/W_; U=U-off*2.2/W_+.30
     g=np.stack([Pt-N*(w*tw)[:,None],Pt,Pt+N*(w*tw)[:,None]],1); uv=np.stack([np.repeat(U[:,None],3,1),np.repeat(np.array([[.01,.5,.99]]),n,0)],-1); sh=.62+.46*np.repeat(tw[:,None],3,1)
     with S.group(keep=True) as k: S.mesh(tex,g,shade=sh,uv=uv)

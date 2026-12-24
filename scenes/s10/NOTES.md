@@ -8,7 +8,7 @@ Rebuild plates in this order: `bake.py sky bar roads`, then `bake2.py` (it needs
 ## Shots
 - 0.0-6.0 `lip`: white-violet opens, shapes swell in the light, the rabbit, the snail cavalry.
 - 6.0-9.25 `band`: the musicians; the bull blows the gold stars off the sky.
-- 9.25-13.0 `quarrel`: angels and demons on one long speech scroll; the Marotte hops the other way.
+- 9.25-13.0 `quarrel`: opens close on an angel pulling a demon by the foot, pulls back (10.0-11.0) to show the whole speech scroll of angels and demons, then moves in on the Marotte hopping the other way.
 - 13.0-17.5 `border`: the hellmouth eats the border vine; the giant snail.
 - 17.5-18.0: the shell, `shell_fill(3600)`, spiral centre at (0,0), rotation 0. s11 starts from exactly this.
 - Cuts at 6.0, 9.25 and 13.0 are hidden behind something huge near the lens (blue shell, boar, violet wing).
@@ -35,7 +35,15 @@ Rebuild plates in this order: `bake.py sky bar roads`, then `bake2.py` (it needs
 - 6.0-9.0 the band, beat 2 per second (bagpipes, cymbal, bells); 7.375 the bull stops and the band bumps up behind him; until 7.875 he breathes in
 - 7.95 THE BLAST; the stars come off; 8.5-8.9 they land and ring on the skin like coins; 8.875 the bull looks at us
 - 8.95-9.57 boar gallops past the lens, centre 9.25
-- 9.25-12.9 quarrelling voices, wings, paper scroll; 10.75-13.0 Marotte hops, wooden tick 2 per second, moving right to left
+- 9.4 angel tugs the demon's foot; 9.25-12.9 quarrelling voices, wings, paper scroll; 10.6 a demon is tipped head over heels; 10.75-13.0 Marotte hops, wooden tick 2 per second, moving right to left
 - 12.5-13.4 violet wing sweeps the lens, centre 13.0
 - 13.25, 13.75, 14.25, 14.75 bites (crunch, leaves); 14.8 gulp; 15.125 it looks at us; 15.375 shock
 - 15.0, 15.6, 16.3 giant snail thuds; 16.1-17.5 push into the spiral; 17.5 hold
+
+## Known weak spots
+- The far figures on the scroll and the road are small and only read as a crowd.
+- The Marotte is small against the busy sky; the camera moves in on it to help.
+- The nose of the boar in the wipe at 9.1 is a low-resolution puppet blown up; it is dark, soft and on screen for a few frames.
+
+## Kit problem
+- docs/cast/drolleries.md says to cut from the live snail to `shell_fill` with `w = height*2.03`. The right ratio is `w = height*1574/1540` (about 1.02), see `HF` in scene.py. With 2.03 the shell jumps to double size.

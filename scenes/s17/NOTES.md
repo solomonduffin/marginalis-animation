@@ -13,7 +13,7 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 - The page is darkest during the hold, so that the uncoloured Fool is the palest thing on it. The warmth returns with the Marotte.
 - The crown catches on the edge of the hole, hesitates, then goes.
 - The camera rests close on the hole, right of centre, so that moving back uncovers the Fool.
-- The first frame corrects for the house grade and measures #E9DDC0.
+- The first frame corrects for the house grade: the page measures (231,219,192) around the dot, 2 levels under #E9DDC0; the corners carry the house vignette (.35), as s16 sets for its own ending.
 - Figures: 8 poses a second. Camera, wind, fibres, dust, light and the soaking colour: smooth.
 
 ## Weak spots

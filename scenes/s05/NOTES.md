@@ -1,8 +1,8 @@
 # s05 MIRACLES (16.0 s)
 
-**Hand-over to s06 (last frame, fixed):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, pose `dict(armL=30,foreL=34,armR=-10,foreR=-14,torso=-2,head=3,crest=6,legL=-2,legR=3)` + dangle, face 'smug', eyes gold (emit .25), show=('crown',), compass in the hand on screen right (h_compass.png at foreL (326,408), turned -8, scale .235): the same as `fool_wide()` of s06 at p=0. He stands on the tub lid (centre 0,196; 210 wide). Behind his head the sun as a plain gold disc, centre (0,-236), radius 231. Horizon of the ground y 262. All others kneel. The Marotte stands at left, about (-740,508).
+**Hand-over to s06 (last frame, fixed; s06 `fool_wide` begins with the same pose):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, seed 4, pose `dict(armL=16,foreL=20,armR=-16,foreR=-30,h_compass=60,legL=-2,legR=3,head=-3,torso=-1.5)` + dangle(p,.7), face 'power' with mouth 'smirk', eyes emit .3, show=('compass','crown'). He stands on the tub lid (centre 0,196; 210 wide). Behind his head the sun as a plain gold disc, centre (0,-236), radius 231. Horizon of the ground y 262. All others kneel. The Marotte stands at left, about (-740,508).
 
-**IN (from s04):** ring centre (0,-40) r 330 at camera (0,-290): the painted sun, asleep, fills it. The Fool hangs in it in the last pose of s04.
+**IN (from s04):** ring centre (0,-40) r 330 at camera (0,-290): the painted sun, asleep, fills it. The Fool floats in it in the shared pose `FLOAT` (kit.motion), feet at y 239 in frame terms, no sway at 0.0; the sway fades in over 0.5 s.
 
 ## What happens, with exact times (sound: audio/cues/s05.json)
 | t | picture |
@@ -38,6 +38,7 @@
 Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, cloud bank, lace, ground, bender, pair, sad man), _log_hut (hut), _temple (chapel), _samson_gate (gate, tree), _golden_calf, _miller (tub), _fire_worship. palace_getty_samson (loggia with spectators). Codex Manesse, manesse_poet_among_birds_flowers (birds). Augsburg Book of Miracles: miracles_sun_rings (sun with face), miracles_gold_ring (rim). House, hills, beams, ladder: s02 plates (Spinola Hours). Puppets: docs/cast.
 
 ## Decisions
+- Director's notes of 21:08 and 21:13: no pose with both arms straight out. Every pose of the Fool is an X or a lean, one arm always higher, legs apart (X1, X2, FLOAT). A cream paper edge, like the villagers', separates him from sky, sun and crowd from 1.1 to 15.8; the sun moves beside him for the bread; a pale cloud stands behind him at the house; the joke with the crown is seen from closer.
 - Deep manna-page blue down to a low horizon; hills only a haze. The first pale version killed every silhouette.
 - Loaves: painted ones from the page, rounded, re-inked with crust and three cuts so that they read as bread, not stones.
 - The sleeping, awake and smiling sun are one painting with redrawn lids and mouth; the halo has no face so that it does not fight with the Fool's.

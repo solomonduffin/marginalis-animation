@@ -7,7 +7,7 @@ DUR=20.; B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s0
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there
-CUTM,CUT1,CUT2=10.25,11.5,15.25
+CUTM,CUT1,CUTP,CUT2=10.25,11.5,15.,15.625
 VP=dict(sky2='sky',far3='far',castle='castle',patmos='patmos')
 def goldline():      # same light as in scene 7
     x=np.arange(64)-31.5; a=np.clip(np.exp(-(x/2.6)**2)+.30*np.exp(-(x/11.)**2),0,1); o=np.zeros((8,64,4),np.uint8); o[...,:3]=(255,196,84); o[...,3]=(a*255).astype(np.uint8)[None]; return o
@@ -15,7 +15,7 @@ def setup(S):
     S.goldline=S.tex(goldline(),'s06gold')
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,K+n+'_rig'))
     S.comp=Puppet(S,'assets/cut/fool/compass'); S.crowd=Crowd(S,FOLK,seed=5)
-    S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.fool=Puppet(S,'assets/cut/fool/motley'); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
+    S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
 def ground(S,x,y,w,h=22,k=.40,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
 def gold(S,a,b,wa,wb,z=VZ,glow=1.5,**k):
     """a ruled gold line from a to b, wa and wb thick"""
@@ -165,29 +165,49 @@ def floor(S,t,p):
             if q<-1: continue
             m=.22 if q<-.5 else -.3 if q<0 else 1.12 if q<.5 else 1.
             X=c*TS; quad(X-TS/2,X+TS/2,k,k+1,abs(m) if m<0 else m,.55 if m<0 or m==.22 else 1.12 if q<.5 else 1.)
+BACK='right'; MARX=(-790,196)
+# One silhouette for each command, struck on the beat and held hard; every one a little stiffer and prouder, until he is a ruler himself. (pose number at 8 a second, pose, compass angle, face, eyes)
+HIP=dict(armR=-50,foreR=95); ACT0=dict(HIP,legL=8,legR=-6)
+ACT=[(7,dict(armL=80,foreL=10,head=2,torso=5),-20,'power','gold'),
+ (8,dict(armL=30,foreL=70,head=9,torso=12,legL=-4,legR=-8),150,'delight','gold'),
+ (10,dict(armL=80,foreL=2,head=-5,torso=-19,legL=27,shinL=-6,legR=-20),-62,'power','gold'),(11,dict(armL=78,foreL=4,head=-3,torso=-16,legL=24,shinL=-6,legR=-18),-62,'power','gold'),      # 1.25 points with his whole body
+ (15,dict(armL=26,foreL=30,head=10,torso=-7,legL=14,legR=-10),-4,'delight','gold'),(16,dict(armL=24,foreL=34,head=-6,torso=-2,legL=12,legR=-8),-2,'happy','gold'),      # 1.875 stamps; the river jumps
+ (18,dict(armL=34,foreL=62,head=13,torso=14,legL=12,legR=-6),160,'smug','half'),      # leans back and judges it
+ (20,dict(armL=20,foreL=36,head=11,torso=-8,legL=16,legR=-10),0,'delight','gold'),(21,dict(armL=20,foreL=40,head=-7,torso=0,legL=12,legR=-8),4,'delight','gold'),      # 2.5 stamps
+ (23,dict(armL=30,foreL=60,head=6,torso=9,legL=46,shinL=-60,legR=-4),120,'power','gold'),
+ (25,dict(armL=74,foreL=4,armR=-134,foreR=-62,head=-4,torso=-15,legL=29,shinL=-10,legR=-24),-62,'power','gold'),(26,dict(armL=72,foreL=6,armR=-130,foreR=-60,head=-2,torso=-12,legL=26,shinL=-10,legR=-22),-62,'power','gold'),      # 3.125 the fencer
+ (30,dict(armL=46,foreL=10,head=11,torso=-6),-30,'happy','gold'),(32,dict(armL=118,foreL=34,head=-8,torso=4),170,'delight','gold'),(33,dict(armL=46,foreL=10,head=11,torso=-6),-30,'happy','gold'),(34,dict(armL=118,foreL=34,head=-8,torso=5),172,'delight','gold'),      # 3.75 conducts the trees
+ (35,dict(armL=58,foreL=6,head=9,torso=-2,legL=5,legR=-5),-40,'happy','gold'),(37,dict(armL=136,foreL=24,head=-9,torso=6,legL=5,legR=-5),176,'delight','gold'),(38,dict(armL=58,foreL=6,head=9,torso=-1,legL=5,legR=-5),-40,'happy','gold'),(39,dict(armL=136,foreL=24,head=-9,torso=6,legL=5,legR=-5),178,'delight','gold'),
+ (40,dict(armL=66,foreL=2,head=6,torso=0,legL=3,legR=-3),-50,'smug','gold'),(42,dict(armL=30,foreL=66,head=6,torso=13,legL=40,shinL=-52,legR=-4),150,'power','gold'),
+ (45,dict(armL=64,foreL=-4,head=-4,torso=-23,legL=33,shinL=-26,legR=-22),-40,'power','gold'),(46,dict(armL=62,foreL=-4,head=-2,torso=-20,legL=30,shinL=-24,legR=-20),-40,'power','gold'),      # 5.625 deep, down at the fields
+ (50,dict(armL=26,foreL=104,head=6,torso=1,legL=4,legR=-4),200,'smug','gold'),(51,dict(armL=26,foreL=100,head=-7,torso=6,legL=4,legR=-4),196,'smug','gold'),      # 6.25 compass on the shoulder, chest out
+ (55,dict(armL=26,foreL=104,head=8,torso=3,legL=3,legR=-3),200,'smug','gold'),(56,dict(armL=26,foreL=100,head=-10,torso=7,legL=3,legR=-3),196,'smug','closed'),
+ (58,dict(armL=172,foreL=0,armR=24,foreR=8,head=0,torso=0,legL=0,legR=0),180,'power','gold'),
+ (60,dict(armL=84,foreL=0,armR=24,foreR=8,head=2,torso=-3,legL=-1,legR=1),-70,'power','gold'),(61,dict(armL=82,foreL=0,armR=24,foreR=8,head=0,torso=0,legL=-1,legR=1),-68,'power','gold'),      # 7.5 a signpost
+ (65,dict(armL=6,foreL=-4,armR=24,foreR=8,head=5,torso=0,legL=-2,legR=2),-8,'smug','gold'),(66,dict(armL=6,foreL=-4,armR=24,foreR=8,head=-6,torso=2,legL=-2,legR=2),-8,'smug','gold'),      # 8.125 heels together
+ (67,dict(armL=6,foreL=-4,armR=24,foreR=8,head=-3,torso=2,legL=-2,legR=2),-8,'smug',BACK),(68,dict(armL=6,foreL=-4,armR=24,foreR=8,head=13,torso=2,legL=-2,legR=2),-8,'smug',BACK),(69,dict(armL=6,foreL=-4,armR=24,foreR=8,head=-5,torso=2,legL=-2,legR=2),-8,'smug',BACK),      # a small smug nod to the Marotte behind him
+ (70,dict(armL=18,foreL=112,armR=24,foreR=8,head=3,torso=0,legL=-2,legR=2),180,'power','gold'),(71,dict(armL=18,foreL=110,armR=24,foreR=8,head=-6,torso=2,legL=-2,legR=2),180,'power','gold'),      # 8.75 presents the compass
+ (75,dict(armL=142,foreL=0,armR=-142,foreR=0,head=0,torso=0,legL=-2,legR=2),180,'concentrate','tight')]
+def marotte_hill(S,t,p):
+    """stands in the grass behind him, as it stood at the end of scene 5, and does not nod back"""
+    i=int(round(p*8)); f=[q for q in((0,'curious'),(15,'shock'),(18,'worry'),(30,'curious'),(45,'worry'),(67,'curious'),(70,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
+    x,y=MARX; b=1.5*sin(p*2.1); lean=-10 if 67<=i<75 else 6 if i in(10,25,45,60) else 9; k=3 if i in(15,20,25,65,70) else 0; ground(S,x+4,y+2,90,12,.4)
+    S.mar.draw(x,y,205,t=t,pose=dict(root=(lean+b,0,-k),head=-lean*.7+(6 if 70<=i<75 else 0),earL=-10+4*b,earR=10-4*b,crest=-14 if 70<=i<75 else 5*b),face=f,seed=12,shadow=.42,shadow_blur=8,shadow_off=(4,7))
 def fool_wide(S,t,p):
     x,y,h=-560,180,520; i=int(round(p*8)); d=dangle(t); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8)); s=.235; HC='assets/cut/fool/motley/h_compass.png'
     if i>5: ground(S,x-6,y+2,210,20,.45)
-    if i<4:         # exactly as scene 5 left him, compass in the far hand; then a wink of preparation
-        a=dict(armL=16,foreL=20,armR=-16,foreR=-30,h_compass=60,legL=-2,legR=3,head=-3,torso=-1.5) if i<2 else dict(armL=30,foreL=34,armR=8,foreR=-4,h_compass=60,legL=-2,legR=3,head=6,torso=3,crest=10)
-        S.fool.draw(x,y,h,t=t,pose=add(a,dangle(16.+p,.7)),face='power',swap={'mouth':'smirk'} if i<2 else None,show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)},**FX); return None
-    if i<7:         # he throws it over his own head
-        a=(dict(armR=-120,foreR=-20,armL=40,foreL=30,head=-10,torso=-6),dict(armR=-96,foreR=-10,armL=60,foreL=14,head=-14,torso=-3),dict(armR=-40,foreR=-14,armL=92,foreL=4,head=-9,torso=2))[i-4]; S.fool.draw(x,y,h,t=t,pose=add(a,d),face='delight',swap={'eyes':'up'},show=('crown',),**FX)
-        qx,qy,r=((-190,-450,-150),(0,-580,60),(180,-440,210))[i-4]; S.sprite(HC,x+qx,y+qy-60,scale=s,rot=r,shadow=.35,shadow_blur=10,shadow_off=(6,10),bright=1.1); return None
-    beat=int(round((p%B)*8)); k=beat<1; look=0.; fc='smug'; ph=None; ca=0
-    rul=any(a<=p<b for a,b in((1.25,1.875),(3.125,3.75),(5.625,6.25),(7.5,8.125)))
-    if i==7: a=dict(armL=80,foreL=10,head=2,torso=5); ang=-20; fc='power'
-    elif rul: q=int(round((p-max(v for v in(1.25,3.125,5.625,7.5) if v<=p+1e-6))*8)); a=dict(armL=(50,66,74,78,80)[min(q,4)],foreL=6,torso=(-5,1,4,5,5)[min(q,4)],head=(4,-3,-5,-6,-6)[min(q,4)],crest=-8); ang=-62; fc='power'
-    elif p<1.25: a=dict(armL=36,foreL=40,torso=-3,head=4); ang=-20
-    elif p<3.125: a=dict(armL=58 if k else 40,foreL=18,head=5 if k else -2,torso=2 if k else -1); ang=-30; fc='smug'
-    elif p<5.625: u=int(round((p-3.75)*8))%5; dn=u in(0,2,3); a=dict(armL=48 if dn else 82,foreL=26 if dn else 8,head=5 if dn else -4,torso=3 if dn else -2,crest=-10 if dn else 12); ang=-10 if dn else -50; fc='happy'
-    elif p<7.5: u=int(round((p-6.25)*8)); a=dict(armL=64+10*sin(p*10),foreL=16+8*sin(p*10+1),head=3*(-1)**(u//2),torso=1); ang=-34; fc='delight'
-    elif p<9.375: a=dict(armL=44 if k else 70,foreL=24 if k else 10,head=7 if k else -3,torso=5 if k else 0,root=(0,0,0 if k else -3)); ang=-8 if k else -40; fc='power'
-    elif p<10.625: u=(p-9.375)/1.25; a=dict(armL=72+2*(i%2),foreL=10,head=10+1.5*(i%2),torso=8+4*u,armR=-34,crest=-14); ang=-58+3*(i%2); fc='concentrate'
-    elif p<10.875: a=dict(armL=30,foreL=30,head=-8,torso=-7,armR=-40,crest=22,root=(0,0,-14 if i==85 else -6)); ang=-14; fc='shock'
-    else: a=dict(armL=26,foreL=36,head=3,torso=-2,crest=6); ang=-8; fc='smug'
-    a={'armR':-24,'foreR':-58,**a}; dy=0
-    M=S.fool.draw(x,y,h,t=t,pose=add(a,d),face=fc,swap={'eyes':'gold'} if fc!='concentrate' else None,show=('crown',),parts_fx={'eyes':dict(emit=.2)},**FX)
+    def comp(M,ang): hx,hy=S.fool.point(M,'foreL',326,408); S.sprite_m(HC,mat(hx,hy,ang,s,s,386,62),shadow=.35,shadow_blur=8,shadow_off=(5,7),bright=1.1)
+    if i<4:         # exactly as scene 5 left him; then a wink of preparation
+        br=1.2*sin((16.+p)*1.6); ground(S,x,y+2,130,18,.5)
+        a=dict(armL=30,foreL=34,armR=-10,foreR=-14,h_compass=60,legL=-2,legR=3,head=3+br*.5,torso=-2+br,crest=6) if i<2 else dict(armL=14,foreL=26,armR=-20,foreR=-40,h_compass=60,legL=-2,legR=3,head=8,torso=4,crest=12)
+        M=S.fool.draw(x,y,h,t=t,pose=add(a,dangle(16.+p,.7)),face='smug',swap={'eyes':'gold'},show=('crown',),parts_fx={'eyes':dict(emit=.2)},**FX); comp(M,-8 if i<2 else 4); return None
+    if i<7:         # he throws it up, one whole turn, and catches it without looking
+        a=(dict(armL=98,foreL=8,head=-10,torso=-6),dict(armL=76,foreL=12,head=-14,torso=-3),dict(armL=70,foreL=16,head=-9,torso=2))[i-4]; S.fool.draw(x,y,h,t=t,pose=add({**HIP,**a},d),face='delight',swap={'eyes':'up'},show=('crown',),**FX)
+        qx,qy,r=((214,-560,-100),(232,-612,-205),(226,-520,-310))[i-4]; S.sprite(HC,x+qx,y+qy-20,scale=s,rot=r,shadow=.35,shadow_blur=10,shadow_off=(6,10),bright=1.1); return None
+    rul=any(a<=p<b for a,b in((1.25,1.875),(3.125,3.75),(5.625,6.25),(7.5,8.125))); dy=0
+    n=max(j for j,q in enumerate(ACT) if q[0]<=i); i_,a,ang,fc,ey=ACT[n]; a={**ACT0,**a}
+    if i>=75: u=clamp((i-75)/6); a={**a,'armL':lerp(142,176,u),'armR':lerp(-142,-176,u),'root':(0,0,-14*u)}; ang=180+(2 if i%2 else -2)*(1-u)      # he grows as narrow and as straight as the house
+    M=S.fool.draw(x,y,h,t=t,pose=add(a,d),face=fc,swap={'eyes':ey},show=('crown',),parts_fx={'eyes':dict(emit=.2)},**FX)
     hx,hy=S.fool.point(M,'foreL',326,408); m=mat(hx,hy,ang,s,s,386,62); S.sprite_m(HC,m,shadow=.35,shadow_blur=8,shadow_off=(5,7),bright=1.1,emit=.12 if rul else 0)
     tip=m@np.array([870,1165,1.]); return tip[:2]
 def front(p,t0,t1): return clamp((p-t0)/(t1-t0))
@@ -205,11 +225,11 @@ def rules(S,t,p):
             u=front(t,5.7+.05*j,6.0+.05*j); a=1-ramp(t,6.25,6.55)
             if u>0: x,y,s=gp(0,k); gold(S,(-1100,y),(lerp(-1100,1100,u),y),6*s,6*s,glow=1.6,opacity=a)
     if 7.5<=t<8.5:
-        u=front(t,7.5,8.125); a=1-ramp(t,8.125,8.5); gold(S,(-1100,-74),(lerp(-1100,1100,u),-74),6,6,glow=1.8,opacity=a); out=np.array([lerp(-1100,1100,u),-74.]) if u<1 else out
+        u=front(t,7.5,8.125); a=1-ramp(t,8.125,8.5); gold(S,(-1100,-74),(lerp(-1100,1100,u),-74),6,6,glow=1.8,opacity=a); out=np.array([lerp(-1100,1100,u),-74.]) if u<1 and lerp(-1100,1100,u)>-240 else out
     return out
 RISE={5:760,6:420,7:170,8:36,9:-20}
 def flatdrop(p,front):
-    i=int(round(p*8)); return (0,0,-10,14,150,430,1300)[min(6,i)] if front else (0,-14,26,150,390,760,1300)[min(6,i)]
+    i=int(round(p*8)); return (0,0,-10,14,150,430,1300)[min(6,i)] if front else (0,-8,26,150,390,760,1300)[min(6,i)]
 def wide(S,t):
     p=step(t); cx=keys(t,[(.5,-560),(1.25,-60),(1.6,0),(11.25,0)]); zm=1+.0035*max(0,t-1.6); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
     med=t>=CUTM; cy=0.
@@ -232,8 +252,9 @@ def wide(S,t):
     for i in range(34):
         x=-960+r.rand()*820; top=190+max(0,(x+400))*.75; y=top+16+r.rand()*300; S.sprite(P2+valley.FL[int(r.randint(20))]+'.png',x,y,scale=.24+.0008*(y-180),anchor=(.5,1),flip=r.rand()<.5,rot=r.uniform(-8,8))
     if i8<6:      # the village was only painted cloth
-        d=flatdrop(p,0); r=(0,.5,-.8,1.4,2.2,3.)[i8]; S.sprite(P6+'flat_back.png',-560,d,w=1940,rot=r,shadow=.6,shadow_blur=30,shadow_off=(0,-14)); bx,by=-560+math.radians(r)*545*1.01,d-545; S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=r,shadow=.5) if i8>=2 else None
+        d=flatdrop(p,0); r=(0,0,-.8,1.4,2.2,3.)[i8]; fw=(1920,1956)[i8] if i8<2 else 2010; fh=fw*9/32; S.sprite(P6+'flat_back.png',-560,d,w=fw,rot=r,shadow=.6,shadow_blur=30,shadow_off=(0,-14)); bx,by=-560+math.radians(r)*fh*1.01,d-fh; S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=r,shadow=.5) if i8>=2 else None
         S.sprite(P6+'flat_tub.png',-560,flatdrop(p,1),w=1920)
+    if p>=.75: marotte_hill(S,t,p)
     tip=fool_wide(S,t,p)
     if i8<6: S.sprite(P6+'flat_front.png',-560,flatdrop(p,1),w=1920)
     if tip2 is not None and tip is not None:
@@ -268,26 +289,26 @@ def person(S,n,x,tb,t,p):
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
-    if n=='painter' and p>=14.25:      # the smile is painted on. This is not
-        v=clamp((p-14.25)/.875); S.sprite_m(C+'tear.png',M['head']@mat(lerp(440,424,v),lerp(386,470,v**1.4),6,.62*min(1,.5+2*v),.62*min(1,.5+2*v),30,45),shadow=.25,shadow_blur=3,shadow_off=(2,3))
+    if n=='painter' and p>=14.5:      # the smile is painted on. This is not
+        v=clamp((p-14.875)/.625); S.sprite_m(C+'tear.png',M['head']@mat(lerp(440,424,v),lerp(384,474,v**1.3),6,.62*min(1,.5+4*(p-14.5)),.62*min(1,.5+4*(p-14.5)),30,45),shadow=.25,shadow_blur=3,shadow_off=(2,3))
     hp,(kx,ky)=hatpos(u)
     if hp is not None:
         hx,hy,sc,rot=SEAT[n]; g=M['head']@mat(hx,hy,rot,sc*kx,sc*ky,174,180); g=g.copy(); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,shadow=.4,shadow_blur=8,rim=.3)
     return M
 TF=[13.125+.13*(1-.95**i)/.05 for i in range(28)]
 def easel(S,t,p,x):
-    s=.2436; ex,ey=x+10,FY-2096*s; ground(S,x+165,FY+6,220,18,.45); S.sprite(K2+'easel_4.png',ex,ey,scale=s,anchor=(0,0),shadow=.42,shadow_blur=10,shadow_off=(6,8))
+    s=.2436; ex,ey=x+10,FY-2096*s; ground(S,x+165,FY+6,220,18,.45); S.sprite(C+'easel.png',ex,ey,scale=s,anchor=(0,0),shadow=.42,shadow_blur=10,shadow_off=(6,8))
     if p>=13.: 
-        q=np.array([[[622,146],[1254,150]],[[56,1030],[652,1362]]],float)*s+[ex,ey]; m=.22 if p<13.125 else 1.; c=q.mean((0,1)); q=c+(q-c)*[m,1]; q=q if m<1 or p>=13.25 else c+(q-c)*1.07; S.mesh(C+'port0.png',q,np.full((2,2),.6 if m<1 else 1.02))
+        q=np.array([[[622,146],[1254,150]],[[56,1030],[652,1362]]],float)*s+[ex,ey]; m=.22 if p<13.125 else 1.; c=q.mean((0,1)); q=c+(q-c)*[m,1]; q=q if m<1 or p>=13.25 else c+(q-c)*1.07; S.mesh(C+('port0.png' if p<15.25 else 'portl.png'),q,np.full((2,2),.6 if m<1 else 1.02))
 def canvases(S,t,p):
     w=190; h=w*680/528; 
     for j in range(40):
-        col,row=9-j//4,j%4; row=row if col%2 else 3-row; tj=math.floor(TF[int(j*28/40)]*8*.98+.02*13.125*8+1e-3)/8; i=int(round((p-tj)*8)); x,y=-868+193*col,-414+248*row; r=rnds(-.7,.7,j,'r')
+        col,row=9-j//4,j%4; row=row if col%2 else 3-row; tj=math.floor(TF[int(j*28/40)]*8*.87+.13*13.125*8+1e-3)/8; i=int(round((p-tj)*8)); x,y=-868+193*col,-414+248*row; r=rnds(-.7,.7,j,'r')
         if i<-2: continue
         if i<0: x+=(820,330)[i+2]; r=(13,7)[i+2]
         if i==0: r=-3; x-=7
-        if j==21 and i>=0: r=6.5 if p<14.75 else -1.5 if p<14.875 else 0       # one hangs crooked. Not for long
-        S.sprite(C+'port0.png',x,y,w=w,rot=r,shadow=.5,shadow_blur=9,shadow_off=(5,8),bright=rnds(.93,1.05,j,'b'),sat=rnds(.9,1.05,j,'s'))
+        if j==21 and i>=0: r=6.5 if p<14.625 else -1.5 if p<14.75 else 0       # one hangs crooked. Not for long
+        S.sprite(C+('port0.png' if p<15.25 else 'portr.png' if x<540 else 'portl.png'),x,y,w=w,rot=r,shadow=.5,shadow_blur=9,shadow_off=(5,8),bright=rnds(.93,1.05,j,'b'),sat=rnds(.9,1.05,j,'s'))
 def citizens(S,t,p):
     L=[]; tb=12.5; u=p-tb; i=int(math.floor(u*8+1e-4))
     for k in (3.5,2.5,1.5):
@@ -309,7 +330,10 @@ def bgrow(S,z=700):
         x,y,s=gq(PT/2+42,k); q=344*330/236*s/dict(row_a=210,row_b=180,row_c=150)[n]
         for sg in(1,-1): S.sprite(P6+n+'.png',sg*x,y+12*q,scale=q,anchor=(0,1),flip=sg<0,shadow=.3,shadow_blur=7,shadow_off=(0,5))
 def parade(S,t):
-    p=step(t); S.camera(zoom=1.+.012*(t-CUT1)); bgrow(S); citizens(S,t,p); canvases(S,t,p)
+    p=step(t)
+    if t<CUTP: S.camera(zoom=1.+.012*(t-CUT1))
+    else: u=(t-CUTP)/(CUT2-CUTP); S.camera(x=588,y=92,zoom=2.55+.10*u)      # silence. Only her, and him, and him, and him
+    bgrow(S); citizens(S,t,p); canvases(S,t,p)
     for n,c,tb in FRONT:
         x=gq(c*PT,.55)[0]
         if n=='painter': easel(S,t,p,x-6)
@@ -337,7 +361,7 @@ def close(S,t):
     glowp=np.array([[0,20.],[0,FB]]); S.points(glowp,[[1500,1150],[1100,300]],[(.30,.22,.10,0.),(.34,.26,.12,0.)],blend='add')
     # how crooked
     BEND=[(15.375,1.),(16.75,1.),(16.875,.72),(17.,.80),(17.125,.45),(17.25,.52),(17.375,.10),(17.4375,0.)]
-    g=[0,0,.16,.30,.46,.60,.74,.88,1.04,1.][min(9,max(0,int(math.floor((p-15.125)*8))))]; bend=1.
+    g=[0,0,0,0,.16,.38,.64,.88,1.04,1.][min(9,max(0,int(math.floor((p-15.125)*8))))]; bend=1.
     for a,b in BEND:
         if p>=a: bend=b
     sway=0 if p>=16.7 or g<1 else .07*sin((p-16.1)*7); snap=p>=17.5; LEN=620
@@ -377,7 +401,8 @@ def close(S,t):
         u=ease_io((t-18.125)/1.35,2.2); d=ease_io((t-18.4)/.9,2); y0=stem(LEN,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-19.1)/.75); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=1-q)
         if ya-yb>2: S.sprite(S.goldline,0,(ya+yb)/2,w=63,sy=(ya-yb)/(8*63/64),anchor=(.5,.5),opacity=.55+.45*q,emit=.8*q,blend='add')      # the line as scene 7 begins with it
 def draw(S,t):
-    k=smooth((t-2)/9); S.post.update(paper=.28,vig=.26,sat=1.07,contrast=1.05,expo=1.05,gain=(1+.035*k,1.,1-.10*k))
+    k=smooth((t-2)/9); j=smooth((t-.2)/1.4)      # j: from scene 5's print to this one
+    S.post.update(paper=lerp(.34,.28,j),vig=lerp(.32,.26,j),sat=lerp(1.06,1.07,j),contrast=lerp(1.11,1.05,j),expo=lerp(1.,1.05,j),bloom=lerp(.35,.55,j),gain=(1+.035*k,1.,1-.10*k))
     if t<CUT1: wide(S,t)
     elif t<CUT2: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)
     else: S.post.update(gain=(1.04,.98,.90),expo=1.05,vig=.50*(1-smooth((t-18.4)/1.3))+.05,paper=.30*(1-.8*smooth((t-18.4)/1.3))); close(S,t)

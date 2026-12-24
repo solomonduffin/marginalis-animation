@@ -18,7 +18,7 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - The hands of the Looker are solved so that the real fingertip touches the real tower (`chk.py` prints the distance).
 - In the joke the background loses its inks (haze closes in), so that the face, the finger and the tower are alone.
 - The far gods look at the little tower too.
-- The world drains to blue and dissolves behind the pale sphere; the last frame holds the sphere and an empty blue sky only.
+- The world drains to blue and dissolves behind the pale sphere; the last frame holds the sphere and an empty blue sky only. From 18.8 that sky settles into the colours scene 15 opens with (measured on its preview of 20:37; `calm` in `sky.glsl`). If the opening sky of s15 changes, change k0-k4 there.
 
 ## Sound cues (seconds in the scene)
 - 0.00 cut on the sun (held still until 0.7), then the view draws back 0.5-5.2: one endless low note, wind from below.
@@ -31,10 +31,11 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - 11.25-13.0 the long look: near silence, one held breath. 11.65-11.92 a slow blink (two stone clicks). 11.6-12.5 the head tilts.
 - 11.5-13.05 the finger comes in, slowly, and stops. 13.05-13.35 pause, silence.
 - 13.55-14.15 the push: a small dry scrape of the paper tower. 13.5-14.45 the Fool's bells, frantic.
-- 14.35-14.85 a satisfied blink. 14.3-15.0 the head tilts the other way. 14.2-16.1 the finger leaves.
+- 14.35-14.85 a satisfied blink. 14.3-15.0 the head tilts the other way. 14.2-15.1 the finger leaves and sinks out of sight.
 - 15.1-17.4 it rises again, wind. 15.2-17.3 murmur of the crowd.
 - 17.1-20.35 the pale sphere rises, 17.2-20.3 all colour turns blue: everything fades to one high, cold tone. 20.35 it stops in the centre. Silence until 21.0.
 
 ## Weak spots
 - From 0 to 1.5 s little moves apart from the great arm; it is meant as a held picture after the cut.
+- At 9.5-10 and 15-16.5 the great arm of the Looker still travels fast for something so heavy.
 - The faces of the crowd are only about 12 pixels high in the wide view.

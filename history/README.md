@@ -649,3 +649,147 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:16  film.** Every join of the film so far: how one scene becomes the next.
 
 ![](film/2116_joins.jpg)
+
+**21:16  s02.** s02: final version 4
+
+[watch the clip](s02/2116_final.mp4)
+
+**21:16  s12.** s12: the flight now enters the breast at the side of the heart, between the faces, instead of dissolving into stars
+
+![](s12/2116_fly.jpg)
+
+**21:17  s07.** s07: final version 2
+
+[watch the clip](s07/2117_final.mp4)
+
+**21:17  s14.** s14: preview version 4
+
+[watch the clip](s14/2117_preview.mp4)
+
+**21:18  s02.** s02: final version 5
+
+[watch the clip](s02/2118_final.mp4)
+
+**21:18  s08.** s08 final: daylight turns to red in the fall, 339 windows, the leaf slows over his face
+
+[watch the clip](s08/2118_s08.mp4)
+
+**21:19  s08.** s08: the colossus passes, every eye follows
+
+![](s08/2119_s08_colossus.jpg)
+
+**21:19  s13.** s13: final version 5
+
+[watch the clip](s13/2119_final.mp4)
+
+**21:20  s18.** s18: preview version 1
+
+[watch the clip](s18/2120_preview.mp4)
+
+**21:20  s02.** s02: final version 6
+
+[watch the clip](s02/2120_final.mp4)
+
+**21:21  s17.** s17: final version 5
+
+[watch the clip](s17/2121_final.mp4)
+
+**21:21  s02.** s02 round 2: the Fool gets a drawn seat, bent knees and a farm behind him
+
+![](s02/2121_seat.jpg)
+
+**21:22  s04.** s04: final version 5
+
+[watch the clip](s04/2122_final.mp4)
+
+**21:22  s17.** s17 the hold, final drape: the cock's head hangs clear of the hood, nothing moves but fibres and light
+
+![](s17/2122_h_13.000.jpg)
+
+**21:23  s04.** The children's game after moving the camera in: they reach for him while he is not looking
+
+![](s04/2123_s04_4.25.jpg)
+
+**21:25  s16.** s16: preview version 2
+
+[watch the clip](s16/2125_preview.mp4)
+
+**21:25  s16.** Scene 16, second whole preview: he turns away to look at the Compass, gives it back, and everything drains into one full stop
+
+![](s16/2125_f2.jpg)
+
+**21:25  s09.** s09: the rips get lifted, shaded lips so they read as torn skin and not as lightning
+
+![](s09/2125_k_18.20.jpg)
+
+**21:26  s10.** s10: final version 2
+
+[watch the clip](s10/2126_final.mp4)
+
+**21:28  s05.** s05: final version 3
+
+[watch the clip](s05/2128_final.mp4)
+
+**21:28  s01.** s01: final version 1
+
+[watch the clip](s01/2128_final.mp4)
+
+**21:28  s05.** s05 miracles final, deeper blue, 6.5 s
+
+![](s05/2128_F6.5.jpg)
+
+**21:28  s05.** s05 miracles final, deeper blue, 14.3 s
+
+![](s05/2128_F14.3.jpg)
+
+**21:30  s12.** s12: final version 3
+
+[watch the clip](s12/2130_final.mp4)
+
+**21:31  s07.** s07: final version 3
+
+[watch the clip](s07/2131_final.mp4)
+
+**21:31  s03.** The second no. The Marotte turns its head for real now, the shadow falls the right way
+
+![](s03/2131_f72.jpg)
+
+**21:32  s07.** The tenderness, moved in close: four poses before the hand opens
+
+![](s07/2132_s07_14.90.jpg)
+
+**21:32  s07.** New staging: a gold cloud passes and its edge uncovers the Fool
+
+![](s07/2132_s07_10.60.jpg)
+
+**21:32  s06.** s06: final version 3
+
+[watch the clip](s06/2132_final.mp4)
+
+**21:33  s14.** s14: final version 5
+
+[watch the clip](s14/2133_final.mp4)
+
+**21:33  s18.** s18: the whole page finished for the first time, everybody has moved into the border
+
+![](s18/2133_s18_27.90.jpg)
+
+**21:33  s18.** s18: the valley paints itself back in, broad strokes over the pen drawing
+
+![](s18/2133_s18_22.40.jpg)
+
+**21:34  s17.** s17: final version 6
+
+[watch the clip](s17/2134_final.mp4)
+
+**21:34  s04.** s04: final version 6
+
+[watch the clip](s04/2134_final.mp4)
+
+**21:35  s17.** s17 final render, last frame, as handed to s18
+
+![](s17/2135_s17_last.jpg)
+
+**21:36  film.** Ten moments from the first finished scenes, just before the blind critics see them.
+
+![](film/2136_k.jpg)

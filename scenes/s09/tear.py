@@ -47,9 +47,9 @@ void main(){ vec4 c=pagetex(p); if(c.a<.02) discard; vec3 col=c.rgb/max(c.a,1e-3
  float fo=exp(-max(r-R0_,0.)/420.); x+=iris(an,r)*rift*col*fo*.42*sh; o=vec4(x*c.a,c.a); }'''.replace('R0_','1000.')
 FPE='''#version 430
 '''+LIB+LIGHT+'''
-in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float seed;
+in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float seed; uniform float camz;
 void main(){ float m=vnoise(p*.36+seed); float n=fbm(p*.05+seed); float d=E.x-3.+(n-.5)*13.+(m-.5)*5.; float hair=vnoise(vec2(length(p)*.55,seed*7.))*vnoise(vec2(length(p)*1.9,seed*3.)); if(d<0.&&E.x>hair*9.-2.) discard;
- vec3 nn=normalize(N); bool front=nn.z>.16; vec4 c=pagetex(p); vec3 col; float tr;
+ vec3 nn=normalize(N); bool front=dot(nn,normalize(vec3(-W.xy,camz-W.z)))>.05; vec4 c=pagetex(p); vec3 col; float tr;
  vec3 v=vellum(p*1.4+seed*90.); v*=.90+.16*fbm(p*vec2(.03,.012)+seed); 
  if(front){ col=c.rgb/max(c.a,1e-3); tr=.35; } else { col=v*vec3(1.02,.98,.93); vec3 g=c.rgb; float ink=dot(g,vec3(.3,.6,.1)); col*=mix(.86,1.,smoothstep(.0,.6,ink)); tr=1.; }
  float band=smoothstep(13.+8.*m,2.,d); col=mix(col,v*1.12,band); if(!front) nn=-nn; vec3 x=lit(col,nn,W,tr,1.); float ed=exp(-max(d,0.)/7.); x+=iris(atan(-W.x,W.y),length(W.xy))*rift*ed*.40; o=vec4(x,1.); }'''
@@ -117,7 +117,7 @@ class Tear:
         for k in range(4): a,b=s.q[k%2],s.q[1-k%2]; b.use(); a.color_attachments[0].use(0); s.blur['tex']=0; s.blur['dir']=((1/480*(1+k//2),0.) if k%2==0 else (0.,1/270*(1+k//2))); s.va['blur'].render(moderngl.TRIANGLE_STRIP)
         s.fbo.use(); s.fbo.clear(0,0,0,0,depth=1.); c.enable(moderngl.DEPTH_TEST); page['tex'].use(0); s.vel.use(1); s.q[0].color_attachments[0].use(2)
         p=s.g; h=s.heights(p,st['buck'],t) if st['buck']>0 else np.zeros(p.shape[:2]); xy=s.pull(p,st['buck']); P=np.concatenate([xy,h[...,None]],-1); s.draw_mesh(s.sheet,P,p,s.normals(P),np.zeros((*p.shape[:2],2)),cam,idx=s.gi,page=0,vel=1,shadow=2,**U)
-        for i,(P,rest,E) in pet: n=s.normals(P); n=-n if np.median(n[-4:,:,2])<0 else n; s.draw_mesh(s.petal_,P,rest,n,E,cam,page=0,vel=1,shadow=2,seed=float(i)*1.7,**U)
+        for i,(P,rest,E) in pet: n=s.normals(P); n=-n if np.median(n[-4:,:,2])<0 else n; s.draw_mesh(s.petal_,P,rest,n,E,cam,page=0,vel=1,shadow=2,seed=float(i)*1.7,camz=2600./cam[2],**U)
         c.disable(moderngl.DEPTH_TEST)
         s.col.build_mipmaps(); L['tex'].build_mipmaps(); f=s.r[0]; f.use(); L['tex'].use(0); s.col.use(1); s.bri['li']=0; s.bri['pa']=1; s.va['bri'].render(moderngl.TRIANGLE_STRIP); cs=(((C[0]-cam[0])*cam[2]+cam[3][0])/1920+.5,.5-((C[1]-cam[1])*cam[2]+cam[3][1])/1080)
         for k in range(2): a,b=s.r[k%2],s.r[1-k%2]; b.use(); a.color_attachments[0].use(0); s.rays['tex']=0; s.rays['c']=cs; s.rays['len']=.62 if k==0 else .16; s.va['rays'].render(moderngl.TRIANGLE_STRIP)

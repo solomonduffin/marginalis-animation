@@ -14,14 +14,19 @@ _dn=f'scenes/{o.sid}/DIRECTOR.md'
 if os.path.exists(_dn): print(f'--- note from the director, {_dn} ---\n'+open(_dn,encoding='utf-8').read().strip()+'\n---')
 import numpy as np
 from PIL import Image,ImageDraw
-path=o.scene or f'scenes/{o.sid}/scene.py'; sp=importlib.util.spec_from_file_location(o.sid,path); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(path))); sp.loader.exec_module(m)
-D=m.DUR; t1=o.t1 or D; name=o.sid+(('_'+o.tag) if o.tag else ''); FR='out/frames/'; os.makedirs(FR,exist_ok=True)
+path=o.scene or f'scenes/{o.sid}/scene.py'; compile(open(path,encoding='utf-8').read(),path,'exec')     # a typing error shows now, not after the wait
+def load():
+    """read the scene when the GPU is ours, so edits made while waiting in line are in the picture"""
+    global m,D,t1
+    sp=importlib.util.spec_from_file_location(o.sid,path); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(path))); sp.loader.exec_module(m); D=m.DUR; t1=o.t1 or D
+name=o.sid+(('_'+o.tag) if o.tag else ''); FR='out/frames/'; os.makedirs(FR,exist_ok=True)
 def run(S,ts,cb):
     for i,t in enumerate(ts): S.begin(t); m.draw(S,t); cb(i,t,S.finish())
 from kit.engine import Stage,warm,remember
+import kit
 warm(o.sid); later=[]     # files are written after the GPU is free again
 with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'frames')) as info:
-    ss=o.ss or (2 if (o.final or o.at) else 1); S=Stage(ss=ss); tt=time.time(); m.setup(S); info['setup']=round(time.time()-tt,1); print(f'setup {time.time()-tt:.1f}s'); tt=time.time()
+    load(); ss=o.ss or (2 if (o.final or o.at) else 1); S=Stage(ss=ss); tt=time.time(); m.setup(S); info['setup']=round(time.time()-tt,1); print(f'setup {time.time()-tt:.1f}s'); tt=time.time()
     if o.at:
         def cb(i,t,f): p=o.out if o.out else f'{FR}{name}_{t:.2f}.png'; later.append((p,f.copy()))
         run(S,[float(x) for x in o.at.split(',')],cb)

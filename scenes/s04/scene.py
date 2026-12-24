@@ -211,7 +211,7 @@ def stage(S,t,actor=True):
     if 10.375<=t<11.25:          # it comes to the open hand
         u=smooth(prog(step(t),10.375,11.25)); M0=S.fool.point(M,'foreR',172,184); compass(S,lerp(CJ[0],M0[0]+3,u),lerp(CJ[1],M0[1]-12,u)-26*sin(pi*u),lerp(CL,64,u),lerp(CROT,60,u)-0*u,t,op=0,tint=(1.25,1.02,.70),gild=.35,emit=.25,shadow=.4)
     if t>=10.875 and t<12.25:
-        _,(mx,my),r=fall(t); marotte(S,t,mx,my,r,h=178,z=-90,gain=1.35,rim=.25)
+        _,(mx,my),r=fall(t); marotte(S,t,mx,my,r,h=178,z=-90,gain=1.1,rim=.2)
     elif t>=12.25: marotte(S,t,-330,462,96,face='worry')
     pebbles(S,t,True)
     a0=math.atan2(-(tipxy()[1]-RC[1]),tipxy()[0]-RC[0]); 
@@ -239,7 +239,7 @@ def marotte(S,t,x,y,rot,h=None,face='shock',z=0,gain=1.,**fx):
     h=h or 104.; a=math.radians(rot); hh=h*.5; S.mar.draw(x-sin(a)*hh,y+cos(a)*hh,h,t=t,rot=rot,face=face,seed=9,tint=tuple(gain*c for c in light_at(t,x,y)),shadow=.45,z=z,**fx)
 def cam_wide(t):
     q=tw(t); f=lambda z:z/1600   # focal helper
-    x=keys(q,[(0,TX),(1.0,TX),(3.0,-268),(5.0,-240),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(1.0,TY+40),(3.0,116),(5.0,118),(7.0,-4),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(1.0,0),(3.0,530),(5.0,570),(7.0,960),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x,y,z
+    x=keys(q,[(0,TX),(1.0,TX),(3.0,-268),(5.0,-240),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(1.0,TY+40),(3.0,116),(5.0,120),(5.625,126),(7.0,-4),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(1.0,0),(3.0,530),(5.0,560),(5.625,575),(7.0,960),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x,y,z
 def floor_shot(S,t):
     """the Marotte on the floor, close; far above, the ring"""
     S.camera(x=-150,y=34,z=60+30*(t-11.9)); S.floor=1; stage_back(S,t); S.floor=0; p=step(t)

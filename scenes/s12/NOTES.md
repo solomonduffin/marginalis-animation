@@ -19,14 +19,27 @@
 - 10.0 to 11.75 rabbits, late, hopping
 - **12.0 everything stops: silence**
 - **12.25 to 12.625 one single dry flap: all the paper turns at once.** Then nothing at all until 13.4
-- 13.4 very low breath begins; the blue ground rises until 18.3
-- 15.6 to 19.4 the crowns come up and the faces unfold, one soft tone for each tier: 15.6, 16.15, 16.7, 17.25
-- 15.6 to 17.4 the crowd bows, from the middle outwards, paper creak
-- 16.4, 17.3, 18.0 three ranks of arms begin to open; they rest at 20.6, 21.3, 21.9
-- 18.75 the emperor's robe slides off; 19.75 the crown tips, falls until 21.2, tiny and far away
-- gold breathes with a period of 4.6 s, brightest at 17.2, 21.8
-- 19.4 to 21.3 stars kindle in the breast
-- 21.75 the flight begins, fastest at 23.4, at rest at 25.0: only stars
+- 13.4 very low breath begins; the blue ground rises until 17.3
+- 15.2 the crown comes up behind the tower; 14.9 to 17.5 the four tiers of faces unfold, lowest first
+- 14.9 to 17.5 the crowd bows, from the middle outwards, paper creak
+- **17.6 to 19.0 nothing moves but the gold: a held breath**
+- 18.9 the emperor's robe slides off by itself
+- 19.05, 19.4, 19.8 three ranks of arms open, one behind another; they rest at 20.4, 20.7, 21.0
+- 20.0 the crown tips, falls until 21.5, tiny and far away
+- 19.5 to 21.3 stars kindle in the breast
+- 21.0 to 22.2 the whole Form, open and still: the longest note
+- gold breathes with a period of 4.6 s, brightest at 17.2 and 21.8
+- 21.95 the flight begins (felt from 22.2), fastest at 23.5, at rest at 25.0: only stars
+
+## Decisions
+- Director's note (21:08) done: ink shows through all the blank backs, strongest on the two winged heads; the heads hold still before the arms open.
+- The Form keeps its own calm camera and 24 poses a second; everybody else is paper at 8.
+- The Fool turns his back to us at 16.25 and loses the robe and the crown without a gesture. No joke is played on the Form.
+
+## Weak spots
+- 1.5 to 4.7: the parade is charming but plain; the upper half of the silk is empty on purpose.
+- 15.5 to 16.0: the Fool stands for a moment in front of the rising faces.
+- The arms of the outer rings are the painted arms again, so a patient eye will find repeats.
 
 ## If a neighbour changes
 - s11's last frame: bake again with the command at the top of `last11.py`, then render s12 again.

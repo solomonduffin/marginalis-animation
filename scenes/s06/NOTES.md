@@ -1,6 +1,6 @@
 # s06 ORDER, 20 s
 
-Three shots and one closer look: the valley obeys (0 to 10.25), the crooked house and the man who lives in it (10.25 to 11.5), the parade and forty canvases (11.5 to 15.25), the last flower (15.25 to 20).
+Five shots: the valley obeys (0 to 10.25), the crooked house and the man who lives in it (10.25 to 11.5), the parade and forty canvases (11.5 to 15), the painter alone among them (15 to 15.625), the last flower (15.625 to 20).
 
 ## Decisions
 - The beat is 0.625 s (five poses), as DIRECTOR.md, docs/SOUND.md and audio/cues/s06.json say. The first brief said 0.615; that would drift off the eight poses a second.
@@ -12,7 +12,21 @@ Three shots and one closer look: the valley obeys (0 to 10.25), the crooked hous
 - At the flower he uses finger and thumb, not the compass: a hand at a stem is understood at once.
 
 ## Exact times (all on poses)
-0.25 cloth falls; 0.5 compass thrown, 0.875 caught; 1.25 valley clicks home, gold rule; 1.875 / 2.5 / 3.125 river; 3.75 to 6.25 trees, nine pops every .3125; 5.625 rule; 6.25 to 8.125 fields, twelve rows every .15625; 7.5 rule; 8.125 / 8.75 / 9.375 / 10.0 houses, towns at the first three, castle at 10.0; 9.375 to 10.625 squeeze; 10.25 cut closer; 10.625 pops flat; 10.875 hatch opens; 11.25 / 11.875 / 12.5 / 13.125 / 13.75 / 14.375 hats (lodger and ploughman, poet, builders and the whole crowd, painter, swan, lamb); smiles .3125 after each; 13.125 her canvas flips to the Fool, then canvases from the right until 15.0; 14.75 to 14.875 the one crooked canvas is put straight; 15.25 cut; 15.375 to 16.125 the flower grows; 16.25 to 16.625 he leans in; 16.75 to 17.375 straightens; 17.5 snaps; 17.75 his face falls; petals land about 18.25, 18.75 and 19.5; 18.125 gold line rises, full height about 19.5, all dark by 19.65.
+0.25 cloth falls; 0.5 compass thrown, 0.875 caught; 1.25 valley clicks home, gold rule; 1.875 / 2.5 / 3.125 river; 3.125 rule; 3.75 to 6.25 trees, nine pops every .3125; 5.625 rule; 6.25 to 8.125 fields, twelve rows every .15625; about 6.5 two women are hopped onto their tiles; 7.5 rule; 8.125 / 8.75 / 9.375 / 10.0 houses, towns at the first three, castle at 10.0; 9.375 to 10.625 squeeze; 10.25 cut closer; 10.625 pops flat; 10.875 hatch opens; 11.25 / 11.875 / 12.5 / 13.125 / 13.75 / 14.375 hats (lodger and ploughman, poet, builders and the whole crowd, painter, swan, lamb); smiles .3125 after each; 11.5 cut; 13.125 her canvas flips to the Fool, then forty canvases from the right until 14.75; 14.625 to 14.75 the one crooked canvas is put straight; 15.0 cut to her, everything stops, a tear; 15.25 all the painted eyes turn to her; 15.625 cut, flower grows until 16.125; 16.25 to 16.625 he leans in; 16.75 to 17.375 straightens; 17.5 snaps; 17.75 his face falls, 18.25 one blink; petals land about 18.25, 18.75 and 19.5; 18.125 gold line rises, full height about 19.5, all dark by 19.65.
+
+## The Fool's poses in the wide shot (one for each command, after the director's note of 21:08)
+0.5 throws the compass up, 0.875 catches it in the same hand; 1.25 points with his whole body; 1.875 stamps; 2.25 leans back and judges; 2.5 stamps; 3.125 the fencer; 3.75 to 5.0 conducts the trees; 5.625 deep, down at the fields; 6.25 compass on the shoulder, chest out; 7.25 arm straight up, 7.5 a signpost; 8.125 heels together; 8.375 to 8.625 a glance and a small smug nod back at the Marotte; 8.75 presents the compass; 9.375 to 10.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands in the grass behind him (left sad on the ground in scene 5, picked up at last in scene 7) and does not nod back.
+
+## Joins
+Frame 0 uses scene 5's last pose (compass in the blue-sleeved hand), its glow (.45) and its grade, which blends into this scene's by 1.6. The last frame uses scene 7's own line sprite.
+
+## Wishes for the sound
+- 10.875 a small hatch; 15.25 one soft `eyeturn`; the canvas flips should be over by 14.75 (they now run to 15.07). The growing of the flower may begin at 15.3 over the painter's face.
+
+## Weak spots
+- The front five keep their own arms (each rig is one drawn gesture), so 'same pose' is same step, same nod, same hat, same smile.
+- The Fool is small in the wide shot, about half the frame high: his poses carry it, not his face.
+- The straightened stem passes in front of his sleeve, held by two fingers drawn over it; look closely and it is paper.
 
 ## Sources (all with "use": "film" in research/sources)
 - Before: scene 2's plates as they were at 20:30, frozen in assets/plates/s06/v_*.
@@ -24,3 +38,4 @@ Three shots and one closer look: the valley obeys (0 to 10.25), the crooked hous
 ## Bakes
 bake_trees, bake_town, bake_misc, bake_hold, bake_ground, bake_order2, bake_close, bake_faces, bake_portrait, bake_flower, bake_flat. `cpu.py` draws the scene without the GPU for layout.
 bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower head, leaf, petal (after bake_flower).
+easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.

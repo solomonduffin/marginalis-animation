@@ -3,15 +3,15 @@ Files: `scene.py` (everything on screen), `lib.py`, `bake_wall.py`, `bake_wood.p
 
 ## What happens
 - 0.00 the gold line of s06 at x=0, the rest dark. 0.50 first stones jump out of the line; the light comes up; the tower builds itself outward and upward.
-- 1.00 the camera leaves the ground: mortar man, three carriers, tub. 1.9 the snail is on the right edge of the tower. It is there again on every storey.
-- 2.1 platform 1 claps on. 3.25 **the slap**: mortar on the bricklayer's hat, a man at the window has come to watch and laughs. Ladder man, hoist, a lover going up in a basket.
+- 1.00 the camera leaves the ground: mortar man, three carriers, tub. 1.45 a load of stone comes down on a rope. 1.87 the snail is on the right edge of the tower. It is there again on every storey.
+- 2.0 platform 1 claps on, 2.12-2.6 its people stand up like figures in a pop-up book. 3.25 **the slap**: mortar on the bricklayer's hat, a man at the window has come to watch and laughs. Ladder man, hoist, a lover going up in a basket.
 - 4.3-5.9 storey 2: a man runs in the treadwheel (it is what pulls the basket), four carry a fifth who has had enough, two birds.
 - 5.8-7.6 storey 3: carriers with the hat of Order, in lockstep, round and round the tower; the overseer beats time in the doorway. The sky turns from blue to crimson.
 - 8.25 storey 4: four trumpeters blow, six birds go up. The hem of the robe hangs down to here.
 - 9.2-10.4 a man holds up a very small moon and moves it aside for us.
 - 10.25-11.7 we go through a gold cloud; its upper edge uncovers the Fool.
 - 12.10 the camera stops. 12.62 the cock's head on the cap turns first. 12.87 the gold eyes become human. 13.00 the halo stops.
-- 13.62 he reaches, 14.00 he holds the Marotte, 14.37-15.12 tenderness, eyes shut from 14.62.
+- 13.62 he reaches, 14.00 he holds the Marotte, 14.37-15.12 tenderness, eyes shut from 14.62, the camera goes in to 1.78.
 - 15.25 the gold comes back into the eyes and the halo starts with a clunk. 15.50 the hand opens. 15.75 the Marotte drops.
 - 15.86-19.0 the fall, past everything again in reverse, faster and faster. From 18.42 the streak plate of s08 comes up under ours, on the clock of s08.
 
@@ -26,5 +26,11 @@ babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchron
 - The walls are painted anew from washes, mortar strokes and openings taken from the Getty leaf, because no scan has a tower of 5000 units. Platforms, wheel, ladder and halo are drawn.
 - The Marotte is 640 units at the throne (not 300), so that the tenderness can be read.
 
+## Weak spots
+- The ladder man carries a block with both hands and so climbs without holding on.
+- The four men with the stretcher are one picture: they rock, their legs do not walk.
+- The bricklayer is one picture too; he reacts by squash and tilt only.
+- The wood is drawn, not scanned, and looks a little cleaner than the figures.
+
 ## Sound cues
-0.50-2.40 stones clicking into place, faster and faster, low to high | 2.10 wooden clap (platform) | 3.25 wet slap, 3.37 a laugh inside the wall | 2.4-6.0 pulleys, rope | 4.3-6.0 wooden wheel, running feet, eight steps a second | 5.8-8.0 feet in lockstep, four poses a step, a stick beating time | 8.25 trumpets, wings | 9.4 small creak (moon) | 10.25-11.7 soft rush of cloud, choir opens | 12.0-13.0 halo ratchet, eight clicks a second | 13.00 ratchet stops, silence | 14.00 tiny bell (Marotte held) | 14.37-15.12 one warm held note | 15.25 clunk, ratchet starts again | 15.50 hand opens, no sound | 15.75 bell | 15.86-19.0 wind rising, all the storeys backwards and too fast: trumpets 17.4, feet 18.0, wheel 18.4, slap 18.8 | 19.0 cut
+0.50-2.40 stones clicking into place, faster and faster, low to high | 2.00 wooden clap (platform), 2.12 2.25 2.37 small pops | 3.25 wet slap, 3.37 a laugh inside the wall | 2.4-6.0 pulleys, rope | 4.3-6.0 wooden wheel, running feet, eight steps a second | 5.8-8.0 feet in lockstep, four poses a step, a stick beating time | 8.25 trumpets, wings | 9.4 small creak (moon) | 10.25-11.7 soft rush of cloud, choir opens | 12.0-13.0 halo ratchet, eight clicks a second | 13.00 ratchet stops, silence | 14.00 tiny bell (Marotte held) | 14.37-15.12 one warm held note | 15.25 clunk, ratchet starts again | 15.50 hand opens, no sound | 15.75 bell | 15.86-19.0 wind rising, all the storeys backwards and too fast: trumpets 17.4, feet 18.0, wheel 18.4, slap 18.8 | 19.0 cut

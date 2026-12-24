@@ -74,7 +74,7 @@ def birds(S,t,front=False):
         if 0<u<4: bird(S,'black',760-u*52,camy(5.6)-150-u*150,150,t,z=60); bird(S,'green',-640-u*40,camy(5.6)-330-u*120,150,t,ph=2,z=60)
         for i in range(6):
             u=t-8.25-.125*(i//2)-(.06 if i%2 else 0); sg=1 if i%2 else -1
-            if 0<u<3.2: v=smooth(clamp(u*3)); bird(S,('black','green')[(i//2+i)%2],sg*(600+45*(i//2)+u*(40+95*(i//2)+(70 if sg>0 else 0))),-3830-50*(i//2)-v*70-u*(420-95*(i//2)+(40 if sg>0 else 0)),(170,140,155)[i//2],t,flip=sg>0,rot=-sg*0+sg*(8+6*(i%3)),ph=i,z=-20)
+            if 0<u<3.2: v=smooth(clamp(u*3)); bird(S,('black','green')[(i//2+i)%2],sg*(600+75*(i//2)+u*(40+105*(i//2)+(40 if sg>0 else 0))),-3830-20*(i//2)-v*70-u*(440-120*(i//2)+(40 if sg>0 else 0)),(170,140,155)[i//2],t,flip=sg>0,rot=-sg*0+sg*(8+6*(i%3)),ph=i,z=-20)
 # ---------- tower ----------
 XB=[-510,-353,-235,-118,0,118,235,353,510]
 def born(i,c,j):
@@ -112,7 +112,7 @@ def inside(S,t):
         S.sprite(S.hole[1],0,y0,w=1020,anchor=(.5,0))
     if FL[2]-900<camy(t)+900 and camy(t)-700<FL[2] :          # storey 2: two at the windows watch the man in the wheel
         y0=FL[2]-1000; n=6*math.sin(p*7)
-        S.green.draw(252,y0+590+372,410,t=t,pose=dict(head=-6+n),face=pickf(t,'happy'),flip=True,seed=52,**dim); S.sprite(S.hole[2],0,y0,w=1020,anchor=(.5,0))
+        S.green.draw(226,y0+590+335,330,t=t,pose=dict(head=-6+n),face=pickf(t,'happy'),flip=True,seed=52,**dim); S.sprite(S.hole[2],0,y0,w=1020,anchor=(.5,0))
     if FL[3]-900<camy(t)+900 and camy(t)-700<FL[3]:           # storey 3: the overseer in the doorway beats time
         y0=FL[3]-1000; b=int(p*8)%4; S.over.draw(176,y0+343+584,430,t=t,pose=dict(armR=(-34,-20,6,-10)[b],armL=(-20,-12,4,-6)[b],head=(-4,0,6,2)[b]),face=pickf(t,'angry'),flip=True,seed=53,**dim)
         S.redl.draw(-172,y0+343+590,390,t=t,pose=dict(head=8*math.sin(p*3)),face=pickf(t,'sad'),seed=54,**{**dim,'tint':(.52,.47,.46)}); S.sprite(S.hole[3],0,y0,w=1020,anchor=(.5,0))
@@ -128,31 +128,38 @@ def props0(S,t):
         x=860-w*(p-.4)-i*230
         if x>-160: 
             yy=470+max(0,x-300)*.09; foot(S,x,yy,150); S.hod.draw(x,yy,345,t=t,pose=VWALK(S.hod,p,345,rate=1.25,arms=0),face='calm',flip=True,seed=5+i,**K)
-def climber(S,t,k,x0,x1,t0,seed,h=330):
+def climber(S,t,k,x0,x1,t0,seed,h=330,q=1.):
     """a ladder from storey k to the next, and a man with a block on it"""
-    p=step(t); y0,y1=FL[k]+70 if k else 470,FL[k+1]+100; L=math.hypot(x1-x0,y1-y0); a=math.degrees(math.atan2(x1-x0,y0-y1)); S.sprite(S.t_ladder,x0,y0,w=124,sy=L/900*140/124,rot=a,anchor=(.5,1),shadow=.45,shadow_off=(10,8),shadow_blur=10)
+    p=step(t); y0,y1=FL[k]+70 if k else 470,FL[k+1]+100; L=math.hypot(x1-x0,y1-y0); a=math.degrees(math.atan2(x1-x0,y0-y1)); S.sprite(S.t_ladder,x0,y0,w=124,sy=L/900*140/124*q,rot=a,anchor=(.5,1),shadow=.45,shadow_off=(10,8),shadow_blur=10)
+    if q<1: return
     u=.24+(p-t0)*.075 if t<T0 else .42; X,Y=lerp(x0,x1,u),lerp(y0,y1,u); S.hod.draw(X+6,Y,h,t=t,pose={**VWALK(S.hod,p,h,rate=1.1,amp=1.5,arms=0),'torso':6},face=pickf(t,'calm'),rot=a*.8,seed=seed,**K)
+def up(t,t0,n=3):
+    """stands up from the floor like a figure in a pop-up book"""
+    u=(step(t)-t0)*8/n; return 0. if u<=0 else 1. if u>=1 else max(.05,back_out(u,1.9))
 def props1(S,t):
-    p=step(t); k=1; climber(S,t,1,372,296,3.2,41)
+    p=step(t); k=1; qL=up(t,2.375); (climber(S,t,1,372,296,3.2,41,q=qL) if qL else None)
     # hoist at the right: rope over a pulley, the green man pulls, the stone goes up faster than we do
-    u=clamp((t-2.2)/3.0); yl=FL[1]+520-1500*u; q=cycle(p,.75)/.75
+    u=clamp((t-2.2)/3.0); dn=950*(1-ease_out(clamp((t-1.45)/.75))); yl=FL[1]+520-1500*u-dn; q=cycle(p,.75)/.75
     board(S,395,-1290,800,-1392,40); board(S,470,-1180,640,-1345,26); S.sprite(S.t_pulley,770,-1362,w=92,rot=p*220,**K)
-    yl=max(yl,-1225); rope(S,806,-1362,816,yl+12); rope(S,734,-1350,712,FL[1]-190)
+    yl=max(yl,-1225); rope(S,806,-1362,816,yl+12); rope(S,734,-1350,712,FL[1]-190-dn)
     yl=max(yl,-1225); S.sprite(S.t_load,806,yl,w=230,rot=4*math.sin(p*3),anchor=(.52,.05),**K)
-    rope(S,712,FL[1]-190,716,FL[1]+70,14)
+    rope(S,712,FL[1]-190-dn,716,FL[1]+70-dn,14)
     # the bricklayer and the man with the trowel
     per=2.0; a=cycle(p,per,1.75); lean=keys(a,[(0,0),(.25,-13),(.875,-15),(1.0,17,'hold'),(1.125,20,'hold'),(1.375,12),(2.0,0)]); hit=1.0<=a<1.35; tr=keys(a,[(0,0),(.25,-50),(.875,-62),(1.0,34,'hold'),(1.375,20),(2.,0)])
-    X=-330; Y=floor(1,X,.66); foot(S,X,Y,170); S.sprite(S.t_pinkhat,X,Y,h=400,rot=lean,anchor=(.52,.985),**K)
+    X=-330; Y=floor(1,X,.66); q1,q2,q3=up(t,2.125),up(t,2.25),up(t,2.25)
+    if q1<=0: return
+    foot(S,X,Y,170*q1); S.sprite(S.t_pinkhat,X,Y,h=400*q1,rot=lean,anchor=(.52,.985),**K)
     r=math.radians(lean); hx,hy=.33*165,-400*.53+0; hx,hy=X+hx*math.cos(r)-hy*math.sin(r),Y+hx*math.sin(r)+hy*math.cos(r); 
-    lx=-40; ly=floor(1,lx,.80); foot(S,lx+20,ly,250); sq=pick(a,[(0,1.),(1.0,.84),(1.125,.90),(1.25,1.05),(1.375,1.)]) if p>=3.2 else 1.; tilt=pick(a,[(0,0),(1.0,-5),(1.25,7),(1.375,10),(1.75,5),(1.875,0)]) if p>=3.2 else 0; S.sprite(S.t_layer,lx,ly,h=262,sy=sq,sx=2-sq,rot=tilt,anchor=(.55,.985),**K)
+    lx=-40; ly=floor(1,lx,.80); foot(S,lx+20,ly,250*max(q2,.05)); sq=pick(a,[(0,1.),(1.0,.84),(1.125,.90),(1.25,1.05),(1.375,1.)]) if p>=3.2 else 1.; tilt=pick(a,[(0,0),(1.0,-5),(1.25,7),(1.375,10),(1.75,5),(1.875,0)]) if p>=3.2 else 0; S.sprite(S.t_layer,lx,ly,h=262*max(q2,.02),sy=sq,sx=2-sq,rot=tilt,anchor=(.55,.985),**K)
     if p>=3.25: tr2=math.radians(tilt); mx,my=-95,-262*sq+12; S.sprite(S.t_mortar,lx+mx*math.cos(tr2)-my*math.sin(tr2),ly+mx*math.sin(tr2)+my*math.cos(tr2),w=70,rot=-20+tilt,shadow=.35,shadow_blur=6)
+    if q1<1: person(S,S.crank,1,556,385*max(q3,.02),t,WORK(S.crank,p,'crank'),'calm',d=.7,seed=8); return
     S.sprite(S.t_trowel,hx,hy,w=118,rot=lean+tr,anchor=(.06,.14),**K)
     if a<1.0: r2=math.radians(lean+tr); S.sprite(S.t_mortar,hx+84*math.cos(r2)-14*math.sin(r2),hy+84*math.sin(r2)-14*math.cos(r2)+6,w=50,rot=lean+tr,shadow=.2)
     if 1.0<=a<1.35:
         n=(a-1.0)*8; ang=np.linspace(-2.8,-.3,7); S.points([(lx-95+math.cos(v)*(34+26*n+6*math.sin(v*9)),ly-240+math.sin(v)*(30+18*n)+9*n*n) for v in ang],13,(.80,.77,.70,1.))
     # rows of stones waiting, and the crank man on the rope
     for i,(xx,ww) in enumerate(((210,120),(300,112),(250,116))): S.sprite(S.wall[0],xx,floor(1,xx,.5)-(0 if i<2 else 62),w=1020*ww/118,anchor=(.0,.30),crop=(.0+.23,.24,.23+.1155,.30),**K) if False else None
-    person(S,S.crank,1,556,385,t,WORK(S.crank,p,'crank'),pickf(t,'calm' if (p*8)%11>1 else 'blink'),d=.7,seed=8)
+    person(S,S.crank,1,556,385*max(q3,.02),t,WORK(S.crank,p,'crank'),pickf(t,'calm' if (p*8)%11>1 else 'blink'),d=.7,seed=8)
 def props2(S,t):
     p=step(t); R=292; wx,wy=-150,floor(2,-150,.3)-R-34; ang=-p*1.4*.60*300/ (R-60)*57.3*.9
     # treadwheel in its frame, rope to a pulley at the far left, a lover in a basket
@@ -182,7 +189,7 @@ def ring(S,t,back):
         else: y=floor(3,x,.62); foot(S,x,y,130); S.crowd_hod.draw([(x,y,322,'march','order' if t<T0 else 'shock',False,0.,dict(who='wrk_hod',order=True))],t,**K)
 def props4(S,t):
     p=step(t); k=4; bl=clamp((math.sin(p*2*math.pi/1.5)+.2)*2); up=-9*bl
-    for i,(P,x,h,fl) in enumerate(((S.trp,-445,376,True),(S.trr,-590,368,True),(S.trr,455,376,False),(S.trp,598,368,False))): person(S,P,k,x,h,t,dict(head=up-3,armL=up*.5,armR=up*.4,torso=-5*bl,banner=9*math.sin(p*5+i),trumpet=0),pickf(t,'calm'),fl,.55,seed=20+i)
+    for i,(P,x,h,fl) in enumerate(((S.trp,-408,384,True),(S.trr,-622,364,True),(S.trr,408,384,False),(S.trp,630,364,False))): person(S,P,k,x,h,t,dict(head=up-3,armL=up*.5,armR=up*.4,torso=-5*bl,banner=9*math.sin(p*5+i),trumpet=0),pickf(t,'calm'),fl,.55,seed=20+i)
 def moon(S,t):
     p=step(t); x,y=668,-4155; u=clamp((p-9.4)/1.5); mx=x+6+90*u-26+4*(int(p*8)%2); board(S,470,y+150,640,y+16,28); board(S,455,y+12,860,y+4,44)
     foot(S,x+70*u,y-6,120); S.green.draw(x+70*u,y-6,262,t=t,pose={**S.green.rig['up'],**{k:v for k,v in VWALK(S.green,p,262,rate=1.2).items() if k[:3] in('leg','shi') and 0<u<1},'head':-8,'torso':3*math.sin(p*9)},face=pickf(t,'angry' if u<1 else 'happy'),seed=31,**K)
@@ -259,8 +266,8 @@ def world(S,t,cy):
     g=clamp((t-.0)/.01); inside(S,t); line(S,t)
     if .5<t<3.6: dust(S,t)
     if on(-100,560): props0(S,t)
-    if t>1.5 and on(-420,60): snail(S,505,-60,150,t,1)
-    if on(FL[1]-900,FL[1]+520): platform(S,1,t); (props1(S,t) if t>2.4 else None)
+    if up(t,1.75)>0 and on(-420,60): snail(S,505,-60,150*up(t,1.75),t,1)
+    if on(FL[1]-900,FL[1]+520): platform(S,1,t); (props1(S,t) if t>1.45 else None)
     if on(FL[2]-300,FL[2]-900) or on(-2050,-1750): snail(S,505,-1935,150,t,2)
     if on(FL[2]-900,FL[2]+900): platform(S,2,t); props2(S,t)
     if on(FL[3]-500,FL[3]+220): platform(S,3,t); ring(S,t,False)

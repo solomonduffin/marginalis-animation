@@ -50,3 +50,7 @@ Short look-ups, crops and contact sheets do not need it. Put `import cv2; cv2.se
 5. **A gesture that hides its own point.** The hand or face that tells the joke must be large and in the clear, against a plain background, held at least 4 poses.
 6. **A jump with no pose in between.** From lying to sitting needs one pose that shows how.
 7. **Cause must touch effect.** If the dog trips the workman, we must see the contact for one held pose.
+8. **Olive paper.** The final grade squeezes each colour channel above 0.8 on its own, so bright warm vellum drifts to olive. Multiply a bright page by about (1.18, 1.08, 1.0), measure the result, and compare with the neighbouring scene.
+9. **Pale rims against black** look like stickers. On dark pictures tint the rim down to the light of the scene.
+
+render.py now reads your scene when its turn comes, not when you start it: edits made while waiting are in the picture. scenes/*/late.py is no longer needed.

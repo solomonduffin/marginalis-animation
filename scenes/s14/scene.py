@@ -102,14 +102,14 @@ def look(S,d,cam,t,add):
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(t)                                              # screen place of the tower's right side
-    tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,270)])),9.6)
-    reach=sm(t,8.7,11.2)*(1-sm(t,15.4,17.8)); away=sm(t,6.6,9.); hold=ball_+np.array([7.0+1.6*sm(t,5.8,7.),-1.2+.5*sm(t,5.8,7.),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
+    tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,480)])),9.6)
+    reach=sm(t,8.7,11.2)*(1-sm(t,14.9,16.7)); away=sm(t,6.6,9.); hold=ball_+np.array([7.0+1.6*sm(t,5.8,7.),-1.2+.5*sm(t,5.8,7.),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
     A_=[dict(space='world',to=mix(hold,low0,away),pole=mix((-.9,-.2,-.5),(-1,-.2,.2),away),hand=mix((-1.,.45,-.1),(-.2,-1,-.3),away),palm=mix((-.3,-.2,1.),(0,0,1.),away),curl=tuple(mix((14,16),(20,25),away)),thumb=(35,10)),
         dict(space='world',to=mix(work,wr,reach),pole=mix((1,-.3,.1),(1.,.1,.2),reach),hand=mix((0,-1,-.1),dirn@root[:3,:3]/2.45,reach),palm=mix((-.3,0,1.),np.array([0,-.25,1.])@root[:3,:3]/2.45,reach),curl=tuple(mix((28,30),(72,78),reach)),index=tuple(mix((16,20),(6,9),reach)),thumb=tuple(mix((30,20),(-58,32),reach)))]
     kw=dict(chest=chest,headM=hd,lid=lid,brow=(-9*fr,9*fr*.2),browup=br,look=tuple(lk),wheel=0.); P=pose(root,arms=A_,**kw)
     if reach>.02:                                                                      # put the real fingertip where it belongs
-        for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach; P=pose(root,arms=A_,**kw)
+        for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,14.8,15.5)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''

@@ -53,10 +53,11 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 
 ## Known weak spots
 - The Fool overlaps the inner rings while the camera goes down (9.3-10.3): he crosses in front of the ring of 48.
+- 18.1-18.4: the Fool turns from colour to black silhouette just as he crosses the inner rings; for about a third of a second he is hard to read.
 - The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
 - Close to the lens (14-15 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
 - `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
 
 ## The two joins (checked)
 - IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
-- OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (still of 20:18). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.
+- OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (still of 20:18; checked again against s14's final of 20:54). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.

@@ -21,7 +21,8 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 ## Decisions
 - The point stands on the centre of the page, so the great circle (radius 1000 page units) is centred on the whole sheet and leaves the picture on every side.
 - The tear is my own 3D sheet, not `hole()` from the kit, because the curls had to be lit and to throw shadows.
-- The wedge under the tower stays, so the Fool has something to stand on until the white.
+- The wedge under the tower stays, so the Fool has something to stand on; at the very end he is lifted off it.
+- Leaves pass behind the Fool and behind the tower wall, so his outline stays clean against the light.
 - The six planets click into one level line between 11.0 and 11.75; this is "the stars line up".
 - The page loses colour and warmth in the silence after 12.0.
 - Violet, cyan and hot pink appear for the first time at 15.95, only from the hole.
@@ -44,10 +45,10 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - 16.375 he jumps back; 16.45 first rips
 - 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards
 - 17.6-21.2 seven curls, starting at 17.57, 17.79, 17.91, 18.23, 18.35, 18.72 and 18.92 (heavy, leathery); from 17.7 the whole page starts to crease; 18.3-22.0 leaves and stems pulled off (stitches popping, then a rush)
-- 21.7-22.86 everything swells to white
+- 20.9-22.3 his feet leave the floor (robe flapping hard); 21.7-22.86 everything swells to white
 
 ## Weak spots
-- 17.1-18.3: before the curls rise, the eight bright rips can still read as lightning.
-- The Fool is small in the wide shots (7.5-12.6); his leaning after the pen is a detail there.
-- The hole is fully open at about 21.2 and then only the light, the leaves and the camera move until the white.
+- 17.1-18.3: the eight bright rips are drawn as torn, lifted skin, but in the first half second they can still remind one of lightning.
+- The Fool is small in the wide shots (8.5-12.6); his leaning after the pen is a detail there.
+- 21.2-21.7: the hole is fully open; only the light, the last leaves, the camera and the Fool leaving the floor still move.
 - A faint dark stroke on the nose of the gold face, where the thread was.

@@ -31,6 +31,10 @@ class Book:
                 p=f'{d}/{g:05d}.npz'
                 if os.path.exists(p): z=np.load(p); break
             if z is not None: break
+        if z is None:                                   # in the quiet moments every second frame is enough: the mean of its neighbours
+            q=[np.load(f'{d}/{g:05d}.npz') for d in b.dirs[:1] for g in(f-1,f+1) if os.path.exists(f'{d}/{g:05d}.npz')]
+            if len(q)==2: z=dict(rgb=((q[0]['rgb'].astype(np.float32)+q[1]['rgb'])*.5).astype(np.float16),page=((q[0]['page'].astype(np.uint32)+q[1]['page'])//2).astype(np.uint16))
+            elif q: z=q[0]
         if z is None: raise SystemExit(f'no 3D frame {f} in {b.dirs}')
         c=b.S._gl; a=z['rgb']; g=z['page']; h,w=a.shape[:2]; t1=c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2); t2=c.texture((w,h),3,g.tobytes(),dtype='nu2',alignment=2)
         for t in(t1,t2): t.repeat_x=t.repeat_y=False

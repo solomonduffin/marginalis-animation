@@ -16,7 +16,7 @@ class Fool:
     def draw(s,view,kind,pose,t,head='hood',c=0.,lag=0.,cflip=False,crown=False,up=False,face=None,swap=None,zr='all',x=FX,y=GY,seed=3,fx=None,hide=(),zo={},held=False):
         P=s.p[view,kind]; S=s.S; s.M=M=s.solve(view,pose,t,x,y,seed); fx=fx or {}; fc=P.parts
         hid=set(hide)|set(NOSL)
-        if view=='back': hid|=set(FRONTHEAD+('cape',) if head=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if up else 'armUp'}
+        if view=='back': hid|=set(FRONTHEAD+(() if up else ('cape',)) if head=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if up else 'armUp'}
         cz=17 if view=='back' and head=='hood' else 11.9
         items=sorted([(zo.get(n,fc[n].get('z',0)) if n!='crest' else cz,n) for n in fc if n not in hid]+([(17.6 if held else 16.5,'crown')] if crown or held else []))
         for z,n in items:
@@ -106,6 +106,7 @@ def fool(p,t):
         o['held']=8.25<=p<9.0
         if 8.625<=p<10.25: turn(1); q['neck']=(pick(p,[(8.625,1),(8.75,-3),(9.0,4),(9.375,8),(9.875,11)]),0,8,-1,1); q['torso']=pick(p,[(8.625,1),(9.0,4),(9.625,3)])
         if p>=10.25: q['neck']=(2,0,16)
+        if o['up'] and p<8.625: o['zo']=dict(cape=18.5)          # the cape again, over the raised shoulder
         if p>=8.625: o['zo']=dict(armUp=11.5)          # the shoulder goes in under the cape
     elif p<16.5:
         s=ramp(p,10.375,11.0); q['neck']=(q['neck'][0]+3,0,q['neck'][2]+5*s); q['torso']+=1.2*s

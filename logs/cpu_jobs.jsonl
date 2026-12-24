@@ -82,3 +82,16 @@
 {"at": "21:13:04", "label": "s16 solid", "wait": 0.0, "run": 82.5}
 {"at": "21:14:48", "label": "s05 ground", "wait": 0.0, "run": 12.6}
 {"at": "21:15:06", "label": "s16 solid", "wait": 0.0, "run": 113.6}
+{"at": "21:17:01", "label": "s16 solid", "wait": 0.0, "run": 113.8}
+{"at": "21:18:14", "label": "s16 solid", "wait": 0.0, "run": 72.2}
+{"at": "21:20:29", "label": "s16 surfaces", "wait": 0.0, "run": 124.1}
+{"at": "21:21:52", "label": "s18 page", "wait": 0.0, "run": 33.6}
+{"at": "21:22:40", "label": "s16 surfaces", "wait": 0.0, "run": 129.7}
+{"at": "21:24:36", "label": "s16 surfaces", "wait": 0.0, "run": 115.8}
+{"at": "21:26:37", "label": "s16 surfaces", "wait": 0.0, "run": 120.6}
+{"at": "21:28:39", "label": "s16 surfaces", "wait": 0.0, "run": 121.7}
+{"at": "21:29:19", "label": "s16 in-betweens", "wait": 0.0, "run": 100.8}
+{"at": "21:30:33", "label": "s16 surfaces", "wait": 0.0, "run": 113.0}
+{"at": "21:30:48", "label": "s16 in-betweens", "wait": 0.0, "run": 83.0}
+{"at": "21:32:36", "label": "s16 in-betweens", "wait": 0.0, "run": 56.3}
+{"at": "21:33:53", "label": "s16 blinks", "wait": 0.0, "run": 165.8}

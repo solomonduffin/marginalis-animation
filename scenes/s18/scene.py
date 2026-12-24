@@ -13,7 +13,7 @@ HX,HY,F=LY.HX,LY.HY,LY.F; DUR=28.
 s17=PC._load('s17_scene','scenes/s17/scene.py'); MG=PC._load('s19_margin','scenes/s19/margin.py')
 class NS(VA.NS): pass
 # ================================================================ time table
-POP=.62; LACE=3.0; HEAVE=(5.875,6.25,6.625); SNAP=6.75; DOWN=7.0; AWK=7.75; WOB=9.25; RUN=10.75; END=20.6; PAINT=21.1; FLESH=23.75; SNIFF=24.375; OUT=25.1; REST=27.1
+POP=.62; LACE=3.0; HEAVE=(5.875,6.25,6.625); SNAP=6.75; DOWN=7.0; AWK=7.75; WOB=9.25; RUN=10.75; END=20.6; PAINT=21.1; FLESH=23.75; SNIFF=24.375; OUT=25.05; REST=26.9
 def grow(t):
     """how far round the page the vine has come"""
     p=step(t); return keys(p,[(WOB,.012),(9.75,.0155,lambda u:u),(10.1,.022),(10.5,.030),(RUN,.034),(12.0,.115,lambda u:u*u),(19.6,.93,lambda u:u),(END,1.0,ease_out)])
@@ -25,9 +25,9 @@ def _ride(V):
     ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*.9,-470,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
 def camera(S,t):
     e=smoother; lin=lambda u:u
-    if t<RUN: c=keys(t,[(0,W0),(.55,W0),(2.5,(HX-90,HY-70,.84),e),(3.6,(HX-120,HY-14,1.16),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(7.0,(HX-100,HY-24,1.10),ease_out),(8.0,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-170,HY+120,1.66),e),(RUN,(HX-180,HY+120,1.72),lin)])
+    if t<RUN: c=keys(t,[(0,W0),(.55,W0),(2.5,(HX-90,HY-70,.84),e),(3.6,(HX-120,HY-14,1.16),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(7.0,(HX-100,HY-24,1.10),ease_out),(8.0,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
     else:
-        ts,r=S.ride; a=np.array([np.interp(t,ts,r[:,0]),np.interp(t,ts,r[:,1])]); u=smoother(prog(t,RUN,12.3)); c0=np.array([HX-180,HY+120]); z=lerp(math.log(1.72),math.log(.80),u); a=c0*(1-u)+a*u; c=(a[0],a[1],math.exp(z))
+        ts,r=S.ride; a=np.array([np.interp(t,ts,r[:,0]),np.interp(t,ts,r[:,1])]); u=smoother(prog(t,RUN,12.3)); c0=np.array([HX-200,HY+62]); z=lerp(math.log(1.58),math.log(.92),u); a=c0*(1-u)+a*u; c=(a[0],a[1],math.exp(z))
         if t>END-.6:
             u=smoother(prog(t,END-.6,PAINT+.9)); q=keys(t,[(PAINT,(0,-6,.93)),(23.1,(-40,20,1.0),smooth),(24.2,(-150,96,1.36),e),(OUT,(-150,96,1.40),lin),(REST,(0,PAGE_DY,.4655),e),(DUR,(0,PAGE_DY,.4655))]); c=(lerp(c[0],q[0],u),lerp(c[1],q[1],u),math.exp(lerp(math.log(c[2]),math.log(q[2]),u)))
     return c
@@ -85,7 +85,7 @@ def foolact(p):
         L=PC.L; q=dict(b['pose']); q.update(SIT); q.update(armR=-30+10*L(p,2),foreR=-30+14*L(p,2,.05),torso=1.5*L(p,1),neck=(pick(p%4,[(0,-7),(1.5,5),(2.75,-3)]),0,6)); u=p%4; e=pick(u,[(0,'left'),(.75,'happy'),(1.5,'right'),(2.625,'closed'),(2.75,'happy')]); br='up'; m=pick(u,[(0,'smile'),(.75,'laugh'),(2.0,'smile'),(2.75,'laugh')]); c=1.+.05*L(p,1)
     d=PC.L(p,1,.1) if p>11.2 else math.sin(p*5); q['earL']=-10+6*d; q['earR']=14-6*d; q['root']=root; return q,dict(eyes=e,brows=br,mouth=m),c,lag,root
 def drawfool(S,t,p,fx):
-    q,sw,c,lag,_=foolact(p); return S.N.F.draw('sit','col',q,t,head='front',c=c,lag=lag,swap=sw,fx=fx,x=s17.FX,y=s17.GY)
+    q,sw,c,lag,_=foolact(p); return S.N.F.draw('sit','col',q,t,head='front',c=c,lag=lag,swap=sw,fx=fx,zo=dict(armL=6.5) if p<2.875 else {},x=s17.FX,y=s17.GY)
 # ================================================================ the Marotte: needle, then surfer, then friend. Page units
 KMP=1156*s17.KM*F
 def marotte(S,t,p,cl):
@@ -213,7 +213,8 @@ class _Silk:
     def __getattr__(s,k): return getattr(s.N,k)
 def loose(S,t,p,a,h1,h2,e,w):
     mid=lambda q,r,s:((q[0]+r[0])/2,(q[1]+r[1])/2+s)
-    if p<LACE: thread(S,[a,mid(a,h1,60),h1,mid(h1,h2,16),h2,(h2[0]+40,h2[1]-6+6*math.sin(p*9)),(h2[0]+84,h2[1]+10)],width=w); return
+    if p<LACE: b=pick(p,[(0,0.),(1.75,60.),(1.875,120.),(2.0,170.),(2.75,190.),(2.875,150.)]); n_=mid(a,h1,60-b*1.15); n_=(n_[0]-b*.95,n_[1])          # swings round behind his cap, not across his face
+    if p<LACE: thread(S,[a,n_,h1,mid(h1,h2,16),h2,(h2[0]+40,h2[1]-6+6*math.sin(p*9)),(h2[0]+84,h2[1]+10)],width=w); return
     if p<=LACED+.13: thread(S,[e,mid(e,a,18),a],width=w,shadow=.4,fray=False); q=PRK[0]; thread(S,[h1,mid(h1,h2,20),h2,mid(h2,S.C.fwd(q,S.cl),34*(p<3.6)),S.C.fwd(q,S.cl)],width=w,fray=False); return
     s=S.C.fwd(PRK[-1],S.cl)
     if p<SNAP+.13: q=(s[0]-70,s[1]+18); j=3*(int(p*8)%2)*(heave(p)>.9); thread(S,[s,q,mid(q,h2,10+j),h2,mid(h2,h1,-j),h1,(h1[0]-60,h1[1]+30),(h1[0]-96,h1[1]+66)],width=w); return
@@ -234,7 +235,7 @@ def sprout(S,t,p):
     if rows: leaves(S,rows,shadow=.4,glint=.4)
 LEAF=(2,3); TAU=2*math.pi
 def later(S,t,p,c):
-    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=grow(t); pv=prog(t,PAINT,PAINT+2.6)
+    N=S.N; V=S.V; C=S.cast; pagecam(S,c); k=grow(t); pv=prog(t,20.7,23.7)
     if t>=WOB+2: skin(S,t,c)
     if pv>0: valley(S,t,p,c,pv); pagecam(S,c)
     frame(S,0,0,1,k=ramp(p,12.4,16.5)); wig=0
@@ -242,7 +243,7 @@ def later(S,t,p,c):
     s=S.C.fwd(PRK[-1],S.cl); wcam(S,c)
     if t>=WOB+2: stitches(S,t,S.cl)
     st=(V.stem[0]-[HX,HY])/F
-    if p>=RUN: thread(S,[s,((s[0]+st[0])/2,s[1]+10),tuple(st),tuple((V.stem[4]-[HX,HY])/F)],width=10.5,shadow=.42,fray=False)
+    if p>=RUN: seam(S)
     pagecam(S,c)
     if t>=WOB+2:
         if t<SWAP: wcam(S,c); drawfool(S,t,p,dict(shadow=.40,shadow_off=(4,6),shadow_blur=9,rim=.25)); pagecam(S,c)
@@ -251,14 +252,17 @@ def later(S,t,p,c):
     if RUN<=p<SWAP:
         rows=[(q[0],q[1],q[2],q[3]+14*(1-u)*math.sin(p*20),q[4]*back_out(u),*q[5:]) for q,T0 in S.hang for u in[clamp((p-T0)/.5)] if u>0]
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
-    if t>=SWAP: S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-DUR,veil=0.); S.mg.glow(t-DUR)
+    if t>=SWAP: S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-DUR,veil=0.); S.mg.lk*=smooth(prog(t,25.7,27.3)); S.mg.glow(t-DUR)          # the pinhole of scene 19 only starts to shine when we step back
     m=marotte(S,t,p,S.cl)
     if m and p<RUN: drawmar(S,t,p,m)
     if p<SWAP: sprout(S,t,p)
     if m and p>=RUN: drawmar(S,t,p,m)
+def seam(S):
+    """the bit of thread from the last stitch to the foot of the vine. s17's units"""
+    V=S.V; s=S.C.fwd(PRK[-1],S.cl); st=(V.stem[0]-[HX,HY])/F; thread(S,[s,((s[0]+st[0])/2,s[1]+10),tuple(st),tuple((V.stem[4]-[HX,HY])/F)],width=10.5,shadow=.42,fray=False)
 def fullpage(S,t,margin=True,c=(0.,float(PAGE_DY),1.)):
     """the finished page alone, for handover.py and for anybody who wants it alive: all movements loop in 4 seconds"""
-    p=step(t); S.cl=closing(20.); S.cast.T.update({k:-99. for k in S.cast.T}); pagecam(S,c); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=0); skin(S,28.,c); pagecam(S,c); frame(S,0,0,1); valley(S,t,p,c,1.,(1.,.3)); pagecam(S,c); S.V.draw(1.,glint=.55,shadow=.12); wcam(S,c); stitches(S,28.,S.cl); pagecam(S,c); S.cast.draw(S,t,p=p)
+    p=step(t); S.cl=closing(20.); S.cast.T.update({k:-99. for k in S.cast.T}); pagecam(S,c); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=0); skin(S,28.,c); pagecam(S,c); frame(S,0,0,1); valley(S,t,p,c,1.,(1.,.3)); pagecam(S,c); S.V.draw(1.,red=900.,glint=.55,shadow=.12); wcam(S,c); stitches(S,28.,S.cl); seam(S); pagecam(S,c); S.cast.draw(S,t,p=p)
     if margin: S.mg.mar=S.mgmar; S.mg.draw(0.,veil=0.); S.mg.glow(0.)
 def valley(S,t,p,c,pv,poet=None):
     k,u=poet or (ramp(p,FLESH-.125,FLESH+.75),keys(p,[(SNIFF,0),(SNIFF+.125,-.25),(SNIFF+.375,1.),(SNIFF+1.,1.08),(SNIFF+1.375,.3)]))
@@ -269,9 +273,13 @@ def valley(S,t,p,c,pv,poet=None):
     pagecam(S,c); S.layer_sprite(g,0,0,w=1920)
 PAINTIN='''
 uniform sampler2D pic; uniform float tau;
-float tm(vec2 p){ vec2 q=p; q+=.16*vec2(fbm(p*2.3+3.),fbm(p*2.3+9.))-.08; float d=9.; vec4 s[8]=vec4[8](vec4(-1.35,.75,.00,1.9),vec4(.2,.9,.10,2.1),vec4(1.5,.6,.17,2.1),vec4(-1.0,.0,.24,1.7),vec4(.75,-.05,.32,1.6),vec4(-.4,-.45,.36,1.8),vec4(1.4,-.7,.42,1.9),vec4(-1.5,-.8,.40,1.9)); for(int i=0;i<8;i++) d=min(d,s[i].z+length(q-s[i].xy)/s[i].w*.62); return d*.78+.05*fbm(p*9.)+.03*sin(p.y*46.+p.x*3.+fbm(p*4.)*5.); }
-vec4 image(vec2 p){ vec2 u=p/vec2(R.x/R.y,1.)*.5+.5; vec3 c=texture(pic,u).rgb; float t=tm(p); float a=tau*1.22; vec2 e=1.6/R; float l=dot(c,vec3(.33)); float lb=dot(textureLod(pic,u,0.).rgb,vec3(.33)); float s=0.; for(int i=0;i<8;i++){ float an=float(i)*.785; s+=dot(texture(pic,u+vec2(cos(an),sin(an))*e*2.6).rgb,vec3(.33)); } float ink=clamp((s/8.-l)*9.,0.,1.);
- vec3 w=vec3(0); for(int i=0;i<12;i++){ float an=float(i)*2.4,r=sqrt(float(i)+.5)*5.5; w+=texture(pic,u+vec2(cos(an),sin(an))*r*vec2(1./R.x,1./R.y)*1.4).rgb; } w/=12.; w=mix(w,vec3(dot(w,vec3(.33))),-.25);
- float d0=a-(t-.16),d1=a-t,d2=a-(t+.13); float k0=smoothstep(0.,.05,d0),k1=smoothstep(0.,.016,d1),k2=smoothstep(0.,.10,d2); float pool=exp(-pow((d1-.010)/.009,2.)); w*=(1.-.38*pool)*(.96+.10*fbm(p*14.));
- vec3 o=mix(vec3(.30,.17,.10),mix(w,c,k2),k1); float al=mix(ink*k0*.85,mix(.90,1.,k2),k1); return vec4(o,al); }
+// an unseen hand: ten broad strokes, back and forth from the top down. tm = when the brush gets to p
+float tm(vec2 p){ float A=1.7778; vec2 q=p+vec2(0.,.055*p.x)+.030*vec2(0.,fbm(p*1.7+3.)-.5)*2.; float v=(1.06-q.y)*.5*9.4; float best=9.; for(int j=-1;j<=1;j++){ float id=floor(v)+float(j); if(id<0.) continue; float f=(v-id-.5); float h=hash12(vec2(id,4.7)); float d=mod(id,2.)<.5?1.:-1.; float br=vnoise(vec2(p.x*2.2+id*7.,p.y*70.)); float u=(q.x*d/A+1.)*.5; float hw=.60+.10*(vnoise(vec2(p.x*5.+id*3.,id))-.5)+.05*(br-.5); float t=id*.0655+u*.24+.02*h+.030*f*f*4.+.022*br; t+=smoothstep(hw,hw+.03,abs(f))*9.; best=min(best,t); } return best; }
+vec3 tap(vec2 u){ return texture(pic,u).rgb; }
+// flat colour with firm edges, the way a picture is laid in: the calmest of four quarters round each point
+vec3 lay(vec2 u,float r){ vec2 e=r/vec2(1920.,1080.); vec3 m=vec3(0); float bv=9.; for(int k=0;k<4;k++){ vec2 s=vec2(k%2==0?-1.:1.,k<2?-1.:1.); vec3 a=vec3(0),b=vec3(0); for(int i=0;i<3;i++)for(int j=0;j<3;j++){ vec3 c=tap(u+s*vec2(float(i),float(j))*.5*e); a+=c; b+=c*c; } a/=9.; b=b/9.-a*a; float w=b.r+b.g+b.b; if(w<bv){ bv=w; m=a; } } return m; }
+vec4 image(vec2 p){ vec2 u=p/vec2(R.x/R.y,1.)*.5+.5; vec3 c=tap(u); float t=tm(p); float a=tau*1.17-.02; vec2 e=2.6/R*(R.y/1080.); float l=dot(c,vec3(.33)); float s=0.; for(int i=0;i<8;i++){ float an=float(i)*.785; s+=dot(tap(u+vec2(cos(an),sin(an))*e),vec3(.33)); } float ink=clamp((s/8.-l)*9.,0.,1.);
+ vec3 w=lay(u+.0035*(vec2(fbm(p*7.),fbm(p*7.+5.))-.5),19.); float br=vnoise(vec2(p.x*2.6,p.y*95.)); w*=.93+.14*br;
+ float td=.62*(1.-p.y)*.5+.14*fbm(p*3.); float d0=a-(td-.12)*1.,d1=a-t-.02,d2=a-(t+.19+.05*fbm(p*5.)); float k0=smoothstep(0.,.05,d0),k1=smoothstep(0.,.010,d1),k2=smoothstep(0.,.09,d2); float pool=exp(-pow((d1-.008)/.008,2.)); w*=1.-.30*pool*(.5+.5*br);
+ vec3 o=mix(vec3(.30,.17,.10),mix(w,c,k2),k1); float al=mix(ink*k0*.85,mix(.93-.10*br*(1.-k2),1.,k2),k1); return vec4(o,al); }
 '''

@@ -45,10 +45,15 @@ class Form:
             a,e,f,r0=spec[i]; E=el(a); tg=E if e is None else e; v=max(-6.,s._soft(th,tg,9.)); v+=.55*math.sin(t*.8-tg*.045+rank)*smooth(prog(o,.8,1.)) # slow breath, a wave that climbs the fan
             ph=math.radians(v); d=(-math.sin(ph)*(1 if sd=='L' else -1),math.cos(ph)); p=P[a]['pivot']
             rot=(v-E)*(1 if sd=='L' else -1)
-            if rank==0: s.part(a,x,y-s.YH*k,k,rot=rot,piv=p,**fx)
+            if tg>12 and v<44: # while it hangs folded behind the body its shoulder would stick out: it appears as it swings
+                op=smooth(prog(v,8.,min(44.,max(20.,tg-6.))))
+                if op<=0: continue
+                fx_=dict(fx,opacity=op)
+            else: fx_=fx
+            if rank==0: s.part(a,x,y-s.YH*k,k,rot=rot,piv=p,**fx_)
             else:
                 hi=smooth(prog(v,112.,162.)); r0=r0*lerp(1.,.40 if rank==1 else .66,hi); f=f*lerp(1.,1.20,hi) # the steep arms are rooted lower, behind their neighbours
-                q=(C[0]+d[0]*r0,C[1]+d[1]*r0); s.part_at(a,x+(q[0]-AX)*k,y+(q[1]-s.YH)*k,k*f,rot,p,**fx)
+                q=(C[0]+d[0]*r0,C[1]+d[1]*r0); s.part_at(a,x+(q[0]-AX)*k,y+(q[1]-s.YH)*k,k*f,rot,p,**fx_)
     RANK=[(20,1.16,166.,30.,560.,3),(28,1.34,166.,38.,1230.,7)]
     def part_at(s,n,X,Y,k,rot,p,**fx):
         """scan point p of part n lands on stage point (X,Y)"""

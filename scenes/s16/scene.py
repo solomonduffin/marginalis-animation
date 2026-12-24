@@ -98,7 +98,7 @@ def fool_pose(p):
     up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=24,foreL=20,armR=100,foreR=-14,h_compass=-30,head=-6,torso=12,root=(0,5,0)); empty=dict(give,armR=94,foreR=-18,armL=20,foreL=16,head=-10); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=66,foreL=24,armR=-60,foreR=-30,head=-14,torso=-6,root=(0,0,-6))
     K=[(18,bal),(20.1,bal),(20.4,still),(21.6,still),(21.75,back),(22.6,back),(22.85,still),(23.35,still),(23.6,cat),(23.95,cat),(24.2,tee),(26.05,tee),(26.35,up),(26.7,up),(26.9,look),(27.55,look),(27.75,up1),(27.95,up1),(28.2,give),(28.45,give),(28.6,empty),(28.95,empty),(29.1,down),(29.5,down),(29.65,shock)]
     P=keys(p,K,smooth) if p>=18 else bal; P={a:(b if isinstance(b,tuple) else float(b)) for a,b in P.items()}; P=add(P,dangle(p,.55 if p<20.4 else .16))
-    sx=-1 if 26.875<=p<27.6 else .3 if 26.7<p<26.8 or 27.6<p<27.7 else 1
+    sx=-1 if 26.875<=p<27.6 else .42 if 26.7<p<26.8 or 27.6<p<27.7 else 1
     if sx!=1: P['head']=(P['head'],0,0,sx,1)      # he turns his face away from the eye, to the compass
     return P
 def fool_face(p):
@@ -112,7 +112,7 @@ def fool_face(p):
 PAINT=(24.95,26.1)
 def fool(S,t):
     p=step(t); x,y,h,rot=fool_place(t,p); pose=fool_pose(p); face,sw=fool_face(p); g=cl((p-PAINT[0])/(PAINT[1]-PAINT[0])); k=dict(t=t,pose=pose,face=face,swap=sw,flip=True,rot=rot,seed=5,jitter=1. if h>250 else .5); isl=h*.98
-    if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.1),dissolve_col=(.75,.70,.60),bright=.95,opacity=1-s3(cl(g*1.5-.35)))
+    if g<1: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),dissolve=cl(g*1.1),dissolve_col=(.75,.70,.60),bright=.95,opacity=1-s3(cl(g*2.1-.30)))
     ink=dict(tint=(.93,.90,.83)); allp=set(S.fool.parts); has=t<28.33
     if g>0: S.inkf.draw(x,y,h,hide=('handR',) if has else (),**k,**ink)
     if g<1: M=S.fool.draw(x,y,h,rim=.25,dissolve=g*1.0,dissolve_col=(1.,.96,.86),hide=('handR',) if has else (),**k)
@@ -139,7 +139,7 @@ def flakes(S,t):
 # ------------------------------------------------------------------ measuring, after Villard
 def measure(S,t):
     if not 23.3<t<29.75: return
-    x,y,h,rot,M=S.fm; hx,hy=x+.012*h,y-.872*h; R=.122*h; top=y-1.0*h; hw=.5*h; TR=[(x,top),(x+.40*h,y),(x-.40*h,y)]; SQ=[(x-hw,y),(x-hw,top),(x+hw,top),(x+hw,y)]; out=1-tl.ramp(t,28.5,29.2); pen=None; ex=tl.ramp(t,25.25,25.95)
+    x,y,h,rot,M=S.fm; hx,hy=x+.012*h,y-.872*h; R=.122*h; top=y-1.0*h; hw=.5*h; TR=[(x,top),(x+.40*h,y),(x-.40*h,y)]; SQ=[(x-hw,y),(x-hw,top),(x+hw,top),(x+hw,y)]; out=(1-tl.ramp(t,28.5,29.2))*(1-.52*tl.ramp(t,26.1,26.8)); pen=None; ex=tl.ramp(t,25.25,25.95)
     a=tl.ramp(t,23.62,24.15,0,1,s3); 
     if a>0: a0=-math.pi/3; a1=a0+2*math.pi*a; arc_light(S,(hx,hy),R,a0,a1,out*.95); pen=(hx+R*math.cos(a1),hy+R*math.sin(a1)) if t<24.2 else None
     def poly(pts,t0,t1,op,w):

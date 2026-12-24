@@ -54,5 +54,11 @@
 | 20.6-21.0 | hold on the ring |
 
 ## Weak spots
-- In the first five seconds the Fool is small in a large dark room; the game is carried by the painted eyes more than by his face.
-- The fall of the Marotte past the fingers is quick and thin; the floor shot carries it.
+- In the first two seconds the Fool enters small and at the dark edge; the room is what one sees.
+- The painted ones play the game with their eyes and heads; on a small screen the first round (1.25-2.0) is easy to miss, the second and third are clear.
+- The Marotte's fall past the fingers is quick (less than a second); the floor shot carries it.
+- The gold ring crosses the third painted figure in the last wide, so its face is half hidden.
+
+## Checked in the final file
+- 504 frames, 21.000 s. First frame: glint centred on (0,-40), about 65 units wide. Last frame: ring centre (-0.7,-40.3), radius 330.2.
+- 8.0-8.5: nothing moves except film grain. 'mad' is exactly 6 poses.

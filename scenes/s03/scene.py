@@ -89,7 +89,7 @@ def setup(S):
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.snail=Puppet(S,'assets/cut/cast/snail'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,0]+=STAND-S.path[36,0]
 def draw(S,t):
     v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
-    K=1 if v<700 else 12
+    K=1 if v<700 else 20
     if K==1: return paint(S,t)
     for i in range(K):
         n0=len(S._stack)
@@ -104,7 +104,7 @@ def paint(S,t,T0=None):
         d=F+z-cz
         if d<90: return
         r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=1. if d>300 else (d-90)/210.
-        near=1. if d>1500 else .52+.48*smooth((d-300)/1200); soft=0. if d>1000 else min(2.4,(1000-d)/300)
+        nl=.52 if z<=0 else .78; near=1. if d>1500 else nl+(1-nl)*smooth((d-300)/1200); soft=0. if d>1000 else min(2.4,(1000-d)/300)
         sx,sy=S.project(x if lx is None else lx,y-h*.5*ay,z); edge=1-.42*smooth(abs(sx-gx*.5)/1150); b=dk*br*near*edge; mc=tuple(m*dk*(.55+.45*edge) for m in MIST)
         kw=dict(h=h,flip=flip,anchor=(ax,ay),z=z,rot=rot,sharp=soft-.5,opacity=op)
         S.sprite(S.tx[n],x,y,bright=b*1.08,flat=hk*.92,flatcol=mc,shadow=sh*(1-hk)*op,shadow_blur=30*r,shadow_off=(-9*r,10*r),shadow_col=(.0,.025,.035),**kw,**fx)
@@ -125,7 +125,7 @@ def paint(S,t,T0=None):
     row(11500,58,((-820,'t_two',600,0),(-640,'t_thin',620,1),(-415,'t_beh',620,0),(-250,'t_r',620,0),(-95,'t_two',620,1),(45,'t_thin',640,0),(118,'t_beh',620,1),(268,'t_thin',640,0),(350,'t_left',640,1),(505,'t_r',640,1),(690,'t_two',640,0),(880,'t_beh',640,0)),sh=.2)
     row(11300,84,((-480,'b_a',150,0),(420,'b_b',140,1),(640,'b_a',170,0),(-900,'b_b',180,1),(-760,'f_low2',150,0),(-250,'f_low2',150,1),(260,'f_low2',140,0),(760,'f_low2',150,1)))
     ground(11200,46,190,[(-900,1,6),(860,0,4),(-60,2,0)],.85)
-    if g>0: glint(S,t,g,dk)
+    if g>0: rays(S,t,n,g); glint(S,t,g,dk)
     mist(2,.44)
     row(7300,84,((-900,'t_r',860,0),(-560,'t_left',880,0),(-330,'t_thin',860,1),(-165,'t_two',880,1),(20,'t_beh',860,1),(330,'t_thin',860,1),(445,'t_two',880,0),(640,'t_r',860,0),(960,'t_left',880,1)))
     row(7100,122,((-900,'f_low2',190,1),(-420,'f_low',170,0),(40,'f_low2',150,0),(520,'f_low',170,1),(960,'f_low2',190,1)))
@@ -142,7 +142,7 @@ def paint(S,t,T0=None):
     row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',505,250,2450,310,flip=True,br=1.25); pc('f_low',668,290,2380,170,flip=True); pc('f_low2',395,286,2385,120); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',548,234,2450,305,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',415,292,2385,105); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
@@ -153,7 +153,7 @@ def paint(S,t,T0=None):
     row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1),(450,'f_low2',150,1)))
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
-    row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1)))
+    row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1),(-1130,'f_low',330,0)))
     pc('p_mush',545,408,60,46,gk=.6); pc('p_mush',596,424,50,34,flip=True,gk=.6)
     pc('p_stump',-640,388,420,330,flip=True,br=1.05); owl(S,n,pc); eyes(S,t,n,g,dk)
     fool(S,t,n,g,dk,gx,gy)
@@ -179,6 +179,19 @@ def snail_x(p): return _snx(p,1.1,10)
 def glint(S,t,g,dk):
     k=.82+.18*math.sin(t*5.1)*math.sin(t*3.3); f=1.
     S.points([[GX,GY]],[[190,190]],(GOLD[0]*.8*g,GOLD[1]*.82*g,GOLD[2]*1.0*g,.5*g),z=GZ,blend='add'); S.points([[GX,GY]],[[36,36]],(2.4*g*k,1.8*g*k,.95*g*k,1.),z=GZ,blend='add')
+def rays(S,t,n,g):
+    '''the painters' way of drawing holy light: fine gold lines, one straight, one waved, behind the trunks'''
+    k=keys(t,[(4.95,0),(5.08,1.),(5.7,.62),(6.6,.42),(8.6,.42),(9.5,0)])
+    if k<=.01: return
+    S.sprite(raytex(S,n%2),GX,GY,h=760*(1.08 if t<5.2 else 1.),z=GZ,tint=(1.9*k,1.45*k,.72*k),blend='add')
+def raytex(S,v):
+    if ('rays',v) not in S._texs:
+        N=1400; a=np.zeros((N,N,4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(N/2,N/2); q=np.random.default_rng(5); M=44
+        for i in range(M):
+            L=(640 if i%4==0 else 500 if i%2==0 else 400)*(1+.10*q.normal()); an=(i+.18*q.normal()+(.5 if v else 0)*.35)*360/M; c.save(); c.rotate(an); P=skia.Path(); r0=62; w=2.6 if i%2==0 else 2.1; X=np.linspace(r0,L,40); wv=np.zeros(40) if i%2==0 else 6.5*np.sin((X-r0)/(L-r0)*6.283*3.5+v*1.2)*np.linspace(.3,1,40); hw=w*(1-(X-r0)/(L-r0))**.7+.25
+            P.moveTo(float(X[0]),float(wv[0]-hw[0])); [P.lineTo(float(x),float(y-h)) for x,y,h in zip(X[1:],wv[1:],hw[1:])]; [P.lineTo(float(x),float(y+h)) for x,y,h in zip(X[::-1],wv[::-1],hw[::-1])]; P.close(); c.drawPath(P,skia.Paint(Color=skia.Color(255,255,255),AntiAlias=True)); c.restore()
+        s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; al=a[...,3].astype(np.float32)/255; Y,X=np.mgrid[0:N,0:N]; r=np.hypot(X-N/2,Y-N/2)/(N/2); al*=np.clip(1.05-r,0,1)**1.1; o=np.dstack([np.full((N,N,3),255,np.uint8),(al*255).astype(np.uint8)]); S.tex(o,key=('rays',v))
+    return S._texs[('rays',v)]
 def eye(c,kind,shut,lx,ly):
     ink=skia.Paint(Color=skia.Color(10,14,16),AntiAlias=True); W=lambda w,col:skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)
     for s in(-1,1):

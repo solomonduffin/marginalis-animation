@@ -1,44 +1,54 @@
-"""Zone C, 10-19 s: the crooked house, two builders, the pig who gains a hat, the Fool and the snail, the dark trunk."""
+"""Zone C, 9-19 s: the crooked house, two builders, the pig who gains a hat, the Fool and the snail, the dark trunk."""
 from kit import *; import math, os, numpy as np, valley; from PIL import Image
 C='assets/cut/s02/'; K='assets/cut/cast/'; P2='assets/plates/s02/'; sin=math.sin
-GAG=11.72           # beam meets cap
+BUMP=10.5; GAG=10.875     # the beam meets the cap; the cap leaves the beam
 PEEK=12.875; OUT=13.25; TRIP=14.25; FLAT=14.625; SEAT=15.375; SIT=15.625; TIP=16.375; DRY=16.875; UP=17.125
 RX,RY=2948,374; FX=3600; SX=3668; FH=470
-def setup(S): S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.fool=Puppet(S,C+'fool2'); S.snail=Puppet(S,K+'snail'); S.hull={n:_hull(S.fool,n) for n in {k for v in WEIGHT.values() for k in v}}; S.toe0=3560
+def setup(S): S.b1=Puppet(S,C+'cast3/builder1'); S.b2=Puppet(S,C+'cast3/builder2'); S.fool=Puppet(S,C+'fool2'); S.snail=Puppet(S,K+'snail'); S.hull={n:_hull(S.fool,n) for n in {k for v in WEIGHT.values() for k in v}}; S.toe0=3560
 def ground(S,x,y,w,h=22,k=.40,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
 SH=dict(shadow=.42,shadow_blur=10,shadow_off=(5,8))
 def house(S,t):
     x,y=3052,318; ground(S,x-60,y-46,640,60,.40); ground(S,x+70,y-10,520,40,.45)
     S.sprite(P2+'house_half.png',x,y,scale=.80,anchor=(.5,1),sat=.80,tint=(1.0,.99,.96),shadow=.40,shadow_blur=16,shadow_off=(8,10)); S.sprite(P2+'ladder.png',x-6,y-6,scale=.80,anchor=(.5,1),rot=9,shadow=.35,shadow_blur=8,shadow_off=(7,5))
     ground(S,x+250,y+24,300,20); S.sprite(P2+'timber.png',x+250,y+26,scale=.62,anchor=(.5,1),shadow=.35,shadow_blur=8,shadow_off=(4,6))
-def cap_path(p):
-    u=(p-GAG)/.75; x0,y0,x1,y1=RX+34,8,RX+222,300
-    return x0+(x1-x0)*u,y0+(y1-y0)*u-560*u*(1-u),u
+def under(p): return 9.75<=p<=9.875           # the dog is between the carrier's legs
+PX_=RX+196
+def cap_path(S,p,t):
+    u=(p-GAG)/.75; x0,y0=tip(S,GAG); y0-=26; x1,y1=PX_+34,298; return x0+(x1-x0)*u,y0+(y1-y0)*u-620*u*(1-u),u
 def pig(S,t):
-    p=step(t); u=p-GAG; run=max(0,u-1.7); x,y=RX+190-190*run,402; f=-1 if run>0 else 1; h=100; s=h/245
-    hop=-24*abs(sin(run*13)) if run else (-22 if .75<=u<.9 else 0); rot=(5*sin(run*13) if run else keys(u,[(-1.,3*sin(p*3)),(.7,0),(.8,9),(1.05,-13),(1.55,-13),(1.65,0)]))
+    p=step(t); u=p-GAG; x,y=PX_,404; h=112; s=h/245
+    hop=-24 if .75<=u<.9 else 0; rot=keys(u,[(-1.,3*sin(p*3)),(-.4,0),(.6,0),(.75,10),(1.,-13),(9,-13)])+(2.5*sin(p*2.) if u>1.2 else 0)
     if abs(x-S.cam[0])>1100: return
-    ground(S,x,y,150,14,.4*(1+hop/70)); S.sprite(C+'v2/pig.png',x,y+hop,h=h,anchor=(.5,1),flip=f<0,rot=rot,**SH)
-    if u>=.75: a=math.radians(rot); mx,my=f*104*s,-172*s; X=x+mx*math.cos(a)-my*math.sin(a); Y=y+hop+mx*math.sin(a)+my*math.cos(a); S.sprite(C+'b_cap.png',X,Y,scale=.38,rot=rot+f*22,flip=f<0,shadow=.35,shadow_blur=5,shadow_off=(3,4))
+    ground(S,x,y,160,14,.4*(1+hop/70)); S.sprite(C+'v2/pig.png',x,y+hop,h=h,anchor=(.5,1),rot=rot,**SH)
+    if u>=.75: q=math.radians(rot); c,d=math.cos(q),math.sin(q); ax,ay=.30*280*s,-.80*h; S.sprite(C+'b_cap.png',x+c*ax-d*ay,y+hop+d*ax+c*ay,scale=.44,rot=rot+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
+BX0=2400; BX1=2540
+def carrier(p):
+    """stands and rests; 8.625 takes up his walk; 9.75 the dog is between his legs; pitches forward, throws himself back, and the beam goes up"""
+    x=keys(p,[(8.625,BX0),(9.75,BX1),(9.875,BX1-2),(10.,BX1+4),(10.125,BX1+8),(10.25,BX1-24),(10.375,BX1-22),(10.5,BX1+27),(10.625,BX1+46),(10.75,BX1+68),(10.875,BX1+60),(11.,BX1+20),(11.125,BX1-30),(11.25,BX1-48)],ease=lambda v:v)
+    if p<=8.625: return x,dict(torso=2+.8*sin(p*1.8),beam=3+.6*sin(p*1.8),head=2*sin(p*1.1),legL=-10,legR=9),None
+    if p<9.75: q=(x-BX0)/156.; return x,add(dict(walk(q,1.,.6,4),armL=0,armR=0),dict(beam=-1+1.4*sin(q*12.6),head=2*sin(p*3))),None
+    n=int(round((p-9.75)*8)); T=[6,13,19,17,-2,-9,-10,-11,-12,-14,-9,-4,0][min(n,12)]; B=[2,5,9,8,8,9,4.2,4.8,5.6,-3,9,12,11][min(n,12)]      # 6 to 8 is the blow, held: the end of the beam stays against the cap and pushes it over
+    pose=dict(torso=T,beam=B,head=[8,14,16,12,-6,-10,-8,-6,-6,-4,4,8,8][min(n,12)],legL=[16,30,44,36,14,4,2,2,2,0,-4,-8,-9][min(n,12)],legR=[-18,-10,2,-4,-22,-20,-16,-16,-16,-12,2,8,8][min(n,12)],root=(0,0,[0,-4,-12,-4,0,0,0,0,0,0,0,0,0][min(n,12)]))
+    if n>12: pose['head']+=1.5*sin(p*2)
+    return x,pose,'fright' if n>=1 else None
+BH=756*.56; BY=RY+12
+def tip(S,p,q=None):
+    x,pose,_=carrier(p); M=S.b2.solve(x,BY,BH,pose,t=p,seed=7); return S.b2.point(M,'beam',920,37)
+def digger(p):
+    u=p-GAG; one=False; face='calm'; show=(); st=sin(p*6.2)
+    if p<BUMP-.25: return dict(torso=2.6*st,shovel=5*sin(p*6.2+.9),head=2*sin(p*3.1)),face,one
+    if p<BUMP: return dict(torso=2,shovel=2,head=2),face,one
+    if p<GAG: n=int(round((p-BUMP)*8)); return dict(torso=[3,5,6][n],shovel=0,head=[8,13,17][n],cap=[(8,8,-4),(17,20,-14),(26,34,-26)][n]),['calm','feel','feel'][n],one
+    n=int(round(u*8))           # 0 head springs back; 1..2 nothing: he has not understood; 3 eyes up; 4 arm; 5..8 pat pat; 9 sees the pig, and that is held
+    pose=dict(torso=[-7,-3,-1,-1,-2,-2,-3,-2,-3,3,5,5][min(n,11)],shovel=[-8,3,0,0,0][min(n,4)],head=[-16,-5,-2,-6,-8,-9,-6,-9,-6,8,14,13][min(n,11)]); one=n>=4; face='calm' if n<3 else 'feel' if n<9 else 'see'
+    if one: pose['arm_up']=[62,0,-7,1,-7,-2,0,0][min(n-4,7)]
+    if n>11: pose['head']+=1.6*sin(p*2.2); pose['arm_up']=[0,-5][int(p*4)%2] if p<12.9 else 0
+    return pose,face,one
 def builders(S,t):
-    p=step(t); u=p-GAG
-    # the man at the mortar
-    st=sin(p*6.2)
-    if u<0: pose=dict(torso=2.6*st,shovel=5*sin(p*6.2+.9),head=2*sin(p*3.1)); face=False
-    else:
-        pose=dict(torso=keys(u,[(0,5),(.12,-6),(.5,-3),(3,-2)]),shovel=0,head=keys(u,[(0,8),(.12,-12),(.75,-9),(1.0,4),(1.6,5),(1.8,-5),(2.2,-5)]))
-        if 1.1<u<1.7: pose['head']+=5*(int(p*8)%2)
-    if 0<=u<.75: pose['root']=(keys(u,[(0,0),(.125,-5),(.25,4),(.5,0)]),0,[0,-20,-6,5,0,0,0][min(6,int(round(u*8)))])
-    if 0<=u<.5: pose['shovel']=[0,-16,-22,-8,0][min(4,int(round(u*8)))]
-    turn=u>1.4; ground(S,RX,RY,190,20); ground(S,RX+100,RY+30,110,14,.5)
-    S.b1.draw(RX+(-70*max(0,min(u,2.4)-1.9) if turn else 0),RY,855*.5,t=t,pose=pose,flip=turn,hide=('cap',) if u>=0 else (),seed=6,**SH)
-    # the man with the beam
-    x=keys(p,[(10.75,2470),(11.47,2535),(GAG,RX-396),(GAG+.25,RX-478),(GAG+2.,RX-478)],ease=lambda v:v); mv=10.75<p<11.47; wait=p<=10.75
-    if wait: pose=dict(torso=5+1.2*sin(p*2.4),beam=3+1.*sin(p*2.4),head=3*sin(p*1.3),legL=-4,legR=3)
-    elif mv: pose=add(dict(walk(p,1.05,.6,4),armL=0,armR=0),dict(beam=-3+1.6*sin(p*6),head=2*sin(p*3)))
-    else: pose=dict(torso=keys(u,[(-.25,0),(-.125,11),(0,9),(.125,-9),(.25,-7),(.6,0),(1.2,2)]),beam=keys(u,[(-.25,-3),(-.125,-17),(0,-17),(.125,2),(.25,5),(.6,2),(1.2,6)]),head=keys(u,[(-.25,0),(-.125,12),(0,6),(.125,-13),(1.2,-11),(1.5,6)]),legL=keys(u,[(-.25,0),(-.125,18),(.125,10),(.25,-6)]),legR=keys(u,[(-.25,0),(-.125,-20),(.125,-10),(.25,5)]))
-    ground(S,x,RY+6,170,20); S.b2.draw(x,RY+6,756*.53,t=t,pose=pose,seed=7,**SH)
-    if 0<=u<.75: X,Y,v=cap_path(p); S.sprite(C+'b_cap.png',X,Y,scale=.50,rot=-430*v,shadow=.30,shadow_blur=9,shadow_off=(8,14))
+    p=step(t); u=p-GAG; pose,face,one=digger(p); ground(S,RX,RY,190,20); ground(S,RX+100,RY+30,110,14,.5)
+    S.b1.draw(RX,RY,855*.5,t=t,pose=pose,swap=dict(head=face,torso='one' if one else 'two'),show=('feel',) if one else (),hide=('cap',) if u>=0 else (),seed=6,**SH)
+    x,pose,f=carrier(p); ground(S,x,BY,178,20); S.b2.draw(x,BY,BH,t=t,pose=pose,swap=dict(head=f or 'calm'),seed=7,**SH)
+    if 0<=u<.75: X,Y,v=cap_path(S,p,t); S.sprite(C+'b_cap.png',X,Y,scale=.50,rot=-14-416*v,shadow=.30,shadow_blur=9,shadow_off=(8,14))
 def snail(S,t):
     p=step(t); u=(p*.45)%1; k=(u/.45)**2*(3-2*u/.45) if u<.45 else 1. if u<.6 else 1-smooth((u-.6)/.4); quiet=TRIP<=p<UP+.3; k=0 if quiet else k
     adv=0 if quiet else 34*(math.floor(p*.45)+(0 if u<.6 else smooth((u-.6)/.4))); base=34*math.floor(TRIP*.45); x=SX+(adv-base if p<TRIP else 0 if quiet else 34*max(0,p-UP-.3)*.45)
@@ -89,7 +99,7 @@ def fool(S,t):
         fd(S,t,x,q,g,T=[14,30,26,10,8][n],Y=gy,lift=lift,face='delight',mface='shock' if n in(1,2) else 'happy',swap={'eyes':'left'}); return
     if p<TRIP:                                    # walks on with his nose in the air, eyes on the dog far ahead
         u=(p-OUT-.625)/(TRIP-OUT-.625); x=3552+(S.toe0-3552)*u; pose=add(walk(p,1.15,.7),dict(head=9,torso=2)); pose['armR']=-14+3*sin(p*5); pose['foreR']=-16; ground(S,x,Y,150,18)
-        fd(S,t,x,pose,'stand',T=8,face='happy',swap={'eyes':'left'},mface='happy'); return
+        fd(S,t,x,pose,'stand',T=8,plant=True,face='happy',swap={'eyes':'left'},mface='happy'); return
     if p<SEAT:
         n=int(round((p-TRIP)*8)); 
         if n<2:                                   # the toe stops dead against the shell; everything above it goes on
@@ -115,7 +125,10 @@ def fool(S,t):
         x=[HX,HX+4,HX+10,HX+18][n]; g=['sit','kneel','crouch','stand'][n]; ground(S,x,Y+3,[360,330,220,160][n],22,.55)
         q=[dict(torso=9,head=4,armR=-74,foreR=-46,armL=48,foreL=-30),dict(root=(4,0,0),torso=-12,head=10,armR=-52,foreR=-40,armL=20,foreL=26),dict(root=(-3,0,0),torso=-13,head=8,armR=-40,foreR=-26,armL=34,foreL=16),dict(root=(1,0,0),torso=3,head=-6,legL=9,legR=-9,armR=-18,foreR=-16,armL=12)][n]
         fd(S,t,x,q,g,T=[3,2,4,7][n],plant=True,face=['happy','blink','happy','happy'][n],mface='smug'); return
-    x=HX+22+(p-UP-.5)*330; ground(S,x,Y,150,18); pose=add(walk(p,1.3,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,face='happy',mface='smug')
+    q=p-UP-.5                                     # two steps; the shade of the wood falls on him: he stops and looks up at it, so does the Marotte; then in he goes
+    x=HX+22+keys(q,[(0,0),(.25,62),(.75,70),(1.5,318)],ease=lambda v:v); ground(S,x,Y,150,18)
+    if .25<=q<.75: i=int(round((q-.25)*8)); fd(S,t,x,dict(root=(-3-i%2,0,0),torso=-4,head=[-8,-14,-15,-13][min(i,3)],legL=12,legR=-12,armL=[30,44,46,40][min(i,3)],foreL=20,armR=-16,foreR=-14,crest=[0,-14,-8,-4][min(i,3)]),'stand',T=6,plant=True,face='curious' if i<3 else 'worry',mface='shock'); return
+    pose=add(walk(p,1.25,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,plant=True,face='happy' if q<.25 else 'curious',mface='smug' if q<.25 else 'worry')
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
 _TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(58))
@@ -126,14 +139,13 @@ def tufts(S,front=False):
         if abs(x-S.cam[0])<960 and y>valley.meadow_y(x)+14: S.sprite(P2+f'tuft{n}.png',x,y,scale=k*(.10+.13*(y-240)/160),flip=f,anchor=(.5,1),tint=(1.02,1.04,.74),opacity=.62)
 def actors(S,t):
     if S.cam[0]<1700: return
-    tufts(S); p=step(t); through=11.375<=p<=11.625
+    tufts(S); p=step(t); through=under(p)
     if through: import dog; dog.draw(S,t)                     # the dog goes between the plank man's legs: behind the near one
     builders(S,t); pig(S,t); fool(S,t)
     if SEAT<=p<UP: [S.sprite(P2+f'tuft{n}.png',HX+dx,y,scale=k,flip=f,anchor=(.5,1),tint=(1.,1.02,.76),shadow=.2,shadow_blur=3,shadow_off=(1,2)) for n,dx,y,k,f in((2,-46,414,.20,False),(1,34,415,.26,True),(0,96,412,.16,False))]
 def front(S,t):
     if S.cam[0]>1700: snail(S,t)
 def closing(S,t):
-    """the trunk slides across the lens: leaves and painted trunks first, from 17.5; the plain trunk of the hand-over from 18.6"""
-    if t<17.4: return
-    z=-900; k=1600/(1600+z); u=min(1.,(t-17.46)/(18.958-17.46)); v=1.62*u-.62*u*u if u>0 else 1.0*u      # comes in quickly, slows to the speed at which scene 03 carries it on
-    end=-1060-760; edge=1000+(end-1000)*v; S.sprite(P2+'closing2.png',edge+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.45,shadow_blur=34,shadow_off=(-20,6))
+    """the edge of the dark wood: two trees with roots and a hanging crown come in from the right and wait while he looks up at them; he walks in; then the old trunk of the hand-over fills the frame"""
+    if t<17.1: return
+    z=-900; k=1600/(1600+z); edge=WOOD(t); S.sprite(P2+'closing3.png',edge+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.45,shadow_blur=34,shadow_off=(-20,6))

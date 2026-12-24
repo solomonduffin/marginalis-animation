@@ -12,7 +12,7 @@ def run(bg):
     def fool(*a,**k): next_('tub'); keep=S.b; S.b=S.b.copy(); r=fool0(*a,**k); S.b=keep; return r
     m.fool=fool; m.draw(S,T); L['front']=S.b.copy(); return {k:v for k,v in L.items()}
 A,B=run(0),run(255)
-yy,xx=np.mgrid[:1080,:1920]; d=np.hypot((xx-960)/540,(yy-540+236)/540); A['back']+=(np.array([1.,.80,.42])*255*(.16*np.exp(-d*d*1.1)+.05)[...,None])     # its warm light, which the stand-in leaves out
+yy,xx=np.mgrid[:1080,:1920]; d=np.hypot((xx-960)/540,(yy-540+236)/540); A['back']+=(np.array([1.,.80,.42])*255*.45*(.16*np.exp(-d*d*1.1)+.05)[...,None])     # its warm light, which the stand-in leaves out
 for n in('back','tub','front'):
     if n=='back': im=np.dstack([A[n],np.full(A[n].shape[:2],255.)])
     else: a=1-np.clip((B[n]-A[n]).mean(-1,keepdims=True)/255,0,1); im=np.dstack([np.where(a>.004,A[n]/np.maximum(a,.004),0),a*255])

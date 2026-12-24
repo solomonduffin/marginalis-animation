@@ -12,14 +12,14 @@ def setup(S):
     for n in('snail','rabbit','rabbit_horn','rabbit_spear','sitter','sol_red','sol_green','vil_yellow','vil_pointer','vil_overseer'): setattr(S,n,Puppet(S,K+n))
     S.painter=Puppet(S,K+'painter_rig'); S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley')
     for f in('sky_day','sky_dusk','ground','town','castle','jround','middle','sun'): S.tex(P+f+'.png')
-    for f in('easel_back','easel_A','easel_B','babel','eye_white','eye_pup','eye_shut','eye_lid'): S.tex(C+f+'.png')
+    for f in('easel_back','easel_A','easel_B','babel','splat','eye_white','eye_pup','eye_shut','eye_lid'): S.tex(C+f+'.png')
 FLOW=['redflower','pinkfl1','orangeflower','pinkfl2','redflower','trumpet']
 # ------------------------------------------------ light and camera
 def dusk(t): return ramp(t,13.7,15.7)
 def gz(y): return lerp(300,-150,clamp((y-215)/330,-.3,1.4))       # the ground is a plane: how deep a foot at height y stands
 CAM=[(0,(-700,150,1.50)),(1.2,(-700,150,1.50)),(3.0,(-640,163,1.66)),(4.4,(-560,163,1.68)),(5.15,(-545,-62,1.74)),(7.5,(-582,-92,2.0)),(7.95,(-582,-92,2.02)),(8.6,(562,152,1.58)),(11.55,(568,158,1.68)),(12.6,(0,0,1.)),(17,(0,0,1.))]
 def cam(t): return keys(t,CAM,smoother)
-FOC=[(0,(-800,260,430)),(1.4,(-800,260,430)),(4.4,(-560,260,430)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,250,420)),(11.7,(590,250,420)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.4,(-60,330,430)),(14.2,(-60,330,430)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
+FOC=[(0,(-800,260,430)),(1.4,(-800,215,430)),(4.4,(-560,215,430)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,195,430)),(11.7,(590,195,430)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.4,(-60,330,430)),(14.2,(-60,330,430)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
 LIT=[(0,0),(.5,0),(1.6,1),(11.9,1),(12.6,.25),(13.0,.3),(13.4,.75),(14.0,.75),(14.6,0),(17,0)]
 def FX(t,near=1.,**k):
     """near 0..1: how black it goes when the sun stands behind it"""
@@ -45,7 +45,7 @@ def babel(S,t):
     """the Fool's tower, very far off, and the tear still open over it"""
     d=dusk(t); x,y,w=-262,60,104; f=dict(flat=.42+.50*d,flatcol=(lerp(.42,.20,d),lerp(.56,.045,d),lerp(.74,.08,d))); p=step(t); kk=(1-.45*d)*(1-.92*ramp(t,4.5,4.9)*(1-ramp(t,8.1,8.5))); yt=y-w*1505/509; k=(1+.9*prog(p,13.25,13.5)*(1-prog(p,14.,14.3)))*kk*(.62+.22*sin(p*7.3)+.16*sin(p*13.1))
     S.points([[x,yt+4]],[[260,260]],(.62,.42,1.,.42*k),z=2600,blend='add'); S.sprite(C+'babel.png',x,y,w=w,anchor=(.5,1),z=2600,**f)
-    S.fool.draw(x+30,yt+24,50,t=t,z=2600,flip=True,seed=2,pose=dict(head=-8),flat=.22+.68*d,flatcol=f['flatcol']); S.points([[x-2,yt-34],[x-2,yt-34]],[[80,110],[17,72]],[(.75,.5,1.2,.7*k),(1.5,1.3,1.7,k)],z=2600,blend='add')
+    S.fool.draw(x+27,yt+33,50,t=t,z=2600,flip=True,seed=2,pose=dict(head=-8),flat=.22+.68*d,flatcol=f['flatcol']); S.points([[x-2,yt-34],[x-2,yt-34]],[[80,110],[17,72]],[(.75,.5,1.2,.7*k),(1.5,1.3,1.7,k)],z=2600,blend='add')
 def sunrise(S,t):
     p=step(t); u=prog(p,14.,16.); 
     if p<14: return
@@ -56,7 +56,7 @@ def ground(S,t):
     d=dusk(t); ys=np.linspace(212,820,9); q=np.array([[S.project(x,y,gz(y)) for x in np.linspace(-1720,1720,9)] for y in ys]); tn=tuple(lerp(a,b,d) for a,b in((1.,.86),(1.,.24),(1.,.15))); xx=np.linspace(-1,1,9)[None]*1.8; yy=np.linspace(0,1,9)[:,None]
     S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))
 def plate(S,n,x0,y0,k,z,t,near,**fx): S.sprite(P+n+'.png',x0,y0,scale=1/k,anchor=(0,0),z=z,**{**FX(t,near),**fx})
-def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.70,shadow=0)
+def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.84,shadow=0)
 JX,JY,JW=-555,-200,250
 def castle(S,t):
     plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(P+'jround.png',JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); snail(S,t)
@@ -79,8 +79,8 @@ def snail(S,t):
     pose=padd(pose,dm.snail_hide(k)) if k>0 else pose; face=pick(p,[(0,'calm'),(5.125,'shock'),(5.375,'blink'),(5.625,'calm'),(5.875,'happy'),(6.875,'blink'),(7.125,'us'),(7.625,'blink'),(7.75,'us'),(8.5,'happy'),(14.4,'shock')])
     S.M_snail=S.snail.draw(JX+21,y,212,t=t,pose=pose,face=face,flip=True,rot=-90,z=240,seed=1,**FX(t,.95,shadow=.4,shadow_blur=12,shadow_off=(6,7)))
 def knights(S,t):
-    p=step(t); y=-122; z=262
-    for i,(P_,x,h) in enumerate(((S.vil_overseer,-388,152),(S.sol_green,-336,154),(S.vil_yellow,-446,152),(S.sol_red,-500,154))):
+    p=step(t); y=-106; z=262
+    for i,(P_,x,h) in enumerate(((S.vil_overseer,-402,172),(S.sol_green,-356,174),(S.vil_yellow,-452,172),(S.sol_red,-494,174))):
         a=(p*1.45+i*.29)%1 if 4.875<p<7.4 else -1; up=(-52*smooth(a/.45) if a<.45 else lerp(-52,38,smooth((a-.45)/.2)) if a<.65 else 38*(1-smooth((a-.65)/.35))) if a>=0 else 0; turn=p>14.4+.125*i
         face='shock' if (p<5.1 or 7.1<p<8.6 or turn) else 'angry' if p<7.1 else 'scared'; po=add(vm.TREMBLE(P_,p) if p<14 else {},dict(armL=up,armR=up*.7,torso=-up*.12)); j=-9*sin(pi*clamp(a)) if a>=0 else 0
         hi=('hat',) if i in(0,2) and p>6.5+.125*i else (); P_.draw(x,y+j+2*sin(p*9+i),h,t=t,pose=po,face=face,flip=not turn,hide=hi,z=z,seed=20+i,**FX(t,.95,shadow=.25,shadow_blur=6,shadow_off=(3,4)))
@@ -142,7 +142,7 @@ def sitting(S,t):
     if 0<=a<.5: k=[.7,1.,.75,.35][int(a*8)]; X,Y=ex+52,ey-300; S.points([[X,Y],[X,Y],[X,Y]],[[150*k,13],[13,150*k],[46*k,46*k]],(1.6*k,1.35*k,.8*k,1),z=z-5,blend='add')
     if 10.1<=p<11.4:
         r=np.random.RandomState(int(p*8)); n=30; a=r.uniform(-3.2,.1,n); d=r.uniform(50,185,n); col=np.array([(.80,.16,.10,1),(.13,.30,.62,1),(.95,.74,.24,1),(.94,.90,.80,1),(.16,.45,.30,1)])[r.randint(5,size=n)]
-        if work: S.points(np.stack([ex+30+np.cos(a)*d,ey-250+np.sin(a)*d*.8],1),np.stack([r.uniform(12,34,n)*(1-.45*(d>120)),r.uniform(12,34,n)*(1-.45*(d>120))],1),col,z=z-10)
+        if work: S.points(np.stack([ex+30+np.cos(a)*d,ey-250+np.sin(a)*d*.8],1),np.stack([r.uniform(12,34,n)*(1-.45*(d>120)),r.uniform(12,34,n)*(1-.45*(d>120))],1),col,rot=r.uniform(0,360,n),img=C+'splat.png',z=z-10)
 def brush(cv):
     g=skia.Paint(AntiAlias=True,StrokeCap=skia.Paint.kRound_Cap,StrokeWidth=5,Color=0xFF3A2214); cv.drawLine(-46,0,26,0,g); g.setColor(0xFF8A5A2C); g.setStrokeWidth(2.6); cv.drawLine(-46,-.5,26,-.5,g); g.setColor(0xFFD9A93E); g.setStrokeWidth(6.4); cv.drawLine(22,0,32,0,g); g.setColor(0xFFB3241A); g.setStrokeWidth(9); cv.drawLine(34,0,45,0,g)
 def painter(S,t,p,g,z,f):
