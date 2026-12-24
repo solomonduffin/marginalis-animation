@@ -4,9 +4,9 @@ import numpy as np, skia, os, sys
 sys.path.insert(0,'scenes/s16'); import tl, solid
 from tl import cl, sm, s3
 DUR=29.5
-VEL=(0xE9/255*1.128,0xDD/255*1.053,0xC0/255*.998)      # measured against the first frame of s17
+VEL=(0xE9/255*1.143,0xDD/255*1.055,0xC0/255*.998)      # measured against the first frame of s17
 # Two clocks. t = the scene on screen. T = the clock everything in tl.py and the plaster frames were made on. WARP says which T is shown at t.
-WARP=[(0,0),(3.,3.),(4.5,5.25),(7.4,8.75),(11.45,12.80),(12.70,16.55),(13.70,17.90),(22.15,26.35),(22.70,26.90),(25.65,28.20),(26.45,28.35),(27.34,29.24),(28.22,29.72),(29.5,31.0)]
+WARP=[(0,0),(3.,3.),(3.75,4.5),(4.5,5.25),(7.4,8.75),(11.45,12.80),(12.70,16.55),(13.05,17.25),(13.70,17.90),(22.15,26.35),(22.70,26.90),(25.65,28.20),(26.45,28.35),(27.34,29.24),(28.22,29.72),(29.5,31.0)]
 LEAVE=25.85; NOW=[0.]      # the Compass leaves his hand at LEAVE (screen clock); NOW = screen clock of this frame
 def W(t): return float(np.interp(t,[a for a,_ in WARP],[b for _,b in WARP]))
 _kstep=step
@@ -52,17 +52,17 @@ def Image_open(p):
     from PIL import Image; return Image.open(p)
 def LAND(): return next(p for p in('assets/plates/s15/land.jpg','assets/plates/s16/land.jpg','out/frames/s02_7.50.png') if os.path.exists(p))
 D3='out/frames3d/s16/'
-PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk;
+PL='''uniform sampler2D pic; uniform float z,hk,op,ct; uniform vec2 off; uniform vec4 dk; uniform vec2 anc;
 vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,1080.),uv=q*px+.5; vec4 c=texture(pic,uv); float a=c.a; vec3 b=PRE; vec3 mx=b; for(int i=0;i<8;i++){ float an=float(i)*.7854; vec4 e=texture(pic,uv+vec2(cos(an),sin(an))*2.3*px); if(e.a>.9) mx=max(mx,e.rgb/e.a); }
  float sl=0.,sa=0.; for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){ vec4 e=texture(pic,uv+vec2(i,j)*4.*px); sl+=dot(e.rgb,vec3(.3,.59,.11)); sa+=e.a; } float ab=sa/49.;
  b=mix(b,mx,.8*hk); b=(b-.5)*ct+.5; float L=clamp((sl/max(sa,1e-3)-.5)*ct+.5,0.,1.); float hs=smoothstep(.45,.9,ab); float L1=clamp(dot(b,vec3(.3,.59,.11)),0.,1.);
- vec2 s=p*vec2(540.,-540.); float w1=.5+.5*sin(6.28318*(s.y*.80+s.x*.42+L*58.)/7.5); float w2=.5+.5*sin(6.28318*(s.y*.55-s.x*.75-L*40.)/7.5);      // two sets of ruled lines that bend with the light on the form
+ vec2 s0=p*vec2(540.,-540.),s=s0-anc; float w1=.5+.5*sin(6.28318*(s.y*.80+s.x*.42+L*58.)/7.5); float w2=.5+.5*sin(6.28318*(s.y*.55-s.x*.75-L*40.)/7.5);      // two sets of ruled lines that bend with the light on the form
  float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8); float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
- float g=fbm3(vec3(q*.012,1.)),g2=fbm3(vec3(q*.11,4.)); vec3 pap=vec3(1.05,1.0,.90)*(.90+.13*g+.10*g2); vec3 e=pow(L1,.80)*pap*1.06; e*=1.-ink*.66*hs; b*=1.; vec2 dd=(s-dk.xy)/dk.z; e*=1.-dk.w*exp(-dot(dd,dd)); return vec4(mix(b,e,hk),a*op); }'''
+ float g=fbm3(vec3(q*.012,1.)),g2=fbm3(vec3(q*.11,4.)); vec3 pap=vec3(1.05,1.0,.90)*(.90+.13*g+.10*g2); vec3 e=pow(L1,.80)*pap*1.06; e*=1.-ink*.66*hs; b*=1.; vec2 dd=(s0-dk.xy)/dk.z; e*=1.-dk.w*exp(-dot(dd,dd)); return vec4(mix(b,e,hk),a*op); }'''
 def dark(S,t):      # the bright tip of a wing beside him steps back while he gives
     k=tl.ramp(t,26.0,26.8)*(1-tl.ramp(t,28.35,28.8)); 
     if k<=0 or not hasattr(S,'fm'): return (0.,0.,1.,0.)
-    x,y,h=S.fm[:3]; return (float(x+.66*h),float(y-.12*h),float(.34*h),float(.80*k))
+    x,y,h=S.fm[:3]; return (float(x+.38*h),float(y-.28*h),float(.30*h),float(.78*k))
 ZOOM=[(10.2,(1.,0,0)),(11.25,(1.52,-250,30)),(11.85,(1.56,-300,50)),(12.4,(1.60,330,-20)),(12.85,(1.62,370,-40)),(13.6,(1.45,150,0)),(16.3,(1.32,0,0)),(17.0,(1.30,0,0)),(17.85,(1.,0,0))]
 def plaster(S,t,op=1.,**fx):
     f=min(int(round(t*24)),713); p=None
@@ -71,11 +71,13 @@ def plaster(S,t,op=1.,**fx):
             q=f'{D3}{m}/{f+g:05d}.png'
             if os.path.exists(q): p=q; break
         if p: break
+    hf=f'{D3}half/{int(t*24+1e-6):05d}.png'
+    if abs((t*24)%1-.5)<=.25 and os.path.exists(hf): p=hf      # between two frames, where the clock runs slowly
     if not p: return
     if S._last and S._last[0]!=p: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(p,S.tex(Image_open(p).convert('RGBA'),key='plaster'))
     if t<5.4: S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx}); return
-    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
+    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else (ox,oy))),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)
@@ -115,8 +117,8 @@ def fool_pose(p):
     bal=dict(armL=48+w(9,20),foreL=10+w(7,14),armR=-46+w(8,20,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=6+w(5,5),legR=-6-w(5,5))
     still=dict(armL=12,foreL=6,armR=14,foreR=64,h_compass=-78,head=-13,torso=-3)
     back=dict(still,head=-16,torso=-7,armL=30,root=(0,-7,0))
-    cat=dict(still,head=9,torso=2); tee=dict(armL=76,foreL=14,armR=-74,foreR=-14,h_compass=80,head=0,torso=0,legL=3,legR=-3)
-    up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=-14,foreL=-6,armR=112,foreR=-6,h_compass=-44,head=-12,torso=14,root=(0,6,0)); empty=dict(give,armR=106,foreR=-10,head=-18); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=66,foreL=24,armR=-60,foreR=-30,head=-14,torso=-6,root=(0,0,-6))
+    cat=dict(still,head=9,torso=2); tee=dict(armL=116,foreL=14,armR=-112,foreR=-16,h_compass=118,head=-4,torso=0,legL=15,legR=-15)
+    up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=-14,foreL=-6,armR=112,foreR=-6,h_compass=-44,head=-12,torso=14,root=(0,6,0)); empty=dict(give,armR=106,foreR=-10,head=-18); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=128,foreL=16,armR=-22,foreR=-30,head=-14,torso=-10,legL=12,legR=-16,root=(0,0,-6))
     K=[(18,bal),(20.1,bal),(20.4,still),(21.6,still),(21.75,back),(22.6,back),(22.85,still),(23.35,still),(23.6,cat),(23.95,cat),(24.2,tee),(26.05,tee),(26.35,up),(26.7,up),(26.9,look),(27.38,look),(27.52,up1),(27.86,up1),(28.0,give),(28.34,give),(28.45,empty),(29.05,empty),(29.2,down),(29.5,down),(29.65,shock)]
     P=keys(p,K,smooth) if p>=18 else bal; P={a:(b if isinstance(b,tuple) else float(b)) for a,b in P.items()}; P=add(P,dangle(p,.55 if p<20.4 else .16))
     sx=-1 if 26.85<=p<27.40 else .42 if 26.68<p<26.85 or 27.40<=p<27.46 else 1

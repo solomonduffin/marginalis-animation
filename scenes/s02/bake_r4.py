@@ -30,7 +30,7 @@ def edges():
         json.dump(r,open(d+'rig.json','w'))
     d=C+'dog4/'; os.makedirs(d,exist_ok=True)
     for f in os.listdir(C+'dog'):
-        if f.endswith('.png'): save(d+f,thin(src(C+'dog/'+f),8,.52,.92))
+        if f.endswith('.png'): save(d+f,thin(src(C+'dog/'+f),8,.36,.72))
     shutil.copy(C+'dog/poses.json',d+'poses.json')
     a,p=addedge(src(P+'house_half.png'),2.4,V*.92); save(P+'house_half4.png',a); print('house pad',p)
 # ---------------------------------------------------------------- the digger
@@ -52,11 +52,11 @@ def digger():
     def mouth(k,w_,h_): k.drawOval(skia.Rect.MakeXYWH(552-w_/2,538+pad-h_/2,w_,h_),st(16,(214,138,116))); k.drawOval(skia.Rect.MakeXYWH(552-w_/2,538+pad-h_/2,w_,h_),fl((74,20,18))); k.drawOval(skia.Rect.MakeXYWH(552-w_/2,538+pad-h_/2,w_,h_),st(5))
     F=dict(head=a,head_feel=lay(a,sk(w,H,lambda k:(feel(k),mouth(k,46,26)))),head_see=lay(a,sk(w,H,lambda k:(see(k),mouth(k,70,84)))))
     for n,q in F.items(): q,p=addedge(q,9,V); q=lay(q,sk(q.shape[1],q.shape[0],lambda k:(k.translate(p,pad+p),lines(k)))); save(d+n+'.png',q)
-    s=.72/3; r['parts']['head'].update(pivot=[330+p,640+pad+p],scale=s,at=[236.,60.]); r['parts']['cap'].update(at=[262+p,170+pad+p],scale=1/s*1.0); json.dump(r,open(d+'rig.json','w'))
+    s=.72/3; r['parts']['head'].update(pivot=[330+p,640+pad+p],scale=s,at=[236.,60.]); r['parts']['cap'].update(at=[262+p,170+pad+p],scale=1/s*1.0); u=src(C+'cast3/builder1/arm_up.png'); hy,hx=np.mgrid[0:u.shape[0],0:u.shape[1]]; ha=(hx<190)&(hy<190)&(u[...,0]-u[...,1]<72)&(u[...,0]>120); ha=G(ha,.8)[...,None]; u[...,:3]=u[...,:3]*(1-ha)+np.clip(u[...,:3]*np.array([1.27,1.20,1.30]),0,255)*ha; save(d+'arm_up.png',u); json.dump(r,open(d+'rig.json','w'))
 # ---------------------------------------------------------------- distance: pale, but drawn
 def inked(n,out,scale,k=1.,sil=1.,hatch=.16,us=1.,col=(74,56,50)):
     """fine ink on the colour edges, a broken outline, thin hatching in the shade; line width about 1.7 px on screen"""
-    a=src(P+n+'.png'); m=np.clip((a[...,3]/255-.5)*2.6+.5,0,1); h,w=m.shape; f=a[...,:3].copy(); hole=m<.5; bg=cv2.blur(f*m[...,None],(15,15))/np.maximum(cv2.blur(m,(15,15)),1e-2)[...,None]; f=np.where(hole[...,None],bg,f); f=np.clip(f,0,255)
+    a=src(P+n+'.png'); m=np.clip((a[...,3]/255-.5)*2.6+.5,0,1) if sil else (a[...,3]>2).astype(np.float32); h,w=m.shape; f=a[...,:3].copy(); hole=m<.5; bg=cv2.blur(f*m[...,None],(15,15))/np.maximum(cv2.blur(m,(15,15)),1e-2)[...,None]; f=np.where(hole[...,None],bg,f); f=np.clip(f,0,255)
     q8=np.clip(f,0,255).astype(np.uint8); q8=cv2.medianBlur(q8,5); b=q8.astype(np.float32)
     for _ in range(3): b=cv2.bilateralFilter(b,9,30,2.2/scale)
     f=b+(f-b)*.30; f=f+us*(.95*(b-G(b,1.4/scale))+.40*(b-G(b,5/scale))); L=b@np.array([.35,.45,.2],np.float32); s0=.72/scale; D=G(L,s0)-G(L,s0*2.4); ln=ss(1.6,6.5,-D); Cb=cv2.cvtColor(np.clip(b,0,255).astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); D2=np.abs(G(Cb[...,1],s0)-G(Cb[...,1],s0*2.4))+np.abs(G(Cb[...,2],s0)-G(Cb[...,2],s0*2.4)); ln=np.maximum(ln,.5*ss(1.8,5.,D2)*(D<0))
@@ -64,8 +64,13 @@ def inked(n,out,scale,k=1.,sil=1.,hatch=.16,us=1.,col=(74,56,50)):
     br=np.clip(.80+.38*noise(h,w,int(26/scale),7),.25,1.); ln=ln*br*k; d=cv2.distanceTransform((np.pad(m,1)>.5).astype(np.uint8),cv2.DIST_L2,5)[1:-1,1:-1]; wd=.95/scale*np.clip(1+.55*noise(h,w,int(18/scale),9),.2,1.8); e=np.clip(wd-np.abs(d-1.0/scale*.7)+.5,0,1)*sil*np.clip(.86+.5*noise(h,w,int(40/scale),11),.15,1.)*(np.arange(h)[:,None]<h-6)*((np.arange(w)[None]>5)&(np.arange(w)[None]<w-6))
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32); Ls=G(L,3/scale); per=4.6/scale; hz=np.clip(1-np.abs(((xx*.72+yy*.70+4*noise(h,w,int(30/scale),13))%per)-per/2)/(.42/scale)*.8,0,1)*ss(118,70,Ls)*hatch*2.2
     q=np.clip(np.maximum(np.maximum(ln*.72,e*.80),hz),0,.9)[...,None]; f=np.clip(f,0,255)*(1-q)+np.array(col,np.float32)*q; save(P+out,np.dstack([np.clip(f,0,255),m*255]))
+def towns():
+    """sharp little cities for the far bank (the same painters, cut at their own size): they stand where the blue distance had only smears of gold"""
+    a=src(C+'city.png'); h,w=a.shape[:2]; a=a[:int(h*.72)]; a[...,3]*=ss(0,60,a.shape[0]-np.arange(a.shape[0]))[:,None]; save(P+'town0.png',a)
+    a=src(C+'castle_hill.png'); h,w=a.shape[:2]; a=a[:int(h*.42),:int(w*.69)]; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32); print('castle',a.shape); a[...,3]*=ss(0,70,a.shape[0]-yy); save(P+'town1.png',a)
+    a=src(C+'church_cliff.png'); h,w=a.shape[:2]; a=a[int(h*.02):int(h*.47),int(w*.60):]; a[...,3]*=ss(0,50,a.shape[0]-np.arange(a.shape[0]))[:,None]; save(P+'town2.png',a)
 def far(): 
-    inked('castle','castle_ink.png',.60); inked('patmos3','patmos_ink.png',.677,.85); inked('cliff2','cliff_ink.png',.46,.8); inked('hill_c','hill_ink.png',.66,.8); inked('far3','far_ink.png',.74,1.,1.,.0,1.25,(66,74,92))
+    inked('castle','castle_ink.png',.60); inked('patmos3','patmos_ink.png',.677,.85); inked('cliff2','cliff_ink.png',.46,.8); inked('hill_c','hill_ink.png',.66,.8); inked('far3','far_ink.png',.74,1.,0.,.0,1.25,(66,74,92)); a=np.asarray(Image.open(P+'far_ink.png')).astype(np.float32); a[...,3]=src(P+'far3.png')[...,3]; o=src(P+'far3.png')[...,:3]; yy=np.arange(a.shape[0])[:,None]; g=((G(o[...,0]-o[...,2],1.5)>-14)&(yy<620)&(np.arange(a.shape[1])[None]>140)).astype(np.uint8); g=G(cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))),2.5); inv=1-g; c=a[...,:3]*inv[...,None]; f=G(c,26)/np.maximum(G(inv,26),.02)[...,None]; tex=np.stack([noise(a.shape[0],a.shape[1],7,31)*2.2+noise(a.shape[0],a.shape[1],2,32)*2.]*3,-1); a[...,:3]=np.clip(a[...,:3]*(1-g[...,None])+(f+tex)*g[...,None],0,255); save(P+'far_ink.png',a)
 # ---------------------------------------------------------------- the Fool's shoulders
 def pins():
     F=C+'fool2/'; M='assets/cut/fool/motley/'; r=json.load(open(F+'rig.json')); mr=json.load(open(M+'rig.json')); old=C+'fool2/_before4/'; os.makedirs(old,exist_ok=True)
@@ -93,4 +98,4 @@ def wood():
     put(big(src(W3+'g_tuss1.png'),.9),700,H-190,(.9,.95,.8)); b=big(src(W3+'t_giant.png'),.72); hh,ww=b.shape[:2]; Yw,Xw=np.mgrid[0:hh,0:ww].astype(np.float32); pm=b.copy(); pm[...,:3]*=pm[...,3:]/255; pm=cv2.remap(pm,Xw+5*noise(hh,ww,34,21)+3*noise(hh,ww,9,22),Yw+3*noise(hh,ww,16,23),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT); pm[...,:3]=np.where(pm[...,3:]>1,pm[...,:3]*255/np.maximum(pm[...,3:],1),0); put(pm,-50,H+110-hh,(1.7,1.9,1.4))
     g=big(src(P+'near_grass.png'),.62); g[...,3]*=1-np.clip((np.arange(g.shape[1])-900)/160,0,1)[None]; put(g,60,H-128,(.40,.50,.42)); save(P+'closing4.png',F)
 if __name__=='__main__':
-    w=sys.argv[2:] or ['edges','digger','far','pins','wood']; [globals()[n]() for n in w]
+    w=sys.argv[2:] or ['edges','digger','far','towns','pins','wood']; [globals()[n]() for n in w]

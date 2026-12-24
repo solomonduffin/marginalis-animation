@@ -1,6 +1,6 @@
-# s06 ORDER, 20 s
+# s06 ORDER, 19.375 s
 
-Five shots: the valley obeys (0 to 10.25), the crooked house and the man who lives in it (10.25 to 11.5), the parade and forty canvases (11.5 to 15), the painter alone among them (15 to 15.625), the last flower (15.625 to 20).
+19.375 s = 31 beats of .625. Five shots: the valley obeys (0 to 7.125), the crooked house and the man who lives in it (7.125 to 9.375), the parade and forty canvases (9.375 to 13.125), the painter alone among them (13.125 to 15), the last flower (15 to 19.375).
 
 ## Decisions
 - The beat is 0.625 s (five poses), as DIRECTOR.md, docs/SOUND.md and audio/cues/s06.json say. The first brief said 0.615; that would drift off the eight poses a second.
@@ -11,17 +11,54 @@ Five shots: the valley obeys (0 to 10.25), the crooked house and the man who liv
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, as in the Nuremberg Chronicle.
 - At the flower he uses finger and thumb, not the compass: a hand at a stem is understood at once.
 
-## Exact times (all on poses)
-0.25 cloth falls; 0.5 compass thrown, 0.875 caught; 1.25 valley clicks home, gold rule; 1.875 / 2.5 / 3.125 river; 3.125 rule; 3.75 to 6.25 trees, nine pops every .3125; 5.625 rule; 6.25 to 8.125 fields, twelve rows every .15625; about 6.5 two women are hopped onto their tiles; 7.5 rule; 8.125 / 8.75 / 9.375 / 10.0 houses, towns at the first three, castle at 10.0; 9.375 to 10.625 squeeze; 10.25 cut closer; 10.625 pops flat; 10.875 hatch opens; 11.25 / 11.875 / 12.5 / 13.125 / 13.75 / 14.375 hats (lodger and ploughman, poet, builders and the whole crowd, painter, swan, lamb); smiles .3125 after each; 11.5 cut; 13.125 her canvas flips to the Fool, then forty canvases from the right until 14.75; 14.625 to 14.75 the one crooked canvas is put straight; 15.0 cut to her, everything stops, a tear; 15.25 all the painted eyes turn to her; 15.625 cut, flower grows until 16.125; 16.25 to 16.625 he leans in; 16.75 to 17.375 straightens; 17.5 snaps; 17.75 his face falls, 18.25 one blink; petals land about 18.25, 18.75 and 19.5; 18.125 gold line rises, full height about 19.5, all dark by 19.65.
+## Second: what is heard (19.375 s, new cut of 22:15; replaces every older time)
+0.25: the painted cloth of the village falls, heavy wood and cloth
+0.5: the compass is thrown over his head
+0.875: and caught
+1.25: the valley clicks home; the first gold rule starts, arrives 1.875
+1.875: RIVER, first piece snaps straight
+2.25: river, second piece (light)
+2.5: river, third piece, straight to the horizon; second gold rule starts, arrives 3.125
+3.125: TREES, nine pops, one every .125, the last at 4.125 (3.125 is the strong one; 3.875, 4.0, 4.125 are whole rows)
+3.75: third gold rule, a whole net of lines, arrives 4.375
+4.375: FIELDS, twelve rows flip, one every .0625, done by 5.125; two women and seven sheep are hopped on to their tiles 4.5 to 5.0; a thin gold line runs along the horizon, arrives 5.0
+5.0: HOUSES, first row, and the first two towns
+5.25: second row, two more towns
+5.5: third row, the last two towns
+5.625: fourth row; the CASTLE clicks into the middle; his heels come together
+5.625 to 6.25: everything is finished. One beat of still air; 6.0 a small smug nod
+6.25: two gold lines close on the crooked house, it creaks and is squeezed, wobbling, until 7.375 (cut closer at 7.125)
+7.5: THE HOUSE POPS FLAT; straw and dust until 8.1
+7.625 to 8.375: silence, nothing moves
+8.375: a hatch opens
+8.75: a hat lands on the man in the hatch
+9.375: cut to the people; hat on the ploughman (this and each later hat: a painted smile .3125 after)
+10.0: hat, poet
+10.625: hats, both builders and the whole crowd; from 10.875 they march, all the same foot, heads tick on every beat
+11.25: hat, painter; her canvas flips to the Fool; then forty canvases from the right, faster and faster, done by 12.875
+11.875: hat, swan
+12.5: hat, lamb
+12.75 to 12.875: the one crooked canvas is put straight (tock at 12.875)
+13.125: cut to her. Everything stops
+13.375: a tear
+13.75: all the painted eyes turn to her (one soft eyeturn); she looks up
+14.25: she bows her head; brush strokes at 14.375 and 14.625
+15.0: cut; one flower grows crooked, until 15.5
+15.5 to 16.0: the Fool leans in, very large
+16.25 to 16.8: straightens it, small creaks
+16.875: IT SNAPS (beat 27). Nothing for half a second after
+17.125: his face falls; 17.625 one blink
+17.6, 18.1, 18.9: three petals land
+17.5: one last gold line goes straight up, full height about 18.85
+19.0: all dark but the line
+19.375: end
 
-## The Fool's poses in the wide shot (one for each command, after the director's note of 21:08)
-0.5 throws the compass over his head, 0.875 catches it in the other hand; 1.25 points with his whole body; 1.875 stamps; 2.25 leans back and judges; 2.5 stamps; 3.125 the fencer; 3.75 to 5.0 conducts the trees; 5.625 deep, down at the fields; 6.25 compass on the shoulder, chest out; 7.25 arm straight up, 7.5 a signpost; 8.125 heels together; 8.375 to 8.625 a glance and a small smug nod back at the Marotte; 8.75 presents the compass; 9.375 to 10.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands in the grass behind him (left sad on the ground in scene 5, picked up at last in scene 7) and does not nod back.
+## The Fool's poses in the wide shot (one for each command)
+0.5 throws, 0.875 catches; 1.25 points with his whole body; 1.875 stamps; 2.125 leans back and judges; 2.5 the fencer; 3.125 conducts the trees; 3.75 deep, down at the fields; 4.375 compass on the shoulder, chest out; 4.875 arm straight up, 5.0 a signpost; 5.625 heels together, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands in the grass behind him and does not nod back.
 
 ## Joins
-Frame 0 uses scene 5's last pose (compass in the tan-sleeved hand), its glow (.45) and its grade, which blends into this scene's by 1.6. The last frame uses scene 7's own line sprite.
-
-## Wishes for the sound
-- 10.875 a small hatch; 15.25 one soft `eyeturn`; the canvas flips should be over by 14.75 (they now run to 15.07). The growing of the flower may begin at 15.3 over the painter's face.
+Frame 0 uses scene 5's last pose (compass in his right, tan-sleeved hand), its light and its grade, which blends into this scene's by 1.6; it is matched to the final of 22:15. The compass is then thrown to his left hand in plain sight. The last frame uses scene 7's own line sprite.
+clock() in scene.py turns film seconds into the seconds the later shots were first timed in.
 
 ## Weak spots
 - The front five keep their own arms (each rig is one drawn gesture), so 'same pose' is same step, same nod, same hat, same smile.
@@ -45,6 +82,4 @@ bake_city.py (after bake_town.py): town2.png, the city panel with a wall tower o
 bake_maytree.py: scene 2's tree_may_r with its sliced side rebuilt.
 bake_match.py also takes a still of scene 5 as reference: render.py s05 --at 15.95, render.py s06 --at 0, then bake_match.py out/frames/s06_0.00.png gpu out/frames/s05_15.95.png.
 
-## Open question for the director: the length
-This scene is 20 s, as its brief says, and audio/cues/s06.json is cut to these times. DIRECTOR.md and docs/DIRECTION.md (21:51) ask for 19.375 s with a faster ruling, 1.7 s for the painter's close-up and half a second more on the flat house. Not done: it contradicts the brief, and picture and cues must change together. The close-up of the painter is .625 s (15.0 to 15.625).
-The compass starts in his right hand, as scene 5 leaves it, and is thrown to the left at 0.5 in plain sight.
+The 20 s version is kept as out/versions/s06_20s.mp4. The length 19.375 was confirmed by the director at 22:03.

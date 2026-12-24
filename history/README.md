@@ -1011,3 +1011,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **22:16  s05.** The crown is too big: it drops over his eyes, and he grins, blind. New engraved sun as his halo
 
 ![](s05/2216_s05_crown_eyes.jpg)
+
+**22:19  s10.** s10: final version 4
+
+[watch the clip](s10/2219_final.mp4)

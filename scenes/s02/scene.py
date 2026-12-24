@@ -81,7 +81,7 @@ def haze(S,t):
     k=1600/3600.; S.sprite(P2+'haze.png',S.cam[0]*k,-70,scale=1.,sx=2600/8.,sy=.60,z=2000,opacity=.34)
 # ---- zone B ----
 def river_acts(S,t):
-    p=step(t); x=keys(t,[(0,1610),(4.3,1352),(6.2,1262),(12,1200)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=.86,tint=(.92,.92,.94))
+    p=step(t); x=1185 if p<.125 else keys(t,[(0,1690),(3.4,1640),(6.,1330),(12,1240)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=.86,tint=(.92,.92,.94))
     sk=back(t)
     for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-46,0),('swan2',842,226,.44,-40,1))): S.sprite(C+'v2/'+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))
 def river(S,t): bankside(S,t); river_acts(S,t)
@@ -190,15 +190,16 @@ def draw(S,t):
     zm=ZOOM(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),zoom=zm); S.post.update(paper=.30,vig=.26+.10*(back(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
     k=back(t); far_k=k*(1-ramp(t,4.3,5.6)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
     fx=dict(far=h('far',.03),castle=h('castle',.10,.12),patmos=h('patmos',.09,.12),cliff=h('cliff',.08),july=h('july',.08),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
-    if t<.95:                                      # the inked planes come in over the first second, so that frame 0 is the picture scene 01 ends on
-        S.V.update({n:S.V[n+'_soft'] for n in INKED}); q=ramp(t,.04,.9)
-        def over(names):
-            for n in names:
-                if q>0: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
-        order=valley.ORDER
-        valley.ORDER=[x for n in order for x in ([n,'@ink_'+n] if n in INKED else [n])]
-        try: valley.draw_valley(S,t,S.V,acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing,**{'ink_'+n:(lambda S,t,n=n:over([n])) for n in INKED}),planes=SET,skip=('near_branch','flowers'),fx=fx)
-        finally: valley.ORDER=order
-        return
-    S.V.update({n:S.V[n+'_ink'] for n in INKED})
-    valley.draw_valley(S,t,S.V,acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing),planes=SET,skip=('near_branch','flowers'),fx=fx)
+    q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on
+    if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
+    else: S.V.update({n:S.V[n+'_ink'] for n in INKED})
+    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing); order=valley.ORDER
+    def over(S,t,n):
+        if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
+        if n=='far' and q>0: towns(S,q)
+    acts.update({'ink_'+n:(lambda S,t,n=n:over(S,t,n)) for n in INKED}); valley.ORDER=[x for n in order for x in ([n,'@ink_'+n] if n in INKED else [n])]
+    try: valley.draw_valley(S,t,S.V,acts=acts,planes=SET,skip=('near_branch','flowers'),fx=fx)
+    finally: valley.ORDER=order
+TOWNS=[(228,-26,0,.215,0),(585,-62,1,.27,0),(795,-66,2,.20,0),(1075,-30,0,.23,1),(1345,-60,1,.25,1)]
+def towns(S,q):
+    for x,y,i,k,f in TOWNS: S.sprite(P2+f'town{i}.png',x,y,scale=k,flip=bool(f),anchor=(.5,1),z=5200,opacity=q,flat=.40,flatcol=valley.HAZE,sat=.85)

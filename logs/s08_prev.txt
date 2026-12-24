@@ -2,3 +2,6 @@
 [queue] s08 preview: waiting for gpu, 14 in line
 [queue] s08 preview: waiting for gpu, 12 in line
 [queue] s08 preview: waiting for gpu, 15 in line
+[queue] s08 preview: waiting for gpu, 13 in line
+[queue] s08 preview: waiting for gpu, 15 in line
+[queue] s08 preview: waiting for gpu, 13 in line

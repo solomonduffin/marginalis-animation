@@ -95,3 +95,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **22:03** s02 gauntlet: three rounds, every new version beat the old one, a stranger now understands the story; the still loses to the Bening each time. Fourth and last round started with the story direction (his trick, nobody looks) and the critic's points.
 
 **22:17** Builders of s03, s11, s12 finished. Sent on to direction and gauntlet. s12's first half is sparse, s15's empty plain weak, s15's folding superb.
+
+**22:18** GPU queue: the render that holds the GPU now runs above normal CPU priority, CPU jobs below normal. Profile: renders wait mostly on the CPU (same scene 27 s quiet, 47 s with the machine busy).

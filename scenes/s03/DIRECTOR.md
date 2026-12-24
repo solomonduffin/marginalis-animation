@@ -1,4 +1,4 @@
-FROM THE DIRECTOR, 22:19, after watching your final. A beautiful wood: the depth, the gold rays, the long shadow. Points marked MUST first.
+FROM THE DIRECTOR, 22:17, after watching your final. A beautiful wood: the depth, the gold rays, the long shadow. Points marked MUST first.
 1. MUST. From 1.5 to 4.9 s the Fool is small and the freeze is hard to read. Bring the camera nearer, so that he is at least 40 percent of the frame high when he freezes, and lift his foot clear of the Marotte's stick: one clean silhouette against the pale mist. The joke must read without sound: he looks, all eyes shut; he turns away, all eyes open.
 2. A warm accent before the glint: a few small mushrooms, a red berry or a fox eye, so that the first half is not one blue-green tone.
 3. The glint in your last frame must have the size and brightness of the first frame of out/scenes/s04.mp4 (40 px wide, at (0,-40)); compare the two frames side by side.

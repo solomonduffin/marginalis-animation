@@ -4,5 +4,5 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.
 from kit.gpuq import gpu_slot
 B=os.path.join(R,'tools','bin','blender-4.5.18-windows-x64','blender.exe')
 while True:
-    with gpu_slot('blender '+sys.argv[1]): c=subprocess.call([B,'-b','--factory-startup','--python-exit-code','1','-P',sys.argv[2],'--',*sys.argv[3:]])
+    with gpu_slot('blender '+sys.argv[1]): c=subprocess.call([B,'-b','--factory-startup','--python-exit-code','1','-P',sys.argv[2],'--',*sys.argv[3:]],creationflags=0x8000)
     if c!=3: sys.exit(c)

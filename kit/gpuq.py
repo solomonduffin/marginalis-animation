@@ -9,6 +9,9 @@ def _alive(pid):
     k=ctypes.windll.kernel32; h=k.OpenProcess(0x1000,False,pid)
     if not h: return False
     c=ctypes.c_ulong(); k.GetExitCodeProcess(h,ctypes.byref(c)); k.CloseHandle(h); return c.value==259
+def _prio(c):
+    """priority of this process only: 0x8000 above normal, 0x20 normal, 0x4000 below normal"""
+    k=ctypes.windll.kernel32; k.GetCurrentProcess.restype=ctypes.c_void_p; k.SetPriorityClass.argtypes=[ctypes.c_void_p,ctypes.c_ulong]; return bool(k.SetPriorityClass(k.GetCurrentProcess(),c))
 def _tickets(q):
     out=[]
     for f in sorted(os.listdir(QD)):
@@ -40,9 +43,10 @@ def slot(q,label,n=1,quiet=False,late=0.):
             if f in _tickets(q)[:n] and (n>1 or _claim(q)): own=n==1; break
             if not quiet and time.time()-t0>10 and time.time()-told>60: print(f'[queue] {label}: waiting for {q}, {len(_tickets(q))} in line',file=sys.stderr,flush=True); told=time.time()
             time.sleep(.15)
-        t1=time.time(); yield info
+        t1=time.time(); _prio(0x8000 if q=='gpu' else 0x4000); yield info       # the job that holds the GPU goes before background work, CPU jobs after everything else
         with open(os.path.join(ROOT,'logs',q+'_jobs.jsonl'),'a') as g: g.write(json.dumps(dict(at=time.strftime('%H:%M:%S'),label=label,wait=round(t1-t0,1),run=round(time.time()-t1,1),**info))+'\n')
     finally:
+        _prio(0x20)
         for x in ([os.path.join(QD,q+'.run')] if own else [])+[p]:
             for _ in range(20):
                 try: os.remove(x); break

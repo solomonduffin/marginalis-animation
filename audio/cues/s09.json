@@ -1,7 +1,7 @@
 [
 {"t":-0.8,"s":"drone_low_rumble","g":-15,"in":70,"len":12.85,"a":1.5,"r":0.02,"bus":"amb","note":"the engine under the heavens"},
 {"t":0,"s":"syn:ringtone","g":-13,"k":{"d":6,"beat":0.7},"a":0.4,"r":2,"bus":"music","rev":0.25,"note":"ring hum, carried over from the mirror"},
-{"t":0.6,"s":"syn:ratchet","g":-8,"k":{"d":11.4,"r0":2.5,"r1":8,"f":420,"seed":1},"a":0.15,"pan":-0.55,"rev":0.2,"key":"the first paper wheel"},
+{"t":0.6,"s":"syn:ratchet","g":-8,"k":{"d":11.4,"r0":2.5,"r1":8,"f":420,"seed":1},"a":0.01,"pan":-0.55,"rev":0.2,"key":"the first paper wheel","in":0.375},
 {"t":1.5,"s":"syn:ratchet","g":-10,"k":{"d":10.5,"r0":4,"r1":14,"f":760,"seed":2},"a":0.1,"pan":0.45,"rev":0.2,"note":"the second"},
 {"t":2.6,"s":"syn:ratchet","g":-14,"k":{"d":9.4,"r0":7,"r1":24,"f":1350,"seed":3},"a":0.1,"pan":0.05,"rev":0.2,"note":"planets"},
 {"t":2.6,"s":"amb_wind_tonal","g":-17,"in":2,"len":9.45,"a":2.0,"r":0.02,"bus":"amb","rate":1.04,"rev":0.1},
