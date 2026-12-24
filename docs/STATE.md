@@ -1,7 +1,7 @@
 # PAUSED 06:31, 24 Dec (usage limit): how to go on
 
 Complete, in sync, playable: `out/film/film.mp4` (built 06:16, 6:16.4, 1080p). Finals newer than that film: s05 06:25, s16 06:28, s15 06:30, s17 06:21, s10 (red shoes, 06:31 or later).
-Do NOT rebuild before the sound has followed: in s16 the giving moved by 0.75 s (MOVED lines in scenes/s16/NOTES.md); the mix is still that of 05:57.
+The mix (out/audio/mix.wav, 06:28) already has the moved events of s16. A new film from the present finals was started at the pause (log: logs/film_pause.log); it replaces out/film/film.mp4 when it is done and has NOT been watched or measured. The checked film of 06:16 is kept as out/film/old/film_0616.mp4.
 
 1. `rm logs/PAUSE`. All workflows are stopped (peaks.js, finish.js, last.js); their builders were cut off in the middle.
 2. Repairs that were finished in code but whose final had not run yet: s12 (leap held, whole fall), s04, s06 (arm in the poppy close-up). Look at stills, then `render.py sNN --final`.
