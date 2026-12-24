@@ -2006,6 +2006,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s06/0945_final.mp4)
 
+**09:54  film.** The whole film at picture lock
+
+![](film/0954_whole.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

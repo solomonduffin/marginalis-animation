@@ -96,5 +96,5 @@
 {"t":19.21,"s":"mute","len":0.77,"a":0.16,"r":0.015,"of":["music","fx"],"note":"THE CHILD IS GREY. Nearly silent until the cut"},
 {"t":19.21,"s":"mute","g":-20,"len":0.77,"a":0.16,"r":0.015,"of":["amb"]},
 {"t":19.4,"s":"hold","len":0.52,"max":-40},
-{"t":19.5,"s":"syn:step","g":-25,"k":{"seed":82,"w":0.4},"pan":-0.75,"bus":"solo","note":"the flower snatches back its hand"}
+{"t":19.5,"s":"syn:step","g":-35,"k":{"seed":82,"w":0.4},"pan":-0.75,"bus":"solo","note":"the flower snatches back its hand"}
 ]
