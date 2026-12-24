@@ -14,13 +14,8 @@ if o.use=='film':
     l=o.license.lower()
     if not l or 'nd' in l.replace('-',' ').split() or 'all rights' in l: sys.exit('REFUSED: licence missing or not usable in the film: '+o.license)
     if not o.page: sys.exit('REFUSED: --page is required for film assets')
-for i in range(6):
-    try:
-        r=requests.get(o.url,headers=UA,timeout=180)
-        if r.status_code==200: break
-        print('http',r.status_code); time.sleep(4*(i+1))
-    except Exception as e: print('retry',e); time.sleep(3*(i+1))
-else: sys.exit('FAILED')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import net
+r=net.get(o.url)
 im=Image.open(io.BytesIO(r.content)); full=im.size; im=im.convert('RGBA' if im.mode in('RGBA','LA','P') and 'transparency' in im.info or im.mode=='RGBA' else 'RGB')
 if max(im.size)>o.max: im.thumbnail((o.max,o.max),Image.LANCZOS)
 d=os.path.join(root,'research','raw',o.topic); os.makedirs(d,exist_ok=True)

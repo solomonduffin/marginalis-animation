@@ -4,12 +4,8 @@ import sys,argparse,requests,io,time,re
 from PIL import Image,ImageDraw
 UA={'User-Agent':'Mozilla/5.0 (compatible; AssetResearch/1.0; generic research script)'}
 API='https://commons.wikimedia.org/w/api.php'
-def get(params,tries=5):
-    for i in range(tries):
-        r=requests.get(API,params=params,headers=UA,timeout=40)
-        if r.status_code==200: return r.json()
-        time.sleep(2*(i+1))
-    r.raise_for_status()
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import net
+def get(params): return net.get(API,params,40).json()
 def search(q=None,cat=None,n=20):
     p=dict(action='query',format='json',prop='imageinfo',iiprop='url|size|extmetadata|mime',iiurlwidth=330,iiextmetadatafilter='LicenseShortName|Artist|ObjectName|DateTimeOriginal|Credit')
     if cat: p.update(generator='categorymembers',gcmtitle=cat,gcmtype='file',gcmlimit=n)
@@ -26,9 +22,9 @@ def sheet(items,path,cols=5,cell=300):
     for i,it in enumerate(items):
         x,y=(i%cols)*cell,(i//cols)*(cell+18)
         try:
-            t=Image.open(io.BytesIO(requests.get(it['thumb'],headers=UA,timeout=30).content)).convert('RGB'); t.thumbnail((cell-6,cell-6)); im.paste(t,(x+3,y+18))
-        except Exception as e: pass
-        d.text((x+4,y+3),f"{i}: {it['w']}x{it['h']}",fill='#fff'); time.sleep(.05)
+            t=Image.open(io.BytesIO(net.get(it['thumb'],timeout=30,tries=4).content)).convert('RGB'); t.thumbnail((cell-6,cell-6)); im.paste(t,(x+3,y+18))
+        except (Exception,SystemExit) as e: pass
+        d.text((x+4,y+3),f"{i}: {it['w']}x{it['h']}",fill='#fff')
     im.save(path,quality=85)
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('q',nargs='?'); a.add_argument('-n',type=int,default=20); a.add_argument('--cat'); a.add_argument('--min',type=int,default=0); a.add_argument('--sheet')
