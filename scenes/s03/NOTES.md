@@ -1,4 +1,47 @@
-# s03 The dark wood. VERSION 2 (24 December, 14.5 s). This part holds over everything below it.
+# s03 The dark wood. VERSION 3 (24 December, repairs round 1, 18.0 s). This part holds over everything below it.
+
+**In one line:** he is a little afraid, and then the light wants him; she says no, and he puts her aside. Faces: `worry` (eyes up when he looks up) | `wonder` | once `curious` with a straight mouth, down at the Marotte | `wonder`. No others.
+
+| s | what happens |
+|---|---|
+| 0 to 1.5 | The trunk of s02 slides off at the speed it had in s02 (gone at 0.6; before, it stood nearly still for half a second), the trunks part. |
+| 1.5 to 4.4 | He creeps in, one step every 0.75 s, a wait after each. Seven pairs of eyes open, one every 0.375 s, the last before the camera moves. |
+| 4.2 to 5.05 | The camera goes in to him (knees up). 4.375 his foot comes down and stays. |
+| 5.25 to 6.0 | He looks up. All eyes are open and look at him. Nothing moves for 0.4 s. |
+| 6.0 | All the eyes shut at once, in two poses: the lid half way, the lid down. He does not move. |
+| 6.375 to 7.1 | Only his free hand moves: to his breast. He holds his breath. |
+| 7.125 | The light begins and only grows. 7.25 to 7.625 the cock on his cap swings over to it in four poses. The shut eyes sink into the dark. 7.45 to 7.95 camera to the waist. |
+| 8.0 to 10.1 | His face opens: wonder, held 2 s. |
+| 9.5 to 10.05 | The camera goes in to the two heads, then stands. |
+| 10.125 to 10.75 | The Marotte turns her face to him and looks at him, worried. |
+| 10.75 to 12.375 | She shuts her eyes, mouth down, and shakes her head slowly: away, to him, away, to him. |
+| 11.375 | He looks down at her while she still shakes it. 12.375 she opens her eyes and looks up at him. Both hold to 13.25. |
+| 13.25 to 14.0 | Back to the light: he puts her aside, down against his shoulder, leans out, his arm goes to the light. 13.4 to 14.35 the camera lets him go. |
+| 14.0 to 15.5 | Three large steps up the hill, turning black. |
+| 15.5 to 16.5 | On the brow, both feet still, his open hand goes out to the light and stays there. The camera stands. |
+| 16.5 to 18.0 | We fly past him into the light: it grows, its rays and its glow pass us on all sides, and in its heart remains the glint. Last frame as before. |
+
+**Sound events (seconds from the start of the scene)**
+- 0.0-0.6 the big trunk slides off, fast; 0.2-1.5 the trunks part (low creaks); insects and a held low note from 1.0
+- his careful steps, the foot is put down at 1.375, 2.125, 2.875, 3.625, 4.375 (the last one stops dead)
+- eyes open, a tiny click each: 1.875 2.25 2.625 3.0 3.375 3.75 4.125
+- 5.25 he looks up, a small rustle; then nothing
+- 6.0-6.125 all eyes shut at once: one click, and everything goes silent, insects too. 6.4-6.6 his hand goes to his breast, one short breath in; silence to 7.125
+- 7.125 the light begins: one soft tone that only swells, never flickers, until 17.4. 7.25-7.6 the cock's head clicks round
+- 8.0 his small gasp of wonder (he breathes again). 8.0-10.1 nothing but the light
+- 10.125 the Marotte turns to him, two small bells. Her shake, bells on each turn: 10.75-10.9 away, 11.25-11.4 to him, 11.75-11.9 away, 12.25-12.4 to him. Then her bells are still
+- 11.375 a small rustle, he looks down at her
+- 13.25-13.6 he puts her aside: the stick slides, her bells once, muffled
+- 14.0 he goes: feet come down at 14.25, 14.75, 15.25 (soft grass); 15.5 he stands
+- 16.5-17.7 rushing air, we fly past him (he passes the lens at about 17.2); the tone of the light is loudest at 17.4, from 17.4 on everything sinks; near silence at 18.0
+
+**How:** the pose numbers stand at the top of the Fool's part of scene.py (UP SHUT BREATH LIGHT COCK OPEN NO DOWN BACK GO BROW), FLY and TE next to the camera. ACT is the list of his held poses, SHAKE the list of her head: turn, tilt, eyes, brows, mouth. `bake_r9.py` makes her head in five turns (the hood keeps its outline, the face slides round inside it: nothing is mirrored any more) and takes the pale paper rim off cap, ears, tassels and Marotte. front() lays his far forearm over the chest while he holds his breath. eye() draws three states with one outline: open, half, shut. `eyecheck.py out.png` shows them large, `posecheck.py` the poses.
+**Stump:** p_stump9 has a drawn cut face with rings; the owl used to hide a flat brown disc there.
+**Weak spots:** in the wide view (1.5 to 4.3) his face is small and only his posture tells that he is afraid; in the black figure on the brow one no longer sees the Marotte, only her stick; the grass hills in the flight are still plain strips.
+**Taken out:** the man-faced owl, the stag, the eighth pair of eyes, all mirrored flips of the cock's head.
+
+---
+# Version 2 (24 December, 14.5 s), older
 
 **In one line:** he is a little afraid, and then the light wants him. Faces: `worry` (with eyes up when he looks up) | `wonder` | once `curious`, down at the Marotte | `wonder`. No others.
 

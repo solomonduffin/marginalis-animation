@@ -4,7 +4,7 @@ from kit import *
 from kit import tear as TR
 from kit.tear import *
 from kit.page import page
-import numpy as np
+import numpy as np, math
 DUR=40.
 def setup(S):
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.sit=Puppet(S,'assets/cut/s17/sit_line'); S.sky=S.tex('assets/plates/s10/sky3.jpg')
@@ -43,3 +43,7 @@ def draw(S,t):
         T=tear(S,-150,0,380,3+u,between=b)
         with S.group(keep=True) as g: P.draw(420,480,560,t=t,face='shock',flip=True)
         lit(S,g,T)
+    if k==15: S.camera(0,0,0,1); S.sprite(S.sky,0,0,w=2100); tear(S,0,0,380,3+u,ring=u*1.05,snap=0,ringhot=1,shut=.35,haul=1,glow=lambda q:ramp(q,3,4,1,.4))      # he draws his circle round it
+    if k==16:                      # a fist, a many-fingered hand
+        S.camera(0,0,0,1); page(S,'bare',0,-80,1.,paper=None); bulge(S,lambda:(hand(S,-480,60,620,curl=1.),hand(S,420,60,620,n=8,spread=1.2,rot=-20)),1.,crack=.6)
+    if k==17: S.camera(0,80,0,12*math.exp(-3.25*u)); page_after(S,3+u); S.post['paper']=.18       # out of the black heart of the tear to the wide page

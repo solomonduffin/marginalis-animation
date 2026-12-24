@@ -94,7 +94,8 @@ vec4 image(vec2 p){ vec2 q=(vec2(p.x*540.,-p.y*540.)-c)/r; q.x*=sx; float d=leng
  vec3 b_=mix(V,mix(M,Cy,smoothstep(.4,.6,vnoise(vec2(q.y*2.,t*.4)))),.45); vec3 bk=vec3(.031,.027,.047); float core=smoothstep(.36,.17,d+.05*sin(a*13.+t*.7)*sin(a*5.-t*.4));
  vec3 hotc=mix(o,W*1.02,core); hotc=mix(hotc,W,.22*smoothstep(.62,.20,d)); hotc*=mix(1.,.80,smoothstep(1.6,4.2,d));
  float dk=smoothstep(.92,.30,d+.10*(vnoise(vec2(a*3.,t*.3))-.5)); vec3 cold=mix(o,bk,dk);
- o=mix(cold,hotc,hot)*mix(1.,pw,hot); o=mix(bk,o,on); o=mix(o,mix(b_,W,.35),bright*on); o=mix(o,vec3(.930,.890,1.),white); return vec4(o,1.); }'''
+ o=mix(cold,hotc,hot)*mix(1.,pw,hot); o*=mix(vec3(1.),vec3(.62,.26,1.30),4.*hot*(1.-hot)*smoothstep(.75,.25,d));     // the white heart cools through violet, never through grey
+ o=mix(bk,o,on); o=mix(o,mix(b_,W,.35),bright*on); o=mix(o,vec3(.930,.890,1.),white); return vec4(o,1.); }'''
 _FL={}
 def _flow(t,glow,sp):
     """how far the rings have run: the speed goes with the fire. glow may be a function of time; then the speed is summed up, so that nothing jumps"""
@@ -165,7 +166,7 @@ FV='''#version 430
 in vec2 pos; in vec3 P3; in vec3 nor; in vec4 uv; out vec3 P; out vec3 N; out vec4 E; void main(){ P=P3; N=nor; E=uv; gl_Position=vec4(pos,0.,1.); } '''
 FF='''#version 430
 '''+LIB+'''
-in vec3 P; in vec3 N; in vec4 E; out vec4 o; uniform float seed,pz,mode,fade,over; uniform sampler2D vel,fla; uniform vec3 amb; uniform float llod,Uu; uniform mat2 A_; uniform vec2 c0;
+in vec3 P; in vec3 N; in vec4 E; out vec4 o; uniform float seed,pz,mode,fade,over; uniform sampler2D vel,fla,under; uniform vec3 amb; uniform float llod,Uu; uniform mat2 A_; uniform vec2 c0;
 void main(){ float s=E.x,v=E.y,hw=E.z,ln=E.w; vec2 m=vec2(s*ln,v*hw); float n=(vnoise(m*7.+seed*9.)-.5)*.10+(vnoise(m*19.+seed*5.)-.5)*.045+(vnoise(m*52.+seed)-.5)*.016+(vnoise(m*140.+seed)-.5)*.006;
  float wd=(1.-.80*pow(s,1.5))*(1.+.10*sin(s*5.+seed*2.)); float e=min((wd-abs(v))*hw,(1.-s)*ln*.9+.02)+n*smoothstep(0.,.25,s)*.9; if(mode>.5){ float a=smoothstep(-.01,.075,e)*smoothstep(.0,.16,s+.02); o=vec4(0.,0.,0.,a*fade); return; }
  float aa=max(pz,fwidth(e)*.6); float a=smoothstep(-aa,aa,e); if(a<=0.) discard; vec3 nn=normalize(N); vec3 key=normalize(vec3(-.45,-.62,.72)); float l=max(dot(nn,key),0.)/key.z;
@@ -174,7 +175,12 @@ void main(){ float s=E.x,v=E.y,hw=E.z,ln=E.w; vec2 m=vec2(s*ln,v*hw); float n=(v
  vec3 x=k*amb*min(.34+.66*l,1.02); float sh=clamp(1.02-l*.95,0.,1.);
  { float hv=m.y*62.+.8*vnoise(m*6.),fw=62.*pz*1.7; float w_=mix(-.16,.55,smoothstep(.10,.9,sh))*(.8+.4*vnoise(m*24.)); x*=1.-.40*smoothstep(w_+fw,w_-fw,abs(fract(hv)-.5)*2.)*smoothstep(.8,.3,fw); }
  x+=Lc*(k*.9+.05)*(1.05*f1+.62*b1); float ed=max(e,0.); x*=1.-.16*smoothstep(.035,.012,ed)*smoothstep(.004,.012,ed); x=mix(x,k*amb*1.06+Lc*.35,smoothstep(.016,.006,ed)*.75); x=mix(x,vec3(.13,.07,.055),smoothstep(.0050+aa,.0016,ed)*.80);
- if(over>0.){ float ve=1.-abs(2.*vnoise(m*vec2(5.,8.)+seed)-1.); float cr=smoothstep(.90,.985,1.-abs(2.*vnoise(m*vec2(3.2,4.6)+7.)-1.)+.03*vnoise(m*60.)); float hv=dot(m,vec2(.80,.60))*50.+1.1*vnoise(m*5.),fw=50.*pz*1.7,sd=clamp(.10+.62*smoothstep(.25,1.,abs(v))+.45*smoothstep(.35,0.,s)+.30*(vnoise(m*3.1+2.)-.4),0.,1.); float ln=smoothstep(sd*.62+fw,sd*.62-fw,abs(fract(hv)-.5)*2.); vec3 th=k*amb*vec3(.74,.64,.68)*(1.-.10*smoothstep(.75,.98,ve))+Lc*k*.20; th*=1.-.36*ln; th=mix(th,th*vec3(.55,.42,.48),cr*.6); th=mix(th,k*amb+Lc*.25,smoothstep(.016,.006,ed)*.75); th=mix(th,vec3(.13,.07,.055),smoothstep(.0050+aa,.0016,ed)*.80); x=mix(x,th,over); }   // held against the light: darker, violet shining through, veins and folds
+ if(over>0.){ // hauled back over the light we see its front again: the painted picture that belongs here (under), creased towards the hand that pulls
+  vec4 un=textureLod(under,gl_FragCoord.xy/vec2(textureSize(under,0)),0.); vec3 pt=un.rgb/max(un.a,1e-3); pt=mix(k*amb,pt,smoothstep(.1,.6,un.a));
+  float sd=clamp(.06+.55*smoothstep(.45,1.,abs(v))+.35*smoothstep(.22,0.,s),0.,1.),hv=dot(m,vec2(.80,.60))*50.+1.1*vnoise(m*5.),fw=50.*pz*1.7; float ln_=smoothstep(sd*.62+fw,sd*.62-fw,abs(fract(hv)-.5)*2.);
+  float fo=0.,hi=0.; for(int i=0;i<4;i++){ float c=(i==0?-.62:i==1?-.20:i==2?.24:.66)*(1.-.80*s)+.05*(vnoise(vec2(s*3.,float(i)*7.))-.5); float q=(v-c)*hw,on=smoothstep(.12,.45,s)*smoothstep(1.02,.90,s); fo=max(fo,smoothstep(.030+aa,.0,q)*step(0.,q)*on); hi=max(hi,smoothstep(.022+aa,.0,-q)*step(q,0.)*on); }
+  vec3 th=pt*(.86-.26*ln_)*(1.-.45*fo)*(1.+.30*hi)+Lc*pt*.18; float raw=smoothstep(.034,.026,ed+.012*(vnoise(m*40.)-.5)); th=mix(th,k*amb*1.02+Lc*.12,raw); th=mix(th,vec3(.13,.07,.055),smoothstep(.0050+aa,.0016,ed)*.80);
+  float w_=s-(over*1.25-.12); float fr=smoothstep(.012+aa,-.012-aa,w_); th*=1.-.45*smoothstep(-.10,0.,w_)*step(w_,.02)*step(over,.985); x=mix(x,th,fr); }   // it unrolls from the hinge: front near the hinge, back at the tip that is still curled
  o=vec4(x,1.)*a*fade; }'''
 FLAPSH='''#version 430
 in vec2 v; out vec4 o; uniform sampler2D tex,mk; uniform float k; void main(){ float a=texture(tex,v).a*k*(1.-.80*texture(mk,v).a); o=vec4(vec3(.05,.025,.04)*a,a); }'''
@@ -220,7 +226,7 @@ def _flap(S,T,i,t,k,haul):
     wx=1+(0 if i else 1.1*haul)*np.sin(np.pi*np.clip(s*1.05,0,1)); hc=hin.mean(0); q=hc+(hin-hc)[None]*wx[:,None,None]+din*X[:,None,None]+tn*(lean*Z)[:,None,None]+tn*(lean*.5*(L-np.abs(X)))[:,None,None]*0; h=fwd(hin,T.shut,T.zp); q=q-hin[None]+h[None]
     if T.G>1.001: m=np.hypot(h[...,0],h[...,1])[:,None]; h2=h/np.maximum(m,1e-6)*(T.G+(m-1)*T.Gw); q=(q-h[None])*T.Gw+h2[None]; Z=Z*T.Gw
     q=q*T.op; Z=Z*T.op; per=1+.16*Z[:,None,None]; c=q.mean(1,keepdims=True); q=c+(q-c)*per; P=np.concatenate([q,np.broadcast_to(Z[:,None,None],(nu,nv,1))],-1)
-    N=np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0)); N/=np.maximum(np.linalg.norm(N,axis=-1,keepdims=True),1e-9); N=np.where(N[...,2:]<0,-N,N); uv=np.stack(np.broadcast_arrays(s[:,None],v[None],hw,L),-1); return P,N,uv,seed,1-smooth(clamp((us-.45)/.30)),(0. if i else smooth(clamp(haul*1.6-.35)))
+    N=np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0)); N/=np.maximum(np.linalg.norm(N,axis=-1,keepdims=True),1e-9); N=np.where(N[...,2:]<0,-N,N); uv=np.stack(np.broadcast_arrays(s[:,None],v[None],hw,L),-1); return P,N,uv,seed,1-smooth(clamp((us-.45)/.30)),(0. if i else smooth(clamp((haul-.50)/.40)))
 def _mesh(S,name,T,P,N,uv,off=(0,0),**u):
     p,_=_prog(S,'flap',FF,FV,False); q=(P[...,:2]+P[...,2:]*np.array(off))*T.r; q=(q+np.array([T.x,T.y]))@T.A.T+T.b; r,c=P.shape[:2]; d=np.concatenate([q/np.array([S.w/2,-S.h/2]),P,N,uv],-1).reshape(-1,12).astype('f4')
     o=np.argsort((P[:-1,:,2].mean(1)+P[1:,:,2].mean(1)),kind='stable'); j=(o[:,None]*c+np.arange(c-1)[None]).ravel(); ix=np.stack([j,j+1,j+c,j+1,j+c+1,j+c],1).astype('i4'); g=S._gl; vb,ib=g.buffer(d.tobytes()),g.buffer(ix.tobytes()); names=[('2f','pos'),('3f','P3'),('3f','nor'),('4f','uv')]; va=g.vertex_array(p,[(vb,' '.join(a if b in p else a.replace('f','x4') for a,b in names),*[b for a,b in names if b in p])],ib); _set(S,p,u); S._cur.use(); va.render(); va.release(); vb.release(); ib.release()
@@ -252,7 +258,7 @@ def tear(S,x,y,r,t,glow=1.,open=1.,shut=0.,grow=0.,ring=1.,snap=1.,ringhot=0.,be
     un=grab(S); pr=1/max(T.R*S.ss,1e-3)
     _pass(S,'edge',EDGE,dict(T.u,under=un,beh=B['tex'],fla=F['tex'],vel=P['vel'],amb=tuple(map(float,amb)),spill=float(spill),ring=float(ring),snap=float(snap),rhot=float(ringhot),rw=float(ringw),band=float(band)*(1 if op>=1 else .5+.5*op),shk=float(shadow),llod=T.lod,fin=float(smooth(clamp((T.R*T.op-60)/160))),thick=float(thick),ringr=RING,LD=(.62,.78)),T.box)
     if flaps>0 and T.op*T.R>12:
-        k=smooth(clamp(op*1.15-.1)); ms=[_flap(S,T,i,t,k,float(haul)) for i in range(len(FLAPS))]; u=dict(vel=P['vel'],fla=F['tex'],amb=tuple(map(float,amb)),llod=T.lod,A_=T.u['A_']*T.op*T.G,c0=T.c,pz=pr/T.op,Uu=T.shut); ms=[m_ for m_ in ms if m_[4]>.004]; fl=float(flaps)
+        k=smooth(clamp(op*1.15-.1)); ms=[_flap(S,T,i,t,k,float(haul)) for i in range(len(FLAPS))]; u=dict(vel=P['vel'],fla=F['tex'],under=un,amb=tuple(map(float,amb)),llod=T.lod,A_=T.u['A_']*T.op*T.G,c0=T.c,pz=pr/T.op,Uu=T.shut); ms=[m_ for m_ in ms if m_[4]>.004]; fl=float(flaps)
         with S.group(keep=True) as H:
             S._gl.blend_equation=moderngl.MAX; S._gl.blend_func=(moderngl.ONE,moderngl.ONE)
             for a,n,uv,sd,fd,ov in ms: _mesh(S,'flap',T,a,n,uv,off=(.42,.70),seed=sd,mode=1.,fade=fd*fl,over=ov,**u)

@@ -31,9 +31,10 @@ G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVEP=23.50      # the plaster frame
 # VERSION 2 (24 December, 13:00). t = seconds on the screen, T = the old clock the plaster was made on.
 S0=19.75                      # the cut into the close shot
 SB0,SB1=9.8,11.9              # the spiral closes into the ball: frames of their own, numbered by the screen (out/frames3d/s16/sph)
-LID0,LID1=32.75,34.1          # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
+LID0,LID1=32.95,34.15          # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
 NLID=32; LIDK=[None]; LIDT=122.30
-WARP=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.35),(10.3,16.2),(11.0,17.6),(SB1,18.45),(13.5,20.25),(14.1,20.85),(14.35,21.0),(15.0,21.7),(15.9,21.8),(16.9,23.1),(17.0,23.25),(S0,25.3)]
+SPIZ=(1.30,400.,-10.)      # round 1 of repairs: the saddle and the spiral behind him in the close view (zoom, place on the screen), frames in out/frames3d/s16/spi
+WARP=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.40),(10.3,16.2),(11.0,17.6),(SB1,18.45),(13.5,20.25),(14.1,20.85),(14.35,21.0),(15.0,21.7),(15.9,21.8),(16.9,23.1),(17.0,23.25),(S0,25.3)]
 PLK=[(S0,21.96),(27.6,22.36),(28.5,23.15),(31.0,23.25),(31.8,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
 def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
 def W_(s): return pl(s) if s>=S0 else float(np.interp(s,[a for a,_ in WARP],[b for _,b in WARP]))

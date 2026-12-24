@@ -1,5 +1,73 @@
-# s06 ORDER, VERSION 2 (24 December, after Solomon's critique): 21.5 s, 516 frames
-This part holds. Everything under "VERSION 1" is history (the sources and the bakes there are still true). The film Solomon saw is in out/versions/critique1_before/.
+# s06 ORDER, VERSION 2, ROUND 1 (24 December, after a stranger watched it without the story): 32 s, 768 frames
+This part holds. "VERSION 2, 21.5 s" and "VERSION 1" below are history (sources and bakes there are still true). The version the stranger saw: out/versions/s06_c1r1/ (code and video).
+All times are constants at the top of scene.py. scenes/s06/cpu.py draws any second without the GPU, about half a second a frame: `python scenes/s06/cpu.py 11.7,12.7 .45` -> out/frames/s06_cpu.jpg.
+
+**Length:** 21.5 -> 32.0 s. That is ten seconds more than DIRECTOR.md allows (20 + 1.5). Nearly every point of the stranger was "too fast"; ACTING.md rule 10 lets the holds have the time. No new business came in, except that we now SEE her paint the poppy. To shorten, take it from the three rests (4.75 to 5.5, 7.25 to 8.0, 10.6 to 11.375) and from 18.875 to 20, not from the last shot.
+
+**His faces:** `power` (gold) 0 to 11.375 | `concentrate`, tongue out, gold 11.375 to 13.5 | `angry`, gold 26 to 28.25 | `sad`, HIS OWN EYES 28.25 to 30.25 (the gold runs down over them from 29.875) | `blank`, wide gold 30.25 to the end.
+
+## What happens
+| s | shot |
+|---|---|
+| 0 to 1.25 | Scene 5's last picture stands, then goes up as a painted cloth, slowly, camera still. Behind it is the real country from the start; he stands on the crest of the hill. |
+| 1.25 to 3.125 | He stands; one jump down towards us (1.5 to 1.875), much larger now (860 tall). We look over the crooked country: river, leaning cottage, two women, sheep. It lies there whole for 1.4 s. |
+| 3.125 to 11.375 | Three times raise, strike, stand. River (3.875 to 4.625). Fields and trees (6.25 to 7.0). Houses (8.75 to 9.125); then the horizon is ruled and the old skyline sinks (9.5), towns in three pairs (9.75 to 10.0), last the castle (10.375). After each about a second of rest. |
+| 11.375 to 13.5 | CLOSE. The arm on the side of the house holds the Compass over it, one leg on each side, both in front. It closes, the house goes thin, held; it slaps flat. |
+| 13.5 to 15.5 | The flat house; the hatch; the man stands IN the hole; the hat; blink; resigned. |
+| 15.5 to 20 | The people at work (1 s). All look up, hats fall over everybody, land at once, one smile. We go close to her (17.25 to 17.75): her canvas turns over. Back again while the wall of portraits comes in; it stands 0.6 s. |
+| 20 to 25.5 | The painter. No poppy yet. She paints it: stem, leaf, bud, flower. She is glad (eyes shut, warm cheeks) 1 s. All painted eyes, still gold, turn to it. Her eye opens. Six broad strokes from the top down, the brush at the edge of the paint. We go to her face; the tear. |
+| 25.5 to 32 | The last flower. Annoyed, he takes the crooked stem (26.75), pulls it straight (27.25 to 27.625), holds it straight for half a second; it breaks. His own eyes. The lowest petal leaves the flower, falls, lies still; nothing moves for 0.75 s. The crown turns gold, the gold runs down over his eyes; only then the empty face. The fingers open, the flower leans over and falls. The line. Dark. |
+
+## Second: what is heard
+0.375 rope jerks, bar lifts off; 0.375 to 1.25 heavy painted cloth pulled up, gone at 1.25
+1.5 he gathers himself; 1.875 he lands near us (soft thud)
+3.125 raises the Compass (light whoosh); **3.625 STRIKE ONE**; 3.75 to 4.25 the gold line runs to the horizon
+3.875, 4.25, 4.5 the river snaps straight in three pieces (first one strong), done 4.625; quiet until 5.5
+5.5 raises; **6.0 STRIKE TWO**; 6.25 to 7.0 one wave, front to back: squares flip and trees pop (6.375, 6.5, 6.625, 6.75, 6.875, 7.0); quiet until 8.0
+8.0 raises; **8.5 STRIKE THREE**; houses 8.75, 8.875, 9.0, 9.125; quiet
+9.375 to 9.875 a gold line runs along the horizon; 9.5 to 9.875 the old skyline sinks (low rumble)
+9.75, 9.875, 10.0 the towns, two at a time; **10.375 the castle (the strongest)**; quiet until 11.375
+11.375 cut to him; the crooked house creaks; 11.875 to 12.625 the Compass closes, the house is squeezed (wood groans, higher and higher); 12.625 to 12.875 held, nothing
+12.875 THE HOUSE SLAPS FLAT, straw
+13.5 cut; silence
+13.875 the hatch opens
+14.75 the hat lands on the man
+15.5 cut to the people (a little work and talk); 16.5 all look up, silence, hats in the air; 16.875 ALL HATS LAND, one sound; 17.125 all smile
+17.875 to 18.375 her canvas turns over (creak, clap at 18.375)
+18.875 to 19.375 five columns of portraits clap in, one every .125; then nothing
+20 cut to her; 20.375, 20.625, 20.875, 21.125 four small touches of the brush: the poppy
+21.375 she is glad (nothing, or one small warm note)
+22.375 ALL THE PAINTED EYES TURN (one soft sound); 22.625 she looks up
+23 to 23.625 six broad brush strokes, one every .125; then nothing
+24.125 a tear comes, runs from 24.375 to 25
+25.5 cut; one flower, evening, almost silence
+26 to 26.5 he comes in; 26.75 the hand closes round the stem
+27.25, 27.375, 27.5 the stem creaks, 27.625 it is straight, taut; **28.125 IT BREAKS**
+28.25 his own eyes; the petal lets go and falls, lies at 29 (hardly heard); then nothing at all until 29.75
+29.75 the crown lights up (low note of the relic begins); 29.875, 30, 30.125 the gold runs down over his eyes; 30.25 the empty face
+30.875, 31 the fingers open; 31.125 the poppy falls; 31.375 it lies on the ground
+31.42 the line rises out of the cut stem, full height about 31.7; 31.56 to 31.88 it gets dark; 32 end
+
+## What was broken and is mended (bake_r1.py makes all new parts)
+- The crowd is the same people in the same places before and after the hats; every small person gets a falling hat too.
+- The man stands in the opening: the front of the flat house is drawn over his chest.
+- The painter's neck goes down into her dress (pt_head, pt_torso, pt_collar); brush under the first finger, over the others (pt_finger); glad face pt_glad.
+- Her poppy grows from the tip of the brush (own1..3), the paint is where the tip is (out1..6). pat1..3 are no longer used.
+- The painted eyes that turn are gold (portgl, portgr): white eyes belong only to the moment when he is himself.
+- The petal that falls is the one that is missing from the flower (petal3, poppy_head3). The stem is seen from fist to flower; the flower leans over as soon as the first fingers open.
+- Close shot: other arm (it reaches over naturally, the plank across the chest is gone), both legs in front of the house.
+- Smaller hats for swan and lamb.
+- First and last frame are the same pictures as before.
+
+## Weak spots
+- His face in the wide shots is about 160 pixels high (was 130): the body still tells it there. He has ONE face for all three strokes, as ordered.
+- In the close shot of the house he holds the Compass in the other hand than on the hill.
+- The front five and the small crowd overlap in the wide view of the people.
+- The Marotte's worry on the hill is still too small to be read.
+
+---
+# HISTORY: s06 ORDER, VERSION 2, 21.5 s (24 December, after Solomon's critique): 21.5 s, 516 frames
+(replaced by the part above) Everything under "VERSION 1" is history (the sources and the bakes there are still true). The film Solomon saw is in out/versions/critique1_before/.
 All times are constants at the top of scene.py (G1, G2, G3 ... LINE, NIGHT); clock() and the old beat of .625 are gone. The Fool's poses in the wide shot are LAND, LEAP, RAISE, STRIKE in acting.py (table WIDE, kit/acting.py beats()). retime_v2.py is the record of how version 1 was turned into this one; do not run it again.
 
 **He has five faces, in this order:** `power` (gold eyes) 0 to 7.75 | `concentrate`, tongue out, gold eyes 7.75 to 9.75 | `angry`, gold eyes 17.125 to 18.5 | `sad`, HIS OWN EYES 18.5 to 20.0 | `blank`, wide gold eyes 20.0 to the end.

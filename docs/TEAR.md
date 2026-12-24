@@ -53,9 +53,9 @@ bulge(S, things, amount=.8, crack=.4)
 
 ## The page: scenes 9, 17, 18
 Units of `kit/page.py`: (0,0) = middle of the picture frame, frame 1920 x 1080, page 3300 x 2320, y down.
-- **The middle of the tear: `PAGE_XY` = (0, 80). Its radius: `PAGE_R` = 370** (750 to 780 high). The great circle of s09 has the same middle, `CIRCLE_R` = 1000.
+- **The middle of the tear: `PAGE_XY` = (0, 80). Its radius: `PAGE_R` = 370.** The opening is then about 830 wide and 805 high: x -425 to 405, y -320 to 487 (raw skin and flaps reach about 60 further, the great flap 170). The great circle of s09 has the same middle, `CIRCLE_R` = 1000.
 - **The same picture as film 2:28: `S.camera(0,80,0,.4655)`.** For s09: over the painted page call `tear(S,0,80,370,t,reach=2.7,arc=1,open=...)` in this framing and hold it for a second or more: it is the picture s17 comes back to.
-- **He sits** left of it on the ruled line `SEAT_Y` = 372, his middle at x = -640, 450 units high. The tear is 1.7 times as high as he is. Free floor for others: x 480 to 930 on the right, -930 to -860 at the far left, and the margins.
+- **He sits** left of it on the ruled line `SEAT_Y` = 372, his middle at x = -640, 450 units high. The tear is 1.8 times as high as he is. Free floor for others: x 480 to 930 on the right, -930 to -860 at the far left, and the margins.
 - Close: `S.camera(-190,70,0,1.12)` shows him and the whole tear. Zoom up to about 2 stays crisp.
 
 ```python
@@ -66,7 +66,7 @@ S.layer(g)                        # or lit(S,g,T)
 S.post['paper'] = .18
 ```
 `fig` only throws the shadow. `pool dark warm night` are the lamp of scenes/s17/world.py. `rags` 1 torn off, 0 whole border; `frame`, `circle` how broken, how visible; `heal` 0..1 the crumbs of paint go. Everything else goes to tear().
-Out of the black at the start of s17: camera at (0,80), zoom 9 is inside the black heart; come back to .4655 (use a steady factor per second, `zoom=9*exp(-k*t)`).
+Out of the black at the start of s17: `S.camera(0,80,0,12)` is wholly inside the black heart; at zoom 4 the flames come in at the sides, at 1.3 the whole edge is seen; back to .4655 with a steady factor per second, `zoom=12*math.exp(-k*t)` (picture 17 of the test scene).
 
 ## The sewing (s18)
 ```python
@@ -75,3 +75,14 @@ T = page_after(S, t, fig=g, shut=shut_for(k), zip=1.5)   # or tear(...)
 x,y,a = sew(S, T, k)                                     # red thread; the needle (the Marotte) goes to x,y
 ```
 `stitch(T,i)` gives the two needle holes of stitch i, moving with the skin. shut 1 = a closed seam with puckers, no light. The seam is a line from T.pt(0,-1.05) to T.pt(0,1.05).
+
+## What to know
+- Cost: 0.01 to 0.03 s a frame at final quality.
+- The drawn `hand` with curl=1 is a stump rather than a fist; for a fist use a small round shape or a real cut-out. Spread fingers are the strong ones.
+- bulge() on bare pale skin looks softer than on a painted picture: use hatch=.9 there.
+- `tear()` sets `S.hm` (the mask as a group), as s10 did.
+- The pictures 7 and 8 of the test scene need `out/frames/s09_tearbg_15.12.png` and `..._8.00.png` (`python render.py s09 --at 15.12,8.0 --tag tearbg`).
+- If the outline is ever changed, delete `assets/plates/tear/sdf.npy`. `border.png` beside it is the painted border of s09, made by itself when missing.
+- Name clashes: a scene that has its own `small`, `lit`, `tear`, `crack` or `hand` uses `from kit import tear as TR` and `TR.tear(...)`.
+
+**13:30:** `haul`: the flap rolls out from its hinge and shows its painted front (the picture that was painted on the layer before tear() was called), creased towards the pulling hand. So paint the background before you call tear().

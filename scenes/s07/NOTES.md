@@ -1,3 +1,56 @@
+# VERSION 3 (24 Dec, 13:30, round 1 of repairs after the stranger). 28.0 s, 672 frames. This part holds over everything below
+Before: out/versions/s07_c1r1/ (21.5 s). New art: `bake_c1.py` (wheel_rim, marotte_c1, king3/arm_long, hedge_c1). `python tools/acting.py s07`: PASS.
+
+**The story in one line:** the tower comes out of his Compass; on the throne his old friend nestles against him, he pulls his head away and does not know her; he looks at the Compass, the grin comes back, and his other hand lets her go.
+His faces: `mad` to 15.625, `blank` to 23.25, `mad` again (at the Compass). Gold eyes in every frame.
+
+## What happens when, and what is heard
+| s | on screen | sound |
+|---|---|---|
+| 0.0 | the gold line of s06, x=0, rest black (first frame unchanged) | |
+| 0.25 to 0.5 | HIS HAND comes in: red sleeve, ermine, blue cuff, the same arm as on the throne | cloth |
+| 0.5 | the point of the Compass is set down on the line; stands still to 1.0 | steel point |
+| 1.125 to 2.625 | the point runs up the line, slowly; the light opens round it (full at 2.5); **the stones jump out of the line just under the point**, first 1.2, last 3.2 | one long rising scratch; stones clap into place, low to high, 1.2 to 3.5 |
+| 1.5 to 4.9 | three carriers (stone; tub; three stones) walk along the foot of the tower | slow heavy steps, two a second |
+| 1.5 to 4.1 | on the left somebody sits in a striped basket on the ground, waiting | |
+| 3.5 | the planks land on top like a lid; from now on a rope goes up from the basket | heavy wood; the rope tightens |
+| 4.1 to 5.75 | we leave the ground | |
+| 4.1 to 9.0 | the basket leaves the ground and goes up beside us; from 4.6 the reason: the treadwheel. The man walks inside, tired, the wheel turns, the rope runs. Camera stands 5.75 to 7.25. No stop, no rolling back any more | creak of the wheel, steps inside, rope; even, no accident |
+| 7.4 | the hem of the red robe comes into view | |
+| 8.25 to 9.75 | two trumpeters, one long blast together | trumpets, TWO |
+| 9.3 to 10.2 | nothing but the robe | |
+| 10.2 to 11.5 | up through the gold cloud; he appears | soft wind |
+| 11.75 to 12.5 | THE THRONE, wide and still, only the halo turns | ratchet of the halo from 11.5 to the end of the scene on the throne, low, every pose |
+| 12.5 to 13.5 | nearer, to his eyes | |
+| 13.625 | she lifts head and ears: look at me. Held | small bells, a question |
+| 14.5 to 15.0 | his head turns to her in five poses, still grinning. Held | cloth, a tassel |
+| 15.625 | **the grin goes out**: blank. Nothing else moves | (silence but for the ratchet) |
+| 16.375 to 16.625 | open hand behind the stick; 16.875 the fist closes | hand on wood |
+| 17.0 to 17.375 | he lifts her before his face; camera in to 17.625 | bells, happy |
+| 18.0 to 18.375 | **she leans over and lays her cheek against his**, eyes shut, laughing. Held 0.9 s | bells, warm, soft |
+| 19.25 to 20.0 | **he slowly draws his head away from her**, staring; 20.0 she opens her eyes; 20.0 to 20.375 the cock's head falls the same way | slow creak; one bell |
+| 20.625 | **HER SMILE FALLS**, she starts back, ears down. Held 1.1 s | the bells stop. Only the ratchet |
+| 21.75 to 22.25 | he holds her out over the edge at arm's length, still staring | cloth |
+| 22.5 to 23.0 | his head turns away, to the Compass; 22.875 the Compass shines | tassel; a thin steel note |
+| 23.25 | **the grin comes back**, at the Compass. Held | the steel note swells |
+| 24.0, 24.125, 24.25 | forefinger up, hand half open, open: she slips. He does not look | almost nothing |
+| 24.25 | she screams | one bell, a thin scream falling |
+| 24.5 to 28.0 | the fall, one movement, faster and faster, never waiting: cloud 25.4, trumpeters 25.9, wheel 26.4, yard 27.0 | wind, growing; trumpets 25.9, wheel 26.4 |
+| 27.0 to 27.6 | the ground of the yard ends in a torn edge and she falls on under the earth (the red-brown streaks); full from 27.6 | 27.1 a tearing thud, then the wind swallows all |
+| 27.9583 | last frame: the contract with s08, unchanged (rot -126, 300 tall, centre, streaks y=400 moving 1760 a second) | no cut in the sound |
+
+## Changed against version 2, and why
+- The hand: 0.75 s before, 2.0 s now, in the king's own sleeve; the tower is born under its point, so it is HIS.
+- Out: the laughing man at the window, the gag of the wheel rolling back, the snail, two of the four trumpeters, the man with the beam (nobody held it), the tub in the yard, the arms of the courtiers at the end (they stay bowed: nobody sees her go).
+- The wheel has a near rim (`wheel_rim.png`) that goes over his feet: he walks inside.
+- Every turn of the king's head has five poses (`FLIP`), upright, never in one frame, never while tilted. The grin goes out half a second after the turn.
+- Blank: mouth straightened and brows a little up (`poseF`), because the slanting line looked like a smirk. He tilts AWAY from her, not towards her.
+- The Marotte is cut tight (`marotte_c1`), the brown border is gone. The last four poses use the shared one again (s08).
+- The fall is one curve (`VF VE TV`), light even smear; the streaks are now the earth under the yard, tied to the tower (`EARTH`).
+
+## Where to shorten if the film needs it
+15.0 to 15.625, 16.875 to 18.0 and 22.25 to 22.5 can lose a quarter second each; all times are constants at the top. fR/sz of `BF` unchanged, so `bake_v2.py` need not run.
+
 # VERSION 2 (24 Dec, after Solomon's first critique). 21.5 s, 516 frames. This part holds over everything below
 Before: out/versions/critique1_before/ (scenes/s07, finals/s07.mp4). Brief: DIRECTOR.md. `python tools/acting.py s07`: PASS, 2 faces in the whole scene.
 
@@ -34,7 +87,6 @@ Before: out/versions/critique1_before/ (scenes/s07, finals/s07.mp4). Brief: DIRE
 - All times are constants at the top (`NOD TURN REACH GRAB LIFT TILT CREST FEAR AWAY OP TR T0`). His poses are the list `BF`, hers `BM` (kit/acting.py beats).
 - **After a change of fR, sz or foreL run `bake_v2.py`** (every arm pose is a painting, now in assets/cut/s07/king3, 15 of them).
 - The arm of the first second uses assets/cut/s06/sl_up2.png and sl_fore2.png (read only).
-- Stage 1 of history: bake_r2.py stays the brush for the arms.
 
 ## Weak
 - The Marotte grows from 640 to 1150 while he lifts her (nearer to the lens; a cheat).

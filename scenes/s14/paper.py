@@ -4,9 +4,10 @@ from kit.motion import dangle
 import numpy as np, math, skia
 from vmoves import *
 from vmoves import _own
-from clock import tau,near,CUT0,CUT1,step
+from clock import tau,near,CUT0,CUT1,step,LUR
+import clock
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
-TX=-196.; TH=352.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
+TX=-196.; TH=440.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):
     '''a pixel of the tower picture -> paper units, with the tower at x, leaning rot degrees'''
     a=math.radians(rot); u,v=(px-490)*TS,(py-2148)*TS; return x+u*math.cos(a)-v*math.sin(a),GY+5+u*math.sin(a)+v*math.cos(a)
@@ -35,17 +36,18 @@ for gx,g in G:
 CROWD=[(n,x,h*1.22,f,p,d) for i,(n,x,h,f,p,d) in enumerate(CROWD) if i%4!=3]      # fewer, larger, sharp
 CROWD.sort(key=lambda c:c[5]); RUN={i for i,c in enumerate(CROWD) if not c[0].startswith(('kneel','sol','trm','wrk')) and abs(c[1]-430)<190 and i%2==0}        # these make a run for it
 def psetup(S):
-    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower_dial.png'); d['tuft']=S.tex('assets/cut/s14/tuft.png'); d['stone']=[S.tex(f'assets/cut/s14/stone{i}.png') for i in(0,1,2)]; d['stub']=S.tex('assets/cut/s14/stub.png'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
+    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower_dial.png'); d['tuft']=S.tex('assets/cut/s14/tuft.png'); d['stone']=[S.tex(f'assets/cut/s14/rub{i}.png') for i in(0,1,3,4,5)]; d['chw']=S.tex('assets/cut/s14/chunk0.png'); d['stub']=S.tex('assets/cut/s14/stub.png'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
-    if rt<CUT1: z,_,cx,cy=near(rt); return z,cx,cy-(1-sm(t,1.9,4.6))*560          # one long push towards the tower
+    if rt<CUT1: return near(rt)
     lean=ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)]); k=lean; z=1+.5*k; cx=60*k
-    return z,cx,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
+    return z,cx,(GY-430/1.5)*k-sm(rt,18.3,20.2)*640
 TOUCH=15.08; SHOVE=15.24; UP=15.5; FALLS=[(8.10,1.),(8.22,.7),(14.74,1.),(14.76,.6)]          # the finger touches the tower; shoves it; it stands. When stones break off, and how large
 def push(t):
     """the tower: shift and lean (degrees). It is falling; the finger sets it straight with one shove."""
-    if t<CUT1-1e-6: return 0.,4.          # crooked, on its last stones. It holds until the near shot
+    if t<CUT1-1e-6:          # crooked, on its last stones; then one jerk (seconds of the film, 8 poses)
+        k=math.floor((clock.FILM[0]-LUR)*8+1e-6); return 0.,3. if k<0 else [12.5,8.,10.][min(k,2)]
     return 0.,ks(t,[(14.5,10.5),(14.70,10.5),(14.86,17.5),(14.98,16.),(SHOVE,16.4),(UP,-3.2),(UP+.14,1.8),(UP+.28,-.7),(UP+.42,0.)])          # once more it gives way; the finger touches it, and with one shove it stands
 def tower_at(t):
     z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838 if t<CUT1 else 800,1190); return (x-cx)*z,(y-cy)*z
@@ -62,7 +64,6 @@ def paper(S,t,cam):
     d=S.pp; p=step(t); z,cx,cy=pcam(t); q=tau(t)
     flock(S,t)
     if 8.9<q<17.5: birds(S,q)
-    if cy<-530: return
     j=sm(q,8.9,11.1)*(1-sm(q,15.1,17.3)); ecl=sm(t,17.2,20.3); S.camera(cx,cy,0,z); S.light=(-1.6,-2.); lum=1-.24*j
     def tone(x,b=1.):
         """warm light from the sun; the shadow of the god comes over them from the right"""
@@ -70,15 +71,25 @@ def paper(S,t,cam):
     S.sprite(d['strip'],-60,GY-10,w=2700,anchor=(.5,0),tint=tone(0,.90),sat=.9,shadow=.55,shadow_off=(0,-7),shadow_blur=22,rim=.3)
     S.sprite(d['turf'],-420,GY+13,w=1450,anchor=(.5,.5),tint=tone(-300,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6); S.sprite(d['turf'],760,GY+14,w=1300,flip=True,anchor=(.5,.5),tint=tone(700,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6)
     dx,rot=push(t); x=TX+dx
-    S.sprite(d['twr'][0] if t<CUT1 else d['stub'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.5,shadow_off=(7,6),shadow_blur=11,rim=.42)
+    lur=t<CUT1 and clock.FILM[0]>=LUR-1e-6; S.sprite((d['tw3'][1 if lur else 0]) if t<CUT1 else d['stub'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.5,shadow_off=(7,6),shadow_blur=11,rim=.42)
     if t<CUT1: fool(S,d,t,p,tpt(x,rot,540,300),rot,tone(TX,1.06))
     else: heap(S,d,t,p,tone(TX,1.))
+    if lur: breaks(S,d,x,tone(TX,1.04))
     S.sprite(d['tuft'],x+8,GY-13,w=230,sy=.50,anchor=(.5,0),tint=tone(TX,.92),sat=.85,shadow=.25,shadow_off=(0,-2),shadow_blur=4)          # it stands in the grass, both corners
     crowd(S,d,t,p,j,tone,x)
+def breaks(S,d,x,tint):
+    """what falls from it at the jerk: the wall behind right, and stones out of the two bites in the shaft"""
+    k=math.floor((clock.FILM[0]-LUR)*8+1e-6)
+    for i,(k0,px,py,vx,w,im) in enumerate([(0,990,155,55,236*TS,None),(0,700,1010,40,150*TS,0),(1,300,960,-45,130*TS,2),(1,880,1040,60,110*TS,3),(3,640,1400,25,100*TS,4),(3,320,1300,-25,120*TS,1)]):
+        u=(k-k0)/8
+        if u<0: continue
+        q=tpt(x,8.,px,py); y=q[1]-20*u+330*u*u
+        if y>GY+14: y=GY+14; u=math.sqrt(max(0,(GY+14-q[1]))/330.)
+        S.sprite(d['chw'] if im is None else d['stone'][im],q[0]+vx*u,y,w=w,rot=u*(110 if i%2 else -90),anchor=(.5,.5),tint=tint,shadow=.4,shadow_off=(3,4),shadow_blur=4,rim=.25)
 def heap(S,d,t,p,tint):
     """it has fallen: stones lie round the stump, the last ones come down"""
-    for i,(x,y,w,k,r) in enumerate([(-330,6,34,0,20),(-296,12,26,2,-30),(-92,8,36,1,15),(-58,14,24,0,70),(-128,16,28,2,-10),(-262,18,30,1,200),(-10,10,20,0,40),(-372,12,20,1,-60)]):
-        u=p-17.8-.125*(i%5); dy=-300*max(0.,1-(u/.5)**2)*(i%5>1) if u<.5 else 0.; S.sprite(d['stone'][k],x,GY+y+dy,w=w*1.15,rot=r+(dy*.4),anchor=(.5,.8),tint=tint,shadow=.4,shadow_off=(3,4),shadow_blur=4,rim=.2)
+    for i,(x,y,w,k,r) in enumerate([(-330,6,34,0,20),(-296,12,26,2,-30),(-92,8,36,4,15),(-58,14,24,0,70),(-128,16,28,2,-10),(-262,18,30,3,200),(-10,10,20,0,40),(-372,12,20,1,-60)]):
+        u=p-17.8-.125*(i%5); dy=-300*max(0.,1-(u/.5)**2)*(i%5>1) if u<.5 else 0.; S.sprite(d['stone'][k],x,GY+y+dy,w=w*1.7,rot=r+(dy*.4),anchor=(.5,.8),tint=tint,shadow=.4,shadow_off=(3,4),shadow_blur=4,rim=.2)
 def flock(S,t):
     """a few birds cross the sun from the first frame on: paper, 8 poses a second, in front of the giants"""
     if t>4.2: return
@@ -94,9 +105,9 @@ FOOLH=560/.62*TS          # the same size on the same tower as in the near shots
 def crowd(S,d,t,p,j,tone,tx):
     o=tau(p)                                                                  # the old timing, for what they react to; p keeps the 8 poses
     for i,(n,x,h,fl,ph,yy) in enumerate(CROWD):
-        P=d['cast'][n]; q=p+ph*3; near=math.exp(-((x-TX)/420)**2); t0=9.3+.0011*abs(x-650)+ph*.35; face='shock'; k=P.rig.get('up',{}); po=LOOKUP(P,q,ph*6)
-        if o<9.3: po=add(po,_own(P,{a:v*.95 for a,v in k.items()}) if ph<.35 and k else {}); face='shock'          # they all look up; some hold their hats
-        else: po=LOOKUP(P,p,ph); face='shock'
+        P=d['cast'][n]; q=p+ph*3; near=math.exp(-((x-TX)/420)**2);  face='shock'; k=P.rig.get('up',{}); po=LOOKUP(P,q,ph*6)
+        up=t<CUT1 and clock.FILM[0]>=LUR+.25+.4*ph          # the tower gives way: all of them throw up their arms, and keep them up
+        if up or (t>=CUT1 and ph<.5): po=add(po,_own(P,{a:v*.95 for a,v in k.items()}) if k else {})
         run=0
         S.sprite(S.pp['blob'],x+run,GY+5,w=h*.62,opacity=.38,anchor=(.5,.5)) if 'blob' in S.pp else None
         P.draw(x+run,GY+6+yy,h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.22,sharp=-1.6,contrast=1.08)

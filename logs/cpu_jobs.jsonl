@@ -275,3 +275,67 @@
 {"at": "12:50:46", "label": "s15 ink", "wait": 0.0, "run": 36.3}
 {"at": "12:52:40", "label": "s16 hand", "wait": 0.0, "run": 24.8}
 {"at": "12:53:19", "label": "s16 hand", "wait": 0.0, "run": 25.3}
+{"at": "12:55:10", "label": "s16 hand", "wait": 0.0, "run": 101.5}
+{"at": "12:55:10", "label": "s16 fing", "wait": 0.0, "run": 101.8}
+{"at": "12:55:40", "label": "acting s05", "wait": 73.6, "run": 30.2}
+{"at": "12:55:58", "label": "s16 fing", "wait": 29.2, "run": 17.5}
+{"at": "12:56:03", "label": "s16 hand", "wait": 0.2, "run": 52.6}
+{"at": "12:56:04", "label": "acting s03", "wait": 19.6, "run": 6.4}
+{"at": "12:56:10", "label": "acting s17", "wait": 21.1, "run": 5.7}
+{"at": "12:56:12", "label": "acting s07", "wait": 16.0, "run": 2.3}
+{"at": "12:56:17", "label": "acting s08", "wait": 16.1, "run": 4.7}
+{"at": "12:57:18", "label": "acting s09", "wait": 2.9, "run": 61.1}
+{"at": "12:57:23", "label": "acting s16", "wait": 22.5, "run": 79.5}
+{"at": "12:57:30", "label": "acting s02", "wait": 57.9, "run": 7.2}
+{"at": "12:57:34", "label": "acting s12", "wait": 57.3, "run": 15.5}
+{"at": "12:57:42", "label": "acting s13", "wait": 63.9, "run": 11.8}
+{"at": "12:58:14", "label": "acting s11", "wait": 0.0, "run": 3.6}
+{"at": "12:58:47", "label": "acting s04", "wait": 0.0, "run": 1.7}
+{"at": "12:59:17", "label": "acting s12", "wait": 0.0, "run": 11.3}
+{"at": "13:00:50", "label": "acting s16", "wait": 0.0, "run": 65.0}
+{"at": "13:01:09", "label": "acting s12", "wait": 0.0, "run": 11.8}
+{"at": "13:01:21", "label": "acting s15", "wait": 0.0, "run": 26.1}
+{"at": "13:02:51", "label": "acting s18", "wait": 0.0, "run": 11.7}
+{"at": "13:03:03", "label": "acting s02", "wait": 0.0, "run": 5.8}
+{"at": "13:05:09", "label": "acting s09", "wait": 0.0, "run": 52.6}
+{"at": "13:05:43", "label": "s08 c1 small", "wait": 0.0, "run": 2.9}
+{"at": "13:06:35", "label": "s24 fill", "wait": 0.0, "run": 23.5}
+{"at": "13:06:39", "label": "s08 witnesses back", "wait": 0.0, "run": 9.3}
+{"at": "13:07:26", "label": "s08 c1 away", "wait": 0.0, "run": 45.4}
+{"at": "13:07:50", "label": "s24 fill", "wait": 0.0, "run": 30.1}
+{"at": "13:08:52", "label": "s24 fill", "wait": 0.0, "run": 29.9}
+{"at": "13:09:26", "label": "s23 bake2", "wait": 0.0, "run": 113.5}
+{"at": "13:09:52", "label": "acting s18", "wait": 0.0, "run": 28.6}
+{"at": "13:10:10", "label": "s24 fill", "wait": 0.0, "run": 32.0}
+{"at": "13:10:36", "label": "s23 bake3 left", "wait": 0.0, "run": 13.0}
+{"at": "13:10:44", "label": "s24 trees", "wait": 0.0, "run": 6.1}
+{"at": "13:10:46", "label": "s07 sleeve", "wait": 0.0, "run": 2.2}
+{"at": "13:11:01", "label": "s23 bake3 sky", "wait": 0.0, "run": 16.4}
+{"at": "13:11:20", "label": "s23 bake3 right", "wait": 0.0, "run": 18.7}
+{"at": "13:14:23", "label": "acting s16", "wait": 0.0, "run": 85.5}
+{"at": "13:14:35", "label": "s23 bake4", "wait": 0.0, "run": 127.1}
+{"at": "13:14:36", "label": "s24 figs", "wait": 77.6, "run": 12.9}
+{"at": "13:14:49", "label": "acting s06", "wait": 84.4, "run": 13.8}
+{"at": "13:14:51", "label": "acting s12", "wait": 37.6, "run": 14.5}
+{"at": "13:14:57", "label": "acting s03", "wait": 46.6, "run": 7.7}
+{"at": "13:14:59", "label": "acting s08", "wait": 45.9, "run": 8.0}
+{"at": "13:15:05", "label": "acting s14", "wait": 32.2, "run": 8.7}
+{"at": "13:17:09", "label": "s24 figs house", "wait": 0.0, "run": 0.3}
+{"at": "13:17:33", "label": "s24 figs", "wait": 0.0, "run": 18.5}
+{"at": "13:17:50", "label": "s24 house", "wait": 0.0, "run": 16.0}
+{"at": "13:19:35", "label": "s24 figs", "wait": 0.0, "run": 16.5}
+{"at": "13:19:55", "label": "acting s13", "wait": 12.3, "run": 19.6}
+{"at": "13:20:14", "label": "s24 snow", "wait": 19.0, "run": 18.4}
+{"at": "13:20:27", "label": "acting s06", "wait": 13.6, "run": 13.2}
+{"at": "13:20:51", "label": "acting s05", "wait": 0.8, "run": 52.7}
+{"at": "13:20:54", "label": "acting s04", "wait": 31.3, "run": 2.8}
+{"at": "13:21:05", "label": "s23 bake4", "wait": 22.6, "run": 38.0}
+{"at": "13:22:07", "label": "s23 bake4", "wait": 0.0, "run": 28.3}
+{"at": "13:23:04", "label": "s24 figs", "wait": 0.0, "run": 11.4}
+{"at": "13:23:18", "label": "s24 snow", "wait": 0.0, "run": 12.7}
+{"at": "13:23:50", "label": "s24 figs", "wait": 0.0, "run": 12.4}
+{"at": "13:24:00", "label": "s24 snow", "wait": 0.0, "run": 9.3}
+{"at": "13:24:47", "label": "s23 bake6", "wait": 0.0, "run": 15.2}
+{"at": "13:24:49", "label": "acting s12", "wait": 0.0, "run": 15.8}
+{"at": "13:25:36", "label": "acting s15", "wait": 0.0, "run": 42.1}
+{"at": "13:26:14", "label": "acting s16", "wait": 0.0, "run": 86.4}

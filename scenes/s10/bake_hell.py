@@ -42,6 +42,10 @@ def part(body,t,name):
     if 'up' in name: g=np.clip((A[...,1]-A[...,0])/20,0,1)*(np.arange(H)[:,None]<140); A[...,:]=A*(1-g[...,None])+np.array([88,84,78.])*g[...,None]
     ink=np.clip(cv2.GaussianBlur(cv2.dilate(t,np.ones((7,7),np.uint8)),(0,0),1.1),0,1); a=np.maximum(body,ink); c=A.copy(); w=np.clip(body*1.0,0,1)[...,None]; dark=np.array([34,14,12.],np.float32); c=c*w+(1-w)*(A*t[...,None]+dark*(1-t[...,None])); Image.fromarray(np.dstack([np.clip(c,0,255),a*255]).astype(np.uint8)).save(O+name); return a
 part(up,tu,'hell_up.png'); part(lo,tl,'hell_low.png')
+# NECK: the scan ends at the frame of the miniature; the skin goes on to the right with fur of the same beast (mostly hidden behind the torn edge)
+fur=A[1108:1182,470:1118].copy(); fur=np.concatenate([fur,fur[::-1]],0); fur=np.concatenate([fur,fur[::-1]],0)[:220]; col=np.rot90(fur); col=np.concatenate([col,col[::-1]],0)[:1140]
+for n,y0,y1 in(('hell_up.png',66,800),('hell_low.png',560,1186)):
+    I=np.asarray(Image.open(O+n)).astype(np.float32); J=np.zeros((H,1340,4),np.float32); J[:,:1200]=I; ys=np.arange(H)[:,None]; xs=np.arange(1340)[None]; a=((xs>1118)&(xs<1330)&(ys>=y0+(xs-1118)*.05)&(ys<y1)).astype(np.float32); X=np.zeros((H,1340,3),np.float32); X[46:46+1140,1112:1332]=col; X*=np.clip(1.02-(xs-1118)/420.,.5,1)[...,None]; m=np.clip((xs-1118)/12,0,1)*a; J[...,:3]=J[...,:3]*(1-m[...,None])+X*m[...,None]; J[...,3]=np.maximum(J[...,3]*(xs<1131),a*255*np.clip((xs-1116)/4,0,1)); Image.fromarray(J.clip(0,255).astype(np.uint8)).save(O+n)
 np.save(O+'hell_paths.npy',dict(up=np.array(UPIN),lo=np.array(LOIN)),allow_pickle=True)
 # the black devil with the hook, from the same mouth: body and one leg (used twice)
 X0,Y0=1300,2990; W,H=660,770; D=np.asarray(Image.open('research/raw/heavenhell/vigne_050v_trumpets.jpg').convert('RGB').crop((X0,Y0,X0+W,Y0+H))).astype(np.float32); Yd=D@np.array([.3,.6,.1])
@@ -67,8 +71,8 @@ F=np.zeros((620,150,3),np.float32); fa=np.zeros((620,150),np.float32); W,H=150,6
 P=[[(68,150),(82,150),(80,612),(70,612)],[(14,132),(136,132),(136,150),(14,150)],[(14,136),(14,40),(20,4),(28,40),(28,136)],[(67,136),(67,26),(75,-8+4),(83,26),(83,136)],[(122,136),(122,40),(130,4),(136,40),(136,136)]]; m=np.maximum.reduce([pm(q) for q in P]); inn=cv2.erode(m,np.ones((5,5),np.uint8)); n=cv2.GaussianBlur(rg.normal(0,1,(H,W)),(0,0),2)*60; hl=np.maximum.reduce([pm([(x0,y0),(x0+3,y0),(x0+3,y1),(x0,y1)]) for x0,y0,y1 in((71,160,600),(17,45,130),(70,30,130),(125,45,130))]+[pm([(18,135),(132,135),(132,138),(18,138)])])
 F[:]=26+np.array([0,2,4.]); F=F*(1-inn[...,None])+(np.array([78,80,84.])+n[...,None])*inn[...,None]; F=F*(1-hl[...,None]*.7)+np.array([150,152,156.])*hl[...,None]*.7; save(F,m,'hell_fork.png'); W,H=1200,1240
 if '--sheet' in sys.argv:
-    o=Image.new('RGB',(W*2,H),(120,30,20))
-    for i,n in enumerate(('hell_up.png','hell_low.png')): im=Image.open(O+n); o.paste(im,(i*W,0),im)
+    o=Image.new('RGB',(1340*2,H),(120,30,20))
+    for i,n in enumerate(('hell_up.png','hell_low.png')): im=Image.open(O+n); o.paste(im,(i*1340,0),im)
     o.save('out/frames/_h4.png'); o=Image.new('RGB',(1700,800),(150,60,40)); x=0
     for n in('hell_devil_body.png','hell_devil_leg.png','hell_hook.png','hell_fork.png'): im=Image.open(O+n); o.paste(im,(x,0),im); x+=im.width+10
     o.save('out/frames/_h5.png')

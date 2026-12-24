@@ -1,4 +1,36 @@
-# s12 THE TEN THOUSAND FORMS (25.0 s, 600 frames)
+# s12 THE TEN THOUSAND FORMS: VERSION 2 (24 December, after Solomon's critique). 28.5 s, 684 frames
+**Story.** The strangers of the whole world climb out of the tear. They are curious; he is afraid of them and wants them gone. He shuts his eyes and draws his circle, and they turn to blank paper. He touches the one who had smiled at him: paper. Behind him something comes up that he cannot send away.
+**His faces, and no others:** `worry` 0 to 11.0 | eyes shut tight 11.0 to 14.375 | `shock` to 15.5 | `sad` to 18.25 | `wonder` to 25.375 | `shock` (falling) to the end. `tools/acting.py s12`: PASS, 7 faces.
+
+| Time | Shot | What happens |
+|---|---|---|
+| 0 to 9.0 | wide, one shot | 0.12 to 1.5 the last picture of s11 is rolled up from right to left: under it the Japanese scroll, he on his tower, the red sun, the tear. The monk with the gong comes nearer in the light (from 0.875), stands on the torn edge (1.5), steps down (2.0), stands and looks at him (2.5). 2.75 to 4.75 the camera draws back. Then one people after another, three jumps each, all out of the tear: Japan 2.875 to 4.5, Mexico 4.25 to 5.875, Persia 5.625 to 7.375, Ethiopia 7.0 to 8.5. Twelve figures, and then they stand still and look at him |
+| 9.0 to 12.0 | close, camera still | he hugs the Compass. The turtle man leans in (10.0 to 10.4) and smiles (10.5). He shuts his eyes (11.0), the arm goes out (11.25), the Compass draws a circle (11.5 to 11.75) |
+| 12.0 to 14.0 | wide | they start; the ring runs outward (12.0 to 13.5); what it passes spins once like a card and is blank. Half a second of nothing. Only the tear still burns |
+| 14.0 to 17.25 | close, the same framing | eyes still shut; he opens them (14.375); the hand goes out (15.125) and touches her cheek (15.5): she rocks like a sheet of paper; he is sad and does not move. From 16.375 the blue comes up behind him |
+| 17.25 to 22.125 | medium, then back, one shot | crown and faces come up behind him; he feels it (18.25), stands with his back to us, his face over the shoulder, looking up (18.5); from 19.25 the camera draws back, the whole Form is there at 20.75; its arms open pair by pair from 20.75 to 22.1 |
+| 22.125 to 24.625 | close | his face, looking up; the robe slides from his shoulders (22.875), hangs at his waist (23.375 to 23.75), falls (gone at 24.1) |
+| 24.625 to 26.125 | from behind | a small man in blue and tan. One step back, still looking up (25.0); a piece of the broken floor gives way under his foot (25.375); he goes over (25.625 to 26.125) |
+| 26.125 to 28.5 | `fall.py` | he falls into the starry breast, both arms round the Compass, turning over, slowly; gone at 28.05. Last frame: the stars of s13 |
+
+## Sound events (second: what is heard)
+0.12 to 1.5 long paper roll | 1.5 the light of the tear, near | 2.0 the monk steps off the edge | **2.5 he lands** (gong, very soft) | landings: 4.0 red beast, 4.25 turtle man, 4.5 the big white one; 5.375, 5.625, 5.875 the three of Mexico; 6.75, 7.0 the two elephants; 7.375 the great bird hovers | 5.625 to 6.5 paper rocks slide in at the left; 7.0 to 7.6 the arch comes down | 8.25, 8.5 two pairs of wings come to rest | **8.6 all still, all look at him** | 10.0 to 10.4 the turtle man leans in, cloth | 10.5 a small friendly sound | 11.0 he shuts his eyes, breath | 11.25 the Compass goes out | 11.5 to 11.75 thin ringing, the circle | **12.0 to 13.5 the ring runs outward, one people after another falls silent, flapping paper from the middle to both sides** | **13.5 to 16.4 silence** | 14.375 he opens his eyes, breath in | **15.5 finger on paper**, 15.5 to 16.0 the sheet rocks | 16.375 very low breath begins | 18.25 he turns, one swish of the robe | 19.25 to 20.75 the tone opens until the whole Form is there | **20.75 to 22.1 nine pairs of arms, from the bottom up, one every 0.075** | 22.9 to 23.25 the robe slides, 23.75 to 24.1 it falls | 25.0 one step | **25.375 stone breaks**, bits fall to 26.1 | 25.625 he goes over | 26.125 to 28.05 the fall, only stars | 28.17 one star gleams where he was
+
+## How it is made
+- `scene.py`: all shots. `ot(t)` turns the time of the film into the clock of version 1 for the Form: design, colours, faces and arms are untouched, it only takes longer. `fool12.py`: he hugs the Compass (rig and arithmetic of s13, own copy in assets/cut/s12/foolhug). `fall.py`: the fall. Version 1 of the code: `v1/`.
+- The tear is `kit/tear.py`, middle (-588,-172), radius 202. It is not blanked by his circle.
+- Gone: the folded book, the rabbits, the Marotte (she stays at home, see s15), the far runners, half of the crowd, the look of the monk into the camera.
+- **When s11 is new, render s12 again:** the first 1.5 seconds show its last picture; setup fetches it by itself.
+
+## Weak spots
+- The shot from behind (24.625 to 26.125) is 1.5 s, under the rule of 2 s for a shot. Until the cut to the fall he holds the Compass in one hand; he hugs it only from 26.125.
+- The jumps out of the tear are quick (five poses); with three in a group two of them can be in the air at once.
+- 25.0 to 26.1: he is small (half the frame high, his face a tenth); the accident is read from the floor and the body, not from the face.
+- 22.1 to 24.6: seen from behind, his neck is a cut edge laid on the back of the coat. The left border of the Form is a little ragged at this size.
+- The nurikabe on the right in the close shots only fills the corner.
+
+---
+# VERSION 1 (what Solomon saw; history)
 
 **Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books arrives with its own strip of its own painted world, until the page is full. One of them looks at the Fool and smiles. He does not see it: he raises the Compass. His thin gold ring runs out over all of them, and where it passes they turn to blank paper. He calls; nobody turns round. Behind him, unnoticed, the answer rises; he notices it last of all, turns round and looks up. The robe falls, he is a small man in blue and tan, and he falls into the night in the breast of the Form. The Marotte jumps after him.
 

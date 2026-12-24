@@ -1,0 +1,19 @@
+# s25 The demons' hour: the director's brief (new scene, 24 December, 13:10). About 19 s, between s10 (the flood) and s11 (the town besieged)
+Solomon: "traditional old European demonic chaos for sure at first", "generally more intense and a little scary", "absolute chaos". docs/ACTING.md holds: one thing at a time, held; chaos in the story, order in the picture.
+
+**What it is about.** Everything he forced into order in s06 (ruled fields, trees in rows, red hats, the golden statue of himself) is taken by the devils and thrown to hell, bit by bit, with great pleasure. It is frightening, and it is also justice. Nobody is hurt; no blood.
+**His feeling, seen twice, far off and then near:** `worry`, both hands on his head; then `shock`.
+**First frame:** the spiral shell fills the picture (last frame of s10, out/handover/s10_last.png). It slides off to the right: the great snail crawls on through the land. **Last frame:** the same shell comes back across the lens and fills the picture (= first frame of s11, out/handover/s11_first.png). It is one snail on its way from the tear to the town.
+
+| s | what we see |
+|---|---|
+| 0 to 3 | The shell slides off: the ruled land of s06 under a dark violet sky: canal, chessboard, trees in rows, the people in their red hats standing in line. In the sky, small, THE TEAR (kit/tear.py, small()). Silence. They all look up. The shadow of a wing runs over them. |
+| 3 to 6 | The hellmouth (the one of s10) comes down out of the sky and lands across the straight canal: the ground jumps once, everybody with it. Steam. It opens its jaws, slowly, red light on all faces. Hold 1 s. Large in the frame, low camera: it looks at us. |
+| 6 to 10 | The devils come out in single file, in step: the very order he loved, now theirs. Three deeds, one after another, each a clear picture of 1.2 s: (1) one pulls the trees out of their row like carrots and throws them over his shoulder into the jaws; (2) two take the chessboard field by its edge and roll it up like a carpet, the people run on top of it as on a ball; (3) one goes along the line with a basket and picks off the red hats, politely, one by one. Under the hats the people have their own heads again: they feel their hair, and run. |
+| 10 to 12.5 | Close: a large devil turns to US, sniffs, comes nearer until his face fills half the frame, eyes glowing in the dark; stands still 0.8 s; and blows out the light of the picture like a candle: dark, only the red jaws. This is the frightening moment. |
+| 12.5 to 17 | In the red light they bring the golden statue of the king (s08), eight devils under it as its bearers, in the same procession step as his own people. They tip it. It slides into the jaws, upside down, the gold face last. The jaws close. Silence. It chews. A small gold crown is spat out and rolls to the front, spins, falls over. Cut, near: he on his broken tower has seen it: `shock`, 1.2 s, his hand goes to his own crown. |
+| 17 to 19 | The hellmouth licks its lips and looks round for more. The snail's shell slides across: last frame. |
+
+**Pictures to look at first:** the hellmouth, devils and procession in docs/cast/heavenhell.md and drolleries.md, out/frames/cast_*.jpg; the land of scenes/s06; the statue of scenes/s08; how s10 lights them. New devils may be cut from the logged scans (Livre de la Vigne, research/heavenhell.md): traditional, hairy, horned, faces on bellies and knees.
+**Light:** dusk violet, then the red of the jaws from below. Dark figures against bright ground or bright rims against dark: every silhouette reads at once.
+**Leave out:** the tug of war, the painter and her devil (they are in s11), any crowd that does several things at once.

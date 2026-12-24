@@ -13,8 +13,8 @@ def grab(S):
     try: return S.finish().copy()
     finally: S._out.release(); S._out,S.w,S.h=o
 def valleys(ss,ts):
-    S=Stage(ss=ss,w=1920,h=1080); N=X.VA.setup(S); o=[]
-    for t in ts: S.begin(t); X.VA.draw(N,t,X.VA.acts(N,1.,.3)); S.post.update(**OFF); o.append(grab(S))
+    S=Stage(ss=ss,w=1920,h=1080); S.v2=X.VA.setup(S); X.HE.setup(S); o=[]
+    for t in ts: S.begin(t); X.cleanpool(S); X.HE.picture(S,999.,t); S.post.update(**OFF); o.append(grab(S))
     return o
 def render(mode):
     D='out/handover/'; jobs=[]; ex=ThreadPoolExecutor(4); os.makedirs(D+'page_alive',exist_ok=True)
@@ -22,7 +22,7 @@ def render(mode):
     else: ts=[X.DUR+i/8. for i in range(32)]; k=.8; V=valleys(1,[t-X.DUR+X.OLD for t in ts])
     S=Stage(ss=k,w=W,h=H); X.setup(S); S.v2=None; old=X.valley
     for i,(t,v) in enumerate(zip(ts,V)):
-        S.begin(t,(.83,.77,.65)); vt=S._gl.texture((v.shape[1],v.shape[0]),3,np.ascontiguousarray(v[::-1]).tobytes(),alignment=1); X.valley=lambda S,t,p,c,pv,poet=None:(X.pagecam(S,c),S.layer_sprite(vt,0,0,w=1920))
+        S.begin(t,(.83,.77,.65)); vt=S._gl.texture((v.shape[1],v.shape[0]),3,np.ascontiguousarray(v[::-1]).tobytes(),alignment=1); X.valley=lambda S,t,p,c,pv,poet=None:(X.pagecam(S),S.layer_sprite(vt,0,0,w=1920))
         X.fullpage(S,t,margin=(mode=='still' and i==0)); S.post.update(**OFF); f=grab(S); vt.release(); p=D+(('page_full.png','page_full_clean.png')[i] if mode=='still' else f'page_alive/{i:02d}.png'); jobs.append(ex.submit(lambda f=f,p=p:Image.fromarray(f).save(p,compress_level=3)))
     X.valley=old; return jobs
 def main(mode):

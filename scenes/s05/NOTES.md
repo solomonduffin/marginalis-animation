@@ -1,58 +1,63 @@
-# s05 MIRACLES, version 2 (19.5 s = 468 frames), 24 December, after Solomon's first critique
-One feeling after the other: **delight** (his own eyes) -> **wonder** (the crown) -> **power** (gold eyes). `tools/acting.py s05`: PASS, 7 faces (before: 35).
-Version 1: out/versions/critique1_before/ and out/versions/s05_v1/.
+# s05 MIRACLES, version 3 (29.5 s = 708 frames), 24 December, round 1 of repairs
+One feeling after the other: **delight** (his own eyes) -> **wonder** (the crown) -> **power** (gold eyes). Before: out/versions/s05_c1r1/ (19.5 s).
+**It is 10 s longer than before.** A stranger could not follow the old one: need, repair, crowning, rain. The new time is in the holds; nothing was added but the rain on the house and the hands of the people.
 
+## Events, film seconds (for the sound)
 | s | shot | what happens |
 |---|---|---|
-| 0 | A wide | He hangs in the ring of light, gold eyes, face `power`; behind him the sun asleep. Nothing moves |
-| 0.5 | | POP: the sun opens its eyes, rays grow, the storm clouds are thrown off to both sides; eight birds. The ring fades by 0.85 |
-| 0.625-1.75 | camera goes down and in with him (still from 1.75) | he floats down in front of the sun, behind the barrel |
-| 1.75-2.0 | | he lands (soft: his feet are behind the barrel), knees give; eyes shut |
-| 2.5 | | he opens them: his OWN eyes, `delight`; stands still |
-| 3.25 | B close | CUT. The Compass, shut, point down, in both his fists; he looks at it. 3.875-4.375 he pulls its legs apart (four poses, a small metal click at 4.25), glint 4.45, held |
-| 5.0 | C square | CUT. One loaf on the barrel, hungry people |
-| 5.4-5.85 | | the circle round the loaf |
-| 6.0 | | POP: 4, 11, 23, 40 loaves on four poses |
-| 6.5 | | the heap goes up like a fountain; it rains bread until the cut. 6.625/6.75 the bender and the two women walk in. 7.5 a loaf hits the green townsman on the head and stays |
-| 8.0 | D house | CUT. The house with the hole, one tired man under his beam. Nothing moves for 0.875 s |
-| 8.875-9.125 | | the Fool steps in from the right (two steps), Compass up |
-| 9.25-9.7 | | the circle over the house |
-| 9.875 | | POP: the roof hangs in the air, the man jumps, mouth open |
-| 10.125 / 10.25 | | the house hops up / sits with a squash, scaffold on the ground, short dust |
-| 10.375-10.5 | | the beam falls from the man's shoulder, hits the ground 10.5 |
-| 10.375-10.8 | camera in to the man | his face, held to 11.5; the Fool behind him, delighted |
-| 11.5 | E wide | CUT. He stands on the barrel before the sun, Compass high. The Marotte stands left of the barrel, small, happy |
-| 11.625-12.7 | | one wave of kneeling, left to right (cloth, many knees) |
-| 13.0 | M middle | CUT. He alone, hand on his breast |
-| 13.125-13.5 | | the crown comes up at the right in the hand of the old man in orange, glint 13.6 |
-| 13.5 | | he turns his head to it: `wonder`, held one second |
-| 14.5 / 14.625 | | he stretches his arm / his hand is on the crown |
-| 14.75 / 14.875 | | he draws it out of the old man's hand / has it beside his head |
-| 15.125 | X close | CUT on the movement. The crown is ON, his hand at the rim (15.375 it goes back to his breast) |
-| 15.5 / 15.625 / 15.75 | | it tips (creak) / slides to the brow / drops over his eyes (soft thud); the sun goes dull 15.75, 15.875. He does not move |
-| 16.25 / 16.375 | | the hand finds the rim / hooks under it |
-| 16.5 | | PUSHED UP: gold eyes, `power`, the sun shines again (the big chord). Held 1.25 s |
-| 17.75 | F two | CUT. The Marotte large at the left beams up at him; he, crowned, looks the other way |
-| 18.25 | | her smile falls (one change, two poses; tiny bell). Held |
-| 19.125 | L wide | CUT. The last picture |
+| 0 | A | He hangs in the ring of light, gold eyes; the sun asleep behind him. Still |
+| 0.5 | | POP: the sun opens its eyes, rays grow, storm clouds fly off to both sides; eight birds |
+| 0.625-1.625 | camera goes down and in with him (still from 1.75) | he floats down |
+| 1.625-1.875 | | lands, soft; close now: his eyes are GOLD |
+| 2.375 | | he shuts them |
+| 2.75 | | opens them: his OWN eyes, `delight`; held |
+| 3.75 | B | CUT. The Compass, shut, in both fists. 4.5-5.0 he pulls the legs apart (metal click 4.875), glint 5.1, held |
+| 5.75 | C near | CUT. One loaf, hungry faces round it. Still |
+| 6.375-6.875 | | camera back |
+| 7.0-7.4 | | the circle round the loaf |
+| 7.5 | | POP: 4, 11, 23, 40 loaves on four poses; held |
+| 8.375 | | whoosh up: the heap rises out of the picture (six poses); from 8.4 to 9.0 the camera goes back a little and the cloud bank comes down |
+| 9.375 | | the first loaves fall out of the cloud; bread rain until the cut (they land from 10.0) |
+| 9.875 | | one loaf hits the green townsman with the white cap on the head and stays |
+| 11.0 | D | CUT. Rain (soft patter) from one dark cloud into the broken roof; the man props his leaning house up with both hands, head down. Still |
+| 12.25-13.125 | | the Fool walks in from the right, seven poses, about two steps |
+| 13.375-13.8 | | the circle, round the cloud over the hole |
+| 14.0 | | POP: cloud and rain are gone, in their place a whole roof hangs in the air. The man starts back, mouth open. Held (silence) |
+| 14.75 / 14.875 | | the roof drops / sits, squash, short dust (wooden thud 14.875). The house stands straight |
+| 15.375-15.875 | camera in | the man's gaping face, the Fool behind him; held to 17.0 |
+| 17.0 | E wide | CUT. He stands on the barrel before the SAME golden sun |
+| 17.5-17.875 | | the sun turns red, from the middle outwards (four poses) |
+| 18.0-18.8 | | one wave of kneeling, left to right (cloth, knees) |
+| 19.0-19.375 | | over the kneeling people, right of the barrel, hands lift a crown; glint 19.4 |
+| 19.75 | M middle | CUT. He alone, hand on his breast |
+| 19.875-20.25 | | four hands bring the crown up beside him |
+| 20.375 | | he turns to it: `wonder`; held one second |
+| 21.375 / 21.5 | | reaches / his hand closes on the crown; held half a second |
+| 22.0 / 22.25 / 22.5 | | lifts it / over his head / ON (the crown sound). The empty hands sink 22.0-22.4 |
+| 22.875 | | his hand goes to his breast. He stands, crowned |
+| 23.25 | X close | CUT, the same pose, near |
+| 23.75 / 23.875 / 24.0 | | it tips (creak) / slides / drops over his eyes (soft thud). He does not move |
+| 24.5 / 24.625 | | the hand finds the rim / hooks under it |
+| 24.75 | | PUSHED UP: gold eyes, `power` (the big chord). Held 1.5 s |
+| 26.25 | F | CUT. The Marotte large at the left beams up at him; he, crowned, in shade, looks the other way |
+| 27.125-27.5 | | her smile falls in four poses (tiny bell). Held 1 s |
+| 28.5 | L wide | CUT. The last picture, 1 s |
 
-**First frame:** as before, except that the loaf already lies on the barrel (it is why the people are there).
-**Last frame:** the same picture as version 1 (pose `LAST`, place, camera, sun, people, birds): it runs on the old clock, t-3.5.
+**First frame:** as before. **Last frame:** the same picture as version 1 and 2 (pose `LAST`, place, camera, sun, people, birds): it runs on the old clock, old = t-13.5. For s06: the scene ends at 29.5 now, so `--at 29.458` wherever an older time (15.958, 19.458) is written.
 
 ## How it is built now
-- `seg(t)` = the shot (A B C D E M X F L); `old(t)` turns film time into the clock of version 1 for sky, crowd, bread, house and the last picture; Fool, camera, crown, Marotte run on film time.
-- The Fool: `beats()` lists FA, FC, FD; `big_state` for the two near shots (his painted arms, `bake_bust.py`).
-- `closeup` and `grip`: he and the Compass near; both arms are solved so that the fists stay on the two legs. `bake_compass.py` makes its left leg without the quarter-circle bar (comp_legA.png).
-- **The Compass has no quarter-circle bar from 0.5 to 17.75** (`h_compass_plain.png`) and always hangs points down (`HANG`): with the bar, held sideways, it was a crossbow. The bar is still there before 0.5 (as in s04) and from 17.75 on (as in s06).
-- `cpu.py SECONDS SCALE NAME COLUMNS` -> out/tmp_s05/NAME.jpg: every picture above without the GPU queue.
-- Gone: the arm that drew the first ring, the hop on the barrel, the flight over the roof, the second builder and his cap, the turn and the circle round himself, the look down at the Marotte, the groping hand, the pull-back at the end, 10 of the 18 birds.
+- `seg(t)` = the shot (A B C D E M X F L); `old(t)` turns film time into the clock of version 1; `BREAD`, `ROOF`, `GRIPS`, `BL`, `UPP`, `FALLS` are the event times.
+- `bake_people.py`: the raised arms of the people (bake_bust.arm in other cloth), his head with a brown instead of a white cut edge (fool_big/head_aged.png), the broken house without scaffold (h2_leak.png).
+- `crown_at`: the crown in shot M is always the one of his rig, one size all the way; its place in the hands is given in the world. After changing a crown pose of hold, lift, over, set, hook, push run `bake_bust.py NAME`.
+- The old man with the crown, the ladder, the beam, the falling scaffold, the walking bender and women, the two kneelers rising from below, the dimming sun: gone. The two bearers and the two big kneelers are only in the last picture (s06 has them so).
+- The Compass has its quarter-circle bar only before 0.5 (as in s04) and from 28.5 on (as in s06).
+- `cpu.py SECONDS SCALE NAME COLUMNS` -> out/tmp_s05/NAME.jpg: pictures without the GPU queue.
 
 ## Weak spots
-- His right fist in the close view sits on the outer edge of its leg (the arm is 60 px short); the tan upper arm lies flat across his chest.
-- His face in the middle view (the crown, 13 to 15.1) is about a fifth of the frame high with the cap, less than the rule asks: crown, hand and old man have to be in the picture too.
-- The kneeling in the wide is quick and small; two of the villagers kneel stiffly. The green man at the right is taken out of this shot only.
-- The last wide is 0.375 s long: it needs s06 right behind it. The bar of the Compass comes back at 17.75.
-- The Marotte lay on the temple floor in s04; here she simply stands there. Nobody sees her come.
+- The blue man is a small old painting: his body is softer than the Fool beside him in the near view.
+- The last wide has two bearers and two big kneelers that the wide at 17 to 19.75 does not have; the green man at the right stands there with folded hands. Both belong to s06's baked sheets.
+- The Marotte lay on the temple floor in s04; here she simply stands there from 17.0.
+- In shot B his blue upper arm shows its round pinned end before the tan half of the jacket.
 
 ---
 # Older notes (version 1, 16 s). Times below are history.

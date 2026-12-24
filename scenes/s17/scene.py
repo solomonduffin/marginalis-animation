@@ -6,7 +6,7 @@ from fig17 import *
 from fig17 import A,K,KM,FX,GY
 from kit.motion import clamp,smooth,smoother
 from kit import tear as TR
-import kit.puppet as _kp
+import kit.puppet as _kp, kit.engine as _ke
 DUR=33.25; OX,OY=170.,-160.          # page (0,0) in s17 units
 TX,TY,RT=OX+0.,OY+80.,370.           # the tear
 # ================================================================ timing
@@ -14,11 +14,11 @@ WIDE=3.6; DAISY=7.0; LAND=8.75; SEE=9.25; CR=10.75; OUT=13.0; LET=13.875; BACKHA
 BELL1=17.75; BELL2=18.75; HEAR=18.875; ROUND=19.25; HOP1=19.75; HOP2=20.5; FALL=21.125; RISE=22.0; HAPPY=22.5; LEAP=23.375; TOUCH=23.875; CRY=24.375; PAWS=29.5; HEADS=30.25; LOOK=31.25
 B_=TOUCH-21.125          # the hug keeps its old poses: old time = new time - B_
 def P_(x,y,z): return (x+OX,y+OY,math.log(z))
-CA=P_(-190,100,1.05); CB=P_(-590,110,1.75); CC=P_(-728,140,1.45); W0=(TX,TY,math.log(.4655)); IN=(TX,TY,math.log(16.))
+CA=P_(-190,100,1.05); CB=P_(-590,110,1.75); CC=P_(-728,140,1.45); W0=(TX,TY,math.log(.4655)); IN=(TX,TY,math.log(9.5))
 def camera(t):
     """x, y, zoom (s17 units). It moves only while he keeps his face"""
     lin=lambda u:u
-    k=keys(t,[(.25,IN),(WIDE,W0,lambda u:smooth(u)**.9),(4.6,W0),(6.2,CA,smoother),(7.25,CA),(9.0,CB,smoother),(15.0,CB),(16.75,CC,smoother),(24.375,CC),(25.9,(-526.,-15.,math.log(1.66)),smoother),(28.125,(-532.,-16.,math.log(1.74)),lin),(29.25,CA,smoother),(60,CA)]); return k[0],k[1],math.exp(k[2])
+    k=keys(t,[(.1,IN),(WIDE,W0,lambda u:1-(1-u)**1.75),(4.6,W0),(6.2,CA,smoother),(7.25,CA),(9.0,CB,smoother),(15.0,CB),(16.75,CC,smoother),(24.375,CC),(25.9,(-526.,-15.,math.log(1.66)),smoother),(28.125,(-532.,-16.,math.log(1.74)),lin),(29.25,CA,smoother),(60,CA)]); return k[0],k[1],math.exp(k[2])
 def near(t): return smooth((camera(t)[2]-1.02)/.62)
 def ember(t): return keys(t,[(0,.25),(14.25,.25),(17.0,.13),(19.5,.13),(24.5,.25),(60,.25)])          # the tear burns low; lower still when the crown is gone
 def mood(t):
@@ -118,14 +118,14 @@ def daisy(S,p):
 # ================================================================ the small ones along the torn edge (page units)
 def rim_(f,out=0.): a=math.radians(f); m=(float(TR.rho(a))+out)*RT; return -m*math.sin(a),80+m*math.cos(a)          # a point of the torn edge; f as in T.edge(f)
 #    name     f    height  x of the feet, y of the feet, looks left, face, pose
-FOLK=[('cat',40,400,-172,606,True,'shock',dict(head=4),('armR','drum')),('dog',-38,390,222,596,True,'shock',dict(head=5),('armR',)),('worrier',14,300,-60,584,True,'worry',dict(head=-6),()),('oni',-12,390,84,634,False,'shock',dict(head=-6),('hand',)),('rabbit',66,360,-268,500,True,'front_shock',dict(earL=-28,earR=26),('armR',)),('cock',-64,330,300,462,True,'shock',dict(head=-4),('lamp',))]
+FOLK=[('cat',40,400,-172,606,True,'shock',dict(head=4),('armR','drum')),('dog',-38,390,208,640,True,'shock',dict(head=5),('armR',)),('worrier',14,300,-60,584,True,'worry',dict(head=-6),()),('oni',-12,390,84,634,False,'shock',dict(head=-6),('hand',)),('rabbit',66,360,-268,500,True,'front_shock',dict(earL=-28,earR=26),('armR',)),('cock',-64,330,316,424,True,'shock',dict(head=-4),('lamp',))]
 CC_='assets/cut/cast/'
 #    picture, the way the fingers point in it (degrees), the wrist in it (fraction), height, f, tilt, mirrored
-LIMBS=[(CC_+'rabbit/armR.png',-50,(.70,.40),104,73,0,False),(CC_+'rabbit/armR.png',-50,(.70,.40),100,55,10,False),(CC_+'cat/armR.png',-34,(.70,.38),112,42,-8,False),(CC_+'cat/armR.png',-34,(.70,.38),108,29,8,False),(CC_+'worrier/foreL.png',-74,(.74,.24),150,17,-10,False),(CC_+'oni/hand.png',-116,(.48,.40),96,-2,0,False),(CC_+'oni/hand.png',-116,(.48,.40),96,-19,0,False),(A+'others/claw.png',62,(.36,.62),118,-58,0,False),(A+'others/claw.png',62,(.36,.62),112,-72,0,False)]
+LIMBS=[(CC_+'rabbit/armR.png',-50,(.70,.40),104,73,0,False),(CC_+'rabbit/armR.png',-50,(.70,.40),100,55,10,False),(CC_+'cat/armR.png',-34,(.70,.38),112,42,-8,False),(CC_+'cat/armR.png',-34,(.70,.38),108,29,8,False),(CC_+'worrier/armR.png',101,(.20,.84),150,17,0,False),(CC_+'oni/hand.png',-116,(.48,.40),96,-2,0,False),(CC_+'oni/hand.png',-116,(.48,.40),96,-19,0,False),(A+'others/claw.png',62,(.36,.62),118,-58,0,False),(A+'others/claw.png',62,(.36,.62),112,-72,0,False)]
 VIO='''
 uniform sampler2D g; uniform vec2 cam; uniform float zoom,front; vec4 image(vec2 p){ vec2 uv=p/vec2(R.x/R.y,1.)*.5+.5; vec4 c=texture(g,uv); if(c.a<.003) return vec4(0.); vec3 x=c.rgb/c.a; vec2 w=cam+vec2(p.x,-p.y)*540./zoom; vec2 e=w-vec2(0.,80.); float d=length(e)/370.; vec2 n=normalize(e)*vec2(1.,-1.)/vec2(1920.,1080.)*zoom;
  float in_=smoothstep(1.02,.80,d), u=smoothstep(190.,430.,w.y); vec3 V=vec3(.60,.26,1.); float r=1.-texture(g,uv-vec2(0.,5.*zoom/1080.)).a; float l=dot(x,vec3(.33));
- vec3 y=x*mix(vec3(.98,.93,.92),vec3(.70,.60,.92),in_); y+=V*(x*.9+.05)*in_*(.12+.46*u); y=mix(y,V*vec3(1.5,1.7,1.25),r*in_*.42); float a=c.a; if(front>.5) a*=smoothstep(.60,.78,d); return vec4(y,a); }'''
+ vec3 y=x*mix(vec3(.98,.93,.92),vec3(.70,.60,.92),in_); y+=V*(x*.9+.05)*in_*(.12+.46*u); y=mix(y,V*vec3(1.5,1.7,1.25),r*in_*.42); float a=c.a; if(front>.5) a*=smoothstep(.74,.92,d); return vec4(y,a); }'''
 def edge_folk(S,p,T,front):
     """frightened, not frightening: they hold on to the torn edge and look at him. front=False: heads and shoulders, called from inside tear() so that the edge hides the rest; front=True: the paws over the edge"""
     cx,cy,_,zm,_=S.cam; duck=go(p,[(0,0.),(LOOK+.375,20.,2)]); tr=lambda sd,a=1.2:rnds(-a,a,sd,p,'folk')
@@ -142,12 +142,26 @@ def edge_folk(S,p,T,front):
                 S.folk[n].draw(x+tr(i+40),y+190*(1-k)+duck+tr(i+60,.8),h,t=p,pose=q,face=face,flip=fl,seed=30+i,jitter=.8,rim=.1,hide=no)
     S.shader(VIO,dict(g=g['tex'],cam=(cx,cy),zoom=zm,front=float(front)))
 # ================================================================ the page
+BORD='assets/plates/tear/border.png'; BORD17='assets/plates/s17/border17.png'; _BORDER0=TR._border
 GLOW='uniform vec2 cam; uniform float zoom; uniform vec4 glow; vec4 image(vec2 p){ vec2 w=cam+vec2(p.x,-p.y)*540./zoom; return vec4(1.+glow.w*exp(-pow(length((w-glow.xy)/vec2(glow.z,glow.z*.72)),2.))*vec3(.30,.20,.09),1.); }'
 def pagecam(S,t): cx,cy,zm=camera(t); S.camera(cx-OX,cy-OY,0,zm)          # the same picture, counted in page units
 def owncam(S,t): cx,cy,zm=camera(t); S.camera(cx,cy,0,zm)
+def border(S,u):
+    """the rags of the border. u 0: the leaves are gone where the Marotte hops in (bake_border.py); 1: the common border of kit/tear.py, for the cut to s18; between: a mixture, in one texture that is written again"""
+    n=round(u*12)
+    if n in(0,12): return S.tex(BORD if n else BORD17)
+    if not hasattr(S,'_b17'):
+        A,B=[np.array(_ke._premul_file(os.path.join(_ke.ROOT,f))) for f in(BORD17,BORD)]; t=S._gl.texture((A.shape[1],A.shape[0]),4,A.tobytes()); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; S._b17=[t,A.astype(np.int32),B.astype(np.int32),0]
+    t,A,B,k=S._b17
+    if k!=n: t.write(((A*(12-n)+B*n+6)//12).astype(np.uint8).tobytes()); S._b17[3]=n
+    t.build_mipmaps(); return t
 def skin(S,t,fig=None):
     """the page after it burst (kit/tear.py), the tear, the light, the shadows of fig (a kept group with whatever stands on the page), the small ones behind the edge. Returns the Tear, in page units"""
-    p=step(t); kn=near(t); m=mood(t); gl=m.pop('glow'); px,py,pw,ph=m.pop('pool'); pagecam(S,t); T=TR.page_after(S,t,fig,glow=ember,pool=(px-OX,py-OY,pw,ph),soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),relief=.9-.35*(1-ramp(t,4.6,6.4)),between=(lambda: edge_folk(S,p,None,False)) if p>=PAWS else None,**m); owncam(S,t)
+    p=step(t); kn=near(t); m=mood(t); gl=m.pop('glow'); px,py,pw,ph=m.pop('pool'); pagecam(S,t); full=ramp(t,28.25,29.1)
+    TR._border=lambda S_: border(S_,full)          # one pass of page_after() in a picture, never two: the second one left flames in a layer of the pool, and they flickered at the left edge
+    try: T=TR.page_after(S,t,fig,glow=ember,pool=(px-OX,py-OY,pw,ph),soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),relief=.9-.35*(1-ramp(t,4.6,6.4)),between=(lambda: edge_folk(S,p,None,False)) if p>=PAWS else None,**m)
+    finally: TR._border=_BORDER0
+    owncam(S,t)
     if gl[3]>0: cx,cy,_,zm,_=S.cam; S.shader(GLOW,dict(cam=(cx,cy),zoom=zm,glow=tuple(map(float,gl))),blend='mul')
     return T
 # ================================================================ drawing

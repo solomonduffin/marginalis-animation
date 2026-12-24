@@ -1,3 +1,54 @@
+# s16 THE GEOMETER. VERSION 2 (24 December, 13:00), 34.5 s (828 frames). In story order: he sees what the world is made of; he sees what he has lost; he lets go.
+
+**First frame:** unchanged (the folded ball on near-black, he is not in it). **Last frames:** 34.25 to 34.5 plain near-black (8,7,12), no figure. The page, the full stop and the ink spiral of version 1 are gone; the Compass does not go into the ring any more, the great hand has it.
+
+## What happens (screen seconds)
+| s | |
+|---|---|
+| 0.125 to 3.3 | He drifts in from the lower left on his scrap of the valley and hangs in that corner, 190 px high. The ball loses its paint, the bare ball shrinks. He: `sad`, head down |
+| 3.4 to 5.7 | Rings of light, one source, two, three. 4.75: his head goes up, `wonder`; it stays to 14.75 |
+| 5.7 to 11.0 | The waves turn to plaster, saddle (8.3), spiral (9.5); NEW from 9.8: the spiral rolls up and closes into a ball (closed at 10.95). No knots. 8.0: he holds an open hand out to it |
+| 11.0 to 14.1 | Wings, ring, body put themselves together. 13.5 to 14.1 the eye opens. It looks at us |
+| 14.35 to 15.0 | The eye turns to him, one blink. 14.875: `shock`, he starts back; it is held |
+| 15.9 to 16.9 | The camera goes to him (his face does not change) |
+| 17.0 to 18.35 | The ray from the eye; circle 17.3, triangle 17.65, square 18.0, done 18.35. He stands arms and legs apart |
+| 18.35 to 19.1 | His colour blows off; the scrap of land goes with it |
+| 19.125 | `sad`: he holds his own colourless hand before his eyes. 19.75 CUT to the close shot in the same pose, held to 20.75 |
+| 20.75 to 21.375 | The Marotte lights up in the pupil, red and warm, and stays |
+| 21.375 | He looks up to her: `cry`, held 2.6 s. A tear runs down from 21.75 to 24, its line stays |
+| 23.0 to 24.0 | THE THIRD HAND comes in from the right, open, palm up. Still from 24.0 to 30.6 |
+| 24.0 / 25.5 / 26.6 | He looks at the hand / he lifts the Compass and looks at it / he looks at her. `sad` |
+| 27.75 / 28.75 / 29.5 | He holds the Compass out over the palm / lays it in (arrives 29.0) / takes his fingers off and draws his hand back (arrives 30.0). It is open and empty from here to the end |
+| 30.625 to 31.5 | The great hand closes round the Compass |
+| 31.625 to 32.0 | She glows once, brighter, and smiles; back to her quiet light by 32.9 |
+| 32.125 | `calm`, eyes to her |
+| 32.95 to 34.15 | The eye closes slowly, she goes out of sight behind the lids, the light goes with it. 34.25 black |
+
+## Sound events (second: what is heard)
+0.04 first grains leave the seam, very quiet; 0.6 paint comes off in clouds; 2.5 last paint gone; 2.65 to 3.4 bare ball shrinks to nothing; 3.4 rings of light; 4.0 second source; 4.7 third; 5.7 to 6.4 light becomes plaster; 8.3 saddle; 9.5 spiral; 9.8 to 10.95 it rolls up and shuts (soft close at 10.95); 11.4 to 13.5 wings unfold; 13.5 to 14.1 the eye opens; 14.6 a blink; 14.875 he starts back; 15.9 to 16.9 the great head comes near; 17.0 line of light; 17.3 circle; 17.65 triangle; 18.0 square; 18.35 to 19.1 his colour blows off like dust, last grains 21.0; 19.75 cut, silence; 20.75 she lights up (her one small bell, warm); 21.75 the tear; 23.0 to 24.0 the hand arrives, almost nothing; 24.0 to 27.75 quiet; 29.0 the Compass touches the palm; 29.5 his fingers let go; 30.625 to 31.5 the hand closes, 31.45 shut; 31.625 she glows (bell again, fuller); 32.95 to 34.15 the lids close, 34.15 shut; 34.25 silence.
+
+## Files
+`act.py` (every pose, face and time of the Fool, one list for kit.acting; `ik()` brings the Compass hand to a point of the screen), `tl.py` (one clock for everything; new: `WARP`, `PLK`, the closing ball `sph_form`, the great hand `hpalm`, `hfinger`, the closing lids `lidk`), `scene.py`, `render3d.py` (new mode `v2 sph|lid|hand|fing`), `cpu_hand.sh`, `t_act.py` (close shot on the CPU, no GPU), `t_v2.py` (rough look at the new plaster forms). Version 1 of the code is in `v1/`.
+New plaster frames in `out/frames3d/s16/`: `sph` (numbered by the screen, 236 to 285), `lid` (0 to 32), `hand` and `fing` (0 to 20: open to closed; `fing` = fingers only, laid over the Compass). All of them real renders, none by optical flow.
+
+## Decisions
+- He is never flipped: the hand with the Compass is always on the side he looks to. The two plaster hands of version 1 that waited beside the being from the start are taken out of the old frames (`nohands` in scene.py), so its hand is seen once only.
+- Gone: the ghost of a Compass in the ring and in the pupil, his mirror image in the pupil of the close shot (it stays in the middle shot: "it sees him"), the measuring lines of the close shot, the hug, the flight of the Compass, the click in the ring, the page.
+- In the close shot the plaster stands still, breathing very slowly (few old frames, blended); the eye looks at him, down to the palm while he gives, then at him again.
+- The scrap of land: he still has it when he is measured; it goes with his colour.
+
+## Weak spots
+- 0 to 16 he is small (190 px, the brief asked for an eighth): his feeling is read from the pose, not from the face. The start of the shock is seen there first; it is large only from 16.7 on.
+- Saddle and spiral are still old frames enlarged up to 1.5 times.
+- 8.0 to 8.6: the engraved lines smear a little on the inner lip of the saddle.
+- The closed great hand shows its thumb upright behind the fingers.
+- 30.0 to 30.9: his withdrawn hand still lies close against the tips of the great fingers; it is free on black only when they close.
+- The great arm comes from outside the picture and is not joined to the winged body.
+- The closing lids stand a little off the ball (33.3 to 34.0).
+- Looked at as stills, sheets and strips only, never played with sound.
+
+---
+# Version 1 (history; its times and its last frame no longer hold)
 # s16 THE GEOMETER (29.5 s)
 
 Files: `give.py` (THE GIVING: poses, faces, the Compass on the hand), `tl.py` (one clock for everything: camera, surfaces, the being, eye, lids, hand; numpy only), `render3d.py` (the plaster, Blender/Cycles), `solid.py` (the solid of s15 and how its paint lets go), `scene.py` (paint points, waves, Fool, measuring, compass, collapse, light). Helpers: `t_points.py` (paint points over the solid, no GPU), `farm.py` (renders the plaster frames named in a plan file, one queue slot at a time), `lo.sh`, `t_pose.py` (pose sheet of the Fool, no GPU), `tween.py` (fills single missing frames in slow parts), `flick.py` (motion check on the CPU), `sheet3d.py`, `at.sh`, `pose.sh`.

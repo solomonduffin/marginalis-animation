@@ -2130,6 +2130,72 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s02/1253_final.mp4)
 
+**12:53  s13.** s13: final version 15
+
+[watch the clip](s13/1253_final.mp4)
+
+**12:58  s16.** s16: preview version 15
+
+[watch the clip](s16/1258_preview.mp4)
+
+## 2026-12-24 13:00
+
+**13:00  s02.** s02: final version 16
+
+[watch the clip](s02/1300_final.mp4)
+
+**13:02  s09.** s09: final version 12
+
+[watch the clip](s09/1302_final.mp4)
+
+**13:04  s17.** s17: final version 13
+
+[watch the clip](s17/1304_final.mp4)
+
+**13:05  s11.** s11: final version 13
+
+[watch the clip](s11/1305_final.mp4)
+
+**13:07  s11.** s11, version 2: he pushes the sun into the tear like a cork
+
+![](s11/1307_z16.0.jpg)
+
+**13:09  s16.** s16: final version 16
+
+[watch the clip](s16/1309_final.mp4)
+
+**13:12  s12.** s12: final version 12
+
+[watch the clip](s12/1312_final.mp4)
+
+**13:19  s15.** s15: final version 10
+
+[watch the clip](s15/1319_final.mp4)
+
+**13:19  s17.** s17: final version 14
+
+[watch the clip](s17/1319_final.mp4)
+
+**13:22  s09.** s09: final version 13
+
+[watch the clip](s09/1322_final.mp4)
+
+**13:22  s03.** s03: preview version 12
+
+[watch the clip](s03/1322_preview.mp4)
+
+**13:23  s06.** s06: final version 11
+
+[watch the clip](s06/1323_final.mp4)
+
+**13:24  s18.** s18: final version 14
+
+[watch the clip](s18/1324_final.mp4)
+
+**13:25  s14.** s14: final version 18
+
+[watch the clip](s14/1325_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

@@ -19,3 +19,10 @@ for x,y,w,g in B:
 x,y,w,g=B[-1]; e=np.array([math.cos(g),math.sin(g)]); n=np.array([-e[1],e[0]]); P=lambda u,v:np.array([x,y])+e*u+n*v
 b0,b1=[P(20,-46),P(90,-58),P(150,-20),P(205,58)],[P(140,34),P(84,50),P(20,44)]; m=fill(sh,b0+b1); a=np.maximum(a,m); c=np.where(m[...,None]>.5,120.,c)
 Image.fromarray(np.dstack([c,a*255]).clip(0,255).astype(np.uint8)).save(O+'sil_sting.png')
+# smoke of hell: woodcut clouds of the Nuremberg Chronicle (cut by scene 14: red = line, green = light), inked in soot and fire
+for i,n in enumerate(('p2','c','p4','g','a')):
+    A=np.asarray(Image.open(f'assets/cut/s14/cl_{n}.png').convert('RGBA')).astype(np.float32)/255; li,g,al=A[...,0:1],A[...,1:2],A[...,3]; g=np.clip(g*1.1,0,1); hh=al.shape[0]; rag=np.interp(np.arange(al.shape[1]),np.arange(0,al.shape[1]+30,30),np.random.default_rng(i).uniform(0,.10*hh,len(np.arange(0,al.shape[1]+30,30))))[None]; al=al*np.clip((hh-np.arange(hh)[:,None]-rag-.02*hh)/(.10*hh),0,1)*np.clip(np.minimum(np.arange(al.shape[1]),al.shape[1]-1-np.arange(al.shape[1]))/14.,0,1)[None]; k=np.array([34,20,30.])*(1-g)+np.array([176,58,26.])*g**1.5+np.array([40,24,20.])*g*(1-g)*2; k=k*(1-li*.85)+np.array([16,8,14.])*li*.85; Image.fromarray(np.dstack([k,al*255]).clip(0,255).astype(np.uint8)).save(O+f'smoke{i}.png')
+# the face at the lens: the Sitter's own faces, eyes of one and mouth of another
+S_='assets/cut/cast/sitter/'
+for n,e,m in(('lens_wait','head_insulted','head_waiting'),('lens_grin','head_insulted','head_pleased')):
+    a=np.asarray(Image.open(S_+e+'.png').convert('RGBA')).astype(np.float32); b=np.asarray(Image.open(S_+m+'.png').convert('RGBA')).astype(np.float32); u=np.clip((np.arange(a.shape[0])-498)/14,0,1)[:,None,None]; Image.fromarray((a*(1-u)+b*u).astype(np.uint8)).save(O+n+'.png')

@@ -8,7 +8,9 @@ def steps(pts,cw=46,ch=34,j=9):
     for a,b in zip(pts,pts[1:]):
         a,b=np.array(a,float),np.array(b,float); n=max(2,int(max(abs(b-a)[0]/cw,abs(b-a)[1]/ch)))
         for i in range(1,n+1): q=a+(b-a)*i/n+(r.normal(size=2)*j if i<n else 0); o+=[np.array([o[-1][0],q[1]]) if i%2 else np.array([q[0],o[-1][1]]),q]
-    return np.array(o)
+    o=np.array(o); o[1:-1]+=r.normal(size=(len(o)-2,2))*(6,5); q=[o[0]]          # version 3: crooked, chipped corners: a break, not a staircase
+    for a,b in zip(o,o[1:]): d=b-a; n=np.array([-d[1],d[0]])/max(np.hypot(*d),1e-6); q+=[a+d*.35+n*r.normal()*5,a+d*.7+n*r.normal()*5,b]
+    return np.array(q)
 def mask(poly): m=np.zeros((H*2,W*2),'u1'); cv2.fillPoly(m,[(poly*2).astype(int)],255); return cv2.resize(m,(W,H),interpolation=cv2.INTER_AREA).astype('f4')/255
 def bite(im,poly,depth=26):
     """take the polygon out; the stone round the hole is dark inside and has an ink line"""

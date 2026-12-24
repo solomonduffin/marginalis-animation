@@ -61,8 +61,8 @@ def horned(S,x,y,h,rot,a):
     k=h/685.; S.draw2d(fn,key='s09horned',w=520,h=700,x=x,y=y,rot=rot,sx=k,sy=k,opacity=a)
 def path(u,P):
     P=np.array(P,float); k=np.linspace(0,1,len(P)); return float(np.interp(u,k,P[:,0])),float(np.interp(u,k,P[:,1]))
-kneel=K(hx=-6,hy=62,lean=20,head=18,crest=8,fL=(40,2),fR=(-70,4),tL=0,tR=-20,hL=(66,-176),hR=(34,-150),eL=1.,eR=1.,sk=-6,fw=.22,ls=.78,c1=-22,c2=-38)
-back_=acts.pose(kneel,lean=-10,head=-4,crest=-26,hL=(74,-232),hR=(40,-214),c1=-10,c2=-24)
+kneel=K(hx=-6,hy=62,lean=20,head=18,crest=8,fL=(40,2),fR=(-70,4),tL=0,tR=-20,hL=(112,-150),hR=(-34,-128),eL=1.,eR=-1.,sk=-6,fw=.22,ls=.78,c1=-22,c2=-38)
+back_=acts.pose(kneel,lean=-10,head=-4,crest=-26,hL=(112,-262),hR=(-84,-256),eL=1.,eR=-1.,c1=-10,c2=-24)
 leap=K(hx=0,hy=16,lean=46,head=-10,crest=-30,fL=(-34,-46),fR=(-118,-30),tL=30,tR=40,hL=(150,-206),hR=(132,-168),eL=-1.,eR=-1.,sk=-40,fw=.20,ls=.88,c1=-78,c2=-100)
 pressA=K(hx=-6,hy=52,lean=52,head=-14,crest=-20,fL=(-10,2),fR=(-96,4),tL=0,tR=-24,hL=(172,-190),hR=(136,-160),eL=-1.,eR=-1.,sk=-20,fw=.22,ls=.80,c1=-52,c2=-70)
 pressB=acts.pose(pressA,hx=2,hy=66,lean=66,head=-6,crest=10,hL=(176,-128),hR=(136,-104),c1=-38,c2=-54)
@@ -103,8 +103,8 @@ def mirror(q):
     r['eL'],r['eR']=-q['eL'],-q['eR']; return r
 # ------------------------------------------------ sky: all of them at once
 def sky_cam(T): return 0.,keys(T,[(T3,-88.),(TB,-88.),(TB+.6,-80.)]),keys(T,[(T3,1.20),(TB,1.20),(TB+.12,1.28,ease_out),(T4,1.22)])
-cower=K(x=-96,hx=-4,hy=34,lean=-12,head=-30,crest=-30,fL=(40,2),fR=(-44,5),tL=0,tR=0,hL=(66,-300),hR=(-70,-292),eL=1.,eR=-1.,sk=-6,fw=.16,ls=.90,c1=-20,c2=-36)
-stand=K(x=-104,hx=0,hy=6,lean=-4,head=-8,crest=-8,fL=(27,1),fR=(-19,4),tL=0,tR=0,hL=(58,-190),hR=(-60,-176),eL=1.,eR=-1.,sk=2,fw=.06,ls=.98,c1=-12,c2=-20)
+cower=K(x=-96,hx=-4,hy=34,lean=-12,head=-30,crest=-30,fL=(40,2),fR=(-44,5),tL=0,tR=0,hL=(66,-300),hR=(-78,-150),eL=1.,eR=-1.,sk=-6,fw=.16,ls=.90,c1=-20,c2=-36,cl=-66,gf=.80,op=22)
+stand=K(x=-104,hx=0,hy=6,lean=-4,head=-8,crest=-8,fL=(27,1),fR=(-19,4),tL=0,tR=0,hL=(58,-190),hR=(-60,-176),eL=1.,eR=-1.,sk=2,fw=.06,ls=.98,c1=-12,c2=-20,cl=-60,gf=.80,op=22)
 B2=[(T3,stand,True,SH),(24.25,cower,True,SH,3)]
 def pushers(S,p):
     a=lambda t0: keys(p,[(t0,0),(t0+.125,.5),(t0+.375,1.)]); w=3*math.sin(p*7)
@@ -118,10 +118,12 @@ def sky(S,t,G):
     p=step(t); cx,cy,z=sky_cam(t); S.camera(cx,cy,0,z); S.sun=(.5,.5); q0,dy=G['world_pic'](S,12.7,1.22); G['night'](S,12.7,q0,.35)
     ck=smooth(prog(t,24.625,25.2)); tr=ck*(1.5+1.5*prog(t,24.9,TB)); S.shake=(tr*math.sin(t*67),tr*math.cos(t*59)); S.camera(cx,cy,0,z)
     TR.bulge(S,lambda: pushers(S,p),1.,height=1.0,crack=ck,wrinkle=.7,hatch=.45,thin=1.,detail=1.4)
-    Wd.tower(S,12.7,0,1.,'back',shaft=False); C=Wd.CP; G['compassM'](S,(C[0]-196.,C[1]+12.),-4.,.80,open_=20)
+    Wd.tower(S,12.7,0,1.,'back',shaft=False)
     q,fl,(fc,sw),held=beat(p,B2); q=acts.wob(p,q,.4 if t>24.25 else .15); x=q['x']; Wd.contact(S,x-4,113,200,30,.55)
     for d in 'LR': Wd.contact(S,x+q['f'+d][0],115+q['f'+d][1],46,11,.6)
-    Ac.actor(S,t,x,114.,q,face=fc,swap=sw,flip=fl,front='LR',capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),wind=.4,wave=.4,dim=(1.,.95,.90),light=(.1,-.99),lit=.35,shade=.35,hot=(1.0,.70,.9),cool=(.46,.34,.56))
+    # he holds the Compass, half open, low at his side and nearly level, as in the burst that follows (standing upright beside him it was a letter A)
+    a=Wd.HA+math.radians(q['cl']); L=math.hypot(855,2523)*Wd.CS*.72; hold=('front',lambda f: G['compassM'](S,(f['R'][0]+q['gf']*L*math.cos(a),f['R'][1]-q['gf']*L*math.sin(a)),q['cl'],.72,open_=q['op']))
+    Ac.actor(S,t,x,114.,dict(q,gR=20.),face=fc,swap=sw,flip=fl,front='L',gripR=True,hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),wind=.4,wave=.4,dim=(1.,.95,.90),light=(.1,-.99),lit=.35,shade=.35,hot=(1.0,.70,.9),cool=(.46,.34,.56))
     Wd.tower(S,12.7,0,1.,'front'); S.post.update(vig=.42,vcol=(.30,.20,.24),bloom=.40)
 # ------------------------------------------------ the whole page
 TX,TY,TRR=TR.PAGE_XY[0],TR.PAGE_XY[1],TR.PAGE_R
@@ -162,7 +164,7 @@ def fallen(S,t,x,y): Wd.contact(S,x,y+4,250,36,.6); Ac.actor(S,t,x,y,heap,h=372.
 def stump(S,t,d=.45,x=0.,y=None):
     """the broken tower of scene 10, low on the page"""
     y=FLY if y is None else y; s=600./1584.
-    with S.group(keep=True) as m: S.sprite(S.sq,0,-6,sx=1900/8,sy=1060/8)
+    with S.group(keep=True) as m: S.sprite(S.sq,0,-1,sx=1912/8,sy=1076/8)
     with S.group(mask=m['tex']):
         for n in('back','front'): S.sprite(f'assets/cut/s10/tower_{n}.png',x,y,scale=s,anchor=(.5,.245),tint=(d*1.05,d*.86,d*1.08),contrast=1.05,sat=.8)
 # ------------------------------------------------ they wait

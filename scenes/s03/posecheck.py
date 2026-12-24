@@ -15,7 +15,7 @@ class Fake:
         while sc<.5 and min(a.shape[:2])>5: a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); A=A@np.diag([2,2,1.]); sc*=2
         b=cv2.warpAffine(a,A[:2],(s.im.shape[1],s.im.shape[0]),flags=cv2.INTER_LINEAR); s.im=s.im*(1-b[...,3:])+b[...,:3]
 def shot(film,path,n,w=390,h=470,k=1.0,dy=-190):
-    q,f,sw,mf,st=film[n]; x,yy=path[n][:2]; cx=m.STAND if abs(x-m.STAND)<60 else x; S=Fake(w,h,k,cx,m.YG+dy); P=m.newparts(S,Puppet(S,'assets/cut/fool/motley')); g=int(h/2-k*dy); cv2.line(S.im,(0,g),(w,g),(.15,.2,.2),1)
+    q,f,sw,mf,st=film[n]; x,yy=path[n][:2]; cx=m.STAND if abs(x-m.STAND)<60 else x; S=Fake(w,h,k,cx,m.YG+dy); P=m.newparts(S,Puppet(S,'assets/cut/fool/motley')); g=int(h/2-k*dy); m.front(P,n); cv2.line(S.im,(0,g),(w,g),(.15,.2,.2),1)
     P.draw(x,m.YG+yy,m.H0,t=n/8,pose=add(q,{a:b*.6 for a,b in dangle(n/8).items() if a!='crest'}),face=f,swap=sw,show=('marotte','openL'),hide=m.GONE,mface=mf,flip=True,seed=3); o=np.ascontiguousarray((S.im.clip(0,1)*255).astype(np.uint8)); cv2.putText(o,f'{n} {n/8:.3f}s x{x:.0f} {f}/{mf}',(4,14),0,.42,(255,255,255),1,cv2.LINE_AA); return o
 def setup():
     F=m.film(); fk=Fake(10,10,1,0,0); path=m.lock(m.newparts(fk,Puppet(fk,'assets/cut/fool/motley')),F); path[:,0]+=m.STAND-path[m.STOP,0]; return F,path

@@ -1,8 +1,8 @@
 """Scene 16, the plaster. python tools/blend.py "s16" scenes/s16/render3d.py lo|hi t0 t1 [step]      frames -> out/frames3d/s16/lo|hi/NNNNN.png (RGBA, 24 per second, number = scene time * 24)
                        python tools/blend.py "s16" scenes/s16/render3d.py at 14.5,20.9 [name]      stills -> out/frames3d/s16/at/"""
 import sys,os; sys.path[:0]=['tools','scenes/s16']; import bpy,math,time,numpy as np,mathutils; from blend_common import *; from mathforms import grid_mesh,set_grid; import tl
-A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose','knot','v2'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
-gpu(s,16 if mode in('hi','at','knot','v2') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
+A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose','knot','v2','c1'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
+gpu(s,16 if mode in('hi','at','knot','v2','c1') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
 def N(m,t,**k):
     n=m.node_tree.nodes.new(t)
     for a,b in k.items(): setattr(n,a,b)
@@ -123,7 +123,7 @@ if mode=='prof':     # how long everything but the light takes: tiny picture, CP
     for a in A[2:]: k,v=a.split('='); setattr(s.cycles if hasattr(s.cycles,k) else s.render,k,eval(v))
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); q1=time.time(); bpy.ops.render.render(write_still=False); print('PROF',t,'setup',round(q1-q,2),'sync+render',round(time.time()-q1,2),flush=True)
     os._exit(0)
-if mode in('hi','v2') and os.environ.get('CPU'): s.cycles.device='CPU'; s.render.threads_mode='FIXED'; s.render.threads=5      # final frames on the CPU, on purpose, only through: python -m kit.gpuq cpu
+if mode in('hi','v2','c1') and os.environ.get('CPU'): s.cycles.device='CPU'; s.render.threads_mode='FIXED'; s.render.threads=5      # final frames on the CPU, on purpose, only through: python -m kit.gpuq cpu
 if mode=='pose' and os.environ.get('CPU'): s.cycles.device='CPU'; s.cycles.samples=16; s.render.threads_mode='FIXED'; s.render.threads=6
 if mode=='pose':     # pose name tilt,lean,size spin1,spin2,...   look at one form from many sides
     x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=(480,270) if os.environ.get('CPU') else (960,540); tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
@@ -136,7 +136,7 @@ if mode=='at':
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
 if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_percentage=20; s.render.threads_mode='FIXED'; s.render.threads=4      # a quick look without the GPU
-t0=time.time(); lim=95. if mode=='v2' else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
+t0=time.time(); lim=88. if mode in('v2','c1') else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
 def hand_setup(k,what):
@@ -146,7 +146,11 @@ def hand_setup(k,what):
     if what!='fing': put('Hp',tl.hplace(tl.hpalm(96,200)))
     for i in range(5): put(f'Hf{i}',tl.hplace(tl.hfinger(48,110,i,k)))
     c0=tl.hplace(np.array([[[0,0,.2]]]))[0,0]; aim(FIL,c0+[-1.5,-6.,1.5],c0); FIL.data.energy=120; FIL.data.size=4; BNC.data.energy=50      # a softer light for the hand: the closing fingers must not put the palm out
-if mode=='v2': JOB=[(A[1],f) for f in (range(math.ceil(tl.SB0*24),math.ceil(tl.SB1*24)) if A[1]=='sph' else range(0,(tl.NLID if A[1]=='lid' else 20)+1))]; JOB=JOB if len(A)<3 else [j for j in JOB if str(j[1]) in A[2].split(',')]
+if mode=='c1':      # round 1 of repairs (24 December, 13:30): frames numbered by the old clock, T x 240, for slow passages. c1 spi|q plan.txt
+    SPN=SP
+    if A[1] in('q','spi'): SP=[x for x in SP if x[3] not in('palm','finger')]      # the being has no hands of its own: its hand is seen once only, in the close shot
+    JOB=[(A[1],int(l)) for l in open(A[2]).read().split()]
+elif mode=='v2': JOB=[(A[1],f) for f in (range(math.ceil(tl.SB0*24),math.ceil(tl.SB1*24)) if A[1]=='sph' else range(0,(tl.NLID if A[1]=='lid' else 20)+1))]; JOB=JOB if len(A)<3 else [j for j in JOB if str(j[1]) in A[2].split(',')]
 elif mode=='knot': JOB=knot_frames()
 elif A[1].endswith('.txt'):      # a plan file: lines a:b:step, or the word knot
     for l in open(A[1]):
@@ -159,9 +163,11 @@ for w,f in dict.fromkeys(JOB):
     d=OUT+w; os.makedirs(d,exist_ok=True); p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
-    q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w=='nw'
+    q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w in('nw','q','spi')
     tl.SPH[0]=None; tl.LIDK[0]=None
     if w=='sph': tl.SPH[0]=f/24; setup(tl.W_(f/24)); z,ox,oy=tl.sz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
+    elif w=='q': setup(f/240)
+    elif w=='spi': setup(f/240); z,ox,oy=tl.SPIZ; s.render.use_border=False; c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     elif w=='lid': tl.LIDK[0]=tl.lidk(tl.LID0+(tl.LID1-tl.LID0)*f/tl.NLID); setup(tl.LIDT)
     elif w in('hand','fing'): hand_setup(f/20,w)
     elif w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920

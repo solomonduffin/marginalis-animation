@@ -1,3 +1,72 @@
+# s04 THE RELIC, version 3, 32 s (24 December, round 1 of repairs after a stranger watched it). This section holds over everything below it.
+
+**What a stranger should read:** he has nobody but the Marotte; somebody looks at him at last and he waves back; the light is stronger; a child holds him, he pulls himself free; to take the light he has to let go of his friend; the first harm is done.
+
+**What changed against version 2 (25.5 s):** the hand that reaches for the light is now the hand that holds the Marotte (his other arm is the one the child holds), so the drop is needed and seen coming; a first moment between him and her; the light has a source in the picture and comes before he turns; HE pulls the sleeve free; the child's arm is one piece from the shoulder; she falls into an empty foreground and looks up at him; the violet solid is gone; the two painted hands hold on across the line for three poses before they are torn; last wide with the same poses as the close view.
+
+| s | shot | what happens | his face |
+|---|---|---|---|
+| 0-4 | wide | 0-0.75 only the glint; 0.75-2.25 the camera draws back and comes to rest; 0.875-2.875 he tiptoes in from the left; from 2.875 he stands and looks up, camera still | worry |
+| 4-11 | medium, camera fixed | he holds the Marotte against his cheek and looks at her; 5.125 behind his back all four open their eyes, 5.75 they look at him; 6.375 he turns his head (one narrow pose between), stares back; 7.0 the child lifts its hand and smiles, waves 7.25, 7.5, 7.75, 8.0, hand up from 8.25; 7.5 he lights up; 7.75 his hand goes up, waves 8.25, 8.5, 8.75, still from 9.0; 9.25-9.7 the point of the Compass (top right, in the picture from the start) lights up, gold falls on her, then on him; 9.75 he turns his head to it; 10.375 the child's hand sinks, its smile is gone | worry, 7.5 delight, 9.75 wonder |
+| 11-13.5 | wide, camera fixed | he stands at the foot of the stone hand and looks up; 11.625 hands on the stone, 12.0 on the first finger, still to 12.5; 12.625 on the knuckle; 12.75-12.875 he stretches the hand with the Marotte to the Compass | wonder |
+| 13.5-18.75 | close, camera fixed | the hand with the Marotte reaches to the light; 14.375-14.75 the child's arm comes off the wall (three poses), 14.75 it holds his other sleeve and he is stopped; 15.25 he looks back at it; 16.5 he looks at the light; 17.375-17.875 he pulls, its arm grows long, its hand slides down the cloth; 17.875 free, the child's hand stays behind, open | wonder, 15.25 worry, 16.5 wonder |
+| 18.75-22 | that hand, nothing else | she looks at him; 19.5-19.625 the hand opens; 19.75 she takes fright and hangs there; 20.375 she falls, gone by 20.875; the empty hand; 21.125 it moves over, 21.375-21.5 it closes round the Compass, light | - |
+| 22-25.5 | floor | he stands with the Compass, the front is empty; 22.5 she falls in, 22.75 lands, 23.0 lies still, 23.125 she stops screaming and looks up at him; nothing until 23.75; 23.75-24.75 the ring runs round him and he rises; closed 24.8, the room turns gold | wonder (small) |
+| 25.5-28.75 | face, camera fixed | eyes shut; 26.25 they open, gold rings; 27.625 the grin | shut, 26.25 power, 27.625 mad |
+| 28.75-31.25 | the child | one hand in its sister's, the other held out to him; he grins the other way; 29.125 it is afraid; 29.375 the ring jumps over it, grey by 29.6; the line stops at the two hands, they hold on to 30.0; 30.0-30.25 torn apart; dead still to 31.25 | mad (still) |
+| 31.25-32 | wide | the ring, centre (0,-40), radius 330, he inside in FLOAT: as before. Only the painted figures are different | power |
+
+## Sound events (all new times; every older table below is dead)
+| s | heard |
+|---|---|
+| 0.0 | near silence, one small high tone for the glint; 0.1-1.9 the room breathes in; far water |
+| 0.875-2.875 | tiptoe, one soft step every half second; 2.875 he stands, silence |
+| 3.2 | one water drop lands |
+| 4.0 | cut closer: his breath, bells very small |
+| 5.125 | eight painted eyes open together behind him: one dry scrape; 5.75 a second, shorter one, they look at him |
+| 6.375 | he turns his head, bells once; then silence |
+| 7.0 | small scrape, the child lifts its hand; 7.25, 7.5, 7.75, 8.0 four tiny scrapes, the waving |
+| 7.5 | he is seen: the warm note of the scene, held to 9.25 |
+| 8.25, 8.5, 8.75 | he waves back: three small bells |
+| 9.25-9.7 | the point lights up: the high tone of the glint comes back and grows; 9.75 his head turns, bells; the warm note is gone |
+| 10.375 | the child's hand sinks: one small falling scrape |
+| 11.625, 11.875, 12.0, 12.5, 12.625 | climbing: hand on stone, pull, stands, foot, stands on the knuckle |
+| 13.5-18.75 | the glint close and steady |
+| 14.375, 14.75 | the painted arm leaves the wall (scrape); it holds the sleeve (cloth, bells once) |
+| 15.25-16.5 | he looks at the child: the tone sinks back; 16.5 he looks at the light: it is there again |
+| 17.375-17.875 | he pulls: cloth stretches; 17.875 slips free; then nothing |
+| 18.75 | cut to the hand: near silence |
+| 19.5-19.625 | the fingers open: skin on wood |
+| 19.75 | her small gasp; she hangs there, silence |
+| 20.375-20.875 | she slides through and is gone: wood along skin, bells going down |
+| 20.875-21.125 | the empty hand: silence |
+| 21.5 | the hand closes on the Compass: metal, a deep soft hum begins |
+| 22.0 | cut to the wide: the hum, small and far |
+| 22.75, 23.0 | she hits the stone: wood, loud, then small; thread and bells to 23.2 |
+| 23.0-23.75 | nothing at all |
+| 23.75-24.75 | the ring is drawn: one pure rising tone; pebbles |
+| 24.8 | it closes: the big gold chord |
+| 25.5 | cut to the face: chord muffled |
+| 26.25 | his eyes open, gold: one small bright click, the chord opens |
+| 27.625 | the grin: the chord goes a little sour and stays so |
+| 28.75 | cut to the child: soft |
+| 29.125-29.375 | the line creeps: low metal groan |
+| 29.375 | it jumps: thud, the hardest hit of the scene; one voice of the chord goes out by 29.6 |
+| 29.625-30.0 | the two hands hold on: a dry strain, very small |
+| 30.0-30.25 | they are torn apart: one short tear of paper; from 30.25 dead silence for a second |
+| 31.25 | cut to the wide: the chord without its one voice, to 32.0 |
+
+## Decisions of this round
+- The violet solid behind his shoulder (DIRECTOR.md, 18.5-21.5) is out: a stranger could not say what it was, and it stood beside the most important face. `folded()` and `outsider` are no longer used here.
+- Length 32 s instead of 24 to 25.5: all new time is holds and the waving back.
+- New drawing: `bake_c1.py` -> assets/cut/s04/c1_arm_*.png, made of the old grab0/grab1 (own drawing, no new source).
+- The Fool is flip=False from 4.0 to the end, only his head turns (`back()`), so the body never mirrors in a close view.
+- Version 2: out/versions/s04_c1r1.
+
+@@WEAK@@
+---
+(Version 2 from here on, all times below are dead)
+
 # s04 THE RELIC, Version 2, 25.5 s (24 December, after Solomon's first critique). This section holds over everything below it.
 
 **What a stranger should read:** somebody looks at him at last; the light is stronger; he lets go of his friend; the first harm is done.

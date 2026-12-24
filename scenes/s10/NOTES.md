@@ -1,8 +1,42 @@
-# CONTRACT WITH s11 (checked in the finished video, 24 Dec 00:28: the picture moves -58.3 px from the last frame of s10 to the first of s11): THE SHELL NEVER STOPS
-Spiral centre moves in a straight line to the LEFT at a constant **1400 px per second**, `y=0`, `rot=0`, `w=3600`, no easing.
-s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
-Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
+# s10 THE FLOOD, Version 2 (24 December, after the first critique). 30.5 s, 732 frames
+Chaos comes in, and he can do nothing about it. One feeling at a time. Everything under "version of 24 Dec, 04:55" further down is version 1 (code: `v1/scene.py`).
 
+## CONTRACT WITH s11, unchanged in the picture, only the clock moved: THE SHELL NEVER STOPS
+s10: spiral centre `x = 1400*(30.5-t)`, y=0, rot 0, w=3600, moving left 1400 px/s, no easing. s11: `x = -1400*t`. Last frame of s10 (t=30.458) x=+58. Grade at the cut: vig 0, bloom .42, paper .45, sat 1.05, contrast 1.02.
+
+## What happens
+| time | what | his face |
+|---|---|---|
+| 0-0.5 | the violet white runs back into the heart of the tear | shock |
+| 0.75-3.0 | seven great dark shapes rush out of the light and past us: horned one, wing, long arm, pyramid, giant, fan of arms, scorpion tail; their shadows run over him; 1.125 he throws himself down, both hands over his head | shock |
+| 3.125-4.0 | he is up, sees the flap, runs, jumps, 4.0 has it in both fists | effort |
+| 4.0-6.75 | he hauls it across the light step by step; 6.0 a clawed arm comes round the edge and takes hold of it | effort |
+| 6.875-8.0 | the flap springs open, he is flung on his back (7.25), his hand falls on the Compass | shock |
+| 8.0-10.375 | he stands up with the Compass, draws the gold circle round the tear (8.875-9.75), it pulls the tear shut (9.875-10.375) | concentrate |
+| 10.75-12.25 | shut; one second quite still; 11.625 the gold line breaks, 11.875 the page rips open twice as wide while he is still smiling | happy |
+| 12.25-13.375 | he sees it | shock |
+| 13.375-14.875 | both hands on his head, large in the picture | worry |
+| 14.875-19.625 | `hell.py`: the hellmouth pushes its jaws through (15.375 stops, 15.5 again), opens (15.875-16.1): fire. Wave 1, 16.375: the black devil with the hook, he comes up to the glass and goes off left at 18.4. Wave 2, 16.875: the green one with the fork; 17.5-18.125 he tears a strip off the border of the page. Wave 3, 18.125: a face rises to the glass, 18.625 it grins, one second | |
+| 19.625-22.75 | the band and the bull; the horn blows the stars off the sky (20.95) | |
+| 22.75-25.125 | five gold angels rise out of the light, calm, and leave upwards. Nothing else moves | |
+| 25.125-28.9 | the Marotte sees him far off on his tower, hands on his head; three hops towards him against the stream | hers: worry, the whole time |
+| 28.1-30.5 | the giant snail comes between, its shell fills the picture | |
+
+Gone: the riders on the lip, the rabbit, the tug of war, the singer, the half-boiled bird, the elephant's knock. `band()` still runs on the clock of version 1; `old(u)` turns the new time into the old.
+
+## Sound events
+See the list in the hand-in; the same times are in the constants at the top of `act1.py` (0-14.875) and `hell.py` (times there count from 14.875).
+
+## Files of version 2
+`act1.py` 0-14.875, `hell.py` 14.875-19.625, `scene.py` the rest. `bake_hell.py` cuts the hellmouth and the black devil, `bake_sil.py` the dark shapes, the smoke and the two faces of the devil at the glass. `look.py`, `strip.py`: stills through the queue. The tear is kit/tear.py; the old `tear()` in `world.py` is untouched because s11 imports it.
+While the tear is shut (9.875-12.125) the page is drawn from further away and enlarged: the kit can only pull skin that is in the picture, close up it smeared the edge of the frame.
+
+## New sources
+- Hellmouth, black devil, hook: `research/raw/heavenhell/vigne_050v_trumpets.jpg`, Livre de la Vigne nostre Seigneur, Bodleian Library MS. Douce 134 fol. 50v, CC BY-NC 4.0 (needs its credit line). The neck beyond the frame of the miniature, a tusk and his orange eyes are ours.
+- Devil at the glass: the cast's `sitter`, eyes of one of his heads, mouth of another. Green devil: `stocking`. "violet" in the director's list of devils is an angel in the cast; not used.
+- Smoke: clouds of the Nuremberg Chronicle as cut by s14, inked in soot and fire. Fork, pyramid and scorpion tail: drawn by us.
+
+---
 # s10 THE FLOOD (18.0 s), version of 24 Dec, 04:55
 
 ## Blind critic round 1 (24 Dec, 05:20-05:45). Length 432 frames, first and last picture untouched

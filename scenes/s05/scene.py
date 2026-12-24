@@ -1,28 +1,28 @@
-"""s05 MIRACLES, version 2, 19.5 s. One feeling after the other: delight (his own eyes) - wonder (the crown) - power (gold eyes).
-A 0-3.25 the ring is the sleeping sun; it wakes; he floats down behind the barrel, shuts his eyes, opens them: his OWN eyes. | B 3.25-5 close: the Compass opens in his hands.
-C 5-8 one loaf, the circle, forty loaves. | D 8-11.5 a house with a hole and a tired man: 1 s nothing moves; he steps in, circle, the roof hops on, the man's face.
-E 11.5-13 on the barrel; one wave of kneeling. | M 13-15.125 the crown comes up at the right; wonder; he takes it. | X 15.125-17.75 it slips over his eyes, he pushes it up: gold.
-F 17.75-19.125 the Marotte, large at the left: her smile falls. | L 19.125-19.5 the last picture = first picture of s06.
+"""s05 MIRACLES, version 3 (round 1 of repairs), 29.5 s. One feeling after the other: delight (his own eyes) - wonder (the crown) - power (gold eyes).
+A the ring is the sleeping sun; it wakes; he floats down, close: gold eyes; he shuts them; his OWN eyes. | B close: the Compass opens in his hands.
+C one loaf and hungry faces; the circle, forty loaves; up they go; it rains bread. | D rain falls through the broken roof, a man props his house up; he walks in, circle, a whole roof hangs in the air, it drops on, the man's face.
+E on the barrel; the sun behind him turns red; one wave of kneeling; hands lift a crown out of the crowd. | M hands hold it up to him; wonder; he takes it, puts it on. | X it slips over his eyes, he pushes it up: gold.
+F the Marotte, large at the left, behind him; her smile falls. | L the last picture = first picture of s06.
 Sky, crowd, bread, house and the last picture run on the clock of version 1 (POP1, POP2, POP3, CUT): old(t) turns film time into it. The Fool, camera, crown and Marotte run on t."""
 import os,sys; H0=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H0); sys.path.insert(0,os.path.join(os.path.dirname(H0),'t_villagers'))
 from kit import *
 from kit.puppet import mat
-import numpy as np, math
+import numpy as np, math, json
 from kit.hands import fists
 from kit.acting import beats
 from moves import *; from crowd import Crowd,TOWN
-DUR=19.5; C='assets/cut/s05/'; P='assets/plates/s05/'; K='assets/cut/cast/'; FO='assets/cut/fool/'; P2='assets/plates/s02/'; C2='assets/cut/s02/'
+DUR=29.5; C='assets/cut/s05/'; P='assets/plates/s05/'; K='assets/cut/cast/'; FO='assets/cut/fool/'; P2='assets/plates/s02/'; C2='assets/cut/s02/'
 sin,cos,pi=math.sin,math.cos,math.pi; lin=lambda u:u
 # cuts, in film time
-B0,C0,D0,E0,M0,X0,F0,L0=3.25,5.,8.,11.5,13.,15.125,17.75,19.125
+B0,C0,D0,E0,M0,X0,F0,L0=3.75,5.75,11.,17.,19.75,23.25,26.25,28.5
 def seg(t): return 'A' if t<B0-1e-6 else 'B' if t<C0-1e-6 else 'C' if t<D0-1e-6 else 'D' if t<E0-1e-6 else 'E' if t<M0-1e-6 else 'M' if t<X0-1e-6 else 'X' if t<F0-1e-6 else 'F' if t<L0-1e-6 else 'L'
-POP1,POP2,POP3,SIT3,CUT=1.125,4.875,8.875,9.25,10.25         # on the old clock: the sun, the bread, the roof, the roof sits, the kneeling
-SH3=-1.                                                       # the house: old clock = t-1, so the roof pops at 9.875 and sits at 10.25
-def old(t): return {'A':t+.625,'B':3.6,'C':min(t-1.125,6.84),'D':t+SH3,'E':t-1.25,'M':11.9,'X':13.5,'F':15.,'L':t-3.5}[seg(t)]
+POP1,POP2,POP3,SIT3,CUT=1.125,4.875,8.875,9.75,10.25         # on the old clock: the sun, the bread, the roof, the roof sits, the kneeling
+BREAD=7.5; ROOF=14.                                              # film time: the loaf becomes forty, the roof is there (it drops on at ROOF+.875)
+def old(t): return {'A':t+.625,'B':3.6,'C':t-BREAD+POP2,'D':min(t-ROOF+POP3,CUT-.05),'E':t-E0+CUT,'M':11.9,'X':13.5,'F':15.,'L':t-DUR+16.}[seg(t)]
 NOW=dict(t=0.,s='A')
-GOLD_T=16.5; BL=15.75; UPP=GOLD_T                             # the crown sits over his eyes; pushed up
-CR1=(9.25,9.7); CR0=(5.4,5.85)                               # the circle at the house, the circle at the loaf, film time
-FX,FY=2010.,440.; LID=150.
+GOLD_T=24.75; BL=24.; UPP=GOLD_T                             # the crown sits over his eyes; pushed up
+CR1=(13.375,13.8); CR0=(7.,7.4)                               # the circle at the house, the circle at the loaf, film time
+FX,FY=2095.,440.; LID=150.
 GY=392.; HX=1410.; HY=398.; HS=.70                            # ground at the tub; the house
 SH=dict(shadow=.40,shadow_blur=9,shadow_off=(5,7))
 def age(a,w,k=.85):
@@ -37,21 +37,21 @@ class Aged:
     def tex(s,a,key=None): return s.S.tex(age(a,max(3.,a.shape[0]*.0125)),key=('s05aged',)+tuple(key or ()))
 def setup(S):
     from PIL import Image; old=lambda f,w:S.tex(age(Image.open(f).convert('RGBA'),w),key=('s05aged',f))
-    S.fool=fists(S,Puppet(S,FO+'motley')); S.big=fists(S,Puppet(S,C+'fool_big'),left=False); S.big.parts['handR']['img']='handR_calm.png'; S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange'); S.cpB=Puppet(S,C+'bearer_pink'); S.coB=Puppet(S,C+'bearer_orange')
+    S.fool=fists(S,Puppet(S,FO+'motley')); S.big=fists(S,Puppet(S,C+'fool_big'),left=False); S.big.parts['handR']['img']='handR_calm.png'; S.big.parts['head']['img']='head_aged.png'; BIG[0]=S.big; S.pp=json.load(open(C+'people/people.json')); S.ppi=[S.tex(C+f'people/p{i}.png') for i in range(4)]; S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange'); S.cpB=Puppet(S,C+'bearer_pink'); S.coB=Puppet(S,C+'bearer_orange')
     S.crowd=Crowd(Aged(S),TOWN,seed=5); S.loaf=[S.tex(C+f'loaf{i}.png') for i in range(27)]; S.birds=[S.tex(C+f'bird{i}.png') for i in range(1,8)]
     for n in('sky','ground','cloud','cloud0','cloud1','cloud2','hut','chapel','tree'): setattr(S,'p_'+n,S.tex(P+n+'.png'))
     for n in('sun2q_asleep','sun2q_awake','b1_wow','b2_wow','sun2_awake','sun2_asleep','sun2_happy','sun2_disc','sun2_ring','sun2_rays','palace'): setattr(S,'c_'+n,S.tex(C+n+'.png'))
     for n,w in(('tub_lid',6),('sad',7),('bender',7),('pair',7),('backred',7),('blueman',7)): setattr(S,'c_'+n,old(C+n+'.png',w))
-    S.c_roof=S.tex(C+'h2_roof.png'); S.house_bald=S.tex(C+'h2_bald.png'); S.banner=old(K+'trumpet_banner.png',6)
+    S.c_roof=S.tex(C+'h2_roof.png'); S.house_bald=S.tex(C+'h2_bald.png'); S.hleak=S.tex(C+'h2_leak.png'); S.banner=old(K+'trumpet_banner.png',6)
     S.cA=S.tex(C+'comp_legA.png'); S.cB=S.tex(FO+'compass/legB.png'); S.cJ=S.tex(FO+'compass/joint.png'); S.hhalf=S.tex(C+'h2_half.png'); S.hdone=S.tex(C+'h2_done.png'); S.far=S.tex(P2+'far.png')
 # ---- camera: it only moves when no face changes ----
-TWO=(-138.,-60.,1.80); CLOSE=(13.,-279.,4.1); HEAD=(13.,-283.); MID=(122.,-232.,2.85); WIDE=(HX+150.,46.,1.16); MAN=(HX+392.,106.,3.0)
+TWO=(-128.,-222.,2.6); CLOSE=(13.,-279.,4.1); HEAD=(13.,-283.); MID=(122.,-232.,2.85); WIDE=(HX+190.,60.,1.22); MAN=(HX+540.,112.,2.8); LOAF=(0.,112.,2.3); LAND=(4.,-92.,3.7)
 def cam(t):
     s=NOW['s']
-    if s=='A': return keys(t,[(0,(0,-290,1.)),(.6,(0,-290,1.)),(1.75,(0,-66,2.)),(9,(0,-66,2.))])
+    if s=='A': return keys(t,[(0,(0,-290,1.)),(.6,(0,-290,1.)),(1.75,LAND),(9,LAND)])
     if s=='B': return 0.,0.,1.
-    if s=='C': return keys(t,[(C0,(0,88,1.5)),(6.125,(0,88,1.5)),(6.8,(0,56,1.28)),(9,(0,56,1.28))])
-    if s=='D': return keys(t,[(D0,WIDE),(10.375,WIDE),(10.8,MAN),(19,MAN)])
+    if s=='C': return keys(t,[(C0,LOAF),(6.375,LOAF),(6.875,(0,88,1.5)),(8.3,(0,88,1.5)),(9.,(0,40,1.25)),(19,(0,40,1.25))])
+    if s=='D': return keys(t,[(D0,WIDE),(15.375,WIDE),(15.875,MAN),(29,MAN)])
     return {'E':(0.,20.,1.08),'M':MID,'X':CLOSE,'F':TWO,'L':(0.,0.,1.)}[s]
 def ground(S,x,y,w,h=20,k=.42,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
 RING='''uniform vec2 CC; uniform float RD,PX,A0,PR,K,HD;
@@ -89,23 +89,23 @@ def sunpos(t):      # at-rest place at z 3000; t is the old clock
     if s in 'MX':   # his head is its middle, whatever the camera does
         cx,cy,z=cam(NOW['t']); k=1-1600/4600; return HEAD[0]-cx*k,HEAD[1]-cy*k,(462 if s=='X' else 415)/z/330
     if s=='L': return 0.,-236.,.70
-    if s=='F': return 104.,-197.,.70
+    if s=='F': cx,cy,z=cam(NOW['t']); k=1-1600/4600; return HEAD[0]-cx*k,HEAD[1]-cy*k,415/z/330
     if s=='E': return 0.,-236.,.70
     if s=='D': return -40.,-322.,.60
+    t=min(t,3.7) if s=='A' else max(t,3.99) if s=='C' else t
     return keys(t,[(0,(0.,-141.,1.)),(1.25,(0.,-141.,1.)),(2.4,(0.,-300.,.60)),(3.7,(0.,-300.,.60)),(3.99,(250.,-318.,.48)),(5.0,(250.,-318.,.48)),(5.8,(262.,-300.,.50))])
 def dim():
     """while the crown sits over his eyes his sun goes dull; it comes back with them"""
-    if NOW['s']!='X': return 1.
-    p=step(NOW['t']); return 1. if p<BL-.05 or p>=UPP-.05 else .82 if p<BL+.1 else .64
+    return 1.      # (it no longer goes dull: nobody knew why)
 def sky(S,t):
     p=step(t); S.sprite(S.p_sky,240,-930,w=4350,sy=1.30,anchor=(.5,0),z=3200,bright=.66,sat=1.16)
     if t>=POP1+1.: bank(S,t)
-    x,y,s=sunpos(t); r=330*s; wake=p>=POP1; q=p-POP1; pul=1+(.10*math.exp(-q*4)*cos(q*9*pi/2) if wake else .008*sin((p-.375)*2)); rot=0 if not wake else 3*(1 if int(p*4)%2 else -1)
-    k=2. if t<CUT else 1.; dm=dim(); DK=dict(bright=dm,sat=.4+.6*dm) if dm<1 else {}
+    red=ramp(p,CUT+.375,CUT+.875,ease=lin) if NOW['s']=='E' else 1.*(t>=CUT); x,y,s=sunpos(t); r=330*s; wake=p>=POP1; q=p-POP1; pul=1+(.10*math.exp(-q*4)*cos(q*9*pi/2) if wake else .008*sin((p-.375)*2)); rot=0 if not wake else 3*(1 if int(p*4)%2 else -1)
+    k=1. if red>=1 else 2.; dm=dim(); DK=dict(bright=dm,sat=.4+.6*dm) if dm<1 else {}
     if wake: S.points([[x,y],[x,y]],[[r*5.2]*2,[r*3.2]*2],[(.55,.42,.16,.34),(.7,.55,.22,.35)],z=3000,blend='add')
     if wake: S.sprite(S.c_sun2_rays,x,y,scale=r/660*min(1,.70+q*2.4)*(1.+.02*(int(p*4)%2)),rot=11.25*(int(p*4)%2),z=3000,shadow=.3,shadow_blur=9,shadow_off=(4,7),glint=.25*dm,**DK)      # they turn on the pose
-    im=S.c_sun2_disc if t>=CUT else S.c_sun2_asleep if not wake else (S.c_sun2_awake if q<.75 or int(t*8)%37==0 else S.c_sun2_happy)
-    fk=dict(scale=r/1320*k*pul,rot=rot*.5*(t<CUT),z=3000,**(dict(tint=(.66,.64,.70),sat=.8,contrast=.9) if not wake else DK)); S.sprite(im,x,y,**fk); qu=1-ramp(t,2.1,2.9)
+    im=S.c_sun2_disc if red>=1 else S.c_sun2_asleep if not wake else (S.c_sun2_awake if q<.75 or int(t*8)%37==0 else S.c_sun2_happy)
+    fk=dict(scale=r/1320*k*pul,rot=rot*.5*(t<CUT),z=3000,**(dict(tint=(.66,.64,.70),sat=.8,contrast=.9) if not wake else DK)); S.sprite(im,x,y,**fk); [S.sprite(S.c_sun2_disc,x,y,scale=r/1320*red,z=3000,shadow=.4,shadow_blur=10,shadow_off=(4,6)) for _ in(0,) if 0<red<1]; qu=1-ramp(t,2.1,2.9)
     if qu>0: S.sprite(S.c_sun2q_awake if wake else S.c_sun2q_asleep,x,y,opacity=qu,**{**fk,**(dict(bright=.80,sat=1.05) if wake else {})})          # as long as he hangs before it the face keeps quiet
     S.sprite(S.c_sun2_ring,x,y,scale=r/660*pul,z=3000,shadow=.30,shadow_blur=8,shadow_off=(4,6),glint=.3*dm+(1.1*math.exp(-(NOW['t']-UPP)*4) if NOW['t']>=UPP else 0),**(dict(tint=(.86,.86,.90)) if not wake else DK))
 CL=[('cloud1',-742,-330,.86,-1.,0.),('cloud0',700,-350,.95,1.,.06),('cloud2',-860,-60,.80,-1.,.10),('cloud1',880,-40,.74,1.,.14),('cloud2',-352,-604,.90,-.7,.05),('cloud0',372,-622,.86,.8,.02),('cloud0',-560,150,.62,-1.1,.18),('cloud2',600,170,.66,1.1,.2)]
@@ -118,8 +118,8 @@ def clouds(S,t):
 def bank(S,t):
     """heaven's own cloud bank stays at the top edge, with its lace; for the bread it comes down"""
     p=step(t)
-    if p>=7.35 or NOW['s']=='D': return
-    yb=keys(p,[(0,-505),(1.6,-505),(2.6,-700),(4.9,-700),(5.75,-322),(6.85,-330),(7.35,-700)])      # (the pale lace under it is gone: it looked like damage)
+    if NOW['s']!='A' and NOW['s']!='C': return
+    yb=keys(p,[(0,-505),(1.6,-505),(2.6,-700),(5.7,-700),(6.4,-322),(9,-322)])      # (the pale lace under it is gone: it looked like damage)
     for k,(x,f) in enumerate(((1090,True),(-1090,False))): S.sprite(S.p_cloud,x+9*sin(p*.45+k),yb+38,w=2230,anchor=(.5,1),flip=f,z=2500,shadow=.35,shadow_blur=14,shadow_off=(5,12))
     for n,x,dy,w,f in(('cloud0',70,74,1050,False),('cloud2',-330,40,760,True)): S.sprite(getattr(S,'p_'+n),x+7*sin(p*.5+x),yb+dy,w=w,anchor=(.5,1),flip=f,z=2450,bright=.62,sat=.4,tint=(.94,.97,1.06),shadow=.4,shadow_blur=14,shadow_off=(5,12))      # two different clouds over the middle, where the bank met its own mirror image
 def bird(S,x,y,i,h,p,d,z=0,fr=None):
@@ -171,27 +171,28 @@ def folk_state(i,t):
     if t<d1: return ('tremble' if t<.5 or r('q')<.5 else 'look_up','sad' if r('m')<.5 else 'scared',0.)
     if t<hap: return ('look_up','shock',d1)
     if s=='A': return ('look_up','happy',hap)
-    if t<d2: return ('stand','sad' if r('m')<.7 else 'calm',0.)                                          # hungry
+    if t<d2: return ('stand','sad',0.)                                          # hungry
     if t<d2+.375: return ('look_up' if r('z')<.5 else 'stand','shock',d2)
     if t<CUT: return (('cheer','point','cheer','look_up')[int(r('c')*4)],'happy',d2+.375)
-    k=CUT+.125+KN*i if s=='E' else CUT+.0625*i; return ('kneel','happy' if r('o')<.4 else 'calm',k) if t>=k else ('look_up','happy',CUT-.5)
+    k=CUT+1.+KN*i if s=='E' else CUT+.0625*i; return ('kneel','happy' if r('o')<.4 else 'calm',k) if t>=k else ('look_up','happy',CUT-.5)
 def folk(S,t,rows=(0,999),z=0):
     L=[]; s=NOW['s']
     for i,(w,x,y,h,f) in enumerate(FOLK):
-        if not rows[0]<=y<rows[1] or (w=='vil_astronomer' and s!='L'): continue      # the man with the open book is not in the miracles: nobody's belief is to be laughed at (in the last wide he kneels hidden behind the bearers, as scene 06 has him)
+        if not rows[0]<=y<rows[1] or (w=='vil_astronomer' and s not in 'EL'): continue      # the man with the open book is not in the miracles: nobody's belief is to be laughed at (in the last wide he kneels hidden behind the bearers, as scene 06 has him)
+        if s=='E' and i==8: w='vil_orange'                                            # the one behind whom the crown goes up
         if s=='E' and i==12: continue                                                 # (he kneels badly: he stood there like a post in the middle of the wave)
         if s=='D' and x>900: continue                                                 # clear air before the house
         a,fc,dl=folk_state(i,t); dx=0
         if t>=CUT and x<0: x=-985+(x+985)*.62           # they leave open ground to the left of the barrel, for the Marotte
-        if s=='C' and t<5.4 and abs(x)<700: dx=-26*(1 if x>0 else -1)
-        if i==7 and s=='C' and 5.75<step(t)<8.: q=step(t)-BONK; a='stand'; fc='happy' if q<0 else 'shock' if q<.5 else 'scared' if q<.875 else 'calm'; dl=0.; h=h*(.90 if 0<=q<.12 else 1.04 if .12<=q<.25 else 1.)
+        if s=='C' and t<POP2 and abs(x)<700: dx=-26*(1 if x>0 else -1)
+        if i==7 and s=='C' and 6.9<step(t)<9.: q=step(t)-BONK; a='stand'; fc='happy' if q<0 else 'shock' if q<.5 else 'scared' if q<.875 else 'calm'; dl=0.; h=h*(.90 if 0<=q<.12 else 1.04 if .12<=q<.25 else 1.)
         L.append((x+dx,y,h,a,fc,bool(f) and s!='D',dl,dict(who=w,id=i))); ground(S,x+dx,y+1,h*.36,14,.36)
     S.crowd.draw(L,t,rim=.06)
-BONK=6.375
+BONK=7.25
 def bonk(S,t):
     """one loaf finds the green townsman with the white cap (not the bearded scholar any more: nobody's belief is to be laughed at), and stays"""
     p=step(t); q=p-BONK
-    if not -.625<=q<1.6: return
+    if not -.625<=q<3.: return
     y=118+q*1050 if q<0 else [126,62,50,84,100][min(4,int(round(q*8)))]; S.sprite(S.loaf[1],-240+(q*30 if q<0 else -14*min(1,q*2)),y,w=82,rot=(300*q if q<0 else [0,-14,10,6,-4][min(4,int(round(q*8)))]),shadow=.36,shadow_blur=6,shadow_off=(3,7))
 def tub(S): ground(S,4,378,250,34,.5); S.sprite(S.c_tub_lid,0,384,h=272,anchor=(.5,1),**SH)
 # ---- the Fool ----
@@ -205,47 +206,62 @@ C1=('compass',)
 SINK=dict(FLOAT,armL=FLOAT.get('armL',0)-6,armR=FLOAT.get('armR',0)+8,head=8,torso=2,legL=17,shinL=-22,legR=-15,shinR=20,crest=-22)
 STAND=dict(torso=0,head=0,armL=26,foreL=-10,armR=-16,foreR=-30,legL=8,legR=-8,h_compass=58)
 FA=[dict(t=0,pose=FLOAT,face='power',y=-51.),dict(t=.625,pose=SINK,face='power',y=GY-40,mv=4),
-    dict(t=1.75,pose=dict(STAND,torso=6,head=13,armL=16,armR=-8),face='blink',y=GY+12,mv=2,ant=False,fs=1),dict(t=2.0,pose=dict(STAND,torso=3,head=9),face='blink',y=GY,mv=2,ant=False),
-    dict(t=2.5,pose=dict(STAND,torso=-4,head=-5,armL=34,foreL=-4,crest=8),face='delight',y=GY,mv=2,ant=False)]
+    dict(t=1.625,pose=dict(STAND,torso=6,head=10,armL=16,armR=-8),face='power',y=GY+12,mv=2,ant=False,fs=1),dict(t=1.875,pose=dict(STAND,torso=1,head=3),face='power',y=GY,mv=2,ant=False),      # close: the gold eyes of the cave
+    dict(t=2.375,pose=dict(STAND,torso=3,head=9),face='blink',y=GY,mv=2,ant=False),                                      # shut
+    dict(t=2.75,pose=dict(STAND,torso=-4,head=-5,armL=34,foreL=-4,crest=8),face='delight',y=GY,mv=2,ant=False)]            # his OWN eyes
 # C: behind the loaf
 HANG=lambda q,a=0:dict(q,h_compass=a-q.get('torso',0)-q.get('armR',0)-q.get('foreR',0))       # the Compass hangs points down, a degrees off the vertical
 DRAW=HANG(dict(armL=20,foreL=26,armR=-92,foreR=-34,head=7,torso=5,legL=8,legR=-8),-10)
 JOY=HANG(dict(armL=132,foreL=-12,armR=-84,foreR=-34,torso=-5,head=5,legL=8,legR=-8,crest=8),-6)
 JOY2=HANG(dict(armL=104,foreL=22,armR=-104,foreR=-18,torso=6,head=-6,legL=8,legR=-8,crest=-8),4)
-FC=[dict(t=C0-1,pose=DRAW,face='delight'),dict(t=6.,pose=JOY,face='delight',mv=2,ant=False),dict(t=7.0,pose=JOY2,face='delight')]
+FC=[dict(t=C0-1,pose=DRAW,face='delight'),dict(t=BREAD,pose=JOY,face='delight',mv=2,ant=False),dict(t=BREAD+1.,pose=JOY2,face='delight')]
 # D: he steps in from the right, raises the Compass, shows them the roof
 IN_=HANG(dict(armL=30,foreL=-20,armR=-40,foreR=-50,torso=9,head=-4,legL=30,shinL=-10,legR=-26,shinR=20))
 POINTD=HANG(dict(armL=16,foreL=20,armR=-100,foreR=-30,torso=6,head=8,legL=22,shinL=-8,legR=-16,shinR=4),-8)
 SHOW=HANG(dict(armL=122,foreL=4,armR=-22,foreR=-50,torso=-7,head=10,legL=22,shinL=-8,legR=-16,shinR=4),4)
-FD=[dict(t=D0-1,pose=IN_,face='delight',x=FX+420),dict(t=8.875,pose=POINTD,face='delight',x=FX,mv=3,ant=False),dict(t=9.875,pose=SHOW,face='delight',x=FX,mv=2,ant=False)]
+WALK0,WALK1=12.25,13.125          # he walks in: seven poses, legs that pass each other
+FD=[dict(t=D0-1,pose=IN_,face='delight'),dict(t=WALK1,pose=POINTD,face='delight',mv=2,ant=False),dict(t=ROOF,pose=SHOW,face='delight',mv=2,ant=False)]
 FLP=lambda a,x=0,y=-60:(a,x,y)       # the crown has pushed the cock's head of the cap over, it hangs down behind him, and the crown stands clean before the red
+GRIPS=dict(hold=21.5,lift=22.,over=22.25,set=22.5)          # the poses in which his hand has the crown (bake_bust.py works each arm out from the crown)
+CK=1.38; OFF=(176.,-188.)                                    # size of the crown on his cap; where the hands of the people hold it up
 def big_state(p):
-    """M and X, large: his free arm is one painting per pose (bake_bust.py), its name is the last word of each line"""
-    k=1.38; US=dict(armL=26,foreL=60); BB=dict(armR=-6,foreR=-30,h_compass=HC); CB=dict(crown=(6,8,462,k,k),crest=FLP(40,60,330))
-    W={'eyes':'left'}
-    T=[(M0,'delight',dict(US,head=2,torso=-2,crest=10),{'eyes':'fwd'},'breast'),
-       (13.5,'wonder',dict(US,head=-9,torso=2,crest=-12),W,'breast'),(13.625,'wonder',dict(US,head=-13,torso=5,crest=-18),W,'breast'),            # his head goes to it, then he stands
-       (14.5,'wonder',dict(armR=0,head=-13,torso=8,crest=-14),W,'reach2'),(14.625,'wonder',dict(armR=0,head=-14,torso=13,crest=-16),W,'lean'),     # the hand on the crown
-       (14.75,'wonder',dict(armR=0,head=-13,torso=1,crest=-14),W,'lean'),            # he draws it to him
-       (14.875,'wonder',dict(armR=0,head=-12,torso=3,crest=-10,crown=(-8,-1000,-250,k,k)),W,'take'),
-       (X0,'wonder',dict(BB,head=2,torso=0,crest=FLP(52),crown=(0,0,-66,k,k)),W,'set2'),
-       (15.375,'wonder',dict(BB,head=-3,torso=-4,crest=FLP(48),crown=(0,0,-66,k,k)),W,'breast'),
-       (15.5,'wonder',dict(BB,head=-3,torso=-5,crest=FLP(50,0,-30),crown=(9,40,-20,k,k)),W,'breast'),(15.625,'wonder',dict(BB,head=-4,torso=-6,crest=FLP(58,0,30),crown=(15,50,190,k,k)),W,'breast'),
+    """M, X and F, large: his free arm is one painting per pose (bake_bust.py), its name is the last word of each line. crown=(x,y,turn) in quotes 'at' is a place in the world"""
+    k=CK; US=dict(armL=26,foreL=60); BB=dict(armR=-6,foreR=-30,h_compass=HC); CB=dict(crown=(6,8,462,k,k),crest=FLP(40,60,330)); at=lambda x,y,a=0:dict(crown=('at',x,y,a))
+    W={'eyes':'left'}; up=M0+.125; OX_,OY_=OFF; n=int(round((p-up)*8)); rise=(300,120,-5,0)[min(max(n,0),3)] if p<M0+1 else 0
+    T=[(M0,'delight',dict(US,head=2,torso=-2,crest=10,**at(OX_,OY_+rise)),{'eyes':'fwd'},'breast'),
+       (20.375,'wonder',dict(US,head=-9,torso=2,crest=-12,**at(OX_,OY_)),W,'breast'),(20.5,'wonder',dict(US,head=-13,torso=5,crest=-18,**at(OX_,OY_)),W,'breast'),            # his head goes to it, then he stands
+       (21.375,'wonder',dict(armR=0,head=-13,torso=8,crest=-14,**at(OX_,OY_)),W,'reach2'),(GRIPS['hold'],'wonder',dict(armR=0,head=-14,torso=13,crest=-16,**at(OX_,OY_)),W,'hold'),     # his hand closes on the crown; held
+       (GRIPS['lift'],'wonder',dict(armR=0,head=-10,torso=4,crest=-14,**at(118.,-300.,-6)),W,'lift'),            # he lifts it out of their hands
+       (GRIPS['over'],'wonder',dict(armR=0,head=-2,torso=0,crest=-10,**at(20.,-352.,4)),W,'over'),              # over his head
+       (GRIPS['set'],'wonder',dict(armR=0,head=2,torso=0,crest=FLP(52),crown=(0,0,-66,k,k)),W,'set'),(GRIPS['set']+.375,'wonder',dict(armR=0,head=-3,torso=-3,crest=FLP(48),crown=(0,0,-66,k,k)),W,'breast'),      # on; he stands and is crowned
+       (X0,'wonder',dict(BB,head=-3,torso=-4,crest=FLP(48),crown=(0,0,-66,k,k)),W,'breast'),
+       (BL-.25,'wonder',dict(BB,head=-3,torso=-5,crest=FLP(50,0,-30),crown=(9,40,-20,k,k)),W,'breast'),(BL-.125,'wonder',dict(BB,head=-4,torso=-6,crest=FLP(58,0,30),crown=(15,50,190,k,k)),W,'breast'),
        (BL,'wonder',dict(BB,head=9,torso=2,root=(0,0,7),crest=FLP(28,60,360),crown=(3,8,500,k,k*.92)),W,'breast'),(BL+.125,'wonder',dict(BB,head=2,torso=-3,**CB),W,'breast'),
        (BL+.5,'wonder',dict(BB,head=-3,torso=-3,**CB),W,'find'),(BL+.625,'wonder',dict(BB,head=8,torso=3,root=(0,0,12),crest=FLP(46,60,300),crown=(10,8,410,k,k)),W,'hook'),
-       (UPP,'power',dict(BB,head=-3,torso=-3,crest=FLP(46),crown=(-4,0,-40,1.25,1.25)),{'mouth':'smirk'},'push')]
+       (UPP,'power',dict(BB,head=-3,torso=-3,crest=FLP(46),crown=(-4,0,-40,1.25,1.25)),{'mouth':'smirk'},'push'),
+       (F0,'power',dict(BB,head=-9,torso=-4,crest=FLP(46),crown=(-4,0,-40,1.25,1.25)),{'mouth':'smirk'},'breast')]
     i=max([0]+[j for j,f in enumerate(T) if p>=f[0]-.06]); t0,fc,a,sw,g=T[i]; dp=t0+min(.25,p-t0)
-    f=dict(x=0,y=180,flip=True,pose=add({**BASE,**a},dangle(dp,.7)),face=fc,swap=sw,show=(('compass','crown') if p>=X0-.06 else C1),hide=('eyes','brows') if BL-.05<=p<UPP-.05 else (),big=True)
+    f=dict(x=0,y=180,flip=True,pose=add({**BASE,**{q:v for q,v in a.items() if q!='crown'}},dangle(dp,.7)),face=fc,swap=sw,show=('compass','crown'),hide=('eyes','brows') if BL-.05<=p<UPP-.05 else (),big=True)
+    c=a['crown']; f['pose']['crown']=crown_at(f['pose'],*c[1:]) if c[0]=='at' else c
     tr=f['pose'].get('torso',0); f['show']+=('a_'+g,); f['pose']['t_'+g]=dangle(dp,1.)['tasA']-(tr[0] if isinstance(tr,tuple) else tr); return f
+BIG=[None]
+def crown_at(pose,x,y,a):
+    """the joint pose that puts the middle of the crown (its own pixels 259,215) at a place in the world, turned a degrees"""
+    P_=BIG[0]; h=dict(pose,crown=(0,0,0,CK,CK)); w=lambda q:P_.solve(0,180,520,{**h,'crown':q},True,seed=4,jitter=0)['crown']; M=w((0,0,0,CK,CK)); r=math.degrees(math.atan2(M[1,0],-M[0,0])); r=(r+180)%360-180; d=r-a
+    f=lambda dx,dy:w((d,dx,dy,CK,CK))@np.array([259.,215.,1.]); o,u,v=f(0,0),f(100,0),f(0,100); A=np.array([(u-o)[:2]/100,(v-o)[:2]/100]).T; dx,dy=np.linalg.solve(A,np.array([x,y])-o[:2]); return (d,float(dx),float(dy),CK,CK)
 def fool_state(t):
     p=step(t); s=NOW['s']
     if s=='A':
-        a=beats(t,FA,soft=.8); y=a['y'] if p<.6 or p>=1.74 else keys(p,[(.625,-51.),(.875,-66.),(1.75,GY-40)],ease=lambda u:u*u*(3-2*u)); return dict(x=0,y=y,flip=False,pose=a['pose'],face=a['face'],swap={'eyes':'left'} if a['face']=='delight' else None,show=C1)
+        a=beats(t,FA,soft=.8); y=a['y'] if p<.6 or p>=1.62 else keys(p,[(.625,-51.),(.875,-66.),(1.625,GY-40)],ease=lambda u:u*u*(3-2*u)); return dict(x=0,y=y,flip=False,pose=a['pose'],face=a['face'],swap={'eyes':'left'} if a['face']=='delight' else None,show=C1)
     if s=='C': a=beats(t,FC,soft=.7); return dict(x=0,y=GY,flip=False,pose=a['pose'],face=a['face'],swap={'eyes':'left'} if a['face']=='delight' else None,show=C1)
-    if s=='D': a=beats(t,FD,soft=.7); n=int(round((p-8.875)*8)); return dict(x=a['x'],y=FY-(14 if n in(0,1) else 0),flip=False,pose=a['pose'],face=a['face'],swap={'eyes':'left'} if a['face']=='delight' else None,show=C1)
+    if s=='D':
+        a=beats(t,FD,soft=.7); q=a['pose']; x=FX; y=FY
+        if p<WALK1-.01:
+            n=int(round((p-WALK0)*8)); w=walk(n/8.,rate=1.0,amp=.95,bob=9); x=FX+(7-n)*62; q=add(HANG(dict(armL=24,foreL=-14,armR=-34,foreR=-46,torso=7,head=-4)),{k:v for k,v in w.items() if k in('legL','legR','shinL','shinR','root','earL','earR')},dangle(p,1.))
+        return dict(x=x,y=y,flip=False,pose=q,face='delight',swap={'eyes':'left'},show=C1)
     if s=='E': return dict(x=0,y=180,flip=True,pose=add(HANG(VPOSE,-24),dangle(p,.7)),face='delight',swap={'eyes':'fwd'},show=C1)
-    if s in 'MX': return big_state(p)
-    q=step(old(t)) if s=='L' else E0+min(.25,p-F0); return dict(x=0,y=180,flip=True,pose=add(LAST,dangle(q,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'))      # scene 06 begins with exactly this
+    if s in 'MXF': return big_state(p)
+    q=step(old(t)); return dict(x=0,y=180,flip=True,pose=add(LAST,dangle(q,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'))      # scene 06 begins with exactly this
 def frame(S,t):
     """the close-up: clouds of the manna page left and right of the sun, near us"""
     if NOW['s']!='X': return
@@ -254,8 +270,8 @@ def frame(S,t):
 def fool(S,t):
     """t: film time"""
     s=NOW['s']; f=dict(fool_state(t)); T=old(t) if s=='L' else t; f['hide']=tuple(f.get('hide',()))+(('shinL','shinR') if s in 'AC' and f['y']>345 else ()); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y')
-    who.parts['h_compass']['img']=('../../fool/motley/' if who is S.big else '')+('h_compass.png' if s in 'FL' or t<.5 else 'h_compass_plain.png')      # without the quarter-circle bar it can only be a pair of compasses; first and last picture keep it for the neighbours
-    kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(shadow=.52,shadow_blur=12,shadow_off=(2,13),**dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>16. else X0+.14))*7)))} if s=='X' else {})} or None)
+    who.parts['h_compass']['img']=('../../fool/motley/' if who is S.big else '')+('h_compass.png' if s=='L' or t<.5 else 'h_compass_plain.png')      # without the quarter-circle bar it can only be a pair of compasses; first and last picture keep it for the neighbours
+    kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(shadow=.52,shadow_blur=12,shadow_off=(2,13),**dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>UPP-.3 else X0+.14))*7)))} if s in 'XF' else {})} or None)
     if s=='A' and y>120: ground(S,x,LID+2,130,14,.3)
     if s in 'EMXFL': ground(S,x,y+2,130,18,.5)
     if s=='D': M0_=who.solve(x,y,520,f['pose'],f['flip'],seed=4,t=t); q=[who.point(M0_,n,100,1170) for n in('shinL','shinR')]; g9=FY+4; ground(S,x,FY+2,190,20,.42); [ground(S,X,g9-(4 if i else 0),92,15,.75*clamp(1-(g9-Y-20)/60)) for i,(X,Y) in enumerate(q)]
@@ -265,7 +281,7 @@ def fool(S,t):
         return who.draw(x,y,520,t=T,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']),**k9)
     return who.draw(x,y,520,t=T,**f,**kw)
 # ---- B: the Compass opens in his hands ----
-def opening(t): p=step(t); return pick(p,[(B0,1.6),(3.875,1.0),(4.0,7.),(4.125,14.),(4.25,20.5),(4.375,19.)])       # half the angle between the legs
+def opening(t): p=step(t); return pick(p,[(B0,1.6),(4.5,1.0),(4.625,7.),(4.75,14.),(4.875,20.5),(5.0,19.)])       # half the angle between the legs
 CYB,CLB=-425.,860.; CXB_=lambda th:float(np.interp(th,[1.6,7.,14.,19.,20.5],[200.,140.,60.,8.,-4.]))           # its joint, and how long it is on the screen
 BP=dict(x=580.,y=2250.,h=2700.)        # he, very near
 def closeup(S,t):
@@ -275,7 +291,7 @@ def closeup(S,t):
     th=opening(t); CXB=CXB_(th); s=CLB/2583; M=grip(S,th); hid=('compass',)
     f=dict(pose=M['pose'],face='delight',swap={'eyes':'left'},show=(),seed=4,t=t)
     S.fool.draw(BP['x'],BP['y'],BP['h'],**f,edge=.9,bright=.96,contrast=1.04,shadow=.4,shadow_blur=14,shadow_off=(8,12))
-    g=.2+.7*math.exp(-abs(t-4.45)*6)
+    g=.2+.7*math.exp(-abs(t-5.1)*6)
     k=dict(shadow=.5,shadow_blur=14,shadow_off=(12,18),glint=g)
     S.sprite_m(S.cA,mat(CXB,CYB,th-18.7,s,s,871,52),**k); S.sprite_m(S.cB,mat(CXB,CYB,19.1-th,s,s,78,-52),**k); S.sprite_m(S.cJ,mat(CXB,CYB,0,s,s,144,129),**k)
     for n in('handL','handR'): S.sprite_m(os.path.join(S.fool.dir,S.fool.parts[n]['img']),M['M'][n],edge=.9,bright=.96,contrast=1.04,shadow=.45,shadow_blur=8,shadow_off=(5,8))
@@ -283,8 +299,8 @@ GR={}
 def grip(S,th):
     """both arms are solved so that each fist closes round the middle of its leg"""
     if th in GR: return GR[th]
-    P_=S.fool; CXB=CXB_(th); a=math.radians(th); d=(.41*CLB,.655*CLB); tg={'handL':(CXB-d[0]*sin(a),CYB+d[0]*cos(a)),'handR':(CXB+d[1]*sin(a),CYB+d[1]*cos(a))}
-    q=dict(torso=-7,head=2,armL=58,foreL=20,armR=30,foreR=70,crest=6,legL=8,legR=-8)
+    P_=S.fool; CXB=CXB_(th); a=math.radians(th); d=(.50*CLB,.67*CLB); tg={'handL':(CXB-d[1]*sin(a),CYB+d[1]*cos(a)),'handR':(CXB+d[0]*sin(a),CYB+d[0]*cos(a))}
+    q=dict(torso=-7,head=2,armL=12,foreL=95,armR=30,foreR=70,crest=6,legL=8,legR=-8)
     for h,A,Fo in(('handL','armL','foreL'),('handR','armR','foreR')):
         def err(v): M=P_.solve(BP['x'],BP['y'],BP['h'],{**q,A:(v[0],SHR if A=='armR' else 0,0),Fo:v[1]},seed=4,jitter=0); x,y=P_.point(M,h,*P_.parts[h]['pivot']); return math.hypot(x-tg[h][0],y-tg[h][1])
         v=[q[A],q[Fo]]; e=err(v); st=24.
@@ -308,13 +324,13 @@ def pile(n,row=9):
     return q[:n]
 def bread(S,t):
     p=step(t)
-    if t>=8.1: return
+    if t>=9.5: return
     def one(i,x,y,w,rot=0,**k): S.sprite(S.loaf[i%27],x,y,w=w,rot=rot,shadow=.38,shadow_blur=6,shadow_off=(3,6),**k)
     q=p-POP2
     if q<0: one(12,LX,LY-34+(-2 if int(p*8)%2 and p>4.7 else 0),92,rot=0 if p<4.7 else 2*(-1)**int(p*8)); return
-    n=[4,11,23,40][min(3,int(round(q*8)))] if q<.5 else 17
+    n=[4,11,23,40][min(3,int(round(q*8)))] if q<.875 else 17
     if n:
-        H=[(0,0)]+[(x,y) for x,y,_ in (pile(39) if q>=.5 else sorted(pile(38,11),key=lambda a:(-a[1],abs(a[0]))))]; H=H[:n]          # wide and low, from the middle outwards: never before his face
+        H=[(0,0)]+[(x,y) for x,y,_ in (pile(39) if q>=.875 else sorted(pile(38,11),key=lambda a:(-a[1],abs(a[0]))))]; H=H[:n]          # wide and low, from the middle outwards: never before his face
         for i,(x,y) in enumerate(H): one(i*7+12,LX+x*(.98)+rnds(-13,13,i),LY-20+y*1.0+rnds(-9,7,i,'y')-(12 if rnd(i,int(p*8))<.3 else 0),rnds(54,82,i,'w'),rot=rnds(-44,44,i)+rnds(-10,10,i,int(p*8)),flip=rnd(i,'f')<.5,sy=rnds(.78,1.12,i,'sy'))
         return
 def ghosts(S,t):
@@ -325,16 +341,16 @@ def ghosts(S,t):
         if q<=0 or t>=8.1: continue
         y=-560+((u%1.)*900); S.sprite(S.loaf[i%27],rnds(-1100,1100,i,'gx'),y,w=rnds(34,50,i,'gw'),rot=90*u+i*40,z=1500,opacity=.62*min(1,q*2),flat=.62,flatcol=(.55,.66,.86))
 def rain(S,t,front):
-    p=step(t); t0=POP2+.5
+    p=step(t); t0=POP2+.875
     if p<t0: return
     for i in range(118):
         fr=i%3==0; land=rnd(i,'l')
         if t>=CUT and (i%4 or i>76): continue
         w=rnds(58,76,i,'w')*(1.18 if fr else .9); gy=rnds(455,520,i,'g') if fr else rnds(345,372,i,'g')
         if i<40:       # the heap goes up like a fountain ...
-            a=rnds(-1,1,i,'a'); x0,y0=LX+a*150,LY-90; x1=a*1000+rnds(-60,60,i,'x'); T=1.0+.55*rnd(i,'T'); u=(p-t0)/T; ph=-rnds(560,840,i,'h')
+            a=rnds(-1,1,i,'a'); x0,y0=LX+a*150,LY-90; x1=a*1000+rnds(-60,60,i,'x'); T=2.1+.4*rnd(i,'T'); u=(p-t0)/T; ph=-rnds(600,860,i,'h')
         else:          # ... and it keeps coming out of the clouds
-            x1=rnds(-960,960,i,'x'); x0=x1+rnds(-50,50,i,'q'); y0=-560; T=1.0+.25*rnd(i,'T'); u=(p-t0-.25-(i-40)*.031)/T; ph=0
+            x1=rnds(-960,960,i,'x'); x0=x1+rnds(-50,50,i,'q'); y0=-560; T=1.0+.25*rnd(i,'T'); u=(p-t0-1.-(i-40)*.026)/T; ph=0
         if u<0: continue
         if u<1: y=y0+(gy-y0)*u+4*ph*u*(1-u) if i<40 else y0+(gy-y0)*u*u; x=x0+(x1-x0)*u; rot=360*u*(1 if rnd(i)<.5 else -1)*rnds(.4,1.2,i,'r')
         else:
@@ -349,10 +365,10 @@ def eaters(S,t,front):
     p=step(t)
     if t>=CUT: return
     if front:
-        if t<4.9 or p<5.5: 
-            if p>3.4 or t<4: ground(S,-420,506,230,20); S.sprite(S.c_sad,-420,508+1.5*sin(p*1.5),h=250,anchor=(.5,1),rot=.8*sin(p*1.2),**SH)
-        if 5.5<=p: n=int(round((p-5.5)*8)); X=-430-[470,350,230,120,40,0][min(n,5)]; dy=-12 if n<5 and n%2 else 0; ground(S,X+10,506,230,20); S.sprite(S.c_bender,X,510+dy,h=262,anchor=(.5,1),rot=[-7,3,-7,3,-5][n] if n<5 else 2.5*(1 if int(p*4)%2 else -1),**SH)
-        if 5.625<=p: n=int(round((p-5.625)*8)); X=520+[440,340,240,140,60,0][min(n,5)]; dy=-10 if n<5 and n%2 else 0; ground(S,X-15,506,180,20); S.sprite(S.c_pair,X,512+dy,h=400,anchor=(.5,1),rot=[3,-2,3,-2,2][n] if n<5 else 1.2*(1 if int(p*3)%2 else -1),**SH)
+        # they are there from the first moment of the shot: he looks for crumbs on the ground, she has the last crust
+        if NOW['s']!='C': return
+        wk=t>=POP2+.875; X=-430; ground(S,X+10,506,230,20); S.sprite(S.c_bender,X,510,h=262,anchor=(.5,1),rot=2.5*(1 if int(p*4)%2 else -1) if wk else 2,**SH)
+        X=520; ground(S,X-15,506,180,20); S.sprite(S.c_pair,X,512,h=400,anchor=(.5,1),rot=1.2*(1 if int(p*3)%2 else -1) if wk else 0,**SH)
 # ---- miracle 3: the house puts its hat on ----
 def footing(S,p,E=None,X0=549.,X1=1004.,at=None,n=64,key='footing',big=1.):
     """stones of a footing and grass along the lower edge: the house stands in the earth, and the edge is no longer a hull"""
@@ -377,64 +393,70 @@ def hshadow(S,p):
         for pts,bl,al in(([(112,650),(430,690),(966,740),(1010,800),(1215,842),(1150,914),(930,948),(690,934),(500,890),(300,812),(108,694)]+([] if not air else [(100,680),(430,700),(980,740)]),7,118),([(112,648),(330,744),(545,816),(770,826),(972,798),(990,812),(772,852),(548,842),(326,766),(112,668)],3,0 if air else 190)):
             z=skia.Path(); P=[pt(*a) for a in pts]; z.moveTo(*P[0]); [z.lineTo(*a) for a in P[1:]]; z.close(); c.drawPath(z,skia.Paint(AntiAlias=True,Color=skia.Color(0,0,0,int(al*k)),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,bl)))
     S.draw2d(lambda c:f(c,.85 if air else 1.),x=HX+(26 if air else 0),y=HY+(8 if air else 0),w=1400,h=520,key=('hsh',air))
+LEAN=2.6              # the broken house leans on the man
 def house(S,t):
-    p=step(t); q=p-POP3; k=dict(shadow=.42,shadow_blur=16,shadow_off=(8,10)); sx=sy=1.; up=0; rot=0
-    hshadow(S,p)
-    if p<POP3: S.sprite_m(S.hhalf,housem(HX,HY,HS,1,1,0),**k); S.sprite(P2+'ladder.png',HX-10,HY-2,scale=.70,anchor=(.5,1),rot=9,**SH); return
-    i=int(round(q*8)); st=[(1.06,.90,0,0),(1.09,.84,0,0),(.94,1.10,-150,-3),(1.12,.84,0,2),(.97,1.05,0,-1),(1.01,.985,0,0)]; sx,sy,up,rot=st[min(i,5)]
-    M=housem(HX,HY+up,HS,sx,sy,rot)
-    if q<SIT3-POP3-.01:
-        S.sprite_m(S.house_bald,M,**k); ry=[-205,-196,-166][min(i,2)]; rr=[-7,5,0][min(i,2)]; S.sprite_m(S.c_roof,housem(HX+(14,-8,0)[min(i,2)],HY+ry,HS*(.8 if i==0 else 1.),1,1,rr,10),shadow=.35,shadow_blur=20,shadow_off=(10,40),rim=.2)
+    """before: broken, leaning, it rains in. ROOF: a whole roof hangs over it, still, 0.75 s. SIT3: the roof is on"""
+    p=step(t); q=p-POP3; k=dict(shadow=.42,shadow_blur=16,shadow_off=(8,10)); hshadow(S,p); i=int(round(q*8)); j=int(round((p-SIT3)*8)); LX_=HX+300; lean=lambda a:mat(LX_,HY,a,1,1,0,0)@mat(HX-LX_,0,0,HS,HS,549,800)
+    if q<-.01: S.sprite_m(S.hleak,lean(LEAN),**k); return
+    if j<0:
+        S.sprite_m(S.house_bald,lean(LEAN),**k); y=(-196,-214,-206)[min(i,2)] if j<-1 else -96
+        S.sprite_m(S.c_roof,housem(HX+(6,-4,0)[min(i,2)],HY+y,HS*(.9 if i==0 else 1.),1,1,(-5,3,0)[min(i,2)] if j<-1 else 2,10),shadow=.35,shadow_blur=20,shadow_off=(10,40),rim=.2); return
+    sx,sy=((1.05,.90),(.98,1.04),(1.,1.))[min(j,2)]; S.sprite_m(S.hdone,housem(HX,HY,HS,sx,sy,0),**k)
+    if j<3:      # dust
+        v=j/8+.05; r=np.random.RandomState(4); n=40; X=HX+r.uniform(-290,290,n)*(1+v*.8); Y=HY+6-r.uniform(0,60,n)*v*2; S.points(np.stack([X,Y],1),r.uniform(40,110,n)*(1+v),(.86,.76,.56,.30*(1-v/.5)))
+def leak(S,t,front):
+    """one dark cloud stands over the hole and rains into the house and on the man: the need. The circle is drawn round it, and where it was hangs the roof"""
+    p=step(t)
+    if p>=POP3-.01: return
+    import skia; k=int(round(p*8))%4; x0=HX+130; top=HY-560
+    if not front:
+        r=np.random.RandomState(5); D=[(r.uniform(-90,330),r.uniform(0,1),r.uniform(56,90)) for _ in range(110)]
     else:
-        S.sprite_m(S.hdone,M,**k)
-    # the scaffold falls off in pieces
-    if q<3.:
-        for j in range(6): a=rnds(-1,1,j,'sa'); u=q; x=HX+110+a*150+a*260*min(u,.375); y=min(HY+30+10*j,HY-190+rnds(-60,60,j)-300*u+2300*u*u); S.sprite(C2+'beam.png',x,y,w=210,edge=.85,rot=60*a+500*a*u if y<HY+30+10*j else 8*a,**SH)
-    if 0<=q-(SIT3-POP3)<.3:      # dust
-        v=q-(SIT3-POP3); r=np.random.RandomState(4); n=40; X=HX+r.uniform(-290,290,n)*(1+v*.8); Y=HY+6-r.uniform(0,60,n)*v*2; S.points(np.stack([X,Y],1),r.uniform(40,110,n)*(1+v),(.86,.76,.56,.34*(1-v/.3)))
+        r=np.random.RandomState(8); D=[(r.uniform(200,350),r.uniform(0,1),r.uniform(56,90)) for _ in range(22)]
+    def f(c):
+        for x,u,l in D:
+            H=470 if not front else 600; y=((u+k*.25)%1)*H+70; e=min(y+l,H+70); X=x-y*.10
+            for w,col in((6.5,(16,26,56,210)),(3.4,(206,224,240,255))): c.drawLine(X,y-300,X-(e-y)*.10,e-300,skia.Paint(AntiAlias=True,Color=skia.Color(*col),StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap))
+    S.draw2d(f,x=x0,y=top+300,w=900,h=1000,key=('leak',front,k))
+    if front: S.sprite(S.p_cloud0,x0+30,top+8+3*sin(p*2),w=640,anchor=(.5,.5),bright=.62,sat=.35,tint=(.92,.97,1.10),shadow=.45,shadow_blur=14,shadow_off=(6,14))
 def wow(S,P_,M,im,k,**kw): S.sprite_m(im,M['head']@np.diag([1/k,1/k,1.]),edge=.85,**kw)      # the builder's own head, eyes and mouth wide open (bake_solid.py)
+MANX=HX+418
 def builders(S,t):
-    """one man, tired, under his beam. The roof hangs in the air: he jumps; the beam falls; he stares, held"""
-    p=step(t); u=p-POP3; i=int(round(u*8)); x=HX+350; drop=u>=.5; kw=dict(SH)
-    pose=dict(legL=-10,legR=6,torso=9,head=13+1.5*(int(p*2)%2),root=(0,0,6),beam=-5) if i<0 else dict(legL=-6,legR=4,torso=-5,head=-14) if i<4 else dict(legL=-16,legR=14,torso=-15,head=-12,root=(0,0,-14 if i==4 else 0))
-    ground(S,x,470,170,20); M=S.b2.draw(x,470,392,t=t,pose=pose,flip=True,seed=7,hide=(('beam',) if drop else ())+(('head',) if i>=0 else ()),**kw)
+    """one man. He props his leaning house up with both hands, head down, in the rain. The roof hangs in the air: he starts back and gapes, held to the end"""
+    p=step(t); i=int(round((p-POP3)*8)); x=MANX+(0 if i<0 else 8 if i<1 else 16); kw=dict(SH)
+    pose=dict(legL=-20,legR=16,torso=13,head=15) if i<0 else dict(legL=-10,legR=8,torso=-7,head=-15,root=(0,0,-12)) if i<1 else dict(legL=-8,legR=8,torso=-9,head=-14)
+    ground(S,x,470,170,20); M=S.b2.draw(x,470,392,t=t,pose=pose,flip=True,seed=7,hide=('beam',)+(('head',) if i>=0 else ()),**kw)
     if i>=0: wow(S,S.b2,M,S.c_b2_wow,3,**kw)
-    if drop: v=min(1,(u-.375)/.25); S.sprite(C2+'beam.png',HX+300-30*v,300+196*v*v,w=380,rot=-8+14*v if v<1 else 2,edge=.85,**kw)
 # ---- the crown ----
 CX,BY,BH=286,506,476
 def bearer_draw(S,k,x,y,t,pose,pair): P_=pair[k]; return P_,P_.draw(x,y,BH,t=t,pose=pose,face='calm',hide=('crown',),flip=bool(k),seed=(21,22)[k],**SH)
-def bearers(S,t):
-    """they come up from below with the crown already high: three poses, then they stand still. In the last wide they kneel with empty hands, as scene 06 has them"""
+def people(S,x,y,front,k=1.,a=0,floor=None):
+    """raised arms of the people under the crown: two behind it, two that hold it by the rim. x,y = middle of the crown"""
+    for i,dx,dy,r in(((2,-15,50,-5),(3,17,50,6)) if not front else ((0,-25,50,2),(1,36,49,-3))):
+        q=S.pp[i]; sc=.172*k; hh=q['size'][1]; v1=1. if floor is None else min(1.,(floor-(y+dy*k)+q['wrist'][1]*sc)/(hh*sc))      # floor: nothing of the arms below the back of the woman who hides them
+        S.sprite(S.ppi[i],x+dx*k,y+dy*k,scale=.172*k,anchor=(q['wrist'][0]/q['size'][0],q['wrist'][1]/q['size'][1]),rot=r+a,crop=(0,0,1,v1),shadow=.38,shadow_blur=8,shadow_off=(5,8))
+CROWN_E=19.          # in the wide the crown goes up over the kneeling people
+def bearers(S,t,front=True,M=None):
+    """M: the hands of the people hold the crown up to him, and sink when he has it. E: far off, the same hands. L: the two of them kneel, as scene 06 has them"""
     s=NOW['s']; p=step(t)
-    if s in 'FL':
+    if s=='L':
         T=old(t)
-        for k,X in enumerate((CX-143,CX+123)): ground(S,X,BY-2,230,22,.42); bearer_draw(S,k,X,BY,T,dict([(('armR','armL')[k],-34)],torso=-5,head=-12 if s=='F' else 8),(S.cp,S.co))
-        return
-    if s!='M' or p<13.125-.01: return
-    n=int(round((p-13.125)*8)); up=(330,130,-14,0)[min(n,3)]
-    if p>=14.75-.01: up=(8,20,34)[min(2,int(round((p-14.75)*8)))]
-    P_,M=bearer_draw(S,1,MX_,MY_+up,13.5,dict(armL=-20,torso=-2,head=-6),(S.cpB,S.coB)); S.hands=P_.point(M,'crown',P_.parts['crown']['pivot'][0],P_.parts['crown']['pivot'][1])
-OFFC=(76.,16.)               # from his palm to the middle of the crown
-MX_,MY_=318.,257.          # where he stands in the middle view (his feet are out of the picture)
-def crown(S,t,M):
-    """from their four hands into his one"""
-    p=step(t)
-    if NOW['s']!='M' or p<13.125-.01: return
-    kw=dict(shadow=.35,shadow_blur=8,shadow_off=(4,8),rim=.2); g=.9*math.exp(-abs(t-13.62)*4)+.25
-    if p>=14.875-.01: S.sprite_m(FO+'motley/crown.png',M['crown'],glint=g,**kw); B=S.big; S.sprite_m(os.path.join(B.dir,'a_take.png'),M['a_take'],edge=.85); return
-    x,y=S.hands; r=0
-    if p>=14.75-.01: a,b=S.big.point(M,'a_lean',*S.big.parts['a_lean']['palm']); x,y,r=a+OFFC[0],b+OFFC[1],-12
-    S.sprite(FO+'motley/crown.png',x,y+8,w=126,anchor=(.5,.72),rot=r,glint=g,**kw)
-    if p>=14.625-.01: S.sprite_m(os.path.join(S.big.dir,'a_lean.png'),M['a_lean'],edge=.85)       # his hand lies on it
+        for k,X in enumerate((CX-143,CX+123)): ground(S,X,BY-2,230,22,.42); bearer_draw(S,k,X,BY,T,dict([(('armR','armL')[k],-34)],torso=-5,head=8),(S.cp,S.co))
+    if s=='M':
+        n=int(round((p-M0-.125)*8)); up=(300,120,-5,0)[min(max(n,0),3)]
+        if p>=GRIPS['lift']-.01: up=(6,60,150,260)[min(3,int(round((p-GRIPS['lift'])*8)))]
+        if up<250 or p<M0+1: people(S,OFF[0],OFF[1]+up,front)
+        if front and M is not None and abs(p-GRIPS['hold']-.2)<.23: S.sprite_m(os.path.join(S.big.dir,'a_hold.png'),M['a_hold'],edge=.85,shadow=.3,shadow_blur=6,shadow_off=(3,6))       # his hand lies over theirs
+    if s=='E' and p>=CROWN_E-.01:
+        n=int(round((p-CROWN_E)*8)); y=106+(150,70,-4,0)[min(n,3)]; people(S,243,y,False,1.35,floor=350.); S.sprite(FO+'motley/crown.png',243,y,w=124,glint=.25+.9*math.exp(-abs(t-19.4)*5),shadow=.35,shadow_blur=8,shadow_off=(4,8)); people(S,243,y,True,1.35,floor=350.)
 def kneelers(S,t):
     """the nearest row: backs and shoulders, they hide his feet"""
     p=step(t); s=NOW['s']
     if t<CUT or s in 'MX': return
     for im,x,y,h,d,f in((S.c_blueman,-600,545,330,.25,True),(S.c_backred,0,566,412,.5,False)):
-        k=CUT+d; u=clamp((p-k)/.375)
-        if p<k: continue
-        S.sprite(im,x,y+190*(1-u)**2+(8 if .9<u<1 else 0),h=h,anchor=(.5,1),flip=f,rot=.8*sin(p*1.3+x),**SH)
-MK=1.5; MX=-262.; BX,BYM,BHM=-545.,500.,660.
+        if s in 'EF': continue          # (they rose from below in the middle of the kneeling; now they are only in the last picture)
+        S.sprite(im,x,y,h=h,anchor=(.5,1),flip=f,rot=.8*sin(p*1.3+x) if s=='L' else 0,**SH)
+MK=1.5; MX=-262.; BX,BYM,BHM=-425.,262.,620.
 def marotte(S,t):
     """E: she stands by the barrel and is proud of him. F: large, near us, at the left; she beams up at him; one change: her smile falls. L: alone by the barrel"""
     s=NOW['s']; T=old(t); y=506.
@@ -442,9 +464,10 @@ def marotte(S,t):
         lean,hd,f=(4,-7,'sad') if s=='L' else (-6,-10,'happy'); ground(S,MX+6,y+3,120,14,.45)
         S.mar.draw(MX,y,250*MK,t=T,pose=dict(root=(lean,0,0),head=hd,earL=-6,earR=6,crest=-8 if s=='E' else 12),face=f,flip=True,seed=12,rim=.2,**SH)
     if s=='F':
-        n=int(round((step(t)-FALLS)*8)); dx,dy,lean,hd,ea,f,ey,br,mo=(6,0,-17,-16,0,'delight','up','up',0) if n<0 else (8,2,-13,-7,24,'sad','up','sad','frown') if n<1 else (4,4,-10,2,38,'sad','up','sad','frown')
-        S.marB.draw(BX+dx,BYM+dy,BHM,t=F0,pose=dict(root=(lean,0,0),head=hd,earL=-6+ea,earR=6-ea,crest=-8-ea*.6,thread=30+ea*.5),face=f,swap={'eyes':ey,'brows':br,**({'mouth':mo} if mo else {})},flip=True,seed=12,rim=.05,z=0,shadow=.45,shadow_blur=16,shadow_off=(12,16))
-FALLS=18.25
+        n=int(round((step(t)-FALLS)*8)); G=[(6,0,-12,-14,0,'delight',{'eyes':'right','brows':'up'}),(6,1,-11,-11,8,'calm',{'eyes':'right','brows':'up'}),(7,2,-10,-6,22,'calm',{'eyes':'right','brows':'sad','mouth':'flat'}),(8,4,-8,0,38,'sad',{'eyes':'right','brows':'sad','mouth':'frown'})]
+        dx,dy,lean,hd,ea,f,sw=G[0 if n<0 else min(3,n+1)]
+        S.marB.draw(BX+dx,BYM+dy,BHM,t=F0,pose=dict(root=(lean,0,0),head=hd,earL=-6+ea,earR=6-ea,crest=-8-ea*.6,thread=30+ea*.5),face=f,swap=sw,flip=True,seed=12,rim=.05,z=0,shadow=.5,shadow_blur=18,shadow_off=(14,18))
+FALLS=27.125
 GREY='uniform float K; vec4 image(vec2 p){ float d=length((p-vec2(0.,.07))*vec2(1.,1.)); float a=smoothstep(.55,1.25,d); return vec4(mix(vec3(1.),vec3(.62,.70,.82),a*K),1.); }'
 GLOW='uniform vec2 L; uniform float K; vec4 image(vec2 p){ float d=length(p-L); vec3 c=vec3(1.0,.80,.42)*K*(.16*exp(-d*d*1.1)+.05); return vec4(c,1.); }'
 def light(S,t):
@@ -452,6 +475,8 @@ def light(S,t):
     k=1-ramp(t,POP1,POP1+.5)
     if k>.01: S.shader(GREY,dict(K=float(k)),blend='mul',res=.5)
     x,y,s=sunpos(t); X,Y=S.project(x,y,3000); S.shader(GLOW,dict(L=(X/540,-Y/540),K=float(1-k)*(.35+.65*ramp(t,2.2,3.2))*(1. if t<CUT else .45*dim())),blend='add',res=.5)
+SHADE='vec4 image(vec2 p){ return vec4(.03,.035,.11,.40*smoothstep(-1.1,.8,p.x)); }'
+def shade(S): S.shader(SHADE,{},res=.5)
 def draw(S,t):
     s=seg(t); NOW.update(t=t,s=s); o=old(t); x,y,zm=cam(t); S.camera(x,y,0,zm); S.post.update(paper=.34,vig=.32,sat=1.06,contrast=1.11,bloom=.35)
     if s=='B': closeup(S,t); return light(S,3.6)
@@ -461,8 +486,14 @@ def draw(S,t):
         footing(S,o,E=[(-148,694),(-28,756),(76,790),(112,790),(144,756)],X0=0.,X1=140.,at=(0,GY-8),n=22,key='tubfoot',big=.8)
         burst(S,LX,LY-34,104,o,POP2) if s=='C' else None; bread(S,o); folk(S,o,(400,999)); bonk(S,o) if s=='C' else None; eaters(S,o,True); rain(S,o,True) if s=='C' else None
     elif s=='D':
-        burst(S,HX,HY-430,262,o,POP3); house(S,o); footing(S,o); folk(S,o,(0,400)); rain(S,9.9,False); folk(S,o,(400,999)); rain(S,9.9,True); builders(S,o); M=fool(S,t) if t>=8.86 else None
-    else: folk(S,o,(0,400)); rain(S,o if s in 'EL' else 11.9,False); tub(S); frame(S,t); M=fool(S,t); folk(S,o,(400,999)); rain(S,o if s in 'EL' else 11.9,True); kneelers(S,o); marotte(S,t); bearers(S,t); crown(S,t,M)
+        leak(S,o,False); burst(S,HX+60,HY-470,262,o,POP3); house(S,o); footing(S,o); folk(S,o,(0,400)); rain(S,9.9,False); folk(S,o,(400,999)); rain(S,9.9,True); builders(S,o); leak(S,o,True); M=fool(S,t) if t>=WALK0-.01 else None
+    elif s=='F':          # he and she, nobody else; the light is on her
+        M=fool(S,t); shade(S); marotte(S,t)
+    else:
+        folk(S,o,(0,400)); rain(S,o if s in 'EL' else 11.9,False)
+        if s!='M': tub(S)
+        if s=='E': footing(S,o,E=[(-148,694),(-28,756),(76,790),(112,790),(144,756)],X0=0.,X1=140.,at=(0,GY-8),n=22,key='tubfoot',big=.8)
+        frame(S,t); bearers(S,t,False) if s!='L' else None; M=fool(S,t); folk(S,o,(400,999)); rain(S,o if s in 'EL' else 11.9,True); kneelers(S,o); marotte(S,t); bearers(S,t,True,M) if s in 'ML' else None
     light(S,o)
     # the circles, last: light lies on everything
     sx,sy,sc=sunpos(o); q=t-(POP1-.625)
@@ -470,10 +501,10 @@ def draw(S,t):
         if q<.35: ring(S,sx,sy,330*sc,1.,(1.+.35*ramp(t,.1,.5))*(1-ramp(q,0,.35)),0,z=3000)
         flash(S,sx,sy,430*sc,.55*math.exp(-max(0,q)*7)*(q>=0),z=3000)
     if s=='C':
-        u=t-6.; spoke(S,t,LX,LY-34,104,*CR0,0,M)
+        u=t-BREAD; spoke(S,t,LX,LY-34,104,*CR0,0,M)
         if t>CR0[0]-.03 and u<.25: ring(S,LX,LY-34,104,ramp(t,*CR0,ease=lin),1-ramp(u,0,.25),1.*(t<CR0[1]+.02))
         flash(S,LX,LY-40,150,math.exp(-max(0,u)*8)*(u>=0))
     if s=='D':
-        u=t-9.875; spoke(S,t,HX,HY-430,262,*CR1,0,M)
-        if t>CR1[0]-.04 and u<.3: ring(S,HX,HY-430,262,ramp(t,*CR1,ease=lin),1-ramp(u,0,.3),1.*(t<CR1[1]+.02))
-        flash(S,HX,HY-430,260,.8*math.exp(-max(0,u)*8)*(u>=0))
+        u=t-ROOF; spoke(S,t,HX+60,HY-470,262,*CR1,0,M)
+        if t>CR1[0]-.04 and u<.3: ring(S,HX+60,HY-470,262,ramp(t,*CR1,ease=lin),1-ramp(u,0,.3),1.*(t<CR1[1]+.02))
+        flash(S,HX+60,HY-470,260,.8*math.exp(-max(0,u)*8)*(u>=0))

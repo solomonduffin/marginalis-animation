@@ -1,0 +1,24 @@
+# s24 Winter, dusk: the director's brief (new scene, 24 December, 13:05). About 8 s.
+**The painting:** research/raw/landscapes/bening_gathering_twigs.jpg inside its gold frame, about (.05,.075)-(.945,.93); far village if needed from research/raw/architecture/village_getty_bening_church.jpg. CC0, Getty; logged in research/sources.
+
+**What these four are for.** After the book opens, the film stays a while in the good old world: May, July, November, winter, then the spring valley (s02). Solomon: "a few cuts between beautiful environments in this world rather than one quick pan. More pretty European daily life scenes, living in them a bit longer." Nobody is in danger, nothing is explained, no Fool. We want to stay.
+
+**The same for all four**
+- One place, one season, one small thing that happens. It begins quietly, happens once, clearly, and we stay a moment afterwards. Nothing else competes with it.
+- The camera hardly moves: a slow drift or push of the layers (parallax), eased, never a pan across the scene.
+- Figures move at 8 poses a second, slow work rhythms, move and hold (docs/ACTING.md). Water, smoke, snow, grass, birds: also on poses, drawn, never a particle effect or a blur. Air and distance as painted.
+- The picture is the miniature itself: crop the writing, the calendar table, the gold frames and the zodiac pictures away completely; NO LETTER may be seen. Widen it to 16:9 with its own paint (sky, grass, water), not by stretching. Cut the figures, trees and houses out in layers, paint shut what was behind them, so that things can move and shift. Edges as crisp as the painting; no halos, no soft patches beside sharp ones; no repeated clone marks. The scan is large enough for a full 1080p frame at supersampling; do not go closer than its resolution allows.
+- Faces and hands of the painted people stay the painter's. Joints as in docs/cast/villagers.md.
+- Warm hand-painted light of its season. Each picture has ONE thing that shines.
+- First and last frame: calm, readable at once; the cuts are hard cuts. Leave 0.4 s of rest at both ends.
+- Test of success: a viewer says "how beautiful, I would like to be there" and can tell what happened.
+
+## This picture
+The quietest picture of the film.
+| s | what we see |
+|---|---|
+| 0 to 2.5 | Late afternoon, bare trees, the grey-blue hills, the cottage. The two men tie their twigs. The first snowflakes: large, few, slow, drawn like small white stars or dots of the brush, near ones larger. |
+| 2.5 to 5.5 | The older one straightens up, looks at the sky, holds out his hand: a flake lies in it (or on his sleeve). He nudges the other. They take the bundles on their shoulders and go to the right, home, slow heavy steps, small prints behind them. |
+| 5 to 8 | The light sinks to blue, in poses, very evenly. One window of the cottage lights up warm; then, far off on the hill, a second, a third; a thread of smoke stands over the roof. The snow goes on. Branches and roof grow white at their upper edges. Long rest: at least 1.5 s with nothing but snow. |
+The boat on the far water may keep its lantern. The leaves on the oak: one falls.
+**What shines:** the window. After it comes, by a hard cut, the spring valley of s02 in full sun.

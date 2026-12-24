@@ -1,0 +1,81 @@
+"""The pigeons, drawn after the painter's own (round head, full breast, dark bars on the wing): 7 drawings in 4 plumages, facing right. -> assets/cut/s23/birds/<col>_<pose>.png, 480 x 480, origin = centre."""
+import skia,numpy as np,math,os
+OUT='assets/cut/s23/birds/'; N=480
+COL=dict(ash=dict(body=(146,142,154),wing=(178,174,182),tip=(84,78,90),hi=(226,224,228),neck=(112,98,122),line=(62,54,60)),
+ white=dict(body=(226,218,206),wing=(243,238,228),tip=(186,174,162),hi=(255,252,244),neck=(212,202,190),line=(118,98,86)),
+ umber=dict(body=(96,80,78),wing=(128,108,100),tip=(58,48,50),hi=(182,164,152),neck=(78,62,66),line=(40,32,34)),
+ roux=dict(body=(228,214,198),wing=(182,112,76),tip=(116,66,50),hi=(244,226,204),neck=(196,140,108),line=(92,58,46)))
+C=lambda c,a=1.:skia.Color4f(c[0]/255,c[1]/255,c[2]/255,a)
+def smooth(P,close=True):
+    P=[np.array(p,float) for p in P]; n=len(P); p=skia.Path(); p.moveTo(*map(float,P[0]))
+    for i in range(n if close else n-1):
+        a,b,c,d=P[(i-1)%n] if close or i else P[0],P[i],P[(i+1)%n],P[(i+2)%n] if close or i+2<n else P[-1]; q=b+(c-a)/6; r=c-(d-b)/6; p.cubicTo(*map(float,(*q,*r,*c)))
+    if close: p.close()
+    return p
+class Draw:
+    def __init__(s,cv,k,seed): s.c=cv; s.k=k; s.r=np.random.RandomState(seed)
+    def fill(s,path,col,line=5.5,la=.9):
+        s.c.drawPath(path,skia.Paint(skia.Color4f(*C(col)),AntiAlias=True)) if False else s.c.drawPath(path,skia.Paint(AntiAlias=True,Color4f=C(col)))
+        if line: s.c.drawPath(path,skia.Paint(AntiAlias=True,Color4f=C(s.k['line'],la),Style=skia.Paint.kStroke_Style,StrokeWidth=line,StrokeJoin=skia.Paint.kRound_Join))
+    def strokes(s,path,lines,cols,w=(3,7),a=(.35,.8)):
+        """painted hairs along given lines, kept inside the shape"""
+        s.c.save(); s.c.clipPath(path,doAntiAlias=True)
+        for P in lines:
+            j=s.r.normal(0,2.2,(len(P),2)); s.c.drawPath(smooth(np.array(P,float)+j,False),skia.Paint(AntiAlias=True,Color4f=C(cols[s.r.randint(len(cols))],s.r.uniform(*a)),Style=skia.Paint.kStroke_Style,StrokeWidth=float(s.r.uniform(*w)),StrokeCap=skia.Paint.kRound_Cap))
+        s.c.restore()
+    def wing(s,root0,wrist,tip,root1,far=False,nf=7,depth=16):
+        """root0 front of the root, wrist, tip, root1 back of the root. The trailing edge is a row of feathers."""
+        k=s.k; r0,w,t,r1=[np.array(p,float) for p in(root0,wrist,tip,root1)]; tr=[]; mid=(t+r1)/2+(w-(t+r1)/2)*.10; out=(t+r1)/2-w; out/=np.linalg.norm(out)+1e-6
+        for i in range(nf+1):
+            u=i/nf; b=(1-u)**2*t+2*u*(1-u)*(mid+out*np.linalg.norm(t-r1)*.16)+u*u*r1; tr.append(b)
+        edge=[]; 
+        for i in range(nf):
+            a,b=tr[i],tr[i+1]; m=(a+b)/2+out*depth*(1-.45*i/nf); edge+=[tuple(a+(b-a)*.18+out*depth*.55*(1-.4*i/nf)),tuple(m),tuple(b)]
+        P=[r0,r0+(w-r0)*.55+np.array([4,0]),w,w+(t-w)*.5-out*7,t]+[np.array(e) for e in edge]+[r1]; path=smooth(P); dk=(lambda c:tuple(int(v*.80) for v in c)) if far else (lambda c:c)
+        s.fill(path,dk(k['wing']),4.5); L=[]
+        for i in range(nf):       # flight feathers, dark at the ends
+            b=np.array(edge[3*i+1]); o=w+(r0-w)*(i/nf)*.9; L.append((i,o,b))
+        s.c.save(); s.c.clipPath(path,doAntiAlias=True)
+        for i,o,b in L:
+            n=np.array([-(b-o)[1],(b-o)[0]]); n=n/(np.linalg.norm(n)+1e-6)
+            for q in range(5): e=o+(b-o)*s.r.uniform(.55,.7); s.c.drawPath(smooth([e+n*s.r.uniform(-7,7),o+(b-o)*.82+n*s.r.uniform(-6,6),b+(b-o)*.04+n*s.r.uniform(-5,5)],False),skia.Paint(AntiAlias=True,Color4f=C(dk(k['tip']),.55),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,StrokeCap=skia.Paint.kRound_Cap))
+            s.c.drawPath(smooth([o+(b-o)*.18-n*5,o+(b-o)*.55-n*6,o+(b-o)*.93-n*6],False),skia.Paint(AntiAlias=True,Color4f=C(dk(k['hi']),.8),Style=skia.Paint.kStroke_Style,StrokeWidth=3.4,StrokeCap=skia.Paint.kRound_Cap))
+            s.c.drawPath(smooth([o+(b-o)*.35+n*7,o+(b-o)*.7+n*8,b+n*7],False),skia.Paint(AntiAlias=True,Color4f=C(dk(k['line']),.6),Style=skia.Paint.kStroke_Style,StrokeWidth=2.4,StrokeCap=skia.Paint.kRound_Cap))
+        for q in range(16):       # small coverts near the front edge
+            u=s.r.uniform(.05,1); a=r0+(w-r0)*u if s.r.rand()<.6 else w+(t-w)*u*.6; d=out*s.r.uniform(6,34); s.c.drawPath(smooth([a+d*.3,a+d],False),skia.Paint(AntiAlias=True,Color4f=C(dk(k['hi'] if s.r.rand()<.6 else k['body']),.7),Style=skia.Paint.kStroke_Style,StrokeWidth=4.2,StrokeCap=skia.Paint.kRound_Cap))
+        s.c.restore()
+    def tail(s,a,b,spread,far=0):
+        k=s.k; a,b=np.array(a,float),np.array(b,float); d=b-a; n=np.array([-d[1],d[0]])/np.linalg.norm(d); P=[a+n*11,b+n*spread-d*.06,b+n*spread*.35+d*.05,b-n*spread*.35+d*.05,b-n*spread-d*.06,a-n*11]; p=smooth(P); s.fill(p,k['wing'],4.5)
+        s.strokes(p,[[a+n*j*.35,a+d*.6+n*j*.8,b+d*.1+n*j] for j in np.linspace(-spread,spread,9)],[k['hi'],k['tip'],k['line'],k['body']],(2.5,5),(.45,.8)); s.strokes(p,[[b-d*.12-n*spread*1.2,b-d*.1,b-d*.12+n*spread*1.2]],[k['tip']],(9,10),(.75,.8))
+    def body(s,P,head,beak,hr=18,hairs=None):
+        k=s.k; p=smooth(P); s.fill(p,k['body'],5); s.strokes(p,hairs or [],[k['hi'],k['wing'],k['tip'],k['body']],(4,9),(.25,.55))
+        h=skia.Path(); h.addOval(skia.Rect.MakeLTRB(head[0]-hr*1.1,head[1]-hr,head[0]+hr*1.1,head[1]+hr)); b=np.array(beak,float); hd=np.array(head,float); d=(b-hd)/np.linalg.norm(b-hd); n=np.array([-d[1],d[0]]); q=skia.Path(); q.moveTo(*map(float,hd+d*hr*.8+n*7)); q.lineTo(*map(float,b)); q.lineTo(*map(float,hd+d*hr*.8-n*6)); q.close(); s.c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=C((176,120,92)))); s.c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=C(k['line'],.8),Style=skia.Paint.kStroke_Style,StrokeWidth=2.5))
+        s.fill(h,k['neck'],4.5); s.strokes(h,[[hd+np.array([-hr,y]),hd+np.array([hr*.6,y-3])] for y in(-9,-3,5,10)],[k['hi'],k['body']],(4,6),(.35,.6)); e=hd+d*hr*.35-np.array([0,4]); s.c.drawCircle(float(e[0]),float(e[1]),4.6,skia.Paint(AntiAlias=True,Color4f=C((206,96,52)))); s.c.drawCircle(float(e[0]),float(e[1]),2.6,skia.Paint(AntiAlias=True,Color4f=C((26,20,22))))
+    def feet(s,x,y):
+        for dx in(-9,9): s.c.drawLine(x+dx,y-18,x+dx,y,skia.Paint(AntiAlias=True,Color4f=C((158,84,66)),StrokeWidth=5,Style=skia.Paint.kStroke_Style)); s.c.drawLine(x+dx-6,y,x+dx+9,y,skia.Paint(AntiAlias=True,Color4f=C((158,84,66)),StrokeWidth=5,Style=skia.Paint.kStroke_Style))
+FB=[(72,-24),(66,8),(30,30),(-20,28),(-66,10),(-72,-4),(-30,-20),(20,-26),(50,-34)]           # body in the air
+FH=[[(60,-10),(10,-14),(-55,-2)],[(60,8),(10,14),(-50,8)],[(50,18),(0,24),(-40,16)],[(58,0),(20,2),(-20,4)]]
+def pose(d,n):
+    if n=='up': d.wing((52,-20),(78,-104),(38,-214),(6,-22),True); d.tail((-58,2),(-138,-4),20); d.body(FB,(80,-34),(112,-28),hairs=FH); d.wing((34,-16),(34,-112),(-46,-214),(-28,-8))
+    elif n=='mid': d.wing((52,-20),(88,-74),(10,-160),(0,-22),True); d.tail((-58,2),(-138,0),26); d.body(FB,(80,-30),(112,-24),hairs=FH); d.wing((40,-8),(62,48),(-52,128),(-30,8))
+    elif n=='down': d.wing((56,-2),(92,66),(62,150),(14,10),True); d.tail((-58,2),(-136,14),18); d.body(FB,(80,-36),(112,-32),hairs=FH); d.wing((38,-10),(48,82),(-22,190),(-30,6))
+    elif n=='bank': d.wing((40,-16),(66,-96),(-34,-216),(-16,-14),True,8); d.tail((-54,0),(-134,0),36); d.body(FB,(80,-10),(112,-6),hairs=FH); d.wing((40,6),(62,90),(-40,208),(-18,14),False,8)
+    elif n=='land':
+        c=d.c; c.save(); c.rotate(-34); d.wing((44,-20),(40,-108),(-34,-196),(0,-20),True); d.tail((-54,4),(-126,16),42); d.body(FB,(80,-34),(110,-20),hairs=FH); d.wing((26,-14),(0,-108),(-94,-168),(-32,-6)); c.restore(); d.feet(6,60)
+    elif n in('sit','look'):       # like the painter's: round head, full breast, the tail over the ridge. Feet at y=+70
+        up=0 if n=='sit' else -18; d.tail((-52,40),(-126,74),13); d.feet(16,72); B=[(44,-40+up),(64,-6),(56,34),(18,58),(-30,54),(-66,42),(-52,10),(-18,-16),(12,-44+up)]
+        d.body(B,(36,-62+up),(68,-54+up*1.1),21,[[(40,-20),(52,10),(30,44)],[(30,-20),(40,10),(14,46)],[(20,-26),(26,0),(0,40)]])
+        p=smooth([(22,-22),(16,20),(-30,46),(-96,62),(-78,34),(-40,2),(-4,-24)]); d.fill(p,d.k['wing'],4.5); d.strokes(p,[[(16,-10+q*9),(-24,6+q*10),(-80,40+q*7)] for q in range(5)],[d.k['hi'],d.k['body'],d.k['tip']],(4,7),(.45,.8)); d.strokes(p,[[(-6,-16),(-2,14),(-22,42)],[(-28,0),(-24,20),(-44,46)]],[d.k['tip']],(8,10),(.8,.95))
+    elif n=='open':       # the start: neck long, wings half out
+        d.wing((46,-34),(62,-104),(14,-150),(4,-26),True,6); d.tail((-52,34),(-128,52),20); d.feet(14,72); d.body([(56,-44),(66,-6),(50,30),(14,50),(-32,46),(-66,34),(-48,6),(-14,-18),(26,-46)],(60,-72),(92,-70),20,[[(44,-20),(48,10),(26,40)],[(30,-20),(34,10),(8,42)]]); d.wing((22,-26),(-8,-104),(-92,-134),(-34,10),False,6)
+def make():
+    os.makedirs(OUT,exist_ok=True); S=2; sheet=np.zeros((4*240,8*240,3),np.uint8)+np.array([168,186,200],np.uint8)
+    for j,(c,k) in enumerate(COL.items()):
+        for i,n in enumerate(('sit','look','open','up','mid','down','bank','land')):
+            a=np.zeros((N*S,N*S,4),np.uint8); su=skia.Surface(a); cv=su.getCanvas(); cv.scale(S,S); cv.translate(N/2,N/2); pose(Draw(cv,k,j*10+i+1),n); su.flushAndSubmit() if hasattr(su,'flushAndSubmit') else None; b=a.astype(np.float32).reshape(N,S,N,S,4).mean((1,3)); al=b[...,3:]
+            if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: b=b[...,[2,1,0,3]]
+            rgb=b[...,:3]*255/np.maximum(al,1); r=np.random.RandomState(j*31+i); import cv2
+            g=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),1.4); g2=cv2.resize(r.normal(0,1,(40,40)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC); rgb=rgb*(1+.10*g/g.std()*.55+.05*g2)[...,None]
+            o=np.dstack([np.clip(rgb,0,255),al[...,0]]).astype(np.uint8); from PIL import Image; Image.fromarray(o).save(OUT+f'{c}_{n}.png'); im=Image.fromarray(o).resize((240,240),Image.LANCZOS); s=Image.fromarray(sheet[j*240:j*240+240,i*240:i*240+240]); s.paste(im,(0,0),im); sheet[j*240:j*240+240,i*240:i*240+240]=np.asarray(s)
+    from PIL import Image; Image.fromarray(sheet).save('out/tmp_s23/birdsheet.png')
+if __name__=='__main__': make()

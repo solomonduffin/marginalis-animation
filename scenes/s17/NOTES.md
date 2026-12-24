@@ -2,7 +2,7 @@
 Everything below the line "OLD" is the history of version 1 (sources, how the drawings were made). Its code: `scene_v1.py`; its film: `out/versions/s17_v1/`.
 
 **What is new.** The black egg hole is gone. The page is `page_after()` of kit/tear.py: the page of s09 without its picture, with the one tear of the film, embers in it. The camera comes out of the tear and stops in exactly the framing of film 2:28. He has five faces, each held: sad, shock, happy, cry that smiles, calm. No going back and forth.
-**Files.** `scene.py` (timing, acting, camera, light, the small ones), `fig17.py` (the Fool's rigs, taken out of the old scene unchanged), `poses.py`, `look.sh` (stills in one job). `world.py`, `plate.py`, `tears.py` belong to version 1 only.
+**Files.** `scene.py` (timing, acting, camera, light, the small ones), `fig17.py` (the Fool's rigs, taken out of the old scene unchanged), `poses.py`, `look.sh` (stills in one job), `bake_border.py` (the border without leaves where the Marotte hops in; `border()` in scene.py mixes it back to the common one between 28.25 and 29.1). `world.py`, `plate.py`, `tears.py` belong to version 1 only.
 **Units.** Inside scene.py the old s17 units: page units = these + (-170, +160). The small ones along the edge are in page units.
 
 ## What happens when
@@ -25,7 +25,7 @@ Everything below the line "OLD" is the history of version 1 (sources, how the dr
 | 24.375 to 31.25 | `cry` that is a smile. The squeeze, a breath, once more; one tear runs (27.0) |
 | 28.1 to 29.25 | the camera draws back |
 | 29.5 | behind them paws and claws come over the torn edge |
-| 30.25 | six small faces behind them: cat, dog, worrier, gong monk, hare, cock |
+| 30.25 | six small faces behind them, from the left: hare, cat, worrier, gong monk, dog, cock |
 | 31.25 | he and she turn their heads and see them: `calm`. The small ones duck a little (31.6). Held to the end |
 
 ## Sound events (seconds in the scene)

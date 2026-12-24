@@ -138,13 +138,14 @@ def poses():
     class N0:
         def tex(s,*a,**k): pass
     import importlib.util; sp=importlib.util.spec_from_file_location('s05sc','scenes/s05/scene.py'); m=importlib.util.module_from_spec(sp); sys.path.insert(0,'scenes/s05'); sp.loader.exec_module(m); B=Puppet(N0(),O[:-1]); Q={}
-    def grip(t):
-        f=m.fool_state(t); M=B.solve(0,180,520,f['pose'],True,seed=4,t=t); I=np.linalg.inv(M['torso'])@M['crown']; V=(I@A(*VC,1.))[:2]; th=math.degrees(math.atan2(I[1,0],I[0,0])); hg=th+HANG.get(t,-58.); r_=math.radians(hg+90); c,q=math.cos(r_)*1.18,math.sin(r_)*1.18; cx,cy=GRIP['CR']; Wr=V-(cx*c-cy*q,cx*q+cy*c)-v(hg,10); S=np.array(SH)+(2,-10); E,W2=ik(S,Wr,275,235,0); print(t,'rim',V.round(),'th',round(th),'E',E.round(),'W',Wr.round(),W2.round(),'fore',round(math.degrees(math.atan2(*(W2-E)[::-1]))),'hand',round(hg)); return S,E,W2,'grip',hg,False,1
-    for n,t in(('take',m.CR-.125),('set',m.CR),('set2',m.CR+.125),('hook',m.BL+.75),('push',m.UPP)): Q[n]=grip(t)
+    def grip(t,near=False):
+        m.NOW.update(t=t,s=m.seg(t)); f=m.fool_state(t); M=B.solve(0,180,520,f['pose'],True,seed=4,t=t); I=np.linalg.inv(M['torso'])@M['crown']; V=(I@A(*((462.,300.) if near else VC),1.))[:2]; th=math.degrees(math.atan2(I[1,0],I[0,0])); hg=th+(-122. if near else HANG.get(t,-58.)); r_=math.radians(hg+90); c,q=math.cos(r_)*1.18,math.sin(r_)*1.18; cx,cy=GRIP['CR']; cx=-cx if near else cx; Wr=V-(cx*c-cy*q,cx*q+cy*c)-v(hg,10); S=np.array(SH)+(2,-10); E,W2=ik(S,Wr,275,235,0); print(t,'rim',V.round(),'th',round(th),'E',E.round(),'W',Wr.round(),W2.round(),'fore',round(math.degrees(math.atan2(*(W2-E)[::-1]))),'hand',round(hg)); return S,E,W2,'grip',hg,near,1
+    m.BIG[0]=B
+    for n,t in(('hold',m.GRIPS['hold']),('lift',m.GRIPS['lift']),('over',m.GRIPS['over']),('set',m.GRIPS['set']),('hook',m.BL+.625),('push',m.UPP)): Q[n]=grip(t,n in('hold','lift'))
     rch=lambda a,b,ha,l1=285,l2=250:(lambda E:(SH,E,E+v(b,l2),'open',ha,False,0))(np.array(SH)+v(a,l1))
     Q['reach']=rch(150,166,-8); Q['reach2']=rch(134,150,-14); Q['lean']=rch(158,170,-4); Q['low']=rch(140,176,10); Q['high']=rch(172,214,16)
     E=np.array(SH)+v(99,276); Q['breast']=((50.,194.),E,E+v(-29,250),'flat',14,True,0); 
-    f=m.fool_state(m.BL+.625); M=B.solve(0,180,520,f['pose'],True,seed=4,t=m.BL+.625); V=(np.linalg.inv(M['torso'])@M['crown']@A(50.,338.,1.))[:2]; S=np.array(SH)+(2,-10); E,Wr=ik(S,V+A(-40,22),275,240,170); Q['find']=(S,E,Wr,'open',0,False,1); return Q
+    m.NOW.update(t=m.BL+.5,s='X'); f=m.fool_state(m.BL+.5); M=B.solve(0,180,520,f['pose'],True,seed=4,t=m.BL+.5); V=(np.linalg.inv(M['torso'])@M['crown']@A(50.,338.,1.))[:2]; S=np.array(SH)+(2,-10); E,Wr=ik(S,V+A(-40,22),275,240,170); Q['find']=(S,E,Wr,'open',0,False,1); return Q
 def calmfist():
     """the shared fist round the Compass without its three finger-nails: fingers closed round a shaft hide their tips"""
     a=cv2.imread(F+'handR_v4.png',-1).astype(np.float32)

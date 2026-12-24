@@ -1,3 +1,35 @@
+# s15 THE FOLDED LAND. VERSION 2 (24 December, 13:05), 25.0 s = 600 frames
+He is home; it is torn; he wants to mend it and folds it up. Faces: `sad` 0.75 to 6.75 | `happy` 6.75 | `worry` 10.0 | `concentrate` 12.0 | `shock` 15.875 | `sad` 21.0 to the end. Own eyes everywhere. tools/acting.py: PASS.
+Half a second over the limit of the brief (24.5): the farewell on the ball needed it.
+
+| s | shot | what happens |
+|---|---|---|
+| 0 to 6.25 | A, wide | the pale ball, the camera comes down (as before). He lies among stones of his tower, gets up 2.25 to 3.0, stands with his head down. 4.25 the line of light leaves the horizon, 5.85 at his feet; the valley stands behind it. He lifts his head at 5.0 |
+| 6.25 to 8.875 | H, close | his face over home: half a second still sad, then `happy`, the hand goes out |
+| 8.875 to 11.0 | N1 | 9.25 the crack starts in the far fields, 10.5 at his feet. 10.0 `worry`, hand to his mouth, he leans back. 10.0 to 10.6 the people step back, all together |
+| 11.0 to 16.875 | N2, near | on his knees, worried. 12.0 to 12.375 he sets the Compass on both sides. 12.875 to 13.6 the legs close and the crack with them. 13.625 a gold line; quiet until 14.375. Then the first fold springs up along it. 14.875 both hands on its edge, 15.25 he presses it flat. Hold. 15.875 all folds spring up, it lifts him: `shock` |
+| 16.875 to 19.75 | C, wide | the great folding at the speed it was made for (old 9.3 to 12.2 s); he is carried up on the crest, holding on |
+| 19.75 to 25 | D | 20.0 to 20.5 a dark tear round the cap, 20.5 it comes off. 21.0 `sad`, he looks down. 22.0 to 23.5 the Marotte on the ball looks after him; the cap hangs still. 23.5 to 23.75 the folds take her. He drifts out, gone by 24.25. The ball alone |
+
+## Sound events (seconds)
+0 to 2.2 air, the ball rises | 2.25 a stone rolls, 2.75 he stands up, one tired bell | 4.25 to 5.85 the line of light, a thin breath growing | 5.0 to 5.85 the valley stands up, riffle of card, castle 5.3 | 6.75 HOME, the tune of the valley, to 9.25 | 9.25 to 10.5 the crack: dry tearing coming nearer, the sound of the tear; the tune breaks off | 10.0 bells, he starts back | 12.375 two points on the paper | 12.875 to 13.5 it closes, step by step, 6 small creaks | 13.625 the gold line runs, 0.5 s | 14.0 silence, hope | 14.375 one hard crack of card: the first fold | 15.0 hands on card | 15.25 pressed flat, a dull push | 15.875 to 16.75 all folds, two by two, very loud; bells | 16.875 to 19.75 the great gathering, heavy card, strongest 19.0 to 19.7 | 20.0 to 20.5 a tear runs round | 20.5 the cap comes off, one dry crack, crumbs | 21 to 25 night, wind only | 22.0 one small bell, hers | 23.5 to 23.75 dry clicks, she is folded in | 24.5 to 25 nearly nothing
+
+## How it is made now
+- `act2.py`: all times, his beats, `old(t)` = film time to the time of the 3D frames. `scene.py`: one function for each shot. `act.py`, `wish.py` and the first scene are in `v1/` too; `act.py` is still read for the cut of the cap.
+- New land, 24 frames, `geo.py` (end of the file, frames 2400 to 2423, T = 100 + k/24): N1 the people stand and step back, N2 the states of the fold at 8 poses a second. `python tools/blend.py "s15 crack" scenes/s15/world.py frames out/frames3d/s15_n 1920 1080 16 2400 2424`, then `python -m kit.gpuq cpu "s15 ink" -- python scenes/s15/inkn.py` (into `out/frames3d/s15_nk`). About 40 s GPU, 40 s CPU.
+- Nothing else rendered again. Where the land waits, the camera goes on: the frame is turned to the new camera exactly (`plate`, sky as far, ground as a plane).
+- The crack is `crack()` of `kit/tear.py`. The stones are those of scene 14.
+- First and last frame as before; the ball turns at the old speed in the last picture, so scene 16 takes it over as it did.
+
+## Weak
+- In A he is small (a fifth of the frame): his sadness is in the bent back, the face comes at 6.25.
+- Between N2 and C he is set from the near edge to the crest beside the castle; the cut hides it, it is not shown how.
+- N1: the Compass is in his right hand, in N2 in his left.
+- D: the 3D picture is enlarged 1.6 to 1.7 times, softer than he and the Marotte.
+- C: nobody in the baked crowd reacts, as before.
+
+---
+# HISTORY: version 1 (all below is the state before the critique)
 # s15 THE FOLDED LAND, 18.0 s (second direction)
 
 **State (after critic round 1, 24 December).** The 432 3D frames are untouched; no new 3D. The version before is in `out/versions/s15_r1` (with its video as `s15.mp4`). New:

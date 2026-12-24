@@ -155,7 +155,7 @@ def waves(S,t,op):
     S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(F),wt=tl.OM*t,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(t,5.3,6.0)*(1.05-.80*k)),cont=float(.92*tl.ramp(t,6.2,7.0)),lvl=float(.965-.20*k),only=float(tl.ramp(t,8.7,9.6)),amp=float(.075*tl.ramp(t,7.9,8.9))),opacity=op,blend='add')
 # ------------------------------------------------------------------ the Fool: poses, faces and times are in act.py
 CORNER=(-705.,392.,190.)      # his place while he watches: feet, height
-PAINT=(18.3,19.1)             # his colour leaves
+PAINT=(18.35,19.1)             # his colour leaves
 HAND={n:dict(tint=(.979,.933,.822)) for n in('foreL','foreR','foreLo','foreRo')}      # the paper of the forearms is a little greyer than the body: brought to one paper
 def fool_place(t):
     """feet, height, tilt. He hangs in the lower left corner and drifts to his place in front of the eye while the camera goes there"""
@@ -197,7 +197,7 @@ def flakes(S,t):
     if not on.any(): return
     a=a[on]; r=k['r'][:,on]; X=k['X'][on].copy(); x,y,h=S.fm[:3]; s=h/k['at'][2]; X=(X-np.array(k['at'][:2]))*s; X[:,0]+=s*(-26*a*(.4+r[1])-22*a*a*r[2]+7*np.sin(5*a+6*r[3])); X[:,1]+=s*(30*a*(r[2]-.35)+70*a*a*(.5+r[1])); al=np.clip(1-a/(1.1+1.3*r[3]),0,1)*(1-tl.ramp(t,S0+.5,S0+1.25)); S.points(X+np.array([x,y]),(3.6+5*r[1]**2)*min(s,2.2),np.concatenate([k['c'][on]*1.15,al[:,None]],1))
 # ------------------------------------------------------------------ measuring, after Villard
-MS=(16.95,17.2,17.55,17.9,18.25)      # the ray reaches him; circle; triangle; square; done
+MS=(17.0,17.3,17.65,18.0,18.35)      # the ray reaches him; circle; triangle; square; done
 def measure(S,t):
     if not MS[0]<=t<S0: return
     x,y,h,rot,M=S.fm; hx,hy=x+.012*h,y-.872*h; R=.122*h; top=y-1.0*h; hw=.5*h; TR=[(x,top),(x+.40*h,y),(x-.40*h,y)]; SQ=[(x-hw,y),(x-hw,top),(x+hw,top),(x+hw,y)]; out=1-tl.ramp(t,18.75,19.1); pen=None
@@ -246,11 +246,11 @@ def she(S,t):
     with S.group(keep=True) as m: S.draw2d(hole)
     p=_kstep(t); fl=1+.04*math.sin(p*7.1)
     with S.group(keep=True) as q:
-        S.points([c+[4,-40]],[1.9*w],(1.,.27,.13,(.34+.42*g)*a*fl),blend='add'); S.points([c+[4,-70]],[1.0*w],(1.,.50,.22,(.20+.50*g)*a),blend='add')
-        S.marE.draw(c[0]+6,c[1]+h*1.13,h*2.02,t=t,pose=dict(head=-6,earL=8+3*math.sin(p*2),earR=-8,crest=6),jitter=0.,seed=2,swap=dict(eyes='left',brows='sad',mouth='smile' if t>=act.GLOW else 'flat'),tint=(1.+.25*g,.95+.22*g,.92+.15*g),sat=1.12,emit=.10+.25*g,edge=0.,opacity=a)
+        S.points([c+[4,-40]],[1.9*w],(1.,.27,.13,(.34+.34*g)*a*fl),blend='add'); S.points([c+[4,-70]],[1.0*w],(1.,.50,.22,(.20+.20*g)*a),blend='add')
+        S.marE.draw(c[0]+6,c[1]+h*1.13,h*2.02,t=t,pose=dict(head=-6,earL=8+3*math.sin(p*2),earR=-8,crest=6),jitter=0.,seed=2,swap=dict(eyes='left',brows='sad',mouth='smile' if t>=act.GLOW else 'flat'),tint=(1.+.16*g,.95+.14*g,.92+.10*g),sat=1.12,emit=.10+.08*g,edge=0.,opacity=a)
         S.points([[c[0]+6,c[1]+h*.98]],[[w*1.5,h*.95]],(.012,.008,.012,1.)); S.points([[c[0]+6,c[1]+h*1.0]],[[w*1.2,h*.6]],(.012,.008,.012,1.))      # the stick goes down into the dark
     S.layer(q,mask=m['tex'])
-    S.points([c],[(5.2+1.6*g)*w],(1.,.26,.12,(.055+.13*g)*a*(tl.lidk(t)/.92 if t>=tl.LID0 else 1.)),blend='add')      # a breath of it outside the eye
+    S.points([c],[(5.2+1.6*g)*w],(1.,.26,.12,(.055+.15*g)*a*(tl.lidk(t)/.92 if t>=tl.LID0 else 1.)),blend='add')      # a breath of it outside the eye
 # ------------------------------------------------------------------ THE THIRD HAND
 def hand_at(t): u=cl((t-act.HIN)/(act.HARR-act.HIN)); return 1010.*(1-u)**2.6,46.*(1-u)**2
 def big(S,d,i):

@@ -28,8 +28,9 @@ class Loose:
         V=s.V; C=s.C; byt={}; free=lambda P: 1. if clear is None else (lambda v: v*v*(3-2*v))(np.clip((np.hypot((P[:,0]-clear[0])/clear[2],(P[:,1]-clear[1])/clear[3])-.62)/.45,0,1))
         for r,m,q in fl:
             q=np.clip(q,0,1); p=r['p'][m]; d=p-C; R0=np.hypot(*d.T); f=np.arctan2(d[:,1],d[:,0]); e=q**2.1; R1=R0*(1-e)*(1+.05*np.sin(q*3.14)); f=f+.85*e+.10*np.sin(q*6.3+r['v']*9)*q; P=C+np.stack([np.cos(f),np.sin(f)],1)*R1[:,None]; thr=.985*rib; k=q<max(thr,1e-3); fr=free(P)*np.ones(len(P))*np.sqrt(np.clip((thr-q)/.14,0,1))          # the light eats a stem from its inner end; it runs out in a point
-            if k.sum()<2: continue
-            byt.setdefault(r['tex'],[]).append((P[k],r['w'][m][k]*1.45*(1-.55*e[k])*np.maximum(fr[k],.001),r['v']))
+            ix=np.where(k&(fr>.03))[0]
+            for run in np.split(ix,np.where(np.diff(ix)>1)[0]+1):          # one ribbon for each piece: never a line across a gap
+                if len(run)>1: byt.setdefault(r['tex'],[]).append((P[run],r['w'][m][run]*1.45*(1-.55*e[run])*fr[run],r['v']))
         ti=tuple(1-dark*v for v in(.72,.80,.45))
         for tx,L in byt.items(): pg._ribbons(S,S.pagekit['soft'],[(p,w*1.7,0.) for p,w,v in L],1.,0,.30,(.12,.05,.07),off=(5,10)); pg._ribbons(S,A+f'stem_{tx}.png',L,1.,0,1.,ti)
         m=(u>0)&(u<1)

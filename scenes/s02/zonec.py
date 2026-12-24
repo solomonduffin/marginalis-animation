@@ -75,14 +75,14 @@ def _hull(P,n):
     for d in np.linspace(0,2*np.pi,28,endpoint=False): i=int(np.argmax(xs*np.cos(d)+ys*np.sin(d))); q.append((xs[i],ys[i],1.))
     return np.array(q,float).T
 WEIGHT=dict(sit=('seat','sitL','sitR','torso','armL','head'),kneel=('kneL','kneR'),crouch=('croL','croR'),stand=('shinL','shinR'),prone=('torso','hips','armL','legL','legR'))
-def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,arm=None,slv=0,flip=True,z=0,F=None,H=None,extra=(),**kw):
+def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,arm=None,slv=0,flip=True,z=0,F=None,H=None,extra=(),sx=1.,**kw):
     """draw one pose. grp: which legs. T: tilt of the stick on the page whatever the arm does; plant: slide the hand along the stick until its end is on the ground.
     The body is always set down on its lowest point; lift raises it. toe: slide the pose until the toe of the leading foot is at that x. slv: turn of the hanging sleeve, where it lies on the ground."""
     hull=S.hull if F is None else S.hullb; F=F or S.fool; FH_=H or FH; po=dict(dangle(t)); po.update({k:v for k,v in add(dangle(t),pose).items()}); a=lambda k:(po.get(k,0)[0] if isinstance(po.get(k,0),tuple) else po.get(k,0)); body=a('root')+a('torso'); R_=body+a('armR')+a('foreR'); L_=body+a('armL')
     po['tasB']=a('tasB')-.55*(((R_+180)%360)-180); po['tasA']=a('tasA')-.55*(((L_+a('foreL')+180)%360)-180)      # the small tassels at the elbows hang down whatever the arm does
     if T is not None: po['m_stick']=T-R_
-    F.parts['m_stick']['pivot'][1]=155.+grip; r=a('root'); s=FH_/F.h; show=('marotte',)+tuple(extra)+((grp,) if grp in('sit','kneel','crouch') else ())+((arm,) if arm else ()); po['root']=(r,0,0)
-    M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t); low=max(float((M[n]@hull[n])[1].max()) for n in WEIGHT[grp]); po['root']=(r,0,Y+5-low-lift); M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)
+    F.parts['m_stick']['pivot'][1]=155.+grip; r=a('root'); s=FH_/F.h; show=('marotte',)+tuple(extra)+((grp,) if grp in('sit','kneel','crouch') else ())+((arm,) if arm else ()); po['root']=(r,0,0,sx,1)
+    M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t); low=max(float((M[n]@hull[n])[1].max()) for n in WEIGHT[grp]); po['root']=(r,0,Y+5-low-lift,sx,1); M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)
     if toe is not None: x+=toe-F.point(M,'shinL',72,1185)[0]
     elif grp in('sit','prone'): x+=x-F.point(M,'hips',358,168)[0]      # x is where the hips are, however he is turned
     if toe is not None or grp in('sit','prone'): M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)

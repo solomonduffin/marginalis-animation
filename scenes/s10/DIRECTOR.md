@@ -14,3 +14,5 @@
 | 20.5 to 23 | Angels rise out of the light, quite calm, gold, beautiful, and leave upwards. One moment of peace. (The tug of war with the music scroll may stay if it fits; the half-boiled bird goes.) |
 | 23 to 26 | The Marotte, close: she sees him, far off and small on his tower, hands on his head. She hops towards him, against the stream. |
 | 26 to 29 | The giant snail crosses the lens: shell. |
+
+**Director, 13:30, from your test frames: this is going to be the heart of the film.** (1) kit/tear.py is changed: the flap he hauls over the light now shows its painted front, the starry sky, with folds running to his hands (the pale skin with a round spot looked like a body). Nothing to do for you but to render those frames again. (2) At 1.6 s he lies stiff like a statue: when he throws himself down he curls up, knees drawn in, arms over his head, face visible. (3) In the wide pictures his face is small: give the two moments that carry the story (it holds, he hopes; it rips, hands on his head) a view in which his face is a quarter of the frame.

@@ -6,7 +6,7 @@ import fool12 as F12
 import numpy as np
 from kit import *
 T0,T1,TE=22.625,24.68,25.05      # the cut; they are stars; the camera is at rest
-H0=430.                          # his height at the cut, in pixels
+H0=520.                          # his height at the cut, in pixels
 U0=math.log(2.42)/math.log(19.6) # how near the Form is at the cut (19.6: at the end)
 A0,A1=(-8.,131.),(-11.,198.)       # where he is on the Form (stage units): under the garland; the open night above and between the hands
 def _near(t):
@@ -20,11 +20,11 @@ _t=np.linspace(T0,T1+.02,400); _v=np.array([1-smooth(prog(t,22.95,24.5)) for t i
 _y=np.concatenate([[0],np.cumsum((_v/_m)[1:]+(_v/_m)[:-1])*_d/2]); _s=np.concatenate([[0],np.cumsum(_w[1:]+_w[:-1])*_d/2])
 def where(t): f=float(np.interp(t,_t,_y))/_y[-1]; return lerp(A0[0],A1[0],f),lerp(A0[1],A1[1],f)
 def star_off(t): return float(_s[-1]-np.interp(t,_t,_s))
-def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.7*v**2.4)
+def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.9*v**3.4)
 S1,S2=(-5.5,-4.7),(-40.1,-137.)  # the two stars of the next scene that they become
 def screen(t):
     """his middle on the screen: one arc from the upper left, then in the middle"""
-    a=clamp((t-T0)/1.25,0,1); return lerp(-130,S1[0],1-(1-a)**2),lerp(-150,S1[1],a**1.4*(2.4-1.4*a))
+    a=clamp((t-T0)/1.25,0,1); return lerp(-40,S1[0],1-(1-a)**2),lerp(-170,S1[1],a**1.4*(2.4-1.4*a))
 def cam(t): x,y=where(t); sx,sy=screen(t); M=M_(t); return x-sx/M,y-sy/M
 ORDER=(dict(torso=6,head=10,legL=40,shinL=-60,legR=-52,shinR=78),dict(torso=4,head=8,legL=54,shinL=-76,legR=-38,shinR=60),dict(torso=6,head=10,legL=52,shinL=-74,legR=-44,shinR=70)) # a ball round the Compass; one pose after another, held
 def turning(P,x,y,h,mid,**k):

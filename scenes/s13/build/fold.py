@@ -41,7 +41,7 @@ for n,(a,b,c,t1,t2) in enumerate(((15,18,14,3,4),(36,46,34,-7,-9),(48,62,34,-14,
     sh=cv2.GaussianBlur(np.roll(np.roll(T[...,3],6,0),-3,1),(0,0),5)/255*.5; sh*=1/(1+np.exp((np.arange(W*2)[None]-(P+92)*2)/14.)); F[...,:3]*=1-sh[...,None]*np.array([.8,.95,1.]); A=T[...,3:]/255
     if n>1: # the hollow of the hand lies in shadow
         c=cv2.morphologyEx((np.maximum(F[...,3],T[...,3])>40).astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))
-        if c is not None: a=cv2.GaussianBlur(cv2.erode(c,np.ones((7,7),np.uint8)).astype(np.float32),(0,0),1.5)[...,None]; g=cv2.GaussianBlur(np.random.RandomState(3).normal(0,1,(H*2,W*2)).astype(np.float32),(0,0),1.6)[...,None]*26; base=np.concatenate([np.clip(np.array([92,50,26],np.float32)+g,0,255)*a,255*a],-1); fa=F[...,3:]/255; F=base*(1-fa)+F
+        if c is not None: a=cv2.GaussianBlur(cv2.erode(c,np.ones((7,7),np.uint8)).astype(np.float32),(0,0),1.5)[...,None]; g=cv2.GaussianBlur(np.random.RandomState(3).normal(0,1,(H*2,W*2)).astype(np.float32),(0,0),1.6)[...,None]*26; base=np.concatenate([np.clip(np.array([150,101,58],np.float32)+g*.6,0,255)*a,255*a],-1); fa=F[...,3:]/255; F=base*(1-fa)+F
     O=F*(1-A)+T; al=O[...,3:]; O[...,:3]=np.where(al>0,O[...,:3]*255/np.maximum(al,1),0)
     ys,xs=np.where(al[...,0]>2); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1; o=np.clip(O[y0:y1,x0:x1],0,255).astype(np.uint8); Image.fromarray(o,'RGBA').save(D+f'hand_offer_{n}.png'); J[f'hand_offer_{n}']=dict(piv=[(pv[0]+P)*2-float(x0),(pv[1]+P)*2-float(y0)],size=[int(x1-x0),int(y1-y0)],k=.5); print(n,o.shape,J[f'hand_offer_{n}'])
 json.dump(J,open(D+'parts.json','w'))
