@@ -40,7 +40,7 @@ from kit.hands import fists
 def setup(S):
     d='assets/cut/fool/'; S.fool=Puppet(S,d+'motley'); S.inkf=fists(S,Puppet(S,d+'outline'),'outline'); S.island=S.tex('assets/cut/s16/island_fold.png'); S.ln=S.tex(soft_line(),key='ln')
     S.marE=Puppet(S,'assets/cut/fool/marotte_short')
-    S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.tex(d+'motley/h_compass_plain.png')
+    S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.hct
     # ---- the paint of the solid, as points
     rng=np.random.default_rng(3); V,Q,UV=solid.load(); N=104000; A=V[Q]; e1=A[:,1]-A[:,0]; e2=A[:,3]-A[:,0]; ar=np.linalg.norm(np.cross(e1,e2),axis=1); f=rng.choice(len(Q),N,p=ar/ar.sum()); a,b=rng.random((2,N,1)); B=lambda T:(1-a)*(1-b)*T[f,0]+a*(1-b)*T[f,1]+a*b*T[f,2]+(1-a)*b*T[f,3]
     P=B(A); uv=B(UV[Q]); nr=P/np.linalg.norm(P,axis=1,keepdims=True); m=solid.release_map(); n=m.shape[0]; ix=np.clip((uv[:,0]*(n-1)).astype(int),0,n-1); iy=np.clip(((1-uv[:,1])*(n-1)).astype(int),0,n-1); T=solid.rel_time(m[iy,ix])
@@ -235,7 +235,7 @@ def measure(S,t):
 def ring_place(t):
     th=tl.ry(tl.tilt(t-.3)*tl.D2R*.6); home,dh=tl.project(th@tl.halo_at(tl.HOME)+tl.root(t),t); return th,home,dh,1.02*tl.cam(t)[4]/dh/S_H[0]
 S_H=[1170.]
-LIE,BIG,UP=22.,1.9,.3   # the Compass lies along the ring: upright it reads as a letter A
+LIE,BIG,UP=180.,2.3,-.039   # hinge down, points up, as it left the hand: its curved bar is the missing piece of the ring (upright it reads as a letter A)
 def upright(S,xy,s,a=0.):
     w,H=S.hct.size; r=math.radians(a); c,q=math.cos(r)*s,math.sin(r)*s; px,py=w*.42,H*.45; return np.array([[c,-q,xy[0]-(c*px-q*py)],[q,c,xy[1]-(q*px+c*py)],[0,0,1.]])
 def compass(S,t):

@@ -1,6 +1,6 @@
 import json,math
 import numpy as np
-FRONTHEAD=('head','eyes','brows','mouth','earL','tasL','earR','tasR'); BACKHEAD=('hood','earBL','tasBL','earBR','tasBR'); NOBR=('earBR','tasBR'); NOSL=('tasA','tasB'); ARMS={'armL','foreL','handL','foreLo','armR','foreR','handR','foreRo','foreRh','handRh','flank','armF','armN','armG','armH'}          # drawn arms of the two special views; one set at a time
+FRONTHEAD=('head','eyes','brows','mouth','earL','tasL','earR','tasR'); BACKHEAD=('hood','earBL','tasBL','earBR','tasBR'); NOBR=('earBR','tasBR'); NOSL=('tasA','tasB'); ARMS={'armL','foreL','handL','foreLo','armR','foreR','handR','foreRo','foreRh','handRh','flank','hugR','hugT','hugL','hugF','armF','armN','armG','armH'}          # drawn arms of the two special views; one set at a time
 TS=.78
 BACK0=dict(neck=(0,0,14),torso=0,earBL=-25,earBR=20,tasBL=22,tasBR=-20,tasS1=(66,0,0,TS,TS),tasS2=(-70,0,0,TS,TS),tasS3=(-72,0,0,TS,TS))
 SIT0=dict(torso=-3,neck=(-8,0,10),armL=-14,foreL=-42,armR=14,foreR=62,tasA=(40,0,0,TS,TS),tasB=(-60,0,0,TS,TS),tasC=(70,0,0,TS,TS),tasD=(-66,0,0,TS,TS),earL=-10,earR=14)

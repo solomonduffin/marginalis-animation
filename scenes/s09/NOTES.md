@@ -26,6 +26,17 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - Director 04:55, point 2: from 20.75 he has pulled the Compass out and stands upright with it in his hand until the white.
 - The step before these last two changes is in out/versions/s09_last1/.
 
+## Round 1 of the blind critic (24 Dec, 05:48). The version before is in out/versions/s09_r1_0548/ (s09_r1 holds an older one, of 00:20)
+The worst point was the cut at 16.95: the close shot ended in a burst, the wide shot opened calm and whole.
+- `star.py` (new): the same torn star is now in the tower floor, from the first frame of the wide shot to the white. Its eight rips run over the floor, up the inner wall, over the parapet, and go on exactly where the rips of the page come out (`_exit`). The cut face of the floor is seen, the drawn light stands behind it. `beam`: a drawn beam from the hole through the top of the frame, 16.95-18.05. `throw`: flat wedges of light and violet shade over the page, gone at 18.0. `front`: the front of the drum lies in violet hatching with a crisp edge of light on the stones (before: a soft smear). The inner wall looks into the light (`world.tower(inner=)`).
+- The king is thrown back from the first frame of the wide shot; at 17.375 the second blow. New passing poses: 18.375 he swings the Compass over (`turn`), 20.5-20.75 he lands deep in the knees (`land`), 20.75 he pulls the Compass out (`pluck`). Each of the three slips is larger; at 19.75 his right hand is torn off. From 21.5 his free hand rises, open, towards the light.
+- 12.06-12.6 the camera runs in to him while he leans on the Compass: the cut to the point has a cause now.
+- The arc of the Compass ends at its other leg (`world.legA`). The long rod is thicker when the whole page is seen. The needle in the close shot is engraved and has a collar (`needle_plain.png` is the old one).
+- The gold face behind him no longer goes black at 3.5 (only a little darker, so that the Compass head reads).
+- Close shot: torn edges have fibres and no worms; from 16.375 his eyes are his own (white), as in the wide shot after it.
+- Tear: coloured light on the page is one flat band and a row of strokes, no soft glow; stems are eaten from the inner end and run out in a point; half as many leaves, brighter, never seen from the edge.
+- `stamp.py`: red ownership stamp, a smudge and an H-like mark on the calendar ring covered.
+
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
 - architecture: `city_schedel_jerusalem_ring`, `babel_schedel`, `city_schedel_nuremberg_left`, `city_schedel_nuremberg_right`. Hartmann Schedel, Nuremberg Chronicle, 1493. Public domain.
@@ -72,9 +83,11 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - 15.2-15.4 bells of the hood; 15.75 he bends down; 15.875 he blinks
 - 15.95 a thin high tone with the thread of light
 - 16.375 he jumps back; 16.45 first rips
-- 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards (dry, tearing leather); 17.375 he is thrown back (cloth, bells of the hood)
+- 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards (dry, tearing leather); he is thrown back AT THE CUT now (cloth, bells of the hood), the beam roars 16.95-18.0; 17.375 the second blow
 - 17.6-20.2 seven curls, starting at 17.57, 17.73, 17.81, 18.05, 18.13, 18.40 and 18.54 (heavy, leathery); from 18.35 the whole page creases; 18.7-20.8 leaves and stems pulled off (stitches popping, then a rush)
 - 18.75-20.25 the pull has his cape: robe flapping hard; at 18.75, 19.25, 19.75 he slips: heel scrapes, the Compass creaks
+- 18.5 the Compass is stabbed into the floor (one hit); 19.75 his right hand is torn off
+- 20.5 he lands (cloth, two feet); 20.75 he pulls the Compass out (small scrape); 21.5 his hand rises (silent)
 - 20.375 the pull lets go: the noise falls away, only the wonder is heard until 22.3 (wide, still, slowly growing)
 - 22.28-22.87 everything swells to white
 
@@ -86,10 +99,12 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - In the wide shot 9.5-12.6 he is about a sixth of the frame high: his leaning after the pen is a detail.
 - The painted print and the drawn light are still two hands.
 - The ink lines on the buckled page slide a little while the page trembles (19.5-20.5).
+- The floor of the tower is torn from 16.95 on; the card for later scenes (`tower.png`) has a whole floor.
 - `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost.
 - Numerals stay (director: numbers may stay). 
 - While the great circle is drawn (about 9-11 s) the long rod still disappears behind the drum of the tower.
 - 18.4-19.0 (whole page in view) and 9.5-12.6 he is small; the poses read there only as an outline.
 - The border repeats its leaves; the page kit is shared and Act 1 borders hold only leaves.
 
-MOVED: nothing. All events are at the old times; new are only the small circle at 5.25-5.875 and the lean at 12.375.
+Before round 1 nothing had moved; new then were the small circle at 5.25-5.875 and the lean at 12.375.
+MOVED: 17.375 -> 16.95, he is thrown back (at 17.375 there is a second, smaller blow). All other events are at the old times.

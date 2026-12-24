@@ -1796,6 +1796,30 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s15/0601_q_s15.jpg)
 
+**06:04  s09.** s09: final version 10
+
+[watch the clip](s09/0604_final.mp4)
+
+**06:04  s16.** Scene 16: the bar of the Compass closes the ring, its points rise like a crown
+
+![](s16/0604_lie4.jpg)
+
+**06:04  s09.** Scene 9: the circle leaves the picture, the point pierces the page
+
+![](s09/0604_q_s09.jpg)
+
+**06:05  s09.** The burst now carries through the cut: the floor is torn, the rips run over the parapet into the sky
+
+![](s09/0605_hero.jpg)
+
+**06:06  s16.** s16: final version 13
+
+[watch the clip](s16/0606_final.mp4)
+
+**06:06  s16.** Scene 16: the Compass clicks into the ring
+
+![](s16/0606_q_s16c.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

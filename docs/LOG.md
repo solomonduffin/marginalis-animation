@@ -177,3 +177,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:01** Picture lock moved from 06:30 to 06:45. New workflow peaks.js: one repair each for s04 s05 s07 s10 s11 s12 s13 s15 s17 (the moments the second critics named), then blind new against old.
 
 **06:02** Credits refreshed: 259 sources, all licences fit CC BY-NC-SA. s15 final 06:00 checked: black shadow gone.
+
+**06:04** s09 final 06:04 watched: finished. s16: the blind comparison brought back the version with the letter A; its reason (ring does not close) was right, so now the Compass sits hinge down and its bar closes the ring; final rendering.
+
+**06:07** s16 final 06:06 watched: the Compass closes the ring. Finished, copy in out/versions/s16_crown.

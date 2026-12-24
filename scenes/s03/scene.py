@@ -223,7 +223,7 @@ def paint(S,t,T0=None):
     fool(S,t,n,g,dk,gx,gy,900,1200)
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
-    row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(300,'f_low',175,1)))
+    row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200+240*smooth(prog(t,8.72,9.36)),'f_low',185,1)))      # the last bush makes room for the camera
     fool(S,t,n,g,dk,gx,gy,300,900)
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope8',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     for gx_,fl in((0,False),(-2246,True))[:2 if t<2.6 else 1]: pc('g_blades8',gx_,1050-1000*(1-1186/(1276*1.55)),300,1000*1186/(1276*1.55),flip=fl,sh=0,gk=1.25,br=.78,lx=0,sx=1.3)      # drawn grass on the very same slope
@@ -236,7 +236,7 @@ def paint(S,t,T0=None):
     for a,b,z,h,ro,fl in LAMPS[:1]: X,Y,k=at(a,b,z); pc('p_lamp2',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=.06,br=.78,sh=.5,gk=.6,sat=.88); pc('g_tuss0',X,Y+16/k,z-5,44/k,br=.95)
     fool(S,t,n,g,dk,gx,gy)
     if t<8.9: pc('g_fringe',STAND-28,YG+25,-6,66,br=.92,sh=0,hz=0,gk=.8,op_=max(0,1-max(0,t-8.6)/.3))      # a few blades stand before his feet
-    if BROW-1<=n<OVER: w_=way(n); r_=F/(F+w_[2]); [pc('g_fringe',w_[0]*r_+o_,w_[1]*r_+7,w_[2]-3,h_,br=.62,sh=0,hz=.10,gk=.35,flip=f_) for o_,h_,f_ in((-28,25,False),(34,22,True),(70,24,False))]      # his soles stand in the grass of the brow
+    if BROW-1<=n<OVER: w_=way(n); r_=F/(F+w_[2]); [pc('g_fringe',w_[0]*r_+o_,w_[1]*r_+10,w_[2]-3,h_,br=.80,sh=0,hz=.10,gk=.35,flip=f_) for o_,h_,f_ in((-30,38,False),(30,34,True),(72,36,False))]      # his soles stand in the grass of the brow
     row(-60,540,((770,'g_tuss2',330,1),(-880,'g_tuss1',380,0),(470,'g_tuss0',150,0)))
     row(-120,585,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
     pc('p_blue',560,520,-110,130,flip=True)
@@ -294,12 +294,8 @@ def raytex(S,v):
         s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; al=a[...,3].astype(np.float32)/255; Y,X=np.mgrid[0:N,0:N]; r=np.hypot(X-N/2,Y-N/2)/(N/2); al*=np.clip(1.05-r,0,1)**1.1*np.clip((r-.085)/.09,0,1); o=np.dstack([np.full((N,N,3),255,np.uint8),(al*255).astype(np.uint8)]); S.tex(o,key=('rays',v))
     return S._texs[('rays',v)]
 def beast(c,kind,shut):
-    '''whose eyes they are: a dark head in the dark, with ears, brow and muzzle, drawn with short strokes of the pen'''
-    r=np.random.default_rng(dict(owl=3,cat=17,dog=31,sly=47)[kind]); H=dict(owl=[(-39,-14),(-37,-40),(-22,-29),(0,-32),(22,-29),(37,-40),(39,-14),(41,6),(26,20),(0,23),(-26,20),(-41,6)],cat=[(-38,-10),(-38,-46),(-20,-26),(0,-28),(20,-26),(38,-46),(38,-10),(36,8),(18,19),(0,23),(-18,19),(-36,8)],dog=[(-34,-20),(-20,-28),(0,-30),(20,-28),(34,-20),(47,-6),(44,18),(35,7),(17,20),(0,24),(-17,20),(-35,7),(-44,18),(-47,-6)],sly=[(-40,-8),(-44,-32),(-24,-20),(0,-21),(24,-20),(44,-32),(40,-8),(27,8),(10,21),(0,24),(-10,21),(-27,8)])[kind]
-    P=skia.Path(); n=len(H); mid=lambda a,b:((a[0]+b[0])/2,(a[1]+b[1])/2); P.moveTo(*mid(H[-1],H[0])); [P.quadTo(*H[i],*mid(H[i],H[(i+1)%n])) for i in range(n)]; P.close(); c.drawPath(P,skia.Paint(Color=skia.Color(7,21,25,205),AntiAlias=True)); ln=lambda x,y,X,Y,w,col:c.drawLine(x,y,X,Y,skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)); fur=(74,104,90,150); pale=(118,138,108,170)
-    for i in range(n):
-        a,b=H[i],H[(i+1)%n]
-        for t in np.arange(.08,1,.17): x,y=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t; x,y=x*.93,y*.90; k=3.5+3*r.uniform(); nn=math.hypot(x,y)+1e-6; ln(x,y,x+x/nn*k+r.normal()*.8,y+y/nn*k+1.2,.9,fur)
+    '''whose eyes they are: a hint of brow and muzzle, a few short strokes of the pen in the dark'''
+    ln=lambda x,y,X,Y,w,col:c.drawLine(x,y,X,Y,skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)); fur=pale=(96,122,100,92)
     for s in(-1,1):
         for j in range(5): u=j/4; ln(s*(7+24*u),-13-5*math.sin(u*3)+(4 if kind in('cat','sly') else 0)*(1-u),s*(11+25*u),-17-5*math.sin(u*3),1.2,pale)      # brow
         if kind=='owl': [ln(s*(20+15*math.cos(u)),15*math.sin(u),s*(20+19*math.cos(u)),19*math.sin(u),.9,fur) for u in np.arange(-.9,3.6,.4)]
@@ -329,7 +325,7 @@ def eyes(S,t,n,g,dk):
         if n<4+int(rnd('open',i)*9) or n>45+go: continue
         shut=(SHUT<=n<AWAY) or n==45+go or (not trick and (b==0 or (b==3 and i%3==0))); pop=1.26 if n==AWAY else 1.14 if AWAY<n<40 else 1.
         tx,ty=(GX,GY) if 39<=n<56 else (-318,170); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4); far=z>2600
-        S.points([[x,y]],[[(120 if shut else 150)*s,(56 if shut else 84)*s]],(.004,.022,.028,.30),z=z)
+        S.points([[x,y]],[[(120 if shut else 150)*s,(56 if shut else 84)*s]],(.004,.022,.028,.36 if shut else .62),z=z)
         S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05*pop,z=z,bright=(1.12 if not shut else .72)*dk*(.86 if far else 1.),flat=(.05 if not shut else .22)+.10*far,flatcol=MIST)
 def byhand(a,seed,shut):
     '''drawn by a pen, not by a compass: the line wobbles, the paint is thin, streaky and a little dirty'''
@@ -340,7 +336,7 @@ def byhand(a,seed,shut):
 def eyetex(S,kind,shut,q,lx,ly):
     k=('eye',kind,shut,0 if shut else q)
     if k not in S._texs:
-        a=np.zeros((300,320,4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(160,225); c.scale(3,3); beast(c,kind,shut); eye(c,kind,shut,lx,ly); s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; a=np.ascontiguousarray(a)
+        a=np.zeros((300,320,4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(160,150); c.scale(3,3); beast(c,kind,shut); eye(c,kind,shut,lx,ly); s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; a=np.ascontiguousarray(a)
         if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: a=a[...,[2,1,0,3]].copy()
         al=a[...,3:4].astype(np.float32); a=np.concatenate([np.where(al>0,np.clip(a[...,:3]*255./np.maximum(al,1),0,255),0),al],-1).astype(np.uint8); S.tex(byhand(a,(dict(owl=3,cat=17,dog=31,sly=47)[kind]+q),shut),key=k)
     return S._texs[k]

@@ -10,11 +10,14 @@ from kit.puppet import mat
 from kit.hands import fists          # his new closed hands: put on once, here; scene 18 must not do it again to this puppet
 import moves as dm
 GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
-HARE=4.125,4.375,5.125; OFF=4.375                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
+HARE=4.125,4.375,5.125; OFF=4.125                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
 FLARE=0.                                             # the violet beams are out (the director, 05:25): small cut-paper gold rays in both scenes; s18 takes them over with its next render. FLARE=1: the beams of old up to t=0, gone by .5
 def pink(t): return FLARE*(1-smooth(max(0.,min(1.,t/.5))))
 TB=(330.,950.,620.,1290.)                            # the box of the snail's trail on the page
-TRAIL=[(388,982),(420,1000),(470,1030),(492,1066),(462,1104),(412,1134),(398,1170),(430,1206),(462,1236),(474,1282)]
+TRAIL=[(386,1002),(410,1032),(438,1072),(464,1120),(486,1172),(504,1220),(518,1262),(530,1300)]          # the way of the snail: from where it sat to the foot of the page
+LIP=1240.; ROUND=200.          # the edge of the leaf, and how round it goes over it (page units)
+WAY=[(4.125,0.),(4.25,10.),(4.375,24.),(4.5,42.),(4.625,64.),(4.75,92.),(4.875,122.),(5.,150.),(5.125,176.),(5.25,200.),(5.375,216.),(5.5,222.),(5.625,250.),(5.75,322.),(5.875,436.),(6.,580.),(6.125,760.)]          # how far: slow, over the lip, a moment on the edge, then its own weight takes it
+TURN=[(4.125,10.),(4.25,22.),(4.375,34.),(4.5,45.),(4.625,54.),(4.75,60.),(5.,66.),(5.5,70.),(5.75,74.)]
 def trail(n=200):
     """u 0..1 and points: from the last pinhole over the foot of the page and off its edge"""
     P=np.array(TRAIL,float); q=[P[0]*2-P[1],*P,P[-1]*2-P[-2]]; o=[]
@@ -24,6 +27,23 @@ def trail(n=200):
 HX,HY=385.,979.                                      # the last pinhole
 IX,IY=95.,692.                                        # the initial
 def by(x): return 1022-20*np.sin((np.asarray(x,float)+500)/330.)+.000045*(np.asarray(x,float))**2      # the branch
+CROSS="""
+uniform sampler2D SN; uniform vec3 C; uniform float LIP; uniform float RO; uniform float LK;
+vec2 toS(vec2 P){ vec2 q=(P-C.xy)*C.z/540.; return vec2(q.x*R.y/R.x,-q.y)*.5+.5; }
+float hgt(vec2 s){ float a=0.; for(int i=0;i<4;i++){ a+=textureLod(SN,s,3.2+float(i)*1.05+log2(C.z*R.y/1080.*.75)).a; } a*=.25; vec4 c=textureLod(SN,s,2.2); float l=dot(c.rgb,vec3(.3,.6,.1)); return sqrt(clamp(a,0.,1.))+.10*l; }
+vec4 image(vec2 p){ vec2 P=C.xy+vec2(p.x,-p.y)*540./C.z; float wob=3.*sin(P.x*.021)+2.*sin(P.x*.057+1.); float y=P.y-LIP-wob; if(y<-90.) return vec4(0.);
+ float k=clamp(y/RO,0.,1.); float ph=asin(k); float d=y<0.?y:RO*ph; float persp=1.-.10*(1.-cos(ph)); vec2 Q=vec2(520.+(P.x-520.)/persp,LIP+wob+d); if(y>RO) return vec4(0.);
+ vec2 s=toS(Q); vec4 c=texture(SN,s); float a=c.a; vec3 col=c.rgb/max(a,.01); float flesh=smoothstep(-70.,18.,y);
+ // roundness from the drawing's own outline
+ float e=5.; float hx=hgt(toS(Q+vec2(e,0.)))-hgt(toS(Q-vec2(e,0.))), hy=hgt(toS(Q+vec2(0.,e)))-hgt(toS(Q-vec2(0.,e))); vec3 n=normalize(vec3(-hx*3.4,hy*3.4,1.)); float grain=fbm(Q*.09)-fbm(Q*.09+vec2(.35,.2)); n=normalize(n+vec3(grain*.35,grain*.25,0.));
+ float cs=cos(ph),sn=sin(ph); n=vec3(n.x,n.y*cs-n.z*sn,n.y*sn+n.z*cs);
+ vec3 l=normalize(vec3(-.62,.52,.58)); vec3 h=normalize(l+vec3(0.,0.,1.)); float df=clamp(dot(n,l)*.85+.15,0.,1.); float sp=pow(max(dot(n,h),0.),46.); float sp2=pow(max(dot(n,normalize(vec3(-.25,.75,.6))),0.),14.); float rim=pow(1.-max(n.z,0.),2.5);
+ vec3 base=pow(max(col,0.),vec3(2.2)); float g=dot(base,vec3(.3,.6,.1)); base=mix(vec3(g),base,1.25)*1.25;
+ vec3 L=base*(vec3(1.,.74,.46)*df*1.9+vec3(.16,.13,.12))+vec3(1.,.80,.52)*(sp*.85+sp2*.10)+base*vec3(1.,.55,.28)*rim*.5; L*=mix(1.,.10,smoothstep(.70,1.,k)); vec3 o=pow(1.-exp(-L*1.5*LK),vec3(1./2.2));
+ float edge=smoothstep(.35,.9,a); float al=edge*flesh*(1.-smoothstep(.96,1.,k));
+ // its shadow on the foot of the book and the wood
+ float sh=textureLod(SN,toS(Q+vec2(-26.,-30.)),4.6).a*.62*smoothstep(-4.,24.,y)*(1.-k); float A=al+sh*(1.-al); return vec4(o*al/max(A,.001),A); }
+"""
 class Margin:
     def __init__(s,S):
         s.S=S; s.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png'); s.ray=[S.tex(f'assets/cut/s19/ray{i}.png') for i in range(3)]
@@ -57,7 +77,7 @@ class Margin:
         if p<OFF: s.rays(p,lk*(1-k_)); hole(S,HX,HY,15,t,.12,light=(1.-.07*k_,.86+.03*k_,.55+.45*k_) if lk>.05 else None,seed=3,power=max(.05,lk*(.35+.65*k_)))
         else: s.trail(p,t)
         s.lk=lk
-        if p<OFF+.75: s._snail(p,t)
+        if p<OFF+2.: s._snail(p,t)
         s._fool(p,t); return lk
     def rays(s,p,lk):
         """cut-paper gold round the last pinhole: ten leaves, long and short, that twitch from pose to pose and go in when the light is squeezed out"""
@@ -68,17 +88,27 @@ class Margin:
             s.S.sprite(s.ray[j%3],HX+19*math.cos(r),HY+19*math.sin(r),h=L,rot=a+90,anchor=(.5,.97),shadow=.32,shadow_off=(2,4),shadow_blur=4,glint=.7,bright=1.12)
     def trail(s,p,t):
         """where the snail sat: a thin shining trail over the foot of the page and off its edge"""
-        S=s.S; x0,y0,x1,y1=TB; S.sprite('assets/cut/s19/trail.png',x0,y0,w=x1-x0,anchor=(0,0)); u,P=trail(120); g=np.exp(-((u-((t*.42)%1.5-.2))/.07)**2)+.55*np.exp(-((u*7+t*.5)%1-.5)**2/.01); S.points(P+[-2.5,-1.5],7.,np.stack([np.full(120,1.25),np.full(120,1.15),np.full(120,.95),.60*g],1),blend='add')
+        S=s.S; x0,y0,x1,y1=TB; w=float(np.interp(p,*zip(*WAY))); u,P=trail(120); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); v=1. if w>=L else (float(np.interp(w/L,u,P[:,1]))-y0)/(y1-y0)          # only where it has been
+        if v>.02: S.sprite('assets/cut/s19/trail.png',x0,y0,w=x1-x0,anchor=(0,0),crop=(0,0,1,v))
+        g=(np.exp(-((u-((t*.42)%1.5-.2))/.07)**2)+.55*np.exp(-((u*7+t*.5)%1-.5)**2/.01))*(P[:,1]<y0+v*(y1-y0)); S.points(P+[-2.5,-1.5],7.,np.stack([np.full(120,1.25),np.full(120,1.15),np.full(120,.95),.60*g],1),blend='add')
+    def cross(s,t,C,light=1.):
+        """the snail goes over the edge of the leaf: what is past the lip is no longer paper but wet, round flesh; it bends down with the edge and goes into the dark. Drawn over the candlelit page; C: page point in the middle of the picture, and the scale"""
+        S=s.S; p=step(t)
+        if not OFF<=p<OFF+2.: return
+        with S.group(keep=True) as g: s._snail(p,t,sh=0.)
+        g['tex'].build_mipmaps(); f=g['tex'].filter; g['tex'].filter=(9987,9729); S.shader(CROSS,dict(SN=g['tex'],C=(float(C[0]),float(C[1]),float(C[2])),LIP=LIP,RO=ROUND,LK=float(light))); g['tex'].filter=f
     def snailx(s,p):
         x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=5; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
-    def _snail(s,p,t,only=False):
+    def _snail(s,p,t,only=False,sh=1.):
         S=s.S; x=s.snailx(p); H=208; mv=GO<=p<SIT; rate=5/(SIT-GO)
         pose=dm.snail_crawl(p-GO,rate) if mv else dict(neck=(2*math.sin(p*1.7),0,0),eyeL=6*math.sin(p*2.1),eyeR=-5*math.sin(p*1.6+1),feelL=10*math.sin(p*3),feelR=-9*math.sin(p*2.6))
         if p>=SIT: k=pick(p,[(0,0.),(SIT+.125,-.35),(SIT+.25,.5),(SIT+.375,1.),(DARK,.75),(DARK+.25,.45)]); pose=dict(shell=(0,0,46*max(0,k)),foot=(0,0,0,1.02+.03*k,1-.10*k),neck=(-4*k,0,20*max(0,k)),eyeL=-8*k,eyeR=9*k)
         face=pick(p,[(0,'happy'),(GO,'calm'),(2.4,'blink'),(2.525,'calm'),(SIT+.25,'asleep'),(DARK+.25,'us'),(DARK+.75,'happy')])
-        y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40,shadow_off=(4,7),shadow_blur=9,rim=.35)
-        if p>=OFF:          # his work is done: down over the foot of the page and away (nobody looks; the trail tells it)
-            q=p-OFF; pose=dm.snail_crawl(q,3.); x+=190*q; y+=330*q; rt+=min(52,150*q); face='happy'
+        y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40*sh,shadow_off=(4,7),shadow_blur=9,rim=.35*sh)
+        if p>=OFF:          # its work is done: it turns, crawls to the foot of the page and over the edge, out of the book (cross())
+            w=float(np.interp(p,*zip(*WAY))); u,P=trail(200); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); x,y=[float(np.interp(min(w/L,1.),u,P[:,i])) for i in(0,1)]; y+=18*(1-min(1.,w/80)); d_=max(0.,w-L); x+=.32*d_; y+=.947*d_; rt=float(np.interp(p,*zip(*TURN)))
+            q=p-OFF; pose=dm.snail_crawl(q,2.); tee=5.3<p<5.6; pose=dict(pose,eyeL=pick(p,[(0,pose['eyeL']),(5.375,-16),(5.625,10)]),eyeR=pick(p,[(0,pose['eyeR']),(5.375,17),(5.625,-10)])); face=pick(p,[(0,'happy'),(4.875,'calm'),(5.25,'shock'),(5.5,'us'),(5.75,'shock')])
+        if GO<=p<SIT or OFF<=p<5.4: a['parts_fx']=dict(foot=dict(wave=(16.,430.,-p*2*math.pi*(rate if p<SIT else 2.),0),wave_pin='top'))          # the foot ripples
         M=s.snail.draw(x,y,H,t=t,pose=pose,face=face,flip=True,seed=1,rot=rt,**a)
         n=pick(p,[(0,5),(.375,6)]); SP=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
         for i in range(min(n,len(SP))): q=SP[i]; S.sprite_m(s.dab[i%4],M['shell']@mat(q[0],q[1],i*47,.62,.62,130,130),opacity=.96)

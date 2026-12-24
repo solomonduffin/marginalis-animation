@@ -114,7 +114,8 @@ TOUCH=21.125
 def tau(t): return ramp(t,TOUCH,23.95,-.05,1.16,lambda u:u**.92)
 ON=next(i/8 for i in range(8*24,8*26) if tau(i/8)>1.02)
 def lapstick(p): return pick(p,HUGS)
-HUGS=[(21.125,(908,1672,-11)),(21.25,(948,1652,-9)),(21.375,(960,1650,-10)),(21.5,(962,1650,-10)),(ON+.25,(964,1650,-12)),(HAIL-.25,(968,1650,-12)),(HAIL,(972,1650,-12.4))]          # upright against him, its cheek on his; it gets its old place again when he looks up
+HUGA=21.375; FREE=HAIL+.75          # between these he holds it with the two arms that are drawn for this hug (build_peak.py); the stick keeps its place in them
+HUGS=[(21.125,(908,1672,-11)),(21.25,(948,1652,-9)),(21.375,(960,1650,-10)),(21.5,(962,1650,-10)),(FREE,(972,1650,-12.4))]          # upright against him, its cheek on his; it gets its old place again when he looks up
 CURL=[(21.375,-5),(21.5,-10),(21.75,-13),(22.25,-15.5),(22.5,-16.5),(22.875,-13.5),(23.125,-11.),(23.375,-8.5),(23.625,-10.5),(23.875,-9.),(24.125,-8.),(24.375,-6.)]
 def curl(p):
     """how far his back rounds over the little one (degrees at the neck): the squeeze, a breath, a slow rock, and then the laughter shakes it"""
@@ -133,6 +134,7 @@ def grip(q,p,arm,d):
     cx,cy,ro=lapstick(p); a=math.radians(ro); M=_F.solve('emb',q,p); _F.reach(q,p,arm,_F.pt(M,'emb','torso',cx+d*math.sin(a),cy-d*math.cos(a)),ro+math.degrees(math.atan2(M['torso'][1,0],M['torso'][0,0])))
 def at(q,p,fr,xy): return _F.pt(_F.solve('emb',q,p),'emb',fr,*xy)
 WRAP=[(21.25,(500,30)),(21.375,(540,-10)),(21.5,(556,-30)),(22.25,(570,-40)),(22.875,(556,-32)),(25.75,(540,-20))]          # where the open hand lies: how far up the stick, how far past it
+STROKE=[(21.375,0),(22.375,-5),(22.5,-10),(22.625,-13),(22.75,-6),(22.875,0),(23.125,-5),(23.25,-11),(23.375,-13),(23.5,-6),(23.625,0)]
 LIFT=.375; LETGO=.625          # from LEAVE: the stick stands; the open hand closes again, on the thread
 GRIP=270.; CARRYRO=(-15,-15,-7)
 def carry(p):
@@ -194,6 +196,8 @@ def fool(p,t):
         if p>=25.875: e=pick(p,[(25.875,'wide'),(26.375,'fwd'),(26.75,'down')]); b=pick(p,[(25.875,'up'),(26.875,'calm')]); m=pick(p,[(25.875,'o'),(26.375,'smile'),(26.75,'flat')])
         o['swap']=dict(eyes=e,brows=b,mouth=m)
         # the arms last, when chest and seat are known. On his knees the hands stay where they are while he leans; everything else goes with the chest (card pixels)
+        if HUGA<=p<FREE:          # the hug: two whole arms, drawn round the stick; they go with the chest. Its thumb strokes the little one
+            near_=p<HAIL; o['arms']=('hugL','hugF','flank')+(('hugR','hugT') if near_ else ('armR','foreRo')); q['hugT']=pick(p,STROKE)
         if L=='hug': grip(q,p,'foreL',pick(p,[(21.,128),(HAIL+.75,200),(HAIL+.875,GRIP)]))
         elif p<18.625 or 19.125<=p<20.25: _F.reach(q,p,'foreLo',at(q,p,'seat',(612,1846)))
         else: _F.reach(q,p,'foreLo',at(q,p,'torso',pick(p,[(18.625,(310,1290)),(18.75,(236,1392)),(18.875,(258,1366)),(19.,(232,1398)),(20.25,(236,1300)),(20.375,(262,1010)),(20.5,(256,850)),(20.625,(248,836)),(20.75,(262,960)),(20.875,(330,1150)),(21.,(470,1330))])))

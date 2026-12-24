@@ -6,7 +6,7 @@ import numpy as np
 from moves import stride,flap,bow,look,tailwave,Screenfold
 from form import Form,AX
 from world import World
-import skia
+import skia,fall
 DUR=25.
 A='assets/cut/s12/'; PL='assets/plates/s12/'
 STOP,TURN,RISE=10.25,12.0,13.375    # they have all come; his circle runs over them, from 12.0 on, and they turn to blank paper; it rises
@@ -19,12 +19,12 @@ def setup(S):
     v,e='out/scenes/s11.mp4',PL+'end11.png' # the last picture of s11 is always the newest one
     if os.path.getmtime(v)>os.path.getmtime(e): import subprocess; subprocess.run([sys.executable,os.path.join(H_,'last11.py')],check=False)
     S.tail=[q for q in (f'out/handover/s11_tail/{i:02d}.jpg' for i in range(18)) if os.path.exists(q)]; S.tail=S.tail if len(S.tail)==18 and os.path.getmtime(S.tail[0])>os.path.getmtime(v)-900 else []; [S.tex(q) for q in S.tail]
-    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso','hips','shinL','shinR')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso','hips','shinL','shinR')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png')
+    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso','hips','shinL','shinR')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso','hips','shinL','shinR')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png'); S.stw=dict(xy=np.concatenate([S.st['xy']+np.array([3134.*i,2050.*j]) for i in(-1,0,1) for j in(-1,0,1)]),**{k:np.tile(S.st[k],9) for k in('sz','ph','ro')})
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 HA,HB=18.375,20.0                   # the third time close to him: the robe falls, he is a small man in blue and tan
-HC,HD=21.625,22.375                 # the fourth time: he steps back, shocked, and his heel goes over the broken edge
+HC,HD=21.625,22.625                 # the fourth time: he steps back, shocked, his heel goes over the broken edge, and he hangs at the tipping point for three poses
 close=lambda t: HA<=t<HB or HC<=t<HD
-LIFT0=22.375                        # his feet leave the floor: he falls upwards, into the night
+LIFT0=22.625                        # the cut: he is in the air and falls into the night (fall.py)
 def RT(t): return lerp(235,1250,prog(t,FB,13.0)**1.3)                  # radius of his circle while it runs outwards
 def tturn(x,y):
     """the pose at which the circle passes this place"""
@@ -192,7 +192,9 @@ BACKSTEP=[(21.75,dict(root=(4,-3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,fore
  (21.875,dict(root=(-3,-14,5,1.01,.98),torso=8,head=(-12,0,6),armL=66,foreLo=52,armR=-44,foreR=-40,h_compass=70,crest=10,legL=-20,shinL=6,legR=16,shinR=-20)),              # a step back, towards us
  (22.0,dict(root=(-5,-27,13,1.01,.98),torso=10,head=(-16,0,8),armL=74,foreLo=62,armR=-62,foreR=-50,h_compass=60,crest=-6,legL=-16,shinL=20,legR=20,shinR=-6)),               # another
  (22.125,dict(root=(-13,-43,26),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
- (22.25,dict(root=(-34,-50,25),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
+ (22.25,dict(root=(-34,-50,25),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26)),                # he goes
+ (22.375,dict(root=(-31,-50,25),torso=-15,head=(-15,0,8),armL=112,foreLo=46,armR=-168,foreR=-24,h_compass=44,crest=-14,legL=-70,shinL=-2,legR=-10,shinR=28)),                 # the tipping point: his arms go round once more
+ (22.5,dict(root=(-37,-51,26),torso=-9,head=(-6,0,5),armL=164,foreLo=2,armR=-126,foreR=2,h_compass=20,crest=-42,legL=-66,shinL=-22,legR=-5,shinR=22))]                        # no use
 def behind(S,p):
     """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
     back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))
@@ -218,8 +220,6 @@ def tower(S,t,p):
         q,P,face,sw=behind(S,p)
     if 'openL' in sh: q.setdefault('foreLo',q.get('foreL',0))
     up=dx=0
-    if p>=LIFT0:                                              # he falls upwards, feet first, as he comes into the next scene
-        P=S.fool; fo['tint']=(1.12,1.10,1.06); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,-78),(22.5,-116),(22.75,-150),(23.0,-168),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,62),(22.5,190),(22.75,352),(23.0,478),(23.25,601),(23.5,644),(23.75,600),(24.0,470)],ease=lambda u:u); dx=keys(p,[(LIFT0,46),(22.5,26),(22.75,4),(23.0,0),(23.25,5),(23.6,14)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.625,('wonder',{}))])
     if p>=21.75: heap(S,t,p)
     M=P.draw(TX+dx,TY+24-up,FH,t=t,pose=add(q,dangle(min(p,17.5) if p<RB else p,amp=1. if p<12.5 else .3)),face=face,swap=sw,show=sh,flip=turn,seed=5,z=ZT,shadow=.4,rim=.4,parts_fx=pf,jitter=0 if TURN<p<13 or 17.5<=p<HA else .6,**fo); S.tip=P.point(M,'h_compass',*TIP)
     if p>=RB and p<21.75: heap(S,t,p)                          # it lies round his feet; when he steps back he steps over it
@@ -250,14 +250,14 @@ def circle(S,t,p):
         ring(S,RC[0],RC[1],RT(t),1.,0,w=6.,emit=.35)
 # ---------------------------------------------------------------- the Universal Form (smooth 24; it has its own calm camera)
 K0=.272; HY=190.; IN0,IN1=22.1,25.0; MEND=19.6; HX_,HY_=70.4,109.1 # an open place of pure night at the Form's own left side, where the heart is
-def near(t): return smoother(prog(t,IN0,IN1+.05))
+def near(t): return smoother(prog(t,IN0,IN1+.05)) if t<HD else fall.near(t,smoother(prog(t,IN0,IN1+.05)))
 FZ,FY0=2.15,62.
 def formcam(S,main,t):
     """it is far away and huge: when we stand close to him it is only twice as large, and when we draw back it comes into the picture whole"""
     w=math.log(main[3]/.985)/math.log(2.95/.985); z=FZ**w; v=(1/z-1)/(1/FZ-1); S.camera(1.27*main[0],FY0*v,0,z)
 def form(S,t):
     if t<RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else 13,145,0,main[3]/.985); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else 13,145,0,main[3]/.985) if t<HD else S.camera(*fall.cam(t),0,M); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
     F=S.form; rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
     dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.90*(1-smooth(prog(t,15.5,17.2))),flatcol=(.085,.145,.29)) # it comes out of the blue, and clears as it rises above him
     if g<1:
@@ -270,7 +270,7 @@ def form(S,t):
     F.body(0,Y,k,**veil,bright=1.06,sat=1.05,shadow=.5*al,shadow_off=(0,10),shadow_blur=24)
     if M>1.02: F.part('breast',0,Y-F.YH*k,k,bright=1.06,sat=1.05,opacity=smooth(prog(M,1.02,1.4)))
     if M<7: F.heads(0,Y,k,lambda r:smoother(prog(t,14.2+(3-r)*.22,16.6+(3-r)*.28)),dict(**veil,shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
-    dk=smooth(prog(t,16.6,18.2))*(1-smooth(prog(u,.05,.35)))
+    dk=smooth(prog(t,16.6,18.2))*(1-smooth(prog(u,.05,.35)))*(t<HD)
     if dk>0: S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-96,-120,192,240),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(0.045,.032,.055,.70),ImageFilter=skia.ImageFilters.Blur(52,52))),key='dark',x=2,y=150,w=620,h=660,opacity=dk) # a quiet dark place in the breast, right behind him
     # the stars inside: the strands are night from the start, the very stars of the next scene kindle between them
     n=1.; st=.72*smooth(prog(t,15.2,17.2))+.28*smooth(prog(t,19.9,21.6))
@@ -280,27 +280,21 @@ def form(S,t):
             F.part('hair',0,Y-F.YH*k,k,opacity=n)
             if g>0: S.draw2d(flat_lapis,key='lapis',screen=True,opacity=g)
             stars(S,t,math.exp(math.log(5.)*(u-1))*(3.3 if close(t) else 1.),st)
-    if M<7: X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,img='w_R0',p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
+    if M<(7 if t<HD else 15): X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,img='w_R0',p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
     S.camera(*main)
 def flat_lapis(c): import skia; c.drawColor(skia.Color4f(.063,.122,.361,1.))
 def stars(S,t,z,a):
     """what s13 draws on its first frame, seen from further away"""
-    d=S.st; xy=d['xy']*z; T=t-25.; tw=(.78+.32*np.sin(T*1.7+d['ph'])*np.sin(T*.63+d['ph']*3))*a; sz=d['sz']*z**.7; m=(np.abs(xy[:,0])<1000)&(np.abs(xy[:,1])<570); xy,tw,sz,ro=xy[m],tw[m],sz[m],d['ro'][m]
+    d=S.st if t<HD or t>24.75 else S.stw; xy=d['xy']*z+(0. if t<HD else np.array([0.,fall.star_off(t)])); T=t-25.; tw=(.78+.32*np.sin(T*1.7+d['ph'])*np.sin(T*.63+d['ph']*3))*a; sz=d['sz']*z**.7; m=(np.abs(xy[:,0])<1000)&(np.abs(xy[:,1])<570); xy,tw,sz,ro=xy[m],tw[m],sz[m],d['ro'][m]
     k=S.cam[3]; w=(xy/k)+np.array([S.cam[0],S.cam[1]]); s=1/k # drawn through the Form's camera, so give stage sizes
     S.points(w,sz*2.6*s,np.stack([.9*tw,.62*tw,.22*tw,.16+0*tw],1),blend='add'); S.points(w,sz*.42*s,np.stack([1.5*tw,1.15*tw,.6*tw,a+0*tw],1)); S.points(w,sz*1.9*s,np.stack([1.7*tw,1.32*tw,.70*tw,a+0*tw],1),rot=ro,img=S.star)
-JUMP=22.375
-LEAP=[(22.375,118,446,440,-10),(22.5,24,368,346,-20),(22.625,-14,364,318,-14),(22.75,-34,364,304,-8),(23.0,-58,362,290,4),(23.25,-52,356,282,10),(23.5,-34,420,282,5),(23.75,-20,730,300,0)] # time, middle on the screen x y, height in pixels, tilt
-def onstage(p,sx,sy,z):
-    """the place on the stage, at depth z, that is seen at (sx,sy) at the pose p; and the scale there"""
-    x,y,zm=camera(p); f=1600/(1600+z-czoom(p)); k=zm*f/F_(z); return (sx+x*f*zm)/k,(sy+y*f*zm)/k,k
+JUMP=22.625
 def marotte(S,t,p):
     """the only one, with the Fool, who keeps its colours; it looks at the Fool, not at the sky"""
     if p<7.5: return
     k=min(p,STOP); x=keys(k,[(7.5,1000),(10.25,118)],ease=lambda u:u); hop=abs(math.sin((k-7.)*math.pi*1.6)); go=p<STOP
     q=dict(root=(6*math.sin((k-7.)*math.pi*3.2) if go else 0,0,-hop*26 if go else 0),head=(4*math.sin(k*9) if go else pick(p,[(10.25,14),(12.5,-7),(13.5,7),(14.25,16)])),crest=6*math.sin(k*9) if go else 12)
     tn=night(t,.35)
-    if p>=JUMP: # it leaps out of the crowd and follows his path, a third of a second behind him; first near and large, then with him before the night
-        sx,sy,hp,r=[keys(p,[(a[0],a[i]) for a in LEAP],ease=lambda u:u) for i in(1,2,3,4)]; X,Y,k=onstage(p,sx,sy+hp*.5,ZT); S.mar.draw(X,Y,hp/k,t=t,pose=dict(root=(r,0,0),head=-r*.5+6*math.sin(p*9),crest=-14,earL=16,earR=-12),face='shock' if p<22.75 else 'wonder',z=ZT,seed=9,shadow=.4,rim=.4,tint=(1.10,1.06,1.02),jitter=.6); return
     if p>=JUMP-.25: q['root']=(4,0,34,1.03,.93); tn=(1.05,1.02,1.) # it crouches
     S.mar.draw(x,YC+170,470,t=t,pose=q,face=pick(p,[(7.5,'worry'),(10.25,'curious'),(12.5,'shock'),(13.5,'wonder'),(17.0,'sad'),(18.75,'wonder'),(21.875,'shock')]),z=ZC+6,seed=9,flip=False,shadow=.4,rim=.4,tint=tn,jitter=0 if 12.25<p<14.2 else .6)
 # ----------------------------------------------------------------
@@ -318,9 +312,10 @@ def roll(c,r):
     P=skia.Paint(AntiAlias=True,Color=skia.Color(90,70,52,90),StrokeWidth=1.2,Style=skia.Paint.kStroke_Style)
     for i,u in enumerate((-.72,-.35,.2,.6)): c.drawLine(r*u,-560,r*u+2*math.sin(i*3),560,P)
 SILK=(1.03,.95,.80)
-def czoom(t): return 0. if t<HD else ramp(t,22.0,24.1,0,900,ease_in)
 def draw(S,t):
-    p=step(t); x,y,zm=camera(t); cz=czoom(t); S.camera(x,y,cz,zm); S.W._dt=None; S.W.t0,S.W.radius,S.W.centre=FB,RT,RC
+    if t>=HD: # he falls: nothing but the Form, him, and the Marotte
+        S.camera(0,0,0,1); form(S,t); S.cam=[0.,0.,0.,1.,0.]; fall.draw(S,t); w=smooth(prog(t,24.0,24.4)); S.post.update(bloom=lerp(.4,.45,w),paper=lerp(.5,.42+.08*(25-t),w),vig=lerp(.34,.30,w)); return
+    p=step(t); x,y,zm=camera(t); cz=0.; S.camera(x,y,cz,zm); S.W._dt=None; S.W.t0,S.W.radius,S.W.centre=FB,RT,RC
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=SILK); c=smooth(prog(zm,1.4,1.9))
     if c>0 and t<9: S.sprite(PL+'silk.jpg',-380,60,w=1180,z=880,tint=SILK,opacity=c)
     if GA<=t<17. or FA<=t<FB: S.sprite(PL+'silk.jpg',-135,-60,w=1520,z=880,tint=SILK)
@@ -329,7 +324,6 @@ def draw(S,t):
     if t<11: far_ones(S,t,p)
     if t<17.7: S.W.japan_near(t,p); foldpage(S,t,p); S.W.ethiopia(t,p)
     form(S,t)
-    if t>24.2: S.cam=[0.,0.,0.,1.,0.]; S.post.update(bloom=.45,paper=.42+.08*(25-t),vig=.30); return
     tower(S,t,p); tierA(S,t,p); nearest(S,t,p)
     dusk_town(S,t)
     tierB(S,t,p); flyers(S,t,p); tierC(S,t,p); marotte(S,t,p); rabbits(S,t,p); circle(S,t,p)

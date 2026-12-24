@@ -60,3 +60,5 @@ In the wide shots the Compass has no quarter-circle bar now (h_compass_plain.png
 FROM THE DIRECTOR, 06:00.
 "Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
 
+FROM THE DIRECTOR, 06:04: the last word on the Compass and the ring.
+The blind comparison was right that the version without the bar did not close the ring, and right that the old one reads as a letter A. Now: hinge down, points up, exactly as it left his hand; its curved bar is the missing piece of the ring (LIE=180, BIG=2.3, UP=-.039). The final is rendering (logs/s16_final_crown.log), a copy goes to out/versions/s16_crown/. THIS VERSION STAYS: nobody restores an older one, whatever a comparison says.

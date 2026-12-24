@@ -10,8 +10,9 @@ DUR=16.5; P='assets/plates/s11/'; C='assets/cut/s11/'; K='assets/cut/cast/'; sin
 import importlib.util as _u
 def _mod(n,f): s=_u.spec_from_file_location(n,os.path.join(R_,f)); m=_u.module_from_spec(s); s.loader.exec_module(m); return m
 vm=_mod('s11_vil','scenes/t_villagers/moves.py'); hh=_mod('s11_hh','scenes/t_heavenhell/moves.py')
-CUT0,CUT1=12.75,14.75      # the insert: the Fool on his tower
+CUT0,CUT1=12.75,15.375      # the insert: the Fool on his tower; he himself pulls the sun down
 TW=[(0,.5),(5.5,6.),(6.25,7.),(6.625,7.375),(6.6251,7.625),(10.5,11.5),(11.75,12.9),(12.75,13.25)]
+_RR=[0.]
 T2=[(14.75,13.3),(15.125,13.7),(16.5,16.75),(17.5,19.1)]      # after the insert: first half a second in which only the Marotte moves, then the evening
 def TT(t):
     if t<CUT1 and t>=CUT0: return 14.
@@ -30,7 +31,7 @@ def setup(S):
     for f in('easel_back','easel_A','easel_B','pcity','bushA','bushB','splat','eye_white','eye_pup','eye_shut','eye_lid'): S.tex(C+f+'.png')
 FLOW=['orangeflower','bell5','redflower','bell4','orangeflower','bell9']
 # ------------------------------------------------ light and camera
-def dusk(t): return ramp(t,13.7,15.7)
+def dusk(t): return ramp(t,13.7,15.7) if _RR[0]<CUT1 else max(ramp(t,13.7,15.7),lerp(.50,1.,smooth(clamp((_RR[0]-CUT1)/.60))))      # after the insert the sky is orange already
 def gz(y): return lerp(300,-150,clamp((y-215)/330,-.3,1.4))       # the ground is a plane: how deep a foot at height y stands
 WA,WA2=(58,-112,1.22),(64,-120,1.26)      # the shot in which he gives the order: nearer to him, the open sky round his head
 CAM=[(0,(-440,142,1.42)),(1.1,(-440,142,1.42)),(1.875,(-470,168,1.74)),(3.0,(-462,166,1.84)),(3.75,(-386,72,1.55)),(4.35,(-384,62,1.55)),(5.15,(-545,-140,1.88)),(7.5,(-574,-158,2.04)),(7.95,(-574,-158,2.06)),(8.6,(570,154,1.66)),(12.0,(580,163,1.90)),(12.72,WA),(13.25,WA2),(13.251,(-70,26,1.10)),(13.9,(-78,26,1.11)),(16.75,(0,0,1.)),(17,(0,0,1.))]
@@ -68,6 +69,9 @@ def ftower(S,p,x,y,k,z,fx,ffx,pose,face,flip,hf=1.30,**fk):
     """the one tower of the film (s09): floor centre at pixel (567,267) of 1134x2148; his feet near (450,300)"""
     q=k*660/1134; S.sprite(TWR,x,y,h=2148*q,anchor=(.5,267/2148),z=z,**fx); X,Y=x-60*q,y+46*q
     if z<100: S.points([[X+14*q,Y-6*q],[X+6*q,Y-4*q]],[[330*q,44*q],[190*q,26*q]],[(.10,.03,.02,.45),(.08,.02,.02,.55)],z=z)
+    if CUT1<=p<PULL:      # he still has it by the Compass
+        n=int((step(p)-CUT1)*8+1e-6); ps=dict(root=((3,5,7,7)[min(3,n)],0,0),torso=(-2,3,6,8)[min(3,n)],head=(-4,2,6,8)[min(3,n)],crest=(-10,-4,6,10)[min(3,n)],armR=-10,foreR=-8); sx,sy,_,_=sunpos(step(p)); a,b=unproj(S,sx,sy,z)
+        return pull(S,X,Y,480*k*hf,step(p),z,ps,'power',{'mouth':'smirk'},None,(a,b),{**ffx,**fk},gold=True)
     return S.fool.draw(X,Y,480*k*hf,t=p,z=z,flip=flip,seed=2,pose=pose,face=face,show=('robe','crown','compass','openL'),sleeves='front',**{**ffx,**fk})
 def far_pose(R):
     """R: the scene's own second. He waves the Compass at the town; after the insert he has turned away"""
@@ -76,9 +80,8 @@ def far_pose(R):
         if n<0: return dict(low,root=(-1,0,0),head=-5,armL=52,foreLo=-96),'smug',True
         if n<2: return dict(low,root=(-6,0,0),torso=-6,head=-(10,13)[n],crest=-10,armL=(150,168)[n],foreLo=(20,26)[n],),'angry',True
         i=n-2; a=(112,100,96,90,84,78,74,72)[min(7,i)]; return dict(low,root=((8,6,5,5,4,4,4,4)[min(7,i)],0,0),torso=(8,6)[min(1,i)],head=(9,6,5,6,3,5,3,4)[min(7,i)],crest=(18,8)[min(1,i)],armL=a,foreLo=(-8,2)[min(1,i)]),'angry',True
-    if R<15.625: return dict(root=(-2,0,0),torso=-3,head=-4,armR=-72,foreR=-42,h_compass=(-69,0,0,1.3,1.3),armL=14,foreLo=4),'power',True      # as he was at the end of the insert
     if R<CUT1: q=(R*1.1)%1; w=18*sin(2*pi*q); return dict(root=(3*sin(2*pi*q),0,0),armR=-72+.4*w,foreR=-42+.4*w,h_compass=(-69-.8*w,0,0,1.5,1.5),armL=104,foreLo=24+1.6*w,head=-6),'delight',True
-    return dict(torso=7,head=15,crest=20,armR=-12,foreR=-10,h_compass=(15,0,0,1.4,1.4),armL=9,foreLo=4),'sad',R<15.625
+    return dict(torso=7,head=15,crest=20,armR=-12,foreR=-10,h_compass=(15,0,0,1.4,1.4),armL=9,foreLo=4),'sad',False
 def babel(S,t):
     """the Fool's tower, round, the red wheel on top, him with crown and Compass, and the tear still open beside him"""
     if t<8.25: return      # behind the tilt up the wall there is only sky
@@ -93,11 +96,13 @@ def babel(S,t):
         S.layer(h,tint=(1-.30*d,1-.52*d,1-.42*d))
     ftower(S,R,x,y,k_,3000,f,dict(flat=lerp(.05,.52,d),flatcol=(lerp(.46,.12,d),lerp(.60,.01,d),lerp(.78,.02,d))),add(dangle(R,1.3,1.5),q),fc,fp)
 def sunrise(S,t):
-    p=step(t); u=prog(p,14.,16.); 
-    if p<14: return
-    e=1-(1-u)**2.4; x=-330*(1-e); y=-60+470*(1-e)-26*sin(min(1,u*1.12)*pi)*(u>.7); k=dusk(t)
-    S.shader(GLOW,dict(c=(x/540,-y/540),r=220/540,k=.85*k*e),blend='add')
-    S.sprite(P+'sun.png',x,y,w=456,rot=-300*(1-e),screen=True,emit=.10)
+    """he goes on pulling: the sun sinks beside him, along the line of his arm, to its place behind the roofs (0,-60)"""
+    R=S.R_
+    if R<CUT1: return
+    x,y,w,e=sunpos(step(R)); k=dusk(t)
+    S.shader(GLOW,dict(c=(x/540,-y/540),r=w/456*220/540,k=.85*k*lerp(.8,1.,e)),blend='add')
+    S.sprite(P+'sun.png',x,y,w=w,rot=-70*(1-e),screen=True,emit=.10)
+def sunpos(p): q=clamp((p-15.25)/.875); e=1-(1-q)**1.7; return -40*(1-e),-60-420*(1-e),lerp(230,456,e),e
 def ground(S,t):
     d=dusk(t); ys=np.linspace(212,820,9); q=np.array([[S.project(x,y,gz(y)) for x in np.linspace(-1720,1720,9)] for y in ys]); tn=tuple(lerp(a,b,d) for a,b in((1.,.86),(1.,.24),(1.,.15))); xx=np.linspace(-1,1,9)[None]*1.8; yy=np.linspace(0,1,9)[:,None]
     S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))
@@ -439,8 +444,10 @@ HEADK=1.0      # one pixel of his body is one pixel of the picture
 LID=(1.,1.,1.,1.,.82,.56,.30)      # the lids of the last house, pose by pose; then they are shut
 def insert(S,R):
     """12.75-14.75. Head and shoulders of the Fool, crown on. LOOK AT ME: the open hand, the mouth wide. The last house with open eyes looks at him, and slowly, slowly shuts them. His mouth closes, he waits, his face falls; he shuts his eyes; and when he opens them they are gold, and the Compass is up."""
-    u=R-CUT0; p=step(R); v=step(u); n=int(v*8+1e-6); cpu=getattr(S,'cpu',0); gold=n>=12; pu=smooth(clamp(u/2.)); S.camera(10*pu,-14*pu,60*pu,1.+.05*pu); S.post.update(vig=.36,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+    u=R-CUT0; p=step(R); v=step(u); n=int(v*8+1e-6); cpu=getattr(S,'cpu',0); gold=n>=12; dk=DK[max(0,min(8,n-12))]; pu=smooth(clamp(u/2.)); S.camera(10*pu,-14*pu,60*pu,1.+.05*pu); S.post.update(vig=.36,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     S.sprite(P+'sky_day.png',120,-110,w=2700,z=2600)
+    if dk>0: S.sprite(P+'sky_dusk.png',120,-110,w=2700,z=2600,opacity=min(1,dk*1.15))
+    if n<16: litsun(S,n,p)
     if not cpu:
         if S.w10 is None: S.w10=_mod('s11_w10','scenes/s10/world.py')
         with S.group(keep=True) as g: S.w10.rift(S,-960,-470,470,side=1.)
@@ -456,6 +463,7 @@ def insert(S,R):
         else: S.sprite(C+'eye_shut.png',X,Y+4*(not new),w=w*(1.2 if new else 1.05),sy=.85 if new else 1.,z=60)
     S.sprite(C+'bushB.png',330,720,w=430,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3); S.sprite(C+'bushA.png',900,740,w=520,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3)
     # him
+    if n>=13: grab(S,R,p,n,dk); return
     sw=None; hc=lambda a:(a,0,0,1.,1.); up=dict(armR=-22,foreR=-128,h_compass=hc(-24)); low=dict(armR=-18,foreR=-96,h_compass=hc(-30)); down=dict(armR=-16,foreR=-24,h_compass=hc(-10))
     if n<4: ps=dict(up,root=((0,0,0),(2,14,-10),(0,4,-2),(1,8,-4))[n],torso=(4,-3,-1,-2)[n],head=(6,-9,-6,-8)[n],crest=(10,-16,-8,-10)[n],armL=(10,26,17,21)[n],foreLo=(96,134,132,133)[n]); fc='angry'; sw={'mouth':('flat','o','o','o')[n],'eyes':'wide'}      # LOOK AT ME
     elif n<7: i=n-4; ps=dict(up if i<1 else low,torso=(-2,0,1)[i],head=(-5,-3,0)[i],crest=(-2,4,8)[i],armL=(20,18,15)[i],foreLo=(122,106,82)[i]); fc=('shock','worry','worry')[i]; sw={'eyes':'left','mouth':('o','flat','flat')[i]}      # they are shutting. Really?
@@ -467,6 +475,56 @@ def insert(S,R):
     ps=add(dangle(R,1.0,1.5),{k_:v_ for k_,v_ in ps.items() if not isinstance(v_,tuple)},{k_:v_ for k_,v_ in ps.items() if isinstance(v_,tuple)})
     H=3130*HEADK; cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2      # the Compass behind the robe, so that its arc does not lie on his chest
     S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0) if gold else {}),**ll); cz['z']=z0
+# the evening is his work: 14.375-15.375. He changes the Compass over to the other hand, below the picture; it comes up, open, round the sun; shuts; and pulls it down
+SUNX,SUNY,SUNR=188.,-372.,88.; PULL=15.875; LEG=2664.
+DK=(0,0,0,0,.16,.26,.50,.74,.92)
+#        14.25 .375  .5   .625  .75  .875  15.0 15.125 15.25
+SUND=(0,   0,   0,   0,    0,  -14,  200,  500,  880)      # how far the sun has been pulled down
+TIPD=(0,   0,  520, -6,    0,  -14,  200,  500,  880)      # the points of the Compass
+HALF=(0,   0,  15., 16.,  6.9, 6.7,  6.7,  6.7,  6.7)      # half the angle between its legs
+def unproj(S,sx,sy,z=0):
+    o=S.project(0,0,z); a=S.project(1,0,z); b=S.project(0,1,z); k=a[0]-o[0]; q=b[1]-o[1]; return (sx-o[0])/k,(sy-o[1])/q
+def litsun(S,n,p,red=0.):
+    """the sun he made in scene 5, small; when the Compass shuts on it the rays go out and the face falls asleep"""
+    i=max(0,n-12); d=SUND[min(8,i)]; x,y=SUNX+d*.02,SUNY+d; held=i>=4; f=dict(screen=True,z=0); fl=dict(flat=.72*red,flatcol=(.86,.12,.04))
+    if not held: q=int(p*4)%2; S.sprite('assets/cut/s05/sun2_rays.png',x,y,scale=SUNR/660*.94,rot=11.25*q,shadow=.25,shadow_blur=6,shadow_off=(3,6),**f)
+    S.sprite('assets/cut/s05/'+('sun2_asleep.png' if i>=5 else 'sun2_awake.png'),x,y,w=2*SUNR,sx=(.90,.93)[i%2] if held else 1.,sy=1.05 if held else 1.,edge=.85,shadow=.3,shadow_blur=8,shadow_off=(4,8),emit=.12,**{**f,**fl})
+def compass_up(S,hx,hy,ax,half,L,z,screen,**fx):
+    """the Compass, hinge at (hx,hy), pointing along ax (degrees, 0 = up, clockwise), half the angle between the legs"""
+    from kit.puppet import mat
+    k=L/LEG; d='assets/cut/fool/compass/'; A=mat(hx,hy,180+ax-18.7+half,k,k,871,52); B=mat(hx,hy,180+ax+19.-half,k,k,78,-52); J=mat(hx,hy,ax,k,k,144,129)
+    for f,M in(('legA',A),('legB',B),('joint',J)): S.sprite_m(d+f+'.png',M,z=z,screen=screen,**fx)
+def aim(P,x,y,H,ps,t,tx,ty,g,flip=True,**k):
+    """the two angles of his left arm that bring the fist to (tx,ty)"""
+    a,b=g; pv=P.parts['handL']['pivot']
+    def e(a,b): M=P.solve(x,y,H,{**ps,'armL':a,'foreL':b},flip,t=t,seed=2); q=P.point(M,'handL',*pv); return np.array([q[0]-tx,q[1]-ty])/H
+    for _ in range(14):
+        f=e(a,b); J=np.stack([(e(a+.5,b)-f)/.5,(e(a,b+.5)-f)/.5],1); d=np.linalg.solve(J.T@J+1e-9*np.eye(2),-J.T@f); a+=float(np.clip(d[0],-25,25)); b+=float(np.clip(d[1],-25,25))
+    return a,b
+def pull(S,x,y,H,p,z,ps,face,sw,fist,sun,fx,gold=False,comp=None,mid=None,guess=(-20,-60),hand=0.):
+    """he holds the Compass in his left fist. fist: where; comp(M): draws the Compass between sleeve and fingers. Far away (fist None) the arm simply points at the sun"""
+    P_=S.fool
+    if fist is None:
+        M=P_.solve(x,y,H,ps,True,t=p,seed=2); a=P_.point(M,'armL',*P_.parts['armL']['pivot']); dx,dy=sun[0]-a[0],sun[1]-a[1]; l=math.hypot(dx,dy); r_=.150*H; fist=(a[0]+dx/l*r_,a[1]+dy/l*r_); an=math.degrees(math.atan2(dx,-dy)); comp=lambda M,q:compass_up(S,q[0]-dx/l*.02*H,q[1]-dy/l*.02*H,an,14.,.36*H,z,False,**fx)
+    a,b=aim(P_,x,y,H,ps,p,*fist,guess); ps={**ps,'armL':a,'foreL':b,'handL':hand}
+    M=P_.draw(x,y,H,t=p,z=z,flip=True,seed=2,pose=ps,face=face,swap=sw,show=('robe','crown'),hide=('handL',),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0) if gold else {}),**fx)
+    q=P_.point(M,'handL',*P_.parts['handL']['pivot']); comp(M,q); S.sprite_m(os.path.join(P_.dir,P_.parts['handL']['img']),M['handL'],z=z,**{'edge':getattr(S,'edge',0.),**fx}); return M
+EVE='''uniform vec2 c; uniform float d;
+vec4 image(vec2 p){ float l=length((p-c)*vec2(.8,1.)); float n=.12*(fbm(p*2.)-.5); float a=smoothstep(2.1,.25,l+n); vec3 m=mix(vec3(.40,.17,.22),vec3(1.12,.66,.42),a); return vec4(mix(vec3(1.),m,d),1.); }'''
+def grab(S,R,p,n,dk):
+    i=n-12; ll=dict(shadow=.42,shadow_blur=16,shadow_off=(10,14),rim=.3); H=3130*HEADK; hc=lambda a:(a,0,0,1.,1.); dg=dangle(R,1.0,1.5)
+    if i==1:      # he looks up at the sun; the Compass goes down
+        ps=add(dg,dict(torso=-3,head=-8,crest=-10,armR=-14,foreR=-10,armL=6,foreLo=6),dict(h_compass=hc(-6))); cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2
+        S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face='power',swap={'mouth':'smirk'},show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0)),**ll); cz['z']=z0; return
+    L=770.; tx,ty=SUNX+SUND[i]*.02,SUNY+TIPD[i]; ax=6.; h=HALF[i]; l=L*cos(math.radians(h)); hx,hy=tx-l*sin(math.radians(ax)),ty+l*cos(math.radians(ax)); fx_,fy_=hx+46*sin(math.radians(ax)),hy-46*cos(math.radians(ax))
+    ps=add(dg,dict(torso=(-2,-4,-4,-6,3,7,8)[i-2],head=(-7,-10,-7,-10,2,8,3)[i-2],crest=(-8,-14,-6,-16,14,20,4)[i-2],armR=-10,foreR=-6),dict(root=(0,0,(0,-6,-4,-12,10,24,20)[i-2])))
+    sw={'mouth':('smirk','smirk','flat','flat','mad','mad','grin')[i-2]}
+    def comp(M,q):
+        if i>=4: litsun(S,n,p,dk)
+        compass_up(S,hx,hy,ax,h,L,0,True,edge=.85,**{**ll,'shadow_blur':10,'shadow_off':(7,10)})
+    pull(S,FGX,FGY,H,p,0,ps,'power',sw,unproj(S,fx_,fy_),None,ll,gold=True,comp=comp)
+    if dk>0:
+        c=(tx/540,-(SUNY+SUND[i])/540); S.shader(EVE,dict(c=c,d=dk),blend='mul'); S.shader(GLOW,dict(c=c,r=SUNR/540*1.3,k=.55*dk),blend='add')
 FGX,FGY=-300,2650
 # ------------------------------------------------ birds put up by the sun
 def _bird(up):
@@ -492,7 +550,7 @@ VSH=1400.      # the contract with s10: the spiral centre slides left in a strai
 def shell(S,R):
     if VSH*R<3300: dm.shell_fill(S,3600,x=-VSH*R,screen=True,edge=.85,shadow=.55 if R>.01 else 0,shadow_blur=40,shadow_off=(34,20))
 def draw(S,t):
-    S.R_=R=t
+    S.R_=R=t; _RR[0]=R
     if CUT0<=R<CUT1: insert(S,R); return
     t=TT(R); S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(R,.05,1.2); d=dusk(t); S.post.update(vig=.34*v,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     _PN[:]=[t,_step(TT(_step(R)))] if R>=CUT1 else [None,None]

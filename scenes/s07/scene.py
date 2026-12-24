@@ -28,7 +28,7 @@ FALL=[(16.70,YC),(17.10,YC+110),(17.34,YC+520),(17.52,YC+610),(17.74,-3830),(18.
 def vel(t): return (camy(t+.02)-camy(t-.02))/.04
 def camera(t):
     """at the top it goes in to the two faces, the Fool and the Marotte, and stays there until the hand is open"""
-    z=keys(t,[(0,1.),(9.6,1.),(12.0,1.),(12.7,1.52),(13.2,1.60),(14.4,2.0),(15.1,2.18),(15.3,2.14),(15.75,2.04),(16.2,1.96),(16.62,1.96),(17.2,1.10),(17.5,1.),(19,1.)]); x=keys(t,[(0,0),(12.0,0),(12.7,62),(13.2,72),(14.4,92),(15.65,84),(16.2,188),(16.62,192),(17.4,0),(19,0)]); dy=keys(t,[(0,0),(12.0,0),(12.7,-96),(13.2,-88),(13.7,-80),(14.4,-128),(15.3,-116),(16.05,-98),(16.62,-94),(17.3,0),(19,0)]); return x,camy(t)+dy,z
+    z=keys(t,[(0,1.),(9.6,1.),(12.0,1.),(12.7,1.52),(13.2,1.60),(14.4,2.0),(15.1,2.18),(15.3,2.14),(15.75,2.04),(16.2,1.96),(16.70,1.98),(17.22,1.10),(17.5,1.),(19,1.)]); x=keys(t,[(0,0),(12.0,0),(12.7,62),(13.2,72),(14.4,92),(15.65,84),(16.2,188),(16.70,192),(17.4,0),(19,0)]); dy=keys(t,[(0,0),(12.0,0),(12.7,-96),(13.2,-88),(13.7,-80),(14.4,-128),(15.3,-116),(16.05,-98),(16.70,-94),(17.3,0),(19,0)]); return x,camy(t)+dy,z
 BLUR='''uniform sampler2D tx; uniform float L; uniform float jit;
 vec4 image(vec2 p){ vec2 uv=vec2(p.x*R.y/R.x,p.y)*.5+.5; vec4 a=vec4(0); float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; float w=0.; for(int i=0;i<56;i++){ float s=(float(i)+.5+j)/56.-.5; vec4 c=texture(tx,vec2(uv.x,clamp(uv.y+s*L,.001,.999))); a+=c; w+=1.; } a/=w; return vec4(a.rgb/max(a.a,1e-4),a.a); }'''
 TORN='''uniform sampler2D tx; uniform float e;
@@ -41,7 +41,7 @@ def setup(S):
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand','drop'): setattr(S,'t_'+n,t(C+n+'.png'))
     S.t_train=t(C+'train_r2.png'); S.arms=json.load(open(C+'king2/arms.json')); [t(C+'king2/'+v['img']) for v in S.arms.values()]; [t(C+'king2/'+v['img'][:-4]+'_c.png') for v in S.arms.values()]; S.t_open=t(C+'king2/open_r2.png'); S.t_cushion=t(C+'cushion.png'); S.t_stone=t(CA+'wrk_hod/load.png'); S.t_grip=S.t_gripL=t(C+'king2/fist_r2.png'); S.t_hedge=t(C+'hedge_soft.png'); S.veil=t(PL+'veil_r1.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank=dict(blue=t(PL+'bank_blue.png'),red=t(PL+'bank_red_r1.png'),gold=t(PL+'bank_gold_r1.png')); S.t_basketman=t(C+'basketman_r2.png'); S.t_throne=t(C+'throne_r1.png'); S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood'); S.lady=P('vil_pilgrim')
-    S.king=Puppet(S,C+'king2'); S.comp=Puppet(S,C+'compass_r2'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marA=Puppet(S,C+'marotte_aged'); [t(C+'king2/'+n) for n in WRI.values()]; S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
+    S.let={k:t(C+f'king2/let_{k}.png') for k in 'abcd'}; S.king=Puppet(S,C+'king2'); S.comp=Puppet(S,C+'compass_r2'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marA=Puppet(S,C+'marotte_aged'); [t(C+'king2/'+n) for n in WRI.values()]; S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10,edge=.85)
 SK=.30; SZ=1600/SK-1600
 # ---------- helpers ----------
@@ -276,7 +276,7 @@ def poseF(p):
     return dict(armR=keys(p,A,LIN),foreR=(keys(p,F,LIN),0,0,fs,fs),crest=crest,head=(hd,0,0,-1 if TURN[0]<=p<TURN[1] else 1,1),torso=pick(p,[(0,0),(13.25,-3),(13.375,3),(13.625,7),(14.0,4),(14.25,2),(14.5,4),(SN+.25,2),(SN+.375,-2),(SN+.5,0)]),armL=pick(p,[(0,42),(14.0,38),(14.5,34),(14.625,38),(14.75,34),(14.875,40),(15.0,35),(15.125,42),(15.25,37),(SN,41),(SN+.25,46),(SN+.5,42)]),foreL=pick(p,[(0,-206),(13.0,-203),(14.0,-197),(14.5,-197),(SN,-197),(SN+.25,-203),(SN+.5,-206)]))
 TURN=(12.875,SN+.375)
 def faceF(p): return pick(p,[(0,'blank'),(12.75,'blink'),(12.875,'shock'),(13.25,'curious'),(13.5,'wonder'),(14.0,'delight'),(14.25,'calm'),(14.5,'happy'),(14.75,'sad'),(15.0,'cry'),(SN,'blank')])
-def swapF(p): return pick(p,[(0,None),(12.875,dict(eyes='fwd')),(13.125,None),(13.25,dict(eyes='left')),(13.5,None),(14.25,dict(eyes='half',mouth='smile')),(14.5,None),(14.75,dict(eyes='left',brows='sad',mouth='flat')),(15.0,dict(eyes='asleep',brows='sad',mouth='smile')),(SN,dict(eyes='gold',brows='sad',mouth='smile')),(SN+.125,dict(eyes='goldwide',brows='sad',mouth='flat')),(SN+.25,dict(eyes='goldwide',brows='flat',mouth='flat')),(SN+.5,None)])
+def swapF(p): return pick(p,[(0,None),(12.875,dict(eyes='fwd')),(13.125,None),(13.25,dict(eyes='left')),(13.5,None),(14.25,dict(eyes='half',mouth='smile')),(14.5,None),(14.75,dict(eyes='left',brows='sad',mouth='flat')),(15.0,dict(eyes='asleep',brows='sad',mouth='smile')),(SN-.125,dict(eyes='right',brows='up',mouth='smile')),(SN,dict(eyes='onegold',brows='sad',mouth='wobble')),(SN+.125,dict(eyes='gold',brows='sad',mouth='wobble')),(SN+.25,dict(eyes='goldwide',brows='flat',mouth='flat')),(SN+.5,None)])
 # the Marotte in his hand: laughing (14.5 to 15.375), puzzled (six poses), horrified (from 16.125, and all the way down)
 def faceM(p): return pick(p,[(0,dict(eyes='wide',brows='up',mouth='laugh')),(14.25,dict(eyes='orig',brows='orig',mouth='smile')),(14.5,dict(eyes='happy',brows='up',mouth='smile')),(14.875,dict(eyes='happy',brows='up',mouth='laugh')),(SN+.125,dict(eyes='closed',brows='flat',mouth='smile')),(SN+.25,dict(eyes='left',brows='one',mouth='flat')),(15.875,dict(eyes='left',brows='sad',mouth='wobble')),(16.125,dict(eyes='down',brows='up',mouth='o')),(16.25,dict(eyes='tiny',brows='wild',mouth='o'))])
 def poseM(p):
@@ -323,7 +323,7 @@ def top(S,t,falling=False):
     S.sprite(S.t_train,0,y,w=860,anchor=(.5,0),wave=(6,520,p*2.4,1),wave_pin='top',shadow=.55,shadow_off=(8,12),shadow_blur=22,edge=.7)
     AR=('armL','foreL','armR','foreR','handL','handR'); S.king.draw(-8,fy,H,hide=[k for k in S.king.parts if k not in body],**kw,**{**fx,'shadow':.3})
     M=S.king.solve(-8,fy,H,q,jitter=.35,seed=7,t=t); hf=dict(shadow=.35,shadow_off=(5,8),shadow_blur=10,edge=.85); wf=dict(edge=.85,shadow=.3,shadow_off=(3,5),shadow_blur=6); af=dict(shadow=.5,shadow_off=(7,12),shadow_blur=12); rest=p<13.5
-    if not held: wrist(S,M,'foreR',keys(p,[(13.25,-34),(13.5,0),(OP,0),(OP+.125,-14),(OP+.25,-20)],LIN),13.5<=p,**hf)
+    if loose: wrist(S,M,'foreR',keys(p,[(13.25,-34),(13.5,0)],LIN),13.5<=p,**hf)
     sleeve(S,M,q,'foreR',**af); sleeve(S,M,q,'foreL',**af)
     S.king.draw(-8,fy,H,hide=AR+body,parts_fx={'eyes':dict(emit=lightF(p))} if faceF(p)=='blank' else None,**kw,**fx)
     if SN<=p<SN+.375:                          # the gold of the open Compass falls across his cheek
@@ -336,11 +336,19 @@ def top(S,t,falling=False):
         k=(1 if int(p*8)%2 else -1)*(1 if p>9 else 0); lean=pick(p,[(0,-22+k),(12.0,-24+1.3*k),(12.625,-27+1.3*k),(13.0,-30+1.5*k),(13.375,-31+1.8*k),(13.625,-26),(13.75,-21)]); S.points([[gx,gy]],[[170,30]],(.05,.02,.02,.5)); S.marA.draw(gx,gy,MH,t=t,pose=dict(head=-9+2*k,crest=8*k,earL=6*k,earR=-6*k),face=pick(p,[(0,'worry'),(13.0,'wonder'),(13.5,'delight')]),rot=lean,seed=9,**K)
     if 13.875<=p<TR:
         rot,mp=poseM(p); r=math.radians(rot); H_=mh(p); d=H_*.66; 
-        if held: cx,cyy,GR=grip(S,M,'foreR',rot); S.sprite_m(S.t_grip,GR,**hf); wrist(S,M,'foreR',**wf); sleeve(S,M,q,'foreR','_c')
+        if held: cx,cyy,GR=grip(S,M,'foreR',rot); hd_=S.t_grip; 
+        if held and p>=16.25: hd_=S.let['a']; GR=GR@mat(0,-2*230,0,1,1)
+        if held: S.sprite_m(hd_,GR,**hf); wrist(S,M,'foreR',**wf); sleeve(S,M,q,'foreR','_c')
         else: cx,cyy=HOLD(S)
         S.marA.draw(cx-d*math.sin(r),cyy+d*math.cos(r),H_,t=t,pose=mp,face='calm',swap=faceM(p),rot=rot,seed=9,**{**K,'shadow':.45,'shadow_off':(9,16),'shadow_blur':18})
-        if held: S.sprite_m(S.t_grip,GR,crop=(.36,0,1,1),edge=.85)
+        if held: S.sprite_m(hd_,GR,crop=(.36 if p<16.25 else .27,0,1,1),edge=.85)
+    if p>=OP and not TR<=t<LT: letgo(S,t)
 CH=470.
+LT=17.06                                     # until then the Marotte slides down behind the open hand, so the hand is drawn after it
+def letgo(S,t):
+    """the hand that lets go (bake_peak.py): the forefinger went up at 16.25; OP: two fingers and the thumb; TR: all of them; then wide open, and it stays in the air, empty. Always in front of the staff"""
+    p=step(t); q=add(poseF(p),{k:v*.5 for k,v in dangle(t).items()}); M=S.king.solve(-8,YC+950,1250,q,jitter=.35,seed=7,t=t); rot=pick(p,[(OP,11),(TR,5),(TR+.125,-3),(TR+.25,-6),(TR+.375,-3),(TR+.5,0),(TR+.75,2)]); GR=grip(S,M,'foreR',rot)[2]@mat(0,-2*230,0,1,1)
+    S.sprite_m(S.let[pick(p,[(OP,'b'),(TR,'c'),(TR+.125,'d'),(TR+.5,'c')])],GR,shadow=.45,shadow_off=(7,11),shadow_blur=12,edge=.85); wrist(S,M,'foreR',edge=.85,shadow=.3,shadow_off=(3,5),shadow_blur=6); sleeve(S,M,q,'foreR','_c')
 def CR(p): return pick(p,[(0,-12),(13.0,-14),(14.0,-24),(14.5,-31),(SN,-27),(SN+.125,-24),(SN+.25,-18),(SN+.375,-10),(SN+.5,-12)])
 _H={}
 def HOLD(S):
@@ -373,14 +381,18 @@ def line(S,t):
         p=step(t); g=clamp((p-6.4)*3)*clamp((8.9-p)*3)
         for i in range(5): v=((p*.62+i/5)%1); y=FL[3]+40-900*v; S.sprite(S.goldline,0,y,w=(150-60*v)*(1 if (int(p*8)+i)%2 else .8),sy=.30*(64/(8.)),anchor=(.5,.5),opacity=.85*g*min(1,4*v,4*(1-v)),emit=.9,blend='add')
 ROT={6:17.}
-for _k,_d in enumerate([1,4,12,25,40,48]+[733/13.]*13): ROT[7+_k]=ROT[6+_k]-_d        # 17 - 863 = -126 (mod 360): the pose from which s08 goes on
+for _k,_d in enumerate([1,4,12,25,40,48]+[733/13.]*13): ROT[7+_k]=ROT[6+_k]-_d
+ROT.update({7:16.,8:14.,9:10.,10:1.,11:-24.,12:-66.}); ROT.update({k:-66.+(ROT[20]+66.)*(k-12)/8 for k in range(13,20)})        # upright past the hand, then it turns over; the last five poses as they were: 17 - 863 = -126 (mod 360): the pose from which s08 goes on
 def tumble(S,t):
     """the Marotte in the air: poses at 8, the path smooth. It starts where the hand let go and shrinks to 300 as it falls away from us"""
     p=step(t); k=int(round((p-15.75)*8)); hx,hy=HOLD(S); r0=math.radians(18); M0=mh(TR); xw,yw=hx-M0*.14*math.sin(r0),hy+M0*.14*math.cos(r0); c,cy,z=camera(TR); x0,y0=(xw-c)*z,(yw-cy)*z
     r=ROT[min(max(k,6),25)]; v=clamp((t-TR)/.9); w=(1-smooth(clamp((t-18.1)/.7)))*v
     # gx: where along the stick the point (x,y) lies: its middle, and its face when it comes close at the trumpets
-    x=keys(t,[(TR,x0),(TR+.125,x0+6),(16.9,x0-10),(17.3,430),(17.72,330),(17.92,170),(18.10,150),(18.45,60),(18.75,0),(19,0)]); y=keys(t,[(TR,y0),(TR+.125,y0+34),(TR+.25,y0+150),(16.95,150),(17.35,40),(17.72,-20),(17.92,30),(18.10,20),(18.7,0),(19,0)]); x+=22*math.sin(p*2.9)*w; y+=18*math.sin(p*3.7)*w
-    H=keys(t,[(TR,M0*z),(TR+.125,M0*z*.98),(16.95,1180),(17.35,860),(17.72,900),(17.92,1380),(18.12,1300),(18.45,760),(18.75,420),(18.875,300),(19,300)]); gx=keys(t,[(17.6,.52),(17.88,.80),(18.12,.80),(18.5,.52)]); f=pick(p,[(TR,'shock'),(17.25,'cry'),(17.625,'shock'),(18.25,'worry'),(18.5,'shock')]); a=math.radians(r); d=H*gx; big=p<17.25 or 17.625<=p<18.25
+    x=keys(t,[(TR,x0),(TR+.125,x0+6),(16.9,x0-10),(17.3,560),(17.5,470),(17.72,330),(17.92,170),(18.10,150),(18.45,60),(18.75,0),(19,0)]); y=keys(t,[(TR,y0),(TR+.125,y0+34),(TR+.25,y0+150),(16.95,150),(17.35,40),(17.72,-20),(17.92,30),(18.10,20),(18.7,0),(19,0)]); x+=22*math.sin(p*2.9)*w; y+=18*math.sin(p*3.7)*w
+    H=keys(t,[(TR,M0*camera(TR)[2]),(TR+.125,M0*camera(TR)[2]*.98),(16.95,1180),(17.35,860),(17.72,900),(17.92,1380),(18.12,1300),(18.45,760),(18.75,420),(18.875,300),(19,300)]); gx=keys(t,[(17.6,.52),(17.88,.80),(18.12,.80),(18.5,.52)]); 
+    if t<17.36:                                # first it simply falls in his world, straight down, out from behind the hand and clear of his arm; then the camera catches up with it
+        c,cy,z=camera(t); u=max(0.,t-16.56); b=1-smooth(clamp((t-17.0)/.36)); wx=xw+keys(t,[(TR,0),(TR+.125,4),(17.05,96),(17.4,120)]); wy=yw+2200*u*u; x=x*(1-b)+(wx-c)*z*b; y=y*(1-b)+(wy-cy)*z*b; H=H*(1-b)+M0*z*b
+    f=pick(p,[(TR,'shock'),(17.25,'cry'),(17.625,'shock'),(18.25,'worry'),(18.5,'shock')]); a=math.radians(r); d=H*gx; big=p<17.25 or 17.625<=p<18.25
     (S.marA if p<18.5 else S.mar).draw(x-d*math.sin(a),y+d*math.cos(a),H,t=t,pose=dict(**(dict(mouth=(0,0,14,1.25,1.75),eyes=(0,0,-4,1.18,1.18),brows=(0,0,-16)) if big else {}),head=16*math.sin(k*1.7),crest=24*math.sin(k*2.1),earL=26*math.sin(k*1.3),earR=-26*math.sin(k*1.9),thread=40*math.sin(k*1.1)),face=f,swap=faceM(17.) if big else None,rot=r,seed=9,screen=True,shadow=.5,shadow_off=(10,16),shadow_blur=18,rim=.5)
 def draw(S,t):
     x,cy,z=camera(t); S.camera(x,cy,0,z); v=vel(t) if t>T0 else 0.; up=clamp(-cy/5200)
@@ -407,5 +419,5 @@ def draw(S,t):
         else:
             with S.group(keep=True) as g: paper()
             S.shader(TORN,dict(tx=g['tex'],e=clamp((t+1/48-TS)/.20)))
-    if t>=TR: tumble(S,t)
+    if t>=TR: tumble(S,t); (letgo(S,t) if t<LT else None)
     red=smooth(clamp((-cy-1800)/2200)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),vcol=(L(.42,.32),L(.30,.17),L(.22,.18)),sat=1.03,expo=L(1.,1.06))

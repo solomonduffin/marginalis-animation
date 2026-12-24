@@ -1,7 +1,7 @@
 """s15, the inker: goes over the finished 3D frames with the pen, no GPU, no new 3D. python scenes/s15/ink.py OUTDIR f0 f1 [step [offset]]
 The place of everything is known exactly (geo.py), so: engraved lines on the plain in true perspective, ink contour and hatching on the hanging stones and the far rocks, the people in their own colours with half the pale rim, no black slots in the castle."""
 import sys,os,math; sys.path[:0]=['scenes/s15','.']
-import numpy as np,cv2,skia,geo
+import numpy as np,cv2,skia,geo,lid
 from PIL import Image
 cv2.setNumThreads(3); TAKE=15.; W,H=1920,1080; SRC='out/frames3d/s15_d2/%05d.png'; CL=skia.BlendMode.kDstOut; ro=np.random.default_rng(7)
 SO=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear); INK=np.array([.13,.12,.13],np.float32); SUN=np.array([.811,.507,-.292])
@@ -43,7 +43,7 @@ def ship(k,t):
 def frame(n):
     t=n/24; CF=geo.camF(t); tb=geo.told(t); sh=geo.shot(t); V=geo.paper(t); im=cv2.imread(SRC%n)[...,2::-1]
     if im.shape[:2]!=(H,W): im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC)
-    im=im.astype(np.float32)/255; night=float(geo.ss(tb,15.8,18.9)); dusk=float(geo.ss(tb,15.2,18.9))
+    im=im.astype(np.float32)/255; cutoff=lid.N1<=n<=lid.N2; im=lid.base(im,n) if cutoff else im; night=float(geo.ss(tb,15.8,18.9)); dusk=float(geo.ss(tb,15.2,18.9))
     if night>.97: return im
     c,r,u,f,F=geo.viewc(CF); hy=540+float(F*f[2]/math.hypot(f[0],f[1])); L=[]      # (depth, kind, data)
     for x,y,h,hz_,fl,p in ((-62,150,31,620,0,'p_rock_pale'),(-24,900,74,900,0,'p_rock_blue'),(150,330,19,520,1,'p_rock_pale')):
@@ -55,7 +55,7 @@ def frame(n):
         if q[:,2].min()>1: L.append((float(q[:,2].mean()),'ship',(k,P,q)))
     slots=[]; gone=[]
     if tb>=geo.LN[0]:
-        X=geo.ap(geo.body(tb),V.reshape(-1,3)); lo=X[geo.TR][...,2].min(1)<-.012; q=geo.pxc(X,CF)[geo.TR]; q=q[~lo] if yl_(tb)<-1e4 else q; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
+        X=geo.ap(geo.body(tb),V.reshape(-1,3)); lo=X[geo.TR][...,2].min(1)<-.012; q=geo.pxc(X,CF)[geo.TR]; q=q[~(lo|lid.gone_tris(t)) if cutoff else ~lo] if yl_(tb)<-1e4 else q; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
         if yl<-1e4 and lo.any(): L+=[(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR][lo],-.012,2)) if p[:,2].min()>.3]      # what is under the ground is not seen
         if yl<-1e4:      # the cut edge of the sheet has a thickness
             Mb=geo.body(tb); th=.003+.047*float(geo.ss(tb,7.,8.)); Lo=geo.ap(Mb,V-geo.frames_(V)[2]*th*1.35); Up=X.reshape(V.shape)
@@ -70,7 +70,8 @@ def frame(n):
             if mar and sh!='C': continue
             p=w['tex']%K if walk else w['tex']; k=tex(p,walk); m,d=quadm(M,w['w'],w['h'],w.get('crop',(0,0,1,1)),CF,(k[0].width(),k[0].height()))
             if m is None: old=None; continue
-            if t>=TAKE and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
+            if cutoff and ('castle' in p or w.get('name') in lid.ON and w.get('side',1)>0): continue      # they are on the cap (lid.py)
+            if t>=(15.62 if cutoff else TAKE) and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
             L.append((d-(.25 if walk else .1),'walk' if walk else 'pop',(m,k)))
             if 'castle' in p:
                 e=geo.pxc(np.array([(-w['w']/2,0,0),(-w['w']/2,0,w['h']),(w['w']/2,0,0),(w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3],CF)[:,:2]+[960,540]

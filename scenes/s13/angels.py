@@ -15,7 +15,7 @@ LOOK=[('h_wreath',0,'halo_s','d','skirt_d','d','wing_m',(1.1,1.06,1.)),   # 0: t
 class Angels:
     def __init__(s,S):
         s.S=S; s.P=json.load(open(D+'parts.json')); [S.tex(D+n+'.png') for n in s.P]
-    def part(s,n,M,**fx): p=s.P[n]['piv']; s.S.sprite_m(D+n+'.png',M@T(-p[0],-p[1]),**fx)
+    def part(s,n,M,**fx): p=s.P[n]['piv']; k=s.P[n].get('k'); s.S.sprite_m(D+n+'.png',(M@Z(k) if k else M)@T(-p[0],-p[1]),**fx)
     def base(s,x,y,h,phi): return T(x,y)@R(phi)@Z(h/1400.)
     def arm(s,B,side,tx,ty,kind,hand,bend=1.,lift=0.,fxs={},fxh={},hs=1.,hrot=0.,back=0.,cap=1.16,one=False):
         """side -1 = screen left. (tx,ty) stage point the hand must touch. Returns a list of delayed draws for the hand."""

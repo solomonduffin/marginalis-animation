@@ -70,10 +70,10 @@ def paper(S,t,cam):
     S.sprite(d['strip'],-60,GY-10,w=2700,anchor=(.5,0),tint=tone(0,.90),sat=.9,shadow=.55,shadow_off=(0,-7),shadow_blur=22,rim=.3)
     S.sprite(d['turf'],-420,GY+13,w=1450,anchor=(.5,.5),tint=tone(-300,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6); S.sprite(d['turf'],760,GY+14,w=1300,flip=True,anchor=(.5,.5),tint=tone(700,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6)
     dx,rot=push(t); x=TX+dx
-    if t>=TOUCH-.01: S.sprite(d['hole'],TX+4,GY+9,w=66,sy=.50,anchor=(.5,.5),tint=tone(TX,.62),sat=.8,shadow=0)          # bare earth where the tower stood: it lies under the foot until the tower moves
+    if t>=TOUCH-.01: S.sprite(d['hole'],TX+26,GY+7,w=62,sy=.55,anchor=(.5,.5),tint=tone(TX,.62),sat=.8,shadow=0)          # bare earth where the tower stood: it lies under the foot until the tower moves
     S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.5,shadow_off=(7,6),shadow_blur=11,rim=.42)
     fool(S,d,t,p,tpt(x,rot,455,305),rot,tone(TX,1.06))
-    S.sprite(d['tuft'],x+4,GY-9,w=108,sy=.55,anchor=(.5,0),tint=tone(TX,.92),sat=.85,shadow=0)          # the grass in front of its foot
+    S.sprite(d['tuft'],x-6,GY-10,w=100,sy=.55,anchor=(.5,0),tint=tone(TX,.92),sat=.85,shadow=0)          # the grass in front of its foot
     crowd(S,d,t,p,j,tone,x)
     marotte(S,d,t,p,tone)
 def flock(S,t):

@@ -79,8 +79,8 @@ def brushes():
 def patch():
     # the frame of the pictures: u .06 to .38, v .30 to .64 of the portrait (169 x 231 of its pixels), four times as large
     W_,H_=676,924; im=np.zeros((H_,W_,4),np.float32); X=lambda u:(u-.06)/.32*W_; Y=lambda v:(v-.30)/.34*H_; r=np.random.RandomState(4); k=0
-    # four goes of the brush (scene.py STROKES knows where each one ends): across the heart, back over the top, down over the stem, the leaf. The gold ochre of the portrait's own ground, darker where the red of the poppy is dragged along
-    B=[(1,.432,.088,.312,84,(198,104,38)),(2,.378,.306,.092,88,(204,128,42)),(3,.487,.086,.312,84,(196,122,40)),(3,.530,.306,.094,82,(206,138,48)),(4,.575,.092,.318,80,(200,134,46)),(4,.612,.300,.110,46,(192,128,44))]
+    # three goes of the brush (PLAY in scene.py knows where each one ends): across the heart, back over the top, down over stem and leaf. The gold ochre of the portrait's own ground, darker where the red of the poppy is dragged along
+    B=[(1,.432,.088,.312,84,(198,104,38)),(2,.378,.306,.092,88,(204,128,42)),(3,.487,.086,.312,84,(196,122,40)),(3,.530,.306,.094,82,(206,138,48)),(3,.575,.092,.318,80,(200,134,46)),(3,.612,.300,.110,46,(192,128,44))]
     for j,(k,v,u0,u1,w,col) in enumerate(B):
         sg=np.sign(u1-u0); u0+=r.uniform(-.006,.006); u1+=r.uniform(-.006,.006); q=[(X(u0),Y(v)+10),(X(u0*.66+u1*.34),Y(v)-10+r.uniform(-5,5)),(X(u0*.33+u1*.67),Y(v)-4+r.uniform(-5,5)),(X(u1),Y(v)+7)]
         stroke(im,q,w,col,seed=70+j,alpha=.97,dry=.24,hairs=17,dark=.60,wet=.55,taper=(.05,.10))

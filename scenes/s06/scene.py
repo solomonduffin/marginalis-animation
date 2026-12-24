@@ -10,8 +10,6 @@ YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there
 CUTM,CUT1,CUTP,CUT2=10.25,11.25,15.,16.875
-CUTB=3.125      # one beat is taken out here (24 Dec, 06:00): the trees and the third gold rule now start together. The letting go of the flower has it
-def older(r): return r if r<CUTB-1e-6 else r+B      # film second -> the second before that cut. All numbers in the wide shot and the parade are in this older time
 def clock(r):
     """film second -> the second the later parts were first timed in. Until 6.25 they are the same. All shifts are whole poses."""
     return r if r<6.25 else r+3.125 if r<7.75 else 10.76 if r<8.375 else r+2.5 if r<9.375 else r+1.875 if r<15. else r+.625
@@ -22,7 +20,6 @@ def goldline():      # same light as in scene 7
 def setup(S):
     S.goldline=S.tex(goldline(),'s06gold')
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,K+n+'_rig'))
-    S.painter.parts['torso']['img']=os.path.relpath(C+'painter_torso.png',S.painter.dir).replace('\\','/'); S.tex(C+'painter_torso.png')
     S.comp=Puppet(S,'assets/cut/fool/compass'); S.crowd=Crowd(S,FOLK,seed=5)
     S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
 def ground(S,x,y,w,h=22,k=.40,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
@@ -182,17 +179,18 @@ ACT=[(9,A.CATCH),(10,A.POINT),(11,A.soft(A.POINT,torso=3,head=1,legL=-3,legR=2))
  (13,A.KNEE),(14,A.KNEE2),(15,A.STAMP),(16,A.soft(A.STAMP,torso=4,head=-9)),      # 1.875 stamps; the river jumps
  (17,A.JUDGE),      # leans back and judges it
  (20,A.FENCE),(21,A.soft(A.FENCE,torso=3,head=2,legL=-3,legR=2)),      # 2.5 the fencer
- (30,A.BATD),(31,A.soft(A.BATD,torso=3,head=2,legL=-3,legR=2)),      # film 3.125: one stroke for the trees and the net of lines, held
+ (25,A.BATD),(26,A.soft(A.BATD,torso=3,head=2,legL=-3,legR=2)),      # 3.125 one stroke for all the trees, held
+ (30,A.FIELDS),(31,A.soft(A.FIELDS,torso=3,head=2,legL=-3,legR=2)),      # 3.75 deep, down at the fields
  (35,A.CHEST),(36,A.soft(A.CHEST,torso=5,head=-9)),      # 4.375 compass on the shoulder, chest out
  (39,A.UP),(40,A.SIGN),(41,A.soft(A.SIGN,torso=3,head=-2)),      # 5.0 a signpost
  (45,A.HEELS),(46,HB_),(48,HN_),(49,HU_),      # 5.625 heels together; a glance and a small smug nod to the Marotte behind him
  (75,A.NARROW)]      # 6.25 (75 on the old clock)
 def marotte_hill(S,t,p):
     """she is no paint: she stays exactly where scene 5 leaves her, same place, same size, near to us, while the world behind her is changed; and she does not nod back"""
-    i=int(round(p*8)); f=[q for q in((0,'sad'),(4,'shock'),(8,'curious'),(15,'shock'),(18,'worry'),(30,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
+    i=int(round(p*8)); f=[q for q in((0,'sad'),(4,'shock'),(8,'curious'),(15,'shock'),(18,'worry'),(25,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
     x,y=MARX; FX=dict(flip=True,seed=12,rim=.2,shadow=.40,shadow_blur=9,shadow_off=(5,7)); ground(S,x+6,y+3,120,14,.45)
     if i<4: S.mar.draw(x,y,375,t=15.95+t,pose=dict(root=(4,0,0),head=-7,earL=-6,earR=6,crest=12),face='sad',**FX); return      # scene 5's own last pose
-    b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(4,5,6,7) else 6 if i in(10,20,30,40) else 7; k=(11 if i==15 else 6) if i in(4,15,20,30,40,45) else 0
+    b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(4,5,6,7) else 6 if i in(10,20,30,40) else 7; k=(11 if i==15 else 6) if i in(4,15,20,25,30,40,45) else 0
     S.mar.draw(x,y-k,375,t=t,pose=dict(root=(lean+b,0,0),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b-(14 if i in(4,5,15) else 0),earR=10-4*b+(14 if i in(4,5,15) else 0),crest=-14 if 49<=i<75 else 5*b),face=f,**FX)
 HOLD=6      # frames in which the last picture of scene 5 simply stands
 def cloth(S,r,cap=False):
@@ -225,13 +223,12 @@ def fool_wide(S,t,p):
 def front(p,t0,t1): return clamp((p-t0)/(t1-t0))
 def rules(S,t,p):
     """the gold lines the compass draws; each runs for one beat and arrives on the snap"""
-    t_=t; k0,k1=-.02,60.; pt=lambda X,k:np.array(gp(X,k)[:2]); out=None
-    def run(X,t0,w=9.,fade=.30,far=3,raw=False):
+    k0,k1=-.02,60.; pt=lambda X,k:np.array(gp(X,k)[:2]); out=None
+    def run(X,t0,w=9.,fade=.30,far=3):
         nonlocal out
-        t=S.rr if raw else t_
         if t0<=t<t0+B+fade: u=front(t,t0,t0+B)**.8; a=1-ramp(t,t0+B,t0+B+fade); y=lerp(545,YH+far,u); a0=np.array([X/690*(545-YH),545.]); b0=np.array([X/690*(y-YH),y]); gold(S,a0,b0,w,max(2.2,w*(y-YH)/690),glow=1.7 if u<1 else 2.2,opacity=a); out=b0 if u<1 else out
     run(0,1.25,12)
-    for sg in(1,-1): run(sg*AVX,2.5,9,raw=True)
+    for sg in(1,-1): run(sg*AVX,2.5,9)
     for c in range(-7,9): run((c-.5)*TS,3.75,6,far=30)
     if 3.75<=t<4.675:
         for j,k in enumerate((0,1,2,3,4,5,6,8,10)):
@@ -241,7 +238,7 @@ def rules(S,t,p):
     return out
 RISE={6:1100,7:620,8:210,9:-24}
 def wide(S,t):
-    p=step(t); cx=keys(t,[(.7,-560),(1.35,-60),(1.7,0),(11.25,0)]); zm=1+.0035*max(0,S.rr-1.7); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
+    p=step(t); cx=keys(t,[(.7,-560),(1.35,-60),(1.7,0),(11.25,0)]); zm=1+.0035*max(0,S.rt-1.7); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
     med=t>=CUTM; cy={15:-9.,16:4.}.get(i8,0.)      # the ground shakes when he stamps
     if med: u=(S.rt-7.125)/2.25; cx,cy,zm=lerp(724,690,smooth(u*1.4-.2)),lerp(318,468,smooth(u*1.5-.25)),lerp(2.02,2.62,smooth(u*1.4-.2)); cy+=(-9 if step(S.rt)==7.5 else 4 if step(S.rt)==7.625 else 0)      # closer: only the crooked house
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
@@ -249,7 +246,7 @@ def wide(S,t):
     if t<1.9: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
     if i8<10: S.sprite(P6+'hill2.png',-420,300,scale=.62,anchor=(1,0),flip=True,bright=.8)      # the next hill, until the valley is up
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
-    trees(S,S.rr,step(S.rr),L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
+    trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
     tip2=None; done=False
     for y,f in sorted(L,key=lambda q:q[0]):
         if not done and y>-60: tip2=rules(S,t,p); done=True
@@ -281,7 +278,7 @@ def hatpos(u,h=300):
     i=int(math.floor(u*8+1e-4)); return None if i<-3 else {-3:-h*1.5,-2:-h*.75,-1:-h*.22}.get(i,0),(1.05,.82) if i==0 else (1.,1.)
 # The painter alone, 15 poses (forearm, head, torso; + is down). She has painted one thing for herself, a small crooked poppy; the painted eyes find it (5); she looks up at them, and for a whole beat her brush stands over the red flower; then three strokes (10, 11, 12) and only the orange patch is left
 # pose: head, torso, and where on the canvas (u,v) the tip of her brush is; her arm follows it
-PLAY={0:(5,0,.262,.462),1:(7,1,.242,.474),2:(6,1,.268,.458),3:(7,1,.240,.470),4:(6,0,.268,.450),5:(-8,-1,.272,.432),6:(-12,-2,.278,.440),7:(-10,-1,.272,.430),8:(4,0,.266,.426),9:(7,1,.262,.430),10:(9,1,.306,.436),11:(10,2,.104,.384),12:(12,2,.300,.492),13:(14,3,.312,.580),14:(15,3,.322,.590)}
+PLAY={0:(5,0,.262,.462),1:(7,1,.242,.474),2:(6,1,.268,.458),3:(7,1,.240,.470),4:(6,0,.268,.450),5:(-8,-1,.272,.432),6:(-12,-2,.278,.440),7:(-10,-1,.272,.430),8:(4,0,.266,.426),9:(7,1,.262,.430),10:(9,1,.306,.436),11:(10,2,.104,.384),12:(12,2,.312,.580),13:(14,3,.318,.586),14:(15,3,.322,.590)}
 def oncanvas(x,u,v): a,b,c,d=(622,146),(1254,150),(56,1030),(652,1362); q=[(a[i]*(1-u)+b[i]*u)*(1-v)+(c[i]*(1-u)+d[i]*u)*v for i in(0,1)]; return np.array([x+4+q[0]*.2436,FY-2096*.2436+q[1]*.2436])
 GRIP=np.array([366.,50.]); BL=112.      # where her fingers hold the brush, on her forearm; from there to its tip
 def reach(P,x,H,head,torso,T):
@@ -290,7 +287,7 @@ def reach(P,x,H,head,torso,T):
     f=lambda b:g+BL*np.array([math.cos(math.radians(b)),math.sin(math.radians(b))]); b=min(np.linspace(-122,-48,75),key=lambda b:(abs(math.hypot(*f(b))-l),b)); q=f(b); e=l-math.hypot(*q); d=v/l*e*k; r=math.degrees(math.atan2(v[1],v[0])-math.atan2(q[1],q[0]))-a0
     c_,s_=math.cos(math.radians(-a0)),math.sin(math.radians(-a0)); d=d/k; pose['foreR']=(r,d[0]*c_-d[1]*s_,d[0]*s_+d[1]*c_); return pose,b
 def person(S,n,x,tb,t,p):
-    P=getattr(S,n); u=p-tb; on=u>=0; i=int(math.floor(u*8+1e-4)); sm=u-.3125; hop1=(.86,1.05,.985)[i] if 0<=i<3 else 1.
+    ba=-62.; P=getattr(S,n); u=p-tb; on=u>=0; i=int(math.floor(u*8+1e-4)); sm=u-.3125; hop1=(.86,1.05,.985)[i] if 0<=i<3 else 1.
     H=dict(ploughman=505,poet=FH+4,builder1=500,builder2=505,painter=FH+10)[n]; y=FY; fl=False; hide=()
     q=sin((p+ {'ploughman':.0,'poet':1.1,'builder1':2.2,'builder2':3.1,'painter':.4}[n])*3)
     if not on:
@@ -304,7 +301,7 @@ def person(S,n,x,tb,t,p):
         b=int(round(((p-11.25)%B)*8))%5; tt=1 if int((p-11.25+1e-6)/B)%2 else -1; still=p>=15.; nod=0 if still else tt*(5.5 if b else 2); up=0 if still or b!=0 else -7; pose=dict(torso={'poet':-2,'builder1':-2}.get(n,0),head=nod+{'ploughman':-6,'poet':-9,'builder1':-4,'builder2':-2}.get(n,0),legL=0,legR=0)
         if n=='painter':
             pose=dict(foreR=-9+(13 if int((p-tb)*8/2.5)%2 else -6)*(not still),head=nod*.8)
-            ba=-62.
+            pass
             if still: q_=PLAY[max(k for k in PLAY if k<=int(round((p-15.)*8)))]; pose,ba=reach(P,x,H,q_[0],q_[1],oncanvas(x-6,q_[2],q_[3]))
         pose['root']=(0,0,up)      # tick, tock: all heads together
     if n=='builder1': hide=('cap',)+(('shovel',) if on else ())
@@ -313,7 +310,6 @@ def person(S,n,x,tb,t,p):
     ground(S,x,y+3,210,22,.5); M=P.draw(x,y,H,hide=hide+(('foreR',) if n=='painter' else ()),**FX)
     if n=='painter':      # her brush, between the fingers
         S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(GRIP[0]+BL*math.cos(math.radians(ba)),GRIP[1]+BL*math.sin(math.radians(ba)),ba,.80,1.0,696,23),crop=(.50,0,1,1),shadow=.55,shadow_blur=5,shadow_off=(6,10),edge=.5); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
-    if n=='painter': S.sprite_m(C+'collar.png',M['torso']@mat(470,20,0,1/3,1/3,0,0),shadow=.35,shadow_blur=5,shadow_off=(2,5))      # a linen collar over the place where head and body meet
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
@@ -332,7 +328,7 @@ def easel(S,t,p,x):
     if p>=CUTP:
         on_=lambda f,u0,v0,u1,v1:S.mesh(C+f,np.array([[(q[0,0]*(1-u)+q[0,1]*u)*(1-v)+(q[1,0]*(1-u)+q[1,1]*u)*v for u in np.linspace(u0,u1,5)] for v in np.linspace(v0,v1,5)]),np.full((5,5),1.02)); i=int(round((p-CUTP)*8))
         if i<12: on_('ownflower.png',.115,.335,.115+.20*QF,.335+.24*QF)
-        if i>=10: on_(f'pat{min(4,i-9)}.png',.06,.30,.38,.64)      # orange gold: her red is still in it
+        if i>=10: on_(f'pat{min(3,i-9)}.png',.06,.30,.38,.64)      # orange gold: her red is still in it
 def canvases(S,t,p):
     w=190; h=w*680/528; 
     for j in range(40):
@@ -401,14 +397,15 @@ def arm(S,hx,hy,ha,k,front=False,dx=0.):
 def limb(x0,y0,a0,a1,L,n=12):
     """a cut flower's stem from its end (x0,y0), its angle running from a0 to a1"""
     tr=lerp(a0,a1,np.linspace(0,1,n)); d=L/(n-1); return np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1),tr
-# the end, in close()'s own time (film second + 1.25): 18.75 the gold comes back into his eyes, held; 19.125 little finger, 19.25 ring finger, 19.375 middle finger, 19.5 the last two: it falls; 19.75 it lies; 20.0 the line; 20.1 night
-OPEN,FREE,LIES,LINE,NIGHT=19.125,19.5,19.75,20.0,20.1
+# the end, in close()'s own time (film second + .625), inside the locked times: 18.75 the gold comes back into his eyes; 18.875 two fingers open, 19.0 the third, 19.125 the last ones: it is free; 19.25 it falls; 19.375 it lies on the tile (film 18.75, the soft touch); then the line, then night
+OPEN,FREE,LIES,LINE,NIGHT=18.875,19.125,19.375,19.42,19.56
+FINGERS=(2,3,4)
 def lastline(S,t,k):
     if t<LINE or k<=0: return
-    u=ease_io((t-LINE)/.42,2.2); d=ease_io((t-LINE-.08)/.36,2); y0=stem(620,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-LINE-.18)/.28); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=k*(1-q))
+    u=ease_io((t-LINE)/.26,2.); d=ease_io((t-LINE-.08)/.28,2); y0=stem(620,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-LINE-.12)/.24); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=k*(1-q))
     if ya-yb>2: S.sprite(S.goldline,0,(ya+yb)/2,w=63,sy=(ya-yb)/(8*63/64),anchor=(.5,.5),opacity=k*(.55+.45*q),emit=.8*q,blend='add')      # the line as scene 7 begins with it
 def close(S,t):
-    p=step(t); S.camera(zoom=1.+.02*smooth((t-15.625)/4.)); V=S.V; dusk=(.62,.56,.62)
+    p=step(t); S.camera(zoom=1.+.02*smooth((t-15.625)/3.)); V=S.V; dusk=(.62,.56,.62)
     S.sprite(V['sky'],0,-640,w=2600,sy=1.65,anchor=(.5,0),tint=(.50,.46,.60),z=2000)      # stretched down to the trees: it shows in the gaps of the town
     for x in(-1200,-600,0,600,1200): S.sprite(C+'town3.png',x,-6,w=562,anchor=(.5,1),z=1200,tint=dusk,flat=.30,flatcol=(.34,.30,.38))
     S.sprite(P6+'flower.png',-1100,-58,w=2200,anchor=(0,0),tint=(.80,.74,.66)); 
@@ -442,9 +439,9 @@ def close(S,t):
         else:
             i=int(round((p-17.5)*8)); P,th=stem(LEN,0.); m=12; drawstem(S,P[:m],th[:m],W,1-(m/26),1.); leaf(P[8],th[8],1.); bx,by=P[m-1]
             S.draw2d(lambda c:[c.drawPath(skia.Path.Polygon([skia.Point(a*22-13,2),skia.Point(a*22-7+e,-h_),skia.Point(a*22-1,2)],True),skia.Paint(AntiAlias=True,Color=q)) for a,e,h_,q in((0,2,20,0xFFA9AE62),(.45,-3,30,0xFF7F8A45),(.8,4,15,0xFFC6C98A))],key='frayed',w=80,h=80,x=bx,y=by+7)
-            jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.08,.3,.7,1.25,1.75,1.55,1.64][min(i,7)]; n=12; s_=np.linspace(0,1,n); L_=LEN*(26-m)/25; k=0 if p<OPEN else min(4,int(round((p-OPEN)*8))+1); j=int(round((p-FREE)*8))
+            jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.08,.3,.7,1.25,1.75,1.55,1.64][min(i,7)]; n=12; s_=np.linspace(0,1,n); L_=LEN*(26-m)/25; k=0 if p<OPEN else FINGERS[min(2,int(round((p-OPEN)*8)))]; j=int(round((p-FREE)*8))
             tr=a-lp*np.clip((s_-.42)/.45,0,1)**1.2-.05*min(k,3)*s_; d=L_/(n-1); x0,y0=bx+jx,by+jy
-            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=[R_[3][0],R_[3][1],math.degrees(a),k]; flat=1.
+            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=[R_[3][0],R_[3][1],math.degrees(a),k]; flat=1.; hx0,hy0=R_[-1][0]+HK*.55*math.sin(tr[-1])-104,R_[-1][1]-HK*.55*math.cos(tr[-1])+78
             if j>=0:      # it is free: it tips over to the left, falls, and lies still on the tile beside its petals
                 R_,tr=limb(*((104,34,.02,-1.75),(-70,214,-.78,-1.98),(-150,452,-1.12,-1.62),(-150,440,-1.16,-1.70),(-150,452,-1.12,-1.62))[min(j,4)],L_); flat=(1.,.92,.66,.76,.70)[min(j,4)]; e=(.25,.6,1.)[min(j,2)]; ha[0]+=(16,30,26)[min(j,2)]; ha[1]+=(-10,-2,6)[min(j,2)]; ha[2]=(12,4,2)[min(j,2)]; ground(S,-470,472,330*e,60*e,.5*e)
             hc=(R_[-1][0]+HK*.55*math.sin(tr[-1]),R_[-1][1]-HK*.55*math.cos(tr[-1]))
@@ -452,8 +449,7 @@ def close(S,t):
                 for q,(t0,x_,y_) in enumerate(((17.5,-190,FB+74),(17.75,-286,FB+36),(18.25,-70,FB+62),(LIES,-700,FB+50))):     # petals, one after the other; the last one springs off when it lands
                     v=p-t0
                     if v<0: continue
-                    e=min(1,v/((.75+.25*q) if q<3 else .25)); hx,hy=hc[0]-104,hc[1]+78
-                    if q<3 and j>=0: hx,hy,e=x_,y_,1.
+                    e=min(1,v/((.75+.25*q) if q<3 else .25)); hx,hy=(hx0,hy0) if q<3 else (hc[0]-104,hc[1]+20)
                     X_=lerp(hx,x_,e)+46*sin(v*6+q)*(1-e); Y_=lerp(hy,y_,e**1.6); ground(S,X_,y_+8,70*e,10,.35*e); S.sprite(C+'petal2.png',X_,Y_,scale=.36,rot=50*q+160*e,shadow=.35,shadow_blur=8,shadow_off=(6+10*(1-e),8+30*(1-e)))
             bloom=lambda:(drawstem(S,R_,tr,W,0.,1-(m/26)),head(hc[0],hc[1],math.degrees(tr[-1]) if j<2 else -24,1.,flat))
             if j>=0: petals()
@@ -463,11 +459,11 @@ def close(S,t):
             if j<0: petals()
             arm(S,*ha,front=True)
     # night comes down on everything but the line
-    dk=smooth((t-NIGHT)/.4)
+    dk=smooth((t-NIGHT)/.29)
     if dk>0: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-980,-560,1960,1120),skia.Paint(Color=0xFF060407)),key='night',screen=True,opacity=dk); lastline(S,t,dk)
 def draw(S,t):
-    S.rr=r=t; S.rt=o=older(r); t=clock(o); k=smooth((r-2)/5.5); j=smooth((r-.45)/1.2)      # j: from scene 5's print to this one
+    S.rt=r=t; t=clock(r); k=smooth((r-2)/5.5); j=smooth((r-.45)/1.2)      # j: from scene 5's print to this one
     S.post.update(paper=lerp(.34,.28,j),vig=lerp(.32,.26,j),sat=lerp(1.06,1.07,j),contrast=lerp(1.11,1.05,j),expo=lerp(1.,1.05,j),bloom=lerp(.35,.55,j),gain=(1+.035*k,1.,1-.10*k))
-    if o<9.375: wide(S,t)
-    elif o<15.: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)
-    else: n=smooth((t-NIGHT)/.4); S.post.update(gain=(1.04,.98,.90),expo=1.05,vig=.50*(1-n)+.05,paper=.30*(1-.8*n)); close(S,t)
+    if r<9.375: wide(S,t)
+    elif r<15.: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)
+    else: n=smooth((t-NIGHT)/.29); S.post.update(gain=(1.04,.98,.90),expo=1.05,vig=.50*(1-n)+.05,paper=.30*(1-.8*n)); close(S,t)

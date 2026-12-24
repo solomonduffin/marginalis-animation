@@ -87,11 +87,11 @@ def palm():
     for L,S,N,w in FL: lay(L,shade=np.vstack([S+N*-w[:,None]*1.0,(S-N*-w[:,None]*.05)[::-1]]),pink=(*S[-3],22)); Lf.append(L)
     Pm=spl([(236,36),(230,96),(196,150),(176,214),(174,290),(196,352),(250,378),(312,378),(372,360),(416,316),(414,240),(394,170),(368,104),(362,36),(300,24)])
     Th,St,Nt,wt=limb((222,196),(136,286),(70,398),92,62,42)
-    for L in Lf: c=stroke(c,L,13.,.90,IK,.2)
+    for L in Lf: c=stroke(c,L,10.5,.88,IK,.2)
     lay(Pm,shade=[(330,60),(372,110),(420,240),(410,330),(360,350),(372,220)],soft=True); lay(Th,shade=np.vstack([St-Nt*wt[:,None],(St-Nt*wt[:,None]*.1)[::-1]]),pink=(*St[-3],24))
     # outline of palm and thumb, only where they meet the air or the thumb lies over the palm
-    c=stroke(c,curve([(362,30),(368,104),(394,170),(414,240),(418,300),(420,322)]),13.,.90,IK,.2); c=stroke(c,line((238,30),(200,150),-.10),13.,.90,IK,.2)
-    side=np.vstack([St+Nt*wt[:,None]]); other=(St-Nt*wt[:,None]); a_,b_=(side,other) if side[0][0]<other[0][0] else (other,side); an=np.linspace(0,np.pi,16)[1:-1]; T=St[-1]-St[-2]; T/=np.hypot(*T); cap=np.array([St[-1]+wt[-1]*((a_[-1]-St[-1])/wt[-1]*np.cos(a)+T*np.sin(a)*1.1) for a in an]); c=stroke(c,np.vstack([line((200,150),a_[8],.02,12),a_[8:],cap,b_[:10:-1]]),13.,.90,IK,.2)
+    c=stroke(c,curve([(362,30),(368,104),(394,170),(414,240),(418,300),(420,322)]),10.5,.88,IK,.2); c=stroke(c,line((238,30),(200,150),-.10),10.5,.88,IK,.2)
+    side=np.vstack([St+Nt*wt[:,None]]); other=(St-Nt*wt[:,None]); a_,b_=(side,other) if side[0][0]<other[0][0] else (other,side); an=np.linspace(0,np.pi,16)[1:-1]; T=St[-1]-St[-2]; T/=np.hypot(*T); cap=np.array([St[-1]+wt[-1]*((a_[-1]-St[-1])/wt[-1]*np.cos(a)+T*np.sin(a)*1.1) for a in an]); c=stroke(c,np.vstack([line((200,150),a_[8],.02,12),a_[8:],cap,b_[:10:-1]]),10.5,.88,IK,.2)
     for x0,y0,x1,y1,bd,w in((206,232,236,344,-.22,9),(196,300,330,262,-.10,8),(222,330,392,290,-.14,8),(250,60,340,58,.06,7),(256,82,336,80,.06,6)): c=stroke(c,line((x0,y0),(x1,y1),bd),taper(40,w),.72,IK,.2)      # the lines of the hand
     for L,S,N,w in FL:
         for i in(14,25): c=stroke(c,line(S[i]+N[i]*w[i]*.62,S[i]-N[i]*w[i]*.62,.10),taper(40,7),.72,IK,.2)

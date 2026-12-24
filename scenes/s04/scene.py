@@ -13,6 +13,7 @@ def setup(S):
     for n in 'inner_c inner_a right_c right_a left_c left_a ground_c ground_a hand_c hand_a handf_c handf_a col1_c col1_a col2_c col2_a cap_c cap_a drum_c drum_a block_c block_a root1_c root1_a root2_c root2_a'.split(): setattr(S,n,S.tex(P+n+'.png'))
     S.fool=Puppet(S,C+'motley_w'); S.fool2=S.foolc=Puppet(S,C+'motley2s'); S.fool3=Puppet(S,C+'motley2g'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
     S.figs={(k,p):S.tex(C+f'fig{k}_{p}.png') for k in 'ABCD' for p in('still','lean','reachL','reachR','awe','hide')}; S.heads={(k,l):S.tex(C+f'head{k}_{l}.png') for k in 'ABCD' for l in('shut','dl','dr','d','ul','ur','u')}; S.dgrab=S.tex(C+'figD_grab.png'); S.grab=[S.tex(C+f'grab{i}.png') for i in(0,1)]; S.eyes=[S.tex(C+f'eye{i}.png') for i in range(4)]
+    S.pk={n:S.tex(C+f'pk_{n}.png') for n in 'D_reach D_push D_hit D_drop C_look C_reach C_hide hD_see hD_fear hD_hit hD_still hD_ask hC_see hC_fear hC_hand'.split()}; S.pkwall=S.tex(P+'pkwall.png')
     S.sten=[S.tex(C+f'stencil{i}.png') for i in range(5)]; S.peb=[S.tex(C+f'pebble{i}.png') for i in range(4)]; paths(S)
 # ---- time and light ----
 def tw(t): return t if t<8 else 8. if t<8.5 else t-.5        # the world stops for half a second at the touch
@@ -62,8 +63,8 @@ def game(t):
         elif t<17:
             s=('reach' if p<8.75 and n in 'ce' else 'lean','look') if p<8.875+.125*(i%4) else ('awe','look')
             if 15.0<=p<15.75: s=('hide','shut')
-        elif n=='e': s=pick(p,[(17,('awe','look')),(18.0,('lean','look')),(18.5,('reach','look')),(18.75,('hide','look')),(18.875,('awe','shut')),(19.125,('hide','shut')),(19.375,('still','look'))])      # it holds the line back with its hands; the line goes over it; its arms fall
-        elif n=='a': s=pick(p,[(17,('awe','look')),(18.125,('lean','look')),(18.625,('hide','look')),(18.875,('hide','shut')),(19.25,('hide','look'))])
+        elif n=='e': s=pick(p,[(17,('awe','look')),(18.0,('still','look'))])      # what it does from 18.5 to 19.5 is drawn in peak()
+        elif n=='a': s=pick(p,[(17,('awe','look')),(18.125,('lean','look')),(18.625,('hide','look'))])
         else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))])      # the cat and the flower reach after it, too late
         o[n]=s
     return o
@@ -78,7 +79,7 @@ def figures(S,t,zs,fpos,lum=1.,blurry=-.5,only=None,gk=None,**fx):
         for n,k,x,y,h,z,fl in FIG:
             if z not in zs or (only and n not in only): continue
             if t>=17: x,y,h=FEND[n]
-            po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; q=S.project(x,hy,z); ff=S.project(FEND['e'][0],FEND['e'][1]-150,1400) if t>=18.75 and n!='e' else f0; l=hd if hd=='shut' else look(*q,*ff); toL=ff[0]<q[0]
+            po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; q=S.project(x,hy,z); ff=S.project(FEND['e'][0],FEND['e'][1]-150,1400) if t>=18. and n!='e' else f0; l=hd if hd=='shut' else look(*q,*ff); toL=ff[0]<q[0]
             if po=='reach': po='reachL' if toL else 'reachR'
             lean=0 if po=='still' else (-3 if toL else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,emit=1.5*lum*(.42 if t>=17 and n=='e' else 1.),sharp=blurry,**fx)
             S.sprite(S.figs[k,po],x,y,scale=s,anchor=(.5,1350/1400),rot=lean+j,**kw)
@@ -303,7 +304,7 @@ def stage(S,t,actor=True):
     if t>=18.7:      # inside the line the child has no colour left: the lamp goes out
         x_,y_=S.project(*RC); f_=(S.project(RC[0]+100,RC[1])[0]-x_)/100
         with S.group(keep=True) as gm: S.shader(INSIDE,dict(CC=(x_/540,-y_/540),RD=rr*f_/540))
-        a_=1-.42*smooth(prog(t,18.95,19.5)); g_=figures(S,t,(1400,),(RC[0],RC[1]-50),only='e',gk=dict(keep=True),lum=0.,blurry=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.66*a_,1.50*a_,1.22*a_)); S.layer(g_,mask=gm['tex'])
+        a_=1-.42*smooth(prog(t,PK1,19.8)); g_=figures(S,t,(1400,),(RC[0],RC[1]-50),only='e',gk=dict(keep=True),lum=0.,blurry=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.66*a_,1.50*a_,1.22*a_)); S.layer(g_,mask=gm['tex'])
     if 8.5<=t<10.875: jx,jy,jr,op=drawing_compass(t); compass(S,jx,jy,CL,jr,t,op=op,tint=CT,contrast=1.25,emit=.10,shadow=.5)
     if True:
         st=fool_state(t)
@@ -327,8 +328,6 @@ def stage(S,t,actor=True):
     elif t<T_PEN[0]: star(S,TX,TY,34,1.5); star(S,*RC,60*prog(t,8.75,8.875),1.)
     else:
         pr=max(0.,pen(t)); ring(S,*RC,rr,pr=pr if t<10.3 else 1.,k=keys(t,[(8.5,.75),(10.3,.8),(10.42,1.9),(11.0,1.05),(21,1.05)]),head=1. if 8.875<t<10.3 else 0,a0=a0,dr=-1.,px=None if t<17 else 2.6*S.cam[3]**.7)
-        if 18.4<=t<19.1:      # its hands against the line
-            ks=ramp(t,18.45,18.6)*(1-ramp(t,18.95,19.1)); c_=rr*RR; star(S,RC[0]-c_*.99,RC[1]+c_*.13,26+6*sin(t*40),1.5*ks)
     shaft(S,0)
     lit(S,'cap',318,478,kc*1.1,kg*.6,m1,z=-120,anchor=(.5,1),scale=.62,rot=104,shadow=.5)
     lit(S,'left',-1013.8,-653.3,kc*1.35,kg*.55,m1,z=-250,anchor=(0,0),scale=.66,shadow=.7,shadow_blur=40,shadow_off=(14,6)); stencils(S,(-250,))
@@ -503,6 +502,39 @@ OUT0,OUT1,OX,OY,OS=15.75,99.,712,352,62.
 CK=(545,800)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
+# ---- 18.5 to 19.5, close: the line goes over the child. Fingers, arm, face; then it is grey and still looks at us
+PK0,PK1=18.5,19.5
+PX,PY,PH=-400.,846.,950.      # the child: x, foot, height, on the screen
+FX,FY,FHH=-842.,900.,960.      # the flower beside it
+PCX,PCY=905.,-30.             # the middle of the ring: he hangs in it, half out of the picture
+def pline(t):
+    """x of the line at the height of the middle: it crawls to the fingers, stops there, breaks through, slows on the face"""
+    return keys(t,[(18.5,300),(18.86,196),(18.875,196),(19.0,-228,lambda u:u**.8),(19.21,-470,lambda u:u),(19.33,-655,lambda u:1-(1-u)**2),(19.5,-672)])
+def pchild(p): return pick(p,[(18.5,('D_reach','hD_see',-2,-3,0)),(18.625,('D_reach','hD_fear',2,2,8)),(18.75,('D_push','hD_fear',4,5,14)),(18.875,('D_hit','hD_hit',-4,-10,-8)),(19.0,('D_hit','hD_hit',-5,-7,-12)),(19.125,('D_hit','hD_hit',-4,-5,-10)),(19.25,('D_hit','hD_still',-2,-2,-6)),(19.375,('D_drop','hD_ask',0,-6,0))])      # body, head, lean, tilt of the head, x
+def pflower(p): return pick(p,[(18.5,('C_look','hC_see',2,4,0)),(18.75,('C_look','hC_fear',4,6,4)),(19.0,('C_reach','hC_fear',7,8,14)),(19.125,('C_reach','hC_fear',9,9,22)),(19.375,('C_hide','hC_hand',-5,-8,-18))])
+def pfigs(S,p,which=('C','D'),**fx):
+    for k,(bo,hd,ln,ti,dx),x0,y0,h0,hs in(('C',pflower(p),FX,FY,FHH,1.42),('D',pchild(p),PX,PY,PH,1.60)):
+        if k not in which: continue
+        s=h0/1000; a=math.radians(ln); x=x0+dx; j=(rnd(k,p,1)-.5)*.6; S.sprite(S.pk[bo],x,y0,scale=s/2,anchor=(.5,1350/1400),rot=ln+j,**fx); S.sprite(S.pk[hd],x+sin(a)*1010*s,y0-cos(a)*1010*s,scale=s*hs/2,rot=ti+j*2,**fx)
+def pflakes(S,t):
+    """its colour comes off at the line and falls"""
+    r=np.random.RandomState(5); n=150; u=r.uniform(0,1,n); x=np.where(u<.5,r.uniform(-300,150,n),PX+r.normal(0,85,n)); y=np.where(u<.5,60+r.normal(0,12,n),np.where(u<.8,-115+r.normal(0,80,n),r.uniform(60,420,n))); tt=np.linspace(18.875,19.4,64); xl=np.array([pline(q) for q in tt]); t0=np.interp(-x,-xl,tt); d=t-t0; ok=(d>0)&(d<.5)
+    if ok.any(): x,y,d,z=x[ok],y[ok],d[ok],r.uniform(.6,1.4,n)[ok]; S.points(np.stack([x-190*d*z,y+60*d+620*d*d*z],1),7.5*z*(1-d/.55),np.stack([1.5*np.ones_like(d),.42+.1*z,.13*np.ones_like(d),np.clip(1.6-3.2*d,0,1)],1))
+def peak(S,t):
+    p=step(t); u=smooth(prog(t,PK0,PK1)); S.camera(zoom=1+.045*u,x=-26*u,y=-4*u); xl=pline(t); rr=PCX-xl; hit=math.exp(-max(0,t-18.875)*9) if t>=18.875 else 0.; sh=7*hit*(1 if int(t*24)%2 else -1); S.camera(zoom=1+.045*u+.012*hit,x=-26*u+sh,y=-4*u)
+    S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(.15,.13,.085)); m=lamp(S,xl+40,PCY+20,900,pw=1.1); S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(1.12*(1+.35*hit),.70*(1+.35*hit),.25*(1+.35*hit)),blend='add',mask=m)
+    with S.group(blend='mul'): pfigs(S,p,emit=1.5,sharp=0.)
+    night(S,PCX,PCY,rr,.95)
+    a,b=S.project(PCX,PCY); f=(S.project(PCX+100,PCY)[0]-a)/100
+    with S.group(keep=True) as gm: S.shader(INSIDE,dict(CC=(a/540,-b/540),RD=rr*f/540))
+    with S.group(keep=True) as g: pfigs(S,p,sharp=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.50,1.38,1.16))
+    S.layer(g,mask=gm['tex'])
+    # he, behind it all, half in the picture: he laughs and does not look
+    st=fool_state(t); pose=st['pose']; H=1240.; S.fool2.draw(PCX+40,PCY+.52*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','reach'),tint=(.52,.40,.27),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
+    ring(S,PCX,PCY,rr,k=1.15+1.1*hit,px=4.2,a0=.6)
+    pflakes(S,t)
+    if t<19.05: star(S,xl-3,62,40+8*sin(t*40)+120*hit,(.9*ramp(t,18.6,18.86)+1.3*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
+    motes_close(S,t)
 def final(S,t):
     """cause and effect in one view: the child on the wall and him in the ring, near; then back to the picture scene 05 begins with"""
     f=330/RR; v=smoother(prog(t,18.95,19.83)); w=smoother(prog(t,18.8,19.75)); cx=-292+24*smooth(prog(t,TF,18.6))
@@ -518,4 +550,5 @@ def draw(S,t):
     elif t<TB: s=t if t<T0 else t-SH; x,y,z=cam_wide(s if s>5 else s); S.camera(x=x,y=y,z=z); stage(S,s)
     elif t<TD: floor_shot(S,t-SH)
     elif t<TF: close(S,t)
+    elif PK0<=t<PK1: peak(S,t)
     else: final(S,t)
