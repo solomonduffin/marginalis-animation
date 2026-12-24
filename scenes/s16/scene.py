@@ -20,10 +20,13 @@ vec4 image(vec2 p){
  float far=exp(-pow(length(q)/5.2,4.)); float disc=mix(1.,smoothstep(2.02+.02,2.02-.02,length(q)),only); return vec4(o*far*disc,1.); }'''
 ROOM='''uniform float k,n; uniform vec2 c; vec4 image(vec2 p){ float r=length((p-c)*vec2(.62,.9)); float g=exp(-r*r*1.15); vec3 a=mix(vec3(.0165,.0165,.0185),vec3(.060,.060,.064),g*k); a=mix(a,vec3(.026,.036,.046),n); return vec4(a,1); }'''
 DRAIN='''uniform sampler2D pic; uniform float Rb,sw,ink,raw; uniform vec3 vel;
-vec4 image(vec2 p){ float r=length(p)*540.; float th=atan(p.y,p.x); vec2 u=vec2(cos(th),sin(th));
- float n=fbm3(vec3(u*2.3,raw*1.3))*1.15-.5; float n2=fbm3(vec3(u*7.+3.,raw*2.+r*.004))-.5; float B=Rb*(1.+ (n*.62+n2*.34)*ink); float e=(B-r)/1.1;
- float a=clamp(e+.5,0.,1.); float x=clamp(r/max(B,1.),0.,1.); float t2=th+sw*(1.-x*.55); float rr=pow(x,mix(1.,.80,ink))*max(1100.,0.); vec2 q=vec2(cos(t2),sin(t2))*rr/540.; vec2 uv=vec2(q.x/(16./9.),q.y)*.5+.5; vec3 c=(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)?vec3(.018):texture(pic,uv).rgb;
- c=mix(c,vec3(.012,.010,.010),smoothstep(.10,.92,raw)); return vec4(mix(vel,c,a),1.); }'''
+float lobe(vec2 u,float f,float z){ return fbm3(vec3(u*f,z))*2.-1.; }
+vec4 image(vec2 p){ float r=length(p)*540.; float th=atan(p.y,p.x); 
+ float ta=th+ink*1.1*log(max(r/max(Rb,1.),.05)); vec2 u=vec2(cos(ta),sin(ta));      // the arms trail behind as it turns
+ float n=smoothstep(-.6,.7,lobe(u,1.1,raw*.5)); float arms=0.; for(int i=0;i<9;i++){ float a0=float(i)*.698+1.7*sin(float(i)*7.3); float d=abs(mod(ta-a0+3.14159,6.28318)-3.14159); float l=.35+.65*fract(sin(float(i)*12.7)*43.1); arms+=l*exp(-d*d/(.0035+.02*fract(sin(float(i)*4.1)*91.7))); }
+ float B=Rb*(1.+ink*(.22*(n-.5)+1.25*arms*smoothstep(0.,.35,raw))); float g=max(fwidth(r-B),1e-3); float a=clamp((B-r)/g+.5,0.,1.);
+ float x=clamp(r/clamp(Rb,1.,1100.),0.,1.4); float t2=th+sw*(1.-x*.55); float rr=pow(x,mix(1.,.80,ink))*1100.; vec2 q=vec2(cos(t2),sin(t2))*rr/540.; vec2 uv=vec2(q.x/(16./9.),q.y)*.5+.5; vec3 c=(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)?vec3(.018):textureLod(pic,uv,clamp(log2(1100./max(Rb,1.))-.3,0.,3.)).rgb;
+ c=mix(c,vec3(.012,.010,.010),smoothstep(.25,.95,raw)); return vec4(mix(vel,c,a),1.); }'''
 def soft_line():
     x=np.linspace(-1,1,64); a=np.exp(-(x*3.2)**2); im=np.zeros((64,4,4),np.uint8); im[...,:3]=255; im[...,3]=(a[:,None]*255).astype(np.uint8); return im
 def setup(S):
@@ -89,16 +92,19 @@ def fool_place(t,p):
 def fool_pose(p):
     w=lambda f,a,s=0:a*math.sin(p*f+s)
     bal=dict(armL=48+w(9,20),foreL=10+w(7,14),armR=-46+w(8,20,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=6+w(5,5),legR=-6-w(5,5))
-    still=dict(armL=12,foreL=6,armR=14,foreR=64,h_compass=-20,head=-13,torso=-3)
+    still=dict(armL=12,foreL=6,armR=14,foreR=64,h_compass=-78,head=-13,torso=-3)
     back=dict(still,head=-16,torso=-7,armL=30,root=(0,-7,0))
     cat=dict(still,head=9,torso=2); tee=dict(armL=76,foreL=14,armR=-74,foreR=-14,h_compass=80,head=0,torso=0,legL=3,legR=-3)
-    look=dict(armL=10,foreL=8,armR=16,foreR=104,h_compass=-72,head=17,torso=4); up=dict(look,head=-9,torso=0); give=dict(armL=16,foreL=10,armR=66,foreR=26,h_compass=-52,head=-4,torso=9,root=(0,4,0)); empty=dict(give,foreR=20,armR=60,head=-9); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=66,foreL=24,armR=-60,foreR=-30,head=-14,torso=-6,root=(0,0,-6))
-    K=[(18,bal),(20.1,bal),(20.4,still),(21.6,still),(21.75,back),(22.6,back),(22.85,still),(23.35,still),(23.6,cat),(23.95,cat),(24.2,tee),(26.05,tee),(26.35,up),(26.7,up),(26.9,look),(27.55,look),(27.7,up),(27.95,up),(28.2,give),(28.45,give),(28.6,empty),(28.95,empty),(29.1,down),(29.5,down),(29.65,shock)]
-    P=keys(p,K,smooth) if p>=18 else bal; P={a:(b if isinstance(b,tuple) else float(b)) for a,b in P.items()}; return add(P,dangle(p,.55 if p<20.4 else .16))
+    up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=24,foreL=20,armR=100,foreR=-14,h_compass=-30,head=-6,torso=12,root=(0,5,0)); empty=dict(give,armR=94,foreR=-18,armL=20,foreL=16,head=-10); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=66,foreL=24,armR=-60,foreR=-30,head=-14,torso=-6,root=(0,0,-6))
+    K=[(18,bal),(20.1,bal),(20.4,still),(21.6,still),(21.75,back),(22.6,back),(22.85,still),(23.35,still),(23.6,cat),(23.95,cat),(24.2,tee),(26.05,tee),(26.35,up),(26.7,up),(26.9,look),(27.55,look),(27.75,up1),(27.95,up1),(28.2,give),(28.45,give),(28.6,empty),(28.95,empty),(29.1,down),(29.5,down),(29.65,shock)]
+    P=keys(p,K,smooth) if p>=18 else bal; P={a:(b if isinstance(b,tuple) else float(b)) for a,b in P.items()}; P=add(P,dangle(p,.55 if p<20.4 else .16))
+    sx=-1 if 26.875<=p<27.6 else .3 if 26.7<p<26.8 or 27.6<p<27.7 else 1
+    if sx!=1: P['head']=(P['head'],0,0,sx,1)      # he turns his face away from the eye, to the compass
+    return P
 def fool_face(p):
-    f=pick(p,[(0,'worry'),(19.4,'shock'),(20.2,'wonder'),(20.9,'stare'),(21.75,'shock'),(22.5,'wonder'),(23.5,'curious'),(24.1,'worry'),(24.6,'curious'),(25.4,'wonder'),(26.25,'wonder'),(26.875,'sad'),(27.75,'calm'),(28.2,'sad'),(28.6,'calm'),(28.9,'happy'),(29.5,'wonder'),(29.65,'shock')]); sw={}
+    f=pick(p,[(0,'worry'),(19.4,'shock'),(20.2,'wonder'),(20.9,'stare'),(21.75,'shock'),(22.5,'wonder'),(23.5,'curious'),(24.1,'worry'),(24.6,'curious'),(25.4,'wonder'),(26.25,'wonder'),(26.875,'sad'),(27.75,'calm'),(28.6,'calm'),(28.9,'happy'),(29.5,'wonder'),(29.65,'shock')]); sw={}
     if 20.2<=p<21.75 or 22.5<=p<23.5 or 27.75<=p<28.2 or 28.9<=p<29.5: sw={'eyes':'up'}
-    if 26.875<=p<27.6: sw={'eyes':'down'}
+    if 26.875<=p<27.6: sw={'eyes':'right'}
     if 24.6<=p<25.0: sw={'eyes':'left'}
     if 25.0<=p<25.4: sw={'eyes':'right'}
     if p in(21.0,24.5,27.25,27.375): sw={'eyes':'closed'}
@@ -176,7 +182,7 @@ def eye_light(S,t):
 # ------------------------------------------------------------------
 def world(S,t):
     S.shader(ROOM,dict(k=float(tl.ramp(t,8.6,10.6)*(.75+.25*tl.ramp(t,17,20))),c=(0.,.05),n=float(1-tl.ramp(t,0,2.4))))
-    if t<5.35: plaster(S,t); 
+    if t<5.35: plaster(S,t,contrast=1+.10*tl.ramp(t,0,2.4))
     if t<6.1: paint_points(S,t)
     w=tl.ramp(t,5.25,5.9)*(1-tl.ramp(t,8.95,9.75))
     if w>0 and t<9.0: waves(S,t,w)
@@ -184,7 +190,7 @@ def world(S,t):
     if 9.0<=t<9.75: waves(S,t,w)
     if t>=18.: eye_light0(S,t); fool(S,t); flakes(S,t); measure(S,t); eye_light(S,t); compass(S,t)
 def eye_light0(S,t): pass
-STOP=29.72
+STOP=29.72; DR=1.0
 def draw(S,t):
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.42,thresh=.94,grain=.020,contrast=1.,sharpen=.12)
     if t<2.4: z=1-tl.ramp(t,0,2.4); S.post.update(paper=.18*z,vig=.22+.18*z,bloom=.42-.30*z,contrast=1+.03*z,sharpen=.10*z,vcol=tuple(np.array([.5,.5,.55])*(1-z)+np.array([.34,.36,.40])*z))      # out of the light of scene 15
@@ -194,9 +200,9 @@ def draw(S,t):
         light(S,tip,(tip+(q-tip)*u) if a<=0 else pen,.7*o,1.4,1.2)
         if a>0: arc_light(S,e,r,-math.pi/2,a1,o,2.2,1.6); S.points([pen],[34],(.85,.92,1.,.7*o),blend='add')
     if t<STOP: world(S,t); full_stop(); return
-    e=cl((t-STOP)/.86); S.post.update(vig=.35*e,vcol=(.42,.30,.22),grain=.022,bloom=.42*(1-e),sharpen=0.)
+    e=cl((t-STOP)/DR); S.post.update(vig=.35*e,vcol=(.42,.30,.22),grain=.022,bloom=.42*(1-e),sharpen=0.)
     if e<1:
         with S.group(keep=True) as g: world(S,t); full_stop()
-        q=e; Rb=14+(1420-14)*(1-ease_io(q,2.6))**1.35; S.shader(DRAIN,dict(pic=g['tex'],Rb=float(Rb),sw=float(2.6*q**1.6),ink=float(min(1,q*7)*(1-tl.ramp(q,.80,.985))),raw=float(q),vel=VEL))
+        q=e; Rb=14+(1420-14)*(1-ease_io(q,2.1))**1.45; S.shader(DRAIN,dict(pic=g['tex'],Rb=float(Rb),sw=float(2.6*q**1.6),ink=float(min(1,q*7)*(1-tl.ramp(q,.80,.985))),raw=float(q),vel=VEL))
     else:
-        w=t-(STOP+.86); r=14*(1+.22*math.exp(-w*13)*math.sin(w*34)); S.shader('uniform float r; uniform vec3 vel; vec4 image(vec2 p){ float a=clamp((r-length(p)*540.)/1.05*(R.y/1080.)+.5,0.,1.); return vec4(mix(vel,vec3(.012,.010,.010),a),1); }',dict(r=float(r),vel=VEL))
+        w=t-(STOP+DR); r=14*(1+.22*math.exp(-w*13)*math.sin(w*34)); S.shader('uniform float r; uniform vec3 vel; vec4 image(vec2 p){ float a=clamp((r-length(p)*540.)/1.05*(R.y/1080.)+.5,0.,1.); return vec4(mix(vel,vec3(.012,.010,.010),a),1); }',dict(r=float(r),vel=VEL))

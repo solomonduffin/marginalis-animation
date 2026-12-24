@@ -7,7 +7,7 @@ sp=importlib.util.spec_from_file_location('s03','scenes/s03/scene.py'); m=import
 class T: 
     def __init__(s,z): s.size=z
 class Dry:
-    def __init__(s): s.w,s.h,s.ss=1920,1080,1; s.RW,s.RH=1920,1080; s._texs={}; s.nsp=0; s.reset()
+    def __init__(s): s.w,s.h,s.ss=1920,1080,1; s.RW,s.RH=1920,1080; s._texs={}; s.nsp=0; s._stack=[]; s._pool=[]; s.reset()
     reset=Stage.reset; camera=Stage.camera; cammat=Stage.cammat; project=Stage.project
     def tex(s,i,key=None):
         k=key or i

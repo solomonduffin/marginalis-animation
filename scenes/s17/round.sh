@@ -1,0 +1,2 @@
+# one queued job after another: preview, then full size stills. usage: round.sh "t,t,t" [cols]
+cd "/c/Users/Solomon/Documents/Projects/marginalis-animation"; .venv/Scripts/python.exe render.py s17 --preview 2>&1 | tail -2; ffmpeg -v error -y -i out/preview/s17.mp4 -vf "select='not(mod(n,6))',scale=320:-1,tile=6x20" -frames:v 1 out/frames/_s17/all.jpg; .venv/Scripts/python.exe render.py s17 --at $1 --ss 1 2>&1 | tail -1; .venv/Scripts/python.exe scenes/s17/mont.py out/frames/_s17/m1.jpg $1 ${2:-3}; date

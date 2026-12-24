@@ -47,7 +47,7 @@ class Fool:
 SOAK='''
 uniform sampler2D ln,cl,ar; uniform float tau; 
 vec4 image(vec2 p){ vec2 u=p/vec2(R.x/R.y,1.)*.5+.5; vec4 a=texture(ln,u); if(a.a<.003) return vec4(0); vec3 L=a.rgb/a.a; vec4 b=texture(cl,u); vec3 C=b.rgb/max(b.a,1e-3); vec4 r=texture(ar,u); float t=r.r/max(r.a,1e-3); vec2 px=p*540.; float g=fbm(px*.11)*.6+.4*vnoise(px*.45);
- t+=(g-.5)*.035; float d1=tau-(t-.085); float d2=tau-(t+.030); float w1=smoothstep(0.,.016,d1); float w2=smoothstep(0.,.075,d2); float ink=1.-smoothstep(.30,.62,dot(L,vec3(.333)));
+ t+=(g-.5)*.035; float d1=tau-(t-.085); float d2=tau-(t+.030); float w1=smoothstep(0.,.016,d1)*(1.-smoothstep(.86,.90,t)); float w2=smoothstep(0.,.075,d2); float ink=1.-smoothstep(.30,.62,dot(L,vec3(.333)));
  vec3 wash=mix(vec3(.93,.50,.38),vec3(.80,.20,.13),smoothstep(.0,.10,d1)*.75+.25*g); float pool=exp(-pow((d1-.010)/.0085,2.)); wash*=1.-pool*.34; vec3 c=mix(L,L*wash*(.96+.12*g),w1); c=mix(c,L*.35*vec3(1.,.55,.45)+c*.35,w1*ink*.5); float e2=exp(-pow((d2-.02)/.016,2.))*step(0.,d2); c=mix(c,C*(1.-.16*e2),w2); float al=mix(a.a,max(b.a,a.a*(1.-w2)),w2); return vec4(c,al); }
 '''
 # ================================================================ timing
@@ -59,7 +59,7 @@ def camera(t):
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
     n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=ramp(t,10.2,14.6)-ramp(t,14.9,17.5)
-    return dict(night=n,dark=(.40-.07*d+.07*w,.275-.045*d+.03*w,.165-.015*d+.0*w),warm=(1.21-.13*d+.05*w,1.02-.10*d+.03*w,.835-.05*d-.01*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.85*g))
+    return dict(night=n,dark=(.40-.13*d+.07*w,.275-.095*d+.03*w,.165-.055*d+.0*w),warm=(1.21-.33*d+.05*w,1.0-.285*d+.0*w,.85-.28*d+.0*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.55*g))
 def hopy(u): return 4*u*(1-u)
 def marotte(p):
     """x,y,rot,squash,pose,face,where"""
@@ -71,14 +71,14 @@ def marotte(p):
         if i<=n: u=i/(n+.0); v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(-7,9,v),1.07
         return x1,0,6,.84 if i==n+1 else .97
     ln=keys(p,[(0,0)])
-    if p<17.25: x,y,r,sq=hop(16.625,-1300,-1175,78); f='concentrate'
-    elif p<17.99: x,y,r,sq=hop(17.25,-1175,-1060,96); f='concentrate'
+    if p<17.25: x,y,r,sq=hop(16.625,-1300,-1180,78); f='concentrate'
+    elif p<17.99: x,y,r,sq=hop(17.25,-1180,-1076,96); f='concentrate'
     elif p<19.25:                                                       # over it goes
-        i=round((p-18.0)*8); R=[14,34,66,97,88,94,92,92,92,92,86,96,70,30,-14,5]; x=-1060+[0,4,10,16,18,18,18,18,18,18,18,20,14,6,0,0][min(i,15)]; r=R[min(i,15)]; y=[0,0,0,0,-7,0,0,0,0,0,-3,0,-10,-16,-4,0][min(i,15)]; f='shock' if i<4 else 'asleep' if i<6 else 'worry' if i<10 else 'concentrate'; q=dict(head=[0,-6,-14,10,-4,2,0,0,-10,-12,-22,14,-18,-10,8,0][min(i,15)])
-    elif p<20.0: x,y,r,sq=hop(19.25,-1060,-868,84); f='curious'
+        i=round((p-18.0)*8); R=[14,34,66,97,88,94,92,92,92,92,86,96,70,30,-14,5]; x=-1076+[0,4,10,16,18,18,18,18,18,18,18,20,14,6,0,0][min(i,15)]; r=R[min(i,15)]; y=[0,0,0,0,-7,0,0,0,0,0,-3,0,-10,-16,-4,0][min(i,15)]; f='shock' if i<4 else 'asleep' if i<6 else 'worry' if i<10 else 'concentrate'; q=dict(head=[0,-6,-14,10,-4,2,0,0,-10,-12,-22,14,-18,-10,8,0][min(i,15)])
+    elif p<20.0: x,y,r,sq=hop(19.25,-1076,-868,84); f='curious'
     elif p<20.625: x=-868; f='wonder' if p>20.2 else 'worry'; q=dict(head=-8 if p>20.12 else 0); sq=.80 if p>=20.5 else 1.; r=-10 if p>=20.5 else 0
     elif p<21.125: u=[.18,.45,.72,.93][min(3,round((p-20.625)*8))]; x=lerp(-868,LAP[0],u); y=lerp(0,LAP[1]-GY,u)-190*hopy(u); r=lerp(-6,-12,u); sq=1.08; f='delight'; wh='ground' if u<.8 else 'lap'
-    elif p<LEAVE: wh='lap'; x,y=LAP[0],LAP[1]-GY; r=[-6,-19,-14,-15][min(3,round((p-21.125)*8))]; f=pick(p,[(21,'delight'),(21.6,'happy'),(23.9,'wonder'),(24.375,'laugh'),(25.25,'happy'),(25.9,'curious'),(26.25,'worry')])
+    elif p<LEAVE: wh='lap'; x,y=LAP[0],LAP[1]-GY; r=[-6,-22,-16,-17][min(3,round((p-21.125)*8))]; r+=pick(p,[(21,0),(26.625,-3),(26.75,-11),(26.875,-2),(27.0,-12),(27.125,-4)]); f=pick(p,[(21,'delight'),(21.6,'happy'),(23.9,'wonder'),(24.375,'laugh'),(25.25,'happy'),(25.9,'curious'),(26.25,'worry'),(26.625,'concentrate')])
     else:
         i=round((p-LEAVE)*8)
         if i<=4: v=[.0,.22,.52,.80,1.][i]; x=lerp(LAP[0],-905,v); y=lerp(LAP[1]-GY,0,v)-120*hopy(v); r=lerp(-14,-10,v); sq=1.06; wh='ground' if i>0 else 'lap'
@@ -86,7 +86,7 @@ def marotte(p):
         else: x=-1010; r=[-20,-24,-19,-22][min(3,i-10)]; q=dict(head=-6)
         f='concentrate' if i<13 else 'happy'
     return x,y+GY,r,sq,q,f,wh
-LAP=(-500.,GY-8.); LEAVE=27.25
+LAP=(-517.,GY-8.); LEAVE=27.25
 TOUCH=21.125
 def tau(t): return ramp(t,TOUCH,23.95,-.05,1.16,lambda u:u**.92)
 def fool(p,t):
@@ -104,6 +104,7 @@ def fool(p,t):
         o['held']=8.25<=p<9.0
         if 8.625<=p<10.25: turn(1); q['neck']=(pick(p,[(8.625,1),(8.75,-3),(9.0,4),(9.375,8),(9.875,11)]),0,8,-1,1); q['torso']=pick(p,[(8.625,1),(9.0,4),(9.625,3)])
         if p>=10.25: q['neck']=(2,0,16)
+        if p>=8.625: o['zo']=dict(armUp=11.5)          # the shoulder goes in under the cape
     elif p<16.5:
         s=ramp(p,10.375,11.0); q['neck']=(q['neck'][0]+3,0,q['neck'][2]+5*s); q['torso']+=1.2*s
     if 15.0<=p:      # the cock hears it first
@@ -172,10 +173,10 @@ def others(S,t,p):
     S.layer(h,mask=mo['tex'])
 # ================================================================ the red silk
 def silk(S,t,p,o,m):
-    if p<26.875 or m is None: return
+    if p<26.625 or m is None: return
     F=S.F; a=S.M.point(S.mM,'coil',122,150); M=F.M; h1=F.pt(M,'sit','foreL',900,1885); h2=F.pt(M,'sit','handR',1612,1560); w=9.
     if p<LEAVE:                                                             # two tugs at the loose end
-        j=[0,1,.2,1][int((p-26.875)*8)%4]; e=(h1[0]*.0+a[0]+40+22*j,a[1]+46-10*j); thread(S,[a,((a[0]+e[0])/2,(a[1]+e[1])/2+14*(1-j)),e],width=w); return
+        j=[.1,1,.25,1,.2][min(4,int(round((p-26.625)*8)))]; e=(a[0]-58-64*j,a[1]+58-52*j); thread(S,[a,((a[0]+e[0])/2+6*(1-j),(a[1]+e[1])/2+26*(1-j)),e],width=w); return
     u=ramp(p,LEAVE,28.375); tight=p>=28.375; vib=0. if not tight else 15*math.exp(-(t-28.375)*7)*math.cos((t-28.375)*62); sag=(1-u)*120+18*(not tight)
     pts=[a]+[(lerp(a[0],h1[0],v),lerp(a[1],h1[1],v)+(sag if not tight else vib)*math.sin(math.pi*v)) for v in(.17,.33,.5,.67,.83)]+[h1]
     wv=wind(t); q=[(lerp(h1[0],h2[0],v),lerp(h1[1],h2[1],v)+(1-u)*34*math.sin(math.pi*v)) for v in(.33,.66)]+[h2]; tl=[(h2[0]+L*u*.98,h2[1]-10*u*L/90+(9+4*wv)*math.sin(L*.045-t*5.5)*L/110) for L in(24,48,72,96,120,146)]
@@ -203,7 +204,7 @@ def draw(S,t):
             L.append(g)
         def mar():
             if m is None: return
-            x,y,r,sq,q,f,wh=m; S.mM=S.M.draw(x,y,1156*KM,t=t,pose=add(q,dangle(t,.8,1.6)),face=f,flip=True,hide=('thread',) if p>=26.875 else (),rot=r,squash=sq,seed=11,jitter=.6,shadow=.28,shadow_off=(4,6),shadow_blur=9,rim=.3)
+            x,y,r,sq,q,f,wh=m; S.mM=S.M.draw(x,y,1156*KM,t=t,pose=add(q,dangle(t,.8,1.6)),face=f,flip=True,hide=('thread',) if p>=26.625 else (),rot=r,squash=sq,seed=11,jitter=.6,shadow=.28,shadow_off=(4,6),shadow_blur=9,rim=.3)
         with S.group(keep=True) as U:
             if not lap: [S.layer(g) for g in L]; mar()
             else: S.layer(L[0]); mar(); S.layer(L[1])

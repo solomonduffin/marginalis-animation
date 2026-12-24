@@ -53,6 +53,7 @@ def smoother():
     return S
 T_=Elems(tris,1.); Q_=Elems(quads,.35); S_=smoother()
 # ---------- the middle surface ----------
+CR=float(sys.argv[4]) if len(sys.argv)>4 else 2.6; KD=float(sys.argv[5]) if len(sys.argv)>5 else 12.
 yp=3.0          # material row that becomes the crest
 def guide(t):
     """middle surface (NI,NJ,3) that leads the land at time t"""
@@ -62,13 +63,13 @@ def guide(t):
     tb=float(kf(t,[(11.0,11.2),(13.4,13.95),(15.1,14.75),(16.6,16.1),(18.6,17.95),(20,18.8)]))   # it stands a while, then goes on
     b=ss(tb-lag(.9),11.2,17.9)              # curling: drape -> ball
     dn=ss(t,16.2,19.8)                      # it keeps folding, denser
-    phi_d=np.radians(82)*(-np.tanh(r/1.5))*np.exp(-(d/9.5)**4.)   # up on the near side, down behind
-    R=3.80+.75*(1-dn); cl_ball=2*np.pi*R*.985/LY; phi_b=-r*cl_ball/R
+    phi_d=np.radians(82)*(-np.tanh(r/CR))*np.exp(-(d/9.5)**4.)   # up on the near side, down behind
+    R=3.96+.59*(1-dn); cl_ball=2*np.pi*R*.985/LY; phi_b=-r*cl_ball/R
     cl=(1-g)+g*(.72+.12*ss(d,6,15)); cl=(1-b)*cl+b*cl_ball
-    phi=(1-b)*phi_d*g+b*phi_b
+    bp=1-(1-b)**1.5; phi=(1-bp)*phi_d*g+bp*phi_b         # the loop opens first, the sides close after
     ds=np.gradient(Y)*cl; cy=np.cumsum(np.cos(phi)*ds); cz=np.cumsum(np.sin(phi)*ds); ic=np.argmin(d); cy=cy-cy[ic]
     half=np.radians(80); wid=(1-g)+g*(.40+.40*ss(d,5,15)); wid=(1-b)*wid+b*2*half*R/LX
-    kd=g*np.radians(74)/(LX/2*.42)*np.exp(-(d/7.5)**4.); k=(1-b)*kd+b/R+1e-5
+    kd=g*np.radians(KD)/(LX/2*.42)*np.exp(-(d/7.5)**4.); bk=b**2.2; k=(1-bk)*kd+bk/R+1e-5
     lift=ss(t,7.2,8.9)*(1-ss(t,9.3,12.4))   # the sheet is picked up at its rim
     z0=(cz-cz.min())
     f=lambda a:np.interp(Y0,Y,a)

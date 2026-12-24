@@ -6,7 +6,7 @@ A=Image.open('research/raw/architecture/city_schedel_116.jpg').convert('RGB'); a
 hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV); H,S,V=[hsv[...,i].astype(int) for i in range(3)]; yy,xx=np.mgrid[:1440,:1720]
 wall=(V<135)|((S>95)&~((H>92)&(H<125)&(yy<215*k)))
 wall=cv2.dilate(wall.astype(np.uint8),np.ones((3,3),np.uint8)); free=(1-wall).astype(np.uint8); free[:int(38*k)]=1; free[int(700*k):]=0
-n,l,st,_=cv2.connectedComponentsWithStats(free,connectivity=4); sky=np.isin(l,[l[int(80*k),int(800*k)],l[int(60*k),int(300*k)],l[int(100*k),int(1300*k)],l[int(20*k),int(700*k)]]+[i for i in range(1,n) if st[i,4]>900 and st[i,1]<520*k and st[i,1]+st[i,3]<560*k and st[i,2]>st[i,3]*.6 and np.mean(S[l==i])<60])
+n,l,st,_=cv2.connectedComponentsWithStats(free,connectivity=4); sky=np.isin(l,[l[int(80*k),int(800*k)],l[int(60*k),int(300*k)],l[int(100*k),int(1300*k)],l[int(20*k),int(700*k)]]+[i for i in range(1,n) if st[i,4]>4200 and st[i,1]<520*k and st[i,1]+st[i,3]<560*k and st[i,2]>st[i,3]*.6 and np.mean(S[l==i])<60])
 sky=cv2.dilate(sky.astype(np.uint8),np.ones((3,3),np.uint8))
 keep=1-sky; keep[:int(39*k)]=0; keep[:, :int(38*k)]=0; keep[:, int(1464*k):]=0; keep[int(1203*k):]=0
 n,l,st,_=cv2.connectedComponentsWithStats(keep.astype(np.uint8)); keep=(l==1+int(np.argmax(st[1:,4]))).astype(np.float32)

@@ -12,7 +12,7 @@ def setup(S):
 def frame(S,n):
     for h in S.have:                      # final frames first, rough ones where the final is missing
         if n in h: return h[n]
-    H=S.have[1] or S.have[0]; k=min(H,key=lambda q:abs(q-n)); return H[k]
+    H=S.have[0] if len(S.have[0])>=60 or not S.have[1] else S.have[1]; k=min(H,key=lambda q:abs(q-n)); return H[k]
 def draw(S,t):
     n=min(int(round(t*24)),479); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im))
     if S.ft is None: S.ft=S.tex(a,key='s15frame')

@@ -29,7 +29,7 @@ LIGHT='''
 uniform sampler2D page,vel; uniform sampler2D shadow; uniform float amb,rift,T; uniform vec2 RR;
 vec3 iris(float a,float r){ vec3 v=vec3(.56,.30,1.0),c=vec3(.10,.86,1.0),k=vec3(1.0,.22,.66); float s=.5+.5*sin(a*2.+T*.7+r*.0016); float q=.5+.5*sin(a*3.-T*.9+1.7+r*.0023); vec3 o=mix(v,c,smoothstep(.45,1.,s)); return mix(o,k,smoothstep(.50,1.,q)); }
 vec4 pagetex(vec2 p){ vec2 u=vec2((p.x*%VK%+960.)/1920.,(p.y*%VK%+540.)/1080.); return texture(page,vec2(u.x,1.-u.y)); }
-vec3 vellum(vec2 p){ return texture(vel,vec2(p.x/3300.+.5,p.y/2320.+.5)).rgb; }
+vec3 vellum(vec2 p){ vec2 u=vec2(p.x/3300.+.5,p.y/2320.+.5); u=1.-abs(1.-mod(u,2.)); return texture(vel,.04+.92*u).rgb; }   // mirrored: the lookup must never run off the sheet
 vec3 lit(vec3 col,vec3 n,vec3 W,float trans,float shadowv){        // n faces the viewer; W relative to C (y down, z to the viewer)
  vec3 key=normalize(vec3(-.45,-.62,.72)); float k=max(dot(n,key),0.)/key.z; float a=amb*(.30+.70*k)*shadowv;
  float r=length(W.xy); float an=atan(-W.x,W.y); vec3 L=vec3(-W.xy*.75,-190.-W.z*.35); float D=length(L); L/=D; float at=1./(1.+pow(D/760.,2.)); float fr=max(dot(n,L),0.); float bk=max(dot(-n,L),0.); vec3 I=iris(an,r);
@@ -37,17 +37,19 @@ vec3 lit(vec3 col,vec3 n,vec3 W,float trans,float shadowv){        // n faces th
 '''.replace('%VK%',str(VK))
 FSH='''#version 430
 '''+LIB+OPEN+LIGHT+'''
-in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float scl; uniform float buck;
+in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float buck;
+float rdg(float v){ return 1.-abs(2.*v-1.)*2.2; }
+float crease(vec2 q){ float r=max(length(q),1.); vec2 w=q+38.*vec2(vnoise(q*.011),vnoise(q*.011+7.)); return 44.*rdg(vnoise(w/r*4.6+w*.0015+4.))+20.*rdg(vnoise(w*.0052+9.))+6.*rdg(vnoise(w*.0125+2.)); }     // creases that run into the hole, and small crumples
 void main(){ vec4 c=pagetex(p); if(c.a<.02) discard; vec3 col=c.rgb/max(c.a,1e-3); float d=1e3; float glow=0.;
- { d=opening(p)-1.; float n=fbm(p*.05); float m=vnoise(p*.36); float raw=d; d+=(n-.5)*15.+(m-.5)*5.; float h=vnoise(vec2(atan(p.x,p.y)*420.,3.7))*7.*step(.0,raw); 
-   if(d<0.&&raw<200.) discard; float band=smoothstep(20.+14.*m,5.,d); vec3 rawc=vellum(p*2.3+vec2(300,40))*(.86+.35*vnoise(p*vec2(.5,.11)*2.)); col=mix(col,rawc*1.06,band*step(raw,60.)); glow=.50*exp(-max(d,0.)/7.)*step(raw,200.)+.26*exp(-max(d,0.)/60.)*step(raw,300.); col*=1.-.38*smoothstep(34.,14.,d)*smoothstep(8.,17.,d)*step(raw,60.); }
- vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; vec3 n=normalize(N); vec3 x=lit(col,n,W,.0,sh); float r=length(p); float an=atan(-p.x,p.y); x+=iris(an,r)*rift*glow*(.55+.6*col)*1.25;
+ { d=opening(p)-1.; float n=fbm(p*.05); float m=vnoise(p*.36); float raw=d; d+=(n-.5)*(15.+8.*smoothstep(200.,900.,length(p)))+(m-.5)*5.; float h=vnoise(vec2(atan(p.x,p.y)*420.,3.7))*7.*step(.0,raw); 
+   if(d<0.&&raw<200.) discard; float band=smoothstep(25.+16.*m,7.,d); vec3 rawc=vellum(p*2.3+vec2(300,40))*(.86+.35*vnoise(p*vec2(.5,.11)*2.)); col=mix(col,rawc*1.06,band*step(raw,60.)); glow=.30*exp(-max(d,0.)/7.)*step(raw,200.)+.22*exp(-max(d,0.)/60.)*step(raw,300.); col*=1.-.38*smoothstep(34.,14.,d)*smoothstep(8.,17.,d)*step(raw,60.); }
+ vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; float r=length(p); vec3 n=normalize(N); if(buck>.01){ float a=buck*smoothstep(R0_-20.,R0_+160.,r); float h0=crease(p); vec2 g=vec2(crease(p+vec2(7.,0.))-h0,crease(p+vec2(0.,7.))-h0)/7.; n=normalize(n+vec3(-g*a*.95,0.)); } vec3 x=lit(col,n,W,.0,sh); float an=atan(-p.x,p.y); x+=iris(an,r)*rift*glow*(.55+.6*col)*1.25;
  float fo=exp(-max(r-R0_,0.)/420.); x+=iris(an,r)*rift*col*fo*.42*sh; o=vec4(x*c.a,c.a); }'''.replace('R0_','1000.')
 FPE='''#version 430
 '''+LIB+LIGHT+'''
 in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float seed;
 void main(){ float m=vnoise(p*.36+seed); float n=fbm(p*.05+seed); float d=E.x-3.+(n-.5)*13.+(m-.5)*5.; float hair=vnoise(vec2(length(p)*.55,seed*7.))*vnoise(vec2(length(p)*1.9,seed*3.)); if(d<0.&&E.x>hair*9.-2.) discard;
- vec3 nn=normalize(N); bool front=nn.z>0.; vec4 c=pagetex(p); vec3 col; float tr;
+ vec3 nn=normalize(N); bool front=nn.z>.16; vec4 c=pagetex(p); vec3 col; float tr;
  vec3 v=vellum(p*1.4+seed*90.); v*=.90+.16*fbm(p*vec2(.03,.012)+seed); 
  if(front){ col=c.rgb/max(c.a,1e-3); tr=.35; } else { col=v*vec3(1.02,.98,.93); vec3 g=c.rgb; float ink=dot(g,vec3(.3,.6,.1)); col*=mix(.86,1.,smoothstep(.0,.6,ink)); tr=1.; }
  float band=smoothstep(13.+8.*m,2.,d); col=mix(col,v*1.12,band); if(!front) nn=-nn; vec3 x=lit(col,nn,W,tr,1.); float ed=exp(-max(d,0.)/7.); x+=iris(atan(-W.x,W.y),length(W.xy))*rift*ed*.40; o=vec4(x,1.); }'''
@@ -80,7 +82,7 @@ class Tear:
         """buckling: ridges that run into the hole, and corners that lift"""
         r=np.hypot(p[...,0],p[...,1]); f=np.arctan2(-p[...,0],p[...,1]); out=np.clip((r-R)/140,0,1); e=np.exp(-np.clip(r-R,0,None)/520); h=0
         for k,a,ph,sp in((9,30,.4,.9),(14,20,2.2,-1.3),(23,9,1.,2.1),(5,34,3.,.6)): h=h+a*np.sin(k*f+ph+sp*t+.9*np.sin(2*f+t*.7))
-        h=h*e*out+13*np.sin((r-R)*.020-t*7.)*out*np.exp(-np.clip(r-R,0,None)/380); cx=np.clip((np.abs(p[...,0])-1050)/600,0,1); cy=np.clip((np.abs(p[...,1])-650)/600,0,1); h=h*2.1+300*(cx*cy)**1.4*b; q=1-np.clip((.62-np.abs((f+np.pi)%(2*np.pi)-np.pi))/.5,0,1)*0; return h*b
+        h=h*e*out+13*np.sin((r-R)*.020-t*7.)*out*np.exp(-np.clip(r-R,0,None)/380); cx=np.clip((np.abs(p[...,0])-1050)/600,0,1); cy=np.clip((np.abs(p[...,1])-650)/600,0,1); h=h*3.3+340*(cx*cy)**1.4*b; q=1-np.clip((.62-np.abs((f+np.pi)%(2*np.pi)-np.pi))/.5,0,1)*0; return h*b
     def pull(s,p,b):
         """the sheet is dragged towards the hole"""
         r=np.hypot(p[...,0],p[...,1])[...,None]; return p*(1-.055*b*np.clip((r-R)/600,0,1)*np.clip(R/np.maximum(r,1),0,1))
@@ -103,7 +105,7 @@ class Tear:
     # ---- one frame
     def draw(s,S,page,cam,st):
         """page: a kept group painted with camera (0,80,0,VK). cam=(cx,cy,zoom,(shake)). st: dict of the tear's state (see scene.py)"""
-        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
+        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(buck=float(st['buck']),aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
         U['Rh']=[float(h) if h>30 else 0. for h in U['Rh']]
         with S.group(keep=True) as L:
             S.shader(SKY,dict(cc=((C[0]-cam[0])+cam[3][0]/cam[2],(C[1]-cam[1])+cam[3][1]/cam[2]),zm=cam[2],flood=float(st.get('flood',0)),pow_=float(st.get('pow',1)),grow=float(st.get('grow',0))),res=.5)

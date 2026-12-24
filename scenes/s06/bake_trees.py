@@ -10,7 +10,7 @@ n,lab,st,ce=cv2.connectedComponentsWithStats(cv2.morphologyEx(leaf.astype(np.uin
 yy,xx=np.mgrid[:im.shape[0],:im.shape[1]]
 for k,(cx,cy,rx,ry,tb) in T.items():
     d=(np.abs((xx-cx)/rx)**2.6+np.abs((yy-cy)/ry)**2.6); core=d<1
-    keep=(core&(green|leaf|(d<.62)))
+    keep=(core&(green|leaf|((d<.62)&(yy>cy-ry*.2))))
     for i in range(1,n):                         # whole leaves only: in if the middle is in
         if st[i,4]<60 or st[i,4]>6000: continue
         x,y=ce[i]; ins=abs((x-cx)/rx)**2.6+abs((y-cy)/ry)**2.6; m=lab==i

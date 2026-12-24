@@ -1,0 +1,4 @@
+assets/plates/s07/bank_blue.png (560, 2300, 4)
+assets/plates/s07/bank_red.png (560, 2300, 4)
+assets/plates/s07/bank_gold.png (331, 1500, 4)
+assets/plates/s07/sky.jpg (2760, 2100, 3)

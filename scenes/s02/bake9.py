@@ -9,7 +9,10 @@ def keep(p):
     if not os.path.exists(q): shutil.copy(p,q)
     return q
 def patches(p,boxes,scale): return [src(p,b,scale)[...,:3] for b in boxes]
-def quilt2(rows,W,H,B=110,L=36,seed=1,cand=36):
+def clean(a):
+    """where a scan patch holds something that is not earth: blue or red paint, long dark strokes"""
+    c=cv2.GaussianBlur(a,(0,0),1.6); l=c.mean(-1); bad=(np.abs(l-cv2.GaussianBlur(l,(0,0),12))>17)|(c[...,2]-c[...,0]>5)|(c[...,0]-c[...,1]>24); return cv2.dilate(bad.astype(np.uint8),np.ones((5,5)))
+def quilt2(rows,W,H,B=110,L=36,seed=1,cand=36,only=None):
     """rows: function(y)-> list of source images allowed at that height. Image quilting (Efros and Freeman) with random choice among the best candidates."""
     r=np.random.RandomState(seed); s=B-L; o=np.zeros((H+B,W+B,3),np.float32); used=[]
     def cut(e):                                    # e: h x L error, returns h x L mask: 0 keep old, 1 take new
@@ -25,10 +28,10 @@ def quilt2(rows,W,H,B=110,L=36,seed=1,cand=36):
         for x in range(0,W,s):
             best=[]; old=o[y:y+B,x:x+B]
             for _ in range(cand):
-                i=r.randint(len(S)); a=S[i]; f=r.rand()<.5; v=r.randint(a.shape[0]-B); u=r.randint(a.shape[1]-B); b=a[v:v+B,u:u+B]; b=b[:,::-1] if f else b; e=0.
+                i=r.randint(len(S)); a=S[i]; f=r.rand()<.5; v=r.randint(a.shape[0]-B); u=r.randint(a.shape[1]-B); b=a[v:v+B,u:u+B]; e=0. if only is None else 4e3*float(only[id(a)][v:v+B,u:u+B].mean()>.004); b=b[:,::-1] if f else b
                 if x: e+=((old[:,:L]-b[:,:L])**2).mean()
                 if y: e+=((old[:L]-b[:L])**2).mean()
-                e*=1+3*sum(1 for (j,vv,uu) in used[-90:] if j==i and abs(vv-v)<B*.5 and abs(uu-u)<B*.5); best.append((e,id(a),i,v,u,b))
+                e=(e+1)*(1+3*sum(1 for (j,vv,uu) in used[-90:] if j==i and abs(vv-v)<B*.5 and abs(uu-u)<B*.5)); best.append((e,id(a),i,v,u,b))
             best.sort(key=lambda q:q[0]); e,_,i,v,u,b=best[r.randint(4)]; used.append((i,v,u)); m=np.ones((B,B),np.float32)
             if x: m[:,:L]=np.minimum(m[:,:L],cut(((old[:,:L]-b[:,:L])**2).sum(-1)))
             if y: m[:L]=np.minimum(m[:L],cut(((old[:L]-b[:L])**2).sum(-1).T).T)
@@ -50,8 +53,8 @@ def tomeadow(a,yy,top,h):
     """grass strokes on an olive and gold-green ground lit from the upper left"""
     d=flatten(a); l=d.mean(-1,keepdims=True); d=l*1.02+(d-l)*.55; u=np.clip((yy-top[None])/float(h),0,1)[...,None]; g=lambda k:np.array(GR[k],np.float32); base=g('lit')*(1-np.clip(u/.22,0,1))+g('mid')*np.clip(u/.22,0,1); base=np.where(u>.35,g('mid')*(1-np.clip((u-.35)/.6,0,1))+g('low')*np.clip((u-.35)/.6,0,1),base); return base+d*np.array([1.,1.,.8])
 if on('soil'):
-    S=patches(SEP,[(2780,4640,3020,4790),(3130,4640,3680,4765),(2140,4660,2370,4865),(2460,4715,2800,4850),(1760,4925,2280,5015),(2780,5290,3040,5420),(1700,4640,1890,4850),(2745,4395,2960,4465)],.80); S=[flatten(np.pad(a,((40,40),(40,40),(0,0)),'reflect'),60)[34:-34,34:-34] for a in S]; W,H=2100,560
-    q=quilt2(lambda y:S,W,H,76,26,3); far=cv2.resize(quilt2(lambda y:S,int(W*1.5),260,76,26,5),(W,173),interpolation=cv2.INTER_AREA); yy=np.arange(H)[:,None]; k=np.clip((yy-70)/90.,0,1)[...,None]; ff=np.zeros_like(q); ff[:173]=far; q=ff*(1-k)+q*k
+    S=patches(SEP,[(3130,4670,3680,4765),(2140,4660,2370,4865),(2460,4715,2800,4850),(1760,4925,2280,5015),(1700,4640,1890,4850)],.80); S=[flatten(np.pad(a,((40,40),(40,40),(0,0)),'reflect'),60)[34:-34,34:-34] for a in S]; W,H=2100,560
+    OK={id(a):clean(a) for a in S}; print('clean soil',[round(1-float(v.mean()),2) for v in OK.values()]); q=quilt2(lambda y:S,W,H,64,22,3,60,OK); far=cv2.resize(quilt2(lambda y:S,int(W*1.5),260,64,22,5,60,OK),(W,173),interpolation=cv2.INTER_AREA); yy=np.arange(H)[:,None]; k=np.clip((yy-70)/90.,0,1)[...,None]; ff=np.zeros_like(q); ff[:173]=far; q=ff*(1-k)+q*k
     X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32)); per=13+Y*.075; ph=np.cumsum(1/per,0)+low(H,W,420,300,8)*.16+np.linspace(-1,1,W)[None]**2*1.1; ridge=np.sin(ph*2*np.pi); brk=np.clip(.62+.35*low(H,W,120,14,9),.1,1.2)      # ploughed ridges, wider toward us
     base=np.array([128,96,66],np.float32)*(1.08-.20*np.clip((yy-60)/470.,0,1))[...,None]; a=base+q*np.array([1.02,.95,.86])*1.15; a*=(1+.13*ridge*brk)[...,None]; a+=(np.maximum(ridge,0)**3*brk)[...,None]*np.array([15,10,4]); a+=low(H,W,360,160,4)[...,None]*np.array([7,5,3]); r=np.random.RandomState(6)
     for _ in range(520):                           # clods, lit on the left
@@ -63,7 +66,7 @@ if on('meadow'):
     W,H=5400,823; top=curve(W,[(0,560),(150,450),(420,270),(760,170),(1150,130),(1700,165),(2300,120),(2900,150),(3400,110),(4200,140),(W,120)],6,120,5); yy=np.arange(H)[:,None]
     q=quilt2(lambda y:M1 if y<250 else M1+M2 if y<330 else M2 if y<450 else M2+M4 if y<560 else M4+M3,W,H,92,32,11); a=tomeadow(q,yy,top,480); a+=low(H,W,520,210,12)[...,None]*np.array([12,8,2])+low(H,W,150,70,13)[...,None]*np.array([5,4,1])
     # the path: sandy, worn, wandering along the action from the field to the wood
-    S=patches(SEP,[(3130,4640,3680,4765),(2460,4715,2800,4850),(2780,4640,3020,4790)],.9); S=[flatten(np.pad(b,((40,40),(40,40),(0,0)),'reflect'),60)[36:-36,36:-36] for b in S]; X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32)); xs=np.arange(W)
+    S=patches(SEP,[(3130,4670,3680,4765),(2460,4715,2800,4850),(2140,4660,2370,4865)],.9); S=[flatten(np.pad(b,((40,40),(40,40),(0,0)),'reflect'),60)[36:-36,36:-36] for b in S]; X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32)); xs=np.arange(W)
     cy=curve(W,[(0,700),(420,520),(700,436),(1050,400),(1500,372),(1900,366),(2400,356),(2850,372),(3300,350),(3800,362),(4300,384),(4800,372),(W,350)],7,260,21); hw=curve(W,[(0,74),(500,46),(1000,30),(1800,27),(2600,30),(3500,33),(4500,34),(W,34)],3,90,22); d=np.abs(Y-cy[None])/hw[None]+.16*low(H,W,34,10,23)+.10*low(H,W,9,5,24)
     pm=np.clip((1.02-d)/.22,0,1)*np.clip(1-.22*np.clip(low(H,W,70,16,25)-.6,0,1)*2,0,1); pq=quilt2(lambda y:S,W,260,72,24,31); py=np.zeros((H,W,3),np.float32); y0=int(cy.min()-90); y0=max(0,y0); n=min(260,H-y0); py[y0:y0+n]=pq[:n]
     pc=np.array([190,164,118],np.float32)+py*np.array([1.,.95,.85])*1.1; rut=np.exp(-((d-.42)/.12)**2); pc*=(1-.13*rut)[...,None]; pc*=(1.06-.16*np.clip((Y-cy[None])/hw[None],-1,1))[...,None]; ed=np.clip(1-np.abs(d-1.02)/.16,0,1)[...,None]; a=a*(1-ed*.20); a=a*(1-pm[...,None])+pc*pm[...,None]
@@ -78,7 +81,10 @@ if on('near'):
     for name,seed,pts,fade in (('verge',61,[(0,70),(500,46),(1000,76),(1500,56),(1900,124),(2200,230),(2400,330)],0),('near_grass',71,[(0,330),(260,170),(620,70),(1100,48),(1600,84),(2100,60),(2400,96)],1)):
         W,H=2400,300; top=curve(W,pts,7,150,seed); yy=np.arange(H)[:,None]; u=np.clip((yy-top[None])/200.,0,1)[...,None]; a=np.array([104,122,56])*(1-u)+np.array([54,72,34])*u+quilt2(lambda y:M4,W,H,92,32,seed)*.8; a+=low(H,W,260,120,seed+1)[...,None]*np.array([10,8,2]); m=np.clip((yy-top[None])/2.+.5,0,1).astype(np.float32); a=np.ascontiguousarray(a.astype(np.float32)); cols=[(140,150,70),(112,130,58),(86,108,48),(176,168,88),(72,94,42),(98,120,54)]
         blades(a,m,top,2000,(16,46),seed+2,cols,.55,(0,1),(1,3),60); blades(a,m,top+60,1700,(18,44),seed+3,cols[1:],.6,(0,1),(1,3),160); keep(P+name+'.png'); r=np.random.RandomState(seed+4)
-        for _ in range(60): x=r.randint(20,W-20); y=top[x]+r.uniform(-16,90); c=[(238,230,208),(206,74,52),(230,190,96),(92,116,176)][r.randint(4)]; [cv2.circle(a,(int((x+4.2*np.cos(q))*8),int((y+4.2*np.sin(q))*8)),22,c,-1,cv2.LINE_AA,3) or cv2.circle(m,(int((x+4.2*np.cos(q))*8),int((y+4.2*np.sin(q))*8)),22,1.,-1,cv2.LINE_AA,3) for q in np.arange(5)*1.257]; cv2.circle(a,(int(x*8),int(y*8)),14,(214,168,60),-1,cv2.LINE_AA,3)
+        for _ in range(60):
+            x=r.randint(20,W-20); y=top[x]+r.uniform(-16,90); c=[(238.,230.,208.),(206.,74.,52.),(230.,190.,96.),(92.,116.,176.)][r.randint(4)]; Q=[(int((x+4.2*np.cos(q))*8),int((y+4.2*np.sin(q))*8)) for q in np.arange(5)*1.257]
+            for q in Q: cv2.circle(a,q,22,c,-1,cv2.LINE_AA,3); cv2.circle(m,q,22,1.,-1,cv2.LINE_AA,3)
+            cv2.circle(a,(int(x*8),int(y*8)),14,(214.,168.,60.),-1,cv2.LINE_AA,3)
         a=cv2.GaussianBlur(a,(0,0),.8); m=cv2.GaussianBlur(m,(0,0),.8); save(P+name+'.png',np.clip(a,0,255),m)
 def deteal(a,k=1.,tgt=(.86,1.,.52)):
     c=a[...,:3]; l=c.mean(-1,keepdims=True); w=np.clip((np.minimum(c[...,1],c[...,2]*1.12)-c[...,0]-4)/34,0,1)*np.clip((c[...,1]-c[...,2]*.86)/16,0,1)*k; w=cv2.GaussianBlur(w,(0,0),1.)[...,None]; t=np.array(tgt,np.float32); t=t/t.mean(); a=a.copy(); a[...,:3]=np.clip(c*(1-w)+l*t*w,0,255); return a

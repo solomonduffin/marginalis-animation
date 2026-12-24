@@ -1,0 +1,43 @@
+"""the valley of scene 02 as one picture for the middle of the page: castle left, river, crooked house right. Uses s02's own planes, set and people, so its improvements arrive here too."""
+import sys,importlib.util,math,copy
+sys.path.insert(0,'scenes/s02')
+from kit import *
+from kit.puppet import mat
+import numpy as np
+import valley,zonec
+def _load(name,path): sp=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+s02=_load('s02_scene','scenes/s02/scene.py')
+CX=2560.
+class NS:
+    """a private shelf for s02's puppets, in front of the real stage"""
+    def __init__(s,S): object.__setattr__(s,'_S',S)
+    def __getattr__(s,k): return getattr(object.__getattribute__(s,'_S'),k)
+def setup(S):
+    N=NS(S); s02.setup(N); return N
+def planes():
+    P=dict(valley.PLANES); g=lambda n,**k:P.__setitem__(n,tuple(k.get(a,v) for a,v in zip(('f','x','y','s','z','h','fl'),P[n])))
+    g('castle',x=P['castle'][1]+1010.,y=P['castle'][2]-10); return P
+PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
+def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                                       # there and back, so that s02's people loop in 4 s
+def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
+def poet(N,t,cx,k=1.,u=0.):
+    """he comes straight from scene 08, a gold statue bent over his flower. k: 0 gold, 1 flesh again. u 0..1: the sniff. Then he looks up, pleased."""
+    S=N; p=step(t); x,y,H=cx+FX,FY,FH; live=k>=1; zonec.ground(S,x,y+1,150,18); w=math.sin(TAU*p/4) if live else 0.
+    po=dict(torso=5+5*u+.6*w,head=14+7*u+1.6*w,armL=8+2*u,foreR=2-13*u); kw=dict(t=t if live else 0.,pose=po,seed=4,hide=('book',),jitter=1. if live else 0.)
+    M=S.poet.draw(x,y,H,shadow=.42,shadow_blur=10,shadow_off=(5,8),**kw)
+    if k<1: S.poet.draw(x,y,H,gild=1.,contrast=1.25,bright=1.22,glint=.5,opacity=1.-k,rim=.4,**kw)
+    F=M['foreR']@mat(66,96,14,1,1)@mat(0,0,-4,.60,.60,372,860); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
+    return M
+TAU=2*math.pi
+def acts(N,poet_k=1.,poet_u=0.,cx=None,people=True):
+    cx=CX if cx is None else cx
+    def river(S,t): 
+        if people: at(S,s02.river_acts,pong(t,6.),1239,-430,430)
+    def stage(S,t):
+        zonec.house(S,t)
+        if not people: return
+        q=pong(t); c=list(N._S.cam)
+        at(S,s02.flock,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,560); N._S.cam=c
+    return dict(river=river,stage=stage)
+def draw(N,t,ac=None,cx=CX):
+    S=N; N._S.camera(x=cx); valley.draw_valley(S,t,S.V,acts=ac if ac is not None else acts(N,cx=cx),skip=SKIP,planes=PL)

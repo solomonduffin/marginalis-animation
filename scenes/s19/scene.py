@@ -5,14 +5,20 @@ import path as PT
 from book2d import Book
 from margin import Margin
 DUR=21.0
-PAGE=next(p for p in('out/handover/page_full_clean.png','out/handover/page_full.png','assets/plates/s19/page_standin.png','assets/plates/s01/page_ivy.png') if os.path.exists(p))
+PAGE=next(p for p in('assets/plates/s19/page_s18.png','assets/plates/s19/page_standin.png','assets/plates/s01/page_ivy.png') if os.path.exists(p)); REAL='s18' in PAGE     # page_s18.png is made by pagebake.py from scene 18 itself
 PLATE='assets/plates/s19/plate.npz'
 def setup(S):
-    S.mg=Margin(S); S.book=Book(S,os.environ.get('S19DIR','out/frames3d/s19,out/frames3d/s19_rough').split(','),PAGE); S.pt=S.tex(PAGE); S.plate=S.book.load(PLATE) if os.path.exists(PLATE) else None
+    S.cast=None
+    if REAL:
+        sys.path.insert(0,'scenes/s18'); import pagecast; S.cast=pagecast.Cast(S)
+    S.mg=Margin(S); S.book=Book(S,os.environ.get('S19DIR','out/frames3d/s19,out/frames3d/s19_rough').split(','),PAGE); S.pt=S.tex(PAGE); S.wood=S.tex('assets/plates/s18/wood.jpg' if os.path.exists('assets/plates/s18/wood.jpg') else 'assets/plates/s01/wood.jpg'); S.plate=S.book.load(PLATE) if os.path.exists(PLATE) else None
 def cam2(S,P):
     z=50/36*1920/P['dist']/2320; S.camera((P['target'][0]-PT.FC[0])*2320,-(P['target'][1]-PT.FC[1])*2320,0,z)
 def live(S,t,veil):
-    S.sprite(S.pt,0,80,w=3300); S.mg.draw(t,veil=veil)
+    if t<3.: S.sprite(S.wood,0,80,w=5200); S.sprite(S.pt,0,80,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30)
+    S.sprite(S.pt,0,80,w=3336); S.sprite(S.pt,0,80,w=3300); 
+    if S.cast: S.cast.draw(S,28.+t,p=step(28.+t))
+    S.mg.draw(t,veil=0. if REAL else veil)
 def draw(S,t):
     P=PT.s19(t); veil=PT.sm(PT.pr(t,-.3,2.0))
     if t<PT.T3:
@@ -20,8 +26,8 @@ def draw(S,t):
         with S.group(keep=True) as g: live(S,t,1.)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         P3=PT.s19(PT.T3); k=P['dist']/P3['dist']; f=2666.667/P3['dist']; win=(.5+(P['target'][0]-P3['target'][0])*f/1920,.5-(P['target'][1]-P3['target'][1])*f/1080,k)
-        flat=1-PT.sm(PT.pr(t,.25,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame'],flat=max(flat,.10),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
-        a=flat; S.post.update(paper=.18*a,bloom=.45+.10*a,vig=.25+.10*a); return
+        flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame'],flat=flat+(1-flat)*.10,ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
+        a=flat; mx=lambda u,v:u+(v-u)*a; S.post.update(paper=mx(0.,.55),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
     t3=min(t,PT.TEND); f=int(round(t3*24)); pg=None
     if t<13.3:
         S.camera(0,80,0,.4655)
@@ -30,4 +36,4 @@ def draw(S,t):
     after=1-PT.sm(PT.pr(t,19.45,20.5)); S.camera(); S.book.draw(t,P if t<PT.TEND else PT.s19(PT.TEND),f=f,page=pg,mini=False,ex=EX+(1.35-EX)*PT.sm(PT.pr(t,PT.T3,14.)),flat=.10*(1-PT.sm(PT.pr(t,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if t>16 else None,grp=1.,dust=1.,side=1.)
     if t>PT.OUTAT+.1: S.book.smoke(t,PT.s19(PT.TEND),PT.OUTAT+.15,1-PT.sm(PT.pr(t,20.0,20.85)))
     S.post.update(fade=PT.sm(PT.pr(t,20.45,20.85)))
-EX=1.75
+EX=2.05

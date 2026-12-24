@@ -15,7 +15,38 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - The Fool reaches with the fist that holds the Compass, so the point of the Compass arrives in her palm instead of a hand.
 - The light in the opening is where the Fool is drawn to: he goes on past her and ends as a small black figure in the orange.
 - Angels, Fool and rings move at 8 poses a second. Sky, stars, light and camera are smooth.
-- The cast angels of group heavenhell were not ready, so these are cut for this scene.
+- The cast angels of group heavenhell arrived after this scene was built. I kept my own: they are painted panel angels in real gold, and the cast's golden angel is an ink drawing. The little angel here is therefore NOT the cast's `little`. If a later scene wants her back, she is exported as an ordinary puppet: `assets/cut/s13/little_gold` (made by `build/little.py`, not yet tested on screen).
+- Her face is repaired for the close shot: long cracks in the cheek closed, the bridge of the nose put back, and a painted closed eye added for blinks.
+- When the Fool takes the Compass to his chest, one thin perfect circle draws itself round him alone. It fades as he leaves. (The other circles, thin and pale between the rings of angels, belong to the painted sky.)
+- In the last second the light settles into flat printed bands, inwards from the rim, so that it becomes the sun of s14 at the same place and size (measured on s14's own first frame at 20:18).
 
-## Sound cues (seconds in the scene)
-See the end of this file; times are those of the final render.
+## Sound cues (seconds in the scene, which lasts 21.0)
+Names are those in `research/sound_cues.json`. Music idea from `research/sound.md`: `vox_dufay_ave_regina` over the bowl, slow wings, no low end at all. The angels hum; nobody sings a word anyone can follow.
+
+| time | what is seen | sound |
+|---|---|---|
+| 0.00-0.50 | flat lapis, stars, nothing moves | near silence; one long bowl note (`drone_singing_bowl_e`) |
+| 0.25-3.00 | the paint wakes and begins to flow | soft air rising with it, no low end |
+| 1.25 | the Fool's red shoes come up from below | cap bells, small and slow (`bell_sleigh`, sparse), going on until 6.5 |
+| 3.4, 3.6, 3.9, 4.1, 4.3, 4.6, 4.9, 5.3, 5.6, 5.8, 6.0, 6.2 | the twelve near angels arrive, one each | one slow cloth wing each (`sfx_wings_cloth`), one more voice each |
+| the same times | a small gold light where two hands join | one very soft glass note (`bell_glass`); each pair sounds when the later of the two arrives |
+| 5.0-6.5 | ring of 24, then of 48, fade in deep inside | the choir gets distance: more and more reverb |
+| 7.6-9.0 | the widest view, the whole rose turning | choir at its fullest |
+| 9.0-11.0 | the camera goes down to the little angel, a place opens in the ring | the choir thins to a single hum |
+| 11.875 | her hand is out | the hum stops moving and waits |
+| 11.75 / 12.4 | the Fool notices / is delighted | one cap bell / two quick ones |
+| 12.5-13.0 | he reaches | cloth |
+| 13.0 | the point of the Compass arrives in her palm | one tiny metal tick, dry and close |
+| 13.375 | he looks down at the Compass | nothing |
+| 13.4-14.2 | the Compass glints | a thin high shimmer, or nothing |
+| 14.25-15.0 | he looks at her | the quietest moment of the scene |
+| 15.125-15.75 | he draws the Compass to his chest | cloth, one cap bell |
+| 15.2-15.95 | the circle draws itself round him | one pure sine-like tone, a little off the choir's note; it fades 16.7-17.5 |
+| 16.25 | he looks back | nothing |
+| 16.5-17.75 | her hand comes down; 17.375 she closes her eyes and bows | the hum returns, one voice short |
+| 18.0-19.0 | the ring closes | `bell_glass` once at 18.95, when the last hands meet |
+| 16.4-20.6 | the light grows (in view from 18.2) | warmth and brightness swell; this is the only crescendo |
+| 18.5-20.2 | the Fool, black and tiny, goes into the light | last cap bell at 20.1 |
+| 19.75-20.7 | the light settles into flat bands | s14's sound may begin underneath |
+| 21.0 | cut on the disc | hard cut |
+

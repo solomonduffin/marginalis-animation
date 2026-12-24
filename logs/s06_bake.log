@@ -1,0 +1,12 @@
+[queue] s06 bake ground: waiting for cpu, 3 in line
+C:\Users\Solomon\Documents\Projects\marginalis-animation\scenes/s06\ground.py:58: RuntimeWarning: overflow encountered in exp
+  c=yy+am*np.sin(x/per*2+ph)+am*.6*np.sin(x/per*4.7+ph*2.3); d=(y-c); ht=(yy-YH)*.42+6; m=d>0; shade=np.where(m,.34*np.exp(-d/(ht*.55))-.20*np.clip((d-ht*.6)/ht,0,1),shade-.30*np.exp(d/(ht*.16)))
+g0 (883, 3750, 3)
+g0a (883, 3750, 3)
+g1a (883, 3750, 3)
+g1 (883, 3750, 3)
+g2a (883, 3750, 3)
+g2 (883, 3750, 3)
+g3a (883, 3750, 3)
+g3 (883, 3750, 3)
+order (883, 3750, 3)

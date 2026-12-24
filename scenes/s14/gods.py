@@ -1,7 +1,7 @@
 """The builder-gods and what they build. Everything is stacked masonry: tapered blocks, ledges, spires, turned drums, with etched ornament on the walls.
 Bones: 0 robe, 1 chest, 2 head, 3 upper lids, 4 brows L, 5 brows R, 6 pupils, 7 halo wheel; arm k: 8+8k upper, +1 fore, +2 hand, +3 index a, +4 index b, +5 fingers a, +6 fingers b, +7 thumb"""
 from ink3d import *
-STONE,TEAL,RUST,GOLD,DARK,EYE,BLACK=0,1,2,3,4,9,10
+STONE,TEAL,RUST,GOLD,DARK,EYE,BLACK,BONE=0,1,2,3,4,9,10,5
 def spire(m,x,y,z,w,h,mat=None,n=3,tex='auto'):
     r=m.rng; yy=y; ww=w; k=np.array([.5,.3,.2,.12])[:n]; k=k/k.sum()*h*.62
     for i in range(n):
@@ -59,6 +59,17 @@ def beam(at,L,w,seed,n=40,mat=STONE,mat2=RUST):
             for i in range(4): q.box(s*w*.545,-.72,d*(.24+.2*i),w*.05,.55,d*.05,tex=None,mat=DARK)
         q.box(0,-2.7,d*.06,w*.5,1.75,d*.16,top=1.9,topz=1.4,tex=None,mat=DARK); q.box(0,-3.6,d*.06,w*.06,.95,d*.02,top=7.,topz=8,tex=None,mat=mat2); proto.append(q)
     for i in range(n): m.merge(proto[0 if i%5==0 else 1+int(r.integers(3))],T(0,0,i*d))
+    return m
+def walkers(at,L,seed,P=26.):
+    """a procession in long coats, small as grain, for one road: +z, repeats every P so it can glide on for ever"""
+    m=Model(at,seed); r=m.rng; q=Model(at,seed+1); z=0.
+    while z<P-1.2:
+        n=int(r.integers(1,4))
+        for i in range(n):
+            x=(i-(n-1)/2)*.62+r.normal()*.07; zz=z+r.random()*.4; h=.50+.10*r.random(); mt=[RUST,TEAL,BONE,RUST][int(r.integers(4))]; q.box(x,0,zz,.34,h*.78,.30,top=.42,tex=None,mat=mt,size=1.); q.box(x,h*.78,zz,.13,h*.22,.13,top=.8,tex=None,mat=GOLD if r.random()<.4 else BONE,size=1.); q.box(x,h,zz,.10,h*.34,.10,top=.05,tex=None,mat=mt,size=1.)
+            if r.random()<.22: q.box(x+.2,0,zz-.05,.035,1.25,.035,tex=None,mat=DARK,size=1.); q.box(x+.2+.17,.86,zz-.05,.34,.36,.03,tex=None,mat=[GOLD,RUST][int(r.integers(2))],size=1.)
+        z+=.75+1.5*r.random()**2
+    for k in range(int(L/P)+2): m.merge(q,T(0,0,(k-1)*P))
     return m
 def ball(at,seed=5,R=5.):
     """a sphere with a stair that climbs its outside"""
@@ -130,7 +141,7 @@ def arm(m,k,mat,mat2,hs=1.35,LU=4.6,LF=4.4):
     m.bone=b+2; m.push(Sc(hs)); m.box(0,-1.15,0,1.02,1.15,.42,top=.72,topz=1.2,tex=('panel',None),mat=mat); m.box(0,-1.2,0,1.10,.14,.50,tex=None,mat=GOLD); m.pop()
     def fing(x,bones,L1,L2,w):
         m.bone=bones[0]; m.box(x,-L1,0,w,L1,w*.95,top=1.06,tex='pil',mat=mat); m.box(x,-L1-.02,0,w*1.12,.09,w*1.08,tex=None,mat=GOLD); m.box(x,-L1*.5,0,w*1.08,.06,w*1.04,tex=None,mat=mat2)
-        m.bone=bones[1]; m.box(x,-L2,0,w*.86,L2,w*.84,top=1.08,tex='mason',mat=mat); m.box(x,-L2-w*.18,0,w*.55,w*.18,w*.6,top=1.5,tex=None,mat=mat); m.box(x,-L2+w*.02,w*.44,w*.66,L2*.60,.05,tex=None,mat=GOLD,size=1.); m.box(x,-L2+w*.09,w*.475,w*.5,L2*.44,.03,tex=None,mat=EYE if False else GOLD,size=1.)
+        m.bone=bones[1]; m.box(x,-L2,0,w*.86,L2,w*.84,top=1.08,tex='pil',mat=mat); m.box(x,-L2-w*.18,0,w*.55,w*.18,w*.6,top=1.5,tex=None,mat=mat); m.box(x,-L2+w*.02,w*.44,w*.66,L2*.60,.05,tex=None,mat=GOLD,size=1.); m.box(x,-L2+w*.09,w*.475,w*.5,L2*.44,.03,tex=None,mat=EYE if False else GOLD,size=1.)
     s=hs; fing(0,(b+3,b+4),.62*s,.60*s,.235*s)
     for i,(x,l) in enumerate([(-.26,1.06),(-.51,1.),(-.76,.82)]): fing(x*s*side*-1 if False else x*s,(b+5,b+6),.62*s*l,.58*s*l,.225*s)
     m.bone=b+7; m.box(0,-.62*s,0,.27*s,.62*s,.25*s,top=1.1,tex='pil',mat=mat); m.box(0,-1.12*s,0,.22*s,.5*s,.21*s,top=1.1,tex=None,mat=mat); m.box(0,-.64*s,0,.29*s,.07,.27*s,tex=None,mat=GOLD); m.box(0,-1.08*s,.10*s,.15*s,.3*s,.03,tex=None,mat=GOLD)
@@ -159,6 +170,9 @@ def torso(m,mat,mat2,arms):
     for e in(-1,1):                                                                                                   # shoulders: gates with a town on top
         m.box(e*3.05,3.05,0,2.0,1.35,2.2,top=1.08,tex='panel',mat=mat2); ledge(m,e*3.05,4.4,0,2.1,2.3,.24,mat=GOLD,teeth=9); m.push(T(e*3.1,4.64,0)); town(m,2.1,2.0,.95,int(m.rng.integers(999)),4); m.pop()
         for i in range(3): m.box(e*(2.3+.75*i),2.45,-1.05,.18,.62,.2,top=2.2,tex=None,mat=mat)
+    for e in(-1,1):                                                                                                   # streets on the collar bones, and stairs down to them
+        m.push(T(e*1.42,4.66,.08)); town(m,1.15,2.15,.42,int(m.rng.integers(999)),4); m.pop()
+        for i in range(6): m.box(e*(.98+.09*i),4.64,-.95,.10,.34-.055*i,.42,tex=None,mat=STONE)
     m.box(0,4.6,.05,1.7,.5,1.5,top=.8,tex='frieze',mat=mat); m.lathe([(.72,0),(.62,.25),(.62,.55),(.75,.72)],14,0,5.0,.05,tex='win',reps=2,mat=mat2)
     if len(arms)>2: m.box(0,.9,.3,4.6,.7,1.4,top=1.05,tex='frieze',mat=mat)
     m.pop()

@@ -1,0 +1,45 @@
+# s05 MIRACLES (16.0 s)
+
+**Hand-over to s06 (last frame, fixed):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, pose `dict(armL=30,foreL=34,armR=-10,foreR=-14,torso=-2,head=3,crest=6,legL=-2,legR=3)` + dangle, face 'smug', eyes gold (emit .25), show=('crown',), compass in the hand on screen right (h_compass.png at foreL (326,408), turned -8, scale .235): the same as `fool_wide()` of s06 at p=0. He stands on the tub lid (centre 0,196; 210 wide). Behind his head the sun as a plain gold disc, centre (0,-236), radius 231. Horizon of the ground y 262. All others kneel. The Marotte stands at left, about (-640,508).
+
+**IN (from s04):** ring centre (0,-40) r 330 at camera (0,-290): the painted sun, asleep, fills it. The Fool hangs in it in the last pose of s04.
+
+## What happens, with exact times (sound: audio/cues/s05.json)
+| t | picture |
+|---|---|
+| 0.0 | Ring from s04 is now the gold rim of a sleeping sun. Grey cloud banks, cold square, sad heads at the bottom edge. |
+| 0.35-0.85 | a point of light runs round the ring; pause |
+| 1.125 | POP: the sun opens its eyes, rays grow, clouds are thrown off to both sides (gone by 2.3), warm light |
+| 1.25-3.5 | 18 birds burst out of the sun; crowd: shock, then half a second later joy. Camera tilts down, the Fool floats down behind the tub and lands 3.125 |
+| 3.25 | one loaf lies on the tub. Push in to hungry faces |
+| 4.08-4.58 | circle round the loaf; pause (the loaf trembles from 4.7) |
+| 4.875 | POP: 4, 11, 23, 40 loaves on four poses; the Fool vanishes behind them |
+| 5.375 | the heap goes up like a fountain; the cloud bank comes down and it rains bread to 7.9 |
+| 6.375 | one loaf hits the scholar on the head and stays there (small optional tock) |
+| 7.65-8.12 | whip pan right; the Fool flies over the roof, lands 8.25 |
+| 8.06-8.55 | circle over the crooked house; pause |
+| 8.875 | POP: a whole roof hangs in the air; the house, bald, crouches |
+| 9.125 / 9.25 | it hops up into its roof / sits down with a squash, dust; scaffold falls |
+| 9.4 | builder drops his beam, chimney smokes |
+| 9.5-11.3 | hats up and down (the shoveller's purple cap too: he is bald) |
+| 11.2 | CUT with the music stop: wide, the Fool on the tub, sun without a face as his halo |
+| 11.25-13.0 | the wave of kneeling, left to right |
+| 12.375 | the Marotte crawls in at the left edge |
+| 12.5-12.875 | two bearers lift the crown |
+| 12.8-13.38 | push in to the Fool and the crown; he looks at it |
+| 13.5 | he looks at us; blinks 14.0 |
+| 14.125 | looks at it again, too long; at 14.25 (bell, off screen left) only the ears of his cap twitch |
+| 14.625 | leans, hand out; 14.75 bearers wind up; 14.875 the crown flies; 15.0 in his hand |
+| 15.125 | on, over the cap; gold eyes; flash |
+| 15.36-15.92 | out to the wide: the halo clicks in line behind the crown, and the Marotte is standing there at the left |
+| 16.0 | hold |
+
+## Sources (all "use":"film")
+Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, cloud bank, lace, ground, bender, pair, sad man), _log_hut (hut), _temple (chapel), _samson_gate (gate, tree), _golden_calf, _miller (tub), _fire_worship. palace_getty_samson (loggia with spectators). Codex Manesse, manesse_poet_among_birds_flowers (birds). Augsburg Book of Miracles: miracles_sun_rings (sun with face), miracles_gold_ring (rim). House, hills, beams, ladder: s02 plates (Spinola Hours). Puppets: docs/cast.
+
+## Decisions
+- Deep manna-page blue down to a low horizon; hills only a haze. The first pale version killed every silhouette.
+- Loaves: painted ones from the page, rounded, re-inked with crust and three cuts so that they read as bread, not stones.
+- The sleeping, awake and smiling sun are one painting with redrawn lids and mouth; the halo has no face so that it does not fight with the Fool's.
+- `cpu.py SECONDS SCALE NAME COLUMNS`: layout check without the GPU, about 1 s a frame.
+- `bake.py STAGE.. FOLDER` makes all plates; cut1-4.json are the cuts.

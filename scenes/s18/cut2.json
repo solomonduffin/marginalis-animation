@@ -1,0 +1,11 @@
+[
+{"src":"research/raw/drolleries/charles_f123r_red_eared_dragon.jpg","box":[3420,1385,3830,1890],"pos":[[3679,1610],[3600,1700],[3640,1480]],"out":"assets/cut/s18/bee_eater.png","border":3},
+{"src":"research/raw/drolleries/charles_f24r_triangle_player.jpg","box":[1545,5200,2860,6000],"pos":[[2400,5450],[1850,5330],[1660,5400]],"out":"assets/cut/s18/birdlady.png","border":7},
+{"src":"research/raw/cosmos/jamnitzer_dodeca_variants.jpg","box":[280,790,1590,2115],"pos":[[930,1450]],"out":"assets/cut/s18/_so0.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_dodeca_variants.jpg","box":[1740,2230,3050,3560],"pos":[[2390,2890]],"out":"assets/cut/s18/_so1.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_icosa_variants.jpg","box":[500,2180,1810,3510],"pos":[[1150,2850]],"out":"assets/cut/s18/_so2.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_icosa_variants.jpg","box":[1955,2180,3270,3510],"pos":[[2610,2850]],"out":"assets/cut/s18/_so3.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_cube_variants.jpg","box":[470,790,1780,2115],"pos":[[1120,1450]],"out":"assets/cut/s18/_so4.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_cube_variants.jpg","box":[1930,3680,3240,5000],"pos":[[2580,4330]],"out":"assets/cut/s18/_so5.png","border":0},
+{"src":"research/raw/cosmos/jamnitzer_cube_variants.jpg","box":[470,2230,1780,3560],"pos":[[1120,2890]],"out":"assets/cut/s18/_so6.png","border":0}
+]

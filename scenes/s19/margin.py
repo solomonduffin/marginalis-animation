@@ -25,11 +25,11 @@ class Margin:
         """the painter left the skin bare here: same vellum, border fading out"""
         S=s.S
         if k<=0: return
-        with S.group(keep=True) as m: S.sprite(s.soft(),-10,900,w=2150,sy=656/2150,opacity=1.)
+        with S.group(keep=True) as m: S.sprite(s.soft(),-10,897,w=2150,sy=662/2150,opacity=1.)
         with S.group(mask=m['tex'],opacity=k) as g: page(S,'bare',0,0,1.,framed=False,paper=None)
     def soft(s):
         if not hasattr(s,'_soft'):
-            y,x=np.mgrid[-1:1:256j,-1:1:256j]; d=(np.abs(x)**3+np.abs(np.maximum(y,0))**3)**(1/3); a=np.clip((1-d)/.26,0,1); a=a*a*(3-2*a)*np.clip((y+1)/.02,0,1); s._soft=s.S.tex(np.dstack([np.full((256,256,3),255.),a*255]).astype(np.uint8),key='s19soft')
+            y,x=np.mgrid[-1:1:256j,-1:1:256j]; d=(np.abs(x)**3+np.abs(np.maximum(y,0))**3)**(1/3); a=np.clip((1-d)/.26,0,1); a=a*a*(3-2*a)*np.clip((y+1)/.012,0,1); s._soft=s.S.tex(np.dstack([np.full((256,256,3),255.),a*255]).astype(np.uint8),key='s19soft')
         return s._soft
     def draw(s,t,veil=1.,light=1.):
         S=s.S; p=step(t); s.veil(veil)
@@ -49,24 +49,24 @@ class Margin:
         face=pick(p,[(0,'happy'),(1.75,'calm'),(3.0,'us'),(3.25,'blink'),(3.375,'calm'),(5.6,'blink'),(5.75,'calm'),(SIT+.25,'asleep'),(DARK+.5,'us'),(DARK+.95,'blink'),(DARK+1.075,'us'),(DARK+1.6,'happy')])
         y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40,shadow_off=(4,7),shadow_blur=9,rim=.35)
         M=s.snail.draw(x,y,H,t=t,pose=pose,face=face,flip=True,seed=1,rot=rt,**a)
-        n=pick(p,[(0,5),(1.375,6),(2.375,7),(3.375,8)]); SP=[(330,560),(470,300),(735,190),(1010,240),(1245,430),(1330,700),(560,520),(790,400),(1080,520)]
+        n=pick(p,[(0,5),(1.375,6),(2.375,7),(3.375,8)]); SP=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
         for i in range(min(n,len(SP))): q=SP[i]; S.sprite_m(s.dab[i%4],M['shell']@mat(q[0],q[1],i*47,.62,.62,130,130),opacity=.96)
         s.M=M; s.sp=SP; return M
     def _fool(s,p,t):
         S=s.S; H=510; a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); go=p>=GO
-        # dab: reach, touch, back. After the snail has left, one more dab at nothing, and a look at the brush
-        d=[1.25,2.25,3.25,4.375]; k=0.
-        for q in d:
-            if q-.25<=p<q: k=.55
-            elif q<=p<q+.25: k=1.
+        # dab: draw back, touch, back. After the snail has left, one more dab at nothing, and a look at the brush
+        TC=[(5,59,23),(11,32,44),(5,32,44),(9,40,38)]; to,AL,FL=3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)
+        for q,c in zip((1.25,2.25,3.25,4.5),TC):
+            if q-.375<=p<q: to,AL,FL=c[0]-5,c[1]+13,c[2]+20
+            elif q<=p<q+.25: to,AL,FL=c
         sw=math.sin(p*2.6); arm=pick(p,[(0,None),(4.75,'look'),(5.6,'rest'),(8.75,'up'),(9.5,'rest')])
-        AL,FL=(-46-20*k,-52+16*k) if arm is None else (-58,-92) if arm=='look' else (-24,-60) if arm=='rest' else (-105+6*math.sin(p*12),-48)
-        pose=dict(root=(3 if go else 6+2*k,0,0),torso=(3+4*k if arm is None else -3,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(-AL if False else AL*-1,0,0),foreL=(-FL*-1 if False else FL*-1,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(4.75,-2),(5.0,8),(5.6,3),(8.6,-3)])+2*math.sin(p*1.9),0,0),crest=(pick(p,[(0,0),(3.0,-14),(3.6,-4),(6,4),(DARK,-16),(DARK+.5,0)]),0,0))
+        if arm: to,AL,FL=dict(look=(-3,58,92),rest=(-3,24,60),up=(-5,105-6*math.sin(p*12),48))[arm]
+        pose=dict(root=(8 if arm is None else 4,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(4.75,-2),(5.0,8),(5.6,3),(8.6,-3)])+2*math.sin(p*1.9),0,0),crest=(pick(p,[(0,0),(3.0,-14),(3.6,-4),(6,4),(DARK,-16),(DARK+.5,0)]),0,0))
         pose=add(pose,dangle(t,.8)); face=pick(p,[(0,'concentrate'),(1.5,'happy'),(1.875,'concentrate'),(2.5,'happy'),(2.875,'concentrate'),(4.625,'curious'),(5.0,'shock'),(5.5,'happy'),(6.25,'blink'),(6.375,'happy'),(7.0,'wonder'),(DARK+.125,'delight')])
         M=s.fool.solve(0,0,H,pose,True,0,1.,1.,11,t); hx,hy=s.fool.point(M,'hips',390,455); x0=-505.; y0=float(by(x0))-2
         m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(pick(p,[(0,6),(3.,14),(5.5,8),(DARK,-6),(DARK+.4,8)]),0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face=pick(p,[(0,'happy'),(2.0,'blink'),(2.125,'happy'),(3.1,'curious'),(4.6,'laugh'),(5.7,'happy'),(7.2,'wonder'),(DARK+.25,'delight'),(DARK+1.,'happy')]),flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap={} ,flip=True,seed=11,**a)
-        S.sprite_m(s.brush,M['foreL']@mat(292,432,-28,1.02,1.02,560,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
+        S.sprite_m(s.brush,M['foreL']@mat(292,432,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
         s.F=M
     def glow(s,t,k=1.):
         """what comes from outside: drawn after the candlelight, because it needs none"""

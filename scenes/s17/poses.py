@@ -15,11 +15,12 @@ UP,LEN=_spl([(1160,668),(1165,604),(1196,540),(1254,490),(1326,476),(1378,496),(
 def _ang(P): d=np.diff(P,axis=0); return np.unwrap(np.arctan2(d[:,1],d[:,0]))
 AU=_ang(UP); _s=np.linspace(0,1,N-1); KH=.60        # beyond KH it is the cock's head: it stays stiff
 _R=math.radians
-AL=np.interp(_s,[0,.14,.30,.46,KH],[AU[0],_R(-52),_R(2),_R(58),_R(86)]); _k=int(np.searchsorted(_s,KH)); AL[_k:]=AL[_k-1]+(AU[_k:]-AU[_k-1])*.62
+AL=np.interp(_s,[0,.12,.26,.42,.52,KH],[AU[0],_R(-44),_R(-4),_R(16),_R(66),_R(92)]); _k=int(np.searchsorted(_s,KH)); AL[_k:]=AL[_k-1]+(AU[_k:]-AU[_k-1])*.62
 HW=np.interp(np.linspace(0,1,N),[0,.15,.32,.46,.60,.72,1.],[128,116,86,60,66,88,88])
 def crest_grid(c,lag=0.,curl=0.):
     """c: 0 limp .. 1 as painted (may overshoot). lag: the tip follows late (-1..1). returns (dst grid, source grid), card px"""
     k=c-lag*_s*_s; a=AL+(AU-AL)*k+curl*_s*_s; st=LEN/(N-1); P=np.vstack([UP[:1],UP[:1]+np.cumsum(np.stack([np.cos(a),np.sin(a)],1)*st,0)])
+    P=P+np.array([58.,10.])*max(0.,min(1.,1-c))          # limp, it has slid over to one side of the cap
     def fr(Q): T=np.gradient(Q,axis=0); T/=np.hypot(*T.T)[:,None]; return np.stack([-T[:,1],T[:,0]],1)
     n0,n1=fr(UP),fr(P); v=np.linspace(-1,1,9); kap=np.convolve(np.pad(np.gradient(np.r_[a,a[-1]])/st,3,'edge'),np.ones(7)/7,'valid')      # inner side of the bend is squeezed, not folded
     k0=np.convolve(np.pad(np.gradient(np.r_[AU,AU[-1]])/st,3,'edge'),np.ones(7)/7,'valid'); w=HW[:,None]*v[None]; inn=np.maximum(0,np.sign(w)*(kap-k0)[:,None])*np.abs(w); f=1/(1+1.1*inn); return P[:,None]+n1[:,None]*(w*f)[...,None],UP[:,None]+n0[:,None]*w[...,None]

@@ -48,7 +48,9 @@ def slot(q,label,n=1,quiet=False,late=0.):
                 try: os.remove(x); break
                 except FileNotFoundError: break
                 except OSError: time.sleep(.05)
-def gpu_slot(label,late=None): return slot('gpu',label,1,late=late if late is not None else (90 if any(w in label for w in('blender','preview','final')) else 0))
+def gpu_slot(label,late=None):
+    if os.environ.get('GPU_FRONT'): late=-7200          # the director only: next in line
+    return slot('gpu',label,1,late=late if late is not None else (90 if any(w in label for w in('blender','preview','final')) else 0))
 def cpu_slot(label): return slot('cpu',label,2)
 if __name__=='__main__':
     if sys.argv[1]=='status':

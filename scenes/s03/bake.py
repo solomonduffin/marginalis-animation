@@ -1,6 +1,6 @@
 """Cuts the wood of s03 out of the scans, grades it to blue-green dusk and makes a light map for every piece.
 python scenes/s03/bake.py [name ...]   -> assets/cut/s03/NAME.png, NAME_l.png (lit from left) NAME_r.png (lit from right) or NAME_g.png (leaves), sheet in scratch"""
-import sys,os,numpy as np,cv2
+import sys,os,math,numpy as np,cv2
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 RAW='research/raw/landscapes/'; OUT='assets/cut/s03/'
@@ -35,15 +35,17 @@ def fillholes(m,mx):
 def leafkey(L,lo,hi,close=9,mn=60,holes=0):
     """leaves are lighter than the gaps: a jagged leafy edge with a solid inside"""
     m=(L>lo).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(close,close))); n,lab,st,_=cv2.connectedComponentsWithStats(m,connectivity=8); keep=np.zeros(n,bool); keep[1:]=st[1:,4]>mn; m=keep[lab].astype(np.uint8); m=fillholes(m,holes).astype(np.float32) if holes else m.astype(np.float32); return ss(.25,.75,G(m,.9))
-def leafy(polys,s=70,lo=.10,hi=.62,mn=500,holes=6000):
+def leafy(polys,s=70,lo=.10,hi=.62,mn=500,holes=6000,dim=0):
     '''scissor line that follows the leaves: solid in the middle, only bright leaf clusters survive near the edge'''
     def f(m,a,L,b,k):
+        if dim: L=L-3*ss(dim,dim+.08,G(lum(a),2.5))
         q=G(polymask(m.shape,polys,b,k),s*k); thr=np.interp(q,[0,.12,.5,.86,1],[2,1.05,hi,lo,-1]).astype(np.float32); b2=(G(L,1.6)>thr).astype(np.uint8)
         b2=cv2.morphologyEx(b2,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))); n,lab,st,_=cv2.connectedComponentsWithStats(b2,connectivity=8); kp=np.zeros(n,bool); kp[1:]=st[1:,4]>mn; b2=fillholes(kp[lab].astype(np.uint8),holes); return ss(.25,.75,G(b2.astype(np.float32),1.))
     return f
-def ext(n,raw,k=1.,g=.6,keep=.45,sat=.9,lo=None,hi=None,rimlight=True):
+def ext(n,raw,k=1.,med=0,g=.6,keep=.45,sat=.9,lo=None,hi=None,rimlight=True):
     '''grade a cut made by tools/cut.py'''
     a=np.asarray(Image.open(OUT+'raw/'+raw+'.png').convert('RGBA'),np.float32)/255; 
+    if med: a[...,:3]=np.stack([cv2.medianBlur((a[...,i]*255).astype(np.uint8),med) for i in range(3)],-1).astype(np.float32)/255
     if k!=1: a=np.clip(cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_LANCZOS4 if k>1 else cv2.INTER_AREA),0,1)
     m=a[...,3]; c=a[...,:3]; L=lum(c)**g; lo=np.percentile(L[m>.5],2) if lo is None else lo; hi=np.percentile(L[m>.5],98.5) if hi is None else hi; c,L=grade(c,g,lo,hi,keep,sat); save(n,clean(c,m),m,L,False); print(n,m.shape[::-1])
 def clean(c,a,r=3):
@@ -59,11 +61,13 @@ def save(n,c,a,L,trunk,rgb8=True):
         u=cyl(a); rel=.35+.9*t
         for s,k in ((1,'_r'),(-1,'_l')): q=ss(.05,1.,u*s)**1.6*rel; f(np.repeat(q[...,None],3,2),a).save(OUT+n+k+'.png',compress_level=3)
     else: q=ss(.30,1.,t)**1.1; f(np.repeat(q[...,None],3,2),a).save(OUT+n+'_g.png',compress_level=3)
-def cut(n,src,box,polys=None,k=1.,trunk=False,key=None,dark=None,sub=(),g=.55,keep=.4,feather=1.,lo=None,hi=None,fades=None,trim=None,smooth=0,amp=1.6,keyarea=None,fn=None,relief=0.):
+def cut(n,src,box,polys=None,k=1.,trunk=False,key=None,dark=None,sub=(),g=.55,keep=.4,feather=1.,lo=None,hi=None,fades=None,trim=None,smooth=0,median=0,amp=1.6,keyarea=None,fn=None,relief=0.,pre=None):
     """key=(lo,close,min): light leaves on dark. dark=(thr0,thr1): dark leaves on a light sky, only inside keyarea polygons"""
     x0,y0,x1,y1=box; a=scan(src)[y0:y1,x0:x1]
     if k!=1: a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_LANCZOS4); a=np.clip(a,0,1)
+    if median: a=np.stack([cv2.medianBlur((a[...,i]*255).astype(np.uint8),median) for i in range(3)],-1).astype(np.float32)/255
     if smooth: a=cv2.bilateralFilter(a.astype(np.float32),0,smooth,2.2)
+    if pre: a=pre(a)
     h,w=a.shape[:2]; P=lambda p,s=():polymask((h,w),p,box,k,s); m=np.ones((h,w),np.float32) if polys is None else G(rough(P(polys,sub),amp),.7)
     c,L=grade(a,g,lo,hi,keep)
     if key: kk=leafkey(G(L,1.2*k),*key[:1],1,*key[1:]); m=np.maximum(m*0 if polys is None else m,0) if False else m*kk
@@ -93,9 +97,9 @@ def t_giant():
     lf=leafy([[(170,-40),(1700,-40),(1700,420),(1010,480),(700,480),(560,440),(420,500),(330,760),(330,1240),(300,1400),(190,1420),(150,1200),(150,820),(230,560),(150,440)]],s=30,lo=.02,hi=.30,mn=2000,holes=10**6)
     def f(m,a,L,b,k):
         T=np.maximum(polymask(m.shape,[GT],b,k),lf(m,a,L,b,k)); sky=ss(.115,.20,G(lum(a),.8))*(1-polymask(m.shape,[GT],b,k)); return np.clip(T*(1-sky),0,1)
-    cut('t_giant',AN,(100,66,1560,2120),None,g=.5,k=1.15,fn=f)
+    cut('t_giant',AN,(100,66,1560,2120),None,g=.62,k=1.15,fn=f,median=7,hi=.60)
 @J
-def t_trunk(): cut('t_trunk',AN,(270,560,690,2120),[GT],trunk=True,g=.5,k=1.2)
+def t_trunk(): cut('t_trunk',AN,(270,560,690,2120),[GT],trunk=True,g=.62,k=1.2,median=7,hi=.60)
 @J
 def t_birch(): cut('t_birch',AN,(560,380,870,2120),[[(752,700),(800,700),(806,860),(803,1000),(800,1200),(802,1400),(800,1600),(795,1750),(790,1900),(792,2000),(830,2050),(800,2120),(720,2120),(705,2040),(710,1900),(715,1750),(735,1600),(742,1450),(735,1300),(738,1200),(742,1100),(745,900)]],trunk=False,dark=(.12,.20),keyarea=[[(570,395),(800,395),(860,640),(850,740),(800,860),(740,850),(570,760),(560,700),(630,560)]],g=.7,k=1.2)
 DRM=[(1420,1300),(1530,1300),(1532,1800),(1530,2100),(1530,2700),(1535,3000),(1548,3400),(1545,3800),(1540,4100),(1545,4400),(1555,4800),(1575,5000),(1602,5200),(1660,5310),(1765,5390),(1790,5450),(1740,5560),(1700,5640),(1680,5700),(1660,5560),(1600,5560),(1540,5520),(1490,5420),(1455,5300),(1430,5200),(1410,5000),(1404,4800),(1398,4400),(1398,4000),(1395,3600),(1400,3200),(1410,2900),(1428,2600),(1424,2300),(1412,2000)]
@@ -104,7 +108,7 @@ def t_main(): cut('t_main',R_,(1380,2700,1800,5720),[DRM],trunk=True,g=.6)
 @J
 def t_pale(): cut('t_pale',R_,(600,3480,1420,5560),[[(868,4350),(1012,4350),(1003,4800),(1020,5000),(1045,5200),(1085,5350),(1130,5400),(1040,5480),(960,5470),(930,5560),(700,5560),(700,5440),(780,5380),(836,5390),(850,5200),(856,5000),(868,4800)]],g=.55,fn=lambda m,a,L,b,k:np.maximum(m,polymask(m.shape,[[(600,3480),(1420,3480),(1420,4180),(1330,4280),(1200,4280),(1190,4420),(1020,4560),(930,4660),(870,4560),(880,4300),(680,4200),(610,4100),(690,3900),(680,3700),(620,3600)]],b,k)*leafkey(G(L,1.2),.50,1,11,240)))
 @J
-def t_dl(): cut('t_dl',L_,(28,2300,640,5330),[[(100,2300),(200,2300),(180,2420),(215,2600),(200,2750),(190,3000),(193,3400),(200,4000),(204,4400),(214,4750),(224,4860),(240,5330),(28,5330),(28,4900),(35,4000),(45,3000),(60,2700)]],trunk=True,g=.6,trim=.30)
+def t_dl(): cut('t_dl',L_,(28,2300,262,5330),[[(100,2300),(200,2300),(180,2420),(215,2600),(200,2750),(190,3000),(193,3400),(200,4000),(204,4400),(214,4750),(224,4860),(240,5330),(28,5330),(28,4900),(35,4000),(45,3000),(60,2700)]],trunk=True,g=.6,trim=.30)
 @J
 def t_dl2(): cut('t_dl2',L_,(210,2700,460,4900),[[(300,2700),(410,2700),(405,3000),(400,3600),(405,4000),(415,4400),(440,4700),(455,4900),(262,4900),(240,4650),(275,4450),(285,4200),(290,3800),(298,3400),(305,3000)]],trunk=True,g=.6,trim=.23)
 @J
@@ -140,17 +144,49 @@ def f_wallA(): cut('f_wallA',R_,(0,1100,1400,3500),None,g=.6,k=.8,fn=leafy([[(14
 def f_wallB(): cut('f_wallB',R_,(1100,1000,2027,3560),None,g=.6,k=.8,fn=leafy([[(1230,1150),(1920,1150),(1960,2200),(1900,3200),(1700,3400),(1450,3330),(1230,3000)]],s=65))
 @J
 def f_wallC(): cut('f_wallC',L_,(600,1000,2090,4400),None,g=.6,k=.75,fn=leafy([[(950,1160),(1980,1160),(1990,3800),(1800,4000),(1450,3800),(1100,3700),(930,3300),(790,2900),(1020,2500)]],s=70))
+def dome(cx,cy,rx,ry,n=26,seed=0,flat=.55):
+    r=np.random.default_rng(seed); return [(cx+rx*math.cos(a)*(1+.10*r.normal()),cy+(ry if math.sin(a)<0 else ry*flat)*math.sin(a)*(1+.08*r.normal())) for a in np.linspace(0,2*math.pi,n,endpoint=False)]
 @J
-def f_low(): cut('f_low',R_,(1130,4850,2027,5560),None,g=.56,k=1.1,fn=leafy([[(1180,5290),(1270,5190),(1400,5180),(1640,5040),(1800,5010),(1940,5080),(1990,5480),(1200,5500)]],s=36))
+def f_low(): cut('f_low',R_,(1560,4840,2027,5420),None,g=.56,k=1.3,fn=leafy([dome(1800,5150,185,170,seed=2)],s=30,lo=.12,hi=.55,mn=300))
 @J
-def f_low2(): cut('f_low2',R_,(180,4560,1420,5230),None,g=.56,k=1.1,fn=leafy([[(230,4900),(560,4880),(860,4900),(1150,4760),(1400,4700),(1400,5190),(230,5190)]],s=36))
+def f_low2(): cut('f_low2',R_,(170,4800,720,5260),None,g=.56,k=1.2,fn=leafy([dome(430,5080,215,130,seed=4)],s=26,lo=.12,hi=.55,mn=300))
+@J
+def b_a(): cut('b_a',BJ,(1180,2520,2220,3900),None,g=.6,k=.9,fn=leafy([dome(1700,3180,400,470,seed=6,flat=1.05)],s=46,lo=.10,hi=.50,mn=1500,dim=.22),lo=.05)
+@J
+def b_b(): cut('b_b',BJ,(1900,2800,2680,3900),None,g=.6,k=.9,fn=leafy([dome(2260,3330,290,420,seed=7,flat=1.05)],s=40,lo=.10,hi=.50,mn=1500,dim=.22),lo=.05)
+@J
+def b_c(): cut('b_c',BJ,(500,2900,1350,4300),None,g=.55,k=.9,fn=leafy([dome(920,3560,330,540,seed=8,flat=1.1)],s=46,lo=.10,hi=.50,mn=1500,dim=.20),lo=.03)
 # ---- walls and ground
 @J
 def w_far(): cut('w_far',R_,(0,3900,2027,5230),None,g=.58,k=1.)
 @J
 def g_slope():
     Q=[(40,5330),(200,5190),(420,5130),(700,5120),(1080,5105),(1200,5135),(1310,5185),(1440,5262),(1560,5262),(1661,5250),(1927,5222),(2050,5226),(2050,6200),(40,6200)]
-    cut('g_slope','../../../assets/plates/s03/slope',(40,5040,2050,6200),[Q],g=.72,k=1.1,amp=1.,smooth=.032,lo=.03,hi=.52,keep=.42)
+    cut('g_slope','../../../assets/plates/s03/slope',(40,5040,2050,6200),[Q],g=.72,k=1.1,amp=1.,smooth=.032,lo=.03,hi=.52,keep=.42,fn=grassedge,pre=lambda a:np.clip(unstripe(a)*blades(a.shape[0],a.shape[1],3)[...,None],0,1).astype(np.float32))
+    a=np.asarray(Image.open(OUT+'g_slope.png')).astype(np.float32)/255; L=lum(a[...,:3]); q=ss(.20,.42,G(L,9))*(.55+1.2*G(L,1.2)); q=np.maximum(q,ss(.18,.5,G(L,3))*.35); Image.fromarray((np.dstack([np.clip(q,0,1)]*3+[a[...,3]])*255).astype('uint8')).save(OUT+'g_slope_g.png')
+def unstripe(a,k=.85):
+    """takes out the vertical stains that look like drips when the panel is lit"""
+    a=a.astype(np.float32); s=cv2.GaussianBlur(a,(0,0),sigmaX=5,sigmaY=130)-cv2.GaussianBlur(a,(0,0),sigmaX=80,sigmaY=130); return np.clip(a-s*k,0,1)
+def blades(h,W,seed):
+    """short upright grass strokes"""
+    r=np.random.default_rng(seed); n=r.normal(size=(h,W)).astype(np.float32); n=cv2.GaussianBlur(n,(0,0),sigmaX=.9,sigmaY=5.5); n/=n.std(); q=cv2.GaussianBlur(r.normal(size=(h,W)).astype(np.float32),(0,0),42); q/=q.std(); return 1+.13*n*ss(-.6,1.,q)
+def grassedge(m,a,L,box,k):
+    """the scissor line along the hill becomes grass blades"""
+    h,w=m.shape; r=np.random.default_rng(7); N=lambda s:np.interp(np.arange(w),np.arange(0,w+s,s),r.normal(size=len(np.arange(0,w+s,s)))); d=(np.abs(N(3.2))*8*(.35+.65*ss(-.6,1.,N(60)))+N(40)*5+N(140)*7).astype(np.float32); X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); return cv2.remap(m,X,Y+d[None],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def flat(n,seed,und):
+    """a long, low swell of David's meadow with grass along the crest: the wood floor"""
+    a=scan('../../../assets/plates/s03/slope')[5430:6120,640:2030].copy(); bm=np.zeros(a.shape[:2],np.uint8); cv2.ellipse(bm,(1131-640,5690-5430),(48,62),0,0,360,255,-1); a=cv2.inpaint((a*255).astype(np.uint8),bm,9,cv2.INPAINT_TELEA).astype(np.float32)/255; a=cv2.resize(a,None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA); h,w=a.shape[:2]; ov=140; r=np.random.default_rng(seed); W=w*3-2*ov
+    o=np.zeros((h,W,3),np.float32); wt=np.zeros((h,W,1),np.float32); win=np.minimum(ss(0,ov,np.arange(w,dtype=np.float32)),ss(0,ov,np.arange(w,dtype=np.float32)[::-1]))[None,:,None]+1e-4
+    for i in range(3): b=a if (i+seed)%2 else a[:,::-1]; x=i*(w-ov); o[:,x:x+w]+=b*win; wt[:,x:x+w]+=win
+    a=unstripe(cv2.bilateralFilter((o/wt).astype(np.float32),0,.03,2.))*blades(h,W,seed)[...,None]; lf=G(a,60); a=np.clip(a-lf*.55+lf.mean((0,1))*.55,0,1)      # evens out the big tiles
+    X=np.arange(W)/W; top=70+und*(.5*np.sin(X*6.28*1.0+seed)+.3*np.sin(X*6.28*2.3+seed*2.1)+.2*np.sin(X*6.28*4.1+seed*.7))+150*(1-ss(0,.16,X))+150*(1-ss(0,.16,1-X)); N=lambda s:np.interp(np.arange(W),np.arange(0,W+s,s),r.normal(size=len(np.arange(0,W+s,s))))
+    bl=np.abs(N(3))*7*(.35+.65*ss(-.4,1.,N(70)))+N(9)*2; Y=np.arange(h,dtype=np.float32)[:,None]; m=ss(-1.2,1.2,Y-(top-bl)[None]).astype(np.float32); m*=ss(0,.04,X)[None]**.5*0+1
+    d=Y-top[None]; L0=lum(a)**.72; blade=1+.28*np.repeat(G(r.normal(size=(h,W)).astype(np.float32),1.)[::1],1,1)*3*np.exp(-np.maximum(d,0)/60); a=np.clip(a*(blade*(.62+.75*np.exp(-np.maximum(d,0)/70)))[...,None],0,1).astype(np.float32)
+    c,L=grade(a,.72,.03,.56,.42); save(n,clean(c,m),m,L,False); q=(ss(.15,.6,L)*(.25+1.1*np.exp(-np.maximum(d,0)/55)))*m; Image.fromarray((np.dstack([np.clip(q,0,1)]*3+[m])*255).astype('uint8')).save(OUT+n+'_g.png'); print(n,(W,h))
+@J
+def g_flat(): flat('g_flat',1,55)
+@J
+def g_flat2(): flat('g_flat2',4,70)
 @J
 def g_tuss1(): cut('g_tuss1',R_,(1100,5090,1600,5840),None,g=.58,k=1.2,fn=leafy([[(1180,5210),(1290,5170),(1420,5180),(1440,5330),(1480,5480),(1540,5600),(1420,5760),(1220,5760),(1150,5560)]],s=26,lo=.12,hi=.55,mn=900))
 @J
@@ -162,7 +198,12 @@ def p_dock(): ext('p_dock','dock',1.3)
 @J
 def p_blue(): ext('p_blue','blue',1.3)
 @J
-def p_stump(): ext('p_stump','stump',1.1)
+def in_trunk():
+    """the trunk that closes s02, given a right edge so that it can slide on out of the frame here"""
+    a=np.asarray(Image.open('assets/plates/s02/closing.png').convert('RGBA')).astype(np.float32)/255; a=a[:,:-20]; al=a[...,3]; r=np.roll(al[:,::-1],217,0); X=np.linspace(0,1,a.shape[1],dtype=np.float32)[None]; al2=np.minimum(al,r); d=G(al2,28); a[...,:3]*=(1-.75*ss(.86,1.,X)*1.)[...,None]*(.35+.65*ss(.5,.98,d))[...,None]**np.where(X>.5,1.,0.)[...,None]
+    Image.fromarray((np.dstack([a[...,:3],al2])*255+.5).astype('uint8')).save(OUT+'in_trunk.png',compress_level=3); print('in_trunk')
+@J
+def p_stump(): ext('p_stump','stump',1.1,med=5)
 @J
 def p_mush(): ext('p_mush','mush',1.2,keep=.7)
 @J

@@ -1,0 +1,48 @@
+# s17 THE BLANK PAGE (29.0 s)
+
+Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hole, fibres, dust, shadows; importable), `poses.py` (rest poses, the bending cock's crest), `plate.py` (builds the skin plate), `build_fool.py` (builds the seated Fool as ink and as pigment, the crown, the muddy Marotte, the ones at the edge), `look_fool.py` (pose check on the CPU, no queue), `mont.py`, `round.sh`.
+
+## Sources on screen (names as in research/sources)
+- `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
+- The Fool, his crown and the Marotte: the shared puppets in `assets/cut/fool`, Cloisters Playing Cards, about 1475-80 (Met, CC0). The back view, the crossed legs and the raised arm are drawn new in the same ink and pigments.
+- At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); angel head and wing-tip: `ethiopian_green` of docs/cast/world.md.
+
+## Decisions
+- The outline Fool is his own ink: lines lifted from the card by a black-hat filter, laid on bare skin. Line, pigment and arrival time are three rigs with the same joints, so the colour can soak from the lap outwards at any pose.
+- Colour arrives twice: a red wash first, the true pigments a moment behind it. The face is last, the eyes last of all.
+- The page is darkest during the hold, so that the uncoloured Fool is the palest thing on it. The warmth returns with the Marotte.
+- The crown catches on the edge of the hole, hesitates, then goes.
+- The camera rests close on the hole, right of centre, so that moving back uncovers the Fool.
+- The first frame corrects for the house grade and measures #E9DDC0.
+- Figures: 8 poses a second. Camera, wind, fibres, dust, light and the soaking colour: smooth.
+
+## For s18 (same set)
+`sys.path.insert(0,'scenes/s17'); from world import World,GY`; `W=World(S)`; `S.camera(-292,16,0,1)`; `W.page(t,group,**mood(29))`; `W.fibres(t)`; `W.dust(t)`. Hole centre is world (0,0), the ruled line is y=212, the Fool sits at x=-470 (450 tall), the Marotte stands at x=-1010 (358 tall). The last frame is `out/handover/s17_last.png`.
+
+## Sound cues (seconds in the scene)
+| t | cue |
+|---|---|
+| 0.0-0.3 | nothing at all |
+| 0.3-3.3 | air, rising slowly, low; the draught through the hole |
+| 6.1, 7.1 | dry paper: he looks left, looks right |
+| 8.25 | the crown is lifted off, a small dry tick |
+| 9.0 | gust, the crown leaves his hand |
+| 9.5 | it catches on the edge (tick) |
+| 9.9-10.2 | it slips in; no sound of landing, ever |
+| 10.4-15.0 | the hold: only wind, thinner and thinner |
+| 15.0 | one small bell |
+| 16.0 | the bell again, nearer |
+| 17.1, 17.75 | the Marotte lands: wood on skin, with bell |
+| 18.4 | it falls flat, bell jangle; small bounce 18.5 |
+| 19.0-19.25 | scrabble, up |
+| 19.75 | lands, stops |
+| 20.6 / 21.1 | leaps / lands in his lap |
+| 21.1-23.9 | the colour soaks in: a warm chord that opens |
+| 23.6 | he closes his eyes; opens them 23.9 |
+| 24.5-25.8 | he laughs or cries |
+| 25.4 | a paw slaps over the edge |
+| 26.0 | wing-tip, rustle |
+| 26.4 | claw, scratch |
+| 26.75, 27.0 | two tugs at the silk |
+| 27.25 / 27.75 | the Marotte hops off / lands |
+| 28.4 | the thread snaps taut: one clear plucked note, ringing into s18 |

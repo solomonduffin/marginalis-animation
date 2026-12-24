@@ -258,6 +258,7 @@ def outputs(tmp):
 if o.dry:
     for x in((0.,1.3,3.7,4.3,5.,8.) if not LATE else (11.,12.6,14.,16.,17.3,19.,19.5)): pose(getattr(PT,o.which)(x))
     print('DRY OK'); sys.stdout.flush(); os._exit(0)
+if o.which=='s01' and o.a==0 and os.path.exists('logs/s01_samples'): o.samples=int(open('logs/s01_samples').read()); o.chunk=118
 HH=o.h or round(o.w*9/16); gpu(S,o.samples,o.w,HH,adaptive=.04); S.cycles.max_bounces=5; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=2; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=3.; S.view_settings.view_transform='Raw'
 S.render.image_settings.file_format='PNG'; S.render.use_compositing=True
 fn=getattr(PT,o.which.split('_')[0]) if o.which!='plate' else None

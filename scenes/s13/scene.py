@@ -24,13 +24,16 @@ def ring_state(i,t,p):
     up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(70,374,up),160,far); r=lerp(r,341,g); return r,r*lerp(.30,.236,g),7.2*p,lerp(.9,.17,up)+.42*far
 N=(12,24,48)
 def draw_far_ring(S,i,t,p,warm):
-    rn,h,a0,hz=ring_state(i,t,p); al=smooth(prog(p,3.4+i*.9,5.2+i*.9))
-    if al<=0: return
-    n=N[i]; hr=rn+h*.075; fxb=dict(flat=clamp(hz-.10*warm),flatcol=LAP,opacity=al,tint=((.97 if i==1 else .90)+.18*warm,(.96 if i==1 else .85)+.02*warm,(.94 if i==1 else .78)-.18*warm),shadow=0); late=[]
+    rn,h,a0,hz=ring_state(i,t,p); t0=3.4+i*1.1 # they light up one after another, from the foot of the ring round both sides to the top
+    if p<=t0: return
+    hz=clamp(hz-.10*warm); dark=1-.62*hz # distance is depth of shadow, only a little blue: gold mixed with much blue turns mauve
+    n=N[i]; hr=rn+h*.075; fxb=dict(flat=.22*hz,flatcol=(.02,.035,.17),tint=((.97 if i==1 else .90)+.18*warm,(.96 if i==1 else .85)+.02*warm,(.94 if i==1 else .78)-.18*warm),shadow=0); late=[]
     for j in range(n):
+        tj=t0+1.7*min(j,n-j)/(n/2); al=smooth(prog(p,tj,tj+.375))
+        if al<=0: continue
         th=math.radians(a0+360*j/n+90); x,y=rn*math.cos(th),rn*math.sin(th); phi=math.degrees(th)-90; k=2*math.pi*j/n
         def hand(m): q=th+math.pi/n*m; rr=hr+h*.022*math.sin(p*2.1+(j+(m-1)/2)*2*math.pi*(3 if i==1 else 6)/n); return rr*math.cos(q),rr*math.sin(q)
-        gl=.5+.5*math.sin(2*math.pi*j/n*2-p*1.3+i); f=dict(fxb); f['bright']=.80+.34*gl
+        gl=.5+.5*math.sin(2*math.pi*j/n*2-p*1.3+i); f=dict(fxb); f['opacity']=al; f['bright']=(.80+.34*gl)*dark*(1+1.1*math.sin(math.pi*prog(p,tj+.125,tj+1.0)))
         late+=S.an.draw(x,y,h,phi,look=[1,3,5,2,8,4,10,7][j%8] if i==1 else [1,8,3,10,5,6][j%6],hl=hand(1),hr=hand(-1),head=4*math.sin(p*1.6+k*4),sway=2.2*math.sin(p*1.9+k*3),skirt=5*math.sin(p*1.9-.5+k*3),wspread=-26 if i==2 else -16,fx=f,small=True,hs=(.8,.8),late=False)
     for a,M,k in late: S.an.part(a,M,**k)
 # arrival of the twelve: they come from the edges and take hands
@@ -102,11 +105,15 @@ def circle(S,t,M,cam): # the Fool's own perfect circle: one alone, against the r
     if a<=0 or M is None: return
     hx,hy=S.fool.point(M,'torso',300,300); x,y,z=cam; S.shader(CIRC,dict(ce=((hx-x)*z/540,-(hy-y)*z/540),rad=142*z/540,am=a,sw=smoother(prog(t,15.2,15.95))*1.02,wd=1.5/540),blend='add')
 # ------------------------------------------------------------------ the light in the opening
-SUN='''uniform float rad,am,zoom; uniform vec2 ce; vec4 image(vec2 p){ vec2 q=(p-ce)/zoom; float r=length(q); float R0=rad/540.; if(rad<=.5) return vec4(0); float e=fwidth(r); float d=1.-smoothstep(R0-e,R0+e,r); float u=r/R0; float an=atan(q.y,q.x); float br=fbm(vec2(an*9.,r*7.-T*.10))*.6+fbm(vec2(an*31.,r*16.-T*.16))*.4; vec3 c=mix(vec3(1.30,.98,.46),vec3(1.12,.58,.14),smoothstep(.10,.80,u+(br-.5)*.55)); c=mix(c,vec3(.92,.30,.05),smoothstep(.70,1.02,u+(br-.5)*.30)); c*=.86+.32*br; float k=an/6.28318*150.; float id=floor(k); float fr=abs(fract(k)-.5+.25*(hash11(id+3.)-.5)); float a0=.10+.30*hash11(id+.5),a1=.55+.45*hash11(id+7.); float ln=smoothstep(.13/u*.5,.03/u*.5,fr)*smoothstep(a0,a0+.05,u)*(1.-smoothstep(a1,a1+.12,u)); c*=1.-.30*ln; c*=1.-.35*smoothstep(.985,1.,u); float g=exp(-max(r-R0,0.)*5.5)*.55*am; vec3 G=vec3(1.0,.42,.10)*g; return vec4(mix(G,c,d),max(d,0.)); }'''
+SUN='''uniform float rad,am,zoom,bd; uniform vec2 ce; vec4 image(vec2 p){ vec2 q=(p-ce)/zoom; float r=length(q); float R0=rad/540.; if(rad<=.5) return vec4(0); float e=fwidth(r); float d=1.-smoothstep(R0-e,R0+e,r); float u=r/R0; float an=atan(q.y,q.x); float br=fbm(vec2(an*9.,r*7.-T*.10))*.6+fbm(vec2(an*31.,r*16.-T*.16))*.4; vec3 c=mix(vec3(1.30,.98,.46),vec3(1.12,.58,.14),smoothstep(.10,.80,u+(br-.5)*.55)); c=mix(c,vec3(.92,.30,.05),smoothstep(.70,1.02,u+(br-.5)*.30)); c*=.86+.32*br; float k=an/6.28318*150.; float id=floor(k); float fr=abs(fract(k)-.5+.25*(hash11(id+3.)-.5)); float a0=.10+.30*hash11(id+.5),a1=.55+.45*hash11(id+7.); float ln=smoothstep(.13/u*.5,.03/u*.5,fr)*smoothstep(a0,a0+.05,u)*(1.-smoothstep(a1,a1+.12,u)); c*=1.-.30*ln;
+ // in the last second the light settles into flat printed bands, inwards from the rim: the sun of the next scene (s14), same place, same size
+ vec3 B=vec3(1.36,1.10,.68); float ew=fwidth(u); float bl=0.; B=mix(B,vec3(1.25,.99,.41),smoothstep(-ew,ew,u-.485)); B=mix(B,vec3(1.20,.84,.22),smoothstep(-ew,ew,u-.622)); B=mix(B,vec3(1.13,.61,.13),smoothstep(-ew,ew,u-.752)); B=mix(B,vec3(1.06,.39,.08),smoothstep(-ew,ew,u-.885));
+ bl=max(max(smoothstep(.006,.002,abs(u-.485)),smoothstep(.006,.002,abs(u-.622))),max(smoothstep(.006,.002,abs(u-.752)),smoothstep(.006,.002,abs(u-.885)))); B*=(.92+.16*br)*(1.-.22*bl)*(1.-.17*ln); B+=vec3(.22,.13,.03)*exp(-u*u*7.); c=mix(c,B,.90*smoothstep(0.,.22,bd*1.22-(1.-u)));
+ c*=1.-.35*smoothstep(.985,1.,u); float g=exp(-max(r-R0,0.)*5.5)*.55*am; vec3 G=vec3(1.0,.42,.10)*g; return vec4(mix(G,c,d),max(d,0.)); }'''
 def sun(S,t,cam,glow=False):
     rad=300*smoother(prog(t,16.4,20.6))**1.15; 
     if rad<1: return 0
-    x,y,z=cam; S.shader(SUN,dict(rad=rad,am=smooth(prog(t,16.6,20)),zoom=z,ce=((-x*z)/540,(y*z)/540))); return rad
+    x,y,z=cam; S.shader(SUN,dict(rad=rad,bd=smooth(prog(t,19.75,20.7)),am=smooth(prog(t,16.6,20)),zoom=z,ce=((-x*z)/540,(y*z)/540))); return rad
 def spheres(t,p,z,hinge):
     a=smooth(prog(t,6.2,8.4))*(1-hinge)
     if a<=0: return ()

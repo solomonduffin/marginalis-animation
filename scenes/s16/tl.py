@@ -58,7 +58,7 @@ def dini(nu,nv,tw=.2,turns=2.,v0=.02,v1=1.95):
 def boy(nu,nv):
     u,v=uv(nu,nv); z=(1e-3+.998*v)*np.exp(2j*np.pi*u); d=z**6+np.sqrt(5)*z**3-1; g1=-1.5*np.imag(z*(1-z**4)/d); g2=-1.5*np.real(z*(1+z**4)/d); g3=np.imag((1+z**6)/d)-.5; g=g1**2+g2**2+g3**2; return np.stack([g1/g,g2/g,g3/g],-1)
 # form keys: (hold from, hold to, name, tilt about x, lean about y, spin about z, size)
-FORMS=[(8.0,10.35,'wave',None,0,(0,0),RMAX),(11.0,11.4,'cat',24,-10,(-34,-20),1.58),(12.05,12.4,'heli',12,14,(4,14),1.66),(13.0,13.4,'enn',40,-16,(38,50),1.60),(14.05,15.0,'kuen',6,7,(108,138),1.74),(15.65,16.0,'dini',14,-20,(214,226),1.80),(16.6,16.95,'boy',58,12,(306,318),1.55)]
+FORMS=[(8.0,10.35,'wave',None,0,(0,0),RMAX),(11.0,11.4,'cat',24,-10,(-34,-20),1.58),(12.05,12.4,'heli',12,14,(4,14),1.66),(13.0,13.4,'enn',40,-16,(38,50),1.60),(14.05,15.0,'kuen',6,7,(166,196),1.74),(15.65,16.0,'dini',14,-20,(222,234),1.80),(16.6,16.95,'boy',58,12,(306,318),1.55)]
 _C={}
 def _form(n,nu,nv,t):
     if n=='wave': return (wave(nu,nv,t)@rz(60*D2R).T if t>=9.9 else wave(nu,nv,t))/RMAX
@@ -81,7 +81,7 @@ def main_local(t,nu,nv):
         if t<=b or i==len(FORMS)-1: return get(n)
         a2,n2=FORMS[i+1][0],FORMS[i+1][2]
         if t<a2: 
-            k=s3((t-b)/(a2-b)); A,B=get(n),get(n2); M=A*(1-k)+B*k; q=lambda X:math.sqrt(float((X[::4,::4]**2).sum(-1).mean())); return M*min(1.45,(q(A)*(1-k)+q(B)*k)/q(M))      # it keeps its size while it changes
+            k=s3((t-b)/(a2-b)); A,B=get(n),get(n2); M=A*(1-k)+B*k; q=lambda X:math.sqrt(float((X[::4,::4]**2).sum(-1).mean())); mr=math.sqrt(float((M[::3,::3]**2).sum(-1).max())); return M*min(1.45,(q(A)*(1-k)+q(B)*k)/q(M),1.0/mr if .05<k<.95 else 9.)      # it keeps its size while it changes
 def main(t,nu=420,nv=260):
     R,s=main_pose(t); return main_local(t,nu,nv)*s@R.T
 # ------------------------------------------------------------------ the Geometer

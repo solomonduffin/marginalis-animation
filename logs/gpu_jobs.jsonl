@@ -133,3 +133,51 @@
 {"at": "20:22:49", "label": "s03 frames", "wait": 225.9, "run": 3.8, "setup": 2.4}
 {"at": "20:22:56", "label": "s17 frames", "wait": 189.6, "run": 7.0, "setup": 3.3}
 {"at": "20:23:07", "label": "s09 try", "wait": 196.3, "run": 11.8}
+{"at": "20:24:42", "label": "s13 preview", "wait": 293.2, "run": 94.2, "setup": 2.0}
+{"at": "20:25:29", "label": "s14 preview", "wait": 325.7, "run": 46.7, "setup": 8.9}
+{"at": "20:26:46", "label": "blender s15 rough", "wait": 352.2, "run": 77.7}
+{"at": "20:27:20", "label": "s02 preview", "wait": 392.2, "run": 33.7, "setup": 2.8}
+{"at": "20:27:23", "label": "s04 frames", "wait": 243.4, "run": 2.9, "setup": 1.9}
+{"at": "20:29:20", "label": "blender s01 final 3D", "wait": 281.8, "run": 117.1}
+{"at": "20:31:18", "label": "blender s16 hi", "wait": 382.7, "run": 117.6}
+{"at": "20:31:49", "label": "s03 preview", "wait": 490.9, "run": 30.8, "setup": 2.6}
+{"at": "20:32:12", "label": "blender s19 plate", "wait": 513.1, "run": 22.7}
+{"at": "20:33:50", "label": "s09 preview", "wait": 527.0, "run": 98.5, "setup": 1.8}
+{"at": "20:35:11", "label": "s13 preview", "wait": 562.9, "run": 80.4, "setup": 2.1}
+{"at": "20:36:08", "label": "s17 preview", "wait": 611.3, "run": 57.6, "setup": 4.6}
+{"at": "20:36:17", "label": "s14 frames", "wait": 539.5, "run": 8.6, "setup": 7.7}
+{"at": "20:36:22", "label": "s06 frames", "wait": 496.7, "run": 5.0, "setup": 3.4}
+{"at": "20:36:24", "label": "s18v frames", "wait": 468.2, "run": 1.7, "setup": 1.1}
+{"at": "20:37:03", "label": "s15 preview", "wait": 534.0, "run": 38.4, "setup": 0.0}
+{"at": "20:37:31", "label": "s04 preview", "wait": 567.4, "run": 28.5, "setup": 1.7}
+{"at": "20:37:43", "label": "s10 frames", "wait": 490.7, "run": 11.5, "setup": 8.5}
+{"at": "20:39:41", "label": "blender s16 hi", "wait": 348.8, "run": 118.1}
+{"at": "20:40:15", "label": "s03_b preview", "wait": 453.7, "run": 34.1, "setup": 1.9}
+{"at": "20:40:21", "label": "s11 frames", "wait": 392.9, "run": 5.8, "setup": 4.3}
+{"at": "20:40:44", "label": "s05 frames", "wait": 398.8, "run": 23.5, "setup": 4.3}
+{"at": "20:42:48", "label": "blender s01 final 3D", "wait": 511.7, "run": 124.0}
+{"at": "20:43:10", "label": "s08 frames", "wait": 469.1, "run": 14.2, "setup": 13.1}
+{"at": "20:43:16", "label": "s09 try", "wait": 463.6, "run": 6.4}
+{"at": "20:43:19", "label": "s13 frames", "wait": 428.1, "run": 2.7, "setup": 0.6}
+{"at": "20:43:27", "label": "s12 frames", "wait": 428.5, "run": 7.5, "setup": 4.6}
+{"at": "20:43:30", "label": "s17 frames", "wait": 431.8, "run": 3.0, "setup": 2.1}
+{"at": "20:43:33", "label": "s02_r2 frames", "wait": 382.4, "run": 3.0, "setup": 1.0}
+{"at": "20:44:02", "label": "blender s15 keys", "wait": 386.0, "run": 29.5}
+{"at": "20:44:42", "label": "s14 preview", "wait": 349.7, "run": 39.2, "setup": 6.5}
+{"at": "20:45:06", "label": "s13_prof preview", "wait": 7.3, "run": 24.7, "setup": 0.7}
+{"at": "20:45:09", "label": "s04 frames", "wait": 311.2, "run": 2.6, "setup": 1.8}
+{"at": "20:45:16", "label": "s17_prof preview", "wait": 1.5, "run": 6.5, "setup": 1.6}
+{"at": "20:45:23", "label": "s10 frames", "wait": 314.8, "run": 7.0, "setup": 3.6}
+{"at": "20:45:25", "label": "s19 frames", "wait": 268.8, "run": 2.3, "setup": 1.1}
+{"at": "20:46:06", "label": "s16 preview", "wait": 326.6, "run": 40.6, "setup": 2.0}
+{"at": "20:46:07", "label": "s13_uc_old frames", "wait": 27.1, "run": 1.6, "setup": 0.7}
+{"at": "20:46:10", "label": "s13 frames", "wait": 132.0, "run": 2.2, "setup": 0.7}
+{"at": "20:46:17", "label": "s07 frames", "wait": 120.6, "run": 6.7, "setup": 4.2}
+{"at": "20:46:22", "label": "s09 try", "wait": 119.4, "run": 5.3}
+{"at": "20:46:41", "label": "engine test", "wait": 1.2, "run": 18.7}
+{"at": "20:47:20", "label": "s03 final", "wait": 224.6, "run": 39.2, "setup": 2.5}
+{"at": "20:47:50", "label": "engine test", "wait": 19.8, "run": 29.6}
+{"at": "20:48:45", "label": "s05 preview", "wait": 274.6, "run": 55.3, "setup": 2.3}
+{"at": "20:48:47", "label": "t01_hop preview", "wait": 37.7, "run": 2.2, "setup": 1.5}
+{"at": "20:49:11", "label": "s08 preview", "wait": 316.5, "run": 23.7, "setup": 4.6}
+{"at": "20:49:14", "label": "t01_hop final", "wait": 22.7, "run": 2.4, "setup": 1.5}

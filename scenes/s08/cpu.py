@@ -53,7 +53,7 @@ class Stage:
         if tuple(crop)!=(0,0,1,1): L=L.copy(); q=np.zeros(L.shape[:2],bool); q[int(crop[1]*lh):int(crop[3]*lh+.5),int(crop[0]*lw):int(crop[2]*lw+.5)]=1; L[~q]=0
         W=np.array([[1,0,-x0],[0,1,-y0],[0,0,1.]])@A@np.diag([tw/lw,th/lh,1]); p=cv2.warpAffine(L,W[:2],(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR); D=s.cv[y0:y1,x0:x1]
         if shadow>0:
-            a=cv2.GaussianBlur(np.roll(p[...,3],(round(shadow_off[1]*s.ss),round(shadow_off[0]*s.ss)),(0,1)),(0,0),max(.6,shadow_blur*s.ss*.5))*shadow*opacity; D*=1-a[...,None]; D[...,3]+=a
+            a=cv2.GaussianBlur(cv2.warpAffine(p[...,3],np.float32([[1,0,shadow_off[0]*s.ss],[0,1,shadow_off[1]*s.ss]]),(p.shape[1],p.shape[0])),(0,0),max(.6,shadow_blur*s.ss*.5),borderType=cv2.BORDER_CONSTANT)*shadow*opacity; D*=1-a[...,None]; D[...,3]+=a
         a=p[...,3:]; r=p[...,:3]/np.maximum(a,1e-3); l=(r@np.array([.299,.587,.114],np.float32))[...,None]; r=l+(r-l)*sat; r=(r-.5)*contrast+.5; r=np.maximum(r,0)*bright*np.array(tint,np.float32); r=r+(np.array(flatcol,np.float32)-r)*flat
         if gild>0:
             q=np.clip(l*1.12,0,1)**.72; ss=lambda a,b:(lambda u:u*u*(3-2*u))(np.clip((q-a)/(b-a),0,1)); G=np.array([.13,.055,.01],np.float32)+(np.array([.78,.5,.11],np.float32)-np.array([.13,.055,.01],np.float32))*ss(.12,.66); G=G+(np.array([1,.86,.5],np.float32)-G)*ss(.62,1.)*.85; r=r+(G-r)*gild

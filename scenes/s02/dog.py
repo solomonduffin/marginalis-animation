@@ -3,7 +3,7 @@ It thinks three times: 5.4 the sheep (stop, look, leap) / 9.1 the page (ears up,
 from kit import *; import math, json
 D='assets/cut/s02/dog/'; J=json.load(open(D+'poses.json')); SC=.33; sin=math.sin; X0=J['cx']; G=J['ground']; MW,MH=J['size']; P2='assets/plates/s02/'
 SHEEP=5.375; SCARE=6.0; SPOT=9.0; CROUCH=9.75; LEAP=10.0; GRAB=10.125; OFF=10.875
-_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1770),(SPOT+.25,1812),(CROUCH,1812),(LEAP,1800),(GRAB,2010),(OFF,2016),(11.5,2470),(13.125,3265),(14.6,4250)]
+_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1770),(SPOT+.25,1812),(CROUCH,1812),(LEAP,1800),(GRAB,2010),(OFF,2016),(11.5,2510),(13.125,3310),(13.5,3560),(14.5,4500)]
 def x(p): return keys(p,_K,ease=lambda u:u)
 def y(p): return keys(p,[(0,430),(OFF,430),(11.4,432),(13.,430),(14.5,436)],ease=lambda u:u)
 def pose(p):

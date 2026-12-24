@@ -291,3 +291,147 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:22  cast.** The shared cast, labelled: world.
 
 ![](cast/2022_cast_world.jpg)
+
+**20:23  s09.** s09: the tear after rebalancing, colour first and white only at the heart (after)
+
+![](s09/2023_f_19.80.jpg)
+
+**20:24  s13.** s13: preview version 2
+
+[watch the clip](s13/2024_preview.mp4)
+
+**20:25  s14.** s14: preview version 1
+
+[watch the clip](s14/2025_preview.mp4)
+
+**20:27  s02.** s02: preview version 2
+
+[watch the clip](s02/2027_preview.mp4)
+
+**20:28  s16.** Handover: the last frame of scene 15 (left), the same solid in scene 16 (middle), and the solid with its paint gone (right)
+
+![](s16/2028_cmp15.jpg)
+
+**20:31  s03.** s03: preview version 1
+
+[watch the clip](s03/2031_preview.mp4)
+
+**20:33  s09.** s09: preview version 1
+
+[watch the clip](s09/2033_preview.mp4)
+
+**20:35  s13.** s13: preview version 3
+
+[watch the clip](s13/2035_preview.mp4)
+
+**20:36  s17.** s17: preview version 2
+
+[watch the clip](s17/2036_preview.mp4)
+
+**20:36  s14.** Opening frame of the orange world: three causeways with three ideas of down, a horned god in the haze, the sun taken over from the blue heaven.
+
+![](s14/2036_s14_0.00.jpg)
+
+**20:36  s14.** The Looker's face is now a wall: courses of stone on the chin, windows in the cheeks, streets on the shoulders.
+
+![](s14/2036_s14_12.90.jpg)
+
+**20:37  s15.** s15: preview version 1
+
+[watch the clip](s15/2037_preview.mp4)
+
+**20:37  s04.** s04: preview version 2
+
+[watch the clip](s04/2037_preview.mp4)
+
+**20:37  s10.** First light on the flood: starry lapis page, the speech scroll of the quarrel, the skin road
+
+![](s10/2037_s10_11.50.jpg)
+
+**20:37  s10.** The first refugee looks at us
+
+![](s10/2037_s10_3.00.jpg)
+
+**20:43  s13.** The far rings now light up one after another in shadowed gold; before, they faded in as grey ghosts
+
+![](s13/2043_s13_6.50.jpg)
+
+**20:43  s13.** The hinge again: her face repaired, the sky cleared of scratches
+
+![](s13/2043_s13_14.50.jpg)
+
+**20:43  s17.** s17 the embrace: colour has soaked back into the Fool, he closes his eyes before they open as ordinary eyes
+
+![](s17/2043_s17_23.90.jpg)
+
+**20:43  s17.** s17 the hold, second pass: page dimmed so the uncoloured Fool is the palest thing on it
+
+![](s17/2043_s17_12.00.jpg)
+
+**20:43  s02.** First close look at the Fool: eye to eye with the snail
+
+![](s02/2043_s02_r2_16.00.jpg)
+
+**20:43  s02.** The Fool now comes from behind the crooked house, over the dog, into open sky
+
+![](s02/2043_s02_r2_13.25.jpg)
+
+**20:44  s14.** s14: preview version 2
+
+[watch the clip](s14/2044_preview.mp4)
+
+**20:45  s04.** The touch, second version: he hops, his hand meets the compass tip and the world stops with him hanging in the air
+
+![](s04/2045_s04_8.20.jpg)
+
+**20:45  s04.** The face with gold eyes, and the outsider for a third of a second
+
+![](s04/2045_s04_16.40.jpg)
+
+**20:45  s19.** s19, first full picture of the margin: the Fool still painting while the snail has already left
+
+![](s19/2045_s19_5.20.jpg)
+
+**20:46  s02.** The valley before and after the palette pass: acid green and a blurred field above, olive grass and real painted soil below
+
+![](s02/2046_s02_before_after.jpg)
+
+**20:46  s16.** s16: preview version 1
+
+[watch the clip](s16/2046_preview.mp4)
+
+**20:46  s15.** The folded land at 14.4 s, before and after: above, the first rough mountain with the castle cut off by the frame; below, the new solve, where the mountain opens like a cave, far fewer sheets cut through each other and people walk on the underside.
+
+![](s15/2046_before_after.jpg)
+
+**20:46  s15.** The valley in the middle of folding at 11.3 s, first full-size still: the river becomes a ribbon on edge and the paper people walk on.
+
+![](s15/2046_fold_1130.jpg)
+
+**20:46  s13.** The ending: the light settles into the printed sun of the next scene, same place and size
+
+![](s13/2046_s13_20.96.jpg)
+
+**20:46  s09.** s09: the great circle crosses the painted frame and the ivy border
+
+![](s09/2046_h_9.60.jpg)
+
+**20:46  s07.** The tower, first good still: the Fool enthroned and the Marotte at his ear
+
+![](s07/2046_s07_14.80.jpg)
+
+**20:46  s07.** The tower, first good still: mortar on the bricklayer's hat
+
+![](s07/2046_s07_3.70.jpg)
+
+**20:47  s03.** s03: final version 2
+
+[watch the clip](s03/2047_final.mp4)
+
+**20:48  s03.** First complete final: grass floor, round trees, cast shadow, the snail follows. The Marotte says no
+
+![](s03/2048_f64.jpg)
+
+**20:48  s05.** s05: preview version 1
+
+[watch the clip](s05/2048_preview.mp4)

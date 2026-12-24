@@ -1,7 +1,7 @@
 """Cut-paper compositor on the GPU. Coordinates: stage units = pixels at 1080p, origin at screen centre, x right, y DOWN.
 z = depth (0 = focus plane, >0 further, <0 nearer). Positions and sizes are given AS SEEN WITH THE CAMERA AT REST; parallax appears when the camera moves.
 Things are painted in the order you call them. See docs/KIT.md."""
-import os,math,ctypes,contextlib,sys
+import os,math,ctypes,contextlib,sys,struct
 for _d in('nvapi64.dll',):
     try: ctypes.WinDLL(_d)          # puts OpenGL on the NVIDIA GPU
     except OSError: pass
@@ -97,6 +97,15 @@ def _premul_file(p,only_make=False):
             os.replace(tmp,f)
     except OSError: pass
     return a
+class _Uni:
+    """sets shader values, but only those that changed since the last draw (thousands of sprites a frame)"""
+    __slots__=('o','v')
+    def __init__(s,p): s.o={k:p[k] for k in p if isinstance(p[k],moderngl.Uniform)}; s.v={}
+    def __call__(s,k,v):
+        if k in s.v and s.v[k]==v: return
+        o=s.o.get(k)
+        if o is not None: o.value=v
+        s.v[k]=v
 class Stage:
     def __init__(self,ss=1,w=W,h=H):
         self._gl=moderngl.create_standalone_context(require=430)
@@ -108,10 +117,10 @@ class Stage:
             for i in range(n-1): a=j*n+i; idx+=[a,a+1,a+n,a+1,a+n+1,a+n]
         self._gv=c.buffer(g.tobytes()); self._gi=c.buffer(np.array(idx,'i4').tobytes())
         mk=lambda v,f:c.program(vertex_shader=v,fragment_shader=f)
-        self._prog=dict(sp=mk(VS,FS),sh=mk(VS,SH),comp=mk(FULL,COMP),br=mk(FULL,BR),post=mk(FULL,POST),pt=mk(PV,PF),mesh=mk(MV,MF)); self._va={}
+        self._prog=dict(sp=mk(VS,FS),sh=mk(VS,SH),comp=mk(FULL,COMP),br=mk(FULL,BR),post=mk(FULL,POST),pt=mk(PV,PF),mesh=mk(MV,MF)); self._va={}; self._u={k:_Uni(self._prog[k]) for k in('sp','sh')}
         for k in('sp','sh'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv'); self._va[k+'g']=c.vertex_array(self._prog[k],[(self._gv,'2f','uv')],self._gi)
         for k in('comp','br','post'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv')
-        self._texs={}; self._shp={}; self._pool=[]; self._stack=[]; self._base=self._fbo(); self._cur=self._base
+        self._cams={}; self._texs={}; self._shp={}; self._pool=[]; self._stack=[]; self._base=self._fbo(); self._cur=self._base
         self._blm=c.texture((self.RW//2,self.RH//2),4,dtype='f2'); self._blf=c.framebuffer([self._blm]); self._out=c.framebuffer([c.texture((w,h),3)])
         self._white=c.texture((1,1),4,b'\xff'*4); self._d2={}
         pp=os.path.join(ROOT,'assets','tex','vellum_mul.png'); self._pap=None
@@ -133,6 +142,12 @@ class Stage:
         if d<=60: return None
         f=F/d; a=math.radians(r); co,si=math.cos(a)*zm*s,math.sin(a)*zm*s
         return np.array([[co,-si,self.RW/2+self.shake[0]*s],[si,co,self.RH/2+self.shake[1]*s],[0,0,1.]])@np.array([[f/f0,0,-cx*f],[0,f/f0,-cy*f],[0,0,1.]])
+    def _camf(self,z,screen):
+        k=(z,screen,*self.cam,*self.shake); v=self._cams.get(k,0)
+        if v==0:
+            if len(self._cams)>4000: self._cams.clear()
+            C=self.cammat(z,screen); v=self._cams[k]=None if C is None else (tuple(C[0].tolist()),tuple(C[1].tolist()))
+        return v
     def project(self,x,y,z=0):
         """where a stage point lands on the 1080p screen (centre origin)"""
         v=self.cammat(z)@np.array([x,y,1.]); return (v[0]-self.RW/2)/self.ss,(v[1]-self.RH/2)/self.ss
@@ -158,22 +173,23 @@ class Stage:
         self.sprite_m(t,np.array([[c*a,-q*b,x-(c*a*ax-q*b*ay)],[q*a,c*b,y-(q*a*ax+c*b*ay)],[0,0,1.]]),z=z,**fx)
     def sprite_m(self,img,M,z=0,opacity=1.,tint=(1,1,1),add=(0,0,0),sat=1.,bright=1.,contrast=1.,gild=0.,glint=0.,shadow=.0,shadow_off=(5,9),shadow_blur=10,shadow_col=(.06,.03,.05),rim=0.,dissolve=0.,dissolve_col=(1.8,1.3,.5),emit=0.,flat=0.,flatcol=(0,0,0),blend='over',wave=None,wave_pin=None,crop=(0,0,1,1),mask=None,screen=False,sharp=-.5):
         if opacity<=0: return
-        t=self.tex(img); C=self.cammat(z,screen)
+        t=self.tex(img); C=self._camf(z,screen)
         if C is None: return
-        A=C@M; tw,th=t.size; cr=np.array([[crop[0]*tw,crop[1]*th,1],[crop[2]*tw,crop[1]*th,1],[crop[0]*tw,crop[3]*th,1],[crop[2]*tw,crop[3]*th,1.]]); pts=(A@cr.T)[:2]; m=80*self.ss
-        if pts[0].max()<-m or pts[1].max()<-m or pts[0].min()>self.RW+m or pts[1].min()>self.RH+m: return
-        sc=math.sqrt(abs(A[0,0]*A[1,1]-A[0,1]*A[1,0]))
+        (m00,m01,m02),(m10,m11,m12)=M[0].tolist(),M[1].tolist(); (c00,c01,c02),(c10,c11,c12)=C
+        a00=c00*m00+c01*m10; a01=c00*m01+c01*m11; a02=c00*m02+c01*m12+c02; a10=c10*m00+c11*m10; a11=c10*m01+c11*m11; a12=c10*m02+c11*m12+c12
+        tw,th=t.size; x0,y0,x1,y1=crop[0]*tw,crop[1]*th,crop[2]*tw,crop[3]*th; m=80*self.ss; RW,RH=self.RW,self.RH
+        px=(a00*x0+a01*y0,a00*x1+a01*y0,a00*x0+a01*y1,a00*x1+a01*y1); py=(a10*x0+a11*y0,a10*x1+a11*y0,a10*x0+a11*y1,a10*x1+a11*y1)
+        if max(px)+a02<-m or max(py)+a12<-m or min(px)+a02>RW+m or min(py)+a12>RH+m: return
+        sc=math.sqrt(abs(a00*a11-a01*a10))
         if sc<1e-6: return
-        g='g' if wave else ''; N=np.diag([1/self.RW,1/self.RH,1.]); wv=(*(wave or (0,1,0,0)),0,0,0)[:4]; wp=(0,0,0,0) if wave_pin is None else (1,1 if wave_pin=='bottom' else 0,0,0)
+        g='g' if wave else ''; wv=(*(wave or (0,1,0,0)),0,0,0)[:4]; wp=(0,0,0,0) if wave_pin is None else (1,1 if wave_pin=='bottom' else 0,0,0); pk=struct.pack
         self._cur.use(); t.use(0)
         if shadow>0:
-            p=self._prog['sh']; k=sc/self.ss; zf=k/max(1e-6,math.sqrt(abs(M[0,0]*M[1,1]-M[0,1]*M[1,0]))); bl=shadow_blur*zf/k; off=np.array([[1,0,shadow_off[0]*zf*self.ss],[0,1,shadow_off[1]*zf*self.ss],[0,0,1.]])
-            S=(N@off@A).astype('f4'); p['M'].write(S.T.tobytes()); p['px']=(tw,th); cw,ch=(crop[2]-crop[0])*tw,(crop[3]-crop[1])*th; p['pad']=(bl*1.1/cw,bl*1.1/ch); p['crop']=tuple(crop); p['wave']=wv; p['wave2']=wp; p['blur']=bl; p['k']=shadow*opacity; p['scol']=tuple(shadow_col); self._gl.blend_func=BL['over']; self._dr('sh',g)
-        p=self._prog['sp']; p['M'].write((N@A).astype('f4').T.tobytes())
-        def u(k,v):
-            if k in p: p[k]=v
+            k=sc/self.ss; zf=k/max(1e-6,math.sqrt(abs(m00*m11-m01*m10))); bl=shadow_blur*zf/k; ox,oy=shadow_off[0]*zf*self.ss,shadow_off[1]*zf*self.ss
+            u=self._u['sh']; u.o['M'].write(pk('9f',a00/RW,a10/RH,0,a01/RW,a11/RH,0,(a02+ox)/RW,(a12+oy)/RH,1)); u('px',(tw,th)); cw,ch=(crop[2]-crop[0])*tw,(crop[3]-crop[1])*th; u('pad',(bl*1.1/cw,bl*1.1/ch)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('blur',bl); u('k',shadow*opacity); u('scol',tuple(shadow_col)); self._gl.blend_func=BL['over']; self._dr('sh',g)
+        u=self._u['sp']; u.o['M'].write(pk('9f',a00/RW,a10/RH,0,a01/RW,a11/RH,0,a02/RW,a12/RH,1))
         u('px',(tw,th)); u('pad',(0,0)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('tint',tuple(tint)); u('addc',tuple(add)); u('opacity',opacity); u('sat',sat); u('bright',bright); u('contrast',contrast); u('gild',gild); u('glint',glint); u('rim',rim); u('dissolve',dissolve); u('dcol',tuple(dissolve_col)); u('emit',emit); u('T',self.T); u('flatc',flat); u('flatcol',tuple(flatcol)); u('lodb',sharp)
-        a,b,cc,d=A[0,0],A[0,1],A[1,0],A[1,1]; dt=a*d-b*cc; lx,ly=self.light[0]*self.ss,self.light[1]*self.ss; u('L',((d*lx-b*ly)/dt,(-cc*lx+a*ly)/dt)); u('sun',tuple(self.sun)); u('tex',0); u('mtex',1); u('hasm',1 if mask is not None else 0)
+        a,b,cc,d=a00,a01,a10,a11; dt=a*d-b*cc; lx,ly=self.light[0]*self.ss,self.light[1]*self.ss; u('L',((d*lx-b*ly)/dt,(-cc*lx+a*ly)/dt)); u('sun',tuple(self.sun)); u('tex',0); u('mtex',1); u('hasm',1 if mask is not None else 0)
         if mask is not None: mask.use(1)
         self._gl.blend_func=BL[blend]; self._dr('sp',g)
     def _dr(self,k,g): self._va[k+g].render(moderngl.TRIANGLES if g else moderngl.TRIANGLE_STRIP)

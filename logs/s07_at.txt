@@ -1,0 +1,12 @@
+[queue] s07 frames: waiting for gpu, 13 in line
+[queue] s07 frames: waiting for gpu, 12 in line
+setup 4.2s
+out/frames/s07_0.00.png
+out/frames/s07_1.40.png
+out/frames/s07_3.70.png
+out/frames/s07_5.40.png
+out/frames/s07_8.80.png
+out/frames/s07_12.40.png
+out/frames/s07_14.80.png
+out/frames/s07_17.40.png
+out/frames/s07_18.95.png

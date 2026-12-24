@@ -14,9 +14,9 @@ vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); if
  vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx,-lim,lim); gy=clamp(gy,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
  if(h.b>.004){ vec4 pc=scr>.5?texture(PGT,s):pageat(q,gx,gy); pc.rgb/=max(pc.a,.01); vec3 pl=toL(pc.rgb); vec3 S=L/.75;
   if(gold>0.){ float gm=smoothstep(.33,.50,pc.r-pc.b)*smoothstep(.50,.66,pc.g/max(pc.r,.01))*smoothstep(.34,.55,pc.g); if(gm>.01){ vec3 P=vec3(q.x*1.4224,q.y-.5,.262); vec2 w=q*vec2(1.4224,1.)*38.; vec2 e=vec2(.4,0.); vec2 n=vec2(fbm(w+e.xy)-fbm(w-e.xy),fbm(w+e.yx)-fbm(w-e.yx)); vec3 N=normalize(vec3(n*1.5,1.)); vec3 V=normalize(eyep-P),l=normalize(candle-P); float sp=pow(max(dot(N,normalize(V+l)),0.),26.); pl+=gm*gold*vec3(1.,.74,.34)*sp*3.2; } }
-  vec3 lit=curve(mix(L,S*pl,h.b)); vec3 raw=pc.rgb; disp=mix(lit,raw,flat_*h.b); } else disp=curve(L);
+  vec3 lit=curve(mix(L,S*pl,h.b)); vec3 raw=pc.rgb; disp=mix(lit,raw,flat_*h.b); } else { disp=curve(L); if(scr>.5&&flat_>.002){ vec4 o=texture(PGT,s); disp=mix(disp,o.rgb/max(o.a,.01),flat_); } }
  float vis=smoothstep(.6,3.,max(texture(RGB,flamep.xy).r,texture(RGB,flamep.xy+vec2(0.,.012)).r))*flamep.w; vec2 f=vec2(flamep.x*2.-1.,1.-flamep.y*2.)*vec2(R.x/R.y,1.); float d=length((p-f)*vec2(1.,.82)); vec3 gl=vec3(1.,.56,.20)*(.34*exp(-d*13.)+.085*exp(-d*3.6))*vis*flamep.z; disp=1.-(1.-clamp(disp,0.,1.))*(1.-gl);
- disp=unclip(disp); disp+=smoothstep(3.,9.,L.r)*vec3(.9,.55,.2); return vec4(disp*night,1.); }
+ disp=mix(unclip(disp),disp,scr*flat_); disp+=smoothstep(3.,9.,L.r)*vec3(.9,.55,.2); return vec4(disp*night,1.); }
 '''
 class Book:
     def __init__(b,S,folders,page,mini=None):

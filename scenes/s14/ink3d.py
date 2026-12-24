@@ -97,7 +97,7 @@ float ln1(float h,float P,float sp,float w){ float q=1./(sp*P); float l=log2(q);
 void main(){ vec3 N=normalize(wn); vec3 V=wp-eye; float d=length(V); float P=d*px; int m=int(f.w+.5)*5;
  float sh=1.; if(shon>0.){ vec4 q=SM*vec4(wp+N*.06,1); vec3 s=q.xyz/q.w*.5+.5; if(all(greaterThan(s.xy,vec2(.001)))&&all(lessThan(s.xy,vec2(.999)))){ float a=0.; vec2 e=.7/vec2(textureSize(shm,0)); for(int i=0;i<4;i++) a+=texture(shm,vec3(s.xy+e*vec2(i%2*2-1,i/2*2-1),s.z-.0012)); sh=a*.25; if(f.z>1.5&&f.z<6.5) sh=mix(sh,1.,.62); } }
  float key=max(dot(N,L),0.); vec3 S=normalize(sun-wp); float ks=max(dot(N,S),0.); 
- float v=amb+kkey*key*sh+.10*N.y+ksun*pow(ks,.8); v*=mix(.62,1.,ao); v+=.09*(fbm3(lp*1.3+f.y*17.)-.5);
+ float v=amb+kkey*key*sh+.10*N.y+ksun*pow(ks,.8); v*=mix(.62,1.,ao); if(f.z>1.5&&f.z<6.5) v=max(v+.04,.13+.43*dot(N,vec3(.45,.10,-.888))); v+=.09*(fbm3(lp*1.3+f.y*17.)-.5);
  float od=0.; if(f.x>=0.){ float t=texture(atl,vec3(u,f.x)).r; float t2=texture(atl,vec3(u+vec2(-.004,.004),f.x)).r; od=(1.-t); v+=.22*(t-t2); }
  float w=max(fwidth(v)*.7,.004); vec3 c=PL[m]; 
  c=mix(c,PL[m+1],smoothstep(.20-w,.20+w,v)); c=mix(c,PL[m+2],smoothstep(.36-w,.36+w,v)); c=mix(c,PL[m+3],smoothstep(.56-w,.56+w,v)); c=mix(c,PL[m+4],smoothstep(.76-w,.76+w,v));

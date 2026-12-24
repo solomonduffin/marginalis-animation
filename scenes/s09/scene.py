@@ -41,12 +41,13 @@ def world_pic(S,t,dim=1.,silent=0.,fool=True):
     return q,dy
 def night(S,t,q,a=1.):
     """evening the light: dark outside, warm behind the Fool"""
-    S.shader('uniform vec2 q; uniform float zm,a; uniform vec2 c; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)/zm+c; float r=length((w-q)*vec2(.80,1.)); float k=smoothstep(260.,1000.,r); float b=smoothstep(180.,560.,w.y); return vec4(.045,.022,.05,clamp(k*.62+b*.30,0.,.80)*a); }',dict(q=q,zm=S.cam[3],c=(S.cam[0],S.cam[1]),a=a))
+    S.shader('uniform vec2 q; uniform float zm,a; uniform vec2 c; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)/zm+c; float r=length((w-q)*vec2(.80,1.)); float k=smoothstep(260.,1000.,r); float b=smoothstep(180.,560.,w.y); return vec4(.045,.022,.05,clamp(k*.56+b*.22,0.,.70)*a); }',dict(q=q,zm=S.cam[3],c=(S.cam[0],S.cam[1]),a=a))
 def fool_pose(t):
     p=step(t)
     P=lambda **k:k
     up=P(armL=128,foreL=16,armR=-96,foreR=-40,torso=6,head=9,crest=-12); hold=P(armL=84,foreL=22,armR=-28,foreR=-50,torso=-2,head=-2); stab=P(armL=70,foreL=16,armR=-70,foreR=-30,torso=-14,head=-10,crest=16); push=P(armL=88,foreL=10,armR=-104,foreR=-30,torso=5,head=12,crest=-14)
     q=keys(p,[(0,hold),(3.6,hold),(4.0,add(hold,dict(torso=-6,head=-4,armL=-10))),(4.35,up),(4.85,add(up,dict(torso=4,head=3))),(5.0,stab,ease_in),(5.35,stab),(5.9,hold),(6.25,add(hold,dict(torso=-6))),(6.6,push,ease_out),(7.4,push),(8.4,add(push,dict(torso=-9,armL=-10))),(9.6,push),(10.8,add(push,dict(torso=3,armR=-20))),(11.9,add(push,dict(torso=-7,armR=14,head=-8))),(12.0,add(push,dict(torso=7,armR=-26,head=8)),ease_in)])
+    if 7.35<p<12.: w=smooth(prog(p,7.35,8.))*(1-smooth(prog(p,11.6,12.))); c=math.radians(pen(p)[1]+sweep(p)); q=add(q,dict(torso=-7*w*math.cos(c),head=-8*w*math.cos(c),armR=26*w*math.sin(c)))     # he leans after the pen, the free arm conducts
     return add(q,dict(armR=4*math.sin(p*5),head=2*math.sin(p*3.1)) if t<12 else {})
 def lift_(t): return keys(step(t),[(0,34),(3.9,34),(4.35,86),(4.85,92),(5.0,0,ease_in)])
 def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.):
@@ -105,7 +106,7 @@ def shot2(S,t):
     if t>15.2: peek(S,t,p,li,tx,ty)
     if li>0:                                                     # a blade of light stands up out of the hole
         k=clamp((t-15.95)/.12)*(1-.0*r); S.shader('uniform vec2 h; uniform float k,wd,g; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=wd*(1.+y*.0016*(1.+3.*g)); float a=exp(-pow(abs(q.x+y*.10*0.)/w,1.5))*smoothstep(-6.,26.,y); float s=.5+.5*sin(q.x/w*9.+T*9.)*sin(y*.013-T*11.); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,s)); c=mix(c,vec3(1.,.25,.7),smoothstep(.55,1.,.5+.5*sin(y*.006+T*5.+q.x/w*2.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k; }'.replace('return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k;','return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.);'),dict(h=(tx,ty),k=k*(.42+.25*r),wd=keys(t,[(15.95,2.),(16.15,7.),(16.4,10.),(16.95,60.,ease_in)]),g=r),blend='add')
-    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45+.5*r,sat=1.,paper=.35); w=smooth(prog(t,16.78,16.95)); S.post.update(expo=1+w*1.6)
+    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45+.5*r,sat=1.,paper=.35*(1-.92*smooth(prog(t,16.45,16.85)))); w=smooth(prog(t,16.78,16.95)); S.post.update(expo=1+w*1.6)
 def peek(S,t,p,li,tx,ty):
     rec=p>=16.375
     x=keys(p,[(15.2,-1250),(15.375,-860),(15.5,-860),(15.75,-500,ease_out),(15.875,-520)]) if not rec else keys(p,[(16.375,-560),(16.5,-760,ease_out),(16.75,-900)]); y=keys(p,[(15.2,-250),(15.375,-150),(15.5,-150),(15.75,40),(15.875,26)]) if not rec else keys(p,[(16.375,-20),(16.5,-150),(16.75,-190)])
@@ -120,8 +121,8 @@ def peek(S,t,p,li,tx,ty):
         with S.group(mask=g['tex'],blend='add'): S.shader('uniform vec2 h; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float r=length(q); vec3 c=mix(vec3(.50,.26,1.),vec3(.10,.8,1.),smoothstep(.3,.9,.5+.5*sin(r*.012-T*6.))); c=mix(c,vec3(1.,.25,.7),smoothstep(.4,1.,.5+.5*sin(r*.007+T*4.))); return vec4(c*k*exp(-r/420.)*1.25,1.); }',dict(h=(tx,ty),k=li))
 # ------------------------------------------------ shot 3: the page tears
 def tear_state(t):
-    j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,2.),(a+.5,15.),(a+1.6,44.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+1.0+np.array([.95,.55,.18,.0,.28,.62,1.1]); H=np.array([1000*ease_io(prog(t,a,a+1.9),1.9) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.3)) for a in sH])
-    return dict(L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.2,TT+4.2)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=4+8*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,21.7,22.75)),pow=1.05-.05*prog(t,TT,TT+3)+.5*smooth(prog(t,21.4,22.6)),grow=smooth(prog(t,19.5,22.3)))
+    j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,2.),(a+.5,15.),(a+1.6,44.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+2.3),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.5)) for a in sH])
+    return dict(L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+.7,TT+3.8)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=4+8*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,21.7,22.75)),pow=1.05-.05*prog(t,TT,TT+3)+.5*smooth(prog(t,21.4,22.6)),grow=smooth(prog(t,19.5,22.3)))
 def shot3(S,t):
     st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
     if not hasattr(S,'loose'):
@@ -143,12 +144,17 @@ def shot3(S,t):
     S.tear.draw(S,pg,cam,st); 
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.66*k; S.camera(0,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
+    S.loose.fly(S,t,fl,u,dark=.42*k)
     hl=st['r0']; S.points([[C[0],C[1]]],[[hl*3.4,hl*1.3]],(1.0,.85,1.3,1.),blend='add') if a>0 else None
-    q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.7+1.0*k; Wd.contact(S,-150,112,190,30,.6)
-    Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d*.95,d*.86,d*1.0),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)]))
-    Wd.compass(S,t,C,-21+20*k+2*math.sin(p*13)*k,None,gl=.8,sc=1.08,open_=42); Wd.tower(S,12.7,0,d,'front')
-    S.loose.fly(S,t,fl,u,dark=.55*k); S.tear.add_rays(S,.05+.17*k+.5*st['flood'])
-    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38+.1*k,paper=.45*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.1,22.86)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
+    q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.75+.42*k; Wd.contact(S,-150,112,190,30,.6); d2=1-.42*k
+    with S.group(keep=True) as g: Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d2*.95,d2*.84,d2*.98),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)]))
+    S.layer(g)
+    if k>.02:                                          # the light of the rift falls on him, from the point outwards
+        with S.group(keep=True) as h: S.points([[C[0]-20,C[1]-30]],[[330,330]],(.95*k,.42*k,1.15*k,1.),blend='add'); S.points([[C[0]+10,C[1]-190]],[[260,300]],(.12*k,.62*k,.95*k,1.),blend='add')
+        S.layer(h,mask=g['tex'],blend='add')
+    Wd.compass(S,t,C,-21+20*k+2*math.sin(p*13)*k,None,gl=.8,sc=1.08,open_=42)
+    Wd.tower(S,12.7,0,d,'front'); S.tear.add_rays(S,.05+.17*k+.5*st['flood'])
+    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38+.1*k,paper=(.45-.27*k)*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.1,22.86)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
 def draw(S,t):
     if t<TM: shot1(S,t)
     elif t<TT: shot2(S,t)

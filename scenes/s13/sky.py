@@ -34,6 +34,12 @@ class Flow:
             for _ in range(3): q=q+h/3*s.at(q)
             out[:,i]=q
         return out
+def bend(p):
+    """radius of curvature in px along streamlines p (N,K,2): (N,K), the tightest of each sample and its neighbours"""
+    d=np.diff(p,axis=1); st=np.hypot(d[...,0],d[...,1])+1e-6; a=np.arctan2(d[...,1],d[...,0]); da=np.abs((np.diff(a,axis=1)+np.pi)%(2*np.pi)-np.pi); k=np.pad(da/((st[:,1:]+st[:,:-1])/2),((0,0),(1,1)),mode='edge'); k=np.maximum(k,np.maximum(np.pad(k,((0,0),(1,0)),mode='edge')[:,:-1],np.pad(k,((0,0),(0,1)),mode='edge')[:,1:])); return (U/np.maximum(k,1e-3)).astype(np.float32)
+def fit(L,W,R,k=.68):
+    """a straight stroke may not be longer than its curve allows, or it cuts across the little whirlpools like a scratch"""
+    l=np.minimum(L,np.maximum(k*R,16.)); return l,W*(l/np.maximum(L,1e-3))**.35
 def nz(a): return (a-a.mean())/(a.std()+1e-9)
 def brush(seed,w=320,h=48,bend=0.):
     """one loaded brush stroke: bristle streaks, dry ragged ends, a ridge of paint on the upper edge"""
@@ -71,6 +77,7 @@ class Sky:
         while len(p)<N:
             c=q.uniform((X0+.2,Y0+.2),(X1-.2,Y1-.2))
             if all((c[0]-o[0])**2+(c[1]-o[1])**2>.0062 for o in p): p.append(c)
+        for l in [*s.L,s.N]: l['R']=bend(l['p'])
         s.sp=np.array(p); s.spath=F.paths(s.sp,1.5,K=40); s.ssz=9+17*q.uniform(0,1,N)**2.4; s.sph=q.uniform(0,6.28,N); s.srot=q.uniform(-25,25,N)
         # start each star at its own place: the path is centred on it
     def val(s,p): u=((p[:,0]-X0)/G-.5).astype(np.float32)[None]; v=((p[:,1]-Y0)/G-.5).astype(np.float32)[None]; return cv2.remap(s.V,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[0]
@@ -93,9 +100,10 @@ class Sky:
             if warm>0:
                 r=np.hypot(xy[:,0]-wc[0],xy[:,1]-wc[1]); k=np.exp(-np.maximum(r-290*z**.0,0)/150.)*warm; k2=np.clip((k-.10-.62*l['hz'])/.16,0,1)[:,None]; lv=np.clip((l['V']-.10)*2.1,0.05,1.15)[:,None]; em=np.stack([np.interp(lv[:,0],(0,.45,.8,1.2),c) for c in((.16,.66,1.15,1.45),(.03,.17,.52,1.0),(.02,.03,.08,.42))],1); col=col*(1-.45*k[:,None])*(1-k2)+em*k2
             col=col*(1-dark); C=np.concatenate([col*1.2,e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0]))
+            LL,WW=fit(l['L'],l['W'],l['R'][n,j]*(1-fr[:,0])+l['R'][n,j+1]*fr[:,0],k=.90 if i==0 else .72)
             for b in range(12):
                 q=np.flatnonzero(m&(l['tx']==b)); th=s.br[b].size[1]/s.br[b].size[0]
-                if len(q): S.points(xy[q],np.stack([l['L'][q]*z,l['W'][q]*z/th*(1.6 if b%6>1 else 1.)],1),C[q],rot=an[q],img=s.br[b],screen=True)
+                if len(q): S.points(xy[q],np.stack([LL[q]*z,WW[q]*z/th*(1.6 if b%6>1 else 1.)],1),C[q],rot=an[q],img=s.br[b],screen=True)
         if stars>0:
             K=s.spath.shape[1]; f=np.full(len(s.sp),(K-1)//2+tau/26.*(K-1)/1.5*.62); j=np.minimum(f.astype(int),K-2); fr=(f-j)[:,None]; P=s.spath[:,j[0]]*(1-fr)+s.spath[:,j[0]+1]*fr; xy=(P*U-c*1.12)*z; tw=.78+.32*np.sin(t*1.7+s.sph)*np.sin(t*.63+s.sph*3); sz=s.ssz*z**.7
             m=(np.abs(xy[:,0])<1000)&(np.abs(xy[:,1])<570); xy,tw,sz,ro=xy[m],tw[m],sz[m],s.srot[m]
@@ -108,7 +116,7 @@ class Sky:
         """the nearer current: few, long, light strokes and threads of gold that pass between the far rings and the near one, quicker and with more parallax"""
         S=s.S; l=s.N; z=zoom; c=np.array(cam,float); a=(tau/l['life']+l['ph'])%1.; K=l['p'].shape[1]; f=a*(K-1); j=np.minimum(f.astype(int),K-2); fr=(f-j)[:,None]; n=np.arange(len(a)); P=l['p'][n,j]*(1-fr)+l['p'][n,j+1]*fr; j2=np.clip(j,1,K-3); d=(l['p'][n,j2+1]-l['p'][n,j2-1])*(1-fr)+(l['p'][n,j2+2]-l['p'][n,j2])*fr; xy=(P*U-c)*z; e=np.sin(np.pi*a)**.8*l['al']*wake
         if calm[3]>0: r=np.hypot((xy[:,0]-calm[0])/1.25,xy[:,1]-calm[1]); e=e*(1-calm[3]*np.clip((1.6-r/calm[2])/.5,0,1))
-        C=np.concatenate([l['col'],e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0])); m=(np.abs(xy[:,0])<1200)&(np.abs(xy[:,1])<760)&(e>.01)
+        C=np.concatenate([l['col'],e[:,None]],1); an=np.degrees(np.arctan2(d[:,1],d[:,0])); m=(np.abs(xy[:,0])<1200)&(np.abs(xy[:,1])<760)&(e>.01); LL,WW=fit(l['L'],l['W'],l['R'][n,j]*(1-fr[:,0])+l['R'][n,j+1]*fr[:,0])
         for b in range(12):
             q=np.flatnonzero(m&(l['tx']==b)); th=s.brushes[b].shape[0]/s.brushes[b].shape[1]
-            if len(q): S.points(xy[q],np.stack([l['L'][q]*z,l['W'][q]*z/th*(1.6 if b%6>1 else 1.)],1),C[q],rot=an[q],img=s.br[b],screen=True)
+            if len(q): S.points(xy[q],np.stack([LL[q]*z,WW[q]*z/th*(1.6 if b%6>1 else 1.)],1),C[q],rot=an[q],img=s.br[b],screen=True)

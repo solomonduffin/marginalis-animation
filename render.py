@@ -2,12 +2,12 @@
   python render.py s02 --at 1.5,4,9.2            single full-quality frames -> out/frames/s02_1.50.png
   python render.py s02 --sheet [--n 12]          contact sheet across the scene -> out/frames/s02_sheet.jpg
   python render.py s02 --strip 3.0 [--n 12]      consecutive poses from 3.0 s (8 fps; --fps 24 for cosmic) -> out/frames/s02_strip_3.0.jpg
-  python render.py s02 --preview                 960x540 fast video -> out/preview/s02.mp4
+  python render.py s02 --preview                 960x540 fast video -> out/preview/s02.mp4   (every second frame, to save GPU time; add --smooth to judge 24 fps motion)
   python render.py s02 --final                   1080p, supersampled, near-lossless -> out/scenes/s02.mp4
   Options: --t0 --t1 to limit range; --scene path/to/other_version.py ; --tag name to change output names"""
 import argparse,importlib.util,os,sys,time,subprocess
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,R); os.chdir(R)
-a=argparse.ArgumentParser(); a.add_argument('sid'); a.add_argument('--at'); a.add_argument('--sheet',action='store_true'); a.add_argument('--strip',type=float); a.add_argument('--n',type=int,default=12); a.add_argument('--fps',type=float,default=8); a.add_argument('--preview',action='store_true'); a.add_argument('--final',action='store_true'); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float); a.add_argument('--scene'); a.add_argument('--tag',default=''); a.add_argument('--ss',type=float); a.add_argument('--out')
+a=argparse.ArgumentParser(); a.add_argument('sid'); a.add_argument('--at'); a.add_argument('--sheet',action='store_true'); a.add_argument('--strip',type=float); a.add_argument('--n',type=int,default=12); a.add_argument('--fps',type=float,default=8); a.add_argument('--preview',action='store_true'); a.add_argument('--final',action='store_true'); a.add_argument('--smooth',action='store_true'); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float); a.add_argument('--scene'); a.add_argument('--tag',default=''); a.add_argument('--ss',type=float); a.add_argument('--out')
 o=a.parse_args()
 from kit.gpuq import gpu_slot
 import numpy as np
@@ -29,9 +29,9 @@ with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'fra
         run(S,ts,lambda i,t,f:later.append((i,t,f.copy()))); p=o.out or (f'{FR}{name}_sheet.jpg' if o.sheet else f'{FR}{name}_strip_{o.strip:.1f}.jpg'); sheet=(put,im,p)
     else:
         n0,n1=round(o.t0*24),round(t1*24); p=o.out or (f'out/scenes/{name}.mp4' if o.final else f'out/preview/{name}.mp4'); tmp=p[:-4]+'.part.mp4'
-        v=['-vf','scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-threads','8']
-        f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-',*v,'-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',tmp],stdin=subprocess.PIPE)
-        run(S,[i/24 for i in range(n0,n1)],lambda i,t,fr:f.stdin.write(fr.tobytes())); f.stdin.close()
+        hop=2 if o.preview and not o.smooth else 1; v=['-vf',('fps=24,' if hop==2 else '')+'scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-threads','8']
+        f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r',str(24//hop),'-i','-',*v,'-frames:v',str(n1-n0),'-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',tmp],stdin=subprocess.PIPE)
+        run(S,[i/24 for i in range(n0,n1,hop)],lambda i,t,fr:f.stdin.write(fr.tobytes())); f.stdin.close()
         if f.wait(): sys.exit('ffmpeg failed')
         os.replace(tmp,p); print(p,f'{n1-n0} frames in {time.time()-tt:.1f}s'); done=(p,'final' if o.final else 'preview')
 if o.at:

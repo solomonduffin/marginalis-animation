@@ -53,7 +53,7 @@ for i in range(tl.NSOL):
     o=bpy.context.object; mm=bpy.data.materials.get('solid') or bpy.data.materials.new('solid'); mm.use_nodes=True; q=mm.node_tree.nodes['Principled BSDF']; q.inputs['Base Color'].default_value=(.78,.76,.72,1); q.inputs['Roughness'].default_value=.6; o.data.materials.append(mm); SOL.append(o)
 def area(loc,size,e,to=(0,0,0),col=(1,1,1)): L=bpy.data.lights.new('a','AREA'); L.size=size; L.energy=e; L.color=col; o=bpy.data.objects.new('a',L); s.collection.objects.link(o); aim(o,loc,to); return o
 def aim(o,loc,to): o.location=loc; o.rotation_euler=(mathutils.Vector(to)-mathutils.Vector(loc)).to_track_quat('-Z','Y').to_euler()
-KEY=area((-9,-4,3),2.2,1500,col=(1,.985,.96)); BNC=area((6,-3,-7),7,14,col=(.80,.88,1))
+KEY=area((-9,-4,3),2.2,1500,col=(1,.985,.96)); BNC=area((6,-3,-7),7,14,col=(.80,.88,1)); FIL=area((7,-6,-4),5,0,col=(1,.93,.82))
 w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.0009,.00095,.0012,1)
 c=bpy.data.cameras.new('c'); c.sensor_width=36; c.clip_start=.05; co=bpy.data.objects.new('c',c); s.collection.objects.link(co); s.camera=co
 def put(n,P):
@@ -61,12 +61,17 @@ def put(n,P):
     du=np.linalg.norm(np.gradient(P,axis=0),axis=-1)*(a-1); dv=np.linalg.norm(np.gradient(P,axis=1),axis=-1)*(b-1); at.data.foreach_set('vector',np.stack([du,dv,du*0],-1).astype(np.float32).ravel())
 import solid
 def make_solid():
-    V,Q,UV=solid.load(); solid.release_map(); me=bpy.data.meshes.new('solid'); me.from_pydata(V.tolist(),[],Q.tolist()); u=me.uv_layers.new(name='UVMap'); li=np.zeros(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',li); u.data.foreach_set('uv',UV[li].astype(np.float32).ravel()); o=bpy.data.objects.new('solid',me); s.collection.objects.link(o)
-    md=o.modifiers.new('t','SOLIDIFY'); md.thickness=.010; bv=o.modifiers.new('b','BEVEL'); bv.width=.0022
-    m=bpy.data.materials.new('painted'); m.use_nodes=True; l=m.node_tree.links; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.8; b.inputs['Specular IOR Level'].default_value=.15
-    pt=N(m,'ShaderNodeTexImage'); pt.image=bpy.data.images.load(os.path.abspath(next(p for p in('assets/plates/s15/land.jpg','assets/plates/s16/land.jpg','out/frames/s02_7.50.png') if os.path.exists(p)))); rl=N(m,'ShaderNodeTexImage'); rl.image=bpy.data.images.load(os.path.abspath('assets/plates/s16/release.png')); rl.image.colorspace_settings.name='Non-Color'; rl.interpolation='Cubic'
-    v=N(m,'ShaderNodeValue'); v.name='clock'; k=N(m,'ShaderNodeMapRange'); l.new(math2(m,'SUBTRACT',rl.outputs[0],v.outputs[0]),k.inputs[0]); k.inputs[1].default_value=-.004; k.inputs[2].default_value=.004; k.inputs[3].default_value=0; k.inputs[4].default_value=1
-    mx=N(m,'ShaderNodeMix',data_type='RGBA'); l.new(k.outputs[0],mx.inputs[0]); mx.inputs[6].default_value=(.80,.785,.745,1); l.new(pt.outputs[0],mx.inputs[7]); l.new(mx.outputs[2],b.inputs['Base Color']); bp=N(m,'ShaderNodeBump'); bp.inputs['Strength'].default_value=.5; bp.inputs['Distance'].default_value=.004; l.new(k.outputs[0],bp.inputs['Height']); l.new(bp.outputs[0],b.inputs['Normal']); o.data.materials.append(m); return o,v
+    V,Q,UV=solid.load(); Q=np.load(solid.BAKED)['tris']; me=bpy.data.meshes.new('solid'); me.from_pydata(V.tolist(),[],Q.tolist()); u=me.uv_layers.new(name='UVMap'); li=np.zeros(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',li); u.data.foreach_set('uv',UV[li].astype(np.float32).ravel()); o=bpy.data.objects.new('solid',me); s.collection.objects.link(o)
+    md=o.modifiers.new('t','SOLIDIFY'); md.thickness=.0081; md.offset=-1; md.material_offset=1; md.material_offset_rim=2; md.use_even_offset=False; bv=o.modifiers.new('b','BEVEL'); bv.width=.0016
+    rel=bpy.data.images.load(os.path.abspath('assets/plates/s16/release.png')); rel.colorspace_settings.name='Non-Color'; vs=[]
+    for nm,src in(('front','assets/plates/s15/land.jpg'),('back','assets/plates/s15/land_back.jpg'),('rim',(.74,.66,.50,1))):
+        m=bpy.data.materials.new('painted_'+nm); m.use_nodes=True; l=m.node_tree.links; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.8; b.inputs['Specular IOR Level'].default_value=.15; rl=N(m,'ShaderNodeTexImage'); rl.image=rel; rl.interpolation='Cubic'
+        v=N(m,'ShaderNodeValue'); vs.append(v); k=N(m,'ShaderNodeMapRange'); l.new(math2(m,'SUBTRACT',rl.outputs[0],v.outputs[0]),k.inputs[0]); k.inputs[1].default_value=-.004; k.inputs[2].default_value=.004; k.inputs[3].default_value=0; k.inputs[4].default_value=1
+        mx=N(m,'ShaderNodeMix',data_type='RGBA'); l.new(k.outputs[0],mx.inputs[0]); mx.inputs[6].default_value=(.80,.785,.745,1)
+        if isinstance(src,str): pt=N(m,'ShaderNodeTexImage'); pt.image=bpy.data.images.load(os.path.abspath(src)); l.new(pt.outputs[0],mx.inputs[7])
+        else: mx.inputs[7].default_value=src
+        l.new(mx.outputs[2],b.inputs['Base Color']); bp=N(m,'ShaderNodeBump'); bp.inputs['Strength'].default_value=.5; bp.inputs['Distance'].default_value=.004; l.new(k.outputs[0],bp.inputs['Height']); l.new(bp.outputs[0],b.inputs['Normal']); o.data.materials.append(m)
+    return o,vs
 SOLID=None
 def setup(t):
     global SOLID
@@ -74,9 +79,12 @@ def setup(t):
         for n,(o,_,_) in O.items(): o.hide_render=True
         for q in SOL: q.hide_render=True
         if SOLID is None: SOLID=make_solid()
-        o,v=SOLID; o.hide_render=False; v.outputs[0].default_value=max(0.,(t-solid.T0)/(solid.T1-solid.T0))**(1/.72) if t<solid.T1 else 1.1; z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
-        C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); KEY.data.energy=1900; KEY.data.size=.5+1.1*tl.ramp(t,0,3); BNC.data.energy=10; return
+        o,vs=SOLID; o.hide_render=False; ck=max(0.,(t-solid.T0)/(solid.T1-solid.T0))**(1/.72) if t<solid.T1 else 1.1
+        for v in vs: v.outputs[0].default_value=ck if t>=solid.T0 else -.1
+        z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
+        C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); z=tl.ramp(t,.1,3.2); KEY.data.energy=2150-250*z; KEY.data.color=(1,.925+.06*z,.82+.14*z); KEY.data.size=.5+1.1*z; BNC.data.energy=1.5+8.5*z; FIL.data.energy=600*(1-z); return
     if SOLID: SOLID[0].hide_render=True
+    FIL.data.energy=0; KEY.data.color=(1,.985,.96)
     for n,(o,_,_) in O.items(): o.hide_render=True
     C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920
     g=tl.ramp(t,16.9,19.4); lp=np.array([-9.,-2.6,2.2])*(1-g)+np.array([-14.5,-3.6,7.0])*g; R0=tl.root(t); aim(KEY,lp+R0*.8,R0*.8+[0,0,-.6*g]); KEY.data.energy=900*(1-g)+4300*g; KEY.data.size=1.9*(1-g)+2.8*g; BNC.data.energy=9*(1-g)+26*g
@@ -107,16 +115,22 @@ if mode=='prof':     # how long everything but the light takes: tiny picture, CP
     for a in A[2:]: k,v=a.split('='); setattr(s.cycles if hasattr(s.cycles,k) else s.render,k,eval(v))
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); q1=time.time(); bpy.ops.render.render(write_still=False); print('PROF',t,'setup',round(q1-q,2),'sync+render',round(time.time()-q1,2),flush=True)
     os._exit(0)
+if mode=='pose' and os.environ.get('CPU'): s.cycles.device='CPU'; s.cycles.samples=16; s.render.threads_mode='FIXED'; s.render.threads=6
 if mode=='pose':     # pose name tilt,lean,size spin1,spin2,...   look at one form from many sides
-    x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=960,540; tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
+    x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=(480,270) if os.environ.get('CPU') else (960,540); tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
     for z in A[3].split(','): tl.main_pose=lambda t,z=float(z):(tl.ry(y*tl.D2R)@tl.rx(x*tl.D2R)@tl.rz(z*tl.D2R),sz); setup(tt); s.render.filepath=os.path.abspath(f'{OUT}at/pose_{float(z):04.0f}.png'); bpy.ops.render.render(write_still=True)
     os._exit(0)
+if mode=='cpu':     # small CPU stills, no queue: cpu t1,t2 name
+    s.cycles.device='CPU'; s.cycles.samples=24; s.render.resolution_x,s.render.resolution_y=640,360; s.render.threads_mode='FIXED'; s.render.threads=6; mode='at'
 if mode=='at':
     os.makedirs(OUT+'at',exist_ok=True)
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
-a,b=round(float(A[1])*24),round(float(A[2])*24); st=int(A[3]) if len(A)>3 else 1; d=OUT+mode; os.makedirs(d,exist_ok=True); t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
-for f in range(a,b,st):
+d=OUT+mode; os.makedirs(d,exist_ok=True); t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
+if A[1].endswith('.txt'): PL=[l.split('#')[0].strip().split(':') for l in open(A[1]) if l.split('#')[0].strip()]      # a plan file: lines a:b:step
+else: PL=[(A[1],A[2],A[3] if len(A)>3 else 1)]
+seen=set(); JOB=[f for a,b,st in PL for f in range(round(float(a)*24),round(float(b)*24),int(st)) if not(f in seen or seen.add(f))]
+for f in JOB:
     p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))

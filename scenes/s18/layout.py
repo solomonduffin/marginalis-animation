@@ -1,18 +1,39 @@
 """s18: where everything on the finished page lives. Page units: (0,0) = centre of the picture frame, page centre at (0,80). No GPU here.
  s17's own units: page = H + F*w, with w = s17 stage units (hole centre at 0,0)."""
 import math
-HX,HY=60.,835.; F=.66                                   # the hole / the seam on the page, and how big s17's world is on it
-SEAM=(HX,HY-133,HX,HY+133)
+HX,HY=370.,772.; F=1.                                   # the hole / the seam on the page (its lowest corner is s19's last pinhole, 385,979), and how big s17's world is on it
 SEED=7; WIDTH=520.; CLIP=(-1558.,-988.,1558.,1136.); INNER=(-990.,-570.,990.,570.)
+def by(x): return 1022-20*math.sin((x+500)/330.)+.000045*x*x      # s19's branch (scenes/s19/margin.py): the first stretch of the vine runs along it
 def path():
-    """the way round the margins. The stem swings about it by some 100 units, so the hero corner at the foot is bent the other way to come out level"""
+    """the way round the margins: along the branch to the left, then clockwise, and back to the seam from the right"""
     X,Y0,Y1=1274,-778,852; c=200
-    return [(HX-6,HY+146),(HX-50,HY+176),(-150,935),(-290,985),(-430,1085),(-600,960),(-X+c,Y1+10),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1+10),(620,930),(450,1040),(330,1100),(210,1035),(140,1012)]
-HERO=[(-450.,650.,-60.,980.),(-60.,690.,175.,980.),(180.,800.,470.,985.)]
-ROOMS=[(-1000,735,-560,985),(-1545,790,-1230,1105),(-1530,430,-1040,770),(-1530,170,-1130,385),(-1530,-345,-1090,-45),(-1540,-960,-1040,-590),
- (-930,-930,-590,-640),(-500,-900,-170,-690),(-110,-950,230,-625),(330,-850,650,-635),(730,-920,930,-640),(1020,-900,1540,-610),
- (1040,-520,1540,-70),(1020,0,1540,240),(1020,320,1540,590),(1180,640,1540,1105),(560,690,1080,975)]        # clear skin for the people of the margin
-def build(): return dict(clip=CLIP,avoid=tuple([INNER]+HERO+list(ROOMS)),fill=True,rooms=2)
+    return [(462,1000),(405,by(405)),(320,by(320)),(180,by(180)),(0,by(0)),(-200,by(-200)),(-400,by(-400)),(-600,by(-600)),(-760,by(-760)),(-880,1050),(-985,960),(-X+c,Y1+10),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1+10),(985,960),(870,1050),(720,by(720)),(600,by(600)),(505,by(505))]
+HERO=[(-830.,575.,560.,992.)]
+ROOMS=[(-1520,455,-1060,730),(-1500,-950,-1080,-660),(-90,-930,210,-650),(1210,700,1530,1100),(1080,-440,1520,-150)]        # clear skin for the big set pieces; everybody else sits in a scroll
+def build(): return dict(clip=CLIP,avoid=tuple([INNER]+HERO+list(ROOMS)),fill=True,rooms=1)
 def border(S=None):
+    """the planned vine, minus the stalks that would run across somebody's room"""
+    import numpy as np
     from kit.page import plan
-    return plan(S,path(),seed=SEED,width=WIDTH,style='acanthus',**build())
+    V=plan(S,path(),seed=SEED,width=WIDTH,style='acanthus',**build())
+    if getattr(V,'s18',0): return V
+    B=HERO+list(ROOMS); ins=lambda p:np.max([((p[:,0]>b[0])&(p[:,0]<b[2])&(p[:,1]>b[1])&(p[:,1]<b[3])).mean() for b in B]); keep=[]; drop=[]
+    for r in V.rib:
+        if r['w'].max()<15*.40 and r['tex']!='ink' and ins(r['p'])>.12: drop.append(r['p'][-1])
+        else: keep.append(r)
+    V.rib=keep
+    if drop:
+        d=np.array(drop); m=np.ones(len(V.ip),bool)
+        for i in range(len(V.ip)): m[i]=not (V.il[i]<2 and np.hypot(*(d-V.ip[i]).T).min()<9)
+        for k in('arr','ig','ip','il'): setattr(V,k,getattr(V,k)[m])
+    # the first and the last stretch: bend the planned stem on to the branch, with everything that hangs on it
+    st=V.stem; L=len(st); half=(st[:,1]>860)&(st[:,0]>-960)&(st[:,0]<700); xs=st[half]; o=np.argsort(xs[:,0]); X_,Y_=xs[o,0],xs[o,1]
+    def dy(x): x=np.asarray(x,float); w=np.clip((x+960)/170.,0,1)*np.clip((700-x)/130.,0,1); w=w*w*(3-2*w); return w*(np.vectorize(by)(x)-np.interp(x,X_,Y_))
+    def bend(p): p=np.array(p,float); m=(p[:,1]>860)&(p[:,0]>-960)&(p[:,0]<700); p[m,1]+=dy(p[m,0]) if m.any() else 0; return p
+    V.stem=bend(st)
+    for r in V.rib: r['p']=bend(r['p']).astype(r['p'].dtype)
+    a=V.arr.copy(); q=bend(a[:,:2]); a[:,:2]=q; V.arr=a; ip=np.array(V.ip,float); q=bend(ip); bad=(q[:,0]>-840)&(q[:,0]<565)&(q[:,1]>600)&(q[:,1]<np.vectorize(by)(q[:,0])+2); V.ip=q.astype(V.ip.dtype) if hasattr(V.ip,'dtype') else q
+    for k in('arr','ig','ip','il'): setattr(V,k,getattr(V,k)[~bad])
+    for q in V.perches:
+        if q['y']>860 and -960<q['x']<700: q['y']+=float(dy(q['x']))
+    V.s18=1; return V

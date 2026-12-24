@@ -4,6 +4,9 @@
     def draw(S,t): S.camera(x=valley.pan(t)); valley.draw_valley(S,t,S.V, acts={'far':fn,'mid':fn,'river':fn,'field':fn,'stage':fn,'front':fn}, skip=('near_tree',))
 The set is 3800 units of camera pan wide (camera x 0..3800): field and castle at 0..700, river 800..2100, village 2300..3300, dark trunk at the end.
 acts: your own drawing functions, called fn(S,t) at that depth. skip: names of planes to leave out. fx={'castle':dict(tint=..)} restyles one plane.
+The crooked house is not a plane. Half built: assets/plates/s02/house_half.png, finished: house_done.png (same size, same place):
+    S.sprite(P+'house_done.png',3052,318,scale=.80,anchor=(.5,1))   from an act fn 'stage'; house() in zonec.py adds its shadows, ladder and timber.
+s02 moves the cliff and the July hill to the right for the Fool's close look: see SET in scene.py if a shot must match it.
 Every plane is one entry in PLANES, so a scene can move, bend or drop any of them (planes=my_dict)."""
 from kit import *
 import numpy as np, math
@@ -51,7 +54,8 @@ def _flowers():
         u=_R.rand()**.8; y=250+u*290; x=430+_R.rand()*4900; edge=560-430*min(1,max(0,(x-250)/700)); 
         if y<edge*.92+100 and x<1000: continue
         c=int((x//330+_R.randint(0,3))*7)%len(FL); out.append((y,x,FL[c],.20+.34*u,_R.rand()<.5,_R.uniform(-8,8)))
-    return sorted(out)
+    ok={'fl_r2':'fl_r1','fl_m1':'fl_w8','fl_r3':'fl_r6','fl_r4':'fl_r5'}      # these four cuts are torn chips, not flowers
+    return sorted((y,x,ok.get(n,n) if x>1500 else n,*q) for y,x,n,*q in out)
 FLOW=_flowers()
 _TX,_TY=zip(*[(0,560),(150,450),(420,270),(760,170),(1150,130),(1700,165),(2300,120),(2900,150),(3400,110),(4200,140),(5400,120)])
 def meadow_y(x):

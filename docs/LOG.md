@@ -51,3 +51,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:20** Research complete (12 catalogues, 1068 licence-checked records). Temporary soundtrack for the whole film done and measured: 518 cues, -16 LUFS. Decisions: scene 06 runs on a 0.625 s beat; two seconds of black at the end for the last bell, so the film is 6:28. First complete draft assembled with sound (mostly title slates still).
 
 **20:23** Cast workflow finished: all five groups delivered with documents, labelled sheets and lists of weak spots.
+
+**20:23** Scene 17 first full preview watched as a strip: the stillness, the bell and the returning colour work. First whole-film critic will watch the rough cut, not the slates: planned for about 22:50, then every two hours.
+
+**20:28** Scene 02 has a full 19 s preview. Director's note: the Fool's entrance must be clean, against open sky, and closer. Scenes 02 04 13 14 17 now have full previews.
+
+**20:49** Profiled two real previews: my engine re-sent 26 unchanged settings for every paper cut-out. Now only changes are sent and the matrix sums use plain arithmetic: 0 pixel difference on 4 scenes, 25 to 45 percent faster. Previews render every second frame unless --smooth. Finals unchanged.

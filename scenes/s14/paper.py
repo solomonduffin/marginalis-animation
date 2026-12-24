@@ -12,21 +12,45 @@ def ks(t,K):
     for (a,x),(b,y) in zip(K,K[1:]):
         if t<=b: return x+(y-x)*sm(t,a,b)
     return K[-1][1]
-# name, x, height, flip (True looks left), phase
-CROWD=[('vil_green',-900,64,0,.1),('vil_redlady',-842,62,0,.7),('wrk_mason',-770,61,0,.3),('vil_pilgrim',-700,63,0,.9),('vil_astronomer',-618,64,0,.4),('sol_red',-545,72,0,.2),('vil_orange',-478,61,0,.8),('vil_yellow',-412,63,0,.5),('kneel_blue',-352,44,0,.35),('vil_redhood',-292,63,0,.6),
-('vil_pointer',-96,64,1,.15),('vil_overseer',-32,63,0,.75),('kneel_beard',40,45,1,.45),('trm_red',118,64,1,.05),('vil_pinkrobe',196,62,1,.65),('wrk_hod',262,60,1,.25),('vil_orange',330,60,1,.55),('sol_green',402,73,1,.95),('vil_redlady',470,62,1,.33),('vil_green',545,64,1,.85),('kneel_red',618,45,1,.12),('vil_yellow',694,62,1,.5),('vil_redhood',772,63,1,.72),('vil_pilgrim',850,63,1,.42),('vil_astronomer',930,64,1,.62)]
+# groups of people, as people stand: (centre, [(name, dx, height, looks left, dy)]); the ground by the tower and under the finger stays free
+G=[(-905,[('vil_green',-34,64,0,-5),('vil_redlady',12,62,0,3),('kneel_blue',52,44,0,9)]),
+(-752,[('wrk_mason',-22,62,0,6),('vil_pilgrim',20,63,0,-5)]),
+(-622,[('vil_astronomer',-52,64,0,2),('vil_yellow',-16,61,0,-6),('sol_red',26,72,0,-4),('vil_orange',60,60,0,8)]),
+(-462,[('vil_redhood',-26,63,0,-5),('kneel_beard',6,45,0,9),('vil_overseer',34,63,0,-3)]),
+(-318,[('vil_pinkrobe',-18,62,0,-4),('kneel_red',22,44,0,8)]),
+(-68,[('kneel_blue',-24,44,1,8),('vil_pointer',8,64,1,-5),('vil_redlady',44,61,1,2)]),
+(108,[('trm_red',-20,64,1,-3),('vil_astronomer',26,63,1,6)]),
+(292,[('vil_green',-70,63,1,-6),('wrk_hod',-36,60,1,5),('sol_green',4,73,1,-6),('vil_orange',38,60,1,7),('vil_overseer',74,63,1,-4)]),
+(468,[('vil_pilgrim',-26,62,1,-5),('kneel_beard',6,45,1,9),('vil_yellow',36,61,1,-1)]),
+(612,[('vil_redhood',-20,63,1,-4),('vil_redlady',22,62,1,5)]),
+(752,[('vil_pinkrobe',-52,62,1,3),('vil_green',-18,64,1,-6),('kneel_red',14,45,1,9),('sol_red',48,72,1,-5)]),
+(908,[('vil_yellow',-36,62,1,5),('vil_astronomer',4,64,1,-5),('trm_red',42,64,1,2)])]
+CROWD=[]; RUN=set()
+for gx,g in G:
+    for n,dx_,h,fl,dy in g: CROWD.append((n,gx+dx_,h,fl,(math.sin(gx*.37+dx_*1.9)*43.7)%1.,dy))
+CROWD.sort(key=lambda c:c[5]); RUN={i for i,c in enumerate(CROWD) if not c[0].startswith(('kneel','sol','trm','wrk')) and abs(c[1]-430)<190 and i%2==0}        # these make a run for it
 def psetup(S):
-    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower.png'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
+    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower.png'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*230-sm(t,17.6,20.2)*300
 def push(t):
     """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
-    return ks(t,[(13.55,0.),(14.15,-30.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
+    return ks(t,[(13.55,0.),(14.15,-36.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
 def tower_at(t):
     z,cx,cy=pcam(t); dx,_=push(t); return (TX+dx+TW*.5-cx)*z,(GY-TH*.54-cy)*z
+BIRDS=[(np.random.default_rng(40+i).random(6)) for i in range(26)]
+def birds(S,t):
+    """the birds of the shoulder towns leave when the giant bends"""
+    p=step(t); S.camera(0,0,0,1.)
+    for i,r in enumerate(BIRDS):
+        side=i%5==4; u=p-9.0-1.1*r[0]
+        if u<0 or u>7: continue
+        x=(840 if side else 420)+90*(r[1]-.5)+(1 if side else -1)*(60+150*r[2])*u+16*math.sin(u*2+r[3]*6); y=20+30*r[4]-(95+70*r[5])*u*(1-.055*u)+10*math.sin(u*3.1+r[1]*6); f=[0,1,2,1][int(p*8+i*1.7)%4]
+        S.sprite(S.pp['crow'][f],x,y,w=(20+15*r[3])*min(1,.6+u*.4),flip=side,rot=(-14 if not side else 14)*min(1,u),tint=(.55,.38,.42),shadow=0)
 def paper(S,t,cam):
     d=S.pp; p=step(t); z,cx,cy=pcam(t)
+    if 8.9<t<17.5: birds(S,t)
     if cy<-190: return
     j=sm(t,8.9,11.1)*(1-sm(t,15.1,17.3)); ecl=sm(t,17.2,20.3); S.camera(cx,cy,0,z); S.light=(-1.6,-2.); lum=1-.24*j
     def tone(x,b=1.):
@@ -34,7 +58,9 @@ def paper(S,t,cam):
         k=j*min(1,max(0,.45+x/900)); q=np.array([1.04,.93,.80])*(1-.34*k)*b*(1-.5*ecl); q=q*(1-ecl)+np.array([.62,.72,.80])*.72*ecl; return tuple(q)
     S.sprite(d['strip'],-60,GY-10,w=2700,anchor=(.5,0),tint=tone(0,.90),sat=.9,shadow=.55,shadow_off=(0,-7),shadow_blur=22,rim=.3)
     S.sprite(d['turf'],-420,GY+13,w=1450,anchor=(.5,.5),tint=tone(-300,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6); S.sprite(d['turf'],760,GY+14,w=1300,flip=True,anchor=(.5,.5),tint=tone(700,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6)
-    dx,rot=push(t); x=TX+dx; top=(x+math.sin(math.radians(rot))*TH*.93,GY-TH*.93)
+    dx,rot=push(t); x=TX+dx
+    if dx<-1: S.sprite(d['furrow'],x+TW*.5-3,GY+7,w=-dx+9,sy=.55,anchor=(0,.5),tint=tone(TX,.75),shadow=0)          # bare earth where the tower stood
+    top=(x+math.sin(math.radians(rot))*TH*.93,GY-TH*.93)
     fool(S,d,t,p,top,rot,tone(TX))
     S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(.5,1),tint=tone(TX,1.02),sat=.95,shadow=.45,shadow_off=(5,4),shadow_blur=9,rim=.25)
     crowd(S,d,t,p,j,tone,x)
@@ -48,7 +74,7 @@ def fool(S,d,t,p,top,rot,tint):
     else: pose=add(dict(head=-9,armL=44,armR=-42,foreL=-34,foreR=32,crest=-20,torso=-3),dangle(p,7)); f='worry'; dy=29
     d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=('compass',),flip=True,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
 def crowd(S,d,t,p,j,tone,tx):
-    for i,(n,x,h,fl,ph) in enumerate(CROWD):
+    for i,(n,x,h,fl,ph,yy) in enumerate(CROWD):
         P=d['cast'][n]; q=p+ph*3; near=math.exp(-((x-TX)/420)**2); t0=9.3+.0011*abs(x-650)+ph*.35; face='shock'; k=P.rig.get('up',{}); po=LOOKUP(P,q,ph*6)
         if p<9.0+ph*.5:                                                          # wonder, slow turns of the head, now and then a hand to the hat
             cyc=(q*.23+ph)%1; face='shock' if cyc<.7 else 'calm'
@@ -64,9 +90,10 @@ def crowd(S,d,t,p,j,tone,tx):
             u=int((p*1.6+ph)%2); fl=fl if u else 1-fl; po=IDLE(P,p,ph); face=['calm','shock','calm','happy'][int(ph*3.9)]
         else: po=LOOKUP(P,p,ph); face='shock'
         run=0
-        if 9.4<p<11.2 and i in(12,14,17,21): u=(p-9.4)/1.8; run=(-1)*150*u*(1 if x>TX else -1); po=add(VWALK(P,p,h,2.6,1.5,ph*6),_own(P,k)); fl=1; face='scared'          # a few make a run for it
-        elif p>=11.2 and i in(12,14,17,21): run=-150
+        if 9.4<p<11.2 and i in RUN: u=(p-9.4)/1.8; run=(-1)*150*u*(1 if x>TX else -1); po=add(VWALK(P,p,h,2.6,1.5,ph*6),_own(P,k)); fl=1; face='scared'          # a few make a run for it
+        elif p>=11.2 and i in RUN: run=-150
+        if run<-60 and p>=11.2: pass
         S.sprite(S.pp['blob'],x+run,GY+5,w=h*.62,opacity=.38,anchor=(.5,.5)) if 'blob' in S.pp else None
-        P.draw(x+run,GY+5+5*math.sin(ph*40),h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.15)
+        P.draw(x+run,GY+6+yy,h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.15)
     # one hat does not wait
-    if p>9.6: u=min(2.,p-9.6); S.sprite(d['hats'][0],520-150*u,GY-66-70*math.sin(min(3.14,u*1.15))+(8*math.sin(u*9)+52*(u/2)**2),h=17,rot=-u*165-30,tint=tone(400),shadow=.3,shadow_off=(2,4),shadow_blur=4)
+    if p>9.6: u=min(2.,p-9.6); S.sprite(d['hats'][0],520-150*u,GY-60-80*u+56*u*u,w=25,rot=-u*165-30,tint=tone(400),shadow=.3,shadow_off=(2,4),shadow_blur=4)

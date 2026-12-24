@@ -21,14 +21,16 @@ class CStage:
     def over(s,c,o=1): s.F[:]=c[...,:3]*o+s.F*(1-c[...,3:]*o)
     def sprite(s,img,x=0,y=0,scale=None,w=None,h=None,rot=0,anchor=(.5,.5),flip=False,z=0,sx=1,sy=1,**fx):
         t=s.tex(img); tw,th=t.size; q=scale if scale is not None else (w/tw if w else (h/th if h else 1.)); r=math.radians(rot); c,d=math.cos(r),math.sin(r); a=q*sx*(-1 if flip else 1); b=q*sy; ax,ay=anchor[0]*tw,anchor[1]*th; s.sprite_m(t,np.array([[c*a,-d*b,x-(c*a*ax-d*b*ay)],[d*a,c*b,y-(d*a*ax+c*b*ay)],[0,0,1.]]),z=z,**fx)
-    def sprite_m(s,img,M,z=0,opacity=1.,tint=(1,1,1),flat=0.,flatcol=(0,0,0),shadow=0.,shadow_off=(5,9),sat=1.,bright=1.,**k):
-        t=s.tex(img); A=s.cm(z)@M; tw,th=t.size; p=(A@np.array([[0,tw,0,tw],[0,0,th,th],[1,1,1,1.]]))[:2]; x0,x1,y0,y1=p[0].min(),p[0].max(),p[1].min(),p[1].max()
+    def sprite_m(s,img,M,z=0,opacity=1.,tint=(1,1,1),flat=0.,flatcol=(0,0,0),shadow=0.,shadow_off=(5,9),sat=1.,bright=1.,crop=(0,0,1,1),**k):
+        t=s.tex(img)
+        if crop[2]<1: a=t.p[0]; t=T(a[:,:max(1,int(a.shape[1]*crop[2]))])
+        A=s.cm(z)@M; tw,th=t.size; p=(A@np.array([[0,tw,0,tw],[0,0,th,th],[1,1,1,1.]]))[:2]; x0,x1,y0,y1=p[0].min(),p[0].max(),p[1].min(),p[1].max()
         if x1<0 or y1<0 or x0>s.W or y0>s.H: return
         sc=math.sqrt(abs(np.linalg.det(A[:2,:2]))); l=max(0,min(6,int(math.floor(math.log2(1/max(sc,1e-6))+.35)))) if sc<1 else 0; a=t.lod(l); B=A@np.diag([tw/a.shape[1],th/a.shape[0],1]); X0,X1,Y0,Y1=max(0,int(x0)-3),min(s.W,int(x1)+4),max(0,int(y0)-3),min(s.H,int(y1)+5); B=B.copy(); B[0,2]-=X0; B[1,2]-=Y0
         c=cv2.warpAffine(a,B[:2],(X1-X0,Y1-Y0),flags=cv2.INTER_LINEAR); al=c[...,3:]; rgb=c[...,:3]*np.array(tint,np.float32)*bright
         if flat: rgb=rgb*(1-flat)+np.array(flatcol,np.float32)*al*flat
         F=s.F[Y0:Y1,X0:X1]
-        if shadow and shadow_off[1]>0 and al.size: q=np.pad(al[...,0],((3,0),(3,0)))[3-max(1,int(shadow_off[1]*s.k)):,3-max(1,int(shadow_off[0]*s.k)):][:al.shape[0],:al.shape[1]]; F*=1-.6*shadow*q[...,None]
+        if shadow and shadow_off[1]>0 and al.size: q=np.pad(al[...,0],((3,0),(3,0)))[3-min(3,max(1,int(shadow_off[1]*s.k))):,3-min(3,max(1,int(shadow_off[0]*s.k))):][:al.shape[0],:al.shape[1]]; F*=1-.6*shadow*q[...,None]
         F[:]=rgb*opacity+F*(1-al*opacity)
     def mesh(s,img,pts,shade=None,z=0,opacity=1.,tint=(1,1,1),uv=None,**k):
         t=s.tex(img); C=s.cm(z); pts=np.asarray(pts,float); r,c=pts.shape[:2]; q=pts@C[:2,:2].T+C[:2,2]; tw,th=t.size
