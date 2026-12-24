@@ -297,9 +297,9 @@ HK,HR=3340.,2740.
 CK=(-130,92)                                                                         # the cheek he touches
 CL=[(11.75,'smug',{},(-376,-30),dict(torso=-3,head=-8,crest=-10,armL=12,foreLo=8)),(11.875,'smug',{},(-364,-28),dict(torso=-4,head=1,crest=6,armL=14,foreLo=16)),(12.0,'smug',{},(-356,-26),dict(torso=-4,head=-3,crest=-4,L=(-190,120))),(12.125,'smug',{},(-350,-26),dict(torso=-4,head=0,crest=4,L=CK,front=1)),
  (12.25,'curious',{},(-338,-24),dict(torso=-5,head=-4,crest=-8,L=CK,front=1)),(12.375,'wonder',dict(eyes='wide'),(-318,-22),dict(torso=-7,head=-8,crest=-14,L=(-150,100),front=1)),
- (12.5,'shock',{},(-432,-58),dict(torso=8,head=17,crest=30,earL=-22,earR=24,L=(-290,60))),(12.625,'shock',{},(-460,-50),dict(torso=9,head=12,crest=-16,earL=16,earR=-18,L=(-270,20))),(12.75,'shock',{},(-452,-46),dict(torso=8,head=14,crest=12,earL=-6,earR=8,L=(-240,50))),
+ (12.5,'shock',{},(-432,-58),dict(torso=8,head=17,crest=30,earL=24,earR=-30,L=(-290,60))),(12.625,'shock',{},(-460,-50),dict(torso=9,head=12,crest=-16,earL=16,earR=-18,L=(-270,20))),(12.75,'shock',{},(-452,-46),dict(torso=8,head=14,crest=12,earL=8,earR=-10,L=(-240,50))),
  (12.875,'shock',{},(-444,-42),dict(torso=6,head=9,crest=-8,earL=4,earR=-4,L=CK,front=1)),(13.0,'cry',dict(eyes='wide'),(-440,-38),dict(torso=5,head=7,crest=-20,earL=8,earR=-8,L=(-122,84),front=1)),(13.125,'cry',dict(eyes='wide'),(-436,-36),dict(torso=4,head=5,crest=-26,earL=10,earR=-10,L=CK,front=1)),
- (13.25,'shock',{},(-444,-42),dict(torso=6,head=12,crest=18,earL=-10,earR=10,L=(-200,110))),(13.375,'wonder',{},(-416,-34),dict(torso=2,head=3,crest=6,L=(-250,190))),(13.5,'wonder',dict(eyes='gold'),(-400,-30),dict(torso=-1,head=-1,crest=0,L=(-290,210))),(13.625,'wonder',dict(eyes='goldwide'),(-392,-28),dict(torso=-2,head=-3,crest=-4,L=(-310,205))),
+ (13.25,'shock',{},(-444,-42),dict(torso=6,head=12,crest=18,earL=14,earR=-6,L=(-200,110))),(13.375,'wonder',{},(-416,-34),dict(torso=2,head=3,crest=6,L=(-250,190))),(13.5,'wonder',dict(eyes='gold'),(-400,-30),dict(torso=-1,head=-1,crest=0,L=(-290,210))),(13.625,'wonder',dict(eyes='goldwide'),(-392,-28),dict(torso=-2,head=-3,crest=-4,L=(-310,205))),
  (13.75,'power',{},(-384,-28),dict(torso=-3,head=-6,crest=-8,L=(-310,215))),(13.875,'power',{},(-382,-30),dict(torso=-3,head=-2,crest=6,L=(-290,260))),(14.0,'power',dict(eyes='closed'),(-388,-26),dict(torso=-2,head=3,crest=10,armL=14,foreLo=10,R=(-80,470),comp=(34,26))),
  (14.125,'power',{},(-398,-22),dict(torso=0,head=7,crest=4,armL=6,foreLo=6,R=(-140,375),comp=(12,23))),(14.25,'power',{},(-402,-20),dict(torso=0,head=-9,crest=-10,armL=4,foreLo=4,R=(-150,340),comp=(6,17))),(14.5,'power',{},(-402,-22),dict(torso=0,head=-7,crest=-4,armL=4,foreLo=4,R=(-150,344),comp=(3,15))),(14.75,'power',{},(-402,-20),dict(torso=0,head=-9,crest=6,armL=4,foreLo=4,R=(-150,340),comp=(5,15)))]
 def kingAt(S,where,h,pose,flip,t,jit,glow=None,**k):
@@ -313,7 +313,7 @@ def kingAt(S,where,h,pose,flip,t,jit,glow=None,**k):
 KC=.215
 def cuff(S,M,right=False,**k):
     """plain gold over the zigzag of his cuffs: small, the zigzag looks like letters (W A V)"""
-    for part,x,y,a,w,h in(('foreLo',200,376,0,94,29),)+((('foreR',187,177,-40.6,108,29),) if right else ()): S.sprite_m(S.beam,M[part]@mat(x,y,a,w/92.8,h/74,.35*928,37),crop=(.30,0,.40,1),gild=1.,**k)
+    for part,x,y,a,w,h in(('foreLo',200,376,0,94,29),)+((('foreR',188.6,182.2,-46.2,107,29),) if right else ()): S.sprite_m(S.beam,M[part]@mat(x,y,a,w/92.8,h/74,.35*928,37),crop=(.30,0,.40,1),gild=1.,**k)
 def close(S,t):
     p=step(t); e=ramp(t,14.4,16.7,0,1,lambda u:ease_io(u,2.05)); Z=(300/R1)**e; k=1-smooth(prog(t,14.4,15.95)); cx=keys(t,[(TM,18),(14.4,34,lin)]); cy=keys(t,[(TM,-2),(14.4,-8,lin)]); Z0=1+.035*smooth(prog(t,TM,14.4)); Z=Z0*(300/(R1*Z0))**e; X,Y=QX-(QX-cx)*k*Z0/Z,QY-(QY-cy)*k*Z0/Z; S.camera(X,Y,0,Z); S.sun=(.45+.03*(t-10),.35)
     dk=1-smooth(prog(t,15.3,16.45)); g=lambda v:(v*dk,v*dk*.94,v*dk*.86); _,fc,sw,at,q=[c for c in CL if p>=c[0]][-1]; q=dict(q); q['tasL']=q['tasR']=4+3*math.sin(p*9); gone=keys(p,[(12.125,0),(12.25,.6),(12.375,1.)]); on=ramp(t,ON,ON+.25)

@@ -28,3 +28,6 @@ MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last sec
 
 FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
 He looks like a sticker: a thick cream rim with a second line inside, and paler than in the neighbouring scenes. Rim as in scene 13 (half), middle tones 10 to 15 percent darker, the white cloud behind him slightly greyer.
+
+FROM THE DIRECTOR, 05:01, after watching your newest final.
+MUST: from 0 to 12 s he is now far too dark: his ochre has become chocolate brown and he looks like another man than in the close-up at 13.5 s (which is right). His colours are those of the shared puppet: ochre stays ochre, blue stays blue, skin stays skin. At most 8 percent darker middle tones; separate him from the cloud with the thin ink edge and a slightly greyer cloud instead. The same colours in every shot of the scene.

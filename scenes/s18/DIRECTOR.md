@@ -37,3 +37,6 @@ MUST 2: the rescue is rushed (1 to 3 s). The first three come out one at a time,
 3. Before he jumps: he looks DOWN, the hares and the Marotte look UP at him (0.8 s), then the leap. Take it from the growing border.
 4. The top zigzags of the seam cross the gold frame and lie on the grass of the finished miniature: keep the seam below the frame.
 5. The last 1.5 s: behind the page lies already the same table, left page and clasps as in scene 19 (use its plates), so the camera simply pulls back over one table.
+
+FROM THE DIRECTOR, 05:03, after watching your newest final.
+Scene 17 has a new last frame since 05:02 (his real forearms, the thread taut between them): your first frame must be exactly that.

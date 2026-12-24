@@ -23,3 +23,6 @@ MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last sec
 FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
 MUST: the king's robe here is coral with thick black strokes; from scene 8 to 12 he wears plain crimson. Same garment: shift the robe and the long hanging train to that crimson and take the black strokes back to half.
 2. The fall at 17.5 to 19 s is a digital blur: a quarter of the blur, floors and clouds pass as readable cut-outs in steps, the pure brown part at most 0.4 s, the Marotte twice as large. (Scene 8 starts from your last frame: export it.)
+
+FROM THE DIRECTOR, 05:03, after watching your newest final.
+The lap, the knees and the hands are right now. Still open: the robe and the train to the crimson of scene 8, and the fall in readable steps instead of a blur.

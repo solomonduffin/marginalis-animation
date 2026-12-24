@@ -19,3 +19,6 @@ MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last sec
 
 FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
 Protect the end: the hand that stays open in the empty blue is called the best hold in the film. Only: a slow push of 10 to 15 percent towards him from 11 to 17 s, and at 20.6 s the sun turns from glowing to flat over 4 poses instead of one.
+
+FROM THE DIRECTOR, 05:01, after watching your newest final.
+Beautiful, the open hand is unmistakable now. Only the slow push towards him (11 to 17 s) and the sun over 4 poses.

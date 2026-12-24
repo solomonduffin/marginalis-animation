@@ -11,17 +11,20 @@ If s15's last frame changes: `python scenes/s16/solid.py` (reads `scenes/s15/fol
 - Waves, surfaces and the Geometer are computed; no picture is used. The design is the director's (`geometer.py`), refined.
 
 ## Decisions
-- Every surface shares one sheet of (u,v), so each becomes the next without a cut or a dissolve. Three are held: saddle (catenoid), spiral (helicoid), knot (Boy's surface), which closes into the eyeball. Enneper, Kuen and Dini are only passed through, at three times the speed.
-- The plaster looks engraved: `scene.py` (shader PL) hides the thin grid of the 3D frames, warms the white like parchment and draws ruled ink lines that bend with the light on the form.
+- Every surface shares one sheet of (u,v), so each becomes the next without a cut or a dissolve. There are exactly three: saddle (catenoid), spiral (helicoid), knot (Boy's surface), which closes into the eyeball. Since 24 December, 04:50, the spiral goes straight into the knot (`tl.KS`, `KZ`, frames in `out/frames3d/s16/knot`, numbered by the SCREEN second x 24), and the knot comes so near that it leaves the frame on all sides.
+- The plaster looks engraved: `scene.py` (shader PL) warms the white like parchment and draws ruled ink lines that bend with the light on the form. One set of lines only, nothing crosses. From T 19.0 on (`tl.NOWIRE`) the 3D frames have no thin grid at all; before that (the wave disc, saddle, spiral, first wings) the shader hides it.
+- THE OPEN HANDS of the being (24 December, `tl.palm2, finger2, hand2`): palm up, thumb apart, held out beside him like the little angel's hand in scene 13. They come closed and open at 12.6 to 13.4; the left one waits beside him until the cut at 19.625.
+- THE GIVING: the Compass stands on its round head in his open palm (`give.stand, compass_matrix`), so the hand below it is free to see. In the air it follows `give.FLY`; the eye follows the older path `tl.comp_path`, which goes the same way.
+- The paper of the drawn forearms was a little greyer than his body: `HAND` in `scene.py` tints them to one paper.
 - The scrap of land stands on a piece of the folded ball (`assets/cut/s16/island_fold.png`, made from the first plaster frame).
 - The being takes his colour, not his crown.
 - The waves are spectral because each colour really has its own wavelength in the shader. The same wave heights then drive the plaster, so the light turns into plaster in place.
 - The inner ring of the halo has a gap at the top. It is the Compass's home. The ring closes when the Compass is back.
 - The Compass keeps its gold when the Fool loses his paint: the one colour left is the thing he gives away.
-- THE GIVING (19.625 to 26.375) is its own close, locked shot with its own plaster frames. He is unflipped there (from 17.6 on), head mirrored, so the Compass hand is on the side of the eye. The forearm of the open hand is mirrored: thumb up, the palm is a cradle. The being's own plaster hand is left out of this shot: it would compete with his.
+- THE GIVING (19.625 to 26.375) is its own close, locked shot with its own plaster frames. He is unflipped there (from 17.6 on), head mirrored, so the Compass hand is on the side of the eye. The forearm of the open hand is mirrored: thumb up, the palm is a cradle. The being's own hand is not in this shot: it would compete with his.
 - The measuring lines stay faintly round him and fade away as the Compass leaves his hand.
 - The ring is out of the picture in the close shot, so the empty place in the shape of the Compass shows in the pupil instead.
-- On the great eye the engraving is one set of circles that lie on the ball; the thin grid of the 3D picture is mostly painted out there.
+- On the great eye the engraving is one set of circles round the pupil. They are computed on the true ball (the ray of sight meets the sphere), so they curve with it, close up towards its edge and turn with the eye. Lids too.
 - He sees himself in the pupil, and sees the Compass go there too.
 - The crown becomes a drawing together with him, and stays on.
 - The last page is drawn by scene 17's own code (`World.page`, its first camera and grade), so the cut to s17 is the same picture. If that import fails the page is flat, as before, and the log says so.
@@ -40,9 +43,8 @@ All times below are SCREEN times.
 - 3.4: rings of light. 3.81: a second source. 4.51: a third.
 - 5.3 to 6.01: the light becomes plaster.
 - 7.44: first form, the saddle. 8.44: second form, the spiral, faster.
-- 9.15 to 10.4: a rush through many forms.
-- 10.4: third form, the knot. 11.35: it is a closed ball.
-- 11.65 to 13.46: wings open. 12.45: hands. 12.3: the Fool comes into the picture from below on his scrap of folded land; 13.21 he stops.
+- 8.8 to 9.65: the spiral folds into the third form, the knot; 9.65 to 10.5 it is on top of us and leaves the frame; 11.35: it is a closed ball, small.
+- 11.65 to 13.46: wings open. 12.6 to 13.4: two open hands. 12.3: the Fool comes into the picture from below on his scrap of folded land; 13.21 he stops.
 - 13.16: the empty place in the ring begins to glow faintly, in the shape of the Compass. 14.41: it flares once.
 - 13.71 to 14.31: the eye opens. 14.91: blink. 15.21: the Fool starts back.
 - 15.71 to 16.72: the great head tilts.
@@ -52,7 +54,7 @@ All times below are SCREEN times.
 - 20.75 to 21.1: in the eye a pale ghost of the Compass appears: this is what is asked. 20.875: he looks up. 21.35 to 21.9: the eye closes and opens once, slowly.
 - 21.75: he hugs the Compass, eyes shut. He does not want to.
 - 22.375: his hand opens, the Compass lies on it.
-- 22.75: he holds it out to the eye.
+- 22.75: he holds it out to the eye; the Compass rises on its round head and stands on his palm (22.875).
 - 23.5: the Compass lifts off his palm, by itself. 23.5 to 25.3: it floats up past the pupil and out of the picture; the eye follows.
 - 24.25: his face is calm; the hand stays open and empty (blinks at 24.875). 25.4 to 26.375: nothing but his calm face.
 - 26.375: CUT, wide: the Compass rises to the ring.
@@ -62,6 +64,7 @@ All times below are SCREEN times.
 - 28.22: everything goes, a spiral of ink. 29.22: the dot. Silence to 29.5.
 
 ## How the plaster frames were made
+- 24 December, 04:40: `farm3.py` with `plan_last.txt` (close shot, every frame real), `plan_hand.txt`, `plan_odd.txt`. The frames before that are in `out/frames3d/s16/hi_wire`. `t_hand.py`, `t_knot.py`: both without the GPU. TEST=1 before the Blender command: a tiny quick picture.
 - Every even frame is rendered. In slow parts (surfaces while they are held, the still close-ups T 23.3 to 25.6 and 26.8 to 27.6, the opening of the wings up to T 20.1 except where the halo comes in, the hold T 29.2 to 29.7) the odd frames are made from their two neighbours by optical flow (`tween.py`; list in `out/frames3d/s16/hi/tween.txt`). Blinks, hands and quick moves break up that way, so those frames must be real: `farm.py` with a plan. A frame that is missing altogether shows its neighbour.
 - The solid (0 to 5.3), part of the surfaces, the halo coming in and the opening of the eye were rendered on the CPU through the CPU queue, on purpose, because the GPU line was long. Close-ups cost over a minute each on the CPU: use the GPU for those.
 
@@ -69,10 +72,9 @@ All times below are SCREEN times.
 - `t_give.py`: every pose of the giving on the CPU, over a plaster frame, no GPU.
 
 ## Known weak spots
-- The grid of the 3D picture is still faintly there on the great eye: in its brightest part, on the closed lids at the blink (21.6) and low on the ball at 25.6 to 26.3. To lose it completely: render the ball without the wire lines (`render3d.py`), frames 02883 to 03019.
 - The bare ball is gone at 3.4 s, 1.1 s earlier than before the notes of 23:41 (asked: 1.2).
-- Not done (director, 23:41, point 3): the being's own open, waiting hand, like the angel's in scene 13. It needs new plaster frames of the close shot (`tl.hand`, `t>90`).
-- Director's note 3b asked for three forms at different sizes and places, much closer. Closer is done by enlarging finished frames up to 1.62 times, not by new renders.
+- Saddle and spiral are closer by enlarging finished frames up to 1.62 times; the knot is a true close render.
+- The being's arms end in a point like its other feathers: at 14 s one may ask where the hand comes from.
 - The ruled lines are drawn on the picture, not on the form: in fast turns they slide over the surface a little.
 - On the saddle (7.3 to 8.1) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).

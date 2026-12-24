@@ -28,22 +28,23 @@ push=pose(proud,x=-84,hx=-6,hy=2,lean=-10,head=-12,crest=-12,fL=(34,2),fR=(-42,4
 swell=pose(push,x=-80,hx=-4,hy=-3,lean=-17,head=-24,crest=-20,fL=(28,2),fR=(-34,4),hR=(-126,-284),sk=-22,c1=-80,c2=-104)
 def tear_act(p):
     """17.0 bent over the hole, 17.375 thrown back, the arm between face and light; 18.75 the light has his cape, he hangs on; 20.375 it lets go; 21.25 he stands and stares. Returns pose, kind, face, swap, wind"""
-    W=dict(eyes='goldwide',brows='wild',mouth='o')
+    W=dict(eyes='wide',brows='wild',mouth='o')          # the gold goes out of his eyes: they are his own again
     if p<17.25: return wob(p,crouch,.5),'carry','shock',W,.3
     if p<17.375: return half,'carry','shock',W,.9
     if p<17.5: return pose(shield,lean=-34,hx=-26,head=-4,crest=-40,hL=(-14,-316),fL=(72,-22),tL=40),'carry','shock',W,1.
-    if p<18.25: return wob(p,shield,1.),'carry','shock',dict(W,eyes='goldwide' if p<17.875 else 'tight'),1.
+    if p<18.25: return wob(p,shield,1.),'carry','shock',W,1.
     if p<18.5: return wob(p,sag,.6),'carry','shock',W,.6
     if p<18.75: return reach,'hang','shock',W,.9
     if p<20.375:                                     # three pulls (18.75, 19.25, 19.75): each time he slips a little nearer to the light
         n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+7*n,px=-209.+5*n,cl=drag['cl']-2.*n)
         if u<.12: q=pose(q,x=q['x']+8,lean=q['lean']-7,fR=(172,-74),hy=q['hy']-8,sk=q['sk']+12,crest=48)
-        return wob(p,q,1.),'hang','shock',dict(W,eyes='goldwide' if n!=1 else 'tight'),1.2
-    if p<20.625: return wob(p,kneel,.4),'carry','worry',dict(eyes='closed' if p<20.5 else 'wide',brows='sad',mouth='wobble'),.25
-    if p<20.75: return mix(kneel,rise,.55),'carry','worry',dict(eyes='wide',brows='sad',mouth='flat'),.2
-    if p<21.125: return rise,'carry','wonder',dict(eyes='goldwide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
-    if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='goldwide',brows='up',mouth='flat'),.2
-    return pose(stare,head=stare['head']-(3 if p>21.7 else 0),c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',dict(eyes='goldwide',brows='up',mouth='o' if p>=21.5 else 'flat'),.25
+        return wob(p,q,1.),'hang','shock',dict(W,eyes='wide' if n!=1 else 'tight'),1.2
+    if p<20.5: return pose(reach,x=reach['x']+14,px=-199.,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
+    if p<20.625: return wob(p,kneel,.4),'carry','worry',dict(eyes='wide',brows='sad',mouth='wobble'),.25
+    if p<20.75: return mix(kneel,rise,.35),'carry','worry',dict(eyes='wide',brows='sad',mouth='flat'),.2
+    if p<21.125: return rise,'carry','wonder',dict(eyes='wide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
+    if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
+    return pose(stare,head=stare['head']-(3 if p>21.7 else 0),c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat'),.25
 def circle_act(p,c=None):
     """the great circle. c: angle of the drawing point (radians) while he draws. Returns pose, face, swap, part of the leg he holds"""
     if p<3.75: return proud,'power',None,.60
@@ -84,7 +85,7 @@ def play(S,t,q,y=114.,kind='carry',**kw):
         hold=('front',lambda f: Kg.held(S,t,f['R'],q['cl'],f=q.get('gf',.70),sc=.72,open_=q.get('op',20))); return Ac.actor(S,t,x,y,dict(q,gR=q['cl']),gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),**kw)
     pt=(q.get('px',-209.),y-6.); on={}
     hold=('front',lambda f: compassM(S,pt,q['cl'],.86,open_=19)); a=Wd.HA+math.radians(q['cl']); L=math.hypot(855,2523)*Wd.CS*.86; on=lambda k:(pt[0]-L*k*math.cos(a)-x,pt[1]+L*k*math.sin(a)-y)
-    return Ac.actor(S,t,x,y,dict(q,hL=on(.97),hR=on(.80),gL=10,gR=14),flip=False,gripL=True,gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
+    return Ac.actor(S,t,x,y,dict(q,hL=on(.79),hR=on(.97),gL=10,gR=14,sR=(-150,-20)),flip=False,gripL=True,gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
 def show(S,t,n,x,y,**kw):
     q=dict(globals()[n]); dx=x-q['x']; sw=dict(eyes='wide')
     if n in('proud','dip','up','stab','draw_','look','nope','push','swell','press'):
@@ -99,5 +100,5 @@ def circle(S,t,q,C,lean,f,behind=False,x=None,y=114.,**kw):
     x=q['x'] if x is None else x; g,al=Kg.on_leg(C,lean,f,kw.get('sc',1.08),kw.get('lift',0.)); two=q['eR']<0; act=kw.pop('act',{}); W=kw.pop('pen',None)
     if behind: Wd.compass(S,t,C,lean,W,part='B',**kw)
     q=dict(q,hL=(g[0]-x,g[1]-y),gL=al)
-    if two: g2,_=Kg.on_leg(C,lean,f+.16,kw.get('sc',1.08),kw.get('lift',0.)); q.update(hR=(g2[0]-x,g2[1]-y),gR=al,eR=1.)
+    if two: g2,_=Kg.on_leg(C,lean,f+.16,kw.get('sc',1.08),kw.get('lift',0.)); q.update(hR=(g2[0]-x,g2[1]-y),gR=al,eR=1.,sR=(-150,-20))
     return Ac.actor(S,t,x,y,q,gripL=True,gripR=two,front='L',hold=('front',lambda f_: Wd.compass(S,t,C,lean,W,part='A' if behind else 'AB',**kw)),capes=((q['c1'],1.,.88),(q['c2'],.76,.76)),**act)

@@ -38,6 +38,14 @@ def sweep(t): u=prog(t,7.35,12.0); return 360*(.42*u+.58*u*u*(3-2*u))
 def view(t):
     z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(10.9,WIDE,ease_out)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(10.9,80)]); return 0.,y,z
 def glow_at(S,x,y,r,col,a=1.,z=0): S.points([[x,y]],r*2,(*[c*a for c in col],a),z=z,blend='add')
+def star(S,t,P,k):
+    """the drawing point burns as a cut gold star with engraved rays, not as a soft ball"""
+    def fn(c):
+        q=skia.Path()
+        for i in range(32): r=(30. if i%4==0 else 20. if i%4==2 else 7.5); a=math.pi*i/16; (q.moveTo if i==0 else q.lineTo)(r*math.sin(a),-r*math.cos(a))
+        q.close(); c.drawPath(q,skia.Paint(Color4f=skia.Color4f(1.,.80,.34,1.),AntiAlias=True)); c.drawPath(q,skia.Paint(Color4f=skia.Color4f(.34,.15,.03,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=1.6,AntiAlias=True)); c.drawCircle(0,0,6.,skia.Paint(Color4f=skia.Color4f(1.,.97,.82,1.),AntiAlias=True))
+        for i in range(16): a=math.pi*i/8; r=24. if i%2==0 else 15.; c.drawLine(7*math.sin(a),-7*math.cos(a),r*math.sin(a),-r*math.cos(a),skia.Paint(Color4f=skia.Color4f(.45,.20,.04,.9),StrokeWidth=1.,AntiAlias=True))
+    p=step(t); S.draw2d(fn,key='tipstar',w=70,h=70,res=3,x=P[0],y=P[1],rot=(int(p*8)*11)%45,emit=.55,shadow=.3,sx=k,sy=k)
 def sparks(S,t,t0,t1,rate,pos,grav=130,col=(1.6,1.0,.35),size=5.,life=1.1,seed=1,spread=60):
     """gold dust that falls from a moving point"""
     i=np.arange(int(max(0,(t-life-t0)*rate)),int(max(0,(min(t,t1)-t0)*rate)))
@@ -84,7 +92,7 @@ def shot1(S,t):
     if pn:
         P=pp(t); fl=.8+.2*math.sin(t*41)*math.sin(t*23)
         if t>7.3: Wd.ring(S,np.array(C),Wd.RB,A0,A0+max(sw,.1) if t<12 else A0+360,6.2,1.45+2.4*clo,1.)
-        if t<12.05: glow_at(S,*P,95 if t>6.3 else 46,(1.5,.95,.35),.95*fl); glow_at(S,*P,24,(2.2,1.8,1.1),1.); sparks(S,t,5.5,12.,46,pp,size=11 if t>6.4 else 6,spread=120)
+        if t<12.05: glow_at(S,*P,95 if t>6.3 else 40,(1.5,.95,.35),(.95 if t>6.3 else .5)*fl); star(S,t,P,1+.9*prog(t,7.,9.)); sparks(S,t,5.5,12.,46,pp,size=11 if t>6.4 else 6,spread=120)
         if clo>.02: glow_at(S,C[0],C[1]-Wd.RB,420,(1.6,1.05,.45),clo)
     S.post.update(vig=.42,vcol=(.30,.20,.20),bloom=.42+.9*clo,sat=1.02-.30*smooth(prog(t,12.1,12.5)))
 # ------------------------------------------------ shot 2: the point on the skin
@@ -129,7 +137,7 @@ def tear_state(t):          # first the peel, then the flames, then the leaves; 
     j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
     return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.4,TT+4.)),amb=.86-.44*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.44*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.28,22.80)),pow=keys(t,[(TT,.80),(18.8,.80),(19.7,1.04),(22.2,1.0),(22.7,1.35)]),rr=keys(t,[(TT,470.),(20.4,540.),(22.15,600.),(22.8,2600.,ease_in)]),halo=keys(t,[(TT,0.),(18.2,0.),(19.0,.45),(20.6,.62),(21.4,.90)]))
 from scipy.interpolate import PchipInterpolator as _P
-_Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,18.72,19.10,19.45,20.30,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.49,.80,1.10,1.20,1.17,1.26,1.40,2.6]))
+_Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,18.72,19.10,19.45,20.30,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.49,.90,1.27,1.38,1.32,1.42,1.56,2.7]))
 def zoom3(t): return math.exp(float(_Z(t)))          # near him while he shields his face; back with the running rips until the whole page is seen; then in again, to him, who is being dragged
 def shot3(S,t):
     st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT

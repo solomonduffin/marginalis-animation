@@ -200,6 +200,7 @@ def statue(S,t):
     if not down and R<7.3: [S.sprite(C+'bushB.png',X+a_,Y+b_,h=h_,anchor=(.5,1),flip=fl_,rot=ro_,z=z-3,**FX(t,.95,shadow=.25,shadow_blur=6,shadow_off=(3,4))) for a_,b_,h_,fl_,ro_ in((-34,12,30,False,-4),(-6,15,24,True,3),(32,11,34,True,5))]      # he stands among low bushes
     if not down and q<0:      # the snail goes up his front, foot on the gold, pale so that one sees it at once
         c=min(7.2,(p-.5)*1.5); n=math.floor(c); u=n+smooth(c-n); pale=dict(flat=.16,flatcol=(1.,.98,.80),bright=1.42,tint=(1.10,1.04,.86)); sh_=dict(flat=.22,flatcol=(1.,.92,.86),bright=1.35,tint=(1.1,.92,.92)); S.snail.draw(SX-40-1.2*u,SY-20-18*u,54,t=t,pose=dm.snail_crawl(p,1.5),face='happy',flip=False,rot=81,z=z-2,seed=14,parts_fx=dict(foot=pale,neck=pale,head=pale,shell=sh_),**{**f,'shadow':.55})
+PT=(-110,-10)
 GX,GY,GH=-412,474,392
 HATB=1.875      # the blast that takes his hat off
 CROWD=[('vil_bluelady',-10,190,262,21,3.0,False),('vil_orange',92,184,252,22,3.25,False),('vil_rosegown',196,190,256,24,2.75,False)]      # name, x, y of the (hidden) feet, height, seed, when (gags' clock) each of them throws the hat away, looks left at first
@@ -226,6 +227,7 @@ def redhat(S,t):
         if j<4: po={**side,'torso':(13,10,6,3)[j],'head':(14,17,9,4)[j],'armL':side.get('armL',0)+(34,28,16,8)[j],'armR':side.get('armR',0)-(34,30,18,8)[j]}; fc='shock'; hair=j; x+=(8,14,14,12)[j]      # what was that?
         elif j<9: w=(0,-3,-6,-4,-6)[j-4]; po={**side,'torso':(0,-4,-6,-6,-6)[j-4],'head':-10+w,'armL':side.get('armL',0)+20,'armR':side.get('armR',0)-20}; fc='blink'; hair=j; x+=12      # eyes shut, the wind in his hair
         else: a=j%4; b=a%2; po={**side,'torso':(-9,-5,6,1)[a],'head':(-17,-9,3,-7)[a],'armL':(46,38,30,40)[a],'foreL':(-104,-96,-88,-98)[a],'armR':(-40,-34,-22,-34)[a],'foreR':(96,90,78,92)[a]}; fc='laugh'; hop=(0,15,0,12)[a]; sq=(1.035,.975,.955,1.02)[a]; x+=12+(0,3,0,-3)[a]
+    if 14<=j<23: q=P_.rig.get('point',{}); a=j%4; po.update({'armR':PT[0]+(0,-5,3,-3)[a],'foreR':PT[1]+(0,-4,3,-2)[a]}); po['head']=(-12,-5,1,-6)[a]      # the hats fly: he points at them, the other hand on his belly
     z=gz(y); f=FX(t,1.,shadow=.42,shadow_blur=12,shadow_off=(6,9)); contact(S,x,y+2,120,18,.5,z=z)
     M=P_.solve(x,y-hop,GH,pose=po,squash=sq,seed=15,t=t)
     if hair is not None: S.sprite_m(C+f'hair_{hair%4}.png',M['head']@np.array([[.64,0,200-.64*140],[0,.64,60-.64*240],[0,0,1.]]),z=z,edge=.85,**f)      # the picture is made double size, head pixel (x,y) at (2x-260,2y+120); here a little larger, held at the crown of his head
@@ -310,18 +312,18 @@ def sitting(S,t):
     a=p-11.375
     if 0<=a<.5: k=[.40,.60,.52,.36][int(a*8)]; S.draw2d(goldstar,key='goldstar2',w=130,h=130,x=ex+40,y=ey-318,z=z-5,rot=[0,14,4,18][int(a*8)],sx=k,sy=k,edge=.6)      # a star of gold leaf with an ink line, as in a painted sky
     if 10.1<=p<11.25:      # drops of paint fly from his brush, over the edge of the panel, to her: each one keeps its own way
-        r=np.random.RandomState(21); COL=[(.72,.13,.09),(.12,.25,.55),(.88,.66,.20),(.88,.83,.72),(.15,.38,.25)]
+        r=np.random.RandomState(21); COL=[(.60,.13,.09),(.13,.23,.43),(.76,.56,.19),(.82,.77,.66),(.16,.33,.22)]
         for i in range(34):
             t0=10.12+.022*i+r.uniform(0,.03); hit=i%3==0; x0,y0=ex+r.uniform(-30,50),ey-r.uniform(215,275); T=r.uniform(.42,.6); x1,y1=(270+r.uniform(-14,30),g-r.uniform(205,265)) if hit else (ex+r.uniform(-250,170),g-r.uniform(-4,60)); hgt=r.uniform(60,130); w_=r.uniform(11,21); c=COL[r.randint(5)]; u=(p-t0)/T
             if not 0<=u<=1: continue
             X=lerp(x0,x1,u); Y=lerp(y0,y1,u)-hgt*4*u*(1-u); vx,vy=x1-x0,(y1-y0)-hgt*4*(1-2*u); an=math.degrees(math.atan2(vy,vx)); st=1.75
-            S.draw2d(drop(c),key=f'drop{COL.index(c)}',w=60,h=30,x=X,y=Y,z=z-10,rot=an,sx=w_/23,sy=w_/23,shadow=.25,shadow_blur=4,shadow_off=(3,4))
+            S.draw2d(drop(c),key=f'drop{COL.index(c)}',w=60,h=30,x=X,y=Y,z=z-10,rot=an,sx=w_/27,sy=w_/33,shadow=.25,shadow_blur=4,shadow_off=(3,4))
 def drop(c):
     """a drop of paint in flight, with an ink line; its round end goes first"""
     def f(cv):
         k=skia.Path(); k.moveTo(-26,0); k.cubicTo(-12,-3,-4,-9.5,7,-9.5); k.cubicTo(20,-9.5,20,9.5,7,9.5); k.cubicTo(-4,9.5,-12,3,-26,0); k.close(); col=lambda q,a=1.:skia.Color4f(*[min(1,v*q) for v in c],a).toColor()
         cv.drawPath(k,skia.Paint(AntiAlias=True,Color=col(1.))); lo=skia.Paint(AntiAlias=True,Color=col(.62),StrokeWidth=3.2,StrokeCap=skia.Paint.kRound_Cap,Style=skia.Paint.kStroke_Style); q=skia.Path(); q.moveTo(-6,5); q.quadTo(6,9,13,3); cv.drawPath(q,lo)
-        hi=skia.Paint(AntiAlias=True,Color=col(1.5),StrokeWidth=2.4,StrokeCap=skia.Paint.kRound_Cap); cv.drawLine(1,-5,8,-5,hi); cv.drawPath(k,skia.Paint(AntiAlias=True,Color=0xFF2A1610,Style=skia.Paint.kStroke_Style,StrokeWidth=1.9,StrokeJoin=skia.Paint.kRound_Join))
+        hi=skia.Paint(AntiAlias=True,Color=col(1.18),StrokeWidth=2.,StrokeCap=skia.Paint.kRound_Cap); cv.drawLine(-9,-2,-1,-4.5,hi); cv.drawPath(k,skia.Paint(AntiAlias=True,Color=0xFF2A1610,Style=skia.Paint.kStroke_Style,StrokeWidth=1.7,StrokeJoin=skia.Paint.kRound_Join))
     return f
 def goldstar(cv):
     q=skia.Path(); n=8

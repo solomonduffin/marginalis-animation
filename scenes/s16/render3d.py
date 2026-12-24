@@ -134,18 +134,23 @@ if mode=='at':
     os.makedirs(OUT+'at',exist_ok=True)
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
-d=OUT+(A[2] if mode=='knot' else mode); os.makedirs(d,exist_ok=True); t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
-if A[1].endswith('.txt'): PL=[l.split('#')[0].strip().split(':') for l in open(A[1]) if l.split('#')[0].strip()]      # a plan file: lines a:b:step
-elif mode!='knot': PL=[(A[1],A[2],A[3] if len(A)>3 else 1)]
-if mode=='knot': PL=[]      # knot x name step: the third form, numbered by the screen
-seen=set(); JOB=[f for a,b,st in PL for f in range(round(float(a)*24),round(float(b)*24),int(st)) if not(f in seen or seen.add(f))]
-if mode=='knot': JOB=[f for st in(8,4,2,1) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1,st) if not(f in seen or seen.add(f))]
-for f in JOB:
-    p=os.path.abspath(f'{d}/{f:05d}.png')
+if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_percentage=20; s.render.threads_mode='FIXED'; s.render.threads=4      # a quick look without the GPU
+t0=time.time(); lim=float(os.environ.get('CHUNK','85'))
+def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
+JOB=[]
+if mode=='knot': JOB=knot_frames()
+elif A[1].endswith('.txt'):      # a plan file: lines a:b:step, or the word knot
+    for l in open(A[1]):
+        l=l.split('#')[0].strip()
+        if l=='knot': JOB+=knot_frames()
+        elif l: a,b,st=l.split(':'); JOB+=[(mode,f) for f in range(round(float(a)*24),round(float(b)*24),int(st))]
+else: JOB=[(mode,f) for f in range(round(float(A[1])*24),round(float(A[2])*24),int(A[3] if len(A)>3 else 1))]
+for w,f in dict.fromkeys(JOB):
+    d=OUT+w; os.makedirs(d,exist_ok=True); p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
-    q=time.time()
-    if mode=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
-    else: setup(f/24)
-    s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-q,2)); sys.stdout.flush()
+    q=time.time(); c.shift_x=c.shift_y=0
+    if w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
+    else: tl.KS[0]=None; setup(f/24)
+    s.render.filepath=p[:-4]+f'.{os.getpid()}.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(s.render.filepath,p); print('FRAME',w,f,round(time.time()-q,2)); sys.stdout.flush()
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

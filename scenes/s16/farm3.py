@@ -6,7 +6,7 @@ def left(P):
     F=set()
     for l in open(D+P):
         l=l.split('#')[0].strip()
-        if l: a,b,s=l.split(':'); F|={f for f in range(round(float(a)*24),round(float(b)*24),int(s)) if not has('hi',f)}
+        if l and l!='knot': a,b,s=l.split(':'); F|={f for f in range(round(float(a)*24),round(float(b)*24),int(s)) if not has('hi',f)}
     return len(F)
 kleft=lambda:sum(not has('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1))
 while not os.path.exists(D+'stop'):

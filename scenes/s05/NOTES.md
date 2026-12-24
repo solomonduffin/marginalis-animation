@@ -99,7 +99,7 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
   THE ARM of the two-shot and the close-up (11.125 to 15.7), `bake_arm.py`, rig assets/cut/s05/fool_big: one sleeve, by the painter of the Fool himself (Knave of Tethers, same pack, Met, CC0): gold band at the shoulder, puffed blue sleeve, gathers, plain gold cuff. It bends (the Knave's one arm) or stretches (his other arm, made as wide and as blue, with the same gold band). New: `cap.png`, a rounded tan shoulder that grows out of his jacket, so that the sleeve comes from a shoulder and is not pinned to the chest. One hand, drawn in the pack's pen on its bare card: open, or hooked over the rim; on the breast it is the hand of the King of Horns. `hold()` works out shoulder and wrist so that the fingers stay on the rim wherever the crown goes.
   I kept this private arm because it is plainly better drawn at 2100 px than the shared tubes; everywhere else (0 to 11.125 and from 15.75) his arms are the shared ones with the real forearms, also in the russet copy (`bake_solid.py fool`) and at his right arm in the close-up.
   In the close-up he has no extra paper band any more, only the thin edge of his own parts; the Compass hangs so that no loose end of its arc shows in the corner.
-  `bake_bearer.py`: the two bearers' raised sleeves run softly into the shoulder in the two-shot (before: a hard brown polygon on the chest).
+  `bake_bearer.py`: the two bearers' raised sleeves run softly into the shoulder in the two-shot (before: a hard brown polygon on the chest); they wear their own painted faces there, without the drawn smile over the eyes.
   0 to 2.7: he stays dark with an ink contour until he is behind the barrel; the change to the cream edge is one snap there, no fade.
 
 ## Weak spots
@@ -122,4 +122,4 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - s05 -> s06, 01:00: place, size, camera, sun, crown, Marotte and people are the same; the pose of the Fool and the top of the sky are new. The code of s06 has the new pose already; the s06 video on disk (00:17) still shows the old pose and the old flaky sky, so it does not fit until its next final (out/handover/s05_last_NOTE.txt).
 - audio/cues/s05.json: 8.5 to 10.08 needs the new times (table).
 
-Older versions: out/versions/s05_r0014.mp4 (before this round), out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.
+Older versions: out/versions/s05_last0 (04:36: the video of 00:59 with the unfinished code of 01:24), out/versions/s05_r1, out/versions/s05_r0014.mp4, out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.

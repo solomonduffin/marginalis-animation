@@ -211,10 +211,11 @@ def palm2(nu,nv):
     for A in(W,D): 
         for _ in range(2): A[:,2:-2]=sum(k[j]*A[:,j:A.shape[1]-4+j] for j in range(5))
     a=2*np.pi*u; x=W*np.cos(a); y=D*np.sin(a); hol=.055*np.exp(-((z-.16)/.20)**2)*np.exp(-(x/.17)**2)*(np.sin(a)<0); bend=.10*np.clip(-z-.3,0,2)**1.6; return np.stack([x+bend*1.2,y+hol+bend*.8,z],-1)
-FIN2=[(-.215,.02,-40,.66,.082,.35),(-.225,.44,-7,.80,.066,.42),(-.075,.50,-2,.93,.070,.46),(.075,.49,3,.86,.067,.52),(.21,.42,9,.66,.058,.60)]      # root x, root z, angle, length, radius, how much it closes: a thumb set apart and four fingers
+FIN2=[(-.10,-.10,-40.8,.826,.080,.34),(-.225,.44,-7,.80,.066,.42),(-.075,.50,-2,.93,.070,.46),(.075,.49,3,.86,.067,.52),(.21,.42,9,.66,.058,.60)]      # root x, root z, angle, length, radius, how much it closes: a thumb set apart and four fingers
 def finger2(nu,nv,i,b=0.):
-    x0,z0,an,L,r,cu=FIN2[i]; u,v=uv(nu,nv); a=2*np.pi*u; q=v**.92; rad=r*(1-.38*q)*np.sqrt(np.clip(1-np.clip((q-.86)/.14,0,1)**2,0,1))*(1+.10*np.exp(-((q-.36)/.07)**2)+.08*np.exp(-((q-.66)/.06)**2)); S=np.linspace(0,1,120); th=(cu+b)*np.interp(S,[0,.30,.42,.60,.72,1],[0,.10,.45,.55,.95,1.05]); cz=np.concatenate([[0],np.cumsum(np.cos(th[1:])*(S[1]-S[0]))])*L; cy=-np.concatenate([[0],np.cumsum(np.sin(th[1:])*(S[1]-S[0]))])*L
-    Z,Y,T=np.interp(q,S,cz),np.interp(q,S,cy),np.interp(q,S,th); P=np.stack([rad*np.cos(a),Y+rad*np.sin(a)*np.cos(T),Z+rad*np.sin(a)*np.sin(T)],-1); return P@ry(an*D2R).T+[x0,.0 if i else -.03,z0]
+    x0,z0,an,L,r,cu=FIN2[i]; u,v=uv(nu,nv); a=2*np.pi*u; q=v**.92; rad=r*(1-.38*q)*np.sqrt(np.clip(1-np.clip((q-.86)/.14,0,1)**2,0,1))*(1+.10*np.exp(-((q-.36)/.07)**2)+.08*np.exp(-((q-.66)/.06)**2)); rad=rad*(1+.42*np.exp(-((q-.24)/.15)**2))*np.sqrt(np.clip(1-np.clip(1-q/.16,0,1)**2,0,1)) if i==0 else rad;      # the thumb grows out of the ball of the hand
+    S=np.linspace(0,1,120); th=(cu+b)*np.interp(S,[0,.30,.42,.60,.72,1],[0,.10,.45,.55,.95,1.05]); cz=np.concatenate([[0],np.cumsum(np.cos(th[1:])*(S[1]-S[0]))])*L; cy=-np.concatenate([[0],np.cumsum(np.sin(th[1:])*(S[1]-S[0]))])*L
+    Z,Y,T=np.interp(q,S,cz),np.interp(q,S,cy),np.interp(q,S,th); P=np.stack([rad*np.cos(a),Y+rad*np.sin(a)*np.cos(T),Z+rad*np.sin(a)*np.sin(T)],-1); return P@ry(an*D2R).T+[x0,.0 if i else -.02,z0]
 def hand2(h,t):
     """centre, turn, size of an open hand. Local: z the fingers, -y the palm"""
     sd=1 if h=='R' else -1; w=tp(t); b=math.sin(w*1.2+sd); rest=np.array([sd*5.60,-2.0,-3.52+.07*b]); k=np.array((*rest,8.+1.5*b,-48.,1.5))      # x y z, how far the fingers point down, how far the palm turns up, size

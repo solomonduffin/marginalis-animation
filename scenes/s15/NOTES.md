@@ -7,7 +7,9 @@
 - From 12 s on he is about a third larger (about 225 px instead of 170).
 - The mask of the folds in front of him had holes (front and back faces cancelled each other): white threads lay over his legs from 11 s on. Repaired; the folds now cover him as they should.
 - He runs past the lady in red, no longer over her. His shadow no longer falls on the sky (10 to 10.5).
+- 7.75 to 8.5: he stands one row further up, so that his front foot is no longer cut by the edge of the picture.
 - 15.75: the last scrap comes out from between the folds; he is still on all fours on it, and stands up at 16.0.
+- Checked: 432 frames, first frame identical, last frame the same picture (only encoding noise). No event moved. Best still: 6.88.
 
 ## Files
 `geo.py` where everything is at time t: the paper clock of the first version (`fold`, `cam`, `body`, 0 to 20 s) and at the end THE FILM CLOCK (`told(t)` film time to paper time, three shots A, B, C, their cameras, the first fold `ridge`/`pleat`). `act.py` what the Fool does: poses, faces, where he stands. `world.py` the Blender picture. `scene.py` puts the Fool in: puppet, long shadow carried along the sun to the ground, folds in front of him (mask from the paper mesh), the gold line, the last scrap; also the paper, the grain and the inked moon of s14. `people.py` pop-ups and walkers. `ground.py` the painting on the paper, `plain.py` the painted ground, `etch.py` the brush marks of the sky and the etched paper of the hanging forms, `rocks.py` the two rocks. `sim.py`, `smooth.py`, `settle.py` the paper, see `fold_recipe.txt`; result `fold12.npz` (unchanged). `soft.py` quick pictures without the GPU, now on film time. `pose.py` the Fool on the finished 3D frames without the GPU (seconds, not minutes: use it for poses), `ik.py` and `ikset.py` where his joints are and the arm angles that bring hand or Compass to a point, `crops.py` crops of him out of a video. `fold.py`, `look.py`: the director's first test.

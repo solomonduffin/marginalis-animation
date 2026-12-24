@@ -131,8 +131,8 @@ def main(only=None,check=False,patch=False):
     for _ in range(4):
         for _ in range(2): y,red=limit(x*10**(G/20),C); G+=-16.-lufs(y)
         y,red=limit(x*10**(G/20),C); tp=truepeak(y); ap=aac_peak(y)
-        if max(tp,ap)<=-1.05: break
-        C*=10**((-1.15-max(tp,ap))/20)
+        if max(tp,ap)<=-1.52: break
+        C*=10**((-1.65-max(tp,ap))/20)
     y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G),ceil=float(C)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
@@ -144,12 +144,20 @@ def main(only=None,check=False,patch=False):
     hole=[]; quiet=[(t,t+c['len']) for t,c,_ in holds]
     for s in S:
         z=y[int(s['start']*SR):int((s['start']+s['len'])*SR)]; w=[20*np.log10(np.sqrt((z[i:i+SR]**2).mean())+1e-9) for i in range(0,len(z)-SR//2,SR)]; L.append(f"{s['id']} rms per second: "+' '.join(f'{v:.0f}' for v in w)); hole+=[f"{s['id']}+{i}" for i,v in enumerate(w) if v<-52 and not any(a-1<s['start']+i<b for a,b in quiet)]
-    L.append('unplanned holes: '+(' '.join(hole) or 'none')); j=np.abs(np.diff(y,2,axis=0)).max(1);
+    L.append('unplanned holes: '+(' '.join(hole) or 'none')); L+=jumps(y,m,S,J)
     if check: L+=buried(E,N)
     if os.path.exists('docs/SOUND.md') and not bad:
         d=open('docs/SOUND.md',encoding='utf-8').read(); a_,b_='<!-- measured start -->','<!-- measured end -->'
         if a_ in d: t_='\n'.join(['Written by the last full mix; the long version is out/audio/report.txt.','','| | |','|---|---|',f'| Loudness of the whole film | {lufs(y):.1f} LUFS |',f'| True peak | {tp:.2f} dBTP, and {ap:.2f} dBTP after AAC encoding |',*[f'| {n}, while sounding | {act(bus[b]*g):.1f} LUFS |' for n,b in(('Music','music'),('Effects','fx'),('Beds','amb'))],f'| Cues | {len(J)}, none failed |',f"| Unplanned holes | {', '.join(hole) or 'none'} |"]); open('docs/SOUND.md','w',encoding='utf-8',newline='\n').write(d[:d.index(a_)+len(a_)]+'\n'+t_+'\n'+d[d.index(b_):])
     L.append(f'time: cues {t1-t0:.1f} s, spaces {t2-t1:.1f} s, all {time.time()-t0:.1f} s'); open('out/audio/report.txt','w',encoding='utf-8').write('\n'.join(L)); print('\n'.join(L))
+def jumps(y,m,S,J):
+    """short-term loudness (3 s): where does it move by more than 9 LU within a second, and is there a hit of the picture or a planned silence? And how loud is it on both sides of every cut?"""
+    e=10**(np.asarray(m)/10); w=lambda a,b:(lambda q:-70. if not len(q) else max(-70.,10*np.log10(q.mean()+1e-9)))(e[max(0,int(round(a*10))):max(0,int(round(b*10)))]); T=len(y)/SR; st=np.array([w(t-3,t) for t in np.arange(0,T,.1)]); d=st[10:]-st[:-10]; K=[(s0+c.get('at',c['t']),sid,c['key']) for s0,c,sid in J if c.get('key')]; o=[]; i=0
+    while i<len(d):
+        if abs(d[i])>9 and st[i:i+11].max()>-45:
+            n=i+int(np.argmax(np.abs(d[i:i+20]))); t=n/10; near=sorted((abs(k-(t+.5)),sid,key,k) for k,sid,key in K if t-1.2<k<t+1.3); s=[q for q in S if q['start']<=t+.6][-1]; o.append(f"  {s['id']}+{t+.5-s['start']:.1f}: {d[n]:+.1f} LU, "+(f'hit: {near[0][2]}' if near else 'NO HIT THERE')); i=n+15
+        else: i+=1
+    return [f'short-term loudness moves more than 9 LU in a second ({len(o)}):']+o+['cuts, loudness 1 s before and after: '+' '.join(f"{s['id']} {w(s['start']-1,s['start']):.0f}/{w(s['start']+.1,s['start']+1.1):.0f}" for s in S[1:])]
 def buried(E,N):
     tot=np.zeros((N//FR+3,18));
     for i,P,c,sid,t,b in E: n=min(len(P),len(tot)-i); tot[i:i+n]+=P[:n]*10**(0/10)

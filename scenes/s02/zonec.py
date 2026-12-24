@@ -76,8 +76,7 @@ def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,ar
     """draw one pose. grp: which legs. T: tilt of the stick on the page whatever the arm does; plant: slide the hand along the stick until its end is on the ground.
     The body is always set down on its lowest point; lift raises it. toe: slide the pose until the toe of the leading foot is at that x. slv: turn of the hanging sleeve, where it lies on the ground."""
     F=S.fool; po=dict(dangle(t)); po.update({k:v for k,v in add(dangle(t),pose).items()}); a=lambda k:(po.get(k,0)[0] if isinstance(po.get(k,0),tuple) else po.get(k,0)); body=a('root')+a('torso'); R_=body+a('armR')+a('foreR'); L_=body+a('armL')
-    po['sleeveR']=a('sleeveR')+slv-.92*(((R_+180)%360)-180); po['tasB']=a('tasB')-.6*slv
-    if arm=='salute': po['drapeL']=-(L_+a('foreLs'))+8
+    po['tasB']=a('tasB')-.55*(((R_+180)%360)-180); po['tasA']=a('tasA')-.55*(((L_+a('foreL')+180)%360)-180)      # the small tassels at the elbows hang down whatever the arm does
     if T is not None: po['m_stick']=T-R_
     F.parts['m_stick']['pivot'][1]=155.+grip; r=a('root'); s=FH/F.h; show=('marotte',)+((grp,) if grp in('sit','kneel','crouch') else ())+((arm,) if arm else ()); po['root']=(r,0,0)
     M=F.solve(x,Y,FH,po,flip=flip,seed=9,t=t); low=max(float((M[n]@S.hull[n])[1].max()) for n in WEIGHT[grp]); po['root']=(r,0,Y+5-low-lift); M=F.solve(x,Y,FH,po,flip=flip,seed=9,t=t)
@@ -85,7 +84,7 @@ def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,ar
     elif grp in('sit','prone'): x+=x-F.point(M,'hips',358,168)[0]      # x is where the hips are, however he is turned
     if toe is not None or grp in('sit','prone'): M=F.solve(x,Y,FH,po,flip=flip,seed=9,t=t)
     more=0.
-    if plant: h=F.point(M,'foreR',196,208); need=(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-need); more=min(420.,max(0.,need-1610)); Q=F.solve(x,Y,FH,po,flip=flip,seed=9,t=t)['m_stick']; S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.62,1,1),opacity=float(more>6),z=z,**(SH if more>6 else {}))
+    if plant: h=F.point(M,'foreR',*F.parts['handR']['at']); need=(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-need); more=min(420.,max(0.,need-1610)); Q=F.solve(x,Y,FH,po,flip=flip,seed=9,t=t)['m_stick']; S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.62,1,1),opacity=float(more>6),z=z,**(SH if more>6 else {}))
     F.draw(x,Y,FH,t=t,pose=po,flip=flip,seed=9,show=show,z=z,**{**SH,**kw})
     if more>6: S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.90,1,1) if more<170 else (0,.62,1,1),edge=.85,z=z)      # and once more on top, so that no end of the shorter stick shows across it
     F.parts['m_stick']['pivot'][1]=155.; return x,M
@@ -96,7 +95,7 @@ def fool_behind(S,t):
     p=step(t)
     if not PEEK<=p<OUT: return
     i=int(round((p-PEEK)*8)); x=[3340,3368,3384,3384][min(i,3)]; r=[-13,-15,-19,-19][min(i,3)]
-    pose=add(dangle(t),dict(root=(r,0,0),head=[-8,8,-6,4][min(i,3)],crest=[-10,-18,14,-6][min(i,3)],armR=-6,foreR=-14,sleeveR=20,armL=[-14,20,50,56][min(i,3)],foreL=[-20,0,20,30][min(i,3)],m_stick=8,m_head=[0,-10,8,8][min(i,3)])); S.fool.draw(x,334,FH*.96,t=t,pose=pose,face='delight',mface='happy',flip=True,show=('marotte',),seed=9,**SH)
+    pose=add(dangle(t),dict(root=(r,0,0),head=[-8,8,-6,4][min(i,3)],crest=[-10,-18,14,-6][min(i,3)],armR=-6,foreR=-14,armL=[-14,20,50,56][min(i,3)],foreL=[-20,0,20,30][min(i,3)],m_stick=8,m_head=[0,-10,8,8][min(i,3)])); S.fool.draw(x,334,FH*.96,t=t,pose=pose,face='delight',mface='happy',flip=True,show=('marotte',),seed=9,**SH)
 def dust(S,t,t0,x,y,n=60,w=300,seed=4):
     v=step(t)-t0
     if not 0<=v<.9: return
@@ -130,8 +129,7 @@ def fool(S,t):
         v=int(round((p-SEAT)*8)); w=int(round((p-TIP)*8)); back=v>=2; ground(S,HX+26,Y+6,450,40,.70); ground(S,HX+2,Y-2,300,30,.70)
         pose=dict(root=([-7,3,0][min(v,2)],0,0),torso=[-9,5,-2][min(v,2)]+1.*sin(p*2.4),armR=6,foreR=-14,armL=46,foreL=-34,tasA=-20,head=[10,-8,-2][min(v,2)]); hv=[10,-8,-2][min(v,2)]; T=[62,70,74][min(v,2)]; arm=None
         if back: hv=9+1.2*sin(p*2.1); pose['torso']+=5
-        if w>=0:
-            arm='salute' if w<5 else None; e=min(w,5); pose.update(armL=[62,102,106,107,58,24][e],torso=[4,7,12,13,6,2][e]); pose['foreLs']=([-66,-106,-103,-104,-40,0][e]-pose['torso']-pose['armL']); hv=[6,10,18,19,12,8][e]; pose['crest']=[0,8,26,20,0,-6][e]
+        if w>=0: hv=[15,9][min(w,1)]; pose['crest']=[16,-6][min(w,1)]      # a small nod
         dry=p>=DRY; pose['head']=(hv,0,0)+(LOOK if back else (1,1)); pose['m_head']=(-62 if not dry else -40,0,0)+(LOOK if not dry else (1,1))
         fd(S,t,HX,pose,'sit',T=T,grip=0,arm=arm,slv=-58,Y=Y+7,face=('blink' if v==0 else 'worry' if v==1 else pick(p,[(0,'stare'),(SEAT+.375,'blink'),(SEAT+.5,'curious'),(TIP,'happy'),(TIP+.25,'happy'),(TIP+.625,'happy')])),swap={'eyes':'left'} if SEAT+.5<=p<TIP+.125 else None,mface=pick(p,[(0,'shock'),(SEAT+.375,'calm'),(DRY,'smug')])); return
     n=int(round((p-UP)*8))

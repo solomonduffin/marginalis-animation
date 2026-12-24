@@ -29,3 +29,6 @@ FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They
 1. He gives one clear order at 1.6 to 3.6 s: the open palm, HALT; a hare walks straight past it. (If the hare is already there: make the palm readable.)
 2. Hold the trumpeter's puff 0.4 s longer and push the second row behind him back.
 3. If scene 9 ends with the Compass in his hand, keep your start.
+
+FROM THE DIRECTOR, 05:01, after watching your newest final.
+Good. Only the readable HALT palm at the start and the second row behind the trumpeter.

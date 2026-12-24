@@ -93,3 +93,4 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - She and her two neighbours react when it closes: at 16.0-16.125 her face goes down to the line in front of her fingers and stays there until 16.875; the neighbours bend their heads. Then she looks up after him as before.
 - In the pull he draws up his knees, so his shoes stay inside the circle.
 - No event has moved. Length 528 frames.
+- Final of 24 Dec 04:59: 528 frames, 22.0 s. First frame identical to the one before, pixel for pixel. Last frame: the sun unchanged; only a small edge of the new sleeves at the border of the picture differs. out/handover/s13_*.png are still from the final of 01:18 and stay valid for the join.

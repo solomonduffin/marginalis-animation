@@ -1448,6 +1448,52 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s15/0454_final.mp4)
 
+**04:55  s10.** s10: final version 8
+
+[watch the clip](s10/0455_final.mp4)
+
+**04:55  s15.** He kneels at the edge of his own valley and sets the Compass on it: real forearms, a real kneel, the gold line runs
+
+![](s15/0455_hero.jpg)
+
+**04:58  s12.** s12: final version 9
+
+[watch the clip](s12/0458_final.mp4)
+
+**04:59  s13.** s13: final version 11
+
+[watch the clip](s13/0459_final.mp4)
+
+## 2026-12-24 05:00
+
+**05:01  s05.** s05: final version 8
+
+[watch the clip](s05/0501_final.mp4)
+
+**05:01  s17.** s17: final version 10
+
+[watch the clip](s17/0501_final.mp4)
+
+**05:01  film.** Scenes 5, 10, 12, 13 with the new arms, 05:01
+
+![](film/0501_q4.jpg)
+
+**05:02  s08.** s08: final version 7
+
+[watch the clip](s08/0502_final.mp4)
+
+**05:02  s07.** s07: final version 8
+
+[watch the clip](s07/0502_final.mp4)
+
+**05:02  s17.** the hug: the big sleeve becomes his real forearm, before and after
+
+![](s17/0502_s17_before_after_hug.jpg)
+
+**05:02  film.** Scenes 7, 8, 17: a king with knees, witnesses who react, a hug with real arms, 05:03
+
+![](film/0502_q3.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

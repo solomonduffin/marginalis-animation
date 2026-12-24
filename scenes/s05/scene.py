@@ -308,7 +308,7 @@ def rain(S,t,front):
         if i>92 and x1>560 and t<CUT: continue          # the last loaves do not fall beside the house
         if (fr and not(abs(x)<150 and y<130))!=front: continue      # never in front of the Fool
         if u>=1: ground(S,x,gy+w*.30,w*.9,10,.3)
-        S.sprite(S.loaf[i%27],x,y,w=w*rnds(.78,1.12,i,'ww'),rot=rot,flip=rnd(i,'f')<.5,sy=rnds(.8,1.15,i,'sy'),shadow=.34,shadow_blur=8,shadow_off=(5,9))
+        S.sprite(S.loaf[i%27],x,y,w=w*(rnds(.78,1.12,i,'ww') if t<CUT else 1.),rot=rot,**(dict(flip=rnd(i,'f')<.5,sy=rnds(.8,1.15,i,'sy')) if t<CUT else {}),shadow=.34,shadow_blur=8,shadow_off=(5,9))      # after the cut they lie as scene 06 has them
 def eaters(S,t,front):
     """people of the Regensburg manna page itself"""
     p=step(t)

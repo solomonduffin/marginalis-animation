@@ -33,3 +33,6 @@ FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They
 2. The bleached crowd keeps its clean cream until the end; no brown gradient over the lower fifth, no grey haze over the many arms (15.6 to 23 s): the greatest arrival of the film must shine.
 3. The first complete view of the great form holds 1 s longer (17.5 s); take it from the gong spirit before the red sun (2.5 to 3.8 s).
 4. Why does he fall? He steps back, shocked, and his heel goes over the broken edge.
+
+FROM THE DIRECTOR, 05:01, after watching your newest final.
+Good: the bleaching is clean. Remaining, in this order: the lower fifth still sinks into brown from 18 to 23 s (keep the crowd cream); the many arms are still grey at 21 to 22.5 s, give them the full colours of the heads; the heel over the edge.

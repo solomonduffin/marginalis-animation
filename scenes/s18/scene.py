@@ -180,7 +180,7 @@ class Nobody:
 def drawmar(S,t,p,m,z=0):
     x,y,r,sq,f=m; H=KMP*lerp(1.,.76,ramp(p,RUN-.2,RUN+1.)); q=dangle(t,.8 if t<20 else .5,1.6) if t<END else dict(tasA=6*PC.L(p,1)); return S.N.M.draw(x,y,H,t=t,pose=q,face=f,flip=True,hide=('thread',),rot=r,squash=sq,seed=11,jitter=.6*F,shadow=.34,shadow_off=(4,6),shadow_blur=8,rim=.3)
 # ================================================================ out of the hole. name, time, where they stand about (page units), hops from the landing
-CROWD=[('rabbitA',.5,(-405,1040)),('cat',1.0,(700,1050)),('oni',1.25,(612,996)),('cock',1.375,(1010,1052)),('rabbitB',1.625,(-520,1008)),('green',2.25,(812,560)),('sewer',3.375,(HX-160,1000)),('stocking',1.75,(HX+180,1002)),('worrier',1.875,(862,1052)),('laundry',2.0,(1122,1004)),('giant',2.125,(772,986)),('halo',2.25,(-452,590)),('sulker',2.125,(950,990)),('dog',1.5,(1262,1046)),('whome',2.375,(-735,1040))]
+CROWD=[('rabbitA',.5,(-405,1040)),('cat',1.0,(742,1050)),('oni',1.25,(640,996)),('cock',1.375,(1104,1052)),('rabbitB',1.625,(-520,1008)),('green',2.25,(812,560)),('sewer',3.375,(HX-160,1000)),('stocking',1.75,(HX+180,1002)),('worrier',1.875,(926,1046)),('laundry',2.0,(1204,1004)),('giant',2.125,(836,986)),('halo',2.25,(-452,590)),('sulker',2.125,(1016,990)),('dog',1.5,(1300,1046)),('whome',2.375,(-735,1040))]
 HELP=dict(rabbitA=(.5,1.25,.85),whome=(3.0,3.5,3.2))                       # who is pulled out by his hand: takes it, lets go, until when half in the hole
 def inhole(k,p): return p<(HELP[k][2] if k in HELP else CP[k][0]+.24)
 def helped(S,k,p,W):

@@ -13,7 +13,7 @@ MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
 # in, the trick, near him for the quarrel, back to let him run, and after him into the light
-_cz=PCH([0,.8,1.6,2.3,3.2,4.8,5.45,6.15,7.4,8.0,8.45,8.8,9.15,9.6,10.1,10.44],[-950,-430,110,418,478,502,520,1090,1130,860,610,660,1330,3000,5350,ZEND]); _cx=PCH([0,1.2,2.4,4.7,5.4,6.15,7.4,8.2,8.8,9.6,10.44],[-190,-235,-272,-278,-250,-214,-206,-60,10,480,GXW]); _cy=PCH([0,1.6,2.4,4.8,5.4,6.15,7.4,8.3,8.8,9.4,10.44],[-40,62,90,100,106,98,96,70,60,70,GYW+40*(GZ+F-ZEND)/F])
+_cz=PCH([0,.8,1.6,2.3,3.2,4.8,5.45,6.15,7.65,8.15,8.55,8.95,9.27,9.67,10.12,10.44],[-950,-430,110,418,478,502,520,1090,1130,860,610,680,1330,3000,5350,ZEND]); _cx=PCH([0,1.2,2.4,4.7,5.4,6.15,7.6,8.35,8.9,9.65,10.44],[-190,-235,-272,-278,-250,-214,-206,-60,10,480,GXW]); _cy=PCH([0,1.6,2.4,4.8,5.4,6.15,7.6,8.4,8.9,9.5,10.44],[-40,62,90,100,106,98,96,70,60,70,GYW+40*(GZ+F-ZEND)/F])
 CX0,CY0,CZ0=-275.,95.,480.      # the camera while the wood plays its trick (2.3 to 4.9 s)
 def at(px,py,z):
     '''where to put a thing so that it stands at screen point px,py during the trick; and how much larger it looks there'''
@@ -21,7 +21,8 @@ def at(px,py,z):
 def cam(t):      # arrives just before the last frame (10.458), so that the glint sits exactly where s04 begins
     t=min(t,10.44); return float(_cx(t)),float(_cy(t)),float(_cz(t))
 def gold(t): return keys(t,[(0,0),(4.80,0),(4.95,.10),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.95)])
-def dark(t): return keys(t,[(0,.55),(1.4,1.),(8.6,1.),(9.6,.78),(10.2,.36),(10.44,.05)])
+def dark(t):      # from 9.3 on evenly down to the lone glint (even to the eye: a straight line in screen brightness)
+    return keys(t,[(0,.55),(1.4,1.),(8.6,1.),(9.3,.95)])*(1-.739*min(1.,max(0.,(t-9.3)/1.14)))**2.2
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
 vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); float n=fbm(q+vec2(T*.03,0.)+.6*fbm(q*2.+seed)); float f=fbm(p*vec2(7.,19.)+seed); n=smoothstep(.22,.82,n*.8+f*.2);
  float g=exp(-pow((p.y-base)/wid,2.)); vec2 w=(p-gp)*vec2(.62,1.); float c=exp(-dot(w,w)*2.2); float a=amt*(.25+.95*n)*(g*.7+c*.75);
@@ -44,8 +45,8 @@ CAST='''uniform sampler2D tx; uniform vec2 ft; uniform float a,b,k,siz; vec4 ima
 # ------------------------------------------------------------------ the Fool: every pose of the scene, feet locked to the ground
 H0=385.; YG=372.
 HOOT,TURN,LOOK,BACK,AWAY=18,21,24,31,34      # pose numbers: the owl; HE turns round; he dares to look; HE turns back; two poses later every eye is open
-SHUT=TURN+1      # the eyes shut on the very pose after the edge-on one: nobody is ever caught
-GO,BROW,OVER=62,67,71      # he sets off; he stands on the brow of the hill before the light; he is over it
+SHUT=LOOK        # the body turns first, the head stays turned away: he does not dare. On the pose his head comes round every eye is shut: nobody is ever caught
+GO,BROW,OVER=65,69,73      # he sets off; he stands on the brow of the hill before the light; he is over it
 def turned(n): return TURN<=n<BACK      # the whole paper Fool is turned over on his toe: he faces left, the way he came
 FWD=(0,0,0,-1,1); EDGE=.40      # how broad the paper figure looks on the one pose in which it is seen nearly edge on
 STK=1.14; PL=590.; PQ=470.      # his stick, a hand longer than in the rig, so that it stands on the ground while he holds it
@@ -70,7 +71,7 @@ def film():
             elif n<BACK:     # he turns round: first edge on, then with his eyes screwed up; then he dares to look, hand over his brow, and there is nobody
                 f='worry'; m='worry'; q['torso']=-6
                 if n==TURN: q['torso']=0; q['root']=(0,0,0,EDGE,1.02); sw={'eyes':'tight'}; far=(90,140)
-                elif n<LOOK: q['torso']=6; hd=6; sw={'eyes':'tight'}; far=(84,152)
+                elif n<LOOK: q['torso']=6; hd=(-4,0,0,-1,1); sw={'eyes':'tight'}; far=(84,152)
                 else:
                     q['torso']=-14 if n<LOOK+2 else -11; far=(98,163) if n<LOOK+5 else (70,120); hd=[8,8,3,3,-5,-5,-1][n-LOOK]; sw={'eyes':['wide','wide','left','left','right','right','fwd'][n-LOOK]}; f='worry' if n<LOOK+6 else 'calm'; cr=(6 if n%2 else 0,0,0,-1,1)
             else:            # he turns away, much relieved; and then: everybody. Only the Marotte sees them
@@ -82,17 +83,17 @@ def film():
             q=dict(_leg('L',6,-7,-20,-32,0,-30) if n<39 else STD); q['torso']=-3; far=(30,58); st='L'; f='worry'; sw={'eyes':'up'} if n<39 else {'eyes':'right'}; cr=(8,0,0,-1,1); hd=3; m='shock'; mh=(5 if n%2 else -5,-1.12); grip=('carry',70,420,-24) if n<39 else ('plant',PL,3)
         elif n<48:   # the glint. He throws his arm up against it; then it sinks, and he forgets that he has one
             q=dict(STD); q['torso']=[9,8,6,1,-4,-6,-7,-7][n-40]; hd=[8,7,5,0,-3,-4,-4,-4][n-40]; f='shock' if n<43 else 'wonder'; far=[(112,186),(116,182),(114,178),(104,158),(86,124),(72,104),(66,96),(66,94)][n-40]; m='shock' if n<44 else 'worry'; grip=('plant',[PL,PL,PL,PL-30,PL-60,PL-90,PQ,PQ][n-40],[7,7,6,4,1,-2,-4,-5][n-40]); cr=(-26,0,-10,-1,1.12) if n<43 else (-10 if n%4 else -16,0,0,-1,1.06)
-        elif n<59:   # the quarrel, near enough to read: he shows it the light, the Marotte says no, twice
-            q=dict(STD); q['torso']=-8 if n<50 else -5 if n<57 else -7; f='wonder' if n<50 else 'curious'; cr=(-10,0,0,-1,1.06) if n<50 else (6,0,0,-1,1)
-            no={48:(0,-1),49:(9,1),50:(-9,-1),51:(9,1),52:(-6,-1),53:(0,-1),54:(-4,-1),55:(15,1),56:(-15,-1),57:(15,1),58:(-8,-1)}[n]
-            mh=(no[0],1.18*no[1]); m='worry' if n<49 else ('blink' if n in(49,50,51,52,55,56,57) else ('stare' if n<55 else 'angry')); hd=-3 if n<49 else (-13 if n<53 else -15); sw={} if n<49 else {'eyes':'down'}
-            far=(66,94) if n<49 else (58,88) if n<53 else (80,100) if n<55 else (40,70) if n<57 else (24,44); grip=('plant',PQ,-5+no[0]*.12)
-            if n in(53,54): hd=-3; f='delight'; sw={}      # but look at it!
-            if n>=55: f='sad'
+        elif n<61:   # the quarrel, near enough to read: he shows it the light, the Marotte says no, twice
+            q=dict(STD); q['torso']=-8 if n<50 else -5 if n<59 else -7; f='wonder' if n<50 else 'curious'; cr=(-10,0,0,-1,1.06) if n<50 else (6,0,0,-1,1)
+            no={48:(0,1),49:(0,-1),50:(9,1),51:(-9,-1),52:(9,1),53:(-6,-1),54:(0,-1),55:(0,-1),56:(-4,-1),57:(15,1),58:(-15,-1),59:(15,1),60:(-8,-1)}[n]
+            mh=(no[0],1.18*no[1]); m='worry' if n<50 else ('blink' if n in(50,51,52,53,57,58,59) else ('stare' if n<57 else 'angry')); hd=-3 if n<50 else (-13 if n<54 else -15); sw={} if n<50 else {'eyes':'down'}
+            far=(66,94) if n<50 else (58,88) if n<54 else (80,100) if n<57 else (40,70) if n<59 else (24,44); grip=('plant',PQ,-5+no[0]*.12)
+            if n in(54,55,56): hd=-3; f='delight'; sw={}      # but look at it!
+            if n>=57: f='sad'
         elif n<GO:   # looks at it, looks at the light... draws back for a run
-            o=n<60; q=dict(STD) if o else dict(_leg('L',14,-26,-10,-12,0,0)); q['torso']=-4 if o else 8; hd=-2 if o else 4; f='smug' if o else 'delight'; cr=(-8,0,0,-1,1) if o else (-22,0,-6,-1,1.1); m='stare'; mh=(0,-1.18); far=(48,96) if o else (62,118); grip=('plant',PQ,-5 if o else 3)
+            o=n<63; q=dict(STD) if o else dict(_leg('L',14,-26,-10,-12,0,0)); q['torso']=-4 if o else 8; hd=-2 if o else 4; f='smug' if o else 'delight'; cr=(-8,0,0,-1,1) if o else (-22,0,-6,-1,1.1); m='stare'; mh=(0,-1.18); far=(48,96) if o else (62,118); grip=('plant',PQ,-5 if o else 3)
         elif n<BROW or n>=OVER:        # ...and goes anyway: big strides up the path
-            k=[1,3][(n-GO)%2]; i=(n-GO)//2; s='LR'[i%2]; q=_step(s,k); q['torso']-=7; st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; cr=(-12,0,0,-1,1.08); m='shock'; mh=(-8 if n%2 else 8,-1.18); far=(92,100) if k==1 else (84,92); grip=('carry',40,380,-34); hd=4
+            k=[1,2,3,1][(n-GO)%4]; i=(n-GO+1)//4 if n<BROW else (n-OVER)//4; i=0 if n<GO+3 else 1 if n<BROW else i; s='LR'[i%2]; q=_step(s,k); q['torso']-=7; st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; cr=(-12,0,0,-1,1.08); m='shock'; mh=(-8 if n%2 else 8,-1.18); far=(92,100) if k==1 else (84,92); grip=('carry',40,380,-34); hd=4
         else:        # on the brow, black against the light, reaching for it
             q=dict(legL=16,shinL=-10,legR=-16,shinR=-8,shoeL=0,shoeR=-10); q['torso']=-9; far=(100,106) if n%2 else (98,110); hd=7; f='delight'; cr=(-20,0,-4,-1,1.1); m='shock'; mh=(-6 if n%2 else 6,-1.18); grip=('carry',60,400,-20); st='L'
         q['head']=hd; q['crest']=cr; q['m_head']=(mh[0],0,0,mh[1],abs(mh[1])/STK); q['_far']=far; q['_grip']=grip; R.append((q,f,sw,m,st))
@@ -119,19 +120,19 @@ def lock(P,R):
         plant=x+ft[st][0]; ps=st; prev=(x,ft); out.append([x,-low,plant]); R[n]=(limbs(P,q,low=low*s),f,sw,m,st)
     return np.array(out)
 STAND=-318.   # where he stops
-HILL=[(-255,352,30),(-190,320,75),(-118,278,130),(-50,232,190),(5,176,250),(48,146,288)]      # GO..BROW: his way up the path (true units)
+HILL=[(-245,346,40),(-158,302,100),(-78,250,170),(-10,196,232),(48,146,288)]      # GO..BROW: his way up the path (true units)
 def way(n):
     '''where he is in the wood: true x, y, depth. Up the path, a moment on the brow, over it, and on before us between the trees until the light has him'''
     if n<GO: return None
     if n<OVER: return HILL[min(n-GO,len(HILL)-1)]
-    z=float(np.interp(n,[OVER,OVER+1,OVER+2,OVER+3,76,78,80,82,84],[520,900,1350,1900,3300,4900,6350,7500,8000])); return 48+990*(z-288)/7900,(300 if n==OVER else 388),z
+    z=float(np.interp(n,[73,74,75,76,77,78,80,82,84],[520,900,1500,2300,3300,4400,6250,7500,8000])); return 48+990*(z-288)/7900,(300 if n==OVER else 388),z
 def newparts(S,P):
     '''a body that holds together (bake_r6.py): closed chest, near arm from the near shoulder, one fist at the end of one sleeve, far arm from behind the chest, shoes that stand on their soles. In memory only; the shared rig stays as it is'''
     U='../../s03/'; Q=P.parts; J=__import__('os').path.join
-    for k in 'torso armN foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
-    Q['torso']['img']=U+'p_torso.png'
+    for k in 'torso hips armN foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
+    Q['torso']['img']=U+'p_torso.png'; Q['hips']['img']=U+'p_hips.png'
     Q['armR'].update(img=U+'p_armN.png',pivot=[150.,95.],at=[508.,196.],z=8.); Q['foreR'].update(img=U+'p_foreN.png',pivot=[220.,70.],at=[150.,445.],z=9.); Q['handR'].update(img=U+'p_fist.png',pivot=[82.,104.],at=[236.,470.]); Q['m_stick']['at']=[236.,470.]
-    Q['armL'].update(at=[150.,205.],z=-2.); Q['foreLo'].update(z=-1.)
+    Q['armL'].update(at=[10.,152.],z=-2.); Q['foreLo'].update(z=-1.); Q['pinF']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armL',at=[262.,84.],z=-1.9,scale=.34,fx=dict(edge=0,rim=0))      # two shoulders, one arm from each: the far one stands out beyond the chest
     for s,z in(('L',2.5),('R',.5)): Q['shin'+s]['img']=U+f'p_hose{s}.png'; Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
     Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.40,fx=dict(edge=0,rim=0)); return P
 GONE=('foreL','tasA','tasB')

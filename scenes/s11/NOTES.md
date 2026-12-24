@@ -5,7 +5,7 @@ One painted set, four gags read from left to right, then the point of the scene:
 ## What happens
 - 0.00-1.60 The snail's shell, the painted one of s10, slides off to the left at 1400 px/s without a stop (spiral centre at x=-1400*t). Behind it, from the right: 0.45 three women in red hats on the town wall, against the sky, with the ordered smile, all turned to his golden statue below them (a small pale snail climbs up it); 0.8 the man in the red hat, stiff; 1.05 the horn rabbit comes hopping, plants himself, fills his cheeks.
 - **FIRST MOMENT, the horn. 1.38** The rabbit blows into the man's face. The two stand alone before the plain tower wall, the light is on them. The hat flies off into the sky (out at 2.0), his eyes pop, the three women start and turn round to him. 1.88-2.50 his eyes are shut, his hair streams in the wind; the rabbit lets the horn sink.
-- **SECOND MOMENT, the laugh. 2.50-4.40** Head back, mouth wide open, hands on his belly, the whole body bouncing; the camera is closest here; nothing passes before him. The horn rabbit laughs with him in time.
+- **SECOND MOMENT, the laugh. 2.50-4.40** Head back, mouth wide open, hands on his belly, the whole body bouncing; the camera is closest here; nothing passes before him. The horn rabbit laughs with him in time. 3.13-4.25 he points at the women, still laughing.
 - **THIRD MOMENT, the hats. 2.75, 3.00, 3.25** One after the other the women on the wall throw their hats up; the camera draws back and up with them, the hats turn in the empty blue until about 4.4 and fall behind the wall.
 - Far left, small and in the half dark, never before a face: from 1.45 two rabbits come up with a hunter on a pole and mark time. The front one looks at us 1.62, blinks 2.00, is pleased 2.25, looks up at the man 2.62-3.50, looks at us again 3.50, blinks 3.88. The Marotte hops in at the bottom left from 2.12.
 - 3.90-4.65 The camera goes up the wall. 4.38-5.8 the four defenders throw flowers from their hands. 4.88 the snail flinches, 5.38 is delighted. 5.9-6.1 they throw their hats. 6.38 the straw hat lands on one of its eyes. It looks at us, blinks 6.62, looks at us.
@@ -49,7 +49,6 @@ Made by bake_city.py from pieces already in the film: redhat.png (hat_of_order i
 - The evening is quick: from day to black in about 0.8 s, because the Marotte needed the quiet half second before it.
 - The Fool's tower hides a strip of about 40 px on the left of the sun in the last picture.
 - 2.75-4.1 the ears of the horn rabbit touch the body of the front carrier behind him; the hunter on the pole is cut by the left edge until about 3.2.
-- The laugh is a loop of four poses for almost two seconds.
 - 15.4-16.5 the Fool on his far tower stays lighter than everything round him.
 
 ## For the neighbours

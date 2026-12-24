@@ -8,17 +8,17 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - `measure.py`, `centres.json`, `prep.py` cut the wheels (`prep.py SHEET.jpg` writes a contact sheet). `try.py` renders single test frames through the GPU queue.
 - Cuts: `assets/cut/s09/`. Plate: `assets/plates/s09/black_clean.jpg`.
 
-## Round 1 after the blind critic (24 Dec, 00:20). The version before is in out/versions/s09_r1/
-- `king.py` (new): the Fool in his robe as an actor who bends at knee and hip; his fists close on the Compass; two-bone arms that reach a point. Used in the first and the last shot (not in the close-up).
-- Last shot, new acting: over the hole (16.95), thrown back with the arm before his face (17.375), cowers (18.125), the hole pulls his cape and he braces his heels and holds his crown (18.75-20.25), it lets go (20.375), he straightens (20.75), opens his arms and lifts his chin (21.25, held to 22.28).
-- Last shot, camera: starts near him, runs back with the rips until the page is whole (18.5), then one push to about half the frame height. The empty strip under the tower is out of frame at the end and keeps its ivy before that (`loose.py`).
-- The Compass was lifted out at 14.75, so it no longer stands in the hole: he carries it. This also joins scene 10.
-- Order: peel, then the flames gain strength (18.8-19.7), then the leaves stream in (18.7-20.8).
-- `tear.py`: a pale quiet place in the light behind the Fool (`halo`), darker towards the rim; engraver's strokes in place of contour lines on the page and the curls; torn edges in soft bays. `macro.py`: soft fibres along the rips.
-- First shot: fist on the Compass, the gold face behind it is eclipsed from 3.3 to 9.2 s, the drawing leg passes behind him, the rod is thicker at the leg; a stone collar joins drum and shaft.
-- `roman.py` (run after `letters.py`) takes the Roman numerals off the pink ring.
+## THE LAST ROUND (24 Dec, 04:36). The version before is in out/versions/s09_last0/
+The worst problem was the king himself in every wide shot. He is now a new actor, made of the same scans:
+- `build_king.py` cuts `assets/cut/s09/king/`: his own robe (shared `robe.png`) without the empty hanging sleeves, closed at the front, hem and ermine from `cape.png`, painted belt, lap and knee folds; two real sleeves with ermine cuffs; the shared legs with the shoe cut free at the ankle. Its `rig.json` is made from the shared rig: head, crown, legs, hands and forearms ARE the shared parts (`../../fool/motley/...`).
+- `actor.py`: two legs, two arms (feet and hands go to given points, knees and elbows bend), the skirt is a sheet of cloth, one or two capes. A last pass draws a thin dark contour (no pale fringe any more), hot light on the side of the hole and violet shade on the other. Head 1.25 times larger, ring eyes and mouth larger, so that the face reads in the wide shots. No shadow falls on the sky.
+- `acts.py`: every held pose by name (`shield`, `drag`, `stare`, `proud`, `up`, `stab`, `look`, `nope`, `push`, `swell`, `press` ...) and the two time tables `circle_act` and `tear_act`.
+- `king.py` stays only for `on_leg()` and `held()`. `try_pose.py OUT.jpg name name name` shows poses side by side.
 
-**State, 01:07:** the new version exists as a full preview, 960x540 at 24 frames (out/preview/s09.mp4). out/scenes/s09.mp4 is still the version BEFORE this round: the final has to be rendered (`render.py s09 --final`, about 4 minutes on the GPU).
+**The tear, three silhouettes:** 17.375-18.25 he leans back from the light, arm up between face and light, cape blown away from it; 18.75-20.375 (after one passing pose at 18.5) the light has his cape: he hangs with both hands on the Compass that is stuck in the tower floor, body stretched out, one heel dragging, one foot in the air, and slips at 18.75, 19.25, 19.75; 21.25-22.3 he stands small, arms down, the Compass trailing, and stares. From the recoil on his eyes are his own again (white, not gold).
+**Camera of the tear:** near him until 17.8 (he is half the frame high), out to the whole page 18.1-18.7, in to him by 19.45 (z 1.27 to 1.42). The page is painted at the size it is seen while the camera is near (`pv` in tear.py), so it is no longer soft. The curls leave the frame at 21 (`hsc`); leaves and stems keep clear of him.
+**The great circle, why he does it:** 5.25-5.875 he draws a small circle on the tower floor; it closes; he looks down at it (5.875); a frown (6.25): not enough; then the rod shoots out at 6.45 as before. After the big ring has closed he swells with pride (12.0) and at 12.375 leans on the Compass with both hands: that is why the point goes through the skin after the cut.
+- The burning point is a cut, engraved gold star.
 
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
@@ -55,10 +55,12 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 ## Sound cues (seconds in the scene)
 - 0.0 ring hum; 0.6-2.8 paper wheels start one after another, each its own slow ratchet; wind from 2.6
 - 5.00 the point is planted (wood and brass, one hit)
+- NEW, small: 5.25-5.875 the first small circle on the floor (short soft gold scratch), it closes with a small glint at 5.875
 - 6.45-7.05 the rod shoots out (long metal slide)
 - 7.35-12.00 the pen draws (gold scratch, rising); it starts and ends at the top, over the ivy, and crosses the painted frame eight times: 8.28 in, 8.55 out, 8.92 in, 9.04 out, 10.31 in, 10.43 out, 10.80 in, 11.07 out
 - 11.00, 11.12, 11.25, 11.38, 11.62, 11.75 planet clicks
 - 12.00 the ring closes: silence, wind stops too
+- 12.375 he leans on the Compass (cloth, a creak of brass; may stay silent)
 - 12.60 cut; 13.00, 13.25, 13.75, 14.25 skin creaks as the point presses
 - 14.50 small pop; nothing until 15.2
 - 15.2-15.4 bells of the hood; 15.75 he bends down; 15.875 he blinks
@@ -66,7 +68,7 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - 16.375 he jumps back; 16.45 first rips
 - 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards (dry, tearing leather); 17.375 he is thrown back (cloth, bells of the hood)
 - 17.6-20.2 seven curls, starting at 17.57, 17.73, 17.81, 18.05, 18.13, 18.40 and 18.54 (heavy, leathery); from 18.35 the whole page creases; 18.7-20.8 leaves and stems pulled off (stitches popping, then a rush)
-- 18.75-20.25 the pull has his cape: robe flapping hard, heels scrape at 18.75, 19.25, 19.75
+- 18.75-20.25 the pull has his cape: robe flapping hard; at 18.75, 19.25, 19.75 he slips: heel scrapes, the Compass creaks
 - 20.375 the pull lets go: the noise falls away, only the wonder is heard until 22.3 (wide, still, slowly growing)
 - 22.28-22.87 everything swells to white
 
@@ -74,11 +76,12 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - The tower of the film: `assets/cut/s09/crown.png` (parapet), `shaft.png`, `d_floor.png` (red wheel on top); drawn by `world.tower()`. Do not rename.
 
 ## Weak spots
-- From about 18.0 to 19.3 he is small (the whole page is in frame): his cowering and the first pull read as shapes, not as a face.
-- The painted print and the drawn light are still two hands; the pale place behind him softens it, it does not remove it.
-- The ink lines on the buckled page slide a little while the page trembles (19.5-22.0).
-- `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost. `python scenes/s09/tower_card.py OUT.png` makes a new one; compare its size (1134x2148) before replacing the old card.
-- The Fool is small in the wide shots (8.5-12.6); his leaning after the pen is a detail there.
-- Numerals in the close-up stay (director: numbers may stay).
+- 18.4-19.0: the whole page is in frame and he is small; turning round and catching hold of the Compass are three poses there.
+- In the wide shot 9.5-12.6 he is about a sixth of the frame high: his leaning after the pen is a detail.
+- The painted print and the drawn light are still two hands.
+- The ink lines on the buckled page slide a little while the page trembles (19.5-20.5).
+- `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost.
+- Numerals stay (director: numbers may stay). Small crosses stand on some spires of the printed town.
 - The border repeats its leaves; the page kit is shared and Act 1 borders hold only leaves.
-- A faint dark stroke on the nose of the gold face, where the thread was.
+
+MOVED: nothing. All events are at the old times; new are only the small circle at 5.25-5.875 and the lean at 12.375.

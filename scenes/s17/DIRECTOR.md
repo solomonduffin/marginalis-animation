@@ -23,3 +23,6 @@ MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last sec
 
 FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
 MUST: at the cut at 16.6 to 17.1 s the blank Fool changes his body (round collar and pleats before, open collar, buttons and crossed legs after). Use the second body from the moment he turns round (about 16.4 s), so that the change hides in the turn; if time is left, give the front views at 6 to 12.6 s its collar and torso too. The hold with his back to us at 13 to 16.4 s stays untouched: all three call it perfect.
+
+FROM THE DIRECTOR, 05:03, after watching your newest final.
+The hug is right. Scene 18 continues your last frame: his arms there must be these.

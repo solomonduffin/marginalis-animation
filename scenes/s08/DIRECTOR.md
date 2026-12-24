@@ -16,3 +16,6 @@ The gilding, the look from the window, turning away to the mirror: the best scen
 
 FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They follow the story now and the ending moves them. These points come before all older ones that are still open. Scene length stays the same unless it says otherwise. Moving events INSIDE the scene is allowed for these points only: write every moved event as a last line in NOTES.md (MOVED: old -> new, what), the sound follows it.
 The crowd sinks into the brown wall: lift only the crowd by about 20 percent and cool it a little towards grey green, or darken the wall behind their heads. Leave the sky and the man in blue alone. If scene 7 changes its last frame, begin from the new one.
+
+FROM THE DIRECTOR, 05:03, after watching your newest final.
+The witnesses with air between them, the beam, the flower that stays white: the scene works at last. Keep it. Only the first frames if scene 7 changes its fall.

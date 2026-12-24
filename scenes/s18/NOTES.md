@@ -35,8 +35,8 @@ Times below are film time. Inside `draw` the vine, the arrivals and everything a
 | 23-27.4 | everybody else sits down while we look at the picture: we find them when the camera goes back |
 | 22.85-23.85 | the Marotte hops off the tip and home to her Fool |
 | 22.6-25.1 | the valley paints itself in: pen, flat colour in broad strokes, finish |
-| 25.0-25.9 | the gold leaves the poet from the hat down; 25.75-27.1 he sniffs the daisy, long, and is pleased |
-| 27.45-29.1 | back to the whole page; 27.75-29.4 the Fool in the margin looks up at the picture; the pinhole starts to shine; hold to 30.0 |
+| 25.0-25.9 | the gold leaves the poet from the hat down and his robe is BLUE again, as in scene 8 (puppet assets/cut/cast/poet_rig); 25.75-27.1 he sniffs the daisy, long, and is pleased |
+| 27.45-29.1 | back to the whole page; 27.75-29.75 the Fool in the margin puts his head back and looks up at the picture; the pinhole starts to shine; hold to 30.0 |
 
 ## Sound cues (exact, film time)
 - **First help**: .125 the thread goes slack, .25 cloth, .5 a small hand in a hand (soft clap), .75-1.0 one strain upwards, 1.125 two feet on vellum, a breath.
@@ -78,3 +78,20 @@ The little gold angel is scene 13's puppet (assets/cut/s13/little_gold) with a c
 - The two who are helped are small beside him; the hand covers part of the rabbit's paw.
 - pen.png is one still of the valley: people who have moved a few pixels since do not sit exactly on their lines. If s02 changes the valley, run pen.py again.
 - The valley comes live from scenes/s02: if s02 changes its planes or its people, look at 23-27 again.
+
+## The last round (24 December, 04:35-05:20)
+- Found half done from 01:24: from 8.5 s to the end a black hole stood behind the lacing (the healed skin was looked up at a place where s17's plate has a hole). Repaired with `heal.py`; the smeared vellum beside the seam is gone too.
+- The clocks of the three close shots: `_cA`, `_cB`, `_cC` in scene.py; in shot 3 the vine is ahead of the cat, so that it fills the frame.
+- The pinhole and its light, the brush and his arms on the branch are scene 19's. `LookUp` puts the brush into the new hand as long as scenes/s19/margin.py still holds it at the old place (292,432); when s19 corrects it, this one stops by itself.
+- scenes/s17/scene.py is loaded live (pose and faces at 0-0.125 s): if s17 changes its last pose, look at the first frame here.
+- out/handover/page_full*.png and page_alive are older than this version (nobody loads them live).
+
+MOVED (against the list of 00:35; only arrivals in the border, 16.2-22.6; everything before 16.2 and from 22.6 on is where it was):
+MOVED: 16.8 -> 17.125 leap, 17.625 landing, the dark rabbit (stem creaks and springs back 17.75)
+MOVED: 16.9 -> 16.625 and 16.75, the small green one climbs the leaf
+MOVED: 19.15 -> 18.625-19.0, the gold sun opens (gong, soft)
+MOVED: 19.1 and 20.0 -> 19.5, one winged head alights (the other sits there already)
+MOVED: 21.1 -> 20.375 jump, 20.5 claws in the leaf, 21.0 climbs, 21.25 stands, the cat
+MOVED: 22.1 and 22.4 -> 22.375 the giant sits down, 22.5 two small ones thrown up, 22.75 they land
+MOVED: no landing is seen any more for nurikabe, laundry, angel, cards, cock, oni, codex god, simurgh, birdhouses, birds, cloak ghost, tengu, fruit, elephants, lantern, long neck, pig, dog, snail knight, spear rabbit, sulker, hellmouth: silent, they are found at 27.45-29.1
+MOVED: picture cuts (no sound needed) at 18.5 and 20.0

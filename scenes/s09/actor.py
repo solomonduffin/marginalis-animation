@@ -18,11 +18,11 @@ def actor(S,t,x,y,q,h=372.,face='wonder',swap=None,flip=True,wind=.4,dim=(1,1,1)
     if not hasattr(S,'kingP'): S.kingP=Puppet(S,KD); S.gown=S.tex(KD+'/gown.png')
     P=S.kingP; p=step(t); s=h/3130.; k=h/372.; fx=-1 if flip else 1; o=np.array([x,y]); G=lambda v:o+np.array(v,float)*k
     ps=dict(add(dangle(t,.8+.9*wind,1.5),dict(crest=q.get('crest',0)))); ps={a:b for a,b in ps.items() if a in ALL}; ps['hips']=(0,q.get('hx',0)*k/s*fx,q.get('hy',0)*k/s); ps['torso']=q.get('lean',0)*fx; ps['head']=((q.get('head',0)-q.get('lean',0)*.55)*fx,0,0,hs,hs); ps['eyes']=(0,0,0,es,es); ps['brows']=(0,0,-14*(es-1)*5,es,es); ps['mouth']=(0,0,0,ms,ms)
-    zero={**ps,**{n:0 for n in ('legL','shinL','legR','shinR','footL','footR','slUL','slFL','slUR','slFR','foreLo','foreRo')}}; M=P.solve(x,y,h,zero,flip,0,1.,0.); pt=lambda n,v: np.array(P.point(M,n,*v)); pv=lambda n:P.parts[n]['pivot']
+    zero={**ps,**{n:0 for n in ('legL','shinL','legR','shinR','footL','footR','slUL','slFL','slUR','slFR','foreLo','foreRo')}}; sh_=lambda d,a: (a,*q.get('s'+d,(0,0))); zero['slUL']=sh_('L',0); zero['slUR']=sh_('R',0); M=P.solve(x,y,h,zero,flip,0,1.,0.); pt=lambda n,v: np.array(P.point(M,n,*v)); pv=lambda n:P.parts[n]['pivot']
     def foot(a): r=math.radians(a); c,q_=math.cos(r),math.sin(r); return np.array([(HEEL[0]*c-HEEL[1]*q_)*s*fx,(HEEL[0]*q_+HEEL[1]*c)*s])      # from the ankle to the middle of the sole
     for d in 'LR':
         kn=q.get('k'+d,1.); r1,r2=_two(pt('leg'+d,pv('leg'+d)),pt('shin'+d,pv('shin'+d)),pt('shin'+d,ANK),G(q['f'+d])-foot(q.get('t'+d,0.)),fx*kn); ps['leg'+d],ps['shin'+d]=r1*fx,r2*fx; ps['foot'+d]=(24.+q.get('t'+d,0.))-(r1+r2)*fx
-        gr=dict(L=gripL,R=gripR)[d]; r1,r2=_two(pt('slU'+d,pv('slU'+d)),pt('slF'+d,pv('slF'+d)),pt(f'fore{d}o',FIST if gr else PALM),G(q['h'+d]),q.get('e'+d,(1. if (d=='L')==flip else -1.))); ps['slU'+d]=r1*fx; ps['slF'+d]=ps[f'fore{d}o']=r2*fx
+        gr=dict(L=gripL,R=gripR)[d]; r1,r2=_two(pt('slU'+d,pv('slU'+d)),pt('slF'+d,pv('slF'+d)),pt(f'fore{d}o',FIST if gr else PALM),G(q['h'+d]),q.get('e'+d,(1. if (d=='L')==flip else -1.))); ps['slU'+d]=sh_(d,r1*fx); ps['slF'+d]=ps[f'fore{d}o']=r2*fx
     M=P.solve(x,y,h,ps,flip,0,1.,1.,seed,t); at=lambda n,v: np.array(P.point(M,n,*v))
     # the gown as a sheet of cloth: stiff to the belt, then it hangs, blows and swings
     rows=np.concatenate([np.linspace(0,860,8),np.linspace(910,1950,22)]); cols=np.linspace(0,1256,15); T=M['torso']; m2=lambda u,v:(T@np.stack([(u-587)*1.03+328,(v-51)*1.03+97,np.ones_like(u)]))[:2].T

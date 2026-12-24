@@ -383,5 +383,16 @@ def bloom(d=1.2,f=G):
 def flat(d=12.,f=G*3,g=(1,.35)): t=T(d); return fade(st(sum(a*np.sin(PI2*f*h*t+h) for a,h in zip(g,(1,2,3)))),1.,1.)
 def shimmer(d=1.,seed=0): r=np.random.RandomState(seed); return fade(goldleaf(d,seed),.01,.02)
 def gust(d=3.,seed=0,lo=120,hi=1400,peak=.6): return whoosh(d,seed,True,lo,hi,0,0,peak)
+def cricket(d=3.,seed=0,rate=3.1):
+    """a few crickets, each at its own pace: three quick chirrs of a high tone"""
+    y=np.zeros((int(d*SR),2),np.float32); r=np.random.RandomState(seed); t=T(.12)
+    for i,(f,p) in enumerate(((4150,-.6),(4630,.5),(3880,.1))):
+        x=np.sin(PI2*f*t)*np.maximum(0,np.sin(PI2*25*t))**2*np.sin(np.pi*t/.12)**.5; u=r.uniform(0,.3)
+        while u<d-.13: put(y,pan(x,p),u,.5*r.uniform(.7,1)*(1-.2*i)); u+=(1/rate)*r.uniform(.9,1.1)*(1+.13*i)
+    return fade(y,.02,.05)
+def spade(seed=0):
+    """a spade goes into earth, and what was on it lands a quarter of a second later"""
+    t=T(.55); n=len(t); r=np.random.RandomState(seed).uniform(.9,1.1); x=band(n,seed,500*r,4200)*np.exp(-t/.03)*np.minimum(t/.004,1)+np.sin(PI2*120*r*t)*np.exp(-t/.03)*.9+np.sin(PI2*1450*r*t)*np.exp(-t/.02)*.12
+    q=np.maximum(t-.26,0); return fade(st(x+band(n,seed+9,250,2200)*np.exp(-q/.05)*(t>.26)*np.minimum(q/.01,1)*.35),.001,.08)
 def make(name,**k):
     x=np.asarray(globals()[name](**k)); return level(x if x.ndim==2 else st(x))

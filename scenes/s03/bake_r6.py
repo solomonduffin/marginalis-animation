@@ -68,8 +68,19 @@ def legs():
     f=RBFInterpolator(np.array(DST,float),np.array(SRC,float),kernel='thin_plate_spline',smoothing=2); OX=230; hh,ww=440,W+OX+20; YY,XX=np.mgrid[0:hh,0:ww].astype(np.float32); g=f(np.stack([XX.ravel()-OX,YY.ravel()+740],1)).astype(np.float32).reshape(hh,ww,2)
     out=cv2.remap(c,g[...,0],g[...,1],cv2.INTER_CUBIC); oa=cv2.remap(al,g[...,0],g[...,1],cv2.INTER_LINEAR,borderValue=0); lum=out@np.array([.11,.59,.3],np.float32); 
     sole=[(-150,1100),(-90,1110),(20,1113),(120,1112),(210,1106)]; P=np.array(sole,float)+[OX,-740]; t=np.linspace(0,4,90); P=np.stack([np.interp(t,range(5),P[:,0]),np.interp(t,range(5),P[:,1])-7],1); out=stroke(out,P,taper(90,10),.9); wr('p_shoe',out,oa)
+def unghost(c,a,boxes):
+    """writing from the back of the card shines through the ochre cloth like grey letters: its slow shadow is taken out, the grain of the paint stays"""
+    H,W=a.shape
+    for x0,y0,x1,y1 in boxes:
+        m=np.zeros((H,W),np.float32); cv2.ellipse(m,((x0+x1)//2,(y0+y1)//2),((x1-x0)//2,(y1-y0)//2),0,0,360,1.,-1); m=cv2.GaussianBlur(m,(0,0),5)
+        med=np.median(c[(m>.5)&(a>.9)],0); lo=np.dstack([cv2.GaussianBlur(c[...,i],(0,0),2.6) for i in range(3)]); w=np.dstack([cv2.GaussianBlur(c[...,i],(0,0),60) for i in range(3)]); w=w+med*1.02-np.median(w[(m>.5)],0); k=m[...,None]*np.clip((w-lo).max(2,keepdims=True)/.035+.6,0,1); c=c+(w-lo)*k*.96
+    return c
+def ghosts():
+    a=cv2.imread(O+'p_torso.png',-1).astype(np.float32)/255; wr('p_torso',unghost(a[...,:3],a[...,3],[(66,180,166,325)]),a[...,3])
+    a=rd('hips'); wr('p_hips',unghost(a[...,:3],a[...,3],[(272,70,378,258),(205,185,272,280)]),a[...,3])
 if __name__=='__main__':
-    torso(); arm(); fore(); fist(); legs()
+    if sys.argv[1:2]==['ghosts']: ghosts(); sys.exit()
+    torso(); arm(); fore(); fist(); legs(); ghosts()
     if len(sys.argv)>1:
         R=[]
         for n in('p_torso','p_armN','p_foreN','p_fist','p_shoe','p_hoseL','p_hoseR'):
