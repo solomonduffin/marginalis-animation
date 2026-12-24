@@ -75,6 +75,7 @@ def make_solid():
 SOLID=None
 def setup(t):
     global SOLID
+    s.render.use_border=t<5.4; s.render.use_crop_to_border=False; s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=.385,.615,.295,.705      # the solid is small: only its part of the picture
     if t<5.4:
         for n,(o,_,_) in O.items(): o.hide_render=True
         for q in SOL: q.hide_render=True
@@ -115,12 +116,13 @@ if mode=='prof':     # how long everything but the light takes: tiny picture, CP
     for a in A[2:]: k,v=a.split('='); setattr(s.cycles if hasattr(s.cycles,k) else s.render,k,eval(v))
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); q1=time.time(); bpy.ops.render.render(write_still=False); print('PROF',t,'setup',round(q1-q,2),'sync+render',round(time.time()-q1,2),flush=True)
     os._exit(0)
+if mode=='hi' and os.environ.get('CPU'): s.cycles.device='CPU'; s.render.threads_mode='FIXED'; s.render.threads=5      # final frames on the CPU, on purpose, only through: python -m kit.gpuq cpu
 if mode=='pose' and os.environ.get('CPU'): s.cycles.device='CPU'; s.cycles.samples=16; s.render.threads_mode='FIXED'; s.render.threads=6
 if mode=='pose':     # pose name tilt,lean,size spin1,spin2,...   look at one form from many sides
     x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=(480,270) if os.environ.get('CPU') else (960,540); tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
     for z in A[3].split(','): tl.main_pose=lambda t,z=float(z):(tl.ry(y*tl.D2R)@tl.rx(x*tl.D2R)@tl.rz(z*tl.D2R),sz); setup(tt); s.render.filepath=os.path.abspath(f'{OUT}at/pose_{float(z):04.0f}.png'); bpy.ops.render.render(write_still=True)
     os._exit(0)
-if mode=='cpu':     # small CPU stills, no queue: cpu t1,t2 name
+if mode=='cpu':     # small CPU stills; over 15 s of work they need kit.gpuq cpu: cpu t1,t2 name
     s.cycles.device='CPU'; s.cycles.samples=24; s.render.resolution_x,s.render.resolution_y=640,360; s.render.threads_mode='FIXED'; s.render.threads=6; mode='at'
 if mode=='at':
     os.makedirs(OUT+'at',exist_ok=True)

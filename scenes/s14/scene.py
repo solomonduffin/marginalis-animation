@@ -49,7 +49,7 @@ def speed(a,b):
     return m
 def draw(S,t):
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
-    S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)]))))
+    S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)])),calm=sm(t,18.8,20.8)))
     n=min(10,1+int(speed(world(S,t-SHUT/2),world(S,t+SHUT/2))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
     for k in range(n): g=world(S,t+((k+.5)/n-.5)*SHUT); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)

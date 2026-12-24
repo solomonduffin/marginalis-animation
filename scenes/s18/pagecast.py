@@ -39,10 +39,11 @@ WHO=dict(
 ORDER=['sun','simurgh','green','halo','cloak','tengu','lantern','elA','elB','lord','angel','cock','oni','laundry','neck','cat','dog','pig','spear','sknight','whome','sulker','rabbitA','rabbitB','worrier','nurikabe','sewer','stocking','giant','hell']
 FR=[('a',1138,-330,112,44),('c',1444,-392,104,30),('b',1222,-196,92,70),('d',1110,-176,74,40),('e',1318,-206,84,60)]          # polyhedra as fruit: x, y, size, stalk
 HOUSES=[(0,-806,-716,138,62),(1,-640,-690,130,46),(2,-478,-722,138,70)]                                                     # birdhouses: top x, y, height, string
+BIRDS=((-1200,1100,66,0,0,0),(-960,-430,64,1,0,1),(1000,-470,66,0,0,0),(-560,1120,60,1,0,1),(560,-600,58,1,0,1),(1530,-560,58,0,0,0),(-1500,-560,60,0,0,1),(820,640,62,0,0,0))
 def sag(a,b,s,n=9): return [(a[0]+(b[0]-a[0])*i/(n-1),a[1]+(b[1]-a[1])*i/(n-1)+4*s*(i/(n-1))*(1-i/(n-1))) for i in range(n)]
 class Cast:
     def __init__(s,S,only=None):
-        s.S=S; s.P={k:Mini(S,v[0]) for k,v in WHO.items() if only is None or k in only}; s.T={k:-99. for k in list(WHO)+['line','houses','fruit','cards','sprig','birds','drip']}; s.dur={}
+        s.S=S; s.P={k:Mini(S,v[0]) for k,v in WHO.items() if only is None or k in only}; s.T={k:-99. for k in list(WHO)+['line','houses','fruit','cards','sprig','drip']+[f'bird{i}' for i in range(len(BIRDS))]}; s.dur={}
         s.fr={k:S.tex(K+f'fruit_{k}.png') for k in 'abcde'}; s.ho=[S.tex(K+f'house{i}.png') for i in range(3)]; s.card=[S.tex(K+f'card{i}.png') for i in range(5)]; s.back=S.tex(K+'cardback.png'); s.tub=S.tex('assets/cut/cast/tub.png'); s.finch=S.tex(K+'finch.png'); s.bee=S.tex(K+'bee_eater.png')
         s.sheet=S.tex(K+'sheet.png'); s.robe=S.tex(K+'robe_s.png'); s.hat=S.tex('assets/cut/cast/hat_of_order.png'); s.straw=S.tex('assets/cut/cast/hat_straw.png'); s.pot=S.tex('assets/cut/s02/pot.png'); s.sprig=S.tex('assets/cut/page/sprig_acanthus_a.png'); s.sprig2=S.tex('assets/cut/page/sprig_acanthus_b.png'); s.crown=S.tex('assets/cut/fool/motley/crown.png'); s.M={}
     # ---------------------------------------------------------------- arriving
@@ -141,8 +142,8 @@ class Cast:
         if g>0: x,y=1268,-372; _ribbons(S,PA+'stem_green.png',[(resample([(x+14,y-78),(x+5,y-58),(x,y-34)],5.),5.2,.4)]); outsider(S,t,x,y+2,38*smooth(g),open=smooth(g))
     def leaf(s,S,rows): leaves(S,rows,shadow=.3)
     def birds(s,S,t,p):
-        for i,(x,y,h,f,r,b) in enumerate(((-1200,1100,66,0,0,0),(-960,-430,64,1,0,1),(1000,-470,66,0,0,0),(-560,1120,60,1,0,1),(560,-600,58,1,0,1),(1530,-560,58,0,0,0),(-1500,-560,60,0,0,1),(820,640,62,0,0,0))):
-            g=s.grown('birds',p-i*.3)
+        for i,(x,y,h,f,r,b) in enumerate(BIRDS):
+            g=s.grown(f'bird{i}',p)
             if g<=0: continue
             q=(p+i*.77)%4; hopx=(6 if 1<q<2.5 else 0)*(1 if f else -1); S.sprite(s.bee if b else s.finch,x+hopx,y,h=h*g,rot=r+(12 if 2.9<q<3.15 or 3.3<q<3.5 else 0)*(1 if f else -1),anchor=(.45,.80 if not b else .72),flip=bool(f),shadow=.35,shadow_off=(3,4),shadow_blur=4)
     def draw(s,S,t,skip=(),p=None):

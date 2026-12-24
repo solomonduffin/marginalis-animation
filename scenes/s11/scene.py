@@ -19,7 +19,7 @@ def dusk(t): return ramp(t,13.7,15.7)
 def gz(y): return lerp(300,-150,clamp((y-215)/330,-.3,1.4))       # the ground is a plane: how deep a foot at height y stands
 CAM=[(0,(-700,150,1.50)),(1.2,(-700,150,1.50)),(3.0,(-640,163,1.66)),(4.4,(-560,163,1.68)),(5.15,(-545,-62,1.74)),(7.5,(-582,-92,2.0)),(7.95,(-582,-92,2.02)),(8.6,(562,152,1.58)),(11.55,(568,158,1.68)),(12.6,(0,0,1.)),(17,(0,0,1.))]
 def cam(t): return keys(t,CAM,smoother)
-FOC=[(0,(-600,240,560)),(4.4,(-500,240,560)),(5.0,(-540,-70,400)),(7.9,(-560,-70,380)),(8.5,(600,240,520)),(11.7,(600,240,520)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.4,(-60,330,430)),(14.2,(-60,330,430)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
+FOC=[(0,(-800,260,430)),(1.4,(-800,260,430)),(4.4,(-560,260,430)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,250,420)),(11.7,(590,250,420)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.4,(-60,330,430)),(14.2,(-60,330,430)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
 LIT=[(0,0),(.5,0),(1.6,1),(11.9,1),(12.6,.25),(13.0,.3),(13.4,.75),(14.0,.75),(14.6,0),(17,0)]
 def FX(t,near=1.,**k):
     """near 0..1: how black it goes when the sun stands behind it"""
@@ -136,7 +136,7 @@ def sitting(S,t):
     [contact(S,ex+a_,ey+b_,w_,11,.5,z=z) for a_,b_,w_ in((-72*sx,0,60),(2,-16,46),(80*sx,0,60))]; S.sprite(C+im+'.png',ex+sh,ey,h=eh,sx=sx,anchor=(.5,1),rot=sh*.4,z=z,**f)
     painter(S,t,p,g,z,f); sitter(S,t,p,g,z,f)
     if p>=10.25:      # the painter gets some of it
-        for j,(a,b,r_,c) in enumerate(((330,250,15,(.80,.14,.08)),(255,330,11,(.10,.28,.62)),(300,150,12,(.93,.72,.20)))):
+        for j,(a,b,r_,c) in enumerate(((385,430,17,(.80,.14,.08)),(432,285,14,(.10,.28,.62)),(494,405,12,(.93,.72,.20)))):
             if p>=10.25+.25*j: q=S.painter.point(S.M_p,'head',a,b); k=1-.9*dusk(t); S.points([q,[q[0]+1,q[1]+r_*.8]],[[r_,r_],[r_*.5,r_*1.1]],(c[0]*k,c[1]*k,c[2]*k,1),z=z)
     a=p-11.375
     if 0<=a<.5: k=[.7,1.,.75,.35][int(a*8)]; X,Y=ex+52,ey-300; S.points([[X,Y],[X,Y],[X,Y]],[[150*k,13],[13,150*k],[46*k,46*k]],(1.6*k,1.35*k,.8*k,1),z=z-5,blend='add')
@@ -206,6 +206,7 @@ def birds(S,t):
 # ------------------------------------------------ near things
 def near(S,t):
     d=dusk(t); f=dict(flat=.12+.85*d,flatcol=(.045,.02,.035)); S.sprite('assets/plates/s02/near_grass.png',-560,706,w=2300,anchor=(.5,1),z=-230,**f); S.sprite('assets/plates/s02/near_grass.png',990,710,w=2100,anchor=(.5,1),flip=True,z=-230,**f)
+    if 7.9<t<8.75: S.sprite('assets/plates/s02/fg_tree.png',40,640,h=1500,anchor=(.148,1),z=-480,sharp=2.2,flat=.5,flatcol=(.03,.03,.03))      # the pan passes behind a near tree
     u=ramp(t,11.9,13.2)
     if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-722-130*(1-u),w=640,anchor=(.05,0),flip=True,rot=-3+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
 def shell(S,t):

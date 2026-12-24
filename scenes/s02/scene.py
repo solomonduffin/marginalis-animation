@@ -3,7 +3,7 @@ from kit import *
 import json, numpy as np, skia, math, valley, zonec, dog as dg
 DUR=19.; C='assets/cut/s02/'; K='assets/cut/cast/'
 def setup(S):
-    S.V=valley.load(S); S.V['near_tree']=S.V['near_grass']; zonec.setup(S)
+    S.V=valley.load(S); S.V['near_tree']=S.V['near_grass']; S.V['field']=S.tex('assets/plates/s02/field3.png'); zonec.setup(S)
     for n,d in dict(plough=K+'ploughman_rig',horse=K+'ploughhorse_rig',painter=K+'painter_rig',poet=K+'poet_rig',sower=C+'sower_rig').items(): setattr(S,n,Puppet(S,d))
 def ground(S,x,y,w,h=22,k=.40,z=0):
     """contact shadow: a wide soft one and a small dark one"""
@@ -12,7 +12,7 @@ sin=math.sin
 # ---- zone A ----
 HOOF=dict(foreN=(282,562),foreF=(107,382),hindN=(98,469),hindF=(271,330))
 def horse_pose(p,rate=.95):
-    a=p*rate*2*math.pi; s,c=sin(a),math.cos(a); return dict(foreN=9*s,foreF=-11*s-3,hindN=-8*s,hindF=10*s,head=2.4*sin(2*a+.6),torso=.7*sin(2*a),tail=7*sin(a*.8+1))
+    a=p*rate*2*math.pi; s,c=sin(a),math.cos(a); return dict(foreN=13*s,foreF=-17*s-3,hindN=-13*s,hindF=15*s,head=2.4*sin(2*a+.6)+3.5*max(0,s),torso=1.4*sin(2*a),tail=9*sin(a*.8+1))
 def plant(S,x,y,h,p,t,seed,tilt=-4.):
     """keep a fore and a hind hoof on the soil: drop the body onto the near fore hoof, then reach down with the hind legs"""
     po=horse_pose(p); po['root']=(tilt,0,0); H=S.horse; s=h/H.h; M=H.solve(x,y,h,po,t=t,seed=seed); f={k:H.point(M,k,*v) for k,v in HOOF.items()}; dy=y-f['foreN'][1]; po['root']=(tilt,0,dy)
@@ -33,11 +33,15 @@ def team(S,t):
             q=skia.Path(); q.moveTo(b[0]-cx,b[1]+off); q.quadTo(0,(a[1]+b[1])/2+7+bob+off,a[0]-cx,a[1]+off); c.drawPath(q,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=wd,Color=co,StrokeCap=skia.Paint.kButt_Cap,PathEffect=skia.DashPathEffect.Make([5,9],0) if wd<3 else None))
         c.drawCircle(b[0]-cx,b[1],7,skia.Paint(AntiAlias=True,Color=0xFF1E1614)); c.drawCircle(b[0]-cx,b[1],3,skia.Paint(AntiAlias=True,Color=0xFFC79A3A))
     S.horse.draw(hx,hy,hh,t=t,pose=hp,seed=2,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7))
-    S.sprite(C+'plough_v.png',px,py,scale=k,anchor=(0,1),rot=.5*sin(p*7),z=z,shadow=.40,shadow_blur=9,shadow_off=(5,7))
+    PY=py+10; S.sprite(C+'v2/plough.png',px,PY,scale=k,anchor=(0,1),rot=.5*sin(p*7),z=z,shadow=.40,shadow_blur=9,shadow_off=(5,7)); py=PY
     q0=math.radians(.5*sin(p*7)); at=lambda u,v:(px+k*(u*math.cos(q0)-(v-649)*math.sin(q0)),py+k*(u*math.sin(q0)+(v-649)*math.cos(q0)))
-    S.sprite('assets/plates/s02/wheel_turn.png',*at(862,410),scale=k,rot=math.degrees(44*p/(210*k)),z=z); S.sprite('assets/plates/s02/wheel_hub.png',*at(840,410),scale=k,rot=.5*sin(p*7),z=z,shadow=.3,shadow_blur=4,shadow_off=(1,2))
+    S.sprite(C+'v2/wheel.png',*at(862,410),scale=k,rot=math.degrees(44*p/(210*k)),z=z); S.sprite('assets/plates/s02/wheel_hub.png',*at(840,410),scale=k,rot=.5*sin(p*7),z=z,shadow=.3,shadow_blur=4,shadow_off=(1,2))
     S.draw2d(rope,x=cx,y=0,w=400,h=1080,z=z)
-    r=np.random.RandomState(9); n=22; f=((p*1.5+r.rand(n))%1); q=np.stack([share-6-f*r.uniform(10,60,n),y+4-np.sin(f*np.pi)*r.uniform(6,30,n)],1); S.points(q,np.stack([r.uniform(4,10,n),r.uniform(3,7,n)],1),(.33,.19,.10,.95),rot=f*300,z=z)
+    for i in range(2): S.sprite(P2+'earthbank.png',share-34-i*640,y-6,scale=.44,sy=.62,anchor=(1,1),flip=bool(i),tint=(.84,.80,.78),z=z)
+    L=1500*.42; X=share-26                      # the sole and the share are IN the earth: a bank of clods lies over them, a curl rolls off the blade, the wheel presses its own small heap
+    S.sprite(P2+'earthbank.png',X,y+36,scale=.42,anchor=(1,1),z=z); S.sprite(P2+'earthbank.png',X-L+40,y+40,scale=.42,anchor=(1,1),z=z,flip=True)
+    S.sprite(P2+f'curl{int(p*8)%3}.png',share+8,y+38,scale=.44,anchor=(.62,1),z=z,shadow=.3,shadow_blur=5,shadow_off=(2,3)); S.sprite(P2+'earthbank.png',px+862*k,y+31,scale=.30,anchor=(.5,1),crop=(.1,.25,.32,1.),z=z)
+    r=np.random.RandomState(9); n=22; f=((p*1.5+r.rand(n))%1); q=np.stack([share-6-f*r.uniform(10,70,n),y-14-np.sin(f*np.pi)*r.uniform(6,30,n)],1); S.points(q,np.stack([r.uniform(4,10,n),r.uniform(3,7,n)],1),(.33,.19,.10,.95),rot=f*300,z=z)
     S.plough.draw(x,y,834*k,t=t,pose=add(dict(walk(p,.9,.62,3),armL=0,armR=0),dict(torso=4+1.8*sin(p*5.65),head=2.5*sin(p*2.8))),seed=1,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7))
 def sower(S,t):
     p=step(t); z=520; x=-452+19*p; y=152; u=(p*.62)%1; sw=sin(u*2*math.pi); ground(S,x,y+1,92,12,z=z); po=dict(walk(p,.8,.7,2),armL=13*sw,armR=0,head=3*sin(p*2),torso=2.5*sw); M=S.sower.solve(x,y,196,po,t=t,seed=5); hx,hy=S.sower.point(M,'armL',26,196)
@@ -48,13 +52,27 @@ def sower(S,t):
     if q: q=np.array(q); q=q[q[:,1]<y+22]
     if len(q): S.points(q,3.6,(.98,.86,.50,1.),z=z)
 def mid_acts(S,t): sower(S,t)
+def farm(S,t):
+    """a small crisp farm on the far bank, behind the Fool's close look: barn, trees, a wattle fence, a flock and its shepherd. Nothing here is drawn larger than its own pixels."""
+    if S.cam[0]<2350: return
+    z=960; p=step(t); q=dict(z=z,anchor=(.5,1),shadow=.22,shadow_blur=6,shadow_off=(3,3))
+    for n,x,y,k,f,ti in(('clump_a',2060,104,.17,1,.92),('clump_b',2800,112,.20,0,.94),('clump_a',2660,106,.145,0,1.)): S.sprite(P2+n+'.png',x,y,scale=k,flip=bool(f),tint=(ti,ti,ti*.95),flat=.06,flatcol=valley.HAZE,**q)
+    S.sprite(C+'barn_may.png',2235,104,scale=.40,sat=1.25,tint=(1.10,1.02,.90),**q); S.sprite(C+'tree_round.png',2345,104,scale=.26,**q); S.sprite(C+'tree_round.png',2135,106,scale=.20,flip=True,**q)
+    S.sprite(C+'moathouse.png',2735,102,scale=.24,sat=1.2,tint=(1.08,1.02,.94),flat=.05,flatcol=valley.HAZE,**q); S.sprite(C+'tree_may_r.png',2585,104,scale=.115,**q)
+def far(S,t): farm(S,t); haze(S,t)
+def bankside(S,t):
+    """on the near side of the water, small: a shepherd and his sheep on the bank"""
+    if S.cam[0]<2350: return
+    p=step(t); z=890; q=dict(z=z,anchor=(.5,1),shadow=.3,shadow_blur=4,shadow_off=(2,2)); S.sprite(C+'shepherd.png',2388,121+0*p,h=50,rot=1.5*sin(p*1.3),**q)
+    for i,(n,x,y,h,f) in enumerate((('sheep1',2430,122,22,0),('sheep3',2462,120,22,1),('sheep2',2490,124,24,0),('lamb1',2448,126,14,1),('sheep1',2620,121,21,1),('sheep3',2650,124,23,0))): S.sprite(C+'v2/'+n+'.png',x+4*int(p*.5+i*.37),y,h=h,rot=2.*sin(p*1.7+i),flip=bool(f),**q)
 def haze(S,t):
     """a warm veil of light over the middle distance"""
     k=1600/3600.; S.sprite(P2+'haze.png',S.cam[0]*k,-70,scale=1.,sx=2600/8.,sy=.60,z=2000,opacity=.34)
 # ---- zone B ----
 def river_acts(S,t):
     p=step(t); x=1185+9*t; S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8))
-    for i,(n,x0,y,s,v) in enumerate((('swan1',760,236,.50,-9),('swan2',842,226,.44,-8))): S.sprite(C+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s,anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5))
+    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-9,0),('swan2',842,226,.44,5,1))): S.sprite(C+'v2/'+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5))
+def river(S,t): bankside(S,t); river_acts(S,t)
 MY=valley.meadow_y
 def hop(k):
     """(lift, squash) for step k of a jump: crouch, spring, air, down, land"""
@@ -70,7 +88,7 @@ def flock(S,t):
         L.append((MY(x)+dy,n,x,h,f,g,lift,sq))
     for y,n,x,h,f,g,lift,sq in sorted(L):
         if abs(x-S.cam[0])>1150: continue
-        ground(S,x,y,h*1.25*(1-lift/140),11,.40*(1-lift/80)); S.sprite(C+n+'.png',x,y-lift,h=h,sy=sq,sx=1/sq**.5,anchor=(.5,1),flip=bool(f),rot=g,tint=(1.10,1.07,1.0),shadow=.35,shadow_blur=6,shadow_off=(3,4))
+        ground(S,x,y,h*1.25*(1-lift/140),11,.40*(1-lift/80)); S.sprite(C+'v2/'+n+'.png',x,y-lift,h=h,sy=sq,sx=1/sq**.5,anchor=(.5,1),flip=bool(f),rot=g,tint=(1.10,1.07,1.0),shadow=.35,shadow_blur=6,shadow_off=(3,4))
 P2='assets/plates/s02/'
 HIT=8.625
 def page_fall(S,t):
@@ -113,13 +131,14 @@ def poet(S,t):
     else: pose=dict(head=keys(u,[(0,-15),(.125,-17),(.25,8),(.375,-13),(.5,7),(.625,-8),(.75,2),(.875,11),(1.4,13),(1.5,13),(1.625,-13),(1.875,-15),(2.25,-12),(2.5,4),(2.625,14),(2.9,14),(3.1,2),(3.5,0)]),torso=keys(u,[(0,-9),(.125,-10),(.25,5),(.375,-7),(.5,4),(.625,-3),(.875,3),(1.5,5),(1.625,-6),(2.25,-3),(2.5,2),(2.625,12),(2.9,12),(3.1,0)]),armL=keys(u,[(0,-14),(.5,-4),(1.5,6),(1.625,-14),(2.25,-8),(2.6,8),(3.,0)]),legL=keys(u,[(0,0),(.25,-10),(.5,0)]),legR=keys(u,[(0,0),(.25,9),(.5,0)]))
     ground(S,x,y+1,160,18); S.poet.draw(x,y,H,t=t,pose=pose,seed=4,shadow=.42,shadow_blur=10,shadow_off=(5,8))
     ground(S,tree-10,374,160,18); S.sprite(C+'tree_flora.png',tree+5*wob,376,h=660,anchor=(.62,1),rot=3.2*wob+.25*sin(p*1.2),shadow=.38,shadow_blur=12,shadow_off=(7,8),wave=(1.5+3.5*j,330,p*2.2+u*9*(u>=0),1))
+    for q,dx,dy,k,fl in(('tuft2',-22,392,.46,0),('tuft1',-66,390,.62,1),('tuft0',18,396,.52,1)): S.sprite(P2+q+'.png',tree+dx,dy,scale=k,anchor=(.5,1),flip=bool(fl),tint=(.98,1.,.82),shadow=.22,shadow_blur=4,shadow_off=(2,3))
     if u>=0:
         r=np.random.RandomState(5); n=90; a=r.uniform(-215,40,n); d=np.where(np.arange(n)<34,0,r.uniform(.1,.9,n)); v=r.uniform(80,170,n); f=np.clip(u-d,0,9); burst=np.where(np.arange(n)<34,1.,0.)*np.minimum(f,.4); an=r.uniform(0,2*np.pi,n); xx=np.where(np.arange(n)<34,-196+r.uniform(-20,20,n),a); y0=np.where(np.arange(n)<34,-18,r.uniform(-120,10,n))
         xy=np.stack([tree+xx+np.cos(an)*330*burst+16*np.sin(f*4+a),np.minimum(y0+np.sin(an)*260*burst+v*f,376+r.uniform(-10,50,n))],1); g=(f>0)|((np.arange(n)<34)&(u>=0))
         hx,hy=(-60,-60) if u<0 else (PX+18,376-365); g&=~((np.abs(xy[:,0]-hx)<62)&(np.abs(xy[:,1]-hy)<78)&(u>.25))      # never across his face while we look at it
         if g.any(): S.points(xy[g],np.stack([r.uniform(18,28,n),r.uniform(9,14,n)],1)[g],np.array([(.34,.44,.18,1.),(.46,.54,.22,1.),(.66,.62,.26,1.)])[r.randint(0,3,n)][g],rot=(a+np.minimum(f,3)*150)[g])
 def stage(S,t):
-    zonec.stage(S,t); flock(S,t); painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t); dg.draw(S,t); zonec.front(S,t)
+    zonec.stage(S,t); flock(S,t); painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t); (dg.draw(S,t) if not 11.375<=step(t)<=11.625 else None); zonec.front(S,t)
 def curve(K):
     """smooth camera path through its keys, never overshooting (monotone cubic)"""
     x,y=map(np.array,zip(*[(float(a),float(b)) for a,b in K])); h=np.diff(x); d=np.diff(y)/h; m=np.zeros(len(x))
@@ -128,14 +147,14 @@ def curve(K):
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
 # a push in on each main moment; the long close look at the Fool is 13.5 to 17
-ZOOM=curve([(0,1.),(7.4,1.),(9.1,1.17),(10.5,1.17),(11.5,1.05),(12.5,1.05),(13.4,1.24),(14.25,1.48),(15.4,1.78),(16.95,1.78),(18.4,1.05),(19,1.)])
+ZOOM=curve([(0,1.),(7.4,1.),(9.1,1.17),(10.5,1.17),(11.5,1.05),(12.5,1.05),(13.4,1.20),(14.2,1.42),(15.3,1.90),(17.0,1.90),(18.4,1.05),(19,1.)])
 # up to 12.2 the common pan of the valley; then the camera runs after the dog and finds the Fool
-CAM=curve([(12.2-.05,valley.pan(12.15)),(12.2,valley.pan(12.2)),(12.75,2745),(13.5,3140),(14.4,3530),(15.3,3722),(16.9,3752),(17.6,3838),(19,4040)])
+CAM=curve([(12.2-.05,valley.pan(12.15)),(12.2,valley.pan(12.2)),(12.875,2780),(13.5,3130),(14.3,3560),(15.25,3822),(16.95,3850),(17.6,3925),(19,4100)])
 LOW=curve([(0,0),(14.3,0),(15.4,22),(16.95,22),(18.2,0),(19,0)])      # sink to the ground with him
 def cam(t): return valley.pan(t) if t<12.2 else CAM(t)
-SET=dict(valley.PLANES); SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
+SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
 _move('cliff',430,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
     zm=ZOOM(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),zoom=zm); S.post.update(paper=.30,vig=.26,sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
-    valley.draw_valley(S,t,S.V,acts=dict(far=haze,mid=mid_acts,river=river_acts,field=team,stage=stage,front=zonec.closing),planes=SET)
+    valley.draw_valley(S,t,S.V,acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing),planes=SET,fx=dict(near_branch=dict(tint=(1.35,1.18,.95),sat=.80,flat=.10,flatcol=(.55,.62,.45))))

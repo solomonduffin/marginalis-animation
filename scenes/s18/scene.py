@@ -166,7 +166,8 @@ def timing(S):
         x,y=W[1],W[2]-W[3]*.4; d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); G=pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+260
         T=when(min(1.,G/V.G))+.35; src=CP[k][1] if k in CP else (rnds(1180,1520,k,'x'),rnds(1000,1120,k,'y')); kind=W[5][0]
         ax,ay=src[0]-W[1],src[1]-W[2]; L=math.hypot(ax,ay); n=max(2,min(8,round(L/230))); C.T[k]=round(T*8)/8.; C.dur[k]=round((min(1.75,.45+L/1500.))*8)/8.; PC.WHO[k]=(*W[:5],(kind,ax,ay,n))
-    C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; C.T['birds']=when(.30)
+    C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
+    for i,(x,y,*_) in enumerate(PC.BIRDS): C.T[f'bird{i}']=round(8*(when(min(1.,(g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+420)/V.G))+.9))/8.
 def skin(S,t,c,fig=None):
     l=lightof(t); n=l['night']; C=S.C; u=dict(cam=(c[0],c[1]),zoom=c[2],WH=(float(S.w),float(S.h)),H=(HX,HY),F=F,plate=S.N.W.plate,sdf=S.N.W.sdf,sheet=S.vel,hasf=0,U=S.cl,night=n,tn=smooth(prog(t,1.0,3.2)),eg=1. if t>=4.5 else 0.,XL=C.xl,XR=C.xr,XC=C.xc,YA=C.ya,YB=C.yb,pool=tuple(map(float,l['pool'])),dark=tuple(l['dark']),warm=tuple(l['warm']),glow=tuple(map(float,l['glow'])) if t<9 else (0.,0.,1.,0.),relief=.9,far=.099*(1-smooth(prog(t,.4,2.))),gy=s17.GY,shk=1-smooth(prog(t,6.,8.5)))
     if fig is not None: u['fig']=fig['tex']; u['hasf']=1
@@ -178,6 +179,7 @@ def draw(S,t):
     if t<WOB+2: opening(S,t,p,c)
     if t>=WOB: later(S,t,p,c)
 def opening(S,t,p,c):
+    S.cc=c
     N=S.N; C=S.cast; t17=29.+min(t,.45); p17=min(step(t17),29.375); fx=dict(shadow=.26,shadow_off=(4,6),shadow_blur=9,rim=.25)
     wcam(S,c); m0=s17.marotte(28.875); mar=marotte(S,t,p,S.cl)
     with S.group(keep=True) as U:
@@ -213,15 +215,13 @@ def loose(S,t,p,a,h1,h2,e,w):
     if p<=LACED+.13: thread(S,[e,mid(e,a,18),a],width=w,shadow=.4,fray=False); q=PRK[0]; thread(S,[h1,mid(h1,h2,20),h2,mid(h2,S.C.fwd(q,S.cl),34*(p<3.6)),S.C.fwd(q,S.cl)],width=w,fray=False); return
     s=S.C.fwd(PRK[-1],S.cl)
     if p<SNAP+.13: q=(s[0]-70,s[1]+18); j=3*(int(p*8)%2)*(heave(p)>.9); thread(S,[s,q,mid(q,h2,10+j),h2,mid(h2,h1,-j),h1,(h1[0]-60,h1[1]+30),(h1[0]-96,h1[1]+66)],width=w); return
-    S.tail=1; tail(S,t,p,s,w)
-def tail(S,t,p,s,w):
-    """let go: the end drops on the skin, just where the vine will start"""
-    V=S.V; u=clamp((p-SNAP-.13)/.5); n=int(26+4*0); Q=[((q[0]-HX)/F,(q[1]-HY)/F) for q in V.stem[:n:5]]; st=(V.stem[0]-[HX,HY])/F; Q=[(x,y-70*(1-u)*(i/5.)+3*math.sin(p*9+i)*(u<1)) for i,(x,y) in enumerate(Q)]; thread(S,[s,((s[0]+st[0])/2,s[1]+10),*Q],width=w,shadow=.42)
+    pagecam(S,S.cc); sprout(S,t,p); wcam(S,S.cc)          # let go: the end drops on the skin, just where the vine will start
 def sprout(S,t,p):
     """the loose end lifts its head, looks round, trembles, and puts out a leaf. Then a second one. Page units"""
     V=S.V; s=w2p(*S.C.fwd(PRK[-1],S.cl)); A=pick(p,[(WOB,0.),(9.375,.10),(9.5,.03),(9.625,.42),(9.75,.70),(9.875,.86),(10.0,1.0),(RUN,.45),(RUN+.125,.12),(RUN+.25,0.)]); q=math.sin(p*9.)*(.16 if p<9.95 else .05); n=36; st=V.stem[:n]
     a=math.atan2(*(st[-1]-st[-4])[::-1]); a=a if a>0 else a+TAU; P=[st[-1]]; L=215.; m=30; an=a
     for i in range(m): u=(i+1)/m; an=a+A*(1.72*smooth(clamp((u-.08)/.45))-1.05*smooth(clamp((u-.58)/.42)))+q*u*math.sin(u*4+p*6); P.append(P[-1]+L/m*np.array([math.cos(an),math.sin(an)]))
+    dr=1-clamp((p-SNAP-.13)/.5); P=[v+np.array([0,-120*dr*(i/m)+7*dr*math.sin(p*9+i*.7)]) for i,v in enumerate(P)]
     ex,ey=P[-1]
     if p<RUN+.375: ex,ey,ea=thread(S,[s,tuple(st[4])]+[tuple(v) for v in st[7:]]+[tuple(v) for v in P[1:]],width=10.5,shadow=.42,lift=1+2*A,fray=p<9.95,smoothing=True)
     N=names('leaf'); d=math.degrees(an); mid=P[17]

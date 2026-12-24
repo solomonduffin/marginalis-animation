@@ -118,7 +118,7 @@ def inside(S,t):
         S.redl.draw(-172,y0+343+590,390,t=t,pose=dict(head=8*math.sin(p*3)),face=pickf(t,'sad'),seed=54,**{**dim,'tint':(.52,.47,.46)}); S.sprite(S.hole[3],0,y0,w=1020,anchor=(.5,0))
 def pickf(t,a): return 'shock' if t>T0+.1 else a
 def props0(S,t):
-    p=step(t); y=FL[0]; dk=keys(t,[(0,.09),(.4,.09),(1.8,1)]); K=dict(shadow=.38,rim=.10*dk,tint=(dk,dk,min(1,dk*1.1)))
+    p=step(t); y=FL[0]; dk=keys(t,[(0,0),(.10,.004),(.55,.12),(1.8,1)]); K=dict(shadow=.38,rim=.10*dk,tint=(dk,dk,min(1,dk*1.1)))
     # the yard: tub, mortar, steps
     S.points([[690,500]],[[420,70]],(.05,.04,.03,.5)); S.sprite(S.t_tub,700,505,h=300,anchor=(.5,1),**K)
     S.points([[-420,512]],[[330,50]],(.05,.04,.03,.5)); S.sprite(S.t_heap,-420,520,w=270,anchor=(.5,1),**K)
@@ -188,7 +188,7 @@ def moon(S,t):
     foot(S,x+70*u,y-6,120); S.green.draw(x+70*u,y-6,262,t=t,pose={**S.green.rig['up'],**{k:v for k,v in VWALK(S.green,p,262,rate=1.2).items() if k[:3] in('leg','shi') and 0<u<1},'head':-8,'torso':3*math.sin(p*9)},face=pickf(t,'angry' if u<1 else 'happy'),seed=31,**K)
     S.sprite(S.t_moon,mx+18+34*u,y-6-262-62+5*(int(p*8)%2),w=172,rot=8*math.sin(p*2),shadow=.4,rim=.2,glint=.3,emit=.10)
 def near(S,t):
-    dk=keys(t,[(0,.10),(.4,.10),(1.8,1)]); kk=dict(z=-330,tint=(.34*dk,.25*dk,.21*dk),sat=.8,shadow=0)
+    dk=keys(t,[(0,0),(.10,.004),(.55,.12),(1.8,1)]); kk=dict(z=-330,tint=(.34*dk,.25*dk,.21*dk),sat=.8,shadow=0)
     for i in range(7):
         y=700-i*960
         for s in(-1,1):
@@ -283,7 +283,7 @@ def draw(S,t):
     x,cy,z=camera(t); S.camera(x,cy,0,z); v=vel(t) if t>T0 else 0.; up=clamp(-cy/5200)
     def back():
         far(S,t,cy); clouds(S,t); birds(S,t)
-        if t<1.9: S.draw2d(lambda c:c.clear(skia.Color(8,9,16)),key='dark',screen=True,opacity=keys(t,[(0,.90),(.35,.90),(1.8,0)]))
+        if t<1.9: S.draw2d(lambda c:c.clear(skia.Color(8,9,16)),key='dark',screen=True,opacity=keys(t,[(0,1.),(.10,.995),(.55,.88),(1.8,0)]))
     if v<120:
         back(); world(S,t,cy); near(S,t); (veil(S,t,cy) if 8.5<t<13 or t>T0 else None)
     else:
@@ -295,6 +295,6 @@ def draw(S,t):
         with S.group(keep=True) as n: near(S,t); (veil(S,t,cy) if t<18 else None)
         S.shader(BLUR,dict(tx=n['tex'],L=L*1.28/2))
     e=clamp((t-18.42)/.54)                    # the streaks of the next scene come up under ours, on its clock
-    if e>0: S.sprite(S.streak,0,-(((t-19)*2600)%900)+300,w=1940,sy=1.35,screen=True,opacity=.92*smooth(e))
+    if e>0: S.sprite(S.streak,0,-(((t-19)*2600)%900)+300,w=1940,sy=1.35,screen=True,opacity=.95*smooth(e),bright=1-.12*e)
     if t>=15.75: tumble(S,t)
-    red=smooth(clamp((-cy-1800)/2200)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),sat=1.03,expo=L(1.,1.06))
+    red=smooth(clamp((-cy-1800)/2200)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),vcol=(L(.42,.32),L(.30,.17),L(.22,.18)),sat=1.03,expo=L(1.,1.06))

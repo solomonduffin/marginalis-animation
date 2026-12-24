@@ -10,6 +10,8 @@ R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,R); os.chdir(R)
 a=argparse.ArgumentParser(); a.add_argument('sid'); a.add_argument('--at'); a.add_argument('--sheet',action='store_true'); a.add_argument('--strip',type=float); a.add_argument('--n',type=int,default=12); a.add_argument('--fps',type=float,default=8); a.add_argument('--preview',action='store_true'); a.add_argument('--final',action='store_true'); a.add_argument('--smooth',action='store_true'); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float); a.add_argument('--scene'); a.add_argument('--tag',default=''); a.add_argument('--ss',type=float); a.add_argument('--out')
 o=a.parse_args()
 from kit.gpuq import gpu_slot
+_dn=f'scenes/{o.sid}/DIRECTOR.md'
+if os.path.exists(_dn): print(f'--- note from the director, {_dn} ---\n'+open(_dn,encoding='utf-8').read().strip()+'\n---')
 import numpy as np
 from PIL import Image,ImageDraw
 path=o.scene or f'scenes/{o.sid}/scene.py'; sp=importlib.util.spec_from_file_location(o.sid,path); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(path))); sp.loader.exec_module(m)
@@ -31,9 +33,23 @@ with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'fra
         n0,n1=round(o.t0*24),round(t1*24); p=o.out or (f'out/scenes/{name}.mp4' if o.final else f'out/preview/{name}.mp4'); tmp=p[:-4]+'.part.mp4'
         hop=2 if o.preview and not o.smooth else 1; v=['-vf',('fps=24,' if hop==2 else '')+'scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-threads','8']
         f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r',str(24//hop),'-i','-',*v,'-frames:v',str(n1-n0),'-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',tmp],stdin=subprocess.PIPE)
-        run(S,[i/24 for i in range(n0,n1,hop)],lambda i,t,fr:f.stdin.write(fr.tobytes())); f.stdin.close()
-        if f.wait(): sys.exit('ffmpeg failed')
-        os.replace(tmp,p); print(p,f'{n1-n0} frames in {time.time()-tt:.1f}s'); done=(p,'final' if o.final else 'preview')
+        import queue,threading; qq=queue.Queue(64); bad=[]     # encoding runs beside the drawing and may finish after the GPU is free again
+        def feed():
+            while (fr:=qq.get()) is not None:
+                if bad: continue
+                try: f.stdin.write(fr.tobytes())
+                except OSError as e: bad.append(e)
+            try: f.stdin.close()
+            except OSError as e: bad.append(e)
+        th=threading.Thread(target=feed,daemon=True); th.start()
+        def give(i,t,fr):
+            if bad: sys.exit('ffmpeg failed')
+            qq.put(fr)
+        run(S,[i/24 for i in range(n0,n1,hop)],give); video=(f,th,qq,bad,tmp,p,n0,n1,time.time()-tt)
+if 'video' in globals():
+    f,th,qq,bad,tmp,p,n0,n1,dt=video; tw=time.time(); qq.put(None); th.join()
+    if f.wait() or bad: sys.exit('ffmpeg failed')
+    os.replace(tmp,p); print(p,f'{n1-n0} frames in {dt:.1f}s, encoding finished {time.time()-tw:.1f}s later'); done=(p,'final' if o.final else 'preview')
 if o.at:
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as ex: list(ex.map(lambda q:Image.fromarray(q[1]).save(q[0],compress_level=2),later))

@@ -2,3 +2,6 @@
 [queue] s07 final: waiting for gpu, 15 in line
 [queue] s07 final: waiting for gpu, 17 in line
 [queue] s07 final: waiting for gpu, 17 in line
+[queue] s07 final: waiting for gpu, 18 in line
+[queue] s07 final: waiting for gpu, 17 in line
+[queue] s07 final: waiting for gpu, 18 in line

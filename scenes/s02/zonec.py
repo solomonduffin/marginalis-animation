@@ -18,7 +18,7 @@ def pig(S,t):
     p=step(t); u=p-GAG; run=max(0,u-1.7); x,y=RX+190-190*run,402; f=-1 if run>0 else 1; h=100; s=h/245
     hop=-24*abs(sin(run*13)) if run else (-22 if .75<=u<.9 else 0); rot=(5*sin(run*13) if run else keys(u,[(-1.,3*sin(p*3)),(.7,0),(.8,9),(1.05,-13),(1.55,-13),(1.65,0)]))
     if abs(x-S.cam[0])>1100: return
-    ground(S,x,y,150,14,.4*(1+hop/70)); S.sprite(C+'pig.png',x,y+hop,h=h,anchor=(.5,1),flip=f<0,rot=rot,**SH)
+    ground(S,x,y,150,14,.4*(1+hop/70)); S.sprite(C+'v2/pig.png',x,y+hop,h=h,anchor=(.5,1),flip=f<0,rot=rot,**SH)
     if u>=.75: a=math.radians(rot); mx,my=f*104*s,-172*s; X=x+mx*math.cos(a)-my*math.sin(a); Y=y+hop+mx*math.sin(a)+my*math.cos(a); S.sprite(C+'b_cap.png',X,Y,scale=.38,rot=rot+f*22,flip=f<0,shadow=.35,shadow_blur=5,shadow_off=(3,4))
 def builders(S,t):
     p=step(t); u=p-GAG
@@ -28,8 +28,10 @@ def builders(S,t):
     else:
         pose=dict(torso=keys(u,[(0,5),(.12,-6),(.5,-3),(3,-2)]),shovel=0,head=keys(u,[(0,8),(.12,-12),(.75,-9),(1.0,4),(1.6,5),(1.8,-5),(2.2,-5)]))
         if 1.1<u<1.7: pose['head']+=5*(int(p*8)%2)
-    turn=u>1.9; ground(S,RX,RY,190,20); ground(S,RX+100,RY+30,110,14,.5)
-    S.b1.draw(RX+(-70*max(0,u-1.9) if turn else 0),RY,855*.5,t=t,pose=pose,flip=turn,hide=('cap',) if u>=0 else (),seed=6,**SH)
+    if 0<=u<.75: pose['root']=(keys(u,[(0,0),(.125,-5),(.25,4),(.5,0)]),0,[0,-20,-6,5,0,0,0][min(6,int(round(u*8)))])
+    if 0<=u<.5: pose['shovel']=[0,-16,-22,-8,0][min(4,int(round(u*8)))]
+    turn=u>1.4; ground(S,RX,RY,190,20); ground(S,RX+100,RY+30,110,14,.5)
+    S.b1.draw(RX+(-70*max(0,min(u,2.4)-1.9) if turn else 0),RY,855*.5,t=t,pose=pose,flip=turn,hide=('cap',) if u>=0 else (),seed=6,**SH)
     # the man with the beam
     x=keys(p,[(10.75,2470),(11.47,2535),(GAG,RX-396),(GAG+.25,RX-478),(GAG+2.,RX-478)],ease=lambda v:v); mv=10.75<p<11.47; wait=p<=10.75
     if wait: pose=dict(torso=5+1.2*sin(p*2.4),beam=3+1.*sin(p*2.4),head=3*sin(p*1.3),legL=-4,legR=3)
@@ -50,7 +52,7 @@ def _hull(P,n):
     a=np.asarray(Image.open(os.path.join(P.dir,P.parts[n]['img'])))[...,3]>90; ys,xs=np.where(a); q=[]
     for d in np.linspace(0,2*np.pi,28,endpoint=False): i=int(np.argmax(xs*np.cos(d)+ys*np.sin(d))); q.append((xs[i],ys[i],1.))
     return np.array(q,float).T
-WEIGHT=dict(sit=('seat','sitL','sitR','torso','armL'),kneel=('kneL','kneR'),crouch=('croL','croR'),stand=('shinL','shinR'),prone=('torso','hips','armL','legL','legR'))
+WEIGHT=dict(sit=('seat','sitL','sitR','torso','armL','head'),kneel=('kneL','kneR'),crouch=('croL','croR'),stand=('shinL','shinR'),prone=('torso','hips','armL','legL','legR'))
 def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,arm=None,slv=0,**kw):
     """draw one pose. grp: which legs. T: tilt of the stick on the page whatever the arm does; plant: slide the hand along the stick until its end is on the ground.
     The body is always set down on its lowest point; lift raises it. toe: slide the pose until the toe of the leading foot is at that x. slv: turn of the hanging sleeve, where it lies on the ground."""
@@ -98,16 +100,16 @@ def fool(S,t):
         if n<6:                                   # flat on his front, heels in the air; the heels come down; a long moment
             k=n-3; ground(S,3850,Y+4,470,26,.55); fd(S,t,3764+6*k,dict(root=([-92,-86,-88][k],0,0),torso=[6,16,10][k],head=[-14,34,24][k],legL=[-6,2,0][k],shinL=[-96,-60,-24][k],legR=[4,-2,2][k],shinR=[-62,-84,-12][k],armL=[128,134,132][k],foreL=[14,8,10][k],armR=[96,92,92][k],foreR=10,crest=[-24,16,0][k],earL=[30,-14,0][k],earR=[-30,14,0][k]),'prone',T=[-84,-74,-82][k],grip=[1150,1100,1150][k],slv=-60,lift=[0,9,0][k],face=['shock','shock','stare'][k],mface='shock' if k<2 else 'worry')
             dust(S,t,TRIP+.375,3790,Y); return
-        k=n-6; rot,x,l=[(-140,3846,0),(-232,3896,0),(-326,3934,0)][k]; ground(S,x+10,Y+4,300,26,.55)          # over he goes: head down, on his back, up on his seat
+        k=n-6; rot,x,l=[(-140,3846,0),(-232,3896,0),(-338,3936,-14)][k]; ground(S,x+10,Y+4,300,26,.55)          # over he goes: head down, on his back, up on his seat
         fd(S,t,x,dict(root=(rot,0,0),torso=[-22,-16,-10][k],head=[-30,-26,-14][k],armL=[70,60,50][k],foreL=[40,34,20][k],armR=[20,-20,-30][k],foreR=0,crest=[30,40,20][k],earL=[-30,-40,-20][k],earR=[30,40,20][k]),'sit',T=[-52,-14,34][k],grip=[1250,1300,900][k],lift=l,slv=[0,0,-50][k],face=['shock','shock','blink'][k],mface='shock'); dust(S,t,TRIP+.375,3790,Y); return
     if p<UP:                                      # sits; the stars go; he looks round; the two consider each other; hand to the cap, a bow, a flourish
-        v=int(round((p-SEAT)*8)); w=int(round((p-TIP)*8)); back=v>=3; ground(S,HX+20,Y+6,380,30,.62); ground(S,HX+6,Y+1,250,16,.60)
+        v=int(round((p-SEAT)*8)); w=int(round((p-TIP)*8)); back=v>=3; ground(S,HX+26,Y+6,450,40,.70); ground(S,HX+2,Y-2,300,30,.70)
         pose=dict(root=([-7,3,0][min(v,2)],0,0),torso=[-9,5,-2][min(v,2)]+1.*sin(p*2.4),armR=6,foreR=-14,armL=46,foreL=-34,tasA=-20,head=[10,-8,-2][min(v,2)]); hv=[10,-8,-2][min(v,2)]; T=[62,70,74][min(v,2)]; arm=None
         if back: hv=9+1.2*sin(p*2.1); pose['torso']+=5
         if w>=0:
             arm='salute' if w<5 else None; e=min(w,5); pose.update(armL=[62,92,95,96,58,24][e],torso=[4,8,15,16,6,2][e]); pose['foreLs']=([-70,-118,-116,-117,-40,0][e]-pose['torso']-pose['armL']); hv=[6,12,24,25,12,8][e]; pose['crest']=[0,8,26,20,0,-6][e]
         dry=p>=DRY; pose['head']=(hv,0,0)+(LOOK if back else (1,1)); pose['m_head']=(-62 if not dry else -40,0,0)+(LOOK if not dry else (1,1))
-        fd(S,t,HX,pose,'sit',T=T,grip=0,arm=arm,slv=-58,face=('blink' if v in(0,2) else 'worry' if v==1 else pick(p,[(0,'stare'),(SEAT+.75,'blink'),(SEAT+.875,'curious'),(TIP,'happy'),(TIP+.25,'happy'),(TIP+.625,'happy')])),swap={'eyes':'left'} if SEAT+.875<=p<TIP+.125 else None,mface=pick(p,[(0,'shock'),(SEAT+.5,'calm'),(DRY,'smug')])); return
+        fd(S,t,HX,pose,'sit',T=T,grip=0,arm=arm,slv=-58,Y=Y+7,face=('blink' if v in(0,2) else 'worry' if v==1 else pick(p,[(0,'stare'),(SEAT+.75,'blink'),(SEAT+.875,'curious'),(TIP,'happy'),(TIP+.25,'happy'),(TIP+.625,'happy')])),swap={'eyes':'left'} if SEAT+.875<=p<TIP+.125 else None,mface=pick(p,[(0,'shock'),(SEAT+.5,'calm'),(DRY,'smug')])); return
     n=int(round((p-UP)*8))
     if n<4:                                       # leans on the stick, one knee, half way, up
         x=[HX,HX+4,HX+10,HX+18][n]; g=['sit','kneel','crouch','stand'][n]; ground(S,x,Y+3,[360,330,220,160][n],22,.55)
@@ -116,12 +118,22 @@ def fool(S,t):
     x=HX+22+(p-UP-.5)*330; ground(S,x,Y,150,18); pose=add(walk(p,1.3,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,face='happy',mface='smug')
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
+_TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(74))
+def tufts(S,front=False):
+    """sharp little marks of grass over the stretch of meadow that the close look enlarges; two of them stand in front of the seated Fool and bed him in"""
+    if S.cam[0]<2700: return
+    for y,x,n,k,f in TUFT:
+        if abs(x-S.cam[0])<960 and y>valley.meadow_y(x)+14: S.sprite(P2+f'tuft{n}.png',x,y,scale=k*(.12+.16*(y-240)/160),flip=f,anchor=(.5,1),tint=(1.02,1.04,.74),opacity=.9)
 def actors(S,t):
     if S.cam[0]<1700: return
+    tufts(S); p=step(t); through=11.375<=p<=11.625
+    if through: import dog; dog.draw(S,t)                     # the dog goes between the plank man's legs: behind the near one
     builders(S,t); pig(S,t); fool(S,t)
+    if SEAT<=p<UP: [S.sprite(P2+f'tuft{n}.png',HX+dx,y,scale=k,flip=f,anchor=(.5,1),tint=(1.,1.02,.76),shadow=.2,shadow_blur=3,shadow_off=(1,2)) for n,dx,y,k,f in((2,-46,414,.20,False),(1,34,415,.26,True),(0,96,412,.16,False))]
 def front(S,t):
     if S.cam[0]>1700: snail(S,t)
 def closing(S,t):
-    """the trunk slides across the lens: left edge from off screen right at 17.3 s to off screen left by 18.95"""
-    if t<17.35: return
-    z=-900; k=1600/(1600+z); edge=keys(t,[(17.4,1010),(18.94,-1010)],ease=lambda u:u**1.2); S.sprite(P2+'closing.png',edge-50+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.55,shadow_blur=40,shadow_off=(-26,6))
+    """the trunk slides across the lens: leaves and painted trunks first, from 17.5; the plain trunk of the hand-over from 18.6"""
+    if t<17.4: return
+    z=-900; k=1600/(1600+z); u=min(1.,(t-17.46)/(18.958-17.46)); v=1.62*u-.62*u*u if u>0 else 1.0*u      # comes in quickly, slows to the speed at which scene 03 carries it on
+    end=-1060-760; edge=1000+(end-1000)*v; S.sprite(P2+'closing2.png',edge+S.cam[0]*k,0,h=1290,anchor=(0,.5),z=z,shadow=.45,shadow_blur=34,shadow_off=(-20,6))

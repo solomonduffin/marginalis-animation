@@ -3,14 +3,14 @@
 ## Files
 `geo.py` where everything is at time t (paper, camera, ships, line of light, pop-ups, people; numpy only). `sim.py`, `smooth.py`, `settle.py` the paper, in that order: see `fold_recipe.txt`; result `fold12.npz`. `people.py` the list of pop-ups and walkers. `ground.py` the painting on the paper. `sprites.py` walk cycles and pop-up pieces. `world.py` the Blender picture. `scene.py` the film's paper, grain and the inked moon of s14 on top. Looking tools: `soft.py` (quick pictures without the GPU), `check.py` and `seen.py` (paper through paper), `cutcheck.py` (the cut to s16), `flick.py`, `tile.py`. `fold.py` and `look.py` are the director's first test, unchanged.
 
-Render: `python tools/blend.py "s15 final" scenes/s15/world.py final out/frames3d/s15 1920 1080 28 0 480 1 112`, then `python render.py s15 --final`. Do not edit `geo.py`, `world.py`, `people.py` or `fold12.npz` while it runs: each queue visit reads them again.
+Render: `python tools/blend.py "s15 final" scenes/s15/world.py final out/frames3d/s15 1920 1080 28 0 480 1 112`, then `python render.py s15 --final`. The `final` mode never takes more than 14 samples (denoised, about 1.4 s a frame) and renders coarse to fine, slow passages last, so the scene can be shown at any time. Do not edit `geo.py`, `world.py`, `people.py` or `fold12.npz` while it runs: each queue visit reads them again.
 
 ## What the paper does
 One sheet, 21 by 28 folds (Miura-ori). Every triangle is kept rigid by a solver; a smooth guide surface tells the sheet where to go. Flat, rim picked up, far side gathers first, a standing mountain with a cave behind it, a ball.
 
 ## Cuts
-- In, from s14: the moon at (0,0), radius 300 px. Scene 14's inked moon lies on top and fades out from 0.15 to 1.5 s.
-- Out, to s16: the solid at (0,0), radius about 200 px, on near-black. Scene 16 keeps its own copy (`assets/plates/s16/solid.npz`, made from `fold12.npz` and `last.json`). The last camera here was fitted to that copy: run `cutcheck.py`. If scene 16 runs `solid.py` again it gets the newest solid, which is as good.
+- In, from s14: the moon at (0,0), radius 300 px. Scene 14's inked moon lies on top and fades out from 0.15 to 1.5 s; its last sky dissolves into this one until 1.9 s, round the moon. If the sky of s14 changes, change `SKY14` in `scene.py`.
+- Out, to s16: the solid at (0,0), radius about 200 px, on near-black. Scene 16 keeps its own copy (`assets/plates/s16/solid.npz`, made from `fold12.npz` and `last.json`). `cutcheck.py` measures the cut in pixels: 0.0 at 21:00, after scene 16 had read the newest solid. If `fold12.npz` or the last camera changes, run `python scenes/s16/solid.py` again.
 - The solid is still turning slowly at the cut; `body(t)` goes on to 22 s.
 
 ## Sound cues (seconds)
@@ -46,6 +46,8 @@ One sheet, 21 by 28 folds (Miura-ori). Every triangle is kept rigid by a solver;
 
 ## Decisions
 - The benchmark painting was only looked at, for mood: bone ground, dusty blue, long shadows, no lamps.
+- The moon is squashed a little against the lens so that it stays a circle on screen: a wide lens draws a ball near the edge as an egg, and scene 14's moon is a circle.
+- The castle is four strips on four ridges, cut between its buildings; the strips never stand further apart than they are wide.
 - Ships neither come nor go. Three more stand out of the picture and send only their shadows.
 - Trees close when the land under them gets steep, or they would stand out like bristles. The castle stays longest and turns a little of its face to us.
 - The people go on over the edge and along the underside, and never look up.

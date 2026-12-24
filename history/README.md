@@ -573,3 +573,15 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:08  s10.** First preview of the parade out of the hole in the page.
 
 ![](s10/2108_ws10.jpg)
+
+**21:10  s15.** The folded land at 14.3 s, first final frame: the castle is cut between its buildings and stays whole, and the moon is round (the wide lens had made it an egg).
+
+![](s15/2110_hero_1433.jpg)
+
+**21:11  s09.** s09: final version 3
+
+[watch the clip](s09/2111_final.mp4)
+
+**21:11  s06.** s06: preview version 2
+
+[watch the clip](s06/2111_preview.mp4)
