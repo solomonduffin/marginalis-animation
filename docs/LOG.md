@@ -99,3 +99,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **22:18** GPU queue: the render that holds the GPU now runs above normal CPU priority, CPU jobs below normal. Profile: renders wait mostly on the CPU (same scene 27 s quiet, 47 s with the machine busy).
 
 **22:55** Usage limit reached. All agents stopped, complete film built (6:23.5, 1080p, all scenes full renders, temporary sound). What is unfinished and how to go on: docs/STATE.md.
+
+**23:32** Work resumed. Hour 4.85 of 10, 5.15 h left. Complete film exists (22:55). Plan: direction and gauntlet for all scenes, weakest first; whole-film critics now; sound from about 02:30; no new scenes after 01:40; last hour from 03:40.

@@ -10,3 +10,9 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 7. In the repainted valley a grove and a stone gable grow out of the roof beams of the unfinished house: move or remove them (this picture is held).
 8. When creatures climb out at the start, the Fool holds out his open HAND to each: the same gesture the angel made to him.
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for helping each creature out: the same gesture the angel made.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The choice is on screen now, and the border growing round the page is glorious. Remaining:
+a. In the empty frame (13 to 14.5 s) he hangs in a V with straight legs together: a leap needs bent knees, one forward one back, the head turned; and before the leap he needs his moment: he stands INSIDE the frame, the best place on the page, looks round at the emptiness, looks down at the snail waiting in the margin (4 to 6 poses each). Then he goes.
+b. 10.5 s: he sits with closed fists. When the creatures come out he helps them with the OPEN hand (show 'openR' or your own open hand), clearly visible at least twice.
+c. The first seconds after the last stitch: hold the whole company looking at the closed seam for half a second. They are safe.

@@ -58,3 +58,10 @@ render.py now reads your scene when its turn comes, not when you start it: edits
 ## Two rules added at 22:03
 - Where scenes/sNN/DIRECTOR.md and your brief differ (length too), DIRECTOR.md holds. You do not need to ask.
 - Do not edit audio/cues/sNN.json. Put your event times in scenes/sNN/NOTES.md as a list "second: what is heard"; the sound editor cuts from that.
+
+## New at 23:33: read this before you touch a scene
+- **Work was interrupted at 22:34.** Another builder may have been halfway through your scene. If scenes/sNN/*.py is newer than out/scenes/sNN.mp4, the code holds unfinished work. First render 4 to 6 stills of it and compare them with the video: keep what is better, repair what is broken, and say in your report what you found. Older versions are in out/versions/ and in git (read only: `git show HEAD~3:scenes/sNN/scene.py`).
+- **Aged paper edges.** Puppet.draw now darkens the pale cut edge of every figure to old brown paper (engine: `S.edge=.85`). Hard white outlines were what blind critics named most often. It comes by itself with a re-render. For figures you draw as single sprites add `edge=.85`. Not for hazy scenery or tiny flowers.
+- **One picture, one hand.** This is why our frames lose to the old masters. Before each final look at your best still and ask: does everything share one light direction, one black, one sharpness, one thickness of line, and does the haze grow evenly with depth? Is there ONE place where the eye lands first? If a part is softer than its neighbours, find a sharper source or draw fine ink over it. If the colours of all figures are equally strong, mute all but the hero.
+- **Fool:** brass shoulder pins, robe over the arms, open hands for both arms (end of docs/cast/FOOL.md). **Tower:** assets/cut/s09/tower.png.
+- Stills go to the front of the GPU line, finals wait their turn: judge with stills and strips, render few finals.

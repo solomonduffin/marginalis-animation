@@ -7,3 +7,6 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 Everything else is magnificent. Do not touch the gods.
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand held up to the giant palm.
 THE TOWER (22:32) is ready as assets/cut/s09/tower.png, one transparent picture 1134x2148: floor centre at pixel (567,267), wheel floor about 1040 px wide, his feet go on the floor near (450,300); place it with S.sprite and let the bottom run out of frame or behind clouds. The file names in earlier notes were wrong.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The finger that straightens the tower like a picture on a wall is wonderful and stays. The scene still needs the hand OFFERED to him (first MUST of the direction above): he must be big enough to be seen refusing it.

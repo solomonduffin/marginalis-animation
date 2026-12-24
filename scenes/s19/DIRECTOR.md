@@ -5,3 +5,9 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 2. LENGTH 16.0 s, not 21: 0 to 6 the page and its border, alive in small ways: the snail crawls over the last pinhole of light and sits on it, the light goes out, the Fool settles; 6 to 12 the room, leaves turning (creatures in every margin), the cover closes, the clasps click; 12 to 16 the candle goes out, a small bell in the dark. If 3D frames for the longer version exist already, choose the best and drop the rest.
 3. The start must match the first picture of the film: the same camera angle as in s01 at 6 s, so that we can compare the once simple border with the full one.
 4. One trace in the real world, small, a smile: the red thread hanging out of the closed book, or a real snail on the desk where the empty shell lay in s01.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The full border, the light under the snail, the real snail on the desk, the last smoke: exactly the ending I wanted. Only polish:
+a. The snail on the desk is hard to see: a touch more candle light on its shell and horns, and let it move a little (one horn, a small step) while everything else is still.
+b. In the page the Fool settles and then looks at US for a moment, content, before the leaf turns. Hold 6 poses.
+c. Scene 18 may still change: your first frame must equal its last.

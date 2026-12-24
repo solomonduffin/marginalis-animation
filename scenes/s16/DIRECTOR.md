@@ -7,3 +7,9 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 4. THE TURNING POINT OF THE FILM, MUST. Now the Compass leaves in one second while the camera pulls back and nobody knows whether it is taken or given. HE GIVES IT. Close framing, locked, about 3 s: he is only a drawing; he looks at the Compass; he looks up at the eye; he opens his hand and holds it out. It floats up, his empty hand stays open, the eye follows the Compass, it clicks into the empty place and lights for half a second. Only then the collapse to the dot.
 5. The being takes his colour, not his crown.
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for THE GIVING: the drawn Fool (rig outline) with openR after the Compass floats off; the hand stays open.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The engraved relief makes the forms and the being look like nothing else in the film. Superb. What still falls short is the turning point:
+a. MUST. THE GIVING, 23 to 27 s. He is small, his open hand cannot be seen, and nobody could say that he gives. Cut or push in so that he is at least half the frame high, the great eye large and close above him. In this order, each held at least 5 poses: he looks at the Compass in his hand; he looks up at the eye; he holds the Compass out to it on the OPEN hand (Puppet show=('openR',), the Compass as a separate sprite lying on the palm); it floats up; the hand stays open and empty, his face calm for the first time; the eye follows the Compass; it clicks into the empty place and lights up. Give this 5 to 6 s; take the time from the wave patterns (5 to 8.5 s) and the still wide shot at 27 s.
+b. In that shot he keeps the CROWN (it is only a drawing now, like him).
+c. 0 to 1.5 s, the ball on black: something must already be happening on frame 1 (a seam opens, the first grain leaves).
