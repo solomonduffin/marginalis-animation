@@ -169,3 +169,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:45** s10 and s08 finals 05:44 watched: finished.
 
 **05:46** s07, s19, s11 finals 05:45-05:46 watched: finished.
+
+**05:55** s16: Compass on the ring read as a letter A; now without bar, standing on the ring, one point to the eye. Final rendering. s04, s12, s18 finals watched: finished.

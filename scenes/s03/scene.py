@@ -127,14 +127,14 @@ def way(n):
     if n<OVER: return HILL[min(n-GO,len(HILL)-1)]
     z=float(np.interp(n,[73,74,75,76,77,78,80,82,84],[520,900,1500,2300,3300,4400,6250,7500,8000])); return -18+1056*(z-288)/7900,(300 if n==OVER else 388),z
 def newparts(S,P):
-    '''a body that holds together (bake_r6.py): closed chest, near arm from the near shoulder, one fist at the end of one sleeve, far arm from behind the chest, shoes that stand on their soles. In memory only; the shared rig stays as it is'''
-    U='../../s03/'; Q=P.parts; J=__import__('os').path.join
-    for k in 'torso hips armN foreF foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
-    Q['torso']['img']=U+'p_torso.png'; Q['hips']['img']=U+'p_hips.png'
-    Q['armR'].update(img=U+'p_armN.png',pivot=[150.,95.],at=[508.,196.],z=8.); Q['foreR'].update(img=U+'p_foreN.png',pivot=[220.,70.],at=[150.,445.],z=9.); Q['handR'].update(img=U+'p_fist.png',pivot=[82.,104.],at=[236.,470.]); Q['m_stick']['at']=[236.,470.]
-    Q['armL'].update(at=[10.,152.],z=-2.); Q['foreLo'].update(img=U+'p_foreF.png',z=-1.); Q['pinF']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armL',at=[262.,84.],z=-1.9,scale=.34,fx=dict(edge=0,rim=0))      # two shoulders, one arm from each: the far one stands out beyond the chest
-    for s,z in(('L',2.5),('R',.5)): Q['shin'+s]['img']=U+f'p_hose{s}.png'; Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
-    Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.40,fx=dict(edge=0,rim=0)); return P
+    '''ONE body (bake_r8.py): a doublet with a waist, near arm from the near shoulder over the chest, far arm from behind it, one pen line everywhere, the new fist round the stick, an open palm. In memory only; the shared rig stays as it is'''
+    U='../../s03/'; Q=P.parts; J=__import__('os').path.join; img={'torso':'p_torso8','hips':'p_hips8','armR':'p_armN8','foreR':'p_foreN8','armL':'p_armF8','foreLo':'p_foreF8','legL':'p_leg8','head':'p_head8','shinL':'p_hoseL','shinR':'p_hoseR'}
+    for k in [*img.values(),'p_palm8','p_shoe','p_pin']: S.tex(J(P.dir,U+k+'.png'))
+    for k,v in img.items(): Q[k]['img']=U+v+'.png'
+    Q['armR'].update(pivot=[150.,95.],at=[500.,186.],z=8.); Q['foreR'].update(pivot=[220.,70.],at=[150.,445.],z=9.); Q['m_stick']['at']=[236.,470.]
+    Q['handR'].update(img='handL_v4.png',pivot=[478.,516.],at=[236.,470.],scale=.262); Q['armL'].update(at=[92.,196.],z=-2.); Q['foreLo'].update(z=-1.); Q['palm']=dict(img=U+'p_palm8.png',pivot=[300.,44.],parent='foreLo',at=[200.,388.],z=-1.5,scale=.292)
+    for s,z in(('L',2.5),('R',.5)): Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
+    Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.36,fx=dict(edge=0,rim=0)); return P
 GONE=('foreL','tasA','tasB')
 pins=newparts
 def setup(S):

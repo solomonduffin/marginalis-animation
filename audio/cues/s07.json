@@ -88,7 +88,7 @@
 {"t":18.36,"s":"syn:whoosh","g":-13,"k":{"d":0.2,"lo":300,"hi":2600,"l":0.4,"r":-0.4,"peak":0.5,"seed":776}},
 {"t":18.45,"s":"syn:bell","g":-15,"pan":0.2,"rev":0.25,"sp":"air"},
 {"t":18.55,"s":"syn:ratchet","g":-11,"k":{"d":0.18,"r0":22,"r1":26,"f":330,"seed":772},"pan":-0.4,"note":"the wheel"},
-{"t":18.56,"s":"syn:gust","g":-11,"k":{"d":1.04,"seed":740,"lo":80,"hi":900,"peak":0.95},"r":0.03,"note":"only the roar"},
-{"t":18.56,"s":"syn:rip","g":-10,"k":{"d":0.35,"seed":773,"wide":0.6},"note":"the streaks come up like torn paper"},
+{"t":18.6,"s":"syn:gust","g":-11,"k":{"d":1.0,"seed":740,"lo":80,"hi":900,"peak":0.95},"r":0.03,"note":"only the roar"},
+{"t":18.6,"s":"syn:rip","g":-10,"k":{"d":0.35,"seed":773,"wide":0.6},"note":"the streaks come up like torn paper"},
 {"t":18.8,"s":"syn:bell","g":-16,"pan":-0.1,"rev":0.25,"sp":"air"}
 ]

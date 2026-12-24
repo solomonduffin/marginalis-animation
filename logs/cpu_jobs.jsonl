@@ -222,3 +222,6 @@
 {"at": "05:38:28", "label": "s07 bake arms", "wait": 0.0, "run": 52.4}
 {"at": "05:40:10", "label": "sound mix", "wait": 0.0, "run": 51.4}
 {"at": "05:44:50", "label": "sound mix", "wait": 0.0, "run": 124.4}
+{"at": "05:47:40", "label": "sound mix", "wait": 0.0, "run": 155.3}
+{"at": "05:54:46", "label": "s06 bake hand", "wait": 0.0, "run": 61.3}
+{"at": "05:54:50", "label": "sound mix", "wait": 0.0, "run": 150.1}

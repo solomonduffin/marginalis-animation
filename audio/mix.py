@@ -155,7 +155,7 @@ def jumps(y,m,S,J):
     e=10**(np.asarray(m)/10); w=lambda a,b:(lambda q:-70. if not len(q) else max(-70.,10*np.log10(q.mean()+1e-9)))(e[max(0,int(round(a*10))):max(0,int(round(b*10)))]); T=len(y)/SR; st=np.array([w(t-3,t) for t in np.arange(0,T,.1)]); d=st[10:]-st[:-10]; K=[(s0+c.get('at',c['t']),sid,c['key']) for s0,c,sid in J if c.get('key')]; o=[]; i=0
     while i<len(d):
         if abs(d[i])>9 and st[i:i+11].max()>-45:
-            n=i+int(np.argmax(np.abs(d[i:i+20]))); t=n/10; near=sorted((abs(k-(t+.5)),sid,key,k) for k,sid,key in K if t-1.2<k<t+1.3); s=[q for q in S if q['start']<=t+.6][-1]; o.append(f"  {s['id']}+{t+.5-s['start']:.1f}: {d[n]:+.1f} LU, "+(f'hit: {near[0][2]}' if near else 'NO HIT THERE')); i=n+15
+            n=i+int(np.argmax(np.abs(d[i:i+20]))); t=n/10; near=sorted((abs(k-(t+.5)),sid,key,k) for k,sid,key in K if t-1.2<k<t+1.3); s=[q for q in S if q['start']<=t+.6][-1]; old=sorted((abs(k-(t-2.5)),sid,key,k) for k,sid,key in K if d[n]<0 and abs(k-(t-2.5))<.6); o.append(f"  {s['id']}+{t+.5-s['start']:.1f}: {d[n]:+.1f} LU, "+(f'hit: {near[0][2]}' if near else f'the hit of three seconds ago leaves the measuring window: {old[0][2]}' if old else 'NO HIT THERE')); i=n+15
         else: i+=1
     return [f'short-term loudness moves more than 9 LU in a second ({len(o)}):']+o+['cuts, loudness 1 s before and after: '+' '.join(f"{s['id']} {w(s['start']-1,s['start']):.0f}/{w(s['start']+.1,s['start']+1.1):.0f}" for s in S[1:])]
 def buried(E,N):

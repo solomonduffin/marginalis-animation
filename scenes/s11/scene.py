@@ -209,8 +209,8 @@ def statue(S,t):
     else: u=(.22,.5,.8)[q] if q>=0 else 0; X,Y,HS,ro=lerp(SX,-6,u),lerp(SY,322,u),lerp(236,250,u),-((0,3,-2,6)[q+4] if -4<=q<0 else 0)-(0 if q<0 else (15,36,64)[q])-2
     gl=0 if down else .22+.15*sin(p*1.7); back_=dict(contrast=.94,bright=.90) if R<3.2 else {}
     contact(S,X-(100 if down else 0),Y-(0 if down else 5),190 if down else 104,16,.55,z=z)
-    if q in(3,4): dust(S,X-120,Y+2,q-3,z)
     S.sprite(STAT,X,Y+(6 if down else 0),h=HS,rot=ro,anchor=(.5,1),z=z,glint=gl,**{**f,**back_})
+    if q in(3,4): dust(S,X-118,Y+66,q-3,z)
     if R<CUT0:      # the snail goes up his front, foot on the gold, pale so that one sees it at once; its weight brings him down, and it rides him to the ground
         c=min(7.2,(p-.5)*1.5); n=math.floor(c); u=n+smooth(c-n); pale=dict(flat=.16,flatcol=(1.,.98,.80),bright=1.42,tint=(1.10,1.04,.86)); sh_=dict(flat=.22,flatcol=(1.,.92,.86),bright=1.35,tint=(1.1,.92,.92)); pose=dm.snail_crawl(p,1.5); sx_,sy_,sr=SX-40-1.2*u,SY-20-18*u,81+(ro+2); fc_='happy'
         if q>=0: k=(.2,.6,1.,1.,1.)[min(4,q)]; a_=math.radians(ro); lx,ly=lerp(-48,30,k),-150; sx_,sy_=X+lx*cos(a_)-ly*sin(a_),Y+lx*sin(a_)+ly*cos(a_)-(20,46,30,0,8)[min(4,q)]*(q<5); sr=(60,34,8,0,0)[min(4,q)]; pose=dm.snail_hide(1. if q<5 else .5 if q<6 else 0.) if q<7 else {}; fc_='shock' if q<3 else 'blink' if q<6 else 'happy'
@@ -221,7 +221,7 @@ def dust(S,x,y,n,z):
     def f(c):
         for x0,r in((-92,17),(-58,24),(-20,18),(24,20),(62,25),(98,16)):
             c.drawCircle(x0,-r*.6,r,skia.Paint(AntiAlias=True,Color=0xFFE2D0A4)); c.drawCircle(x0,-r*.6,r,skia.Paint(AntiAlias=True,Color=0xFF4A3018,Style=skia.Paint.kStroke_Style,StrokeWidth=2.6)); q=skia.Path(); q.addArc(skia.Rect.MakeXYWH(x0-r*.5,-r*1.1,r,r),200,230); c.drawPath(q,skia.Paint(AntiAlias=True,Color=0xFF7A5630,Style=skia.Paint.kStroke_Style,StrokeWidth=2.))
-    S.draw2d(f,key='dust',w=260,h=90,x=x,y=y-(4 if n==0 else 14),z=z+4,sx=1.+.22*n,sy=1.-.25*n)
+    S.draw2d(f,key='dust',w=260,h=90,x=x,y=y,z=z-4,sx=.95+.2*n,sy=.55-.15*n)
 PT=(-110,-10)
 GX,GY,GH=-412,474,392
 HATB=1.875      # the blast that takes his hat off
@@ -466,7 +466,7 @@ def insert(S,R):
     ll=dict(shadow=.42,shadow_blur=16,shadow_off=(10,14),rim=.3)
     ps=add(dangle(R,1.0,1.5),{k_:v_ for k_,v_ in ps.items() if not isinstance(v_,tuple)},{k_:v_ for k_,v_ in ps.items() if isinstance(v_,tuple)})
     H=3130*HEADK; cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2      # the Compass behind the robe, so that its arc does not lie on his chest
-    S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.3) if gold else {}),**ll); cz['z']=z0
+    S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0) if gold else {}),**ll); cz['z']=z0
 FGX,FGY=-300,2650
 # ------------------------------------------------ birds put up by the sun
 def _bird(up):

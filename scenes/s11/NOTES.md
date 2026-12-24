@@ -61,8 +61,14 @@ Made by bake_city.py from pieces already in the film: redhat.png (hat_of_order i
 ## Files
 scene.py (the scene; the small turret in `middle()` hides a seam of the plate) · bake.py (scans to plates; `bake.py NAME`) · bake_city.py (hat, laughing head, hair) · bake_r2.py (24 Dec, 05:24: plaques of the yellow castle painted out, the lady's portrait without crown and ring) · bake_last.py (tower floor without letters, wall front, weathered portraits) · cuts1-4.json (outlines for tools/cut.py) · cpu.py (quick look without the GPU) · _patch.py, _patch2.py, _p3.py to _p8.py (edits already applied, kept as a record: do not run them again) · late.py (old, not needed)
 
+## Still weak after this round (honest)
+- The three laughing women still share one drawing; the men on the tower are still cut at the top edge at 3.9 and their arms tangle at 4.5.
+- The evening still falls in about 0.8 s; the last wide shot (14.75-15.4) keeps the old, crowded composition, because its last frame belongs to s12, too.
+- The seams at the green man's shoulders and waist are still there.
+- The portraits of the king keep the ring behind his head (it is the picture of s06); two of them are new: scribbled on, torn across.
+
 ## State
-24 December, after the critic's round 1 (05:20 on). Before: out/versions/s11_r1/ (with the old pictures in assets/). Length 396 frames, first frame the same, last frame the same but for tiny things in the black.
+24 December, after the critic's round 1 (05:20 on). Before: out/versions/s11_r1/ (with the old pictures in assets/). Length 396 frames, first frame the same, last frame the same but for tiny things in the black. Final of 05:52 (new hands of kit/hands.py). out/handover/s11_first.png and s11_last.png are from it; s11_tail/ is the old one with a new date, because the picture is the same (checked). s12's final of 05:50 was made on the s11 of 05:46, whose last frame differs only in his tiny fist.
 
 MOVED: 7.42 -> 3.88, the golden statue hits the ground (it begins to fall at 3.50)
 MOVED: 11.12/11.25/11.38/11.5/11.62/11.75/12.0 -> 11.88/12.0/12.12/12.25/12.38/12.5, the eyes of the town shut (six claps, not seven), after his order at 11.75

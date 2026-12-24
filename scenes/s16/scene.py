@@ -40,7 +40,7 @@ from kit.hands import fists
 def setup(S):
     d='assets/cut/fool/'; S.fool=Puppet(S,d+'motley'); S.inkf=fists(S,Puppet(S,d+'outline'),'outline'); S.island=S.tex('assets/cut/s16/island_fold.png'); S.ln=S.tex(soft_line(),key='ln')
     S.marE=Puppet(S,'assets/cut/fool/marotte_short')
-    S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img'])
+    S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.tex(d+'motley/h_compass_plain.png')
     # ---- the paint of the solid, as points
     rng=np.random.default_rng(3); V,Q,UV=solid.load(); N=104000; A=V[Q]; e1=A[:,1]-A[:,0]; e2=A[:,3]-A[:,0]; ar=np.linalg.norm(np.cross(e1,e2),axis=1); f=rng.choice(len(Q),N,p=ar/ar.sum()); a,b=rng.random((2,N,1)); B=lambda T:(1-a)*(1-b)*T[f,0]+a*(1-b)*T[f,1]+a*b*T[f,2]+(1-a)*b*T[f,3]
     P=B(A); uv=B(UV[Q]); nr=P/np.linalg.norm(P,axis=1,keepdims=True); m=solid.release_map(); n=m.shape[0]; ix=np.clip((uv[:,0]*(n-1)).astype(int),0,n-1); iy=np.clip(((1-uv[:,1])*(n-1)).astype(int),0,n-1); T=solid.rel_time(m[iy,ix])
@@ -235,6 +235,7 @@ def measure(S,t):
 def ring_place(t):
     th=tl.ry(tl.tilt(t-.3)*tl.D2R*.6); home,dh=tl.project(th@tl.halo_at(tl.HOME)+tl.root(t),t); return th,home,dh,1.02*tl.cam(t)[4]/dh/S_H[0]
 S_H=[1170.]
+LIE,BIG,UP=22.,1.9,.3   # the Compass lies along the ring: upright it reads as a letter A
 def upright(S,xy,s,a=0.):
     w,H=S.hct.size; r=math.radians(a); c,q=math.cos(r)*s,math.sin(r)*s; px,py=w*.42,H*.45; return np.array([[c,-q,xy[0]-(c*px-q*py)],[q,c,xy[1]-(q*px+c*py)],[0,0,1.]])
 def compass(S,t):
@@ -243,7 +244,7 @@ def compass(S,t):
     if s<tl.S1:      # on the open hand, then in the air
         M=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); on=1-tl.ramp(s,tl.LEAVE,tl.LEAVE+.5); S.sprite_m(S.hct,M,glint=.35+.2*(1-on),emit=.08+.10*(1-on),shadow=.45*on,shadow_off=(4,7+22*(1-on)),shadow_blur=6+14*(1-on)); return
     th,home,dh,sh=ring_place(t); F=tl.cam(t)[4]; dt=s-tl.SCL
-    u=1-(1-cl((s-tl.S1)/(tl.SCL-.09-tl.S1)))**2.4; off=0. if dt>=0 else (1-u)*2.55*F/dh+7*F/dh/84.; S.sprite_m(S.hct,upright(S,home+np.array([0,off]),sh*(1+.18*(1-u)),-7*(1-u) if dt<0 else 0.),glint=.6,emit=.14+1.1*math.exp(-max(0,dt)/.28)*(dt>=0))
+    u=1-(1-cl((s-tl.S1)/(tl.SCL-.09-tl.S1)))**2.4; off=0. if dt>=0 else (1-u)*2.55*F/dh+7*F/dh/84.; S.sprite_m(S.hcp,upright(S,home+np.array([0,off-UP*S_H[0]*sh*BIG]),sh*BIG*(1+.18*(1-u)),LIE-7*(1-u) if dt<0 else LIE),glint=.6,emit=.14+1.1*math.exp(-max(0,dt)/.28)*(dt>=0))
     if dt>=0:   # click: the ring closes, light runs round it
         k=math.exp(-dt/.30); g=tl.ramp(dt,0,.18)
         for sg in(-1,1):
@@ -253,7 +254,7 @@ def empty_place(S,t):
     """the gap in the ring has the shape of the Compass: something is missing there"""
     if t<19.7 or late() and not tl.S1<=NOW[0]<tl.SCL: return
     th,home,dh,sh=ring_place(t); o=tl.ramp(t,19.7,20.4); pu=.5+.5*math.sin(tl.tp(t)*3.4-1.2); hi=math.exp(-((t-20.95)/.30)**2)+.5*late()
-    S.sprite_m(S.hct,upright(S,home,sh),flat=1.,flatcol=(.62,.66,.78),opacity=o*(.20+.14*pu+.45*hi)); S.points([home],[230],(.55,.62,.85,o*(.05+.05*pu+.22*hi)),blend='add')
+    S.sprite_m(S.hcp,upright(S,home-np.array([0,UP*S_H[0]*sh*BIG]),sh*BIG,LIE),flat=1.,flatcol=(.62,.66,.78),opacity=o*(.20+.14*pu+.45*hi)); S.points([home],[230],(.55,.62,.85,o*(.05+.05*pu+.22*hi)),blend='add')
 def eye_light(S,t):
     if t<20.3: return
     E=tl.root(t)+tl.ry(tl.tilt(t)*tl.D2R)@(tl.eye_rot(t)@np.array([0,-.90,0])); e,d=tl.project(E,t); F=tl.cam(t)[4]; k=F/d; o=tl.lids(t)*tl.ramp(t,20.35,20.9); S.points([e],[k*3.4],(.80,.86,1.,.045*o),blend='add'); S.points([e],[k*7.5],(.60,.72,1.,.028*o),blend='add')

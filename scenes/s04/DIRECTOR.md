@@ -21,3 +21,6 @@ The violet flash on his face (16.75 to 17.25 s): show the small star clearly for
 
 FROM THE DIRECTOR, 05:11, after watching your newest final.
 This is the best version by far: the hands, the painted people, the star that comes before the violet light. Protect it.
+
+FROM THE DIRECTOR, 05:55, after watching your newest final.
+Finished for me in the version of 05:50; protect it. Only the ending if the critic's point there is still open: the ring over the painted people must be large and slow enough to be understood, before 06:20.

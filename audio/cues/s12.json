@@ -71,6 +71,8 @@
 {"t":17.95,"s":"hold","len":0.72,"max":-48},
 {"t":18.75,"s":"syn:breath","g":-9,"k":{"d":0.65,"seed":1260,"lo":250,"hi":1800,"up":0},"bus":"solo","note":"the emperor's robe slides off by itself","key":"the robe falls"},
 {"t":18.75,"s":"sfx_heavy_cloth_shake","g":-9,"in":39.0,"len":0.7,"a":0.05,"r":0.2,"rate":0.8,"bus":"solo"},
+{"t":19.25,"s":"syn:thud","g":-14,"k":{"f":72,"d":0.22},"bus":"solo","key":"the robe hits the floor"},
+{"t":19.25,"s":"sfx_heavy_cloth_shake","g":-14,"in":42.0,"len":0.22,"a":0.003,"r":0.12,"rate":0.8,"bus":"solo"},
 {"t":19.55,"s":"hold","len":0.4,"max":-48,"note":"and nothing, before the arms open"},
 {"t":20.0,"s":"perc_gong_hit","g":-2,"in":0.2,"hit":0.27,"len":9.5,"a":0.004,"r":4,"rate":0.458,"bus":"music","rev":0.25,"sp":"cosmos","key":"THE FIRST RANK OF ARMS OPENS","note":"THE UNIVERSAL FORM: one gong stroke at half speed, G an octave down","env":[[0,0],[2.5,-3],[9,-9]]},
 {"t":20.0,"s":"syn:sub","g":-6,"k":{"d":5,"f0":60,"f1":36}},

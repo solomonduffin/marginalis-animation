@@ -1710,6 +1710,70 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s11/0546_q_s11.jpg)
 
+**05:47  s07.** The emperor repainted in the cloth of his own playing card: left before, right after
+
+![](s07/0547_s07_before_after_0545.jpg)
+
+**05:48  s05.** s05: final version 10
+
+[watch the clip](s05/0548_final.mp4)
+
+**05:48  s05.** Scene 5: right colours, new hands
+
+![](s05/0548_q_s05.jpg)
+
+**05:48  s05.** The crown close-up redrawn: one arm with a real elbow, two matching hands, cap and crown one shape
+
+![](s05/0548_f_15.25.jpg)
+
+**05:50  s12.** s12: final version 10
+
+[watch the clip](s12/0550_final.mp4)
+
+**05:50  s04.** s04: final version 11
+
+[watch the clip](s04/0550_final.mp4)
+
+**05:51  s12.** Scene 12: the great form with its arms in full colour
+
+![](s12/0551_q_s12.jpg)
+
+**05:51  s18.** s18: final version 9
+
+[watch the clip](s18/0551_final.mp4)
+
+**05:51  film.** Scene 4 new final; scene 16: the upright Compass reads as a letter A
+
+![](film/0551_q2g.jpg)
+
+**05:52  s04.** s04, the last shot: before (left), and after the blind critic: the ring takes the painted child and its colour goes out
+
+![](s04/0552_s04_ending_before_after.jpg)
+
+**05:52  s11.** s11: final version 8
+
+[watch the clip](s11/0552_final.mp4)
+
+**05:52  s18.** Scene 18: the hole is sewn, everyone finds a place in the border
+
+![](s18/0552_q_s18.jpg)
+
+**05:52  s11.** The town besieged: at last his close-up, LOOK AT ME, before the houses shut their eyes
+
+![](s11/0552_s11_F13.1.jpg)
+
+**05:55  s18.** s18: final version 10
+
+[watch the clip](s18/0555_final.mp4)
+
+**05:55  s18.** Scene 18: three creatures lifted out one by one, then all of them
+
+![](s18/0555_q_s18b.jpg)
+
+**05:55  s16.** Scene 16: the Compass stands on the ring instead of reading as a letter A
+
+![](s16/0555_lie3.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

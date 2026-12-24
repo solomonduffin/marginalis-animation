@@ -92,7 +92,7 @@ FS='''#version 430
 //LIB
 in vec3 wp; in vec3 lp; in vec3 wn; in vec3 ln; in vec2 u; flat in vec4 f; in float ao; flat in float size;
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
-uniform float px; uniform vec3 eye; uniform vec3 L; uniform vec3 sun; uniform float ksun; uniform float kkey; uniform sampler2DArray atl; uniform sampler2DShadow shm; uniform mat4 SM; uniform vec3 PL[60]; uniform vec3 inkc; uniform float hatch; uniform float ornk; uniform float shon; uniform float amb;
+uniform float px; uniform vec3 eye; uniform vec3 L; uniform vec3 sun; uniform float ksun; uniform float kkey; uniform sampler2DArray atl; uniform sampler2DShadow shm; uniform mat4 SM; uniform vec3 PL[70]; uniform vec3 inkc; uniform float hatch; uniform float ornk; uniform float shon; uniform float amb;
 float ln1(float h,float P,float sp,float w){ float q=1./(sp*P); float l=log2(q); float f0=exp2(floor(l)); float fr=l-floor(l); float a=h*f0; float d=abs(fract(a+.5)-.5)/f0/P; float d2=abs(fract(a)-.5)/f0/P; float w2=w*smoothstep(.15,.9,fr); return max(smoothstep(w+.55,w-.55,d)*step(.01,w), smoothstep(w2+.55,w2-.55,d2)*smoothstep(.05,.35,w2)); }
 void main(){ vec3 N=normalize(wn); vec3 V=wp-eye; float d=length(V); float P=d*px; int m=int(f.w+.5)*5;
  float sh=1.; if(shon>0.){ vec4 q=SM*vec4(wp+N*.06,1); vec3 s=q.xyz/q.w*.5+.5; if(all(greaterThan(s.xy,vec2(.001)))&&all(lessThan(s.xy,vec2(.999)))){ float a=0.; vec2 e=.7/vec2(textureSize(shm,0)); for(int i=0;i<4;i++) a+=texture(shm,vec3(s.xy+e*vec2(i%2*2-1,i/2*2-1),s.z-.0012)); sh=a*.25; if(f.z>1.5&&f.z<6.5) sh=mix(sh,1.,.62); } }
@@ -174,7 +174,7 @@ in vec2 v; out vec4 o; uniform sampler2D a; void main(){ o=texture(a,v); }'''); 
         s.fb.use(); s.fb.clear(0,0,0,0,depth=1.); p=s.pf
         def u(P,k,v):
             if k in P: P[k]=v
-        p['VP'].write(cam.vp().astype('f4').T.tobytes()); u(p,'SM',tuple(SM.T.ravel())); u(p,'px',1/cam.foc); u(p,'eye',tuple(cam.eye)); u(p,'L',tuple(L)); u(p,'sun',tuple(sun)); u(p,'ksun',ksun); u(p,'kkey',kkey); u(p,'amb',amb); u(p,'hatch',hatch); u(p,'ornk',ornk); u(p,'inkc',tuple(ink)); u(p,'shon',1. if shadow else 0.); q=np.zeros((60,3),'f4'); a=np.array(pal,'f4').reshape(-1,3); q[:len(a)]=a; p['PL'].write(q.tobytes()); s.atl.use(4); u(p,'atl',4); s.sd.use(5); u(p,'shm',5)
+        p['VP'].write(cam.vp().astype('f4').T.tobytes()); u(p,'SM',tuple(SM.T.ravel())); u(p,'px',1/cam.foc); u(p,'eye',tuple(cam.eye)); u(p,'L',tuple(L)); u(p,'sun',tuple(sun)); u(p,'ksun',ksun); u(p,'kkey',kkey); u(p,'amb',amb); u(p,'hatch',hatch); u(p,'ornk',ornk); u(p,'inkc',tuple(ink)); u(p,'shon',1. if shadow else 0.); q=np.zeros((70,3),'f4'); a=np.array(pal,'f4').reshape(-1,3); q[:len(a)]=a; p['PL'].write(q.tobytes()); s.atl.use(4); u(p,'atl',4); s.sd.use(5); u(p,'shm',5)
         for (it,bo),b in zip(items,B): p['bones'].write(b); it[0].render(moderngl.TRIANGLES)
         if cl is not None and len(cl):
             p=s.pc; b=g.buffer(np.asarray(cl,'f4').tobytes()); va=g.vertex_array(p,[(S._quad,'2f','uv'),(b,'3f 4f 2f/i','pos','inf','inf2')]); p['VP'].write(cam.vp().astype('f4').T.tobytes()); p['asp'].write(s.casp.tobytes()); q=np.zeros((16,3),'f4'); a=np.array(cpal,'f4').reshape(-1,3); q[:len(a)]=a; p['CP'].write(q.tobytes()); s.ctex.use(4); p['ctex']=4; va.render(moderngl.TRIANGLE_STRIP,instances=len(cl)); va.release(); b.release()

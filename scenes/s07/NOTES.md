@@ -10,7 +10,9 @@ Old version: out/versions/s07_r1_0518/ (s07_r1 was already taken by the version 
 - **The fall goes in steps** with a quarter of the blur: throne to 17.1, cloud 17.35 to 17.5, trumpeters 17.75 to 18.0 (the Marotte's screaming face comes close, 1300 high), carriers 18.2 to 18.4, wheel 18.52 to 18.7. The streaks come up as torn strips from 18.60 and are full at 18.80. First and last frame unchanged (contract with s08).
 - After the hand opens the stick stands one beat in clear air, sinks upright, tips slowly, then spins; it no longer swings back to his cuff.
 - Gone: the dark patches on the wall beside the robe and the braces without posts at 10.5; the row of white dots at 3.0; the blue veiled woman among the courtiers (now a bearded pilgrim); the pale notch under his chin.
-- Not done: stretcher group, repeated carriers and trumpeters, the round clouds, tub in the air at 7.75, one snail per storey, tower width, the man with the moon.
+- The red cloud banks step back (flatter, darker); the man with the tub has his hands on its rim; the snail of storey 3 sits higher, so two are hardly ever in one frame; the thin ring behind the head of the tub passenger is erased (basketman_r2.png).
+- Not done: stretcher group (rear bearers without legs), repeated carriers and trumpeters, hands of the ladder man, the shape of the round clouds, tower width, the man with the moon; the gold line still ends behind the robe; why he wakes at 12.875 is still only the cock's head and a blink.
+- Checked on the final of 05:45 (456 frames, 19.0 s): first frame identical to the old video; last frame the same picture (stick, streaks, colour; only the paper grain lies differently). out/handover/s07_last.png exported again.
 
 **Event times are the same** (SN 15.375, hand opens 16.375, slips 16.5). Only the storeys of the fall moved, see the last lines of this file.
 

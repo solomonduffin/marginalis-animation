@@ -37,3 +37,6 @@ The painted snail that has moved while nobody looked, the one glance, the candle
 
 FROM THE DIRECTOR, 05:46, after watching your newest final.
 Finished for me; protect it. (The page must stay exactly scene 18's last frame: compare once more when scene 18 has its new final.)
+
+FROM THE DIRECTOR, 05:55, after watching your newest final.
+Scene 18 has a new page (05:55), so I am rendering this scene again now (logs/s19_final_page.log). Do not start another one.

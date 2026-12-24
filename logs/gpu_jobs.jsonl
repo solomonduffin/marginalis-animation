@@ -995,3 +995,26 @@
 {"at": "05:45:48", "label": "s07 final", "wait": 568.6, "run": 17.9, "setup": 4.8}
 {"at": "05:46:10", "label": "s11 final", "wait": 553.7, "run": 21.9, "setup": 2.8}
 {"at": "05:46:14", "label": "s04_e2 frames", "wait": 200.0, "run": 3.6, "setup": 2.6}
+{"at": "05:48:19", "label": "s05 final", "wait": 344.7, "run": 124.6, "setup": 4.7}
+{"at": "05:50:31", "label": "s12 final", "wait": 344.9, "run": 131.9, "setup": 9.4}
+{"at": "05:50:47", "label": "s04 final", "wait": 431.8, "run": 15.8, "setup": 2.0}
+{"at": "05:51:45", "label": "s18 final", "wait": 415.5, "run": 58.2, "setup": 7.3}
+{"at": "05:51:48", "label": "s04 frames", "wait": 25.6, "run": 3.1, "setup": 2.0}
+{"at": "05:51:59", "label": "s14_r2 frames", "wait": 15.2, "run": 10.9, "setup": 8.6}
+{"at": "05:52:19", "label": "s11 final", "wait": 263.6, "run": 20.0, "setup": 2.6}
+{"at": "05:52:26", "label": "s18_r2f frames", "wait": 6.7, "run": 7.1, "setup": 5.7}
+{"at": "05:52:34", "label": "s16_lie35 frames", "wait": 0.0, "run": 3.7, "setup": 3.0}
+{"at": "05:52:39", "label": "s16_lie75 frames", "wait": 0.0, "run": 3.4, "setup": 2.6}
+{"at": "05:52:43", "label": "s11 frames", "wait": 2.3, "run": 4.7, "setup": 2.8}
+{"at": "05:52:47", "label": "s16_lie115 frames", "wait": 2.8, "run": 3.2, "setup": 2.5}
+{"at": "05:52:53", "label": "s16_lie215 frames", "wait": 0.0, "run": 3.3, "setup": 2.4}
+{"at": "05:53:23", "label": "s16_lie frames", "wait": 0.0, "run": 4.9, "setup": 2.2}
+{"at": "05:53:48", "label": "s14_r2 frames", "wait": 0.0, "run": 10.1, "setup": 7.9}
+{"at": "05:54:09", "label": "s09_try frames", "wait": 0.0, "run": 10.3}
+{"at": "05:54:12", "label": "s16_p22u0 frames", "wait": 9.0, "run": 3.0, "setup": 2.3}
+{"at": "05:55:07", "label": "s18 final", "wait": 1.2, "run": 55.1, "setup": 5.7}
+{"at": "05:55:10", "label": "s16_p22u.3 frames", "wait": 53.5, "run": 2.9, "setup": 2.3}
+{"at": "05:55:18", "label": "s09_try frames", "wait": 50.2, "run": 8.0}
+{"at": "05:55:21", "label": "s16_p45u0 frames", "wait": 6.0, "run": 2.8, "setup": 2.2}
+{"at": "05:55:30", "label": "s14_r2 frames", "wait": 42.5, "run": 8.9, "setup": 7.5}
+{"at": "05:55:49", "label": "s14_r2 frames", "wait": 0.0, "run": 13.3, "setup": 8.2}

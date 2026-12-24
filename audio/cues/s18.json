@@ -135,5 +135,5 @@
 {"t":25.5,"s":"syn:sniff","g":-8,"k":{"seed":3},"pan":-0.2,"key":"HE SMELLS THE DAISY"},
 {"t":26.75,"s":"syn:breath","g":-17,"k":{"d":0.7,"seed":1890,"up":0},"pan":-0.2,"note":"and breathes out"},
 {"t":26.8,"s":"sfx_fire_kindling","g":-20,"in":5,"len":3.8,"a":1.6,"r":0.6,"bus":"amb","rev":0.12,"sp":"room","note":"the desk again: the candle"},
-{"t":29.3,"s":"syn:ringtone","g":-21,"k":{"d":4,"f":1176,"beat":1.3},"a":0.55,"r":0.7,"len":1.45,"bus":"music","pan":0.25,"note":"the pinhole; it goes on in s19"}
+{"t":29.43,"s":"syn:ringtone","g":-21,"k":{"d":4,"f":1176,"beat":1.3},"a":0.5,"r":0.7,"len":1.32,"bus":"music","pan":0.25,"note":"the pinhole; it goes on in s19"}
 ]

@@ -11,10 +11,14 @@ shield=K(x=-140,hx=-18,hy=32,lean=-27,head=4,crest=-30,fL=(66,-8),fR=(-50,8),tL=
 half=pose(shield,x=-132,hx=-14,hy=40,lean=-4,head=8,crest=30,fL=(56,-2),tL=8,hL=(44,-262),hR=(-104,-158),sk=-18,c1=-58,c2=-76,cl=56)
 sag=pose(shield,hy=44,lean=-14,head=10,crest=10,fL=(52,0),tL=4,hL=(12,-296),hR=(-108,-140),sk=-6,ls=.88,c1=-30,c2=-46,cl=54)
 drag=K(x=-42,hx=18,hy=46,lean=-57,head=11,crest=34,fL=(124,2),fR=(160,-50),tL=30,tR=-18,hL=(-79,-238),hR=(-88,-200),eL=1.,eR=1.,sk=66,fw=.26,ls=.88,c1=78,c2=101,cl=-34)
+blown=pose(shield,x=-134,lean=-36,hx=-26,head=-4,crest=-40,hL=(-14,-316),fL=(76,-26),tL=40,c1=-88,c2=-112)
+turn=K(x=-100,hx=2,hy=30,lean=-20,head=8,crest=22,fL=(52,-10),fR=(-34,4),tL=14,tR=0,hL=(-60,-250),hR=(-66,-236),eL=1.,eR=1.,sk=8,fw=.22,ls=.90,c1=6,c2=18,cl=-14)                    # the passing pose: he swings the Compass over and stabs it into the floor
 reach=pose(drag,x=-59,hx=-6,hy=34,lean=-34,head=8,crest=6,fL=(40,2),fR=(74,-2),tL=8,tR=10,sk=30,c1=38,c2=60)                    # the passing pose: he has turned and got hold of it, the cape begins to fill
+land=K(x=-74,hx=2,hy=78,lean=-8,head=26,crest=30,fL=(48,3),fR=(-38,5),tL=0,tR=0,hL=(-79,-150),hR=(-88,-170),eL=1.,eR=1.,sk=4,fw=.30,ls=.70,c1=16,c2=30,cl=-24)                          # he comes down on both feet, deep in the knees, both hands on the Compass
+pluck=K(x=-92,hx=2,hy=30,lean=-12,head=6,crest=6,fL=(36,3),fR=(-32,5),tL=0,tR=0,hL=(-79,-200),hR=(-88,-210),eL=1.,eR=1.,sk=2,fw=.16,ls=.90,c1=4,c2=12,cl=-20)
 kneel=K(x=-104,hx=-4,hy=66,lean=24,head=12,crest=8,fL=(44,2),fR=(-62,6),tL=0,tR=-20,hL=(58,-70),hR=(-70,-124),eL=1.,eR=1.,sk=-4,fw=.22,ls=.80,c1=-20,c2=-34,cl=-62,gf=.74,op=12)
 rise=K(x=-104,hx=-2,hy=24,lean=9,head=-2,crest=2,fL=(28,2),fR=(-34,4),tL=0,tR=0,hL=(44,-118),hR=(-56,-138),eL=-1.,eR=1.,sk=0,fw=.10,ls=.93,c1=-10,c2=-20,cl=-55,gf=.82,op=10)
-stare=K(x=-104,hx=0,hy=3,lean=-3,head=-20,crest=-8,fL=(17,2),fR=(-15,3),tL=0,tR=0,hL=(42,-141),hR=(-46,-150),eL=-1.,eR=1.,sk=2,fw=.02,ls=1.,c1=-9,c2=-16,cl=-50,gf=.86,op=9)
+stare=K(x=-104,hx=0,hy=5,lean=-3,head=-20,crest=-8,fL=(27,1),fR=(-19,4),tL=0,tR=0,hL=(42,-141),hR=(-46,-150),eL=-1.,eR=1.,sk=2,fw=.02,ls=1.,c1=-9,c2=-16,cl=-50,gf=.86,op=9)
 # ---------------------------------------------- the great circle (his left hand is on the Compass: hL comes from there)
 proud=K(x=-104,hx=0,hy=0,lean=2,head=-6,crest=0,fL=(24,2),fR=(-28,4),tL=0,tR=0,hR=(-34,-176),eR=1.,eL=1.,sk=-13,fw=.12,ls=1.,c1=-57,c2=-80)
 dip=pose(proud,hx=8,hy=30,lean=13,head=10,crest=16,hR=(-60,-140),sk=-8,ls=.93)
@@ -29,22 +33,26 @@ swell=pose(push,x=-80,hx=-4,hy=-3,lean=-17,head=-24,crest=-20,fL=(28,2),fR=(-34,
 def tear_act(p):
     """17.0 bent over the hole, 17.375 thrown back, the arm between face and light; 18.75 the light has his cape, he hangs on; 20.375 it lets go; 21.25 he stands and stares. Returns pose, kind, face, swap, wind"""
     W=dict(eyes='wide',brows='wild',mouth='o')          # the gold goes out of his eyes: they are his own again
-    if p<17.25: return wob(p,crouch,.5),'carry','shock',W,.3
-    if p<17.375: return half,'carry','shock',W,.9
-    if p<17.5: return pose(shield,lean=-34,hx=-26,head=-4,crest=-40,hL=(-14,-316),fL=(72,-22),tL=40),'carry','shock',W,1.
-    if p<18.25: return wob(p,shield,1.),'carry','shock',W,1.
-    if p<18.5: return wob(p,sag,.6),'carry','shock',W,.6
+    if p<17.125: return blown,'carry','shock',W,1.
+    if p<17.375: return wob(p,shield,1.3),'carry','shock',W,1.
+    if p<17.5: return pose(blown,x=-142),'carry','shock',W,1.          # the second blow: the rips are over the parapet
+    if p<18.25: return wob(p,pose(shield,x=-146),1.),'carry','shock',W,1.
+    if p<18.375: return wob(p,sag,.6),'carry','shock',W,.6
+    if p<18.5: return pose(turn,px=-168.,py=-64.),'hang','shock',W,.7
     if p<18.75: return reach,'hang','shock',W,.9
-    if p<20.375:                                     # three pulls (18.75, 19.25, 19.75): each time he slips a little nearer to the light
-        n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+6*n,px=-209.+6*n,cl=drag['cl']+.6*n)
-        if u<.12: q=pose(q,x=q['x']+8,lean=q['lean']-7,fR=(172,-74),hy=q['hy']-8,sk=q['sk']+12,crest=48)
+    if p<20.375:                                     # three pulls (18.75, 19.25, 19.75): each time he slips nearer to the light and the Compass leans further; at the third his right hand is torn off
+        n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+13*n,px=-209.+8*n,cl=drag['cl']-2.5*n,lean=drag['lean']-3*n)
+        if n==2: q=pose(q,loose=True,hR=(118,-268) if u<.24 else (104,-250),head=q['head']+4)
+        if u<.12: q=pose(q,x=q['x']+10,lean=q['lean']-7,fR=(172,-74),hy=q['hy']-8,sk=q['sk']+12,crest=48)
         return wob(p,q,1.),'hang','shock',dict(W,eyes='wide' if n!=1 else 'tight'),1.2
-    if p<20.5: return pose(reach,x=reach['x']+14,px=-199.,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
-    if p<20.625: return wob(p,kneel,.4),'carry','worry',dict(eyes='wide',brows='sad',mouth='wobble'),.25
-    if p<20.75: return mix(kneel,rise,.35),'carry','worry',dict(eyes='wide',brows='sad',mouth='flat'),.2
+    if p<20.5: return pose(reach,x=-52,px=-193.,cl=-32,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
+    if p<20.625: return pose(land,px=-186.),'hang','worry',dict(eyes='closed',brows='sad',mouth='wobble'),.25
+    if p<20.75: return pose(land,px=-186.,hy=70,head=16,ls=.74),'hang','worry',dict(eyes='wide',brows='sad',mouth='flat'),.2
+    if p<20.875: return pose(pluck,px=-178.,py=-26.),'hang','worry',dict(eyes='wide',brows='up',mouth='flat'),.2          # he pulls it out
     if p<21.125: return rise,'carry','wonder',dict(eyes='wide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
     if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
-    return pose(stare,head=stare['head']-(3 if p>21.7 else 0),c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat'),.25
+    u=0. if p<21.5 else .45 if p<21.625 else .8 if p<21.75 else 1.; w=dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat')          # his free hand rises, open, towards the light
+    return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+66*u,-141-62*u-14*math.sin(u*3.14)),eL=-1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
 def circle_act(p,c=None):
     """the great circle. c: angle of the drawing point (radians) while he draws. Returns pose, face, swap, part of the leg he holds"""
     if p<3.75: return proud,'power',None,.60
@@ -73,7 +81,7 @@ def wob(p,q,a):
 def compassM(S,point,lean,sc,open_=24,gl=.6):
     """the Compass seen from its other side (arc to the left)"""
     s=Wd.CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s; a=Wd.HA+r; hx,hy=point[0]-L*math.cos(a),point[1]+L*math.sin(a); f=dict(gild=.35,glint=gl,shadow=.45,shadow_off=(4,7),shadow_blur=6); ab=a+math.pi-math.radians(open_); aB=math.atan2(2502,862)
-    S.sprite(S.c_B,hx,hy,scale=s,rot=-math.degrees(ab-aB),flip=True,anchor=(78/955,-52/2460),**f); S.sprite(S.c_A,point[0],point[1],scale=s,rot=-lean,flip=True,anchor=(16/2058,2575/2583),**f); S.sprite(S.c_J,hx,hy,scale=s,rot=-lean,flip=True,anchor=(.512,.471),**f)
+    S.sprite(S.c_B,hx,hy,scale=s,rot=-math.degrees(ab-aB),flip=True,anchor=(78/955,-52/2460),**f); S.sprite(Wd.legA(S,open_),point[0],point[1],scale=s*2,rot=-lean,flip=True,anchor=(16/2058,2575/2583),**f); S.sprite(S.c_J,hx,hy,scale=s,rot=-lean,flip=True,anchor=(.512,.471),**f)
     return lambda k:(point[0]+(hx-point[0])*k,point[1]+(hy-point[1])*k)
 def play(S,t,q,y=114.,kind='carry',**kw):
     """carry: the Compass in his right hand; hang: he hangs on to it with both hands, it sticks in the floor at his left (facing left)"""
@@ -83,9 +91,9 @@ def play(S,t,q,y=114.,kind='carry',**kw):
         hold=('front',lambda f: compassM(S,(f['R'][0]+gf*L*math.cos(a),f['R'][1]-gf*L*math.sin(a)),q['cl'],.72,open_=q.get('op',10))); return Ac.actor(S,t,x,y,dict(q,gR=20.),gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),**kw)
     if kind=='carry':
         hold=('front',lambda f: Kg.held(S,t,f['R'],q['cl'],f=q.get('gf',.70),sc=.72,open_=q.get('op',20))); return Ac.actor(S,t,x,y,dict(q,gR=q['cl']),gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),**kw)
-    pt=(q.get('px',-209.),y-6.); on={}
+    pt=(q.get('px',-209.),y-6.+q.get('py',0.)); on={}
     hold=('front',lambda f: compassM(S,pt,q['cl'],.86,open_=19)); a=Wd.HA+math.radians(q['cl']); L=math.hypot(855,2523)*Wd.CS*.86; on=lambda k:(pt[0]-L*k*math.cos(a)-x,pt[1]+L*k*math.sin(a)-y)
-    return Ac.actor(S,t,x,y,dict(q,hL=on(.77),hR=on(1.0),gL=10,gR=14,sR=(-190,-40)),flip=False,gripL=True,gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
+    lo=bool(q.get('loose')); return Ac.actor(S,t,x,y,dict(q,hL=on(.86 if lo else .77),gL=10,**(dict(sR=(-60,-10)) if lo else dict(hR=on(1.0),gR=14,sR=(-190,-40)))),flip=False,gripL=True,gripR=not lo,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
 def show(S,t,n,x,y,**kw):
     q=dict(globals()[n]); dx=x-q['x']; sw=dict(eyes='wide')
     if n in('proud','dip','up','stab','draw_','look','nope','push','swell','press'):

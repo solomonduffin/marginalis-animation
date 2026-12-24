@@ -51,7 +51,10 @@ def atlas():
     from ink3d import Atlas
     if not os.path.exists(OUT): build()
     z=np.load(OUT); a=Atlas()
-    for l,g,s in zip(z['L'],z['G'],z['A']): a.add(str(g),l,float(s))
+    L=list(z['L']); half=lambda l:np.concatenate([cv2.resize(l,(N,N//2),interpolation=cv2.INTER_AREA)]*2); wide=lambda l,n:np.concatenate([cv2.resize(l,(N//n+1,N),interpolation=cv2.INTER_AREA)]*n,1)[:,:N]
+    # no writing in this film: walls with Egyptian signs or rows of letters wear leaves, knots and dancers instead (same shapes, so nothing else moves)
+    for i,l in {0:L[13],1:L[13],7:L[5],15:L[9],21:half(L[25]),22:L[17],20:L[19],24:L[16],31:wide(L[18],3),32:wide(L[16],4),36:wide(L[17],2)}.items(): L[i]=np.ascontiguousarray(l)
+    for l,g,s in zip(L,z['G'],z['A']): a.add(str(g),l,float(s))
     return a
 if __name__=='__main__':
     build(); z=np.load(OUT); L=z['L'][:,::-1]; c=9; r=(len(L)+c-1)//c; S=np.full((r*210,c*210),90,'u1')

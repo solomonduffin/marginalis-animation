@@ -102,7 +102,8 @@ MOVED: picture cuts (no sound needed) at 18.5 and 20.0
 **Clocks.** Up to 20.0 as before. From 20.0 the vine, the painting-in and the acted arrivals run D = 1.0 s ahead (`S.tv`), people's loops, valley and scene 19's foot of the page run on film time - 2 as before (so the cut to s19 fits).
 **The border is one design now.** `layout.py`: one family of leaves (list OUT = what is no longer used: scissor edges, grey smears), 18 big curls, no pen squiggles, gold only near a stem; `vines()` paints the foliage one step quieter than the people. `pagecast.py`: only those who climbed out of the hole, one to a curl, plus the gold sun, the little angel (now top right, far from the gong spirit), the snail knight and two birds; three curls hold only a flower. The plan is kept in assets/cut/s18/vine_*.pkl.
 **The seam** (`pucker`, `Pull`): when the thread is pulled tight the seam also gets shorter from the top, so it ends below the golden line. Its foot is one round loop that runs on as the vine; the green end of the vine slips under that loop.
-**The pinhole** of scene 19 is not there before its light (29.3 s).
+**The pinhole** of scene 19 is not there before its light (29.47 s), so nothing black is ever seen at the seam.
+**Hands**: the new closed hands (kit.hands.fists) from the first move at 0.125 on; for the three frames before it the old ones stand (`S.hands`), because scene 17's final of 05:37 still ends on them. When s17 has the new ones: use `S.hands[1]` always.
 **Table**: scene 19's own (`Margin.desk`).
 **Leaves**: assets/cut/s18/atlas18.png (leafedge.py) is the page kit's atlas with the straight scissor edges worn into a painted outline; only `vines()` uses it.
 **Scene 19 must be rendered again after this one**: it draws this page live (border, seam, people), otherwise the page changes at the cut.
@@ -118,4 +119,4 @@ MOVED: 21.875/22.0/22.125 -> 20.875/21.0/21.125 giant's steps; 22.25 -> 21.25 ju
 MOVED: 22.6 -> 21.6 the ring closes, chord; 22.85-23.85 -> 21.85-22.85 three hops of the Marotte
 MOVED: 22.6-25.1 -> 21.6-24.1 paint (broad strokes from 22.0). The hat-and-beam joke stays at 24.0-24.75 and is now seen on the finished picture
 MOVED: 25.0-25.9 -> 24.5-25.375 flesh (gold flakes); 25.75 -> 25.375 draws back; 25.9-26.15 -> 25.5-25.75 the sniff; 27.0 -> 26.75 breath out
-MOVED: 27.45-29.1 -> 26.7-28.1 camera goes back; 28.1-29.3 the finished page, still; 27.7 -> 29.3 the pinhole opens, its light and thin tone 29.4-29.95
+MOVED: 27.45-29.1 -> 26.7-28.1 camera goes back; 28.1-29.4 the finished page, still; 27.7 -> 29.45 the pinhole opens as a point of gold light, full at 29.95, thin tone with it

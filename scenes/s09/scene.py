@@ -3,7 +3,7 @@ from kit import *
 from kit.page import *
 import numpy as np, math, sys, os, skia
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac
+import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac, star as St
 DUR=23.0
 TM,TT=12.6,16.95                                                # cut to the macro, cut to the tearing page
 WIDE=.452
@@ -36,7 +36,7 @@ def small_ring(S,t):
     S.draw2d(lambda c:(c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(.30,.12,.02,.75),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,AntiAlias=True)),c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(1.,.78,.30,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=3.,AntiAlias=True))),key=('small',n),w=300,h=110,x=C[0],y=C[1],emit=1.1*(1-.75*smooth(prog(t,6.0,7.2)))+1.6*math.exp(-abs(t-SM1)*9),opacity=1.)
 def sweep(t): u=prog(t,7.35,12.0); return 360*(.42*u+.58*u*u*(3-2*u))
 def view(t):
-    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(10.9,WIDE,ease_out)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(10.9,80)]); return 0.,y,z
+    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(11.7,WIDE,ease_out),(12.06,WIDE),(12.6,.985,smoother)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(11.7,80),(12.06,80),(12.6,-4,smoother)]); return 0.,y,z
 def glow_at(S,x,y,r,col,a=1.,z=0): S.points([[x,y]],r*2,(*[c*a for c in col],a),z=z,blend='add')
 def star(S,t,P,k):
     """the drawing point burns as a cut gold star with engraved rays, not as a soft ball"""
@@ -123,7 +123,7 @@ def shot2(S,t):
 def peek(S,t,p,li,tx,ty):
     rec=p>=16.375
     x=keys(p,[(15.2,-1250),(15.375,-860),(15.5,-860),(15.75,-500,ease_out),(15.875,-520)]) if not rec else keys(p,[(16.375,-560),(16.5,-760,ease_out),(16.75,-900)]); y=keys(p,[(15.2,-250),(15.375,-150),(15.5,-150),(15.75,40),(15.875,26)]) if not rec else keys(p,[(16.375,-20),(16.5,-150),(16.75,-190)])
-    ro=keys(p,[(15.2,16),(15.75,31),(15.875,29)]) if not rec else 6; h=4000.; s=h/3130.; f=pick(p,[(0,'wonder'),(16.375,'shock')]); hd=('armL','foreL','handL','tasA'); sw=dict(eyes='goldwide',brows='up' if p<16.375 else 'wild',mouth='flat' if p<15.875 else 'o') if not rec else dict(eyes='goldwide',brows='wild',mouth='o')
+    ro=keys(p,[(15.2,16),(15.75,31),(15.875,29)]) if not rec else 6; h=4000.; s=h/3130.; f=pick(p,[(0,'wonder'),(16.375,'shock')]); hd=('armL','foreL','handL','tasA'); sw=dict(eyes='goldwide',brows='up' if p<16.375 else 'wild',mouth='flat' if p<15.875 else 'o') if not rec else dict(eyes='wide',brows='wild',mouth='o')
     if abs(p-15.875)<.01: sw['eyes']='closed'
     # the head pivot is at the neck: place the puppet so that the face lands at (x,y)
     r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny); pose=dict(crest=keys(p,[(15.2,-28),(15.375,26),(15.625,10),(15.875,16)]) if not rec else -30,head=6 if not rec else -8,earL=0,earR=0)
@@ -134,7 +134,7 @@ def peek(S,t,p,li,tx,ty):
         with S.group(mask=g['tex'],blend='add'): S.shader('uniform vec2 h; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float r=length(q); vec3 c=mix(vec3(.50,.26,1.),vec3(.10,.8,1.),smoothstep(.3,.9,.5+.5*sin(r*.012-T*6.))); c=mix(c,vec3(1.,.25,.7),smoothstep(.4,1.,.5+.5*sin(r*.007+T*4.))); return vec4(c*k*exp(-r/420.)*1.25,1.); }',dict(h=(tx,ty),k=li))
 # ------------------------------------------------ shot 3: the page tears
 def tear_state(t):          # first the peel, then the flames, then the leaves; every flap is open at 20.2, the open hole is held until 22.2
-    j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
+    j=np.arange(Te.NJ); st0=TT+np.array([.50,.34,.10,-.17,-.11,.14,.38,.56]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
     return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.4,TT+4.)),amb=.86-.44*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.44*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.28,22.80)),pow=keys(t,[(TT,.80),(18.8,.80),(19.7,1.04),(22.2,1.0),(22.7,1.35)]),rr=keys(t,[(TT,470.),(20.4,540.),(22.15,600.),(22.8,2600.,ease_in)]),halo=keys(t,[(TT,0.),(18.2,0.),(19.0,.45),(20.6,.62),(21.4,.90)]))
 from scipy.interpolate import PchipInterpolator as _P
 _Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,18.72,19.10,19.45,20.30,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.49,.90,1.27,1.38,1.32,1.42,1.56,2.7]))
@@ -158,21 +158,23 @@ def shot3(S,t):
         Wd.ring(S,np.array(C),1000.,0,360,6.2,.50,1.)
     sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); cam=(cx,cy,z,shake); st['hc']=(-128.-cx,-62.-cy)
     S.camera(cx,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
-    S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake
+    S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake; St.throw(S,t,cam); lb=St.light(t)
     if t<18.1: Wd.ring(S,np.array(C),1000.,0,360,6.2,1.,1-smooth(prog(t,17.3,18.05)),col=(1.50,.86,.27))          # his own line still burns until the paper gives way along it
     # what stands on the tower stays in front of the light
-    k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.46*k; S.tear.add_rays(S,.05+.17*k); S.camera(cx,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
-    S.loose.fly(S,tl,fl,u,dark=.42*k,clear=(-40.,-60.,330.,260.) if t>18.6 else None,rib=1-smooth(prog(t,19.9,20.45)))
-    hl=st['r0']; S.points([[C[0],C[1]]],[[hl*3.0,hl*1.0]],(.8,.68,1.05,1.),blend='add') if a>0 else None
+    k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.46*k; S.tear.add_rays(S,.05+.17*k); S.camera(cx,cy,0,z); S.shake=shake; 
+    with S.group(keep=True) as gb: Wd.tower(S,12.7,0,d*(1-.30*lb),'back',0.,shaft=False,inner=max(.85*k,.75*lb))
+    S.layer(gb); St.floor(S,t,cam,gb); St.beam(S,t,cam)
+    S.loose.fly(S,tl,fl,u,dark=.42*k,clear=(-40.,-60.,330.,260.) if t>18.6 else None,rib=1-smooth(prog(t,19.35,20.3)))
+    S.points([[C[0],C[1]]],[[330.,110.]],(.26,.17,.32,1.),blend='add')
     q,kind,fa,sw,wi=acts.tear_act(p); x=q['x']; g_=1-.5*smooth(prog(t,19.,20.6)); Wd.contact(S,x+10,113,210,30,.42*g_)
     for f_ in 'LR':
         if q['f'+f_][1]>-12: Wd.contact(S,x+q['f'+f_][0],115+min(q['f'+f_][1],3),50,11,.62*g_)
     if 18.75<=p<20.3 and (p-18.75)%.5<.3:             # his heel scrapes over the floor
         g=np.random.default_rng(int(p*8)).random((22,4)); S.points(np.stack([x+q['fL'][0]-10-90*g[:,0],118-26*g[:,1]**2],1),3+6*g[:,2],(.80,.66,.55,.7))
-    lt=smooth(prog(t,TT,TT+.5)); up=smooth(prog(t,18.7,19.8)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=1-.10*k
-    acts.play(S,t,q,114.,kind,face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*lt,shade=.30+.50*k,hot=(1.35,.72,1.30),cool=(.40,.30,.60))
+    lt=1.; up=smooth(prog(t,18.7,19.8)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=(1-.10*k)*(1-.50*lb)
+    acts.play(S,t,q,114.,kind,face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+1.1*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
     with S.group(keep=True) as gt: Wd.tower(S,12.7,0,d,'front')
-    for sx_ in ((1.,.1),(-1.,.1)): S.shader(Ac.INK,dict(g=gt['tex'],px=(1/S.RW,1/S.RH),Ld=sx_,w=2.1*S.ss*max(1.,z),lit=1.25*k,sh=.45*k,hot=(1.35,.55,1.15) if sx_[0]>0 else (.40,.85,1.35),cool=(.62,.46,.74),inkc=(.075,.035,.05),mul=(1.,1.,1.)),opacity=1. if sx_[0]>0 else .5)
+    St.front(S,gt,cam,max(.92*k,.80*lb))
     S.tear.add_rays(S,0.,.45*st['flood'])
     S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
 def draw(S,t):

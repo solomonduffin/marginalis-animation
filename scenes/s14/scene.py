@@ -10,7 +10,7 @@ import clock
 DUR=18.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
-PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('000000','000000','000000','000000','000000')]*3+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5)]
+PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('4a2c20','96683e','d2a56c','e6c48e','eed09c'),hx('4a1e08','9a5a14','cf8a1a','eeae22','f4bd34'),hx('2a0a08','6a180e','98261a','b02f1c','b8341e')]+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5),hx(*['5a3322']*5),hx(*['f1e2ba']*5)]
 CPAL=[hx('ffe9b4','f9bd62','dd7a30','4a2a20'),hx('f6a94c','d9672a','9c3420','43201a'),hx('9fc0a8','4c8f8a','1f5558','32291f'),hx('ffeec4','ffd48a','ee9e48','5a3426')]
 BROWN=(.150,.072,.048)                                     # the ink of this print: dark brown, not black
 FADE=dict(paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017))        # old paper: the same grain as the painted scenes, colours a little faded
@@ -65,8 +65,6 @@ def draw_old(S,t):
     for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*SHUT)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
-    if t>=CUT1-1e-6 and t<18.2:      # the ring stays on his finger, also from far away
-        BN_=next(M for m_,M in reversed(g['W']) if m_ is d['look'])[20]; S.camera(0,0,0,1.); c_=g['cam']; close.ring(S,lambda P_:np.array(close.scr(c_,P_)),BN_,-.56,.115,.20,14.,t,.8)
     old=1.-ecl; S.post.update(bloom=.30,paper=.30+.25*old,sat=1.-.05*old,contrast=1.-.03*old,lift=tuple(x*old for x in FADE['lift']),vig=.30,grain=.018,sharpen=.10)
 def world(S,t):
     """everything that is built, at one moment: camera, models with their joints, clouds, light"""
@@ -98,7 +96,7 @@ def world(S,t):
     # one calm bank of cloud behind the Fool's tower, always: he must be found at once
     cu=sm(t,2.4,5.0); cz=21.; w_=8.4+1.6*j; k_=2; top=1.35+2.75*j-12.*(1-cu)-9.*sm(rt,17.9,20.2); bx_=-2.85-1.75*j
     if rt<CUT1: zp,_,cx_,cy_=near(rt); dep=cz-cam.eye[2]; far_=float(ks(t,[(.5,17.),(5.2,0.)])); w_=(8.4-1.5*j)*dep/(dep+far_)/float(ks(t,[(.7,1.5),(4.8,1.)])); q_=cam.unproj((-164.-cx_)*zp+6-85*j,(32.-cy_+560.*(1-sm(t,1.9,4.6))+230.*(1-sm(t,1.2,3.4)))*zp-128+10*(zp-1),dep); bx_=q_[0]; top=q_[1]          # it comes into the picture together with his tower and stays behind him while the lens comes nearer
-    c=np.concatenate([c,np.array([(bx_,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,1,.44,.20)],'f4')])
+    c=np.concatenate([c,np.array([(bx_,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,3,.44,-.22)],'f4')])
     ec2=sm(rt,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
     return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=.82,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(rt,19.6,20.8)))
@@ -133,7 +131,7 @@ def look(S,d,cam,rt,add):
     if reach>.02:                                                                      # put the real fingertip where it belongs
         for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
-    for m_ in d['nailw'][:1]: add(m_,P)                                 # his long nail; after the close shot it keeps the two scratches of the Compass
+    for m_ in d['nailw'][:1 if rt<CUT1 else 2]: add(m_,P)                                 # his long nail; after the close shot it wears the little gold circle, right where it touches the tower
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):

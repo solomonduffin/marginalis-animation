@@ -151,7 +151,7 @@ def foolact(p):
         L=PC.L; q=dict(b['pose']); q.update(SIT); q.update(armR=-30+10*L(p,2),foreR=-30+14*L(p,2,.05),torso=1.5*L(p,1),neck=(pick(p%4,[(0,-7),(1.5,5),(2.75,-3)]),0,6)); u=p%4; e=pick(u,[(0,'left'),(.75,'happy'),(1.5,'right'),(2.625,'closed'),(2.75,'happy')]); br='up'; m=pick(u,[(0,'smile'),(.75,'laugh'),(2.0,'smile'),(2.75,'laugh')]); c=1.+.05*L(p,1)
     d=PC.L(p,1,.1) if p>11.2 else math.sin(p*5); q['earL']=-10+6*d; q['earR']=14-6*d; q['root']=root; return q,dict(eyes=e,brows=br,mouth=m),c,lag,root
 def drawfool(S,t,p,fx):
-    q,sw,c,lag,_=foolact(p); r=step(S.r)
+    S.N.F.p=S.hands[int(p>=GO)]; q,sw,c,lag,_=foolact(p); r=step(S.r)
     if r>=11.0:          # he follows the golden line round the empty middle, then gathers himself
         q['neck']=pick(r,[(0,(3,0,6)),(11.125,(9,2,2)),(11.75,(4,0,4)),(11.875,(-6,0,14))]); q['torso']=pick(r,[(0,0),(11.125,3),(11.875,-12)]); q['root']=pick(r,[(0,(0,0,0)),(11.875,(0,0,14))]); sw=dict(eyes=pick(r,[(0,'left'),(11.25,'up'),(11.5,'right'),(11.75,'up'),(11.875,'down')]),brows='up',mouth=pick(r,[(0,'smile'),(11.25,'o'),(11.75,'smile')])); c=pick(r,[(0,1.),(11.25,1.2),(11.875,.8)])
     S.pt_=t; T=handto(p,r); give=T is not None
@@ -268,7 +268,8 @@ def heave(p): return pick(p,[(0,.25),(HEAVE[0],1.),(HEAVE[0]+.25,.4),(HEAVE[1],1
 def dm_hop(k,p): return PC.dm.hop(p,2.) if k in('rabbitA','rabbitB','cock') else dict(legL=14*math.sin(p*25),legR=-14*math.sin(p*25),armL=-20,tail=14*math.sin(p*20),wingL=10,head=-5)
 # ================================================================
 def setup(S):
-    N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); realarms(S,P); f.p={('sit','col'):P,('sit','line'):P}; f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
+    N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); realarms(S,P); f.p={('sit','col'):P,('sit','line'):P}; from kit.hands import fists; P2=Puppet(S,A+'sit_col'); realarms(S,P2); fists(S,P2); S.hands={0:f.p,1:{('sit','col'):P2,('sit','line'):P2}}          # the new closed hands (director, 05:25) from the first move on; before it s17's last picture stands
+    f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
     N.W=s17.World(S); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
     S.C=Pull(S,Closing(N.W.con)); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); S.pen=S.tex('assets/cut/s18/pen.png'); q='assets/plates/s18/vellum_healed.png'; S.plain=S.tex(q) if os.path.exists(q) else S.N.W.plate
 def realarms(S,P):
@@ -300,7 +301,7 @@ def skin(S,t,c,fig=None):
     S.shader(SKIN,u)
 def draw(S,t):
     """t: film time; the vine, the arrivals and everything after them run on warp(t)"""
-    c=camera(S,t); S.r=t; S.k=grow(warp(step(t)),True); S.tv=warp(t); t=t-2. if t>=CUT2 else S.tv; p=step(t); S.cl=closing(t); S.puck=pucker(t); S.pin=smooth(prog(t,27.25,27.5)) if t>=WOB+2 else 1.; N=S.N; V=S.V; C=S.cast
+    c=camera(S,t); S.r=t; S.k=grow(warp(step(t)),True); S.tv=warp(t); t=t-2. if t>=CUT2 else S.tv; p=step(t); S.cl=closing(t); S.puck=pucker(t); S.pin=smooth(prog(t,27.47,27.7)) if t>=WOB+2 else 1.; N=S.N; V=S.V; C=S.cast
     a=smooth(prog(t,9.,13.)); S.post.update(paper=lerp(.55,.18,a),vig=.35,bloom=lerp(.35,.55,a),expo=1.,sat=1.,contrast=1.)
     if t>=4.5: pagecam(S,c); S.sprite(S.wood,0,80,w=5200,shadow=0) if t<23.5 else S.mg.desk(1.); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30)
     if t<WOB+2: opening(S,t,p,c)
@@ -330,7 +331,7 @@ def opening(S,t,p,c):
     if 7.5<=p<HOLD[1]: S.sprite_m('assets/cut/fool/motley/foreR_open.png',S.handM,edge=.85,**fx)          # his hand lies ON the seam
     pagecam(S,c); drawcrowd(S,t,p,[k for k,t0,_ in CROWD if p>=t0 and not inhole(k,p) and k in hand])
     # the thread between the seam, the Fool's hands and the Marotte
-    wcam(S,c); F_=N.F; h1=F_.p['sit','col'].point(M,'handL',84,112); h2=F_.p['sit','col'].point(M,'handR',80,112); w=10.5
+    wcam(S,c); F_=N.F; P_=F_.p['sit','col']; h1,h2=(P_.point(M,n,*(o if p<GO else P_.parts[n]['pivot'])) for n,o in(('handL',(84,112)),('handR',(80,112)))); w=10.5
     if p<GO: taut(S,t17,N.M.point(N.mM,'coil',122,150),h1,h2)
     elif p<RUN-.2 or p<WOB: 
         if mar is not None and p<WOB: pagecam(S,c); S.mm=drawmar(S,t,p,mar); carry(S,p); a=S.N.M.point(S.mm,'coil',122,150); a=((a[0]-HX)/F,(a[1]-HY)/F); wcam(S,c); loose(S,t,p,a,h1,h2,e,w)

@@ -46,3 +46,6 @@ The closed seam, the vine filling the frame, the gold man who becomes blue again
 
 FROM THE DIRECTOR, 05:25, new for every scene with him.
 NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest drawing of the lead. There is a new closed hand now: four fingers and a thumb round the shaft, in his own skin and ink. After loading a puppet: `from kit.hands import fists` and `S.fool=fists(S,Puppet(S,...))` (outline puppet: `fists(S,P,'outline')`). What he holds stays in the middle of the fist. Points in the pixels of the old picture, such as (78,106), are now `P.parts['handR']['pivot']`. Use it in every shot where his fist is larger than about 40 pixels; look at one full frame of each such shot before the final. An arm or fist of your own that is better stays.
+
+FROM THE DIRECTOR, 05:55, after watching your newest final.
+One by one, then all of them: exactly right, and the seam ends below the golden line. Finished for me; protect it. Any further final of this scene means scene 19 must render again right after it: say so in your report, and do not touch the last frame. (I am rendering scene 19 now.)

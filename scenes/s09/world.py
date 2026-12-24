@@ -38,11 +38,12 @@ def city(S,t,dy=0,dim=1.):
     S.sprite(S.w_city_r,545,760+dy*.55,w=900,anchor=(.5,1),z=0,shadow=.5,shadow_off=(0,-8),shadow_blur=26,**f)
 def wall(S,cx,cy,Aw,Bw,h,v0,v1,front=True,dim=1.,tint=(1,1,1),n=48,**k):
     u=np.linspace(0,1,n); q=2*u-1; x=.42*q+.58*np.sin(q*math.pi/2); yb=Bw*np.sqrt(np.clip(1-(x*.97)**2,0,1))*(1 if front else -1); top=cy+yb-h; P=np.stack([np.stack([cx+x*Aw,top+h*j/3.*1.],-1) for j in range(4)],0); uv=np.stack([np.stack([u,np.full(n,v0+(v1-v0)*j/3.)],-1) for j in range(4)],0); sh=(.56+.44*np.sqrt(np.clip(1-(q+.25)**2/1.7,0,1)))*dim; S.mesh(S.w_crown,P,uv=uv,shade=np.repeat(sh[None],4,0),tint=tint,**k)
-def tower(S,t,dy=0,dim=1.,part='back',frot=0.,shaft=True):
-    x,y=CP; y+=dy; T=(1.0,.86,.66)
+def tower(S,t,dy=0,dim=1.,part='back',frot=0.,shaft=True,inner=0.):
+    """inner 0..1: the inner walls look into the light of the hole"""
+    x,y=CP; y+=dy; T=(1.0,.86,.66); I=tuple(a*(1-inner)+b*inner for a,b in zip(T,(1.12,.74,1.10)))
     if part=='back':
         if shaft: S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.84*dim,.70*dim,.52*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
-        wall(S,x,y+15,266,80,58,.45,.95,False,.34*dim,T); wall(S,x,y-6,268,78,62,0.,.30,False,.52*dim,T)          # dark masonry closes the gaps between the battlements
+        wall(S,x,y+15,266,80,58,.45,.95,False,(.34+.52*inner)*dim,I); wall(S,x,y-6,268,78,62,0.,.30,False,(.52+.62*inner)*dim,I)          # dark masonry closes the gaps between the battlements
         ell(S.w_dark,S,x,y+6,277,94,0,n=12); wall(S,x,y+66,252,74,62,.45,.95,True,.42*dim,T)
         ell(S.w_d_floor,S,x,y,252,74,frot,tint=(.98*dim,.86*dim,.72*dim))
     else:
@@ -62,6 +63,14 @@ def fool(S,t,x,y,h=340,pose=None,face='power',flip=True,wind=1.,dim=(1,1,1),seed
     return S.fool.draw(x,y,h,t=t,pose=add(dangle(t,1.+1.2*wind,1.5),pose or {}),face=face,flip=flip,show=show,seed=seed,swap=swap,rot=rot,squash=squash,shadow=.5,shadow_off=(5,8),shadow_blur=9,rim=.35,tint=dim,parts_fx=dict(robe=dict(wave=(26*w,760,-p*12,1),wave_pin='top'),eyes=dict(emit=eyes),crown=dict(glint=.5)),**k)
 # ------------------------------------------------ the compass
 CS=.112; HA=math.atan2(-2523,855)                                   # leg A: from its point up to the hinge
+def legA(S,open_):
+    """leg A with its arc cut where it has passed through leg B: open_ = angle between the legs. Half size (draw with twice the scale)"""
+    import cv2
+    k=int(round(open_/2.)*2) if 6<=open_<=66 else 0 if open_<200 else 0; key=f'legA{k}'
+    if not hasattr(S,'legs_'): S.legs_={}
+    if key not in S.legs_:
+        a=cv2.imread('assets/cut/fool/compass/legA.png',-1); a=cv2.cvtColor(a,cv2.COLOR_BGRA2RGBA); H,W_=a.shape[:2]; yy,xx=np.mgrid[0:H,0:W_].astype(np.float32); dx,dy=xx-871.,yy-52.; r=np.hypot(dx,dy); an=np.degrees(np.arctan2(dx*2523+dy*855,-dx*855+dy*2523)); cut=np.clip((k+2.2-an)*np.maximum(r,1)*.0175+.5,0,1) if k else np.clip((4.2-an)*np.maximum(r,1)*.0175+.5,0,1); al=np.where(r>420,cut,1.); a[...,3]=(a[...,3]*al).astype(np.uint8); f=a.astype(np.float32); f[...,:3]*=f[...,3:]/255; f=cv2.resize(f,(W_//2,H//2),interpolation=cv2.INTER_AREA); f[...,:3]/=np.maximum(f[...,3:]/255,1e-3); S.legs_[key]=S.tex(np.ascontiguousarray(f.clip(0,255).astype(np.uint8)),key=key)
+    return S.legs_[key]
 def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=0.,shadow=.45,part='AB'):
     """point: where leg A stands. pen: (x,y) that leg B reaches for (a rod slides out as far as needed). open_: angle between the legs if there is no pen."""
     s=CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s; hx,hy=point[0]+L*math.cos(HA+r),point[1]-lift+L*math.sin(HA+r); f=dict(gild=.35,glint=gl,shadow=shadow,shadow_off=(5+lift*.3,8+lift*.6),shadow_blur=7+lift*.1,z=z)
@@ -74,7 +83,7 @@ def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=
         S.sprite(S.c_B,pen[0],pen[1],scale=s,rot=math.degrees(ab-aB),anchor=(940/955,2448/2460),crop=(0,.78,1,1),**f)
     if 'B' in part: S.sprite(S.c_B,hx,hy,scale=s*(1. if D==0 or D>LB else D/LB),rot=math.degrees(ab-aB),anchor=(78/955,-52/2460),**f)
     if 'A' not in part: return hx,hy
-    S.sprite(S.c_A,point[0],point[1]-lift,scale=s,rot=lean,anchor=(16/2058,2575/2583),**f)
+    S.sprite(legA(S,(math.degrees(HA+r+math.pi-ab)+180)%360-180),point[0],point[1]-lift,scale=s*2,rot=lean,anchor=(16/2058,2575/2583),**f)
     S.sprite(S.c_J,hx,hy,scale=s,rot=lean+math.degrees(ab)*.3,anchor=(.512,.471),**f); return hx,hy
 def rod(S,a,b,w,shadow=.4):
     a,b=np.array(a),np.array(b); L=np.hypot(*(b-a)); 
