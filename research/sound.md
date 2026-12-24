@@ -1,13 +1,13 @@
 # Sound: catalogue and cue sheet
 
-131 recordings are in `audio/raw/` (not in git): 113 cleared for the film, 18 `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. The timed cue list is `research/sound_cues.json`: film start and end, file, in-point, gain, fades. Every excerpt in it was cut and measured; none is silent or too short.
+133 recordings are in `audio/raw/` (not in git): 115 cleared for the film, 18 `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. The timed cue list is `research/sound_cues.json`: film start and end, file, in-point, gain, fades. Every excerpt in it was cut and measured; none is silent or too short.
 
 **How this was checked.** I cannot hear. Every file was decoded and measured with ffmpeg (EBU R128), tagged by an audio classifier (AST, AudioSet), and the main ones were viewed as spectrograms (`research/sheets/sound_spec1` to `5.jpg`). That confirms what is playing, not whether it is beautiful. A person must listen before anything is locked.
 
 ## Read first
 1. **Licences.** The film is CC BY-NC-SA 4.0, so plain BY-SA recordings are `refonly` (rows marked **SA** below: listen, do not use). Every cue uses public domain, CC0, BY, BY-NC or BY-NC-SA. All BY sources need a credit; names are in the log.
 2. **Freesound is on hold.** Eleven previews were fetched before I saw that freesound.org's robots.txt refuses automated agents. I stopped. They are logged as `refonly`, and no cue uses them. The licences (CC BY 4.0, CC0, BY-NC) are fine, and Kyster's medieval band is worth having: a person can download the originals from the logged pages, then switch `use` to `film`.
-3. **Commons is pending.** 14 chosen files, all licence-safe, are listed in `research/sound_pending.jsonl`. Commons was rate-limiting us and asked for a 10 minute pause. Later, when no other job is using Commons, run `python tools/fetch_audio.py --list research/sound_pending.jsonl`. It stops itself when told to wait and skips what is done. Most wanted: `sfx_growing_plants_squelch` (squeezed sponge: the snail, and vines growing), `bell_sleigh` and `bell_tiny_jingles` (cap bells), `vox_dies_irae`.
+3. **Commons is pending.** 12 more licence-safe files wait in `research/sound_pending.jsonl`; Commons keeps asking for 10 minute pauses. When no other job is using Commons, run `python tools/fetch_audio.py --list research/sound_pending.jsonl` and repeat until it prints no STOP. Finished items are skipped. Most wanted: `bell_tiny_jingles`, `bell_15cm_strikes`, `vox_dies_irae`, `vox_santa_maria_strela` (the Fool theme, sung alone).
 4. **Field recordings of players** carry the recordist's licence. Only the hurdy-gurdy page also states the player's permission. "Public domain (uploader mark)" means the uploader declared it.
 5. **Voices.** The old USC effects tapes often start with a spoken slate. Seconds to avoid are in each log entry's `notes`.
 
@@ -55,6 +55,7 @@ In and out are seconds in the file. Scenes in the last column.
 | Need | File and best part |
 |---|---|
 | Book | sfx_wood_creaks_light 6-20, sfx_heavy_leather_wood 7-9.2, sfx_pages_turning 0.9-7.5, sfx_large_wood_set_down hits at 7.08, 11.04 |
+| Fool and snail | bell_sleigh 0-6.5 (cap bells, raise about 20 dB); sfx_growing_plants_squelch 26-30 and 41-46 (wet crackle: vines, and the snail when pitched down) |
 | Rip | sfx_paper_rips 7.4-7.9 and 9.6-10.3. Only two short rips: layer with synthesis |
 | Paper land | sfx_heavy_cloth_shake 30-90, sfx_paper_heavy_crumple, sfx_sheet_movement 3-7 |
 | Building | sfx_chisel_mallet (even strokes, good for a rhythm), sfx_tools_on_stone 2-11, sfx_hammer_nails 15-40, sfx_blacksmith_anvil, sfx_wood_pulley 19-32, sfx_stone_on_stone |
@@ -96,8 +97,8 @@ Times are from the treatment (6:20). The edit now runs 6:26, so shift them to ma
 
 ## Make in code
 - **The Marotte's bell.** It must be ours, one sound, always the same: 4 to 6 decaying partials near 2.1, 4.4, 5.7 and 7.9 kHz, 0.6 s, plus a wooden tick. No tiny solo bell I could fetch was clean enough.
-- **Cap bells.** Random grains of the same partials, driven by the Fool's motion.
-- **Snail.** Filtered noise with quick downward resonances, until the sponge recording arrives.
+- **Cap bells.** Grains of `bell_sleigh`, triggered by the Fool's motion.
+- **Snail.** Filtered noise with quick downward resonances, over grains of the sponge recording. That recording alone crackles more than it squelches.
 - **The perfect circle.** Rubbed-glass glide that closes into a pure fifth, G and D. Wobbly version in 17.
 - **Geometer and the 24 fps intrusions.** Additive sines on whole-number ratios, dry, no attack noise. Point, wave, surface: one sine, then a series, then a dense spectrum.
 - **Choir cluster for 12.** Granular freeze of `vox_dufay_ave_regina`, stacked by semitones. No open cluster recording was found.
