@@ -16,9 +16,9 @@ def page():
     m=cv2.resize(G(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),2.),(PW,PH)); pores=(a/m); r=r*pores**-.25; r=1+(r-1)*np.where(r<1,.50,.62)
     mid=cv2.resize(G(cv2.resize(r,None,fx=.125,fy=.125,interpolation=cv2.INTER_AREA),9),(PW,PH)); r=r/mid**.72; r=r.mean(-1,keepdims=True)*.75+r*.25
     b=rd('vellum_ljs225_endleaf')[430:5420,560:3780]; b=cv2.rotate(b,cv2.ROTATE_90_CLOCKWISE).astype(np.float32); b=cv2.resize(b,(PW//4,PH//4),interpolation=cv2.INTER_AREA); b=G(b,5); b=b/np.median(b,axis=(0,1)); b=cv2.resize(b,(PW,PH),interpolation=cv2.INTER_CUBIC)
-    col=np.array([234,222,194.],np.float32); im=col*r*(1+(b-1)*.42)
+    col=np.array([240,226,195.],np.float32); im=col*r*(1+(b-1)*.34)
     # hair follicles in patches, as on the hair side of a real skin
-    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**(w*.8)
+    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**(w*.30)
     # toning towards the edges, where thumbs have been
     yy,xx=np.mgrid[0:PH,0:PW].astype(np.float32); d=np.minimum(np.minimum(xx,PW-1-xx),np.minimum(yy,PH-1-yy)); n1=noise(PH,PW,90,7); n2=noise(PH,PW,18,8); e=np.exp(-np.maximum(d+n1*34,0)/150.)*.16+np.exp(-np.maximum(d+n2*7+n1*8,0)/26.)*.22; im*=1-e[...,None]*np.array([.60,.78,1.08],np.float32)
     # faint ruling: a frame for the picture and its lines, brown lead, almost gone; pricked at the edge

@@ -70,15 +70,17 @@ def _ribbons(S,tex,rib,scale=1.,z=0,opacity=1.,tint=(1,1,1),blend='over',off=(0,
 # ---------------------------------------------------------------- the growing border
 ST=dict(
  acanthus=dict(stem=('green','blue'),w=15.,wave=1.30,amp=.19,big=[('big',1.)],mid=[('leaf',1.),('flower',1.1),('bud',.7)],small=[('berry',1.),('flower',.8),('leaf',.6)],s=(.62,.30),fill='dot',turn=1.22),
- ivy=dict(stem=('ivypink','ivyblue'),w=8.5,wave=1.15,amp=.17,big=[],mid=[],small=[],s=(.60,.44),fill='bell',turn=1.42))
+ ivy=dict(stem=('ivypink','ivyblue'),w=7.6,wave=1.15,amp=.17,big=[],mid=[],small=[],s=(.60,.40),fill='bell',turn=1.42))
 class Vine:
     """v=Vine(S,path,width=460,seed=1,style='acanthus'); v.draw(k). k 0..1 grows it: stem, scrolls, leaves, flowers, gold, squiggles. v.perches: where creatures may sit.
     path: points in stage units (or page units, then draw with x,y,scale). clip=(x0,y0,x1,y1) keep inside. avoid=[(x0,y0,x1,y1)] keep out. rooms: every n-th scroll keeps an empty middle for a creature (0 = never)."""
-    def __init__(self,S,path,width=460.,seed=1,style='acanthus',clip=None,avoid=(),rooms=2,stemw=None,dense=1.,start=0.,leafs=1.):
+    def __init__(self,S,path,width=460.,seed=1,style='acanthus',clip=None,avoid=(),rooms=2,stemw=None,dense=1.,leafs=1.,fill=False):
         self.S=S; self.P=_P(S); K=ST[style]; self.style=style; R=np.random.default_rng(seed); w=width; C=resample(path,6.); self.path=C; T,N=_norm(C); k=9; N=np.stack([np.convolve(np.pad(N[:,i],k,'edge'),np.ones(2*k+1)/(2*k+1),'valid') for i in(0,1)],1); N/=np.hypot(*N.T)[:,None]
         s=np.arange(len(C))*6.; L=s[-1]; n=max(1,round(L/(K['wave']*w/2))); lam2=L/n; sg0=1 if R.random()<.5 else -1; am=K['amp']*w*np.interp(s,np.arange(n+1)*lam2,R.uniform(.86,1.12,n+1)); env=np.clip(s/(lam2*.5),0,1); stem=C+N*(sg0*am*env*np.sin(np.pi*s/lam2))[:,None]; self.stem=stem; self.g=s; ST_,SN=_norm(stem)
-        q=4.; pad=w*.62; lo=C.min(0)-pad; hi=C.max(0)+pad; gw,gh=int((hi[0]-lo[0])/q)+2,int((hi[1]-lo[1])/q)+2; M=np.zeros((gh,gw),np.uint8); px=lambda p:np.int32(np.round((np.asarray(p,float)-lo)/q))
-        cv2.polylines(M,[px(C)],False,255,int(w/q),cv2.LINE_AA); M=(M>127).astype(np.uint8)
+        q=4.; pad=w*.62; lo=C.min(0)-pad; hi=C.max(0)+pad
+        if clip and fill: lo=np.minimum(lo,np.array(clip[:2])-20.); hi=np.maximum(hi,np.array(clip[2:])+20.)
+        gw,gh=int((hi[0]-lo[0])/q)+2,int((hi[1]-lo[1])/q)+2; M=np.zeros((gh,gw),np.uint8); px=lambda p:np.int32(np.round((np.asarray(p,float)-lo)/q))
+        cv2.polylines(M,[px(C)],False,255,int(w/q),cv2.LINE_AA); M=(M>127).astype(np.uint8) if not (fill and clip) else np.ones_like(M)
         if clip: a,b=px(clip[:2]),px(clip[2:]); m=np.zeros_like(M); m[max(a[1],0):max(b[1],0),max(a[0],0):max(b[0],0)]=1; M&=m
         for v in avoid: a,b=np.maximum(px(v[:2]),0),np.maximum(px(v[2:]),0); M[a[1]:b[1],a[0]:b[0]]=0
         occ=1-M; sw=stemw or K['w']; rib=[]; self.perches=[]; ends=[]
@@ -96,7 +98,7 @@ class Vine:
             ribbon(pts,gg,sw*.56,sw*.30,tex(j+1),0); room=rooms and j%rooms==rooms-1; ends.append((pts,gg,room,c,r1)); inner=np.hypot(*(pts-c).T)[len(pts)//3:].mean()
             if room: cv2.circle(occ,tuple(int(v) for v in px(c)),int(inner*.80/q),1,-1); low=c+np.array([0,inner*.92]); self.perches.append(dict(kind='scroll',x=float(low[0]),y=float(low[1]),cx=float(c[0]),cy=float(c[1]),r=float(inner*.85),rot=0.,g=float(gg[-1])))
         items=[]; I=self.P['items']; by={}
-        for nm,it in I.items(): by.setdefault(it['kind'],[]).append(nm); it['name']=nm
+        for nm,it in I.items(): by.setdefault(it['kind'],[]).append(nm)
         at=np.asarray(Image.open(os.path.join(ROOT,A,'atlas.png')).getchannel('A')) if 'mask' not in self.P else None
         if at is not None: self.P['mask']={nm:cv2.resize(at[it['box'][1]:it['box'][1]+it['box'][3],it['box'][0]:it['box'][0]+it['box'][2]],None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA) for nm,it in I.items()}
         used={}
@@ -122,7 +124,7 @@ class Vine:
         if style=='acanthus':
             for pts,gg,room,c,rr in ends:                      # the heart of each scroll
                 a=math.atan2(*(pts[-1]-pts[-4])[::-1]); 
-                if not room: attach(pts[-1],gg[-1],a,[('flower',1.),('berry',.4),('leaf',.7)],.80*z,.30*z,7,(0,-.4,.4,.9,-.9),.10,1)
+                if not room: attach(pts[-1],gg[-1],a,[('flower',1.),('leaf',.8)],.56*z,.26*z,7,(0,-.4,.4,.9,-.9),.10,1)
                 else: attach(pts[-1],gg[-1],a+math.pi*.15,[('bud',1.),('leaf',.5)],.34*z,.16*z,5,(0,.5,-.5,1.,-1.),.5,1)
             for ph in(0,1):                                      # great curling leaves from the stem, then smaller ones from the scrolls
                 src=[(stem,s,1.)]+[(p,g,.8) for p,g,_,_,_ in ends]
@@ -130,7 +132,7 @@ class Vine:
                     T2,N2=_norm(pts); st=(130 if ph==0 else 74)*z**.6*(1 if f==1. else .8); i=int(R.uniform(.2,.7)*st/6)
                     while i<len(pts)-6:
                         for side in(1,-1):
-                            t=T2[i]*math.cos(.85)+N2[i]*side*math.sin(.85); attach(pts[i],gg[i],math.atan2(t[1],t[0]),([('big',1.),('leaf',.8)] if ph==0 else [('leaf',1.),('flower',.7),('berry',.5),('bud',.6)]),(.66 if ph==0 else .52)*z*f,(.36 if ph==0 else .24)*z,6,(0,-.35,.35,.7),.035)
+                            t=T2[i]*math.cos(.85)+N2[i]*side*math.sin(.85); attach(pts[i],gg[i],math.atan2(t[1],t[0]),([('big',1.),('leaf',.8)] if ph==0 else [('leaf',1.),('flower',.7),('berry',.5),('bud',.6)]),(.62 if ph==0 else .46)*z*f,(.36 if ph==0 else .24)*z,6,(0,-.35,.35,.7),.035)
                         i+=int(st*R.uniform(.8,1.25)/6)
             dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5); tries=0
             while tries<int(160*dense):                         # berries and flowers on their own stalks where room is left
@@ -150,20 +152,20 @@ class Vine:
             for pts,gg,f in src:
                 T2,N2=_norm(pts); i=int(18*z); side=1
                 while i<len(pts)-2:
-                    ln=R.uniform(20,34)*z; t=T2[i]*.62+N2[i]*side*.78; e=pts[i]+t*ln+T2[i]*-6*0; h=pts[i]+T2[i]*ln*.45+N2[i]*side*ln*.18; st=resample([pts[i],h,e],4.); a=math.atan2(*(st[-1]-st[-3])[::-1]); c=col[j%len(col)]; nm=attach(st[-1],gg[i]+ln,a,[(c,1.)],K['s'][0]*z*1.35,K['s'][1]*z*1.05,4,(0,-.4,.4),.10,1); j+=1
+                    ln=R.uniform(20,34)*z; t=T2[i]*.62+N2[i]*side*.78; e=pts[i]+t*ln+T2[i]*-6*0; h=pts[i]+T2[i]*ln*.45+N2[i]*side*ln*.18; st=resample([pts[i],h,e],4.); a=math.atan2(*(st[-1]-st[-3])[::-1]); c=col[j%len(col)]; nm=attach(st[-1],gg[i]+ln,a,[(c,1.)],K['s'][0]*z,K['s'][1]*z,6,(0,-.35,.35),.07,1); j+=1
                     ribbon(st if nm else st[:max(3,len(st)*2//3)],gg[i]+np.arange(len(st if nm else st[:max(3,len(st)*2//3)]))*4.,sw*.40,sw*.30,rib[0]['tex'] if f==1. else 'ivypink',0)
                     k_=min(len(pts)-1,i+int(23*z/6)); t=T2[k_]*.70+N2[k_]*side*.71; st=resample([pts[k_],pts[k_]+T2[k_]*8*z+N2[k_]*side*3*z,pts[k_]+t*20*z],4.); ribbon(st,gg[k_]+np.arange(len(st))*4.,sw*.40,sw*.32,'ivypink',0); side*=-1; i+=int(R.uniform(40,52)*z/6)
                 nm=attach(pts[-1],gg[-1],math.atan2(*(pts[-1]-pts[-3])[::-1]),[('ivy_red',1.),('ivy_gold',1.)],.95*z,.6*z,4,(0,.5,-.5,1.),.12,1)
             dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5)
             for _ in range(int(140*dense)):                     # gold filigree with little bell flowers
                 y,x=np.unravel_index(int(dt.argmax()),dt.shape); r=dt[y,x]*q
-                if r<20*z: break
-                c=lo+np.array([x,y])*q; d=np.hypot(*(allp-c).T); p0=allp[int(np.argmin(d))]; g0=allg[int(np.argmin(d))]; dn=(c-p0)/max(1e-6,np.hypot(*(c-p0))); n2=np.array([-dn[1],dn[0]]); sd=1 if R.random()<.5 else -1; e=c+dn*r*.25; a=e-dn*min(r*1.7,95*z)-n2*sd*r*.55; st=resample([a,a+(e-a)*.35+n2*sd*r*.42,a+(e-a)*.75-n2*sd*r*.12,e],5.); gg=g0+60+np.arange(len(st))*4.; T2,N2=_norm(st); ribbon(st,gg,2.1*z,1.6*z,'gold',0); attach(st[-1],gg[-1],math.atan2(*(st[-1]-st[-3])[::-1]),[('bell',1.)],.62*z,.4*z,5,(0,.4,-.4),.9,1)
+                if r<25*z: break
+                c=lo+np.array([x,y])*q; d=np.hypot(*(allp-c).T); p0=allp[int(np.argmin(d))]; g0=allg[int(np.argmin(d))]; dn=(c-p0)/max(1e-6,np.hypot(*(c-p0))); n2=np.array([-dn[1],dn[0]]); sd=1 if R.random()<.5 else -1; e=c+dn*r*.25; a=e-dn*min(r*1.7,95*z)-n2*sd*r*.55; st=resample([a,a+(e-a)*.35+n2*sd*r*.42,a+(e-a)*.75-n2*sd*r*.12,e],5.); gg=g0+60+np.arange(len(st))*4.; T2,N2=_norm(st); ribbon(st,gg,2.1*z,1.6*z,'gold',0); attach(st[-1],gg[-1],math.atan2(*(st[-1]-st[-3])[::-1]),[('bell',1.)],.50*z,.34*z,6,(0,.5,-.5,1.,-1.),.12,1)
                 for i in range(3,len(st)-2,max(3,int(17*z/5))): s2=1 if (i//3)%2 else -1; tw=resample([st[i],st[i]+T2[i]*7*z+N2[i]*s2*4*z,st[i]+T2[i]*9*z+N2[i]*s2*12*z],3.); ribbon(tw,gg[i]+np.arange(len(tw))*4,1.7*z,1.2*z,'gold',0)
                 cv2.circle(occ,(int(x),int(y)),int(r*.82/q),1,-1); dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5)
         if K['fill']=='dot':                                     # gold with ink rays on hair-thin stalks, then squiggles and rings
-            dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5); f=z*.52
-            for rmin,rmax,kind,cnt in((17*z,25*z,'dot',900),(8.6*z,17*z,'squig',2600)):
+            dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5); f=z*.44
+            for rmin,rmax,kind,cnt in((14.5*z,22*z,'dot',1300),(7.2*z,14*z,'squig',4200)):
                 ys,xs=np.where(dt*q>rmin); o=R.permutation(len(ys))
                 cntr=0
                 for i in o:
@@ -171,7 +173,7 @@ class Vine:
                     if r<rmin: continue
                     c=lo+(np.array([x,y])+R.uniform(-.4,.4,2))*q; a=R.uniform(0,6.283); nm=by[kind][int(R.integers(len(by[kind])))]; it=I[nm]; h=max(it['box'][2:]); sc=min(f*(1.02 if kind=='dot' else 1.05),2.1*r/h); d=np.hypot(*(allp-c).T); k_=int(np.argmin(d)); g=allg[k_]+d[k_]*.8+R.uniform(40,190)
                     items.append((_row(it,c[0],c[1],a,sc,False,1.,R.uniform(.95,1.06),R.random()),g,c[0],c[1],2)); rad=int((h*sc*.5+(5.5 if kind=='dot' else 3.6)*z)/q)+1
-                    if kind=='dot' and R.random()<.55:           # a hair stalk with a curl
+                    if kind=='dot' and R.random()<.75:           # a hair stalk with a curl
                         t=R.uniform(0,6.283); e=c+np.array([math.cos(t),math.sin(t)])*h*sc*.45; b=np.array([math.cos(t+.8),math.sin(t+.8)]); st=resample([e,e+(e-c)*.7+b*4*z,e+(e-c)*.9+b*15*z,e+(e-c)*.5+b*20*z],3.); q2=px(st[-1]); 
                         if 0<=q2[0]<gw and 0<=q2[1]<gh and not occ[q2[1],q2[0]]: rib.append(dict(p=st,g=g+np.arange(len(st))*3.,w=np.linspace(1.9*z,1.2*z,len(st)),tex='ink',v=R.random(),l=0)); cv2.polylines(occ,[px(st)],False,1,3)
                     y0,x0=max(0,y-40),max(0,x-40); yy,xx=np.ogrid[y0:min(gh,y+41),x0:min(gw,x+41)]; D=np.hypot(yy-y,xx-x)-rad; V=dt[y0:y0+D.shape[0],x0:x0+D.shape[1]]; np.minimum(V,np.maximum(D,0),out=V,casting='unsafe'); cntr+=1
@@ -220,24 +222,31 @@ class Vine:
 def vine(S,path,k=1.,seed=1,width=460.,style='acanthus',x=0,y=0,scale=1.,z=0,glint=.55,shadow=0.,opacity=1.,suck=None,**build):
     """Draw (and on first use lay out) a border vine along path at growth k 0..1. Returns the Vine: use v.perches, v.perch(i,x,y,scale), v.tip(k). build: clip, avoid, rooms, dense, leafs, stemw."""
     P=_P(S); key=(tuple(map(tuple,np.round(np.asarray(path,float),1))),seed,width,style,repr(sorted(build.items())))
-    if key not in P['vines']: P['vines'][key]=Vine(S,path,width,seed,style,**build)
+    if key not in P['vines']:
+        import hashlib,pickle
+        src=open(__file__,'rb').read(); src=src[src.index(b'class Vine'):src.index(b'    def tip')]; h=hashlib.md5(repr(key).encode()+src+json.dumps(P['items'],sort_keys=True).encode()).hexdigest()[:16]; f=os.path.join(ROOT,A,'cache',h+'.pkl'); V=None
+        if os.path.exists(f):
+            try: V=Vine.__new__(Vine); V.__dict__.update(pickle.load(open(f,'rb'))); V.S=S; V.P=P
+            except Exception: V=None
+        if V is None:
+            V=Vine(S,path,width,seed,style,**build); os.makedirs(os.path.dirname(f),exist_ok=True); tmp=f+f'.{os.getpid()}'; pickle.dump({a:b for a,b in V.__dict__.items() if a not in('S','P')},open(tmp,'wb')); os.replace(tmp,f)
+        P['vines'][key]=V
     return P['vines'][key].draw(k,x,y,scale,z,glint,shadow,opacity,suck)
 # ---------------------------------------------------------------- the sheet
 CLIP=(-1650+92,-1080+92,1650-92,1240-104); INNER=(-960-30,-540-30,960+30,540+30)
 def loop_path(start='bottom',cw=True):
     """the way round the margins, in page units, starting at the foot of the page"""
-    X,Y0,Y1=1270,-775,850; c=250; o=[(-140,Y1),(-X+c,Y1),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1),(40,Y1)]
+    X,Y0,Y1=1274,-778,852; c=200; o=[(-140,Y1),(-X+c,Y1),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1),(40,Y1)]
     return o if cw else [(-a,b) for a,b in o]
 def frame(S,x=0,y=0,scale=1.,z=0,k=1.,glint=.4,opacity=1.):
     """the painted frame round the picture: gold bar, blue and rose lines, black edges (from the Saint James leaf). k draws it round."""
-    e=np.array([(-960,-540),(960,-540),(960,540),(-960,540)],float); P=_P(S)
+    e=np.array([(-960,-540),(960,-540),(960,540),(-960,540)],float); sg=np.sign(e); O=np.array([x,y],float); t=S.tex(A+'bar.png')
     if k<=0: return
-    for off,w,t,seed in((15,10,'bar',0),):
-        o=e+np.sign(e)*off; seg=[(o[i],o[(i+1)%4]) for i in range(4)]; R=[]
-        for i,(a,b) in enumerate(seg):
-            u=clamp(k*4-i)
-            if u>0: d=(b-a)/np.hypot(*(b-a)); R.append((np.array([x,y])+np.linspace(a-d*14.2,a+(b-a)*u+d*14.2*(u>=1),40)*scale,15*scale,.13*i))
-        _ribbons(S,A+'bar.png',R,1.,z,opacity)
+    for i in range(4):
+        u=clamp(k*4-i); j=(i+1)%4
+        if u<=0: continue
+        q=np.linspace(0,u,24)[:,None]; o=(e[i]+sg[i]*30)*(1-q)+(e[j]+sg[j]*30)*q; n=(e[i]+sg[i]*2)*(1-q)+(e[j]+sg[j]*2)*q; L=1920 if i%2==0 else 1080; v=np.linspace(0,u*L/1900.*.98,24)+(.0 if i%2==0 else .43); v=np.where(v>1,2-v,v)
+        S.mesh(t,O+np.stack([o,n],1)*scale,uv=np.stack([np.stack([np.zeros(24),v],1),np.stack([np.ones(24),v],1)],1),z=z,opacity=opacity)
 def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sheet=True,framed=None,seed=4,t=0.,**fx):
     """The vellum page. (x,y) = centre of the picture frame. state: 'bare' | 'ivy' (act 1, leaves only) | 'full' (the great acanthus border of scene 18, grown to k).
     suck=(hx,hy,u) pulls the border off into a hole. Returns the Vine (or None). fx goes to the sheet sprite (tint, bright, shadow...)."""
@@ -246,4 +255,4 @@ def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sh
     if fr: frame(S,x,y,scale,z,clamp(k*3.) if state=='full' else 1.,glint)
     if state=='bare': return None
     st='acanthus' if state=='full' else 'ivy'
-    return vine(S,loop_path(),k,seed,520 if st=='acanthus' else 500,st,x,y,scale,z,glint,suck=suck,clip=CLIP,avoid=(INNER,),rooms=2 if st=='acanthus' else 0)
+    return vine(S,loop_path(),k,seed,520 if st=='acanthus' else 500,st,x,y,scale,z,glint,suck=suck,clip=CLIP,avoid=(INNER,),fill=True,rooms=2 if st=='acanthus' else 0)

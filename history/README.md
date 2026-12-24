@@ -73,3 +73,19 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:33  s13.** The blue heaven opening onto the orange world of the next scene.
 
 ![](s13/1933_s13look_18.00.jpg)
+
+**19:36  page.** The page of Act 1: ivy leaves only, no creatures.
+
+![](page/1936_t_page_0.50.jpg)
+
+**19:37  s02.** Scene 2, second pass: warm paper edges, a deep painted valley, the poet under the tree. Some planes still end in straight cuts.
+
+![](s02/1937_s02_9.30.jpg)
+
+**19:37  s02.** Scene 2, second pass, opening frame: ploughman, castle, river.
+
+![](s02/1937_s02_0.00.jpg)
+
+**19:37  page.** The page itself: a border grown from real cut leaves and flowers, for the finale.
+
+![](page/1937_t_page_1.50.jpg)

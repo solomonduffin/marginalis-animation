@@ -33,3 +33,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **19:35** Benchmarks chosen for all 19 scenes (edit/bench.json, table in SCRIPT.md). Script is final, 35 minutes before the 20:10 limit. All four worlds of Act 2 that break out of the page have working look tests (13, 14, 15, 16). History folder added at the user's request.
 
 **19:36** Ahead of schedule, so the builders of the five hardest scenes (01+19, 13, 14, 15, 16) start now, because they need only the finished parts of the kit. Everyone else starts when the shared cast is delivered. Polish of any scene waits until the test scene has passed its critic.
+
+**19:38** Builders for 03, 04, 09 and 17 started. Machine load is light (CPU about 35 percent, GPU mostly idle). Scene 02 second pass looks right for the film; borders by the page maker look like a real manuscript.

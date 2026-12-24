@@ -1,0 +1,59 @@
+export const meta = {
+  name: 'marginalia-gauntlet',
+  description: 'Blind-test scenes against their benchmark, check that the motion is understood, fix the worst problem, and test new against old',
+  phases: [{ title: 'Critic' }, { title: 'Fix' }, { title: 'Versus' }],
+}
+const ROOT = 'C:/Users/Solomon/Documents/Projects/marginalis-animation'
+const CD = `Work in Bash from: cd "/c/Users/Solomon/Documents/Projects/marginalis-animation". Python: .venv/Scripts/python.exe . Keep commands under 90 seconds. Do not touch git, do not install anything, do not edit files unless told to.`
+const CRITIC = { type: 'object', required: ['picked', 'why', 'story', 'unclear', 'understood', 'worst', 'others', 'best', 'motion_notes'], properties: {
+  picked: { type: 'string', enum: ['frame', 'bench'], description: 'what blind.py record printed after your choice was locked in' }, why: { type: 'string' },
+  story: { type: 'string', description: 'what happens, in your own words, written before anything was explained to you' }, understood: { type: 'boolean', description: 'true only if a stranger would follow every main event' }, unclear: { type: 'array', items: { type: 'string' } },
+  worst: { type: 'string', description: 'the single worst problem, with time, place in frame, and what a master would do instead' }, others: { type: 'array', items: { type: 'string' } }, best: { type: 'string' }, motion_notes: { type: 'string' } } }
+const critic = (s, t, video) => `You are a demanding critic of illustration and animation, shown work by people you do not know. You owe nobody kindness and nobody cruelty. ${CD}
+Do these steps strictly in order. Do NOT open docs/, scenes/, research/, history/ or any notes: you must judge only what is on screen.
+1. Grab the still: .venv/Scripts/python.exe tools/frames.py ${video} --at ${t} -o out/blind/${s}_still.png   (do not look at this file)
+2. .venv/Scripts/python.exe tools/blind.py make ${s} --frame out/blind/${s}_still.png   It prints a folder holding A.jpg and B.jpg in random order. Look at both, full size, then at details (crop with PIL into your scratch folder if needed).
+3. Which of the two is the better crafted picture? Judge drawing, colour, detail and composition. NOT style, subject, age or medium: a modern-looking picture is not worse, an old one is not better. Decide, then lock it in: .venv/Scripts/python.exe tools/blind.py record FOLDERNAME A "one-sentence reason"   (or B). Only then does it tell you which was which. Never run "reveal".
+4. Now the motion. It is a film with no words, and characters are paper puppets that deliberately move at 8 poses a second. Make sheets with tools/frames.py from ${video}: the whole scene at --every 0.5, then --every 0.125 over each important action. Read them like a flick book. Write down what happens, in order, in plain words, and what each character wants and feels. Mark anything you had to guess.
+5. Look hard for faults: cut-outs with halos or bites, figures floating or sliding, limbs coming apart, seams, soft beside sharp, muddled staging, dead stretches, popping, repeated stamps, cheap-looking light, default-3D look, empty corners.
+Report. "worst" must be the one change that would raise the scene most.`
+const FIXR = { type: 'object', required: ['changed', 'before', 'after', 'new_video', 'backup', 'hero_time'], properties: { changed: { type: 'string' }, before: { type: 'string' }, after: { type: 'string' }, new_video: { type: 'string' }, backup: { type: 'string', description: 'folder with the old scene files and old video' }, hero_time: { type: 'number' }, notes: { type: 'string' } } }
+const fix = (s, t, c, r, beat) => `You are the builder of ${s} of the film "The Margin". ${CD.replace(', do not edit files unless told to', '')} Read docs/BUILDER.md, docs/DIRECTION.md, docs/KIT.md, your scene in docs/SCRIPT.md, scenes/${s}/NOTES.md and scenes/${s}/scene.py. The scene exists; a blind critic has just judged it (round ${r}).
+Critic's choice against the benchmark: ${c.picked === 'frame' ? 'our frame won' : 'the benchmark won'}. Reason: ${c.why}
+What the critic thought was happening: ${c.story}
+Unclear to the critic: ${JSON.stringify(c.unclear)}
+WORST PROBLEM: ${c.worst}
+Also noted: ${JSON.stringify(c.others)}
+Motion: ${c.motion_notes}
+Best thing, do not lose it: ${c.best}
+${beat ? 'Director: ' + beat : ''}
+YOUR JOB: first copy the current version: mkdir -p out/versions/${s}_r${r}; copy scenes/${s}/*.py, *.glsl and other source files there, and the current video, renamed exactly ${s}.mp4. Then fix the worst problem properly, then the others in order of how much they raise the scene, without breaking what works or the IN and OUT contracts. Look at your frames before and after, full size. Render the new version (--final if it takes under about 5 minutes of queue time; otherwise the strongest preview you can), and check it with --strip. If you use only a preview, say so. Finish within about 25 minutes. Give the time of the best still for the next blind test.`
+const VS = { type: 'object', required: ['picked', 'why', 'motion_better'], properties: { picked: { type: 'string', enum: ['new', 'old', 'tie'] }, why: { type: 'string' }, motion_better: { type: 'string', enum: ['new', 'old', 'same'] }, still_wrong: { type: 'array', items: { type: 'string' } } } }
+const versus = (s, f, oldv, t) => `You compare two versions of one animated shot without knowing which is newer. ${CD} Do not open docs/, scenes/, research/ or history/.
+1. .venv/Scripts/python.exe tools/frames.py ${f.new_video} --at ${f.hero_time} -o out/blind/${s}_n.png ; .venv/Scripts/python.exe tools/frames.py ${oldv} --at ${t} -o out/blind/${s}_o.png
+2. .venv/Scripts/python.exe tools/blind.py make ${s} --frame out/blind/${s}_n.png --bench out/blind/${s}_o.png --kind versus    then look at A.jpg and B.jpg in the folder it prints and choose the better crafted picture (drawing, colour, detail, composition, clarity). Lock it in with: .venv/Scripts/python.exe tools/blind.py record FOLDER A "reason"  (or B). It then prints frame (= new) or bench (= old).
+3. Then compare the motion of the two videos with tools/frames.py sheets (--every 0.5, and 0.125 on the main actions): which tells its story more clearly and moves better?
+Report honestly; if they are equal say tie.`
+const LIMIT = args.rounds || 4
+const out = await parallel(args.scenes.map(S => async () => {
+  let video = S.video || `out/scenes/${S.id}.mp4`, t = S.t, log_ = []
+  for (let r = 1; r <= (S.rounds || LIMIT); r++) {
+    const c = await agent(critic(S.id, t, video), { label: `critic:${S.id} r${r}`, phase: 'Critic', schema: CRITIC })
+    if (!c) { log_.push({ round: r, failed: true }); break }
+    const won = c.picked === 'frame' && c.understood
+    log_.push({ round: r, critic: c, won }); log(`${S.id} round ${r}: ${c.picked === 'frame' ? 'beats' : 'loses to'} benchmark, story ${c.understood ? 'clear' : 'NOT clear'}`)
+    if (won && !(S.min && r < S.min)) break
+    if (r === (S.rounds || LIMIT)) break
+    const f = await agent(fix(S.id, t, c, r, S.note), { label: `fix:${S.id} r${r}`, phase: 'Fix', schema: FIXR })
+    if (!f) { log_[log_.length - 1].fix = 'failed'; break }
+    const oldv = `${f.backup.replace(/\\/g, '/').replace(/\/$/, '')}/${S.id}.mp4`
+    const v = await agent(versus(S.id, f, oldv, t), { label: `versus:${S.id} r${r}`, phase: 'Versus', schema: VS })
+    log_[log_.length - 1].fix = f; log_[log_.length - 1].versus = v
+    if (v && v.picked === 'old' && v.motion_better !== 'new') {
+      await agent(`${CD.replace(', do not edit files unless told to', '')} Restore the previous version of ${S.id}: copy the source files from ${f.backup} back to scenes/${S.id}/ and its video back to out/scenes/${S.id}.mp4 (or out/preview if it was a preview). First save the rejected version in out/versions/${S.id}_rejected_r${r}/. Verify the files match. Report one line.`, { label: `restore:${S.id}`, phase: 'Versus' })
+      log(`${S.id} round ${r}: old version kept`)
+    } else { video = f.new_video.replace(/\\/g, '/').replace(ROOT + '/', ''); t = f.hero_time }
+  }
+  return { id: S.id, video, t, log: log_ }
+}))
+return out
