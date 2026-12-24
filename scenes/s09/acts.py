@@ -42,7 +42,7 @@ def tear_act(p):
     if p<18.75: return reach,'hang','shock',W,.9
     if p<20.375:                                     # three pulls (18.75, 19.25, 19.75): each time he slips nearer to the light and the Compass leans further; at the third his right hand is torn off
         n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+13*n,px=-209.+8*n,cl=drag['cl']-2.5*n,lean=drag['lean']-3*n)
-        if n==2: q=pose(q,loose=True,hR=(118,-268) if u<.24 else (104,-250),head=q['head']+4)
+        if n==2: q=pose(q,loose=True,hR=(58,-352) if u<.24 else (72,-340),head=q['head']+4)
         if u<.12: q=pose(q,x=q['x']+10,lean=q['lean']-7,fR=(172,-74),hy=q['hy']-8,sk=q['sk']+12,crest=48)
         return wob(p,q,1.),'hang','shock',dict(W,eyes='wide' if n!=1 else 'tight'),1.2
     if p<20.5: return pose(reach,x=-52,px=-193.,cl=-32,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
@@ -52,7 +52,7 @@ def tear_act(p):
     if p<21.125: return rise,'carry','wonder',dict(eyes='wide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
     if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
     u=0. if p<21.5 else .45 if p<21.625 else .8 if p<21.75 else 1.; w=dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat')          # his free hand rises, open, towards the light
-    return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+66*u,-141-62*u-14*math.sin(u*3.14)),eL=-1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
+    return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+76*u,-141-118*u),eL=-1. if u<.5 else 1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
 def circle_act(p,c=None):
     """the great circle. c: angle of the drawing point (radians) while he draws. Returns pose, face, swap, part of the leg he holds"""
     if p<3.75: return proud,'power',None,.60

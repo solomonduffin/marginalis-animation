@@ -176,7 +176,7 @@ def shot3(S,t):
     with S.group(keep=True) as gt: Wd.tower(S,12.7,0,d,'front')
     St.front(S,gt,cam,max(.92*k,.80*lb))
     S.tear.add_rays(S,0.,.45*st['flood'])
-    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
+    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
 def draw(S,t):
     if t<TM: shot1(S,t)
     elif t<TT: shot2(S,t)

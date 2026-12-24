@@ -1774,6 +1774,18 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s16/0555_lie3.jpg)
 
+**05:57  s16.** s16: final version 12
+
+[watch the clip](s16/0557_final.mp4)
+
+**05:58  s19.** s19: final version 10
+
+[watch the clip](s19/0558_final.mp4)
+
+**05:58  s16.** Scene 16: the giving, and the Compass standing on its circle
+
+![](s16/0558_q_s16.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

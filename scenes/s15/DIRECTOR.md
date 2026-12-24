@@ -23,3 +23,5 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:42, after watching your newest final.
 Superb: the engraved ground, the inked moon and stones, the folded land. Protect it. Only what the blind critic names as worst, and only if it is quick and certain to be better; the last frame stays as it is (scene 16 begins on it).
+
+FROM THE DIRECTOR, 05:57: the black scribble right of the king at 10.25-11.25 s was his own shadow added up over many facets (pshadow). I have fixed it in scene.py (one strength for the whole shadow, gone when he lies down) and render the final myself. Keep that fix.

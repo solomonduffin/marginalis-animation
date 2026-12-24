@@ -109,7 +109,7 @@ def body(): torso(); arms(); palm(); legs(); head()
 def hatch(H,W,s,an):
     Y,X=np.mgrid[0:H,0:W].astype(np.float32); r=math.radians(an); v=X*math.sin(r)+Y*math.cos(r)+5*np.sin(X/57+Y/91); return .5+.5*np.sin(v*2*math.pi/s)
 def km(n,m,al): cv2.imwrite(O+'k_'+n+'.png',(np.dstack([m,m,m,al]).clip(0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,3])
-def engrave(m,s,an,al): h=hatch(*m.shape,s,an); return np.clip(ss(0,1,(m-.10)*1.25+(h-.5)*.55*np.exp(-((m-.45)/.24)**2)),0,1)
+def engrave(m,s,an,al): h=hatch(*m.shape,s,an); return np.clip(.5*m+.5*ss(0,1,(m-.10)*1.25+(h-.5)*.55*np.exp(-((m-.45)/.24)**2)),0,1)
 def masks():
     P=json.load(open(D+'rig.json'))['parts']; L={k:D+v['img'] for k,v in P.items()}; L.update({n:O+n+'.png' for n in('p_torso8','p_armN8','p_foreN8','p_armF8','p_foreF8','p_palm8','p_leg8','p_hips8','p_head8','p_hoseL','p_hoseR','p_shoe')}); L['fist8']='assets/cut/fool/motley/handL_v4.png'
     for k,f in L.items():

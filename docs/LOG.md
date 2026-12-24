@@ -171,3 +171,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:46** s07, s19, s11 finals 05:45-05:46 watched: finished.
 
 **05:55** s16: Compass on the ring read as a letter A; now without bar, standing on the ring, one point to the eye. Final rendering. s04, s12, s18 finals watched: finished.
+
+**05:59** 05:59 all joins checked on the new finals: 16 seamless, 2 deliberate match cuts (4>5 ring, 13>14 sun). s16 Compass standing on the ring final; s15 black shadow repaired, final rendering; s19 re-rendered on the new page of s18. Next: complete film.

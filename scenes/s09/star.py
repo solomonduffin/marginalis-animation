@@ -3,7 +3,12 @@ Also the beam that stands on the hole, the light it throws on the page, and the 
 import numpy as np, math
 from kit import *
 import world as Wd, tear as Te
-PHI=np.radians([102.,182.,-127.7,-101.,-82.7,-55.,-8.,70.])         # rip j goes on as rip j of the page: it reaches the parapet where that one comes out behind it
+def _exit(j):
+    """where rip j of the page comes out behind the parapet: angle on the floor"""
+    for r in np.arange(70.,420.,2.):
+        x,y=Te.crack_xy(j,r)
+        if abs(x)>240 or y<-68-78*math.sqrt(max(0,1-(x/268)**2)): return -math.acos(np.clip(x/252,-.95,.95))
+PHI=np.array([math.radians(102.),math.radians(184.)]+[_exit(j) for j in(2,3,4,5)]+[math.radians(-10.),math.radians(70.)])          # rip j goes on as rip j of the page: it reaches the parapet where that one comes out behind it
 TT=16.95
 HEAD='''
 uniform vec2 c,sk; uniform float zm; vec2 wpos(vec2 p){ return (vec2(p.x*540.,-p.y*540.)-sk)/zm+c-vec2(0.,80.); }
@@ -11,23 +16,23 @@ uniform vec2 c,sk; uniform float zm; vec2 wpos(vec2 p){ return (vec2(p.x*540.,-p
 STAR=HEAD+'''
 uniform sampler2D drawn,back; uniform float ph[8],Lf[8]; uniform float hole,wd,th,lite,ss;
 vec2 polar_(vec2 w){ float Y=w.y/74.; Y=Y/(1.+.05*Y); float X=w.x/(252.*(1.+.10*Y)); float r=length(vec2(X,Y))*252.; float f=atan(Y,X); if(r>251.&&w.y<14.){ float x0=clamp(w.x/249.,-1.,1.); float e=sqrt(1.-x0*x0); f=atan(-max(e,.0001),x0); r=max(252.+(-74.*e-w.y),251.); } return vec2(r,f); }
-float opn(vec2 w){ vec2 q=polar_(w); float r=q.x,f=q.y; if(w.y>14.&&r>249.) return 40.; vec2 u=r*vec2(cos(f),sin(f)); float n=(vnoise(u*.09)*.60+vnoise(u*.22+5.)*.30+vnoise(u*.5+2.)*.10-.5); float d=r-hole*(1.+.20*sin(3.*f+1.)+.14*sin(5.*f+3.))-n*9.;
- for(int j=0;j<8;j++){ float F=float(j); float da=mod(f-ph[j]+3.14159,6.28318)-3.14159; if(cos(da)<=0.) continue; float R_=min(r,252.); float x=r<252.?r*cos(da):r; float me=(8.*sin(.036*r+F*2.1)+3.2*sin(.11*r+F*4.7)+1.2*sin(.29*r+F*1.3))*smoothstep(0.,50.,r)*(1.-.75*smoothstep(170.,300.,r)); float y=R_*sin(da)-me; float w_=wd*sqrt(clamp(1.-x/Lf[j],0.,1.))*(.80+.28*sin(F*3.+1.)+.20*sin(r*.05+F*2.)); d=min(d,x<Lf[j]?abs(y)-w_+n*5.:length(vec2(y,x-Lf[j]))); }
+float opn(vec2 w){ vec2 q=polar_(w); float r=q.x,f=q.y; if((w.y>14.&&r>249.)||(r>252.&&abs(w.x)>238.)) return 40.; vec2 u=r*vec2(cos(f),sin(f)); float n=(vnoise(u*.09)*.60+vnoise(u*.22+5.)*.30+vnoise(u*.5+2.)*.10-.5); float d=r-hole*(1.+.20*sin(3.*f+1.)+.14*sin(5.*f+3.))-n*9.;
+ for(int j=0;j<8;j++){ float F=float(j); float da=mod(f-ph[j]+3.14159,6.28318)-3.14159; if(cos(da)<=0.) continue; float R_=min(r,252.); float x=r<252.?r*cos(da):r; float me=(8.*sin(.036*r+F*2.1)+3.2*sin(.11*r+F*4.7)+1.2*sin(.29*r+F*1.3))*smoothstep(0.,50.,r)*(1.-smoothstep(180.,300.,r)); float y=R_*sin(da)-me; float w_=wd*sqrt(clamp(1.-x/Lf[j],0.,1.))*(.80+.28*sin(F*3.+1.)+.20*sin(r*.05+F*2.)); d=min(d,x<Lf[j]?abs(y)-w_+n*5.:length(vec2(y,x-Lf[j]))); }
  return d; }
 vec4 image(vec2 p){ vec2 w=wpos(p); float B=texture(back,v).a; if(B<.02||w.y>70.) return vec4(0.); float d=opn(w); if(d>9.) return vec4(0.); float aa=.6/(zm*ss);
  float d2=opn(w-vec2(0.,th)); vec2 g=vec2(opn(w+vec2(2.5,0.))-d,opn(w+vec2(0.,2.5))-d)/2.5; g/=max(length(g),.2); float r=length(w*vec2(1.,3.4));
  vec3 lg=mix(vec3(1.25,.55,1.10),vec3(.45,.95,1.35),smoothstep(-.35,.45,g.x));
- if(d>0.){ float ink=smoothstep(2.1+aa,2.1-aa,d); float lip=smoothstep(7.6,6.2,d+2.2*vnoise(w*.35)); vec3 k=mix(vec3(.93,.80,.62)*(.62+.38*lite)+lg*.16*lite,vec3(.11,.05,.06),ink); return vec4(k,max(ink,lip*.92)*B); }
+ if(d>0.){ float ink=smoothstep(2.1+aa,2.1-aa,d); float lip=smoothstep(6.4,5.2,d+2.4*vnoise(w*.35)); vec3 k=mix(vec3(.93,.80,.62)*(.62+.38*lite)+lg*.16*lite,vec3(.11,.05,.06),ink); return vec4(k,max(ink,lip*.92)*B); }
  vec3 o=texture(drawn,v).rgb*1.04; 
  if(d2>-1.2){ float k=clamp((d2+1.2)/3.,0.,1.); float ln=smoothstep(.30,.55,abs(fract(w.x*.17+.8*vnoise(w*.08))-.5)*2.); vec3 cut=mix(vec3(.16,.075,.075),vec3(.52,.33,.24),ln)*(.55+.45*lite)+lg*.20*lite*ln; float foot=smoothstep(.0,.35,k); o=mix(o,cut,foot); o=mix(o,vec3(.11,.05,.06),smoothstep(.0,.2,k)*(1.-smoothstep(.35,.6,k))); }
  o=mix(vec3(.11,.05,.06),o,smoothstep(0.,1.1,-d)); return vec4(o,B); }'''
 BEAM=HEAD+'''
 uniform float bw,a,top,ss; 
-vec4 image(vec2 p){ vec2 w=wpos(p); float up=-w.y; if(bw<.5||abs(w.x)>bw*5.) return vec4(0.); float wid=bw*(1.+max(up,0.)*.00125); float sd=w.x<0.?-1.:1.; float aa=1./(zm*ss);
+vec4 image(vec2 p){ vec2 w=wpos(p); float up=-w.y; if(bw<.5||abs(w.x)>bw*5.) return vec4(0.); float wid=bw*(.80+max(up,0.)*.00185); float sd=w.x<0.?-1.:1.; float aa=1./(zm*ss);
  float e=1.+.20*(vnoise(vec2(up*.020-T*10.,sd*3.+7.))-.5)+.13*(vnoise(vec2(up*.060-T*17.,sd*5.+2.))-.5); float x=abs(w.x)/wid; float foot=up+10.*sqrt(max(1.-x*x,0.)); if(foot<0.) return vec4(0.);
  float hem=smoothstep(aa/wid,-aa/wid,x-e); if(hem<.002) return vec4(0.);
  float e2=.80+.16*(vnoise(vec2(up*.026-T*12.,sd*9.+1.))-.5)*2.,e3=.56+.14*(vnoise(vec2(up*.034-T*14.,sd*4.+11.))-.5)*2.;
- vec3 c0=sd<0.?vec3(.24,.72,1.05):vec3(1.05,.24,.82), c1=mix(c0,vec3(1.05,.92,1.10),.55); vec3 o=mix(c0,c1,smoothstep(.02,-.02,x-e2)); o=mix(o,vec3(1.16,1.12,1.20),smoothstep(.02,-.02,x-e3));
+ vec3 c0=sd<0.?vec3(.24,.72,1.05):vec3(1.05,.24,.82), c1=mix(c0,vec3(1.05,.92,1.10),.55); vec3 o=mix(c0,c1,smoothstep(.02,-.02,x-e2)); o=mix(o,vec3(1.42,1.36,1.46),smoothstep(.02,-.02,x-e3)); { float a_=x*sd*15.+.5*vnoise(vec2(up*.010-T*5.,3.)); float cell=floor(a_),fx=abs(fract(a_)-.5)*2.; float ph_=fract(up*.0042-T*2.6+hash11(cell+40.)); float st=smoothstep(0.,.25,ph_)*smoothstep(.75,.30,ph_)*step(.42,hash11(cell+9.)); o=mix(o,mix(c0,vec3(.46,.24,.78),.5),smoothstep(.34*st+.06,.34*st-.10,fx)*step(.05,st)*.62*step(x,e3)); }          // strokes that race upwards
  float ln=abs(fract(x*13.+.7*vnoise(vec2(up*.012-T*6.,x*4.+sd*2.)))-.5)*2.; float lw=.42*smoothstep(e3-.05,e,x); o=mix(o,o*vec3(.42,.30,.62),smoothstep(lw+.12,lw-.12,ln)*smoothstep(e3-.04,e3+.10,x)*.85);
  o=mix(o,vec3(.10,.03,.20),smoothstep(e-2.6/wid,e-1.2/wid,x)*.92); return vec4(o,hem*a); }'''
 THROW=HEAD+'''
@@ -46,8 +51,8 @@ vec4 image(vec2 p){ vec4 a=texture(g,v); if(a.a<.004) return vec4(0.); vec3 q=a.
  o=mix(o,vec3(.075,.030,.075),smoothstep(.35,.75,ed)); return vec4(o,a.a); }'''
 def lengths(t):
     """how far each rip has run: over the floor (252), up the wall (about 320) and away"""
-    s0=np.array([128,140,196,246,238,190,136,118.]); s1=np.array([.42,.44,.26,.10,.14,.32,.50,.52]); return [float(np.interp(t,[TT,TT+b*.6,TT+b,TT+b+.5],[a,a+(330-a)*.45,340,760])) for a,b in zip(s0,s1)]
-def beam_w(t): return keys(t,[(TT,58.),(17.08,46.),(17.30,40.),(17.55,26.),(17.85,11.),(18.05,0.)])
+    s0=np.array([176,150,205,250,244,200,170,160.]); s1=np.array([.42,.44,.26,.10,.14,.32,.50,.52]); return [float(np.interp(t,[TT,TT+b*.6,TT+b,TT+b+.5],[a,a+(330-a)*.45,340,760])) for a,b in zip(s0,s1)]
+def beam_w(t): return keys(t,[(TT,50.),(17.08,42.),(17.30,37.),(17.55,26.),(17.85,11.),(18.05,0.)])
 def light(t): return keys(t,[(TT,1.),(17.2,.92),(17.55,.55),(18.0,0.)])
 def cam_u(cam): return dict(c=(cam[0],cam[1]),zm=cam[2],sk=tuple(cam[3]))
 def throw(S,t,cam):
@@ -57,7 +62,7 @@ def floor(S,t,cam,back,pw=1.):
     """back: kept group with the floor and the inner wall"""
     cx,cy,z,sh=cam; X,Y=(0.-cx)*z+sh[0],(80.-cy)*z+sh[1]
     with S.group(keep=True) as lg: S.shader(Te.SKY,dict(c=(X,Y),hr=9e3,r=keys(t,[(TT,118.),(18.6,150.),(20.4,205.),(22.2,225.)])*z,white=0.,pw=pw,side=1.,N=22.,sp=.55,ink=.85,px=1.,hc=(0.,0.),hs=1.,hk=0.))
-    S.shader(STAR,dict(drawn=lg['tex'],back=back['tex'],ph=[float(v) for v in PHI],Lf=lengths(t),hole=keys(t,[(TT,20.),(17.4,27.),(19.5,37.),(22.,40.)]),wd=keys(t,[(TT,13.),(17.3,15.),(19.4,23.),(22.,25.)]),th=keys(t,[(TT,6.),(19.,9.)]),lite=.6+.4*light(t),ss=float(S.ss),**cam_u(cam)))
+    S.shader(STAR,dict(drawn=lg['tex'],back=back['tex'],ph=[float(v) for v in PHI],Lf=lengths(t),hole=keys(t,[(TT,26.),(17.4,29.),(19.5,37.),(22.,40.)]),wd=keys(t,[(TT,20.),(17.3,18.),(19.4,23.),(22.,25.)]),th=keys(t,[(TT,6.),(19.,9.)]),lite=.6+.4*light(t),ss=float(S.ss),**cam_u(cam)))
 def beam(S,t,cam):
     b=beam_w(t)
     if b>.5: S.shader(BEAM,dict(bw=b,a=1.,top=1.,ss=float(S.ss),**cam_u(cam)))

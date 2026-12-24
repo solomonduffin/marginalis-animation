@@ -33,7 +33,7 @@ def pshadow(S,g,a,CF,t):
             if s[Q].max()<=.02 or A.max()<a['x']-h or A.min()>a['x']+h or D.max()<a['y']-h*1.25 or D.min()>a['y']+h*.05 or q[Q][...,2].min()<.4: continue
             P=X[Q]; n=np.cross(P[0,1]-P[0,0],P[1,0]-P[0,0]); n=n if n[2]>0 else -n; n/=np.linalg.norm(n)+1e-9
             if n@SUN>-.03 or n@(c-P[0,0])<=0: continue      # turned away from the sun: dark already
-            S.mesh(g['tex'],q[Q][...,:2],uv=uv[Q],tint=(.02,.03,.05),opacity=a.get('sh',.62))
+            S.mesh(g['tex'],q[Q][...,:2],uv=uv[Q],tint=(.02,.03,.05),opacity=1.)      # full here, one strength for all of it in fool(): facets lie over each other and would add up to black
 def before(S,a,t,CF):
     """the folds that stand between him and us"""
     X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; z=a['z']; h=a['h']; m=(q[...,2].max(1)<z-.35)&(q[...,2].min(1)>.3)&(q[...,0].min(1)<a['x']+h)&(q[...,0].max(1)>a['x']-h)&(q[...,1].min(1)<a['y']+h*.5)&(q[...,1].max(1)>a['y']-h*1.4); q=q[m]
@@ -74,7 +74,7 @@ def fool(S,t):
         else:
             with S.group(keep=True) as lm: S.draw2d(land(t,CF),key=None,screen=True)
             with S.group(keep=True) as sg: pshadow(S,g,a,CF,t)
-            S.layer(sg,mask=lm['tex'])
+            S.layer(sg,mask=lm['tex'],opacity=a['sh']*(1-ramp(t,10.0,10.25)))      # lying down he has no long shadow
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
 def leaf(cv,P,W0,seed=0,al=1.,glint=None):
     """a line of burnished leaf in a scored crease: P screen points, W0 widths. Dark groove, gold of uneven width, light along the upper edge, broken"""

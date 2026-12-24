@@ -1018,3 +1018,8 @@
 {"at": "05:55:21", "label": "s16_p45u0 frames", "wait": 6.0, "run": 2.8, "setup": 2.2}
 {"at": "05:55:30", "label": "s14_r2 frames", "wait": 42.5, "run": 8.9, "setup": 7.5}
 {"at": "05:55:49", "label": "s14_r2 frames", "wait": 0.0, "run": 13.3, "setup": 8.2}
+{"at": "05:57:42", "label": "s16 final", "wait": 12.8, "run": 113.4, "setup": 2.3}
+{"at": "05:58:24", "label": "s19 final", "wait": 106.0, "run": 41.1, "setup": 7.1}
+{"at": "05:58:27", "label": "s15_sh frames", "wait": 81.0, "run": 3.4, "setup": 0.9}
+{"at": "05:58:30", "label": "s06_n1 frames", "wait": 85.5, "run": 3.0, "setup": 1.6}
+{"at": "05:58:39", "label": "s03 frames", "wait": 72.6, "run": 9.2, "setup": 6.3}

@@ -10,7 +10,7 @@ import clock
 DUR=18.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
-PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('4a2c20','96683e','d2a56c','e6c48e','eed09c'),hx('4a1e08','9a5a14','cf8a1a','eeae22','f4bd34'),hx('2a0a08','6a180e','98261a','b02f1c','b8341e')]+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5),hx(*['5a3322']*5),hx(*['f1e2ba']*5)]
+PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('4a2c20','96683e','d2a56c','e6c48e','eed09c'),hx('4a1e08','9a5a14','cf8a1a','eeae22','f4bd34'),hx('2a0a08','6a180e','98261a','b02f1c','b8341e')]+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5),hx(*['5a3322']*5),hx(*['e6d3a4']*5)]
 CPAL=[hx('ffe9b4','f9bd62','dd7a30','4a2a20'),hx('f6a94c','d9672a','9c3420','43201a'),hx('9fc0a8','4c8f8a','1f5558','32291f'),hx('ffeec4','ffd48a','ee9e48','5a3426')]
 BROWN=(.150,.072,.048)                                     # the ink of this print: dark brown, not black
 FADE=dict(paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017))        # old paper: the same grain as the painted scenes, colours a little faded
