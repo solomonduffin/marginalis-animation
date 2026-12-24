@@ -1208,3 +1208,12 @@
 {"at": "10:11:44", "label": "s18_touch frames", "wait": 23.4, "run": 7.3, "setup": 5.6}
 {"at": "10:12:00", "label": "s11 final", "wait": 33.6, "run": 16.6, "setup": 2.2}
 {"at": "10:12:33", "label": "s18_touch frames", "wait": 0.0, "run": 6.9, "setup": 4.2}
+{"at": "10:13:00", "label": "s18_touch frames", "wait": 0.0, "run": 6.5, "setup": 3.9}
+{"at": "10:13:07", "label": "s18_touch frames", "wait": 0.0, "run": 5.1, "setup": 4.2}
+{"at": "10:13:14", "label": "s19_touch frames", "wait": 0.0, "run": 5.6, "setup": 4.3}
+{"at": "10:13:51", "label": "s18_touch frames", "wait": 0.0, "run": 9.2, "setup": 6.0}
+{"at": "10:14:58", "label": "s18 final", "wait": 0.0, "run": 54.3, "setup": 5.6}
+{"at": "10:15:02", "label": "s15_touch frames", "wait": 37.3, "run": 3.1, "setup": 0.8}
+{"at": "10:15:23", "label": "s19 page texture", "wait": 0.0, "run": 9.0}
+{"at": "10:16:31", "label": "s19 final", "wait": 0.0, "run": 64.4, "setup": 6.6}
+{"at": "10:17:20", "label": "s15_touch frames", "wait": 0.0, "run": 19.2, "setup": 0.7}

@@ -112,8 +112,9 @@ def fool(S,t):
     if ed>0:      # a dark edge of paper all round him, and his shadow close behind him
         M_=dict(mask=mask,invert=True) if mask is not None else {}
         with S.group(keep=True) as gg:
-            S.layer_sprite(g,7,11,flat=1.,flatcol=(.02,.015,.02),opacity=.5*ed)
-            for i in range(12): S.layer_sprite(g,2.7*math.cos(i*math.pi/6),2.7*math.sin(i*math.pi/6),flat=1.,flatcol=(.055,.035,.03),opacity=ed)
+            S.layer_sprite(g,7*h/420.,11*h/420.,flat=1.,flatcol=(.02,.015,.02),opacity=.5*ed)
+            e_=max(1.4,min(2.7,2.7*(h/420.)**1.2))
+            for i in range(12): S.layer_sprite(g,e_*math.cos(i*math.pi/6),e_*math.sin(i*math.pi/6),flat=1.,flatcol=(.055,.035,.03),opacity=ed)
         S.layer(gg,**M_)
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
 def calm_k(t): return 0. if t<geo.TC else 1-float(geo.ss(t,10.9,11.9))

@@ -105,3 +105,13 @@ MOVED: 15.2 -> 15.4, the bell; black from 15.35 -> 15.65
 NEW: 4.125 the hare turns its head; 4.375 the painted snail leaves (not seen)
 MOVED: 4.375 -> 4.125, the painted snail leaves (now seen); 4.9 head over the edge of the page; 5.625 to 6.1 it slides off
 NEW: 3.625 the smoke of the last light starts (gone by 5.0); MOVED: 3.6 -> 4.0, the camera begins to leave; no other event of the film of 06:22 has moved
+
+## The child and the scar (24 December, 10:12-10:17)
+- The page is the new last frame of scene 18 (its final of 10:15): the wall child of scene 4 stands behind the Fool on the branch, its hand on his sleeve, and the red zigzag is now a scar of ten short bars. `PIN` in scene.py is `out/versions/s19_s18page3` (a copy of that code); the older page is still in `s19_s18page`.
+- `live()` draws the child after the Fool: `S.X.CH.home(S,t)` (scenes/s18/child18.py). It watches the brush, 1.5 blinks, 2.5 is as surprised as he is, 3.5 frowns, 4.375 sees the hare with him, 5.0 looks at us with him, 5.75 blinks with him.
+- No 3D frame had to be made again: the page is laid into them alive, so the child and the scar are in all of them until the leaf covers them (looked at 6.0, 6.5, 7.0, 7.1). The baked page `assets/plates/s19/page_s18.png` is new, too (the old one is in out/versions/s19_heart).
+- From 8.33 s on the pictures checked are the ones of the final of 09:44; the last frame is the same bit for bit; 384 frames. The join was compared: it differs as little as before (only the pose that changes at the cut).
+- To go back: out/versions/s19_heart (code, video, baked page).
+
+MOVED: nothing
+NEW (all silent or nearly): 2.5 the child is surprised with him; 5.0 it looks at us

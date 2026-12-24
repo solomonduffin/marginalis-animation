@@ -31,9 +31,9 @@ def cream(m):
         try: f(S,t)
         finally: m.ramp=r
     m.flock=flock; m._cream=1
-PIN='out/versions/s19_s18page'          # the code of the s18 final of 05:55: its last frame is the first frame of this scene (touch round, 09:35)
+PIN='out/versions/s19_s18page3'          # the code of the s18 final of 24 December, 10:2x (the child, the scar): its last frame is the first frame of this scene. Before: s19_s18page
 def s18dir():
-    """the page is the last frame of s18's final of 05:55, from the kept code of that final, so that nobody's later work on scene 18 can move the join. S18LIVE=1: the page of scenes/s18 as it is now"""
+    """the page is the last frame of s18's newest final, from the kept code of that final, so that nobody's later work on scene 18 can move the join. S18LIVE=1: the page of scenes/s18 as it is now"""
     d='scenes/s18' if os.environ.get('S18LIVE') or not os.path.isdir(PIN) else PIN; print('page of scene 18 from',d,flush=True); return d
 def setup(S):
     """The page is scene 18's own, alive (its fullpage()). If that scene cannot be loaded: the baked page with the people drawn over it."""
@@ -55,6 +55,7 @@ def live(S,t,C):
         S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30)
         if S.cast: S.cast.draw(S,30.+t,p=step(30.+t))
     S.mg.draw(t,veil=0. if REAL or S.X else 1.)
+    if S.X and hasattr(S.X,'CH'): S.X.CH.home(S,t)          # the child from the wall of scene 4, its hand on his sleeve (scenes/s18/child18.py)
 def draw(S,t):
     sm,pr=PT.sm,PT.pr; S.t19=t
     S.T=(S.X.DUR if S.X else 30.)+t          # the shaders (rays of the pinhole, glints of the gold) go on from the end of scene 18 without a jump

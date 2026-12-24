@@ -17,7 +17,7 @@
 Render: `python tools/blend.py "s15 final" scenes/s15/world.py final out/frames3d/s15_d2 1920 1080 14 0 432 1 112`, then `python render.py s15 --final`. The frame numbers are film frames (24 a second). It renders coarse to fine (every 40th, 8th, 4th, 2nd, then the rest); `scene.py` takes the nearest frame where one is missing. The Fool needs no new 3D frames. The frames of the first version are untouched in `out/frames3d/s15`. Do not edit `geo.py`, `world.py`, `people.py` while it runs.
 
 ## The film clock
-A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 18.0: the folding as it was, paper clock 8.6 to 20; rate 1 up to 16.65, then faster, so that the ball does not hang.
+A 0 to 4.25 (own camera, further back) | the wish 4.25 to 5.875 (`wish.py`, over frames 120 to 141 of B) | B 5.875 to 7.75 (closer shot) | C 7.75 to 18.0: the folding as it was, paper clock 8.6 to 20; rate 1 up to 16.65, then faster, so that the ball does not hang.
 
 ## Cuts
 - In, from s14: the moon at (0,0), radius 300 px, rising 14 px a second, the speed at which scene 14 lets it go. It never stops: the camera comes down under it.
@@ -33,11 +33,13 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 | 2.7 to 3.7 | the valley stands up behind the line, far trees first, then castle, houses, sheep: a riffle of card, the castle the largest snap (about 2.9) |
 | 3.5 | he hops back. Bells |
 | 3.7 | the light stops at his feet |
-| 3.9 to 4.4 | he sees what it is: HOME. The valley's music of scene 2, two or three notes |
-| 4.4 to 5.0 | he jumps for joy. Bells |
-| 5.0 | cut, closer |
-| 5.4 to 5.9 | his foot over the edge, not set down. The tune waits |
-| 5.9 to 6.25 | he stops, looks at the Compass. The tune breaks off |
+| 3.875 to 4.25 | he sees what it is |
+| 4.25 | cut: his face, large, over the valley. HOME: the valley's music of scene 2, two or three notes |
+| 4.375 to 5.125 | fond: soft eyes on the small people, a small smile, his open hand goes out to them and does not touch |
+| 5.125 | he blinks |
+| 5.25 | the ring eyes are back. The tune breaks off |
+| 5.375 to 5.6 | the hand goes, the Compass comes up between him and them. Metal, small; bells |
+| 5.875 | cut, back to the closer shot: he stands with the Compass raised, the ring eyes stay until 7.0 |
 | 6.25 to 6.4 | he crouches, goes down on his knees |
 | 6.4 to 6.75 | he holds the Compass over the edge of the land. Nothing is heard |
 | 6.75 | the Compass touches the paper: metal on paper, small and dry |
@@ -96,3 +98,14 @@ NEW: 14.5 the Compass goes into the crest; 14.6 to 14.95 the gold line round him
 - The cap is now cut out of frame 359 itself (`lid.py`): the same folded castle, the same man in yellow and man in green, the same folds, along a plane through the folded paper. The gold line lies on that cut, the Compass stays in sight down to the paper, and the woman in orange stays behind on the ball. His folds spring out below the cap from 15.25 on. The drawn island `last_scrap.png` is no longer used here (only its underside, `lid_under.png`): scene 16 still shows the unfolded one.
 - Under the cap is a real hole: frames 360 to 412 were made again without the cap (`inkcut.py`, into `out/frames3d/s15_ink2`; the old ones are untouched in `s15_ink`), one sees into the pleats, and the hole closes from 16.3 to 17.1. The big Marotte stands behind its rim.
 - The page comes closer for the cut (1.6 times, from 13.8 to 15.7 s), so the 3D picture is softer than he is there. Open: the straight gold drop from the point of the Compass to the cut does not follow the folds. Old state: `out/versions/s15_peak/`.
+
+## 10:20, the wish before the fold, and the Fool set free from the folds (old state: `out/versions/s15_heart/`)
+- `wish.py`, 4.25 to 5.875 s: his face large over the little valley. First fond (own eyes `assets/cut/s15/eyes_fond.png`, made by `softeyes.py` out of the shared `left` and `half` eyes; shared brows and mouth), his open hand goes out to the small people and does not touch them; he blinks; the ring eyes come back; the hand goes and the Compass comes up, its two points round the valley. The picture behind him is shot B nearer (1.5 times), the people in it are drawn again sharp in their exact places. The jump for joy (4.4 to 5.0) and the foot over the edge (5.4 to 5.9) made room for it. Kneeling, touch and fold stay at their times; he keeps the ring eyes until the land cracks.
+- 7.75 to 11.9 s (`calm`, `calm_k` in `scene.py`): the pale haze is gone; the folds behind him lie in quiet shade (only the paper, never the sky); a dark paper edge all round him and a close shadow; he is a little lighter.
+- `fewer.py` (run by `fewerall.py`, CPU, into `out/frames3d/s15_few`, looked up first): the astronomer in red (ridge 15) and the lady in orange (ridge 17) and their shadows are gone from the whole folding shot, frames 186 on. What they covered is painted again from the same facet further along its fold, in the colours of the painting of the land; sky, castle and trees behind them likewise. `s15_ink` and `s15_ink2` are untouched. They are still there in the shots before the cut at 7.75.
+- Open: from about 10.5 s on, some mended patches of paper are a little rough when one stops the picture.
+MOVED: 5.0 -> 5.875, the cut to the closer shot
+MOVED: 5.9 -> 5.25, the tune breaks off (now on the ring eyes)
+MOVED: 3.9 -> 4.25, HOME, the tune of the valley (now on his face)
+GONE: 4.4 to 5.0 the jump for joy (its bells); 5.4 to 5.9 the foot over the edge
+NEW: 4.25 cut to his face; 5.25 the ring eyes; 5.5 the Compass comes up

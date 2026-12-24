@@ -52,7 +52,7 @@ def frame(n):
     card=todo.copy(); todo|=cv2.dilate(sh,np.ones((11,11),np.uint8))&(vis>=0).astype(np.uint8)
     s=skia.Surface(W,H); cv=s.getCanvas(); cv.clear(0); [pic(cv,k[0],m) for d,m,k,w,M in oth]; ot=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]>6; [pic(cv,k[0],m) for d,m,k,w,M in c_]; solid=cv2.dilate((s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]>6).astype(np.uint8),np.ones((7,7),np.uint8))>0; solid|=todo>0
     ot_=cv2.dilate(ot.astype(np.uint8),np.ones((7,7),np.uint8))>0; todo[(card==0)&ot_]=0
-    if not todo.any(): return im,0
+    if not todo.any(): return None,0
     L=lin(im); td=todo>0; best=np.zeros((H,W),np.float32); fill=np.zeros_like(im); NJ=geo.NJ; ii,jj=T//NJ,T%NJ; got=np.zeros((H,W),bool)
     # each missing piece of a facet comes from the same facet further along or beside its fold: its light from there, its colour from the painting of the land
     for i in np.unique(vis[td]):
@@ -77,7 +77,7 @@ def frame(n):
         cv.clear(0); pic(cv,k2[0],m2); o_=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType); al=o_[...,3]>200; hit=al&td&(card>0)&(dz>d2)
         if not hit.any(): continue
         fr=al&ring&~td&(cv2.erode((~td).astype(np.uint8),np.ones((5,5),np.uint8))>0); tl=lin(o_[...,:3].astype(np.float32)/255)
-        if fr.sum()<40: continue
+        if fr.sum()<8: continue
         r=np.median((L[fr]+.004)/(tl[fr]+.012),0); fill[hit]=srgb(tl[hit]*np.clip(r,0,1.6)); got|=hit
     # the sky behind them: a piece of the same sky from beside them
     free=(vis<0)&~solid; hole=td&~got&(vis<0); nc,cc,st,_=cv2.connectedComponentsWithStats(hole.astype(np.uint8))
@@ -98,5 +98,7 @@ def frame(n):
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True); f0,f1,st,of=(int(x) for x in sys.argv[1:5])
     for n in range(f0+of,f1,st):
-        im,r=frame(n); x=(im*255+.5).clip(0,255).astype(np.uint8); cv2.imwrite(f'{OUT}/{n:05d}.jpg.tmp.jpg',x[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444]); os.replace(f'{OUT}/{n:05d}.jpg.tmp.jpg',f'{OUT}/{n:05d}.jpg')
-    print(n,r)
+        im,r=frame(n)
+        if im is None: print('untouched',n); continue      # nobody to take away: the frame stays the one it was
+        x=(im*255+.5).clip(0,255).astype(np.uint8); cv2.imwrite(f'{OUT}/{n:05d}.jpg.tmp.jpg',x[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444]); os.replace(f'{OUT}/{n:05d}.jpg.tmp.jpg',f'{OUT}/{n:05d}.jpg')
+    print('done',f0+of)

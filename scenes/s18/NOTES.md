@@ -127,3 +127,21 @@ MOVED: 27.45-29.1 -> 26.7-28.1 camera goes back; 28.1-29.4 the finished page, st
 - The state before is in out/versions/s18_touch (code and video).
 
 MOVED: nothing (the flesh stays 24.5-25.375, now from the hem up). NEW for the sound: 24.125 the brush comes up, 24.375 touches the hem (small wet touch), further touches 24.75, 25.0, 25.125, gone at 25.625
+
+## The child comes home, and the scar (24 December, 10:01-)
+- **The wall child of scene 4** (`child18.py`; pictures `wallchild.py` -> assets/cut/s18/wall_*.png: the paint of assets/cut/s04, on paper with a cream edge, once grey, once red, with a painted smile). It is the LAST one he lifts out: 2.75 its eyes in the dark, 3.0 it takes his hand, 3.25-3.5 it hangs on his hand in front of the black hole, 3.75 set down at his knee. Where his hand and the red thread touch it the red comes back: 3.75 hand, 3.875 head and chest, 4.0-4.125 all of it, a hop. It pulls with them, falls over with them, ducks under the first leaf, looks up at him in the empty picture, runs after him over the snail (16.25-16.75) and stands behind him on the branch, its hand on his sleeve as in the cave (`CH.home`, from 17.5, first seen at 26.7).
+- **The scar** (`ends`, `fold`, `scar`): from the moment the hole is shut (7.5) the return threads are gone; ten short uneven bars, both ends in a needle hole, over one thin brown line and a few small folds. The thread leaves the last bar in one flat round loop (`loop`) and is the vine.
+- **The pull** is .75 s longer: 5.875 heave, 6.375-6.5 narrower, 6.625-6.75 it slips back, 6.875-7.375 all of them pull, 7.5 SHUT. The camera stands still from 7.2 to 7.8. `oldp()`: the acting between 6.5 and 9.25 still has the numbers of the old clock; the time comes out of the quiet (they are safe: four poses instead of six, awkward: five instead of eight).
+- **0.125-0.375**: his stretched arm sinks in poses, the Marotte comes over in two, and she keeps her shadow on the skin until she begins to sew.
+- The last ones tumble out earlier (whome 2.75, sewer 2.625), so that the child is alone at the end.
+- Scene 19 draws the child with `S.X.CH.home`; it takes this page from `out/versions/s19_s18page3`. If this scene changes again: copy its .py files there and render s19.
+- The state before is in out/versions/s18_heart.
+
+MOVED: 3.125 -> 2.75 the small green one, 3.375 -> 2.625 the grey demon pop out (all inside the one cork-pop roll 2.5-3.1)
+MOVED: 6.625 -> 6.875 the third heave begins (long, all together, rope creaks up to 7.375); 6.75 -> 7.5 SNAP, it is shut (drum, thread twang); 7.0 -> 7.75 bodies on vellum; 7.13-7.4 -> 7.875-8.0 the loose end drops
+MOVED: 7.625 -> 8.25 the palm on the seam; the long warm breath 7.625-8.25 -> 8.25-8.625; the silence 8.25-9.25 -> 8.625-9.25 (blink 8.625 -> 8.875)
+NEW: 3.0 a very small hand in his hand; 3.125-3.25 one soft strain upwards; 3.75 two tiny feet on vellum
+NEW: 3.75-4.125 the red comes back (one small warm rising tone in three steps, 3.75, 3.875, 4.0), 4.125 a tiny hop, 4.25 it lands
+NEW: 6.625 the thread slips (short creak down), 6.75 a breath
+NEW: 10.0 the child ducks under the leaf (nothing, or one tiny breath in); 16.25-16.75 four quick tiny steps, it runs after him
+Everything from 9.25 on is where it was.

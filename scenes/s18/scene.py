@@ -11,7 +11,7 @@ from kit.outsider import outsider
 from kit.puppet import mat
 from skin import SKIN,Closing
 _a='vec4 pl=textureGrad(plate,u,dFdx(v)/vec2(2500.,1520.)*.76,dFdy(v)/vec2(2500.,1520.)*.76);'; assert _a in SKIN
-SKIN=SKIN.replace('c*=1.-.55*pk*exp(-dd*dd/60.); c*=1.-.16*pk*exp(-abs(dd)/30.);','{ float yt=smoothstep(ytop-6.,ytop+34.,w.y); c*=1.-.55*yt*pk*exp(-dd*dd/60.); c*=1.-.16*yt*pk*exp(-abs(dd)/30.); }').replace('uniform sampler2D plate','uniform float ytop; uniform sampler2D plate',1); assert 'ytop-6.' in SKIN          # above the first stitch the skin is whole
+SKIN=SKIN.replace('c*=1.-.55*pk*exp(-dd*dd/60.); c*=1.-.16*pk*exp(-abs(dd)/30.);','{ float yt=smoothstep(ytop-6.,ytop+34.,w.y); c*=1.-.34*yt*pk*exp(-dd*dd/60.); c*=1.-.16*yt*pk*exp(-abs(dd)/30.); }').replace('uniform sampler2D plate','uniform float ytop; uniform sampler2D plate',1); assert 'ytop-6.' in SKIN          # above the first stitch the skin is whole
 _b='float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333));'; assert _b in SKIN; SKIN=SKIN.replace(_b,_b+' if(heal>0.) em=mix(em,dot(texture(plain,PU(w)+e/vec2(2500.,1520.)).rgb-texture(plain,PU(w)-e/vec2(2500.,1520.)).rgb,vec3(.333)),heal);')
 SKIN=SKIN.replace(_a,_a+' if(heal>0.) pl=mix(pl,textureGrad(plain,PU(w),dFdx(w)/vec2(2500.,1520.)*.76,dFdy(w)/vec2(2500.,1520.)*.76),heal);').replace('uniform sampler2D plate','uniform sampler2D plain; uniform float heal; uniform sampler2D plate',1)          # his torn lines and the gold trace of his circle fade while the skin heals; the healed skin lies at its own place, so it is not stretched beside the seam
 HX,HY,F=LY.HX,LY.HY,LY.F; DUR=30.; OLD=28.          # OLD: the length on the inner clock, see warp()
@@ -109,7 +109,7 @@ def fold(S):
     for j,(a,b) in enumerate(ends(S)):
         for i,(e,d) in enumerate(((a,-1),(b,1))):
             m=-1 if rnd('fs',j,i)<.5 else 1; an=m*(.10+.22*rnd('fa',j,i)); L=16+20*rnd('fl',j,i); v=np.linspace(0,1,9); x=e[0]+d*(3+L*v); y=e[1]+L*v*math.sin(an)+m*3*v*v; q=np.stack([x,y],1); w=6.5*np.sin(np.pi*(.12+.88*v))**.8; dk.append((q,w,0.)); li.append((q+[-1.,-3.],w*.8,0.))
-    _ribbons(S,so,li,1.,0,.20*k,(1.,.97,.86)); _ribbons(S,so,dk,1.,0,.17*k,(.36,.20,.10)); _ribbons(S,so,[(C,(np.sin(np.pi*u)**.4)*6.5+1.,0.)],1.,0,.80*k,(.13,.07,.05))
+    _ribbons(S,so,li,1.,0,.20*k,(1.,.97,.86)); _ribbons(S,so,dk,1.,0,.17*k,(.36,.20,.10)); _ribbons(S,so,[(C,(np.sin(np.pi*u)**.4)*5.+1.,0.)],1.,0,.42*k,(.32,.17,.10))
 def loop(S):
     """from the last stitch round to the foot of the vine. s17's units"""
     s=tail(S); st=(S.V.stem[0]-[HX,HY])/F; x1=max(s[0]+50,st[0]+18); return [tuple(s),(lerp(s[0],x1,.52),s[1]+2),(lerp(s[0],x1,.90),s[1]+13),(x1,(s[1]+st[1])/2+2),(st[0]+4,st[1]-2)]

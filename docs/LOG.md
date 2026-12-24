@@ -233,3 +233,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **10:09** 10:10 s14 final 10:09 approved: the tower leans clearly, he holds on, the thumb with his ring pushes it upright.
 
 **10:12** s11 final 10:12 approved: new crisp ground, ink on the enlarged buildings, arm under the robe, shocked sun. s14 second final 10:11 approved. Joins 11-12 1.33, 10-11 as before.
+
+**10:15** s18 final 10:15 approved: the wall child comes home, the stitches are a scar, the hole shuts in heaves, the join from 17 is softer. s19 must follow with the same page.
+
+**10:17** s19 final 10:16 approved: the child is on the page in all shots until the page turns; last frame unchanged.

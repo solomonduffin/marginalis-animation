@@ -86,3 +86,13 @@ MOVED: 14.75 -> 15.375, the cut to the wide shot; hops and bells of the Marotte 
 In the shot of the order (11.3-12.75) he has the red shoes and the blue stocking of the shared robe of 06:28; from the cut at 15.375 on scene.py takes `robe_darkshoes.png`, so that the last frame stays exactly the one s12 begins with. No event moved.
 
 Touched by the director, 24 Dec 09:42: in the wide sunset the sun starts lower (y -295 at 15.25 instead of -480), so it goes on from where he has pulled it. No event moved, last frame the same.
+
+24 December, 10:12, sharpness and the sun (before: out/versions/s11_heart/, code and video; to go back copy scene.py and s11.mp4 from there). `bake_heart.py` made assets/cut/s11/h_*.png: **h_ground** = new ground, two picture points for one stage unit, grass from scene 2's own meadow (Spinola July), sand from the strokes of its path (Spinola September), in the layout and colours of the old one, with drawn stones, pen strokes, blades, tufts, small flowers; **h_castle, h_middle, h_town, h_jround, h_sky** = the same enlarged plates with firmer edges, the painter's dark lines one shade darker, fine pen strokes along the forms, paper grain; colours kept. All of it is used only before 15.375 s (`HP`, `HG_` in scene.py); the sunset takes the old plates, because its last frame belongs to s12.
+Close shot of the king: his near arm comes from behind the edge of the robe (`sleeves='behind'`), no pin on his chest any more. The Compass now shuts on the sun at 14.50 instead of 14.75 and holds it for 0.375 s (before 0.125 s) with a shocked face (h_sunshock.png: the sun of s05 with wide eyes and a round mouth); the time comes from the command (two poses fewer, tables HIM and LNN). From 14.875 on everything as before. Compared with the old video: frame 0 and frames 369 to 395 (from 15.375) the same in the compared area, stills at 0, 15.38, 15.8, 16.46 identical point for point.
+Known weak: the command before the lids begin to sink is only 0.25 s now (he goes on shouting while they sink); the finer grain makes the slow camera moves look a little busier.
+MOVED: 13.25 -> 13.00, the lids of the last house begin to sink
+MOVED: 13.38 -> 13.12 (small eye) and 13.62 -> 13.38 (the two big ones), the last house shuts its eyes
+MOVED: 13.88 -> 13.62, his sigh; 14.10 -> 13.85, he shuts his eyes
+MOVED: 14.25 -> 14.00, his eyes turn gold
+MOVED: 14.50 -> 14.25, the Compass comes up; 14.62 -> 14.38, it opens round the sun (rising ring of metal)
+MOVED: 14.75 -> 14.50, the Compass snaps shut on the sun; NEW 14.50-14.87 the pinched sun trembles, shocked (a tiny squeak would fit). 14.88 (falls asleep), 15.00 (the drag) and all later events unchanged

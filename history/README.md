@@ -2044,6 +2044,26 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s11/1012_s11cmp.jpg)
 
+**10:14  s18.** s18: final version 12
+
+[watch the clip](s18/1014_final.mp4)
+
+**10:15  s18.** The finished page: the wall child is home, the wound is a scar
+
+![](s18/1015_the_page_with_the_child.jpg)
+
+**10:15  s18.** The wall child is lifted out last, grey, and the red thread brings its colour back
+
+![](s18/1015_child_comes_home.jpg)
+
+**10:16  s19.** s19: final version 13
+
+[watch the clip](s19/1016_final.mp4)
+
+**10:17  s19.** Scene 19 with the child on the page until it turns
+
+![](s19/1017_s19_child.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
