@@ -1,7 +1,7 @@
 // The sky as an inked plate: flat bands, engraved horizontal line-work that thickens with the dark, rays and rings round the sun.
-uniform float sr,ecl,warm,calm;
+uniform float sr,ecl,warm,calm; uniform vec2 off;
 float eng(float y,float x,float n,float w){ float h=y*n+.55*sin(x*1.7+y*3.)+.22*sin(x*5.3+2.*y)+.5*vnoise(vec2(x*2.2,y*n*.5)); float d=abs(fract(h)-.5)*2.; float a=fwidth(h)*1.6; return smoothstep(1.-w-a,1.-w+a,d); }
-vec4 image(vec2 p){
+vec4 image(vec2 p){ p-=off;
   float r=length(p); float y=p.y+.05*sin(p.x*1.3+T*.05);
   vec2 q=vec2(p.x*.55,y*1.9)+vec2(T*.006,0.); float f=fbm(q*1.5+fbm(q*2.1+3.)*1.1); float g=y*.5+.5+(f-.5)*.42; g+=.07*exp(-3.*max(r-sr,0.))*-1.;
   vec3 c0=vec3(1.,.83,.46),c1=vec3(.98,.62,.22),c2=vec3(.90,.36,.10),c3=vec3(.62,.15,.09),c4=vec3(.20,.13,.17),c5=vec3(.07,.22,.26);

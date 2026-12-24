@@ -16,3 +16,8 @@ The choice is on screen now, and the border growing round the page is glorious. 
 a. In the empty frame (13 to 14.5 s) he hangs in a V with straight legs together: a leap needs bent knees, one forward one back, the head turned; and before the leap he needs his moment: he stands INSIDE the frame, the best place on the page, looks round at the emptiness, looks down at the snail waiting in the margin (4 to 6 poses each). Then he goes.
 b. 10.5 s: he sits with closed fists. When the creatures come out he helps them with the OPEN hand (show 'openR' or your own open hand), clearly visible at least twice.
 c. The first seconds after the last stitch: hold the whole company looking at the closed seam for half a second. They are safe.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The climb: at 12.4 s he sits in the margin and one pose later he stands in the frame and a snail has popped on. Show him getting up and stepping over the frame line (0.5 s), the snail crawls in. Alone in the empty centre 1 s longer: left, right, then down at the others. Then the jump.
+2. The faces in the hole vanish in one pose at the start: each stays until it is pulled out.
+3. The thread he holds at the end of 17 and the start of 18: no more than 0.7 s of stillness across the cut.

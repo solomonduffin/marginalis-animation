@@ -16,3 +16,8 @@ b. MUST. The snarling fox at 9.25 to 12.9 s wears a bishop's mitre and carries a
 c. MUST. The dark shapes that come out of the light (0.4 to 4.8 s) are blurred black shadows: make them sharp cut paper with a thin light edge and visible inner lines, growing out of the white.
 d. The blind critic's other points, worst first, as far as time allows. The angels and drolleries quarrel over the scroll of music: that must read at a glance (who pulls, who sings, who is hit).
 e. Length stays 18.0 s; first picture (white) and last picture (the two flat halves) stay.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The wide view of the parade under the ribbon of music is the richest picture of the film and rests for half a second: 1 s more after it settles, 0.5 s more for the elephant with the Marotte, 1 s less for the egg creature.
+2. The torn paper at the bottom centre at 2.5 s ends in a ruler-straight vertical cut: tear it.
+3. The shell that fills the frame at the end looks like fur made of digital strokes: a large painted or engraved shell (growth lines, cracked paint, gold), or pass faster and nearer the edge.

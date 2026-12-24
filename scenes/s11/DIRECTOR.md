@@ -7,3 +7,9 @@ THE TOWER (22:32) is ready as assets/cut/s09/tower.png, one transparent picture 
 
 FROM THE DIRECTOR, 23:38, newest section.
 The light in the corner (w10.rift) is now the drawn, engraved one of kit/riftlight.py; it arrives by itself. Keep the wash of light over it thin.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. STORY. In the first 2 s it must be HIS city: the red hats, a corner of the portrait wall, the golden statue with a snail climbing on it. One person in a red hat gets it knocked off by a rabbit, feels the wind in the hair, and LAUGHS: the monsters free people. This prepares the ending.
+2. The devil who paints the lady is the best gag: she who had to paint only HIM gets her own picture. Hold her pleasure half a second longer.
+3. The windows' eyes shut in small groups over 0.8 s, not all at once.
+4. The shell at the start: the same painted one as in scene 10.

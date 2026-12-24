@@ -9,3 +9,7 @@ The new cape, the wheels, the planted Compass, the torn page: one of the three b
 
 FROM THE DIRECTOR, 23:38, newest section.
 The light behind the page is now DRAWN: kit/riftlight.py (`rift(S,x,y,r,white,pw,side)`), an endless funnel of engraved tongues; scene 10 uses it (stills out/frames/t_rift_1.50.png and t_rift_11.00.png). A blind critic called the old blurred rays "stock tie-dye". MUST: use the same light behind your tear, so that the join from 9 to 10 is one thing. Your SKY shader in tear.py: replace its picture by the source of kit/riftlight.py (SRC; map q and r to your camera and centre) and keep your flood to white and your iris light on the paper. What breaks through should be a wonder: hold the open hole at least 1.5 s before the white.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. WHY he does it: the first small circle is finished, he looks at it, it is not enough: he opens the Compass wider. Then again. "Nothing is big enough to fill the hole."
+2. No arm growing out behind his head without a shoulder (5 to 8 s).

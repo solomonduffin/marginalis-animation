@@ -5,3 +5,6 @@ FROM THE DIRECTOR, 23:33, after watching your newest final.
 A magnificent opening. The only things left:
 a. MUST. From 5.4 to 6.6 s the two clasps at the right show a smeared relief of vertical streaks, while scene 19 has fine scrollwork on the same clasps. Give both scenes the same scrollwork; re-render only the frames in which they are visible.
 b. The picture in the book must be the first picture of the present scene 02 (out/handover/s02_first.png): scene 02 is still being improved, compare just before your last final.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The empty snail shell should have half a second of candle light on its own (it is alive at the end of the film).

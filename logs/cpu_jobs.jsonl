@@ -135,3 +135,7 @@
 {"at": "22:33:07", "label": "sound mix, new cut", "wait": 0.0, "run": 120.4}
 {"at": "22:33:44", "label": "s08 king", "wait": 0.0, "run": 54.9}
 {"at": "23:38:26", "label": "s08 crowd caps", "wait": 0.0, "run": 141.6}
+{"at": "23:41:10", "label": "s15 plain", "wait": 0.0, "run": 13.2}
+{"at": "23:41:15", "label": "s02 bake r5", "wait": 0.0, "run": 3.7}
+{"at": "23:41:29", "label": "s02 bake r5 far", "wait": 0.0, "run": 8.0}
+{"at": "23:41:48", "label": "s15 plain", "wait": 0.0, "run": 11.6}

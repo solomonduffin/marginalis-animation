@@ -12,3 +12,10 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 
 FROM THE DIRECTOR, 23:38, newest section.
 Strangers understood the crowd, the bread and the wish. Still not on screen: (4b) the crown slipping over his eyes and being pushed back, big in the frame; (6b) the Marotte looking up at him, ignored: he once looked at it, now he does not. Also the pale halos (aged edge in single sprites, edge=.85). The house and the ground at 7.5 to 9.8 s are softer and flatter than the people: sharper ground, a real shadow under the house. The sun with the red face behind him is wonderful: at 15 s his head should be exactly in its centre, because this is the first time he wears it like a halo.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The join to scene 06 is broken: there the sun, sky and Marotte's place are different pictures. Export your true last frame to out/handover/s05_last.png with every final; the builder of 06 uses it as the picture that is lifted away.
+2. The finished house gets 0.7 s of rest with the builder's reaction (it is the first thing that will be destroyed in scene 06).
+3. The Marotte hops up for a hug; he reaches past it for the crown (0.7 s, big enough to read). This is the friendship that the end mends.
+4. White bands round everybody are twice as thick here as in the valley: half as thick, cream, not white; none round the thin legs of the Compass.
+5. He looks see-through against the disc in the first second: make him solid. Match his first pose to the end of scene 04.

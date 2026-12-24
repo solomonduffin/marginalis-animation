@@ -105,3 +105,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **23:34** Started: direction + gauntlet for 12 scenes (15 16 12 04 | 13 14 17 11 | 02 06 08 18) and three fresh critics on the whole film (watch2, 6:23). Next wave: 03 05 07 09 10 01 19.
 
 **23:36** New shared rift light (kit/riftlight.py): an endless funnel of engraved tongues instead of the blurred rays the blind critic called tie-dye
+
+**23:38** Started the remaining scenes: 10 09 05 | 03 07 19+01. All 19 scenes are now in work.

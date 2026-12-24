@@ -5,3 +5,8 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 2. LENGTH 22.0 s. The refusal is the moral centre of the film and takes half a second. He measures her hand with the Compass; draws the circle round himself over 1.0 s; the closed circle with her hand still open holds 0.75 s, camera locked; only then he drifts up. After he has gone hold on her open hand and the gap in the ring 1.0 s, her face turning after him. He is small and alone against the sun.
 3. The crown stays on his cap (show includes 'crown').
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand when he almost takes the angel's hand, then pulls it back and measures with the Compass instead.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The refusal in three plain steps: his EMPTY hand reaches and nearly touches hers. The Compass shines in the other hand; he looks at it. He takes the empty hand back, holds the Compass with both hands, and it pulls him up while he looks back. Then 1 s on her hand, still open and empty.
+2. The crown stays on through the whole fall (askew, he holds it with one hand: funny and in character).
+3. The waiting beside the angel is 1 s too long.

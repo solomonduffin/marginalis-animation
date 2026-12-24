@@ -4,3 +4,6 @@ FROM THE DIRECTOR, 22:17, after watching your final. A beautiful wood: the depth
 3. The glint in your last frame must have the size and brightness of the first frame of out/scenes/s04.mp4 (40 px wide, at (0,-40)); compare the two frames side by side.
 4. Re-rendering brings in the Fool's new shoulders (brass pins). Your first frame must equal the last frame of out/scenes/s02.mp4 (that scene is being changed now, its closing trunk too: check it just before your last final).
 5. He carries the Marotte here, no crown, no Compass. The snail stays: it has followed him since the valley.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. Strangers call both joins of this scene (2 to 3, 3 to 4) among the best of the film: keep them.

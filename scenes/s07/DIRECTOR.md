@@ -9,3 +9,7 @@ a. The king above the clouds: the Fool gives the Marotte away without looking (1
 b. The masons carrying stones at 7.25 and 8.5 s are one drawing eight times in the same pose: different walk phases, two or three different hats and loads, one of them looks up at the gold.
 c. The cut paper has pale halos: the aged edge comes by itself in puppets; add edge=.85 to single sprites (not to clouds and landscape).
 d. The first second: the slit of light opens onto the building site. Something must be moving on it from the first visible frame.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The throne: his hands are oval lumps without thumb or wrist. Use the fists of the rig (assets/cut/fool/motley) with ermine cuffs. The red lap has a gap where it meets the body: overlap and shade it.
+2. JOIN 07 to 08: scene 08 now starts from your last frame (red-brown streaks). Keep it exactly and export it to out/handover/s07_last.png with every final.

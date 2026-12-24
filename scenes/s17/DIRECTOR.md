@@ -5,3 +5,9 @@ TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('o
 
 FROM THE DIRECTOR, 23:33, after watching your newest final.
 Blind critics now name one real fault, and I agree with it: at 21 to 25 s the Fool holding the Marotte is made of parts from different drawings: smooth heavy even outlines on the hugging arms, hands and legs, scratchy broken paint on face and jacket, coarse jagged lines on cap and shoes. Redraw the hug parts so that they are one drawing with his face and jacket: thin broken brown line, worn paint, real cloth from the card scan; the hand must CLOSE round the stick, not lie on it like a glove; and no change of arms within one pose at 27.25 s.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. STORY, MUST. He must understand, not only be sad: during the long silence the small white DAISY (the one the poet smelled when he was turned to gold in scene 08; it is sewn into the seam in scene 18) floats up out of the hole and lands at his knee, with one flake of gold. He looks at it for 5 poses. Only THEN he takes off the crown and throws it in. Keep the length of 29 s and the silence; take the time from where he sits doing nothing.
+2. The hole must be HIS tear: thin torn lines running out of it and a faint gold trace of the great circle on the page round it.
+3. The page has the parchment texture from the first frame (agree with scene 16's last frame, out/handover).
+4. In the hug his near sleeve is a big smooth egg with a hand on its end: redraw it as an arm bent round the stick.

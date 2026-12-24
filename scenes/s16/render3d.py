@@ -106,7 +106,7 @@ def setup(t):
             for n,R,rr,yy,gg in(('halo',tl.HALO_R,.022,1.7,gap),('halo2',tl.HALO_R+.30,.0095,1.75,0)): 
                 L=math.pi-gg; put(n,(tl.tube(O[n][1],O[n][2],R,rr,-math.pi/2-L*a,-math.pi/2+L*a)+[0,yy,0])@th.T+R0)
         for i,q in enumerate(SOL):
-            an=tl.HOME+2*math.pi*(i+1)/(tl.NSOL+1); d=abs(((an+math.pi/2+math.pi)%(2*math.pi))-math.pi)/math.pi; k=tl.ramp(t,18.2+1.9*d,18.7+1.9*d); q.hide_render=k<=0; q.scale=(k,k,k); q.location=mathutils.Vector(th@tl.halo_at(an)+R0); q.rotation_euler=(t*.7+i,t*.5+i*2,0)
+            an=tl.HOME+2*math.pi*(i+1)/(tl.NSOL+1); d=abs(((an+math.pi/2+math.pi)%(2*math.pi))-math.pi)/math.pi; k=tl.ramp(t,18.2+1.9*d,18.7+1.9*d); q.hide_render=k<=0; q.scale=(k,k,k); q.location=mathutils.Vector(th@tl.halo_at(an)+R0); q.rotation_euler=(tl.tp(t)*.7+i,tl.tp(t)*.5+i*2,0)
     else:
         for q in SOL: q.hide_render=True
 OUT='out/frames3d/s16/'

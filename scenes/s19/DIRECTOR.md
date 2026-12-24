@@ -11,3 +11,8 @@ The full border, the light under the snail, the real snail on the desk, the last
 a. The snail on the desk is hard to see: a touch more candle light on its shell and horns, and let it move a little (one horn, a small step) while everything else is still.
 b. In the page the Fool settles and then looks at US for a moment, content, before the leaf turns. Hold 6 poses.
 c. Scene 18 may still change: your first frame must equal its last.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. After the candle goes out: the wick glows and the smoke lives 2 to 2.5 s, 1 s of black, not more.
+2. The snail moves BEFORE the light goes: horns out, looks at the candle; then the light goes out.
+3. The facing page and the clasps fade up out of nowhere at 0.4 s: let them be there in the dark from the start.

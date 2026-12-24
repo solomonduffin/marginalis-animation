@@ -63,3 +63,7 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 8. The compass is in his right hand unless the scene is about changing hands.
 
 New lengths in seconds: s04 20, s06 19.375, s08 17, s11 16.5, s13 22, s15 18, s16 29.5, s18 30, s19 16. All others as before. If you own one of these: change DUR, keep IN and OUT frames.
+
+## The middle of the film needs one thread (23:41, after the second viewing by strangers)
+From scene 11 to 15 worlds followed each other by matching shapes, not by what the Fool does. The thread: **in every world he tries to put his circle round it, and each time the Compass does less and he is smaller.**
+11 the city is his, and the monsters free its people. 12 his ring turns the gods of all peoples to blank paper; the answer rises behind him. 13 a hand is offered, he holds on to the Compass. 14 the Compass cannot span one fingernail. 15 his line folds his own home. 16 he gives the Compass away. 17 the daisy comes out of the hole, he understands, the crown goes.

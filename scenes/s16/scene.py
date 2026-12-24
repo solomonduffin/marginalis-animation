@@ -1,17 +1,17 @@
 """s16 THE GEOMETER. Smooth things come from tl.py (one clock for 2D and 3D); the plaster is rendered by render3d.py; paper lives here at 8 poses a second."""
 from kit import *
 import numpy as np, skia, os, sys
-sys.path.insert(0,'scenes/s16'); import tl, solid
+sys.path.insert(0,'scenes/s16'); import tl, solid, give
 from tl import cl, sm, s3
 DUR=29.5
 VEL=(0xE9/255*1.143,0xDD/255*1.055,0xC0/255*.998)      # measured against the first frame of s17
 # Two clocks. t = the scene on screen. T = the clock everything in tl.py and the plaster frames were made on. WARP says which T is shown at t.
-WARP=[(0,0),(3.,3.),(3.75,4.5),(4.5,5.25),(7.4,8.75),(11.45,12.80),(12.70,16.55),(13.05,17.25),(13.70,17.90),(22.15,26.35),(22.70,26.90),(25.65,28.20),(26.45,28.35),(27.34,29.24),(28.22,29.72),(29.5,31.0)]
-LEAVE=25.85; NOW=[0.]      # the Compass leaves his hand at LEAVE (screen clock); NOW = screen clock of this frame
-def W(t): return float(np.interp(t,[a for a,_ in WARP],[b for _,b in WARP]))
+WARP=[(0,0),(.5,.85),(3.25,4.5),(3.9,5.25),(5.8,8.75),(9.65,12.80),(10.9,16.55),(11.22,17.25),(11.85,17.90),(tl.G0,26.15),(tl.G2-1e-4,26.15),(tl.G2,29.72),(29.5,31.0)]
+# From G0 to G2 the giving has its own clock: T = 100 + t (see tl.py). give.py holds the acting.
+NOW=[0.]      # screen clock of this frame
+def W(t): return 100.+t if tl.G0<=t<tl.G2 else float(np.interp(t,[a for a,_ in WARP],[b for _,b in WARP]))
 _kstep=step
 def step(T): return W(_kstep(NOW[0]))      # paper keeps its 8 poses a second on the screen, whatever the other clock does
-def CT(): return float(np.interp(NOW[0],[LEAVE,27.34],[28.33,29.24])) if NOW[0]<27.34 else W(NOW[0])      # clock of the Compass's way home
 SPEC=np.array([(1.,.10,.06),(1.,.42,.05),(.85,.80,.08),(.18,.95,.22),(.06,.75,.85),(.12,.35,1.),(.50,.10,.95)]); SPEC=SPEC/SPEC.sum(0)
 WAVE='''
 uniform vec3 C,rt,up,fw,ex,ey,ez; uniform float FF,wt,LAM,ring,cont,amp,lvl,only; uniform vec2 s0,s1,s2; uniform vec3 AA; uniform vec3 sp[7];
@@ -46,6 +46,7 @@ def setup(S):
     # ring places: evenly on the crests of the first wave
     lam=tl.LAM; k=np.arange(1,20); w=k/k.sum(); kk=rng.choice(k,N,p=w); order=np.argsort(kk,kind='stable'); th=np.zeros(N); pos=0
     for q in k: c=int((kk==q).sum()); th[order[pos:pos+c]]=2*np.pi*(np.arange(c)+rng.random(c)*.25)/max(c,1)+rng.random(); pos+=c
+    xy0,_=tl.project(P@solid.turn(0.).T,0.); d0=np.hypot((xy0[:,0]-150)/1.,(xy0[:,1]-14)/2.2); w0=(P@solid.turn(0.).T)[:,1]<-.05; ii=np.nonzero((d0<42)&w0)[0]; ii=ii[np.argsort(d0[ii]+rng.random(len(ii))*30)][:900]; T=T.copy(); T[ii]=np.linspace(0,1,len(ii))**.55*1.25-.03      # frame 1: the first grains leave the seam
     S.pt=dict(P=P,n=nr,T=T,col=col,k=kk,th=th,r=rng.random((4,N)),pin=rng.normal(size=(N,3)))
     S._last=None
 def Image_open(p):
@@ -60,12 +61,12 @@ vec4 image(vec2 p){ vec2 q=(p*vec2(540.,-540.)-off)/z; vec2 px=1./vec2(1920.,108
  float d1=clamp((.80-L)*1.25,0.,.92),d2=clamp((.42-L)*1.5,0.,.8); float ink=max(smoothstep(d1+.16,d1-.16,w1)*step(.02,d1),smoothstep(d2+.16,d2-.16,w2)*step(.02,d2));
  float g=fbm3(vec3(q*.012,1.)),g2=fbm3(vec3(q*.11,4.)); vec3 pap=vec3(1.05,1.0,.90)*(.90+.13*g+.10*g2); vec3 e=pow(L1,.80)*pap*1.06; e*=1.-ink*.66*hs; b*=1.; vec2 dd=(s0-dk.xy)/dk.z; e*=1.-dk.w*exp(-dot(dd,dd)); return vec4(mix(b,e,hk),a*op); }'''
 def dark(S,t):      # the bright tip of a wing beside him steps back while he gives
-    k=tl.ramp(t,26.0,26.8)*(1-tl.ramp(t,28.35,28.8)); 
+    k=0
     if k<=0 or not hasattr(S,'fm'): return (0.,0.,1.,0.)
     x,y,h=S.fm[:3]; return (float(x+.38*h),float(y-.28*h),float(.30*h),float(.78*k))
 ZOOM=[(10.2,(1.,0,0)),(11.25,(1.52,-250,30)),(11.85,(1.56,-300,50)),(12.4,(1.60,330,-20)),(12.85,(1.62,370,-40)),(13.6,(1.45,150,0)),(16.3,(1.32,0,0)),(17.0,(1.30,0,0)),(17.85,(1.,0,0))]
 def plaster(S,t,op=1.,**fx):
-    f=min(int(round(t*24)),713); p=None
+    f=int(round(t*24)) if t>90 else min(int(round(t*24)),713); p=None
     for g in(0,-1,1,-2,2,-3,3):
         for m in('hi','lo'):
             q=f'{D3}{m}/{f+g:05d}.png'

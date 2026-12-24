@@ -4,6 +4,8 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
 from paper import paper,psetup,tower_at
+from clock import tau,CUT0,CUT1
+import close
 DUR=21.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
@@ -28,13 +30,13 @@ def cloudbank():
     for x,y,z,w,k,f,tone in [(-150,92,430,120,2,1,2),(-95,70,470,90,3,1,1),(170,98,440,130,4,-1,2),(235,60,480,110,2,-1,1),(-260,40,450,120,5,1,1),(90,120,500,100,3,1,2)]: out.append((x,y,z,w,k,f,tone,r.random(),0)); dr.append(.8)
     return np.array(out,'f4'),np.array(dr,'f4')
 def setup(S):
-    psetup(S)
+    psetup(S); close.setup(S)
     at=A.atlas(); I=Ink(S,at,sm=4096); d=S.d=dict(I=I); d['cl'],d['dr']=cloudbank(); I.clouds([f'assets/cut/s14/cl_{n}.png' for n in CL]); U=I.upload
     d['lift']=U(god(at,'tower',2,mat=BONE,mat2=RUST)); d['look']=U(god(at,'fan',1,mat=TEAL,mat2=RUST)); d['seat']=U(god(at,'wheel',4,mat=RUST,mat2=TEAL,arms=4)); d['horn']=U(god(at,'horns',3,mat=TEAL,mat2=STONE))
-    d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
+    d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
 
 def camera(t):
-    foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
+    t=tau(t); foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
 SHUT=1/48.                                                 # half-open shutter for the giants: they are smooth, and a page this dense would flicker without it
 def speed(a,b):
     """how far the picture moves between two moments, in pixels: every joint, and a point beyond it"""
@@ -48,8 +50,9 @@ def speed(a,b):
             if ok.any(): m=max(m,float(np.linalg.norm(u[ok]-v[ok],axis=1).max()))
     return m
 def draw(S,t):
+    if CUT0-1e-6<=t<CUT1-1e-6: close.draw(S,t,SKY,PAL,CPAL,ks,sm,headto); return
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
-    S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)])),calm=0.))
+    S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(tau(t),[(1.,1.),(4.,0.)])),calm=0.,off=(0.,0.)))
     n=min(10,1+int(speed(world(S,t-SHUT/2),world(S,t+SHUT/2))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
     for k in range(n): g=world(S,t+((k+.5)/n-.5)*SHUT); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
@@ -57,12 +60,12 @@ def draw(S,t):
     S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)
 def world(S,t):
     """everything that is built, at one moment: camera, models with their joints, clouds, light"""
-    d=S.d; I=d['I']; cam=camera(t); ecl=sm(t,17.2,20.3)
+    d=S.d; I=d['I']; cam=camera(t); ecl=sm(t,17.2,20.3); rt=t; t=tau(t)          # rt: seconds of the film, t: the old timing
     W=[]; add=lambda k,M:W.append((k,np.asarray(M)))
     Mx=lambda x,y,z,s=1.,ry=0.,rz=0.,rx=0.:T(x,y,z)@Ry(ry)@Rz(rz)@Rx(rx)@Sc(s)
     # the great roads: all of them run to the sun, each with its own idea of down
     add(d['beam'][0],[Mx(-10.5,-8.6,13)]); add(d['beam'][1],[Mx(15.5,14.6,15,1.,0,180)]); add(d['beam'][0],[Mx(-33,9,40,1.2,0,-90)])
-    for k,(M,v) in enumerate([(Mx(-10.5,-8.6,13),1.),(Mx(15.5,14.6,15,1.,0,180),.85),(Mx(-33,9,40,1.2,0,-90),.9)]): add(d['walk'][k],[M@T(0,.02,(t*v)%26.)])          # pilgrims on every road, each on its own floor
+    for k,(M,v) in enumerate([(Mx(-10.5,-8.6,13),1.),(Mx(15.5,14.6,15,1.,0,180),.85),(Mx(-33,9,40,1.2,0,-90),.9)]): add(d['walk'][k],[M@T(0,.02,(rt*v)%26.)])          # pilgrims on every road, each on its own floor
     # far gods, flat with distance
     add(d['seat'],pose(Mx(0,-41-46*(1-sm(t,1.4,5.6)),260,5.2),headM=Rx(3+4*math.sin(t*.25)),wheel=t*2.,arms=[dict(to=(e*(7.4-.3*q),(6.6 if q==0 else 1.2)+.5*math.sin(t*.3+q),-2.5),pole=(e,-.6,.1),hand=(e*.2,1,-.1),palm=(0,.3,-1),curl=(8,10)) for q in(0,1) for e in(-1,1)]))
     add(d['horn'],pose(Mx(-212,-100,430,11.5,-18+3*math.sin(t*.12)),arms=[dict(to=(-4.5,5.5+.6*math.sin(t*.2),-4),pole=(-1,-.5,0)),dict(to=(5,8+.8*math.sin(t*.2+1),-3),pole=(1,-.4,0),hand=(0,1,0))])); add(d['blk'][1],[Mx(-150,18+4*math.sin(t*.2+1),395,9.,20)])
@@ -73,18 +76,18 @@ def world(S,t):
         g=(t+q)/2.2; g=math.floor(g)+sm(g%1.,.0,.75); add(d['hang'][k],[Mx(x,y-g*.42*s,z,s,20*i)])
     # the Lifter sets a town on nothing
     up=sm(t,1.6,6.2); st=sm(t,6.4,7.6); off=sm(t,7.9,11.6); bx,by,bz=-11.3+2.6*st,-7+14.6*up+1.0*st-.7*sm(t,7.4,8.1),47.; add(d['blk'][0],[Mx(bx,by,bz,1.55,14-6*st)])
-    LR=Mx(-27.,-14.3+1.0*up-.5*off,61,2.35,-14); hx1=lambda dx,dy,dz:np.array([bx+dx,by+dy,bz+dz]); rest=[(-37.,-20.,50.),(-19.,-20.,46.)]; HA=[]; tw=tower_w(cam,t)
+    LR=Mx(-27.,-14.3+1.0*up-.5*off,61,2.35,-14); hx1=lambda dx,dy,dz:np.array([bx+dx,by+dy,bz+dz]); rest=[(-37.,-20.,50.),(-19.,-20.,46.)]; HA=[]; tw=tower_w(cam,rt)
     for e in(-1,1): p=hx1(e*4.9-.4,-8.2,1.2); p=p+(np.array(rest[0 if e<0 else 1])-p)*off; HA.append(dict(space='world',to=p,pole=(e,-.7,-.1),hand=(0.,1-1.6*off,-.35-.4*off),palm=(-e*.2,.5,-1),curl=(12+20*off,14),thumb=(30,5) if e>0 else (-58,32)))
     LC=Rx(-4-6*sm(t,1.2,2.2)*(1-up))@Ry(-3); hp=np.array([-27.,1.5,60.]); f=uni(uni(np.array([bx,by,bz])-hp)*(1-off)+uni(tw-hp)*off*.55+np.array([-.05,-.02,-.75])*(.55+.45*off))
     add(d['lift'],pose(LR,chest=LC,headM=headto(LR,LC,f,-3*off),lid=.18,look=(.09*(1-off)+.10*sm(t,11.2,11.6),.05*(1-off)-.10*sm(t,11.2,11.6)),arms=HA))
     for x,y,z,s,k,q in [(5.2,16.5+15*(1-sm(t,0.,5.)),88,1.25,1,1.),(12.5,-3-9*(1-sm(t,.4,5.6)),104,1.2,0,2.4)]: add(d['blk'][k],[Mx(x,y+.5*math.sin(t*.35+q),z,s,20*q+t*.6)])
-    look(S,d,cam,t,add)
+    look(S,d,cam,rt,add)
     j=sm(t,8.8,11.)*(1-sm(t,14.9,17.)); c=d['cl'].copy(); c[:,0]+=d['dr']*(t-8); sw=sm(t,9.2,11.4)*(1-sm(t,15.4,17.8)); asp=I.casp if hasattr(I,'casp') else np.ones((16,2))
     # the cloud deck swells up as the giant leans through it, and gives the small tower a quiet ground
     ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
-    ec2=sm(t,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
+    ec2=sm(rt,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
-    return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.6,20.8)))
+    return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(rt,19.6,20.8)))
 def uni(v): v=np.asarray(v,float); return v/max(np.linalg.norm(v),1e-9)
 def headto(root,chest,f,roll=0.):
     """local head matrix that makes the mask face the world direction f, whatever the body does"""
@@ -92,16 +95,16 @@ def headto(root,chest,f,roll=0.):
 def tower_w(cam,t,z=12.): x,y=tower_at(t); return cam.unproj(x,y,z)
 # x, top, z, width, picture, flip, tone, id, shade
 SWELL=[(-5.2,-1.2,23.5,11.5,2,1,1,.11,-.05),(3.2,-3.1,22.,9.,0,1,0,.23,.02),(10.5,-2.6,24.,11.,5,-1,3,.37,0.),(-12.5,-2.6,22.,10.,3,1,2,.53,.02),(-1.,-4.2,20.5,8.,4,-1,3,.61,.02),(7.,-4.4,20.,9.,1,1,2,.71,.0)]
-def look(S,d,cam,t,add):
+def look(S,d,cam,rt,add):
     """The Looker. Hangs a sphere in the sky, notices something, leans down, looks, straightens it, leaves."""
-    j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
-    ball_=np.array([10.5,12.6-1.6*sm(t,1.6,4.8)+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
+    t=tau(rt); j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
+    ball_=np.array([10.5,12.6-2.1*(sm(t,-.6,4.6)-sm(1.,-.6,4.6))+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
     tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
-    tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,t); front=np.array([-.25,-.02,-1.])
+    tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
-    lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(t)                                              # screen place of the tower's right side
+    lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
     tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,480)])),9.6)
     reach=sm(t,8.7,11.2)*(1-sm(t,14.9,16.7)); away=sm(t,4.7,8.1); hold=ball_+np.array([7.0+1.6*sm(t,4.5,5.7),-1.2+.5*sm(t,4.5,5.7),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
@@ -113,4 +116,6 @@ def look(S,d,cam,t,add):
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
-def moon(S,t,ecl): S.shader(MOON,dict(my=-2.*(1-sm(t,17.1,20.35))*.86,ecl=ecl))
+def moon(S,t,ecl):
+    '''it rises, slows down, and is still rising (14 px a second) when it passes the middle of the picture, exactly at the cut to scene 15'''
+    y=929.*(1-sm(t,17.1,20.6))+14.*(21.-t)*sm(t,17.1,20.6); S.shader(MOON,dict(my=-y/540.,ecl=ecl))

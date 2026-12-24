@@ -13,3 +13,8 @@ ANSWER TO YOUR QUESTION, 22:03: 19.375 s HOLDS (31 beats of 0.625 s). These note
 - Do not touch audio/cues/s06.json, the sound editor re-cuts it. Write the new timing into scenes/s06/NOTES.md as a plain list "second: what is heard". Every snap on a multiple of 0.625 s.
 - Copy the present 20 s final to out/versions/s06_20s.mp4 before you overwrite it.
 - New in the shared kit: the Fool has real shoulders with brass pins, the robe lies over the arms, and an open hand exists (end of docs/cast/FOOL.md). Stills now go to the front of the GPU queue: check with --at often.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. MUST. JOIN 05 to 06: critics call it a wrong version cut in: sun, sky grade and the Marotte's place jump on the cut. For the first 0.75 s use the real last frame of scene 05 (out/scenes/s05.mp4 last frame, or out/handover/s05_last.png if newer) as the painted backdrop that is lifted away. The bar starts moving on frame 1.
+2. The painter forced to paint his portrait: 0.6 s is too short for the human cost of the scene. 1.5 s, close, with one small action (she looks up, or the brush hesitates). Pay for it with one compass gesture fewer between 2 and 8 s.
+3. The far city is one print pasted side by side, cut straight against the sky: give each block its own cut-out outline with clear gaps, so that the sameness looks intended.

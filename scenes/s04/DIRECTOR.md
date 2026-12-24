@@ -7,3 +7,8 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 2. In the wide shots he looks like a pale sticker on a dark photograph. Tint him with the green of the room, give him a shadow side away from the hole in the roof, halve the pale edge, and take some sharpness off the whole scene (it is two to three times crisper than its neighbours).
 3. The little star that flashes at 16.2 to 16.5 s reads as a render fault. Make it one steady tiny size for 0.75 s, and let ONE of the Fool's ringed eyes swivel to it and back. Still tiny.
 4. First big close-up: his shoulder is a bare round disc on his chest. The shared rig is getting a brass pin there (assets/cut/fool/motley); re-render picks it up.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The last wide push (from 17 s to the end) shows nothing new: at most 2.3 s; the time you save goes to the touch.
+2. The violet crystal in the corner after the eyes is seen for 6 frames and reads as a fault: hold it 0.7 s and let the light on his cheek answer, or leave it out.
+3. His last pose must be the first pose of scene 05 (out/handover/s05_first.png), on the ring.

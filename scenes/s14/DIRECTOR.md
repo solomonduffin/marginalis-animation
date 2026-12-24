@@ -10,3 +10,8 @@ THE TOWER (22:32) is ready as assets/cut/s09/tower.png, one transparent picture 
 
 FROM THE DIRECTOR, 23:33, after watching your newest final.
 The finger that straightens the tower like a picture on a wall is wonderful and stays. The scene still needs the hand OFFERED to him (first MUST of the direction above): he must be big enough to be seen refusing it.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The joke of the offered hand: he holds the Compass against one fingernail and it does not open wide enough. He tries again. The giant looks, sighs, straightens his tower and turns away. A humiliation he cannot answer.
+2. It looks like another artist's picture beside the painted scenes: paper grain and slight fading over the flat colours, contours a little thinner and dark brown instead of black, cut-paper edges and drop shadows on clouds and great heads. The little people on the green strip are blurred: sharp at their final size, or fewer.
+3. He and his tower twice as large in the wide shots, against one calm area, with the same cream edge as everywhere.

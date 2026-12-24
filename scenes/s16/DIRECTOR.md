@@ -13,3 +13,10 @@ The engraved relief makes the forms and the being look like nothing else in the 
 a. MUST. THE GIVING, 23 to 27 s. He is small, his open hand cannot be seen, and nobody could say that he gives. Cut or push in so that he is at least half the frame high, the great eye large and close above him. In this order, each held at least 5 poses: he looks at the Compass in his hand; he looks up at the eye; he holds the Compass out to it on the OPEN hand (Puppet show=('openR',), the Compass as a separate sprite lying on the palm); it floats up; the hand stays open and empty, his face calm for the first time; the eye follows the Compass; it clicks into the empty place and lights up. Give this 5 to 6 s; take the time from the wave patterns (5 to 8.5 s) and the still wide shot at 27 s.
 b. In that shot he keeps the CROWN (it is only a drawing now, like him).
 c. 0 to 1.5 s, the ball on black: something must already be happening on frame 1 (a seam opens, the first grain leaves).
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The ball at the start: 1.2 s less.
+2. The empty place in the shape of the Compass at the top of the ring: light it once more, brighter, directly after he has become a drawing, so that we know what is asked. He hesitates, hugs the Compass, then gives.
+3. The giving hand of the being should have the same gesture as the angel's hand in scene 13 (open, waiting): a second chance.
+4. He arrives 0.5 s earlier or brighter in the corner.
+5. The page at the end is a plain cream gradient: use the parchment of scene 17 with its fibres and colour from the first frame it appears.

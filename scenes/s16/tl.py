@@ -25,7 +25,24 @@ def rz(a): c,s=math.cos(a),math.sin(a); return np.array([[c,-s,0],[s,c,0],[0,0,1
 D2R=math.pi/180
 # ------------------------------------------------------------------ camera
 CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(0,-20.2,-3.1, 0,0,-.75, 1640)),(23.1,(-1.05,-10.35,-3.67, -1.0,0,-3.60, 1640)),(26.0,(-1.05,-10.1,-3.67, -1.0,0,-3.64, 1640)),(28.2,(-1.0,-10.0,-3.67, -1.0,0,-3.62, 1640)),(29.35,(0,-19.6,-1.9, 0,0,0, 1640)),(31,(0,-19.6,-1.9, 0,0,0, 1640))]
+# ------------------------------------------------------------------ the giving: a second clock
+# From G0 on the screen the plaster has its own frames. There t = 100 + screen seconds. G0..G1: the close shot (locked). G1..G2: the wide shot in which the Compass comes home.
+G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVE=23.50
+def sc(t): return t-100. if t>90 else None
+def tp(t): return t-98.5 if t>90 else t      # the clock of everything that only breathes; meets the old clock again at G2
+EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye stands on the screen in the close shot, pixels per unit there, distance
+CB=RB-np.array([EB[0]/KB,DB,-EB[1]/KB]); CB=np.array([RB[0]-EB[0]/KB,RB[1]-DB,RB[2]+EB[1]/KB]); FB=KB*DB
+def camB(): return CB,np.array([1.,0,0]),np.array([0,0,1.]),np.array([0,1.,0]),FB
+def unproj(x,y,Y): d=Y-CB[1]; return np.array([CB[0]+x*d/FB,Y,CB[2]-y*d/FB])
+CAMC=[(G1,(0,-17.0,-1.1, 0,0,.25, 1640)),(27.3,(0,-19.6,-1.9, 0,0,0, 1640))]
+PALM=(-118.,92.)      # where the Compass lies on his open hand (screen, centre of the Compass)
+def comp_path(s):
+    """the Compass after it leaves the hand, close shot: hangs a moment over the palm, then rises past the great pupil and out of the picture. x, y, turn"""
+    k=spline(s,[(LEAVE,(*PALM,-98.)),(LEAVE+.45,(PALM[0]+10,PALM[1]-46,-92.)),(LEAVE+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVE+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVE+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
 def cam(t):
+    if t>90:
+        if t-100<G1: return camB()
+        k=keys(t-100,CAMC,lambda u:1-(1-cl(u))**3); C,T,F=k[:3],k[3:6],k[6]; f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); return C,r,np.cross(r,f),f,F
     k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]
     if t<4.6: d=5.8+6.2*ramp(t,.4,4.5); C=np.array([0,-d,0.]); F=d*3200/12       # starts with scene 15's lens and draws back while it closes: the solid keeps its size
     f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); return C,r,u,f,F
@@ -97,13 +114,13 @@ WINGS=[ # angle, bend, length, radius, a0, spread, twist, y offset, sweep back, 
 LAY=[(1.,1.,0.,0.),(.79,.88,-11.,-.22),(.58,.76,-23.,-.42)]          # three feathers: length, radius, turn (deg), towards us
 def wing(i,k,side,t,nu,nv,op=1.,g=1.):
     """g: how far it has grown (0..1), op: how far the feathers are spread"""
-    ang,bd,L,r1,a0,spd,tw,y,bk,no=WINGS[i]; fl,fr,da,dy=LAY[k]; b=math.sin(t*1.05+i*1.3)*(1+.15*k); sg=[1,1,-1][i]; fan=(da*op-(1-op)*3*k)*sg; A=ang+b*1.8+fan-(1-op)*[6,30,-16][i]; B=bd+b*3.5+(1-op)*[14,20,-30][i]; g=max(g,.02)
+    ang,bd,L,r1,a0,spd,tw,y,bk,no=WINGS[i]; ang,bd=(ang,bd) if not(t>90 and t-100<G1) else ((92,-20),(40,-6),(-108,14))[i] if side<0 else ((85,-26),(12,12),(-70,20))[i]; fl,fr,da,dy=LAY[k]; b=math.sin(tp(t)*1.05+i*1.3)*(1+.15*k); sg=[1,1,-1][i]; fan=(da*op-(1-op)*3*k)*sg; A=ang+b*1.8+fan-(1-op)*[6,30,-16][i]; B=bd+b*3.5+(1-op)*[14,20,-30][i]; g=max(g,.02)
     P=shell(nu,nv,L*fl*g**1.15,.055*min(1,g*3),r1*fr*g**1.5*(.45+.55*op),A*D2R,B*D2R,a0+.12*k-(1-op)*.8,spd+(1-op)*1.5,tw+.05*b,back=(bk+dy*1.2)*g,notch=no,flare=1.7); P=P+[.62*g,y+dy*g,0]
     if side<0: P=P*[-1,1,1]
     return P
 def body(nu,nv,t):
-    P=dini(nu,nv,tw=.36,turns=5.,v0=.035,v1=1.62); u,v=uv(nu,nv); z=P[...,2]; h=(z-z.min())/(z.max()-z.min()); r=.30+.80*h**1.25; Q=np.stack([P[...,0]*r*1.22,P[...,1]*r*1.22,h*5.9-6.3],-1); return Q@rz(t*.42).T+[0,1.0,0]
-def collar(nu,nv,t,g=1.): P=fit(enneper(nu,nv,R=1.30,n=3))*2.75*max(g,.05); P[...,2]*=.42*g; return P@rz(t*.13).T@rx(math.pi/2).T+[0,1.0,0]
+    P=dini(nu,nv,tw=.36,turns=5.,v0=.035,v1=1.62); u,v=uv(nu,nv); z=P[...,2]; h=(z-z.min())/(z.max()-z.min()); r=.30+.80*h**1.25; Q=np.stack([P[...,0]*r*1.22,P[...,1]*r*1.22,h*5.9-6.3],-1); return Q@rz(tp(t)*.42).T+[0,1.0,0]
+def collar(nu,nv,t,g=1.): P=fit(enneper(nu,nv,R=1.30,n=3))*2.75*max(g,.05); P[...,2]*=.42*g; return P@rz(tp(t)*.13).T@rx(math.pi/2).T+[0,1.0,0]
 def sphere(nu,nv,r=1.,b0=1e-3): u,v=uv(nu,nv); a,b=2*np.pi*u,b0+(np.pi-.001-b0)*v; return r*np.stack([np.cos(a)*np.sin(b),-np.cos(b),np.sin(a)*np.sin(b)],-1)
 def lid(nu,nv,up,op):
     """half a thin dome in front of the eye; op 0 shut .. 1 open"""
@@ -118,13 +135,29 @@ HALO_R=4.75; HOME=90*D2R; NSOL=11
 def halo_at(a): return np.array([HALO_R*math.cos(a),1.7,HALO_R*math.sin(a)])
 
 FOOL=np.array([-2.18,-6.,-4.69]); FOOLH=1.04           # where he stands and how tall he is, in the being's world
-def root(t): return keys(t,[(21.0,(0,0,0)),(23.0,(.2,-2.2,-2.66)),(26.2,(.2,-2.3,-2.72)),(28.1,(.15,-2.3,-2.70)),(29.2,(0,0,0))])
-def tilt(t): return float(keys(t,[(22.25,0),(22.6,-3.5),(23.25,17),(24.6,15.5),(25.8,14),(26.6,5),(27.7,8),(28.4,3),(29.15,0)]))
+def root(t):
+    if t>90:
+        s=t-100
+        if s<G1: return RB+[0,0,.02*math.sin(s*1.1)]
+        return keys(s,[(G1,(.05,-.5,-.55)),(27.2,(0,0,0))],lambda u:1-(1-cl(u))**3)
+    return keys(t,[(21.0,(0,0,0)),(23.0,(.2,-2.2,-2.66)),(26.2,(.2,-2.3,-2.72)),(28.1,(.15,-2.3,-2.70)),(29.2,(0,0,0))])
+def tilt(t):
+    if t>90: return float(keys(t-100,[(20.2,11),(21.1,9),(22.4,13),(23.6,11),(25.3,-4),(G1,-4),(G1+.01,4),(27.2,0)]))
+    return float(keys(t,[(22.25,0),(22.6,-3.5),(23.25,17),(24.6,15.5),(25.8,14),(26.6,5),(27.7,8),(28.4,3),(29.15,0)]))
 def lids(t):
+    if t>90:
+        s=t-100; a=float(keys(s,[(G0,.92),(22.4,.92),(22.9,1.),(27.0,1.)])); x=abs(s-21.62)/.30
+        return a*(s3((x-.12)/.88) if x<1 else 1.)      # one slow blink, like a cat that trusts you
     a=float(keys(t,[(20.25,0),(20.85,.80),(21.95,.80),(22.35,1.),(25.4,1.),(26.4,.80),(27.9,.72),(28.5,.66),(29.2,.80),(29.5,1.)]))
     for b in(21.45,25.95,27.85): x=abs(t-b)/.17; a*=s3(x) if x<1 else 1
     return a
 def look_at(t):
+    if t>90:
+        s=t-100; Y=RB[1]-2.2; face=unproj(-420,30,Y); hand_=unproj(-120,70,Y); up=np.array([0,-3.4,3.5])
+        if s<LEAVE+.12: return keys(s,[(20.3,face),(20.62,unproj(-270,90,Y)),(21.2,unproj(-270,90,Y)),(21.45,face),(22.55,face),(22.95,hand_),(LEAVE+.12,hand_)])
+        if s<G1:
+            x,y,_=comp_path(s-.10); tgt=unproj(x*1.0-20,max(y,-900)*1.25,Y); k=ramp(s,LEAVE+.12,LEAVE+.5); return hand_*(1-k)+tgt*k
+        return keys(s,[(G1,up),(CLICK+.30,up),(CLICK+.75,(0,-19.6,-1.9))])
     """what the eye looks at (world point)"""
     f=FOOL+[0,0,.85]; c=np.array([0,-17.,-1.5]); hand=FOOL+[.86,0,.45]
     return keys(t,[(21.0,c),(21.45,c*.5+f*.5),(21.7,f),(23.3,f),(23.9,FOOL+[0,0,1.05]),(24.7,FOOL+[-.1,0,.5]),(25.4,FOOL+[.1,0,.2]),(25.9,f),(26.5,f),(26.8,hand),(27.2,f),(28.2,f),(28.45,hand+[0,0,.5]),(28.95,(0,-3.4,3.4)),(29.18,(0,-3.4,3.6)),(29.45,(0,-19.6,-1.9)),(31,(0,-19.6,-1.9))])
@@ -147,8 +180,10 @@ def parts_spec():
 FING=[(-47,.66,.10),(-17,.94,-.02),(-2,1.06,-.06),(13,1.0,-.04),(29,.84,.02)]      # angle, length, offset towards us: a thumb set apart and four fingers
 def hand(h,t):
     """centre of the palm, turn matrix, spread per finger (deg), curl, length"""
-    sd=1 if h=='R' else -1; b=math.sin(t*1.2+sd); rest=np.array([sd*4.45,-2.0,-2.35+.08*b]); r0=(20*sd,-10,25+2*b,.55,2.5)
+    sd=1 if h=='R' else -1; b=math.sin(tp(t)*1.2+sd); rest=np.array([sd*4.45,-2.0,-2.35+.08*b]); r0=(20*sd,-10,25+2*b,.55,2.5)
     R0=root(t)
+    if t>90 and t-100<G1: k=np.array((*(RB+[sd*8.,3.,-6.]),*r0)); return k[:3],k[3:]      # the close shot belongs to his hand
+    if t>90: k=np.array((*rest,*r0)); return k[:3],k[3:]
     if h=='L': k=keys(t,[(21.5,(*(rest),*r0)),(23.0,(*(rest+[-2.0,2.4,.5]),-30,-8,22,.45,2.5)),(28.1,(*(rest+[-2.0,2.4,.5]),-30,-8,22,.45,2.5)),(29.2,(*rest,*r0))]) ; k=np.array(k); k[:3]+=R0; return k[:3],k[3:]
     a=FOOL+[.86,-.05,.26]
     K=[(25.7,(*(rest+R0),*r0)),(26.75,(*(a+[.10,0,-.06]),10,-14,27,.50,.86)),(28.0,(*a,6,-16,29,.55,.86)),(28.30,(*a,6,-16,29,.55,.86)),(28.44,(*(a+[0,0,-.07]),6,-16,31,.6,.86)),(28.62,(*(a+[.02,0,.03]),6,-12,36,.6,.86)),(29.4,(*(rest),*r0)),(31,(*rest,*r0))]
@@ -166,12 +201,12 @@ def part(sp,t):
         P=lid(nu,nv,a[0],lids(t)*(.90 if a[0] else .80))@rz(math.atan2(*(lambda d:(d[0],-d[1]))(look_at(t)-R0))*.55).T*(.90+.10*ramp(t,18.1,18.7))
     elif kind=='wing': i,k,sd=a; P=wing(i,k,sd,t,nu,nv,ramp(t,t0+.35,t0+2.55),ramp(t,t0,t0+2.3,0,1,s3)); P=P@ry(tilt(t-.22)*D2R*[.75,.5,.3][i]).T+R0
     elif kind=='body': g=ramp(t,t0,t0+2.4); P=body(nu,nv,t)*[max(g,.02)**.7,max(g,.02)**.7,max(g,.02)]; P=P@ry(tilt(t-.35)*D2R*.18).T+R0
-    elif kind=='collar': P=collar(nu,nv,t,ramp(t,t0,t0+2.2))
+    elif kind=='collar': P=collar(nu,nv,t,ramp(t,t0,t0+2.2)*(.30 if t>90 and t-100<G1 else 1.))
     elif kind in('palm','finger'):
         c,q=hand(a[0],t); sd=1 if a[0]=='R' else -1; g=max(ramp(t,t0,t0+1.3),.02); r=.115*q[4]*g**.5
         if kind=='palm': P=spire(nu,nv,q[4]*.80*g,r*1.35,.25)*[1,1,-1]
         else:
-            i=a[1]; f,L,of=FING[i]; sp_=q[2]/25.; P=spire(nu,nv,q[4]*L*g,r*(.80 if i else .74),q[3]*(1.15 if i==0 else .9)); P=P@rz(-math.radians(f)*1.2*0).T@ry(math.radians(f*sp_)*sd+.03*math.sin(t*1.4+i)).T+[math.sin(math.radians(f*sp_))*sd*r*.75,-of*q[4],-.02*q[4]]
+            i=a[1]; f,L,of=FING[i]; sp_=q[2]/25.; P=spire(nu,nv,q[4]*L*g,r*(.80 if i else .74),q[3]*(1.15 if i==0 else .9)); P=P@rz(-math.radians(f)*1.2*0).T@ry(math.radians(f*sp_)*sd+.03*math.sin(tp(t)*1.4+i)).T+[math.sin(math.radians(f*sp_))*sd*r*.75,-of*q[4],-.02*q[4]]
         P=P@rx(q[1]*D2R).T@ry(q[0]*D2R).T+c
     if kind in('eye','lid','collar'): P=P@ry(ti).T+R0
     if kind=='eye' and t<18.75:      # the last surface breathes out into a perfect ball, every point along its own ray

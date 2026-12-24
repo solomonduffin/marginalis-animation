@@ -4,3 +4,9 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 3. The mirror: he leans in, touches his own face, sees nothing there, and then smiles and turns to the Compass. One clear reaction, then the ring.
 4. The palace wall (10.5 to 12 s) is an even brown brick pattern with the same window twelve times and a digital glow. Use the hatched masonry of your city and start closer to the arch.
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for the mirror moment (he touches his own face).
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The join plays the fall twice (critics: a wrong version cut in): your first frame is the last frame of scene 07, Marotte at the same angle and speed.
+2. STORY. He never sees what he did. At the palace window he looks down, sees the poet standing there in gold among the turned faces; his smile drops for 3 poses; then he turns AWAY to the mirror. 1.5 s in all. That is his guilt, and why the mirror is empty.
+3. The wide procession at the start: understood after 4 s, so 1 s shorter.
+4. His blue arm was pinned on top of the robe like a third arm: the kit now draws the robe over the arm; check it at 11 to 16 s.

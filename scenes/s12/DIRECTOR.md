@@ -12,3 +12,10 @@ FROM THE DIRECTOR, 22:17, after watching your final. The turning, the silence, t
 7. MUST. The silk is an empty beige wall and everybody is small. Come in much closer for the night parade (1.2 to 4.7 s): the demons half to two thirds of the frame high, passing near the camera at different depths, one of them glancing at us. Fill the scroll with its own world from cleared Japanese sources: gold cloud bands with scalloped edges, a pine or grasses, mist, the sun half behind a cloud. Then the camera draws back once, and each people arrives with its own strip of painted world (the Mexican turquoise, an Ethiopian or Persian ground with flowers), so that at 11 s the page is FULL to the edges, layered and ordered, not a row of stickers on paper.
 8. The shoulder ends of the first arms (19.2 to 19.5 s) must start behind the body.
 9. s11 is being re-rendered at the same time (16.5 s, same last picture). Run scenes/s12/last11.py again just before your last final.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The fading must have a visible cause: he raises the Compass and the thin gold ring runs round them all; where it passes, they turn to blank paper; one of them looks at him before it happens. Then silence, then what rises behind him is the answer.
+2. The robe: he must be separated from the crowded chest behind him when it goes (calm dark or pale area behind him, keep his blue and tan), at least a third of the frame high.
+3. The body of the great form is a plain brown mound with wood grain, and an empty flat blue shape lies behind it: paint the body like the source (skin, cloth, ornament) or let it be starry blue from the start; the gold rays reach right up to the shoulders.
+4. The opening scroll is thin and pale after the red sunset: deeper paper, stronger ink on the pale figures; the Mexican figure must not walk across the Mexican book page of the same colours.
+5. The Marotte jumps after him when he falls (0.5 s).

@@ -4,3 +4,8 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 3. The moon keeps rising through the cut from s14; it does not park.
 If 3D time is short, composite the Fool as a 2D puppet over the finished frames; keep the folding you have.
 TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand reaching after the valley as it folds away.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. It must be HIS fault: his one line with the Compass becomes the first fold. It repeats what he did in scene 6. He cannot stop it, and he is left on the last scrap: that is the scrap he stands on in scene 16.
+2. Everything on the plain has the same stain texture (sky, ground, objects) and looks like a default 3D picture: painted sky with brush marks, engraved or painted paper on the forms, visible edges and hatching.
+3. The ball at the end hangs 1.2 s too long.
