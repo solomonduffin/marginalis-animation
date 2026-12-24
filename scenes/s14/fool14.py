@@ -48,7 +48,7 @@ def draw(S,F,x,y,H,pose,face,t=0.,swap=None,open_=False,flip=True,seed=3,c=(330,
     M=F.solve(x,y,H,po,flip,rot,1.,jitter,seed,t); kw=dict(t=t,pose=po,face=face,swap=swap or {},show=show,flip=flip,rot=rot,seed=seed,jitter=jitter,tint=lum)
     if edge:          # a dark ink line round him where he is small
         for a in range(8): F.draw(x+edge*math.cos(a*math.pi/4),y+edge*math.sin(a*math.pi/4),H,**{**kw,'tint':(.3,.3,.3)},flat=1.,flatcol=(.13,.06,.045),shadow=0,rim=0,edge=0.)
-    F.draw(x,y,H,hide=ARMS,**kw,**fx)
+    F.draw(x,y,H,hide=ARMS+('tasA','tasB'),**kw,**fx)
     compass(S,M,c,H,tint=(.86*lum[0],.78*lum[1],.70*lum[2]),contrast=1.1,shadow=.5,shadow_off=(-3,6),shadow_blur=6,rim=.35)
     F.draw(x,y,H,hide=[n for n in F.parts if n not in ARMS],**kw,**{**fx,'shadow':.35,'shadow_off':(-3,5),'shadow_blur':6})
     return M,x,y

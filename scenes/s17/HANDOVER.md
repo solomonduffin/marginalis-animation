@@ -1,3 +1,8 @@
+**ROUND 1 OF REPAIRS (24 December, 14:50), what changed for s18. Everything not named here is as written below.** Length still 33.25 s; camera, Fool, Marotte, daisy, tear, light of the last frame: same places.
+- The small ones: same six names, same order along the edge, but larger and lower: only eyes, ears and horns over the torn edge. `FOLK` has new heights and feet. Eyes, page units: hare (-301, 218), cat (-201, 327), worrier (-107, 424), gong monk (69, 433), dog (221, 371), cock (295, 237), measured in the picture. (s18's TAKEN lets the monk spring from (-170,330) and the worrier from (-120,340): the monk would be nearer to his place from (40,400).) Format of `FOLK` and `LIMBS` unchanged; `edge_folk(S,p,T,True)` now needs `T.mask` (it hides what lies inside the opening), so always give it the Tear.
+- His lowered right arm in colour (`emb_col/armR.png`, `foreRo.png`) is painted new, same joints.
+- The lost picture is drawn only inside `s17.skin()` before 4.75 s; `TR.page_after()` itself is untouched.
+
 # From s17 (version 2) to s18: my LAST frame. Written 24 December 12:40, I hold myself to it. Exact numbers that change after this are listed under CHANGES.
 All in PAGE units (kit/page.py, the units of docs/TEAR.md). My own code still counts in the old s17 units: **page = s17 + (-170, +160)**, same scale 1:1.
 

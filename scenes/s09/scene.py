@@ -1,4 +1,5 @@
-"""s09 THE RITUAL, version 2 (critique 1). 0-12.6 the wheels of heaven, the circle that is too big; 12.6-16.375 the point, the hole, the thread of light;
+"""s09 THE RITUAL, version 3 (critique 1, round 1). The times in shot1 are scene times; shot2() and close() run on the clock of version 2 (old2() below, act3.draw).
+Version 2: 0-12.6 the wheels of heaven, the circle that is too big; 12.6-16.375 the point, the hole, the thread of light;
 16.375-19 close: the gold goes out of his eyes; 19-23.5 something is behind the page, he presses it down; 23.5-26.125 the sky; it bursts; 26.125-28.75 the whole page, the tear; 28.75-31.5 they wait in the light, and come.
 New shots: act3.py. The old last part (three-dimensional tearing) lives on in burst()."""
 from kit import *
@@ -6,7 +7,7 @@ from kit.page import *
 import numpy as np, math, sys, os, skia
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac, star as St, act3
-DUR=31.5
+DUR=act3.DUR
 TM=12.6                                                         # cut to the macro
 TT=16.95                                                        # the clock of the old tearing (tear.py, star.py): burst() runs on it
 WIDE=.452
@@ -39,7 +40,7 @@ def small_ring(S,t):
     S.draw2d(lambda c:(c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(.30,.12,.02,.75),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,AntiAlias=True)),c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(1.,.78,.30,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=3.,AntiAlias=True))),key=('small',n),w=300,h=110,x=C[0],y=C[1],emit=1.1*(1-.75*smooth(prog(t,6.0,7.2)))+1.6*math.exp(-abs(t-SM1)*9),opacity=1.)
 def sweep(t): u=prog(t,7.35,12.0); return 360*(.42*u+.58*u*u*(3-2*u))
 def view(t):
-    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(11.05,WIDE,ease_out),(12.06,WIDE),(12.6,.985,smoother)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(11.05,80),(12.06,80),(12.6,-4,smoother)]); return 0.,y,z
+    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(10.5,WIDE,ease_out),(12.12,WIDE),(12.65,1.62,smoother),(13.1,1.68)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(9.5,80),(12.12,80),(12.65,-50,smoother),(13.1,-46)]); return 0.,y,z
 def glow_at(S,x,y,r,col,a=1.,z=0): S.points([[x,y]],r*2,(*[c*a for c in col],a),z=z,blend='add')
 def star(S,t,P,k):
     """the drawing point burns as a cut gold star with engraved rays, not as a soft ball"""
@@ -64,7 +65,7 @@ def night(S,t,q,a=1.):
     S.shader('uniform vec2 q; uniform float zm,a; uniform vec2 c; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)/zm+c; float r=length((w-q)*vec2(.80,1.)); float k=smoothstep(260.,1000.,r); float b=smoothstep(180.,560.,w.y); return vec4(.045,.022,.05,clamp(k*.56+b*.22,0.,.70)*a); }',dict(q=q,zm=S.cam[3],c=(S.cam[0],S.cam[1]),a=a))
 def lift_(t): return keys(step(t),[(0,34),(3.9,34),(4.35,86),(4.85,92),(5.0,0,ease_in)])
 def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.):
-    p=step(t); lf=lift_(t); pn=pen(t); lean=-21+keys(p,[(0,-2),(4.0,-2),(4.85,-8),(5.0,0,ease_in)]); C=(Wd.CP[0],Wd.CP[1]+dy)
+    p=step(t); lf=lift_(t); pn=pen(t); lean=-21+keys(p,[(0,-2),(4.0,-2),(4.85,-8),(5.0,0,ease_in)]); C=(Wd.CP[0],Wd.CP[1]+dy+keys(p,[(12.625,0.),(12.75,5.),(12.875,11.)]))          # he leans, and it goes in
     a=0. if pn is None else math.radians(pn[1]+sweep(t)); W=None if pn is None else (C[0]+pn[0]*math.cos(a),C[1]+pn[0]*math.sin(a)); behind=t>6.3 and W is not None and math.cos(a)<-.02          # on his side the drawing leg passes behind him, never across his face
     q,f,sw,hand=acts.circle_act(p,a if 7.35<p<12. else None); x=q['x']; Wd.contact(S,x-4,113+dy,200,30,.55)
     for d in 'LR': Wd.contact(S,x+q['f'+d][0],115+dy+q['f'+d][1],46,11,.6)
@@ -73,10 +74,10 @@ def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.):
     acts.circle(S,t,q,C,lean,hand,behind=behind,y=114.+dy,pen=W,gl=.5,sc=1.08,lift=lf if pn is None else 0.,open_=42,act=dict(face=f,swap=sw,dim=dim,wind=.8*wv,wave=wv,eyes=.55,light=(.94,.34),lit=.42,shade=.42,hot=(1.10,.62,.22),cool=(.50,.36,.46)))
 def shot1(S,t):
     x,y,z=view(t); hit=math.exp(-(t-5)*7) if t>5 else 0; clo=math.exp(-(t-12)*6) if t>12 else 0
-    S.shake=(5*hit*math.sin(t*70)*z,7*hit*math.cos(t*61)*z); S.camera(x,y,0,z); full=z<.997
+    S.shake=(5*hit*math.sin(t*70)*z,7*hit*math.cos(t*61)*z); S.camera(x,y,0,z); full=z<(1.35 if t>12 else .997)
     pn=pen(t); sw=sweep(t); C=Wd.CP; pp=lambda v:(C[0]+pen(v)[0]*math.cos(math.radians(pen(v)[1]+sweep(v))),C[1]+pen(v)[0]*math.sin(math.radians(pen(v)[1]+sweep(v))))
     if pn: X,Y=S.project(*pp(t)); S.sun=(X/1920+.5,Y/1080+.5)
-    dim=1.-.16*smooth(prog(t,12.05,12.4)); 
+    dim=1.-.05*smooth(prog(t,12.05,12.4)); 
     pd=1-.20*smooth(prog(t,7.5,11.5))
     if full:
         S.sprite(S.table,0,80,w=5200,bright=.34,tint=(1.,.9,.85)); page(S,'ivy',0,0,1.,shadow=.75,paper=None,glint=.55+.5*clo,tint=(.96*dim*pd,.92*dim*pd,.88*dim*pd))
@@ -97,7 +98,7 @@ def shot1(S,t):
         if t>7.3: Wd.ring(S,np.array(C),Wd.RB,A0,A0+max(sw,.1) if t<12 else A0+360,6.2,1.45+2.4*clo,1.)
         if t<12.05: glow_at(S,*P,95 if t>6.3 else 40,(1.5,.95,.35),(.95 if t>6.3 else .5)*fl); star(S,t,P,1+.9*prog(t,7.,9.)); sparks(S,t,5.5,12.,46,pp,size=11 if t>6.4 else 6,spread=120)
         if clo>.02: glow_at(S,C[0],C[1]-Wd.RB,420,(1.6,1.05,.45),clo)
-    S.post.update(vig=.42,vcol=(.30,.20,.20),bloom=.42+.9*clo,sat=1.02-.30*smooth(prog(t,12.1,12.5)))
+    S.post.update(vig=.42,vcol=(.30,.20,.20),bloom=.42+.9*clo,sat=1.02-.10*smooth(prog(t,12.1,12.5)))
 # ------------------------------------------------ shot 2: the point on the skin
 def shot2(S,t):
     p=step(t); u=t-TM; press=keys(p,[(12.6,.05),(13.0,.06),(13.25,.30,ease_out),(13.5,.34),(13.75,.58,ease_out),(14.0,.63),(14.25,.93,ease_out),(14.5,1.)]) if t<14.5 else keys(p,[(14.5,.42),(14.62,.20),(14.75,.31),(15.,.27)])
@@ -154,7 +155,7 @@ def burst(S,T):
     sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); cam=(cx,cy,z,shake); st['hc']=(-128.-cx,-62.-cy)
     S.camera(cx,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
     S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake; St.throw(S,t,cam); lb=St.light(t)
-    if t<18.1: Wd.ring(S,np.array(C),1000.,0,360,6.2,1.,1-smooth(prog(t,17.3,18.05)),col=(1.50,.86,.27))          # his own line still burns until the paper gives way along it
+    Wd.ring(S,np.array(C),1000.,0,360,6.2,1.,1.,col=(1.50,.86,.27))          # his own line still burns until the paper gives way along it
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.46*k; S.tear.add_rays(S,.05+.17*k); S.camera(cx,cy,0,z); S.shake=shake; 
     with S.group(keep=True) as gb: Wd.tower(S,12.7,0,d*(1-.30*lb),'back',0.,shaft=False,inner=max(.85*k,.75*lb))
@@ -167,14 +168,16 @@ def burst(S,T):
     if 19.125<=p<20.675 and (p-19.125)%.5<.3:             # his heel scrapes over the floor
         g=np.random.default_rng(int(p*8)).random((22,4)); S.points(np.stack([x+q['fL'][0]-10-90*g[:,0],118-26*g[:,1]**2],1),3+6*g[:,2],(.80,.66,.55,.7))
     lt=1.; up=smooth(prog(t,19.05,20.15)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=(1-.10*k)*(1-.50*lb)
-    acts.play(S,t,q,114.,kind,face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+1.1*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
+    act3.lying(S,(10.,111.),-104.,.72)
+    Ac.actor(S,t,x,114.,q,front='L',capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+1.1*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
     with S.group(keep=True) as gt: Wd.tower(S,12.7,0,d,'front')
     St.front(S,gt,cam,max(.92*k,.80*lb))
     S.tear.add_rays(S,0.,.45*st['flood'])
     S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
+def old2(t): o=t-act3.D1; return o if o<15.5-1e-6 else o+.125                    # one pose of waiting less before the light
 def draw(S,t):
-    if t<TM: shot1(S,t)
-    elif t<act3.T1: shot2(S,t)
+    if t<TM+act3.D1: shot1(S,t)
+    elif t<act3.T1: shot2(S,old2(t))
     elif t<act3.TB: act3.draw(S,t,globals())
     elif t<act3.T4: burst(S,t)
     else: act3.draw(S,t,globals())

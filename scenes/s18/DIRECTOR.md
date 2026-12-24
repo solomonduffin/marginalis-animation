@@ -16,3 +16,5 @@
 | 41 to 46 | The vine runs round the page and everybody finds a seat (three stations, slower). Back: the whole page. |
 
 **Director, 13:30, after the first render: wonderful, both of Solomon's questions are answered. Keep the order and the pace.** (1) The first of the great ones is a white bird now; it must be the HELLMOUTH of s10 with its devils (scenes/s10/hell.py), because it was the first that came: everybody knows it again. The bird may go. (2) From the sewn seam (28 s) to the picture that heals (29 s) we must feel that it is the same page: the same seam at the same place, the camera drawing back from it without a cut if you can.
+
+**Director, 13:40: longest length 49 s.** Clear is not slow (docs/ACTING.md, rule 11).

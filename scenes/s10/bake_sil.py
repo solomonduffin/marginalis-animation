@@ -26,3 +26,11 @@ for i,n in enumerate(('p2','c','p4','g','a')):
 S_='assets/cut/cast/sitter/'
 for n,e,m in(('lens_wait','head_insulted','head_waiting'),('lens_grin','head_insulted','head_pleased')):
     a=np.asarray(Image.open(S_+e+'.png').convert('RGBA')).astype(np.float32); b=np.asarray(Image.open(S_+m+'.png').convert('RGBA')).astype(np.float32); u=np.clip((np.arange(a.shape[0])-498)/14,0,1)[:,None,None]; Image.fromarray((a*(1-u)+b*u).astype(np.uint8)).save(O+n+'.png')
+# the horned one that rushes past: the same head with a ragged beard instead of the straight cut under the chin
+from PIL import ImageDraw as _D
+a=Image.open(O+'lens_wait.png').convert('RGBA'); w,h=a.size; b=Image.new('RGBA',(w,h+90),(0,0,0,0)); al=np.asarray(a)[...,3]; d=_D.Draw(b); g=np.random.default_rng(4); cx=.49*w; xs=np.arange(int(.10*w),int(.72*w),7)
+for x in xs:
+    c=np.nonzero(al[:,x]>128)[0]
+    if len(c)<2 or c.max()<.62*h: continue
+    y=c.max()-14; u=(x-.40*w)/(.30*w); L=34+34*g.random()+26*(1-min(1,abs(u))); k=int(46+34*g.random()); d.polygon([(x-9,y),(x+9,y),(x+u*22+g.uniform(-6,6),y+L)],fill=(k+22,k+20,k,255)); d.line([(x,y),(x+u*20,y+L*.8)],fill=(30,26,22,255),width=2)
+b.alpha_composite(a); b.save(O+'sil_horned.png')

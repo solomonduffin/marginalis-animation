@@ -60,7 +60,7 @@ def asp(p):
         with open(AP(p),'rb') as f: b=f.read(32)
         _sz[p]=int.from_bytes(b[16:20],'big')/int.from_bytes(b[20:24],'big')
     return _sz[p]
-POP=[]; WK=[]
+POP=[]; WK=[]; AWAY=('vil_astronomer','vil_orange')
 def pop(name,i,j,h,crop=(0,0,1,1),dy=0.,flip=False): p=f'assets/cut/s15/p_{name}.png'; POP.append(dict(tex=p,i=i,j=j,dy=dy,h=h,w=h*asp(p)*(crop[2]-crop[0]),crop=(crop[2],crop[1],crop[0],crop[3]) if flip else crop,s=len(POP),t0=passed(float(np.interp(i,np.arange(NI),Y0[:,0])))))
 def walker(name,path,h=1.55,side=1,ph=0,out=17.9): p='assets/cut/s15/w_'+name+'_%d.png'; WK.append(dict(name=name,tex=p,path=path,h=h,w=h*asp(p%0),side=side,ph=ph,out=out))
 exec(open(AP('scenes/s15/people.py'),encoding='utf-8').read())
@@ -87,14 +87,15 @@ def place(t,tp=None,V=None,eye=None):
         k_=int(round((tp-100)*24)); w_=min(k_,NP)/NP
         for q in WK:
             z=NMEN.get(q['name']) if q['side']>0 and q['path'][0][0]<11 else None
-            if z is None: out.append((q,None,0)); continue
+            if True: out.append((q,None,0)); continue      # round 1: the people of the two crack shots are puppets now (scene.py)
             (x_,y_),bk,sg,K0=z
             if k_>=K2 and sg<0: out.append((q,None,0)); continue      # nobody stands behind his head in the close shot
             x_=x_+bk*w_*-sg; i=float(np.interp(y_,Y0[:,0],np.arange(NI))); j=float(np.interp(x_,X0[0],np.arange(NJ))); p=bil(V,i,j); up=unit(bil(Uu,i,j)); up=unit(up*.35+np.array([0,0,1.])*.65); v=cp-p; v=unit(v-up*(v@up)); yy=-v; xx=np.cross(yy,up); K=K0 if k_ in (0,) or k_>=NP else (K0-k_)%8
             out.append((q,Mw@mat4(xx*sg,yy,up,p+up*.015),K))
         return out
     for q in WK:
-        pa=q['path']; early=pa[0][0]<=LN[1]; t0=passed(float(np.interp(pa[0][1],np.arange(NI),Y0[:,0]))) if early else pa[0][0]; go=max(pa[0][0],t0+.55)+.09*q['ph'] if early else pa[0][0]      # they stand up when the light has passed, wait a moment, and set off one after the other
+        if q['name'] in AWAY and q['side']>0 or q['side']<0: out.append((q,None,0)); continue      # round 1: the astronomer and the lady in orange (she is in the way) are not in the land; nobody hangs under it
+        pa=q['path'] if t>8.5 or q['name'] not in NMEN else [(7.,float(np.interp(NMEN[q['name']][0][1],Y0[:,0],np.arange(NI))),float(np.interp(NMEN[q['name']][0][0],X0[0],np.arange(NJ))))]*2; early=pa[0][0]<=LN[1]; t0=passed(float(np.interp(pa[0][1],np.arange(NI),Y0[:,0]))) if early else pa[0][0]; go=max(pa[0][0],t0+.55)+.09*q['ph'] if early else pa[0][0]      # they stand up when the light has passed, wait a moment, and set off one after the other
         if t<t0 or t>=q['out']: out.append((q,None,0)); continue
         K=[(go,*pa[0][1:])]+list(pa[1:]); f=lambda c,T:float(np.interp(T,[k[0] for k in K],[k[c] for k in K])); tw=max(ts,math.ceil(go*8)/8); i,j=f(1,ts),f(2,ts); u=min((t-t0)/.6,1.); op=1+2.4*(u-1)**3+1.4*(u-1)**2 if u<1 else 1.
         p=bil(V,i,j); d=bil(V,f(1,tw+.25),f(2,tw+.25))-bil(V,f(1,tw),f(2,tw)); up=unit(bil(Uu,i,j))*q['side']; v=cp-p; v=unit(v-up*(v@up)); yy=-v; xx=np.cross(yy,up); mv=(d@xx)>=0; c=float(ss(t,q['out']-1.1,q['out'])); k=max(1-c,.02)

@@ -1535,3 +1535,96 @@
 {"at": "13:26:08", "label": "s04 frames", "wait": 307.9, "run": 5.0, "setup": 4.1}
 {"at": "13:26:12", "label": "s21 frames", "wait": 282.9, "run": 3.8, "setup": 1.5}
 {"at": "13:26:15", "label": "acting s09 frames", "wait": 224.5, "run": 2.8}
+{"at": "13:26:38", "label": "s08 final", "wait": 514.9, "run": 23.3, "setup": 1.7}
+{"at": "13:29:22", "label": "s05 final", "wait": 527.3, "run": 163.2, "setup": 3.4}
+{"at": "13:30:23", "label": "s13 final", "wait": 576.5, "run": 61.5, "setup": 0.7}
+{"at": "13:30:49", "label": "s10 preview", "wait": 461.9, "run": 25.9, "setup": 3.8}
+{"at": "13:31:08", "label": "s05_r frames", "wait": 300.5, "run": 18.3, "setup": 3.1}
+{"at": "13:31:14", "label": "s06_r2 frames", "wait": 278.7, "run": 5.9, "setup": 1.5}
+{"at": "13:31:18", "label": "acting s02 frames", "wait": 270.2, "run": 4.1}
+{"at": "13:33:14", "label": "s15_head final", "wait": 569.8, "run": 115.9, "setup": 1.1}
+{"at": "13:33:29", "label": "s18 frames", "wait": 339.1, "run": 15.6}
+{"at": "13:33:50", "label": "s07 final", "wait": 643.7, "run": 20.8, "setup": 4.5}
+{"at": "13:34:27", "label": "s03 final", "wait": 627.9, "run": 36.9, "setup": 2.8}
+{"at": "13:34:31", "label": "s21 frames", "wait": 287.5, "run": 4.2, "setup": 1.2}
+{"at": "13:34:38", "label": "acting s10 frames", "wait": 210.4, "run": 4.5}
+{"at": "13:34:48", "label": "s12_c1 frames", "wait": 207.5, "run": 10.6, "setup": 4.4}
+{"at": "13:35:35", "label": "s14 final", "wait": 506.4, "run": 46.9, "setup": 8.9}
+{"at": "13:35:58", "label": "s04 final", "wait": 553.3, "run": 22.5, "setup": 4.3}
+{"at": "13:36:39", "label": "s06 final", "wait": 569.3, "run": 40.6, "setup": 1.4}
+{"at": "13:36:46", "label": "s11_c1 frames", "wait": 301.4, "run": 6.7, "setup": 4.0}
+{"at": "13:36:51", "label": "s02_c1 frames", "wait": 303.3, "run": 4.8, "setup": 3.5}
+{"at": "13:38:22", "label": "blender s16 plaster", "wait": 553.0, "run": 91.7}
+{"at": "13:38:40", "label": "s18 page still", "wait": 640.4, "run": 17.7}
+{"at": "13:40:01", "label": "s18 final", "wait": 651.5, "run": 81.3, "setup": 11.6}
+{"at": "13:40:04", "label": "s23 frames", "wait": 416.1, "run": 2.8, "setup": 1.4}
+{"at": "13:41:35", "label": "blender s16 plaster", "wait": 102.1, "run": 90.6}
+{"at": "13:41:39", "label": "acting s07 frames", "wait": 431.6, "run": 3.8}
+{"at": "13:41:50", "label": "s18 frames", "wait": 409.1, "run": 10.7}
+{"at": "13:42:07", "label": "s19 frames", "wait": 418.8, "run": 17.4}
+{"at": "13:42:10", "label": "acting s03 frames", "wait": 405.8, "run": 3.2}
+{"at": "13:42:14", "label": "acting s12 frames", "wait": 394.6, "run": 3.1}
+{"at": "13:42:18", "label": "s12_c2 frames", "wait": 397.6, "run": 4.6, "setup": 2.3}
+{"at": "13:42:23", "label": "s21 frames", "wait": 402.3, "run": 4.4, "setup": 0.8}
+{"at": "13:42:27", "label": "s22 frames", "wait": 380.2, "run": 3.7, "setup": 0.3}
+{"at": "13:42:35", "label": "acting s14 frames", "wait": 380.1, "run": 8.2}
+{"at": "13:42:36", "label": "s24 frames", "wait": 383.6, "run": 1.3, "setup": 0.7}
+{"at": "13:43:58", "label": "blender s16 plaster", "wait": 61.4, "run": 81.7}
+{"at": "13:44:01", "label": "acting s04 frames", "wait": 430.0, "run": 3.3}
+{"at": "13:44:06", "label": "s16_c1 frames", "wait": 417.7, "run": 4.0, "setup": 2.2}
+{"at": "13:44:09", "label": "s17_lost frames", "wait": 388.2, "run": 3.1, "setup": 2.7}
+{"at": "13:44:13", "label": "s11_c1 frames", "wait": 336.0, "run": 4.6, "setup": 2.8}
+{"at": "13:44:18", "label": "s25 frames", "wait": 224.8, "run": 4.9, "setup": 3.1}
+{"at": "13:45:18", "label": "s10 final", "wait": 473.8, "run": 59.3, "setup": 2.4}
+{"at": "13:46:17", "label": "s02 final", "wait": 493.2, "run": 58.8, "setup": 2.8}
+{"at": "13:46:19", "label": "s23 frames", "wait": 227.7, "run": 2.2, "setup": 0.8}
+{"at": "13:46:33", "label": "s19 frames", "wait": 202.1, "run": 14.1}
+{"at": "13:46:34", "label": "s24 frames", "wait": 214.2, "run": 0.9, "setup": 0.4}
+{"at": "13:46:37", "label": "acting s04 frames", "wait": 148.6, "run": 2.7}
+{"at": "13:48:40", "label": "s22 final", "wait": 432.8, "run": 123.7, "setup": 0.2}
+{"at": "13:48:43", "label": "acting s10 frames", "wait": 194.4, "run": 2.8}
+{"at": "13:48:57", "label": "s24 final", "wait": 482.4, "run": 13.8, "setup": 0.4}
+{"at": "13:51:23", "label": "s21 final", "wait": 381.6, "run": 145.6, "setup": 0.6}
+{"at": "13:51:37", "label": "s04 final", "wait": 283.2, "run": 14.2, "setup": 2.8}
+{"at": "14:31:32", "label": "acting s06 frames", "wait": 0.0, "run": 4.4}
+{"at": "14:31:54", "label": "s19 frames", "wait": 0.0, "run": 17.7}
+{"at": "14:34:35", "label": "s12 final", "wait": 0.9, "run": 153.8, "setup": 4.6}
+{"at": "14:34:36", "label": "acting s22 frames", "wait": 148.5, "run": 0.9}
+{"at": "14:34:52", "label": "s18 frames", "wait": 143.2, "run": 16.1}
+{"at": "14:34:55", "label": "s13 frames", "wait": 152.6, "run": 2.2, "setup": 0.9}
+{"at": "14:35:09", "label": "s16_c1 frames", "wait": 63.7, "run": 10.3, "setup": 3.1}
+{"at": "14:35:16", "label": "acting s07 frames", "wait": 62.5, "run": 6.9}
+{"at": "14:35:27", "label": "acting s19 frames", "wait": 54.5, "run": 10.8}
+{"at": "14:35:36", "label": "s02 frames", "wait": 47.3, "run": 8.4, "setup": 3.6}
+{"at": "14:35:46", "label": "s11_c1 frames", "wait": 44.2, "run": 10.4, "setup": 6.7}
+{"at": "14:35:51", "label": "acting s12 frames", "wait": 48.4, "run": 4.9}
+{"at": "14:36:11", "label": "s18 frames", "wait": 50.8, "run": 20.2}
+{"at": "14:36:18", "label": "s08_r2 frames", "wait": 64.9, "run": 6.5, "setup": 3.9}
+{"at": "14:36:21", "label": "acting s09 frames", "wait": 69.6, "run": 3.1}
+{"at": "14:36:37", "label": "s09_w frames", "wait": 72.7, "run": 15.6, "setup": 2.4}
+{"at": "14:36:39", "label": "s13 frames", "wait": 70.3, "run": 2.5, "setup": 0.8}
+{"at": "14:36:43", "label": "acting s02 frames", "wait": 59.0, "run": 3.3}
+{"at": "14:36:48", "label": "s17__r1a frames", "wait": 60.6, "run": 5.2, "setup": 2.5}
+{"at": "14:36:53", "label": "acting s03 frames", "wait": 47.6, "run": 4.6}
+{"at": "14:36:55", "label": "acting s17 frames", "wait": 36.0, "run": 2.5}
+{"at": "14:37:05", "label": "s16_c1 frames", "wait": 35.0, "run": 10.0, "setup": 2.4}
+{"at": "14:37:09", "label": "acting s11 frames", "wait": 38.9, "run": 3.4}
+{"at": "14:37:13", "label": "acting s05 frames", "wait": 39.7, "run": 4.2}
+{"at": "14:37:45", "label": "s05 frames", "wait": 43.6, "run": 31.7, "setup": 3.0}
+{"at": "14:37:47", "label": "acting s09 frames", "wait": 57.6, "run": 2.5}
+{"at": "14:37:54", "label": "acting s04 frames", "wait": 58.6, "run": 6.6}
+{"at": "14:38:08", "label": "s18 frames", "wait": 46.0, "run": 14.1}
+{"at": "14:38:12", "label": "s13_slip frames", "wait": 53.1, "run": 3.3, "setup": 0.8}
+{"at": "14:40:25", "label": "s21 final", "wait": 339.9, "run": 133.7, "setup": 0.9}
+{"at": "14:40:28", "label": "acting s08 frames", "wait": 169.6, "run": 3.0}
+{"at": "14:40:49", "label": "s09_p frames", "wait": 168.7, "run": 20.9, "setup": 1.9}
+{"at": "14:41:02", "label": "s16_c1 frames", "wait": 176.8, "run": 12.8, "setup": 2.6}
+{"at": "14:41:18", "label": "s25 frames", "wait": 187.3, "run": 15.8, "setup": 1.8}
+{"at": "14:41:23", "label": "acting s10 frames", "wait": 181.3, "run": 4.6}
+{"at": "14:41:32", "label": "acting s18 frames", "wait": 161.8, "run": 8.7}
+{"at": "14:41:37", "label": "s17__r1b frames", "wait": 159.5, "run": 5.3, "setup": 2.4}
+{"at": "14:41:39", "label": "s01_may frames", "wait": 4.2, "run": 1.2, "setup": 0.4}
+{"at": "14:42:15", "label": "s14 final", "wait": 457.9, "run": 36.2, "setup": 8.5}
+{"at": "14:42:31", "label": "s01 final", "wait": 30.4, "run": 16.5, "setup": 0.1}
+{"at": "14:42:55", "label": "s05_r2 frames", "wait": 208.2, "run": 23.5, "setup": 4.8}
+{"at": "14:42:56", "label": "acting s21 frames", "wait": 203.2, "run": 1.4}

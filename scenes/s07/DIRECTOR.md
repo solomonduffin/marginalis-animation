@@ -11,3 +11,5 @@
 | 12 to 16 | The Marotte leans on the throne, looks up at him, hopeful (`happy`). He picks her up, holds her before his face. He stares. His head tilts slowly to one side, the cock's head after it. No recognition, 1.5 s. HER smile falls to fear (one change, large and clear). |
 | 16 to 17.5 | He holds her out over the edge. The hand opens. He is already looking away. |
 | 17.5 to 20 | She falls past everything we climbed. Last frame. |
+
+**Director, 13:40: longest length 22 s.** Clear is not slow (docs/ACTING.md, rule 11).

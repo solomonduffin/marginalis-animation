@@ -29,10 +29,10 @@ def tau(t):
     return float((2*u**3-3*u*u+1)*y[i]+(u**3-2*u*u+u)*h*m[i]+(-2*u**3+3*u*u)*y[i+1]+(u**3-u*u)*h*m[i+1])
 # ---- THE FILM'S CLOCK (24 December, 05:40, the director): the scene is 18 s long. Everything in this scene is still timed in the seconds of the 21 s version;
 # old() turns seconds of the film into those: 2.0 s are gone between 2.4 and 4.6, 1.0 s between 15.0 and 17.6. Everything else runs at its own speed.
-# VERSION 3 (24 December, 13:10): 35.375 s. This clock only drives the two wide views, 0 to W0 and W1 to DUR. Between them palm.py has its own times, in seconds of the film.
-W0,W1,DUR=5.125,31.125,35.375                                   # end of the first wide view, beginning of the last, end
-LUR=3.5                                                    # in the first wide view the tower gives way once: a jerk, a piece of the wall falls
-_F=np.array([(0,0.,1.),(2.4,2.5,1.2),(3.4,4.3,1.6),(W0,6.2,.8),(W1,17.6,.5),(W1+1.4,18.35,.7),(W1+2.9,19.55,.95),(DUR,21.,1.)],float); FILM=[0.]
+# VERSION 4 (24 December, 14:40): 26 s, the longest the brief allows. This clock only drives the two wide views, 0 to W0 and W1 to DUR. Between them palm.py has its own times, in seconds of the film.
+W0,W1,DUR=4.,23.,26.                                   # end of the first wide view, beginning of the last, end
+LUR=2.875                                                    # in the first wide view the tower gives way once: a jerk, a piece of the wall falls
+_F=np.array([(0,0.,1.),(2.,2.1,1.3),(2.8,4.,1.9),(W0,6.2,1.),(W1,17.6,.6),(W1+.9,18.3,1.),(W1+2.1,19.9,1.4),(DUR,21.,1.)],float); FILM=[0.]
 def old(s): return round(_old(s),7)                        # rounded: the cuts must fall on the same frame everywhere
 def _old(s):
     x,y,m=_F.T; i=int(np.clip(np.searchsorted(x,s,side='right')-1,0,len(x)-2)); h=x[i+1]-x[i]; u=(s-x[i])/h

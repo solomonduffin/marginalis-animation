@@ -1,63 +1,94 @@
-# s17 THE BLANK PAGE, Version 2 (24 December, after Solomon's first critique). 33.25 s
-Everything below the line "OLD" is the history of version 1 (sources, how the drawings were made). Its code: `scene_v1.py`; its film: `out/versions/s17_v1/`.
+# s17 THE BLANK PAGE, Version 3 (24 December, round 1 of repairs). 33.25 s
+Below the line "OLD" is the history. Version 2 (what the stranger saw): `out/versions/s17_c1r1/`. Version 1: `scene_v1.py`, `out/versions/s17_v1/`. Longest length allowed: 33.25 s; every added hold was paid for elsewhere (the way out of the tear, the stop on the way in, the drift of the flower).
 
-**What is new.** The black egg hole is gone. The page is `page_after()` of kit/tear.py: the page of s09 without its picture, with the one tear of the film, embers in it. The camera comes out of the tear and stops in exactly the framing of film 2:28. He has five faces, each held: sad, shock, happy, cry that smiles, calm. No going back and forth.
-**Files.** `scene.py` (timing, acting, camera, light, the small ones), `fig17.py` (the Fool's rigs, taken out of the old scene unchanged), `poses.py`, `look.sh` (stills in one job), `bake_border.py` (the border without leaves where the Marotte hops in; `border()` in scene.py mixes it back to the common one between 28.25 and 29.1). `world.py`, `plate.py`, `tears.py` belong to version 1 only.
+**What the stranger did not understand, and what is done now**
+- *A picture is missing from this page.* When we come out of the tear the picture of scene 9 (tower, wheels of heaven, town) is still on the skin, pale; it crumbles away while we look (2.75 to 4.25). `lost_pic.py` renders it with scene 9's own code, `ghost()` draws it between the page and the tear. s18 does not see it.
+- *What wakes him.* She comes in first: her red head leans in at the edge of the picture and she shakes her bells, twice; a few pen strokes stand round her head, like a scribe's drawing of a sound. We see the bell before he hears it. She stays in sight until she hops.
+- *Bow, faint or fall.* She lands, sways forward, back, forward, and then falls slowly across the broken frame, clear of his knee; crumbs of paint jump up; she lies there a good half second with a shocked face. His head follows her down and up.
+- *The catch.* She flies five poses, he stands still with open arms; then he HAS her at the end of both arms (0.5 s), then he draws her in.
+- *The flower.* It lands, and that is what makes him look over his shoulder and turn round; he looks at it, and then he takes the crown off.
+- *The crown.* He holds it at arm's length before his eyes, clear of cheek and tassels, over the dark. The hand opens, the crown drops away UNDER it and takes 1.4 s to vanish in the middle of the black.
+- *The light goes out.* The tear sinks to .05 (was .13), the page gets much darker; it comes back with her.
+- *Frightened, not frightening.* Only eyes, ears and horns look over the torn edge, paws hang over it (what lies inside the opening is masked: no cut arms any more). Teeth are behind the edge. First the hare, alone; then the others, all together. He sees them, they DUCK; he smiles and lowers his hand; they come up again.
+**Broken pictures repaired:** turns from back to side and from kneeling to sitting have in-between poses, and the head goes first. The limp crest (pale lump) is not drawn in the side view. The lowered arm in colour is cut from the same sleeve as the hugging arm (`build_down.py`: armR, foreRo, and the chin without white paper; old pictures in `out/versions/s17_c1r1/emb_col`; run it again after build_arms.py or build_peak.py).
+
+**Files.** `scene.py` (timing, acting, camera, light, small ones), `fig17.py` (the Fool's rigs), `cpu2.py` (NEW: flick book of the real acting on the CPU, with the real camera, no queue: `python scenes/s17/cpu2.py out.jpg 6 22.0:23.5,30.0`), `place_folk.py` (NEW: prints FOLK, so that the eyes look over the edge), `build_down.py`, `lost_pic.py`, `poses.py`, `look.sh`, `bake_border.py`. `world.py`, `plate.py`, `tears.py`, `cpu_poses.py` belong to version 1.
 **Units.** Inside scene.py the old s17 units: page units = these + (-170, +160). The small ones along the edge are in page units.
 
 ## What happens when
 | s | |
 |---|---|
-| 0 to 3.6 | near black; out past the last flames, past the torn edge; the whole page |
-| 3.6 to 4.6 | the page stands still in the picture of 2:28: rags of the border, broken frame, gold circle, tear, he small beside it |
-| 4.6 to 6.2 | closer: he and the tear, his back to us, crown on his head |
-| 7.0 to 8.75 | the daisy rises out of the dark and comes down at his knee; the camera goes along to him |
-| 9.25 | he turns to it. `sad`, held until 18.75 |
-| 10.75 to 13.0 | hand to the crown (on it 11.0), off (11.375), before him (11.75), he looks at it |
-| 13.0 to 14.9 | he holds it out over the torn edge (13.375), opens the hand (13.875), it falls and gets small in the dark; the empty hand stays |
-| 14.75 to 17.75 | the hand sinks. Nothing. One sigh (15.75). The light in the tear gets lower. The camera draws back |
-| 17.75 | one bell: the cock on his cap lifts its head |
-| 18.75 | the bell again, nearer: `shock`, small; he turns round (19.25) and stays like that |
-| 19.75 to 22.4 | the Marotte hops in over the broken frame, in colour: lands 20.25, lands 21.0, falls 21.125 to 21.5, lies, gets up 22.0 to 22.4 |
-| 22.5 | `happy`: he opens his arms, holds them open |
-| 23.375 / 23.875 | she jumps / he has her |
-| 23.875 to 26.8 | the colour soaks into him from where he holds her |
-| 24.375 to 31.25 | `cry` that is a smile. The squeeze, a breath, once more; one tear runs (27.0) |
-| 28.1 to 29.25 | the camera draws back |
-| 29.5 | behind them paws and claws come over the torn edge |
-| 30.25 | six small faces behind them, from the left: hare, cat, worrier, gong monk, dog, cock |
-| 31.25 | he and she turn their heads and see them: `calm`. The small ones duck a little (31.6). Held to the end |
+| 0 to 3.0 | near black; out past the last flames and the torn edge; the whole page, the lost picture still pale on it |
+| 2.75 to 4.25 | the picture crumbles away; bare skin; he sits beside the tear, his back to us, crown on |
+| 4.25 to 5.625 | in to him and the tear |
+| 5.5 to 6.875 | the daisy rises out of the dark and comes down at his knee |
+| 7.0 / 7.5 to 7.875 | he looks over his shoulder at it: `sad` (held until 16.375) / he turns to it; looks down at it |
+| 9.0 / 9.25 / 9.5 | hand up / on the crown, held / it comes off |
+| 9.875 to 10.875 | he holds it before his eyes and looks at it |
+| 10.875 to 11.625 | he leans out, holds it over the tear |
+| 11.625 to 13.0 | the hand opens; the crown drops, turns, gets small in the middle of the dark. The empty hand stays |
+| 13.0 to 15.5 | the hand sinks; one sigh (13.625); the light in the tear goes almost out; the camera draws back to 15.0. Nothing |
+| 15.5 | at the left edge her red head leans in and shakes its bells |
+| 15.875 | the cock on his cap springs up |
+| 16.125 | she shakes the bells again |
+| 16.375 | `shock`; 16.625 his head turns to her, 16.75 to 17.125 he turns round; holds |
+| 17.625 to 18.75 | she hops in: lands 18.125, lands 18.75; the light comes back |
+| 18.875 to 20.375 | she sways, falls (19.25), flat at 19.75, lies |
+| 20.375 to 21.0 | she gets up |
+| 21.0 | `happy`: he opens his arms, holds them open |
+| 21.875 / 22.5 / 23.0 / 23.25 | she jumps / he has her at the end of his arms / draws her in / cheek to cheek |
+| 23.25 to 26.1 | the colour soaks into him from where he holds her |
+| 23.75 to 29.875 | `cry` that is a smile. The squeeze, a breath, once more; one tear runs (26.4) |
+| 27.25 to 28.125 | the camera draws back until the lower edge of the tear is in the picture |
+| 28.25 / 28.5 | behind them two paws come over the edge / the hare looks over it |
+| 29.25 | the others, all together: cat, worrier, gong monk, dog, cock |
+| 29.875 | he turns his head and sees them: `calm`, still without a smile |
+| 30.25 | they duck |
+| 30.875 | he smiles, his hand has gone down open to his knee |
+| 31.375 to 32.0 | they come up again. 31.625 to 32.5 the camera draws back to the last picture. Held |
 
 ## Sound events (seconds in the scene)
 | t | what is heard |
 |---|---|
 | 0.0 | almost nothing: embers, deep, inside |
-| 0.3 to 3.6 | air widens as we come out; at about 2.0 the torn edge passes: a dry breath of skin |
-| 3.6 to 7.0 | the empty page: only the low embers |
-| 7.0 / 8.75 | the daisy rises, one breath of air / it lands at his knee, the softest touch |
-| 9.25 | dry paper: he turns to it |
-| 10.75 / 11.0 | his sleeve / his fist closes on the crown, small tick |
-| 11.375 | the crown comes off his cap |
-| 13.0 | sleeve: he holds it out |
-| 13.875 | the hand opens. 14.1 a corner of the crown brushes the torn edge (tick). Then nothing: no sound of landing |
-| 14.75 to 15.1 | the hand sinks to his knee |
-| 15.75 | one sigh, the shoulders go down |
-| 14.25 to 17.0 | the embers sink; from 17.0 silence |
-| 17.75 | ONE small bell, far away. 17.9 to 18.25 the cock on his cap creaks up |
-| 18.75 | the bell, nearer |
-| 19.25 | cloth: he turns round |
-| 20.25 / 21.0 | the Marotte lands: wood on skin, with bell |
-| 21.5 | she falls flat: wood, jangle |
-| 22.0 to 22.4 | she scrabbles up |
-| 22.5 | sleeves: he opens his arms |
-| 23.375 / 23.875 | she jumps / he catches her, a hand closes on wood |
-| 23.875 to 26.8 | the colour soaks in: a warm chord that opens |
-| 24.4 / 26.4 / 27.3 | squeeze, breath, squeeze |
-| 25.7, 27.1 | his thumb strokes her, twice: almost nothing |
-| 29.5, 29.625 | claws and paws grip the torn skin, small dry scratches, all together |
-| 30.25 to 30.75 | six small ones come up: a soft shuffle, one held breath |
-| 31.25 | his head turns, one little bell |
-| 31.6 | they duck: tiny gasp. Silence to the end |
+| 0.3 to 3.0 | air widens as we come out; at about 1.4 the torn edge passes: a dry breath of skin |
+| 2.75 to 4.25 | the old picture crumbles: very dry, very soft, like sand from a page |
+| 4.25 to 5.5 | the empty page: only the low embers |
+| 5.5 / 6.875 | the daisy rises, one breath of air / it lands at his knee, the softest touch |
+| 7.0 / 7.5 | dry paper: his head / he turns to it |
+| 9.0 / 9.25 | his sleeve / his fist closes on the crown, small tick |
+| 9.5 | the crown comes off his cap |
+| 10.875 | sleeve: he holds it out |
+| 11.625 | the hand opens. 11.9 a corner of the crown brushes the torn edge (tick). Then nothing: no sound of landing |
+| 13.0 to 13.375 | the hand sinks to his knee |
+| 13.625 | one sigh, the shoulders go down |
+| 12.1 to 15.0 | the embers sink; from 15.0 silence |
+| 15.5 | the BELL (five quick shakes to 16.0), small, from the left |
+| 15.875 to 16.125 | the cock on his cap creaks up |
+| 16.125 | the bell again (to 16.625) |
+| 16.75 | cloth: he turns round |
+| 17.625 / 18.125 | she jumps / lands: wood on skin, with bell |
+| 18.25 / 18.75 | jumps / lands |
+| 18.875 to 19.25 | she sways: small uneven bells |
+| 19.75 | she falls flat: wood, jangle, a few crumbs |
+| 20.375 to 20.875 | she scrabbles up |
+| 21.0 | sleeves: he opens his arms |
+| 21.875 / 22.5 | she jumps / he catches her, a hand closes on wood |
+| 23.0 / 23.25 | he draws her in / they touch |
+| 23.25 to 26.1 | the colour soaks in: a warm chord that opens |
+| 23.75 / 25.75 / 26.6 | squeeze, breath, squeeze |
+| 25.0, 26.4 | his thumb strokes her, twice: almost nothing |
+| 28.25, 28.375 | two paws grip the torn skin, small dry scratches |
+| 28.5 | the hare comes up: one soft shuffle |
+| 29.0 to 29.6 | the others' paws, then the others: a soft shuffle, one held breath |
+| 29.875 | his head turns, one little bell |
+| 30.25 | they duck: tiny gasp, all together |
+| 30.75 | sleeve: his hand goes down |
+| 31.375 | they come up again, very softly. Silence to the end |
+
+## Known
+- The kneeling and the sitting body are still two drawings; the turn between them is four narrow poses, not a real rotation.
+- Four of the six small ones are partly hidden by the curled sill at the bottom; that is meant, but dog and worrier are hard to name at 1.05.
 
 ---- OLD ----
 # s17 THE BLANK PAGE (29.0 s)

@@ -24,8 +24,16 @@ s10: spiral centre `x = 1400*(30.5-t)`, y=0, rot 0, w=3600, moving left 1400 px/
 
 Gone: the riders on the lip, the rabbit, the tug of war, the singer, the half-boiled bird, the elephant's knock. `band()` still runs on the clock of version 1; `old(u)` turns the new time into the old.
 
-## Sound events
-See the list in the hand-in; the same times are in the constants at the top of `act1.py` (0-14.875) and `hell.py` (times there count from 14.875).
+## Sound events (new times, s)
+0.0 white runs back. 0.75 the first dark shape starts; each takes .75 s and passes the lens at: 1.4 horned one (left, up), 1.65 wing (right), 1.9 long arm (left), 2.15 giant (up), 2.4 pyramid (right, down), 2.65 fan of arms (left), 2.9 scorpion tail (right). 1.375 he hits the floor, the Compass falls beside him. 3.5 runs, 3.875 jumps, **4.0 catches the flap**. Tugs 4.5, 5.0, 5.5, 6.0. 6.25 the claw takes hold. **6.875 the flap springs open**, 7.25 he lands on his back. 8.0 takes the Compass. 8.875-9.75 the gold line is drawn. **9.875-10.375 the tear is pulled shut**. 10.75-11.625 silence. **11.625 the line snaps, 11.875 the page rips, 12.125 fully open**. 13.375 hands on his head.
+14.875 jaws push in, 15.5 second push, **15.875 they open: fire**. 16.375-17.125 running steps of the black devil. 17.5 the green one takes the border, 17.625-18.125 the strip tears. 18.125 a face rises, 18.5 at the glass, 18.625 grin, 19.125 claw on the glass.
+19.625 the band. 20.125 the bull stops and breathes in, **20.95 the horn**, 21.975 the stars lie on the road. 22.75 angels, quite calm. 25.125 the Marotte; hops leave / land 26.625 / 26.875, 27.5 / 27.75, 28.5 / 28.75. The snail: heavy at 28.0, 28.5, 29.0; the shell covers everything from 29.6 and goes on into s11.
+
+## Weak, honestly
+- The tower part (3-10.4) is one fixed wide shot: his face is small there, the body has to tell it.
+- The five angels are one drawing.
+- The band is version 1 almost unchanged.
+- The blue flap: kit/tear.py changed while this was built and shows the painted side of the page now, so against the sky it reads a little less clearly than the pink back did.
 
 ## Files of version 2
 `act1.py` 0-14.875, `hell.py` 14.875-19.625, `scene.py` the rest. `bake_hell.py` cuts the hellmouth and the black devil, `bake_sil.py` the dark shapes, the smoke and the two faces of the devil at the glass. `look.py`, `strip.py`: stills through the queue. The tear is kit/tear.py; the old `tear()` in `world.py` is untouched because s11 imports it.

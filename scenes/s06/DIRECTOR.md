@@ -10,3 +10,5 @@
 | 8 to 11 | The crooked house: squeezed, flat, the man in the hatch, the hat. (Best joke of act 1: keep every beat, give it air.) |
 | 11 to 15 | The people get their hats, together. The painter paints; she has put a poppy on his portrait and smiles; then her own brush paints it out in one plain stroke, and we stay on her face for a second. The wall of portraits. |
 | 15 to 20 | The one crooked poppy. (a) He takes it, annoyed: gold eyes, 1.2 s. (b) A petal falls: his own eyes are back, `sad`, 1.4 s, nothing moves: the last time we see HIM. (c) The gold comes over his eyes, `blank`; the hand opens; the poppy drops, 1.5 s. Line. |
+
+**Director, 13:40: longest length 22.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

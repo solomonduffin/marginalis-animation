@@ -3,7 +3,8 @@ python scenes/s05/bake_people.py"""
 import os,sys,json,numpy as np,cv2; H0=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H0)
 import bake_bust as b
 O='assets/cut/s05/people/'; A=b.A
-ARMS=[((.80,.24,.13),(1.,.62,.36),(70,760),(-34,420),(6,150),'grip',-98,False),((.30,.42,.17),(.80,.80,.44),(-60,760),(30,430),(-8,160),'grip',-82,True),((.62,.30,.42),(.98,.76,.74),(10,760),(-26,430),(0,170),'open',0,False),((.78,.52,.14),(1.,.88,.52),(-30,760),(24,440),(0,170),'open',4,True)]
+PK=((.62,.30,.36),(.98,.78,.74)); OG=((.80,.22,.08),(1.,.60,.26))      # the sleeves of the two men who kneel with the crown: pink on the left, orange on the right
+ARMS=[(*PK,(70,760),(-34,420),(6,150),'grip',-98,False),(*OG,(-60,760),(30,430),(-8,160),'grip',-82,True),(*PK,(10,760),(-26,430),(0,170),'open',0,False),(*OG,(-30,760),(24,440),(0,170),'open',4,True)]
 def one(i):
     lo,hi,S,E,W,h,ha,mir=ARMS[i]; l=(b.CL@A(.299,.587,.114)); l=(l-l.min())/(np.percentile(l,96)-l.min()); l=cv2.GaussianBlur(np.clip(l,0,1),(0,0),1.2)[...,None]; b.CL=(A(*lo)*(1-l)+A(*hi)*l*.55+A(*lo)*l*.45).astype(np.float32)
     g=(b.GO@A(.299,.587,.114))[...,None]; b.GO=np.clip(g/g.mean()*A(.86,.80,.68),0,1).astype(np.float32); b.HOLE[:,0]=430.

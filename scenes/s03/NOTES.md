@@ -38,6 +38,7 @@
 **How:** the pose numbers stand at the top of the Fool's part of scene.py (UP SHUT BREATH LIGHT COCK OPEN NO DOWN BACK GO BROW), FLY and TE next to the camera. ACT is the list of his held poses, SHAKE the list of her head: turn, tilt, eyes, brows, mouth. `bake_r9.py` makes her head in five turns (the hood keeps its outline, the face slides round inside it: nothing is mirrored any more) and takes the pale paper rim off cap, ears, tassels and Marotte. front() lays his far forearm over the chest while he holds his breath. eye() draws three states with one outline: open, half, shut. `eyecheck.py out.png` shows them large, `posecheck.py` the poses.
 **Stump:** p_stump9 has a drawn cut face with rings; the owl used to hide a flat brown disc there.
 **Weak spots:** in the wide view (1.5 to 4.3) his face is small and only his posture tells that he is afraid; in the black figure on the brow one no longer sees the Marotte, only her stick; the grass hills in the flight are still plain strips.
+**State (13:35, 24 December):** final rendered 13:34, 432 frames, 18.0 s (before 14.5). First frame lies on the last frame of s02 (video of 13:00) with a shift under 0.02 px; last frame against the first of s04: mean difference 0.08 of 255. Version before: out/versions/s03_c1r1. Nothing is half done. If s02 changes its last frame: fit_in.py.
 **Taken out:** the man-faced owl, the stag, the eighth pair of eyes, all mirrored flips of the cock's head.
 
 ---

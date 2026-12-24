@@ -1,65 +1,60 @@
-# s05 MIRACLES, version 3 (29.5 s = 708 frames), 24 December, round 1 of repairs
-One feeling after the other: **delight** (his own eyes) -> **wonder** (the crown) -> **power** (gold eyes). Before: out/versions/s05_c1r1/ (19.5 s).
-**It is 10 s longer than before.** A stranger could not follow the old one: need, repair, crowning, rain. The new time is in the holds; nothing was added but the rain on the house and the hands of the people.
+# s05 MIRACLES, version 4 (22.5 s = 540 frames), 24 December, round 2 of repairs
+One feeling after the other: **delight** (his own eyes) -> **wonder** (the crown) -> **power** (gold eyes). Before: out/versions/s05_c1r2/ (29.5 s).
+Seven seconds shorter, by the director's note of 13:40. The crown passage keeps its time; everything before it is brisk.
 
 ## Events, film seconds (for the sound)
 | s | shot | what happens |
 |---|---|---|
-| 0 | A | He hangs in the ring of light, gold eyes; the sun asleep behind him. Still |
-| 0.5 | | POP: the sun opens its eyes, rays grow, storm clouds fly off to both sides; eight birds |
-| 0.625-1.625 | camera goes down and in with him (still from 1.75) | he floats down |
-| 1.625-1.875 | | lands, soft; close now: his eyes are GOLD |
-| 2.375 | | he shuts them |
-| 2.75 | | opens them: his OWN eyes, `delight`; held |
-| 3.75 | B | CUT. The Compass, shut, in both fists. 4.5-5.0 he pulls the legs apart (metal click 4.875), glint 5.1, held |
-| 5.75 | C near | CUT. One loaf, hungry faces round it. Still |
-| 6.375-6.875 | | camera back |
-| 7.0-7.4 | | the circle round the loaf |
-| 7.5 | | POP: 4, 11, 23, 40 loaves on four poses; held |
-| 8.375 | | whoosh up: the heap rises out of the picture (six poses); from 8.4 to 9.0 the camera goes back a little and the cloud bank comes down |
-| 9.375 | | the first loaves fall out of the cloud; bread rain until the cut (they land from 10.0) |
-| 9.875 | | one loaf hits the green townsman with the white cap on the head and stays |
-| 11.0 | D | CUT. Rain (soft patter) from one dark cloud into the broken roof; the man props his leaning house up with both hands, head down. Still |
-| 12.25-13.125 | | the Fool walks in from the right, seven poses, about two steps |
-| 13.375-13.8 | | the circle, round the cloud over the hole |
-| 14.0 | | POP: cloud and rain are gone, in their place a whole roof hangs in the air. The man starts back, mouth open. Held (silence) |
-| 14.75 / 14.875 | | the roof drops / sits, squash, short dust (wooden thud 14.875). The house stands straight |
-| 15.375-15.875 | camera in | the man's gaping face, the Fool behind him; held to 17.0 |
-| 17.0 | E wide | CUT. He stands on the barrel before the SAME golden sun |
-| 17.5-17.875 | | the sun turns red, from the middle outwards (four poses) |
-| 18.0-18.8 | | one wave of kneeling, left to right (cloth, knees) |
-| 19.0-19.375 | | over the kneeling people, right of the barrel, hands lift a crown; glint 19.4 |
-| 19.75 | M middle | CUT. He alone, hand on his breast |
-| 19.875-20.25 | | four hands bring the crown up beside him |
-| 20.375 | | he turns to it: `wonder`; held one second |
-| 21.375 / 21.5 | | reaches / his hand closes on the crown; held half a second |
-| 22.0 / 22.25 / 22.5 | | lifts it / over his head / ON (the crown sound). The empty hands sink 22.0-22.4 |
-| 22.875 | | his hand goes to his breast. He stands, crowned |
-| 23.25 | X close | CUT, the same pose, near |
-| 23.75 / 23.875 / 24.0 | | it tips (creak) / slides / drops over his eyes (soft thud). He does not move |
-| 24.5 / 24.625 | | the hand finds the rim / hooks under it |
-| 24.75 | | PUSHED UP: gold eyes, `power` (the big chord). Held 1.5 s |
-| 26.25 | F | CUT. The Marotte large at the left beams up at him; he, crowned, in shade, looks the other way |
-| 27.125-27.5 | | her smile falls in four poses (tiny bell). Held 1 s |
-| 28.5 | L wide | CUT. The last picture, 1 s |
+| 0 | A | He hangs in the ring of light, his eyes shine gold as in the cave; the sun asleep behind him. Still |
+| 0.5 | | POP: the sun opens its eyes, rays grow, storm clouds fly off to both sides |
+| 0.5-1.5 | camera goes down with him | he floats down |
+| 1.5 | | his feet land ON the stump, knees bend (soft tap) |
+| 1.65-2.0 | camera to his face | gold eyes, still |
+| 2.375 | | he shuts them; the gold light goes out |
+| 2.625 | | opens them: his OWN eyes, `delight`; held |
+| 3.375 | B | CUT. The Compass, shut, in both fists. 3.875-4.375 he pulls the legs apart (metal click 4.25), glint 4.45, held |
+| 5.125 | C near | CUT. One loaf, hungry faces round it. Still |
+| 5.5-5.9 | | the circle round the loaf |
+| 6.0 | | POP: the loaf becomes a heap in four poses (6.0, 6.125, 6.25, 6.375): it runs over the lid and lies on the ground. 6.1-6.6 camera back |
+| 6.75 | | the heap shoots up (whoosh); loaves fly out of the picture until about 8 |
+| 7.75-8.25 | | they come down among the people (soft thuds); the people laugh, arms up |
+| 8.25 | D | CUT. Rain (soft patter) out of one dark cloud into the broken roof and on the man, bent under his beam. Still |
+| 9.0-9.625 | | the Fool walks in from the right, five poses |
+| 9.75-10.17 | | the circle round the cloud, drawn by the raised Compass |
+| 10.25 | | POP: cloud and rain are gone, a whole roof hangs in the air. The man starts back, mouth open (rain stops: silence) |
+| 10.5 | | his beam lies on the ground (wooden knock) |
+| 10.625 / 10.75 | | the roof drops / sits, squash, short dust (wooden thud 10.75) |
+| 10.875-11.3 | camera in | the man's gaping face, the Fool behind him; held to 12.25 |
+| 12.25 | E wide | CUT. He jumps up on the stump; lands 12.5 (tap). Behind him the disc is red |
+| 13.0-13.75 | | one wave of kneeling, left to right (cloth, knees) |
+| 13.75-14.125 | | between the raised hands of two kneeling men (pink, orange) a crown comes up; glint 14.15 |
+| 14.5 | M middle | CUT. He alone, hand on his breast |
+| 14.625-15.0 | | the same two men's hands (pink and orange sleeves) bring the crown up beside him |
+| 15.0-15.125 | | he turns to it: `wonder`; held |
+| 16.0 / 16.125 | | reaches / his hand closes on the crown; held |
+| 16.5 / 16.75 / 17.0 | | lifts it / over his head / ON (the crown sound). The empty hands stay up |
+| 17.375 | | his hand goes to his breast. He stands, crowned |
+| 17.75 | X close | CUT, the same pose, near |
+| 18.0 / 18.125 / 18.25 | | it tips (creak) / slides / drops over his eyes (soft thud). He does not move |
+| 18.75 / 18.875 | | the hand finds the rim / hooks under it |
+| 19.0 | | PUSHED UP: gold eyes, `power` (the big chord). Held 1.5 s |
+| 20.5 | F | CUT. The Marotte, large, beams up at him; he, crowned, stands in the dark at the right edge and looks the other way |
+| 21.0-21.375 | | her smile falls in four poses (tiny bell). Held |
+| 22.0 | L wide | CUT. The last picture, 0.5 s; s06 holds it on |
 
-**First frame:** as before. **Last frame:** the same picture as version 1 and 2 (pose `LAST`, place, camera, sun, people, birds): it runs on the old clock, old = t-13.5. For s06: the scene ends at 29.5 now, so `--at 29.458` wherever an older time (15.958, 19.458) is written.
+**First frame:** as before; new: a small gold light on his eyes. **Last frame:** pose `LAST`, place, camera, sun, Marotte, the two bearers and the two big kneelers as before. **One change:** the men in short coats kneel in their coats, without the thin bent legs. The cloth of s06 shows the old ones: see out/handover/s05_last_NOTE.txt. The scene ends at 22.5 now: `--at 22.458` wherever an older time (15.958, 19.458, 29.458) is written.
 
 ## How it is built now
-- `seg(t)` = the shot (A B C D E M X F L); `old(t)` turns film time into the clock of version 1; `BREAD`, `ROOF`, `GRIPS`, `BL`, `UPP`, `FALLS` are the event times.
-- `bake_people.py`: the raised arms of the people (bake_bust.arm in other cloth), his head with a brown instead of a white cut edge (fool_big/head_aged.png), the broken house without scaffold (h2_leak.png).
-- `crown_at`: the crown in shot M is always the one of his rig, one size all the way; its place in the hands is given in the world. After changing a crown pose of hold, lift, over, set, hook, push run `bake_bust.py NAME`.
-- The old man with the crown, the ladder, the beam, the falling scaffold, the walking bender and women, the two kneelers rising from below, the dimming sun: gone. The two bearers and the two big kneelers are only in the last picture (s06 has them so).
-- The Compass has its quarter-circle bar only before 0.5 (as in s04) and from 28.5 on (as in s06).
+- `seg(t)` = the shot (A B C D E M X F L); `old(t)` turns film time into the clock of version 1; `BREAD`, `ROOF`, `TDN`, `TBL`, `TOW`, `CROWN_E`, `GRIPS`, `BL`, `UPP`, `FALLS` are the event times.
+- `HEAP`, `fountain`: the bread. It lies on the ground round the stump; loaves leave from its top one by one. (The floating raft and the cloud bank are gone.)
+- `Kneel`: the crowd, with men who kneel without legs. `bake_builder.py`: the man under the beam at twice his size, sharpened, brown cut edge (assets/cut/s05/builder2).
+- `bake_people.py`: the four raised arms, now two pink, two orange, like the two men who kneel with the crown.
+- After changing a crown pose of hold, lift, over, set, hook, push, or its time, run `bake_bust.py NAME`.
+- Gone: birds of the first shot, the bent boy and the woman with the loaf, the loaf on the head, the sun beside the rain, the sun's face eaten by the red disc (it is red from the cut on).
 - `cpu.py SECONDS SCALE NAME COLUMNS` -> out/tmp_s05/NAME.jpg: pictures without the GPU queue.
 
-## Weak spots
-- The blue man is a small old painting: his body is softer than the Fool beside him in the near view.
-- The last wide has two bearers and two big kneelers that the wide at 17 to 19.75 does not have; the green man at the right stands there with folded hands. Both belong to s06's baked sheets.
-- The Marotte lay on the temple floor in s04; here she simply stands there from 17.0.
-- In shot B his blue upper arm shows its round pinned end before the tan half of the jacket.
-
 ---
+# Older notes. Version 3 (29.5 s) is in out/versions/s05_c1r2/; its times are history.
 # Older notes (version 1, 16 s). Times below are history.
 # s05 MIRACLES (16.0 s)
 

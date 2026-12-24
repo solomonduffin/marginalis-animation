@@ -140,16 +140,16 @@ t0=time.time(); lim=88. if mode in('v2','c1') else 150. if A[1].endswith('plan_h
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
 def hand_setup(k,what):
-    setup(tl.LIDT)
+    s.render.use_border=False; setup(tl.LIDT)
     for n,(o,_,_) in O.items(): o.hide_render=True
     for q in SOL: q.hide_render=True
-    if what!='fing': put('Hp',tl.hplace(tl.hpalm(96,200)))
+    put('Hp',tl.hplace(tl.hpalm(96,200))); O['Hp'][0].is_holdout=what=='fing'      # fingers only: what is behind the palm stays hidden
     for i in range(5): put(f'Hf{i}',tl.hplace(tl.hfinger(48,110,i,k)))
     c0=tl.hplace(np.array([[[0,0,.2]]]))[0,0]; aim(FIL,c0+[-1.5,-6.,1.5],c0); FIL.data.energy=120; FIL.data.size=4; BNC.data.energy=50      # a softer light for the hand: the closing fingers must not put the palm out
 if mode=='c1':      # round 1 of repairs (24 December, 13:30): frames numbered by the old clock, T x 240, for slow passages. c1 spi|q plan.txt
     SPN=SP
-    if A[1] in('q','spi'): SP=[x for x in SP if x[3] not in('palm','finger')]      # the being has no hands of its own: its hand is seen once only, in the close shot
-    JOB=[(A[1],int(l)) for l in open(A[2]).read().split()]
+    SP=[x for x in SP if x[3] not in('palm','finger')]      # the being has no hands of its own: its hand is seen once only, in the close shot
+    JOB=[(q[0],int(x)) for q in [l.split() for l in open(A[2])] for x in q[1:]] if A[1]=='all' else [(A[1],int(l)) for l in open(A[2]).read().split()]
 elif mode=='v2': JOB=[(A[1],f) for f in (range(math.ceil(tl.SB0*24),math.ceil(tl.SB1*24)) if A[1]=='sph' else range(0,(tl.NLID if A[1]=='lid' else 20)+1))]; JOB=JOB if len(A)<3 else [j for j in JOB if str(j[1]) in A[2].split(',')]
 elif mode=='knot': JOB=knot_frames()
 elif A[1].endswith('.txt'):      # a plan file: lines a:b:step, or the word knot
@@ -169,6 +169,7 @@ for w,f in dict.fromkeys(JOB):
     elif w=='q': setup(f/240)
     elif w=='spi': setup(f/240); z,ox,oy=tl.SPIZ; s.render.use_border=False; c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     elif w=='lid': tl.LIDK[0]=tl.lidk(tl.LID0+(tl.LID1-tl.LID0)*f/tl.NLID); setup(tl.LIDT)
+    elif w in('hand2','fing2'): hand_setup(f/24,w[:4])
     elif w in('hand','fing'): hand_setup(f/20,w)
     elif w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     else: tl.KS[0]=None; setup(f/24)

@@ -69,14 +69,17 @@ def circle_act(p,c=None):
     if p<11.5:
         u=smooth(prog(p,7.35,8.)); C,Q=math.cos(c),math.sin(c); return pose(push,lean=push['lean']+u*15*C,hx=push['hx']+u*9*C,hy=push['hy']+u*(8+6*Q),head=push['head']+u*(12+16*Q),hR=(-126+u*(8-8*C),-262+u*(24+50*Q)),c1=push['c1']+u*14*Q,c2=push['c2']+u*16*Q,sk=push['sk']+u*9*C),'mad',None,.60
     if p<12.: return mix(push,pose(swell,lean=-6,hy=14,head=2),.5+.5*prog(p,11.5,11.875)),'mad',None,.60
-    if p<12.25: return swell,'mad',None,.60
-    if p<12.375: return mix(swell,press,.5),'mad',None,.60
-    return press,'mad',None,.60
+    if p<12.25: return swell,'mad',None,.60                             # it is closed: he swells with pride, until we are near him
+    if p<12.5: return mix(swell,press,.5),'mad',None,.60
+    if p<12.75: return press,'mad',None,.60                             # both hands on the Compass
+    d=1. if p<12.875 else 2.; return wob(p,pose(press,lean=press['lean']+5*d,hy=press['hy']+9*d,crest=30),.5),'mad',None,.60          # he leans his whole weight on it, twice, and it goes in
 def mix(a,b,u): return {k:(tuple(np.array(a[k],float)*(1-u)+np.array(b[k],float)*u) if isinstance(a[k],tuple) else a[k] if k in('eL','eR') else a[k]*(1-u)+b[k]*u) for k in a if k in b}
 def wob(p,q,a):
     """he trembles: whole body, never the feet"""
     if a<=0: return q
-    w=lambda f,k,s=0: a*k*math.sin(p*f+s); r=dict(q); r['lean']+=w(17,2.2); r['head']+=w(23,2.6,1); r['hy']+=w(19,2.); r['sk']+=w(13,5); r['c1']+=w(9,5); r['c2']+=w(11,6,2); return r
+    w=lambda f,k,s=0: a*k*math.sin(p*f+s); r=dict(q); r['lean']+=w(17,2.2); r['head']+=w(23,2.6,1); r['hy']+=w(19,2.); r['sk']+=w(13,5); r['c1']+=w(9,5)
+    if 'c2' in r: r['c2']+=w(11,6,2)
+    return r
 def compassM(S,point,lean,sc,open_=24,gl=.6):
     """the Compass seen from its other side (arc to the left)"""
     s=Wd.CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s; a=Wd.HA+r; hx,hy=point[0]-L*math.cos(a),point[1]+L*math.sin(a); f=dict(gild=.35,glint=gl,shadow=.45,shadow_off=(4,7),shadow_blur=6); ab=a+math.pi-math.radians(open_); aB=math.atan2(2502,862)

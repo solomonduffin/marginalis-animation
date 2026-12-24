@@ -1,0 +1,6 @@
+[
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[3000,262,3400,2620],"pos":[[3100,800],[3150,1300],[3180,1700],[3240,2100],[3260,2450]],"out":"assets/cut/s24/oak_sam.png","border":0},
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[860,800,1100,1900],"pos":[[1010,1000],[1000,1300],[990,1600],[970,1800]],"out":"assets/cut/s24/ltree_sam.png","border":0},
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[3540,870,4570,2000],"pos":[[4300,960],[3900,1300],[4300,1400],[3700,1700],[3650,1900],[4000,1800],[4400,1760]],"neg":[[4300,2100],[3700,1000]],"out":"assets/cut/s24/house_sam.png","border":0,"keep":3},
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[3930,1780,4570,2240],"pos":[[4200,1950],[4400,2050],[4150,2100]],"out":"assets/cut/s24/heap_sam.png","border":0}
+]

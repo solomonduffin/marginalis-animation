@@ -1,0 +1,7 @@
+[
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[1450,1530,2080,2620],"pos":[[1700,1900],[1600,1660],[1640,2430],[1770,2400],[1760,2180]],"out":"assets/cut/s24/red_raw.png","border":0,"keep":3},
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[2690,1680,3130,2370],"pos":[[2950,1900],[2780,1760],[2830,2200],[3050,2270]],"neg":[[2700,2300],[3000,2420]],"out":"assets/cut/s24/blue_raw.png","border":0},
+{"src":"research/raw/landscapes/bening_gathering_twigs.jpg","box":[2600,2180,3160,2480],"pos":[[2700,2250],[2950,2400]],"neg":[[2830,2200],[3050,2280]],"out":"assets/cut/s24/bundle_raw.png","border":0},
+{"src":"research/raw/architecture/village_getty_bening_church.jpg","box":[2060,2300,2440,3225],"pos":[[2250,2550],[2280,2850],[2220,3000],[2300,3050],[2290,2350]],"out":"assets/cut/s24/wred_raw.png","border":0},
+{"src":"research/raw/architecture/village_getty_bening_church.jpg","box":[410,2140,760,3070],"pos":[[600,2500],[520,2900],[670,2900],[600,2200],[480,2450]],"out":"assets/cut/s24/wblue_raw.png","border":0}
+]

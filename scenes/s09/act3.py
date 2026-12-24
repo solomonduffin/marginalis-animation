@@ -1,21 +1,22 @@
-"""s09, version 2: the new shots after the hole.
-  T1 16.375 close()    his face: the gold goes out
-  T2 19.0   floor()    something is behind the page: a horned face, a clawed hand; he presses them down
-  T3 23.5   sky()      they push up behind the painted sky, all at once; the skin cracks. TB 25.375 it bursts: burst() in scene.py
-  T4 26.125 whole()    the whole page, the tear (kit/tear.py), he is thrown across it
-  T5 28.75  wait()     he on the broken tower, seen from behind; they stand in the light and wait; 30.5 they come; white"""
+"""s09, version 3: the shots after the hole.
+  T1 16.625 close()    his face: the gold goes out
+  T2 19.125 floor()    he looks at the Compass that did it, lets it fall; something is behind the page: a horned face, a clawed hand; he presses them down with his whole weight; three more run off
+  T3 24.75  sky()      the third time: they rise behind the painted sky, all round him; the skin cracks. TB 26.75 it bursts: burst() in scene.py
+  T4 27.25  whole()    the whole page: light runs along his gold circle, it breaks, the page gives way, he is thrown across it; dark shapes gather in the light
+  T5 29.5   wait()     he on the broken tower, from the side, clinging to the Compass; they wait; 30.5 they come; white"""
 import numpy as np, math, skia
 from kit import *
 from kit.page import *
 from kit import tear as TR
 import world as Wd, macro, loose, acts, actor as Ac
-T1,T2,T3,TB,T4,T5,DUR=16.375,19.0,23.5,25.375,26.125,28.75,31.5
+D1=.5                                                             # the lean on the Compass lasts so much longer than in version 2
+T1,T2,T3,TB,T4,T5,DUR=16.625,19.125,24.75,26.75,27.25,29.5,31.5
 K=lambda **k:k
 SH=('shock',dict(eyes='own',brows='wild',mouth='o')); WO=('worry',dict(eyes='own',brows='sad',mouth='wobble'))          # own: his own eyes, white with a large dark pupil (assets/cut/s09/eyes_own.png)
-CAST='assets/cut/cast/'; HORN=CAST+'sitter/head.png'; WING='assets/cut/s13/raw/wing_m.png'
+CAST='assets/cut/cast/'; HORN=CAST+'sitter/head.png'; WING='assets/cut/s13/raw/wing_m.png'; WINGL=CAST+'simurgh/wingL.png'
 def setup(S):
     S.fool.parts['eyes']['faces']['own']='../../s09/eyes_own.png'; S.kingP=Puppet(S,Ac.KD); S.gown=S.tex(Ac.KD+'/gown.png'); S.kingP.parts['eyes']['faces']['own']='../eyes_own.png'
-    S.foolb=Puppet(S,'assets/cut/s12/fool_back'); S.sitter=Puppet(S,CAST+'sitter'); S.whome=Puppet(S,CAST+'whome'); [S.tex(q) for q in(HORN,WING,CAST+'worrier/wingL.png')]
+    S.foolb=Puppet(S,'assets/cut/s12/fool_back'); S.sitter=Puppet(S,CAST+'sitter'); S.whome=Puppet(S,CAST+'whome'); [S.tex(q) for q in(HORN,WING,WINGL)]; S.floorb=S.tex('assets/cut/s09/floor_big.jpg')
 def beat(p,B,mv=3):
     """held poses for the actor: B = [(t, pose, faces right?, face[, poses it takes])]. A small wind-up, arrive, hold. Turning round is a snap in the middle of the move"""
     i=max([k for k,b in enumerate(B) if p>=b[0]-1e-6] or [0]); b=B[i]; a=B[i-1] if i else b; n=b[4] if len(b)>4 else mv; k=round((p-b[0])*8)+1; u=1. if i==0 or k>=n else k/n
@@ -25,9 +26,9 @@ def close(S,t):
     p=step(t); S.camera(0,0,0,1); S.sun=(.5,.9); w=12.7*1.; q=(-20.,-60.)
     Wd.sky(S,t,q,dict(stars=9.,hours=-20.,sun=31.,band=-20.,dragon=205.,black=7.,face=0.),k=2.75,dim=.42,dragon=0.)
     S.shader('vec4 image(vec2 p){ float r=length(p*vec2(.75,1.)); return vec4(.030,.012,.050,clamp(.30+.42*smoothstep(.35,1.25,r),0.,.80)); }',{})
-    on=smooth(prog(t,16.375,16.6)); k=.85+.08*math.sin(t*9.)+.05*math.sin(t*23.); gone=p>=17.25-1e-6
+    on=smooth(prog(t,16.375,16.6)); k=.85+.08*math.sin(t*9.)+.05*math.sin(t*23.); gone=p>=17.125-1e-6
     h=5300.; s=h/3130.; ro=9.; x,y=-150.,455.; r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny)
-    fc,sw=(('mad',None) if not gone else SH); pose=add(dict(head=5 if not gone else -3,crest=pick(p,[(0,14),(17.25,-34),(17.375,-18),(17.5,-24)]),earL=0,earR=0),dangle(t,.45)); hd=('armL','foreL','handL','tasA'); em=pick(p,[(0,1.0),(17.0,.10),(17.125,.9),(17.25,.1)])
+    fc,sw=(('mad',None) if not gone else SH); pose=add(dict(head=5 if not gone else -3,crest=pick(p,[(0,14),(17.125,-34),(17.25,-18),(17.375,-24)]),earL=0,earR=0),dangle(t,.45)); hd=('armL','foreL','handL','tasA'); em=pick(p,[(0,1.0),(16.875,.5),(17.0,.2),(17.125,.1)])
     kw=dict(t=t,pose=pose,flip=True,rot=ro,show=('robe','crown'),seed=5,rim=0.,edge=1.,jitter=.5)
     with S.group(keep=True) as g:
         M=S.fool.draw(X,Y,h,face=fc,swap=sw,hide=hd,tint=(.80,.68,.66),parts_fx=dict(crown=dict(glint=.3)),**kw)
@@ -37,16 +38,17 @@ def close(S,t):
     only=[n for n in S.fool.parts if n!='eyes']
     if gone:
         S.fool.draw(X,Y,h,swap=dict(eyes='own'),hide=only,tint=(1.06,1.03,1.08),**kw)
-    if p<17.5-1e-6: S.fool.draw(X,Y,h,swap=dict(eyes='goldwide'),hide=only,tint=(1.15,1.,.55) if em>.5 else (.50,.40,.26),parts_fx=dict(eyes=dict(emit=em*.55) if not gone else dict(dissolve=.35 if p<17.375 else .68,dissolve_col=(1.6,1.0,.3))),**kw)
+    if p<17.375-1e-6: S.fool.draw(X,Y,h,swap=dict(eyes='goldwide'),hide=only,tint=tuple(a*em+b*(1-em) for a,b in zip((1.15,1.,.55),(.50,.40,.26))),parts_fx=dict(eyes=dict(emit=em*.55) if not gone else dict(dissolve=.35 if p<17.25 else .68,dissolve_col=(1.6,1.0,.3))),**kw)
     # the thread of light itself, before his face
     S.shader('uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-470.,-p.y*540.); float w=11.+3.*sin(q.y*.01-T*9.); float a=exp(-pow(abs(q.x)/w,1.5)); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,.5+.5*sin(q.y*.013-T*11.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.)); return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.); }',dict(k=.5*k),blend='add')
     # the gold falls from his eyes like leaf
-    if t>17.0:
-        g_=np.random.default_rng(12).random((46,6)); e=[S.fool.point(M,'eyes',*v) for v in((145,175),(459,180))]; b=17.02+.5*g_[:,0]; a=t-b; m=(a>0)&(a<1.3); i=np.arange(46)%2; P=np.array(e)[i]+np.stack([(g_[:,1]-.5)*110+30*np.sin(a*7+g_[:,2]*6)*np.clip(a,0,1),(g_[:,3]-.3)*60+40*a+520*a*a],1); sz=np.stack([9+15*g_[:,4],(6+10*g_[:,5])*(.35+.65*np.abs(np.sin(a*9+g_[:,2]*6)))],1)
+    if t>17.08:
+        g_=np.random.default_rng(12).random((46,6)); e=[S.fool.point(M,'eyes',*v) for v in((145,175),(459,180))]; b=17.1+.35*g_[:,0]; a=t-b; m=(a>0)&(a<1.3); i=np.arange(46)%2; P=np.array(e)[i]+np.stack([(g_[:,1]-.5)*70+np.where(i==np.argmax(np.array(e)[:,0]),1,-1)*(26+210*np.clip(a,0,2)**.8)+18*np.sin(a*7+g_[:,2]*6)*np.clip(a,0,1),(g_[:,3]-.3)*60+40*a+520*a*a],1); sz=np.stack([9+15*g_[:,4],(6+10*g_[:,5])*(.35+.65*np.abs(np.sin(a*9+g_[:,2]*6)))],1)
         if m.any(): S.points(P[m]+5,sz[m],(.05,.02,.04,.35),rot=(g_[m,2]*360+a[m]*200),img=S.sq); S.points(P[m],sz[m],np.stack([1.15-.4*g_[m,5],.78-.3*g_[m,5],.24*np.ones(m.sum()),np.ones(m.sum())],1),rot=(g_[m,2]*360+a[m]*200),img=S.sq)
     S.post.update(vig=.45,vcol=(.20,.12,.20),bloom=.42,paper=.35)
 # ------------------------------------------------ floor: he presses them down
-FX,FY=440.,20.; CX_,CY_=-470.,70.                                # where the horned face and the clawed hand come up
+FX,FY=470.,80.; CX_,CY_=-470.,100.                               # where the horned face and the clawed hand come up
+ZF=.56; FLOOR=macro.SRC.replace('vec2 u=(q+vec2(10.,8.)+1100.)/2200.;','vec2 u=(q+2200.)/4400.;').replace('texture(vel,q/2600.+.5,-.5)','texture(vel,q/6200.+.5,-.5)'); assert FLOOR!=macro.SRC          # the whole wheel of the tower floor, seen from further off
 def lump(S,x,y,a,w=190.,h=130.,rot=0.):
     if a>.01: S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-95,-65,190,130),skia.Paint(Color4f=skia.Color4f(.7,.7,.7,1),AntiAlias=True,ImageFilter=skia.ImageFilters.Blur(16,16))),key='s09lump',w=300,h=230,x=x,y=y,rot=rot,sx=w/190.,sy=h/130.,opacity=a)
 def horned(S,x,y,h,rot,a):
@@ -61,70 +63,106 @@ def horned(S,x,y,h,rot,a):
     k=h/685.; S.draw2d(fn,key='s09horned',w=520,h=700,x=x,y=y,rot=rot,sx=k,sy=k,opacity=a)
 def path(u,P):
     P=np.array(P,float); k=np.linspace(0,1,len(P)); return float(np.interp(u,k,P[:,0])),float(np.interp(u,k,P[:,1]))
-kneel=K(hx=-6,hy=62,lean=20,head=18,crest=8,fL=(40,2),fR=(-70,4),tL=0,tR=-20,hL=(112,-150),hR=(-34,-128),eL=1.,eR=-1.,sk=-6,fw=.22,ls=.78,c1=-22,c2=-38)
-back_=acts.pose(kneel,lean=-10,head=-4,crest=-26,hL=(112,-262),hR=(-84,-256),eL=1.,eR=-1.,c1=-10,c2=-24)
-leap=K(hx=0,hy=16,lean=46,head=-10,crest=-30,fL=(-34,-46),fR=(-118,-30),tL=30,tR=40,hL=(150,-206),hR=(132,-168),eL=-1.,eR=-1.,sk=-40,fw=.20,ls=.88,c1=-78,c2=-100)
-pressA=K(hx=-6,hy=52,lean=52,head=-14,crest=-20,fL=(-10,2),fR=(-96,4),tL=0,tR=-24,hL=(172,-190),hR=(136,-160),eL=-1.,eR=-1.,sk=-20,fw=.22,ls=.80,c1=-52,c2=-70)
-pressB=acts.pose(pressA,hx=2,hy=66,lean=66,head=-6,crest=10,hL=(176,-128),hR=(136,-104),c1=-38,c2=-54)
-B1=[(T2,dict(kneel,x=-330.,y=372.),True,SH),
-    (19.875,dict(back_,x=-345.,y=372.),True,SH,2),
-    (20.375,dict(leap,x=-60.,y=330.),True,WO,3),
-    (20.75,dict(pressA,x=60.,y=352.),True,WO,1),
-    (20.875,dict(pressB,x=60.,y=352.),True,WO,3),
-    (22.0,dict(back_,x=40.,y=372.),False,WO,2),
-    (22.375,dict(leap,x=30.,y=340.),False,WO,3),
-    (22.75,dict(pressA,x=-90.,y=372.),False,WO,1),
-    (22.875,dict(pressB,x=-90.,y=372.),False,WO,3)]
+def lying(S,tip,lean,sc,open_=4):
+    """the Compass lies on the floor, nearly shut"""
+    acts.compassM(S,tip,lean,sc,open_=open_)
+def thread(S,x,y,k=.30,w=6.):
+    """the thread of light that stands in the hole. x,y on the screen"""
+    S.shader('uniform vec2 h; uniform float k,w0; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=w0*(1.+y*.0012); float a=exp(-pow(abs(q.x)/w,1.5))*smoothstep(-6.,26.,y); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,.5+.5*sin(y*.013-T*11.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.); }',dict(h=(x,y),k=k,w0=w),blend='add')
+kneel=K(hx=-6,hy=62,lean=20,head=22,crest=8,fL=(40,2),fR=(-70,4),tL=0,tR=-20,hL=(98,-228),hR=(-34,-128),eL=1.,eR=-1.,sk=-6,fw=.22,ls=.78,c1=-34)
+recoil=acts.pose(kneel,lean=-10,head=-6,crest=-26,hL=(108,-262),hR=(-84,-256),eL=1.,eR=-1.,c1=-24)
+seeR=acts.pose(kneel,hx=-14,lean=-16,head=2,crest=20,hL=(92,-236),hR=(-60,-226),eL=1.,eR=-1.,c1=-22)
+leap=K(hx=6,hy=0,lean=50,head=-6,crest=-30,fL=(-60,-40),fR=(-120,-24),tL=30,tR=40,hL=(150,-196),hR=(110,-180),eL=-1.,eR=-1.,sk=-46,fw=.20,ls=.84,c1=-84)
+pressA=K(hx=20,hy=52,lean=66,head=-10,crest=-20,fL=(4,2),fR=(-96,4),tL=0,tR=-24,hL=(142,-104),hR=(100,-98),eL=-1.,eR=-1.,sk=-22,fw=.20,ls=.74,c1=-60)
+pressB=acts.pose(pressA,hx=34,hy=76,lean=76,head=2,crest=14,hL=(142,-62),hR=(104,-66),c1=-60)
+RX,RY=FX-240.,FY+190.; LX,LY=CX_+240.,CY_+180.                  # where he stands when his hands are on the one, on the other
+B1=[(T2,dict(kneel,x=-430.,y=232.),True,SH),
+    (T2+.875,dict(recoil,x=-440.,y=232.),True,SH,3),                       # he lets it go
+    (T2+2.0,dict(leap,x=RX-60,y=RY-6),True,WO,3),
+    (T2+2.375,dict(pressA,x=RX,y=RY),True,WO,1),                            # both hands on it, held
+    (T2+2.625,dict(pressB,x=RX,y=RY),True,WO,4),                           # it goes down under his weight
+    (T2+3.625,dict(seeR,x=230.,y=232.),False,WO,2),                         # it comes up on the other side
+    (T2+4.25,dict(leap,x=LX+60,y=LY-6),False,WO,3),
+    (T2+4.625,dict(pressA,x=LX,y=LY),False,WO,1),
+    (T2+4.875,dict(pressB,x=LX,y=LY),False,WO,4)]                          # and while he presses three more run off
+def rise(p,a): return keys(p,[(a,0),(a+.125,.40),(a+.25,.75),(a+.375,1.)])
+def sink(p,a): return keys(p,[(a,1.),(a+.125,.72),(a+.25,.44),(a+.375,.18),(a+.5,0.)])
 def floor(S,t):
-    p=step(t); li=.42+.10*math.sin(t*13)*math.sin(t*5); S.camera(0,0,0,1); zm=1.02; pan=(0.,-52.); press=.27; a=(150*press*.6-pan[1])*zm; ty=a/(1+.2*a/540); tx=0.
-    S.shader(macro.SRC,dict(hub=S.hub,vel=S.vel,drawn=S.vel,press=press,hr=19.,hair=1.,rip=0.,rw=0.,li=li,zm=zm,pan=pan,dk=.24))
+    p=step(t); u_=t-T2; q_=p-T2; li=.42+.10*math.sin(t*13)*math.sin(t*5); S.camera(0,0,0,1); zm=ZF; pan=(0.,-52.); press=.27; a=(150*press*.6-pan[1])*zm; ty=a/(1+.2*a/540); tx=0.
+    S.shader(FLOOR,dict(hub=S.floorb,vel=S.vel,drawn=S.vel,press=press,hr=26.,hair=1.,rip=0.,rw=0.,li=li,zm=zm,pan=pan,dk=.20))
+    # his first gold circle is still on the floor
+    n=np.linspace(0,2*math.pi,161); sy=(731*np.sin(n)*.8-pan[1])*zm; k_=1/(1-.2*sy/540.); C=np.stack([731*np.cos(n)*zm*k_,sy*k_],1)
+    def ringd(c):
+        q=skia.Path(); q.moveTo(*map(float,C[0])); [q.lineTo(*map(float,v)) for v in C[1:]]
+        for w,col in((10.,(.28,.12,.03,.55)),(5.,(1.,.76,.30,1.))): c.drawPath(q,skia.Paint(Color4f=skia.Color4f(*col),Style=skia.Paint.kStroke_Style,StrokeWidth=w,AntiAlias=True))
+    S.draw2d(ringd,key='s09floorring',emit=.25)
+    # the Compass: held with its point in the hole; it falls over and lies there
+    sc=.72*760/372.
+    if q_>=.875: lying(S,*pick(p,[(T2,((-20.,130.),-24.)),(T2+1.0,((-90.,260.),-62.)),(T2+1.125,((-150.,372.),-101.)),(T2+1.25,((-150.,366.),-97.)),(T2+1.375,((-150.,372.),-102.))]),sc)
     # what pushes: 1 = the horned face on the right, 2 = the clawed hand on the left, and the lump that runs from one to the other
-    a1=keys(p,[(19.625,0),(19.75,.45),(20.0,1.),(20.75,1.),(20.875,.72),(21.0,.40),(21.125,.16),(21.25,.0)]); a2=keys(p,[(21.625,0),(21.75,.45),(22.0,1.),(22.75,1.),(22.875,.72),(23.0,.40),(23.125,.16),(23.25,0)])
-    u=prog(p,19.125,19.625); v=prog(p,21.25,21.75)
+    a1=rise(p,T2+1.25) if q_<2.2 else sink(p,T2+2.625); a2=rise(p,T2+3.625) if q_<4.5 else sink(p,T2+4.875)
+    u=prog(p,T2+.5,T2+1.25); v=prog(p,T2+3.,T2+3.625); w3=prog(p,T2+4.875,T2+5.75)
     def things():
-        if a1>0: horned(S,FX,FY,560*(.90+.10*a1),7+3*math.sin(p*9),a1)
-        if a2>0: TR.hand(S,CX_+20,CY_+40,560*(.9+.1*a2),n=5,spread=1.05,claw=1.,rot=-14+3*math.sin(p*8),wrist=.9,opacity=a2)
-        if 0<u<1: x,y=path(u,[(tx+30,ty),(200,150),(FX,FY)]); lump(S,x,y,.85,210,140,20)
-        if 0<v<1: x,y=path(v,[(FX,FY),(180,-170),(-160,-190),(CX_,CY_)]); lump(S,x,y,.85,210,140,-10)
-        if t>23.125: lump(S,120+60*(p-23.125)*8,-240,.8,200,130,0); lump(S,560,190-50*(p-23.125)*8,.8,170,150,0)          # they do not stop
-    TR.bulge(S,things,1.,height=1.0,crack=.25*smooth(prog(t,22.,23.)),wrinkle=.7,hatch=.55,thin=.6,detail=1.5)
-    S.shader('uniform vec2 h; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=6.*(1.+y*.0012); float a=exp(-pow(abs(q.x)/w,1.5))*smoothstep(-6.,26.,y); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,.5+.5*sin(y*.013-T*11.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.); }',dict(h=(tx,ty),k=.30),blend='add')
-    q,fl,(fc,sw),held=beat(p,B1); x,y=q['x'],q['y']; h=880.; k=h/372.; w=math.exp(-held*2.2); q=acts.wob(p,q,.55 if q['lean']>40 else .25); q=mirror(q) if not fl else q
-    for f in 'LR': Wd.contact(S,x+(1)*q['f'+f][0]*k,y+6+min(q['f'+f][1],0)*0,190,52,.55 if q['f'+f][1]>-10 else .25)
-    Wd.contact(S,x+q['hx']*k,y+4,430,96,.42)
-    Ac.actor(S,t,x,y,q,h=h,face=fc,swap=sw,flip=fl,front='LR',capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),wind=.35,wave=.35,dim=(.96,.88,.86),light=(-.6,-.8),lit=.22,shade=.45,hot=(1.0,.80,.55),cool=(.46,.34,.56),seed=2)
+        if a1>0: horned(S,FX,FY,590*(.92+.08*a1),7+2*math.sin(p*9),a1)
+        if a2>0: TR.hand(S,CX_+10,CY_+20,580*(.92+.08*a2),n=5,spread=1.05,claw=1.,rot=-10+2*math.sin(p*8),wrist=1.4,opacity=a2,contrast=.7)
+        if 0<u<1: x,y=path(smooth(u)*.96+.04,[(tx+20,ty),(230,190),(FX,FY+40)]); lump(S,x,y,.9,270,175,14)
+        if 0<v<1: x,y=path(smooth(v),[(FX,FY+40),(350,330),(60,390),(-230,350),(CX_,CY_+40)]); lump(S,x,y,.9,270,175,0)
+        if w3>0:                                                           # they do not stop: three at once, up and away
+            for P_ in([(tx,ty),(90,-190),(60,-620)],[(tx+30,ty+10),(330,-60),(560,-250),(700,-640)],[(CX_,CY_),(-600,-80),(-700,-300),(-640,-640)]): x,y=path(w3,P_); lump(S,x,y,.9,230,170,0)
+    ck=.6*smooth(prog(t,T2+4.6,T2+5.))
+    TR.bulge(S,things,1.,height=1.05,crack=ck,wrinkle=.8,hatch=.55,thin=0.,detail=1.5)
+    thread(S,tx,ty)
+    q,fl,(fc,sw),held=beat(p,B1); x,y=q['x'],q['y']; h=760.; k=h/372.; down=q['lean']>60; q=acts.wob(p,q,(.8 if held<.6 else .25) if down else .2); q=mirror(q) if not fl else q
+    for f in 'LR': Wd.contact(S,x+q['f'+f][0]*k,y+6,190,52,.62 if q['f'+f][1]>-10 else .22)
+    Wd.contact(S,x+q['hx']*k,y-6,400,120,.45)
+    if down: Wd.contact(S,x+(q['hL'][0]+q['hR'][0])/2*k,y+q['hL'][1]*k+26,300,90,.55)          # his hands press
+    kw=dict(front='LR')
+    if q_<.875:
+        tip=(tx-4,ty+8); A_=Wd.HA+math.radians(21); L=math.hypot(855,2523)*Wd.CS*sc; g=(tip[0]-L*.78*math.cos(A_),tip[1]+L*.78*math.sin(A_)); q=dict(q,hL=((g[0]-x)/k,(g[1]-y)/k),gL=16.); kw=dict(front='L',gripL=True,hold=('front',lambda f: acts.compassM(S,tip,21.,sc,open_=4)))
+    Ac.actor(S,t,x,y,q,h=h,face=fc,swap=sw,flip=fl,capes=((q['c1'],1.,.78),),wind=.35,wave=.35,dim=(.96,.88,.86),light=(-.6,-.8),lit=.22,shade=.45,hot=(1.0,.80,.55),cool=(.46,.34,.56),seed=2,**kw)
     S.post.update(vig=.46,vcol=(.24,.15,.16),bloom=.40,paper=.35)
 def mirror(q):
     """a pose written for facing right, turned to the left"""
     r=dict(q); m=lambda v:(-v[0],v[1])
     for a in('fL','fR','hL','hR'): r[a]=m(q[a])
-    for a in('hx','lean','sk','c1','c2'): r[a]=-q[a]
+    for a in('hx','lean','sk','c1','c2'):
+        if a in q: r[a]=-q[a]
     for a in('head','crest'): r[a]=q[a]
-    r['eL'],r['eR']=-q['eL'],-q['eR']; return r
+    r['eL'],r['eR']=-q['eL'],-q['eR']
+    if 'gL' in q: r['gL']=-q['gL']
+    return r
 # ------------------------------------------------ sky: all of them at once
-def sky_cam(T): return 0.,keys(T,[(T3,-88.),(TB,-88.),(TB+.6,-80.)]),keys(T,[(T3,1.20),(TB,1.20),(TB+.12,1.28,ease_out),(T4,1.22)])
-cower=K(x=-96,hx=-4,hy=34,lean=-12,head=-30,crest=-30,fL=(40,2),fR=(-44,5),tL=0,tR=0,hL=(66,-300),hR=(-78,-150),eL=1.,eR=-1.,sk=-6,fw=.16,ls=.90,c1=-20,c2=-36,cl=-66,gf=.80,op=22)
-stand=K(x=-104,hx=0,hy=6,lean=-4,head=-8,crest=-8,fL=(27,1),fR=(-19,4),tL=0,tR=0,hL=(58,-190),hR=(-60,-176),eL=1.,eR=-1.,sk=2,fw=.06,ls=.98,c1=-12,c2=-20,cl=-60,gf=.80,op=22)
-B2=[(T3,stand,True,SH),(24.25,cower,True,SH,3)]
+def sky_cam(T): return 0.,keys(T,[(T3,-88.),(TB,-88.),(TB+.6,-80.)]),keys(T,[(T3,1.18),(TB,1.18),(TB+.12,1.27,ease_out),(T4,1.22)])
+stand=K(x=-96,hx=0,hy=10,lean=-6,head=-26,crest=-14,fL=(27,1),fR=(-19,4),tL=0,tR=0,hL=(74,-196),hR=(-62,-186),eL=1.,eR=-1.,sk=2,fw=.06,ls=.96,c1=-14,c2=-22)
+cower=K(x=-92,hx=-10,hy=58,lean=-4,head=-22,crest=-34,fL=(44,2),fR=(-50,5),tL=0,tR=0,hL=(62,-312),hR=(-46,-306),eL=1.,eR=1.,sk=-4,fw=.18,ls=.82,c1=-22,c2=-36)
+B2=[(T3,stand,True,SH),(T3+.875,cower,True,SH,3)]
 def pushers(S,p):
-    a=lambda t0: keys(p,[(t0,0),(t0+.125,.5),(t0+.375,1.)]); w=3*math.sin(p*7)
-    k=a(23.5); 
-    if k>0: horned(S,470,-110,390*(.9+.1*k),8+w,k)
-    k=a(23.75)
-    if k>0: S.sprite(CAST+'worrier/wingL.png',-520,-150,h=560*(.9+.1*k),rot=-14-w,opacity=k)
-    k=a(24.0)
-    if k>0: TR.hand(S,20,-345,470*(.9+.1*k),n=8,spread=1.25,claw=.5,rot=180+w*.6,wrist=1.,opacity=k)
+    """the three that ran off climb the sky and swell, together"""
+    w=2*math.sin(p*7); u=.45+.55*clamp((p-T3)/.25)
+    for t0,P_,fn in((T3+.25,[(330,150),(500,40),(520,-130)],lambda k:horned(S,520,-140,470*(.9+.1*k),7+w,k)),
+                    (T3+.25,[(-300,150),(-500,30),(-500,-150)],lambda k:S.sprite(WINGL,-510,-170,h=430*(.9+.1*k),rot=-8-w,opacity=k)),
+                    (T3+.375,[(60,-40),(40,-200),(10,-400)],lambda k:TR.hand(S,-10,-430,760*(.9+.1*k),n=7,spread=1.25,claw=.5,rot=180+w*.6,wrist=1.,opacity=k,contrast=.45))):
+        k=rise(p,t0)
+        if k>0: fn(k)
+        else: x,y=path(u,P_); lump(S,x,y,.85,190,135,0)
 def sky(S,t,G):
-    p=step(t); cx,cy,z=sky_cam(t); S.camera(cx,cy,0,z); S.sun=(.5,.5); q0,dy=G['world_pic'](S,12.7,1.22); G['night'](S,12.7,q0,.35)
-    ck=smooth(prog(t,24.625,25.2)); tr=ck*(1.5+1.5*prog(t,24.9,TB)); S.shake=(tr*math.sin(t*67),tr*math.cos(t*59)); S.camera(cx,cy,0,z)
-    TR.bulge(S,lambda: pushers(S,p),1.,height=1.0,crack=ck,wrinkle=.7,hatch=.45,thin=1.,detail=1.4)
-    Wd.tower(S,12.7,0,1.,'back',shaft=False)
-    q,fl,(fc,sw),held=beat(p,B2); q=acts.wob(p,q,.4 if t>24.25 else .15); x=q['x']; Wd.contact(S,x-4,113,200,30,.55)
+    p=step(t); cx,cy,z=sky_cam(t); S.camera(cx,cy,0,z); S.sun=(.5,.5); q0,dy=G['world_pic'](S,12.7,1.); G['night'](S,12.7,q0,.35)
+    ck=smooth(prog(t,T3+1.05,T3+1.7)); tr=ck*(1.5+1.5*prog(t,T3+1.4,TB)); S.shake=(tr*math.sin(t*67),tr*math.cos(t*59)); S.camera(cx,cy,0,z)
+    # where the skin is stretched the painting pales to bare vellum: the shapes stand clear of the wheels
+    with S.group(keep=True) as g: pushers(S,p)
+    g['tex'].build_mipmaps(); S.layer_sprite(g,0,0,w=1920,screen=True,flat=1.,flatcol=(.62,.44,.29),opacity=.62,sharp=4.6); S.layer_sprite(g,0,0,w=1920,screen=True,flat=1.,flatcol=(.66,.48,.32),opacity=.62,sharp=1.5)
+    TR.bulge(S,g,1.,height=1.25,crack=ck,wrinkle=.8,hatch=.55,thin=0.,detail=1.4)
+    Wd.tower(S,12.7,0,1.,'back',shaft=False); hole(S,G,t)
+    q,fl,(fc,sw),held=beat(p,B2); q=acts.wob(p,q,.4 if p>=T3+.875 else .12); x=q['x']; Wd.contact(S,x-4,113,200,30,.55)
     for d in 'LR': Wd.contact(S,x+q['f'+d][0],115+q['f'+d][1],46,11,.6)
-    # he holds the Compass, half open, low at his side and nearly level, as in the burst that follows (standing upright beside him it was a letter A)
-    a=Wd.HA+math.radians(q['cl']); L=math.hypot(855,2523)*Wd.CS*.72; hold=('front',lambda f: G['compassM'](S,(f['R'][0]+q['gf']*L*math.cos(a),f['R'][1]-q['gf']*L*math.sin(a)),q['cl'],.72,open_=q['op']))
-    Ac.actor(S,t,x,114.,dict(q,gR=20.),face=fc,swap=sw,flip=fl,front='L',gripR=True,hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),wind=.4,wave=.4,dim=(1.,.95,.90),light=(.1,-.99),lit=.35,shade=.35,hot=(1.0,.70,.9),cool=(.46,.34,.56))
+    Ac.actor(S,t,x,114.,q,face=fc,swap=sw,flip=fl,front='L',capes=((q['c1'],1.,.84),),wind=.4,wave=.4,dim=(1.,.95,.90),light=(.1,-.99),lit=.35,shade=.35,hot=(1.0,.70,.9),cool=(.46,.34,.56))
     Wd.tower(S,12.7,0,1.,'front'); S.post.update(vig=.42,vcol=(.30,.20,.24),bloom=.40)
+def hole(S,G,t):
+    """the tower floor as he left it: the gold circle, the hole in the sun, the thread of light, the Compass"""
+    G['small_ring'](S,12.7); C=Wd.CP
+    def fn(c):
+        for r,col in((1.,(.93,.86,.70,1)),(.80,(.10,.04,.05,1)),(.55,(.55,.36,1.,1))): c.drawOval(skia.Rect.MakeXYWH(-13*r,-5.5*r,26*r,11*r),skia.Paint(Color4f=skia.Color4f(*col),AntiAlias=True))
+    S.draw2d(fn,key='s09hole',w=40,h=20,res=4,x=C[0],y=C[1],emit=.3); lying(S,(10.,111.),-104.,.72); thread(S,*S.project(*C),k=.34,w=5.)
 # ------------------------------------------------ the whole page
 TX,TY,TRR=TR.PAGE_XY[0],TR.PAGE_XY[1],TR.PAGE_R
 def sheet(S,t,G,tl,dim=1.,fly=True,lit=1.):
@@ -138,74 +176,94 @@ def sheet(S,t,G,tl,dim=1.,fly=True,lit=1.):
     with S.group(keep=True) as g: q,dy=G['world_pic'](S,12.7,1.); G['night'](S,12.7,q,.9); Wd.tower(S,12.7,0,1.,'front')
     S.layer(g,mask=m['tex']); frame(S,0,0,1.,0,1.,.5)
     return fl,u
+RUN0,RUN1=T4+.10,T4+.85                                        # the light runs along his gold circle, from the top, clockwise, and it breaks behind it
 def his_circle(S,t,hot=1.):
-    """the great gold circle burns, then breaks into arcs"""
-    b=smooth(prog(t,T4+.15,T4+.6)); R=np.random.default_rng(3).random((14,3))
+    u=ease_io(prog(t,RUN0,RUN1),1.25); R=np.random.default_rng(3).random((14,3)); C=np.array(Wd.CP); hd=-90+360*u
     for i in range(14):
-        a0=-90+i*360/14.; gap=b*(.3+4.*R[i,0]**2); o=b*(R[i,1]-.5)*12; Wd.ring(S,np.array(Wd.CP)+np.array([math.cos(math.radians(a0+13)),math.sin(math.radians(a0+13))])*o,1000.,a0+gap,a0+360/14.-gap*.6+(.3 if b<=0 else 0),6.2,1.5*hot*(1-b)+.62*b,1.,col=(1.35-.35*b,.95-.31*b,.40-.18*b))
-def TL(t): return (t-T4-.15)*.72                                 # the clock of the leaves
-def opening(t): return keys(t,[(T4,.30),(T4+.70,1.,ease_out)])
+        b=smooth(clamp((u*14-i-.6)/1.3)); a0=-90+i*360/14.; gap=b*(.3+4.*R[i,0]**2); o=b*(R[i,1]-.5)*12
+        Wd.ring(S,C+np.array([math.cos(math.radians(a0+13)),math.sin(math.radians(a0+13))])*o,1000.,a0+gap,a0+360/14.-gap*.6+(.3 if b<=0 else 0),6.2*(1+.5*(1-b)),1.7*hot*(1-b)+.62*b,1.,col=(1.35-.35*b,.95-.31*b,.40-.18*b))
+    if 0<u and t<RUN1+.45:
+        f=1-smooth(prog(t,RUN1,RUN1+.45))
+        for a,w,g,c in((150,30.,.55,(.62,.30,1.35)),(110,20.,.9,(.40,.75,1.5)),(70,12.,1.5,(1.2,1.05,1.5))): Wd.ring(S,C,1000.,max(-90.,hd-a),hd,w,g,f,col=c)
+        if u<1:
+            r=math.radians(hd); P=C+1000*np.array([math.cos(r),math.sin(r)]); S.points([P],[[260.,260.]],(.75,.6,1.3,1.),blend='add'); g_=np.random.default_rng(int(t*24)).random((26,4)); S.points(P+(g_[:,:2]-.5)*np.array([150,150]),8+16*g_[:,2],(1.5,1.05,.45,1.),rot=g_[:,3]*360,img=S.sq)
+def TL(t): return max(0.,(t-T4-.6)*.85)                          # the clock of the leaves
+OPEN0=T4+.75
+def opening(t): return keys(t,[(T4,.13),(OPEN0,.17),(OPEN0+.6,1.,ease_io)])
 def whole(S,t,G):
-    p=step(t); u=t-T4; sh=9*math.exp(-u*3.2); S.shake=(sh*math.sin(t*67),sh*math.cos(t*59)); S.camera(0,80,0,TR_VK); S.sun=(.5,.46)
-    tl=TL(t); fl,fu=sheet(S,t,G,tl,keys(t,[(T4,.96),(T4+1.2,.80)])); his_circle(S,t)
-    T=TR.tear(S,TX,TY,TRR,t,open=opening(t),reach=2.7,arc=smooth(prog(t,T4+.35,T4+1.1)),ring=0.,amb=(.86,.80,.78),spill=1.1)
-    stump(S,t,.42); S.leaf.fly(S,tl,fl,fu,dark=.25,rib=.42,clear=(0.,80.,430.,430.))
-    # he: thrown up out of the middle and across the light, one slow turn, down on what is left of the tower
-    k=prog(p,T4,T4+1.75); x=lerp(230,-150,k); y=lerp(-60,452,k)-1250*k*(1-k); rot=-18-342*smooth(k)
-    if k<1:
-        S.camera(x,y,0,TR_VK,rot); S.shake=((x-0)*TR_VK+S.shake[0],(y-80)*TR_VK+S.shake[1]); q=acts.pose(acts.blown,x=x,c1=-70+20*math.sin(p*9),c2=-96)
-        Ac.actor(S,t,x,y+190,q,h=400.,face=SH[0],swap=SH[1],flip=True,front='L',gripR=True,hold=('front',lambda f: acts.Kg.held(S,t,f['R'],62.,f=.70,sc=.77,open_=20)),capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),wind=1.,wave=1.,dim=(.80,.72,.82),lit=1.0,shade=.5,hot=(1.35,.72,1.30),light=(0.,1.))
+    p=step(t); u=t-T4; sh=9*math.exp(-u*3.2)+10*math.exp(-abs(t-OPEN0-.2)*4.)*(t>OPEN0); S.shake=(sh*math.sin(t*67),sh*math.cos(t*59)); S.camera(0,80,0,TR_VK); S.sun=(.5,.46)
+    tl=TL(t); fl,fu=sheet(S,t,G,tl,keys(t,[(T4,.96),(T4+.5,.88),(OPEN0+.8,.80)])); his_circle(S,t); o=opening(t); gather=prog(p,T4+1.375,T4+2.0); F=None
+    if gather>0:                                                   # dark shapes come up out of the heart of the light
+        with S.group(keep=True) as F: TR.flames(S,TX,TY,TRR,t,1.); waiting(S,p,-.72*(1-gather)-.02,pale=.75*(1-gather))
+    T=TR.tear(S,TX,TY,TRR,t,behind=F,open=o,reach=2.7,arc=smooth(prog(t,RUN0+.1,RUN1+.1)),ring=0.,amb=(.86,.80,.78),spill=1.1)
+    k=prog(p,THROW,LAND)
+    if o>.45:                                                      # the top of the tower breaks off and sinks with him
+        v=smooth(prog(p,OPEN0+.25,LAND-.125)); stump(S,t,.80,lerp(0,SX,v),lerp(150,FLY,v),rot=-9*math.sin(math.pi*v))
+    S.leaf.fly(S,tl,fl,fu,dark=.25,rib=.42,clear=(0.,80.,430.,430.))
+    # he: stands before the beam, is thrown up and across the light, tipped backwards, down on what is left of the tower
+    S.camera(0,80,0,TR_VK); at=dict(dim=(.92,.82,.88),lit=.9,shade=.45,hot=(1.35,.72,1.30))
+    if k<=0: q=acts.wob(p,acts.shield,1.); Ac.actor(S,t,-140.,114.,q,h=372.,face=SH[0],swap=SH[1],flip=True,front='L',capes=((q['c1'],1.,.90),),wind=1.,wave=1.,light=(1.,0.),**at)
+    elif k<1:
+        x=lerp(-140,HEX,k)+520*k*(1-k); y=lerp(114,FLY,k)-1250*k*(1-k); rot=-75*math.sin(math.pi*k); S.camera(x,y-190,0,TR_VK,rot); S.shake=(x*TR_VK+S.shake[0],(y-190-80)*TR_VK+S.shake[1]); q=acts.pose(acts.blown,x=x,c1=-70+20*math.sin(p*9))
+        Ac.actor(S,t,x,y,q,h=400.,face=SH[0],swap=SH[1],flip=True,front='L',capes=((q['c1'],1.,.90),),wind=1.,wave=1.,light=(0.,1.),**at)
         S.camera(0,80,0,TR_VK); S.shake=(sh*math.sin(t*67),sh*math.cos(t*59))
-    else: fallen(S,t,-150.,FLY)
+    else: fallen(S,t,HEX,FLY)
     S.post.update(vig=.40,vcol=(.22,.14,.24),bloom=.30,paper=.30,expo=1+.8*math.exp(-u*9))
-TR_VK=.4655; FLY=506.                                             # the framing of film 2:28; the floor of the broken tower on the page
+THROW,LAND=T4+.875,T4+1.75; SX,HEX=-205.,-250.                       # when he flies; the broken tower; he on it
+TR_VK=.4655; FLY=424.                                             # the framing of film 2:28; the floor of the broken tower on the page
 heap=K(hx=-10,hy=88,lean=44,head=-16,crest=26,fL=(30,2),fR=(-78,4),tL=0,tR=-30,hL=(104,-18),hR=(70,-8),eL=1.,eR=1.,sk=-10,fw=.28,ls=.70,c1=-40,c2=-58)
-def fallen(S,t,x,y): Wd.contact(S,x,y+4,250,36,.6); Ac.actor(S,t,x,y,heap,h=372.,face=SH[0],swap=SH[1],flip=True,front='LR',capes=((-40,1.,.90),(-58,.76,.76)),wind=.3,wave=.3,dim=(.62,.54,.66),light=(0.,-1.),lit=1.1,shade=.7,hot=(1.35,.72,1.30))
-def stump(S,t,d=.45,x=0.,y=None):
-    """the broken tower of scene 10, low on the page"""
-    y=FLY if y is None else y; s=600./1584.
+def fallen(S,t,x,y): Wd.contact(S,x,y+4,250,36,.6); Ac.actor(S,t,x,y,heap,h=372.,face=SH[0],swap=SH[1],flip=True,front='LR',capes=((-40,1.,.80),),wind=.3,wave=.3,dim=(.92,.82,.88),light=(.7,-.7),lit=1.0,shade=.5,hot=(1.35,.72,1.30))
+def stump(S,t,d=.80,x=None,y=None,rot=0.):
+    """the broken tower of scene 10, before the lower left of the tear, as there"""
+    x=SX if x is None else x; y=FLY-4 if y is None else y; s=600./1584.
     with S.group(keep=True) as m: S.sprite(S.sq,0,-1,sx=1912/8,sy=1076/8)
     with S.group(mask=m['tex']):
-        for n in('back','front'): S.sprite(f'assets/cut/s10/tower_{n}.png',x,y,scale=s,anchor=(.5,.245),tint=(d*1.05,d*.86,d*1.08),contrast=1.05,sat=.8)
+        for n in('back','front'): S.sprite(f'assets/cut/s10/tower_{n}.png',x,y,scale=s,rot=rot,anchor=(.5,.245),tint=(d*1.05,d*.90,d*1.04),contrast=1.05,sat=.9,shadow=.5,shadow_off=(8,10),shadow_blur=16)
 # ------------------------------------------------ they wait
-def waiting(S,p,near):
-    """six dark shapes, each clear of the next: everything that is to come. near 0..: they come"""
-    z=1+near*1.2; X=lambda x:TX+x*z; Y=lambda y:TY+(y-100)*z+100; far,mid,close_=(.40,.24,.66),(.22,.09,.44),(.085,.025,.19); f=lambda c:dict(flat=.95,flatcol=c,edge=0.,rim=0.,shadow=0.); w=lambda s:1.4*math.sin(p*1.7+s); W=skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True)
+def waiting(S,p,near,pale=0.):
+    """six dark shapes, each clear of the next: everything that is to come. near 0..: they come; below 0: still far away; pale: lost in the light"""
+    z=1+near*1.2; X=lambda x:TX+x*z; Y=lambda y:TY+(y-100)*z+100; L_=np.array([.95,.88,1.02]); far,mid,close_=(tuple(np.array(c)*(1-pale)+L_*pale) for c in((.40,.24,.66),(.22,.09,.44),(.085,.025,.19))); f=lambda c:dict(flat=1.,flatcol=c,edge=0.,rim=0.,shadow=0.); w=lambda s:1.4*math.sin(p*1.7+s); W=skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True)
     # the tall one with many wings
-    x,y=X(-6),Y(-96)
+    x,y=X(34),Y(-96)
     for r,h,dy in((66,235,8),(112,215,46),(14,250,-8)):
         for m in(1,-1): S.sprite(WING,x+m*10*z,y+dy*z,h=h*z,rot=m*(r+w(r)),flip=m>0,anchor=(.96,.985),**f(mid))
-    def body(c): c.drawCircle(0,-62,25,W); q=skia.Path(); q.moveTo(-15,-42); q.cubicTo(-34,-20,-22,40,-44,420); q.lineTo(44,420); q.cubicTo(22,40,34,-20,15,-42); q.close(); c.drawPath(q,W); c.drawCircle(0,-66,40,skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=6))
-    S.draw2d(body,key='s09tall2',w=200,h=900,x=x,y=y,sx=z,sy=z,**f(mid))
-    # the pyramid
+    def body(c): c.drawCircle(0,-62,25,W); q=skia.Path(); q.moveTo(-15,-42); q.cubicTo(-34,-20,-22,40,-44,420); q.lineTo(-90,890); q.lineTo(90,890); q.lineTo(44,420); q.cubicTo(22,40,34,-20,15,-42); q.close(); c.drawPath(q,W); c.drawCircle(0,-66,40,skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=6))
+    S.draw2d(body,key='s09tall3',w=220,h=1800,x=x,y=y,sx=z,sy=z,**f(mid))
+    # the pyramid: steps all the way down
     def pyr(c):
-        for i in range(6): c.drawRect(skia.Rect.MakeLTRB(-190+i*28,120-i*42,190-i*28,420),W)
-        c.drawRect(skia.Rect.MakeLTRB(-36,-150,36,-80),W); c.drawRect(skia.Rect.MakeLTRB(-48,-162,48,-148),W)
-    S.draw2d(pyr,key='s09pyr2',w=420,h=900,x=X(236),y=Y(40),sx=z*.74,sy=z*.74,**f(far))
+        for i in range(20): c.drawRect(skia.Rect.MakeLTRB(-50-i*30,-90+i*42,50+i*30,-90+i*42+44),W)
+        c.drawRect(skia.Rect.MakeLTRB(-30,-150,30,-88),W); c.drawRect(skia.Rect.MakeLTRB(-44,-166,44,-148),W)
+    S.draw2d(pyr,key='s09pyr3',w=1300,h=1600,res=1,x=X(262),y=Y(44),sx=z*.74,sy=z*.74,**f(far))
     # the fan of arms
-    for i in range(7): a=math.radians(-78+i*26+w(i)); r=112.; TR.hand(S,X(-14)+r*z*math.sin(a),Y(226)-r*z*math.cos(a),104*z,n=5,spread=.45,rot=math.degrees(a),wrist=.9,**f(close_))
-    def disc(c): c.drawCircle(0,0,50,W); q=skia.Path(); q.moveTo(-44,20); q.lineTo(44,20); q.lineTo(70,420); q.lineTo(-70,420); q.close(); c.drawPath(q,W)
-    S.draw2d(disc,key='s09disc2',w=160,h=900,x=X(-14),y=Y(226),sx=z,sy=z,**f(close_))
+    fx,fy=72,258
+    for i in range(7): a=math.radians(-78+i*26+w(i)); r=112.; TR.hand(S,X(fx)+r*z*math.sin(a),Y(fy)-r*z*math.cos(a),104*z,n=5,spread=.45,rot=math.degrees(a),wrist=.9,**f(close_))
+    def disc(c): c.drawCircle(0,0,50,W); q=skia.Path(); q.moveTo(-44,20); q.lineTo(44,20); q.lineTo(90,890); q.lineTo(-90,890); q.close(); c.drawPath(q,W)
+    S.draw2d(disc,key='s09disc3',w=200,h=1800,x=X(fx),y=Y(fy),sx=z,sy=z,**f(close_))
     # horns
-    S.sitter.draw(X(196),Y(452),410*z,t=p,pose=dict(head=w(1)*2,armR=-30),face='waiting',seed=11,**f(close_))
+    S.sitter.draw(X(252),Y(462),390*z,t=p,pose=dict(head=w(1)*2,armR=-30),face='waiting',seed=11,**f(close_))
     # the giant hand, over him
-    r=33+w(2)*1.5; S.draw2d(lambda c:c.drawRect(skia.Rect.MakeLTRB(-50,0,50,900),W),key='s09arm',w=120,h=1900,x=X(-232)-math.sin(math.radians(r))*190*z,y=Y(-22)+math.cos(math.radians(r))*190*z,rot=r,sx=z,sy=z,**f(close_))
-    TR.hand(S,X(-232),Y(-22),380*z,n=5,spread=.95,rot=r,wrist=1.1,**f(close_))
+    hx,hy=-236,-100; r=33+w(2)*1.5; S.draw2d(lambda c:c.drawRect(skia.Rect.MakeLTRB(-50,0,50,900),W),key='s09arm',w=120,h=1900,x=X(hx)-math.sin(math.radians(r))*180*z,y=Y(hy)+math.cos(math.radians(r))*180*z,rot=r,sx=z,sy=z,**f(close_))
+    TR.hand(S,X(hx),Y(hy),360*z,n=5,spread=.95,rot=r,wrist=1.1,**f(close_))
+cling=K(hx=-8,hy=40,lean=-6,head=-16,crest=-22,fL=(30,2),fR=(-46,5),tL=0,tR=0,eL=1.,eR=-1.,sk=-4,fw=.16,ls=.88,c1=-20)
+shrink=acts.pose(cling,hx=-16,hy=84,lean=20,head=16,crest=20,fL=(26,2),fR=(-66,5),fw=.26,ls=.70,c1=-30)
 def wait(S,t,G):
-    p=step(t); u=t-T5; near=pick(p,[(0,0.),(30.375,.07),(30.5,.18),(30.625,.36),(30.75,.62),(30.875,1.),(31.0,1.6),(31.125,2.4),(31.25,3.4)]); wh=smooth(prog(t,30.6,31.3)); z=1.17; cy=104.; S.camera(0,cy,0,z); S.sun=(.5,.5); fl,fu=sheet(S,t,G,TL(t),.72); his_circle(S,t)
-    with S.group(keep=True) as F: TR.flames(S,TX,TY-30,TRR*2.15,t,1.,min(1.,wh*1.0)); waiting(S,p,near)
-    TR.tear(S,TX,TY,TRR,t,behind=F,reach=2.7,arc=1.,ring=0.,amb=(.74,.66,.70),spill=1.2)
-    if near>.3: waiting(S,p,near)                              # over the torn edge
-    stump(S,t,.34)
-    # he, small, from behind: his arms hang; when they come, he lifts them
-    up=p>=30.375; x,y=-206.,FLY+4; pose=dict(armL=14,foreL=8,armR=-20,foreR=-14,head=-4 if not up else 6,torso=0 if not up else -5,h_compass=70) if not up else dict(armL=70,foreLo=60,armR=-62,foreR=-60,head=8,torso=-5,h_compass=60)
-    Wd.contact(S,x,y+2,150,24,.6)
-    with S.group(keep=True) as g: S.foolb.draw(x,y,318.,t=t,pose=add(pose,dangle(t,.7)),show=('robe','crown','compass')+(('openL',) if up else ()),seed=4,edge=.9,tint=(.86,.66,.76),shadow=.3)
-    S.shader(Ac.INK,dict(g=g['tex'],px=(1/S.RW,1/S.RH),Ld=(.55,-.70),w=1.7*S.ss,lit=1.15,sh=.75,hot=(1.35,.80,1.35),cool=(.40,.28,.55),inkc=(.075,.035,.05),mul=(1.,1.,1.)))
-    S.post.update(vig=.38*(1-wh),vcol=(.22,.14,.24),bloom=.24+.3*wh,paper=.28*(1-wh),grain=.022*(1-prog(t,30.9,31.2)),fade=smooth(prog(t,30.8,31.36)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12)
+    p=step(t); u=t-T5; tc=T5+1.0; near=pick(p,[(0,0.)]+[(tc+i/8,v) for i,v in enumerate((.05,.12,.21,.32,.46,.65,.92,1.3,1.9,2.8,4.))]); wh=smooth(prog(t,tc+.5,tc+.86)); z=1.17; cy=104.; S.camera(0,cy,0,z); S.sun=(.5,.5); fl,fu=sheet(S,t,G,TL(t),.72); his_circle(S,t)
+    with S.group(keep=True) as F: TR.flames(S,TX,TY-30,TRR*2.15,t,1.,min(1.,wh)); waiting(S,p,near)
+    T=TR.tear(S,TX,TY,TRR,t,behind=F,reach=2.7,arc=1.,ring=0.,amb=(.74,.66,.70),spill=1.2)
+    if near>.04:                                                # they swell out over the torn edge, a little more with every pose
+        k=1+1.6*near+1.2*near*near; c=S.project(TX,TY)
+        with S.group(keep=True) as E: S.draw2d(lambda c_:c_.drawCircle(0,0,430,skia.Paint(Color4f=skia.Color4f(1,1,1,1),AntiAlias=True)),key='s09round',w=880,h=880,x=TX,y=TY,sx=k,sy=k)          # the opening alone, without its cracks
+        with S.group(keep=True) as M:
+            with S.group(mask=E['tex']): S.layer_sprite(dict(tex=T.mask),c[0]*(1-k),c[1]*(1-k),w=1920*k,screen=True)
+        with S.group(mask=M['tex']): waiting(S,p,near)
+    stump(S,t,.80)
+    # he, small, from the side: he clings to the Compass and stares; when they come he shrinks behind it
+    q,_,(fc,sw),held=beat(p,[(T5,dict(cling,x=HEX,y=FLY),True,SH),(tc,dict(shrink,x=HEX,y=FLY),True,SH,3)]); q=acts.wob(p,q,.35); x,y=q['x'],q['y']; pt=(x+66,y+4); tl_=-14.; a=Wd.HA+math.radians(tl_); L=math.hypot(855,2523)*Wd.CS*.80; on=lambda k:(pt[0]-L*k*math.cos(a)-x,pt[1]+L*k*math.sin(a)-y); dn=.0 if p<tc else .22*min(1.,(p-tc)*4)
+    Wd.contact(S,x,y,190,30,.6); Wd.contact(S,pt[0],pt[1],50,12,.6)
+    Ac.actor(S,t,x,y,dict(q,hL=on(.84-dn),hR=on(.62-dn),gL=10.,gR=10.),h=372.,face=fc,swap=sw,flip=True,front='L',gripL=True,gripR=True,hold=('front',lambda f: acts.compassM(S,pt,tl_,.80,open_=2)),capes=((q['c1'],1.,.80),),wind=.5,wave=.5,dim=(.96,.86,.92),light=(.8,-.55),lit=1.0,shade=.5,hot=(1.35,.80,1.35),cool=(.40,.28,.55))
+    S.post.update(vig=.38*(1-wh),vcol=(.22,.14,.24),bloom=.24+.3*wh,paper=.28*(1-wh),grain=.022*(1-prog(t,tc+.6,tc+.8)),fade=smooth(prog(t,tc+.5,tc+.86)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12)
 def draw(S,t,G):
-    G=dict(G,compassM=acts.compassM)
-    if t<T2: close(S,t)
+    if t<T2: close(S,t-T1+16.375)
     elif t<T3: floor(S,t)
     elif t<TB: sky(S,t,G)
     elif t<T5: whole(S,t,G)

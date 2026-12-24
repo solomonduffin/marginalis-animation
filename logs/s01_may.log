@@ -1,0 +1,6 @@
+[queue] s01 final: waiting for gpu, 19 in line
+--- note from the director, scenes/s01/DIRECTOR.md ---
+# s01: keep as it is (24 December, 12:30)
+---
+setup 0.1s
+out/scenes/s01.mp4 204 frames in 15.9s, encoding finished 0.4s later

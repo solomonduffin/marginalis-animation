@@ -12,3 +12,5 @@
 | 20 to 24 | Close: the great pupil beside him. In it lights up, red and warm, the Marotte: what he has lost. She stays lit. He looks: `cry`, 2 s. |
 | 24 to 30 | THE THIRD HAND, exactly as in 13 and 14: from the right, open, palm up, it waits 1.5 s. He looks at it. At the Compass. At her. He holds out the Compass, lays it into the palm, and takes his fingers off it, one held pose for each. His own hand stays open and empty. The Geometer's hand closes. She glows once, brighter. |
 | 30 to 33 | `calm`. The eye closes slowly. Black. |
+
+**Director, 13:40: longest length 34.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

@@ -53,10 +53,13 @@ def dark(S,name,x,y,s,rot,flip=False,**k): S.sprite(name,x,y,scale=s,rot=rot,fli
 def shape(S,k,x,y,s,ro):
     CA='assets/cut/cast/'
     if k=='claw':
-        k_=s*1.35; r=math.radians(ro); e=np.array([x+(286*math.cos(r)+22*math.sin(r))*k_,y+(286*math.sin(r)-22*math.cos(r))*k_+22*k_]); c=np.array([TC[0]+30,TC[1]+10.]); n=16 if np.hypot(*(c-e))>110 else 0; U=np.linspace(0,1,max(n,2))[:,None]; q=e*(1-U)+c*U+np.array([0,60.*s])*np.sin(np.pi*U); d=(c-e)/max(1,np.hypot(*(c-e))); N=np.array([-d[1],d[0]]); w=lerp(44*k_,5.,1-(1-U)**1.6)*(1+.10*np.sin(U*40)); n and S.mesh('assets/cut/page/vellum.png',np.stack([q+N*w,q,q-N*w],1),shade=np.full((n,3),1.)*(.8+.2*np.sin(U*44)),tint=(.085,.058,.125)); dark(S,CA+'sitter/foreR.png',x,y,k_,ro)
+        k_=s*1.35; r=math.radians(ro); T_=np.array([math.cos(r),math.sin(r)]); e=np.array([x+(236*T_[0]-78*T_[1])*k_,y+(236*T_[1]+78*T_[0])*k_]); c=np.array([TC[0]+30,TC[1]+10.]); D=np.hypot(*(c-e))
+        if D>110:       # the forearm goes on, thinner and thinner, back into the light
+            U=np.linspace(0,1,20)[:,None]; q=e*(1-U)**2+2*U*(1-U)*(e+T_*D*.5)+c*U*U; d=np.gradient(q,axis=0); d/=np.maximum(np.hypot(*d.T),1e-6)[:,None]; N=np.stack([-d[:,1],d[:,0]],1); w=lerp(30*k_,4.,1-(1-U)**1.5)*(1+.08*np.sin(U*40)); S.mesh('assets/cut/page/vellum.png',np.stack([q+N*w,q,q-N*w],1),shade=np.full((20,3),1.)*(.8+.2*np.sin(U*44)),tint=(.085,.058,.125))
+        dark(S,CA+'sitter/foreR.png',x,y,k_,ro)
     elif k=='wing': dark(S,CA+'simurgh/wingR.png',x,y,s*1.5,ro)
     elif k=='wings': S.eth.draw(x,y+260*s,520*s,t=S.T,rot=ro,tint=(.17,.11,.26),edge=0,seed=61)
-    elif k=='horned': dark(S,CA+'sitter/head_waiting.png',x,y,s*1.0,ro)
+    elif k=='horned': dark(S,'assets/cut/s10/sil_horned.png',x,y+45*s,s,ro)
     elif k=='giant': S.giant.draw(x,y+340*s,760*s,t=S.T,rot=ro,tint=(.17,.11,.26),edge=0,seed=62,pose=dict(armL=20,armR=-20))
     elif k=='bird': S.simurgh.draw(x,y+200*s,430*s,t=S.T,rot=ro,tint=(.18,.12,.28),edge=0,seed=63)
     elif k=='arms':
@@ -76,7 +79,7 @@ def fool(S,p,T):
     P=S.fool2 if (1.125<=p<3.125 or CATCH<=p<SPRING or 8.5<=p<HOPE or p>=WORRY) else S.fool; h=H; seed=2; q=lambda **k:k; dg=lambda a:dangle(p,a,1.5 if a>.8 else .7)
     fc,sw=pick(p,[(0,('shock',{'eyes':'wide'})),(3.125,('effort','')),(SPRING,('shock',{'eyes':'wide'})),(PICK,('conc','')),(HOPE,('happy','')),(GASP,('shock',{'eyes':'wide'})),(WORRY,('worry',''))]); 
     look=lambda e:{'eyes':e}
-    if fc=='effort': fc,sw='concentrate',{'eyes':'left' if p<4.4 else 'tight' if 4.875<=p<6.25 else 'left','mouth':'flat' if p<CATCH else 'mad'}
+    if fc=='effort': fc,sw='concentrate',{'eyes':'left' if p<4.4 else 'tight' if p>=4.875 else 'left','mouth':'flat' if p<CATCH else 'mad'}
     elif fc=='conc': fc,sw='concentrate',{'eyes':'left'}
     elif fc=='happy': sw={'eyes':'left'}
     elif fc=='worry': sw={'eyes':'left'}

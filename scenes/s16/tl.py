@@ -29,13 +29,19 @@ CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(
 # From G0 on the screen the plaster has its own frames. There t = 100 + screen seconds. G0..G1: the close shot (locked). G1..G2: the wide shot in which the Compass comes home.
 G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVEP=23.50      # the plaster frames of the close shot were made on this clock (version 1)
 # VERSION 2 (24 December, 13:00). t = seconds on the screen, T = the old clock the plaster was made on.
-S0=19.75                      # the cut into the close shot
-SB0,SB1=9.8,11.9              # the spiral closes into the ball: frames of their own, numbered by the screen (out/frames3d/s16/sph)
-LID0,LID1=32.95,34.15          # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
+# ROUND 1 OF REPAIRS (24 December, 13:30): six shots. A ball, wide | B he, close, a grain of it in his hand | C waves, disc, saddle, wide | D he, close, saddle becomes spiral | E the being, wide, then nearer | G he and the eye, close
+CB_,CC_,CD_,CE_=2.25,5.25,8.5,11.0      # cuts
+GO0,GO1=15.5,16.2             # the camera goes to him
+S0=20.0                     # the cut into the last close shot
+SB0,SB1=9.8,11.9              # frames of the closing ball, numbered by the screen of version 2 (out/frames3d/s16/sph); only the closed ball is shown now
+LID0,LID1=32.5,33.75           # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
 NLID=32; LIDK=[None]; LIDT=122.30
-SPIZ=(1.30,400.,-10.)      # round 1 of repairs: the saddle and the spiral behind him in the close view (zoom, place on the screen), frames in out/frames3d/s16/spi
-WARP=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.40),(10.3,16.2),(11.0,17.6),(SB1,18.45),(13.5,20.25),(14.1,20.85),(14.35,21.0),(15.0,21.7),(15.9,21.8),(16.9,23.1),(17.0,23.25),(S0,25.3)]
-PLK=[(S0,21.96),(27.6,22.36),(28.5,23.15),(31.0,23.25),(31.8,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
+SPIZ=(1.30,400.,-10.)      # the saddle and the spiral behind him in the close view (zoom, place on the screen), frames in out/frames3d/s16/spi
+WARP=[(0,0),(.35,.85),(CB_,3.9),(CB_+1e-4,5.32),(CC_-1e-4,5.60),(CC_,5.75),(6.85,8.7),(7.25,9.45),(7.85,10.3),(CD_-1e-4,11.15),(CD_,11.30),(CD_+.3,11.34),(CE_-1e-4,12.42),
+      (CE_,17.80),(11.4,18.45),(13.45,20.25),(14.05,20.85),(14.2,21.0),(14.85,21.7),(GO0,21.8),(GO1,23.1),(GO1+.2,23.15),(S0,23.6)]
+OLDW=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.40),(10.3,16.2),(11.0,17.6),(SB1,18.45)]      # the clock on which `sph` was numbered
+def sph_at(T): return float(np.interp(T,[b for _,b in OLDW],[a for a,_ in OLDW]))
+PLK=[(S0,21.96),(26.7,22.36),(27.6,23.15),(29.6,23.25),(30.4,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
 def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
 def W_(s): return pl(s) if s>=S0 else float(np.interp(s,[a for a,_ in WARP],[b for _,b in WARP]))
 def lidk(s): return .92*(1-s3((s-LID0)/(LID1-LID0)))      # how far the eye is open while it closes for good
@@ -280,10 +286,19 @@ def hpalm(nu,nv):
     for A in(W,D):
         for _ in range(3): A[:,2:-2]=sum(k[j]*A[:,j:A.shape[1]-4+j] for j in range(5))
     a=2*np.pi*u; x=W*np.cos(a); y=D*np.sin(a); hol=.06*np.exp(-((z-.16)/.20)**2)*np.exp(-(x/.17)**2)*(np.sin(a)<0); return np.stack([x+.05*np.clip(-z-.4,0,9)**1.5,y+hol+.02*np.clip(-z-.4,0,9)**1.5,z],-1)
-CURL=[.55,2.05,2.15,2.25,2.3]; ROOTB=[.62,.86,.92,.98,1.05]      # how much each finger closes over what lies in the hand
-def hfinger(nu,nv,i,k):
-    k=sm(cl(k*1.16-.04*(4-i))); P=finger2(nu,nv,i,CURL[i]*k); x0,z0=FIN2[i][:2]; r=np.array([x0,0,z0]); Q=P-r; ax=Q[...,0]*1.22
-    if i: v=uv(nu,nv)[1]; f=np.sqrt(np.clip(1-(1-np.clip(v/.09,0,1))**2,0,1)); mid=Q.mean(0,keepdims=True); Q=np.stack([ax,Q[...,1]*1.22,Q[...,2]],-1); mid=Q.mean(0,keepdims=True); Q=mid+(Q-mid)*f[...,None]-[0,0,.05]      # a round root, sunk into the palm
-    else: Q=Q*1.12
-    if i==0: Q=Q@ry(52*k*D2R).T
-    return Q@rx(ROOTB[i]*k).T+r
+# ---- round 1 of repairs: a real fist. The four fingers close right down on what lies in the palm, the thumb folds over them.
+def thumb(nu,nv,k,TH):
+    """the thumb: from the open hand (k 0) to where it lies across the closed fingers (k 1); one tube along a line that bends over"""
+    x0,z0,an,L,r,cu=FIN2[0]; u,v=uv(nu,nv); a=2*np.pi*u; q=v**.92; S=np.linspace(0,1,120); th=cu*np.interp(S,[0,.30,.42,.60,.72,1],[0,.10,.45,.55,.95,1.05]); h=S[1]-S[0]
+    z=np.concatenate([[0],np.cumsum(np.cos(th[1:])*h)])*L*1.12; y=-np.concatenate([[0],np.cumsum(np.sin(th[1:])*h)])*L*1.12; A=np.stack([z*0,y,z],-1)@ry(an*D2R).T+[x0,-.02,z0]
+    P=np.array(TH,float); d=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]); d/=d[-1]; B=np.array([spline(s,list(zip(d,P))) for s in S]); M=np.array([-.34,-.42,.22]); w=lambda t:(1-t)**2*A+2*t*(1-t)*((A+B)/2*.5+.5*(A*0+[x0,-.02,z0]+S[:,None]*(M-[x0,-.02,z0])*1.4))+t*t*B; C=w(k)
+    T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); rf=np.array([.5,-.2,-.6]); N=np.cross(T,rf); N/=np.linalg.norm(N,axis=1,keepdims=True); Bn=np.cross(T,N)
+    rad=r*1.12*(1-.30*q)*np.sqrt(np.clip(1-np.clip((q-.86)/.14,0,1)**2,0,1))*(1+.10*np.exp(-((q-.40)/.08)**2)+.10*np.exp(-((q-.70)/.07)**2))*(1+.42*np.exp(-((q-.20)/.15)**2))*np.sqrt(np.clip(1-np.clip(1-q/.16,0,1)**2,0,1)); I=lambda X:np.stack([np.interp(q,S,X[:,j]) for j in range(3)],-1)
+    return I(C)+rad[...,None]*(np.cos(a)[...,None]*I(N)+np.sin(a)[...,None]*I(Bn))
+def hfinger(nu,nv,i,k,CURL=(.9,2.75,2.85,2.9,2.95),RB=(.62,1.12,1.18,1.26,1.36),TH=((-.10,-.02,-.10),(-.26,-.26,.06),(-.10,-.56,.22),(.17,-.57,.34))):
+    k=sm(cl(k*1.16-.04*(4-i))); 
+    if i==0: return thumb(nu,nv,k,TH)
+    P=finger2(nu,nv,i,CURL[i]*k); x0,z0=FIN2[i][:2]; r=np.array([x0,0,z0]); Q=P-r; ax=Q[...,0]*1.42
+    v=uv(nu,nv)[1]; f=np.sqrt(np.clip(1-(1-np.clip(v/.09,0,1))**2,0,1)); Q=np.stack([ax,Q[...,1]*1.22,Q[...,2]],-1); mid=Q.mean(0,keepdims=True); Q=mid+(Q-mid)*f[...,None]-[0,0,.05]
+    return Q@rx(RB[i]*k).T+r
+ZOOM=[(10.2,(1.,0,0)),(11.25,(1.42,190,0)),(12.4,(1.50,240,-14)),(12.5,(1.,0,0))]      # the forms stand right of the middle: the Fool looks at them from the lower left corner

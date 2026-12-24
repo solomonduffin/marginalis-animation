@@ -1,6 +1,6 @@
 """s18 version 2: when things happen (seconds of the scene). The cut between two shots is always one of these names."""
 DUR=48.5
-HELL=2.875; HELLG=4.625            # the hellmouth trots in; it is gone
+HELL=2.5; HELLG=4.625            # the hellmouth trots in; it is gone
 FORM=4.625; FORMG=6.375            # the many-armed Form
 CLOSE1=6.75; WIDE1=8.75            # close: the giant's hand passes over them
 HANDG=9.75; PYR=9.875; PYRG=10.875 # the hand is gone; the four pyramids

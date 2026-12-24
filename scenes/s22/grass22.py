@@ -1,9 +1,9 @@
 """s22: the grass that moves, drawn blade by blade in the painter's own way: dark upright hatching at the foot, single pale arcs above, dabs of flowers.
-Three extra rows stand before his painted edge; each swing of the scythes lays one down, and at the end the meadow looks as he painted it."""
+Two extra rows stand before his painted edge; each swing of the scythes lays one down, and at the end the meadow looks as he painted it."""
 import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
-SW=[.5,1.75,3.0]
+SW=[.375,1.625]
 LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(158,162,108),(146,156,100),(136,150,98),(168,168,118)]
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
@@ -19,7 +19,7 @@ class G:
     def __init__(s):
         R=random.Random(22); s.rows=[]; s.gc={}
         for who,spans in (('red',((1392,1700),(1386,1800),(1380,1890))),('sec',((2700,3230),(2668,3230),(2640,3230)))):
-            for i,(xa,xb) in enumerate(spans):
+            for i,(xa,xb) in enumerate(spans[:len(SW)]):
                 y0=(1452,1417,1382)[i]; T=[]; x=xa
                 while x<xb:
                     e=min(1,(x-xa+14)/60,(xb-x+14)/90 if who=='red' else 1); 
@@ -38,7 +38,7 @@ class G:
         s.fl=[dict(x=R.uniform(930,3200),y=(lambda u:880+u*u*330)(R.random()),c=R.choice((PINK,PINK,YEL,YEL,YEL,(214,208,178))),r=R.random()) for _ in range(150)]
         s.fl=[f for f in s.fl if not (1230<f['x']<1700 and f['y']<1120) and not (2200<f['x']<2650)]
     def wind(s,x,p,r):
-        g=.35+.65*smooth(prog(p,5.6,6.6))+.25*smooth(prog(p,0,.3)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))
+        g=.35+.65*smooth(prog(p,4.75,5.5))+.25*smooth(prog(p,0,.3)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))
     def row(s,c,pt,T,p,lying):
         for b in T:
             u=(p-b['t'])*8
@@ -63,11 +63,18 @@ class G:
         if k not in s.gc:
             import cv2; R=np.random.RandomState(3); n=cv2.GaussianBlur(R.normal(0,1,(h,w)).astype(np.float32),(0,0),.55*r); n/=n.std(); m=cv2.GaussianBlur(R.normal(0,1,(h,w)).astype(np.float32),(0,0),2.6*r); m/=m.std(); s.gc[k]=np.clip(.80+.17*n+.12*m,.25,1.)
         return s.gc[k]
-    def cur(s,p): return 0 if p<SW[0]+1.0 else 1 if p<SW[1]+1.0 else 2
+    def tail(s,S,p,z):
+        """the grey's tail: hangs behind the bay's neck, flicks up twice"""
+        a=keys(p,[(0,0),(1.125,0),(1.25,1,'hold'),(1.375,.55,'hold'),(1.5,.9,'hold'),(1.625,.2,'hold'),(1.75,0,'hold'),(2.75,0),(2.875,1,'hold'),(3.,.55,'hold'),(3.125,.9,'hold'),(3.25,.2,'hold'),(3.375,0,'hold')])
+        def f(c,pt):
+            R=random.Random(5)
+            for i in range(26): u=i/25; blade(c,pt,468+R.uniform(-5,5),905+u*16,R.uniform(104,132),-(168-78*a)+(u-.5)*22+R.uniform(-5,5),-34+64*a,R.uniform(4.,6.4),R.choice(((196,186,164),(212,204,184),(168,156,136),(142,130,112))),.86)
+        s.paint(S,p,f,z=z,box=(300,740,560,1080))
+    def cur(s,p): return sum(p>=v+1.0 for v in SW[:-1])
     def flowers(s,S,p,sun):
         def f(c,pt):
             for a in s.fl:
-                sc=lerp(2.6,4.8,(a['y']-880)/330); dx=s.wind(a['x'],p,a['r'])*.35; k=sun*smooth(prog(p,4.2+a['r']*2,5.6+a['r']*2)); col=tuple(int(min(255,v*(1+.16*k))) for v in a['c']); dab(c,pt,a['x']+dx,a['y'],sc*(1+.12*k),col,.88,a['r'])
+                sc=lerp(2.6,4.8,(a['y']-880)/330); dx=s.wind(a['x'],p,a['r'])*.35; k=sun*smooth(prog(p,3.4+a['r']*1.4,4.6+a['r']*1.4)); col=tuple(int(min(255,v*(1+.16*k))) for v in a['c']); dab(c,pt,a['x']+dx,a['y'],sc*(1+.12*k),col,.88,a['r'])
         s.paint(S,p,f,z=430.,box=(900,860,3240,1240))
     def back(s,S,p):
         n=s.cur(p)

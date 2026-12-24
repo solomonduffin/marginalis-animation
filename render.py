@@ -15,10 +15,17 @@ if os.path.exists(_dn): print(f'--- note from the director, {_dn} ---\n'+open(_d
 import numpy as np
 from PIL import Image,ImageDraw
 path=o.scene or f'scenes/{o.sid}/scene.py'; compile(open(path,encoding='utf-8').read(),path,'exec')     # a typing error shows now, not after the wait
+import re as _re
+_cap=_re.findall(r'longest length ([\d.]+) s',open(_dn,encoding='utf-8').read()) if os.path.exists(_dn) and not o.scene else []; CAP=float(_cap[-1])+.5 if _cap and o.final and not o.t1 and not o.tag else None
+def too_long(d):
+    """a final longer than the director allows is refused, best before the wait in line"""
+    if CAP and d>CAP: raise SystemExit(f'REFUSED: {o.sid} is {d:g} s, the longest length in {_dn} is {CAP-.5:g} s. Clear is not slow (docs/ACTING.md, rule 11): shorten what lies between the important faces, then render again. Nothing was rendered.')
+_d=_re.search(r'^DUR *= *([\d.]+)',open(path,encoding='utf-8').read(),_re.M)
+if _d: too_long(float(_d[1]))
 def load():
     """read the scene when the GPU is ours, so edits made while waiting in line are in the picture"""
     global m,D,t1
-    sp=importlib.util.spec_from_file_location(o.sid,path); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(path))); sp.loader.exec_module(m); D=m.DUR; t1=o.t1 or D
+    sp=importlib.util.spec_from_file_location(o.sid,path); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(path))); sp.loader.exec_module(m); D=m.DUR; t1=o.t1 or D; too_long(D)
 name=o.sid+(('_'+o.tag) if o.tag else ''); FR='out/frames/'; os.makedirs(FR,exist_ok=True)
 def run(S,ts,cb):
     for i,t in enumerate(ts): S.begin(t); m.draw(S,t); cb(i,t,S.finish())

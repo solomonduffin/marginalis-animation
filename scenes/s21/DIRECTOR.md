@@ -24,3 +24,5 @@
 | 6 to 7.5 | A swan (assets/cut, s02 has two) slides through the reflection. Rest. |
 Leave out the boatman in the orange hood with ears: he would be taken for our Fool. Give him a plain cap or another figure's head from the same book.
 **What shines:** the water.
+
+**Director, 13:40: longest length 7.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

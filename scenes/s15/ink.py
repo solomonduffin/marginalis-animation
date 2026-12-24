@@ -3,7 +3,7 @@ The place of everything is known exactly (geo.py), so: engraved lines on the pla
 import sys,os,math; sys.path[:0]=['scenes/s15','.']
 import numpy as np,cv2,skia,geo,lid
 from PIL import Image
-cv2.setNumThreads(3); TAKE=15.; W,H=1920,1080; SRC='out/frames3d/s15_d2/%05d.png'; CL=skia.BlendMode.kDstOut; ro=np.random.default_rng(7)
+cv2.setNumThreads(3); TAKE=15.; W,H=1920,1080; SRC='out/frames3d/s15_r1/%05d.png'; CL=skia.BlendMode.kDstOut; ro=np.random.default_rng(7)
 SO=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear); INK=np.array([.13,.12,.13],np.float32); SUN=np.array([.811,.507,-.292])
 sk=lambda a:skia.Image.fromarray(np.ascontiguousarray(a),skia.kRGBA_8888_ColorType,skia.kUnpremul_AlphaType).withDefaultMipmaps()
 TX={}
@@ -42,7 +42,7 @@ def ship(k,t):
     t=min(t,8.) if t>=100 else t
     (x,y,z),s,(rx,_,rz)=geo.ship(k,t); c,s_=math.cos(rx),math.sin(rx); Rx=np.array([[1,0,0],[0,c,-s_],[0,s_,c]]); c,s_=math.cos(rz),math.sin(rz); Rz=np.array([[c,-s_,0],[s_,c,0],[0,0,1]]); return geo.SHIPV*s@(Rz@Rx).T+np.array([x,y,z])
 def frame(n):
-    t=n/24; CF=geo.camF(t); tb=geo.told(t); sh=geo.shot(t); V=geo.paper(t); im=cv2.imread((SRC if n<2400 else 'out/frames3d/s15_n/%05d.png')%n)[...,2::-1]
+    t=n/24; CF=geo.camF(t); tb=geo.told(t); sh=geo.shot(t); V=geo.paper(t); im=cv2.imread(SRC%n)[...,2::-1]
     if im.shape[:2]!=(H,W): im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC)
     im=im.astype(np.float32)/255; cutoff=lid.N1<=n<=lid.N2; im=lid.base(im,n) if cutoff else im; night=float(geo.ss(tb,15.8,18.9)); dusk=float(geo.ss(tb,15.2,18.9))
     if night>.97: return im

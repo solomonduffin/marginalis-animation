@@ -1,0 +1,8 @@
+[queue] s22 final: waiting for gpu, 14 in line
+[queue] s22 final: waiting for gpu, 12 in line
+[queue] s22 final: waiting for gpu, 11 in line
+[queue] s22 final: waiting for gpu, 15 in line
+[queue] s22 final: waiting for gpu, 20 in line
+[queue] s22 final: waiting for gpu, 20 in line
+[queue] s22 final: waiting for gpu, 20 in line
+[queue] s22 final: waiting for gpu, 21 in line

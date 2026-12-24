@@ -13,3 +13,5 @@
 | 27 to 30 | He on his tower before the open tear (docs/TEAR.md), small, seen from behind or the side. In the white heart of the light dark shapes stand close together, waiting: horns, wings, a giant hand, a fan of arms, a pyramid, a tall many-winged thing: everything that is to come. 1.5 s. Then they come: white. |
 
 **Director, 13:05, after the first render: superb. Keep the eyes, the shapes under the floor, the shapes in the light exactly so.** One thing: from 23.5 to 25 s the Compass stands beside him on the tower like a yellow letter A. No letters in this film: he holds it, or it lies on the floor, half open, seen from the side.
+
+**Director, 13:40: longest length 31.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

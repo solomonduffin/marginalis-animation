@@ -20,3 +20,5 @@
 | 3 to 5 | Along the fence comes the woman with the basket on her head and the jug in her hand. She stops and lifts the jug. |
 | 5 to 7 | One after the other they stop work and straighten up: the first mower pushes back his hat, the second leans on his scythe, the man on the cart sits down in the hay. Bread. Nobody moves; the grass does; two butterflies. Rest. |
 **What shines:** the meadow with its flowers.
+
+**Director, 13:40: longest length 7 s.** Clear is not slow (docs/ACTING.md, rule 11).

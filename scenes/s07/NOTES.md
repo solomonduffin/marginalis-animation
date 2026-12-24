@@ -48,6 +48,12 @@ His faces: `mad` to 15.625, `blank` to 23.25, `mad` again (at the Compass). Gold
 - The Marotte is cut tight (`marotte_c1`), the brown border is gone. The last four poses use the shared one again (s08).
 - The fall is one curve (`VF VE TV`), light even smear; the streaks are now the earth under the yard, tied to the tower (`EARTH`).
 
+## Weak
+- The cock's head falls behind the Compass, so its following is hardly seen.
+- In the yard, at the end of the fall, the tower is lightly smeared and the Marotte is sharp (the eye follows her).
+- The fall passes each floor in about half a second: the shocked faces of the trumpeters and the wheel man are there but small.
+- The Marotte still grows from 640 to 1150 while he lifts her (nearer to the lens; a cheat).
+
 ## Where to shorten if the film needs it
 15.0 to 15.625, 16.875 to 18.0 and 22.25 to 22.5 can lose a quarter second each; all times are constants at the top. fR/sz of `BF` unchanged, so `bake_v2.py` need not run.
 

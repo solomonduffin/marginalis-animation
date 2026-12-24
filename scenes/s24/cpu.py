@@ -21,13 +21,13 @@ class St(c2.CStage):
             sz=np.broadcast_to(np.asarray(size,float),(n,)); ro=np.broadcast_to(np.asarray(rot,float),(n,)); [s.sprite(img,x,y,w=w,rot=r,z=z) for (x,y),w,r in zip(xy,sz,ro)]; s.scr=False; return
         C=s.cm(z); s.scr=False; q=xy@C[:2,:2].T+C[:2,2]; sz=np.broadcast_to(np.asarray(size,float).reshape(-1,1) if np.ndim(size)==1 else np.asarray(size,float),(n,2))*C[0,0]; col=np.broadcast_to(np.asarray(color,float),(n,4)); Y,X=np.mgrid[0:s.H,0:s.W]
         for a,b,c in zip(q,sz,col):
-            d=np.hypot((X-a[0])/b[0],(Y-a[1])/b[1])*2; m=(np.exp(-d*d*4)*np.clip((1-d)/.2,0,1))[...,None].astype(np.float32); s.F[:]=s.F*(1-m*c[3])+m*c[:3].astype(np.float32)*(c[3] if blend!='add' else 1.)
+            d=np.hypot((X-a[0])/b[0],(Y-a[1])/b[1])*2; m=(np.exp(-d*d*4)*np.clip((1-d)/.2,0,1))[...,None].astype(np.float32); s.F[:]=s.F*(1-m*c[3]*(blend!='add'))+m*c[:3].astype(np.float32)*(c[3] if blend!='add' else 1.)
     def draw2d(s,fn,key=None,w=1920,h=1080,x=0,y=0,z=0,res=None,**fx):
         import skia; r=res or 1; a=np.zeros((int(h*r),int(w*r),4),np.uint8); f=skia.Surface(a); c=f.getCanvas(); c.translate(w*r/2,h*r/2); c.scale(r,r); fn(c); f.flushAndSubmit(); a=a[...,[2,1,0,3]] if skia.kN32_ColorType==skia.kBGRA_8888_ColorType else a; s.sprite(T(a.astype(np.float32)/255),x,y,scale=1/r,z=z,**fx)
     def shader(s,src,u,**kw):
         ss=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1)); c=u['A']; n=u['N']; k=u['k']; amt=u['amt']; uy=1-(np.arange(s.H)+.5)[:,None]/s.H; uy=np.repeat(uy,s.W,1)
-        sn=ss(1.02-amt-.035,1.02-amt+.035,n[...,0])*ss(.02,.10,n[...,0]); sv=.52*ss(1.02-amt-.34,1.02-amt+.20,n[...,1])*ss(.1,.2,n[...,1])*(amt>0); sn=(np.maximum(sn*.96*(amt>0),sv)*np.clip(n[...,2],0,1))[...,None]; c=c*(1-sn)+np.array([.90,.935,.95])*sn; day=c; l=c@np.array([.299,.587,.114])
-        g=np.exp(-((uy-u['hor'])/.13)**2)*ss(0,.45,k)*(1-.35*ss(.55,1,k)); pale=ss(.45,.80,l)*(uy>u['hor']-.09); mx=1-.38*k; m=l[...,None]*(1-mx)+c*mx; night=np.maximum(m,0)**1.12*np.array([.300,.405,.585])+np.array([.012,.020,.040]); night=night*(1+pale*(.80+.35*(1-ss(.42,1.,uy))-1))[...,None]
+        sn=ss(1.02-amt-.035,1.02-amt+.035,n[...,0])*ss(.02,.10,n[...,0]); sv=.50*ss(1.02-amt-.10,1.02-amt+.34,n[...,1])*ss(.1,.2,n[...,1])*(amt>0); sn=(np.maximum(sn*.96*(amt>0),sv)*np.clip(n[...,2],0,1))[...,None]; c=c*(1-sn)+np.array([.90,.935,.95])*(.80+.215*n[...,:1])*sn; day=c; l=c@np.array([.299,.587,.114])
+        g=np.exp(-((uy-u['hor'])/.13)**2)*ss(0,.45,k)*(1-.35*ss(.55,1,k)); pale=ss(.45,.80,l)*ss(u['hor']-.17,u['hor']-.02,uy); mx=1-.38*k; m=l[...,None]*(1-mx)+c*mx; night=np.maximum(m,0)**1.12*np.array([.325,.440,.632])+np.array([.012,.020,.040]); night=night*(1+pale*(.80+.35*(1-ss(.42,1.,uy))-1))[...,None]
         o=c*(1-k)+night*k; w=(g*pale*.8)[...,None]; o=o*(1-w)+(o*np.array([1.30,1.02,.80])+np.array([.10,.035,0])*l[...,None])*w; s.F[:]=(o+day*u['Lm']*u['lamp']).astype(np.float32)
 def frames(ts,k):
     import scene; S=St(k); scene.setup(S)

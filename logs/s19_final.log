@@ -1,29 +1,8 @@
-[queue] s19 final: waiting for gpu, 9 in line
-[queue] s19 final: waiting for gpu, 9 in line
-[queue] s19 final: waiting for gpu, 7 in line
-[queue] s19 final: waiting for gpu, 7 in line
-[queue] s19 final: waiting for gpu, 5 in line
-[queue] s19 final: waiting for gpu, 6 in line
-[queue] s19 final: waiting for gpu, 9 in line
---- note from the director, scenes/s19/DIRECTOR.md ---
-From the director, 21:39, after watching the final of scene 01. A magnificent opening: I believe this book exists. One must:
-1. MUST. The two metal clasps (about 3 to 7 s, clearest at 6.0 s) carry raised gothic letters. The film has no letters anywhere. Replace the relief with ornament (a vine, a row of beads or lozenges, from the same or another cleared scan) in the texture used by BOTH scene 01 and scene 19, BEFORE rendering more of scene 19. Then re-render only the frames of scene 01 in which the clasps can be seen.
-
-NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
-2. LENGTH 16.0 s, not 21: 0 to 6 the page and its border, alive in small ways: the snail crawls over the last pinhole of light and sits on it, the light goes out, the Fool settles; 6 to 12 the room, leaves turning (creatures in every margin), the cover closes, the clasps click; 12 to 16 the candle goes out, a small bell in the dark. If 3D frames for the longer version exist already, choose the best and drop the rest.
-3. The start must match the first picture of the film: the same camera angle as in s01 at 6 s, so that we can compare the once simple border with the full one.
-4. One trace in the real world, small, a smile: the red thread hanging out of the closed book, or a real snail on the desk where the empty shell lay in s01.
-
-FROM THE DIRECTOR, 23:33, after watching your newest final.
-The full border, the light under the snail, the real snail on the desk, the last smoke: exactly the ending I wanted. Only polish:
-a. The snail on the desk is hard to see: a touch more candle light on its shell and horns, and let it move a little (one horn, a small step) while everything else is still.
-b. In the page the Fool settles and then looks at US for a moment, content, before the leaf turns. Hold 6 poses.
-c. Scene 18 may still change: your first frame must equal its last.
-
-FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
-1. After the candle goes out: the wick glows and the smoke lives 2 to 2.5 s, 1 s of black, not more.
-2. The snail moves BEFORE the light goes: horns out, looks at the candle; then the light goes out.
-3. The facing page and the clasps fade up out of nowhere at 0.4 s: let them be there in the dark from the start.
----
-setup 4.1s
-out/scenes/s19.mp4 384 frames in 30.9s, encoding finished 0.5s later
+[queue] s19 final: waiting for gpu, 15 in line
+[queue] s19 final: waiting for gpu, 13 in line
+[queue] s19 final: waiting for gpu, 16 in line
+[queue] s19 final: waiting for gpu, 20 in line
+[queue] s19 final: waiting for gpu, 20 in line
+[queue] s19 final: waiting for gpu, 18 in line
+[queue] s19 final: waiting for gpu, 21 in line
+[queue] s19 final: waiting for gpu, 25 in line

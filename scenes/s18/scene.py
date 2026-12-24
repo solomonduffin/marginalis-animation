@@ -22,7 +22,7 @@ TR.PG=TR.PG.replace('uniform vec4 pool;','uniform vec4 pool; uniform float gone;
 GLOW=S17.GLOW; O17=(S17.OX,S17.OY)
 # ================================================================ camera, page units
 def _go(t,rows): return V1._go(t,rows)
-LIN=lambda u:u; POETC=CUE[5]+.875
+MELT=.75; LIN=lambda u:u; POETC=CUE[5]+.875
 def camera(S,t):
     if t<CLOSE1: return _go(t,[(0,-190,100,1.05),(2.5,-190,100,1.05),(3.375,-60,20,.86,smoother),(CLOSE1,-60,20,.86)])
     if t<WIDE1: return (-590,-6,1.62)
@@ -30,8 +30,8 @@ def camera(S,t):
     if t<HAND: return (-455,112,1.50)
     if t<SEW: return (-395,222,1.66)
     if t<CLOSE2: return (-385,50,1.0)
-    if t<HEAL: return (-150,92,1.42)
-    if t<CUTA: return _go(t,[(HEAL,0,246,.645),(POETC,0,246,.645),(LOOK,85,238,1.62,smoother),(DOWN+.25,85,238,1.62),(DOWN+.875,20,500,1.0,smoother),(LEAP,20,500,1.0),(SEAT,-215,660,1.02,smoother),(SEAT+.375,-215,660,1.02),(SEAT+1.375,-925,850,1.68,smoother),(CUTA,-950,846,1.74,LIN)])
+    if t<HEAL: return _go(t,[(CLOSE2,-150,92,1.42),(HEAL-.875,-150,92,1.42),(HEAL,40,10,2.6,smoother)])          # they all look at the seam: the camera goes to it
+    if t<CUTA: return _go(t,[(HEAL,40,10,2.6),(HEAL+.375,40,10,2.6),(CUE[0]+.125,0,246,.645,smoother),(POETC,0,246,.645),(LOOK,85,238,1.62,smoother),(DOWN+.25,85,238,1.62),(DOWN+.875,20,500,1.0,smoother),(LEAP,20,500,1.0),(SEAT,-215,660,1.02,smoother),(SEAT+.375,-215,660,1.02),(SEAT+1.375,-925,850,1.68,smoother),(CUTA,-950,846,1.74,LIN)])
     if t<CUTB: return _go(t,[(CUTA,60,-738,1.72),(CUTA+.5,60,-738,1.72),(CUTB-.25,330,-742,1.80,smoother),(CUTB,330,-742,1.80)])
     return _go(t,[(CUTB,905,900,1.90),(BACK,885,906,1.96,LIN),(BACK+1.5,0,80,.4655,smoother),(DUR+9,0,80,.4655)])
 # ================================================================ the seated Fool of scene 17 goes on: same rig, new faces and one free hand
@@ -63,10 +63,18 @@ def glow(t):
     g=keys(t,[(0,.25),(2.5,.30),(ANGEL-.25,.55),(ANGEL+1.,.40),(SEW,.42),(LASTPULL-.05,.62),(LASTPULL+.45,0.),(99,0.)])
     for q in GONE: g+=.42*math.exp(-abs(t-q-.12)/.16)*(t<SEW)          # the light flares up when one of the great ones has gone in
     return g
+def fire(u): return S17.ember(u) if u<T0 else glow(u-T0)          # the flames sum the glow up from their first second: with the fire of s17 before T0 they go on where s17 stopped
+_grab0=TR.grab
+def grab(S):
+    """when the tear is pulled shut, skin from outside the picture comes in. The kit repeats the last pixel there (long smears at the right edge); mirrored skin looks like skin"""
+    import ctypes; g=ctypes.windll.opengl32; x=_grab0(S); x.use(0)
+    for k in(0x2802,0x2803): g.glTexParameteri(0x0DE1,k,0x8370)
+    return x
 def page(S,t,U,between):
     m=S17.mood(T0); gl=m.pop('glow'); px,py,pw,ph=m.pop('pool'); g=smoother(prog(t,SEW-.01,SEW)); p=step(t); prg,_=TR._prog(S,'pageafter',TR.PG)
     prg['gone'].value=float(pick(p,[(0,0.),(.5,.06),(.75,.16),(1.,.28),(1.25,.40),(1.5,.52),(1.75,.64),(2.,.76),(2.25,.88),(2.5,1.)]))
-    T=TR.page_after(S,T0+t,U,glow=lambda u:glow(u-T0),pool=(px-O17[0]+260*g,py-O17[1],pw+420*g,ph+200*g),soft=17.,soff=(13.,9.),relief=.9,between=between,shut=SW.shut(p),zip=1.5,**m)
+    TR.grab=grab
+    T_=S.T; S.T=T0+t; T=TR.page_after(S,T0+t,U,glow=fire,pool=(px-O17[0]+260*g,py-O17[1],pw+420*g,ph+200*g),soft=17.,soff=(13.,9.),relief=.9,between=between,shut=SW.shut(p),zip=1.5,**m); S.T=T_          # the shader of the flames reads the clock of the stage: it must be the clock of s17 too
     k=gl[3]*(1-.45*g); S.shader(GLOW,dict(cam=(S.cc[0]+O17[0],S.cc[1]+O17[1]),zoom=S.cc[2],glow=(gl[0]+170*g,gl[1],gl[2]*(1+.8*g),float(k))),blend='mul'); return T
 # ================================================================ first part: until the seam is closed
 def opening(S,t,p):
@@ -107,8 +115,8 @@ def oldtime(t):
     if t<CUTB: return min(19.99,lerp(18.5,20.,(t-CUTA)/(CUTB-CUTA)))
     if t<BACK: return lerp(20.65,22.,(t-CUTB)/(BACK-CUTB))          # the giant sits down on the vine, the two sewers fly up
     return 30.-(DUR-t)
-DAY='uniform float d; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); vec3 n=mix(vec3(.80,.66,.50),vec3(.40,.29,.20),smoothstep(.2,1.25,r)); return vec4(mix(n,vec3(1.),d),1.); }'
-def later(S,t):
+DAY='uniform float d; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); vec3 n=mix(vec3(1.,.90,.74),vec3(.64,.51,.38),smoothstep(.2,1.25,r)); return vec4(mix(n,vec3(1.),d),1.); }'
+def later(S,t,man=True):
     r=oldtime(t); c=S.cc; S.r=r; S.k=V1.grow(V1.warp(step(r)),True); S.tv=V1.warp(r); u=r-2. if r>=AC.CUT2 else S.tv; p=step(u); S.cl=1.; S.puck=S.scar=1.; S.pin=smooth(prog(r,27.47,27.7)); V=S.V; C=S.cast; vt=HE.clock(t)
     S.post.update(paper=.18,vig=.35,bloom=.55); pagecam(S)
     S.sprite(S.wood,0,80,w=5200,shadow=0) if t<BACK else S.mg.desk(1.)
@@ -122,7 +130,8 @@ def later(S,t):
     if not seatd:
         rows=[(q[0],q[1],q[2],q[3]+14*(1-v)*math.sin(p*20),q[4]*back_out(v),*q[5:]) for q,TT in S.hang for v in[clamp((p-TT)/.5)] if v>0]
         if rows: KP.leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
-        HE.initial(S,t); HE.fool(S,t)
+        HE.initial(S,t)
+        if man: HE.fool(S,t)
     else: S.mg.fool=LookUp(S.mgfool,u); S.mg.mar=S.mgmar if step(S.tv)>=V1.END+.25+V1.MH else V1.Nobody(); S.mg.draw(u-V1.OLD,veil=0.,light=smooth(prog(u,27.4,27.95))); S.mg.glow(u-V1.OLD)
     if r>=18.25: CH.home(S,r-30.)
     m=V1.marotte(S,S.tv,step(S.tv),1.)
@@ -142,10 +151,22 @@ def setup(S):
 def cleanpool(S):
     """kit/tear.py builds mipmaps in the shared layers of the stage; a layer that is used again keeps the old ones and shows them when it is drawn smaller (a violet veil over the land, only in some frames). So: plain filtering again at the start of every frame"""
     import moderngl
-    for f in list(S._pool)+list(S._stack): f.color_attachments[0].filter=(moderngl.LINEAR,moderngl.LINEAR)
+    for f in list(S._pool)+list(S._stack): q=f.color_attachments[0]; q.filter=(moderngl.LINEAR,moderngl.LINEAR); q.repeat_x=q.repeat_y=False
+def near(S,t,p):
+    """the closed page when the camera goes close: the picture of the wider shot, enlarged (the final is rendered at double size, so nothing is lost). Drawn at this zoom itself, the pulled skin would come from the burnt middle of the page and be black"""
+    c=S.cc; S.cc=(-150.,92.,1.42)
+    with S.group(keep=True) as g: opening(S,t,p)
+    S.cc=c; pagecam(S); S.layer_sprite(g,-150.,92.,w=1920/1.42)
 def draw(S,t):
     p=step(t); S.cc=camera(S,t); cleanpool(S)
-    if t<HEAL: opening(S,t,p)
+    if t<HEAL-.875: opening(S,t,p)
+    elif t<HEAL: near(S,t,p)
+    elif t<HEAL+MELT:
+        # one page, no cut: the clean page comes up under the same five stitches while the camera stands close to them; then he walks in from the left, where he stood
+        u=smooth(prog(t,HEAL,HEAL+MELT)); near(S,t,p); cleanpool(S)
+        with S.group(opacity=u): later(S,t,False)
+        S.post.update(bloom=lerp(.35,.55,u)); pagecam(S); d=smoother(prog(t,HEAL+.1,HEAL+2.2)); k=np.array([1.04,.985,.945])*(1-u)+(np.array([.98,.88,.72])*(1-d)+d)*u
+        with S.group(tint=tuple(map(float,k))): HE.fool(S,t)
     else: later(S,t)
 def fullpage(S,t,margin=True,c=(0.,float(KP.PAGE_DY),1.)):
     """the finished page alone, for handover.py and for scene 19: all movements loop in 4 seconds. t goes on from the end of the scene: DUR+0, DUR+1/8 ..."""

@@ -5,7 +5,7 @@ import path as PT
 from book2d import Book
 DUR=8.5
 _c,_s=math.cos(math.radians(31)),math.sin(math.radians(31)); SHELL=(.55-.875*_c+.75*_s,-.875*_s-.75*_c,.06)          # where the shell lies on the table (tb in book3d.py)
-HAND='out/handover/s02_first.png' if os.path.exists('out/handover/s02_first.png') else 'out/frames/s02_0.00.png'
+HAND='out/handover/s21_first.png' if os.path.exists('out/handover/s21_first.png') else 'out/handover/s02_first.png'          # the picture on the page = the first frame of the next scene (since 24 December, 14:35: May, the river; before: s02_first.png)
 DIRS=[d for d in os.environ.get('S01DIR','out/frames3d/s01,out/frames3d/s01_rough').split(',')]
 def setup(S): S.book=Book(S,DIRS,'assets/plates/s01/page_ivy.png',HAND)
 def draw(S,t):

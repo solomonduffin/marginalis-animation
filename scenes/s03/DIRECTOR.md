@@ -13,3 +13,5 @@
 | 9 to 10.5 | The Marotte shakes her head: no. One clear shake. He looks down at her (1 s), and back to the light. |
 | 10.5 to 13 | He goes, over the brow, black against the light, his open hand stretched out to it. We fly past him to the glint. |
 The light does not flicker or answer his hand: it only grows.
+
+**Director, 13:40: longest length 14.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

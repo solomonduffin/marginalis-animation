@@ -13,3 +13,5 @@
 | 14 to 20 | The land creases along that line, and creases again: the great folding (keep it: it is exact and gorgeous). He tries to press the folds flat with his hands, then is carried up by them: `shock`. |
 | 20 to 23 | He on the little castle cap, drifting off, looks down at the ball that was his home: `sad`. On the ball the Marotte, close enough for once to see her face, 1.2 s, looking after him. Last frame. |
 The gold eyes, the smirk and the fond look are gone. The Blender frames of the folding exist (scenes/s15/NOTES.md): slow them or hold them, render again only what must be.
+
+**Director, 13:40: longest length 25 s.** Clear is not slow (docs/ACTING.md, rule 11).

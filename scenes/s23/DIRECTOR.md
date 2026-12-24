@@ -21,3 +21,5 @@
 | 6 to 7 | The pigeons sit down again, one after another, in the same row; the last one pushes in. Rest. |
 Birds: cut the pigeons of this picture and give them two or three wing positions (assets/cut has birds: docs/cast/*.md). Every bird a clear drawing.
 **What shines:** the straw and the wings.
+
+**Director, 13:40: longest length 7 s.** Clear is not slow (docs/ACTING.md, rule 11).

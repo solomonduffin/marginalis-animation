@@ -11,3 +11,5 @@
 | 10 to 18 | HE, close, on his tower, the tear beside him with things climbing out. `worry`, 1.2 s. He looks at the hole. He looks at the sun: round, the same size. An idea. He takes the sun between the points of the Compass and drags it down across the sky (keep this picture, it is the best of the scene) and pushes it INTO the tear like a cork. It fits. The light behind stops. `happy`, 1 s. Then the sun turns red from the edge, the sky goes red, the eyes in the windows go out. `shock`, 1.2 s. |
 | 18 to 19 | Silhouettes, red sun: last frame. |
 No gold eyes, no grin, no sleep.
+
+**Director, 13:40: longest length 21 s.** Clear is not slow (docs/ACTING.md, rule 11).

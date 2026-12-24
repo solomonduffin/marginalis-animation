@@ -1,3 +1,27 @@
 [transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
 Loading weights:   0%|          | 0/741 [00:00<?, ?it/s]Loading weights:  35%|###5      | 261/741 [00:00<00:00, 2508.57it/s]Loading weights:  69%|######9   | 512/741 [00:00<00:00, 1099.38it/s]Loading weights:  89%|########9 | 662/741 [00:00<00:00, 1067.81it/s]Loading weights: 100%|##########| 741/741 [00:00<00:00, 936.06it/s] 
 ready
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62992)
+Traceback (most recent call last):
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\Solomon\Documents\Projects\marginalis-animation\tools\cutserver.py", line 95, in do_POST
+    self.end_headers(); self.wfile.write(b)
+    ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\Solomon\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------

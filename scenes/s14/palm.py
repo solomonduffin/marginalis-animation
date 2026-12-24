@@ -8,32 +8,32 @@ from ink3d import *
 from gods import pose
 import close as C, fool14 as G
 from fool14 import KN
-# ---- the clock of this version (3)
+# ---- the clock of this version (4): 26 s. The time belongs to four pictures: the palm that waits, the look at the Compass, the no, the hand held out too late
 import clock
-TG=clock.W0                                                   # 5.125 cut to the giant's face: it notices the tower
-EYE=5.625                                                     # its eyes go to the tower, its head follows (until 6.6)
-T1=7.125                                                      # cut near: he on the tower
-J1,J2=7.5,8.375                                               # the two jerks
-T2=9.375                                                      # cut to both: the hand
-ARR=10.875                                                    # the palm stands still
-SEE=11.25                                                     # he looks at it and shrinks back
-T3=12.625                                                     # cut close: his face, the Compass, the tips of the fingers
-T3B=15.625                                                    # cut near: he and the palm
-LOOK=13.625                                                   # he looks at the Compass
-HUGT=15.125                                                   # he presses it to himself
-BACK_=16.                                                     # two steps back on his knees, away from the hand (until 16.75)
-NO=17.25                                                       # he shakes his head: four slow swings (until 18.75)
-NEAR=19.25                                                     # the palm comes a little nearer (until 20.25)
-TURN=20.75                                                    # he turns his shoulder to it (until 21.5), and holds
-T4=22.25                                                       # cut to both
-LID,SHUT,GO=22.5,23.5,24.45                                   # the giant's eyes sink (until 23.4); the hand closes (until 25.1); it goes
-OUT=25.95                                                     # it is gone, and the giant with it
-T45=26.                                                       # cut: he is alone
-AFTER=26.5                                                    # he turns round and looks after the hand (until 27.125)
-CR=27.875                                                     # the tower cracks
-REACH=28.375                                                  # his open hand
-DROP=29.375                                                   # the tower falls; from 30.35 only his hand is left
-T5=clock.W1                                                   # 31.125 the wide view
+TG=clock.W0                                                   # 4.0 cut to the giant's face: it notices the tower
+EYE=4.25                                                      # its eyes go to the tower, its head follows (until 5.25)
+T1=6.                                                         # cut near: he on the tower
+J1,J2=6.25,7.                                                 # the two jerks
+T2=8.                                                         # cut to both: the hand
+ARR=9.25                                                      # the palm stands still, until 15.5
+SEE=9.5                                                       # he looks at it and shrinks back
+T3=10.5                                                       # cut close: his face, the Compass, the tips of the fingers
+LOOK=11.                                                      # he looks at the Compass
+HUGT=12.25                                                    # he presses it to himself
+T3B=13.                                                       # cut near: he and the palm
+BACK_=13.125                                                  # two steps back on his knees, away from the hand (until 13.875)
+NO=14.                                                        # he shakes his head: four slow swings (until 15.5)
+NEAR=15.5                                                     # the palm comes a little nearer (until 16.25)
+TURN=16.                                                      # he turns his shoulder to it (until 16.625), and holds
+T4=17.125                                                     # cut to both
+LID,SHUT,GO=17.25,17.75,18.5                                  # the giant's eyes sink (until 17.9); the hand closes (until 19.05); it goes
+OUT=19.5                                                      # it is gone, and the giant with it
+T45=19.5                                                      # cut: he is alone; he has turned round in the cut and looks after the hand
+CR=20.25                                                      # the tower cracks
+REACH=20.625                                                  # his open hand
+DROP=21.5                                                     # the tower falls; from 22.5 only his hand is left
+T5=clock.W1                                                   # 23.0 the wide view
+def drift(t): return t-11+(1.4 if t<T3B else 2.6 if t<T4 else 5.1 if t<T45 else 7.875)          # the clouds stand where they stood in the longer version
 def step(t): return math.floor(t*8+1e-6)/8
 sm=lambda t,a,b:(lambda u:u*u*u*(u*(u*6-15)+10))(min(1.,max(0.,(t-a)/(b-a))))
 def ks(t,K):
@@ -85,18 +85,18 @@ def setup(S):
 Z=8.; HS=2.5
 def palm(t):
     """the matrices of the hand: palm up, fingers towards him, level with his floor"""
-    come=sm(t,T2-.35,ARR); fist=sm(t,SHUT,SHUT+1.6); 
-    x=ks(t,[(T2-.35,980.),(ARR,-62.),(NEAR,-62.),(NEAR+1.,-176.),(GO,-176.),(OUT,1120.)]); y=ks(t,[(T2-.35,470.),(ARR,276.),(GO,276.),(OUT,560.)])
+    come=sm(t,T2-.35,ARR); fist=sm(t,SHUT,SHUT+1.3); 
+    x=ks(t,[(T2-.35,980.),(ARR,-62.),(NEAR,-62.),(NEAR+.75,-176.),(GO,-176.),(OUT,1120.)]); y=ks(t,[(T2-.35,470.),(ARR,276.),(GO,276.),(OUT,560.)])
     n=uni(np.array([.02,.84,-.54])+np.array([.25,-.05,.0])*(1-come)); d=uni(np.array([-1.,.02-.10*(1-come),-.06])); R=C.aim_(d,n)
     op=np.array([[3,7,9],[1,6,8],[2,8,10],[6,11,13]],float); hf=np.array([[16,26,20],[20,32,24],[24,36,26],[28,40,30]],float); sh=np.array([[62,78,52],[66,82,54],[70,84,56],[74,86,58]],float)
     c=op*come+hf*(1-come); c=c+(sh-c)*fist; th=np.array([40.,6.,8.])*come+np.array([28.,20.,20.])*(1-come); th=th+(np.array([14.,52.,44.])-th)*fist
     B=C.handpose(R@Sc(HS),op,th,1.); tip=(B[C.K0+6]@np.array([0,-.36,-.10,1.]))[:3]; W=np.array([x/C.FOC*Z,-y/C.FOC*Z,Z])-tip; return T(*W)@C.handpose(R@Sc(HS),c,th,1.)
 def giant(t):
     """the face above: kind and curious; then its eyes sink"""
-    s=2.45; sad=sm(t,LID,LID+.9); kind=sm(t,T2,T2+.6)*(1-sm(t,LID,LID+.9)); off=sm(t,GO+.1,OUT+.2); root=np.array([5.3+15.*off,-12.6-.35*sad+.6*off,22.5]); RT=T(*root)@Ry(8)@Sc(s); chest=T(0,-3.4,0)@Rx(-10)
+    s=2.45; sad=sm(t,LID,LID+.65); kind=sm(t,T2,T2+.6)*(1-sm(t,LID,LID+.65)); off=sm(t,GO+.1,OUT+.2); root=np.array([5.3+15.*off,-12.6-.35*sad+.6*off,22.5]); RT=T(*root)@Ry(8)@Sc(s); chest=T(0,-3.4,0)@Rx(-10)
     see=sm(t,EYE,EYE+.35); turn=sm(t,EYE+.15,EYE+1.) if t<T1 else 1.          # first the eyes, then the head
     wide=(1-see)*.50
-    H=headto(RT,chest,uni(np.array([.22-.58*turn,.03-.16*turn-.05*sad,-1.])),-8.*turn-2.*sad); P=pose(RT,chest=chest,headM=T(0,3.4,0)@H,lid=.06+.56*sad+wide,brow=(4*kind+13*sad,-4*kind-13*sad),browup=.10*kind+.05*sad+(.12*see if t<T1 else 0.),look=tuple(ks(t,[(EYE,(.09,.02)),(EYE+.3,(-.14,-.12)),(LID,(-.14,-.12)),(LID+.9,(-.10,-.16))])),wheel=0.,arms=[dict(to=(-6,-3,2),pole=(-1,-.5,0)),dict(to=(6,-3,2),pole=(1,-.5,0))]); return P,kind
+    H=headto(RT,chest,uni(np.array([.22-.58*turn,.03-.16*turn-.05*sad,-1.])),-8.*turn-2.*sad); P=pose(RT,chest=chest,headM=T(0,3.4,0)@H,lid=.06+.56*sad+wide,brow=(4*kind+13*sad,-4*kind-13*sad),browup=.10*kind+.05*sad+(.12*see if t<T1 else 0.),look=tuple(ks(t,[(EYE,(.09,.02)),(EYE+.3,(-.14,-.12)),(LID,(-.14,-.12)),(LID+.65,(-.10,-.16))])),wheel=0.,arms=[dict(to=(-6,-3,2),pole=(-1,-.5,0)),dict(to=(6,-3,2),pole=(1,-.5,0))]); return P,kind
 def headto(root,chest,f,roll=0.):
     f=uni(f); R=(Ry(math.degrees(math.atan2(-f[0],-f[2])))@Rx(math.degrees(math.asin(f[1])))@Rz(roll))[:3,:3]; K=(root@chest)[:3,:3]; K=K/np.linalg.norm(K[:,0]); m=np.eye(4); m[:3,:3]=K.T@R; return m
 BACK=[(-9.8,-5.6,23.,13.,2,1,3,.13,.10),(-3.4,-5.9,18.,8.,0,-1,3,.31,.08),(9.5,-6.5,17.,11.,1,1,0,.43,.0),(2.8,-7.0,16.5,10.,4,1,3,.52,.05)]
@@ -107,7 +107,7 @@ def draw(S,t,SKY,PAL,CPAL):
     S.shader(SKY,dict(T=t,sr=.86*k,ecl=0.,warm=.25,calm=0.,off=((-432.-cx)*k/540.,(92.+cy)*k/540.)))
     P,kind=giant(t); near_=T1<=t<T2 or T3<=t<T4 or t>=T45; it=[] if near_ else [(d['look'],P)]          # near, only he and the hand
     if kind>.02 and not near_: Q_=P.copy(); Q_[47]=P[2]@T(0,-.07*(1-kind),.30*(1-kind)); it.append((d['smile'],Q_))
-    cl=np.array(BACK,'f4'); cl[:,0]+=np.array([.10,-.12,-.10,.12])*(t-11)
+    cl=np.array(BACK,'f4'); cl[:,0]+=np.array([.10,-.12,-.10,.12])*drift(t)
     if t>=T45: cl[0,1]-=1.9; cl[1,1]-=1.5          # his hand must stand before the sun, not before a white cloud
     I.nocast=set(); I.draw(cam,it,PAL,cl=cl,cpal=CPAL,bounds=((5.,-1.,22.),14.),haze=(17.,60.,.34,.10),low=(-15,-28,.5) if k<=1. else (-1e9,-1e9,0),**kw)
     S.camera(cx,cy,0,k); S.light=(-1.6,-2.); r,dy=tower(p)
@@ -117,14 +117,14 @@ def draw(S,t,SKY,PAL,CPAL):
         for i in range(n): I.draw(cam,[(d['hand'],palm(t+((i+.5)/n-.5)/48))],PAL,acc=(i,n),bounds=((2.2,-1.2,8.),5.),haze=(0,1,0,0),low=(-1e9,-1e9,0),**{**kw,'lw':.95,'amb':.29,'kkey':.47})
     S.camera(cx,cy,0,k); stones(S,p,k); fool(S,t,p,k)
     # the clouds in front: he and the stones go down behind them
-    fc=np.array(FRONT,'f4'); fc[:,0]+=np.array([.05,-.05,.06,-.05,.04])*(t-11); u=sm(t,DROP+.1,DROP+1.4)
+    fc=np.array(FRONT,'f4'); fc[:,0]+=np.array([.05,-.05,.06,-.05,.04])*drift(t); u=sm(t,DROP+.05,DROP+1.15)
     if u>0: du=np.array(DUST,'f4'); du[:,1]+=-2.6*(1-u)+1.12*u; du[:,3]*=.55+.55*u; fc=np.concatenate([fc,du])
     I.draw(cam,[],PAL,cl=fc,cpal=CPAL,shadow=False,haze=(0,1,0,0),low=(-1e9,-1e9,0),**{**kw,'lw':.95})
     S.camera(0,0,0,1.); S.post.update(bloom=.30,paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017),vig=.34,grain=.018,sharpen=.10)
 # ---- the Fool: three faces in the whole scene. shock | worry | shock
 X0=-318.; XB=X0-92.
-CHEST=dict(jx=335,jy=70,tl=12,ha=8,dR=430,dL=270)             # the Compass pressed against him, both fists closed round it
-OUT_=dict(jx=14,jy=100,tl=-22,ha=9,dR=370,dL=235)               # held out before his face, alone against the sky
+CHEST=dict(jx=335,jy=70,tl=12,ha=8,dR=430,dL=270,sR=1)             # the Compass pressed against him, both fists closed round it
+OUT_=dict(jx=-62,jy=70,tl=-20,ha=6,dR=285,dL=455,sR=-1)       # held out before his face, alone against the sky
 B=[dict(t=0,x=X0,face='shock',pose=dict(**KN,torso=6,head=-4),**CHEST),                                                    # on his knees, both arms round it
    dict(t=J1,x=X0+14,mv=2,ant=False,face='shock',pose=dict(**KN,torso=17,head=10),**CHEST),                                # it sinks: he is thrown back, and clings
    dict(t=J2,x=X0+30,mv=2,ant=False,face='shock',pose=dict(**KN,torso=-11,head=15),**CHEST),                               # again: thrown forward
@@ -134,12 +134,12 @@ B=[dict(t=0,x=X0,face='shock',pose=dict(**KN,torso=6,head=-4),**CHEST),         
    dict(t=HUGT,x=X0,mv=3,ant=False,face='worry',pose=dict(**KN,torso=12,head=-9),**{**CHEST,'jx':345,'jy':44,'dL':250}),   # and presses it to himself; his eyes are on the hand again
    dict(t=BACK_,x=XB,mv=6,ant=False,face='worry',pose=dict(**KN,torso=15,head=-5),**{**CHEST,'jx':345,'jy':44,'dL':250}),  # two steps back on his knees
    dict(t=TURN,x=XB,mv=4,ant=False,face='worry',pose=dict(**KN,torso=-9,head=8),**{**CHEST,'jx':345,'jy':44,'dL':250}),    # his shoulder to the hand; he looks back at it
-   dict(t=AFTER,x=XB+14,mv=5,ant=False,face='worry',pose=dict(**KN,torso=-4,head=4),**CHEST),                              # he turns round and looks after it
+   dict(t=T45,x=XB+14,mv=1,ant=False,face='worry',pose=dict(**KN,torso=-4,head=4),**CHEST),                              # alone: he looks after it
    dict(t=CR,x=XB+22,mv=2,ant=False,face='shock',pose=dict(**KN,torso=13,head=8),**CHEST),                                 # the tower cracks
-   dict(t=REACH,x=XB+62,mv=3,ant=False,face='shock',pose=dict(legL=74,shinL=-140,legR=4,shinR=-92,torso=-19,head=12,armL=98,foreLo=18),jx=345,jy=80,tl=16,ha=9,dR=300,dL=230),          # his open hand, after the hand that is gone
-   dict(t=DROP,x=XB+62,mv=6,ant=False,face='shock',pose=dict(legL=54,shinL=-60,legR=-8,shinR=-50,torso=-8,head=14,armL=160,foreLo=18),jx=345,jy=80,tl=26,ha=13,dR=300,dL=230)]
+   dict(t=REACH,x=XB+62,mv=3,ant=False,face='shock',pose=dict(legL=74,shinL=-140,legR=4,shinR=-92,torso=-19,head=12,armL=98,foreLo=18),jx=345,jy=80,tl=16,ha=9,dR=300,dL=230,sR=1),          # his open hand, after the hand that is gone
+   dict(t=DROP,x=XB+62,mv=6,ant=False,face='shock',pose=dict(legL=54,shinL=-60,legR=-8,shinR=-50,torso=-8,head=14,armL=160,foreLo=18),jx=345,jy=80,tl=26,ha=13,dR=300,dL=230,sR=1)]
 STEP_=[(.18,dict(legR=-26,shinR=10,torso=5)),(.44,dict(legR=-10,torso=3)),(.5,{}),(.62,dict(legL=24,shinL=-10,torso=5)),(.92,dict(legL=10,torso=3)),(1.,{})]          # a knee lifts, the body goes, the knee comes down: twice
-FALLS=[5,18,42,78,124,178,236,290,322,330,334,337,342,358,410]   # how far he has sunk, pose by pose: slower than the stones; for half a second only his hand is left
+FALLS=[5,20,48,90,140,200,262,312,328,334,338,346,410]   # how far he has sunk, pose by pose: slower than the stones; for half a second only his hand is left
 def side(p):
     """which way body and head look (1: to the hand) and how wide they are while turning"""
     if p<NO-1e-6: return 1.,1.
@@ -147,14 +147,15 @@ def side(p):
     if k<12: return 1.,[(.42,-1.,-1.),(-.42,1.,1.)][(k//3)%2][k%3]          # no: slowly, left, right, left, right
     k=round((p-TURN)*8)
     if k<0: return 1.,1.
-    if p<AFTER-1e-6: return [(.76,1.),(.46,1.),(-.46,1.),(-.80,1.),(-1.,1.),(-1.,.42)][k] if k<6 else (-1.,-1.)          # the whole figure turns, then the head comes back
-    k=round((p-AFTER)*8); return [(-.76,-1.),(-.46,-1.),(.46,1.),(.80,1.)][k] if k<4 else (1.,1.)
+    if p<T45-1e-6: return [(.76,1.),(.46,1.),(-.46,1.),(-.80,1.),(-1.,1.),(-1.,.42)][k] if k<6 else (-1.,-1.)          # the whole figure turns, then the head comes back
+    return 1.,1.          # he has turned round in the cut
 def fool(S,t,p,k):
     a=beats(t,B); F=S.pp['f14']; x=a['x']; po=dict(a['pose']); body,head=side(p); rot=0; open_=p>=REACH-1e-6
     if NO-1e-6<=p<NO+1.625-1e-6: a['swap']={**a['swap'],'eyes':'closed'}          # he does not even look: no
     if BACK_-1e-6<=p<BACK_+.75-1e-6: u,o=STEP_[round((p-BACK_)*8)]; x=X0+(XB-X0)*u; po.update({q:po.get(q,0)+v for q,v in o.items()})
-    c=(a['jx'],a['jy'],a['tl'],a['ha'],.86); arms=G.hold(c,a['dR'],a['dL'])
+    c=(a['jx'],a['jy'],a['tl'],a['ha'],.86); arms=G.hold(c,a['dR'],a['dL'],sR=a['sR'])
     if open_: arms={q:v for q,v in arms.items() if q in('armR','foreR','handR')}
+    if p>=DROP+.87: po.update({q:(0,0,0,.01,.01) for q in('earL','tasL')})          # under the clouds: nothing but the hand looks out
     po={**po,**arms}; y=floor_(x,p)+4
     if p>=DROP-1e-6: n=min(len(FALLS)-1,round((p-DROP)*8)); y=floor_(x,DROP-.125)+4+FALLS[n]; rot=-1.8*min(n,9)
     else: S.draw2d(lambda q:q.drawOval(skia.Rect.MakeXYWH(x-120,y-16,200,24),skia.Paint(Color=skia.Color(40,14,12,130),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,7))),key=('kn',round(x),round(y),round(k*100)))

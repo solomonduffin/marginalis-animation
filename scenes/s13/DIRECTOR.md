@@ -11,3 +11,5 @@
 | 10 to 18 | THE FIRST HAND (staging in docs/ACTING.md). The little angel's open hand comes in from the right and waits, 1.5 s. He sees it: `happy`, 1 s. He looks at the Compass in his arms. He takes one hand off it and reaches. Very close: two hands, a finger's breadth apart, 1.25 s. The Compass slides out of his other arm. He sees it go: `shock`. He snatches it back and hugs it with BOTH arms. He looks at her: `sad`, 1.2 s. Her hand is still open, empty. Her head sinks a little. It closes. |
 | 18 to 24 | He drifts away from her, backwards, looking at her. The orange light falls on his face, 1 s. He is a black speck before the sun. Last frame. |
 Gone: the circle he draws round himself, the pointing, the raising of the Compass.
+
+**Director, 13:40: longest length 27 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 30.5 s now: shorten the fall and the drifting away, not the hand.

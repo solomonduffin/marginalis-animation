@@ -64,4 +64,9 @@ dm=(dom).astype(np.float32); L=low(o,dm,22); t=dom&hole; a=cv2.GaussianBlur(t.as
 o=np.clip(o,0,255).astype(np.uint8)
 # single black specks of dirt in the sky
 gy=cv2.cvtColor(o,cv2.COLOR_BGR2GRAY).astype(np.float32); sp=((cv2.medianBlur(gy.astype(np.uint8),15).astype(np.float32)-gy)>42)&(lab==30)&(Y<470)&(Y>45)&(X>1035)&(X<2660)&(sky|I([(1610,236),(2650,236),(2650,290),(1610,380)])); sp=cv2.dilate(sp.astype(np.uint8),np.ones((5,5),np.uint8)); o=cv2.inpaint(o,sp,4,cv2.INPAINT_TELEA)
+# two places on the roofs where a pigeon sat: thatch from beside it
+rf=I([(1440,490),(1690,484),(1735,404),(2090,398),(1945,590),(1310,590)]); hm=np.zeros((H,Wd),np.uint8); q=o.copy()
+for x,y,r_,dx,dy in((1602,524,40,74,6),(1912,502,46,92,4),(1550,520,24,60,4),(1455,520,24,-60,4)): k=np.zeros((H,Wd),np.uint8); cv2.circle(k,(x,y),r_,1,-1); q[k>0]=shift(o,dx,dy)[k>0]; hm|=k
+o=pm.fill(q,hm,init=q,src=((hm==0)&rf).astype(np.uint8),levels=1,iters=(3,),pad=20,seed=4)
+a=((X<216)&(Y>1660)&(Y<1766)); f=o.astype(np.float32); b=cv2.GaussianBlur(f,(0,0),22); tn=np.median(raw[1690:1758,220:330].reshape(-1,3),0); w=cv2.GaussianBlur(a.astype(np.float32),(0,0),5)[...,None]; o=np.clip(f*(1-w)+(f-b+tn)*w,0,255).astype(np.uint8)
 cv2.imwrite(W+'empty4.png',o); cv2.imwrite('out/tmp_s23/empty4.jpg',cv2.resize(o,None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA)); print('ok',time.time()-t0)

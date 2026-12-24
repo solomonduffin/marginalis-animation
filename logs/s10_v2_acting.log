@@ -1,0 +1,18 @@
+[queue] acting s10 frames: waiting for gpu, 9 in line
+[queue] acting s10 frames: waiting for gpu, 5 in line
+[queue] acting s10 frames: waiting for gpu, 5 in line
+[queue] acting s10 frames: waiting for gpu, 5 in line
+  0.02  film 2:32.4   3.12 s            shock eyes:wide
+  3.15  film 2:35.5   0.88 s            concentrate eyes:left mouth:flat
+  4.02  film 2:36.4   0.88 s            concentrate eyes:left mouth:mad
+  4.89  film 2:37.3   2.00 s            concentrate eyes:tight mouth:mad
+  6.89  film 2:39.3   1.12 s            shock eyes:wide
+  8.02  film 2:40.4   2.75 s            concentrate eyes:left
+ 10.77  film 2:43.1   1.50 s            happy eyes:left
+ 12.27  film 2:44.6   1.12 s            shock eyes:wide
+ 13.39  film 2:45.8   1.50 s            worry eyes:left
+ 16.89  film 2:49.3   2.75 s            happy
+ 25.14  film 2:57.5   5.38 s            worry eyes:wide
+
+s10: on screen 23.0 s, 11 faces (0.48 a second, limit 0.70), 0 too short, half of the faces last over 1.50 s, body at rest 70 % of the time (aim: 40 or more; walking and falling count as moving)
+PASS

@@ -18,7 +18,7 @@ def jaws(u):
 def throat(S,t,u,p):
     dx,dy,a,b=jaws(u); o=(HX+dx,HY+dy); P=paths(S); U_,L_=rotp(P['up'],a,o),rotp(P['lo'],b,o)
     if u<OPEN: return
-    e0,e1=L_[-1],U_[0]+np.array([26,-40]); d=e1-e0; n=np.array([d[1],-d[0]])/np.hypot(*d); n=n if n[0]<0 else -n; w=min(1.,(u-OPEN)/.4); lick=[]        # tongues of fire where the mouth is open
+    e0,e1=L_[-1],U_[0]+np.array([26,-40]); d=e1-e0; n=np.array([d[1],-d[0]])/np.hypot(*d); n=n if n[0]<0 else -n; w=.6+.4*min(1.,(u-OPEN)/.375); lick=[]        # tongues of fire where the mouth is open
     for i in range(6):
         ln=(70+95*rnd('fl',i)+34*math.sin(p*9+i*2.3))*w; lick+=[e0+d*(i+.04)/6-n*24*w,e0+d*(i+.30)/6+n*ln*.55,e0+d*(i+.62)/6+n*ln+np.array([0,-46*w]),e0+d*(i+.66)/6+n*ln*.45,e0+d*(i+.92)/6-n*4*w]
     q=np.vstack([U_,L_,np.array(lick)])
@@ -70,7 +70,7 @@ def green(S,u,p):
     x,y,h,st=pick(u,ST); h*=1.16; x-=30; q=strip_state(u); 
     if u<2.5: ps=dict(legL=st,legR=-st,tail=14*math.sin(p*9),arms=-8,head=4); fc='happy'; ro=0
     else:
-        ro=pick(u,[(2.5,-16),(STRIP,-20),(2.75,-6),(2.875,8),(3.0,18),(3.125,24),(3.25,22)]); x+=pick(u,[(2.5,0),(2.75,10),(2.875,40),(3.0,80),(3.125,110),(3.25,112)]); fc='effort' if u<3.125 else 'happy'; ps=dict(legL=16,legR=-14,tail=20*math.sin(p*9),arms=(10 if u<2.75 else -10 if u<3. else -34),head=-ro*.5)
+        ro=pick(u,[(2.5,-16),(STRIP,-20),(2.75,-6),(2.875,8),(3.0,18),(3.125,24),(3.25,22)]); x+=pick(u,[(2.5,0),(2.75,10),(2.875,40),(3.0,80),(3.125,110),(3.25,112)]); fc='happy'; ps=dict(legL=16,legR=-14,tail=20*math.sin(p*9),arms=(10 if u<2.75 else -10 if u<3. else -34),head=-ro*.5)
     return x,y,h,ro,ps,fc
 def hands_of(S,u,p): x,y,h,ro,ps,fc=green(S,u,p); M=S.stocking.solve(x,y,h,ps,False,ro,1.,1.,31,p); return S.stocking.point(M,'arms',50,67),M
 def strip(S,u,p):

@@ -5,6 +5,7 @@ from kit import *
 import numpy as np
 from poses import *
 GY=212.
+SLIDE=0.          # the cock's crest in the turned view. As long as it is limp it hangs behind his head and is not seen there (a pale lump with a cut end, said the viewer); it springs up from behind the hood
 A='assets/cut/s17/'; K=.36; KM=.31; FX=-470.          # card pixel -> units, for the Fool and for the Marotte; where the Fool sits
 # ================================================================ the seated Fool
 RIM_=(92.,322.)          # where he takes hold of the crown: the front of its rim (its own pixels)
@@ -26,7 +27,8 @@ class Fool:
         for z,n in items:
             if zr!='all' and ((9.15<=z<=9.7)!=(zr=='arms')): continue
             if n=='crest':
-                g,u=crest_grid(c,lag,0.,1. if head=='hood' else .5); o=np.array([1186-4,640-4.]); 
+                if view=='turn' and c<.05: continue
+                g,u=crest_grid(c,lag,0.,1. if head=='hood' else SLIDE if view=='turn' else .5); o=np.array([1186-4,640-4.]); 
                 if cflip: g=g.copy(); g[...,0]=2*1160-g[...,0]
                 q=(g-o)@M['crest'][:2,:2].T+M['crest'][:2,2]; tx=s.crest[kind]; uv=(u-s.org)/np.array(tx.size); S.mesh(tx,q,uv=uv); continue
             if n=='dome': S.sprite_m(A+'others/dome.png',M['head']@np.array([[3.,0,-3.*s.dorg[0]],[0,3.,-3.*s.dorg[1]],[0,0,1.]]),**fx); continue          # the round top of the hood: his skull is not sawn flat when the crown is off

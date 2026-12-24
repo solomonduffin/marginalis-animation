@@ -5,6 +5,7 @@ A='assets/cut/s09/'; FD='assets/cut/fool/motley'; CP=(0.,80.)      # CP = where 
 RB=1000.                                                           # radius of the great circle
 def load(S):
     for n in ('d_black','d_face','d_band','d_sun','d_hours','d_stars','d_wheel','d_floor','p_sun','p_moon','p_half','p_half2','p_gear','p_red','dragon','crown','shaft',): setattr(S,'w_'+n,S.tex(A+n+'.png'))
+    S.w_d_floor=S.tex(A+'d_floor_in.png')          # the inner wheel only: its sun is as large as in scene 10
     S.w_city_l=S.tex(A+'city_l_s.png'); S.w_city_r=S.tex(A+'city_r_s.png')
     S.fool=Puppet(S,FD); S.c_A=S.tex('assets/cut/fool/compass/legA.png'); S.c_B=S.tex('assets/cut/fool/compass/legB.png'); S.c_J=S.tex('assets/cut/fool/compass/joint.png'); S.cape=S.tex('assets/cut/s09/cape.png'); S.robe=S.tex(FD+'/robe.png')
 def ell(img,S,cx,cy,a,b,rot=0,n=40,shade=None,persp=.10,**k):

@@ -5,8 +5,8 @@ What the scene must say: the great ones go home; the hole is empty; it is the SA
 ## What happens when (seconds of the scene; names are those of `timing.py`)
 | s | camera (page units) | what | his face |
 |---|---|---|---|
-| 0-2.9 | -190,100,1.05 (= last frame of s17), then slowly out | the wind: the last leaves of the old border fly into the tear; six small ones cling to its edge | calm, from .75 worry |
-| 2.9-4.6 | -60,20,.86 | the hellmouth with its devils trots in from the right, stands a good half second, jumps in | worry |
+| 0-2.5 | -190,100,1.05 (= last frame of s17), then slowly out | the wind: the last leaves of the old border fly into the tear; six small ones cling to its edge | calm, from .75 worry |
+| 2.5-4.6 | -60,20,.86 | the HELLMOUTH OF S10 (its own pictures) pushes in from the right, fire and two black devils in its open jaws; stands from 3.125 to 3.875; slides head first into the tear, its long body after it | worry |
 | 4.6-6.4 | same | the many-armed Form comes down, arms open, folds them, sinks | calm from 4.9 |
 | 6.75-8.75 | close: -590,-6,1.62 | the giant's hand passes over them, its shadow passes over him | calm |
 | 8.75-9.75 | wide again | the hand hangs over the tear, closes, goes in | calm |
@@ -15,8 +15,8 @@ What the scene must say: the great ones go home; the hole is empty; it is the SA
 | 12.75-15 | -455,112,1.50 | the little angel stops before him, holds out her hand; at 13.75 he takes it | happy from 13.9 |
 | 15-20.1 | -395,222,1.66 | his open hand from the left, palm up: hare 15.75, gong monk 16.6, worrier 17.5, the rest in one wave 18.4-18.9, the painted child of s04 at 18.9, its red comes back 19.1-19.75 | happy |
 | 20.1-25.75 | -385,50,1.0 | sewing: the Marotte is the needle, everybody pulls on the red thread; four big stitches, one every 1.25 s | concentrate |
-| 25.75-28.25 | close: -150,92,1.42 | the fifth stitch with the daisy; 26.5 the last pull, the light is out; silence, all look at the seam | concentrate |
-| 28.25-37 | 0,246,.645 | 28.5 the ruined land appears as a grey drawing; from 29.1 colour runs out from the seam; 29.75 trees step out of their rows; 31.0 the straight ditch becomes a brook; 32.25 the flat house pops up; 33.5 the red hats fly off; 34.75 the eyes in the walls close and are windows; 36.0 the golden poet turns blue, 37.1 smells his daisy | calm, wonder from 30.0 |
+| 25.75-28.25 | close: -150,92,1.42; from 27.375 to 40,10,2.6 | the fifth stitch with the daisy; 26.5 the last pull, the light is out; silence, all look at the seam; the camera goes to it | concentrate |
+| 28.25-37 | 40,10,2.6, from 28.625 to 29.875 back to 0,246,.645 | NO CUT: the clean page comes up under the same five stitches (28.25-29.0); 28.5 the ruined land appears as a grey drawing; 28.5-29.25 he walks in from the left, past the seam, to his place; from 29.1 colour runs out from the seam; 29.75 trees step out of their rows; 31.0 the straight ditch becomes a brook; 32.25 the flat house pops up; 33.5 the red hats fly off; 34.75 the eyes in the walls close and are windows; 36.0 the golden poet turns blue, 37.1 smells his daisy | calm, wonder from 30.0 |
 | 37.5-38.6 | 85,238,1.62 | first gesture: he looks round, arms open | wonder |
 | 38.6-40 | 20,500,1.0 | second gesture: he sees his friends down in the margin | happy |
 | 40-40.9 | with him | he jumps down, on to the snail, sits down among them | happy |
@@ -25,7 +25,7 @@ What the scene must say: the great ones go home; the hole is empty; it is the SA
 
 ## Sound (seconds of the scene)
 - **wind** 0.25-2.5, leaves pulled into the tear; dies away by 3.1
-- **hellmouth** 2.875-3.5 six steps (one every .125), 4.125 crouches, 4.25 jumps, 4.625 is in; the light flares 4.75
+- **hellmouth** 2.5-3.125 slides in, one push every .125; roars with fire 3.0-3.9; 4.0 lunges at the tear, 4.125-4.5 is swallowed, the body scrapes over the edge; the light flares 4.75
 - **Form** 4.625 comes down, 5.25 hangs; 5.75-6.1 the arms fold; 6.125 sinks; flare 6.5
 - **giant's hand** 7.0-8.6 passes over them (shadow on him 7.4-8.2); 8.75 over the tear; 9.125 half closed; 9.25 fist; 9.4 in; flare 9.875
 - **pyramids** 9.875 slide in; they drop at 10.375, 10.5, 10.625, 10.75; flare 10.875
@@ -33,7 +33,8 @@ What the scene must say: the great ones go home; the hole is empty; it is the SA
 - **angel** 12.75 wings, 13.375 stands; 13.75 the hands touch
 - **small ones** (off the edge / on his palm / down beside him): hare 15.875 / 16.0 / 16.625; gong monk 16.75 / 16.875 / 17.5; worrier 17.625 / 17.75 / 18.375; the wave jumps 18.5, 18.625, 18.75, 18.875, 19.0, each lands .25 later; the child hangs on his hand 19.0; its red comes back 19.125-19.75
 - **sewing** the Marotte jumps 20.25-20.875. Prick left 20.875, 22.125, 23.375, 24.625, 25.875; prick right 21.25, 22.5, 23.75, 25.0, 26.25; EVERYBODY PULLS 21.5, 22.75, 24.0, 25.25, 26.5 (last). Daisy jumps 25.875, sits 26.375
-- **light out** 26.5-26.95; the stitches snap tight 26.625-26.875; **silence** 27.0-28.25
+- **light out** 26.5-26.95; the stitches snap tight 26.625-26.875; **silence** 27.0-28.25 (the camera goes to the seam 27.375-28.25)
+- **his steps** 28.5, 28.625, 28.75, 28.875, 29.0, 29.125, 29.25 (soft, on the page), while the camera draws back 28.625-29.875
 - **healing** 28.5-29.5 the pen draws; 29.125 first colour; 29.75-30.4 trees hop; 31.0-31.5 the water comes alive; 32.25 house, up at 32.5; 33.5 hats fly off, gone by 35.0; 34.75 eyes: shut 35.0, windows 35.25-35.6; 36.0-36.75 gold to blue; 37.125 he sniffs
 - **leap** 39.75 crouch, 40.0 off, 40.375 lands on the snail (everybody bounces), 40.75, 40.875 he sits
 - **vine** grows 40.9-46.4; rabbit lands hard 42.1; cut 43.125 (gold sun opens 43.1-43.3), winged head lands 44.2; cut 44.75; giant sits down 45.6 and the two small ones fly up
@@ -47,6 +48,11 @@ What the scene must say: the great ones go home; the hole is empty; it is the SA
 New on the page: the seam is now in the MIDDLE of the picture (five red bars, x=0, y -270 to 445, with the daisy), and small stitches run from it down the old crack to the last pinhole at (385,979), where the thread turns into the vine. The old seam in the lower margin is gone. In the picture: a brook, twelve small trees, three lit windows.
 
 ## Known
+- The flames of the tear add up their speed from their first second. `fire()` gives them s17's fire before T0 and ours after it, and the page is drawn with the stage's clock (S.T) set to T0+t, because the shader of the flames reads it; so they go on where s17 stops. If s17 changes `ember()` or its length, nothing has to be done here, only a new render.
+- When the tear is pulled shut, skin from outside the picture comes in; the kit repeats the last pixel there (long smears at the edge of a close shot). `grab()` in scene.py lets the skin mirror instead (my process only; kit/tear.py is unchanged).
+- Between 27.375 and 29.0 the closed page is an enlargement of the wider shot (`near()`): drawn at the close zoom itself, the pulled skin came from the burnt middle of the page and was black.
+- The hide of the hellmouth's body: `bake_hide.py` (its own neck, repeated).
+- kit/outsider.py counts on a stage 1080 high. `handover.py` corrects this for the 2320 high page; before today the gem was missing in the initial of page_full.png.
 - kit/tear.py builds mipmaps in shared layers of the stage. A layer that is used again and drawn smaller shows the old ones: a violet veil in some frames. `cleanpool()` in scene.py puts plain filtering back at the start of every frame. Any scene that uses a tear and later `layer_sprite` below full size needs the same.
 
 ---

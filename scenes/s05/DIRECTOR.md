@@ -12,3 +12,5 @@
 | 8.5 to 12 | First the need: the house with the hole in the roof and the tired man under his beam, 1 s, still. Then the circle, then the roof hops on. The man's face. |
 | 12 to 16.5 | Everybody kneels in one wave. The crown comes up from the right. He looks at it, `wonder`, 1.2 s. Puts it on; it slips over his eyes (keep the joke); he pushes it up: his eyes are GOLD. `power`, held 1.5 s. |
 | 16.5 to 18 | Then, not at the same time: the Marotte at the left, alone and large enough, her smile falls. One change, 1 s. Last frame. |
+
+**Director, 13:40: longest length 22.5 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 29.5 s now: too leisurely for pure delight. Keep all pictures and the rain over the house; the loaves, the roof and the kneeling go faster, the face with the crown keeps its time. The dimmed view with the Marotte: 1.5 s.

@@ -14,3 +14,5 @@
 | 19.5 to 22 | The tower gives way. As it goes he throws out his OPEN hand after the giant's: too late. He falls with the stones into the clouds. |
 | 22 to 24 | Dust; the colours go out of the sky; the pale ball comes up. |
 Gone: the ring on the fingernail, the measuring, the straightening of the tower, the smile at the end. The giants themselves, the sky and the city: untouched, they are magnificent.
+
+**Director, 13:40: longest length 26 s.** Clear is not slow (docs/ACTING.md, rule 11).

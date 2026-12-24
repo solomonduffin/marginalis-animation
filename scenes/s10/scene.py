@@ -126,11 +126,11 @@ def giant(S,t,p,L):
     k=smooth(prog(t,17.1,17.5))
     if k>0: dm.shell_fill(S,1574*H/1540,x=X,y=Y,opacity=k,screen=True)
 # ------------------------------------------------ 22.75 - 25.1: angels rise out of the light, quite calm, and leave upwards
-AN=[(-30,0.,430,'smile'),(-330,.10,372,'smile'),(285,.16,372,'smile'),(-610,.24,318,'blink'),(575,.30,318,'smile')]
+AN=[(-60,0.,450,'smile'),(300,.22,380,'smile'),(-400,.34,350,'smile'),(640,.60,330,'smile'),(-700,.72,310,'smile')]
 def angels(S,t):
     p=step(t); u=t-D2; q=step(u); S.hm=None; S.camera(0,lerp(40,-70,smoother(prog(u,0,2.4))),0,1.0); sky(S,0,-90,2560,img=S.sky3,bright=.86); T=ktear(S,0,300,300,t,grow=1.); S.hm=T.group; L=S.project(0,300); it=[]
     for i,(x,lag,h,f) in enumerate(AN):
-        v=q-lag; y=430-300*v-28*v*v; x_=x*(.62+.17*min(v,2.4)); k=.72+.13*min(v,2.4); it.append((S.golden,x_,y,h*k*1.12,dict(face=f,seed=100+i,jitter=.4,gild=.82,glint=.5,pose=dict(wingL=8*math.sin(q*2.1+i*.4),wingR=-8*math.sin(q*2.1+i*.4),armL=6+5*math.sin(q*1.3+i),armR=-6-5*math.sin(q*1.3+i),head=2*math.sin(q+i)))))
+        v=q-lag; y=430-330*v-52*v*v; x_=x*(.62+.17*min(v,2.4)); k=.72+.13*min(v,2.4); it.append((S.golden,x_,y,h*k*1.12,dict(face=f,seed=100+i,jitter=.4,gild=.82,glint=.5,pose=dict(wingL=8*math.sin(q*2.1+i*.4),wingR=-8*math.sin(q*2.1+i*.4),armL=6+5*math.sin(q*1.3+i),armR=-6-5*math.sin(q*1.3+i),head=2*math.sin(q+i)))))
     for a in it[::-1]: wave(S,p,[a],L,None,0,rw=5,rim=.7,drop=.36,hm=S.hm,off=(14,26),amb=(1.12,1.06,.98))
     S.post.update(vig=.22,vcol=(.26,.22,.40),bloom=.42,paper=.26,sat=1.06)
 # ------------------------------------------------ 25.1 - 30.5: the Marotte sees him; she hops to him against the stream; the giant snail comes between

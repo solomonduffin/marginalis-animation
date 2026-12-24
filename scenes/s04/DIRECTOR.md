@@ -14,3 +14,5 @@
 | 15.5 to 18.5 | Half a second of nothing. Then the Compass draws the gold ring round him and he rises. She lies on the floor, large in front, looking up. |
 | 18.5 to 21.5 | Close: eyes shut; they open: gold rings. `power`, 1.5 s; then the grin `mad`, 1.2 s. No worry after that. The small violet solid unfolds behind his shoulder for about a second; he does not see it. |
 | 21.5 to 24 | The ring sweeps over the painted child: it turns grey, its hand torn out of its sister's. Hold it 1.2 s, dead still. Then the wide ring, last frame. |
+
+**Director, 13:40: longest length 26 s.** Clear is not slow (docs/ACTING.md, rule 11).

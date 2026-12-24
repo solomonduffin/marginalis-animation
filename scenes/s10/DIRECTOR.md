@@ -16,3 +16,5 @@
 | 26 to 29 | The giant snail crosses the lens: shell. |
 
 **Director, 13:30, from your test frames: this is going to be the heart of the film.** (1) kit/tear.py is changed: the flap he hauls over the light now shows its painted front, the starry sky, with folds running to his hands (the pale skin with a round spot looked like a body). Nothing to do for you but to render those frames again. (2) At 1.6 s he lies stiff like a statue: when he throws himself down he curls up, knees drawn in, arms over his head, face visible. (3) In the wide pictures his face is small: give the two moments that carry the story (it holds, he hopes; it rips, hands on his head) a view in which his face is a quarter of the frame.
+
+**Director, 13:40: longest length 30 s.** Clear is not slow (docs/ACTING.md, rule 11).

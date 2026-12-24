@@ -38,3 +38,5 @@ LEAP=P(4,-6,(-128,-10),-170,HIP,False,(24,-20),-24)
 RAISE=P(9,-7,(212,18),186,HIP,False,(5,-7),0)
 STRIKE=P(-19,-2,(100,-2),68,HIP,False,(27,-20),-6)
 RAISE['pose'].update(armR=(212,0,0,1,1),handR=(0,0,0,1,1)); STRIKE['pose'].update(armR=(100,-185,-14,1.18,1.18),handR=(0,0,0,1/1.18,1/1.18))      # the whole shoulder comes forward with the blow
+LIFTED=P(-15,-6,(122,-2),92,HIP,False,(24,-18),-6)      # round 2: after the houses the Compass goes up to the horizon, for the towns
+LIFTED['pose'].update(armR=(122,-185,-14,1.18,1.18),handR=(0,0,0,1/1.18,1/1.18))

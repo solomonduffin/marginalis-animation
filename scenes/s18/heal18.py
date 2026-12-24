@@ -107,13 +107,18 @@ B=[dict(t=HEAL,pose=dict(P0,head=10),face='calm',swap=dict(eyes='left')),
  dict(t=LOOK+.125,pose=dict(P0,torso=-5,head=-12,armL=84,foreLo=36,armR=-84,foreRo=-36,legL=8,legR=-10),face='wonder',swap=dict(eyes='up'),mv=4),
  dict(t=DOWN,pose=dict(P0,torso=-15,head=-16,armL=44,foreLo=-8,armR=-34,foreRo=-22,legL=6,legR=-8,shinR=-6),face='happy',swap=dict(eyes='down'),mv=4)]
 J=[(LEAP-.25,130,552,520,0,.90),(LEAP-.125,132,554,520,2,.80),(LEAP,60,404,520,-12,1.08),(LEAP+.125,-40,372,520,-8,1.06),(LEAP+.25,-140,520,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.),(LEAP+.75,-300,790,510,-6,1.06)]
+WALK=HEAL+.25
 def fool(S,t):
     p=step(t); from pagecast import dm
     a=beats(t,B,seed=11); x,y,h,r,sq=130.,552.,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
     if p>=J[0][0]: x,y,h,r,sq=[v[1:] for v in J if p>=v[0]-1e-6][-1]
     if p>=LEAP-.25: f,sw='happy',dict(eyes='down'); q=dict(torso=-14,head=2,armL=-20,foreLo=-14,armR=-50,foreRo=-30,legL=30,shinL=-60,legR=34,shinR=-62) if p<LEAP else dict(torso=-5,head=8,armL=100,foreLo=14,armR=-86,foreRo=-46,legL=70,shinL=-66,legR=-36,shinR=-40) if p<LEAP+.375 else dict(torso=-2,head=4,armL=84,foreLo=36,armR=-70,foreRo=-42,legL=12,shinL=-26,legR=8,shinR=-26)
+    w=(p-WALK)*8; fl=False
+    if w<6.5:          # he comes from where he stood and pulled, past the seam, to the other side of it; one step a pose
+        if w<0: return
+        i=int(round(w)); x=[-520,-410,-300,-190,-80,25,110][i]; y+=(0,-14)[i%2]; e=(1,-1)[i%2]; fl=i<6; q=dict(P0,torso=4,head=4,legL=22*e,legR=-22*e,shinL=-14*(e<0),shinR=-14*(e>0),armL=10-20*e,armR=-10-20*e)
     if p<LEAP: VA.zonec.ground(S,x-4,549,150,9,.34)
-    S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
+    S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
 def setup(S):
     global HOUSE0
     if HOUSE0 is None:

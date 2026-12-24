@@ -12,3 +12,5 @@
 | 11.5 to 14 | The palace window: the king looks down at the golden man. Gold eyes, one slow smile, held. Under the red robe the blue and ochre motley shows: it is him. |
 | 14 to 22 | THE MIRROR, new. He turns to it. In the glass stands not the king but the Fool as he was: motley, no crown, the Marotte in his hand, his own eyes, `sad`. Hold 2 s: king left, mirror right, both faces large. The old Fool lays his open palm against the glass from inside: please. The king does not move for a second. Then he sets the Compass on the glass and slowly draws a circle round that face (1.5 s): the thin gold ring. Inside it the face goes out like a lamp: black. The hand slides down. The king: `mad`, 1 s. We go into the ring: last frame. |
 The mirrored robe-king without a face is gone. The mirror frame, the hall, the room are good: keep them.
+
+**Director, 13:40: longest length 27 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 32 s now. The mirror is right: king first, then the old Fool: keep its times. Take the seconds out of the parade, the walk to the daisy and the camera moves.

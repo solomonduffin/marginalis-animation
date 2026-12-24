@@ -17,3 +17,5 @@ Solomon: "traditional old European demonic chaos for sure at first", "generally 
 **Pictures to look at first:** the hellmouth, devils and procession in docs/cast/heavenhell.md and drolleries.md, out/frames/cast_*.jpg; the land of scenes/s06; the statue of scenes/s08; how s10 lights them. New devils may be cut from the logged scans (Livre de la Vigne, research/heavenhell.md): traditional, hairy, horned, faces on bellies and knees.
 **Light:** dusk violet, then the red of the jaws from below. Dark figures against bright ground or bright rims against dark: every silhouette reads at once.
 **Leave out:** the tug of war, the painter and her devil (they are in s11), any crowd that does several things at once.
+
+**Director, 13:40: longest length 19 s.** Clear is not slow (docs/ACTING.md, rule 11).

@@ -1,5 +1,5 @@
 # s15 THE FOLDED LAND. VERSION 2 (24 December, 13:05), 25.0 s = 600 frames
-He is home; it is torn; he wants to mend it and folds it up. Faces: `sad` 0.75 to 6.75 | `happy` 6.75 | `worry` 10.0 | `concentrate` 12.0 | `shock` 15.875 | `sad` 21.0 to the end. Own eyes everywhere. tools/acting.py: PASS.
+He is home; it is torn; he wants to mend it and folds it up. Faces: `sad` 0.75 to 6.75 | `happy` 6.75 | `worry` 10.0 | `concentrate` 12.0 | `shock` 15.875 | `sad` 21.0 to the end. Own eyes everywhere. tools/acting.py: PASS (6 faces, none too short, body at rest 83 %).
 Half a second over the limit of the brief (24.5): the farewell on the ball needed it.
 
 | s | shot | what happens |
@@ -19,6 +19,8 @@ Half a second over the limit of the brief (24.5): the farewell on the ball neede
 - New land, 24 frames, `geo.py` (end of the file, frames 2400 to 2423, T = 100 + k/24): N1 the people stand and step back, N2 the states of the fold at 8 poses a second. `python tools/blend.py "s15 crack" scenes/s15/world.py frames out/frames3d/s15_n 1920 1080 16 2400 2424`, then `python -m kit.gpuq cpu "s15 ink" -- python scenes/s15/inkn.py` (into `out/frames3d/s15_nk`). About 40 s GPU, 40 s CPU.
 - Nothing else rendered again. Where the land waits, the camera goes on: the frame is turned to the new camera exactly (`plate`, sky as far, ground as a plane).
 - The crack is `crack()` of `kit/tear.py`. The stones are those of scene 14.
+- `out/scenes/s15.mp4` is two renders of the same scene joined at the cut 6.25 without encoding again: the first shot was rendered once more because the right edge of the picture was smeared. A plain `render.py s15 --final` gives the same film.
+- After `crack()` the old small levels (mipmaps) of the pooled layer stay in its texture; `S.mesh` then reads black. `shadow()` here calls `build_mipmaps()` first. The bug is in the kit (`kit/tear.py`), not repaired there.
 - First and last frame as before; the ball turns at the old speed in the last picture, so scene 16 takes it over as it did.
 
 ## Weak
@@ -27,6 +29,9 @@ Half a second over the limit of the brief (24.5): the farewell on the ball neede
 - N1: the Compass is in his right hand, in N2 in his left.
 - D: the 3D picture is enlarged 1.6 to 1.7 times, softer than he and the Marotte.
 - C: nobody in the baked crowd reacts, as before.
+- 9.25 to 10.0 he still smiles while the crack is already running; the "hope" at 14.0 is only a held pose, the face stays `concentrate`.
+- 14.375 to 14.625 the Compass in his hand lies over the rising fold.
+- The ball shrinks quickly between 24.0 and 24.5.
 
 ---
 # HISTORY: version 1 (all below is the state before the critique)

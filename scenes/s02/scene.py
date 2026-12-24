@@ -22,6 +22,11 @@ def dim(S,t,a=.13,d=.20,f=.05,col=(.40,.37,.36)):
     """fx that knock a figure back in tone and colour"""
     k=slow(t); return dict(tint=(1-a*k,1-a*k,1-(a-.03)*k),sat=1-d*k,flat=f*k,flatcol=col,edge=old(t))
 def rig(S,n,t): return getattr(S,n+'0') if step(t)<.125 else getattr(S,n)       # the first pose is exactly the one scene 01 ends on; the thinner cut edge comes with the second
+def rdraw(S,n,t,*a,**k):
+    """draw that figure; the wide pale cut edge it has in the first picture melts away in the first second instead of snapping off"""
+    if step(t)<.125: getattr(S,n+'0').draw(*a,t=t,**k); return
+    getattr(S,n).draw(*a,t=t,**k); o=1-ramp(t,.1,1.)
+    if o>0: getattr(S,n+'0').draw(*a,t=t,**{**k,'opacity':o,'shadow':0})
 # ---- zone A ----
 HOOF=dict(foreN=(282,562),foreF=(107,382),hindN=(98,469),hindF=(271,330))
 GO=70.      # ground covered per second; one full step of the horse covers 140
@@ -48,7 +53,7 @@ def team(S,t):
         if p<.125: c.drawCircle(b[0]-cx,b[1],7,skia.Paint(AntiAlias=True,Color=0xFF1E1614)); c.drawCircle(b[0]-cx,b[1],3,skia.Paint(AntiAlias=True,Color=0xFFC79A3A)); return
         for wd,co in((6.,0xFF1E1614),(1.3,0xFF9C7830)):      # three turns round the post
             for j in(-1,0,1): c.drawLine(b[0]-cx-24+2*j,b[1]-4+j*6.5,b[0]-cx+2+j,b[1]+2+j*6.5,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=wd,Color=co,StrokeCap=skia.Paint.kRound_Cap))
-    rig(S,'horse',t).draw(hx,hy,hh,t=t,pose=hp,seed=2,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7),**HX_)
+    rdraw(S,'horse',t,hx,hy,hh,pose=hp,seed=2,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7),**HX_)
     PY=py+10; S.sprite(C+'v2/plough.png',px,PY,scale=k,anchor=(0,1),rot=.5*sin(p*7),z=z,shadow=.40,shadow_blur=9,shadow_off=(5,7),**FX); py=PY
     q0=math.radians(.5*sin(p*7)); at=lambda u,v:(px+k*(u*math.cos(q0)-(v-649)*math.sin(q0)),py+k*(u*math.sin(q0)+(v-649)*math.cos(q0)))
     S.sprite(C+'v2/wheel.png',*at(862,410),scale=k,rot=math.degrees(GO*p/(210*k)),z=z,**FX); S.sprite('assets/plates/s02/wheel_hub.png',*at(840,410),scale=k,rot=.5*sin(p*7),z=z,shadow=.3,shadow_blur=4,shadow_off=(1,2),**FX)
@@ -58,10 +63,10 @@ def team(S,t):
     S.sprite(P2+'earthbank.png',X,y+36,scale=.42,anchor=(1,1),z=z); S.sprite(P2+'earthbank.png',X-L+40,y+40,scale=.42,anchor=(1,1),z=z,flip=True)
     S.sprite(P2+f'curl{int(p*8)%3}.png',share+8,y+38,scale=.44,anchor=(.62,1),z=z,shadow=.3,shadow_blur=5,shadow_off=(2,3)); S.sprite(P2+'earthbank.png',px+862*k,y+31,scale=.30,anchor=(.5,1),crop=(.1,.25,.32,1.),z=z)
     r=np.random.RandomState(9); n=22; f=((p*1.5+r.rand(n))%1); q=np.stack([share-6-f*r.uniform(10,70,n),y-14-np.sin(f*np.pi)*r.uniform(6,30,n)],1); S.points(q,np.stack([r.uniform(4,10,n),r.uniform(3,7,n)],1),(.33,.19,.10,.95),rot=f*300,z=z)
-    rig(S,'plough',t).draw(x,y,834*k,t=t,pose=add(dict(walk(p,GO/128.,.62,3),armL=0,armR=0),dict(torso=4+1.8*sin(p*5.65),head=2.5*sin(p*2.8))),seed=1,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7),**FX)
+    rdraw(S,'plough',t,x,y,834*k,pose=add(dict(walk(p,GO/128.,.62,3),armL=0,armR=0),dict(torso=4+1.8*sin(p*5.65),head=2.5*sin(p*2.8))),seed=1,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7),**FX)
 def sower(S,t):
     p=step(t); z=520; x=-452+19*p; y=152; u=(p*.62)%1; sw=sin(u*2*math.pi); ground(S,x,y+1,92,12,z=z); po=dict(walk(p,.8,.7,2),armL=13*sw,armR=0,head=3*sin(p*2),torso=2.5*sw); W=rig(S,'sower',t); M=W.solve(x,y,196,po,t=t,seed=5); hx,hy=W.point(M,'armL',26,196)
-    W.draw(x,y,196,t=t,pose=po,seed=5,z=z,shadow=.35,shadow_blur=6,shadow_off=(3,4),**dim(S,t,.12,.22,.08)); r=np.random.RandomState(3); q=[]
+    rdraw(S,'sower',t,x,y,196,pose=po,seed=5,z=z,shadow=.35,shadow_blur=6,shadow_off=(3,4),**dim(S,t,.12,.22,.08)); r=np.random.RandomState(3); q=[]
     for i in range(34):                      # a fan of grain opens from the hand at the end of each swing
         f=((p*.62+.72)%1)*1.6-r.uniform(0,.22)
         if 0<f<.55: q.append([hx-r.uniform(30,190)*f,hy+r.uniform(-50,30)*f+430*f*f])
@@ -174,7 +179,7 @@ def blooms(S,t):
     for y,x,n,k,f,ro in FLW:
         if abs(x-S.cam[0])<1080: S.sprite(P2+n+'.png',x,y,scale=k,flip=f,rot=ro,anchor=(.5,1),opacity=o)
 def flock_t(t): return float(np.interp(t,[0,act2.SHEEP,act2.SCARE,99],[0,dg.SHEEP,dg.SCARE,99+dg.SCARE-act2.SCARE]))      # flock() keeps its own older clock (scene 18 uses it)
-def stage(S,t): knoll(S); blooms(S,t); act2.stage(S,t); flock(S,flock_t(t)); painter(S,max(0.,t-.75)); draw_tree(S,t,act2.TREE,step(t),step(t)-HIT,0,0); act2.poet(S,t); act2.actors(S,t); act2.butterfly(S,t); act2.front(S,t)
+def stage(S,t): knoll(S); blooms(S,t); act2.stage(S,t); flock(S,flock_t(t)); painter(S,min(t,4.)); draw_tree(S,t,act2.TREE,step(t),step(t)-HIT,0,0); act2.poet(S,t); act2.actors(S,t); act2.butterfly(S,t); act2.front(S,t)
 def curve(K):
     """smooth camera path through its keys, never overshooting (monotone cubic)"""
     x,y=map(np.array,zip(*[(float(a),float(b)) for a,b in K])); h=np.diff(x); d=np.diff(y)/h; m=np.zeros(len(x))
@@ -182,14 +187,14 @@ def curve(K):
     m[0],m[-1]=d[0],d[-1]
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
-# ---- the camera, in film time. One long walk to the right with rests: near the poet for the page (6.4 to 9.1), the plank (11.0 to 13.4), the empty path where he comes in (14.625 to 20.5: it does not move while he skips, stops and falls),
-# a little nearer for the snail (still from 21.3 to 24.0), slowly back to the workers when he has seen them (still from 25.0), along with his leap (26.4 to 27.25: still until 29.75), in to his face (still from 30.375 to 34.375), slowly out again, and after him to the wood.
-WX=act2.WX; T=DUR; A2=act2; IN_=A2.CLOSE+.625; OUT2=A2.CAMSTILL; ZO=1.42; LEND=zonec.WY-1240*zonec.WK+645*zonec.WK-250*(1/zonec.WK-1)      # so that the wood comes to stand exactly as scene 03 finds it
-ZOOM=curve([(0,1.),(.5,1.03),(1.9,1.32),(3.0,1.42),(4.0,1.40),(5.1,1.24),(6.4,2.0),(A2.OFF,2.0),(10.2,1.22),(11.0,1.25),(A2.LEAVE,1.26),(A2.REST,1.60),(20.5,1.60),(21.3,2.0),(A2.PAN,2.0),(A2.PAN2,1.40),(A2.LEAP,1.40),(A2.TADA,1.55),(A2.CLOSE,1.55),(IN_,1.2),(A2.CAMOUT,1.2),(OUT2,ZO),(T-1.3,ZO),(T-.2,1/zonec.WK),(T,1/zonec.WK)])
-LOW=curve([(0,0),(.5,4),(1.9,72),(3.0,78),(3.9,64),(5.2,6),(6.4,-76),(A2.OFF,-76),(10.2,0),(A2.LEAVE,0),(A2.REST,8),(20.5,8),(21.3,0),(A2.PAN,0),(A2.PAN2,-20),(A2.LEAP,-20),(A2.TADA,-42),(A2.CLOSE,-42),(IN_,0),(OUT2,0),(T-1.3,0),(T-.2,LEND),(T,LEND)])      # low over the field with the dog, then level
+# ---- the camera, in film time. One long walk to the right with rests: near the poet for the page (5.2 to 7.25), the plank (9.0 to 10.75), the empty path where he comes in (11.75 to 16.2: it does not move while he skips, stops and falls),
+# a little nearer for the snail (still from 17.0 to 18.875), back to the workers when he has seen them (still from 19.5), along with his leap (20.4 to 21.0: still until 22.875), in to his face (still from 23.375 to 27.25), out again, and after him to the wood.
+WX=act2.WX; T=DUR; A2=act2; IN_=A2.CLOSE+.5; OUT2=A2.CAMSTILL; ZO=1.42; LEND=zonec.WY-1240*zonec.WK+645*zonec.WK-250*(1/zonec.WK-1)      # so that the wood comes to stand exactly as scene 03 finds it
+ZOOM=curve([(0,1.),(.5,1.03),(1.8,1.32),(2.7,1.42),(3.3,1.40),(4.1,1.24),(5.2,2.0),(A2.OFF,2.0),(A2.LEGS+.2,1.22),(A2.BUMP-.05,1.25),(A2.LEAVE,1.26),(A2.REST,1.60),(A2.FLAT+.1,1.60),(A2.KNEEL,2.0),(A2.PAN,2.0),(A2.PAN2,1.40),(A2.LEAP,1.40),(A2.TADA,1.55),(A2.CLOSE,1.55),(IN_,1.2),(A2.CAMOUT,1.2),(OUT2,ZO),(T-1.3,ZO),(T-.2,1/zonec.WK),(T,1/zonec.WK)])
+LOW=curve([(0,0),(.5,4),(1.8,72),(2.7,78),(3.3,64),(4.2,6),(5.2,-76),(A2.OFF,-76),(A2.LEGS+.2,0),(A2.LEAVE,0),(A2.REST,8),(A2.FLAT+.1,8),(A2.KNEEL,0),(A2.PAN,0),(A2.PAN2,-20),(A2.LEAP,-20),(A2.TADA,-42),(A2.CLOSE,-42),(IN_,0),(OUT2,0),(T-1.3,0),(T-.2,LEND),(T,LEND)])      # low over the field with the dog, then level
 DOLLY=curve([(0,0),(A2.CLOSE,0),(IN_,625),(A2.CAMOUT,625),(OUT2,0),(T,0)])
 zonec.WOOD=curve([(T-1.3,215),(T-1.2,180),(T-1.0,80),(T-.8,-130),(T-.6,-500),(T-.4,-1030),(T-.2,-1060-1160+570),(T-.0417,-1060-1160)])      # left edge of the wood on screen at the end; scene 03 takes over at -1060-1160 with the same speed
-CAM0=curve([(0,0),(.6,6),(1.2,30),(1.9,120),(2.6,330),(3.25,600),(3.9,850),(4.5,1060),(5.2,1430),(5.8,1690),(6.4,1795),(A2.OFF,1797),(9.6,2040),(10.1,2450),(10.6,2750),(11.0,2830),(A2.LEAVE,2838),(13.8,2925),(14.25,3500),(A2.REST,3850),(20.5,3850),(21.3,3936),(A2.PAN,3936),(A2.PAN2,3534),(A2.LEAP,3532),(A2.TADA,3430),(A2.CLOSE,3430),(IN_,3513),(A2.CAMOUT,3513),(OUT2,3570),(T-1.2,WX-zonec.WOOD(T-1.2)/ZOOM(T-1.2))])
+CAM0=curve([(0,0),(.6,6),(1.2,40),(1.8,160),(2.4,400),(3.0,730),(3.6,1080),(4.2,1440),(4.7,1700),(5.2,1795),(A2.OFF,1797),(A2.OFF+.4,2040),(A2.LEGS+.05,2480),(A2.LEGS+.45,2745),(A2.BUMP-.05,2830),(A2.LEAVE,2838),(A2.LEAVE+.33,2950),(A2.LEAVE+.67,3480),(A2.REST,3850),(A2.FLAT+.1,3850),(A2.KNEEL,3936),(A2.PAN,3936),(A2.PAN2,3534),(A2.LEAP,3532),(A2.TADA,3430),(A2.CLOSE,3430),(IN_,3513),(A2.CAMOUT,3513),(OUT2,3570),(T-1.2,WX-zonec.WOOD(T-1.2)/ZOOM(T-1.2))])
 def CAM(t): return CAM0(t) if t<T-1.2 else WX-zonec.WOOD(min(t,T-.0417))/ZOOM(t)
 def cam(t): return CAM(t)
 Y_FACE=6.                                          # what stands in the middle of the close view: x 3596, y 6, on him

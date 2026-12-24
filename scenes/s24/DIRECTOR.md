@@ -22,3 +22,5 @@ The quietest picture of the film.
 | 5 to 8 | The light sinks to blue, in poses, very evenly. One window of the cottage lights up warm; then, far off on the hill, a second, a third; a thread of smoke stands over the roof. The snow goes on. Branches and roof grow white at their upper edges. Long rest: at least 1.5 s with nothing but snow. |
 The boat on the far water may keep its lantern. The leaves on the oak: one falls.
 **What shines:** the window. After it comes, by a hard cut, the spring valley of s02 in full sun.
+
+**Director, 13:40: longest length 11 s.** Clear is not slow (docs/ACTING.md, rule 11).

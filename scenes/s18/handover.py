@@ -12,6 +12,13 @@ def grab(S):
     o=(S._out,S.w,S.h); S._out=S._gl.framebuffer([S._gl.texture((S.RW,S.RH),3)]); S.w,S.h=S.RW,S.RH
     try: return S.finish().copy()
     finally: S._out.release(); S._out,S.w,S.h=o
+class Tall:
+    """kit/outsider.py counts in halves of a 1080 high stage; this stage is 2320 high, so the gem in the initial was drawn off the page"""
+    def __init__(s,S): s.S=S
+    def project(s,*a): x,y=s.S.project(*a)[:2]; return x*1080/H,y*1080/H
+    def __getattr__(s,k): return getattr(s.S,k)
+def tall(m):
+    o=m.outsider; m.outsider=lambda S,*a,**k:o(Tall(S),*a,**k)
 def valleys(ss,ts):
     S=Stage(ss=ss,w=1920,h=1080); S.v2=X.VA.setup(S); X.HE.setup(S); o=[]
     for t in ts: S.begin(t); X.cleanpool(S); X.HE.picture(S,999.,t); S.post.update(**OFF); o.append(grab(S))
@@ -20,7 +27,7 @@ def render(mode):
     D='out/handover/'; jobs=[]; ex=ThreadPoolExecutor(4); os.makedirs(D+'page_alive',exist_ok=True)
     if mode=='still': ts=[X.DUR]*2; k=4000/W; V=valleys(1.5,[X.OLD])*2
     else: ts=[X.DUR+i/8. for i in range(32)]; k=.8; V=valleys(1,[t-X.DUR+X.OLD for t in ts])
-    S=Stage(ss=k,w=W,h=H); X.setup(S); S.v2=None; old=X.valley
+    S=Stage(ss=k,w=W,h=H); X.setup(S); S.v2=None; [tall(m) for m in {id(m):m for m in (X.V1,X.MG,X.HE,X.PC)}.values()]; old=X.valley
     for i,(t,v) in enumerate(zip(ts,V)):
         S.begin(t,(.83,.77,.65)); vt=S._gl.texture((v.shape[1],v.shape[0]),3,np.ascontiguousarray(v[::-1]).tobytes(),alignment=1); X.valley=lambda S,t,p,c,pv,poet=None:(X.pagecam(S),S.layer_sprite(vt,0,0,w=1920))
         X.fullpage(S,t,margin=(mode=='still' and i==0)); S.post.update(**OFF); f=grab(S); vt.release(); p=D+(('page_full.png','page_full_clean.png')[i] if mode=='still' else f'page_alive/{i:02d}.png'); jobs.append(ex.submit(lambda f=f,p=p:Image.fromarray(f).save(p,compress_level=3)))

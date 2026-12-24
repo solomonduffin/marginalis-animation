@@ -14,3 +14,5 @@
 | 23 to 26.5 | Close: his face falls. ONE hurt face, dead still, 1.5 s. Then one slow turn of the head to the Marotte, held 1 s; she looks back at him. |
 | 26.5 to 29 | He turns his back on them and walks off, bent, slow, into the wood. The trunk closes the picture. |
 Keep: the plank joke, the held pose with the book going up, the bent walk into the dark. Gone: all quick looks between 0:23 and 0:25 of the old film.
+
+**Director, 13:40: longest length 31 s.** Clear is not slow (docs/ACTING.md, rule 11).

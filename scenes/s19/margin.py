@@ -4,21 +4,21 @@ import math,sys,os
 import numpy as np
 sys.path.insert(0,'scenes/t_drolleries')
 from kit import *
-from kit.page import page,hole,rays,leaves,names,_ribbons,resample,A as PA
+from kit.page import page,hole,leaves,names,_ribbons,resample,A as PA
 from kit.outsider import outsider
 from kit.puppet import mat
+from kit.acting import beats
 from kit.hands import fists          # his new closed hands: put on once, here; scene 18 must not do it again to this puppet
 import moves as dm
-GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
-HARE=4.125,4.375,5.125; OFF=4.125                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
-PUFF=3.625                                           # .25 s after the snail has covered it: the smoke of the last light (eleven drawings, puff.py); snail and stitches stay in the picture (the director, 06:23)
-FLARE=0.                                             # the violet beams are out (the director, 05:25): small cut-paper gold rays in both scenes; s18 takes them over with its next render. FLARE=1: the beams of old up to t=0, gone by .5
-def pink(t): return FLARE*(1-smooth(max(0.,min(1.,t/.5))))
+GO=.375; SIT=2.375; SLIDES=4; DARK=2.875; REST=3.0          # version 2: the snail sets off, arrives and sits down, the last light is out, the Fool lays the brush in his lap
+PAINT=[dict(t=0,pose=dict(root=8,torso=0,head=6,armL=72,foreL=43)),dict(t=.125,pose=dict(root=8,torso=5,head=6,armL=59,foreL=23),mv=1),dict(t=.5,pose=dict(root=4,torso=-3,head=3,armL=58,foreL=92),mv=3),dict(t=REST,pose=dict(root=4,torso=-3,head=7,armL=16,foreL=24),mv=3)]
+OFF=3.5                    # the snail goes on its way, off the page (gone from it at 5.4)
+PR=24.                       # radius of the last pinhole (page units). Its light is the light of the tear: 36 drawings made from kit/tear.py itself (pinbake.py), no gold, no rays, no smoke
 TB=(330.,950.,620.,1290.)                            # the box of the snail's trail on the page
 TRAIL=[(386,1002),(410,1032),(438,1072),(464,1120),(486,1172),(504,1220),(518,1262),(530,1300)]          # the way of the snail: from where it sat to the foot of the page
 LIP=1240.; ROUND=200.          # the edge of the leaf, and how round it goes over it (page units)
-WAY=[(4.125,0.),(4.25,10.),(4.375,24.),(4.5,42.),(4.625,64.),(4.75,92.),(4.875,122.),(5.,150.),(5.125,176.),(5.25,200.),(5.375,216.),(5.5,222.),(5.625,250.),(5.75,322.),(5.875,436.),(6.,580.),(6.125,760.)]          # how far: slow, over the lip, a moment on the edge, then its own weight takes it
-TURN=[(4.125,10.),(4.25,22.),(4.375,34.),(4.5,45.),(4.625,54.),(4.75,60.),(5.,66.),(5.5,70.),(5.75,74.)]
+WAY=[(OFF+.125*i,float(w)) for i,w in enumerate((0,12,30,54,84,118,150,180,204,218,222,226,262,350,480,620,760))]          # how far: slow, over the lip, a moment on the edge, then its own weight takes it
+TURN=[(OFF+a,b) for a,b in((0.,10.),(.125,22.),(.25,34.),(.375,45.),(.5,54.),(.625,60.),(.875,66.),(1.375,70.),(1.625,74.))]
 def trail(n=200):
     """u 0..1 and points: from the last pinhole over the foot of the page and off its edge"""
     P=np.array(TRAIL,float); q=[P[0]*2-P[1],*P,P[-1]*2-P[-2]]; o=[]
@@ -49,9 +49,10 @@ vec4 image(vec2 p){ vec2 P=C.xy+vec2(p.x,-p.y)*540./C.z; float wob=3.*sin(P.x*.0
  // its shadow on the foot of the book and the wood
  float sh=textureLod(SN,toS(Q+vec2(-44.,-34.)),4.4).a*.80*smoothstep(-4.,24.,y)*(1.-k); float A=al+sh*(1.-al); return vec4(o*al/max(A,.001),A); }
 """
+PINN,PINR=36,120.          # pinbake.py: how many drawings (the first is t=-.75), radius in their pixels
 class Margin:
     def __init__(s,S):
-        s.S=S; s.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png'); s.ray=[S.tex(f'assets/cut/s19/ray{i}.png') for i in range(3)]
+        s.S=S; s.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png')
         r=np.random.default_rng(5); q=names('leaf'); b=names('berry')+names('bud'); f=names('flower'); s.rows=[]
         for i,x in enumerate(np.linspace(-830,790,15)):
             up=i%2==0; y=float(by(x)); x+=r.uniform(-30,30)
@@ -76,23 +77,18 @@ class Margin:
         if veil>0: X=np.linspace(-880,870,150); P=np.stack([X,by(X)],1); u=np.linspace(0,1,150); w=15*np.clip(np.minimum(u,1-u)/.10,.12,1)**.7; _ribbons(S,PA+'stem_green.png',[(P,w,0.)],1.); leaves(S,s.rows,shadow=.25,off=(3,6),glint=.3)
         else: leaves(S,[q for q in s.rows if -640<q[1]<330 and q[3]>0],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
-        # ---- light from the last pinhole, and the snail that sits on it
-        lk=light*pick(p,[(0,1.),(SIT+.125,.75),(SIT+.25,.5),(SIT+.375,.22),(DARK,0.)]); 
-        k_=pink(t)
-        if p<OFF: s.rays(p,lk*(1-k_)); hole(S,HX,HY,15,t,.12,light=(1.-.07*k_,.86+.03*k_,.55+.45*k_) if lk>.05 else None,seed=3,power=max(.05,lk*(.35+.65*k_)))
+        # ---- the last pinhole of the tear, and the snail that sits down on it
+        lk=light*pick(p,[(0,1.),(SIT+.125,.75),(SIT+.25,.5),(SIT+.375,.22),(DARK,0.)]); s.lk=lk
+        if p<OFF: s.pin(p,t,lk)
         else: s.trail(p,t)
-        s.lk=lk; i=int(round((p-PUFF)*8))
-        if 0<=i<11: S.sprite(f'assets/cut/s19/puff{i}.png',HX+32,HY-14,h=860/1.6,anchor=(.25,.98),shadow=.20,shadow_off=(3,5),shadow_blur=7)          # the light is out: its smoke curls up from behind the snail
         if p<OFF: s._snail(p,t)
         elif p<OFF+2.: g=s._layer(p,t,1.); c=S.cam; S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),LIP=LIP))          # the paper snail ends at the edge of the leaf; the rest is drawn by cross()
         s._fool(p,t); return lk
-    def rays(s,p,lk):
-        """cut-paper gold round the last pinhole: ten leaves, long and short, that twitch from pose to pose and go in when the light is squeezed out"""
-        i=int(round(p*8))
-        for j in range(11):
-            a=-172+j*34.5+5*math.sin(j*2.7)+2.5*math.sin(i*1.9+j*2.1); L=(74 if j%2 else 112)*(1+.10*math.sin(i*2.3+j*1.7))*min(1.,lk*1.05); r=math.radians(a)
-            if L<14 or lk<.05: continue
-            s.S.sprite(s.ray[j%3],HX+19*math.cos(r),HY+19*math.sin(r),h=L,rot=a+90,anchor=(.5,.97),shadow=.32,shadow_off=(2,4),shadow_blur=4,glint=.7,bright=1.12)
+    def pin(s,p,t,lk):
+        """the light of the tear, small: torn skin, violet and blue tongues, and its colour on the skin round it"""
+        if lk<.02: return
+        S=s.S; k=smooth(min(1.,lk*1.6)); S.points([(HX,HY)],[330],(.44,.24,.98,.34*lk)); S.points([(HX,HY)],[150],(.40,.20,1.,.42*lk)); S.sprite(s._pin(p),HX,HY,scale=PR/PINR*(.35+.65*k),shadow=.30*k,shadow_off=(2,4),shadow_blur=4)
+    def _pin(s,p,k=''): return f'assets/cut/s19/pin{k}{max(0,min(PINN-1,int(round((p+.75)*8)))):02d}.png'
     def trail(s,p,t):
         """where the snail sat: a thin shining trail over the foot of the page and off its edge"""
         S=s.S; x0,y0,x1,y1=TB; w=float(np.interp(p,*zip(*WAY))); u,P=trail(120); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); v=1. if w>=L else (float(np.interp(w/L,u,P[:,1]))-y0)/(y1-y0)          # only where it has been
@@ -109,36 +105,30 @@ class Margin:
         if not hasattr(s,'_own'): s._own=S._fbo()          # a layer of its own: the shared ones keep small copies of older pictures
         prev=S._cur; S._cur=s._own; s._own.use(); S._gl.clear(0,0,0,0); s._snail(p,t,sh=sh); S._cur=prev; prev.use(); g=s._own.color_attachments[0]; g.build_mipmaps(); g.filter=(9987,9729); return g
     def snailx(s,p):
-        x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=5; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
+        x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=SLIDES; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
     def _snail(s,p,t,only=False,sh=1.):
-        S=s.S; x=s.snailx(p); H=208; mv=GO<=p<SIT; rate=5/(SIT-GO)
+        S=s.S; x=s.snailx(p); H=208; mv=GO<=p<SIT; rate=SLIDES/(SIT-GO)
         pose=dm.snail_crawl(p-GO,rate) if mv else dict(neck=(2*math.sin(p*1.7),0,0),eyeL=6*math.sin(p*2.1),eyeR=-5*math.sin(p*1.6+1),feelL=10*math.sin(p*3),feelR=-9*math.sin(p*2.6))
         if p>=SIT: k=pick(p,[(0,0.),(SIT+.125,-.35),(SIT+.25,.5),(SIT+.375,1.),(DARK,.75),(DARK+.25,.45)]); pose=dict(shell=(0,0,46*max(0,k)),foot=(0,0,0,1.02+.03*k,1-.10*k),neck=(-4*k,0,20*max(0,k)),eyeL=-8*k,eyeR=9*k)
-        face=pick(p,[(0,'happy'),(GO,'calm'),(2.4,'blink'),(2.525,'calm'),(SIT+.25,'asleep'),(DARK+.25,'us'),(DARK+.75,'happy')])
+        face=pick(p,[(0,'happy'),(GO,'calm'),(SIT+.125,'asleep')])
         y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40*sh,shadow_off=(4,7),shadow_blur=9,rim=.35*sh)
         if p>=OFF:          # its work is done: it turns, crawls to the foot of the page and over the edge, out of the book (cross())
             w=float(np.interp(p,*zip(*WAY))); u,P=trail(200); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); x,y=[float(np.interp(min(w/L,1.),u,P[:,i])) for i in(0,1)]; x-=20*min(1.,w/80); y+=18*(1-min(1.,w/80)); d_=max(0.,w-L); x+=.32*d_; y+=.947*d_; rt=float(np.interp(p,*zip(*TURN)))
-            q=p-OFF; pose=dm.snail_crawl(q,2.); tee=5.3<p<5.6; pose=dict(pose,eyeL=pick(p,[(0,pose['eyeL']),(5.375,-16),(5.625,10)]),eyeR=pick(p,[(0,pose['eyeR']),(5.375,17),(5.625,-10)])); face=pick(p,[(0,'happy'),(4.875,'calm'),(5.25,'shock'),(5.5,'us'),(5.75,'shock')])
-        if GO<=p<SIT or OFF<=p<5.4: a['parts_fx']=dict(foot=dict(wave=(16.,430.,-p*2*math.pi*(rate if p<SIT else 2.),0),wave_pin='top'))          # the foot ripples
+            q=p-OFF; pose=dm.snail_crawl(q,2.); pose=dict(pose,eyeL=pick(q,[(0,pose['eyeL']),(1.,-16),(1.5,10)]),eyeR=pick(q,[(0,pose['eyeR']),(1.,17),(1.5,-10)])); face='us' if q>=1. else 'calm'
+        if GO<=p<SIT or OFF<=p<OFF+1.25: a['parts_fx']=dict(foot=dict(wave=(16.,430.,-p*2*math.pi*(rate if p<SIT else 2.),0),wave_pin='top'))          # the foot ripples
         M=s.snail.draw(x,y,H,t=t,pose=pose,face=face,flip=True,seed=1,rot=rt,**a)
         n=pick(p,[(0,5),(.375,6)]); SP=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
         for i in range(min(n,len(SP))): q=SP[i]; S.sprite_m(s.dab[i%4],M['shell']@mat(q[0],q[1],i*47,.62,.62,130,130),opacity=.96)
         s.M=M; s.sp=SP; return M
     def _fool(s,p,t):
-        S=s.S; H=510; a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); go=p>=GO
-        # dab: draw back, touch, back. After the snail has left, one more dab at nothing, and a look at the brush
-        TC=[(5,59,23),(11,32,44),(9,40,38)]; to,AL,FL=3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)
-        for q,c in zip((.375,1.375,2.0),TC):
-            if q-.375<=p<q: to,AL,FL=c[0]-5,c[1]+13,c[2]+20
-            elif q<=p<q+.25: to,AL,FL=c
-        sw=math.sin(p*2.6); arm=pick(p,[(0,None),(2.25,'look'),(3.,'rest'),(DARK+.125,'ease'),(HARE[1]+.125,'half'),(HARE[1]+.25,'up'),(US-.125,'sink'),(US+.125,'low'),(US+.25,'over'),(US+.375,'lap')])
-        if arm: to,AL,FL=dict(look=(-3,58,92),rest=(-3,24,60),ease=(1,34,52),half=(-4,64,60),up=(-7,104-5*math.sin(p*12),50),sink=(1,66,58),low=(3,40,48),over=(-1,11,14),lap=(-3,16+1.2*math.sin(p*1.6),24))[arm]
-        pose=dict(root=(8 if arm is None else 4,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(2.25,-2),(2.5,8),(3.,3),(DARK+.125,4),(HARE[1],-6),(HARE[1]+.125,-11),(US,-9),(US+.125,-13)])+(2*math.sin(p*1.9) if p<US else .8*math.sin(p*1.6)),0,0),crest=(pick(p,[(0,0),(1.625,-14),(2.,-4),(3.,4),(DARK,-16),(DARK+.375,0),(HARE[1],-12),(US,8),(US+.25,3)]),0,0))
-        pose=add(pose,dangle(t,.8)); face=pick(p,[(0,'concentrate'),(2.125,'curious'),(2.375,'shock'),(2.75,'happy'),(3.25,'wonder'),(DARK+.125,'happy'),(HARE[1],'hare'),(US,'us'),(US+.75,'blink'),(US+.875,'us'),(US+2.5,'blink'),(US+2.625,'us')]); sw={}
-        if face=='hare': face,sw='delight',dict(eyes='right',brows='up')          # the figure is mirrored: to screen left
-        if face=='us': face,sw='happy',dict(eyes='fwd',brows='calm',mouth='smile')
+        """he is content. Three pictures: he paints the shell; the brush stays in the air while the snail goes; when the light is out he lays the brush in his lap and sits"""
+        S=s.S; H=510; a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); q=.25 if p>=.5 else 1.; sw=math.sin(p*2.6)*q          # his feet swing while he paints; in the holds they nearly stand still
+        if p<=0: to,AL,FL=(3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)) if p<0 else (0,72,43); rt,hd=8,6+2*math.sin(p*1.9)
+        else: o=beats(t,PAINT,soft=0)['pose']; to,AL,FL,rt,hd=[o[k] for k in('torso','armL','foreL','root','head')]; hd+=.8*math.sin(p*1.6)
+        pose=dict(root=(rt,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*q*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(hd,0,0),crest=(pick(p,[(0,0),(.5,-6),(REST,3)]),0,0))
+        pose=add(pose,dangle(t,.8)); face='calm' if p>0 else 'concentrate'; sw=dict(eyes='closed') if p in(1.75,4.25) else {}
         M=s.fool.solve(0,0,H,pose,True,0,1.,1.,11,t); hx,hy=s.fool.point(M,'hips',390,455); x0=-505.; y0=float(by(x0))-2
-        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(pick(p,[(0,6),(1.75,14),(2.875,8),(DARK,-6),(DARK+.4,8)]),0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face=pick(p,[(0,'happy'),(1.0,'blink'),(1.125,'happy'),(1.75,'curious'),(2.375,'laugh'),(3.,'happy'),(3.375,'wonder'),(DARK+.125,'delight'),(DARK+.625,'happy'),(US+.5,'blink'),(US+.625,'happy')]),flip=True,seed=12,**a)
+        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(6,0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face='blink' if p in(1.25,4.75) else 'happy',flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap=sw,flip=True,seed=11,**a)
         hx,hy=s.fool.parts['handL']['at']; S.sprite_m(s.brush,M['foreL']@mat(hx,hy,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
         if 'handL' in M: S.sprite_m(os.path.join(s.fool.dir,s.fool.parts['handL']['img']),M['handL'],edge=.62,shadow=0)          # the fingers lie over the brush
@@ -149,8 +139,6 @@ class Margin:
         if lk>.02:
             with S.group(keep=True) as g: s._snail(step(t),t)
             with S.group(mask=g['tex'],invert=True,blend='add'):
-                fl=1+.06*math.sin(t*7)+.04*math.sin(t*11.3); o=lk*k*pink(t); g=lk*k*(1-pink(t))
-                if o>.01: rays(S,HX,HY,15,k=.55*o*fl); S.points([(HX,HY)],[330*fl],(.62,.50,1.,.34*o)); S.points([(HX,HY)],[92*fl],(.90,.84,1.,.85*o)); S.points([(HX,HY)],[34],(1.6,1.5,1.9,1.*o))
-                S.points([(HX,HY)],[190*fl],(1.,.62,.24,.22*g)); S.points([(HX,HY)],[58*fl],(1.,.84,.52,.60*g)); S.points([(HX,HY)],[26],(1.5,1.35,1.05,.9*g))          # a small warm glint, no beams; the gold leaves in rays() do the shining
-            if o>.01: S.points([(HX,HY-20)],[560*fl],(.42,.30,.95,.13*o),blend='add')
-        c=smooth(max(0.,min(1.,(t-.9)/1.5))); outsider(S,t+3.,IX,IY,56,open=1.-.45*c,opacity=(1.-.62*c)*k)          # it calms down and turns on, small, in its window: here the snail and the Fool act
+                # u: the snail covers it: what is left presses out from under its foot, then goes out in four steps
+                o=lk*k*(1+.05*math.sin(t*3.1)); S.sprite(s._pin(step(t),'f'),HX,HY,scale=PR/PINR*(.35+.65*smooth(min(1.,lk*1.6))),opacity=.55*o); u=smooth(max(0.,min(1.,(t-1.7)/.6))); S.points([(HX,HY+26*u)],[230+230*u],(.42,.20,1.,(.20+.36*u)*o)); S.points([(HX,HY)],[80],(.55,.36,1.,.34*o))
+        c=smooth(max(0.,min(1.,(t-.2)/1.3))); outsider(S,t+3.,IX,IY,56,open=1.-.45*c,opacity=(1.-.62*c)*k)          # it calms down and turns on, small, in its window: here the snail and the Fool act

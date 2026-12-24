@@ -1,45 +1,30 @@
-# s11 THE TOWN BESIEGED, VERSION 2 (24 December, 13:05). 20.5 s, 492 frames
-What came out of the tear, and his second try to shut it: he stops the hole with the sun, and so makes the night. Version 1 (16.5 s): `scenes/s11/v1/scene.py`, its video and pictures in out/versions/critique1_before/. Everything below the line "VERSION 1" is history: its times no longer hold.
+# s11 THE TOWN BESIEGED, VERSION 3 (24 December, critique 1, round 1). 21.0 s, 504 frames (the director's longest length)
+What came out of the tear, and his second try to shut it: he stops the hole with the sun, and so makes the night. Version 2 (20.5 s): out/versions/s11_c1r1/. Version 1: `scenes/s11/v1/`. Below the line "VERSION 1" is history: its times no longer hold.
 
 ## What happens (seconds of the scene)
-- **0.00-1.60** The shell of s10 slides off to the left (spiral centre at x=-1400*t, unchanged). From 0.9 one sees the town under **the tear of s10** (kit/tear.py, r=110): out of it devils fall slowly, head over heels, one behind the other, behind the roofs. He stands small beside it on his tower, robe and crown, `worry`, his open hand held out against it. All the eyes of the town look at the tear. Camera still until 2.0.
-- 2.0-2.6 the camera goes down to the man in the red hat; tear and tower leave the picture. 2.375-2.75 the horn rabbit fills his cheeks.
-- **2.75 the horn.** The man's hat flies off, 2.875, 3.0, 3.125 those of the three women on the wall: the four hats have wings and fly away as red birds (gone by about 4.0). Everybody stares, 0.75 s. **3.5** the man laughs, hands on his belly, 3.625 the women.
-- 4.125-4.7 the camera goes up the wall. 5.1-5.5 the four defenders throw flowers, 5.6-6.0 they land on the snail, who likes it (from 5.625). 6.0 the straw hat in the hand, 6.25 thrown, **6.5 it hangs on the snail's eye**; the snail looks at us; held to 7.0.
-- 7.0-7.6 pan behind the near tree. **7.625-8.0** the panel turns: the devil's true likeness. 8.0 shock, held 0.75 s, 8.75 insulted, 9.0 he snatches the brush, 9.375-10.1 he paints behind the panel, **10.125-10.5** it turns: she, with his horns and teeth. She is delighted; held to 11.5.
-- **11.50-19.125 HE, close; one shot, the camera stands still.** From left to right: the tear, above it the sun (just as big), he.
-  - 11.50 `worry`, he looks at the hole. A pale devil slides out of it and falls (gone 12.7), 12.4-12.75 a green one climbs up in it and stays.
-  - 12.75 `worry`, he looks up at the sun.
-  - 13.75 `concentrate` (own eyes, tongue between the lips): 13.875 the Compass comes up, 14.0 open below the sun, **14.25 it shuts on the sun**: its rays go out, it is shocked. Held 0.5 s.
-  - **14.75-16.0 he swings the sun down across the sky**, like the hand of a clock round his fist. **16.125 it is in**, the torn edge lies over it; until 16.375 the light behind goes out. The green devil is shut in. Held.
-  - 16.625 he takes the Compass away. **16.75 `happy`, 1.1 s.**
-  - **17.50 the sun turns red from its edge** (he does not see it yet), 17.875 `shock`, 1.25 s, the open hand up; 17.75-18.75 the whole sky turns red; the eyes in the houses glow.
-- **19.125 wide, the old last picture**, camera still. The red sun sticks in the tear. **19.50 it drops out** (it did not hold: the violet light is back), grows, sinks behind him and his tower, 20.0 it is at its old place behind the roofs. 19.94-20.42 the eyes in the windows go out in six groups. Birds from 19.2.
+- **0.00-1.55** The shell of s10 slides off to the left (spiral centre at x=-1400*t, unchanged). The town under **the tear**; beside it the day's sun, then he on his tower, larger than before, `worry`, his open hand held out against it. Two devils fall out of the tear (0.1, 0.8), down behind the roofs. The camera stands still until 1.875.
+- **1.5-2.5 the horn rabbit falls out of the tear**, head over heels; the camera follows him down. **2.5 he lands** beside the man in the red hat (dust). 2.75 he fills his cheeks.
+- **3.125 the horn.** The man's hat lifts off, 3.5 it opens two wings and flies up as a red bird, alone. He stares, 1.1 s. **3.75** the hats of the three women follow, together. **4.25** he laughs, hands on his belly, the women too. From here on the tear stays in the sky of every picture.
+- 4.875-5.375 the camera goes up the wall, the women go down behind it. The snail comes up to the tower; a soldier trembles, a man in yellow is angry. **5.25 he holds up his boot**, 5.875 throws it, **6.375 it hangs on the eye of the snail**; the snail looks at us, the men stare; held to 6.875.
+- 6.875-7.375 pan, nothing in front. **7.25-7.625** the panel turns: the devil's true likeness. 7.625 shock, 8.375 insulted, **8.875 he reaches for the brush, 9.0-9.25 both have it**, 9.25 it is his, 9.5-9.875 the panel turns away, 9.875-10.125 he paints, **10.125-10.5** it turns: she, with his horns and teeth. He is pleased, she is shocked (mouth open, leaning back), held to 11.25.
+- **11.25-19.125 HE, close, on the battlement of his tower; one shot, the camera stands still.**
+  - 11.25 `worry`, he looks at the hole; a pale devil falls out of it, a green one climbs up in it and stays. 12.25 he looks up at the sun. **13.0 the idea**: head and brows go up, mouth open, the cock's head rises, eyes on the sun; 0.9 s.
+  - 13.875 `concentrate`: the Compass comes up, **14.25 it shuts on the rim of the sun**, whose rays draw in; it is shocked. Held. **14.625-15.75 he swings it down.** **15.75 it is in.** 15.75-16.25 the light and its glow on the sky go out, the Compass still on it.
+  - 16.25 he takes the Compass to him: `happy`, 1.0 s. **16.875 the sun reddens from its edge.** 17.25 `shock`, held to the end of the shot, 1.9 s. 17.0-18.0 the sky turns red. **17.875, 18.0 the windows shut their eyes**, house by house.
+  - **18.125-18.9 the red sun slips out of the hole and falls straight down behind the roofs.** 18.25-18.75 the violet light is back, 18.5-18.9 the green devil climbs up again.
+- **19.125-21.0 wide, night.** The tear open above, straight below it the big red sun, sinking its last bit until 20.1; he to the right on his tower, his open hand up. Birds. 19.9-20.65 the eyes in the windows go out in six groups. Held.
 
-His faces, tools/acting.py: worry (small) | worry, eyes to the hole 1.25 | worry, eyes to the sun 1.0 | concentrate 3.0 | happy 1.12 | shock 1.25 | in the last wide picture he is 170 px high and keeps the old face `sad`, because the frame belongs to s12, too. PASS.
+## Changed after the stranger
+The tear is in the sky of all three gags; the rabbit comes out of it; the flowers and the straw hat are now one boot; no paint on her face; no post in the pan; the Compass' arc ends at both legs, its points hold the rim; his whole arm is seen; the town goes on behind him; a battlement; the last picture has one state from its first frame (no pop), without the hunters, the Marotte, the fallen statue and the heap, which were never in this scene. A longer cut (28 s) was timed first and thrown out when the length was fixed at 21 s: all three gags stay, his part has 7.9 s.
 
-## Taken out
-The falling golden statue, the hunters' procession and the Marotte before the last picture; the order to the town ("look at me") and its shutting eyes; the gold eyes, the grin; the rabbit's hop, the second volley of flowers, two of the three thrown hats.
+## The last frame has CHANGED (contract with s12)
+Same red sun (sun.png, (0,-60), w=456) and roofs. New: the shared tear (kit/tear.py `small`, (-70,-404) at depth 3000), his tower to the right of it, rabbit and man on the grass, two men on the round tower, a boot on the snail's eye. s12 takes the last frame from this video by itself, but must be rendered once more.
 
 ## Sound, exact times
-0.00-1.55 the heavy wet slide, left, going on from s10 · from 0.9 the hum of the tear, far; thin falling wails (a new one begins at 0.03 and 0.88), soft thuds behind the roofs at about 1.6 and 2.4 · 2.375-2.75 a deep breath in through the nose · **2.75 the horn, one rude blast to 3.4 · 2.75, 2.875, 3.0, 3.125 four hats pop off, then wings, flying off to 4.0** · 3.5-4.5 the man's belly laugh, 3.625 three women with him · 4.125-4.7 soft whoosh upwards · 5.125, 5.25, 5.375, 5.5 four small battle cries with a swish · 5.625-6.0 soft pats of flowers · 6.25 whoosh of the hat, **6.5 "pock" on the eye, then silence** · 7.0-7.6 whoosh of the pan, tree at 7.3 · 7.625-8.0 wood turning, 8.0 gasp, 8.75 growl, 9.0-9.375 scuffle over the brush, 9.125-9.5 wood turning · 9.4-10.1 mad scrubbing, splashes · 10.125-10.5 wood turning, **10.5 little bell "ting"**, her happy hum to 11.4 · **11.5 the hum of the tear, near and strong**; 11.5-12.5 one wail, falling; 12.4 a low snuffling (the green one) · 13.875 metal rises, 14.0 the legs open, **14.25 the Compass snaps shut on the sun, a tiny squeak** · **14.75-16.0 one long heavy drag down, right to left** · **16.125 a cork: "plop"; 16.125-16.375 the hum of the tear dies: silence** · 16.625 metal taken away · 16.75 one relieved breath, almost a laugh · **17.5 a crackle like paper on embers, rising · 17.875 he gasps · 17.9-19.1 a deep gong swells** · 19.2 wings · **19.5 the sun drops out: the hum of the tear is back at once** · 19.5-20.0 a deep slide downwards · 19.94, 20.02, 20.10, 20.17, 20.25, 20.33 six soft claps, each quieter (the eyes) · then only the low note, the hum, far wings into s12
-
-## For the neighbours
-- IN from s10: nothing has changed (same shell file, centre at (0,0) at t=0, 1400 px/s to the left).
-- OUT to s12: same picture as before: same sun, roofs, figures. Small differences: the flames inside the small tear stand at another moment, two of the fallen flowers. The small tear of this last picture is still the OLD drawing (`tear_old.py`, a copy of scenes/s10/world.py of 12:36, so that nothing done to s10 can change it): the order was to leave the frame as it is. All other tears here are kit/tear.py. out/handover/s11_tail/ (the next 18 frames) is made anew from this version.
-
-## Decisions nobody could be asked about
-- The brief does not say how the sun gets from the hole to the horizon: it drops out, red-hot. That also explains why the tear is open in s12.
-- The eyes in the windows glow in the close shot and go out in the wide one, where one sees the whole town.
-- In the first picture tear and tower are larger and nearer than in the last one.
-
-## Weak spots
-- The falling devils are small (about 230 px long) and seen for about 1.3 s, because the shell needs its 1.6 s first.
-- The painter's part is still the quickest: six events in 3.9 s.
-- In the last picture the sun grows to four times its size while it falls.
+0.00-1.55 the heavy wet slide, left, going on from s10 · from 0.9 the hum of the tear, far, under everything to 11.25 · 0.1 and 0.8 thin falling wails, soft thuds behind the roofs at 1.9 and 2.6 · 1.5 a squeal, falling, **2.5 thump on the grass** · 2.75-3.125 a deep breath in · **3.125 the horn, one rude blast to 3.8** · 3.125 a hat pops off, 3.5 wings, one pair · **3.75 three hats at once, wings, all flying off to 5.0** · 4.25-5.0 the man's belly laugh, three women with him · 4.875-5.375 soft whoosh upwards · 5.25 a grunt · 5.875 whoosh of the boot, **6.375 "pock" on the eye, then silence** · 6.875-7.375 whoosh of the pan · 7.25-7.625 wood turning, 7.625 gasp, 8.375 growl · 9.0-9.25 tugging at the brush, 9.25 snatch · 9.5-9.875 wood turning · 9.9-10.2 mad scrubbing, splashes · 10.125-10.5 wood turning, **10.5 little bell "ting", her gasp**, his chuckle · **11.25 the hum of the tear, near and strong**; 11.25-12.8 one wail, falling; 11.8 a low snuffling (the green one) · 13.0 a small "ah!" · 13.875 metal rises, **14.25 the Compass snaps shut on the sun, a tiny squeak** · **14.625-15.75 one long heavy drag down, right to left** · **15.75 a cork: "plop"; 15.75-16.25 the hum of the tear dies: silence** · 16.25 metal taken away, one relieved breath, almost a laugh · **16.875 a crackle like paper on embers**, 17.25 his breath stops, 17.0-18.0 a deep note sinks · 17.875, 18.0 small wooden shutters, two and two · **18.125 a wet slip, 18.125-18.9 something huge falls, 18.9 a dull boom behind the roofs** · 18.25-18.75 the hum of the tear comes back · 19.125 night, wind · 19.2 birds put up · 19.9-20.65 six groups of soft shutters, far
 
 ## Files
-scene.py; tear_old.py; scenes/s11/v1/ (version 1). Clocks: `N` the scene's second, `TN` maps it to the clock of the gags, `RN` to the clock of version 1 (after the last cut simply four seconds less).
+scene.py; bake_c1.py (boot, her shocked face, the leg without its arc, the battlement, h_middle_c); v1/ and tear_old.py are history. The close shot counts in poses after N0: `CUP CSH CSW CIN CAW CRED CSK CSE CDR`.
 
 ---
 # VERSION 1 (history; the times below no longer hold)

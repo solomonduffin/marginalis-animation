@@ -13,3 +13,5 @@
 | 17 to 22 | One bell. The cock's head lifts. Bell. She hops in, in colour, falls flat once, gets up. He opens his arms. No back and forth. |
 | 22 to 28 | The hug, the colour. (The best moment of the film: keep it whole.) |
 | 28 to 32 | Behind them claws and paws come over the torn edge, small faces, lit violet from below: frightened, not frightening. He sees them. Last frame. |
+
+**Director, 13:40: longest length 33.25 s.** Clear is not slow (docs/ACTING.md, rule 11).

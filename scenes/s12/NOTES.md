@@ -1,33 +1,43 @@
-# s12 THE TEN THOUSAND FORMS: VERSION 2 (24 December, after Solomon's critique). 28.5 s, 684 frames
-**Story.** The strangers of the whole world climb out of the tear. They are curious; he is afraid of them and wants them gone. He shuts his eyes and draws his circle, and they turn to blank paper. He touches the one who had smiled at him: paper. Behind him something comes up that he cannot send away.
-**His faces, and no others:** `worry` 0 to 11.0 | eyes shut tight 11.0 to 14.375 | `shock` to 15.5 | `sad` to 18.25 | `wonder` to 25.375 | `shock` (falling) to the end. `tools/acting.py s12`: PASS, 7 faces.
+# s12 THE TEN THOUSAND FORMS: VERSION 3 (24 December, repairs after a stranger watched it). 35.0 s, 840 frames
+**Story.** The strangers of the whole world come out of the tear, one at a time, and look at him. He is afraid: he holds up his palm to the friendliest of them, turns his face away, shuts his eyes and draws his circle: go away! They turn to blank paper. He touches the one who had smiled at him: paper. Behind him something comes up that he cannot send away.
+**His faces, and no others:** `worry` 0 to 12.375 | eyes shut tight 12.375 to 17.25 | `shock` to 18.75 | `sad` to 20.75 | `wonder` to 30.5 | `shock` (falling) to the end.
 
 | Time | Shot | What happens |
 |---|---|---|
-| 0 to 9.0 | wide, one shot | 0.12 to 1.5 the last picture of s11 is rolled up from right to left: under it the Japanese scroll, he on his tower, the red sun, the tear. The monk with the gong comes nearer in the light (from 0.875), stands on the torn edge (1.5), steps down (2.0), stands and looks at him (2.5). 2.75 to 4.75 the camera draws back. Then one people after another, three jumps each, all out of the tear: Japan 2.875 to 4.5, Mexico 4.25 to 5.875, Persia 5.625 to 7.375, Ethiopia 7.0 to 8.5. Twelve figures, and then they stand still and look at him |
-| 9.0 to 12.0 | close, camera still | he hugs the Compass. The turtle man leans in (10.0 to 10.4) and smiles (10.5). He shuts his eyes (11.0), the arm goes out (11.25), the Compass draws a circle (11.5 to 11.75) |
-| 12.0 to 14.0 | wide | they start; the ring runs outward (12.0 to 13.5); what it passes spins once like a card and is blank. Half a second of nothing. Only the tear still burns |
-| 14.0 to 17.25 | close, the same framing | eyes still shut; he opens them (14.375); the hand goes out (15.125) and touches her cheek (15.5): she rocks like a sheet of paper; he is sad and does not move. From 16.375 the blue comes up behind him |
-| 17.25 to 22.125 | medium, then back, one shot | crown and faces come up behind him; he feels it (18.25), stands with his back to us, his face over the shoulder, looking up (18.5); from 19.25 the camera draws back, the whole Form is there at 20.75; its arms open pair by pair from 20.75 to 22.1 |
-| 22.125 to 24.625 | close | his face, looking up; the robe slides from his shoulders (22.875), hangs at his waist (23.375 to 23.75), falls (gone at 24.1) |
-| 24.625 to 26.125 | from behind | a small man in blue and tan. One step back, still looking up (25.0); a piece of the broken floor gives way under his foot (25.375); he goes over (25.625 to 26.125) |
-| 26.125 to 28.5 | `fall.py` | he falls into the starry breast, both arms round the Compass, turning over, slowly; gone at 28.05. Last frame: the stars of s13 |
+| 0 to 3.25 | wide, still | 0.3 to 1.6 the last picture of s11 is rolled up from right to left: under it the Japanese scroll, he on his tower, the red sun, the tear. The monk with the gong comes nearer in the light (1.0), stands on the torn edge (1.625), steps down (2.0), stands and looks at him (2.5) |
+| 3.25 to 9.5 | he large in front, the tear behind him, camera still | one at a time, each 1.25 s from the light to the ground, then a moment of nothing: Japan, the turtle man (3.375, lands 4.625) \| Mexico, the lord, passes behind his back to his other side with a strip of his book (4.75, 6.0) \| Persia, the elephant demon with its rocks (6.125, 7.375) \| Ethiopia, the winged head with its arch, over his head (7.5, 8.75). At 6.125 he draws in, because now there is one behind him too. All stand still and look at him to 9.5 |
+| 9.5 to 14.0 | close, camera still | the turtle man leans in (9.875 to 10.25) and smiles (10.375). He shrinks back (10.75). His open palm goes up between them: no (11.5). He turns his face away and shuts his eyes tight (12.375). The Compass goes up (12.875 to 13.25), draws a circle (13.25 to 13.5), held |
+| 14.0 to 16.75 | wide, still | the ring runs outward (14.25 to 15.75); what it passes spins once like a card and is blank. He takes his arms back to his breast (16.0), eyes still shut |
+| 16.75 to 21.75 | close, the same framing | he opens his eyes (17.25); his hand goes out (18.25) and touches the cheek (18.625): it rocks like a sheet of paper; he is sad and does not move. From 20.0 the blue comes up behind him; he feels it, turns round and looks up (20.75) |
+| 21.75 to 26.0 | the same wide picture | the blue rises before the page and covers sun, arch and tear; the crowd stays where it stood; the whole Form is there at 24.25; its arms open pair by pair 24.5 to 25.9 |
+| 26.0 to 29.0 | close | his face, the faces of the Form above him where he looks. He leans back to look higher (26.75), and so the robe slides from his shoulders (27.125), hangs, falls (gone at 28.4) |
+| 29.0 to 31.75 | from behind | a small man in blue and tan. One step back, still looking up (29.625); the floor cracks (30.125), breaks under his foot (30.5); he holds on to the Compass with both arms and stands on the edge (30.75); goes over slowly (31.25) |
+| 31.75 to 35.0 | no cut; `fall.py` | the tower slides away up and to the left; he falls into the starry breast, both arms round the Compass, turning over once; gone at 34.7. Last frame: the stars of s13 |
 
 ## Sound events (second: what is heard)
-0.12 to 1.5 long paper roll | 1.5 the light of the tear, near | 2.0 the monk steps off the edge | **2.5 he lands** (gong, very soft) | landings: 4.0 red beast, 4.25 turtle man, 4.5 the big white one; 5.375, 5.625, 5.875 the three of Mexico; 6.75, 7.0 the two elephants; 7.375 the great bird hovers | 5.625 to 6.5 paper rocks slide in at the left; 7.0 to 7.6 the arch comes down | 8.25, 8.5 two pairs of wings come to rest | **8.6 all still, all look at him** | 10.0 to 10.4 the turtle man leans in, cloth | 10.5 a small friendly sound | 11.0 he shuts his eyes, breath | 11.25 the Compass goes out | 11.5 to 11.75 thin ringing, the circle | **12.0 to 13.5 the ring runs outward, one people after another falls silent, flapping paper from the middle to both sides** | **13.5 to 16.4 silence** | 14.375 he opens his eyes, breath in | **15.5 finger on paper**, 15.5 to 16.0 the sheet rocks | 16.375 very low breath begins | 18.25 he turns, one swish of the robe | 19.25 to 20.75 the tone opens until the whole Form is there | **20.75 to 22.1 nine pairs of arms, from the bottom up, one every 0.075** | 22.9 to 23.25 the robe slides, 23.75 to 24.1 it falls | 25.0 one step | **25.375 stone breaks**, bits fall to 26.1 | 25.625 he goes over | 26.125 to 28.05 the fall, only stars | 28.17 one star gleams where he was
+0.3 to 1.6 long paper roll | 1.6 the light of the tear, near | 2.0 the monk steps off the edge | **2.5 he lands** (gong, very soft) | landings: **4.625 turtle man, 6.0 the lord of Mexico, 7.375 the elephant demon, 8.75 the winged head comes to rest (wings from 7.875)** | with each a piece of paper slides in: 5.4 to 6.0 right, 6.75 to 7.4 left, 8.1 to 8.75 from above | **8.75 all still, all look at him** | 9.875 to 10.25 the turtle man leans in, cloth | 10.375 a small friendly sound | 11.5 his palm goes up, cloth | 12.375 he shuts his eyes, breath held | 12.875 to 13.25 the Compass goes up | 13.25 to 13.5 thin ringing, the circle | **14.25 to 15.75 the ring runs outward, one people after another falls silent, flapping paper from the middle to both sides** | **15.75 to 19.9 silence** | 17.25 he opens his eyes, breath in | **18.625 hand on paper**, to 19.1 the sheet rocks | 20.0 very low breath begins | 20.75 he turns, one swish of the robe | 21.75 to 24.25 the tone opens until the whole Form is there | **24.5 to 25.9 nine pairs of arms, from the bottom up** | 26.75 he leans back | 27.125 to 27.5 the robe slides, 28.0 to 28.4 it falls | 29.625 one step | 30.125 to 30.25 stone cracks | **30.5 it breaks**, bits fall to 31.2 | 31.25 he goes over | 31.75 to 34.7 the fall, only stars | 34.6 one star gleams where he was
 
 ## How it is made
-- `scene.py`: all shots. `ot(t)` turns the time of the film into the clock of version 1 for the Form: design, colours, faces and arms are untouched, it only takes longer. `fool12.py`: he hugs the Compass (rig and arithmetic of s13, own copy in assets/cut/s12/foolhug). `fall.py`: the fall. Version 1 of the code: `v1/`.
-- The tear is `kit/tear.py`, middle (-588,-172), radius 202. It is not blanked by his circle.
-- Gone: the folded book, the rabbits, the Marotte (she stays at home, see s15), the far runners, half of the crowd, the look of the monk into the camera.
-- **When s11 is new, render s12 again:** the first 1.5 seconds show its last picture; setup fetches it by itself.
+- `scene.py`: all shots, times in one block at the top. `ot(t)` turns the time of the film into the clock of version 1 for the Form (design, colours, faces and arms untouched), `fclock(t)` the same for the fall. `fool12.py`: one puppet for hugging, pushing away, lifting the Compass and falling (rig and arithmetic of s13, own copy in assets/cut/s12/foolhug); his fists are always computed ON a leg of the Compass. `fall.py`: the fall. Version 1: `v1/`; version 2: out/versions/s12_c1r1/.
+- The tear is `kit/tear.py`; wide: middle (-588,-172), radius 202; behind him: (-650,-175), 300. It is not blanked by his circle; the blue covers it.
+- `WHO` holds each people's place in both pictures. Gone since version 2: the red beast, the white three-eyed one, two of three Mexicans, one elephant, the great bird, one winged head, all bowing of the blank crowd (they stay as they stood).
+- **When s11 is new, render s12 again:** the first 1.6 seconds show its last picture; setup fetches it by itself.
+
+## Decisions
+- Longer than DIRECTOR.md asks (28.5 at most): 35.0 s. docs/ACTING.md rule 10; all new time went into holds and into one arrival at a time.
+- The arrivals are no longer in the wide picture: he stands large in front, so that his fear is seen while they come. The wide picture is first seen when his circle runs out.
+- Wonder has a small open mouth, shock a wide one (`AWEM`).
+- The fall has no cut before it: same drawing, same size, same place, same stars; only the camera goes with him.
 
 ## Weak spots
-- The shot from behind (24.625 to 26.125) is 1.5 s, under the rule of 2 s for a shot. Until the cut to the fall he holds the Compass in one hand; he hugs it only from 26.125.
-- The jumps out of the tear are quick (five poses); with three in a group two of them can be in the air at once.
-- 25.0 to 26.1: he is small (half the frame high, his face a tenth); the accident is read from the floor and the body, not from the face.
-- 22.1 to 24.6: seen from behind, his neck is a cut edge laid on the back of the coat. The left border of the Form is a little ragged at this size.
-- The nurikabe on the right in the close shots only fills the corner.
+- 5.4 to 5.75: the lord of Mexico flies past the turtle man's head and behind the Fool's; he is out of sight for one pose.
+- 8.0: the winged head passes in front of the elephant demon as it leaves the tear.
+- 21.75 to 26.0: before the Form he is small as a doll (the brief wants it); his face is read in the shot before and after.
+- 29.0 to 31.75: his face is about a tenth of the frame; the accident is read from the floor and the body.
+- 26.0 to 29.0: seen from behind, his neck is a cut edge laid on the back of the coat.
+- 33.3 to 34.2: the giant's hands are enlarged and a little soft.
+
+MOVED: every time after 1.5 s, see the list above. Last frame unchanged (the stars of s13); first frame unchanged (last picture of s11).
 
 ---
 # VERSION 1 (what Solomon saw; history)

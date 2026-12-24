@@ -13,3 +13,5 @@
 | 15 to 18 | Silence. He opens his eyes. The turtle man is blank. He puts out a finger and touches him: paper. `sad`, held 1.5 s. He did not want this. |
 | 18 to 24 | Behind him the Form rises, slowly (keep every bit of it). He feels it, turns, looks up: `wonder`, small as a doll. The red robe slides from his shoulders. |
 | 24 to 27 | The edge of the broken floor crumbles under his foot: he falls, clearly an accident, hugging the Compass, into the starry breast. |
+
+**Director, 13:40: longest length 28.5 s.** Clear is not slow (docs/ACTING.md, rule 11).

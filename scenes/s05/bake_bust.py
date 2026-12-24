@@ -131,7 +131,7 @@ def torso():
     cv2.imwrite(O+'torso.png',(np.dstack([np.clip(c[...,::-1],0,1),a])*255).round().astype(np.uint8))
 EDGE=[(60,96),(108,76),(180,54),(260,44),(340,37),(420,37),(500,50),(570,78),(625,112),(660,130)]          # y,x: his side, slimmer: no empty bag of jacket beside the arm
 SH=(46.,180.)
-VC=(84.,374.); HANG={}          # the corner of the crown's rim, in its own pixels: it sits in the fork of thumb and fingers
+NEARV=(424.,296.); VC=(84.,374.); HANG={}          # the corner of the crown's rim, in its own pixels: it sits in the fork of thumb and fingers
 def poses():
     """name: (shoulder, elbow, wrist, hand, turn of the hand, mirrored, before the face?)"""
     from kit.puppet import Puppet
@@ -139,9 +139,9 @@ def poses():
         def tex(s,*a,**k): pass
     import importlib.util; sp=importlib.util.spec_from_file_location('s05sc','scenes/s05/scene.py'); m=importlib.util.module_from_spec(sp); sys.path.insert(0,'scenes/s05'); sp.loader.exec_module(m); B=Puppet(N0(),O[:-1]); Q={}
     def grip(t,near=False):
-        m.NOW.update(t=t,s=m.seg(t)); f=m.fool_state(t); M=B.solve(0,180,520,f['pose'],True,seed=4,t=t); I=np.linalg.inv(M['torso'])@M['crown']; V=(I@A(*((462.,300.) if near else VC),1.))[:2]; th=math.degrees(math.atan2(I[1,0],I[0,0])); hg=th+(-122. if near else HANG.get(t,-58.)); r_=math.radians(hg+90); c,q=math.cos(r_)*1.18,math.sin(r_)*1.18; cx,cy=GRIP['CR']; cx=-cx if near else cx; Wr=V-(cx*c-cy*q,cx*q+cy*c)-v(hg,10); S=np.array(SH)+(2,-10); E,W2=ik(S,Wr,275,235,0); print(t,'rim',V.round(),'th',round(th),'E',E.round(),'W',Wr.round(),W2.round(),'fore',round(math.degrees(math.atan2(*(W2-E)[::-1]))),'hand',round(hg)); return S,E,W2,'grip',hg,near,1
+        m.NOW.update(t=t,s=m.seg(t)); f=m.fool_state(t); M=B.solve(0,180,520,f['pose'],True,seed=4,t=t); I=np.linalg.inv(M['torso'])@M['crown']; V=(I@A(*(near or VC),1.))[:2]; th=math.degrees(math.atan2(I[1,0],I[0,0])); hg=th+((-150. if near==NEARV else -122.) if near else HANG.get(t,-58.)); r_=math.radians(hg+90); c,q=math.cos(r_)*1.18,math.sin(r_)*1.18; cx,cy=GRIP['CR']; cx=-cx if near else cx; Wr=V-(cx*c-cy*q,cx*q+cy*c)-v(hg,10); S=np.array(SH)+(2,-10); E,W2=ik(S,Wr,275,235,0); print(t,'rim',V.round(),'th',round(th),'E',E.round(),'W',Wr.round(),W2.round(),'fore',round(math.degrees(math.atan2(*(W2-E)[::-1]))),'hand',round(hg)); return S,E,W2,'grip',hg,near,1
     m.BIG[0]=B
-    for n,t in(('hold',m.GRIPS['hold']),('lift',m.GRIPS['lift']),('over',m.GRIPS['over']),('set',m.GRIPS['set']),('hook',m.BL+.625),('push',m.UPP)): Q[n]=grip(t,n in('hold','lift'))
+    for n,t in(('hold',m.GRIPS['hold']),('lift',m.GRIPS['lift']),('over',m.GRIPS['over']),('set',m.GRIPS['set']),('hook',m.BL+.625),('push',m.UPP)): Q[n]=grip(t,(462.,300.) if n=='hold' else NEARV if n=='lift' else False)
     rch=lambda a,b,ha,l1=285,l2=250:(lambda E:(SH,E,E+v(b,l2),'open',ha,False,0))(np.array(SH)+v(a,l1))
     Q['reach']=rch(150,166,-8); Q['reach2']=rch(134,150,-14); Q['lean']=rch(158,170,-4); Q['low']=rch(140,176,10); Q['high']=rch(172,214,16)
     E=np.array(SH)+v(99,276); Q['breast']=((50.,194.),E,E+v(-29,250),'flat',14,True,0); 

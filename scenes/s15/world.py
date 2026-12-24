@@ -62,7 +62,7 @@ def painted(m):
 mP=Mat('plain',.92,.06); mP.color(painted(mP)); mP.haze(900,swallow=True)
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0,-.012)); pl=bpy.context.object; pl.scale=(6000,6000,1); pl.data.materials.append(mP.m)
 # the painted face
-mL=Mat('land',.82,.14); uvn=mL.N('ShaderNodeUVMap').outputs[0]; tx=mL.tex('assets/plates/s15/land.jpg',uvn,ext='EXTEND'); su=mL.N('ShaderNodeSeparateXYZ'); mL.L(uvn,su.inputs[0])
+mL=Mat('land',.82,.14); uvn=mL.N('ShaderNodeUVMap').outputs[0]; tx=mL.tex('assets/plates/s15/land2.jpg',uvn,ext='EXTEND'); su=mL.N('ShaderNodeSeparateXYZ'); mL.L(uvn,su.inputs[0])
 cr=mL.tex('assets/plates/s15/crease.png',uvn,ext='EXTEND',cs='Non-Color'); hs=mL.N('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.86; hs.inputs['Value'].default_value=1.04; mL.L(tx.outputs[0],hs.inputs['Color']); c=mL.mix(mL.math('MULTIPLY',cr.outputs[0],mL.val('wear')),hs.outputs[0],lin((.86,.80,.68)))
 pv=painted(mL); wy=mL.math('ADD',mL.math('MULTIPLY',su.outputs[1],float(np.ptp(Y0))),float(Y0.min())); pf=mL.math('GREATER_THAN',wy,mL.val('line')); c=mL.mix(pf,pv,c); mL.color(c)
 bp=mL.N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.10; bp.inputs['Distance'].default_value=.03; mL.L(tx.outputs[0],bp.inputs['Height']); mL.L(bp.outputs[0],mL.b.inputs['Normal']); mL.haze(900)

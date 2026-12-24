@@ -1,25 +1,31 @@
-"""s19 THE BOOK CLOSES. 0 to 6.4 s: the live page, lit through one big 3D still (the 'plate'). Then 3D frames from scenes/s01/book3d.py with the live page laid in."""
+"""s19 THE BOOK CLOSES, version 2. 0 to TN (6.6 s): the live page, lit through one big 3D still (the 'plate'). Then the 3D frames with the live page laid in; from there on everything is version 1, SH seconds later, frame for frame."""
 import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H_,os.path.join(os.path.dirname(H_),'s01')]
 from kit import *
 import numpy as np
 import path as PT
 from book19 import Book
-from margin import Margin,HARE
-DUR=16.0
+from margin import Margin
+SH=10/24; DUR=16.0          # SH: so much later than in version 1 is everything from the first 3D frame on (the ten frames come from the black at the end)
+TN=PT.T3N+SH; BACK=5.125          # the first 3D frame; the one movement back begins: the snail is over the edge
 import clock19 as CK
 from clock19 import clock,hold as holdk,WAIT,EYES          # the clock of the 3D set; from 6.2 s on there is one 3D frame for every frame of the film (out/frames3d/s19_f, 1000 + number of the frame; made by book3d19.py)
 F3='out/frames3d/s19_f'
 OUT=PT.film(PT.OUTAT)+WAIT          # the candle is out: 14.17
-VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.60,-88),(4.00,-88),(4.55,-80),(4.95,-70),(5.55,110),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.60,868),(4.00,868),(4.55,988),(4.95,1000),(5.55,1050),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.60,1.21),(4.00,1.21),(4.55,1.08),(4.95,1.11),(5.55,1.17),(PT.T3N,.405)]
+FOOT=(-140.,928.,1.09); IN0,IN1=.08,1.71          # the foot of the page with hare, Fool and snail, and a strip of the table: one picture, the camera stands still from IN1 to BACK
+def view(t):
+    """middle and scale of the picture (page units): the whole page of scene 18; in to its foot; it stands; one slow movement back, which goes on without a stop in the 3D frames (V1: their speed at the first of them)"""
+    a,b=(0.,80.,.4655),FOOT; l0,l1,l2=[math.log(v) for v in(a[2],b[2],.405)]; V1=.52
+    if t<BACK:
+        q=PT.pr(t,IN0,IN1); u=PT.smr(q)*.35+PT.sm(q)*.65; z=math.exp(PT.mix(l0,l1,u)); k=(1/z-1/a[2])/(1/b[2]-1/a[2]); return PT.mix(a[0],b[0],k),PT.mix(a[1],b[1],k),z
+    T=TN-BACK; u=PT.pr(t,BACK,TN); z=math.exp(l1+(l2-l1)*(3*u*u-2*u**3)+(-V1*T)*(u**3-u*u)); k=PT.sm(u); return PT.mix(b[0],0.,k),PT.mix(b[1],80.,k),z
 def flat19(t):
-    """out from the page of s18 to the view of s01 at 6 s; down to the foot of the page; over to the Fool and the hare who sees him; out again"""
-    P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(math.exp(PT.spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*PT.pg(PT.spline(t,VX),PT.spline(t,VY)),PT.H)); return P
+    x,y,z=view(t); P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(z),target=(*PT.pg(x,y),PT.H)); return P
 def hare(p):
-    """the hare beside him looks out of the page like everybody else; then it turns its head and sees him"""
-    a,_,c=HARE
-    if p<a: return dict(armR=-4,head=2*math.sin(p*1.7),earL=4*math.sin(p*3.1),earR=-4*math.sin(p*3.1+1)),'front',dict(hide=('horn',))
-    if p<c: i=int(round((p-a)*8)); e=(26,-8,4,0,0,2,0,0)[min(i,7)]; return dict(armR=-10,head=(9,-9,-6,-6,-3,-6,-6,-6)[min(i,7)],earL=-e,earR=e*.8),('shock' if i<2 else 'happy'),dict(hide=('horn',))
-    return dict(armR=-4,head=2*math.sin(p*1.7),earL=4*math.sin(p*3.1),earR=-4*math.sin(p*3.1+1)),('front' if p>=c+.125 else 'blink'),dict(hide=('horn',))
+    """the hare beside him stands and looks out of the page"""
+    return dict(armR=-4,head=1.5*math.sin(p*1.7),earL=3*math.sin(p*1.9),earR=-3*math.sin(p*1.9+1)),'front',dict(hide=('horn',))
+def child(S,t):
+    """the child of scene 4 stands behind him with its hand on his sleeve: it smiles, and blinks now and then. (scenes/s18/child18.py home() has more faces than one can read here)"""
+    c=S.X.CH; p=step(t+1e-4); c.put(S,c.XH,float(c.LY.by(c.XH))+5,'reach','wink' if p in(1.375,4.) else 'smile',1+.8*math.sin(p*1.3+.6),2*math.sin(p*1.6),0,0)
 PAGE=next(p for p in('assets/plates/s19/page_s18.png','assets/plates/s19/page_standin.png','assets/plates/s01/page_ivy.png') if os.path.exists(p)); REAL='s18' in PAGE     # page_s18.png is made by pagebake.py from scene 18 itself
 PLATE='assets/plates/s19/plate.npz'
 def cream(m):
@@ -31,7 +37,7 @@ def cream(m):
         try: f(S,t)
         finally: m.ramp=r
     m.flock=flock; m._cream=1
-PIN='out/versions/s19_s18page3'          # the code of the s18 final of 24 December, 10:2x (the child, the scar): its last frame is the first frame of this scene. Before: s19_s18page
+PIN='out/versions/s19_s18page4'          # the code of scene 18 (version 2) and of what it borrows from scenes 17, 2, 12, 13, kept by keep18.py: its last frame is the first frame of this scene. See NOTES.md: how to keep it again
 def s18dir():
     """the page is the last frame of s18's newest final, from the kept code of that final, so that nobody's later work on scene 18 can move the join. S18LIVE=1: the page of scenes/s18 as it is now"""
     d='scenes/s18' if os.environ.get('S18LIVE') or not os.path.isdir(PIN) else PIN; print('page of scene 18 from',d,flush=True); return d
@@ -41,36 +47,37 @@ def setup(S):
     S.X=S.cast=None
     if os.path.exists('scenes/s18/scene.py') and not os.environ.get('S19BAKED'):
         D18=s18dir(); sys.path.insert(0,D18)
-        try: import pagecast; X=pagecast._load('s18_page',D18+'/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02); old=S.cast.p_rabbitB; S.cast.p_rabbitB=lambda p,mv: old(p,mv) if S.t19<2.5 else hare(step(S.t19))
-        except Exception as e: print('scene 18 not usable, baked page instead:',repr(e)); S.X=None; S.cast=pagecast.Cast(S) if REAL else None
+        try: import pagecast; X=pagecast._load('s18_page',D18+'/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02); old=S.cast.p_rabbitB; S.cast.p_rabbitB=lambda p,mv: old(p,mv) if S.t19<.375 else hare(step(S.t19))
+        except Exception as e: raise SystemExit(f'the kept page of scene 18 ({D18}) cannot be loaded: {e!r}. Run scenes/s19/keep18.py again (S19BAKED=1: the old baked page)')
     S.mg=Margin(S); S.book=Book(S,os.environ.get('S19DIR',F3+',out/frames3d/s19_r2,out/frames3d/s19,out/frames3d/s19_rough').split(','),PAGE); S.book.film=F3; S.book.old=lambda n:int(round(clock(n/24)*24)); S.pt=S.tex(PAGE); S.wood=S.tex('assets/plates/s18/wood.jpg' if os.path.exists('assets/plates/s18/wood.jpg') else 'assets/plates/s01/wood.jpg'); S.plate=S.book.load(PLATE) if os.path.exists(PLATE) else None
 def cam2(S,P):
     C=((P['target'][0]-PT.FC[0])*2320,-(P['target'][1]-PT.FC[1])*2320,50/36*1920/P['dist']/2320); S.camera(C[0],C[1],0,C[2]); return C
 def live(S,t,C):
     """C: page point in the middle of the picture, and the scale"""
-    g=1+.0085*PT.sm(PT.pr(t,.5,2.6))          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
+    g=1+.0085*PT.sm(PT.pr(t,.1,1.65))          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
     S.camera(C[0],C[1],0,C[2]); S.mg.desk()
     if S.X: S.sprite(S.vel,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30); S.X.fullpage(S,S.X.DUR+t,margin=False,c=(C[0]/g,80+(C[1]-80)/g,C[2]*g)); S.camera(C[0],C[1],0,C[2])
     else:
         S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30)
         if S.cast: S.cast.draw(S,30.+t,p=step(30.+t))
     S.mg.draw(t,veil=0. if REAL or S.X else 1.)
-    if S.X and hasattr(S.X,'CH'): S.X.CH.home(S,t)          # the child from the wall of scene 4, its hand on his sleeve (scenes/s18/child18.py)
+    if S.X and hasattr(S.X,'CH'): child(S,t)
 def draw(S,t):
     sm,pr=PT.sm,PT.pr; S.t19=t
     S.T=(S.X.DUR if S.X else 30.)+t          # the shaders (rays of the pinhole, glints of the gold) go on from the end of scene 18 without a jump
-    if t<PT.T3N:
+    if t<TN-1e-6:
         P=flat19(t); C=cam2(S,P)
         with S.group(keep=True) as g: live(S,t,C)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         L=PT.plate(); k=P['dist']/L['dist']; f=2666.667/L['dist']; win=(.5+(P['target'][0]-L['target'][0])*f/1920,.5-(P['target'][1]-L['target'][1])*f/1080,k)
-        flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.4,2.5))*(1-sm(pr(t,5.30,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.2,PT.T3N)))
+        flat=1-sm(pr(t,.05,1.05)); near=sm(pr(t,.6,1.7))*(1-sm(pr(t,BACK,TN))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,BACK,TN)))
         S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.cross(t,C); S.mg.glow(t)
         mx=lambda u,v:u+(v-u)*flat; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
+    tp=t; t=round((t-SH)*24)/24 if abs((t-SH)*24-round((t-SH)*24))<1e-3 else t-SH          # tp: the time of the page; from here on t is the time of version 1
     o=clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); f=float(round(f)) if 288<=f<440 else f; pg=None; hold=holdk(t); n3=1000+min(int(round(t*24)),LASTF); n3-=304<n3-1000<337 and n3%2; new=os.path.exists(f'{F3}/{n3:05d}.npz')          # o: the clock of the 3D frames
     if new: f=float(n3)
     if o<13.3:
-        with S.group(keep=True) as g: live(S,t,(0,80,.4655)); S.mg.glow(t,.8)
+        with S.group(keep=True) as g: live(S,tp,(0,80,.4655)); S.mg.glow(tp,.8)
         pg=g['tex']; pg.build_mipmaps(); pg.filter=(9987,9729)
     # the last light: the board is shut -> a warm pool on the snail; the candle goes out -> the ember still finds it; it is the last thing we see
     late=sm(pr(o,16.8,18.4)); gone=sm(pr(t,OUT-.06,OUT+.30)); q=PT.project(P,SNP) if late>0 else None; px=2666.7/q[2] if q else 1.; sx,sy=(q[0]/1920+.5,q[1]/1080+.5) if q else (0,0)

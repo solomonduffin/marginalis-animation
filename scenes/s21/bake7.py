@@ -5,6 +5,9 @@ E=np.asarray(Image.open(F+'E.png').convert('RGB')).astype(np.float32); B=lambda 
 mm=lambda n: np.asarray(Image.open(F+'m_'+n+'.png')).astype(np.float32)/255
 G=B(E,.9); lum=G@np.array([.3,.59,.11],np.float32)
 X=lambda *a: np.maximum.reduce(a)
+_sam=sam
+def sam(n,*a,**k):
+    m=_sam(n,*a,**k); return m if n in('pole','swanpole','birds','falcon') else np.clip((B(m,1.7)-.5)*2.6+.5,0,1)      # one calm outline, no saw teeth
 def under(st,mv,r=13):
     """alpha of the still part: loses the thin rim of the moving part, reaches r px under it where it is solid"""
     s=st*(1-B(grow(mv,3),.8)); solid=grow(grow((s>.5).astype(np.float32),-4),4); return X(s,np.minimum(B(grow(mv,4),.8),B(grow(solid,r),1.)))
@@ -24,7 +27,7 @@ def boat():
     pass
     keep=X(al*(1-st*0),0*al); put('boat',base,keep*(1-np.minimum(1,X(st,bw)*(1-hull))))
     tw=lambda L: B(X(*[line(p,w) for p,w in L]),.5)
-    TS=tw([([(700,1032),(645,1003),(590,975),(548,925)],7),([(640,1000),(560,1012),(490,1018)],5),([(700,1032),(735,985),(742,920)],6),([(720,1010),(790,985),(830,980)],5),([(700,1040),(660,1065),(600,1120)],6),([(715,1060),(730,1110),(770,1150)],5)])*(1-hull); TB=tw([([(2490,1050),(2530,1100),(2555,1180)],7),([(2500,1045),(2560,1060),(2620,1110)],6),([(2530,1100),(2470,1160),(2450,1220)],5),([(2520,1040),(2570,1010),(2600,1000)],5),([(2555,1090),(2610,1150)],5)])*(1-hull)
+    TS=tw([([(702,1033),(676,1018),(645,1003),(618,985),(592,974)],4),([(645,1003),(600,1010),(560,1014)],3),([(700,1036),(664,1062),(612,1106)],3),([(712,1056),(726,1086),(742,1112)],3),([(716,1016),(752,1000),(792,985)],3)])*(1-hull); TB=tw([([(2490,1050),(2524,1096),(2550,1170)],4),([(2500,1045),(2556,1062),(2610,1106)],3),([(2528,1100),(2480,1152),(2456,1206)],3),([(2520,1040),(2566,1012),(2596,1002)],3)])*(1-hull)*.85
     dk=np.broadcast_to(np.array([74,66,52.],np.float32),E.shape); put('stern',over(dk,E,st),X(st,TS)); put('bow',over(dk,E,bw),X(bw,TB)); put('flut',E,flut); put('blue_head',E,bh); put('jug',E,jug); put('sleeve',E,sleeve); put('lady_hand',E,ha); put('boatman',E,bm); put('bottle',E,bot); put('oar',E,oar)
     # her eyes: painted, down to the lute, up to the bridge
     put('lady_head',E,lh)
@@ -51,8 +54,8 @@ def riders():
     P2=mm('P2'); h2h=np.minimum(sam('h2'),poly([(500,390),(545,388),(572,402),(578,440),(574,475),(562,500),(552,535),(500,535)],.7)); hb=lama(E,grow(h2h,3)); m2=P2*(1-h2h); put('rider2',over(E,hb,B(grow(h2h,2),1)),under(m2,h2h,12)); put('horse2_head',E,h2h); put('footman',E,mm('FO'))
     # an open hand at the end of a painted sleeve: the greeting arm (points right from the shoulder)
     y0,y1,x0,x1=366,442,284,386; a=E[y0:y1,x0:x1][:,::-1].copy(); m=arm[y0:y1,x0:x1][:,::-1].copy(); a=np.pad(a,((30,30),(10,50),(0,0)),mode='edge'); m=np.pad(m,((30,30),(10,50))); s=6; h,w=m.shape; hc=np.zeros((h*s,w*s,3),np.float32); hm=np.zeros((h*s,w*s),np.uint8); hc[:]=(214,176,146); wx,wy=78+4,52
-    m[:, 84:]=0; P=lambda x,y:(int((wx+x)*s),int((wy+y)*s)); cv2.ellipse(hm,P(8,0),(int(8*s),int(6.8*s)),0,0,360,255,-1,cv2.LINE_AA); F_=[((14,-5),(27,-10)),((16,-2),(30,-3)),((16,2),(29,4)),((13,5),(25,10)),((4,-6),(10,-16))]
-    for p,q in F_: cv2.line(hm,P(*p),P(*q),255,int(4.*s),cv2.LINE_AA)
+    m[:, 84:]=0; P=lambda x,y:(int((wx+x)*s),int((wy+y)*s)); cv2.ellipse(hm,P(9,0),(int(10*s),int(8.6*s)),0,0,360,255,-1,cv2.LINE_AA); F_=[((15,-6),(31,-13)),((18,-2),(35,-5)),((18,2),(34,4)),((15,6),(29,12)),((5,-7),(12,-20))]
+    for p,q in F_: cv2.line(hm,P(*p),P(*q),255,int(4.6*s),cv2.LINE_AA)
     cv2.line(hm,P(-6,0),P(4,0),255,int(9*s),cv2.LINE_AA)
     er=cv2.erode(hm,np.ones((2*s-3,)*2,np.uint8)); hc=np.where((er>128)[...,None],hc,np.array([108,70,52.],np.float32)); 
     for p,q in(((16,-5),(18,-4.5)),((17,0),(20,.4)),((16,4),(19,5))): cv2.line(hc,P(*p),P(*q),(150,104,80),s,cv2.LINE_AA)
