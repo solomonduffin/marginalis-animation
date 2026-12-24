@@ -1,0 +1,34 @@
+[queue] s16_arms frames: waiting for gpu, 5 in line
+--- note from the director, scenes/s16/DIRECTOR.md ---
+From the director, 21:16, after watching the preview. Outstanding: dust, waves, the pure forms, and the being that measures the Fool. One must, one wish:
+1. MUST. Your last frames show a cool grey page; s17 opens on a warm cream page with the same dot. Match the colour and vignette of the first frame of out/scenes/s17.mp4 over your last second.
+2. Wish: at 19 to 22 s let the being fill more of the frame, so the Fool's small painted world under it feels tiny. That contrast is the whole film in one picture.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+3. STORY, MUST. LENGTH 29.5 s. (a) The ball on black: 0.75 s less. (b) The pure forms: keep THREE (saddle, spiral, the knot that becomes the eye), each faster than the last, much closer to us so that they leave the frame, at different sizes and places; replace the thin computer grid by engraved hatching or ruled ink lines like the stone hand in s04, with parchment grain in the white. (c) The scrap of land the Fool arrives on is visibly a piece of the folded ball, and he wears the crown. (d) Show the EMPTY PLACE in the ring where the Compass belongs when the being appears.
+4. THE TURNING POINT OF THE FILM, MUST. Now the Compass leaves in one second while the camera pulls back and nobody knows whether it is taken or given. HE GIVES IT. Close framing, locked, about 3 s: he is only a drawing; he looks at the Compass; he looks up at the eye; he opens his hand and holds it out. It floats up, his empty hand stays open, the eye follows the Compass, it clicks into the empty place and lights for half a second. Only then the collapse to the dot.
+5. The being takes his colour, not his crown.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for THE GIVING: the drawn Fool (rig outline) with openR after the Compass floats off; the hand stays open.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The engraved relief makes the forms and the being look like nothing else in the film. Superb. What still falls short is the turning point:
+a. MUST. THE GIVING, 23 to 27 s. He is small, his open hand cannot be seen, and nobody could say that he gives. Cut or push in so that he is at least half the frame high, the great eye large and close above him. In this order, each held at least 5 poses: he looks at the Compass in his hand; he looks up at the eye; he holds the Compass out to it on the OPEN hand (Puppet show=('openR',), the Compass as a separate sprite lying on the palm); it floats up; the hand stays open and empty, his face calm for the first time; the eye follows the Compass; it clicks into the empty place and lights up. Give this 5 to 6 s; take the time from the wave patterns (5 to 8.5 s) and the still wide shot at 27 s.
+b. In that shot he keeps the CROWN (it is only a drawing now, like him).
+c. 0 to 1.5 s, the ball on black: something must already be happening on frame 1 (a seam opens, the first grain leaves).
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The ball at the start: 1.2 s less.
+2. The empty place in the shape of the Compass at the top of the ring: light it once more, brighter, directly after he has become a drawing, so that we know what is asked. He hesitates, hugs the Compass, then gives.
+3. The giving hand of the being should have the same gesture as the angel's hand in scene 13 (open, waiting): a second chance.
+4. He arrives 0.5 s earlier or brighter in the corner.
+5. The page at the end is a plain cream gradient: use the parchment of scene 17 with its fibres and colour from the first frame it appears.
+
+FROM THE DIRECTOR, 00:31, after watching your newest final.
+The giving is now what the film is about: the drawn man, the open hand, the great eye with his reflection. Superb. Small: (a) at 5 to 6.25 s the coloured wave fringes are thicker and softer than everything else: finer, sharper. (b) At 26 to 27.5 s he is tiny again: half a second of his calm face first (in the close shot, after the Compass has left the frame), then the wide shot shorter. (c) The great close-up of the eyeball shows the mesh as a square grid at 22 to 25 s: let the engraved lines curve with the ball as in the wide shot, no crossing grid.
+
+FROM THE DIRECTOR, 01:15, about the join 16 to 17 in the new complete film.
+Leave your last page exactly as it is: scene 17 now starts from it.
+---
+setup 2.0s
+out/frames/s16_arms_18.00.png
+out/frames/s16_arms_23.00.png

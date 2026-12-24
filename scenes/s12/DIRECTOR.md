@@ -24,3 +24,6 @@ FROM THE DIRECTOR, 00:20, after watching your newest final.
 This is the picture people will remember. The ring as cause, the blank gods, the starry body, the robe that stays standing: all there. Only small things: (a) the first frame still shows the hard violet streak of the old scene 11; take scene 11's true last frame when its new final is in out/scenes. (b) The black demon crossing close to the camera at 2.5 s hides the red sun for a moment: let him pass lower or half as large. (c) At 13.75 to 15 s nothing happens for 1.5 s except him being proud: let his smile fade, he turns his head to one of the blank ones. Protect everything from 15 s on.
 
 FROM THE DIRECTOR, 01:03: scene 11's new final is in out/scenes/s11.mp4 and ends in a red dusk with black silhouettes and yellow eyes. Your first frame starts from its real last frame.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

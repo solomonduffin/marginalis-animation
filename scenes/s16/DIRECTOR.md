@@ -26,3 +26,6 @@ The giving is now what the film is about: the drawn man, the open hand, the grea
 
 FROM THE DIRECTOR, 01:15, about the join 16 to 17 in the new complete film.
 Leave your last page exactly as it is: scene 17 now starts from it.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

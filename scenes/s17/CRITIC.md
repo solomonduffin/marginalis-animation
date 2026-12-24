@@ -1,39 +1,10 @@
-# Last blind critic (critic:s17 r2): picked the benchmark, story NOT clear
+# s17: what the last fresh eyes said (collected 04:33, 24 December)
 
-Why: I chose A (the bull, the skipping girl, the nursing mother). One light and one hand run through the whole picture. There is real air between the planes, and every silhouette reads at once. Even the soft parts are soft for depth.
+## Director's points not visible on screen at the check (check:s17); a later pass may have done some
 
-B has the stronger single pose and a very well made torn hole. But the jester is assembled from pieces that do not belong together: a coarse, jagged-line cap tail, smooth evenly outlined mitten hands and sleeves, scratchy painted cloth, and hard white keylines round every part. Its right half is also cropped awkwardly by the hole.
-
-Caveat: the test was not truly blind. I recognised A as a frame from Norstein's Tale of Tales. I judged on craft and would choose it again, but discount the vote accordingly.
-
-WORST: The jester is not one drawing, and the scene pushes in on him exactly when that shows most: 21.1-25 s, centre frame, filling most of the height.
-- Three different hands are visible in one body. The cap tail and shoes have coarse, jagged, auto-traced-looking lines. The hugging arms, mitten hands and legs have smooth, even, thick vector-like outlines with hard white keylines. The face and jacket have thin, broken, painted lines.
-- The hug hand (about x 700-860, y 490-610 at 22.6 s) is a flat spread glove laid on top of the stick. No finger closes round it.
-- At 27.25 s the arms are swapped in a single pose for a third set, with painterly draped sleeves and small, finely drawn hands. He visibly becomes a different puppet.
-
-A master would redraw the hug as one figure in one pen: the same line weight and dry-brush edge everywhere, fingers that wrap the stick, a sleeve that folds under pressure, and a cheek that presses against the little face. The painterly sleeves already used from 27.25 s are the best drawing on him. Make every other part match them, use them from the start, and reduce the white keyline to an occasional sliver of cut paper.
-
-Also:
-- RELIGION FLAG, 26.4-29 s, upper right of the hole: the human head with large almond eyes, red-brown skin, black hair and a feathered wing looks to me like an angel from Ethiopian church painting (judged by style, source not checked). It is cut off at the collar and stuck among beasts in a black pit, as one of the monsters. That could hurt a living church. It is also the only dark-skinned person in the scene, shown as a freak. Replace it with a plainly secular hybrid or animal.
-- 26-29 s, inside the hole: the creatures are severed heads pasted on black. The blue cat head is turned on its side and ends in a round neck stump. Its foreleg fades out at the elbow and never connects to it. The cockerel's body has a ragged bite out of the lower left. The wing sprouts from the man's jaw. Give each a neck and shoulder that sinks into shadow.
-- 26.5-29 s: split attention. Four new characters arrive on the right while the jester starts a new trick on the left, looking away from them. Let him and them exchange one look first, then start the cord.
-- 7.9-8.5 s, his right arm from behind: the shoulder end is an open, unoutlined white stub laid on top of his back below the collar, about a third of the way down the torso. It looks stuck on, not jointed. It should come from under the cape at the shoulder.
-- 21.25-21.5 s: the colour starts as solid red on both hands, belly and groin while he clutches a pointed red stick. For a few poses it reads as blood. Start with blue or gold, or start at the cheek where the stick touches him.
-- 20.7-21 s: the stick hangs in the air in front of his open hand and arm, touching nothing, before he grabs it at 21.1 s. At 27.25-27.6 s it hovers again beside a hand that is not holding it.
-- The white border round the cap's cockerel head and ear flaps is a wide angular plate, worst at 18-24.5 s at the top of the figure, with straight machine-like corners. In the uncoloured state the bells are shapeless blobs with random holes and do not read as bells.
-- 22.4-22.75 s: the last uncoloured bits, the cap tip and bells, are flat white patches with noisy hard edges. The colour looks like a threshold mask, not paint soaking into paper.
-- 0-1.75 s: the opening parchment is one small texture tile repeated about every 250 pixels (measured at 1.25 s). The same little hook mark sits in a regular grid across the frame. It also looks clean and digital beside the rich page that replaces it.
-- Light: the soft orange glow and drop shadow hugging every cut-out, plus a heavy vignette, looks like a layer effect. It also fights the long cast shadow on the floor: one says he lies on the page, the other says he sits in a room.
-- Composition: in the wide shots (6-16 s and 25.5-29 s) the right quarter and the bottom third are empty brown paper, and the figure is only about half the frame height. For the long sad hold, that emptiness should be composed on purpose, with him smaller or off to one side.
-- Lettering: I found no readable letter or word, even with the contrast pushed hard on two frames (12.5 s and 23.75 s). There are only ruled lines and stains.
-
-Unclear:
-- 27.2-29 s: what the red cord is for. A few centimetres of frayed thread become a metre of rope in one pose, and the stick walks away from the friend it has just found. The film ends on this, so the last idea is a question mark.
-- 26-29 s: who the creatures in the hole are, and whether they are friends, trapped or a threat. He gasps at them for about a second, then turns his back on them to play with the cord, so his feeling about them is dropped.
-- 8.5-10 s: why he throws the crown away. Is it rejection, a joke, or a test of the depth? The face goes from smile to gasp to mild smile, which does not settle it.
-- 18.1-18.6 s: whether the stick bows or falls over. It goes flat in about three poses and lies there for half a second, so it reads first as an accident.
-- 23.4-24.5 s: his mouth is a wavy line and his brow worried while the stick laughs. It could be tears of joy or fear.
-
-Best, do not lose it: The idea of the hug: a colourless, crownless man is given his colour back by the one coloured thing on the page. It reads instantly without a word, and the closed eyes with the tilted head against the laughing little face (about 21.5-24 s) are truly tender.
-
-Close behind it are the torn hole, with its stray hairs, prick holes, lit rim and faint stars, which is the best made object in the scene, and the cap tail pricking up like an ear at 15.3 s, a small, witty piece of acting from behind.
+- MUST (23:41, 1b): one flake of gold comes with it | 8.0-9.9 s. A yellow dot about 15-25 px wide in a 1920 px picture. It rises on the black at 8.0-8.6 s, while the eye is on the daisy at the lip and on his gasp. At 8.7-9.7 s it falls across the brightest yellow part of the page and nearly disappears. After that it is a crumb under the flower. A viewer sees at most a yellow speck, not gold. Missing: size, a glint, and a path away from the yellow glow.
+- 23:33a: the hug is one drawing with his face and jacket (thin broken line, worn paint, real cloth) | 21.4-27.0 s, best seen at 23.5 s. Better, with cloth grain and a few folds, but still parts from different drawings. The near forearm is a smooth, flat tan shape with an even outline beside a jacket of flaking blue paint. The fists are large, with thick pink-brown outlines, beside a finely drawn face. At 27.13 s a scratchy sleeve with a small thin hand replaces them, and the difference is plain.
+- 23:33c: no change of arms within one pose at 27.25 s | 27.0-27.5 s, still a jump. 27.0: hug sleeve and both fists. 27.13: the near arm is suddenly another sleeve with a small hand in the lap. 27.25: the far arm is suddenly a wide blue bell sleeve with the hand down. 27.38: that arm is out at the left. That is three sets of arms in under 0.4 s with the body still. From 27.25 to about 27.6 s the stick also hangs in the air with no hand on it. At full speed it is a flicker of arms, and you do not see how he gets the cord or lets go of the stick.
+- 23:41, 3: parchment texture from the first frame, agreeing with the last frame of s16 | 0.0 s. The dot matches in place and size, but the page does not. The last frame of out/scenes/s16.mp4 (file from 00:30) is mottled and veined; the first frame of s17 is smooth with only a fine grain. At the cut the page changes in one frame round a still dot. The strong parchment, with stains and ruled lines, only appears at about 2.1 s.
+- 00:24a: the near sleeve is 15 percent smaller, no longer one very large shape | 22.5-25 s. I cannot confirm the 15 percent, as I had no older version to compare. What a viewer sees is that the tan forearm is still the largest plain shape on him, wider than his head, and it draws the eye before his face does.
+- 00:24c: the daisy is the brightest small thing in the frame from the moment it appears, and stays so | Good at 7.8-12.6 s: white petals, the brightest spot in the picture. Not from the start: at 7.25-7.5 s it comes up greyish and dim, though alone on black. It does not stay so: from 12.75 to 16.6 s he turns his back and the off-white end of his costume lies over the edge of the flower head. In the darkened wide shot the flower is only about 40 px and looks like part of his clothes. It is clear again from about 17 s.

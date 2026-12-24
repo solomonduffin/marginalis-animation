@@ -1,13 +1,6 @@
-# PAUSED 01:24 by the user, usage limit. Go on only when they say so.
-
-Complete film: out/film/film.mp4 (01:15, 6:21.4). Later finals already in out/scenes and not in it: s02 s06 s07 s08 s10 s11 s12 s13.
-All six workflows were STOPPED (not finished). Run ids: direct.js wf_409202e0-fca (s15 s16 s12 s04), wf_f25dc097-c86 (s13 s14 s17 s11), wf_7a723de2-7db (s02 s06 s08 s18), wf_d5595965-8c3 (s10 s09 s05), wf_318414e2-288 (s03 s07 s19); watch.js wf_b400e69b-bb6 on out/film/watch3.mp4.
-To go on, in this order:
-1. rm logs/PAUSE. Look at the queue (python -m kit.gpuq status) and at each scene's NOTES.md; a helper may have been stopped in the middle of an edit, so render one still per scene before anything else.
-2. NEW FOOL ARMS are in use since 01:24 (rig.json = rig_v3, old one rig_v2.json, made by scenes/t_arm/build.py; proof out/frames/t_arm_1.50.png). The fist sits about 100 rig units further out, the left arm has a closed hand (part handL). THE BUILDERS HAVE NOT BEEN TOLD: write it into BUILDER.md, FOOL.md and the DIRECTOR.md files; every scene with the Fool needs a check of all contacts (compass tip, stick) and a new final. Scenes with their own copies of his arms (s02 s04 s05 s07 s09 s17) must take over foreR_v3, foreL_v3, handR_v3, armR_v3.
-3. s15 3D frames complete in out/frames3d/s15_d2; its composite final was waiting in the line.
-4. Resume the workflows (resumeFromRunId) or start direct.js again, then watch.js.
-5. Move the times below by the length of the pause.
+# RUNNING since 04:35, 24 December
+Pause for the usage limit was 01:25 to 04:31. New times: first pass of the last round 05:25, second 06:20, picture locked 06:30, sound until 07:00, final film, watch-through and report by about 07:45.
+Running: edit/workflows/finish.js (18 scenes); film build with s15 and all finals up to 04:35; then the whole-film critics (watch.js) on out/film/watch4.mp4; then the sound editor. If this session stops: finals are always complete files in out/scenes; build with tools/synclen.py, audio/mix.py, edit/film.py build.
 
 # How to pause everything (the user will announce a power and internet cut, time unknown)
 

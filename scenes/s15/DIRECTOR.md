@@ -9,3 +9,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. It must be HIS fault: his one line with the Compass becomes the first fold. It repeats what he did in scene 6. He cannot stop it, and he is left on the last scrap: that is the scrap he stands on in scene 16.
 2. Everything on the plain has the same stain texture (sky, ground, objects) and looks like a default 3D picture: painted sky with brush marks, engraved or painted paper on the forms, visible edges and hatching.
 3. The ball at the end hangs 1.2 s too long.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

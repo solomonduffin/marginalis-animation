@@ -22,3 +22,6 @@ d. The violet spark beside his tower in the wide shots is a hard digital streak:
 
 FROM THE DIRECTOR, 01:03, after watching your newest final.
 Now it is his city, and I understand it at once. The shell, the hats flying off, the demon who paints the painter, the red dusk: keep them. Only: (a) 13.3 to 14.2 s, the king's shot: he should command, wait, and see that nobody looks (one glance to the left, one to the right, the arm sinks), so let it run about half a second longer and take that from the wide shot before it. (b) From 1.7 to 4.2 s the three women stand exactly behind the rabbits: move them left or right until each head has air around it. (c) Never two identical posters side by side on the round tower: one straight, one hanging by one nail.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

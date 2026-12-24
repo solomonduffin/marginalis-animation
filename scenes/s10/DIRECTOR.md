@@ -21,3 +21,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. The wide view of the parade under the ribbon of music is the richest picture of the film and rests for half a second: 1 s more after it settles, 0.5 s more for the elephant with the Marotte, 1 s less for the egg creature.
 2. The torn paper at the bottom centre at 2.5 s ends in a ruler-straight vertical cut: tear it.
 3. The shell that fills the frame at the end looks like fur made of digital strokes: a large painted or engraved shell (growth lines, cracked paint, gold), or pass faster and nearer the edge.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

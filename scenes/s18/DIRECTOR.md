@@ -24,3 +24,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 Standing alone in the frame, the leap, the hand in the hole, the daisy in the seam: all there. Remaining: in the leap (15.5 s) he looks at US or at the snail, and he laughs.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

@@ -16,3 +16,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 The light behind the tear is now a wonder. Nothing more from me.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

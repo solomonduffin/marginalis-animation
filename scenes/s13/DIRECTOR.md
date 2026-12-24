@@ -13,3 +13,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 He draws a circle round himself beside her open hand: that is the whole film in one picture. Thank you. Nothing more from me except what the blind critic says.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

@@ -10,3 +10,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 The light behind the trees with its fine drawn rays, the warm accents, the long shadow: lovely. The Fool is still see-through pale at 2.5 to 4 s against the mist: a little more contrast on him alone.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

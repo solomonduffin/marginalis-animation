@@ -139,3 +139,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **01:17** Whole-film critics (third time) started on the 01:15 film, copy out/film/watch3.mp4.
 
 **01:24** User: pause for usage limit. PAUSE is on; all workflows are being stopped.
+
+**04:31** User: continue. PAUSE is off.
+
+**04:35** Last round started for 18 scenes (edit/workflows/finish.js): interrupted work, new forearms, worst critic point, then blind critic, repair, blind old/new. Lengths locked. New finish about 07:45.

@@ -1,3 +1,34 @@
 [queue] s18 final: waiting for gpu, 6 in line
 [queue] s18 final: waiting for gpu, 9 in line
 [queue] s18 final: waiting for gpu, 14 in line
+[queue] s18 final: waiting for gpu, 2 in line
+--- note from the director, scenes/s18/DIRECTOR.md ---
+From the director, 21:37. Three things that tie you to your neighbours:
+1. If a little angel appears, use the one from scene 13 (assets/cut/s13/little_gold, a Puppet with parts armL armR foreL foreR handL handR head halo skirt), not the cast's ink one: the viewer has met her there. Render it once first, nobody has tested that rig alone.
+2. Your first frame is out/handover/s17_last.png (made by the finished scene 17). Match its page colour: the grade in the engine turns bright vellum slightly olive; scenes/s17/scene.py corrects it by multiplying the page by (1.182,1.078,1.004).
+3. The daisy that the poet smelled in scene 8 was not turned to gold. If you have a moment for it, let it be here: small, white, sewn into the seam.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+4. STORY, MUST. LENGTH 30.0 s. The meaning of the ending happens off screen: at 14 s he sits large in the middle, at 19 s he is suddenly small in the margin. We must SEE him choose. When the frame line has drawn itself round the empty middle, he stands before it: the best place on the page, he could sit there again. He looks at it. He looks at the snail. He steps out over the line onto the vine and climbs onto the snail, his place. Then the camera follows the border. About 3 s.
+5. The race round the page has one even speed: slow down twice for half a second, at the top where the winged heads settle and at the lower right where the vine meets the red seam.
+6. The poet turning from gold to blue: hold 1 s longer and let him finish smelling the daisy. In the last wide shot the Fool in the margin looks up at the picture.
+7. In the repainted valley a grove and a stone gable grow out of the roof beams of the unfinished house: move or remove them (this picture is held).
+8. When creatures climb out at the start, the Fool holds out his open HAND to each: the same gesture the angel made to him.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for helping each creature out: the same gesture the angel made.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The choice is on screen now, and the border growing round the page is glorious. Remaining:
+a. In the empty frame (13 to 14.5 s) he hangs in a V with straight legs together: a leap needs bent knees, one forward one back, the head turned; and before the leap he needs his moment: he stands INSIDE the frame, the best place on the page, looks round at the emptiness, looks down at the snail waiting in the margin (4 to 6 poses each). Then he goes.
+b. 10.5 s: he sits with closed fists. When the creatures come out he helps them with the OPEN hand (show 'openR' or your own open hand), clearly visible at least twice.
+c. The first seconds after the last stitch: hold the whole company looking at the closed seam for half a second. They are safe.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The climb: at 12.4 s he sits in the margin and one pose later he stands in the frame and a snail has popped on. Show him getting up and stepping over the frame line (0.5 s), the snail crawls in. Alone in the empty centre 1 s longer: left, right, then down at the others. Then the jump.
+2. The faces in the hole vanish in one pose at the start: each stays until it is pulled out.
+3. The thread he holds at the end of 17 and the start of 18: no more than 0.7 s of stillness across the cut.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+Standing alone in the frame, the leap, the hand in the hole, the daisy in the seam: all there. Remaining: in the leap (15.5 s) he looks at US or at the snail, and he laughs.
+---
+setup 4.0s
+out/scenes/s18.mp4 720 frames in 33.8s, encoding finished 0.2s later

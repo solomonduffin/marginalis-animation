@@ -1,0 +1,28 @@
+--- note from the director, scenes/s05/DIRECTOR.md ---
+From the director, 21:08, after watching the preview. The scene tells its story and the bread rain is a joy. Two changes:
+1. MOST IMPORTANT. From 0.0 to 5 s the Fool hangs before the sun with arms straight out and legs together: it reads as a crucifixion, which is not our story. Make an X, not a T: arms up in a V, legs apart, one knee bent, weight on one foot, Marotte or compass in one hand. A delighted show-off, never the same arm height left and right. The X also rhymes with the Geometer's measuring of the Fool in s16. Same rule for every later pose in this scene.
+2. The Fool is often lost against sun and crowd (blue sleeve on blue sky, 8 to 11 s). Keep a clear gap around the figure, and let the face, not the profile of the cap, be what we see at 4.5 s and 14 s.
+3. (21:13) For the lifted Fool use the shared pose `FLOAT` from kit.motion (it comes with `from kit import *`). Picture: out/frames/t_pose_0.50.png, far right. YOUR FIRST FRAME is FLOAT with no sway (sway fades in over the first half second): s04 ends on exactly that pose. If out/handover/s04_last.png still shows the old pose, trust FLOAT, not the picture.
+
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+4. The crown slips over his eyes: that is the joke and the warning, and it is gone in half a second. Hold it 0.7 s longer (take it from the falling bread). Total stays 16 s.
+5. The Compass jumps to the left hand at 15.6 s and back at the cut to s06. Keep it in the right hand to the last frame.
+6. The Marotte: one clear second near the barrel in open space, looking up at him, ignored. Now it is lost at the left edge.
+7. The sun face is the largest thing here and the softest. Use a sharper painted or engraved sun, with a leaf-gold ring like the throne in s07. Less speckle in the sky.
+8. At 11.2 s he teleports from the house to the barrel: put the cut on the flash of a compass ring.
+
+FROM THE DIRECTOR, 23:38, newest section.
+Strangers understood the crowd, the bread and the wish. Still not on screen: (4b) the crown slipping over his eyes and being pushed back, big in the frame; (6b) the Marotte looking up at him, ignored: he once looked at it, now he does not. Also the pale halos (aged edge in single sprites, edge=.85). The house and the ground at 7.5 to 9.8 s are softer and flatter than the people: sharper ground, a real shadow under the house. The sun with the red face behind him is wonderful: at 15 s his head should be exactly in its centre, because this is the first time he wears it like a halo.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The join to scene 06 is broken: there the sun, sky and Marotte's place are different pictures. Export your true last frame to out/handover/s05_last.png with every final; the builder of 06 uses it as the picture that is lifted away.
+2. The finished house gets 0.7 s of rest with the builder's reaction (it is the first thing that will be destroyed in scene 06).
+3. The Marotte hops up for a hug; he reaches past it for the crown (0.7 s, big enough to read). This is the friendship that the end mends.
+4. White bands round everybody are twice as thick here as in the valley: half as thick, cream, not white; none round the thin legs of the Compass.
+5. He looks see-through against the disc in the first second: make him solid. Match his first pose to the end of scene 04.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The Marotte beside him, laughing, then worried, never looked at: exactly right. In the first 1.5 s he is still transparent on the disc: make him solid, darker than the face behind him.
+---
+setup 2.8s
+out/frames/s05_arms_14.80.png

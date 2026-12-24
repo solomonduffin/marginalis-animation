@@ -22,3 +22,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:15, after watching your newest final.
 The Marotte beside him, laughing, then worried, never looked at: exactly right. In the first 1.5 s he is still transparent on the disc: make him solid, darker than the face behind him.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

@@ -17,3 +17,6 @@ The daisy, the flake of gold, the crown into the hole, the silence, the hug: thi
 
 FROM THE DIRECTOR, 01:15, about the join 16 to 17 in the new complete film.
 The hole sits in exactly the same place, but the page jumps: scene 16 ends on a stained, slightly greyer page, yours begins smoother and warmer. Take scene 16's real last frame (out/scenes/s16.mp4) as your first page and let it turn into yours during the first second.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

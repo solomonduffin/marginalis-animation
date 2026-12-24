@@ -1418,6 +1418,24 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](fool/0123_arm_ab.jpg)
 
+**01:25  s19.** s19: final version 6
+
+[watch the clip](s19/0125_final.mp4)
+
+**01:26  s18.** s18: final version 7
+
+[watch the clip](s18/0126_final.mp4)
+
+## 2026-12-24 04:00
+
+**04:33  s15.** s15: final version 4
+
+[watch the clip](s15/0433_final.mp4)
+
+**04:34  fool.** The new arms tried in 11 scenes, 04:35
+
+![](fool/0434_arms_all.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

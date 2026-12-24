@@ -12,3 +12,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. The last wide push (from 17 s to the end) shows nothing new: at most 2.3 s; the time you save goes to the touch.
 2. The violet crystal in the corner after the eyes is seen for 6 frames and reads as a fault: hold it 0.7 s and let the light on his cheek answer, or leave it out.
 3. His last pose must be the first pose of scene 05 (out/handover/s05_first.png), on the ring.
+
+FROM THE DIRECTOR, 04:35.
+MUST: the Fool with his real forearms in every shot (docs/cast/FOOL.md, last section). Remove every private arm, sleeve or fist of this scene that looks different, unless it is plainly better drawn than the shared one, and check what his hands touch or hold. Length and event times are locked.

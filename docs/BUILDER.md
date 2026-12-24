@@ -66,3 +66,9 @@ render.py now reads your scene when its turn comes, not when you start it: edits
 - **Fool:** brass shoulder pins, robe over the arms, open hands for both arms (end of docs/cast/FOOL.md). **Tower:** assets/cut/s09/tower.png.
 - Stills go to the front of the GPU line, finals wait their turn: judge with stills and strips, render few finals.
 - **00:31, what the blind critics say now:** they love the ideas and choose the old masters for three reasons. (1) *Nobody reacts.* At the key moment two or three faces near it must change and look at it; use what the cast has (heads turned, other expression, hands up), held 4 poses. (2) *Crowds fuse.* Better five figures with clear gaps and different colours than ten that overlap; never two copies of one figure within one glance. (3) *Bodies are balloons.* A robe needs a knee, a lap, a seat: painted folds that run through; no blurred airbrush shadow on a body, shade with hatching.
+
+## THE LAST ROUND (04:35, 24 December). This holds over everything older.
+- **Length and event times are LOCKED.** The sound is being cut to them now. Same length in frames, same first and last frame, every event at the time in your NOTES.md. If an event must move by more than 2 frames, write it as the last line of NOTES.md: `MOVED: old -> new, what`.
+- **He has real forearms now** (docs/cast/FOOL.md, last section). Every scene with him is rendered again.
+- What the critics still choose the old masters for: nobody reacts at the key moment; crowds fuse; bodies like balloons; one figure drawn by three hands. One thing repaired completely is worth more than five touched.
+- Plan: first pass done by about 05:25, second by 06:20, picture locked 06:30.
