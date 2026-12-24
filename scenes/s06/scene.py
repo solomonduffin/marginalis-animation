@@ -439,7 +439,7 @@ def close(S,t):
         else:
             i=int(round((p-17.5)*8)); P,th=stem(LEN,0.); m=12; drawstem(S,P[:m],th[:m],W,1-(m/26),1.); leaf(P[8],th[8],1.); bx,by=P[m-1]
             S.draw2d(lambda c:[c.drawPath(skia.Path.Polygon([skia.Point(a*22-13,2),skia.Point(a*22-7+e,-h_),skia.Point(a*22-1,2)],True),skia.Paint(AntiAlias=True,Color=q)) for a,e,h_,q in((0,2,20,0xFFA9AE62),(.45,-3,30,0xFF7F8A45),(.8,4,15,0xFFC6C98A))],key='frayed',w=80,h=80,x=bx,y=by+7)
-            jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.08,.3,.7,1.25,1.75,1.55,1.64][min(i,7)]; n=12; s_=np.linspace(0,1,n); L_=LEN*(26-m)/25; k=0 if p<OPEN else FINGERS[min(2,int(round((p-OPEN)*8)))]; j=int(round((p-FREE)*8))
+            jx,jy,a=[(60,-60,13),(130,-94,17),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.08,.3,.7,1.25,1.75,1.55,1.64][min(i,7)]; n=12; s_=np.linspace(0,1,n); L_=LEN*(26-m)/25; k=0 if p<OPEN else FINGERS[min(2,int(round((p-OPEN)*8)))]; j=int(round((p-FREE)*8))
             tr=a-lp*np.clip((s_-.42)/.45,0,1)**1.2-.05*min(k,3)*s_; d=L_/(n-1); x0,y0=bx+jx,by+jy
             R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=[R_[3][0],R_[3][1],math.degrees(a),k]; flat=1.; hx0,hy0=R_[-1][0]+HK*.55*math.sin(tr[-1])-104,R_[-1][1]-HK*.55*math.cos(tr[-1])+78
             if j>=0:      # it is free: it tips over to the left, falls, and lies still on the tile beside its petals

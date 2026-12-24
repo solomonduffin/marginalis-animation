@@ -57,6 +57,8 @@ class St:
             src=np.float32([[0,h*i/(r-1)],[w,h*i/(r-1)],[w,h*(i+1)/(r-1)]]); dst=np.float32([P[i,0],P[i,-1],P[i+1,-1]]); dst[:,1]-=y0; o=cv2.warpAffine(a,cv2.getAffineTransform(src,dst),(W,y1-y0),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); o[...,:3]*=np.array(tint,np.float32)*(cv2.resize(np.asarray(shade,np.float32)[i:i+2],(W,y1-y0))[...,None] if shade is not None else 1); s.f[y0:y1]=o+s.f[y0:y1]*(1-o[...,3:])
     def shader(s,src,u,blend='over',**k):
         if blend!='mul': return
+        if 'd' in u and 'r' not in u:      # the evening of the insert
+            yy,xx=np.mgrid[:H,:W]; l=np.hypot(((xx-W/2)/(H/2)-u['c'][0])*.8,-(yy-H/2)/(H/2)-u['c'][1]); q=np.clip((2.1-l)/1.85,0,1); q=(q*q*(3-2*q))[...,None]; m=np.array([.40,.17,.22])*(1-q)+np.array([1.12,.66,.42])*q; s.f[...,:3]*=(1+(m-1)*u['d']).astype(np.float32); return
         c=u['c']; yy,xx=np.mgrid[:H,:W]; px=(xx-W/2)/(H/2); py=-(yy-H/2)/(H/2); d=np.hypot((px-c[0])/1.25,py-c[1]); a=np.clip((u['r']*1.35-d)/(u['r']*.9),0,1); a=(a*a*(3-2*a))[...,None]; lo=1+(np.array([.50,.53,.70])-1)*u['k']; hi=1+(np.array([1.1,1.05,.96])-1)*u['k']; m=lo+(hi-lo)*a; s.f[...,:3]*=(m+(1-m)*u['d']).astype(np.float32)
     def draw2d(s,fn,key=None,w=1920,h=1080,x=0,y=0,z=0,res=None,**fx):
         import skia; r=res or 1; k=('d2',key,w,h)

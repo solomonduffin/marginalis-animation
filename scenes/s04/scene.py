@@ -65,7 +65,7 @@ def game(t):
             if 15.0<=p<15.75: s=('hide','shut')
         elif n=='e': s=pick(p,[(17,('awe','look')),(18.0,('still','look'))])      # what it does from 18.5 to 19.5 is drawn in peak()
         elif n=='a': s=pick(p,[(17,('awe','look')),(18.125,('lean','look')),(18.625,('hide','look'))])
-        else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))])      # the cat and the flower reach after it, too late
+        else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))]+([(19.375,('lean','look')),(19.75,('reach','look'))] if n=='c' else []))      # the cat and the flower reach after it, too late
         o[n]=s
     return o
 def look(fx,fy,x,y):
@@ -208,7 +208,7 @@ def ending(p):
       (18.0,(dict(FLOAT,torso=-3,head=R_(-6),armL=120,foreL=12,armR=-118,foreR=-32,legL=30,shinL=-30,crest=-28),pull)),
       (18.125,(dict(FLOAT,torso=6,head=R_(-10),armL=104,foreL=40,armR=-84,foreR=-62,legL=46,shinL=-58,legR=-6,shinR=-30,crest=20),pull)),
       (18.25,(dict(FLOAT,torso=-8,head=R_(-4),armL=92,foreL=58,armR=-108,foreR=-60,legL=52,shinL=-72,legR=4,shinR=-48,crest=-24),pull)),
-      (18.375,(dict(torso=8,head=8,armL=34,foreL=116,armR=-40,foreR=-112,legL=62,shinL=-96,legR=20,shinR=-76,crest=24,h_compass=50),push)),
+      (18.375,(dict(torso=17,head=20,armL=10,foreL=130,armR=-18,foreR=-126,legL=70,shinL=-108,legR=32,shinR=-92,crest=28,h_compass=50),push)),
       (18.5,(dict(torso=19,head=22,armL=6,foreL=136,armR=-14,foreR=-128,legL=72,shinL=-112,legR=36,shinR=-98,crest=30,h_compass=50),push)),
       (18.625,(dict(torso=4,head=8,armL=66,foreL=84,armR=-66,foreR=-86,legL=58,shinL=-66,legR=-8,shinR=-40,crest=6,h_compass=50),push)),
       (18.75,(dict(torso=-6,head=-2,armL=98,foreL=36,armR=-96,foreR=-44,legL=54,shinL=-40,legR=-26,shinR=-18,crest=-10,h_compass=50),push)),
@@ -502,16 +502,16 @@ OUT0,OUT1,OX,OY,OS=15.75,99.,712,352,62.
 CK=(545,800)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
-# ---- 18.5 to 19.5, close: the line goes over the child. Fingers, arm, face; then it is grey and still looks at us
-PK0,PK1=18.5,19.5
-PX,PY,PH=-400.,846.,950.      # the child: x, foot, height, on the screen
-FX,FY,FHH=-842.,900.,960.      # the flower beside it
+# ---- 18.5 to 19.625, close: the line goes over the child. Fingers, arm, face; then it is grey and still looks at us
+PK0,PK1=18.5,19.625
+PX,PY,PH=-330.,846.,950.      # the child: x, foot, height, on the screen
+FX,FY,FHH=-800.,900.,950.      # the flower beside it
 PCX,PCY=905.,-30.             # the middle of the ring: he hangs in it, half out of the picture
 def pline(t):
     """x of the line at the height of the middle: it crawls to the fingers, stops there, breaks through, slows on the face"""
-    return keys(t,[(18.5,300),(18.86,196),(18.875,196),(19.0,-228,lambda u:u**.8),(19.21,-470,lambda u:u),(19.33,-655,lambda u:1-(1-u)**2),(19.5,-672)])
-def pchild(p): return pick(p,[(18.5,('D_reach','hD_see',-2,-3,0)),(18.625,('D_reach','hD_fear',2,2,8)),(18.75,('D_push','hD_fear',4,5,14)),(18.875,('D_hit','hD_hit',-4,-10,-8)),(19.0,('D_hit','hD_hit',-5,-7,-12)),(19.125,('D_hit','hD_hit',-4,-5,-10)),(19.25,('D_hit','hD_still',-2,-2,-6)),(19.375,('D_drop','hD_ask',0,-6,0))])      # body, head, lean, tilt of the head, x
-def pflower(p): return pick(p,[(18.5,('C_look','hC_see',2,4,0)),(18.75,('C_look','hC_fear',4,6,4)),(19.0,('C_reach','hC_fear',7,8,14)),(19.125,('C_reach','hC_fear',9,9,22)),(19.375,('C_hide','hC_hand',-5,-8,-18))])
+    return keys(t,[(18.5,350),(18.86,266),(18.875,266),(19.0,-160,lambda u:u**.8),(19.21,-425,lambda u:u),(19.33,-590,lambda u:1-(1-u)**2),(19.625,-612)])
+def pchild(p): return pick(p,[(18.5,('D_reach','hD_see',-2,-3,0)),(18.625,('D_reach','hD_fear',2,2,8)),(18.75,('D_push','hD_fear',4,5,14)),(18.875,('D_hit','hD_hit',-3,-10,-2)),(19.0,('D_hit','hD_hit',-3,-7,-4)),(19.125,('D_hit','hD_hit',-2,-5,-2)),(19.25,('D_hit','hD_still',0,-2,0)),(19.375,('D_drop','hD_still',0,0,0)),(19.5,('D_drop','hD_ask',0,-6,0))])      # body, head, lean, tilt of the head, x
+def pflower(p): return pick(p,[(18.5,('C_look','hC_see',0,2,0)),(18.75,('C_look','hC_fear',1,4,0)),(19.0,('C_reach','hC_fear',2,6,4)),(19.125,('C_reach','hC_fear',3,8,8)),(19.375,('C_hide','hC_hand',-2,-6,-6)),(19.5,('C_hide','hC_fear',-1,4,-4))])
 def pfigs(S,p,which=('C','D'),**fx):
     for k,(bo,hd,ln,ti,dx),x0,y0,h0,hs in(('C',pflower(p),FX,FY,FHH,1.42),('D',pchild(p),PX,PY,PH,1.60)):
         if k not in which: continue
@@ -519,21 +519,21 @@ def pfigs(S,p,which=('C','D'),**fx):
 def pflakes(S,t):
     """its colour comes off at the line and falls"""
     r=np.random.RandomState(5); n=150; u=r.uniform(0,1,n); x=np.where(u<.5,r.uniform(-300,150,n),PX+r.normal(0,85,n)); y=np.where(u<.5,60+r.normal(0,12,n),np.where(u<.8,-115+r.normal(0,80,n),r.uniform(60,420,n))); tt=np.linspace(18.875,19.4,64); xl=np.array([pline(q) for q in tt]); t0=np.interp(-x,-xl,tt); d=t-t0; ok=(d>0)&(d<.5)
-    if ok.any(): x,y,d,z=x[ok],y[ok],d[ok],r.uniform(.6,1.4,n)[ok]; S.points(np.stack([x-190*d*z,y+60*d+620*d*d*z],1),7.5*z*(1-d/.55),np.stack([1.5*np.ones_like(d),.42+.1*z,.13*np.ones_like(d),np.clip(1.6-3.2*d,0,1)],1))
+    if ok.any(): x,y,d,z=x[ok],y[ok],d[ok],r.uniform(.6,1.4,n)[ok]; S.points(np.stack([x-190*d*z,y+60*d+620*d*d*z],1),10.*z*(1-d/.55),np.stack([1.5*np.ones_like(d),.42+.1*z,.13*np.ones_like(d),np.clip(1.6-3.2*d,0,1)],1))
 def peak(S,t):
     p=step(t); u=smooth(prog(t,PK0,PK1)); S.camera(zoom=1+.045*u,x=-26*u,y=-4*u); xl=pline(t); rr=PCX-xl; hit=math.exp(-max(0,t-18.875)*9) if t>=18.875 else 0.; sh=7*hit*(1 if int(t*24)%2 else -1); S.camera(zoom=1+.045*u+.012*hit,x=-26*u+sh,y=-4*u)
     S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(.15,.13,.085)); m=lamp(S,xl+40,PCY+20,900,pw=1.1); S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(1.12*(1+.35*hit),.70*(1+.35*hit),.25*(1+.35*hit)),blend='add',mask=m)
-    with S.group(blend='mul'): pfigs(S,p,emit=1.5,sharp=0.)
-    night(S,PCX,PCY,rr,.95)
     a,b=S.project(PCX,PCY); f=(S.project(PCX+100,PCY)[0]-a)/100
+    with S.group(blend='mul'): pfigs(S,p,('C',),emit=1.5,sharp=0.); pfigs(S,p,('D',),emit=1.22,sharp=0.); S.shader(INSIDE,dict(CC=(a/540,-b/540),RD=rr*f/540))      # inside the line no red is left on the stone
+    night(S,PCX,PCY,rr,.95)
     with S.group(keep=True) as gm: S.shader(INSIDE,dict(CC=(a/540,-b/540),RD=rr*f/540))
-    with S.group(keep=True) as g: pfigs(S,p,sharp=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.50,1.38,1.16))
+    with S.group(keep=True) as g: pfigs(S,p,sharp=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.30,1.21,1.04))
     S.layer(g,mask=gm['tex'])
     # he, behind it all, half in the picture: he laughs and does not look
-    st=fool_state(t); pose=st['pose']; H=1240.; S.fool2.draw(PCX+40,PCY+.52*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','reach'),tint=(.52,.40,.27),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
-    ring(S,PCX,PCY,rr,k=1.15+1.1*hit,px=4.2,a0=.6)
+    st=fool_state(t); pose=st['pose']; H=1240.; S.fool.draw(PCX-50,PCY+.53*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','openS'),tint=(.66,.52,.36),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
+    ring(S,PCX,PCY,rr,k=1.0+1.1*hit,px=3.7,a0=.6)
     pflakes(S,t)
-    if t<19.05: star(S,xl-3,62,40+8*sin(t*40)+120*hit,(.9*ramp(t,18.6,18.86)+1.3*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
+    if t<19.05: star(S,xl-3,62,36+7*sin(t*40)+46*hit,(.9*ramp(t,18.6,18.86)+.7*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
     motes_close(S,t)
 def final(S,t):
     """cause and effect in one view: the child on the wall and him in the ring, near; then back to the picture scene 05 begins with"""

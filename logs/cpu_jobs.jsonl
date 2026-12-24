@@ -232,3 +232,7 @@
 {"at": "06:04:29", "label": "sound mix", "wait": 0.0, "run": 57.9}
 {"at": "06:05:26", "label": "s04 bake peak", "wait": 0.0, "run": 20.7}
 {"at": "06:06:18", "label": "s04 bake peak", "wait": 0.0, "run": 14.5}
+{"at": "06:08:44", "label": "s04 bake peak", "wait": 0.0, "run": 27.6}
+{"at": "06:08:51", "label": "sound mix", "wait": 0.0, "run": 88.2}
+{"at": "06:11:32", "label": "s04 bake peak", "wait": 0.0, "run": 67.3}
+{"at": "06:12:54", "label": "s15 ink cut", "wait": 0.0, "run": 224.0}

@@ -105,7 +105,7 @@ def fool(t):
         elif s<16.: pose,face=(WOB1 if int(round(s*8))%2==0 else WOB2),'shock'
         elif s<TURN: pose,face=FLY1,'wonder'
         else: pose,face=(AWAY1,'wonder') if s<16.75 else (AWAY2,'sad'); sw={'eyes':'up'}
-        if OFF<=s<TEAR: pose={**pose,'shinL':(pose['shinL'],0,0,1,.6),'shinR':(pose['shinR'],0,0,1,.6)}      # the shins shortened: the feet stay down in the fold
+        if OFF<=s<15.375: pose={**pose,'shinL':(pose['shinL'],0,0,1,.6),'shinR':(pose['shinR'],0,0,1,.6)}      # the shins shortened: the feet stay down in the fold
         pose=add(pose,dangle(t,1.3),dict(tasL=18))
     a,b=pxc([w,w+up*h],CF); hh=float(np.hypot(*(b-a)[:2])); rot=math.degrees(math.atan2(b[0]-a[0],a[1]-b[1])); k=3.130
     if sh=='C': rot=rot*.75; hh=max(hh,h*viewc(CF)[4]/a[2]*.9)

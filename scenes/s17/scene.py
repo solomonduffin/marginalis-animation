@@ -73,7 +73,7 @@ CAM=[(0,(0,0,0)),]
 def camera(t):
     """x, y, zoom. A long fall towards the dot, a rest at the hole, then a slow drift to the one who sits beside it."""
     if t<3.3: u=ramp(t,.30,3.3,0,1,lambda q:smooth(q)**.92); z=math.exp(lerp(math.log(Z0),math.log(2.36),u)); q=smooth((z-.55)/1.8); return 138*q,-20*q,z
-    k=keys(t,[(3.3,(138.,-20.,math.log(2.36))),(4.0,(140.,-20.,math.log(2.42))),(6.0,(-292.,16.,0.),smoother),(6.875,(-292.,16.,0.)),(8.75,(-384.,-14.,math.log(1.56)),smoother),(12.625,(-376.,-12.,math.log(1.60)),lambda u:u),(15.25,(-292.,16.,math.log(1.03)),smoother),(15.9,(-292.,16.,math.log(1.045)),lambda u:u),(18.1,(-590.,22.,math.log(1.27)),smoother),(20.5,(-598.,18.,math.log(1.30)),lambda u:u),(22.7,(-404.,-14.,math.log(1.64)),smoother),(24.9,(-410.,-16.,math.log(1.71)),lambda u:u),(25.75,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
+    k=keys(t,[(3.3,(138.,-20.,math.log(2.36))),(4.0,(140.,-20.,math.log(2.42))),(6.0,(-292.,16.,0.),smoother),(6.875,(-292.,16.,0.)),(8.75,(-384.,-14.,math.log(1.56)),smoother),(12.625,(-376.,-12.,math.log(1.60)),lambda u:u),(15.25,(-292.,16.,math.log(1.03)),smoother),(15.9,(-292.,16.,math.log(1.045)),lambda u:u),(18.1,(-590.,22.,math.log(1.27)),smoother),(20.5,(-598.,18.,math.log(1.30)),lambda u:u),(22.7,(-526.,-15.,math.log(1.66)),smoother),(24.9,(-532.,-16.,math.log(1.74)),lambda u:u),(25.75,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
     n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=.55*ramp(t,6.7,8.3)+.45*ramp(t,12.0,14.7)-ramp(t,14.9,17.5)          # it gets darker for the white flower, and once more when the crown is gone
@@ -114,8 +114,8 @@ TOUCH=21.125
 def tau(t): return ramp(t,TOUCH,23.95,-.05,1.16,lambda u:u**.92)
 ON=next(i/8 for i in range(8*24,8*26) if tau(i/8)>1.02)
 def lapstick(p): return pick(p,HUGS)
-HUGA=21.375; FREE=HAIL+.75          # between these he holds it with the two arms that are drawn for this hug (build_peak.py); the stick keeps its place in them
-HUGS=[(21.125,(908,1672,-11)),(21.25,(948,1652,-9)),(21.375,(960,1650,-10)),(21.5,(962,1650,-10)),(FREE,(972,1650,-12.4))]          # upright against him, its cheek on his; it gets its old place again when he looks up
+HUGA=21.125; FREE=HAIL+.75          # between these he holds it with the two arms that are drawn for this hug (build_peak.py); the stick keeps its place in them
+HUGS=[(21.125,(954,1654,-10)),(21.25,(960,1650,-10)),(21.375,(960,1650,-10)),(21.5,(962,1650,-10)),(FREE,(972,1650,-12.4))]          # upright against him, its cheek on his; it gets its old place again when he looks up
 CURL=[(21.375,-5),(21.5,-10),(21.75,-13),(22.25,-15.5),(22.5,-16.5),(22.875,-13.5),(23.125,-11.),(23.375,-8.5),(23.625,-10.5),(23.875,-9.),(24.125,-8.),(24.375,-6.)]
 def curl(p):
     """how far his back rounds over the little one (degrees at the neck): the squeeze, a breath, a slow rock, and then the laughter shakes it"""
@@ -197,7 +197,7 @@ def fool(p,t):
         o['swap']=dict(eyes=e,brows=b,mouth=m)
         # the arms last, when chest and seat are known. On his knees the hands stay where they are while he leans; everything else goes with the chest (card pixels)
         if HUGA<=p<FREE:          # the hug: two whole arms, drawn round the stick; they go with the chest. Its thumb strokes the little one
-            near_=p<HAIL; o['arms']=('hugL','hugF','flank')+(('hugR','hugT') if near_ else ('armR','foreRo')); q['hugT']=pick(p,STROKE)
+            near_=21.25<=p<HAIL; o['arms']=('hugL','hugF','flank')+(('hugR','hugT') if near_ else ('armR','foreRo')); q['hugT']=pick(p,STROKE)
         if L=='hug': grip(q,p,'foreL',pick(p,[(21.,128),(HAIL+.75,200),(HAIL+.875,GRIP)]))
         elif p<18.625 or 19.125<=p<20.25: _F.reach(q,p,'foreLo',at(q,p,'seat',(612,1846)))
         else: _F.reach(q,p,'foreLo',at(q,p,'torso',pick(p,[(18.625,(310,1290)),(18.75,(236,1392)),(18.875,(258,1366)),(19.,(232,1398)),(20.25,(236,1300)),(20.375,(262,1010)),(20.5,(256,850)),(20.625,(248,836)),(20.75,(262,960)),(20.875,(330,1150)),(21.,(470,1330))])))

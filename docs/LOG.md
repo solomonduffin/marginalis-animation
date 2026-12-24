@@ -181,3 +181,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:04** s09 final 06:04 watched: finished. s16: the blind comparison brought back the version with the letter A; its reason (ring does not close) was right, so now the Compass sits hinge down and its bar closes the ring; final rendering.
 
 **06:07** s16 final 06:06 watched: the Compass closes the ring. Finished, copy in out/versions/s16_crown.
+
+**06:11** s14 final 06:10 watched: finished (brass ring on the nail).
+
+**06:12** s03 final 06:12 watched: finished.

@@ -15,8 +15,8 @@ INK=A(.115,.105,.115); BR=A(.27,.205,.165); rs=np.random.RandomState(7); N=[(lam
 v=lambda a,l:np.array([math.cos(math.radians(a)),math.sin(math.radians(a))])*l
 def seg(p,q):
     d=np.array(q,float)-p; L=math.hypot(*d); d/=L; u=(X-p[0])*d[0]+(Y-p[1])*d[1]; w=-(X-p[0])*d[1]+(Y-p[1])*d[0]; return u,w,L,d
-def tube(p,q,r0,r1,bulge=0.):
-    u,w,L,_=seg(p,q); k=np.clip(u/L,0,1); r=r0+(r1-r0)*k+bulge*np.sin(np.pi*k); e=np.hypot(np.where(u<0,u,np.where(u>L,u-L,0)),w); return r-e+N[2]*1.3        # > 0 inside
+def tube(p,q,r0,r1,bulge=0.,pit=False):
+    u,w,L,_=seg(p,q); k=np.clip(u/L,0,1); r=r0+(r1-r0)*k+bulge*np.sin(np.pi*k); e=np.hypot(np.where(u<0,np.where(w*(q[0]-p[0])>0,0,u) if pit else u,np.where(u>L,u-L,0)),w); return r-e+N[2]*1.3        # > 0 inside
 def cloth(p,q,off):
     u,w,L,_=seg(p,q); h,ww=CL.shape[:2]; return cv2.remap(CL,np.mod(w+off,ww).astype(np.float32),np.mod(u*1.0+off*1.7+40,h).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 def curve(p,n=60):
@@ -83,12 +83,12 @@ def fist(mid,ang,s=.24):
 def over(c,a,c2,a2,sh=0.):
     if sh: q=bl(np.roll(a2,(7,-5),(0,1)),5)*sh*(1-a2); c=c*(1-q[...,None])
     n=a2+a*(1-a2); return (c2*a2[...,None]+c*(a*(1-a2))[...,None])/np.maximum(n,1e-3)[...,None],n
-_h=[(100,84),(100,150),(96,200),(80,245),(56,280),(20,310),(-40,340)]; HOLE=np.array([(np.interp(y,[q[1] for q in _h],[q[0] for q in _h]),y) for y in range(60,340,4)],float); HOLE[:,0]=cv2.GaussianBlur(HOLE[:,0].astype(np.float32).reshape(-1,1),(1,0) if 0 else (1,9),2.5).ravel()      # the armhole lies at the edge of the jacket now: shoulder corner to armpit; the sleeve comes out from UNDER it
+_h=[(100,84),(100,150),(94,200),(78,245),(56,285),(42,312),(39,345),(39,460)]; HOLE=np.array([(np.interp(y,[q[1] for q in _h],[q[0] for q in _h]),y) for y in range(60,460,4)],float); HOLE[:,0]=cv2.GaussianBlur(HOLE[:,0].astype(np.float32).reshape(-1,1),(1,0) if 0 else (1,9),2.5).ravel()      # the armhole lies at the edge of the jacket now: shoulder corner to armpit; the sleeve comes out from UNDER it
 def arm(S,E,Wr,hnd,ha=0.,up=False,s=1.18,mir=False):
     """S shoulder, E elbow, Wr wrist: torso points. hnd: 'open','flat','fist'"""
     S,E,Wr=(np.array(p,float) for p in(S,E,Wr)); d1,d2=(E-S)/math.hypot(*(E-S)),(Wr-E)/math.hypot(*(Wr-E)); a2=math.degrees(math.atan2(d2[1],d2[0])); n1,n2=np.array([-d1[1],d1[0]]),np.array([-d2[1],d2[0]]); tr=1 if d1[0]*d2[1]-d1[1]*d2[0]>0 else -1       # tr: to which side it bends
     bend=abs(math.degrees(math.acos(np.clip(d1@d2,-1,1)))); L2=math.hypot(*(Wr-E)); L1=math.hypot(*(E-S))
-    up_=tube(S,E,92,64,3); hx=np.interp(Y,HOLE[:,1],HOLE[:,0]); up_=np.minimum(up_,hx-X+N[1])
+    up_=tube(S,E,88,64,3,hnd!='flat'); hx=np.interp(Y,HOLE[:,1],HOLE[:,0]) if hnd!='flat' else np.interp(Y,[84,150,230,290,320],[100,100,98,120,400]); up_=np.minimum(up_,hx-X+N[1])
     if bend>50: up_=np.maximum(up_,tube(E-d1*20,E+d1*14-n1*tr*10,60,44))       # the point of the elbow
     lo=tube(E,Wr,65,47,7); lo=np.minimum(lo,seg(E,Wr)[2]-4-seg(E,Wr)[0])
     # folds of the upper arm: gathers at the armhole, a long drag line, the crook

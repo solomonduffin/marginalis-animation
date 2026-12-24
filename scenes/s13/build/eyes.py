@@ -22,3 +22,4 @@ def make(base,iris,r,out,shift):
     Image.fromarray(np.clip(o,0,255).astype(np.uint8)).save(O+out)
 make('eyes_goldwide','eyes_gold',54,'eyes_goldup.png',(-.17,-.24))
 make('eyes_wide','eyes_wide',50,'eyes_downside.png',(-.17,.20))
+make('eyes_goldwide','eyes_gold',54,'eyes_goldside.png',(-.22,.07)) # at the Compass in front of him (13.9-14.9)

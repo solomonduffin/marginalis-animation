@@ -1820,6 +1820,26 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s16/0606_q_s16c.jpg)
 
+**06:09  s14.** s14 after round 1 of the gauntlet: he measures the nail, then draws his small circle in gold leaf; the tower sinks and he slides
+
+[watch the clip](s14/0609_s14.mp4)
+
+**06:10  s14.** Scene 14: a brass ring on the giant's nail
+
+![](s14/0610_q_s14.jpg)
+
+**06:12  s03.** s03: final version 9
+
+[watch the clip](s03/0612_final.mp4)
+
+**06:12  s06.** Before and after: his hand, drawn new, lets go of the poppy finger by finger
+
+![](s06/0612_s06_letting_go.jpg)
+
+**06:12  s03.** Scene 3: a wood full of eyes, a light on the hill
+
+![](s03/0612_q_s03.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

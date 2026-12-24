@@ -1,26 +1,22 @@
-# s02 The good valley: notes (round 7)
+# s02 The good valley: notes (round 8)
 
-19 s, one travelling shot to the right with four rests: the page, the hat, the snail, the trick. Files: scene.py (zones A and B, camera, far planes), dog.py (dog and butterfly), zonec.py (builders, pig, Fool, snail, the trick, the close look at his face, the wood), valley.py (the painted set, shared, unchanged), cpu.py (quick look without the graphics card), bake_r7.py (round 7: real forearms, the digger's eyes, the poet behind his book), bake_r6.py, bake_r5.py and bake_r4.py (drawings of rounds 6, 5 and 4), bake_r3.py, bake_fool2.py, bake_r2.py (earlier drawings).
-Older versions are whole in out/versions/s02_r1, s02_r2, s02_r5 (round 5), s02_last0 (round 6), s02_dir and s02_dir2 (round 3 video with the round 4 sources, the far planes and the digger before round 5).
+19 s, one travelling shot to the right with four rests: the page, the hat, the snail, the trick; then in to his face, and out again to a wide view in which he goes. Files: scene.py (zones A and B, camera, far planes), dog.py (dog and butterfly), zonec.py (builders, pig, Fool, snail, the trick, the close look at his face, the way out, the wood), valley.py (the painted set, shared, unchanged), cpu.py (quick look without the graphics card), bake_r8.py (round 8: the Fool from behind, the first trunk as a layer, the digger's head turned away), bake_r7.py and older (earlier drawings).
+Older versions are whole in out/versions: s02_r1 (round 7, the version before this one), s02_r1_0122 (24 Dec, 01:22; the older notes call it s02_r1), s02_r1_2057, s02_r2, s02_r5, s02_last0 (round 6), s02_dir, s02_dir2.
 
-## Second by second
-- 0.0 the wide valley, exactly the picture scene 01 ends on. 0.125 a white butterfly rises out of the near grass, 0.5 the dog bursts out after it. The camera sinks and closes in on the dog at once (zoom 1.4 by 2.5) and runs with it; very slowly, over three seconds, a cloud takes a little light off the plough, the flock and the far bank; the horse stays white and its harness red.
-- 2.875 the dog stops at the sheep, the butterfly hangs in front of the dark tree; the painter is whole in the frame (2.9 to 4.5). 3.375 leaps, the flock hops apart. 0.375 to 3.4 paint appears under her brush; 4.125 she steps back to look and stays so until 7.25.
-- 5.0 the poet walks into the tree and stands dazed. 5.375 the butterfly settles on his hat. The camera rests until 6.2.
-- 5.375 a page lifts in his book, slides out, 5.625 sails off to the left. 5.5 the dog stops, ears up, watches it down. 5.875 crouch, the page lies in the grass, 6.0 leap, 6.125 grab, 6.375 off. 6.25 the poet bends after it and throws up his arm.
-- 6.25 the carrier takes up his walk. 7.25 and 7.375 the dog is between his legs. 7.5 he pitches forward, 7.75 throws himself back. 8.0 to 8.25 the end of the beam against the cap; 8.375 the cap flies; 8.875 to 9.0 it lands on the pig. 8.25 the dog stops beyond the pig and looks back with the page in its mouth.
-- 8.625 the digger looks up, 8.75 lifts his arm, 8.875 to 9.125 feels his bald head, 9.25 sees the pig in his cap; held.
-- 9.75 the Fool looks round the corner of the house. 10.0 the dog bolts with the page (now in front of the snail). 10.25 the Fool hops, 10.5 lands. 11.0 the toe stops against the shell, 11.25 in the air, 11.375 flat; 11.75 pushes himself up on one hand and his knees, 11.875 up on his knees, dizzy, 12.0 down on his seat.
-- 12.25 eye to eye with the snail, 12.5 a small nod, 12.625 the Marotte's dry look. (The hand to the cap is gone: nobody understood it.) 12.75 to 13.0 gets up; the camera draws back and shows the villagers.
-- THE TRICK. 13.125 "look!", open hand up to them. 13.375 crouch, 13.5 to 13.75 a leap clean over the snail with the Marotte turning over his head, 13.875 lands. 14.0 there he stands: open hand out, Marotte high, a big smile. 14.0 to 14.5 half a second in which NOBODY moves and nobody is turned to him; the camera goes nearer.
-- THREE REFUSALS, one after the other, he holds his pose. The digger: 14.5 turns his head, 14.625 turns round to him, eyes on his face, 14.875 on his shoes, 15.0 turns his back, nose up. The poet: 14.625 looks up, 15.0 lifts the book, 15.125 it is in front of his face and stays there. The carrier: 14.75 looks over his shoulder, 15.125 walks out of the picture with his beam. 15.125 to 15.375 nothing: the arm still out, the smile stuck, the brows go up.
-- 15.375 the arm begins to sink, 15.5 the smile goes. The camera goes in to him (15.4 to 15.8). 15.625 to 16.875 HIS HURT FACE, ten poses, large, the camera creeps nearer: eyes on them (to 16.0), a blink (16.125), once more to them, hoping (16.25 to 16.5), down (16.625, 16.75).
-- 16.875 to 17.125 he looks up at the open rafters of the half-built house (three poses). In scene 05 he finishes it.
-- 17.25 he lifts the Marotte, 17.375 to 17.625 she is beside his face, he bends his head down to her, both sad.
-- 17.75 he lets her sink and looks at the wood, still standing, two poses. 18.0 the first tree shows at the right edge, he turns and goes, 18.125 one last look back over his shoulder, 18.25 head down, 18.375 behind the first tree, the Marotte last. 18.46 to 18.95 trees pass; the trunk that scene 03 opens on fills the frame, in its old place.
+## Second by second (film time, round 8)
+- 0.0 the wide valley, exactly the picture scene 01 ends on. 0.125 a white butterfly, 0.5 the dog bursts out after it; the camera sinks and runs with it.
+- 2.875 the dog stops at the sheep, 3.25 leaps, the flock hops apart. 4.0 the painter steps back to look.
+- 4.875 the poet walks into the tree. 5.25 the butterfly settles on his hat, a page lifts in his book, 5.375 the dog stops, 5.75 the page lies in the grass, 5.875 leap, 6.0 grab, 6.25 off. 6.125 the poet bends after it.
+- 7.125 the dog is between the carrier's legs, 7.375 he pitches forward, 7.625 back. 7.875 to 8.125 the beam against the cap, 8.25 the cap flies, 8.75 the digger feels his bald head, 8.875 the cap lands on the pig, 9.125 he sees it (held, on under the next beat).
+- 9.5 the Fool looks round the corner, 9.75 the dog bolts, 10.0 hop, 10.25 landing. From about 10.6 the dark wood stands at the right edge of the meadow and is seen behind the whole fall. 10.75 toe on the shell, 11.0 air, 11.125 flat, 11.5 hands and knees, 11.625 down on his seat (the pose standing on his knees is gone: it read as out of order), 11.75 eye to eye with the snail, 12.0 nod, 12.125 the Marotte's dry look, 12.25 gets up.
+- THE TRICK 12.625 "look!", 12.875 crouch, 13.0 leap, 13.375 lands, 13.5 there he stands; until 14.0 nobody moves.
+- THREE REFUSALS. Digger: 14.0 turns his head, 14.125 turns round, 14.375 his shoes, 14.5 turns his back, 14.625 only the back of his head is left. Poet: 14.125 looks up, 14.5 lifts the book, 14.625 in front of his face. Carrier: 14.25 looks, 14.625 walks out. 14.625 to 14.875 nothing.
+- 14.875 the arm sinks, 15.0 the smile goes, the camera goes in. 15.0 to 16.0 HIS HURT FACE (blink 15.5, hoping 15.625, down 15.875). Behind him the digger digs on with his head turned away and the poet reads on.
+- 16.125 and 16.25 he looks up at the open rafters. 16.375 to 16.75 the Marotte beside his face, both sad.
+- THE WAY OUT. 16.875 he lets her sink and looks towards the wood; 17.0 his shoulders drop, the camera draws back; 17.125 he has turned his back to us and goes, small, head down, the stick dragging behind him, past the snail, over the empty grass (seven poses, the wide view stands from 17.45). 18.0 he stops at the first tree and looks back over his shoulder (three poses): they are at work; only the snail looks after him. 18.375 behind the first trunk, the stick last. 18.5 and 18.625 a dim figure in the dark between the trees. The camera follows from 18.3 and passes the trees; from 18.78 the trunk that scene 03 opens on, in its old place.
 
-## Sound cues (film time, round 7)
-0.0 plough and harness | 0.125 flutter | 0.5 dog out of the grass, running (steady to 2.875) | 2.875 dog stops | 3.375 leap, sheep scatter | 5.0 bump, leaves | 5.375 paper lifts, to 5.875 paper flutter | 5.875 paper lands | 6.0 leap | 6.125 to 6.375 growl and tug | 7.25 dog through legs | 7.5 grunt | 8.0 beam on cap | 8.375 cap flies | 8.875 pat, 9.0 cap on pig, 9.125 pat | 9.25 to 9.75 near SILENCE | 9.75 bell of the cap | 10.0 dog bolts | 10.25 hop, 10.5 landing | 11.0 toe on shell | 11.375 thud | 11.75 hand and knees, small bells, 12.0 sits down with a bump | 12.25 to 12.5 SILENCE, only wind | 12.75 stick on the ground | 13.125 bright small bell ("look!") | 13.375 breath in, 13.5 leap, whirr of the stick, bells to 13.75 | 13.875 landing | 14.0 a proud jingle, then NOTHING to 14.5: the spade and the steps have stopped | 14.625 boots turn, 15.0 boots turn back | 15.125 the book claps up in front of the face, a page rustles; steps of the carrier, going away, 15.125, 15.25, 15.375 | 15.5 one last bell as the arm sinks | 15.625 the spade goes on (strokes about every half second), far away; almost silence to 16.875 | 16.875 a creak of timber from the roof | 17.25 very small bell of the Marotte as he lifts her | 17.375 to 17.75 silence | 17.75 a low breath from the wood | 18.0 slow steps, stick on the ground, 18.0, 18.25, 18.375 | 18.42 to 18.95 dark whoosh of the trees
+## Sound cues (film time, round 8)
+0.0 plough and harness | 0.125 flutter | 0.5 dog running (steady to 2.875) | 2.875 dog stops | 3.25 leap, sheep scatter | 4.0 the painter steps back | 4.875 bump, leaves | 5.25 paper lifts, flutter to 5.75 | 5.75 paper lands | 5.875 leap | 6.0 to 6.25 growl and tug | 6.25 runs off | 7.125 dog through legs | 7.375 grunt | 7.625 step back | 7.875 beam on cap | 8.25 cap flies | 8.75 pat, 8.875 cap on pig, 9.0 pat | 9.125 to 9.5 near SILENCE | 9.5 bell of the cap | 9.75 dog bolts | 10.0 hop, 10.25 landing | 10.75 toe on shell | 11.125 thud | 11.5 hands and knees | 11.625 sits down with a bump | 11.75 to 12.0 SILENCE, only wind | 12.125 dry small bell of the Marotte | 12.25 stick on the ground | 12.625 bright bell ("look!") | 12.875 breath in, 13.0 leap, whirr, bells to 13.25 | 13.375 landing | 13.5 a proud jingle, then NOTHING to 14.0 | 14.125 boots turn, 14.5 boots turn back | 14.625 the book goes up; steps of the carrier 14.625, 14.75, 14.875 | 15.0 one last bell as the arm sinks | 15.125 the spade goes on, far away (a stroke about every second), to the end of the wide view | 16.125 a creak of timber | 16.375 very small bell of the Marotte | 16.5 to 16.875 silence | 16.875 a low breath from the wood | 17.125 to 17.875 slow steps on grass, about one every three poses (17.125, 17.5, 17.875), the stick dragging with them | 18.0 he stops: wind, the far spade | 18.375 one step, a rustle | 18.45 to 18.95 dark whoosh of the trees
 
 ## Scans on screen (all recorded in research/sources as CC0 or Public domain, use "film")
 Landscape: lathem_george_castle, lathem_martin_castle, lathem_patmos, lathem_christopher_river, bles_john_baptist_cleveland, bening_baptism, bening_flight_egypt, city_getty_ms51_walled, spinola_apr_milking, spinola_may_music, spinola_jun_sheep, spinola_jul_mowing, spinola_sep_plowing, spinola_nov_threshing.
@@ -28,9 +24,19 @@ Figures: weltchronik (the digger's head, through assets/cut/cast/wrk_crank), spi
 Paper: vellum_ljs225_endleaf. Shared puppets: Fool and Marotte, the snail (Bodleian Douce 366, CC BY-NC, needs its credit line), and the open hand of the Waver (assets/cut/cast/waver). The leaves of the closing plate are read from assets/cut/s03.
 
 ## Rebuild order
+Last of all bake_r8.py (reads the back view of scene 12, assets/cut/s12/fool_back, and copies it; run it after bake_r7.py). The notes on rounds 7 and older below keep their own times.
 bake1, 2, 3, bake_cast, patch4, bake4, patch5, bake5, bake6, bake_horse, bake_rim, patch6, cut6, cut7, bake7, bake8, bake_dog, rig1 to rig4, bake_strokes, bake9, then bake_fool2, bake_r2, bake_r3, bake_r4 (edges, digger, far, mend, towns, pins, wood; first argument is a scratch folder; mend only right after far), bake_r5 (far, blue, digger, leaf), bake_r6 (eyes, digger). bake_r5 blue and digger start from the round 4 pictures in out/versions/s02_dir2/plates and /builder1: after a new bake_r4, copy its far_ink.png and builder1 there first.
 bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_before9 and always starts from that copy: after re-running an earlier bake, delete the matching file there. bake6 and bake7 take wood grain from field2.png, so run them before bake9.
 bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared rig, the digger's faces head7_*.png and torso7_b.png, and the poet's armUp.png and bookUp.png.
+
+## Decisions in round 8 (24 December, 05:50 to 06:15)
+- Critic's worst problem: the exit was half a second, cut at the waist, with a tree slid over him. Now 1.6 s in the open: a wide full-length view, his back, a walk of seven poses, a stop with a look back, and the dark between two trunks.
+- The wood is a place now, not a flat in screen coordinates: it stands in the world at zonec.WX, WY (scale WK) from 9.5 s on, and the camera really goes to it. At the end zoom 1/WK brings it to exactly the picture scene 03 opens on. closing4_bark.png is no longer used (two barks showed through each other).
+- He has a back (assets/cut/s02/fool_back, scene 12's own back view plus the Marotte, and his face as the group 'lookback').
+- The time: eight poses. Left out: one of the dog at the sheep, one of the digger staring, the pose upright on his knees, one on his seat (SKIP in scene.py), one of the hurt face, one of the rafters, two of the standing before the exit. zonec.LATE is 2.375 now.
+- The new closed hands (kit.hands fists) on both Fools.
+- The digger after his refusal: head8_away.png, a lost profile, instead of the pasted eyes. He digs with bigger strokes. The poet's book covers the dark patch under his chin and he shifts it as he reads.
+- The great rock is hidden from 14.9 on (it looked over the roof in the wide view); no faded flowers on the path near the wood.
 
 ## Decisions in round 7 (24 December, 05:00 to 05:35)
 - Found: nothing was half done. The code of 01:07 was the code of the video of 01:14; only the real forearms (01:24) were missing.
@@ -87,31 +93,44 @@ bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared r
 
 ## Weak spots
 - The horse is still one drawing with moving legs. The sheep slide a little as they scatter.
-- The painter enters through the right edge of the frame between 2.3 and 2.8 s, because the camera runs with the dog.
-- The camera runs fast from 6.4 to 7.6 s, because it follows the dog, and in the last half second, through the wood.
-- The leap over the snail is long for one bound.
-- The dog crouches for one pose only before it leaps at the page (5.875): the waiting was cut to win time for the ending.
-- The zigzag on his gold cuffs belongs to the shared rig; in the close view (from 18.0) it is the mark that comes nearest to letters.
-- The camera goes in to his face in 0.4 s (15.4 to 15.8): quick.
-- When he walks into the wood he is seen from the waist up; the first tree sweeps over him while he walks behind it.
+- The first ten seconds are still full; the camera runs fast from 6.3 to 7.5 s and in the last half second.
+- The camera draws back from his face in about 0.5 s (16.9 to 17.45): quick. In the pose at 17.125 he is a little larger than the ground he stands on.
+- The two far castles repeat along the horizon in the wide view.
+- The older bald-head faces with drawn eyes remain in the hat gag and in the first poses of his refusal. The poet's raised sleeve is still cleaner than his robe.
+- Pale paper shows under the Fool's chin and in the curl of the Marotte's crest: shared drawings.
+- The zigzag on his gold cuffs belongs to the shared rig.
 
-## Moved events (round 7; all times in seconds of the film)
+## Moved in round 7 (ALREADY in the sound; kept for the record)
 Nothing before 5.4 has moved, and nothing after 18.46.
-MOVED: 5.625 -> 5.5, dog stops
-MOVED: 6.0 -> gone, the carrier hitches his beam
-MOVED: 6.625 -> 5.875, page lands
-MOVED: 6.875 -> 6.0, dog leaps; 7.0 -> 6.125 grabs; 7.375 -> 6.375 runs off
-MOVED: 8.25 -> 7.25, dog between the legs; 8.5 -> 7.5 grunt; 9.0 -> 8.0 beam on cap; 9.375 -> 8.375 cap flies (this stretch is 1.0 s earlier)
-MOVED: 10.0 -> 8.875, first pat on the head; 10.125 -> 9.0 cap on pig; 10.5 -> 9.25 he sees it
-MOVED: 11.125 -> 9.75, bell, the Fool looks round the corner; 11.375 -> 10.0 dog bolts; 11.625 -> 10.25 hop; 11.875 -> 10.5 landing
-MOVED: 12.375 -> 11.0, toe on shell; 12.75 -> 11.375 thud; 13.125 -> 11.75 hand and knees; 13.375 -> 12.0 sits down
-MOVED: 14.125 -> gone, small bell of the greeting (no greeting any more; a nod without sound at 12.5)
-MOVED: 14.625 -> 12.75, stick on the ground, he gets up
-MOVED: 15.0 -> 13.125, "look!"; 15.375 -> 13.5 leap; 15.75 -> 13.875 landing; 15.875 -> 14.0 there he stands
-MOVED: 16.0 -> 14.0, the spade stops; 16.375 -> 15.625 the spade goes on
-MOVED: new at 14.625 and 15.0, the digger turns round and back; new at 15.125, the poet's book goes up; new 15.125 to 15.4, the carrier walks away
-MOVED: 16.625 -> 15.5, last bell, the arm sinks
-MOVED: 16.75 -> 15.625, his hurt face (now to 16.875)
-MOVED: 17.25 -> 16.875, creak of the roof
-MOVED: 17.625 -> 17.25, small bell of the Marotte
-MOVED: 18.1 -> 17.75, breath from the wood; 18.125 -> 18.0 first step
+was moved: 5.625 -> 5.5, dog stops
+was moved: 6.0 -> gone, the carrier hitches his beam
+was moved: 6.625 -> 5.875, page lands
+was moved: 6.875 -> 6.0, dog leaps; 7.0 -> 6.125 grabs; 7.375 -> 6.375 runs off
+was moved: 8.25 -> 7.25, dog between the legs; 8.5 -> 7.5 grunt; 9.0 -> 8.0 beam on cap; 9.375 -> 8.375 cap flies (this stretch is 1.0 s earlier)
+was moved: 10.0 -> 8.875, first pat on the head; 10.125 -> 9.0 cap on pig; 10.5 -> 9.25 he sees it
+was moved: 11.125 -> 9.75, bell, the Fool looks round the corner; 11.375 -> 10.0 dog bolts; 11.625 -> 10.25 hop; 11.875 -> 10.5 landing
+was moved: 12.375 -> 11.0, toe on shell; 12.75 -> 11.375 thud; 13.125 -> 11.75 hand and knees; 13.375 -> 12.0 sits down
+was moved: 14.125 -> gone, small bell of the greeting (no greeting any more; a nod without sound at 12.5)
+was moved: 14.625 -> 12.75, stick on the ground, he gets up
+was moved: 15.0 -> 13.125, "look!"; 15.375 -> 13.5 leap; 15.75 -> 13.875 landing; 15.875 -> 14.0 there he stands
+was moved: 16.0 -> 14.0, the spade stops; 16.375 -> 15.625 the spade goes on
+was moved: new at 14.625 and 15.0, the digger turns round and back; new at 15.125, the poet's book goes up; new 15.125 to 15.4, the carrier walks away
+was moved: 16.625 -> 15.5, last bell, the arm sinks
+was moved: 16.75 -> 15.625, his hurt face (now to 16.875)
+was moved: 17.25 -> 16.875, creak of the roof
+was moved: 17.625 -> 17.25, small bell of the Marotte
+was moved: 18.1 -> 17.75, breath from the wood; 18.125 -> 18.0 first step
+
+## Moved events (round 8; from the times of round 7, which the sound has now, to the times of this version)
+Nothing before 3.0 has moved, and nothing after 18.75.
+MOVED: 3.375 to 9.375 -> all 0.125 earlier (dog leaps 3.25, painter 4.0, tree 4.875, page lifts 5.25, lands 5.75, dog leaps 5.875, grabs 6.0, off 6.25, legs 7.125, grunt 7.375, beam on cap 7.875, cap flies 8.25, first pat 8.75, cap on pig 8.875, he sees it 9.125)
+MOVED: 9.75 to 11.75 -> all 0.25 earlier (bell and the Fool round the corner 9.5, dog bolts 9.75, hop 10.0, landing 10.25, toe on shell 10.75, thud 11.125, hands and knees 11.5)
+MOVED: 12.0 -> 11.625, sits down with a bump
+MOVED: 12.25 to 15.625 -> all 0.5 earlier (eye to eye 11.75, dry look 12.125, stick 12.25, "look!" 12.625, leap 13.0, landing 13.375, there he stands 13.5, digger 14.125 and 14.5, book and carrier 14.625, last bell 15.0, hurt face and spade from 15.125)
+MOVED: 16.125 -> 15.5, blink
+MOVED: 16.875 -> 16.125, creak of the rafters
+MOVED: 17.25 -> 16.375, small bell of the Marotte
+MOVED: 17.75 -> 16.875, breath from the wood
+MOVED: 18.0 -> 17.125, first step; steps to 17.875, he stops at 18.0
+MOVED: new at 18.0 to 18.25, he stands and looks back: wind only
+MOVED: 18.25 -> 18.45, the first trunks cross the lens

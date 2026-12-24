@@ -11,7 +11,7 @@
 - The compass never leaves his right hand (new, 24 Dec 00:00; before, he threw it to the left one). Scene 5's last pose is copied for frame 0; the two must change together. The free left hand is open and points, judges, shades his eyes. All poses: scenes/s06/acting.py; the angle A there is the direction of the compass on the screen.
 - He stands in the grass of the hill now, not above it.
 - The painter has painted one thing for herself on his portrait: a small crooked poppy. The painted eyes find it, she looks up at them, bows her head and paints it out with the gold of the ground. The next shot begins with that same poppy, growing crooked in the field.
-- After the snap he is sorry for five poses (17.5 to 18.125, his own eyes). Then the gold comes back into his eyes, he lets the flower fall, and the line of the tower goes up.
+- After the snap he is sorry for five poses (17.5 to 18.125, his own eyes). Then three things, one after the other: the gold comes back into his eyes; his fingers open, the small ones first, and the flower falls to the left and lies on the tile beside its petals; only then the line of the tower rises out of the cut stem, behind his hand, and it gets dark.
 - The canal, the flower's stem and the last gold line all stand on x = 0.
 - The first hat of Order falls on the man in the flat house, so that joke and the next one are one joke.
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, with gaps, as in the Nuremberg Chronicle.
@@ -61,9 +61,11 @@
 16.875: IT SNAPS (beat 27). Nothing for half a second after
 17.125: his face falls; 17.375 one blink; 17.5 to 18.125 he is sorry
 17.6, 18.1, 18.9: three petals land
-18.125: THE GOLD COMES BACK INTO HIS EYES (beat 29; the note of the relic, low), and the last gold line starts to go up
-18.25 to 18.75: he lets go of the flower, it falls (18.8 a very soft touch)
-18.125 to 19.1: the line climbs, full height at 19.0 (it used to start at 17.5)
+18.125: THE GOLD COMES BACK INTO HIS EYES (beat 29; the note of the relic, low); the rising note of the last line may begin here, before we see it
+18.25: little finger and ring finger open; 18.375 the middle finger; 18.5 the last two, the flower is free and tips over; 18.625 it falls
+18.75: it lies on the ground (18.8 a very soft touch); 18.875 one small bounce, then still
+18.8 to 19.0: the line climbs out of the cut stem, full height at 19.05
+18.95 to 19.2: it gets dark
 19.2: all dark but the line
 19.375: end
 
@@ -77,8 +79,9 @@ clock() in scene.py turns film seconds into the seconds the later shots were fir
 ## Weak spots
 - The front five keep their own arms (each rig is one drawn gesture), so 'same pose' is same step, same nod, same hat, same smile.
 - The Fool is small in the wide shot, about half the frame high: his poses carry it, not his face.
-- At the flower his arm is one piece from the shoulder pin to the hand (sleeve of the forearm, drawn a little longer or shorter with the reach), not upper arm and forearm.
-- The strokes over the poppy appear one per pose; her hand only roughly follows them.
+- The gold eyes stand for only one pose before the first fingers open: the event times are locked.
+- The strokes over the poppy appear one per pose; the tip of her brush stands at the end of each.
+- Known and left alone by order of 06:00 (only the worst point): the join of the painter's neck, the ring behind the portrait, the shimmer of the far tiles in the parade, the green capsules of the trees. Ready pictures for all four are in assets/cut/s06/opt/ (bake_neck.py, bake_plain.py), not in use.
 
 ## Sources (all with "use": "film" in research/sources)
 - Before: scene 2's plates as they were at 20:30, frozen in assets/plates/s06/v_*.
@@ -95,6 +98,7 @@ bake_own.py: the painter's poppy, brush (clean and with gold) and two gold strok
 bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder. arm.png and fingers.png are no longer used.
 **bake_paint.py** (24 Dec, 05:10; last of all the bakes): everything painted over a scan, with a brush of hairs instead of vector lines: the smile of Order on five faces, tear.png and trail.png, the orange patch pat1..3.png, her brushes; and it closes the white slit in the robe of port0, portl, portr and the paper in the corner of easel.png. It reads the older pictures from assets/cut/s06/old/.
 **bake_arm.py** (after bake_paint.py): arm2.png and thumb2.png, his real left arm (forearm with gold cuff and open hand from the shared rig, re-inked, brass pin) for the flower. The palm is behind the stem, the thumb in front.
+**bake_hand.py** (24 Dec, 06:00; replaces bake_arm.py, whose arm2.png and thumb2.png are no longer used): his left arm for the flower, drawn new with the pen of the shared fist: hb0..4 (behind the stem) and hf0..3 (in front of it), one pair for each number of open fingers; sl_up.png and sl_fore.png, upper arm and forearm in the blue of his tunic at the size of the tunic, plain studded cuff. arm() in scene.py finds the elbow.
 **When scene 5's end changes:** the commands are at the top of `bake_cloth.py` (scene 5 without its two figures, then two or three passes), then the final render. Run bake_flat.py first if the kneeling man in the middle moved (cloth_cap.png takes its outline from flat_front.png). bake_match.py and bake_fine.py made the older cloth of three sheets and are no longer used.
 bake_city.py (after bake_town.py): town2.png, the city panel with a wall tower on each joint; castle.png, the town's own gate mirrored between its two bell towers. Same woodcut, no new source. keep.png is no longer used. Then bake_block.py: town3.png, the same block with one cut paper edge all round.
 bake_maytree.py: scene 2's tree_may_r with its sliced side rebuilt.
@@ -107,3 +111,4 @@ MOVED: 0.5 -> 0.75, the compass whirls (0.5 to 0.75 -> 0.75 to 1.0)
 MOVED: 0.875 -> 1.125, the compass slaps into the hand and he lands
 MOVED: 14.25 -> 14.375, first brush stroke over the poppy
 MOVED: 14.5 -> 14.5 and 14.625, second and third stroke (it was one long stroke 14.5 to 14.625)
+MOVED: 18.125 -> 18.8, the last gold line is first SEEN (full height 19.0 -> 19.05, dark at 19.2 as before). The sound cue can stay where it is. No other event of the scene has moved.

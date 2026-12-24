@@ -19,7 +19,7 @@ def setup(S):
     v,e='out/scenes/s11.mp4',PL+'end11.png' # the last picture of s11 is always the newest one
     if os.path.getmtime(v)>os.path.getmtime(e): import subprocess; subprocess.run([sys.executable,os.path.join(H_,'last11.py')],check=False)
     S.tail=[q for q in (f'out/handover/s11_tail/{i:02d}.jpg' for i in range(18)) if os.path.exists(q)]; S.tail=S.tail if len(S.tail)==18 and os.path.getmtime(S.tail[0])>os.path.getmtime(v)-900 else []; [S.tex(q) for q in S.tail]
-    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso','hips','shinL','shinR')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso','hips','shinL','shinR')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png'); S.stw=dict(xy=np.concatenate([S.st['xy']+np.array([3134.*i,2050.*j]) for i in(-1,0,1) for j in(-1,0,1)]),**{k:np.tile(S.st[k],9) for k in('sz','ph','ro')})
+    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.tex('assets/cut/s12/form/hair3.png'); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso','hips','shinL','shinR')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso','hips','shinL','shinR')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png'); S.stw=dict(xy=np.concatenate([S.st['xy']+np.array([3134.*i,2050.*j]) for i in(-1,0,1) for j in(-1,0,1)]),**{k:np.tile(S.st[k],9) for k in('sz','ph','ro')})
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 HA,HB=18.375,20.0                   # the third time close to him: the robe falls, he is a small man in blue and tan
 HC,HD=21.625,22.625                 # the fourth time: he steps back, shocked, his heel goes over the broken edge, and he hangs at the tipping point for three poses
@@ -257,8 +257,8 @@ def formcam(S,main,t):
     w=math.log(main[3]/.985)/math.log(2.95/.985); z=FZ**w; v=(1/z-1)/(1/FZ-1); S.camera(1.27*main[0],FY0*v,0,z)
 def form(S,t):
     if t<RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else 13,145,0,main[3]/.985) if t<HD else S.camera(*fall.cam(t),0,M); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
-    F=S.form; rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(*fall.cam(t),0,M) if t>=HD else S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else -9,145,0,main[3]/.985); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
+    F=S.form; F.im['hair']='assets/cut/s12/form/'+('hair3.png' if t>=HD else 'hair2.png'); rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
     dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.90*(1-smooth(prog(t,15.5,17.2))),flatcol=(.085,.145,.29)) # it comes out of the blue, and clears as it rises above him
     if g<1:
         S.sprite(PL+'blue.jpg',0,-960,anchor=(.5,0),w=2700,tint=(.52,.61,.80)) if dm>=1 else S.sprite(PL+'dome.png',0,lerp(400,-940,dm),anchor=(.5,0),w=2800,tint=(.52,.61,.80),shadow=.5,shadow_off=(0,-8),shadow_blur=40,shadow_col=(.10,.06,.04)); ga=smooth(prog(t,14.4,17.6)); breath=lambda ph:.5+.5*math.sin(2*math.pi*(t-16.)/4.6-ph)
@@ -280,7 +280,7 @@ def form(S,t):
             F.part('hair',0,Y-F.YH*k,k,opacity=n)
             if g>0: S.draw2d(flat_lapis,key='lapis',screen=True,opacity=g)
             stars(S,t,math.exp(math.log(5.)*(u-1))*(3.3 if close(t) else 1.),st)
-    if M<(7 if t<HD else 15): X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,img='w_R0',p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
+    if M<(7 if t<HD else 15): X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,img='w_R0',p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4 if t<HC else 0.,shadow_off=(2,5),shadow_blur=10) # near, its shadow would end in a hard edge on the forearm
     S.camera(*main)
 def flat_lapis(c): import skia; c.drawColor(skia.Color4f(.063,.122,.361,1.))
 def stars(S,t,z,a):

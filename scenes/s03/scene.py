@@ -294,13 +294,12 @@ def raytex(S,v):
         s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; al=a[...,3].astype(np.float32)/255; Y,X=np.mgrid[0:N,0:N]; r=np.hypot(X-N/2,Y-N/2)/(N/2); al*=np.clip(1.05-r,0,1)**1.1*np.clip((r-.085)/.09,0,1); o=np.dstack([np.full((N,N,3),255,np.uint8),(al*255).astype(np.uint8)]); S.tex(o,key=('rays',v))
     return S._texs[('rays',v)]
 def beast(c,kind,shut):
-    '''whose eyes they are: a hint of brow and muzzle, a few short strokes of the pen in the dark'''
-    ln=lambda x,y,X,Y,w,col:c.drawLine(x,y,X,Y,skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)); fur=pale=(96,122,100,92)
+    '''a hint of the beast round its eyes: a few short dark-green hairs of brow and cheek, that lie close to the lids'''
+    if shut: return
+    P=skia.Paint(Color=skia.Color(84,110,92,78),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=1.1,StrokeCap=skia.Paint.kRound_Cap); up=dict(owl=15,cat=12,dog=12,sly=9)[kind]
     for s in(-1,1):
-        for j in range(5): u=j/4; ln(s*(7+24*u),-13-5*math.sin(u*3)+(4 if kind in('cat','sly') else 0)*(1-u),s*(11+25*u),-17-5*math.sin(u*3),1.2,pale)      # brow
-        if kind=='owl': [ln(s*(20+15*math.cos(u)),15*math.sin(u),s*(20+19*math.cos(u)),19*math.sin(u),.9,fur) for u in np.arange(-.9,3.6,.4)]
-        else: ln(s*2,13,s*8,17,1.3,pale)
-    [ln(-4+2*j,10+abs(j-2),-2+j,15,1.4,pale) for j in range(5)]
+        for j in range(7): u=j/6-.5; x=s*(20+26*u); y=-up+9*u*u*2-(3*u if kind in('cat','sly') else 0); c.drawLine(x,y,x+s*(3.2+2*u),y-1.6+2.2*u,P)
+        for j in range(4): u=j/3; x=s*(13+15*u); y=up*.95+1.5-3*u; c.drawLine(x,y,x+s*2.6,y+1.4,P)
 def eye(c,kind,shut,lx,ly):
     ink=skia.Paint(Color=skia.Color(10,14,16),AntiAlias=True); W=lambda w,col:skia.Paint(Color=skia.Color(*col),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)
     for s in(-1,1):

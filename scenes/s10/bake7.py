@@ -14,13 +14,13 @@ def strip(col,prof,ink,wd,name,cap=True,fade=0):
     """prof: half height (0..1) along the limb"""
     hw=np.interp(U[0],*prof)*H/2; hw=hw+cv2.GaussianBlur(rs.normal(0,1,(1,L)).astype(np.float32),(0,0),9)[0]*3.; d=hw[None,:]-np.abs(np.arange(H)-H/2+.5)[:,None]
     if cap: r=hw[0]; x=np.arange(L)[None,:]; y=np.arange(H)[:,None]-H/2; q=r-np.hypot(np.minimum(x-r,0),y); d=np.where(x<r,np.minimum(d,q),d)
-    e=np.clip((wd-d)/2.2,0,1)[...,None]; col=col*(1-.88*e)+np.array(ink,np.float32)*.88*e; al=np.clip(d+.5,0,1)
-    if fade: al=al*np.clip(np.arange(L)/fade,0,1)[None,:]; 
+    e=np.clip((wd-d)/2.2,0,1)*(np.clip((np.arange(L)-fade)/60,0,1) if fade else 1.); e=e[...,None]; col=col*(1-.88*e)+np.array(ink,np.float32)*.88*e; al=np.clip(d+.5,0,1)
+    if fade: al=al*np.clip((np.arange(L)-4)/fade,0,1)[None,:]; 
     cv2.imwrite(C+name+'.png',np.dstack([np.clip(col,0,255),al*255]).astype(np.uint8)); return col
 # the devil: shaggy green down to the elbow, then his brown forearm
 cut=.50+.035*np.sin(np.arange(H)*.31)[:,None]+.02*np.sin(np.arange(H)*.83+1)[:,None]; m=np.clip((U-cut)*L/3,0,1)[...,None]; shd=np.exp(-np.clip(U-cut,0,1)*26)[...,None]*m
 form=(1.12-.50*np.clip(Vs*.8+.35,0,1)**1.5)[...,None]; col=(hair*1.12*(1-m)+skinD*1.08*(1-.55*shd)*m)*form; e=np.exp(-((U-cut)*L/3.4)**2)[...,None]*.8; col=col*(1-e)+np.array((22,40,26))*e
-strip(col,([0,.12,.44,.54,.56,.72,1],[.88,.88,.80,.80,.60,.60,.42]),(16,26,22),7,'devil_limb')
+strip(col,([0,.12,.44,.54,.56,.72,1],[.88,.88,.80,.80,.60,.60,.42]),(16,26,22),7,'devil_limb',fade=46)
 # the angel: the painted sleeve, its cuff, a thin rosy forearm
 sl0=warp(aR,[(120,92),(250,52),(380,24),(500,14),(588,12)],[(110,300),(255,212),(330,172),(430,138),(530,112)],int(L*.70),H)[...,:3].astype(np.float32); sl=sl0
 def fold(a,pts,w,c,al):
@@ -29,7 +29,7 @@ v_=np.linspace(-1,1,H)[:,None]; k=(np.clip(v_*1.5-.15,0,1)**1.3*.55)[...,None]*(
 for q_ in ([(60,150),(130,118),(210,104)],[(120,152),(200,126),(290,112)],[(200,20),(236,62),(250,112)],[(228,16),(262,50),(284,96)],[(262,146),(330,112),(410,100)],[(330,140),(390,116),(440,112)],[(90,30),(150,44),(200,40)]): fold(sl,q_,13,(186,164,140),.45); fold(sl,q_,4,BL_,.72)
 col=np.zeros((H,L,3),np.float32); n=sl.shape[1]; col[:,:n]=sl
 SK=np.array((176,204,240),np.float32); PK=np.array((104,126,222),np.float32); INKA=(44,58,84); g=(noise(H,L,1.2)*3+noise(H,L,7)*4)[...,None]; pk=np.clip(.25+.75*np.clip(-Vs*2.2,0,1)+.25*np.clip(Vs*2.4,0,1),0,1)[...,None]; ar=SK*(1-pk*.75)+PK*pk*.75+g; cu=.685-.05*Vs**2*np.sign(1)-.02*Vs; m=np.clip((U-cu)*L/2.5,0,1)[...,None]; col=col*(1-m)+ar*(1-.40*np.exp(-np.clip(U-cu,0,1)*30)[...,None])*m; e=(np.exp(-((U-cu)*L/3.6)**2)*(V<.66))[...,None]*.9; col=col*(1-e)+np.array(INKA)*e
-strip(col,([0,.2,.45,.66,.695,.70,.85,1],[.98,.96,.80,.66,.64,.34,.33,.27]),INKA,6,'angel_limb',fade=0)
+strip(col,([0,.2,.45,.66,.695,.70,.85,1],[.98,.96,.80,.66,.64,.34,.33,.27]),INKA,6,'angel_limb',fade=46)
 # ---- hands
 K=10; N=560; c0=N/2; yy,xx=np.mgrid[0:N,0:N].astype(np.float32)
 class Hand:
@@ -91,4 +91,9 @@ def st(pts,w,c,a):
     q=np.zeros((hh,ww),np.uint8); cv2.polylines(q,[np.array(pts,np.int32)],False,255,w,cv2.LINE_AA); z=(cv2.GaussianBlur(q,(0,0),1.1)/255.*a*al)[...,None]; b[...,:3]=b[...,:3]*(1-z)+np.array(c,np.float32)*z
 ys=np.arange(190,560,6); st([(np.interp(y,ys,np.interp(ys,Y[:,0],edge[:,0]))-4,y) for y in ys],9,INKA,.85); st([(np.interp(y,ys,np.interp(ys,Y[:,0],edge[:,0]))-16,y) for y in ys],16,(150,132,112),.35)
 for pts,w_ in (([(452,330),(410,400),(350,470),(290,520)],6),([(462,400),(420,460),(370,520),(330,570)],6),([(440,260),(400,330),(350,390)],5)): st(pts,w_+10,(168,150,128),.30); st(pts,w_,(96,84,82),.60)
+# the neckline: the robe closes round the neck, the head stands behind it; the heads without the two paper spikes of the old cut
+xs=np.arange(340,500); ny=np.interp(xs,[340,362,385,410,436,460,500],[150,196,222,234,230,214,196]); top=np.full(ww,-1.); top[xs]=ny; cutm=np.clip(top[None,:]-Y,0,1.); b[...,3]*=1-cutm*(X>344); al=b[...,3]>128
+st([(x,np.interp(x,xs,ny)+4) for x in range(362,450,4)],7,INKA,.8); st([(x,np.interp(x,xs,ny)+15) for x in range(366,448,4)],12,(150,132,112),.35)
+for f in('head','head_smile','head_wonder','head_blink','head_joy','head_sad'):
+    a=rd(f'assets/cut/cast/helper/{f}.png'); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.array([(200,0),(300,0),(300,66),(262,62),(200,62)])],255); cv2.fillPoly(m,[np.array([(60,503),(60,486),(150,464),(196,452),(252,440),(318,422),(352,398),(392,340),(543,340),(543,503)])],255); d=cv2.GaussianBlur(m,(0,0),1.1)/255.; q=np.hypot(np.mgrid[0:504,0:543][1]-211,np.mgrid[0:504,0:543][0]-266)<213; keep=q&(np.mgrid[0:504,0:543][0]<424)&(np.mgrid[0:504,0:543][1]>330); d=np.where(keep,0,d); a[...,3]=(a[...,3]*(1-d)).astype(np.uint8); cv2.imwrite(C+f'angel_{f}.png',a)
 cv2.imwrite(C+'angel_body.png',np.clip(b,0,255).astype(np.uint8))

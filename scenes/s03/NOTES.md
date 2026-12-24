@@ -46,7 +46,19 @@
 - 7.88 he leans back; 8.13 he goes: steps 8.375, 8.625 (he lands on the brow of the hill and reaches for the light), 9.1 over the brow and away between the trees
 - 8.1-8.9 only a breath of air; 8.9-10.3 rushing air as we fly after him; brush of leaves 9.1-9.3; from 9.3 on everything sinks evenly; near silence at 10.5 with the bell's ring left over
 
-## Weak spots
+## Round 8 (05:47 to 06:15, after the blind critic of round 1). This holds over everything older
+- **One body** (bake_r8.py body, newparts() in scene.py; in the memory of this scene only, the shared rig is untouched): a doublet with a waist, belt and hem instead of the egg-shaped chest; the near sleeve lies over it from a real shoulder; the far arm comes from behind the chest, without a pin; folds at elbow and waist; one pen line of the same weight round every part; the shared new fist (handL_v4) round the stick; an open palm of our own (p_palm8), thumb up, drawn like that fist. The red cross-like strokes on the thigh are painted out. It is the same body in every shot.
+- **The gold lies on him** (bake_r8.py masks, keyparts(), km/kk in LIT): every part has a picture of where light from the front falls (brow, nose, cheek, palm, front of chest and sleeves), its edge hatched. The back of the head stays cool.
+- **Acting 5.4 to 8.1 with the whole body** (lean() in scene.py): he leans to the light, looks down at the Marotte, shows it the light, sags with bent knees, straightens, winds up. The Marotte holds still except for the two noes, one shake on each bell.
+- **Why he droops:** at 7.05 to 7.5 the light sinks and pales; from 7.58 it jumps up twice (hop(), gold()). No sound cue was moved for it.
+- Brow: he lands, flings his arm up, leans out; thin broken rim, tufts before his soles. Then down behind the crest in poses (knee 9.125, hip 9.25, chest 9.375). From there his place and size move with the camera, only his limbs step (way()).
+- The bush that smeared through the lens slides out of the way (8.72 to 9.36). The fox is back when the camera draws out (from 7.6) and stares after him.
+- **Meadow** (bake_r8.py turf): drawn grass combed by the wind, leaning blades on the ridge, small flowers. g_slope8, g_blades8.
+- Pale ring in the leaves and scratches on the middle trunk covered (bake_r8.py spots; originals in assets/cut/s03/before_r8). The two mushrooms, which looked like discs, are gone. A hint of brow and muzzle at the eyes. Rays of uneven weight, some lying over trunks.
+- Not done: the stag, owl and fox are still from different hands; the hills in the flight (9.4 to 10) are still plain strips of grass; the first half second is still only bark; the shut lids are still one design.
+- Version before this round: out/versions/s03_r1_0547 (s03_r1 holds the still older one of 04:56 and was left alone).
+
+## Weak spots (older)
 - The fox walks on two poses only (LEGS and stride() in bake_r4.py); a plant in front hides half of it.
 - His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the turn of the whole figure and the eyes of the wood. (In the quarrel, 6.1 to 7.7, he is now seen from the knees up, face about 145 px high.)
 - Bushes and tussocks come from four cuts and repeat if one looks for it. The left end of the meadow is a mirror image for the first two seconds.
@@ -80,3 +92,4 @@
 MOVED: 8.9 -> 8.625, his second step (he lands on the brow of the hill and reaches for the light; 9.1 he is over it)
 MOVED: 8.1 -> 8.9, start of the rushing air (the camera now waits until he is on the brow, then flies after him)
 MOVED: 9.7 -> 9.3, start of the darkening at the end, even until 10.44
+MOVED: none in round 8. New without a cue: 7.05 the light sinks, 7.58 it jumps up again (a very soft swell of the glint would fit, not needed)

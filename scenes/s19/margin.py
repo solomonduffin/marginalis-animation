@@ -27,6 +27,10 @@ def trail(n=200):
 HX,HY=385.,979.                                      # the last pinhole
 IX,IY=95.,692.                                        # the initial
 def by(x): return 1022-20*np.sin((np.asarray(x,float)+500)/330.)+.000045*(np.asarray(x,float))**2      # the branch
+CLIP="""
+uniform sampler2D SN; uniform vec3 C; uniform float LIP;
+vec4 image(vec2 p){ float y=C.y-p.y*540./C.z-LIP; vec4 c=texture(SN,vec2(p.x*R.y/R.x,p.y)*.5+.5); return vec4(c.rgb/max(c.a,.001),c.a*(1.-smoothstep(-4.,2.,y))); }
+"""
 CROSS="""
 uniform sampler2D SN; uniform vec3 C; uniform float LIP; uniform float RO; uniform float LK;
 vec2 toS(vec2 P){ vec2 q=(P-C.xy)*C.z/540.; return vec2(q.x*R.y/R.x,-q.y)*.5+.5; }
@@ -35,14 +39,14 @@ vec4 image(vec2 p){ vec2 P=C.xy+vec2(p.x,-p.y)*540./C.z; float wob=3.*sin(P.x*.0
  float k=clamp(y/RO,0.,1.); float ph=asin(k); float d=y<0.?y:RO*ph; float persp=1.-.10*(1.-cos(ph)); vec2 Q=vec2(520.+(P.x-520.)/persp,LIP+wob+d); if(y>RO) return vec4(0.);
  vec2 s=toS(Q); vec4 c=texture(SN,s); float a=c.a; vec3 col=c.rgb/max(a,.01); float flesh=smoothstep(-70.,18.,y);
  // roundness from the drawing's own outline
- float e=5.; float hx=hgt(toS(Q+vec2(e,0.)))-hgt(toS(Q-vec2(e,0.))), hy=hgt(toS(Q+vec2(0.,e)))-hgt(toS(Q-vec2(0.,e))); vec3 n=normalize(vec3(-hx*3.4,hy*3.4,1.)); float grain=fbm(Q*.09)-fbm(Q*.09+vec2(.35,.2)); n=normalize(n+vec3(grain*.35,grain*.25,0.));
+ float e=5.; float hx=hgt(toS(Q+vec2(e,0.)))-hgt(toS(Q-vec2(e,0.))), hy=hgt(toS(Q+vec2(0.,e)))-hgt(toS(Q-vec2(0.,e))); vec3 n=normalize(vec3(-hx*4.2,hy*4.2,1.)); float grain=fbm(Q*.09)-fbm(Q*.09+vec2(.35,.2)); n=normalize(n+vec3(grain*.35,grain*.25,0.));
  float cs=cos(ph),sn=sin(ph); n=vec3(n.x,n.y*cs-n.z*sn,n.y*sn+n.z*cs);
  vec3 l=normalize(vec3(-.62,.52,.58)); vec3 h=normalize(l+vec3(0.,0.,1.)); float df=clamp(dot(n,l)*.85+.15,0.,1.); float sp=pow(max(dot(n,h),0.),46.); float sp2=pow(max(dot(n,normalize(vec3(-.25,.75,.6))),0.),14.); float rim=pow(1.-max(n.z,0.),2.5);
  vec3 base=pow(max(col,0.),vec3(2.2)); float g=dot(base,vec3(.3,.6,.1)); base=mix(vec3(g),base,1.25)*1.25;
- vec3 L=base*(vec3(1.,.74,.46)*df*1.9+vec3(.16,.13,.12))+vec3(1.,.80,.52)*(sp*.85+sp2*.10)+base*vec3(1.,.55,.28)*rim*.5; L*=mix(1.,.10,smoothstep(.70,1.,k)); vec3 o=pow(1.-exp(-L*1.5*LK),vec3(1./2.2));
- float edge=smoothstep(.35,.9,a); float al=edge*flesh*(1.-smoothstep(.96,1.,k));
+ vec3 L=base*(vec3(1.,.74,.46)*df*1.9+vec3(.16,.13,.12))+vec3(1.,.82,.56)*(sp*1.5+sp2*.16)+base*vec3(1.,.55,.28)*rim*.5; L*=mix(1.,.10,smoothstep(.70,1.,k)); vec3 o=pow(1.-exp(-L*1.5*LK),vec3(1./2.2));
+ float ae=textureLod(SN,s,1.5+log2(C.z*R.y/1080.*.75)).a; float edge=mix(smoothstep(.35,.9,a),smoothstep(.74,.95,ae)*smoothstep(.5,.95,a),smoothstep(-30.,30.,y)); float al=edge*flesh*(1.-smoothstep(.96,1.,k));
  // its shadow on the foot of the book and the wood
- float sh=textureLod(SN,toS(Q+vec2(-26.,-30.)),4.6).a*.62*smoothstep(-4.,24.,y)*(1.-k); float A=al+sh*(1.-al); return vec4(o*al/max(A,.001),A); }
+ float sh=textureLod(SN,toS(Q+vec2(-44.,-34.)),4.4).a*.80*smoothstep(-4.,24.,y)*(1.-k); float A=al+sh*(1.-al); return vec4(o*al/max(A,.001),A); }
 """
 class Margin:
     def __init__(s,S):
@@ -77,7 +81,11 @@ class Margin:
         if p<OFF: s.rays(p,lk*(1-k_)); hole(S,HX,HY,15,t,.12,light=(1.-.07*k_,.86+.03*k_,.55+.45*k_) if lk>.05 else None,seed=3,power=max(.05,lk*(.35+.65*k_)))
         else: s.trail(p,t)
         s.lk=lk
-        if p<OFF+2.: s._snail(p,t)
+        if p<OFF: s._snail(p,t)
+        elif p<OFF+2.: g=s._layer(p,t,1.); c=S.cam; S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),LIP=LIP))          # the paper snail ends at the edge of the leaf; the rest is drawn by cross()
+        q=p-SIT-.125
+        if 0<=q<1.:          # the last light is put out: a breath of smoke from under its foot, on both sides
+            for j in range(9): sd=-1 if j%2 else 1; r=q*(60+17*j); S.points([(HX+4+sd*(26+r*.42+9*math.sin(j*2.3+q*5)),HY+34-r*1.05-6*(j%3))],[30+74*q+5*(j%4)],(.30,.25,.21,.50*(1-q)**1.3*(.5 if j>5 else 1.)))
         s._fool(p,t); return lk
     def rays(s,p,lk):
         """cut-paper gold round the last pinhole: ten leaves, long and short, that twitch from pose to pose and go in when the light is squeezed out"""
@@ -95,8 +103,12 @@ class Margin:
         """the snail goes over the edge of the leaf: what is past the lip is no longer paper but wet, round flesh; it bends down with the edge and goes into the dark. Drawn over the candlelit page; C: page point in the middle of the picture, and the scale"""
         S=s.S; p=step(t)
         if not OFF<=p<OFF+2.: return
-        with S.group(keep=True) as g: s._snail(p,t,sh=0.)
-        g['tex'].build_mipmaps(); f=g['tex'].filter; g['tex'].filter=(9987,9729); S.shader(CROSS,dict(SN=g['tex'],C=(float(C[0]),float(C[1]),float(C[2])),LIP=LIP,RO=ROUND,LK=float(light))); g['tex'].filter=f
+        g=s._layer(p,t,0.)
+        S.shader(CROSS,dict(SN=g,C=(float(C[0]),float(C[1]),float(C[2])),LIP=LIP,RO=ROUND,LK=float(light)))
+    def _layer(s,p,t,sh):
+        S=s.S
+        if not hasattr(s,'_own'): s._own=S._fbo()          # a layer of its own: the shared ones keep small copies of older pictures
+        prev=S._cur; S._cur=s._own; s._own.use(); S._gl.clear(0,0,0,0); s._snail(p,t,sh=sh); S._cur=prev; prev.use(); g=s._own.color_attachments[0]; g.build_mipmaps(); g.filter=(9987,9729); return g
     def snailx(s,p):
         x0,x1=-205.,392.; q=max(0.,min(1.,(p-GO)/(SIT-GO))); n=5; a=q*n; i=math.floor(a); f=a-i; f=0 if f<.42 else smooth((f-.42)/.58); return x0+(x1-x0)*(i+f)/n if q<1 else x1
     def _snail(s,p,t,only=False,sh=1.):
@@ -106,7 +118,7 @@ class Margin:
         face=pick(p,[(0,'happy'),(GO,'calm'),(2.4,'blink'),(2.525,'calm'),(SIT+.25,'asleep'),(DARK+.25,'us'),(DARK+.75,'happy')])
         y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40*sh,shadow_off=(4,7),shadow_blur=9,rim=.35*sh)
         if p>=OFF:          # its work is done: it turns, crawls to the foot of the page and over the edge, out of the book (cross())
-            w=float(np.interp(p,*zip(*WAY))); u,P=trail(200); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); x,y=[float(np.interp(min(w/L,1.),u,P[:,i])) for i in(0,1)]; y+=18*(1-min(1.,w/80)); d_=max(0.,w-L); x+=.32*d_; y+=.947*d_; rt=float(np.interp(p,*zip(*TURN)))
+            w=float(np.interp(p,*zip(*WAY))); u,P=trail(200); L=float(np.hypot(*np.diff(P,axis=0).T).sum()); x,y=[float(np.interp(min(w/L,1.),u,P[:,i])) for i in(0,1)]; x-=20*min(1.,w/80); y+=18*(1-min(1.,w/80)); d_=max(0.,w-L); x+=.32*d_; y+=.947*d_; rt=float(np.interp(p,*zip(*TURN)))
             q=p-OFF; pose=dm.snail_crawl(q,2.); tee=5.3<p<5.6; pose=dict(pose,eyeL=pick(p,[(0,pose['eyeL']),(5.375,-16),(5.625,10)]),eyeR=pick(p,[(0,pose['eyeR']),(5.375,17),(5.625,-10)])); face=pick(p,[(0,'happy'),(4.875,'calm'),(5.25,'shock'),(5.5,'us'),(5.75,'shock')])
         if GO<=p<SIT or OFF<=p<5.4: a['parts_fx']=dict(foot=dict(wave=(16.,430.,-p*2*math.pi*(rate if p<SIT else 2.),0),wave_pin='top'))          # the foot ripples
         M=s.snail.draw(x,y,H,t=t,pose=pose,face=face,flip=True,seed=1,rot=rt,**a)

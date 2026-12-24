@@ -80,13 +80,14 @@ def patch():
     # the frame of the pictures: u .06 to .38, v .30 to .64 of the portrait (169 x 231 of its pixels), four times as large
     W_,H_=676,924; im=np.zeros((H_,W_,4),np.float32); X=lambda u:(u-.06)/.32*W_; Y=lambda v:(v-.30)/.34*H_; r=np.random.RandomState(4); k=0
     # three goes of the brush (PLAY in scene.py knows where each one ends): across the heart, back over the top, down over stem and leaf. The gold ochre of the portrait's own ground, darker where the red of the poppy is dragged along
-    B=[(1,.432,.088,.312,84,(198,104,38)),(2,.378,.306,.092,88,(204,128,42)),(3,.487,.086,.312,84,(196,122,40)),(3,.530,.306,.094,82,(206,138,48)),(3,.575,.092,.318,80,(200,134,46)),(3,.612,.300,.110,46,(192,128,44))]
-    for j,(k,v,u0,u1,w,col) in enumerate(B):
-        sg=np.sign(u1-u0); u0+=r.uniform(-.006,.006); u1+=r.uniform(-.006,.006); q=[(X(u0),Y(v)+10),(X(u0*.66+u1*.34),Y(v)-10+r.uniform(-5,5)),(X(u0*.33+u1*.67),Y(v)-4+r.uniform(-5,5)),(X(u1),Y(v)+7)]
-        stroke(im,q,w,col,seed=70+j,alpha=.97,dry=.24,hairs=17,dark=.60,wet=.55,taper=(.05,.10))
-        for i in range(9): z=r.uniform(-.82,.82)*w; a0=r.uniform(.02,.35); a1=a0+r.uniform(.3,.6); P=np.array(q); L=lambda t:P[0]*(1-t)+P[-1]*t+np.array([0,z-10*np.sin(t*3.1)]); stroke(im,[L(a0),L((a0+a1)/2),L(min(.95,a1))],r.uniform(2.5,7),[(168,56,30),(232,178,84),(150,86,28),(222,160,66),(140,74,26)][r.randint(5) if j<3 else 1+r.randint(4)],seed=200+j*9+i,alpha=.60,dry=.6,hairs=4,taper=(.2,.5))
-        stroke(im,[(X(u1)-sg*16,Y(v)-w*.55),(X(u1)-sg*2,Y(v)),(X(u1)-sg*14,Y(v)+w*.55)],7,(236,186,92),seed=400+j,alpha=.75,dry=.3,hairs=5,taper=(.3,.3))      # the wet ridge where the brush was lifted
-        sv(im,f'pat{k}')
+    rows=[(1,v) for v in(.412,.434,.456)]+[(2,v) for v in(.392,.371,.350)]+[(3,v) for v in(.478,.500,.522,.544,.566,.588,.610)]; G=[(204,122,42),(212,136,46),(206,130,48),(216,142,50),(200,126,42)]; last=0
+    for j,(k,v) in enumerate(rows):
+        if k!=last and last: sv(im,f'pat{last}')
+        last=k; bk=(k==2)^(j%3==2); u0,u1=(.088,.312) if not bk else (.310,.092); u0+=r.uniform(-.010,.012); u1+=r.uniform(-.014,.010); col=np.array(G[r.randint(5)],float); col=col*.72+np.array([196,72,34])*.28 if k==1 else col*.88+np.array([196,80,36])*.12 if k==2 else col
+        q=[(X(u0),Y(v)+7),(X(u0*.66+u1*.34),Y(v)-7+r.uniform(-5,5)),(X(u0*.33+u1*.67),Y(v)-3+r.uniform(-5,5)),(X(u1),Y(v)+6)]
+        stroke(im,q,r.uniform(36,43),col,seed=70+j,alpha=.98,dry=.20,hairs=13,dark=.80,wet=.16,taper=(.12,.16))
+        for i in range(4): z=r.uniform(-.7,.7)*36; a0=r.uniform(.03,.4); a1=a0+r.uniform(.3,.55); P=np.array(q); L=lambda t:P[0]*(1-t)+P[-1]*t+np.array([0,z-8*np.sin(t*3.1)]); stroke(im,[L(a0),L((a0+a1)/2),L(min(.95,a1))],r.uniform(2,4.5),[(176,60,32),(232,176,82),(160,92,32),(224,162,70)][r.randint(4) if k<3 else 1+r.randint(3)],seed=200+j*9+i,alpha=.55,dry=.6,hairs=3,taper=(.2,.5))
+    sv(im,f'pat{last}')
 if __name__!='__main__': sys.argv=['','none']
 todo=sys.argv[1:] or ['smile','tear','trail','ports','easel','brushes','patch']
 if 'smile' in todo: [smile(n) for n in H]

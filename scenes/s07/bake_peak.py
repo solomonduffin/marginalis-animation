@@ -18,8 +18,10 @@ def draw(pose):
         m=shape(L); f=SK*np.ones((h,w,3),np.float32)
         if shade is not None: over(f,np.array([.70,.47,.35],np.float32),blur(shape(shade),7*F)*.62)
         if pink is not None: over(f,np.array([.90,.50,.40],np.float32),blur(shape(pink),8*F)*.55)
-        sh=np.roll(np.roll(m,5*F,0),-3*F,1)*(1-m)*al; over(c,np.array([.50,.30,.22],np.float32),blur(sh,1.5)*.55); c=c*(1-m[...,None])+f*m[...,None]; al=np.maximum(al,m); z=np.zeros((h,w),np.float32); pen(z,q(L),21. if openend is not None else th,seed,True); z*=ss(0,2,blur(al,1))
-        if openend is not None: ox,oy,rr=openend; yy,xx=np.mgrid[:h,:w].astype(np.float32); z*=ss(rr*.8,rr*1.1,np.hypot(xx/F-ox,yy/F-PT-oy))       # the finger grows out of the hand: no line across its root
+        rf=1.
+        if openend is not None: ox,oy,rr=openend; yy,xx=np.mgrid[:h,:w].astype(np.float32); rf=ss(rr*1.0,rr*1.45,np.hypot(xx/F-ox,yy/F-PT-oy))       # the finger grows out of the hand: no line across its root
+        sh=np.roll(np.roll(m,5*F,0),-3*F,1)*(1-m)*al*rf; over(c,np.array([.50,.30,.22],np.float32),blur(sh,1.5)*.55); c=c*(1-m[...,None])+f*m[...,None]; al=np.maximum(al,m); z=np.zeros((h,w),np.float32); pen(z,q(L),21. if openend is not None else th,seed,True); z*=ss(0,2,blur(al,1))
+        z*=rf
         over(c,PEN,blur(z,.8)); return m
     P=pose; lay(P['palm'],1,shade=[(120,380),(200,350),(300,400),(200,440),(90,480)])
     for i,(K,ang,ln,r,bd) in enumerate(P['out']):                       # stretched fingers, the lowest first

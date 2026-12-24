@@ -10,7 +10,7 @@ import clock19 as CK
 from clock19 import clock,hold as holdk,WAIT,EYES          # the clock of the 3D set; from 6.2 s on there is one 3D frame for every frame of the film (out/frames3d/s19_f, 1000 + number of the frame; made by book3d19.py)
 F3='out/frames3d/s19_f'
 OUT=PT.film(PT.OUTAT)+WAIT          # the candle is out: 14.17
-VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.70,-88),(4.30,-135),(4.95,-128),(5.55,96),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.70,880),(4.30,992),(4.95,1000),(5.55,1040),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.70,1.19),(4.30,1.17),(4.95,1.20),(5.55,1.16),(PT.T3N,.405)]
+VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.60,-88),(4.15,-84),(4.95,-70),(5.55,110),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.60,880),(4.15,985),(4.95,1000),(5.55,1050),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.60,1.19),(4.15,1.08),(4.95,1.11),(5.55,1.17),(PT.T3N,.405)]
 def flat19(t):
     """out from the page of s18 to the view of s01 at 6 s; down to the foot of the page; over to the Fool and the hare who sees him; out again"""
     P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(math.exp(PT.spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*PT.pg(PT.spline(t,VX),PT.spline(t,VY)),PT.H)); return P

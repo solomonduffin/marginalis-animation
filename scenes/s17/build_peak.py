@@ -19,7 +19,7 @@ def side(p,wd):
     z=np.ones((H_,W_),np.uint8)*255; cv2.polylines(z,[np.round((spl(p)-[BOX[0],BOX[1]])*16).astype(np.int32)],False,0,3,cv2.LINE_AA,4); return np.clip(1-cv2.distanceTransform((z>90).astype(np.uint8),cv2.DIST_L2,5)/wd,0,1)
 def cloth_(d,to,seed):
     """the card's ochre, worn: the paint ran thin in places and the skin of the page shows through"""
-    t=tex(d,'ochreC',to); u=np.clip((nz(H_,W_,42,seed)+.8*nz(H_,W_,11,seed+1)-.75)/1.1,0,1)[...,None]*.42; v=np.clip((nz(H_,W_,60,seed+2)-.3)/1.2,0,1)[...,None]*.30; t=t*(1-v)+t*np.array([.90,.80,.66],np.float32)*v; return t*(1-u)+np.array([238,206,152],np.float32)*(t/np.maximum(G(t,6),1))*u
+    t=tex(d,'ochreC',to); u=np.clip((nz(H_,W_,42,seed)+.8*nz(H_,W_,11,seed+1)-.62)/1.0,0,1)[...,None]*.60; v=np.clip((nz(H_,W_,60,seed+2)-.3)/1.2,0,1)[...,None]*.48; t=t*(1-v)+t*np.array([.90,.80,.66],np.float32)*v; return t*(1-u)+np.array([238,206,152],np.float32)*(t/np.maximum(G(t,6),1))*u
 def pin(d,x,y):
     a=np.asarray(Image.open(F_+'armR_v3.png' if os.path.exists(F_+'armR_v3.png') else O+'emb_col/armR.png').convert('RGBA')).astype(np.float32); r=json.load(open(O+'emb_col/rig.json'))['parts']['armR']['pivot']; a=np.asarray(Image.open(O+'emb_col/armR.png').convert('RGBA')).astype(np.float32); cx,cy=int(r[0]),int(r[1]); R=27; c=a[cy-R:cy+R,cx-R:cx+R,:3]; Y,X=np.mgrid[-R:R,-R:R]; m=np.clip(24.5-np.hypot(X,Y),0,1)[...,None]; j,i=int(y-BOX[1]-R),int(x-BOX[0]-R); d.col[j:j+2*R,i:i+2*R]=d.col[j:j+2*R,i:i+2*R]*(1-m)+c*m; d.ink[j:j+2*R,i:i+2*R]*=1-m[...,0]
     t=np.linspace(0,6.6,14); q=Pen(BOX); q.seed=5; q.line([(x+23*np.cos(k),y+23*np.sin(k)) for k in t],6,.9); q.line([(x-3,y-9),(x+4,y),(x-2,y+9)],4.5,.9); d.own=np.maximum(d.own,q.ink)
@@ -41,7 +41,7 @@ SKN=np.array([1.0,.905,.80],np.float32); PINR=(565.,195.); PINL=(55.,188.); THB=
 def near():
     d=sheet(311)
     # the sleeve, one outline from the shoulder round the elbow to the wrist
-    o=[(548,132),(500,146),(468,196),(446,262),(430,326),(408,372),(372,378),(320,350),(262,306),(216,268),(196,298),(172,338),(208,374),(262,416),(326,466),(394,514),(458,544),(522,553),(574,530),(600,474),(612,396),(615,316),(610,236),(594,168)]
+    o=[(548,132),(500,146),(470,192),(454,238),(449,266),(438,292),(431,328),(424,346),(414,374),(396,383),(372,376),(346,368),(322,349),(292,331),(262,305),(216,268),(196,298),(172,338),(206,372),(236,390),(264,418),(298,440),(328,468),(362,486),(394,514),(428,526),(460,545),(494,546),(524,553),(556,543),(578,522),(592,492),(605,460),(607,428),(614,392),(611,352),(616,314),(609,272),(608,232),(592,168)]
     s=d.poly(spl(o,closed=True)); form(d,s,'ochreC',9.2,seed=12,shade=.20,tex=cloth_(d,(226,164,96),61))
     shade(d,s,.24*side([(196,370),(262,420),(326,470),(396,518),(462,548),(528,557),(578,532)],46)**1.3+.18*side([(612,240),(617,316),(614,396),(600,480)],30)**1.3)          # lower side and back of the arm lie in shade
     shade(d,s,.30*side([(408,378),(446,398),(486,404)],40)**1.6)                                          # the crook of the elbow
@@ -107,4 +107,8 @@ def build():
     R['hugT']['at']=[R['hugR']['pivot'][0]+THB[0]-PINR[0],R['hugR']['pivot'][1]+THB[1]-PINR[1]]
     for k in('line','col','arr'): f=f'{O}emb_{k}/rig.json'; r=json.load(open(f)); r['parts'].update(R); json.dump(r,open(f,'w'))
     print('ok',{n:q['pivot'] for n,q in R.items()})
-if __name__=='__main__': build()
+def seam():
+    """the bare paper along the cut right edge of his jacket (a white sliver beside the elbow) takes the colour of the shadowed cloth. Only the rig of these shots, not the one of the last second"""
+    f=O+'emb_col/torso.png'; bk=O+'emb_col/torso_0.png'; a=np.asarray(Image.open(bk if os.path.exists(bk) else f).convert('RGBA')).astype(np.float32); (None if os.path.exists(bk) else Image.fromarray(a.astype(np.uint8)).save(bk)); h,w=a.shape[:2]; m=np.pad((a[...,3]>128).astype(np.uint8),1); dd=cv2.distanceTransform(m,cv2.DIST_L2,5)[1:-1,1:-1]; X=np.arange(w)[None,:]; Y=np.arange(h)[:,None]; L=a[...,:3].mean(-1); sat=a[...,2]-a[...,0]
+    k=np.clip((16-dd)/5,0,1)*np.clip((X-330)/30.,0,1)*np.clip((Y-300)/40.,0,1)*np.clip((L-95)/40,0,1)*np.clip((40-sat)/30,0,1); k=G(k.astype(np.float32),.8)[...,None]; a[...,:3]=a[...,:3]*(1-k)+np.array([46,74,98],np.float32)*(.8+.4*(L/160.).clip(0,1))[...,None]*k; Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f)
+if __name__=='__main__': build(); seam()

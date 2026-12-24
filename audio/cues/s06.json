@@ -65,7 +65,9 @@
 {"t":17.6,"s":"syn:many","g":-16,"k":{"kind":"flip","at":[0,0.5,1.3],"seed":604},"note":"petals land"},
 {"t":18.12,"s":"syn:gongrev","g":-7,"k":{"d":1.23,"seed":2},"r":0.015,"bus":"music","note":"sucks us up into the tower"},
 {"t":18.125,"s":"syn:bloom","g":-9,"k":{"d":1.0,"f":98},"bus":"music","rev":0.3,"key":"THE GOLD COMES BACK INTO HIS EYES","note":"the note of the relic, low"},
-{"t":18.125,"s":"syn:rule","g":-6,"k":{"d":0.95,"up":2},"rev":0.2,"note":"one last line goes straight up"},
 {"t":18.15,"s":"syn:swell","g":-8,"k":{"d":1.2,"f":49},"bus":"music"},
-{"t":18.8,"s":"syn:step","g":-19,"k":{"seed":606,"w":0.5},"note":"the flower touches the ground"}
+{"t":18.25,"s":"syn:many","g":-24,"k":{"kind":"step","at":[0,0.125,0.25],"seed":607,"w":0.4},"note":"his fingers open, one after the other"},
+{"t":18.75,"s":"syn:step","g":-17,"k":{"seed":606,"w":0.5},"note":"the flower lies on the ground"},
+{"t":18.78,"s":"syn:rule","g":-6,"k":{"d":0.3,"up":2},"rev":0.2,"note":"one last line climbs out of the cut stem"},
+{"t":18.875,"s":"syn:step","g":-23,"k":{"seed":608,"w":0.4}}
 ]

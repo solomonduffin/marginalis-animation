@@ -325,9 +325,10 @@ def top(S,t,falling=False):
     M=S.king.solve(-8,fy,H,q,jitter=.35,seed=7,t=t); hf=dict(shadow=.35,shadow_off=(5,8),shadow_blur=10,edge=.85); wf=dict(edge=.85,shadow=.3,shadow_off=(3,5),shadow_blur=6); af=dict(shadow=.5,shadow_off=(7,12),shadow_blur=12); rest=p<13.5
     if loose: wrist(S,M,'foreR',keys(p,[(13.25,-34),(13.5,0)],LIN),13.5<=p,**hf)
     sleeve(S,M,q,'foreR',**af); sleeve(S,M,q,'foreL',**af)
-    S.king.draw(-8,fy,H,hide=AR+body,parts_fx={'eyes':dict(emit=lightF(p))} if faceF(p)=='blank' else None,**kw,**fx)
+    S.king.draw(-8,fy,H,hide=AR+body,parts_fx={'eyes':dict(emit=.12 if SN<=p<SN+.125 else lightF(p))} if faceF(p)=='blank' else None,**kw,**fx)
     if SN<=p<SN+.375:                          # the gold of the open Compass falls across his cheek
         g=(1.,.8,.5)[int(round((p-SN)*8))%3]; hx,hy=S.king.point(M,'head',560,760); S.points([[hx-52,hy-6],[hx-22,hy+4]],[[150,190],[100,130]],[(1.5,.92,.26,.42*g),(1.7,1.15,.45,.34*g)])
+        if p<SN+.125: ex,ey=S.king.point(M,'head',461,536); S.points([[ex,ey],[ex,ey]],[[34,34],[80,80]],[(1.5,1.0,.25,.55),(1.5,.92,.26,.22)])      # one eye is gold already, the other is still his own
     # the Compass, his sceptre, in his left fist
     r0=CR(p); lx,ly,GL=grip(S,M,'foreL',r0+12); r=math.radians(r0); d=CH*.60; S.sprite_m(S.t_gripL,GL,**hf); wrist(S,M,'foreL',**wf); sleeve(S,M,q,'foreL','_c')
     S.comp.draw(lx+17-d*math.sin(r),ly+d*math.cos(r),CH,t=t,pose=dict(legB=pick(p,[(0,29),(14.625,22),(14.75,29),(14.875,17),(15.0,27),(15.125,12),(15.25,22),(SN,0),(SN+.125,4)])),swap=dict(legA='a%d'%pick(p,[(0,29),(14.625,22),(14.75,29),(14.875,17),(15.0,27),(15.125,12),(15.25,22),(SN,0),(SN+.125,4)])),flip=True,rot=CR(p)+18.7-pick(p,[(0,0),(SN,8),(SN+.125,5)]),seed=12,jitter=.3,emit=.34*lightF(p),glint=.5 if lightF(p) else 0,**fx); S.sprite_m(S.t_gripL,GL,crop=(.36,0,1,1),edge=.85)
@@ -388,7 +389,7 @@ def tumble(S,t):
     p=step(t); k=int(round((p-15.75)*8)); hx,hy=HOLD(S); r0=math.radians(18); M0=mh(TR); xw,yw=hx-M0*.14*math.sin(r0),hy+M0*.14*math.cos(r0); c,cy,z=camera(TR); x0,y0=(xw-c)*z,(yw-cy)*z
     r=ROT[min(max(k,6),25)]; v=clamp((t-TR)/.9); w=(1-smooth(clamp((t-18.1)/.7)))*v
     # gx: where along the stick the point (x,y) lies: its middle, and its face when it comes close at the trumpets
-    x=keys(t,[(TR,x0),(TR+.125,x0+6),(16.9,x0-10),(17.3,560),(17.5,470),(17.72,330),(17.92,170),(18.10,150),(18.45,60),(18.75,0),(19,0)]); y=keys(t,[(TR,y0),(TR+.125,y0+34),(TR+.25,y0+150),(16.95,150),(17.35,40),(17.72,-20),(17.92,30),(18.10,20),(18.7,0),(19,0)]); x+=22*math.sin(p*2.9)*w; y+=18*math.sin(p*3.7)*w
+    x=keys(t,[(TR,x0),(TR+.125,x0+6),(16.9,x0-10),(17.3,625),(17.5,500),(17.72,330),(17.92,170),(18.10,150),(18.45,60),(18.75,0),(19,0)]); y=keys(t,[(TR,y0),(TR+.125,y0+34),(TR+.25,y0+150),(16.95,150),(17.35,40),(17.72,-20),(17.92,30),(18.10,20),(18.7,0),(19,0)]); x+=22*math.sin(p*2.9)*w; y+=18*math.sin(p*3.7)*w
     H=keys(t,[(TR,M0*camera(TR)[2]),(TR+.125,M0*camera(TR)[2]*.98),(16.95,1180),(17.35,860),(17.72,900),(17.92,1380),(18.12,1300),(18.45,760),(18.75,420),(18.875,300),(19,300)]); gx=keys(t,[(17.6,.52),(17.88,.80),(18.12,.80),(18.5,.52)]); 
     if t<17.36:                                # first it simply falls in his world, straight down, out from behind the hand and clear of his arm; then the camera catches up with it
         c,cy,z=camera(t); u=max(0.,t-16.56); b=1-smooth(clamp((t-17.0)/.36)); wx=xw+keys(t,[(TR,0),(TR+.125,4),(17.05,96),(17.4,120)]); wy=yw+2200*u*u; x=x*(1-b)+(wx-c)*z*b; y=y*(1-b)+(wy-cy)*z*b; H=H*(1-b)+M0*z*b

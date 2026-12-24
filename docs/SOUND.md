@@ -67,11 +67,11 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | | |
 |---|---|
 | Loudness of the whole film | -16.0 LUFS |
-| True peak | -1.93 dBTP, and -1.79 dBTP after AAC encoding |
-| Music, while sounding | -18.1 LUFS |
-| Effects, while sounding | -19.2 LUFS |
-| Beds, while sounding | -30.4 LUFS |
-| Cues | 1371, none failed |
+| True peak | -2.15 dBTP, and -2.15 dBTP after AAC encoding |
+| Music, while sounding | -18.0 LUFS |
+| Effects, while sounding | -19.0 LUFS |
+| Beds, while sounding | -30.3 LUFS |
+| Cues | 1397, none failed |
 | Unplanned holes | none |
 <!-- measured end -->
 

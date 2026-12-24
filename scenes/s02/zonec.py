@@ -208,10 +208,10 @@ def village(S,t):
     S.poet.draw(x,RY-6,436,t=t,pose=po,flip=True,seed=4,show=('hideface',) if m>=0 else (),**FX)
     # the digger
     x=3214; y=RY+8; to=1<=j<4; gone=max(0,min(j-3,3)); x-=[0,10,16,16][gone]      # to: he stands turned towards him
-    if j<0 or p>=DROP+.25: a_=1. if p<TADA else 2.6; po=dict(torso=3.4*a_*st+(3 if p>=DROP else 0),shovel=(6*sin(q*6.2+.9))*(1. if p<TADA else 2.2),head=(6+2*sin(q*3.1)) if p<TADA else -7-3*st); f='down' if p<TADA else 'away'
+    if j<0 or p>=DROP+.25: a_=1. if p<DROP else 2.6; po=dict(torso=3.4*a_*st+(3 if p>=DROP else 0),shovel=(6*sin(q*6.2+.9))*(1. if p<DROP else 2.2),head=-7-3*st); f='away'
     elif j==0: po=dict(torso=-2,head=(-9,)+TURN); f='look7'
     elif to: po=dict(torso=[0,-5,-5,4][j],shovel=[0,3,3,3][j],head=[0,-15,-13,13][j]); f=['','look7','look7','down'][j]      # the whole man: face first, then shoes
-    else: po=dict(torso=[-7,-6,-6][min(gone,3)-1],shovel=-2,head=[-20,-17,-17][min(gone,3)-1],legL=[14,-6,0][gone-1],legR=[-12,8,0][gone-1]); f='scorn'      # nose up, back turned, two steps away
+    else: po=dict(torso=[-7,-6,-6][min(gone,3)-1],shovel=-2,head=[-20,-17,-17][min(gone,3)-1],legL=[14,-6,0][gone-1],legR=[-12,8,0][gone-1]); f='scorn' if gone<2 else 'away'      # nose up, back turned, two steps away
     ground(S,x,y,190,20); ground(S,x+(104 if to else -104),y+17,120,16,.5); S.b1.draw(x,y,855*.5,t=t,pose=po,swap=dict(head=f,torso='two'),hide=('cap',),flip=not to,seed=6,**FX)
     h=104; s=h/245; x=3112-60*min(v,1.25); y=RY+44; b=3*abs(sin(q*12.5)); ro=2.5*sin(q*12.5); ground(S,x+4,y-5,150,20,.5); S.sprite(C+'v2/pig.png',x,y-b,h=h,anchor=(.5,1),flip=True,rot=ro,**FX); S.sprite(C+'b_cap.png',x-.30*280*s,y-b-.80*h,scale=.42,flip=True,rot=ro+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
 def stage(S,t):

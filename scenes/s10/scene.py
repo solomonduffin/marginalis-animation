@@ -14,7 +14,7 @@ def setup(S):
     S.stocking.parts['legR']['pivot']=[S.stocking.parts['legR']['pivot'][0]+60,S.stocking.parts['legR']['pivot'][1]]
     S.cat.parts['drum']['img']='../../s10/cat_drum.png'
     S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]; dm.SHELL=C+'shell_big.png'      # the painted shell (bake_shell.py); s11 uses the same one
-    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.scroll=S.tex(C+'scroll.png'); S.helper.parts['body']['img']='../../s10/tug_angel_body.png'; [S.tex(C+f'tug_{w}_{n}.png') for w in('devil','angel') for n in('limb','thumb','palm','tips','fist','open')]; S.tex(C+'tug_folds.png'); S.bare=S.tex(C+'scroll_bare.png'); S.ivy=names('ivy'); S.vin=plan(S,VP,seed=7,width=300,style='ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
+    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.scroll=S.tex(C+'scroll.png'); S.helper.parts['body']['img']='../../s10/tug_angel_body.png'; q=S.helper.parts['head']; q['z']=-.5; q['img']='../../s10/tug_angel_head.png'; q['faces']={n:'../../s10/tug_angel_head'+('' if n=='calm' else '_'+n)+'.png' for n in q['faces']}; [S.tex(C+f[10:]) for f in q['faces'].values()]; [S.tex(C+f'tug_{w}_{n}.png') for w in('devil','angel') for n in('limb','thumb','palm','tips','fist','open')]; S.tex(C+'tug_folds.png'); S.bare=S.tex(C+'scroll_bare.png'); S.ivy=names('ivy'); S.vin=plan(S,VP,seed=7,width=300,style='ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
 def sky(S,x=0,y=0,w=2400,img=None,**k): S.sprite(img or S.skyt,x,y,w=w,glint=.55,**k)
 def shake(S,t,t0,a,dur=.5):
     if t0<=t<t0+dur: u=(t-t0)/dur; e=a*(1-u)**2; S.shake=(S.shake[0]+e*math.sin(t*61),S.shake[1]+e*math.cos(t*73))
@@ -229,9 +229,13 @@ def quarrel(S,t):
         if t>10.75: tower_far(S,p,-585,-14,.235,S.project(H3[0],H3[1]),rw=3)
     if getattr(S,'cpu',0): S.disc(*H3,(.85,.55,.9))
     else: S.hm=tear(S,*H3,t,.9,5,g,neat=True)
+    S.hr=S.hm
     # margin and frame
     margin(S,452,p,1.,vy=-40); S.sprite(C+'bar2.png',-60,452,h=74,anchor=(.5,.5),shadow=.45,shadow_off=(4,12))
     S.sprite(P+'road_wide.png',(BOX3[0]+BOX3[2])/2,(BOX3[1]+BOX3[3])/2,w=BOX3[2]-BOX3[0]); rm=road_mask(S,'road_wide',BOX3); pour(S,S.project(H3[0],H3[1]),900,.22,mask=rm['tex']); L=S.project(H3[0],H3[1])
+    if S.hm:        # paper shadows fall never on the light, but always on the road that runs in front of it
+        with S.group(keep=True) as S.hr:
+            with S.group(mask=rm['tex'],invert=True): S.layer(S.hm)
     parade3(S,t,p,rm,L); gust(S,t,(H3[0],H3[1]),13,250,1500,64,(-50,150),3.2,8); tug(S,t,p,rm,L); marotte3(S,t,p,L)
     S.post.update(vig=.24,vcol=(.28,.23,.40),bloom=.34,paper=.26,sat=1.06)
 MID=[(-430,112,46),(-350,143,66),(-230,160,86),(-60,186,112),(180,212,150),(440,258,196),(700,340,262),(930,470,350),(1180,640,460)]
@@ -269,9 +273,9 @@ def tugstate(p):
 def tugribbon(p,o,hA,hD):
     """control points of the scroll. Grips: number 5 (angel), number 6 (devil)"""
     q=p-9.0; w=lambda i,a:a*math.sin(q*7+i*1.7); s=o['pull']; f=smooth(prog(p,10.875,11.25)); B=[(-385,-185),(-350,-330),(-250,-385),(-130+.2*s,-318+w(3,5)),(-14+.4*s,lerp(-196,-236,f)+w(4,3))]
-    if not o['free']: d=np.array(hD)-np.array(hA); d/=np.hypot(*d); return B+[tuple(hA),tuple(hD),tuple(np.array(hD)+d*66+np.array([46,30+w(6,9)])),tuple(np.array(hD)+d*96+np.array([122,40+w(7,14)]))]
+    if not o['free']: d=np.array(hD)-np.array(hA); d/=np.hypot(*d); return B+[tuple(hA),tuple(hD),tuple(o['side']),tuple(np.array(o['side'])+np.array([128-.25*s,16+w(7,16)+.2*s]))]        # under his arm and out behind him
     k=int(round((p-REL)*8)); cr=crown(p); H=[(150,-70),(330,34),(530,60),(730,cr-54),(910,cr-68),(1034,cr-22)]        # k 2: the blow, flat on the crown of his head; it stays there while he staggers
-    if k<2: g1,g0=np.array(o['g1']),np.array(o['g0']); e=g0-g1; return B+[[(168,-66),(340,64),(540,140)],[(160,-66),(340,56),(600,150)]][k]+[tuple(g1),tuple(g0),tuple(g0+np.array([(52,-44),(92,-92)][k]))]        # he still has the end in his fists and swings it over his head as he falls
+    if k<2: g1,g0=np.array(o['g1']),np.array(o['g0']); e=g0-g1; return B+[[(168,-66),(340,64),(540,140)],[(160,-66),(340,56),(600,150)]][k]+[tuple(g1),tuple(g0),tuple(g0+np.array([(46,-74),(28,-178)][k]))]        # he still has the end in his fists and swings it over his head as he falls
     dc=math.exp(-2.2*(p-HIT)); a=smooth(prog(p,10.75,11.125)); wv=[(w(1,4),w(2,8)),(w(2,4),w(3,12)*dc),(0,w(4,14)*dc),(0,0),(0,0),(0,w(7,9))]
     W=[(150,-128+w(1,9)),(330,-52+w(2,12)),(540,-40+w(3,13)),(740,-84+w(4,14)),(920,-74+w(5,16)),(1090,20+w(6,18))]        # afterwards it floats off, over everybody
     return B+[(lerp(h[0]+v[0],z[0],a),lerp(h[1]+v[1],z[1],a)) for h,v,z in zip(H,wv,W)]
@@ -298,7 +302,7 @@ def tug(S,t,p,rm,L):
     gx,gy=560,-300+152*smooth(prog(p,10.75,11.25))+4*sw; up=(-10 if gf=='wide' else -5 if gf in('half','blink') else 9); gp=dict(armL=16+5*sw,armR=-2-5*sw if not hush else 12,wingL=-19+4*sw,wingR=19-4*sw,head=(up,0,-14,1.5,1.5)); gr=1.6*sw+(5 if hush else 0)
     ch=[(S.lute,-150,60,176,dict(face='blink' if (n_//3)%2 else 'sing',rot=2*math.sin(p*2.4),seed=94,pose=dict(hand=7*math.sin(p*9)))),(S.golden,gx,gy,GH,dict(face=gf,rot=gr,seed=96,pose=gp))]
     if p<HIT: ch=[]             # out of the two-shot: she is heard, not seen
-    wave(S,p,ch,L,None,0,rw=5,drop=.36,hm=S.hm,off=(12,24),amb=(1.06,1.02,.98))
+    wave(S,p,ch,L,None,0,rw=5,drop=.36,hm=S.hr,off=(12,24),amb=(1.06,1.02,.98))
     # what she sings comes out of her mouth, small, and grows as it goes
     Mg=S.golden.solve(gx,gy,GH,gp,False,gr,1.,1.,96,p); mx,my=S.golden.point(Mg,'head',286,312)
     for i in range(6):
@@ -309,18 +313,20 @@ def tug(S,t,p,rm,L):
     sr=pick(p,[(0,0),(9.375,-3),(9.75,2),(REL,-5),(10.125,-8),(HIT,5),(10.375,9),(10.5,-6),(10.625,5),(10.75,-3),(10.875,2),(11.0,0)]); sr=sr+3.5*math.sin(p*4.8) if p>=12. else sr; sf=pick(p,[(0,'peek'),(9.25,'happy'),(9.625,'peek'),(REL,'happy'),(10.125,'shock'),(10.875,'sad'),(11.25,'sulk'),(12.0,'peek'),(12.375,'happy')])
     hd=pick(p,[(0,(0,0,0)),(10.125,(-14,0,-6)),(HIT,(10,0,26,1.12,.80)),(10.375,(6,0,16,1.07,.88)),(10.5,(-8,0,0)),(10.625,(6,0,0)),(10.75,(-4,0,0)),(10.875,(0,0,0)),(11.25,(8,0,0)),(12.0,(-6,0,0))])
     ears=(6*math.sin(p*8),-6*math.sin(p*8)) if hit<0 else (34,-34) if hit<.2 else (-18+16*math.sin(p*25),18-16*math.sin(p*25)) if p<11. else (-26,24)
-    friend=lambda:wave(S,p,[(S.sulker,FX,FY,FH_,dict(flip=True,rot=sr,face=sf,squash=squat(p),seed=93,pose=dict(earL=ears[0],earR=ears[1],head=hd,torso=(-7 if hit<0 else 0))))],L,rm,.42,shk=.7,hm=S.hm,amb=(1.10,1.05,1.0))
+    friend=lambda:wave(S,p,[(S.sulker,FX,FY,FH_,dict(flip=True,rot=sr,face=sf,squash=squat(p),seed=93,pose=dict(earL=ears[0],earR=ears[1],head=hd,torso=(-7 if hit<0 else 0))))],L,rm,.42,shk=.7,hm=S.hr,amb=(1.10,1.05,1.0))
     def soles():
         if k<9 or p>=11.25: # a shadow under each sole: he stands on the road
             for n in('legL','legR'): u,v=max((S.stocking.point(Md,n,a,b) for a,b in S.stocking.soles[n]),key=lambda q:q[1]); S.points([(u+6,v-3)],[(84,17)],(.05,.02,.06,.62))
-    devil=lambda:wave(S,p,[(S.stocking,X,Y,HD,dict(kd,hide=('arms',)) if arm else kd)],L,rm,.42,shk=.7,hm=S.hm,amb=(1.08,1.04,1.))
+    devil=lambda:wave(S,p,[(S.stocking,X,Y,HD,dict(kd,hide=('arms',)) if arm else kd)],L,rm,.42,shk=.7,hm=S.hr,amb=(1.08,1.04,1.))
     if arm: tugarms(S,p,G,'back',L)
     if k<8: soles(); devil()
     ribbon(S,p,o,tugribbon(p,o,hA,hD),L,friend)
-    if k>=8: soles(); devil()
+    if k>=8:
+        soles(); devil()
+        if arm: tugarms(S,p,G,'mid',L)
     foot_at(S,x+14,y-3,46)
     if 10<=k<13: S.points([(X+60+66*i,384-(k-10)*9-6*(i%2)) for i in range(5)],[(58+16*(k-10),20) for i in range(5)],(.86,.80,.68,.55-.14*(k-10)))
-    wave(S,p,[(S.helper,x,y,HA,dict(ka,hide=('armR','armL')) if arm else ka)],L,None,0,rw=5,drop=.36,hm=S.hm,off=(16,30),amb=(1.08,1.03,1.))
+    wave(S,p,[(S.helper,x,y,HA,dict(ka,hide=('armR','armL')) if arm else ka)],L,None,0,rw=5,drop=.36,hm=S.hr,off=(16,30),amb=(1.08,1.03,1.))
     if arm: tugarms(S,p,G,'front',L)
     # the blow knocks notes off the page: up into the bare sky, never over his face or the scroll
     if 0<=hit<.9:
@@ -338,23 +344,24 @@ def limb(S,w,a,b,L1,L2,bend,hw):
         q.append(v)
     q=np.array(q); T=np.gradient(q,axis=0); T/=np.maximum(np.hypot(*T.T),1e-6)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); sg=-1 if e[0]<0 else 1; N=N*sg        # light from above on both
     g=np.stack([q-N*hw,q,q+N*hw],1); uv=np.stack([np.repeat(np.linspace(.004,.996,n)[:,None],3,1),np.repeat(np.array([[0.,.5,1.]]),n,0)],-1); S.mesh(C+f'tug_{w}_limb.png',g,uv=uv); return T[-1]
-FS=dict(devil=1.10,angel=.84); LB=dict(devil=(54,56,17.),angel=(47,46,17.))         # size of the fists; arm lengths and half width
+FS=dict(devil=1.10,angel=.84); LB=dict(devil=(54,56,17.),angel=(47,46,19.5))         # size of the fists; arm lengths and half width
 def grips(S,o,Ma,Md,p):
     """where the four fists are: N the near hand (rear), F the far hand, one ahead of the other on the tight strip. The one who is winning has bent arms, the other one is pulled straight"""
     k=o['k']; P_=lambda P,M,n,x,y:np.array(P.point(M,n,x,y)); G=dict(k=k,p=p,sdN=P_(S.stocking,Md,'torso',398,178),sdF=P_(S.stocking,Md,'torso',118,170),saN=P_(S.helper,Ma,'body',318,322),saF=P_(S.helper,Ma,'body',436,300))
     if k<8:
         rd_=[88,80,74,106,114,116,86,76][k]; ra=[88,96,100,74,66,64,86,100][k]; u=np.array([1.,.3]); u/=np.hypot(*u)
         for _ in range(4): aF=G['saF']+u*ra+np.array([0,10]); dF=G['sdF']-u*rd_+np.array([0,30]); u=(dF-aF)/np.hypot(*(dF-aF))
-        G.update(u=u,aF=aF,aN=aF-u*31,dF=dF,dN=dF+u*40); o['grip']=[G['aF'],G['aN'],G['dF'],G['dN']]
+        G.update(u=u,aF=aF,aN=aF-u*31,dF=dF,dN=dF+u*40); o['grip']=[G['aF'],G['aN'],G['dF'],G['dN']]; dN=G['dN']; v=P_(S.stocking,Md,'torso',352,380)-dN; o['side']=dN+v*.45+u*np.dot(v,u)*.55
     elif k<10:
-        dF=G['sdF']+np.array([(-52,-62),(-14,-88)][k-8]); dN=dF+np.array([(36,-14),(38,-16)][k-8]); G.update(dF=dF,dN=dN); o.update(g1=dF,g0=dN,grip=[dF,dN])
+        dF=G['sdF']+np.array([(-52,-62),(-14,-88)][k-8]); dN=dF+np.array([(36,-14),(38,-16)][k-8]); G.update(dF=dF,dN=dN); o.update(tail=1,g1=dF,g0=dN,grip=[dF,dN])
     return G
 def hand(S,w,n,q,ang,flip=False,s=1.): S.sprite(C+f'tug_{w}_{n}.png',q[0],q[1],scale=.1*FS[w]*s,rot=ang,flip=flip)
 def tugarms(S,p,G,part,L):
     k=G['k']; deg=lambda v:math.degrees(math.atan2(v[1],v[0])); up=lambda v:deg(v)+90.
     def wrist(w,q,ang,sx): c,s_=math.cos(math.radians(ang)),math.sin(math.radians(ang)); vx,vy=23*FS[w]*sx,13*FS[w]; return np.array(q)+np.array([c*vx-s_*vy,s_*vx+c*vy])
     with S.group(keep=True) as g:
-        for w in('angel','devil'):
+        for w in('angel','devil') if part!='mid' else('angel',):
+            if w=='angel' and part=='back' and k>=8: continue
             c=w[0]; sx=1 if w=='devil' else -1; L1,L2,hw=LB[w]; sN,sF=G[f's{c}N'],G[f's{c}F']
             if c+'N' in G and (k<8 or c=='d'):
                 qN,qF=G[c+'N'],G[c+'F']; an=deg(qN-qF) if c=='d' else deg(qF-qN); bend=-1 if c=='d' else 1
@@ -363,10 +370,10 @@ def tugarms(S,p,G,part,L):
             else:                       # open and empty
                 if c=='a': j=min(k-8,6); vF=[(90,-24),(88,-30),(84,-34),(84,-30),(82,-26),(80,-20),(78,-14)][j]; vN=[(84,14),(80,18),(78,16),(76,22),(74,26),(72,30),(70,34)][j]
                 else: j=min(k-10,4); vF=[(-58,-86),(-66,-70),(-40,-92),(-56,-80),(-48,-86)][j]; vN=[(18,-96),(34,-80),(6,-96),(22,-88),(14,-92)][j]
-                for far in((True,) if part=='back' else (False,)):
+                for far in((False,) if part=='front' else (True,)):
                     a,v=(sF,vF) if far else (sN,vN); b=a+np.array(v,float); T=limb(S,w,a,b,L1,L2,1 if c=='a' else (-1 if far else 1),hw); ang=up(T)+(0 if c=='a' else (-10 if far else 12)); r=math.radians(ang); s=1.12; q=b+np.array([math.sin(r),-math.cos(r)])*14*FS[w]*s; hand(S,w,'open',q,ang,(c=='a')!=far,s)
     if not getattr(S,'cpu',0): g['tex'].build_mipmaps()
-    dropsh(S,g,(9,16),.34,None if part=='front' else S.hm); lit(S,g,L,rw=4,hm=None) if False else lit(S,g,L,rw=4,rim=.5,dark=.10,hem=.5,amb=(1.06,1.03,1.))
+    dropsh(S,g,(9,16),.34,S.hr if part=='back' else None); lit(S,g,L,rw=4,rim=.5,dark=.10,hem=.5,amb=(1.06,1.03,1.))
 S_=[None]
 def ribbon(S,p,o,ctl,L,mid=None):
     """mid(): who stands between the scroll and its shadow, so that the shadow does not fall on his face"""
@@ -380,6 +387,8 @@ def ribbon(S,p,o,ctl,L,mid=None):
         w=w*(1-(.06 if o['pull']<0 else .16)*tight)
     gr=o.get('grip',())          # gathered into folds inside every fist
     for q in gr: dd=np.hypot(*(Pt-np.array(q)).T); w=np.minimum(w,w+(8.2-w)*np.exp(-(dd/30.)**2)*(us>.3))
+    if 'side' in o and not o['free']: dd=np.hypot(*(Pt-np.array(o['side'])).T); w=np.minimum(w,w+(15-w)*np.exp(-(dd/52.)**2)*(us>.8))
+    if 'tail' in o: w=np.where(us>.9,np.minimum(w,36),w)
     W_=13210.; sc=196./np.maximum(2*w,26); U=np.cumsum(np.r_[0,np.diff(s)]*sc)/W_; U=U-o['pull']*2./W_+.30-(p-9)*.012
     g=np.stack([Pt-N*(w*tw)[:,None],Pt,Pt+N*(w*tw)[:,None]],1); uv=np.stack([np.repeat(U[:,None],3,1),np.repeat(np.array([[.01,.5,.99]]),n,0)],-1); sh=.62+.46*np.repeat(tw[:,None],3,1)
     with S.group(keep=True) as k:
@@ -387,7 +396,7 @@ def ribbon(S,p,o,ctl,L,mid=None):
         else: c=int(.80*n); S.mesh(S.bare,g[c:],shade=sh[c:],uv=uv[c:]); S.mesh(S.scroll,g[:c+1],shade=sh[:c+1],uv=uv[:c+1])      # the end that struck him has lost its notes
         for q in gr: i=int(np.argmin(np.hypot(*(Pt-np.array(q)).T)+(us<.3)*1e4)); S.sprite(C+'tug_folds.png',q[0],q[1],w=74,rot=math.degrees(math.atan2(T_[i][1],T_[i][0])))
     if not getattr(S,'cpu',0): k['tex'].build_mipmaps()
-    dropsh(S,k,(14,30),.40,S.hm)
+    dropsh(S,k,(14,30),.40,S.hr)
     if mid: mid()
     lit(S,k,L,rw=4,rim=.6,dark=.10,hem=.5)
 def smooth_a(u): u=np.clip(u,0,1); return u*u*(3-2*u)
