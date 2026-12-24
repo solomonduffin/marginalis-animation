@@ -109,3 +109,17 @@ def _lim(x,ceil,k,rel):
 def limit(x,ceil=.84,look=.005,rel=.12):
     """look-ahead limiter: the gain is already down when the peak comes, and recovers slowly. Returns the sound and the reduction in dB for every 0.1 s"""
     y,m=_lim(x.astype(np.float32),ceil,int(look*SR),rel); return y,-20*np.log10(m)
+# ---- no words: the film has none, in any language. The mixer sends every singer and every crowd through one of these
+def nowords_song(x):
+    """a choir keeps its notes and its breath and loses its words: every vowel is given the same shape of mouth, and everything quicker than a sixth of a second (all consonants) dissolves"""
+    from scipy.ndimage import gaussian_filter1d
+    n=8192; h=2048; f,t,Z=stft(x.T,SR,nperseg=n,noverlap=n-h,padded=True); P=gaussian_filter1d((np.abs(Z)**2).mean(0),1.6,axis=1)+1e-12; e=np.log(gaussian_filter1d(P,46,axis=0)+1e-12)/2; v=(f>200)&(f<3000); L=e[v].mean(0); w=np.exp(L-L.max())**1.5
+    mean=((e-L)*w).sum(1)/w.sum(); g=np.clip(mean[:,None]+L[None]-e,-3.5,2.3); M=np.sqrt(P)*np.exp(g)*(1/np.sqrt(1+(f/3600)**6))[:,None]; q=np.exp(2j*np.pi*np.random.RandomState(1).rand(*P.shape)); U=Z/np.sqrt((np.abs(Z)**2).mean(0)+1e-12); U/=np.exp(1j*np.angle(U[:1]))
+    y=istft(M[None]*U*q[None],SR,nperseg=n,noverlap=n-h)[1].T.real; y=y[:len(x)]; return np.pad(y,((0,len(x)-len(y)),(0,0))).astype(np.float32)
+def nowords_crowd(x,seg=.21):
+    """a crowd keeps its size and its mood, and nobody can be understood: every fifth of a second is turned round on the spot (speech is lost from about 0.13 s upwards)"""
+    n=int(seg*SR); c=int(.03*SR); w=np.ones(n+c); w[:c]=np.sin(np.linspace(0,np.pi/2,c))**2; w[-c:]=w[:c][::-1]; y=np.zeros((len(x)+n+c,2),np.float32); p=np.concatenate([x,np.zeros((n+c,2),x.dtype)])
+    for i in range(0,len(x),n): y[i:i+n+c]+=(p[i:i+n+c][::-1]*w[:,None]).astype(np.float32)
+    return y[:len(x)]
+CROWDS=('amb_crowd_','sfx_children','sfx_demons','amb_wind_voices','sfx_battle')
+def nowords(name,x): return nowords_song(x) if name.startswith('vox_') else nowords_crowd(x) if name.startswith(CROWDS) else x

@@ -34,7 +34,7 @@ def draw(S,t):
         with S.group(keep=True) as g: live(S,t,C)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         P3=PT.s19(PT.T3); k=P['dist']/P3['dist']; f=2666.667/P3['dist']; win=(.5+(P['target'][0]-P3['target'][0])*f/1920,.5-(P['target'][1]-P3['target'][1])*f/1080,k)
-        flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame']*(1+.30*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),flat=flat+(1-flat)*(.10+.06*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
+        flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame']*(1+.48*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),flat=flat+(1-flat)*(.10+.06*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
         a=flat; mx=lambda u,v:u+(v-u)*a; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
     t3=min(t,PT.TEND); f=int(round(t3*24)); pg=None
     if t<13.3:
@@ -43,4 +43,4 @@ def draw(S,t):
     after=1-PT.sm(PT.pr(t,19.45,20.5)); S.camera(); S.book.draw(t,P if t<PT.TEND else PT.s19(PT.TEND),f=f,page=pg,mini=False,ex=EX+(1.35-EX)*PT.sm(PT.pr(t,PT.T3,14.)),flat=.10*(1-PT.sm(PT.pr(t,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if t>16 else None,grp=1.,dust=1.,side=1.)
     if t>PT.OUTAT+.1: S.book.smoke(t,PT.s19(PT.TEND),PT.OUTAT+.15,1-PT.sm(PT.pr(t,20.0,20.85)))
     S.post.update(fade=PT.sm(PT.pr(t,20.45,20.85)))
-EX=2.05
+EX=1.80

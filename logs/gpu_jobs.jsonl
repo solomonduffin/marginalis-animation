@@ -258,3 +258,6 @@
 {"at": "21:37:14", "label": "s11 final", "wait": 750.5, "run": 14.2, "setup": 1.9}
 {"at": "21:37:15", "label": "s13_early frames", "wait": 4.5, "run": 1.2, "setup": 0.7}
 {"at": "21:39:02", "label": "s16 final", "wait": 584.3, "run": 107.3, "setup": 1.9}
+{"at": "21:41:02", "label": "s10 final", "wait": 644.6, "run": 119.2, "setup": 10.3}
+{"at": "21:41:08", "label": "s02_r3 frames", "wait": 65.6, "run": 5.9, "setup": 4.3}
+{"at": "21:43:04", "label": "blender s01 s19", "wait": 661.1, "run": 116.2}

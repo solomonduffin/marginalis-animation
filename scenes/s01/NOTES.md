@@ -20,6 +20,13 @@ Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 
 - Three blank leaves follow, each later than the one before; they bend as they lift and go flat last at the free edge.
 - On the way down the candlelight leaves the page little by little, so that the last frame can be the exact first frame of s02.
 
+## Join with s02
+The last frame was compared with the first frame of `out/scenes/s02.mp4`: same place to the pixel, mean difference in colour and light 0.2 of 255 (after a blur that removes the grain).
+
+## Weak spots
+- Between 6.5 and 7.5 the border moves fast under the camera and its fine lines shimmer a little.
+- The brass of the clasps is dark; the opening of the clasps is a small event in the picture and needs its sound.
+
 ## Sound cues
 - 0.0 room: a candle flame, very soft
 - 1.20 first clasp clicks open; 1.72 its strap drops on the table

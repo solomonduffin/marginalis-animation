@@ -196,14 +196,13 @@ def marotte_hill(S,t,p):
 def fool_wide(S,t,p):
     x,y,h=-560,180,520; i=int(round(p*8)); d=dangle(t); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8)); s=.235; HC='assets/cut/fool/motley/h_compass.png'
     if i>5: ground(S,x-6,y+2,210,20,.45)
-    def comp(M,ang): hx,hy=S.fool.point(M,'foreL',326,408); S.sprite_m(HC,mat(hx,hy,ang,s,s,386,62),shadow=.35,shadow_blur=8,shadow_off=(5,7),bright=1.1)
-    if i<4:         # exactly as scene 5 left him; then a wink of preparation
-        br=1.2*sin((16.+p)*1.6); ground(S,x,y+2,130,18,.5)
-        a=dict(armL=30,foreL=34,armR=-10,foreR=-14,h_compass=60,legL=-2,legR=3,head=3+br*.5,torso=-2+br,crest=6) if i<2 else dict(armL=14,foreL=26,armR=-20,foreR=-40,h_compass=60,legL=-2,legR=3,head=8,torso=4,crest=12)
-        M=S.fool.draw(x,y,h,t=t,pose=add(a,dangle(16.+p,.7)),face='smug',swap={'eyes':'gold'},show=('crown',),parts_fx={'eyes':dict(emit=.2)},**FX); comp(M,-8 if i<2 else 4); return None
-    if i<7:         # he throws it up, one whole turn, and catches it without looking
-        a=(dict(armL=98,foreL=8,head=-10,torso=-6),dict(armL=76,foreL=12,head=-14,torso=-3),dict(armL=70,foreL=16,head=-9,torso=2))[i-4]; S.fool.draw(x,y,h,t=t,pose=add({**HIP,**a},d),face='delight',swap={'eyes':'up'},show=('crown',),**FX)
-        qx,qy,r=((214,-560,-100),(232,-612,-205),(226,-520,-310))[i-4]; S.sprite(HC,x+qx,y+qy-20,scale=s,rot=r,shadow=.35,shadow_blur=10,shadow_off=(6,10),bright=1.1); return None
+    if i<4:         # exactly as scene 5 leaves him (its fool_state from 15.45 on), compass in the far hand; then a wink of preparation
+        ground(S,x,y+2,130,18,.5)
+        a=dict(armL=16,foreL=20,armR=-16,foreR=-30,h_compass=60,legL=-2,legR=3,head=-3,torso=-1.5) if i<2 else dict(armL=30,foreL=34,armR=8,foreR=-4,h_compass=60,legL=-2,legR=3,head=6,torso=3,crest=10)
+        S.fool.draw(x,y,h,t=t,pose=add(a,dangle(15.95+p,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)},**FX); return None
+    if i<7:         # he throws it over his own head, to the hand that points at the valley, and catches it without looking
+        a=(dict(armR=-128,foreR=-24,armL=30,foreL=34,head=-10,torso=-6),dict(armR=-146,foreR=-30,armL=58,foreL=40,head=-14,torso=-3),dict(HIP,armL=72,foreL=16,head=-9,torso=2))[i-4]; S.fool.draw(x,y,h,t=t,pose=add(a,d),face='delight',swap={'eyes':'up'},show=('crown',),**FX)
+        qx,qy,r=((-215,-560,-150),(20,-640,60),(226,-520,210))[i-4]; S.sprite(HC,x+qx,y+qy-20,scale=s,rot=r,shadow=.35,shadow_blur=10,shadow_off=(6,10),bright=1.1); return None
     rul=any(a<=p<b for a,b in((1.25,1.875),(3.125,3.75),(5.625,6.25),(7.5,8.125))); dy=0
     n=max(j for j,q in enumerate(ACT) if q[0]<=i); i_,a,ang,fc,ey=ACT[n]; a={**ACT0,**a}
     if i>=75: u=clamp((i-75)/6); a={**a,'armL':lerp(142,176,u),'armR':lerp(-142,-176,u),'root':(0,0,-14*u)}; ang=180+(2 if i%2 else -2)*(1-u)      # he grows as narrow and as straight as the house

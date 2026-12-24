@@ -21,3 +21,12 @@ If s15's last frame changes: `python scenes/s16/solid.py` (reads `scenes/s15/fol
 
 ## Sound cues (seconds in the scene)
 1.15 first paint lifts, 4.15 last paint lifts | 4.35-5.25 the bare solid shrinks to nothing | 5.25 rings | 6.0 second source | 7.3 third source | 8.75-9.5 light becomes plaster | 11.0 catenoid | 12.05 helicoid | 13.0 Enneper | 14.05-15.0 Kuen (longest hold) | 15.65 Dini | 16.6 Boy | 17.9 closed ball | 18.2-20 wings open | 19.0 hands | 20.1 the Fool stops drifting | 20.25-20.85 eye opens | 21.45 blink | 21.75 the Fool starts back | 22.25-23.25 the head tilts | 23.30 line of light | 23.62-24.15 circle | 24.22-24.72 triangle | 24.78-25.32 square | 24.95-26.1 paint falls | 25.95 blink | 26.75 hand arrives | 26.75-26.9 he turns his face away from the eye to the Compass in his raised hand, and keeps looking until 27.6 (his own eyes close at 27.25) | 27.7 he faces the eye again | 27.85 slow blink | 28.2 he gives it, 28.33 it leaves his hand | 29.22 it is home, 29.24-29.42 the ring closes | 29.44-29.70 a circle is drawn round the pupil | 29.72 everything goes | 30.72 the dot, then silence.
+
+## How the plaster frames were made
+- Every even frame is rendered. In slow parts (surfaces while they are held, the still close-ups 23.3 to 25.6 and 26.8 to 27.6, the opening of the wings before 18.4) the odd frames are made from their two neighbours by optical flow (`tween.py`; list in `out/frames3d/s16/hi/tween.txt`). Blinks, hands and quick moves break up that way, so those frames must be real: `farm.py` with a plan. A frame that is missing altogether shows its neighbour.
+- The solid (0 to 5.3) and part of the surfaces were rendered on the CPU through the CPU queue, on purpose, because the GPU line was long. Close-ups cost over a minute each on the CPU: use the GPU for those.
+
+## Known weak spots
+- The bright tip of a lower wing stands close behind the Fool while he gives the Compass away and pulls the eye a little.
+- When the Fool looks at the Compass he is small (about 420 pixels tall); the pose carries it, not the face.
+- The measuring lines pass over his face until 26.8, then they step back.

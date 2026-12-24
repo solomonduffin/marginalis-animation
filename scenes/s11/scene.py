@@ -162,7 +162,8 @@ def sitter(S,t,p,g,z,f):
     if p>14.5: pose=dict(head=-9,torso=-2,armL=10,foreL=0,armR=-6,foreR=8)
     contact(S,x,g+4,420,26,.34,z=z); contact(S,x,g+4,140,16,.5,z=z); hop=-20*sin(pi*clamp((p-9.125)/.25)) if 9.125<=p<9.4 else 0
     S.sprite(K+'tub.png',x,g+H*.012,w=H*.29,anchor=(.5,1),z=z,**f); M=S.sitter.draw(x-58*lean,g+hop,H,t=t,pose=pose,face=face,z=z,seed=11,rot=-5*lean,**f); S.M_s=M
-    if 10<=p<14.5: a=S.sitter.point(M,'foreL',100,330); S.draw2d(brush,key='brush',w=110,h=20,x=a[0]-14,y=a[1],z=z,rot=(-160+30*sin(p*41)) if p<11 else -100,**{**f,'shadow':.2})
+    if 10<=p<14.5: a=S.sitter.point(M,'foreL',100,330 if p<11 else 262); S.draw2d(brush,key='brush',w=110,h=20,x=a[0]-(14 if p<11 else 0),y=a[1],z=z,rot=(-160+30*sin(p*41)) if p<11 else -112,**{**f,'shadow':.2})
+    elif p>=14.5: q=clamp((p-14.5)/.3); S.draw2d(brush,key='brush',w=110,h=20,x=664-10*q,y=282+(g+6-282)*q*q,z=z,rot=-112-60*q,**{**f,'shadow':.2})      # the sun: he lets it fall
 # ------------------------------------------------ gag 4: the windows
 ZT,ZM,ZC=330,900,260
 EYES=[(405,-174,40,0,ZT,12.375),(455,-174,40,0,ZT,12.375),(296,-48,44,0,ZT,12.5),(372,-54,44,0,ZT,12.5),(213,22,32,0,ZM,12.625),(251,20,32,0,ZM,12.625),(-72,12,44,0,ZM,12.75),(-138,12,44,0,ZM,12.75),(-352,-80,40,0,ZC,12.875),(-422,-78,52,0,ZC,12.875),(-495,-80,46,0,ZC,13.),(-861,-452,54,0,ZC,13.125),

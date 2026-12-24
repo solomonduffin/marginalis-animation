@@ -3,6 +3,8 @@
   python audio/mix.py --check     also says which cues are buried under others, and in which band they would need room
   python audio/mix.py --credits   -> rewrites the credit list in docs/SOUND.md from the cues as they are now
   python audio/mix.py --only s09  -> out/audio/s09.wav: one scene alone with 2 s before and after, same gain as the last full mix
+  python audio/mix.py --patch s09 -> renders only that scene and sets it into out/audio/mix.wav (about 8 s). Run the full mix once before the final film.
+To move cues: python audio/retime.py s09 12.0=12.25 14.5=14.75   To check them: python audio/sync.py s09
 Cues live in audio/cues/sNN.json (or audio/cues/film.json with film time): a list of
  {"t":3.2,"s":"bell_small","in":0,"len":1.5,"g":-6,"pan":0,"a":0.01,"r":0.3,"rate":1,"rev":0.2,"hp":0,"lp":0,"bus":"fx","note":"..."}
  t      when it sounds, in seconds from the scene's own start. May be negative, or run past the end: sound bridges cuts, picture does not.
@@ -14,6 +16,8 @@ Cues live in audio/cues/sNN.json (or audio/cues/film.json with film time): a lis
  rev    how much goes to a space, "sp": room | hall | stone | air | page | cosmos (default hall).
  bus    music | amb | fx | solo. rep,every: repeats. duck: true (5.5 dB) or a number of dB: music steps back under this cue, ambience half as much.
  off    true = left out, kept for later.
+ key    the name of a hit in the picture. audio/sync.py measures it in the finished mix. "at" = its time in the picture, if that is not t.
+Singers (vox_*) and crowds lose their words on the way in (dsp.nowords): the film has none, in any language.
 Two cues make no sound, they protect silence:
  {"s":"mute","t":12,"len":1,"a":0.03,"r":0.05,"of":["music","amb","fx"]}   everything stops, echoes too (bus "solo" does not). What rang before does not come back.
  {"s":"hold","t":10,"len":5,"max":-45}   nothing may be louder than max here; the report complains if something is."""
@@ -37,7 +41,7 @@ def render(c):
         x=synth.make(c['s'][4:],**c.get('k',{})); q=c.get('rate',1.)
         if q!=1: i=np.arange(0,len(x)-1,q); x=np.stack([np.interp(i,np.arange(len(x)),x[:,k]) for k in(0,1)],1)
         i=int(c.get('in',0)*SR); x=x[i:i+int(l*SR) if l else None]
-    else: x=level(decode(c['s'],c.get('in',0),l or 4,c.get('rate',1.)))
+    else: x=level(nowords(c['s'],decode(c['s'],c.get('in',0),l or 4,c.get('rate',1.))))
     if c.get('back'): x=x[::-1]
     for k in('hp','lp'):
         v=c.get(k)
@@ -53,7 +57,11 @@ def bands(x):
     n=len(x)//FR+1; m=np.zeros((n*FR,2),np.float32); m[:len(x)]=x; P=np.zeros((n,18),np.float32); f=np.fft.rfftfreq(FR,1/SR); k=np.searchsorted(EDGE,f)-1; g=(k>=0)&(k<18)
     for c in(0,1): S=np.abs(np.fft.rfft(m[:,c].reshape(n,FR)*np.hanning(FR),axis=1))**2; np.add.at(P.T,k[g],S[:,g].T.astype(np.float32))
     return P
-def main(only=None,check=False):
+def aac_peak(y):
+    """true peak after the same AAC encoding edit/film.py uses"""
+    import subprocess as sp; p=f'out/audio/_aac_{os.getpid()}'; sf.write(p+'.wav',y,SR,subtype='PCM_24'); sp.run(['ffmpeg','-y','-loglevel','error','-i',p+'.wav','-c:a','aac','-b:a','256k',p+'.m4a'],check=True)
+    z=np.frombuffer(sp.run(['ffmpeg','-loglevel','error','-i',p+'.m4a','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2); [os.remove(p+q) for q in('.wav','.m4a')]; return truepeak(z)
+def main(only=None,check=False,patch=False):
     t0=time.time(); S=scenes(); T=total(S); pre=PRE*SR; N=int((T+PRE+POST)*SR); J=[]; mutes=[]; holds=[]
     def read(p,s0,sid):
         for c in json.load(open(p,encoding='utf-8')):
@@ -102,17 +110,31 @@ def main(only=None,check=False):
     if only:
         try: G=json.load(open('out/audio/gain.json'))['dB']
         except Exception: G=0.
-        y,_=limit(x[max(0,int(A*SR)):int(B*SR)]*10**(G/20)); sf.write(f'out/audio/{only}.wav',y,SR,subtype='PCM_24'); print(f'out/audio/{only}.wav (starts at {max(0,A):.2f} s of the film)',f'{lufs(y):.1f} LUFS, failed {len(bad)}',*bad,sep='\n  '); return
+        C=json.load(open('out/audio/gain.json')).get('ceil',.80) if os.path.exists('out/audio/gain.json') else .80
+        i,j=max(0,int(A*SR)),min(int(B*SR),len(x)); y,_=limit(x[i:j]*10**(G/20),C)
+        if patch:
+            with sf.SoundFile('out/audio/mix.wav','r+') as F:
+                if len(F)!=len(x): sys.exit('the film has changed length: run the full mix')
+                F.seek(i); old=F.read(j-i,dtype='float32'); c=int(.25*SR); e=int(1.2*SR); w=np.ones(j-i,np.float32)
+                if i: w[:e-c]=0; w[e-c:e]=np.linspace(0,1,c)
+                if j<len(x): w[len(w)-e+c:]=0; w[len(w)-e:len(w)-e+c]=np.linspace(1,0,c)
+                F.seek(i); F.write(old*(1-w[:,None])+y*w[:,None])
+            print(f'{only} set into out/audio/mix.wav, {lufs(y):.1f} LUFS, true peak {truepeak(y):.2f}, failed {len(bad)}, {time.time()-t0:.1f} s',*bad,sep='\n  '); return
+        sf.write(f'out/audio/{only}.wav',y,SR,subtype='PCM_24'); print(f'out/audio/{only}.wav (starts at {max(0,A):.2f} s of the film)',f'{lufs(y):.1f} LUFS, failed {len(bad)}',*bad,sep='\n  '); return
     G=-16.-lufs(x)
     for _ in range(3): y,red=limit(x*10**(G/20)); e=-16.-lufs(y); G+=e;
-    C=.84; y,red=limit(x*10**(G/20)); tp=truepeak(y)
-    for _ in range(2):   # a peak between samples got through: a lower ceiling, not a quieter film
-        if tp>-1.05: C*=10**((-1.1-tp)/20); y,red=limit(x*10**(G/20),C); tp=truepeak(y)
-    if tp>-1.05: y*=10**((-1.05-tp)/20); tp=-1.05
-    y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
+    # the ceiling is judged on the AAC file, because that is what people hear: encoding lets peaks grow
+    try: C=min(.84,json.load(open('out/audio/gain.json')).get('ceil',.80)*1.02)
+    except Exception: C=.80
+    for _ in range(4):
+        for _ in range(2): y,red=limit(x*10**(G/20),C); G+=-16.-lufs(y)
+        y,red=limit(x*10**(G/20),C); tp=truepeak(y); ap=aac_peak(y)
+        if max(tp,ap)<=-1.05: break
+        C*=10**((-1.15-max(tp,ap))/20)
+    y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G),ceil=float(C)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
-    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]+[f'  SLATE? {i} t={c["t"]}: {slate(c)}' for _,c,i in J if slate(c)]
+    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP (as AAC 256k: {ap:.2f}), loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]+[f'  SLATE? {i} t={c["t"]}: {slate(c)}' for _,c,i in J if slate(c)]
     w=[(float(red[i:i+10].max()),i/10) for i in range(0,len(red)-9,10)]; L.append('limiter above 3 dB: '+(' '.join(f"{[s for s in S if s['start']<=t+.5][-1]['id']}+{t-[s for s in S if s['start']<=t+.5][-1]['start']:.0f}({v:.0f})" for v,t in w if v>3) or 'nowhere'))
     L.append('while sounding: '+', '.join(f'{b} {act(bus[b]*g):.1f}' for b in BUS if np.abs(bus[b]).max()>0)+' LUFS'); L.append('scene   total  music    amb     fx'); q=lambda z:(lambda v:'     .' if v<-60 else f'{v:6.1f}')(lufs(z))
     for s in S: u=slice(int(s['start']*SR),int((s['start']+s['len'])*SR)); L.append(f"{s['id']}    {q(y[u])} {q(bus['music'][u]*g)} {q(bus['amb'][u]*g)} {q((bus['fx'][u]+bus['solo'][u])*g)}")
@@ -124,7 +146,7 @@ def main(only=None,check=False):
     if check: L+=buried(E,N)
     if os.path.exists('docs/SOUND.md') and not bad:
         d=open('docs/SOUND.md',encoding='utf-8').read(); a_,b_='<!-- measured start -->','<!-- measured end -->'
-        if a_ in d: t_='\n'.join(['Written by the last full mix; the long version is out/audio/report.txt.','','| | |','|---|---|',f'| Loudness of the whole film | {lufs(y):.1f} LUFS |',f'| True peak | {tp:.2f} dBTP |',*[f'| {n}, while sounding | {act(bus[b]*g):.1f} LUFS |' for n,b in(('Music','music'),('Effects','fx'),('Beds','amb'))],f'| Cues | {len(J)}, none failed |',f"| Unplanned holes | {', '.join(hole) or 'none'} |"]); open('docs/SOUND.md','w',encoding='utf-8',newline='\n').write(d[:d.index(a_)+len(a_)]+'\n'+t_+'\n'+d[d.index(b_):])
+        if a_ in d: t_='\n'.join(['Written by the last full mix; the long version is out/audio/report.txt.','','| | |','|---|---|',f'| Loudness of the whole film | {lufs(y):.1f} LUFS |',f'| True peak | {tp:.2f} dBTP, and {ap:.2f} dBTP after AAC encoding |',*[f'| {n}, while sounding | {act(bus[b]*g):.1f} LUFS |' for n,b in(('Music','music'),('Effects','fx'),('Beds','amb'))],f'| Cues | {len(J)}, none failed |',f"| Unplanned holes | {', '.join(hole) or 'none'} |"]); open('docs/SOUND.md','w',encoding='utf-8',newline='\n').write(d[:d.index(a_)+len(a_)]+'\n'+t_+'\n'+d[d.index(b_):])
     L.append(f'time: cues {t1-t0:.1f} s, spaces {t2-t1:.1f} s, all {time.time()-t0:.1f} s'); open('out/audio/report.txt','w',encoding='utf-8').write('\n'.join(L)); print('\n'.join(L))
 def buried(E,N):
     tot=np.zeros((N//FR+3,18));
@@ -148,4 +170,4 @@ def credits():
     for n in sorted(free): who.setdefault((LIC[n]['creator'],LIC[n]['license']),[]).append(n)
     out='\n'.join([f'**Must be credited ({len(need)}).**','',*T,*[row(n) for n in sorted(need)],'',f'**No credit required, thanked anyway ({len(free)} recordings).** Pages and titles are in research/sources/sound.jsonl.','','| By | Licence | Files |','|---|---|---|',*[f"| {w} | {l} | {', '.join(f'`{n}`' for n in q)} |" for (w,l),q in sorted(who.items(),key=lambda z:-len(z[1]))]])
     p='docs/SOUND.md'; d=open(p,encoding='utf-8').read(); a,b='<!-- credits start -->','<!-- credits end -->'; d=d[:d.index(a)+len(a)]+'\n'+out+'\n'+d[d.index(b):]; open(p,'w',encoding='utf-8',newline='\n').write(d); print(len(need),'to credit,',len(free),'free')
-if __name__=='__main__': a=argparse.ArgumentParser(); a.add_argument('--check',action='store_true'); a.add_argument('--only'); a.add_argument('--credits',action='store_true'); o=a.parse_args(); credits() if o.credits else main(o.only,o.check)
+if __name__=='__main__': a=argparse.ArgumentParser(); a.add_argument('--check',action='store_true'); a.add_argument('--only'); a.add_argument('--patch'); a.add_argument('--credits',action='store_true'); o=a.parse_args(); credits() if o.credits else main(o.patch or o.only,o.check,bool(o.patch))

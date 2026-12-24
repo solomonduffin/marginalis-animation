@@ -77,3 +77,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:38** Watched 01 11 15 18: all tell their story; 18 is the emotional ending I wanted. Only 19 has no picture yet.
 
 **21:39** Raised letters found on the book clasps in 01: to become ornament (rule: no words). Queue now prints director notes too, tested with the CPU line.
+
+**21:42** First near-complete film (18 of 19 scenes, 16 at final quality) at hour 3.0. Frozen as watch1.mp4, sent to three fresh critics: story, pacing and joins, picture.

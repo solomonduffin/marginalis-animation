@@ -3,7 +3,7 @@ It thinks four times: 4.0 the sheep / 7.125 the page (ears up, a long held beat)
 from kit import *; import math, json
 D='assets/cut/s02/dog/'; J=json.load(open(D+'poses.json')); SC=.33; sin=math.sin; X0=J['cx']; G=J['ground']; MW,MH=J['size']; P2='assets/plates/s02/'
 SHEEP=4.0; SCARE=4.5; SPOT=7.125; CROUCH=8.0; LEAP=8.375; GRAB=8.5; OFF=8.875; HITS=9.75; REST=10.75; FLEE=13.125
-_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1590),(SPOT+.25,1632),(CROUCH,1632),(LEAP,1622),(GRAB,1738),(OFF,1744),(HITS-.125,2430),(HITS,2524),(HITS+.125,2556),(HITS+.25,2700),(REST,3440),(REST+.25,3492),(FLEE,3492),(FLEE+.125,3560),(14.5,5000)]
+_K=[(.9,-1010),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1590),(SPOT+.25,1632),(CROUCH,1632),(LEAP,1622),(GRAB,1738),(OFF,1744),(HITS-.125,2368),(HITS,2462),(HITS+.125,2494),(HITS+.25,2650),(REST,3440),(REST+.25,3492),(FLEE,3492),(FLEE+.125,3560),(14.5,5000)]
 def x(p): return keys(p,_K,ease=lambda u:u)
 def y(p): return keys(p,[(0,430),(OFF,430),(9.75,428),(10.4,436),(13.,434),(14.5,436)],ease=lambda u:u)
 def pose(p):

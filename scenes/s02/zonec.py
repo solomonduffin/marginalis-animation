@@ -21,13 +21,13 @@ def pig(S,t):
     if abs(x-S.cam[0])>1100: return
     ground(S,x,y,160,14,.4*(1+hop/70)); S.sprite(C+'v2/pig.png',x,y+hop,h=h,anchor=(.5,1),rot=rot,**SH)
     if u>=.75: q=math.radians(rot); c,d=math.cos(q),math.sin(q); ax,ay=.30*280*s,-.80*h; S.sprite(C+'b_cap.png',x+c*ax-d*ay,y+hop+d*ax+c*ay,scale=.44,rot=rot+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
-BX0=2400; BX1=2540
+BX0=2350; BX1=2480
 def carrier(p):
     """stands and rests; 8.625 takes up his walk; 9.75 the dog is between his legs; pitches forward, throws himself back, and the beam goes up"""
-    x=keys(p,[(8.625,BX0),(9.75,BX1),(9.875,BX1-2),(10.,BX1+4),(10.125,BX1+8),(10.25,BX1-24),(10.375,BX1-22),(10.5,BX1+27),(10.625,BX1+46),(10.75,BX1+68),(10.875,BX1+60),(11.,BX1+20),(11.125,BX1-30),(11.25,BX1-48)],ease=lambda v:v)
+    x=keys(p,[(8.625,BX0),(9.75,BX1),(9.875,BX1),(10.,BX1+8),(10.125,BX1+12),(10.25,BX1+10),(10.375,BX1+34),(10.5,BX1+104),(10.625,BX1+122),(10.75,BX1+143),(10.875,BX1+134),(11.,BX1+84),(11.125,BX1+24),(11.25,BX1)],ease=lambda v:v)
     if p<=8.625: return x,dict(torso=2+.8*sin(p*1.8),beam=3+.6*sin(p*1.8),head=2*sin(p*1.1),legL=-10,legR=9),None
     if p<9.75: q=(x-BX0)/156.; return x,add(dict(walk(q,1.,.6,4),armL=0,armR=0),dict(beam=-1+1.4*sin(q*12.6),head=2*sin(p*3))),None
-    n=int(round((p-9.75)*8)); T=[6,13,19,17,-2,-9,-10,-11,-12,-14,-9,-4,0][min(n,12)]; B=[2,5,9,8,8,9,4.2,4.8,5.6,-3,9,12,11][min(n,12)]      # 6 to 8 is the blow, held: the end of the beam stays against the cap and pushes it over
+    n=int(round((p-9.75)*8)); T=[6,12,15,13,-2,-9,-10,-11,-12,-14,-9,-4,0][min(n,12)]; B=[1,1,1,1,6,9,4.2,4.8,5.6,-3,9,12,11][min(n,12)]      # 6 to 8 is the blow, held: the end of the beam stays against the cap and pushes it over
     pose=dict(torso=T,beam=B,head=[8,14,16,12,-6,-10,-8,-6,-6,-4,4,8,8][min(n,12)],legL=[16,30,44,36,14,4,2,2,2,0,-4,-8,-9][min(n,12)],legR=[-18,-10,2,-4,-22,-20,-16,-16,-16,-12,2,8,8][min(n,12)],root=(0,0,[0,-4,-12,-4,0,0,0,0,0,0,0,0,0][min(n,12)]))
     if n>12: pose['head']+=1.5*sin(p*2)
     return x,pose,'fright' if n>=1 else None

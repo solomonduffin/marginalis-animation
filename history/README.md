@@ -809,3 +809,19 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:38  s18.** First version of the mending: everybody he met becomes the border of the page.
 
 ![](s18/2138_xs18.jpg)
+
+**21:39  s16.** s16: final version 3
+
+[watch the clip](s16/2139_final.mp4)
+
+**21:40  film.** The film at 21:41, three hours in: 18 of 19 scenes, temporary sound.
+
+[watch the clip](film/2140_watch1.mp4)
+
+**21:41  s10.** s10: final version 3
+
+[watch the clip](s10/2141_final.mp4)
+
+**21:41  s10.** s10: the quarrel opens close, an angel hauls a demon by the foot
+
+![](s10/2141_s10_9.60.jpg)

@@ -103,7 +103,7 @@ def page_fall(S,t):
     if n<3: a=[(0,0,-26,.45,52),(-4,-8,-12,.72,58),(-10,-20,2,.94,64)][n]; S.sprite(P2+'page.png',bx+a[0],by+a[1]+18,h=a[4],anchor=(.1,1.),rot=a[2],sx=a[3],shadow=.45,shadow_blur=7,shadow_off=(5+3*n,8+4*n)); return
     k=[(-26,-34,-14,1.),(-66,-24,-34,.9),(-112,16,-8,1.),(-118,64,22,.95),(-96,104,38,.85),(-122,158,4,1.),(-152,206,-30,.9)]; m=min(n-3,6)
     if p<LAND: q=k[m]; S.sprite(P2+'page.png',bx+q[0],by+q[1],h=70,rot=q[2],sx=q[3],shadow=.42,shadow_blur=12,shadow_off=(12,22),wave=(3,50,p*9,1)); return
-    ground(S,1846,428,104,13,.45); S.sprite(P2+'page.png',1846,420,h=68,rot=76,sx=.72,shadow=.38,shadow_blur=6,shadow_off=(3,4))
+    ground(S,1846,404,104,13,.45); S.sprite(P2+'page.png',1846,397,h=68,rot=76,sx=.72,shadow=.38,shadow_blur=6,shadow_off=(3,4))
 STR=json.load(open(C+'strokes/strokes.json')); T_STR=[1.25+.5*i for i in range(9)]+[9.,9.5,10.,10.5,11.]
 def painter(S,t):
     """fourteen strokes: load the brush at the pot, then pull it across; the paint appears under the tip. 5.5 to 9 she steps back to look, and stays there while the page falls."""
@@ -165,8 +165,8 @@ def curve(K):
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
 # three rests: the page (6.9 to 8.7), the hat (10.4 to 12.8), the Fool and the snail (15.2 to 17). Between them the camera runs with the dog.
-ZOOM=curve([(0,1.),(5.3,1.),(6.9,1.22),(8.6,1.24),(9.5,1.10),(10.4,1.25),(12.7,1.28),(13.4,1.20),(14.2,1.42),(15.3,1.90),(17.0,1.90),(18.4,1.05),(19,1.)])
-CAM=curve([(0,0),(.5,8),(1,45),(2,250),(3,570),(4,910),(5,1260),(6,1650),(6.9,1868),(7.3,1880),(8.5,1888),(8.9,1960),(9.7,2560),(10.2,2800),(10.5,2822),(12.7,2834),(12.95,2850),(13.5,3130),(14.3,3560),(15.25,3822),(16.95,3850),(17.6,3925),(18.2,3985),(19,4100)])
+ZOOM=curve([(0,1.),(5.3,1.),(6.9,1.22),(8.6,1.24),(9.5,1.10),(10.3,1.24),(11.2,1.26),(12.,1.46),(12.8,1.47),(13.4,1.24),(14.2,1.42),(15.3,1.90),(17.0,1.90),(18.4,1.05),(19,1.)])
+CAM=curve([(0,0),(.5,8),(1,45),(2,250),(3,570),(4,910),(5,1260),(6,1650),(6.9,1868),(7.3,1880),(8.5,1888),(8.9,1960),(9.7,2560),(10.2,2800),(10.5,2822),(11.2,2836),(12.,3000),(12.8,3020),(12.95,3032),(13.5,3130),(14.3,3560),(15.25,3822),(16.95,3850),(17.6,3925),(18.2,3985),(19,4100)])
 LOW=curve([(0,0),(14.3,0),(15.4,22),(16.95,22),(18.2,0),(19,0)])      # sink to the ground with him
 zonec.WOOD=curve([(17.1,1010),(17.4,820),(17.7,600),(18.1,450),(18.35,0),(18.7,-1270),(18.85,-1660),(19.,-1880)])      # left edge of the wood on screen; scene 03 takes over at -1060-820 with the same speed
 def cam(t): return CAM(t)

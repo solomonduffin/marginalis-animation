@@ -1,4 +1,5 @@
-25 render.py s19 --at 0,.04,3.25,6,8.9,11,11.8 --ss 2
 3d s19 --a 264 --b 469 --step 2 --w 1600 --samples 32 --out out/frames3d/s19
+35 render.py s19 --preview
+12 render.py s01 --preview
 3d s19 --a 289 --b 434 --w 1600 --samples 32 --out out/frames3d/s19
-20 render.py s01 --preview
+60 render.py s19 --final
