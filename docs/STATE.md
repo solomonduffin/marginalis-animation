@@ -1,3 +1,16 @@
+# PAUSED 06:31, 24 Dec (usage limit): how to go on
+
+Complete, in sync, playable: `out/film/film.mp4` (built 06:16, 6:16.4, 1080p). Finals newer than that film: s05 06:25, s16 06:28, s15 06:30, s17 06:21, s10 (red shoes, 06:31 or later).
+Do NOT rebuild before the sound has followed: in s16 the giving moved by 0.75 s (MOVED lines in scenes/s16/NOTES.md); the mix is still that of 05:57.
+
+1. `rm logs/PAUSE`. All workflows are stopped (peaks.js, finish.js, last.js); their builders were cut off in the middle.
+2. Repairs that were finished in code but whose final had not run yet: s12 (leap held, whole fall), s04, s06 (arm in the poppy close-up). Look at stills, then `render.py sNN --final`.
+3. Half-done touches, check or restore from out/versions/sNN_touch: s02 (poet in blue), s18 (brush touches the golden poet; page vellum_gap.png), s09 (torn page +0.5 s), s11 (grey veil), s08 (elbow at the door), s19 (snail). s19 has no final after 05:58.
+4. s17 and s18 must go to the page vellum_gap.png TOGETHER (s17's code already has it, its final of 06:21 has the old page and fits s18's final of 05:55).
+5. Shared rig: motley/robe.png has red shoes now; s08, s11, s12 pick it up with their next final.
+6. Then: joins 11-12, 12-13, 17-18, 18-19; last sound pass (s16 above all); `edit/film.py build`; loudness; small copy to history; README file name and length; final report.
+What the critics said: docs/watch_0622.md.
+
 # RUNNING since 04:35, 24 December
 Pause for the usage limit was 01:25 to 04:31. New times: first pass of the last round 05:25, second 06:20, picture locked 06:30, sound until 07:00, final film, watch-through and report by about 07:45.
 Running: edit/workflows/finish.js (18 scenes); film build with s15 and all finals up to 04:35; then the whole-film critics (watch.js) on out/film/watch4.mp4; then the sound editor. If this session stops: finals are always complete files in out/scenes; build with tools/synclen.py, audio/mix.py, edit/film.py build.

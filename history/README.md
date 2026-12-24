@@ -1896,6 +1896,26 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s05/0626_q_s05b.jpg)
 
+**06:27  s10.** s10: final version 10
+
+[watch the clip](s10/0627_final.mp4)
+
+**06:27  s10.** Scene 10: the flood, tug of war with real hands
+
+![](s10/0627_q_s10b.jpg)
+
+**06:28  s16.** s16: final version 14
+
+[watch the clip](s16/0628_final.mp4)
+
+**06:29  s16.** Scene 16: the decision, with one last look at the friend in the eye
+
+![](s16/0629_q_s16d.jpg)
+
+**06:30  s15.** s15: final version 8
+
+[watch the clip](s15/0630_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

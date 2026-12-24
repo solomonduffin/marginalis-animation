@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from kit import *
 from kit.motion import clamp,smooth
 import numpy as np
-import layout as LY, pagecast as PC, val18 as VA, acts18 as AC
+import layout as LY, pagecast as PC, val18 as VA, acts18 as AC, helper18 as HP
 from kit.page import thread,leaves,names,frame,PAGE_DY,A as PA
 from kit.outsider import outsider
 from kit.puppet import mat
@@ -270,7 +270,7 @@ def dm_hop(k,p): return PC.dm.hop(p,2.) if k in('rabbitA','rabbitB','cock') else
 def setup(S):
     N=S.N=NS(S); N.F=s17.Fool.__new__(s17.Fool); f=N.F; f.S=S; A=s17.A; P=Puppet(S,A+'sit_col'); realarms(S,P); f.p={('sit','col'):P,('sit','line'):P}; from kit.hands import fists; P2=Puppet(S,A+'sit_col'); realarms(S,P2); fists(S,P2); S.hands={0:f.p,1:{('sit','col'):P2,('sit','line'):P2}}          # the new closed hands (director, 05:25) from the first move on; before it s17's last picture stands
     f.tear=None; f.crest={'col':S.tex(A+'crest_col.png')}; import json; f.org=np.array(json.load(open(A+'crest.json'))['org']); f.last=None
-    N.W=s17.World(S); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
+    N.W=s17.World(S); N.W.plate=S.tex('assets/plates/s17/vellum_gap.png'); S.brush18=S.tex('assets/cut/s18/brush_blue.png'); N.M=Puppet(S,A+'marotte'); c='assets/cut/cast/'; N.oni=Puppet(S,c+'oni'); N.eth=Puppet(S,c+'ethiopian_green'); N.rab=Puppet(S,c+'rabbit'); N.catarm=S.tex(c+'cat/armR.png'); N.wing=S.tex(c+'ethiopian_green/tipR.png'); N.claw=S.tex(c+'cock/legR.png')
     S.C=Pull(S,Closing(N.W.con)); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); S.pen=S.tex('assets/cut/s18/pen.png'); q='assets/plates/s18/vellum_healed.png'; S.plain=S.tex(q) if os.path.exists(q) else S.N.W.plate
 def realarms(S,P):
     """the seated one of s17 gets the arms he has in the whole film (docs/cast/FOOL.md, 01:24): fitted sleeve, gold cuff, the hand at the end of the arm"""
@@ -401,6 +401,7 @@ def later(S,t,p,c):
     if m and p<RUN: drawmar(S,t,p,m)
     if p<13.: sprout(S,t,p)
     if m and p>=RUN: drawmar(S,S.tv,step(S.tv),m)
+    pagecam(S,c); HP.draw(S,S.mgfool,S.brush18,step(S.r))          # the Fool's own brush frees the golden poet
 BIG=960.; SMALL=510.
 class LookUp:
     """scene 19's Fool, but in the last wide shot he puts his head back and looks up at the picture, from 27.75 to 29.75"""
@@ -481,6 +482,7 @@ def fullpage(S,t,margin=True,c=(0.,float(PAGE_DY),1.)):
     if margin: S.mg.mar=S.mgmar; S.mg.fool=getattr(S,'mgfool',S.mg.fool); S.mg.draw(0.,veil=0.); S.mg.glow(0.)
 def valley(S,t,p,c,pv,poet=None):
     k,u=poet or (ramp(p,FLESH-.125,FLESH+.75),keys(p,[(SNIFF,0),(SNIFF+.125,-.25),(SNIFF+.375,1.),(SNIFF+1.,1.08),(SNIFF+1.375,.35)]))
+    S.blots=[] if poet else HP.blots(step(S.r))
     with S.group(keep=True) as g: VA.draw(S.v2,t,VA.acts(S.v2,k,u))
     if pv<1:
         with S.group(keep=True) as h: S.shader(PAINTIN,dict(pic=g['tex'],pen=S.pen,tau=pv))

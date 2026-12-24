@@ -258,7 +258,7 @@ def arms(P,q):
         A,B=P.parts[arm],P.parts[fore]; sh=q.pop(key+'s',(0,0)); S0=np.array(A['at'],float)+sh; v1=np.array(B['at'],float)-A['pivot']; v2=np.array(tip)-B['pivot'] if key=='R' else np.array([0.,494.]); T=(iT@np.array([*(f+np.array(g,float)),1.]))[:2]; d=T-S0; D=np.hypot(*d); L1,L2=np.hypot(*v1),np.hypot(*v2); D=min(max(D,abs(L1-L2)+2),L1+L2-2); a0=math.atan2(d[1],d[0]); c=math.acos(max(-1,min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)))); th=max((a0+c,a0-c),key=lambda v:math.sin(v)); e=S0+L1*np.array([math.cos(th),math.sin(th)]); w=T-e; an=lambda v:math.atan2(v[1],v[0]); a1=math.degrees(th-an(v1)); a2=math.degrees(an(w)-an(v2))-a1
         q[arm]=((a1+180)%360-180,*sh); q[fore]=(a2+180)%360-180
     return q
-KING=[(10,'delight',{},dict(torso=1,head=7,crest=-6,L=(-330,-60),armR=-12,foreR=-10)),(10.125,'delight',{},dict(torso=1,head=9,crest=8,L=(-270,-110),armR=-12,foreR=-10)),(10.25,'smug',dict(eyes='down'),dict(torso=-3,head=-10,crest=-8,L=(-330,20),armR=-12,foreR=-10)),
+KING=[(10,'delight',{},dict(torso=1,head=7,crest=-6,L=(-330,-60),armR=-7,foreR=-4)),(10.125,'delight',{},dict(torso=1,head=9,crest=8,L=(-270,-110),armR=-7,foreR=-4)),(10.25,'smug',dict(eyes='down'),dict(torso=-3,head=-10,crest=-8,L=(-330,20),armR=-7,foreR=-4)),
  (10.5,'worry',dict(eyes='down'),dict(torso=-5,head=-15,crest=-34,earL=10,earR=-8,L=(-250,300),armR=-8,foreR=-4)),(10.625,'sad',dict(eyes='down'),dict(torso=-4,head=-12,crest=-42,earL=16,earR=-14,L=(40,285),armR=-6,foreR=-2)),
  (10.875,'sad',dict(eyes='closed'),dict(torso=-6,head=-15,crest=-48,earL=18,earR=-16,L=(30,290),armR=-6,foreR=-2)),(11.0,'sad',{},dict(torso=1,head=6,crest=-30,armL=8,foreLo=6,armR=-6,foreR=-4)),(11.375,'calm',{},dict(torso=-2,head=-4,crest=-12,armL=8,foreLo=6,armR=-6,foreR=-4))]
 def below(S,p,X,Y,cz,Z):
@@ -286,13 +286,13 @@ def hall(S,t,p,dk):
         S.mesh(S.sq,np.array([[[MX-150,MY+170],[MX-60,MY+170]],[[MX+60,MY-220],[MX+120,MY-220]]]),tint=(.8,.75,.7),opacity=.05*dk)
     S.layer(r,mask=m['tex']); S.sprite(S.frame,MX,MY,h=MH,shadow=.6,shadow_off=(8,12),shadow_blur=18,tint=g(.66),glint=.10*dk); S.sprite(S.crownt,MX,MY-MH/2+12,w=84,anchor=(.5,1),tint=g(.62),shadow=.5)
     # at the window, and from there to the mirror, always ahead of us; the hem of his robe stays on the floor
-    edge=11.0<=t<11.0+1/30; u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))])+(.2 if 11.0<=p<11.125 and not edge else 0); x,y,h,z=[a+(b-a)*u for a,b in((-56,-150),(806,302),(890,500),(-868,0))];      # edge: the paper on its edge, one frame only
+    edge=11.0<=t<11.0+1/30; u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))])+(.2 if 11.0<=p<11.125 and not edge else 0); x,y,h,z=[a+(b-a)*u for a,b in((-50,-150),(806,302),(890,500),(-868,0))]; x+=0 if edge else ([0]+[v for k_,v in XK if p>=k_])[-1]      # edge: the paper on its edge, one frame only
     w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
     if 11.125<=p<11.625: q['torso']=q['torso']+1.6*w_; q['head']=q['head']-2*w_; bob=5.*(w_>0)
     if p>=11.375: dot(S,x+4,y+2,250,46,(.012,.004,.006),1.,z=z); dot(S,x-30,y+8,360,60,(.012,.004,.006),.8,z=z)
     if edge: q['root']=(0,0,0,.40,1)
     M=S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2)      # his cuff is the painter's own now (bake_hold.py)
-SHOW=('robe','crown','compass','openL')
+SHOW=('robe','crown','compass','openL'); XK=[(11.0,95),(11.125,90),(11.25,60),(11.375,0)]      # XK: his first steps lie further right, so that fist and Compass stay clear of the left door post
 # ------------------------------------------------ the mirror, close: his head on the left, the other one on the right
 TM=11.75; FX,FY,FH_=468.,34.,1110.                                                  # the frame: middle and height
 QX,QY=452.,-44.; R1=66.                                                             # where the face in the glass is, and the ring in it

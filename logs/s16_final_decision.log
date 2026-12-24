@@ -67,3 +67,6 @@ The blind comparison was right that the version without the bar did not close th
 FROM THE DIRECTOR, 06:26: the decision has its time now (whole-film critics: "over in under a second").
 Holds the Compass to the heart 22.375, eyes open and one more look at the Marotte 22.875-23.25, eyes closed, hand opens 23.5, held out 23.75, leaves the hand 24.25; the Marotte stays in the eye until 24.35-24.85. The outline in the eye comes earlier (20.45) and hinge down. The eye's rendered frames run on tl.PLK (LEAVEP = as rendered). Final rendering by me; nobody else changes this scene.
 ---[queue] s16 final: waiting for gpu, 13 in line
+
+setup 2.1s
+out/scenes/s16.mp4 708 frames in 102.8s, encoding finished 0.4s later

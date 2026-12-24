@@ -1122,3 +1122,8 @@
 {"at": "06:26:11", "label": "s19 frames", "wait": 231.3, "run": 7.4, "setup": 5.5}
 {"at": "06:26:15", "label": "s15_pk frames", "wait": 238.2, "run": 3.4, "setup": 0.8}
 {"at": "06:26:20", "label": "s12_pk frames", "wait": 221.5, "run": 5.0, "setup": 4.2}
+{"at": "06:27:11", "label": "s10 final", "wait": 498.9, "run": 51.0, "setup": 2.4}
+{"at": "06:28:56", "label": "s16 final", "wait": 39.5, "run": 105.3, "setup": 2.1}
+{"at": "06:29:00", "label": "s10_shoe frames", "wait": 22.0, "run": 3.6, "setup": 2.2}
+{"at": "06:29:02", "label": "s08_touchold frames", "wait": 320.9, "run": 2.0, "setup": 1.6}
+{"at": "06:30:43", "label": "s15 final", "wait": 617.6, "run": 100.6, "setup": 0.7}

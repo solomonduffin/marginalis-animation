@@ -199,3 +199,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:23** 06:22 whole-film watch by three fresh critics (docs/watch_0622.md): story retold correctly without help, all 18 joins work, nothing breaks the film. Last touches: s16 (me: decision +1 s), s02 poet in blue, s18 brush frees the poet, s09 torn page +0.5 s, s11 veil, s08 elbow, s06 arm. Picture lock now 06:55.
 
 **06:26** 06:27 s05 final approved (arm joint right, the Marotte's worry reads). s16: the decision now lasts 0.75 s longer with a second look at the Marotte; s17 keeps the page without the wire to its end. Both finals rendering.
+
+**06:29** 06:30 s16 final 06:28 approved and locked (decision 22.4 to 24.25 s). Robe part of the shared rig: red shoes, blue stocking like everywhere else (old one: robe_darkshoes.png); s10 final again, s08 s11 s12 pick it up.
+
+**06:31** 06:31 PAUSE for the usage limit. All agents stopped; docs/STATE.md says how to go on. Complete film: out/film/film.mp4 of 06:16.
