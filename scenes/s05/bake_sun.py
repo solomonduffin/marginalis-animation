@@ -61,13 +61,13 @@ def rays():
     wr('sun2_rays',o,A)
 def disc():
     """his halo: the same ring, the face gone. A dark red ground so that face, cap and crown stand clear"""
-    n=1332; X,Y=grid(n); R=np.hypot(X,Y)/K; T=np.arctan2(Y,X); g=goldtex(n,n,33); q=g/np.array((.86,.635,.235)); u=np.clip(R/262,0,1)[...,None]; c=(np.array((.66,.15,.055))*(1-u**2)+np.array((.47,.055,.045))*u**2)*(.70+.30*q)
-    N=64; p=np.abs(np.mod(T/(2*np.pi)*N,1)-.5)*2; w=ss(.0,1.,R/262); long=(np.round(T/(2*np.pi)*N-.5).astype(int)%2==0); r1=np.where(long,250,205); ln=ss(1.15,.55,(1-p)*np.pi*R/N)*ss(74,96,R)*ss(r1+1,r1-1,R); tip=dots(n,252,32,2.6)+dots(n,78,32,1.7); ln=np.clip(ln+np.roll(tip,0)*1.,0,1)[...,None]; c=c*(1-ln)+g*1.15*ln
-    wr('sun2_disc',c,ss(268,266,R))
+    global K; K=4.; n=2200; X,Y=grid(n); R=np.hypot(X,Y)/K; T=np.arctan2(Y,X); g=goldtex(n,n,33); q=g/np.array((.86,.635,.235)); u=np.clip(R/262,0,1)[...,None]; c=(np.array((.66,.15,.055))*(1-u**2)+np.array((.47,.055,.045))*u**2)*(.70+.30*q)
+    N=64; p=np.abs(np.mod(T/(2*np.pi)*N,1)-.5)*2; w=ss(.0,1.,R/262); long=(np.round(T/(2*np.pi)*N-.5).astype(int)%2==0); r1=np.where(long,250,205); ln=ss(1.15,.55,(1-p)*np.pi*R/N)*ss(74,96,R)*ss(r1+1,r1-1,R); lg=1; tip=dots(n,252,32,2.6)+dots(n,78,32,1.7); ln=np.clip(ln+np.roll(tip,0)*1.,0,1)[...,None]; c=c*(1-ln)+g*1.15*ln
+    wr('sun2_disc',c,ss(268,266,R)); K=2.          # four pixels a unit: the camera comes close
 if __name__=='__main__':
-    faces(); ring(); rays(); disc()
-    if len(sys.argv)>1:
+    P=[a for a in sys.argv[1:] if a in globals()]; [globals()[a]() for a in (P or ('faces','ring','rays','disc'))]
+    if len(sys.argv)>1 and sys.argv[-1].endswith('.jpg'):
         o=np.full((1060*2,1060*2,3),(140,72,34),np.uint8).astype(np.float32); S=lambda f:cv2.imread(C+f+'.png',-1).astype(np.float32)
         for i,f in enumerate(('sun2_asleep','sun2_awake','sun2_happy','sun2_disc')):
-            for q in ('sun2_rays',f,'sun2_ring'): a=S(q); n=a.shape[0]; x=(i%2)*1060+530-n//4; y=(i//2)*1060+530-n//4; a=cv2.resize(a,(n//2,n//2),interpolation=cv2.INTER_AREA); al=a[...,3:]/255; v=o[y:y+n//2,x:x+n//2]; v[:]=v*(1-al)+a[...,:3]*al
+            for q in ('sun2_rays',f,'sun2_ring'): a=S(q); a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA) if q=='sun2_disc' else a; n=a.shape[0]//2*2; a=a[:n,:n]; x=(i%2)*1060+530-n//4; y=(i//2)*1060+530-n//4; a=cv2.resize(a,(n//2,n//2),interpolation=cv2.INTER_AREA); al=a[...,3:]/255; v=o[y:y+n//2,x:x+n//2]; v[:]=v*(1-al)+a[...,:3]*al
         cv2.imwrite(sys.argv[1],o)

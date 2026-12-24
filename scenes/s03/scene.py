@@ -12,8 +12,9 @@ LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2',
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
-_cz=PCH([0,1.2,2.4,3.4,5,6.1,7.2,8.1,8.75,9.3,9.8,10.2,10.5],[-950,-650,-270,-60,170,470,620,690,1150,2350,4200,5700,ZEND]); _cx=PCH([0,3,6,8.1,9.4,10.5],[-190,-95,-85,-70,420,GXW]); _cy=PCH([0,3,5,6.5,8.1,9.2,10.5],[-40,5,60,126,136,100,GYW+40*(GZ+F-ZEND)/F])
-def cam(t): return float(_cx(t)),float(_cy(t)),float(_cz(t))
+_cz=PCH([0,1.2,2.4,3.4,5,6.1,7.2,8.1,8.75,9.3,9.8,10.2,10.44],[-950,-650,-270,-60,170,470,620,690,1150,2350,4200,5700,ZEND]); _cx=PCH([0,3,6,8.1,9.4,10.44],[-190,-95,-85,-70,420,GXW]); _cy=PCH([0,3,5,6.5,8.1,9.2,10.44],[-40,5,60,126,136,100,GYW+40*(GZ+F-ZEND)/F])
+def cam(t):      # arrives just before the last frame (10.458), so that the glint sits exactly where s04 begins
+    t=min(t,10.44); return float(_cx(t)),float(_cy(t)),float(_cz(t))
 def gold(t): return keys(t,[(0,0),(4.95,0),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.95)])
 def dark(t): return keys(t,[(0,.55),(1.4,1.),(8.6,1.),(9.6,.80),(10.2,.42),(10.5,.17)])
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
@@ -150,7 +151,7 @@ def paint(S,t,T0=None):
     row(1000,330,((600,'f_low',250,0),(-560,'g_tuss2',210,0),(860,'f_low2',220,1),(-960,'f_low',300,1)))
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
-    row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1),(450,'f_low2',150,1)))
+    row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1)))
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1),(-1130,'f_low',330,0)))

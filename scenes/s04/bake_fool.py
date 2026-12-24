@@ -37,10 +37,10 @@ rgb=rgb*(1-.34*ss(.45,1.05,-v)*ss(-.4,.1,u))[...,None]*(1-.10*ss(.6,1.,v))[...,N
 ink=np.zeros((H,W),np.float32); ax=np.array([-161,354],np.float32)/389; nx=np.array([-ax[1],ax[0]])                 # nx points to the back edge
 at=lambda s,q:np.array(pv)+ax*s+nx*q
 for i in range(24): s=70+i*13.5; q=-74+4*math.sin(i*1.7); stroke(ink,[at(s,q),at(s-7,q+17+5*math.sin(i*2.3))],4,i)          # the card's own comb hatching on the shaded side
-for i,(s0,q0,s1,q1,s2,q2) in enumerate([(96,40,190,52,300,40),(120,8,220,-6,330,10),(150,-34,240,-46,330,-38),(62,62,110,66,170,60),(230,26,300,22,372,34)]): stroke(ink,[at(s0,q0),at(s1,q1),at(s2,q2)],5,i+40)
+for i,(s0,q0,s1,q1,s2,q2) in enumerate([(96,40,190,52,300,40),(120,8,220,-6,330,10),(150,-34,240,-46,330,-38),(62,62,110,66,170,60),(230,26,300,22,372,34)]): stroke(ink,[at(s0,q0),at(s1,q1+5),at(s2,q2)],3,i+40)
 seam=np.zeros((H,W),np.float32); arc=[at(52*math.cos(a)+4,78*math.sin(a)) for a in np.linspace(-1.35,1.35,15)]; stroke(seam,arc,5,9,False); st=np.zeros((H,W),np.float32)
 for a in np.linspace(-1.2,1.2,13): c=at(52*math.cos(a)+4,78*math.sin(a)); e=np.array([c-np.array(pv)]).ravel(); e=e/np.hypot(*e)*10; stroke(st,[c-e,c+e],4,int(a*50)+99,False)
-con=ss(4.2,1.4,np.abs(d+1.5)+(noise(H,W,26,21,2)-.5)*2.4); rgb=mix(rgb,INK*.8,np.clip(ink*.72,0,1)); rgb=mix(rgb,INK*.6,np.clip(blur(seam,.7)*.85,0,1)); rgb=mix(rgb,(.86,.77,.56),np.clip(st*.9,0,1)); rgb=mix(rgb,VEL*(.92+.2*noise(H,W,9,5,2))[...,None],ss(-.5,2.,d)); rgb=mix(rgb,INK*1.15,con*.86*(.62+.5*noise(H,W,30,8,2)))
+con=ss(4.2,1.4,np.abs(d+1.5)+(noise(H,W,26,21,2)-.5)*2.4); rgb=mix(rgb,INK*.8,np.clip(ink*.60,0,1)); rgb=mix(rgb,INK*.6,np.clip(blur(seam,.7)*.85,0,1)); rgb=mix(rgb,(.86,.77,.56),np.clip(st*.9,0,1)); rgb=mix(rgb,VEL*(.92+.2*noise(H,W,9,5,2))[...,None],ss(-.5,2.,d)); rgb=mix(rgb,INK*1.15,con*.86*(.62+.5*noise(H,W,30,8,2)))
 button(rgb,A,pv[0]-2,pv[1]-2); wp('armL',rgb,A)
 PT['armL'].update(pivot=list(map(float,pv)),at=[80.,178.]); PT['foreL']['at']=list(map(float,el))
 # ---- foreL: the elbow end melts into the upper sleeve ----
@@ -59,7 +59,7 @@ for n,(jx,jy) in (('armR',(189,373)),('foreR',(65,81))):
         # the hand comes out of a slit in the hanging sleeve: dark opening, turned-back cuff
         c,s=.45,.89; X,Y=xx-170,yy-178; U,V=X*c+Y*s,-X*s+Y*c; e=np.hypot(U/112,V/90)+(noise(h,w,40,4,2)-.5)*.05; r2=np.hypot((U+4)/96,V/76)+(noise(h,w,30,6,2)-.5)*.05
         rgb=mix(rgb,INK*.5,blur((e<1.12).astype(np.float32),9)*.45); cuff=cream_fill(rgb,a,(e<1.1).astype(np.float32),2)*(1.10-.35*ss(-.2,1,U/112))[...,None]; ang=np.arctan2(V,U); pl=ss(.55,.9,np.abs(np.sin(ang*13+noise(h,w,50,9)*3))); cuff=mix(cuff,INK,pl*.30*ss(.7,1.,e)); rgb=mix(rgb,cuff,ss(1.01,.99,e)); rgb=mix(rgb,INK*.75,ss(.035,.012,np.abs(e-1))*.9); rgb=mix(rgb,INK*.28,ss(1.02,.97,r2)*.94)
-        a=np.maximum(a,ss(1.06,1.04,e)*0); 
+        a=a*np.maximum(ss(60,22,dj),ss(84,122,xx+.10*(yy-81)))      # the elbow end melts into the upper sleeve
     wp(n,rgb,a)
 rgb,a=rda('handR'); h,w=a.shape; yy,xx=grid(h,w); m=redmask(rgb)>0; m&=(yy<30)|(yy>175); hd=np.hypot((xx-83)/68,(yy-106)/93); hd=np.maximum(hd,0)+(noise(h,w,40,2,2)-.5)*.06; rgb=mix(rgb,(.80,.60,.49),blur(m.astype(np.float32),2)); rgb=mix(rgb,INK,ss(.07,.03,np.abs(hd-.96))*.85); wp('handR',rgb,ss(1.02,.99,hd))
 # ---- cap: neck feathers of the cock and of the hood are one drawing ----

@@ -14,18 +14,18 @@ def scroll():
     Y=lambda d: 145-d*16.5       # staff position to y
     x=60.; d=3; n=0
     while x<w-120:
-        n+=1; k=r.integers(0,7); d=int(np.clip(d+r.integers(-2,3),0,6)); A,B=26,23
+        n+=1; k=r.integers(0,7); d=int(np.clip(d+r.integers(-2,3)-(d>4)+(d<2),0,6)); A,B=26,23
         if n%9==0: stem(x,46,145,4.); x+=46; continue                                        # a bar across the staff
-        if k<=1: quad(x,Y(d),A,B); x+=58
-        elif k==2: quad(x,Y(d),A,B); stem(x+A/2-1.5,Y(d),Y(d)+52); x+=62                        # virga
-        elif k==3: e=min(6,d+2); quad(x,Y(d),A,B); quad(x,Y(e),A,B); stem(x+A/2-1.5,Y(d),Y(e)); x+=60   # podatus
-        elif k==4: e=max(0,d-2); quad(x,Y(d),A,B); quad(x+A,Y(e),A,B); stem(x-A/2+1.5,Y(d),Y(d)+50); stem(x+A/2,Y(d),Y(e)); x+=88
+        if k<=1: quad(x,Y(d),A,B); x+=40
+        elif k==2: quad(x,Y(d),A,B); stem(x+A/2-1.5,Y(d),Y(d)+52); x+=42                        # virga
+        elif k==3: e=min(6,d+2); quad(x,Y(d),A,B); quad(x,Y(e),A,B); stem(x+A/2-1.5,Y(d),Y(e)); x+=42   # podatus
+        elif k==4: e=max(0,d-2); quad(x,Y(d),A,B); quad(x+A,Y(e),A,B); stem(x-A/2+1.5,Y(d),Y(d)+50); stem(x+A/2,Y(d),Y(e)); x+=66
         elif k==5:
             quad(x,Y(d),A,B); stem(x-A/2+1.5,Y(d),Y(d)+46)
             for i in(1,2): quad(x+8+i*25,Y(max(-1,d-i*1.)),24,24,True)
-            x+=104
-        else: quad(x+16,Y(d),46,20,sk=-9); quad(x+50,Y(min(6,d+1)),A,B); x+=100                      # oblique
-        x+=r.uniform(4,26)
+            x+=82
+        else: quad(x+16,Y(d),46,20,sk=-9); quad(x+50,Y(min(6,d+1)),A,B); x+=80                      # oblique
+        x+=r.uniform(2,14)
     ink=cv2.resize(cv2.GaussianBlur(K.astype(np.float32)/255,(0,0),.9),(w,T),interpolation=cv2.INTER_AREA); 
     ink=np.clip((ink-.12)*1.35,0,1)*(.80+.28*noise(T,w,5,21))*(.86+.2*noise(T,w,60,22)); ink=np.clip(ink,0,1)[...,None]; col=col*(1-ink)+np.array([38,24,20.])*ink
     y=np.arange(T)[:,None].astype(np.float32); n1=noise(1,w,40,1)[0]*5+noise(1,w,7,2)[0]*2; n2=noise(1,w,40,3)[0]*5+noise(1,w,7,4)[0]*2; dd=np.minimum(y-n1[None]-1,T-2-y-n2[None]); al=np.clip(dd,0,1); col*=(1-.62*np.exp(-((dd-5)/2.0)**2))[...,None]; col=col*(1-.20*np.clip(1-dd/16,0,1)[...,None]); g=np.exp(-((dd-12)/2.2)**2)[...,None]; col=col*(1-g*.55)+np.array([196,150,52.])*g*.55
@@ -70,7 +70,7 @@ def tower():
     un,_,_=cyl(br,250,74,190,190,0.,.45,True,.45); un=whole(torn(un,d3+14+0*x,63)); un[...,:3]*=(.50-.22*np.clip(y/200,0,1))[...,None]; f[...,:3]*=(1-.5*np.exp(-np.clip(1-rr,0,1)/.035)*(yy>0))[...,None]; back=over(over(bw,un),f); back[...,:3]*=warm
     # fallen stones: pieces of the same wall
     for (cx,cy,s,a,sx,sy) in((118,30,1.,20,360,300),(150,8,.8,-30,250,200),(86,46,.6,50,700,320),(-150,38,.55,12,980,300),(176,40,.7,75,420,330)):
-        t=cr[sy:sy+90,sx:sx+110].copy(); h_,w_=t.shape[:2]; m=np.zeros((h_,w_),np.uint8); P=np.array([(8,20),(40,4),(96,12),(106,50),(80,84),(26,82),(4,54)]); cv2.fillPoly(m,[P.astype(np.int32)],255,cv2.LINE_AA); t*=(m/255.)[...,None]; ed=cv2.dilate(m,np.ones((3,3)))-cv2.erode(m,np.ones((7,7))); t[...,:3]*=(1-.75*ed/255.)[...,None]; ss=s*Q*.42; M=cv2.getRotationMatrix2D((w_/2,h_/2),a,ss); M[0,2]+=(cx-X0)*Q-w_/2; M[1,2]+=(cy-Y0)*Q-h_/2; o=cv2.warpAffine(t,M,(x.shape[1],x.shape[0]),flags=cv2.INTER_LINEAR); sd=cv2.warpAffine(o[...,3],np.float32([[1,0,-7],[0,1,9]]),(x.shape[1],x.shape[0])); sd=cv2.GaussianBlur(sd,(0,0),4)*.6*back[...,3]; back[...,:3]*=(1-sd)[...,None]; o[...,:3]*=warm*np.linspace(1.05,.8,1); back=over(back,o)
+        t=cr[sy:sy+90,sx:sx+110].copy(); h_,w_=t.shape[:2]; m=np.zeros((h_,w_),np.uint8); P=np.array([(8,20),(40,4),(96,12),(106,50),(80,84),(26,82),(4,54)],float)+r.uniform(-15,15,(7,2)); P=P[r.permutation(7)[:6]]; P=P[np.argsort(np.arctan2(P[:,1]-45,P[:,0]-55))]; t[...,:3]=t[...,:3]*.62+.26*t[...,3:]; t[...,:3]*=np.linspace(1.02,.55,h_)[:,None,None]; cv2.fillPoly(m,[P.astype(np.int32)],255,cv2.LINE_AA); t*=(m/255.)[...,None]; ed=cv2.dilate(m,np.ones((3,3)))-cv2.erode(m,np.ones((7,7))); t[...,:3]*=(1-.75*ed/255.)[...,None]; ss=s*Q*.42; M=cv2.getRotationMatrix2D((w_/2,h_/2),a,ss); M[0,2]+=(cx-X0)*Q-w_/2; M[1,2]+=(cy-Y0)*Q-h_/2; o=cv2.warpAffine(t,M,(x.shape[1],x.shape[0]),flags=cv2.INTER_LINEAR); sd=cv2.warpAffine(o[...,3],np.float32([[1,0,-7],[0,1,9]]),(x.shape[1],x.shape[0])); sd=cv2.GaussianBlur(sd,(0,0),4)*.6*back[...,3]; back[...,:3]*=(1-sd)[...,None]; o[...,:3]*=warm*np.linspace(1.05,.8,1); back=over(back,o)
     for n,a in(('tower_back',back),('tower_front',front)): al=np.maximum(a[...,3:],1e-4); save(np.dstack([a[...,:3]/al*255,a[...,3]*255]),C+n+'.png')
     c=over(np.dstack([np.full(x.shape+(3,),.3),np.ones(x.shape)]),over(back,front)); save(c[...,:3]*255,O+'tower_check.jpg')
 if __name__=='__main__':

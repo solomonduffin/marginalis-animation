@@ -286,3 +286,4 @@
 {"at": "22:01:52", "label": "s10 frames", "wait": 41.7, "run": 15.2, "setup": 9.0}
 {"at": "22:02:26", "label": "s05 frames", "wait": 26.4, "run": 33.9, "setup": 5.0}
 {"at": "22:02:35", "label": "s04_r2 frames", "wait": 43.2, "run": 8.8, "setup": 7.0}
+{"at": "22:03:06", "label": "s12 final", "wait": 1026.4, "run": 31.1, "setup": 7.1}

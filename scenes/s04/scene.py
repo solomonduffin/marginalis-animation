@@ -187,7 +187,7 @@ def fool_state(t):
     if p<10.625: o=dict(armL=8,armR=-10,legL=8,legR=-8,crest=-10,head=-4); f='shock'
     if 11.25<=p<11.625: o=add(o,dict(armR=pick(p,[(11.25,-10),(11.5,12)]),torso=pick(p,[(11.25,-3),(11.5,4)]))) 
     if 18.25<=p<19.5:      # the compass pulls. He did not do that.
-        o=pick(p,[(18.25,dict(armR=-34,foreR=-16,torso=6)),(18.375,dict(armR=-50,foreR=-24,torso=11,head=-20,legL=14,legR=-10,crest=-24)),(18.5,dict(armR=26,foreR=18,torso=-6,head=-14,legL=-8,legR=10,crest=20)),(18.625,dict(armR=-44,foreR=-26,torso=10,head=-20,legL=14,legR=-12,crest=-22)),(18.75,dict(armR=14,foreR=-40,torso=-3,head=-18,legL=-4,legR=4,crest=-8)),(19.125,dict(armR=6,foreR=-16,torso=-2,head=-6))]); f='power'; sws={'eyes':'goldwide','brows':'sad','mouth':'o' if p<18.75 else 'wobble'}
+        o=pick(p,[(18.25,dict(armR=-14,foreR=-12,torso=4)),(18.375,dict(armR=-20,foreR=26,torso=9,head=-20,legL=14,legR=-10,crest=-24)),(18.5,dict(armR=38,foreR=24,torso=-8,head=-14,legL=-8,legR=10,crest=20)),(18.625,dict(armR=-16,foreR=30,torso=8,head=-20,legL=14,legR=-12,crest=-22)),(18.75,dict(armR=20,foreR=-14,torso=-3,head=-18,legL=-4,legR=4,crest=-8)),(19.125,dict(armR=6,foreR=-16,torso=-2,head=-6))]); f='power'; sws={'eyes':'goldwide','brows':'sad','mouth':'o' if p<18.75 else 'wobble'}
     P_=add(FLOAT,o,{a:b*k for a,b in dangle(p,1.5).items()})
     if 18.375<=p<18.5 or 18.625<=p<19.125: P_['head']=(-8,0,0,-1,1)      # he looks at his own hand
     return dict(x=x,y=y+3*sin(p*1.9)*k,flip=False,pose=P_,face=f,swap=sws,show=('marotte',) if p<10.625 else () if p<11.5 else ('compass',),mface=mf)
@@ -195,7 +195,7 @@ def tiptoe(p,d=1,sp=1.):
     """high knees, soft feet: four clear poses to a step. d=-1 walks backwards"""
     i=int(math.floor(d*p*8*sp+1e-6))%8; L=[(42,-52,-20,4),(50,-30,-28,10),(36,-6,-16,4),(26,-6,-2,-3)]; a=L[i%4]; b=dict(legL=a[0],shinL=a[1],legR=a[2],shinR=a[3]) if i<4 else dict(legR=a[0],shinR=a[1],legL=a[2],shinL=a[3]); return dict(b,torso=7,head=-5,armL=30+6*(i%2),foreL=44,armR=-12,foreR=-26,crest=6*(1 if i%2 else -1))
 def light_at(t,x,y):
-    kc,kg=kcold(t),kgold(t); lx,ly=(CJ[0]-20,CJ[1]-60) if t<10 else RC; d=math.hypot(x-lx,y-ly)/(rgold(t)*.8); g=kg*1/(1+d*d)**1.1; c=kc*(keys(t,[(0,1.62),(5.4,1.62),(7.2,1.08)])+.10*math.exp(-((x+120)/380)**2)); g=1.9*g/(1+.85*g); return tuple(c*a+g*b for a,b in zip((.80,.98,1.0),(1.06,.84,.60)))
+    kc,kg=kcold(t),kgold(t); lx,ly=(CJ[0]-20,CJ[1]-60) if t<10 else RC; d=math.hypot(x-lx,y-ly)/(rgold(t)*.8); g=kg*1/(1+d*d)**1.1; c=kc*(keys(t,[(0,1.62),(5.4,1.62),(7.2,1.08)])+.10*math.exp(-((x+120)/380)**2)); g=1.9*g/(1+.85*g); e=ramp(t,9.6,10.6,1.,.78); return tuple(e*(c*a+g*b) for a,b in zip((.80,.98,1.0),(1.06,.84,.60)))
 def draw_fool(S,t,st=None,z=0,**kw):
     f=dict(st or fool_state(t)); x,y,pose,flip=f.pop('x'),f.pop('y'),f.pop('pose'),f.pop('flip'); tint=light_at(t,x,y-80); fr=8.<=t<8.5; sq=f.get('squash',1.)
     if f.pop('flat',False): pose=flatpose(pose); f['show']=tuple(f.get('show',('marotte',)))+('flat',); y=y+1-(max(v[1] for g in soles(S,pose,flip,x,y,sq) for v in g)-y)
@@ -287,7 +287,7 @@ def cam_wide(t):
     x=keys(q,[(0,TX),(.8,TX),(2.6,-330),(3.6,-318),(5.0,-296),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(.8,TY+40),(2.6,174),(5.0,174),(5.625,150),(7.0,-4),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(.8,0),(2.6,690),(5.0,700),(5.625,690),(7.0,960),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x,y,z
 def medium(S,t):
     """his head in front, theirs behind: the joke in one look"""
-    p=step(t); u=smooth(prog(t,2.625,3.875)); S.camera(x=-486+16*u,y=2,z=2085+40*u); ff=(-1200,60) if p<3.25 else (-300,60)
+    p=step(t); u=smooth(prog(t,2.625,3.875)); S.camera(x=-905+16*u,y=12,z=1370+40*u); ff=(-1200,60) if p<3.25 else (-300,60)
     kc,kg=kcold(t),kgold(t); m0=lamp(S,CJ[0]-20,CJ[1]-60,rgold(t)*1.6,z=1400); k=dict(anchor=(0,0),scale=.66)
     lit(S,'inner',-1013.8,-653.3,kc*1.25,kg*.95,m0,z=1400,**k); stencils(S,(1400,)); st=fool_state(t); S.fpx=(-520,-60); figures(S,t,(1400,),(0,0)); S.fpx=None
     S.shader('vec4 image(vec2 p){ float d=smoothstep(-.1,-1.05,p.y)*.75+smoothstep(.9,1.9,abs(p.x-.1))*.55; return vec4(.004,.014,.018,clamp(d,0.,.92)); }',{})

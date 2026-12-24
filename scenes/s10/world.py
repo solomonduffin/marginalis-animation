@@ -7,21 +7,21 @@ def _mod(n,f): q=_iu.spec_from_file_location(n,f); m=_iu.module_from_spec(q); q.
 dm=_mod('dm10','scenes/t_drolleries/moves.py'); hh=_mod('hh10','scenes/t_heavenhell/moves.py')
 P='assets/plates/s10/'; C='assets/cut/s10/'; LIGHT=(.93,.89,1.); VIO=(0xED/255,0xE3/255,1.)
 RIFT='''
-uniform vec2 c; uniform float r,white,pw;
+uniform vec2 c; uniform float r,white,pw,side;
 vec4 image(vec2 p){ vec2 q=(vec2(p.x*540.,-p.y*540.)-c)/r; float d=length(q); float a=atan(q.y,q.x); float t=T;
  float f1=fbm(q*1.5+vec2(0.,t*.13)); float f2=fbm(q*2.6+vec2(4.-t*.17,f1*2.)); 
  vec3 W=vec3(1.03,.99,1.10),V=vec3(.42,.19,1.04),D=vec3(.25,.06,.80),Cy=vec3(.06,.80,1.05),K=vec3(1.12,.16,.68);
  vec3 o=mix(W,V,smoothstep(.05,.52,d+.28*(f1-.5))); o=mix(o,D,smoothstep(.85,1.75,d+.3*(f2-.5)));
- o=mix(o,Cy,.90*smoothstep(.44,.62,f1+.13*sin(a*2.+t*.5))*smoothstep(.14,.52,d)); o=mix(o,K,.92*smoothstep(.46,.64,f2+.09*sin(a*3.-t*.4))*smoothstep(.16,.55,d));
+ o=mix(o,Cy,.90*smoothstep(.44,.62,f1+.11*sin(a*2.+t*.5)-.10*side*cos(a))*smoothstep(.14,.52,d)); o=mix(o,K,.90*smoothstep(.50,.66,f2+.07*sin(a*3.-t*.4)+.12*side*cos(a))*smoothstep(.16,.55,d));
  // two sets of drawn rings that cross: moire, the way an engraver would show light
  float w1=.5+.5*sin(62.*(length(q-vec2(.10*sin(t*.5),.07*cos(t*.4)))+.05*f1)-t*5.); float w2=.5+.5*sin(62.*(length(q+vec2(.11*cos(t*.37),.08*sin(t*.46)))+.05*f2)-t*4.2); float m=w1*w2; float ln=smoothstep(.30,.0,w1)*.5+smoothstep(.30,.0,w2)*.5;
  float k=smoothstep(.06,.55,d); o=mix(o,o*vec3(.60,.50,.90),ln*.42*k); o+=vec3(.95,.92,1.05)*smoothstep(.72,1.,m)*.26*k;
  float fan=pow(.5+.5*sin(a*46.+f1*7.+t*.25),4.)*.6+pow(.5+.5*sin(a*97.-f2*6.-t*.4),6.)*.5; o+=W*fan*.20*smoothstep(1.7,.2,d);
  o=mix(o*pw,vec3(.930,.890,1.),white); return vec4(o,1.); }'''
-def rift(S,x,y,r,white=0.,pw=1.08):
+def rift(S,x,y,r,white=0.,pw=1.08,side=-1.):
     a=S.project(x,y); b=S.project(x+r,y); R=math.hypot(b[0]-a[0],b[1]-a[1])
     if getattr(S,'cpu',0): S.fill((.80,.72,.98)); return
-    S.shader(RIFT,dict(c=(a[0],a[1]),r=R,white=white,pw=pw))
+    S.shader(RIFT,dict(c=(a[0],a[1]),r=R,white=white,pw=pw,side=side))
 LIT='''
 uniform sampler2D g; uniform vec2 L; uniform vec3 amb; uniform float rw,wash,rim,dark,hem;
 float A(vec2 v){ return texture(g,v).a; }

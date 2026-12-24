@@ -24,7 +24,7 @@ BOX1=(-1000,120,1300,760); H1=(-110,-790,1000.)
 def crawl_k(t,rate): n=math.floor(t*rate); u=(t*rate)%1; return n+(0 if u<.6 else smooth((u-.6)/.4))
 def ghosts(S,t,p):
     """what is coming: one flat dark group far off in the white. It grows, sharpens, and goes down behind the lip"""
-    a=smooth(prog(t,.45,1.1))
+    a=smooth(prog(t,.35,.85))
     if a<=0 or t>5.1: return
     g=keys(p,[(.375,.22),(1.5,.36),(3.5,.60),(5.0,.80)],lambda u:u); cx=keys(p,[(.375,20),(1.75,60),(3.375,430),(5,520)],lambda u:u); cy=keys(p,[(.375,-150),(2.0,-110),(3.75,60),(5.0,420,ease_in)],lambda u:u)
     F=[(S.snail_knight,-560,-70,400,dict(flip=True,seed=31,pose=dm.charge(p+.4,1.2))),(S.snail_knight,-90,0,600,dict(flip=True,seed=33,pose=dm.charge(p+.8,1.2))),(S.bull,470,-30,520,dict(seed=35,pose=dm.beast_walk(p,1.6)))]
@@ -82,7 +82,7 @@ def lip(S,t):
     for i in range(4): shake(S,t,4.95+.5*i,3.5)
     sky(S,140,150,2700,bright=.92); wh=1-smooth(prog(t,.08,1.0)); L=S.project(-110,-330); r=rabbit1(t,p); kn=knights(t,p)
     with S.group(keep=True) as g:
-        rift(S,H1[0],H1[1]+430,900,white=wh); ghosts(S,t,p); it=[]
+        rift(S,H1[0],H1[1]+430,900,white=wh,side=1.); ghosts(S,t,p); it=[]
         for be,i,x,y,h,ro,rate,t0 in kn[::-1]:
             if be: it.append((S.snail_knight,x,y,h,dict(flip=True,rot=ro,pose=dm.charge(p-t0,rate),face='angry',seed=20+i)))
         wave(S,p,it,L,None,0,drop=0,amb=(.80,.74,.94),wash=1.,rim=1.,dark=.10)
@@ -108,7 +108,7 @@ def lip(S,t):
     for be,i,x,y,h,ro,rate,t0 in kn[::-1]:
         if not be: it.append((S.snail_knight,x,y,h,dict(flip=True,rot=ro,pose=dm.charge(p-t0,rate),face='angry',seed=20+i)))
     if r[0]==2: it=it+[rb]
-    if t>.7: gust(S,t,(-110,-330),11,420,1250,86,(5,175),2.6,3)
+    if t>.7: gust(S,t,(-110,-330),11,420,1250,86,(5,100),2.6,3)
     for a in it: wave(S,p,[a],L,rm,.46,hm=S.hm)
     S.post.update(fade=1-smooth(prog(t,0.,.5)),fcol=VIO,vig=.38,vcol=(.22,.16,.36),bloom=.42,paper=.22,sat=1.06)
 def foot_at(S,x,y,w): S.points([(x,y)],[(w*2.2,w*.44)],(.04,.02,.07,.55))
@@ -240,12 +240,12 @@ def marotte3(S,t,p,L):
 #        x    jump rot  squash face
 AG=[(690,46,-14,1.05,'worry'),(560,0,-4,.84,'worry'),(545,0,2,.90,'worry'),(420,80,-16,1.07,'concentrate'),(320,0,-4,.86,'shock'),(375,30,22,1.05,'shock'),(445,8,35,.98,'shock'),(500,0,25,.92,'angry'),(505,0,-6,1.02,'angry'),(500,0,3,.84,'angry'),(400,96,-18,1.08,'concentrate'),(250,0,-3,.85,'concentrate')]
 def against(S,t):
-    p=step(t); S.hm=None; n=min(len(AG)-1,int((p-T35)*8+.01)); u=(p-T35); S.camera(keys(t,[(T35,120),(T4,60)],lambda v:v),26,0,1.13); sky(S,60,20,2400,bright=.80,z=200); rift_corner(S,t,-420,-250,700,.8); L=S.project(-420,-250)
+    p=step(t); S.hm=None; n=min(len(AG)-1,int((p-T35)*8+.01)); u=(p-T35); S.camera(keys(t,[(T35,120),(T4,60)],lambda v:v),34,0,1.13); sky(S,60,20,2400,bright=.80,z=200); rift_corner(S,t,-420,-250,700,.8); L=S.project(-420,-250)
     S.sprite(P+'road_side.png',0,350,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1500,.34); dusk(S,.30); shake(S,t,T35+.625,8,.4)
     far=[('cock',-960,270),('sheep',-640,320),('cat',-250,336),('wolf',170,340),('dog',760,330)]
     wave(S,p,[(getattr(S,a),x+300*u,ground2(x+300*u)-22,h,dict(pose=dm.beast_walk(p+i*.3,2.),seed=80+i,face='happy' if i%2 else 'calm',**WARM.get(a,{}))) for i,(a,x,h) in enumerate(far)],L,rm,.40,shk=.7,hm=S.hm,amb=(1.02,1.,1.))
     ex=EX0+EXV*u; wave(S,p,[(S.elephant,ex,470,820,dict(pose=add(dm.beast_walk(p,2.),dict(trunk=-6)),face='calm',seed=71,**WARM['elephant']))],L,rm,.46,shk=.7,hm=S.hm,rw=8,off=(18,28),amb=(1.06,1.,.98))
-    x,j,ro,sq,f=AG[n]; gy=500+(14 if n in(6,7,8,9) else 0); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+(-14 if ro>20 else 6),earL=.2*j-6+(16 if ro>20 else 0),earR=-.2*j+6-(16 if ro>20 else 0),thread=18*math.sin(p*7),head=(-.35*ro))
+    x,j,ro,sq,f=AG[n]; gy=496+(14 if n in(6,7,8,9) else 0); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+(-14 if ro>20 else 6),earL=.2*j-6+(16 if ro>20 else 0),earR=-.2*j+6-(16 if ro>20 else 0),thread=18*math.sin(p*7),head=(-.35*ro))
     wave(S,p,[(S.mar,x,gy-j,770,dict(rot=ro,face=f,squash=sq,pose=q,seed=8))],L,None,0,rw=8,hm=S.hm,off=(16,24),drop=.42,amb=(1.10,1.03,.98))
     gust(S,t,(-420,-250),8,460,1900,84,(0,120),2.8,6); S.post.update(vig=.42,vcol=(.24,.20,.40),bloom=.40,paper=.28,sat=1.06)
 EX0,EXV=-390,960.

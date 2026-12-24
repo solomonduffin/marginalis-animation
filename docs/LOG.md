@@ -91,3 +91,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **22:01** Watched s02, s03, s09, s11, s12, s14, s16, s18 as contact sheets: s02, s03, s09, s14, s18 strong; s16 pure forms still look like default 3D, first half of s12 is small and sparse (both already in the notes).
 
 **22:02** s06 builder asked which length holds: 19.375 s (31 beats). Retiming now; sound to be re-cut from the scene's NOTES.
+
+**22:03** s02 gauntlet: three rounds, every new version beat the old one, a stranger now understands the story; the still loses to the Bening each time. Fourth and last round started with the story direction (his trick, nobody looks) and the critic's points.

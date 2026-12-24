@@ -890,6 +890,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s02/2153_final.mp4)
 
+**21:53  s02.** Scene 2 after three gauntlet rounds: the dog chases a butterfly, steals the page, the hat lands on the pig
+
+[watch the clip](s02/2153_s02.mp4)
+
 **21:54  s09.** s09 second final: the Fool is lifted off the tower in front of the light
 
 ![](s09/2154_Z_22.0.jpg)
@@ -931,3 +935,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **22:02  s03.** Final: flying past the stag towards the light
 
 ![](s03/2202_g91.jpg)
+
+**22:03  s12.** s12: final version 4
+
+[watch the clip](s12/2203_final.mp4)

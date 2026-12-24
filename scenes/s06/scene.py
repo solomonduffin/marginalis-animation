@@ -123,6 +123,7 @@ def flock(S,t,p,L):
         L.append((y,lambda S,n=n,x=x,y=y,h=h*sq,i=i,li=li,tr=tr:(ground(S,x,y-1,h*1.2,10,.34,VZ),S.sprite(K2+n+'.png',x,y+li,h=h,flip=(i%2==0) if tr<.6 else False,anchor=(.5,1),rot=(rnd(i,int(p*.9))-.5)*5 if tr<.6 else 0,tint=(1.14,1.11,1.04),z=VZ,shadow=.3,shadow_blur=5,shadow_off=(3,4)))))
     for i,(n,x,y,h,k) in enumerate((('swan1',24,316,62,2.1),('swan2',205,372,56,3.3))):
         x1,y1,s=gp(0,k); tr,li,sq=hop(p-1.875,20); x,y=lerp(x+5*p*(1-2*i),x1,tr),lerp(y,y1,tr); L.append((y-60,lambda S,n=n,x=x,y=y+li+1.2*sin(p*2+i)*(tr<1),h=lerp(h,72*s,tr)*sq:(ground(S,x,y-2,h*1.1,9,.25,VZ),S.sprite(K2+n+'.png',x,y,h=h,anchor=(.5,1),flip=False if tr>.5 else i==0,z=VZ,shadow=.25,shadow_blur=5,shadow_off=(0,5)))))
+TW2=1865/1645.      # the panel with its two shared edge towers
 TOWN=[(8.125,330),(8.125,-330),(8.75,668),(8.75,-668),(9.375,1006),(9.375,-1006)]
 def hills(S,t,p):
     drop=0 if p<8. else [40,150,420,900][min(3,int((p-8.)*8))]
@@ -134,10 +135,10 @@ def skyline(S,t,p):
     for tb,x in TOWN:
         u=p-tb; 
         if u<-.13: continue
-        dy={-1:-46,0:0,1:-7}.get(int(math.floor(u*8+1e-4)),0); S.sprite(C+'town.png',x,-70+dy,w=346,anchor=(.5,1),z=2200,flat=.24,flatcol=valley.HAZE,shadow=.3,shadow_blur=8,shadow_off=(5,5))
+        dy={-1:-46,0:0,1:-7}.get(int(math.floor(u*8+1e-4)),0); S.sprite(C+'town2.png',x,-70+dy,w=346*TW2,anchor=(.5,1),z=2200,flat=.24,flatcol=valley.HAZE,shadow=.3,shadow_blur=8,shadow_off=(5,5))
     u=p-10.
     if p>=8.125:
-        dy=0; x=0 if u>=0 else (-150 if u<-.25 else -60); dy=-40 if -.25<=u<0 else 0; S.sprite(C+'keep.png',x,-66+dy,h=(318 if u!=0 else 288),anchor=(.5,1),z=2200,flat=.05,flatcol=valley.HAZE,shadow=.3,shadow_blur=8,shadow_off=(5,5))
+        dy=0; x=0 if u>=0 else (-150 if u<-.25 else -60); dy=-40 if -.25<=u<0 else 0; S.sprite(C+'castle.png',x,-66+dy,h=(318 if u!=0 else 288),anchor=(.5,1),z=2200,flat=.05,flatcol=valley.HAZE,shadow=.3,shadow_blur=8,shadow_off=(5,5))
 def gstate(p):
     for t0,n in ((3.25,'g3'),(3.125,'g3a'),(2.625,'g2'),(2.5,'g2a'),(2.0,'g1'),(1.875,'g1a'),(1.75,'g0a')):
         if p>=t0-1e-6: return n
@@ -322,8 +323,8 @@ def citizens(S,t,p):
     S.crowd.draw(L,step(t),shadow=.35)
 def bgrow(S,z=700):
     V=S.V; S.sprite(V['sky'],0,-560,w=2900,anchor=(.5,0),z=z,bright=.9); 
-    for x in(430,-430,960,-960): S.sprite(C+'town.png',x,-52,w=540,anchor=(.5,1),z=z,flat=.14,flatcol=valley.HAZE)
-    S.sprite(C+'keep.png',0,-46,h=400,anchor=(.5,1),z=z,flat=.08,flatcol=valley.HAZE)
+    for x in(430,-430,960,-960): S.sprite(C+'town2.png',x,-52,w=540*TW2,anchor=(.5,1),z=z,flat=.14,flatcol=valley.HAZE)
+    S.sprite(C+'castle.png',0,-46,h=400,anchor=(.5,1),z=z,flat=.08,flatcol=valley.HAZE)
     S.sprite(P6+'parade.png',-1100,-118,w=2200,anchor=(0,0))
     for n,k in(('row_c',13.5),('row_b',9.5),('row_a',6.5)):
         x,y,s=gq(PT/2+42,k); q=344*330/236*s/dict(row_a=210,row_b=180,row_c=150)[n]
@@ -354,7 +355,7 @@ def drawstem(S,P,th,w=17,v0=0.,v1=1.,sh=0.):
 def close(S,t):
     p=step(t); S.camera(zoom=1.+.02*smooth((t-CUT2)/3.)); V=S.V; dusk=(.62,.56,.62)
     S.sprite(V['sky'],0,-640,w=2600,anchor=(.5,0),tint=(.50,.46,.60),z=2000)
-    for x in(-1200,-600,0,600,1200): S.sprite(C+'town.png',x,-6,w=620,anchor=(.5,1),z=1200,tint=dusk,flat=.30,flatcol=(.34,.30,.38))
+    for x in(-1200,-600,0,600,1200): S.sprite(C+'town2.png',x,-6,w=620*TW2,anchor=(.5,1),z=1200,tint=dusk,flat=.30,flatcol=(.34,.30,.38))
     S.sprite(P6+'flower.png',-1100,-58,w=2200,anchor=(0,0),tint=(.80,.74,.66)); 
     for sg in(1,-1): S.sprite(P6+'row_a.png',0,42,scale=1.05,anchor=(0,1),flip=sg<0,tint=(.60,.58,.56),flat=.12,flatcol=(.3,.26,.32))
     glowp=np.array([[0,20.],[0,FB]]); S.points(glowp,[[1500,1150],[1100,300]],[(.30,.22,.10,0.),(.34,.26,.12,0.)],blend='add')
