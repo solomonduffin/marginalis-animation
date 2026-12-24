@@ -6,7 +6,7 @@ from PIL import Image
 sp=importlib.util.spec_from_file_location('cpu02','scenes/s02/cpu.py'); c2=importlib.util.module_from_spec(sp); sp.loader.exec_module(c2)
 import kit.page as KP, json
 class C(c2.CStage):
-    def __init__(s,k=.5): super().__init__(k); s.F=np.zeros((s.H,s.W,3),np.float32); s.at=s.tex(KP.A+'atlas.png').p[0]; s.pagekit=dict(items=json.load(open(KP.A+'atlas.json'))['items'],vines={},white=None,soft='soft',ramp='x',glow='x'); s.post=c2.Post(); s.sun=(1,.6); s.light=(0,0); s.post.update(paper=.5)
+    def __init__(s,k=.5): super().__init__(k); s.w,s.h=1920,1080; s.F=np.zeros((s.H,s.W,3),np.float32); s.at=s.tex(KP.A+'atlas.png').p[0]; s.pagekit=dict(items=json.load(open(KP.A+'atlas.json'))['items'],vines={},white=None,soft='soft',ramp='x',glow='x'); s.post=c2.Post(); s.sun=(1,.6); s.light=(0,0); s.post.update(paper=.5)
     def tex(s,i,key=None):
         if isinstance(i,np.ndarray): a=i.astype(np.float32)/(255. if i.dtype==np.uint8 else 1.); return c2.T(a)
         return super().tex(i,key)
@@ -17,8 +17,8 @@ class C(c2.CStage):
     def project(s,x,y,z=0): v=s.cm(z)@np.array([x,y,1.]); return (v[0]-s.W/2)/s.k,(v[1]-s.H/2)/s.k
     def shader(s,*a,**k): pass
     @contextlib.contextmanager
-    def group(s,**k): yield dict(tex=None)
-    def layer(s,*a,**k): pass
+    def group(s,**k): b=s.F.copy(); g=dict(tex=None); yield g; g['i']=s.F.copy(); g['m']=(np.abs(s.F-b).max(2)>.004)[...,None]; s.F[:]=b if k.get('keep') else s.F
+    def layer(s,g,*a,**k): s.F[:]=np.where(g['m'],g['i'],s.F)
     def layer_sprite(s,*a,**k): pass
 def inst(S,arr,z=0,shadow=0.,off=(2,3),blur=5,glint=.5,tint=(1,1,1),sat=1.):
     Cm=S.cm(z)

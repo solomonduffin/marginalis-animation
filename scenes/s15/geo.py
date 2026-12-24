@@ -44,7 +44,7 @@ def line_y(t):
     if t<LN[0]: return 1e5
     q=((t-LN[0])/(LN[1]-LN[0]))**1.25; return CAM0[1]+CAM0[2]*1560/(6+q*1000)
 _g=np.linspace(LN[0],LN[1],600); _ly=np.array([line_y(x) for x in _g])
-passed=lambda y:float(_g[np.argmax(_ly<=y)])
+passed=lambda y:float(_g[np.argmax(_ly<=y)]) if (_ly<=y).any() else LN[1]
 # pop-ups and people
 def bil(V,i,j):
     i=min(max(i,0),NI-1.0001); j=min(max(j,0),NJ-1.0001); a,b=int(i),int(j); x,y=i-a,j-b; return (V[a,b]*(1-x)+V[a+1,b]*x)*(1-y)+(V[a,b+1]*(1-x)+V[a+1,b+1]*x)*y
@@ -82,10 +82,12 @@ def place(t):
         out.append((q,Mw@mat4(x*k,y*k,z*k,p) if k>.03 else None,0))
     ts=math.floor(t*8+1e-6)/8
     for q in WK:
-        pa=q['path']; f=lambda c,T:float(np.interp(T,[k[0] for k in pa],[k[c] for k in pa])); i,j=f(1,ts),f(2,ts)
-        if ts<pa[0][0] or t>=q['out'] or (t<LN[1] and yl>float(np.interp(i,np.arange(NI),Y0[:,0]))): out.append((q,None,0)); continue
-        p=bil(V,i,j); d=bil(V,f(1,ts+.25),f(2,ts+.25))-p; up=unit(bil(Uu,i,j))*q['side']; v=cp-p; v=unit(v-up*(v@up)); yy=-v; xx=np.cross(yy,up); mv=(d@xx)>=0; c=float(ss(t,q['out']-1.1,q['out'])); k=max(1-c,.02)*(min(1.,(ts-pa[0][0]+.125)/.25) if pa[0][0]>LN[1] else 1.)
-        out.append((q,Mw@mat4(xx*k*(1 if mv else -1),yy*k,up*k,p+up*(.015+(.05 if q['side']<0 else 0))),int(round(ts*8)+q['ph'])%8))
+        pa=q['path']; early=pa[0][0]<=LN[1]; t0=passed(float(np.interp(pa[0][1],np.arange(NI),Y0[:,0]))) if early else pa[0][0]; go=max(pa[0][0],t0+.55)+.09*q['ph'] if early else pa[0][0]      # they stand up when the light has passed, wait a moment, and set off one after the other
+        if t<t0 or t>=q['out']: out.append((q,None,0)); continue
+        K=[(go,*pa[0][1:])]+list(pa[1:]); f=lambda c,T:float(np.interp(T,[k[0] for k in K],[k[c] for k in K])); tw=max(ts,math.ceil(go*8)/8); i,j=f(1,ts),f(2,ts); u=min((t-t0)/.6,1.); op=1+2.4*(u-1)**3+1.4*(u-1)**2 if u<1 else 1.
+        p=bil(V,i,j); d=bil(V,f(1,tw+.25),f(2,tw+.25))-bil(V,f(1,tw),f(2,tw)); up=unit(bil(Uu,i,j))*q['side']; v=cp-p; v=unit(v-up*(v@up)); yy=-v; xx=np.cross(yy,up); mv=(d@xx)>=0; c=float(ss(t,q['out']-1.1,q['out'])); k=max(1-c,.02)
+        a_=math.radians(88)*(1-op); u2=up*math.cos(a_)+yy*math.sin(a_); y2=np.cross(u2,xx)
+        out.append((q,Mw@mat4(xx*k*(1 if mv else -1),y2*k,u2*k,p+up*(.015+(.05 if q['side']<0 else 0))),int(round(tw*8)+q['ph'])%8))
     return out
 # the fleet
 def sky_at(az_,el,d,k,dl): A,E=math.radians(az_),math.radians(el); return (CAM0[0]+d*math.sin(A),CAM0[1]+d*math.cos(A),CAM0[2]+d*math.tan(E),k,math.radians(-az_-1.5+dl))   # dl 0: an edge towards us, sunlit face left, dark face right

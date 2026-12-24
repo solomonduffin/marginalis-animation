@@ -22,13 +22,14 @@ One sheet, 21 by 28 folds (Miura-ori). Every triangle is kept rigid by a solver;
 | 5.87 to 5.97 | the far trees stand up, 25 of them, almost together: a riffle of card |
 | 6.08 | castle, four strips. The largest paper snap |
 | 6.17 / 6.26 / 6.35 / 6.38 / 6.50 | moat house / three trees / two trees / barn / two trees |
-| 6.62 / 6.66 / 6.71 / 6.79 | sheep / cow / sheep / sheep, small flicks |
+| 6.62 / 6.71 / 6.79 / 6.93 | sheep / sheep / sheep / cow, small flicks |
 | 7.35 | the light passes the lens |
 | 7.2 to 8.9 | the rim of the sheet is lifted. One long soft paper bend |
 | 9.0 to 11.0 | folds run over the land from the far side. Many small creases, growing |
 | 12.0 to 13.3 | the fastest gathering, strongest at 12.6. Heavy card, creaking |
 | 13.4 to 15.0 | it stands and only settles, slowest at 14.6 (it never stops entirely). SILENCE, only the wind of the plain and small steps |
-| from 7.0 | the people walk at 8 poses a second, two steps a second. Paper feet, very quiet, never faster |
+| 6.26 to 7.35 | the people stand up as the light passes them, one by one: tiny card flicks |
+| from 7.0 | they set off one after another and walk at 8 poses a second, two steps a second. Paper feet, very quiet, never faster |
 | 12.1 to 15.9 | trees and houses close one by one as the ground gets steep: `t1` in `geo.py` |
 | 15.0 | the land leaves the ground. No thud, a weight taken away |
 | 15.5 to 16.6 | the castle folds shut |

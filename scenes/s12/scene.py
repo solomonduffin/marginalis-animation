@@ -136,11 +136,11 @@ def tower(S,t,p):
         elif 0<=v<.75: S.sprite(R_+S.fool.parts[pt]['img'],TX+x0+vx*v,TY+24+y0+60*v+90*v*v,w=w,rot=sp*v,sy=1-.35*v,z=ZT,tint=night(t,.3))
     S.sprite(A+'tower_front.png',TX,TY-38,**f)
 # ---------------------------------------------------------------- the Universal Form (smooth 24; it has its own calm camera)
-K0=.272; HY=190.; IN0,IN1=21.75,25.0; MEND=5.0
+K0=.272; HY=190.; IN0,IN1=21.75,25.0; MEND=19.; HX_,HY_=134.6,86. # an open place of pure night at the Form's own left side, where the heart is
 def near(t): return smoother(prog(t,IN0,IN1+.05))
 def form(S,t):
     if t<RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); S.camera(0,HY*smoother(prog(u,0,.75)),0,M); g=smooth(prog(t,23.4,24.7))
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M); g=smooth(prog(t,24.45,24.8))
     F=S.form; rise=smoother(prog(t,RISE,19.0)); Y=HY+(1-rise)*1120; k=K0; al=1-g
     dm=smoother(prog(t,RISE,18.3)); 
     if g<1:
@@ -148,29 +148,28 @@ def form(S,t):
         for i,(sc,ph) in enumerate(((.86,0.),(1.04,.9),(1.22,1.8))):
             b=breath(ph); S.sprite(PL+f'rays{i}.png',0,Y-60,scale=sc*(.965+.035*b)*lerp(.55,1.,ga),opacity=ga*(.5+.5*b)*.95,bright=1.+.6*b,gild=.5,rot=(1.5 if i%2 else -1.5)*t*.35)
         S.points([(0,Y-80)],2300,(.95,.60,.20,.06*ga*(.6+.4*breath(.4))),blend='add')
-        if M<3.4:
+        if M<7:
             o=[smoother(prog(t,16.4,20.6)),smoother(prog(t,17.3,21.3)),smoother(prog(t,18.0,21.9))]
             hz=(.20,.27,.36); fx=[dict(shadow=.45,shadow_off=(3,8),shadow_blur=14,bright=1.1,sat=1.1),dict(shadow=.4,shadow_off=(3,8),shadow_blur=14,flat=.04,flatcol=hz,sat=1.08),dict(shadow=.35,shadow_off=(3,8),shadow_blur=16,flat=.17,flatcol=hz,bright=.93)]
             for r in (2,1,0):
                 for sd in 'LR': F.fan(sd,r,o[r],0,Y,k,t,dict(fx[r]))
     F.body(0,Y,k,bright=1.06,sat=1.05,shadow=.5*al,shadow_off=(0,10),shadow_blur=24)
     if M>1.02: F.part('breast',0,Y-F.YH*k,k,bright=1.06,sat=1.05,opacity=smooth(prog(M,1.02,1.4)))
-    if M<3.4: F.heads(0,Y,k,lambda r:smoother(prog(t,15.6+(3-r)*.55,18.9+(3-r)*.55)),dict(shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
+    if M<7: F.heads(0,Y,k,lambda r:smoother(prog(t,15.6+(3-r)*.55,18.9+(3-r)*.55)),dict(shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
     # the stars inside: the brown strands turn to night, the very stars of the next scene kindle between them
     n=smooth(prog(t,19.7,21.7)); st=smooth(prog(t,19.4,21.3))
     if st>0:
         with S.group(keep=True) as h: F.part('hair',0,Y-F.YH*k,k)
-        with S.group(mask=h['tex'] if g<=0 else None):
+        with S.group(mask=h['tex'] if g<1 else None):
             F.part('hair',0,Y-F.YH*k,k,opacity=n)
-            if g>0: S.points([(0,HY)],9000,(.063,.122,.361,g))
             if g>0: S.draw2d(flat_lapis,key='lapis',screen=True,opacity=g)
-            stars(S,t,M/MEND,st)
+            stars(S,t,math.exp(math.log(5.)*(u-1)),st)
     S.camera(*main)
 def flat_lapis(c): import skia; c.drawColor(skia.Color4f(.063,.122,.361,1.))
 def stars(S,t,z,a):
     """what s13 draws on its first frame, seen from further away"""
     d=S.st; xy=d['xy']*z; T=t-25.; tw=(.78+.32*np.sin(T*1.7+d['ph'])*np.sin(T*.63+d['ph']*3))*a; sz=d['sz']*z**.7; m=(np.abs(xy[:,0])<1000)&(np.abs(xy[:,1])<570); xy,tw,sz,ro=xy[m],tw[m],sz[m],d['ro'][m]
-    k=S.cam[3]; oy=HY-0; w=(xy/k)+np.array([0,S.cam[1]]); s=1/k # drawn through the Form's camera, so give stage sizes
+    k=S.cam[3]; w=(xy/k)+np.array([S.cam[0],S.cam[1]]); s=1/k # drawn through the Form's camera, so give stage sizes
     S.points(w,sz*2.6*s,np.stack([.9*tw,.62*tw,.22*tw,.16+0*tw],1),blend='add'); S.points(w,sz*.42*s,np.stack([1.5*tw,1.15*tw,.6*tw,a+0*tw],1)); S.points(w,sz*1.9*s,np.stack([1.7*tw,1.32*tw,.70*tw,a+0*tw],1),rot=ro,img=S.star)
 def marotte(S,t,p):
     """the only one, with the Fool, who keeps its colours; it looks at the Fool, not at the sky"""
@@ -179,20 +178,12 @@ def marotte(S,t,p):
     q=dict(root=(6*math.sin((k-7.)*math.pi*3.2) if go else 0,0,-hop*26 if go else 0),head=(4*math.sin(k*9) if go else pick(p,[(12,0),(12.75,-7),(13.5,7),(14.25,16)])),crest=6*math.sin(k*9) if go else 12)
     tn=night(t,.35); S.mar.draw(x,YC+170,470,t=t,pose=q,face=pick(p,[(8.6,'worry'),(12.25,'curious'),(13.5,'wonder'),(17.0,'sad')]),z=ZC+6,seed=9,flip=False,shadow=.4,rim=.4,tint=tn,jitter=0 if 12<p<14.2 else .6)
 # ----------------------------------------------------------------
-def roofs(S,t):
-    """what is left of the besieged town: black against the sun, it sinks away"""
-    if t>1.7: return
-    dy=ramp(t,.15,1.6,0,470,ease_in); S.draw2d(ground_dark,key='gdark',y=dy,screen=True)
-    for f,x,h,y in ROOFS: S.sprite(f'assets/cut/s11/{f}.png',x,y+dy,h=h,anchor=(.5,1),screen=True,flat=.93,flatcol=(.11,.035,.045),shadow=0)
-ROOFS=(('pcity',-700,330,600),('jtown',560,330,600),('rtower',-330,300,600),('dome',210,270,600),('chapel',-60,215,600),('gatehouse',860,360,640),('towerA',-930,430,640))
 def edge_x(t): return keys(t,[(.12,1090),(1.5,-1120)],ease=lambda u:ease_io(u,1.8))
 def dusk_town(S,t):
-    """the evening sky of the town lies over a painted scroll; it is rolled away, and the sun was on the scroll all the time"""
+    """the evening over the town (the last picture of s11, one sheet of paper) lies on a painted scroll; it is rolled away, and the sun was on the scroll all the time"""
     if t>=1.5: return
-    e=edge_x(t); S.sprite('assets/plates/s11/sky_dusk.png',0,-107,w=2230,screen=True,crop=(0,0,clamp((e+1115)/2230),1))
-    if t>.12: S.sprite(PL+'silk.jpg',e,0,w=62,h=None,screen=True,crop=(.2,0,.2+62/2900,1),anchor=(.2+31/2900,.5)) if False else None; S.draw2d(lambda c:roll(c,27),key='roll',x=e,y=0,w=260,h=1120,screen=True)
-def ground_dark(c):
-    import skia; c.drawRect(skia.Rect.MakeLTRB(-960,440,960,540),skia.Paint(Color4f=skia.Color4f(.05,.02,.025,1)))
+    e=edge_x(t); S.sprite(PL+'last11.png',-960,0,w=1920,anchor=(0,.5),screen=True,crop=(0,0,clamp((e+960)/1920),1)) if e<960 else S.sprite(PL+'last11.png',0,0,w=1920,screen=True)
+    S.draw2d(lambda c:roll(c,27),key='roll',x=e,y=0,w=260,h=1120,screen=True)
 def roll(c,r):
     import skia
     P=skia.Paint(AntiAlias=True); P.setShader(skia.GradientShader.MakeLinear([(r,0),(r+70,0)],[skia.Color4f(.05,.03,.03,.42).toColor(),skia.Color4f(.05,.03,.03,0).toColor()])); c.drawRect(skia.Rect.MakeLTRB(r-4,-560,r+70,560),P)
@@ -200,18 +191,18 @@ def roll(c,r):
     P=skia.Paint(AntiAlias=True,Color=skia.Color(90,70,52,90),StrokeWidth=1.2,Style=skia.Paint.kStroke_Style)
     for i,u in enumerate((-.72,-.35,.2,.6)): c.drawLine(r*u,-560,r*u+2*math.sin(i*3),560,P)
 def draw(S,t):
-    p=step(t); x,y,zm=camera(t); cz=ramp(t,21.7,24.0,0,900,ease_in); S.camera(x,y,cz,zm); early=t<1.5
+    p=step(t); x,y,zm=camera(t); cz=ramp(t,21.7,24.0,0,900,ease_in); S.camera(x,y,cz,zm)
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=(1.10,1.05,.95))
-    if not early: sun(S,t)
+    sun(S,t)
     if t<18.6: foldpage(S,t,p)
     form(S,t)
-    if t>23.9: S.cam=[0.,0.,0.,1.,0.]; S.post.update(bloom=.45,paper=.42+.08*(25-t),vig=.30); return
+    if t>24.2: S.cam=[0.,0.,0.,1.,0.]; S.post.update(bloom=.45,paper=.42+.08*(25-t),vig=.30); return
     tower(S,t,p); tierA(S,t,p)
-    if early: dusk_town(S,t); sun(S,t)
-    tierB(S,t,p); marotte(S,t,p); flyers(S,t,p); tierC(S,t,p); rabbits(S,t,p); roofs(S,t)
+    dusk_town(S,t)
+    tierB(S,t,p); marotte(S,t,p); flyers(S,t,p); tierC(S,t,p); rabbits(S,t,p)
     d=dusk(t)*(1-smooth(prog(t,21.7,23.4)))
     if d>0: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.7*d)
-    S.post.update(bloom=.4,paper=.5,vig=.34)
+    g=1-smooth(prog(t,.1,1.4)); S.post.update(bloom=.4,paper=.5-.05*g,vig=.34,sat=1+.05*g,contrast=1+.02*g) # begins with the finish of s11
 def sun(S,t):
-    f=F_(600); sy=ramp(t,12.9,16.5,0,330,ease_in); S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600,emit=.10*(1-smooth(prog(t,.3,1.4))))
+    f=F_(600); sy=ramp(t,12.9,16.5,0,330,ease_in); S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600)
 def F_(z): return 1600/(1600+z)

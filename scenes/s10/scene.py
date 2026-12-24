@@ -250,10 +250,16 @@ def border(S,t):
     if rows: leaves(S,rows,glint=.8)
     if t>=14.9: giant(S,t,p,L)
     q=prog(t,16.4,17.5); S.post.update(vig=.40*(1-q)+.35*q,vcol=(.24,.20,.40) if t<17.5 else (.42,.30,.22),bloom=.42+.13*q,paper=.28+.27*q,sat=1.06-.06*q)
+HF=1540*3600/1574.    # the snail's height at which its shell is exactly shell_fill(3600)
 def giant(S,t,p,L):
-    if p>=17.5: dm.shell_fill(S,3600,screen=True); return
-    u=prog(t,15.05,17.42); e=1-(1-u)**1.5; H=lerp(1480,1773,e); dx,dy=dm.spiral_offset(H); X=lerp(3080,0,e); Y=lerp(150,0,e); q=smooth(prog(t,16.3,17.35)); a=.8*(1-q)
-    S.camera(0,0,0,1); S.shake=(S.shake[0]*(1-q),S.shake[1]*(1-q)); wave(S,p,[(S.snail,X-dx,Y-dy,H,dict(pose=add(dm.snail_crawl(p,.8,a)),face=pick(p,[(0,'calm'),(15.875,'us'),(16.25,'blink'),(16.375,'us')]),jitter=.4*(1-q),seed=1))],L,None,0,off=(26,44),drop=.42*(1-.3*q),rw=13,rim=.85*(1-q),wash=.7*(1-q),dark=.26*(1-q),hem=.8*(1-q),amb=(1.,1.,1.))
+    """slides past the lens, then the lens falls into the spiral; poses stay stepped, the light fades to neutral"""
+    S.camera(0,0,0,1)
+    if t>=17.5: S.shake=(0,0); dm.shell_fill(S,3600,screen=True); return
+    e=1-(1-prog(t,15.05,17.2))**1.6; zq=smooth(prog(t,16.1,17.5)); H=1480*(HF/1480)**zq; dx,dy=dm.spiral_offset(H); X=lerp(3080,0,e); Y=lerp(150,0,smooth(prog(t,15.05,17.2))); q=smooth(prog(t,16.2,17.2)); a=.8*(1-q)
+    S.shake=(S.shake[0]*(1-q),S.shake[1]*(1-q))
+    wave(S,p,[(S.snail,X-dx,Y-dy,H,dict(pose=add(dm.snail_crawl(p,.8,a)),face=pick(p,[(0,'calm'),(15.875,'us'),(16.25,'blink'),(16.375,'us')]),jitter=.4*(1-q),seed=1))],L,None,0,off=(26,44),drop=.42*(1-.3*q),rw=13,rim=.85*(1-q),wash=.7*(1-q),dark=.26*(1-q),hem=.8*(1-q),amb=(1.,1.,1.))
+    k=smooth(prog(t,16.95,17.4))
+    if k>0: dm.shell_fill(S,1574*H/1540,x=X,y=Y,opacity=k,screen=True)
 def draw(S,t):
     if t<T2: lip(S,t)
     elif t<T3: band(S,t)

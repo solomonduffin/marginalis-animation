@@ -29,6 +29,7 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 ## Decisions
 - The Fool comes from behind the house (director's note), not from the right as first written.
 - The blue builder was moved away from the poet's tree, to the right: a step to the left would have put him into it.
-- The close look stops at 1.78 times so that the painted ground is not enlarged past about 1.6. Standing, the Fool passes 60 percent of the frame; sitting he is about 45 percent.
+- The close look stops at 1.78 times so that the painted ground is not enlarged past about 1.6. Standing, the Fool reaches about 60 percent of the frame in the walk before the trip and more when he gets up; sitting he is about 45 percent.
+- Weak spots: the horse is one drawing with moving legs, not a painted walk cycle; the poet, painter, ploughman and builders have no swappable faces, so their looks come from head angle only; the camera runs fast from 12.8 to 14 s.
 - The page is the thread: poet, dog, builders, Fool.
 - Soil and grass are quilted from the calendar pages; grass blades, clods, small flowers, path ruts, rims, shadows, rope and brush are drawn in code.

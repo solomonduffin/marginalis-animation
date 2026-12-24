@@ -7,7 +7,7 @@ DUR=20.; B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s0
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there
-CUT1,CUT2=11.125,15.25
+CUTM,CUT1,CUT2=10.125,11.5,15.25
 VP=dict(sky2='sky',far3='far',castle='castle',patmos='patmos')
 def setup(S):
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,K+n+'_rig'))
@@ -90,11 +90,22 @@ def crooked(S,t,p,L):
         def d(S):
             P=np.array([[[X0*b,y1],[X1*b,y1]],[[X0*a,y0],[X1*a,y0]]]); n=9; P=np.array([[P[0,0]*(1-v)*(1-u)+P[0,1]*(1-v)*u+P[1,0]*v*(1-u)+P[1,1]*v*u for u in np.linspace(0,1,n)] for v in np.linspace(0,1,n)]); bot=np.interp(np.linspace(0,1,n),[0,.05,.32,.47,.78,1.],[.80,.82,.93,1.,.99,.955]); uv=np.stack(np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,n)),-1); uv[...,1]=.055+uv[...,1]*(bot[None]-.055)
             S.mesh(f,P+np.array([3,5]),np.zeros((n,n)),uv=uv,opacity=.4,z=VZ); S.mesh(f,P-np.array([0,2 if i else 9]),np.full((n,n),1.16),uv=uv,z=VZ,tint=(1.06,1.0,.86))
-        L.append((CK1[1]-30,d))
+        L.append((CK1[1]-30,d)); L.append((CK1[1]+50,lambda S:lodger(S,t,p,(X0*b,X1*b,y1),(X0*a,X1*a,y0))))
         v=p-10.625
         if v<.7:       # dust and straw jump out all round
             r=np.random.RandomState(6); n=90; an=r.uniform(0,2*np.pi,n); R=lerp(60,190,ease_out(min(1,v/.4)))*r.uniform(.6,1.25,n); xy=np.stack([CK1[0]+np.cos(an)*R,CK1[1]-34+np.sin(an)*R*.42-140*v*r.rand(n)+260*v*v],1); col=np.array([(.93,.83,.62,1),(.85,.52,.26,1),(.96,.90,.76,1)])[r.randint(0,3,n)]; col[:,3]=np.clip(1.6-v*2.2,0,1); L.append((900,lambda S:S.points(xy,np.stack([r.uniform(5,15,n),r.uniform(3,7,n)],1),col,rot=an*57+v*300,z=VZ)))
-SHEEP=[('sheep1',300,500,64,(3,0)),('sheep2',735,452,60,(5,2)),('lamb1',350,512,42,(2,1)),('sheep3',455,540,62,(4,1)),('sheep1',760,300,46,(3,2)),('sheep2',-60,400,50,(-1,1)),('lamb2',-20,414,34,(-2,0))]
+def lodger(S,t,p,back,frnt):
+    """the door of the flat house opens like a hatch; whoever lives there looks out, and gets the first hat"""
+    i=int(round((p-10.875)*8))
+    if i<0: return
+    def at(px,py): u=px/1098; bt=float(np.interp(u,[0,.05,.32,.47,.78,1.],[.80,.82,.93,1.,.99,.955])); v=(py/838-.055)/(bt-.055); return np.array([lerp(lerp(back[0],back[1],u),lerp(frnt[0],frnt[1],u),v),lerp(back[2],frnt[2],v)])
+    f=P6+'v_house_done.png'; q=np.array([[at(150,470),at(455,470)],[at(150,672),at(455,752)]]); S.mesh(f,q,np.full((2,2),.10),uv=[[[.5,.3],[.6,.3]],[[.5,.4],[.6,.4]]],z=VZ)
+    lift=(.6,1.,.92,1.)[min(i,3)]; h0,h1=q[0,0],q[1,0]; up=np.array([-16.,-58.])*lift; S.mesh(f,np.array([[h0,h0+up],[h1,h1+up]]),np.full((2,2),.8),uv=[[[.178,.50],[.236,.50]],[[.178,.81],[.236,.83]]],z=VZ)
+    k=S.crowd; n='vil_green'; H=520; h=236; tb=11.25; u=p-tb; on=u>=0; fc='blink' if i==0 or u==0 else 'order' if u>=.12 else ('scared' if i==1 else 'shock'); T,ax,ay=k.bake(n,'look_up' if i>=2 and not on else 'stand',(0,2,4,5,6,7)[min(i,5)],fc,on,H); s=h/H; dy=(34,-7,0)[min(i,2)]+((15,-4)[int(u*8)] if 0<=u<.25 else 0); fl=-1 if i==1 else 1
+    c=q.mean((0,1)); x,y=c[0]+3,c[1]+15+dy; v=(ay-.58*H-dy/s)/T.size[1]; S.sprite_m(T,np.array([[s*fl,0,x-s*fl*ax],[0,s,y+.58*h-s*ay],[0,0,1.]]),z=VZ,crop=(0,0,1,v),shadow=.3,shadow_blur=6,shadow_off=(4,5),rim=.25)
+    hp,(kx,ky)=hatpos(u,130)
+    if hp is not None and not on: g=mat(x+2,y-.40*h,-4,.20*kx,.20*ky,174,180); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,z=VZ,shadow=.35,shadow_blur=5,rim=.3)
+SHEEP=[('sheep1',300,500,64,(2,0)),('sheep2',735,452,60,(5,2)),('lamb1',350,512,42,(2,2)),('sheep3',455,540,62,(4,1)),('sheep1',760,300,46,(3,2)),('sheep2',-60,400,50,(-1,1)),('lamb2',-20,414,34,(-2,0))]
 def flock(S,t,p,L):
     for i,(n,x,y,h,(c,k)) in enumerate(SHEEP):
         x1,y1,s=gp(c*TS,k+.42); tb=6.25+.15625*k+.08; u=math.floor((p-tb)*8+.999)/8; tr,li,sq=hop(u,46); x,y=lerp(x,x1,tr),lerp(y,y1,tr); h=lerp(h,84*s*(.7 if 'lamb' in n else 1),tr)
@@ -129,7 +140,10 @@ def floor(S,t,p):
         a,b=1/(1+k0*TD),1/(1+k1*TD); y0,y1=yk(k0),yk(k1); P=np.array([[[x0*b,y1],[x1*b,y1]],[[x0*a,y0],[x1*a,y0]]]); uv=(P-np.array(PB[:2]))/np.array([w,h]); 
         if mid!=1.: c=(P[0]+P[1])/2; P=np.stack([c+(P[0]-c)*mid,c+(P[1]-c)*mid])
         S.mesh(O,P,np.full((2,2),sh),z=VZ,uv=uv)
-    if full>=12: S.sprite(O,PB[0],PB[1],w=w,anchor=(0,0),z=VZ); return
+    if full>=12:
+        S.sprite(O,PB[0],PB[1],w=w,anchor=(0,0),z=VZ)
+        if t>=CUTM: S.sprite(P6+'order2.png',-40,-70,w=1120,anchor=(0,0),z=VZ)
+        return
     if full>=1:
         v=(yk(full)-PB[1])/h; S.sprite(O,PB[0],PB[1],w=w,anchor=(0,0),z=VZ,crop=(0,v,1,1))
     for k in range(max(0,full),min(12,full+2)):
@@ -187,7 +201,9 @@ def flatdrop(p,front):
     i=int(round(p*8)); return (0,0,-10,14,150,430,1300)[min(6,i)] if front else (0,-14,26,150,390,760,1300)[min(6,i)]
 def wide(S,t):
     p=step(t); cx=keys(t,[(.5,-560),(1.25,-60),(1.6,0),(11.25,0)]); zm=1+.0035*max(0,t-1.6); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
-    cam=lambda z=0,d=0:S.camera(x=cx,y=-d*(1600+z)/1600,zoom=zm); cam()
+    med=t>=CUTM; cy=0.
+    if med: u=(t-CUTM)/(CUT1-CUTM); cx,cy,zm=lerp(724,690,smooth(u*1.4-.2)),lerp(318,468,smooth(u*1.5-.25)),lerp(2.02,2.62,smooth(u*1.4-.2))      # closer: only the crooked house
+    cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
     if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
@@ -196,6 +212,7 @@ def wide(S,t):
     for y,f in sorted(L,key=lambda q:q[0]):
         if not done and y>-60: tip2=rules(S,t,p); done=True
         f(S)
+    if med: return
     # the hill he stands on
     cam()
     S.sprite(P6+'hill2.png',330,142,scale=.62,anchor=(1,0),z=0,shadow=.4,shadow_blur=24,shadow_off=(10,-2))
@@ -338,7 +355,7 @@ def close(S,t):
             for j,(t0,x_,y_) in enumerate(((17.5,-150,FB+44),(17.75,-300,FB+16),(18.25,-60,FB+66))):     # petals, one after the other
                 v=p-t0
                 if v<0: continue
-                e=min(1,v/(.75+.25*j)); hx,hy=R_[-1][0]-60,R_[-1][1]-20; X_=lerp(hx,x_,e)+46*sin(v*6+j)*(1-e); Y_=lerp(hy,y_,e**1.6); ground(S,X_,y_+8,70*e,10,.35*e); S.sprite(C+'petal.png',X_,Y_,scale=.72,rot=50*j+160*e,shadow=.35,shadow_blur=8,shadow_off=(6+10*(1-e),8+30*(1-e)))
+                e=min(1,v/(.75+.25*j)); hx,hy=R_[-1][0]-60,R_[-1][1]-20; X_=lerp(hx,x_,e)+46*sin(v*6+j)*(1-e); Y_=lerp(hy,y_,e**1.6); ground(S,X_,y_+8,70*e,10,.35*e); S.sprite(C+'petal2.png',X_,Y_,scale=.36,rot=50*j+160*e,shadow=.35,shadow_blur=8,shadow_off=(6+10*(1-e),8+30*(1-e)))
     # night comes down on everything but the line
     dk=smooth((t-18.3)/1.35); 
     if dk>0: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-980,-560,1960,1120),skia.Paint(Color=0xFF060407)),key='night',screen=True,opacity=dk)

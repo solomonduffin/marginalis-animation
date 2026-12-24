@@ -1,0 +1,25 @@
+"""the finished page for scene 19 (straight on, no camera, no grade).   python scenes/s18/handover.py still | alive      (takes the GPU queue by itself)
+ out/handover/page_full.png        4000 px wide, everything, Fool, Marotte, snail, pinhole
+ out/handover/page_full_clean.png  the same without what scenes/s19/margin.py draws by itself (branch, Fool, Marotte, snail, pinhole, initial). Draw Margin over it with veil=0
+ out/handover/page_alive/NN.png    32 states of the clean page, 8 a second, a 4 second loop, 2640 px wide"""
+import sys,os; R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R); sys.path[:0]=[R,os.path.join(R,'scenes','s18')]
+import numpy as np,time; from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+from kit.gpuq import gpu_slot; from kit.engine import Stage; import pagecast
+X=pagecast._load('s18scene','scenes/s18/scene.py'); W,H=3300,2320; OFF=dict(bloom=0.,vig=0.,grain=0.,paper=0.,sharpen=0.,expo=1.,sat=1.,contrast=1.)
+def valleys(ss,ts):
+    S=Stage(ss=ss,w=1920,h=1080); N=X.VA.setup(S); o=[]
+    for t in ts: S.begin(t); X.VA.draw(N,t,X.VA.acts(N,1.,.3)); S.post.update(**OFF); o.append(S.finish().copy())
+    return o
+def main(mode):
+    D='out/handover/'; jobs=[]; ex=ThreadPoolExecutor(4); os.makedirs(D+'page_alive',exist_ok=True)
+    with gpu_slot('s18 page '+mode):
+        if mode=='still': ts=[28.,28.]; k=4000/W; V=valleys(1,[28.])*2
+        else: ts=[28.+i/8. for i in range(32)]; k=.8; V=valleys(1,ts)
+        S=Stage(ss=k,w=W,h=H); X.setup(S); S.v2=None
+        for i,(t,v) in enumerate(zip(ts,V)):
+            S.begin(t,(.83,.77,.65)); vt=S._gl.texture((1920,1080),3,np.ascontiguousarray(v[::-1]).tobytes()); X.valley=lambda S,t,p,c,pv,poet=None:(X.pagecam(S,c),S.layer_sprite(vt,0,0,w=1920))
+            X.fullpage(S,t,margin=(mode=='still' and i==0)); S.post.update(**OFF); f=S.finish().copy(); vt.release(); p=D+(('page_full.png','page_full_clean.png')[i] if mode=='still' else f'page_alive/{i:02d}.png'); jobs.append(ex.submit(lambda f=f,p=p:Image.fromarray(f).save(p,compress_level=3)))
+    for j in jobs: j.result()
+    print(mode,'ok',time.strftime('%H:%M:%S'))
+if __name__=='__main__': main(sys.argv[1])

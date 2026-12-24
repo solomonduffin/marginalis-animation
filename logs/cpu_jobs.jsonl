@@ -66,3 +66,6 @@
 {"at": "20:46:06", "label": "s05 loaves", "wait": 0.0, "run": 2.8}
 {"at": "20:48:55", "label": "s07 walls+banks", "wait": 0.0, "run": 37.1}
 {"at": "20:49:15", "label": "s03 bake", "wait": 0.0, "run": 4.7}
+{"at": "20:50:35", "label": "s07 walls", "wait": 0.0, "run": 40.2}
+{"at": "20:51:45", "label": "s06 fine floor", "wait": 0.0, "run": 11.7}
+{"at": "20:52:45", "label": "s07 veil", "wait": 0.0, "run": 2.6}

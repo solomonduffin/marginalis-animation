@@ -1,0 +1,2 @@
+[queue] s07 preview: waiting for gpu, 16 in line
+[queue] s07 preview: waiting for gpu, 17 in line

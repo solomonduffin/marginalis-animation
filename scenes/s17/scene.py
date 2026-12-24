@@ -16,7 +16,7 @@ class Fool:
     def draw(s,view,kind,pose,t,head='hood',c=0.,lag=0.,cflip=False,crown=False,up=False,face=None,swap=None,zr='all',x=FX,y=GY,seed=3,fx=None,hide=(),zo={},held=False):
         P=s.p[view,kind]; S=s.S; s.M=M=s.solve(view,pose,t,x,y,seed); fx=fx or {}; fc=P.parts
         hid=set(hide)|set(NOSL)
-        if view=='back': hid|=set(FRONTHEAD+('cape',) if head=='hood' else BACKHEAD)|set(NOBR)|{'armR' if up else 'armUp'}
+        if view=='back': hid|=set(FRONTHEAD+('cape',) if head=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if up else 'armUp'}
         cz=17 if view=='back' and head=='hood' else 11.9
         items=sorted([(zo.get(n,fc[n].get('z',0)) if n!='crest' else cz,n) for n in fc if n not in hid]+([(17.6 if held else 16.5,'crown')] if crown or held else []))
         for z,n in items:
@@ -28,9 +28,10 @@ class Fool:
             if n=='crown' and held: oo=s.orig(view)['armUp']; S.sprite_m(s.crown,M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]]),**fx); continue
             if n=='crown':
                 m=M['neck']@np.array([[.80*.98,0,1138-4-1131-.80*259+0*0],[0,.80,1040-4-1036+ -.80*382-318],[0,0,1.]]); S.sprite_m(s.crown,m,**fx); continue
+            if kind=='arr' and n in('brows','mouth'): continue          # they take colour with the face they sit on; only the eyes wait
             q=fc[n]; f=q.get('faces',{}); img=f.get((swap or {}).get(n,face),q['img']) if f else q['img']; S.sprite_m(os.path.join(P.dir,img),M[n],**{**fx,**q.get('fx',{})})
             if n=='eyes' and s.tear is not None and view=='sit' and kind=='col':          # one tear, sliding
-                u=s.tear; k=min(1.,.45+u*1.6); S.sprite_m(A+'others/tear.png',M['eyes']@np.array([[k*1.15,0,505-36*k*1.15+16*u],[0,k*1.15,214+u*330],[0,0,1.]]),opacity=min(1,(1.-u)*6))
+                u=s.tear; k=min(1.,.45+u*1.6); S.sprite_m(A+'others/tear.png',M['eyes']@np.array([[k*1.5,0,505-36*k*1.5+16*u],[0,k*1.5,206+u*330],[0,0,1.]]),opacity=min(1,(1.-u)*6))
         return M
     def pt(s,M,view,n,cx,cy):
         """a point given in card pixels on part n -> stage"""
@@ -48,7 +49,8 @@ SOAK='''
 uniform sampler2D ln,cl,ar; uniform float tau; 
 vec4 image(vec2 p){ vec2 u=p/vec2(R.x/R.y,1.)*.5+.5; vec4 a=texture(ln,u); if(a.a<.003) return vec4(0); vec3 L=a.rgb/a.a; vec4 b=texture(cl,u); vec3 C=b.rgb/max(b.a,1e-3); vec4 r=texture(ar,u); float t=r.r/max(r.a,1e-3); vec2 px=p*540.; float g=fbm(px*.11)*.6+.4*vnoise(px*.45);
  t+=(g-.5)*.035; float d1=tau-(t-.085); float d2=tau-(t+.030); float w1=smoothstep(0.,.016,d1)*(1.-smoothstep(.86,.90,t)); float w2=smoothstep(0.,.075,d2); float ink=1.-smoothstep(.30,.62,dot(L,vec3(.333)));
- vec3 wash=mix(vec3(.93,.50,.38),vec3(.80,.20,.13),smoothstep(.0,.10,d1)*.75+.25*g); float pool=exp(-pow((d1-.010)/.0085,2.)); wash*=1.-pool*.34; vec3 c=mix(L,L*wash*(.96+.12*g),w1); c=mix(c,L*.35*vec3(1.,.55,.45)+c*.35,w1*ink*.5); float e2=exp(-pow((d2-.02)/.016,2.))*step(0.,d2); c=mix(c,C*(1.-.16*e2),w2); float al=mix(a.a,max(b.a,a.a*(1.-w2)),w2); return vec4(c,al); }
+ vec3 wash=mix(vec3(.93,.50,.38),vec3(.80,.20,.13),smoothstep(.0,.10,d1)*.75+.25*g); wash=mix(wash,mix(vec3(.97,.74,.62),vec3(.93,.60,.47),g),smoothstep(.455,.50,t)*(1.-smoothstep(.585,.615,t))*.86);      // the face does not turn red, it blushes
+ float pool=exp(-pow((d1-.010)/.0085,2.)); wash*=1.-pool*.34; vec3 c=mix(L,L*wash*(.96+.12*g),w1); c=mix(c,L*.35*vec3(1.,.55,.45)+c*.35,w1*ink*.5); float e2=exp(-pow((d2-.02)/.016,2.))*step(0.,d2); c=mix(c,C*(1.-.16*e2),w2); float al=mix(a.a,max(b.a,a.a*(1.-w2)),w2); return vec4(c,al); }
 '''
 # ================================================================ timing
 CAM=[(0,(0,0,0)),]
@@ -59,7 +61,7 @@ def camera(t):
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
     n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=ramp(t,10.2,14.6)-ramp(t,14.9,17.5)
-    return dict(night=n,dark=(.40-.13*d+.07*w,.275-.095*d+.03*w,.165-.055*d+.0*w),warm=(1.21-.33*d+.05*w,1.0-.285*d+.0*w,.85-.28*d+.0*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.55*g))
+    return dict(night=n,dark=(.40-.13*d+.06*w,.283-.097*d+.037*w,.165-.055*d+.0*w),warm=(1.21-.33*d+.05*w,1.0-.285*d+.0*w,.85-.28*d+.0*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.55*g))
 def hopy(u): return 4*u*(1-u)
 def marotte(p):
     """x,y,rot,squash,pose,face,where"""
@@ -162,7 +164,7 @@ def others(S,t,p):
     with S.group(keep=True) as mk: hole_layer(S,S.W,0)
     with S.group(keep=True) as mo: hole_layer(S,S.W,-1)
     with S.group(keep=True) as g:
-        limbs(); hole_layer(S,S.W,1)
+        limbs(); hole_layer(S,S.W,3)
         head('cat',25.75,-66,-28,112,[(0,'shock'),(26.625,'calm'),(27.375,'blink'),(27.5,'calm'),(28.375,'shock')],rot=6,flip=True,tint=.74,sd=2)
         head('angel',26.25,82,-66,172,[(0,'shock'),(26.75,'left'),(27.75,'blink'),(27.875,'left'),(28.375,'shock')],rot=9,tint=.80,sd=3)
         head('cock',26.625,70,92,100,[(0,'shock'),(27.125,'calm'),(28.0,'blink'),(28.125,'calm'),(28.375,'shock')],rot=-4,flip=True,tint=.76,sd=4)
@@ -210,6 +212,6 @@ def draw(S,t):
             else: S.layer(L[0]); mar(); S.layer(L[1])
             cp=crownpos(p)
             if cp: S.sprite(S.F.crown,cp[0],cp[1],w=519*.80*K*cp[3],rot=cp[2],shadow=.25*(cp[3]>.95),tint=(cp[3]**1.6,)*3)
-        S.W.page(t,U,**mood(t)); others(S,t,p); mt=ramp(t,TOUCH,24.); S.layer(U,tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night'])) for a,b in zip((.985,.955,.90),(1.0,.985,.945))))
+        S.W.page(t,U,**mood(t)); others(S,t,p); mt=ramp(t,TOUCH,24.); S.layer(U,tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night'])) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))))
         silk(S,t,p,o,m)
     S.W.fibres(t,wind=.75+.25*wind(t),op=ramp(zm,.55,1.1)); S.W.dust(t,ramp(t,2.8,4.2))

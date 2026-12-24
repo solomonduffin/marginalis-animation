@@ -59,3 +59,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:49** Profiled two real previews: my engine re-sent 26 unchanged settings for every paper cut-out. Now only changes are sent and the matrix sums use plain arithmetic: 0 pixel difference on 4 scenes, 25 to 45 percent faster. Previews render every second frame unless --smooth. Finals unchanged.
 
 **20:50** Watched first previews of 09 (the ritual and the tear) and 16 (the Geometer): both already carry the film. Draft film rebuilt: 12 of 19 scenes are real pictures.
+
+**20:53** Scene 02 final, full 19 s, delivered at 20:51 and sent into the gauntlet (rounds 2 to 4) with the ploughman frame against Bening.

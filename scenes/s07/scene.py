@@ -21,7 +21,7 @@ _T=np.linspace(0,13,1301); _S=np.array([keys(float(t),_V) for t in _T]); _Y=np.c
 T0=15.86                                     # the camera lets go
 def camy(t):
     if t<T0: return float(np.interp(t,_T,_Y))
-    u=t-T0; return YC+.5*915*u*u+60*u if u>0 else YC
+    u=t-T0; return YC+.5*948*u*u+60*u if u>0 else YC
 def vel(t): return (camy(t+.02)-camy(t-.02))/.04
 def camera(t):
     z=keys(t,[(0,1.),(9.6,1.),(12.1,1.),(13.1,1.),(14.5,1.34),(15.3,1.38),(15.9,1.3),(16.7,1.),(19,1.)]); x=keys(t,[(0,0),(12.6,0),(14.5,130),(15.3,136),(16.7,0),(19,0)]); dy=keys(t,[(0,0),(12.6,0),(14.5,-70),(15.3,-76),(16.3,0),(19,0)]); return x,camy(t)+dy,z
@@ -33,7 +33,7 @@ def setup(S):
     S.V=valley.load(S); t=S.tex
     S.sky=t(PL+'sky.jpg'); S.wall=[t(f'{PL}wall{i}.png') for i in range(6)]; S.hole={i:t(f'{PL}hole{i}.png') for i in(1,2,3)}; S.plat=[t(f'{PL}plat{i}.png') for i in range(5)]
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand'): setattr(S,'t_'+n,t(C+n+'.png'))
-    S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.crow=[t(f'assets/plates/s02/crow{i}.png') for i in range(3)]
+    S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.crow=[t(f'assets/plates/s02/crow{i}.png') for i in range(3)]
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood')
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.crowd_hod=Crowd(S,['wrk_hod'],seed=1); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10)
@@ -123,7 +123,7 @@ def props0(S,t):
 def climber(S,t,k,x0,x1,t0,seed,h=330):
     """a ladder from storey k to the next, and a man with a block on it"""
     p=step(t); y0,y1=FL[k]+70 if k else 470,FL[k+1]+100; L=math.hypot(x1-x0,y1-y0); a=math.degrees(math.atan2(x1-x0,y0-y1)); S.sprite(S.t_ladder,x0,y0,w=124,sy=L/900*140/124,rot=a,anchor=(.5,1),shadow=.45,shadow_off=(10,8),shadow_blur=10)
-    u=.24+(p-t0)*.075; X,Y=lerp(x0,x1,u),lerp(y0,y1,u); S.hod.draw(X+6,Y,h,t=t,pose={**VWALK(S.hod,p,h,rate=1.1,amp=1.5,arms=0),'torso':6},face=pickf(t,'calm'),rot=a*.8,seed=seed,**K)
+    u=.24+(p-t0)*.075 if t<T0 else .42; X,Y=lerp(x0,x1,u),lerp(y0,y1,u); S.hod.draw(X+6,Y,h,t=t,pose={**VWALK(S.hod,p,h,rate=1.1,amp=1.5,arms=0),'torso':6},face=pickf(t,'calm'),rot=a*.8,seed=seed,**K)
 def props1(S,t):
     p=step(t); k=1; climber(S,t,1,372,296,3.2,41)
     # hoist at the right: rope over a pulley, the green man pulls, the stone goes up faster than we do
@@ -189,6 +189,20 @@ def near(S,t):
         s=-1 if i%2 else 1; board(S,s*1150,y-430,s*800,y-300+60*math.sin(i*2),44,S.t_beam,**kk); board(S,-s*820,y-840,-s*1120,y-720,40,S.t_beam,**kk)
         for s in(-1,1): 
             if y-900>TOPF-500: rope(S,s*930,y-352,s*968,y-340,22,**{**kk,'shadow':0}); rope(S,s*932,y-338,s*968,y-326,22,**{**kk,'shadow':0})
+def veil(S,t,cy):
+    """a cloud between us and the tower: its upper edge uncovers the Fool"""
+    f=1600/(1600-620); y=-560+camy(10.42)*f; S.sprite(S.veil,-30,y,w=2700,z=-620,anchor=(.5,0),shadow=.55,shadow_off=(0,14),shadow_blur=34)
+def dust(S,t):
+    """where the blocks come to rest"""
+    p=step(t); q=[];c=[];z=[]
+    for i in(0,1):
+        for co in range(10):
+            for j in range(8):
+                u=(p-born(i,co,j)-.375)
+                if 0<=u<.5 and rnd('du',i,co,j)>.35:
+                    x=XB[j] if j<4 else XB[j+1]; y=FL[i]-1000+co*100+92
+                    for k in range(3): q.append((x+(rnd('dx',i,co,j,k)-.5)*70*(1+3*u),y-50*u*rnd('dy',i,co,j,k)+90*u*u)); z.append(16+46*u); c.append((.80,.76,.68,.55*(1-2*u)))
+    if q: S.points(q,np.array(z),np.array(c))
 # ---------- the top ----------
 GOLD=[(0,'blank'),(12.0,'blank')]
 def saw(t):
@@ -235,6 +249,7 @@ def world(S,t,cy):
     if on(FL[3]-420,FL[3]+100): ring(S,t,True)
     walls(S,t)
     g=clamp((t-.0)/.01); inside(S,t); line(S,t)
+    if .5<t<3.6: dust(S,t)
     if on(-100,560): props0(S,t)
     if t>1.5 and on(-420,60): snail(S,505,-60,150,t,1)
     if on(FL[1]-900,FL[1]+520): platform(S,1,t); (props1(S,t) if t>2.4 else None)
@@ -252,8 +267,8 @@ def line(S,t):
     S.sprite(S.goldline,0,-1450,w=w*7,sy=4300/(8*w*7/64),anchor=(.5,.5),opacity=a,emit=.8*a,blend='add')
 def tumble(S,t):
     """the Marotte in the air: poses at 8, the path smooth. It starts where the hand let go and shrinks to 300 as it falls away from us"""
-    p=step(t); k=int(round((p-15.75)*8)); hx,hy=HOLD(S); r0=math.radians(-6); u=clamp((t-15.75)/3.2); xw,yw=hx+MH*.16*math.sin(r0),hy-MH*.16*math.cos(r0); c,cy,z=camera(15.75); x0,y0=(xw+.16*0-c)*z,(yw-cy)*z
-    e=smooth(clamp((t-17.3)/1.55)); v=clamp((t-15.75)/.9); x=keys(t,[(15.75,x0),(16.5,470),(17.4,440),(18.75,0),(19,0)]); y=keys(t,[(15.75,y0),(16.0,y0+150),(16.6,120),(17.4,-60),(18.7,0),(19,0)]); w=(1-smooth(clamp((t-18.1)/.7)))*v; x+=26*math.sin(p*2.9)*w; y+=22*math.sin(p*3.7)*w
+    p=step(t); k=int(round((p-15.75)*8)); hx,hy=HOLD(S); r0=math.radians(-6); u=clamp((t-15.75)/3.2); xw,yw=hx-MH*.14*math.sin(r0),hy+MH*.14*math.cos(r0); c,cy,z=camera(15.75); x0,y0=(xw-c)*z,(yw-cy)*z
+    e=smooth(clamp((t-17.3)/1.55)); v=clamp((t-15.75)/.9); x=keys(t,[(15.75,x0),(16.5,470),(17.4,440),(18.75,0),(19,0)]); y=keys(t,[(15.75,y0),(15.875,y0+40),(16.1,y0+170),(16.7,150),(17.5,-70),(18.7,0),(19,0)]); w=(1-smooth(clamp((t-18.1)/.7)))*v; x+=26*math.sin(p*2.9)*w; y+=22*math.sin(p*3.7)*w
     r=-6-48*k; H=keys(t,[(15.75,MH*z),(16.5,600),(17.6,430),(18.6,300),(19,300)]); f=pick(p,[(15.75,'shock'),(16.625,'cry'),(17.25,'shock'),(18.0,'worry'),(18.5,'shock')]); a=math.radians(r); d=H*.52
     S.mar.draw(x-d*math.sin(a),y+d*math.cos(a),H,t=t,pose=dict(head=16*math.sin(k*1.7),crest=24*math.sin(k*2.1),earL=26*math.sin(k*1.3),earR=-26*math.sin(k*1.9),thread=40*math.sin(k*1.1)),face=f,rot=r,seed=9,screen=True,shadow=.5,shadow_off=(10,16),shadow_blur=18,rim=.5)
 def draw(S,t):
@@ -262,14 +277,16 @@ def draw(S,t):
         far(S,t,cy); clouds(S,t); birds(S,t)
         if t<1.9: S.draw2d(lambda c:c.clear(skia.Color(8,9,16)),key='dark',screen=True,opacity=keys(t,[(0,.90),(.35,.90),(1.8,0)]))
     if v<120:
-        back(); world(S,t,cy); near(S,t)
+        back(); world(S,t,cy); near(S,t); (veil(S,t,cy) if 8.5<t<13 or t>T0 else None)
     else:
         sh=.62+1.0*smooth(clamp((t-17.6)/1.3)); L=v/24*sh*z/540.
         with S.group(keep=True) as g: back()
         S.shader(BLUR,dict(tx=g['tex'],L=L*.36/2))
         with S.group(keep=True) as h: world(S,t,cy)
         S.shader(BLUR,dict(tx=h['tex'],L=L/2))
-        with S.group(keep=True) as n: near(S,t)
+        with S.group(keep=True) as n: near(S,t); (veil(S,t,cy) if t<18 else None)
         S.shader(BLUR,dict(tx=n['tex'],L=L*1.28/2))
+    e=clamp((t-18.42)/.54)                    # the streaks of the next scene come up under ours, on its clock
+    if e>0: S.sprite(S.streak,0,-(((t-19)*2600)%900)+300,w=1940,sy=1.35,screen=True,opacity=.92*smooth(e))
     if t>=15.75: tumble(S,t)
-    red=smooth(clamp((-cy-1800)/2200)); S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=.38,sat=1.03)
+    red=smooth(clamp((-cy-1800)/2200)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),sat=1.03,expo=L(1.,1.06))

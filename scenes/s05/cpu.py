@@ -113,7 +113,7 @@ def _reg(sc):
         if HD>0: h=A0-PR*2*np.pi; l=np.hypot(x-CC[0]-RD*math.cos(h),y-CC[1]-RD*math.sin(h)); q=HD*(np.clip(1-l/(PX*3.6),0,1)*3+ex(-l/(PX*9))*.7); c=c+np.stack([q,q*.86,q*.5],-1)
         return c,np.ones_like(x)
     PY[sc.RING]=ring
-    PY[sc.EDGE]=lambda x,y,S,CC,RD,K:(np.array([.25,.12,.02]),K*.42*ex(-((np.hypot(x-CC[0],y-CC[1])/RD-1)*9)**2))
+    PY[sc.EDGE]=lambda x,y,S,CC,RD,K,A0,PR:(np.array([.25,.12,.02]),((np.mod(A0-np.arctan2(y-CC[1],x-CC[0]),2*np.pi)<PR*2*np.pi) if PR<1 else 1.)*K*.42*ex(-((np.hypot(x-CC[0],y-CC[1])/RD-1)*9)**2))
     def grey(x,y,S,K): d=np.hypot(x,y-.07); a=np.clip((d-.55)/.7,0,1); a=(a*a*(3-2*a)*K)[...,None]; return 1+(np.array([.62,.70,.82])-1)*a,np.ones_like(x)
     PY[sc.GREY]=grey
     PY[sc.GLOW]=lambda x,y,S,L,K:(np.array([1.,.8,.42])*(K*(.16*ex(-1.1*((x-L[0])**2+(y-L[1])**2))+.05))[...,None],np.ones_like(x))

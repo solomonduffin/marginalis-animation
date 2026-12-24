@@ -15,7 +15,7 @@ def setup(S):
     S.fool=Puppet(S,FO+'motley'); S.mar=Puppet(S,FO+'marotte_short'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange')
     S.crowd=Crowd(S,TOWN,seed=5); S.loaf=[S.tex(C+f'loaf{i}.png') for i in range(27)]; S.birds=[S.tex(C+f'bird{i}.png') for i in range(1,8)]
     for n in('sky','ground','cloud','cloud0','cloud1','cloud2','lace','hut','gate','chapel','tree','wood'): setattr(S,'p_'+n,S.tex(P+n+'.png'))
-    for n in('sun_awake','sun_asleep','sun_happy','sun_disc','ring','tub_lid','roof','house_bald','palace','sad','bender','pair','loaflady','backred','blueman'): setattr(S,'c_'+n,S.tex(C+n+'.png'))
+    for n in('sun_awake','sun_asleep','sun_happy','sun_disc','ring','tub_lid','roof','house_bald','palace','sad','bender','pair','backred','blueman'): setattr(S,'c_'+n,S.tex(C+n+'.png'))
     S.hhalf=S.tex(P2+'house_half.png'); S.hdone=S.tex(P2+'house_done.png'); S.far=S.tex(P2+'far.png')
 # ---- camera ----
 def cam(t):
@@ -28,11 +28,11 @@ vec4 image(vec2 p){ vec2 q=p-CC; float r=length(q); float a=atan(q.y,q.x); float
  vec3 c=mix(vec3(1.,.56,.14),vec3(1.,.90,.62),core); vec3 o=c*k*K;
  if(HD>0.){ float h=A0-PR*6.2831853; vec2 e=CC+RD*vec2(cos(h),sin(h)); float l=length(p-e); o+=HD*(vec3(1.,.86,.5)*(smoothstep(PX*3.6,0.,l)*3.+exp(-l/(PX*9.))*.7)); }
  float m=max(max(o.r,o.g),max(o.b,1e-4)); return vec4(o/m,1.)*vec4(vec3(m),1.); }'''
-EDGE='''uniform vec2 CC; uniform float RD,K; vec4 image(vec2 p){ float r=length(p-CC)/RD; float a=K*.42*exp(-pow((r-1.)*9.,2.)); return vec4(vec3(.25,.12,.02),a); }'''
+EDGE='''uniform vec2 CC; uniform float RD,K,A0,PR; vec4 image(vec2 p){ vec2 q=p-CC; float r=length(q)/RD; float da=mod(A0-atan(q.y,q.x),6.2831853); float on=PR>=1.?1.:smoothstep(PR*6.2831853,PR*6.2831853-.25,da)*smoothstep(0.,.12,da); float a=on*K*.42*exp(-pow((r-1.)*9.,2.)); return vec4(vec3(.25,.12,.02),a); }'''
 def ring(S,cx,cy,r,pr=1.,k=1.,head=0.,z=0,a0=pi/2):
     """the Fool's circle: perfect, thin, of light. A soft dark under it so that it also reads on a bright sky"""
     if k<=0 or pr<=0: return
-    x,y=S.project(cx,cy,z); f=(S.project(cx+100,cy,z)[0]-x)/100; u=dict(CC=(x/540,-y/540),RD=r*f/540); S.shader(EDGE,dict(u,K=float(k*min(1,pr*1.2)))); S.shader(RING,dict(u,PX=2.7/540,A0=float(a0),PR=float(pr),K=float(k),HD=float(head)),blend='add')
+    x,y=S.project(cx,cy,z); f=(S.project(cx+100,cy,z)[0]-x)/100; u=dict(CC=(x/540,-y/540),RD=r*f/540); S.shader(EDGE,dict(u,K=float(k),A0=float(a0),PR=float(pr))); S.shader(RING,dict(u,PX=2.7/540,A0=float(a0),PR=float(pr),K=float(k),HD=float(head)),blend='add')
 def flash(S,x,y,r,k,z=0):
     if k>.01: S.points([[x,y],[x,y]],[[r*2.6]*2,[r*1.1]*2],[(1.*k*.5,.72*k*.5,.3*k*.5,1),(1.2*k*.6,1.*k*.6,.6*k*.6,1)],z=z,blend='add')
 # ---- sun, clouds, birds ----
@@ -144,7 +144,7 @@ def fool_state(t):
         a=dict(armL=92 if not w else 60,foreL=20 if not w else 40,armR=-92 if not w else -58,foreR=-24,h_compass=66,head=-10+4*sin(p*5) if not w else 6,torso=2*sin(p*5),crest=12*sin(p*6),root=(0,0,hop))
         return dict(x=0,y=GY,flip=False,pose=add(a,dangle(p,1.6)),face='shock' if p<POP2+.25 else 'delight' if p<5.75 else ('laugh' if int(p*2)%3 else 'delight'),show=('compass',))
     if t<11.2:         # over the roof he comes, lands on the free side of the house and conducts
-        x,y=keys(p,[(7.75,(HX-800,-300)),(7.875,(HX-330,-330)),(8.0,(HX+300,-190)),(8.125,(HX+600,250)),(8.25,(HX+600,440))],ease=lin); fc='power' if p<SIT3+.25 else 'delight'
+        x,y=keys(p,[(7.75,(HX-900,150)),(7.875,(HX-420,40)),(8.0,(HX+170,50)),(8.125,(HX+520,215)),(8.25,(HX+600,440))],ease=lin); fc='power' if p<SIT3+.25 else 'delight'
         if p<8.25: a=dict(armL=84,foreL=10,armR=-84,foreR=-8,h_compass=62,torso=-14 if p<8.1 else 4,legL=-14,shinL=16,legR=16,shinR=-14,head=-6)
         elif p<8.375: a=dict(armL=50,foreL=20,armR=-50,foreR=-30,h_compass=62,torso=5,head=8,root=(0,0,9))
         elif p<POP3+.125: a=dict(armL=100+3*sin(p*9),foreL=12,armR=-46,foreR=-60,h_compass=50,head=9,torso=-5)

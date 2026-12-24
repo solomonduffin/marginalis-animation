@@ -447,3 +447,23 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:49  s08.** s08: first full version. The city wakes, the colossus passes, the poet turns to gold
 
 [watch the clip](s08/2049_s08.mp4)
+
+**20:50  s17.** s17: final version 3
+
+[watch the clip](s17/2050_final.mp4)
+
+**20:51  s02.** s02: final version 3
+
+[watch the clip](s02/2051_final.mp4)
+
+**20:51  s17.** s17 first full render: he laughs or cries, one tear, the Marotte laughing with him
+
+![](s17/2051_f_25.000.jpg)
+
+**20:51  s17.** s17 first full render, last frame: the red silk pulled taut, the others looking in from the hole
+
+![](s17/2051_f_28.950.jpg)
+
+**20:52  s02.** Scene 2 at final quality: four moments, two hours after the first jumbled frame.
+
+![](s02/2052_hero.jpg)

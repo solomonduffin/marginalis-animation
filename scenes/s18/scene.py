@@ -163,7 +163,7 @@ def timing(S):
         ax,ay=src[0]-W[1],src[1]-W[2]; L=math.hypot(ax,ay); n=max(2,min(8,round(L/230))); C.T[k]=round(T*8)/8.; C.dur[k]=round((min(1.75,.45+L/1500.))*8)/8.; PC.WHO[k]=(*W[:5],(kind,ax,ay,n))
     C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; C.T['birds']=when(.30)
 def skin(S,t,c,fig=None):
-    l=lightof(t); n=l['night']; C=S.C; u=dict(cam=(c[0],c[1]),zoom=c[2],H=(HX,HY),F=F,plate=S.N.W.plate,sdf=S.N.W.sdf,sheet=S.vel,hasf=0,U=S.cl,night=n,tn=smooth(prog(t,1.0,3.2)),XL=C.xl,XR=C.xr,XC=C.xc,YA=C.ya,YB=C.yb,pool=tuple(map(float,l['pool'])),dark=tuple(l['dark']),warm=tuple(l['warm']),glow=tuple(map(float,l['glow'])) if t<9 else (0.,0.,1.,0.),relief=.9,far=.099*(1-smooth(prog(t,.4,2.))),gy=s17.GY,shk=1-smooth(prog(t,6.,8.5)))
+    l=lightof(t); n=l['night']; C=S.C; u=dict(cam=(c[0],c[1]),zoom=c[2],WH=(float(S.w),float(S.h)),H=(HX,HY),F=F,plate=S.N.W.plate,sdf=S.N.W.sdf,sheet=S.vel,hasf=0,U=S.cl,night=n,tn=smooth(prog(t,1.0,3.2)),XL=C.xl,XR=C.xr,XC=C.xc,YA=C.ya,YB=C.yb,pool=tuple(map(float,l['pool'])),dark=tuple(l['dark']),warm=tuple(l['warm']),glow=tuple(map(float,l['glow'])) if t<9 else (0.,0.,1.,0.),relief=.9,far=.099*(1-smooth(prog(t,.4,2.))),gy=s17.GY,shk=1-smooth(prog(t,6.,8.5)))
     if fig is not None: u['fig']=fig['tex']; u['hasf']=1
     S.shader(SKIN,u)
 def draw(S,t):
@@ -228,6 +228,10 @@ def later(S,t,p,c):
     if t>=SWAP: S.mg.draw(t-DUR,veil=0.); S.mg.glow(t-DUR)
     m=marotte(S,t,p,S.cl)
     if m: drawmar(S,t,p,m)
+def fullpage(S,t,margin=True,c=(0.,float(PAGE_DY),1.)):
+    """the finished page alone, for handover.py and for anybody who wants it alive: all movements loop in 4 seconds"""
+    p=step(t); S.cl=closing(20.); S.cast.T.update({k:-99. for k in S.cast.T}); pagecam(S,c); S.sprite(S.vel,0,PAGE_DY,w=3300,shadow=0); skin(S,28.,c); pagecam(S,c); frame(S,0,0,1); valley(S,t,p,c,1.,(1.,.3)); pagecam(S,c); S.V.draw(1.,glint=.55,shadow=.12); wcam(S,c); stitches(S,28.,S.cl); pagecam(S,c); S.cast.draw(S,t,p=p)
+    if margin: S.mg.draw(0.,veil=0.); S.mg.glow(0.)
 def valley(S,t,p,c,pv,poet=None):
     k,u=poet or (pick(p,[(0,0.),(FLESH,.35),(FLESH+.125,.7),(FLESH+.25,1.)]),keys(p,[(SNIFF,0),(SNIFF+.125,-.25),(SNIFF+.375,1.),(SNIFF+1.,1.08),(SNIFF+1.375,.3)]))
     with S.group(keep=True) as g: VA.draw(S.v2,t,VA.acts(S.v2,k,u))
