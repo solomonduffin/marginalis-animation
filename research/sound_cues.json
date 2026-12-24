@@ -784,18 +784,18 @@
 {
 "scene": "10",
 "start": 161.0,
-"end": 166.0,
+"end": 165.0,
 "name": "sfx_cat_meows",
 "file": "audio/raw/sfx_cat_meows.wav",
-"in": 3.0,
+"in": 17.5,
 "role": "fx",
-"gain_db": 21.2,
+"gain_db": 18.0,
 "fade_in": 0.05,
 "fade_out": 0.3,
 "note": "cat bishop",
 "licence": "CC0 1.0",
-"excerpt_lufs": -43.2,
-"excerpt_peak": -29.0,
+"excerpt_lufs": -40.0,
+"excerpt_peak": -26.8,
 "warn": ""
 },
 {
