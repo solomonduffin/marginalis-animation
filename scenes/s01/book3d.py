@@ -8,7 +8,7 @@ ROOT=os.getcwd(); sys.path[:0]=[os.path.join(ROOT,'tools'),os.path.join(ROOT,'sc
 from blend_common import gpu
 import path as PT
 from path import *
-a=argparse.ArgumentParser(); a.add_argument('which'); a.add_argument('--t'); a.add_argument('--a',type=int,default=0); a.add_argument('--b',type=int,default=0); a.add_argument('--w',type=int,default=960); a.add_argument('--h',type=int); a.add_argument('--samples',type=int,default=24); a.add_argument('--out',required=True); a.add_argument('--chunk',type=float,default=110); a.add_argument('--step',type=int,default=1); a.add_argument('--blend')
+a=argparse.ArgumentParser(); a.add_argument('which'); a.add_argument('--t'); a.add_argument('--a',type=int,default=0); a.add_argument('--b',type=int,default=0); a.add_argument('--w',type=int,default=960); a.add_argument('--h',type=int); a.add_argument('--samples',type=int,default=24); a.add_argument('--out',required=True); a.add_argument('--chunk',type=float,default=110); a.add_argument('--step',type=int,default=1); a.add_argument('--blend'); a.add_argument('--dry',action='store_true')
 o=a.parse_args(sys.argv[sys.argv.index('--')+1:]); LATE=o.which.startswith('s19'); TX=os.path.join(ROOT,'assets','plates','s01')
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; rng=np.random.default_rng(7)
 # ------------------------------------------------------------ helpers
@@ -142,7 +142,7 @@ hinge=bpy.data.objects.new('hinge',None); S.collection.objects.link(hinge); hing
 for k in plates(front,1): k.parent=hinge
 pdn=grid('pastedown',np.stack([*np.meshgrid(np.linspace(.008,BW-.012,30),np.linspace(-BH/2+.010,BH/2-.010,20)),np.full((20,30),-.0012)],-1),inside,flip=True); pdn.parent=hinge
 # spine: a swell of leather over four raised bands
-ny,nx=160,40; yy=np.linspace(-BH/2+.004,BH/2-.004,ny)[:,None]; th=np.linspace(-math.pi/2,math.pi/2,nx)[None]; band=sum(np.exp(-((yy-c)/.026)**2) for c in(-.36,-.12,.12,.36)); r=.062+.014*band; zc=(H+BT)/2; grid('spine',np.stack([HX+.010-np.cos(th)**.75*r,np.broadcast_to(yy,(ny,nx)),zc+np.sin(th)*(H+BT-.004)/2],-1),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1))
+ny,nx=160,40; yy=np.linspace(-BH/2+.004,BH/2-.004,ny)[:,None]; th=np.linspace(-math.pi/2,math.pi/2,nx)[None]; band=sum(np.exp(-((yy-c)/.026)**2) for c in(-.36,-.12,.12,.36)); r=.062+.014*band; zc=(H+BT)/2; grid('spine',np.stack([HX+.010-np.maximum(np.cos(th),0)**.75*r,np.broadcast_to(yy,(ny,nx)),np.broadcast_to(zc+np.sin(th)*(H+BT-.004)/2,(ny,nx))],-1),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1))
 tube('joint',[(HX+.004,-BH/2+.004,H+.006),(HX+.004,0,H+.006),(HX+.004,BH/2-.004,H+.006)],.019,plain,16)
 # page block sides, with real wandering edges
 def side(name,A,B,n,uv0=0.,uv1=1.,hollow=0.):
@@ -246,6 +246,9 @@ def outputs(tmp):
     S.use_nodes=True; vl=S.view_layers[0]; 
     if 'page' not in [x.name for x in vl.aovs]: q=vl.aovs.add(); q.name='page'; q.type='COLOR'
     nt=S.node_tree; nt.nodes.clear(); rl=nt.nodes.new('CompositorNodeRLayers'); fo=nt.nodes.new('CompositorNodeOutputFile'); fo.base_path=tmp; fo.format.file_format='OPEN_EXR'; fo.format.color_depth='32'; fo.format.exr_codec='NONE'; fo.file_slots.clear(); fo.file_slots.new('rgb_'); fo.file_slots.new('page_'); nt.links.new(rl.outputs['Image'],fo.inputs[0]); nt.links.new(rl.outputs['page'],fo.inputs[1])
+if o.dry:
+    for x in(0.,1.3,3.7,4.3,5.,8.): pose(getattr(PT,o.which)(x))
+    print('DRY OK'); sys.stdout.flush(); os._exit(0)
 HH=o.h or round(o.w*9/16); gpu(S,o.samples,o.w,HH,adaptive=.03); S.cycles.max_bounces=5; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=2; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=3.; S.view_settings.view_transform='Raw'
 S.render.image_settings.file_format='PNG'; S.render.use_compositing=True
 fn=getattr(PT,o.which.split('_')[0]) if o.which!='plate' else None

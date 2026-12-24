@@ -75,15 +75,15 @@ def main(only=None,check=False):
                 if check: E.append((i//FR,P,c,sid,t+r*c.get('every',0)-s0,b))
     t1=time.time(); k=np.hanning(61); k/=k.sum(); d=np.interp(np.arange(N)/480,np.arange(len(duck)),np.convolve(duck,k,'same')).astype(np.float32); dk={'music':1.,'amb':.5}
     # silence: every bus and every echo gets a curve; what was sent to a space before a mute stays dead after it
-    cut=sorted((int((t+c['len'])*SR)+pre,) for t,c,_ in mutes); edges=[0]+[e[0] for e in cut]+[N]; M={b:np.ones(N,np.float32) for b in BUS}
+    edges={b:[0]+sorted(int((t+c['len'])*SR)+pre for t,c,_ in mutes if b in c.get('of',('music','amb','fx')))+[N] for b in BUS}; M={b:np.ones(N,np.float32) for b in BUS}
     for t,c,_ in mutes:
         i,j=int(t*SR)+pre,int((t+c['len'])*SR)+pre; a,r=max(48,int(c.get('a',.03)*SR)),max(48,int(c.get('r',.03)*SR)); z=np.ones(N,np.float32); z[i:j]=10**(c.get('g',-90)/20); z[max(0,i-a):i]=np.linspace(1,z[i],a)[-min(a,i):]; z[j:j+r]=np.linspace(z[i],1,r)[:max(0,N-j)]
         for b in c.get('of',('music','amb','fx')): M[b]*=z
     def wet(q):
         (sp_,b),x=q; o=np.zeros((N,2),np.float32); L=len(ir(sp_))
-        for i,j in zip(edges,edges[1:]):
+        for i,j in zip(edges[b],edges[b][1:]):
             y=x[i:j]; nz=np.flatnonzero(np.abs(y).max(1)>1e-7)
-            if len(nz): e=min(N,i+nz[-1]+1+L); s=np.zeros((e-i,2),np.float32); s[:min(j,e)-i]=y[:min(j,e)-i]; w=reverb(s,sp_); w[max(0,j-i):]*=(0 if j<N and b!='solo' else 1); o[i:e]+=w
+            if len(nz): e=min(N,i+nz[-1]+1+L); s=np.zeros((e-i,2),np.float32); s[:min(j,e)-i]=y[:min(j,e)-i]; w=reverb(s,sp_); w[max(0,j-i):]*=(0 if j<N else 1); o[i:e]+=w
         return b,o
     with cf.ThreadPoolExecutor(4) as ex:
         for b,w in ex.map(wet,list(send.items())): bus[b]+=w*.9

@@ -1,7 +1,7 @@
 """The good valley (s02, 06, 15, 18). One painted set in planes, back to front.
     import sys; sys.path.insert(0,'scenes/s02'); import valley
     def setup(S): S.V=valley.load(S)
-    def draw(S,t): S.camera(x=valley.pan(t)); valley.draw_valley(S,t,S.V, acts={'far':fn,'mid':fn,'river':fn,'field':fn,'stage':fn,'front':fn}, skip=('fg_tree',))
+    def draw(S,t): S.camera(x=valley.pan(t)); valley.draw_valley(S,t,S.V, acts={'far':fn,'mid':fn,'river':fn,'field':fn,'stage':fn,'front':fn}, skip=('near_tree',))
 The set is 3800 units of camera pan wide (camera x 0..3800): field and castle at 0..700, river 800..2100, village 2300..3300, dark trunk at the end.
 acts: your own drawing functions, called fn(S,t) at that depth. skip: names of planes to leave out. fx={'castle':dict(tint=..)} restyles one plane.
 Every plane is one entry in PLANES, so a scene can move, bend or drop any of them (planes=my_dict)."""
@@ -25,16 +25,16 @@ PLANES=dict(
  clump_a=(P+'clump_a.png',235,-170,.43,640,.0,0),
  field=(P+'field2.png',-1080,130,.86,300,0,0),
  meadow=(P+'meadow2.png',250,92,.92,0,0,0),
- fg_tree=(P+'fg_tree2.png',2080,-600,.80,-350,0,1),
- fg_leaves=(P+'fg_branch.png',1010,-640,.72,-380,0,0),
+ near_tree=(P+'near_tree.png',2130,-560,.80,-350,0,1),
+ near_branch=(P+'near_branch.png',900,-690,.86,-380,0,0),
  verge=(P+'verge.png',-1240,418,.80,-90,0,0),
- fg_verge=(P+'fg_verge.png',930,432,1.25,-250,0,0),
- fg_verge2=(P+'fg_verge.png',3300,440,1.25,-250,0,1),
+ near_grass=(P+'near_grass.png',820,424,.86,-200,0,0),
+ near_grass2=(P+'near_grass.png',3050,424,.86,-200,0,1),
  bush_a=(K+'tree_round.png',262,92,.40,655,.0,0),
  bush_b=(K+'tree_round.png',352,128,.24,650,.0,1),
  fg_hedge=(P+'fg_hedge.png',-1330,360,.80,-350,0,0),
 )
-ORDER=['sky','@sky','far','castle','patmos','cliff','@far','july','clump_far','water','clump_b','bank','hedge','bank2','clump_a','bush_a','bush_b','@river','@mid','field','@field','reeds','meadow','flowers','@stage','verge','fg_tree','fg_leaves','fg_hedge','fg_verge','fg_verge2','@front']
+ORDER=['sky','@sky','far','castle','patmos','cliff','@far','july','clump_far','water','clump_b','bank','hedge','bank2','clump_a','bush_a','bush_b','@river','@mid','field','@field','reeds','meadow','flowers','@stage','verge','near_grass','near_grass2','near_tree','near_branch','fg_hedge','@front']
 def load(S): return {k:S.tex(v[0]) for k,v in PLANES.items()}
 _V=[(0,0),(2.2,1.),(13.4,1.),(14.7,.30),(16.6,.30),(17.7,1.45),(19,1.2)]
 _T=np.linspace(0,19,1901); _S=np.array([keys(float(t),_V) for t in _T]); _C=np.concatenate([[0],np.cumsum((_S[1:]+_S[:-1])/2)]); _C*=3800/_C[-1]
