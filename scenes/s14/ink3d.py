@@ -115,16 +115,21 @@ in vec2 q; flat in vec4 g; flat in vec2 g2; in vec3 wp; layout(location=0) out v
 void main(){ vec4 t=texture(ctex,vec3(q,g.y)); if(t.a<.5) discard; int m=int(g.w+.5)*4; float v=t.g+.16*(t.r-.3)+g2.y; float w=max(fwidth(t.g)*.8,.002); vec3 c=mix(CP[m],CP[m+1],smoothstep(.36-w,.36+w,v)); c=mix(c,CP[m+2],smoothstep(.68-w,.68+w,v)); c=mix(c,CP[m+3],smoothstep(.10,.62,t.r)*.92); o0=vec4(c,1.); o1=vec4(0.,0.,40.+g2.x,-1.); }'''
 RES='''#version 430
 //LIB
-in vec2 v; out vec4 o; uniform sampler2D c0,c1,dz; uniform vec2 R; uniform float ss; uniform vec2 nf; uniform float foc; uniform vec3 eye; uniform mat3 cam; uniform vec3 inkc; uniform vec4 hz; uniform vec3 hzc,hzc2; uniform vec3 low; uniform vec3 lowc; uniform float lw; uniform float ecl; uniform vec3 ea,eb; uniform float jump; uniform float opac;
+in vec2 v; out vec4 o; uniform sampler2D c0,c1,dz; uniform vec2 R; uniform float ss; uniform vec2 nf; uniform float foc; uniform vec3 eye; uniform mat3 cam; uniform vec3 inkc; uniform vec4 hz; uniform vec3 hzc,hzc2; uniform vec3 low; uniform vec3 lowc; uniform float lw; uniform float ecl; uniform vec3 ea,eb; uniform float jump; uniform float opac; uniform float cut;
 float Z(vec2 u){ float z=texture(dz,u).r*2.-1.; return 2.*nf.x*nf.y/(nf.y+nf.x-z*(nf.y-nf.x)); }
 vec3 un(vec2 e){ vec3 n=vec3(e,1.-abs(e.x)-abs(e.y)); if(n.z<0.) n.xy=(1.-abs(n.yx))*sign(n.xy+1e-6); return normalize(n); }
 void main(){ vec2 px=1./R; vec4 a=texture(c0,v); vec4 b=texture(c1,v); float z=Z(v); bool on=a.a>.5; float cr=0.,ol=0.; vec3 n=un(b.xy); float zm=on?z:1e9; float cov=a.a;
+ // cut paper: what stands far in front drops a soft shadow down to the right, and shows a thin rim of old paper
+ float shd=0.,rm=0.,ri=0.; float z0=on?z:1e9; if(cut>0.){
+  for(int i=0;i<14;i++){ float r=sqrt((float(i)+.5)/14.)*6.5,t=float(i)*2.39996; ivec2 q=ivec2(v*R+(vec2(-6.,8.5)+r*vec2(cos(t),sin(t)))*ss); if(texelFetch(c0,q,0).a>.5){ float z3=Z((vec2(q)+.5)/R); if(z3<z0*.90-1.) shd+=(1.-.85*clamp((z3-hz.x)/(hz.y-hz.x),0.,1.)*hz.z)/14.; } }
+  shd=smoothstep(.0,1.,shd)*.46*cut;
+  if(on) for(int i=0;i<8;i++){ float t=float(i)*.785398; vec2 k=vec2(cos(t),sin(t)); for(int j=0;j<2;j++){ ivec2 q=ivec2(v*R+k*(j==0?2.3:3.7)*ss); bool f=texelFetch(c0,q,0).a<.5||Z((vec2(q)+.5)/R)>z*1.10+1.; if(f){ if(j==0) rm=1.; else ri=1.; } } } }
  float r1=.62*lw*ss,r2=1.35*lw*ss; 
  for(int i=0;i<8;i++){ float t=float(i)*.785398; vec2 k=vec2(cos(t),sin(t)); vec2 u1=v+k*r1*px; vec4 q=texelFetch(c1,ivec2(u1*R),0); float al=texelFetch(c0,ivec2(u1*R),0).a; 
    if(on&&al>.5&&b.w>=0.&&q.w>=0.){ float fd=min(b.w,q.w); cr+=fd*(abs(q.z-b.z)>.0004?1.:smoothstep(.93,.80,dot(un(q.xy),n))); }
    vec2 u2=v+k*r2*px; float a2=texelFetch(c0,ivec2(u2*R),0).a; float z2=Z((floor(u2*R)+.5)/R); float w2=texelFetch(c1,ivec2(u2*R),0).w; bool cl=(a2>.5&&(!on||z2<z))?w2<0.:b.w<0.; if(a2>.5) zm=min(zm,z2); if(cl) ol+=0.; else if(on!=(a2>.5)) ol+=1.; else if(on&&abs(z2-z)>jump+z*.004) ol+=max(.0,min(1.,abs(z2-z)/jump-.6)); cov+=a2; }
- if(!on&&ol<.5){ o=vec4(0); return; }
- float ink=clamp(max(cr*.42,ol*.42),0.,1.); vec3 c=a.a>.5?a.rgb:inkc; c=mix(c,inkc,ink*.94); float zz=min(z,zm); if(on) zz=z;
+ if(!on&&ol<.5||(!on&&cut>0.)){ o=vec4(vec3(.16,.07,.05)*shd,shd)*opac; return; }
+ float ink=clamp(max(cr*.42,ol*.42),0.,1.); vec3 c=a.a>.5?a.rgb:inkc; float rw=cut*(b.w<0.?1.:b.w)*(on?1.:0.); if(b.w>=0.) ink=mix(ink,max(cr*.42*(1.-rm),max(ri-rm,0.)*.75),rw); c=mix(c,inkc,clamp(ink,0.,1.)*.94); c=mix(c,vec3(.80,.67,.46),rm*rw*.72); c*=1.-shd; float zz=min(z,zm); if(on) zz=z;
  vec3 ray=cam*vec3((v*2.-1.)*R/ss/foc*.5,1.); vec3 w=eye+ray*zz; float h=clamp((zz-hz.x)/(hz.y-hz.x),0.,1.); h=hz.z*h+hz.w; vec3 hc=mix(hzc,hzc2,smoothstep(-.7,.8,v.y*2.-1.)); c=mix(c,hc,h); float lo=smoothstep(low.x,low.y,(w.y-eye.y)*60./zz)*low.z; c=mix(c,lowc,lo);
  if(ecl>0.){ float l=dot(c,vec3(.3,.55,.15)); c=mix(c,mix(ea,eb,smoothstep(0.,.9,l)),ecl); }
  float al=on?1.:clamp(ol*.45,0.,1.); o=vec4(c,1.)*al*opac; }'''
@@ -156,7 +161,7 @@ in vec2 v; out vec4 o; uniform sampler2D a; void main(){ o=texture(a,v); }'''); 
         for i,f in enumerate(files):
             im=Image.open(f).convert('RGBA'); w,h=im.size; k=min(1.6,(N-8)/max(w,h)); im=im.resize((int(w*k),int(h*k)),Image.LANCZOS); a=np.zeros((N,N,4),'u1'); q=np.asarray(im); a[:q.shape[0],:q.shape[1]]=q; L.append(a); s.casp[i]=(q.shape[1]/N,q.shape[0]/N)
         t=g.texture_array((N,N,len(L)),4,np.stack(L).tobytes()); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; s.ctex=t
-    def draw(s,cam,items,pal,cl=None,cpal=None,light=(-.5,.6,-.62),sun=(0,0,3000),bounds=((0,0,0),20.),haze=(0,1,0,0),hazec=((1,.5,.2),(1,.5,.2)),low=(-1e9,-1e9,0),lowc=(1,.6,.3),ink=(.03,.025,.045),lw=1.,ksun=.35,kkey=.62,amb=.17,hatch=1.,ornk=1.,ecl=0.,ea=(.1,.2,.3),eb=(.7,.75,.8),jump=.5,shadow=True,opacity=1.,acc=(0,1)):
+    def draw(s,cam,items,pal,cl=None,cpal=None,light=(-.5,.6,-.62),sun=(0,0,3000),bounds=((0,0,0),20.),haze=(0,1,0,0),hazec=((1,.5,.2),(1,.5,.2)),low=(-1e9,-1e9,0),lowc=(1,.6,.3),ink=(.03,.025,.045),lw=1.,ksun=.35,kkey=.62,amb=.17,hatch=1.,ornk=1.,ecl=0.,ea=(.1,.2,.3),eb=(.7,.75,.8),jump=.5,cut=0.,shadow=True,opacity=1.,acc=(0,1)):
         """items: [(vao from upload, bones (n,4,4))]. Draws and composites onto the current layer."""
         g=s.g; S=s.S; g.disable(moderngl.BLEND); g.enable(moderngl.DEPTH_TEST); L=np.array(light,float); L/=np.linalg.norm(L); B=[]
         for it,bo in items: a=np.tile(np.eye(4,dtype='f4'),(48,1,1)); a[:len(bo)]=bo; B.append(a.transpose(0,2,1).tobytes())
@@ -179,6 +184,6 @@ in vec2 v; out vec4 o; uniform sampler2D a; void main(){ o=texture(a,v); }'''); 
             s.af.use(); g.blend_func=(moderngl.ONE,moderngl.ONE)
             if k_==0: s.af.clear(0,0,0,0)
         p=s.pr; s.t0.use(4); s.t1.use(5); s.td.use(6)
-        for k,v in dict(c0=4,c1=5,dz=6,R=(float(S.RW),float(S.RH)),ss=float(S.ss),nf=(2.,4000.),foc=cam.foc,eye=tuple(cam.eye),cam=tuple(cam.R.T.ravel()),inkc=tuple(ink),hz=tuple(haze),hzc=tuple(hazec[0]),hzc2=tuple(hazec[1]),low=tuple(low),lowc=tuple(lowc),lw=lw,ecl=ecl,ea=tuple(ea),eb=tuple(eb),jump=jump,opac=opacity/n_).items(): u(p,k,v)
+        for k,v in dict(c0=4,c1=5,dz=6,R=(float(S.RW),float(S.RH)),ss=float(S.ss),nf=(2.,4000.),foc=cam.foc,eye=tuple(cam.eye),cam=tuple(cam.R.T.ravel()),inkc=tuple(ink),hz=tuple(haze),hzc=tuple(hazec[0]),hzc2=tuple(hazec[1]),low=tuple(low),lowc=tuple(lowc),lw=lw,ecl=ecl,ea=tuple(ea),eb=tuple(eb),jump=jump,cut=cut,opac=opacity/n_).items(): u(p,k,v)
         s.vr.render(moderngl.TRIANGLE_STRIP)
         if n_>1 and k_==n_-1: g.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA); S._cur.use(); s.at.use(4); s.pb['a']=4; s.vb.render(moderngl.TRIANGLE_STRIP)

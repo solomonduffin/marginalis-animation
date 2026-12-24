@@ -29,6 +29,7 @@ def live(S,t,C):
     S.mg.draw(t,veil=0. if REAL or S.X else 1.)
 def draw(S,t):
     sm,pr=PT.sm,PT.pr
+    S.T=(S.X.DUR if S.X else 30.)+t          # the shaders (rays of the pinhole, glints of the gold) go on from the end of scene 18 without a jump
     if t<PT.T3N:
         P=PT.flat19(t); C=cam2(S,P)
         with S.group(keep=True) as g: live(S,t,C)

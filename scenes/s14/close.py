@@ -2,6 +2,7 @@
 The giant is drawn like the rest of the scene (ink3d, smooth 24), the Fool and his tower are paper on 8 poses a second."""
 from kit import *
 from kit.motion import dangle
+from kit.puppet import mat
 import numpy as np, math, skia
 from ink3d import *
 from gods import pose,spire,ledge,town,STONE,TEAL,RUST,GOLD,DARK,BLACK,BONE,EYE
@@ -44,7 +45,7 @@ def handpose(W,curl,thumb,fan=1.):
         a=curl[i]; M=W@T(x,-1.17,-.01)@Rz((x*26+2)*fan)@Rx(a[0]); B[K0+1+3*i]=M; M=M@T(0,-Ls[0],0)@Rx(a[1]); B[K0+2+3*i]=M; B[K0+3+3*i]=M@T(0,-Ls[1],0)@Rx(a[2])
     M=W@T(.44,-.34,-.06)@Rz(thumb[0])@Rx(thumb[1]); B[K0+13]=M; B[K0+14]=M@T(0,-.46,0)@Rx(thumb[2]); return B
 def setup(S):
-    d=S.pp; d['tw']=S.tex('assets/cut/s09/tower.png')
+    d=S.pp; d['tw']=S.tex('assets/cut/s09/tower.png'); d['div']=[S.tex('assets/cut/s14/divider/'+n+'.png') for n in('legA','legB','joint')]
 def models(S,at,U): S.d['hand']=U(hand(at))
 # ---- times
 A0=CUT0; ARR=A0+1.5                                         # the hand has arrived
@@ -54,22 +55,23 @@ Z=8.; HS=2.45                                                # distance and size
 def giant(S,cam,t,ks,sm,headto):
     d=S.d; u=t-A0
     # ---- the hand
-    come=sm(t,A0-.5,ARR+.1); go=sm(t,13.55,15.0); shut=sm(t,13.3,14.3)
+    come=sm(t,A0-.5,ARR+.1); go=sm(t,13.7,15.1); shut=sm(t,13.5,14.45)
     beck=math.sin(math.pi*min(1,max(0,(t-10.25)/.75)))**2                                 # once, softly: come
-    tipx,tipy=ks(t,[(A0-.5,(620,430)),(ARR+.1,(-190,-4)),(13.5,(-190,-4)),(15.1,(760,640))]); tipx+=6*math.sin(t*1.1); tipy+=5*math.sin(t*.9+1)
-    roll=float(ks(t,[(A0-.5,-75.),(ARR-.1,0.),(13.7,0.),(14.9,-60.)])); dr=uni(np.array([-1.,.23+.05*(1-come),-.12])); n=uni(np.array([.12,.62,-.78]))
+    tipx,tipy=ks(t,[(A0-.5,(620,430)),(ARR+.1,(-190,-4)),(13.65,(-190,-4)),(15.2,(760,640))]); tipx+=6*math.sin(t*1.1); tipy+=5*math.sin(t*.9+1)
+    roll=float(ks(t,[(A0-.5,-75.),(ARR-.1,0.),(13.85,0.),(15.0,-60.)])); dr=uni(np.array([-1.,.23+.05*(1-come),-.12])); n=uni(np.array([.12,.62,-.78]))
     R=aim_(dr,n)@Ry(roll)
     base=np.array([[2,7,4],[13,22,16],[17,26,20],[24,32,24]],float); shutc=np.array([[30,44,30],[42,56,36],[48,60,40],[54,62,44]],float); half=np.array([[20,24,18],[34,40,26],[44,50,32],[52,56,38]],float)
     c=base*come+half*(1-come); c=c+(shutc-c)*shut; c=c+beck*np.array([[4,12,12],[12,24,20],[14,28,22],[16,28,22]]); th=np.array([34.,12.,14.])*(1-shut)+np.array([4.,46.,40.])*shut
     B=handpose(R@Sc(HS),c,th); tip=(B[K0+3]@np.array([0,-.30-.05,-.05,1.]))[:3]; W=cam.unproj(tipx,tipy,Z)-tip; B=T(*W)@B
     d['h']=B
     # ---- the face above
-    s=2.45; root=np.array([5.0+.12*math.sin(t*.4),-12.9+.35*math.sin(t*.55),22.5]); RT=T(*root)@Ry(8)@Sc(s); tilt=float(ks(t,[(A0+.6,2.),(A0+1.9,-7.),(12.9,-7.),(14.2,5.)])); chest=T(0,-3.4,0)@Rx(-10)
+    sigh=float(ks(t,[(13.3,0.),(13.8,.55),(14.45,-1.)]))
+    s=2.45; root=np.array([5.0+.12*math.sin(t*.4),-12.9+.35*math.sin(t*.55)+.62*sigh,22.5]); RT=T(*root)@Ry(8)@Sc(s); tilt=float(ks(t,[(A0+.6,2.),(A0+1.9,-7.),(12.9,-7.),(14.2,5.)])); chest=T(0,-3.4,0)@Rx(-10)
     fw=uni(np.array([-.36,-.13,-1.])); H=headto(RT,chest,fw,tilt)
-    lid=float(keys(t,[(0,.10),(9.55,.10),(9.68,1.),(9.76,1.),(9.95,.12),(13.05,.12),(13.4,.34),(13.62,1.),(13.92,1.),(14.35,.45),(21,.45)])); hope=float(ks(t,[(9.7,0.),(10.5,1.),(13.2,1.),(13.7,0.)])); sad=float(ks(t,[(13.2,0.),(13.9,1.)]))
+    lid=float(keys(t,[(0,.10),(9.55,.10),(9.68,1.),(9.76,1.),(9.95,.12),(13.2,.12),(13.5,.34),(13.74,1.),(14.08,1.),(14.42,.45),(21,.45)])); hope=float(ks(t,[(9.7,0.),(10.5,1.),(13.2,1.),(13.75,0.)])); sad=float(ks(t,[(13.3,0.),(13.95,1.)]))
     lk=np.array(ks(t,[(9.,(-.10,-.05)),(9.6,(-.15,-.08)),(11.9,(-.15,-.08)),(12.3,(-.12,-.13)),(13.3,(-.15,-.08)),(14.3,(-.06,-.14))]))
     d['g']=pose(RT,chest=chest,headM=T(0,3.4,0)@H,lid=lid,brow=(5*hope+13*sad,-5*hope-13*sad),browup=.10*hope+.05*sad,look=tuple(lk),wheel=0.,arms=[dict(to=(-6,-3,2),pole=(-1,-.5,0)),dict(to=(6,-3,2),pole=(1,-.5,0))])
-    d['pad']=[B[K0+3]@np.array([.30*.215*math.cos(a)*1.55,-.30*.52+.30*.215*math.sin(a)*1.55,-.235*.9*.475-.012,1.]) for a in np.linspace(0,2*math.pi,49)]
+    d['sigh']=sigh; d['pad']=[B[K0+3]@np.array([.30*.215*math.cos(a)*1.55,-.30*.52+.30*.215*math.sin(a)*1.55,-.235*.9*.475-.012,1.]) for a in np.linspace(0,2*math.pi,49)]
     return B
 def uni(v): v=np.asarray(v,float); return v/max(np.linalg.norm(v),1e-9)
 def aim_(d,n):
@@ -81,28 +83,30 @@ def draw(S,t,SKY,PAL,CPAL,ks,sm,headto):
     d=S.d; I=d['I']; k=1.+.05*sm(t,CUT0-1.5,CUT1+1.); cam=Cam((0,0,0),foc=FOC*k); q=S.pp; p=step(t)
     S.shader(SKY,dict(T=t*1.,sr=.86,ecl=0.,warm=.25,calm=0.,off=(-.80,.17)))
     giant(S,cam,t,ks,sm,headto)
-    cl=np.array(BACK,'f4'); cl[:,0]+=np.array([.10,-.12,-.10,.12])*(t-11); hz=(17.,60.,.34,.10)
-    kw=dict(light=(-.62,.55,-.56),sun=(-40,8,300),hazec=((1.,.70,.32),(.95,.50,.22)),low=(-15,-28,.5),lowc=(1.,.74,.40),lw=1.)
+    cl=np.array(BACK,'f4'); cl[:,0]+=np.array([.10,-.12,-.10,.12])*(t-11)-.55*sm(t,13.85,14.7); hz=(17.,60.,.34,.10)
+    kw=dict(light=(-.62,.55,-.56),sun=(-40,8,300),hazec=((1.,.70,.32),(.95,.50,.22)),low=(-15,-28,.5),lowc=(1.,.74,.40),lw=.85,ink=(.150,.072,.048),cut=1.)
     I.nocast=set(); I.draw(cam,[(d['look'],d['g'])],PAL,cl=cl,cpal=CPAL,bounds=((5.,-1.,22.),14.),haze=hz,**kw)
     # ---- paper: the tower
     S.camera(0,0,0,k); S.light=(-1.6,-2.); lum=(1.06,.98,.86); shake=0.
     if 9.35<=p<9.75: shake=(1 if int(round(p*8))%2 else -1)*.5
     S.sprite(q['tw'],FX,FY,scale=TS,anchor=(.5,267/2148),rot=1.4+shake,tint=lum,sat=.95,shadow=.45,shadow_off=(-10,8),shadow_blur=22,rim=.25)
     # ---- the hand in front of the wall, then the Fool in front of the hand
-    fc=np.array(FRONT,'f4'); fc[:,0]+=np.array([.05,-.05,.06,-.05,.04])*(t-11)
+    fc=np.array(FRONT,'f4'); fc[:,0]+=np.array([.05,-.05,.06,-.05,.04])*(t-11)-.30*sm(t,13.85,14.7)
     lim=lambda u:min(CUT1-1e-4,max(CUT0,u)); H=lambda u:(giant(S,cam,lim(u),ks,sm,headto),d['h'])[1]; a_,b_=H(t-1/96),H(t+1/96); v=max(np.hypot(*np.subtract(cam.proj((a_[q_]@np.array([0,-.3,0,1.]))[:3])[:2],cam.proj((b_[q_]@np.array([0,-.3,0,1.]))[:3])[:2])) for q_ in(K0,K0+3,K0+9,K0+14)); n=min(10,1+int(v/2.4))
-    for i in range(n): I.draw(cam,[(d['hand'],H(t+((i+.5)/n-.5)/48))],PAL,acc=(i,n),cl=fc,cpal=CPAL,bounds=((2.2,-.6,8.),5.),haze=(0,1,0,0),**{**kw,'low':(-1e9,-1e9,0),'lw':1.15})
-    H(t); ring(S,cam,t); fool(S,q,t,p,lum)
-    S.post.update(bloom=.30,paper=.30,vig=.34,grain=.018,sharpen=.10)
-def ring(S,cam,t):
-    """he puts a circle round it: the thin gold ring, drawn on the fingertip while the Compass swings"""
-    u=min(1.,max(0.,(step(t)-12.25)/.75)); o=1-min(1.,max(0.,(t-13.7)/.5))
-    if u<=0 or o<=0: return
-    P=[scr(cam,x[:3]) for x in S.d['pad']]; n=max(2,int(len(P)*u)); S.camera(0,0,0,1.)
-    def f(c):
-        b=skia.PathBuilder() if hasattr(skia,'PathBuilder') else skia.Path(); b.moveTo(*P[0]); [b.lineTo(*x) for x in P[1:n]]; pa=b.detach() if hasattr(b,'detach') else b
-        c.drawPath(pa,skia.Paint(Color=skia.Color(255,196,64),Style=skia.Paint.kStroke_Style,StrokeWidth=4,AntiAlias=True,StrokeCap=skia.Paint.kRound_Cap))
-    S.draw2d(f,emit=.55,opacity=o)
+    for i in range(n): I.draw(cam,[(d['hand'],H(t+((i+.5)/n-.5)/48))],PAL,acc=(i,n),cl=fc,cpal=CPAL,bounds=((2.2,-.6,8.),5.),haze=(0,1,0,0),**{**kw,'low':(-1e9,-1e9,0),'lw':.95})
+    H(t); fool(S,q,t,p,lum)
+    S.post.update(bloom=.30,paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017),vig=.34,grain=.018,sharpen=.10)
+# ---- the Compass that will not open wide enough: (film pose, opening in degrees, where the first point stands, slope of the finger, how far down the leg he holds it)
+LEG=2670*.4415*FH/3130; P0=(-193.,2.)
+TRY={3.625:(44,P0,8,.16),3.875:(64,P0,8,.22),4.0:(80,P0,8,.30),4.25:(104,P0,8,.40),4.375:(134,P0,8,.46),4.5:(138,P0,8,.46)}
+def legs(k):
+    """joint, and the two points, for one try: the first point stays on the tip of the finger, the second looks for the end of it"""
+    op,(ax,ay),sl,g=TRY[k]; h=math.radians(op/2); s=2*LEG*math.sin(h); a=math.radians(sl); u=np.array([math.cos(a),math.sin(a)]); v=np.array([math.sin(a),-math.cos(a)]); A=np.array([ax,ay]); J=A+u*s/2+v*LEG*math.cos(h); return J,A,A+u*s,J+(A-J)*g
+def leg_sprite(S,img,J,tip,pv,tp,**k):
+    s=FH/3130; a=math.degrees(math.atan2(tip[1]-J[1],tip[0]-J[0])-math.atan2(tp[1]-pv[1],tp[0]-pv[0])); S.sprite_m(img,mat(J[0],J[1],a,s,s,pv[0],pv[1]),**k)
+def divider(S,J,A,B,lum):
+    K=.4415; fx=dict(tint=tuple(1.12*x for x in lum),shadow=.38,shadow_off=(-4,6),shadow_blur=6,rim=.3); a,b,c=S.pp['div']
+    leg_sprite(S,a,J,A,(871*K,52*K),(8*K,2579*K),**fx); leg_sprite(S,b,J,B,(78*K,-52*K),(943*K,2454*K),**fx); s=FH/3130; S.sprite_m(c,mat(J[0],J[1],0,s,s,144*K,129*K),**fx)
 # ---- the Fool, pose by pose (native angles: he faces left; 'f' 1 = turned to the hand with his open hand towards it, 0 = turned so that the Compass is towards it)
 def P_(x,f,face,swap=None,dy=0,**po): return dict(x=x,f=f,face=face,swap=swap or {},dy=dy,po=po)
 CLUTCH=dict(torso=14,head=-5,crest=-22,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134)     # behind the Compass, held up like a fence
@@ -115,22 +119,38 @@ KEY=[(0.000,P_(-520,1,'shock',torso=7,head=12,crest=18,armL=70,foreLo=70,armR=-3
      (2.375,P_(-418,1,'happy',torso=-11,head=8,crest=-12,armL=66,foreLo=22,armR=-10,foreR=-12,h_compass=8,legL=22,shinL=-12,legR=-22,shinR=8)),      # his open hand, almost there
      (3.000,P_(-422,1,'curious',{'eyes':'right'},torso=-7,head=-2,crest=-4,armL=54,foreLo=34,armR=-56,foreR=-46,h_compass=44,legL=20,shinL=-12,legR=-20,shinR=8)),   # but the other hand holds the Compass
      (3.375,P_(-372,0,'curious',torso=3,head=3,crest=6,armR=-96,foreR=-22,h_compass=96,armL=22,foreL=14,legL=14,legR=-18,shinR=10)),        # he turns: the Compass goes where the hand was going
-     (3.625,P_(-256,0,'concentrate',torso=8,head=10,crest=10,armR=-120,foreR=-4,h_compass=102,armL=32,foreL=24,legL=16,legR=-22,shinR=12)),
-     (3.875,P_(-280,0,'concentrate',torso=9,head=13,crest=2,armR=-97,foreR=0,h_compass=50,armL=34,foreL=22,legL=16,legR=-22,shinR=12)),
-     (4.125,P_(-240,0,'concentrate',torso=11,head=10,crest=10,armR=-118,foreR=-2,h_compass=94,armL=30,foreL=26,legL=16,legR=-22,shinR=12)),
-     (4.375,P_(-316,0,'worry',{'eyes':'wide'},torso=2,head=-8,crest=16,armR=-98,foreR=-20,h_compass=52,armL=20,foreL=16,legL=12,legR=-14,shinR=8)),                          # measured: it has no end
-     (4.500,P_(-352,1,'shock',{'eyes':'up'},torso=4,head=16,crest=24,armL=62,foreLo=78,armR=-18,foreR=40,h_compass=-30,legL=10,shinL=-8,legR=-16,shinR=10)),          # and then he sees how big it is
-     (4.750,P_(-452,1,'shock',torso=12,head=8,crest=30,armL=84,foreLo=74,armR=4,foreR=74,h_compass=-60,legL=50,shinL=-74,legR=12,shinR=-56)),                              # back, back
-     (4.875,P_(-545,1,'worry',**CLUTCH)),                                                                                                                       # small, with the Compass held tight in both hands
-     (5.500,P_(-549,1,'worry',{'eyes':'closed'},**{**CLUTCH,'head':-13,'torso':15})),
-     (5.625,P_(-549,1,'worry',**{**CLUTCH,'head':-5,'torso':15}))]
+     (3.625,P_(0,0,'concentrate',torso=8,head=10,crest=10,foreR=0,armL=32,foreL=24,legL=16,legR=-22,shinR=12)),                             # one point on the tip of the finger, the other ...
+     (3.875,P_(0,0,'concentrate',torso=9,head=12,crest=4,foreR=0,armL=40,foreL=22,legL=16,legR=-22,shinR=12)),                              # not enough. Wider
+     (4.000,P_(0,0,'concentrate',torso=11,head=13,crest=10,foreR=0,armL=46,foreL=26,legL=18,legR=-24,shinR=12)),                          # as wide as its arc goes: not enough
+     (4.250,P_(0,0,'worry',{'mouth':'tongue'},torso=15,head=9,crest=-6,foreR=0,armL=60,foreL=16,legL=22,legR=-28,shinR=10)),               # again, with all his strength
+     (4.375,P_(0,0,'worry',{'mouth':'wobble','eyes':'wide'},torso=18,head=7,crest=-14,foreR=0,armL=74,foreL=10,legL=26,legR=-32,shinR=8)),
+     (4.625,P_(-330,0,'shock',{'eyes':'tiny'},torso=-8,head=-10,crest=30,armR=-128,foreR=-20,armL=86,foreL=-30,legL=8,legR=-20,shinR=14)),      # it snaps shut, he with it
+     (4.875,P_(-455,1,'shock',{'eyes':'up'},torso=12,head=12,crest=30,armL=84,foreLo=74,armR=4,foreR=74,h_compass=-60,legL=50,shinL=-74,legR=12,shinR=-56)),   # back, back: he sees how big it is
+     (5.000,P_(-545,1,'worry',**CLUTCH)),                                                                                                                       # small, behind his Compass
+     (5.500,P_(-549,1,'worry',{'eyes':'closed'},**{**CLUTCH,'head':-13,'torso':17,'tasL':34,'tasR':30,'earL':14,'earR':16,'crest':-34})),       # the giant sighs, and he feels it
+     (5.750,P_(-549,1,'sad',**{**CLUTCH,'head':-9,'torso':15,'tasL':14,'tasR':12}))]
+_FIT={}
+def fit(F,po,g,flip=False):
+    """turn his arm and move his feet so that the fist is at g: the hand must really hold the Compass"""
+    best=None
+    for a in range(-165,-40,3):
+        M=F.solve(0.,FY+36*TS,FH,{**po,'armR':a},flip,0,1.,0.,3,0.); lo=max(F.point(M,s,150,1185)[1] for s in('shinL','shinR')); fx,fy=F.point(M,'foreR',172,184); e=abs(fy+FY+36*TS-lo-g[1])
+        if best is None or e<best[0]: best=(e,a,g[0]-fx)
+    return best[1],best[2]
 def fool(S,d,t,p,lum):
-    u=p-step(CUT0); K=[k for k in KEY if k[0]<=u+1e-6][-1][1]; n=int(round(p*8)); po=dict(K['po']); w=.6*math.sin(n*1.7); trem=1. if 4.9<=u or u<1. else 0.
-    po=add(po,dict(head=w+trem*(1.6 if n%2 else -1.6),torso=.5*w),dangle(p,.55 if not trem else .9)); f=bool(K['f']); po['h_compass']=(po['h_compass'],0,0,1.3,1.3); show=('compass','crown')+(('openL',) if f else ())
+    u=p-step(CUT0); key=[k for k in KEY if k[0]<=u+1e-6][-1]; K=key[1]; n=int(round(p*8)); po=dict(K['po']); w=.6*math.sin(n*1.7); trem=1. if 4.9<=u or u<1. or 4.2<=u<4.6 else 0.; F=d['fool']; f=bool(K['f']); T_=[k for k in TRY if k<=u+1e-6]; T_=T_[-1] if T_ and u<4.6 else None; x=K['x']
+    po=add(po,dict(head=w+trem*(1.6 if n%2 else -1.6),torso=.5*w*(T_ is None)),{k:v for k,v in dangle(p,.55 if not trem else .9).items() if not (u>=5.4 and k in('tasL','tasR'))}); show=('crown',)+(('openL',) if f else ())
+    if not 3.6<=u<4.8: show+=('compass',); po['h_compass']=(po['h_compass'],0,0,1.3,1.3)
     if not f: h=po['head']; h=h if isinstance(h,tuple) else (h,0,0); po['head']=(h[0],h[1],h[2],-1,1)                  # body turned, face still towards the hand
-    x=K['x']; y=FY+33*TS+K['dy']; H=FH
-    F=d['fool']; M=F.solve(x,y,H,po,f,0,1.,.5,3,t); lo=max(F.point(M,s,150,1185)[1] for s in('shinL','shinR'))                # stand on the lower foot, whatever the knees do
-    y+=FY+36*TS-lo; S.d['fist']=F.point(M,'foreR',172,184)
+    if T_ is not None:
+        J,A,B,g=legs(T_)
+        if T_ not in _FIT: _FIT[T_]=fit(F,{k:v for k,v in po.items() if not k.startswith(('tas','ear','crest'))},g)
+        po['armR'],x=_FIT[T_]
+        if T_>=4.3: B=B+np.array([0,2.5 if n%2 else -2.5])
+        divider(S,J,A,B,lum)
+    y=FY+36*TS+K['dy']; H=FH; M=F.solve(x,y,H,po,f,0,1.,.5,3,t); lo=max(F.point(M,s,150,1185)[1] for s in('shinL','shinR'))                # stand on the lower foot, whatever the knees do
+    y+=FY+36*TS-lo; M=F.solve(x,y,H,po,f,0,1.,.5,3,t)
+    if 4.6<=u<4.8: g=np.array(F.point(M,'foreR',172,184)); e=np.array([.45,-.89]); q=np.array([.89,.45]); J=g-e*LEG*.14; divider(S,J,J+e*LEG-q*9,J+e*LEG+q*9,lum)          # shut
     foot=[F.point(M,s,150,1150) for s in('shinL','shinR')]; mx=(foot[0][0]+foot[1][0])/2; ww=abs(foot[0][0]-foot[1][0])/2+34
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(mx-ww-14,FY+36*TS-11,2*ww,20),skia.Paint(Color=skia.Color(40,14,12,150),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,6))),key=('blob',round(mx),round(ww)))
-    F.draw(x,y,H,t=t,pose=po,face=K['face'],swap=K['swap'],show=show,flip=f,seed=3,tint=lum,shadow=.14,shadow_off=(-4,5),shadow_blur=7,rim=.3,jitter=.5)
+    F.draw(x,y,H,t=t,pose=po,face=K['face'],swap=K['swap'],show=show,flip=f,seed=3,tint=lum,shadow=.14,shadow_off=(-4,5),shadow_blur=7,rim=.42,jitter=.5)

@@ -10,7 +10,9 @@ DUR=21.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
 PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('000000','000000','000000','000000','000000')]*3+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5)]
-CPAL=[hx('ffe9b4','f9bd62','dd7a30','3a1a20'),hx('f6a94c','d9672a','9c3420','2a1018'),hx('9fc0a8','4c8f8a','1f5558','0b1a22'),hx('ffeec4','ffd48a','ee9e48','4a2420')]
+CPAL=[hx('ffe9b4','f9bd62','dd7a30','4a2a20'),hx('f6a94c','d9672a','9c3420','43201a'),hx('9fc0a8','4c8f8a','1f5558','32291f'),hx('ffeec4','ffd48a','ee9e48','5a3426')]
+BROWN=(.150,.072,.048)                                     # the ink of this print: dark brown, not black
+FADE=dict(paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017))        # old paper: the same grain as the painted scenes, colours a little faded
 SKY=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky.glsl')).read()
 sm=lambda t,a,b:(lambda u:u*u*u*(u*(u*6-15)+10))(min(1.,max(0.,(t-a)/(b-a))))        # the slow ease of heavy things
 def ks(t,K):
@@ -58,7 +60,7 @@ def draw(S,t):
     for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*SHUT)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
-    S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)
+    old=1.-ecl; S.post.update(bloom=.30,paper=.30+.25*old,sat=1.-.05*old,contrast=1.-.03*old,lift=tuple(x*old for x in FADE['lift']),vig=.30,grain=.018,sharpen=.10)
 def world(S,t):
     """everything that is built, at one moment: camera, models with their joints, clouds, light"""
     d=S.d; I=d['I']; cam=camera(t); ecl=sm(t,17.2,20.3); rt=t; t=tau(t)          # rt: seconds of the film, t: the old timing
@@ -86,9 +88,11 @@ def world(S,t):
     j=sm(t,8.8,11.)*(1-sm(t,14.9,17.)); c=d['cl'].copy(); c[:,0]+=d['dr']*(t-8); sw=sm(t,9.2,11.4)*(1-sm(t,15.4,17.8)); asp=I.casp if hasattr(I,'casp') else np.ones((16,2))
     # the cloud deck swells up as the giant leans through it, and gives the small tower a quiet ground
     ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
+    # one calm bank of cloud behind the Fool's tower, always: he must be found at once
+    cu=sm(t,2.4,5.0); cz=21.; w_=8.4+1.6*j; k_=2; top=1.35+2.75*j-12.*(1-cu)-9.*sm(rt,17.9,20.2); c=np.concatenate([c,np.array([(-2.85-1.75*j,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,1,.44,.20)],'f4')])
     ec2=sm(rt,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
-    return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(rt,19.6,20.8)))
+    return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=.82,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(rt,19.6,20.8)))
 def uni(v): v=np.asarray(v,float); return v/max(np.linalg.norm(v),1e-9)
 def headto(root,chest,f,roll=0.):
     """local head matrix that makes the mask face the world direction f, whatever the body does"""
@@ -103,7 +107,8 @@ def look(S,d,cam,rt,add):
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
     tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
-    f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); hd=headto(root,chest,f,tilt)
+    f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.80,-.02,-.62]),sm(t,15.0,16.5)));       # done: it turns away from him
+    hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
     tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,480)])),9.6)

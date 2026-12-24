@@ -10,3 +10,7 @@
 [queue] s11 final: waiting for gpu, 8 in line
 [queue] s11 final: waiting for gpu, 7 in line
 [queue] s11 final: waiting for gpu, 11 in line
+[queue] s11 final: waiting for gpu, 16 in line
+[queue] s11 final: waiting for gpu, 18 in line
+[queue] s11 final: waiting for gpu, 17 in line
+[queue] s11 final: waiting for gpu, 18 in line

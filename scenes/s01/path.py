@@ -109,7 +109,7 @@ T3N=6.; ZP=.35
 def _frames():
     """which 3D frame is seen when: two steps at a time while only the camera moves, one at a time while leaves and board are in the air; the speed changes slowly (broken numbers: the mix of two frames)"""
     F=[264.]; st=lambda n,v:[F.append(F[-1]+v) for _ in range(n)]; rp=lambda n,u,v:[F.append(F[-1]+u+(v-u)*(i+.5)/n) for i in range(n)]
-    st(11,2); rp(10,2,1); F[-1]=round(F[-1]); st(44,1); rp(6,1,2); F[-1]=round(F[-1]); st(1,2); rp(8,2,1); F[-1]=round(F[-1])
+    st(8,2); rp(8,2,1); F[-1]=round(F[-1]); st(56,1); st(7,2); rp(8,2,1); F[-1]=round(F[-1])          # no broken numbers while a leaf is in the air: it would be seen twice
     while F[-1]<468: F.append(F[-1]+1)
     return F
 FR=_frames()

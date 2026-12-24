@@ -171,24 +171,33 @@ def floor(S,t,p):
             if q<-1: continue
             m=.22 if q<-.5 else -.3 if q<0 else 1.12 if q<.5 else 1.
             X=c*TS; quad(X-TS/2,X+TS/2,k,k+1,abs(m) if m<0 else m,.55 if m<0 or m==.22 else 1.12 if q<.5 else 1.)
-BACK='right'; MARX=(-790,205); FEET=205
+BACK='right'; MARX=(-822,506); FEET=205
 # One silhouette for each command, struck on the beat and held hard; every one a little stiffer and prouder, until he is a ruler himself. (pose number at 8 a second, pose from acting.py)
 A=A_; HB_=A.soft(A.HEELS,torso=2,head=-9); HB_['eyes']=BACK; HN_=A.soft(A.HEELS,torso=2,head=9); HN_['eyes']=BACK
 ACT=[(7,A.CATCH),(8,A.COIL),(10,A.POINT),(11,A.soft(A.POINT,torso=3,head=1,legL=-3,legR=2)),      # 1.25 points with his whole body
  (14,A.KNEE),(15,A.STAMP),(16,A.soft(A.STAMP,torso=4,head=-9)),      # 1.875 stamps; the river jumps
  (17,A.JUDGE),      # leans back and judges it
  (20,A.FENCE),(21,A.soft(A.FENCE,torso=3,head=2,legL=-3,legR=2)),      # 2.5 the fencer
- (25,A.BATD),(26,A.BATU),(28,A.BATD2),(29,A.BATE),      # 3.125 conducts the trees
+ (25,A.BATD),(26,A.soft(A.BATD,torso=3,head=2,legL=-3,legR=2)),      # 3.125 one stroke for all the trees, held
  (30,A.FIELDS),(31,A.soft(A.FIELDS,torso=3,head=2,legL=-3,legR=2)),      # 3.75 deep, down at the fields
  (35,A.CHEST),(36,A.soft(A.CHEST,torso=5,head=-9)),      # 4.375 compass on the shoulder, chest out
  (39,A.UP),(40,A.SIGN),(41,A.soft(A.SIGN,torso=3,head=-2)),      # 5.0 a signpost
  (45,A.HEELS),(46,HB_),(48,HN_),(49,A.soft(A.HEELS,torso=2,head=-8)),      # 5.625 heels together; a glance and a small smug nod to the Marotte behind him
  (75,A.NARROW)]      # 6.25 (75 on the old clock)
 def marotte_hill(S,t,p):
-    """stands in the grass behind him, as it stood at the end of scene 5, and does not nod back"""
-    i=int(round(p*8)); f=[q for q in((0,'curious'),(15,'shock'),(18,'worry'),(25,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
-    x,y=MARX; b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else 6 if i in(10,20,30,40) else 9; k=3 if i in(15,20,25,30,40,45) else 0; ground(S,x+4,y+2,90,12,.4)
-    S.mar.draw(x,y,205,t=t,pose=dict(root=(lean+b,0,-k),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b,earR=10-4*b,crest=-14 if 49<=i<75 else 5*b),face=f,seed=12,shadow=.42,shadow_blur=8,shadow_off=(4,7))
+    """she is no paint: she stays exactly where scene 5 leaves her, same place, same size, near to us, while the world behind her is changed; and she does not nod back"""
+    i=int(round(p*8)); f=[q for q in((0,'sad'),(2,'shock'),(6,'curious'),(15,'shock'),(18,'worry'),(25,'curious'),(35,'worry'),(45,'curious'),(49,'sad'),(75,'worry'),(79,'shock')) if q[0]<=i][-1][1]
+    x,y=MARX; FX=dict(flip=True,seed=12,rim=.2,shadow=.40,shadow_blur=9,shadow_off=(5,7)); ground(S,x+6,y+3,120,14,.45)
+    if i<2: S.mar.draw(x,y,375,t=15.95+t,pose=dict(root=(4,0,0),head=-7,earL=-6,earR=6,crest=12),face='sad',**FX); return      # scene 5's own last pose
+    b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(2,3,4,5) else 6 if i in(10,20,30,40) else 7; k=6 if i in(2,15,20,25,30,40,45) else 0
+    S.mar.draw(x,y-k,375,t=t,pose=dict(root=(lean+b,0,0),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b-(14 if i in(2,3,15) else 0),earR=10-4*b+(14 if i in(2,3,15) else 0),crest=-14 if 49<=i<75 else 5*b),face=f,**FX)
+def cloth(S,r):
+    """scene 5 was only a painted cloth: from the very first frame its bar is pulled up"""
+    f=int(round(r*24)); k=f//3
+    if k>5: return
+    d=0 if f==0 else (20,66,180,380,660,980)[k]; w=(1920,1920,1990,2000,2010,2010)[k]; rot=(0,0,-.7,.9,1.5,-1.)[k]; h=w*9/16; x0=-560; y0=-540-d-(h-1080)*.5
+    S.sprite(P6+'cloth.png',x0,y0,w=w,anchor=(.5,0),rot=rot,shadow=.6 if f else 0,shadow_blur=30,shadow_off=(0,16)); a=math.radians(rot); bx,by=x0-math.sin(a)*h,y0+math.cos(a)*h
+    if f: S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=rot,shadow=.5)
 def fool_wide(S,t,p):
     x,y,h=-560,180,520; i=int(round(p*8)); d=dangle(t); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8))
     if i<4:         # exactly as scene 5 leaves him (its fool_state from 15.45 on), compass in his right hand; then a wink of preparation
@@ -219,9 +228,7 @@ def rules(S,t,p):
             if u>0: x,y,s=gp(0,k); gold(S,(-1100,y),(lerp(-1100,1100,u),y),6*s,6*s,glow=1.6,opacity=a)
     if 4.375<=t<5.375: u=front(t,4.375,5.0); a=1-ramp(t,5.0,5.375); gold(S,(-1100,-74),(lerp(-1100,1100,u),-74),6,6,glow=1.8,opacity=a)
     return out
-RISE={5:760,6:420,7:170,8:36,9:-20}
-def flatdrop(p,front):
-    i=int(round(p*8)); return (0,0,-10,14,150,430,1300)[min(6,i)] if front else (0,-8,26,150,390,760,1300)[min(6,i)]
+RISE={4:1100,5:760,6:420,7:170,8:36,9:-20}
 def wide(S,t):
     p=step(t); cx=keys(t,[(.5,-560),(1.25,-60),(1.6,0),(11.25,0)]); zm=1+.0035*max(0,S.rt-1.6); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
     med=t>=CUTM; cy=0.
@@ -238,18 +245,17 @@ def wide(S,t):
     if med: return
     # the hill he stands on
     cam()
-    if i8>=6: marotte_hill(S,t,p); tip=fool_wide(S,t,p)
+    if i8>=6: tip=fool_wide(S,t,p)
     S.sprite(P6+'hill2.png',330,142,scale=.62,anchor=(1,0),z=0,shadow=.4,shadow_blur=24,shadow_off=(10,-2))
     if t<1.7: S.sprite(P6+'hill2.png',-1094,142,scale=.62,anchor=(0,0),flip=True)
     r=np.random.RandomState(3)
-    for i in range(34):
-        x=-960+r.rand()*820; top=190+max(0,(x+400))*.75; y=top+16+r.rand()*300; S.sprite(P2+valley.FL[int(r.randint(20))]+'.png',x,y,scale=.24+.0008*(y-180),anchor=(.5,1),flip=r.rand()<.5,rot=r.uniform(-8,8))
-    if i8<6:      # the village was only painted cloth
-        d=flatdrop(p,0); r=(0,0,-.8,1.4,2.2,3.)[i8]; fw=(1920,1956)[i8] if i8<2 else 2010; fh=fw*9/32; S.sprite(P6+'flat_back.png',-560,d,w=fw,rot=r,shadow=.6,shadow_blur=30,shadow_off=(0,-14)); bx,by=-560+math.radians(r)*fh*1.01,d-fh; S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=r,shadow=.5) if i8>=2 else None
-        S.sprite(P6+'flat_tub.png',-560,flatdrop(p,1),w=1920)
-    if i8<6: tip=fool_wide(S,t,p)
-    else: ground(S,-566,FEET+2,190,16,.34); ground(S,MARX[0]+4,MARX[1]+1,60,9,.3)
-    if i8<6: S.sprite(P6+'flat_front.png',-560,flatdrop(p,1),w=1920)
+    fl=[]
+    for i in range(34): x=-960+r.rand()*820; top=190+max(0,(x+400))*.75; y=top+16+r.rand()*300; fl.append((y,x,valley.FL[int(r.randint(20))],r.rand()<.5,r.uniform(-8,8)))
+    def flowers(a,b):
+        for y,x,n,m,o in fl:
+            if a<=y<b: S.sprite(P2+n+'.png',x,y,scale=.24+.0008*(y-180),anchor=(.5,1),flip=m,rot=o)
+    if i8>=6: flowers(0,MARX[1]); ground(S,-566,FEET+2,190,16,.34); marotte_hill(S,t,p); flowers(MARX[1],2000)
+    else: flowers(0,2000); cloth(S,S.rt); tip=fool_wide(S,t,p); marotte_hill(S,t,p)      # the cloth hangs behind the two of them
     if tip2 is not None and tip is not None:
         q=S.cammat(0)[:2]; k=S.cammat(VZ)@np.array([tip2[0],tip2[1],1.]); e=np.linalg.inv(S.cammat(0))@k; gold(S,tip,e[:2],3.2,1.6,z=0,glow=1.8,opacity=.8)
 # ---------------------------------------------------------------- the parade

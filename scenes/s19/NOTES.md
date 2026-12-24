@@ -3,7 +3,7 @@
 Files: `margin.py` (Fool, Marotte, snail, pinhole, initial on their branch, and the table in the dark; also used by s18), `scene.py`, `props.py` (brush, paint, initial), `prep.py` and `wordless.py` (the pages of the book, their writing scraped off), `desk.py` (the table round the page, made from the plate), `pagebake.py` (fallback page), `both.py` (finals of s01 and s19 in one place of the GPU line), `cputest.py` (small parts of the 3D set on the CPU), `look3d.py` (look at one 3D frame). 3D set, motion and grade are shared with s01: `scenes/s01/book3d.py`, `path.py` (`flat19`, `s19`, `snail19`, `clock`), `book2d.py`.
 
 0 to 6.0 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.0 s on every frame is 3D (`out/frames3d/s19/00264.npz` to `00468.npz`) with the living page laid into it.
-The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when: two steps at a time while only the camera moves (6.0 to 6.5 and about 9 s), one at a time while leaves and board are in the air; in between the speed changes slowly and broken numbers are the mix of two frames. That won the second that the smoke needed. After 13.5 the last 3D frame stands still while smoke, ember and light go on.
+The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when: two steps at a time while only the camera moves (6.0 to 6.4 and 8.9 to 9.5), one at a time while leaves and board are in the air; where the speed changes, broken numbers are the mix of two frames. Keep broken numbers out of the time a leaf flies: it would be seen twice. That won the second that the smoke needed. After 13.54 the last 3D frame stands still while smoke, ember and light go on.
 The snail on the desk was rendered into the finished 3D frames 345 to 468 (only the part of the picture round it, on the CPU): `book3d.py s19 --patch --snail`. The frames before that change: `out/versions/s19_dir2/frames3d`.
 
 ## Sources on screen (names as in research/sources)
@@ -33,15 +33,19 @@ The snail on the desk was rendered into the finished 3D frames 345 to 468 (only 
 - 0 to 3.875 the pinhole: a very high thin tone; 3.5 to 3.875 squeezed out in three steps; then silence
 - 4.0 the Fool throws up his arm (tassels), 4.375 it sinks; 4.625 he looks at us; 5.625 he blinks
 - 6.0 the room opens: table, candle
-- 6.54, 7.08, 7.71, 8.29 a leaf turns (about 1 s each)
-- 9.2 to 10.95 the board lifts and closes, creaking, leaves settling
-- 10.96 thud, air, dust (the snail pulls in its horns, the flame ducks)
-- 11.46 and 11.92 the clasps click
-- 11.95 one horn of the snail, 12.05 the other; 12.15 to 12.55 a small step (one soft wet slide); 12.5 it looks at the candle. Nothing else moves
-- 12.85 the flame flutters; 13.125 it goes out, a breath; ember and smoke until 15.3
+- 6.54, 7.25, 7.88, 8.46 a leaf turns (about 1 s each)
+- 9.33 to 11.0 the board lifts and closes, creaking, leaves settling
+- 11.0 thud, air, dust (the snail pulls in its horns, the flame ducks)
+- 11.5 and 11.96 the clasps click
+- 12.0 one horn of the snail, 12.12 the other; 12.2 to 12.6 a small step (one soft wet slide); 12.55 it looks at the candle. Nothing else moves
+- 12.88 the flame flutters; 13.167 it goes out, a breath; ember and smoke until 15.3
 - 15.3 one small bell, in the dark; black from 15.35
 
-## State at 00:06 on Dec 24 (pause of the laptop)
-- Done: all code of s19 and s01, all 3D frames (snail 345 to 468, clasps of s01), stills checked. `scene.py` of both runs.
-- Half done: the finals. `scenes/s19/both.py` waits in the GPU line; it renders a scene only if `logs/ready_s01` / `logs/ready_s19` exists (taken away for the pause).
-- Next: put the two flags back, render both finals, compare first and last frames with s18 and s02, export `out/handover` files.
+
+## Join with s18
+Same page, same camera, same light. From its first frame s19 lets the clock of the shaders run on from the end of s18 (`S.T`), so the rays of the pinhole and the glints of the gold do not jump.
+The first and last frames as pictures: `out/handover/s19_first.png`, `out/handover/s19_last.png`.
+
+## Weak spots
+- The leaves have no motion blur; at 9.5 to 9.7 two or three frames of the rising board are a mix of two frames and look slightly double when stopped.
+- The camera leaves the Fool quickly (4.95 to 6.0).

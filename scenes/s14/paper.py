@@ -6,7 +6,7 @@ from vmoves import *
 from vmoves import _own
 from clock import tau,CUT0,CUT1
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
-TX=-196.; TH=226.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
+TX=-196.; TH=352.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):
     '''a pixel of the tower picture -> paper units, with the tower at x, leaning rot degrees'''
     a=math.radians(rot); u,v=(px-490)*TS,(py-2148)*TS; return x+u*math.cos(a)-v*math.sin(a),GY+5+u*math.sin(a)+v*math.cos(a)
@@ -32,19 +32,20 @@ G=[(-905,[('vil_green',-34,64,0,-5),('vil_redlady',12,62,0,3),('kneel_blue',52,4
 CROWD=[]; RUN=set()
 for gx,g in G:
     for n,dx_,h,fl,dy in g: CROWD.append((n,gx+dx_,h,fl,(math.sin(gx*.37+dx_*1.9)*43.7)%1.,dy))
+CROWD=[(n,x,h*1.22,f,p,d) for i,(n,x,h,f,p,d) in enumerate(CROWD) if i%4!=3]      # fewer, larger, sharp
 CROWD.sort(key=lambda c:c[5]); RUN={i for i,c in enumerate(CROWD) if not c[0].startswith(('kneel','sol','trm','wrk')) and abs(c[1]-430)<190 and i%2==0}        # these make a run for it
 def psetup(S):
     d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s09/tower.png'); d['mar']=Puppet(S,'assets/cut/fool/marotte_short'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
-    z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*230-sm(rt,17.6,20.2)*300
+    z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
 def push(t):
     """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
     t=tau(t)
     return ks(t,[(13.55,0.),(14.15,-36.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
 def tower_at(t):
-    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,1118,560); return (x-cx)*z,(y-cy)*z
+    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838,1420); return (x-cx)*z,(y-cy)*z
 BIRDS=[(np.random.default_rng(40+i).random(6)) for i in range(26)]
 def birds(S,t):
     """the birds of the shoulder towns leave when the giant bends"""
@@ -58,7 +59,7 @@ def paper(S,t,cam):
     d=S.pp; p=step(t); z,cx,cy=pcam(t); q=tau(t)
     flock(S,t)
     if 8.9<q<17.5: birds(S,q)
-    if cy<-190: return
+    if cy<-530: return
     j=sm(q,8.9,11.1)*(1-sm(q,15.1,17.3)); ecl=sm(t,17.2,20.3); S.camera(cx,cy,0,z); S.light=(-1.6,-2.); lum=1-.24*j
     def tone(x,b=1.):
         """warm light from the sun; the shadow of the god comes over them from the right"""
@@ -67,7 +68,7 @@ def paper(S,t,cam):
     S.sprite(d['turf'],-420,GY+13,w=1450,anchor=(.5,.5),tint=tone(-300,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6); S.sprite(d['turf'],760,GY+14,w=1300,flip=True,anchor=(.5,.5),tint=tone(700,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6)
     dx,rot=push(t); x=TX+dx
     if dx<-1: S.sprite(d['furrow'],x+343*TS-4,GY+7,w=-dx+9,sy=.55,anchor=(0,.5),tint=tone(TX,.75),shadow=0)          # bare earth where the tower stood
-    S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.45,shadow_off=(5,4),shadow_blur=9,rim=.25)
+    S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.5,shadow_off=(7,6),shadow_blur=11,rim=.42)
     fool(S,d,t,p,tpt(x,rot,455,305),rot,tone(TX,1.06))
     u0=(x-46+420+725)/1450; S.sprite(d['turf'],-420,GY+13+TUFT,w=1450,anchor=(.5,.5),crop=(u0,0,u0+92/1450,.42),tint=tone(TX,.92),sat=.85,shadow=0)          # the grass in front of its foot
     crowd(S,d,t,p,j,tone,x)
@@ -89,7 +90,7 @@ def fool(S,d,t,p,top,rot,tint):
     elif q<14.42: pose=dict(head=16*k,crest=-36*k,torso=9*k,armL=118+12*k,foreLo=30,armR=-112+12*k,foreR=-24,legL=26,shinL=-22,legR=-26,shinR=22,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dy=2-3.*k; dx=2.4*k; show+=('openL',)
     elif q<15.8: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=64,foreL=-20,armR=-52,foreR=10,legL=24,shinL=-24,legR=-24,shinR=24,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if q<15.3 else 'blink'; dy=4
     else: pose=add(dict(head=12,armL=40,foreL=10,armR=-30,foreR=-10,crest=-16,torso=2,legL=8,legR=-10),dangle(p,1.)); f='worry'            # looks after it, alone again with his Compass
-    d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(2,3),shadow_blur=4,jitter=.5)
+    d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(3,4),shadow_blur=5,rim=.42,jitter=.5)
 M0,M1=16.625,17.75
 def marotte(S,d,t,p,tone):
     """she is looking for him: hops along the green strip among the little people, always towards his tower"""
@@ -119,6 +120,6 @@ def crowd(S,d,t,p,j,tone,tx):
         elif o>=11.2 and i in RUN: run=-150
         if run<-60 and o>=11.2: pass
         S.sprite(S.pp['blob'],x+run,GY+5,w=h*.62,opacity=.38,anchor=(.5,.5)) if 'blob' in S.pp else None
-        P.draw(x+run,GY+6+yy,h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.15)
+        P.draw(x+run,GY+6+yy,h,t=t,pose=po,face=face,flip=bool(fl),seed=20+i,tint=tone(x),shadow=.4,shadow_off=(2,4),shadow_blur=5,rim=.22,sharp=-1.6,contrast=1.08)
     # one hat does not wait
     if o>9.6: u=min(2.,o-9.6); S.sprite(d['hats'][0],520-150*u,GY-60-80*u+56*u*u,w=25,rot=-u*165-30,tint=tone(400),shadow=.3,shadow_off=(2,4),shadow_blur=4)

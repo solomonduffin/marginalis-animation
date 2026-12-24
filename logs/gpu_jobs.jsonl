@@ -668,3 +668,6 @@
 {"at": "00:12:16", "label": "s09 final", "wait": 1036.7, "run": 59.9, "setup": 2.2}
 {"at": "00:13:05", "label": "s14 final", "wait": 1076.5, "run": 49.4, "setup": 7.1}
 {"at": "00:14:45", "label": "s05 final", "wait": 1037.1, "run": 99.7, "setup": 2.7}
+{"at": "00:16:40", "label": "s01 s19 final", "wait": 1121.1, "run": 114.3}
+{"at": "00:17:42", "label": "s06 final", "wait": 1197.6, "run": 62.0, "setup": 1.4}
+{"at": "00:17:58", "label": "s07 final", "wait": 1171.7, "run": 16.3, "setup": 3.2}

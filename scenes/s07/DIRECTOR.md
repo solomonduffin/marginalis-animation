@@ -13,3 +13,6 @@ d. The first second: the slit of light opens onto the building site. Something m
 FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
 1. The throne: his hands are oval lumps without thumb or wrist. Use the fists of the rig (assets/cut/fool/motley) with ermine cuffs. The red lap has a gap where it meets the body: overlap and shade it.
 2. JOIN 07 to 08: scene 08 now starts from your last frame (red-brown streaks). Keep it exactly and export it to out/handover/s07_last.png with every final.
+
+FROM THE DIRECTOR, 00:19, after watching your newest final.
+The Marotte's three faces before the fall are exactly what the scene needed. The hands with ermine cuffs are right. Nothing more from me.

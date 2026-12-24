@@ -15,7 +15,7 @@ Files: `scene.py` (everything on screen), `bake_dir2.py` (NEW: gripping hands, l
 - 12.10 the camera stops. The Fool: crown, red sleeves with ermine cuffs, a real hand round the Compass, the other open on his lap, gold eyes. The lap now grows out of his waist (shaded under the belly, rounded over the knees).
 - 12.62 the cock's head on the cap turns first. 12.75 he blinks. **12.875 his whole head turns to the Marotte and the eyes are human; the light of the Compass goes out.** 13.00 the halo stops.
 - 13.50 he reaches with the open hand, 13.875 he holds the Marotte, 14.0 laughs, 14.25-14.875 tenderness, cheek to cheek, eyes shut from 14.5; the camera goes in to 2.18. 14.875 his face falls.
-- **The Marotte's three faces, each about 180 px high, hood not counted:** LAUGHING 14.5 to 15.375 (it does not notice that he has changed), PUZZLED 15.375 to 16.125 (it blinks, looks at him, tilts its head one way, then the other; from 15.875 it leans in to see his eyes, brows and mouth already worried), HORRIFIED from 16.125 (looks down, then the scream from 16.25, shivering, ears up; it goes on screaming in the air until 17.25).
+- **The Marotte's three faces, hood not counted, measured on the final: laughing about 170 px, puzzled about 180, horrified about 185:** LAUGHING 14.5 to 15.375 (it does not notice that he has changed), PUZZLED 15.375 to 16.125 (it blinks, looks at him, tilts its head one way, then the other; from 15.875 it leans in to see his eyes, brows and mouth already worried), HORRIFIED from 16.125 (looks down, then the scream from 16.25, shivering, ears up; it goes on screaming in the air until 17.25).
 - **15.125 the Compass springs open with a blow of gold light**, his head snaps back to the front, gold eyes, the halo starts with a clunk. From 15.375 his arm carries the Marotte out over the edge and towards us (it gets larger). He looks straight ahead the whole time.
 - **16.375 the hand opens** (open palm). The Marotte stands there for two poses with nothing to hold it. **16.625 it drops.**
 - 16.70-19.0 the fall, past everything again in reverse, faster than before (2.3 s in place of 3.1). 18.36-18.76 the red-brown streaks take over, once; after 18.76 nothing else.
@@ -42,6 +42,12 @@ babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchron
 - `edge=.85` on all single cut-out people, birds, tools and loads; not on walls, boards, ropes, clouds, landscape.
 
 ## Weak spots
+- **The horror is short before the hand opens: 2 poses (16.125, 16.25), 4 before the drop (16.625).** It goes on in the air until 17.25. The director asked for at least 6 poses for a feeling; the 19 s and the fall leave no more room unless the tenderness gets shorter.
+- The laughing face is slightly under the 180 px asked for (about 170).
+- The hands are not the motley fists the director named (they are the same oval lump), see Decisions.
+- Three of the carriers' five kinds wear the same green coat (one drawing with other hats and loads).
+- The carriers no longer walk in step, so the old joke of the lockstep is gone.
+- The fall is 2.3 s (was 3.1): the storeys going backwards are harder to read.
 - His head turns in one pose, as a mirrored picture: the point of the hood jumps from right to left with it. It reads as a turn because the cock's head goes first and he blinks.
 - The Compass is held by its legs, so the brass arc stands out to the left like a hook.
 - Both hands are one drawing. In his left fist a painted patch closes the gap; at full size its line is a little smoother than the rest.
