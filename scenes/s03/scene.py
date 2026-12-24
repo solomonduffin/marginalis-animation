@@ -100,12 +100,12 @@ def paint(S,t,T0=None):
     p=step(t if T0 is None else T0); n=int(round(p*8)); cx,cy,cz=cam(t); S.camera(cx,cy,cz); g=gold(t); dk=dark(t)
     gx,gy=S.project(GX,GY,GZ); gn=(gx/540,-gy/540)
     S.post.update(paper=.40,vig=.34,vcol=(.26,.30,.36),bloom=.5,grain=.024,contrast=1.05,expo=1.02)
-    def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,dx=0,**fx):
+    def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,lx=None,**fx):
         d=F+z-cz
         if d<90: return
         r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=1. if d>300 else (d-90)/210.
         near=1. if d>1500 else .52+.48*smooth((d-300)/1200); soft=0. if d>1000 else min(2.4,(1000-d)/300)
-        sx,sy=S.project(x,y-h*.5*ay,z); edge=1-.42*smooth(abs(sx-gx*.5)/1150); b=dk*br*near*edge; mc=tuple(m*dk*(.55+.45*edge) for m in MIST)
+        sx,sy=S.project(x if lx is None else lx,y-h*.5*ay,z); edge=1-.42*smooth(abs(sx-gx*.5)/1150); b=dk*br*near*edge; mc=tuple(m*dk*(.55+.45*edge) for m in MIST)
         kw=dict(h=h,flip=flip,anchor=(ax,ay),z=z,rot=rot,sharp=soft-.5,opacity=op)
         S.sprite(S.tx[n],x,y,bright=b*1.08,flat=hk*.92,flatcol=mc,shadow=sh*(1-hk)*op,shadow_blur=30*r,shadow_off=(-9*r,10*r),shadow_col=(.0,.025,.035),**kw,**fx)
         if n in TR: s=sx<gx; k=n+('_r' if s!=flip else '_l')
@@ -113,7 +113,7 @@ def paint(S,t,T0=None):
         dd=math.hypot(sx-gx,(sy-gy)*.5); back=1. if d<GZ+F-cz else .4
         ga=g*gk*dk**1.0*math.exp(-dd/560)*back*(1-hk*.45)*rim*(1.05 if n in TR else .50)*near; ca=(1-hk)*.40*dk*math.exp(-dd/1000)*rim*(1. if n in TR else .22)*near
         tint=tuple(GOLD[i]*ga+COOL[i]*ca for i in range(3))
-        if max(tint)>.012: S.sprite(S.lt[k],x,y,tint=tint,blend='add',**kw,**{k:v for k,v in fx.items() if k in('wave','wave_pin','crop')})
+        if max(tint)>.012: S.sprite(S.lt[k],x,y,tint=tint,blend='add',**kw,**{k:v for k,v in fx.items() if k in('wave','wave_pin','crop','sx')})
     def ground(z,top,h,xs,br):
         for i,(x,fl,up) in enumerate(xs): pc('g_flat2' if fl else 'g_flat',x,top+h-up,z,h,flip=fl==2,br=br,gk=1.,sh=.3)
     def mist(seed,amt,base=-.12,wid=.30): S.shader(MISTSH,dict(seed=float(seed),amt=float(amt),base=base,wid=wid,mc=tuple(m*dk for m in MIST),gc=tuple(c*dk for c in GOLD),gp=gn,gg=float(g*.5)),res=.25)
@@ -139,10 +139,10 @@ def paint(S,t,T0=None):
     mist(4,.30)
     # ---- the middle wood
     row(3000,-150,((-300,'f_wallA',520,1),(470,'f_wallB',470,0)))
-    row(2850,215,((-760,'b_a',420,0),(-215,'b_c',330,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
+    row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',492,146,2450,250,flip=True,br=1.25); pc('f_low',590,285,2380,190,flip=True); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',505,250,2450,310,flip=True,br=1.25); pc('f_low',668,290,2380,170,flip=True); pc('f_low2',395,286,2385,120); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
@@ -151,7 +151,7 @@ def paint(S,t,T0=None):
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
     row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1),(450,'f_low2',150,1)))
-    pc('g_slope',0,1050,300,1000,sh=.6,gk=1.25,br=.70); pc('g_flat',2760,955,292,900,sh=.35,gk=.8,br=.66); pc('g_flat2',-2970,980,292,900,sh=.35,gk=.8,br=.60)
+    for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1)))
     pc('p_mush',545,408,60,46,gk=.6); pc('p_mush',596,424,50,34,flip=True,gk=.6)
@@ -161,7 +161,7 @@ def paint(S,t,T0=None):
     row(-120,585,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
     pc('p_blue',560,520,-110,130,flip=True)
     mist(6,.10,-.75,.25)
-    if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[84,84],[25,25]],[(GOLD[0]*.26*r,GOLD[1]*.29*r,GOLD[2]*.36*r,1.),(1.0*r,.74*r,.34*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
+    if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[84,84],[25,25]],[(GOLD[0]*.26*r,GOLD[1]*.29*r,GOLD[2]*.36*r,1.),(.85*r,.62*r,.28*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
     pc('t_giant',-900,900,-420,1700,ax=.30,br=1.1); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
@@ -193,7 +193,7 @@ def eye(c,kind,shut,lx,ly):
             else: c.drawCircle(px,py,r*.50,ink)
             c.drawCircle(px-r*.3*s,py-r*.35,1.5,skia.Paint(Color=skia.Color(255,250,225),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,1.5); q.quadTo(-w*.2,-h*1.4,w,h*.2); c.drawPath(q,W(3.2,(60,60,30,120))); c.restore(); c.drawPath(P,W(2.,(12,16,16)))
         c.restore()
-EYES=[(-985,-120,2250,1.0,'cat',0),(-452,140,2350,.62,'dog',0),(820,-30,2250,.9,'owl',0),(1000,150,900,.9,'cat',0),(-1010,150,600,1.0,'sly',0),(735,300,240,.8,'dog',0),(-655,262,410,.8,'owl',1),(70,-318,2900,.6,'owl',0),(640,96,4550,.45,'cat',0),(-265,120,2800,.5,'dog',0),(-250,-300,2250,.6,'sly',0),(300,-300,4900,.42,'cat',0)]
+EYES=[(-985,-120,2250,1.0,'cat',0),(-452,140,2350,.62,'dog',0),(820,-30,2250,.9,'owl',0),(1000,150,900,.9,'cat',0),(-1010,150,600,1.0,'sly',0),(735,300,240,.8,'dog',0),(-655,262,410,.8,'owl',1),(70,-318,2900,.6,'owl',0),(870,84,4350,.5,'cat',0),(-212,52,2800,.5,'dog',0),(-250,-300,2250,.6,'sly',0),(300,-300,4900,.42,'cat',0)]
 def eyes(S,t,n,g,dk):
     for i,(x,y,z,s,kind,late) in enumerate(EYES):
         if F+z-cam(t)[2]<350: continue
@@ -230,4 +230,4 @@ def curtain(S,t,dk):
         if u>=1: continue
         X=x+sg*u*1050*far; kw=dict(h=h*s,anchor=(ax,ay),flip=bool(fl),screen=True,sharp=.3+1.*u); k=nm+('_g' if nm not in TR else '_r' if (X<0)!=bool(fl) else '_l')
         S.sprite(S.tx[nm],X,50*u,bright=(.62-.2*u)*br,flat=.10,flatcol=(.03,.07,.075),shadow=.8,shadow_blur=46,shadow_off=(0,6),shadow_col=(0,.012,.018),**kw)
-        S.sprite(S.lt[k],X,50*u,tint=tuple(c*.34*min(1,u*3) for c in COOL),blend='add',**kw)
+        S.sprite(S.lt[k],X,50*u,tint=tuple(c*.22*min(1,u*3) for c in COOL),blend='add',**kw)

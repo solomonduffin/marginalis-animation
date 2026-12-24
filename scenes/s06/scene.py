@@ -268,6 +268,8 @@ def person(S,n,x,tb,t,p):
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
+    if n=='painter' and p>=14.25:      # the smile is painted on. This is not
+        v=clamp((p-14.25)/.875); S.sprite_m(C+'tear.png',M['head']@mat(lerp(440,424,v),lerp(386,470,v**1.4),6,.62*min(1,.5+2*v),.62*min(1,.5+2*v),30,45),shadow=.25,shadow_blur=3,shadow_off=(2,3))
     hp,(kx,ky)=hatpos(u)
     if hp is not None:
         hx,hy,sc,rot=SEAT[n]; g=M['head']@mat(hx,hy,rot,sc*kx,sc*ky,174,180); g=g.copy(); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,shadow=.4,shadow_blur=8,rim=.3)
@@ -346,7 +348,7 @@ def close(S,t):
     top=lambda Pt,a,k=1.,sy=1.:head(Pt[0]+HK*.55*k*math.sin(a),Pt[1]-HK*.55*k*math.cos(a),math.degrees(a),k,sy)
     fool=lambda:None; hand=None; i=int(round((p-16.125)*8)); HS_=1.75
     if p>=16.125:       # the Fool, very large
-        off=[1150,740,300,-30,12][i] if i<5 else 0; hh=4300; fc=pick(p,[(0,'curious'),(16.625,'concentrate'),(17.375,'delight'),(17.75,'stare')]); sw={'eyes':'left'} if fc in('curious','stare') else {'eyes':'gold'} if fc=='delight' else None
+        off=[1150,740,300,-30,12][i] if i<5 else 0; hh=4300; fc=pick(p,[(0,'curious'),(16.625,'concentrate'),(17.375,'delight'),(17.75,'stare'),(18.25,'blink'),(18.375,'stare')]); sw={'eyes':'left'} if fc in('curious','stare') else {'eyes':'gold'} if fc=='delight' else None
         pose=dict(head=[14,12,8,-3,1][min(i,4)]+(3 if 16.625<=p<17.4 else 0)-(5 if 17.375<=p<17.5 else 0)+(4 if p>=17.75 else 0),torso=-6,crest=-14 if p<17.375 else 12 if p<17.75 else -16,earL=6*(i<5)-(10 if p>=17.75 else 0),earR=10 if p>=17.75 else 0,armR=-30,armL=-20,tasL=4*sin(p*3)*(p<17.5),tasR=3*sin(p*3+1)*(p<17.5))
         ox,oy=lens(S.fool,'head',573,900,650+off,-70-off*.16,hh,pose=dict(torso=-6),rot=-8,jitter=0); S.fool.draw(ox,oy,hh,t=t,pose=pose,rot=-8,jitter=0 if p>=17.375 else .5,face=fc,swap=sw,show=('crown',),hide=('armL','foreL','tasA'),shadow=.6,shadow_blur=60,shadow_off=(-46,40),tint=(.95,.88,.82),parts_fx={'eyes':dict(emit=.15)})
     def hold(px,py,a=90,dx=0,front=False): S.sprite_m(C+('fingers.png' if front else 'arm.png'),mat(px+dx,py,a,-HS_,HS_,338,414),shadow=.3 if front else .45,shadow_blur=6 if front else 18,shadow_off=(-3,4) if front else (-10,18),tint=(1.0,.94,.88),bright=1.05)

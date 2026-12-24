@@ -43,3 +43,10 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - The sleeping, awake and smiling sun are one painting with redrawn lids and mouth; the halo has no face so that it does not fight with the Fool's.
 - `cpu.py SECONDS SCALE NAME COLUMNS`: layout check without the GPU, about 1 s a frame.
 - `bake.py STAGE.. FOLDER` makes all plates; cut1-4.json are the cuts.
+
+## Weak spots
+- 9.6-11.1: after the house has sat down only hats, smoke and small dancing carry the shot; the two builders have no faces to change, so their surprise is only a jerk and a dropped beam.
+- The Marotte's crawl (12.4-12.9) is short and at the edge; the reveal at 15.7 has to do the work.
+- The crowd are the shared villagers; the same green man and blue lady stand twice in the wide shots.
+- The ground is the page's own ochre wash enlarged about 1.9 times: soft in the push-ins.
+- Final render: about 0.25 s a frame at ss 2.

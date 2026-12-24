@@ -38,7 +38,7 @@ def flash(S,x,y,r,k,z=0):
 # ---- sun, clouds, birds ----
 def sunpos(t): return keys(t,[(0,(0.,-141.,1.)),(1.25,(0.,-141.,1.)),(3.1,(0.,-322.,.66)),(5.0,(0.,-322.,.66)),(5.8,(0.,-250.,.62)),(7.6,(0.,-250.,.62)),(8.1,(0.,-322.,.66)),(11.19,(0.,-322.,.66)),(11.2,(0.,-236.,.70)),(16.,(0.,-236.,.70))])     # at-rest place at z 3000
 def sky(S,t):
-    p=step(t); S.sprite(S.p_sky,240,-930,w=4350,sy=1.12,anchor=(.5,0),z=3200,bright=.78,sat=1.14)
+    p=step(t); S.sprite(S.p_sky,240,-930,w=4350,sy=1.30,anchor=(.5,0),z=3200,bright=.66,sat=1.16)
     if t>=POP1+1.: bank(S,t)
     if POP2<t<8.1: ghosts(S,t)
     x,y,s=sunpos(t); r=330*s; wake=p>=POP1; q=p-POP1; pul=1+(.10*math.exp(-q*4)*cos(q*9*pi/2) if wake else .008*sin(p*2)); rot=0 if not wake else 3*(1 if int(p*4)%2 else -1)
@@ -51,8 +51,8 @@ def sky(S,t):
                 w=.085; k0=r*.93; Li=L*(1. if i%2 else .84); pa=skia.Path(); pa.moveTo(k0*cos(b-w),k0*sin(b-w)); pa.quadTo((k0+Li)*.5*cos(b-w*.9),(k0+Li)*.5*sin(b-w*.9),Li*cos(b),Li*sin(b)); pa.quadTo((k0+Li)*.5*cos(b+w*.9),(k0+Li)*.5*sin(b+w*.9),k0*cos(b+w),k0*sin(b+w)); pa.close()
                 c.drawPath(pa,skia.Paint(AntiAlias=True,Color=0xFFE9A823 if i%2 else 0xFFD9651F)); c.drawPath(pa,skia.Paint(AntiAlias=True,Color=0xFF7A3A10,Style=skia.Paint.kStroke_Style,StrokeWidth=3)); c.drawLine(k0*cos(b),k0*sin(b),Li*.93*cos(b),Li*.93*sin(b),skia.Paint(AntiAlias=True,Color=0xB0FFE9A0,StrokeWidth=2.5))
         S.draw2d(rays,x=x,y=y,w=int(L*2.1),h=int(L*2.1),z=3000,shadow=.2,shadow_blur=8,shadow_off=(4,6))
-    S.sprite(S.c_ring,x,y,scale=r/375.5*pul,z=3000,shadow=.35,shadow_blur=8,shadow_off=(4,6),glint=.4,tint=(1.02,.90,.76))
-    im=S.c_sun_disc if t>=11.2 else S.c_sun_asleep if not wake else (S.c_sun_awake if q<.75 or 13.5<t<15.1 or int(t*8)%37==0 else S.c_sun_happy); S.sprite(im,x,y+4*s,scale=1.16*s*pul,rot=rot*.5,z=3000,tint=(.86,.86,.90) if not wake else (1.03,.915,.78),sat=.8 if not wake else .96,shadow=.25,shadow_blur=6,shadow_off=(3,5))
+    S.sprite(S.c_ring,x,y,scale=r/375.5*pul,z=3000,shadow=.35,shadow_blur=8,shadow_off=(4,6),glint=.4,tint=(1.0,.86,.72),sat=.9)
+    im=S.c_sun_disc if t>=11.2 else S.c_sun_asleep if not wake else (S.c_sun_awake if q<.75 or 13.5<t<15.1 or int(t*8)%37==0 else S.c_sun_happy); S.sprite(im,x,y+4*s,scale=1.16*s*pul,rot=rot*.5,z=3000,tint=(.86,.84,.86) if not wake else (1.02,.875,.74),sat=.8 if not wake else .90,shadow=.25,shadow_blur=6,shadow_off=(3,5))
 CL=[('cloud1',-690,-330,.86,-1.,0.),('cloud0',700,-350,.95,1.,.06),('cloud2',-860,-60,.80,-1.,.10),('cloud1',880,-40,.74,1.,.14),('cloud2',-330,-560,.90,-.7,.05),('cloud0',360,-585,.86,.8,.02),('cloud0',-560,150,.62,-1.1,.18),('cloud2',600,170,.66,1.1,.2)]
 def clouds(S,t):
     p=step(t)
@@ -79,7 +79,7 @@ def birds(S,t):
         if p>3.2: a=p*.55+i*2.1; bird(S,(-560,620,-700)[i]+190*cos(a),(-300,-330,-120)[i]+50*sin(a*2),i,54,p,-1 if sin(a)>0 else 1,z=1500)
 # ---- the square ----
 def town(S,t):
-    p=step(t); HZ=(.62,.74,.86); [S.sprite(S.far,k*1056+140,486,w=1600,anchor=(.5,1),z=1900,flat=.30,flatcol=(.20,.36,.66),crop=(.17,0,.83,1),flip=k%2==1) for k in(-1,0,1)]
+    p=step(t); HZ=(.62,.74,.86); [S.sprite(S.far,k*1056+140,486,w=1600,anchor=(.5,1),z=1900,flat=.34,flatcol=(.13,.27,.55),bright=.9,crop=(.17,0,.83,1),flip=k%2==1) for k in(-1,0,1)]
     k=dict(shadow=.40,shadow_blur=16,shadow_off=(9,9),z=420)
     S.sprite(S.p_tree,960,340,h=430,anchor=(.5,1),flip=True,wave=(2.5,170,p*1.7,1),wave_pin='bottom',**{**k,'z':800})
     S.sprite(S.p_chapel,-430,330,h=560,anchor=(.5,1),**k); S.sprite(S.p_tree,-272,344,h=350,anchor=(.5,1),wave=(2.2,150,p*1.8,1),wave_pin='bottom',**{**k,'z':415}); S.sprite(S.p_hut,-905,346,h=430,anchor=(.5,1),**k);
@@ -197,7 +197,7 @@ def rain(S,t,front):
     if p<t0: return
     for i in range(118):
         fr=i%3==0; land=rnd(i,'l')
-        if fr!=front or (t>=11.2 and (i%4 or i>76)): continue
+        if t>=11.2 and (i%4 or i>76): continue
         w=rnds(58,76,i,'w')*(1.18 if fr else .9); gy=rnds(455,520,i,'g') if fr else rnds(345,372,i,'g')
         if i<40:       # the heap goes up like a fountain ...
             a=rnds(-1,1,i,'a'); x0,y0=LX+a*150,LY-90; x1=a*1000+rnds(-60,60,i,'x'); T=1.0+.55*rnd(i,'T'); u=(p-t0)/T; ph=-rnds(560,840,i,'h')
@@ -207,7 +207,8 @@ def rain(S,t,front):
         if u<1: y=y0+(gy-y0)*u+4*ph*u*(1-u) if i<40 else y0+(gy-y0)*u*u; x=x0+(x1-x0)*u; rot=360*u*(1 if rnd(i)<.5 else -1)*rnds(.4,1.2,i,'r')
         else:
             v=(u-1)*T; b=max(0,1-v/.45); y=gy-60*b*abs(sin(v*10)); x=x1+30*(1-b)*(1 if rnd(i)<.5 else -1); rot=rnds(-25,25,i,'z')+60*b
-            ground(S,x,gy+w*.30,w*.9,10,.3)
+        if (fr and not(abs(x)<150 and y<130))!=front: continue      # never in front of the Fool
+        if u>=1: ground(S,x,gy+w*.30,w*.9,10,.3)
         S.sprite(S.loaf[i%27],x,y,w=w,rot=rot,shadow=.34,shadow_blur=8,shadow_off=(5,9))
 def eaters(S,t,front):
     """people of the Regensburg manna page itself"""

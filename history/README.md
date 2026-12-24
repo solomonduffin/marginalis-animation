@@ -602,6 +602,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s10/2111_s10_12.40.jpg)
 
+**21:11  s09.** s09 first final: the instrument of the heavens and the Fool on the tower
+
+![](s09/2111_F_3.4.jpg)
+
+**21:12  s09.** s09 first final: the page torn open, creased vellum, leaves pulled in
+
+![](s09/2112_F_20.4.jpg)
+
 **21:13  s06.** Order, second preview: forty canvases, one Fool, one hat, one smile
 
 ![](s06/2113_h1.jpg)
@@ -621,3 +629,23 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:13  s04.** Designing one pose: the Fool lifted by the power. Left: the first version, a cross. Far right: the chosen dancer.
 
 ![](s04/2113_t_pose_0.50.jpg)
+
+**21:14  s03.** The glint: gasp, long shadow, tassels hang properly. (The meadow edges at the bottom are a mistake, fixed next)
+
+![](s03/2114_f52.jpg)
+
+**21:15  s03.** The flight: we leave the Fool behind, the stag watches us pass
+
+![](s03/2115_s03_flight.jpg)
+
+**21:15  s19.** s19, the page from s18 is in: the thread is the branch, the last stitch leaks light
+
+![](s19/2115_s19_5.20.jpg)
+
+**21:15  s12.** s12: preview version 2
+
+[watch the clip](s12/2115_preview.mp4)
+
+**21:16  film.** Every join of the film so far: how one scene becomes the next.
+
+![](film/2116_joins.jpg)

@@ -67,3 +67,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:11** Renderer: encoding now runs beside the drawing and finishes after the GPU is freed. Frames identical, only about 5 percent faster: finals are really limited by drawing, not encoding. It also prints the director's notes to each builder. Failed encode tested: exits and frees the queue.
 
 **21:13** Designed the shared pose FLOAT for the Fool (end of 04, start of 05). It replaces the arms-out pose that read as a cross.
+
+**21:16** Checked the joins between scenes in the draft film (12 of 18 have both sides): all flow except 16 to 17, where the page colour jumps. Note written. New tool tools/joins.py.

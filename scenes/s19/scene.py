@@ -15,8 +15,7 @@ def setup(S):
 def cam2(S,P):
     z=50/36*1920/P['dist']/2320; S.camera((P['target'][0]-PT.FC[0])*2320,-(P['target'][1]-PT.FC[1])*2320,0,z)
 def live(S,t,veil):
-    if t<3.: S.sprite(S.wood,0,80,w=5200); S.sprite(S.pt,0,80,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30)
-    S.sprite(S.pt,0,80,w=3336); S.sprite(S.pt,0,80,w=3300); 
+    g=1+.0085*PT.sm(PT.pr(t,.5,2.6)); S.sprite(S.wood,0,80,w=5200); S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30)          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
     if S.cast: S.cast.draw(S,28.+t,p=step(28.+t))
     S.mg.draw(t,veil=0. if REAL else veil)
 def draw(S,t):
@@ -26,7 +25,7 @@ def draw(S,t):
         with S.group(keep=True) as g: live(S,t,1.)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         P3=PT.s19(PT.T3); k=P['dist']/P3['dist']; f=2666.667/P3['dist']; win=(.5+(P['target'][0]-P3['target'][0])*f/1920,.5-(P['target'][1]-P3['target'][1])*f/1080,k)
-        flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame'],flat=flat+(1-flat)*.10,ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
+        flat=1-PT.sm(PT.pr(t,.15,2.6)); S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*P['flame']/P3['flame']*(1+.30*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),flat=flat+(1-flat)*(.10+.06*PT.sm(PT.pr(t,1.,3.))*(1-PT.sm(PT.pr(t,9.2,11.)))),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
         a=flat; mx=lambda u,v:u+(v-u)*a; S.post.update(paper=mx(0.,.55),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
     t3=min(t,PT.TEND); f=int(round(t3*24)); pg=None
     if t<13.3:
