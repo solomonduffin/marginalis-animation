@@ -1,0 +1,16 @@
+# Local only: copyrighted reference images and private screenshots
+references/
+# Big or regenerable
+.venv/
+research/raw/
+research/sheets/
+assets/cut/
+assets/plates/
+assets/tex/
+audio/raw/
+audio/stems/
+out/
+logs/*.lock
+__pycache__/
+*.pyc
+*.blend1
