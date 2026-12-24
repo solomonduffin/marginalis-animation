@@ -1,3 +1,9 @@
+# PAUSED at 00:05, 24 December: the laptop loses power and internet for a short while
+
+- logs/PAUSE exists: no new render starts, builders save their work and wait in tools/hold.py. To go on: delete logs/PAUSE (only after the user has said that power and internet are back).
+- Running: five workflows of edit/workflows/direct.js (scenes 15 16 12 04 | 13 14 17 11 | 02 06 08 18 | 10 09 05 | 03 07 19+01). If helpers died in the outage: `python tools/flows.py`, then start direct.js again for the scenes that are missing; all work is in scenes/sNN and NOTES.md.
+- Complete film: out/film/film.mp4 (22:55). New finals since then: s11 (16.5 s), s13 (22 s) and whatever finished after 00:05. Next: tools/synclen.py, audio/mix.py, edit/film.py build.
+
 # Where the film stands (Dec 23, 22:56): work stopped at a usage limit, about 4 h 15 min into the 10 h
 
 **Complete film:** out/film/film.mp4, 6:23.5, 1080p, all 19 scenes as full renders, with a temporary soundtrack (-16.1 LUFS, peak -2.3 dBFS). Small copy: history/film/2255_film_complete.mp4.

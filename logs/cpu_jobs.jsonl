@@ -139,3 +139,32 @@
 {"at": "23:41:15", "label": "s02 bake r5", "wait": 0.0, "run": 3.7}
 {"at": "23:41:29", "label": "s02 bake r5 far", "wait": 0.0, "run": 8.0}
 {"at": "23:41:48", "label": "s15 plain", "wait": 0.0, "run": 11.6}
+{"at": "23:41:58", "label": "s02 bake r5", "wait": 0.0, "run": 14.3}
+{"at": "23:42:12", "label": "s17 hug parts", "wait": 0.0, "run": 4.0}
+{"at": "23:42:37", "label": "s17 hug parts", "wait": 0.0, "run": 15.5}
+{"at": "23:42:48", "label": "s02 bake r5", "wait": 0.0, "run": 9.9}
+{"at": "23:43:39", "label": "s05 bake ground", "wait": 0.0, "run": 20.3}
+{"at": "23:44:25", "label": "s05 bake ground", "wait": 0.0, "run": 24.4}
+{"at": "23:44:39", "label": "s17 hug parts", "wait": 0.0, "run": 22.0}
+{"at": "23:46:28", "label": "s17 parts", "wait": 0.0, "run": 6.1}
+{"at": "23:47:23", "label": "s17 parts", "wait": 0.0, "run": 18.1}
+{"at": "23:49:42", "label": "s19 snail look", "wait": 0.0, "run": 12.8}
+{"at": "23:49:51", "label": "s17 parts, tears", "wait": 0.0, "run": 36.6}
+{"at": "23:50:58", "label": "s10 shell", "wait": 0.0, "run": 22.9}
+{"at": "23:51:47", "label": "s10 shell", "wait": 0.0, "run": 26.6}
+{"at": "23:51:56", "label": "s17 parts", "wait": 0.0, "run": 30.4}
+{"at": "23:52:34", "label": "s06 cloth from s05", "wait": 0.0, "run": 14.4}
+{"at": "23:52:42", "label": "s19 snail look", "wait": 0.0, "run": 18.5}
+{"at": "23:55:11", "label": "s19 snail on the desk", "wait": 0.0, "run": 115.6}
+{"at": "23:55:28", "label": "s17 parts", "wait": 73.6, "run": 40.1}
+{"at": "23:57:22", "label": "s19 snail on the desk", "wait": 16.8, "run": 114.2}
+{"at": "23:57:28", "label": "s10 skin", "wait": 111.2, "run": 5.8}
+{"at": "23:58:01", "label": "s17 parts", "wait": 56.7, "run": 32.6}
+{"at": "23:58:13", "label": "s06 cloth from s05", "wait": 63.3, "run": 12.4}
+{"at": "00:00:11", "label": "s19 snail on the desk", "wait": 50.6, "run": 117.2}
+{"at": "00:00:17", "label": "s10 skin", "wait": 146.4, "run": 6.6}
+{"at": "00:02:12", "label": "s19 snail on the desk", "wait": 6.1, "run": 114.9}
+{"at": "00:02:28", "label": "s16 plaster wide", "wait": 7.2, "run": 436.8}
+{"at": "00:04:08", "label": "s19 snail on the desk", "wait": 0.0, "run": 115.9}
+{"at": "00:04:15", "label": "s19 snail on the desk", "wait": 0.0, "run": 6.0}
+{"at": "00:04:26", "label": "s10 shell", "wait": 0.0, "run": 43.5}

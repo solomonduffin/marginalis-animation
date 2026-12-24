@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import path as PT
 from kit import *
 SRC='''
-uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP; uniform vec3 win; uniform float scr; uniform float grp;
+uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP; uniform vec3 win; uniform float scr; uniform float grp; uniform vec4 spot;
 vec3 toL(vec3 c){ return pow(max(c,0.),vec3(2.2)); }
 vec3 curve(vec3 L){ L*=EX; L*=vec3(.93,1.01,1.10); float l=dot(L,vec3(.3,.6,.1)); vec3 c=1.-exp(-L*1.55); c=pow(c,vec3(1./2.2)); float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.97); c=mix(c,c*c*(3.-2.*c),.42); return c; }
 vec3 unclip(vec3 c){ return mix(c,.8-log(max(1.-(min(c,.9985)-.8)/.2,.002))/3.,step(vec3(.8),c)); }
@@ -16,26 +16,30 @@ vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); if
   if(gold>0.){ float gm=smoothstep(.33,.50,pc.r-pc.b)*smoothstep(.50,.66,pc.g/max(pc.r,.01))*smoothstep(.34,.55,pc.g); if(gm>.01){ vec3 P=vec3(q.x*1.4224,q.y-.5,.262); vec2 w=q*vec2(1.4224,1.)*38.; vec2 e=vec2(.4,0.); vec2 n=vec2(fbm(w+e.xy)-fbm(w-e.xy),fbm(w+e.yx)-fbm(w-e.yx)); vec3 N=normalize(vec3(n*1.5,1.)); vec3 V=normalize(eyep-P),l=normalize(candle-P); float sp=pow(max(dot(N,normalize(V+l)),0.),26.); pl+=gm*gold*vec3(1.,.74,.34)*sp*3.2; } }
   vec3 lit=curve(mix(L,S*pl,h.b)); vec3 raw=pc.rgb; disp=mix(lit,raw,flat_*h.b); } else { disp=curve(L); if(scr>.5&&flat_>.002){ vec4 o=texture(PGT,s); disp=mix(disp,o.rgb/max(o.a,.01),flat_); } }
  float vis=smoothstep(.6,3.,max(texture(RGB,flamep.xy).r,texture(RGB,flamep.xy+vec2(0.,.012)).r))*flamep.w; vec2 f=vec2(flamep.x*2.-1.,1.-flamep.y*2.)*vec2(R.x/R.y,1.); float d=length((p-f)*vec2(1.,.82)); vec3 gl=vec3(1.,.56,.20)*(.34*exp(-d*13.)+.085*exp(-d*3.6))*vis*flamep.z; disp=1.-(1.-clamp(disp,0.,1.))*(1.-gl);
- disp=mix(unclip(disp),disp,scr*flat_); disp+=smoothstep(3.,9.,L.r)*vec3(.9,.55,.2); return vec4(disp*night,1.); }
+ disp=mix(unclip(disp),disp,scr*flat_); disp+=smoothstep(3.,9.,L.r)*vec3(.9,.55,.2); vec2 sp_=(vec2(s.x,1.-s.y)-spot.xy)*vec2(R.x/R.y,1.); float ng=max(night,spot.w*exp(-pow(length(sp_*vec2(1.,1.15))/max(spot.z,.001),1.9))); ng=max(ng,min(1.,spot.w*1.4)*exp(-pow(length((vec2(s.x,1.-s.y)-flamep.xy-vec2(0.,.012))*vec2(R.x/R.y,.62))/.036,2.))); return vec4(disp*ng,1.); }
 '''
 class Book:
     def __init__(b,S,folders,page,mini=None):
         b.S=S; b.dirs=[d for d in folders if os.path.isdir(d)]; b.page=S.tex(page); b.mini=S.tex(mini) if mini else None; b.cache={}
         r=np.random.default_rng(11); n=420; b.m0=np.stack([r.uniform(-2.2,2.2,n),r.uniform(-1.6,1.7,n),r.uniform(.05,1.7,n)],1); b.mv=r.normal(0,1,(n,3))*np.array([.030,.030,.022]); b.mp=r.uniform(0,6.28,(n,6)); b.ms=r.uniform(.5,1.6,n)**2
         k=700; b.k0=np.zeros((k,3)); u=r.uniform(0,1,k); side=r.integers(0,3,k); X0=PT.HX-PT.BW; b.k0[:,0]=np.where(side==0,X0+r.normal(0,.01,k),X0*u); b.k0[:,1]=np.where(side==0,(u-.5)*1.06,np.where(side==1,-.53,.53)); b.k0[:,2]=.02; o=np.zeros((k,3)); o[:,0]=np.where(side==0,-1.,r.normal(0,.35,k)); o[:,1]=np.where(side==0,r.normal(0,.35,k),np.where(side==1,-1.,1.)); o[:,2]=r.uniform(.05,.9,k); b.kv=o*r.uniform(.25,1.5,k)[:,None]; b.ks=r.uniform(.4,1.5,k)
-    def frame(b,f):
-        if f in b.cache: return b.cache[f]
-        z=None
+    def raw(b,f):
+        """rgb and page of 3D frame f (whole number)"""
         for d in b.dirs:
             for g in((f,) if 'rough' not in d else (f,f-1,f+1)):
                 p=f'{d}/{g:05d}.npz'
-                if os.path.exists(p): z=np.load(p); break
-            if z is not None: break
-        if z is None:                                   # in the quiet moments every second frame is enough: the mean of its neighbours
-            q=[np.load(f'{d}/{g:05d}.npz') for d in b.dirs[:1] for g in(f-1,f+1) if os.path.exists(f'{d}/{g:05d}.npz')]
-            if len(q)==2: z=dict(rgb=((q[0]['rgb'].astype(np.float32)+q[1]['rgb'])*.5).astype(np.float16),page=((q[0]['page'].astype(np.uint32)+q[1]['page'])//2).astype(np.uint16))
-            elif q: z=q[0]
-        if z is None: raise SystemExit(f'no 3D frame {f} in {b.dirs}')
+                if os.path.exists(p): z=np.load(p); return z['rgb'],z['page']
+        q=[np.load(f'{d}/{g:05d}.npz') for d in b.dirs[:1] for g in(f-1,f+1) if os.path.exists(f'{d}/{g:05d}.npz')]          # in the quiet moments every second frame is enough: the mean of its neighbours
+        if len(q)==2: return ((q[0]['rgb'].astype(np.float32)+q[1]['rgb'])*.5).astype(np.float16),((q[0]['page'].astype(np.uint32)+q[1]['page'])//2).astype(np.uint16)
+        if q: return q[0]['rgb'],q[0]['page']
+        raise SystemExit(f'no 3D frame {f} in {b.dirs}')
+    def frame(b,f):
+        """f may be a broken number: then the mix of its two neighbours"""
+        if f in b.cache: return b.cache[f]
+        n=int(math.floor(f+1e-6)); w=f-n
+        if w<.03: a,g=b.raw(n)
+        else: (a,g),(a2,g2)=b.raw(n),b.raw(n+1); a=(a.astype(np.float32)*(1-w)+a2.astype(np.float32)*w).astype(np.float16); g=np.round(g.astype(np.float32)*(1-w)+g2.astype(np.float32)*w).astype(np.uint16)
+        z=dict(rgb=a,page=g)
         c=b.S._gl; a=z['rgb']; g=z['page']; h,w=a.shape[:2]; t1=c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2); t2=c.texture((w,h),3,g.tobytes(),dtype='nu2',alignment=2)
         for t in(t1,t2): t.repeat_x=t.repeat_y=False
         for k in list(b.cache): 
@@ -45,19 +49,19 @@ class Book:
         z=np.load(p); a=z['rgb']; g=z['page']; h,w=a.shape[:2]; c=b.S._gl; T=(c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2),c.texture((w,h),3,g.tobytes(),dtype='nu2',alignment=2))
         for t in T: t.repeat_x=t.repeat_y=False
         return T
-    def smoke(b,t,P,t0,k):
+    def smoke(b,t,P,t0,k,life=.9,em=1.6):
         """a thread of smoke from the wick, and the ember"""
         fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.02)); u=q[2]; px=2666.7/u; d=t-t0
         if d<=0 or k<=0: return
         S=b.S; n=260; h=np.linspace(0,1,n)**1.15; rise=min(.95,d*.62); H=h*rise; a=d-H/.62; am=.012+.10*H; x=am*(np.sin(H*9-d*3.1)+.6*np.sin(H*17-d*4.7+1))*np.clip(H/.12,0,1); w=.010+.055*H; xs=q[0]+x*px; ys=q[1]-H*px
-        den=.30*np.exp(-H*1.5)*np.clip((rise-H)/.12,0,1)*np.exp(-np.maximum(0,d-.9)*1.1*(1-.5*h))
+        den=.30*np.exp(-H*1.5)*np.clip((rise-H)/.12,0,1)*np.exp(-np.maximum(0,d-life)*1.1*(1-.5*h))
         for s_,o in((-1,.7),(1,.7),(0,1.)): S.points(np.stack([xs+s_*w*px*.35*np.sin(H*13+d*2),ys],1),w*px*2.0,np.stack([np.full(n,.50),np.full(n,.52),np.full(n,.60),den*o*k*.20],1),blend='add')
-        e=math.exp(-d*1.6)*k; S.points([(q[0],q[1]+2)],[16],(2.2,.55,.10,e),blend='add'); S.points([(q[0],q[1]+2)],[90],(1.,.30,.06,.20*e),blend='add')
-    def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.):
+        e=math.exp(-d*em)*k*(1+.18*math.sin(d*9.)*math.sin(d*4.1)); S.points([(q[0],q[1]+2)],[16],(2.2,.55,.10,e),blend='add'); S.points([(q[0],q[1]+2)],[90],(1.,.30,.06,.20*e),blend='add')
+    def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.,spot=(0.,0.,.1,0.)):
         """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page."""
         S=b.S; rgb,pg=f if isinstance(f,tuple) else b.frame(int(round(t*24)) if f is None else f); fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.01)); fx,fy=(q[0]/1920+.5,q[1]/1080+.5) if q else (-9,-9); ins=1. if q and -.1<fx<1.1 and -.15<fy<1.1 else 0.
         sc=P['dist']/(P['lens']/36*1920)*540; T=P['target']; an=(T[0]/PT.PW,T[1]+.5,sc/PT.PW,sc); m0=(PT.FC[0]-PT.FW/2)/PT.PW; m1=.5-PT.FC[1]-1080/2320/2; c=PT.eye(P)[0]; pt=page if page is not None else b.page
-        S.shader(SRC,dict(RGB=rgb,PG=pg,PGT=pt,MIN=b.mini if b.mini else pt,minr=(m0,m1,1-m0,m1+1080/2320),hasmin=1. if (mini and b.mini) else 0.,EX=ex,flat_=flat,ana=an,KP=ana,flamep=(fx,fy,P['flame']*glow*min(1.5,(4.6/P['dist'])),ins),night=night,win=win or (.5,.5,1.),scr=scr,grp=grp if page is not None else 0.,candle=fp,eyep=c,gold=gold))
+        S.shader(SRC,dict(RGB=rgb,PG=pg,PGT=pt,MIN=b.mini if b.mini else pt,minr=(m0,m1,1-m0,m1+1080/2320),hasmin=1. if (mini and b.mini) else 0.,EX=ex,flat_=flat,ana=an,KP=ana,flamep=(fx,fy,P['flame']*glow*min(1.5,(4.6/P['dist'])),ins),night=night,win=win or (.5,.5,1.),scr=scr,grp=grp if page is not None else 0.,candle=fp,eyep=c,gold=gold,spot=tuple(float(v) for v in spot)))
         if dust>0: b.dust(t,P,fp,dust*ex*night,thud)
         S.post.update(paper=0.,bloom=.45,vig=.25,grain=.020,sharpen=.10,thresh=1.02,vcol=(.30,.24,.20))
     def dust(b,t,P,fp,k,thud):

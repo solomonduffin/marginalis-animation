@@ -6,7 +6,7 @@ from kit.puppet import mat
 import numpy as np
 import valley,zonec
 def _load(name,path): sp=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
-s02=_load('s02_scene','scenes/s02/scene.py')
+s02=_load('s02_scene','scenes/s02/scene.py'); s02.back=lambda t:0.          # no cloud over the flock here: the sheep are cream again
 CX=2560.
 class NS:
     """a private shelf for s02's puppets, in front of the real stage"""
@@ -17,7 +17,7 @@ def setup(S):
 def planes():
     P=dict(valley.PLANES); g=lambda n,**k:P.__setitem__(n,tuple(k.get(a,v) for a,v in zip(('f','x','y','s','z','h','fl'),P[n])))
     g('castle',x=P['castle'][1]+1010.,y=P['castle'][2]-10); return P
-PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge','cliff'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
+PL=planes(); SKIP=('near_tree','near_branch','near_grass2','fg_hedge','cliff','patmos'); FX,FY,FH=-196.,372.,408.        # the poet's place in the picture
 def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                                       # there and back, so that s02's people loop in 4 s
 def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
 def poet(N,t,cx,k=1.,u=0.):

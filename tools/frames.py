@@ -4,6 +4,7 @@
 Motion: use --every 0.125 (8 poses a second) or --every 0.0417 over a short --t0 --t1 range."""
 import argparse,subprocess as sp,numpy as np
 from PIL import Image,ImageDraw
+import os as _os,sys as _sys; _sys.path.insert(0,_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); from kit.gpuq import pause_gate; pause_gate()
 a=argparse.ArgumentParser(); a.add_argument('v'); a.add_argument('--every',type=float,default=1); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float,default=1e9); a.add_argument('--cols',type=int,default=4); a.add_argument('--w',type=int,default=640); a.add_argument('--at',type=float); a.add_argument('-o',required=True); o=a.parse_args()
 if o.at is not None: sp.run(['ffmpeg','-y','-loglevel','error','-ss',f'{o.at:.4f}','-i',o.v,'-frames:v','1',o.o],check=True); print(o.o); raise SystemExit
 D=float(sp.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',o.v],capture_output=True,text=True).stdout); t1=min(o.t1,D); h=round(o.w*9/16); n0=round(o.t0*24); st=max(1,round(o.every*24)); idx=list(range(n0,int(t1*24-.01)+1,st))[:80]

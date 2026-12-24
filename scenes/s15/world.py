@@ -54,12 +54,17 @@ def vellum(m,scale,world=True,tint=None,k=.75):
 def ruled(m,c):
     g=m.N('ShaderNodeNewGeometry').outputs['Position']; sp=m.N('ShaderNodeSeparateXYZ'); m.L(g,sp.inputs[0]); x=m.math('ABSOLUTE',m.math('SUBTRACT',m.math('PINGPONG',m.math('ADD',sp.outputs[0],1003.6),7.),7.)); 
     f=m.math('SUBTRACT',1.,m.math('DIVIDE',x,.045),True); return m.mix(m.math('MULTIPLY',f,.42),c,lin((.40,.30,.27)))
-mP=Mat('plain',.92,.06); mP.color(ruled(mP,vellum(mP,1/70.,k=.38))); mP.haze(900,swallow=True)
+def painted(m):
+    '''the ground: the brushwork of plain.jpg at the size of the brush marks on the land, and once more, much larger, for the far ground'''
+    g=m.N('ShaderNodeNewGeometry').outputs['Position']; o=[]
+    for sc,an in ((1/40.,.0),(1/310.,.9)): v=m.N('ShaderNodeMapping'); v.inputs['Scale'].default_value=(sc,)*3; v.inputs['Rotation'].default_value=(0,0,an); m.L(g,v.inputs[0]); o.append(m.tex('assets/plates/s15/plain.jpg',v.outputs[0],ext='MIRROR').outputs[0])
+    return m.mix(.62,o[0],m.mix(1.,o[1],tuple(1.12*g/x for x,g in zip(lin((.849,.824,.759)),(1.03,1.,.93))),'MULTIPLY'),'MULTIPLY')
+mP=Mat('plain',.92,.06); mP.color(painted(mP)); mP.haze(900,swallow=True)
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0,-.012)); pl=bpy.context.object; pl.scale=(6000,6000,1); pl.data.materials.append(mP.m)
 # the painted face
 mL=Mat('land',.82,.14); uvn=mL.N('ShaderNodeUVMap').outputs[0]; tx=mL.tex('assets/plates/s15/land.jpg',uvn,ext='EXTEND'); su=mL.N('ShaderNodeSeparateXYZ'); mL.L(uvn,su.inputs[0])
 cr=mL.tex('assets/plates/s15/crease.png',uvn,ext='EXTEND',cs='Non-Color'); hs=mL.N('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.86; hs.inputs['Value'].default_value=1.04; mL.L(tx.outputs[0],hs.inputs['Color']); c=mL.mix(mL.math('MULTIPLY',cr.outputs[0],mL.val('wear')),hs.outputs[0],lin((.86,.80,.68)))
-pv=ruled(mL,vellum(mL,1/70.,k=.38)); wy=mL.math('ADD',mL.math('MULTIPLY',su.outputs[1],float(np.ptp(Y0))),float(Y0.min())); pf=mL.math('GREATER_THAN',wy,mL.val('line')); c=mL.mix(pf,pv,c); mL.color(c)
+pv=painted(mL); wy=mL.math('ADD',mL.math('MULTIPLY',su.outputs[1],float(np.ptp(Y0))),float(Y0.min())); pf=mL.math('GREATER_THAN',wy,mL.val('line')); c=mL.mix(pf,pv,c); mL.color(c)
 bp=mL.N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.10; bp.inputs['Distance'].default_value=.03; mL.L(tx.outputs[0],bp.inputs['Height']); mL.L(bp.outputs[0],mL.b.inputs['Normal']); mL.haze(900)
 mB=Mat('back',.9,.1); mB.color(vellum(mB,1.0,world=False,tint=lin((.83,.775,.67)),k=.8)); mB.haze(900)
 mR=Mat('rim',.9,.1); mR.color(lin((.86,.80,.68))); mR.haze(900)
@@ -78,34 +83,26 @@ mc=mM.mix(sst(.26,.42),lin((.60,.63,.63)),lin((.775,.77,.725))); mc=mM.mix(sst(.
 bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=80,radius=MR,location=MOON); moon=bpy.context.object; bpy.ops.object.shade_smooth(); moon.data.materials.append(mM.m); moon.rotation_euler=(0,0,0)
 from mathutils import Euler
 MV0=np.zeros(len(moon.data.vertices)*3,'f4'); moon.data.vertices.foreach_get('co',MV0); MV0=MV0.reshape(-1,3)@np.array(Euler((.5,.4,.2)).to_matrix()).T
-def moon_round(t):
+def moon_round(c_):
     """a wide lens draws a ball near the edge as an egg; an inked moon stays round"""
-    p,_,_,f,_=view(t); d=unit(MOON-p); c=float(d@f); e=d*c-f; n=float(np.linalg.norm(e)); v=MV0
+    p,_,_,f,_=viewc(c_); d=unit(MOON-p); c=float(d@f); e=d*c-f; n=float(np.linalg.norm(e)); v=MV0
     if n>1e-4: e/=n; v=MV0-(1-c)*np.outer(MV0@e,e)
     moon.data.vertices.foreach_set('co',(v*(c if n>1e-4 else 1.)).ravel().astype('f4')); moon.data.update()
 mD=Mat('ship',.7,.12); mD.cool=True
 def shipmat():
-    tc=mD.N('ShaderNodeTexCoord').outputs['Object']; mp=mD.N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.5,.5,.09); mD.L(tc,mp.inputs[0]); n=mD.N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9.; n.inputs['Detail'].default_value=8.; mD.L(mp.outputs[0],n.inputs[0])
-    w=mD.N('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); w.inputs['Scale'].default_value=2.2; mp2=mD.N('ShaderNodeMapping'); mp2.inputs['Scale'].default_value=(1.,1.,.33); mD.L(tc,mp2.inputs[0]); mD.L(mp2.outputs[0],w.inputs[0]); l=mD.math('LESS_THAN',w.outputs[0],.012)
-    c=mD.mix(n.outputs[0],lin((.17,.185,.205)),lin((.36,.375,.39))); mD.color(mD.mix(mD.math('MULTIPLY',l,.55),c,lin((.12,.13,.15)))); mD.haze(2300,swallow=True)
+    """etched paper: every face another piece of a Piranesi wall, with a drawn contour"""
+    t=mD.tex('assets/plates/s15/etched.jpg',mD.N('ShaderNodeUVMap').outputs[0],ext='EXTEND'); mD.color(mD.mix(1.,t.outputs[0],lin((.70,.73,.76)),'MULTIPLY')); mD.haze(2300,swallow=True)
 shipmat(); SH=[]
 for k in range(len(FLEET)):
-    m=bpy.data.meshes.new('s'); m.from_pydata(SHIPV.tolist(),[],SHIPF); o=bpy.data.objects.new('s',m); m.materials.append(mD.m); col.objects.link(o); o.scale=(FLEET[k][3],)*3; SH.append(o)
-# folded strips standing far out on the plain, like books left open: scale, and shadows
-mF=Mat('leaf',.92,.08); mF.color(vellum(mF,1/9.,tint=lin((.74,.71,.64)))); mF.haze(700,swallow=True)
-def leporello(x,y,h,w,n,r,k=.80):
-    vs,fs=[],[]
-    for a in range(n+1): q=(a*w*math.cos(k),(a%2)*w*math.sin(k)); vs+=[(*q,0),(*q,h)]
-    for a in range(n): fs.append((2*a,2*a+2,2*a+3,2*a+1))
-    m=bpy.data.meshes.new('l'); m.from_pydata(vs,[],fs); o=bpy.data.objects.new('l',m); m.materials.append(mF.m); q=o.modifiers.new('t','SOLIDIFY'); q.thickness=.3; col.objects.link(o); o.location=(x,y,-.02); o.rotation_euler=(0,0,r)
-for q in [(48,92,6.5,5.5,4,.25),(-60,120,8,6,3,-.3),(-10,260,9,8,4,.4),(-150,240,12,10,4,.2)]: leporello(*q)
+    m=bpy.data.meshes.new('s'); m.from_pydata(SHIPV.tolist(),[],SHIPF); o=bpy.data.objects.new('s',m); m.materials.append(mD.m); col.objects.link(o); q_=m.uv_layers.new(name='UVMap'); q_.data.foreach_set('uv',np.array([((f_%2+u_)/2,1-(f_//2+v_)/2) for f_ in range(4) for u_,v_ in (((.5,1.),(0.,0.),(1.,0.)) if f_<3 else ((0.,0.),(.5,1.),(1.,0.)))],'f4').ravel()); o.scale=(FLEET[k][3],)*3; SH.append(o)
+HOR=[]
 # ---------------------------------------------------------------- pop-ups and people: paper with thickness
 CUT={}
-def cutmat(p,wrap=False):
+def cutmat(p,far=False):
     if p in CUT: return CUT[p]
     ms=[]
     for k in range(2):
-        m=Mat(os.path.basename(p)+str(k),.88,.08); u=m.N('ShaderNodeUVMap').outputs[0]; t=m.tex(p,u,ext='CLIP'); t.image.alpha_mode='STRAIGHT' if hasattr(t.image,'alpha_mode') else None; m.color(t.outputs[0] if k==0 else lin((.80,.735,.60))); m.haze(900); tr=m.N('ShaderNodeBsdfTransparent'); x=m.N('ShaderNodeMixShader'); m.L(m.math('GREATER_THAN',t.outputs[1],.5),x.inputs[0]); m.L(tr.outputs[0],x.inputs[1]); prev=m.out.inputs[0].links[0].from_socket; m.L(prev,x.inputs[2]); m.L(x.outputs[0],m.out.inputs[0]); ms.append(m.m)
+        m=Mat(os.path.basename(p)+str(k),.88,.08); u=m.N('ShaderNodeUVMap').outputs[0]; t=m.tex(p,u,ext='CLIP'); t.image.alpha_mode='STRAIGHT' if hasattr(t.image,'alpha_mode') else None; m.color((t.outputs[0] if '/w_' not in p or 'marotte' in p else m.mix(.34,t.outputs[0],lin((.60,.56,.48)))) if k==0 else lin((.80,.735,.60))); m.haze(900,swallow=far); tr=m.N('ShaderNodeBsdfTransparent'); x=m.N('ShaderNodeMixShader'); m.L(m.math('GREATER_THAN',t.outputs[1],.5),x.inputs[0]); m.L(tr.outputs[0],x.inputs[1]); prev=m.out.inputs[0].links[0].from_socket; m.L(prev,x.inputs[2]); m.L(x.outputs[0],m.out.inputs[0]); ms.append(m.m)
     CUT[p]=ms; return ms
 def card(name,mats,w,h,crop=(0,0,1,1),n=3,th=.045):
     """n sheets glued together: painted front, bare edges; stands on its bottom middle, faces -y"""
@@ -114,11 +111,13 @@ def card(name,mats,w,h,crop=(0,0,1,1),n=3,th=.045):
     m=bpy.data.meshes.new(name); m.from_pydata(vs,[],fs); l=m.uv_layers.new(name='UVMap'); l.data.foreach_set('uv',np.array(uv,'f4').ravel())
     for a in mats: m.materials.append(a)
     m.polygons.foreach_set('material_index',np.array([0]+[1]*n,'i4')); o=bpy.data.objects.new(name,m); col.objects.link(o); return o
+for f,(x,y),h,hz_,fl in (('p_rock_pale',(-62,150),31,620,0),('p_rock_blue',(-24,900),74,900,0),('p_rock_pale',(150,330),19,520,1)):      # two real forms far out on the plain, cut from Patinir, and what they throw
+    p_='assets/cut/s15/'+f+'.png'; o=card('hor',cutmat(p_,True),h*asp(p_),h,(1,0,0,1) if fl else (0,0,1,1),n=2,th=1.2); o.location=(x,y,-.3); o.rotation_euler=(0,0,-math.atan2(x-CAM0[0],y-CAM0[1])); HOR.append(o)
 for q in POP: q['o']=card('pop',cutmat(q['tex']),q['w'],q['h'],q['crop'])
 for q in WK:
     q['m']=[cutmat(q['tex']%k) for k in range(8)]; o=card('w_'+q['name'],[q['m'][0][0],q['m'][0][1]],q['w'],q['h'],n=3,th=.03); o.data.materials.append(q['m'][0][0]); o.data.polygons[3].material_index=2; q['o']=o
-def props(t):
-    for q,M,K in place(t):
+def props(t,tp,V,eye):
+    for q,M,K in place(t,tp,V,eye):
         o=q['o']; o.hide_render=M is None
         if M is None: continue
         o.matrix_world=Matrix(M.tolist())
@@ -129,38 +128,52 @@ sun=bpy.data.lights.new('sun','SUN'); sun.energy=4.6; sun.angle=.010; sun.color=
 w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; wt=w.node_tree; wn=wt.nodes; bg=wn['Background']; tc=wn.new('ShaderNodeTexCoord'); sp=wn.new('ShaderNodeSeparateXYZ'); wt.links.new(tc.outputs['Generated'],sp.inputs[0])
 nz=wn.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.2; nz.inputs['Detail'].default_value=9.; nz.inputs['Roughness'].default_value=.62; mp=wn.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.,1.,14.); wt.links.new(tc.outputs['Generated'],mp.inputs[0]); wt.links.new(mp.outputs[0],nz.inputs[0])
 ad=wn.new('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.075; wt.links.new(nz.outputs[0],ad.inputs[0]); ad2=wn.new('ShaderNodeMath'); ad2.operation='SUBTRACT'; ad2.inputs[1].default_value=.0375; wt.links.new(sp.outputs[2],ad2.inputs[0]); wt.links.new(ad2.outputs[0],ad.inputs[2])
-rp=wn.new('ShaderNodeValToRGB'); wt.links.new(ad.outputs[0],rp.inputs[0]); wt.links.new(rp.outputs[0],bg.inputs[0]); rp.color_ramp.interpolation='B_SPLINE'
+rp=wn.new('ShaderNodeValToRGB'); wt.links.new(ad.outputs[0],rp.inputs[0]); 
+def _m(op,a,b=None):
+    n=wn.new('ShaderNodeMath'); n.operation=op
+    for k,x in enumerate((a,b)):
+        if x is None: continue
+        if isinstance(x,(int,float)): n.inputs[k].default_value=x
+        else: wt.links.new(x,n.inputs[k])
+    return n.outputs[0]
+_az=_m('ARCTAN2',sp.outputs[0],sp.outputs[1]); _el=_m('ARCSINE',sp.outputs[2]); _cb=wn.new('ShaderNodeCombineXYZ'); wt.links.new(_m('ADD',_m('MULTIPLY',_az,57.2958/140.),.37),_cb.inputs[0]); wt.links.new(_m('ADD',_m('MULTIPLY',_el,57.2958/38.),.5),_cb.inputs[1])      # the painted sky: Bles' brush marks and clouds, laid over our colours
+_ti=wn.new('ShaderNodeTexImage'); _ti.extension='MIRROR'; _ti.interpolation='Cubic'; _ti.image=img('assets/plates/s15/sky_strokes.jpg','Non-Color'); wt.links.new(_cb.outputs[0],_ti.inputs[0])
+_mx=wn.new('ShaderNodeMix'); _mx.data_type='RGBA'; _mx.blend_type='MULTIPLY'; _mx.inputs[0].default_value=1.; wt.links.new(rp.outputs[0],_mx.inputs[6]); _g=wn.new('ShaderNodeMix'); _g.data_type='RGBA'; _g.blend_type='ADD'; _g.inputs[0].default_value=1.; wt.links.new(_ti.outputs[0],_g.inputs[6]); wt.links.new(_ti.outputs[0],_g.inputs[7]); wt.links.new(_g.outputs[2],_mx.inputs[7]); wt.links.new(_mx.outputs[2],bg.inputs[0]); rp.color_ramp.interpolation='B_SPLINE'
 SKY=[(.0,(.83,.79,.70)),(.05,(.72,.725,.69)),(.14,(.50,.575,.61)),(.28,(.31,.41,.475)),(.48,(.15,.235,.30)),(.80,(.045,.085,.125))]; NIGHT=[(.026,.035,.044)]*6
 el=rp.color_ramp.elements
 while len(el)<len(SKY): el.new(.5)
 for k,(p,cc) in enumerate(SKY): el[k].position=p
 C=bpy.data.cameras.new('c'); C.sensor_width=36; C.clip_end=20000; CO=bpy.data.objects.new('c',C); col.objects.link(CO); s.camera=CO
 # ---------------------------------------------------------------- one frame
+B_HIDE=(2,5,7,8,9)      # in the closer shot nothing hangs behind his head
 def update(sc,dg=None):
-    t=sc.frame_current/24. if FT_OVER[0] is None else FT_OVER[0]
-    V=fold(t); me.vertices.foreach_set('co',V.reshape(-1).astype('f4')); me.update(); land.matrix_world=Matrix(body(t).tolist())
-    d=dusk(t); moon_round(t)
+    T=sc.frame_current/24. if FT_OVER[0] is None else FT_OVER[0]
+    t=told(T); sh=shot(T); CF=camF(T); V=paper(T); me.vertices.foreach_set('co',V.reshape(-1).astype('f4')); me.update(); land.matrix_world=Matrix(body(t).tolist())
+    d=dusk(t); moon_round(CF)
     for k,(p,cc) in enumerate(SKY): a=np.array(lin(cc)); b=np.array(lin(NIGHT[k])); x=a**(1-d)*b**d; el[k].color=(*x,1)
     hz=np.array(lin((.80,.77,.69)))**(1-d)*np.array(lin(NIGHT[0]))**d
     bs=1.0-.2*d; hz=hz*(1-d+d*bs); hc=np.array(lin((.585,.63,.64)))**(1-d)*np.array(lin(NIGHT[1]))**d
     for h,cool in HAZE: h.inputs[0].default_value=(*(hc*(1-d+d*bs) if cool else hz),1)
-    bg.inputs[1].default_value=1.0-.2*d; sun.energy=4.7-.2*d
+    bg.inputs[1].default_value=1.0-.2*d; _mx.inputs[0].default_value=(1.-float(ss(d,.15,.8))); sun.energy=4.7-.2*d
     yl=line_y(t); on=LN[0]<=t<LN[1]
     DYNV=dict(night=float(ss(t,15.8,18.9)),line=yl if t<LN[1] else -1e5,wear=float(.34*ss(t,7.6,11.5)))
     for k,ns in DYN.items():
         for n in ns: n.outputs[0].default_value=DYNV.get(k,0.)
-    p,tg,ln=cam(t); CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
-    strip.hide_render=not on; dist=max(yl-CAM0[1],1.); strip.location=(0,yl,.02); strip.scale=(max(60,6*dist),max(.035,.0042*dist),1); LE.inputs[1].default_value=7.
+    p,tg,ln=CF; CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
+    strip.hide_render=not on; dist=max(yl+45.6,1.); strip.location=(0,yl,.02); strip.scale=(max(60,6*dist),max(.035,.0042*dist),1); LE.inputs[1].default_value=7.
     so.thickness=.003+.047*float(ss(t,7.0,8.0)); land.hide_render=t<LN[0]      # its edge must not catch the sun before the light has painted it
-    for k,o in enumerate(SH): o.location,_,o.rotation_euler=ship(k,t); o.hide_render=d>.995
-    props(t)
+    for k,o in enumerate(SH): o.location,_,o.rotation_euler=ship(k,T); o.hide_render=d>.995 or (sh=='B' and k in B_HIDE)
+    props(t,tpeople(T),V,CF[0])
+    for q in WK:
+        if q['name']=='marotte' and sh!='C': q['o'].hide_render=True      # it must not stand behind his back in the closer shot
+    for o in HOR: o.hide_render=d>.99
 FT_OVER=[None]
-json.dump([[*map(float,px(MOON,k/24)[:2]),float(view(k/24)[4]*MR/MD)] for k in range(48)],open(AP('scenes/s15/moon.json'),'w'))
+json.dump([[*map(float,pxc(MOON,camF(k/24))[:2]),float(viewc(camF(k/24))[4]*MR/np.linalg.norm(MOON-camF(k/24)[0]))] for k in range(48)],open(AP('scenes/s15/moon.json'),'w'))
 json.dump(dict(body=body(20.).tolist(),cam=[list(map(float,x)) if hasattr(x,'__len__') else float(x) for x in cam(20.)]),open(AP('scenes/s15/last.json'),'w'))
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:]
     if a[0]=='dry':
-        for t in (0,4,6,9,12,15,17,20): FT_OVER[0]=t; update(s)
+        for t in (0,2.5,3,4,6,7,9,12,15,17.9): FT_OVER[0]=t; update(s)
         print('DRY RUN OK'); sys.stdout.flush(); os._exit(0)
     mode,out,W_,H_,SMP=a[0],a[1],int(a[2]),int(a[3]),int(a[4]); SMP=min(SMP,14) if mode=='final' else SMP; s.render.image_settings.compression=2; gpu(s,SMP,W_,H_,adaptive=.03 if SMP<40 else .015); s.cycles.max_bounces=5; s.cycles.diffuse_bounces=3; s.cycles.glossy_bounces=2; s.cycles.transparent_max_bounces=24; s.cycles.sample_clamp_indirect=4; s.cycles.use_fast_gi=False
     s.view_settings.view_transform='Standard'; os.makedirs(AP(out),exist_ok=True)
@@ -170,11 +183,11 @@ if __name__=='__main__':
     else:
         bpy.app.handlers.frame_change_pre.append(update); f0,f1=int(a[5]),int(a[6]); st=int(a[7]) if len(a)>7 else 1; ch=float(a[8]) if len(a)>8 else 85
         out=AP(out); t0=time.time()
-        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0]+(0 if f%2==0 else next((r for r,L in enumerate((((10,70),(370,436),(276,322)),((122,180),(214,336),(354,370)))) if any(a_<=f<=b_ for a_,b_ in L)),2)),f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
+        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0],f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
         for f in fr:
             p=os.path.join(out,f'{f:05d}.png')
             if os.path.exists(p): continue
-            if time.time()-t0>ch: print('CHUNK DONE',f,flush=True); os._exit(0 if os.path.exists(AP('out/frames3d/s15/stop')) else 3)      # an empty file named stop ends the job after this visit
+            if time.time()-t0>ch: print('CHUNK DONE',f,flush=True); os._exit(0 if os.path.exists(os.path.join(out,'stop')) else 3)      # an empty file named stop ends the job after this visit
             q=time.time(); s.frame_set(f); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p)
             if f%24==0: print('FRAME',f,round(time.time()-q,2),flush=True)
         print('ALL DONE',flush=True); os._exit(0)

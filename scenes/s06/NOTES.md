@@ -5,18 +5,21 @@
 ## Decisions
 - The beat is 0.625 s (five poses), as DIRECTOR.md, docs/SOUND.md and audio/cues/s06.json say. The first brief said 0.615; that would drift off the eight poses a second.
 - The village of scene 5 is a painted cloth on a batten. The three sheets are baked from scene 5's own draw() (`bake_flat.py`). **Run `bake_flat.py` again whenever scene 5's last frame changes.**
-- The Fool throws the compass over his head from the far hand to the near hand, because scene 5 leaves it in the hand that points away from the valley (its fool_state from 15.45 on is copied for frame 0; the two must change together).
+- The compass never leaves his right hand (new, 24 Dec 00:00; before, he threw it to the left one). Scene 5's last pose is copied for frame 0; the two must change together. The free left hand is open and points, judges, shades his eyes. All poses: scenes/s06/acting.py; the angle A there is the direction of the compass on the screen.
+- He stands in the grass of the hill now, not above it.
+- The painter has painted one thing for herself on his portrait: a small crooked poppy. The painted eyes find it, she looks up at them, bows her head and paints it out with the gold of the ground. The next shot begins with that same poppy, growing crooked in the field.
+- After the snap he is sorry for five poses (17.5 to 18.125, his own eyes). Then the gold comes back into his eyes, he lets the flower fall, and the line of the tower goes up.
 - The canal, the flower's stem and the last gold line all stand on x = 0.
 - The first hat of Order falls on the man in the flat house, so that joke and the next one are one joke.
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, as in the Nuremberg Chronicle.
 - At the flower he uses finger and thumb, not the compass: a hand at a stem is understood at once.
 
-## Second: what is heard (19.375 s, new cut of 22:15; replaces every older time)
+## Second: what is heard (19.375 s, list of 24 Dec 00:00; replaces every older time)
 0.25: the painted cloth of the village falls, heavy wood and cloth
-0.5: the compass is thrown over his head
-0.875: and caught
+0.5 to 0.75: the compass whirls once round in his right fist (light whoosh); it is not thrown any more
+0.875: it slaps into the hand, and he lands on the hill (small tock, soft thud)
 1.25: the valley clicks home; the first gold rule starts, arrives 1.875
-1.875: RIVER, first piece snaps straight
+1.875: he STAMPS (knee up 1.75) and the RIVER, first piece, snaps straight
 2.25: river, second piece (light)
 2.5: river, third piece, straight to the horizon; second gold rule starts, arrives 3.125
 3.125: TREES, nine pops, one every .125, the last at 4.125 (3.125 is the strong one; 3.875, 4.0, 4.125 are whole rows)
@@ -39,30 +42,36 @@
 11.875: hat, swan
 12.5: hat, lamb
 12.75 to 12.875: the one crooked canvas is put straight (tock at 12.875)
-13.125: cut to her. Everything stops
-13.375: a tear
-13.75: all the painted eyes turn to her (one soft eyeturn); she looks up
-14.25: she bows her head; brush strokes at 14.375 and 14.625
+13.125: cut to her. Everything stops. We go slowly closer until 14.6
+13.25, 13.5: two tiny dabs of her brush on the little poppy (almost nothing)
+13.75: ALL THE PAINTED EYES TURN (one soft eyeturn). She freezes and looks up at them
+14.0: a tear comes; it runs from 14.25 to 15.0
+14.25 to 14.375: first long brush stroke, over the poppy
+14.5 to 14.625: second long brush stroke. The poppy is gone
+14.75 to 15.0: nothing
 15.0: cut; one flower grows crooked, until 15.5
 15.5 to 16.0: the Fool leans in, very large
 16.25 to 16.8: straightens it, small creaks
 16.875: IT SNAPS (beat 27). Nothing for half a second after
-17.125: his face falls; 17.625 one blink
+17.125: his face falls; 17.375 one blink; 17.5 to 18.125 he is sorry
 17.6, 18.1, 18.9: three petals land
-17.5: one last gold line goes straight up, full height about 18.85
-19.0: all dark but the line
+18.125: THE GOLD COMES BACK INTO HIS EYES (beat 29; the note of the relic, low), and the last gold line starts to go up
+18.25 to 18.75: he lets go of the flower, it falls (18.8 a very soft touch)
+18.125 to 19.1: the line climbs, full height at 19.0 (it used to start at 17.5)
+19.2: all dark but the line
 19.375: end
 
-## The Fool's poses in the wide shot (one for each command)
-0.5 throws, 0.875 catches; 1.25 points with his whole body; 1.875 stamps; 2.125 leans back and judges; 2.5 the fencer; 3.125 conducts the trees; 3.75 deep, down at the fields; 4.375 compass on the shoulder, chest out; 4.875 arm straight up, 5.0 a signpost; 5.625 heels together, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands in the grass behind him and does not nod back.
+## The Fool's poses in the wide shot (one for each command; compass always in the right hand)
+0.5 whirls it, 0.875 catches; 1.25 points it across his chest with his whole body; 1.75 knee up, 1.875 stamps, compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head, open hand forward; 3.125 conducts the trees; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands in the grass behind him and does not nod back.
 
 ## Joins
-Frame 0 uses scene 5's last pose (compass in his right, tan-sleeved hand), its light and its grade, which blends into this scene's by 1.6; it is matched to the final of 22:15. The compass is then thrown to his left hand in plain sight. The last frame uses scene 7's own line sprite.
+Frame 0 uses scene 5's last pose (compass in his right, tan-sleeved hand), its light and its grade, which blends into this scene's by 1.6; it is matched to a still of scene 5's code of 23:55 (new ground, aged edges). The last frame uses scene 7's own line sprite.
 clock() in scene.py turns film seconds into the seconds the later shots were first timed in.
 
 ## Weak spots
 - The front five keep their own arms (each rig is one drawn gesture), so 'same pose' is same step, same nod, same hat, same smile.
 - The Fool is small in the wide shot, about half the frame high: his poses carry it, not his face.
+- Seen from close, the first stroke over the poppy is striped rather than brushed (three poses).
 - The straightened stem passes in front of his sleeve, held by two fingers drawn over it; look closely and it is paper.
 
 ## Sources (all with "use": "film" in research/sources)
@@ -76,6 +85,7 @@ clock() in scene.py turns film seconds into the seconds the later shots were fir
 bake_trees, bake_town, bake_misc, bake_hold, bake_ground, bake_order2, bake_close, bake_faces, bake_portrait, bake_flower, bake_flat. `cpu.py` draws the scene without the GPU for layout.
 bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower head, leaf, petal (after bake_flower).
 easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.
+bake_own.py: the painter's poppy, brush and two gold strokes, all from art already in this scene.
 bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder.
 Order when scene 5 changes: bake_flat.py, then bake_match.py PATH_OF_CPU_STILL (after scene 5's new final exists), then the final render.
 bake_city.py (after bake_town.py): town2.png, the city panel with a wall tower on each joint; castle.png, the town's own gate mirrored between its two bell towers. Same woodcut, no new source. keep.png is no longer used.

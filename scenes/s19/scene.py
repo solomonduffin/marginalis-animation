@@ -21,7 +21,7 @@ def cam2(S,P):
 def live(S,t,C):
     """C: page point in the middle of the picture, and the scale"""
     g=1+.0085*PT.sm(PT.pr(t,.5,2.6))          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
-    S.camera(C[0],C[1],0,C[2]); S.sprite(S.wood,0,80,w=5200)
+    S.camera(C[0],C[1],0,C[2]); S.mg.desk()
     if S.X: S.sprite(S.vel,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30); S.X.fullpage(S,S.X.DUR+t,margin=False,c=(C[0]/g,80+(C[1]-80)/g,C[2]*g)); S.camera(C[0],C[1],0,C[2])
     else:
         S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30)
@@ -34,14 +34,14 @@ def draw(S,t):
         with S.group(keep=True) as g: live(S,t,C)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         L=PT.plate(); k=P['dist']/L['dist']; f=2666.667/L['dist']; win=(.5+(P['target'][0]-L['target'][0])*f/1920,.5-(P['target'][1]-L['target'][1])*f/1080,k)
-        flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.5,2.7))*(1-sm(pr(t,5.,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.5,PT.T3N)))
+        flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.4,2.5))*(1-sm(pr(t,4.95,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.2,PT.T3N)))
         S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
         mx=lambda u,v:u+(v-u)*flat; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
-    o=t+PT.SH; P=PT.s19(min(o,PT.TEND)); f=int(round(min(o,PT.TEND)*24)); pg=None          # o: the clock of the 3D frames
+    o=PT.clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); pg=None          # o: the clock of the 3D frames
     if o<13.3:
         with S.group(keep=True) as g: live(S,t,(0,80,.4655)); S.mg.glow(t,.8)
         pg=g['tex']; pg.build_mipmaps(); pg.filter=(9987,9729)
-    after=1-sm(pr(o,19.45,20.35)); S.camera(); S.book.draw(o,P,f=f,page=pg,mini=False,ex=EX+(1.35-EX)*sm(pr(o,PT.T3,14.)),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.)
-    if o>PT.OUTAT+.1: S.book.smoke(o,PT.s19(PT.TEND),PT.OUTAT+.15,1-sm(pr(o,19.9,20.45)))
-    S.post.update(fade=sm(pr(o,20.1,20.45)))
+    after=1-.45*sm(pr(o,19.45,20.2))-.55*sm(pr(o,20.2,21.15)); S.camera(); S.book.draw(o,P,f=f,page=pg,mini=False,ex=EX+(1.35-EX)*sm(pr(o,PT.T3,14.)),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.)
+    if o>PT.OUTAT+.1: S.book.smoke(o,PT.s19(PT.TEND),PT.OUTAT+.15,1-sm(pr(t,14.9,15.35)),life=1.6,em=.70)
+    S.post.update(fade=sm(pr(t,15.0,15.35)))
 EX=1.80

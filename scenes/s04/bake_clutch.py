@@ -50,9 +50,15 @@ def eye(name,o,px=0,py=0):
     ew=np.dstack([np.full((n,n),1.),np.full((n,n),.93),np.full((n,n),.72)]).astype(np.float32); q=np.hypot(x-px,y-py); iris=ss(.60,.57,q); ic=np.array([1.,.74,.16])*(1-.45*lines(np.arctan2(y-py,x-px)*9,np.full((n,n),.38,np.float32))[...,None]); ew=ew*(1-iris[...,None])+ic*iris[...,None]
     for r0,wd in((.60,.035),(.36,.05)): k=ss(wd,wd*.4,np.abs(q-r0))[...,None]; ew=ew*(1-k)+np.array([.13,.06,.02])*k
     k=ss(.17,.14,q)[...,None]; ew=ew*(1-k)+np.array([.05,.02,.01])*k; ew*=(.62+.38*ss(0,.34,y-top))[...,None]
+    if o==0:      # asleep: one curved line and five lashes
+        cv=.30*(1-x*x)-.02; shut=ss(.055,.02,np.abs(y-cv))*(np.abs(x)<.92); 
+        for q0 in(-.66,-.34,0.,.34,.66): xl=q0*(1+.42*(y-(.30*(1-q0*q0)))/.3*.55); shut=np.maximum(shut,ss(.036,.012,np.abs(x-xl))*((y>.28*(1-q0*q0))&(y<.30*(1-q0*q0)+.24)))
+        lidc=lidc*(1-shut[...,None])+np.array([.07,.035,.015])*shut[...,None]; ins=ins*0; lidc=lidc*(1-.28*ss(.02,.5,cv-y)[...,None]*0); top=bot=np.full((n,n),9.,np.float32)
     c=lidc*(1-ins[...,None])+ew*ins[...,None]; ln=np.maximum(ss(.055,.02,np.abs(y-top)),ss(.045,.015,np.abs(y-bot)))*(np.abs(x)<1.0); ln=np.maximum(ln,ss(.05,.02,np.abs(np.hypot(x/1.06,y/.98)-1.09))); c=c*(1-ln[...,None])+np.array([.10,.05,.02])*ln[...,None]; wr(C+name+'.png',c,lid)
 eye('eye0',0.); eye('eye1',.28,-.1,0); eye('eye2',.66,-.1,-.1); eye('eye3',1.,-.26,-.22)
 Z=np.zeros((900,1500,3),np.float32)+.25; X_=0
 for f,sc,(x,y) in (('motley2/armR',.7,(0,0)),('motley2/armR_pull',.7,(420,0)),('eye0',.5,(840,0)),('eye1',.5,(1040,0)),('eye2',.5,(1240,0)),('eye3',.5,(840,200)),('grab0',.7,(40,600)),('grab1',.7,(780,600))):
     b=cv2.imread(C+f+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255; b=cv2.resize(b,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)[:900-y,:1500-x]; q=Z[y:y+b.shape[0],x:x+b.shape[1]]; q[:]=q*(1-b[...,3:])+b[...,:3]*b[...,3:]
 cv2.imwrite(sys.argv[3],(Z*255).astype(np.uint8))
+# ---- the lower fingers of the reaching hand: cut off the splinter that the first bake left at their tip
+q=cv2.imread(D+'hand_point.png',cv2.IMREAD_UNCHANGED); al=q[...,3].copy(); op=cv2.morphologyEx(al,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))); z=np.zeros_like(al); z[72:,262:]=255; al=np.where(z>0,np.minimum(al,cv2.GaussianBlur(op,(0,0),.8)),al); q[...,3]=al; cv2.imwrite(D+'hand_point.png',q)

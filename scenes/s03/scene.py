@@ -1,14 +1,14 @@
 """s03 THE DARK WOOD. A paper theatre of 18 depths cut from Gerard David's two forest panels (Mauritshuis), with trunks, plants and a stag from Antwerp, Bening and Phebus.
 Everything is placed as it looks with the camera at rest; the camera only moves forward."""
 from kit import *
-import numpy as np, math, skia
+import numpy as np, math, skia, cv2
 import sys; sys.path.insert(0,'scenes/t_drolleries')
 from moves import snail_crawl, snail_x as _snx
 from scipy.interpolate import PchipInterpolator as PCH
 DUR=10.5
 F=1600.; C='assets/cut/s03/'
-TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left','t_two','t_thin','t_beh','t_r','t_trunk']
-LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag','p_stag_shut','p_fox_body','p_lamp','f_top','b_a','b_b','b_c']
+TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left2','t_two','t_thin','t_beh','t_r','t_trunk']
+LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump2','p_mush','p_stag','p_stag_shut','g_blades','g_fringe','p_lamp2','f_top','b_a','b_b','b_c']
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
@@ -97,7 +97,7 @@ def setup(S):
         for k in('_l','_r'): S.lt[n+k]=S.tex(C+n+k+'.png')
     for n in LV: S.lt[n+'_g']=S.tex(C+n+'_g.png')
     for k in('owl_body','owl_head','owl_shut'): S.tx['p_'+k]=S.tex(C+'p_'+k+'.png'); S.lt['p_'+k+'_g']=S.tex(C+'p_'+k+'_g.png')
-    for k in('open','wide','shut'): S.tx['p_fox_'+k]=S.tex(C+'p_fox_'+k+'.png'); S.lt['p_fox_'+k+'_g']=S.tex(C+'p_fox_head_g.png')
+    for k in FOX: S.tx[k]=S.tex(C+k+'.png'); S.lt[k+'_g']=S.tex(C+k+'_g.png')
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.snail=Puppet(S,'assets/cut/cast/snail'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,0]+=STAND-S.path[44,0]
 def draw(S,t):
     v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
@@ -112,10 +112,10 @@ def paint(S,t,T0=None):
     p=step(t if T0 is None else T0); n=int(round(p*8)); cx,cy,cz=cam(t); S.camera(cx,cy,cz); g=gold(t); dk=dark(t)
     gx,gy=S.project(GX,GY,GZ); gn=(gx/540,-gy/540)
     S.post.update(paper=.40,vig=.34,vcol=(.26,.30,.36),bloom=.5,grain=.024,contrast=1.05,expo=1.02)
-    def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,lx=None,**fx):
+    def pc(n,x,y,z,h,flip=False,ax=.5,ay=1.,hz=None,rot=0,sh=.42,rim=1.,gk=1.,br=1.,lx=None,op_=1.,**fx):
         d=F+z-cz
         if d<90: return
-        r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=1. if d>300 else (d-90)/210.
+        r=F/(F+z); hk=1-math.exp(-max(0.,d-1300)/5600.) if hz is None else hz; op=op_*(1. if d>300 else (d-90)/210.)
         nl=.52 if z<=0 else .78; near=1. if d>1500 else nl+(1-nl)*smooth((d-300)/1200); soft=0. if d>1000 else min(2.4,(1000-d)/300)
         sx,sy=S.project(x if lx is None else lx,y-h*.5*ay,z); edge=1-.42*smooth(abs(sx-gx*.5)/1150); b=dk*br*near*edge; mc=tuple(m*dk*(.55+.45*edge) for m in MIST)
         kw=dict(h=h,flip=flip,anchor=(ax,ay),z=z,rot=rot,sharp=soft-.5,opacity=op)
@@ -134,18 +134,18 @@ def paint(S,t,T0=None):
     # ---- the far wood: 15500 to 6000 away
     row(15500,135,((-1560,'w_far',800,0),(-520,'w_far',800,1),(520,'w_far',800,0),(1560,'w_far',800,1)),hz=.62,sh=0,rim=.4)
     mist(1,.42,-.08,.4)
-    row(11500,58,((-820,'t_two',600,0),(-640,'t_thin',620,1),(-415,'t_beh',620,0),(-250,'t_r',620,0),(-95,'t_two',620,1),(45,'t_thin',640,0),(118,'t_beh',620,1),(268,'t_thin',640,0),(350,'t_left',640,1),(505,'t_r',640,1),(690,'t_two',640,0),(880,'t_beh',640,0)),sh=.2)
+    row(11500,58,((-820,'t_two',600,0),(-640,'t_thin',620,1),(-415,'t_beh',620,0),(-250,'t_r',620,0),(-95,'t_two',620,1),(45,'t_thin',640,0),(118,'t_beh',620,1),(268,'t_thin',640,0),(350,'t_left2',640,1),(505,'t_r',640,1),(690,'t_two',640,0),(880,'t_beh',640,0)),sh=.2)
     row(11300,84,((-480,'b_a',150,0),(420,'b_b',140,1),(640,'b_a',170,0),(-900,'b_b',180,1),(-760,'f_low2',150,0),(-250,'f_low2',150,1),(260,'f_low2',140,0),(760,'f_low2',150,1)))
     ground(11200,46,190,[(-900,1,6),(860,0,4),(-60,2,0)],.85)
     if g>0: rays(S,t,n,g); glint(S,t,g,dk)
     mist(2,.44)
-    row(7300,84,((-900,'t_r',860,0),(-560,'t_left',880,0),(-330,'t_thin',860,1),(-165,'t_two',880,1),(20,'t_beh',860,1),(330,'t_thin',860,1),(445,'t_two',880,0),(640,'t_r',860,0),(960,'t_left',880,1)))
+    row(7300,84,((-900,'t_r',860,0),(-560,'t_left2',880,0),(-330,'t_thin',860,1),(-165,'t_two',880,1),(20,'t_beh',860,1),(330,'t_thin',860,1),(445,'t_two',880,0),(640,'t_r',860,0),(960,'t_left2',880,1)))
     row(7100,122,((-900,'f_low2',190,1),(-420,'f_low',170,0),(40,'f_low2',150,0),(520,'f_low',170,1),(960,'f_low2',190,1)))
     ground(7000,72,280,[(-980,0,0),(900,1,8),(60,0,0)],.85)
     mist(3,.36)
     row(5000,-190,((-640,'f_crown',560,0),(140,'f_crown',470,1),(860,'f_crown',560,1)))
     row(4800,150,((-880,'b_b',330,0),(-560,'b_a',300,1),(-215,'b_b',250,1),(610,'b_a',290,0),(930,'b_b',340,1)))
-    row(4600,112,((-1080,'t_dl2',1200,0),(-720,'t_thin',1100,1),(-430,'t_r',1120,1),(-110,'t_left',1100,0),(480,'t_dl2',1200,1),(760,'t_beh',1100,1),(1080,'t_two',1100,0)))
+    row(4600,112,((-1080,'t_dl2',1200,0),(-720,'t_thin',1100,1),(-430,'t_r',1120,1),(-110,'t_left2',1100,0),(480,'t_dl2',1200,1),(760,'t_beh',1100,1),(1080,'t_two',1100,0)))
     row(4400,170,((-820,'f_low',240,0),(-260,'f_low2',220,1),(440,'f_low2',200,0),(900,'f_low',250,1)))
     ground(4300,104,380,[(1050,0,0),(-960,2,10),(120,1,0)],.80)
     mist(4,.30)
@@ -154,29 +154,31 @@ def paint(S,t,T0=None):
     row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if LOOK<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if LOOK<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',560,274,2402,165,br=1.05); pc('f_low2',538,246,2400,158,flip=True,br=1.05); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
-    row(1200,300,((-700,'t_main',1700,0),(860,'t_left',1500,1)))
+    row(1200,300,((-700,'t_main',1700,0),(860,'t_left2',1500,1)))
     row(1000,330,((600,'f_low',250,0),(-560,'g_tuss2',210,0),(860,'f_low2',220,1),(-960,'f_low',300,1)))
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
     row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1)))
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
+    for gx_,fl in((0,False),(-2246,True))[:2 if t<2.6 else 1]: pc('g_blades',gx_,1050-1000*(1-1186/(1276*1.55)),300,1000*1186/(1276*1.55),flip=fl,sh=0,gk=1.25,br=.78,lx=0,sx=1.3)      # drawn grass on the very same slope
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1),(-1130,'f_low',330,0)))
     pc('p_mush',545,408,60,46,gk=.6); pc('p_mush',596,424,50,34,flip=True,gk=.6)
     ba=keys(t,[(.8,0),(2.1,1.),(4.8,1.),(5.4,.50),(8.1,.30),(8.7,0)])
     if ba>0: bx,by=S.project(-300,150,120); S.shader(BANK,dict(c=(bx/540,-by/540),amt=float(.88*ba),mc=tuple(m*dk for m in(.265,.480,.440))),res=.25)      # pale mist behind him: he stands out as one clean cut-out
-    pc('p_stump',-640,388,420,330,flip=True,br=1.05); owl(S,n,pc); eyes(S,t,n,g,dk)
+    pc('p_stump2',-640,388,420,330,flip=True,br=.86); owl(S,n,pc); eyes(S,t,n,g,dk)
     fox(S,n,pc,dk)
-    for a,b,z,h,ro,fl in LAMPS[:1]: X,Y,k=at(a,b,z); pc('p_lamp',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=.06,br=.92,sh=.5,gk=.6); pc('g_tuss0',X,Y+16/k,z-5,44/k,br=.95)
+    for a,b,z,h,ro,fl in LAMPS[:1]: X,Y,k=at(a,b,z); pc('p_lamp2',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=.06,br=.78,sh=.5,gk=.6,sat=.88); pc('g_tuss0',X,Y+16/k,z-5,44/k,br=.95)
     fool(S,t,n,g,dk,gx,gy)
+    if t<8.75: pc('g_fringe',STAND-28,YG+25,-6,66,br=.92,sh=0,hz=0,gk=.8,op_=max(0,1-max(0,t-8.3)/.4))      # a few blades stand before his feet
     row(-60,540,((770,'g_tuss2',330,1),(-880,'g_tuss1',380,0),(470,'g_tuss0',150,0)))
     row(-120,585,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
     pc('p_blue',560,520,-110,130,flip=True)
-    for a,b,z,h,ro,fl in LAMPS[1:]: X,Y,k=at(a,b,z); pc('p_lamp',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=0,br=.80,sh=.5,gk=.6); pc('g_tuss0',X,Y+26/k,z-5,74/k,br=.85)
+    for a,b,z,h,ro,fl in LAMPS[1:]: X,Y,k=at(a,b,z); pc('p_lamp2',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=0,br=.70,sh=.5,gk=.6,sat=.88); pc('g_tuss0',X,Y+26/k,z-5,74/k,br=.85)
     mist(6,.10,-.75,.25)
     if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[50,50],[21,21]],[(GOLD[0]*.34*r,GOLD[1]*.36*r,GOLD[2]*.40*r,1.),(1.5*r,1.1*r,.52*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
     # ---- near and dark
@@ -186,12 +188,13 @@ def paint(S,t,T0=None):
     row(-560,640,((-720,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
     if t<3: curtain(S,t,dk)
     if t<1.15: S.sprite(C+'in_trunk.png',-1060-(1150*t+1250*t*t),0,h=1290,anchor=(0,.5),screen=True,shadow=.8,shadow_blur=60,shadow_off=(10,6),shadow_col=(0,.012,.012))      # the trunk that closed s02 slides on
+FOX=['p_fox_'+k for k in('open_m4','open_2','wide_m16','wide_m14','wide_m11','wide_m10','wide_10','shut_24','shut_34','open_m4_w','open_2_w','wide_m11_w','wide_10_w')]
 LAMPS=[(915,268,700,92,18,True),(640,600,-150,132,-52,False)]      # lantern berries: screen point of the stem, depth, height, turn
 def fox(S,n,pc,dk):
     '''the one right behind him. Creeps when he creeps, sleeps when he looks, stares when he does not'''
     z=50; X,Y,k=at(-432,392,z); s=.385/k; dx=(-(HOOT-n)*41. if n<HOOT else 0 if n<AWAY+3 else 9. if n<AWAY+5 else 17. if n<47 else 17.-26*(n-46)); walk_=n<HOOT or n in(AWAY+3,AWAY+5) or n>46
     if n>62: return      # it wants nothing to do with that light, and backs away behind the tree
-    rb=(1.8 if n%2 else -1.4) if walk_ else 0; dy=(-5. if n%2 else 0) if walk_ else 0
+    rb=(1.0 if n%2 else -.8) if walk_ else 0; dy=(-3. if n%2 else 0) if walk_ else 0
     nm,rh='p_fox_open',[-4,2][(n//4)%2]
     if HOOT<=n<LOOK: nm,rh='p_fox_wide',-10
     elif LOOK<=n<AWAY: nm,rh='p_fox_shut',34 if n>LOOK else 24
@@ -199,10 +202,11 @@ def fox(S,n,pc,dk):
     elif n>=40: nm,rh='p_fox_wide',-14 if n<47 else 10
     jx,jy=X+dx,Y-435*s+dy; w=(F+z)/F
     S.points([[X+dx-640*s,Y+2],[X+dx-60*s,Y-46*s]],[[760*s,40*s],[560*s,34*s]],(0.,.012,.016,.62),z=z); 
-    pc(nm,jx,jy,z,470*s,flip=True,ax=310/370,ay=415/470,rot=rh+rb,hz=.05,br=.80,sh=.25,gk=.7)
-    pc('p_fox_body',jx,jy,z,930*s,ax=1440/1560,ay=455/930,rot=rb,hz=.10,br=.64,sh=.45,gk=.7)
+    st='_w' if walk_ and n%2 and f'{nm}_{rh}_w'.replace('-','m') in FOX else ''
+    pc(f'{nm}_{rh}{st}'.replace('-','m'),jx,jy,z,1000*s,ax=1440/1900,ay=525/1000,rot=rb,hz=.10,br=.70,sh=.45,gk=.7,sat=.86)      # one piece: bake_r4.py bends the neck
 def owl(S,n,pc):
     '''sits behind him. It is the sound. When he looks, it is asleep.'''
+    if n<9: return      # behind the Fool his head would sit on the Fool's shoulders
     x,y,z,h=-662,176,430,205; k=h/654.; hy=y-h+211*k       # bottom of the head picture
     shut=(LOOK<=n<AWAY) or n in(11,44,62); fl=-1 if (n in(6,7,8,9) or 41<=n<56 or n>=70) else 1; bob={HOOT-1:-4,HOOT:5,HOOT+1:4,HOOT+2:2}.get(n,0)
     pc('p_owl_body',x,y,z,h,br=1.0); nm='p_owl_shut' if shut else 'p_owl_head'
@@ -238,7 +242,7 @@ def eye(c,kind,shut,lx,ly):
             c.drawCircle(px,py,r,skia.Paint(Color=skia.Color(196,140,44),AntiAlias=True)); c.drawCircle(px,py,r,W(1.4,(92,58,20)))
             if kind=='cat': c.drawOval(skia.Rect.MakeXYWH(px-1.9,py-r*.95,3.8,r*1.9),ink)
             else: c.drawCircle(px,py,r*.50,ink)
-            c.drawCircle(px-r*.3*s,py-r*.35,1.5,skia.Paint(Color=skia.Color(255,250,225),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,1.5); q.quadTo(-w*.2,-h*1.4,w,h*.2); c.drawPath(q,W(3.2,(60,60,30,120))); c.restore(); c.drawPath(P,W(2.,(12,16,16)))
+            [c.drawLine(px+r*.55*math.cos(u),py+r*.55*math.sin(u),px+r*.93*math.cos(u),py+r*.93*math.sin(u),W(.55,(104,62,20))) for u in np.arange(0,6.28,.42)]; c.drawCircle(px-r*.3*s,py-r*.35,1.1,skia.Paint(Color=skia.Color(236,222,176),AntiAlias=True)); q=skia.Path(); q.moveTo(-w,1.5); q.quadTo(-w*.2,-h*1.4,w,h*.2); c.drawPath(q,W(3.2,(60,60,30,120))); c.restore(); c.drawPath(P,W(2.,(12,16,16)))
         c.restore()
 EYES=[(-725,-300,2350,104,'cat',9),(-398,-392,2200,82,'owl',99),(-722,-98,1500,92,'sly',4),(345,-425,2350,96,'owl',99),(-128,-438,2100,76,'dog',2),(808,-196,2000,114,'cat',99),(598,-118,3300,64,'dog',0),(-402,-128,2300,70,'dog',6),(700,-262,2300,84,'sly',7),(535,50,780,62,'owl',3),(890,176,1700,98,'cat',10)]      # where they are on the screen during the trick, depth, width of the pair, and how long after the light has come they slip away (99 = they stay)
 def eyes(S,t,n,g,dk):
@@ -252,28 +256,35 @@ def eyes(S,t,n,g,dk):
         tx,ty=(GX,GY) if 40<=n<54 else (-318,170); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4); far=z>2600
         S.points([[x,y]],[[150*s,84*s]],(.004,.022,.028,.62),z=z)
         S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05*pop,z=z,bright=(1.12 if not shut else .72)*dk*(.86 if far else 1.),flat=(.05 if not shut else .22)+.10*far,flatcol=MIST)
+def byhand(a,seed,shut):
+    '''drawn by a pen, not by a compass: the line wobbles, the paint is thin, streaky and a little dirty'''
+    r=np.random.default_rng(seed); h,w=a.shape[:2]; N=lambda sx,sy:(lambda n:n/n.std())(cv2.GaussianBlur(r.normal(size=(h,w)).astype(np.float32),(0,0),sigmaX=sx,sigmaY=sy)); Y,X=np.mgrid[0:h,0:w].astype(np.float32)
+    f=a.astype(np.float32)/255; f[...,:3]*=f[...,3:]; o=cv2.remap(f,X+N(11,11)*2.3+N(3,3)*.5,Y+N(11,11)*2.0+N(3,3)*.5,cv2.INTER_LINEAR); al=o[...,3:]; c=o[...,:3]/(al+1e-4)
+    if not shut: st=N(1.1,4.5)*.075+N(2.2,2.2)*.05+N(14,9)*.06; c=c*(1+st)[...,None]*np.array([.93,.90,.84],np.float32); L=c@np.array([.3,.59,.11],np.float32); c=L[...,None]+(c-L[...,None])*.88
+    return np.ascontiguousarray((np.dstack([c.clip(0,1),al.clip(0,1)])*255).astype(np.uint8))
 def eyetex(S,kind,shut,q,lx,ly):
     k=('eye',kind,shut,0 if shut else q)
     if k not in S._texs:
         a=np.zeros((150,300,4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(150,75); c.scale(3,3); eye(c,kind,shut,lx,ly); s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; a=np.ascontiguousarray(a)
         if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: a=a[...,[2,1,0,3]].copy()
-        al=a[...,3:4].astype(np.float32); a=np.concatenate([np.where(al>0,np.clip(a[...,:3]*255./np.maximum(al,1),0,255),0),al],-1).astype(np.uint8); S.tex(a,key=k)
+        al=a[...,3:4].astype(np.float32); a=np.concatenate([np.where(al>0,np.clip(a[...,:3]*255./np.maximum(al,1),0,255),0),al],-1).astype(np.uint8); S.tex(byhand(a,(dict(owl=3,cat=17,dog=31,sly=47)[kind]+q),shut),key=k)
     return S._texs[k]
 def fool(S,t,n,g,dk,gx,gy):
     q,f,sw,m,st=S.film[n]; x,dy=S.path[n]; y=YG+dy; z=0 if n<65 else 22*(n-65); y=(YG)*F/(F+z)+dy; h=H0*F/(F+z); far=F+z-S.cam[2]
     if far<130: return
+    tt=n/8+1e-4; lift=keys(t,[(1.5,0),(2.3,1.),(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose
     with S.group(keep=True) as G:
-        if n>8: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=t,pose=snail_crawl(n/8,1.1),face='asleep' if LOOK<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
-        S.fool.draw(x,y,h,t=t,pose=add(q,{k:v*.6 for k,v in dangle(t).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL') if 'foreLo' in q else ('marotte',),mface=m,flip=True,seed=3,z=z)
+        if n>8: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if LOOK<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
+        S.fool.draw(x,y,h,t=tt,pose=add(q,{k:v*.6 for k,v in dangle(tt).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL') if 'foreLo' in q else ('marotte',),mface=m,flip=True,seed=3,z=z)
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
     fx,fy=S.project(x+6,YG*F/(F+z)+2,z); vis=min(1.,(far-130)/260)
     S.points([[x+5,YG*F/(F+z)+3]],[[230,34]],(0.,.010,.014,.80*vis),z=z)
     S.shader(CAST,dict(tx=G['tex'],ft=(fx/540,-fy/540),a=float(dx/nn*1.15),b=.30,k=float((.20+.42*min(1,g))*vis),siz=float(h*k/540)))
-    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.58),ck=.42*dk,dk=1.14*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
+    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.58),ck=.42*dk,dk=(1.14+.20*lift)*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
 CUR=[# behind
-(-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
+(-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left2',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front
-(-880,'t_ivy',3000,0,.50,1.25,.85),(-665,'t_two',1500,1,.40,1.3,.9),(890,'t_ivy',2900,1,.46,1.25,.85),(660,'t_left',1560,0,.36,1.3,.9),(-440,'t_dl',3500,1,.26,1.45,.95),(425,'t_dl2',2900,1,.22,1.45,.95),(-190,'t_main',2300,0,.12,1.65,1.),(150,'t_spin1',2700,1,.05,1.75,1.05)]
+(-880,'t_ivy',3000,0,.50,1.25,.85),(-665,'t_two',1500,1,.40,1.3,.9),(890,'t_ivy',2900,1,.46,1.25,.85),(660,'t_left2',1560,0,.36,1.3,.9),(-440,'t_dl',3500,1,.26,1.45,.95),(425,'t_dl2',2900,1,.22,1.45,.95),(-190,'t_main',2300,0,.12,1.65,1.),(150,'t_spin1',2700,1,.05,1.75,1.05)]
 def curtain(S,t,dk):
     for x,nm,h,fl,t0,far,br in CUR:
         u=ease_io(prog(t,t0*.7+.04,t0*.7+1.75),2.2); s=1+.5*u; sg=1 if x>-70 else -1; ax,ay=(.5,.5)

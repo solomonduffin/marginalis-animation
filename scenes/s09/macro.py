@@ -2,7 +2,7 @@
 import numpy as np, math, cv2, os
 from kit import *
 SRC='''
-uniform sampler2D hub,vel; uniform float press,hr,hair,rip,rw,li,zm,dk; uniform vec2 pan;
+uniform sampler2D hub,vel,drawn; uniform float press,hr,hair,rip,rw,li,zm,dk; uniform vec2 pan;
 float hf(vec2 q){ float r=length(q); float a=atan(q.y,q.x); float d=pow(r/215.,1.25); float h=-150.*exp(-d)*press; float pk=(sin(a*11.+.6*sin(r*.012))+.6*sin(a*17.+2.)+.5*sin(a*7.+4.+r*.004)); h+=pk*11.*press*smoothstep(26.,110.,r)*exp(-r/300.); h-=rip*0.; h+=li*0.; h+=hr>0.?10.*exp(-pow((r-hr*1.35)/11.,2.)):0.; h+=rip*34.*exp(-r/420.)*(.6+.4*sin(a*7.+1.)); return h; }
 float cr(int j,float r){ float f=float(j); return 24.*sin(.010*r+f*2.1)+8.*sin(.031*r+f*4.7)+2.5*sin(.09*r+f*1.3)+1.*sin(.27*r+f*5.); }
 float open_(vec2 q){ float r=length(q); float a=atan(q.y,q.x); float n=(fbm(q*.07)-.5)*1.6+(vnoise(q*.4)-.5)*.35; float d=1e3; if(hr>0.) d=r-hr*(1.+.17*sin(3.*a+1.)+.13*sin(5.*a+3.)+.10*sin(9.*a))-n*5.;
@@ -15,10 +15,11 @@ vec4 image(vec2 p){
  float sh=.30+.72*k; sh*=1.-.38*press*exp(-r/70.); vec3 col=c*sh*vec3(1.05,.95,.80); float sp=pow(max(dot(n,normalize(L+vec3(0,0,1.))),0.),40.); col+=vec3(1.,.85,.6)*sp*.10;
  col*=1.-dk; if(hair>0.){ float t=0.; for(int j=0;j<13;j++){ float A=float(j)*.4833+.3*sin(float(j)*5.); float da=mod(a-A+3.14159,6.28318)-3.14159; if(cos(da)<0.) continue; float x=r*cos(da),y=r*sin(da)-(vnoise(vec2(x*.045,float(j)*7.))-.5)*22.*smoothstep(0.,50.,x); float LL=hair*(70.+110.*hash11(float(j)+3.)); if(x<LL) t=max(t,smoothstep(2.4,.6,abs(y)/(.45+1.4*(1.-x/LL)))); }
   for(int j=0;j<3;j++){ float rr=38.+34.*float(j)+(vnoise(vec2(a*2.6,float(j)*9.))-.5)*26.; float m=step(.46,vnoise(vec2(a*2.2+3.*float(j),4.))); t=max(t,m*smoothstep(1.9,.4,abs(r-rr))*smoothstep(.25,.9,hair)); } col=mix(col,vec3(.16,.085,.055)*sh,smoothstep(.35,1.,t)*.80); col=mix(col,vec3(.95,.87,.70)*sh,smoothstep(.02,.30,t)*(1.-smoothstep(.30,.6,t))*.55); }
- float d=open_(q); vec3 I=iris(a,r);
- if(d<200.){ float m=vnoise(q*.4); float band=smoothstep(9.+8.*m+20.*rip*(.4+m),1.+3.*rip,d)*step(0.,d)*step(.5,max(hr,rip*50.)); col=mix(col,vec3(.95,.88,.73)*(.72+.5*vnoise(q*vec2(.7,.2)*1.3))*sh,band); float dn=max(-d,0.); vec3 in_=mix(vec3(.30,.20,.13)*(.4+.9*vnoise(vec2(a*14.,1.))),vec3(.018,.010,.014),smoothstep(0.,7.,dn)); 
-  vec3 ly=mix(I*1.15,vec3(1.12,1.05,1.3),smoothstep(6.,60.,dn)); in_=mix(in_,ly,clamp(li*1.4,0.,1.)); col=mix(col,in_,smoothstep(.8,-.8,d)); }
- col+=I*li*(exp(-max(d,0.)/9.)*.42+exp(-max(d,0.)/120.)*.40)*(.25+c)*step(0.,d)*(1.-.0); col+=I*li*rip*.30*exp(-r/700.); return vec4(col,1.); }
+ float d=open_(q); vec3 I=iris(a,r); float rk=smoothstep(0.,.15,rip)*smoothstep(40.,8.,max(d,0.));
+ if(d<200.){ float m=vnoise(q*.4); float rp=smoothstep(0.,.15,rip); vec2 gd=vec2(0.); if(abs(d)<60.) gd=vec2(open_(q+vec2(3.,0.))-d,open_(q+vec2(0.,3.))-d)/3.; float sd=smoothstep(-.4,.6,dot(gd,vec2(.62,.58))/max(length(gd),.2)); float band=smoothstep((9.+8.*m+20.*rip*(.4+m))*mix(1.,mix(.35,1.,sd),rp),1.+3.*rip,d)*step(0.,d)*step(.5,max(hr,rip*50.)); col=mix(col,mix(vec3(.95,.88,.73),vec3(.50,.36,.24),rp)*(.72+.5*vnoise(q*vec2(.7,.2)*1.3))*sh,band*(1.-.35*rp)); col*=1.-.70*rp*smoothstep(2.6,.2,d)*step(0.,d); float dn=max(-d,0.); vec3 in_=mix(vec3(.30,.20,.13)*(.4+.9*vnoise(vec2(a*14.,1.))),vec3(.018,.010,.014),smoothstep(0.,7.,dn));
+  float T_=mix(15.,8.,sd)*(.6+.8*vnoise(q*.13+3.))*rp; float lay=vnoise(vec2(d*.9,dot(q,vec2(gd.y,-gd.x))*.07)); vec3 wl=mix(vec3(.13,.07,.045),vec3(.40,.25,.15),sd*.8)*(.5+.8*lay)*mix(1.2,.5,clamp(dn/max(T_,1.),0.,1.)); vec3 dr=texture(drawn,v).rgb;
+  vec3 ly=mix(I*1.15,dr*1.05,smoothstep(.0,.35,rip)); in_=mix(in_,ly,clamp(li*1.4,0.,1.)); in_=mix(in_,wl,rp*smoothstep(T_+1.,T_-1.,dn)); col=mix(col,in_,smoothstep(.8,-.8,d)); }
+ col+=I*li*(exp(-max(d,0.)/9.)*.42*(1.-.85*smoothstep(0.,.15,rip))+exp(-max(d,0.)/120.)*.40)*(.25*(1.-.7*rk)+mix(c,min(c,col*1.5),rk))*step(0.,d)*(1.-.0); col+=I*li*rip*.30*exp(-r/700.); return vec4(col,1.); }
 '''
 def prep(root):
     o=os.path.join(root,'assets/cut/s09/needle.png')

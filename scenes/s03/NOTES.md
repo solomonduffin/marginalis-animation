@@ -11,10 +11,10 @@
 - book/border_vegetable_gold (Hours leaf, Cleveland, about 1530, CC0): the red lantern berries.
 - assets/plates/s02/closing.png: the trunk that closes s02, copied to assets/cut/s03/in_trunk.png and given a right edge.
 - Shared puppets: the Fool, the Marotte, the snail (Ormesby Psalter, Bodleian Douce 366, CC BY-NC: needs its credit line).
-- Drawn by us: the pairs of eyes, the owl's shut lids, grass blades along the hill edges, the gold rays, the stag's shut lid. Shaders: mist, light, cast shadow.
+- Drawn by us: the pairs of eyes, the owl's shut lids, grass blades along the hill edges and the fine grass over the meadow (g_blades, g_fringe), bark lines on the stump, the gold rays, the stag's shut lid. Shaders: mist, light, cast shadow.
 
 ## How it is made
-`bake.py` cuts every piece, grades all books to one dusk palette and makes a second picture of each piece as it looks when lit from the left, the right or through the leaves. `scene.py` paints 18 depths and adds that light according to where the piece stands around the glint. `bake_fox.py` makes the fox and the berries. `posecheck.py out.png n,n,n` draws the Fool's poses on the CPU. `dry.py` runs all frames without a GPU to catch mistakes. Contact and cast shadows are made from the Fool's own outline. The standing foot never slides (`lock`).
+`bake.py` cuts every piece, grades all books to one dusk palette and makes a second picture of each piece as it looks when lit from the left, the right or through the leaves. `scene.py` paints 18 depths and adds that light according to where the piece stands around the glint. `bake_fox.py` makes the parts of the fox and the berries; `bake_r4.py` puts the fox together in one piece and bends its neck for each pose (p_fox_KIND_ANGLE), draws the grass, lines the stump, models the leaves of the berries (p_lamp2) and paints out a cut-off clump of ivy (t_left2). `fit_in.py` corrects in_trunk.png until the first frame equals the last frame of s02 (in_trunk0.png is the uncorrected one). `posecheck.py out.png n,n,n` draws the Fool's poses on the CPU. `dry.py` runs all frames without a GPU to catch mistakes. Contact and cast shadows are made from the Fool's own outline. The standing foot never slides (`lock`).
 
 ## Decisions
 - IN is the very trunk that ended s02. It slides on out of frame and more trunks part behind it.
@@ -26,6 +26,10 @@
 - The camera flies the last 2.4 s with real motion blur (20 samples a frame). The stag stands still, blinks once (8.88) and watches us pass.
 - The glint opens as painters drew holy light: fine gold rays, one straight, one waved, behind the trunks. They are strongest at 5.08 and fade to a whisper.
 - The Marotte says no by really turning its head (mirror image on each pose), not by wobbling.
+
+- Round 4 (23:40 to 00:15): the eyes are drawn with a wobbling pen and streaky paint instead of clean vector shapes; the fox and the berries are muted so that the Fool stays the strongest colour; he gets a little more light during the trick (lift in fool()); a bush closes the hole under the stag's chin; the owl appears only from 1.125, because at 1.0 its head sat on the Fool's shoulders.
+- In the flight all sub-frames of one picture share one pose (tt in fool()); before, the tassels showed five times.
+- IN and OUT measured against the neighbours: first frame against out/handover/s02_last.png, last frame against the first frame of s04 (glint 36 px wide at half height in both, centre (0,-40)).
 
 ## Sound cues (seconds from the start of the scene). Changed in round 3 up to 5.0; the rest is as before, plus the fox
 - 0.0-0.9 the big trunk slides off (wood, air); 0.3-1.7 trunks part (low creaks); insects and a held low note from 1.0
@@ -39,11 +43,10 @@
 - 8.1-10.3 rushing air as we fly past him; brush of leaves 9.1; near silence at 10.5 with the bell's ring left over
 
 ## Weak spots
-- The fox's legs do not walk; it rocks and hops in one piece, as a stiff cut-out. A plant in front hides half of it.
-- The eyes are drawn by us and are cleaner than the painted wood round them.
-- The stag is only a head and neck in the source. The grass hides the cut; do not raise it.
+- The fox walks on two poses only (LEGS and stride() in bake_r4.py); a plant in front hides half of it.
+- His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the head turn and the eyes of the wood.
 - Bushes and tussocks come from four cuts and repeat if one looks for it. The left end of the meadow is a mirror image for the first two seconds.
-- The bottom of the hill and the ground lit at 5.0 show the brush and weave of David's panel enlarged.
+- The painted ground under the drawn grass is still David's panel enlarged about 1.4 times.
 
 ## Commands
-`python scenes/s03/bake.py [names]`, `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)
+`python scenes/s03/bake.py [names]`, `python scenes/s03/bake_r4.py [fox grass stump ivy lamp]`, `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)

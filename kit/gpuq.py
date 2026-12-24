@@ -5,6 +5,15 @@
     python -m kit.gpuq status"""
 import os,time,sys,subprocess,contextlib,ctypes,json
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); QD=os.path.join(ROOT,'logs','queue'); os.makedirs(QD,exist_ok=True)
+PAUSE_TEXT="""=== PAUSE, from the director ===
+The laptop loses power and internet for a few minutes. No render starts now. Nothing is wrong with your scene and nothing is lost.
+1. At once: leave your scene.py so that it runs, and write three lines into scenes/sNN/NOTES.md: what is done, what is half done, what comes next.
+2. Then run exactly this, with a Bash timeout of 600000 ms:   .venv/Scripts/python.exe tools/hold.py
+   It waits here on the laptop. If it says STILL PAUSED, run it again the same way. When it says GO, carry on where you were.
+Do nothing else until then."""
+def pause_gate():
+    """while logs/PAUSE exists no new render starts"""
+    if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'logs','PAUSE')) and not os.environ.get('GPU_FRONT'): print(PAUSE_TEXT,flush=True); sys.exit(3)
 def _alive(pid):
     k=ctypes.windll.kernel32; h=k.OpenProcess(0x1000,False,pid)
     if not h: return False
@@ -37,6 +46,7 @@ def _claim(q):
 @contextlib.contextmanager
 def slot(q,label,n=1,quiet=False,late=0.):
     """late: seconds of head start that quick jobs get over this one. The holder is protected by its .run file, so nobody can overtake a running job."""
+    pause_gate()
     f=f"{q}-{time.time_ns()+int(late*1e9):020d}-{os.getpid()}-{os.urandom(2).hex()}"; p=os.path.join(QD,f); open(p,'w').write(label); t0=time.time(); told=0; own=False; info={}
     try:
         while True:

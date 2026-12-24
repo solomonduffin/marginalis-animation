@@ -1,9 +1,10 @@
 # s19 THE BOOK CLOSES (16 s)
 
-Files: `margin.py` (Fool, Marotte, snail, pinhole and initial on their branch; also used by s18), `scene.py`, `props.py` (brush, paint, initial), `prep.py` and `wordless.py` (the pages of the book, their writing scraped off), `pagebake.py` (fallback page). 3D set, motion and grade are shared with s01: `scenes/s01/book3d.py`, `path.py` (`flat19`, `s19`), `book2d.py`.
+Files: `margin.py` (Fool, Marotte, snail, pinhole, initial on their branch, and the table in the dark; also used by s18), `scene.py`, `props.py` (brush, paint, initial), `prep.py` and `wordless.py` (the pages of the book, their writing scraped off), `desk.py` (the table round the page, made from the plate), `pagebake.py` (fallback page), `both.py` (finals of s01 and s19 in one place of the GPU line), `cputest.py` (small parts of the 3D set on the CPU), `look3d.py` (look at one 3D frame). 3D set, motion and grade are shared with s01: `scenes/s01/book3d.py`, `path.py` (`flat19`, `s19`, `snail19`, `clock`), `book2d.py`.
 
-0 to 6.375 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.375 s on every frame is 3D (`out/frames3d/s19/00264.npz` to `00468.npz`) with the living page laid into it.
-The 3D frames keep the clock of the first, 21 second version: frame number = (t + 4.625) x 24. Where only every second frame exists, the others are the mean of their neighbours. From 14.875 the last 3D frame stands still while smoke, ember and light go on.
+0 to 6.0 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.0 s on every frame is 3D (`out/frames3d/s19/00264.npz` to `00468.npz`) with the living page laid into it.
+The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when: two steps at a time while only the camera moves (6.0 to 6.5 and about 9 s), one at a time while leaves and board are in the air; in between the speed changes slowly and broken numbers are the mix of two frames. That won the second that the smoke needed. After 13.5 the last 3D frame stands still while smoke, ember and light go on.
+The snail on the desk was rendered into the finished 3D frames 345 to 468 (only the part of the picture round it, on the CPU): `book3d.py s19 --patch --snail`. The frames before that change: `out/versions/s19_dir2/frames3d`.
 
 ## Sources on screen (names as in research/sources)
 - Pages of the book: `d5_f5v_ape_rabbit_duel`, `d5_f26v_ape_axe`, `d5_f152r_hare_on_initial`, `d5_f98v_ape_on_horse_target`, `d5_f2v_beaked_nun_dragon_ape`, `d5_f146r_ape_school_crowd`, `d5_f22r_bishop_dragon_ape` (Bodleian, MS Douce 5, CC BY-NC 4.0); an Ormesby leaf (CC BY-NC 4.0); `throng_noble_80r` (CC0). In all of them the ink of the writing is replaced by the vellum round it. The Ormesby leaf with writing inside its picture frame was dropped.
@@ -15,23 +16,27 @@ The 3D frames keep the clock of the first, 21 second version: frame number = (t 
 - The page is scene 18's own and alive: `scene.py` loads `scenes/s18/scene.py` and calls its `fullpage()` every frame, then draws `Margin` on top. If s18's page changes, render s19 again; no 3D is needed.
 - If that file cannot be loaded, s19 falls back to a baked page (`assets/plates/s19/page_s18.png`). `S19BAKED=1` forces this.
 - s18 draws `Margin` on the foot of its page. Do not move `by`, `HX`, `HY`, `IX`, `IY`, and do not change its look at t <= 0, without telling s18.
+- NEW: the facing page and the clasps lie in the dark from the first frame. s18 should draw the same table in its last wide shot: one line, `S.mg.desk()`, see `out/handover/s19_desk_NOTE.txt`. Until then the two dark strips beside the page differ across the cut (the page itself is the same).
 
 ## Decisions
 - At 1.0 to 1.4 s the page has the size and place it had in s01 at 6 s: the once bare border can be compared with the full one.
 - The snail is still being painted when it leaves. The Fool's next dabs land on nothing. He looks at the brush.
 - The light is squeezed out in three steps when the snail sits down, then the snail looks at us.
-- One trace in the real world: where the empty shell lay in s01 a real snail sits now, and it has red dots on its shell. It pulls in its eyes when the book falls shut.
+- The Fool throws up his arm, lets it sink, and looks at US, content, from 4.625 s until the leaf covers him (6.5 s). The camera goes over to him for it; he is over a third of the picture high until 5.5 s (7 poses).
+- One trace in the real world: a real snail with red dots on its shell. The thud drives its horns in; after the second click they come out one by one, it makes a small step, lifts its head and turns the horns to the candle, and then the candle goes out. A weak light that only the snail and the wood under it receive stands for candlelight coming round the book.
 - The candle is shorter than in s01 and the red thread is half used.
 
 ## Sound cues
 - 0 to 1 the page is alive: tiny scratches, a chirp, a far fiddle; the room comes in under it
-- 0.375 a wet dab of the brush; 1.625 and 2.5 the same dab, no shell: a small swish
-- 0.5 to 4.375 the snail: six slow slides, one about every 0.65 s
-- 0 to 4.875 the pinhole: a very high thin tone; 4.5 to 4.875 squeezed out in three steps; then silence
-- 6.375 the room opens: table, candle
-- 7.375, 8.095, 8.735, 9.295 a leaf turns (about 1 s each)
-- 10.525 to 12.3 the board lifts and closes, creaking, leaves settling
-- 12.325 thud, air, dust (the snail flinches, the flame ducks)
-- 12.825 and 13.275 the clasps click
-- 14.2 the flame flutters; 14.495 it goes out, a breath; smoke until 15.7
-- 15.2 one small bell, in the dark; black from 15.8
+- 0.375 a wet dab of the brush; 1.375 and 2.0 the same dab, no shell: a small swish
+- 0.5 to 3.375 the snail: five slow slides, one about every 0.58 s
+- 0 to 3.875 the pinhole: a very high thin tone; 3.5 to 3.875 squeezed out in three steps; then silence
+- 4.0 the Fool throws up his arm (tassels), 4.375 it sinks; 4.625 he looks at us; 5.625 he blinks
+- 6.0 the room opens: table, candle
+- 6.54, 7.08, 7.71, 8.29 a leaf turns (about 1 s each)
+- 9.2 to 10.95 the board lifts and closes, creaking, leaves settling
+- 10.96 thud, air, dust (the snail pulls in its horns, the flame ducks)
+- 11.46 and 11.92 the clasps click
+- 11.95 one horn of the snail, 12.05 the other; 12.15 to 12.55 a small step (one soft wet slide); 12.5 it looks at the candle. Nothing else moves
+- 12.85 the flame flutters; 13.125 it goes out, a breath; ember and smoke until 15.3
+- 15.3 one small bell, in the dark; black from 15.35

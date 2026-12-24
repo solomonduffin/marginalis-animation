@@ -53,8 +53,9 @@ def draw(S,t):
     if CUT0-1e-6<=t<CUT1-1e-6: close.draw(S,t,SKY,PAL,CPAL,ks,sm,headto); return
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
     S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(tau(t),[(1.,1.),(4.,0.)])),calm=0.,off=(0.,0.)))
-    n=min(10,1+int(speed(world(S,t-SHUT/2),world(S,t+SHUT/2))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
-    for k in range(n): g=world(S,t+((k+.5)/n-.5)*SHUT); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
+    side=(lambda u:min(u,CUT0-1e-4)) if t<CUT0 else (lambda u:max(u,CUT1))                        # the shutter never looks across a cut
+    n=min(10,1+int(speed(world(S,side(t-SHUT/2)),world(S,side(t+SHUT/2)))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
+    for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*SHUT)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
     S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)

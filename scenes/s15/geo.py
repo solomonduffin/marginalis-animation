@@ -35,14 +35,16 @@ def cam(t):
     tg=spline(t,[(0,(1.5,5.,8.6)),(5.0,(1.5,5.,8.6)),(7.6,(1.5,3.,4.2)),(9.,(1.5,3.,4.4)),(11.3,(-.6,2.,6.2)),(14.0,(-5.2,1.,8.6)),(15.2,(-5.2,1.,8.8))]); tg=tg*(1-e)+BEND*e
     a=float(ss(t,.25,3.4)); d=unit(unit(MOON-p)*(1-a)+unit(tg-p)*a); tg=p+d*40
     lens=math.exp(keys(t,[(.0,math.log(L0)),(.15,math.log(L0)),(3.5,math.log(LENS)),(5,math.log(LENS)),(20,math.log(LENS))])); return p,tg,lens
-def view(t):
-    p,tg,ln=cam(t); f=unit(tg-p); r=unit(np.cross(f,[0,0,1.])); return p,r,np.cross(r,f),f,ln/36*1920
-def px(P,t): p,r,u,f,F=view(t); q=np.asarray(P)-p; d=q@f; return np.stack([F*(q@r)/d,-F*(q@u)/d,d],-1)
+def viewc(c):
+    p,tg,ln=c; p=np.asarray(p,float); f=unit(np.asarray(tg,float)-p); r=unit(np.cross(f,[0,0,1.])); return p,r,np.cross(r,f),f,ln/36*1920
+def view(t): return viewc(cam(t))
+def px(P,t): return pxc(P,cam(t))
+def pxc(P,c): p,r,u,f,F=viewc(c); q=np.asarray(P)-p; d=q@f; return np.stack([F*(q@r)/d,-F*(q@u)/d,d],-1)
 # the line of light: from the horizon to the lens
 LN=(5.0,7.35)
 def line_y(t):
     if t<LN[0]: return 1e5
-    q=((t-LN[0])/(LN[1]-LN[0]))**1.25; return CAM0[1]+CAM0[2]*1560/(6+q*1000)
+    q=((t-LN[0])/(LN[1]-LN[0]))**1.25; return -45.6+9.5*1560/(6+q*619.5)      # seen from camera A; it stops at the near edge of the sheet, at his feet
 _g=np.linspace(LN[0],LN[1],600); _ly=np.array([line_y(x) for x in _g])
 passed=lambda y:float(_g[np.argmax(_ly<=y)]) if (_ly<=y).any() else LN[1]
 # pop-ups and people
@@ -68,9 +70,9 @@ def _steep():
     for q in POP:
         z=[float(bil(u[...,None],q['i'],q['j'])[0]) for u in U]; h=[x for x,k in zip(G_,z) if k<.62]; q['t1']=15.5 if 'castle' in q['tex'] else min(max(h[0] if h else 14.6,10.4),14.6)+.05*(q['s']%7)
 _steep()
-def place(t):
-    """[(item, 4x4 matrix or None, pose number)] in world space"""
-    V=fold(t); Mw=body(t); Rr,Aa,Uu=frames_(V); cp=ap(np.linalg.inv(Mw),cam(t)[0]); yl=line_y(t); out=[]
+def place(t,tp=None,V=None,eye=None):
+    """[(item, 4x4 matrix or None, pose number)] in world space. tp: the clock of the walkers, V: the paper, eye: the camera, if they differ from the paper clock t"""
+    tp=t if tp is None else tp; V=fold(t) if V is None else V; Mw=body(t); Rr,Aa,Uu=frames_(V); cp=ap(np.linalg.inv(Mw),cam(t)[0] if eye is None else eye); out=[]
     for q in POP:
         if t<q['t0']: out.append((q,None,0)); continue
         u=min(max((t-q['t0']-.04*(q['s']%4))/.75,0),1); op=1+2.4*(u-1)**3+1.4*(u-1)**2 if u<1 else 1.
@@ -80,7 +82,7 @@ def place(t):
             P4=np.array([bil(V,q['i'],j_) for j_ in (9,11,13,15)]); d4=np.diff(P4,axis=0); w4=np.array([c_['w'] for c_ in POP if 'castle' in c_['tex']]); d4*=np.minimum(1,(w4[1:]+w4[:-1])*.5*.985/np.maximum(np.linalg.norm(d4,axis=1),1e-6))[:,None]; Q4=np.vstack([[0,0,0],np.cumsum(d4,0)]); p=(Q4-Q4.mean(0)+P4.mean(0))[(q['j']-9)//2]-up*.12+al*q['dy']
             v=cp-p; v=v-up*(v@up); w_=float(np.arctan2(v@x,-(v@al))); w_=max(-1.,min(1.,w_))*.72*float(ss(t,10.6,13.2)); cw,sw=math.cos(w_),math.sin(w_); q_=lambda e:e*cw+np.cross(up,e)*sw+up*(up@e)*(1-cw); x,y,z=q_(x),q_(y),q_(z)
         out.append((q,Mw@mat4(x*k,y*k,z*k,p) if k>.03 else None,0))
-    ts=math.floor(t*8+1e-6)/8
+    ts=math.floor(tp*8+1e-6)/8
     for q in WK:
         pa=q['path']; early=pa[0][0]<=LN[1]; t0=passed(float(np.interp(pa[0][1],np.arange(NI),Y0[:,0]))) if early else pa[0][0]; go=max(pa[0][0],t0+.55)+.09*q['ph'] if early else pa[0][0]      # they stand up when the light has passed, wait a moment, and set off one after the other
         if t<t0 or t>=q['out']: out.append((q,None,0)); continue
@@ -91,7 +93,48 @@ def place(t):
     return out
 # the fleet
 def sky_at(az_,el,d,k,dl): A,E=math.radians(az_),math.radians(el); return (CAM0[0]+d*math.sin(A),CAM0[1]+d*math.cos(A),CAM0[2]+d*math.tan(E),k,math.radians(-az_-1.5+dl))   # dl 0: an edge towards us, sunlit face left, dark face right
-FLEET=[sky_at(18.,10.6,170,13.5,-27.),sky_at(9.6,9.2,330,13,8.),sky_at(29.5,8.4,300,15,-14.),sky_at(14.2,6.2,600,14,16.),sky_at(-2.2,2.5,900,14,-10.),sky_at(24.2,5.6,680,15,5.),sky_at(3.4,3.0,1000,14,18.),sky_at(37.,4.8,620,15,-6.),sky_at(41.,9.2,330,14,12.),sky_at(49.,6.4,480,15,-12.),
- (-100,-26,31,8,.2),(-128,30,44,10,.6),(-42,-75,33,8,1.)]    # the last three are never seen, only their shadows
+FLEET=[sky_at(18.,10.6,170,13.5,-15.),sky_at(9.6,9.2,330,13,8.),sky_at(29.5,8.4,300,15,-9.),sky_at(14.2,6.2,600,14,16.),sky_at(-2.2,2.5,900,14,-10.),sky_at(24.2,5.6,680,15,5.),sky_at(3.4,3.0,1000,14,18.),sky_at(37.,4.8,620,15,-6.),sky_at(41.,9.2,330,14,12.),sky_at(49.,6.4,480,15,-12.),
+ ]    # (2nd direction: no more shadows of ships nobody sees)
 SHIPV=np.array([(0,0,-2.9*.62),(.95,.5,2.9*.38),(-.95,.5,2.9*.38),(0,-1.05,2.9*.38)]); SHIPF=[(0,1,3),(0,3,2),(0,2,1),(1,2,3)]
-def ship(k,t): x,y,z,s,r=FLEET[k]; return (x,y,z+.35*math.sin(t*.35+k*1.7)),s,(math.radians(4),0,r+(math.radians(19)*float(ss(t,3.5,5.0)) if k==0 else 0.))
+def ship(k,t): x,y,z,s,r=FLEET[k]; return (x,y,z+.35*math.sin(t*.35+k*1.7)),s,(math.radians(4),0,r+(math.radians(16)*float(ss(t,1.5,6.5)) if k==0 else 0.))
+
+# ------------------------------------------------------------------ the film clock (second direction, 18 s). Three shots:
+#   A 0 to TB: the camera comes down to the Fool, the valley unrolls to his feet.  B TB to TC: closer, the Compass.  C TC to 18: the folding, as it was, on the paper clock 8.6 to 20
+TB,TC,DUR=5.0,7.75,18.0; TOUCH=6.75; FOLD=6.92                  # TOUCH: the point of the Compass meets the paper
+FOOL=np.array([-.5,-22.6,0.]); FH=3.75               # where he stands in A and B; his height in the world
+_c0,_c1=8.6,17.5; _t1=TC+(_c1-_c0); _S=DUR-_t1; _E=20.-_c1     # rate 1, then a swell, then rate 1 again at the last picture
+def told(t):
+    """the clock of the first version for a time of the film"""
+    if t<TB: return 5.+(t-2.1)*(2.35/1.6) if t<3.7 else 7.35+(t-3.7)
+    if t<TC: return 9.2
+    if t<=_t1: return _c0+(t-TC)
+    x=(t-_t1)/_S; b=x-math.sin(2*math.pi*x)/(2*math.pi); return _c1+(t-_t1)+(_E-_S)*b
+def tpeople(t): return told(t) if t<TB else 8.65+(t-TB) if t<TC else told(t)
+def shot(t): return 'A' if t<TB else 'B' if t<TC else 'C'
+PA=np.array([-8.6,-46.,9.6]); VY0=14.                # px a second at which the moon is still rising at the cut from scene 14
+_az=lambda a,e:np.array([math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)])
+def camA(t):
+    p=PA+np.array([.5,1.8,-.35])*float(ss(t,1.2,6.5)); m=unit(MOON-p); a0,e0=math.atan2(m[0],m[1]),math.asin(m[2]); a1,e1=math.radians(9.5),math.radians(-5.4); T=2.45
+    k=float(ss(t,.0,T)); L=math.exp(math.log(300/1920*36/(MR/np.linalg.norm(MOON-PA)))*(1-float(ss(t,.0,T)))+math.log(LENS)*float(ss(t,.0,T))); F0=300/(MR/np.linalg.norm(MOON-PA)); x=min(t/T,1.); lin_=VY0*T/F0/(e0-e1)*x*(1-x)**2
+    e=e0+(e1-e0)*(k+lin_); a=a0+(a1-a0)*float(ss(t,.25,T)); return p,p+_az(a,e)*40,L
+def camB(t):
+    u=float(ss(t,TB-.6,TC+.8)); p=np.array([-8.6,-30.6,3.3])+np.array([.75,.6,-.12])*u; return p,p+_az(math.radians(33.),math.radians(-4.2))*40,LENS*1.02
+def camF(t): return camA(t) if t<TB else camB(t) if t<TC else cam(told(t))
+TJ=13; TP=FV[0][0,TJ].copy()                         # the point he touches: the near edge, on a ridge of the later folding
+def ridge(t):
+    """height of the ridge on column j at row i: the first one shoots away from the point of the Compass, its neighbours follow it, two by two"""
+    H=np.zeros((NI,NJ)); i=np.arange(NI)
+    for n in range(0,8):
+        q=t-FOLD-(.0 if n==0 else .20+.09*n)
+        if q<=0: continue
+        fr=q*(34. if n==0 else 30.); up=np.clip((fr+1.-i)/3.,0,1); up=up*up*(3-2*up); amp=(1.02 if n==0 else .86-.03*n)*min(1.,(q/.16))*(1+.22*math.exp(-q*6)*math.sin(q*24))
+        for j in {TJ-2*n,TJ+2*n}:
+            if 0<=j<NJ: H[:,j]=amp*up
+    return H
+def pleat(t):
+    """a rigid gathering: every strip keeps its width, so the sheet draws in towards the touched point"""
+    V=FV[0].copy(); H=ridge(t); dX=np.diff(X0,axis=1); dz=np.diff(H,axis=1); dx=np.sqrt(np.maximum(dX**2-dz**2,1e-6)); X=np.concatenate([np.zeros((NI,1)),np.cumsum(dx,1)],1); X+=(X0[:,TJ]-X[:,TJ])[:,None]; V[...,0]=X; V[...,2]+=H; return V
+def paper(t):
+    if t<TOUCH: return FV[0]
+    if t<TC: return pleat(t)
+    w=1-float(ss(told(t),8.75,10.4)); return fold(told(t))+((pleat(t)-FV[0])*w if w>0 else 0.)

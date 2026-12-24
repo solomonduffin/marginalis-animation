@@ -35,7 +35,7 @@ def draw(S,t,z=0):
     n=pose(p); q=J['poses'][n]; air=q['air']; lift=6 if n in('g0','l0') else 0; wig=(1.6 if int(p*8)%2 else -1.6) if n=='crouch' else 0
     if sun>0 and p>IN+.2: glow(S,X+40,Y-30,sun); dust(S,p,X,Y,sun)
     w=230 if n[1:]=='0' or n=='leap' else 150 if n[1:]in('2','3') else 190; k=.46*(1-.6*min(1,air/45)); S.points([[X,Y+2],[X,Y+1]],[[w*(1-.25*min(1,air/45)),20],[w*.6,10]],[(.07,.05,.05,k*.8),(.06,.04,.04,k)],z=z)
-    S.sprite(D+n+'.png',X,Y-lift,scale=SC,anchor=(X0/MW,G/MH),flip=back(p),rot=wig,z=z,tint=(1+.10*sun,1+.08*sun,1+.04*sun),contrast=1+.10*sun,shadow=.40,shadow_blur=7,shadow_off=(3,5))
+    S.sprite(D+n+'.png',X,Y-lift,scale=SC,anchor=(X0/MW,G/MH),flip=back(p),rot=wig,z=z,tint=(1+.10*sun,1+.08*sun,1+.04*sun),contrast=1+.10*sun,edge=.85,shadow=.40,shadow_blur=7,shadow_off=(3,5))
     if holds(p):
         mx,my=q['mouth']; run=p>=OFF and not REST+.25<=p<FLEE; f=-1 if back(p) else 1; a=(24+16*sin(p*23) if run else (4+3*sin(p*2.6))*f if p>=OFF else 52 if n=='grab' else (30 if n=='tugA' else -26)); S.sprite(P2+'page.png',X+f*(mx-X0)*SC,Y-lift+(my-G)*SC-2,h=66,anchor=(.5,.05),rot=a,z=z,shadow=.35,shadow_blur=5,shadow_off=(3,4),wave=(4,46,p*19,1))
 
@@ -52,8 +52,8 @@ def dust(S,p,X,Y,k):
         for i in range(5): q.append([x(p0)-60+r.uniform(-34,34),y(p0)-4-r.uniform(4,34)*a*1.6]); s=r.uniform(14,34)*(.6+a); w.append([s*1.5,s]); c.append((.93,.78,.56,.42*(1-a)*k))
     if q: S.points(np.array(q),np.array(w),np.array(c),z=0)
 # the butterfly has a lane of its own: low over the dark soil, up against the dark tree, past the painter's blue skirt, between the legs of the easel, over the river to the hat. Never across the horse, the sheep or the swans.
-_BX=[(.125,-440),(.5,-330),(IN+.375,-190),(1.6,205),(2.2,475),(2.625,690),(SHEEP,800),(SHEEP+.25,852),(SCARE,884),(SCARE+.25,1030),(3.9,1150),(4.25,1262),(4.5,1392),(4.75,1520),(5.05,1690)]
-_BY=[(.125,500),(.5,392),(IN+.375,372),(1.6,384),(2.2,380),(2.625,300),(SHEEP,150),(SHEEP+.25,108),(SCARE,112),(SCARE+.25,122),(3.9,176),(4.25,236),(4.5,232),(4.75,132),(5.05,84)]
+_BX=[(.125,-440),(.5,-325),(IN+.375,-160),(1.6,268),(2.2,540),(2.625,722),(SHEEP,800),(SHEEP+.25,852),(SCARE,884),(SCARE+.25,1030),(3.9,1150),(4.25,1262),(4.5,1392),(4.75,1520),(5.05,1690)]
+_BY=[(.125,500),(.5,392),(IN+.375,384),(1.6,402),(2.2,394),(2.625,300),(SHEEP,150),(SHEEP+.25,108),(SCARE,112),(SCARE+.25,122),(3.9,176),(4.25,236),(4.5,232),(4.75,132),(5.05,84)]
 def fly(p): e=lambda u:u; return keys(p,_BX,ease=e)+16*sin(p*3.1),keys(p,_BY,ease=e)-14*sin(p*5.3)-9*(int(p*8)%3==0)+7*(int(p*8)%3==1)
 def butterfly(S,t):
     """the white butterfly: just out of the dog's reach all the way, then at rest on the poet's hat (scene.py gives the place)"""
@@ -61,8 +61,8 @@ def butterfly(S,t):
     if p<.125: return
     n=int(round(p*8)); on=p>=SPOT-.25; u=ramp(p,SPOT-.625,SPOT-.25); hx,hy=S.perch; fx,fy=fly(p); X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
     if abs(X-S.cam[0])>1100: return
-    f=(.92 if int(p*2)%3 else .66) if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u; k*=1+.55*(1-ramp(p,3.2,4.8)); e=k/.20
-    B='assets/cut/s02/bfly.png'; q=dict(scale=k,anchor=(.86,.84)); far=dict(tint=(.86,.86,.90))
+    f=(.92 if int(p*2)%3 else .66) if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u; k*=1+.42*(1-ramp(p,3.2,4.8)); e=k/.20
+    B='assets/cut/s02/bfly.png'; q=dict(scale=k,anchor=(.70,.835)); far=dict(tint=(.86,.86,.90))
     if on: S.sprite(B,X,Y,sx=f*.95,rot=ro-24,tint=(.78,.78,.84),**q)          # at rest the wings are closed, one behind the other
     else: S.sprite(B,X,Y,sx=f*.8+.12,flip=True,rot=ro+16,**far,**q)
     S.sprite(B,X,Y,sx=max(.16,f),rot=ro-6,shadow=.35,shadow_blur=5,shadow_off=(4,8),**q); S.points([[X+1,Y-1]],[[5.5*e,17*e]],(.10,.08,.08,1.),rot=ro+34)

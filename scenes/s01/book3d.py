@@ -8,7 +8,7 @@ ROOT=os.getcwd(); sys.path[:0]=[os.path.join(ROOT,'tools'),os.path.join(ROOT,'sc
 from blend_common import gpu
 import path as PT
 from path import *
-a=argparse.ArgumentParser(); a.add_argument('which'); a.add_argument('--t'); a.add_argument('--a',type=int,default=0); a.add_argument('--b',type=int,default=0); a.add_argument('--w',type=int,default=960); a.add_argument('--h',type=int); a.add_argument('--samples',type=int,default=24); a.add_argument('--out',required=True); a.add_argument('--chunk',type=float,default=110); a.add_argument('--step',type=int,default=1); a.add_argument('--blend'); a.add_argument('--dry',action='store_true'); a.add_argument('--patch',action='store_true')
+a=argparse.ArgumentParser(); a.add_argument('which'); a.add_argument('--t'); a.add_argument('--a',type=int,default=0); a.add_argument('--b',type=int,default=0); a.add_argument('--w',type=int,default=960); a.add_argument('--h',type=int); a.add_argument('--samples',type=int,default=24); a.add_argument('--out',required=True); a.add_argument('--chunk',type=float,default=110); a.add_argument('--step',type=int,default=1); a.add_argument('--blend'); a.add_argument('--dry',action='store_true'); a.add_argument('--patch',action='store_true'); a.add_argument('--snail',action='store_true')
 o=a.parse_args(sys.argv[sys.argv.index('--')+1:]); LATE=o.which.startswith('s19') or o.which=='plate'; TX=os.path.join(ROOT,'assets','plates','s01')
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; rng=np.random.default_rng(7)
 # ------------------------------------------------------------ helpers
@@ -233,24 +233,35 @@ def dish(x,y,mat,s=1.,seed=0):
 inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); dish(-1.10,-1.04,pig('vermilion',(.62,.050,.015)),.72,1)
 SNP=(.02,-1.08); STK=[]; SNV=np.zeros((0,3))
 if not LATE: snailshell(tb(-.86,-.74),.088,.5)
+SNOB={}
 def livesnail():
-    global SNV
+    global SNV,shellm
+    old=shellm; shellm=Mat('shell19').set(Roughness=.24,Coat_Weight=.5,Coat_Roughness=.10); q_=shellm; tc=q_.n('TexCoord'); mp=q_.n('Mapping'); mp.inputs['Scale'].default_value=(1.1,2.6,1.); q_.l(tc.outputs['UV'],mp.inputs[0]); n=q_.n('TexNoise',_Scale=2.4,_Detail=6.); q_.l(mp.outputs[0],n.inputs[0]); r=q_.n('ValToRGB'); E=r.color_ramp; E.elements[0].position=.40; E.elements[0].color=(.075,.030,.012,1); E.elements[1].position=.60; E.elements[1].color=(.70,.45,.20,1); e=E.elements.new(.48); e.color=(.26,.115,.042,1); q_.l(n.outputs[0],r.inputs[0]); q_.l(r.outputs[0],q_.b.inputs['Base Color'])
     # the shell that lay empty in scene 1 has somebody in it now, and the Fool's red dots on it
-    SP_,ST_=snailshell(tb(SNP[0]-.012,SNP[1],.021),.088,1.1); skin=Mat('snailskin').set(Roughness=.24,Coat_Weight=.6,Coat_Roughness=.10); n=skin.n('TexNoise',_Scale=30.,_Detail=5.); r=skin.n('ValToRGB'); r.color_ramp.elements[0].color=(.045,.060,.034,1); r.color_ramp.elements[1].color=(.27,.30,.185,1); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.66; skin.l(n.outputs[0],r.inputs[0]); skin.l(r.outputs[0],skin.b.inputs['Base Color']); n2=skin.n('TexVoronoi',_Scale=120.); skin.bump(n2.outputs[0],.55,.0025)
+    SP_,ST_=snailshell(tb(SNP[0]-.012,SNP[1],.021),.088,1.1); shellm=old; SNOB['shell']=[bpy.data.objects['snail']]; skin=Mat('snailskin').set(Roughness=.24,Coat_Weight=.6,Coat_Roughness=.10); n=skin.n('TexNoise',_Scale=30.,_Detail=5.); r=skin.n('ValToRGB'); r.color_ramp.elements[0].color=(.105,.090,.052,1); r.color_ramp.elements[1].color=(.50,.44,.29,1); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.66; skin.l(n.outputs[0],r.inputs[0]); skin.l(r.outputs[0],skin.b.inputs['Base Color']); n2=skin.n('TexVoronoi',_Scale=120.); skin.bump(n2.outputs[0],.55,.0025)
     u=np.linspace(0,1,70); xx=-.185+.425*u+.012*np.sin(u*5); yy=.006*np.sin(u*7); wd=np.interp(u,[0,.04,.16,.45,.68,.84,.94,.985,1],[.001,.007,.022,.037,.034,.024,.023,.014,.001]); hh=np.interp(u,[0,.10,.40,.66,.84,.94,.985,1],[.002,.008,.015,.020,.021,.021,.013,.001]); up_=.047*np.clip((u-.66)/.30,0,1)**1.6; k_=np.ones(7)/7; wd=np.r_[wd[:3],np.convolve(wd,k_,'same')[3:-3],wd[-3:]]; hh=np.r_[hh[:3],np.convolve(hh,k_,'same')[3:-3],hh[-3:]]
-    th=np.linspace(0,2*np.pi,28,endpoint=False); cy_=np.cos(th)[None]; sz_=np.sin(th)[None]; sk=np.where(sz_<0,1.+.38*np.clip(1-up_[:,None]/.02,0,1),1.); fr=1+.05*np.sin(u[:,None]*90)*(sz_<-.2)*np.clip(1-up_[:,None]/.02,0,1); YY=yy[:,None]+wd[:,None]*cy_*sk*fr; ZZ=np.maximum((hh+up_)[:,None]+hh[:,None]*sz_,.0012+up_[:,None]*.75); Q=np.array(tb(0,0)); ex,ey=np.array(tb(1,0))-Q,np.array(tb(0,1))-Q; Pb=np.array(tb(*SNP))+(xx[:,None]*np.ones((1,28)))[...,None]*ex+YY[...,None]*ey; Pb[...,2]=ZZ; grid('snailbody',Pb,skin,closed=True)
+    th=np.linspace(0,2*np.pi,28,endpoint=False); cy_=np.cos(th)[None]; sz_=np.sin(th)[None]; sk=np.where(sz_<0,1.+.38*np.clip(1-up_[:,None]/.02,0,1),1.); fr=1+.05*np.sin(u[:,None]*90)*(sz_<-.2)*np.clip(1-up_[:,None]/.02,0,1); YY=yy[:,None]+wd[:,None]*cy_*sk*fr; ZZ=np.maximum((hh+up_)[:,None]+hh[:,None]*sz_,.0012+up_[:,None]*.75); Q=np.array(tb(0,0)); ex,ey=np.array(tb(1,0))-Q,np.array(tb(0,1))-Q
+    def body(q):
+        k=np.clip((xx+.02)/.19,0,1); k=k*k*(3-2*k); X_=xx+q['body']+(q['head']-q['body']-.030*q['duck']-.020*q['cand'])*k; kk_=np.clip((xx-.06)/.18,0,1)**2; Y_=YY+(.022*q['cand']*kk_)[:,None]; B_=np.array(tb(*SNP))+(X_[:,None]*np.ones((1,28)))[...,None]*ex+Y_[...,None]*ey; B_[...,2]=ZZ*(1-.35*q['duck']*k[:,None])+(.024*q['cand']*kk_)[:,None]; return B_
+    SNOB.update(body=body,ex=ex,ey=ey)
+    Pb=np.array(tb(*SNP))+(xx[:,None]*np.ones((1,28)))[...,None]*ex+YY[...,None]*ey; Pb[...,2]=ZZ; SNOB['skin']=grid('snailbody',Pb,skin,closed=True)
     eyem=Mat('snaileye').set(Base_Color=(.012,.010,.008,1),Roughness=.12)
-    for x,y,z,L,rad,tip,lean,spl in((.212,.013,.078,.080,.0042,.0064,.30,.34),(.214,-.013,.078,.074,.0042,.0064,.42,-.30),(.232,.011,.060,.026,.0030,.0036,1.25,.45),(.232,-.011,.060,.026,.0030,.0036,1.30,-.45)):
-        v=np.linspace(0,1,9); d=np.array([math.sin(lean)*math.cos(spl),math.sin(spl)*.8,math.cos(lean)]); d/=np.linalg.norm(d); dw=ex*d[0]+ey*d[1]+np.array([0,0,1.])*d[2]; C=v[:,None]*L*dw+(v[:,None]**2)*np.array([0,0,.012]); ob=tube('stalk',C,rad*(1.25-.55*v),skin,10); base=np.array(tb(SNP[0]+x,SNP[1]+y,z)); ob.location=base; b_=lathe('tip',np.array([(0,-1),(.6,-.8),(.95,-.2),(.95,.25),(.6,.8),(0,1)])*tip,skin if L<.05 else eyem,(0,0,0),20); b_.location=C[-1]; b_.parent=ob; STK.append((ob,L>.05,len(STK)))
+    for x,y,z,L,rad,tip,lean,spl in((.212,.013,.076,.092,.0056,.0088,.24,.34),(.214,-.013,.076,.086,.0056,.0088,.46,-.30),(.232,.011,.060,.030,.0038,.0046,1.25,.45),(.232,-.011,.060,.030,.0038,.0046,1.30,-.45)):
+        v=np.linspace(0,1,9); d=np.array([math.sin(lean)*math.cos(spl),math.sin(spl)*.8,math.cos(lean)]); d/=np.linalg.norm(d); dw=ex*d[0]+ey*d[1]+np.array([0,0,1.])*d[2]; C=v[:,None]*L*dw+(v[:,None]**2)*np.array([0,0,.012]); ob=tube('stalk',C,rad*(1.25-.55*v),skin,10); base=np.array(tb(SNP[0]+x,SNP[1]+y,z)); ob.location=base; SNOB.setdefault('base',[]).append(base); b_=lathe('tip',np.array([(0,-1),(.6,-.8),(.95,-.2),(.95,.25),(.6,.8),(0,1)])*tip,skin if L<.05 else eyem,(0,0,0),20); b_.location=C[-1]; b_.parent=ob; STK.append((ob,L>.05,len(STK)))
     red=Mat('dots').set(Base_Color=(.66,.045,.015,1),Roughness=.38,Coat_Weight=.3); N_=np.cross(np.gradient(SP_,axis=0),np.gradient(SP_,axis=1)); N_/=np.linalg.norm(N_,axis=-1,keepdims=True)+1e-9; cen=SP_[-60:].mean((0,1)); 
     if ((SP_[-30]-SP_[-30].mean(0))*N_[-30]).sum()<0: N_=-N_
     vd=np.array(tb(.10,-1.,0))-Q; vd=vd/np.linalg.norm(vd)*.85+np.array([0,0,.55])
     for i,dT in enumerate((.35,.95,1.6,2.2,2.85,3.5,4.2,5.0)):
         j=int(np.argmin(abs(ST_-(ST_[-1]-dT)))); sc=N_[j]@vd; a_=int(np.argmax(sc+(.12*np.sin(i*2.4+np.arange(48)*.13)))); 
         if sc[a_]<.45: continue
-        o_=SP_[j,a_]; n_=N_[j,a_]; t1=np.cross(n_,(0,0,1.)); t1/=np.linalg.norm(t1); t2=np.cross(n_,t1); th_=np.linspace(0,2*np.pi,18,endpoint=False); R_=.0098*(1+.10*np.sin(th_*3+i)); rows=[o_+n_*h_+(np.cos(th_)*R_*k)[:,None]*t1+(np.sin(th_)*R_*k)[:,None]*t2 for h_,k in((-.006,1.),(.0002,1.),(.0016,.80),(.0021,.40),(.0022,.01))]; grid('dot',np.array(rows),red,closed=True)
-    SNV=np.vstack([SP_.reshape(-1,3)[::40],Pb.reshape(-1,3)[::9],np.array([tb(SNP[0]+x,SNP[1]+y,z) for x,y,z in((.32,.0,.19),(.10,0,.21),(-.22,.05,0),(-.05,-.12,0),(.42,-.17,0),(.42,.10,0),(.2,-.2,0))])])
-if LATE: livesnail()
+        o_=SP_[j,a_]; n_=N_[j,a_]; t1=np.cross(n_,(0,0,1.)); t1/=np.linalg.norm(t1); t2=np.cross(n_,t1); th_=np.linspace(0,2*np.pi,18,endpoint=False); R_=.0098*(1+.10*np.sin(th_*3+i)); rows=[o_+n_*h_+(np.cos(th_)*R_*k)[:,None]*t1+(np.sin(th_)*R_*k)[:,None]*t2 for h_,k in((-.006,1.),(.0002,1.),(.0016,.80),(.0021,.40),(.0022,.01))]; SNOB['shell'].append(grid('dot',np.array(rows),red,closed=True))
+    SNV=np.vstack([SP_.reshape(-1,3)[::40],Pb.reshape(-1,3)[::9],np.array([tb(SNP[0]+x,SNP[1]+y,z) for x,y,z in((.32,.0,.19),(.10,0,.21),(-.22,.05,0),(-.05,-.12,0),(.48,-.22,0),(.46,.20,0),(.2,-.28,0),(-.30,-.22,0),(-.30,.20,0))])])
+    # candlelight that comes round the corner of the book: it touches the snail, and a little of the wood it sits on
+    def coll(n,obs): c=bpy.data.collections.new(n); [c.objects.link(x) for x in obs]; return c
+    me=[SNOB['skin'],*SNOB['shell'],*[x[0] for x in STK],*[c for x in STK for c in x[0].children]]; cs,cb=coll('snail_only',me),coll('snail_wood',[bpy.data.objects['table']])
+    for nm,at,E_,ang,sz,rc in(('snailkey',(-1.15,.60,.85),SNL[0],34,.05,cs),('snailpool',(-1.15,.60,.85),SNL[1],24,.05,cb)):
+        L_=bpy.data.lights.new(nm,'SPOT'); L_.color=(1.,.60,.27); L_.spot_size=math.radians(ang); L_.spot_blend=1.; L_.shadow_soft_size=sz; q=bpy.data.objects.new(nm,L_); a_=mathutils.Vector(tb(SNP[0]+at[0],SNP[1]+at[1],at[2])); q.location=a_; q.rotation_euler=(mathutils.Vector(tb(SNP[0]+.05,SNP[1],.05))-a_).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(q); q.visible_camera=False; q.light_linking.receiver_collection=rc; q.light_linking.blocker_collection=cs; SNOB.setdefault('lights',[]).append((L_,E_))
+if LATE: import mathutils; SNL=[float(v) for v in os.environ.get('SNL','80,34').split(',')]; livesnail()
 e=spool(tb(1.50,-.02),PSI+.35,1. if not LATE else .55); q=[e]+[np.array(tb(*v)) for v in((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.18,-1.22,.003),(.86,-1.10,.003),(.60,-1.24,.004))]
 thread(q); nd=np.array([tb(.60,-1.24,.006),tb(.33,-1.17,.005)]); tube('needle',np.vstack([nd[0]+(nd[1]-nd[0])*u for u in np.linspace(0,1,14)]),[.0036]*2+list(np.linspace(.0038,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
 # ------------------------------------------------------------ camera and one frame
@@ -269,8 +280,12 @@ def pose(P):
     setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=105.*P['flame']*P.get('lit',1.);
     for q,e in FL: q.data.energy=e*P.get('fill',1.)
     if STK:
-        t_=P.get('now',19.); d_=t_-PT.THUD19-.05; hide=0. if d_<0 else min(1.,d_/.10) if d_<.45 else max(0.,1-(d_-.45)/1.1); hide=max(hide,.55*PT.sm(PT.pr(t_,PT.OUTAT+.05,PT.OUTAT+.5)))
-        for ob,big,i in STK: ob.scale=(1-.25*hide,1-.25*hide,1-.80*hide if big else 1-.6*hide); ob.rotation_euler=(.10*math.sin(t_*1.3+i*2.1),.12*math.sin(t_*.9+i*1.3),0)
+        t_=P.get('now',19.); q=PT.snail19(t_); setv(SNOB['skin'],SNOB['body'](q)); ex,ey=SNOB['ex'],SNOB['ey']; still=1-.75*PT.sm(PT.pr(t_,PT.THUD19,PT.THUD19+.1))
+        for ob in SNOB['shell']: ob.location=tuple(ex*q['body'])
+        for (ob,big,i),b0 in zip(STK,SNOB['base']):
+            h=q['h2'] if i%2==0 else q['h1']; ob.location=tuple(b0+ex*(q['head']-.030*q['duck']-.020*q['cand'])+ey*.018*q['cand']+np.array([0,0,.020*q['cand']-.022*q['duck']])); w_=.45+.55*h; ob.scale=(w_ if big else 1.,w_ if big else 1.,.12+.88*h if big else .4+.6*h)
+            ob.rotation_mode='AXIS_ANGLE'; ob.rotation_axis_angle=(still*.10*math.sin(t_*1.3+i*2.1)-((.95 if i else .75) if big else .3)*q['cand'],ey[0],ey[1],ey[2])
+        for L_,E_ in SNOB['lights']: L_.energy=E_*P['flame']
     ws.inputs[1].default_value=.55*P['flame']; wick.b.inputs['Emission Strength'].default_value=P.get('ember',2.)
 nodes=None
 def outputs(tmp):
@@ -287,12 +302,14 @@ fn=getattr(PT,o.which.split('_')[0])
 os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
 if o.blend: pose(fn(1.)); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
 def boxes(P):
+    ST=straps if not o.snail else []
+    if o.snail: P=dict(P,theta=9.)
     """what changed since these frames were rendered: the clasps, and in scene 19 the snail. In fractions of the picture, y from the top"""
     c,r,u,b=[np.array(x) for x in eye(P)]; F_=P['lens']/36; o_=[]; V=[]
-    for ob in straps: co=np.empty(len(ob.data.vertices)*3); ob.data.vertices.foreach_get('co',co); V.append(co.reshape(-1,3)+np.array(ob.location))
+    for ob in ST: co=np.empty(len(ob.data.vertices)*3); ob.data.vertices.foreach_get('co',co); V.append(co.reshape(-1,3)+np.array(ob.location))
     if P['theta']<1.75:                               # and the two plates on the cover
         R_=np.array(mathutils.Euler((0,-P['theta'],0)).to_matrix()); h_=np.array(hinge.location); V.append(np.array([R_@(np.array([BW*x_+HX,(.5-cy_)*BH+dy_,H+BT+dz_])-h_)+h_ for cy_ in(.27,.73) for x_ in(.80,1.02) for dy_ in(-.075,.075) for dz_ in(-.04,.012)]))
-    for v in([np.vstack(V)]+([SNV] if len(SNV) else [])):
+    for v in(([np.vstack(V)] if V else [])+([SNV] if len(SNV) else [])):
         q=v-c; z=-(q@b); k=z>.03
         if not k.any(): continue
         x=.5+F_*(q@r)[k]/z[k]; y=.5-F_*(q@u)[k]/z[k]*16/9; x0,x1,y0,y1=max(0,x.min()-.014),min(1,x.max()+.014),max(0,y.min()-.022),min(1,y.max()+.022)
@@ -301,6 +318,7 @@ def boxes(P):
         a,b_=o_; j=(min(a[0],b_[0]),max(a[1],b_[1]),min(a[2],b_[2]),max(a[3],b_[3])); A=lambda q:(q[1]-q[0])*(q[3]-q[2])
         if A(j)<1.25*(A(a)+A(b_)): o_=[j]
     return o_
+VER=4 if o.snail else 3
 def shoot(P,dst,f,t=None,box=None):
     hinge.animation_data_clear(); S.render.use_motion_blur=False
     if t is not None and abs(fn(t+.02)['theta']-fn(t-.02)['theta'])>.02:                      # the heavy board blurs as it falls
@@ -321,9 +339,11 @@ t0=time.time()
 if o.patch:
     for f in range(o.a,o.b,o.step):
         d=os.path.abspath(os.path.join(o.out,f'{f:05d}.npz'))
-        if not os.path.exists(d): continue
-        z=np.load(d)
-        if 'p' in z.files and int(z['p'])>=3: continue
+        if os.path.exists(d): z=np.load(d)
+        elif o.snail and all(os.path.exists(os.path.join(o.out,f'{g:05d}.npz')) for g in(f-1,f+1)):          # only the snail moves here: the rest is the mean of the two neighbours
+            q=[np.load(os.path.join(o.out,f'{g:05d}.npz')) for g in(f-1,f+1)]; z=dict(rgb=((q[0]['rgb'].astype(np.float32)+q[1]['rgb'])*.5).astype(np.float16),page=((q[0]['page'].astype(np.uint32)+q[1]['page'])//2).astype(np.uint16)); [x.close() for x in q]
+        else: continue
+        if 'p' in getattr(z,'files',()) and int(z['p'])>=VER: continue
         if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
         t1=time.time(); P=fn(f/24); rgb=z['rgb'].astype(np.float32); pg=z['page']; hh,ww=rgb.shape[:2]; assert (ww,hh)==(o.w,HH),(ww,hh); pose(P); BX=boxes(P)
         if not BX: continue
@@ -331,7 +351,7 @@ if o.patch:
             D,_=shoot(P,d,f+1,f/24,bx); N=D['rgb']; x0,x1,y0,y1=int(np.ceil(bx[0]*ww))+1,int(bx[1]*ww)-1,int(np.ceil(bx[2]*hh))+1,int(bx[3]*hh)-1
             if N.shape[:2]!=(hh,ww): full=np.zeros_like(rgb); X_,Y_=int(round(bx[0]*ww)),int(round(bx[2]*hh)); full[Y_:Y_+N.shape[0],X_:X_+N.shape[1]]=N[:hh-Y_,:ww-X_]; N=full
             w=np.zeros((hh,ww),np.float32); gx=np.minimum(np.arange(ww)-x0+1 if x0>2 else 99,x1-np.arange(ww) if x1<ww-3 else 99); gy=np.minimum(np.arange(hh)-y0+1 if y0>2 else 99,y1-np.arange(hh) if y1<hh-3 else 99); w=np.clip(np.minimum(np.broadcast_to(gx,(hh,ww)),np.broadcast_to(np.asarray(gy)[...,None] if np.ndim(gy) else gy,(hh,ww)))/12.,0,1)[...,None]; rgb=rgb*(1-w)+N*w
-        np.savez(d+'.tmp.npz',p=np.int8(3),rgb=rgb.astype(np.float16),page=pg); z.close(); os.replace(d+'.tmp.npz',d); print('PATCH',f,round(time.time()-t1,2),flush=True)
+        np.savez(d+'.tmp.npz',p=np.int8(VER),rgb=rgb.astype(np.float16),page=pg); getattr(z,'close',int)(); os.replace(d+'.tmp.npz',d); print('PATCH',f,round(time.time()-t1,2),flush=True)
 elif o.t:
     for x in o.t.split(','): t=float(x); shoot(fn(t),os.path.abspath(os.path.join(o.out,f'{o.which}_{t:.2f}')),1)
 else:

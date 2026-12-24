@@ -14,7 +14,7 @@ def shot(bg,s):
             if n in hid or(q.get('grp') and q['grp'] not in show): continue
             f=q.get('faces',{}); put(os.path.join(P.dir,f.get(sw.get(n,face),q['img']) if f else q['img']),M[n],k)
     draw(set(P.parts)-({'handR'} if has else set()))
-    im=Image.open(C); m=M['h_compass'] if has else give.compass_matrix(s,im.size,M); put(C,m,1.1)
+    im=Image.open(C); m=M['h_compass'] if has else give.compass_matrix(s,im.size,P,M); put(C,m,1.1)
     if has: draw({'handR'})
     d=ImageDraw.Draw(o); d.text((6,4),f'{s:.3f} {face}',fill=(255,200,90)); return o.convert('RGB')
 T=[float(x) for x in sys.argv[3].split(',')]; c=min(3,len(T)); r=(len(T)+c-1)//c; o=Image.new('RGB',(c*W,r*H))

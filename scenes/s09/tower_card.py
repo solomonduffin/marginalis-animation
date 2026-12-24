@@ -14,4 +14,4 @@ import cv2
 k=im.shape[1]/475.; al=im[...,3].astype(np.float32)/255; al=np.clip((al-.86)/.12,0,1); wall=im[...,:3].astype(np.float32); H,Wd=al.shape          # no baked shadow
 ring=np.zeros((H,Wd),np.float32); cv2.ellipse(ring,(int(238*k),int(100*k)),(int(226*k),int(74*k)),0,180,360,1.,-1,cv2.LINE_AA); ring[int(100*k):]=0; ring=ring*(1-al); src=wall[int(200*k):int(280*k),int(70*k):int(170*k)]*.34; t=np.tile(np.concatenate([src,src[:,::-1]],1),(H//src.shape[0]+1,Wd//(2*src.shape[1])+1,1))[:H,:Wd]
 o=al+ring; rgb=(wall*al[...,None]+t*ring[...,None])/np.maximum(o,1e-3)[...,None]; im=np.dstack([rgb,np.clip(o,0,1)*255]).clip(0,255).astype(np.uint8)
-Image.fromarray(im).save('assets/cut/s09/tower.png'); print(im.shape)
+Image.fromarray(im).save(sys.argv[1] if len(sys.argv)>1 else 'assets/cut/s09/tower.png'); print(im.shape)

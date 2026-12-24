@@ -20,7 +20,7 @@ def frame(p,box,W):
     o=X.fool(p,p); m=X.marotte(p); v=o['view']; kind='col' if X.tau(p)>.5 else 'line'; P=F.p[v,kind]; M=F.M=F.solve(v,o['pose'],p,flip=o['flip']); hid=set(NOSL)|(ARMS-set(o['arms']) if o['arms'] else set())
     if v=='back': hid|=set(FRONTHEAD+(() if o['up'] else ('cape',)) if o['head']=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if o['up'] else 'armUp'}
     its=sorted([(o['zo'].get(n,q.get('z',0)) if n!='crest' else (17 if v=='back' and o['head']=='hood' else 11.9),n) for n,q in P.parts.items() if n not in hid]); lap=m and m[6]=='lap'
-    if o['held'] or o['crown']: its=sorted(its+[(8.9 if v=='turn' else 17.6 if o['held'] else 16.5,'CROWN')])
+    if o['held'] or o['crown']: its=sorted(its+[(o['zo'].get('crown',16.5 if o['worn'] else 8.9) if v=='turn' else 17.6 if o['held'] else 16.5,'CROWN')])
     if lap: its=[i for i in its if not 9.15<=i[0]<=9.7]+[(0,'MAR')]+[i for i in its if 9.15<=i[0]<=9.7]
     elif m: its=its+[(0,'MAR')]
     class SS:
@@ -32,7 +32,7 @@ def frame(p,box,W):
                 g=r[k]; f=g.get('faces',{}); (None if k=='thread' and p>=26.625 else comp(im,os.path.join(X_M.dir,f.get(m[5],g['img']) if f else g['img']),T@mm[k]))
             continue
         if n=='CROWN':
-            if v=='turn': oo=F.orig(v)['armH']; mm=M['armH']@X.crownhold(oo)
+            if v=='turn' and not o['worn']: oo=F.orig(v)['armH']; mm=M['armH']@X.crownhold(oo)
             elif o['held']: oo=F.orig('back')['armUp']; mm=M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]])
             else: mm=M['neck']@np.array([[.784,0,1138-4-1131-.80*259],[0,.80,1040-4-1036-.80*382-318],[0,0,1.]])
             comp(im,A+'crown_line.png',T@mm); continue
@@ -43,6 +43,7 @@ def frame(p,box,W):
     X.thread=lambda S,pts,width=9,**k: cv2.polylines(im,[np.round((np.array(pts,float)-[x0,y0])*z).astype(np.int32)],False,(205,40,30),max(2,int(width*z*.6)),cv2.LINE_AA)
     class SX: pass
     sx=SX(); sx.F=F; sx.M=X_M; sx.mM=getattr(S0,'mM',None); X.silk(sx,p,p,o,m)
+    if p>=X.DAISY: q=X.DPATH[min(len(X.DPATH)-1,round((p-X.DAISY)*8))]; cv2.circle(im,(int((q[0]-x0)*z),int((q[1]-y0)*z)),int(26*z*q[2]),(250,250,245),-1,cv2.LINE_AA)
     pi=Image.fromarray(im.clip(0,255).astype(np.uint8)); ImageDraw.Draw(pi).text((6,4),f'{p:.3f}',fill=(120,0,0)); return pi
 X_M=X.Puppet(S0(),A+'marotte'); MP=X_M.parts
 if __name__=='__main__':

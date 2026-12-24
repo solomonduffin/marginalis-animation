@@ -13,3 +13,9 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 2. The devil who paints the lady is the best gag: she who had to paint only HIM gets her own picture. Hold her pleasure half a second longer.
 3. The windows' eyes shut in small groups over 0.8 s, not all at once.
 4. The shell at the start: the same painted one as in scene 10.
+
+FROM THE DIRECTOR, 00:03, after watching your new final (16.5 s). Much better: the gags read, the Fool commands and nobody listens, the eyes close. Still open:
+a. MUST. The shell of the first second still looks like fur. Scene 10 now has a painted, engraved shell (newest files in assets/cut/s10 and scenes/s10): take it from there with the same place, size and angle on the cut (compare with the last frame of scene 10, out/handover/s10_last.png).
+b. MUST. It is not yet HIS city (points 1 to 3 of the 23:41 section): red hats, a corner of the portrait wall, the golden statue with a snail on it; one person whose red hat is knocked off laughs.
+c. The Fool at 14 s is a third of the frame high for barely a second: 2 s, and three poses: command, nothing happens, he shakes the Compass.
+d. The violet spark beside his tower in the wide shots is a hard digital streak: make it the small torn hole with the drawn light.

@@ -14,9 +14,10 @@ sin=math.sin
 def back(t):
     """0 at frame 0 (scene 01 hands over that picture), 1 from 1.1 s: a cloud goes over the plough, the flock and the far bank, and the light stays on the near strip where the dog runs"""
     return ramp(t,.04,1.1)
+def old(t): return 0. if step(t)<.125 else .85      # the aged paper edge, on single sprites too; not in the first pose, which is the picture scene 01 ends on
 def dim(S,t,a=.24,d=.42,f=.12,col=(.40,.37,.36)):
     """fx that knock a figure back in tone and colour"""
-    k=back(t); return dict(tint=(1-a*k,1-a*k,1-(a-.03)*k),sat=1-d*k,flat=f*k,flatcol=col)
+    k=back(t); return dict(tint=(1-a*k,1-a*k,1-(a-.03)*k),sat=1-d*k,flat=f*k,flatcol=col,edge=old(t))
 def rig(S,n,t): return getattr(S,n+'0') if step(t)<.125 else getattr(S,n)       # the first pose is exactly the one scene 01 ends on; the thinner cut edge comes with the second
 # ---- zone A ----
 HOOF=dict(foreN=(282,562),foreF=(107,382),hindN=(98,469),hindF=(271,330))
@@ -41,7 +42,9 @@ def team(S,t):
     def rope(c):
         for off,wd,co in((0,8.5,0xFF1E1614),(0,2.2,0xFFC79A3A)):
             q=skia.Path(); q.moveTo(b[0]-cx,b[1]+off); q.quadTo(0,(a[1]+b[1])/2+7+bob+off,a[0]-cx,a[1]+off); c.drawPath(q,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=wd,Color=co,StrokeCap=skia.Paint.kButt_Cap,PathEffect=skia.DashPathEffect.Make([5,9],0) if wd<3 else None))
-        c.drawCircle(b[0]-cx,b[1],7,skia.Paint(AntiAlias=True,Color=0xFF1E1614)); c.drawCircle(b[0]-cx,b[1],3,skia.Paint(AntiAlias=True,Color=0xFFC79A3A))
+        if p<.125: c.drawCircle(b[0]-cx,b[1],7,skia.Paint(AntiAlias=True,Color=0xFF1E1614)); c.drawCircle(b[0]-cx,b[1],3,skia.Paint(AntiAlias=True,Color=0xFFC79A3A)); return
+        for wd,co in((6.,0xFF1E1614),(1.3,0xFF9C7830)):      # three turns round the post
+            for j in(-1,0,1): c.drawLine(b[0]-cx-24+2*j,b[1]-4+j*6.5,b[0]-cx+2+j,b[1]+2+j*6.5,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=wd,Color=co,StrokeCap=skia.Paint.kRound_Cap))
     rig(S,'horse',t).draw(hx,hy,hh,t=t,pose=hp,seed=2,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7),**HX_)
     PY=py+10; S.sprite(C+'v2/plough.png',px,PY,scale=k,anchor=(0,1),rot=.5*sin(p*7),z=z,shadow=.40,shadow_blur=9,shadow_off=(5,7),**FX); py=PY
     q0=math.radians(.5*sin(p*7)); at=lambda u,v:(px+k*(u*math.cos(q0)-(v-649)*math.sin(q0)),py+k*(u*math.sin(q0)+(v-649)*math.cos(q0)))
@@ -75,7 +78,7 @@ def bankside(S,t):
     """on the near side of the water, small: a few sheep on the bank"""
     if S.cam[0]<2350: return
     p=step(t); z=890; q=dict(z=z,anchor=(.5,1),shadow=.3,shadow_blur=4,shadow_off=(2,2));
-    for i,(n,x,y,h,f) in enumerate((('sheep1',2430,122,22,0),('sheep3',2462,120,22,1),('sheep2',2490,124,24,0),('lamb1',2448,126,14,1),('sheep1',2620,121,21,1),('sheep3',2650,124,23,0))): S.sprite(C+'v2/'+n+'.png',x+4*int(p*.5+i*.37),y,h=h,rot=2.*sin(p*1.7+i),flip=bool(f),**q)
+    for i,(n,x,y,h,f) in enumerate((('sheep1',2430,122,22,0),('sheep3',2462,120,22,1),('sheep2',2490,124,24,0),('lamb1',2448,126,14,1),('sheep2',2652,121,20,1),('lamb2',2696,124,12,0))): S.sprite(C+'v2/'+n+'.png',x+4*int(p*.5+i*.37),y,h=h,rot=2.*sin(p*1.7+i),flip=bool(f),**q)
 def haze(S,t):
     """a warm veil of light over the middle distance"""
     k=1600/3600.; S.sprite(P2+'haze.png',S.cam[0]*k,-70,scale=1.,sx=2600/8.,sy=.60,z=2000,opacity=.34)
@@ -99,7 +102,7 @@ def flock(S,t):
         L.append((MY(x)+dy,n,x,h,f,g,lift,sq))
     for y,n,x,h,f,g,lift,sq in sorted(L):
         if abs(x-S.cam[0])>1150: continue
-        ground(S,x,y,h*1.25*(1-lift/140),11,.40*(1-lift/80)); S.sprite(C+'v2/'+n+'.png',x,y-lift,h=h,sy=sq,sx=1/sq**.5,anchor=(.5,1),flip=bool(f),rot=g,tint=(1.10-.40*sh,1.07-.37*sh,1.0-.30*sh),sat=1-.30*sh,shadow=.35,shadow_blur=6,shadow_off=(3,4))
+        ground(S,x,y,h*1.25*(1-lift/140),11,.40*(1-lift/80)); S.sprite(C+'v2/'+n+'.png',x,y-lift,h=h,sy=sq,sx=1/sq**.5,anchor=(.5,1),flip=bool(f),rot=g,tint=(1.10-.40*sh,1.07-.37*sh,1.0-.30*sh),sat=1-.30*sh,edge=old(t),shadow=.35,shadow_blur=6,shadow_off=(3,4))
 P2='assets/plates/s02/'
 HIT=5.0; PEEL=5.375; LAND=6.625
 def book_at(S,t):
@@ -153,21 +156,22 @@ def draw_tree(S,t,tree,p,u,wob,j):
     ground(S,tree-14,378,290,26,.50); S.sprite(C+'tree_flora3.png',tree+5*wob,394,h=680,anchor=(.62,1),rot=3.2*wob+.25*sin(p*1.2),shadow=.38,shadow_blur=12,shadow_off=(7,8),wave=(1.5+3.5*j,330,p*2.2+u*9*(u>=0),1))
     for q,dx,dy,k,fl in(('tuft2',-78,392,.34,0),('tuft1',-22,398,.40,1),('tuft0',52,392,.32,1),('tuft1',92,386,.26,0)): S.sprite(P2+q+'.png',tree+dx,dy,scale=k,anchor=(.5,1),flip=bool(fl),tint=(.98,1.,.82),shadow=.22,shadow_blur=4,shadow_off=(2,3))
 def falling(S,p,u,tree):
-    if 0<=u<5:
-        r=np.random.RandomState(5); n=44; a=r.uniform(-215,40,n); d=np.where(np.arange(n)<34,0,r.uniform(.05,.3,n)); v=r.uniform(80,170,n); f=np.clip(u-d,0,9); burst=np.where(np.arange(n)<34,1.,0.)*np.minimum(f,.4); an=r.uniform(0,2*np.pi,n); xx=np.where(np.arange(n)<34,-196+r.uniform(-20,20,n),a); y0=np.where(np.arange(n)<34,-18,r.uniform(-120,10,n))
-        xy=np.stack([tree+xx+np.cos(an)*330*burst+16*np.sin(f*4+a),np.minimum(y0+np.sin(an)*260*burst+v*f,376+r.uniform(-10,50,n))],1); g=(f>0)|((np.arange(n)<34)&(u>=0))
-        hx,hy=(-60,-60) if u<0 else (PX+18,376-365); g&=~((np.abs(xy[:,0]-hx)<62)&(np.abs(xy[:,1]-hy)<78)&(u>.25))      # never across his face while we look at it
-        if g.any(): S.points(xy[g],np.stack([r.uniform(18,28,n),r.uniform(9,14,n)],1)[g],np.array([(.34,.44,.18,1.),(.46,.54,.22,1.),(.66,.62,.26,1.)])[r.randint(0,3,n)][g],rot=(a+np.minimum(f,3)*150)[g])
+    """the knock runs up the trunk; two leaves let go first, then a loose shower, each from the underside of the crown"""
+    if not 0<=u<5: return
+    r=np.random.RandomState(5); n=34; a=r.uniform(-235,95,n); a[:2]=(-150,-60); d=np.concatenate([[.0,.125],.25+r.rand(n-2)**1.4*1.1]); v=r.uniform(120,190,n); f=u-d; y0=-50-.0009*(a+70)**2+r.uniform(-12,16,n); g=f>0; f=np.clip(f,0,9)
+    xy=np.stack([tree+a+22*np.sin(f*4.2+a)-14*f,np.minimum(y0+v*f+26*np.sin(f*2.1+a)*np.minimum(f,1),378+r.uniform(-8,46,n))],1); hx,hy=PX+18,376-365; g&=~((np.abs(xy[:,0]-hx)<62)&(np.abs(xy[:,1]-hy)<78))      # never across his face
+    if g.any(): S.points(xy[g],r.uniform(20,29,n)[g],np.array([(.50,.62,.24,1.),(.68,.76,.30,1.),(.90,.80,.34,1.)])[r.randint(0,3,n)][g],rot=(a+np.sin(np.minimum(f,3)*5+a)*70)[g],img=C+'leaf.png')
 def knoll(S):
     """the meadow itself, lifted in a soft swell under the corner of the crooked house, so that the house has ground to stand on"""
     if S.cam[0]<1500: return
     u=np.linspace(2360,3040,35); v=np.linspace(0,1,7); ut=(u-250)/.92; top=np.array([(valley.meadow_y(q)-92)/.92-26 for q in u]); lift=92*np.exp(-((u-2705)/135.)**2); vv=top[None]+v[:,None]*150; Y=92+.92*vv-lift[None]*(1-v[:,None])**1.3; S.mesh('assets/plates/s02/meadow2.png',np.stack([np.tile(u,(7,1)),Y],-1),uv=np.stack([np.tile(ut/5400.,(7,1)),vv/823.],-1))
 FLW=[q if q[1]<1000 else (q[0],q[1],q[2],q[3]*(.72+.5*((i*7)%5)/4),*q[4:]) for i,q in enumerate(valley.FLOW) if q[1]<1000 or (i%5 in(0,2) and not 138<q[0]-valley.meadow_y(q[1])<232)]      # fewer, of several sizes, never on the path
-def blooms(S):
+def blooms(S,t):
+    o=1-.5*back(t)
     for y,x,n,k,f,ro in FLW:
-        if abs(x-S.cam[0])<1080: S.sprite(P2+n+'.png',x,y,scale=k,flip=f,rot=ro,anchor=(.5,1))
+        if abs(x-S.cam[0])<1080: S.sprite(P2+n+'.png',x,y,scale=k,flip=f,rot=ro,anchor=(.5,1),opacity=o)
 def stage(S,t):
-    p=step(t); knoll(S); blooms(S); zonec.stage(S,t); flock(S,t); painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t); (dg.draw(S,t) if not zonec.under(p) else None); dg.butterfly(S,t); zonec.front(S,t)
+    p=step(t); knoll(S); blooms(S,t); zonec.stage(S,t); flock(S,t); painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t); (dg.draw(S,t) if not zonec.under(p) else None); dg.butterfly(S,t); zonec.front(S,t)
 def curve(K):
     """smooth camera path through its keys, never overshooting (monotone cubic)"""
     x,y=map(np.array,zip(*[(float(a),float(b)) for a,b in K])); h=np.diff(x); d=np.diff(y)/h; m=np.zeros(len(x))
@@ -176,19 +180,19 @@ def curve(K):
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
 # 0 the wide valley of scene 01; it sinks and closes in on the dog at once and runs with it; rests: the page (5.4 to 7.2), the hat (8.9 to 11.3), the snail (13.4 to 14.9), his trick (15.4 to 17.9)
-ZOOM=curve([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.8,1.90),(15.5,1.42),(16.7,1.46),(17.35,1.70),(17.85,1.68),(18.5,1.12),(19,1.)])
-CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.8,3846),(15.5,3560),(16.25,3452),(16.7,3436),(17.35,3424),(17.85,3436),(18.4,3560),(19,3900)])
-LOW=curve([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.8,22),(15.45,0),(16.7,0),(17.35,-28),(17.85,-24),(18.4,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
+ZOOM=curve([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.8,1.90),(15.4,1.42),(16.5,1.46),(17.2,1.95),(17.7,1.95),(18.3,1.70),(18.66,1.10),(19,1.)])
+CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.8,3846),(15.4,3560),(16.125,3452),(16.55,3436),(17.2,3430),(17.7,3440),(18.3,3464),(18.66,3640),(19,3900)])
+LOW=curve([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.8,22),(15.4,0),(16.55,0),(17.2,-107),(17.7,-107),(18.3,-55),(18.66,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
 _L=zonec.LEAD
-zonec.WOOD=curve([(16.4,1080),(16.9,905),(17.4,790),(17.9,560),(18.1,360),(18.3,130),(18.45,-230),(18.65,-1060),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
+zonec.WOOD=curve([(16.4,1080),(16.9,985),(17.3,860),(17.7,600),(18.0,370),(18.2,265),(18.36,190),(18.46,-120),(18.62,-960),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
 def cam(t): return CAM(t)
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
 _move('cliff',550,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
-    zm=ZOOM(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),zoom=zm); S.post.update(paper=.30,vig=.26+.10*(back(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
+    zm=ZOOM(t); S.edge=old(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),zoom=zm); S.post.update(paper=.30,vig=.26+.10*(back(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
     k=back(t); far_k=k*(1-ramp(t,4.3,5.6)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
-    fx=dict(far=h('far',.03),castle=h('castle',.10,.12),patmos=h('patmos',.09,.12),cliff=h('cliff',.08),july=h('july',.08),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
+    fx=dict(far=h('far',.03),castle=h('castle',.20,.12),patmos=h('patmos',.24,.10),cliff=h('cliff',.15),july=h('july',.14),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
     q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on
     if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
     else: S.V.update({n:S.V[n+'_ink'] for n in INKED})

@@ -88,10 +88,13 @@ def shot1(S,t):
 # ------------------------------------------------ shot 2: the point on the skin
 def shot2(S,t):
     p=step(t); u=t-TM; press=keys(p,[(12.6,.05),(13.0,.06),(13.25,.30,ease_out),(13.5,.34),(13.75,.58,ease_out),(14.0,.63),(14.25,.93,ease_out),(14.5,1.)]) if t<14.5 else keys(p,[(14.5,.42),(14.62,.20),(14.75,.31),(15.,.27)])
-    hair=0 if t<13.7 else pick(p,[(13.7,.25),(13.875,.5),(14.25,.8),(14.5,1.)]); li=keys(t,[(15.95,0),(16.0,.25),(16.25,.8),(16.4,.62),(16.6,1.1),(16.95,1.9)]); rip=keys(t,[(16.45,0),(16.6,.30,ease_out),(16.72,.36),(16.95,1.25,ease_in)]); rw=keys(t,[(16.45,0),(16.6,13.),(16.95,74.,ease_in)]); hr=0 if t<14.5 else keys(t,[(14.5,17.),(16.2,17.),(16.45,24.),(16.95,60.,ease_in)])
+    hair=0 if t<13.7 else pick(p,[(13.7,.25),(13.875,.5),(14.25,.8),(14.5,1.)]); li=keys(t,[(15.95,0),(16.0,.25),(16.25,.8),(16.4,.62),(16.6,1.1),(16.95,1.6)]); rip=keys(t,[(16.45,0),(16.6,.30,ease_out),(16.72,.36),(16.95,1.25,ease_in)]); rw=keys(t,[(16.45,0),(16.6,13.),(16.95,74.,ease_in)]); hr=0 if t<14.5 else keys(t,[(14.5,17.),(16.2,17.),(16.45,24.),(16.95,60.,ease_in)])
     zm=keys(t,[(12.6,.98),(14.45,1.18),(14.5,1.21),(15.6,1.24),(16.95,1.34)]); pan=(0.,keys(t,[(12.6,-34.),(14.5,20.),(15.4,20.),(15.95,-40.)])); q=math.exp(-(t-14.5)*9) if t>14.5 else 0; r=max(0.,min(1.,(t-16.4)/.5)); S.shake=(7*q*math.sin(t*80)+9*r*math.sin(t*73),12*q*math.cos(t*66)+9*r*math.cos(t*59)); S.camera(0,0,0,1)
-    S.shader(macro.SRC,dict(hub=S.hub,vel=S.vel,press=press,hr=hr,hair=hair,rip=rip,rw=rw,li=li,zm=zm,pan=pan,dk=.62*clamp(li)))
-    a=(150*press*.6-pan[1])*zm; ty=a/(1+.2*a/540); tx=-pan[0]*zm
+    a=(150*press*.6-pan[1])*zm; ty=a/(1+.2*a/540); tx=-pan[0]*zm; drawn=S.vel
+    if rip>0:                                                    # what is seen through the rips is the drawn light of kit/riftlight.py
+        with S.group(keep=True) as lg: S.shader(Te.SKY,dict(c=(tx,ty),hr=9e3,r=keys(t,[(16.45,64.),(16.95,300.,ease_in)])*zm,white=0.,pw=1.,side=1.,N=30.,sp=.55,ink=.85,px=1.))
+        drawn=lg['tex']
+    S.shader(macro.SRC,dict(hub=S.hub,vel=S.vel,drawn=drawn,press=press,hr=hr,hair=hair,rip=rip,rw=rw,li=li,zm=zm,pan=pan,dk=.62*clamp(li)))
     # the needle
     if t<15.0:
         dr=0 if t<14.5 else keys(t,[(14.5,64),(14.56,86),(14.66,70),(15.0,-1500,ease_in)]); tr=rnds(-2,2,'n',p)*(1 if 13<t<14.5 else 0); ns=.92*zm/1.18; ro=-6+3*press+tr*.12; f=max(0,-dr)
@@ -105,8 +108,8 @@ def shot2(S,t):
     # the Fool bends to look
     if t>15.2: peek(S,t,p,li,tx,ty)
     if li>0:                                                     # a blade of light stands up out of the hole
-        k=clamp((t-15.95)/.12)*(1-.0*r); S.shader('uniform vec2 h; uniform float k,wd,g; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=wd*(1.+y*.0016*(1.+3.*g)); float a=exp(-pow(abs(q.x+y*.10*0.)/w,1.5))*smoothstep(-6.,26.,y); float s=.5+.5*sin(q.x/w*9.+T*9.)*sin(y*.013-T*11.); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,s)); c=mix(c,vec3(1.,.25,.7),smoothstep(.55,1.,.5+.5*sin(y*.006+T*5.+q.x/w*2.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k; }'.replace('return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k;','return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.);'),dict(h=(tx,ty),k=k*(.42+.25*r),wd=keys(t,[(15.95,2.),(16.15,7.),(16.4,10.),(16.95,60.,ease_in)]),g=r),blend='add')
-    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45+.5*r,sat=1.,paper=.35*(1-.92*smooth(prog(t,16.45,16.85)))); w=smooth(prog(t,16.78,16.95)); S.post.update(expo=1+w*1.6)
+        k=clamp((t-15.95)/.12)*(1-.0*r); S.shader('uniform vec2 h; uniform float k,wd,g; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=wd*(1.+y*.0016*(1.+3.*g)); float a=exp(-pow(abs(q.x+y*.10*0.)/w,1.5))*smoothstep(-6.,26.,y); float s=.5+.5*sin(q.x/w*9.+T*9.)*sin(y*.013-T*11.); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,s)); c=mix(c,vec3(1.,.25,.7),smoothstep(.55,1.,.5+.5*sin(y*.006+T*5.+q.x/w*2.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k; }'.replace('return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k;','return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.);'),dict(h=(tx,ty),k=k*(.42-.10*r),wd=keys(t,[(15.95,2.),(16.15,7.),(16.4,10.),(16.95,30.,ease_in)]),g=r),blend='add')
+    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45-.10*r,sat=1.,paper=.35*(1-.92*smooth(prog(t,16.45,16.85)))); w=smooth(prog(t,16.78,16.95)); S.post.update(expo=1+w*.9)
 def peek(S,t,p,li,tx,ty):
     rec=p>=16.375
     x=keys(p,[(15.2,-1250),(15.375,-860),(15.5,-860),(15.75,-500,ease_out),(15.875,-520)]) if not rec else keys(p,[(16.375,-560),(16.5,-760,ease_out),(16.75,-900)]); y=keys(p,[(15.2,-250),(15.375,-150),(15.5,-150),(15.75,40),(15.875,26)]) if not rec else keys(p,[(16.375,-20),(16.5,-150),(16.75,-190)])
@@ -120,16 +123,26 @@ def peek(S,t,p,li,tx,ty):
     if li>0:
         with S.group(mask=g['tex'],blend='add'): S.shader('uniform vec2 h; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float r=length(q); vec3 c=mix(vec3(.50,.26,1.),vec3(.10,.8,1.),smoothstep(.3,.9,.5+.5*sin(r*.012-T*6.))); c=mix(c,vec3(1.,.25,.7),smoothstep(.4,1.,.5+.5*sin(r*.007+T*4.))); return vec4(c*k*exp(-r/420.)*1.25,1.); }',dict(h=(tx,ty),k=li))
 # ------------------------------------------------ shot 3: the page tears
-def tear_state(t):
-    j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,2.),(a+.5,15.),(a+1.6,44.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+2.3),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.5)) for a in sH])
-    return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+.7,TT+3.8)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=4+8*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,21.7,22.75)),pow=1.05-.05*prog(t,TT,TT+3)+.5*smooth(prog(t,21.4,22.6)),grow=smooth(prog(t,19.5,22.3)))
+def tear_state(t):          # every flap is open at 20.45, then the open hole is held until 22.0
+    j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.95),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.5)) for a in sH])
+    return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+.7,TT+3.8)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.02,22.72)),pow=1.+.35*smooth(prog(t,21.95,22.6)),rr=keys(t,[(TT,470.),(20.4,540.),(21.95,600.),(22.75,2600.,ease_in)]))
+_zt=np.arange(TT+.9,23.01,1/240); _zv=np.interp(_zt,[TT+.9,19.,20.4,22.,22.4,22.9],[0,.10,.19,.20,.62,1.5]); _zl=np.concatenate([[0],np.cumsum(_zv)[:-1]/240])
+def zoom3(t): return keys(t,[(TT,.52),(TT+.9,WIDE,ease_out)]) if t<TT+.9 else WIDE*math.exp(np.interp(t,_zt,_zl))          # one long push that never stops
+def act3(p):
+    """thrown back; he hides behind his arm; the arm sinks, he looks up into the wonder (20.5-21.6); it takes him off his feet"""
+    K=lambda **k:k
+    crouch=K(torso=-26,head=-16,armL=30,armR=-30); fling=K(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30); back=K(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26)
+    hide=K(torso=15,head=-15,armL=98,foreL=118,armR=-34,foreR=-30,crest=12); peep=K(torso=9,head=2,armL=88,foreL=66,armR=-34,foreR=-26,crest=4); awe=K(torso=-3,head=17,armL=112,foreL=6,armR=-10,foreR=-16,crest=-14); gone=K(torso=24,head=16,armL=146,foreL=20,armR=-118,foreR=-34,crest=-34)
+    q=keys(p,[(TT,crouch),(TT+.12,crouch),(TT+.3,fling,ease_out),(TT+.8,back),(19.375,back),(19.625,hide),(20.125,hide),(20.375,peep),(20.625,awe),(21.625,add(awe,dict(torso=3,head=2))),(21.75,add(awe,dict(torso=-9,head=-6,armL=-14,armR=12))),(22.,gone,ease_out)])
+    tr=keys(p,[(TT,1.),(19.5,1.),(20.625,.25),(21.6,.25),(21.75,1.)]); f=pick(p,[(0,'shock'),(19.625,'worry'),(20.375,'wonder'),(21.75,'shock')]); e=pick(p,[(0,'goldwide'),(19.625,'closed'),(20.375,'goldwide')])
+    return add(q,dict(armL=9*tr*math.sin(p*15),armR=9*tr*math.sin(p*13+1),torso=3*tr*math.sin(p*11))),f,e
 def shot3(S,t):
     st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
     if not hasattr(S,'loose'):
         S.camera(0,80,0,Te.VK)
         with S.group(): V=page(S,'ivy',0,0,1.,paper=None)
         S.loose=loose.Loose(V,C,1000.,TT+1.35)
-    still,fl,u=S.loose.split(t)
+    tl=TT+1.35+(t-TT-1.35)*1.42 if t>TT+1.35 else t; still,fl,u=S.loose.split(tl)          # the border is gone when the hole stands open
     # the painted page as one texture
     S.camera(0,80,0,Te.VK); S.sun=(.5,.5)
     with S.group(keep=True) as pg:
@@ -139,22 +152,22 @@ def shot3(S,t):
         S.layer(g,mask=m['tex']); frame(S,0,0,1.,0,1.,.5)
         Wd.tower(S,12.7,0,1.,'front')
         Wd.ring(S,np.array(C),1000.,0,360,6.2,1.2,1.)
-    sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); z=keys(t,[(TT,.52),(TT+.9,WIDE,ease_out),(TT+3.7,.575),(22.9,1.75,ease_in)]); cy=keys(t,[(TT,80),(TT+4.4,60),(22.9,40)]); cam=(0.,cy,z,shake)
+    sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); z=zoom3(t); cy=keys(t,[(TT,80),(TT+3.4,60),(22.0,8),(22.9,-10)]); cam=(0.,cy,z,shake)
     S.camera(0,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
     S.tear.draw(S,pg,cam,st); 
     # what stands on the tower stays in front of the light
-    k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.66*k; S.camera(0,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
-    S.loose.fly(S,t,fl,u,dark=.42*k)
-    hl=st['r0']; S.points([[C[0],C[1]]],[[hl*3.4,hl*1.3]],(1.0,.85,1.3,1.),blend='add') if a>0 else None
-    q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.75+.42*k; up=smooth(prog(p,20.9,22.3)); Wd.contact(S,-150,112,190*(1+.3*up),30,.6*(1-.7*up)); d2=1-.42*k
-    with S.group(keep=True) as g: Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k-58*up,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d2*.95,d2*.84,d2*.98),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)])-9*up)
+    k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.60*k; S.tear.add_rays(S,.05+.17*k); S.camera(0,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
+    S.loose.fly(S,tl,fl,u,dark=.42*k)
+    hl=st['r0']; S.points([[C[0],C[1]]],[[hl*3.0,hl*1.0]],(.8,.68,1.05,1.),blend='add') if a>0 else None
+    q,fa,ey=act3(p); w=.75+.42*k; up=smooth(prog(p,21.75,22.6)); Wd.contact(S,-150,112,190*(1+.3*up),30,.6*(1-.7*up)); d2=1-(.42-.32*smooth(prog(t,19.6,20.6)))*k
+    with S.group(keep=True) as g: Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out),(20.375,-160),(20.625,-142)]),114+3*math.sin(p*17)*k-58*up,372,pose=q,face=fa,swap=dict(eyes=ey),sleeves='front' if 19.6<p<20.6 else 'behind',wind=w,dim=(d2*.95,d2*.84,d2*.98),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9),(20.375,-9),(20.625,-3)])-14*up)
     S.layer(g)
     if k>.02:                                          # the light of the rift falls on him, from the point outwards
         with S.group(keep=True) as h: S.points([[C[0]-20,C[1]-30]],[[330,330]],(.95*k,.42*k,1.15*k,1.),blend='add'); S.points([[C[0]+10,C[1]-190]],[[260,300]],(.12*k,.62*k,.95*k,1.),blend='add')
         S.layer(h,mask=g['tex'],blend='add')
     Wd.compass(S,t,C,-21+20*k+2*math.sin(p*13)*k,None,gl=.8,sc=1.08,open_=42)
-    Wd.tower(S,12.7,0,d,'front'); S.tear.add_rays(S,.05+.17*k+.5*st['flood'])
-    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38+.1*k,paper=(.45-.27*k)*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.1,22.86)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
+    Wd.tower(S,12.7,0,d,'front'); S.tear.add_rays(S,0.,.45*st['flood'])
+    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.27*k)*(1-st['flood']),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.3,22.86)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
 def draw(S,t):
     if t<TM: shot1(S,t)
     elif t<TT: shot2(S,t)

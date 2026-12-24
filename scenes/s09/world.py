@@ -42,8 +42,8 @@ def tower(S,t,dy=0,dim=1.,part='back',frot=0.,shaft=True):
     x,y=CP; y+=dy; T=(1.0,.86,.66)
     if part=='back':
         if shaft: S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.66*dim,.54*dim,.40*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
-        wall(S,x,y-6,268,78,62,0.,.30,False,.52*dim,T)
-        ell(S.w_dark,S,x,y+12,272,84,0,n=12); wall(S,x,y+66,252,74,62,.45,.95,True,.42*dim,T)
+        wall(S,x,y+15,266,80,58,.45,.95,False,.34*dim,T); wall(S,x,y-6,268,78,62,0.,.30,False,.52*dim,T)          # dark masonry closes the gaps between the battlements
+        ell(S.w_dark,S,x,y+6,277,94,0,n=12); wall(S,x,y+66,252,74,62,.45,.95,True,.42*dim,T)
         ell(S.w_d_floor,S,x,y,252,74,frot,tint=(.98*dim,.86*dim,.72*dim))
     else:
         wall(S,x,y+172,284,86,212,0.,1.,True,.92*dim,T)

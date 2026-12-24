@@ -99,12 +99,31 @@ def s19(t):
     puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.45*puff)*(1-.35*sm(pr(t,18.75,19.0))*(.5+.5*math.sin(t*19)))*(1-smr(a)); lit=1.
     return dict(now=t,az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.5*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.9*sm(pr(t,18.8,OUTAT+.1))*math.sin(t*11),.12*nz(t*1.3,18)),lit=lit,fill=mix(1.,.30,smr(a)),candle_h=.20,ember=mix(2.,14.,smr(a)))
 
+def snail19(t):
+    """the real snail on the desk, on the clock of the 3D frames. h1,h2: how far each eye horn is out (the thud drives them in); head, body: a small step; duck: head pulled in; cand: head up, horns turned back to the candle, until it goes out"""
+    a=THUD19+.05; inn=smr(pr(t,a,a+.10)); h1=1-inn*(1-smr(pr(t,17.88,18.10))); h2=1-inn*(1-smr(pr(t,18.02,18.24))); d=smr(pr(t,OUTAT+.12,OUTAT+.36)); duck=inn*(1-smr(pr(t,17.90,18.16)))
+    return dict(h1=h1*(1-.5*d),h2=h2*(1-.5*d),head=.050*smr(pr(t,18.12,18.40)),body=.050*smr(pr(t,18.26,18.54)),duck=duck,cand=smr(pr(t,18.44,18.66))*(1-.6*d))
+
 # ================================================================ s19 as it is cut now (16 s): 0 to T3N flat over the big light picture, then the 3D frames, SH seconds earlier than their own clock
-SH=4.625; T3N=T3-SH; ZP=.35
+T3N=6.; ZP=.35
+def _frames():
+    """which 3D frame is seen when: two steps at a time while only the camera moves, one at a time while leaves and board are in the air; the speed changes slowly (broken numbers: the mix of two frames)"""
+    F=[264.]; st=lambda n,v:[F.append(F[-1]+v) for _ in range(n)]; rp=lambda n,u,v:[F.append(F[-1]+u+(v-u)*(i+.5)/n) for i in range(n)]
+    st(11,2); rp(10,2,1); F[-1]=round(F[-1]); st(44,1); rp(6,1,2); F[-1]=round(F[-1]); st(1,2); rp(8,2,1); F[-1]=round(F[-1])
+    while F[-1]<468: F.append(F[-1]+1)
+    return F
+FR=_frames()
+def clock(t):
+    """film time -> the clock of the 3D frames"""
+    n=(t-T3N)*24; k=int(math.floor(n+1e-6)); w=n-k
+    if k<0: return T3+(t-T3N)
+    if k>=len(FR)-1: return FR[-1]/24+(n-len(FR)+1)/24
+    return (FR[k]*(1-w)+FR[k+1]*w)/24
+def film(o): return next(T3N+k/24 for k in range(2000) if clock(T3N+k/24)>=o-1e-6)          # the other way round, for the sound cues
 def plate(t=0):
     """the camera of the big light picture: straight down, a little wider than the widest view"""
     P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(ZP),target=(*pg(0,40),H)); return P
-VX=[(0,0),(1.,0),(1.5,0),(2.75,-95),(4.5,-70),(5.0,-60),(T3N,0)]; VY=[(0,80),(1.,0),(1.5,0),(2.75,868),(4.5,864),(5.0,856),(T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.5,.363),(2.75,1.13),(4.5,1.22),(5.0,1.21),(T3N,.405)]
+VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.85,-88),(4.55,-345),(4.95,-345),(T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.85,864),(4.55,915),(4.95,915),(T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.85,1.22),(4.55,1.46),(4.95,1.48),(T3N,.405)]          # out, down to the snail, over to the Fool who looks at us, out again
 def flat19(t):
     """out from the page of s18 to the view of s01 at 6 s, down to the foot of the page, out again"""
     P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(math.exp(spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*pg(spline(t,VX),spline(t,VY)),H)); return P

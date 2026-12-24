@@ -13,10 +13,13 @@ vec2 PU(vec2 w){ return vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); }
 float H(vec2 w,float t){ return vnoise(w*.0021+vec2(t*.045,-t*.02)+3.1)*1.0+.45*vnoise(w*.0052+vec2(-t*.06,t*.03)+9.7); }
 float FA(vec2 w,float l){ vec2 s=(w-cam)*zoom/vec2(1920.,1080.); s.y=-s.y; s+=.5; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) return 0.; return texture(fig,s).a; }
 vec3 stars(vec2 q){ vec3 c=vec3(0); for(int i=0;i<2;i++){ float k=i==0?26.:44.; vec2 g=q*k+vec2(T*.10*(i+1),-T*.05); vec2 id=floor(g); vec2 h=hash22(id+7.3*float(i)); vec2 f=fract(g)-.2-.6*h; float b=step(.86,hash12(id+3.)); c+=b*exp(-dot(f,f)*mix(620.,150.,h.y*h.y))*(.5+.5*sin(T*(.6+h.x)+h.y*6.28))*mix(vec3(.55,.62,.85),vec3(.85,.78,.62),h.x)*.42; } return c; }
+// the pores without a repeat: two shifted copies, chosen by a slow noise
+float pores(vec2 x){ float k=vnoise(x*1.7+5.3)*7.; float i=floor(k), f=smoothstep(.15,.85,fract(k)); vec2 a=sin(vec2(3.1,7.3)*i+i*i)*3., b=sin(vec2(3.1,7.3)*(i+1.)+(i+1.)*(i+1.))*3.; return clamp(mix(texture(skin,abs(fract((x+a)*.5)*2.-1.)).r,texture(skin,abs(fract((x.yx+b)*.5)*2.-1.)).r,f)*2.-1.,-.13,.13)*1.5; }
 vec4 image(vec2 p){
  vec2 q=vec2(p.x,-p.y)*540.; vec2 w=cam+q/zoom; vec2 u=PU(w); vec3 base=vec3(.914,.867,.753);
  // far away the skin has no scale: three octaves of the same pores fade through one another
- vec3 c=base; if(far>0.){ float L=log2(zoom)+8.; float f=fract(L); float n0=floor(L); float a=0.; for(int i=0;i<3;i++){ float x=float(i)+f; float k=sin(3.14159*x/3.); k*=k; float id=n0-float(i); vec2 o=hash22(vec2(id,id*1.7)); vec2 uv=q/(330.*exp2(x))+o; vec2 v2=mat2(.80,.60,-.60,.80)*uv*.83+.37; uv=abs(fract(uv*.5)*2.-1.); v2=abs(fract(v2*.5)*2.-1.); float mx=smoothstep(.40,.60,vnoise(q/210.+id*3.7))*smoothstep(.16,.40,far); a+=k*(mix(texture(skin,uv).r,texture(skin,v2).r,mx)*2.-1.); } c=base*(1.+a*.42*tex_); }
+ vec3 c=base; if(far>0.){ float L=log2(zoom)+8.; float f=fract(L); float n0=floor(L); float a=0., st=0.; for(int i=0;i<3;i++){ float x=float(i)+f; float k=sin(3.14159*x/3.); k*=k; float id=n0-float(i); vec2 o=hash22(vec2(id,id*1.7))*9.; float th=id*1.1; mat2 rt=mat2(cos(th),sin(th),-sin(th),cos(th)); vec2 v2=rt*q; a+=k*(pores(v2/(760.*exp2(x))+o)*.9+pores(v2.yx/(330.*exp2(x))+o+3.7)*.22); st+=k*(fbm(v2/(250.*exp2(x))+o)-.5); }
+  c=base*(1.+a*.40*tex_)*(1.+st*vec3(.20,.27,.40)*tex_); }
  vec4 pl=texture(plate,clamp(u,0.,1.),-.4); vec3 near=pl.rgb/max(pl.a,.02);
  vec2 e=ldir*1.15; float em=dot(texture(plate,u+e/vec2(2500.,1520.)).rgb-texture(plate,u-e/vec2(2500.,1520.)).rgb,vec3(.333)); near*=1.+em*relief;
  c=mix(near,c,far);

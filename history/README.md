@@ -1097,3 +1097,47 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **23:37  s10.** The light behind the page, before and after: now drawn as engraved tongues
 
 ![](s10/2337_t_rift_1.50.jpg)
+
+**23:49  s13.** The refused hand, acted out: he keeps his own hand at his breast and measures hers with the Compass
+
+![](s13/2349_s13_d7_14.62.jpg)
+
+**23:53  s05.** Blind under his new crown: the sun goes dull until he pushes it up
+
+![](s05/2353_s05_15.00.jpg)
+
+**23:55  s05.** The crown flies, the Marotte is not seen any more
+
+![](s05/2355_s05_13.25.jpg)
+
+**23:57  s03.** He looks back and every eye is shut; he turns away and every eye is open. The camera is near now, and the eyes are painted, not cleanly drawn
+
+![](s03/2357_s03_4.50.jpg)
+
+**23:59  s14.** The second open hand: the giant offers its palm, the Fool almost takes it
+
+![](s14/2359_s14_g3_11.30.jpg)
+
+## 2026-12-24 00:00
+
+**00:02  s11.** s11: final version 2
+
+[watch the clip](s11/0002_final.mp4)
+
+**00:02  s11.** Scene 11 with the Fool in it, 16.5 s
+
+![](s11/0002_r_s11.jpg)
+
+**00:04  s13.** s13: final version 7
+
+[watch the clip](s13/0004_final.mp4)
+
+## 2026-12-24 23:00
+
+**23:59  s07.** The hand opens. He does not look; the Marotte does (its three faces: laughing, puzzled, horrified)
+
+![](s07/2359_s07_d3_16.50.jpg)
+
+**23:59  s07.** Carriers: eight copies of one man became five kinds of people, and one has seen the gold
+
+![](s07/2359_s07_d3_7.50.jpg)

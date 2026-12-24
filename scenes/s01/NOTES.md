@@ -14,7 +14,8 @@ Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 
 - Candle, stick, ink pot, quill, snail shell, two dishes of pigment, thread and needle are modelled, no scan.
 
 ## Decisions
-- No letters: the straps and the two plates on the cover carried gothic letters in the scan. Their relief is now a vine between two rows of beads, drawn by `ornament.py` in the colour of the scanned brass.
+- The light finds the empty shell first: from 0.1 to 0.7 s only the flame and the shell are seen, then the room comes up. At the end of the film (s19) somebody lives in it. Done in the grade (`spot` in `book2d.py`), no new 3D.
+- No letters: the straps and the two plates on the cover carried gothic letters in the scan. Their relief is now a vine between two rows of beads, drawn by `ornament.py` in the colour of the scanned brass. Since 23:42 on Dec 23 all 3D frames in which the clasps can be seen have it (`--patch`), the same scrollwork as in s19.
 - The cover scan is upright and has its clasps on another side. It was mirrored round the boss, turned to landscape, and the clasp plates moved to the front edge.
 - The clasps open by themselves, 1.2 and 1.6 s. Nobody is in the room.
 - The board is heavy: a slow start, a fall, a small rebound on the table at 4.25 with a ring of dust.
@@ -29,7 +30,7 @@ The last frame was compared with the first frame of `out/scenes/s02.mp4`: same p
 - The brass of the clasps is dark; the opening of the clasps is a small event in the picture and needs its sound.
 
 ## Sound cues
-- 0.0 room: a candle flame, very soft
+- 0.1 a candle flame, very soft, and the empty shell alone in its light; 0.7 to 1.4 the room comes up
 - 1.20 first clasp clicks open; 1.72 its strap drops on the table
 - 1.60 second clasp; 2.12 its strap
 - 2.5 to 4.2 leather and wood creak, getting faster

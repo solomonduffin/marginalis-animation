@@ -1,48 +1,67 @@
 # s12 THE TEN THOUSAND FORMS (25.0 s, 600 frames)
 
-**Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books walks past on its own strip of its own paper. At 12.0 they stop, at 12.25 they all turn round together, and we see what no reader sees: the blank backs of the cut-outs. Only the Fool, the Marotte and the sun keep their colour. Then the Universal Form unfolds, smooth and slow, and we fly into the night in its breast, at the side of its heart.
+**Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books arrives with its own strip of its own painted world, until the page is full. One of them looks at the Fool and smiles. He does not see it: he raises the Compass. His thin gold ring runs out over all of them, and where it passes they turn to blank paper. He calls; nobody turns round. Behind him, unnoticed, the answer rises. The robe falls, he is a small man in blue and tan, and he falls upwards into the night in the breast of the Form. The Marotte jumps after him.
+
+## Shots
+| Time | Shot |
+|---|---|
+| 0 to 1.5 | s11's last picture is rolled up from the right to the left |
+| 1.5 to 5 | close: the night parade. Three far ones cross the sun as dark shapes, one with a rake passes near the lens (1.2 to 2.9), the oni stops, looks at us, blinks, grins (2.75 to 3.9), a green one runs by near the lens (4 to 6.2) |
+| 5 to 8.3 | one long move back; the lords jump down from their folded book; Persian rocks, Ethiopian arch, our own meadow slide in |
+| 8.3 to 10.25 | the full page; everybody has come |
+| 10.25 to 11.875 | close to the Fool (45 percent of the frame high): proud, winds up, lifts the Compass, draws a small ring. Lower left the frog-faced lady looks at him (10.5) and smiles (11.0) |
+| 11.875 to 13.5 | wide: the ring runs outwards; blank paper behind it (12.0 to 13.0); half a second of nothing |
+| 13.5 to 15.25 | the same close shot, blank backs: pleased, looks left, looks right, calls with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (14.8) and he does not see it |
+| 15.25 to 18.375 | wide: the Form rises out of the blue, veiled at first. He turns round to it at 16.25, last of all. 17.5 to 18.375 nothing moves but the gold |
+| 18.375 to 20.0 | close, the starry breast behind him: robe slides off (18.625 to 19.25), he looks down at himself, then up, hand on his heart (19.25 to 20.0) |
+| 20.0 to 21.875 | wide: the arms open (seen from 20.1 to 21.4), then still |
+| 21.875 to 25 | his feet leave the floor, he falls upwards, feet first; the Marotte jumps after him (22.25); we fly past both into the stars |
 
 ## Sources (all "use": film)
-- The Form: `vishvarupa_mia` (Minneapolis Institute of Art). Cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py` into 26 arms, 50-odd faces, 13 pieces of crown, body. Faces, arms and crown are the painter's own pixels. What is NOT in the painting: the black back of one round shield is painted in where two hands hid it; the brown strands turn to lapis with stars; the rings of arms behind repeat its own arms, somewhat longer; the blue ground is rebuilt from patches of its ground; the gold rays are drawn by `bake_sky.py`.
-- Night parade: `night_parade_mia` (silk, strip, four extra demons) and the cast puppets of docs/cast/world.md.
-- Book strip and folded book: `nuttall_75`, the cast screenfold (Codex Borgia).
-- Front strips: `w659_archangel_michael` (Walters W.659, CC BY-NC-SA, credit Walters Art Museum), `w838_canon_table_birds` (Walters W.838).
-- Tower: `babel_weltchronik_tall`. Rabbits: Walters W.102. Opening picture: the finished last frame of `out/scenes/s11.mp4` (`last11.py`).
-- Looked at, not used on screen: `vishvarupa_bilaspur`. One hand, one style.
+- The Form: `vishvarupa_mia` (Minneapolis Institute of Art), cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py`, calmed by `bake_world2.py breast` and `bake_world3.py breast`. Faces, arms, crown, garlands are the painter's own pixels. NOT in the painting: the strands of the breast are lapis with stars from the start; the four small faces and the leaf with writing in the breast are covered with the painting's own strands; the back of one round shield is painted in; the outer rings repeat its own arms; the blue ground is rebuilt from its ground; the gold rays are drawn (`bake_sky.py`).
+- Japanese world: `yashima_screen`, `ichinotani_screen` (gold clouds, pines, hills, waves), `night_parade_mia`, cast puppets of docs/cast/world.md. `bake_world3.py` gives the clouds clean scalloped edges and paints out the writing on the oni and the lantern (own copies: assets/cut/s12/oni_rig, lantern_rig).
+- Persia `white_div_shahnama`; Ethiopia `w838_canon_table_birds`, `w659_archangel_michael` (Walters, W.659 CC BY-NC-SA); book strip `nuttall_75`, screenfold Codex Borgia; meadow: our own page (out/handover/page_full_clean.png); tower: assets/cut/s09/tower.png through s11's front and back halves; rabbits Walters W.102; opening picture: last frame of `out/scenes/s11.mp4`.
 
-## Sound cues (seconds)
-- 0.12 to 1.5 a long paper roll, right to left; lowest hiss at 0.8
-- 1.5 to 12.0 procession: small drum on the oni's step (every 0.5), shuffles, tongues; one more people, one more instrument
-- 4.75 the folded book slaps on; leaves open 4.9 to 8.2, one clack about every 0.65
-- 6.75, 7.375, 8.0, 8.625, 9.125 five landings, one for each figure that jumps out of the book
-- 8.6 to 12.0 great bird, long sweep right to left; 9.6 and 10.0 two big winged angels come down
-- 10.0 to 11.75 rabbits, late, hopping
-- **12.0 everything stops: silence**
-- **12.25 to 12.625 one single dry flap: all the paper turns at once.** Then nothing at all until 13.4
-- 13.4 very low breath begins; the blue ground rises until 17.3
-- 15.2 the crown comes up behind the tower; 14.9 to 17.5 the four tiers of faces unfold, lowest first
-- 14.9 to 17.5 the crowd bows, from the middle outwards, paper creak
-- **17.6 to 19.0 nothing moves but the gold: a held breath**
-- 18.9 the emperor's robe slides off by itself
-- 19.05, 19.4, 19.8 three ranks of arms open, one behind another; they rest at 20.4, 20.7, 21.0
-- 20.0 the crown tips, falls until 21.5, tiny and far away
-- 19.5 to 21.3 stars kindle in the breast
-- 21.0 to 22.2 the whole Form, open and still: the longest note
-- gold breathes with a period of 4.6 s, brightest at 17.2 and 21.8
-- 21.95 the flight begins (felt from 22.2), fastest at 23.5, at rest at 25.0: only stars
+## Sound cues (second: what is heard)
+- 0.12 to 1.5: a long paper roll, right to left; lowest hiss at 0.8
+- 1.5 to 10.25: procession, a small drum on the oni's step (every 0.5; he is silent from 2.5 to 3.9), shuffles; one more people, one more instrument
+- 1.3 to 2.9: heavy near steps of the one with the rake, right to left
+- 3.25: a small grin, a click of teeth
+- 3.9 to 6.2: light running feet near the lens, right to left
+- 4.75: the folded book slaps on (out of the picture, soft); leaves open 4.9 to 7.4, one clack about every 0.6
+- 6.125, 6.625, 7.125, 7.625, 8.125: five landings
+- 6.5, 6.75: Persian rocks slide in, paper on paper; 7.25 the arch comes down, settles 7.9; 8.0 the grass strip
+- 7.0 to 10.2: the great bird, long sweep right to left; 7.9 and 8.25 two big winged heads come down, rest at 9.4 and 9.75
+- 8.4 to 10.1: rabbits, late, hopping; 7.5 to 10.25 the Marotte's bell, hopping right to left, stops at 10.25
+- **10.25: everybody stands; all the instruments hold one chord**
+- 10.875: breath in; 11.125 the Compass goes up, a thin ringing starts and draws a circle until 11.5
+- **11.5 to 13.0: the ring grows and runs outwards, the ringing opens; from 12.0 to 13.0 a wave of paper flaps from the middle to both sides, one instrument after another is gone**
+- **13.0 to 14.1: silence**
+- 14.125 to 14.5: his small call (one breath, no word); nobody answers
+- 14.8: very low breath begins; the blue ground rises until 17.3
+- 15.3: the crown comes up behind the tower; 15 to 17.4 the four tiers of faces unfold; the crowd bows, paper creak, from the middle outwards
+- **17.5 to 18.375: a held breath**
+- 18.625 to 19.25: the heavy robe slides down and over the edge
+- 20.0 to 21.4: three ranks of arms open, one behind another
+- 21.4 to 21.875: the whole Form, open and still: the longest note
+- 21.875: his feet leave the floor, the bells of the cap turn over
+- 22.25: the Marotte jumps, one bell; 22.3 to 23.5 both rise
+- 22.1: the flight begins (felt from 22.4), fastest at 23.6, at rest at 25.0: only stars
+- the gold breathes with a period of 4.6 s, brightest at 17.2 and 21.8
 
 ## Decisions
-- Director's note (21:08) done: ink shows through all the blank backs, strongest on the two winged heads; the heads hold still before the arms open.
-- The Form keeps its own calm camera and 24 poses a second; everybody else is paper at 8.
-- The Fool turns his back to us at 16.25 and loses the robe and the crown without a gesture. No joke is played on the Form.
+- The Form keeps its own calm camera and 24 poses a second; everybody else is paper at 8. No joke is played on it. In the two close shots its camera follows ours.
+- Each figure, leaf, cloud and strip has its own moment of turning (`tturn(x,y)`), taken from the radius of the ring (`RT(t)`).
+- He falls out of this scene upwards, feet first, because s13 brings him in that way.
 
 ## Weak spots
-- 1.5 to 4.7: the parade is charming but plain; the upper half of the silk is empty on purpose.
-- 15.5 to 16.0: the Fool stands for a moment in front of the rising faces.
-- The arms of the outer rings are the painted arms again, so a patient eye will find repeats.
-- 14.9 to 17.5: the faces unfold faster than the script's "slowly"; that is the price of the pause at 17.6.
-- 19.2 to 19.5: the square-cut shoulders of the first arms show at the sides of the body.
+- 5.1 to 6.6: the lords jump down before the book they come from is in the picture.
+- 12.0 to 12.9: the painted strips lose their colour in upright columns; at full size the steps can be seen.
+- The outer rings of arms repeat the painted arms; a patient eye will find it.
+- 15.4 to 15.8: the crown of the Form passes right behind his head.
+- 14.9 to 15.25 the blue ground is enlarged about three times and a little soft.
 
 ## If a neighbour changes
-- s11's last frame: run `last11.py` (it takes the last frame out of `out/scenes/s11.mp4`, no GPU), then render s12 again.
+- s11's last frame: setup runs `last11.py` by itself when `out/scenes/s11.mp4` is newer. Render s12 again.
 - s13's stars: run `bake_stars.py`, then render s12 again.
+- The parts: `bake_world.py`, `bake_world2.py`, `bake_world3.py`, in this order.

@@ -6,7 +6,7 @@ from vmoves import *
 from vmoves import _own
 from clock import tau,CUT0,CUT1
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
-TX=-196.; TH=226.; TS=TH/2148; AX=490/1134                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
+TX=-196.; TH=226.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):
     '''a pixel of the tower picture -> paper units, with the tower at x, leaning rot degrees'''
     a=math.radians(rot); u,v=(px-490)*TS,(py-2148)*TS; return x+u*math.cos(a)-v*math.sin(a),GY+5+u*math.sin(a)+v*math.cos(a)
@@ -34,7 +34,7 @@ for gx,g in G:
     for n,dx_,h,fl,dy in g: CROWD.append((n,gx+dx_,h,fl,(math.sin(gx*.37+dx_*1.9)*43.7)%1.,dy))
 CROWD.sort(key=lambda c:c[5]); RUN={i for i,c in enumerate(CROWD) if not c[0].startswith(('kneel','sol','trm','wrk')) and abs(c[1]-430)<190 and i%2==0}        # these make a run for it
 def psetup(S):
-    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s09/tower.png'); d['mar']=Puppet(S,'assets/cut/fool/marotte'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
+    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s09/tower.png'); d['mar']=Puppet(S,'assets/cut/fool/marotte_short'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
@@ -69,6 +69,7 @@ def paper(S,t,cam):
     if dx<-1: S.sprite(d['furrow'],x+343*TS-4,GY+7,w=-dx+9,sy=.55,anchor=(0,.5),tint=tone(TX,.75),shadow=0)          # bare earth where the tower stood
     S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.45,shadow_off=(5,4),shadow_blur=9,rim=.25)
     fool(S,d,t,p,tpt(x,rot,455,305),rot,tone(TX,1.06))
+    u0=(x-46+420+725)/1450; S.sprite(d['turf'],-420,GY+13+TUFT,w=1450,anchor=(.5,.5),crop=(u0,0,u0+92/1450,.42),tint=tone(TX,.92),sat=.85,shadow=0)          # the grass in front of its foot
     crowd(S,d,t,p,j,tone,x)
     marotte(S,d,t,p,tone)
 def flock(S,t):
@@ -84,7 +85,7 @@ def fool(S,d,t,p,top,rot,tint):
     if q<8.6: pose=add(dict(head=5*math.sin(p*1.3),armR=-34-26*max(0,math.sin(p*1.05)),foreR=-20,armL=34,foreL=30,crest=8*math.sin(p*2),torso=2*math.sin(p*1.1),legL=9,legR=-9),dangle(p,8)); f='smug'
     elif q<9.6: pose=add(dict(head=10,crest=22,torso=5,armL=30,foreL=20,armR=-24,legL=8,legR=-10),dangle(p,1.2)); f='curious' if q<9.1 else 'wonder'
     elif q<13.: pose=dict(head=14+k*1.2,crest=27+k*3,torso=9,armL=70+k*2,foreLo=70,armR=-44-k*2,foreR=-30,legL=12,shinL=-10,legR=-20,shinR=16,tasB=-6*k); f='shock'; show+=('openL',)      # frozen, one hand up
-    elif q<13.52: pose=dict(torso=13,head=-8,crest=-22+2*k,armL=80,foreLo=92,armR=16,foreR=86,h_compass=-46,legL=36,shinL=-66,legR=-24,shinR=62); f='worry'; dy=11; show+=('openL',)          # crouched behind the Compass, thinks it is over
+    elif q<13.52: pose=dict(torso=14,head=-5,crest=-22+2*k,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134); f='worry'; dy=-20; show+=('openL',)          # crouched round the Compass, thinks it is over
     elif q<14.42: pose=dict(head=16*k,crest=-36*k,torso=9*k,armL=118+12*k,foreLo=30,armR=-112+12*k,foreR=-24,legL=26,shinL=-22,legR=-26,shinR=22,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dy=2-3.*k; dx=2.4*k; show+=('openL',)
     elif q<15.8: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=64,foreL=-20,armR=-52,foreR=10,legL=24,shinL=-24,legR=-24,shinR=24,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if q<15.3 else 'blink'; dy=4
     else: pose=add(dict(head=12,armL=40,foreL=10,armR=-30,foreR=-10,crest=-16,torso=2,legL=8,legR=-10),dangle(p,1.)); f='worry'            # looks after it, alone again with his Compass
@@ -93,8 +94,9 @@ M0,M1=16.625,17.75
 def marotte(S,d,t,p,tone):
     """she is looking for him: hops along the green strip among the little people, always towards his tower"""
     if not M0<=p<M1: return
-    n=int(round((p-M0)*8)); u=n/8/(M1-M0-.125); h=[0,30,40,22][n%4]; x=395-330*u; sq=.88 if n%4==0 else 1.05
-    d['mar'].draw(x,GY+16-h,96,t=t,pose=dict(stick=[-4,-14,-10,3][n%4],head=[8,-6,-10,6][n%4],crest=[14,-20,-8,18][n%4],earL=[16,-22,-10,20][n%4],earR=[-12,20,10,-18][n%4],thread=[10,-24,-30,8][n%4]),face='worry' if n<6 else 'happy',flip=False,squash=sq,seed=9,tint=(1.12,1.04,.95),shadow=.5,shadow_off=(2,5),shadow_blur=5,rim=.3)
+    n=int(round((p-M0)*8)); u=n/8/(M1-M0-.125); h=[0,34,48,26][n%4]; x=262-330*u; sq=.88 if n%4==0 else 1.05
+    S.sprite(d['furrow'],x-26,GY+37,w=52-.5*h,sy=.35,anchor=(0,.5),tint=(.10,.09,.06),opacity=.45-.004*h,shadow=0)
+    d['mar'].draw(x,GY+36-h,150,t=t,pose=dict(stick=[-4,-14,-10,3][n%4],head=[8,-6,-10,6][n%4],crest=[14,-20,-8,18][n%4],earL=[16,-22,-10,20][n%4],earR=[-12,20,10,-18][n%4],thread=[10,-24,-30,8][n%4]),face='worry' if n<6 else 'happy',flip=False,squash=sq,seed=9,tint=(1.22,1.08,.96),shadow=.5,shadow_off=(2,5),shadow_blur=5,rim=.3)
 def crowd(S,d,t,p,j,tone,tx):
     o=tau(p)                                                                  # the old timing, for what they react to; p keeps the 8 poses
     for i,(n,x,h,fl,ph,yy) in enumerate(CROWD):

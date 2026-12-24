@@ -107,3 +107,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **23:36** New shared rift light (kit/riftlight.py): an endless funnel of engraved tongues instead of the blurred rays the blind critic called tie-dye
 
 **23:38** Started the remaining scenes: 10 09 05 | 03 07 19+01. All 19 scenes are now in work.
+
+**23:41** Whole-film critics (23:41): story now clear to strangers, ending moves them; the middle (s11-s15) lacks cause: he is absent or tiny. New thread written into DIRECTION.md and all notes. Two broken joins named: 05-06 (other sun), 07-08 (fall plays twice).
+
+**23:59** Midnight: 15 builders at work, GPU line healthy (154 short jobs in 15 min, longest wait 71 s), final renders cost 30-140 s each.
+
+**00:04** User: internet and power will drop for a moment in about 10 minutes. Bringing all work to a safe pause.

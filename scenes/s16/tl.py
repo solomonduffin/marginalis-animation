@@ -34,11 +34,11 @@ EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye
 CB=RB-np.array([EB[0]/KB,DB,-EB[1]/KB]); CB=np.array([RB[0]-EB[0]/KB,RB[1]-DB,RB[2]+EB[1]/KB]); FB=KB*DB
 def camB(): return CB,np.array([1.,0,0]),np.array([0,0,1.]),np.array([0,1.,0]),FB
 def unproj(x,y,Y): d=Y-CB[1]; return np.array([CB[0]+x*d/FB,Y,CB[2]-y*d/FB])
-CAMC=[(G1,(0,-17.0,-1.1, 0,0,.25, 1640)),(27.3,(0,-19.6,-1.9, 0,0,0, 1640))]
-PALM=(-118.,92.)      # where the Compass lies on his open hand (screen, centre of the Compass)
+CAMC=[(G1,(0,-18.6,-1.9, 0,0,-.05, 1640)),(27.3,(0,-19.6,-1.9, 0,0,0, 1640))]
+PALM=(-121.,66.)      # where the Compass lies on his open hand (screen, centre of the Compass)
 def comp_path(s):
     """the Compass after it leaves the hand, close shot: hangs a moment over the palm, then rises past the great pupil and out of the picture. x, y, turn"""
-    k=spline(s,[(LEAVE,(*PALM,-98.)),(LEAVE+.45,(PALM[0]+10,PALM[1]-46,-92.)),(LEAVE+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVE+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVE+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
+    k=spline(s,[(LEAVE,(*PALM,-107.)),(LEAVE+.45,(PALM[0]+10,PALM[1]-46,-99.)),(LEAVE+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVE+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVE+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
 def cam(t):
     if t>90:
         if t-100<G1: return camB()
@@ -142,7 +142,7 @@ def root(t):
         return keys(s,[(G1,(.05,-.5,-.55)),(27.2,(0,0,0))],lambda u:1-(1-cl(u))**3)
     return keys(t,[(21.0,(0,0,0)),(23.0,(.2,-2.2,-2.66)),(26.2,(.2,-2.3,-2.72)),(28.1,(.15,-2.3,-2.70)),(29.2,(0,0,0))])
 def tilt(t):
-    if t>90: return float(keys(t-100,[(20.2,11),(21.1,9),(22.4,13),(23.6,11),(25.3,-4),(G1,-4),(G1+.01,4),(27.2,0)]))
+    if t>90: return float(keys(t-100,[(20.2,11),(21.1,9),(22.4,13),(23.6,11),(25.3,-4),(G1+.05,-4),(27.3,0)]))
     return float(keys(t,[(22.25,0),(22.6,-3.5),(23.25,17),(24.6,15.5),(25.8,14),(26.6,5),(27.7,8),(28.4,3),(29.15,0)]))
 def lids(t):
     if t>90:
