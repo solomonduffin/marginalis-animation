@@ -105,3 +105,5 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - audio/cues/s05.json: 8.5 to 10.08 needs the new times (table).
 
 Older versions: out/versions/s05_r0014.mp4 (before this round), out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.
+
+**State at the pause, 00:45:** done: all code and parts of the third round, stills checked, hand-over pictures s05_first and s05_last written. Half done: the final (render.py s05 --final) waits in the queue; out/scenes/s05.mp4 is still the version of 00:14. Next: check the final, render last_nofool.py, copy the hand-over files.

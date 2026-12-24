@@ -67,3 +67,8 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 
 ## Kit problem
 - docs/cast/drolleries.md says to cut from the live snail to `shell_fill` with `w = height*2.03`. The right ratio is `w = height*1574/1540` (about 1.02), see `HF` in scene.py. With 2.03 the shell jumps to double size.
+
+## State at the pause (24 Dec, 00:47)
+- Done: scene.py and out/scenes/s10.mp4 are the 00:41 version, complete; nothing has been changed since.
+- Half done: nothing.
+- Next: dark first riders (0.5-1.2), the singer in the clear with an open mouth, a clean view of the friend being hit, a longer rest of the wide view.

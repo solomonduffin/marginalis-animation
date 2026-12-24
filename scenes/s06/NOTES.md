@@ -1,5 +1,9 @@
 # s06 ORDER, 19.375 s
 
+**State at the pause, 24 Dec 00:45.** Done (scene.py runs): the cloth pulled up from frame 1, Marotte near to us, town blocks with gaps, scene 5's new last pose copied, everything of the first round.
+Half done: assets/plates/s06/cloth.png follows scene 5's new sky by calculation; one correction pass (commands at the top of bake_cloth.py) and the test stills wait in the GPU line. out/scenes/s06.mp4 is of 00:17, 19.375 s, still with the old falling village.
+Next: compare frame 0 with out/handover/s05_last.png, render --final, export out/handover/s06_first.png and s06_last.png.
+
 19.375 s = 31 beats of .625. Five shots: the valley obeys (0 to 7.125), the crooked house and the man who lives in it (7.125 to 9.375), the parade and forty canvases (9.375 to 13.125), the painter alone among them (13.125 to 15), the last flower (15 to 19.375).
 
 ## Decisions

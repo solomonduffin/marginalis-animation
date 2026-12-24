@@ -65,3 +65,8 @@
 - s11's last frame: setup runs `last11.py` by itself when `out/scenes/s11.mp4` is newer. Render s12 again.
 - s13's stars: run `bake_stars.py`, then render s12 again.
 - The parts: `bake_world.py`, `bake_world2.py`, `bake_world3.py`, in this order.
+
+## PAUSE 00:42 (power and internet cut): where this scene stands
+- Done: out/scenes/s12.mp4 of 00:37 is complete and is the version of scenes/s12/scene.py as it is now. Nothing is half changed.
+- Half done: nothing. The next round was only read, no code was touched.
+- Next, four points from the fresh check: (1) 15.25 to 18.4: he turns and looks up at the Form, larger and longer, seen from behind; the close shot at 18.4 must not show him facing us with his back to it; (2) 2.5 to 3.9: one demon with both pupils on the camera for half a second; (3) 22.25 on: the Marotte higher in the picture, whole stick, its path follows his; (4) 13.75 to 14.4: the blank face whole in the picture near his gaze, no sinking sun then.

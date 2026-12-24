@@ -127,3 +127,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:42** User: power and internet go in about 5 minutes. PAUSE is on.
 
 **00:43** Pause complete: render line held (task bgy3tflbp), film build stopped (tasks bt6tjz6ad, b69a4fkvj; finished segments kept), 3D frames of s15 done (out/frames3d/s15_d2). After the user says power and internet are back: rm logs/PAUSE, tools/flows.py, restart direct.js for dead helpers, film build again.
+
+**00:58** User: power and internet are back. PAUSE is off.
+
+**00:58** All 18 helpers alive after the outage; about 16 minutes of rendering lost. New film build started 00:58.

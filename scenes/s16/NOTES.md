@@ -75,3 +75,7 @@ All times below are SCREEN times.
 - On the saddle (7.3 to 8.1) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).
 - The version before the close shot (22:30) is in `out/versions/s16_dir2/`, code and video.
+
+## Where the work stands (00:49, second pause)
+- `out/scenes/s16.mp4` (00:30) has the giving, but one broken frame at 25.833 s and the times of an earlier plan. The code here is newer: director's notes of 23:41 (1, 2, 4, 5) and 00:31 (a, b, c), broken frame repaired. The sound cues above belong to the NEW code.
+- Next: stills of 4.2 to 28 s, `render.py s16 --final`, check, `out/handover/s16_*.png`.

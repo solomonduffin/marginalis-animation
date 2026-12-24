@@ -6,6 +6,11 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 
 **State, 24 Dec 00:40:** finished. `out/scenes/s17.mp4` rendered 00:39, 696 frames, 29.0 s. Version before the direction of 00:24: `out/versions/s17_dir3`. For the cuts to s16 and s18 see `out/handover/s17_NOTE.txt`; both cuts were compared with s16's video of 00:30 and s18's of 00:34. `build_hug.py sit` writes `sit2_*`; copy it over `sit_*` by hand after a rebuild, because s18 reads `sit_*`.
 
+**Pause, 24 Dec 00:46 (round 5):**
+- Done: nothing changed yet; code and video are the finished state of 00:39.
+- Half done: nothing.
+- Next: gold flake larger, with a glint and a path away from the yellow light; near sleeve of the hug with cloth and folds, smaller fists; the change of arms at 27.0-27.5; parchment at frame 0 as in s16's last frame; daisy white from its first pose and clear of his costume 12.75-16.6.
+
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
 - The Fool, his crown and the Marotte: the shared puppets in `assets/cut/fool`, Cloisters Playing Cards, about 1475-80 (Met, CC0). The back view, the crossed legs and the raised arm are drawn new in the same ink and pigments.

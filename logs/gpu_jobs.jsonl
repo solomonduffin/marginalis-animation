@@ -730,3 +730,5 @@
 {"at": "00:41:32", "label": "s15_c frames", "wait": 229.8, "run": 4.4, "setup": 0.5}
 {"at": "00:41:38", "label": "s07 frames", "wait": 185.1, "run": 6.1, "setup": 4.1}
 {"at": "00:43:33", "label": "blender s15 final", "wait": 540.5, "run": 115.1}
+{"at": "00:58:05", "label": "PAUSE hold", "wait": 43.4, "run": 872.4}
+{"at": "00:58:07", "label": "s06_cloth frames", "wait": 1095.7, "run": 1.9, "setup": 1.1}

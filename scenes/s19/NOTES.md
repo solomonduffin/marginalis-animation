@@ -50,3 +50,8 @@ The first and last frames as pictures: `out/handover/s19_first.png`, `out/handov
 - The leaves have no motion blur; at 9.5 to 9.7 two or three frames of the rising board are a mix of two frames and look slightly double when stopped.
 - The camera leaves the Fool quickly (4.95 to 6.0).
 - s18 was changed once more at 00:25 on Dec 24, after its last film (00:11). s19 was rendered at 00:26 with that newer page. If s18 changes again, or takes over `S.mg.desk()`, compare the join and render s19 once more (`touch logs/ready_s19; python scenes/s19/both.py`).
+
+## PAUSE, 00:45 (round 2 half way)
+- Done: the version before is in `out/versions/s19_r1` (s01 too). New desk, light, last camera move, snail and thread are written in `scenes/s01/book3d.py`, `path.py`, `book2d.py`; looked at once as a small CPU picture. `scene.py` still runs, but `out/scenes/s19.mp4` is the old one.
+- Half done: 3D frames 384 to 468 must be rendered new into `out/frames3d/s19_r2` and 345 to 383 patched there (`--patch --snail`); `scenes/s19/restage.py` waits in the GPU line and reads `logs/s19_restage.txt`, which is not written yet.
+- Next: one more small look, write that file, put `s19_r2` before `s19` in `scene.py`, the smaller faults of the page (star, Fool's hand, marks), then the final. To go back: copy `out/versions/s19_r1/s01/*.py` to `scenes/s01/`.

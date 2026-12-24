@@ -1320,6 +1320,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s10/0041_final.mp4)
 
+**00:58  s14.** Scene 14: the Compass cannot span one fingertip, 00:58
+
+![](s14/0058_r_s14.jpg)
+
+**00:58  s18.** Scene 18: he leaves the frame by choice, the border grows, 00:58
+
+![](s18/0058_r_s18.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

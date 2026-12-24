@@ -18,6 +18,8 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - First shot: fist on the Compass, the gold face behind it is eclipsed from 3.3 to 9.2 s, the drawing leg passes behind him, the rod is thicker at the leg; a stone collar joins drum and shaft.
 - `roman.py` (run after `letters.py`) takes the Roman numerals off the pink ring.
 
+**State at the pause, 00:47:** done: all changes above, scene.py runs, checked in 30 test frames. Half done: no video of this version yet; out/scenes/s09.mp4 is still the version before (preview was waiting in the GPU line). Next: `render.py s09 --preview --smooth`, look at it, then `--final`.
+
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
 - architecture: `city_schedel_jerusalem_ring`, `babel_schedel`, `city_schedel_nuremberg_left`, `city_schedel_nuremberg_right`. Hartmann Schedel, Nuremberg Chronicle, 1493. Public domain.
