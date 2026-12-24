@@ -56,10 +56,10 @@ def dini(nu,nv,tw=.2,turns=2.,v0=.02,v1=1.95):
 def boy(nu,nv):
     u,v=uv(nu,nv); z=(1e-3+.998*v)*np.exp(2j*np.pi*u); d=z**6+np.sqrt(5)*z**3-1; g1=-1.5*np.imag(z*(1-z**4)/d); g2=-1.5*np.real(z*(1+z**4)/d); g3=np.imag((1+z**6)/d)-.5; g=g1**2+g2**2+g3**2; return np.stack([g1/g,g2/g,g3/g],-1)
 # form keys: (hold from, hold to, name, tilt about x, lean about y, spin about z, size)
-FORMS=[(8.0,10.45,'wave',None,0,0,1.),(11.15,11.45,'cat',24,-10,40,1.62),(12.1,12.4,'heli',12,14,75,1.72),(13.05,13.35,'enn',52,-16,150,1.62),(14.1,15.0,'kuen',-6,7,232,1.80),(15.7,16.0,'dini',14,-24,330,1.86),(16.65,16.95,'boy',58,12,415,1.55)]
+FORMS=[(8.0,10.35,'wave',None,0,(0,0),1.),(11.0,11.4,'cat',24,-10,(-34,-20),1.58),(12.05,12.4,'heli',12,14,(4,14),1.66),(13.0,13.4,'enn',40,-16,(38,50),1.60),(14.05,15.0,'kuen',6,7,(136,166),1.74),(15.65,16.0,'dini',14,-20,(228,240),1.80),(16.6,16.95,'boy',58,12,(322,334),1.55)]
 _C={}
 def _form(n,nu,nv,t):
-    if n=='wave': return wave(nu,nv,t)
+    if n=='wave': return wave(nu,nv,t)@rz(60*D2R).T if t>=9.9 else wave(nu,nv,t)
     if n in('cat','heli'): return None
     k=(n,nu,nv)
     if k not in _C: _C[k]=fit(dict(enn=enneper,kuen=kuen,dini=dini,boy=boy)[n](nu,nv))
@@ -68,9 +68,9 @@ def catk(t): return ramp(t,11.35,12.2,math.pi/2,0.)
 def tiltwave(t): return ramp(t,7.9,9.9,90,37)
 def main_pose(t):
     """rotation and size of the single surface; the turning never stops"""
-    T=[(9.9,(tiltwave(9.9),0,0,1.))]+[((a+b)/2,(x,y,z,s)) for a,b,n,x,y,z,s in FORMS[1:]]
+    T=[(9.9,(tiltwave(9.9),0,-60,1.))]+[(k,(x,y,q,s)) for a,b,n,x,y,z,s in FORMS[1:] for k,q in((a,z[0]),(b,z[1]))]
     if t<9.9: return rx(tiltwave(t)*D2R),1.
-    x,y,z,s=spline(t,T+[(18.4,(80,0,480,1.5))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
+    x,y,z,s=spline(t,T+[(18.4,(80,0,400,1.5))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
 def main_local(t,nu,nv):
     def get(n):
         if n in('cat','heli'): return fit(catenoid(nu,nv,catk(t)))
@@ -90,16 +90,17 @@ def shell(nu,nv,L,r0,r1,phi,bend,a0,spread,twist=0.,notch=.35,flare=2.2,thick=.0
     X,Z,P=np.interp(s,S,cx),np.interp(s,S,cz),np.interp(s,S,ph); r=r0+r1*s**flare-.12*r1*s**6; sp=(2*np.pi*(1-s**.5)*1.0+spread*s**.5)/2; a=a0+w*sp+twist*s; r=r-side*thick*(1-v**3)*np.minimum(1,s*6+.2)*(1-np.abs(w)**6)
     n=r*np.cos(a); y=-r*np.sin(a)+back*s**1.5; return np.stack([X-np.sin(P)*n,y,Z+np.cos(P)*n],-1)
 WINGS=[ # angle, bend, length, radius, a0, spread, twist, y offset, sweep back, notch
- (70,-42,5.6,1.10,1.5,2.5,1.9,.75,.8,.42),(8,16,9.3,1.60,1.35,2.5,2.0,.95,.5,.42),(-50,-34,5.5,1.15,1.5,2.5,1.9,.25,-.3,.42)]
+ (86,-26,5.9,1.12,1.5,2.5,1.9,.75,.8,.42),(8,16,9.3,1.60,1.35,2.5,2.0,.95,.5,.42),(-52,-32,5.5,1.15,1.5,2.5,1.9,.25,-.3,.42)]
 LAY=[(1.,1.,0.,0.),(.79,.88,-11.,-.22),(.58,.76,-23.,-.42)]          # three feathers: length, radius, turn (deg), towards us
-def wing(i,k,side,t,nu,nv,op=1.):
-    ang,bd,L,r1,a0,spd,tw,y,bk,no=WINGS[i]; fl,fr,da,dy=LAY[k]; b=math.sin(t*1.05+i*1.3)*(1+.15*k); sg=[1,1,-1][i]; fan=(da*op-(1-op)*4*k)*sg; A=ang+b*1.8+fan-(1-op)*[-20,48,-20][i]; B=bd+b*3.5+(1-op)*[30,20,-30][i]
-    P=shell(nu,nv,L*fl*(.72+.28*op),.055,r1*fr*(.5+.5*op),A*D2R,B*D2R,a0+.12*k,spd,tw+.05*b,back=bk+dy*1.2,notch=no,flare=1.7); P=P+[.62,y+dy,0]
+def wing(i,k,side,t,nu,nv,op=1.,g=1.):
+    """g: how far it has grown (0..1), op: how far the feathers are spread"""
+    ang,bd,L,r1,a0,spd,tw,y,bk,no=WINGS[i]; fl,fr,da,dy=LAY[k]; b=math.sin(t*1.05+i*1.3)*(1+.15*k); sg=[1,1,-1][i]; fan=(da*op-(1-op)*3*k)*sg; A=ang+b*1.8+fan-(1-op)*[-14,44,-24][i]; B=bd+b*3.5+(1-op)*[46,34,-46][i]; g=max(g,.02)
+    P=shell(nu,nv,L*fl*g**1.15,.055*min(1,g*3),r1*fr*g**1.5*(.45+.55*op),A*D2R,B*D2R,a0+.12*k-(1-op)*1.2,spd+(1-op)*2.2,tw+.05*b,back=(bk+dy*1.2)*g,notch=no,flare=1.7); P=P+[.62*g,y+dy*g,0]
     if side<0: P=P*[-1,1,1]
     return P
 def body(nu,nv,t):
     P=dini(nu,nv,tw=.36,turns=5.,v0=.035,v1=1.62); u,v=uv(nu,nv); z=P[...,2]; h=(z-z.min())/(z.max()-z.min()); r=.30+.80*h**1.25; Q=np.stack([P[...,0]*r*1.22,P[...,1]*r*1.22,h*5.9-6.3],-1); return Q@rz(t*.42).T+[0,1.0,0]
-def collar(nu,nv,t): P=fit(enneper(nu,nv,R=1.32,n=3))*2.35; P[...,2]*=.75; return P@rz(t*.16).T@rx(math.pi/2).T+[0,.62,0]
+def collar(nu,nv,t,g=1.): P=fit(enneper(nu,nv,R=1.30,n=3))*2.75*max(g,.05); P[...,2]*=.42*g; return P@rz(t*.13).T@rx(math.pi/2).T+[0,1.0,0]
 def sphere(nu,nv,r=1.,b0=1e-3): u,v=uv(nu,nv); a,b=2*np.pi*u,b0+(np.pi-.001-b0)*v; return r*np.stack([np.cos(a)*np.sin(b),-np.cos(b),np.sin(a)*np.sin(b)],-1)
 def lid(nu,nv,up,op):
     """half a thin dome in front of the eye; op 0 shut .. 1 open"""
@@ -113,7 +114,7 @@ def spire(nu,nv,L,r,cur):
 HALO_R=4.75; HOME=90*D2R; NSOL=11
 def halo_at(a): return np.array([HALO_R*math.cos(a),1.7,HALO_R*math.sin(a)])
 
-FOOL=np.array([-2.15,-6.,-4.72]); FOOLH=1.15           # where he stands and how tall he is, in the being's world
+FOOL=np.array([-2.18,-6.,-4.69]); FOOLH=1.04           # where he stands and how tall he is, in the being's world
 def root(t): return keys(t,[(21.0,(0,0,0)),(23.0,(.2,-2.2,-2.66)),(26.2,(.2,-2.3,-2.72)),(28.1,(.15,-2.3,-2.70)),(29.2,(0,0,0))])
 def tilt(t): return float(keys(t,[(22.25,0),(22.6,-3.5),(23.25,17),(24.6,15.5),(25.8,14),(26.6,5),(27.7,8),(28.4,3),(29.2,0)]))
 def lids(t):
@@ -130,44 +131,47 @@ def gather(t,i,n=1.7,span=1.5):
     a=16.95+span*i; return sm((t-a)/n)
 ORDER={}
 def parts_spec():
-    """name, nu, nv, kind, args, how late it leaves (0..1), engraved lines"""
-    S=[('eye',220,150,'eye',(),0.)]
+    """name, nu, nv, kind, args, when it starts to grow"""
+    S=[('eye',180,120,'eye',(),17.0)]
     for i in range(3):
         for k in range(3):
-            for sd in(-1,1): S.append((f'w{i}{k}{"LR"[sd>0]}',150,110,'wing',(i,k,sd),.10+.16*i+.13*k+(.05 if sd>0 else 0)))
-    S+=[('body',420,150,'body',(),.18),('collar',260,90,'collar',(),.05),('lidU',90,90,'lid',(True,),.3),('lidD',90,90,'lid',(False,),.3)]
+            for sd in(-1,1): S.append((f'w{i}{k}{"LR"[sd>0]}',100,84,'wing',(i,k,sd),17.35+[.12,0,.42][i]+.20*k+(.07 if sd>0 else 0)))
+    S+=[('body',330,80,'body',(),17.5),('collar',200,60,'collar',(),17.45),('lidU',64,64,'lid',(True,),17.9),('lidD',64,64,'lid',(False,),17.9)]
     for h in 'LR':
-        S.append((f'p{h}',60,40,'palm',(h,),.55))
-        for i in range(5): S.append((f'f{h}{i}',56,90,'finger',(h,i),.5+.06*i))
+        S.append((f'p{h}',40,48,'palm',(h,),18.9))
+        for i in range(5): S.append((f'f{h}{i}',30,64,'finger',(h,i),19.05+.10*i))
     return S
+FING=[(-47,.66,.10),(-17,.94,-.02),(-2,1.06,-.06),(13,1.0,-.04),(29,.84,.02)]      # angle, length, offset towards us: a thumb set apart and four fingers
 def hand(h,t):
     """centre of the palm, turn matrix, spread per finger (deg), curl, length"""
-    sd=1 if h=='R' else -1; b=math.sin(t*1.2+sd); rest=np.array([sd*3.9,-2.0,-2.55+.08*b]); r0=(16*sd,-10,25+2*b,.55,2.1)
+    sd=1 if h=='R' else -1; b=math.sin(t*1.2+sd); rest=np.array([sd*4.0,-2.0,-2.75+.08*b]); r0=(20*sd,-10,25+2*b,.55,2.5)
     R0=root(t)
-    if h=='L': k=keys(t,[(26.0,(*(rest),*r0)),(27.0,(*(rest+[.2,-.6,.3]),0,-8,20,.45,2.1)),(28.6,(*rest,*r0))]) ; k=np.array(k); k[:3]+=R0; return k[:3],k[3:]
+    if h=='L': k=keys(t,[(21.5,(*(rest),*r0)),(23.0,(*(rest+[-2.0,2.4,.5]),-30,-8,22,.45,2.5)),(28.1,(*(rest+[-2.0,2.4,.5]),-30,-8,22,.45,2.5)),(29.2,(*rest,*r0))]) ; k=np.array(k); k[:3]+=R0; return k[:3],k[3:]
     a=FOOL+[1.12,-.05,.30]; far=np.array([3.4,-4.2,-6.2]); st=np.array([0,-9.0,-1.05])
     K=[(25.7,(*(rest+R0),*r0)),(26.75,(*(a+[.10,0,-.06]),10,-14,27,.50,.86)),(28.0,(*a,6,-16,29,.55,.86)),(28.35,(*(a+[0,0,-.03]),6,-16,33,.6,.86)),(29.02,(1.55,-7.6,-3.0,-18,-10,10,.25,1.15)),(29.50,(*(st+[.26,0,-1.02]),-14,0,2.2,.0,1.10)),(31,(*(st+[.26,0,-1.02]),-14,0,2.2,.0,1.10))]
     k=keys(t,K); return k[:3],k[3:]
 def eye_rot(t):
     e=root(t); d=look_at(t)-e; d=d/np.linalg.norm(d); return rz(math.atan2(d[0],-d[1]))@rx(-math.asin(cl(d[2],-1,1))*1.)     # turns -y towards d
 def part(sp,t):
-    n,nu,nv,kind,a,late=sp; R0=root(t); ti=tilt(t)*D2R
-    if kind=='eye': P=sphere(nu,nv,1.,math.asin(.5))@eye_rot(t).T
-    elif kind=='lid': P=lid(nu,nv,a[0],lids(t)*(.90 if a[0] else .80))@rz(.35*0).T@(rz(math.atan2(*(lambda d:(d[0],-d[1]))(look_at(t)-R0))*.55)@rx(-.0)).T
-    elif kind=='wing': i,k,sd=a; P=wing(i,k,sd,t,nu,nv,opened(t-.10*k-.12*i)); late_t=tilt(t-.22)*D2R*[.75,.5,.3][i]; P=P@ry(late_t).T+R0; 
-    elif kind=='body': P=body(nu,nv,t)@ry(tilt(t-.35)*D2R*.18).T+R0
-    elif kind=='collar': P=collar(nu,nv,t)
-    elif kind=='palm':
-        c,q=hand(a[0],t); P=sphere(nu,nv,.105*q[4])*[1.25,1,.8]+c
-    elif kind=='finger':
-        c,q=hand(a[0],t); i=a[1]; sd=1 if a[0]=='R' else -1; L=q[4]*(1.05-.13*abs(i-1.7)); P=spire(nu,nv,L,.105*q[4],q[3]*(1 if True else 0)); f=(i-2)*q[2]*D2R*sd; P=P@rx(.10*math.sin(t*1.4+i)*.4).T@ry(f).T; P=P@rx(q[1]*D2R).T@ry(q[0]*D2R).T+c
+    """where a part is at time t, in the world; None while it does not exist"""
+    n,nu,nv,kind,a,t0=sp; R0=root(t); ti=tilt(t)*D2R
+    if t<t0: 
+        if kind!='eye': return None
+    if kind=='eye':
+        P=sphere(nu,nv,1.,1e-3+(math.asin(.5)-1e-3)*ramp(t,19.0,19.8))@eye_rot(t).T
+    elif kind=='lid': 
+        P=lid(nu,nv,a[0],lids(t)*(.90 if a[0] else .80))@rz(math.atan2(*(lambda d:(d[0],-d[1]))(look_at(t)-R0))*.55).T*(.90+.10*ramp(t,18.1,18.7))
+    elif kind=='wing': i,k,sd=a; P=wing(i,k,sd,t,nu,nv,ramp(t,t0+1.0,t0+2.75),ramp(t,t0,t0+2.3)); P=P@ry(tilt(t-.22)*D2R*[.75,.5,.3][i]).T+R0
+    elif kind=='body': g=ramp(t,t0,t0+2.4); P=body(nu,nv,t)*[max(g,.02)**.7,max(g,.02)**.7,max(g,.02)]; P=P@ry(tilt(t-.35)*D2R*.18).T+R0
+    elif kind=='collar': P=collar(nu,nv,t,ramp(t,t0,t0+2.2))
+    elif kind in('palm','finger'):
+        c,q=hand(a[0],t); sd=1 if a[0]=='R' else -1; g=max(ramp(t,t0,t0+1.3),.02); r=.115*q[4]*g**.5
+        if kind=='palm': P=spire(nu,nv,q[4]*.80*g,r*1.35,.25)*[1,1,-1]
+        else:
+            i=a[1]; f,L,of=FING[i]; sp_=q[2]/25.; P=spire(nu,nv,q[4]*L*g,r*(.80 if i else .74),q[3]*(1.15 if i==0 else .9)); P=P@rz(-math.radians(f)*1.2*0).T@ry(math.radians(f*sp_)*sd+.03*math.sin(t*1.4+i)).T+[math.sin(math.radians(f*sp_))*sd*r*.75,-of*q[4],-.02*q[4]]
+        P=P@rx(q[1]*D2R).T@ry(q[0]*D2R).T+c
     if kind in('eye','lid','collar'): P=P@ry(ti).T+R0
-    if t<21.:
-        g=gather(t,late)
-        if g<1:
-            B=main_cached(nu,nv,t); sw=(1-g)*g*2.2; P=B*(1-g)+P*g; 
-            if kind not in('eye',): P=P@ry(sw*.8).T
-            P=P*(1+.0025*(late*8+1)*(1-g))
+    if kind=='eye' and t<18.9: g=ramp(t,16.95,18.6); P=main_cached(nu,nv,t)*(1-g)+P*g
     return P
 _B={}
 def main_cached(nu,nv,t):

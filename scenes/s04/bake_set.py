@@ -27,10 +27,14 @@ tex=blur(b,1.1)
 # inner wall: calm the hatching a little where the painted ones stand
 band=ss(-190,-120,wy)*(1-ss(190,240,wy))*ss(-690,-600,wx)*(1-ss(40,140,wx)); mean=blur(b,46); inner=b*(1-.42*band)+(.40+.55*mean)*.42*band
 inner=np.clip(inner+.10*band,0,1)
+# what is left of a limewashed plaster panel: the old paintings stand on it
+pl=[(-540,-120),(-520,-200),(-440,-226),(-330,-214),(-220,-226),(-120,-206),(-70,-150),(-52,-40),(-70,60),(-110,112),(-170,96),(-215,104),(-262,122),(-330,150),(-402,140),(-430,84),(-480,66),(-515,40),(-548,-20)]
+pq=[((x/.66+1490-OX),((y+60)/.66+1085-OY)) for x,y in pl]; pm=blur(polymask(h,w,pq,1.),16)+(noise(h,w,70,12,5)-.5)*.95; chips=ss(.40,.30,noise(h,w,34,77,4)); pm=ss(.44,.54,pm)*(1-.85*chips); edge_=np.clip(pm-blur(np.roll(np.roll(pm,3,0),4,1),1.5),-1,1)
+plaster=np.clip(.70+.34*(b-mean)+.10*(noise(h,w,150,15,4)-.5),0,1); inner=inner*(1-pm)+plaster*pm; inner=np.clip(inner+.22*np.clip(edge_,0,1)-.55*np.clip(-edge_,0,1),0,1)
 d=cv2.distanceTransform((M>.5).astype(np.uint8),cv2.DIST_L2,5); ao=ss(-10,150,d)
 hole=[(860,690),(985,640),(1000,560),(1090,535),(1280,545),(1420,585),(1490,680),(1520,760),(1300,790),(1140,810),(1110,790)]; hm=polymask(h,w,[(x-OX,y-OY) for x,y in hole],7)
-Lc=.13+.62*glow(-260,60,330,240)+.55*glow(-230,-300,260,130)+.30*glow(-560,120,170,220); Lc*=(.45+.55*ao)
-lc=np.clip(inner*Lc*1.35+hm*(.30+.55*inner),0,1.); g=ramp(np.clip(lc,0,1)**.92,COLD); g=g*(1+.25*hm[...,None]*np.array([.7,1.,1.1]))
+Lc=.13+.60*glow(-300,-20,330,250)+.55*glow(-230,-300,260,130)+.30*glow(-560,120,170,220); Lc*=(.45+.55*ao)
+lc=np.clip(inner*Lc*1.35+hm*(.16+.42*inner),0,1.); g=ramp(np.clip(lc,0,1)**.92,COLD); g=g*(1+.25*hm[...,None]*np.array([.7,1.,1.1]))
 n=noise(h,w,260,3,4); g*=np.dstack([.86+.34*n,.94+.12*n,1.10-.2*n])
 wr(P+'inner_c.png',g); wr(P+'inner_a.png',np.clip(inner*(.35+.65*ao)*(1-.7*hm),0,1)**1.05)
 # right plane

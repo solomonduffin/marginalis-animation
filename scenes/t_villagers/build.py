@@ -3,6 +3,15 @@ import sys,os,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))
 from masks import *
 sys.path.insert(0,R+'/tools/fool'); from common import lama
 from specs import SPEC,HAT
+import hashlib
+_lama=lama
+def lama(rgb,m,tag):
+    """same fill twice = read it from disk"""
+    m8=(np.clip(m,0,1)*255).astype(np.uint8); ys,xs=np.where(m8>0)
+    if not len(ys): return rgb
+    y0,y1,x0,x1=max(0,ys.min()-120),ys.max()+120,max(0,xs.min()-120),xs.max()+120; c=rgb[y0:y1,x0:x1].copy(); k=m8[y0:y1,x0:x1]; h=hashlib.md5(c.tobytes()+k.tobytes()).hexdigest()[:16]; f=T+'lama_'+h+'.png'
+    if not os.path.exists(f): Image.fromarray(_lama(c,k/255.,tag)).save(f)
+    o=rgb.copy(); o[y0:y1,x0:x1]=np.asarray(Image.open(f).convert('RGB')); return o
 INK=np.array([40,29,25],np.float32); PAPER=np.array([238,227,203],np.float32)
 def P(s): return np.array([[float(v) for v in q.split(',')] for q in s.split()]) if isinstance(s,str) else np.array(s,float)
 def pm(sh,p,o):
@@ -74,7 +83,7 @@ class B:
             if p.get('fill'):
                 rgb,m2=s.fill(m,p['fill'],n,free=True)
                 if p.get('hair'):   # invented hair under a hat: the painter's own hair colour, combed with ink strands
-                    hx,hy,hr=p['hair']; k=disc(s.sh,(hx,hy),hr,s.o)>.5; c=np.median(s.rgb[k],0)*1.18; lt=np.percentile(s.rgb[k],85,axis=0); F_=np.clip(m2-m,0,1); q=P(p['fill'][0])-s.o; cx,cy=q.mean(0)[0],q[:,1].max(); Yy,Xx=np.mgrid[0:s.sh[0],0:s.sh[1]].astype(np.float32); th=np.arctan2(Yy-cy,Xx-cx)*np.hypot(Xx-cx,Yy-cy).max()*.09+noise(s.sh,16,4)*.7+np.hypot(Xx-cx,Yy-cy)*.02; w1=np.clip(np.sin(th*2.1)*3-1.7,0,1)[...,None]; w2=np.clip(np.sin(th*2.1+2.4)*3-1.6,0,1)[...,None]; H_=c*(1-w1*.6)+INK*w1*.6; H_=H_*(1-w2*.6)+lt*w2*.6; H_+=noise(s.sh,1.2,9)[...,None]*5; d=cv2.distanceTransform((m2>.5).astype(np.uint8),cv2.DIST_L2,5); b=np.clip(.0046*s.H-d+.5,0,1)[...,None]; H_=H_*(1-b)+INK*b; k=cv2.GaussianBlur((F_>.4).astype(np.float32),(0,0),1.5)[...,None]; rgb=rgb*(1-k)+H_*k
+                    hx,hy,hr=p['hair']; k=disc(s.sh,(hx,hy),hr,s.o)>.5; c=np.median(s.rgb[k],0)*1.18; lt=np.percentile(s.rgb[k],85,axis=0); F_=np.clip(m2-m,0,1); q=P(p['fill'][0])-s.o; cx,cy=q.mean(0)[0],q[:,1].max(); Yy,Xx=np.mgrid[0:s.sh[0],0:s.sh[1]].astype(np.float32); th=np.arctan2(Yy-cy,Xx-cx)*np.hypot(Xx-cx,Yy-cy)[F_>.5].max()*.045+noise(s.sh,14,4)*.55+np.hypot(Xx-cx,Yy-cy)*.012; w1=np.clip(np.sin(th*2.1)*3-1.7,0,1)[...,None]; w2=np.clip(np.sin(th*2.1+2.4)*3-1.6,0,1)[...,None]; H_=c*(1-w1*.6)+INK*w1*.6; H_=H_*(1-w2*.6)+lt*w2*.6; H_+=noise(s.sh,1.2,9)[...,None]*5; d=cv2.distanceTransform((m2>.5).astype(np.uint8),cv2.DIST_L2,5); b=np.clip(.0046*s.H-d+.5,0,1)[...,None]; H_=H_*(1-b)+INK*b; k=cv2.GaussianBlur((F_>.4).astype(np.float32),(0,0),1.5)[...,None]; rgb=rgb*(1-k)+H_*k
                 m=m2
             if p.get('mirror'): x=p['mirror']-s.o[0]; M=np.float32([[-1,0,2*x],[0,1,0]]); rgb=cv2.warpAffine(rgb,M,s.sh[::-1]); m=cv2.warpAffine(m,M,s.sh[::-1])
             s.put(n,rgb,m,p['piv'],p.get('par','torso'),p.get('z',5),**p.get('kw',{}))
@@ -104,7 +113,10 @@ class B:
             x,y,w,rot=sp['hat']; i=Image.open(HAT); parts['order_hat']=dict(img='order_hat.png',pivot=[i.width*.5,i.height*.86],parent='head',at=[float(x-s.og['head'][0]),float(y-s.og['head'][1])],scale=w/i.width,rest=rot,z=12,grp='order'); i.save(s.out+'/order_hat.png'); r['hat']=dict(x=float(x-s.og['head'][0]),y=float(y-s.og['head'][1]),scale=w/i.width,rot=rot,note='seat of the hat of Order in head.png pixels; the hat pivot is (.5,.86) of its picture'); r['hides']['order']=[k for k in('hat','hat2') if k in parts]
         json.dump(r,open(s.out+'/rig.json','w'),indent=1); print('built',s.out,list(parts),'h',round(s.H))
 if __name__=='__main__':
-    for n in sys.argv[1:] or SPEC:
+    names=sys.argv[1:] or list(SPEC)
+    if len(names)>3:   # a few at a time
+        import subprocess; ps=[subprocess.Popen([sys.executable,__file__]+names[i::4]) for i in range(4)]; [q.wait() for q in ps]; sys.exit()
+    for n in names:
         try: B(n).go()
         except Exception as e:
             import traceback; traceback.print_exc(); print('FAILED',n,e)

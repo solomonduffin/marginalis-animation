@@ -87,8 +87,9 @@ def main(only=None,check=False):
         return b,o
     with cf.ThreadPoolExecutor(4) as ex:
         for b,w in ex.map(wet,list(send.items())): bus[b]+=w*.9
-    for b in BUS:
-        g=M[b]; g=g*10**(-dk[b]*d/20) if b in dk else g; bus[b]=sosfiltfilt(butter(2,28,'highpass',fs=SR,output='sos'),bus[b]*g[:,None],axis=0).astype(np.float32)[pre:pre+int(T*SR)]
+    HP=butter(2,28,'highpass',fs=SR,output='sos')
+    def shape(b): g=M[b]*10**(-dk[b]*d/20) if b in dk else M[b]; return b,biquads(bus[b]*g[:,None],HP)[pre:pre+int(T*SR)].astype(np.float32)
+    with cf.ThreadPoolExecutor(4) as ex: bus.update(dict(ex.map(shape,BUS)))
     x=sum(bus.values()); t2=time.time()
     if only:
         try: G=json.load(open('out/audio/gain.json'))['dB']
@@ -99,9 +100,10 @@ def main(only=None,check=False):
     y,red=limit(x*10**(G/20)); tp=truepeak(y)
     if tp>-1.05: y*=10**((-1.05-tp)/20); tp=-1.05
     y=y.astype(np.float32); sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
-    for b in BUS: sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24')
+    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
-    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red:.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]
+    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]
+    w=[(float(red[i:i+10].max()),i/10) for i in range(0,len(red)-9,10)]; L.append('limiter above 3 dB: '+(' '.join(f"{[s for s in S if s['start']<=t+.5][-1]['id']}+{t-[s for s in S if s['start']<=t+.5][-1]['start']:.0f}({v:.0f})" for v,t in w if v>3) or 'nowhere'))
     L.append('while sounding: '+', '.join(f'{b} {act(bus[b]*g):.1f}' for b in BUS if np.abs(bus[b]).max()>0)+' LUFS'); L.append('scene   total  music    amb     fx'); q=lambda z:(lambda v:'     .' if v<-60 else f'{v:6.1f}')(lufs(z))
     for s in S: u=slice(int(s['start']*SR),int((s['start']+s['len'])*SR)); L.append(f"{s['id']}    {q(y[u])} {q(bus['music'][u]*g)} {q(bus['amb'][u]*g)} {q((bus['fx'][u]+bus['solo'][u])*g)}")
     for t,c,sid in holds: z=y[int((t+.05)*SR):int((t+c['len'])*SR)]; v=20*np.log10(np.sqrt((z**2).mean())+1e-9); p=20*np.log10(np.abs(z).max()+1e-9); mx=c.get('max',-45); L.append(f"silence {sid} {c['t']:g}+{c['len']:g} s: {v:.0f} dB rms, peak {p:.0f} {'ok' if v<=mx else f'TOO LOUD, wanted {mx}'}")

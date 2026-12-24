@@ -17,9 +17,10 @@ def paint(S,p,M,face=None,show=(),hide=()):
 def poses(p,H=400):
     from moves import KNEEL
     k=p.parts; up=p.rig.get('up',{})
-    return [({},()),(walk(.15),()),(walk(.47),()),({'torso':-5,'head':-9,**up},()),({'torso':8,'head':12},('order',)),(KNEEL(p,H),())]
+    R=p.rig; from moves import VWALK,MARCH,TREMBLE
+    return [(VWALK(p,.1,H),()),(VWALK(p,.38,H),()),({**R.get('up',{}),'head':-8},()),({**R.get('point',{}),'torso':3},()),({**R.get('side',{})},('order',)),({**MARCH(p,0,H),**R.get('side',{})},('order',)),(KNEEL(p,H),())]
 if __name__=='__main__':
-    H=int(sys.argv[2]); ns=sys.argv[3:]; bg=np.asarray(Image.open('research/raw/book/vellum_ljs225_endleaf.jpg').convert('RGB').resize((1700,2200))).astype(np.float32); W_=int(H*.78); S=None; rows=[]
+    H=int(sys.argv[2]); ns=sys.argv[3:]; bg=np.asarray(Image.open('research/raw/book/vellum_ljs225_endleaf.jpg').convert('RGB').resize((1700,2200))).astype(np.float32); W_=int(H*.72); S=None; rows=[]
     for n in ns:
         p=Puppet(D,'assets/cut/cast/'+n); ps=poses(p,H); S=np.resize(bg[200:200+int(H*1.22)],(int(H*1.22),1700,3)).copy(); S=cv2.resize(S,(W_*len(ps),int(H*1.22)))
         for i,(q,sh) in enumerate(ps): paint(S,p,p.solve(W_*(i+.5),H*1.16,H,q,jitter=0),show=sh)

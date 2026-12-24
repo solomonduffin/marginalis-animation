@@ -67,29 +67,34 @@ class W:
                 m=A*(1-u)
             for q in p['minus']: m=np.minimum(m,1-pm[q])
             for q in p['over']: m=np.maximum(m,s.poly(q)*A)
+            for q in p['k'].get('drop',[]): m=np.minimum(m,1-s.poly(q))
             F=np.zeros_like(A)
             if p['fill']:
                 u=np.zeros_like(A)
                 for q in p['fill']: u=np.maximum(u,pm[q])
                 b=(m>.5).astype(np.uint8); r=int(p['grow'] or .10*s.h); el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*(r//4)+1,)*2); sm=cv2.resize(np.pad(b,r),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); hu=cv2.erode(cv2.dilate(sm,el),el); hu=cv2.resize(hu,(s.w+2*r,s.h+2*r),interpolation=cv2.INTER_LINEAR)[r:-r,r:-r]; F=np.minimum(u*A,(hu>0).astype(np.float32)); F=np.where(F>.02,F,0)
-                if p['limit']: F=u*np.maximum.reduce([s.poly(q,True) for q in p['limit']]); F=np.where(F>.02,F,0)
+                if p['limit']: L=np.maximum.reduce([s.poly(q,True) for q in p['limit']]); G=L*(1-s.fig)*cv2.dilate((u>.3).astype(np.float32),np.ones((25,25),np.uint8)); F=np.maximum(u*L,G*(1-u)); m=np.minimum(m,1-G); F=np.where(F>.02,F,0)
             for q in p['fillpoly']: F=np.maximum(F,s.poly(q,True)*(1-m))
             if F.max()>0:
-                keep=(m>.9)&(s.fig>.5); keep=keep if keep.sum()>50 else (m>.9); bg=np.where((np.minimum(A,s.fig)>.5)[...,None],rgb,np.median(rgb[keep],0)); kill=cv2.dilate(np.where((m>.5)&(s.fig>.3),0,255).astype(np.uint8),np.ones((5,5),np.uint8)); near=cv2.dilate((np.maximum(m,F)>.02).astype(np.uint8),np.ones((31,31),np.uint8)); o=s.lama(bg.astype(np.uint8),np.where(near>0,kill,0)/255.,n).astype(np.float32); q=np.clip(F*1.0*(1-(m>.5)),0,1); q=cv2.GaussianBlur(cv2.dilate(q,np.ones((3,3),np.uint8)),(0,0),1.)[...,None]; rgb=rgb*(1-q)+o*q; m=np.maximum(m,cv2.GaussianBlur(F,(0,0),1.)*(F>.02))
+                keep=(m>.9)&(s.fig>.5); keep=keep if keep.sum()>50 else (m>.9); bg=np.where((np.minimum(A,s.fig)>.5)[...,None],rgb,np.median(rgb[keep],0)); kill=cv2.dilate(np.where((m>.5)&(s.fig>.3),0,255).astype(np.uint8),np.ones((5,5),np.uint8)); near=cv2.dilate((np.maximum(m,F)>.02).astype(np.uint8),np.ones((31,31),np.uint8)); o=s.lama(bg.astype(np.uint8),np.where(near>0,kill,0)/255.,n).astype(np.float32); o=s.tex(o,p['k'].get('tex')); q=np.clip(F*1.0*(1-(m>.5)),0,1); q=cv2.GaussianBlur(cv2.dilate(q,np.ones((3,3),np.uint8)),(0,0),1.)[...,None]; rgb=rgb*(1-q)+o*q; m=np.maximum(m,cv2.GaussianBlur(F,(0,0),1.)*(F>.02))
             if p['cap']: z=np.zeros_like(A); cv2.circle(z,tuple(int(round(v)) for v in s.C(p['pivot'])),int(p['cap']*s.k),1.,-1,cv2.LINE_AA); m=np.maximum(m,z*A)
             b=(m>.3).astype(np.uint8); nn,l,st,_=cv2.connectedComponentsWithStats(b)
             if nn>2:   # drop crumbs
                 big=st[1:,4].max()
                 for i in range(1,nn):
-                    if st[i][4]<max(60,big*p['k'].get('crumb',.02)): m[cv2.dilate((l==i).astype(np.uint8),np.ones((5,5),np.uint8))>0]=0
+                    if st[i][4]<max(60,big*p['k'].get('crumb',.12)): m[cv2.dilate((l==i).astype(np.uint8),np.ones((5,5),np.uint8))>0]=0
             ys,xs=np.where(m>.02)
             if not len(ys): print('EMPTY',n); continue
-            x0,x1,y0,y1=max(0,xs.min()-3),min(s.w,xs.max()+4),max(0,ys.min()-3),min(s.h,ys.max()+4); m=cv2.GaussianBlur(m,(0,0),.7); a=np.dstack([np.clip(rgb,0,255),m*255]).astype(np.uint8)[y0:y1,x0:x1]; Image.fromarray(a).save(f'{out}/{n}.png',compress_level=3); s.im[n]=a; s.off[n]=(x0,y0); q=s.C(p['pivot']); d=dict(img=n+'.png',pivot=[float(q[0]-x0),float(q[1]-y0)],z=p['z'],**{k:v for k,v in p['k'].items() if k!='crumb'})
+            x0,x1,y0,y1=max(0,xs.min()-3),min(s.w,xs.max()+4),max(0,ys.min()-3),min(s.h,ys.max()+4); m=cv2.GaussianBlur(m,(0,0),.7); a=np.dstack([np.clip(rgb,0,255),m*255]).astype(np.uint8)[y0:y1,x0:x1]; Image.fromarray(a).save(f'{out}/{n}.png',compress_level=3); s.im[n]=a; s.off[n]=(x0,y0); q=s.C(p['pivot']); d=dict(img=n+'.png',pivot=[float(q[0]-x0),float(q[1]-y0)],z=p['z'],**{k:v for k,v in p['k'].items() if k not in('crumb','tex','drop')})
             if p['parent']: d['parent']=p['parent']
             rig[n]=d
         for n,d in rig.items():
             if d.get('parent'): o=s.off[d['parent']]; q=s.C(P[n]['pivot']); d['at']=[float(q[0]-o[0]),float(q[1]-o[1])]
         root=next(n for n,d in rig.items() if not d.get('parent')); f=s.C(foot); al=s.A>.3; ys=np.where(al.any(1))[0]; s.rig=dict(parts=rig,src=s.path,foot=[float(f[0]-s.off[root][0]),float(f[1]-s.off[root][1])],height=float((height or 0)*s.k or f[1]-ys[0])); s.save(); return s
+    def tex(s,o,box):
+        """fill with a mirrored piece of the scan itself instead of the inpainted guess"""
+        if not box: return o
+        (x0,y0),(x1,y1)=s.C(box).astype(int); t=s.rgb[y0:y1,x0:x1].astype(np.float32); t=np.concatenate([t,t[:,::-1]],1); t=np.concatenate([t,t[::-1]],0); return np.tile(t,(s.h//t.shape[0]+1,s.w//t.shape[1]+1,1))[:s.h,:s.w]
     def save(s): json.dump(s.rig,open(s.out+'/rig.json','w'),indent=1)
     def mirror(s,names,cx,k={}):
         """copy left parts to the right: 'wingL' -> 'wingR', mirrored about source x=cx"""
@@ -104,7 +109,8 @@ class W:
         """variant of a part: lama away `patch` polygons, then fn(pen) draws in source coordinates"""
         a=s.im[part].copy() if base is None else base.copy(); ox,oy=s.off[part]; h,w=a.shape[:2]
         if patch:
-            full=np.zeros((s.h,s.w,3),np.uint8); full[:]=np.median(a[a[...,3]>200][:,:3],0).astype(np.uint8); k=a[...,3:4]>60; full[oy:oy+h,ox:ox+w]=np.where(k,a[...,:3],full[oy:oy+h,ox:ox+w]); m=np.maximum.reduce([s.poly(p,True) for p in patch]); full=s.lama(full,m,part+name); mm=cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),np.uint8)),(0,0),1.5)[oy:oy+h,ox:ox+w,None]; a[...,:3]=np.clip(a[...,:3]*(1-mm)+full[oy:oy+h,ox:ox+w]*mm,0,255).astype(np.uint8)
+            key=(part,repr(patch)); s.pc=getattr(s,'pc',{}); fresh=key not in s.pc
+            full=np.zeros((s.h,s.w,3),np.uint8); full[:]=np.median(a[a[...,3]>200][:,:3],0).astype(np.uint8); k=a[...,3:4]>60; full[oy:oy+h,ox:ox+w]=np.where(k,a[...,:3],full[oy:oy+h,ox:ox+w]); m=np.maximum.reduce([s.poly(p,True) for p in patch]); full=s.pc.setdefault(key,s.lama(full,m,part+name) if fresh else None); mm=cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),np.uint8)),(0,0),1.5)[oy:oy+h,ox:ox+w,None]; a[...,:3]=np.clip(a[...,:3]*(1-mm)+full[oy:oy+h,ox:ox+w]*mm,0,255).astype(np.uint8)
         if fn:
             from faces import rough
             z=np.zeros((h*2,w*2,4),np.uint8); sf=skia.Surface(z); c=sf.getCanvas(); c.scale(2*s.k,2*s.k); c.translate(-s.o[0]-ox/s.k,-s.o[1]-oy/s.k); fn(Pen(c)); del c,sf

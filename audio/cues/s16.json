@@ -1,0 +1,21 @@
+[
+{"t":-0.5,"s":"drone_egea_cycle08","in":60,"len":29.8,"g":-19,"a":2.5,"r":0.02,"rate":0.95,"hp":60,"bus":"amb","note":"the last breath of a real instrument, under the mathematics"},
+{"t":0.2,"s":"syn:grains","k":{"d":4.8,"seed":161,"up":true},"g":-12,"note":"points leaving"},
+{"t":0.3,"s":"syn:points","k":{"d":5.0},"g":-4,"bus":"music","rev":0.06,"sp":"cosmos","note":"POINT: the paint comes off as pings; hidden in them, the theme"},
+{"t":4.9,"s":"syn:waves","k":{"d":5.6},"g":-3,"bus":"music","rev":0.1,"sp":"cosmos","note":"WAVE: the same notes held, each one two, a hair apart"},
+{"t":9.7,"s":"syn:surfaces","k":{"d":8.4},"g":-3,"bus":"music","rev":0.12,"sp":"cosmos","note":"SURFACE: sixty overtones and one hill of loudness gliding over them"},
+{"t":16.6,"s":"syn:presence","k":{"d":13.2,"rise":3.8},"g":-2,"bus":"music","rev":0.1,"sp":"cosmos","env":[[0,0],[4.4,0],[5.4,-5],[9,-6],[9.8,-11],[13,-12]],"note":"THE GEOMETER is there"},
+{"t":19.2,"s":"syn:circle","k":{"d":1.6,"hold":0.4,"spread":9,"turn":0.5},"g":-6,"bus":"music","note":"one eye, a perfect circle: the sound of the compass was its sound all along"},
+{"t":21.2,"s":"syn:walk","k":{"n":3,"every":0.25,"seed":161},"g":-9,"note":"IT SEES THE FOOL: a rustle of paper, dry, very small"},
+{"t":21.25,"s":"syn:capbells","k":{"n":4,"spread":0.4,"seed":162},"g":-16},
+{"t":22.0,"s":"syn:purethem","k":{"notes":"A1","u":0.22,"upto":2,"hold":0.3},"rate":0.75,"g":-10,"pan":[[0,-0.2],[0.8,0.2]],"note":"tilts its head like a cat"},
+{"t":22.8,"s":"syn:measure","k":{"kind":"circle","d":0.95},"g":-5,"note":"MEASURES: a circle for the head"},
+{"t":23.9,"s":"syn:measure","k":{"kind":"triangle","d":0.75},"g":-6,"note":"triangle, 3:4:5"},
+{"t":24.1,"s":"syn:grains","k":{"d":2.0,"seed":163},"g":-9,"note":"the paint falls away"},
+{"t":24.8,"s":"syn:measure","k":{"kind":"square","d":0.8},"g":-6,"note":"square, 4:5:6:8"},
+{"t":26.25,"s":"syn:purethem","k":{"notes":"A2","u":0.26,"upto":8,"hold":0.3},"g":-4,"bus":"music","rev":0.05,"sp":"cosmos","note":"THE THEME AS PURE SINES on whole-number ratios, while the compass is given back. It stops on the C"},
+{"t":28.35,"s":"bell_glass","in":0.1,"hit":0.17,"len":1.4,"g":-12,"r":0.6,"rate":0.974,"hp":400,"note":"the compass leaves the hand"},
+{"t":29.38,"s":"syn:dot","g":0,"bus":"solo","note":"ONE FULL STOP, on the D the tune was waiting for"},
+{"t":29.38,"s":"mute","len":1.6,"a":0.006,"r":0.1,"note":"everything else is gone"},
+{"t":29.95,"s":"hold","len":1.0,"max":-60}
+]

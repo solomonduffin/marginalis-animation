@@ -14,8 +14,10 @@ def horse_pose(p,rate=.95):
     a=p*rate*2*math.pi; s,c=sin(a),math.cos(a); return dict(foreN=9*s,foreF=-11*s,hindN=-8*s,hindF=10*s,head=2.2*sin(2*a+.6),torso=.7*sin(2*a),tail=7*sin(a*.8+1),root=(0,0,-2.5*abs(c)))
 def team(S,t):
     p=step(t); k=.375; z=140; x=-700+44*p; y=330+2*sin(p*1.1); Z0=-1500
-    share=x+37+640*k; xs=np.linspace(Z0,share,40); u=(xs-Z0)/1500*.75; yy=np.stack([np.full(40,y-34.),np.full(40,y+48.)]); pts=np.stack([np.stack([xs,xs]),yy],-1); uv=np.stack([np.stack([u,u]),np.stack([np.zeros(40),np.ones(40)])],-1)
+    share=x+37+640*k; xs=np.linspace(Z0,share-120,40); u=(xs-Z0)/1500*.75; yy=np.stack([np.full(40,y-34.),np.full(40,y+48.)]); pts=np.stack([np.stack([xs,xs]),yy],-1); uv=np.stack([np.stack([u,u]),np.stack([np.zeros(40),np.ones(40)])],-1)
     S.mesh('assets/plates/s02/furrow.png',pts,uv=uv,z=z)
+    for i in range(14):   # the cut opens at the share: thin slices that widen and darken away from it
+        x0=share-120+10*i; x1=x0+10; w0,w1=[max(.10,1-((j)/14.)**2) for j in (i,i+1)]; sl=np.array([[[x0,y+7-41*w0],[x1,y+7-41*w1]],[[x0,y+7+41*w0],[x1,y+7+41*w1]]]); us=[(q-Z0)/1500*.75 for q in (x0,x1)]; S.mesh('assets/plates/s02/furrow.png',sl,uv=np.array([[[us[0],0.],[us[1],0.]],[[us[0],1.],[us[1],1.]]]),z=z)
     ground(S,x+6,y+2,150,z=z); ground(S,x+290,y+8,470,24,z=z); hx=x+815; ground(S,hx-60,y+4,330,26,z=z)
     bob=1.6*sin(p*9.1)+1.2*sin(p*5.3); px,py=x+37,y+11+bob; hy,hh=y+4,1386*.29; hp=horse_pose(p); M=S.horse.solve(hx,hy,hh,hp,t=t,seed=2); a=S.horse.point(M,'torso',34,430); b=(px+1318*k,py-(649-165)*k); cx=(a[0]+b[0])/2
     def rope(c):
@@ -24,6 +26,8 @@ def team(S,t):
     S.draw2d(rope,x=cx,y=0,w=400,h=1080,z=z)
     S.horse.draw(hx,hy,hh,t=t,pose=hp,seed=2,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7))
     S.sprite(C+'plough_v.png',px,py,scale=k,anchor=(0,1),rot=.5*sin(p*7),z=z,shadow=.40,shadow_blur=9,shadow_off=(5,7))
+    q0=math.radians(.5*sin(p*7)); at=lambda u,v:(px+k*(u*math.cos(q0)-(v-649)*math.sin(q0)),py+k*(u*math.sin(q0)+(v-649)*math.cos(q0)))
+    S.sprite('assets/plates/s02/wheel_turn.png',*at(862,410),scale=k,rot=math.degrees(44*p/(210*k)),z=z); S.sprite('assets/plates/s02/wheel_hub.png',*at(840,410),scale=k,rot=.5*sin(p*7),z=z,shadow=.3,shadow_blur=4,shadow_off=(1,2))
     r=np.random.RandomState(9); n=22; f=((p*1.5+r.rand(n))%1); q=np.stack([share-6-f*r.uniform(10,60,n),y+4-np.sin(f*np.pi)*r.uniform(6,30,n)],1); S.points(q,np.stack([r.uniform(4,10,n),r.uniform(3,7,n)],1),(.33,.19,.10,.95),rot=f*300,z=z)
     S.plough.draw(x,y,834*k,t=t,pose=add(dict(walk(p,.9,.62,3),armL=0,armR=0),dict(torso=4+1.8*sin(p*5.65),head=2.5*sin(p*2.8))),seed=1,z=z,shadow=.42,shadow_blur=9,shadow_off=(5,7))
 def sower(S,t):
@@ -84,7 +88,7 @@ def poet(S,t):
     S.sprite(C+'tree_flora.png',tree,372,h=615,anchor=(.62,1),rot=1.1*wob+.25*sin(p*1.2),shadow=.38,shadow_blur=12,shadow_off=(7,8),wave=(1.5+7*j,150,p*2.2,1)); ground(S,tree-10,370,150,18)
     if p>=hit:   # leaves shaken loose
         r=np.random.RandomState(5); u=p-hit; n=46; a=r.uniform(-190,60,n); d=r.uniform(0,.5,n); v=r.uniform(70,150,n); f=np.clip(u-d,0,9); xy=np.stack([tree+a+14*np.sin(f*4+a),np.minimum(-60+r.uniform(-30,60,n)+v*f,372+r.uniform(-14,40,n))],1); g=f>0
-        if g.any(): S.points(xy[g],np.array([[17,9]]),(.10,.50,.42,1.),rot=(a+np.minimum(f,3)*150)[g])
+        if g.any(): S.points(xy[g],np.array([[24,12]]),(.16,.62,.50,1.),rot=(a+np.minimum(f,3)*150)[g])
 def stage(S,t):
     flock(S,t); far=dogx(step(t))<1650
     if far: dog(S,t)

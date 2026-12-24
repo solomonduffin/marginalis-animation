@@ -3,7 +3,7 @@ import json,sys,os,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')); os.chdir(R)
 CH='research/raw/cast_heavenhell/'; HH='research/raw/heavenhell/'; T='assets/cut/_tmp/hh/'
-SRC=dict(v67=(CH+'v67_demons.jpg',1.598,(0,0)),v86=(CH+'v86_demons.jpg',1.4462,(0,0)),v82=(CH+'v82_demons.jpg',1.3207,(0,0)),v98l=(CH+'v98_left.jpg',1.5366,(0,0)),v98c=(CH+'v98_centre.jpg',1.5529,(0,0)),v99=(CH+'v99_low.jpg',1.6869,(0,0)),vial=(HH+'cloisters_vial_angels.jpg',1.,(480,200)),ms101=(HH+'getty_ms101_rebel_angels_gold.jpg',1.3827,(1600,600)),met=(HH+'met_angels_437290.jpg',1.669,(245,480)),bea=(HH+'beatus_met_seventh_angel.jpg',1.7425,(0,0)))
+SRC=dict(v67=(CH+'v67_demons.jpg',1.598,(0,0)),v86=(CH+'v86_demons.jpg',1.4462,(0,0)),v82=(CH+'v82_demons.jpg',1.3207,(0,0)),v98l=(CH+'v98_left.jpg',1.5366,(0,0)),v98c=(CH+'v98_centre.jpg',1.5529,(0,0)),v99=(CH+'v99_low.jpg',1.6869,(0,0)),vial=(HH+'cloisters_vial_angels.jpg',1.,(480,200)),ms101=(HH+'getty_ms101_rebel_angels_gold.jpg',1.3827,(1600,600)),met=(HH+'montepulciano_angel_musicians.jpg',1.669,(245,480)),bea=(HH+'beatus_met_seventh_angel.jpg',1.7425,(0,0)))
 def upscale():
     """enlarge two small-figure pages once, with sharpening and a breath of grain, so close-ups hold"""
     from PIL import Image; import cv2,numpy as np

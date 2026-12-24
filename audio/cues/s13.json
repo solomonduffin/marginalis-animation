@@ -1,0 +1,12 @@
+[
+{"t":-1.2,"s":"vox_dufay_ave_regina","in":64.6,"len":24.2,"g":-4.5,"a":1.8,"r":3.2,"rate":0.98282,"hp":130,"bus":"music","rev":0.3,"env":[[0,-3],[4,0],[11.5,0],[13.7,-6],[16.4,-6],[19,0],[24,1]],"note":"DUFAY, the calm centre. Lowered 30 cents to C. It holds its breath at the hinge and its high point (file 86) comes after the Fool has already drifted past"},
+{"t":-0.5,"s":"drone_singing_bowl_e","in":96,"len":21.5,"g":-18.5,"a":2.5,"r":3,"rate":1.2036,"bus":"music","note":"bowl on G"},
+{"t":0.8,"s":"syn:capbells","k":{"n":3,"spread":0.5,"seed":131},"g":-20,"rev":0.4,"sp":"cosmos","note":"cap streaming"},
+{"t":2.0,"s":"sfx_wings_cloth","in":3,"len":14,"g":-19,"a":2,"r":4,"rate":0.55,"hp":260,"lp":3000,"bus":"amb","rev":0.2,"note":"slow wings"},
+{"t":2.5,"s":"syn:stars","k":{"d":15,"n":26,"seed":131,"lo":16},"g":-19,"rev":0.5,"sp":"cosmos","bus":"amb"},
+{"t":3.5,"s":"syn:hum","k":{"d":13.5,"at":109.5,"seed":13},"g":-13.5,"a":2,"r":3,"hp":150,"bus":"music","rev":0.35,"pan":[[0,-0.3],[6,0.3],[13,-0.3]],"note":"THE ANGELS HUM"},
+{"t":11.2,"s":"syn:purethem","k":{"notes":"A1","u":0.5,"o":0,"upto":4,"hold":0.8},"g":-18.5,"pan":0.35,"rev":0.5,"sp":"cosmos","bus":"music","note":"THE LITTLE ANGEL OFFERS ITS HAND: it knows the first four notes of the tune"},
+{"t":13.6,"s":"syn:circle","k":{"d":1.3,"hold":0.5,"spread":3,"turn":0},"g":-13.5,"pan":-0.25,"rev":0.2,"bus":"music","note":"and the compass answers from the other hand"},
+{"t":15.3,"s":"syn:capbells","k":{"n":1,"spread":0.1,"seed":133},"g":-15,"rev":0.4,"note":"keeps the compass"},
+{"t":18.2,"s":"sfx_large_rock_rolls","in":20,"len":4.4,"g":-12,"a":3,"r":1.4,"rate":0.4,"lp":500,"rev":0.3,"note":"the orange light grows: the first low sound in this scene"}
+]

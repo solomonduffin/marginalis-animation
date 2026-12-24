@@ -3,6 +3,7 @@ is led by a slowly changing middle surface (guide). The pleats are not drawn, th
     python scenes/s15/sim.py [fps]  -> scenes/s15/fold.npz : V (frames, NI, NJ, 3), uv, faces, t
 axes: x right, y away from the camera, z up. i runs along y (ridges, zigzag), j runs along x (across the pleats)."""
 import numpy as np, sys, time
+OUTF=sys.argv[2] if len(sys.argv)>2 else 'scenes/s15/fold.npz'
 NI,NJ=22,29                         # vertices along y, along x
 G=np.radians(75); A=1.28; B=1.86     # facet: A across, B along the ridge, G the corner angle
 DUR=20.
@@ -85,10 +86,11 @@ def pleats(M):
     ry=tx-0; return ((j%2)*2-1)[...,None]*h[...,None]*nn+((i%2)*2-1)[...,None]*v[...,None]*ry
 def solve(fps=12,iters=260,wg=.02,wb=.03,verbose=True):
     ts=np.arange(int(DUR*fps)+1)/fps; I=np.eye(N)
-    M=np.zeros((N,N)); T_.mat(M); Q_.mat(M); D=I-S_; wm=.004; M+=wg*S_.T@S_+wb*D.T@D+wm*I; Mi=np.linalg.inv(M); SG=wg*S_.T; DG=wb*D.T
+    M0=np.zeros((N,N)); T_.mat(M0); Q_.mat(M0); D=I-S_; wm=.004; SS,DD=S_.T@S_,D.T@D
     X=np.stack([X0,Y0,0*X0],-1).reshape(-1,3); out=[]; t0=time.time()
     for n,t in enumerate(ts):
         if t<7.0: out.append(np.stack([X0,Y0,0*X0],-1)); continue
+        k=1+4.*float(ss(t,14.8,18.)); Mi=np.linalg.inv(M0+k*wg*SS+k*wb*DD+wm*I); SG=k*wg*S_.T; DG=k*wb*D.T
         m,gr=guide(t); g=m.reshape(-1,3); base=SG@g+DG@pleats(m).reshape(-1,3); fl=-60*gr
         for it in range(iters):
             R=base+wm*X; T_.rhs(X,R); Q_.rhs(X,R); Xn=Mi@R; X=X+1.6*(Xn-X) if it<iters-30 else Xn; X[:,2]=np.maximum(X[:,2],fl)
@@ -105,4 +107,4 @@ def strain(X):
     X=X.reshape(-1,3); l=np.linalg.norm(X[E_[:,0]]-X[E_[:,1]],axis=1)/EL-1; return np.abs(l).max(),np.abs(l).mean()
 if __name__=='__main__':
     fps=int(sys.argv[1]) if len(sys.argv)>1 else 12
-    ts,V=solve(fps); uv=(rest-rest.min(0))/np.ptp(rest,axis=0); np.savez_compressed('scenes/s15/fold.npz',V=V.astype('f4'),t=ts,uv=uv,quads=quads,tris=tris)
+    ts,V=solve(fps); uv=(rest-rest.min(0))/np.ptp(rest,axis=0); np.savez_compressed(OUTF,V=V.astype('f4'),t=ts,uv=uv,quads=quads,tris=tris)

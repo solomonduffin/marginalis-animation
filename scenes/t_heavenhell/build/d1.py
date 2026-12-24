@@ -39,4 +39,4 @@ def laundry():
 if __name__=='__main__':
     a=sys.argv[1:] or ['sitter','laundry']; [globals()[n]() for n in a]
     PO=dict(sitter=[dict(face='vain'),dict(face='waiting',head=-10,armL=25,foreL=-30,armR=-25,foreR=40),dict(face='shock',head=10,armL=70,foreL=60,armR=-60,foreR=-40,shinL=12,shinR=-10),dict(face='insulted',armL=-10,foreR=-90,armR=10,legL=8,legR=-6),dict(face='pleased'),dict(face='sad')],laundry=[{},dict(face='worry',head=-12,armL=20,armR=-15,legL=15,legR=-15),dict(face='happy',head=12,armL=-40,armR=30,legL=-12,legR=18,tail=20),dict(face='shock'),dict(face='concentrate')])
-    check(a,'C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/chk.jpg',PO)
+    check(a,'C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/chk_'+'_'.join(sys.argv[1:])+'.jpg',PO)

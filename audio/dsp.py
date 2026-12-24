@@ -2,6 +2,7 @@
 import os,glob,json,hashlib,subprocess as sp,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt,oaconvolve,stft,istft
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
+from numba import njit
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); SR=48000; CA='audio/raw/.cache'; os.makedirs(CA,exist_ok=True)
 LIC={}
 for _f in glob.glob('research/sources/*.jsonl'):
@@ -23,7 +24,15 @@ def decode(name,a=0.,l=None,rate=1.):
     x-=x.mean(0); t=f'{c}.{os.getpid()}.tmp.npy'; np.save(t,x); os.replace(t,c); return x
 # ---- loudness, exactly as broadcast meters do it
 _K=np.array([[1.53512485958697,-2.69169618940638,1.19839281085285,1.,-1.69065929318241,.73248077421585],[1.,-2.,1.,1.,-1.99004745483398,.99007225036621]])
-def kw(x): return sosfilt(_K,x,axis=0)
+@njit(cache=True,nogil=True)
+def _bq(x,sos,y):
+    for c in range(x.shape[1]):
+        for s in range(sos.shape[0]):
+            b0,b1,b2,_,a1,a2=sos[s]; z1=0.; z2=0.
+            for i in range(x.shape[0]):
+                v=x[i,c] if s==0 else y[i,c]; o=b0*v+z1; z1=b1*v-a1*o+z2; z2=b2*v-a2*o; y[i,c]=o
+def biquads(x,sos): y=np.empty(x.shape,np.float64); _bq(x,np.asarray(sos,np.float64),y); return y
+def kw(x): return biquads(x,_K)
 def moment(x,win=.4,hop=.1):
     """K-weighted loudness in LUFS for every window"""
     n,h=int(win*SR),int(hop*SR); y=kw(np.concatenate([x,np.zeros((max(0,n-len(x)),2),x.dtype)]) if len(x)<n else x); c=np.concatenate([[0.],np.cumsum((y.astype(np.float64)**2).sum(1))]); i=np.arange(0,len(y)-n+1,h); return -.691+10*np.log10(np.maximum(c[i+n]-c[i],0)/n+1e-15)
@@ -63,7 +72,23 @@ def truepeak(x):
     for i in np.argsort(p)[::-1][:400]:
         a=max(0,i*b-256); m=max(m,np.abs(resample_poly(x[a:i*b+b+256],4,1,axis=0)).max())
     return 20*np.log10(m+1e-9)
-def limit(x,ceil=.84,look=.004,rel=.09):
-    """look-ahead limiter without pumping: gain is the smoothed running minimum"""
-    p=np.maximum(np.abs(x).max(1),1e-9); g=np.minimum(1.,ceil/p).astype(np.float32); k=int(look*SR); g=minimum_filter1d(g,2*k+1)
-    h=int(rel*SR); s=minimum_filter1d(uniform_filter1d(minimum_filter1d(g,h),h),1); g=np.minimum(uniform_filter1d(g,k),np.maximum(s,0)); g=np.minimum(g,uniform_filter1d(g,2*k+1)); return x*g[:,None],-20*np.log10(g.min())
+@njit(cache=True,nogil=True)
+def _lim(x,ceil,k,rel):
+    n=x.shape[0]; g=np.ones(n+k,np.float32); 
+    for i in range(n):
+        p=max(abs(x[i,0]),abs(x[i,1])); 
+        if p>ceil: g[i]=ceil/p
+    q=np.ones(n+k,np.float32); dq=np.zeros(k+2,np.int64); h=0; t=0   # running minimum of the next k samples
+    for i in range(n+k):
+        while t>h and g[dq[(t-1)%(k+2)]]>=g[i]: t-=1
+        dq[t%(k+2)]=i; t+=1
+        if dq[h%(k+2)]<=i-k: h+=1
+        q[i]=g[dq[h%(k+2)]]
+    c=np.exp(-1./(rel*48000)); e=1.; s=float(k); buf=np.ones(k,np.float32); y=np.empty_like(x); m=np.ones(n//4800+1)   # slow release, then a moving average so that the gain never jumps
+    for i in range(n+k):
+        e=min(q[i],1.-(1.-e)*c); j=i%k; s+=e-buf[j]; buf[j]=e
+        if i>=k-1 and i-k+1<n: a=min(s/k,1.); y[i-k+1,0]=x[i-k+1,0]*a; y[i-k+1,1]=x[i-k+1,1]*a; j=(i-k+1)//4800; m[j]=min(m[j],a)
+    return y,m
+def limit(x,ceil=.84,look=.005,rel=.12):
+    """look-ahead limiter: the gain is already down when the peak comes, and recovers slowly. Returns the sound and the reduction in dB for every 0.1 s"""
+    y,m=_lim(x.astype(np.float32),ceil,int(look*SR),rel); return y,-20*np.log10(m)

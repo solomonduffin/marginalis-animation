@@ -5,11 +5,13 @@ import math
 def clampu(u): return 0. if u<0 else 1. if u>1 else u
 def _own(P,o): return {k:v for k,v in o.items() if k in P.parts or k=='root'}
 def KNEEL(P,height,u=1.):
-    """Kneel on both knees. u 0 standing .. 1 down. Works for every rig with legs; gowns have a kneeling twin instead: P.rig['kneeler']"""
+    """Kneel on both knees. u 0 standing .. 1 down. Works for every rig; for a big slow shot of a gown use the painted kneeling twin P.rig['kneeler']"""
     r=P.rig.get('kneel') or {}; o={}
     for n in('shinL','shinR'):
         if n in r: o[n]=r[n]*u
     if o: o['root']=(0,0,r['drop']*height*u)
+    elif 'hips' in P.parts and u>0: k=1-.36*u; w=1+.10*u; o=dict(root=(0,0,0,w,k),torso=(7*u,0,0,1/w,1/k))   # a gown sinks into its own folds
+    elif u>0: o=dict(root=(7*u,0,0,1+.06*u,1-.2*u))
     return o
 def VWALK(P,p,height,rate=1.4,amp=1.,ph=0.,arms=1.):
     """Walk to the right. A gown rocks and hops instead of stepping. A spear stays upright."""

@@ -74,6 +74,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s13/1933_s13look_18.00.jpg)
 
+**19:33  s13.** The director's first sky for the blue heaven (satin strokes), before the brushed lapis version
+
+![](s13/1933_s13look_4.00_2.jpg)
+
 **19:36  page.** The page of Act 1: ivy leaves only, no creatures.
 
 ![](page/1936_t_page_0.50.jpg)
@@ -105,3 +109,29 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:44  fool.** The Fool recut: above, cut along rough outlines with corners of card left on; below, the scissors follow the drawing and the tassel loops are open.
 
 ![](fool/1944_fool_before_after.jpg)
+
+**19:47  s03.** The dark wood, very first light test: Gerard David's forest cut into 60 flats, plate edges still square
+
+![](s03/1947_s03_5.60.jpg)
+
+**19:53  s13.** First complete rose window: 12, 24 and 48 golden angels cut from Starnina and Montepulciano, on a sky of painted strokes
+
+![](s13/1953_s13_8.30.jpg)
+
+**19:53  s04.** First good still: the temple built from a Piranesi vault, an engraved colossal hand, and the painted wall figures
+
+![](s04/1953_s04_8.20.jpg)
+
+**19:56  s09.** s09 first look: Apian's wheels of 1540 become the sky over the tower
+
+![](s09/1956_s09_4.50.jpg)
+
+**19:59  s15.** The folded land, first render of the solved fold: the valley of scene 2 as one sheet of paper, gathered into a pleated mountain. Ships still pale, light still muddy.
+
+![](s15/1959_s15_first_fold.jpg)
+
+## 2026-12-23 20:00
+
+**20:02  s02.** First ten seconds of the good valley at final quality: plough team, painter, poet and the dog that steals a page
+
+[watch the clip](s02/2002_s02_first10.mp4)

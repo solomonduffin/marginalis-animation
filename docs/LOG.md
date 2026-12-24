@@ -39,3 +39,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **19:44** Recut the Fool. The old cut sampled the paper colour from inside the sleeve, so everything counted as ink and the scissors followed my rough polygons. Now cut along the ink, card rim darkened, tassel loops open. Same file names and joints, so no scene has to change. Old version kept in out/versions/fool_v1.
 
 **19:46** CPU was at 98 percent with nine builders, five cast makers and the researchers cutting at once. The CPU queue (two places) existed but was not in the builders' orders and had a path bug: fixed, tested, documented. No more builders until the cast is delivered.
+
+**20:03** Scene 02, first 10 seconds, rendered final (240 frames, 1080p) 97 minutes before the limit. Sent to a blind critic against the Bening benchmark.

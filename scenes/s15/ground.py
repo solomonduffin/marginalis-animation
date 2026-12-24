@@ -1,6 +1,6 @@
 """s15: the valley of scene 02 as one painted sheet seen from above, 8192 px square. All paint comes from the scene 02 plates.
     python scenes/s15/ground.py  -> assets/plates/s15/land.jpg, land_back.jpg (vellum), plain.jpg"""
-import numpy as np, cv2
+import numpy as np, cv2, os
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 S=8192; P='assets/plates/s02/'; C='assets/cut/s02/'; rng=np.random.default_rng(15)
@@ -12,6 +12,10 @@ def noise(n,scale,seed,oct=4):
         k=int(scale*2**o)+3; out+=a*cv2.resize(r.random((k,k)).astype('f4')-.5,(n,n),interpolation=cv2.INTER_CUBIC); a*=.5
     return out
 def quilt(tile,ang,scale,seed,size=S,patch=620):
+    f=f'C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/q{seed}.jpg'
+    if os.path.exists(f): return cv2.imread(f)[...,::-1].astype('f4')
+    o=quilt_(tile,ang,scale,seed,size,patch); cv2.imwrite(f,np.clip(o,0,255).astype('u1')[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,95]); return o
+def quilt_(tile,ang,scale,seed,size=S,patch=620):
     """cover a square with random pieces of a scan, ragged soft joins, so nothing repeats in a row"""
     r=np.random.default_rng(seed); t=tile[...,:3]; h,w=t.shape[:2]; k=scale; ph=min(int(h*k),patch); pw=min(int(w*k),int(patch*1.7)); th=cv2.resize(t,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC); H,W=th.shape[:2]
     D=int(size*1.45) if ang else size; out=np.zeros((D,D,3),'f4'); f=60; nz=cv2.resize(r.random((40,40)).astype('f4'),(pw,ph),interpolation=cv2.INTER_CUBIC)
@@ -59,7 +63,7 @@ if __name__=='__main__':
     def rd(v): return .80-.42*v+.055*np.sin(v*11+1)
     q=np.clip((.0105*(1.25-V*.6)-np.abs(U-rd(V)+n2*.01))/.0025,0,1)*(V<.60); q=(q*(1-m[...,0]))[...,None]; img=img*(1-q*.85)+np.array([222,196,146],'f4')*(.85+.5*n1[...,None])*q*.85
     # hedges and trees painted along the balks
-    trees=[trim(load(C+f)) for f in('tree_round.png','tree_ceres.png','shrub_bap.png','b1.png','tree_flora.png')]; bush=[trim(load(C+f)) for f in('shrub_bap.png','tree_round.png')]
+    trees=[trim(load(C+f)) for f in('tree_round.png','tree_flora.png','tree_flora.png','tree_patmos.png')]; bush=[trim(load(C+f)) for f in('tree_round.png','tree_round.png')]
     pts=[]
     while len(pts)<950:
         x,y=rng.random(2); X,Y=int(x*S),int((1-y)*S)
@@ -72,4 +76,10 @@ if __name__=='__main__':
     # one hand painted it all: gentle light and dark, bone in the lights
     img*=(1+.20*noise(S,3,9)[...,None]); img=grade(img,.86,(1.04,1.,.93),1.02); cv2.imwrite('assets/plates/s15/land.jpg',np.clip(img,0,255).astype('u1')[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,93])
     b=Image.open('research/raw/book/vellum_w75_flyleaf_r.jpg').convert('RGB'); W0,H0=b.size; b=b.crop((int(W0*.08),int(H0*.08),int(W0*.92),int(H0*.92))).resize((4096,4096),Image.LANCZOS); b.save('assets/plates/s15/land_back.jpg',quality=92)
-    Image.fromarray(np.clip(img,0,255).astype('u1')).resize((1400,1400),Image.LANCZOS).save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/land.jpg'); print('done')
+    Image.fromarray(np.clip(img,0,255).astype('u1')).resize((1400,1400),Image.LANCZOS).save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/land.jpg'); 
+    # worn creases: where the sheet has been folded the paint has gone
+    D=np.load('scenes/s15/fold.npz'); uv=D['uv']; Q=D['quads']; K=4096; m=np.zeros((K,K),'f4')
+    for q in Q:
+        for a in range(4):
+            p0,p1=uv[q[a]],uv[q[(a+1)%4]]; cv2.line(m,(int(p0[0]*K*16),int((1-p0[1])*K*16)),(int(p1[0]*K*16),int((1-p1[1])*K*16)),1.,3,cv2.LINE_AA,4)
+    m=cv2.GaussianBlur(m,(0,0),1.1); g=noise(K,60,77,5); m=np.clip(m*1.5*(.55+1.9*g),0,1); cv2.imwrite('assets/plates/s15/crease.png',(m*255).astype('u1')); print('done')

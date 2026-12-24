@@ -1,10 +1,7 @@
 from kit import *
 DUR=4.
-def setup(S):
-    S.fool=Puppet(S,'assets/cut/fool/motley'); S.line=Puppet(S,'assets/cut/fool/outline'); S.comp=Puppet(S,'assets/cut/fool/compass')
+Q=[(12,70),(25,75),(40,60),(55,45),(70,20),(35,95),(15,110),(-60,-15)]
+def setup(S): S.fool=Puppet(S,'assets/cut/fool/motley'); S.line=Puppet(S,'assets/cut/fool/outline'); S.comp=Puppet(S,'assets/cut/fool/compass')
 def draw(S,t):
     S.post.update(paper=.3,vig=.2)
-    S.fool.draw(-620,460,820,t=t,face='wonder',show=('compass',),rim=.4)
-    S.line.draw(-150,460,820,t=t,face='wonder',show=('compass',))
-    S.line.draw(330,460,820,t=t,face='curious',pose=dict(armR=-70,foreR=-20,h_compass=70),show=('compass',),flip=True)
-    S.comp.draw(760,300,500,t=t)
+    for i,(a,b) in enumerate(Q): S.fool.draw(-770+i*220,460,620,t=t,face='wonder',flip=True,pose=dict(armR=a,foreR=b,armL=60 if i==7 else 10,h_compass=[0,30,60,0,0,-60,0,70][i]),show=('compass',),swap={'eyes':'up'} if i%2 else {},rim=.4)

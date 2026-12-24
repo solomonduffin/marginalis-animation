@@ -1,0 +1,80 @@
+"""s14 The builders of the impossible. See NOTES.md."""
+from kit import *
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, math, atlas as A
+from ink3d import *; from gods import *
+DUR=21.
+B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
+def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
+PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('000000','000000','000000','000000','000000')]*4+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0')]
+CPAL=[hx('ffe9b4','f9bd62','dd7a30','3a1a20'),hx('f6a94c','d9672a','9c3420','2a1018'),hx('9fc0a8','4c8f8a','1f5558','0b1a22'),hx('fff4d4','ffd98e','f0a24c','4a2420')]
+SKY=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky.glsl')).read()
+sm=lambda t,a,b:(lambda u:u*u*u*(u*(u*6-15)+10))(min(1.,max(0.,(t-a)/(b-a))))        # the slow ease of heavy things
+def ks(t,K):
+    """smooth keys: [(time,value),..] eased with a heavy S between neighbours"""
+    if t<=K[0][0]: return np.asarray(K[0][1],float)
+    for (a,x),(b,y) in zip(K,K[1:]):
+        if t<=b: return np.asarray(x,float)+(np.asarray(y,float)-np.asarray(x,float))*sm(t,a,b)
+    return np.asarray(K[-1][1],float)
+CL=['a','b','c','d','f','g','h','p2','p3']
+def cloudbank():
+    """rows of clouds, far to near: x,y,z, width, layer, flip, tone, id, shade; plus drift speed"""
+    r=np.random.default_rng(14); out=[];dr=[]
+    for z,y,w,n,span,tone,v in [(520,-150,190,15,1100,3,.6),(380,-104,130,15,820,3,-.5),(270,-73,92,15,600,0,.45),(190,-53,66,15,430,0,-.4),(135,-40,46,15,310,1,.35),(100,-31,33,15,230,0,-.3),(74,-25.5,25,14,170,2,.25),(52,-19.5,18,14,122,0,-.2),(36,-14.6,12.5,13,86,1,.15),(25,-10.9,8.6,13,60,0,-.1)]:
+        for i in range(n):
+            k=int(r.integers(0,7)); s=w*(.75+.6*r.random()); out.append((((i+.5)/n-.5)*span+r.normal()*span/n*.35,y+r.normal()*w*.07+abs((i+.5)/n-.5)*w*.55,z+r.random()*z*.05,s,k,1 if r.random()<.5 else -1,tone if r.random()<.8 else (tone+1)%4,r.random(),r.normal()*.06)); dr.append(v*(z/60)**.6*(.7+.6*r.random()))
+    # banks high in the sky, long and flat
+    for x,y,z,w,k,f,tone in [(-150,92,430,120,2,1,2),(-95,70,470,90,3,1,1),(170,98,440,130,4,-1,2),(235,60,480,110,2,-1,1),(-260,40,450,120,5,1,1),(90,120,500,100,3,1,2)]: out.append((x,y,z,w,k,f,tone,r.random(),0)); dr.append(.8)
+    return np.array(out,'f4'),np.array(dr,'f4')
+def setup(S):
+    at=A.atlas(); I=Ink(S,at,sm=4096); d=S.d=dict(I=I); d['cl'],d['dr']=cloudbank(); I.clouds([f'assets/cut/s14/cl_{n}.png' for n in CL]); U=I.upload
+    d['lift']=U(god(at,'tower',2,mat=STONE,mat2=TEAL)); d['look']=U(god(at,'fan',1,mat=TEAL,mat2=RUST)); d['seat']=U(god(at,'wheel',4,mat=RUST,mat2=TEAL,arms=4)); d['horn']=U(god(at,'horns',3,mat=TEAL,mat2=STONE))
+    d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['beam']=[U(beam(at,440,5.,3,n=44,mat=STONE,mat2=RUST)),U(beam(at,440,5.,6,n=44,mat=TEAL,mat2=STONE))]
+from paper import paper,psetup,tower_at
+def camera(t):
+    foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
+def draw(S,t):
+    d=S.d; I=d['I']; cam=camera(t); r=200*cam.foc/B; ecl=sm(t,17.2,20.3)
+    S.shader(SKY,dict(T=t,sr=r/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)]))))
+    W=[]; add=lambda k,M:W.append((k,np.asarray(M)))
+    Mx=lambda x,y,z,s=1.,ry=0.,rz=0.,rx=0.:T(x,y,z)@Ry(ry)@Rz(rz)@Rx(rx)@Sc(s)
+    # the great roads: all of them run to the sun, each with its own idea of down
+    add(d['beam'][0],[Mx(-10.5,-8.6,13)]); add(d['beam'][1],[Mx(15.5,14.6,15,1.,0,180)]); add(d['beam'][0],[Mx(-33,9,40,1.2,0,-90)])
+    # far gods, flat with distance
+    add(d['seat'],pose(Mx(0,-41-46*(1-sm(t,1.4,5.6)),260,5.2),headM=Rx(3+4*math.sin(t*.25)),wheel=t*2.,arms=[dict(to=(e*(7.4-.3*q),(6.6 if q==0 else 1.2)+.5*math.sin(t*.3+q),-2.5),pole=(e,-.6,.1),hand=(e*.2,1,-.1),palm=(0,.3,-1),curl=(8,10)) for q in(0,1) for e in(-1,1)]))
+    add(d['horn'],pose(Mx(-205,-108,430,11.5,24+3*math.sin(t*.12)),arms=[dict(to=(-4.5,5.5+.6*math.sin(t*.2),-4),pole=(-1,-.5,0)),dict(to=(5,8+.8*math.sin(t*.2+1),-3),pole=(1,-.4,0),hand=(0,1,0))])); add(d['blk'][1],[Mx(-150,18+4*math.sin(t*.2+1),395,9.,20)])
+    add(d['lift'],pose(Mx(215,-118,450,12.,-26),arms=[dict(to=(-5,6+.7*math.sin(t*.22),-4),pole=(-1,-.5,0),hand=(0,1,0)),dict(to=(5,3,-4),pole=(1,-.5,0))]))
+    # towers growing downward from the sky, course by course
+    for i,(x,y,z,s,k,q) in enumerate([(-27,19,74,1.7,0,1.),(-16.5,27,120,2.1,1,2.),(33,31,132,2.3,2,.5),(9,41,185,2.7,0,1.7),(-58,40,200,3.2,2,2.6),(70,52,240,3.6,1,.2)]):
+        g=(t+q)/2.2; g=math.floor(g)+sm(g%1.,.0,.75); add(d['hang'][k],[Mx(x,y-g*.42*s,z,s,20*i)])
+    # the Lifter sets a town on nothing
+    up=sm(t,1.6,6.2); st=sm(t,6.4,7.6); off=sm(t,7.9,10.6); bx,by,bz=-13.2+2.6*st,-7+15.5*up+1.2*st-.7*sm(t,7.4,8.1),47.; add(d['blk'][0],[Mx(bx,by,bz,1.55,12-6*st)])
+    LR=Mx(-22.5,-13.5,61,2.35,20); hx1=lambda dx,dy,dz:np.array([bx+dx,by+dy,bz+dz]); rest=[(-34.,-3.,50.),(-10.,-9.,44.)]; HA=[]
+    for e in(-1,1): p=hx1(e*4.9-.4,-8.2,1.2); p=p+(np.array(rest[0 if e<0 else 1])-p)*off; HA.append(dict(space='world',to=p,pole=(e,-.7,-.1),hand=(0.,1-1.6*off,-.35-.4*off),palm=(-e*.2,.5,-1),curl=(12+20*off,14),thumb=(30,5)))
+    add(d['lift'],pose(LR,chest=Rx(-4-6*sm(t,1.2,2.2)*(1-up))@Ry(4),headM=Ry(-6+18*off)@Rx(16*up*(1-off)-4),lid=.25,arms=HA))
+    for x,y,z,s,k,q in [(-3,16.5,88,1.25,1,1.),(12.5,-3,104,1.2,0,2.4)]: add(d['blk'][k],[Mx(x,y+.5*math.sin(t*.35+q),z,s,20*q+t*.6)])
+    look(S,d,cam,t,add)
+    c=d['cl'].copy(); c[:,0]+=d['dr']*(t-8)
+    j=sm(t,8.8,11.)*(1-sm(t,14.9,17.)); hz=(30.,520.,.93,0.)
+    bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
+    I.draw(cam,W,PAL,cl=c,cpal=CPAL,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77))
+    if ecl>0: moon(S,t,ecl)
+    paper(S,t,cam)
+    S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)
+def look(S,d,cam,t,add):
+    """The Looker. Hangs a sphere in the sky, notices something, leans down, looks, straightens it, leaves."""
+    j=sm(t,8.9,11.1)*(1-sm(t,15.1,17.3)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
+    ball_=np.array([10.5,12.6-1.6*sm(t,2.,5.4)+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
+    x,y,z=mix((24.5,-13.5,58),(4.8,-9.6,32.),j); root=T(x,y,z)@Ry(float(mix(-22,3,j)))@Sc(2.45)
+    tilt=float(ks(t,[(11.6,0.),(12.5,-11.),(14.3,-11.),(15.0,7.),(15.6,2.)])); yaw=float(ks(t,[(8.3,0.),(9.,24.),(11.,17.),(14.4,17.),(15.2,17.)]))
+    chest=Rx(-58*j-3)@Rz(-4*j); hd=Ry(yaw)@Rx(float(mix(-4,30,j)))@Rz(tilt)
+    lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
+    lk=mix((0,-.02),(-.09,-.10),sm(t,8.3,8.7)); tx,ty=tower_at(t)                                              # screen place of the tower's right side
+    tip=cam.unproj(tx+float(ks(t,[(11.9,560),(13.05,34),(13.35,34),(13.55,0),(14.15,0),(14.5,26),(15.4,620)])),ty+float(ks(t,[(11.9,250),(13.05,0),(14.3,0),(15.4,190)])),12.5)
+    reach=sm(t,9.4,11.)*(1-sm(t,15.6,17.)); work=ball_+np.array([2.6,3.9+1.8*sm(t,5.8,7.6),.3]); hang_=np.array([31.,-9.,48.]); away=sm(t,7.4,9.6); work=mix(work+np.array([3.,1.5,0])*sm(t,6.,7.6),hang_,away)
+    dirn=np.array([-1.,-.10,.12]); dirn/=np.linalg.norm(dirn); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
+    A_=[dict(space='world',to=mix((13.,-6.,46.),(-9.5,-12.,20.),j),pole=(-1,-.5,-.1),hand=(-.2,-1,-.3),curl=(20,25)),dict(space='world',to=to,pole=mix((1,-.3,.1),(.7,.4,.5),reach),hand=mix((-.7,-.7,-.1),dirn@root[:3,:3]/2.45,reach),palm=mix((-.3,-1,.2),np.array([0,-.25,1.])@root[:3,:3]/2.45,reach),curl=tuple(mix((28,30),(72,78),reach)),index=tuple(mix((16,20),(6,9),reach)),thumb=(30,20))]
+    add(d['look'],pose(root,chest=chest,headM=hd,lid=lid,brow=(-9*fr,9*fr*.2),browup=br,look=tuple(lk),wheel=0.,arms=A_)); d['j']=j
+MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
+ float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
+def moon(S,t,ecl): S.shader(MOON,dict(my=-2.*(1-sm(t,17.1,20.35))*.86,ecl=ecl))

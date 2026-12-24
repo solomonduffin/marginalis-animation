@@ -12,11 +12,11 @@ A='assets/cut/page/'; PAGE=(3300.,2320.); FRAME=(1920.,1080.); PAGE_DY=80.   # t
 CREAM=(.914,.867,.753)
 # ---------------------------------------------------------------- atlas of painted leaves, drawn instanced
 _VS='''#version 430
-in vec2 uv; in vec4 a; in vec2 e; in vec4 b; in vec4 c; uniform mat3 N; uniform vec2 At; uniform vec2 off; uniform float grow; out vec2 v; out vec4 k; out vec2 sp; flat out vec4 bx;
-void main(){ vec2 q=mix(vec2(-grow),vec2(1.+grow),uv); vec2 p=a.xy+vec2(a.z*q.x*b.z+e.x*q.y*b.w,a.w*q.x*b.z+e.y*q.y*b.w)+off*c.w; vec3 s=N*vec3(p,1); sp=p; v=(b.xy+q*b.zw)/At; bx=vec4(b.xy/At,(b.xy+b.zw)/At); k=c; gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0,1);} '''
+in vec2 uv; in vec4 a; in vec2 e; in vec4 b; in vec4 c; uniform mat3 N; uniform vec2 At; uniform vec2 off; uniform float grow; out vec2 v; out vec2 e2; out vec4 k; out vec2 sp; flat out vec4 bx;
+void main(){ vec2 gw=vec2(grow)/b.zw; vec2 q=mix(-gw,vec2(1)+gw,uv); e2=(abs(q-.5)-.5)*b.zw; vec2 p=a.xy+vec2(a.z*q.x*b.z+e.x*q.y*b.w,a.w*q.x*b.z+e.y*q.y*b.w)+off*c.w; vec3 s=N*vec3(p,1); sp=p; v=(b.xy+q*b.zw)/At; bx=vec4(b.xy/At,(b.xy+b.zw)/At); k=c; gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0,1);} '''
 _FS='''#version 430
-in vec2 v; in vec4 k; in vec2 sp; flat in vec4 bx; out vec4 o; uniform sampler2D tex; uniform float sh; uniform float glint; uniform float T; uniform float lod; uniform vec2 sun; uniform vec3 tint; uniform float sat;
-void main(){ if(sh>0.){ float a=0.; vec2 d=1./vec2(textureSize(tex,0))*exp2(lod); vec2 q=clamp(v,bx.xy-d,bx.zw+d); for(int i=0;i<4;i++) a+=textureLod(tex,q+d*(vec2(i&1,i>>1)-.5),lod).a; a*=.25*sh*k.x; o=vec4(vec3(.10,.055,.04)*a,a); return; }
+in vec2 v; in vec2 e2; in vec4 k; in vec2 sp; flat in vec4 bx; out vec4 o; uniform sampler2D tex; uniform float sh; uniform float glint; uniform float T; uniform float lod; uniform vec2 sun; uniform vec3 tint; uniform float sat;
+void main(){ if(sh>0.){ float a=0.; vec2 d=1./vec2(textureSize(tex,0))*exp2(lod); for(int i=0;i<9;i++) a+=textureLod(tex,v+d*(vec2(i%3,i/3)-1.)*1.3,lod).a; a*=sh*k.x/9.*smoothstep(13.,5.,max(e2.x,e2.y)); o=vec4(vec3(.10,.055,.04)*a,a); return; }
  vec4 c=texture(tex,v,-.6); if(v.x<bx.x||v.y<bx.y||v.x>bx.z||v.y>bx.w) discard; float a=c.a; if(a<.004) discard; vec3 r=c.rgb/a; float l=dot(r,vec3(.299,.587,.114));
  float g=smoothstep(.20,.34,r.r-r.b)*smoothstep(.52,.68,r.g/max(r.r,.01))*smoothstep(.30,.5,l); r=mix(vec3(l),r,sat)*tint*k.y;
  float ph=k.z*6.2832+dot(sp,vec2(.0031,.0023))+T*.55+sun.x*2.; float w=.5+.5*sin(ph); float s=pow(w,14.); float s2=pow(.5+.5*sin(ph*1.7+l*5.),5.);
@@ -41,7 +41,7 @@ def _inst(S,arr,z=0,shadow=0.,off=(2.,3.5),blur=5.,glint=.5,tint=(1,1,1),sat=1.)
     for a,v in dict(T=S.T,sun=tuple(S.sun),tint=tuple(tint),sat=sat,glint=glint).items():
         if a in p: p[a]=v
     S._gl.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA)
-    if shadow>0: px=np.median(np.hypot(arr[:,2],arr[:,3])); p['sh']=shadow; p['off']=tuple(off); p['grow']=.06; p['lod']=float(max(0,math.log2(max(1.,blur/max(px,1e-3))))); va.render(moderngl.TRIANGLE_STRIP,instances=len(arr))
+    if shadow>0: px=np.median(np.hypot(arr[:,2],arr[:,3])); p['sh']=shadow; p['off']=tuple(off); p['grow']=13.; p['lod']=float(min(2.6,max(0,math.log2(max(1.,blur*.5/max(px,1e-3)))))); va.render(moderngl.TRIANGLE_STRIP,instances=len(arr))
     p['sh']=0.; p['off']=(0,0); p['grow']=0.; va.render(moderngl.TRIANGLE_STRIP,instances=len(arr)); va.release(); b.release()
 def _row(it,x,y,ang,s,flip=False,op=1.,shade=1.,seed=0.,lift=1.):
     """place an atlas item with its base at (x,y), pointing towards ang (radians)"""
@@ -74,16 +74,16 @@ ST=dict(
 class Vine:
     """v=Vine(S,path,width=460,seed=1,style='acanthus'); v.draw(k). k 0..1 grows it: stem, scrolls, leaves, flowers, gold, squiggles. v.perches: where creatures may sit.
     path: points in stage units (or page units, then draw with x,y,scale). clip=(x0,y0,x1,y1) keep inside. avoid=[(x0,y0,x1,y1)] keep out. rooms: every n-th scroll keeps an empty middle for a creature (0 = never)."""
-    def __init__(self,S,path,width=460.,seed=1,style='acanthus',clip=None,avoid=(),rooms=2,stemw=None,dense=1.,leafs=1.,fill=False):
-        self.S=S; self.P=_P(S); K=ST[style]; self.style=style; R=np.random.default_rng(seed); w=width; C=resample(path,6.); self.path=C; T,N=_norm(C); k=9; N=np.stack([np.convolve(np.pad(N[:,i],k,'edge'),np.ones(2*k+1)/(2*k+1),'valid') for i in(0,1)],1); N/=np.hypot(*N.T)[:,None]
-        s=np.arange(len(C))*6.; L=s[-1]; n=max(1,round(L/(K['wave']*w/2))); lam2=L/n; sg0=1 if R.random()<.5 else -1; am=K['amp']*w*np.interp(s,np.arange(n+1)*lam2,R.uniform(.86,1.12,n+1)); env=np.clip(s/(lam2*.5),0,1); stem=C+N*(sg0*am*env*np.sin(np.pi*s/lam2))[:,None]; self.stem=stem; self.g=s; ST_,SN=_norm(stem)
+    def __init__(self,S,path,width=460.,seed=1,style='acanthus',clip=None,avoid=(),rooms=2,stemw=None,dense=1.,leafs=1.,fill=False,_P0=None):
+        self.S=S; self.P=_P0 or _P(S); K=ST[style]; self.style=style; R=np.random.default_rng(seed); w=width; C=resample(path,6.); self.path=C; T,N=_norm(C); k=9; N=np.stack([np.convolve(np.pad(N[:,i],k,'edge'),np.ones(2*k+1)/(2*k+1),'valid') for i in(0,1)],1); N/=np.hypot(*N.T)[:,None]
+        s=np.arange(len(C))*6.; L=s[-1]; n=max(1,round(L/(K['wave']*w/2))); lam2=L/n; sg0=1 if R.random()<.5 else -1; am=K['amp']*w*np.interp(s,np.arange(n+1)*lam2,R.uniform(.86,1.12,n+1)); env=np.clip(s/(lam2*.5),0,1); stem=C+N*(sg0*am*env*np.sin(np.pi*s/lam2))[:,None]; h=np.hanning(21)[1:-1]; h/=h.sum(); stem=np.stack([np.convolve(np.pad(stem[:,i],9,'reflect',reflect_type='odd'),h,'valid') for i in(0,1)],1); self.stem=stem; self.g=s; ST_,SN=_norm(stem)
         q=4.; pad=w*.62; lo=C.min(0)-pad; hi=C.max(0)+pad
         if clip and fill: lo=np.minimum(lo,np.array(clip[:2])-20.); hi=np.maximum(hi,np.array(clip[2:])+20.)
         gw,gh=int((hi[0]-lo[0])/q)+2,int((hi[1]-lo[1])/q)+2; M=np.zeros((gh,gw),np.uint8); px=lambda p:np.int32(np.round((np.asarray(p,float)-lo)/q))
         cv2.polylines(M,[px(C)],False,255,int(w/q),cv2.LINE_AA); M=(M>127).astype(np.uint8) if not (fill and clip) else np.ones_like(M)
         if clip: a,b=px(clip[:2]),px(clip[2:]); m=np.zeros_like(M); m[max(a[1],0):max(b[1],0),max(a[0],0):max(b[0],0)]=1; M&=m
         for v in avoid: a,b=np.maximum(px(v[:2]),0),np.maximum(px(v[2:]),0); M[a[1]:b[1],a[0]:b[0]]=0
-        occ=1-M; sw=stemw or K['w']; rib=[]; self.perches=[]; ends=[]
+        occ=1-M; out=cv2.erode(occ,np.ones((3,3),np.uint8)); sw=stemw or K['w']; rib=[]; self.perches=[]; ends=[]
         def ribbon(pts,g,w0,w1,tex,layer=1): rib.append(dict(p=pts,g=g,w=np.linspace(w0,w1,len(pts)),tex=tex,v=R.random(),l=layer)); cv2.polylines(occ,[px(pts)],False,1,max(1,int((w0+w1+7)/q)))
         def tex(i): return K['stem'][i%2]
         # the stem changes colour from scroll to scroll, like the real ones
@@ -105,7 +105,9 @@ class Vine:
         def test(nm,p,ang,sc,flip,own=None):
             it=I[nm]; r=_row(it,p[0],p[1],ang,sc,flip); m=self.P['mask'][nm]; X=np.array([[r[2]*4,r[4]*4,r[0]],[r[3]*4,r[5]*4,r[1]]]); X[:,2]-=lo; X/=q; h,ww=m.shape; co=(X@np.array([[0,ww,0,ww],[0,0,h,h],[1,1,1,1.]])); x0,y0=np.floor(co.min(1)).astype(int)-1; x1,y1=np.ceil(co.max(1)).astype(int)+2
             if x0<0 or y0<0 or x1>gw or y1>gh: return 9.,None
-            Y=X.copy(); Y[0,2]-=x0; Y[1,2]-=y0; a=cv2.warpAffine(m,Y,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR)>110; o=occ[y0:y1,x0:x1]>0; ar=max(1,a.sum()); b=px(p); yy,xx=np.ogrid[y0:y1,x0:x1]; near=(xx-b[0])**2+(yy-b[1])**2<(sw*1.5/q+2)**2; return (a&o&~near).sum()/ar,(x0,y0,a,ar)
+            Y=X.copy(); Y[0,2]-=x0; Y[1,2]-=y0; a=cv2.warpAffine(m,Y,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR)>110; o=occ[y0:y1,x0:x1]>0; ar=max(1,a.sum()); b=px(p)
+            if (a&(out[y0:y1,x0:x1]>0)).sum()>.006*ar: return 9.,None
+            yy,xx=np.ogrid[y0:y1,x0:x1]; near=(xx-b[0])**2+(yy-b[1])**2<(sw*1.5/q+2)**2; return (a&o&~near).sum()/ar,(x0,y0,a,ar)
         def place(nm,p,ang,sc,flip,g,res,grow=3,layer=0):
             x0,y0,a,_=res; a=cv2.dilate(a.astype(np.uint8),np.ones((grow,grow),np.uint8)); occ[y0:y0+a.shape[0],x0:x0+a.shape[1]]|=a; items.append((_row(I[nm],p[0],p[1],ang,sc,flip,1.,R.uniform(.96,1.05),R.random()),g,p[0],p[1],layer)); used[nm]=used.get(nm,0)+1
         def choose(kinds,m=5):
@@ -125,7 +127,7 @@ class Vine:
             for pts,gg,room,c,rr in ends:                      # the heart of each scroll
                 a=math.atan2(*(pts[-1]-pts[-4])[::-1]); 
                 if not room: attach(pts[-1],gg[-1],a,[('flower',1.),('leaf',.8)],.56*z,.26*z,7,(0,-.4,.4,.9,-.9),.10,1)
-                else: attach(pts[-1],gg[-1],a+math.pi*.15,[('bud',1.),('leaf',.5)],.34*z,.16*z,5,(0,.5,-.5,1.,-1.),.5,1)
+                else: attach(pts[-1],gg[-1],a+math.pi*.15,[('bud',1.),('leaf',.5)],.34*z,.16*z,5,(0,.5,-.5,1.,-1.),.22,1)
             for ph in(0,1):                                      # great curling leaves from the stem, then smaller ones from the scrolls
                 src=[(stem,s,1.)]+[(p,g,.8) for p,g,_,_,_ in ends]
                 for pts,gg,f in src:
@@ -188,8 +190,9 @@ class Vine:
         """where the growing end of the main stem is at k (for the Marotte, a spark, the camera)"""
         i=min(len(self.stem)-1,int(k*self.G/6)); return x+self.stem[i][0]*scale,y+self.stem[i][1]*scale
     def perch(self,i,x=0,y=0,scale=1.): p=self.perches[i]; return dict(p,x=x+p['x']*scale,y=y+p['y']*scale,r=p['r']*scale)
-    def draw(self,k=1.,x=0,y=0,scale=1.,z=0,glint=.55,shadow=0.,opacity=1.,suck=None,tint=(1,1,1),pop=70.,sat=1.):
-        """suck=(hx,hy,u): u 0..1 pulls everything off the page into the point (hx,hy) (stage units), nearest first; stems unravel like threads."""
+    def draw(self,k=1.,x=0,y=0,scale=1.,z=0,glint=.55,shadow=0.,opacity=1.,suck=None,tint=(1,1,1),pop=70.,sat=1.,red=0.):
+        """suck=(hx,hy,u): u 0..1 pulls everything off the page into the point (hx,hy) (stage units), nearest first; stems unravel like threads.
+        red=length: the first part of the stem is still the red silk thread, twisting into the painted stem (scene 18)."""
         g=k*self.G; O=np.array([x,y],float); U=None
         if suck: H=(np.array(suck[:2],float)-O)/scale; dm=max(1.,np.hypot(*(self.stem-H).T).max()); U=lambda p,j=0.:np.clip((suck[2]*1.45-np.hypot(*(p-H).T)/dm-j)/.38,0,1)
         for l in(0,1):
@@ -208,6 +211,9 @@ class Vine:
                         if len(p)<2: continue
                     L.append((O+p*scale,w*scale*1.45,r['v']))
                 _ribbons(self.S,A+f'stem_{t}.png',L,1.,z,opacity,tint)
+        if red>0 and U is None:
+            n=min(len(self.stem),int(min(g,red)/6)+1)
+            if n>2: p=self.stem[:n]; u=np.arange(n)*6./red; w=self.rib[0]['w'].max()*np.clip((1.-u)/.45,0,1)**.7*1.12*np.clip((g-np.arange(n)*6.)/40.,.3,1); _ribbons(self.S,_P(self.S)['soft'],[(O+p*scale,w*scale*1.9,0.)],1.,z,.30*opacity,(.16,.05,.05),off=(2.2*scale,4.5*scale)); _ribbons(self.S,A+'silk.png',[(O+p*scale,w*scale*1.45,0.)],1.,z,opacity)
         if not len(self.arr): return self
         a=self.arr.copy(); f=np.clip((g-self.ig)/pop,0,1); m=f>0; a=a[m]; f=f[m]; ip=self.ip[m]; v=f-1; f=np.where(f<1,v*v*(2.9*v+1.9)+1,1.); f=np.maximum(f,.0)
         lift=np.ones(len(a)); rot=np.zeros(len(a))
@@ -219,19 +225,22 @@ class Vine:
         else:
             fly=lift>1.02; _inst(self.S,a[~fly],z,shadow,glint=glint,tint=tint,sat=sat); _inst(self.S,a[fly],z,max(shadow,.30),(2.5*scale,4*scale),7*scale,glint,tint,sat)
         return self
-def vine(S,path,k=1.,seed=1,width=460.,style='acanthus',x=0,y=0,scale=1.,z=0,glint=.55,shadow=0.,opacity=1.,suck=None,**build):
-    """Draw (and on first use lay out) a border vine along path at growth k 0..1. Returns the Vine: use v.perches, v.perch(i,x,y,scale), v.tip(k). build: clip, avoid, rooms, dense, leafs, stemw."""
-    P=_P(S); key=(tuple(map(tuple,np.round(np.asarray(path,float),1))),seed,width,style,repr(sorted(build.items())))
+def plan(S,path,seed=1,width=460.,style='acanthus',**build):
+    """lay a vine out without drawing it (V.perches, V.G). Kept in memory and on disk. S=None works too: no GPU needed."""
+    width=float(width); P=_P(S) if S is not None else dict(items=json.load(open(os.path.join(ROOT,A,'atlas.json')))['items'],vines={}); key=(tuple(map(tuple,np.round(np.asarray(path,float),1))),seed,width,style,repr(sorted(build.items())))
     if key not in P['vines']:
         import hashlib,pickle
-        src=open(__file__,'rb').read(); src=src[src.index(b'class Vine'):src.index(b'    def tip')]; h=hashlib.md5(repr(key).encode()+src+json.dumps(P['items'],sort_keys=True).encode()).hexdigest()[:16]; f=os.path.join(ROOT,A,'cache',h+'.pkl'); V=None
+        src=open(__file__,'rb').read(); src=src[src.index(b'class Vine'):src.index(b'    def tip')]; h=hashlib.md5(repr(key).encode()+src+json.dumps({a:(b['box'],b['base'],b['ang']) for a,b in P['items'].items()},sort_keys=True).encode()).hexdigest()[:16]; f=os.path.join(ROOT,A,'cache',h+'.pkl'); V=None
         if os.path.exists(f):
             try: V=Vine.__new__(Vine); V.__dict__.update(pickle.load(open(f,'rb'))); V.S=S; V.P=P
             except Exception: V=None
         if V is None:
-            V=Vine(S,path,width,seed,style,**build); os.makedirs(os.path.dirname(f),exist_ok=True); tmp=f+f'.{os.getpid()}'; pickle.dump({a:b for a,b in V.__dict__.items() if a not in('S','P')},open(tmp,'wb')); os.replace(tmp,f)
+            V=Vine(S,path,width,seed,style,_P0=P,**build); os.makedirs(os.path.dirname(f),exist_ok=True); tmp=f+f'.{os.getpid()}'; pickle.dump({a:b for a,b in V.__dict__.items() if a not in('S','P')},open(tmp,'wb')); os.replace(tmp,f)
         P['vines'][key]=V
-    return P['vines'][key].draw(k,x,y,scale,z,glint,shadow,opacity,suck)
+    return P['vines'][key]
+def vine(S,path,k=1.,seed=1,width=460.,style='acanthus',x=0,y=0,scale=1.,z=0,glint=.55,shadow=0.,opacity=1.,suck=None,red=0.,**build):
+    """Draw (and on first use lay out) a border vine along path at growth k 0..1. Returns the Vine: use v.perches, v.perch(i,x,y,scale), v.tip(k). build: clip, avoid, rooms, dense, leafs, stemw."""
+    return plan(S,path,seed,width,style,**build).draw(k,x,y,scale,z,glint,shadow,opacity,suck,red=red)
 # ---------------------------------------------------------------- the sheet
 CLIP=(-1650+92,-1080+92,1650-92,1240-104); INNER=(-960-30,-540-30,960+30,540+30)
 def loop_path(start='bottom',cw=True):
@@ -247,7 +256,7 @@ def frame(S,x=0,y=0,scale=1.,z=0,k=1.,glint=.4,opacity=1.):
         if u<=0: continue
         q=np.linspace(0,u,24)[:,None]; o=(e[i]+sg[i]*30)*(1-q)+(e[j]+sg[j]*30)*q; n=(e[i]+sg[i]*2)*(1-q)+(e[j]+sg[j]*2)*q; L=1920 if i%2==0 else 1080; v=np.linspace(0,u*L/1900.*.98,24)+(.0 if i%2==0 else .43); v=np.where(v>1,2-v,v)
         S.mesh(t,O+np.stack([o,n],1)*scale,uv=np.stack([np.stack([np.zeros(24),v],1),np.stack([np.ones(24),v],1)],1),z=z,opacity=opacity)
-def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sheet=True,framed=None,seed=4,t=0.,paper=.18,**fx):
+def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sheet=True,framed=None,red=0.,seed=4,t=0.,paper=.18,**fx):
     """The vellum page. (x,y) = centre of the picture frame. state: 'bare' | 'ivy' (act 1, leaves only) | 'full' (the great acanthus border of scene 18, grown to k).
     suck=(hx,hy,u) pulls the border off into a hole. Returns the Vine (or None). fx goes to the sheet sprite (tint, bright, shadow...)."""
     if sheet and paper is not None: S.post['paper']=paper     # the sheet brings its own grain; do not lay the house paper over it twice
@@ -255,9 +264,11 @@ def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sh
     fr=state!='bare' if framed is None else framed
     if fr: frame(S,x,y,scale,z,clamp(k*3.) if state=='full' else 1.,glint)
     if state=='bare': return None
-    st='acanthus' if state=='full' else 'ivy'
-    return vine(S,loop_path(),k,seed,520 if st=='acanthus' else 500,st,x,y,scale,z,glint,suck=suck,clip=CLIP,avoid=(INNER,),fill=True,rooms=2 if st=='acanthus' else 0)
-
+    st,pa,o=_border(state,seed); return vine(S,pa,k,style=st,x=x,y=y,scale=scale,z=z,glint=glint,suck=suck,red=red,**o)
+def _border(state,seed=4): st='acanthus' if state=='full' else 'ivy'; return st,loop_path(),dict(seed=seed,width=520. if st=='acanthus' else 500.,clip=CLIP,avoid=(INNER,),fill=True,rooms=2 if st=='acanthus' else 0)
+def page_plan(S=None,state='full',seed=4):
+    """the border's Vine without drawing it, for its perches"""
+    st,pa,o=_border(state,seed); return plan(S,pa,style=st,**o)
 # ---------------------------------------------------------------- holes in the page
 def _outline(x,y,r,tear,seed,slit=0.,ang=0.,n=None):
     n=n or int(clamp(r*1.1,120,840)); n=n//8*8; R0=np.random.default_rng(seed); a=np.linspace(0,2*np.pi,n+1); f=np.zeros(n+1)
@@ -389,3 +400,22 @@ def leaves(S,rows,z=0,shadow=.3,off=(4,8),blur=9,glint=.5,tint=(1,1,1),sat=1.):
     I=_P(S)['items']; o=[]
     for i,r in enumerate(rows): it=I[r[0]]; o.append(_row(it,r[1],r[2],math.radians(r[3]),r[4]/max(it['box'][2:]),bool(r[5]) if len(r)>5 else False,r[6] if len(r)>6 else 1.,1.,(i*.377)%1,1.))
     _inst(S,np.array(o,float).reshape(-1,14),z,shadow,off,blur,glint,tint,sat)
+
+# ---------------------------------------------------------------- for scene 09 and 17: light and wind
+_RAYS="""uniform vec2 c; uniform float r; uniform vec3 col; uniform float k;
+vec4 image(vec2 p){ vec2 d=p-c; float l=length(d)+1e-4; vec2 u=d/l; float t=T*.22; float n=vnoise3(vec3(u*2.6,t))*.45+vnoise3(vec3(u*7.,t*1.7+5.))*.33+vnoise3(vec3(u*17.,t*2.3+9.))*.22; float ws=smoothstep(.44,.80,n);
+ float f=exp(-max(l-r,0.)*(2.6-1.5*k))*smoothstep(r*.90,r*1.03,l); float core=exp(-max(l-r,0.)*6./(.4+r)); vec3 q=col*(ws*f*.62+core*.16*smoothstep(r*.9,r,l)+.10*ws*smoothstep(r,r*.6,l))*k; return vec4(q,1.); }"""
+def rays(S,x,y,r,light=(.93,.89,1.),k=1.,z=0,res=.5):
+    """shafts of light standing up out of the hole. Smooth time: it comes from outside the page."""
+    a=S.project(x,y,z); b=S.project(x+r,y,z); S.shader(_RAYS,dict(c=(a[0]/540.,-a[1]/540.),r=max(.01,math.hypot(b[0]-a[0],b[1]-a[1])/540.),col=tuple(np.minimum(light,1.)),k=k),blend='add',res=res)
+def buckle(S,g,x=0,y=0,k=1.,t=0.,r=300.,wind=0.):
+    """Draw a kept group (a whole rendered page) so that the skin buckles towards (x,y) and shivers. with S.group(keep=True) as g: page(...); hole(...)   then   buckle(S,g,hx,hy,k,t,r). wind lifts it in slow waves (scene 17)."""
+    nx,ny=97,55; X,Y=np.meshgrid(np.linspace(-960,960,nx),np.linspace(-540,540,ny)); u=np.stack([(X+960)/1920,(540-Y)/1080],-1); dx,dy=X-x,Y-y; d=np.hypot(dx,dy)+1e-3; a=np.arctan2(dy,dx); e=np.exp(-np.maximum(d-r,0)/(420+300*k)); q=np.clip((d-r*.92)/(r*.35+20),0,1); e=e*q*q*(3-2*q)
+    fold=np.sin(a*9+1.3)*.6+np.sin(a*17+t*1.1)*.4; h=k*e*(fold*20+np.sin(d*.021-t*7.)*9)+wind*(np.sin(X*.0042+Y*.0026-t*1.5)*13+np.sin(X*.0093-t*2.3)*4); gy,gx=np.gradient(h,20.,20.); pull=k*e*16; edge=np.clip(np.minimum(960-np.abs(X),540-np.abs(Y))/90,0,1); px=X-(dx/d*pull+gx*26)*edge; py=Y-(dy/d*pull+gy*26)*edge
+    S.mesh(g['tex'] if isinstance(g,dict) else g,np.stack([px,py],-1),shade=np.clip(1-(gx*.62+gy*.78)*.42,.55,1.3),uv=u,screen=True)
+
+__all__=['PAGE','FRAME','PAGE_DY','CLIP','INNER','page','frame','loop_path','vine','Vine','plan','page_plan','hole','hole_mask','punched','dimple','seam','seam_points','thread','leaves','names','rays','buckle','resample']
+import sys as _s,types as _t
+class _M(_t.ModuleType):          # `from kit import *` can hand you this module under the name page: let it be called all the same
+    def __call__(self,*a,**k): return page(*a,**k)
+_s.modules[__name__].__class__=_M

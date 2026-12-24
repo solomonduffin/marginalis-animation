@@ -38,3 +38,46 @@
 {"at": "19:46:00", "label": "blender s16 look", "wait": 83.1, "run": 11.8}
 {"at": "19:46:02", "label": "blender s01 still", "wait": 56.6, "run": 1.7}
 {"at": "19:46:09", "label": "s02_step frames", "wait": 12.7, "run": 7.1}
+{"at": "19:46:24", "label": "blender s16 look", "wait": 7.7, "run": 14.4}
+{"at": "19:46:31", "label": "blender s01 still", "wait": 3.2, "run": 7.6}
+{"at": "19:46:43", "label": "s02 frames", "wait": 7.6, "run": 11.4}
+{"at": "19:46:59", "label": "blender s16 look", "wait": 17.9, "run": 16.4}
+{"at": "19:47:22", "label": "s03 frames", "wait": 27.6, "run": 21.9}
+{"at": "19:47:46", "label": "blender s16 look", "wait": 20.5, "run": 24.4}
+{"at": "19:47:54", "label": "s13sky frames", "wait": 27.7, "run": 8.5}
+{"at": "19:48:03", "label": "blender s01 still", "wait": 27.5, "run": 8.2}
+{"at": "19:48:18", "label": "blender s16 look", "wait": 12.0, "run": 15.3}
+{"at": "19:48:29", "label": "s02 frames", "wait": 26.3, "run": 11.2}
+{"at": "19:48:47", "label": "s16t frames", "wait": 30.9, "run": 7.4}
+{"at": "19:48:53", "label": "s02_walk frames", "wait": 11.2, "run": 6.2}
+{"at": "19:49:02", "label": "blender s01 still", "wait": 15.0, "run": 8.4}
+{"at": "19:50:16", "label": "t_page frames", "wait": 13.3, "run": 73.9}
+{"at": "19:50:19", "label": "s13ang frames", "wait": 63.8, "run": 3.0}
+{"at": "19:51:48", "label": "blender s01 rough", "wait": 54.7, "run": 89.2}
+{"at": "19:52:29", "label": "s02_sheep frames", "wait": 88.2, "run": 10.3}
+{"at": "19:53:05", "label": "s13 frames", "wait": 55.1, "run": 20.4}
+{"at": "19:53:12", "label": "blender s16 look", "wait": 37.4, "run": 6.7}
+{"at": "19:53:37", "label": "t_page frames", "wait": 43.2, "run": 25.4}
+{"at": "19:53:43", "label": "s01 page texture", "wait": 55.7, "run": 5.5}
+{"at": "19:53:57", "label": "s04 frames", "wait": 49.8, "run": 14.1}
+{"at": "19:54:03", "label": "s02 frames", "wait": 52.0, "run": 5.7}
+{"at": "19:54:15", "label": "s03pose frames", "wait": 46.7, "run": 12.5}
+{"at": "19:54:47", "label": "blender s16 look", "wait": 51.1, "run": 31.4}
+{"at": "19:54:54", "label": "blender s15 still", "wait": 72.2, "run": 6.6}
+{"at": "19:55:15", "label": "s13 frames", "wait": 53.1, "run": 21.7}
+{"at": "19:55:32", "label": "s02_theft frames", "wait": 57.8, "run": 16.6}
+{"at": "19:56:00", "label": "s09 frames", "wait": 67.3, "run": 27.9}
+{"at": "19:56:29", "label": "s04 frames", "wait": 87.6, "run": 29.1}
+{"at": "19:57:17", "label": "blender s01 rough", "wait": 116.8, "run": 47.3}
+{"at": "19:58:09", "label": "blender s16 look", "wait": 136.2, "run": 52.4}
+{"at": "19:58:12", "label": "s03pose frames", "wait": 187.3, "run": 3.2}
+{"at": "19:58:18", "label": "blender s15 still", "wait": 178.8, "run": 6.1}
+{"at": "19:58:42", "label": "s13 frames", "wait": 170.1, "run": 16.3}
+{"at": "19:59:07", "label": "page sprigs", "wait": 173.1, "run": 24.6}
+{"at": "19:59:10", "label": "s01 frames", "wait": 105.2, "run": 3.5}
+{"at": "19:59:25", "label": "s04 frames", "wait": 76.5, "run": 14.7}
+{"at": "20:00:53", "label": "blender s16 look", "wait": 61.6, "run": 48.5}
+{"at": "20:01:57", "label": "t_page frames", "wait": 112.2, "run": 56.6}
+{"at": "20:02:25", "label": "s02_first10 final", "wait": 162.6, "run": 28.5}
+{"at": "20:02:33", "label": "blender s15 still", "wait": 188.8, "run": 7.2}
+{"at": "20:04:01", "label": "s13 preview", "wait": 183.6, "run": 88.1}

@@ -71,13 +71,13 @@ leather=Mat('cover'); c=leather.tex('cover.jpg'); h=leather.tex('cover_h.png',Tr
 mr=leather.n('MapRange',**{'_To_Min':.40,'_To_Max':.30}); leather.l(m.outputs[0],mr.inputs[0]); ns=leather.n('TexNoise',_Scale=38.,_Detail=6.); ad=leather.n('Math',operation='MULTIPLY_ADD'); ad.inputs[1].default_value=.22; leather.l(ns.outputs[0],ad.inputs[0]); leather.l(mr.outputs[0],ad.inputs[2]); sb=leather.n('Math',operation='SUBTRACT',_1=.08); leather.l(ad.outputs[0],sb.inputs[0]); leather.l(sb.outputs[0],leather.b.inputs['Roughness'])
 gr=leather.n('TexVoronoi',_Scale=420.); b0=leather.bump(gr.outputs[0],.10,.0006); leather.bump(h.outputs[0],1.,.022,b0); leather.set(Specular_IOR_Level=.55)
 spine=Mat('spine'); c=spine.tex('spine.jpg'); h=spine.tex('spine_h.png',True); spine.l(c.outputs[0],spine.b.inputs['Base Color']); spine.bump(h.outputs[0],1.,.02); spine.set(Roughness=.42)
-plain=Mat('leatherplain').set(Base_Color=(.085,.022,.010,1),Roughness=.45); n=plain.n('TexNoise',_Scale=60.,_Detail=8.); plain.bump(n.outputs[0],.35,.004)
+plain=Mat('leatherplain').set(Base_Color=(.050,.015,.008,1),Roughness=.45); n=plain.n('TexNoise',_Scale=60.,_Detail=8.); plain.bump(n.outputs[0],.35,.004)
 inside=Mat('inside'); c=inside.tex('inside.jpg'); inside.l(c.outputs[0],inside.b.inputs['Base Color']); inside.set(Roughness=.7); n=inside.n('TexNoise',_Scale=25.,_Detail=6.); inside.bump(n.outputs[0],.2,.004)
 def metal(name,col,ro,scr=.25):
     M=Mat(name).set(Base_Color=(*col,1),Metallic=1.,Roughness=ro); n=M.n('TexNoise',_Scale=9.,_Detail=9.,_Roughness=.7); r=M.n('ValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.66; r.color_ramp.elements[0].color=(*(x*.30 for x in col),1); r.color_ramp.elements[1].color=(*col,1); M.l(n.outputs[0],r.inputs[0]); M.l(r.outputs[0],M.b.inputs['Base Color'])
     q=M.n('Math',operation='MULTIPLY_ADD',_1=-.30,_2=ro+.20); M.l(n.outputs[0],q.inputs[0]); M.l(q.outputs[0],M.b.inputs['Roughness']); n2=M.n('TexNoise',_Scale=70.,_Detail=3.); M.bump(n2.outputs[0],scr,.0016); return M
 brass=metal('brass',(.70,.45,.16),.27); pewter=metal('pewter',(.32,.31,.29),.34)
-strap=Mat('strap'); c=strap.tex('strap.jpg'); strap.l(c.outputs[0],strap.b.inputs['Base Color']); strap.bump(c.outputs[0],.6,.008); strap.set(Roughness=.36); tc=strap.n('TexCoord'); sx=strap.n('SeparateXYZ'); strap.l(tc.outputs['UV'],sx.inputs[0]); lt=strap.n('Math',operation='LESS_THAN',_1=.855); strap.l(sx.outputs[0],lt.inputs[0]); strap.l(lt.outputs[0],strap.b.inputs['Metallic'])
+strap=Mat('strap'); c=strap.tex('strap.jpg'); strap.bump(c.outputs[0],.6,.008); strap.set(Roughness=.36); tc=strap.n('TexCoord'); sx=strap.n('SeparateXYZ'); strap.l(tc.outputs['UV'],sx.inputs[0]); lt=strap.n('Math',operation='LESS_THAN',_1=.855); strap.l(sx.outputs[0],lt.inputs[0]); strap.l(lt.outputs[0],strap.b.inputs['Metallic']); mxs=strap.n('MixRGB'); mxs.inputs[1].default_value=(.10,.025,.010,1); strap.l(lt.outputs[0],mxs.inputs[0]); hs=strap.n('HueSaturation',_Saturation=1.15,_Value=1.7); strap.l(c.outputs[0],hs.inputs['Color']); strap.l(hs.outputs[0],mxs.inputs[2]); strap.l(mxs.outputs[0],strap.b.inputs['Base Color'])
 edge=Mat('edge'); c=edge.tex('edge.jpg'); hs=edge.n('HueSaturation',_Saturation=.80,_Value=1.05); edge.l(c.outputs[0],hs.inputs['Color']); edge.l(hs.outputs[0],edge.b.inputs['Base Color']); edge.bump(c.outputs[0],1.,.016); edge.set(Roughness=.72)
 def paper(name,front,back,hero=False):
     """two-sided vellum that lets a little candle through"""
@@ -91,8 +91,8 @@ def paper(name,front,back,hero=False):
         sp=M.n('SeparateXYZ'); M.l(tc.outputs['UV'],sp.inputs[0]); inv=M.n('Math',operation='SUBTRACT',_0=1.); M.l(g.outputs['Backfacing'],inv.inputs[1]); cb=M.n('CombineXYZ',_2=1.) if False else M.n('CombineColor'); mu=M.n('Math',operation='MULTIPLY'); mv=M.n('Math',operation='MULTIPLY'); M.l(sp.outputs[0],mu.inputs[0]); M.l(inv.outputs[0],mu.inputs[1]); M.l(sp.outputs[1],mv.inputs[0]); M.l(inv.outputs[0],mv.inputs[1]); M.l(mu.outputs[0],cb.inputs[0]); M.l(mv.outputs[0],cb.inputs[1]); M.l(inv.outputs[0],cb.inputs[2]); ao=M.n('OutputAOV'); ao.aov_name='page'; M.l(cb.outputs[0],ao.inputs['Color'])
     return M
 wood=Mat('wood'); c=wood.tex('wood.jpg',ext='REPEAT'); hs=wood.n('HueSaturation',_Saturation=.72,_Value=.62); wood.l(c.outputs[0],hs.inputs['Color']); wood.l(hs.outputs[0],wood.b.inputs['Base Color']); wood.bump(c.outputs[0],.75,.012); inv=wood.n('Math',operation='MULTIPLY_ADD',_1=-.25,_2=.56); wood.l(c.outputs[0],inv.inputs[0]); wood.l(inv.outputs[0],wood.b.inputs['Roughness'])
-wall=Mat('wall').set(Base_Color=(.115,.095,.075,1),Roughness=.9); n=wall.n('TexNoise',_Scale=2.2,_Detail=12.,_Roughness=.62); r=wall.n('ValToRGB'); r.color_ramp.elements[0].color=(.055,.045,.036,1); r.color_ramp.elements[1].color=(.17,.14,.11,1); r.color_ramp.elements[0].position=.3; r.color_ramp.elements[1].position=.72; wall.l(n.outputs[0],r.inputs[0]); wall.l(r.outputs[0],wall.b.inputs['Base Color']); wall.bump(n.outputs[0],.6,.05)
-wax=Mat('wax').set(Base_Color=(.86,.72,.46,1),Roughness=.38,Subsurface_Weight=.85,Subsurface_Radius=(1.,.42,.14),Subsurface_Scale=.05); n=wax.n('TexNoise',_Scale=16.,_Detail=5.); wax.bump(n.outputs[0],.2,.006)
+wall=Mat('wall').set(Base_Color=(.115,.095,.075,1),Roughness=.9); n=wall.n('TexNoise',_Scale=2.2,_Detail=12.,_Roughness=.62); r=wall.n('ValToRGB'); r.color_ramp.elements[0].color=(.026,.021,.017,1); r.color_ramp.elements[1].color=(.105,.086,.066,1); r.color_ramp.elements[0].position=.3; r.color_ramp.elements[1].position=.72; wall.l(n.outputs[0],r.inputs[0]); wall.l(r.outputs[0],wall.b.inputs['Base Color']); wall.bump(n.outputs[0],.6,.05)
+wax=Mat('wax').set(Base_Color=(.86,.72,.46,1),Roughness=.38,Subsurface_Weight=.45,Subsurface_Radius=(1.,.72,.45),Subsurface_Scale=.022); n=wax.n('TexNoise',_Scale=16.,_Detail=5.); wax.bump(n.outputs[0],.2,.006); g=wax.n('NewGeometry'); sx=wax.n('SeparateXYZ'); wax.l(g.outputs['Position'],sx.inputs[0]); WT=wax.n('Math',operation='MULTIPLY_ADD',_1=9.,_2=0.); wax.l(sx.outputs[2],WT.inputs[0]); ex=wax.n('Math',operation='EXPONENT'); wax.l(WT.outputs[0],ex.inputs[0]); ws=wax.n('Math',operation='MULTIPLY',_1=.55); wax.l(ex.outputs[0],ws.inputs[0]); wax.b.inputs['Emission Color'].default_value=(1.,.50,.17,1); wax.l(ws.outputs[0],wax.b.inputs['Emission Strength'])
 black=Mat('black').set(Base_Color=(.012,.010,.009,1),Roughness=.26); n=black.n('TexNoise',_Scale=30.,_Detail=5.); black.bump(n.outputs[0],.25,.003)
 ink=Mat('ink').set(Base_Color=(.004,.004,.006,1),Roughness=.05)
 clay=Mat('clay').set(Base_Color=(.34,.085,.025,1),Roughness=.30,Coat_Weight=.35,Coat_Roughness=.12); n=clay.n('TexNoise',_Scale=11.,_Detail=7.); r=clay.n('ValToRGB'); r.color_ramp.elements[0].color=(.13,.030,.010,1); r.color_ramp.elements[1].color=(.42,.12,.035,1); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[1].position=.6; clay.l(n.outputs[0],r.inputs[0]); clay.l(r.outputs[0],clay.b.inputs['Base Color']); clay.bump(n.outputs[0],.2,.006)
@@ -108,7 +108,7 @@ quillm=Mat('quill').set(Base_Color=(.62,.50,.32,1),Roughness=.3,Subsurface_Weigh
 PSI=math.radians(31); ca,sa=math.cos(PSI),math.sin(PSI); PV=(.55,.0)
 def tb(x,y,z=0.): """table space (x right, y away, as the first camera sees it) -> book space"""; return (PV[0]+x*ca-y*sa,PV[1]+x*sa+y*ca,z)
 def plane(name,cs,mat,uv): return mesh(name,cs,[(0,1,2,3)],mat,uv,smooth=False)
-X0,X1,Y0,Y1=-5.,5.,-1.62,2.35; U=3.1
+X0,X1,Y0,Y1=-5.,5.,-1.36,2.35; U=3.1
 plane('table',[tb(X0,Y0),tb(X1,Y0),tb(X1,Y1),tb(X0,Y1)],wood,[(X0/U,Y0/U+.07),(X1/U,Y0/U+.07),(X1/U,Y1/U+.07),(X0/U,Y1/U+.07)])
 plane('table_front',[tb(X0,Y0,-.22),tb(X1,Y0,-.22),tb(X1,Y0,0),tb(X0,Y0,0)],wood,[(X0/U,.30),(X1/U,.30),(X1/U,.30+.22/U),(X0/U,.30+.22/U)])
 plane('wall',[tb(X0*2,Y1+.35,-2),tb(X1*2,Y1+.35,-2),tb(X1*2,Y1+.35,7),tb(X0*2,Y1+.35,7)],wall,[(0,0),(1,0),(1,1),(0,1)])
@@ -127,23 +127,28 @@ def plates(par,top,mat=leather):
     for x,y,r in((118,125,47),(2198,140,45),(118,1455,47),(2198,1440,45),(1168,788,43)):
         r3=r/q*BW; prof=[(r3*1.12,0),(r3*1.0,r3*.10),(r3*.98,r3*.35),(r3*.80,r3*.68),(r3*.45,r3*.90),(r3*.16,r3*.97),(r3*.10,r3*.80),(0,r3*.78)]; k=lathe('boss',prof,brass,(x/dim[0]*BW,(.5-y/dim[1])*BH,BT+.001),48); ob.append(k)
     return ob
-def curve_leaf(e,zr,seed=0,nx=56,ny=22,delta=TMAX-math.pi,lay=0.,W=PW,cock=1.):
+def curve_leaf(e,zr,seed=0,nx=56,ny=22,delta=TMAX-math.pi+.026,lay=0.,W=PW,cock=1.):
     """leaf from per-point progress e(ny,nx): 0 lies right on the block, 1 lies left on the open board"""
-    s=np.linspace(0,W,nx); ds=s[1]; y=np.linspace(-.5,.5,ny)[:,None]; pr_=.42*np.exp(-s/.055); pl=np.pi-.62*np.exp(-s/.075)+delta*(1-np.exp(-s/.10)); phi=pr_+(pl-pr_)*e
+    s=np.linspace(0,W,nx); ds=s[1]; y=np.linspace(-.5,.5,ny)[:,None]; pr_=1.05*np.exp(-s/.036); pl=np.pi-1.30*np.exp(-s/.046)+delta*(1-np.exp(-s/.10)); phi=pr_+(pl-pr_)*e
     mid=np.sin(np.pi*np.clip(e,0,1)); phi=phi+mid*(.10*np.sin(s*4.2+y*2.6+seed)+.05*np.sin(s*9+seed*2-y*3.))
     x=np.cumsum(np.cos(phi),1)*ds; z=np.cumsum(np.sin(phi),1)*ds; x-=x[:,:1]; z-=z[:,:1]; P=np.stack([x+.004,np.broadcast_to(y,x.shape)*(1+0*x),z+H-.030+zr*(1-e)+lay*e],-1)
-    fl=(1-mid)*cock; ed=np.clip((s/W-.86)/.14,0,1)**2; P[...,2]+=fl*(.010*ed*np.sin(y*7+seed*1.7)+.0022*np.sin(s*7+seed)*np.sin(y*9+seed*.6)*np.clip(s/.2,0,1)); return P
+    fl=(1-mid)*cock; ed=np.clip((s/W-.86)/.14,0,1)**2; P[...,2]+=fl*(.008*ed*np.sin(y*7+1.2)+.0020*np.sin(s*7+.4)*np.sin(y*9+.8)*np.clip(s/.2,0,1)); return P
 def prog_leaf(tau,seed,L=.40):
     s=np.linspace(0,1,56)[None]; y=np.linspace(-1,1,22)[:,None]; lead=L*(1-s**1.15)+.07*(1+y*(1 if seed%2 else -1)); u=np.clip(tau*(1+L+.14)-lead,0,1); return u*u*u*(u*(u*6-15)+10)
 uvL=np.stack(np.meshgrid(np.linspace(0,1,56),np.linspace(0,1,22)),-1)
-back=board('back',[leather]); 
+back=board('back',[leather]); back.location=(HX,0,0)
 front=board('front',[leather]); 
-hinge=bpy.data.objects.new('hinge',None); S.collection.objects.link(hinge); hinge.location=(HX,0,H+.004); front.parent=hinge; front.location=(0,0,0)
-for k in plates(front,1): k.parent=hinge
-pdn=grid('pastedown',np.stack([*np.meshgrid(np.linspace(.008,BW-.012,30),np.linspace(-BH/2+.010,BH/2-.010,20)),np.full((20,30),-.0012)],-1),inside,flip=True); pdn.parent=hinge
+hinge=bpy.data.objects.new('hinge',None); S.collection.objects.link(hinge); hinge.location=(HX,0,HZ); front.parent=hinge; front.location=(0,0,HO)
+for k in plates(front,1): k.parent=hinge; k.location=(0,0,HO)
+pdn=grid('pastedown',np.stack([*np.meshgrid(np.linspace(.008,BW-.012,30),np.linspace(-BH/2+.010,BH/2-.010,20)),np.full((20,30),-.0012)],-1),inside,flip=True); pdn.parent=hinge; pdn.location=(0,0,HO)
 # spine: a swell of leather over four raised bands
-ny,nx=160,40; yy=np.linspace(-BH/2+.004,BH/2-.004,ny)[:,None]; th=np.linspace(-math.pi/2,math.pi/2,nx)[None]; band=sum(np.exp(-((yy-c)/.026)**2) for c in(-.36,-.12,.12,.36)); r=.062+.014*band; zc=(H+BT)/2; grid('spine',np.stack([HX+.010-np.maximum(np.cos(th),0)**.75*r,np.broadcast_to(yy,(ny,nx)),np.broadcast_to(zc+np.sin(th)*(H+BT-.004)/2,(ny,nx))],-1),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1))
-tube('joint',[(HX+.004,-BH/2+.004,H+.006),(HX+.004,0,H+.006),(HX+.004,BH/2-.004,H+.006)],.019,plain,16)
+ny,nx=160,40; yy=np.linspace(-BH/2+.004,BH/2-.004,ny)[:,None]; th=np.linspace(-math.pi/2,math.pi/2,nx)[None]; band=sum(np.exp(-((yy-c)/.026)**2) for c in(-.36,-.12,.12,.36)); zc=(H+BT)/2
+def spinev(op):
+    """the leather back folds down when the board falls open"""
+    top=mix(H+BT-.002,H-.036,op); r=(.062+.020*op+.014*band); w=np.clip(np.cos(th),0,1)**.75; zz=.002+(np.sin(th)*.5+.5)*(top-.002); xx=HX+.010-w*r-.012*op*np.exp(-((th-1.1)/.4)**2); return np.stack([xx,np.broadcast_to(yy,(ny,nx)),np.broadcast_to(zz,(ny,nx))],-1)
+spineo=grid('spine',spinev(0),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1)); caps=[]
+def capv(op,j): P=spinev(op)[j]; yc=P[0,1]+(.003 if j==0 else -.003); return np.vstack([np.c_[P[:,0],np.full(nx,yc),P[:,2]],[(.012,yc,min(P[-1,2],H-.03)),(.012,yc,.03)]])
+for j in(0,ny-1): caps.append((mesh('cap',capv(0,j),[tuple(range(nx+2))],plain,smooth=False),j)); sg=-1 if j==0 else 1; tube('headband',[(HX-.02,sg*.512,BT+.03),(HX-.030,sg*.515,zc),(HX-.02,sg*.512,H-.05)],.012,silk,10)
 # page block sides, with real wandering edges
 def side(name,A,B,n,uv0=0.,uv1=1.,hollow=0.):
     rz,cx=70,260; z=np.linspace(BT-.002,H-.001,rz); u=np.linspace(0,1,cx); A,B=np.array(A,float),np.array(B,float); q=A+(B-A)*u[:,None]; R=np.random.default_rng(len(name)); lay=np.cumsum(R.normal(0,1,(rz,)))*.0; k=R.normal(0,1,(rz,9)); wob=sum(k[:,i:i+1]*np.cos(np.pi*i*u)[None] for i in range(9))/3.; wob=.0030*wob+.0035*R.normal(0,1,(rz,1)); dep=-hollow*np.sin(np.pi*(z-BT)/(H-BT))[:,None]
@@ -162,14 +167,14 @@ hero=[i for i,l in enumerate(LV) if l[0] is None][0]
 # clasps
 SL=.405; SWD=.108; ns_=44
 def strapmesh(e,sgn=1):
-    s=np.linspace(0,SL,ns_); ds=s[1]; up=H+BT-.02; pc=np.where(s<up-.012,math.pi/2+.02,math.pi); pc=np.interp(s,[0,.01,up-.030,up+.012,SL],[math.pi/2-.45,math.pi/2,math.pi/2,math.pi,math.pi+.02]); po=np.interp(s,[0,.03,.16,SL],[-.55,-.35,-.02,0.]); cl_=math.sin(math.pi*min(max(e,0),1)); phi=pc+(po-pc)*np.clip(e+.10*cl_*(s/SL-.5),0,1.); x=np.cumsum(np.cos(phi))*ds; z=np.cumsum(np.sin(phi))*ds; x=np.r_[0,x[:-1]]; z=np.r_[0,z[:-1]]; P=np.zeros((9,ns_,3)); w=np.linspace(-.5,.5,9)*SWD; P[...,0]=BW-.004+x; P[...,1]=w[:,None]; P[...,2]=np.maximum(.026+z,.0045); return P
+    s=np.linspace(0,SL,ns_); ds=s[1]; up=H+BT-.02; pc=np.where(s<up-.012,math.pi/2+.02,math.pi); pc=np.interp(s,[0,.01,up-.030,up+.012,SL],[math.pi/2-.45,math.pi/2,math.pi/2,math.pi,math.pi+.02]); po=np.interp(s,[0,.03,.16,SL],[-.55,-.35,-.02,0.]); cl_=math.sin(math.pi*min(max(e,0),1)); phi=pc+(po-pc)*np.clip(e+.10*cl_*(s/SL-.5),0,1.); x=np.cumsum(np.cos(phi))*ds; z=np.cumsum(np.sin(phi))*ds; x=np.r_[0,x[:-1]]; z=np.r_[0,z[:-1]]; P=np.zeros((9,ns_,3)); w=np.linspace(-.5,.5,9)*SWD; P[...,0]=BW+HX-.004+x; P[...,1]=w[:,None]; P[...,2]=np.maximum(.026+z,.0045); return P
 straps=[]
 for cy in(.27,.73):
     ob=grid('strap',strapmesh(0),strap,uv=np.stack(np.meshgrid(np.linspace(1,0,ns_),np.linspace(0,1,9)),-1)); ob.location=(0,(.5-cy)*BH,0); so=ob.modifiers.new('s','SOLIDIFY'); so.thickness=.007; so.offset=0; bv=ob.modifiers.new('b','BEVEL'); bv.width=.0016; bv.segments=2; straps.append(ob)
 # ------------------------------------------------------------ candle
 cx,cy=CANDLE
 lathe('stick',[(0,.0),(.20,.0),(.205,.012),(.19,.024),(.13,.034),(.085,.048),(.052,.075),(.036,.10),(.034,.118),(.058,.136),(.060,.150),(.036,.168),(.028,.19),(.026,.215),(.040,.235),(.075,.246),(.118,.252),(.128,.262),(.126,.270),(.112,.266),(.062,.262),(.052,.275),(.050,.33),(.056,.345),(.055,.352),(.044,.350),(.043,.30)],brass,(cx,cy,0),128)
-CH=PT.s01(0)['candle_h'] if not LATE else PT.s19(12.)['candle_h']; z0=.30; ztop=.40+CH
+CH=PT.s01(0)['candle_h'] if not LATE else PT.s19(12.)['candle_h']; z0=.30; ztop=.40+CH; WT.inputs[2].default_value=-9.*ztop
 def drip(R,Z,th):
     R=R.copy(); Z=Z.copy(); G=np.random.default_rng(5 if not LATE else 9); top=ztop-Z
     for i in range(11 if not LATE else 16):
@@ -192,16 +197,16 @@ ld=bpy.data.lights.new('candle','POINT'); ld.color=(1.,.545,.215); ld.shadow_sof
 # a breath of cool room light, so that the shadows are air and not holes
 def area(name,loc,to,size,e,col):
     d=bpy.data.lights.new(name,'AREA'); d.energy=e; d.color=col; d.size=size; q=bpy.data.objects.new(name,d); q.location=loc; import mathutils; q.rotation_euler=(mathutils.Vector(to)-mathutils.Vector(loc)).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(q); q.visible_camera=False; return q
-area('fill',tb(3.2,-2.6,3.4),tb(0,0,0),2.6,3.0,(.55,.70,1.)); area('wallfill',tb(3.6,.9,2.6),tb(1.7,2.7,1.0),1.6,2.2,(.80,.78,.72))
+FL=[(area('fill',tb(-3.0,-3.2,2.2),tb(.1,-.3,.1),1.8,1.,(1.,.82,.62)),44.),(area('cool',tb(3.6,-2.2,3.2),tb(.3,0,0),2.4,1.,(.55,.70,1.)),9.),(area('wallfill',tb(3.4,.9,2.4),tb(1.9,2.7,.9),1.4,1.,(.90,.80,.66)),8.)]
 W_=bpy.data.worlds.new('w'); S.world=W_; W_.use_nodes=True; W_.node_tree.nodes['Background'].inputs[0].default_value=(.0016,.0019,.0026,1)
 # ------------------------------------------------------------ quiet objects
 def inkpot(x,y):
     p=tb(x,y); lathe('pot',[(0,0),(.082,0),(.088,.008),(.080,.020),(.074,.035),(.078,.06),(.080,.09),(.072,.115),(.060,.125),(.062,.133),(.098,.137),(.106,.142),(.104,.149),(.060,.150),(.040,.148),(.036,.140),(.035,.10),(0,.10)],black,p,120,lambda R,Z,th:(np.where((R>.085)&(Z>.13),R*(1+.055*np.abs(np.sin(th*7))**.6-.03),R),Z)); lathe('ink',[(0,.112),(.036,.112)],ink,p,40,None,2)
-def quill(A,B,arch=.05,L=1.,seed=1):
+def quill(A,B,arch=.05,L=1.,seed=1,face=(0,0,1.)):
     """a goose feather: shaft, and some 700 separate barbs that part here and there"""
-    A,B=np.array(A,float),np.array(B,float); D=B-A; Ln=np.linalg.norm(D); D/=Ln; Sd=np.cross(D,(0,0,1.)); Sd/=np.linalg.norm(Sd); Up=np.cross(Sd,D); n=60; u=np.linspace(0,1,n); C=A+D*(u*Ln)[:,None]+Up*(arch*np.sin(np.pi*u*.9))[:,None]+Sd*(.05*u**2)[:,None]; tube('shaft',C,.0085*(1-.80*u)+.0012,quillm,10); R=np.random.default_rng(seed); V=[];F=[]
+    A,B=np.array(A,float),np.array(B,float); D=B-A; Ln=np.linalg.norm(D); D/=Ln; Sd=np.cross(D,face); Sd/=np.linalg.norm(Sd); Up=np.cross(Sd,D); n=60; u=np.linspace(0,1,n); C=A+D*(u*Ln)[:,None]+Up*(arch*np.sin(np.pi*u*.9))[:,None]+Sd*(.05*u**2)[:,None]; tube('shaft',C,.0085*(1-.80*u)+.0012,quillm,10); R=np.random.default_rng(seed); V=[];F=[]
     tipn=C[:1]+D*0; nb=430
-    for sg,wd in((1,.088),(-1,.045)):
+    for sg,wd in((1,.092),(-1,.052)):
         gaps=R.uniform(.35,.95,5); 
         for i in range(nb):
             v=.27+.73*i/nb; k=v*(n-1); i0=min(int(k),n-2); c=C[i0]+(C[i0+1]-C[i0])*(k-i0); T=C[i0+1]-C[i0]; T/=np.linalg.norm(T); w=wd*min(1,(v-.27)/.10)**.6*(1-max(0,(v-.80)/.20)**2.2)*1.0+.004; an=math.radians(38-14*v); 
@@ -210,9 +215,9 @@ def quill(A,B,arch=.05,L=1.,seed=1):
             for j in range(m_): V+=[Pn[j]-T*hw[j],Pn[j]+T*hw[j]]
             F+=[(b+2*j,b+2*j+1,b+2*j+3,b+2*j+2) for j in range(m_-1)]
     mesh('barbs',V,F,feather)
-def snailshell(p,R0=.092,rot=.6):
-    """logarithmic spiral, with growth ridges"""
-    nt,ns=420,40; T=np.linspace(0,2*np.pi*4.3,nt); g=np.exp(-.185*(T[-1]-T)*1.02); th=np.linspace(0,2*np.pi,ns,endpoint=False)[None]; r=R0*g; c=r*1.0; tube_r=r*.66*(1+.022*np.sin(T*26)*(T>8)); X=(c[:,None]+tube_r[:,None]*np.cos(th)*1.02); Z=tube_r[:,None]*np.sin(th)*.98+(R0-r)[:,None]*.62; co,si=np.cos(T)[:,None],np.sin(T)[:,None]; P=np.stack([X*co,X*si,Z],-1); lean=math.radians(64); a,b=math.cos(lean),math.sin(lean); P=np.stack([P[...,0],P[...,1]*a-P[...,2]*b,P[...,1]*b+P[...,2]*a],-1); q,w=math.cos(rot),math.sin(rot); P=np.stack([P[...,0]*q-P[...,1]*w,P[...,0]*w+P[...,1]*q,P[...,2]],-1); P[...,2]-=P[...,2].min(); P+=np.array(p); uv=np.stack([np.broadcast_to(np.linspace(0,1,ns)[None],(nt,ns)),np.broadcast_to(T[:,None],(nt,ns))],-1); grid('snail',P,shellm,uv=uv,closed=True)
+def snailshell(p,R0=.092,rot=.6,lean=62):
+    """a garden snail: fast growing whorls that overlap, a low spire, growth ridges"""
+    nt,ns=520,48; T=np.linspace(0,2*np.pi*4.6,nt); g=np.exp(-.118*(T[-1]-T)); th=np.linspace(0,2*np.pi,ns,endpoint=False)[None]; r=R0*g; c=(r*.52)[:,None]; tr_=r*.56*(1+.010*np.sin(T*31)+.006*np.sin(T*77)); tr_=tr_*(1+.07*np.clip((T-T[-1]+.35)/.35,0,1)); X=c+tr_[:,None]*np.cos(th); Z=tr_[:,None]*np.sin(th)*1.06+(R0-r)[:,None]*.80; co,si=np.cos(T)[:,None],np.sin(T)[:,None]; P=np.stack([X*co,X*si,Z],-1); a,b=math.cos(math.radians(lean)),math.sin(math.radians(lean)); P=np.stack([P[...,0],P[...,1]*a-P[...,2]*b,P[...,1]*b+P[...,2]*a],-1); q,w=math.cos(rot),math.sin(rot); P=np.stack([P[...,0]*q-P[...,1]*w,P[...,0]*w+P[...,1]*q,P[...,2]],-1); P[...,2]-=P[...,2].min()+.002; P+=np.array(p); uv=np.stack([np.broadcast_to(np.linspace(0,1,ns)[None],(nt,ns)),np.broadcast_to(T[:,None],(nt,ns))],-1); grid('snail',P,shellm,uv=uv,closed=True)
 def spool(p,ax=.4,full=1.):
     a,b=math.cos(ax),math.sin(ax); Q=[(0,-.085),(.050,-.085),(.054,-.080),(.054,-.070),(.046,-.066),(.024,-.060),(.022,0),(.024,.060),(.046,.066),(.054,.070),(.054,.080),(.050,.085),(0,.085)]; ob=lathe('spool',Q,Mat('sp').set(Base_Color=(.23,.115,.045,1),Roughness=.5),(0,0,0),64,None,4); co=np.empty(len(ob.data.vertices)*3); ob.data.vertices.foreach_get('co',co); co=co.reshape(-1,3); tr=lambda c:np.stack([c[:,2]*a-c[:,1]*b,c[:,2]*b+c[:,1]*a,c[:,0]+.054],-1)+np.array(p); setv(ob,tr(co)); R=np.random.default_rng(2)
     n=int(46*full); t=np.linspace(0,n*2*np.pi,n*26); layer=.041*full+.0; z=.056*np.sin(t*.0285*(1+.0)) ; r=.028+layer*.36+.0035*np.sin(t*.031+1)+.0012*np.sin(t*.5); c=np.stack([r*np.cos(t),r*np.sin(t),z],-1); tube('wound',tr(c),.0030,silk,6); return tr(c)[-1]
@@ -223,16 +228,16 @@ def thread(P,mat=silk,r=.0026):
     tube('thread',np.vstack(q+[P[-1:]]),r,mat,7)
 def dish(x,y,mat,s=1.,seed=0):
     p=tb(x,y); lathe('dish',np.array([(0,.0),(.040,.0),(.046,.006),(.075,.022),(.096,.042),(.100,.050),(.095,.051),(.070,.032),(.035,.018),(0,.016)])*s,clay if seed else pewter,p,72); lathe('pig',np.array([(0,.030),(.03,.029),(.055,.031),(.078,.037)])*s,mat,p,60,lambda R,Z,th:(R*(1+.10*np.sin(th*3+seed)+.05*np.sin(th*7)),Z+.004*np.sin(th*4+seed)*R/.08),6)
-inkpot(-1.42,-.86); quill(tb(-1.60,-1.16,.010),tb(-.52,-.98,.060),.055); dish(-1.02,-.60,pig('lapis',(.015,.040,.30)),.95,0); dish(-1.74,-.50,pig('vermilion',(.62,.055,.018)),.85,1)
-snailshell(tb(1.33,-1.02),.095,.9)
-e=spool(tb(1.52,-.42),PSI+.5,1. if not LATE else .55); q=[e,np.array(tb(1.34,-.58,.02)),np.array(tb(1.12,-.72,.004)),np.array(tb(.98,-.92,.003)),np.array(tb(1.10,-1.16,.003)),np.array(tb(.86,-1.30,.003)),np.array(tb(.55,-1.20,.003)),np.array(tb(.42,-1.34,.003)),np.array(tb(.16,-1.30,.004))]
-thread(q); nd=np.array([tb(.16,-1.30,.006),tb(.04,-1.275,.006),tb(-.10,-1.235,.005)]); tube('needle',np.vstack([nd[0]+(nd[2]-nd[0])*u for u in np.linspace(0,1,14)]),[.0034]*2+list(np.linspace(.0036,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
+inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); dish(-1.10,-1.04,pig('vermilion',(.62,.050,.015)),.72,1)
+snailshell(tb(-.86,-.74),.088,.5)
+e=spool(tb(1.50,-.02),PSI+.35,1. if not LATE else .55); q=[e]+[np.array(tb(*v)) for v in((1.36,-.20,.03),(1.50,-.42,.004),(1.62,-.70,.003),(1.36,-.86,.003),(1.44,-1.10,.003),(1.18,-1.22,.003),(.86,-1.10,.003),(.60,-1.24,.004))]
+thread(q); nd=np.array([tb(.60,-1.24,.006),tb(.33,-1.17,.005)]); tube('needle',np.vstack([nd[0]+(nd[1]-nd[0])*u for u in np.linspace(0,1,14)]),[.0036]*2+list(np.linspace(.0038,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
 # ------------------------------------------------------------ camera and one frame
 cam=bpy.data.cameras.new('cam'); co_=bpy.data.objects.new('cam',cam); S.collection.objects.link(co_); S.camera=co_; cam.sensor_width=36; cam.clip_start=.01
 import mathutils
 def pose(P):
     c,r,u,b=eye(P); co_.matrix_world=mathutils.Matrix(((r[0],u[0],b[0],c[0]),(r[1],u[1],b[1],c[1]),(r[2],u[2],b[2],c[2]),(0,0,0,1))); cam.lens=P['lens']; cam.dof.use_dof=P['fstop']<20; cam.dof.aperture_fstop=P['fstop']*.030/ (1/ .30) if False else P['fstop']; cam.dof.focus_distance=P.get('focus',P['dist']*.94)
-    hinge.rotation_euler=(0,-P['theta'],0)
+    hinge.rotation_euler=(0,-P['theta'],0); op=sm(P['theta']/2.6); setv(spineo,spinev(op)); [setv(q,capv(op,j)) for q,j in caps]
     n=len(leaves)
     for i,ob in enumerate(leaves):
         E=P['leaves'][i] if i<len(P['leaves']) else 0.
@@ -240,7 +245,9 @@ def pose(P):
         else: e=prog_leaf(E,i)
         setv(ob,curve_leaf(e,.030-.0016*i-.0005,i*1.9+.4,lay=.004+.0022*i))
     for ob,e in zip(straps,P['straps']): setv(ob,strapmesh(e))
-    setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=62.*P['flame']*P.get('lit',1.); wick.b.inputs['Emission Strength'].default_value=P.get('ember',2.)
+    setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=105.*P['flame']*P.get('lit',1.);
+    for q,e in FL: q.data.energy=e*P.get('fill',1.)
+    ws.inputs[1].default_value=.55*P['flame']; wick.b.inputs['Emission Strength'].default_value=P.get('ember',2.)
 nodes=None
 def outputs(tmp):
     S.use_nodes=True; vl=S.view_layers[0]; 

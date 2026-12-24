@@ -22,10 +22,10 @@ def amouth(c,x,y,w,k,ink=INK,rose=ROSE):
     else: fill(c,[(x-w*.5,y),(x,y-w*.12),(x+w*.5,y),(x,y+w*.3)],rose,190); stroke(c,[(x-w*.75,y),(x,y+w*.03),(x+w*.75,y)],w*.16,ink,220)
 def rot(c,x,y,a,fn): c.save(); c.translate(x,y); c.rotate(a); fn(c); c.restore()
 FA=dict(smile=('open','up','smile'),blink=('closed','calm','calm'),joy=('smile','up','smile'),wonder=('wide','up','o'),sad=('open','sad','sad'),sing=('smile','up','sing'),asleep=('closed','calm','smile'))
-def faces(F_,at,eyes,mouth,w,mw,by,names,look=0,part='head'):
+def faces(F_,at,eyes,mouth,w,mw,by,names,look=0,part='head',white=(246,240,226)):
     x,y,a=at
     for n in names:
-        e,b,m=FA[n]; F_.make(n,lambda c:rot(c,x,y,a,lambda c:(aeye(c,*eyes[0],w,e,look),aeye(c,*eyes[1],w*(eyes[2] if len(eyes)>2 else 1),e,look),abrow(c,eyes[0][0],by,w*1.15,b,-1),abrow(c,eyes[1][0],by,w*1.15,b,1),amouth(c,*mouth,mw,m))),part=part,amt=.15)
+        e,b,m=FA[n]; F_.make(n,lambda c:rot(c,x,y,a,lambda c:(aeye(c,*eyes[0],w,e,look,white=white),aeye(c,*eyes[1],w*(eyes[2] if len(eyes)>2 else 1),e,look,white=white),abrow(c,eyes[0][0],by,w*1.15,b,-1),abrow(c,eyes[1][0],by,w*1.15,b,1),amouth(c,*mouth,mw,m))),part=part,amt=.15)
 def bea(name):
     f=Fig(name,raw='horner',src='bea',out=1.); return f
 WL=[(255,250),(265,140),(330,45),(420,35),(485,95),(480,200),(560,330),(560,420),(400,450),(380,650),(375,745),(312,810),(275,910),(240,1025),(165,1100),(95,1090),(100,1040),(185,880),(205,640),(232,440)]
@@ -59,7 +59,7 @@ def trumpeter():
     f.bake(); return f.save((560,1515))
 OR=[(1085,690),(1100,672),(1150,690),(1172,640),(1180,580),(1228,552),(1275,575),(1275,625),(1205,668),(1160,745),(1112,752),(1078,730)]
 def robed(name):
-    f=Fig(name,raw='violet',src='vial',out={'little':1.,'violet':.75}[name],add=[]); hc=circ(1553,403,109); f.m=np.maximum(f.m,f.poly(hc)); f.kind='page'
+    f=Fig(name,raw='violet',src='vial',out={'little':1.,'violet':.75}[name],add=[]); hc=circ(1553,403,109); f.m=np.maximum(f.m,f.poly(hc))*(1-f.poly([(1862,80),(1900,80),(1900,140),(1868,112)]))
     f.rim('page',14 if name=='little' else 12); AL=[(1462,560),(1525,530),(1560,520),(1600,560),(1598,640),(1572,700),(1566,775),(1520,770),(1460,785)]
     f.part('body',None,(1610,720),None,0,over=[(1500,500),(1720,500),(1750,600),(1740,720),(1500,720)],fill=[[(1482,585),(1530,540),(1600,540),(1604,650),(1584,700),(1572,780),(1527,780),(1520,720),(1500,690)],[(1570,470),(1640,470),(1650,540),(1570,540)]],plate=['armL','head'],ink=[[(1500,560),(1493,640),(1512,712),(1524,770)]],inkw=2.2,inkc=(96,104,128))
     f.part('armL',AL,(1500,590),'body',3); f.part('armR',[(1700,575),(1780,610),(1800,520),(1850,500),(1850,590),(1800,690),(1805,765),(1715,780),(1698,700)],(1712,610),'body',3)
@@ -72,14 +72,57 @@ def aface(f,names):
     faces(F_,(1535,428,-13),[(-24,-4),(23,-2),1.05],(8,31),10.5,10,-21,names,look=-.25)
 def violet(): f=robed('violet'); f.bake(); aface(f,['smile','blink','joy','wonder','sad','sing']); return f.save((1590,1500))
 def little():
-    f=robed('little'); a=Fig('pourer',src='vial'); a.rim('page',14); a.part('sleeve',[(180,480),(260,490),(490,480),(508,500),(505,530),(478,560),(440,552),(300,615),(255,720),(180,740),(135,640)],(212,565),None,0); a.part('x',None,(0,0),'sleeve',0); a.bake()
-    b=Fig('orangel',src='vial'); b.rim('page',12); b.part('fore',OR,(1108,715),None,0); b.part('x',None,(0,0),'fore',0); b.bake()
+    f=robed('little'); a=Fig('pourer',src='vial'); a.rim('page',14); a.part('sleeve',[(200,514),(260,504),(400,498),(490,492),(506,503),(503,530),(478,540),(455,552),(440,553),(300,614),(265,680),(238,702),(190,694),(163,640),(174,575)],(212,565),None,0); a.bake()
+    b=Fig('orangel',src='vial'); b.rim('page',12); b.part('fore',OR,(1108,715),None,0); b.bake()
     f.bake(); aface(f,['smile','blink','joy','wonder','sad']); f.P.pop('armL')
     # own sleeve from the angel on the same page, turned to reach out to screen left
-    sl=a.al['sleeve']; ys,xs=np.where(sl>.02); w=xs.max()+5-max(0,xs.min()-4); x0,y0=max(0,xs.min()-4),max(0,ys.min()-4); e=a.L((470,528)); at=[w-(e[0]-x0),e[1]-y0]
-    f.graft('armL','sleeve',(1528,592),'body',3,flip=True,rest=-16,fig=a); f.graft('foreL','fore',(0,0),'armL',2.5,flip=True,rest=-32,scale=1.12,fig=b,at=at)
+    sl=a.al['sleeve']; ys,xs=np.where(sl>.02); w=xs.max()+5-max(0,xs.min()-4); x0,y0=max(0,xs.min()-4),max(0,ys.min()-4); e=a.L((470,528)); at=[w-(e[0]-x0)+62,e[1]-y0-6]
+    f.graft('armL','sleeve',(1528,592),'body',3,flip=True,rest=-16,fig=a); f.graft('foreL','fore',(0,0),'armL',2.5,flip=True,rest=-30,scale=1.22,fig=b,at=at)
     return f.save((1590,1500))
+def helper():
+    """arms stretched out in front, faces right"""
+    f=Fig('helper',raw='pourer',src='vial',out=.75); hc=circ(299,411,110); f.m=np.maximum(f.m,f.poly(hc)); f.rim('page',12)
+    f.part('body',None,(160,740),None,0,over=[(170,500),(290,500),(300,700),(120,700)],fill=[[(200,500),(300,500),(330,600),(262,700),(165,690)]],plate=['armR'])
+    f.part('head',hc,(262,505),'body',3,over=[(230,440),(320,440),(300,520),(220,535)])
+    f.part('armR',[(200,516),(260,506),(400,498),(490,490),(540,520),(600,560),(620,590),(620,620),(560,620),(500,575),(455,552),(440,553),(300,614),(265,680),(238,702),(190,694),(163,640),(174,575)],(215,565),'body',4)
+    f.part('armL',[(290,600),(340,590),(400,640),(440,680),(480,690),(540,625),(560,640),(545,680),(500,720),(440,722),(425,760),(400,755),(270,690)],(292,650),'body',2,cap=20)
+    f.part('wingL',[(40,60),(100,120),(190,200),(240,270),(250,330),(215,370),(200,480),(180,520),(140,580),(80,400),(60,250)],(185,520),'body',-2,fill=[(190,330),(240,320),(240,470),(200,540),(160,540)],plate=['head']); f.part('wingR',[(190,10),(240,30),(330,250),(335,320),(260,330),(245,270),(200,210)],(245,470),'body',-3,fill=[(235,270),(330,290),(310,420),(230,440)],plate=['head','wingL'])
+    f.bake(); F_=Face(f,[[(305,425),(352,425),(352,455),(305,455)],[(318,470),(348,470),(345,498),(318,495)]])
+    for n in('smile','blink','joy','wonder','sad'): e,b,m=FA[n]; F_.make(n,lambda c:rot(c,330,440,8,lambda c:(aeye(c,0,2,11.5,e,.3),abrow(c,0,-15,13,b,1),amouth(c,6,42,9,m))),amt=.15)
+    return f.save((190,1455))
+def waver():
+    """half figure, for looking over things and waving"""
+    f=Fig('waver',raw='orangel',src='vial',out=.9); hc=circ(1018,449,110); f.m=np.maximum(f.m,f.poly(hc)); f.rim('page',13)
+    f.part('body',None,(1000,800),None,0,over=[(960,520),(1110,560),(1160,680),(1150,760),(1060,760),(960,600)])
+    f.part('head',hc,(1000,535),'body',3,over=[(955,470),(1060,470),(1040,560),(960,560)]); f.part('foreR',OR,(1108,722),'body',4)
+    f.part('wingL',[(620,620),(740,430),(800,310),(870,295),(930,330),(920,400),(905,480),(925,560),(885,640),(850,640),(700,590)],(900,560),'body',-2,fill=[(900,350),(925,350),(960,500),(940,590),(890,600)],plate=['head']); f.part('wingR',[(870,165),(1000,190),(1080,255),(1215,340),(1210,400),(1130,490),(1080,560),(1060,560),(1110,470),(1130,430),(1090,360),(1000,330)],(1070,540),'body',-2,fill=[(1070,340),(1130,420),(1100,560),(1050,560),(1040,440)],plate=['head'])
+    f.bake(); F_=Face(f,[[(1006,455),(1084,455),(1084,482),(1006,482)],[(1010,432),(1082,440),(1082,458),(1010,452)],[(1022,492),(1062,492),(1060,512),(1022,512)]])
+    faces(F_,(1040,468,12),[(-16,0),(24,-2),.95],(4,33),10.5,9.5,-17,['smile','blink','joy','wonder','sad'],look=.25)
+    return f.save((1000,905))
+def lute():
+    """lute angel from the gold panel; outline traced by hand"""
+    D=lambda P:[(x/2+30,y/2+110) for x,y in P]
+    f=Fig('lute',out=1.0,box=[40,115,470,890],pad=20); hc=circ(262.5,217.5,97); hg=circ(262.5,217.5,107)
+    BD=D([(378,340),(372,398),(345,412),(270,470),(235,520),(195,640),(170,740),(165,880),(150,1020),(90,1150),(30,1215),(38,1300),(48,1400),(42,1515),(110,1550),(300,1552),(430,1545),(480,1520),(600,1490),(660,1420),(733,1370),(735,1230),(765,1080),(775,940),(775,770),(770,700),(800,640),(835,608),(845,590),(825,560),(800,535),(785,545),(800,580),(770,595),(738,602),(690,540),(640,470),(600,430),(560,412),(490,402),(478,340)])
+    WG=D([(150,268),(185,270),(200,320),(250,390),(315,415),(270,470),(235,520),(195,640),(170,740),(130,830),(110,900),(85,1000),(60,1085),(28,1080),(30,900),(50,700),(60,520),(90,350)])
+    b0=cv2.GaussianBlur(f.poly(BD),(0,0),1.2); w0=cv2.GaussianBlur(f.poly(WG),(0,0),1.2); f.m=np.clip(np.maximum.reduce([b0,w0,f.poly(hc)]),0,1); f.rim('paper',6)
+    f.part('body',None,(250,700),None,0,over=[D([(345,412),(372,390),(480,390),(600,430),(560,520),(340,500)])],fill=[D([(300,440),(372,380),(480,380),(520,412),(470,440),(400,440)]),D([(300,685),(390,695),(425,715),(460,765),(440,785),(360,790),(300,760)])])
+    f.part('head',hg,(256,312),'body',3,over=[D([(378,330),(480,330),(482,400),(455,450),(400,440),(375,400)])])
+    f.part('hand',D([(270,690),(330,690),(385,705),(410,715),(445,765),(435,775),(360,778),(310,750),(270,760)]),D([(285,722)])[0],'body',4)
+    WH=D([(150,250),(200,255),(214,315),(262,380),(330,405),(270,470),(235,520),(188,640),(162,740),(140,835),(122,905),(97,1005),(64,1102),(12,1092),(14,900),(34,700),(44,520),(74,345)]); f.part('wingL',WH,D([(265,455)])[0],'body',-2,fill=[D([(250,385),(330,415),(330,520),(240,620),(180,760),(150,700),(200,500)])]); f.graft('wingR','wingL',D([(640,480)])[0],'body',-2)
+    f.bake(); F_=Face(f,[[(256,240),(280,238),(280,256),(256,256)],[(286,246),(308,250),(308,268),(286,266)],[(256,228),(312,232),(312,246),(256,240)],[(262,280),(284,280),(284,296),(262,296)]])
+    faces(F_,(276,250,16),[(-10,-1),(20,-2),.8],(2,37),8,7,-13,['smile','blink','sing'],look=-.2,white=(186,166,140))
+    return f.save((250,885))
+def sleeper():
+    """seated angel"""
+    f=Fig('sleeper',raw='kindly',out=.85); W=[(870,300),(885,265),(930,255),(965,300),(985,500),(985,900),(1000,1200),(960,1200),(945,1130),(905,1140),(840,1250),(810,1230),(860,1000),(870,960),(810,1000),(800,960),(850,850),(900,700),(850,640),(850,600),(800,540),(860,420)]
+    wr=f.sam('wing',[(930,400),(920,800),(850,560),(900,1100),(870,960)],[(780,460),(780,1000),(990,1000),(740,700)],[795,250,992,1250]); f.m=np.maximum(f.m,wr); hc=[(520,350),(530,270),(570,215),(640,185),(720,180),(790,230),(825,310),(815,405),(860,440),(840,500),(780,540),(700,480),(560,500),(535,430)]; f.m=np.maximum(f.m,f.poly([(530,330),(550,250),(610,195),(700,178),(780,225),(825,315),(820,405),(790,400),(740,300),(640,250)])); f.rim('paper',7)
+    f.part('body',None,(560,900),None,0,over=[(560,480),(800,480),(830,640),(830,900),(560,700)],minus=None)
+    f.part('head',hc,(650,560),'body',4,over=[(600,460),(720,460),(740,560),(610,560)]); f.part('wingR',W,(815,600),'body',-2,mask=wr,fill=[(790,520),(870,560),(860,700),(800,720)]); f.graft('wingL','wingR',(600,600),'body',-3)
+    f.bake(); F_=Face(f,[[(560,340),(605,340),(605,375),(560,375)],[(612,342),(665,342),(665,385),(612,385)],[(552,412),(612,412),(612,448),(552,448)]],base=f.rgb)
+    faces(F_,(605,360,8),[(-24,-4),(32,4),1.15],(-14,70),19,20,-32,['asleep','smile','joy','wonder','blink'],look=-.3)
+    return f.save((470,1670))
 if __name__=='__main__':
     a=sys.argv[1:]; [globals()[n]() for n in a]
-    PO=dict(golden=[{},dict(face='smile',armL=20,armR=-20,wingL=12,wingR=-12,head=6),dict(face='sing',armL=-15,armR=15,wingL=-14,wingR=14,head=-6)],trumpeter=[{},dict(horn=-14,head=-6,wingL=14,wingR=-12,armL=20),dict(horn=8,wingL=-12,wingR=12,armL=-20)],violet=[{},dict(face='smile',head=-8,armL=20,armR=-20,wingL=12,wingR=-12),dict(face='wonder',head=8,armL=-20,armR=20,wingL=-15,wingR=15),dict(face='joy'),dict(face='sad')],little=[{},dict(face='smile',head=-8,armL=14,foreL=10,wingL=8,wingR=-8),dict(face='wonder',head=4,armL=-20,foreL=-20),dict(face='blink',armL=40,foreL=20),dict(face='sad',armL=-50,foreL=-30,head=-10)])
-    check(a,SP+'chk3.jpg',PO,H=700)
+    PO=dict(golden=[{},dict(face='smile',armL=20,armR=-20,wingL=12,wingR=-12,head=6),dict(face='sing',armL=-15,armR=15,wingL=-14,wingR=14,head=-6)],trumpeter=[{},dict(horn=-14,head=-6,wingL=14,wingR=-12,armL=20),dict(horn=8,wingL=-12,wingR=12,armL=-20)],helper=[{},dict(face='smile',head=-6,armR=12,armL=-8,wingL=12,wingR=8),dict(face='wonder',head=8,armR=-18,armL=20,wingL=-12)],waver=[{},dict(face='smile',foreR=-16,wingL=12,wingR=-12),dict(face='joy',foreR=16,head=8,wingL=-12)],lute=[{},dict(face='smile',hand=10,head=6,wingL=12,wingR=-12),dict(face='sing',hand=-8,head=-6)],sleeper=[{},dict(face='asleep',head=-12,wingR=-10,wingL=10),dict(face='smile',head=6)],violet=[{},dict(face='smile',head=-8,armL=20,armR=-20,wingL=12,wingR=-12),dict(face='wonder',head=8,armL=-20,armR=20,wingL=-15,wingR=15),dict(face='joy'),dict(face='sad')],little=[{},dict(face='smile',head=-8,armL=14,foreL=10,wingL=8,wingR=-8),dict(face='wonder',head=4,armL=-20,foreL=-20),dict(face='blink',armL=40,foreL=20),dict(face='sad',armL=-50,foreL=-30,head=-10)])
+    check(a,SP+'chk_'+'_'.join(a)+'.jpg',PO,H=700)

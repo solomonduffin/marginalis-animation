@@ -1,6 +1,7 @@
 """THE SNAIL. Ormesby Psalter (Bodleian MS Douce 366, f. 38r). The drawing is only 150 px across in the scan, so it is enlarged ten times and
 every pen stroke and dot is drawn again in ink over the scan's own light and dark."""
 from lib import *
+NAME=sys.argv[1] if len(sys.argv)>1 else 'snail'; BLUE=NAME!='snail'
 K=2; W,H=1960,960          # grid units; canvas is K times bigger
 a=np.asarray(Image.open('research/raw/book/throng_ormesby_38r.jpg').convert('RGB')); M=cv2.getRotationMatrix2D((900,220),11,5); M[0,2]+=900-900; M[1,2]+=1100*.62-220
 lo=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
@@ -20,8 +21,9 @@ lum=lambda i:i@np.array([.3,.59,.11],np.float32)
 # ================= shell: strokes of dark brown and ochre, laid across the whorl
 src=cv2.bilateralFilter(up(ks),9,30,9); L=lum(cv2.GaussianBlur(src,(0,0),5)); lo_,hi_=np.percentile(L[sh>.5],[3,97]); tone=np.clip((L-lo_)/(hi_-lo_),0,1)
 C0=np.array([52,31,17],np.float32); C1=np.array([139,98,45],np.float32); C2=np.array([219,184,108],np.float32)
+if BLUE: C0,C1,C2=[np.array(v,np.float32) for v in((36,40,58),(92,112,142),(186,200,206))]
 def ramp3(t): t=t[...,None]; return np.where(t<.5,C0+(C1-C0)*t*2,C1+(C2-C1)*(t*2-1))
-wash=ramp3(np.clip(cv2.GaussianBlur(tone,(0,0),9)*.72+.20+g3*.02,0,1)); shell=wash*.72+cv2.GaussianBlur(src,(0,0),4)*.28
+wash=ramp3(np.clip(cv2.GaussianBlur(tone,(0,0),9)*.72+.20+g3*.02,0,1)); shell=wash*.72+cv2.GaussianBlur(src,(0,0),4)*.28 if not BLUE else wash
 cx,cy=1235*K,478*K
 def strokes(img,n,seed,lens,wid,dark):
     r=np.random.RandomState(seed); ys,xs=np.where(sh>.5); i=r.randint(0,len(ys),n); y=ys[i].astype(float); x=xs[i].astype(float); t=tone[ys[i],xs[i]]; p=(1-t)**1.25 if dark else t**1.5; k=r.rand(n)<p*1.02; x,y,t=x[k],y[k],t[k]; m=len(x); an=np.arctan2(y-cy,x-cx)+r.normal(0,.34,m)+.25; l=r.uniform(*lens,m); w=r.randint(wid[0],wid[1]+1,m); lay=np.zeros((hh,ww),np.float32); u8=np.zeros((hh,ww),np.uint8)
@@ -29,7 +31,7 @@ def strokes(img,n,seed,lens,wid,dark):
         dx,dy=math.cos(an[j])*l[j]/2,math.sin(an[j])*l[j]/2; bx,by=-dy*r.uniform(-.25,.25),dx*r.uniform(-.25,.25); q=np.array([[x[j]-dx,y[j]-dy],[x[j]+bx,y[j]+by],[x[j]+dx,y[j]+dy]]); cv2.polylines(u8,[(q*8).astype(np.int32)],False,int(r.randint(150,255)),int(w[j]),cv2.LINE_AA,3)
     return u8.astype(np.float32)/255
 d1=strokes(None,26000,1,(12,34),(2,4),True); l1=strokes(None,15000,2,(10,26),(2,4),False); d2=strokes(None,9000,3,(10,24),(2,3),True)
-shell=over(shell,np.array([66,40,20],np.float32),d1*.62); shell=over(shell,np.array([226,192,118],np.float32),l1*.62); shell=over(shell,np.array([40,24,14],np.float32),d2*.80)
+shell=over(shell,C0*.9+C1*.1,d1*.62); shell=over(shell,C2,l1*.62); shell=over(shell,C0*.75,d2*.80)
 INK=(38,25,18)
 SPI=[(1238,470),(1222,474),(1212,488),(1220,506),(1258,519),(1296,505),(1314,465),(1310,420),(1286,384),(1240,364),(1188,368),(1140,398),(1110,450),(1099,510),(1105,570),(1130,625),(1175,662),(1240,683),(1310,680),(1370,655),(1425,610),(1470,545),(1499,465),(1509,400)]
 SUT=[(1509,392),(1482,312),(1430,246),(1350,196),(1270,172),(1190,164),(1100,180),(1012,232),(948,318),(908,425),(902,520),(925,602),(975,662)]
@@ -40,12 +42,27 @@ def ink(c):
     stroke(c,SUT,8,INK,150,.6); q=smoothpoly(SH); stroke(c,list(q[::9])+[q[0]],11,INK,245,.9)
 rg,al=vector(ww,hh,ink,K,4,.45); 
 shade=cv2.GaussianBlur((al>.5).astype(np.float32),(0,0),15); shell=shell*(1-.42*np.clip(shade*1.6,0,1)[...,None]); shell=over(shell,rg,al)
+if BLUE:   # paired white bands across every whorl, as on the snail of Walters W.90 f. 134r
+    ap=lambda P_,cl:[(math.atan2(y-478,x-1235),math.hypot(y-478,x-1235)) for x,y in (smoothpoly(P_,16) if cl else spl(P_,16))]; pol=ap(SPI,0)+ap(SUT,0)+ap(SH,1)
+    def ribs(q):
+        for i in range(11):
+            t=-math.pi+i*2*math.pi/11+.12; rr=sorted(r_ for a_,r_ in pol if abs((a_-t+math.pi)%(2*math.pi)-math.pi)<.035); cl=[]
+            for v in rr:
+                if not cl or v-cl[-1][-1]>22: cl.append([v])
+                else: cl[-1].append(v)
+            cl=[sum(v)/len(v) for v in cl]
+            for u_,v_ in zip(cl,cl[1:]):
+                if v_-u_>45:
+                    for o in(-.026,.026): b_=o*260/((u_+v_)/2+60); stroke(q,[(1235+math.cos(t+b_)*(u_+9),478+math.sin(t+b_)*(u_+9)),(1235+math.cos(t+b_+.03)*(u_+v_)/2,478+math.sin(t+b_+.03)*(u_+v_)/2),(1235+math.cos(t+b_)*(v_-9),478+math.sin(t+b_)*(v_-9))],8,(226,230,224),225,.8)
+    shell=over(shell,*vector(ww,hh,ribs,K,21,.5))
 # a few flicks of lead white, as in the original
 hl=vector(ww,hh,lambda c:[stroke(c,p,3.4,(240,222,172),170) for p in([(1010,128),(1060,104),(1120,96)],[(842,300),(862,262),(890,225)],[(1200,390),(1240,384),(1272,398)],[(1010,270),(1050,228),(1100,206)],[(1140,470),(1136,520),(1146,560)])],K,9,.8); shell=over(shell,*hl); shell+= (g1*5+g2*3)[...,None]
 # ================= body: thousands of black dots on green
 bs=cv2.GaussianBlur(up(kb),(0,0),9); BL=lum(bs); l0,l1_=np.percentile(BL[bd>.5],[4,95]); bt=np.clip((BL-l0)/(l1_-l0),0,1)
 dx=cv2.distanceTransform((bd>.5).astype(np.uint8),cv2.DIST_L2,5); topd=np.clip(1-dx/70,0,1); bt=np.clip(bt*.85+.18-.30*topd,0,1)
-G0=np.array([44,52,38],np.float32); G1=np.array([132,146,108],np.float32); G2=np.array([204,214,180],np.float32); tt=bt[...,None]; body=np.where(tt<.5,G0+(G1-G0)*tt*2,G1+(G2-G1)*(tt*2-1)); body=body*.62+bs*.38
+G0=np.array([44,52,38],np.float32); G1=np.array([132,146,108],np.float32); G2=np.array([204,214,180],np.float32)
+if BLUE: G0,G1,G2=[np.array(v,np.float32) for v in((66,42,36),(168,122,96),(234,208,178))]
+tt=bt[...,None]; body=np.where(tt<.5,G0+(G1-G0)*tt*2,G1+(G2-G1)*(tt*2-1)); body=body*.62+bs*.38 if not BLUE else body
 u8=np.zeros((hh,ww),np.uint8); ys,xs=np.where(bd>.5); i=rs.randint(0,len(ys),34000); p=(1-bt[ys[i],xs[i]])**1.1*.95+.10; k=rs.rand(len(i))<p
 for x,y,r in zip(xs[i][k],ys[i][k],rs.uniform(1.3,4.2,k.sum())): cv2.circle(u8,(int(x)*8,int(y)*8),int(r*8),int(rs.randint(150,255)),-1,cv2.LINE_AA,3)
 body=over(body,np.array([26,28,20],np.float32),u8.astype(np.float32)/255*.86); u8[:]=0; i=rs.randint(0,len(ys),5000); k=rs.rand(len(i))<bt[ys[i],xs[i]]**2
@@ -63,11 +80,12 @@ page=PAGE+(g1*3.2+g2*2.6)[...,None]+g3[...,None]*2.5
 def cutout(rgb,sil,edge=11):
     m=dil(sil,edge); k=np.clip(sil,0,1)[...,None]; return rgb*k+page*(1-k),m
 BR,BM=cutout(body,bd); SR,SM=cutout(shell,sh)
-rig=Rig('snail'); S=lambda p:(p[0]*K,p[1]*K); C=lambda c,r:circ((hh,ww),c,r,K); P=lambda p:polym((hh,ww),p,K)
-J1=(612,628); J2=(400,482)
-foot=np.maximum(P([(612,380),(1960,380),(1960,960),(612,960)]),C(J1,146))*BM
-neck=np.maximum.reduce([P([(612,420),(612,860),(330,700),(400,482),(430,380)])*(1-P([(0,0),(400,0),(400,482),(300,640),(0,640)])),C(J1,146),C(J2,100)])*BM
-head=np.maximum(P([(0,250),(430,250),(436,380),(400,482),(330,640),(100,640)]),C(J2,100))*BM
+rig=Rig(NAME); S=lambda p:(p[0]*K,p[1]*K); C=lambda c,r:circ((hh,ww),c,r,K); P=lambda p:polym((hh,ww),p,K)
+bdt=cv2.distanceTransform((bd>.5).astype(np.uint8),cv2.DIST_L2,5); Yg,Xg=np.mgrid[0:hh,0:ww].astype(np.float32)
+def ridge(c,rad): m=np.where((Xg-c[0]*K)**2+(Yg-c[1]*K)**2<(rad*K)**2,bdt,0); y,x=np.unravel_index(m.argmax(),m.shape); return (x/K,y/K),bdt[y,x]/K
+def half(J,d): n=math.hypot(*d); return np.clip(((Xg-J[0]*K)*d[0]+(Yg-J[1]*K)*d[1])/n+.5,0,1)
+J1,r1=ridge((640,640),34); J2,r2=ridge((398,492),26); d1=(J2[0]-J1[0],J2[1]-J1[1]); d2=(250-J2[0],368-J2[1]); print('joints',J1,r1,J2,r2)
+foot=np.maximum(half(J1,(-d1[0],-d1[1])),C(J1,r1+5))*BM; neck=np.maximum.reduce([half(J1,d1)*half(J2,(-d2[0],-d2[1])),C(J1,r1+5),C(J2,r2+5)])*BM; head=np.maximum(half(J2,d2),C(J2,r2+5))*BM
 rig.add('foot',BR,foot,S((1100,824)),z=3); rig.add('neck',BR,neck,S(J1),'foot',z=4); rig.add('shell',SR,SM,S((1090,712)),'foot',z=6)
 mb=lambda fn,s:vector(ww,hh,fn,K,s,.3)
 DK=(24,24,18)
@@ -85,18 +103,18 @@ m0=mb(mouth('calm'),1); names=dict(patient='flat',happy='smile',sad='sad',shock=
 rig.add('mouth',*m0,S((214,384)),'head',z=5.2,faces={k:mm[v] for k,v in names.items()},fx=dict(shadow=0,rim=0))
 # feelers (short) and the two eye stalks
 def stalk(c,x0,y0,x1,y1,w0,w1,bend=8):
-    mx,my=(x0+x1)/2+bend,(y0+y1)/2; s=spl([(x0,y0),(mx,my),(x1,y1)],16); d=np.gradient(s,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; n=np.stack([-d[:,1],d[:,0]],1); t=np.linspace(0,1,len(s))[:,None]; w=w0+(w1-w0)*t; l=s+n*w; r=s-n*w; p=skia.Path(); p.moveTo(*l[0]); [p.lineTo(*v) for v in l[1:]]; [p.lineTo(*v) for v in r[::-1]]; p.close(); c.drawPath(p,skia.Paint(AntiAlias=True,Color=skia.Color(142,150,112))); 
+    mx,my=(x0+x1)/2+bend,(y0+y1)/2; s=spl([(x0,y0),(mx,my),(x1,y1)],16); d=np.gradient(s,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; n=np.stack([-d[:,1],d[:,0]],1); t=np.linspace(0,1,len(s))[:,None]; w=w0+(w1-w0)*t; l=s+n*w; r=s-n*w; p=skia.Path(); p.moveTo(*l[0]); [p.lineTo(*v) for v in l[1:]]; [p.lineTo(*v) for v in r[::-1]]; p.close(); c.drawPath(p,skia.Paint(AntiAlias=True,Color=skia.Color(*((176,132,106) if BLUE else (142,150,112))))); 
     for v,a in((l,5.5),(r,5.5)): stroke(c,[tuple(z) for z in v[::4]]+[tuple(v[-1])],a,DK,235,.7)
     rr=np.random.RandomState(int(x0)); 
     for _ in range(int(60*w0/8)): j=rr.randint(0,len(s)); o=rr.uniform(-.8,.8)*w[j]; c.drawCircle(*(s[j]+n[j]*o),rr.uniform(.8,1.7),skia.Paint(AntiAlias=True,Color=skia.Color(*DK,220)))
 def eyeball(c,x,y,k,r=31):
     H_=dict(shock=1.16).get(k,1)*r; c.drawCircle(x,y,H_,skia.Paint(AntiAlias=True,Color=skia.Color(238,230,206))); lk=dict(left=(-.42,0),right=(.42,0),down=(0,.42),up=(0,-.42),sad=(-.1,.34),patient=(-.18,.12),us=(0,0),calm=(-.26,0),shock=(0,0)).get(k,(0,0))
     if k in('blink','asleep','happy'):
-        c.drawCircle(x,y,H_,skia.Paint(AntiAlias=True,Color=skia.Color(156,162,122))); s=-1 if k=='happy' else 1; stroke(c,[(x-r*.86,y),(x,y+s*r*.5),(x+r*.86,y)],6.5,DK,240)
+        c.drawCircle(x,y,H_,skia.Paint(AntiAlias=True,Color=skia.Color(*((190,146,118) if BLUE else (156,162,122))))); s=-1 if k=='happy' else 1; stroke(c,[(x-r*.86,y),(x,y+s*r*.5),(x+r*.86,y)],6.5,DK,240)
     else:
         pr=r*(.26 if k=='shock' else .46); disc(c,x+lk[0]*r,y+lk[1]*r,pr*1.25,(98,74,40)); disc(c,x+lk[0]*r,y+lk[1]*r,pr,(24,18,14)); disc(c,x+lk[0]*r-pr*.35,y+lk[1]*r-pr*.4,pr*.26,(240,232,210))
         if k in('patient','sad'):
-            c.save(); pt=skia.Path(); pt.addCircle(x,y,H_); c.clipPath(pt,skia.ClipOp.kIntersect,True); y0=y-r*.16 if k=='patient' else y+0; c.drawRect(skia.Rect.MakeLTRB(x-r*1.3,y-r*1.3,x+r*1.3,y0),skia.Paint(AntiAlias=True,Color=skia.Color(156,162,122))); stroke(c,[(x-r*1.05,y0),(x,y0-2),(x+r*1.05,y0)],6,DK,240); c.restore()
+            c.save(); pt=skia.Path(); pt.addCircle(x,y,H_); c.clipPath(pt,skia.ClipOp.kIntersect,True); y0=y-r*.16 if k=='patient' else y+0; c.drawRect(skia.Rect.MakeLTRB(x-r*1.3,y-r*1.3,x+r*1.3,y0),skia.Paint(AntiAlias=True,Color=skia.Color(*((190,146,118) if BLUE else (156,162,122))))); stroke(c,[(x-r*1.05,y0),(x,y0-2),(x+r*1.05,y0)],6,DK,240); c.restore()
     n=[(x+H_*math.cos(b),y+H_*math.sin(b)) for b in np.linspace(0,2*math.pi,13)]; stroke(c,n,6.2,DK,240,.85)
 def part(fn,seed):
     rg_,al_=vector(ww,hh,fn,K,seed,.18); k=np.clip(al_*1.15,0,1); m=dil((k>.4).astype(np.float32),8); m=np.maximum(m,k); return rg_*k[...,None]+page*(1-k[...,None]),m
@@ -104,5 +122,11 @@ F=['patient','happy','sad','shock','blink','left','right','us','down','up','asle
 for nm,b,t_,bd_,sd in(('eyeL',(300,330),(262,120),-12,3),('eyeR',(372,342),(408,104),10,4)):
     f=lambda k:part(lambda c:(stalk(c,*b,*t_,17,9,bd_),eyeball(c,t_[0],t_[1]-22,k)),sd); rig.add(nm,*f('calm'),S(b),'head',z=4.6 if nm=='eyeR' else 4.7,faces={k:f(k) for k in F})
 for nm,b,t_,sd in(('feelL',(226,318),(160,262),5),('feelR',(262,310),(222,240),6)):
-    rig.add(nm,*part(lambda c:(stalk(c,*b,*t_,9,5,-4),disc(c,*t_,9,(150,156,120)),stroke(c,[(t_[0]+9*math.cos(v),t_[1]+9*math.sin(v)) for v in np.linspace(0,6.28,9)],4,DK,235,.8)),sd),S(b),'head',z=4.5)
+    rig.add(nm,*part(lambda c:(stalk(c,*b,*t_,9,5,-4),disc(c,*t_,9,((190,146,118) if BLUE else (150,156,120))),stroke(c,[(t_[0]+9*math.cos(v),t_[1]+9*math.sin(v)) for v in np.linspace(0,6.28,9)],4,DK,235,.8)),sd),S(b),'head',z=4.5)
 rig.save(S((1080,820)),(820-50)*K)
+if BLUE:   # only ever seen mid-sized: store at half size
+    j=json.load(open(rig.out+'/rig.json')); [Image.open(rig.out+'/'+f).resize([max(1,round(v/2)) for v in Image.open(rig.out+'/'+f).size],Image.LANCZOS).save(rig.out+'/'+f) for f in os.listdir(rig.out) if f.endswith('.png')]
+    for d in j['parts'].values():
+        for k_ in('pivot','at'):
+            if k_ in d: d[k_]=[v/2 for v in d[k_]]
+    j['foot']=[v/2 for v in j['foot']]; j['height']/=2; json.dump(j,open(rig.out+'/rig.json','w'),indent=1)

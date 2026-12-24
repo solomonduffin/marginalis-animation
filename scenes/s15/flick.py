@@ -1,6 +1,6 @@
 """quick drawing of the solved fold (no GPU): python scenes/s15/flick.py out.png t0,t1,... [cam]"""
 import numpy as np,sys,skia
-D=np.load('scenes/s15/fold.npz'); V=D['V']; ts=D['t']; Q=D['quads']; uv=D['uv']
+D=np.load(__import__('os').environ.get('FOLD','scenes/s15/fold.npz')); V=D['V']; ts=D['t']; Q=D['quads']; uv=D['uv']
 T=[float(x) for x in sys.argv[2].split(',')]; W,H=640,360; cols=4; rows=(len(T)+cols-1)//cols; S=skia.Surface(W*cols,H*rows); c=S.getCanvas()
 cam=np.array(eval(sys.argv[3]) if len(sys.argv)>3 else (-9,-30,9.),float); tgt=np.array(eval(sys.argv[4]) if len(sys.argv)>4 else (1,2,4.),float); f=W*32/36
 def proj(P):

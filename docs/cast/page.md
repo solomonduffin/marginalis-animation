@@ -1,0 +1,71 @@
+# The page: vellum, holes, silk, borders that grow
+
+The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, `sprigs.py` (CPU, 20 s; sprigs uses the GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.4` and `out/frames/cast_page.jpg`.
+
+```python
+from kit import *
+from kit.page import *          # page frame vine Vine hole hole_mask punched dimple seam seam_points thread leaves names rays buckle ...
+```
+
+All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (OUT of s01, IN of s02). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.6.
+
+Colour: the vellum comes out at about #E4D7BA in the light parts, #E9DDC0 with `S.post['expo']=1.04`. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
+
+## page
+`V = page(S, state, x, y, scale, k=1, suck=None, red=0, framed=None, sheet=True, shadow=.5, seed=4)`
+- `'ivy'`: act 1 (s01, s09). Ivy on all four sides, gold, red and blue leaves, little bell flowers. **Leaves only.**
+- `'bare'`: s17. Skin, faint brown ruling, toned edges. Nothing else.
+- `'full'`: s18, s19. The great acanthus border, grown to `k` 0..1. The gold frame draws itself in the first third.
+- `framed=True/False` forces the gold frame on or off; `sheet=False` draws only border and frame (to put them over something).
+- Returns the Vine (None for `'bare'`), which knows its perches.
+- Put your miniature under the border like this: `page(S,'ivy',..)`, then your picture as a sprite of w=1920*scale at (x,y), then `frame(S,x,y,scale)` again on top.
+
+## vine: the happiest moment
+`V = vine(S, path, k, seed=1, width=460, style='acanthus' | 'ivy', x=0, y=0, scale=1, glint=.55, red=0, clip=None, avoid=(), rooms=2, dense=1)`
+- `path`: a few points; it is smoothed. The stem swings along it, throws a scroll into every bay, and everything else is packed in round them so nothing overlaps: big leaves, flowers, berries on stalks, gold dots with ink rays, squiggles. A new path is laid out once (5 to 20 s) and then kept on disk, so the second run is instant.
+- `k` 0..1: the stem runs ahead, leaves pop open behind it with a small overshoot, then gold, then ink. **Use k from step(t)**. The whole border needs 7 to 12 s to be enjoyed.
+- `red=900`: the first 900 units of stem are still the red silk thread, thinning out as it turns into painted stem.
+- `V.tip(k,x,y,scale)`: where the growing end is (for the Marotte, a spark, or the camera). `loop_path()[0]` is where the page border starts, at the foot of the page: end your thread there.
+- `V.perches`: list of dicts. `kind='scroll'`: an empty round room; (x,y) is the bottom inside it, `r` its free radius, about 100 units at scale 1. `kind='branch'`: the top of the stem, `rot` its slope. `k` = when it is ready to be sat on. Placed on screen: `p=V.perch(i,x,y,scale)`; a creature about `2*p['r']` tall fits a scroll, `1.5*p['r']` on a branch. Creatures may be bigger: they simply cover leaves, as in the real books.
+- `avoid=[(x0,y0,x1,y1)]` leaves holes in the foliage for big creatures (path coordinates).
+
+## hole
+`hole(S, x, y, r, t, tear, light=None, behind=None, seed=3, slit=0, ang=0, curl=1, part='all', power=1)` holds from r=6 to r=1100.
+- `tear` 0 = small clean puncture, .2 to .5 = ragged, 1 = ripped, tongues of skin curling back, rips running on. Animate r and tear together (`tear_open` in moves.py does it in jerks). Same `seed` = same hole.
+- `light=(.93,.89,1.)` pours the outside through: inside, edge and page are lit. Add `rays(S,x,y,r,k=..)` for shafts (smooth t).
+- `behind`: a function that draws the world behind, or a kept group. Without it: darkness, or light.
+- To have whatever is already on the screen show through: `with punched(S,[(x,y,r,tear,seed)]): page(...)` then `hole(...,behind=False)` with the same numbers.
+- Creatures climbing out: `hole(...,part='back')`, creatures, `hole(...,part='lip')`.
+- `slit` 0..1 with `ang` pulls the hole together to a wound; `seam_points(x,y,r,ang)` is the line to sew.
+- `dimple(S,x,y,r,k)`: the skin giving way under the compass point, just before.
+- `buckle(S,g,x,y,k,t,r,wind=0)`: draws a kept group with the skin buckling towards the hole; `wind=.6` alone makes the sheet breathe (s17).
+- `page(...,suck=(hx,hy,u))`: u 0..1 pulls the whole border into the hole, nearest first; stems unravel like threads.
+
+## silk
+- `thread(S, points, k=1, width=12, shadow=.38, lift=1)`: the loose red thread, same as on the Marotte. Returns (x,y,angle) of its end. Around the Marotte use width about 0.028 x the Marotte's height.
+- `e = seam(S, points, k, width=11, gap=38, size=44)`: crooked stitches sewn one after another; each is laid loose, then snaps taut. `e['end']` is where the thread is now (attach the Marotte's thread there), `e['i']`, `e['n']` count stitches: use them for sound cues. Alone on whole skin add `wound=True`.
+
+## loose leaves
+- `leaves(S, rows, shadow=.3)`, rows of `(name, x, y, angle, length[, flip[, opacity]])`; `names('ivy')`, `names('bell')`, `names('leaf')`, `names('flower')`, `names('big')`, `names('dot')`. Hundreds are cheap.
+- Whole sprays with a scissor rim: `assets/cut/page/sprig_ivy_a|b|c.png`, `sprig_acanthus_a|b.png` for `S.sprite`.
+
+## Copy these
+```python
+page(S,'ivy',0,0,1)                                                        # s01 out: empty frame = screen
+s=.4655; V=page(S,'full',0,-PAGE_DY*s,s,k=ramp(p,9,20),red=900,shadow=.5)   # s18: p=step(t)
+r,q=tear_open(t,14.5,5,360,hold=1.,dur=5.); hole(S,hx,hy,r,t,q,light=(.93,.89,1.))          # s09
+with S.group(keep=True) as g: page(S,'ivy',0,y,s,suck=(hx,hy,u)); hole(S,hx,hy,r,t,q,light=L)
+buckle(S,g,hx,hy,u,t,r); rays(S,hx,hy,r,k=u)
+hole(S,x,y,190,t,.8,seed=5,slit=ramp(p,0,2)*.95,ang=-20); e=seam(S,seam_points(x,y,190,-20),ramp(p,2,8,ease=lambda u:u))   # s18
+leaves(S,gust(S,t,40))                                                    # moves.py
+```
+
+## Motion helpers
+`scenes/t_page/moves.py`: `import sys; sys.path.insert(0,'scenes/t_page'); from moves import *`
+`gust(S,t,n)` leaves blown across, `spiral_in(S,u,n,at)` leaves going down the hole, `tug(t,t0,a,b)` points of a thread pulled taut with a twang, `tear_open(t,t0,r0,r1)` gives (r,tear): a prick, one second of nothing, then rips in jerks.
+
+## Sources
+- Vellum: Walters W.75 flyleaf (skin), Penn LJS 225 (toning). Public domain.
+- Acanthus, flowers, berries, gold dots, squiggles, green and blue stems, gold frame: Leaf from a Book of Hours, Saint James the Greater, Cleveland. CC0.
+- Ivy leaves and bells: Hours of Charles the Noble f. 3r and 80r, Cleveland. CC0. Its birds and butterflies were left out. Ivy stems, gold filigree and ink stalks are redrawn to match.
+- Torn edges: Fribourg L 34 f. 1r and Lucerne P 33 f. 27r. Needle pricks: the same Lucerne leaf. Silk: Engelberg Cod. 16 f. 81r. All e-codices, CC BY-NC 4.0: credit needed.

@@ -197,12 +197,12 @@ def freeze(at=86.,d=8.,semi=0.,seed=0,lp=0.,src='vox_dufay_ave_regina',spread=.3
 def hum(d=10.,at=86.,seed=0):
     """angels with closed mouths"""
     return fade(filt(freeze(at,d,0,seed),160,620,2)+.5*filt(freeze(at,d,-12,seed+1),160,480,2),1.5,2.)
-def cluster(d=10.,at=109.5,wide=7,seed=0,hold=.0):
+def cluster(d=10.,at=109.5,wide=7,seed=0,base=-5):
     """the Form opening: a choir that begins as one note and spreads by semitones, like a fan, until every pitch is sounding"""
     n=int(d*SR); t=T(d); y=np.zeros((n,2)); q=[0]
     for i in range(1,wide+1): q+=[i,-i]
     q+=[-12,-24,12]
-    for i,s in enumerate(q): b=min(abs(s),wide)/wide*d*.72; e=smooth((t-b)/(d*.22)); a=1/(1+.13*abs(s)); x=freeze(at,d,s,seed+i,lp=3800); put(y,x*e[:,None]*np.array([1-.6*np.clip(s/wide,-1,1),1+.6*np.clip(s/wide,-1,1)]),0,a)
+    for i,s in enumerate(q): b=min(abs(s),wide)/wide*d*.72; e=smooth((t-b)/(d*.22)); a=1/(1+.13*abs(s)); x=freeze(at,d,s+base,seed+i,lp=3800); put(y,x*e[:,None]*np.array([1-.6*np.clip(s/wide,-1,1),1+.6*np.clip(s/wide,-1,1)]),0,a)
     return fade(y,.8,1.2)
 def gongrev(d=5.,seed=0,rate=.82):
     """bowed metal: the gong's death played backwards, with a bright resonance climbing through it; it ends at its loudest"""
@@ -295,7 +295,6 @@ def stars(d=6.,n=30,seed=0,lo=8,hi=48,line_=0.):
 def dot():
     """one full stop"""
     t=T(.5); return fade(st(np.sin(PI2*D_*t)*np.exp(-t/.016)*.8+np.sin(PI2*G/8*t)*np.exp(-t/.075)*1.3+np.sin(PI2*D_*4*t)*np.exp(-t/.004)*.4),.0004,.08)
-def ghost(name='sfx_skylark_malton',a=10.,d=6.,rate=.25): return fade(decode(name,a,d,rate),.8,1.2)
-_FROM=('freeze','grid','ghost')
+def ghost(src='sfx_skylark_malton',a=10.,d=6.,rate=.25): return fade(decode(src,a,d,rate),.8,1.2)
 def make(name,**k):
     x=np.asarray(globals()[name](**k)); return level(x if x.ndim==2 else st(x))

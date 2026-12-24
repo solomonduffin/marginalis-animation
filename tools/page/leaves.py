@@ -31,6 +31,14 @@ def finish(fg,al,m,keep=1,near=None,raw=None):
             if raw is not None: fg[q]=raw[q]
     if raw is not None: q=(al>.93)[...,None]; fg=np.where(q&(np.abs(fg-raw).max(-1,keepdims=True)>25)&(fg.min(-1,keepdims=True)<6),raw,fg)
     e=cv2.dilate((al>.9).astype(np.uint8),np.ones((3,3),np.uint8)); return np.dstack([fg,al*255]).clip(0,255).astype(np.uint8)
+def noink(al,rw,dd,ss):
+    """rub out the little ink rings and squiggles that stand on bare skin inside a piece (they look like eyes)"""
+    k=((rw.max(-1)<118)&(rw.max(-1)-rw.min(-1)<48)).astype(np.uint8); k=cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(k,connectivity=8); skin=((dd<60)&(ss<16)).astype(np.uint8); out=np.zeros_like(k)
+    for i in range(1,n):
+        if not 25<st[i,4]<1700: continue
+        c=(l==i).astype(np.uint8); r=(cv2.dilate(c,np.ones((17,17),np.uint8))-cv2.dilate(c,np.ones((7,7),np.uint8)))>0
+        if skin[r].mean()>.3: out|=cv2.dilate(c,np.ones((9,9),np.uint8))
+    return al*(1-cv2.GaussianBlur(out.astype(np.float32),(0,0),1.2))
 items=[]
 def put(name,kind,rgba,base,tip):
     a=rgba[...,3]; ys,xs=np.where(a>12); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1; c=rgba[y0:y1,x0:x1]
@@ -43,7 +51,8 @@ def poly(name,kind,view,pts,base,tip,sub=(),keep=1,sl=None):
     for s in sub: cv2.fillPoly(m,[np.int32(np.array(s,float)*f+[ox,oy]-[x0,y0])],0.)
     el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)); m=cv2.dilate(m,el(5)); m=np.clip((cv2.GaussianBlur(m,(0,0),7)-.5)*5+.5,0,1)
     hard=((al*m)>.45).astype(np.uint8); hard=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el(11 if 'pink' in name else 4)); op=cv2.morphologyEx(hard,cv2.MORPH_OPEN,el(6)); keepm=cv2.GaussianBlur(cv2.dilate(op,el(2)).astype(np.float32),(0,0),1.); inn=cv2.erode(op,el(2)).astype(np.float32); inn=cv2.GaussianBlur(inn,(0,0),.8)
-    raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m*keepm,inn); fg=fg*(1-inn[...,None])+raw*inn[...,None]; r=finish(fg,al,np.ones_like(al),keep,raw=raw)
+    raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m*keepm,inn); rb=cv2.GaussianBlur(rw,(0,0),2.2); dd=np.sqrt(((rb-bb)**2).sum(-1)); sr=(rb.max(-1)-rb.min(-1)); sb=bb.max(-1)-bb.min(-1); vel=((dd<(36 if "pink" in name else 48))&(sr-sb<(9 if "pink" in name else 15))&(rb.max(-1)>150)).astype(np.uint8)
+    n,l,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(vel,cv2.MORPH_OPEN,el(3)),connectivity=8); big=np.isin(l,[i for i in range(1,n) if st[i,4]>420]).astype(np.uint8); vel=cv2.dilate(big,el(3))&cv2.dilate(vel,el(1)); al=al*(1-cv2.GaussianBlur(vel.astype(np.float32),(0,0),1.1)); al=noink(al,rw,dd,ss); fg=fg*(1-inn[...,None])+raw*inn[...,None]; r=finish(fg,al,np.ones_like(al),keep,raw=raw)
     if r is None: print('empty',name); return
     g=lambda p:np.array(p,float)*f+[ox,oy]-[x0,y0]; put(name,kind,r,g(base),g(tip))
 # ---------------- acanthus family -----------------
@@ -54,7 +63,7 @@ poly('orangeflower','flower','z3',[(560,740),(570,660),(738,660),(746,740),(738,
 poly('goldpink','leaf','z3',[(125,520),(190,500),(215,570),(300,590),(290,640),(350,660),(345,730),(390,790),(380,900),(270,985),(235,960),(190,1020),(120,1010),(120,880),(220,855),(240,780),(150,780),(130,640)],(260,975),(180,560))
 if 0: poly('hookorange','leaf','z3',[(220,985),(290,970),(360,1030),(360,1110),(330,1160),(300,1212),(255,1295),(215,1290),(210,1170),(240,1060),(225,1010)],(232,1290),(290,1000))
 poly('bluearc','big','z3',[(185,1165),(215,1290),(255,1300),(290,1230),(300,1330),(420,1410),(426,1498),(426,1530),(410,1500),(385,1480),(390,1540),(350,1560),(370,1590),(300,1680),(210,1700),(165,1695),(165,1790),(115,1780),(60,1560),(65,1460),(140,1370),(95,1310),(175,1300)],(428,1510),(150,1440))
-poly('pinkarc','big','z3',[(445,1500),(520,1440),(540,1350),(560,1220),(600,1270),(640,1290),(735,1270),(740,1310),(680,1390),(715,1405),(738,1450),(728,1500),(740,1560),(727,1620),(738,1690),(728,1735),(740,1710),(730,1700),(650,1800),(525,1820),(490,1700),(485,1580),(590,1550),(600,1530),(470,1530)],(450,1490),(700,1500))
+if 0: poly('pinkarc','big','z3',[(445,1500),(520,1440),(540,1350),(560,1220),(600,1270),(640,1290),(735,1270),(740,1310),(680,1390),(715,1405),(738,1450),(728,1500),(740,1560),(727,1620),(738,1690),(728,1735),(740,1710),(730,1700),(650,1800),(525,1820),(490,1700),(485,1580),(590,1550),(600,1530),(470,1530)],(450,1490),(700,1500))
 poly('goldleafR','leaf','z3',[(515,1110),(560,1045),(600,1000),(630,990),(640,1040),(672,1080),(664,1180),(645,1290),(610,1270),(605,1190),(550,1170),(515,1140)],(640,1285),(590,1020))
 poly('berryL','berry','z3',[(95,1830),(250,1820),(260,1960),(330,2110),(290,2130),(210,1990),(110,1980)],(312,2115),(178,1910))
 poly('goldball','berry','z3',[(300,1790),(470,1790),(470,1900),(440,1910),(440,2000),(320,2000),(320,1910)],(383,1990),(383,1800))
@@ -72,7 +81,7 @@ poly('pinkfl1','flower','z2',[(1055,160),(1240,185),(1250,245),(1195,300),(1150,
 poly('pinkfl2','flower','z2',[(860,375),(920,355),(970,360),(985,370),(1040,370),(1040,425),(1070,410),(1050,490),(1050,545),(985,550),(870,420)],(1035,378),(930,500))
 poly('goldleafB','leaf','z2',[(635,360),(720,335),(715,290),(830,360),(878,370),(868,548),(850,578),(780,500),(690,482),(640,480),(710,430),(640,370)],(850,575),(680,380))
 poly('bluelong','big','z2',[(595,680),(770,600),(745,515),(790,520),(840,590),(1010,605),(940,650),(985,700),(1030,830),(940,840),(880,870),(795,840),(800,800),(880,790),(890,680),(850,780),(810,775),(800,680),(600,705)],(605,692),(980,760))
-poly('orangehook','leaf','z2',[(612,240),(640,235),(720,270),(700,340),(640,330),(690,420),(618,395),(588,330)],(684,412),(660,250),sub=[[(640,328),(705,330),(705,392),(676,388),(655,352)]])
+poly('orangehook','leaf','z2',[(612,240),(640,235),(720,270),(700,340),(640,330),(690,420),(618,395),(588,330)],(684,412),(660,250),sub=[[(640,343),(662,343),(702,410),(676,416),(630,372)]])
 poly('blueRed','big','z2',[(1640,340),(1700,210),(1800,170),(1930,195),(1985,240),(1950,275),(1955,320),(2012,345),(1925,365),(1860,460),(1675,435),(1700,395),(1725,390),(1700,345),(1745,295),(1700,275),(1660,350)],(1650,335),(1930,330))
 poly('redblue','leaf','z2',[(90,520),(190,495),(190,570),(240,570),(290,560),(340,460),(370,410),(372,560),(330,650),(200,700),(140,790),(130,770),(170,700),(95,600)],(358,430),(130,600))
 poly('pinkleaf','leaf','z2',[(345,600),(370,540),(430,520),(430,580),(510,565),(510,610),(580,640),(560,690),(690,685),(600,735),(440,730),(360,660)],(690,694),(390,560))
@@ -122,7 +131,7 @@ def leaf(name,view,base,tip,kind='ivy',rf=.66,fill=500):
     if R is not None: put(name,kind,R,b-[x0,y0],t-[x0,y0])
 IV=[('gold',(483,285),(493,160)),('gold',(1108,352),(1115,262)),('gold',(1387,350),(1400,245)),('blue',(1232,362),(1240,262)),('blue',(978,370),(960,270)),('blue',(930,440),(938,525)),('gold',(790,435),(770,512)),('gold',(1045,425),(1060,505)),('red',(1180,432),(1168,520)),('red',(715,378),(592,398)),('gold',(705,270),(600,215)),('blue',(778,215),(770,95)),('gold',(865,262),(995,235)),('red',(1655,175),(1610,90)),('gold',(1780,160),(1830,50)),('pink',(1830,215),(1915,185)),('red',(1757,310),(1755,395)),('gold',(1630,240),(1515,215)),('pink',(1640,365),(1535,340)),('blue',(1640,540),(1535,540)),('gold',(1715,555),(1815,510)),('gold',(1625,645),(1520,625)),('blue',(1680,655),(1780,690)),('red',(1600,775),(1495,770)),('gold',(1650,770),(1735,830)),('gold',(1600,900),(1495,900))]
 for i,(c,b,t) in enumerate(IV):
-    if i in(12,18,25,20,3,10,14,1,15): continue
+    if i in(12,18,25,20,3,10,14,1,15,4,9): continue
     leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c,rf=.55 if i in(9,11,19,22) else .62)
 BU=[('n2',(425,162),(443,104)),('n2',(1492,205),(1497,131)),('n2',(1012,148),(931,143)),('n2',(588,112),(668,98)),('n1',(596,158),(511,167)),('n1',(363,165),(372,238)),('n1',(1608,152),(1532,136)),('n1',(938,196),(934,266)),('n1',(1118,228),(1130,300)),('n1',(1630,366),(1703,350)),('n1',(1668,480),(1588,470))]
 for i,(v,b,t) in enumerate(BU):
@@ -192,6 +201,3 @@ def poly2(name,view,pts,base,tip):
     n,l,st,_=cv2.connectedComponentsWithStats((al>.4).astype(np.uint8)); k=np.isin(l,[i for i in range(1,n) if st[i,4]>500]).astype(np.uint8); al*=cv2.dilate(k,np.ones((5,5),np.uint8)); raw=src[S][y0:y1,x0:x1].astype(np.float32)
     # keep a scissor rim of the page round it
     rim=cv2.dilate((al>.4).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))); rim=cv2.GaussianBlur(cv2.morphologyEx(rim,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))).astype(np.float32),(0,0),1.3); rim=np.clip((rim-.5)*2.5+.5,0,1); Image.fromarray(np.dstack([raw,rim*255]).clip(0,255).astype(np.uint8)).save(O+name+'.png'); print(name,raw.shape)
-poly2('sprig_a','n2',[(120,100),(200,90),(260,190),(380,190),(480,350),(420,480),(350,500),(230,370),(80,380),(80,300),(150,250)],(345,490),(165,120))
-poly2('sprig_b','n2',[(585,150),(690,140),(740,85),(870,130),(1000,220),(1020,330),(900,340),(1140,370),(1100,440),(780,430),(760,520),(700,460),(585,420)],(1100,400),(600,250))
-poly2('sprig_c','n2',[(1580,80),(1700,70),(1760,120),(1840,40),(1910,150),(1900,360),(1760,410),(1690,360),(1700,440),(1600,470),(1520,340),(1500,200)],(1610,455),(1750,120))

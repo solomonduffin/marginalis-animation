@@ -1,0 +1,6 @@
+[{"src":"research/raw/landscapes/spinola_nov_threshing.jpg","box":[2060,4590,2430,5400],"pos":[[2230,4900],[2180,5320],[2350,5330],[2320,4680],[2160,5000]],"neg":[[2480,5200],[2280,5250],[2500,5380]],"sub":[[[2372,5135],[2400,5120],[2570,5420],[2420,5460],[2400,5250]]],"out":"assets/cut/s02/builder_red.png"},
+ {"src":"research/raw/landscapes/spinola_nov_threshing.jpg","box":[2480,4640,2900,5390],"pos":[[2650,4900],[2600,5080],[2700,4720],[2620,5270],[2740,5340],[2830,4860],[2860,4760],[2740,4780]],"neg":[[2660,5320],[2900,4650],[2950,4900]],"out":"assets/cut/s02/builder_blue.png"},
+ {"src":"research/raw/landscapes/spinola_nov_threshing.jpg","box":[2590,4650,2830,4775],"pos":[[2700,4690],[2630,4730]],"neg":[[2720,4760],[2680,4790]],"out":"assets/cut/s02/hat_pink.png"},
+ {"src":"research/raw/landscapes/spinola_nov_threshing.jpg","box":[3050,5050,3370,5290],"out":"assets/cut/s02/pig1.png"},
+ {"src":"research/raw/landscapes/spinola_nov_threshing.jpg","box":[2060,4590,2420,4730],"pos":[[2330,4640]],"out":"assets/cut/s02/cap_purple.png"},
+ {"src":"assets/plates/s02/june_p.jpg","box":[2280,4050,3120,4840],"pos":[[2500,4250],[2800,4200],[2450,4600],[2650,4700],[3060,4600],[3075,4150],[2950,4700]],"neg":[[2300,4100],[2350,4900],[2950,4900]],"out":"assets/cut/s02/house.png","border":0}]

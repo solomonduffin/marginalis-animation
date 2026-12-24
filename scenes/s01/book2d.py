@@ -1,0 +1,53 @@
+"""Puts the painted page into the 3D book frames, lights it, grades it, and adds dust and glow. Shared by scenes 01 and 19."""
+import os,math,sys
+import numpy as np, moderngl
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import path as PT
+from kit import *
+SRC='''
+uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec2 pgflip; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP;
+vec3 toL(vec3 c){ return pow(max(c,0.),vec3(2.2)); }
+vec3 curve(vec3 L){ L*=EX; L*=vec3(.93,1.01,1.10); float l=dot(L,vec3(.3,.6,.1)); vec3 c=1.-exp(-L*1.55); c=pow(c,vec3(1./2.2)); float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.97); c=mix(c,c*c*(3.-2.*c),.42); return c; }
+vec3 unclip(vec3 c){ return mix(c,.8-log(max(1.-(min(c,.9985)-.8)/.2,.002))/3.,step(vec3(.8),c)); }
+vec4 pageat(vec2 q,vec2 gx,vec2 gy){ vec2 u=vec2(q.x,1.-q.y); vec4 c=textureGrad(PGT,vec2(u.x,pgflip.x>.5?1.-u.y:u.y),gx,gy); vec2 m=(u-minr.xy)/(minr.zw-minr.xy); if(hasmin>.5&&m.x>0.&&m.y>0.&&m.x<1.&&m.y<1.){ vec2 k=1./(minr.zw-minr.xy); vec2 e=min(m,1.-m)*vec2(1920.,1080.); vec4 z=textureGrad(MIN,m,gx*k,gy*k); c=mix(c,z,smoothstep(0.,2.,min(e.x,e.y))); } return c; }
+vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); vec3 L=texture(RGB,u).rgb; vec3 h=texture(PG,u).rgb; vec3 disp;
+ vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx,-lim,lim); gy=clamp(gy,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
+ if(h.b>.004){ vec4 pc=pageat(q,gx,gy); vec3 pl=toL(pc.rgb); vec3 S=L/.75;
+  if(gold>0.){ float gm=smoothstep(.33,.50,pc.r-pc.b)*smoothstep(.50,.66,pc.g/max(pc.r,.01))*smoothstep(.34,.55,pc.g); if(gm>.01){ vec3 P=vec3(q.x*1.4224,q.y-.5,.262); vec2 w=q*vec2(1.4224,1.)*38.; vec2 e=vec2(.4,0.); vec2 n=vec2(fbm(w+e.xy)-fbm(w-e.xy),fbm(w+e.yx)-fbm(w-e.yx)); vec3 N=normalize(vec3(n*1.5,1.)); vec3 V=normalize(eyep-P),l=normalize(candle-P); float sp=pow(max(dot(N,normalize(V+l)),0.),26.); pl+=gm*gold*vec3(1.,.74,.34)*sp*3.2; } }
+  vec3 lit=curve(mix(L,S*pl,h.b)); vec3 raw=pc.rgb; disp=mix(lit,raw,flat_*h.b); } else disp=curve(L);
+ float vis=smoothstep(.6,3.,max(texture(RGB,flamep.xy).r,texture(RGB,flamep.xy+vec2(0.,.012)).r))*flamep.w; vec2 f=vec2(flamep.x*2.-1.,1.-flamep.y*2.)*vec2(R.x/R.y,1.); float d=length((p-f)*vec2(1.,.82)); vec3 gl=vec3(1.,.56,.20)*(.34*exp(-d*13.)+.085*exp(-d*3.6))*vis*flamep.z; disp=1.-(1.-clamp(disp,0.,1.))*(1.-gl);
+ disp=unclip(disp); disp+=smoothstep(3.,9.,L.r)*vec3(.9,.55,.2); return vec4(disp*night,1.); }
+'''
+class Book:
+    def __init__(b,S,folders,page,mini=None):
+        b.S=S; b.dirs=[d for d in folders if os.path.isdir(d)]; b.page=S.tex(page); b.mini=S.tex(mini) if mini else None; b.cache={}
+        r=np.random.default_rng(11); n=420; b.m0=np.stack([r.uniform(-2.2,2.2,n),r.uniform(-1.6,1.7,n),r.uniform(.05,1.7,n)],1); b.mv=r.normal(0,1,(n,3))*np.array([.030,.030,.022]); b.mp=r.uniform(0,6.28,(n,6)); b.ms=r.uniform(.5,1.6,n)**2
+        k=700; b.k0=np.zeros((k,3)); u=r.uniform(0,1,k); side=r.integers(0,3,k); X0=PT.HX-PT.BW; b.k0[:,0]=np.where(side==0,X0+r.normal(0,.01,k),X0*u); b.k0[:,1]=np.where(side==0,(u-.5)*1.06,np.where(side==1,-.53,.53)); b.k0[:,2]=.02; o=np.zeros((k,3)); o[:,0]=np.where(side==0,-1.,r.normal(0,.35,k)); o[:,1]=np.where(side==0,r.normal(0,.35,k),np.where(side==1,-1.,1.)); o[:,2]=r.uniform(.05,.9,k); b.kv=o*r.uniform(.25,1.5,k)[:,None]; b.ks=r.uniform(.4,1.5,k)
+    def frame(b,f):
+        if f in b.cache: return b.cache[f]
+        z=None
+        for d in b.dirs:
+            for g in((f,) if 'rough' not in d else (f,f-1,f+1)):
+                p=f'{d}/{g:05d}.npz'
+                if os.path.exists(p): z=np.load(p); break
+            if z is not None: break
+        if z is None: raise SystemExit(f'no 3D frame {f} in {b.dirs}')
+        c=b.S._gl; a=z['rgb']; g=z['page']; h,w=a.shape[:2]; t1=c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2); t2=c.texture((w,h),3,g.tobytes(),dtype='nu2',alignment=2)
+        for t in(t1,t2): t.repeat_x=t.repeat_y=False
+        for k in list(b.cache): 
+            for t in b.cache.pop(k): t.release()
+        b.cache[f]=(t1,t2); return b.cache[f]
+    def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,flip=False):
+        """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page (flip=True when it is a kit group)."""
+        S=b.S; rgb,pg=b.frame(int(round(t*24)) if f is None else f); fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.01)); fx,fy=(q[0]/1920+.5,q[1]/1080+.5) if q else (-9,-9); ins=1. if q and -.1<fx<1.1 and -.15<fy<1.1 else 0.
+        sc=P['dist']/(P['lens']/36*1920)*540; T=P['target']; an=(T[0]/PT.PW,T[1]+.5,sc/PT.PW,sc); m0=(PT.FC[0]-PT.FW/2)/PT.PW; m1=.5-PT.FC[1]-1080/2320/2; c=PT.eye(P)[0]; pt=page if page is not None else b.page
+        S.shader(SRC,dict(RGB=rgb,PG=pg,PGT=pt,MIN=b.mini if b.mini else pt,minr=(m0,m1,1-m0,m1+1080/2320),hasmin=1. if (mini and b.mini) else 0.,EX=ex,flat_=flat,ana=an,KP=ana,flamep=(fx,fy,P['flame']*glow*min(1.5,(4.6/P['dist'])),ins),night=night,pgflip=(1. if flip else 0.,0.),candle=fp,eyep=c,gold=gold))
+        if dust>0: b.dust(t,P,fp,dust*ex*night,thud)
+        S.post.update(paper=0.,bloom=.45,vig=.25,grain=.020,sharpen=.10,thresh=1.02,vcol=(.30,.24,.20))
+    def dust(b,t,P,fp,k,thud):
+        p=b.m0+b.mv*t+.05*np.sin(b.mp[:,:3]+t*(.35+.25*np.sin(b.mp[:,3:]))); s=b.ms.copy(); kk=np.full(len(p),1.)
+        if thud is not None and 0<t-thud<3.2:
+            d=t-thud; q=b.k0+b.kv*(.42*(1-math.exp(-d*3.2)))+np.stack([.03*np.sin(d*2+b.ks*20),.03*np.cos(d*1.7+b.ks*31),.05*d*b.ks-.03*d*d],1); q[:,2]=np.maximum(q[:,2],.01); p=np.vstack([p,q]); s=np.r_[s,b.ks*1.5]; kk=np.r_[kk,np.full(len(q),1.6*min(1,d*8)*math.exp(-d*1.25))]
+        c,r,u,bb=PT.eye(P); q=p-np.array(c); z=-(q@np.array(bb)); f=P['lens']/36*1920; z=np.maximum(z,1e-3); x=f*(q@np.array(r))/z; y=-f*(q@np.array(u))/z; dl=np.linalg.norm(p-np.array(fp),axis=1); L=np.array(fp)-p; V=np.array(c)-p; ct=-(L*V).sum(1)/(np.linalg.norm(L,axis=1)*np.linalg.norm(V,axis=1)+1e-6); ph=.35+1.6*np.clip(ct,0,1)**4     # dust scatters light forward
+        foc=P['dist']; co=np.abs(1/z-1/foc)*foc; sz=(1.6+5.*co*1.4)*s**.5*1.35; a=k*kk*ph*np.minimum(1.,.55/(dl**2+.10))*.62*np.minimum(1.,(1.9/sz)**1.6)*(.65+.35*np.sin(t*1.3+np.arange(len(p))*2.4)); ok=(z>.35)&(np.abs(x)<1000)&(np.abs(y)<580)&(a>.006); n=ok.sum()
+        if n: b.S.points(np.stack([x,y],1)[ok],sz[ok]*2.2,np.concatenate([np.tile([1.,.70,.38],(n,1)),a[ok][:,None]],1),blend='add')
