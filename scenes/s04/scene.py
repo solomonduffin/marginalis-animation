@@ -13,7 +13,7 @@ def setup(S):
     for n in 'inner_c inner_a right_c right_a left_c left_a ground_c ground_a hand_c hand_a handf_c handf_a col1_c col1_a col2_c col2_a cap_c cap_a drum_c drum_a block_c block_a root1_c root1_a root2_c root2_a'.split(): setattr(S,n,S.tex(P+n+'.png'))
     S.fool=Puppet(S,C+'motley_w'); S.fool2=S.foolc=Puppet(S,C+'motley2s'); S.fool3=Puppet(S,C+'motley2g'); S.mar=Puppet(S,FO+'marotte'); S.comp=Puppet(S,FO+'compass')
     S.figs={(k,p):S.tex(C+f'fig{k}_{p}.png') for k in 'ABCD' for p in('still','lean','reachL','reachR','awe','hide')}; S.heads={(k,l):S.tex(C+f'head{k}_{l}.png') for k in 'ABCD' for l in('shut','dl','dr','d','ul','ur','u')}; S.dgrab=S.tex(C+'figD_grab.png'); S.grab=[S.tex(C+f'grab{i}.png') for i in(0,1)]; S.eyes=[S.tex(C+f'eye{i}.png') for i in range(4)]
-    S.pk={n:S.tex(C+f'pk_{n}.png') for n in 'D_reach D_push D_hit D_drop C_look C_reach C_hide hD_see hD_fear hD_hit hD_still hD_ask hC_see hC_fear hC_hand'.split()}; S.pkwall=S.tex(P+'pkwall.png')
+    S.pk={n:S.tex(C+f'pk_{n}.png') for n in 'D_reach D_push D_hit D_drop C_look C_reach C_hide hD_see hD_fear hD_hit hD_still hD_ask hC_see hC_fear hC_hand'.split()}; S.pk.update({n:S.tex(C+(f'pk_{n[1:]}.png' if n[1]=='h' else f'pg_{n[1:]}.png')) for n in '+D_reach +D_fear +D_push +D_hit +D_cut +D_see +D_sink +C_hold +C_pull +C_fear +C_lost +hD_hand +hD_up +hD_us'.split()}); S.pkwall=S.tex(P+'pkwall.png')
     S.sten=[S.tex(C+f'stencil{i}.png') for i in range(5)]; S.peb=[S.tex(C+f'pebble{i}.png') for i in range(4)]; paths(S)
 # ---- time and light ----
 def tw(t): return t if t<8 else 8. if t<8.5 else t-.5        # the world stops for half a second at the touch
@@ -63,9 +63,9 @@ def game(t):
         elif t<17:
             s=('reach' if p<8.75 and n in 'ce' else 'lean','look') if p<8.875+.125*(i%4) else ('awe','look')
             if 15.0<=p<15.75: s=('hide','shut')
-        elif n=='e': s=pick(p,[(17,('awe','look')),(18.0,('still','look'))])      # what it does from 18.5 to 19.5 is drawn in peak()
-        elif n=='a': s=pick(p,[(17,('awe','look')),(18.125,('lean','look')),(18.625,('hide','look'))])
-        else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))]+([(19.375,('still','look')),(19.75,('reach','look'))] if n=='c' else []))      # the cat and the flower reach after it, too late
+        elif n=='e': s=pick(p,[(17,('awe','look')),(17.625,('still','look'))])      # what it does from 18.0 to 19.5 is drawn in peak()
+        elif n=='a': s=pick(p,[(17,('awe','look')),(17.75,('lean','look')),(18.625,('hide','look'))])
+        else: s=pick(p,[(17,('awe','look')),(17.875 if n=='b' else 17.625,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))]+([(19.375,('still','look')),(19.75,('reach','look'))] if n=='c' else []))      # the cat and the flower reach after it, too late
         o[n]=s
     return o
 def look(fx,fy,x,y):
@@ -198,7 +198,7 @@ def fool_state(t):
     if 10.625<=p<11.25: f='worry' if p<10.875 else 'sad' if p<11.125 else 'wonder'; o=pick(p,[(10.625,dict(torso=5,armR=26,foreR=28,legL=6)),(10.75,dict(torso=9,armR=34,foreR=34,legL=8,legR=-6)),(11.0,dict(torso=7,armR=30,foreR=22,legL=5)),(11.125,dict(torso=0,armR=2))])
     P_=add(FLOAT,o,{a:b*k for a,b in dangle(p,1.5).items()})
     if 10.625<=p<11.125: P_['head']=((-20 if p<10.75 else -26),0,0,-1,1)      # after the stick, down to the right
-    if 17<=p<19.375: P_,f,sws=ending(p)
+    if 17<=p<19.375: P_,f,sws=ending(pick(p,[(17,p),(17.625,18.),(17.75,18.25),(17.875,18.375),(18.,p)]))      # 17.5 to 18.0: only the poses that count
     return dict(x=x,y=y+3*sin(p*1.9)*k,flip=False,pose=P_,face=f,swap=sws,show=('marotte',) if p<10.625 else () if p<11.5 else ('compass',),mface=mf)
 def ending(p):
     """the last shot: the violet light, four squeezes, he curls up, pushes, breaks out like a star"""
@@ -251,7 +251,7 @@ def draw_fool(S,t,st=None,z=0,**kw):
 def eyefx(face): return {'eyes':dict(emit=.45)} if face in('power','mad','blank','cruel') else None
 VX,VY=RC[0]+106,RC[1]+100      # where the violet thing hangs in the room: below him, on the side of the compass, as in the close shot
 def visitor(S,t,x,y,k):
-    o=1-smooth(prog(t,18.12,18.3)); 
+    o=1-smooth(prog(t,17.76,17.92)); 
     if o<.01: return
     k3={a:b for a,b in k.items() if not a.startswith('shadow') and a!='rim'}; solid(S,lamp(S,VX-14,VY-10,62,pw=1.6),lambda:S.fool.draw(x,y,FH,tint=(.34*o,.16*o,.95*o),**k3)); S.points([[VX,VY],[VX,VY]],[[190,190],[60,60]],[(.10*o,.045*o,.22*o,1),(.20*o,.12*o,.46*o,1)],blend='add'); folded(S,(t-.625)*1.1,VX,VY,15.5,o)
 def rock(S,x,y,i,s,rot,tint,z=0): S.sprite(S.peb[i],x,y,h=s,rot=rot,tint=tint,z=z,shadow=.3,shadow_off=(2,4),shadow_blur=5)
@@ -350,7 +350,8 @@ def marotte(S,t,x,y,rot,h=None,face='shock',z=0,gain=1.,**fx):
 def tight(t):
     """last shot: the ring he has worn since it was drawn is squeezed tight, he shoves it outward with his whole body, and it takes the child in"""
     if t<17: return 1.
-    v=1-.055*sum(ramp(t,a,a+.07) for a in(18.,18.125,18.25,18.375))+.13*smooth(prog(t,18.5,18.875))      # four squeezes; he pushes; the line crawls to the child's hands
+    if t<PK0: return 1-.0733*sum(ramp(t,a,a+.07) for a in(17.625,17.75,17.875))      # three squeezes; then the close shot
+    v=1-.055*4+.13*smooth(prog(t,18.5,18.875))      # he pushes; the line crawls to the child's hands
     return v+.30*back_out(prog(t,18.875,19.09))-.21*smooth(prog(t,19.12,19.7))                          # it gives way, runs over the child, comes to rest
 FEND={'a':(-514,60,222),'b':(-446,130,296),'c':(-370,102,236),'e':(-239.5,47.6,222)}      # last shot: x, foot, height. The child is nearer; the flower stands clear of the ring, the child is taken whole
 def cam_wide(t):
@@ -502,16 +503,16 @@ OUT0,OUT1,OX,OY,OS=15.75,99.,712,352,62.
 CK=(545,800)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
-# ---- 18.5 to 19.625, close: the line goes over the child. Fingers, arm, face; then it is grey and still looks at us
-PK0,PK1=18.5,19.625
+# ---- 18.0 to 19.625, close: the line goes over the child. Fingers, arm, face; it parts the two hands; then the child is grey, looks at its hand, looks up at him
+PK0,PK1,PKS=18.,19.625,.5      # PKS: the numbers in pline, pchild, pflower, pflakes are this much later than the film
 PX,PY,PH=-330.,846.,950.      # the child: x, foot, height, on the screen
 FX,FY,FHH=-800.,900.,950.      # the flower beside it
 PCX,PCY=905.,-30.             # the middle of the ring: he hangs in it, half out of the picture
 def pline(t):
     """x of the line at the height of the middle: it crawls to the fingers, stops there, breaks through, slows on the face"""
     return keys(t,[(18.5,350),(18.86,266),(18.875,266),(19.0,-160,lambda u:u**.8),(19.21,-425,lambda u:u),(19.33,-590,lambda u:1-(1-u)**2),(19.625,-612)])
-def pchild(p): return pick(p,[(18.5,('D_reach','hD_see',-2,-3,0)),(18.625,('D_reach','hD_fear',2,2,8)),(18.75,('D_push','hD_fear',4,5,14)),(18.875,('D_hit','hD_hit',-3,-10,-2)),(19.0,('D_hit','hD_hit',-3,-7,-4)),(19.125,('D_hit','hD_hit',-2,-5,-2)),(19.25,('D_hit','hD_still',0,-2,0)),(19.375,('D_drop','hD_still',0,0,0)),(19.5,('D_drop','hD_ask',0,-6,0))])      # body, head, lean, tilt of the head, x
-def pflower(p): return pick(p,[(18.5,('C_look','hC_see',0,2,0)),(18.75,('C_look','hC_fear',1,4,0)),(19.0,('C_reach','hC_fear',2,6,4)),(19.125,('C_reach','hC_fear',3,8,8)),(19.375,('C_reach','hC_hand',2,0,6)),(19.5,('C_hide','hC_fear',-2,-5,-8))])
+def pchild(p): return pick(p,[(18.5,('+D_reach','hD_see',-2,-3,0)),(18.625,('+D_fear','hD_fear',2,2,8)),(18.75,('+D_push','hD_fear',4,5,14)),(18.875,('+D_hit','hD_hit',-3,-10,-3)),(19.0,('+D_hit','hD_hit',-3,-7,-4)),(19.125,('+D_hit','hD_hit',-3,-5,-3)),(19.25,('+D_cut','+hD_hand',0,0,0)),(19.375,('+D_see','+hD_hand',0,7,0)),(19.625,('+D_sink','+hD_up',0,-4,0))])      # body, head, lean, tilt of the head, x
+def pflower(p): return pick(p,[(18.5,('+C_hold','hC_see',0,2,0)),(18.75,('+C_pull','hC_fear',-1,2,-2)),(18.875,('+C_fear','hC_fear',1,5,2)),(19.375,('+C_lost','hC_hand',0,0,0)),(19.5,('+C_lost','hC_fear',0,3,0))])
 def pfigs(S,p,which=('C','D'),**fx):
     for k,(bo,hd,ln,ti,dx),x0,y0,h0,hs in(('C',pflower(p),FX,FY,FHH,1.42),('D',pchild(p),PX,PY,PH,1.60)):
         if k not in which: continue
@@ -521,7 +522,7 @@ def pflakes(S,t):
     r=np.random.RandomState(5); n=150; u=r.uniform(0,1,n); x=np.where(u<.5,r.uniform(-300,150,n),PX+r.normal(0,85,n)); y=np.where(u<.5,60+r.normal(0,12,n),np.where(u<.8,-115+r.normal(0,80,n),r.uniform(60,420,n))); tt=np.linspace(18.875,19.4,64); xl=np.array([pline(q) for q in tt]); t0=np.interp(-x,-xl,tt); d=t-t0; ok=(d>0)&(d<.5)
     if ok.any(): x,y,d,z=x[ok],y[ok],d[ok],r.uniform(.6,1.4,n)[ok]; S.points(np.stack([x-190*d*z,y+60*d+620*d*d*z],1),10.*z*(1-d/.55),np.stack([1.5*np.ones_like(d),.42+.1*z,.13*np.ones_like(d),np.clip(1.6-3.2*d,0,1)],1))
 def peak(S,t):
-    p=step(t); u=smooth(prog(t,PK0,PK1)); S.camera(zoom=1+.045*u,x=-26*u,y=-4*u); xl=pline(t); rr=PCX-xl; hit=math.exp(-max(0,t-18.875)*9) if t>=18.875 else 0.; sh=7*hit*(1 if int(t*24)%2 else -1); S.camera(zoom=1+.045*u+.012*hit,x=-26*u+sh,y=-4*u)
+    r_=t; u=smooth(prog(t,PK0,PK1)); t=t+PKS; p=step(t); xl=pline(t); rr=PCX-xl; hit=math.exp(-max(0,t-18.875)*9) if t>=18.875 else 0.; sh=7*hit*(1 if int(t*24)%2 else -1); S.camera(zoom=1+.045*u+.012*hit,x=-26*u+sh,y=-4*u)
     S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(.15,.13,.085)); m=lamp(S,xl+40,PCY+20,900,pw=1.1); S.sprite(S.pkwall,0,0,h=1300,anchor=(.5,.5),tint=(1.12*(1+.35*hit),.70*(1+.35*hit),.25*(1+.35*hit)),blend='add',mask=m)
     a,b=S.project(PCX,PCY); f=(S.project(PCX+100,PCY)[0]-a)/100
     with S.group(blend='mul'): pfigs(S,p,('C',),emit=1.5,sharp=0.); pfigs(S,p,('D',),emit=1.22,sharp=0.); S.shader(INSIDE,dict(CC=(a/540,-b/540),RD=rr*f/540))      # inside the line no red is left on the stone
@@ -530,13 +531,13 @@ def peak(S,t):
     with S.group(keep=True) as g: pfigs(S,p,sharp=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.30,1.21,1.04))
     S.layer(g,mask=gm['tex'])
     # he, behind it all, half in the picture: he laughs and does not look
-    st=fool_state(t); pose=st['pose']; H=1240.; S.fool.draw(PCX-50,PCY+.53*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','openS'),tint=(.66,.52,.36),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
+    st=fool_state(t if t<19.375 else 19.25+(t-19.375)*.15); pose=st['pose']; H=1240.; S.fool.draw(PCX-50,PCY+.53*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','openS'),tint=(.66,.52,.36),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
     ring(S,PCX,PCY,rr,k=1.0+1.1*hit,px=3.7,a0=.6)
     pflakes(S,t)
     if t<19.05: star(S,xl-3,86 if t<18.875 else keys(t,[(18.875,-36),(18.9167,-14),(18.98,58)]),36+7*sin(t*40)+46*hit,(.9*ramp(t,18.6,18.86)+.7*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
-    motes_close(S,t)
+    motes_close(S,r_)
 def final(S,t):
-    """the child on the wall and him in the ring, near (17.5 to 18.5); after peak() the picture scene 05 begins with (19.625 to 20)"""
+    """the child on the wall and him in the ring, near (17.5 to 18.0); after peak() the picture scene 05 begins with (19.625 to 20)"""
     f=330/RR; v=smoother(prog(t,18.95,19.83)); w=smoother(prog(t,18.8,19.75)); cx=-292+24*smooth(prog(t,TF,18.6))
     S.camera(x=lerp(cx,RC[0],w),y=lerp(-127,RC[1]+40/f,w),z=1600*(1-1/f),zoom=lerp(1.40+.05*smooth(prog(t,TF,18.9)),1.,v)); stage(S,t)
 TB,TD,TF=12.75,13.875,17.5      # cuts: the floor, the face, the last wide

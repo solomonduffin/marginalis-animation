@@ -2010,6 +2010,40 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](film/0954_whole.jpg)
 
+## 2026-12-24 10:00
+
+**10:07  s04.** s04: final version 13
+
+[watch the clip](s04/1007_final.mp4)
+
+**10:07  s04.** Scene 4: the ring parts the child from the flower
+
+![](s04/1007_pk4b.jpg)
+
+**10:08  s14.** s14: final version 15
+
+[watch the clip](s14/1008_final.mp4)
+
+**10:09  s14.** Scene 14: the giant's thumb sets the leaning tower straight
+
+![](s14/1009_thumb.jpg)
+
+**10:11  s14.** s14: final version 16
+
+[watch the clip](s14/1011_final.mp4)
+
+**10:11  s14.** Scene 14, second final: the lean, falling stones, the push
+
+![](s14/1011_thumb2.jpg)
+
+**10:12  s11.** s11: final version 12
+
+[watch the clip](s11/1012_final.mp4)
+
+**10:12  s11.** Scene 11 before (left) and after (right): crisp ground, arm under the robe, the sun is shocked
+
+![](s11/1012_s11cmp.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

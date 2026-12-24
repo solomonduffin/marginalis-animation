@@ -24,6 +24,7 @@ def setup(S):
     S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]; dm.SHELL='assets/cut/s10/shell_big.png'      # the same animal as in s10
     S.vgreen=Puppet(S,K+'vil_green'); S.painter=Puppet(S,K+'painter_rig'); S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=fists(S,Puppet(S,'assets/cut/fool/motley'))
     for f in('sky_day','sky_dusk','ground','town','castle','jround','middle','sun'): S.tex(P+f+'.png')
+    for f in('ground','castle','middle','town','jround','sky'): S.tex(C+'h_'+f+'.png')
     S.w10=None
     for q in(S.vgreen,S.vil_bluelady,S.vil_orange,S.vil_rosegown): q.parts['order_hat']['img']='../../s11/redhat.png'      # one clear red
     S.vgreen.parts['head']['faces']['laugh']='../../s11/laugh_green.png'; [S.tex(C+f) for f in('redhat.png','laugh_green.png','hair_0.png','hair_1.png','hair_2.png','hair_3.png')]
@@ -57,7 +58,7 @@ def contact(S,x,y,w,h=20,k=.42,z=0):
     S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.04,.07,k*.75),(.05,.03,.05,k)],z=z)
 # ------------------------------------------------ the set
 def back(S,t):
-    d=dusk(t); S.sprite(P+'sky_day.png',0,-300,w=2500,z=9000); 
+    d=dusk(t); S.sprite(HP(S,'sky_day')[0],0,-300,w=2500,z=9000); 
     if d>0: S.sprite(P+'sky_dusk.png',0,-300,w=2500,z=9000,opacity=d)
     sunrise(S,t)
     S.sprite('assets/plates/s02/far3.png',-60,-30,w=2900,anchor=(.5,0),z=4200,flat=.10+.82*d,flatcol=(lerp(.70,.30,d),lerp(.80,.07,d),lerp(.88,.10,d)))
@@ -105,14 +106,16 @@ def sunrise(S,t):
     S.shader(GLOW,dict(c=(x/540,-y/540),r=w/456*220/540,k=.85*k*lerp(.8,1.,e)),blend='add')
     S.sprite(P+'sun.png',x,y,w=w,rot=-70*(1-e),screen=True,emit=.10)
 def sunpos(p): q=clamp((p-15.25)/.875); e=1-(1-q)**1.7; return -40*(1-e),-60-235*(1-e),lerp(330,456,e),e      # it goes on from where he has pulled it: it never stands high again
+HG_=C+"h_ground.png"      # the crisp ground (bake_heart.py); the dusk after the close shot keeps the old one, it belongs to s12, too
 def ground(S,t):
     d=dusk(t); ys=np.linspace(212,820,9); q=np.array([[S.project(x,y,gz(y)) for x in np.linspace(-1720,1720,9)] for y in ys]); tn=tuple(lerp(a,b,d) for a,b in((1.,.86),(1.,.24),(1.,.15))); xx=np.linspace(-1,1,9)[None]*1.8; yy=np.linspace(0,1,9)[:,None]
-    S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))
-def plate(S,n,x0,y0,k,z,t,near,**fx): S.sprite(P+n+'.png',x0,y0,scale=1/k,anchor=(0,0),z=z,**{**FX(t,near),**fx})
+    S.mesh(HG_ if S.R_<CUT1 else P+"ground.png",q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))
+def HP(S,n): return (C+'h_'+n.replace('_day','')+'.png',2.) if S.R_<CUT1 else (P+n+'.png',1.)      # the set with firm edges, pen strokes and paper grain, twice the picture points (bake_heart.py); after 15.375 the old one, which s12 takes over
+def plate(S,n,x0,y0,k,z,t,near,**fx): f,q=HP(S,n); S.sprite(f,x0,y0,scale=1/k/q,anchor=(0,0),z=z,**{**FX(t,near),**fx})
 def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.84,shadow=0); S.sprite(C+'rtower.png',95,122,h=222,anchor=(.5,1),z=900,**FX(t,.84,shadow=.25,shadow_blur=6,shadow_off=(4,4)))      # a turret where two pieces of the painted town meet
 JX,JY,JW=-555,-200,250
 def castle(S,t):
-    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(P+'jround.png',JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84 if dusk(t)<=.93 else 92,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORT,-476,16,-3,(.5,.5),0),(PORT,-376,20,4,(.5,.5),0)) if dusk(t)>.93 else ((PORTW[0],-490,0,-1,(.5,.5),0),(PORTV[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; snail(S,t)
+    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(HP(S,'jround')[0],JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84 if dusk(t)<=.93 else 92,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORT,-476,16,-3,(.5,.5),0),(PORT,-376,20,4,(.5,.5),0)) if dusk(t)>.93 else ((PORTW[0],-490,0,-1,(.5,.5),0),(PORTV[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; snail(S,t)
 def town(S,t): plate(S,'town',200,-560,1.6,330,t,.92,shadow=.3,shadow_blur=16,shadow_off=(-6,8))
 # ------------------------------------------------ gag 2: the snail and the wall
 def padd(*q):
@@ -444,30 +447,33 @@ def marotte(S,t):
 # ------------------------------------------------ the insert: he wants to be seen
 HEADK=1.0      # one pixel of his body is one pixel of the picture
 LID=(1.,1.,1.,1.,.82,.56,.30)      # the lids of the last house, pose by pose; then they are shut
+# since 24 Dec, 10:10: the poses are played in this order (the number is the pose, one eighth of a second each); the command is two poses shorter, so that the sun can be held, wide awake with shock, for three
+HIM=(1,3,2,4,6,7,8,9,10,11,12,13,14,15,16,16,16,17,18,19,20); LNN=(0,0,4,5,6)+HIM[5:]      # him; the lids of the last house
 def insert(S,R):
     """12.75-14.75. Head and shoulders of the Fool, crown on. LOOK AT ME: the open hand, the mouth wide. The last house with open eyes looks at him, and slowly, slowly shuts them. His mouth closes, he waits, his face falls; he shuts his eyes; and when he opens them they are gold, and the Compass is up."""
-    u=R-CUT0; p=step(R); v=step(u); n=int(v*8+1e-6); cpu=getattr(S,'cpu',0); gold=n>=12; dk=DK[max(0,min(8,n-12))]; pu=smooth(clamp(u/2.)); S.camera(10*pu,-14*pu,60*pu,1.+.05*pu); S.post.update(vig=.36,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+    u=R-CUT0; p=step(R); v=step(u); nq=int(v*8+1e-6); n=HIM[min(nq,len(HIM)-1)]; ln=LNN[min(nq,len(LNN)-1)]; cpu=getattr(S,'cpu',0); gold=n>=12; dk=DK[max(0,min(8,n-12))]; pu=smooth(clamp(u/2.)); S.camera(10*pu,-14*pu,60*pu,1.+.05*pu); S.post.update(vig=.36,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     S.sprite(P+'sky_day.png',120,-110,w=2700,z=2600)
     if dk>0: S.sprite(P+'sky_dusk.png',120,-110,w=2700,z=2600,opacity=min(1,dk*1.35))
+    S.nq=nq
     if n<16: litsun(S,n,p)
     if not cpu:
         if S.w10 is None: S.w10=_mod('s11_w10','scenes/s10/world.py')
         with S.group(keep=True) as g: S.w10.rift(S,-960,-470,470,side=1.)
         S.w10.tear(S,-960,-470,270,R,.85,5,g)
-    S.sprite('assets/plates/s02/far3.png',60,170,w=2500,anchor=(.5,0),z=1800,flat=.22+.60*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.62,.62),(.76,.20),(.88,.14)))); mx,my,mk=250,720,.98; S.sprite(P+'middle.png',mx,my,scale=mk,anchor=(.5,1),z=700,flat=.14+.30*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.50,.30),(.62,.08),(.76,.09))))
+    S.sprite('assets/plates/s02/far3.png',60,170,w=2500,anchor=(.5,0),z=1800,flat=.22+.60*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.62,.62),(.76,.20),(.88,.14)))); mx,my,mk=250,720,.98; S.sprite(C+'h_middle.png',mx,my,scale=mk/2,anchor=(.5,1),z=700,flat=.14+.30*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.50,.30),(.62,.08),(.76,.09))))
     for ex,ey in((557,435),(451,435)): S.sprite(C+'eye_shut.png',mx+(ex-752)*mk,my+(ey-992)*mk,w=70*mk,z=700,flat=.14,flatcol=(.50,.62,.76))      # the red house has obeyed nobody: it sleeps already
     # the last house
     hx,hy,hk=205,-330,1.5; f=dict(shadow=.4,shadow_blur=22,shadow_off=(10,12)); S.sprite(C+'pcity.png',hx,hy,scale=hk,anchor=(0,0),tint=(1.-.26*dk,.97-.37*dk,.92-.36*dk),sat=1.2,contrast=1.1,z=60,**f)
     for i,(ex,ey,w) in enumerate(((237,249,132),(331,249,132),(513,164,74))):
-        X,Y=hx+ex*hk,hy+ey*hk; m=n+(2 if i==2 else 0); k=LID[m] if m<len(LID) else 0.; new=m==len(LID); S.points([[X,Y]],[[w*1.25,w*.95]],(.05,.02,.03,.8),z=60)
+        X,Y=hx+ex*hk,hy+ey*hk; m=ln+(2 if i==2 else 0); k=LID[m] if m<len(LID) else 0.; new=m==len(LID); S.points([[X,Y]],[[w*1.25,w*.95]],(.05,.02,.03,.8),z=60)
         if k>0:
-            wd=1.1 if n in(1,2,3) and k==1 else 1.; dy=w*.09*(1-k); S.sprite(C+'eye_white.png',X,Y+dy,w=w*wd,sy=k,z=60); S.sprite(C+'eye_pup.png',X-.95*w*.15,Y+.05*w*.07+dy,w=w*wd,sy=k,z=60,glint=.5); S.sprite(C+'eye_lid.png',X,Y+dy,w=w*wd,sy=max(.6,k),z=60)
+            wd=1.1 if nq in(1,2) and k==1 else 1.; dy=w*.09*(1-k); S.sprite(C+'eye_white.png',X,Y+dy,w=w*wd,sy=k,z=60); S.sprite(C+'eye_pup.png',X-.95*w*.15,Y+.05*w*.07+dy,w=w*wd,sy=k,z=60,glint=.5); S.sprite(C+'eye_lid.png',X,Y+dy,w=w*wd,sy=max(.6,k),z=60)
         else: S.sprite(C+'eye_shut.png',X,Y+4*(not new),w=w*(1.2 if new else 1.05),sy=.85 if new else 1.,z=60)
     S.sprite(C+'bushB.png',330,720,w=430,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3); S.sprite(C+'bushA.png',900,740,w=520,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3)
     # him
     if n>=13: grab(S,R,p,n,dk); return
     sw=None; hc=lambda a:(a,0,0,1.,1.); up=dict(armR=-22,foreR=-128,h_compass=hc(-24)); low=dict(armR=-18,foreR=-96,h_compass=hc(-30)); down=dict(armR=-16,foreR=-24,h_compass=hc(-10))
-    if n<4: ps=dict(up,root=((0,0,0),(2,14,-10),(0,4,-2),(1,8,-4))[n],torso=(4,-3,-1,-2)[n],head=(6,-9,-6,-8)[n],crest=(10,-16,-8,-10)[n],armL=(10,26,17,21)[n],foreLo=(96,134,132,133)[n]); fc='angry'; sw={'mouth':('flat','o','o','o')[n],'eyes':'wide'}      # LOOK AT ME
+    if n<4: ps=dict(up,root=((0,0,0),(2,14,-10),(0,4,-2),(1,8,-4))[n],torso=(4,-3,-1,-2)[n],head=(6,-9,-6,-8)[n],crest=(10,-16,-8,-10)[n],armL=(10,26,23,21)[n],foreLo=(96,134,132,133)[n]); fc='angry'; sw={'mouth':('flat','o','o','o')[n],'eyes':'wide'}      # LOOK AT ME
     elif n<7: i=n-4; ps=dict(up if i<1 else low,torso=(-2,0,1)[i],head=(-5,-3,0)[i],crest=(-2,4,8)[i],armL=(20,18,15)[i],foreLo=(122,106,82)[i]); fc=('shock','worry','worry')[i]; sw={'eyes':'left','mouth':('o','flat','flat')[i]}      # they are shutting. Really?
     elif n<9: i=n-7; ps=dict(low if i<1 else down,torso=(2,4)[i],head=(4,7)[i],crest=(14,20)[i],armL=(11,8)[i],foreLo=(48,20)[i]); fc='sad'; sw={'eyes':'wide'} if i==0 else {'eyes':'left'}
     elif n<11: i=n-9; ps=dict(down,torso=(5,6)[i],head=(12,14)[i],crest=(26,28)[i],armL=8,foreLo=10); fc='sad'; sw={'eyes':'down'}      # his face falls
@@ -476,7 +482,7 @@ def insert(S,R):
     ll=dict(shadow=.42,shadow_blur=16,shadow_off=(10,14),rim=.3)
     ps=add(dangle(R,1.0,1.5),{k_:v_ for k_,v_ in ps.items() if not isinstance(v_,tuple)},{k_:v_ for k_,v_ in ps.items() if isinstance(v_,tuple)})
     H=3130*HEADK; cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2      # the Compass behind the robe, so that its arc does not lie on his chest
-    S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0) if gold else {}),**ll); cz['z']=z0
+    S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='behind',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0) if gold else {}),**ll); cz['z']=z0
 # the evening is his work: 14.375-15.375. He changes the Compass over to the other hand, below the picture; it comes up, open, round the sun; shuts; and pulls it down
 SUNX,SUNY,SUNR=188.,-372.,88.; PULL=15.875; LEG=2664.
 DK=(0,0,0,0,.16,.26,.54,.80,1.)
@@ -490,7 +496,7 @@ def litsun(S,n,p,red=0.):
     """the sun he made in scene 5, small; when the Compass shuts on it the rays go out and the face falls asleep"""
     i=max(0,n-12); d=SUND[min(8,i)]; x,y=SUNX+d*.02,SUNY+d; held=i>=4; f=dict(screen=True,z=0); fl=dict(flat=.72*red,flatcol=(.86,.12,.04)) if n>=12 else dict(flat=.18,flatcol=(.45,.55,.75))
     if not held: q=int(p*4)%2; S.sprite('assets/cut/s05/sun2_rays.png',x,y,scale=SUNR/660*.94,rot=11.25*q,**dict(flat=.30*(n<12),flatcol=(.45,.55,.75)),shadow=.25,shadow_blur=6,shadow_off=(3,6),**f)
-    S.sprite('assets/cut/s05/'+('sun2_asleep.png' if i>=5 else 'sun2_awake.png' if n>=12 else 'sun2q_awake.png'),x,y,w=2*SUNR,sx=(.90,.93)[i%2] if held else 1.,sy=1.05 if held else 1.,edge=.85,shadow=.3,shadow_blur=8,shadow_off=(4,8),emit=.12,**{**f,**fl})
+    S.sprite('assets/cut/s05/'+('sun2_asleep.png' if i>=5 else '../s11/h_sunshock.png' if i==4 else 'sun2_awake.png' if n>=12 else 'sun2q_awake.png'),x+((0,-3,3)[S.nq%3] if i==4 else 0),y,w=2*SUNR,sx=((.84,.92,.89)[(S.nq-14)%3] if i==4 else (.90,.93)[i%2]) if held else 1.,sy=((1.10,1.03,1.06)[(S.nq-14)%3] if i==4 else 1.05) if held else 1.,edge=.85,shadow=.3,shadow_blur=8,shadow_off=(4,8),emit=.12,**{**f,**fl})
 def compass_up(S,hx,hy,ax,half,L,z,screen,**fx):
     """the Compass, hinge at (hx,hy), pointing along ax (degrees, 0 = up, clockwise), half the angle between the legs"""
     from kit.puppet import mat
@@ -503,13 +509,13 @@ def aim(P,x,y,H,ps,t,tx,ty,g,flip=True,**k):
     for _ in range(14):
         f=e(a,b); J=np.stack([(e(a+.5,b)-f)/.5,(e(a,b+.5)-f)/.5],1); d=np.linalg.solve(J.T@J+1e-9*np.eye(2),-J.T@f); a+=float(np.clip(d[0],-25,25)); b+=float(np.clip(d[1],-25,25))
     return a,b
-def pull(S,x,y,H,p,z,ps,face,sw,fist,sun,fx,gold=False,comp=None,guess=(-20,-60),hand=None,arm=None,eye=0.):
+def pull(S,x,y,H,p,z,ps,face,sw,fist,sun,fx,gold=False,comp=None,guess=(-20,-60),hand=None,arm=None,eye=0.,slv='front'):
     """he holds the Compass in his left fist. fist: where; comp(M): draws the Compass between sleeve and fingers. Far away (fist None) the arm simply points at the sun"""
     P_=S.fool
     if fist is None:
         M=P_.solve(x,y,H,ps,True,t=p,seed=2); a=P_.point(M,'armL',*P_.parts['armL']['pivot']); dx,dy=sun[0]-a[0],sun[1]-a[1]; l=math.hypot(dx,dy); r_=.150*H; fist=(a[0]+dx/l*r_,a[1]+dy/l*r_); an=math.degrees(math.atan2(dx,-dy)); comp=lambda M,q:compass_up(S,q[0]-dx/l*.02*H,q[1]-dy/l*.02*H,an,14.,.36*H,z,False,**fx)
     a,b=arm or aim(P_,x,y,H,ps,p,*fist,guess); ps={**ps,'armL':a,'foreL':b}
-    M=P_.draw(x,y,H,t=p,z=z,flip=True,seed=2,pose=ps,face=face,swap=sw,show=('robe','crown'),hide=('handL','tasA') if hand is not None else ('handL',),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0+eye) if gold else {}),**fx)
+    M=P_.draw(x,y,H,t=p,z=z,flip=True,seed=2,pose=ps,face=face,swap=sw,show=('robe','crown'),hide=('handL','tasA') if hand is not None else ('handL',),sleeves=slv,parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0+eye) if gold else {}),**fx)
     q=P_.point(M,'handL',*P_.parts['handL']['pivot']); comp(M,q); h=M['handL']
     if hand is not None: from kit.puppet import mat; k=math.sqrt(abs(np.linalg.det(h[:2,:2]))); h=mat(q[0],q[1],hand,-k,k,*P_.parts['handL']['pivot'])      # the wrist towards the sleeve, the fingers across the shaft
     S.sprite_m(os.path.join(P_.dir,P_.parts['handL']['img']),h,z=z,**{'edge':getattr(S,'edge',0.),**fx}); return M
@@ -519,14 +525,14 @@ def grab(S,R,p,n,dk):
     i=n-12; ll=dict(shadow=.42,shadow_blur=16,shadow_off=(10,14),rim=.3); H=3130*HEADK; hc=lambda a:(a,0,0,1.,1.); dg=dangle(R,1.0,1.5)
     if i==1:      # he looks up at the sun; the Compass goes down
         ps=add(dg,dict(torso=-3,head=-8,crest=-10,armR=-14,foreR=-10,armL=6,foreLo=6),dict(h_compass=hc(-6))); cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2
-        S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face='power',swap={'mouth':'smirk'},show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0)),**ll); cz['z']=z0; return
+        S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face='power',swap={'mouth':'smirk'},show=('robe','crown','compass','openL'),sleeves='behind',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.0)),**ll); cz['z']=z0; return
     L=770.; tx,ty=SUNX+SUND[i]*.02,SUNY+TIPD[i]; ax=6.; h=HALF[i]; l=L*cos(math.radians(h)); hx,hy=tx-l*sin(math.radians(ax)),ty+l*cos(math.radians(ax)); fx_,fy_=hx+46*sin(math.radians(ax)),hy-46*cos(math.radians(ax))
     ps=add(dg,dict(torso=(-2,1,1,3,-4,-7,-3)[i-2],head=(-5,1,0,4,-6,-10,-4)[i-2],crest=(-8,-4,2,-12,16,20,4)[i-2],armR=-10,foreR=-6),dict(root=(0,0,(0,-6,-4,-12,10,22,14)[i-2])))
     sw={'mouth':('smirk','smirk','flat','flat','mad','mad','grin')[i-2]}
     def comp(M,q):
         if i>=4: litsun(S,n,p,dk)
         compass_up(S,hx,hy,ax,h,L,0,True,edge=.85,**{**ll,'shadow_blur':10,'shadow_off':(7,10)})
-    pull(S,FGX,FGY,H,p,0,ps,'power',sw,unproj(S,fx_,fy_),None,ll,gold=True,comp=comp,guess=(27,140),hand=180+ax-8,arm={2:(18,55),7:(20,70),8:(14,30)}.get(i),eye=1.1*dk)      # the fist is below the picture there
+    pull(S,FGX,FGY,H,p,0,ps,'power',sw,unproj(S,fx_,fy_),None,ll,gold=True,comp=comp,guess=(27,140),hand=180+ax-8,arm={2:(18,55),7:(20,70),8:(14,30)}.get(i),eye=1.1*dk,slv='behind')      # the fist is below the picture there
     if dk>0:
         c=(tx/540,-(SUNY+SUND[i])/540); S.shader(EVE,dict(c=(c[0],max(c[1],-.45)),d=dk),blend='mul'); S.shader(GLOW,dict(c=c,r=SUNR/540*1.3,k=.55*dk),blend='add')
 FGX,FGY=-300,2650

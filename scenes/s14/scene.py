@@ -3,7 +3,7 @@ from kit import *
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
-from paper import paper,psetup,tower_at,TOUCH,TAP
+from paper import paper,psetup,tower_at,TOUCH,UP
 from clock import tau,near,CUT0,CUT1
 import close
 import clock
@@ -32,11 +32,17 @@ def cloudbank():
     # banks high in the sky, long and flat
     for x,y,z,w,k,f,tone in [(-150,92,430,120,2,1,2),(-95,70,470,90,3,1,1),(170,98,440,130,4,-1,2),(235,60,480,110,2,-1,1),(-260,40,450,120,5,1,1),(90,120,500,100,3,1,2)]: out.append((x,y,z,w,k,f,tone,r.random(),0)); dr.append(.8)
     return np.array(out,'f4'),np.array(dr,'f4')
+def smile(at):
+    """two small stones at each corner of the mouth, one higher than the other"""
+    m=Model(at,9); m.push(np.eye(4),47)
+    for e in(-1,1):
+        for x,y in((.335,.495),(.415,.55)): m.box(e*x,y,-.70,.095,.085,.26,tex=None,mat=RUST); m.box(e*x,y-.035,-.69,.10,.035,.25,tex=None,mat=BLACK)
+    m.pop(); return m
 def setup(S):
     psetup(S); close.setup(S)
     at=A.atlas(); I=Ink(S,at,sm=4096); d=S.d=dict(I=I); d['cl'],d['dr']=cloudbank(); I.clouds([f'assets/cut/s14/cl_{n}.png' for n in CL]); U=I.upload
     d['lift']=U(god(at,'tower',2,mat=BONE,mat2=RUST)); d['look']=U(god(at,'fan',1,mat=TEAL,mat2=RUST)); d['seat']=U(god(at,'wheel',4,mat=RUST,mat2=TEAL,arms=4)); d['horn']=U(god(at,'horns',3,mat=TEAL,mat2=STONE))
-    d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
+    d['smile']=U(smile(at)); d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
 
 def camera(t):
     rt=t; t=tau(t); lean=float(ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)])); foc=B*(float(ks(t,[(.7,1.5),(4.8,1.)]))+(.05 if rt<CUT1 else .22)*lean); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; x=y=0.
@@ -113,16 +119,17 @@ def look(S,d,cam,rt,add):
     t=tau(rt); j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
     ball_=np.array([10.5,12.6-2.1*(sm(t,-.6,4.6)-sm(1.,-.6,4.6))+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
-    tilt=float(ks(t,[(11.6,0.),(12.5,-9.)])) if rt<CUT1 else float(ks(rt,[(TOUCH+.48,-9.),(TAP-.02,5.),(TAP+.25,5.),(TAP+.95,2.)]))          # after the push he puts his head on one side, to see whether it hangs straight
+    tilt=float(ks(t,[(11.6,0.),(12.5,-9.)])) if rt<CUT1 else float(ks(rt,[(UP+.05,-9.),(UP+.35,-4.),(16.08,-4.),(16.36,8.),(16.62,8.),(17.2,2.)]))          # after the shove it looks at the ring on its nail, and puts its head on one side
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.58,-.02,-.80]),sm(t,15.0,16.5)));       # done: it turns away from him
     hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); 
-    if rt>=CUT1: lid=float(keys(rt,[(14.5,.50),(14.95,.50),(15.15,.20),(15.68,.20),(15.84,.40),(16.05,.40),(16.16,.15),(16.38,.15),(16.48,1.),(16.6,1.),(16.82,.2),(21,.3)]))          # tired from the sigh; opens his eyes when he touches it
+    if rt>=CUT1: lid=float(keys(rt,[(14.5,.50),(14.72,.50),(14.84,.0),(15.6,.0),(15.8,.22),(16.02,.22),(16.10,1.),(16.18,1.),(16.32,.44),(16.7,.44),(16.95,.2),(21,.3)]))          # tired from the sigh; wide awake when the tower gives way; one blink at the ring, and a small smile
     br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
-    lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
-    ox,oy=(900.,330.) if rt<CUT1 else (float(ks(rt,[(14.2,660.),(TOUCH,0.),(TOUCH+.62,0.),(TOUCH+.86,74.),(TAP,0.),(TAP+.12,0.),(TAP+.4,70.),(17.9,900.)])),float(ks(rt,[(14.2,90.),(TOUCH,0.),(TAP+.2,0.),(17.9,480.)])))
-    tip=cam.unproj(tx+ox,ty+oy,9.6)          # it travels in, touches, pushes; waits; one small tap; goes
+    am=0. if rt<CUT1 else sm(rt,16.14,16.36)*(1-sm(rt,17.3,17.8)); br+=.10*am
+    lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); lk=lk if rt<CUT1 else mix(lk,(-.055,-.175),sm(rt,UP+.12,UP+.34)*(1-sm(rt,16.7,17.1))); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
+    ox,oy=(900.,330.) if rt<CUT1 else (float(ks(rt,[(14.2,660.),(TOUCH,0.),(UP+.10,0.),(UP+.48,190.),(16.5,196.),(17.9,900.)])),float(ks(rt,[(14.2,90.),(TOUCH,0.),(UP+.10,0.),(UP+.48,-46.),(16.5,-50.),(17.9,480.)])))
+    tip=cam.unproj(tx+ox,ty+oy,9.6)          # it travels in, touches, shoves; lifts the ring before the giant's eyes; goes
     # the left arm is down before the push begins: nothing else swings while we go to the tower
     reach=sm(t,8.7,11.2)*(1-sm(t,15.02,16.8)); away=sm(t,2.3,5.1); hold=ball_+np.array([7.0+1.6*sm(t,2.1,3.3),-1.2+.5*sm(t,2.1,3.3),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
@@ -132,6 +139,7 @@ def look(S,d,cam,rt,add):
     if reach>.02:                                                                      # put the real fingertip where it belongs
         for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
+    if am>0: Q_=P.copy(); Q_[47]=P[2]@T(0,-.07*(1-am),.30*(1-am)); add(d['smile'],Q_)          # the corners of its mouth go up by one course of stone
     for m_ in d['nailw'][:1 if rt<CUT1 else 2]: add(m_,P)                                 # his long nail; after the close shot it wears the little gold circle, right where it touches the tower
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''

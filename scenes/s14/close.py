@@ -102,7 +102,7 @@ def models(S,at,U): S.d['hand']=U(hand(at)); S.d['_up']=(at,U); a_,b_=widenail(a
 A0=CUT0; ARR=A0+1.5; TURN=11.36                              # the hand has arrived; it turns over and offers one finger to be measured
 def scr(cam,p): x,y,_=cam.proj(p); return x,y
 CA,CB,OH=(4,1166),(766,1150),(194,663)                       # the two points of his Compass, the tip of his open hand (pixels of the parts)
-Z=8.; HS=2.45; HBIG=5.2; TIPY=118.                                                # distance and size of the hand
+Z=8.; HS=2.45; HBIG=5.2; TIPY=131.                                                # distance and size of the hand
 def giant(S,cam,t,ks,sm,headto):
     d=S.d; u=t-A0
     # ---- the hand
@@ -133,6 +133,7 @@ BACK=[(-9.8,-5.6,23.,13.,2,1,3,.13,.10),(-3.4,-5.6,18.,8.,0,-1,3,.31,.08),(9.5,-
 FRONT=[(-3.7,-2.95,7.2,3.6,3,1,1,.21,-.05),(-1.5,-3.05,7.0,3.2,5,-1,3,.63,.02),(1.0,-3.25,6.9,3.0,1,1,0,.72,.0),(3.4,-3.30,6.8,3.2,0,-1,2,.83,.02),(-5.0,-2.6,7.3,2.6,4,-1,2,.91,.0)]
 def draw(S,t,SKY,PAL,CPAL,ks,sm,headto):
     d=S.d; I=d['I']; k=1.+.05*sm(t,CUT0-1.5,CUT1+1.); cam=Cam((0,0,0),foc=FOC*k); q=S.pp; p=step(t)
+    global ROT; u0=p-step(CUT0); ROT=[r for u_,r in TILT if u_<=u0+1e-6][-1]
     S.shader(SKY,dict(T=t*1.,sr=.86,ecl=0.,warm=.25,calm=0.,off=(-.80,.17)))
     giant(S,cam,t,ks,sm,headto)
     cl=np.array(BACK,'f4'); cl[:,0]+=np.array([.10,-.12,-.10,.12])*(t-11)-.55*sm(t,13.95,14.8); hz=(17.,60.,.34,.10)
@@ -153,10 +154,11 @@ def draw(S,t,SKY,PAL,CPAL,ks,sm,headto):
         v=lim(CUT0+u); hb=H(v); k_=1.+.05*sm(v,CUT0-1.5,CUT1+1.); c_=Cam((0,0,0),foc=FOC*k_); return np.array(scr(c_,(hb[K0+3]@np.array([0 if q is None else RR*math.cos(q),RY+(0 if q is None else RR*math.sin(q)),NTOP,1.]))[:3]))/k_
     ur=p-step(CUT0); ms=[d['ring'][min(6,int(round((ur-PLANT)*8)))]] if ur>=PLANT-1e-6 else []
     for i in range(n): hb=H(t+((i+.5)/n-.5)/48); I.draw(cam,[(d['hand'],hb)]+[(m_,hb) for m_ in ms],PAL,acc=(i,n),cl=fc,cpal=CPAL,bounds=((2.2,-.6,8.),5.),haze=(0,1,0,0),**{**kw,'low':(-1e9,-1e9,0),'lw':.95,'amb':.29,'kkey':.47})
-    q['nail']=nail; q['spot']=spot; S.camera(0,0,0,k); fool(S,q,t,p,lum); H(t)
+    q['nail']=nail; q['spot']=spot; S.camera(0,0,0,k); fool(S,q,t,p,lum); rubble(S,q,u0,lum); H(t)
     S.post.update(bloom=.30,paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017),vig=.34,grain=.018,sharpen=.10)
 # ---- the Compass that will not open wide enough: (film pose, opening in degrees, where the first point stands, slope of the finger, how far down the leg he holds it)
-LEG=2670*.4415*FH/3130; ROT=5.5                            # length of a leg on the screen; how crooked his floor is
+LEG=2670*.4415*FH/3130; ROT=9.                            # length of a leg on the screen; how crooked his floor is (draw sets it for every pose)
+TILT=[(0.,13.),(.125,13.6),(.25,18.),(.375,16.4),(.5,17.2),(.625,16.4),(.75,17.),(.875,15.),(1.,12.6),(1.125,10.6),(1.25,9.4),(1.375,9.),(5.375,9.),(5.625,9.8)]          # the third jerk; then it rocks back and holds, for now
 TRY={3.375:(24,.52),3.5:(50,.60),3.625:(74,.68)}              # HE MEASURES: opening, how far down the leg he holds it. As wide as it goes: a third of the nail
 PLANT=4.125                                                   # HE DRAWS: the point is planted, then the other leg walks round in six poses
 def legs(k,nail):
@@ -183,9 +185,18 @@ def divider(S,J,A,B,lum,back=False):
 # ---- the Fool, pose by pose (native angles: he faces left; 'f' 1 = turned to the hand with his open hand towards it, 0 = turned so that the Compass is towards it)
 def P_(x,f,face,swap=None,dy=0,**po): return dict(x=x,f=f,face=face,swap=swap or {},dy=dy,po=po)
 CLUTCH=dict(torso=14,head=-5,crest=-22,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134)     # behind the Compass, held up like a fence
-KEY=[(0.000,P_(-520,1,'shock',torso=7,head=12,crest=18,armL=70,foreLo=70,armR=-38,foreR=-30,h_compass=20,legL=8,legR=-14,shinR=8)),              # it comes: he leans away, hand up
-     (0.625,P_(-535,1,'shock',torso=11,head=15,crest=26,armL=86,foreLo=80,armR=-50,foreR=-36,h_compass=20,legL=12,shinL=-10,legR=-20,shinR=16)),
-     (1.125,P_(-522,1,'wonder',torso=5,head=7,crest=10,armL=44,foreLo=62,armR=-32,foreR=-24,h_compass=16,legL=6,legR=-10,shinR=6)),                 # it only waits
+SLIDE=dict(torso=20,head=10,crest=34,armL=132,foreLo=30,armR=-108,foreR=-30,h_compass=10,legL=42,shinL=-8,legR=22,shinR=-6,tasL=26,tasR=30)
+HOLD=dict(torso=-50,head=-6,crest=-30,armL=52,foreLo=8,armR=-52,foreR=-34,h_compass=10,legL=88,shinL=-118,legR=30,shinR=-104)
+KEY=[(0.000,P_(-318,1,'shock',{'eyes':'wide'},root=8,**SLIDE)),                                                                               # THE TOWER IS FALLING: he slides down the crooked floor
+     (0.125,P_(-240,1,'shock',{'eyes':'wide'},root=8,**{**SLIDE,'armL':112,'armR':-124,'crest':20,'legL':50})),
+     (0.250,P_(-176,1,'shock',{'eyes':'wide'},root=4,**{**HOLD,'torso':-34,'head':16,'crest':-60,'armL':70,'armR':-100,'legL':64,'shinL':-84,'legR':6,'shinR':-50})),                                # against the wall: a stone breaks off
+     (0.375,P_(-180,1,'shock',{'eyes':'down'},**HOLD)),                                                                                        # he looks down
+     (0.500,P_(-180,1,'shock',{'eyes':'down'},**{**HOLD,'crest':-38})),
+     (0.750,P_(-186,1,'shock',{'eyes':'wide'},**{**HOLD,'torso':-20,'head':8,'crest':-10,'armL':40})),                                          # something comes: he looks up
+     (0.875,P_(-250,1,'shock',{'eyes':'wide'},torso=8,head=8,crest=10,armL=96,foreLo=40,armR=-60,foreR=-36,h_compass=10,legL=34,shinL=-30,legR=-34,shinR=6)),   # up the slope again, backwards
+     (1.000,P_(-340,1,'shock',torso=12,head=12,crest=22,armL=80,foreLo=60,armR=-50,foreR=-36,h_compass=20,legL=10,shinL=-10,legR=-26,shinR=16)),
+     (1.125,P_(-420,1,'shock',torso=8,head=12,crest=18,armL=70,foreLo=70,armR=-38,foreR=-30,h_compass=20,legL=26,shinL=-20,legR=-14,shinR=8)),
+     (1.250,P_(-500,1,'wonder',torso=5,head=7,crest=10,armL=44,foreLo=62,armR=-32,foreR=-24,h_compass=16,legL=6,legR=-10,shinR=6)),                 # it only waits
      (1.500,P_(-505,1,'curious',torso=0,head=-4,crest=4,armL=26,foreLo=40,armR=-22,foreR=-18,h_compass=12,legL=6,legR=-8,shinR=4)),
      (1.875,P_(-488,1,'curious',torso=-5,head=4,crest=-4,armL=20,foreLo=34,armR=-20,foreR=-16,h_compass=12,legL=12,shinL=-8,legR=-12,shinR=4)),       # a step
      (2.125,P_(-440,1,'wonder',torso=-8,head=6,crest=-8,armL=48,foreLo=34,armR=-18,foreR=-14,h_compass=12,legL=18,shinL=-10,legR=-18,shinR=6)),
@@ -220,6 +231,12 @@ def fit(F,po,x,g):
     while st>.3:
         q=min(((err(best[1]+i*st,best[2]+j*st),best[1]+i*st,best[2]+j*st) for i in(-1,0,1) for j in(-1,0,1))); best,st=(q,st) if q[0]<best[0]-1e-6 else (best,st/2)
     return best
+def rubble(S,d,u,lum):
+    """stones that break off the wall where he hits it"""
+    for i,(t0,x,y,vx,vy,w) in enumerate([(.25,-58,296,170,-360,92),(.25,-30,336,250,-240,62),(.375,-112,318,60,-320,54),(.625,-84,330,130,-220,50)]):
+        v=u-t0
+        if v<-1e-6 or v>.9: continue
+        S.sprite(d['stone'][i%3],x+vx*v,y+vy*v+1250*v*v,w=w,rot=v*(300 if i%2 else -230)+50*i,tint=lum,sat=.95,shadow=.5,shadow_off=(-5,7),shadow_blur=8,rim=.3)
 def fool(S,d,t,p,lum):
     u=p-step(CUT0); key=[k for k in KEY if k[0]<=u+1e-6][-1]; K=key[1]; n=int(round(p*8)); po=dict(K['po']); w=.6*math.sin(n*1.7); trem=1. if 5.1<=u or u<1. or 3.625<=u<3.875 else 0.; F=d['fool']; f=bool(K['f']); T_=key[0] if trying(u) else None; x=K['x']
     po=add(po,dict(head=w+trem*(1.6 if n%2 else -1.6),torso=.5*w*(T_ is None)),{k:v for k,v in dangle(p,.55 if not trem else .9).items() if not (u>=5.4 and k in('tasL','tasR'))}); show=('crown',)+(('openL',) if f else ())

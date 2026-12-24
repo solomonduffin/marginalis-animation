@@ -35,20 +35,20 @@ for gx,g in G:
 CROWD=[(n,x,h*1.22,f,p,d) for i,(n,x,h,f,p,d) in enumerate(CROWD) if i%4!=3]      # fewer, larger, sharp
 CROWD.sort(key=lambda c:c[5]); RUN={i for i,c in enumerate(CROWD) if not c[0].startswith(('kneel','sol','trm','wrk')) and abs(c[1]-430)<190 and i%2==0}        # these make a run for it
 def psetup(S):
-    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower_dial.png'); d['tuft']=S.tex('assets/cut/s14/tuft.png'); d['hole']=S.tex('assets/cut/s14/hole.png'); d['mar']=Puppet(S,'assets/cut/fool/marotte_short'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
+    d=S.pp=dict(cast={n:Puppet(S,C+n) for n in {c[0] for c in CROWD}}); d['fool']=Puppet(S,'assets/cut/fool/motley'); d['tower']=S.tex('assets/cut/s14/tower_dial.png'); d['tuft']=S.tex('assets/cut/s14/tuft.png'); d['stone']=[S.tex(f'assets/cut/s14/stone{i}.png') for i in(0,1,2)]; d['mar']=Puppet(S,'assets/cut/fool/marotte_short'); d['strip']=S.tex('assets/cut/s14/strip.png'); d['turf']=S.tex('assets/cut/s14/turf.png'); d['crow']=[S.tex(f'assets/plates/s02/crow{i}.png') for i in(0,1,2)]; d['furrow']=S.tex('assets/plates/s02/furrow_tip.png'); d['hats']=[S.tex(C+n) for n in('hat_straw.png','hat_mauve.png','hat_grey.png')]
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
     if rt<CUT1: z,_,cx,cy=near(rt); return z,cx,cy-(1-sm(t,1.9,4.6))*560          # one long push towards the tower
     lean=ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)]); k=lean; z=1+.5*k; cx=60*k
     return z,cx,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
-LEAN=6.5; TOUCH=15.08; TAP=16.12                            # how crooked the tower is; when the finger touches it, and when it taps once more
+TOUCH=15.08; SHOVE=15.24; UP=15.5; FALLS=[(8.10,1.),(8.22,.7),(14.74,1.),(14.76,.6)]          # the finger touches the tower; shoves it; it stands. When stones break off, and how large
 def push(t):
-    """the tower: shift and lean (degrees). It stands crooked from the first moment; the finger sets it straight, like a picture on a wall: one long push, a look, one small tap."""
-    if t<CUT1-1e-6: return 0.,ks(t,[(2.5,3.5),(2.95,6.2),(3.9,5.6),(4.45,10.),(4.9,8.),(5.4,LEAN+2.)])          # it creaks, holds, and sinks over: this is what he needs help for
-    return ks(t,[(TOUCH,0.),(TOUCH+.60,-34.),(TAP,-34.),(TAP+.12,-40.)]),ks(t,[(TOUCH,LEAN+2.),(TOUCH+.60,2.6),(TOUCH+.72,3.3),(TOUCH+.85,2.9),(TAP,2.9),(TAP+.12,-.9),(TAP+.25,.35),(TAP+.4,0.)])
+    """the tower: shift and lean (degrees). It is falling; the finger sets it straight with one shove."""
+    if t<CUT1-1e-6: return 0.,ks(t,[(2.5,3.),(2.95,5.),(3.4,3.8),(3.9,4.6),(7.46,4.6),(7.62,11.),(7.8,9.4),(8.02,9.6),(8.2,16.),(8.36,14.6),(8.62,15.)])          # crooked from the first moment; then it gives way in two jerks (the third is in the close shot)
+    return 0.,ks(t,[(14.5,10.5),(14.70,10.5),(14.86,17.5),(14.98,16.),(SHOVE,16.4),(UP,-3.2),(UP+.14,1.8),(UP+.28,-.7),(UP+.42,0.)])          # once more it gives way; the finger touches it, and with one shove it stands
 def tower_at(t):
-    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838,1190); return (x-cx)*z,(y-cy)*z
+    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838 if t<CUT1 else 800,1190); return (x-cx)*z,(y-cy)*z
 BIRDS=[(np.random.default_rng(40+i).random(6)) for i in range(26)]
 def birds(S,t):
     """the birds of the shoulder towns leave when the giant bends"""
@@ -70,12 +70,20 @@ def paper(S,t,cam):
     S.sprite(d['strip'],-60,GY-10,w=2700,anchor=(.5,0),tint=tone(0,.90),sat=.9,shadow=.55,shadow_off=(0,-7),shadow_blur=22,rim=.3)
     S.sprite(d['turf'],-420,GY+13,w=1450,anchor=(.5,.5),tint=tone(-300,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6); S.sprite(d['turf'],760,GY+14,w=1300,flip=True,anchor=(.5,.5),tint=tone(700,.92),sat=.85,shadow=.3,shadow_off=(2,4),shadow_blur=6)
     dx,rot=push(t); x=TX+dx
-    if t>=TOUCH-.01: S.sprite(d['hole'],TX+26,GY+7,w=62,sy=.55,anchor=(.5,.5),tint=tone(TX,.62),sat=.8,shadow=0)          # bare earth where the tower stood: it lies under the foot until the tower moves
     S.sprite(d['tower'],x,GY+5,h=TH,rot=rot,anchor=(AX,1),tint=tone(TX,1.04),sat=.95,shadow=.5,shadow_off=(7,6),shadow_blur=11,rim=.42)
     fool(S,d,t,p,tpt(x,rot,455,305),rot,tone(TX,1.06))
-    S.sprite(d['tuft'],x-6,GY-10,w=100,sy=.55,anchor=(.5,0),tint=tone(TX,.92),sat=.85,shadow=0)          # the grass in front of its foot
+    stones(S,d,t,p,tone(TX,1.))
+    S.sprite(d['tuft'],x+8,GY-13,w=230,sy=.50,anchor=(.5,0),tint=tone(TX,.92),sat=.85,shadow=.25,shadow_off=(0,-2),shadow_blur=4)          # it stands in the grass, both corners
     crowd(S,d,t,p,j,tone,x)
     marotte(S,d,t,p,tone)
+def stones(S,d,t,p,tint):
+    """what breaks off the wall when it gives way: paper, 8 poses a second"""
+    for i,(t0,k) in enumerate(FALLS):
+        u=p-t0
+        if not 0<=u<.9 or (t0<CUT1)!=(t<CUT1): continue
+        x,y=tpt(TX,push(t0+.1)[1],1105,330); y+=-46*u+430*u*u if t<CUT1 else 1150*u*u          # the second time they are down before the finger is there
+        if y>GY+16: continue
+        S.sprite(d['stone'][i%3],x+4+(46+18*(i%3) if t<CUT1 else 60*(i-3)-10)*u,y,w=24*k**.5+3,rot=u*(260 if i%2 else -190)+40*i,tint=tint,shadow=.4,shadow_off=(3,4),shadow_blur=4,rim=.2)
 def flock(S,t):
     """a few birds cross the sun from the first frame on: paper, 8 poses a second, in front of the giants"""
     if t>4.2: return
@@ -83,28 +91,38 @@ def flock(S,t):
     for i in range(7):
         r=np.random.default_rng(300+i).random(5); u=p-.05*i; x=-470+(250+50*r[0])*u-62*i*(1 if i%2 else .6)+30*r[1]; y=-10-46*u*(1+.4*r[2])+44*((i+1)//2)*(1 if i%2 else -1)*.7+12*math.sin(p*3+r[3]*6)
         S.sprite(S.pp['crow'][[0,1,2,1][int(p*8+i*1.7)%4]],x*k,y*k,w=(54+20*r[4])*k,flip=False,rot=-10+6*math.sin(p*2+i),tint=(.30,.16,.17),shadow=0)
+def slide(k):
+    """on his heels, down the crooked floor"""
+    return dict(torso=20+3*k,head=10,crest=34,armL=128+10*k,foreLo=30,armR=-104+10*k,foreR=-30,h_compass=10,legL=42,shinL=-8,legR=22,shinR=-6,tasL=30,tasR=34,earL=20,earR=20)
+def hold(k):
+    """over the wall, looking down"""
+    return dict(torso=-34+2*k,head=-14+3*k,crest=-30+4*k,armL=72,foreLo=10,armR=-70,foreR=-30,h_compass=-20,legL=36,shinL=-52,legR=-14,shinR=-20,tasL=-24+6*k,tasR=-20-6*k,earL=-16,earR=-16)
 def fool(S,d,t,p,top,rot,tint):
     """small on his tower in the wide shots: proud, then frozen; after the cut he crouches where the close shot left him"""
-    H=775*TS; k=1 if int(round(p*8))%2 else -1; k2=1 if int(round(p*4))%2 else -1; q=tau(p); dy=0.; dx=0.; show=('compass','crown'); fl=True
+    H=775*TS; k=1 if int(round(p*8))%2 else -1; k2=1 if int(round(p*4))%2 else -1; q=tau(p); dy=0.; dx=0.; show=('compass','crown'); fl=True; hop=0.; seat=False
     CR=dict(torso=14,head=-5,crest=-22+2*k,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134)
     a_=math.radians(rot)
-    if 2.55<=p<7.6:
+    if 2.55<=p<3.5 or 7.45<=p<CUT1:
         fl=True
-        if p<3.9: pose=dict(head=-10*k,crest=26*k,torso=-9+5*k,armL=112-14*k,foreL=26,armR=-46+22*k,foreR=-20,legL=20,shinL=-10,legR=-20,shinR=12,tasL=22*k,tasR=22*k); f='shock' if p<3.2 else 'worry'          # it gives way under him: he rows with his arms
-        elif p<4.7: dx=[14,34,50][min(2,int((p-3.9)/.29))]; pose=dict(head=-14,crest=-34,torso=-16,armL=126,foreLo=24,armR=-84,foreR=-40,legL=-34,shinL=-6,legR=-52,shinR=-4,tasL=-30,tasR=-34,earL=-20,earR=-20); f='shock'; show+=('openL',)          # he slides
-        elif p<6.45: dx=52; pose=dict(torso=16,head=-4+2*k,crest=-24+3*k,armL=84,foreLo=6,armR=-30,foreR=-60,h_compass=-30,legL=92,shinL=-128,legR=48,shinR=-118); f='worry' if p<5.8 else 'curious'; show+=('openL',)          # and holds on to the wall
-        else: dx=[40,26,12,2,0][min(4,int((p-6.45)/.14))]; pose=add(dict(head=-6,crest=-12+8*k,torso=8,armL=150+16*k,foreLo=20,armR=-30,foreR=-20,legL=18+6*k,shinL=-14,legR=-20+6*k,shinR=14),dangle(p,1.)); f='shock' if p<7.1 else 'curious'; show+=('openL',)          # climbs back, waves: help!
+        if p<8.0: dx=10 if p>7 else 0; pose=dict(head=-10*k,crest=26*k,torso=-9+5*k,armL=112-14*k,foreL=26,armR=-46+22*k,foreR=-20,legL=20,shinL=-10,legR=-20,shinR=12,tasL=22*k,tasR=22*k); f='shock' if p<3.2 or p>7 else 'worry'          # it gives way under him: he rows with his arms
+        else: dx=[10,18,30,42,52][min(4,int(round((p-8.)*8)))]; pose=slide(k); f='shock'; show+=('openL',)          # and slides
     elif p<CUT1:
         if q<8.6: pose=add(dict(head=5*math.sin(p*1.3),armR=-34-26*max(0,math.sin(p*1.05)),foreR=-20,armL=34,foreL=30,crest=8*math.sin(p*2),torso=2*math.sin(p*1.1),legL=9,legR=-9),dangle(p,8)); f='smug'
         elif q<9.6: pose=add(dict(head=10,crest=22,torso=5,armL=30,foreL=20,armR=-24,legL=8,legR=-10),dangle(p,1.2)); f='curious' if q<9.1 else 'wonder'
         else: pose=dict(head=14+k*1.2,crest=27+k*3,torso=9,armL=70+k*2,foreLo=70,armR=-44-k*2,foreR=-30,legL=12,shinL=-10,legR=-20,shinR=16,tasB=-6*k); f='shock'; show+=('openL',)      # frozen, one hand up
-    elif p<TOUCH-.06: pose=CR; f='worry'; show+=('openL',)          # crouched round the Compass, where the close shot left him
-    elif p<TOUCH+.5 or TAP-.02<=p<TAP+.2: pose=dict(head=16*k,crest=-36*k,torso=9*k,armL=118+12*k,foreLo=30,armR=-112+12*k,foreR=-24,legL=26,shinL=-22,legR=-26,shinR=22,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dx=2.4*k; show+=('openL',)
-    elif p<TAP+.6: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=64,foreL=-20,armR=-52,foreR=10,legL=24,shinL=-24,legR=-24,shinR=24,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if p<TAP+.35 else 'blink'
+    elif p<14.7: pose=CR; dx=-12; f='worry'; show+=('openL',)          # crouched round the Compass, where the close shot left him
+    elif p<14.95: dx=14 if p<14.8 else 44; pose=slide(k); f='shock'; show+=('openL',)          # it gives way again, he slides
+    elif p<SHOVE+.1: dx=62; pose=hold(k); f='shock'; show+=('openL',)          # and hangs over the wall. The finger touches it
+    elif p<15.8: i=min(3,int(round((p-15.375)*8))); dx=[44,22,2,-6][i]; hop=[-16,-40,-34,-8][i]; pose=dict(head=[14,-8,-12,6][i],crest=[40,30,-30,-40][i],torso=[10,-4,4,10][i],armL=[130,150,140,110][i],foreLo=30,armR=[-110,-130,-120,-90][i],foreR=-24,legL=[40,62,80,86][i],shinL=[-30,-50,-30,-10][i],legR=[-30,30,60,72][i],shinR=[10,-40,-30,-4][i],tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; show+=('openL',)          # up it goes, and he with it
+    elif p<17.1: n_=int(round((p-15.875)*8)); hop=[0,-6,0][min(2,n_)]; seat=True; pose=add(dict(head=[-10,8,2][min(2,n_)]+1.5*k2,crest=[-40,20,-12][min(2,n_)],torso=12,armL=-34 if n_<3 else 30,foreLo=16,armR=-46,foreR=-20,h_compass=30,legL=84,shinL=-8,legR=72,shinR=2),dangle(p,1.)); f='shock' if n_<3 else 'wonder' if p<16.6 else 'worry'; show+=('openL',)          # and sits: how large that finger is, how small his ring
     else: pose=add(dict(head=12,armL=40,foreL=10,armR=-30,foreR=-10,crest=-16,torso=2,legL=8,legR=-10),dangle(p,1.)); f='worry'            # looks after it, alone again with his Compass
     top=(top[0]+dx*math.cos(a_),top[1]+dx*math.sin(a_)); dx=0.
-    M=d['fool'].solve(top[0]+dx,top[1],H,pose,fl,rot,1.,.5,3,t); dy=top[1]+4.-max(d['fool'].point(M,s_,150,1185)[1] for s_ in('shinL','shinR'))          # he stands on his lower foot, whatever the knees do
-    d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(3,4),shadow_blur=5,rim=.42,jitter=.5)
+    M=d['fool'].solve(top[0]+dx,top[1],H,pose,fl,rot,1.,.5,3,t); dy=top[1]+4.-max(d['fool'].point(M,s_,150,1185)[1] for s_ in('shinL','shinR'))+hop          # he stands on his lower foot, whatever the knees do
+    if seat: dy=top[1]+3.-max(d['fool'].point(M,'hips',400,500)[1],max(d['fool'].point(M,s_,150,1100)[1] for s_ in('shinL','shinR'))-5)+hop
+    e_=1.7/pcam(t)[0]          # a dark edge like the ink of the giants: he must not be lost against the pale cloud
+    if t<17.2:
+        for a in range(8): d['fool'].draw(top[0]+dx+e_*math.cos(a*math.pi/4),top[1]+dy+e_*math.sin(a*math.pi/4),H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=(.3,.3,.3),flat=1.,flatcol=(.13,.06,.045),shadow=0,rim=0,edge=0.,jitter=.5)
+    d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=tuple(.94*v for v in tint),sat=1.12,shadow=.35 if t>=17.2 else 0,shadow_off=(3,4),shadow_blur=5,rim=.42 if t>=17.2 else .12,jitter=.5)
 M0,M1=16.625,17.75
 def marotte(S,d,t,p,tone):
     """she is looking for him: hops along the green strip among the little people, always towards his tower"""
@@ -130,8 +148,8 @@ def crowd(S,d,t,p,j,tone,tx):
             u=int((p*1.6+ph)%2); fl=fl if u else 1-fl; po=IDLE(P,p,ph); face=['calm','shock','calm','happy'][int(ph*3.9)]
         else: po=LOOKUP(P,p,ph); face='shock'
         run=0
-        if TOUCH+.1<=t<TAP+.55 and abs(x-TX)<470 and k and not n.startswith('kneel'):          # up it goes: hands in the air, a hop
-            b_=int(round(p*8)+ph*9)%4; po=add(LOOKUP(P,p,ph),_own(P,{a:v*(1. if b_<2 else .7) for a,v in k.items()})); face='shock' if t<TOUCH+.35+ph*.3 else 'happy'; yy=yy-[0,7,9,2][b_]*(t>TOUCH+.35+ph*.3)
+        if SHOVE+.1<=t<16.67 and abs(x-TX)<470 and k and not n.startswith('kneel'):          # up it goes: hands in the air, a hop
+            b_=int(round(p*8)+ph*9)%4; po=add(LOOKUP(P,p,ph),_own(P,{a:v*(1. if b_<2 else .7) for a,v in k.items()})); face='shock' if t<UP+ph*.3 else 'happy'; yy=yy-[0,7,9,2][b_]*(t>UP+ph*.3)
         if 9.4<o<11.2 and i in RUN: u=(o-9.4)/1.8; run=(-1)*150*u*(1 if x>TX else -1); po=add(VWALK(P,p,h,2.6,1.5,ph*6),_own(P,k)); fl=1; face='scared'          # a few make a run for it
         elif o>=11.2 and i in RUN: run=-150
         if run<-60 and o>=11.2: pass

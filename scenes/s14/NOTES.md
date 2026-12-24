@@ -118,3 +118,24 @@ MOVED: 10.88 -> 10.75, the point is planted (tock)
 MOVED: 10.88 -> 10.88, the gold line begins, six strokes: 10.88, 11.00, 11.12, 11.25, 11.38, 11.50 (scratch of metal on horn, rising)
 MOVED: 11.50 -> 11.50, the ring closes. It is gold leaf, not light: a clear small ping, no hum afterwards
 MOVED: 13.20 -> 13.20, the people cheer (until 14.6)
+
+## THE TOWER FALLS, THE FINGER RIGHTS IT (24 December, 10:10; the version before is in out/versions/s14_heart)
+Cause and effect in the order: the tower gives way in jerks, he slides and hangs over the wall; the finger touches it and rights it with ONE shove; he is thrown up and sits; only then the giant looks at the little ring on its nail, blinks once and smiles a little. No second tap any more, no shift of the tower: it turns on its foot, which stands in the grass (`tuft`, wider). `paper.push` (wide shots), `close.TILT` (close shot; `ROT` is set for every pose, `TIPY` went down with the floor so that the measuring and the ring fit as before), `scene.smile` (two small stones at each corner of the mouth), `stones.py` (cuts three stones out of the wall of the tower itself: `assets/cut/s14/stone0..2.png`). In the wide shots he has a dark ink edge. First and last picture are pixel for pixel the same as before (rendered stills compared).
+Still weak: his fist sits up to 25 px beside the leg of the Compass while he draws (11.1-11.5), as before.
+
+All in seconds of the film; they replace what the lists above say about the tower, the tap and the blink:
+MOVED: 2.55 -> 2.50, the tower gives way only a LITTLE and holds (one creak, his bells); 3.0-5.4 he stands and is proud
+MOVED: 3.25 -> 5.50, FIRST JERK of the tower (stone cracks, a deep creak, bells), until 5.62
+MOVED: 3.55 -> 6.05, SECOND JERK, louder, until 6.20; he slides from 6.00 (cloth, bells) through the cut at 6.63; two small stones break off at 6.12 and 6.25
+NEW: 6.88, THIRD JERK in the close shot, he hits the wall (thud), stones break off at 6.88, 7.00 and 7.25 and fall; 7.00-7.38 he looks down: hold the breath
+NEW: 7.50-7.90, the tower rocks back with a groan while he climbs up the slope backwards
+MOVED: 7.35 -> 7.35, "the tower shakes a little": still there, now part of the third jerk
+NEW: 12.70-12.86, the tower gives way AGAIN (creak, crack, bells), he slides; two stones fall 12.75-13.15
+MOVED: 13.08 -> 13.08, the finger touches the tower: a small tock, then a short silence
+MOVED: 13.08-13.68 -> 13.24-13.50, THE SHOVE: one move, stone on stone; at 13.50 the tower stands (a solid thump), rocks out until 13.90
+NEW: 13.50-13.75 he is in the air, 13.75 lands, 13.88 sits (thump, bells)
+MOVED: 13.20 -> 13.35, the people cheer (until 14.6)
+MOVED: 13.60 -> 13.60-13.98, the finger lifts and draws back: the ring is before the giant's face
+MOVED: 14.12 -> none, the small second tap is gone
+MOVED: 14.40 -> 14.10, the giant's ONE BLINK, at the ring (two soft stone clicks); 14.14-14.36 the corners of its mouth go up, the head tilts (a tiny warm sound)
+MOVED: 14.60 -> 14.60, the finger leaves, with the ring (unchanged). Everything after that is unchanged

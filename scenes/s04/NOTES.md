@@ -124,3 +124,20 @@ THE PEAK (24 December, 06:20), three lines:
 - 18.5-19.625 is now a close shot of the child, `peak()` in scene.py (art: bake_peak.py -> assets/cut/s04/pk_*.png, assets/plates/s04/pkwall.png; own drawing in the manner of bake_figs.py, plaster from the hatching of the same Piranesi print). The line stops at its fingers 18.86, breaks through 18.875, takes hand and arm by 19.0, the face 19.0-19.21, eyes wide open; grey until 19.625; the flower reaches after it (19.0), its hand goes grey 19.25, it looks at it 19.375, snatches it back 19.5; he laughs in the dark at the right edge and does not look. 19.625 cut to the wide. Frame 0 and frame 479 are pixel for pixel the old ones.
 - SOUND: all hits stay (18.0-18.375 wrenches, 18.5 groan, 18.875 thud, 18.95 one voice goes out, 19.0 and 19.125 scrapes). Only different: at 18.625 the leaf is no longer in the picture (that scrape may stay, quiet, or go), and the two scrapes 19.0 and 19.125 are both the flower now. New picture cuts: 18.5 and 19.625.
 - Weak: from 19.75 the flower's hand is red inside the ring (the locked last frame has it so); the last wide is only 0.375 s; near shot 17.5-18.5 untouched except that the child keeps its arms down from 18.0 and he is curled up one pose earlier (18.375). Old version: out/versions/s04_peak.
+
+THE GREY CHILD (24 December, 10:07), holds over the lines above:
+- The close shot is now 18.0-19.625 (was 18.5-19.625), everything in it 0.5 s earlier; `PKS` in scene.py: the numbers in pline, pchild, pflower, pflakes are 0.5 more than the film time. The half second goes to the grey child: fully grey in the picture from 18.75 to 19.625 (0.875 s, was 0.375). It is taken from the wide 17.5-18.0 (was 1.0 s): three squeezes instead of four.
+- Flower and child hold hands from 17.625 and in the close shot from its first frame. The line runs right through the joined hands (18.79-18.87); at 18.875 they are apart, the flower's red hand open outside the line, the child's grey one inside. 18.75 the child looks at its grey hand, 18.875 it holds it before its face, 19.125 it lowers it and looks up at him, still until the cut. He laughs and does not look.
+- Art: bake_grey.py -> assets/cut/s04/pg_*.png and pk_hD_hand, pk_hD_up, pk_hD_us (not used) .png; own drawing with the brush of bake_peak.py; no new source. The older pk_D_*, pk_C_* bodies are loaded but no longer used.
+- Not changed: 0-17.5 and 19.625-20. Old version: out/versions/s04_heart.
+
+MOVED: 18.0, 18.125, 18.25, 18.375 four wrenches -> 17.625, 17.75, 17.875 three wrenches
+MOVED: 18.25 -> 17.84, the star goes out (fades 17.76-17.92)
+MOVED: 18.5 -> 18.0, cut to the close shot; he strains, the ring crawls, metal groan (18.0-18.36)
+MOVED: 18.68, 18.78 -> 18.18, 18.28, small painted hand scrapes on the line
+MOVED: 18.875 -> 18.375, the ring springs out: thud
+MOVED: 18.95 -> 18.45, one voice of the chord goes out
+MOVED: 19.0, 19.125 -> 18.5, 18.625, the line runs over arm and face
+MOVED: 19.21 -> 18.71, the child is fully grey: nearly silent from here until the cut at 19.625
+MOVED: 19.5 (flower snatches back its hand) -> 18.875, the two hands are parted; very small. After it nothing sounds until 19.625
+SAME: 17.5 cut to the last wide shot, 19.625 cut to the wide, 20.0 end

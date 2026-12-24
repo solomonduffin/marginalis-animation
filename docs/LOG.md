@@ -227,3 +227,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **09:56** 09:56 last mix (09:54) in the film: numbers in docs/SOUND.md, ten moments for a human ear in docs/SOUND.md.
 
 **10:01** 10:02 three fresh critics on the finished film (docs/watch_0957.md): story retold in full without help, 'I would release it', no point worth holding it back. Safe copy out/film/old/film_0956.mp4. One last round for the heart of the story: the wall child comes back and the stitches become a seam (s18, s19), the grey child held longer (s04), the giant's thumb (s14), the wish before the fold (s15), the siege (s11). In line by 10:32.
+
+**10:07** 10:08 s04 final 10:07 approved: joined hands parted, the grey child looks at its hand, then up at him (0.9 s).
+
+**10:09** 10:10 s14 final 10:09 approved: the tower leans clearly, he holds on, the thumb with his ring pushes it upright.
+
+**10:12** s11 final 10:12 approved: new crisp ground, ink on the enlarged buildings, arm under the robe, shocked sun. s14 second final 10:11 approved. Joins 11-12 1.33, 10-11 as before.
