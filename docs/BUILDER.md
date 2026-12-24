@@ -34,3 +34,10 @@ You own one scene. You are a film-maker, not a coder filling a ticket: the goal 
 - Your report: what happens second by second as it truly appears, weakest shot, anything unfinished. Be honest: a critic will look at the frames without seeing your report.
 
 **History.** The user wants to see how the film improved over time. `render.py --preview` and `--final` of a whole scene save a small copy in `history/` by themselves. When you reach a turning point (first good still, a before and after), add it: `python tools/history.py add FILE "one-line caption" --scene sNN`. Never add reference images.
+
+## Sharing the computer
+Many builders work at once on one laptop. The GPU has a queue that render.py and tools/blend.py use by themselves. The CPU has a queue with two places, and you must use it for anything of your own that computes for more than about 15 seconds (baking plates, cutting many parts, simulations, encoding):
+
+    .venv/Scripts/python.exe -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake.py
+
+Short look-ups, crops and contact sheets do not need it. Put `import cv2; cv2.setNumThreads(4)` near the top of heavy scripts. Bake once, save the result, and never recompute what has not changed.

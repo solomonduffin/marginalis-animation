@@ -1,0 +1,268 @@
+"""The hero book, the table and the candle, for scenes 01 and 19. Run through tools/blend.py:
+  python tools/blend.py "s01 still" scenes/s01/book3d.py s01 --t 1.0,3.9 --w 960 --samples 24 --out out/frames3d/s01_test
+  python tools/blend.py "s01 frames" scenes/s01/book3d.py s01 --a 0 --b 204 --w 1920 --samples 64 --out out/frames3d/s01
+Writes one .npz per frame: rgb (linear light, half float) and page (u, v, coverage of the hero page), so the painted page can change without rendering again."""
+import bpy,bmesh,sys,os,math,time,argparse,importlib
+import numpy as np
+ROOT=os.getcwd(); sys.path[:0]=[os.path.join(ROOT,'tools'),os.path.join(ROOT,'scenes','s01')]
+from blend_common import gpu
+import path as PT
+from path import *
+a=argparse.ArgumentParser(); a.add_argument('which'); a.add_argument('--t'); a.add_argument('--a',type=int,default=0); a.add_argument('--b',type=int,default=0); a.add_argument('--w',type=int,default=960); a.add_argument('--h',type=int); a.add_argument('--samples',type=int,default=24); a.add_argument('--out',required=True); a.add_argument('--chunk',type=float,default=110); a.add_argument('--step',type=int,default=1); a.add_argument('--blend')
+o=a.parse_args(sys.argv[sys.argv.index('--')+1:]); LATE=o.which.startswith('s19'); TX=os.path.join(ROOT,'assets','plates','s01')
+bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; rng=np.random.default_rng(7)
+# ------------------------------------------------------------ helpers
+def img(p,data=False):
+    p=p if os.path.isabs(p) else os.path.join(TX,p); i=bpy.data.images.load(p,check_existing=True)
+    if data: i.colorspace_settings.name='Non-Color'
+    return i
+class Mat:
+    def __init__(s,name):
+        s.m=bpy.data.materials.new(name); s.m.use_nodes=True; s.t=s.m.node_tree; s.b=s.t.nodes['Principled BSDF']; s.out=s.t.nodes['Material Output']
+    def n(s,k,**p):
+        n=s.t.nodes.new('ShaderNode'+k)
+        for a,v in p.items():
+            if a[0]=='_': 
+                key=a[1:]; key=int(key) if key.isdigit() else key.replace('_',' ')
+                n.inputs[key].default_value=v
+            else: setattr(n,a,v)
+        return n
+    def l(s,a,b): s.t.links.new(a,b)
+    def set(s,**k):
+        for a,v in k.items(): s.b.inputs[a.replace('_',' ')].default_value=v
+        return s
+    def tex(s,p,data=False,scale=None,ext='EXTEND'):
+        n=s.n('TexImage'); n.image=img(p,data); n.extension=ext; n.interpolation='Cubic'
+        if scale: c=s.n('TexCoord'); m=s.n('Mapping'); m.inputs['Scale'].default_value=scale; s.l(c.outputs['UV'],m.inputs[0]); s.l(m.outputs[0],n.inputs[0])
+        return n
+    def bump(s,sock,strength,dist,prev=None):
+        b=s.n('Bump',_Strength=strength,_Distance=dist); s.l(sock,b.inputs['Height'])
+        if prev: s.l(prev.outputs[0],b.inputs['Normal'])
+        s.l(b.outputs[0],s.b.inputs['Normal']); return b
+def mesh(name,V,F,mat=None,uv=None,smooth=True,col=None):
+    me=bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in np.asarray(V,float)],[],[tuple(map(int,f)) for f in F]); me.update()
+    if uv is not None:
+        L=me.uv_layers.new(name='UV'); vi=np.empty(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',vi); L.data.foreach_set('uv',np.asarray(uv,np.float32)[vi].ravel())
+    if smooth: me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool))
+    ob=bpy.data.objects.new(name,me); S.collection.objects.link(ob)
+    if mat: me.materials.append(mat.m if isinstance(mat,Mat) else mat)
+    return ob
+def grid(name,P,mat,uv=None,closed=False,flip=False):
+    r,c=P.shape[:2]; F=[]
+    for j in range(r-1):
+        for i in range(c if closed else c-1): i2=(i+1)%c; q=(j*c+i,j*c+i2,(j+1)*c+i2,(j+1)*c+i); F.append(q[::-1] if flip else q)
+    if uv is None: uv=np.stack(np.meshgrid(np.linspace(0,1,c),np.linspace(0,1,r)),-1)
+    return mesh(name,P.reshape(-1,3),F,mat,np.asarray(uv).reshape(-1,2))
+def lathe(name,prof,mat,at=(0,0,0),seg=96,jit=None,sub=6):
+    p=np.asarray(prof,float); q=[]
+    for i in range(len(p)-1):
+        a,b,c,d=p[max(i-1,0)],p[i],p[i+1],p[min(i+2,len(p)-1)]; u=np.linspace(0,1,sub,endpoint=False)[:,None]; q.append(b+u*(c-b) if sub<3 else .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u**2+(3*b-a-3*c+d)*u**3))
+    p=np.vstack(q+[p[-1:]]); p[:,0]=np.maximum(p[:,0],0); th=np.linspace(0,2*np.pi,seg,endpoint=False); R=p[:,0][:,None]*np.ones(seg)[None]; Z=p[:,1][:,None]*np.ones(seg)[None]
+    if jit: R,Z=jit(R,Z,th[None])
+    ob=grid(name,np.stack([R*np.cos(th)+at[0],R*np.sin(th)+at[1],Z+at[2]],-1),mat,closed=True); return ob
+def tube(name,C,r,mat,seg=8,uvl=1.):
+    C=np.asarray(C,float); r=np.broadcast_to(r,(len(C),)); T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; n=np.cross(T[0],(0,0,1.)); n=n/np.linalg.norm(n) if np.linalg.norm(n)>.1 else np.array([1.,0,0]); P=[]
+    for i in range(len(C)):
+        n=n-T[i]*(n@T[i]); n/=np.linalg.norm(n); b=np.cross(T[i],n); th=np.linspace(0,2*np.pi,seg,endpoint=False)[:,None]; P.append(C[i]+r[i]*(np.cos(th)*n+np.sin(th)*b))
+    return grid(name,np.array(P),mat,closed=True)
+def setv(ob,P): ob.data.vertices.foreach_set('co',np.asarray(P,np.float32).ravel()); ob.data.update()
+# ------------------------------------------------------------ materials
+leather=Mat('cover'); c=leather.tex('cover.jpg'); h=leather.tex('cover_h.png',True); m=leather.tex('cover_m.png',True); leather.l(c.outputs[0],leather.b.inputs['Base Color']); leather.l(m.outputs[0],leather.b.inputs['Metallic'])
+mr=leather.n('MapRange',**{'_To_Min':.40,'_To_Max':.30}); leather.l(m.outputs[0],mr.inputs[0]); ns=leather.n('TexNoise',_Scale=38.,_Detail=6.); ad=leather.n('Math',operation='MULTIPLY_ADD'); ad.inputs[1].default_value=.22; leather.l(ns.outputs[0],ad.inputs[0]); leather.l(mr.outputs[0],ad.inputs[2]); sb=leather.n('Math',operation='SUBTRACT',_1=.08); leather.l(ad.outputs[0],sb.inputs[0]); leather.l(sb.outputs[0],leather.b.inputs['Roughness'])
+gr=leather.n('TexVoronoi',_Scale=420.); b0=leather.bump(gr.outputs[0],.10,.0006); leather.bump(h.outputs[0],1.,.022,b0); leather.set(Specular_IOR_Level=.55)
+spine=Mat('spine'); c=spine.tex('spine.jpg'); h=spine.tex('spine_h.png',True); spine.l(c.outputs[0],spine.b.inputs['Base Color']); spine.bump(h.outputs[0],1.,.02); spine.set(Roughness=.42)
+plain=Mat('leatherplain').set(Base_Color=(.085,.022,.010,1),Roughness=.45); n=plain.n('TexNoise',_Scale=60.,_Detail=8.); plain.bump(n.outputs[0],.35,.004)
+inside=Mat('inside'); c=inside.tex('inside.jpg'); inside.l(c.outputs[0],inside.b.inputs['Base Color']); inside.set(Roughness=.7); n=inside.n('TexNoise',_Scale=25.,_Detail=6.); inside.bump(n.outputs[0],.2,.004)
+def metal(name,col,ro,scr=.25):
+    M=Mat(name).set(Base_Color=(*col,1),Metallic=1.,Roughness=ro); n=M.n('TexNoise',_Scale=9.,_Detail=9.,_Roughness=.7); r=M.n('ValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.66; r.color_ramp.elements[0].color=(*(x*.30 for x in col),1); r.color_ramp.elements[1].color=(*col,1); M.l(n.outputs[0],r.inputs[0]); M.l(r.outputs[0],M.b.inputs['Base Color'])
+    q=M.n('Math',operation='MULTIPLY_ADD',_1=-.30,_2=ro+.20); M.l(n.outputs[0],q.inputs[0]); M.l(q.outputs[0],M.b.inputs['Roughness']); n2=M.n('TexNoise',_Scale=70.,_Detail=3.); M.bump(n2.outputs[0],scr,.0016); return M
+brass=metal('brass',(.70,.45,.16),.27); pewter=metal('pewter',(.32,.31,.29),.34)
+strap=Mat('strap'); c=strap.tex('strap.jpg'); strap.l(c.outputs[0],strap.b.inputs['Base Color']); strap.bump(c.outputs[0],.6,.008); strap.set(Roughness=.36); tc=strap.n('TexCoord'); sx=strap.n('SeparateXYZ'); strap.l(tc.outputs['UV'],sx.inputs[0]); lt=strap.n('Math',operation='LESS_THAN',_1=.855); strap.l(sx.outputs[0],lt.inputs[0]); strap.l(lt.outputs[0],strap.b.inputs['Metallic'])
+edge=Mat('edge'); c=edge.tex('edge.jpg'); hs=edge.n('HueSaturation',_Saturation=.80,_Value=1.05); edge.l(c.outputs[0],hs.inputs['Color']); edge.l(hs.outputs[0],edge.b.inputs['Base Color']); edge.bump(c.outputs[0],1.,.016); edge.set(Roughness=.72)
+def paper(name,front,back,hero=False):
+    """two-sided vellum that lets a little candle through"""
+    M=Mat(name); g=M.n('NewGeometry'); tc=M.n('TexCoord')
+    def side(p):
+        if p is None: r=M.n('RGB'); r.outputs[0].default_value=(.75,.75,.75,1); return r.outputs[0]
+        return M.tex(p).outputs[0]
+    A,B=side(front),side(back); mx=M.n('MixRGB'); M.l(g.outputs['Backfacing'],mx.inputs[0]); M.l(A,mx.inputs[1]); M.l(B,mx.inputs[2]); M.l(mx.outputs[0],M.b.inputs['Base Color']); M.set(Roughness=.62,Specular_IOR_Level=0. if hero else .25)
+    n=M.n('TexNoise',_Scale=7.,_Detail=8.); b=M.bump(n.outputs[0],.32 if not hero else .22,.012); tr=M.n('BsdfTranslucent'); bl=M.n('MixRGB',blend_type='MULTIPLY',_0=1.); M.l(A,bl.inputs[1]); M.l(B,bl.inputs[2]); M.l(bl.outputs[0],tr.inputs[0]); M.l(b.outputs[0],tr.inputs['Normal']); ms=M.n('MixShader',_0=.0 if hero and not LATE else .22); M.l(M.b.outputs[0],ms.inputs[1]); M.l(tr.outputs[0],ms.inputs[2]); M.l(ms.outputs[0],M.out.inputs[0])
+    if hero:
+        sp=M.n('SeparateXYZ'); M.l(tc.outputs['UV'],sp.inputs[0]); inv=M.n('Math',operation='SUBTRACT',_0=1.); M.l(g.outputs['Backfacing'],inv.inputs[1]); cb=M.n('CombineXYZ',_2=1.) if False else M.n('CombineColor'); mu=M.n('Math',operation='MULTIPLY'); mv=M.n('Math',operation='MULTIPLY'); M.l(sp.outputs[0],mu.inputs[0]); M.l(inv.outputs[0],mu.inputs[1]); M.l(sp.outputs[1],mv.inputs[0]); M.l(inv.outputs[0],mv.inputs[1]); M.l(mu.outputs[0],cb.inputs[0]); M.l(mv.outputs[0],cb.inputs[1]); M.l(inv.outputs[0],cb.inputs[2]); ao=M.n('OutputAOV'); ao.aov_name='page'; M.l(cb.outputs[0],ao.inputs['Color'])
+    return M
+wood=Mat('wood'); c=wood.tex('wood.jpg',ext='REPEAT'); hs=wood.n('HueSaturation',_Saturation=.72,_Value=.62); wood.l(c.outputs[0],hs.inputs['Color']); wood.l(hs.outputs[0],wood.b.inputs['Base Color']); wood.bump(c.outputs[0],.75,.012); inv=wood.n('Math',operation='MULTIPLY_ADD',_1=-.25,_2=.56); wood.l(c.outputs[0],inv.inputs[0]); wood.l(inv.outputs[0],wood.b.inputs['Roughness'])
+wall=Mat('wall').set(Base_Color=(.115,.095,.075,1),Roughness=.9); n=wall.n('TexNoise',_Scale=2.2,_Detail=12.,_Roughness=.62); r=wall.n('ValToRGB'); r.color_ramp.elements[0].color=(.055,.045,.036,1); r.color_ramp.elements[1].color=(.17,.14,.11,1); r.color_ramp.elements[0].position=.3; r.color_ramp.elements[1].position=.72; wall.l(n.outputs[0],r.inputs[0]); wall.l(r.outputs[0],wall.b.inputs['Base Color']); wall.bump(n.outputs[0],.6,.05)
+wax=Mat('wax').set(Base_Color=(.86,.72,.46,1),Roughness=.38,Subsurface_Weight=.85,Subsurface_Radius=(1.,.42,.14),Subsurface_Scale=.05); n=wax.n('TexNoise',_Scale=16.,_Detail=5.); wax.bump(n.outputs[0],.2,.006)
+black=Mat('black').set(Base_Color=(.012,.010,.009,1),Roughness=.26); n=black.n('TexNoise',_Scale=30.,_Detail=5.); black.bump(n.outputs[0],.25,.003)
+ink=Mat('ink').set(Base_Color=(.004,.004,.006,1),Roughness=.05)
+clay=Mat('clay').set(Base_Color=(.34,.085,.025,1),Roughness=.30,Coat_Weight=.35,Coat_Roughness=.12); n=clay.n('TexNoise',_Scale=11.,_Detail=7.); r=clay.n('ValToRGB'); r.color_ramp.elements[0].color=(.13,.030,.010,1); r.color_ramp.elements[1].color=(.42,.12,.035,1); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[1].position=.6; clay.l(n.outputs[0],r.inputs[0]); clay.l(r.outputs[0],clay.b.inputs['Base Color']); clay.bump(n.outputs[0],.2,.006)
+silk=Mat('silk').set(Base_Color=(.52,.012,.014,1),Roughness=.42,Sheen_Weight=.5)
+def pig(name,col): 
+    M=Mat(name).set(Base_Color=(*col,1),Roughness=.55); n=M.n('TexNoise',_Scale=22.,_Detail=6.); M.bump(n.outputs[0],.6,.01); return M
+shellm=Mat('shell').set(Roughness=.27,Coat_Weight=.4,Coat_Roughness=.15); tc=shellm.n('TexCoord'); sx=shellm.n('SeparateXYZ'); shellm.l(tc.outputs['UV'],sx.inputs[0]); r=shellm.n('ValToRGB'); E=r.color_ramp; E.elements[0].position=0.; E.elements[0].color=(.50,.34,.17,1); E.elements[1].position=1.; E.elements[1].color=(.52,.36,.18,1)
+for p,cc in((.30,(.55,.40,.22,1)),(.36,(.10,.040,.015,1)),(.42,(.12,.05,.02,1)),(.47,(.56,.40,.21,1)),(.62,(.52,.36,.19,1)),(.66,(.20,.09,.035,1)),(.71,(.55,.38,.20,1))): e=E.elements.new(p); e.color=cc
+shellm.l(sx.outputs[0],r.inputs[0]); n=shellm.n('TexNoise',_Scale=14.,_Detail=5.); mm=shellm.n('MixRGB',blend_type='MULTIPLY',_0=.55); shellm.l(r.outputs[0],mm.inputs[1]); shellm.l(n.outputs[0],mm.inputs[2]); shellm.l(mm.outputs[0],shellm.b.inputs['Base Color'])
+feather=Mat('feather').set(Base_Color=(.74,.70,.62,1),Roughness=.5); tr=feather.n('BsdfTranslucent'); tr.inputs[0].default_value=(.7,.6,.45,1); ms=feather.n('MixShader',_0=.35); feather.l(feather.b.outputs[0],ms.inputs[1]); feather.l(tr.outputs[0],ms.inputs[2]); feather.l(ms.outputs[0],feather.out.inputs[0])
+quillm=Mat('quill').set(Base_Color=(.62,.50,.32,1),Roughness=.3,Subsurface_Weight=.3,Subsurface_Scale=.01)
+# ------------------------------------------------------------ table and wall (turned with the first camera)
+PSI=math.radians(31); ca,sa=math.cos(PSI),math.sin(PSI); PV=(.55,.0)
+def tb(x,y,z=0.): """table space (x right, y away, as the first camera sees it) -> book space"""; return (PV[0]+x*ca-y*sa,PV[1]+x*sa+y*ca,z)
+def plane(name,cs,mat,uv): return mesh(name,cs,[(0,1,2,3)],mat,uv,smooth=False)
+X0,X1,Y0,Y1=-5.,5.,-1.62,2.35; U=3.1
+plane('table',[tb(X0,Y0),tb(X1,Y0),tb(X1,Y1),tb(X0,Y1)],wood,[(X0/U,Y0/U+.07),(X1/U,Y0/U+.07),(X1/U,Y1/U+.07),(X0/U,Y1/U+.07)])
+plane('table_front',[tb(X0,Y0,-.22),tb(X1,Y0,-.22),tb(X1,Y0,0),tb(X0,Y0,0)],wood,[(X0/U,.30),(X1/U,.30),(X1/U,.30+.22/U),(X0/U,.30+.22/U)])
+plane('wall',[tb(X0*2,Y1+.35,-2),tb(X1*2,Y1+.35,-2),tb(X1*2,Y1+.35,7),tb(X0*2,Y1+.35,7)],wall,[(0,0),(1,0),(1,1),(0,1)])
+# ------------------------------------------------------------ the book
+def board(name,mats,flipuv=False):
+    """a bevelled board, x 0..BW, y +-BH/2, z 0..BT"""
+    bpy.ops.mesh.primitive_cube_add(size=1); ob=bpy.context.object; ob.name=name; me=ob.data; co=np.empty(24); me.vertices.foreach_get('co',co); co=co.reshape(-1,3)*(BW,BH,BT)+(BW/2,0,BT/2); me.vertices.foreach_set('co',co.ravel()); bv=ob.modifiers.new('b','BEVEL'); bv.width=.016; bv.segments=5; bpy.ops.object.modifier_apply(modifier='b')
+    me.update(); L=me.uv_layers.active or me.uv_layers.new(name='UV'); 
+    for m in mats: me.materials.append(m.m)
+    for p in me.polygons:
+        p.use_smooth=True; p.material_index=0
+        for li in p.loop_indices: v=me.vertices[me.loops[li].vertex_index].co; L.data[li].uv=(.012+.976*v.x/BW,.012+.976*(v.y/BH+.5))
+    return ob
+def plates(par,top,mat=leather):
+    q=2324.; dim=(2324.,1579.); ob=[]
+    for x,y,r in((118,125,47),(2198,140,45),(118,1455,47),(2198,1440,45),(1168,788,43)):
+        r3=r/q*BW; prof=[(r3*1.12,0),(r3*1.0,r3*.10),(r3*.98,r3*.35),(r3*.80,r3*.68),(r3*.45,r3*.90),(r3*.16,r3*.97),(r3*.10,r3*.80),(0,r3*.78)]; k=lathe('boss',prof,brass,(x/dim[0]*BW,(.5-y/dim[1])*BH,BT+.001),48); ob.append(k)
+    return ob
+def curve_leaf(e,zr,seed=0,nx=56,ny=22,delta=TMAX-math.pi,lay=0.,W=PW,cock=1.):
+    """leaf from per-point progress e(ny,nx): 0 lies right on the block, 1 lies left on the open board"""
+    s=np.linspace(0,W,nx); ds=s[1]; y=np.linspace(-.5,.5,ny)[:,None]; pr_=.42*np.exp(-s/.055); pl=np.pi-.62*np.exp(-s/.075)+delta*(1-np.exp(-s/.10)); phi=pr_+(pl-pr_)*e
+    mid=np.sin(np.pi*np.clip(e,0,1)); phi=phi+mid*(.10*np.sin(s*4.2+y*2.6+seed)+.05*np.sin(s*9+seed*2-y*3.))
+    x=np.cumsum(np.cos(phi),1)*ds; z=np.cumsum(np.sin(phi),1)*ds; x-=x[:,:1]; z-=z[:,:1]; P=np.stack([x+.004,np.broadcast_to(y,x.shape)*(1+0*x),z+H-.030+zr*(1-e)+lay*e],-1)
+    fl=(1-mid)*cock; ed=np.clip((s/W-.86)/.14,0,1)**2; P[...,2]+=fl*(.010*ed*np.sin(y*7+seed*1.7)+.0022*np.sin(s*7+seed)*np.sin(y*9+seed*.6)*np.clip(s/.2,0,1)); return P
+def prog_leaf(tau,seed,L=.40):
+    s=np.linspace(0,1,56)[None]; y=np.linspace(-1,1,22)[:,None]; lead=L*(1-s**1.15)+.07*(1+y*(1 if seed%2 else -1)); u=np.clip(tau*(1+L+.14)-lead,0,1); return u*u*u*(u*(u*6-15)+10)
+uvL=np.stack(np.meshgrid(np.linspace(0,1,56),np.linspace(0,1,22)),-1)
+back=board('back',[leather]); 
+front=board('front',[leather]); 
+hinge=bpy.data.objects.new('hinge',None); S.collection.objects.link(hinge); hinge.location=(HX,0,H+.004); front.parent=hinge; front.location=(0,0,0)
+for k in plates(front,1): k.parent=hinge
+pdn=grid('pastedown',np.stack([*np.meshgrid(np.linspace(.008,BW-.012,30),np.linspace(-BH/2+.010,BH/2-.010,20)),np.full((20,30),-.0012)],-1),inside,flip=True); pdn.parent=hinge
+# spine: a swell of leather over four raised bands
+ny,nx=160,40; yy=np.linspace(-BH/2+.004,BH/2-.004,ny)[:,None]; th=np.linspace(-math.pi/2,math.pi/2,nx)[None]; band=sum(np.exp(-((yy-c)/.026)**2) for c in(-.36,-.12,.12,.36)); r=.062+.014*band; zc=(H+BT)/2; grid('spine',np.stack([HX+.010-np.cos(th)**.75*r,np.broadcast_to(yy,(ny,nx)),zc+np.sin(th)*(H+BT-.004)/2],-1),spine,uv=np.stack(np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,ny)),-1))
+tube('joint',[(HX+.004,-BH/2+.004,H+.006),(HX+.004,0,H+.006),(HX+.004,BH/2-.004,H+.006)],.019,plain,16)
+# page block sides, with real wandering edges
+def side(name,A,B,n,uv0=0.,uv1=1.,hollow=0.):
+    rz,cx=70,260; z=np.linspace(BT-.002,H-.001,rz); u=np.linspace(0,1,cx); A,B=np.array(A,float),np.array(B,float); q=A+(B-A)*u[:,None]; R=np.random.default_rng(len(name)); lay=np.cumsum(R.normal(0,1,(rz,)))*.0; k=R.normal(0,1,(rz,9)); wob=sum(k[:,i:i+1]*np.cos(np.pi*i*u)[None] for i in range(9))/3.; wob=.0030*wob+.0035*R.normal(0,1,(rz,1)); dep=-hollow*np.sin(np.pi*(z-BT)/(H-BT))[:,None]
+    P=np.zeros((rz,cx,3)); P[...,:2]=q[None]+(wob+dep)[...,None]*np.array(n)[None,None]; P[...,2]=z[:,None]; return grid(name,P,edge,uv=np.stack(np.meshgrid(np.linspace(uv0,uv1,cx),np.linspace(0,1,rz)),-1))
+side('tail',(.0,-.496),(PW-.004,-.496),(0,-1.)); side('head_',(PW-.004,.496),(.0,.496),(0,1.)); side('fore',(PW-.004,-.496),(PW-.004,.496),(1.,0),.1,.78,.022)
+grid('blocktop',np.stack([*np.meshgrid(np.linspace(.05,PW-.012,20),np.linspace(-.49,.49,14)),np.full((14,20),H-.010)],-1),paper('bt','vel_d.jpg','vel_d.jpg'))
+# leaves, top first
+if LATE: import json; LV=json.load(open(os.path.join(ROOT,'scenes','s19','leaves.json')))
+else: LV=[['vel_d.jpg','vel_a.jpg'],['vel_b.jpg','vel_c.jpg'],['vel_a.jpg','vel_b.jpg'],[None,'vel_c.jpg']]
+leaves=[]
+for i,(f,b) in enumerate(LV):
+    pth=lambda p:p if p is None or '/' not in p else os.path.join(ROOT,p)
+    M=paper(f'leaf{i}',pth(f),pth(b),hero=f is None)
+    leaves.append(grid(f'leaf{i}',curve_leaf(prog_leaf(0,i),0),M,uv=uvL))
+hero=[i for i,l in enumerate(LV) if l[0] is None][0]
+# clasps
+SL=.405; SWD=.108; ns_=44
+def strapmesh(e,sgn=1):
+    s=np.linspace(0,SL,ns_); ds=s[1]; up=H+BT-.02; pc=np.where(s<up-.012,math.pi/2+.02,math.pi); pc=np.interp(s,[0,.01,up-.030,up+.012,SL],[math.pi/2-.45,math.pi/2,math.pi/2,math.pi,math.pi+.02]); po=np.interp(s,[0,.03,.16,SL],[-.55,-.35,-.02,0.]); cl_=math.sin(math.pi*min(max(e,0),1)); phi=pc+(po-pc)*np.clip(e+.10*cl_*(s/SL-.5),0,1.); x=np.cumsum(np.cos(phi))*ds; z=np.cumsum(np.sin(phi))*ds; x=np.r_[0,x[:-1]]; z=np.r_[0,z[:-1]]; P=np.zeros((9,ns_,3)); w=np.linspace(-.5,.5,9)*SWD; P[...,0]=BW-.004+x; P[...,1]=w[:,None]; P[...,2]=np.maximum(.026+z,.0045); return P
+straps=[]
+for cy in(.27,.73):
+    ob=grid('strap',strapmesh(0),strap,uv=np.stack(np.meshgrid(np.linspace(1,0,ns_),np.linspace(0,1,9)),-1)); ob.location=(0,(.5-cy)*BH,0); so=ob.modifiers.new('s','SOLIDIFY'); so.thickness=.007; so.offset=0; bv=ob.modifiers.new('b','BEVEL'); bv.width=.0016; bv.segments=2; straps.append(ob)
+# ------------------------------------------------------------ candle
+cx,cy=CANDLE
+lathe('stick',[(0,.0),(.20,.0),(.205,.012),(.19,.024),(.13,.034),(.085,.048),(.052,.075),(.036,.10),(.034,.118),(.058,.136),(.060,.150),(.036,.168),(.028,.19),(.026,.215),(.040,.235),(.075,.246),(.118,.252),(.128,.262),(.126,.270),(.112,.266),(.062,.262),(.052,.275),(.050,.33),(.056,.345),(.055,.352),(.044,.350),(.043,.30)],brass,(cx,cy,0),128)
+CH=PT.s01(0)['candle_h'] if not LATE else PT.s19(12.)['candle_h']; z0=.30; ztop=.40+CH
+def drip(R,Z,th):
+    R=R.copy(); Z=Z.copy(); G=np.random.default_rng(5 if not LATE else 9); top=ztop-Z
+    for i in range(11 if not LATE else 16):
+        a0=G.uniform(0,6.28); L=G.uniform(.05,.75)*(CH+.03); w=G.uniform(.13,.26); am=G.uniform(.006,.014); d=(th-a0+np.pi)%(2*np.pi)-np.pi; prof=np.clip((L-top)/.02,0,1)*np.clip(top/.012,0,1); tip=np.exp(-((top-L+.012)/.014)**2)*.9; R+=am*np.exp(-(d/w)**2)*(prof*(.75+.25*np.sin(top*40+i))+tip)*(R>.03)
+    R*=1+.02*np.sin(th*3+Z*9); Z+=(R>.02)*(top<.02)*.010*np.sin(th*2+1.); return R,Z
+rc=.045; pr2=[(rc*1.10,z0)]+[(rc*(1.03-.05*i/40),z0+(ztop-z0-.004)*i/40) for i in range(41)]+[(rc*.93,ztop+.004),(rc*.82,ztop+.002),(rc*.6,ztop-.012),(rc*.3,ztop-.018),(0,ztop-.019)]
+lathe('candle',pr2,wax,(cx,cy,0),120,drip,3)
+lathe('puddle',[(.0,.268),(.10,.269),(.106,.274),(.085,.284),(.060,.300),(.05,.33)],wax,(cx,cy,0),96,lambda R,Z,th:(R*(1+.08*np.sin(th*2+1)+.05*np.sin(th*5)),Z),6)
+wick=Mat('wick').set(Base_Color=(.008,.006,.005,1),Roughness=.9); ember=wick.b.inputs['Emission Color']; ember.default_value=(1,.18,.02,1)
+wk=tube('wick',[(cx+.004*math.sin(i*.5),cy+.003*i/9.,ztop-.02+.052*i/9.) for i in range(10)],[.0042]*9+[.003],wick,10)
+fm=Mat('flame'); fm.t.nodes.remove(fm.b); em=fm.n('Emission'); tp=fm.n('BsdfTransparent'); ads=fm.n('AddShader'); lw=fm.n('LayerWeight',_Blend=.42); tc=fm.n('TexCoord'); sx=fm.n('SeparateXYZ'); fm.l(tc.outputs['UV'],sx.inputs[0]); r=fm.n('ValToRGB'); E=r.color_ramp; E.elements[0].position=.0; E.elements[0].color=(.05,.10,.55,1); E.elements[1].position=1.; E.elements[1].color=(1.,.36,.06,1)
+for p,cc in((.13,(.10,.12,.45,1)),(.24,(.75,.34,.10,1)),(.42,(1.,.74,.34,1)),(.72,(1.,.70,.28,1))): e=E.elements.new(p); e.color=cc
+fm.l(sx.outputs[1],r.inputs[0]); fm.l(r.outputs[0],em.inputs[0]); g=fm.n('Math',operation='SUBTRACT',_0=1.); fm.l(lw.outputs['Facing'],g.inputs[1]); pw=fm.n('Math',operation='POWER',_1=1.5); fm.l(g.outputs[0],pw.inputs[0]); r2=fm.n('ValToRGB'); r2.color_ramp.elements[0].position=.05; r2.color_ramp.elements[0].color=(.05,)*3+(1,); r2.color_ramp.elements[1].position=.38; fm.l(sx.outputs[1],r2.inputs[0]); mu=fm.n('Math',operation='MULTIPLY'); fm.l(pw.outputs[0],mu.inputs[0]); fm.l(r2.outputs[0],mu.inputs[1]); fs=fm.n('Math',operation='MULTIPLY',_1=16.); fm.l(mu.outputs[0],fs.inputs[0]); fm.l(fs.outputs[0],em.inputs[1]); fm.l(em.outputs[0],ads.inputs[0]); fm.l(tp.outputs[0],ads.inputs[1]); fm.l(ads.outputs[0],fm.out.inputs[0])
+FN,FS_=60,40
+def flameverts(P):
+    v=np.linspace(0,1,FN)[:,None]; th=np.linspace(0,2*np.pi,FS_,endpoint=False)[None]; k=max(P['flame'],.001); r=.0200*(np.sin(np.pi*np.minimum(v,1)**.62)**.9)*(1-.25*v)*1.0; h=.140*min(1.15,k**1.3); bx,by=P['bend']; off=v**1.6; return np.stack([cx+r*np.cos(th)*min(1,k*1.4)+bx*off*.10,cy+.003+r*np.sin(th)*min(1,k*1.4)+by*off*.10,np.broadcast_to(ztop+.004+v*h*(1-.35*min(1,abs(bx))*v),(FN,FS_))],-1)
+P0=PT.s01(0.) if not LATE else PT.s19(12.); flame=grid('flame',flameverts(P0),fm,uv=np.stack(np.meshgrid(np.linspace(0,1,FS_),np.linspace(0,1,FN)),-1),closed=True)
+for k in('visible_shadow','visible_diffuse'): setattr(flame,k,False)
+ld=bpy.data.lights.new('candle','POINT'); ld.color=(1.,.545,.215); ld.shadow_soft_size=.028; lo_=bpy.data.objects.new('candle',ld); S.collection.objects.link(lo_); lo_.visible_camera=False; lo_.visible_glossy=True
+# a breath of cool room light, so that the shadows are air and not holes
+def area(name,loc,to,size,e,col):
+    d=bpy.data.lights.new(name,'AREA'); d.energy=e; d.color=col; d.size=size; q=bpy.data.objects.new(name,d); q.location=loc; import mathutils; q.rotation_euler=(mathutils.Vector(to)-mathutils.Vector(loc)).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(q); q.visible_camera=False; return q
+area('fill',tb(3.2,-2.6,3.4),tb(0,0,0),2.6,3.0,(.55,.70,1.)); area('wallfill',tb(3.6,.9,2.6),tb(1.7,2.7,1.0),1.6,2.2,(.80,.78,.72))
+W_=bpy.data.worlds.new('w'); S.world=W_; W_.use_nodes=True; W_.node_tree.nodes['Background'].inputs[0].default_value=(.0016,.0019,.0026,1)
+# ------------------------------------------------------------ quiet objects
+def inkpot(x,y):
+    p=tb(x,y); lathe('pot',[(0,0),(.082,0),(.088,.008),(.080,.020),(.074,.035),(.078,.06),(.080,.09),(.072,.115),(.060,.125),(.062,.133),(.098,.137),(.106,.142),(.104,.149),(.060,.150),(.040,.148),(.036,.140),(.035,.10),(0,.10)],black,p,120,lambda R,Z,th:(np.where((R>.085)&(Z>.13),R*(1+.055*np.abs(np.sin(th*7))**.6-.03),R),Z)); lathe('ink',[(0,.112),(.036,.112)],ink,p,40,None,2)
+def quill(A,B,arch=.05,L=1.,seed=1):
+    """a goose feather: shaft, and some 700 separate barbs that part here and there"""
+    A,B=np.array(A,float),np.array(B,float); D=B-A; Ln=np.linalg.norm(D); D/=Ln; Sd=np.cross(D,(0,0,1.)); Sd/=np.linalg.norm(Sd); Up=np.cross(Sd,D); n=60; u=np.linspace(0,1,n); C=A+D*(u*Ln)[:,None]+Up*(arch*np.sin(np.pi*u*.9))[:,None]+Sd*(.05*u**2)[:,None]; tube('shaft',C,.0085*(1-.80*u)+.0012,quillm,10); R=np.random.default_rng(seed); V=[];F=[]
+    tipn=C[:1]+D*0; nb=430
+    for sg,wd in((1,.088),(-1,.045)):
+        gaps=R.uniform(.35,.95,5); 
+        for i in range(nb):
+            v=.27+.73*i/nb; k=v*(n-1); i0=min(int(k),n-2); c=C[i0]+(C[i0+1]-C[i0])*(k-i0); T=C[i0+1]-C[i0]; T/=np.linalg.norm(T); w=wd*min(1,(v-.27)/.10)**.6*(1-max(0,(v-.80)/.20)**2.2)*1.0+.004; an=math.radians(38-14*v); 
+            for g in gaps: an+=.20*math.exp(-abs(v-g)/.010)*(1 if v>g else -1)*.8
+            an+=R.normal(0,.012); lift=.012*math.sin(v*23+sg)+R.normal(0,.0012); m_=7; q=np.linspace(0,1,m_); lenb=w/math.sin(max(an,.2))*R.uniform(.93,1.03); curl=np.cumsum(np.cos(an-.35*q))*lenb/m_; out=np.cumsum(np.sin(an-.35*q))*lenb/m_; Pn=c+T*np.r_[0,curl[:-1]][:,None]+sg*Sd*np.r_[0,out[:-1]][:,None]+Up*(lift*q**1.5-.010*q**2+.004)[:,None]; hw=.0016*(1-.75*q); b=len(V)
+            for j in range(m_): V+=[Pn[j]-T*hw[j],Pn[j]+T*hw[j]]
+            F+=[(b+2*j,b+2*j+1,b+2*j+3,b+2*j+2) for j in range(m_-1)]
+    mesh('barbs',V,F,feather)
+def snailshell(p,R0=.092,rot=.6):
+    """logarithmic spiral, with growth ridges"""
+    nt,ns=420,40; T=np.linspace(0,2*np.pi*4.3,nt); g=np.exp(-.185*(T[-1]-T)*1.02); th=np.linspace(0,2*np.pi,ns,endpoint=False)[None]; r=R0*g; c=r*1.0; tube_r=r*.66*(1+.022*np.sin(T*26)*(T>8)); X=(c[:,None]+tube_r[:,None]*np.cos(th)*1.02); Z=tube_r[:,None]*np.sin(th)*.98+(R0-r)[:,None]*.62; co,si=np.cos(T)[:,None],np.sin(T)[:,None]; P=np.stack([X*co,X*si,Z],-1); lean=math.radians(64); a,b=math.cos(lean),math.sin(lean); P=np.stack([P[...,0],P[...,1]*a-P[...,2]*b,P[...,1]*b+P[...,2]*a],-1); q,w=math.cos(rot),math.sin(rot); P=np.stack([P[...,0]*q-P[...,1]*w,P[...,0]*w+P[...,1]*q,P[...,2]],-1); P[...,2]-=P[...,2].min(); P+=np.array(p); uv=np.stack([np.broadcast_to(np.linspace(0,1,ns)[None],(nt,ns)),np.broadcast_to(T[:,None],(nt,ns))],-1); grid('snail',P,shellm,uv=uv,closed=True)
+def spool(p,ax=.4,full=1.):
+    a,b=math.cos(ax),math.sin(ax); Q=[(0,-.085),(.050,-.085),(.054,-.080),(.054,-.070),(.046,-.066),(.024,-.060),(.022,0),(.024,.060),(.046,.066),(.054,.070),(.054,.080),(.050,.085),(0,.085)]; ob=lathe('spool',Q,Mat('sp').set(Base_Color=(.23,.115,.045,1),Roughness=.5),(0,0,0),64,None,4); co=np.empty(len(ob.data.vertices)*3); ob.data.vertices.foreach_get('co',co); co=co.reshape(-1,3); tr=lambda c:np.stack([c[:,2]*a-c[:,1]*b,c[:,2]*b+c[:,1]*a,c[:,0]+.054],-1)+np.array(p); setv(ob,tr(co)); R=np.random.default_rng(2)
+    n=int(46*full); t=np.linspace(0,n*2*np.pi,n*26); layer=.041*full+.0; z=.056*np.sin(t*.0285*(1+.0)) ; r=.028+layer*.36+.0035*np.sin(t*.031+1)+.0012*np.sin(t*.5); c=np.stack([r*np.cos(t),r*np.sin(t),z],-1); tube('wound',tr(c),.0030,silk,6); return tr(c)[-1]
+def thread(P,mat=silk,r=.0026):
+    P=np.asarray(P,float); q=[]
+    for i in range(len(P)-1):
+        a,b,c,d=P[max(i-1,0)],P[i],P[i+1],P[min(i+2,len(P)-1)]; u=np.linspace(0,1,18,endpoint=False)[:,None]; q.append(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u**2+(3*b-a-3*c+d)*u**3))
+    tube('thread',np.vstack(q+[P[-1:]]),r,mat,7)
+def dish(x,y,mat,s=1.,seed=0):
+    p=tb(x,y); lathe('dish',np.array([(0,.0),(.040,.0),(.046,.006),(.075,.022),(.096,.042),(.100,.050),(.095,.051),(.070,.032),(.035,.018),(0,.016)])*s,clay if seed else pewter,p,72); lathe('pig',np.array([(0,.030),(.03,.029),(.055,.031),(.078,.037)])*s,mat,p,60,lambda R,Z,th:(R*(1+.10*np.sin(th*3+seed)+.05*np.sin(th*7)),Z+.004*np.sin(th*4+seed)*R/.08),6)
+inkpot(-1.42,-.86); quill(tb(-1.60,-1.16,.010),tb(-.52,-.98,.060),.055); dish(-1.02,-.60,pig('lapis',(.015,.040,.30)),.95,0); dish(-1.74,-.50,pig('vermilion',(.62,.055,.018)),.85,1)
+snailshell(tb(1.33,-1.02),.095,.9)
+e=spool(tb(1.52,-.42),PSI+.5,1. if not LATE else .55); q=[e,np.array(tb(1.34,-.58,.02)),np.array(tb(1.12,-.72,.004)),np.array(tb(.98,-.92,.003)),np.array(tb(1.10,-1.16,.003)),np.array(tb(.86,-1.30,.003)),np.array(tb(.55,-1.20,.003)),np.array(tb(.42,-1.34,.003)),np.array(tb(.16,-1.30,.004))]
+thread(q); nd=np.array([tb(.16,-1.30,.006),tb(.04,-1.275,.006),tb(-.10,-1.235,.005)]); tube('needle',np.vstack([nd[0]+(nd[2]-nd[0])*u for u in np.linspace(0,1,14)]),[.0034]*2+list(np.linspace(.0036,.0006,12)),metal('steel',(.62,.60,.56),.2),8)
+# ------------------------------------------------------------ camera and one frame
+cam=bpy.data.cameras.new('cam'); co_=bpy.data.objects.new('cam',cam); S.collection.objects.link(co_); S.camera=co_; cam.sensor_width=36; cam.clip_start=.01
+import mathutils
+def pose(P):
+    c,r,u,b=eye(P); co_.matrix_world=mathutils.Matrix(((r[0],u[0],b[0],c[0]),(r[1],u[1],b[1],c[1]),(r[2],u[2],b[2],c[2]),(0,0,0,1))); cam.lens=P['lens']; cam.dof.use_dof=P['fstop']<20; cam.dof.aperture_fstop=P['fstop']*.030/ (1/ .30) if False else P['fstop']; cam.dof.focus_distance=P.get('focus',P['dist']*.94)
+    hinge.rotation_euler=(0,-P['theta'],0)
+    n=len(leaves)
+    for i,ob in enumerate(leaves):
+        E=P['leaves'][i] if i<len(P['leaves']) else 0.
+        if P.get('close',0)>0: s=np.linspace(0,1,56)[None]; fE=min(1.,P['theta']/TMAX); e=np.clip(fE**(1.+.10*(n-i)+.35*s*(1-fE))*np.ones((22,1)),0,1)*(1. if E>.5 else 0.)
+        else: e=prog_leaf(E,i)
+        setv(ob,curve_leaf(e,.030-.0016*i-.0005,i*1.9+.4,lay=.004+.0022*i))
+    for ob,e in zip(straps,P['straps']): setv(ob,strapmesh(e))
+    setv(flame,flameverts(P)); flame.hide_render=P['flame']<.02; fp=flame_pos(P); bx,by=P['bend']; lo_.location=(fp[0]+bx*.03,fp[1]+by*.03,fp[2]-.02*(1-min(1,P['flame']))); ld.energy=62.*P['flame']*P.get('lit',1.); wick.b.inputs['Emission Strength'].default_value=P.get('ember',2.)
+nodes=None
+def outputs(tmp):
+    S.use_nodes=True; vl=S.view_layers[0]; 
+    if 'page' not in [x.name for x in vl.aovs]: q=vl.aovs.add(); q.name='page'; q.type='COLOR'
+    nt=S.node_tree; nt.nodes.clear(); rl=nt.nodes.new('CompositorNodeRLayers'); fo=nt.nodes.new('CompositorNodeOutputFile'); fo.base_path=tmp; fo.format.file_format='OPEN_EXR'; fo.format.color_depth='32'; fo.format.exr_codec='NONE'; fo.file_slots.clear(); fo.file_slots.new('rgb_'); fo.file_slots.new('page_'); nt.links.new(rl.outputs['Image'],fo.inputs[0]); nt.links.new(rl.outputs['page'],fo.inputs[1])
+HH=o.h or round(o.w*9/16); gpu(S,o.samples,o.w,HH,adaptive=.03); S.cycles.max_bounces=5; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=2; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=3.; S.view_settings.view_transform='Raw'
+S.render.image_settings.file_format='PNG'; S.render.use_compositing=True
+fn=getattr(PT,o.which.split('_')[0]) if o.which!='plate' else None
+os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
+if o.blend: pose(fn(1.)); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
+def shoot(P,dst,f):
+    pose(P); S.frame_set(f); t=time.time(); S.render.filepath=os.path.join(tmp,'x.png'); bpy.ops.render.render(); D={}
+    for k in('rgb','page'):
+        p=os.path.join(tmp,f'{k}_{f:04d}.exr'); i=bpy.data.images.load(p); i.colorspace_settings.name='Non-Color'; q=np.empty(o.w*HH*4,np.float32); i.pixels.foreach_get(q); D[k]=q.reshape(HH,o.w,4)[::-1,:,:3]; bpy.data.images.remove(i); os.remove(p)
+    np.savez(dst+'.tmp.npz',rgb=D['rgb'].astype(np.float16),page=np.clip(D['page']*65535,0,65535).astype(np.uint16)); os.replace(dst+'.tmp.npz',dst+'.npz'); print('FRAME',os.path.basename(dst),round(time.time()-t,2),flush=True)
+t0=time.time()
+if o.t:
+    for x in o.t.split(','): t=float(x); shoot(fn(t),os.path.abspath(os.path.join(o.out,f'{o.which}_{t:.2f}')),1)
+else:
+    for f in range(o.a,o.b,o.step):
+        d=os.path.abspath(os.path.join(o.out,f'{f:05d}'))
+        if os.path.exists(d+'.npz'): continue
+        if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+        shoot(fn(f/24),d,f+1)
+print('ALL DONE'); sys.stdout.flush(); os._exit(0)

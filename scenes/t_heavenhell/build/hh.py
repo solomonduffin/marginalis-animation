@@ -64,6 +64,9 @@ class Fig:
     def part(s,name,q=None,pivot=(0,0),parent=None,z=0,cap=0,over=None,fill=None,fillpoly=None,cut=None,mask=None,minus=None,grow=2,plate=None,ink=None,inkw=3.2,inkc=(44,30,22)):
         """q polygon(s) (None = everything not claimed). mask: a SAM mask instead of/with q. over: extra polygons also kept. fill: polygon(s) to invent with lama (hidden area); plate: names whose pixels must be painted away there"""
         s.P[name]=dict(q=q,pivot=pivot,parent=parent,z=z,cap=cap,over=over,fill=fill,mask=mask,minus=minus,grow=grow,plate=plate,ink=ink,inkw=inkw,inkc=inkc); return s
+    def graft(s,name,part,pivot,parent,z=0,flip=True,rest=0,scale=1.,fig=None,at=None):
+        """a copy of a part (mirrored) or a part of another figure, hung somewhere else"""
+        s.grafts=getattr(s,'grafts',[])+[(name,dict(part=part,pivot=pivot,parent=parent,z=z,flip=flip,rest=rest,scale=scale,fig=fig,at=at))]; return s
     def bake(s):
         """work out each part's alpha and pixels"""
         s.al={}; s.px={}; U=np.zeros((s.h,s.w),np.float32)
@@ -108,6 +111,14 @@ class Fig:
                 e['faces']={'calm':n+'.png'}
                 for k,v in s.faces[n].items(): s.write(np.dstack([v,a*255])[y0:y1,x0:x1],f'{n}_{k}.png'); e['faces'][k]=f'{n}_{k}.png'
             rig[n]=e
+        for n,g in getattr(s,'grafts',[]):
+            q=s.L(g['pivot']); u=s.org[g['parent']]
+            if g.get('fig') is None: im=Image.open(f"{d}/{rig[g['part']]['img']}"); pv=list(rig[g['part']]['pivot']); sc=1.
+            else:
+                o2=g['fig']; a=o2.al[g['part']]; ys,xs=np.where(a>.02); x0,x1,y0,y1=max(0,xs.min()-4),xs.max()+5,max(0,ys.min()-4),ys.max()+5; im=Image.fromarray(np.clip(np.dstack([o2.px[g['part']],a*255])[y0:y1,x0:x1],0,255).astype(np.uint8)); r0=o2.L(o2.P[g['part']]['pivot']); pv=[r0[0]-x0,r0[1]-y0]; sc=o
+            if g['flip']: im=im.transpose(Image.FLIP_LEFT_RIGHT); pv[0]=im.width-pv[0]
+            im.save(f'{d}/{n}.png',compress_level=3); s.org[n]=(0,0); rig[n]=dict(img=n+'.png',pivot=pv,z=g['z'],parent=g['parent'],at=[(q[0]-u[0])*o,(q[1]-u[1])*o] if g.get('at') is None else g['at'],scale=sc*g['scale'],rest=g['rest'])
+            if g.get('parent') in dict(s.grafts): e=dict(s.grafts)[g['parent']]; rig[n]['at']=list(g['at'])
         root=next(n for n in rig if not rig[n].get('parent')); f=s.L(foot); u=s.org[root]; ys=np.where(s.A.max(1)>.05)[0]; r=dict(parts=rig,foot=[(f[0]-u[0])*o,(f[1]-u[1])*o],height=(height*s.K if height else ys.max()-ys.min())*o,src=SRC[F[s.name][0]][0] if s.name in F else '',**meta); s.rig=r; json.dump(r,open(d+'/rig.json','w'),indent=1); print('rig',s.name,list(rig),'h',round(r['height'])); return s
     def write(s,im,f):
         im=np.clip(im,0,255).astype(np.float32); o=s.out

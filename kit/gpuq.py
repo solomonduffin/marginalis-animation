@@ -39,4 +39,4 @@ if __name__=='__main__':
             for f in _tickets(q): print(q,open(os.path.join(QD,f)).read(),'pid',f.split('-')[2])
         sys.exit()
     q={'run':'gpu','cpu':'cpu'}[sys.argv[1]]; i=sys.argv.index('--')
-    with slot(q,sys.argv[2],1 if q=='gpu' else 2): sys.exit(subprocess.call(sys.argv[i+1:]))
+    with slot(q,sys.argv[2],1 if q=='gpu' else 2): c=sys.argv[i+1:]; e=os.path.normpath(c[0]); e=os.path.abspath(e) if os.path.exists(e) else e; sys.exit(subprocess.call([e]+c[1:]))

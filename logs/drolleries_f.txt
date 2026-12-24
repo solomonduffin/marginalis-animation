@@ -1,0 +1,4 @@
+florilegium_f3_spiral_snail OK research/raw/drolleries/florilegium_f3_spiral_snail.jpg (4530, 7000) from (6618, 10226) 
+florilegium_f7_snail_dog_hare OK research/raw/drolleries/florilegium_f7_snail_dog_hare.jpg (4530, 7000) from (6618, 10226) 
+florilegium_f20_big_snail OK research/raw/drolleries/florilegium_f20_big_snail.jpg (4530, 7000) from (6618, 10226) 
+charles_f46r_red_blue_hares OK research/raw/drolleries/charles_f46r_red_blue_hares.jpg (4420, 7000) from (7742, 12262) 

@@ -1,0 +1,3 @@
+[{"src":"research/raw/architecture/column_piranesi_severus.jpg","poly":[[748,370],[850,355],[965,345],[962,385],[920,490],[912,520],[905,900],[898,1300],[895,1585],[900,1600],[905,1612],[930,1640],[935,1672],[740,1672],[742,1630],[755,1605],[762,1590],[770,1200],[780,900],[790,520],[782,500],[760,430]],"border":0,"out":"assets/cut/s04/_col.png"},
+{"src":"research/raw/architecture/ruin_piranesi_apollo.jpg","box":[2010,1940,2175,2095],"pos":[[2090,2010]],"border":0,"out":"assets/cut/s04/_drum.png"},
+{"src":"research/raw/architecture/ruin_piranesi_apollo.jpg","poly":[[1495,2100],[1530,2085],[1600,2078],[1690,2090],[1770,2100],[1800,2115],[1810,2150],[1805,2215],[1770,2235],[1600,2235],[1520,2215],[1495,2190]],"border":0,"out":"assets/cut/s04/_block.png"}]

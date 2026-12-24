@@ -90,6 +90,18 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](page/1937_t_page_1.50.jpg)
 
+**19:41  s02.** Scene 2, third pass: sheep on the bank, varied trees, no more cut planes.
+
+![](s02/1941_s02_9.60.jpg)
+
+**19:43  page.** The torn page: curled vellum flaps with real shadows, for the rift.
+
+![](page/1943_t_page_5.50.jpg)
+
+**19:43  page.** Hole, tear, crooked red stitches, loose thread: the tools of the ending.
+
+![](page/1943_t_page_7.50.jpg)
+
 **19:44  fool.** The Fool recut: above, cut along rough outlines with corners of card left on; below, the scissors follow the drawing and the tassel loops are open.
 
 ![](fool/1944_fool_before_after.jpg)

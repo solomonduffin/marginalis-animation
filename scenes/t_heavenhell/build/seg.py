@@ -4,6 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')); os.chdir(R)
 CH='research/raw/cast_heavenhell/'; HH='research/raw/heavenhell/'; T='assets/cut/_tmp/hh/'
 SRC=dict(v67=(CH+'v67_demons.jpg',1.598,(0,0)),v86=(CH+'v86_demons.jpg',1.4462,(0,0)),v82=(CH+'v82_demons.jpg',1.3207,(0,0)),v98l=(CH+'v98_left.jpg',1.5366,(0,0)),v98c=(CH+'v98_centre.jpg',1.5529,(0,0)),v99=(CH+'v99_low.jpg',1.6869,(0,0)),vial=(HH+'cloisters_vial_angels.jpg',1.,(480,200)),ms101=(HH+'getty_ms101_rebel_angels_gold.jpg',1.3827,(1600,600)),met=(HH+'met_angels_437290.jpg',1.669,(245,480)),bea=(HH+'beatus_met_seventh_angel.jpg',1.7425,(0,0)))
+def upscale():
+    """enlarge two small-figure pages once, with sharpening and a breath of grain, so close-ups hold"""
+    from PIL import Image; import cv2,numpy as np
+    for src,box,k,out in((HH+'cloisters_vial_angels.jpg',(480,200,2440,1720),2.5,'vial25.png'),(HH+'beatus_met_seventh_angel.jpg',(1202,549,2073,1473),2.,'bea2.png')):
+        if os.path.exists(T+out): continue
+        a=np.asarray(Image.open(src).convert('RGB').crop(box)); a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_LANCZOS4).astype(np.float32); a=a+(a-cv2.GaussianBlur(a,(0,0),2.6))*.9; r=np.random.RandomState(4); n=cv2.GaussianBlur(r.normal(0,1,a.shape[:2]).astype(np.float32),(0,0),1.2); a=a+(n/n.std()*2.6)[...,None]; Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(T+out)
+SRC['vial']=(T+'vial25.png',2.5,(0,0)); SRC['bea']=(T+'bea2.png',1.1613,(0,0))
 F=dict(
  sitter=('v67',[330,50,2020,1690],[[1040,700],[1040,480],[560,1040],[1200,860],[520,1450],[1680,1400],[1400,760],[700,850],[880,200],[1210,200],[180,1610],[1900,1630]],[[1040,1500],[400,1000],[1500,1000]]),
  sulker=('v67',[85,85,705,1620],[[330,600],[380,850],[290,1000],[410,1000],[295,1400],[400,1400],[320,280],[640,350],[200,560]],[[480,1300]]),
@@ -21,13 +28,14 @@ F=dict(
  orangel=('vial',[635,170,1270,910],[[1020,630],[1020,470],[830,450],[1130,320],[1220,600],[1130,690],[720,550],[910,700]],[[1200,850]]),
  violet=('vial',[1115,95,1865,1500],[[1620,900],[1570,430],[1380,400],[1700,350],[1800,650],[1560,590],[1500,1460],[1670,1450]],[[1420,900]]),
  kindly=('ms101',[150,170,985,1680],[[600,700],[620,380],[560,1300],[300,1200],[760,300],[760,480],[200,1480],[920,800],[840,500]],[[450,250],[350,600],[850,1000]]),
- lute=('met',[45,125,460,890],[[260,650],[260,230],[250,460],[100,400],[180,300],[260,150]],[[500,700]]),
+ lute=('met',[45,160,460,890],[[260,650],[260,230],[250,460],[400,410],[180,300],[150,450],[380,480],[210,480],[70,780]],[[500,700],[100,350],[260,130]]),
  harp=('met',[1070,90,1495,895],[[1280,600],[1280,200],[1300,350],[1440,300],[1150,400],[1280,110]],[[1000,500]]),
- horner=('bea',[700,320,1165,835],[[880,600],[895,400],[820,390],[980,380],[840,750],[1080,400],[740,450],[1040,600]],[[700,700]]))
+ horner=('bea',[30,30,1430,1520],[[600,850],[640,230],[380,130],[850,130],[450,1250],[1200,200],[130,390],[1100,350],[1080,900],[160,1050],[600,1460],[760,1390],[350,560],[560,90],[230,850]],[[100,700],[1200,800],[320,1000],[700,1500]]))
 def one(n):
     s,b,p,q=F[n]; f,K,O=SRC[s]; k=lambda P:[[P[0]*K+O[0],P[1]*K+O[1]]][0]
     j=dict(src=f,box=[*k(b[:2]),*k(b[2:])],pos=[k(a) for a in p],neg=[k(a) for a in q],out=T+n+'_raw.png',border=0,keep=1)
     try: return n,json.loads(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/cut',json.dumps(j).encode()),timeout=100).read())
     except Exception as e: return n,str(e)
+upscale()
 if __name__=='__main__':
     for n in (sys.argv[1:] or F): print(*one(n))

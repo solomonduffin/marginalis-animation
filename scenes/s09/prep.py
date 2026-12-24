@@ -15,7 +15,7 @@ def fit(im,c,r0,r1,span=60):
 def disc(im,c,r1,name,r0=0,size=None,rim=5,grow=1.):
     s=int(r1+12); M=np.float32([[1,0,s-c[0]],[0,1,s-c[1]]]); k=1. if not size else min(1.,size/(2*s)); n=int(2*s*k); M=M*k; q=cv2.warpAffine(im,M,(n,n),flags=cv2.INTER_AREA if k==1 else cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE) if k>.6 else cv2.resize(cv2.warpAffine(im,M/k,(2*s,2*s),borderMode=cv2.BORDER_REPLICATE),(n,n),interpolation=cv2.INTER_AREA)
     y,x=np.mgrid[0:n,0:n].astype(np.float32); x=x/k-s; y=y/k-s; d=np.hypot(x,y); th=np.arctan2(y,x)
-    wob=sum(a*np.sin(f*th+p) for f,a,p in[(7,1.6,.4),(13,1.1,2.),(29,.8,1.),(53,.6,4.)]); 
+    wob=min(1,r1/1400)*sum(a*np.sin(f*th+p) for f,a,p in[(7,1.6,.4),(13,1.1,2.),(29,.8,1.),(53,.6,4.)]); 
     a=np.clip((r1+wob-d)*k+.5,0,1); 
     if r0: a*=np.clip((d-r0-wob)*k+.5,0,1)
     f=q.astype(np.float32); e=np.clip(1-np.abs(d-(r1-rim*.6))/(rim),0,1)*.75; f=f*(1-e[...,None])+np.array([140,176,205.])*e[...,None]

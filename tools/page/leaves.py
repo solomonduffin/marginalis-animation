@@ -26,7 +26,9 @@ def finish(fg,al,m,keep=1,near=None,raw=None):
     # solid inside
     h=(al>.5).astype(np.uint8); inv=1-h; n2,l2,s2,_=cv2.connectedComponentsWithStats(inv,connectivity=4)
     for i in range(1,n2):
-        if s2[i,4]<240 and s2[i,0]>0 and s2[i,1]>0: al[l2==i]=1
+        if s2[i,4]<240 and s2[i,0]>0 and s2[i,1]>0:
+            q=cv2.dilate((l2==i).astype(np.uint8),np.ones((3,3),np.uint8))>0; al[q]=1
+            if raw is not None: fg[q]=raw[q]
     if raw is not None: q=(al>.93)[...,None]; fg=np.where(q&(np.abs(fg-raw).max(-1,keepdims=True)>25)&(fg.min(-1,keepdims=True)<6),raw,fg)
     e=cv2.dilate((al>.9).astype(np.uint8),np.ones((3,3),np.uint8)); return np.dstack([fg,al*255]).clip(0,255).astype(np.uint8)
 items=[]
@@ -113,14 +115,15 @@ def leaf(name,view,base,tip,kind='ivy',rf=.66,fill=500):
     fg,al=alpha(S,x0,y0,x1,y1,60 if S=='N' else 62,106 if S=='N' else 114); yy,xx=np.mgrid[y0:y1,x0:x1]; d=(t-b)/L; m=((np.hypot(xx-c[0],yy-c[1])<r)&((xx-b[0])*d[0]+(yy-b[1])*d[1]>-3)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1.)
     hard=((al*m)>.4).astype(np.uint8); el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)); cl=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el if kind!='bell' else cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); core=cv2.erode(cv2.morphologyEx(cl,cv2.MORPH_OPEN,el),np.ones((3,3),np.uint8)).astype(np.float32); core=cv2.GaussianBlur(core,(0,0),.8)
     raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m,core*m); fg=fg*(1-core[...,None])+raw*core[...,None]
+    if 'gold' not in kind: hot=(core>.5)&(raw.min(-1)>0); fg[hot]=raw[hot]
     if 'gold' in kind:   # the leaf is real gold: show it lit, not in the shade it was photographed in
-        l=fg.max(-1); g=.85*np.clip((l-68)/26,0,1)[...,None]*np.clip((fg[...,0]-fg[...,2]-8)/24,0,1)[...,None]; l2=np.clip((l-50)/110,0,1)[...,None]; gold=np.array([150,98,26.])*(1-l2)+np.array([250,206,104.])*l2; fg=fg*(1-g)+gold*g
-    R=finish(fg,al,np.ones_like(al),1,near=c-[x0,y0],raw=raw)
+        l=fg.max(-1); g=.85*np.clip((l-68)/26,0,1)[...,None]*np.clip((fg[...,0]-fg[...,2]-8)/24,0,1)[...,None]; l2=np.clip((l-50)/110,0,1)[...,None]; gold=np.array([150,98,26.])*(1-l2)+np.array([250,206,104.])*l2; fg=fg*(1-g)+gold*g; raw=fg.copy()
+    fg=fg.copy(); R=finish(fg,al,np.ones_like(al),1,near=c-[x0,y0],raw=raw)
     if R is not None: put(name,kind,R,b-[x0,y0],t-[x0,y0])
 IV=[('gold',(483,285),(493,160)),('gold',(1108,352),(1115,262)),('gold',(1387,350),(1400,245)),('blue',(1232,362),(1240,262)),('blue',(978,370),(960,270)),('blue',(930,440),(938,525)),('gold',(790,435),(770,512)),('gold',(1045,425),(1060,505)),('red',(1180,432),(1168,520)),('red',(715,378),(592,398)),('gold',(705,270),(600,215)),('blue',(778,215),(770,95)),('gold',(865,262),(995,235)),('red',(1655,175),(1610,90)),('gold',(1780,160),(1830,50)),('pink',(1830,215),(1915,185)),('red',(1757,310),(1755,395)),('gold',(1630,240),(1515,215)),('pink',(1640,365),(1535,340)),('blue',(1640,540),(1535,540)),('gold',(1715,555),(1815,510)),('gold',(1625,645),(1520,625)),('blue',(1680,655),(1780,690)),('red',(1600,775),(1495,770)),('gold',(1650,770),(1735,830)),('gold',(1600,900),(1495,900))]
 for i,(c,b,t) in enumerate(IV):
     if i in(12,18,25,20,3,10,14,1,15): continue
-    leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c)
+    leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c,rf=.55 if i in(9,11,19,22) else .62)
 BU=[('n2',(425,162),(443,104)),('n2',(1492,205),(1497,131)),('n2',(1012,148),(931,143)),('n2',(588,112),(668,98)),('n1',(596,158),(511,167)),('n1',(363,165),(372,238)),('n1',(1608,152),(1532,136)),('n1',(938,196),(934,266)),('n1',(1118,228),(1130,300)),('n1',(1630,366),(1703,350)),('n1',(1668,480),(1588,470))]
 for i,(v,b,t) in enumerate(BU):
     if i in(1,2): continue

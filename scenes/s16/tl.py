@@ -50,7 +50,7 @@ def catenoid(nu,nv,k):
 def enneper(nu,nv,R=1.5,n=2):
     u,v=uv(nu,nv); z=R*v*np.exp(2j*np.pi*u); m=n; return np.stack([np.real(z-z**(2*m-1)/(2*m-1)),-np.imag(z+z**(2*m-1)/(2*m-1)),np.real(2*z**m/m)*.98],-1)
 def kuen(nu,nv):
-    u,v=uv(nu,nv); a=(u-.5)*8.9; b=.035+v*(np.pi-.07); d=1+a*a*np.sin(b)**2; return np.stack([2*(np.cos(a)+a*np.sin(a))*np.sin(b)/d,2*(np.sin(a)-a*np.cos(a))*np.sin(b)/d,np.log(np.tan(b/2))+2*np.cos(b)/d],-1)
+    u,v=uv(nu,nv); a=(u-.5)*8.9868; b=.035+v*(np.pi-.07); d=1+a*a*np.sin(b)**2; return np.stack([2*(np.cos(a)+a*np.sin(a))*np.sin(b)/d,2*(np.sin(a)-a*np.cos(a))*np.sin(b)/d,np.log(np.tan(b/2))+2*np.cos(b)/d],-1)
 def dini(nu,nv,tw=.2,turns=2.,v0=.02,v1=1.95):
     u,v=uv(nu,nv); a=2*np.pi*turns*u; b=v0+(v1-v0)*v; return np.stack([np.cos(a)*np.sin(b),np.sin(a)*np.sin(b),np.cos(b)+np.log(np.tan(b/2))+tw*a],-1)
 def boy(nu,nv):

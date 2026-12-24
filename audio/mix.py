@@ -1,63 +1,123 @@
 """The whole soundtrack, tied to the edit: cue times are inside a scene, so sound follows any change in edit/film.json.
-  python audio/mix.py            -> out/audio/mix.wav (48 kHz stereo) + out/audio/report.txt with measured levels
-Cues live in audio/cues/sNN.json (or audio/cues/film.json with "scene": null and film time): a list of
+  python audio/mix.py             -> out/audio/mix.wav (48 kHz, 24 bit) + stems + out/audio/report.txt with measured levels
+  python audio/mix.py --check     also says which cues are buried under others, and in which band they would need room
+  python audio/mix.py --only s09  -> out/audio/s09.wav: one scene alone with 2 s before and after, same gain as the last full mix
+Cues live in audio/cues/sNN.json (or audio/cues/film.json with film time): a list of
  {"t":3.2,"s":"bell_small","in":0,"len":1.5,"g":-6,"pan":0,"a":0.01,"r":0.3,"rate":1,"rev":0.2,"hp":0,"lp":0,"bus":"fx","note":"..."}
- s: a name in audio/raw, or "syn:bell" with "k":{...} for audio/synth.py. g in dB relative to the sound normalised to -20 LUFS-like RMS (synth is not normalised). bus: music | amb | fx.
- "env":[[t,dB],...] optional volume curve inside the cue. "rep":n,"every":s repeats. Music is ducked a little under "fx" cues with "duck":true.
-Any cue may start before 0 or run past the scene's end: sound bridges cuts, picture does not."""
-import json,os,sys,glob,subprocess as sp,numpy as np,hashlib,concurrent.futures as cf
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0]=['audio','edit']; import synth; from film import scenes; from scipy.signal import fftconvolve,butter,sosfiltfilt,resample_poly
-SR=48000; CA='audio/raw/.cache'; os.makedirs(CA,exist_ok=True); os.makedirs('out/audio',exist_ok=True)
-LIC={}
-for f in glob.glob('research/sources/*.jsonl'):
-    for l in open(f,encoding='utf-8'):
-        if '"audio/raw' in l: d=json.loads(l); LIC[os.path.splitext(os.path.basename(d['file']))[0]]=d
-def load(name,a,l,rate):
-    """decode just the part we need, level it, cache it"""
-    p=(glob.glob(f'audio/raw/{name}.*') or [None])[0]
-    if not p: raise FileNotFoundError('no recording '+name)
-    if LIC.get(name,{}).get('use')!='film': raise PermissionError(name+' is not licensed for the film')
-    c=f"{CA}/{hashlib.md5(f'{name}{a}{l}{rate}'.encode()).hexdigest()}.npy"
-    if os.path.exists(c): return np.load(c)
-    r=sp.run(['ffmpeg','-loglevel','error','-ss',str(a),'-t',str(l*rate+.05),'-i',p,'-ac','2','-ar',str(int(SR/rate)),'-f','f32le','-'],capture_output=True).stdout; x=np.frombuffer(r,np.float32).reshape(-1,2).copy()
-    if len(x)<100: raise ValueError(f'{name}: nothing at {a}s')
-    w=max(1,int(.4*SR)); e=np.sqrt(np.convolve((x**2).mean(1),np.ones(w)/w,'same')[::480]+1e-12); lvl=np.percentile(e,90); pk=np.abs(x).max(); x*=min(.1/lvl,.7/pk); np.save(c,x); return x
-def ir(sec,seed,lp): r=np.random.RandomState(seed); n=int(sec*SR); t=np.arange(n)/SR; x=r.normal(0,1,(n,2))*np.exp(-6.9*t/sec)[:,None]; x=sosfiltfilt(butter(1,lp,fs=SR,output='sos'),x,axis=0); x[:int(.012*SR)]=0; return (x/np.sqrt((x**2).sum(0))).astype(np.float32)
+ t      when it sounds, in seconds from the scene's own start. May be negative, or run past the end: sound bridges cuts, picture does not.
+ s      a name in audio/raw, or "syn:circle" with "k":{...} for audio/synth.py. Both are levelled the same way: loudest passages at -20 LUFS, knocks at most -3 dBFS. g is dB from there.
+ in,len seconds in the file; len is how long it sounds. "hit":7.11 = this second of the file is what lands on t (the file still starts at "in").
+ rate   tape speed: 0.5 is half speed and an octave down. "back":true plays it backwards.
+ a,r    fade in and out (never 0: nothing clicks). "env":[[t,dB],...] a volume curve inside the cue.
+ pan    -1..1, or a curve [[t,p],...]. hp, lp: a filter in Hz, or a curve [[t,Hz],...].
+ rev    how much goes to a space, "sp": room | hall | stone | air | page | cosmos (default hall).
+ bus    music | amb | fx | solo. rep,every: repeats. duck: true (5.5 dB) or a number of dB: music steps back under this cue, ambience half as much.
+ off    true = left out, kept for later.
+Two cues make no sound, they protect silence:
+ {"s":"mute","t":12,"len":1,"a":0.03,"r":0.05,"of":["music","amb","fx"]}   everything stops, echoes too (bus "solo" does not). What rang before does not come back.
+ {"s":"hold","t":10,"len":5,"max":-45}   nothing may be louder than max here; the report complains if something is."""
+import json,os,sys,glob,argparse,time,hashlib,concurrent.futures as cf,numpy as np,soundfile as sf
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0]=['audio','edit']; import synth; from dsp import *; from film import scenes
+os.makedirs('out/audio/stems',exist_ok=True); BUS=('music','amb','fx','solo'); PRE=4; POST=12
+CODE=hashlib.md5(open('audio/synth.py','rb').read()).hexdigest()[:8]+hashlib.md5(open('audio/dsp.py','rb').read()).hexdigest()[:8]
+SRC=('s','in','len','rate','k','a','r','hp','lp','env','pan','back')
+def curve(q,n): q=np.array(q,float); return np.interp(np.arange(n)/SR,q[:,0],q[:,1])
 def render(c):
-    l=c.get('len'); 
-    if c['s'].startswith('syn:'): x=synth.make(c['s'][4:],**c.get('k',{})); x=x[:int(l*SR)] if l else x
-    else: x=load(c['s'],c.get('in',0),l or 4,c.get('rate',1.))
-    if c.get('rate',1.)!=1 and c['s'].startswith('syn:'): q=c['rate']; i=np.arange(0,len(x)-1,q); x=np.stack([np.interp(i,np.arange(len(x)),x[:,k]) for k in(0,1)],1)
-    x=synth.fade(x,c.get('a',.008),c.get('r',.12)).astype(np.float32)
-    if c.get('hp') or c.get('lp'): x=synth.filt(x,c.get('hp') or None,c.get('lp') or None)
-    if c.get('env'): t=np.arange(len(x))/SR; q=np.array(c['env'],float); x=x*(10**(np.interp(t,q[:,0],q[:,1])/20))[:,None]
-    p=c.get('pan',0.); x=x*np.array([np.cos((p+1)*np.pi/4),np.sin((p+1)*np.pi/4)])*1.414*10**(c.get('g',0)/20); return x.astype(np.float32)
-def main():
-    S=scenes(); T=S[-1]['start']+S[-1]['len']; pre=2*SR; N=int(T*SR)+pre+4*SR; bus={k:np.zeros((N,2),np.float32) for k in('music','amb','fx','rev')}; duck=np.zeros(N//480+1,np.float32); J=[]
+    l=c.get('len'); syn=c['s'].startswith('syn:'); key=hashlib.md5((json.dumps({k:c[k] for k in SRC if k in c},sort_keys=True)+(CODE if syn else CODE[8:]+str(os.path.getmtime(path(c['s']))))).encode()).hexdigest(); p=f'{CA}/c_{key}.npy'
+    if os.path.exists(p): return np.load(p)
+    if syn:
+        x=synth.make(c['s'][4:],**c.get('k',{})); q=c.get('rate',1.)
+        if q!=1: i=np.arange(0,len(x)-1,q); x=np.stack([np.interp(i,np.arange(len(x)),x[:,k]) for k in(0,1)],1)
+        i=int(c.get('in',0)*SR); x=x[i:i+int(l*SR) if l else None]
+    else: x=level(decode(c['s'],c.get('in',0),l or 4,c.get('rate',1.)))
+    if c.get('back'): x=x[::-1]
+    for k in('hp','lp'):
+        v=c.get(k)
+        if v: x=moving(x,**{k:v}) if isinstance(v,list) else filt(x,**{'lo' if k=='hp' else 'hi':v})
+    x=synth.fade(x,c.get('a',.0005 if syn else .008),c.get('r',.03 if syn else .12))
+    if c.get('env'): x=x*(10**(curve(c['env'],len(x))/20))[:,None]
+    p_=c.get('pan',0.); a=(curve(p_,len(x)) if isinstance(p_,list) else np.float64(p_))+1; w=np.stack(np.broadcast_arrays(np.cos(a*np.pi/4),np.sin(a*np.pi/4)),-1)*1.414
+    if np.any(np.abs(a-1)>.02): m=x.mean(1,keepdims=True); d=np.minimum(np.abs(a-1),1)[...,None]; x=x*(1-d*.75)+m*d*.75   # a wide recording must narrow before it can be placed
+    x=(x*w).astype(np.float32); t=f'{p}.{os.getpid()}.{time.time_ns()}.npy'; np.save(t,x); os.replace(t,p); return x
+FR=2400; EDGE=40*2**(np.arange(19)*.5)
+def bands(x):
+    """energy in 18 half-octave bands for every 50 ms: what the ear would sort it into"""
+    n=len(x)//FR+1; m=np.zeros((n*FR,2),np.float32); m[:len(x)]=x; P=np.zeros((n,18),np.float32); f=np.fft.rfftfreq(FR,1/SR); k=np.searchsorted(EDGE,f)-1; g=(k>=0)&(k<18)
+    for c in(0,1): S=np.abs(np.fft.rfft(m[:,c].reshape(n,FR)*np.hanning(FR),axis=1))**2; np.add.at(P.T,k[g],S[:,g].T.astype(np.float32))
+    return P
+def main(only=None,check=False):
+    t0=time.time(); S=scenes(); T=S[-1]['start']+S[-1]['len']; pre=PRE*SR; N=int((T+PRE+POST)*SR); J=[]; mutes=[]; holds=[]
+    def read(p,s0,sid):
+        for c in json.load(open(p,encoding='utf-8')):
+            if c.get('off') or 's' not in c: continue
+            if c['s']=='mute': mutes.append((s0+c['t'],c,sid))
+            elif c['s']=='hold': holds.append((s0+c['t'],c,sid))
+            else: J.append((s0,c,sid))
     for s in S:
         p=f"audio/cues/{s['id']}.json"
-        if os.path.exists(p): J+=[(s['start']-s['a'],c,s['id']) for c in json.load(open(p,encoding='utf-8'))]
-    if os.path.exists('audio/cues/film.json'): J+=[(0,c,'film') for c in json.load(open('audio/cues/film.json',encoding='utf-8'))]
-    bad=[]; 
+        if os.path.exists(p): read(p,s['start']-s['a'],s['id'])
+    if os.path.exists('audio/cues/film.json'): read('audio/cues/film.json',0,'film')
+    if only: s=[q for q in S if q['id']==only][0]; A,B=s['start']-2,s['start']+s['len']+2; J=[j for j in J if j[0]+j[1]['t']<B+1 and j[0]+j[1]['t']>A-40]
+    bus={k:np.zeros((N,2),np.float32) for k in BUS}; send={}; duck=np.zeros(N//480+2,np.float32); bad=[]; E=[]
     def job(j):
         try: return j,render(j[1])
         except Exception as e: return j,e
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(8) as ex:
         for (s0,c,sid),x in ex.map(job,J):
-            if isinstance(x,Exception): bad.append(f"{sid} {c.get('t')} {c['s']}: {x}"); continue
+            if isinstance(x,Exception): bad.append(f"{sid} t={c.get('t')} {c['s']}: {x}"); continue
+            x=x*10**(c.get('g',0)/20); t=s0+c['t']-(c['hit']-c.get('in',0))/c.get('rate',1.) if 'hit' in c else s0+c['t']; b=c.get('bus','fx'); q=c.get('rev') and send.setdefault((c.get('sp','hall'),b),np.zeros((N,2),np.float32)); P=bands(x) if check else None
             for r in range(c.get('rep',1)):
-                i=int((s0+c['t']+r*c.get('every',0))*SR)+pre; a=max(0,-i); y=x[a:a+max(0,N-max(i,0))]; i=max(i,0)
+                i=int(round((t+r*c.get('every',0))*SR))+pre; a=max(0,-i); y=x[a:a+max(0,N-max(i,0))]; i=max(i,0)
                 if i>=N or not len(y): continue
-                bus[c.get('bus','fx')][i:i+len(y)]+=y
-                if c.get('rev'): bus['rev'][i:i+len(y)]+=y*c['rev']
-                if c.get('duck'): duck[i//480:(i+len(y))//480]=1
-    k=np.hanning(61); k/=k.sum(); d=np.convolve(duck,k,'same'); g=10**(-5.5*np.interp(np.arange(N)/480,np.arange(len(d)),d)/20); m=bus['music']*g[:,None].astype(np.float32)
-    wet=np.stack([fftconvolve(bus['rev'][:,c],ir(3.2,11,4200)[:,c])[:N] for c in(0,1)],1)*.55; x=m+bus['amb']+bus['fx']+wet; x=x[pre:pre+int(T*SR)]
-    x=sosfiltfilt(butter(2,28,'highpass',fs=SR,output='sos'),x,axis=0); raw='out/audio/_raw.wav'; import soundfile as sf; sf.write(raw,(x*.5).astype(np.float32),SR,subtype='FLOAT')
-    def meas(p): e=sp.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,errors='replace').stderr; e=e[e.rfind('Summary:'):]; import re; return {k:float(re.search(k+r':\s+(-?[\d.]+)',e)[1]) for k in('I','LRA','Peak')}
-    a=meas(raw); G=-16.-a['I']; tmp='out/audio/_mix.wav'; sp.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af',f'volume={G:.2f}dB,alimiter=limit=0.82:attack=4:release=120:level=false','-ar','48000','-c:a','pcm_s24le',tmp],check=True); b=meas(tmp); os.replace(tmp,'out/audio/mix.wav'); y,_=sf.read('out/audio/mix.wav')
-    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {b['I']} LUFS, range {b['LRA']} LU, true peak {b['Peak']} dBTP",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]
+                bus[b][i:i+len(y)]+=y
+                if q is not None and c.get('rev'): q[i:i+len(y)]+=y*c['rev']
+                if c.get('duck'): u=slice(i//480,(i+len(y))//480+1); duck[u]=np.maximum(duck[u],5.5 if c['duck'] is True else c['duck'])
+                if check: E.append((i//FR,P,c,sid,t+r*c.get('every',0)-s0,b))
+    t1=time.time(); k=np.hanning(61); k/=k.sum(); d=np.interp(np.arange(N)/480,np.arange(len(duck)),np.convolve(duck,k,'same')).astype(np.float32); dk={'music':1.,'amb':.5}
+    # silence: every bus and every echo gets a curve; what was sent to a space before a mute stays dead after it
+    cut=sorted((int((t+c['len'])*SR)+pre,) for t,c,_ in mutes); edges=[0]+[e[0] for e in cut]+[N]; M={b:np.ones(N,np.float32) for b in BUS}
+    for t,c,_ in mutes:
+        i,j=int(t*SR)+pre,int((t+c['len'])*SR)+pre; a,r=max(48,int(c.get('a',.03)*SR)),max(48,int(c.get('r',.03)*SR)); z=np.ones(N,np.float32); z[i:j]=10**(c.get('g',-90)/20); z[max(0,i-a):i]=np.linspace(1,z[i],a)[-min(a,i):]; z[j:j+r]=np.linspace(z[i],1,r)[:max(0,N-j)]
+        for b in c.get('of',('music','amb','fx')): M[b]*=z
+    def wet(q):
+        (sp_,b),x=q; o=np.zeros((N,2),np.float32); L=len(ir(sp_))
+        for i,j in zip(edges,edges[1:]):
+            y=x[i:j]; nz=np.flatnonzero(np.abs(y).max(1)>1e-7)
+            if len(nz): e=min(N,i+nz[-1]+1+L); s=np.zeros((e-i,2),np.float32); s[:min(j,e)-i]=y[:min(j,e)-i]; w=reverb(s,sp_); w[max(0,j-i):]*=(0 if j<N and b!='solo' else 1); o[i:e]+=w
+        return b,o
+    with cf.ThreadPoolExecutor(4) as ex:
+        for b,w in ex.map(wet,list(send.items())): bus[b]+=w*.9
+    for b in BUS:
+        g=M[b]; g=g*10**(-dk[b]*d/20) if b in dk else g; bus[b]=sosfiltfilt(butter(2,28,'highpass',fs=SR,output='sos'),bus[b]*g[:,None],axis=0).astype(np.float32)[pre:pre+int(T*SR)]
+    x=sum(bus.values()); t2=time.time()
+    if only:
+        try: G=json.load(open('out/audio/gain.json'))['dB']
+        except Exception: G=0.
+        y,_=limit(x[max(0,int(A*SR)):int(B*SR)]*10**(G/20)); sf.write(f'out/audio/{only}.wav',y,SR,subtype='PCM_24'); print(f'out/audio/{only}.wav (starts at {max(0,A):.2f} s of the film)',f'{lufs(y):.1f} LUFS, failed {len(bad)}',*bad,sep='\n  '); return
+    G=-16.-lufs(x)
+    for _ in range(3): y,red=limit(x*10**(G/20)); e=-16.-lufs(y); G+=e;
+    y,red=limit(x*10**(G/20)); tp=truepeak(y)
+    if tp>-1.05: y*=10**((-1.05-tp)/20); tp=-1.05
+    y=y.astype(np.float32); sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
+    for b in BUS: sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24')
+    m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
+    L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP, loudest moment {m.max():.1f}, limiter at most {red:.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]
+    L.append('while sounding: '+', '.join(f'{b} {act(bus[b]*g):.1f}' for b in BUS if np.abs(bus[b]).max()>0)+' LUFS'); L.append('scene   total  music    amb     fx'); q=lambda z:(lambda v:'     .' if v<-60 else f'{v:6.1f}')(lufs(z))
+    for s in S: u=slice(int(s['start']*SR),int((s['start']+s['len'])*SR)); L.append(f"{s['id']}    {q(y[u])} {q(bus['music'][u]*g)} {q(bus['amb'][u]*g)} {q((bus['fx'][u]+bus['solo'][u])*g)}")
+    for t,c,sid in holds: z=y[int((t+.05)*SR):int((t+c['len'])*SR)]; v=20*np.log10(np.sqrt((z**2).mean())+1e-9); p=20*np.log10(np.abs(z).max()+1e-9); mx=c.get('max',-45); L.append(f"silence {sid} {c['t']:g}+{c['len']:g} s: {v:.0f} dB rms, peak {p:.0f} {'ok' if v<=mx else f'TOO LOUD, wanted {mx}'}")
+    hole=[]; quiet=[(t,t+c['len']) for t,c,_ in holds]
     for s in S:
-        z=y[int(s['start']*SR):int((s['start']+s['len'])*SR)]; w=[20*np.log10(np.sqrt((z[i:i+SR]**2).mean())+1e-9) for i in range(0,len(z)-SR//2,SR)]; L.append(f"{s['id']} rms per second: "+' '.join(f'{v:.0f}' for v in w))
-    open('out/audio/report.txt','w').write('\n'.join(L)); print('\n'.join(L))
-if __name__=='__main__': main()
+        z=y[int(s['start']*SR):int((s['start']+s['len'])*SR)]; w=[20*np.log10(np.sqrt((z[i:i+SR]**2).mean())+1e-9) for i in range(0,len(z)-SR//2,SR)]; L.append(f"{s['id']} rms per second: "+' '.join(f'{v:.0f}' for v in w)); hole+=[f"{s['id']}+{i}" for i,v in enumerate(w) if v<-52 and not any(a-1<s['start']+i<b for a,b in quiet)]
+    L.append('unplanned holes: '+(' '.join(hole) or 'none')); j=np.abs(np.diff(y,2,axis=0)).max(1);
+    if check: L+=buried(E,N)
+    L.append(f'time: cues {t1-t0:.1f} s, spaces {t2-t1:.1f} s, all {time.time()-t0:.1f} s'); open('out/audio/report.txt','w',encoding='utf-8').write('\n'.join(L)); print('\n'.join(L))
+def buried(E,N):
+    tot=np.zeros((N//FR+3,18));
+    for i,P,c,sid,t,b in E: n=min(len(P),len(tot)-i); tot[i:i+n]+=P[:n]*10**(0/10)
+    o=[]
+    for i,P,c,sid,t,b in E:
+        if b=='amb': continue
+        n=min(len(P),len(tot)-i); p=P[:n]; w=p.sum(1); top=np.argsort(w)[::-1][:max(1,int(.3*(w>w.max()*.03).sum()))]; q=10*np.log10((p[top]+1e-9)/(tot[i:i+n][top]-p[top]+1e-9)); share=p[top]/p[top].sum(1,keepdims=True); q=np.where(share>.04,q,-99).max(1); v=float(np.median(q))
+        if v<2: o.append((v,f"  {sid} {t:6.2f} {c['s']:32s} best band {v:+.0f} dB against the rest ({EDGE[int(np.argmax(p[top].sum(0)))]:.0f} Hz) {c.get('note','')[:60]}"))
+    return [f'buried cues ({len(o)}):']+[q for _,q in sorted(o)]
+if __name__=='__main__': a=argparse.ArgumentParser(); a.add_argument('--check',action='store_true'); a.add_argument('--only'); o=a.parse_args(); main(o.only,o.check)

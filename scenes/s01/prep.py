@@ -31,13 +31,13 @@ b=rd('ljs300_back_cover_straps'); kb=3.999
 st=warp(b,[[24*kb,356*kb],[540*kb,300*kb],[546*kb,395*kb],[33*kb,424*kb]],2048,340); sv('strap_raw.jpg',st)
 st2=warp(b,[[77*kb,776*kb],[545*kb,790*kb],[545*kb,900*kb],[77*kb,850*kb]],2048,430); sv('strap2_raw.jpg',st2)
 e=rd('w10_fore_edge'); e=cv2.resize(e[150:5850,330:1920],None,fx=.4,fy=.4)[150:2150,62:585]; e=cv2.rotate(e,cv2.ROTATE_90_CLOCKWISE)**.72; sv('edge.jpg',e*np.array([1.12,1.02,1.10])*1.05)
-al=cv2.GaussianBlur(st.mean(-1),(0,0),3); a1=cv2.morphologyEx((al>.13).astype(np.float32),cv2.MORPH_CLOSE,np.ones((45,45))); a1=cv2.GaussianBlur(cv2.morphologyEx(a1,cv2.MORPH_OPEN,np.ones((21,21))),(0,0),2); sm=np.dstack([np.clip(st**.8*1.5,0,1),a1])[:,800:]; cv2.imwrite(O+'strap.png',(sm*255).astype(np.uint8))
+al=cv2.GaussianBlur(st.mean(-1),(0,0),3); a1=cv2.morphologyEx((al>.13).astype(np.float32),cv2.MORPH_CLOSE,np.ones((45,45))); a1=cv2.GaussianBlur(cv2.morphologyEx(a1,cv2.MORPH_OPEN,np.ones((21,21))),(0,0),2); sv('strap.jpg',np.clip(st**.8*1.5,0,1)[34:276,860:2040])
 w=cv2.imread(B+'table_wood_worn.jpg'); sv('wood.jpg',cv2.resize(w,(4096,4096),interpolation=cv2.INTER_AREA)/255.)
 def land(n,box,out,w=2400,rot=True,g=1.):
     a=rd(n); x0,y0,x1,y1=box; a=a[y0:y1,x0:x1]; a=cv2.rotate(a,cv2.ROTATE_90_CLOCKWISE) if rot else a; h=int(w/1.4224); s=max(w/a.shape[1],h/a.shape[0]); a=cv2.resize(a,None,fx=s*1.001,fy=s*1.001,interpolation=cv2.INTER_AREA); y=(a.shape[0]-h)//2; x=(a.shape[1]-w)//2; sv(out,a[y:y+h,x:x+w]**g)
 land('vellum_ljs101_flyleaf2r',(200,300,2800,3450),'vel_a.jpg'); land('vellum_ljs101_flyleaf2v',(700,250,3150,3450),'vel_b.jpg'); land('vellum_w478_lowerboard',(80,150,2650,4100),'vel_c.jpg'); land('vellum_ljs225_endleaf',(450,350,3750,5500),'vel_d.jpg')
 
-c=cv2.imread(O+'cover.jpg').astype(np.float32)/255; v=cv2.resize(cv2.imread(O+'vel_c.jpg').astype(np.float32)/255,(2324,1579)); L=cv2.resize(c[330*2:330*2+500,1000:3000],(2324,1579))*.8; m=np.zeros((1579,2324),np.float32); rng=np.random.default_rng(3)
+c=cv2.imread(O+'cover.jpg').astype(np.float32)/255; v=cv2.resize(cv2.imread(O+'vel_c.jpg').astype(np.float32)/255,(2324,1579)); L=cv2.resize(c[330:800,900:3000],(2324,1579))*.8; m=np.zeros((1579,2324),np.float32); rng=np.random.default_rng(3)
 poly=[]
 for x,y,n,dx,dy in((95,85,20,1,0),(2235,85,14,0,1),(2235,1494,20,-1,0),(95,1494,14,0,-1)):
     for i in range(n): u=i/n; poly.append((x+dx*u*2140+rng.normal(0,3),y+dy*u*1409+rng.normal(0,3)))
