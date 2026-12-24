@@ -21,12 +21,13 @@ FS='''#version 430
 in vec2 v; in vec2 sp; out vec4 o; uniform sampler2D tex; uniform vec2 px; uniform vec3 tint; uniform vec3 addc; uniform float opacity,sat,bright,contrast,gild,glint,rim,dissolve,T,emit,flatc,lodb; uniform vec3 flatcol; uniform vec3 dcol; uniform vec2 L; uniform vec2 sun; uniform float scl; uniform sampler2D mtex; uniform int hasm;
 float A(vec2 u){ return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tex,u,lodb).a; }
 void main(){ vec4 c=(v.x<0.||v.y<0.||v.x>1.||v.y>1.)?vec4(0):texture(tex,v,lodb); float a=c.a; vec3 r=a>1e-4?c.rgb/a:vec3(0);
- float l=dot(r,vec3(.299,.587,.114)); float hue=clamp((min(r.r,r.g*1.25)-r.b)*2.6-.15,0.,1.)*smoothstep(.25,.5,l);
+ float l=dot(r,vec3(.299,.587,.114)); float hue=smoothstep(.27,.42,min(r.r,r.g*1.25)-r.b)*smoothstep(.16,.36,l);
  r=mix(vec3(l),r,sat); r=(r-.5)*contrast+.5; r*=bright*tint; r=mix(r,flatcol,flatc);
  float g=clamp(gild+glint*hue,0.,1.);
- if(g>0.){ vec2 q=v*px*.035; float n=fbm(q*1.3)+.35*vnoise(q*9.); vec2 gr=vec2(fbm(q*1.3+vec2(.12,0))-fbm(q*1.3-vec2(.12,0)),fbm(q*1.3+vec2(0,.12))-fbm(q*1.3-vec2(0,.12)));
-  float s=pow(clamp(1.-abs(dot(gr*5.+sp*1.8-sun,vec2(.8,.6))),0.,1.),7.); float ll=mix(l,.25+.75*l,gild);
-  vec3 G=mix(vec3(.20,.10,.02),vec3(.86,.60,.17),smoothstep(.02,.62,ll)); G=mix(G,vec3(1.,.90,.58),smoothstep(.55,1.,ll)); G*=.82+.3*n; G+=vec3(1.,.86,.5)*s*(.75*gild+.9*glint*hue)*(.35+ll); r=mix(r,G,gild>0.?g:g*.55); }
+ if(g>0.){ vec2 q=v*px*.045; float n=fbm(q)*.7+.3*vnoise(q*7.); vec2 e=vec2(.35,0); vec2 gr=vec2(fbm(q*.8+e.xy)-fbm(q*.8-e.xy),fbm(q*.8+e.yx)-fbm(q*.8-e.yx)); vec2 mic=(hash22(floor(v*px*.5))-.5)*.10;
+  vec3 N=normalize(vec3(gr*1.1+mic*1.6,1.)); vec3 Lq=normalize(vec3((sun-sp)*vec2(1.6,1.)*1.1,.55)); vec3 Hq=normalize(Lq+vec3(0,0,1)); float s=pow(max(dot(N,Hq),0.),38.); float br=pow(max(dot(N,Hq),0.),7.);
+  float ll=pow(clamp(l*1.12,0.,1.),.72); vec3 G=mix(vec3(.13,.055,.01),vec3(.78,.50,.11),smoothstep(.12,.66,ll)); G=mix(G,vec3(1.,.86,.50),smoothstep(.62,1.,ll)*.85); G*=.80+.18*n+.22*br; G+=vec3(1.,.82,.45)*s*(.12+.75*ll*ll); 
+  vec3 K=r*(1.+.55*br*hue)+vec3(1.,.82,.45)*s*hue*glint*.95; r=mix(r,mix(K,G,clamp(gild,0.,1.)),max(gild,step(.001,glint*hue))); }
  r+=addc; if(rim>0.){ vec2 d=L/px; float e=A(v)-A(v+d); float e2=A(v)-A(v-d); r+=rim*.55*clamp(e,0.,1.); r*=1.-rim*.75*clamp(e2,0.,1.);} 
  if(dissolve>0.){ float n=fbm(v*px*.012)*.8+.2*vnoise(v*px*.11); float k=smoothstep(dissolve*1.25-.12,dissolve*1.25,n+.02); float ed=k*(1.-smoothstep(dissolve*1.25,dissolve*1.25+.07,n)); r=mix(r,dcol,ed); a*=k; }
  r*=1.+emit; float m=1.; if(hasm>0) m=texture(mtex,vec2(sp.x,1.-sp.y)).a; a*=opacity*m; o=vec4(r*a,a);} '''
