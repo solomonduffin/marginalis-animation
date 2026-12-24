@@ -1,8 +1,8 @@
 """Scene 16, the plaster. python tools/blend.py "s16" scenes/s16/render3d.py lo|hi t0 t1 [step]      frames -> out/frames3d/s16/lo|hi/NNNNN.png (RGBA, 24 per second, number = scene time * 24)
                        python tools/blend.py "s16" scenes/s16/render3d.py at 14.5,20.9 [name]      stills -> out/frames3d/s16/at/"""
 import sys,os; sys.path[:0]=['tools','scenes/s16']; import bpy,math,time,numpy as np,mathutils; from blend_common import *; from mathforms import grid_mesh,set_grid; import tl
-A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose','knot'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
-gpu(s,16 if mode in('hi','at','knot') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
+A=sys.argv[sys.argv.index('--')+1:]; mode=A[0]; big=mode in('hi','at','pose','knot','v2'); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
+gpu(s,16 if mode in('hi','at','knot','v2') else 10,1920 if big else 960,1080 if big else 540,adaptive=.03); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; s.cycles.max_bounces=2; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.sample_clamp_indirect=4; s.cycles.debug_bvh_type='DYNAMIC_BVH'; s.cycles.debug_use_spatial_splits=False
 def N(m,t,**k):
     n=m.node_tree.nodes.new(t)
     for a,b in k.items(): setattr(n,a,b)
@@ -43,7 +43,7 @@ def emit(name,col,e): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node
 O={}
 def obj(n,nu,nv,mat): me=grid_mesh(n,nu,nv); me.materials.append(mat); o=bpy.data.objects.new(n,me); s.collection.objects.link(o); O[n]=(o,nu,nv); return o
 Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008); Mh=plaster('hand',(8,12),scr=.35,line=0.)
-obj('main',480,280,Mm); SP=tl.parts_spec()
+obj('main',480,280,Mm); obj('Hp',96,200,Mh); [obj(f'Hf{i}',48,110,Mh) for i in range(5)]; SP=tl.parts_spec()
 for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mh,finger=Mh)[sp[3]])
 ring=emit('ring',(1,.95,.86),3.); ringh=emit('ringh',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ringh)
 blk=bpy.data.materials.new('pupil'); blk.use_nodes=True; b=blk.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0,.0,.0,1); b.inputs['Roughness'].default_value=.05; b.inputs['Specular IOR Level'].default_value=.5; obj('pupil',80,60,blk)
@@ -86,20 +86,21 @@ def setup(t):
         for v in vs: v.outputs[0].default_value=ck if t>=solid.T0 else -.1
         z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
         C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); z=tl.ramp(t,.1,3.2); KEY.data.energy=2150-250*z; KEY.data.color=(1,.925+.06*z,.82+.14*z); KEY.data.size=.5+1.1*z; BNC.data.energy=1.5+8.5*z; FIL.data.energy=600*(1-z); return
-    for v in WIRE: v.outputs[0].default_value=0. if NW[0] or t>=tl.NOWIRE or tl.KS[0] is not None else 1.
+    for v in WIRE: v.outputs[0].default_value=0. if NW[0] or t>=tl.NOWIRE or tl.KS[0] is not None or tl.SPH[0] is not None else 1.
     if SOLID: SOLID[0].hide_render=True
     FIL.data.energy=0; KEY.data.color=(1,.985,.96)
     for n,(o,_,_) in O.items(): o.hide_render=True
     C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920
     g=tl.ramp(t,16.9,19.4); lp=np.array([-9.,-2.6,2.2])*(1-g)+np.array([-14.5,-3.6,7.0])*g; R0=tl.root(t); aim(KEY,lp+R0*.8,R0*.8+[0,0,-.6*g]); KEY.data.energy=900*(1-g)+4300*g; KEY.data.size=1.9*(1-g)+2.8*g; BNC.data.energy=9*(1-g)+26*g
-    if t<16.95:
+    if t<16.95 or tl.SPH[0] is not None and tl.SPH[0]<11.0:
         P=tl.main(t,O['main'][1],O['main'][2]); put('main',P); q=tl.project(P.reshape(-1,3),t)[0]; a0,b0=q.min(0)-14; a1,b1=q.max(0)+14; s.render.use_border=True; s.render.use_crop_to_border=False; k=lambda x:min(1.,max(0.,float(x)))
         s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=k(.5+a0/1920),k(.5+a1/1920),k(.5-b1/1080),k(.5-b0/1080)
-        if tl.KS[0] is not None: s.render.use_border=False
+        if tl.KS[0] is not None or tl.SPH[0] is not None: s.render.use_border=False
     else:
         for sp in SP:
             P=tl.part(sp,t)
             if P is not None: put(sp[0],P)
+    if tl.SPH[0] is not None and tl.SPH[0]<11.0: [setattr(q,'hide_render',True) for q in SOL]; return
     on=t>17.6; ringh.node_tree.nodes['Emission'].inputs[1].default_value=3.*(1-.965*tl.ramp(t,21.7,22.8)*(1-tl.ramp(t,28.2,29.0)))
     if on:
         E=tl.eye_rot(t); T=tl.ry(tl.tilt(t)*tl.D2R); e=tl.ramp(t,17.6,18.8); P=tl.tube(O['iris'][1],O['iris'][2],.535,.014,0,2*math.pi)+[0,-.858,0]; o=0
@@ -122,7 +123,7 @@ if mode=='prof':     # how long everything but the light takes: tiny picture, CP
     for a in A[2:]: k,v=a.split('='); setattr(s.cycles if hasattr(s.cycles,k) else s.render,k,eval(v))
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); q1=time.time(); bpy.ops.render.render(write_still=False); print('PROF',t,'setup',round(q1-q,2),'sync+render',round(time.time()-q1,2),flush=True)
     os._exit(0)
-if mode=='hi' and os.environ.get('CPU'): s.cycles.device='CPU'; s.render.threads_mode='FIXED'; s.render.threads=5      # final frames on the CPU, on purpose, only through: python -m kit.gpuq cpu
+if mode in('hi','v2') and os.environ.get('CPU'): s.cycles.device='CPU'; s.render.threads_mode='FIXED'; s.render.threads=5      # final frames on the CPU, on purpose, only through: python -m kit.gpuq cpu
 if mode=='pose' and os.environ.get('CPU'): s.cycles.device='CPU'; s.cycles.samples=16; s.render.threads_mode='FIXED'; s.render.threads=6
 if mode=='pose':     # pose name tilt,lean,size spin1,spin2,...   look at one form from many sides
     x,y,sz=[float(q) for q in A[2].split(',')]; os.makedirs(OUT+'at',exist_ok=True); s.render.resolution_x,s.render.resolution_y=(480,270) if os.environ.get('CPU') else (960,540); tt=dict(wave=10,cat=11.3,heli=12.25,enn=13.2,kuen=14.5,dini=15.85,boy=16.8)[A[1]]
@@ -135,10 +136,18 @@ if mode=='at':
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
 if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_percentage=20; s.render.threads_mode='FIXED'; s.render.threads=4      # a quick look without the GPU
-t0=time.time(); lim=150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
+t0=time.time(); lim=95. if mode=='v2' else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
-if mode=='knot': JOB=knot_frames()
+def hand_setup(k,what):
+    setup(tl.LIDT)
+    for n,(o,_,_) in O.items(): o.hide_render=True
+    for q in SOL: q.hide_render=True
+    if what!='fing': put('Hp',tl.hplace(tl.hpalm(96,200)))
+    for i in range(5): put(f'Hf{i}',tl.hplace(tl.hfinger(48,110,i,k)))
+    c0=tl.hplace(np.array([[[0,0,.2]]]))[0,0]; aim(FIL,c0+[-1.5,-6.,1.5],c0); FIL.data.energy=120; FIL.data.size=4; BNC.data.energy=50      # a softer light for the hand: the closing fingers must not put the palm out
+if mode=='v2': JOB=[(A[1],f) for f in (range(math.ceil(tl.SB0*24),math.ceil(tl.SB1*24)) if A[1]=='sph' else range(0,(tl.NLID if A[1]=='lid' else 20)+1))]; JOB=JOB if len(A)<3 else [j for j in JOB if str(j[1]) in A[2].split(',')]
+elif mode=='knot': JOB=knot_frames()
 elif A[1].endswith('.txt'):      # a plan file: lines a:b:step, or the word knot
     for l in open(A[1]):
         l=l.split('#')[0].strip()
@@ -151,7 +160,11 @@ for w,f in dict.fromkeys(JOB):
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
     q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w=='nw'
-    if w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
+    tl.SPH[0]=None; tl.LIDK[0]=None
+    if w=='sph': tl.SPH[0]=f/24; setup(tl.W_(f/24)); z,ox,oy=tl.sz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
+    elif w=='lid': tl.LIDK[0]=tl.lidk(tl.LID0+(tl.LID1-tl.LID0)*f/tl.NLID); setup(tl.LIDT)
+    elif w in('hand','fing'): hand_setup(f/20,w)
+    elif w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     else: tl.KS[0]=None; setup(f/24)
     s.render.filepath=p[:-4]+f'.{os.getpid()}.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(s.render.filepath,p); print('FRAME',w,f,round(time.time()-q,2)); sys.stdout.flush()
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

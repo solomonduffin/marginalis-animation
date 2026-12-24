@@ -1,3 +1,74 @@
+# s04 THE RELIC, Version 2, 25.5 s (24 December, after Solomon's first critique). This section holds over everything below it.
+
+**What a stranger should read:** somebody looks at him at last; the light is stronger; he lets go of his friend; the first harm is done.
+
+| s | shot | what happens | his face |
+|---|---|---|---|
+| 0-3.25 | wide | the glint opens into the temple; from 0.75 he tiptoes in from the left (small), 2.5 he stands and looks up | worry |
+| 3.25-8.25 | medium, camera fixed | 3.25-4.125 he walks past the painted wall (seven poses); 4.25 all four open their eyes and look after him; 4.75 he turns round, all are still; 5.125 the acorn child lifts its hand, smiles and waves (5.25, 5.5, 5.75, 6.0), 6.25 the hand stays up; 5.625 he lights up, 5.875 his open hand answers, held to 7.0; 6.95-7.5 gold light falls on him from the right; 7.125 his head turns to it; 7.75 the child lowers its hand, its smile is gone | worry, 5.625 delight, 7.125 wonder |
+| 8.25-9.75 | wide, camera fixed | the climb in three poses: 8.25 hands on the first stone finger, 8.875 on top of it, 9.375 on the knuckle, his hand towards the light | wonder |
+| 9.75-13.5 | close, camera fixed | 9.75-10.0 he reaches; 10.375 the child's arm comes off the wall, 10.5 it holds his sleeve and he is stopped; 11.0-12.0 he looks back at it; 12.0 back to the light; 12.625-12.875 he leans on, the sleeve slips free; the child's hand stays behind, open | wonder, 11.0 worry, 12.0 wonder |
+| 13.5-15.875 | his right hand, nothing else | the fist holds the Marotte, the Compass stands beside it; 14.0-14.125 the hand opens, she still stands there; 14.25 she takes fright and slides; 14.875 she is gone, the empty open hand is held; 15.125 it moves over, 15.375-15.5 it closes round the Compass, light | - |
+| 15.875-18.75 | floor | she falls into the picture, 16.0 first knock, 16.25 lies still, large, looks up; until 16.875 nothing; 16.875-17.875 the ring runs out of the point of his Compass, round him, and he rises; 17.95 it is closed, the room turns gold | wonder (small) |
+| 18.75-22.25 | face, camera fixed | eyes shut; 19.5 they open, gold rings; 20.0-20.95 the violet solid unfolds and folds at the lower right behind his shoulder, he does not see it; 21.0 the grin | shut, 19.5 power, 21.0 mad |
+| 22.25-24.625 | the child | hand in hand with its sister, the other hand held out to him; 22.75 it is afraid, 23.0 the ring jumps, 23.0-23.45 it runs over the child, 23.25 the hands part; from 23.4 all is grey and dead still for 1.2 s | mad (half in the picture, still) |
+| 24.625-25.5 | wide | the ring, centre (0,-40), radius 330: the old last frame, pixel for pixel but for paper grain | power |
+
+`python tools/acting.py s04`: PASS, 11 faces (was 51), body at rest 74 %.
+
+## Sound events (all new times; the old table below is dead)
+| s | heard |
+|---|---|
+| 0.0 | near silence, one small high tone for the glint; 0.1-1.7 the room breathes in; far water |
+| 0.75-2.5 | tiptoe, one soft step every half second; 2.5 he stands, silence |
+| 3.2 | one water drop lands (it leaves the root at 1.98), just before the cut |
+| 3.25-4.125 | cut closer; two steps, his bells |
+| 4.25 | eight painted eyes open together: one dry scrape |
+| 4.75 | he turns round, bells once; then silence |
+| 5.125 | small scrape, the child lifts its hand; 5.25, 5.5, 5.75, 6.0 four tiny scrapes, the waving: friendly |
+| 5.625 | he is seen: the warm note of the scene, held to 7.0 |
+| 6.95-7.5 | the high tone of the glint comes back and grows; 7.125 his head turns, bells |
+| 7.75 | the child's hand sinks: one small falling scrape |
+| 8.25, 8.75, 8.875, 9.25, 9.375 | climbing: hand on stone, pull, foot, foot, stands |
+| 9.75-13.5 | the glint close and steady |
+| 10.375, 10.5 | the painted arm leaves the wall (scrape); it holds the sleeve (cloth, bells once) |
+| 11.0-12.0 | he looks at the child: the tone sinks back |
+| 12.0 | he looks at the light: the tone is there again |
+| 12.625-12.875 | cloth stretches, slips free, very gently; 13.0 nothing |
+| 13.5 | cut to the hand: near silence |
+| 14.0-14.125 | the fingers open: skin on wood |
+| 14.25-14.875 | she slides through and is gone: small gasp, wood along skin, bells going down |
+| 14.875-15.125 | the empty hand: silence |
+| 15.5 | the hand closes on the Compass: metal, a deep soft hum begins |
+| 16.0, 16.25 | she hits the floor: wood on stone, loud, then small; thread and bells to 16.5 |
+| 16.25-16.875 | nothing at all |
+| 16.875-17.875 | the ring is drawn: one pure rising tone; pebbles |
+| 17.95 | it closes: the big gold chord |
+| 18.75 | cut to the face: chord muffled |
+| 19.5 | his eyes open, gold: one small bright click, the chord opens |
+| 20.0-20.95 | the violet thing: small, smooth, wrong, reversed |
+| 21.0 | the grin: the chord goes a little sour and stays so |
+| 22.25 | cut to the child: soft |
+| 22.75-23.0 | the line creeps: low metal groan |
+| 23.0 | it jumps: thud, the hardest hit of the scene; 23.12 arm, 23.3 face; one voice of the chord goes out |
+| 23.45-24.625 | grey: silence |
+| 24.625-25.5 | wide: the chord without that voice, into s05 |
+
+## How it is made
+- scene.py is new from the shots down (wide, medium, climb, touch, hand, floor_shot, close, peak, final); the room, lamps, ring and their light clock are the old ones. S.ST (the Fool) and S.G (the painted ones) are set by the shot.
+- New art, own drawing, no new source: bake_v2.py: `paint` (flower and child hold hands from the first frame; the child waving, its smiling head), `hands` (his right hand closed, loosening, open, in skin and pen of scenes/t_arm/build_fist.py), `torn` (the grey child with its hand parted from its sister's).
+- posecheck.py, closecheck.py, tcheck.py, reach.py, solve_*.py, dry.py, vs.py belong to version 1 and do not run on this scene.py. Version 1: out/versions/critique1_before and out/versions/s04_v2_start (code).
+
+## Weak spots
+- The climb (8.25-9.75) is small and quick: three poses, his face cannot be read there.
+- 16.875-18.75: he is about a sixth of the picture high; the ring reads, his face does not.
+- 9.375 and 9.75: in the wide his hand is already at the Compass, in the close view he reaches for it once more.
+- He reaches with the left hand (10-13.5) and takes the Compass with the right one, which held the Marotte.
+- The last wide is 0.875 s; it leans on the first second of s05.
+
+---
+(Version 1 from here on)
+
 # s04 THE RELIC, 20 s
 
 ## After blind critic round 1, 24 December, 05:29 (holds over everything below)

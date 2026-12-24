@@ -3,11 +3,11 @@ from kit import *
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
-from paper import paper,psetup,tower_at,TOUCH,UP
+from paper import paper,psetup,pcam,tower_at,TOUCH,UP
 from clock import tau,near,CUT0,CUT1
-import close
+import close,palm
 import clock
-DUR=18.
+DUR=25.5
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
 PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('4a2c20','96683e','d2a56c','e6c48e','eed09c'),hx('4a1e08','9a5a14','cf8a1a','eeae22','f4bd34'),hx('2a0a08','6a180e','98261a','b02f1c','b8341e')]+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5),hx(*['5a3322']*5),hx(*['e6d3a4']*5)]
@@ -39,7 +39,7 @@ def smile(at):
         for x,y in((.335,.495),(.415,.55)): m.box(e*x,y,-.70,.095,.085,.26,tex=None,mat=RUST); m.box(e*x,y-.035,-.69,.10,.035,.25,tex=None,mat=BLACK)
     m.pop(); return m
 def setup(S):
-    psetup(S); close.setup(S)
+    psetup(S); palm.setup(S)
     at=A.atlas(); I=Ink(S,at,sm=4096); d=S.d=dict(I=I); d['cl'],d['dr']=cloudbank(); I.clouds([f'assets/cut/s14/cl_{n}.png' for n in CL]); U=I.upload
     d['lift']=U(god(at,'tower',2,mat=BONE,mat2=RUST)); d['look']=U(god(at,'fan',1,mat=TEAL,mat2=RUST)); d['seat']=U(god(at,'wheel',4,mat=RUST,mat2=TEAL,arms=4)); d['horn']=U(god(at,'horns',3,mat=TEAL,mat2=STONE))
     d['smile']=U(smile(at)); d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
@@ -61,9 +61,10 @@ def speed(a,b):
             if ok.any(): m=max(m,float(np.linalg.norm(u[ok]-v[ok],axis=1).max()))
     return m
 def draw(S,s):
-    clock.FILM[0]=s; draw_old(S,clock.old(s))
+    clock.FILM[0]=s
+    if palm.T1-1e-6<=s<palm.T5-1e-6: palm.draw(S,s,SKY,PAL,CPAL)
+    else: draw_old(S,clock.old(s))
 def draw_old(S,t):
-    if CUT0-1e-6<=t<CUT1-1e-6: close.draw(S,t,SKY,PAL,CPAL,ks,sm,headto); return
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
     S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(tau(t),[(1.,1.),(4.,0.)])),calm=0.,off=(0.,0.)))
     side=(lambda u:min(u,CUT0-1e-4)) if t<CUT0 else (lambda u:max(u,CUT1))                        # the shutter never looks across a cut
@@ -72,6 +73,7 @@ def draw_old(S,t):
     for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*sh_)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
+    if t>=CUT1: dust(S,I,t,ecl)
     old=1.-ecl; S.post.update(bloom=.30,paper=.30+.25*old,sat=1.-.05*old,contrast=1.-.03*old,lift=tuple(x*old for x in FADE['lift']),vig=.30,grain=.018,sharpen=.10)
 def world(S,t):
     """everything that is built, at one moment: camera, models with their joints, clouds, light"""
@@ -126,7 +128,7 @@ def look(S,d,cam,rt,add):
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); 
     if rt>=CUT1: lid=float(keys(rt,[(14.5,.50),(14.72,.50),(14.84,.0),(15.6,.0),(15.8,.22),(16.02,.22),(16.10,1.),(16.18,1.),(16.32,.44),(16.7,.44),(16.95,.2),(21,.3)]))          # tired from the sigh; wide awake when the tower gives way; one blink at the ring, and a small smile
     br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
-    am=0. if rt<CUT1 else sm(rt,16.14,16.36)*(1-sm(rt,17.3,17.8)); br+=.10*am
+    if rt>=CUT1: lid=.52          # it goes, its eyes half shut: he did not want its hand
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); lk=lk if rt<CUT1 else mix(lk,(-.055,-.175),sm(rt,UP+.12,UP+.34)*(1-sm(rt,16.7,17.1))); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
     ox,oy=(900.,330.) if rt<CUT1 else (float(ks(rt,[(14.2,660.),(TOUCH,0.),(UP+.10,0.),(UP+.48,190.),(16.5,196.),(17.9,900.)])),float(ks(rt,[(14.2,90.),(TOUCH,0.),(UP+.10,0.),(UP+.48,-46.),(16.5,-50.),(17.9,480.)])))
     tip=cam.unproj(tx+ox,ty+oy,9.6)          # it travels in, touches, shoves; lifts the ring before the giant's eyes; goes
@@ -139,8 +141,13 @@ def look(S,d,cam,rt,add):
     if reach>.02:                                                                      # put the real fingertip where it belongs
         for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
-    if am>0: Q_=P.copy(); Q_[47]=P[2]@T(0,-.07*(1-am),.30*(1-am)); add(d['smile'],Q_)          # the corners of its mouth go up by one course of stone
-    for m_ in d['nailw'][:1 if rt<CUT1 else 2]: add(m_,P)                                 # his long nail; after the close shot it wears the little gold circle, right where it touches the tower
+    add(d['nailw'][0],P)                                                                   # its long nail
+def dust(S,I,t,ecl):
+    '''what is left of the tower: a bank of dust, made of the same woodcut clouds, swells up where it stood and sinks again'''
+    z,cx,cy=pcam(t); u=t-CUT1-2.5; cam=Cam((0,0,0),foc=B); r=lambda a,b:sm(t,a,b); L=[]
+    for i,(x,y,w,k,f,tone) in enumerate([(-290,474,170,1,1,3),(-96,476,150,3,-1,3),(-365,480,130,0,-1,3),(-20,480,130,4,1,3),(-186,482,140,5,1,3)]):
+        g=.62+.38*sm(t,17.4,19.2); q=cam.unproj((x-cx)*z,(y-w*g*I.casp[k][1]/I.casp[k][0]*.5-cy)*z,12.); L.append((q[0],q[1],12.+.01*i,w*g*z/B*12.,k,f,tone,.2+.13*i,.12))
+    I.draw(cam,[],PAL,cl=np.array(L,'f4'),cpal=CPAL,shadow=False,haze=(0,1,0,0),lw=.85,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.4,20.6))
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):

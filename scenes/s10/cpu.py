@@ -3,12 +3,12 @@ import sys,os,time; sys.path.insert(0,'.'); sys.path.insert(0,'scenes/s10')
 import numpy as np,cv2,contextlib,math
 from PIL import Image,ImageDraw
 from kit.engine import Stage,F
-SP=os.environ.get('SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'); K=float(os.environ.get('CK','.5')); W,H=int(1920*K),int(1080*K)
+SP=os.environ.get('SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/680452973034/scratchpad/'); K=float(os.environ.get('CK','.5')); W,H=int(1920*K),int(1080*K)
 class T: 
     def __init__(s,a): s.a=a; s.size=(a.shape[1],a.shape[0]); s.m={}
     def build_mipmaps(s): pass
 class St:
-    cpu=True; ss=K; RW,RH=W,H; w,h=1920,1080
+    _tearkit=dict(sdf=None,vel=None,prog={}); cpu=True; ss=K; RW,RH=W,H; w,h=1920,1080
     cammat=Stage.cammat; project=Stage.project; camera=Stage.camera; sprite=Stage.sprite; reset=Stage.reset
     def __init__(s): s.c={}; s.reset()
     def tex(s,p,key=None):
@@ -45,6 +45,7 @@ class St:
     def fill(s,c,a=1.): s.f=np.concatenate([np.broadcast_to(np.array(c,np.float32)*a,(H,W,3)),np.full((H,W,1),a,np.float32)],-1)+s.f*(1-a)
     def disc(s,x,y,r,c,a=1.):
         p=s.project(x,y); q=s.project(x+r,y); R=math.hypot(q[0]-p[0],q[1]-p[1])*K; m=np.zeros((H,W),np.uint8); cv2.circle(m,(int(p[0]*K+W/2),int(p[1]*K+H/2)),int(R),255,-1,cv2.LINE_AA); m=(m/255.*a)[...,None].astype(np.float32); s.f=np.concatenate([np.array(c,np.float32)*m,m],-1)+s.f*(1-m)
+    def polymask(s,q): m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.round(np.asarray(q)*K+[W/2,H/2]).astype(np.int32)],255,cv2.LINE_AA); a=np.zeros((H,W,4),np.float32); a[...,:]=(m/255.)[...,None]; return dict(tex=T(a))
     def points(s,*a,**k): pass
     def mesh(s,img,pts,shade=None,z=0,uv=None,opacity=1,tint=(1,1,1),**k):
         C=s.cammat(z); q=np.asarray(pts,float); r,c=q.shape[:2]; P=(q.reshape(-1,2)@C[:2,:2].T+C[:2,2]).reshape(r,c,2)

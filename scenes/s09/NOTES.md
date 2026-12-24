@@ -1,3 +1,36 @@
+# s09 THE RITUAL, version 2 (31.5 s, 756 frames; 24 December, after Solomon's first critique)
+
+Before: `v1/` (code) and out/versions/critique1_before/. New shots in `act3.py`; `scene.py` keeps the sky machine, the point, and the burst. `assets/cut/s09/eyes_own.png` = HIS OWN EYES (white, large dark pupil), used from 17.25 on.
+
+## What happens
+| s | on screen | he |
+|---|---|---|
+| 0 to 14.5 | as in version 1: ring, wheels, tower, small circle, the great circle, the point presses and goes through | `mad`, gold ring eyes in every frame |
+| 14.5 to 16.375 | the hole, nothing; 15.0-15.375 he bends in from the left; 15.75 the thread of light stands up and colours his face | `mad` |
+| 16.375 to 19.0 | CLOSE: his face, half the frame high. 17.0 the gold flickers, 17.25 it burns away, leaf falls down his cheeks, 17.5 his own eyes; held 1.5 s | `mad`, then `shock` from 17.25 |
+| 19.0 to 23.5 | THE FLOOR. 19.125 a lump runs from the hole to the right; 19.625-20.0 a horned face pushes up; 20.375 he leaps, 20.75 both hands on it, 21.25 flat; 21.25-21.75 the lump runs to the left behind him; 21.625-22.0 a clawed hand; 22.375 leap, 22.75 hands on it, 23.25 flat; two new lumps already run | `shock`, `worry` from 20.375 |
+| 23.5 to 25.375 | THE SKY. 23.5 horned face right, 23.75 wing left, 24.0 hand with eight fingers over him; he puts up his hands; 24.625-25.2 the skin cracks, violet inside | `shock` |
+| 25.375 to 26.125 | it bursts: the beam, first rips, he is thrown back | `shock` |
+| 26.125 to 28.75 | THE WHOLE PAGE, framing of film 2:28 (`S.camera(0,80,0,.4655)`, `tear(S,0,80,370,...,reach=2.7,arc=..)`): open 26.825, whole outline until 28.75; circle breaks 26.3-26.7, rip along it 26.5-27.2; leaves and stems come off; he flies across the light, one slow turn, lands 27.875 on what is left of the tower | `shock` |
+| 28.75 to 31.5 | HE FROM BEHIND on the broken tower (picture of s10) before the tear. In the light: tall one with many wings, pyramid, fan of arms, horned one, giant hand. Still until 30.375, then they come at us; white from 30.8, flat #EDE3FF from 31.36 | no face |
+
+## Sound (seconds in the scene). Up to 14.5 all as before
+- 0.0 ring hum; 0.6-2.8 wheels start; wind from 2.6; 5.00 the point is planted; 5.25-5.875 small circle; 6.45-7.05 the rod shoots out; 7.35-12.00 the pen; 11.00, 11.12, 11.25, 11.38, 11.62, 11.75 planet clicks; 12.00 the ring closes: silence; 12.375 he leans on the Compass; 13.00, 13.25, 13.75, 14.25 skin creaks; 14.50 small pop; then nothing
+- 15.0-15.375 bells of the hood, he bends in; 15.75 a thin high tone: the thread of light (goes on until 25.375)
+- 17.0, 17.125 two flickers; 17.25-17.5 the gold goes out (a small breath, a lamp); 17.3-18.3 leaf falls (tiny, dry)
+- 19.125-19.625 something runs under the skin (dull, drum skin); 19.625-20.0 pushes up: skin creaks; 20.375 he leaps (cloth, bells); 20.75 both hands slap on it; 20.875-21.25 pressed down (a groan of leather)
+- 21.25-21.75 runs back under him; 21.625-22.0 the claws; 22.375 leap; 22.75 slap; 22.875-23.25 pressed down; 23.125 two more run
+- 23.5, 23.75, 24.0-24.375 three thumps from behind the sky, each larger; 24.625-25.2 cracks (dry tearing)
+- 25.375 IT BURSTS: big hit, the beam roars; he is thrown back; 25.8 the second blow
+- 26.125 cut to the whole page: 26.125-26.8 the long tear; 26.3-26.7 the gold circle snaps; 26.5-27.2 rips along it; 26.8-28.7 leaves and stems (stitches popping, a rush); 27.875 he lands (cloth, thud)
+- 28.75-30.375 almost silence: a deep breath behind the light; 30.375 they come: a rising rush of everything; 31.36 white
+
+## Contracts
+- First frame as before: gold ring, centre (0,0), radius 300, on black. Last frames (31.36 to 31.5): flat #EDE3FF.
+- `MOVED`: all events after 14.5.
+
+---
+# Version 1 (history; paths and times below are of the 23 s version)
 # s09 THE RITUAL (23.0 s, 552 frames)
 
 Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the point in the skin; 16.95-23 the page tears.

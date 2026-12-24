@@ -32,3 +32,9 @@ HEELS=P(0,5,(-20,118),202,(-22,0),True,(-2,2),0,'smug')
 NARROW=P(0,0,(-140,27),180,(120,24),True,(-2,2),0,'concentrate','tight')
 LOOK=P(-4,-2,(-20,118),200,(-22,0),True,(-2,2),0,'smug','left')      # these two are drawn facing left, towards the Marotte
 NOD=P(-9,-17,(-20,118),196,(-22,0),True,(-2,2),0,'smug','half')
+# ---- version 2: only these are used. Raise, strike, hold; the same three times. The arm goes over the top: 214 is up and a little behind him, 104 forward
+LAND=P(-10,8,(96,40),150,HIP,False,(16,-14),0)      # he has landed on the hill, knees soft
+LEAP=P(4,-6,(-128,-10),-170,HIP,False,(24,-20),-24)
+RAISE=P(9,-7,(212,18),186,HIP,False,(5,-7),0)
+STRIKE=P(-19,-2,(100,-2),68,HIP,False,(27,-20),-6)
+RAISE['pose'].update(armR=(212,0,0,1,1),handR=(0,0,0,1,1)); STRIKE['pose'].update(armR=(100,-185,-14,1.18,1.18),handR=(0,0,0,1/1.18,1/1.18))      # the whole shoulder comes forward with the blow

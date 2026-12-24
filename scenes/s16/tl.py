@@ -27,10 +27,17 @@ D2R=math.pi/180
 CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(0,-20.2,-3.1, 0,0,-.75, 1640)),(23.1,(-1.05,-10.35,-3.67, -1.0,0,-3.60, 1640)),(26.0,(-1.05,-10.1,-3.67, -1.0,0,-3.64, 1640)),(28.2,(-1.0,-10.0,-3.67, -1.0,0,-3.62, 1640)),(29.35,(0,-19.6,-1.9, 0,0,0, 1640)),(31,(0,-19.6,-1.9, 0,0,0, 1640))]
 # ------------------------------------------------------------------ the giving: a second clock
 # From G0 on the screen the plaster has its own frames. There t = 100 + screen seconds. G0..G1: the close shot (locked). G1..G2: the wide shot in which the Compass comes home.
-G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVE=24.25; LEAVEP=23.50      # LEAVE: on the screen; LEAVEP: on the plaster clock, as the eye was rendered
-S0,S1,SCL=19.625,26.375,26.85      # the same three moments on the screen
-PLK=[(S0,G0),(21.25,21.25),(22.4,22.4),(LEAVE,LEAVEP),(S1-1e-5,G1-.042),(S1,G1),(G2,G2)]      # screen second -> plaster second: slower at both ends of the close shot, a little faster in the wide shot
+G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVEP=23.50      # the plaster frames of the close shot were made on this clock (version 1)
+# VERSION 2 (24 December, 13:00). t = seconds on the screen, T = the old clock the plaster was made on.
+S0=19.75                      # the cut into the close shot
+SB0,SB1=9.8,11.9              # the spiral closes into the ball: frames of their own, numbered by the screen (out/frames3d/s16/sph)
+LID0,LID1=32.75,34.1          # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
+NLID=32; LIDK=[None]; LIDT=122.30
+WARP=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.35),(10.3,16.2),(11.0,17.6),(SB1,18.45),(13.5,20.25),(14.1,20.85),(14.35,21.0),(15.0,21.7),(15.9,21.8),(16.9,23.1),(17.0,23.25),(S0,25.3)]
+PLK=[(S0,21.96),(27.6,22.36),(28.5,23.15),(31.0,23.25),(31.8,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
 def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
+def W_(s): return pl(s) if s>=S0 else float(np.interp(s,[a for a,_ in WARP],[b for _,b in WARP]))
+def lidk(s): return .92*(1-s3((s-LID0)/(LID1-LID0)))      # how far the eye is open while it closes for good
 def tp(t): return t-98.5 if t>90 else t      # the clock of everything that only breathes; meets the old clock again at G2
 EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye stands on the screen in the close shot, pixels per unit there, distance
 CB=RB-np.array([EB[0]/KB,DB,-EB[1]/KB]); CB=np.array([RB[0]-EB[0]/KB,RB[1]-DB,RB[2]+EB[1]/KB]); FB=KB*DB
@@ -93,10 +100,17 @@ KN0,KN1=8.77,11.34; KS=[None]
 KZ=[(8.25,(1.58,120.,0.)),(8.77,(1.60,330.,-20.)),(9.35,(1.85,190.,10.)),(10.05,(2.75,-250.,60.)),(10.45,(2.35,-160.,40.)),(10.95,(1.35,-20.,5.)),(11.35,(1.,0.,0.)),(11.8,(1.,0.,0.))]      # zoom, place on the screen
 def kz(s): return [float(v) for v in spline(s,KZ)]
 def kT(s): return float(np.interp(s,[5.3,9.15,10.4,10.72,11.35],[8.75,12.80,16.55,17.25,17.90]))
+SPH=[None]      # screen second while one of those pictures is made or shown
+SZ=[(SB0,(1.50,280.,-20.)),(10.4,(1.42,240.,-16.)),(11.0,(1.12,70.,-5.)),(11.4,(1.,0.,0.)),(SB1,(1.,0.,0.))]
+def sz(s): return [float(v) for v in spline(s,SZ)]
+def sph_form(s,nu,nv):
+    """strip -> the neck of the saddle -> ball: the same sheet, bent, then closed at both mouths"""
+    A=fit(catenoid(nu,nv,ramp(s,SB0,10.75,0.,math.pi/2,s3))); u,v=uv(nu,nv); a,b=2*np.pi*(u-.5),1e-3+(np.pi-.002)*v; B=np.stack([np.sin(b)*np.cos(a),np.sin(b)*np.sin(a),-np.cos(b)],-1); k=ramp(s,10.0,10.95); return A*(1-k)+B*k
 def main_pose(t):
     """rotation and size of the single surface; the turning never stops"""
     T=[(9.9,(tiltwave(9.9),0,-60,RMAX))]+[(k,(x,y,q,s)) for a,b,n,x,y,z,s in FORMS[1:] for k,q in((a,z[0]),(b,z[1]))]
     if t<9.9: return rx(tiltwave(t)*D2R),RMAX
+    if SPH[0] is not None: x,y,z,k=spline(SPH[0],[(SB0-.3,(12,14,5,1.66)),(SB0,(12,14,12.7,1.66)),(10.4,(22,8,42,1.45)),(11.0,(40,0,95,1.)),(11.5,(40,0,120,1.))]); return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),k
     T=T+[(18.4,(80,0,372,1.5))]; x,y,z,s=spline(t,T)
     if KS[0] is not None and KS[0]<10.4: a=spline(16.55,T); x,y,z,s=spline(KS[0],[(8.25,(16,8,2,1.66)),(8.77,(12,14,14,1.66)),(10.4,(a[0],a[1],a[2]-240,a[3])),(10.72,(a[0]+6,a[1]-3,a[2]-216,a[3]))])      # the knot looks the same after every third of a turn
     return ry(y*D2R)@rx(x*D2R)@rz(z*D2R),s
@@ -104,6 +118,7 @@ def main_local(t,nu,nv):
     def get(n):
         if n in('cat','heli'): return fit(catenoid(nu,nv,catk(t)))
         return _form(n,nu,nv,t)
+    if SPH[0] is not None: return sph_form(SPH[0],nu,nv)
     if KS[0] is not None:
         k=s3((KS[0]-8.80)/.86); A,B=get('heli'),_form('boy',nu,nv,t)
         if k<=0: return A
@@ -161,6 +176,7 @@ def tilt(t):
     if t>90: return float(keys(t-100,[(20.2,11),(21.1,9),(22.4,13),(23.6,11),(25.3,-4),(G1+.05,-4),(27.3,0)]))
     return float(keys(t,[(22.25,0),(22.6,-3.5),(23.25,17),(24.6,15.5),(25.8,14),(26.6,5),(27.7,8),(28.4,3),(29.15,0)]))
 def lids(t):
+    if LIDK[0] is not None: return LIDK[0]
     if t>90:
         s=t-100; a=float(keys(s,[(G0,.92),(22.4,.92),(22.9,1.),(27.0,1.)])); x=abs(s-21.62)/.30
         return a*(s3((x-.12)/.88) if x<1 else 1.)      # one slow blink, like a cat that trusts you
@@ -241,9 +257,32 @@ def part(sp,t):
         c,M,z=hand2(a[0],t); g=max(ramp(t,t0,t0+1.3),.02); P=palm2(nu,nv) if kind=='palm' else finger2(nu,nv,a[1],.10*math.sin(tp(t)*1.4+a[1]*.8)+.9*(1-ramp(t,t0+.5,t0+1.7))); P=P@M.T*z*g**.7+c      # the hand comes closed and opens
     if kind in('eye','lid','collar'): P=P@ry(ti).T+R0
     if kind=='eye' and t<18.75:      # the last surface breathes out into a perfect ball, every point along its own ray
-        g=ramp(t,16.95,18.35); B=main_cached(nu,nv,t); q=np.linalg.norm(B,axis=-1,keepdims=True); P=B/np.maximum(q,1e-6)*(q*(1-g)+g)
+        g=ramp(t,16.95,18.35) if SPH[0] is None else 1.; B=main_cached(nu,nv,t); q=np.linalg.norm(B,axis=-1,keepdims=True); P=B/np.maximum(q,1e-6)*(q*(1-g)+g)
     return P
 _B={}
 def main_cached(nu,nv,t):
     if (nu,nv) not in _B: _B[(nu,nv)]=fit(boy(nu,nv))
     R,s=main_pose(t); return _B[(nu,nv)]*s@R.T
+
+# ---- THE THIRD HAND (version 2): the being's great open hand of the close shot, alone in front of the same lens and the same light. Unit: HU pixels.
+HU=365.; HY=-4.4      # size on the screen, depth (nearer than the ball)
+HTURN=(6.,-58.)       # how far the fingers point down, how far the palm turns up
+HAT=(190.,250.)       # the middle of the palm on the screen when it has arrived
+def hmat():
+    M=ry((90+HTURN[0])*D2R)@rz(HTURN[1]*D2R); return np.diag([-1.,1,1])@M
+def hplace(P):
+    """local hand -> world, so that the palm stands at HAT"""
+    d=HY-CB[1]; k=HU*d/FB; return (P-[0,0,.18])@hmat().T*k+unproj(*HAT,HY)
+def hpalm(nu,nv):
+    """palm, wrist and a long forearm that leaves the picture on the right"""
+    u,v=uv(nu,nv); z=-4.0+4.60*v**.8; X=[-4.0,-2.6,-1.6,-.9,-.45,-.22,0,.2,.36,.46,.53,.60]; W=np.interp(z,X,[.33,.28,.23,.19,.175,.20,.27,.325,.33,.305,.23,.0]); D=np.interp(z,X,[.28,.24,.20,.16,.14,.14,.14,.135,.12,.10,.075,.0]); k=np.array([1,4,6,4,1.])/16
+    for A in(W,D):
+        for _ in range(3): A[:,2:-2]=sum(k[j]*A[:,j:A.shape[1]-4+j] for j in range(5))
+    a=2*np.pi*u; x=W*np.cos(a); y=D*np.sin(a); hol=.06*np.exp(-((z-.16)/.20)**2)*np.exp(-(x/.17)**2)*(np.sin(a)<0); return np.stack([x+.05*np.clip(-z-.4,0,9)**1.5,y+hol+.02*np.clip(-z-.4,0,9)**1.5,z],-1)
+CURL=[.55,2.05,2.15,2.25,2.3]; ROOTB=[.62,.86,.92,.98,1.05]      # how much each finger closes over what lies in the hand
+def hfinger(nu,nv,i,k):
+    k=sm(cl(k*1.16-.04*(4-i))); P=finger2(nu,nv,i,CURL[i]*k); x0,z0=FIN2[i][:2]; r=np.array([x0,0,z0]); Q=P-r; ax=Q[...,0]*1.22
+    if i: v=uv(nu,nv)[1]; f=np.sqrt(np.clip(1-(1-np.clip(v/.09,0,1))**2,0,1)); mid=Q.mean(0,keepdims=True); Q=np.stack([ax,Q[...,1]*1.22,Q[...,2]],-1); mid=Q.mean(0,keepdims=True); Q=mid+(Q-mid)*f[...,None]-[0,0,.05]      # a round root, sunk into the palm
+    else: Q=Q*1.12
+    if i==0: Q=Q@ry(52*k*D2R).T
+    return Q@rx(ROOTB[i]*k).T+r

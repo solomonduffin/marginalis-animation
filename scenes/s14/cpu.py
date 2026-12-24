@@ -1,5 +1,5 @@
 """Staging preview without the GPU: painter's algorithm in OpenCV. python scenes/s14/cpu.py out.jpg t0,t1,.. [cols]"""
-import sys,os,math; R=os.path.abspath('.'); sys.path[:0]=[R,os.path.join(R,'scenes/s14')]
+import sys,os,math; R=os.path.abspath('.'); sys.path[:0]=[R,os.path.dirname(os.path.abspath(__file__))]
 import numpy as np, cv2
 from PIL import Image
 import kit.engine as E
@@ -28,14 +28,14 @@ class Fake:
         elif 'my' in u: s.img[np.hypot(px,py-u['my'])<.5556]=(.93,.9,.82)
     def points(s,*a,**k): pass
     def draw2d(s,*a,**k): pass
-MC=np.array([(.75,.42,.22),(.18,.45,.47),(.68,.25,.13),(.92,.70,.30),(.2,.18,.2),(.87,.66,.44)]+[(0,0,0)]*3+[(1,1,.92),(0,0,0),(0,0,0)])
+MC=np.array([(.75,.42,.22),(.18,.45,.47),(.68,.25,.13),(.92,.70,.30),(.2,.18,.2),(.87,.66,.44)]+[(0,0,0)]*3+[(1,1,.92),(0,0,0),(0,0,0),(.9,.83,.64)])
 CLC=[]
 class FakeInk:
     def __init__(s,*a,**k): pass
     def clouds(s,f): s.im=[np.asarray(Image.open(x).convert('RGBA')).astype('f4')/255 for x in f]; s.casp=np.array([(a.shape[1],a.shape[0]) for a in s.im],'f4')
     def upload(s,m): d=m.data(); return (d[:,:3].reshape(-1,3,3),d[:,3:6].reshape(-1,3,3)[:,0],d[::3,10].astype(int),d[::3,11].astype(int),d[::3,12])
     def draw(s,cam,items,pal,cl=None,light=(-.6,.55,-.56),ecl=0.,haze=(0,1,0,0),**k):
-        if os.environ.get('NOINK'): return
+        if os.environ.get('NOINK') or not items: return
         S=s.S; P=[];C=[];Z=[]; L=np.array(light)/np.linalg.norm(light)
         for (p,n,b,m,sz),bo in items:
             bo=np.asarray(bo); M=bo[b]; w=np.einsum('nij,nkj->nki',M[:,:3,:3],p)+M[:,None,:3,3]; q=(w-cam.eye)@cam.R; z=q[...,2]; zc=z.mean(1); nn=np.einsum('nij,nj->ni',M[:,:3,:3],n); nn/=np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-9); face=np.einsum('ni,ni->n',nn,w[:,0]-cam.eye)<0

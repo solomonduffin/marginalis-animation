@@ -21,6 +21,6 @@ class Dry:
     @contextlib.contextmanager
     def group(s,**k): yield dict(tex=T((1920,1080)))
 S=Dry(); m.setup(S)
-for i in range(252): S.reset(); S.nsp=0; m.draw(S,i/24)
-for n in range(0,85,4): print(n/8,'fool x %.0f y %.0f'%tuple(S.path[n][:2]),'cam %.0f %.0f %.0f'%m.cam(n/8))
+for i in range(348): S.reset(); S.nsp=0; m.draw(S,i/24)
+for n in range(0,118,6): print(n/8,'fool x %.0f y %.0f'%tuple(S.path[n][:2]),'cam %.0f %.0f %.0f'%m.cam(n/8))
 S.reset(); m.paint(S,m.DUR); print('glint at end',S.project(m.GX,m.GY,m.GZ))

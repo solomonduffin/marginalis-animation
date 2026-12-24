@@ -1,3 +1,60 @@
+# s06 ORDER, VERSION 2 (24 December, after Solomon's critique): 21.5 s, 516 frames
+This part holds. Everything under "VERSION 1" is history (the sources and the bakes there are still true). The film Solomon saw is in out/versions/critique1_before/.
+All times are constants at the top of scene.py (G1, G2, G3 ... LINE, NIGHT); clock() and the old beat of .625 are gone. The Fool's poses in the wide shot are LAND, LEAP, RAISE, STRIKE in acting.py (table WIDE, kit/acting.py beats()). retime_v2.py is the record of how version 1 was turned into this one; do not run it again.
+
+**He has five faces, in this order:** `power` (gold eyes) 0 to 7.75 | `concentrate`, tongue out, gold eyes 7.75 to 9.75 | `angry`, gold eyes 17.125 to 18.5 | `sad`, HIS OWN EYES 18.5 to 20.0 | `blank`, wide gold eyes 20.0 to the end.
+
+## What happens
+| s | shot |
+|---|---|
+| 0 to 7.75 | WIDE. Scene 5's last picture is pulled up as a painted cloth. He leaps on to the hill, nearer to us (700 tall, was 520). Three times the same: he raises the Compass, strikes, stands still. 1: the river becomes a canal. 2: one wave from front to back turns meadows into squares and wild trees into rows. 3: houses row by row, then the towns, then the castle from above. The Marotte watches: sad, shocked once at the river, then worried. |
+| 7.75 to 9.75 | CLOSE (new shot). His face, tongue out, and his fist; the crooked house stands between the two legs of the Compass. The legs close, the house is squeezed tall and thin, held; it pops flat. He does not move. |
+| 9.75 to 11.75 | The flat house alone; the hatch; the man, shocked, held; the hat; his face goes calm. |
+| 11.75 to 14.0 | The people, each at his own work. All look up; all hats land at once; all get the same smile at once. The painter's landscape flips to his portrait and the wall of portraits comes in from the right. Everybody stands still. |
+| 14.0 to 16.625 | The painter. She has painted a red poppy on his portrait and smiles. All painted eyes turn to it. Her brush covers it, one stroke. We go to her face and stay: the smile is still painted on it, and a tear comes. |
+| 16.625 to 21.5 | The last crooked poppy, alone. (a) He comes from the right, annoyed, and closes his hand round the stem, held; pulls it straight; it breaks. (b) One petal falls: his own eyes, sorry; the petal lies still, nothing moves. (c) The gold is back, no feeling; the fingers open; the poppy drops; out of the cut stem the gold line rises; dark. |
+
+## Second: what is heard
+0.25 rope jerks, wooden bar lifts off; 0.375 to 1.0 heavy painted cloth pulled up, gone at 1.0
+1.0 he lands on the hill (soft thud)
+1.125 raises the Compass (light whoosh up); **1.75 STRIKE ONE**; 1.75 to 2.25 the gold line runs to the horizon
+1.875, 2.25, 2.5 the river snaps straight in three pieces (first one strong), done 2.625; quiet until 3.25
+3.25 raises; **3.875 STRIKE TWO**; 4.0 to 4.75 one wave, front to back: squares flip and trees pop (4.125, 4.25, 4.375, 4.5, 4.625, 4.75); quiet until 5.5
+5.5 raises; **6.125 STRIKE THREE**; houses 6.25, 6.375, 6.5, 6.625; the towns 6.75; the castle 7.0 (the strongest); quiet until 7.75
+7.75 cut to him; the crooked house creaks; 8.25 to 9.0 the Compass closes, the house is squeezed (wood groans, higher and higher); 9.0 to 9.25 held, nothing
+9.25 THE HOUSE POPS FLAT, straw
+9.75 cut; silence
+10.125 the hatch opens
+11.0 the hat lands on the man
+11.75 cut to the people (a little work and talk); 12.125 all look up, silence; 12.5 ALL HATS LAND, one sound; 12.75 all smile
+12.875 her canvas flips; 13.0 to 13.5 five columns of portraits clap in, one every .125; then nothing
+14.0 cut to her; tiny dabs of the brush 14.25, 14.5
+14.75 all painted eyes turn (one soft sound)
+15.125 to 15.375 one brush stroke; the poppy is gone at 15.375
+15.625 a tear comes, runs from 15.875 to 16.5
+16.625 cut; one flower, evening, almost silence
+17.125 to 17.625 he comes in; 17.625 the hand closes round the stem
+18.125, 18.25 the stem creaks; **18.375 IT BREAKS**
+18.5 his own eyes; the petal lets go and falls, lies at 19.375 (hardly heard); then nothing at all until 20.0
+20.0 THE GOLD COMES BACK (low note of the relic)
+20.375, 20.5, 20.625 the fingers open; the poppy falls; 20.875 it lies on the ground
+20.92 the line rises out of the cut stem, full height about 21.2; 21.06 to 21.38 it gets dark; 21.5 end
+
+## Decisions
+- 21.5 s is the brief's 20 and its 1.5 more. The time went into the holds, not into new business.
+- Gone: the twirl, the stamp, the glances and the nod to the Marotte, seven other poses, his joy at the snap, the marching, the ticking heads, the hats one by one, the canvas that is put straight, the growing of the flower, two of the three petals.
+- The house is squeezed by the Compass itself and not by two gold lines: the cause touches the effect, and we see his face while he does it. His right arm is drawn 1.36 times larger there, because it comes towards us (ASC, SHIFT). The far leg stands behind the house, the near one in front.
+- The painted eyes of the portraits still turn before she paints the poppy out: that look is the reason for it.
+- First and last frame are the same pictures as before.
+
+## Weak spots
+- In the wide shot his face is about 130 pixels high. The body tells it there, not the face; his gold eyes are drawn 1.3 times larger and glow, so that they are seen.
+- Raise 1 is held for only two poses before the blow, 2 and 3 likewise: it is a wind-up, not a hold.
+- The hat's effect on the man in the hatch is small on the screen: his beard hides the smile.
+- The arm across his chest in the close shot (7.75 to 9.75) is one flat piece of cloth and a little stiff.
+
+---
+# VERSION 1 (history)
 # s06 ORDER, 19.375 s
 
 19.375 s = 31 beats of .625. Five shots: the valley obeys (0 to 7.125), the crooked house and the man who lives in it (7.125 to 9.375), the parade and forty canvases (9.375 to 13.125), the painter alone among them (13.125 to 15), the last flower (15 to 19.375).

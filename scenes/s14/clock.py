@@ -21,7 +21,8 @@ def tau(t):
     return float((2*u**3-3*u*u+1)*y[i]+(u**3-2*u*u+u)*h*m[i]+(-2*u**3+3*u*u)*y[i+1]+(u**3-u*u)*h*m[i+1])
 # ---- THE FILM'S CLOCK (24 December, 05:40, the director): the scene is 18 s long. Everything in this scene is still timed in the seconds of the 21 s version;
 # old() turns seconds of the film into those: 2.0 s are gone between 2.4 and 4.6, 1.0 s between 15.0 and 17.6. Everything else runs at its own speed.
-_F=np.array([(0,0.,1.),(2.4,2.4,1.),(4.6,6.6,1.),(15.,17.,1.),(17.6,20.6,1.),(18.,21.,1.)],float); FILM=[0.]
+# VERSION 2 (24 December, 13:00): the scene is 25.5 s long. This clock only drives the two wide views: 0 to 5.5 and 22.5 to 25.5. Between them palm.py has its own times, in seconds of the film.
+_F=np.array([(0,0.,1.),(2.4,2.5,1.2),(4.35,6.55,1.3),(5.5,7.35,.5),(22.5,17.8,.9),(25.1,20.6,1.),(25.5,21.,1.)],float); FILM=[0.]
 def old(s): return round(_old(s),7)                        # rounded: the cuts must fall on the same frame everywhere
 def _old(s):
     x,y,m=_F.T; i=int(np.clip(np.searchsorted(x,s,side='right')-1,0,len(x)-2)); h=x[i+1]-x[i]; u=(s-x[i])/h

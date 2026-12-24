@@ -1,7 +1,7 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-import json, numpy as np, skia, math, valley, zonec, dog as dg
-DUR=19.; C='assets/cut/s02/'; K='assets/cut/cast/'; O4=C+'cast4/'
+import json, numpy as np, skia, math, valley, zonec, dog as dg, act2
+DUR=act2.DUR; C='assets/cut/s02/'; K='assets/cut/cast/'; O4=C+'cast4/'
 INKED=dict(far='far_ink.png',castle='castle_ink.png',patmos='patmos_ink.png',cliff='cliff_ink.png',july='hill_ink.png')      # the same planes, drawn over with fine ink
 def setup(S):
     S.V=valley.load(S); S.V['near_tree']=S.V['near_grass']; S.V['field']=S.tex('assets/plates/s02/field3.png'); S.V['clump_b']=S.tex('assets/plates/s02/clump_b3.png'); S.V['patmos']=S.tex('assets/plates/s02/patmos3.png'); S.perch=(2000,0); zonec.setup(S)
@@ -24,7 +24,7 @@ def dim(S,t,a=.13,d=.20,f=.05,col=(.40,.37,.36)):
 def rig(S,n,t): return getattr(S,n+'0') if step(t)<.125 else getattr(S,n)       # the first pose is exactly the one scene 01 ends on; the thinner cut edge comes with the second
 # ---- zone A ----
 HOOF=dict(foreN=(282,562),foreF=(107,382),hindN=(98,469),hindF=(271,330))
-GO=88.      # ground covered per second; one full step of the horse covers 140
+GO=70.      # ground covered per second; one full step of the horse covers 140
 def horse_pose(p,rate=GO/140.):
     a=p*rate*2*math.pi; s,c=sin(a),math.cos(a); return dict(foreN=13*s,foreF=-17*s-3,hindN=-13*s,hindF=15*s,head=2.4*sin(2*a+.6)+3.5*max(0,s),torso=1.4*sin(2*a),tail=9*sin(a*.8+1))
 def plant(S,x,y,h,p,t,seed,tilt=-4.):
@@ -86,10 +86,10 @@ def haze(S,t):
     """a warm veil of light over the middle distance"""
     k=1600/3600.; S.sprite(P2+'haze.png',S.cam[0]*k,-70,scale=1.,sx=2600/8.,sy=.60,z=2000,opacity=.34)
 # ---- zone B ----
-def river_acts(S,t):
-    p=step(t); sk=slow(t); x=1185 if p<.125 else keys(t,[(0,1690),(3.4,1640),(6.,1330),(12,1240)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=1-.14*sk,tint=(1-.08*sk,1-.08*sk,1-.06*sk))
+def river_acts(S,t,dx=0.):
+    p=step(t); sk=slow(t); x=1185 if p<.125 else dx+keys(t,[(0,1690),(3.4,1640),(6.,1330),(12,1240)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=1-.14*sk,tint=(1-.08*sk,1-.08*sk,1-.06*sk))
     for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-9,0),('swan2',842,226,.44,5,1))): S.sprite(C+'v2/'+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))
-def river(S,t): bankside(S,t); river_acts(S,t)
+def river(S,t): bankside(S,t); river_acts(S,t,-130*ramp(t,3.8,7.2))      # the boat clears the place where the poet will look at his empty hand
 MY=valley.meadow_y
 def hop(k):
     """(lift, squash) for step k of a jump: crouch, spring, air, down, land"""
@@ -173,8 +173,8 @@ def blooms(S,t):
     o=1-.5*slow(t)
     for y,x,n,k,f,ro in FLW:
         if abs(x-S.cam[0])<1080: S.sprite(P2+n+'.png',x,y,scale=k,flip=f,rot=ro,anchor=(.5,1),opacity=o)
-def stage(S,t):
-    p=step(t); knoll(S); blooms(S,t); zonec.stage(S,t); flock(S,t); painter(S,t); poet(S,t); page_fall(S,t); zonec.actors(S,t); near=p>=dg.FLEE; (dg.draw(S,t) if not zonec.under(p) and not near else None); dg.butterfly(S,t); zonec.front(S,t); (dg.draw(S,t) if near else None)      # when it bolts it runs in front of the snail, not behind it
+def flock_t(t): return float(np.interp(t,[0,act2.SHEEP,act2.SCARE,99],[0,dg.SHEEP,dg.SCARE,99+dg.SCARE-act2.SCARE]))      # flock() keeps its own older clock (scene 18 uses it)
+def stage(S,t): knoll(S); blooms(S,t); act2.stage(S,t); flock(S,flock_t(t)); painter(S,max(0.,t-.75)); draw_tree(S,t,2206,step(t),step(t)-HIT,0,0); act2.poet(S,t); act2.actors(S,t); act2.butterfly(S,t); act2.front(S,t)
 def curve(K):
     """smooth camera path through its keys, never overshooting (monotone cubic)"""
     x,y=map(np.array,zip(*[(float(a),float(b)) for a,b in K])); h=np.diff(x); d=np.diff(y)/h; m=np.zeros(len(x))
@@ -182,40 +182,32 @@ def curve(K):
     m[0],m[-1]=d[0],d[-1]
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
-# ---- two clocks. The film time t; and the STORY time q=warp(t), in which dog.py and zonec.py are written (scene 18 uses them too). Fourteen poses of waiting are left out, one by one, so that his hurt face can stay:
-# the dog that waits for the page (8), one of the cap in the air, one pat on the bald head, one of the digger staring at the pig, four of the seated Fool.
-SKIP=(3.,5.5,5.75,6.,6.125,6.375,6.5,6.75,7.125, 9.625,10.375,10.75,10.875, 13.25,13.5,13.625,14.125,14.25,14.375)
-POSES=[k/8. for k in range(200) if k/8. not in SKIP]
-def warp(t): k=int(math.floor(t*8+1e-6)); return POSES[k]+(t-k/8.)
-assert abs(warp(zonec.TADA-zonec.LATE)-zonec.TADA)<1e-6
-_W=[(0,0),(2.9,2.9),(3.3,3.425),(5.275,5.4),(6.275,7.4),(8.175,9.3),(8.925,10.175),(9.3,10.8),(9.85,11.475),(11.56,13.275),(11.74,13.6),(12.4,14.775),(13.5,15.875)]
-def film(q): return float(np.interp(q,[b for a,b in _W],[a for a,b in _W]))      # when a camera key of the story comes in the film
-def path(old,new): return curve([(film(q),v) for q,v in old]+new)
-# 0 the wide valley of scene 01; it sinks and closes in on the dog at once and runs with it; rests: the page (5.4 to 6.2), the hat (7.9 to 9.9), the snail (12 to 12.8), his trick (13.5 to 15.4): there it goes nearer to the three men, the open hand between them and him; and in to his face
-LEND=zonec.WY-1240*zonec.WK+645*zonec.WK-250*(1/zonec.WK-1)      # so that the wood comes to stand exactly as scene 03 finds it
-ZOOM=path([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.55,1.90),(15.1,1.42),(15.9,1.50)],[(13.95,1.60),(14.25,1.72),(14.6,1.74),(14.875,1.71),(15.3,1.15),(16.9,1.15),(17.45,1.),(18.25,1.),(18.8,1/zonec.WK),(19,1/zonec.WK)])
-CAM=path([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.55,3846),(15.15,3560),(15.875,3400)],[(13.95,3330),(14.25,3268),(14.6,3270),(14.875,3318),(15.3,3408),(16.0,3412),(16.15,3402),(16.35,3402),(16.5,3424),(16.88,3428),(17.45,3640),(18.05,3846),(18.25,3850)])
-LOW=path([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.55,22),(15.15,0),(15.875,-8)],[(13.95,-28),(14.25,-52),(14.6,-55),(14.875,-50),(15.3,38),(16.0,30),(16.7,31),(16.9,34),(17.45,0),(18.25,0),(18.8,LEND),(19,LEND)])      # low over the field with the dog; down to the ground with the Fool; up to his face
-DOLLY=curve([(0,0),(14.875,0),(15.3,600),(16.2,640),(16.75,640),(16.875,612),(17.0,500),(17.125,350),(17.25,190),(17.5,0),(19,0)])      # the camera goes in to him, past the others, and creeps nearer still while his face stays as it is
-_L=zonec.LEAD; _D=zonec.DROP-zonec.LATE; zonec.ANCH[:]=[CAM(_D),250*(ZOOM(_D)-1)+LOW(_D)]
-zonec.WOOD=curve([(17.9,170),(18.25,170),(18.375,120),(18.5,-130),(18.625,-760),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen, from 18.25 on; scene 03 takes over at -1060-LEAD with the same speed
-_CAM=CAM
-def CAM(t): return _CAM(t) if t<18.25 else zonec.WX-zonec.WOOD(min(t,18.958))/ZOOM(t)      # the camera goes with him, and on
+# ---- the camera, in film time. One long walk to the right with rests: the page (6.2 to 7.8), the plank (9.8 to 11.9), the empty path where he comes in (12.65 to 16.9: it does not move while he skips and falls),
+# a little nearer for the snail (still from 17.7 to 20.1), back to the workers for his trick (20.8 to 23.375: still), in to his face (still from 24.0 to 27.25), out again, and after him to the wood.
+WX=act2.WX; T=DUR; IN_=act2.CLOSE+.625; OUT2=act2.OUT+.875; LEND=zonec.WY-1240*zonec.WK+645*zonec.WK-250*(1/zonec.WK-1)      # so that the wood comes to stand exactly as scene 03 finds it
+ZOOM=curve([(0,1.),(.5,1.03),(1.9,1.32),(3.0,1.42),(4.0,1.40),(5.1,1.24),(6.2,1.24),(8.0,1.24),(8.9,1.12),(9.7,1.24),(11.9,1.27),(12.65,1.60),(16.9,1.60),(17.7,2.0),(act2.RISE-.125,2.0),(20.8,1.55),(act2.CLOSE,1.55),(IN_,1.2),(act2.OUT,1.2),(OUT2,1.10),(T-1.3,1.06),(T-.2,1/zonec.WK),(T,1/zonec.WK)])
+LOW=curve([(0,0),(.5,4),(1.9,72),(3.0,78),(3.9,64),(5.2,6),(6.2,0),(12.0,0),(12.65,8),(16.9,8),(17.7,0),(act2.RISE-.125,0),(20.8,-42),(act2.CLOSE,-42),(IN_,0),(OUT2,0),(T-1.3,0),(T-.2,LEND),(T,LEND)])      # low over the field with the dog, then level
+DOLLY=curve([(0,0),(act2.CLOSE,0),(IN_,625),(act2.OUT,625),(OUT2,0),(T,0)])
+zonec.WOOD=curve([(T-1.3,190),(T-1.2,180),(T-1.0,140),(T-.8,0),(T-.6,-350),(T-.4,-900),(T-.2,-1060-1160+440),(T-.0417,-1060-1160)])      # left edge of the wood on screen at the end; scene 03 takes over at -1060-1160 with the same speed
+CAM0=curve([(0,0),(.6,6),(1.2,30),(1.9,120),(2.6,330),(3.25,600),(3.9,850),(4.5,1060),(5.2,1430),(5.8,1720),(6.25,1845),(7.6,1868),(8.1,1960),(8.7,2300),(9.3,2680),(9.75,2810),(10.1,2832),(11.9,2842),(12.65,3850),(16.9,3850),(17.7,3926),(act2.RISE-.125,3926),(20.8,3430),(act2.CLOSE,3430),(IN_,3513),(act2.OUT,3513),(OUT2,3425),(29.0,3570),(T-1.2,WX-zonec.WOOD(T-1.2)/ZOOM(T-1.2))])
+def CAM(t): return CAM0(t) if t<T-1.2 else WX-zonec.WOOD(min(t,T-.0417))/ZOOM(t)
 def cam(t): return CAM(t)
-def _at(t): return CAM(t),250*(ZOOM(t)-1)+LOW(t),DOLLY(t),ZOOM(t)
-zonec.CAMAT=lambda q:_at(q-zonec.LATE)
+Y_FACE=6.                                          # what stands in the middle of the close view: x 3596, y 6, on him
+def CAMY(t):
+    y=250*(ZOOM(t)-1)+LOW(t); u=ramp(t,act2.CLOSE,IN_)*(1-ramp(t,act2.OUT,OUT2)); return y+(.5*(Y_FACE+zonec.ANCH[1])-y)*u
+zonec.OUT2=OUT2; at_=lambda q:[CAM(q),250*(ZOOM(q)-1)+LOW(q)]; zonec.ANCH[:]=at_(act2.CLOSE); zonec.ANC2=at_(OUT2)
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
 _move('cliff',550,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
-    zm=ZOOM(t); S.edge=old(t); S.camera(x=cam(t),y=250*(zm-1)+LOW(t),z=DOLLY(t),zoom=zm); S.film=t; t=warp(t); S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(t,4.2,5.2)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
-    k=slow(t); far_k=k*(1-ramp(t,4.3,5.6)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
+    act2.setwood(t); zm=ZOOM(t); S.edge=old(t); S.camera(x=CAM(t),y=CAMY(t),z=DOLLY(t),zoom=zm); S.film=t; S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(t,5.2,6.4)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
+    k=slow(t); far_k=k*(1-ramp(t,5.3,6.9)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
     fx=dict(far=h('far',.03),castle=h('castle',.20,.12),patmos=h('patmos',.24,.10),cliff=h('cliff',.15),july=h('july',.14),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
     q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on
     if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
     else: S.V.update({n:S.V[n+'_ink'] for n in INKED})
-    if S.film>14.9: fx['patmos']['opacity']=0.      # the great rock would look over the roof in the last wide view
-    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(dg.butterfly(S,t,True),zonec.closing(S,t))); order=valley.ORDER
+    if t>23.7: fx['patmos']['opacity']=0.      # the great rock would look over the roof in the last wide view
+    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(act2.butterfly(S,t,True),act2.closing(S,t))); order=valley.ORDER
     def over(S,t,n):
         if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
         if n=='far' and q>0: towns(S,q)

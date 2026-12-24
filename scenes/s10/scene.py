@@ -2,10 +2,10 @@
 0-6.5 the lip: the Fool on the broken top of his tower sees what he did; a rabbit walks past him; the snail cavalry. 6.5-9 the musicians. 9-12.75 the tug of war over the scroll of music, then the wide view. 12.75-14.75 the Marotte against the stream. 14.75-18 the hellmouth eats the border; the giant snail, whose shell never stops."""
 import sys,os,skia; sys.path.insert(0,"scenes/s10")
 from world import *
-DUR=18.0
-T2,T3,T35,T4=6.5,9.0,12.75,14.75; D=.75          # D: how much later the cavalry comes since the Fool has his moment
+DUR=30.5
+from act1 import act1,END
 CAST=('snail','snail_knight','rabbit','rabbit_horn','rabbit_spear','hellmouth','dog','pig','cat','bull','elephant','cock','sheep','centaur','boar','neck','knight','snailman')
-HH=('sulker','stocking','whome','violet','helper','golden','lute')
+HH=('sulker','stocking','whome','violet','helper','golden','lute','sitter','sewer','worrier','laundry','giant','simurgh')
 def setup(S):
     for n in CAST+HH: setattr(S,n,Puppet(S,'assets/cut/cast/'+n))
     for n,q in (('stocking','legL'),('stocking','legR'),('stocking','torso'),('stocking','tail'),('sulker','legs'),*(('bull',q) for q in('body','head','horn','armR','legL','legR','tail')),*(('cat',q) for q in('body','armR','legL','legR','tail'))): getattr(S,n).parts[q]['img']=f'../../s10/clean_{n}_{q}.png'
@@ -15,6 +15,8 @@ def setup(S):
     S.cat.parts['drum']['img']='../../s10/cat_drum.png'
     S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]; dm.SHELL=C+'shell_big.png'      # the painted shell (bake_shell.py); s11 uses the same one
     S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.scroll=S.tex(C+'scroll.png'); S.helper.parts['body']['img']='../../s10/tug_angel_body.png'; q=S.helper.parts['head']; q['z']=-.5; q['img']='../../s10/tug_angel_head.png'; q['faces']={n:'../../s10/tug_angel_head'+('' if n=='calm' else '_'+n)+'.png' for n in q['faces']}; [S.tex(C+f[10:]) for f in q['faces'].values()]; [S.tex(C+f'tug_{w}_{n}.png') for w in('devil','angel') for n in('limb','thumb','palm','tips','fist','open')]; S.tex(C+'tug_folds.png'); S.bare=S.tex(C+'scroll_bare.png'); S.ivy=names('ivy'); S.vin=plan(S,VP,seed=7,width=300,style='ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
+    S.fool2=Puppet(S,'assets/cut/fool/motley'); [S.fool2.parts[n].update(z=z) for n,z in(('armR',8.3),('foreR',9.2),('foreRo',9.2),('tasB',8.25))]      # both arms before the robe
+    S.eth=Puppet(S,'assets/cut/cast/ethiopian_green')
 def sky(S,x=0,y=0,w=2400,img=None,**k): S.sprite(img or S.skyt,x,y,w=w,glint=.55,**k)
 def shake(S,t,t0,a,dur=.5):
     if t0<=t<t0+dur: u=(t-t0)/dur; e=a*(1-u)**2; S.shake=(S.shake[0]+e*math.sin(t*61),S.shake[1]+e*math.cos(t*73))
@@ -42,6 +44,7 @@ def ghosts(S,t,p,L):
     with S.group(keep=True) as gg:
         for q,x,y,h,k in it: k={a:b for a,b in k.items() if a!='air'}; q.draw(x,y,h,t=p,**k)
     lit(S,gg,L,amb=(.40,.25,.60),rw=5,rim=.95,dark=.0,hem=0,inhole=True,rr=3.6)
+T2,T3,T35,T4=6.5,9.0,12.75,14.75; D=.75
 # ------------------------------------------------ the Fool on what is left of his tower
 TX,TY=-575,92; FH=480
 def foolpose(p):
@@ -89,6 +92,7 @@ def rabbit1(t,p):
     u=p-3.625-D
     if u<.375: return 2,(-20,6,20)[int(u*8+.01)],(236,150,250)[int(u*8+.01)],332,dict(legL=-18,legR=18,armR=-15,head=-8,root=(6,0,0,.95,1.08),**ear(*((58,46),(70,52),(50,30))[int(u*8+.01)])),'shock',(4,10,6)[int(u*8+.01)]
     v=u-.375; hp=dm.hop(v+.0,1.9,95); s=v/1.35; return 2,lerp(30,1250,s**1.15),lerp(318,640,s),lerp(335,640,s),hp,'shock',4
+D=.75
 KN=[dict(t0=2.267+D,rate=1.5,up=2.5,at=[(-800,640,430,-6),(-540,556,430,-6),(-252,530,430,-5),(-205,338,440,-4),(80,408,545,8),(480,530,700,10),(950,680,840,10)]),
     dict(t0=2.933+D,rate=1.5,up=2.5,at=[(-900,700,390,-6),(-520,640,390,-6),(-270,545,390,-7),(-200,322,400,-4),(120,398,490,7),(430,490,620,10),(800,600,780,10)]),
     dict(t0=3.35+D,rate=1.5,up=2.5,at=[(-560,740,400,-6),(-400,680,400,-6),(-330,560,400,-8),(-150,322,410,-5),(-90,344,440,2),(120,410,520,8)])]
@@ -472,6 +476,7 @@ def giant(S,t,p,L):
     k=smooth(prog(t,17.1,17.5))
     if k>0: dm.shell_fill(S,1574*H/1540,x=X,y=Y,opacity=k,screen=True)
 def draw(S,t):
+    if t<END: act1(S,t); return
     if t<T2: lip(S,t)
     elif t<T3: band(S,t)
     elif t<T35: quarrel(S,t)

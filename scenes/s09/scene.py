@@ -1,11 +1,14 @@
-"""s09 THE RITUAL. 0-12.6 the wheels of heaven, the Fool, the circle that is too big; 12.6-16.9 the point and the hole, close; 16.9-23 the page tears."""
+"""s09 THE RITUAL, version 2 (critique 1). 0-12.6 the wheels of heaven, the circle that is too big; 12.6-16.375 the point, the hole, the thread of light;
+16.375-19 close: the gold goes out of his eyes; 19-23.5 something is behind the page, he presses it down; 23.5-26.125 the sky; it bursts; 26.125-28.75 the whole page, the tear; 28.75-31.5 they wait in the light, and come.
+New shots: act3.py. The old last part (three-dimensional tearing) lives on in burst()."""
 from kit import *
 from kit.page import *
 import numpy as np, math, sys, os, skia
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac, star as St
-DUR=23.0
-TM,TT=12.6,16.95                                                # cut to the macro, cut to the tearing page
+import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac, star as St, act3
+DUR=31.5
+TM=12.6                                                         # cut to the macro
+TT=16.95                                                        # the clock of the old tearing (tear.py, star.py): burst() runs on it
 WIDE=.452
 RN=np.random.default_rng(9)
 # wheel speed: slow, faster and faster while the circle is drawn, dead stop at 12
@@ -17,7 +20,7 @@ def pang(t):
     for i in range(6): u=clamp((p-1.)/(CLK[i]-1.)); e=TURN[i]*(1-(.35*u+.65*u*u*(3-2*u))); o.append(e+(3.*(1 if TURN[i]<0 else -1) if CLK[i]<=p<CLK[i]+.125 else 0))
     return o
 def setup(S):
-    Wd.load(S); Wd.rodtex(S); Wd.glowtex(S); macro.prep(ROOT); S.hub=S.tex('assets/cut/s09/hub.jpg'); S.vel=S.tex('assets/cut/page/vellum.png'); S.nee=S.tex('assets/cut/s09/needle.png'); S.needs=S.tex('assets/cut/s09/needle_sh.png'); S.table=S.tex('research/raw/book/table_wood_worn.jpg'); S.tear=Te.Tear(S); S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq')
+    Wd.load(S); Wd.rodtex(S); Wd.glowtex(S); macro.prep(ROOT); S.hub=S.tex('assets/cut/s09/hub.jpg'); S.vel=S.tex('assets/cut/page/vellum.png'); S.nee=S.tex('assets/cut/s09/needle.png'); S.needs=S.tex('assets/cut/s09/needle_sh.png'); S.table=S.tex('research/raw/book/table_wood_worn.jpg'); S.tear=Te.Tear(S); S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); act3.setup(S)
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # ------------------------------------------------ the pen
 A0=-90.
@@ -67,7 +70,7 @@ def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.):
     for d in 'LR': Wd.contact(S,x+q['f'+d][0],115+dy+q['f'+d][1],46,11,.6)
     if lf<2: Wd.contact(S,C[0]+14,C[1]+5,60,12,.6)
     small_ring(S,t); wv=.7+.3*wind if t<12.1 else .25
-    acts.circle(S,t,q,C,lean,hand,behind=behind,y=114.+dy,pen=W,gl=.5,sc=1.08,lift=lf if pn is None else 0.,open_=42,act=dict(face=f,swap=sw,dim=dim,wind=.8*wv,wave=wv,eyes=.25,light=(.94,.34),lit=.42,shade=.42,hot=(1.10,.62,.22),cool=(.50,.36,.46)))
+    acts.circle(S,t,q,C,lean,hand,behind=behind,y=114.+dy,pen=W,gl=.5,sc=1.08,lift=lf if pn is None else 0.,open_=42,act=dict(face=f,swap=sw,dim=dim,wind=.8*wv,wave=wv,eyes=.55,light=(.94,.34),lit=.42,shade=.42,hot=(1.10,.62,.22),cool=(.50,.36,.46)))
 def shot1(S,t):
     x,y,z=view(t); hit=math.exp(-(t-5)*7) if t>5 else 0; clo=math.exp(-(t-12)*6) if t>12 else 0
     S.shake=(5*hit*math.sin(t*70)*z,7*hit*math.cos(t*61)*z); S.camera(x,y,0,z); full=z<.997
@@ -98,12 +101,9 @@ def shot1(S,t):
 # ------------------------------------------------ shot 2: the point on the skin
 def shot2(S,t):
     p=step(t); u=t-TM; press=keys(p,[(12.6,.05),(13.0,.06),(13.25,.30,ease_out),(13.5,.34),(13.75,.58,ease_out),(14.0,.63),(14.25,.93,ease_out),(14.5,1.)]) if t<14.5 else keys(p,[(14.5,.42),(14.62,.20),(14.75,.31),(15.,.27)])
-    hair=0 if t<13.7 else pick(p,[(13.7,.25),(13.875,.5),(14.25,.8),(14.5,1.)]); li=keys(t,[(15.95,0),(16.0,.25),(16.25,.8),(16.4,.62),(16.6,1.1),(16.95,1.6)]); rip=keys(t,[(16.45,0),(16.6,.30,ease_out),(16.72,.36),(16.95,1.25,ease_in)]); rw=keys(t,[(16.45,0),(16.6,13.),(16.95,74.,ease_in)]); hr=0 if t<14.5 else keys(t,[(14.5,17.),(16.2,17.),(16.45,24.),(16.95,60.,ease_in)])
-    zm=keys(t,[(12.6,.98),(14.45,1.18),(14.5,1.21),(15.6,1.24),(16.95,1.34)]); pan=(0.,keys(t,[(12.6,-34.),(14.5,20.),(15.4,20.),(15.95,-40.)])); q=math.exp(-(t-14.5)*9) if t>14.5 else 0; r=max(0.,min(1.,(t-16.4)/.5)); S.shake=(7*q*math.sin(t*80)+9*r*math.sin(t*73),12*q*math.cos(t*66)+9*r*math.cos(t*59)); S.camera(0,0,0,1)
+    hair=0 if t<13.7 else pick(p,[(13.7,.25),(13.875,.5),(14.25,.8),(14.5,1.)]); li=keys(t,[(15.75,0),(15.8,.3),(16.0,.8),(16.15,.66),(16.375,.85)]); rip=0.; rw=0.; r=0.; hr=0 if t<14.5 else 17.
+    zm=keys(t,[(12.6,.98),(14.45,1.18),(14.5,1.21),(15.4,1.24)]); pan=(0.,keys(t,[(12.6,-34.),(14.5,20.),(14.9,20.),(15.4,-40.)])); q=math.exp(-(t-14.5)*9) if t>14.5 else 0; S.shake=(7*q*math.sin(t*80),12*q*math.cos(t*66)); S.camera(0,0,0,1)
     a=(150*press*.6-pan[1])*zm; ty=a/(1+.2*a/540); tx=-pan[0]*zm; drawn=S.vel
-    if rip>0:                                                    # what is seen through the rips is the drawn light of kit/riftlight.py
-        with S.group(keep=True) as lg: S.shader(Te.SKY,dict(c=(tx,ty),hr=9e3,r=keys(t,[(16.45,64.),(16.95,300.,ease_in)])*zm,white=0.,pw=1.,side=1.,N=30.,sp=.55,ink=.85,px=1.))
-        drawn=lg['tex']
     S.shader(macro.SRC,dict(hub=S.hub,vel=S.vel,drawn=drawn,press=press,hr=hr,hair=hair,rip=rip,rw=rw,li=li,zm=zm,pan=pan,dk=.62*clamp(li)))
     # the needle
     if t<15.0:
@@ -116,18 +116,15 @@ def shot2(S,t):
     # paper dust thrown up when it breaks
     if 14.5<=t<15.3: b=t-14.5; g=np.random.default_rng(8).random((34,4)); an=g[:,0]*6.283; d=(1-np.exp(-b*6))*(40+230*g[:,1]); S.points(np.stack([tx+np.cos(an)*d,ty+np.sin(an)*d*.7-120*b*g[:,2]+240*b*b],1),3+8*g[:,3]**2,(*[c*clamp(1.2-b/.6) for c in(.80,.70,.52)],clamp(1.2-b/.6)),rot=g[:,2]*360+b*400)
     # the Fool bends to look
-    if t>15.2: peek(S,t,p,li,tx,ty)
+    if t>=15.0: peek(S,t,p,li,tx,ty)
     if li>0:                                                     # a blade of light stands up out of the hole
-        k=clamp((t-15.95)/.12)*(1-.0*r); S.shader('uniform vec2 h; uniform float k,wd,g; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=wd*(1.+y*.0016*(1.+3.*g)); float a=exp(-pow(abs(q.x+y*.10*0.)/w,1.5))*smoothstep(-6.,26.,y); float s=.5+.5*sin(q.x/w*9.+T*9.)*sin(y*.013-T*11.); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,s)); c=mix(c,vec3(1.,.25,.7),smoothstep(.55,1.,.5+.5*sin(y*.006+T*5.+q.x/w*2.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k; }'.replace('return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k;','return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.);'),dict(h=(tx,ty),k=k*(.42-.10*r),wd=keys(t,[(15.95,2.),(16.15,7.),(16.4,10.),(16.95,30.,ease_in)]),g=r),blend='add')
-    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45-.10*r,sat=1.,paper=.35*(1-.92*smooth(prog(t,16.45,16.85)))); w=smooth(prog(t,16.78,16.95)); S.post.update(expo=1+w*.9)
+        k=clamp((t-15.75)/.12); S.shader('uniform vec2 h; uniform float k,wd,g; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.-h.x,-p.y*540.-h.y); float y=-q.y; float w=wd*(1.+y*.0016*(1.+3.*g)); float a=exp(-pow(abs(q.x+y*.10*0.)/w,1.5))*smoothstep(-6.,26.,y); float s=.5+.5*sin(q.x/w*9.+T*9.)*sin(y*.013-T*11.); vec3 c=mix(vec3(.52,.28,1.),vec3(.12,.9,1.),smoothstep(.3,.9,s)); c=mix(c,vec3(1.,.25,.7),smoothstep(.55,1.,.5+.5*sin(y*.006+T*5.+q.x/w*2.))); float cr=exp(-pow(abs(q.x)/(w*.30),2.))*smoothstep(-6.,26.,y); return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k; }'.replace('return vec4(c*a*1.0+vec3(.95,.9,1.1)*cr,0.)*k;','return vec4((c*a+vec3(.95,.9,1.1)*cr)*k,1.);'),dict(h=(tx,ty),k=k*(.42-.10*r),wd=keys(t,[(15.75,2.),(15.95,7.),(16.375,9.)]),g=0.),blend='add')
+    S.post.update(vig=.5,vcol=(.24,.15,.16),bloom=.45,sat=1.,paper=.35)
 def peek(S,t,p,li,tx,ty):
-    rec=p>=16.375
-    x=keys(p,[(15.2,-1250),(15.375,-860),(15.5,-860),(15.75,-500,ease_out),(15.875,-520)]) if not rec else keys(p,[(16.375,-560),(16.5,-760,ease_out),(16.75,-900)]); y=keys(p,[(15.2,-250),(15.375,-150),(15.5,-150),(15.75,40),(15.875,26)]) if not rec else keys(p,[(16.375,-20),(16.5,-150),(16.75,-190)])
-    ro=keys(p,[(15.2,16),(15.75,31),(15.875,29)]) if not rec else 6; h=4000.; s=h/3130.; f=pick(p,[(0,'wonder'),(16.375,'shock')]); hd=('armL','foreL','handL','tasA'); sw=dict(eyes='goldwide',brows='up' if p<16.375 else 'wild',mouth='flat' if p<15.875 else 'o') if not rec else dict(eyes='wide',brows='wild',mouth='o')
-    if abs(p-15.875)<.01: sw['eyes']='closed'
+    x=keys(p,[(15.0,-1250),(15.125,-960),(15.375,-500,ease_out)]); y=keys(p,[(15.0,-250),(15.125,-150),(15.375,34)]); ro=keys(p,[(15.0,14),(15.375,30)]); h=4000.; s=h/3130.; hd=('armL','foreL','handL','tasA')
     # the head pivot is at the neck: place the puppet so that the face lands at (x,y)
-    r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny); pose=dict(crest=keys(p,[(15.2,-28),(15.375,26),(15.625,10),(15.875,16)]) if not rec else -30,head=6 if not rec else -8,earL=0,earR=0)
-    with S.group(keep=True) as g: S.fool.draw(X,Y,h,t=t,pose=add(pose,dangle(t,1.4 if rec else .7)),swap=sw,face=f,flip=True,rot=ro,show=('robe','crown'),hide=hd,seed=5,rim=0.,edge=1.,tint=tuple(c*(1-.55*clamp(li)) for c in(.86,.76,.68)),parts_fx=dict(eyes=dict(emit=.5)))
+    r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny); pose=dict(crest=keys(p,[(15.0,-28),(15.25,24),(15.5,12),(15.625,16)]),head=6,earL=0,earR=0)
+    with S.group(keep=True) as g: S.fool.draw(X,Y,h,t=t,pose=add(pose,dangle(t,.6)),face='mad',flip=True,rot=ro,show=('robe','crown'),hide=hd,seed=5,rim=0.,edge=1.,tint=tuple(c*(1-.55*clamp(li)) for c in(.86,.76,.68)),parts_fx=dict(eyes=dict(emit=.8)))
     # shadow on the skin, then the head
     g['tex'].build_mipmaps(); S.layer_sprite(g,44,58,w=1920*1.12,flat=1.,flatcol=(.05,.02,.04),opacity=.50,sharp=4.2); S.shader(Ac.INK,dict(g=g['tex'],px=(1/S.RW,1/S.RH),Ld=(.85,.52),w=3.2*S.ss,lit=0.,sh=.22,hot=(1.,.8,.6),cool=(.55,.42,.50),inkc=(.085,.045,.05),mul=(1.,1.,1.)))
     if li>0:
@@ -136,18 +133,16 @@ def peek(S,t,p,li,tx,ty):
 def tear_state(t):          # first the peel, then the flames, then the leaves; every flap is open at 20.2, the open hole is held until 22.2
     j=np.arange(Te.NJ); st0=TT+np.array([.50,.34,.10,-.17,-.11,.14,.38,.56]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
     return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.4,TT+4.)),amb=.86-.44*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.44*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.28,22.80)),pow=keys(t,[(TT,.80),(18.8,.80),(19.7,1.04),(22.2,1.0),(22.7,1.35)]),rr=keys(t,[(TT,470.),(20.4,540.),(22.15,600.),(22.8,2600.,ease_in)]),halo=keys(t,[(TT,0.),(18.2,0.),(19.0,.45),(20.6,.62),(21.4,.90)]))
-from scipy.interpolate import PchipInterpolator as _P
-_Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,19.24,19.62,19.97,20.55,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.487,.90,1.27,1.37,1.32,1.42,1.56,2.7]))
-def zoom3(t): return math.exp(float(_Z(t)))          # near him while he shields his face; back with the running rips until the whole page is seen, and it stays whole for 0.7 s while the hole opens and the flaps curl (18.5-19.24); then in again, to him, who is being dragged
-def shot3(S,t):
-    st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
+def burst(S,T):
+    """the first three quarters of a second: the beam, the first rips, he is thrown back. T: scene time; t: the old clock"""
+    t=T-act3.TB+TT; st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
     if not hasattr(S,'loose'):
         S.camera(0,80,0,Te.VK)
         with S.group(): V=page(S,'ivy',0,0,1.,paper=None)
         S.loose=loose.Loose(V,C,1000.,TT+1.35)
     tl=TT+1.35+(t-18.72)*1.92; st['hsc']=1+.24*smooth(prog(t,20.0,21.2)); st['H']=st['H']*st['hsc']; still,fl,u=S.loose.split(tl)          # the border is gone when the hole stands open
     # the painted page as one texture
-    z=zoom3(t); u_=prog(math.log(z/WIDE),0,1.11); cy=80-152*u_; cx=u_*float(np.interp(smooth(prog(t,19.0,19.9))-smooth(prog(t,20.3,21.3)),[0,1],[-56,-4])); vk=max(Te.VK,.92*z) if t<18.45 else Te.VK; o_=prog(vk,Te.VK,.95); st['pv']=(cx*o_,(cy-80)*o_,vk)          # near him the page is painted as large as it is seen
+    cx,cy,z=act3.sky_cam(T); vk=max(Te.VK,.92*z) if t<18.45 else Te.VK; o_=prog(vk,Te.VK,.95); st['pv']=(cx*o_,(cy-80)*o_,vk)          # near him the page is painted as large as it is seen
     S.camera(cx*o_,80+(cy-80)*o_,0,vk); S.sun=(.5,.5)
     with S.group(keep=True) as pg:
         page(S,'bare',0,0,1.,paper=None); still.S=S; still.draw(1.,0,0,1.)
@@ -179,5 +174,7 @@ def shot3(S,t):
     S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
 def draw(S,t):
     if t<TM: shot1(S,t)
-    elif t<TT: shot2(S,t)
-    else: shot3(S,t)
+    elif t<act3.T1: shot2(S,t)
+    elif t<act3.TB: act3.draw(S,t,globals())
+    elif t<act3.T4: burst(S,t)
+    else: act3.draw(S,t,globals())

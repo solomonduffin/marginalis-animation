@@ -32,7 +32,7 @@ push=pose(proud,x=-84,hx=-6,hy=2,lean=-10,head=-12,crest=-12,fL=(34,2),fR=(-42,4
 swell=pose(push,x=-80,hx=-4,hy=-3,lean=-17,head=-24,crest=-20,fL=(28,2),fR=(-34,4),hR=(-126,-284),sk=-22,c1=-80,c2=-104)
 def tear_act(p):
     """17.0 bent over the hole, 17.375 thrown back, the arm between face and light; 19.125 the light has his cape, he hangs on; 20.75 it lets go; 21.25 he stands and stares. Returns pose, kind, face, swap, wind"""
-    W=dict(eyes='wide',brows='wild',mouth='o')          # the gold goes out of his eyes: they are his own again
+    W=dict(eyes='own',brows='wild',mouth='o')          # the gold goes out of his eyes: they are his own again
     if p<17.125: return blown,'carry','shock',W,1.
     if p<17.375: return wob(p,shield,1.3),'carry','shock',W,1.
     if p<17.5: return pose(blown,x=-142),'carry','shock',W,1.          # the second blow: the rips are over the parapet
@@ -54,24 +54,24 @@ def tear_act(p):
     return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+58*u,-141-165*u),eL=-1. if u<.4 else 1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
 def circle_act(p,c=None):
     """the great circle. c: angle of the drawing point (radians) while he draws. Returns pose, face, swap, part of the leg he holds"""
-    if p<3.75: return proud,'power',None,.60
-    if p<4.0: return mix(proud,dip,.6),'power',None,.60
-    if p<4.25: return dip,'power',None,.58
-    if p<4.375: return mix(dip,up,.5),'cruel',None,.56
-    if p<5.0: return (up if p<4.8 else pose(up,lean=-17,hy=-5,crest=-26)),'cruel',None,.52
-    if p<5.25: return stab,'concentrate',dict(eyes='gold'),.56
+    if p<3.75: return proud,'mad',None,.60
+    if p<4.0: return mix(proud,dip,.6),'mad',None,.60
+    if p<4.25: return dip,'mad',None,.58
+    if p<4.375: return mix(dip,up,.5),'mad',None,.56
+    if p<5.0: return (up if p<4.8 else pose(up,lean=-17,hy=-5,crest=-26)),'mad',None,.52
+    if p<5.25: return stab,'mad',None,.56
     if p<5.875:                                      # the first circle, a small one: he follows it with his whole head
-        u=(p-5.25)/.625; a=6.283*u; return pose(draw_,lean=14+5*math.cos(a),head=20+5*math.cos(a),hx=6+4*math.cos(a)),'concentrate',dict(eyes='down',brows='angry',mouth='tongue'),.58
-    if p<6.25: return look,'blank',dict(eyes='down' if p<6.12 else 'closed',brows='flat',mouth='flat'),.60         # it is closed. he looks at it
-    if p<6.5: return nope,'cruel',dict(eyes='gold',brows='angry',mouth='frown'),.60                               # it is not enough
+        u=(p-5.25)/.625; a=6.283*u; return pose(draw_,lean=14+5*math.cos(a),head=20+5*math.cos(a),hx=6+4*math.cos(a)),'mad',None,.58
+    if p<6.25: return look,'mad',None,.60         # it is closed. he looks at it
+    if p<6.5: return nope,'mad',None,.60                               # it is not enough
     if p<6.625: return mix(nope,push,.5),'mad',None,.60
     if p<7.35 or c is None and p<11.: return push,'mad',None,.60
     if p<11.5:
         u=smooth(prog(p,7.35,8.)); C,Q=math.cos(c),math.sin(c); return pose(push,lean=push['lean']+u*15*C,hx=push['hx']+u*9*C,hy=push['hy']+u*(8+6*Q),head=push['head']+u*(12+16*Q),hR=(-126+u*(8-8*C),-262+u*(24+50*Q)),c1=push['c1']+u*14*Q,c2=push['c2']+u*16*Q,sk=push['sk']+u*9*C),'mad',None,.60
-    if p<12.: return mix(push,pose(swell,lean=-6,hy=14,head=2),.5+.5*prog(p,11.5,11.875)),'cruel',None,.60
-    if p<12.25: return swell,'power',dict(mouth='laugh'),.60
-    if p<12.375: return mix(swell,press,.5),'concentrate',dict(eyes='gold'),.60
-    return press,'concentrate',dict(eyes='gold'),.60
+    if p<12.: return mix(push,pose(swell,lean=-6,hy=14,head=2),.5+.5*prog(p,11.5,11.875)),'mad',None,.60
+    if p<12.25: return swell,'mad',None,.60
+    if p<12.375: return mix(swell,press,.5),'mad',None,.60
+    return press,'mad',None,.60
 def mix(a,b,u): return {k:(tuple(np.array(a[k],float)*(1-u)+np.array(b[k],float)*u) if isinstance(a[k],tuple) else a[k] if k in('eL','eR') else a[k]*(1-u)+b[k]*u) for k in a if k in b}
 def wob(p,q,a):
     """he trembles: whole body, never the feet"""

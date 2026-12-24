@@ -162,7 +162,7 @@ def update(sc,dg=None):
     p,tg,ln=CF; CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
     strip.hide_render=not on; dist=max(yl+45.6,1.); strip.location=(0,yl,.02); strip.scale=(max(60,6*dist),max(.035,.0042*dist),1); LE.inputs[1].default_value=7.
     so.thickness=.003+.047*float(ss(t,7.0,8.0)); land.hide_render=t<LN[0]      # its edge must not catch the sun before the light has painted it
-    for k,o in enumerate(SH): o.location,_,o.rotation_euler=ship(k,T); o.hide_render=d>.995 or (sh=='B' and k in B_HIDE)
+    for k,o in enumerate(SH): o.location,_,o.rotation_euler=ship(k,min(T,8.)); o.hide_render=d>.995 or (sh in 'BN' and k in B_HIDE)
     props(t,tpeople(T),V,CF[0])
     for q in WK:
         if q['name']=='marotte' and sh!='C': q['o'].hide_render=True      # it must not stand behind his back in the closer shot

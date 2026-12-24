@@ -1,3 +1,33 @@
+# s08 THE CITY OF EYES, Version 2 (23.5 s, 24 December, after Solomon's first critique)
+**In one line:** nobody may look at anything but him; and in the mirror he wipes out who he was. First and last frame as before.
+
+## What happens (new times; they replace everything below)
+- **A, 0-6.375.** 0.00-0.625 the Marotte falls (frame 0 unchanged). 0.625 she lands, close, larger than before (252 instead of 205). 1.25-1.5 she lifts her face to the city; from then on one face, `worry`. **1.625 one large eye opens right in front of her**, 2.0-2.75 all the others: they look at her. 3.0 every eye turns to the right: the statue. 2.75-3.75 the camera draws back. 3.92 the man in blue stops at a daisy, 4.3 turns his back on the statue, 4.55 bends his head to it. 4.5 the statue stops. 4.625 all turn to it. **4.875-5.0 EVERYBODY bows, bearers too, the litter sinks; held to 6.375.** Only he stands upright.
+- **B, 6.375-9.875.** He has the daisy in his hand; 7.0 he breathes it in, eyes shut, held 1 s, all round him bowed backs. 7.875 the city blinks, 8.0 all eyes are on him. 8.25 he looks up, afraid. 8.4-8.9 the camera draws back to the great eye; 8.5 the ring lights in it; 8.875 the beam stands on his shoes. 9.0 the people turn their backs on him, bent, hands down, held. 9.125 the gold begins; 9.25 he looks at his feet.
+- **B2, 9.875-12.375 (new, close).** His frightened face, still, 1 s. 10.75 the gold waits under his collar. 10.875 he looks at the daisy; 10.875-11.5 the gold goes over his face, 11.75 his eyes go last. The daisy stays white. Held.
+- **C, 12.375-14.875 (new picture).** The king leans out of his window, large, and looks down at the small golden man, who stands alone. Face `cruel`, gold eyes looking down, mouth shut; **13.5 one slow smile**, held. The robe is thrown open: blue and ochre motley.
+- **D, 14.875-23.5 (new). THE MIRROR.** The old Fool already stands in the glass: motley, cap without a crown, Marotte, own eyes, `sad`. 15.0-15.375 the king steps in front of it, his smile is gone. **15.4-17.0 both faces, still.** 17.0-17.375 the old Fool lays his open palm on the glass, `worry`. The king does not move until 18.5. 18.5-18.875 the Compass comes up, its point stands in the middle of that face, held. **19.25-20.625 he draws the circle.** 20.75 it closes and flares; 20.875-21.0 the face goes out. 21.125-21.75 the hand slides down. 21.75 the king: `mad`, the Compass sinks out of the picture. 22.5-23.25 into the ring; 23.25-23.5 gold ring, centre (0,0), radius 300, on black.
+
+## Sound, exact times
+0.00-0.60 falling air, bells - 0.625 thud, bell - 1.25 small rattle (she looks up) - 1.625 one wet click (first eye) - 2.0-2.75 a rush of small clicks - 3.0 one hard "tock" (all eyes to the right) - from 2.8 trumpets and drum, two steps a second - 4.5 march and drum stop - 4.875 a hundred bells and cloth: the bow - 5.1-6.375 silence, wind - 6.375 a small pop of the stem - 7.0-7.8 breath in - 7.875 blink - 8.0 hard "tock" (all eyes on him) - 8.5 the ring's note, very low - 8.875 the beam: a thin high string - 9.0 bells and feet, they turn away - 9.125-11.5 rising shimmer (leaf), it waits 10.75-10.875 - 11.75 small clink (the eyes); after it silence - 12.375 cut, the window: wind - 13.5 one low held note (the smile) - 14.875 the hall: no room tone - 15.0-15.375 cloth, two soft steps - 17.375 a palm touches glass, very soft - 18.75 a metal point set on glass: tick - 19.25-20.75 a point scratching slowly round on glass, the ring's note grows out of it - 20.75 the note full - 20.875 a lamp blown out - 21.125-21.75 skin sliding down glass - 21.75 bells shiver once (he grins) - 22.5-23.5 the note alone, into s09
+
+## New files
+bake_v2.py: bows (`*_j`, `*_k`) and turned-away poses (`*_v`, `*_w`, light on their backs `*_r`) of all citizens, bk/bk_v2.json. bake_robe.py: hold/robe_open.png (the shared robe.png opened below its clasp, edged with its own ermine; the shared one is untouched). bake_window3.py: window3.png, because the camera is closer. The palm is `assets/cut/s03/p_palm8.png` (read only). In scene.py: WIN, KB, OB are the beats of the king at the window, the king at the mirror, the old Fool; SEE, PALM, SET, DRAW, OUT_, MAD, GO_IN the times.
+
+## Taken out
+The stumble of the bearers, the picking of the daisy, the struggle of the man in blue, the raised hands of the witnesses, the marching soldier, the falling petal, the waving, sad king, the walk through the hall, the king without a face. KING, CL and the old close() are gone from scene.py (git and out/versions/critique1_before have them).
+
+## Known weak spots
+- The daisy: he sees it growing (4.3-6.375), after the cut it is in his hand. The picking is not shown.
+- In the wide shot the bowing people are small (a fifth of the frame) and still a row.
+- The palm in the glass is drawn with a cleaner line than the painted Fool.
+- The robe is closed in s07 and open here; the motley shows best at 12.4-14.9.
+- The city behind the Marotte (0.6-2.75) is enlarged about 1.5 times: thick, soft lines.
+- The daisy has all petals in the close shot and one less at the window (as in the handover picture for s17 and s18).
+
+---
+# Everything below is version 1 (17 s): history. How people are made, sources and licences still hold.
+
 # s08 THE CITY OF EYES (17.0 s, last round, 24 December 04:36-05:10; hands and mirror 05:20-05:45)
 
 ## What happens

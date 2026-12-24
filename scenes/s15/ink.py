@@ -39,9 +39,10 @@ def clip(T,yl,ax=1):
             if (a[ax]>=yl)!=(b[ax]>=yl): o.append(a+(b-a)*(yl-a[ax])/(b[ax]-a[ax]))
         if len(o)>2: yield np.array(o)
 def ship(k,t):
+    t=min(t,8.) if t>=100 else t
     (x,y,z),s,(rx,_,rz)=geo.ship(k,t); c,s_=math.cos(rx),math.sin(rx); Rx=np.array([[1,0,0],[0,c,-s_],[0,s_,c]]); c,s_=math.cos(rz),math.sin(rz); Rz=np.array([[c,-s_,0],[s_,c,0],[0,0,1]]); return geo.SHIPV*s@(Rz@Rx).T+np.array([x,y,z])
 def frame(n):
-    t=n/24; CF=geo.camF(t); tb=geo.told(t); sh=geo.shot(t); V=geo.paper(t); im=cv2.imread(SRC%n)[...,2::-1]
+    t=n/24; CF=geo.camF(t); tb=geo.told(t); sh=geo.shot(t); V=geo.paper(t); im=cv2.imread((SRC if n<2400 else 'out/frames3d/s15_n/%05d.png')%n)[...,2::-1]
     if im.shape[:2]!=(H,W): im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC)
     im=im.astype(np.float32)/255; cutoff=lid.N1<=n<=lid.N2; im=lid.base(im,n) if cutoff else im; night=float(geo.ss(tb,15.8,18.9)); dusk=float(geo.ss(tb,15.2,18.9))
     if night>.97: return im
@@ -50,7 +51,7 @@ def frame(n):
         p='assets/cut/s15/'+p+'.png'; a=-math.atan2(x-geo.CAM0[0],y-geo.CAM0[1]); M=np.eye(4); M[:3,0]=(math.cos(a),math.sin(a),0); M[:3,1]=(-math.sin(a),math.cos(a),0); M[:3,3]=(x,y,-.3); k=tex(p,0); m,d=quadm(M,h*geo.asp(p),h,(1,0,0,1) if fl else (0,0,1,1),CF,(k[0].width(),k[0].height()))
         if m is not None: L.append((d,'rock',(m,k,.80*math.exp(-d/1500))))
     for k in range(len(geo.FLEET)):
-        if sh=='B' and k in (2,5,7,8,9): continue
+        if sh in 'BN' and k in (2,5,7,8,9): continue
         P=ship(k,t); q=geo.pxc(P,CF)
         if q[:,2].min()>1: L.append((float(q[:,2].mean()),'ship',(k,P,q)))
     slots=[]; gone=[]
@@ -71,7 +72,7 @@ def frame(n):
             p=w['tex']%K if walk else w['tex']; k=tex(p,walk); m,d=quadm(M,w['w'],w['h'],w.get('crop',(0,0,1,1)),CF,(k[0].width(),k[0].height()))
             if m is None: old=None; continue
             if cutoff and ('castle' in p or w.get('name') in lid.ON+lid.HID and w.get('side',1)>0): continue      # they are on the cap (lid.py)
-            if t>=(15.37 if cutoff else TAKE) and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
+            if 100>t>=(15.37 if cutoff else TAKE) and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
             L.append((d-(.25 if walk else .1),'walk' if walk else 'pop',(m,k)))
             if 'castle' in p:
                 e=geo.pxc(np.array([(-w['w']/2,0,0),(-w['w']/2,0,w['h']),(w['w']/2,0,0),(w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3],CF)[:,:2]+[960,540]

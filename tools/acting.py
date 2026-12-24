@@ -7,7 +7,7 @@ import argparse,importlib.util,json,os,re,statistics as st,sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,R); os.chdir(R); sys.dont_write_bytecode=True
 a=argparse.ArgumentParser(); a.add_argument('sid'); a.add_argument('--who',default='motley|outline|fool|king|emb_|sit_|sit2_|turn_|hug'); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float); a.add_argument('--scene'); a.add_argument('--json'); o=a.parse_args()
 import moderngl, kit, kit.puppet as kp
-from kit.gpuq import gpu_slot
+from kit.gpuq import gpu_slot,cpu_slot
 from kit.engine import Stage
 L=[]; T=[0.]; D0=kp.Puppet.draw
 def draw(self,x,y,height,t=0,pose=None,face=None,swap=None,**k):
@@ -17,8 +17,11 @@ kp.Puppet.draw=draw
 def quick(self): self._gl.enable(moderngl.BLEND); self._pool+=self._stack; self._stack=[]
 Stage.finish=quick
 p=o.scene or f'scenes/{o.sid}/scene.py'
-with gpu_slot(f'acting {o.sid} frames'):
+with gpu_slot(f'acting {o.sid} frames'):                      # only the set-up (textures) needs the graphics card
     sp=importlib.util.spec_from_file_location(o.sid,p); m=importlib.util.module_from_spec(sp); sys.path.insert(0,os.path.dirname(os.path.abspath(p))); sp.loader.exec_module(m); S=Stage(ss=1); m.setup(S); t1=o.t1 or m.DUR
+nil=lambda *a_,**k_:None
+moderngl.VertexArray.render=nil; moderngl.Framebuffer.clear=nil; moderngl.Texture.build_mipmaps=nil; moderngl.Texture.write=nil      # from here nothing is drawn: we only listen which poses and faces are asked for
+with cpu_slot(f'acting {o.sid}'):
     for i in range(round(o.t0*8),round(t1*8)): T[0]=i/8+.02; S.begin(T[0]); m.draw(S,T[0]); S.finish()
 if o.json: json.dump(L,open(o.json,'w'),default=str)
 film={}; t=0.

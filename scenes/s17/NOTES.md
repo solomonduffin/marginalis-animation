@@ -1,3 +1,65 @@
+# s17 THE BLANK PAGE, Version 2 (24 December, after Solomon's first critique). 33.25 s
+Everything below the line "OLD" is the history of version 1 (sources, how the drawings were made). Its code: `scene_v1.py`; its film: `out/versions/s17_v1/`.
+
+**What is new.** The black egg hole is gone. The page is `page_after()` of kit/tear.py: the page of s09 without its picture, with the one tear of the film, embers in it. The camera comes out of the tear and stops in exactly the framing of film 2:28. He has five faces, each held: sad, shock, happy, cry that smiles, calm. No going back and forth.
+**Files.** `scene.py` (timing, acting, camera, light, the small ones), `fig17.py` (the Fool's rigs, taken out of the old scene unchanged), `poses.py`, `look.sh` (stills in one job). `world.py`, `plate.py`, `tears.py` belong to version 1 only.
+**Units.** Inside scene.py the old s17 units: page units = these + (-170, +160). The small ones along the edge are in page units.
+
+## What happens when
+| s | |
+|---|---|
+| 0 to 3.6 | near black; out past the last flames, past the torn edge; the whole page |
+| 3.6 to 4.6 | the page stands still in the picture of 2:28: rags of the border, broken frame, gold circle, tear, he small beside it |
+| 4.6 to 6.2 | closer: he and the tear, his back to us, crown on his head |
+| 7.0 to 8.75 | the daisy rises out of the dark and comes down at his knee; the camera goes along to him |
+| 9.25 | he turns to it. `sad`, held until 18.75 |
+| 10.75 to 13.0 | hand to the crown (on it 11.0), off (11.375), before him (11.75), he looks at it |
+| 13.0 to 14.9 | he holds it out over the torn edge (13.375), opens the hand (13.875), it falls and gets small in the dark; the empty hand stays |
+| 14.75 to 17.75 | the hand sinks. Nothing. One sigh (15.75). The light in the tear gets lower. The camera draws back |
+| 17.75 | one bell: the cock on his cap lifts its head |
+| 18.75 | the bell again, nearer: `shock`, small; he turns round (19.25) and stays like that |
+| 19.75 to 22.4 | the Marotte hops in over the broken frame, in colour: lands 20.25, lands 21.0, falls 21.125 to 21.5, lies, gets up 22.0 to 22.4 |
+| 22.5 | `happy`: he opens his arms, holds them open |
+| 23.375 / 23.875 | she jumps / he has her |
+| 23.875 to 26.8 | the colour soaks into him from where he holds her |
+| 24.375 to 31.25 | `cry` that is a smile. The squeeze, a breath, once more; one tear runs (27.0) |
+| 28.1 to 29.25 | the camera draws back |
+| 29.5 | behind them paws and claws come over the torn edge |
+| 30.25 | six small faces behind them: cat, dog, worrier, gong monk, hare, cock |
+| 31.25 | he and she turn their heads and see them: `calm`. The small ones duck a little (31.6). Held to the end |
+
+## Sound events (seconds in the scene)
+| t | what is heard |
+|---|---|
+| 0.0 | almost nothing: embers, deep, inside |
+| 0.3 to 3.6 | air widens as we come out; at about 2.0 the torn edge passes: a dry breath of skin |
+| 3.6 to 7.0 | the empty page: only the low embers |
+| 7.0 / 8.75 | the daisy rises, one breath of air / it lands at his knee, the softest touch |
+| 9.25 | dry paper: he turns to it |
+| 10.75 / 11.0 | his sleeve / his fist closes on the crown, small tick |
+| 11.375 | the crown comes off his cap |
+| 13.0 | sleeve: he holds it out |
+| 13.875 | the hand opens. 14.1 a corner of the crown brushes the torn edge (tick). Then nothing: no sound of landing |
+| 14.75 to 15.1 | the hand sinks to his knee |
+| 15.75 | one sigh, the shoulders go down |
+| 14.25 to 17.0 | the embers sink; from 17.0 silence |
+| 17.75 | ONE small bell, far away. 17.9 to 18.25 the cock on his cap creaks up |
+| 18.75 | the bell, nearer |
+| 19.25 | cloth: he turns round |
+| 20.25 / 21.0 | the Marotte lands: wood on skin, with bell |
+| 21.5 | she falls flat: wood, jangle |
+| 22.0 to 22.4 | she scrabbles up |
+| 22.5 | sleeves: he opens his arms |
+| 23.375 / 23.875 | she jumps / he catches her, a hand closes on wood |
+| 23.875 to 26.8 | the colour soaks in: a warm chord that opens |
+| 24.4 / 26.4 / 27.3 | squeeze, breath, squeeze |
+| 25.7, 27.1 | his thumb strokes her, twice: almost nothing |
+| 29.5, 29.625 | claws and paws grip the torn skin, small dry scratches, all together |
+| 30.25 to 30.75 | six small ones come up: a soft shuffle, one held breath |
+| 31.25 | his head turns, one little bell |
+| 31.6 | they duck: tiny gasp. Silence to the end |
+
+---- OLD ----
 # s17 THE BLANK PAGE (29.0 s)
 
 Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hole, fibres, dust, shadows; importable), `poses.py` (rest poses, the bending cock's crest), `plate.py` (builds the skin plate), `build_fool.py` (builds the seated Fool as ink and as pigment, the crown, the muddy Marotte, the ones at the edge), `look_fool.py` (pose check on the CPU, no queue), `mont.py`, `round.sh`. Round 2 added `build_turn.py` (the special drawings for the turn, the crown and the embrace; the clean pen for head, ears and tassels), `look_turn.py` (stills of those drawings) and `cpu_poses.py` (flick book of the real acting on the CPU: use this before waiting for the GPU).

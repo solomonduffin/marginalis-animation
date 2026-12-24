@@ -1,3 +1,41 @@
+# s02 The good valley: notes. Version 2 (24 December, 12:50, after the first critique)
+30.5 s (732 frames). First frame the same picture as before, last frame the same trunk in the same place. Everything below the line "NOTES OF VERSION 1" is history: its times no longer hold.
+
+**Files.** act2.py is new and holds all events of this version in FILM time (the times are constants at its top). scene.py: camera, far planes, field, flock, painter, boat. zonec.py and dog.py keep the old story in their old clock, because scene 18 plays parts of it (zonec.house, zonec.builders, scene.flock, scene.painter, scene.river_acts): do not change them. In zonec.py only house, wood, seam, tufts, digger, carrier, pig, cap_path and fd (draws one pose of the Fool) are still used here.
+
+## Second by second
+- 0.0 the wide valley of scene 01. 0.125 the butterfly, 0.625 the dog after it; the camera sinks and runs with it, a third slower. Plough, horse, sower.
+- 3.25 the dog stops at the sheep, 3.875 leaps among them, they hop apart. 4.875 the painter steps back to look; the boat with the musicians.
+- 5.625 the butterfly sits on the poet's hat. 6.0 the dog stops: a loose page hangs from the poet's hand. 6.75 it leaps and has the page (hand, page and mouth in one picture, two poses), 7.0 down, 7.25 trots off with it. 7.125 to 7.5 the poet lifts the hand and turns his head to it: empty. He stands like that until he is out of the picture (9.6).
+- 8.625 the dog between the carrier's legs and, 8.875 to 9.375, out of the picture through the near grass at the bottom. 9.375 the beam against the cap, held four poses, 9.875 the cap flies, 10.625 it sits on the pig, 10.875 a hand to the bald head, 11.375 he sees the pig, held to 12.
+- 12.65 the camera stands: an empty path, a snail on it, the dark wood at the right edge. 13.375 the Fool's hand comes in.
+- 13.375 to 16.25 he skips along alone (five poses to a side), looking back at the Marotte in his fist and telling her something. `delight`
+- 16.25 his toe against the shell, two poses; 16.5 over; 16.75 flat, lies there 0.75 s; the snail lies on its back. 17.5 hands and knees; 17.75 on one knee, turned to what he fell over. `shock`
+- 18.125 he smiles and bends down, 18.5 his hand is on the snail, 18.75 turns it, 18.875 it stands, 19.125 its eyes come out and look up at him; held to 19.875. `happy`
+- 19.875 he looks up: people! `delight`, brows up, to 24.125. 20.25 gets up, 20.5 stands, 20.875 knees, 21.0 leap over the snail, 21.5 lands, 21.625 THERE HE STANDS, arm out to them, held 2.5 s. 22.0 the man in red turns his head to him, 22.625 back to his spade. 22.875 the poet's book goes up. Nobody else moves. 23.375 to 24.0 the camera goes in while he still beams.
+- 24.125 his face falls. `sad`. Dead still 24.5 to 25.875. 25.875 to 26.5 one slow turn of the head to the Marotte; she looks back at him; held to 27.25.
+- 27.25 the camera goes back, 27.5 he has turned his back and goes, bent, slow steps, the stick behind him. Only the snail looks after him. 29.3 behind the first tree. 29.6 the trees cross the picture, 30.3 the old trunk fills it.
+
+## Sound events (film time, version 2)
+0.0 plough and harness | 0.125 flutter | 0.625 dog running (steady to 3.25) | 3.25 dog stops | 3.875 leap, sheep scatter | 4.875 the painter steps back | 5.625 the butterfly settles | 6.0 dog stops | 6.75 snap, paper pulled, 7.0 paws land | 7.25 trots off | 7.5 to 8.5 quiet (the empty hand) | 8.625 dog through the legs | 8.875 grunt | 9.125 dog into the grass, gone | 9.375 beam on cap | 9.875 cap flies | 10.625 cap on pig | 11.125 pat on the bald head | 11.375 to 12.0 near silence | 12.65 to 13.375 STILLNESS, wind | 13.375 bells of his cap, getting nearer; hops land at 13.75, 14.375, 15.0, 15.625 (bells with each), he hums or chatters | 16.25 toe on shell | 16.5 whoop | 16.75 thud | 16.875 to 17.5 silence | 17.5 hands and knees | 17.75 stick on the ground | 18.5 hand on the shell | 18.875 the snail set down, soft | 19.125 tiny (its eyes come out) | 19.875 small bright bell ("people!") | 20.25 gets up, stick on ground | 20.875 breath in | 21.0 leap, bells | 21.5 landing | 21.625 one proud jingle, then NOTHING | 22.0 cloth: the man in red turns his head; 22.625 back | 22.875 the book goes up | 23.0 to 24.125 silence | 24.125 the last bell as the arm sinks | 24.5 to 25.875 only wind | 26.375 very small bell of the Marotte | 27.25 a low breath from the wood | 27.625 slow steps on grass, one about every half second, the stick dragging | 28.0 far away the spade goes on | 29.3 he is behind the tree: a rustle | 29.6 to 30.5 dark whoosh of the trees
+
+## Decisions in version 2
+- He looks back at the Marotte while he skips: that is why he falls, and why we can look at his face.
+- The snail is knocked on its back and he puts it on its feet again: his kindness is an action, not a nod.
+- Gone: the Fool behind the corner of the house, the rafters, the look back at the wood, the carrier in the second half, the falling leaves, the poet and the tree, the turning Marotte in the leap.
+- The page is taken out of the poet's hand; it no longer falls from the book.
+- The wood stands at x 4210 up to 25 s and at 3898 after it. It changes place while he fills the picture and nobody can see it; so his way into it is short enough to walk slowly.
+- Close view: he is drawn at depth -800 and the camera goes in (DOLLY); near() in act2.fool keeps his place on the screen the same when this begins and ends.
+
+## Weak spots of version 2
+- His turn from the close view to his back is one pose, while the camera is going back.
+- In his slow turn of the head two poses are narrow (a paper head turning): seen alone they look squeezed.
+- The poet's painted face looks down past his empty hand rather than straight at it.
+- The camera goes quickly from the poet to the builders (8.1 to 9.7) and from the pig to the path (11.9 to 12.65).
+- When he enters, the corner post of the house is behind him for the first second.
+
+---
+# NOTES OF VERSION 1 (history)
 # s02 The good valley: notes (round 8)
 
 19 s, one travelling shot to the right with four rests: the page, the hat, the snail, the trick; then in to his face, and out again to a wide view in which he goes. Files: scene.py (zones A and B, camera, far planes), dog.py (dog and butterfly), zonec.py (builders, pig, Fool, snail, the trick, the close look at his face, the way out, the wood), valley.py (the painted set, shared, unchanged), cpu.py (quick look without the graphics card), bake_r8.py (round 8: the Fool from behind, the first trunk as a layer, the digger's head turned away), bake_r7.py and older (earlier drawings).

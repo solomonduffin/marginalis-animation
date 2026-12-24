@@ -1,3 +1,42 @@
+# s14 THE BUILDERS OF THE IMPOSSIBLE, VERSION 2 (24 December, after the first critique): 25.5 s
+**Only this part holds. Everything below the line "OLDER" is history.** The version Solomon saw is in out/versions/critique1_before/.
+The tower falls, a giant holds out a hand to save him, he is afraid of the hand; and then it is too late.
+His faces: `shock` 0-10.0 | `worry` 10.0-20.25 (eyes down 12.5-13.5) | `shock` 20.25-22.5. `tools/acting.py s14`: PASS.
+
+| s | what is on screen |
+|---|---|
+| 0-5.5 | Wide, as before: out of the sun, the builders, roads up and down, the town set on nothing; slow push to his tower. New: the tower has two great bites out of its shaft and stands on a thin waist of stone (`broken.py`). He is tiny on it, on his knees, both arms round the Compass. 4.6-5.5 the giant's eyes open and find him. |
+| 5.5-7.875 | Near. 6.0 the tower drops a jerk, the wall behind right breaks off and falls (6.0-6.75). 6.875 second jerk, the turret in front of it breaks off. He clings: `shock`. |
+| 7.875-11.5 | THE SECOND HAND. 8.1-9.6 the palm comes in from the right, palm up, and stops level with his floor, where the wall is gone. The giant's face above it smiles a little. The palm stands still from 9.6 to 15.6. 10.0 he turns to it, `worry`; his left hand comes off the Compass, open. |
+| 11.5-16.875 | Near, he and the fingertips. He looks at the palm. 12.5 he looks down at the Compass. 13.5-14.1 he backs away on his knees and puts both arms round it. 14.5, 15.0, 15.5 three slow turns of the head: no. 15.6-16.5 the palm comes a little nearer. 16.1 he turns his shoulder to it, looks back over it, holds. |
+| 16.875-19.75 | Wide again. 17.0-17.9 the giant's eyes sink half shut, its smile goes. 17.45-18.8 the hand closes. 18.3-19.3 it goes out to the right; the face begins to go too. He does not move. |
+| 19.75-22.5 | He is alone, before the sun. 20.25 the tower cracks: `shock`. 20.5-20.75 he throws out his open hand to the right, holds it 0.6 s. 21.375 the tower goes down, stones fall, he sinks with it into the clouds, the open hand is the last we see (until 22.45). |
+| 22.5-25.5 | Wide: dust round the stump, the giant has turned away. The colours go out (22.6-24.6), the pale ball rises (from 23.1). Last frame as before. |
+
+## Sound events (seconds of the scene; they replace every older list)
+0.0 cut on the sun, wind, low note, birds until 4 | 4.1 the town is set on nothing (deep soft thud) | 4.6 the giant's stone eyelids open |
+5.5 cut near: high wind | **6.0 first jerk** (crack, groan, bells), wall breaks off, gone 6.75 | **6.875 second jerk**, louder, turret breaks off, gone 7.4 |
+8.1-9.6 the great hand comes (stone sliding, slowing down) | **9.6 it stands still: near silence**, a warm low hum until 17.0 | 10.0 he turns (soft bells) |
+12.5 he looks down (one thin gold ping) | 13.5-14.1 he shuffles back (cloth, bells) | 14.5, 15.0, 15.5 head shake (bells, three times) | 15.6-16.5 the hand comes nearer (stone) | 16.1 he turns away (cloth, bells) |
+17.0-17.9 eyelids sink (stone) | 17.45-18.8 the hand closes (many small stone joints) | 18.3-19.3 it goes | 19.3-20.25 SILENCE, wind |
+**20.25 the tower cracks** | 20.5 his arm (bells) | 20.75-21.375 creaking, breath held | **21.375 it falls**: long rumble, stones, bells going down until 22.45 |
+22.5 dust, last small stones until 23.2 | 22.6-24.6 all colour drains into one high cold tone | 23.1 the pale ball rises, goes on through the cut
+
+## Files
+`palm.py` (all shots from 5.5 to 22.5: cuts, tower, stones, giant, hand, the Fool's beats), `fool14.py` (the Fool on his knees; the Compass lies between his body and his forearms, so that his arms go round it), `broken.py` (cuts the broken tower, the two pieces of wall and the stump out of `tower_dial.png`), `clock.py` (only the two wide views), `close.py` (now only the model of the hand), `scene.py`, `paper.py`, `gods.py`, `ink3d.py` as before. `cpu.py` stages any moment without the GPU.
+Gone: ring, nail, measuring, straightening, the finger, the hopping Marotte, the fleeing people and the flying hat. The crowd only looks up.
+No new scans: everything is cut from art that was already in the scene.
+
+## Still weak
+- In the near shot (11.5-16.9) only the ends of the giant's fingers are in the frame; it needs the shot before to be read as a hand.
+- When the hand closes and goes (17.9-18.9) it moves fast for its size and is blurred by the shutter.
+- The opening pull-back (0.5-2.0) is as fast as before.
+
+## For the neighbours
+First and last frame as before (sun, centre (0,0), radius 300; pale ball, centre (0,+0.6), radius 300, rising 14 px a second). The Fool leaves the scene with the Compass and the crown.
+
+---
+# OLDER
 # s14 THE BUILDERS OF THE IMPOSSIBLE (18.0 s)
 
 ## ROUND 1 OF THE GAUNTLET (24 December, 06:00). This holds where the older text below differs. The version before is in out/versions/s14_r1.

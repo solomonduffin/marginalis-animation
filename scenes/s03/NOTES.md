@@ -1,3 +1,42 @@
+# s03 The dark wood. VERSION 2 (24 December, 14.5 s). This part holds over everything below it.
+
+**In one line:** he is a little afraid, and then the light wants him. Faces: `worry` (with eyes up when he looks up) | `wonder` | once `curious`, down at the Marotte | `wonder`. No others.
+
+| s | what happens |
+|---|---|
+| 0 to 1.5 | The trunk of s02 slides off, the trunks part (unchanged). |
+| 1.5 to 4.4 | He creeps in from the left, one step every 0.75 s, a wait after each step, a third of the frame high, the Marotte close to his cheek, the other hand feeling its way. Pairs of eyes open one after another: 2.0 2.375 2.75 3.125 3.375 3.625 3.875 4.125, and look at him. |
+| 3.6 to 4.75 | The camera goes in to him (knees up). 4.375 his foot comes down and stays: he feels it. |
+| 5.125 | He looks up. On that very pose all the eyes, the owl and the stag are shut. He holds his breath until 6.25. |
+| 6.25 | The light begins between the trunks and only grows. 6.5 the cock on his cap turns to it. 6.45 to 7.15 the camera goes in (waist up) and stands still. |
+| 7.25 to 9.1 | His face opens: wonder, held. |
+| 9.125 to 9.875 | The Marotte turns to him, away, to him: no. One shake. She goes on looking at him. |
+| 10.125 to 11.1 | He looks down at her. |
+| 11.125 | Back to the light; his hand comes up. |
+| 11.625 to 12.6 | He goes: three large steps up the hill, turning black. |
+| 12.75 to 13.2 | On the brow, black against the light, open hand stretched out to it. |
+| 13.0 to 14.5 | We fly past him to the glint. Last frame as before. |
+
+**Sound events (seconds from the start of the scene)**
+- 0.0-0.9 the big trunk slides off; 0.3-1.7 the trunks part (low creaks); insects and a held low note from 1.0
+- his careful steps, the foot is put down at 1.375, 2.125, 2.875, 3.625, 4.375 (the last one stops dead)
+- eyes open, a tiny click each: 2.0 2.375 2.75 3.125 3.375 3.625 3.875 4.125
+- 5.125 all eyes shut at once: one click, and everything goes silent; silence (he holds his breath) to 6.25
+- 6.25 the light begins: one soft tone that only swells, never flickers, until 13.3. 6.5 the cock's head clicks round
+- 7.25 his small gasp of wonder. 7.25-9.1 nothing but the light
+- 9.125, 9.5, 9.875 the Marotte's bells: to him, away, to him (one shake)
+- 10.125 a small rustle, he looks down at her; 11.125 he looks up again
+- 11.625 he goes: feet come down at 11.875, 12.25, 12.625 (soft grass)
+- 13.0-14.3 rushing air as we fly past him (he passes the lens at 13.4); from 13.3 everything sinks evenly; near silence at 14.5
+- Gone: the owl's hoot, his gasp of fright, the paper swishes of the two turns, the fox's pads, the eyes opening again, the second no, the light sinking and jumping.
+
+**How:** the pose numbers UP, COCK, OPEN, NO, DOWN, BACK, GO, BROW, OVER stand at the top of the Fool's part of scene.py; ACT is the list of his held poses (kit/acting.py beats). The eyes have their own list EYES: place as seen from the near camera, size, opening time. climb() and way() take him up the hill by his own strides. The light is gold(), one rising line. Taken out: the fox, the snail (it lay just between his feet), the hop on one leg, the turns, the owl's hoot, the second quarrel, his run between the trees. The big trunk, the hanging branch and the dock plant at the left stand 100 units further out, so that he comes in clear. `posecheck.py out.png n,n [cols] [scale] [w h] [dy]` draws poses large on the CPU. The shut lids are drawn anew (eye() in scene.py): round, with one dark line and lashes. bake_fox.py and the p_fox pictures are not used any more.
+
+**Weak spots:** in the wide view (1.5 to 3.6) his face is small and only his posture tells that he is afraid; the Marotte's no is a mirrored head, not a drawn turn; owl and stag are still from other hands than the wood; the flight at the end has plain strips of grass.
+
+---
+# Version 1
+
 # s03 The dark wood (10.5 s)
 
 ## Sources (names as in research/sources)

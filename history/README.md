@@ -2088,6 +2088,48 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](film/1041_the_margin_small.mp4)
 
+## 2026-12-24 12:00
+
+**12:40  s03.** s03: final version 10
+
+[watch the clip](s03/1240_final.mp4)
+
+**12:43  s13.** s13: final version 14
+
+[watch the clip](s13/1243_final.mp4)
+
+**12:45  s14.** s14: final version 17
+
+[watch the clip](s14/1245_final.mp4)
+
+**12:47  s06.** s06: final version 10
+
+[watch the clip](s06/1247_final.mp4)
+
+**12:49  s05.** s05: final version 12
+
+[watch the clip](s05/1249_final.mp4)
+
+**12:50  s04.** s04: final version 14
+
+[watch the clip](s04/1250_final.mp4)
+
+**12:51  s03.** s03: final version 11
+
+[watch the clip](s03/1251_final.mp4)
+
+**12:51  s08.** s08: final version 10
+
+[watch the clip](s08/1251_final.mp4)
+
+**12:52  s07.** s07: final version 11
+
+[watch the clip](s07/1252_final.mp4)
+
+**12:53  s02.** s02: final version 15
+
+[watch the clip](s02/1253_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

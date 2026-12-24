@@ -1,0 +1,202 @@
+"""Scene 02, version 2: everything that happens, in FILM time (24 December, after the first critique; docs/ACTING.md).
+dog.py and zonec.py keep the older story in their own clock, because scene 18 plays parts of it (zonec.house, zonec.builders, scene.flock, scene.painter, scene.river_acts). This file takes their drawings and gives them new times.
+One thing at a time: field, sheep, painter, the page, the plank, the empty path, HE, the snail, the trick, his face, the way out."""
+from kit import *; from kit.acting import beats; import math, numpy as np, valley, zonec as Z, dog as dg
+sin=math.sin; fd=Z.fd; ground=Z.ground; SH=Z.SH; C=Z.C; P2=Z.P2; ZF=Z.ZF; LOOK=(-1,1)
+DUR=30.5
+# ---- the times ----
+IN=.625; SHEEP=3.25; SCARE=3.875                          # the dog bursts out / stops at the sheep / leaps among them
+SPOT=6.; CROUCH=6.5; BITE=6.75; LAND=7.; OFF=7.25         # stops at the poet, sees the page in his hand / has it: hand and mouth on the page / down with it / trots off
+LOOKS=7.5; LEGS=8.625                                     # the poet looks at his empty hand (still from 7.5) / the dog between the carrier's legs, and out through the near grass
+BUMP=9.375; CAP=9.875; PIG=10.625; FEEL=10.875; SEES=11.375      # beam on the cap / the cap flies / sits on the pig / a hand to the bald head / he sees it, held
+REST=12.65; ENTER=13.375                                  # the camera stands: an empty path / his foot comes in
+HIT=16.25; FLAT=16.75; HANDS=17.5; KNEEL=17.75            # toe on the shell / flat / hands and knees / on his knees, turned to what he fell over
+SEE=18.125; TOUCH=18.5; TURN=18.75; UPR=18.875; EYES=19.125      # he smiles and bends down to it / hand on it / over / it stands / its eyes come out
+WORK=19.875; RISE=20.25; CROU=20.875; LEAP=21.; DOWN=21.5; TADA=21.625      # he sees the workers / gets up / knees / leap / landing / there he stands
+GLANCE=22.; BACKD=22.625; BOOK=22.875; CLOSE=23.375          # the man in red looks up / down again / the poet's book goes up / the camera goes in to him
+FALL=24.125; TURNM=25.875; OUT=27.25; BACK=27.5;             # his face falls / he turns his head to the Marotte / the camera goes back / he has turned his back and goes
+WXA,WX=4210,3898                                         # the wood: while he skips and falls / from the trick on (it changes place while nobody sees it: out of the picture from 20.9 to 27.4), so that his way into it is short
+def setwood(t): Z.WX=WXA if t<25 else WX
+SX=3825; TOE=SX-32; KX=SX+212; TX=3590                    # the snail / where his toe meets it / where he kneels / where he lands and stands
+# ---- the dog ----
+_X=[(IN,-650),(IN+.125,-560),(IN+.25,-470),(IN+.375,-395),(SHEEP,640),(SHEEP+.25,682),(SCARE-.125,682),(SCARE+.125,800),(SPOT,1668),(SPOT+.25,1712),(CROUCH,1712),(BITE-.125,1704),(BITE,1796),(BITE+.125,1800),(LAND,1806),(OFF,1810),(LEGS,2412),(LEGS+.125,2444),(LEGS+.875,2850)]
+_Y=[(IN,540),(IN+.125,478),(IN+.25,452),(IN+.375,456),(2.4,456),(SHEEP,440),(SPOT,430),(LEGS,428),(LEGS+.25,470),(LEGS+.875,760)]
+_S=[(0,.42),(2.4,.42),(SHEEP,.385),(SCARE+.5,.36),(SPOT,.33),(LEGS+.125,.33),(LEGS+.875,.42)]
+lin=lambda u:u
+def dx(p): return keys(p,_X,ease=lin)
+def dpose(p):
+    n=int(round(p*8))
+    for a,b,k in((0,IN+.25,'leap'),(SHEEP,SHEEP+.25,'skid'),(SHEEP+.25,SCARE-.125,'alert'),(SCARE-.125,SCARE,'crouch'),(SCARE,SCARE+.125,'leap'),(SPOT,SPOT+.25,'skid'),(SPOT+.25,CROUCH,'alert'),(CROUCH,BITE,'crouch'),(BITE,LAND,'leap'),(LAND,OFF,'tugB')):
+        if a<=p<b-1e-6: return k
+    return 'g'+str(n%6)
+def mouth(p):
+    q=dg.J['poses'][dpose(p)]; s=keys(p,_S,ease=lin); return dx(p)+(q['mouth'][0]-dg.X0)*s,keys(p,_Y,ease=lin)-dlift(p)+(q['mouth'][1]-dg.G)*s
+def dlift(p): n=dpose(p); return 40 if BITE<=p<LAND else 6 if n=='g0' else 0
+def under(p): return LEGS<=p<LEGS+.2
+def dog(S,t):
+    p=step(t)
+    if p<IN or p>LEGS+.875: return
+    s=keys(p,_S,ease=lin); X,Y=dx(p),keys(p,_Y,ease=lin); n=dpose(p); lift=dlift(p); air=dg.J['poses'][n]['air']+lift; sun=1-ramp(p,3.4,5.2)
+    if abs(X-S.cam[0])>1200: return
+    if sun>0 and p>IN+.2: dg.glow(S,X+40,Y-30,sun); dust(S,p,X,Y,sun)
+    w=230 if n[1:]=='0' or n=='leap' else 150 if n[1:] in('2','3') else 190; k=.46*(1-.6*min(1,air/45)); S.points([[X,Y+2],[X,Y+1]],[[w*(1-.25*min(1,air/45)),20],[w*.6,10]],[(.07,.05,.05,k*.8),(.06,.04,.04,k)])
+    S.sprite(dg.D+n+'.png',X,Y-lift,scale=s,anchor=(dg.X0/dg.MW,dg.G/dg.MH),tint=(1+.10*sun,1+.08*sun,1+.04*sun),contrast=1+.10*sun,edge=.85,shadow=.40,shadow_blur=7,shadow_off=(3,5))
+    if p>=LAND: mx,my=mouth(p); a=30 if p<OFF else 24+13*sin(p*16); S.sprite(P2+'page.png',mx,my-2,h=PH*s/.33*.94,anchor=(.5,.05),rot=a,shadow=.35,shadow_blur=5,shadow_off=(3,4),wave=(4,46,p*14,1))
+def dust(S,p,X,Y,k):
+    q=[];c=[];w=[]
+    for j in range(1,6):
+        p0=p-j*.125
+        if p0<IN+.25 or p0>SHEEP+.1: continue
+        r=np.random.RandomState(int(round(p0*8))); a=j/6.
+        for i in range(5): q.append([dx(p0)-60+r.uniform(-34,34),keys(p0,_Y,ease=lin)-4-r.uniform(4,34)*a*1.6]); s=r.uniform(14,34)*(.6+a); w.append([s*1.5,s]); c.append((.93,.78,.56,.42*(1-a)*k))
+    if q: S.points(np.array(q),np.array(w),np.array(c),z=0)
+_B=([0,IN,1.9,3.25,3.875,5.4,99],[0,.5,1.6,2.875,3.375,4.9,98.5])
+def butterfly(S,t,front=False):
+    """the white butterfly keeps its lane (dog.py), a third slower; from 5.6 it sits on the poet's hat"""
+    p=step(t); q=float(np.interp(p,*_B))
+    if p<.125 or front!=(dg.IN<=q<2.25): return
+    w=dg.low(q); n=int(round(p*8)); on=p>=5.625; u=ramp(p,5.2,5.625); hx,hy=S.perch; fx,fy=dg.fly(q); fy=fy*(1-w)+(431+6*sin(p*9))*w; X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
+    if abs(X-S.cam[0])>1100: return
+    f=.92 if on and int(p*1.2)%3 else .66 if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u; k*=1+(.42-.14*w)*(1-ramp(q,3.2,4.8)); e=k/.20; B=C+'bfly.png'; a=dict(scale=k,anchor=(.70,.835))
+    if on: S.sprite(B,X,Y,sx=f*.95,rot=ro-24,tint=(.78,.78,.84),**a)
+    else: S.sprite(B,X,Y,sx=f*.8+.12,flip=True,rot=ro+16,tint=(.86,.86,.90),**a)
+    S.sprite(B,X,Y,sx=max(.16,f),rot=ro-6,shadow=.35,shadow_blur=5,shadow_off=(4,8),**a); S.points([[X+1,Y-1]],[[5.5*e,17*e]],(.10,.08,.08,1.),rot=ro+34)
+# ---- the poet ----
+PH=86; PXY=(1990,386,456); HAND=(30,352)
+def poet_pose(p):
+    A=beats(p,[dict(t=0,pose=dict(torso=1.5,head=9,armL=-14)),dict(t=BITE,pose=dict(torso=-3,head=6,armL=-22),mv=1,ant=False),dict(t=LAND,pose=dict(torso=3,head=-4,armL=-2),mv=2,ant=False),dict(t=LAND+.25,pose=dict(torso=-2,armL=46),mv=3,ant=False)],soft=0)['pose']
+    A['head']=(9+1.2*sin(p*1.1),0,0,1,1) if p<BITE else (4,0,0,1,1) if p<LAND+.25 else (3,0,0,-1,1); return A
+def poet(S,t):
+    """stands under the tree and reads; a loose page hangs from his other hand. The dog takes it. He lifts the hand and looks at it: nothing there."""
+    p=step(t); x,y,H=PXY; po=poet_pose(p); M=S.poet.solve(x,y,H,po,t=t,seed=4); S.perch=S.poet.point(M,'head',150,34)
+    if abs(x-S.cam[0])>1150: return
+    ground(S,x,y+1,176,20); S.poet.draw(x,y,H,t=t,pose=po,seed=4,shadow=.42,shadow_blur=10,shadow_off=(5,8))
+    if p<LAND:
+        hx,hy=S.poet.point(M,'armL',*HAND); a=3*sin(p*1.3)
+        if p>=BITE: mx,my=mouth(p); a=math.degrees(math.atan2(-(mx-hx),my-hy))
+        S.sprite(P2+'page.png',hx,hy-6,h=PH,anchor=(.5,.04),rot=a,shadow=.40,shadow_blur=5,shadow_off=(3,4),wave=(1.5,60,p*3,1)); S.points([[hx-1,hy-3]],[[13,8]],(.93,.76,.66,1.),rot=30)      # his thumb lies over the corner
+# ---- the builders: the plank, the cap, the pig ----
+def carry_t(p): return p-.375 if p<BUMP+.25 else 9.25 if p<CAP else 9.375+p-CAP
+def dig_t(p):
+    if p<CAP: return carry_t(p)
+    u=p-CAP
+    if p<FEEL: return Z.GAG+min(u,.25)                      # the head springs back; and then nothing: he has not understood
+    if p<SEES: return Z.GAG+.375+(p-FEEL)
+    return Z.GAG+1.125+min(p-SEES,.25)                      # he sees the pig, and that stands
+def builders(S,t):
+    p=step(t)
+    if p>=REST+.1 or S.cam[0]<1200: return
+    q=dig_t(p); pose,face,one=Z.digger(q); RX,RY=Z.RX,Z.RY
+    if p>=SEES+.25: pose=dict(pose,head=14,arm_up=0)
+    ground(S,RX,RY,190,20); ground(S,RX+100,RY+30,110,14,.5); S.b1.draw(RX,RY,855*.5,t=t,pose=pose,swap=dict(head=face,torso='one' if one else 'two'),show=('feel',) if one else (),hide=('cap',) if p>=CAP else (),seed=6,**SH)
+    x,pose,f=Z.carrier(carry_t(p)); M=S.b2.solve(x,Z.BY,Z.BH,pose,t=t,seed=7); fy=max(float((M[n]@S.hull2[n])[1].max()) for n in('legL','legR')); ground(S,x,max(Z.BY-34,min(Z.BY+2,fy-3)),178,20); S.b2.draw(x,Z.BY,Z.BH,t=t,pose=pose,swap=dict(head=f or 'calm'),seed=7,**SH)
+    if CAP<=p<PIG: X,Y,v=Z.cap_path(S,Z.GAG+p-CAP,t); S.sprite(C+'b_cap.png',X,Y,scale=.50,rot=-14-416*v,shadow=.30,shadow_blur=9,shadow_off=(8,14))
+    Z.pig(S,min(Z.AWAY-.2,Z.GAG+p-CAP+.001))
+# ---- the snail ----
+def snail(S,t):
+    p=step(t)
+    if p<11.5 or S.cam[0]<2900: return
+    u=(p*.45)%1; k=(u/.45)**2*(3-2*u/.45) if u<.45 else 1. if u<.6 else 1-smooth((u-.6)/.4); calm=p<HIT; adv=lambda q:34*(math.floor(q*.45)+(0 if (q*.45)%1<.6 else smooth((((q*.45)%1)-.6)/.4)))
+    x=SX+(adv(p)-adv(HIT) if calm else 0); rot=0.; dy=0.; look='patient'; inn=False; up=0.
+    pose=dict(neck=(-5*k,-34*k,10*k,1+.10*k,1-.05*k),head=(4*k,-22*k,0),shell=(-3*sin(u*2*math.pi),0,0),eyeL=9*sin(p*2),eyeR=-8*sin(p*2+1),feelL=14*sin(p*3),feelR=-12*sin(p*3+1)) if calm else {}
+    if p>=TURN: x-=6 if p<UPR else 44                      # it rolls over towards the left, clear of his foot
+    if not calm:
+        n=int(round((p-HIT)*8)); look='shock'
+        if p<UPR:
+            inn=n>=2; rot=0 if n<2 else {2:-24,3:-90}.get(n,-180+(12*math.exp(-(p-FLAT)*2.2)*sin((p-FLAT)*9))); dy={2:-6,3:-8}.get(n,0)
+            if p>=TURN: rot=-270
+        elif p<EYES: inn=True
+        else: m=min(3,int(round((p-EYES)*8))+1)/3.; up=20*m; look='up' if p<EYES+.25 else 'happy'
+        if p>=TADA: look='patient'; up=8
+        if p>=BACK: look='up'; up=14                        # the only one who looks after him
+        pose=dict(neck=(-6,120,34,.58,.9),head=(-4,90,30,.8,.8)) if inn else dict(neck=(-6-up*.3,0,0),head=(-6-up*.8,0,0),eyeL=5*sin(p*1.6),eyeR=-5*sin(p*1.6+1))
+        if inn: look='blink'
+    a,b=8,-36; r=math.radians(rot); c,s=math.cos(r),math.sin(r); fx,fy=x+a+(-a*c+b*s),416+b+(-a*s-b*c)+dy; ground(S,x,414,120,12,.45); S.snail.draw(fx,fy,84,t=t,pose=pose,face=look,flip=True,rot=rot,seed=8,shadow=.38,shadow_blur=7,shadow_off=(3,5))
+# ---- the Fool ----
+CYC=[dict(legL=22,shinL=-4,legR=-22,shinR=-10),dict(legL=8,shinL=-4,legR=-8,shinR=-44),dict(legL=-4,shinL=-2,legR=34,shinR=-70),dict(legL=-12,shinL=0,legR=54,shinR=-82),dict(legL=-14,shinL=-14,legR=44,shinR=-46)]
+def skip_pose(n):
+    """a slow skip, five poses to a side: step, weight, push, hop with the knee up, coming down"""
+    k=n%5; side=(n//5)%2; q=dict(CYC[k]); s=-1 if side==0 else 1
+    if side: q={a.translate(str.maketrans('LR','RL')):v for a,v in q.items()}
+    q.update(root=(-3,0,0),torso=-2,armL=24+s*(14,6,-10,-22,-8)[k],foreL=12,crest=(-10,-4,8,14,4)[k],earL=(4,2,-6,-10,2)[k],earR=(-4,-2,6,10,-2)[k]); return q,(0,0,10,36,20)[k]
+FALLP=[dict(root=(-92,0,0),torso=6,head=-14,legL=-6,shinL=-96,legR=4,shinR=-62,armL=128,foreL=14,armR=96,foreR=10,crest=-24,earL=30,earR=-30),dict(root=(-86,0,0),torso=16,head=34,legL=2,shinL=-60,legR=-2,shinR=-84,armL=134,foreL=8,armR=92,foreR=10,crest=16,earL=-14,earR=14),dict(root=(-88,0,0),torso=10,head=24,legL=0,shinL=-24,legR=2,shinR=-12,armL=132,foreL=10,armR=92,foreR=10)]
+UP_=dict(eyes='left',brows='up')                          # delight with the brows up: his face for the trick
+def trickpose(k=1.): return dict(root=(-3,0,0),torso=-5*k,head=-9,legL=26,shinL=-10,legR=-16,shinR=-8,armL=84*k,foreLo=20,armR=-138,foreR=-22,crest=0)
+HURT=dict(root=(0,0,0),torso=5,head=-9,armL=4,foreLo=-2,armR=-36,foreR=-76,crest=-30,earL=Z.TL,earR=14,legL=7,shinL=-6,legR=-8,shinR=-4)
+def fool(S,t):
+    p=step(t); Y=398
+    if p<ENTER or p>=DUR-.45: return
+    if p<HIT:                                              # he skips along, alone, and tells the Marotte something. He does not look where he goes
+        n=int(round((p-ENTER)*8)); N=int(round((HIT-ENTER)*8)); x=TOE-66-181*(HIT-p); q,l=skip_pose(n+5-N%5)
+        q.update(head=((10,8,8,6,12)[n%5],0,0)+LOOK,armR=-34,foreR=-74,m_head=(4,0,-4,-6,0)[n%5]); ground(S,x+6,Y,150,18,.45*(1-l/90))
+        fd(S,t,x,q,'stand',T=-6,lift=l,face='delight',mface='happy',swap={'eyes':'left'}); return
+    if p<HANDS:
+        n=int(round((p-HIT)*8)); k=dict(face='shock',mface='shock')
+        if n<2: ground(S,TOE-20,Y+2,170,18,.45); fd(S,t,SX-50,dict(root=(-8-3*n,0,0),torso=-4,head=(4,0,0)+LOOK,legL=27,shinL=-6,legR=-13,shinR=-6,armL=48+20*n,foreL=10,armR=-40,foreR=-60,crest=-16),'stand',T=4,toe=TOE,**k)      # the toe stops against the shell
+        elif n==2: ground(S,TOE+10,Y+2,190,18,.40); fd(S,t,SX-50,dict(root=(-27,0,0),torso=-8,head=16,legL=36,shinL=-8,legR=-22,shinR=-10,armL=100,foreL=16,armR=-80,foreR=-26,crest=-26,earL=24,earR=-24),'stand',T=38,toe=TOE+8,**k)
+        elif n==3: ground(S,SX+80,Y+4,330,22,.30); fd(S,t,SX+90,dict(root=(-58,0,0),torso=-8,head=26,legL=26,shinL=-40,legR=-20,shinR=-46,armL=112,foreL=20,armR=-70,foreR=-20,crest=-30,earL=30,earR=-30),'prone',T=-28,grip=700,lift=44,toe=TOE+84,**k)
+        else: j=min(n-4,2); ground(S,SX+296,Y+4,470,26,.55); fd(S,t,SX+222+6*j,FALLP[j],'prone',T=(-84,-74,-82)[j],grip=(1150,1100,1150)[j],slv=-60,lift=(0,9,0)[j],**k); Z.dust(S,t,FLAT,SX+200,Y)      # flat: he lies there
+        return
+    if p<KNEEL: ground(S,SX+236,Y+4,330,24,.55); fd(S,t,SX+222,dict(root=(-4,0,0),torso=-84,head=54,armL=70,foreL=14,armR=96,foreR=50,crest=-18,earL=16,earR=-10),'kneel',T=-88,grip=640,slv=-30,face='shock',mface='shock'); return
+    if p<RISE:
+        A=beats(t,[dict(t=KNEEL,pose=dict(torso=0,head=-6,armL=16,foreLo=8,armR=-20,foreR=-20),face='shock',mface='shock'),
+            dict(t=SEE,pose=dict(torso=-34,head=4,armL=66,foreLo=14,armR=-22,foreR=-22),face='happy',mface='happy',swap={'eyes':'downleft'},mv=2,ant=False),
+            dict(t=TOUCH,pose=dict(torso=-68,head=27,armL=96,foreLo=15,armR=-24,foreR=-22),face='happy',mface='happy',swap={'eyes':'downleft'},mv=1),
+            dict(t=TURN,pose=dict(torso=-67,head=26,armL=99,foreLo=16,armR=-24,foreR=-22),face='happy',mface='happy',swap={'eyes':'downleft'},mv=1),
+            dict(t=UPR,pose=dict(torso=-46,head=6,armL=88,foreLo=12,armR=-25,foreR=-25),face='happy',mface='happy',swap={'eyes':'downleft'},mv=3,ant=False),
+            dict(t=WORK,pose=dict(torso=-6,head=2,armL=34,foreLo=10,armR=-24,foreR=-22),face='delight',mface='happy',swap=UP_,mv=2,ant=False)],soft=.4)
+        ground(S,KX,Y+4,300,24,.55); fd(S,t,KX,A['pose'],'kneel',T=6,plant=True,arm='openL',flip=False,face=A['face'],swap=A['swap'],mface=A['mface']); return
+    if p<TADA:                                             # up; he stands and sees them; knees; one leap over the snail; down
+        n=int(round((p-RISE)*8)); f=dict(arm='openL',flip=False,face='delight',mface='happy',swap=UP_)
+        if n<5: n=(0,0,1,2,2)[n]; X=KX-(20,74,100)[n]; ground(S,X,Y+3,(200,165,165)[n],20,.5); fd(S,t,X,(dict(root=(-3,0,0),torso=-12,head=6,armL=34,foreLo=16,armR=-36,foreR=-26),dict(root=(1,0,0),torso=2,head=-6,legL=6,legR=-9,armL=30,foreLo=20,armR=-20,foreR=-16),dict(root=(1,0,0),torso=1,head=-4,legL=6,legR=-9,armL=26,foreLo=20,armR=-20,foreR=-16))[n],('crouch','stand','stand')[n],T=(4,7,7)[n],plant=True,**f); return
+        if n==5: ground(S,KX-104,Y+2,190,18,.5); fd(S,t,KX-104,dict(torso=-12,head=4,armL=-26,foreLo=-14,armR=-52,foreR=-20,crest=-20),'crouch',T=26,**f); return
+        if p<DOWN:
+            m=n-6; X=(3868,3792,3712,3644)[m]; l=(72,118,112,60)[m]; r=(-10,-5,1,6)[m]; ground(S,X,Y+2,150,18,.22)
+            fd(S,t,X,dict(root=(r,0,0),torso=-6,head=-3,legL=(56,58,54,40)[m],shinL=(-50,-40,-26,-18)[m],legR=(-40,-44,-40,-28)[m],shinR=(-30,-34,-30,-24)[m],armL=(96,104,100,92)[m],foreLo=20,armR=-140,foreR=-20,crest=(22,28,16,-10)[m],earL=26,earR=-26),'stand',T=(-26,-20,-18,-16)[m],grip=320,lift=l,**f); return
+        ground(S,TX,Y+2,200,18,.5); fd(S,t,TX+4,dict(torso=-14,head=6,armL=66,foreLo=20,armR=-126,foreR=-20,crest=-24),'crouch',T=-20,grip=320,**f); return
+    if p<CLOSE:                                            # there! It stands; only the bells swing out
+        ground(S,TX,Y+2,210,20,.5); e=math.exp(-(p-TADA)*4); q=trickpose(1+.10*(p<TADA+.1)); q['crest']=22*e; fd(S,t,TX,q,'stand',T=-18,grip=300,arm='openL',flip=False,face='delight',swap=UP_,mface='happy'); return
+    u=ramp(t,OUT,Z.OUT2); an=[Z.ANCH[i]+(Z.ANC2[i]-Z.ANCH[i])*u for i in(0,1)]; near=lambda x,y:(x+an[0],y+an[1])      # he stands nearer to us than all the rest while the camera is with him; near() keeps his place on the screen the same when that begins and ends
+    if p<BACK:
+        X,YY=near(TX,Y); A=beats(t,[dict(t=CLOSE,pose=trickpose(),face='delight',mface='happy',swap=UP_,T=-18,grip=300),dict(t=FALL,pose=HURT,face='sad',mface='calm',swap={'eyes':'left','m_mouth':'flat','m_eyes':'fwd','m_brows':'calm'},T=4,grip=40,mv=3,ant=False)],soft=.3); q=A['pose']; sw=dict(A['swap']); mf=A['mface']
+        if p>=TURNM:                                       # one slow turn of the head, down and round to her; and she looks back at him
+            m=int(round((p-TURNM)*8)); q['head']=((-13,0,0,1,1),(-12,0,0,.86,1),(-4,0,0,.62,1),(8,0,0,-.62,1),(13,0,0,-.88,1),(16,0,0,-1,1))[min(m,5)]; sw={**sw,'eyes':'left' if m<3 else 'downleft'}; q['earL']=Z.TM if m>=3 else Z.TL; q['m_head']=(0,0,-3,-8,-12,-13)[min(m,5)]
+            if m>=5: mf='sad'; sw={'eyes':'downleft','m_eyes':'left'}
+        ground(S,X,YY+2,190,20,.5,z=ZF); fd(S,t,X,q,'stand',T=A['T'],grip=A['grip'],Y=YY,arm='openL',flip=False,z=ZF,face=A['face'],swap=sw,mface=mf); return
+    x=TX+236*max(0.,p-BACK-.125); y=398-6*ramp(x,TX,4100); q=add(walk(p-BACK,.9,.68,3),dict(root=(3,0,0),torso=8,head=14,crest=-24,earL=10,earR=-8)); al=q.get('armL',0); q['armL']=al*.35; q['armR']=12; q['foreR']=-6      # his back; bent; slow steps; the stick drags behind him
+    li=1-.45*ramp(x,3850,4090); H=Z.FH*(1-.05*ramp(x,TX,4100)); kw=dict(F=S.foolb,H=H,T=-30,plant=True,face='sad',mface='sad',tint=(li,li**.92,li**.86),sat=.7+.3*li)
+    if t<Z.OUT2: X,YY=near(x,y); ground(S,X,YY+2,176,18,.5,z=ZF); fd(S,t,X,q,'stand',Y=YY,z=ZF,**kw)
+    else: ground(S,x,y+2,176*H/Z.FH,18,.5*li); fd(S,t,x,q,'stand',Y=y,**kw)
+# ---- the people he does it for ----
+def village(S,t):
+    """the poet reads and the man in red digs. When he lands they stand still. The man in red turns his head to him, looks, and goes back to his spade; the poet lifts his book before his face, and there it stays."""
+    p=step(t)
+    if p<RISE or S.cam[0]<2900: return
+    TURN_=(0,0,-1,1); dk=ramp(t,CLOSE,CLOSE+.8)*(1-.6*ramp(t,OUT,OUT+.7)); FX=dict(SH,tint=(1-.13*dk,1-.14*dk,1-.11*dk),sat=1-.24*dk)
+    w=min(p,LEAP)+max(0.,p-BACK); st=sin(w*4.2); y=Z.RY
+    x=3092; ground(S,x,y-6,160,18); m=int(round((p-BOOK)*8)); po=dict(torso=2,armL=-14,head=9 if m<0 else (12,0,8))
+    if m>=0: po['armUp'],po['bookUp']=((9,0,16),(-9,-6,110)) if m==0 else ((3,0,6),(0,0,64))
+    S.poet.draw(x,y-6,436,t=t,pose=po,flip=True,seed=4,show=('hideface',) if m>=0 else (),**FX)
+    x=3282; g=GLANCE<=p<BACKD; po=dict(torso=3.4*st+(3 if p>=BACK else 0),shovel=6*sin(w*4.2+.9),head=-7-3*st); f='away'
+    if p>=GLANCE-.125 and p<BACKD+.125: po=dict(torso=-3,shovel=0,head=(-13,)+TURN_ if g else -7); f='look7' if g else 'away'
+    ground(S,x,y+8,190,20); ground(S,x-104,y+25,120,16,.5); S.b1.draw(x,y+8,855*.5,t=t,pose=po,swap=dict(head=f,torso='two'),hide=('cap',),flip=True,seed=6,**FX)
+    h=104; s=h/245; x=3166; yy=y+44; ground(S,x+4,yy-5,150,20,.5); S.sprite(C+'v2/pig.png',x,yy,h=h,anchor=(.5,1),flip=True,**FX); S.sprite(C+'b_cap.png',x-.30*280*s,yy-.80*h,scale=.42,flip=True,rot=8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
+# ---- drawing order ----
+def stage(S,t): Z.house(S,t); wood(S,t)
+def actors(S,t):
+    if S.cam[0]<1200: return
+    Z.tufts(S); p=step(t)
+    if under(p): dog(S,t)                                   # between the plank man's legs: behind the near one
+    builders(S,t); village(S,t)
+    if FLAT<=p<CROU: snail(S,t); fool(S,t)                  # his hand is on it
+    else: fool(S,t); snail(S,t)                             # it is nearer to us than his feet
+def front(S,t):
+    p=step(t)
+    if not under(p): dog(S,t)
+    if p>=BACK and S.cam[0]>3000: S.sprite(P2+'wood_trunk.png',WX,Z.WY,scale=Z.WK,anchor=(0,1240/1290.),shadow=.40,shadow_blur=18,shadow_off=(-10,5))      # the first trunk stands before him
+    if S.cam[0]>2900: Z.seam(S)
+def wood(S,t): Z.wood(S,t)
+def closing(S,t):
+    """the old trunk of the hand-over, in its old place"""
+    if t<DUR-.32: return
+    cx,cy,_,zm=S.cam[:4]; S.sprite(P2+'closing4.png',(WX-cx)*zm,(Z.WY-cy)*zm,scale=Z.WK*zm,anchor=(0,1240/1290.),screen=True,opacity=ramp(t,DUR-.32,DUR-.22))

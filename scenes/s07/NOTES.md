@@ -1,3 +1,47 @@
+# VERSION 2 (24 Dec, after Solomon's first critique). 21.5 s, 516 frames. This part holds over everything below
+Before: out/versions/critique1_before/ (scenes/s07, finals/s07.mp4). Brief: DIRECTOR.md. `python tools/acting.py s07`: PASS, 2 faces in the whole scene.
+
+**What he is:** a thing on a throne. Two faces only: `mad` until 13.125, then `blank` with the wide gold eyes. The tenderness, the Compass that wakes and the halo that stops are gone.
+
+## What happens when
+| s | on screen |
+|---|---|
+| 0.00 | the gold line of s06, x=0, rest black |
+| 0.25 to 1.25 | HIS HAND: the blue sleeve and gold cuff of the end of s06, the Compass in the fist. 0.375 the point stands on the line (two poses), 0.625 to 1.125 it runs up; the line burns under it |
+| 1.25 | the line opens like a door on the yard; a man with a stone walks through it, two more behind him |
+| 1.8 to 3.6 | stones jump out of the line and build the tower. 2.35 the camera leaves the ground. 3.125 the platform is let down, 3.625 the treadwheel |
+| 4.25 to 5.75 | the camera stands. The man in the wheel: 4.5 out of breath, bent double, 5.125 the wheel rolls back with him, arms up, 5.625 he runs |
+| 6.0 to 8.4 | the hem of the red robe, four trumpeters (one blast together, 6.75 to 8.25) |
+| 7.8 to 9.0 | the robe goes on and on; a snail beside it |
+| 8.75 to 10.0 | through the gold cloud; he appears |
+| 10.25 to 12.0 | THE THRONE. Wide and still to 10.95, then slowly in to his eyes. `mad`. Only the halo turns |
+| 12.25 | she lifts her head and ears: look at me (held 0.9 s). He does not notice |
+| 13.125 | his head turns to her. `blank`, held |
+| 13.625 to 14.125 | open hand behind the stick; 14.125 the fist closes (two poses) |
+| 14.375 to 15.0 | he lifts her before his face; the camera goes in with it and then stands still |
+| 15.125 to 16.125 | his head tilts slowly to one side; 16.125 to 16.5 the cock's head falls the same way |
+| 16.625 | HER SMILE FALLS: fear, ears down. Held 1 s |
+| 17.625 to 18.125 | he looks away and carries her out over the edge at the same time |
+| 18.375, 18.5, 18.625 | forefinger up, hand half open, hand open: she slips |
+| 18.875 to 21.1 | the fall: throne, cloud 19.6, trumpeters 20.0 to 20.3 (her face close), wheel 20.6 to 20.8, yard 21.0. She falls upright and tips over slowly |
+| 21.10 to 21.30 | the red-brown streaks take over. Last frame 21.4583: the contract with s08, unchanged (rot -126, 300 tall, centre) |
+
+## Sound: second: what is heard
+0.375 steel point set down | 0.625 to 1.125 one rising scratch, brightening | 1.25 the dark opens, breath of air, feet | 1.8 to 3.6 stones clap into place, faster and higher | 3.125 heavy wood | 3.625 the wheel lands | 3.6 to 4.375 wheel creaks | 4.5 to 5.125 it stops; two heavy breaths | 5.125 the wheel groans backwards, one small cry, a man laughs | 5.625 running feet, creaking | 6.75 to 8.25 one long trumpet blast, four together | 8.75 to 10.0 soft wind in the cloud | 10.0 to 18.5 slow ratchet of the halo, every pose, low; it never stops | 12.25 small bells of the Marotte: a question | 13.125 cloth, one big tassel | 14.125 hand closes on wood | 14.5 bells, happy | 15.125 to 16.125 a slow creak as his head tilts | 16.25 the cock's head flops, one bell | **16.625 the bells stop. Only the ratchet for one second** | 17.625 cloth | 18.5 hand opens (almost nothing) | 18.625 one bell, a thin scream falling | 18.875 to 21.1 wind; trumpets rush past 20.0, wheel 20.6 | 21.1 to 21.5 wind swallows all.
+
+## How it is built
+- The tower is lower: storeys 1 (slap, ladder, hoist) and 3 (ring of carriers, doorways) are out, also stretcher, moon man, birds, second to fourth snail. Everything above is still drawn in its old coordinates and let down by `SB` and `SU`; `camera(t)` returns the new ones (the climb ends at `YE` = -3100).
+- All times are constants at the top (`NOD TURN REACH GRAB LIFT TILT CREST FEAR AWAY OP TR T0`). His poses are the list `BF`, hers `BM` (kit/acting.py beats).
+- **After a change of fR, sz or foreL run `bake_v2.py`** (every arm pose is a painting, now in assets/cut/s07/king3, 15 of them).
+- The arm of the first second uses assets/cut/s06/sl_up2.png and sl_fore2.png (read only).
+- Stage 1 of history: bake_r2.py stays the brush for the arms.
+
+## Weak
+- The Marotte grows from 640 to 1150 while he lifts her (nearer to the lens; a cheat).
+- The end of the fall is still fast: yard to streaks in 0.3 s.
+- In the two-shot the hand that holds her sits at the lower edge of the frame.
+- The lover in the basket hangs still while the wheel stands and is not explained.
+
 # ROUND OF THE BLIND CRITIC, 05:18 to 05:50 (24 Dec). Where this part and the older text below differ, this part holds
 Old version: out/versions/s07_r1_0518/ (s07_r1 was already taken by the version of 00:28). New art: `bake_r2.py` (torso train arms hands compass). king2/rig.json now uses aged/head_r2.png.
 

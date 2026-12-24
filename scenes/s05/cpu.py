@@ -2,7 +2,7 @@
 import os,sys,math,contextlib; import numpy as np,cv2
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,R); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); os.chdir(R); cv2.setNumThreads(4)
 import skia
-F=1600.; OUT='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s05w/'
+F=1600.; OUT='out/tmp_s05/'
 class Tex:
     def __init__(s,a): s.lv=[a]; s.size=(a.shape[1],a.shape[0])
     def level(s,k):

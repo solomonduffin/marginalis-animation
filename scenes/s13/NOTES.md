@@ -1,4 +1,44 @@
-# s13 THE BLUE HEAVEN (22.0 s)
+# s13 THE BLUE HEAVEN, Version 2 (24 December, after Solomon's critique). 25.5 s, 612 frames
+He is falling, he is caught, he is offered a hand; and he cannot let go. Brief: DIRECTOR.md. Version 1 (22.0 s): `v1/scene_v1.py`, video in out/versions/critique1_before/finals. Everything under "VERSION 1" below is history: its times no longer hold.
+
+## What happens, and what he feels
+| s | on screen | his face |
+|---|---|---|
+| 0 to 0.6 | lapis with gold stars, as before | |
+| 0.6 to 4.5 | He falls in from above, head first, a ball round the Compass, both arms on it. He turns half round, slowly; near stars go up past him. The first two angels come in at 3.7 to 4.2. | `shock` (tiny eyes, sad brows) |
+| 4.5 to 12.75 | He is caught: upright, head up, knees down. The twelve close round him in one wave, from his left and right to above and below (hands meet at 4.75, 5.3, 5.85). The camera goes out with it, he becomes small. The ring of 24 opens 5.3 to 7.05, the ring of 36 6.2 to 7.95. Full rose, held 8.0 to 9.5. Down to the little angel 9.5 to 11.25. | `wonder` (wide eyes, small closed smile) |
+| 11.0 to 11.4 | Her hand comes in from the right, palm up, and waits. Nothing moves until 12.75. | `wonder`, he does not see it yet |
+| 12.75 | He sees it. | `happy`, eyes on her |
+| 13.75 | He looks down at the Compass in his arms. | `happy`, eyes down |
+| 14.75 to 15.25 | He takes his right hand off it, floats nearer and reaches out. The camera goes in (15.0 to 15.6). | `happy`, eyes on her |
+| 15.6 to 16.9 | Very close: the two hands, a finger's breadth apart; the Compass at the left, under one hand only. Camera back out 16.9 to 17.4. | |
+| 17.4 to 17.9 | The Compass slides out from under his other arm and hangs in the blue. | still `happy` |
+| 17.875 | He sees it go; his open hand is still beside hers. Held. | `shock` |
+| 18.4 to 18.9 | Both hands after it, up, and back to his breast; both arms round it. | `shock` |
+| 19.25 | He looks at her. Her hand is still open, empty. | `sad`, to the end |
+| 19.75 to 20.9 | Her head sinks; from 20.125 her fingers close in three steps, her eyes shut, the hand sinks a little. | he holds |
+| 20.75 to 22.5 | He drifts away from her, looking at her. The rose with the light comes in from above; from 21.3 orange light on him. | `sad` |
+| 22.5 to 24.9 | He shrinks towards the light and is in front of it, black, from 23.1; a speck before the sun. Her ring closes without him (24.25). | |
+| 24.1 to 25.5 | The five paper discs open; the sun of s14. | |
+
+## Sound events (seconds in the scene)
+0.6 he drops into the picture; 0.6 to 4.5 air going past, slower and slower, no bells of joy; 4.2 first two angels are there; 4.6, 5.2, 5.7 hands join (two at a time; small gold lights); 5.3 to 7.0 ring of 24 unfolds; 6.2 to 7.9 ring of 36 unfolds; 8.0 to 9.5 the full rose, choir at its fullest; 9.5 to 11.2 down to her, choir thins to one voice; 11.1 to 11.4 her hand comes out (cloth); 11.4 to 12.75 stillness; 12.75 he sees it (one cap bell); 13.75 he looks down (nothing, or the Compass hums); 14.75 his hand lets go of the Compass (small metal tick), 14.9 cloth; 15.6 to 16.9 the quietest moment of the scene; 17.4 the Compass begins to slide (metal along cloth), 17.9 it is free; 17.9 to 18.4 nothing at all; 18.5 to 18.6 both hands catch it (dry metal, all cap bells); 18.9 it is back at his breast; 19.25 to 20.1 silence; 20.125, 20.375, 20.625 her fingers close (almost nothing); 20.75 he begins to drift; 21.3 the light comes in, a slow warm swell, the only crescendo, to 25; 24.25 last two hands meet without him (one glass note); 24.1, 24.4, 24.6, 24.85, 25.1 five paper discs; 25.5 hard cut.
+
+## How it is made
+- `scene.py`: the beats are constants at the top; `ACT` is his acting for `kit.acting.beats`; `HUG` and `compass(p)` say where the Compass lies on his breast (in pixels of the torso picture) and how it slides; his arms are bent to places on his own chest (`rig`), so the hands stay on the Compass. `reach` puts his fingertips a finger's breadth from hers.
+- New picture: `fool13v3/foreR_b.png`, his right sleeve with the pearl cuff (`build/cuffR.py`). His open right hand is the same drawing as his open left one. No new scans.
+- Gone: the circle, the measuring, the crown joke, the raising of the Compass, the rays that called him, the gold eyes.
+- `HUG` can be copied by s14 and others that need him to hug the Compass: the Compass is a part of the torso, under both arms.
+- First frame: the same stars in the same places as before (do not change seed 55 in `sky.py`: s12 ends on them). Last frame: the same sun, centre (0,0), radius 300.
+
+## Weak spots
+- She has one painted face: open eyes or shut, and her head's tilt.
+- From 6 to 10.5 s he is small, his wonder is read from the near pictures before and after.
+- 22.75 to 23.0 he crosses the dark inner rose: two muddy poses.
+
+---
+# VERSION 1 (history)
+## s13 as it was (22.0 s)
 
 Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `angels.py` (jointed angels), `build/parts.py` (cuts the angel parts from the scans; run it only to rebuild `assets/cut/s13/parts`), `warm.py` (fills the sky cache without the GPU). `build/divider.py` cuts the Compass with legs that open and close, `build/cracks.py` closes three panel cracks on the two nearest angels. `build/eyes.py` makes two looks the shared Fool lacks, out of his own painted eyes: gold ring eyes turned up (`eyes_goldup`), plain eyes turned down (`eyes_downside`).
 

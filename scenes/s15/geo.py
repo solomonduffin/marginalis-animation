@@ -83,6 +83,16 @@ def place(t,tp=None,V=None,eye=None):
             v=cp-p; v=v-up*(v@up); w_=float(np.arctan2(v@x,-(v@al))); w_=max(-1.,min(1.,w_))*.72*float(ss(t,10.6,13.2)); cw,sw=math.cos(w_),math.sin(w_); q_=lambda e:e*cw+np.cross(up,e)*sw+up*(up@e)*(1-cw); x,y,z=q_(x),q_(y),q_(z)
         out.append((q,Mw@mat4(x*k,y*k,z*k,p) if k>.03 else None,0))
     ts=math.floor(tp*8+1e-6)/8
+    if tp>=100:      # version 2, the two shots of the crack: people who stand and then step back, all together
+        k_=int(round((tp-100)*24)); w_=min(k_,NP)/NP
+        for q in WK:
+            z=NMEN.get(q['name']) if q['side']>0 and q['path'][0][0]<11 else None
+            if z is None: out.append((q,None,0)); continue
+            (x_,y_),bk,sg,K0=z
+            if k_>=K2 and sg<0: out.append((q,None,0)); continue      # nobody stands behind his head in the close shot
+            x_=x_+bk*w_*-sg; i=float(np.interp(y_,Y0[:,0],np.arange(NI))); j=float(np.interp(x_,X0[0],np.arange(NJ))); p=bil(V,i,j); up=unit(bil(Uu,i,j)); up=unit(up*.35+np.array([0,0,1.])*.65); v=cp-p; v=unit(v-up*(v@up)); yy=-v; xx=np.cross(yy,up); K=K0 if k_ in (0,) or k_>=NP else (K0-k_)%8
+            out.append((q,Mw@mat4(xx*sg,yy,up,p+up*.015),K))
+        return out
     for q in WK:
         pa=q['path']; early=pa[0][0]<=LN[1]; t0=passed(float(np.interp(pa[0][1],np.arange(NI),Y0[:,0]))) if early else pa[0][0]; go=max(pa[0][0],t0+.55)+.09*q['ph'] if early else pa[0][0]      # they stand up when the light has passed, wait a moment, and set off one after the other
         if t<t0 or t>=q['out']: out.append((q,None,0)); continue
@@ -105,12 +115,13 @@ FOOL=np.array([-.5,-22.6,0.]); FH=3.75               # where he stands in A and 
 _c0,_c1=8.6,17.5; _t1=TC+(_c1-_c0); _S=DUR-_t1; _E=20.-_c1     # rate 1, then a swell, then rate 1 again at the last picture
 def told(t):
     """the clock of the first version for a time of the film"""
+    if t>=100: return 9.2
     if t<TB: return 5.+(t-2.1)*(2.35/1.6) if t<3.7 else 7.35+(t-3.7)
     if t<TC: return 9.2
     if t<=_t1: return _c0+(t-TC)
     x=(t-_t1)/_S; b=x-math.sin(2*math.pi*x)/(2*math.pi); return _c1+(t-_t1)+(_E-_S)*b
-def tpeople(t): return told(t) if t<TB else 8.65+(t-TB) if t<TC else told(t)
-def shot(t): return 'A' if t<TB else 'B' if t<TC else 'C'
+def tpeople(t): return t if t>=100 else told(t) if t<TB else 8.65+(t-TB) if t<TC else told(t)
+def shot(t): return 'N' if t>=100 else 'A' if t<TB else 'B' if t<TC else 'C'
 PA=np.array([-8.6,-46.,9.6]); VY0=14.                # px a second at which the moon is still rising at the cut from scene 14
 _az=lambda a,e:np.array([math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),math.sin(e)])
 def camA(t):
@@ -119,7 +130,7 @@ def camA(t):
     e=e0+(e1-e0)*(k+lin_); a=a0+(a1-a0)*float(ss(t,.25,T)); return p,p+_az(a,e)*40,L
 def camB(t):
     u=float(ss(t,TB-.6,TC+.8)); p=np.array([-8.6,-30.6,3.3])+np.array([.75,.6,-.12])*u; return p,p+_az(math.radians(33.),math.radians(-4.2))*40,LENS*1.02
-def camF(t): return camA(t) if t<TB else camB(t) if t<TC else cam(told(t))
+def camF(t): return camN(t) if t>=100 else camA(t) if t<TB else camB(t) if t<TC else cam(told(t))
 TJ=13; TP=FV[0][0,TJ].copy()                         # the point he touches: the near edge, on a ridge of the later folding
 def ridge(t):
     """height of the ridge on column j at row i: the first one shoots away from the point of the Compass, its neighbours follow it, two by two"""
@@ -135,6 +146,36 @@ def pleat(t):
     """a rigid gathering: every strip keeps its width, so the sheet draws in towards the touched point"""
     V=FV[0].copy(); H=ridge(t); dX=np.diff(X0,axis=1); dz=np.diff(H,axis=1); dx=np.sqrt(np.maximum(dX**2-dz**2,1e-6)); X=np.concatenate([np.zeros((NI,1)),np.cumsum(dx,1)],1); X+=(X0[:,TJ]-X[:,TJ])[:,None]; V[...,0]=X; V[...,2]+=H; return V
 def paper(t):
+    if t>=100: return paperN(int(round((t-100)*24)))
     if t<TOUCH: return FV[0]
     if t<TC: return pleat(t)
     w=1-float(ss(told(t),8.75,10.4)); return fold(told(t))+((pleat(t)-FV[0])*w if w>0 else 0.)
+
+# ------------------------------------------------------------------ VERSION 2 (24 December, 12:50): two new shots of the crack, frames 2400 and up (T = 100 + k/24)
+#   k 0 to 5: N1, the closer view: the people stand (0) and step back (1 to 5).  k 6: N2, he kneels at the crack: flat.  7 to 10 the first ridge.  11, 12 pressed down where his hands are.  13 to 22 the neighbours spring up
+NP=5; K2=6; TJN=17; XN=float(X0[:,TJN].mean()); MAN=(.62,18.)      # the ridge the crack runs along; where he kneels (row, ridge)
+#            where he stands (x,y), how far he steps back, which way he looks (1 right, -1 left), which picture of his walk
+NMEN={'vil_green':((2.55,-14.6),1.25,1,0),'vil_yellow':((2.75,-9.6),1.3,1,0),'vil_orange':((4.9,-13.6),1.45,-1,0),'vil_redhood':((5.6,-8.4),1.3,-1,0),'vil_pilgrim':((-7.2,-12.5),0.,1,0)}
+def camN(t):
+    k=int(round((t-100)*24))
+    if k<K2: p=np.array([-.9,-29.4,3.4]); return p,p+_az(math.radians(17.5),math.radians(-5.2))*40,LENS*1.02
+    p=np.array([2.55,-26.4,2.15]); return p,p+_az(math.radians(10.),math.radians(-6.6))*40,LENS*1.02
+def ridgeN(k):
+    """heights on the ridges in state k of the second shot"""
+    H=np.zeros((NI,NJ)); i=np.arange(NI)
+    if k<=K2: return H
+    q=k-K2; fr={1:2.2,2:6.,3:13.}.get(q,30.); up=np.clip((fr+1.-i)/3.,0,1); up=up*up*(3-2*up); a0={1:.55,2:1.02,3:1.16}.get(q,1.02); h=a0*up
+    if q in (5,6): h=h*(1-(.55 if q==5 else .93)*np.clip(1-(i-1.2)/4.5,0,1)**.8)      # his hands
+    if q>=7: b={7:.62,8:1.2}.get(q,1.04); h=h*np.where(i<6,b,1.)
+    H[:,TJN]=h
+    for n in range(1,9):
+        u=q-7-.62*(n-1)      # one pair after the other
+        if u<0: continue
+        fr=5.+u*9.; up=np.clip((fr+1.-i)/3.,0,1); up=up*up*(3-2*up); am=(.94-.03*n)*{0:.6}.get(int(u),1.14 if u<2 else 1.)
+        for j in {TJN-2*n,TJN+2*n}:
+            if 0<=j<NJ: H[:,j]=am*up
+    return H
+def paperN(k):
+    H=ridgeN(k)
+    if not H.any(): return FV[0]
+    V=FV[0].copy(); dX=np.diff(X0,axis=1); dz=np.diff(H,axis=1); dx=np.sqrt(np.maximum(dX**2-dz**2,1e-6)); X=np.concatenate([np.zeros((NI,1)),np.cumsum(dx,1)],1); X+=(X0[:,TJN]-X[:,TJN])[:,None]; V[...,0]=X; V[...,2]+=H; return V
