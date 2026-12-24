@@ -55,7 +55,7 @@ class W:
             for p in s.nr if hasattr(s,'nr') else []: al=np.minimum(al,1-s.poly(p))
             m=al
         s.A=m; return s
-    def part(s,n,poly=None,pivot=None,parent=None,z=0,cap=0,fill=(),fillpoly=(),over=(),grow=None,polys=None,smooth=False,**k): s.parts[n]=dict(poly=[poly] if poly else (polys or []),pivot=pivot,parent=parent,z=z,cap=cap,fill=fill,fillpoly=fillpoly,over=over,grow=grow,smooth=smooth,k=k); return s
+    def part(s,n,poly=None,pivot=None,parent=None,z=0,cap=0,fill=(),fillpoly=(),over=(),grow=None,polys=None,smooth=False,limit=(),minus=(),**k): s.parts[n]=dict(limit=limit,minus=minus,poly=[poly] if poly else (polys or []),pivot=pivot,parent=parent,z=z,cap=cap,fill=fill,fillpoly=fillpoly,over=over,grow=grow,smooth=smooth,k=k); return s
     def build(s,foot,height=None,view=None):
         P=s.parts; out=f'{CAST}/{s.name}'; os.makedirs(out,exist_ok=True); pm={n:np.maximum.reduce([s.poly(q,p['smooth']) for q in p['poly']]) for n,p in P.items() if p['poly']}; s.out=out; rig={}; s.im={}; s.off={}; A=s.A
         for n,p in P.items():
@@ -65,12 +65,14 @@ class W:
                 u=np.zeros_like(A)
                 for v in pm.values(): u=np.maximum(u,v)
                 m=A*(1-u)
+            for q in p['minus']: m=np.minimum(m,1-pm[q])
             for q in p['over']: m=np.maximum(m,s.poly(q)*A)
             F=np.zeros_like(A)
             if p['fill']:
                 u=np.zeros_like(A)
                 for q in p['fill']: u=np.maximum(u,pm[q])
                 b=(m>.5).astype(np.uint8); r=int(p['grow'] or .10*s.h); el=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*(r//4)+1,)*2); sm=cv2.resize(np.pad(b,r),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); hu=cv2.erode(cv2.dilate(sm,el),el); hu=cv2.resize(hu,(s.w+2*r,s.h+2*r),interpolation=cv2.INTER_LINEAR)[r:-r,r:-r]; F=np.minimum(u*A,(hu>0).astype(np.float32)); F=np.where(F>.02,F,0)
+                if p['limit']: F=u*np.maximum.reduce([s.poly(q,True) for q in p['limit']]); F=np.where(F>.02,F,0)
             for q in p['fillpoly']: F=np.maximum(F,s.poly(q,True)*(1-m))
             if F.max()>0:
                 keep=(m>.9)&(s.fig>.5); keep=keep if keep.sum()>50 else (m>.9); bg=np.where((np.minimum(A,s.fig)>.5)[...,None],rgb,np.median(rgb[keep],0)); kill=cv2.dilate(np.where((m>.5)&(s.fig>.3),0,255).astype(np.uint8),np.ones((5,5),np.uint8)); near=cv2.dilate((np.maximum(m,F)>.02).astype(np.uint8),np.ones((31,31),np.uint8)); o=s.lama(bg.astype(np.uint8),np.where(near>0,kill,0)/255.,n).astype(np.float32); q=np.clip(F*1.0*(1-(m>.5)),0,1); q=cv2.GaussianBlur(cv2.dilate(q,np.ones((3,3),np.uint8)),(0,0),1.)[...,None]; rgb=rgb*(1-q)+o*q; m=np.maximum(m,cv2.GaussianBlur(F,(0,0),1.)*(F>.02))
@@ -89,6 +91,15 @@ class W:
             if d.get('parent'): o=s.off[d['parent']]; q=s.C(P[n]['pivot']); d['at']=[float(q[0]-o[0]),float(q[1]-o[1])]
         root=next(n for n,d in rig.items() if not d.get('parent')); f=s.C(foot); al=s.A>.3; ys=np.where(al.any(1))[0]; s.rig=dict(parts=rig,src=s.path,foot=[float(f[0]-s.off[root][0]),float(f[1]-s.off[root][1])],height=float((height or 0)*s.k or f[1]-ys[0])); s.save(); return s
     def save(s): json.dump(s.rig,open(s.out+'/rig.json','w'),indent=1)
+    def mirror(s,names,cx,k={}):
+        """copy left parts to the right: 'wingL' -> 'wingR', mirrored about source x=cx"""
+        P=s.rig['parts']; X=(cx-s.o[0])*s.k
+        for n in names:
+            r=n[:-1]+'R'; a=s.im[n][:,::-1]; s.im[r]=a; Image.fromarray(a).save(f'{s.out}/{r}.png',compress_level=3); d=json.loads(json.dumps(P[n])); w_=a.shape[1]; d['img']=r+'.png'; d['pivot'][0]=w_-d['pivot'][0]; d['rest']=-d.get('rest',0)
+            if d['parent'] in names: d['parent']=d['parent'][:-1]+'R'; d['at'][0]=s.im[d['parent']].shape[1]-d['at'][0]
+            else: d['at'][0]=2*(X-s.off[d['parent']][0])-d['at'][0]
+            P[r]=d
+        s.save()
     def face(s,part,name,fn=None,patch=(),seed=1,amt=.35,base=None):
         """variant of a part: lama away `patch` polygons, then fn(pen) draws in source coordinates"""
         a=s.im[part].copy() if base is None else base.copy(); ox,oy=s.off[part]; h,w=a.shape[:2]
@@ -114,7 +125,7 @@ def mesh_draw(cv,png,M):
     a=np.asarray(Image.open(png).convert('RGBA')).astype(np.float32); sc=math.sqrt(abs(np.linalg.det(M[:2,:2]))); 
     if sc<.6: k=max(.05,sc*1.5); a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); M=M@np.diag([1/k,1/k,1])
     a[...,:3]*=a[...,3:]/255; b=cv2.warpAffine(a,M[:2],(cv.shape[1],cv.shape[0]),flags=cv2.INTER_LINEAR); al=b[...,3:]/255; sh=cv2.GaussianBlur(np.roll(al[...,0],(5,3),(0,1)),(0,0),5)[...,None]*.22; cv[:]=(cv*(1-sh))*(1-al)+b[...,:3]
-def check(rows,path,H=430,cols=5):
+def check(rows,path,H=430,cols=5,size={}):
     """rows: [(name,[(pose,face,flip,swap)...])] : quick CPU look, no GPU queue"""
     from kit.puppet import Puppet
     class D: tex=staticmethod(lambda *a:None)
@@ -122,7 +133,7 @@ def check(rows,path,H=430,cols=5):
     for j,(n,ps) in enumerate(rows):
         p=Puppet(D,f'{CAST}/{n}')
         for i,q in enumerate(ps):
-            q=tuple(q)+(None,False,None)[len(q)-1:]; pose,face,flip,sw=q[:4]; M=p.solve(H/2+i*H,(j+1)*(H+50)-14,H*.9,pose,flip=flip,jitter=0); sw=sw or {}
+            q=tuple(q)+(None,False,None)[len(q)-1:]; pose,face,flip,sw=q[:4]; M=p.solve(H/2+i*H,(j+1)*(H+50)-14-(60 if n in size else 0),H*.9*size.get(n,1),pose,flip=flip,jitter=0); sw=sw or {}
             for k in sorted(p.parts,key=lambda k:p.parts[k].get('z',0)):
                 d=p.parts[k]; f=d.get('faces',{}); mesh_draw(bg,f"{CAST}/{n}/{f.get(sw.get(k,face),d['img'])}",M[k])
     Image.fromarray(np.clip(bg,0,255).astype(np.uint8)).save(path,quality=90); print('check',path,bg.shape)

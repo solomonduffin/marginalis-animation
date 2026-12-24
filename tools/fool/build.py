@@ -1,15 +1,14 @@
 from common import *
 I=card('deck_knave_nooses'); H,W=I.shape[:2]
 # ---- 1. figure = everything enclosed by ink or pigment on the card
-lab=cv2.cvtColor(I,cv2.COLOR_RGB2LAB).astype(np.float32); bg=np.median(lab[1300:1700,780:800].reshape(-1,3),0); ref=cv2.GaussianBlur(lab,(0,0),1.5); d=np.sqrt((((ref-bg)*[.9,1.3,1.1])**2).sum(-1))
-ink=(d>21).astype(np.uint8); ink=cv2.morphologyEx(ink,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))); n,l,st,_=cv2.connectedComponentsWithStats(ink); ink=np.isin(l,[i for i in range(1,n) if st[i,4]>350]).astype(np.uint8)
-def part(poly,grow=8,holes=2600,extra=None,tight=None):
-    pm=polym(I.shape,poly); f=(ink>0)&(pm>.5); g=np.zeros((H,W),np.uint8); g[f]=1; g=cv2.morphologyEx(np.pad(g,60),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))[60:-60,60:-60]
+ink=None   # set below, once the part outlines are known
+def part(poly,grow=8,extra=None,loops=False):
+    pm=polym(I.shape,poly); f=(ink>0)&(pm>.5); g=np.zeros((H,W),np.uint8); g[f]=1; g=cv2.morphologyEx(np.pad(g,60),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9) if loops else (27,27)))[60:-60,60:-60]
     inv=(1-g).astype(np.uint8); n,l,s,_=cv2.connectedComponentsWithStats(inv)
     for i in range(1,n):
         x,y,w,h,a=s[i]
-        if x>0 and y>0 and x+w<W and y+h<H: g[l==i]=1
-    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*grow+1,)*2); g=cv2.dilate(g,k).astype(np.float32); g=np.clip((cv2.GaussianBlur(g,(0,0),3)-.5)*2+.5,0,1); m=np.minimum(g,pm)
+        if x>0 and y>0 and x+w<W and y+h<H and not(loops and a>1500): g[l==i]=1
+    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*grow+1,)*2); g=cv2.dilate(g,k).astype(np.float32); g=np.clip((cv2.GaussianBlur(g,(0,0),4)-.5)*7+.5,0,1); m=np.minimum(g,pm)
     if extra is not None: m=np.maximum(m,extra)
     return m
 def disc(c,r): z=np.zeros((H,W),np.float32); cv2.circle(z,c,r,1.,-1,cv2.LINE_AA); return z
@@ -33,6 +32,16 @@ P=dict(
  tasD=[(1385,2105),(1430,2085),(1475,2100),(1495,2145),(1545,2160),(1530,2195),(1480,2200),(1510,2280),(1560,2290),(1595,2360),(1592,2445),(1540,2465),(1490,2350),(1470,2260),(1465,2400),(1470,2500),(1430,2535),(1378,2520),(1375,2430),(1410,2330),(1412,2210),(1350,2225),(1355,2180),(1390,2145)],
  thigh=[(1240,1812),(1292,1846),(1330,1908),(1341,1990),(1338,2060),(1310,2140),(1292,2250),(1254,2330),(1252,2400),(1262,2446),(1052,2446),(1094,2330),(1097,2200),(1093,2080),(1094,1990),(1110,1930),(1155,1868),(1195,1826)],
  shin=[(1052,2430),(1262,2430),(1258,2520),(1238,2595),(1218,2700),(1199,2800),(1204,2950),(1186,3060),(1200,3120),(1188,3200),(1196,3260),(1206,3350),(1196,3435),(1152,3484),(1100,3503),(1062,3528),(1040,3548),(1008,3550),(984,3500),(966,3440),(992,3388),(1026,3318),(1036,3232),(1018,3150),(1034,3085),(1052,3050),(1066,2900),(1076,2750),(1062,2600),(1052,2520)])
+# ink and pigment = what differs from the bare card. The card's own colour is sampled only OUTSIDE every part, locally, so stains do not count as ink.
+def find_ink(thr=15,k=2):
+    raw=np.asarray(Image.open('research/raw/cards/deck_knave_nooses.jpg').convert('RGB')); r=cv2.resize(raw,(W//k,H//k),interpolation=cv2.INTER_AREA); lab=cv2.cvtColor(r,cv2.COLOR_RGB2LAB).astype(np.float32); h,w=r.shape[:2]; al=np.zeros((h,w),np.uint8)
+    for q in P.values(): cv2.fillPoly(al,[(np.array(q)/k).astype(np.int32)],1)
+    out=(cv2.dilate(al,np.ones((21,21),np.uint8))==0)&(cv2.erode((cv2.GaussianBlur(lab[...,0],(0,0),3)>120).astype(np.uint8),np.ones((41,41),np.uint8))>0); med=np.median(lab[out],0)   # card only, not the black backdrop
+    o=(out&(np.abs(lab-med).sum(-1)<30)).astype(np.float32); sm=lambda z:cv2.resize(cv2.GaussianBlur(cv2.resize(z,(w//8,h//8),interpolation=cv2.INTER_AREA),(0,0),20),(w,h)); den=sm(o)+.02; bg=np.dstack([(sm(lab[...,c]*o)+med[c]*.02)/den for c in range(3)])
+    d=cv2.resize(np.sqrt((((cv2.GaussianBlur(lab,(0,0),1.2)-bg)*[.9,1.3,1.1])**2).sum(-1)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC); m=(d>thr).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(m); keep=np.zeros(n,bool); keep[1:]=st[1:,4]>400; m=keep[l].astype(np.uint8); print('ink cover',round(float(m.mean()),3)); return cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+ink=find_ink()
+# the rim of bare card round the figure: warm and a little dark, never a white sticker line
+_f=cv2.morphologyEx(ink,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))); _n,_l,_s,_=cv2.connectedComponentsWithStats((1-_f).astype(np.uint8)); _big=_s[:,4]>14000; _big[0]=False; _e=cv2.GaussianBlur((_big[_l]).astype(np.float32),(0,0),2.5)[...,None]; I=np.clip(I*(1-_e)+I*np.array([.80,.76,.68],np.float32)*_e,0,255).astype(np.uint8)
 # ---- 2. clean plates for places hidden by other parts
 hand=polym(I.shape,P['foreL'][11:]+[]) if 0 else None
 stick=polym(I.shape,[(1566,1340),(1650,1340),(1648,1450),(1658,1625),(1656,1830),(1586,1830),(1582,1625),(1575,1450)])
@@ -40,7 +49,7 @@ noHand=lama(I,np.maximum(polym(I.shape,[(1536,1440),(1700,1440),(1704,1640),(153
 hipP=lama(I,polym(I.shape,[(795,1800),(906,1796),(950,1816),(912,1836),(908,1892),(936,1896),(952,2010),(924,2026),(880,1985),(835,1915),(780,1905)]),'hp')
 torP=lama(I,polym(I.shape,[(1010,900),(1120,930),(1400,900),(1402,1000),(1255,1012),(1150,1058),(1064,1098),(1034,1002)]),'tp')
 plain=lama(I,polym(I.shape,[(1095,1880),(1335,1880),(1338,2200),(1270,2240),(1120,2240),(1092,2110)]),'th')     # thigh without its inscription
-rig=Rig('assets/cut/fool/motley'); up=lambda m,o:np.maximum(m,o)
+rig=Rig(OUT+'/motley'); up=lambda m,o:np.maximum(m,o)
 hipm=part(P['hips']); rig.add('hips',hipP,hipm,(1130,1700),z=4)
 # torso, with cloth continuing up under the collar
 tm=part(P['torso']); tm=up(tm,polym(I.shape,[(1042,1002),(1080,960),(1330,945),(1385,1000),(1255,1010),(1150,1056),(1064,1092)])); rig.add('torso',torP,tm,(1112,1562),'hips',z=5)
@@ -60,9 +69,9 @@ sh=I.copy(); pat=I[1190:1410,1150:1330]; cx,cy=888,1128; r=66
 sh[cy-r-14:cy+r+14,cx-r-14:cx+r+14]=np.where(((polym(I.shape,P['armL'])>.5)&(ink>0))[cy-r-14:cy+r+14,cx-r-14:cx+r+14,None],I[cy-r-14:cy+r+14,cx-r-14:cx+r+14],pat[:2*r+28,:2*r+28]); ring=disc((cx,cy),r)-disc((cx,cy),r-5); ring=ring*(1-(polym(I.shape,P['armL'])>.5)); sh=np.clip(sh*(1-.75*ring[...,None])+np.array([52,40,40])*.75*ring[...,None],0,255).astype(np.uint8)
 rig.add('armL',sh,np.maximum(disc((cx,cy),r),up(part(P['armL']),disc((727,1482),90)*(part(P['foreL'],extra=part(P['armL']))))),(888,1128),'torso',z=8); rig.add('foreL',I,up(part(P['foreL']),disc((727,1482),88)*(ink>0)*0),(727,1482),'armL',z=9)
 rig.add('armR',noHand,up(part(P['armR']),disc((1505,1437),70)),(1398,1135),'torso',z=6); frm=part(P['foreR']); frm=up(frm,stick*polym(I.shape,P['foreR'])); rig.add('foreR',noHand,up(frm,disc((1505,1437),58)),(1505,1437),'armR',z=7); rig.add('handR',I,part(P['hand'],grow=4),(1612,1540),'foreR',z=12)
-for n,pv,pa,z in(('tasA',(572,1925),'foreL',8),('tasB',(1750,1925),'foreR',6),('tasC',(902,2180),'hips',3),('tasD',(1432,2105),'hips',3)): rig.add(n,I,part(P[n]),pv,pa,z=z)
+for n,pv,pa,z in(('tasA',(572,1925),'foreL',8),('tasB',(1750,1925),'foreR',6),('tasC',(902,2180),'hips',3),('tasD',(1432,2105),'hips',3)): rig.add(n,I,part(P[n],grow=6,loops=True),pv,pa,z=z)
 hm=part(P['head']); rig.add('head',I,hm,(1150,1015),'torso',z=14); rig.add('crest',I,up(part(P['crest']),disc((1192,628),58)*(ink>0)),(1190,625),'head',z=13)
-rig.add('earL',I,part(P['earL']),(1024,668),'head',z=15); rig.add('tasL',I,part(P['tasL']),(957,600),'earL',z=16); rig.add('earR',I,part(P['earR']),(1255,782),'head',z=13); rig.add('tasR',I,part(P['tasR']),(1370,692),'earR',z=16)
+rig.add('earL',I,part(P['earL']),(1024,668),'head',z=15); rig.add('tasL',I,part(P['tasL'],grow=6,loops=True),(957,600),'earL',z=16); rig.add('earR',I,part(P['earR']),(1255,782),'head',z=13); rig.add('tasR',I,part(P['tasR'],grow=6,loops=True),(1370,692),'earR',z=16)
 # legs sit side by side when at rest
 rig.p['legR']['_piv']=(hp[0]-70,hp[1]-6)
 rig.save((1110,3530),3130,faces_note='see README'); import pickle; pickle.dump(dict(o=rig.o,p=rig.p,sc=rig.sc),open(T+'/motley.pkl','wb')); print('ok',len(rig.p))

@@ -26,10 +26,10 @@ class B:
     def fill(s,m,fp,tag,free=False,fr=()):
         """m: piece as seen. fp: polygons to invent behind other limbs"""
         F_=np.zeros(s.sh,np.float32)
-        for q in fp: F_=np.maximum(F_,pm(s.sh,q,s.o))
+        for q in fp: F_=np.maximum(F_,cv2.GaussianBlur(pm(s.sh,q,s.o),(0,0),1))
         F_=F_*(cv2.dilate(s.m,np.ones((3,3))) if not free else 1)
         for q in fr: F_=np.maximum(F_,pm(s.sh,q,s.o))
-        F_=F_*(1-m); src=cv2.erode(m,np.ones((5,5))); lum=s.rgb@np.array([.3,.59,.11],np.float32); g=((cv2.erode(m,np.ones((9,9)))>.5)&(lum>75)).astype(np.float32); blur=lambda a,r:cv2.GaussianBlur(a,(0,0),r); c1=blur(s.rgb*g[...,None],14)/(blur(g,14)[...,None]+1e-4); c2=blur(s.rgb*g[...,None],70)/(blur(g,70)[...,None]+1e-5); kk=np.clip(blur(g,14)*30,0,1)[...,None]; cloth=c1*kk+c2*(1-kk); bg=np.where((src>.5)[...,None],s.rgb,cloth); hole=(cv2.dilate((F_>.02).astype(np.uint8),np.ones((25,25)))>0)&(src<.6); o=lama(np.clip(bg,0,255).astype(np.uint8),hole.astype(np.float32),'vil_'+s.n+tag).astype(np.float32); k=cv2.GaussianBlur((src>.5).astype(np.float32),(0,0),1.)[...,None]; rgb=s.rgb*k+o*(1-k); U=np.maximum(m,F_)
+        F_=F_*(1-m); src=cv2.erode(m,np.ones((5,5))); lum=s.rgb@np.array([.3,.59,.11],np.float32); g=((cv2.erode(m,np.ones((9,9)))>.5)&(lum>max(75,.62*np.median(lum[m>.9])))).astype(np.float32); blur=lambda a,r:cv2.GaussianBlur(a,(0,0),r); c1=blur(s.rgb*g[...,None],14)/(blur(g,14)[...,None]+1e-4); c2=blur(s.rgb*g[...,None],70)/(blur(g,70)[...,None]+1e-5); kk=np.clip(blur(g,14)*30,0,1)[...,None]; cloth=c1*kk+c2*(1-kk); bg=np.where((src>.5)[...,None],s.rgb,cloth); hole=(cv2.dilate((F_>.02).astype(np.uint8),np.ones((25,25)))>0)&(src<.6); o=lama(np.clip(bg,0,255).astype(np.uint8),hole.astype(np.float32),'vil_'+s.n+tag).astype(np.float32); k=cv2.GaussianBlur((src>.5).astype(np.float32),(0,0),1.)[...,None]; rgb=s.rgb*k+o*(1-k); U=np.maximum(m,F_)
         d=cv2.distanceTransform((U>.5).astype(np.uint8),cv2.DIST_L2,5); w=.0042*s.H*(1+.25*noise(s.sh,9,3)); band=np.clip(w-d+.5,0,1)*(cv2.GaussianBlur((F_>.3).astype(np.float32),(0,0),1.2)>.3)*np.clip(.86+.1*noise(s.sh,2,4),0,1); return rgb*(1-band[...,None])+INK*band[...,None],U
     def put(s,name,rgb,m,piv,par=None,z=0,rim=True,o=None,inner=True,**k):
         o=s.o if o is None else o; h,w=m.shape; pad=int(s.rim+6); rgb=cv2.copyMakeBorder(rgb.astype(np.float32),pad,pad,pad,pad,cv2.BORDER_REPLICATE); m=np.pad(m,pad); al=m
@@ -69,7 +69,11 @@ class B:
             for o in p.get('under',[]): m=m*(1-allm[o])
             for c in p.get('cap',[]): m=np.maximum(m,disc(s.sh,c[:2],c[2],s.o)*s.m)
             rgb=s.rgb
-            if p.get('fill') or p.get('holesin'): rgb,m=s.fill(m,p['fill'],n,free=True)
+            if p.get('fill'):
+                rgb,m2=s.fill(m,p['fill'],n,free=True)
+                if p.get('hair'):   # invented hair under a hat: the painter's own hair colour, combed with ink strands
+                    hx,hy,hr=p['hair']; k=disc(s.sh,(hx,hy),hr,s.o)>.5; c=np.median(s.rgb[k],0); lt=np.percentile(s.rgb[k],85,axis=0); F_=np.clip(m2-m,0,1); q=P(p['fill'][0])-s.o; cx,cy=q.mean(0)[0],q[:,1].max(); Yy,Xx=np.mgrid[0:s.sh[0],0:s.sh[1]].astype(np.float32); th=np.arctan2(Yy-cy,Xx-cx)*np.hypot(Xx-cx,Yy-cy).max()*.09+noise(s.sh,16,4)*.7+np.hypot(Xx-cx,Yy-cy)*.02; w1=np.clip(np.sin(th*2.1)*3-1.7,0,1)[...,None]; w2=np.clip(np.sin(th*2.1+2.4)*3-1.6,0,1)[...,None]; H_=c*(1-w1*.6)+INK*w1*.6; H_=H_*(1-w2*.6)+lt*w2*.6; H_+=noise(s.sh,1.2,9)[...,None]*5; d=cv2.distanceTransform((m2>.5).astype(np.uint8),cv2.DIST_L2,5); b=np.clip(.0046*s.H-d+.5,0,1)[...,None]; H_=H_*(1-b)+INK*b; k=cv2.GaussianBlur((F_>.4).astype(np.float32),(0,0),1.5)[...,None]; rgb=rgb*(1-k)+H_*k
+                m=m2
             if p.get('mirror'): x=p['mirror']-s.o[0]; M=np.float32([[-1,0,2*x],[0,1,0]]); rgb=cv2.warpAffine(rgb,M,s.sh[::-1]); m=cv2.warpAffine(m,M,s.sh[::-1])
             s.put(n,rgb,m,p['piv'],p.get('par','torso'),p.get('z',5),**p.get('kw',{}))
         s.save(root)
@@ -88,7 +92,7 @@ class B:
             parts[n]=q
         r=dict(parts=parts,foot=[float(sp['foot'][0]-s.og[root][0]),float(sp['foot'][1]-s.og[root][1])],height=float(s.H),src=W+F[sp.get('mask',s.n)][0]+'.jpg',origin={k:[float(v[0]),float(v[1])] for k,v in s.og.items()},faces_side='right',mirrored=sp.get('faces')=='left',hides={})
         for n,e in sp.get('extra',{}).items():   # e: img, piv (in its own px), par, at (source px), w (source px wide), rot, z, grp
-            i=Image.open(e['img']).convert('RGBA'); i=i.transpose(Image.FLIP_LEFT_RIGHT) if e.get('flip') else i; e['piv']=((i.width-e['piv'][0],e['piv'][1]) if e.get('flip') and 'piv' in e else e.get('piv',(i.width/2,i.height))); i.save(f'{s.out}/{n}.png'); parts[n]=dict(img=n+'.png',pivot=list(e.get('piv',(i.width/2,i.height))),parent=e['par'],at=[float(e['at'][0]-s.og[e['par']][0]),float(e['at'][1]-s.og[e['par']][1])],scale=e['w']/i.width,rest=e.get('rot',0),z=e['z'],**({'grp':e['grp']} if e.get('grp') else {}))
+            i=Image.open(e['img']).convert('RGBA'); i=i.transpose(Image.FLIP_LEFT_RIGHT) if e.get('flip') else i; pv={'l':(10,i.height/2),'t':(i.width/2,14),'s':(i.width/2,i.height*.44)}.get(e.get('piv')) if isinstance(e.get('piv'),str) else e.get('piv'); e['w']=e['w'] or i.width; e={**e,**({'piv':pv} if pv else {})}; e['piv']=((i.width-e['piv'][0],e['piv'][1]) if e.get('flip') and 'piv' in e else e.get('piv',(i.width/2,i.height))); i.save(f'{s.out}/{n}.png'); rel=e.get('rel'); ph=Image.open(f"{s.out}/{e['par']}.png").size if rel else 0; sc=e['w']/i.width/(parts[e['par']].get('scale',1) if rel else 1); at=[e['at'][0]*ph[0],e['at'][1]*ph[1]] if rel else [float(e['at'][0]-s.og[e['par']][0]),float(e['at'][1]-s.og[e['par']][1])]; parts[n]=dict(img=n+'.png',pivot=list(e.get('piv',(i.width/2,i.height))),parent=e['par'],at=at,scale=sc,rest=e.get('rot',0),z=e['z'],**({'grp':e['grp']} if e.get('grp') else {}))
         if 'hat' in sp and os.path.exists(HAT):
             x,y,w,rot=sp['hat']; i=Image.open(HAT); parts['order_hat']=dict(img='order_hat.png',pivot=[i.width*.5,i.height*.86],parent='head',at=[float(x-s.og['head'][0]),float(y-s.og['head'][1])],scale=w/i.width,rest=rot,z=12,grp='order'); i.save(s.out+'/order_hat.png'); r['hat']=dict(x=float(x-s.og['head'][0]),y=float(y-s.og['head'][1]),scale=w/i.width,rot=rot,note='seat of the hat of Order in head.png pixels; the hat pivot is (.5,.86) of its picture'); r['hides']['order']=[k for k in('hat','hat2') if k in parts]
         json.dump(r,open(s.out+'/rig.json','w'),indent=1); print('built',s.out,list(parts),'h',round(s.H))

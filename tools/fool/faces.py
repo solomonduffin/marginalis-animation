@@ -64,7 +64,7 @@ def grain(img,seed=5):
 PRE=dict(calm=('orig','orig','orig'),delight=('wide','up','laugh'),happy=('happy','up','smile'),curious=('up','one','smirk'),wonder=('wide','up','o'),sad=('down','sad','frown'),cry=('tight','sad','wobble'),worry=('right','sad','wobble'),shock=('tiny','up','o'),smug=('half','one','smirk'),blink=('closed','calm','orig'),asleep=('asleep','calm','flat'),blank=('gold','flat','flat'),power=('goldwide','up','smile'),mad=('goldwide','wild','mad'),cruel=('gold','angry','smirk'),concentrate=('down','angry','tongue'),angry=('fwd','angry','frown'),laugh=('happy','up','laugh'),stare=('wide','flat','flat'))
 def presets(names,idx): return {k:names[v[idx]] for k,v in PRE.items()}
 if __name__=='__main__':
-    O='assets/cut/fool/motley'; r=json.load(open(O+'/rig.json')); pk=pickle.load(open(T+'/motley.pkl','rb')); ox,oy=pk['o']['head']; hd=Image.open(O+'/head.png'); w,h=hd.size; ox,oy=int(ox),int(oy)
+    O=OUT+'/motley'; r=json.load(open(O+'/rig.json')); pk=pickle.load(open(T+'/motley.pkl','rb')); ox,oy=pk['o']['head']; hd=Image.open(O+'/head.png'); w,h=hd.size; ox,oy=int(ox),int(oy)
     hole=np.maximum.reduce([polym(I.shape,[(978,728),(1020,722),(1050,716),(1052,790),(1036,822),(985,820),(974,790)]),polym(I.shape,[(1066,716),(1100,728),(1155,742),(1168,790),(1140,822),(1090,818),(1066,790)]),polym(I.shape,[(1006,878),(1060,888),(1122,868),(1126,900),(1080,944),(1030,946),(1000,915)])]); plate=lama(I,hole,'plate')
     al=np.asarray(hd)[...,3]; big=lambda a:cv2.resize(a,None,fx=U,fy=U,interpolation=cv2.INTER_LANCZOS4)
     Image.fromarray(np.dstack([grain(big(plate[oy:oy+h,ox:ox+w])),np.clip(big(al).astype(np.int32),0,255).astype(np.uint8)])).save(O+'/head.png')

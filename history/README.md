@@ -89,3 +89,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:37  page.** The page itself: a border grown from real cut leaves and flowers, for the finale.
 
 ![](page/1937_t_page_1.50.jpg)
+
+**19:44  fool.** The Fool recut: above, cut along rough outlines with corners of card left on; below, the scissors follow the drawing and the tassel loops are open.
+
+![](fool/1944_fool_before_after.jpg)

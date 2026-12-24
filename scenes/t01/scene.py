@@ -2,7 +2,7 @@ from kit import *
 DUR=4.
 F=['calm','delight','happy','curious','wonder','sad','cry','worry','shock','smug','blink','asleep','blank','power','mad','cruel','concentrate','angry','laugh','stare']
 def setup(S):
-    d='assets/cut/fool/'
+    import os; d=os.environ.get('FOOL_OUT','assets/cut/fool')+'/'
     S.fool=Puppet(S,d+'motley'); S.line=Puppet(S,d+'outline'); S.mar=Puppet(S,d+'marotte'); S.marS=Puppet(S,d+'marotte_short'); S.comp=Puppet(S,d+'compass'); S.bg=S.tex('research/raw/book/vellum_ljs225_endleaf.jpg')
 def draw(S,t):
     S.sprite(S.bg,0,0,w=2600); k=dict(shadow=.4,rim=.4)

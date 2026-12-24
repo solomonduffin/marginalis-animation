@@ -6,28 +6,35 @@ The set is 3800 units of camera pan wide (camera x 0..3800): field and castle at
 acts: your own drawing functions, called fn(S,t) at that depth. skip: names of planes to leave out. fx={'castle':dict(tint=..)} restyles one plane.
 Every plane is one entry in PLANES, so a scene can move, bend or drop any of them (planes=my_dict)."""
 from kit import *
-import numpy as np
+import numpy as np, math
 P='assets/plates/s02/'; K='assets/cut/s02/'; HAZE=(.80,.88,.93)
 # name: (file, x, y_top, scale, z, haze, flip)      x = left edge as seen with the camera at 0
 PLANES=dict(
  sky=(P+'sky2.png',-1010,-548,.80,9000,0,0),
- far=(P+'far2.png',-985,-362,.74,5200,.05,0),
+ far=(P+'far3.png',-985,-362,.74,5200,.05,0),
  castle=(P+'castle.png',-1010,-520,.60,2600,.03,0),
  patmos=(P+'patmos.png',330,-440,.677,2200,.03,0),
- cliff=(P+'cliff.png',1560,-540,.46,1900,.04,0),
- july=(P+'july.png',1850,-190,.66,1500,.05,0),
- clump_far=(P+'clump.png',1180,-150,.30,1500,.05,0),
+ cliff=(P+'cliff2.png',1590,-500,.46,1900,.04,0),
+ july=(P+'hill_c.png',1850,-190,.66,1500,.05,0),
+ clump_far=(P+'clump_c.png',1150,-95,.27,1500,.05,0),
  water=(P+'water2.png',60,88,.90,450,0,0),
- bank=(P+'bank.png',560,40,.62,900,0,0),
- clump_b=(P+'clump.png',1530,-190,.42,800,.02,1),
+ bank=(P+'bank.png',520,38,.60,900,0,0),
+ bank2=(P+'bank.png',130,128,.30,640,0,0),
+ clump_b=(P+'clump_b.png',1560,-265,.43,850,.02,0),
  hedge=(P+'hedge2.png',-1000,-60,.50,700,.0,0),
- clump_a=(P+'clump.png',250,-150,.46,620,.0,0),
- field=(P+'field2.png',-1080,132,.76,300,0,0),
+ clump_a=(P+'clump_a.png',235,-170,.43,640,.0,0),
+ field=(P+'field2.png',-1080,130,.86,300,0,0),
  meadow=(P+'meadow2.png',250,92,.92,0,0,0),
- fg_tree=(P+'fg_tree.png',1560,-600,.80,-350,0,1),
+ fg_tree=(P+'fg_tree2.png',2080,-600,.80,-350,0,1),
+ fg_leaves=(P+'fg_branch.png',1010,-640,.72,-380,0,0),
+ verge=(P+'verge.png',-1240,418,.80,-90,0,0),
+ fg_verge=(P+'fg_verge.png',930,432,1.25,-250,0,0),
+ fg_verge2=(P+'fg_verge.png',3300,440,1.25,-250,0,1),
+ bush_a=(K+'tree_round.png',262,92,.40,655,.0,0),
+ bush_b=(K+'tree_round.png',352,128,.24,650,.0,1),
  fg_hedge=(P+'fg_hedge.png',-1330,360,.80,-350,0,0),
 )
-ORDER=['sky','@sky','far','castle','patmos','cliff','@far','july','clump_far','water','bank','clump_b','@river','hedge','clump_a','@mid','field','@field','meadow','flowers','@stage','fg_tree','fg_hedge','@front']
+ORDER=['sky','@sky','far','castle','patmos','cliff','@far','july','clump_far','water','clump_b','bank','hedge','bank2','clump_a','bush_a','bush_b','@river','@mid','field','@field','reeds','meadow','flowers','@stage','verge','fg_tree','fg_leaves','fg_hedge','fg_verge','fg_verge2','@front']
 def load(S): return {k:S.tex(v[0]) for k,v in PLANES.items()}
 _V=[(0,0),(2.2,1.),(13.4,1.),(14.7,.30),(16.6,.30),(17.7,1.45),(19,1.2)]
 _T=np.linspace(0,19,1901); _S=np.array([keys(float(t),_V) for t in _T]); _C=np.concatenate([[0],np.cumsum((_S[1:]+_S[:-1])/2)]); _C*=3800/_C[-1]
@@ -35,7 +42,6 @@ def pan(t): return float(np.interp(t,_T,_C))
 def plane(S,V,n,planes=PLANES,**fx):
     f,x,y,s,z,h,fl=planes[n]; d=dict(shadow=0 if z>1000 or z<0 else .30,shadow_off=(0,-4),shadow_blur=16,flat=h,flatcol=HAZE)
     if n=='water': d.update(shadow=0)
-    if fl: x=x+V[n].size[0]*s if hasattr(V[n],'size') else x
     S.sprite(V[n],x,y,scale=s,anchor=(1,0) if fl else (0,0),flip=bool(fl),z=z,**{**d,**fx})
 _R=np.random.RandomState(21)
 FL=[f'fl_{k}' for k in('w1','r1','b1','w2','r2','m1','w3','b2','w4','r3','w5','b3','r4','w6','w7','r5','w8','b4','r6','b5')]
@@ -47,6 +53,16 @@ def _flowers():
         c=int((x//330+_R.randint(0,3))*7)%len(FL); out.append((y,x,FL[c],.20+.34*u,_R.rand()<.5,_R.uniform(-8,8)))
     return sorted(out)
 FLOW=_flowers()
+_TX,_TY=zip(*[(0,560),(150,450),(420,270),(760,170),(1150,130),(1700,165),(2300,120),(2900,150),(3400,110),(4200,140),(5400,120)])
+def meadow_y(x):
+    """height of the meadow's edge under stage position x (z=0): put feet at least 12 below it"""
+    return 92+.92*float(np.interp((x-250)/.92,_TX,_TY))
+_E=np.random.RandomState(4); EDGE=[(x,_E.uniform(.075,.17),_E.rand()<.5,_E.uniform(-13,13)) for x in np.concatenate([_E.uniform(1030,1085,3),_E.uniform(1610,1690,4),[1760],_E.uniform(2440,2580,4),_E.uniform(560,620,3),[1905]])]
+def reeds(S,t,cx):
+    for i,(x,s,f,r) in enumerate(EDGE):
+        if abs(x-cx)<1080: S.sprite(K+'reeds.png',x,meadow_y(x)+34,scale=s,flip=f,rot=r+1.6*math.sin(step(t)*1.6+i),anchor=(.8,1),shadow=.2,shadow_blur=5,shadow_off=(2,3),tint=(1.05,1.08,.8))
+    for x,s,f in((455,.26,0),(560,.16,1),(1965,.15,0)):
+        if abs(x-cx)<1080: S.sprite(K+'rock_near.png',x,meadow_y(x)+20,scale=s,flip=bool(f),anchor=(.5,1),shadow=.3,shadow_blur=7,shadow_off=(3,4))
 def flowers(S,t,cx):
     for y,x,n,s,f,r in FLOW:
         if abs(x-cx)<1080: S.sprite(P+n+'.png',x,y,scale=s,flip=f,rot=r,anchor=(.5,1))
@@ -57,4 +73,6 @@ def draw_valley(S,t,V,acts={},skip=(),planes=PLANES,fx={}):
             if acts.get(n[1:]): acts[n[1:]](S,t)
         elif n=='flowers':
             if n not in skip: flowers(S,t,cx)
+        elif n=='reeds':
+            if n not in skip: reeds(S,t,cx)
         elif n not in skip and n in planes: plane(S,V,n,planes,**fx.get(n,{}))

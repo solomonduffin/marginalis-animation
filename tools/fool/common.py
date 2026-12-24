@@ -1,6 +1,7 @@
 import json,os,sys,urllib.request,numpy as np,cv2
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R)
+OUT=os.environ.get('FOOL_OUT','assets/cut/fool')
 T='assets/cut/_tmp/fool'; os.makedirs(T,exist_ok=True)
 def post(op,j): return json.loads(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/'+op,json.dumps(j).encode()),timeout=250).read())
 def polym(sh,p,off=(0,0)):

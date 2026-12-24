@@ -155,7 +155,7 @@ class Vine:
                     ln=R.uniform(20,34)*z; t=T2[i]*.62+N2[i]*side*.78; e=pts[i]+t*ln+T2[i]*-6*0; h=pts[i]+T2[i]*ln*.45+N2[i]*side*ln*.18; st=resample([pts[i],h,e],4.); a=math.atan2(*(st[-1]-st[-3])[::-1]); c=col[j%len(col)]; nm=attach(st[-1],gg[i]+ln,a,[(c,1.)],K['s'][0]*z,K['s'][1]*z,6,(0,-.35,.35),.07,1); j+=1
                     ribbon(st if nm else st[:max(3,len(st)*2//3)],gg[i]+np.arange(len(st if nm else st[:max(3,len(st)*2//3)]))*4.,sw*.40,sw*.30,rib[0]['tex'] if f==1. else 'ivypink',0)
                     k_=min(len(pts)-1,i+int(23*z/6)); t=T2[k_]*.70+N2[k_]*side*.71; st=resample([pts[k_],pts[k_]+T2[k_]*8*z+N2[k_]*side*3*z,pts[k_]+t*20*z],4.); ribbon(st,gg[k_]+np.arange(len(st))*4.,sw*.40,sw*.32,'ivypink',0); side*=-1; i+=int(R.uniform(40,52)*z/6)
-                nm=attach(pts[-1],gg[-1],math.atan2(*(pts[-1]-pts[-3])[::-1]),[('ivy_red',1.),('ivy_gold',1.)],.95*z,.6*z,4,(0,.5,-.5,1.),.12,1)
+                nm=attach(pts[-1],gg[-1],math.atan2(*(pts[-1]-pts[-3])[::-1]),[('ivy_red',1.),('ivy_gold',1.)],.62*z,.4*z,4,(0,.5,-.5,1.),.12,1)
             dt=cv2.distanceTransform((1-occ).astype(np.uint8),cv2.DIST_L2,5)
             for _ in range(int(140*dense)):                     # gold filigree with little bell flowers
                 y,x=np.unravel_index(int(dt.argmax()),dt.shape); r=dt[y,x]*q
@@ -247,12 +247,145 @@ def frame(S,x=0,y=0,scale=1.,z=0,k=1.,glint=.4,opacity=1.):
         if u<=0: continue
         q=np.linspace(0,u,24)[:,None]; o=(e[i]+sg[i]*30)*(1-q)+(e[j]+sg[j]*30)*q; n=(e[i]+sg[i]*2)*(1-q)+(e[j]+sg[j]*2)*q; L=1920 if i%2==0 else 1080; v=np.linspace(0,u*L/1900.*.98,24)+(.0 if i%2==0 else .43); v=np.where(v>1,2-v,v)
         S.mesh(t,O+np.stack([o,n],1)*scale,uv=np.stack([np.stack([np.zeros(24),v],1),np.stack([np.ones(24),v],1)],1),z=z,opacity=opacity)
-def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sheet=True,framed=None,seed=4,t=0.,**fx):
+def page(S,state='ivy',x=0,y=0,scale=1.,z=0,k=1.,suck=None,glint=.5,shadow=0.,sheet=True,framed=None,seed=4,t=0.,paper=.18,**fx):
     """The vellum page. (x,y) = centre of the picture frame. state: 'bare' | 'ivy' (act 1, leaves only) | 'full' (the great acanthus border of scene 18, grown to k).
     suck=(hx,hy,u) pulls the border off into a hole. Returns the Vine (or None). fx goes to the sheet sprite (tint, bright, shadow...)."""
+    if sheet and paper is not None: S.post['paper']=paper     # the sheet brings its own grain; do not lay the house paper over it twice
     if sheet: S.sprite(A+'vellum.png',x,y+PAGE_DY*scale,w=PAGE[0]*scale,z=z,shadow=shadow,shadow_off=(10,16),shadow_blur=26,**fx)
     fr=state!='bare' if framed is None else framed
     if fr: frame(S,x,y,scale,z,clamp(k*3.) if state=='full' else 1.,glint)
     if state=='bare': return None
     st='acanthus' if state=='full' else 'ivy'
     return vine(S,loop_path(),k,seed,520 if st=='acanthus' else 500,st,x,y,scale,z,glint,suck=suck,clip=CLIP,avoid=(INNER,),fill=True,rooms=2 if st=='acanthus' else 0)
+
+# ---------------------------------------------------------------- holes in the page
+def _outline(x,y,r,tear,seed,slit=0.,ang=0.,n=None):
+    n=n or int(clamp(r*1.1,120,840)); n=n//8*8; R0=np.random.default_rng(seed); a=np.linspace(0,2*np.pi,n+1); f=np.zeros(n+1)
+    for m in range(2,7): f+=np.sin(m*a+R0.uniform(0,6.28))*R0.uniform(.4,1.)/m
+    q=np.zeros(n+1); jag=R0.normal(size=(5,)); 
+    for m in(9,14,23,37,61): q+=np.sin(m*a+R0.uniform(0,6.28))*R0.uniform(.5,1.)/m*6
+    notch=[]; o=np.zeros(n+1)
+    for i in range(13):
+        c=(i+R0.uniform(-.35,.35))/13*2*np.pi; w=R0.uniform(.05,.12); d=R0.uniform(.05,.20)*clamp(tear*1.6-i%4*.22); dd=np.abs((a-c+np.pi)%(2*np.pi)-np.pi)
+        if d>.002: o+=d*np.clip(1-dd/w,0,1)**1.7; notch.append((c,d))
+    rr=r*(1+f*(.045+.035*tear)+q*.020*tear**.8+o); u=rr*np.cos(a); v=rr*np.sin(a); L=r*1.22; u2=u*(1+.22*slit); v2=v*(1-.965*smooth(slit)); v2=v2+smooth(slit)*_bend(u2/L)*r; co,si=math.cos(math.radians(ang)),math.sin(math.radians(ang)); P=np.stack([x+u2*co-v2*si,y+u2*si+v2*co],1); P[-1]=P[0]; return P,a,notch
+def _bend(u): return .10*np.sin(u*2.4+.4)+.035*np.sin(u*7.+1.)
+def seam_points(x,y,r,ang=0.,n=24,over=1.04):
+    """the line along which a hole(...,slit=1,ang=ang) has closed. Give it to seam()."""
+    u=np.linspace(-over,over,n); L=r*1.22; a=u*L; v=_bend(u)*r; co,si=math.cos(math.radians(ang)),math.sin(math.radians(ang)); return np.stack([x+a*co-v*si,y+a*si+v*co],1)
+def _fan(S,P,c,z,tex='white',**k):
+    g=np.stack([np.repeat(np.array([c],float),len(P),0),P]); S.mesh(_P(S)[tex],g,uv=np.full(g.shape,.5),z=z,**k)
+def _q(r): return clamp(r/200.,.24,1.)
+def hole_mask(S,x,y,r,t=0,tear=0.,seed=3,slit=0.,ang=0.,z=0):
+    """a kept group whose alpha is the opening. S.layer(g,mask=m['tex']) shows g only through the hole."""
+    with S.group(keep=True) as m:
+        for h in ([(x,y,r,tear,seed,slit,ang)] if np.isscalar(x) else x):
+            P,a,_=_outline(*h[:3],*(tuple(h[3:])+(0.,3,0.,0.)[len(h)-3:])); T,N=_norm(P); c=P[:-1].mean(0); _fan(S,P-N*0+(P-c)/np.maximum(np.hypot(*(P-c).T),1e-3)[:,None]*min(13*_q(h[2]),h[2]*.2)*(1-.9*(h[5] if len(h)>5 else slit)),c,z)
+    return m
+@contextlib.contextmanager
+def punched(S,holes,z=0):
+    """with punched(S,[(x,y,r,tear,seed,slit,ang),...]): page(S,...)   draws the page with real openings, so whatever you drew before shows through. Then call hole(...,behind=False) with the same numbers for the lips."""
+    m=hole_mask(S,holes,0,0,z=z)
+    with S.group(mask=m['tex'],invert=True): yield m
+def _lip(S,P,a,q,tex,z,shade,opacity=1.,inn=44,out=112,blend='over',tint=(1,1,1),c=None):
+    """wrap a straight strip of real torn edge round a closed outline"""
+    t=S.tex(tex) if isinstance(tex,str) else tex; W,Lt=t.size; T,N=_norm(P); T[0]=T[-1]=(T[0]+T[-1])/2; c=P[:-1].mean(0) if c is None else c; N=np.stack([-T[:,1],T[:,0]],1); N/=np.maximum(np.hypot(*N.T),1e-6)[:,None]
+    if ((P-c)*N).sum()<0: N=-N
+    N2=np.stack([np.convolve(np.pad(N[:-1,i],7,'wrap'),np.ones(9)/9,'same')[7:-7] for i in(0,1)],1); N=np.vstack([N2,N2[:1]]); N/=np.maximum(np.hypot(*N.T),.35)[:,None]
+    s=np.hypot(*np.diff(P,axis=0).T).sum()/q; m=max(1,round(s/(2*Lt))); u=np.linspace(0,2*m,len(P)); v=np.abs((u+1)%2-1); v=v*min(1.,s/(2*m*Lt))*.985+.007; cols=np.array([-inn,-14,0,14,34,62,out],float) if inn>1 else np.linspace(0,out,5); g=P[:,None]+N[:,None]*(cols*q)[None,:,None]; uv=np.stack([np.broadcast_to((cols+inn)/(inn+out),(len(P),len(cols))),np.broadcast_to(v[:,None],(len(P),len(cols)))],-1); sh=np.broadcast_to(np.asarray(shade).reshape(-1,1) if np.ndim(shade) else np.full((1,1),shade),(len(P),len(cols))); S.mesh(t,g,shade=sh,uv=uv,z=z,opacity=opacity,blend=blend,tint=tint); return N
+def _ramp(S,P,N,w0,w1,strength,z,tex='ramp',**k):
+    """soft band beside an outline: dark (or light) at w0, gone at w1; strength 0..1 per point"""
+    g=np.stack([P+N*w0,P+N*(w0*.6+w1*.4),P+N*w1],1); st=np.clip(np.broadcast_to(strength,(len(P),)),.004,.996); uv=np.stack([np.broadcast_to(np.array([.002,.4,.998]),(len(P),3)),np.broadcast_to(st[:,None],(len(P),3))],-1); S.mesh(_P(S)[tex],g,uv=uv,z=z,**k)
+def hole(S,x,y,r,t=0.,tear=0.,light=None,behind=None,seed=3,z=0,slit=0.,ang=0.,curl=1.,part='all',power=1.):
+    """A hole through the parchment. r 6..1100. tear 0 = small clean puncture, 1 = ripped open with curling tongues. slit 0..1 pulls it together to a wound along angle ang (then sew it with seam(seam_points(x,y,r,ang))).
+    What is behind: behind=function (draws the world behind), a kept group / texture, None (darkness, or light if light is given), or False (you already drew it, see punched()).
+    light=(r,g,b) lets that colour pour through: it lights the inside, the thin edge and the page around. power scales the spill. part: 'all', 'back' (opening only) or 'lip' (edges and curls only: draw creatures between the two)."""
+    P,a,notch=_outline(x,y,r,tear,seed,slit,ang); q=_q(r)*(1-.45*slit); P_=_P(S); c=P[:-1].mean(0); d=P-c; d=d/np.maximum(np.hypot(*d.T),1e-3)[:,None]; lt=np.array([-.62,-.78]); ndl=d@lt
+    if part!='lip' and behind is not False:
+        m=hole_mask(S,x,y,r,t,tear,seed,slit,ang,z)
+        if callable(behind) or behind is None:
+            with S.group(keep=True) as g:
+                if callable(behind): behind()
+                elif light is None: _fan(S,P+d*30,c,z,tint=(.055,.040,.040))
+                else:
+                    L=np.array(light,float); m0=P+d*30; _fan(S,m0,c,z,tint=tuple(L*1.02)); S.points([c],r*2.9,(*(L*.62),1.),z=z,blend='screen')
+            S.layer(g,mask=m['tex'])
+        else: S.layer(behind,mask=m['tex'])
+    if part=='back': return P
+    T,N=_norm(P); N=np.where(((P-c)*N).sum()<0,-1,1)*N
+    if light is None:                                            # the page's shadow on what lies behind
+        _ramp(S,P,-N,-13*q,(.16*r+16*q)*(1-.7*slit),(.42+.50*np.clip(ndl,-.4,1))*(1-.4*slit),z)
+    tex='edge_smooth.png' if tear<.16 else 'edge_torn.png'; sh=1.+(.05+.07*tear)*(-ndl)
+    if light is not None: sh=sh*.93
+    lift=tear*curl
+    if r>14: _ramp(S,P,N,10*q,(70+60*tear)*q*(1-.7*slit),(.10+.26*lift)*(.75-.55*ndl)*(1-.75*slit),z)
+    _lip(S,P,a,q,A+tex,z,sh,c=c)
+    R0=np.random.default_rng(seed+77)
+    for i,(cn,dn) in enumerate(notch):                              # rips running on into the page
+        e=np.interp(cn%(2*np.pi),a,np.arange(len(a))); i0=int(e)%len(P); L=r*dn*R0.uniform(.8,2.)*(1-slit); 
+        if L<8*q or r<20: continue
+        p0=P[i0]-d[i0]*4*q; w=d[i0]; n=np.array([-w[1],w[0]]); u=np.linspace(0,1,14)[:,None]; wob=np.cumsum(R0.normal(size=14))*.055*L; st=p0+w*u*L+n*(wob-wob[0])[:,None]; _ribbons(S,P_['crack'],[(st,np.linspace(7.*q+1.,.8,14),0.)],1.,z,opacity=.95)
+    if light is not None:                                        # light in the thickness of the skin and over the page
+        L=np.array(light,float)*power; _ramp(S,P,N,-8*q,24*q,.9,z,'glow',blend='screen',tint=tuple(np.minimum(L*np.array([.95,.88,.80])*.95,.95))); ds=np.stack([np.convolve(np.pad((.35*N+.65*d)[:-1,i],24,'wrap'),np.ones(41)/41,'same')[24:-24] for i in(0,1)],1); ds=np.vstack([ds,ds[:1]]); w=min(460.,.60*r+110*q); _ramp(S,c+d*np.maximum(np.hypot(*(P-c).T),1.)[:,None],ds,2*q,w,.62+.06*math.sin(t*2.1),z,'glow',blend='screen',tint=tuple(np.minimum(L*.62,.9)))
+    if lift>.12 and slit<.75 and r>16:                                       # tongues of skin curling back
+        k=clamp((lift-.12)/.88)*(1-slit*1.3 if slit<.77 else 0); m=int(clamp(6+r/60,7,17)); 
+        for i in range(m):
+            cn=(i+R0.uniform(-.38,.38))/m*2*np.pi; wd=R0.uniform(.55,1.15)*2*np.pi/m*.62; ln=r*R0.uniform(.13,.42)*smooth(clamp(k*1.7-R0.uniform(0,.7))); fx=int(R0.integers(4)); bend=R0.uniform(1.7,4.3); lean=R0.uniform(-.35,.35); ph=R0.uniform(0,6.28)
+            if ln<7*q: continue
+            bend=bend*(.45+.55*k)+.16*math.sin(t*3.1+ph)+.07*math.sin(t*7.3+ph*2); nu,nv=15,9; aa=(cn+np.linspace(-.5,.5,nv)*wd)%(2*np.pi); idx=np.interp(aa,a,np.arange(len(a))); B=np.stack([np.interp(idx,np.arange(len(P)),P[:,j]) for j in(0,1)],1); D=np.stack([np.interp(idx,np.arange(len(P)),d[:,j]) for j in(0,1)],1); s=np.linspace(0,1,nu); th=s*bend; cr=ln/bend; ins=cr*np.sin(th); hg=cr*(1-np.cos(th)); mid=B.mean(0); dm=D.mean(0)/max(1e-6,np.hypot(*D.mean(0))); tn=np.array([-dm[1],dm[0]])
+            B=B+D*11*q; g=B[None]-dm*(ins[:,None,None])+tn*(lean*(1-np.cos(th))*cr*.9)[:,None,None]+lt*(-hg*.10)[:,None,None]; wdn=1+.10*np.sin(th/2)[:,None,None]; g=mid+dm*11*q+(g-mid-dm*11*q)*np.array([1.,1.]); uv=np.stack(np.meshgrid(np.linspace(0,1,nv),s*.985+.004),-1); nz=np.cos(th); face=nz*.80+np.sin(th)*(dm@lt)*-.62; sd=np.where(nz>=0,.70+.36*np.clip(face,-.6,1),.76+.22*np.clip(-nz,0,1)+.16*np.sin(th)*(dm@-lt)); sd=np.clip(sd,.40,1.10)*(1. if light is None else .86)
+            ft=A+f'flap{fx}.png'
+            for o_,w_ in((.35,.34),(1.05,.34)): S.mesh(A+f'flapsh{fx}.png',g+np.array([.38,.68])*(hg*o_+7*q*o_)[:,None,None],uv=uv,z=z,opacity=w_*(1. if light is None else .55))
+            S.mesh(ft,g,shade=np.broadcast_to(sd[:,None],(nu,nv)),uv=uv,z=z,tint=(1,1,1) if light is None else tuple(.86+.22*np.array(light,float)/max(light)))
+    return P
+def dimple(S,x,y,r,k,z=0):
+    """the skin giving way under a point, before it breaks. k 0..1"""
+    P=_P(S)
+    if 'dimple' not in P:
+        u=np.linspace(-1,1,256); X,Y=np.meshgrid(u,u); d=np.hypot(X,Y); h=-np.exp(-(d/.42)**1.55); gy,gx=np.gradient(h,u,u); l=(-gx*.62-gy*.78)*-.55; w=np.clip((1-d)/.5,0,1); rgb=np.where(l[...,None]>0,255,np.array([48,28,20.])); al=np.clip(np.abs(l)*np.where(l>0,.42,.62),0,.8)*w; P['dimple']=S.tex(np.dstack([rgb,al*255]).astype(np.uint8),key='pk_dimple')
+    S.sprite(P['dimple'],x,y,w=r*2,opacity=clamp(k),z=z)
+# ---------------------------------------------------------------- red silk
+def thread(S,points,k=1.,width=12.,z=0,shadow=.38,lift=1.,fray=True,smoothing=True,v0=.0,tint=(1,1,1),opacity=1.):
+    """A red silk thread along any curve, drawn up to k of its length. lift = how high it floats over the page (moves the shadow). Returns the point where it ends and its angle."""
+    p=resample(points,max(3.,width*.35),smoothing); n=max(2,int(round(len(p)*clamp(k)))); 
+    if k<=0: return (*p[0],0.)
+    p=p[:n]; w=np.full(n,width*.72); 
+    if shadow>0: _ribbons(S,_P(S)['soft'],[(p,w*1.45,0.)],1.,z,shadow,(.16,.05,.05),off=(width*.22*lift,width*.42*lift))
+    _ribbons(S,A+'silk.png',[(p,w,v0)],1.,z,opacity,tint); a=math.atan2(*(p[-1]-p[max(0,n-4)])[::-1])
+    if fray:
+        for i,da in enumerate((-.42,.05,.50)): u=np.linspace(0,1,6)[:,None]; L=width*(1.5+.4*i%.9); e=p[-1]+np.hstack([np.cos(a+da*u),np.sin(a+da*u)])*u*L; _ribbons(S,A+'silk.png',[(e,np.linspace(width*.34,width*.10,6),.3*i)],1.,z,opacity,tint)
+    return (float(p[-1][0]),float(p[-1][1]),math.degrees(a))
+def seam(S,points,k=1.,width=11.,gap=38.,size=44.,seed=2,z=0,wound=False,tail=True):
+    """Big crooked red stitches sewn one after another along a curve. gap = distance between stitches, size = half their length. Each one is laid loose, then pulled taut.
+    Returns dict(end=(x,y) where the thread is now, n=stitches, i=stitches done, f=progress of this one)."""
+    C=resample(points,4.); s=np.arange(len(C))*4.; T,N=_norm(C); n=max(1,int((s[-1]-gap*.3)/gap)); R=np.random.default_rng(seed); P=_P(S); st=[]
+    for i in range(n):
+        j=min(len(C)-1,int(((i+.5)*gap+R.uniform(-.16,.16)*gap+gap*.15)/4)); l=R.uniform(.62,1.28,2)*size; sl=R.uniform(.05,.75)*(1 if R.random()>.18 else -.5); e=np.sin(np.pi*np.clip((i+.7)/(n+.4),0,1))**.5*.45+.55; a=C[j]-N[j]*l[0]*e-T[j]*sl*l[0]*.7; b=C[j]+N[j]*l[1]*e+T[j]*sl*l[1]*.7; st.append((a,b))
+    if wound: u=np.linspace(0,1,len(C)); _ribbons(S,P['crack'],[(C,np.sin(np.pi*u)**.5*width*.62+.6,0.)],1.,z)
+    f=clamp(k)*n; d=min(n,int(f)); f=f-d; pr=[]
+    for i,(a,b) in enumerate(st[:d+1]):
+        if i<d or f>.06: pr.append(a)
+        if i<d or f>.5: pr.append(b)
+    for p in pr: S.sprite(A+'prick.png',p[0],p[1],w=width*3.6,rot=float(p[0]*7%360),z=z)
+    under=[(np.linspace(st[i][1],st[i+1][0],8)*1.,width*.50,.37*i%1) for i in range(min(d,n-1))]; T0=st[0][0]
+    if under: _ribbons(S,P['soft'],[(p,w*1.5,0.) for p,w,v in under],1.,z,.30,(.16,.05,.05),off=(1.5,3.)); _ribbons(S,A+'silk.png',under,1.,z,1.,(.70,.62,.64))
+    def st_curve(a,b,sag,m=14): u=np.linspace(0,1,m)[:,None]; v=b-a; nn=np.array([v[1],-v[0]]); return a+v*u+nn*np.sin(np.pi*u)*sag+np.array([0,1.])*np.sin(np.pi*u)*abs(sag)*40
+    top=[]
+    for i,(a,b) in enumerate(st[:d]): top.append((st_curve(a,b,.03*(1 if i%2 else -1)),width*.76,.29*i%1))
+    end=st[d-1][1] if d else T0
+    if d<n and f>.02:
+        a,b=st[d]; 
+        if d: e=st[d-1][1]
+        if f<.5: g=smooth(f/.5); top.append((st_curve(a,a+(b-a)*g,.34*(1-g*.35)),width*.74,.29*d%1)); end=a+(b-a)*g
+        else: g=1-back_out((f-.5)/.5); top.append((st_curve(a,b,.03+.20*g),width*.75,.29*d%1)); end=b
+    if top: _ribbons(S,P['soft'],[(p,w*1.5,0.) for p,w,v in top],1.,z,.42,(.16,.05,.05),off=(width*.2,width*.42)); _ribbons(S,A+'silk.png',top,1.,z)
+    return dict(end=(float(end[0]),float(end[1])),n=n,i=d,f=f)
+# ---------------------------------------------------------------- loose leaves
+def names(kind,S=None):
+    """atlas names of a kind: ivy_gold ivy_red ivy_blue ivy_pink bell | leaf big flower berry bud dot squig. 'ivy' = all ivy leaves."""
+    j=json.load(open(os.path.join(ROOT,A,'atlas.json')))['items'] if S is None else _P(S)['items']; return [k for k,v in j.items() if v['kind']==kind or (kind=='ivy' and v['kind'].startswith('ivy_'))]
+def leaves(S,rows,z=0,shadow=.3,off=(4,8),blur=9,glint=.5,tint=(1,1,1),sat=1.):
+    """Draw loose leaves. rows: (name, x, y, angle in degrees, length in units[, flip[, opacity]])  (x,y) = the foot of the stalk, angle 0 points right, -90 up."""
+    I=_P(S)['items']; o=[]
+    for i,r in enumerate(rows): it=I[r[0]]; o.append(_row(it,r[1],r[2],math.radians(r[3]),r[4]/max(it['box'][2:]),bool(r[5]) if len(r)>5 else False,r[6] if len(r)>6 else 1.,1.,(i*.377)%1,1.))
+    _inst(S,np.array(o,float).reshape(-1,14),z,shadow,off,blur,glint,tint,sat)

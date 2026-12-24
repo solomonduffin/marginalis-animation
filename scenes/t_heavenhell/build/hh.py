@@ -51,6 +51,9 @@ class Fig:
         if not(os.path.exists(kk) and open(kk).read()==k): post('cut',j); open(kk,'w').write(k)
         r=np.asarray(Image.open(c))[...,3].astype(np.float32)/255; ox,oy=json.load(open(c[:-4]+'.json'))['origin']; z=np.zeros((s.h+2000,s.w+2000),np.float32); y,x=oy-s.y0+1000,ox-s.x0+1000; z[y:y+r.shape[0],x:x+r.shape[1]]=r; return z[1000:1000+s.h,1000:1000+s.w]
     def patch(s,q,tag='p',mask=None): m=mask if mask is not None else s.polys(q); s.rgb=lama(s.rgb,m,s.name+tag); return s
+    def clone(s,src,dst,mask,w=None):
+        """copy pixels: two src points land on two dst points (similarity), inside mask"""
+        a,b=[np.array(s.L(p)) for p in src]; c,d=[np.array(s.L(p)) for p in dst]; u,v=b-a,d-c; k=np.hypot(*v)/np.hypot(*u); t=np.arctan2(v[1],v[0])-np.arctan2(u[1],u[0]); wx=(w or 1)*k; R=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])*k; M=np.hstack([R,(c-R@a)[:,None]]); g=cv2.warpAffine(s.rgb,M,(s.w,s.h),flags=cv2.INTER_LANCZOS4); m=cv2.warpAffine(s.m,M,(s.w,s.h)); z=cv2.GaussianBlur(mask.astype(np.float32),(0,0),1.5)[...,None]; s.rgb=s.rgb*(1-z)+np.clip(g,0,255)*z; return m*mask
     def rim(s,kind='paper',r=8,seed=1,smooth=3.,tint=None):
         """kind page: keep the page round the figure; paper: cream paper"""
         m=cv2.GaussianBlur(s.m,(0,0),1.); s.mm=m; g=(cv2.GaussianBlur(m,(0,0),smooth*2)>.5).astype(np.uint8); g=np.maximum(g,(m>.5).astype(np.uint8)); d=cv2.distanceTransform(1-g,cv2.DIST_L2,5); d=cv2.GaussianBlur(d,(0,0),smooth); q=np.random.RandomState(seed); nz=cv2.resize(q.normal(0,1,(s.h//70+2,s.w//70+2)).astype(np.float32),(s.w,s.h),interpolation=cv2.INTER_CUBIC); s.A=np.maximum(np.clip(r*(1+.2*nz)-d+.5,0,1),m)
@@ -93,6 +96,7 @@ class Fig:
             for ln in (p['ink'] or []): rgb=s.inkline(rgb,ln,p['inkw'],p['inkc'])
             b=(a>.35).astype(np.uint8); c,l,st,_=cv2.connectedComponentsWithStats(b)
             if c>2: big=1+int(st[1:,4].argmax()); a=a*(cv2.dilate((l==big).astype(np.uint8),el(3))>0)
+            b=(a>.35).astype(np.uint8); c,l,st,_=cv2.connectedComponentsWithStats(b); ok=[i for i in range(1,c) if st[i,4]>.04*st[1:,4].max()]; a=a*(cv2.dilate(np.isin(l,ok).astype(np.uint8),el(3))>0)
             s.al[n]=cv2.GaussianBlur(a,(0,0),.7); s.px[n]=rgb
         return s
     def save(s,foot,height=None,out=None,**meta):

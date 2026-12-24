@@ -35,12 +35,12 @@ def put(name,kind,rgba,base,tip):
     # bleed colour outwards so scaling never picks up vellum
     items.append(dict(name=name,kind=kind,img=c,base=(base[0]-x0,base[1]-y0),ang=math.atan2(tip[1]-base[1],tip[0]-base[0])))
 def poly(name,kind,view,pts,base,tip,sub=(),keep=1,sl=None):
-    if sl is None: sl=5 if 'pink' in name or name=='trumpet' else 11
+    if sl is None: sl=4 if 'pink' in name or name=='trumpet' else 11
     S,f,ox,oy=VW[view]; P=np.array(pts,float)*f+[ox,oy]; x0,y0=np.floor(P.min(0)).astype(int)-14; x1,y1=np.ceil(P.max(0)).astype(int)+14; x0=max(x0,0); y0=max(y0,0)
     fg,al=alpha(S,x0,y0,x1,y1,30,72); rw=src[S][y0:y1,x0:x1].astype(np.float32); bb=BG[S][y0:y1,x0:x1]; ss=cv2.GaussianBlur(rw.max(-1)-rw.min(-1),(0,0),1.)-(bb.max(-1)-bb.min(-1)); al=np.maximum(al,np.clip((ss-sl)/(sl+2),0,1)); fg=np.clip((rw-bb*(1-al[...,None]))/np.maximum(al[...,None],.3),0,255); m=np.zeros(al.shape,np.float32); cv2.fillPoly(m,[np.int32(P-[x0,y0])],1.)
     for s in sub: cv2.fillPoly(m,[np.int32(np.array(s,float)*f+[ox,oy]-[x0,y0])],0.)
     el=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)); m=cv2.dilate(m,el(5)); m=np.clip((cv2.GaussianBlur(m,(0,0),7)-.5)*5+.5,0,1)
-    hard=((al*m)>.45).astype(np.uint8); hard=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el(4)); op=cv2.morphologyEx(hard,cv2.MORPH_OPEN,el(6)); keepm=cv2.GaussianBlur(cv2.dilate(op,el(2)).astype(np.float32),(0,0),1.); inn=cv2.erode(op,el(2)).astype(np.float32); inn=cv2.GaussianBlur(inn,(0,0),.8)
+    hard=((al*m)>.45).astype(np.uint8); hard=cv2.morphologyEx(hard,cv2.MORPH_CLOSE,el(11 if 'pink' in name else 4)); op=cv2.morphologyEx(hard,cv2.MORPH_OPEN,el(6)); keepm=cv2.GaussianBlur(cv2.dilate(op,el(2)).astype(np.float32),(0,0),1.); inn=cv2.erode(op,el(2)).astype(np.float32); inn=cv2.GaussianBlur(inn,(0,0),.8)
     raw=src[S][y0:y1,x0:x1].astype(np.float32); al=np.maximum(al*m*keepm,inn); fg=fg*(1-inn[...,None])+raw*inn[...,None]; r=finish(fg,al,np.ones_like(al),keep,raw=raw)
     if r is None: print('empty',name); return
     g=lambda p:np.array(p,float)*f+[ox,oy]-[x0,y0]; put(name,kind,r,g(base),g(tip))
@@ -70,7 +70,7 @@ poly('pinkfl1','flower','z2',[(1055,160),(1240,185),(1250,245),(1195,300),(1150,
 poly('pinkfl2','flower','z2',[(860,375),(920,355),(970,360),(985,370),(1040,370),(1040,425),(1070,410),(1050,490),(1050,545),(985,550),(870,420)],(1035,378),(930,500))
 poly('goldleafB','leaf','z2',[(635,360),(720,335),(715,290),(830,360),(878,370),(868,548),(850,578),(780,500),(690,482),(640,480),(710,430),(640,370)],(850,575),(680,380))
 poly('bluelong','big','z2',[(595,680),(770,600),(745,515),(790,520),(840,590),(1010,605),(940,650),(985,700),(1030,830),(940,840),(880,870),(795,840),(800,800),(880,790),(890,680),(850,780),(810,775),(800,680),(600,705)],(605,692),(980,760))
-poly('orangehook','leaf','z2',[(612,240),(640,235),(720,270),(700,340),(640,330),(690,420),(618,395),(588,330)],(680,412),(660,250))
+poly('orangehook','leaf','z2',[(612,240),(640,235),(720,270),(700,340),(640,330),(690,420),(618,395),(588,330)],(684,412),(660,250),sub=[[(640,328),(705,330),(705,392),(676,388),(655,352)]])
 poly('blueRed','big','z2',[(1640,340),(1700,210),(1800,170),(1930,195),(1985,240),(1950,275),(1955,320),(2012,345),(1925,365),(1860,460),(1675,435),(1700,395),(1725,390),(1700,345),(1745,295),(1700,275),(1660,350)],(1650,335),(1930,330))
 poly('redblue','leaf','z2',[(90,520),(190,495),(190,570),(240,570),(290,560),(340,460),(370,410),(372,560),(330,650),(200,700),(140,790),(130,770),(170,700),(95,600)],(358,430),(130,600))
 poly('pinkleaf','leaf','z2',[(345,600),(370,540),(430,520),(430,580),(510,565),(510,610),(580,640),(560,690),(690,685),(600,735),(440,730),(360,660)],(690,694),(390,560))
@@ -180,3 +180,15 @@ def bar():
     al=np.ones((96,L),np.float32); l=cv2.GaussianBlur(a.max(-1),(0,0),1.); al[:9]=np.clip((150-l[:9])/60,0,1); jag=cv2.GaussianBlur(np.random.default_rng(2).normal(size=(1,L)).astype(np.float32),(0,0),9)[0]*5; al*=np.clip((93+jag*1.2-v[:,None]-2)/3,0,1)
     ink=np.clip((v[:,None]-84-jag)/2.5,0,1)[...,None]; o=o*(1-ink)+np.array([30,26,28.])*ink; Image.fromarray(np.dstack([o,al*255]).clip(0,255).astype(np.uint8).transpose(1,0,2).copy()).save(O+'bar.png')
 bar()
+
+# sprigs of ivy, whole, for the wind (scene 09). Each is one real spray from f. 3r
+def sprig(name,view,pts,base,tip):
+    n=len(items); poly2(name,view,pts,base,tip)
+def poly2(name,view,pts,base,tip):
+    S,f,ox,oy=VW[view]; P=np.array(pts,float)*f+[ox,oy]; x0,y0=np.floor(P.min(0)).astype(int)-4; x1,y1=np.ceil(P.max(0)).astype(int)+4; fg,al=alpha(S,x0,y0,x1,y1,60,106); m=np.zeros(al.shape,np.float32); cv2.fillPoly(m,[np.int32(P-[x0,y0])],1.); al=al*m
+    n,l,st,_=cv2.connectedComponentsWithStats((al>.4).astype(np.uint8)); k=np.isin(l,[i for i in range(1,n) if st[i,4]>500]).astype(np.uint8); al*=cv2.dilate(k,np.ones((5,5),np.uint8)); raw=src[S][y0:y1,x0:x1].astype(np.float32)
+    # keep a scissor rim of the page round it
+    rim=cv2.dilate((al>.4).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))); rim=cv2.GaussianBlur(cv2.morphologyEx(rim,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13))).astype(np.float32),(0,0),1.3); rim=np.clip((rim-.5)*2.5+.5,0,1); Image.fromarray(np.dstack([raw,rim*255]).clip(0,255).astype(np.uint8)).save(O+name+'.png'); print(name,raw.shape)
+poly2('sprig_a','n2',[(120,100),(200,90),(260,190),(380,190),(480,350),(420,480),(350,500),(230,370),(80,380),(80,300),(150,250)],(345,490),(165,120))
+poly2('sprig_b','n2',[(585,150),(690,140),(740,85),(870,130),(1000,220),(1020,330),(900,340),(1140,370),(1100,440),(780,430),(760,520),(700,460),(585,420)],(1100,400),(600,250))
+poly2('sprig_c','n2',[(1580,80),(1700,70),(1760,120),(1840,40),(1910,150),(1900,360),(1760,410),(1690,360),(1700,440),(1600,470),(1520,340),(1500,200)],(1610,455),(1750,120))

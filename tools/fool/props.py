@@ -50,7 +50,7 @@ def marotte(rig,parent=None,at=None,z=0,scale=1.,grp=None,px='',short=False):
     for n,b,dz,i in(('eyes',eb,.52,0),('brows',bb,.53,1),('mouth',mb,.51,2)):
         rig.p[px+n]=dict(img=N[n]['orig'],pivot=[(b[2]-b[0])/2*U,(b[3]-b[1])/2*U],z=z+dz,parent=px+'head',_piv=((b[0]+b[2])/2,(b[1]+b[3])/2),fx=dict(shadow=0,rim=0),faces={**N[n],**presets(N[n],i)},**k); rig.o[px+n]=b[:2]; rig.sc[px+n]=U
 def solo():
-    for nm,sh,foot,hh in(('marotte',False,(1634,3166),2262),('marotte_short',True,(1622,2060),1156)): r=Rig('assets/cut/fool/'+nm); marotte(r,short=sh); r.save(foot,hh)
+    for nm,sh,foot,hh in(('marotte',False,(1634,3166),2262),('marotte_short',True,(1622,2060),1156)): r=Rig(OUT+'/'+nm); marotte(r,short=sh); r.save(foot,hh)
 def gold(rgb,m):
     l=rgb.astype(np.float32)@np.array([.299,.587,.114],np.float32); q=np.percentile(l[m>.5],[2,97]); l=np.clip((l-q[0])/(q[1]-q[0]),0,1); d=l-cv2.GaussianBlur(l,(0,0),14); l=np.clip(l*.72+.18+d*.9,0,1)[...,None]; r=np.interp(l,[0,.3,.62,.85,1],[44,140,214,250,255]); g=np.interp(l,[0,.3,.62,.85,1],[20,84,154,212,246]); b=np.interp(l,[0,.3,.62,.85,1],[6,18,46,112,196]); return np.concatenate([r,g,b],-1).astype(np.uint8)
 def compass():
@@ -58,14 +58,14 @@ def compass():
     B=[(1400,770),(1412,838),(1455,832),(1474,900),(1522,1035),(1620,1062),(1700,1330),(1800,1668),(1842,1800),(2270,3200),(2440,3200),(2330,2760),(2290,2500),(2230,2300),(2010,1850),(1962,1688),(1905,1480),(1765,985),(1716,962),(1660,955),(1622,790),(1668,752),(1650,690),(1590,690),(1470,770)]
     bm=polym(rgb.shape,o(B)); disc=np.zeros(al.shape,np.float32); cv2.circle(disc,(1472-ox,632-oy),139,1.,-1,cv2.LINE_AA); G=gold(rgb,al); f=lama(rgb,cv2.dilate(np.maximum(bm,disc),np.ones((9,9),np.uint8)),'cmp'); GA=gold(f,al)
     arc=polym(rgb.shape,o([(1790,1672),(1960,1610),(1990,1660),(1900,1705),(1800,1752)])); neck=polym(rgb.shape,o([(1340,740),(1440,700),(1500,760),(1500,900),(1440,1045),(1330,1045),(1300,980)])); am=np.maximum(np.maximum(al*(1-np.maximum(bm,disc)),arc),neck*1.)
-    r=Rig('assets/cut/fool/compass'); r.add('legA',GA,am,(1472-ox,632-oy),z=0); r.add('legB',G,al*bm,(1472-ox,632-oy),'legA',z=1); r.add('joint',G,np.minimum(al,disc),(1472-ox,632-oy),'legA',z=2); r.save((617-ox,3155-oy),2660); whole=np.dstack([G,(al*255).astype(np.uint8)]); Image.fromarray(whole).save('assets/cut/fool/compass_flat.png'); return whole
+    r=Rig(OUT+'/compass'); r.add('legA',GA,am,(1472-ox,632-oy),z=0); r.add('legB',G,al*bm,(1472-ox,632-oy),'legA',z=1); r.add('joint',G,np.minimum(al,disc),(1472-ox,632-oy),'legA',z=2); r.save((617-ox,3155-oy),2660); whole=np.dstack([G,(al*255).astype(np.uint8)]); Image.fromarray(whole).save(OUT+'/compass_flat.png'); return whole
 def shorten(im,k): return cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
 def outfit():
-    import pickle; O='assets/cut/fool/motley'; r=json.load(open(O+'/rig.json')); pk=pickle.load(open(T+'/motley.pkl','rb')); g=Rig(O); g.o,g.sc=dict(pk['o']),dict(pk['sc']); 
+    import pickle; O=OUT+'/motley'; r=json.load(open(O+'/rig.json')); pk=pickle.load(open(T+'/motley.pkl','rb')); g=Rig(O); g.o,g.sc=dict(pk['o']),dict(pk['sc']); 
     before=set(g.p); marotte(g,'foreR',z=10,grp='marotte',px='m_')
     P=r['parts']; local={k:v for k,v in g.p.items()}
     # held compass: closed a little, gripped below the joint
-    c=np.asarray(Image.open('assets/cut/fool/compass_flat.png')); c=shorten(c,.44); Image.fromarray(c).save(O+'/h_compass.png'); g.p['h_compass']=dict(img='h_compass.png',pivot=[(1440-601)*.44,(1130-503)*.44],parent='foreR',_piv=(1612,1540),z=10,grp='compass',scale=.86,rest=0); g.o['h_compass']=(0,0); g.sc['h_compass']=1
+    c=np.asarray(Image.open(OUT+'/compass_flat.png')); c=shorten(c,.44); Image.fromarray(c).save(O+'/h_compass.png'); g.p['h_compass']=dict(img='h_compass.png',pivot=[(1440-601)*.44,(1130-503)*.44],parent='foreR',_piv=(1612,1540),z=10,grp='compass',scale=.86,rest=0); g.o['h_compass']=(0,0); g.sc['h_compass']=1
     K=card('deck_king_horns')
     # crown
     cp=[(906,404),(922,420),(944,420),(952,438),(945,462),(968,450),(1000,452),(1012,440),(1026,430),(1032,410),(1060,400),(1080,402),(1076,385),(1064,372),(1070,355),(1084,346),(1086,326),(1105,318),(1124,330),(1126,348),(1144,355),(1146,376),(1128,392),(1122,408),(1156,398),(1174,412),(1200,416),(1206,434),(1192,448),(1172,468),(1200,472),(1236,488),(1228,464),(1218,446),(1236,430),(1254,426),(1264,414),(1284,420),(1296,440),(1302,418),(1298,400),(1316,392),(1336,374),(1354,376),(1366,398),(1372,424),(1362,438),(1350,450),(1362,458),(1366,480),(1374,496),(1364,520),(1334,534),(1316,530),(1302,560),(1296,604),(1318,626),(1312,654),(1296,674),(1288,702),(1262,700),(1210,686),(1160,662),(1100,650),(1040,652),(990,670),(966,686),(952,650),(940,620),(944,596),(954,590),(950,546),(920,540),(890,540),(884,506),(898,490),(908,474),(886,462),(876,444),(888,430)]
@@ -92,7 +92,7 @@ def outfit():
     r['hides']=dict(robe=['legL','shinL','legR','shinR','hips','tasC','tasD']); P['armL']['z']=8.2; P['foreL']['z']=9
     json.dump(r,open(O+'/rig.json','w'),indent=1)
 def outline():
-    src='assets/cut/fool/motley'; O='assets/cut/fool/outline'; os.makedirs(O,exist_ok=True)
+    src=OUT+'/motley'; O=OUT+'/outline'; os.makedirs(O,exist_ok=True)
     for f in os.listdir(src):
         if f.endswith('.json'): shutil.copy(f'{src}/{f}',f'{O}/{f}'); continue
         a=np.asarray(Image.open(f'{src}/{f}').convert('RGBA')).astype(np.float32); al=a[...,3]/255; s=3 if any(k in f for k in('head','eyes','brows','mouth')) else 1; l=cv2.cvtColor(np.clip(a[...,:3],0,255).astype(np.uint8),cv2.COLOR_RGB2LAB)[...,0].astype(np.float32); loc=cv2.GaussianBlur(l*al+205*(1-al),(0,0),16*s); dk=np.clip((loc-(l*al+205*(1-al))-7)/34,0,1)

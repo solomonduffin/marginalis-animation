@@ -33,3 +33,20 @@ ACT={
 W_=[({},'calm'),(dict(torso=-3,head=7,shield=12,armR=-14,legL=16,legR=-14),'up'),(dict(torso=3,head=-7,shield=-10,armR=12,legL=-14,legR=16),'shock')]
 for n in ('lord_plain','lord_jaguar','lord_feather'): ACT[n]=W_
 ACT['nasca_dancer']=[({},'calm'),(dict(head=-9,armL=16,armR=-20,legL=14,legR=-12,tail=9,tailtip=16),'right'),(dict(torso=3,head=10,armL=-14,armR=12,legL=-12,legR=12,tail=-8,tailtip=-18),'shock')]
+
+A_=[({},'calm'),(dict(wingL=14,wingR=-14,tipL=22,tipR=-22,head=4),'left'),(dict(wingL=-10,wingR=10,tipL=-20,tipR=20,head=-4),'wide')]
+for n in ('ethiopian_green','ethiopian_halo'): ACT[n]=A_; KNEEL[n]=(dict(head=(0,0,40),wingL=-30,wingR=30,tipL=-26,tipR=26),'down')
+ACT['mask_lady']=[({},'calm'),(dict(head=9,sleeve=-16,hand=16,drum=7,footL=12,footR=-10),'left'),(dict(head=-8,sleeve=14,hand=-18,drum=-7,footL=-10,footR=12),'shock')]
+KNEEL['mask_lady']=(dict(body=(0,0,110),head=(-13,-10,50),sleeve=10,hand=-14,footL=(0,30,-110),footR=(0,-20,-110),drum=(-6,0,-40)),'down')
+ACT['tengu_toy']=[({},'calm'),(dict(body=-4,head=5,toy=9,wing=16,fan=-14,armR=-16,legR=8,footL=12),'happy'),(dict(body=4,head=-6,toy=-10,wing=-10,fan=16,armR=14,legR=-10,footL=-14),'shock')]
+KNEEL['tengu_toy']=(dict(body=(9,0,130),head=26,toy=-30,wing=-10,fan=20,armR=36,legR=(-40,-60,-60),footL=-12),'down')
+ACT['rake_dog']=[({},'calm'),(dict(body=-4,head=9,arm=-14,legL=14,legR=8),'happy'),(dict(body=5,head=-10,arm=12,legL=-14,legR=-10),'shock')]
+KNEEL['rake_dog']=(dict(body=(12,0,330),head=24,arm=16,legL=(-30,60,0),legR=(-74,0,-60)),'down')
+ACT['paracas_flyer']=[({},'calm'),(dict(torso=3,head=-6,armR=-12,armL=12,fish=14,legL=14,legR=-12),'left'),(dict(torso=-3,head=6,armR=10,armL=-10,fish=-14,legL=-12,legR=12),'shock')]
+KNEEL['paracas_flyer']=(dict(torso=(0,0,150),head=(8,0,50),armR=10,armL=-10,fish=-10,legL=(46,0,-90),legR=(-46,0,-90)),'down')
+SIZE=dict(persian_wings=.5,ethiopian_green=.7,ethiopian_halo=.62,paracas_flyer=.9)
+W3=dict(torso=(-8,0,190),head=-14,shield=(-6,0,-30),armR=18,legL=(10,-40,-170),legR=(-62,40,-120))
+for n in ('lord_plain','lord_jaguar','lord_feather'): KNEEL[n]=(W3,'down')
+KNEEL['elephant_blue']=(dict(torso=(20,0,90),head=20,trunk=14,armA=-20,armB=-20,legL=(4,0,-90),legR=(-50,0,-30),wingA=-34,wingB=-34),'down')
+KNEEL['elephant_pink']=(dict(torso=(-20,0,90),head=-20,trunk=-14,armA=20,armB=20,legL=(50,0,-30),legR=(-4,0,-90),wingA=24,wingB=38),'down')
+KNEEL['cloak_one'][0].update(body=(0,0,110)); KNEEL['red_one']=(dict(body=(-9,0,60),head=(-7,0,16),legF=(26,0,-56),legB=(-10,0,-46),tail=-24),'down')

@@ -16,18 +16,18 @@ def page():
     m=cv2.resize(G(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),2.),(PW,PH)); pores=(a/m); r=r*pores**-.25; r=1+(r-1)*np.where(r<1,.50,.62)
     mid=cv2.resize(G(cv2.resize(r,None,fx=.125,fy=.125,interpolation=cv2.INTER_AREA),9),(PW,PH)); r=r/mid**.72; r=r.mean(-1,keepdims=True)*.75+r*.25
     b=rd('vellum_ljs225_endleaf')[430:5420,560:3780]; b=cv2.rotate(b,cv2.ROTATE_90_CLOCKWISE).astype(np.float32); b=cv2.resize(b,(PW//4,PH//4),interpolation=cv2.INTER_AREA); b=G(b,5); b=b/np.median(b,axis=(0,1)); b=cv2.resize(b,(PW,PH),interpolation=cv2.INTER_CUBIC)
-    col=np.array([240,226,195.],np.float32); im=col*r*(1+(b-1)*.34)
+    col=np.array([252,220,184.],np.float32); im=col*r*(1+(b-1)*.34)
     # hair follicles in patches, as on the hair side of a real skin
-    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**(w*.30)
+    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**(w*0)
     # toning towards the edges, where thumbs have been
     yy,xx=np.mgrid[0:PH,0:PW].astype(np.float32); d=np.minimum(np.minimum(xx,PW-1-xx),np.minimum(yy,PH-1-yy)); n1=noise(PH,PW,90,7); n2=noise(PH,PW,18,8); e=np.exp(-np.maximum(d+n1*34,0)/150.)*.16+np.exp(-np.maximum(d+n2*7+n1*8,0)/26.)*.22; im*=1-e[...,None]*np.array([.60,.78,1.08],np.float32)
     # faint ruling: a frame for the picture and its lines, brown lead, almost gone; pricked at the edge
     U=1.25; cx,cy=PW/2,(540+540)*U; L=np.zeros((PH,PW),np.float32)
     def line(x0,y0,x1,y1,k):
         q=np.zeros((PH,PW),np.uint8); cv2.line(q,(int(x0*16),int(y0*16)),(int(x1*16),int(y1*16)),255,2,cv2.LINE_AA,4); np.maximum(L,q/255.*k,out=L)
-    for x in(-960,960,-1008,1008): line(cx+x*U,0,cx+x*U+4,PH,.9)
-    for y in(-540,540,-588,588): line(0,cy+y*U,PW,cy+y*U+3,.9)
-    for i in range(1,18): y=-540+i*60; line(cx-960*U,cy+y*U,cx+960*U,cy+y*U+2,.42)
+    for x in(-960,960,-1008,1008): line(cx+x*U,0,cx+x*U+4,PH,.55)
+    for y in(-540,540,-588,588): line(0,cy+y*U,PW,cy+y*U+3,.55)
+    for i in range(1,18): y=-540+i*60; line(cx-960*U,cy+y*U,cx+960*U,cy+y*U+2,.17)
     L*=np.clip(.55+.38*noise(PH,PW,9,11)+.25*noise(PH,PW,120,12),0,1); im*=1-L[...,None]*np.array([.13,.22,.27],np.float32)
     al=np.clip((d-7-2.2*n1-1.1*n2)/2.,0,1); lip=np.exp(-np.maximum(d-10-2.2*n1,0)/3.)*.10; im*=1+lip[...,None]
     im=im.clip(0,255); print('page mean',im.mean((0,1))); Image.fromarray(np.dstack([im,al*255]).astype(np.uint8)).save(O+'vellum.png'); s=im[600:1624,900:1924].astype(np.uint8); Image.fromarray(s).save(O+'patch.png')
@@ -40,7 +40,7 @@ def unwrap(a,c,closed,sig,inn=44,out=112,flip=1):
     v=np.arange(-inn,out); M=(q[:,None]+N[:,None]*v[None,:,None]).astype(np.float32); o=cv2.remap(a,M[...,0],M[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT); return o       # rows run along the edge, columns from inside the hole to the skin
 def strip(name,o,inn=44,out=112):
     g=G(o.max(-1),.8); al=np.clip((g-46)/40,0,1); v=np.arange(-inn,out); ref=np.median(o[:,inn+45:inn+100][al[:,inn+45:inn+100]>.9],axis=0) if len(o) else 200; loc=G(o*(al>.9)[...,None],30)/np.maximum(G((al>.9).astype(np.float32),30)[...,None],.05); loc=np.where(loc<60,ref,loc)
-    r=o/np.maximum(loc,40); r=r*.8+.2*r.mean(-1,keepdims=True); r=np.where(al[...,None]>.35,r,np.maximum(r,.62)); col=np.array([236,224,196.])*r.clip(.25,1.22); fade=np.clip((out-6-v)/60.,0,1); fade=fade*fade*(3-2*fade); al=al*fade[None]
+    r=o/np.maximum(loc,40); r=r*.8+.2*r.mean(-1,keepdims=True); away=np.clip((v-10)/26.,0,1)[None,:,None]; r=np.where(r>1,1+(r-1)*(1-.80*away),1+(r-1)*(1-.45*away)); solid=cv2.erode((al>.9).astype(np.uint8),np.ones((5,5),np.uint8))[...,None]; r=np.where(solid>0,r,np.maximum(r,.90)); dist=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5)[...,None]; r=r*(1+.09*np.exp(-dist/3.5)-.10*np.exp(-((dist-13)/9.)**2)); al=np.clip((al-.30)/.55,0,1); col=np.array([250,219,184.])*r.clip(.25,1.16); fade=np.clip((out-6-v)/60.,0,1); fade=fade*fade*(3-2*fade); al=al*fade[None]
     return np.dstack([col,al*255]).clip(0,255).astype(np.uint8)
 def edges():
     a=rd('torn_L34_1r'); H,W=a.shape[:2]; sub=a[3000:6400,900:4000]; g=G(sub.max(-1).astype(np.float32),1.5); m=(g<50).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(m); big=1+st[1:,4].argmax(); m=(l==big).astype(np.uint8)
@@ -61,6 +61,12 @@ def silk():
     tw=np.arange(len(o))[:,None]*.20+x[None]*2.6; twist=.5+.5*np.sin(tw); round_=np.sqrt(np.clip(1-(x/.72)**2,0,1))[None]; hl=np.exp(-((x+.22)/.16)**2)[None]
     L=(.42+.62*round_)*(l**.9)*(.86+.20*twist); col=np.stack([214*L,52*L**1.25,38*L**1.3],-1); col+=(hl*(.35+.65*twist))[...,None]*np.array([40,72,58.]); dark=np.clip((np.abs(x)-.54)/.14,0,1)[None,:,None]; col=col*(1-dark*.62)+np.array([74,16,18.])*dark*.62
     al=body*np.clip(1.05+.0*l,0,1); jag=noise(len(o),48,3.5,3)*.035; al=np.clip((.70+jag-np.abs(x)[None])/.09,0,1); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)).save(O+'silk.png'); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)[:900].transpose(1,0,2).copy()).save('out/frames/_page/silk.png')
+def flaps():
+    """little tongues of torn skin for the curls round a hole, and one real needle prick"""
+    p=np.asarray(Image.open(O+'patch.png')).astype(np.float32); y,x=np.mgrid[0:256,0:256].astype(np.float32)/255.
+    for i in range(4):
+        r=np.random.default_rng(20+i); w=.47*(1-y**r.uniform(1.4,2.4)*r.uniform(.80,.98)); c=.5+(r.uniform(-.22,.22))*y**1.5; e=w-np.abs(x-c)+noise(256,256,16,40+i)*.030*np.minimum(1,y*3)+noise(256,256,5,50+i)*.012*np.minimum(1,y*3); e=np.minimum(e,(1.0-y)*1.2-.03+noise(256,256,9,60+i)*.03); al=np.clip(e/.012,0,1); al[:4]=al[4]; q=p[i*250:i*250+256,i*200:i*200+256]; q=q*(1+.10*np.exp(-np.maximum(e,0)/.018))[...,None]*(1-.05*y[...,None]); Image.fromarray(np.dstack([q,al*255]).clip(0,255).astype(np.uint8)).save(O+f'flap{i}.png'); sa=np.zeros((256,256),np.float32); sa[:]=al; sa=cv2.copyMakeBorder(sa,40,40,40,40,cv2.BORDER_CONSTANT,value=0); sa[:40]=sa[40]; sa=G(sa,13)[40:-40,40:-40]; Image.fromarray(np.dstack([np.zeros((256,256,3)),sa*255]).astype(np.uint8)).save(O+f'flapsh{i}.png')
+    a=rd('hole_zhl_27r')[5450:6450,3400:4300].astype(np.float32); g=G(a.max(-1),1.); m=(g[150:560,560:680]<70).astype(np.uint8); n,l,st,ce=cv2.connectedComponentsWithStats(m); b=[i for i in range(1,n) if 30<st[i,4]<900]; b=max(b,key=lambda i:st[i,4]); cx,cy=ce[b]+[560,150]; print('prick',cx+3400,cy+5450,st[b]); R=30; q=a[int(cy)-R:int(cy)+R,int(cx)-R:int(cx)+R]; q=q/np.median(q.reshape(-1,3),0)*np.array([248,218,186.]); q=cv2.resize(q,(120,120),interpolation=cv2.INTER_CUBIC); yy,xx=np.mgrid[0:120,0:120]; d=np.hypot(yy-60,xx-60)/60.; Image.fromarray(np.dstack([q,np.clip((.92-d)/.45,0,1)*255]).clip(0,255).astype(np.uint8)).save(O+'prick.png')
 if __name__=='__main__':
     import sys
-    for f in (sys.argv[1:] or ['page','edges','silk']): globals()[f]()
+    for f in (sys.argv[1:] or ['page','edges','silk','flaps']): globals()[f]()
