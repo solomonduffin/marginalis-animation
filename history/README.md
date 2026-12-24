@@ -376,6 +376,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s02/2043_s02_r2_13.25.jpg)
 
+**20:43  s08.** s08: the leaf climbs, the daisy stays white
+
+![](s08/2043_s08_9.40.jpg)
+
 **20:44  s14.** s14: preview version 2
 
 [watch the clip](s14/2044_preview.mp4)
@@ -435,3 +439,11 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:48  s05.** s05: preview version 1
 
 [watch the clip](s05/2048_preview.mp4)
+
+**20:49  s12.** s12: preview version 1
+
+[watch the clip](s12/2049_preview.mp4)
+
+**20:49  s08.** s08: first full version. The city wakes, the colossus passes, the poet turns to gold
+
+[watch the clip](s08/2049_s08.mp4)

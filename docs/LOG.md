@@ -57,3 +57,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:28** Scene 02 has a full 19 s preview. Director's note: the Fool's entrance must be clean, against open sky, and closer. Scenes 02 04 13 14 17 now have full previews.
 
 **20:49** Profiled two real previews: my engine re-sent 26 unchanged settings for every paper cut-out. Now only changes are sent and the matrix sums use plain arithmetic: 0 pixel difference on 4 scenes, 25 to 45 percent faster. Previews render every second frame unless --smooth. Finals unchanged.
+
+**20:50** Watched first previews of 09 (the ritual and the tear) and 16 (the Geometer): both already carry the film. Draft film rebuilt: 12 of 19 scenes are real pictures.

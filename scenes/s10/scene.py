@@ -76,10 +76,10 @@ def lip(S,t):
     for be,i,x,y,h,ro,rate,t0 in kn[::-1]:
         if not be: it.append((S.snail_knight,x,y,h,dict(flip=True,rot=ro,pose=dm.charge(p-t0,rate),face='angry',seed=20+i)))
     rb=(S.rabbit,r[1],r[2],r[3],dict(pose=r[4],face=r[5],rot=r[6],seed=3)); L=S.project(-110,-330)
-    if not r[0]: it=[rb]+it if p<3.6 and False else it+[rb]
+    if not r[0]: it=it+[rb]
     dusk(S,.42)
-    for a in it: wave(S,p,[a],L,rm,.46,hm=S.hm)
     if t>.5: gust(S,t,(-110,-330),11,420,1250,86,(5,175),2.6,3)
+    for a in it: wave(S,p,[a],L,rm,.46,hm=S.hm)
     S.post.update(fade=1-smooth(prog(t,0.,.55)),fcol=VIO,vig=.38,vcol=(.22,.16,.36),bloom=.42,paper=.22,sat=1.06)
 def lens(S,t):
     """now and then something enormous crosses close to the lens; the cuts hide behind it"""

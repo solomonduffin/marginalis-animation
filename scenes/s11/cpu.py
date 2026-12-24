@@ -73,4 +73,7 @@ def main(ts,name='cpu',c=3,w=720):
 if __name__=='__main__':
     t0=time.time(); a=sys.argv[1:]; n='cpu'
     if a[0].startswith('-n'): n=a[0][2:]; a=a[1:]
-    if a[0]=='strip': st=float(a[3]) if len(a)>3 else .1
+    if a[0]=='strip': st=float(a[3]) if len(a)>3 else .125; a=[float(a[1])+i*st for i in range(int(a[2]))]; main(a,n,4,540)
+    elif a[0]=='one': K=1.; main(a[1:],n,1,1600)
+    else: main(a,n)
+    print(f'{time.time()-t0:.1f}s')

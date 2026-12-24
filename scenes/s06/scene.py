@@ -311,28 +311,30 @@ def close(S,t):
         if p>=a: bend=b
     sway=0 if p>=16.7 or g<1 else .07*sin((p-16.1)*7); snap=p>=17.5; LEN=620
     fb=min(1,g*1.5); ground(S,8,FB+2,430*fb,36,.55)
-    head=lambda x,y,r,k=1.,sy=1.:S.sprite(C+'poppy_head.png',x,y,h=292*k,rot=r,sy=sy,anchor=(.47,.5),shadow=.45,shadow_blur=16,shadow_off=(14,16),bright=1.06)
+    head=lambda x,y,r,k=1.,sy=1.:S.sprite(C+'poppy_head2.png',x,y,h=292*k,rot=r,sy=sy,anchor=(.47,.5),shadow=.45,shadow_blur=16,shadow_off=(14,16),bright=1.06)
     W=22; HK=112     # stem width; distance from the stem's end to the heart of the flower
-    leaf=lambda Pt,a,k:S.sprite(C+'poppy_leaf.png',Pt[0]+4,Pt[1],scale=1.25*k,rot=math.degrees(a)-6,anchor=(.03,.98),shadow=.3,shadow_blur=8,shadow_off=(8,9))
+    leaf=lambda Pt,a,k:S.sprite(C+'leaf2.png',Pt[0]+3,Pt[1],scale=.46*k,rot=math.degrees(a)-6,anchor=(.09,.97),shadow=.3,shadow_blur=8,shadow_off=(8,9))
     top=lambda Pt,a,k=1.,sy=1.:head(Pt[0]+HK*.55*k*math.sin(a),Pt[1]-HK*.55*k*math.cos(a),math.degrees(a),k,sy)
     fool=lambda:None; hand=None; i=int(round((p-16.125)*8)); HS_=1.75
     if p>=16.125:       # the Fool, very large
         off=[1150,740,300,-30,12][i] if i<5 else 0; hh=4300; fc=pick(p,[(0,'curious'),(16.625,'concentrate'),(17.375,'delight'),(17.75,'stare')]); sw={'eyes':'left'} if fc in('curious','stare') else {'eyes':'gold'} if fc=='delight' else None
         pose=dict(head=[14,12,8,-3,1][min(i,4)]+(3 if 16.625<=p<17.4 else 0)-(5 if 17.375<=p<17.5 else 0)+(4 if p>=17.75 else 0),torso=-6,crest=-14 if p<17.375 else 12 if p<17.75 else -16,earL=6*(i<5)-(10 if p>=17.75 else 0),earR=10 if p>=17.75 else 0,armR=-30,armL=-20,tasL=4*sin(p*3)*(p<17.5),tasR=3*sin(p*3+1)*(p<17.5))
         ox,oy=lens(S.fool,'head',573,900,650+off,-70-off*.16,hh,pose=dict(torso=-6),rot=-8,jitter=0); S.fool.draw(ox,oy,hh,t=t,pose=pose,rot=-8,jitter=0 if p>=17.375 else .5,face=fc,swap=sw,show=('crown',),hide=('armL','foreL','tasA'),shadow=.6,shadow_blur=60,shadow_off=(-46,40),tint=(.95,.88,.82),parts_fx={'eyes':dict(emit=.15)})
-    def hold(px,py,a=90,dx=0): S.sprite_m(C+'arm.png',mat(px+dx,py,a,-HS_,HS_,338,402),shadow=.45,shadow_blur=18,shadow_off=(-10,18),tint=(1.0,.94,.88),bright=1.05)
+    def hold(px,py,a=90,dx=0,front=False): S.sprite_m(C+('fingers.png' if front else 'arm.png'),mat(px+dx,py,a,-HS_,HS_,338,414),shadow=.3 if front else .45,shadow_blur=6 if front else 18,shadow_off=(-3,4) if front else (-10,18),tint=(1.0,.94,.88),bright=1.05)
     if g>0:
         if not snap:
-            P,th=stem(LEN*g,bend+sway); drawstem(S,P,th,W*(.6+.4*g)); k=(.30+.70*clamp((g-.35)/.65)) if g<1 else 1.
+            P,th=stem(LEN*g,bend+sway); G_=P[-5]; ha=(G_[0],G_[1],90-(6 if p in(16.875,17.125) else 0),{0:900,1:420}.get(int(round((p-16.375)*8)),0))
+            if p>=16.375: hold(*ha)
+            drawstem(S,P,th,W*(.6+.4*g)); k=(.30+.70*clamp((g-.35)/.65)) if g<1 else 1.
             if g>.6: leaf(P[8],th[8],g)
-            top(P[-1],th[-1],k,.8 if g<.7 else 1.); G_=P[-5]; S.sprite(C+'poppy_foot.png',4,FB+16,scale=.46*fb,sy=.5+.5*fb,anchor=(.462,.965),shadow=.4,shadow_blur=10,shadow_off=(8,8))
-            if p>=16.375: hold(G_[0],G_[1],90-(6 if p in(16.875,17.125) else 0),{0:900,1:420}.get(int(round((p-16.375)*8)),0))
+            top(P[-1],th[-1],k,.8 if g<.7 else 1.); S.sprite(C+'poppy_foot.png',4,FB+16,scale=.46*fb,sy=.5+.5*fb,anchor=(.462,.965),shadow=.4,shadow_blur=10,shadow_off=(8,8))
+            if p>=16.375: hold(*ha,front=True)
         else:
             i=int(round((p-17.5)*8)); P,th=stem(LEN,0.); m=12; drawstem(S,P[:m],th[:m],W,1-(m/26),1.); leaf(P[8],th[8],1.); bx,by=P[m-1]
             S.draw2d(lambda c:[c.drawPath(skia.Path.Polygon([skia.Point(a*22-13,2),skia.Point(a*22-7+e,-h_),skia.Point(a*22-1,2)],True),skia.Paint(AntiAlias=True,Color=q)) for a,e,h_,q in((0,2,20,0xFFA9AE62),(.45,-3,30,0xFF7F8A45),(.8,4,15,0xFFC6C98A))],key='frayed',w=80,h=80,x=bx,y=by+7)
-            jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.12,.5,1.0,1.75,2.15,2.0,2.05][min(i,7)]; n=12; s_=np.linspace(0,1,n); tr=a+lp*np.clip((s_-.45)/.55,0,1)**1.3; tr=a-lp*np.clip((s_-.45)/.55,0,1)**1.3; L_=LEN*(26-m)/25; d=L_/(n-1); x0,y0=bx+jx,by+jy
-            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); drawstem(S,R_,tr,W,0.,1-(m/26)); top(R_[-1],tr[-1])
-            S.sprite(C+'poppy_foot.png',4,FB+16,scale=.46,anchor=(.462,.965),shadow=.4,shadow_blur=10,shadow_off=(8,8)); hold(R_[4][0],R_[4][1],90+math.degrees(a)*.5)
+            jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.10,.4,1.0,1.9,2.75,2.5,2.62][min(i,7)]; n=12; s_=np.linspace(0,1,n); tr=a+lp*np.clip((s_-.45)/.55,0,1)**1.3; tr=a-lp*np.clip((s_-.42)/.45,0,1)**1.2; L_=LEN*(26-m)/25; d=L_/(n-1); x0,y0=bx+jx,by+jy
+            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=(R_[4][0],R_[4][1],90+math.degrees(a)*.5); hold(*ha); drawstem(S,R_,tr,W,0.,1-(m/26)); top(R_[-1],tr[-1])
+            S.sprite(C+'poppy_foot.png',4,FB+16,scale=.46,anchor=(.462,.965),shadow=.4,shadow_blur=10,shadow_off=(8,8)); hold(*ha,front=True)
             for j,(t0,x_,y_) in enumerate(((17.5,-150,FB+44),(17.75,-300,FB+16),(18.25,-60,FB+66))):     # petals, one after the other
                 v=p-t0
                 if v<0: continue

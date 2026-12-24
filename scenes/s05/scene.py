@@ -267,6 +267,7 @@ def bearers(S,t):
     p=step(t)
     if t<11.2: return
     q=[]; kn=clamp((p-11.875)/.375)
+    if kn<=0: return
     for k,(P_,X,f,s) in enumerate(((S.cp,CX-143,False,21),(S.co,CX+123,True,22))):
         ground(S,X,BY-2,230,22,.42*kn); M=P_.draw(X,BY+330*(1-kn)**2,BH,t=t,pose=bearer_pose(t,k),face='happy' if 12.6<p<15.1 else 'calm',hide=('crown',),flip=f,seed=s,**SH); q.append(P_.point(M,'crown',P_.parts['crown']['pivot'][0],P_.parts['crown']['pivot'][1]))
     S.hands=((q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2)

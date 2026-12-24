@@ -74,7 +74,7 @@ def storey(i,holes,openings,courses=10,warm=(1,1,1),crown=False):
         A=np.zeros((h,w),np.float32); D=(blur(base.mean(-1),.8)<.21).astype(np.uint8); n,lab,st,ce=cv2.connectedComponentsWithStats(D)
         for (im,poly_),x,y,ww,sq,fl in openings:
             if abs(x)>350: continue
-            hh=im.shape[0]*ww/im.shape[1]; box=(np.abs(X-x)<ww/2+75)&(Y>y-30)&(Y<min(Hh,y+hh+330)); A[box]=1
+            hh=im.shape[0]*ww/im.shape[1]; box=(np.abs(X-x)<ww/2+75+(130 if i==1 else 0))&(Y>y-30)&(Y<min(Hh,y+hh+330)); A[box]=1
             for l in range(1,n):
                 if st[l,4]>2500 and abs(ce[l][0]/K-W2/2-x)<ww/2 and y<ce[l][1]/K<y+hh: m=cv2.morphologyEx((lab==l).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((15,15),np.uint8)); A=A*(1-blur(m.astype(np.float32),.9)); print('opening',i,x,(st[l][:4]/K-np.array([W2/2,0,0,0])).round())
         wr(f'{PL}hole{i}.png',base,A*a)

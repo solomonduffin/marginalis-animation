@@ -65,3 +65,4 @@
 {"at": "20:45:45", "label": "s05 loaves", "wait": 0.0, "run": 1.3}
 {"at": "20:46:06", "label": "s05 loaves", "wait": 0.0, "run": 2.8}
 {"at": "20:48:55", "label": "s07 walls+banks", "wait": 0.0, "run": 37.1}
+{"at": "20:49:15", "label": "s03 bake", "wait": 0.0, "run": 4.7}

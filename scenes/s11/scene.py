@@ -43,7 +43,7 @@ def back(S,t):
     babel(S,t)
 def babel(S,t):
     """the Fool's tower, very far off, and the tear still open over it"""
-    d=dusk(t); x,y,w=-262,60,104; f=dict(flat=.42+.50*d,flatcol=(lerp(.42,.20,d),lerp(.56,.045,d),lerp(.74,.08,d))); p=step(t); kk=1-.45*d; yt=y-w*1505/509; k=(1+.9*prog(p,13.25,13.5)*(1-prog(p,14.,14.3)))*kk*(.62+.22*sin(p*7.3)+.16*sin(p*13.1))
+    d=dusk(t); x,y,w=-262,60,104; f=dict(flat=.42+.50*d,flatcol=(lerp(.42,.20,d),lerp(.56,.045,d),lerp(.74,.08,d))); p=step(t); kk=(1-.45*d)*(1-.92*ramp(t,4.5,4.9)*(1-ramp(t,8.1,8.5))); yt=y-w*1505/509; k=(1+.9*prog(p,13.25,13.5)*(1-prog(p,14.,14.3)))*kk*(.62+.22*sin(p*7.3)+.16*sin(p*13.1))
     S.points([[x+6,yt+34]],[[250,250]],(.62,.42,1.,.42*k),z=2600,blend='add'); S.sprite(C+'babel.png',x,y,w=w,anchor=(.5,1),z=2600,**f)
     S.fool.draw(x+18,yt+62,54,t=t,z=2600,flip=True,seed=2,flat=.25+.65*d,flatcol=f['flatcol']); S.points([[x+6,yt-4],[x+6,yt-4]],[[70,96],[16,60]],[(.75,.5,1.2,.7*k),(1.5,1.3,1.7,k)],z=2600,blend='add')
 def sunrise(S,t):
@@ -54,7 +54,7 @@ def sunrise(S,t):
     S.sprite(P+'sun.png',x,y,w=456,rot=-300*(1-e),screen=True,emit=.10)
 def ground(S,t):
     d=dusk(t); ys=np.linspace(212,820,9); q=np.array([[S.project(x,y,gz(y)) for x in np.linspace(-1720,1720,9)] for y in ys]); tn=tuple(lerp(a,b,d) for a,b in((1.,.86),(1.,.24),(1.,.15))); xx=np.linspace(-1,1,9)[None]*1.8; yy=np.linspace(0,1,9)[:,None]
-    S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/.62)**2),0,1)*(1-.45*yy)))
+    S.mesh(P+'ground.png',q,screen=True,tint=tn,shade=1-d*(1-np.clip(.22+.95*np.exp(-(xx/1.0)**2),0,1)*(1-.45*yy)))
 def plate(S,n,x0,y0,k,z,t,near,**fx): S.sprite(P+n+'.png',x0,y0,scale=1/k,anchor=(0,0),z=z,**{**FX(t,near),**fx})
 def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.70,shadow=0)
 JX,JY,JW=-555,-200,250
@@ -188,4 +188,12 @@ def marotte(S,t):
     contact(S,x,g+2,74*(1-.4*j),15,.5,z=z); S.mar.draw(x,g-62*j,272,t=t,squash=sq,face=face,flip=look,pose=dict(root=(lean,0,0),head=lean*.9,crest=-14*j+6,earL=16*j-5-(8 if look else 0),earR=-16*j+5,thread=12*sin(p*7)),z=z,seed=9,**FX(t,1.,shadow=.42,shadow_blur=9,shadow_off=(5,8)))
 # ------------------------------------------------ near things
 def near(S,t):
-    d=dusk(t); f=dict(flat=.12+.85*d,flatcol=(.045,.02,.035))
+    d=dusk(t); f=dict(flat=.12+.85*d,flatcol=(.045,.02,.035)); S.sprite('assets/plates/s02/near_grass.png',-560,706,w=2300,anchor=(.5,1),z=-230,**f); S.sprite('assets/plates/s02/near_grass.png',990,710,w=2100,anchor=(.5,1),flip=True,z=-230,**f)
+    u=ramp(t,11.9,13.2)
+    if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-655-160*(1-u),w=620,anchor=(.05,0),flip=True,rot=1.5+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
+def shell(S,t):
+    if t>2.4: return
+    u=prog(t,.30,1.95); e=u*u*(3-2*u)*.5+.5*u**1.6; dm.shell_fill(S,3600,x=-3150*e,y=26*sin(e*9)*e,rot=-7*e,screen=True,shadow=.55 if t>.2 else 0,shadow_blur=40,shadow_off=(34,20))
+def draw(S,t):
+    S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(t,.4,1.6); d=dusk(t); S.post.update(vig=.34*v,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+    back(S,t); middle(S,t); castle(S,t); town(S,t); eyes(S,t); ground(S,t); missiles(S,t); sitting(S,t); hunt(S,t); near(S,t); marotte(S,t); spot(S,t); shell(S,t)

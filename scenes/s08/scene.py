@@ -46,14 +46,14 @@ def effigy(S,x,y,h,t,p,z=0,dim=1.,litter=True):
     wv=pick((p*.75)%1*4,[(0,0),(1,.5),(2,1.),(3,.5)]); pose=dict(armL=96+34*wv,foreL=22,armR=-84-30*(1-wv),foreR=-34,h_compass=62,torso=sway*.6,head=-7+5*wv,crest=-10*wv+4,legL=9,legR=-12)
     # the poles behind
     for q in(-1,1): line(S,S.beam,(x+q*60*s,y+8*s),(x+q*36*s,y-430*s),13*s,z=z,tint=(.42*dim,.26*dim,.16*dim))
-    k=dict(z=z,shadow=.45,shadow_off=(7*s,10*s),shadow_blur=12*s,rim=.35); M=S.fool.draw(x,y-92*s,h,t=t,pose=pose,face='power',show=('crown','compass','robe'),rot=sway*.5,seed=8,jitter=.6,flip=False,parts_fx={'eyes':dict(gild=0,emit=1.6,bright=1.,contrast=1.),'head':dict(contrast=1.9,bright=.70),'mouth':dict(contrast=1.6,bright=.6),'brows':dict(contrast=1.6,bright=.5)},**{**k,**g})
+    k=dict(z=z,shadow=.45,shadow_off=(7*s,10*s),shadow_blur=12*s,rim=.35); M=S.fool.draw(x,y-92*s,h,t=t,pose=pose,face='power',show=('crown','compass','robe'),rot=sway*.5,seed=8,jitter=.6,flip=False,parts_fx={'eyes':dict(gild=0,emit=.7,bright=1.,contrast=1.,tint=(1.,.80,.40)),'head':dict(gild=.45,contrast=1.7,bright=.72,sat=0.,tint=(1.10*dim,.74*dim,.30*dim)),**{n:dict(gild=0,contrast=1.5,bright=.55,sat=0.,tint=(.9*dim,.52*dim,.18*dim)) for n in('mouth','brows')}},**{**k,**g})
     pt=lambda n,a: S.fool.point(M,n,*a)
     for n,r in(('armL',21),('foreL',17),('armR',21),('foreR',17),('head',0)):
         if r: X,Y=pt(n,S.fool.parts[n]['pivot']); S.sprite(S.pin,X,Y,w=r*2*s*1.05,rot=beat*0+37*len(n)+(sway*3),z=z,shadow=.4,shadow_off=(2*s,4*s),shadow_blur=4*s,tint=(dim,dim,dim))
     hl=pt('foreL',(150,400)); hr=pt('foreR',(172,184)); 
     for (hx,hy),sx in((hl,-1),(hr,1)): b=(x+sx*(330+10*wv)*s,y+92*s); line(S,S.beam,b,(hx+sx*3*s,hy+6*s),9*s,z=z,tint=(.62*dim,.40*dim,.24*dim),shadow=.3,shadow_off=(4*s,6*s),shadow_blur=6*s); line(S,S.rope,(x+sx*205*s,y-74*s),(hx,hy),6*s,z=z,tint=(dim*1.25,dim*1.1,dim*.85))
     for sx in(-1,1): X,Y=pt('head',(573,1000)); line(S,S.rope,(X,Y),(x+sx*212*s,y-78*s),5*s,z=z,tint=(dim*1.2,dim*1.05,dim*.8))
-    for sx in(-1,1): dot(S,*pt('eyes',(337+sx*165,172)),26*s,26*s,(1.,.66,.22),.8*dim,z=z,blend='add')
+    for sx in(-1,1): dot(S,*pt('eyes',(337+sx*165,172)),22*s,22*s,(1.,.60,.18),.45*dim,z=z,blend='add')
     # the litter: a red and gold cloth on two beams
     line(S,S.beam,(x-520*s,y+4*s),(x+520*s,y+4*s),22*s,z=z,tint=(.55*dim,.34*dim,.2*dim)); S.sprite(S.cope,x,y-44*s,scale=1,sx=456*s/(.46*1960),sy=92*s/(.21*882),z=z,crop=(.20,.395,.66,.605),anchor=(.43,.5),shadow=.45,tint=(dim*1.1,dim,dim)); 
     for q in(-1,1): S.sprite(S.beam,x,y+q*0-86*s if q<0 else y-4*s,scale=1,sx=476*s/928,sy=15*s/74,z=z,gild=1.,bright=1.2,shadow=.3,tint=(dim,dim,dim))
@@ -69,7 +69,7 @@ def A(S,t):
     hx=XC-1730*SC
     S.sprite(S.skyt,-60,-320,w=3300,z=5000)
     dot(S,250,-150,2300,900,(.95,.30,.06),.20,z=4000,blend='add')
-    S.sprite(S.city,XC,YC,scale=SC/.8,anchor=(.5,0),z=ZC)
+    S.sprite(S.city,XC,YC,scale=SC/.8,anchor=(.5,0),z=ZC,bright=1.14)
     E=S.T_*SC; E=np.stack([E[:,0]+hx,E[:,1]+YC,E[:,2]],1); f0=1600/(1600+ZC); n=len(E); idx=np.arange(n); u=np.array([rnd('o',i) for i in idx]); first=int(np.argmin(np.hypot(S.T_[:,0]-893/.52,S.T_[:,1]-500/.52))); dist=np.hypot(E[:,0]-E[first,0],E[:,1]-E[first,1]); wake=1.56+dist/1900*.6+u*.12; wake[first]=1.25
     op=p>=wake; bl=np.array([rnd('b',i,math.floor(p*8))<.010 for i in idx]); op&=~(bl&(p>2.75)); e=ex(p); tgt=(e-20,-250); L=toward((HX,HY-60)); R=toward(tgt)
     look=L if p<2.5 else mixlook(L,R,1.22) if p<2.62 else R
@@ -79,7 +79,7 @@ def A(S,t):
     veil(S,60,430,(.035,.012,.018),.93,z=300); dot(S,120,330,2400,460,(.55,.12,.03),.16,z=200,blend='add')
     # the rampart, the people, the colossus
     S.sprite(S.wall,0,372,w=2900,anchor=(.5,0),sy=.10,bright=.85); S.sprite(S.wall,0,414,w=2900,anchor=(.5,0),bright=.62); S.sprite(S.sq,0,415,scale=1,sx=2900/8,sy=.6,tint=(.75,.42,.18),opacity=.8)
-    WE=np.array([[-330,478,62],[-60,482,54],[230,478,66],[505,481,54],[790,478,64]],float); eyes(S,WE,look,op[:5],tint=(.86,.72,.6))
+    WE=np.array([[-330,478,62],[-60,482,54],[230,478,66],[505,481,54],[790,478,64]],float); eyes(S,WE,look,np.array([p>=1.75+.125*abs(i-1) for i in range(5)]),tint=(.86,.72,.6))
     back=[(e+o,398,220,'march','order',True,.0,dict(who=S.names[(i*5+2)%9],id=i,rate=1.)) for i,o in enumerate(range(-560,1500,118))]; frnt=[(e+o,412,238,'march','order',True,.0,dict(who=S.names[(i*4+1)%9],id=50+i)) for i,o in enumerate(range(-420,1500,126)) if not -90<o<70]
     vis=lambda r:[q for q in r if -1100<q[0]<1150]
     for x,y,*_ in vis(back)+vis(frnt): dot(S,x+6,y+2,150,20,(.02,.008,.01),.75)
@@ -94,7 +94,7 @@ def A(S,t):
     if t<.80:
         o=1-smooth(prog(t,.34,.78)); S.sprite(S.streak,S.cam[0],0,scale=1.,sy=1.3,screen=True,opacity=o,bright=.95,anchor=(.5,.5-.0)) if 0 else S.sprite(S.streak,0,-((t*2600)%900)+300,w=1940,sy=1.35,screen=True,opacity=o)
     marotte(S,t,p,cy,zm)
-    S.post.update(vig=.5,vcol=(.30,.16,.18),bloom=.5,sat=1.04)
+    S.post.update(vig=.44,vcol=(.32,.17,.18),bloom=.5,sat=1.03,expo=1.06)
 def poetA(S,t,p,e):
     """he marches with the others until he sees a daisy between the stones"""
     stop=38.; x=e-250; mv=max(x,stop); fx=stop-74

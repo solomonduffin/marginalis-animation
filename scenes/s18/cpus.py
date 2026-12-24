@@ -9,7 +9,7 @@ X=pagecast._load('s18scene','scenes/s18/scene.py'); X.outsider=OUTS; X.MG.outsid
 sh=S.shader
 def shader(src,u=None,**k):
     if src is X.SKIN: S.F[:]=(.90,.85,.74)
-S.shader=shader
+S.shader=shader; import types; X.MG.hole=lambda *a,**k:None; X.MG.rays=lambda *a,**k:None; X.MG._ribbons=ribbons
 for t in map(float,sys.argv[2].split(',')):
     S.F[:]=(.10,.07,.05); S.T=t; t0=time.time()
     try: X.draw(S,t)

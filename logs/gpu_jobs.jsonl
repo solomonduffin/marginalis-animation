@@ -181,3 +181,5 @@
 {"at": "20:48:47", "label": "t01_hop preview", "wait": 37.7, "run": 2.2, "setup": 1.5}
 {"at": "20:49:11", "label": "s08 preview", "wait": 316.5, "run": 23.7, "setup": 4.6}
 {"at": "20:49:14", "label": "t01_hop final", "wait": 22.7, "run": 2.4, "setup": 1.5}
+{"at": "20:49:51", "label": "s12 preview", "wait": 319.5, "run": 37.4, "setup": 4.3}
+{"at": "20:49:57", "label": "s10 frames", "wait": 258.4, "run": 5.7, "setup": 2.3}

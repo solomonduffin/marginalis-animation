@@ -128,11 +128,11 @@ def tower(S,t,p):
     elif not turn: q.update(crest=pick(p,[(12.25,0),(12.75,-20),(13.25,16),(14.0,-26)]),head=pick(p,[(12.25,0),(13.0,-9),(13.625,9),(14.25,-4),(15.25,-14)]))
     else: q.update(head=-4-13*back,torso=-4*back,crest=16*back,armL=5,foreL=2,armR=-6,foreR=-4,h_compass=60+5*math.sin(p*1.1)*(1-back*.7)); hide=('eyes','brows','mouth'); fo.update(flat=.55*back+.1,flatcol=(.93,.86,.70),sat=.9,tint=(1.05,1.02,.95))
     sh=('robe','crown','compass') if p<18.75 else ('crown','compass') if p<19.75 else ('compass',)
-    S.fool.draw(TX+2,TY+24,136,t=t,pose=add(q,dangle(p,amp=1. if p<12.25 else .25)),face=face,hide=hide,show=sh,flip=turn,seed=5,z=ZT,shadow=.35,rim=.4,parts_fx={'h_compass':dict(emit=.25),'robe':dict(flat=0.,sat=1.05),'crown':dict(flat=0.)},jitter=0 if 12.25<p<14 else .6,**fo)
+    S.fool.draw(TX+2,TY+24,136,t=t,pose=add(q,dangle(p,amp=1. if p<12.25 else .25)),face=face,hide=hide,show=sh,flip=turn,seed=5,z=ZT,shadow=.35,rim=.4,parts_fx={'h_compass':dict(emit=.25),'robe':dict(flat=0.,sat=1.05),'crown':dict(flat=0.,gild=.5,tint=(1.1,1.05,.95))},jitter=0 if 12.25<p<14 else .6,**fo)
     R_='assets/cut/fool/motley/'
-    for pt,t0,x0,y0,w,vx,sp in (('robe',18.75,0,-58,57,-16,-20),('crown',19.75,8,-132,52,52,190)): # first the robe slides off by itself, then the crown; nobody looks
+    for pt,t0,x0,y0,w,vx,sp in (('robe',18.75,0,-58,57,-16,-20),('crown',19.75,1,-119,27,40,220)): # first the robe slides off by itself, then the crown; nobody looks
         v=p-t0
-        if 0<=v<1.6 and pt=='crown': S.sprite(R_+S.fool.parts[pt]['img'],TX+x0+vx*v,TY+24+y0+max(0,v-.2)**2*300,w=w,rot=14*min(1,v/.125)+sp*max(0,v-.2),z=ZT-5,tint=(1.1,1.05,.95),gild=.5,shadow=.3)
+        if 0<=v<1.6 and pt=='crown': S.sprite(R_+S.fool.parts[pt]['img'],TX+x0+vx*v,TY+24+y0+max(0,v-.2)**2*300,w=w,rot=14*min(1,v/.125)+sp*max(0,v-.2),z=ZT-5,tint=(1.1,1.05,.95),gild=.6,emit=.3,shadow=.3)
         elif 0<=v<.75: S.sprite(R_+S.fool.parts[pt]['img'],TX+x0+vx*v,TY+24+y0+60*v+90*v*v,w=w,rot=sp*v,sy=1-.35*v,z=ZT,tint=night(t,.3))
     S.sprite(A+'tower_front.png',TX,TY-38,**f)
 # ---------------------------------------------------------------- the Universal Form (smooth 24; it has its own calm camera)

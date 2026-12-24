@@ -42,10 +42,10 @@ def film():
             k=n%4; i=n//4; s='LR'[i%2]; q=add(q,_step(s,k)); st=s if k==3 else ('R' if s=='L' else 'L')
             q['crest']=FWD; q['head']=[2,-3,3,0][k]; f='curious' if (n//8)%2 else 'concentrate'; q['m_stick']+= [0,4,-3,0][k]
         elif n<34:   # caught with one foot in the air. The cock looks round first, then the Fool
-            q=add(q,_leg('L',50 if n<25 else 47,-72 if n<25 else -58,-6,-6),dict(torso=4 if n<27 else 1,armL=-34,foreL=-40)); st='R'; f='concentrate' if n<25 else 'stare'
+            q=add(q,_leg('L',66 if n<27 else 62,-92 if n<27 else (-78 if n%2 else -84),-6,-6),dict(torso=4 if n<27 else (1.5 if n%2 else -1),armL=-34,foreL=-40)); st='R'; f='concentrate' if n<25 else 'stare'
             q['crest']=FWD if n<24 else ((-14,0,0,1,1) if n<26 else (4,0,0,1,1)); q['head']=0 if n<27 else (3 if n<29 else (0,0,0,-1,1)); 
             if n in(27,28): sw={'eyes':'right'}
-            if n>=29: f='worry'; q['torso']=-3; q['crest']=(6,0,0,-1,1)      # head has turned, so the cock is mirrored back
+            if n>=29: f='worry'; q['torso']=-3 if n%2 else -4.5; q['crest']=(6,0,0,-1,1)      # head has turned, so the cock is mirrored back
             if n>=31: sw={'eyes':'left'} if n<33 else {'eyes':'right'}
             m='worry' if n<29 else 'stare'
         elif n<40:   # puts the foot down again, very quietly
@@ -151,7 +151,7 @@ def paint(S,t,T0=None):
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
     row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1),(450,'f_low2',150,1)))
-    pc('g_slope',1650,1075,330,960,flip=True,sh=.5,br=.62,gk=.6); pc('g_slope',-1640,1075,330,960,flip=True,sh=.5,br=.62,gk=.6); pc('g_slope',0,1050,300,1000,sh=.6,gk=1.25,br=.70)
+    pc('g_slope',0,1050,300,1000,sh=.6,gk=1.25,br=.70); pc('g_flat',2760,955,292,900,sh=.35,gk=.8,br=.66); pc('g_flat2',-2970,980,292,900,sh=.35,gk=.8,br=.60)
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1)))
     pc('p_mush',545,408,60,46,gk=.6); pc('p_mush',596,424,50,34,flip=True,gk=.6)
