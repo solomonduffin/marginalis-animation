@@ -1,9 +1,5 @@
 # s06 ORDER, 19.375 s
 
-**State at the pause, 24 Dec 00:45.** Done (scene.py runs): the cloth pulled up from frame 1, Marotte near to us, town blocks with gaps, scene 5's new last pose copied, everything of the first round.
-Half done: assets/plates/s06/cloth.png follows scene 5's new sky by calculation; one correction pass (commands at the top of bake_cloth.py) and the test stills wait in the GPU line. out/scenes/s06.mp4 is of 00:17, 19.375 s, still with the old falling village.
-Next: compare frame 0 with out/handover/s05_last.png, render --final, export out/handover/s06_first.png and s06_last.png.
-
 19.375 s = 31 beats of .625. Five shots: the valley obeys (0 to 7.125), the crooked house and the man who lives in it (7.125 to 9.375), the parade and forty canvases (9.375 to 13.125), the painter alone among them (13.125 to 15), the last flower (15 to 19.375).
 
 ## Decisions
@@ -21,7 +17,7 @@ Next: compare frame 0 with out/handover/s05_last.png, render --final, export out
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, with gaps, as in the Nuremberg Chronicle.
 - At the flower he uses finger and thumb, not the compass: a hand at a stem is understood at once.
 
-## Second: what is heard (19.375 s, list of 24 Dec 00:00; replaces every older time)
+## Second: what is heard (19.375 s, list of 24 Dec 01:10; replaces every older time)
 0.0: a rope jerks tight and the wooden bar lifts off (first frame)
 0.125 to 0.75: the painted cloth of the village is pulled up and away, faster and faster, heavy cloth and wood; gone at 0.75
 0.5 to 0.75: the compass whirls once round in his right fist (light whoosh); it is not thrown any more
@@ -70,7 +66,7 @@ Next: compare frame 0 with out/handover/s05_last.png, render --final, export out
 19.375: end
 
 ## The Fool's poses in the wide shot (one for each command; compass always in the right hand)
-0.5 whirls it, 0.875 catches; 1.25 points it across his chest with his whole body; 1.75 knee up, 1.875 stamps, compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head, open hand forward; 3.125 one stroke for the trees, held; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands near to us at the left, where scene 5 left her, and does not nod back.
+0.0 scene 5's last pose (compass high, fist on the hip), 0.25 gathers himself; 0.5 whirls it, 0.875 catches; 1.25 points it across his chest with his whole body; 1.75 knee up, 1.875 stamps, compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head, open hand forward; 3.125 one stroke for the trees, held; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands near to us at the left, where scene 5 left her, and does not nod back.
 
 ## Joins
 Frame 0 uses scene 5's last pose of the Fool and of the Marotte, its light and its grade, which blends into this scene's by 1.6, and its last picture as the cloth. Matched to scene 5's third round (24 Dec, 00:30): new last pose (compass high, fist on the hip), plain blue sky. The last frame uses scene 7's own line sprite.

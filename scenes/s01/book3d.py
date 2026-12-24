@@ -230,7 +230,7 @@ def thread(P,mat=silk,r=.0026):
     tube('thread',np.vstack(q+[P[-1:]]),r,mat,7)
 def dish(x,y,mat,s=1.,seed=0):
     p=tb(x,y); lathe('dish',np.array([(0,.0),(.040,.0),(.046,.006),(.075,.022),(.096,.042),(.100,.050),(.095,.051),(.070,.032),(.035,.018),(0,.016)])*s,clay if seed else pewter,p,72); lathe('pig',np.array([(0,.030),(.03,.029),(.055,.031),(.078,.037)])*s,mat,p,60,lambda R,Z,th:(R*(1+.10*np.sin(th*3+seed)+.05*np.sin(th*7)),Z+.004*np.sin(th*4+seed)*R/.08),6)
-inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); RD=(-1.10,-1.04) if not LATE else (-1.47,-1.02); dish(*RD,pig('vermilion',(.62,.050,.015)),.72,1)
+inkpot(-1.30,-.24); quill(tb(-1.262,-.25,.085),tb(-1.62,-.10,.98),.07,face=np.array(tb(.35,1.))-np.array(tb(0,0))); dish(-1.46,-.70,pig('lapis',(.012,.045,.36)),.90,0); RD=(-1.10,-1.04) if not LATE else (-1.43,-1.00); dish(*RD,pig('vermilion',(.62,.050,.015)),.72,1)
 SNP=(.02,-1.08) if not LATE else (-1.10,-.80); SK=1.32;          # scene 19: in the strip of candlelight between the shadow of the inkwell and the shadow of the book
 STK=[]; SNV=np.zeros((0,3))
 if not LATE: snailshell(tb(-.86,-.74),.088,.5)

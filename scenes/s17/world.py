@@ -8,7 +8,10 @@ from kit.motion import clamp, smooth
 P='assets/plates/s17/'; GY=212.; Z0=14/168.7          # zoom at which the hole is a dot of radius 14
 SRC='''
 uniform vec2 cam; uniform float zoom, morph, far, tex_; uniform sampler2D plate, sdf, skin, fig; uniform int hasf;
-uniform vec4 pool; uniform vec3 dark, warm; uniform float relief, breathe, gy, shk, night; uniform vec4 glow; uniform vec2 ldir; uniform float soft; uniform vec2 soff;
+uniform vec4 pool; uniform vec3 dark, warm; uniform float relief, breathe, gy, shk, night; uniform vec4 glow; uniform vec2 ldir; uniform float soft; uniform vec2 soff; uniform sampler2D pap; uniform float papw, veins;
+// the veins and stains of the parchment (the house's paper tile), fixed to the page. Layer 0 is what scene 16 shows in its last frame; denser copies take over as we come nearer
+float veined(vec2 w){ float L=log(zoom*168.7/14.)/log(3.2), s=0., n=0.; for(int i=0;i<4;i++){ float k=max(0.,1.-abs(L-float(i))); k=k*k*(3.-2.*k); vec2 x=w*(14./168.7)*pow(3.2,float(i))/papw+vec2(.37,.61)*float(i); if(i==1) x=vec2(x.y,-x.x); if(i==3) x=vec2(-x.y,x.x); s+=k*(texture(pap,x).r*2.-1.); n+=k*k; } return s/sqrt(max(n,.25)); }
+vec3 graded(vec3 c,float k){ c=mix(c,.8+(1.-exp(-(c-.8)*3.))*.2,step(vec3(.8),c))*k; return mix(c,.8-log(max(1.-(c-.8)/.2,.004))/3.,step(vec3(.8),c)); }          // multiplies the finished colour, as the grade does with its own paper
 vec2 PU(vec2 w){ return vec2((w.x+1500.)/2500.,(w.y+760.)/1520.); }
 float H(vec2 w,float t){ return vnoise(w*.0021+vec2(t*.045,-t*.02)+3.1)*1.0+.45*vnoise(w*.0052+vec2(-t*.06,t*.03)+9.7); }
 float FA(vec2 w,float l){ vec2 s=(w-cam)*zoom/vec2(1920.,1080.); s.y=-s.y; s+=.5; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) return 0.; return texture(fig,s).a; }
@@ -35,6 +38,7 @@ vec4 image(vec2 p){
  float sd=(texture(sdf,u).r-.5)*320.; float ci=length(w)-168.7; float D=mix(ci,sd,morph)*zoom; float ho=1.-smoothstep(-.8,.8,D); if(far<1.){ float ap=1.-pl.a; ho=mix(max(ap,ho*smoothstep(-3.,-9.,sd)),ho,far); }
  vec3 vo=vec3(.030,.026,.028); if(far<1.){ float in_=smoothstep(0.,-120.,sd); vo+=(1.-far)*(stars(w*.0031)*smoothstep(-8.,-60.,sd)*night+vec3(.020,.022,.034)*in_*night); }
  float lip=(1.-far)*smoothstep(-16.,0.,sd)*step(sd,2.); vo+=lip*vec3(.10,.075,.05)*max(0.,dot(normalize(w+1e-3),ldir)+.35);
+ if(veins>0.) c=graded(c,(1.+veins*far*veined(w))*mix(1.,.994,far));
  c=mix(c,vo,ho); return vec4(c,1.); }
 '''
 class World:
@@ -47,9 +51,11 @@ class World:
         s.m=r.random((60,5))
     def at(s,u):
         c=s.con; i=int((u%1)*len(c)); j=(i+14)%len(c); k=(i-14)%len(c); t=c[j]-c[k]; t=t/max(1e-6,np.hypot(*t)); n=np.array([t[1],-t[0]]); n=n if (n@c[i])>0 else -n; return c[i],t,n       # n points away from the hole, into the skin
-    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.37,.255),warm=(1.06,1.0,.90),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY,soft=17.,soff=(13.,9.)):
+    def page(s,t,fig=None,pool=(-250,-60,1150,820),dark=(.50,.37,.255),warm=(1.06,1.0,.90),relief=.9,night=1.,breathe=1.,glow=(0,0,1,0),shk=1.,tex=1.,ldir=(-.62,-.78),gy=GY,soft=17.,soff=(13.,9.),veins=0.):
         S=s.S; cx,cy,_,zm,_=S.cam; far=1-smooth((zm-.50)/.62); mo=smooth((math.log(zm)-math.log(Z0*1.25))/(math.log(.55)-math.log(Z0*1.25)))
         u=dict(cam=(cx,cy),zoom=zm,far=far,morph=mo,tex_=tex,plate=s.plate,sdf=s.sdf,skin=s.skin,hasf=0,pool=tuple(map(float,pool)),dark=tuple(dark),warm=tuple(warm),relief=relief,breathe=breathe,gy=gy,shk=shk,night=night,glow=tuple(map(float,glow)),ldir=ldir,soft=float(soft),soff=tuple(map(float,soff)))
+        if veins>0 and S._pap is not None: u.update(veins=float(veins),pap=S._pap,papw=float(S._papw*.6))
+        else: u['veins']=0.
         if fig is not None: u['fig']=fig['tex'] if isinstance(fig,dict) else fig; u['hasf']=1
         S.shader(SRC,u)
     def ribbon(s,rows,tint,opacity=1.,z=0):

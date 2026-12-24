@@ -21,7 +21,7 @@ If s15's last frame changes: `python scenes/s16/solid.py` (reads `scenes/s15/fol
 - THE GIVING (19.625 to 26.375) is its own close, locked shot with its own plaster frames. He is unflipped there (from 17.6 on), head mirrored, so the Compass hand is on the side of the eye. The forearm of the open hand is mirrored: thumb up, the palm is a cradle. The being's own plaster hand is left out of this shot: it would compete with his.
 - The measuring lines stay faintly round him and fade away as the Compass leaves his hand.
 - The ring is out of the picture in the close shot, so the empty place in the shape of the Compass shows in the pupil instead.
-- On the great eye the engraving is one set of circles that lie on the ball; the thin grid of the 3D picture is painted out there.
+- On the great eye the engraving is one set of circles that lie on the ball; the thin grid of the 3D picture is mostly painted out there.
 - He sees himself in the pupil, and sees the Compass go there too.
 - The crown becomes a drawing together with him, and stays on.
 - The last page is drawn by scene 17's own code (`World.page`, its first camera and grade), so the cut to s17 is the same picture. If that import fails the page is flat, as before, and the log says so.
@@ -42,14 +42,14 @@ All times below are SCREEN times.
 - 7.44: first form, the saddle. 8.44: second form, the spiral, faster.
 - 9.15 to 10.4: a rush through many forms.
 - 10.4: third form, the knot. 11.35: it is a closed ball.
-- 11.65 to 13.46: wings open. 12.45: hands. 12.05: the Fool drifts in on his scrap of folded land; 13.21 he stops.
+- 11.65 to 13.46: wings open. 12.45: hands. 12.3: the Fool comes into the picture from below on his scrap of folded land; 13.21 he stops.
 - 13.16: the empty place in the ring begins to glow faintly, in the shape of the Compass. 14.41: it flares once.
 - 13.71 to 14.31: the eye opens. 14.91: blink. 15.21: the Fool starts back.
 - 15.71 to 16.72: the great head tilts.
 - 16.77: a line of light from the eye. 17.09 to 17.62: circle. 17.69 to 18.19: triangle. 18.25 to 18.79: square.
 - 18.42 to 19.57: his paint falls away.
 - 19.625: CUT, close: silence round him. To 20.875 he looks at the Compass (blinks at 20.375).
-- 20.75 to 21.1: in the eye the empty shape of the Compass lights up: this is what is asked. 20.875: he looks up. 21.35 to 21.9: the eye closes and opens once, slowly.
+- 20.75 to 21.1: in the eye a pale ghost of the Compass appears: this is what is asked. 20.875: he looks up. 21.35 to 21.9: the eye closes and opens once, slowly.
 - 21.75: he hugs the Compass, eyes shut. He does not want to.
 - 22.375: his hand opens, the Compass lies on it.
 - 22.75: he holds it out to the eye.
@@ -69,13 +69,12 @@ All times below are SCREEN times.
 - `t_give.py`: every pose of the giving on the CPU, over a plaster frame, no GPU.
 
 ## Known weak spots
+- The grid of the 3D picture is still faintly there on the great eye: in its brightest part, on the closed lids at the blink (21.6) and low on the ball at 25.6 to 26.3. To lose it completely: render the ball without the wire lines (`render3d.py`), frames 02883 to 03019.
+- The bare ball is gone at 3.4 s, 1.1 s earlier than before the notes of 23:41 (asked: 1.2).
 - Not done (director, 23:41, point 3): the being's own open, waiting hand, like the angel's in scene 13. It needs new plaster frames of the close shot (`tl.hand`, `t>90`).
 - Director's note 3b asked for three forms at different sizes and places, much closer. Closer is done by enlarging finished frames up to 1.62 times, not by new renders.
 - The ruled lines are drawn on the picture, not on the form: in fast turns they slide over the surface a little.
 - On the saddle (7.3 to 8.1) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).
 - The version before the close shot (22:30) is in `out/versions/s16_dir2/`, code and video.
-
-## Where the work stands (00:49, second pause)
-- `out/scenes/s16.mp4` (00:30) has the giving, but one broken frame at 25.833 s and the times of an earlier plan. The code here is newer: director's notes of 23:41 (1, 2, 4, 5) and 00:31 (a, b, c), broken frame repaired. The sound cues above belong to the NEW code.
-- Next: stills of 4.2 to 28 s, `render.py s16 --final`, check, `out/handover/s16_*.png`.
+- Final of 01:09, 24 December: checked for length (708 frames), last frame against scene 17, first frame, and jumps from frame to frame.

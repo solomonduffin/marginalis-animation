@@ -3,8 +3,8 @@ from kit import *
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
-from paper import paper,psetup,tower_at
-from clock import tau,creep,CUT0,CUT1
+from paper import paper,psetup,tower_at,TOUCH,TAP
+from clock import tau,near,CUT0,CUT1
 import close
 DUR=21.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
@@ -38,7 +38,9 @@ def setup(S):
     d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
 
 def camera(t):
-    c=creep(t); t=tau(t); lean=float(ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)])); foc=B*(float(ks(t,[(.7,1.5),(4.8,1.)]))+.22*(1-(1-.6*c)*(1-lean))); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t+1.8*c; return Cam((0,0,z),foc=foc)
+    rt=t; t=tau(t); lean=float(ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)])); foc=B*(float(ks(t,[(.7,1.5),(4.8,1.)]))+(.05 if rt<CUT1 else .22)*lean); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; x=y=0.
+    if rt<CUT1: _,dz,cx,cy=near(rt); z+=dz; x=cx/125; y=-.35*cy/125          # the lens goes with the paper: the tower grows fast, the gods slowly
+    return Cam((x,y,z),foc=foc)
 SHUT=1/48.                                                 # half-open shutter for the giants: they are smooth, and a page this dense would flicker without it
 def speed(a,b):
     """how far the picture moves between two moments, in pixels: every joint, and a point beyond it"""
@@ -89,7 +91,9 @@ def world(S,t):
     # the cloud deck swells up as the giant leans through it, and gives the small tower a quiet ground
     ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
     # one calm bank of cloud behind the Fool's tower, always: he must be found at once
-    cu=sm(t,2.4,5.0); cz=21.; w_=8.4+1.6*j; k_=2; top=1.35+2.75*j-12.*(1-cu)-9.*sm(rt,17.9,20.2); c=np.concatenate([c,np.array([(-2.85-1.75*j,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,1,.44,.20)],'f4')])
+    cu=sm(t,2.4,5.0); cz=21.; w_=8.4+1.6*j; k_=2; top=1.35+2.75*j-12.*(1-cu)-9.*sm(rt,17.9,20.2); bx_=-2.85-1.75*j
+    if rt<CUT1: zp,_,cx_,cy_=near(rt); w_=8.4-1.5*j; q_=cam.unproj((-164.-cx_)*zp+6-125*j,(32.-cy_)*zp-128-60*(zp-1),cz-cam.eye[2]); bx_=q_[0]; top=q_[1]-12.*(1-cu)          # it stays behind him while the lens comes nearer
+    c=np.concatenate([c,np.array([(bx_,top-w_*asp[k_][1]/asp[k_][0]*.5,cz,w_,k_,-1,1,.44,.20)],'f4')])
     ec2=sm(rt,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
     return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=.82,ink=BROWN,cut=1.-ecl,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(rt,19.6,20.8)))
@@ -105,23 +109,27 @@ def look(S,d,cam,rt,add):
     t=tau(rt); j=sm(t,8.75,11.25)*(1-sm(t,15.1,17.4)); mix=lambda a,b,k:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*k
     ball_=np.array([10.5,12.6-2.1*(sm(t,-.6,4.6)-sm(1.,-.6,4.6))+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
-    tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
+    tilt=float(ks(t,[(11.6,0.),(12.5,-9.)])) if rt<CUT1 else float(ks(rt,[(TOUCH+.55,-9.),(TAP-.12,8.),(TAP+.25,8.),(TAP+.9,2.)]))          # after the push he puts his head on one side, to see whether it hangs straight
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.58,-.02,-.80]),sm(t,15.0,16.5)));       # done: it turns away from him
     hd=headto(root,chest,f,tilt)
-    lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
+    lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); 
+    if rt>=CUT1: lid=float(keys(rt,[(14.5,.50),(14.95,.50),(15.15,.20),(15.68,.20),(15.84,.40),(16.05,.40),(16.16,.15),(16.38,.15),(16.48,1.),(16.6,1.),(16.82,.2),(21,.3)]))          # tired from the sigh; opens his eyes when he touches it
+    br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(rt)                                              # screen place of the tower's right side
-    tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,480)])),9.6)
-    reach=sm(t,8.7,11.2)*(1-sm(t,14.9,16.7)); away=sm(t,4.7,8.1); hold=ball_+np.array([7.0+1.6*sm(t,4.5,5.7),-1.2+.5*sm(t,4.5,5.7),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
+    ox,oy=(900.,330.) if rt<CUT1 else (float(ks(rt,[(14.2,660.),(TOUCH,0.),(TOUCH+.62,0.),(TOUCH+.86,74.),(TAP,0.),(TAP+.12,0.),(TAP+.4,70.),(17.9,900.)])),float(ks(rt,[(14.2,90.),(TOUCH,0.),(TAP+.2,0.),(17.9,480.)])))
+    tip=cam.unproj(tx+ox,ty+oy,9.6)          # it travels in, touches, pushes; waits; one small tap; goes
+    # the left arm is down before the push begins: nothing else swings while we go to the tower
+    reach=sm(t,8.7,11.2)*(1-sm(t,15.02,16.8)); away=sm(t,2.3,5.1); hold=ball_+np.array([7.0+1.6*sm(t,2.1,3.3),-1.2+.5*sm(t,2.1,3.3),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
     A_=[dict(space='world',to=mix(hold,low0,away),pole=mix((-.9,-.2,-.5),(-1,-.2,.2),away),hand=mix((-1.,.45,-.1),(-.2,-1,-.3),away),palm=mix((-.3,-.2,1.),(0,0,1.),away),curl=tuple(mix((14,16),(20,25),away)),thumb=(35,10)),
         dict(space='world',to=mix(work,wr,reach),pole=mix((1,-.3,.1),(1.,.1,.2),reach),hand=mix((0,-1,-.1),dirn@root[:3,:3]/2.45,reach),palm=mix((-.3,0,1.),np.array([0,-.25,1.])@root[:3,:3]/2.45,reach),curl=tuple(mix((28,30),(72,78),reach)),index=tuple(mix((16,20),(6,9),reach)),thumb=tuple(mix((30,20),(-58,32),reach)))]
     kw=dict(chest=chest,headM=hd,lid=lid,brow=(-9*fr,9*fr*.2),browup=br,look=tuple(lk),wheel=0.); P=pose(root,arms=A_,**kw)
     if reach>.02:                                                                      # put the real fingertip where it belongs
-        for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,14.8,15.5)); P=pose(root,arms=A_,**kw)
+        for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):
-    '''it rises, slows down, and is still rising (14 px a second) when it passes the middle of the picture, exactly at the cut to scene 15'''
-    y=929.*(1-sm(t,17.1,20.6))+14.*(21.-t)*sm(t,17.1,20.6); S.shader(MOON,dict(my=-y/540.,ecl=ecl))
+    '''it rises and slows down evenly, all the way: 14 px a second are left when it passes the middle of the picture, exactly at the cut to scene 15, which goes on from there'''
+    u=max(0.,21.-t); y=14.*u+110.*u*u+90.*max(0.,u-2.6)**2; S.shader(MOON,dict(my=-y/540.,ecl=ecl))

@@ -48,7 +48,9 @@ Also: shared cast and Fool puppets, and s02's cut beam, easel, book, pot and hat
 ## Files
 scene.py · bake_folk.py, bake_r2.py, bake_r3.py, look_bk.py · eyes_table.py, win_auto.json, win_small.json (where the eyes are) · crop.py, bake_city.py, bake_rest.py (scans to parts, round 1; window, frame, eye_shut, city, banner and dtower are replaced by bake_r2 and bake_r3)
 
-## PAUSE 00:43 (delete when finished)
-- Done: witnesses, rays, picking, failed step, mirror order, edges, notes. scene.py runs; the final is waiting in the queue. The version before is in out/versions/s08_r1 (the older one from 21:41 is now s08_r1_2141).
-- Half done: the coat crease is painted out in bake_folk.py, but the drawings in bk/ are not baked again yet.
-- Next: `bake_folk.py poet` through the CPU queue, then the final, then look at it with --strip 5.0, 7.0, 13.0.
+## Known weak spots (round 4)
+- The witnesses at the edges are cut: the man in green by the tower from about 8.3, the soldier and the greybeard by the right edge as the camera moves in.
+- The two men right of the gap still have touching cap tips at 7.5-8.8.
+- His right foot slides about 30 px in the failed step (7.625).
+- The king still leans on the hem of his robe at 11.75-12.4, with a stronger shadow only. The wide shot (2-5 s) is the old staging with fewer open eyes.
+- City lines are still thicker and softer than the figures in the close shots.

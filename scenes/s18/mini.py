@@ -3,7 +3,7 @@ import json,os,sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, cv2; cv2.setNumThreads(2)
 O='assets/cut/s18/mini/'; SRC='assets/cut/cast/'
-H=dict(rabbit=900,rabbit_spear=900,rabbit_horn=900,worrier=820,oni=860,cock=620,laundry=900,lord_feather=820,violet=820,simurgh=760,cloak_one=720,ethiopian_green=640,ethiopian_halo=640,nasca_sun=900,tengu_toy=760,elephant_blue=820,elephant_pink=820,lantern=700,neck=800,dog=760,pig=700,cat=900,snail_knight=640,knight=600,sulker=820,hellmouth=1200,giant=900,stocking=1000,sewer=1000,nurikabe=600,snail=700,whome=800,sitter=900,helper=800,red_one=520,div=760)
+H=dict(rabbit=900,rabbit_spear=900,rabbit_horn=900,worrier=820,oni=860,cock=620,laundry=900,lord_feather=820,violet=820,simurgh=760,cloak_one=720,ethiopian_green=640,ethiopian_halo=640,nasca_sun=900,tengu_toy=760,elephant_blue=820,elephant_pink=820,lantern=700,neck=800,dog=760,pig=700,cat=900,snail_knight=640,knight=600,sulker=820,hellmouth=1200,giant=900,stocking=1000,sewer=1000,nurikabe=600,snail=700,whome=800,sitter=900,helper=800,red_one=520,div=760,bull=820,sheep=820)
 def one(n):
     r=json.load(open(SRC+n+'/rig.json',encoding='utf-8')); k=min(1.,H[n]/r['height']); os.makedirs(O+n,exist_ok=True); fs=set()
     for p in r['parts'].values():

@@ -242,7 +242,7 @@ def eye_light(S,t):
             if p<give.LAY: S.sprite_m(S.hct,M['h_compass'],emit=.1); S.inkf.draw(c[0],c[1],hh,t=t,pose=give.pose(p),seed=5,jitter=.5,hide=set(S.inkf.parts)-{'handR'},tint=(.93,.90,.83))
             else: m=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); T=np.array([[kk,0,c[0]-kk*x],[0,kk,c[1]-kk*y],[0,0,1.]]); S.sprite_m(S.hct,T@m,emit=.1,opacity=1-tl.ramp(s,tl.LEAVE+.55,tl.LEAVE+.95))
         k2=tl.ramp(s,20.75,21.10)*(1-tl.ramp(s,22.05,22.45))*(tl.lids(t)/.92)**2
-        if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,205./S.hct.size[1]),flat=1.,flatcol=(.86,.91,1.),opacity=.85*k2,emit=.5); S.points([at],[430],(.55,.65,.95,.26*k2),blend='add')
+        if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,215./S.hct.size[1],-9.),sat=0.,tint=(.80,.90,1.12),contrast=1.25,opacity=.52*k2,emit=.05); S.points([at],[430],(.55,.65,.95,.17*k2),blend='add')      # a ghost of the real thing, never a sign or a letter
         return
     if late(): return
     if 21.8<t<28.7:      # he is in its eye

@@ -131,3 +131,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:58** User: power and internet are back. PAUSE is off.
 
 **00:58** All 18 helpers alive after the outage; about 16 minutes of rendering lost. New film build started 00:58.
+
+**01:10** 3D renders lost their place in the line after every 2-minute turn (s15 waited 21 min); tools/blend.py now keeps the place. Missing frames of s15 rendered first.
+
+**01:15** NEW COMPLETE FILM 01:15: 6:21.4, 9153 frames, 1080p, -16.1 LUFS, peak -2.6 dBFS. All 18 joins checked in the picture: 05-06 and 07-08 are repaired; only the page tone jumps a little at 16-17 (note written).

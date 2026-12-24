@@ -37,8 +37,8 @@ HOLD1=P(dy=130,legL=86,shinL=-118,legR=-48,shinR=-52,torso=-30,head=16,armL=70,f
 HOLD2=P(dy=130,legL=80,shinL=-112,legR=-56,shinR=-40,torso=-26,head=8,armL=76,foreLo=-32,armR=48,foreR=40,h_compass=-40,crest=-12)
 SIT  =P(dy=265,legL=96,shinL=-96,legR=62,shinR=-88,torso=-8,head=-14,armL=22,foreLo=20,armR=-20,foreR=84,h_compass=-50,crest=-20)
 SITD =P(dy=265,legL=96,shinL=-96,legR=62,shinR=-88,torso=-15,head=-18,armL=30,foreLo=8,armR=-6,foreR=40,h_compass=-10,crest=-32)
-FLOAT=P(dy=60,legL=-52,shinL=-30,legR=-78,shinR=-24,torso=-26,head=20,armL=84,foreLo=10,armR=62,foreR=34,h_compass=-30,crest=22)
-FLOA2=P(dy=40,legL=-74,shinL=-34,legR=-58,shinR=-40,torso=-22,head=14,armL=88,foreLo=4,armR=58,foreR=38,h_compass=-30,crest=-16)
+FLOAT=P(dy=285,legL=-52,shinL=-30,legR=-78,shinR=-24,torso=-26,head=20,armL=84,foreLo=10,armR=62,foreR=34,h_compass=-30,crest=22)
+FLOA2=P(dy=270,legL=-74,shinL=-34,legR=-58,shinR=-40,torso=-22,head=14,armL=88,foreLo=4,armR=58,foreR=38,h_compass=-30,crest=-16)
 SINK1=P(dy=40,legL=14,shinL=-20,legR=-14,shinR=-20,torso=-6,head=12,armL=156,foreLo=14,armR=-128,foreR=-40,h_compass=60,crest=24)
 SINK2=P(dy=40,legL=14,shinL=-20,legR=-14,shinR=-20,torso=2,head=-10,armL=144,foreLo=30,armR=-120,foreR=-46,h_compass=60,crest=-10)
 LEFT1=P(legL=22,shinL=-20,legR=-20,shinR=-16,torso=12,head=-12,armL=104,foreLo=44,armR=-100,foreR=-36,h_compass=60,crest=26)
@@ -75,5 +75,5 @@ def fool(t):
     r=pose.get('root',(0,0,0)); pose=dict(pose); pose['root']=(r[0],r[1]*hh/1000,r[2]*hh/1000)
     if sh=='C' and s>=SHUT:      # the ball shuts without him: the last scrap comes loose with him on it and drifts away, first a jerk, then slowly, up into the dark
         q=(t-SHUT)/(GONE-SHUT); u=min((t-SHUT)/.14,1.); hh=FH*1.2*viewc(CF)[4]/a[2]; x=float(a[0])+34*u+470*q**1.55; y=float(a[1])-30*u-210*q**1.25+7*math.sin(t*2.6); rot=9*u-13*q+2.5*math.sin(t*2.1); hh*=1-.30*q
-        return dict(x=x,y=y,h=hh,rot=rot,pose={**pose,'root':(r[0],r[1]*hh/1000,r[2]*hh/1000)},face=face,show=show,swap=sw,world=w,up=up,depth=float(a[2]),shot=sh,isl=min(1.,(t-SHUT+.05)/.10),dim=1-float(ss(q,.55,1.)))
+        return dict(x=x,y=y,h=hh,rot=rot,pose={**pose,'root':(r[0],r[1]*hh/1000,r[2]*hh/1000)},face=face,show=show,swap=sw,world=w,up=up,depth=float(a[2]),shot=sh,isl=1.,dim=1-float(ss(q,.55,1.)))
     return dict(x=float(a[0]),y=float(a[1]),h=hh,rot=rot if sh=='C' else 0,pose=pose,face=face,show=show,swap=sw,world=w,up=up,depth=float(a[2]),shot=sh)

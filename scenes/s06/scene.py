@@ -237,7 +237,7 @@ def wide(S,t):
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
     if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
-    if i8<10: S.sprite(P6+'hill2.png',-150,330,scale=.62,anchor=(0,0),flip=True,bright=.8)      # the next hill, until the valley is up
+    if i8<10: S.sprite(P6+'hill2.png',-420,300,scale=.62,anchor=(1,0),flip=True,bright=.8)      # the next hill, until the valley is up
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
     trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
     tip2=None; done=False
@@ -369,7 +369,7 @@ def drawstem(S,P,th,w=17,v0=0.,v1=1.,sh=0.):
     S.mesh(C+'poppy_stem.png',q+np.array([14,10]),np.zeros((len(P),2)),uv=uv,opacity=.28); S.mesh(C+'poppy_stem.png',q,uv=uv)
 def close(S,t):
     p=step(t); S.camera(zoom=1.+.02*smooth((t-15.625)/3.)); V=S.V; dusk=(.62,.56,.62)
-    S.sprite(V['sky'],0,-640,w=2600,anchor=(.5,0),tint=(.50,.46,.60),z=2000)
+    S.sprite(V['sky'],0,-640,w=2600,sy=1.65,anchor=(.5,0),tint=(.50,.46,.60),z=2000)      # stretched down to the trees: it shows in the gaps of the town
     for x in(-1200,-600,0,600,1200): S.sprite(C+'town3.png',x,-6,w=562,anchor=(.5,1),z=1200,tint=dusk,flat=.30,flatcol=(.34,.30,.38))
     S.sprite(P6+'flower.png',-1100,-58,w=2200,anchor=(0,0),tint=(.80,.74,.66)); 
     for sg in(1,-1): S.sprite(P6+'row_a.png',0,42,scale=1.05,anchor=(0,1),flip=sg<0,tint=(.60,.58,.56),flat=.12,flatcol=(.3,.26,.32))

@@ -23,7 +23,7 @@ def grain(h,w,k=1.,seed=1):
     """the grain of his own paper and pigment, as a factor"""
     p=[]
     for b in ((400,600,480,670),(385,610,465,680),(560,600,630,670)): a=av(*b); a=a/np.maximum(blur(a,14),.05); p.append(np.clip(cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC),.6,1.5)[:int(130*k),:int(130*k)])
-    q=quilt(h,w,p,seed); return 1+(q-q.mean())*1.7
+    q=quilt(h,w,p,seed); q=q.mean(-1,keepdims=True)*.6+q*.4; q=q/np.maximum(blur(q,16*k),.2); return 1+(q-1)*1.7
 def tongue(m,pts,w0,w1,wm=None):
     """one stroke of a full brush: pointed or broad at either end"""
     c=curve(pts,closed=False); n=len(c); t=np.linspace(0,1,n); w0,w1=w0*.35,w1*.5; wd=np.interp(t,[0,.45,1],[w0,wm if wm is not None else (w0+w1)/2*1.15,w1]); d=np.gradient(c,axis=0); nn=np.stack([-d[:,1],d[:,0]],1); nn/=np.maximum(np.hypot(*nn.T),1e-3)[:,None]; q=np.concatenate([c+nn*wd[:,None]/2,(c-nn*wd[:,None]/2)[::-1]]); z=np.zeros(m.shape,np.uint8); cv2.fillPoly(z,[np.round(q*8).astype(np.int32)],255,cv2.LINE_AA,3); np.maximum(m,z.astype(np.float32)/255,out=m)
@@ -128,7 +128,7 @@ def train():
     lt=ss(.25,.7,fbm(h,w,150,3,2,4.))*.5; c=cloth(h,w,ws,kk,21,light=lt); over(c,PEN,blur(p,.7)); 
     # a brown wash for the knees: the valley between them, and their two round tops
     v=np.zeros((h,w),np.float32); tongue(v,[P(SX(505),SY(596)),P(SX(520),SY(690)),P(SX(518),SY(800))],8*k,20*k,46*k); vv=ss(.38,.6,blur(v,4)+(fbm(h,w,9,77,3,2.2)-.5)*.7); core=np.clip(blur(v,14)*1.2-.2,0,1)[...,None]; sc2=sc.copy(); over(sc2,(MID*(1-core)+DEEP*core)*grain(h,w,kk,9),vv*.95)
-    z=np.zeros((h,w),np.float32); Q=lambda L:[P(SX(a),SY(b)) for a,b in L]; pen(z,Q([(505,590),(516,650),(512,730),(524,800)]),5.8,1); pen(z,Q([(345,650),(400,606),(456,592),(498,606),(511,640)]),5.8,2); pen(z,Q([(514,640),(534,602),(580,590),(622,612),(650,650)]),5.8,3); over(sc2,PEN,blur(z,.7))
+    hd=ss(.35,.65,blur(fill(h,w,[P(SX(a),SY(b)) for a,b in((318,500),(450,500),(452,556),(410,590),(350,612),(322,590))]),6)+(fbm(h,w,9,55,3,2.2)-.5)*.5); over(sc2,(MID*.6+DEEP*.4)*grain(h,w,kk,12),hd); z=np.zeros((h,w),np.float32); Q=lambda L:[P(SX(a),SY(b)) for a,b in L]; pen(z,Q([(505,590),(516,650),(512,730),(524,800)]),5.8,1); [pen(z,Q([(a,505),(a-10,550),(a-34,606)]),4.6,int(a)) for a in(372,404,436)]; pen(z,Q([(345,650),(400,606),(456,592),(498,606),(511,640)]),5.8,2); pen(z,Q([(514,640),(534,602),(580,590),(622,612),(650,650)]),5.8,3); over(sc2,PEN,blur(z,.7))
     for q_ in ([(385,640),(430,612),(480,620),(488,690),(440,730),(392,690)],[(540,640),(575,606),(620,630),(640,700),(600,730),(552,700)]): over(sc2,np.array([.87,.645,.44],np.float32),blur(fill(h,w,Q(q_)),16)*.55)
     t=ss(YB-26,YB+4,Y+14*np.sin(X/37.)+10*(fbm(h,w,60,31)-.5)); c=sc2*(1-t[...,None])+c*t[...,None]; c=grade(c)
     # outline of the stream, its ermine and its hem
@@ -147,15 +147,15 @@ def train():
 # ---------------------------------------------------------------- clouds in the same pen: every one a different shape, large and small, one before the other
 def cloudbank(name,W,H,rows,cream,wash,deep,seed,solid=True,f=1.):
     """a cloud is a heap of billows, the lower ones before the upper ones; each has its own round line, some a curl"""
-    r=np.random.RandomState(seed); im=np.zeros((H,W,3),np.float32); al=np.zeros((H,W),np.float32); GR=1+(grain(H,W,1.5,seed)-1)*.8; n1=fbm(H,W,13,seed+1,3,2.); n2=fbm(H,W,90,seed+2); lw=4.4*f
+    r=np.random.RandomState(seed); im=np.zeros((H,W,3),np.float32); al=np.zeros((H,W),np.float32); GR=1+(grain(H,W,1.5 if f>.8 else .8,seed)-1)*(.8 if f>.8 else .55); n1=fbm(H,W,13,seed+1,3,2.); n2=fbm(H,W,90,seed+2); lw=4.4*f
     if solid: Y=np.mgrid[:H,:W][0].astype(np.float32); im[:]=deep; al[:]=ss(rows[0][0]*H+30*f,rows[0][0]*H+120*f,Y)*(1-ss(H*.62,H*.97,Y+60*f*(n2-.5)*2))
     for k,(yr,wm) in enumerate(rows):
         cl=[]; x=-wm*.6
-        while x<W+wm*.4: cw=wm*r.choice([.55,.75,1.,1.3,1.7])*r.uniform(.9,1.1); cl.append((x+cw/2,cw)); x+=cw*r.uniform(.62,.86)
+        while x<W+wm*.4: cw=wm*r.choice([.62,.8,1.,1.2,1.45])*r.uniform(.9,1.1); cl.append((x+cw/2,cw)); x+=cw*r.uniform(.62,.86)
         r.shuffle(cl)
         for cxx,cw in cl:
             ch=cw*r.uniform(.44,.60)*(1. if cw<wm*1.3 else .82); cy=yr*H+r.randn()*ch*.14; L=[]; pk=r.uniform(-.35,.35)
-            for v,n,g in((0.,4,.185),(.36,5,.165),(.68,6,.135)):
+            for v,n,g in((0.,5,.155),(.33,7,.135),(.66,8,.108)):
                 for i in range(n):
                     u=-1+2*(i+.5)/n+r.uniform(-.10,.10); wd=(.58,.82,1.)[int(v*3)]; top=(1-abs(u-pk*(1-v))**1.7)*.55; L.append((cxx+u*wd*cw*.44+pk*cw*.10*(1-v),cy-ch*(.42-v)-ch*top*(1-v)*.62,cw*g*r.uniform(.72,1.28)))
             L.sort(key=lambda q:q[1]); shd=[int(v) for v in(max(0,cxx-cw*.8),min(W,cxx+cw*.8),max(0,cy-ch*1.3),min(H,cy+ch*1.1))]; x0,x1,y0,y1=shd
@@ -164,16 +164,19 @@ def cloudbank(name,W,H,rows,cream,wash,deep,seed,solid=True,f=1.):
             for i,(a,b,rd) in enumerate(L):
                 q0,q1,p0,p1=[int(v) for v in(max(0,a-rd-6),min(W,a+rd+6),max(0,b-rd-6),min(H,b+rd+6))]
                 if q1-q0<6 or p1-p0<6: continue
-                Q=(slice(p0,p1),slice(q0,q1)); yy,xx=np.mgrid[p0:p1,q0:q1].astype(np.float32); dd=np.hypot((xx-a)*1.02,yy-b)*(1+.05*np.sin(np.arctan2(yy-b,xx-a)*3+i)); m=ss(rd+.8,rd-.8,dd); v=(yy-cy)/ch+.45; lo=((xx-a)*.45+(yy-b))/rd
-                sh=ss(.42,.86,v*.62+lo*.30+(n1[Q]-.5)*.6+(n2[Q]-.5)*.35)[...,None]; ds=ss(.80,1.10,v*.75+lo*.34+(n1[Q]-.5)*.4)[...,None]; c=cream*(1.03-.10*n2[Q][...,None]); c=c*(1-sh*.85)+wash*sh*.85; c=c*(1-ds*.8)+deep*ds*.8; p=np.zeros(m.shape,np.float32)
+                Q=(slice(p0,p1),slice(q0,q1)); yy,xx=np.mgrid[p0:p1,q0:q1].astype(np.float32); dd=np.hypot((xx-a)*1.02,yy-b)*(1+.022*np.sin(np.arctan2(yy-b,xx-a)*3+i)); m=ss(rd+.8,rd-.8,dd); v=(yy-cy)/ch+.45; lo=((xx-a)*.45+(yy-b))/rd
+                sh=ss(.24,.80,v*.60+lo*.36+(n1[Q]-.5)*.6+(n2[Q]-.5)*.35)[...,None]; ds=ss(.66,1.05,v*.74+lo*.34+(n1[Q]-.5)*.4)[...,None]; c=cream*(1.03-.10*n2[Q][...,None]); c=c*(1-sh*.85)+wash*sh*.85; c=c*(1-ds*.8)+deep*ds*.8; p=np.zeros(m.shape,np.float32)
                 if rd>cw*.115 and r.rand()<.5: t=np.linspace(0,1,12); dr=1 if a>cxx else -1; g0=r.uniform(-2.2,-1.5); stroke(p,[(a+dr*rd*(.66-.44*q_)*math.cos(g0+q_*4.7)-q0,b+rd*(.66-.44*q_)*math.sin(g0+q_*4.7)-p0) for q_ in t],lw*.62,seed+i,.5)
                 for j in range(int(rd/11)): e=r.uniform(-.5,.3)*rd; g_=b+r.uniform(.35,.8)*rd; stroke(p,[(a+e-q0,g_-p0),(a+e+r.uniform(.18,.4)*rd-q0,g_-p0-r.uniform(0,3))],lw*.45,j,.4)
-                line=np.maximum(blur(p,.6)*ss(rd-2,rd-6,dd),ss(rd-lw*1.1,rd-lw*.75,dd))*m; c=c*(1-line[...,None]*.95)+PEN*line[...,None]*.95; im[Q]=im[Q]*(1-m[...,None])+c*m[...,None]; al[Q]=np.maximum(al[Q],m)
+                line=np.maximum(blur(p,.6)*ss(rd-2,rd-6,dd),ss(rd-lw*1.1,rd-lw*.75,dd)*(1-.75*ss(.25,.7,(yy-b)/rd)*(v<.72)))*m; c=c*(1-line[...,None]*.95)+PEN*line[...,None]*.95; im[Q]=im[Q]*(1-m[...,None])+c*m[...,None]; al[Q]=np.maximum(al[Q],m)
     wr(PL+name,np.clip(im*GR,0,1),al)
 def clouds():
-    cr,wa,de=[np.array(v,np.float32) for v in((.93,.80,.55),(.80,.42,.17),(.52,.17,.07))]; cloudbank('veil_r1.png',3000,520,[(.36,250),(.50,330),(.68,420)],cr,wa,de,11,False)
-    cloudbank('bank_gold_r1.png',3600,877,[(.17,330),(.28,430),(.41,560)],cr,wa,de,5,True,1.3)
-    cr,wa,de=[np.array(v,np.float32) for v in((.80,.62,.50),(.52,.16,.13),(.24,.035,.045))]; cloudbank('bank_red_r1.png',3600,877,[(.17,350),(.28,440),(.42,560)],cr,wa,de,7,True,1.3)
+    cr,wa,de=[np.array(v,np.float32) for v in((.93,.80,.55),(.80,.42,.17),(.52,.17,.07))]; cloudbank('veil_r1.png',3000,640,[(.40,260),(.49,380),(.60,420),(.68,400)],cr,wa,de,11,False)
+    cloudbank('bank_gold_r1.png',3600,1030,[(.29,330),(.38,430),(.49,540)],cr,wa,de,5,True,1.3)
+    redbank()
+def redbank():
+    """behind him: darker and quieter than the others, with a finer line, because the camera goes close here"""
+    cr,wa,de=[np.array(v,np.float32) for v in((.66,.40,.28),(.42,.10,.075),(.20,.028,.038))]; cloudbank('bank_red_r1.png',3600,1030,[(.29,300),(.37,380),(.47,460)],cr,wa,de,7,True,.72)
 def throne():
     """no angels and no crosses over a fool: dark empty niches with a turned wooden grille"""
     a=rgba(C+'throne.png'); h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w].astype(np.float32); m=np.zeros((h,w),np.float32); p=np.zeros((h,w),np.float32); r=np.random.RandomState(2)
@@ -181,7 +184,7 @@ def throne():
         q=[(x0,NY1),(x0,NY0+46),(x0+(x1-x0)*.2,NY0+14),((x0+x1)/2,NY0),(x1-(x1-x0)*.2,NY0+14),(x1,NY0+46),(x1,NY1)]; np.maximum(m,polym(h,w,q,1.),out=m); pen(p,q,4.5,int(x0))
         for i in range(1,4): x=x0+(x1-x0)*i/4; stroke(p,[(x,NY0+18),(x,NY1)],5,i,.8); [cv2.circle(p,(int(x),int(y)),6,1.,2,cv2.LINE_AA) for y in range(int(NY0)+50,int(NY1)-8,34)]
     rgb=a[...,:3]; over(rgb,np.array([.17,.095,.07],np.float32)*1.,m); rgb*=(1+(grain(h,w,1.,3)-1)*.5*m[...,None]); over(rgb,np.array([.50,.33,.20],np.float32),blur(p,.6)*ss(0,.5,m)*.8); over(rgb,PEN,blur(np.roll(p,3,1),.6)*(1-blur(p,.6))*m*.9); wr(C+'throne_r1.png',rgb,a[...,3])
-NICHE=[(541,664),(700,800),(812,900),(916,1040)]; NY0,NY1=120,318
+NICHE=[(541,664),(697,803),(811,908),(916,1040)]; NY0,NY1=120,334
 def rig():
     r=json.load(open('assets/cut/s07/king/rig.json',encoding='utf-8')); P=r['parts']
     for n in('armR','armL','foreR','foreL'): p=P[n]; p['pivot']=[v*2 for v in p['pivot']]; p['scale']=.5

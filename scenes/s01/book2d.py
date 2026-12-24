@@ -53,10 +53,16 @@ class Book:
         """a thread of smoke from the wick, and the ember"""
         fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.02)); u=q[2]; px=2666.7/u; d=t-t0
         if d<=0 or k<=0: return
-        S=b.S; n=260; h=np.linspace(0,1,n)**1.15; rise=min(.95,d*.62); H=h*rise; a=d-H/.62; am=.012+.10*H; x=am*(np.sin(H*9-d*3.1)+.6*np.sin(H*17-d*4.7+1))*np.clip(H/.12,0,1); w=.010+.055*H; xs=q[0]+x*px; ys=q[1]-H*px
-        den=.30*np.exp(-H*1.5)*np.clip((rise-H)/.12,0,1)*np.exp(-np.maximum(0,d-life)*1.1*(1-.5*h))
-        for s_,o in((-1,.7),(1,.7),(0,1.)): S.points(np.stack([xs+s_*w*px*.35*np.sin(H*13+d*2),ys],1),w*px*2.0,np.stack([np.full(n,.50),np.full(n,.52),np.full(n,.60),den*o*k*.20],1),blend='add')
+        S=b.S; n=260; h=np.linspace(0,1,n)**1.15; rise=min(.95,d*.62); H=h*rise; a=d-H/.62; am=.012+.10*H; x=am*(np.sin(H*9-d*3.1)+.6*np.sin(H*17-d*4.7+1))*np.clip(H/.12,0,1); w=.011+.12*H**1.3; xs=q[0]+x*px; ys=q[1]-H*px
+        den=.30*np.exp(-H*2.1)*(.62+.38*np.sin(H*21-d*5.3)*np.sin(H*8.3+d*1.9+1.))*np.clip((rise-H)/.12,0,1)*np.exp(-np.maximum(0,d-life)*1.1*(1-.5*h))
+        for s_,o in((-1,.7),(1,.7),(0,1.)): S.points(np.stack([xs+s_*w*px*.35*np.sin(H*13+d*2),ys],1),w*px*2.0,np.stack([.40+.75*np.exp(-H*26)*math.exp(-d*.7),.385+.16*np.exp(-H*26)*math.exp(-d*.7),np.full(n,.385),den*o*k*.095*np.minimum(1.,.011/w+.35)],1),blend='add')
         e=math.exp(-d*em)*k*(1+.18*math.sin(d*9.)*math.sin(d*4.1)); S.points([(q[0],q[1]+2)],[16],(2.2,.55,.10,e),blend='add'); S.points([(q[0],q[1]+2)],[90],(1.,.30,.06,.20*e),blend='add')
+    def breath(b,t,P,m,t0):
+        """what the snail blows: a few pale wisps from its mouth to the flame"""
+        d=t-t0; k=math.exp(-max(0,d-.16)*9.)*min(1,d*25)
+        if k<.02: return
+        r=np.random.default_rng(3); F=np.array(PT.flame_pos(P)); M=np.array(m); u=np.clip(d/.17,0,1.15)*r.uniform(.15,1.,90)**.6; Q=M+(F-M)*u[:,None]+r.normal(0,1,(90,3))*(.012+.05*u)[:,None]; q=[PT.project(P,tuple(v)) for v in Q]; px=2666.7/np.array([v[2] for v in q]); S=b.S
+        S.points(np.array([(v[0],v[1]) for v in q]),(.05+.10*u)*px,np.stack([np.full(90,.62),np.full(90,.50),np.full(90,.36),.05*k*(1.1-.6*u)],1),blend='add')
     def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.,spot=(0.,0.,.1,0.)):
         """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page."""
         S=b.S; rgb,pg=f if isinstance(f,tuple) else b.frame(int(round(t*24)) if f is None else f); fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.01)); fx,fy=(q[0]/1920+.5,q[1]/1080+.5) if q else (-9,-9); ins=1. if q and -.1<fx<1.1 and -.15<fy<1.1 else 0.

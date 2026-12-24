@@ -71,7 +71,7 @@ def flame_pos(P): return (CANDLE[0],CANDLE[1],.40+P['candle_h']+.055)
 THUD=2.5+LIFT+.50
 
 # ---------------------------------------------------------------- scene 19: the same book, later that night
-END=(.13,-.33,.335); ENDEL=14.; ENDD=3.62; ENDF=3.05          # the last picture: what the camera looks at (book units), its height in degrees, its distance, what is sharp
+END=(.115,-.352,.335); ENDEL=14.; ENDD=3.62; ENDF=3.05          # the last picture: what the camera looks at (book units), its height in degrees, its distance, what is sharp
 T3=11.0; TEND=19.5; THUD19=16.95; CLICKS=(17.45,17.90); OUTAT=19.12
 def pg(X,Y): return FC[0]+X/2320.,FC[1]-Y/2320.          # page units (frame centre, y down) -> book units
 def zd(z): return 50/36*1920/(2320.*z)                    # page scale on screen -> camera distance
@@ -103,6 +103,7 @@ def s19(t):
     puff=PUFF(t-THUD19-.03); a=pr(t,OUTAT,OUTAT+.30); fl=flick(t)*(1-.62*puff)*(1-.40*sm(pr(t,19.02,19.12)))*(1-smr(a)); lit=1.; bl=sm(pr(t,19.00,19.16))-.55*sm(pr(t,18.80,18.95))*(1-sm(pr(t,19.0,19.06)))          # bl: the snail draws breath, the flame leans to it; it blows, the flame leans away
     return dict(now=t,az=az,el=el,dist=math.exp(spline(t,lz)),target=tg,lens=50.,fstop=mix(22,5.6,sm(pr(t,13.,16.))),theta=close_board(t),close=1. if t>=15.15 else 0.,leaves=lv,straps=(strapclose(t,CLICKS[1]),strapclose(t,CLICKS[0])),flame=max(0.,fl),bend=(-.8*puff+.12*nz(t*1.7,15)+.05*nz(t*4.1,16)+.62*bl,.12*nz(t*1.3,18)+.42*bl),lit=lit,fill=mix(1.,.30,smr(a)),warm=w,focus=mix(math.exp(spline(t,lz))*.94,ENDF,n),candle_h=.20,ember=mix(2.,14.,smr(a)))
 
+_c,_s=math.cos(math.radians(31)),math.sin(math.radians(31)); SNOUT=(.55-.70*_c+.80*_s,-.70*_s-.80*_c,.15)          # the snail's mouth on the table (tb(-.70,-.80) in book3d.py)
 def snail19(t):
     """the real snail on the desk, on the clock of the 3D frames. h1,h2: how far each eye horn is out (the thud drives them in); head, body: a small step; duck: head pulled in; cand: head up, horns turned to the candle. Then it draws breath (back and up), blows (forward), the candle goes out, and it goes to bed: horns and head in"""
     a=THUD19+.05; inn=smr(pr(t,a,a+.10)); h1=1-inn*(1-smr(pr(t,17.70,17.92))); h2=1-inn*(1-smr(pr(t,17.84,18.06))); duck=inn*(1-smr(pr(t,17.72,17.98))); bed=smr(pr(t,OUTAT+.14,OUTAT+.34))
@@ -128,7 +129,7 @@ def film(o): return next(T3N+k/24 for k in range(2000) if clock(T3N+k/24)>=o-1e-
 def plate(t=0):
     """the camera of the big light picture: straight down, a little wider than the widest view"""
     P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(ZP),target=(*pg(0,40),H)); return P
-VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.85,-88),(4.55,-345),(4.95,-345),(T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.85,864),(4.55,915),(4.95,915),(T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.85,1.22),(4.55,1.46),(4.95,1.48),(T3N,.405)]          # out, down to the snail, over to the Fool who looks at us, out again
+VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.85,-88),(4.55,-345),(5.16,-345),(T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.85,864),(4.55,915),(5.16,915),(T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.85,1.22),(4.55,1.46),(5.16,1.49),(T3N,.405)]          # out, down to the snail, over to the Fool who looks at us, out again
 def flat19(t):
     """out from the page of s18 to the view of s01 at 6 s, down to the foot of the page, out again"""
     P=s19(T3); P.update(el=math.pi/2,az=0.,dist=zd(math.exp(spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*pg(spline(t,VX),spline(t,VY)),H)); return P

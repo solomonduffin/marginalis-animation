@@ -61,8 +61,8 @@ class Margin:
         for q,c in zip((.375,1.375,2.0),TC):
             if q-.375<=p<q: to,AL,FL=c[0]-5,c[1]+13,c[2]+20
             elif q<=p<q+.25: to,AL,FL=c
-        sw=math.sin(p*2.6); arm=pick(p,[(0,None),(2.25,'look'),(3.,'rest'),(DARK+.125,'up'),(DARK+.5,'sink'),(US,'lap')])
-        if arm: to,AL,FL=dict(look=(-3,58,92),rest=(-3,24,60),up=(-5,105-6*math.sin(p*12),48),sink=(2,52,60),lap=(-3,16+1.2*math.sin(p*1.6),24))[arm]
+        sw=math.sin(p*2.6); arm=pick(p,[(0,None),(2.25,'look'),(3.,'rest'),(DARK+.125,'up'),(DARK+.5,'sink'),(DARK+.625,'low'),(US+.125,'over'),(US+.25,'lap')])
+        if arm: to,AL,FL=dict(look=(-3,58,92),rest=(-3,24,60),up=(-5,105-6*math.sin(p*12),48),sink=(1,66,58),low=(3,40,48),over=(-1,11,14),lap=(-3,16+1.2*math.sin(p*1.6),24))[arm]
         pose=dict(root=(8 if arm is None else 4,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(pick(p,[(0,6),(2.25,-2),(2.5,8),(3.,3),(DARK+.125,-3),(DARK+.5,5),(US,-9),(US+.125,-13)])+(2*math.sin(p*1.9) if p<US else .8*math.sin(p*1.6)),0,0),crest=(pick(p,[(0,0),(1.625,-14),(2.,-4),(3.,4),(DARK,-16),(DARK+.5,0),(US,8),(US+.25,3)]),0,0))
         pose=add(pose,dangle(t,.8)); face=pick(p,[(0,'concentrate'),(2.125,'curious'),(2.375,'shock'),(2.75,'happy'),(3.25,'wonder'),(DARK+.125,'delight'),(DARK+.5,'happy'),(US,'us'),(US+1.,'blink'),(US+1.125,'us'),(US+2.5,'blink'),(US+2.625,'us')]); sw={}
         if face=='us': face,sw='happy',dict(eyes='fwd',brows='calm',mouth='smile')
@@ -79,4 +79,4 @@ class Margin:
             with S.group(mask=g['tex'],invert=True,blend='add'):
                 fl=1+.06*math.sin(t*7)+.04*math.sin(t*11.3); rays(S,HX,HY,15,k=.55*lk*fl*k); S.points([(HX,HY)],[330*fl],(.62,.50,1.,.34*lk*k)); S.points([(HX,HY)],[92*fl],(.90,.84,1.,.85*lk*k)); S.points([(HX,HY)],[34],(1.6,1.5,1.9,1.*lk*k))
             S.points([(HX,HY-20)],[560*fl],(.42,.30,.95,.13*lk*k),blend='add')
-        outsider(S,t+3.,IX,IY,56,open=1.,opacity=1.*k)
+        c=smooth(max(0.,min(1.,(t-.9)/1.5))); outsider(S,t+3.,IX,IY,56,open=1.-.42*c,opacity=(1.-.45*c)*k)          # it calms down and turns on, small, in its window: here the snail and the Fool act

@@ -18,7 +18,7 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - First shot: fist on the Compass, the gold face behind it is eclipsed from 3.3 to 9.2 s, the drawing leg passes behind him, the rod is thicker at the leg; a stone collar joins drum and shaft.
 - `roman.py` (run after `letters.py`) takes the Roman numerals off the pink ring.
 
-**State at the pause, 00:47:** done: all changes above, scene.py runs, checked in 30 test frames. Half done: no video of this version yet; out/scenes/s09.mp4 is still the version before (preview was waiting in the GPU line). Next: `render.py s09 --preview --smooth`, look at it, then `--final`.
+**State, 01:07:** the new version exists as a full preview, 960x540 at 24 frames (out/preview/s09.mp4). out/scenes/s09.mp4 is still the version BEFORE this round: the final has to be rendered (`render.py s09 --final`, about 4 minutes on the GPU).
 
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
@@ -74,6 +74,8 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - The tower of the film: `assets/cut/s09/crown.png` (parapet), `shaft.png`, `d_floor.png` (red wheel on top); drawn by `world.tower()`. Do not rename.
 
 ## Weak spots
+- From about 18.0 to 19.3 he is small (the whole page is in frame): his cowering and the first pull read as shapes, not as a face.
+- The painted print and the drawn light are still two hands; the pale place behind him softens it, it does not remove it.
 - The ink lines on the buckled page slide a little while the page trembles (19.5-22.0).
 - `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost. `python scenes/s09/tower_card.py OUT.png` makes a new one; compare its size (1134x2148) before replacing the old card.
 - The Fool is small in the wide shots (8.5-12.6); his leaning after the pen is a detail there.

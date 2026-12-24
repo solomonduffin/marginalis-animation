@@ -100,10 +100,8 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - The kneeling bearer in pink has a hard brown line inside his sleeve (the joint of the shared rig), plain at 12.0 to 13.5.
 
 ## Joins, 24 December, third round
-- s04 -> s05: same pose, same ring, same place.
-- s05 -> s06: place, size, camera, sun, crown, Marotte and people are the same; the pose of the Fool and the top of the sky are new, so s06 has to take over the pose and bake its cloth again (out/handover/s05_last_NOTE.txt says how).
+- s04 (final of 00:10) -> s05 (final of 00:59): same pose, same ring, same place. Checked side by side.
+- s05 -> s06, 01:00: place, size, camera, sun, crown, Marotte and people are the same; the pose of the Fool and the top of the sky are new. The code of s06 has the new pose already; the s06 video on disk (00:17) still shows the old pose and the old flaky sky, so it does not fit until its next final (out/handover/s05_last_NOTE.txt).
 - audio/cues/s05.json: 8.5 to 10.08 needs the new times (table).
 
 Older versions: out/versions/s05_r0014.mp4 (before this round), out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.
-
-**State at the pause, 00:45:** done: all code and parts of the third round, stills checked, hand-over pictures s05_first and s05_last written. Half done: the final (render.py s05 --final) waits in the queue; out/scenes/s05.mp4 is still the version of 00:14. Next: check the final, render last_nofool.py, copy the hand-over files.

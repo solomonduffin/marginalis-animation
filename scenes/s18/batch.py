@@ -6,7 +6,7 @@ with gpu_slot('s18 frames'):
     if st:
         S=Stage(ss=1); X.setup(S)
         for r in st:
-            f,b,k=map(float,r.split(':')); ts=[f+i/k for i in range(int((b-f)*k+.5))]; c=6; w,h=320,180; im=Image.new('RGB',(c*w,-(-len(ts)//c)*(h+14)))
+            f,b,k=map(float,r.split(':')); ts=[f+i/k for i in range(int((b-f)*k+.5))]; c=5; w,h=480,270; im=Image.new('RGB',(c*w,-(-len(ts)//c)*(h+14)))
             d=ImageDraw.Draw(im)
             for i,t in enumerate(ts): S.begin(t); X.draw(S,t); g=Image.fromarray(S.finish()).resize((w-3,h),3); x,y=(i%c)*w,(i//c)*(h+14); im.paste(g,(x,y+14)); d.text((x+3,y+2),f'{t:.3f}',fill='#fff')
             save.append((im,f'out/frames/s18_strip_{f:.1f}.jpg'))

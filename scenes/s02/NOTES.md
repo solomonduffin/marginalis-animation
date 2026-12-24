@@ -1,9 +1,5 @@
 # s02 The good valley: notes (round 6)
 
-<!--PAUSE-->STATE AT THE PAUSE (24 Dec, 00:50). Done: round 6 is written in scene.py, zonec.py and bake_r6.py and was seen in stills and a strip (out/frames/s02_r6_strip_13.5.jpg).
-Half done: check stills (tag r6b) wait in the GPU line; out/scenes/s02.mp4 is still round 5.
-Next: look at the stills, compare frame 0 and the last frame with out/handover, render --final, export s02_last.png if it changed.<!--/PAUSE-->
-
 19 s, one travelling shot to the right with four rests: the page, the hat, the snail, the trick. Files: scene.py (zones A and B, camera, far planes), dog.py (dog and butterfly), zonec.py (builders, pig, Fool, snail, the trick, the close look at his face, the wood), valley.py (the painted set, shared, unchanged), cpu.py (quick look without the graphics card), bake_r6.py, bake_r5.py and bake_r4.py (drawings of rounds 6, 5 and 4), bake_r3.py, bake_fool2.py, bake_r2.py (earlier drawings).
 Older versions are whole in out/versions/s02_r1, s02_r2, s02_r5 (round 5), s02_dir and s02_dir2 (round 3 video with the round 4 sources, the far planes and the digger before round 5).
 
@@ -21,7 +17,7 @@ Older versions are whole in out/versions/s02_r1, s02_r2, s02_r5 (round 5), s02_d
 - 16.5 the smile stays and the eyes go, 16.625 the arm sinks. The camera goes in to him, past the others (16.4 to 16.8). 16.75 to 17.125 his dropped face, large, four poses: eyes on them, then down.
 - 17.25 to 17.5 he lifts his head and looks up at the open rafters of the half-built house (three poses). In scene 05 he finishes it.
 - 17.625 he lifts the Marotte, 17.75 to 18.0 she is at his cheek, he bends his head down to her, she looks up at him, both sad.
-- 18.125 he turns away and walks to the right; only now the first tree comes in (from 18.06), 18.25 and 18.375 he goes behind it. 18.46 to 18.95 trees pass; the trunk that scene 03 opens on fills the frame, in its old place.
+- 18.125 he turns away and walks to the right; only now the first tree comes in (from 18.1), 18.25 to 18.5 he walks behind it, the Marotte last. 18.46 to 18.95 trees pass; the trunk that scene 03 opens on fills the frame, in its old place.
 
 ## Sound cues
 0.0 plough and harness | 0.125 flutter | 0.5 dog out of the grass, running (steady to 2.875) | 2.875 dog stops | 3.375 leap, sheep scatter | 5.0 bump, leaves | 5.375 paper lifts, 5.5 to 6.5 paper flutter | 6.625 paper lands | 6.875 leap | 7.0 to 7.375 growl and tug | 8.25 dog through legs | 8.5 grunt | 9.0 beam on cap | 9.375 cap flies | 10.0 pat, 10.125 cap on pig, pat, pat to 10.375 | 10.5 to 11.125 near SILENCE | 11.125 bell of the cap | 11.375 dog bolts | 11.625 hop, 11.875 landing | 12.375 toe on shell | 12.75 thud | 13.125 hands and knees, small bells, 13.375 sits down with a bump | 13.75 to 14.0 SILENCE, only wind | 14.125 small bell | 14.625 stick on the ground | 15.0 bright small bell ("look!") | 15.25 breath in, 15.375 leap, whirr of the stick, bells to 15.625 | 15.75 landing | 15.875 a proud jingle, then nothing | 16.0 to 16.375 the spade STOPS: they look; wind | 16.375 the spade goes on (strokes about every half second): nobody claps | 16.625 one last bell as the arm sinks | 16.75 to 17.25 almost silence, the spade far away | 17.25 a creak of timber from the roof | 17.625 very small bell of the Marotte as he lifts her | 17.75 to 18.0 silence | 18.125 slow steps, stick on the ground, 18.125, 18.25, 18.375 | 18.1 a low breath from the wood | 18.42 to 18.95 dark whoosh of the trees
@@ -41,7 +37,7 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 - Time for this came from the snail (salute 0.25 s earlier), from getting up (one pose less) and from the pause before the wood.
 - New drawings (bake_r6.py): the Fool's eyes up to the side and down to the side (assets/cut/s02/fool2), the digger's glance (assets/cut/s02/cast4/builder1/head_look.png).
 - The villagers lose a little light while the camera goes in, so that they do not pull harder than his face.
-- The change of light at the start is about half as strong and takes three seconds (slow() in scene.py). The butterfly flies low over the dark soil, below the white horse.
+- The change of light at the start is about half as strong and takes three seconds (slow() in scene.py). From 0.6 to 2.2 the butterfly flies lower, over the dark furrows, under every hoof, and is drawn in front of the near grass there.
 
 ## Decisions in round 5
 - The far planes keep their ink and get rounder outlines (no straight facets on the great rock) and fine brush strokes that follow the forms; they stand paler (flat .20 to .24). The dark tree like a balloon and a blue smear are gone from far_ink.
@@ -64,8 +60,8 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 
 ## Frames
 - First frame: the same picture as out/handover/s02_first.png, pixel for pixel (still at 0.0). Not exported again.
-- Last frame: exported again to out/handover/s02_last.png (still at 18.9583). Nearly the same picture as before; in the finished video the trunk lies on the first frame of out/scenes/s03.mp4 (24 Dec, 00:10) with a shift under 0.02 px.
-- Video of round 5: out/scenes/s02.mp4, 456 frames, 19.000 s. Its first frame lies on the last frame of out/scenes/s01.mp4 (24 Dec, 00:15) with a shift under 0.01 px.
+- Last frame: exported again to out/handover/s02_last.png (still at 18.9583; the trunk is in the same place, at most 8 of 255 steps different from the picture before). In the finished video it lies on the first frame of out/scenes/s03.mp4 (24 Dec, 01:02) with a shift under 0.02 px.
+- Video of round 6: out/scenes/s02.mp4, 456 frames, 19.000 s, 24 Dec, 01:14. Its first frame lies on the last frame of out/scenes/s01.mp4 (24 Dec, 00:15) with a shift under 0.01 px.
 
 ## Decisions in round 3
 - assets/cut/s02/cast3 holds s02's own copies of poet, painter and the two builders: thinner and darker cut edge, poet in old rose, carrier in sage green, so the painter is the one blue figure until the Fool comes. The shared cast is untouched, so scene 06 still shows them in blue. To match, load these folders instead of the cast rigs (same parts, same poses).
@@ -80,4 +76,6 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 - The horse is still one drawing with moving legs. The sheep slide a little as they scatter.
 - The painter enters through the right edge of the frame between 2.3 and 2.8 s, because the camera runs with the dog.
 - The camera runs fast from 7.4 to 8.6 s, because it follows the dog, and in the last half second, through the wood.
-- The leap over the snail is long for one bound; he walks back past the snail behind its shell.
+- The leap over the snail is long for one bound.
+- The camera goes in to his face in 0.4 s (16.4 to 16.8): quick, because the four large poses need the time.
+- When he walks into the wood he is seen from the waist up; the first tree sweeps over him while he walks behind it.

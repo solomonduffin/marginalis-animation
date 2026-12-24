@@ -78,7 +78,15 @@ FP=[(1586,1467),(1606,1450),(1630,1437),(1648,1462),(1668,1482),(1682,1513),(168
 def fistcut():
     x0,y0,x1,y1=1520,1410,1716,1660; a=I[y0:y1,x0:x1].astype(np.float32); al=polym(a.shape,spl(FP,closed=True),(x0,y0)); lab=cv2.cvtColor(a.astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); X,Y=np.meshgrid(np.arange(x0,x1),np.arange(y0,y1))
     red=np.clip((lab[...,1]-166)/8,0,1)*((Y<1480)|(Y>1612)); red=G(cv2.dilate(red,np.ones((5,5),np.uint8)),1.)[...,None]; a=a*(1-red)+np.array([236,196,166],np.float32)*red; return a,G(cv2.dilate(al,np.ones((3,3),np.uint8)),.9),softink(a,np.ones(al.shape,np.float32)),(x0,y0)
-FIST=fistcut()
+FL=dict(out=[(437,100),(474,140),(500,188),(562,252),(610,330),(640,420),(655,510),(656,560),(666,620),(642,690),(604,752),(580,822),(548,868),(480,884),(390,880),(290,884),(206,866),(168,816),(150,740),(130,640),(124,550),(130,440),(146,346),(182,284),(236,244),(292,208),(362,150)],
+ pen=[([(268,272),(330,242),(420,228),(500,256),(556,306),(568,350)],6),([(268,272),(236,326),(236,384),(270,406),(332,392),(388,344),(440,332),(504,366),(572,396),(616,432)],6.5),([(270,406),(238,448),(252,488),(312,502),(400,482),(480,500),(544,536),(622,562)],6.5),([(312,536),(262,580),(242,620),(272,654),(342,662),(440,666),(520,686),(596,692)],6),([(236,312),(192,370),(172,450),(166,540),(180,608),(214,640),(248,642)],6),([(446,700),(332,706),(272,722),(238,778),(252,812),(302,848)],6),([(488,698),(530,750),(556,812)],5.5),([(424,798),(432,832)],4),([(437,106),(470,160),(466,212)],5),([(604,470),(622,500),(618,536)],4),([(600,596),(622,622),(612,660)],4)])
+def finefist():
+    """the card's fist traced line by line at four times its size, with the thin brown pen of the face; the skin under it is the card's own, its wide strokes taken out"""
+    a,_,_,o=fistcut(); h,w=a.shape[:2]; f=lambda z:[(x/4,y/4) for x,y in z]; base=G(calm(noink(a,11,4),1.15),2.2); hp=PG['ochreC'][:h,:w]-G(PG['ochreC'][:h,:w],2.5); base=base*(1+hp/PG['ochreC'][:h,:w].mean((0,1))*1.0)*np.array([1.03,.99,.96],np.float32)
+    d=Pen((0,0,w,h)); d.seed=77; c=spl(f(FL['out']),closed=True); m=d.poly(c); al=G(cv2.dilate(m,np.ones((5,5),np.uint8)),.8); d.line(f(FL['out']+FL['out'][:1]),7.2,.95,.6); [d.line(f(z),k,.95,.3,seed=n) for n,(z,k) in enumerate(FL['pen'])]; q=np.clip(d.ink*pend(h,w,177),0,1); sh=np.clip(G(d.ink,5)-.12,0,1)*.42; X,Y=np.meshgrid(np.arange(w),np.arange(h)); sh=sh+np.clip((X/w-.62),0,1)*.35
+    bl=sum(np.exp(-(((X-x/4)/11.)**2+((Y-y/4)/8.)**2)) for x,y in((585,478),(590,625),(560,735),(330,560)))[...,None]*.34; base=base*(1-bl)+np.array([226,122,88],np.float32)*bl          # rubbed red at the knuckles, as on his cheeks
+    c=base*(1-sh[...,None]*np.array([.55,1.,1.2],np.float32)); c=np.where(m[...,None]>.3,c,AGED); c=c*(1-q[...,None]*.86)+INKC*.80*q[...,None]*.86; return c.clip(0,255),al,q*.95,o
+FIST=finefist()
 def fist(d,x,y,deg,k=1.,flip=False):
     """closed round a shaft that runs through (x,y); deg = lean of the shaft; not flipped, the arm comes from the right"""
     a,al,q,o=FIST; r=np.radians(deg); R=np.array([[np.cos(r),-np.sin(r)],[np.sin(r),np.cos(r)]])@np.diag([-k if flip else k,k]); T=np.zeros((2,3)); T[:,:2]=R; T[:,2]=np.array([x-d.x,y-d.y])-R@(np.array(FC)-o); W=lambda im:cv2.warpAffine(im,T,(d.w,d.h),flags=cv2.INTER_CUBIC)
@@ -86,6 +94,16 @@ def fist(d,x,y,deg,k=1.,flip=False):
 def cardcloth(d,p0,p1,q0,q1,box,k=None,ink=True):
     """the card's own sleeve, turned: p0->q0 with the direction p0p1 -> q0q1. returns picture and mask"""
     p0,p1,q0,q1=[np.array(v,float) for v in(p0,p1,q0,q1)]; a=p1-p0; b=q1-q0; s=k or np.hypot(*b)/np.hypot(*a); t=np.arctan2(b[1],b[0])-np.arctan2(a[1],a[0]); R=s*np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]]); T=np.zeros((2,3)); T[:,:2]=R; T[:,2]=q0-[d.x,d.y]-R@(p0-[box[0],box[1]]); im=C2(*box); im=im if ink else noink(im); bl=polym(im.shape,[(846,1330),(900,1330),(900,1560),(868,1586),(838,1640),(818,1668),(810,1640),(824,1500)],(box[0],box[1]))[...,None]; bl=G(bl[...,0],1.)[...,None]; im=im*(1-bl)+PG['blueC'][:im.shape[0],:im.shape[1]]*bl; return cv2.warpAffine(im,T,(d.w,d.h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+def strip(im,A,B,P,Q,wh,n=48):
+    """im between its two long edges A and B -> between P and Q (upper, lower edge of the target). returns picture, mask"""
+    e=lambda p:(lambda c,u:np.stack([np.interp(np.linspace(0,1,n),u,c[:,i]) for i in(0,1)],1))(*(lambda c:(c,np.r_[0,np.cumsum(np.hypot(*np.diff(c,axis=0).T))]/np.hypot(*np.diff(c,axis=0).T).sum()))(spl(p))); a,b,p,q=[e(np.array(z,float)) for z in(A,B,P,Q)]; w,h=wh; mx=np.zeros((h,w),np.float32); my=mx.copy(); k=np.zeros((h,w),np.uint8)
+    for i in range(n-1):
+        t=np.array([p[i],p[i+1],q[i+1],q[i]],np.float32); H,_=cv2.findHomography(t,np.array([a[i],a[i+1],b[i+1],b[i]],np.float32)); m=np.zeros((h,w),np.uint8); cv2.fillConvexPoly(m,np.round(t*16).astype(np.int32),1,cv2.LINE_8,4); y,x=np.where(m>0); z=H@np.stack([x,y,np.ones(len(x))]); mx[y,x]=z[0]/z[2]; my[y,x]=z[1]/z[2]; k|=m
+    return cv2.remap(im.astype(np.float32),mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).clip(0,255),k.astype(np.float32)
+def sleevecloth():
+    """the hanging sleeve of the card, stick and fist gone, the ghosts of the other side and the red of the stick calmed"""
+    rgb,al,o,k=B.kit('foreR'); a=rgb*al[...,None]+np.array([214,160,98],np.float32)*(1-al[...,None]); l=cv2.cvtColor(a.clip(0,255).astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); m=np.median(l[al>.9],0); l[...,1:]=m[1:]+np.array([.5,3.],np.float32)+(l[...,1:]-m[1:])*.45; lo=G(l[...,0],26); l[...,0]+=(lo.mean()-lo)*.35; return cv2.cvtColor(l.clip(0,255).astype(np.uint8),cv2.COLOR_LAB2RGB).astype(np.float32)
+SLV=sleevecloth(); ARMO=(lambda r:np.median(r[0][(r[1]>.9)&(r[0][...,0]>r[0][...,2]+45)],0))(B.kit('armR'))          # its colour is the colour of the upper arm
 def fade(d,p0,p1,wd):
     """the piece melts into the one under it along a line; what lies to the right of p0->p1 stays"""
     X,Y=np.meshgrid(np.arange(d.w)+d.x,np.arange(d.h)+d.y); t=np.array(p1,float)-p0; t/=np.hypot(*t); s=(X-p0[0])*-t[1]+(Y-p0[1])*t[0]; s=s+5*nz(d.h,d.w,14,77); s=np.maximum(s,(p0[0]+14-X)*1.2); u=np.clip(s/wd,0,1); d.al=d.al*(u*u*(3-2*u)).astype(np.float32)
@@ -101,20 +119,28 @@ def arms3(s):
         t=cardcloth(d,(905,1800),(868,1560),(872,1466),(684,1374),(560,1330,912,1866),k=1.12)          # wrist to wrist, up the arm; its gold edge runs along the top
         o=[(664,1360),(730,1352),(790,1384),(838,1424),(872,1452),(884,1500),(872,1570),(846,1660),(806,1736),(752,1708),(700,1644),(656,1560),(634,1450)]; form(d,d.poly(spl([(872,1452),(902,1500),(904,1580),(866,1670),(806,1736),(840,1650),(862,1570)],closed=True)),'ochreD',7,shade=.45,seed=41); form(d,d.poly(spl(o,closed=True)),'blueC',8.5,seed=42,tex=t)
         hooks(d,[([(704,1410),(770,1448),(836,1482)],6,.6),([(690,1470),(744,1560),(800,1620)],6,.55),([(676,1440),(690,1540),(740,1640)],5,.45)]); d.hatch([(648,1500),(690,1624),(746,1700),(796,1728)],36,13,-64,seed=43,al=.55);
-        fist(d,938,1524,-13,1.10,flip=True)
+        fist(d,938,1524,-13,.96,flip=True)
     draw(s,'aL_hug',(590,1330,1090,1830),hl,(727,1482),'armL',9.6,(980,1560,.0,660,1500,.16))
+    def hf(d):
+        """the forearm from the elbow to the cuff: the card's own sleeve with its own folds and ticks. Its elbow goes in under the upper arm"""
+        cap=[(1505+88*np.cos(z),1437+88*np.sin(z)) for z in np.linspace(0,6.283,18)[:-1]]; form(d,d.poly(spl(cap,closed=True)),'ochreC',8,seed=54,shade=.3)          # the point of the elbow
+        up=[(1530,1330),(1420,1338),(1300,1322),(1180,1284),(1084,1240),(1010,1206)]; lo=[(1508,1526),(1440,1538),(1340,1534),(1210,1494),(1090,1420),(972,1330)]; t,m=strip(SLV,[(20,120),(50,235),(96,322),(150,402),(212,478)],[(186,20),(284,104),(316,245),(331,362),(334,470)],[(x-d.x,y-d.y) for x,y in up],[(x-d.x,y-d.y) for x,y in lo],(d.w,d.h))
+        m=G(m,1.); q=softink(t,np.ones(m.shape,np.float32),1,10,20,74); lq=(q>.22).astype(np.uint8); n_,lb_,st_,_=cv2.connectedComponentsWithStats(lq,connectivity=8); q=q*(np.hypot(st_[:,2],st_[:,3])>34)[lb_]; t=t*ARMO/np.median(t[m>.5],0); cl=d.tex('ochreC'); u=np.clip(.40+.22*nz(d.h,d.w,34,5),.1,.8)[...,None]; t=t*(1-u*(1-q[...,None]))+cl*u*(1-q[...,None]); d.al=np.maximum(d.al,G(cv2.dilate(m,np.ones((5,5),np.uint8)),.8)); di=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); X,Y=np.meshgrid(np.arange(d.w)+d.x,np.arange(d.h)+d.y); v=np.clip((Y-np.interp(X,[x for x,_ in up][::-1],[y for _,y in up][::-1]))/210.,0,1)
+        t=t*(1-(.02+.22*v**2.2+.10*np.exp(-di/16.))[...,None]*np.array([.8,1.,1.1],np.float32)); d.col=d.col*(1-m[...,None])+t.clip(0,255)*m[...,None]; d.own=np.maximum(d.own,q*m*.95)
+        d.line(up,7.5,.86,.2); d.line(lo,8,.92,.2,seed=4); d.line([(x,y-9) for x,y in lo[1:4]],4,.4,.1,seed=8)
+        hooks(d,[([(1448,1346),(1420,1410),(1366,1452),(1330,1448)],6,.62),([(1392,1348),(1340,1400),(1290,1412)],5,.5),([(1060,1246),(1104,1290),(1160,1310)],5,.5),([(1032,1300),(1076,1356),(1130,1380)],5,.5)]); d.hatch([(1586,1470),(1545,1512),(1440,1532),(1340,1526),(1210,1486),(1100,1420)],30,12,66,seed=52,al=.62)
+    draw(s,'aR_fore',(900,1120,1660,1640),hf,(1505,1437),'armR',7.95,(900,1190,.0,1560,1480,.24))
     def hr(d):
-        """the forearm, bent up from the elbow to the stick: a bag of cloth that is gathered by a blue cuff before the fist"""
-        o=[(1380,1318),(1470,1330),(1552,1364),(1590,1430),(1580,1500),(1520,1556),(1430,1576),(1330,1574),(1236,1566),(1150,1534),(1082,1474),(1030,1404),(996,1352),(1016,1270),(1044,1196),(1130,1232),(1240,1280),(1320,1306)]
-        form(d,d.poly(spl(o,closed=True)),'ochreC',8.5,seed=51,shade=.26)
-        elbow=[(1386,1328),(1440,1372),(1476,1432),(1484,1492),(1462,1556),(1440,1500),(1420,1440),(1396,1384)]; m=G(d.poly(spl(elbow,closed=True)),5.); d.col*=1-m[...,None]*np.array([.24,.32,.36],np.float32)          # the shaded side of the fold
-        d.line([(1384,1326),(1438,1370),(1474,1430),(1484,1492),(1464,1560)],9,.95,.12); d.line([(1396,1346),(1416,1410),(1420,1470),(1404,1530)],7,.8,.2,seed=5)
-        hooks(d,[([(1384,1334),(1340,1392),(1282,1424),(1244,1420),(1232,1398)],7,.78),([(1398,1372),(1356,1450),(1286,1496),(1212,1500)],6.5,.72),([(1500,1500),(1538,1470),(1556,1420)],6,.6),([(1058,1238),(1110,1290),(1180,1322)],6,.66),([(1032,1300),(1082,1372),(1146,1412)],6,.62),([(1016,1354),(1060,1420),(1116,1462)],5.5,.55)])
-        d.hatch([(1584,1486),(1520,1552),(1430,1572),(1330,1570),(1236,1562),(1160,1534),(1090,1476)],44,12.5,66,seed=52,al=.6)
-        cuff=[(1052,1184),(1040,1236),(1018,1300),(990,1362),(950,1346),(916,1318),(930,1250),(960,1160),(1006,1168)]; form(d,d.poly(spl(cuff,closed=True)),'blueC',8.5,seed=50,shade=.36)
-        d.line([(1030,1192),(1016,1240),(994,1300),(968,1348)],6,.7,.15); d.line([(998,1182),(982,1236),(962,1290),(940,1332)],5,.5,.2,seed=9)
-        fade(d,(1380,1332),(1620,1372),40); d.line([(1384,1328),(1440,1352),(1500,1392)],7,.7,.1); fist(d,866,1196,-13,1.12)
-    draw(s,'aR_hug',(760,1050,1660,1740),hr,(1505,1437),'armR',9.3,(900,1190,.0,1560,1480,.24))
+        """a gathered blue cuff and the fist, closed round the stick"""
+        cuff=[(1046,1188),(1034,1236),(1012,1292),(986,1344),(948,1330),(914,1300),(926,1240),(950,1170),(1000,1170)]; t=cardcloth(d,(905,1800),(868,1560),(1046,1300),(930,1246),(560,1330,912,1866),k=1.0); form(d,d.poly(spl(cuff,closed=True)),'blueC',7.5,seed=50,shade=.34)
+        d.line([(1026,1194),(1012,1238),(992,1290),(968,1332)],5.5,.75,.15); d.line([(998,1182),(982,1232),(962,1282),(942,1318)],4.5,.6,.2,seed=9); d.hatch([(1040,1200),(1022,1262),(990,1338)],26,11,118,seed=53,al=.6)
+        fist(d,868,1206,-13,.95)
+    draw(s,'aR_hug',(760,1080,1120,1420),hr,(1505,1437),'armR',9.3,(900,1190,.0,1560,1480,.24))
+    def hc(d):
+        """the card's own hanging sleeve, but the hand is still closed round the stick: the arm that lifts the little one out of his lap and puts it down"""
+        a,al,o,k=B.kit('foreL'); h,w=al.shape; x0,y0=int(round(o[0]-d.x)),int(round(o[1]-d.y)); X,Y=np.meshgrid(np.arange(w),np.arange(h)); al=al*(1-G(polym((h,w),[(268,322),(300,318),(420,318),(420,560),(290,560),(250,446),(236,420),(246,360)],(0,0)),1.5)); q=softink(a,al); d.al[y0:y0+h,x0:x0+w]=al; d.col[y0:y0+h,x0:x0+w]=a; d.own[y0:y0+h,x0:x0+w]=np.maximum(q*al,(contour_ink(al,1,7,5,seed=35)*al*.8 if 'contour_ink' in globals() else 0)); fist(d,CARRY[0],CARRY[1],-100,.95)
+    ox,oy=B.KO['foreL']; draw(s,'aL_carry',(int(ox)-20,int(oy)-20,int(ox)+520,int(oy)+620),hc,(ox+176-B.KIT['foreL']['pivot'][0]*0,oy+13),'armL',9.6,(980,1560,.0,660,1500,.16))
+CARRY=(B.KO['foreL'][0]+292,B.KO['foreL'][1]+392)
 SHOE=np.array([(12,350),(30,300),(60,255),(110,215),(160,185),(200,150),(250,115),(320,88),(360,108),(420,122),(500,122),(560,106),(605,80),(636,14),(650,8),(662,20),(668,70),(702,130),(724,190),(716,238),(680,266),(620,276),(540,270),(460,276),(380,287),(310,322),(240,366),(190,401),(140,408),(80,391),(30,378)],float)/2
 def finish(name):
     """scissors close to the shoe; the ink of shoe and tassels as grey as it is on the card"""
@@ -147,6 +173,14 @@ def bust():
         json.dump(dict(hh=hh),open(f'{O}bust_{n}.json','w')); print(n,hw,hh)
     a=np.asarray(Image.open(C+'cock/wing.png').convert('RGBA')).astype(np.float32); al=G(cv2.erode((a[...,3]>200).astype(np.uint8),np.ones((3,3),np.uint8),iterations=4).astype(np.float32),1.); Image.fromarray(np.dstack([a[...,:3],al*255]).clip(0,255).astype(np.uint8)).save(O+'wing2.png')
     g=PG['gold'][200:264,200:264]; m=polym((64,64),spl([(6,30),(18,8),(40,4),(58,22),(52,46),(34,60),(14,52)],closed=True)); e=np.exp(-cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5)/4.); Image.fromarray(np.dstack([g*1.25*(1-e[...,None]*.5),m*255]).clip(0,255).astype(np.uint8)).save(O+'flake.png')
+def leaf():
+    """a torn flake of gold leaf, crumpled, seen from four sides (2 = nearly edge-on, 3 = its dull back). The gold is the belt of the card; and the glint"""
+    O=OUT+'others/'; b=C2(1010,1822,1240,1884); b=G(b,.6); t=np.concatenate([b,b[:,::-1]],1); t=np.concatenate([t,t[::-1]]*3)[:240,:240]; hp=t.mean(-1); hp=hp/np.maximum(G(hp,24),1); O_=[(26,100),(20,78),(38,56),(62,50),(70,30),(96,34),(112,18),(140,30),(164,22),(178,44),(200,58),(190,84),(196,104),(216,122),(204,146),(186,154),(178,182),(156,172),(140,190),(122,210),(104,188),(84,196),(66,206),(56,178),(44,160),(22,146),(34,124)]; F=[[(24,96),(40,52),(98,20),(112,112)],[(98,20),(170,24),(196,66),(112,112)],[(196,66),(214,138),(182,170),(112,112)],[(182,170),(124,206),(88,188),(112,112)],[(88,188),(62,200),(18,132),(112,112)],[(18,132),(24,96),(112,112)]]
+    for i,(sx,lum,k) in enumerate(((1.,(1.0,1.75,1.15,.62,.92,1.4),1.),(.72,(.62,1.2,1.9,1.35,.7,.55),1.),(.26,(1.5,1.9,2.0,1.6,1.4,1.5),1.),(.86,(.60,.46,.74,.52,.80,.42),.92))):
+        z=lambda p:[(120+(x-118)*sx+(y-112)*.16*(1-sx),120+(y-112)) for x,y in p]; m=polym((240,240),[tuple(q) for q in np.array(z(O_))+np.random.default_rng(5+i).normal(size=(len(O_),2))*2.5]); L=np.full((240,240),1.,np.float32)
+        for f,l in zip(F,lum): L=L*(1-(g_:=polym((240,240),z([(118+(x-118)*1.25,112+(y-112)*1.25) if (x,y)!=(112,112) else (x,y) for x,y in f]))))+l*g_
+        L=(.70*G(L,8.)+.30*G(L,2.2))*(1+.10*nz(240,240,16,31+i)+.05*nz(240,240,5,41+i))*(.45+.55*hp)*k; c=np.stack([np.interp(L,[0,.45,.85,1.3,1.9],v) for v in((70,122,196,246,255),(36,72,136,196,238),(8,20,44,92,176))],-1); d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); e=np.clip(1.4-d/5.5,0,1)[...,None]*.78; c=c*(1-e)+np.array([84,46,18],np.float32)*e; Image.fromarray(np.dstack([c,m*255]).clip(0,255).astype(np.uint8)).save(f'{O}leaf_{i}.png')
+    y,x=np.mgrid[-128:128,-128:128].astype(np.float32)/128; r=np.hypot(x,y); ray=lambda u,v,l,w:np.exp(-(np.abs(v)/(w*(1-np.abs(u)/l).clip(.02,1)))**1.6)*(1-np.abs(u)/l).clip(0,1); q=np.maximum(np.maximum(ray(x,y,.98,.030),ray(y,x,.80,.030)),.0)+.55*np.exp(-(r/.06)**2)+.13*np.exp(-(r/.26)**2); q=(q*(r<1)).clip(0,1); Image.fromarray(np.dstack([np.full((256,256,3),255.),q*255]).astype(np.uint8)).save(O+'star.png')
 def back():
     """the knots of the tassels on the back view with the ink as grey as it is on the card"""
     for n in('tasS1','tasS2'): tasline('back',n)

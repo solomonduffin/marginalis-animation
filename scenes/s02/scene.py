@@ -188,7 +188,7 @@ CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,
 LOW=curve([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.55,22),(15.15,0),(16.35,0),(16.8,24),(18.05,24),(18.45,24),(18.7,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
 DOLLY=curve([(0,0),(16.4,0),(16.8,612),(17.2,622),(18.05,632),(18.45,540),(18.7,0),(19,0)])      # the camera goes in to him, past the others
 _L=zonec.LEAD; zonec.ANCH[:]=[CAM(zonec.DROP),250*(ZOOM(zonec.DROP)-1)+LOW(zonec.DROP)]
-zonec.WOOD=curve([(17.6,1500),(18.0,1160),(18.125,900),(18.25,500),(18.375,310),(18.46,120),(18.62,-960),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
+zonec.WOOD=curve([(17.6,1500),(18.0,1160),(18.125,760),(18.25,360),(18.375,150),(18.46,-70),(18.62,-960),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
 def cam(t): return CAM(t)
 zonec.CAMAT=lambda t:(CAM(t),250*(ZOOM(t)-1)+LOW(t),DOLLY(t),ZOOM(t))
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
@@ -201,7 +201,7 @@ def draw(S,t):
     q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on
     if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
     else: S.V.update({n:S.V[n+'_ink'] for n in INKED})
-    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=zonec.closing); order=valley.ORDER
+    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(dg.butterfly(S,t,True),zonec.closing(S,t))); order=valley.ORDER
     def over(S,t,n):
         if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
         if n=='far' and q>0: towns(S,q)

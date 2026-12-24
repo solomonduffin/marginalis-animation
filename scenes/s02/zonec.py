@@ -165,7 +165,7 @@ def trick(S,t,p,Y):
         if p<LOOKM:                               # up at the open rafters: that house has no roof. He will remember it (scene 05)
             m=int(round((p-LOOKH)*8)); fd(S,t,X,dict(torso=3,head=[8,15,15][m],legL=7,shinL=-6,legR=-8,shinR=-4,armL=4,foreLo=-2,armR=-18,foreR=-16,crest=[-20,-8,-12][m],earL=6,earR=-4,m_head=[0,-8,-8][m]),'stand',T=7,plant=True,Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'upleft','mouth':['frown','flat','flat'][m]},mface='sad',**{}); return
         m=int(round((p-LOOKM)*8))                 # he lifts the Marotte to his face, bends his head down to her, and she looks up at him
-        fd(S,t,X,dict(torso=6,head=((4,13,16,16)[m],0,0,-1,1),legL=7,shinL=-6,legR=-8,shinR=-4,armL=2,foreLo=-2,armR=(-26,-35,-36,-36)[m],foreR=(-46,-76,-78,-78)[m],crest=(-10,18,22,20)[m],earL=-12,earR=14,m_head=((0,-6,-12,-12)[m],0,0)),'stand',T=(6,-3,-4,-4)[m],grip=(0,20,20,20)[m],Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'downleft','m_eyes':'up'},mface='sad'); return
+        fd(S,t,X,dict(torso=6,head=((4,13,16,16)[m],0,0,-1,1),legL=7,shinL=-6,legR=-8,shinR=-4,armL=2,foreLo=-2,armR=(-26,-35,-36,-36)[m],foreR=(-46,-76,-78,-78)[m],crest=(-10,-20,-14,-16)[m],earL=-12,earR=14,m_head=((0,-6,-12,-12)[m],0,0)),'stand',T=(6,-3,-4,-4)[m],grip=(0,20,20,20)[m],Y=YY,arm='openL',flip=False,z=ZF,face='sad',swap={'eyes':'downleft','m_eyes':'up'},mface='sad'); return
     m=min(int(round((p-GO)*8)),4); cx,cy,cz,zm=CAMAT(p); x=ANCH[0]+(1600+ZF-cz)/800./zm*[120,250,410,520,600][m]+2*(cx-ANCH[0]); X,YY=near(x,Y); ground(S,X,YY,150,18,z=ZF)       # turns away from them, head down, and walks at an even pace (the numbers are his places on the screen); the first tree takes him
     pose=add(walk(p,1.7,.9,3),dict(head=13,torso=5,crest=-22)); fd(S,t,X,pose,'stand',T=10,plant=True,Y=YY,z=ZF,face='sad',swap={'eyes':'downleft'},mface='sad')
 def village(S,t):
@@ -191,7 +191,7 @@ def actors(S,t):
     if S.cam[0]<1700: return
     tufts(S); p=step(t); through=under(p)
     if through: import dog; dog.draw(S,t)                     # the dog goes between the plank man's legs: behind the near one
-    builders(S,t); pig(S,t); village(S,t); (snail(S,t) if p>=DROP else None); fool(S,t)
+    builders(S,t); pig(S,t); village(S,t); (snail(S,t) if DROP<=p<DROP+.375 else None); fool(S,t)
     if SEAT<=p<UP: [S.sprite(P2+f'tuft{n}.png',HX+dx,y,scale=k,flip=f,anchor=(.5,1),tint=(1.,1.02,.76),shadow=.2,shadow_blur=3,shadow_off=(1,2)) for n,dx,y,k,f in((2,-46,414,.20,False),(1,34,415,.26,True),(0,96,412,.16,False))]
 def front(S,t):
     if S.cam[0]>1700 and step(t)<DROP: snail(S,t)

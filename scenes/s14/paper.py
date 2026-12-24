@@ -4,7 +4,7 @@ from kit.motion import dangle
 import numpy as np, math
 from vmoves import *
 from vmoves import _own
-from clock import tau,creep,CUT0,CUT1
+from clock import tau,near,CUT0,CUT1
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
 TX=-196.; TH=352.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):
@@ -39,15 +39,16 @@ def psetup(S):
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
-    lean=ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)]); k=1-(1-.6*creep(rt))*(1-lean); z=1+.5*k; cx=60*k
-    if rt<CUT1: X=TX+32.; cx=X-(X+((X-60)*1.5-X)*lean)/z          # the tower keeps its place in the picture and only grows
+    if rt<CUT1: z,_,cx,cy=near(rt); return z,cx,cy-(1-sm(t,1.9,4.6))*560          # one long push towards the tower
+    lean=ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)]); k=lean; z=1+.5*k; cx=60*k
     return z,cx,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
+LEAN=6.5; TOUCH=15.08; TAP=16.12                            # how crooked the tower is; when the finger touches it, and when it taps once more
 def push(t):
-    """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
-    t=tau(t)
-    return ks(t,[(13.55,0.),(14.15,-36.)]),float(keys(t,[(0,2.6),(13.5,2.6),(13.72,-1.6),(14.12,-2.2),(14.3,1.2),(14.5,-.5),(14.7,0.),(21,0.)]))
+    """the tower: shift and lean (degrees). It stands crooked from the first moment; the finger sets it straight, like a picture on a wall: one long push, a look, one small tap."""
+    if t<CUT1-1e-6: return 0.,LEAN
+    return ks(t,[(TOUCH,0.),(TOUCH+.60,-34.),(TAP,-34.),(TAP+.12,-40.)]),ks(t,[(TOUCH,LEAN+2.),(TOUCH+.60,2.6),(TOUCH+.72,3.3),(TOUCH+.85,2.9),(TAP,2.9),(TAP+.12,-.9),(TAP+.25,.35),(TAP+.4,0.)])
 def tower_at(t):
-    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838,1420); return (x-cx)*z,(y-cy)*z
+    z,cx,cy=pcam(t); dx,rot=push(t); x,y=tpt(TX+dx,rot,838,1190); return (x-cx)*z,(y-cy)*z
 BIRDS=[(np.random.default_rng(40+i).random(6)) for i in range(26)]
 def birds(S,t):
     """the birds of the shoulder towns leave when the giant bends"""
@@ -85,13 +86,16 @@ def flock(S,t):
 def fool(S,d,t,p,top,rot,tint):
     """small on his tower in the wide shots: proud, then frozen; after the cut he crouches where the close shot left him"""
     H=775*TS; k=1 if int(round(p*8))%2 else -1; k2=1 if int(round(p*4))%2 else -1; q=tau(p); dy=0.; dx=0.; show=('compass','crown'); fl=True
-    if q<8.6: pose=add(dict(head=5*math.sin(p*1.3),armR=-34-26*max(0,math.sin(p*1.05)),foreR=-20,armL=34,foreL=30,crest=8*math.sin(p*2),torso=2*math.sin(p*1.1),legL=9,legR=-9),dangle(p,8)); f='smug'
-    elif q<9.6: pose=add(dict(head=10,crest=22,torso=5,armL=30,foreL=20,armR=-24,legL=8,legR=-10),dangle(p,1.2)); f='curious' if q<9.1 else 'wonder'
-    elif q<13.: pose=dict(head=14+k*1.2,crest=27+k*3,torso=9,armL=70+k*2,foreLo=70,armR=-44-k*2,foreR=-30,legL=12,shinL=-10,legR=-20,shinR=16,tasB=-6*k); f='shock'; show+=('openL',)      # frozen, one hand up
-    elif q<13.52: pose=dict(torso=14,head=-5,crest=-22+2*k,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134); f='worry'; dy=-20; show+=('openL',)          # crouched round the Compass, thinks it is over
-    elif q<14.42: pose=dict(head=16*k,crest=-36*k,torso=9*k,armL=118+12*k,foreLo=30,armR=-112+12*k,foreR=-24,legL=26,shinL=-22,legR=-26,shinR=22,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dy=2-3.*k; dx=2.4*k; show+=('openL',)
-    elif q<15.8: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=64,foreL=-20,armR=-52,foreR=10,legL=24,shinL=-24,legR=-24,shinR=24,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if q<15.3 else 'blink'; dy=4
+    CR=dict(torso=14,head=-5,crest=-22+2*k,armL=30,foreLo=136,armR=50,foreR=50,h_compass=20,legL=100,shinL=-138,legR=62,shinR=-134)
+    if p<CUT1:
+        if q<8.6: pose=add(dict(head=5*math.sin(p*1.3),armR=-34-26*max(0,math.sin(p*1.05)),foreR=-20,armL=34,foreL=30,crest=8*math.sin(p*2),torso=2*math.sin(p*1.1),legL=9,legR=-9),dangle(p,8)); f='smug'
+        elif q<9.6: pose=add(dict(head=10,crest=22,torso=5,armL=30,foreL=20,armR=-24,legL=8,legR=-10),dangle(p,1.2)); f='curious' if q<9.1 else 'wonder'
+        else: pose=dict(head=14+k*1.2,crest=27+k*3,torso=9,armL=70+k*2,foreLo=70,armR=-44-k*2,foreR=-30,legL=12,shinL=-10,legR=-20,shinR=16,tasB=-6*k); f='shock'; show+=('openL',)      # frozen, one hand up
+    elif p<TOUCH-.06: pose=CR; f='worry'; show+=('openL',)          # crouched round the Compass, where the close shot left him
+    elif p<TOUCH+.5 or TAP-.02<=p<TAP+.2: pose=dict(head=16*k,crest=-36*k,torso=9*k,armL=118+12*k,foreLo=30,armR=-112+12*k,foreR=-24,legL=26,shinL=-22,legR=-26,shinR=22,tasB=-42*k,tasL=30*k,tasR=30*k,earL=32*k,earR=32*k); f='shock'; dx=2.4*k; show+=('openL',)
+    elif p<TAP+.6: pose=dict(head=9*k2,crest=-14,torso=5*k2,armL=64,foreL=-20,armR=-52,foreR=10,legL=24,shinL=-24,legR=-24,shinR=24,tasA=10*k2,tasB=10*k2,earL=8*k2); f='shock' if p<TAP+.35 else 'blink'
     else: pose=add(dict(head=12,armL=40,foreL=10,armR=-30,foreR=-10,crest=-16,torso=2,legL=8,legR=-10),dangle(p,1.)); f='worry'            # looks after it, alone again with his Compass
+    M=d['fool'].solve(top[0]+dx,top[1],H,pose,fl,rot,1.,.5,3,t); dy=top[1]+4.-max(d['fool'].point(M,s_,150,1185)[1] for s_ in('shinL','shinR'))          # he stands on his lower foot, whatever the knees do
     d['fool'].draw(top[0]+dx,top[1]+dy,H,t=t,pose=pose,face=f,show=show,flip=fl,rot=rot,seed=3,tint=tint,shadow=.35,shadow_off=(3,4),shadow_blur=5,rim=.42,jitter=.5)
 M0,M1=16.625,17.75
 def marotte(S,d,t,p,tone):

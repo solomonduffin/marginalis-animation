@@ -27,10 +27,10 @@ SH=dict(shadow=.40,shadow_off=(4,6),shadow_blur=7,rim=.25)
 WHO=dict(
  rabbitA=('rabbit',-1098,1012,262,0,('hop',420,-120,4)), rabbitB=('rabbit_horn',-858,1016,258,1,('hop',520,-150,4)),
  worrier=('worrier',-1430,912,225,0,('hop',500,-160,5)), nurikabe=('nurikabe',-1352,1118,176,0,('slide',420,60,3)), whome=('whome',-1246,896,200,0,('hop',430,-60,4)),
- laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1192,150,318,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
+ laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1276,262,262,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
  lord=('lord_feather',-1228,-206,262,0,('hop',520,140,4)), simurgh=('simurgh',-1322,-752,240,0,('fly',900,420,0)), cloak=('cloak_one',-1006,-618,216,0,('hop',150,330,3)),
  green=('ethiopian_green',-326,-640,156,0,('fly',60,520,0)), sun=('nasca_sun',60,-634,280,0,('rise',0,300,0)), halo=('ethiopian_halo',372,-632,160,0,('fly',-60,520,0)),
- tengu=('tengu_toy',706,-706,232,1,('hop',-160,330,3)), elA=('elephant_blue',1046,-612,238,0,('hop',-260,340,3)), elB=('elephant_pink',1398,-742,232,0,('fly',-420,520,0)),
+ tengu=('tengu_toy',706,-706,232,1,('hop',-160,330,3)), elA=('sheep',1046,-612,226,0,('hop',-260,340,3)), elB=('bull',1398,-742,226,1,('fly',-420,520,0)),
  lantern=('lantern',1346,-500,214,0,('fly',-460,260,0)), neck=('neck',1452,-92,238,0,('hop',-560,120,4)),
  dog=('dog',1322,196,232,0,('hop',-420,60,4)), pig=('pig',1476,330,206,1,('hop',-560,80,5)), cat=('cat',1098,318,212,0,('hop',-300,90,3)),
  sknight=('snail_knight',1388,588,198,0,('slide',300,30,0)), spear=('rabbit_spear',1106,598,214,0,('hop',-300,-60,3)),
@@ -43,7 +43,7 @@ BIRDS=((-1200,1100,66,0,0,0),(-960,-430,64,1,0,1),(1000,-470,66,0,0,0),(-560,112
 def sag(a,b,s,n=9): return [(a[0]+(b[0]-a[0])*i/(n-1),a[1]+(b[1]-a[1])*i/(n-1)+4*s*(i/(n-1))*(1-i/(n-1))) for i in range(n)]
 class Cast:
     def __init__(s,S,only=None):
-        s.S=S; s.P={k:Mini(S,v[0]) for k,v in WHO.items() if only is None or k in only}; s.T={k:-99. for k in list(WHO)+['line','houses','fruit','cards','sprig','drip']+[f'bird{i}' for i in range(len(BIRDS))]}; s.dur={}
+        s.S=S; s.P={k:Mini(S,v[0]) for k,v in WHO.items() if only is None or k in only}; s.T={k:-99. for k in list(WHO)+['line','houses','fruit','cards','sprig','drip']+[f'bird{i}' for i in range(len(BIRDS))]}; s.dur={}; s.big={}
         s.fr={k:S.tex(K+f'fruit_{k}.png') for k in 'abcde'}; s.ho=[S.tex(K+f'house{i}.png') for i in range(3)]; s.card=[S.tex(K+f'card{i}.png') for i in range(5)]; s.back=S.tex(K+'cardback.png'); s.tub=S.tex('assets/cut/cast/tub.png'); s.finch=S.tex(K+'finch.png'); s.bee=S.tex(K+'bee_eater.png')
         s.sheet=S.tex(K+'sheet.png'); s.robe=S.tex(K+'robe_s.png'); s.hat=S.tex('assets/cut/cast/hat_of_order.png'); s.straw=S.tex('assets/cut/cast/hat_straw.png'); s.pot=S.tex('assets/cut/s02/pot.png'); s.sprig=S.tex('assets/cut/page/sprig_acanthus_a.png'); s.sprig2=S.tex('assets/cut/page/sprig_acanthus_b.png'); s.crown=S.tex('assets/cut/fool/motley/crown.png'); s.M={}
     # ---------------------------------------------------------------- arriving
@@ -56,6 +56,7 @@ class Cast:
             i=round((p-T)*8); return (0,0,0,(.84,.93,1.05,1.)[i] if i<3 and kind=='hop' else 1.,0)
         d=1 if ax<0 else -1
         if kind=='hop': v=u*n; i=int(v); f=v-i; e=(i+f)/n; h=(95 if i<n-1 else 130)*4*f*(1-f); return (ax*(1-e),ay*(1-e)-h,d*(-9+18*f),1.07 if .15<f<.85 else .88,1)
+        if kind=='bloom': s.big[k]=[.22,.62,1.10,1.18,.94][min(4,int(u*5))]; return (0,0,0,1.,1)          # opens like a flower as the tip goes by
         if kind=='slide': return (ax*(1-u),ay*(1-u),2*math.sin(p*9),1.,1)
         if kind=='rise': e=back_out(u); return (0,ay*(1-e),0,1.,1)
         e=ease_out(u,2.2); return (ax*(1-e)+90*math.sin(u*3.1)*(-d),ay*(1-e)-60*math.sin(u*3.14),d*14*(1-u),1.,1)
@@ -64,7 +65,7 @@ class Cast:
     def one(s,S,k,t,p,x=None,y=None,**over):
         n,X,Y,h,fl,_=WHO[k]; a=s.arrive(k,p)
         if a is None: return
-        dx,dy,ro,sq,mv=a; x=X+dx; y=Y+dy; f=getattr(s,'p_'+k); q,face,kw=f(p,mv); fx={**SH,**kw}; fl=fx.pop('flip',fl)
+        dx,dy,ro,sq,mv=a; x=X+dx; y=Y+dy; z=s.big.pop(k,1.); y-=h*(1-z)*.5; h=h*z; f=getattr(s,'p_'+k); q,face,kw=f(p,mv); fx={**SH,**kw}; fl=fx.pop('flip',fl)
         s.M[k]=s.P[k].draw(x,y,h,t=t,pose=q,face=face,flip=bool(fl),rot=ro+fx.pop('rot',0),squash=sq*fx.pop('sq',1.),seed=sum(map(ord,k))%97,jitter=.5,**{**fx,**over}); return x,y,s.M[k]
     # poses: (pose, face, extra)
     def p_rabbitA(s,p,mv): return (dict(armR=-6+4*(L(p,1)>.6),head=3*L(p,1,.1),earL=5*L(p,2),earR=-4*L(p,2,.2)) if not mv else dm.hop(p),'happy' if mv else bl(p,1.2),{})
@@ -76,7 +77,7 @@ class Cast:
     def p_oni(s,p,mv): return (dict(hand=18*L(p,2),sleeve=4*L(p,2,.05),head=4*L(p,1),jaw=4*max(0,L(p,2))) if not mv else wm.stride('oni',p),cyc(p,[(0,'happy'),(1.8,'left'),(2.4,'right'),(3.0,'blink'),(3.125,'happy')]) if not mv else 'shock',{})
     def p_angel(s,p,mv):
         if mv: w=math.sin(p*12); return dict(wingL=16*w,wingR=-16*w,armL=-24+6*w,armR=24-6*w,foreL=-10,foreR=10,skirt=5*math.sin(p*6),head=4),'calm',dict(flip=0)
-        b=L(p,1); return dict(head=8+1.5*b,armL=-66,foreL=-96+2*b,handL=-14,armR=66,foreR=98-2*b,handR=14,wingL=-22+1.5*b,wingR=16-1.5*b,skirt=-3+b),'sleep',dict(rot=-80,sq=1+.012*b)          # the little gold one of scene 13, asleep on the scroll
+        b=L(p,1); return dict(head=5+1.5*b,armL=-30,foreL=-96+2*b,handL=-14,armR=30,foreR=98-2*b,handR=14,wingL=-10+1.5*b,wingR=10-1.5*b,skirt=b),'calm',dict(rot=-3,sq=1+.008*b)          # the little gold one of scene 13, upright in the leaves, hands folded
     def p_cock(s,p,mv): return (dm.hop(p) if mv else dict(head=5*L(p,2),lamp=14*L(p,2,.8),tail=5*L(p,2,.3)),bl(p,.5),dict(parts_fx=dict(lamp=dict(glint=.5))))
     def p_lord(s,p,mv): u=ramp(p%4,.3,.8)-ramp(p%4,2.8,3.3); return (wm.stride('lord_feather',p) if mv else dict(torso=-3*u,head=-3*u+2*L(p,1),apron=3*L(p,1),shield=-6*u),bl(p,3.6,'down' if u>.3 else 'calm','down'),{})
     def p_simurgh(s,p,mv): return (add(wm.flap('simurgh',p,1.4 if mv else .5,1. if mv else .55),wm.tailwave(p)) if mv else dict(wingL=10*L(p,1),wingR=-10*L(p,1),head=6*L(p,1,.3),tailA=6*L(p,1,.5),tailA2=10*L(p,1,.4),tailB=7*L(p,1,.45),tailC=6*L(p,1,.6),tailC2=10*L(p,1,.5)),'left',{})
@@ -86,8 +87,8 @@ class Cast:
     def p_sun(s,p,mv):
         q={f'ray{i:02d}':9*L(p,1,i/9.) for i in range(18)}; return (q,cyc(p,[(0,'calm'),(2.2,'down'),(3.0,'calm')]),dict(glint=.8,shadow=.45))
     def p_tengu(s,p,mv): return (wm.stride('tengu_toy',p) if mv else dict(toy=11*L(p,2),head=10+4*L(p,2,.1),fan=10*L(p,4),wing=6*L(p,1)),'happy' if mv else cyc(p,[(0,'up'),(2.5,'shock'),(2.9,'up')]),{})
-    def p_elA(s,p,mv): u=max(0,L(p,2,.0)); return (dict(trunk=-26*u+6,head=-7*u,armA=8*u,armB=-6*u,wingA=5*L(p,1),wingB=5*L(p,1)) if not mv else wm.stride('elephant_blue',p),'happy' if u>.3 else 'up',{})
-    def p_elB(s,p,mv): u=max(0,L(p,2,.5)); return (dict(trunk=26*u-6,head=7*u,armA=8*u,armB=-6*u,wingA=5*L(p,1,.3),wingB=5*L(p,1,.3)) if not mv else wm.flap('elephant_pink',p,1.8),'happy' if u>.3 else 'up',{})
+    def p_elA(s,p,mv): return (dm.play(p,'sheep',2.),bl(p,1.1,'happy'),{})
+    def p_elB(s,p,mv): return (dm.play(p+.25,'bull',2.),bl(p,2.7,'happy'),{})
     def p_lantern(s,p,mv): return (dict(body=3.5*L(p,1),hair=8*L(p,1,-.15)),cyc(p,[(0,'calm'),(1.3,'left'),(2.4,'blink') if 0 else (2.4,'down'),(3.2,'right')]),dict(bright=1.05))
     def p_neck(s,p,mv): u=ramp(p%4,.4,.9)-ramp(p%4,2.9,3.4); return (dm.hop(p) if mv else dict(neckB=-3-6*u,neckA=2-7*u+2*L(p,4)*u,head=-4+14*u,tail=8*L(p,2)),'us' if .0<(p%4)<.3 else bl(p,2.0,'happy' if u>.5 else 'calm'),{})
     def p_dog(s,p,mv): return (dm.play(p,'dog',2.) if not mv else dm.beast_walk(p,2.),'calm',{})
@@ -163,7 +164,6 @@ class Cast:
             if k=='rabbitB' and s.arrive(k,p)[4]==0: s.fan(S,k,p,True); S.sprite(s.card[1],x+40,y-108,h=54,rot=24+4*L(p,1),anchor=(.5,.5),shadow=.3,shadow_off=(1.5,2),shadow_blur=2.5)
             if k=='lord' and s.arrive(k,p)[4]==0: s.pour(S,t,p,x,y)
             if k=='giant' and s.arrive(k,p)[4]==0: q=s.P[k].pt(M,'foreL',60,150); s.leaf(S,[(names('flower')[2],q[0],q[1],-78+5*L(p,1),62)])
-            if k=='elB' and s.arrive(k,p)[4]==0: u=(p%2)/2; v=(p%4)<2; a,b=(1132,-772),(1300,-836); w=u if v else 1-u; S.sprite(s.fr['d'],a[0]+(b[0]-a[0])*w,a[1]+(b[1]-a[1])*w-150*u*(1-u)*1.6,h=46,rot=p%4*180,shadow=.3)
         s.birds(S,t,p)
     def pour(s,S,t,p,x,y):
         q=p%4; u=ramp(q,.3,.8)-ramp(q,2.8,3.3); px,py=x-104,y-136; S.sprite(s.pot,px,py,h=56,rot=8-52*u,anchor=(.55,.5),shadow=.35,shadow_off=(3,4),shadow_blur=4,rim=.25)

@@ -166,7 +166,7 @@ def crowdB(S,p):
         mv=p<s0 or p>=g0; fl=True if mv else d>0 if p>=t0 else True; put(S,f"{BA[(i*4+4)%11]}_{f'm{int(T*12+.01)%8}' if mv else 'f' if t0<=p<t0+.5 and ad<620 else 's'}",x,y,h,flip=fl,tint=(.30,.22,.21),sat=.35,contrast=.8,shadow=.2)
     y,h=396,432
     for n,xs,s0,A_,g0 in WT:
-        c=shade(len(n)*3+int(xs/50)); tn=.72; c=(tn*c[0],tn*c[1]*.93,tn*c[2]*.88); c=(c[0]*.80,c[1]*1.04,c[2]*.92) if n in('vil_pilgrim','vil_green') else c
+        c=shade(len(n)*3+int(xs/50)); tn=.72; c=(tn*c[0],tn*c[1]*.93,tn*c[2]*.88); c=(c[0]*.95,c[1]*1.0,c[2]*.96) if n in('vil_pilgrim','vil_green') else c
         if p<s0 or p>=g0:
             x=xs+v*(s0-p) if p<s0 else xs+(A_[-1][2] if A_ and A_!='time' else 0)-v*(p-g0)
             if -1250<x<1250: foot(S,x,y,h); put(S,f"{n}_m{int(p*12+.01)%8}",x,y,h,flip=True,tint=c,sat=.62)

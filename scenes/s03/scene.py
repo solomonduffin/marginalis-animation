@@ -12,28 +12,29 @@ LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2',
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
-_cz=PCH([0,.8,1.6,2.3,3.2,4.8,6.1,7.2,8.1,8.75,9.3,9.8,10.2,10.44],[-950,-430,110,418,478,502,560,640,690,1150,2350,4200,5700,ZEND]); _cx=PCH([0,1.2,2.4,4.7,6.3,7.2,8.1,9.4,10.44],[-190,-235,-272,-278,-112,-84,-70,420,GXW]); _cy=PCH([0,1.6,2.4,4.8,6.5,8.1,9.2,10.44],[-40,62,90,100,126,136,100,GYW+40*(GZ+F-ZEND)/F])
+# in, the trick, near him for the quarrel, back to let him run, and after him into the light
+_cz=PCH([0,.8,1.6,2.3,3.2,4.8,5.45,6.15,7.4,8.0,8.45,8.8,9.15,9.6,10.1,10.44],[-950,-430,110,418,478,502,520,1090,1130,860,610,660,1330,3000,5350,ZEND]); _cx=PCH([0,1.2,2.4,4.7,5.4,6.15,7.4,8.2,8.8,9.6,10.44],[-190,-235,-272,-278,-250,-214,-206,-60,10,480,GXW]); _cy=PCH([0,1.6,2.4,4.8,5.4,6.15,7.4,8.3,8.8,9.4,10.44],[-40,62,90,100,106,98,96,70,60,70,GYW+40*(GZ+F-ZEND)/F])
 CX0,CY0,CZ0=-275.,95.,480.      # the camera while the wood plays its trick (2.3 to 4.9 s)
 def at(px,py,z):
     '''where to put a thing so that it stands at screen point px,py during the trick; and how much larger it looks there'''
     d=(F+z-CZ0)/F; r=F/(F+z); return (px*d+CX0)*r,(py*d+CY0)*r,1/(d*r)
 def cam(t):      # arrives just before the last frame (10.458), so that the glint sits exactly where s04 begins
     t=min(t,10.44); return float(_cx(t)),float(_cy(t)),float(_cz(t))
-def gold(t): return keys(t,[(0,0),(4.95,0),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.95)])
+def gold(t): return keys(t,[(0,0),(4.80,0),(4.95,.10),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.95)])
 def dark(t): return keys(t,[(0,.55),(1.4,1.),(8.6,1.),(9.6,.78),(10.2,.36),(10.44,.05)])
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
 vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); float n=fbm(q+vec2(T*.03,0.)+.6*fbm(q*2.+seed)); float f=fbm(p*vec2(7.,19.)+seed); n=smoothstep(.22,.82,n*.8+f*.2);
  float g=exp(-pow((p.y-base)/wid,2.)); vec2 w=(p-gp)*vec2(.62,1.); float c=exp(-dot(w,w)*2.2); float a=amt*(.25+.95*n)*(g*.7+c*.75);
  float d=length((p-gp)*vec2(1.,1.15)); vec3 col=mc*(.55+.95*c)+gc*gg*(exp(-d*3.4)*.9+exp(-d*10.)*1.1); return vec4(col,clamp(a,0.,.92)); }'''
 # so (0..1): how solid he stands before the pale mist. Ink round the whole cut-out, blue cloth without white holes, darks darker, lights lighter and in their own colour instead of the colour of the wood
-LIT='''uniform sampler2D tx; uniform vec2 dir,ctr; uniform float gk,ck,dk,siz,so,ol; uniform vec3 gc,cc;
+LIT='''uniform sampler2D tx; uniform vec2 dir,ctr; uniform float gk,ck,dk,siz,so,ol,bk,sc; uniform vec3 gc,cc;
 vec4 image(vec2 p){ vec2 u=v; vec4 c=texture(tx,u); vec2 px=1./R; float s=R.y/1080.;
  float o1=0.,o2=0.; if(ol>0.&&c.a<.98){ for(int i=0;i<12;i++){ float a=float(i)*.5236; vec2 k=vec2(cos(a),sin(a))*px*s; o1=max(o1,texture(tx,u+k*.9).a); o2=max(o2,texture(tx,u+k*2.0).a); } } float ink=max(o1,o2*.6)*ol; vec3 inkc=vec3(.010,.020,.026)*dk;
  if(c.a<.002) return vec4(inkc,ink); vec3 r=c.rgb/c.a;
  if(so>0.){ vec4 m=vec4(0); for(int i=0;i<16;i++){ float q=sqrt((float(i)+.5)/16.)*7.5; float a=float(i)*2.39996; m+=texture(tx,u+vec2(cos(a),sin(a))*q*px*s); } vec3 av=m.rgb/max(m.a,.01); float bl=smoothstep(-.02,.10,av.b-av.r); float pl=smoothstep(.02,-.25,r.b-r.r-.16); 
   r=mix(r,r*vec3(.42,.70,1.00),so*bl*(.35+.60*pl)); float y=dot(r,vec3(.3,.59,.11)); float y2=mix(y,smoothstep(.03,1.12,y)*1.05,.85*so); r*=(y2+.004)/(y+.004); r=mix(vec3(y2),r,1.+.08*so); r=max(r,0.); }
- float l=dot(r,vec3(.3,.59,.11)); float e=0.; for(int i=1;i<=3;i++) e+=c.a-texture(tx,u+dir*px*s*float(i)*1.5).a; e=clamp(e/3.,0.,1.);
- float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*(i%2==0?3.4:2.0)).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*cc*(.60+.55*f)*dk*(1.-.80*ed*(1.-.80*f)); o+=r*gc*gk*(.10+1.1*f*f); o+=(gc*gk*1.1+vec3(.35,.62,.6)*ck*(1.-.75*so))*e*(.35+.65*l+.3*f); float A=c.a+ink*(1.-c.a); return vec4((o*c.a+inkc*ink*(1.-c.a))/max(A,.001),A); }'''
+ float l=dot(r,vec3(.3,.59,.11)); float e=0.; for(int i=1;i<=3;i++) e+=c.a-texture(tx,u+dir*px*s*float(i)*(1.5+.9*bk)*sc).a; e=clamp(e/3.,0.,1.); float wr=0.; if(bk>0.){ for(int i=1;i<=8;i++) wr+=(1.-texture(tx,u+dir*px*s*sc*float(i)*4.2).a)*(1.-float(i)/10.); wr=clamp(wr/3.,0.,1.); wr*=wr; }
+ float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*(i%2==0?3.4:2.0)).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*mix(cc,cc*vec3(.80,.96,1.04),bk)*(.60+.55*f*(1.-.6*min(bk,1.)))*dk*(1.-.80*ed*(1.-.80*f))*max(.16,1.-.34*bk-max(0.,bk-1.)*.7); o+=r*gc*gk*(.10+1.1*f*f)*(1.-.86*min(bk,1.)); o+=r*gc*gk*wr*bk*2.6; o+=(gc*gk*(1.1+1.5*bk)+vec3(.35,.62,.6)*ck*(1.-.75*so))*e*(.35+.65*l+.3*f); float A=c.a+ink*(1.-c.a); return vec4((o*c.a+inkc*ink*(1.-c.a))/max(A,.001),A); }'''
 # his own soft shadow on the mist right behind him, as every sheet of this paper wood throws one
 BACKSH='''uniform sampler2D tx; uniform float k; uniform vec2 of; uniform float bl; vec4 image(vec2 p){ float s=0.,j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<24;i++){ float q=sqrt((float(i)+.5)/24.)*bl; float a=float(i)*2.39996+j; s+=texture(tx,v+(of+vec2(cos(a),sin(a))*q)/vec2(R.x/R.y*1080.,1080.)).a; } return vec4(.004,.030,.036,s/24.*k); }'''
 BANK='''uniform vec2 c; uniform float amt; uniform vec3 mc; vec4 image(vec2 p){ vec2 q=p*vec2(1.3,3.1)+vec2(CAM.x*.0006,0.); float n=fbm(q+vec2(T*.05,1.7)+.7*fbm(q*1.9+3.)); n=smoothstep(.18,.80,n*.85+.15*fbm(p*vec2(6.,17.)));
@@ -42,74 +43,99 @@ CAST='''uniform sampler2D tx; uniform vec2 ft; uniform float a,b,k,siz; vec4 ima
  for(int i=0;i<18;i++){ float q=sqrt((float(i)+.5)/18.)*r0; float an=float(i)*2.39996+j; vec2 o=vec2(cos(an),sin(an))*q; vec2 c=vec2(p.x+a*hh+o.x,ft.y+hh+o.y); vec2 u=vec2(c.x*R.y/R.x,c.y)*.5+.5; s+=texture(tx,u).a; } s/=18.; return vec4(0.,.012,.018,s*k*(1.-.55*smoothstep(0.,siz*1.1,hh))); }'''
 # ------------------------------------------------------------------ the Fool: every pose of the scene, feet locked to the ground
 H0=385.; YG=372.
-HOOT,TURN,LOOK,BACK,AWAY=18,21,24,31,34      # pose numbers: the owl; HE turns round; two poses later every eye is shut; HE turns back; two poses later every eye is open
+HOOT,TURN,LOOK,BACK,AWAY=18,21,24,31,34      # pose numbers: the owl; HE turns round; he dares to look; HE turns back; two poses later every eye is open
+SHUT=TURN+1      # the eyes shut on the very pose after the edge-on one: nobody is ever caught
+GO,BROW,OVER=62,67,71      # he sets off; he stands on the brow of the hill before the light; he is over it
 def turned(n): return TURN<=n<BACK      # the whole paper Fool is turned over on his toe: he faces left, the way he came
-def _A(m=0,h=(0,0,0,1,1)): return dict(armR=(82,-300,40),foreR=8,m_stick=-92+m,m_head=h)
 FWD=(0,0,0,-1,1); EDGE=.40      # how broad the paper figure looks on the one pose in which it is seen nearly edge on
-def _leg(s,a,b,c,d): return {f'leg{s}':a,f'shin{s}':b,f'leg{"R" if s=="L" else "L"}':c,f'shin{"R" if s=="L" else "L"}':d}
-def _step(s,k,fast=False):
-    return [add(_leg(s,52,-80,-5,-6),dict(torso=3,armL=-30,foreL=-34)),add(_leg(s,43,-22,-13,-9),dict(torso=9,armL=-40,foreL=-38)),add(_leg(s,25,-4,-21,-15),dict(torso=8,armL=-26,foreL=-26)),add(_leg(s,7,-13,-27,-40),dict(torso=5,armL=-20,foreL=-20))][k]
+STK=1.14; PL=590.      # his stick, a hand longer than in the rig, so that it stands on the ground while he holds it
+# Arms are given the way one sees them: angles from hanging straight down, 90 = level in front of him, 180 = up.  far=(upper, fore) of the far arm, whose shoulder is hidden behind the chest;
+# grip=('carry',hx,hy,w): the near fist at hx,hy of the torso picture, the stick leaning w (minus = forward);  grip=('plant',d,w): the stick stands on the ground d in front of him
+def _leg(s,a,b,c,d,wa=0,wb=0): o='R' if s=='L' else 'L'; return {f'leg{s}':a,f'shin{s}':b,f'leg{o}':c,f'shin{o}':d,f'shoe{s}':wa,f'shoe{o}':wb}
+def _step(s,k):      # s swings through, the other carries. shoe: angle of the sole to the ground, minus = toe down
+    return [dict(_leg(s,52,-84,-4,-5,-22,0),torso=-7),dict(_leg(s,40,-20,-13,-9,20,0),torso=-10),dict(_leg(s,24,-8,-21,-24,0,-30),torso=-8),dict(_leg(s,5,-9,-24,-44,0,-52),torso=-6)][k]
+STD=dict(legL=9,shinL=-5,legR=-9,shinR=-6,shoeL=0,shoeR=0)      # both soles flat, weight on both legs
 def film():
     """(pose, face, swap, mface, mswap, stance) for each pose number 0..84"""
     R=[]
     for n in range(85):
-        a=lambda x,y,z=1: x<=n<y; q=_A(); f='concentrate'; m='worry'; sw={}; st='R'
+        q=dict(STD); f='concentrate'; m='worry'; sw={}; st='R'; far=(20,40); grip=('carry',70,400,-30); mh=(0,1); hd=0; cr=FWD
         if n<HOOT:
-            u=n+2; k=u%4; i=u//4; s='LR'[i%2]; q=add(q,_step(s,k)); st=s if k==3 else ('R' if s=='L' else 'L')
-            q['crest']=FWD; q['head']=[2,-3,3,0][k]; f='curious' if (n//6)%2 else 'concentrate'; q['m_stick']+= [0,4,-3,0][k]
-        elif n<38:   # GRANDMOTHER'S FOOTSTEPS. Caught on one foot, the other one up behind him, clear of the stick
-            up=[(-34,-66),(-33,-62),(-35,-68)][n%3]; q=add(q,dict(legL=6,shinL=-9,legR=up[0],shinR=up[1])); st='L'
-            if n<TURN:       # the hoot: he stops dead; the cock looks round first
-                q=add(q,dict(torso=10 if n<TURN-1 else 14,armL=-64,foreLo=-30)); q['head']=-4 if n<TURN-1 else 6; f=m='shock' if n<TURN-1 else 'worry'
-                q['crest']=FWD if n<TURN-1 else (-14,0,0,1,1); sw={} if n<TURN-1 else {'eyes':'right'}
-            elif n<BACK:     # he turns round: first edge on, then with his eyes screwed up; when he dares to look, nobody
-                q['crest']=FWD; f='worry'; m='worry'
-                if n==TURN: q=add(q,dict(torso=2,armL=10,foreLo=10)); q['root']=(0,0,0,EDGE,1.02); sw={'eyes':'tight'}
-                elif n<LOOK: q=add(q,dict(torso=-12 if n==TURN+1 else -9,armL=58,foreLo=52)); q['head']=-4; q['armR']=(82,-370,100); q['foreR']=24; q['m_stick']+=0; sw={'eyes':'tight'}
+            u=n+2; k=u%4; i=u//4; s='LR'[i%2]; q=_step(s,k); st=s if k==3 else ('R' if s=='L' else 'L')
+            hd=[-2,3,-3,0][k]; f='curious' if (n//6)%2 else 'concentrate'; far=[(58,96),(66,108),(52,92),(44,80)][k]; grip=('carry',70,400+[0,8,-6,4][k],-30+[0,3,-2,1][k])
+        elif n<38:   # GRANDMOTHER'S FOOTSTEPS. Caught on one foot, the other one up behind him
+            up=[(-34,-66),(-33,-62),(-35,-68)][n%3]; q=dict(legL=5,shinL=-7,legR=up[0],shinR=up[1],shoeL=0,shoeR=-96); st='L'
+            if n<TURN:       # the hoot: he stops dead, arm in the air; the cock looks round first
+                q['torso']=-9 if n<TURN-1 else -5; far=(112,146); hd=4 if n<TURN-1 else -4; f=m='shock' if n<TURN-1 else 'worry'; cr=FWD if n<TURN-1 else (-14,0,0,1,1); sw={} if n<TURN-1 else {'eyes':'right'}
+            elif n<BACK:     # he turns round: first edge on, then with his eyes screwed up; then he dares to look, hand over his brow, and there is nobody
+                f='worry'; m='worry'; q['torso']=-6
+                if n==TURN: q['torso']=0; q['root']=(0,0,0,EDGE,1.02); sw={'eyes':'tight'}; far=(90,140)
+                elif n<LOOK: q['torso']=6; hd=6; sw={'eyes':'tight'}; far=(84,152)
                 else:
-                    q=add(q,dict(torso=-16 if n<LOOK+2 else -13,armL=58,foreLo=52)); q['head']=[-8,-8,-3,-3,5,5,1][n-LOOK]; sw={'eyes':['wide','wide','left','left','right','right','fwd'][n-LOOK]}; f='worry' if n<LOOK+6 else 'calm'
-                    q['crest']=(6 if n%2 else 0,0,0,-1,1); q['armR']=(82,-370,100); q['foreR']=24; q['m_stick']+=3 if n<LOOK+2 else 0
+                    q['torso']=-14 if n<LOOK+2 else -11; far=(98,163) if n<LOOK+5 else (70,120); hd=[8,8,3,3,-5,-5,-1][n-LOOK]; sw={'eyes':['wide','wide','left','left','right','right','fwd'][n-LOOK]}; f='worry' if n<LOOK+6 else 'calm'; cr=(6 if n%2 else 0,0,0,-1,1)
             else:            # he turns away, much relieved; and then: everybody. Only the Marotte sees them
-                q=add(q,dict(torso=6,armL=-22,foreL=-24)); q['head']=2; q['crest']=FWD; f='calm'; sw={'mouth':'smile'}
-                if n==BACK: q['root']=(0,0,0,EDGE,1.02); q['torso']=2; m='worry'
-                elif n<AWAY: q['head']=[-5,3][n-BACK-1]; m='calm'; sw={'mouth':'smile','eyes':'happy'}
-                else: m='shock'; q['m_head']=(-6 if n%2 else 4,0,0,-1.15,1.15); q['m_stick']+= -3; f='calm' if n<AWAY+3 else 'curious'; sw={'mouth':'smile'} if n<AWAY+3 else {}
+                q['torso']=-3; far=(28,62); hd=-2; f='calm'; sw={'mouth':'smile'}
+                if n==BACK: q['root']=(0,0,0,EDGE,1.02); q['torso']=0; m='worry'
+                elif n<AWAY: hd=[5,-3][n-BACK-1]; m='calm'; sw={'mouth':'smile','eyes':'happy'}
+                else: m='shock'; mh=(-6 if n%2 else 4,-1.12); f='calm' if n<AWAY+3 else 'curious'; sw={'mouth':'smile'} if n<AWAY+3 else {}
         elif n<40:   # puts the foot down again, very quietly, and feels something on the back of his neck
-            q=add(q,(_leg('L',9,-6,-20,-30) if n<39 else _leg('L',11,-6,-10,-7)),dict(torso=3,armL=-22,foreL=-24)); st='L'; f='worry'; sw={'eyes':'up'} if n<39 else {'eyes':'right'}; q['crest']=(8,0,0,-1,1); q['head']=-3; m='shock'; q['m_head']=(5 if n%2 else -5,0,0,-1.15,1.15)
-        elif n<48:   # the glint
-            q=add(q,_leg('L',11,-6,-10,-7)); st='R'
-            if n<43: q=add(q,dict(torso=-9,head=-6,armL=-52,foreL=-44)); q['crest']=(-26,0,-10,-1,1.12); f='shock'
-            else: q=add(q,dict(torso=[4,9,12,11,11][n-43],head=[0,4,6,5,5][n-43],armL=-18,foreL=-16)); q['crest']=(-10 if n%4 else -16,0,0,-1,1.06); f='wonder'
-            m='shock' if n<44 else 'worry'
-        elif n<62:   # the Marotte says no, twice
-            q=add(q,_leg('L',11,-6,-10,-7),dict(torso=8 if n<51 else 2,armL=-16,foreL=-14)); st='R'; f='wonder' if n<50 else 'curious'; q['crest']=(-10,0,0,-1,1.06) if n<50 else (6,0,0,-1,1)
-            no={48:(0,1),49:(0,-1),50:(9,1),51:(-9,-1),52:(9,1),53:(-7,-1),54:(0,-1),55:(0,-1),56:(-5,-1),57:(15,1),58:(-15,-1),59:(15,1),60:(-12,-1),61:(0,-1)}[n]
-            q['m_head']=(no[0],0,0,1.18*no[1],1.18); q['m_stick']+= no[0]*-.35; m='worry' if n<50 else ('blink' if n in(50,51,52,53,57,58,59,60) else ('stare' if n<57 else 'angry'))
-            q['head']=6 if n<50 else (12 if n<57 else 9); sw={} if n<50 else {'eyes':'down'}
-            if n>=57: f='sad'
-        elif n<65:   # looks at it, looks at the light... leans back...
-            q=add(q,_leg('L',11,-6,-10,-7) if n<63 else _leg('L',6,-16,-14,-22)); st='R'; q=add(q,dict(torso=4 if n<63 else -10,armL=-20 if n<63 else 30,foreL=-20 if n<63 else 20)); q['head']=2 if n<63 else -8; f='smug' if n<63 else 'delight'; q['crest']=(-8,0,0,-1,1) if n<63 else (-22,0,-6,-1,1.1); m='stare'; q['m_head']=(0,0,0,-1.18,1.18)
-        else:        # ...and goes anyway
-            k=[0,1,2,3][(n-65)%4]; i=(n-65)//4; s='LR'[i%2]; q=add(q,_step(s,k)); st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; q['torso']=q.get('torso',0)+4; q['crest']=(-12,0,0,-1,1.08); m='shock'; q['m_head']=(-8 if n%2 else 8,0,0,-1.18,1.18); q['m_stick']+=-14
-        w=lambda k:(q.get(k,0)[0] if isinstance(q.get(k,0),tuple) else q.get(k,0)); fo='foreLo' if 'foreLo' in q else 'foreL'
-        q['tasB']=-(w('armR')+w('foreR'))*.94; q['tasA']=-(w('armL')+w(fo))*.9      # tassels hang down whatever the sleeves do
-        R.append((q,f,sw,m,st))
+            q=dict(_leg('L',6,-7,-20,-32,0,-30) if n<39 else STD); q['torso']=-3; far=(30,58); st='L'; f='worry'; sw={'eyes':'up'} if n<39 else {'eyes':'right'}; cr=(8,0,0,-1,1); hd=3; m='shock'; mh=(5 if n%2 else -5,-1.12); grip=('carry',70,420,-24) if n<39 else ('plant',PL,3)
+        elif n<48:   # the glint. He throws his arm up against it; then it sinks, and he forgets that he has one
+            q=dict(STD); q['torso']=[9,8,6,1,-4,-6,-7,-7][n-40]; hd=[8,7,5,0,-3,-4,-4,-4][n-40]; f='shock' if n<43 else 'wonder'; far=[(112,186),(116,182),(114,178),(104,158),(86,124),(72,104),(66,96),(66,94)][n-40]; m='shock' if n<44 else 'worry'; grip=('plant',PL,[7,7,6,5,4,3,3,3][n-40]); cr=(-26,0,-10,-1,1.12) if n<43 else (-10 if n%4 else -16,0,0,-1,1.06)
+        elif n<59:   # the quarrel, near enough to read: he shows it the light, the Marotte says no, twice
+            q=dict(STD); q['torso']=-8 if n<50 else -5 if n<57 else -7; f='wonder' if n<50 else 'curious'; cr=(-10,0,0,-1,1.06) if n<50 else (6,0,0,-1,1)
+            no={48:(0,-1),49:(9,1),50:(-9,-1),51:(9,1),52:(-6,-1),53:(0,-1),54:(-4,-1),55:(15,1),56:(-15,-1),57:(15,1),58:(-8,-1)}[n]
+            mh=(no[0],1.18*no[1]); m='worry' if n<49 else ('blink' if n in(49,50,51,52,55,56,57) else ('stare' if n<55 else 'angry')); hd=-3 if n<49 else (-13 if n<53 else -15); sw={} if n<49 else {'eyes':'down'}
+            far=(66,94) if n<49 else (58,88) if n<53 else (80,100) if n<55 else (40,70) if n<57 else (24,44); grip=('plant',PL,3+no[0]*.12)
+            if n in(53,54): hd=-3; f='delight'; sw={}      # but look at it!
+            if n>=55: f='sad'
+        elif n<GO:   # looks at it, looks at the light... draws back for a run
+            o=n<60; q=dict(STD) if o else dict(_leg('L',14,-26,-10,-12,0,0)); q['torso']=-4 if o else 8; hd=-2 if o else 4; f='smug' if o else 'delight'; cr=(-8,0,0,-1,1) if o else (-22,0,-6,-1,1.1); m='stare'; mh=(0,-1.18); far=(48,96) if o else (62,118); grip=('plant',PL,3 if o else 6)
+        elif n<BROW or n>=OVER:        # ...and goes anyway: big strides up the path
+            k=[1,3][(n-GO)%2]; i=(n-GO)//2; s='LR'[i%2]; q=_step(s,k); q['torso']-=7; st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; cr=(-12,0,0,-1,1.08); m='shock'; mh=(-8 if n%2 else 8,-1.18); far=(92,100) if k==1 else (84,92); grip=('carry',40,380,-34); hd=4
+        else:        # on the brow, black against the light, reaching for it
+            q=dict(legL=16,shinL=-10,legR=-16,shinR=-8,shoeL=0,shoeR=-10); q['torso']=-9; far=(100,106) if n%2 else (98,110); hd=7; f='delight'; cr=(-20,0,-4,-1,1.1); m='shock'; mh=(-6 if n%2 else 6,-1.18); grip=('carry',60,400,-20); st='L'
+        q['head']=hd; q['crest']=cr; q['m_head']=(mh[0],0,0,mh[1],abs(mh[1])/STK); q['_far']=far; q['_grip']=grip; R.append((q,f,sw,m,st))
     return R
+def limbs(P,q,x0=0,xb=0,low=0,fl=1):
+    """turns far and grip into joint angles, and sets the soles to the ground"""
+    q=dict(q); far=q.pop('_far'); g=q.pop('_grip'); num=lambda k:(q.get(k,0)[0] if isinstance(q.get(k,0),tuple) else q.get(k,0))
+    for s in 'LR': q['shoe'+s]=num('shoe'+s)-num('leg'+s)-num('shin'+s)
+    q0={k:v for k,v in q.items() if k!='root'}; M=P.solve(0,0,P.h,q0,jitter=0); T=num('torso'); q['armL']=far[0]-T-24.5; q['foreLo']=far[1]-far[0]+24.5
+    sh=np.array(P.point(M,'torso',*P.parts['armR']['at'])); L1,L2=350.,400.3; w=g[-1]; r=math.radians(w); R=np.array([[math.cos(r),-math.sin(r)],[math.sin(r),math.cos(r)]])
+    if g[0]=='carry': h=np.array(P.point(M,'torso',g[1],g[2]))
+    else: h=np.array([-g[1]-(x0-xb)*-fl*P.h/H0*0,low])-R@np.array([4.,1640*STK])
+    v=h-sh; d=min(np.hypot(*v),(L1+L2)*.995); a=math.degrees(math.atan2(-v[0],v[1])); c=math.degrees(math.acos((L1*L1+d*d-L2*L2)/(2*L1*d))); U=a-c; e=sh+L1*np.array([-math.sin(math.radians(U)),math.cos(math.radians(U))]); vv=sh+v/np.hypot(*v)*d-e; V=math.degrees(math.atan2(-vv[0],vv[1]))
+    q['armR']=U-T; q['foreR']=V-U-2.3+0; q['handR']=w-V+2.3; q['m_stick']=(w-V+2.3,0,0,1,STK); return q
+SOLE=((110,366),(430,364)); MID=(300,370)
 def lock(P,R):
-    """slide the body so that the standing foot never moves; keep the lowest sole on the ground"""
-    out=[]; tip=lambda M,s:np.array(P.point(M,'shin'+s,72,1200)); plant=None; ps=None
-    for n,(q,_,_,_,st) in enumerate(R):
-        M=P.solve(0,0,H0,q,flip=not turned(n),jitter=0); fL,fR=tip(M,'L'),tip(M,'R'); low=max(fL[1],fR[1]); ft={'L':fL,'R':fR}
+    """slide the body so that the standing foot never moves; keep the lowest sole on the ground; then hang the arms on"""
+    out=[]; plant=None; ps=None; s=P.h/H0
+    for n,(q,f,sw,m,st) in enumerate(R):
+        q1={k:v for k,v in limbs(P,q).items() if k!='root'}; M=P.solve(0,0,H0,q1,flip=not turned(n),jitter=0); ft={k:np.array(P.point(M,'shoe'+k,*MID)) for k in 'LR'}; low=max(P.point(M,'shoe'+k,*c)[1] for k in 'LR' for c in SOLE)
         if plant is None: x=0.
         elif st!=ps: x=prev[0]+prev[1][st][0]-ft[st][0]      # new standing foot: it stays where it came down
         else: x=plant-ft[st][0]
-        plant=x+ft[st][0]; ps=st; prev=(x,ft); out.append([x,-low,plant])
+        plant=x+ft[st][0]; ps=st; prev=(x,ft); out.append([x,-low,plant]); R[n]=(limbs(P,q,low=low*s),f,sw,m,st)
     return np.array(out)
 STAND=-318.   # where he stops
-def pins(S,P):
-    '''the brass pins that hold his shoulders, polished and a little larger, so that one sees them from here (bake_r5.py). Two more parts on the joints; the shared rig stays as it is'''
-    S.tex(PIN); P.parts['pinL']=dict(img=PIN_,pivot=[132,132],parent='armL',at=[265.,82.],z=8.25,scale=.40,fx=dict(edge=0,rim=0)); P.parts['pinR']=dict(img=PIN_,pivot=[132,132],parent='armR',at=[82.,71.],z=6.05,scale=.40,fx=dict(edge=0,rim=0)); return P
-PIN_='../../s03/p_pin.png'; PIN=__import__('os').path.join('assets/cut/fool/motley',PIN_)
+HILL=[(-255,352,30),(-190,320,75),(-118,278,130),(-50,232,190),(5,176,250),(48,146,288)]      # GO..BROW: his way up the path (true units)
+def way(n):
+    '''where he is in the wood: true x, y, depth. Up the path, a moment on the brow, over it, and on before us between the trees until the light has him'''
+    if n<GO: return None
+    if n<OVER: return HILL[min(n-GO,len(HILL)-1)]
+    z=float(np.interp(n,[OVER,OVER+1,OVER+2,OVER+3,76,78,80,82,84],[520,900,1350,1900,3300,4900,6350,7500,8000])); return 48+990*(z-288)/7900,(300 if n==OVER else 388),z
+def newparts(S,P):
+    '''a body that holds together (bake_r6.py): closed chest, near arm from the near shoulder, one fist at the end of one sleeve, far arm from behind the chest, shoes that stand on their soles. In memory only; the shared rig stays as it is'''
+    U='../../s03/'; Q=P.parts; J=__import__('os').path.join
+    for k in 'torso armN foreN fist shoe hoseL hoseR pin'.split(): S.tex(J(P.dir,U+f'p_{k}.png'))
+    Q['torso']['img']=U+'p_torso.png'
+    Q['armR'].update(img=U+'p_armN.png',pivot=[150.,95.],at=[508.,196.],z=8.); Q['foreR'].update(img=U+'p_foreN.png',pivot=[220.,70.],at=[150.,445.],z=9.); Q['handR'].update(img=U+'p_fist.png',pivot=[82.,104.],at=[236.,470.]); Q['m_stick']['at']=[236.,470.]
+    Q['armL'].update(at=[150.,205.],z=-2.); Q['foreLo'].update(z=-1.)
+    for s,z in(('L',2.5),('R',.5)): Q['shin'+s]['img']=U+f'p_hose{s}.png'; Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
+    Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.40,fx=dict(edge=0,rim=0)); return P
+GONE=('foreL','tasA','tasB')
+pins=newparts
 def setup(S):
     S.tx={n:S.tex(C+n+'.png') for n in TR+LV}; S.lt={}
     for n in TR:
@@ -117,7 +143,7 @@ def setup(S):
     for n in LV: S.lt[n+'_g']=S.tex(C+n+'_g.png')
     for k in('owl_body','owl_head','owl_shut'): S.tx['p_'+k]=S.tex(C+'p_'+k+'.png'); S.lt['p_'+k+'_g']=S.tex(C+'p_'+k+'_g.png')
     for k in FOX: S.tx[k]=S.tex(C+k+'.png'); S.lt[k+'_g']=S.tex(C+k+'_g.png')
-    S.fool=pins(S,Puppet(S,'assets/cut/fool/motley')); S.snail=Puppet(S,'assets/cut/cast/snail'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,[0,2]]+=STAND-S.path[44,0]
+    S.fool=newparts(S,Puppet(S,'assets/cut/fool/motley')); S.snail=Puppet(S,'assets/cut/cast/snail'); S.film=film(); S.path=lock(S.fool,S.film); S.path[:,[0,2]]+=STAND-S.path[44,0]
 def draw(S,t):
     v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
     K=1 if v<830 else 20
@@ -158,30 +184,36 @@ def paint(S,t,T0=None):
     ground(11200,46,190,[(-900,1,6),(860,0,4),(-60,2,0)],.85)
     if g>0: rays(S,t,n,g); glint(S,t,g,dk)
     mist(2,.44)
+    fool(S,t,n,g,dk,gx,gy,7300,99999)
     row(7300,84,((-900,'t_r',860,0),(-560,'t_left2',880,0),(-330,'t_thin',860,1),(-165,'t_two',880,1),(20,'t_beh',860,1),(330,'t_thin',860,1),(445,'t_two',880,0),(640,'t_r',860,0),(960,'t_left2',880,1)))
     row(7100,122,((-900,'f_low2',190,1),(-420,'f_low',170,0),(40,'f_low2',150,0),(520,'f_low',170,1),(960,'f_low2',190,1)))
     ground(7000,72,280,[(-980,0,0),(900,1,8),(60,0,0)],.85)
     mist(3,.36)
+    fool(S,t,n,g,dk,gx,gy,5000,7300)
     row(5000,-190,((-640,'f_crown',560,0),(140,'f_crown',470,1),(860,'f_crown',560,1)))
     row(4800,150,((-880,'b_b',330,0),(-560,'b_a',300,1),(-215,'b_b',250,1),(610,'b_a',290,0),(930,'b_b',340,1)))
     row(4600,112,((-1080,'t_dl2',1200,0),(-720,'t_thin',1100,1),(-430,'t_r',1120,1),(-110,'t_left2',1100,0),(480,'t_dl2',1200,1),(760,'t_beh',1100,1),(1080,'t_two',1100,0)))
     row(4400,170,((-820,'f_low',240,0),(-260,'f_low2',220,1),(440,'f_low2',200,0),(900,'f_low',250,1)))
     ground(4300,104,380,[(1050,0,0),(-960,2,10),(120,1,0)],.80)
     mist(4,.30)
+    fool(S,t,n,g,dk,gx,gy,2990,5000)
     # ---- the middle wood
     row(3000,-150,((-300,'f_wallA',520,1),(470,'f_wallB',470,0)))
     row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if LOOK<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',560,274,2402,165,br=1.05); pc('f_low2',538,246,2400,158,flip=True,br=1.05); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if SHUT<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',560,274,2402,165,br=1.05); pc('f_low2',538,246,2400,158,flip=True,br=1.05); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
+    fool(S,t,n,g,dk,gx,gy,1200,2990)
     row(1200,300,((-700,'t_main',1700,0),(860,'t_left2',1500,1)))
     row(1000,330,((600,'f_low',250,0),(-560,'g_tuss2',210,0),(860,'f_low2',220,1),(-960,'f_low',300,1)))
+    fool(S,t,n,g,dk,gx,gy,900,1200)
     # ---- the stage
     ground(900,214,680,[(-1700,1,0),(1800,0,0),(80,1,0)],.75)
     row(560,225,((-590,'f_low',215,0),(-250,'f_low',170,1),(-60,'f_low2',150,0),(200,'f_low',185,1)))
+    fool(S,t,n,g,dk,gx,gy,300,900)
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     for gx_,fl in((0,False),(-2246,True))[:2 if t<2.6 else 1]: pc('g_blades',gx_,1050-1000*(1-1186/(1276*1.55)),300,1000*1186/(1276*1.55),flip=fl,sh=0,gk=1.25,br=.78,lx=0,sx=1.3)      # drawn grass on the very same slope
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
@@ -193,7 +225,7 @@ def paint(S,t,T0=None):
     fox(S,n,pc,dk)
     for a,b,z,h,ro,fl in LAMPS[:1]: X,Y,k=at(a,b,z); pc('p_lamp2',X,Y,z,h/k,flip=fl,rot=ro,ax=.03,ay=.75,hz=.06,br=.78,sh=.5,gk=.6,sat=.88); pc('g_tuss0',X,Y+16/k,z-5,44/k,br=.95)
     fool(S,t,n,g,dk,gx,gy)
-    if t<8.75: pc('g_fringe',STAND-28,YG+25,-6,66,br=.92,sh=0,hz=0,gk=.8,op_=max(0,1-max(0,t-8.3)/.4))      # a few blades stand before his feet
+    if t<8.9: pc('g_fringe',STAND-28,YG+25,-6,66,br=.92,sh=0,hz=0,gk=.8,op_=max(0,1-max(0,t-8.6)/.3))      # a few blades stand before his feet
     row(-60,540,((770,'g_tuss2',330,1),(-880,'g_tuss1',380,0),(470,'g_tuss0',150,0)))
     row(-120,585,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
     pc('p_blue',560,520,-110,130,flip=True)
@@ -211,14 +243,14 @@ FOX=['p_fox_'+k for k in('open_m4','open_2','wide_m16','wide_m14','wide_m11','wi
 LAMPS=[(915,268,700,92,18,True),(640,600,-150,132,-52,False)]      # lantern berries: screen point of the stem, depth, height, turn
 def fox(S,n,pc,dk):
     '''the one right behind him. Creeps when he creeps, sleeps when he looks, stares when he does not'''
-    z=50; X,Y,k=at(-432,392,z); s=.385/k; dx=(-(HOOT-n)*41. if n<HOOT else 0 if n<AWAY+3 else 9. if n<AWAY+5 else 17. if n<47 else 17.-26*(n-46)); walk_=n<HOOT or n in(AWAY+3,AWAY+5) or n>46
-    if n>62: return      # it wants nothing to do with that light, and backs away behind the tree
+    z=50; X,Y,k=at(-432,392,z); s=.385/k; dx=(-(HOOT-n)*41. if n<HOOT else 0 if n<AWAY+3 else 9. if n<AWAY+5 else 17. if n<44 else 17.-38*(n-43)); walk_=n<HOOT or n in(AWAY+3,AWAY+5) or n>43
+    if n>52: return      # it wants nothing to do with that light, and backs away behind the tree
     rb=(1.0 if n%2 else -.8) if walk_ else 0; dy=(-3. if n%2 else 0) if walk_ else 0
     nm,rh='p_fox_open',[-4,2][(n//4)%2]
-    if HOOT<=n<LOOK: nm,rh='p_fox_wide',-10
-    elif LOOK<=n<AWAY: nm,rh='p_fox_shut',34 if n>LOOK else 24
+    if HOOT<=n<SHUT: nm,rh='p_fox_wide',-10
+    elif SHUT<=n<AWAY: nm,rh='p_fox_shut',34 if n>SHUT else 24
     elif AWAY<=n<AWAY+4: nm,rh='p_fox_wide',-16 if n==AWAY else -11
-    elif n>=40: nm,rh='p_fox_wide',-14 if n<47 else 10
+    elif n>=40: nm,rh='p_fox_wide',-14 if n<44 else 10
     jx,jy=X+dx,Y-435*s+dy; w=(F+z)/F
     S.points([[X+dx-640*s,Y+2],[X+dx-60*s,Y-46*s]],[[760*s,40*s],[560*s,34*s]],(0.,.012,.016,.62),z=z); 
     st='_w' if walk_ and n%2 and f'{nm}_{rh}_w'.replace('-','m') in FOX else ''
@@ -227,7 +259,7 @@ def owl(S,n,pc):
     '''sits behind him. It is the sound. When he looks, it is asleep.'''
     if n<9: return      # behind the Fool his head would sit on the Fool's shoulders
     x,y,z,h=-662,176,430,205; k=h/654.; hy=y-h+211*k       # bottom of the head picture
-    shut=(LOOK<=n<AWAY) or n in(11,44,62); fl=-1 if (n in(6,7,8,9) or 41<=n<56 or n>=70) else 1; bob={HOOT-1:-4,HOOT:5,HOOT+1:4,HOOT+2:2}.get(n,0)
+    shut=(SHUT<=n<AWAY) or n in(11,44,62); fl=-1 if (n in(6,7,8,9) or 41<=n<56 or n>=70) else 1; bob={HOOT-1:-4,HOOT:5,HOOT+1:4,HOOT+2:2}.get(n,0)
     pc('p_owl_body',x,y,z,h,br=1.0); nm='p_owl_shut' if shut else 'p_owl_head'
     # head turns about the neck (u=.71 of the picture)
     hk=dict(h=211*k,ax=.71 if fl>0 else .71); pc(nm,x+(.71-.5)*302*k,hy+bob,z,211*k,flip=fl<0,ax=.71,rot=[0,-6,5,0][min(3,max(0,n-HOOT+1))] if HOOT-1<=n<HOOT+3 else 0,sh=.2)
@@ -271,8 +303,8 @@ def eyes(S,t,n,g,dk):
         if F+z-cam(t)[2]<350: continue
         x,y,k=at(px,py,z); s=w/(204*k)*3/1.05; b=int((n+rnd('ph',i)*30)%(17+int(rnd('per',i)*14)))
         if n<4+int(rnd('open',i)*9) or n>45+go: continue
-        shut=(LOOK<=n<AWAY) or n==45+go or (not trick and (b==0 or (b==3 and i%3==0))); pop=1.26 if n==AWAY else 1.14 if AWAY<n<40 else 1.
-        tx,ty=(GX,GY) if 40<=n<54 else (-318,170); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4); far=z>2600
+        shut=(SHUT<=n<AWAY) or n==45+go or (not trick and (b==0 or (b==3 and i%3==0))); pop=1.26 if n==AWAY else 1.14 if AWAY<n<40 else 1.
+        tx,ty=(GX,GY) if 39<=n<56 else (-318,170); a=math.atan2(ty-y,tx-x); q=round(a/(math.pi/4)); lx,ly=math.cos(q*math.pi/4),math.sin(q*math.pi/4); far=z>2600
         S.points([[x,y]],[[150*s,84*s]],(.004,.022,.028,.62),z=z)
         S.sprite(eyetex(S,kind,shut,q%8,lx,ly),x,y,scale=s/3.*1.05*pop,z=z,bright=(1.12 if not shut else .72)*dk*(.86 if far else 1.),flat=(.05 if not shut else .22)+.10*far,flatcol=MIST)
 def byhand(a,seed,shut):
@@ -288,20 +320,25 @@ def eyetex(S,kind,shut,q,lx,ly):
         if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: a=a[...,[2,1,0,3]].copy()
         al=a[...,3:4].astype(np.float32); a=np.concatenate([np.where(al>0,np.clip(a[...,:3]*255./np.maximum(al,1),0,255),0),al],-1).astype(np.uint8); S.tex(byhand(a,(dict(owl=3,cat=17,dog=31,sly=47)[kind]+q),shut),key=k)
     return S._texs[k]
-def fool(S,t,n,g,dk,gx,gy):
-    q,f,sw,m,st=S.film[n]; x,dy,pl=S.path[n]; ft_=x if not turned(n) and n!=BACK else pl+(S.path[HOOT,0]-S.path[HOOT,2]); y=YG+dy; z=0 if n<65 else 22*(n-65); y=(YG)*F/(F+z)+dy; h=H0*F/(F+z); far=F+z-S.cam[2]
-    if far<130: return
+def fool(S,t,n,g,dk,gx,gy,lo=-1,hi=300):
+    q,f,sw,m,st=S.film[n]; x,dy,pl=S.path[n]; ft_=x if not turned(n) and n!=BACK else pl+(S.path[HOOT,0]-S.path[HOOT,2]); z=0; W=way(n)
+    if W: r=F/(F+W[2]); x,yg,z=W[0]*r,W[1]*r,W[2]; ft_=x; dy*=r
+    else: yg=YG; r=1.
+    if not lo<=z<hi: return
+    y=yg+dy; h=H0*r; far=F+z-S.cam[2]; fd=1-smooth(prog(t,9.95,10.3))
+    if far<130 or fd<=0: return
     tt=n/8+1e-4; lift=keys(t,[(0,1.),(4.85,1.),(5.08,.5),(5.4,.42)]); sh_=keys(t,[(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose. lift: how solid he is before the mist
     with S.group(keep=True) as G:
-        if n>8: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if LOOK<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
-        S.fool.draw(x,y,h,t=tt,pose=add(q,{k:v*.6 for k,v in dangle(tt).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL') if 'foreLo' in q else ('marotte',),mface=m,flip=not turned(n),seed=3,z=z)
+        if 8<n<GO: S.snail.draw(-600+snail_x(n/8)*1.,YG+26,46,t=tt,pose=snail_crawl(n/8,1.1),face='asleep' if SHUT<=n<AWAY else 'calm' if n<41 else 'us' if n<50 else 'calm',flip=True,seed=8,z=-40)
+        S.fool.draw(x,y,h,t=tt,pose=add(q,{k:v*.6 for k,v in dangle(tt).items() if k!='crest'}),face=f,swap=sw,show=('marotte','openL'),hide=GONE,mface=m,flip=not turned(n),seed=3,z=z)
     sx,sy=S.project(x,y-h*.5,z); s=S.cammat(z); k=s[0,0]/S.ss; dx,dy_=gx-sx,gy-sy; nn=math.hypot(dx,dy_); d=(dx/nn,-dy_/nn)
-    fx,fy=S.project(ft_+6,YG*F/(F+z)+2,z); vis=min(1.,(far-130)/260)
-    S.points([[ft_+5,YG*F/(F+z)+3]],[[230,34]],(0.,.010,.014,.80*vis),z=z)
-    S.shader(CAST,dict(tx=G['tex'],ft=(fx/540,-fy/540),a=float(dx/nn*1.15),b=.30,k=float((.20+.42*min(1,g))*vis),siz=float(h*k/540)))
+    fx,fy=S.project(ft_+6*r,yg+2,z); vis=min(1.,(far-130)/260)
+    S.points([[ft_+5*r,yg+3*r]],[[230*r,34*r]],(0.,.010,.014,.80*vis),z=z)
+    S.shader(CAST,dict(tx=G['tex'],ft=(fx/540,-fy/540),a=float(dx/nn*1.15),b=.30,k=float((.20+.42*min(1,g))*vis*(1. if z<295 else 0.)),siz=float(h*k/540)))
     if sh_>.01: S.shader(BACKSH,dict(tx=G['tex'],k=.55*sh_,of=(-7.,11.),bl=26.))
+    bk=min(1.,g*1.2)*(1. if n<GO else 1.+.5*min(1.,(n-GO)/4.))      # how much the light is behind him: his front in cool shade, his edge hot; on the brow almost black
     warm=lambda a,b:tuple(x+(y-x)*lift for x,y in zip(a,b))
-    S.shader(LIT,dict(so=float(lift),ol=float(max(.35,lift)*.92),tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.58),ck=.42*dk,dk=(1.14+.06*lift)*dk,gc=GOLD,cc=warm((.66,.86,.84),(.90,.90,.84))),opacity=min(1.,(far-130)/260))
+    S.shader(LIT,dict(so=float(lift),ol=float(max(.35,lift)*.92),tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,bk=float(bk),sc=float(min(2.2,max(.5,h*k/640))),gk=float(g*.58),ck=.42*dk,dk=(1.14+.06*lift)*dk,gc=GOLD,cc=warm((.66,.86,.84),(.90,.90,.84))),opacity=fd*min(1.,(far-130)/260))
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left2',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front

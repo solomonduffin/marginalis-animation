@@ -14,3 +14,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:24, after watching your newest final.
 The daisy, the flake of gold, the crown into the hole, the silence, the hug: this is the heart of the film and it works. Only: (a) the tan near sleeve in the hug is still one very large triangle; a clear fold at the elbow and a cuff before the hand, 15 percent smaller. (b) When he looks at the daisy (8.75 to 10 s) he is a third of the frame high: go a little closer, so that his face can be read. (c) The daisy is white and must stay the brightest small thing in the frame from the moment it appears.
+
+FROM THE DIRECTOR, 01:15, about the join 16 to 17 in the new complete film.
+The hole sits in exactly the same place, but the page jumps: scene 16 ends on a stained, slightly greyer page, yours begins smoother and warmer. Take scene 16's real last frame (out/scenes/s16.mp4) as your first page and let it turn into yours during the first second.

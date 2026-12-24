@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from kit import *
 from kit.motion import clamp,smooth
 import numpy as np
-import layout as LY, pagecast as PC, val18 as VA
+import layout as LY, pagecast as PC, val18 as VA, acts18 as AC
 from kit.page import thread,leaves,names,frame,PAGE_DY,A as PA
 from kit.outsider import outsider
 from kit.puppet import mat
@@ -19,11 +19,14 @@ class NS(VA.NS): pass
 # ================================================================ time table
 POP=.62; LACE=3.5; GEND=3.5; HEAVE=(5.875,6.25,6.625); SNAP=6.75; DOWN=7.0; AWK=7.75; WOB=9.25; RUN=10.75; END=20.6; PAINT=21.1; FLESH=23.125; SNIFF=23.75; OUT=25.45; REST=27.1
 LINE=(10.9,11.9); UP=12.0; IN=12.625; LEAP=15.625; SHELL=16.0; SEAT=16.5                 # the choice, in film time: he jumps up, stands in the empty picture, leaps out of it, lands on the snail, sits down in the margin
-_wk=[(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(16.4,12.75),(19.25,16.9),(19.8,17.1),(21.95,20.2),(22.42,20.36),(22.62,20.62),(32.,30.)]
-_wt=np.arange(-1.,32.,1/240.); _wv=np.interp(_wt,[a for a,_ in _wk],[b for _,b in _wk]); _wh=np.hanning(121); _wh/=_wh.sum(); _wv=np.convolve(np.pad(_wv,60,mode='reflect',reflect_type='odd'),_wh,'valid')
+CUT1,CUT2=AC.CUT1,AC.CUT2                                                              # the way round the page is told in three close shots; both cuts are on the growing tip
+def _clock(kn):
+    t=np.arange(-1.,34.,1/240.); v=np.interp(t,[a for a,_ in kn],[b for _,b in kn]); h=np.hanning(97); h/=h.sum(); return t,np.convolve(np.pad(v,48,mode='reflect',reflect_type='odd'),h,'valid')
+_cA=_clock([(-1.,-1.),(11.6,11.6),(12.2,12.05),(16.05,12.5),(17.4,12.80),(18.5,13.30),(34.,20.)]); _cB=_clock([(-1.,15.86-.74*19.5),(34.,15.86+.74*15.5)]); _cC=_clock([(-1.,18.80-.23*21.),(21.5,19.145),(22.0,19.62),(22.45,20.45),(22.95,20.95),(34.,32.)])
 def warp(t):
-    """film time -> the inner clock of the vine. It nearly stops while he chooses, slows down where the winged heads settle and where the ring closes, and runs exactly 2 s behind from 22.9 to the end"""
-    return float(t) if t<11.25 else float(t)-2. if t>22.95 else float(np.interp(t,_wt,_wv))
+    """film time -> the inner clock of the vine. It nearly stops while he chooses; the three close shots (16.2-18.5 lower left, -20 top, -22.95 right and home to the seam) each see their own stretch of the way; exactly 2 s behind from 22.95 to the end"""
+    return float(t) if t<11.25 else float(t)-2. if t>22.95 else float(np.interp(t,*(_cA if t<CUT1 else _cB if t<CUT2 else _cC)))
+_wt=np.arange(-1.,32.,1/240.); _wv=np.maximum.accumulate(np.array([warp(float(q)) for q in _wt]))
 def grow(t):
     """how far round the page the vine has come"""
     p=step(t); return keys(p,[(WOB,.012),(9.75,.0155,lambda u:u),(10.1,.022),(10.5,.030),(RUN,.034),(12.0,.115,lambda u:u*u),(19.6,.93,lambda u:u),(END,1.0,ease_out)])
@@ -33,12 +36,16 @@ def when(k): return float(np.interp(k,_G,_K))
 W0=(HX-292*F,HY+16*F,1/F); SWAP=16.75            # from here on the foot of the page is scene 19's (Fool, Marotte, snail, pinhole on their branch); nobody is looking there just then
 def _ride(V):
     ts=np.arange(10.,END+1.2,1/24.); q=np.array([V.tip(min(1.,float(np.interp(a,_K,_G))+.004)) for a in ts]); z=.80; q[:,0]=np.clip(q[:,0]*.75,-520,520); q[:,1]=np.clip(q[:,1]*1.06,-590,630); n=25; k=np.hanning(2*n+1); k/=k.sum(); r=np.stack([np.convolve(np.pad(q[:,i],n,'edge'),k,'valid') for i in(0,1)],1); return ts,r
+def _go(t,rows):
+    """camera keys (time, x, y, zoom, easing); the zoom moves evenly for the eye"""
+    c=keys(t,[(a,(x,y,math.log(z)),*e) for a,x,y,z,*e in rows]); return c[0],c[1],math.exp(c[2])
 def camera(S,t):
     """film time"""
     if t<=RUN: return camera0(S,t)
-    w=keys(t,[(RUN,(HX-200,HY+62,1.58)),(12.15,(-70,316,.598),smoother),(14.2,(-66,318,.603),lambda u:u),(15.4,(-60,338,.655),smooth),(16.25,(-90,345,.655),smooth),(18.2,(-90,345,.655))]); u=smoother(prog(t,15.95,17.65))
-    if u<=0: return w
-    c=camera0(S,warp(t)); return lerp(w[0],c[0],u),lerp(w[1],c[1],u),math.exp(lerp(math.log(w[2]),math.log(c[2]),u))
+    lin=lambda u:u
+    if t<CUT1: return _go(t,[(RUN,HX-200,HY+62,1.58),(12.15,-70,316,.598,smoother),(12.7,-60,318,.60,lin),(14.3,-22,324,.672,smooth),(15.4,-36,332,.69,smooth),(15.95,-90,350,.68,smooth),(17.0,-930,846,1.86,smoother),(17.75,-1090,836,1.96,smooth),(CUT1,-1100,806,2.02,lin)])          # with the little ones to the lower left corner
+    if t<CUT2: return _go(t,[(CUT1,-40,-770,1.72),(19.5,360,-768,1.80,smooth),(CUT2,440,-764,1.86,lin)])                 # along the top with the tip
+    return _go(t,[(CUT2,1196,322,2.16),(21.4,1202,330,2.20,lin),(22.2,900,884,1.80,smoother),(22.8,872,884,1.78,lin),(23.75,-10,0,.955,smoother),(24.6,-40,20,1.0,smooth),(25.7,-150,96,1.36,smoother),(OUT+2.,-150,96,1.40,lin),(REST+2.,0,PAGE_DY,.4655,smoother),(DUR,0,PAGE_DY,.4655)])          # down the right side, home to the seam, and out to the picture
 def camera0(S,t):
     e=smoother; lin=lambda u:u
     if t<RUN: c=keys(t,[(0,W0),(.85,W0),(1.9,(HX-150,HY-40,.90),e),(2.8,(HX-240,HY-6,1.10),e),(3.25,(HX-238,HY-8,1.105),lin),(3.9,(HX-130,HY-50,1.06),e),(5.7,(HX-122,HY-8,1.25),lin),(6.6,(HX-116,HY-6,1.32),lin),(6.95,(HX-104,HY-20,1.16),ease_out),(7.55,(HX-120,HY-84,.86),e),(8.25,(HX-119,HY-85,.852),lin),(8.95,(HX-90,HY-150,.76),e),(9.2,(HX-90,HY-150,.75),lin),(9.95,(HX-190,HY+62,1.54),e),(RUN,(HX-200,HY+62,1.58),lin)])
@@ -173,7 +180,7 @@ class Nobody:
 def drawmar(S,t,p,m,z=0):
     x,y,r,sq,f=m; H=KMP*lerp(1.,.76,ramp(p,RUN-.2,RUN+1.)); q=dangle(t,.8 if t<20 else .5,1.6) if t<END else dict(tasA=6*PC.L(p,1)); return S.N.M.draw(x,y,H,t=t,pose=q,face=f,flip=True,hide=('thread',),rot=r,squash=sq,seed=11,jitter=.6*F,shadow=.34,shadow_off=(4,6),shadow_blur=8,rim=.3)
 # ================================================================ out of the hole. name, time, where they stand about (page units), hops from the landing
-CROWD=[('rabbitA',.5,(-405,1040)),('cat',1.0,(700,1050)),('oni',1.25,(612,996)),('cock',1.375,(1010,1052)),('rabbitB',1.625,(-520,1008)),('green',2.25,(812,560)),('sewer',3.375,(HX-160,1000)),('stocking',1.75,(HX+180,1002)),('worrier',1.875,(862,1052)),('laundry',2.0,(1122,1004)),('giant',2.125,(772,986)),('halo',2.25,(-452,590)),('sulker',2.125,(950,990)),('dog',1.5,(-850,1004)),('whome',2.375,(-735,1040))]
+CROWD=[('rabbitA',.5,(-405,1040)),('cat',1.0,(700,1050)),('oni',1.25,(612,996)),('cock',1.375,(1010,1052)),('rabbitB',1.625,(-520,1008)),('green',2.25,(812,560)),('sewer',3.375,(HX-160,1000)),('stocking',1.75,(HX+180,1002)),('worrier',1.875,(862,1052)),('laundry',2.0,(1122,1004)),('giant',2.125,(772,986)),('halo',2.25,(-452,590)),('sulker',2.125,(950,990)),('dog',1.5,(1262,1046)),('whome',2.375,(-735,1040))]
 HELP=dict(rabbitA=(.5,1.25,.85),whome=(3.0,3.5,3.2))                       # who is pulled out by his hand: takes it, lets go, until when half in the hole
 def inhole(k,p): return p<(HELP[k][2] if k in HELP else CP[k][0]+.24)
 def helped(S,k,p,W):
@@ -210,7 +217,7 @@ def crowdface(k,p):
 def drawcrowd(S,t,p,which,leave=None):
     C=S.cast; C.M.clear()
     for k,t0,(X,Y) in sorted(CROWD,key=lambda c:c[2][1]):
-        if k not in which or p<t0-1e-6 or (p if leave is None else leave)>=C.T[k]-C.dur[k]: continue
+        if k not in which or p<t0-1e-6 or (leave is not None and p>=(AC.ROWS[k][0][0] if k in AC.ROWS else 17.75)-1e-6): continue
         hp=k in HELP and p<HELP[k][1]; x,y,r,sq,ins=outpath(k,p) if not hp else (0,0,0,1.,1); mv=p<t0+.9 or ins; W=PC.WHO[k]; q,_,kw=getattr(C,'p_'+k)(p,False); kw=dict(kw); kw.pop('rot',0); kw.pop('sq',0); fx={**PC.SH,**kw}; fl=(x>HX) if k not in('stocking','sewer') else {'stocking':0,'sewer':0}[k]
         if k in('laundry','worrier','cock','cat','dog','rabbitA','rabbitB'): fl=X>HX
         if k=='whome': fl=1
@@ -235,6 +242,7 @@ def setup(S):
     S.C=Closing(N.W.con); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=PC_pagekit(S); S.ride=_ride(S.V); S.cast=PC.Cast(S); timing(S); S.v2=VA.setup(S); [S.tex('assets/cut/s18/'+n) for n in('daisy.png','daisy_top.png')]; S.vel=S.tex(PA+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); S.pen=S.tex('assets/cut/s18/pen.png'); q='assets/plates/s17/vellum_plain.png'; S.plain=S.tex(q) if os.path.exists(q) else S.N.W.plate
 def PC_pagekit(S):
     from kit import page as KP; return KP._P(S)
+OFFSTAGE=21.95; LEAVE=dict(whome=15.875)          # inner time; film time
 def timing(S):
     """everybody arrives when the vine has just reached their place"""
     V=S.V; C=S.cast; g=np.arange(len(V.stem))*6.
@@ -243,9 +251,11 @@ def timing(S):
         x,y=W[1],W[2]-W[3]*.4; d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); G=pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+260
         T=when(min(1.,G/V.G))+.35; src=CP[k][1] if k in CP else (rnds(1180,1520,k,'x'),rnds(1000,1120,k,'y')); kind=W[5][0]
         ax,ay=src[0]-W[1],src[1]-W[2]; L=math.hypot(ax,ay); n=max(2,min(8,round(L/230))); C.T[k]=round(T*8)/8.; C.dur[k]=round((min(1.75,.45+L/1500.))*8)/8.; PC.WHO[k]=(*W[:5],(kind,ax,ay,n))
-    for k in PC.WHO: C.dur[k]=max(.5,min(C.dur[k],C.T[k]-12.625))
-    C.T['angel']=13.875; C.dur['angel']=1.25; C.T['rabbitB']=C.T['rabbitA']+.25; C.T['cards']=C.T['rabbitB']+.375; C.T['line']=C.T['laundry']+.25; C.T['houses']=when(.47); C.T['fruit']=when(.735); C.T['sprig']=C.T['hell']+.5; 
-    for i,(x,y,*_) in enumerate(PC.BIRDS): C.T[f'bird{i}']=round(8*(when(min(1.,(g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+420)/V.G))+.9))/8.
+    for k,W in PC.WHO.items(): PC.WHO[k]=(*W[:5],('slide',0,0,1)); C.dur[k]=.01; C.T[k]=OFFSTAGE          # whoever is not acted (acts18.py) sits down while we look at the picture: a surprise when we step back
+    for k in list(C.T):
+        if k not in PC.WHO: C.T[k]=OFFSTAGE
+    C.T.update(rabbitA=14.5,rabbitB=14.5,whome=14.5,green=18.,halo=18.,cat=warp(AC.UNTIL['cat'])); PC.WHO['sun']=(*PC.WHO['sun'][:5],('bloom',0,0,1)); C.dur['sun']=.625; C.T['sun']=round(8*warp(18.75))/8.+.625
+    C.T['cards']=OFFSTAGE; C.T['line']=OFFSTAGE
     near=lambda x,y: int(np.argmin(np.hypot(V.stem[:260,0]-x,V.stem[:260,1]-y)))
     S.hang=[(q,when(g[near(q[1],q[2])]/V.G)+.25) for q in S.mg.rows if -640<q[1]<330 and q[3]>0]      # what scene 19 hangs on the branch opens as the thread passes
 def skin(S,t,c,fig=None):
@@ -329,7 +339,7 @@ def later(S,t,p,c):
     if t>=WOB+2: skin(S,t,c)
     if pv>0: valley(S,t,p,c,pv); pagecam(S,c)
     frame(S,0,0,1,k=ramp(step(S.r),*LINE)); seated=S.r>=SEAT
-    if p>=RUN: V.draw(k,red=900.,glint=.55,shadow=.12)
+    if p>=RUN: AC.bent(S,S.r,lambda: V.draw(k,red=900.,glint=.55,shadow=.12))
     s=S.C.fwd(PRK[-1],S.cl); wcam(S,c)
     if t>=WOB+2: stitches(S,t,S.cl)
     st=(V.stem[0]-[HX,HY])/F
@@ -339,12 +349,13 @@ def later(S,t,p,c):
         if not seated: snail(S,S.r)
         if step(S.r)<UP: wcam(S,c); drawfool(S,t,p,dict(shadow=.40,shadow_off=(4,6),shadow_blur=9,rim=.25)); pagecam(S,c)
         drawcrowd(S,S.r,step(S.r),list(CP),leave=p)
-    C.draw(S,t,p=p) if t>=WOB+1 else None
+    C.draw(S,t,p=p,skip=[q for q in AC.ROWS if AC.acting(q,S.r)]) if t>=WOB+1 else None
+    AC.draw(S,S.r)
     if p>=RUN and not seated:
         rows=[(q[0],q[1],q[2],q[3]+14*(1-u)*math.sin(p*20),q[4]*back_out(u),*q[5:]) for q,T0 in S.hang for u in[clamp((p-T0)/.5)] if u>0]
         if rows: leaves(S,rows,shadow=.25,off=(3,6),glint=.3)
     if not seated and t>=WOB+2: choice(S,t,S.r)
-    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.); S.mg.lk*=smooth(prog(t,25.7,27.3)); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
+    if seated: S.mg.fool=LookUp(S.mgfool,t); S.mg.mar=S.mgmar if p>=END+.25+MH else Nobody(); S.mg.draw(t-OLD,veil=0.); S.mg.lk*=smooth(prog(t,27.15,27.97)); S.mg.glow(t-OLD)          # the pinhole of scene 19 only starts to shine when we step back
     m=marotte(S,t,p,S.cl)
     if m and p<RUN: drawmar(S,t,p,m)
     if p<13.: sprout(S,t,p)

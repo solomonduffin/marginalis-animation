@@ -1,7 +1,18 @@
-# PAUSED in the middle of round 1 of the blind critic (00:44)
-- DONE: new emperor in one pen (`bake_r1.py`; assets/cut/s07/king2, train.png), wired into scene.py, which runs. The old version is in out/versions/s07_r1/. New clouds (assets/plates/s07/*_r1.png) and a throne without angels (throne_r1.png) are painted but NOT yet used by scene.py.
-- HALF DONE: `bake_r1.py sleeve torso fist train` must run once more (the red is still too pink; the new grade is in the code). The clouds need smaller, softer billows.
-- NEXT: longer hinge 14.75 to 15.375 (the Compass stirs first, he resists), courtiers who bow in place of the people praying, camera closer at 12.7, the drop, then stills, strips and a render. No new video exists yet: out/scenes/s07.mp4 is still the version before this round.
+# ROUND 1 OF THE BLIND CRITIC (24 Dec, 00:28 to 01:20). Where this part and the older text below differ, this part holds
+Old version: out/versions/s07_r1/. New art: `bake_r1.py` (sleeve torso fist train rig clouds redbank throne), new folder assets/cut/s07/king2.
+
+- **The emperor is one drawing in one pen.** Lap, knees and falling folds are King Avenir's own (`throne_getty_josaphat_avenir`, Getty Ms. Ludwig XV 9, CC0). Chest, sleeves, cuffs, fists and the long train are painted in his two reds, his grain and his line. Gold cord and horn are still those of the card, sharp, with an ink line. lap.png, robe.png, king/ are no longer used on screen (king/open.png, the open palm, is).
+- The bars of blurred shade across lap and chest are gone. A gold belt closes the chest over the lap.
+- Orange cloud, gold bank and red bank: painted new, every cloud another shape. The BLUE banks of the rise are the old ones.
+- No angels, no crosses over the throne (dark grilles). No praying hands: six small courtiers bow and look up.
+- Ladder man climbs with both hands on the rails, the stone on his back. Bird wings swing less, so that they stay on the body.
+- Smear of the fall: 56 samples in place of 30.
+
+New times: camera goes in from 12.0 (1.52 at 12.7), so the gold eyes are seen before he wakes at 12.875; before that, at 12.75, a blink with a dip of the head | 13.5 one pose more in the reach | **14.625 the Compass stirs and glows, 14.75 his smile goes and he looks towards it, 15.0 he shuts his eyes and presses against the Marotte, 15.375 it springs open and takes him** (was 15.125) | the Marotte: laughing to 15.5, puzzled 15.625 to 16.125, horrified from 16.125 | 16.375 the hand opens | **16.5 it slips (was 16.625)**, spins from 16.625 | the last frame is unchanged.
+
+Sound, moved or new: 14.625, 14.875, 15.125 a faint steel tick, each louder | 15.0 to 15.375 the warm note thins out | **15.375 clunk, steel snap, ratchet starts (was 15.125)** | 15.625 and 15.875 one questioning bell each | 16.5 bell, thin scream falling away (was 16.625).
+
+Still weak: the stretcher group; the brick carriers look alike; the two men in the doorways and the man with the moon stay unexplained; tower width and side planks as before; blue clouds are of another hand than the red ones; the open palm is the card's; the stick is small in the last frames (that is the contract with s08); no bounce in the fall.
 
 # s07 The tower (19.0 s)
 **Round of 23:38 (director's notes 23:38 and 23:41).** Changed: the first second, the carriers, the throne from 12.5 to the end of the fall. The rise itself, its speed and the last picture are as before. Before this round: out/versions/s07_dir2/.

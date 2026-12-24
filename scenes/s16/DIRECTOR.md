@@ -23,3 +23,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 
 FROM THE DIRECTOR, 00:31, after watching your newest final.
 The giving is now what the film is about: the drawn man, the open hand, the great eye with his reflection. Superb. Small: (a) at 5 to 6.25 s the coloured wave fringes are thicker and softer than everything else: finer, sharper. (b) At 26 to 27.5 s he is tiny again: half a second of his calm face first (in the close shot, after the Compass has left the frame), then the wide shot shorter. (c) The great close-up of the eyeball shows the mesh as a square grid at 22 to 25 s: let the engraved lines curve with the ball as in the wide shot, no crossing grid.
+
+FROM THE DIRECTOR, 01:15, about the join 16 to 17 in the new complete film.
+Leave your last page exactly as it is: scene 17 now starts from it.

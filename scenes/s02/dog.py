@@ -55,13 +55,14 @@ def dust(S,p,X,Y,k):
 _BX=[(.125,-440),(.5,-325),(IN+.375,-160),(1.6,268),(2.2,540),(2.625,722),(SHEEP,800),(SHEEP+.25,852),(SCARE,884),(SCARE+.25,1030),(3.9,1150),(4.25,1262),(4.5,1392),(4.75,1520),(5.05,1690)]
 _BY=[(.125,500),(.5,392),(IN+.375,384),(1.6,402),(2.2,394),(2.625,300),(SHEEP,150),(SHEEP+.25,108),(SCARE,112),(SCARE+.25,122),(3.9,176),(4.25,236),(4.5,232),(4.75,132),(5.05,84)]
 def fly(p): e=lambda u:u; return keys(p,_BX,ease=e)+16*sin(p*3.1),keys(p,_BY,ease=e)-14*sin(p*5.3)-9*(int(p*8)%3==0)+7*(int(p*8)%3==1)
-def butterfly(S,t):
+def low(p): return ramp(p,.5,.75)*(1-ramp(p,2.,2.3))      # under the white horse: down over the dark furrows, just above the grass, below every hoof
+def butterfly(S,t,front=False):
     """the white butterfly: just out of the dog's reach all the way, then at rest on the poet's hat (scene.py gives the place)"""
     p=step(t)
-    if p<.125: return
-    n=int(round(p*8)); on=p>=SPOT-.25; u=ramp(p,SPOT-.625,SPOT-.25); hx,hy=S.perch; fx,fy=fly(p); X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
+    if p<.125 or front!=(IN<=p<2.25): return
+    w=low(p); n=int(round(p*8)); on=p>=SPOT-.25; u=ramp(p,SPOT-.625,SPOT-.25); hx,hy=S.perch; fx,fy=fly(p); fy=fy*(1-w)+(431+6*sin(p*9))*w; X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u
     if abs(X-S.cam[0])>1100: return
-    f=(.92 if int(p*2)%3 else .66) if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u; k*=1+.42*(1-ramp(p,3.2,4.8)); e=k/.20
+    f=(.92 if int(p*2)%3 else .66) if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.07*u; k*=1+(.42-.14*w)*(1-ramp(p,3.2,4.8)); e=k/.20
     B='assets/cut/s02/bfly.png'; q=dict(scale=k,anchor=(.70,.835)); far=dict(tint=(.86,.86,.90))
     if on: S.sprite(B,X,Y,sx=f*.95,rot=ro-24,tint=(.78,.78,.84),**q)          # at rest the wings are closed, one behind the other
     else: S.sprite(B,X,Y,sx=f*.8+.12,flip=True,rot=ro+16,**far,**q)

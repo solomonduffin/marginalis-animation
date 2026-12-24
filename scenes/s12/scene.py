@@ -11,12 +11,14 @@ DUR=25.
 A='assets/cut/s12/'; PL='assets/plates/s12/'
 STOP,TURN,RISE=10.25,12.0,13.375    # they have all come; his circle runs over them, from 12.0 on, and they turn to blank paper; it rises
 FA,FB=10.25,11.875                  # the closer shot of the Fool on his tower: he lifts the Compass
-GA,GB=13.5,15.25                 # the same shot again: nobody looks at him any more; the blue rises behind him and he does not see it
+GA,GB=13.5,17.5                  # the same shot again: nobody looks at him any more; the blue rises behind him and he does not see it. Then he does: he turns round, looks up, and we draw back with his eyes
+EDGE,OVER,UP=15.75,15.875,16.25     # he turns: one narrow pose; from behind, his face over the shoulder; from behind, the head laid back
+PULL=16.375
 CAST=('oni','red_one','cloak_one','rake_dog','mask_lady','tengu_toy','nurikabe','lantern','div','simurgh','persian_wings','elephant_blue','elephant_pink','lord_plain','lord_jaguar','lord_feather','borgia_earth','ethiopian_green','ethiopian_halo','nasca_dancer','paracas_flyer')
 def setup(S):
     v,e='out/scenes/s11.mp4',PL+'end11.png' # the last picture of s11 is always the newest one
     if os.path.getmtime(v)>os.path.getmtime(e): import subprocess; subprocess.run([sys.executable,os.path.join(H_,'last11.py')],check=False)
-    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png')
+    S.P={n:Puppet(S,A+n+'_rig' if n in('oni','lantern') else f'assets/cut/cast/{n}') for n in CAST}; S.fold=Screenfold(S); S.foldb=Screenfold(S); S.foldb.p=[A+f'back{i}.png' for i in range(5)]; [S.tex(q) for q in S.fold.p+S.foldb.p+[PL+'dome.png']]; S.form=Form(S); S.W=World(S,turned,night,BACK,tturn); [S.tex(A+f'ftower_{n}.png') for n in('front','back')]; S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.foolb=Puppet(S,A+'fool_back'); S.foolo=Puppet(S,'assets/cut/fool/motley'); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso')]; S.foolo.parts['robe']['pivot']=[587.,51.]; [S.tex(A+f'fool_back/{n}.png') for n in('robe','torso')]; S.rab=[Puppet(S,f'assets/cut/cast/{n}') for n in ('rabbit','rabbit_horn','rabbit_spear')]; S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png')
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 HA,HB=18.375,20.0                   # the third time close to him: the robe falls, he is a small man in blue and tan
 LIFT0=21.875                        # his feet leave the floor: he falls upwards, into the night
@@ -27,10 +29,11 @@ def tturn(x,y):
 # ---------------------------------------------------------------- camera (smooth)
 def camera(t):
     if FA<=t<FB: u=smooth(prog(t,FA,FB)); return lerp(-92,-78,u),lerp(-70,-78,u),lerp(2.95,3.12,u)
-    if GA<=t<GB: u=smooth(prog(t,GA,GB)); return lerp(-60,-40,u),lerp(-72,-76,u),lerp(3.05,3.30,u)
+    if GA<=t<GB: # close, then up to what he sees, then back, about one fixed point
+        z0=keys(t,[(GA,3.05),(15.0,3.12),(16.3,2.95)]); x0=keys(t,[(GA,-62),(15.0,-46),(16.0,0)]); y0=keys(t,[(GA,-66),(14.9,-72),(16.2,-150)]); z=math.exp(lerp(math.log(z0),math.log(.985),smoother(prog(t,PULL,GB)))); w=(1/z-1/.985)/(1/z0-1/.985); return x0*w,lerp(-252,y0,w),z
     if HA<=t<HB: u=smooth(prog(t,HA,HB)); return 0.,lerp(-74,-80,u),lerp(3.15,3.40,u)
-    x=keys(t,[(0,-430),(1.1,-430),(4.6,-372),(8.3,0)]); y=keys(t,[(0,50),(1.0,50),(2.2,80),(4.6,76),(8.3,26),(13.4,26),(17.6,-252),(21.95,-256),(24.1,-860)])
-    z=math.exp(keys(t,[(0,math.log(2.)),(.85,math.log(2.)),(2.2,math.log(2.72)),(4.6,math.log(2.62)),(8.3,math.log(1.10)),(13.4,math.log(1.10)),(17.6,math.log(.985)),(21.6,math.log(.972))]))
+    x=keys(t,[(0,-430),(1.1,-430),(3.0,-436),(3.8,-438),(5.0,-366),(8.3,0)]); y=keys(t,[(0,50),(1.0,50),(2.2,80),(3.0,72),(3.8,72),(5.0,76),(8.3,26),(13.4,26),(17.5,-252),(21.95,-256),(24.1,-860)])
+    z=math.exp(keys(t,[(0,math.log(2.)),(.85,math.log(2.)),(2.2,math.log(2.72)),(3.0,math.log(3.35)),(3.8,math.log(3.42)),(5.0,math.log(2.45)),(8.3,math.log(1.10)),(13.4,math.log(1.10)),(17.5,math.log(.985)),(21.6,math.log(.972))]))
     return x,y,z
 def dusk(t): return smooth(prog(t,13.4,17.6))
 def night(t,k=1.): d=dusk(t)*k; return (lerp(1.,.80,d),lerp(1.,.74,d),lerp(1.,.72,d))
@@ -62,24 +65,24 @@ def single(S,name,x,y,h,t,p,seed,paper='J',u=0.,z=0,rock=5.,**fx):
 def parade(p): return keys(min(p,STOP),[(0,150),(1.4,372),(4.7,880),(10.25,1250)],ease=lambda u:u)
 ZA,ZT,ZB,ZC=260,120,60,-160
 YA,YB,YC=216,338,486
-ROW=[('oni',322,240,0,1.25),('red_one',492,190,0,1.),('lantern',606,150,1,0),('cloak_one',676,242,0,1.1),('*frog',806,190,0,1),('mask_lady',914,232,0,1.1),('*tongue',1066,200,0,1),('*wand',1400,214,0,1),('nurikabe',1635,174,1,.9),('tengu_toy',1850,230,1,1.2),('rake_dog',1985,226,1,1.2),('*spear',2200,236,0,1)]
+ROW=[('oni',322,240,0,1.25),('red_one',492,190,0,1.),('lantern',606,150,1,0),('cloak_one',676,242,0,1.1),('*frog',806,190,0,1),('mask_lady',1036,252,0,1.1),('*tongue',905,200,0,1),('*wand',1400,214,0,1),('nurikabe',1635,174,1,.9),('tengu_toy',1850,230,1,1.2),('rake_dog',1985,226,1,1.2),('*spear',2200,236,0,1)]
 def wave_u(x,p,t0=14.9): return smooth(prog(p,t0+abs(x)/1000*1.5,t0+1.5+abs(x)/1000*1.5))
 def tierA(S,t,p):
     d=parade(p); dy=0; tn=night(t)
     S.W.shore(t,p,YA-14,ZA)
     for i,(n,off,h,fl,rt) in enumerate(ROW):
-        x=off-(keys(p,[(0,150),(1.4,372),(2.5,694),(3.875,706),(5.0,925),(10.25,1250)],ease=lambda u:u) if n=='oni' and p<STOP else d)
+        x=off-(keys(p,[(0,150),(1.4,372),(2.375,690),(4.0,696),(5.0,925),(10.25,1250)],ease=lambda u:u) if n=='oni' and p<STOP else d)
         if x>1250 or x<-1250: continue
-        u=wave_u(x,p); y=YA+6+dy
+        u=wave_u(x,p); y=YA+6+dy+(-14+44*u if n=='mask_lady' else 0)
         if n[0]=='*': single(S,n[1:],x,y,h,t,p,i,u=u,z=ZA)
         elif n=='lantern': k=min(p,STOP); person(S,n,x,y-128+10*math.sin(k*2.2)+110*u,h,t,p,flip=bool(fl),seed=i,u=u,z=ZA,q=dict(body=6*math.sin(k*2),hair=10*math.sin(k*2-.8)))
         elif n=='mask_lady' and 10.25<=p<tturn(x,y-h*.5): person(S,n,x,y,h,t,p,flip=bool(fl),seed=i,u=u,z=ZA,rate=rt,q=dict(stride(n,STOP+i*.37,rt,.3),head=pick(p,[(10.25,-4),(10.5,6),(10.875,13),(11.25,16)])),f=pick(p,[(10.25,'left'),(10.5,'right'),(11.0,'happy')]))
-        elif n=='oni' and 2.5<=p<3.875: # he stops, looks round at us, blinks, grins, and walks on
-            q=pick(p,[(2.5,dict(head=-5)),(2.75,dict(head=7,robe=2,hand=-12)),(3.25,dict(head=10,robe=3,hand=22,jaw=(5,0,24)))]); f=pick(p,[(2.5,'left'),(2.75,'calm'),(3.125,'blink'),(3.25,'happy')]); person(S,n,x,y,h,t,p,flip=bool(fl),seed=i,u=u,z=ZA,rate=rt,q=q,f=f,move=0.)
+        elif n=='oni' and 2.375<=p<4.: # he stops, turns his face to us, blinks, and looks straight into our eyes, quite still; then a grin, and he walks on
+            q=pick(p,[(2.375,dict(head=-4)),(2.625,dict(head=5,robe=1,hand=-12)),(3.375,dict(head=8,robe=2,hand=20,jaw=(5,0,24)))]); f=pick(p,[(2.375,'left'),(2.5,'blink'),(2.625,'us')]); person(S,n,x,y,h,t,p,flip=bool(fl),seed=i,u=u,z=ZA,rate=rt,q=q,f=f,move=0.)
         else: person(S,n,x,y,h,t,p,flip=bool(fl),seed=i,u=u,z=ZA,rate=rt)
 def far_ones(S,t,p):
     """small and dark, far off on the ridge of the gold cloud: three more of them go by in front of the sun"""
-    for i,(n,x0,h) in enumerate((('spear',-165,64),('tongue',-62,74),('wand',22,66))):
+    for i,(n,x0,h) in enumerate((('spear',-262,64),('tongue',-30,74),('wand',54,66))):
         x=x0-74*(min(p,STOP)-1.)
         if p>.5 and x>-610: single(S,n,x,62,h,t,p,40+i,z=590,rock=5.,flat=.80,flatcol=(.27,.13,.10),shadow=0,rim=0)
 def nearest(S,t,p):
@@ -149,7 +152,7 @@ def flyers(S,t,p):
         g=ease_out(prog(k,t0,t0+1.5),2.4); y=lerp(-760,Y,g); x=X+(1-g)*160; y-=16*math.sin(2*math.pi*k*sc) if p<STOP else 16*math.sin(2*math.pi*STOP*sc)*(1-low(14.4,16.)); v=low(14.4+sd%3*.3,17.3+sd%3*.3); y+=v*{32:400,33:372,34:380}[sd]
         person(S,n,x,y,h,t,p,seed=sd,paper=pp,u=v,z=-40,q=flap(n,k+sd*.2,sc),f=look(k+sd,('fwd','left','fwd','right') if pp=='E' else ('calm','left','calm','right')))
 # ---------------------------------------------------------------- the tower and the Fool
-TX,TY=0,-20; FH=150; RB=18.625      # RB: the robe slides off by itself
+TX,TY=0,-20; FH=150; RB=18.75      # RB: the robe slides off by itself
 q_=lambda **k:k
 PROUD=q_(root=(-2,0,0),torso=-4,head=-8,armL=26,foreL=12,armR=-52,foreR=-44,h_compass=60,crest=10)
 PROUD2=q_(root=(3,0,0),torso=4,head=10,armL=20,foreL=8,armR=-56,foreR=-40,h_compass=60,crest=-8)
@@ -171,29 +174,38 @@ STARE=q_(root=(-2,0,0),torso=-4,head=-14,armL=16,foreLo=6,armR=-14,foreR=-8,h_co
 BARE=q_(root=(3,0,4,1.02,.97),torso=6,head=-17,armL=34,foreLo=-46,armR=-20,foreR=-16,h_compass=70,crest=-18,legL=9,shinL=-10,legR=-9,shinR=10)
 SMALL=q_(root=(0,0,6,1.01,.97),torso=3,head=11,armL=30,foreLo=-124,armR=-12,foreR=-8,h_compass=76,crest=-8,legL=7,shinL=-8,legR=-8,shinR=10)
 SMALL2=q_(root=(-1,0,5,1.01,.975),torso=0,head=15,armL=30,foreLo=-130,armR=-10,foreR=-6,h_compass=77,crest=-2,legL=7,shinL=-8,legR=-8,shinR=10)
-GLOW=q_(root=(2,0,0),torso=3,head=10,armL=12,foreL=6,armR=-12,foreR=-10,h_compass=76,crest=4)
-ACTS=[(0,PROUD),(10.5,PROUD2),(10.875,WIND),(11.125,LIFT),(11.375,LIFT2),(13.0,SINK),(13.5,HOLD),(13.625,TURNL),(13.75,BENDL),(14.0,BENDL2),(14.125,CALLL),(14.375,CALL2),(14.5,FALTER),(14.625,DROP),(15.625,GLOW),(18.375,STARE),(18.75,BARE),(19.25,SMALL),(19.625,SMALL2)]
-MOOD=[(0,('smug',{})),(4.,('delight',{})),(7.,('smug',{})),(10.25,('smug',dict(eyes='left'))),(10.5,('smug',dict(eyes='right'))),(10.875,('concentrate',{})),(11.125,('power',{})),(12.625,('smug',dict(eyes='closed'))),(13.5,('smug',dict(eyes='left'))),(13.625,('curious',dict(eyes='left'))),(13.75,('curious',dict(eyes='down'))),(13.875,('worry',dict(eyes='down'))),(14.0,('worry',dict(eyes='left'))),(14.125,('worry',dict(eyes='left',mouth='o'))),(14.5,('worry',dict(eyes='left'))),(14.625,('sad',dict(eyes='down'))),(15.625,('wonder',dict(eyes='right'))),(15.875,('wonder',dict(eyes='up'))),(18.375,('wonder',dict(eyes='up'))),(18.75,('shock',dict(eyes='down'))),(19.25,('wonder',dict(eyes='up')))]
+GLOW=q_(root=(2,0,-2),torso=3,head=6,armL=12,foreL=6,armR=-12,foreR=-10,h_compass=76,crest=4)
+ACTS=[(0,PROUD),(10.5,PROUD2),(10.875,WIND),(11.125,LIFT),(11.375,LIFT2),(13.0,SINK),(13.5,HOLD),(13.625,TURNL),(13.75,BENDL),(14.0,BENDL2),(14.125,CALLL),(14.375,CALL2),(14.5,FALTER),(14.625,DROP),(15.375,GLOW)]
+MOOD=[(0,('smug',{})),(4.,('delight',{})),(7.,('smug',{})),(10.25,('smug',dict(eyes='left'))),(10.5,('smug',dict(eyes='right'))),(10.875,('concentrate',{})),(11.125,('power',{})),(12.625,('smug',dict(eyes='closed'))),(13.5,('smug',dict(eyes='left'))),(13.625,('curious',dict(eyes='left'))),(13.75,('curious',dict(eyes='down'))),(13.875,('worry',dict(eyes='down'))),(14.0,('worry',dict(eyes='left'))),(14.125,('worry',dict(eyes='left',mouth='o'))),(14.5,('worry',dict(eyes='left'))),(14.625,('sad',dict(eyes='down'))),(15.375,('worry',dict(eyes='right',mouth='flat'))),(15.625,('shock',dict(eyes='right')))]
 def fool_at(p):
     """pose, face, swap, groups. He faces screen left; the Compass is in his right hand (screen right)"""
     q=dict(pick(p,ACTS)); f,sw=pick(p,MOOD); sh=('robe','crown','compass') if p<RB else ('crown','compass')
-    if 13.75<=p<15.625 or HA<=p<HB: sh=sh+('openL',)
+    if 13.75<=p<15.375: sh=sh+('openL',)
     if p<4.7: q=add(q,dict(head=2*math.sin(p*2.6)))
     elif p<10.25: q=add(q,dict(head=5*math.sin(p*2.1),armL=6*math.sin(p*3.1),torso=2*math.sin(p*1.7))) # he receives them, one people after another
     return q,f,sw,sh
+def behind(S,p):
+    """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
+    back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))
+    if p<OVER: return dict(root=(2,0,0,.40,1.),torso=2,head=6,armL=16,foreL=8,armR=-20,foreR=-12,h_compass=70),S.foolb,None,{}
+    if p<UP: k=p>=16.0; return dict(root=(-3,0,0,1.,1.),torso=-3,head=(31 if k else 15,0,6),armL=22 if k else 14,foreL=12,armR=-34 if k else -24,foreR=-24,h_compass=64,crest=20 if k else 4),S.foolo,'wonder',dict(eyes='up' if k else 'right',mouth='o')
+    if RB<=p<19.5: # the robe goes: he looks after it over his shoulder, then at himself
+        return pick(p,[(RB,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(3,0,3,1.02,.98),torso=4,head=(-16,0,8),armL=34,foreL=22,armR=-32,foreR=-20,h_compass=68,crest=-20)),(19.125,dict(legL=-9,shinL=7,legR=10,shinR=-8,root=(1,0,4,1.01,.985),torso=2,head=(-24,0,12),armL=14,foreL=26,armR=-13,foreR=-8,h_compass=75,crest=-26))]),S.foolo,'shock',pick(p,[(RB,dict(eyes='down')),(19.125,dict(eyes='down',brows='sad',mouth='wobble'))])
+    b=keys(p,[(UP,.45),(16.5,.8),(17.0,1.)]); low=p>=RB
+    q=dict(root=(-2*b,0,2*b),torso=-3*b,head=(4,0,8+12*b,1.26,1.10-.10*b),armL=20-9*b,foreL=6,armR=-34+22*b,foreR=-22+15*b,h_compass=66+9*b); c=back['crown']; q['crown']=(-4,0,10+44*b,1.,1.+.06*b); q['crest']=(14*b,0,40*b)
+    if low: q=add(q,dict(armL=6,armR=-4,legL=-8,shinL=6,legR=9,shinR=-7))
+    return q,S.foolb,None,{}
 def tower(S,t,p):
     tn=night(t,.8); k=292/792; f=dict(w=292,anchor=(393/792,0),z=ZT,tint=(tn[0]*1.08,tn[1]*1.0,tn[2]*.90),shadow=.4,shadow_off=(6,9),shadow_blur=12,rim=.25); y0=TY+18-182*k
-    S.sprite(A+'ftower_back.png',TX,y0,**f); turn=16.25<=p<HA or p>=HB; q,face,sw,sh=fool_at(p); hide=(); pf={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)}; fo=dict(tint=tuple(c*(1.+.10*smooth(prog(t,18.3,18.6))) for c in night(t,.10)))
-    if turn:                                                    # he notices last. From behind: the hood, no face; he keeps his colours
-        b=keys(p,[(16.375,0),(17.375,1)]); q=dict(head=-3-14*b,torso=-4*b,crest=18*b,armL=8+6*b,foreL=4,armR=-9-5*b,foreR=-6,h_compass=72+4*math.sin(min(p,17.5)*1.1)*(1-b)); hide=('eyes','brows','mouth'); pf['head']=dict(flat=.80,flatcol=(.70,.50,.25))
-        if p<16.375: q['root']=(0,0,0,.42,1.)
-        if p>=RB: q=add(q,dict(armL=4,armR=-4))
+    S.sprite(A+'ftower_back.png',TX,y0,**f); q,face,sw,sh=fool_at(p); P=S.fool; turn=p>=EDGE; pf={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)}; fo=dict(tint=tuple(c*(1.+.10*smooth(prog(t,18.3,18.6))) for c in night(t,.10)))
+    if turn:                                                    # he notices last. From here on we see him from behind, as small as we are
+        q,P,face,sw=behind(S,p)
     up=dx=0
     if p>=LIFT0:                                              # he falls upwards, feet first, as he comes into the next scene
-        turn=True; hide=(); fo['tint']=(1.12,1.10,1.06); pf.pop('head',None); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,0),(22.125,-20),(22.5,-80),(22.875,-145),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,3),(22.125,30),(22.5,126),(22.875,240),(23.25,392),(23.75,640)],ease=lambda u:u); dx=keys(p,[(LIFT0,0),(22.125,-10),(22.5,-52),(22.875,-50),(23.25,-22),(23.6,0)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.375,('wonder',{}))])
-    M=S.fool.draw(TX+dx,TY+24-up,FH,t=t,pose=add(q,dangle(min(p,17.5) if p<RB else p,amp=1. if p<12.5 else .3)),face=face,swap=sw,hide=hide,show=sh,flip=turn,seed=5,z=ZT,shadow=.4,rim=.4,parts_fx=pf,jitter=0 if TURN<p<13 or 17.5<=p<HA else .6,**fo); S.tip=S.fool.point(M,'h_compass',*TIP)
-    v=p-RB; R_='assets/cut/fool/motley/'
-    if 0<=v<.75: S.sprite(R_+S.fool.parts['robe']['img'],TX-4-20*v,TY+24-64+30*v+250*v*v,w=63,rot=-20*v,sy=1-.55*v,z=ZT,tint=night(t,.2),shadow=.3)
+        P=S.fool; fo['tint']=(1.12,1.10,1.06); v=p-LIFT0; q=dict(FLOAT); q['root']=(keys(p,[(LIFT0,0),(22.125,-34),(22.25,-70),(22.5,-116),(22.75,-150),(23.0,-168),(23.4,-184)]),0,0); up=keys(p,[(LIFT0,3),(22.125,28),(22.25,68),(22.5,206),(22.75,352),(23.0,478),(23.25,601),(23.5,644),(23.75,600),(24.0,470)],ease=lambda u:u); dx=keys(p,[(LIFT0,0),(22.125,-8),(22.5,-40),(22.875,-26),(23.25,8),(23.6,14)],ease=lambda u:u); face,sw=pick(p,[(LIFT0,('shock',{})),(22.375,('wonder',{}))])
+    M=P.draw(TX+dx,TY+24-up,FH,t=t,pose=add(q,dangle(min(p,17.5) if p<RB else p,amp=1. if p<12.5 else .3)),face=face,swap=sw,show=sh,flip=turn,seed=5,z=ZT,shadow=.4,rim=.4,parts_fx=pf,jitter=0 if TURN<p<13 or 17.5<=p<HA else .6,**fo); S.tip=P.point(M,'h_compass',*TIP)
+    v=p-RB
+    if 0<=v<.875: S.sprite(A+'fool_back/robe.png',TX-3-16*v,TY+24-59+26*v+230*v*v,w=61,rot=-16*v,sy=1-.5*v,z=ZT,tint=night(t,.2),shadow=.3)
     S.sprite(A+'ftower_front.png',TX,y0,**f)
 TIP=(3,1168)
 # ---------------------------------------------------------------- his circle: the same thin ring of light as always
@@ -216,11 +228,15 @@ def circle(S,t,p):
 # ---------------------------------------------------------------- the Universal Form (smooth 24; it has its own calm camera)
 K0=.272; HY=190.; IN0,IN1=22.1,25.0; MEND=19.6; HX_,HY_=70.4,109.1 # an open place of pure night at the Form's own left side, where the heart is
 def near(t): return smoother(prog(t,IN0,IN1+.05))
+FZ,FY0=2.15,62.
+def formcam(S,main,t):
+    """it is far away and huge: when we stand close to him it is only twice as large, and when we draw back it comes into the picture whole"""
+    w=math.log(main[3]/.985)/math.log(2.95/.985); z=FZ**w; v=(1/z-1)/(1/FZ-1); S.camera(1.27*main[0],FY0*v,0,z)
 def form(S,t):
     if t<RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or HA<=t<HB) else S.camera(.92*main[0],.92*(main[1]-26),0,main[3]/1.10) if t<GB else S.camera(0,145,0,main[3]/.985); M=max(M,S.cam[3] if HA<=t<HB else 0); g=smooth(prog(t,24.45,24.8))
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or HA<=t<HB) else formcam(S,main,t) if t<GB else S.camera(0,145,0,main[3]/.985); M=max(M,S.cam[3] if HA<=t<HB else 0); g=smooth(prog(t,24.45,24.8))
     F=S.form; rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
-    dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.70*(1-smooth(prog(t,15.35,17.2))),flatcol=(.115,.20,.36)) # it comes out of the blue, and clears as it rises above him
+    dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.70*(1-smooth(prog(t,15.6,17.2))),flatcol=(.115,.20,.36)) # it comes out of the blue, and clears as it rises above him
     if g<1:
         S.sprite(PL+'blue.jpg',0,-960,anchor=(.5,0),w=2700,tint=(.52,.61,.80)) if dm>=1 else S.sprite(PL+'dome.png',0,lerp(400,-940,dm),anchor=(.5,0),w=2800,tint=(.52,.61,.80),shadow=.5,shadow_off=(0,-8),shadow_blur=40,shadow_col=(.10,.06,.04)); ga=smooth(prog(t,14.4,17.6)); breath=lambda ph:.5+.5*math.sin(2*math.pi*(t-16.)/4.6-ph)
         for i,(sc,ph) in ((0,(.46,-.6)),(1,(.60,-.3)),(0,(.86,0.)),(1,(1.04,.9)),(2,(1.22,1.8))):   # the two inner ones reach right up to the shoulders
@@ -251,15 +267,21 @@ def stars(S,t,z,a):
     d=S.st; xy=d['xy']*z; T=t-25.; tw=(.78+.32*np.sin(T*1.7+d['ph'])*np.sin(T*.63+d['ph']*3))*a; sz=d['sz']*z**.7; m=(np.abs(xy[:,0])<1000)&(np.abs(xy[:,1])<570); xy,tw,sz,ro=xy[m],tw[m],sz[m],d['ro'][m]
     k=S.cam[3]; w=(xy/k)+np.array([S.cam[0],S.cam[1]]); s=1/k # drawn through the Form's camera, so give stage sizes
     S.points(w,sz*2.6*s,np.stack([.9*tw,.62*tw,.22*tw,.16+0*tw],1),blend='add'); S.points(w,sz*.42*s,np.stack([1.5*tw,1.15*tw,.6*tw,a+0*tw],1)); S.points(w,sz*1.9*s,np.stack([1.7*tw,1.32*tw,.70*tw,a+0*tw],1),rot=ro,img=S.star)
+JUMP=22.375
+LEAP=[(22.375,118,446,440,-10),(22.5,24,368,346,-20),(22.625,-14,364,318,-14),(22.75,-34,364,304,-8),(23.0,-58,362,290,4),(23.25,-52,356,282,10),(23.5,-34,420,282,5),(23.75,-20,730,300,0)] # time, middle on the screen x y, height in pixels, tilt
+def onstage(p,sx,sy,z):
+    """the place on the stage, at depth z, that is seen at (sx,sy) at the pose p; and the scale there"""
+    x,y,zm=camera(p); f=1600/(1600+z-czoom(p)); k=zm*f/F_(z); return (sx+x*f*zm)/k,(sy+y*f*zm)/k,k
 def marotte(S,t,p):
     """the only one, with the Fool, who keeps its colours; it looks at the Fool, not at the sky"""
     if p<7.5: return
     k=min(p,STOP); x=keys(k,[(7.5,1000),(10.25,118)],ease=lambda u:u); hop=abs(math.sin((k-7.)*math.pi*1.6)); go=p<STOP
     q=dict(root=(6*math.sin((k-7.)*math.pi*3.2) if go else 0,0,-hop*26 if go else 0),head=(4*math.sin(k*9) if go else pick(p,[(10.25,14),(12.5,-7),(13.5,7),(14.25,16)])),crest=6*math.sin(k*9) if go else 12)
     tn=night(t,.35)
-    J=p-22.25; jy=0
-    if J>=0: q['root']=(keys(J,[(0,0),(.125,7),(.25,-10),(.625,-20),(1.2,-32)]),0,0); x-=64*max(J,0); jy=keys(J,[(0,0),(.125,12),(.25,-80),(.5,-315),(1.,-680)],ease=lambda u:u) # it crouches and jumps after him
-    S.mar.draw(x,YC+170+jy,470,t=t,pose=q,face=pick(p,[(7.5,'worry'),(10.25,'curious'),(12.5,'shock'),(13.5,'wonder'),(17.0,'sad'),(18.75,'wonder'),(21.875,'shock')]),z=ZC+6,seed=9,flip=False,shadow=.4,rim=.4,tint=tn,jitter=0 if 12.25<p<14.2 else .6)
+    if p>=JUMP: # it leaps out of the crowd and follows his path, a third of a second behind him; first near and large, then with him before the night
+        sx,sy,hp,r=[keys(p,[(a[0],a[i]) for a in LEAP],ease=lambda u:u) for i in(1,2,3,4)]; X,Y,k=onstage(p,sx,sy+hp*.5,ZT); S.mar.draw(X,Y,hp/k,t=t,pose=dict(root=(r,0,0),head=-r*.5+6*math.sin(p*9),crest=-14,earL=16,earR=-12),face='shock' if p<22.75 else 'wonder',z=ZT,seed=9,shadow=.4,rim=.4,tint=(1.10,1.06,1.02),jitter=.6); return
+    if p>=JUMP-.25: q['root']=(4,0,34,1.03,.93); tn=(1.05,1.02,1.) # it crouches
+    S.mar.draw(x,YC+170,470,t=t,pose=q,face=pick(p,[(7.5,'worry'),(10.25,'curious'),(12.5,'shock'),(13.5,'wonder'),(17.0,'sad'),(18.75,'wonder'),(21.875,'shock')]),z=ZC+6,seed=9,flip=False,shadow=.4,rim=.4,tint=tn,jitter=0 if 12.25<p<14.2 else .6)
 # ----------------------------------------------------------------
 def edge_x(t): return keys(t,[(.12,1090),(1.5,-1120)],ease=lambda u:ease_io(u,1.8))
 def dusk_town(S,t):
@@ -274,11 +296,12 @@ def roll(c,r):
     P=skia.Paint(AntiAlias=True,Color=skia.Color(90,70,52,90),StrokeWidth=1.2,Style=skia.Paint.kStroke_Style)
     for i,u in enumerate((-.72,-.35,.2,.6)): c.drawLine(r*u,-560,r*u+2*math.sin(i*3),560,P)
 SILK=(1.03,.95,.80)
+def czoom(t): return ramp(t,22.0,24.1,0,900,ease_in)
 def draw(S,t):
-    p=step(t); x,y,zm=camera(t); cz=ramp(t,22.0,24.1,0,900,ease_in); S.camera(x,y,cz,zm)
+    p=step(t); x,y,zm=camera(t); cz=czoom(t); S.camera(x,y,cz,zm)
     S.sprite(PL+'silk.jpg',-60,0,w=2900,z=900,tint=SILK); c=smooth(prog(zm,1.4,1.9))
     if c>0 and t<9: S.sprite(PL+'silk.jpg',-380,60,w=1180,z=880,tint=SILK,opacity=c)
-    if GA<=t<GB or FA<=t<FB: S.sprite(PL+'silk.jpg',-135,-60,w=1520,z=880,tint=SILK)
+    if GA<=t<17. or FA<=t<FB: S.sprite(PL+'silk.jpg',-135,-60,w=1520,z=880,tint=SILK)
     if t<17.7: S.W.japan_far(t,p)
     sun(S,t)
     if t<11: far_ones(S,t,p)
@@ -292,5 +315,6 @@ def draw(S,t):
     if d>0 and not HA<=t<HB: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.7*d)
     g=smooth(prog(t,.15,1.3)); S.post.update(bloom=.4*g,paper=.5*g,vig=.34*g,sharpen=.12*g,grain=.022*g) # frame 0 is the finished last frame of s11, so its finish is not laid on twice
 def sun(S,t):
-    f=F_(600); sy=ramp(t,13.0,16.0,0,420,ease_in); S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600)
+    f=F_(600); sy=ramp(t,13.0,16.0,0,420,ease_in); T=tturn(-430*f,-30+50*f); k=clamp((step(t)-T)*8+1,0,3)/3.; tn=night(t) # his circle takes the sun as well: a blank paper disc
+    S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600,**(dict(flat=.90*k,flatcol=tuple(a*b for a,b in zip((.80,.765,.67),tn)),sat=1-.9*k,shadow=.30*k,shadow_off=(3,6),shadow_blur=10) if k>0 else {}))
 def F_(z): return 1600/(1600+z)

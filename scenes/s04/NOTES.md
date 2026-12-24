@@ -77,6 +77,8 @@
 
 ## Weak spots
 - 0-2.6 s: he is still small in the wide shot.
+- 1-5.5 s: his shadow on the floor is clear at 2.25 and 5.25; in between the dark plants printed in the Piranesi floor break it up. At 4.5-5.0 his chest is only a little darker on the far side; the arm and leg are clearly dark.
+- 17.75: at the cut his left arm changes from the open hand (face shot) to the tasselled sleeve, because s05 starts with the sleeve.
 - 9.5-10.5: compass, stick and Fool are small and cross the painted ones.
 - At 11.1 and 12.0 the compass stands upright for one pose.
 - Old versions: out/versions/s04_r3 (00:10, before the shadows and the raised blue arm), out/versions/s04_r1, out/versions/s04_dir2 (21 s, video and code).

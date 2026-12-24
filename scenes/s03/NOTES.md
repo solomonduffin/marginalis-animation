@@ -55,7 +55,8 @@
 ## Commands
 `python scenes/s03/bake.py [names]`, `python scenes/s03/bake_r4.py [fox grass stump ivy lamp]`, `python scenes/s03/bake_r5.py` (pin), `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)
 
-## State (00:46, written at the pause)
-- Done: round 5 in the code (the turn before the eyes, contrast on the Fool alone, brass pins), judged on stills and on a strip from 2.25 to 4.9; cue times above are the new ones.
-- Half done: `render.py s03 --final` stands in the GPU line (out/tmp/s03_chain.sh); out/scenes/s03.mp4 is still the version of 00:10.
-- Next: check length, first and last frame against s02 and s04, export out/handover/s03_first.png and s03_last.png.
+## State (01:05)
+- Final rendered 01:02 with round 5, 252 frames, 10.5 s. First frame against the last frame of s02 (video of 00:09): same picture, only the film grain differs. Last frame against the first frame of s04 (video of 00:10): glint 37 px wide at half height in both, centres within 0.3 px.
+- Measured on the video: he starts to turn at 2.625 and the eyes shut at 3.00; he starts to turn back at 3.875 and the eyes open at 4.25 (9 frames both times). Brightness (0 to 255) at 3.6: mist 101, tunic 66 (was 111), hood 155, face 160.
+- s02 and s04 were still being worked on at 01:02. If the last frame of s02 changes: `python render.py s03 --at 0`, then `python scenes/s03/fit_in.py`, then `--final`.
+- out/handover/s03_first.png and s03_last.png are exported from this final. Nothing is half done in the code.

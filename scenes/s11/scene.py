@@ -192,9 +192,9 @@ SX,SY=-46,322
 def statue(S,t):
     """the golden colossus of s08, small; a snail climbs on it. In the wide shot it lies on its back"""
     p=step(t); z=gz(SY); down=t>=8.25; f=FX(t,.95,shadow=.42,shadow_blur=10,shadow_off=(6,8)); ro=-86 if down else -5+1.5*sin(p*2.1); X=SX+(40 if down else 0)
-    contact(S,X-(100 if down else 80),SY,190 if down else 130,16,.45,z=z); S.sprite(STAT,X,SY+(6 if down else 0),h=250 if down else 322,rot=ro,anchor=(.5,1),z=z,glint=0 if down else .35+.25*sin(p*1.7),**f)
+    contact(S,X-(100 if down else 62),SY-(0 if down else 7),190 if down else 120,16,.55,z=z); S.sprite(STAT,X,SY+(6 if down else 0),h=250 if down else 322,rot=ro,anchor=(.5,1),z=z,glint=0 if down else .35+.25*sin(p*1.7),**f)
     if not down:      # the snail goes up his front, foot on the gold, pale so that one sees it at once
-        c=(p-.5)*1.5; n=math.floor(c); u=n+smooth(c-n); pale=dict(flat=.16,flatcol=(1.,.98,.80),bright=1.42,tint=(1.10,1.04,.86)); sh_=dict(flat=.22,flatcol=(1.,.92,.86),bright=1.35,tint=(1.1,.92,.92)); S.snail.draw(SX-64-3.5*u,SY-34-25*u,66,t=t,pose=dm.snail_crawl(p,1.5),face='happy',flip=False,rot=81,z=z-2,seed=14,parts_fx=dict(foot=pale,neck=pale,head=pale,shell=sh_),**{**f,'shadow':.55})
+        c=min(7.2,(p-.5)*1.5); n=math.floor(c); u=n+smooth(c-n); pale=dict(flat=.16,flatcol=(1.,.98,.80),bright=1.42,tint=(1.10,1.04,.86)); sh_=dict(flat=.22,flatcol=(1.,.92,.86),bright=1.35,tint=(1.1,.92,.92)); S.snail.draw(SX-64-3.5*u,SY-34-25*u,66,t=t,pose=dm.snail_crawl(p,1.5),face='happy',flip=False,rot=81,z=z-2,seed=14,parts_fx=dict(foot=pale,neck=pale,head=pale,shell=sh_),**{**f,'shadow':.55})
 GX,GY,GH=-306,452,372
 HATB=1.875      # the blast that takes his hat off
 CROWD=[('vil_bluelady',-560,344,246,21,3.0),('vil_orange',-486,338,236,22,3.25),('vil_rosegown',-412,346,240,24,2.75)]      # name, x, y, height, seed, when (gags' clock) each of them throws the hat away
@@ -203,6 +203,7 @@ def crowd(S,t):
     p=step(t)
     if p>=5.2: return
     for i,(n_,x,y,h,sd,t0) in enumerate(CROWD):
+        y+=110*ramp(p,4.7,5.125)      # out at the bottom while the camera climbs
         P_=getattr(S,n_); a=p-t0-.5; z=gz(y); f=FX(t,1.,shadow=.42,shadow_blur=10,shadow_off=(5,8)); side=P_.rig.get('side',{}); up=P_.rig.get('up',{}); fl=x>-150; j=int(round((p-HATB)*8)); hop=0; po={**side,'order_hat':(0,0,0,1.25,1.25)}; fc='order'; show=('order',)
         if a>=0: k=int(round(a*8)); po=dict(up); po['head']=(-8,4,-6,2)[k%4]; po['torso']=(-3,2,-2,3)[k%4]; fc='happy'; show=(); hop=(0,14,8,0)[k%4]
         elif j>=0: fc='shock' if j<4 else 'order' if a<-.375 else 'happy'; po['head']=(6 if j<4 else 3)
@@ -212,7 +213,7 @@ def redhat(S,t):
     """in front of everybody, near to us: the man in the red hat, stiff, with the same neat smile. The horn blows the hat away; the wind goes through his hair, eyes shut; he laughs, mouth wide open, his whole body shaking. Nothing ever passes in front of him"""
     p=step(t)
     if p>=5.2: return
-    P_=S.vgreen; j=int(round((p-HATB)*8)); side=P_.rig.get('side',{}); up=P_.rig.get('up',{}); x,y=GX,GY; fc='order'; po={**side,'order_hat':(0,0,0,1.3,1.3)}; show=('order',); hop=0; sq=1.; hair=None
+    P_=S.vgreen; j=int(round((p-HATB)*8)); side=P_.rig.get('side',{}); up=P_.rig.get('up',{}); x,y=GX,GY; fc='order'; po={**side,'order_hat':(0,0,0,1.3,1.3)}; show=('order',); hop=0; sq=1.; hair=None; y+=150*ramp(p,4.6,5.125)
     if j>=0:
         show=()
         if j<4: po={**side,'torso':(13,10,6,3)[j],'head':(14,17,9,4)[j],'armL':side.get('armL',0)+(34,28,16,8)[j],'armR':side.get('armR',0)-(34,30,18,8)[j]}; fc='shock'; hair=j; x+=(8,14,14,12)[j]      # what was that?
@@ -365,8 +366,8 @@ def insert(S,R):
     S.sprite(P+'sky_day.png',120,-110,w=2700,z=2600)
     if not cpu:
         if S.w10 is None: S.w10=_mod('s11_w10','scenes/s10/world.py')
-        with S.group(keep=True) as g: S.w10.rift(S,-830,-350,520,side=1.)
-        S.w10.tear(S,-830,-350,300,R,.85,5,g)
+        with S.group(keep=True) as g: S.w10.rift(S,-905,-385,520,side=1.)
+        S.w10.tear(S,-905,-385,300,R,.85,5,g)
     S.sprite('assets/plates/s02/far3.png',60,130,w=2500,anchor=(.5,0),z=1800,flat=.22,flatcol=(.62,.76,.88)); S.sprite(P+'middle.png',420,640,w=1300,anchor=(.5,1),z=900,flat=.22,flatcol=(.50,.62,.76))
     S.sprite(C+'bushB.png',-70,335,w=190,anchor=(.5,1),z=900,flat=.25,flatcol=(.50,.62,.76))
     # the house

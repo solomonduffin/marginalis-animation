@@ -1328,6 +1328,68 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s18/0058_r_s18.jpg)
 
+**00:59  s05.** s05: final version 7
+
+[watch the clip](s05/0059_final.mp4)
+
+## 2026-12-24 01:00
+
+**01:02  s03.** s03: final version 7
+
+[watch the clip](s03/0102_final.mp4)
+
+**01:02  s11.** s11: final version 4
+
+[watch the clip](s11/0102_final.mp4)
+
+**01:03  s11.** Scene 11: his own city, the painted shell, the monsters free the people, 01:03
+
+![](s11/0103_r_s11.jpg)
+
+**01:04  s09.** s09: preview version 7
+
+[watch the clip](s09/0104_preview.mp4)
+
+**01:04  s04.** s04: final version 9
+
+[watch the clip](s04/0104_final.mp4)
+
+**01:05  s08.** s08: final version 5
+
+[watch the clip](s08/0105_final.mp4)
+
+**01:06  s04.** both hands up, one eye rolls down to the violet crystal, its light on his cheek
+
+![](s04/0106_s04_face.jpg)
+
+**01:09  s16.** s16: final version 7
+
+[watch the clip](s16/0109_final.mp4)
+
+**01:12  s11.** s11: final version 5
+
+[watch the clip](s11/0112_final.mp4)
+
+**01:12  s08.** s08: final version 6
+
+[watch the clip](s08/0112_final.mp4)
+
+**01:13  s08.** s08 round 4: the crowd reacts one by one, the rays reach him, and only the daisy stays alive
+
+![](s08/0113_h_8.25.jpg)
+
+**01:14  s06.** s06: final version 6
+
+[watch the clip](s06/0114_final.mp4)
+
+**01:14  s02.** s02: final version 11
+
+[watch the clip](s02/0114_final.mp4)
+
+**01:15  film.** All joins of the 01:15 film
+
+![](film/0115_joins.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
