@@ -77,3 +77,8 @@
 - 9.0-10.0: compass, stick and Fool are small and cross the painted ones.
 - At 10.6 and 11.5 the compass stands upright for one pose.
 - Old versions: out/versions/s04_r1, out/versions/s04_dir2 (21 s, video and code).
+
+## State at the pause (00:15, 24 December)
+- Done: out/scenes/s04.mp4 (00:10) is the version with the close touch shot; scene.py is unchanged since then and runs.
+- Half done: nothing.
+- Next: close-up arms up with both hands by the head; shadow side and cast shadow in the wide shots; eye alone goes down to the crystal; last wide 2.3 s; violet on the cheek.

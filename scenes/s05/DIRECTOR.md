@@ -19,3 +19,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 3. The Marotte hops up for a hug; he reaches past it for the crown (0.7 s, big enough to read). This is the friendship that the end mends.
 4. White bands round everybody are twice as thick here as in the valley: half as thick, cream, not white; none round the thin legs of the Compass.
 5. He looks see-through against the disc in the first second: make him solid. Match his first pose to the end of scene 04.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The Marotte beside him, laughing, then worried, never looked at: exactly right. In the first 1.5 s he is still transparent on the disc: make him solid, darker than the face behind him.

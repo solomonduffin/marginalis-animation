@@ -21,3 +21,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. The climb: at 12.4 s he sits in the margin and one pose later he stands in the frame and a snail has popped on. Show him getting up and stepping over the frame line (0.5 s), the snail crawls in. Alone in the empty centre 1 s longer: left, right, then down at the others. Then the jump.
 2. The faces in the hole vanish in one pose at the start: each stays until it is pulled out.
 3. The thread he holds at the end of 17 and the start of 18: no more than 0.7 s of stillness across the cut.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+Standing alone in the frame, the leap, the hand in the hole, the daisy in the seam: all there. Remaining: in the leap (15.5 s) he looks at US or at the snail, and he laughs.

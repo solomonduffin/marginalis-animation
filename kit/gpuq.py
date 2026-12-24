@@ -64,7 +64,7 @@ def slot(q,label,n=1,quiet=False,late=0.):
                 except OSError: time.sleep(.05)
 def gpu_slot(label,late=None):
     if os.environ.get('GPU_FRONT'): late=-7200          # the director only: next in line
-    if late is None: late=-900 if label.endswith(' frames') else -240 if label.endswith(' preview') else 90       # stills take seconds: they go before full renders, so builders can keep looking
+    if late is None: late=-300 if label.endswith(' frames') else -120 if label.endswith(' preview') else 0       # stills take seconds: they go before full renders, so builders can keep looking
     return slot('gpu',label,1,late=late)
 def cpu_slot(label): return slot('cpu',label,2)
 if __name__=='__main__':

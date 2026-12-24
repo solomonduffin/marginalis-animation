@@ -13,3 +13,6 @@ The light behind the page is now DRAWN: kit/riftlight.py (`rift(S,x,y,r,white,pw
 FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
 1. WHY he does it: the first small circle is finished, he looks at it, it is not enough: he opens the Compass wider. Then again. "Nothing is big enough to fill the hole."
 2. No arm growing out behind his head without a shoulder (5 to 8 s).
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The light behind the tear is now a wonder. Nothing more from me.

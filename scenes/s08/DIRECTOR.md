@@ -10,3 +10,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 2. STORY. He never sees what he did. At the palace window he looks down, sees the poet standing there in gold among the turned faces; his smile drops for 3 poses; then he turns AWAY to the mirror. 1.5 s in all. That is his guilt, and why the mirror is empty.
 3. The wide procession at the start: understood after 4 s, so 1 s shorter.
 4. His blue arm was pinned on top of the robe like a third arm: the kit now draws the robe over the arm; check it at 11 to 16 s.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The gilding, the look from the window, turning away to the mirror: the best scene of the first half. Small: at 1.2 s a second red stick (a piece of the Marotte) flies past at the right while she already stands on the heap: only one Marotte. Do not change anything else unless a critic names it.

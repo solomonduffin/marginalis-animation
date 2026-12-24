@@ -61,6 +61,9 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - The tower of the film: `assets/cut/s09/crown.png` (parapet), `shaft.png`, `d_floor.png` (red wheel on top); drawn by `world.tower()`. Do not rename.
 
 ## Weak spots
+- The ink lines on the buckled page slide a little while the page trembles (19.5-22.0).
+- `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost. `python scenes/s09/tower_card.py OUT.png` makes a new one; compare its size (1134x2148) before replacing the old card.
+- In scene 10 the Fool holds the Compass from the first picture; here it still stands in the floor when the white comes.
 - The Fool is small in the wide shots (8.5-12.6); his leaning after the pen is a detail there.
 - In the hold he is about a quarter of the frame high: his gesture reads, his face only just.
 - A faint dark stroke on the nose of the gold face, where the thread was.

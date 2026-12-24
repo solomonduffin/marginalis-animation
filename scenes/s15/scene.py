@@ -13,7 +13,7 @@ SUN=np.array([.811,.507,-.292])       # the way the light travels in world.py
 def setup(S):
     S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')} for d in DIRS]; S.ft=None; S.fool=Puppet(S,'assets/cut/fool/motley'); S.island=S.tex('assets/cut/s15/last_scrap.png')
 def frame(S,n):
-    H=S.have[0] if len(S.have[0])>=200 else {**S.have[1],**S.have[0]}; return H[n] if n in H else H[min(H,key=lambda q:(abs(q-n),q))]
+    H=S.have[0]; return H[n] if n in H else H[min(H,key=lambda q:(abs(q-n),q))]
 def shadow(S,g,a,CF):
     """the Fool's own long shadow: every point of the cut-out is carried along the light to the ground he stands on"""
     c,r,u,f,F=geo.viewc(CF); w=a['world']; n=a['up']; k=c-w; k[2]=0; k/=np.linalg.norm(k); X=np.linspace(a['x']-a['h']*.75,a['x']+a['h']*.75,25); Y=np.linspace(a['y']-a['h']*1.2,a['y']+a['h']*.03,33); gx,gy=np.meshgrid(X,Y)

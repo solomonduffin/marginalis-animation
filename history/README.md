@@ -1132,6 +1132,78 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s13/0004_final.mp4)
 
+**00:09  s02.** s02: final version 10
+
+[watch the clip](s02/0009_final.mp4)
+
+**00:09  s08.** s08: final version 4
+
+[watch the clip](s08/0009_final.mp4)
+
+**00:10  s03.** s03: final version 6
+
+[watch the clip](s03/0010_final.mp4)
+
+**00:10  s04.** s04: final version 8
+
+[watch the clip](s04/0010_final.mp4)
+
+**00:11  s18.** s18: final version 5
+
+[watch the clip](s18/0011_final.mp4)
+
+**00:12  s09.** s09: final version 6
+
+[watch the clip](s09/0012_final.mp4)
+
+**00:13  s14.** s14: final version 9
+
+[watch the clip](s14/0013_final.mp4)
+
+**00:14  s05.** s05: final version 6
+
+[watch the clip](s05/0014_final.mp4)
+
+**00:15  s01.** s01: final version 3
+
+[watch the clip](s01/0015_final.mp4)
+
+**00:15  s04.** Scene 04 after the new direction (00:10)
+
+![](s04/0015_r_s04.jpg)
+
+**00:15  s09.** Scene 09 after the new direction (00:10)
+
+![](s09/0015_r_s09.jpg)
+
+**00:15  s08.** Scene 08 after the new direction (00:10)
+
+![](s08/0015_r_s08.jpg)
+
+**00:15  s13.** Scene 13 after the new direction (00:10)
+
+![](s13/0015_r_s13.jpg)
+
+**00:15  s03.** Scene 03 after the new direction (00:10)
+
+![](s03/0015_r_s03.jpg)
+
+**00:15  s02.** Scene 02 after the new direction (00:10)
+
+![](s02/0015_r_s02.jpg)
+
+**00:15  s05.** Scene 05 after the new direction (00:10)
+
+![](s05/0015_r_s05.jpg)
+
+**00:15  s14.** Scene 14 after the new direction (00:10)
+
+![](s14/0015_r_s14.jpg)
+
+**00:15  s18.** Scene 18 after the new direction (00:10)
+
+![](s18/0015_r_s18.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

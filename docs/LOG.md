@@ -115,3 +115,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:04** User: internet and power will drop for a moment in about 10 minutes. Bringing all work to a safe pause.
 
 **00:07** Safe point reached: pause on, 6 helpers wait locally, the rest wait for renders already in line (finish on battery without harm, files are only replaced when complete). Waiting for the user's word.
+
+**00:14** User: the cut is not happening yet, time unknown, they will announce it. Pause lifted after 10 minutes (00:04-00:14), work goes on.
+
+**00:14** GPU line: finals waited up to 18 min behind stills; now stills get 5 min head start instead of 15, finals wait at most about 6 min.

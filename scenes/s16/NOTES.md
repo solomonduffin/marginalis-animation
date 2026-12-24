@@ -71,3 +71,8 @@ All times below are SCREEN times.
 - On the saddle (7.8 to 8.6) a few ink lines smear like small flames along the inner lip, where bright and dark forms touch.
 - The 31 s version made before the director's notes of 21:51 is kept as `out/frames3d/s16/s16_31s_2210.mp4`, with its code beside it (`scene_31s.py`).
 - The version before the close shot (22:30) is in `out/versions/s16_dir2/`, code and video.
+
+## Where the work stands (00:11, pause for power)
+- Done: the giving as a close shot (code, acting, plaster frames), the click as a wide shot, first grains on frame 1, the last page drawn with scene 17's page. `out/scenes/s16.mp4` is still the OLD version (22:30).
+- Half done: 19 slow plaster frames between 02883 and 03077 are still missing; `python -m kit.gpuq cpu "s16 tween" -- .venv/Scripts/python.exe scenes/s16/tween2.py` makes them. A missing frame shows its neighbour, so the scene runs as it is.
+- Next: tween2, stills and strips of 20 to 29.5 s, then `render.py s16 --final`, check first and last frame, export `out/handover/s16_*.png`.

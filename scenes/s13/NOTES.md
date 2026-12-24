@@ -1,3 +1,8 @@
+> STATE at the pause, 24 Dec 00:08
+> Done: out/scenes/s13.mp4 (22.0 s, 00:04) is complete: he measures her hand and draws the circle round himself. Its code and video are also in out/versions/s13_measure/.
+> Half done: scene.py now holds the three plain steps of the director's 23:41 note (empty hand reaches; the Compass shines; he holds it with both hands and it pulls him up, looking back; crown held on his cap in the fall). It compiles but has not been rendered once.
+> Next: stills at 1.75, 2.75, 12.75, 13.5, 15.0, 15.375, 15.5, 16.25, 17.0; strips 11-18; then --final and the sound cues below (they still describe the measuring version).
+
 # s13 THE BLUE HEAVEN (22.0 s)
 
 Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `angels.py` (jointed angels), `build/parts.py` (cuts the angel parts from the scans; run it only to rebuild `assets/cut/s13/parts`), `warm.py` (fills the sky cache without the GPU). `build/divider.py` cuts the Compass with legs that open and close, `build/cracks.py` closes three panel cracks on the two nearest angels.

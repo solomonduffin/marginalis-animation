@@ -7,3 +7,6 @@ FROM THE DIRECTOR, 22:17, after watching your final. A beautiful wood: the depth
 
 FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
 1. Strangers call both joins of this scene (2 to 3, 3 to 4) among the best of the film: keep them.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The light behind the trees with its fine drawn rays, the warm accents, the long shadow: lovely. The Fool is still see-through pale at 2.5 to 4 s against the mist: a little more contrast on him alone.

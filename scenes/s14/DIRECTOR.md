@@ -15,3 +15,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. The joke of the offered hand: he holds the Compass against one fingernail and it does not open wide enough. He tries again. The giant looks, sighs, straightens his tower and turns away. A humiliation he cannot answer.
 2. It looks like another artist's picture beside the painted scenes: paper grain and slight fading over the flat colours, contours a little thinner and dark brown instead of black, cut-paper edges and drop shadows on clouds and great heads. The little people on the green strip are blurred: sharp at their final size, or fewer.
 3. He and his tower twice as large in the wide shots, against one calm area, with the same cream edge as everywhere.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The measured finger, the withdrawn hand, the straightened tower: story and joke both work now. The seconds from 2.5 to 7 are still one unchanged wide shot: a slow continuous push towards his tower, so that we know where to look.

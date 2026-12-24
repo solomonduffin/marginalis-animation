@@ -83,9 +83,14 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - The crowd are the shared villagers; the same green man and blue lady stand twice in the wide shots.
 - 0.0 to 1.0: the Fool hangs in front of the sleeping face and hides its nose; the ring contract with s04 asks for it.
 
-## Joins, measured 22:18
-- s04 (preview of 22:13, out/handover/s04_last.png) -> s05: same pose FLOAT, same ring; the Fool of s04 is 3 px further left and 7 px higher. Not visible at the cut from dark to blue; if anyone renders again, move one of them.
-- s05 -> s06: out/handover/s05_last.png is the true last frame. s06 baked its cloth again at 22:16 from the final code; the tree by the chapel matches now. s06's own video was not rendered yet when this was written.
-- audio/cues/s05.json (22:17) fits up to 11.1 s; from there to 15.3 s the new times are in the table above.
+- The dust when the house lands (8.5 to 8.9) is soft round puffs, softer than the drawing around it.
+- The house's ink is made from its own scan lines; seen close (9.5 to 10.2) the roof looks a little rough.
+- In the close-up there is only blue sky beside the sun: a clear emblem, but no life at the edges for 1.9 s.
+- The kneeling bearer in pink has a hard brown line inside his sleeve (the joint of the shared rig), plain at 12.0 to 13.5.
+
+## Joins, checked 00:15 on 24 December
+- s04 (final of 00:10) -> s05: same pose, same ring. Fits.
+- s05 -> s06: the s06 video on disk is still the one of 21:58 with the old sun and does not fit; its new final was in the queue. out/handover/s05_last.png is the true last frame, s05_last_nofool.png the same without the Fool. bake_flat.py runs with the new code (tried, nothing written).
+- audio/cues/s05.json is older than this version: from 12.0 s on it needs the new times.
 
 Older versions: out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.

@@ -10,3 +10,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 1. The refusal in three plain steps: his EMPTY hand reaches and nearly touches hers. The Compass shines in the other hand; he looks at it. He takes the empty hand back, holds the Compass with both hands, and it pulls him up while he looks back. Then 1 s on her hand, still open and empty.
 2. The crown stays on through the whole fall (askew, he holds it with one hand: funny and in character).
 3. The waiting beside the angel is 1 s too long.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+He draws a circle round himself beside her open hand: that is the whole film in one picture. Thank you. Nothing more from me except what the blind critic says.
