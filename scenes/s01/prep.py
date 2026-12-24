@@ -42,3 +42,6 @@ poly=[]
 for x,y,n,dx,dy in((95,85,20,1,0),(2235,85,14,0,1),(2235,1494,20,-1,0),(95,1494,14,0,-1)):
     for i in range(n): u=i/n; poly.append((x+dx*u*2140+rng.normal(0,3),y+dy*u*1409+rng.normal(0,3)))
 cv2.fillPoly(m,[np.int32(poly)],1.); m=cv2.GaussianBlur(m,(0,0),1.5)[...,None]; sh=cv2.GaussianBlur(m[...,0],(0,0),14)[...,None]; o=L*(1-m)+v*.92*(.55+.45*np.clip(sh*2-1,0,1))*m; sv('inside.jpg',o)
+
+# the scans carry letters on the brass; the film has none
+import runpy; runpy.run_path('scenes/s01/ornament.py')

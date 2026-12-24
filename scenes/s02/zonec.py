@@ -133,19 +133,18 @@ def fool(S,t):
         fd(S,t,x,q,g,T=[3,2,4,7][n],plant=True,face=['happy','blink','happy','happy'][n],mface='smug'); return
     trick(S,t,p,Y)
 def trick(S,t,p,Y):
-    """his best trick, for them: look! / a hop with a click of the heels, the Marotte turning over his head / a bow with one arm out ... and there he stands. Nobody has turned round.
+    """his best trick, for them: look! / a leap clean over the snail, heels together, the Marotte turning over his head / the open hand out to them, the Marotte high ... and there he stands. Nobody has turned round.
     The arm sinks, the face goes, he looks at the Marotte and she at him; he turns and walks into the wood, behind the first tree."""
-    X=HX+18
     if p<TADA:
-        n=int(round((p-TRICK)*8)); g='crouch' if n in(2,6) else 'stand'; lift=[0,0,0,66,92,52,0][n]; ground(S,X-6*n,Y+2,[165,165,190,150,140,150,190][n],18,.5*(1-lift/150))
+        n=int(round((p-TRICK)*8)); X=[3930,3918,3884,3790,3690,3590,3536][n]; g='crouch' if n in(2,6) else 'stand'; lift=[0,0,0,84,122,70,0][n]; ground(S,X,Y+2,[165,165,190,150,130,150,190][n],18,.5*(1-lift/170))
         q=[dict(root=(2,0,0),torso=4,head=-6,armL=74,foreLo=60,armR=-22,foreR=-16,legL=6,legR=-10,crest=14),dict(root=(4,0,0),torso=6,head=-3,armL=96,foreLo=66,armR=-22,foreR=-16,legL=8,legR=-12,crest=-10),
-           dict(torso=16,head=6,armL=-24,foreLo=-14,armR=16,foreR=-10,crest=-20),
-           dict(root=(-4,0,0),torso=-6,head=-6,legL=46,shinL=-64,legR=-26,shinR=-34,armL=104,foreLo=22,armR=-150,foreR=-14,crest=22,earL=26,earR=-26),
-           dict(root=(3,0,0),torso=4,head=-4,legL=38,shinL=-96,legR=-34,shinR=70,armL=112,foreLo=16,armR=-156,foreR=-12,crest=28,earL=30,earR=-30),
-           dict(root=(4,0,0),torso=2,head=2,legL=30,shinL=-26,legR=-18,shinR=-20,armL=92,foreLo=14,armR=-150,foreR=-12,crest=-10),
-           dict(torso=18,head=10,armL=62,foreLo=20,armR=-120,foreR=-20,crest=-24)][n]
-        fd(S,t,X-6*n,q,g,T=[8,8,34,-60,-180,-300,-20][n],plant=n<2,grip=[0,0,0,560,620,560,420][n],lift=lift,arm='openL',flip=False,face=['delight','delight','happy','laugh','laugh','delight','happy'][n],swap={'eyes':'left'} if n<2 else None,mface=['calm','calm','shock','shock','shock','shock','happy'][n]); return
-    x=X-42
+           dict(torso=-10,head=4,armL=-24,foreLo=-14,armR=-52,foreR=-20,crest=-20),
+           dict(root=(-10,0,0),torso=-8,head=-2,legL=58,shinL=-50,legR=-40,shinR=-30,armL=104,foreLo=22,armR=-150,foreR=-14,crest=22,earL=26,earR=-26),
+           dict(root=(0,0,0),torso=4,head=-4,legL=38,shinL=-96,legR=-34,shinR=70,armL=112,foreLo=16,armR=-156,foreR=-12,crest=28,earL=30,earR=-30),
+           dict(root=(6,0,0),torso=2,head=2,legL=36,shinL=-20,legR=-26,shinR=-26,armL=92,foreLo=14,armR=-150,foreR=-12,crest=-10),
+           dict(torso=-14,head=8,armL=62,foreLo=20,armR=-120,foreR=-20,crest=-24)][n]
+        fd(S,t,X,q,g,T=[8,8,30,-60,-180,-300,-20][n],plant=n<3,grip=[0,0,0,560,620,560,420][n],lift=lift,arm='openL',flip=False,face=['delight','delight','happy','laugh','laugh','delight','happy'][n],swap={'eyes':'left'} if n<2 else None,mface=['calm','calm','shock','shock','shock','shock','happy'][n]); return
+    x=3520
     if p<DROP:                                    # there! one knee bent, the open hand out to them, the Marotte high, the chest forward. Held; only the tassels go on for a moment
         n=int(round((p-TADA)*8)); ground(S,x,Y+2,210,20,.5); b=[1.12,1.,1.,1.,1.][n]
         fd(S,t,x,dict(root=(-3,0,0),torso=-5*b,head=[-12,-9,-9,-9,-6][n],legL=26,shinL=-10,legR=-16,shinR=-8,armL=84*b,foreLo=[10,20,24,20,20][n],armR=-146,foreR=-18,crest=[26,-10,6,0,0][n]),'stand',T=[-26,-18,-18,-18,-18][n],grip=420,arm='openL',flip=False,face='delight',swap={'eyes':'left'} if n>=2 else None,mface='happy'); return
@@ -162,10 +161,10 @@ def village(S,t):
     """everybody goes on working, and every back is turned to him: the bald digger, the poet nose in book, the carrier with his beam; the pig trots off in its hat"""
     p=step(t)
     if p<AWAY or S.cam[0]<3100: return
-    u=p-UP; st=sin(p*6.2); x=3205-34*u; BY_=RY-14; ground(S,x,BY_,170,18); S.b2.draw(x,BY_,BH*.97,t=t,pose=add(dict(walk(p*.8,1.,.55,4),armL=0,armR=0),dict(beam=-1+1.4*sin(p*5),head=2*sin(p*2))),swap=dict(head='calm'),flip=True,seed=7,**SH)
-    x=3392-22*u; ground(S,x,RY-22,160,18); S.poet.draw(x,RY-22,428,t=t,pose=add(dict(walk(p*.6,.85,.5,3),armL=2*sin(p*1.7),armR=0),dict(head=9+2*sin(p*1.3),torso=2)),flip=True,seed=4,**SH)
-    x=3560; y=RY+12; ground(S,x,y,190,20); ground(S,x-100,y+30,110,14,.5); S.b1.draw(x,y,855*.5,t=t,pose=dict(torso=3.4*st,shovel=6*sin(p*6.2+.9),head=6+2*sin(p*3.1)),swap=dict(head='calm',torso='two'),hide=('cap',),flip=True,seed=6,**SH)
-    h=104; s=h/245; x=3440-46*u; y=RY+42; b=3*abs(sin(p*12.5)); ro=2.5*sin(p*12.5); ground(S,x,y,150,13,.4); S.sprite(C+'v2/pig.png',x,y-b,h=h,anchor=(.5,1),flip=True,rot=ro,**SH); S.sprite(C+'b_cap.png',x-.30*280*s,y-b-.80*h,scale=.42,flip=True,rot=ro+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
+    u=p-UP; st=sin(p*6.2); x=2868-34*u; BY_=RY-4; ground(S,x,BY_,170,18); S.b2.draw(x,BY_,BH*.97,t=t,pose=add(dict(walk(p*.8,1.,.55,4),armL=0,armR=0),dict(beam=-1+1.4*sin(p*5),head=2*sin(p*2))),swap=dict(head='calm'),flip=True,seed=7,**SH)
+    x=3052-18*u; ground(S,x,RY-6,160,18); S.poet.draw(x,RY-6,436,t=t,pose=add(dict(walk(p*.6,.85,.5,3),armL=-24+2*sin(p*1.7),armR=0),dict(head=9+2*sin(p*1.3),torso=2)),flip=True,seed=4,**SH)
+    x=3214; y=RY+8; ground(S,x,y,190,20); ground(S,x-100,y+30,110,14,.5); S.b1.draw(x,y,855*.5,t=t,pose=dict(torso=3.4*st,shovel=6*sin(p*6.2+.9),head=6+2*sin(p*3.1)),swap=dict(head='calm',torso='two'),hide=('cap',),flip=True,seed=6,**SH)
+    h=104; s=h/245; x=3130-60*u; y=RY+42; b=3*abs(sin(p*12.5)); ro=2.5*sin(p*12.5); ground(S,x,y,150,13,.4); S.sprite(C+'v2/pig.png',x,y-b,h=h,anchor=(.5,1),flip=True,rot=ro,**SH); S.sprite(C+'b_cap.png',x-.30*280*s,y-b-.80*h,scale=.42,flip=True,rot=ro+8,shadow=.3,shadow_blur=5,shadow_off=(3,4))
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
 _TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(58))

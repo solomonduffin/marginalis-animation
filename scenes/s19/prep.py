@@ -7,3 +7,6 @@ for n,(p,x0,y0,x1,y1) in L.items():
     yy,xx=np.mgrid[0:1687,0:2400]; e=np.minimum(np.minimum(yy,1686-yy),2399-xx).astype(np.float32); t=np.exp(-e/38)[...,None]*.42; a=a*(1-t*np.array([.75,.5,.32])); cv2.imwrite(O+n+'.jpg',(np.clip(a,0,1)*255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,94]); print(n,x1-x0,y1-y0,round((x1-x0)/(y1-y0),2))
 P='assets/plates/s19/'
 json.dump([['vel_d.jpg','vel_a.jpg'],['vel_b.jpg','vel_c.jpg'],['vel_a.jpg',P+'ape_rabbit.jpg'],[None,P+'psalter.jpg'],[P+'green.jpg',P+'axe.jpg'],[P+'hare.jpg',P+'horse.jpg'],[P+'wrestlers.jpg',P+'nun.jpg']],open('scenes/s19/leaves.json','w'))
+
+# the scans carry writing; the film has none
+import runpy; runpy.run_path('scenes/s19/wordless.py')

@@ -1015,3 +1015,79 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **22:19  s10.** s10: final version 4
 
 [watch the clip](s10/2219_final.mp4)
+
+**22:20  s13.** s13: final version 6
+
+[watch the clip](s13/2220_final.mp4)
+
+**22:22  s14.** s14: final version 8
+
+[watch the clip](s14/2222_final.mp4)
+
+**22:22  s08.** s08: preview version 3
+
+[watch the clip](s08/2222_preview.mp4)
+
+**22:23  s17.** s17: final version 7
+
+[watch the clip](s17/2223_final.mp4)
+
+**22:25  s17.** The embrace, before and after the first blind critic: bent puppet arms, then drawn poses with hands that hold
+
+![](s17/2225_before_after.jpg)
+
+**22:27  s09.** s09: final version 5
+
+[watch the clip](s09/2227_final.mp4)
+
+**22:28  s07.** s07: final version 5
+
+[watch the clip](s07/2228_final.mp4)
+
+**22:30  s16.** s16: final version 5
+
+[watch the clip](s16/2230_final.mp4)
+
+**22:31  s16.** The saddle, now drawn with ruled ink lines like an engraving instead of a computer grid
+
+![](s16/2231_s16_final_9.70.jpg)
+
+**22:31  s16.** The Geometer measures the Fool, who stands on a piece of the folded land
+
+![](s16/2231_s16_final_20.95.jpg)
+
+**22:31  s16.** He gives the Compass back: only a drawing now, his hand open, the crown still on
+
+![](s16/2231_s16_final_26.30.jpg)
+
+**22:32  s18.** s18: final version 4
+
+[watch the clip](s18/2232_final.mp4)
+
+**22:33  s18.** s18: the choice. The best place on the page is empty again and he has it to himself; then he sees the snail
+
+![](s18/2233_s18_choice.jpg)
+
+**22:33  s18.** s18: the last page, with the gold angel asleep and the daisy sewn into the seam
+
+![](s18/2233_s18_page_final.jpg)
+
+**22:34  s05.** The Marotte looks up at him; he looks at the crown
+
+![](s05/2234_s05_12.25.jpg)
+
+**22:34  s05.** The crown is too big: it drops over his eyes
+
+![](s05/2234_s05_14.55.jpg)
+
+**22:35  s01.** s01: final version 2
+
+[watch the clip](s01/2235_final.mp4)
+
+**22:39  s19.** s19: preview version 2
+
+[watch the clip](s19/2239_preview.mp4)
+
+**22:42  s19.** s19: final version 3
+
+[watch the clip](s19/2242_final.mp4)

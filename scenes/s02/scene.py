@@ -81,9 +81,8 @@ def haze(S,t):
     k=1600/3600.; S.sprite(P2+'haze.png',S.cam[0]*k,-70,scale=1.,sx=2600/8.,sy=.60,z=2000,opacity=.34)
 # ---- zone B ----
 def river_acts(S,t):
-    p=step(t); x=1185 if p<.125 else keys(t,[(0,1690),(3.4,1640),(6.,1330),(12,1240)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=.86,tint=(.92,.92,.94))
-    sk=back(t)
-    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-46,0),('swan2',842,226,.44,-40,1))): S.sprite(C+'v2/'+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))
+    p=step(t); sk=back(t); x=1185 if p<.125 else keys(t,[(0,1690),(3.4,1640),(6.,1330),(12,1240)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=1-.14*sk,tint=(1-.08*sk,1-.08*sk,1-.06*sk))
+    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-9,0),('swan2',842,226,.44,5,1))): S.sprite(C+'v2/'+n+'.png',x0+v*p,y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))
 def river(S,t): bankside(S,t); river_acts(S,t)
 MY=valley.meadow_y
 def hop(k):
@@ -177,8 +176,8 @@ def curve(K):
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
 # 0 the wide valley of scene 01; it sinks and closes in on the dog at once and runs with it; rests: the page (5.4 to 7.2), the hat (8.9 to 11.3), the snail (13.4 to 14.9), his trick (15.4 to 17.9)
-ZOOM=curve([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.8,1.90),(15.45,1.36),(16.7,1.38),(17.35,1.60),(17.85,1.58),(18.5,1.10),(19,1.)])
-CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.8,3850),(15.45,3668),(16.7,3676),(17.35,3760),(17.85,3778),(18.4,3850),(19,4100)])
+ZOOM=curve([(0,1.),(.4,1.03),(1.5,1.32),(2.5,1.42),(3.5,1.40),(4.4,1.24),(5.4,1.22),(7.1,1.24),(8.0,1.10),(8.8,1.24),(9.7,1.26),(10.5,1.46),(11.2,1.47),(11.75,1.24),(12.4,1.42),(13.4,1.90),(14.8,1.90),(15.5,1.42),(16.7,1.46),(17.35,1.70),(17.85,1.68),(18.5,1.12),(19,1.)])
+CAM=curve([(0,0),(.5,6),(1,40),(1.5,165),(2,380),(2.5,620),(3,835),(3.5,955),(4,1190),(4.5,1450),(5,1690),(5.4,1868),(5.8,1880),(7.0,1888),(7.4,1960),(8.2,2560),(8.7,2800),(9.0,2822),(9.7,2836),(10.5,3000),(11.2,3020),(11.35,3032),(11.8,3130),(12.45,3560),(13.35,3822),(14.8,3846),(15.5,3560),(16.25,3452),(16.7,3436),(17.35,3424),(17.85,3436),(18.4,3560),(19,3900)])
 LOW=curve([(0,0),(.4,4),(1.5,72),(2.6,78),(3.4,64),(4.6,6),(5.4,0),(12.4,0),(13.5,22),(14.8,22),(15.45,0),(16.7,0),(17.35,-28),(17.85,-24),(18.4,0),(19,0)])      # low over the field with the dog; down to the ground with the Fool; up to his face
 _L=zonec.LEAD
 zonec.WOOD=curve([(16.4,1080),(16.9,905),(17.4,790),(17.9,560),(18.1,360),(18.3,130),(18.45,-230),(18.65,-1060),(18.8,-1060-_L+300),(18.958,-1060-_L)])      # left edge of the wood on screen; scene 03 takes over at -1060-LEAD with the same speed
@@ -200,6 +199,6 @@ def draw(S,t):
     acts.update({'ink_'+n:(lambda S,t,n=n:over(S,t,n)) for n in INKED}); valley.ORDER=[x for n in order for x in ([n,'@ink_'+n] if n in INKED else [n])]
     try: valley.draw_valley(S,t,S.V,acts=acts,planes=SET,skip=('near_branch','flowers'),fx=fx)
     finally: valley.ORDER=order
-TOWNS=[(228,-26,0,.215,0),(585,-62,1,.27,0),(795,-66,2,.20,0),(1075,-30,0,.23,1),(1345,-60,1,.25,1)]
+TOWNS=[(228,-26,0,.215,0),(585,-62,1,.27,0),(1075,-30,0,.23,1),(1345,-60,1,.25,1)]
 def towns(S,q):
-    for x,y,i,k,f in TOWNS: S.sprite(P2+f'town{i}.png',x,y,scale=k,flip=bool(f),anchor=(.5,1),z=5200,opacity=q,flat=.40,flatcol=valley.HAZE,sat=.85)
+    for x,y,i,k,f in TOWNS: S.sprite(P2+f'town{i}.png',x,y,scale=k,flip=bool(f),anchor=(.5,1),z=5200,opacity=q,tint=(.80,.86,.92),flat=.34,flatcol=(.60,.72,.82),sat=.80)

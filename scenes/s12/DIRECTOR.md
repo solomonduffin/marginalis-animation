@@ -5,7 +5,7 @@ From the director, 21:08, after watching the preview. This is the revelation I h
 NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
 3. STORY, MUST. HE causes the turning. At about 11 s: a closer shot of the Fool on the tower (a third of the frame high, robe, crown), proud, lifting the Compass to put his circle round all these peoples. At that gesture they turn their backs, all of them. Then silence, and the Form rises behind him; he notices last.
 4. When the robe falls he KEEPS HIS COLOUR (blue and gold) and his crown. No white. Darken the chest of the Form right behind him and move the small heads and hands away from him. Hold half a second.
-5. The tower: use the round printed one from s09 (assets/cut/s09/tower*.png), small. The square post goes.
+5. The tower: use the round printed one from s09 (assets/cut/s09/tower.png, one transparent picture 1134x2148: floor centre at pixel (567,267), wheel floor about 1040 px wide, his feet go on the floor near (450,300); place it with S.sprite and let the bottom run out of frame or behind clouds), small. The square post goes.
 6. The deity is shown with awe: still, calm, never grotesque.
 
 FROM THE DIRECTOR, 22:17, after watching your final. The turning, the silence, the rising Form and its still second are what I hoped for. The first 9 seconds are now the weak half:

@@ -1,4 +1,4 @@
-# s13 THE BLUE HEAVEN (21.0 s)
+# s13 THE BLUE HEAVEN (22.0 s)
 
 Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `angels.py` (jointed angels), `build/parts.py` (cuts the angel parts from the scans; run it only to rebuild `assets/cut/s13/parts`), `warm.py` (fills the sky cache without the GPU).
 
@@ -12,17 +12,19 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 ## Decisions
 - The Fool falls upward feet first, upside down, and rights himself as the heaven calms.
 - "They make room" is played literally: a place opens in the ring of twelve next to the little angel. Her other hand is already held; the angel on the far side of the gap holds a hand out too. The Fool would complete the circle.
-- The refusal is staged as three clear actions (round 2). 1) He reaches with the fist that holds the Compass and a spike arrives in her palm. 2) He sees it, lifts the Compass out of the way and gives her his empty hand: the fingers stop a finger's width apart. 3) The Compass swings round like a needle, points to the middle of the rings and pulls him up; thin gold rays, as painters draw the light of heaven, shoot down from there; his eyes go gold; he looks back at her once. He never lets go of the Compass.
+- The refusal (director, 21:51; round 2). 1) He holds the Compass high out of the way and gives her his empty open hand: the fingers stop a finger's width apart (13.0-13.6). 2) He remembers the Compass, takes the hand back and measures hers instead: one point rests on her palm (14.4-15.0). 3) He turns once about his own middle like the leg of a compass and the point draws a gold circle round him, 15.25-16.25, anticlockwise, at the real place of the point. 4) The circle is shut, her hand is still open just outside it: nothing moves, camera locked, 16.25-17.0. 5) He drifts up in his circle and out of the picture (17.0-18.4). 6) Her open hand and the gap, her face turned after him, to 19.0. Then the camera rises and he is small and black against the sun.
+- The camera is locked from 14.6 to 19.0.
+- The crown stays on his cap. His hand is my own open hand from the rig fool13 (made before the shared `openL` existed, same idea).
 - He never stands with his arms straight out: in the centre he passes through three dancing poses (both arms up; one up and one down with a bent knee; one over the head with a raised knee).
 - The light in the opening is where the Fool is drawn to: he goes on past her and ends as a small black figure in the orange.
 - Angels, Fool and rings move at 8 poses a second. Sky, stars, light and camera are smooth.
 - The cast angels of group heavenhell arrived after this scene was built. I kept my own: they are painted panel angels in real gold, and the cast's golden angel is an ink drawing. The little angel here is therefore NOT the cast's `little`. If a later scene wants her back, she is exported as an ordinary puppet: `assets/cut/s13/little_gold` (made by `build/little.py`, not yet tested on screen).
 - Her face is repaired for the close shot: long cracks in the cheek closed, the bridge of the nose put back, and a painted closed eye added for blinks.
-- The thin white circle of round 1 is gone; nobody could read it. (The circles, thin and pale between the rings of angels, belong to the painted sky.)
+- The thin white circle of round 1 is gone; nobody could read it. The gold circle at 15.25 is a new thing: the line of his own Compass. (The circles, thin and pale between the rings of angels, belong to the painted sky.)
 - The two inner rings (24 and 36 angels) arrive folded, like a paper chain, and open round both sides until the last hands meet.
-- From 19.45 to 20.65 five flat paper discs open one on top of the other from the middle, so that the light becomes the sun of s14 at the same place and size (measured on s14's own first frame at 20:18).
+- From 20.45 to 21.65 five flat paper discs open one on top of the other from the middle, so that the light becomes the sun of s14 at the same place and size (measured on s14's own first frame at 20:18).
 
-## Sound cues (seconds in the scene, which lasts 21.0)
+## Sound cues (seconds in the scene, which lasts 22.0)
 Names are those in `research/sound_cues.json`. Music idea from `research/sound.md`: `vox_dufay_ave_regina` over the bowl, slow wings, no low end at all. The angels hum; nobody sings a word anyone can follow.
 
 | time | what is seen | sound |
@@ -39,26 +41,28 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 | 11.875 | her hand is out | the hum stops moving and waits |
 | 11.75 / 12.4 | the Fool notices / is delighted | one cap bell / two quick ones |
 | 9.0 / 9.4 | the Fool crouches, pushes off and sinks out of the centre | one cap bell / air |
-| 12.5-13.0 | he reaches with the fist that holds the Compass | cloth |
-| 13.0 | the point of the Compass arrives in her palm | one tiny metal tick, dry and close |
-| 13.25 | he sees what he has given her; she draws back a little | nothing |
-| 13.625-14.0 | he lifts the Compass away and swings his empty hand across | cloth, two cap bells |
-| 14.25-14.75 | his fingers and hers, a finger's width apart | the quietest moment of the scene |
-| 14.875-15.125 | the Compass swings round like a needle and pulls him up; the gold rays shoot down | one pure sine-like tone, a little off the choir's note, held until 17.5 |
-| 15.125-15.6 | he looks up, eyes gold | the tone |
-| 15.625-16.5 | he looks back at her, hand still out | nothing else; hold the breath |
-| 16.5-18.5 | he is drawn up and through the rings | cap bells going away |
-| 16.3-17.6 | her hand comes down; 17.25 she closes her eyes and bows | the hum returns, one voice short |
-| 18.0-19.0 | the ring closes | `bell_glass` once at 18.95, when the last hands meet |
-| 16.4-20.6 | the light grows (in view from 18.2) | warmth and brightness swell; this is the only crescendo |
-| 18.5-20.2 | the Fool, black and tiny, goes into the light | last cap bell at 20.1 |
-| 19.45, 19.7, 19.9, 20.2, 20.4 | five paper discs open on the light, one on the other | five soft paper sounds, rising; s14's sound may begin underneath |
-| 21.0 | cut on the disc | hard cut |
+| 12.75-13.0 | he lifts the Compass out of the way and gives her his empty hand | cloth, two cap bells |
+| 13.0-13.6 | his fingers and hers, a finger's width apart | the quietest moment of the scene so far; the choir holds one note |
+| 13.625 | the Compass flashes, he looks up at it | one thin metal ring |
+| 13.875-14.375 | he takes his hand back and brings the Compass down | cloth |
+| 14.375 | the point of the Compass on her palm | one tiny metal tick, dry and close |
+| 14.625, 14.75 | he sets the point again, measuring | two smaller ticks |
+| 15.25-16.25 | he turns once, the point draws the gold circle | the ring sound of the Compass (as in s04 and s09), one turn, no choir under it |
+| 16.25 | the circle shuts | a small click, then silence |
+| 16.25-17.0 | nothing moves; her hand is open outside the line | silence, 0.75 s |
+| 17.0-18.4 | he drifts up and away in his circle | cap bells going away; thin gold light from above |
+| 18.4-19.0 | her open hand, the gap in the ring | one voice alone |
+| 19.0-20.0 | the camera rises, her hand comes down | the hum returns, one voice short |
+| 20.75 | the ring closes, the last hands meet | `bell_glass` once |
+| 18.3-21.5 | the light grows | warmth and brightness swell; this is the only crescendo |
+| 19.7-21.2 | the Fool, black and tiny, goes into the light | last cap bell at 21.0 |
+| 20.45, 20.7, 20.9, 21.2, 21.4 | five paper discs open on the light, one on the other | five soft paper sounds, rising; s14's sound may begin underneath |
+| 22.0 | cut on the disc | hard cut |
 
 ## Known weak spots
-- The Fool crosses in front of the inner rings twice (9.5-10.2 going down, 17.3-18.0 going up). A deeper shadow lifts him off them, but it is still the busiest moment.
+- The Fool crosses in front of the inner rings twice (9.5-10.2 going down, about 19.5-20 going up). A deeper shadow lifts him off them, but it is still the busiest moment.
 - The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
-- Close to the lens (14-15 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
+- Close to the lens (12-19 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
 - `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
 
 ## The two joins (checked)

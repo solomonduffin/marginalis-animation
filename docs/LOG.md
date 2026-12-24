@@ -97,3 +97,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **22:17** Builders of s03, s11, s12 finished. Sent on to direction and gauntlet. s12's first half is sparse, s15's empty plain weak, s15's folding superb.
 
 **22:18** GPU queue: the render that holds the GPU now runs above normal CPU priority, CPU jobs below normal. Profile: renders wait mostly on the CPU (same scene 27 s quiet, 47 s with the machine busy).
+
+**22:55** Usage limit reached. All agents stopped, complete film built (6:23.5, 1080p, all scenes full renders, temporary sound). What is unfinished and how to go on: docs/STATE.md.

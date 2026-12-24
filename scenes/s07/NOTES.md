@@ -36,6 +36,10 @@ babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchron
 - The Marotte is 640 units at the throne (not 300), so that the tenderness can be read.
 
 ## Weak spots
+- His head turns in one pose, as a mirrored picture: the point of the hood jumps from right to left with it. It reads as a turn because the cock's head goes first and he blinks.
+- The Marotte's face is only about 130 pixels high in the tender moment.
+- The Compass is held by its legs, so the brass arc stands out to the left like a hook.
+- The fist is one drawing, used for both hands.
 - The ladder man carries a block with both hands and so climbs without holding on.
 - The four men with the stretcher are one picture: they rock, their legs do not walk.
 - The bricklayer is one picture too; he reacts by squash and tilt only.

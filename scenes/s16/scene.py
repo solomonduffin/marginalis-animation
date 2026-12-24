@@ -114,11 +114,11 @@ def fool_place(t,p):
     x=float(tl.keys(p,[(18.0,-8.),(20.25,0.)],lambda u:1-(1-cl(u))**2.2)); bob=.07*math.sin(p*2.1)+.05*math.sin(p*3.4+1); fade=1-tl.ramp(p,20,23)*.75; W=tl.FOOL+[x,0,bob*fade+x*.05]; xy,d=tl.project(W,t); return xy[0],xy[1],tl.FOOLH*tl.cam(t)[4]/d,(2.2*math.sin(p*1.9)+1.4*math.sin(p*3.1))*fade
 def fool_pose(p):
     w=lambda f,a,s=0:a*math.sin(p*f+s)
-    bal=dict(armL=48+w(9,20),foreL=10+w(7,14),armR=-46+w(8,20,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=6+w(5,5),legR=-6-w(5,5))
+    bal=dict(armL=104+w(9,20),foreL=16+w(7,14),armR=-24+w(8,16,1),foreR=-12+w(6,10),torso=w(5,6),head=w(4,6,2),h_compass=40,legL=13+w(5,6),legR=-9-w(5,6))
     still=dict(armL=12,foreL=6,armR=14,foreR=64,h_compass=-78,head=-13,torso=-3)
     back=dict(still,head=-16,torso=-7,armL=30,root=(0,-7,0))
-    cat=dict(still,head=9,torso=2); tee=dict(armL=76,foreL=14,armR=-74,foreR=-14,h_compass=80,head=0,torso=0,legL=3,legR=-3)
-    up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=-14,foreL=-6,armR=112,foreR=-6,h_compass=-44,head=-12,torso=14,root=(0,6,0)); empty=dict(give,armR=106,foreR=-10,head=-18); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=66,foreL=24,armR=-60,foreR=-30,head=-14,torso=-6,root=(0,0,-6))
+    cat=dict(still,head=9,torso=2); tee=dict(armL=116,foreL=14,armR=-112,foreR=-16,h_compass=118,head=-4,torso=0,legL=15,legR=-15)
+    up=dict(armL=10,foreL=8,armR=-48,foreR=-70,h_compass=118,head=-9,torso=0); look=dict(armL=10,foreL=8,armR=-55,foreR=-100,h_compass=155,head=16,torso=-5); up1=dict(armL=10,foreL=8,armR=-34,foreR=-118,h_compass=152,head=-10,torso=-3); give=dict(armL=-14,foreL=-6,armR=112,foreR=-6,h_compass=-44,head=-12,torso=14,root=(0,6,0)); empty=dict(give,armR=106,foreR=-10,head=-18); down=dict(armL=8,foreL=4,armR=6,foreR=14,head=-12,torso=-2); shock=dict(armL=128,foreL=16,armR=-22,foreR=-30,head=-14,torso=-10,legL=12,legR=-16,root=(0,0,-6))
     K=[(18,bal),(20.1,bal),(20.4,still),(21.6,still),(21.75,back),(22.6,back),(22.85,still),(23.35,still),(23.6,cat),(23.95,cat),(24.2,tee),(26.05,tee),(26.35,up),(26.7,up),(26.9,look),(27.38,look),(27.52,up1),(27.86,up1),(28.0,give),(28.34,give),(28.45,empty),(29.05,empty),(29.2,down),(29.5,down),(29.65,shock)]
     P=keys(p,K,smooth) if p>=18 else bal; P={a:(b if isinstance(b,tuple) else float(b)) for a,b in P.items()}; P=add(P,dangle(p,.55 if p<20.4 else .16))
     sx=-1 if 26.85<=p<27.40 else .42 if 26.68<p<26.85 or 27.40<=p<27.46 else 1

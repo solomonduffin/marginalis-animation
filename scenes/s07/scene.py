@@ -32,7 +32,7 @@ def goldline():
 def setup(S):
     S.V=valley.load(S); t=S.tex
     S.sky=t(PL+'sky.jpg'); S.wall=[t(f'{PL}wall{i}.png') for i in range(6)]; S.hole={i:t(f'{PL}hole{i}.png') for i in(1,2,3)}; S.plat=[t(f'{PL}plat{i}.png') for i in range(5)]
-    for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand'): setattr(S,'t_'+n,t(C+n+'.png'))
+    for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand','drop'): setattr(S,'t_'+n,t(C+n+'.png'))
     S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood')
     S.king=Puppet(S,C+'king'); S.comp=Puppet(S,C+'compass'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.crowd_hod=Crowd(S,['wrk_hod'],seed=1); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
@@ -70,9 +70,9 @@ def bird(S,kind,x,y,w,t,flip=False,rot=0,ph=0,z=0,**fx):
     part('wingA',ha,-q); part('body',(.5,.5),0); part('wingB',hb,q)
 def birds(S,t,front=False):
     """two cross the wheel storey; six go up when the trumpets blow; a pair is still there when the fall comes back"""
-    u=t-5.0
+    u=t-4.4
     if not front:
-        if 0<u<4: bird(S,'black',760-u*52,-2020-u*150,150,t,z=60); bird(S,'green',-640-u*40,-2200-u*120,150,t,ph=2,z=60)
+        if 0<u<4.5: bird(S,'black',1110-350*(1-math.exp(-1.25*u))-14*u,-1985-u*115,150,t,z=60); bird(S,'green',-640-u*40,-2330-u*105,150,t,ph=2,z=60)
         for i in range(6):
             u=t-9.0-.125*(i//2)-(.06 if i%2 else 0); sg=1 if i%2 else -1
             if 0<u<3.2: v=smooth(clamp(u*3)); bird(S,('black','green')[(i//2+i)%2],sg*(600+75*(i//2)+u*(40+105*(i//2)+(40 if sg>0 else 0))),-3830-20*(i//2)-v*70-u*(440-120*(i//2)+(40 if sg>0 else 0)),(170,140,155)[i//2],t,flip=sg>0,rot=-sg*0+sg*(8+6*(i%3)),ph=i,z=-20)
@@ -174,7 +174,7 @@ def props2(S,t):
     else: q=VWALK(S.runner,w,h,rate=1.9,amp=1.25); q={**q,'torso':14,'head':-8} if p>=5.5 and t<T0 else q; fc=pickf(t,'scared' if int(p*2)%3 else 'shock')
     S.runner.draw(rx+slip,ry2,h,t=t,pose=q,face=fc,rot=.10*slip,squash=(.93 if int(p*8)%2 else .99) if 4.875<=p<5.125 and tired else 1.,seed=3,**K)
     if t<T0:
-        for i in range(3): u=((p*2.2+i/3)%1); S.points([[rx-34-64*u,ry-h*.88-34*u+80*u*u+i*9]],15,(.86,.96,1.05,1.-.7*u))
+        for i in range(3): u=((p*2.2+i/3)%1); S.sprite(S.t_drop,rx-26-78*u,ry-h*.90-46*u+96*u*u+i*7,w=21+5*(i%2),rot=-62+70*u,opacity=1. if u<.8 else .5,shadow=.25,shadow_off=(3,4),shadow_blur=4)
     board(S,wx,wy-14,wx-215,floor(2,wx-215,.86),38); S.sprite(S.t_pulley,wx,wy,w=70,rot=-ang,**K)
     py=FL[2]-820; board(S,-420,py+20,-800,py-62,40); board(S,-470,py+130,-650,py-20,26); S.sprite(S.t_pulley,-770,py-36,w=88,rot=-ang,**K); rope(S,wx,wy-20,-734,py-30)
     u=clamp((w-3.1)/4.6); yb=lerp(FL[2]+430,py+130,u)+(6 if int(p*8)%2 else 0); 

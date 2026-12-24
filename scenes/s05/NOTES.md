@@ -5,7 +5,7 @@
 
 **IN (from s04):** ring centre (0,-40) r 330 at camera (0,-290): the engraved sun, asleep, fills it. The Fool floats in it in the shared pose `FLOAT`, feet at y 239 in frame terms, no sway at 0.0; the sway fades in over 0.5 s.
 
-## What happens, with exact times. Sound: everything up to 6.9 is as before; **after that all cues move**
+## What happens, with exact times. Sound: up to 11.1 s as cut at 22:17; **from 11.1 to 15.3 all cues move**
 | t | picture | old time |
 |---|---|---|
 | 0.0 | Ring from s04 is the gold rim of a sleeping sun. Grey clouds, cold square, sad heads | same |
@@ -26,21 +26,29 @@
 | **9.37-9.87** | the compass draws a circle of light round HIMSELF (syn:circle); fist on the hip, compass high; pause | new |
 | **10.08-10.25** | the ring swells to a flash | new |
 | **10.25** | CUT on the flash: same place, same size, he stands on the barrel and the ring is his halo. MUSIC STOPS here | 11.2 |
-| **10.25-12.0** | the wave of kneeling, left to right | 11.25-13 |
-| **10.5-11.25** | the Marotte hops in from the left: small wooden taps at 10.625, 10.875, 11.125 (landings), up in between | 12.375 |
-| **11.25-12.3** | the Marotte stands in the open beside the barrel and looks up at him, glad; two little jumps at **11.625** and **12.0** (tiny bell each); 12.0 worried. He never looks down | new |
-| **11.375 / 11.5** | two bearers lift the crown | 12.5 |
-| 11.625 | he sees the crown, mouth open | 12.875 |
-| 12.2-12.68 | push in to him and the crown | 12.8 |
-| **12.625** | he looks at us; blinks **13.125** | 13.5, 14.0 |
-| **13.25** | looks at the crown again, too long; **13.375** (bell, off screen left) only the ears of his cap twitch | 14.125, 14.25 |
-| **13.75** | leans, hand out; 13.875 wind-up; **14.0** the crown flies; **14.125** in his hand | 14.625 .. 15.0 |
-| **14.25** | on, and it DROPS OVER HIS EYES (crown sound, then a soft felt thud). The camera jumps close (14.25-14.5) | 15.125 |
-| 14.375-14.75 | he stands quite still, hand in the air. Silence | new |
-| 14.75 | mouth wobbles; **15.0** he grins, blind | new |
-| **15.375** | pushes it up with one hand: gold eyes (the big crown chord or ring tone belongs here) | new |
-| 15.05-15.92 | out to the wide; 15.625 the last pose; the Marotte alone beside the barrel, sad | 15.36-15.92 |
+| **10.25-11.1** | the wave of kneeling, left to right (quicker than before) | 10.25-12.0 |
+| **10.5-11.1** | the Marotte hops in from the left, small in the wide: wooden taps at 10.625, 10.875 | 10.5-11.25 |
+| **11.125** | CUT, low and close: him on the barrel, clear sky at the left. Nothing moves in this shot but the Marotte, then him | new |
+| **11.25 / 11.375** | the Marotte springs up large in front of us / lands, leaning to him (tap, tiny bell) | new |
+| **11.625 / 11.75** | it jumps: here I am! (bell) / lands, laughs up at him, and he looks down at it, one eyebrow | 11.625, 12.0 |
+| **11.875** | the crown comes up at the right, two bearers under it (one glint) | 11.375 / 11.5 |
+| **12.0** | he swings away from the Marotte to the crown, arm out, mouth open. Its smile goes | 11.625 |
+| **12.125-12.46** | it leans further, worried, still looking up. NOTHING ELSE MOVES. Silence | new |
+| 12.46-12.85 | push in to him and the crown; the Marotte slides out at the left | 12.2-12.68 |
+| **12.75** | he looks at us; blinks **13.0** | 12.625, 13.125 |
+| **13.125** | looks at the crown again; only the ears of his cap twitch (bell, off screen left) | 13.25, 13.375 |
+| **13.375** | leans, hand out, bearers wind up; **13.5** the crown flies; **13.625** in his hand, high | 13.75 .. 14.125 |
+| **13.75** | CUT on the movement, very close, the frame stands still until 15.05. THE CROWN IS ON, on top of the cap, as it should be (crown sound, small proud chord); 13.875 fist on the hip | new |
+| 13.875-14.25 | the beat: he is pleased, nothing moves | new |
+| **14.25** | it tips (a tiny creak) | new |
+| **14.375** | it slides to his brow; his eyes go up, mouth open (short slide down) | new |
+| **14.5** | it drops over his eyes to the nose (soft felt thud) | 14.25 |
+| 14.625-15.125 | he does not move a finger. Silence; 14.875 the mouth wobbles; **15.125** he grins, blind | 14.375-15.0 |
+| **15.375** | pushes it up with one hand: gold eyes (the big crown chord or ring tone belongs here) | same |
+| 15.05-15.92 | out to the wide; 15.625 the last pose; the Marotte alone beside the barrel, sad | same |
 | 16.0 | hold | |
+
+The sound cut of 22:17 fits up to 11.1 s. **Everything between 11.1 and 15.3 has moved.** The third column is the time in the version of 22:15.
 
 ## Sources (all "use":"film")
 Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, cloud bank, lace, ground, bender, pair, sad man), _log_hut (hut), _temple (chapel), _samson_gate (gate, tree), _golden_calf, _miller (tub), _fire_worship. palace_getty_samson (loggia with spectators). Codex Manesse, manesse_poet_among_birds_flowers (birds). Augsburg Book of Miracles: fludd_sun_face (the engraved sun, since 22:00; before: miracles_sun_rings, miracles_gold_ring), gold_worn_luke (its gold leaf). House, hills, beams, ladder: s02 plates (Spinola Hours). Puppets: docs/cast.
@@ -53,8 +61,11 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 - `cpu.py SECONDS SCALE NAME COLUMNS`: layout check without the GPU, about 1 s a frame.
 - `bake.py STAGE.. FOLDER` makes all plates; cut1-4.json are the cuts.
 
-- 21:51 notes: (4) crown over the eyes 14.25 to 15.375, nine poses, in close-up; the time comes from the bread (0.75 s) and from the slack after the house sat down. (5) one hand from the cut to the end; before the cut he faces the other way, and the change of side happens in the paper turn at 9.5, in plain sight. (6) the crowd, the chapel and the tree make room for the Marotte. (7) new sun, median-filtered sky. (8) match cut on his own circle: his fault in one picture, he puts the circle round himself.
+- 21:51 notes: (4) crown: on top of the cap 13.75 to 14.25, tips, slides, over the eyes 14.5 to 15.375 (see the next point); the time comes from the bread (0.75 s) and from the slack after the house sat down. (5) one hand from the cut to the end; before the cut he faces the other way, and the change of side happens in the paper turn at 9.5, in plain sight. (6) the crowd, the chapel and the tree make room for the Marotte. (7) new sun, median-filtered sky. (8) match cut on his own circle: his fault in one picture, he puts the circle round himself.
 - No pose with two arms out in front of the halo: compass high and fist on the hip, or one arm up and one down.
+
+- 22:35, after a fresh pair of eyes (4b, 6b). The crown in the close-up is 1.38 times the one of the last frame, that is why it slips; it shrinks behind his hand at 15.375 and 15.625. No flash and no camera move on the landing any more. The Marotte has one shot of its own (11.125-12.5) in which it is as big as he is; the town, the birds and the sun's rays are frozen there, the chapel and the tree are left out so that its face stands on bare sky. `bake_marotte.py` trims the broad paper edge of the shared rig for this shot (assets/cut/s05/marotte_big; same drawing, same joints). Its lean had the wrong sign before: `flip` mirrors the angles.
+- Nothing before 10.25 has changed, and the last frame has not: pose, camera and people of the last frame are the same, s06 need not bake again.
 
 ## Weak spots
 - The house has only 0.4 s after it sits down before the camera leaves it; the joke with the shoveller's purple cap is now at the edge of the push-in.
@@ -66,6 +77,6 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
 ## Joins, measured 22:18
 - s04 (preview of 22:13, out/handover/s04_last.png) -> s05: same pose FLOAT, same ring; the Fool of s04 is 3 px further left and 7 px higher. Not visible at the cut from dark to blue; if anyone renders again, move one of them.
 - s05 -> s06: out/handover/s05_last.png is the true last frame. s06 baked its cloth again at 22:16 from the final code; the tree by the chapel matches now. s06's own video was not rendered yet when this was written.
-- audio/cues/s05.json is still timed to the old picture from 6.9 s on; the new times are in the table above. The village dance has to end at 10.25, not 11.2.
+- audio/cues/s05.json (22:17) fits up to 11.1 s; from there to 15.3 s the new times are in the table above.
 
-Older version: out/versions/s05_dir.
+Older versions: out/versions/s05_dir, out/versions/s05_r2215.mp4.

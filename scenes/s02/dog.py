@@ -52,8 +52,8 @@ def dust(S,p,X,Y,k):
         for i in range(5): q.append([x(p0)-60+r.uniform(-34,34),y(p0)-4-r.uniform(4,34)*a*1.6]); s=r.uniform(14,34)*(.6+a); w.append([s*1.5,s]); c.append((.93,.78,.56,.42*(1-a)*k))
     if q: S.points(np.array(q),np.array(w),np.array(c),z=0)
 # the butterfly has a lane of its own: low over the dark soil, up against the dark tree, past the painter's blue skirt, between the legs of the easel, over the river to the hat. Never across the horse, the sheep or the swans.
-_BX=[(.125,-440),(.5,-330),(IN+.375,-190),(1.6,205),(2.2,475),(2.625,690),(SHEEP,800),(SHEEP+.25,852),(SCARE,884),(SCARE+.25,1030),(3.9,1150),(4.25,1262),(4.5,1392),(4.75,1520),(5.05,1700)]
-_BY=[(.125,500),(.5,392),(IN+.375,372),(1.6,384),(2.2,380),(2.625,300),(SHEEP,150),(SHEEP+.25,108),(SCARE,112),(SCARE+.25,176),(3.9,196),(4.25,236),(4.5,232),(4.75,196),(5.05,110)]
+_BX=[(.125,-440),(.5,-330),(IN+.375,-190),(1.6,205),(2.2,475),(2.625,690),(SHEEP,800),(SHEEP+.25,852),(SCARE,884),(SCARE+.25,1030),(3.9,1150),(4.25,1262),(4.5,1392),(4.75,1520),(5.05,1690)]
+_BY=[(.125,500),(.5,392),(IN+.375,372),(1.6,384),(2.2,380),(2.625,300),(SHEEP,150),(SHEEP+.25,108),(SCARE,112),(SCARE+.25,122),(3.9,176),(4.25,236),(4.5,232),(4.75,132),(5.05,84)]
 def fly(p): e=lambda u:u; return keys(p,_BX,ease=e)+16*sin(p*3.1),keys(p,_BY,ease=e)-14*sin(p*5.3)-9*(int(p*8)%3==0)+7*(int(p*8)%3==1)
 def butterfly(S,t):
     """the white butterfly: just out of the dog's reach all the way, then at rest on the poet's hat (scene.py gives the place)"""

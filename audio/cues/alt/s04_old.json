@@ -6,7 +6,7 @@
 {"t":1.25,"s":"syn:walk","g":-15,"k":{"n":6,"every":0.125,"seed":31,"tip":1,"wob":0.004},"pan":[[0,-0.7],[0.75,-0.4]],"rev":0.25,"sp":"stone","key":"tiptoe on every pose"},
 {"t":1.25,"s":"sfx_stone_on_stone","g":-16,"in":0.15,"hit":0.22,"len":0.75,"a":0.004,"r":0.02,"rate":0.9,"rev":0.35,"sp":"stone","note":"PAINTED EYES OPEN, only while he is not looking; it stops dead at 2.0"},
 {"t":1.27,"s":"syn:eyeturn","g":-20,"k":{"seed":1,"n":6},"rev":0.35,"sp":"stone"},
-{"t":2.0,"s":"syn:capbells","g":-17,"k":{"n":2,"spread":0.08,"seed":32},"pan":-0.4,"key":"he turns: nothing"},
+{"t":2.0,"s":"syn:capbells","g":-17,"k":{"n":2,"spread":0.08,"seed":32},"pan":-0.4,"key":"he turns: nothing","bus":"solo"},
 {"t":2.0,"s":"mute","len":0.12,"a":0.01,"r":0.1,"of":["fx"],"note":"the scrape stops dead"},
 {"t":2.75,"s":"syn:drip","g":-16,"k":{"p":1.1},"pan":0.5,"rev":0.6,"sp":"stone","key":"a drop lands"},
 {"t":2.875,"s":"sfx_stone_on_stone","g":-12,"in":4.48,"hit":4.56,"len":0.5,"a":0.003,"r":0.03,"rate":0.78,"rev":0.35,"sp":"stone","key":"heads turn"},

@@ -70,10 +70,15 @@ def main(ts,name='cpu',c=3,w=720):
     for i,t in enumerate(ts):
         S.begin(t); sc.draw(S,t); im=Image.fromarray((np.clip(S.f[...,:3],0,1)*255).astype(np.uint8)).resize((w,h),Image.LANCZOS); o.paste(im,((i%c)*w,(i//c)*h)); d.text(((i%c)*w+6,(i//c)*h+4),f'{t:.3f}',fill='#ff0')
     o.save(SP+name+'.jpg',quality=88); print(SP+name+'.jpg')
+def crop(ts,name,b,w=640):
+    import scene as sc; sc.leaves=_lv; S=St(); S.ss=K; S.RW,S.RH=W,H; S.post=_Post(); sc.setup(S); ims=[]
+    for t in ts: S.begin(float(t)); sc.draw(S,float(t)); im=Image.fromarray((np.clip(S.f[...,:3],0,1)*255).astype(np.uint8)).crop([int(v*K) for v in b]); im=im.resize((w,int(w*im.height/im.width)),Image.LANCZOS); ImageDraw.Draw(im).text((5,4),t,fill='#ff0'); ims.append(im)
+    c=min(3,len(ims)); o=Image.new('RGB',(c*w,((len(ims)+c-1)//c)*ims[0].height)); [o.paste(q,((i%c)*w,(i//c)*ims[0].height)) for i,q in enumerate(ims)]; o.save(SP+name+'.jpg',quality=88); print(SP+name+'.jpg')
 if __name__=='__main__':
     t0=time.time(); a=sys.argv[1:]; n='cpu'
     if a[0].startswith('-n'): n=a[0][2:]; a=a[1:]
     if a[0]=='strip': st=float(a[3]) if len(a)>3 else .125; a=[float(a[1])+i*st for i in range(int(a[2]))]; main(a,n,4,540)
+    elif a[0]=='crop': K=1.5; W,H=int(1920*K),int(1080*K); x0,y0,x1,y1=[int(v) for v in a[1].split(',')]; crop(a[2:],n,(x0,y0,x1,y1))
     elif a[0]=='one': K=1.; main(a[1:],n,1,1600)
     else: main(a,n)
     print(f'{time.time()-t0:.1f}s')

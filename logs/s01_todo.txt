@@ -1,10 +1,1 @@
-25 scenes/s01/b.py plate --t 0 --w 3840 --samples 64 --out out/frames3d/s19_plate
-1 scenes/s19/useplate.py
-26 scenes/s01/sheet.py out/frames/s19_16s.jpg s19 0,.3,.6,1.2,2,2.75,3.25,3.75,4.25,4.6,4.85,5.2,5.6,6.0,6.3,6.6,7.5,8.6 6 640
-3d s01 --a 0 --b 204 --w 1920 --samples 28 --patch --out out/frames3d/s01
-22 render.py s01 --final
-3d s19 --a 264 --b 469 --step 2 --w 1600 --samples 28 --out out/frames3d/s19
-34 render.py s19 --preview
-3d s19 --a 289 --b 360 --w 1600 --samples 28 --out out/frames3d/s19
-3d s19 --a 381 --b 410 --w 1600 --samples 28 --out out/frames3d/s19
-70 render.py s19 --final
+

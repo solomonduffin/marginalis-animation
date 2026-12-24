@@ -18,7 +18,7 @@ void main(){ vec2 q=mix(-pad,vec2(1)+pad,uv); v=mix(crop.xy,crop.zw,q); vec2 l=v
  vec3 s=M*vec3(l,1); sp=s.xy; gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0,1);} '''
 FS='''#version 430
 '''+LIB+'''
-in vec2 v; in vec2 sp; out vec4 o; uniform sampler2D tex; uniform vec2 px; uniform vec3 tint; uniform vec3 addc; uniform float opacity,sat,bright,contrast,gild,glint,rim,dissolve,T,emit,flatc,lodb; uniform vec3 flatcol; uniform vec3 dcol; uniform vec2 L; uniform vec2 sun; uniform float scl; uniform sampler2D mtex; uniform int hasm;
+in vec2 v; in vec2 sp; out vec4 o; uniform sampler2D tex; uniform vec2 px; uniform vec3 tint; uniform vec3 addc; uniform float edge,opacity,sat,bright,contrast,gild,glint,rim,dissolve,T,emit,flatc,lodb; uniform vec3 flatcol; uniform vec3 dcol; uniform vec2 L; uniform vec2 sun; uniform float scl; uniform sampler2D mtex; uniform int hasm;
 float A(vec2 u){ return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture(tex,u,lodb).a; }
 void main(){ vec4 c=(v.x<0.||v.y<0.||v.x>1.||v.y>1.)?vec4(0):texture(tex,v,lodb); float a=c.a; vec3 r=a>1e-4?c.rgb/a:vec3(0);
  float l=dot(r,vec3(.299,.587,.114)); float hue=smoothstep(.27,.42,min(r.r,r.g*1.25)-r.b)*smoothstep(.16,.36,l);
@@ -28,6 +28,8 @@ void main(){ vec4 c=(v.x<0.||v.y<0.||v.x>1.||v.y>1.)?vec4(0):texture(tex,v,lodb)
   vec3 N=normalize(vec3(gr*1.1+mic*1.6,1.)); vec3 Lq=normalize(vec3((sun-sp)*vec2(1.6,1.)*1.1,.55)); vec3 Hq=normalize(Lq+vec3(0,0,1)); float s=pow(max(dot(N,Hq),0.),38.); float br=pow(max(dot(N,Hq),0.),7.);
   float ll=pow(clamp(l*1.12,0.,1.),.72); vec3 G=mix(vec3(.13,.055,.01),vec3(.78,.50,.11),smoothstep(.12,.66,ll)); G=mix(G,vec3(1.,.86,.50),smoothstep(.62,1.,ll)*.85); G*=.80+.18*n+.22*br; G+=vec3(1.,.82,.45)*s*(.12+.75*ll*ll); 
   vec3 K=r*(1.+.55*br*hue)+vec3(1.,.82,.45)*s*hue*glint*.95; r=mix(r,mix(K,G,clamp(gild,0.,1.)),max(gild,step(.001,glint*hue))); }
+ if(edge>0.&&a>.02){ vec2 q=v*px; float tp=max(length(dFdx(q)),length(dFdy(q))); float w=clamp(7.,2.6*tp,13.*tp); vec2 e=w/px, f=e*.707; float n=min(min(min(A(v+vec2(e.x,0)),A(v-vec2(e.x,0))),min(A(v+vec2(0,e.y)),A(v-vec2(0,e.y)))),min(min(A(v+f),A(v-f)),min(A(v+vec2(f.x,-f.y)),A(v+vec2(-f.x,f.y)))));
+  float mx=max(r.r,max(r.g,r.b)),mn=min(r.r,min(r.g,r.b)); float pale=smoothstep(.42,.66,dot(r,vec3(.299,.587,.114))/max(.35,dot(tint,vec3(.333))*bright))*(1.-smoothstep(.34,.62,(mx-mn)/max(mx,1e-3))); r*=mix(vec3(1),vec3(.50,.385,.29),edge*pale*(1.-smoothstep(.05,.95,n))); }
  r+=addc; if(rim>0.){ vec2 d=L/px; float e=A(v)-A(v+d); float e2=A(v)-A(v-d); r+=rim*.55*clamp(e,0.,1.); r*=1.-rim*.75*clamp(e2,0.,1.);} 
  if(dissolve>0.){ float n=fbm(v*px*.012)*.8+.2*vnoise(v*px*.11); float k=smoothstep(dissolve*1.25-.12,dissolve*1.25,n+.02); float ed=k*(1.-smoothstep(dissolve*1.25,dissolve*1.25+.07,n)); r=mix(r,dcol,ed); a*=k; }
  r*=1.+emit; float m=1.; if(hasm>0) m=texture(mtex,vec2(sp.x,1.-sp.y)).a; a*=opacity*m; o=vec4(r*a,a);} '''
@@ -120,6 +122,7 @@ class Stage:
         self._prog=dict(sp=mk(VS,FS),sh=mk(VS,SH),comp=mk(FULL,COMP),br=mk(FULL,BR),post=mk(FULL,POST),pt=mk(PV,PF),mesh=mk(MV,MF)); self._va={}; self._u={k:_Uni(self._prog[k]) for k in('sp','sh')}
         for k in('sp','sh'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv'); self._va[k+'g']=c.vertex_array(self._prog[k],[(self._gv,'2f','uv')],self._gi)
         for k in('comp','br','post'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv')
+        self.edge=.85        # Puppet.draw ages the pale cut edge of its paper to brown by this much (0 = off); single sprites: edge=.85
         self._cams={}; self._texs={}; self._shp={}; self._pool=[]; self._stack=[]; self._base=self._fbo(); self._cur=self._base
         self._blm=c.texture((self.RW//2,self.RH//2),4,dtype='f2'); self._blf=c.framebuffer([self._blm]); self._out=c.framebuffer([c.texture((w,h),3)])
         self._white=c.texture((1,1),4,b'\xff'*4); self._d2={}
@@ -171,7 +174,7 @@ class Stage:
         """Give ONE of scale, w or h (stage units). anchor in 0..1 of the image."""
         t=self.tex(img); tw,th=t.size; s=scale if scale is not None else (w/tw if w else (h/th if h else 1.)); r=math.radians(rot); c,q=math.cos(r),math.sin(r); a=s*sx*(-1 if flip else 1); b=s*sy; ax,ay=anchor[0]*tw,anchor[1]*th
         self.sprite_m(t,np.array([[c*a,-q*b,x-(c*a*ax-q*b*ay)],[q*a,c*b,y-(q*a*ax+c*b*ay)],[0,0,1.]]),z=z,**fx)
-    def sprite_m(self,img,M,z=0,opacity=1.,tint=(1,1,1),add=(0,0,0),sat=1.,bright=1.,contrast=1.,gild=0.,glint=0.,shadow=.0,shadow_off=(5,9),shadow_blur=10,shadow_col=(.06,.03,.05),rim=0.,dissolve=0.,dissolve_col=(1.8,1.3,.5),emit=0.,flat=0.,flatcol=(0,0,0),blend='over',wave=None,wave_pin=None,crop=(0,0,1,1),mask=None,screen=False,sharp=-.5):
+    def sprite_m(self,img,M,z=0,opacity=1.,tint=(1,1,1),add=(0,0,0),sat=1.,bright=1.,contrast=1.,gild=0.,glint=0.,shadow=.0,shadow_off=(5,9),shadow_blur=10,shadow_col=(.06,.03,.05),rim=0.,dissolve=0.,dissolve_col=(1.8,1.3,.5),emit=0.,flat=0.,flatcol=(0,0,0),blend='over',wave=None,wave_pin=None,crop=(0,0,1,1),mask=None,screen=False,sharp=-.5,edge=0.):
         if opacity<=0: return
         t=self.tex(img); C=self._camf(z,screen)
         if C is None: return
@@ -188,7 +191,7 @@ class Stage:
             k=sc/self.ss; zf=k/max(1e-6,math.sqrt(abs(m00*m11-m01*m10))); bl=shadow_blur*zf/k; ox,oy=shadow_off[0]*zf*self.ss,shadow_off[1]*zf*self.ss
             u=self._u['sh']; u.o['M'].write(pk('9f',a00/RW,a10/RH,0,a01/RW,a11/RH,0,(a02+ox)/RW,(a12+oy)/RH,1)); u('px',(tw,th)); cw,ch=(crop[2]-crop[0])*tw,(crop[3]-crop[1])*th; u('pad',(bl*1.1/cw,bl*1.1/ch)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('blur',bl); u('k',shadow*opacity); u('scol',tuple(shadow_col)); self._gl.blend_func=BL['over']; self._dr('sh',g)
         u=self._u['sp']; u.o['M'].write(pk('9f',a00/RW,a10/RH,0,a01/RW,a11/RH,0,a02/RW,a12/RH,1))
-        u('px',(tw,th)); u('pad',(0,0)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('tint',tuple(tint)); u('addc',tuple(add)); u('opacity',opacity); u('sat',sat); u('bright',bright); u('contrast',contrast); u('gild',gild); u('glint',glint); u('rim',rim); u('dissolve',dissolve); u('dcol',tuple(dissolve_col)); u('emit',emit); u('T',self.T); u('flatc',flat); u('flatcol',tuple(flatcol)); u('lodb',sharp)
+        u('px',(tw,th)); u('pad',(0,0)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('tint',tuple(tint)); u('addc',tuple(add)); u('opacity',opacity); u('sat',sat); u('bright',bright); u('contrast',contrast); u('gild',gild); u('glint',glint); u('rim',rim); u('edge',edge); u('dissolve',dissolve); u('dcol',tuple(dissolve_col)); u('emit',emit); u('T',self.T); u('flatc',flat); u('flatcol',tuple(flatcol)); u('lodb',sharp)
         a,b,cc,d=a00,a01,a10,a11; dt=a*d-b*cc; lx,ly=self.light[0]*self.ss,self.light[1]*self.ss; u('L',((d*lx-b*ly)/dt,(-cc*lx+a*ly)/dt)); u('sun',tuple(self.sun)); u('tex',0); u('mtex',1); u('hasm',1 if mask is not None else 0)
         if mask is not None: mask.use(1)
         self._gl.blend_func=BL[blend]; self._dr('sp',g)

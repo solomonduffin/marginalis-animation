@@ -44,5 +44,5 @@ class Puppet:
             p=self.parts[n]
             if n in hidden or (p.get('grp') and p['grp'] not in show): continue
             f=p.get('faces',{}); img=f.get(swap.get(n,mface if p.get('grp')=='marotte' else face),p['img']) if f else p['img']
-            self.S.sprite_m(os.path.join(self.dir,img),M[n],z=z,**{**fx,**p.get('fx',{}),**(parts_fx or {}).get(n,{})})
+            self.S.sprite_m(os.path.join(self.dir,img),M[n],z=z,**{'edge':getattr(self.S,'edge',0.),**fx,**p.get('fx',{}),**(parts_fx or {}).get(n,{})})
         return M

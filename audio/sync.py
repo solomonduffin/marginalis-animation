@@ -19,7 +19,7 @@ def place(x,m):
     n=2**int(np.ceil(np.log2(len(m)+len(x)))); y=np.zeros(int(2*R*SR)+1)
     for c in(0,1):
         X=np.fft.rfft(x[:,c],n); M=np.fft.rfft(m[:,c],n); p=np.abs(M)**2; k=max(3,int(60*n/SR)); s=np.convolve(p,np.ones(k)/k,'same')+1e-6*p.max()+1e-20; y+=np.fft.irfft(M*np.conj(X)/s,n)[:len(y)]
-    a=np.abs(y); i=int(a.argmax()); far=np.abs(np.arange(len(a))-i)>int(.004*SR); return i/SR-R,a[i]/a[far].max(),a[i]/np.median(a)
+    a=np.abs(y); i=int(a.argmax()); far=np.abs(np.arange(len(a))-i)>int(.004*SR); return i/SR-R,a[i]/(a[far].max()+1e-20),a[i]/(np.median(a)+1e-20)
 def check(ids=None,every=False,quiet=False,shift=0.):
     F=sf.SoundFile('out/audio/mix.wav'); rows=[]
     for s in scenes():

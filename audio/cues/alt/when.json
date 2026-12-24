@@ -1,0 +1,33 @@
+{
+ "about": "which picture belongs to which table. length: the new picture has this many seconds. after: the new picture was written later than this time",
+ "s04": {
+  "after": "2026-12-23 21:40"
+ },
+ "s05": {
+  "after": "2026-12-23 21:50"
+ },
+ "s06": {
+  "length": 19.375
+ },
+ "s07": {
+  "after": "2026-12-23 21:50"
+ },
+ "s08": {
+  "length": 17
+ },
+ "s10": {
+  "after": "2026-12-23 21:45"
+ },
+ "s13": {
+  "after": "2026-12-23 21:25"
+ },
+ "s16": {
+  "length": 29.5
+ },
+ "s17": {
+  "after": "2026-12-23 21:40"
+ },
+ "s18": {
+  "length": 30
+ }
+}

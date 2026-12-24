@@ -50,9 +50,9 @@ class Form:
                 if op<=0: continue
                 fx_=dict(fx,opacity=op)
             else: fx_=fx
-            if rank==0: s.part(a,x,y-s.YH*k,k,rot=rot,piv=p,**fx_)
+            if rank==0: tuck=1-smooth(prog(v,34.,88.)); s.part(a,x,y-s.YH*k,k,dx=-sg*330*tuck,dy=130*tuck,rot=rot,piv=p,**fx_) # while the arm is low its shoulder stays behind the breast
             else:
-                hi=smooth(prog(v,112.,162.)); r0=r0*lerp(1.,.40 if rank==1 else .66,hi); f=f*lerp(1.,1.20,hi) # the steep arms are rooted lower, behind their neighbours
+                hi=smooth(prog(v,112.,162.)); r0=r0*lerp(1.,.40 if rank==1 else .66,hi)*lerp(.30,1.,smooth(prog(v,30.,84.))); f=f*lerp(1.,1.20,hi) # the steep arms are rooted lower, behind their neighbours
                 q=(C[0]+d[0]*r0,C[1]+d[1]*r0); s.part_at(a,x+(q[0]-AX)*k,y+(q[1]-s.YH)*k,k*f,rot,p,**fx_)
     RANK=[(20,1.16,166.,30.,560.,3),(28,1.34,166.,38.,1230.,7)]
     def part_at(s,n,X,Y,k,rot,p,**fx):

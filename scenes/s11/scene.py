@@ -1,35 +1,42 @@
 """s11 THE TOWN BESIEGED. One painted set, four gags read left to right, then a red sun.
-All positions are given as seen in the last, wide frame (camera 0,0, zoom 1)."""
+All positions are given as seen in the last, wide frame (camera 0,0, zoom 1).
+Two clocks: t is the scene's own second; TT(t) is the older, longer clock on which the gags were first timed. The shell, the insert with the Fool and the Marotte in the wide shot use t, everything else TT(t)."""
 import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); R_=os.path.dirname(os.path.dirname(H_)); sys.path[:0]=[H_,os.path.join(R_,'scenes','t_drolleries'),R_]
 from kit import *
 from kit.page import leaves
 import numpy as np, skia, moves as dm
-DUR=17.0; P='assets/plates/s11/'; C='assets/cut/s11/'; K='assets/cut/cast/'; sin,cos,pi=math.sin,math.cos,math.pi
+DUR=16.5; P='assets/plates/s11/'; C='assets/cut/s11/'; K='assets/cut/cast/'; sin,cos,pi=math.sin,math.cos,math.pi
 import importlib.util as _u
 def _mod(n,f): s=_u.spec_from_file_location(n,os.path.join(R_,f)); m=_u.module_from_spec(s); s.loader.exec_module(m); return m
 vm=_mod('s11_vil','scenes/t_villagers/moves.py'); hh=_mod('s11_hh','scenes/t_heavenhell/moves.py')
+CUT0,CUT1=13.25,14.875      # the insert: the Fool on his tower
+TW=[(0,.5),(5.5,6.),(6.25,7.),(10.75,11.5),(13.25,14.),(14.875,14.375),(16.5,16.75)]
+def TT(t):
+    if t<CUT1 and t>=CUT0: return 14.
+    return keys(t,TW,lambda u:u) if t<CUT0 else lerp(14.375,16.75,(t-CUT1)/(16.5-CUT1))
 def setup(S):
     for n in('snail','rabbit','rabbit_horn','rabbit_spear','sitter','sol_red','sol_green','vil_yellow','vil_pointer','vil_overseer'): setattr(S,n,Puppet(S,K+n))
     S.painter=Puppet(S,K+'painter_rig'); S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley')
     for f in('sky_day','sky_dusk','ground','town','castle','jround','middle','sun'): S.tex(P+f+'.png')
-    for f in('easel_back','easel_A','easel_B','babel','splat','eye_white','eye_pup','eye_shut','eye_lid'): S.tex(C+f+'.png')
+    S.w10=None
+    for f in('easel_back','easel_A','easel_B','ftower_front','ftower_back','pcity','bushA','bushB','splat','eye_white','eye_pup','eye_shut','eye_lid'): S.tex(C+f+'.png')
 FLOW=['redflower','pinkfl1','orangeflower','pinkfl2','redflower','trumpet']
 # ------------------------------------------------ light and camera
 def dusk(t): return ramp(t,13.7,15.7)
 def gz(y): return lerp(300,-150,clamp((y-215)/330,-.3,1.4))       # the ground is a plane: how deep a foot at height y stands
-CAM=[(0,(-700,150,1.50)),(1.2,(-700,150,1.50)),(3.0,(-640,163,1.66)),(4.4,(-560,163,1.68)),(5.15,(-545,-62,1.74)),(7.5,(-582,-92,2.0)),(7.95,(-582,-92,2.02)),(8.6,(562,152,1.58)),(11.55,(568,158,1.68)),(12.6,(0,0,1.)),(17,(0,0,1.))]
+CAM=[(0,(-700,150,1.50)),(1.2,(-700,150,1.50)),(3.0,(-640,163,1.66)),(4.4,(-560,163,1.68)),(5.15,(-535,-104,1.66)),(7.5,(-566,-128,1.86)),(7.95,(-566,-128,1.88)),(8.6,(562,152,1.58)),(11.55,(568,158,1.68)),(12.6,(0,0,1.)),(13.0,(0,0,1.)),(14.,(-92,4,1.12)),(14.375,(-80,4,1.105)),(16.3,(0,0,1.)),(17,(0,0,1.))]
 def cam(t): return keys(t,CAM,smoother)
-FOC=[(0,(-800,260,430)),(1.4,(-800,215,430)),(4.4,(-560,215,430)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,195,430)),(11.7,(590,195,430)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.4,(-60,330,430)),(14.2,(-60,330,430)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
-LIT=[(0,0),(.5,0),(1.6,1),(11.9,1),(12.6,.25),(13.0,.3),(13.4,.75),(14.0,.75),(14.6,0),(17,0)]
+FOC=[(0,(-800,260,430)),(1.4,(-800,215,430)),(4.4,(-560,215,430)),(5.0,(-560,-80,330)),(7.9,(-590,-90,300)),(8.5,(590,195,430)),(11.7,(590,195,430)),(12.4,(40,-60,900)),(12.9,(40,-60,900)),(13.3,(60,370,330)),(14.4,(40,330,330)),(15,(0,-60,1500)),(17,(0,-60,1500))]   # where the light falls
+LIT=[(0,0),(.5,0),(1.6,1),(11.9,1),(12.6,.25),(12.8,.3),(13.3,.85),(14.4,.75),(14.9,0),(17,0)]
 def FX(t,near=1.,**k):
     """near 0..1: how black it goes when the sun stands behind it"""
     d=dusk(t); return dict(flat=d*(.55+.40*near),flatcol=(.24-.17*near,.065-.035*near,.10-.045*near),**k)
-SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d;
-vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float a=smoothstep(r*1.35,r*.45,length(q)+.10*(fbm(p*2.2)-.5)); vec3 lo=mix(vec3(1),vec3(.50,.53,.70),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
+SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d; uniform vec2 c2; uniform float r2;
+vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float n=.10*(fbm(p*2.2)-.5); float a=smoothstep(r*1.35,r*.45,length(q)+n); a=max(a,smoothstep(r2*1.35,r2*.45,length(p-c2)+n)); vec3 lo=mix(vec3(1),vec3(.50,.53,.70),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
 GLOW='''uniform vec2 c; uniform float r; uniform float k;
 vec4 image(vec2 p){ float d=length(p-c)/r; float g=exp(-pow(max(d-.82,0.)*1.05,1.)*1.5); vec3 col=mix(vec3(.62,.05,.03),vec3(1.0,.42,.12),exp(-max(d-1.,0.)*2.2)); return vec4(col*g*k,0.); }'''
 def spot(S,t):
-    x,y,r=keys(t,FOC); px,py=S.project(x,y,150); k=keys(t,LIT); S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,k=k,d=dusk(t)),blend='mul')
+    x,y,r=keys(t,FOC); px,py=S.project(x,y,150); qx,qy=S.project(FX_,FY_-70,3000); r2=250*ramp(t,12.9,13.4)*(1-ramp(t,14.4,14.9))+.01; k=keys(t,LIT); S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,c2=(qx/540,-qy/540),r2=r2*S.cam[3]/540,k=k,d=dusk(t)),blend='mul')
 def contact(S,x,y,w,h=20,k=.42,z=0):
     d=dusk(S.T_)
     if d>.02: n=9; u=np.arange(n)/n; S.points(np.stack([x+x*.16*u,y+130*u],1),np.stack([w*(.85+.5*u),60+0*u],1),np.stack([.06+0*u,.02+0*u,.04+0*u,.34*d*(1-u)],1),z=z)
@@ -41,11 +48,22 @@ def back(S,t):
     sunrise(S,t)
     S.sprite('assets/plates/s02/far3.png',-60,-30,w=2900,anchor=(.5,0),z=4200,flat=.10+.82*d,flatcol=(lerp(.70,.30,d),lerp(.80,.07,d),lerp(.88,.10,d)))
     babel(S,t)
+
+FX_,FY_,FK=-250,-286,.275      # middle of the red wheel on top of the Fool's round tower, and its scale
+def ftower(S,p,x,y,k,z,fx,ffx,pose,face,flip,hf=1.12,back='ftower_back',front='ftower_front',d=None,**fk):
+    d=d or C; S.sprite(d+back+'.png',x,y-150*k,w=660*k,anchor=(.5,0),z=z,**fx)
+    M=S.fool.draw(x-10*k,y+16*k,480*k*hf,t=p,z=z,flip=flip,seed=2,pose=pose,face=face,show=('robe','crown','compass'),**{**ffx,**fk})
+    S.sprite(d+front+'.png',x,y-150*k,w=660*k,anchor=(.5,0),z=z,**fx); return M
+def far_pose(R):
+    """R: the scene's own second. He waves the Compass at the town; after the insert he has turned away"""
+    if R<CUT1: q=(R*1.1)%1; w=18*sin(2*pi*q); return dict(root=(3*sin(2*pi*q),0,0),armR=-74+w,foreR=-60+.6*w,h_compass=22,armL=42-w,foreL=20,head=-6),'delight',True
+    return dict(torso=7,head=15,crest=20,armR=-12,foreR=-10,h_compass=66,armL=8,foreL=4),'sad',False
 def babel(S,t):
-    """the Fool's tower, very far off, and the tear still open over it"""
-    d=dusk(t); x,y,w=-262,60,104; f=dict(flat=.42+.50*d,flatcol=(lerp(.42,.20,d),lerp(.56,.045,d),lerp(.74,.08,d))); p=step(t); kk=(1-.45*d)*(1-.92*ramp(t,4.5,4.9)*(1-ramp(t,8.1,8.5))); yt=y-w*1505/509; k=(1+.9*prog(p,13.25,13.5)*(1-prog(p,14.,14.3)))*kk*(.62+.22*sin(p*7.3)+.16*sin(p*13.1))
-    S.points([[x,yt+4]],[[260,260]],(.62,.42,1.,.42*k),z=2600,blend='add'); S.sprite(C+'babel.png',x,y,w=w,anchor=(.5,1),z=2600,**f)
-    S.fool.draw(x+27,yt+33,50,t=t,z=2600,flip=True,seed=2,pose=dict(head=-8),flat=.22+.68*d,flatcol=f['flatcol']); S.points([[x-2,yt-34],[x-2,yt-34]],[[80,110],[17,72]],[(.75,.5,1.2,.7*k),(1.5,1.3,1.7,k)],z=2600,blend='add')
+    """the Fool's tower, round, the red wheel on top, him with crown and Compass, and the tear still open beside him"""
+    d=dusk(t); x,y,k_=FX_,FY_,FK; hz=ramp(t,4.4,4.9)*(1-ramp(t,8.1,8.5)); w=1-ramp(t,11.6,12.3); fl=.16+.22*w+.40*hz; f=dict(flat=lerp(fl,.92,d),flatcol=(lerp(.46,.17,d),lerp(.60,.04,d),lerp(.78,.075,d))); R=S.R_; p=step(R); q,fc,fp=far_pose(p)
+    flare=(1+.8*prog(p,12.0,12.125)*(1-prog(p,12.75,13.2))); kk=(1-.45*d)*(1-.9*hz); k=flare*kk*(.62+.20*sin(p*7.3)+.14*sin(p*13.1)); X,Y=x+62,y-96
+    S.points([[X-20,Y+20]],[[330*flare**.4,330*flare**.4]],(.60,.26,1.,.42*k),z=3000,blend='add'); S.points([[X,Y],[X,Y],[X+3,Y+4]],[[74,190],[15,150],[6,96]],[(.72,.22,1.15,.62*k),(1.15,.62,1.5,.8*k),(1.5,1.3,1.7,k)],rot=9,z=3000,blend='add')
+    ftower(S,R,x,y,k_,3000,f,dict(flat=lerp(.05+.4*w,.94,d),flatcol=f['flatcol'],opacity=1-hz),add(dangle(R,1.3,1.5),q),fc,fp)
 def sunrise(S,t):
     p=step(t); u=prog(p,14.,16.); 
     if p<14: return
@@ -77,53 +95,121 @@ def snail(S,t):
     if 7.125<=p<8.4: pose=padd(pose,dict(eyeL=keys(p,[(7.125,34),(7.25,-6),(7.375,12),(7.5,5)],lambda u:u)))
     if p>14.4: pose=padd(pose,dict(neck=-24,head=-22,eyeL=-34,eyeR=-30))
     pose=padd(pose,dm.snail_hide(k)) if k>0 else pose; face=pick(p,[(0,'calm'),(5.125,'shock'),(5.375,'blink'),(5.625,'calm'),(5.875,'happy'),(6.875,'blink'),(7.125,'us'),(7.625,'blink'),(7.75,'us'),(8.5,'happy'),(14.4,'shock')])
-    S.M_snail=S.snail.draw(JX+21,y,212,t=t,pose=pose,face=face,flip=True,rot=-90,z=240,seed=1,**FX(t,.95,shadow=.4,shadow_blur=12,shadow_off=(6,7)))
+    S.eyetop=(-690,-232); S.M_snail=S.snail.draw(JX+21,y,212,t=t,pose=pose,face=face,flip=True,rot=-90,z=240,seed=1,**FX(t,.95,shadow=.4,shadow_blur=12,shadow_off=(6,7)))
+
+def ease_(p,K): return keys(p,K,lambda u:u)
+#          x    y   h    first pose, hand (part,px,py), arm keys by pose of a throw: take, show, wind up, wind up, let go, follow
+CREW=[('vil_overseer',-394,-34,292,5.0,('foreL',318,62),[dict(armL=30,foreL=20),dict(armL=-38,foreL=-20),dict(armL=-132,foreL=-34,torso=-9,head=-6),dict(armL=-40,foreL=-8,torso=9,head=4),dict(armL=6,foreL=14,torso=13,head=8),dict(armL=24,foreL=22,torso=4)]),
+      ('sol_green',-342,-20,282,5.25,('armR',165,560),[dict(armR=-10),dict(armR=-78),dict(armR=-176,torso=-8,head=-6),dict(armR=-104,torso=8,head=4),dict(armR=-48,torso=12,head=6),dict(armR=-14,torso=3)]),
+      ('vil_yellow',-462,-34,292,4.875,('foreL',382,186),[dict(armL=40,foreL=30),dict(armL=-22,foreL=-42),dict(armL=-88,foreL=-66,torso=-10,head=-7),dict(armL=-42,foreL=-22,torso=9,head=4),dict(armL=6,foreL=8,torso=13,head=8),dict(armL=30,foreL=24,torso=4)]),
+      ('sol_red',-510,-34,280,5.125,('foreL',74,288),[dict(armL=8,foreL=0),dict(armL=-40,foreL=-66),dict(armL=-112,foreL=-70,torso=-7,head=-5),dict(armL=-58,foreL=-66,torso=8,head=4),dict(armL=-20,foreL=-50,torso=11,head=6),dict(armL=4,foreL=-10,torso=3)])]
+NTH=(2,2,2,3)     # how many handfuls each of them throws
+HAT0=6.375      # pose at which the hats come off
+HATS={0:('hat_grey',62,0),1:('hat_straw',104,0),2:('hat_mauve',64,0)}
+def crew_pose(i,p):
+    """(pose, thing in the hand: None | 'flower' | 'hat', number of the throw)"""
+    n_,x,y,h,t0,hand,K=CREW[i]; h0=HAT0+.125*(i%2)
+    if i in HATS and p>=h0-.125:
+        j=int((p-h0)*8+1e-6) if p>=h0 else -1
+        if j<0: return dict(K[2],torso=0,head=4),None,9       # the hand goes up to the hat
+        if j==0: return dict(K[1],torso=-2),'hat',9
+        if j==1: return K[2],'hat',9
+        if j<=3: return K[j+1],None,9
+        if j<9: return K[5],None,9
+        return dict(K[5],torso=5,head=7),None,9
+    a=p-t0
+    n=.75*NTH[i]
+    if a<0 or a>=n: return (dict(K[1],torso=2) if -.25<=a<0 else dict(K[5])),('flower' if -.25<=a<0 else None),0
+    c=int(a/.75); j=int((a-c*.75)*8+1e-6); m=(2,3,4,5,0,1)[j]
+    if m<2 and (c+1)*.75>=n: return K[5],None,c
+    return K[m],('flower' if m in(1,2) else None),c+(1 if m in(0,1) else 0)
+def crew_solve(S,i,p):
+    n_,x,y,h,t0,hand,K=CREW[i]; P_=getattr(S,n_); q,_,_=crew_pose(i,p); M=P_.solve(x,y,h,pose=q,flip=True,seed=20+i,t=p); return P_.point(M,*hand)
+def release(S,i,c):
+    """when and from where flower number c of person i leaves the hand"""
+    t0=CREW[i][4]+.75*c+.125; return t0,crew_solve(S,i,t0)
+def bunch(i,c): return [FLOW[(i*2+c+j*3)%len(FLOW)] for j in(0,1)]
 def knights(S,t):
-    p=step(t); y=-106; z=262
-    for i,(P_,x,h) in enumerate(((S.vil_overseer,-402,172),(S.sol_green,-356,174),(S.vil_yellow,-452,172),(S.sol_red,-494,174))):
-        a=(p*1.45+i*.29)%1 if 4.875<p<7.4 else -1; up=(-52*smooth(a/.45) if a<.45 else lerp(-52,38,smooth((a-.45)/.2)) if a<.65 else 38*(1-smooth((a-.65)/.35))) if a>=0 else 0; turn=p>14.4+.125*i
-        face='shock' if (p<5.1 or 7.1<p<8.6 or turn) else 'angry' if p<7.1 else 'scared'; po=add(vm.TREMBLE(P_,p) if p<14 else {},dict(armL=up,armR=up*.7,torso=-up*.12)); j=-9*sin(pi*clamp(a)) if a>=0 else 0
-        hi=('hat',) if i in(0,2) and p>6.5+.125*i else (); P_.draw(x,y+j+2*sin(p*9+i),h,t=t,pose=po,face=face,flip=not turn,hide=hi,z=z,seed=20+i,**FX(t,.95,shadow=.25,shadow_blur=6,shadow_off=(3,4)))
+    p=step(t); z=262; S.held=[]
+    for i in(1,3,0,2):
+        n_,x,y,h,t0,hand,K=CREW[i]; P_=getattr(S,n_); turn=p>14.4+.125*i; q,has,c=crew_pose(i,p); idle=p<4.5 or p>8.25; hatoff=i in(0,2) and p>=HAT0+.125*(i%2)
+        face='shock' if (p<4.875 or 7.1<p<8.6 or turn) else 'angry' if p<7.1 else 'scared'
+        if turn: q=dict(head=-8,torso=-3)
+        hi=('hips','legL','legR','shinL','shinR')+(('hat',) if hatoff else ())+(('spear',) if i==1 else ()); M=P_.draw(x,y+2*sin(p*9+i)*(p<8.4),h,t=t,pose=q if not idle else add(q if turn else {},vm.TREMBLE(P_,p) if p<4.875 else {}),face=face,flip=not turn,hide=hi,z=z,seed=20+i,**FX(t,.95,shadow=.25,shadow_blur=6,shadow_off=(3,4)))
+        if has and not idle and p>=4.5: S.held.append((i,has,c,P_.point(M,*hand)))
 def missiles(S,t):
-    """flowers, then hats, thrown at the snail; three flowers stay on it"""
-    p=step(t); r=np.random.RandomState(7); d=dusk(t); rows=[]
-    for i in range(20):
-        t0=4.875+i*.1+(i%3)*.05; tx,ty=-600+r.uniform(-95,25),r.uniform(-150,70); x0=(-500,-446,-388,-336)[i%4]; u=(p-t0)/.5; L=r.uniform(34,50); sp=r.uniform(-420,420); fx=r.uniform(20,110)
-        if u<0: continue
-        if u<1: x,y=lerp(x0,tx,u),lerp(-250,ty,u*u)-70*sin(pi*u)
-        else: v=p-t0-.5; x,y=tx-fx*min(v,.9),ty-90*v+560*v*v; gy=236+(i*37%30); y=min(y,gy)
-        rows.append((FLOW[i%len(FLOW)],x,y,-90+sp*min(u,1.6),L))
-    if rows and p>=4.8:
+    """flowers, then hats. Everything is seen in a hand first and leaves from that hand; three flowers stay on the snail"""
+    p=step(t); r=np.random.RandomState(7); d=dusk(t); rows=[]; W=[]
+    if p<4.5: return
+    sh=dict(z=235,**FX(t,.95,shadow=.3,shadow_blur=6,shadow_off=(3,4)))
+    for i,has,c,(hx,hy) in getattr(S,'held',[]):
+        if has=='flower': b=bunch(i,c); rows+=[(b[0],hx-7,hy-12,-24,54),(b[1],hx+9,hy-10,22,50)]
+        else: n_,w,_=HATS[i]; S.sprite(K+n_+'.png',hx-4,hy-6,w=w,rot=-24,**sh)
+    for i in range(4):
+        for c in range(NTH[i]):
+            t0,(x0,y0)=release(S,i,c)
+            for j,nm in enumerate(bunch(i,c)):
+                tx,ty=-600+r.uniform(-85,20),r.uniform(-140,70); L=52-2*j; sp=r.uniform(-420,-160); fx=r.uniform(20,100); u=(p-t0)/.5
+                if u<0: continue
+                if u<1: x,y=lerp(x0,tx,u),lerp(y0-8*j,ty,u*u)-56*sin(pi*u)
+                else: v=p-t0-.5; x,y=tx-fx*min(v,.9),ty-90*v+560*v*v; gy=236+((i*7+c*3+j*5)*37%30); y=min(y,gy)
+                rows.append((nm,x,y,(-24 if j==0 else 22)+sp*min(u,1.6),L))
+    if rows:
         if p>5.4 and hasattr(S,'M_snail'):
             for i,(pt,a,b,an) in enumerate((('shell',180,60,-150),('neck',150,120,-120),('shell',420,120,-60))):
                 if p>5.4+.25*i: q=S.snail.point(S.M_snail,pt,a,b); rows.append((FLOW[(i*2+1)%6],q[0],q[1],an+6*sin(p*4+i),46))
         leaves(S,rows,z=235,shadow=.3,off=(3,5),blur=5,glint=.2,tint=tuple(lerp(1,v,d) for v in(.10,.04,.06)))
-    for i,(h,t0,tx,ty,w) in enumerate((('hat_mauve',6.5,-655,-60,58),('hat_grey',6.625,-690,60,58),('hat_straw',6.625,-690,-250,96))):
-        u=(p-t0)/.5
-        if u<0: continue
-        if u<1: x,y=lerp(-446+58*(i==1),tx,u),lerp(-262,ty,u*u if i<2 else u)-(70 if i<2 else 80)*sin(pi*u); ro=460*u if i<2 else 375*u-15
-        elif i==2: continue
-        else: v=p-t0-.5; x,y=tx-60*min(v,.7),min(240+8*i,ty-80*v+560*v*v); ro=460+70*min(v,1)
-        S.sprite(K+h+'.png',x,y,w=w,rot=ro,z=235,**FX(t,.95,shadow=.3,shadow_blur=6,shadow_off=(3,4)))
-    if p>=7.125: x,y=S.snail.point(S.M_snail,'eyeL',20,20); S.sprite(K+'hat_straw.png',x,y+3,w=96,rot=-5+4*sin(p*5),anchor=(.5,.74),z=235,**FX(t,.95,shadow=.35,shadow_blur=6,shadow_off=(3,4)))   # the straw hat stays on
+    for i,(tx,ty) in((2,(-655,-60)),(0,(-690,60)),(1,(-690,-250))):
+        t0=HAT0+.125*(i%2)+.25; h,w,_=HATS[i]; u=(p-t0)/.5
+        if u<0 or (i==1 and p>=7.125): continue
+        x0,y0=crew_solve(S,i,t0)
+        if i==1: tx,ty=S.eyetop
+        if u<1: x,y=lerp(x0,tx,u),lerp(y0,ty,u*u if i!=1 else u)-(60 if i!=1 else 74)*sin(pi*u); ro=-24+(460*u if i!=1 else 379*u)
+        else: v=p-t0-.5; x,y=tx-60*min(v,.7),min(240+8*i,ty-80*v+560*v*v); ro=436+70*min(v,1)
+        S.sprite(K+h+'.png',x,y,w=w,rot=ro,**sh)
+    if p>=7.125: x,y=S.snail.point(S.M_snail,'eyeL',20,20); S.sprite(K+'hat_straw.png',x,y+3,w=104,rot=-5+4*sin(p*5),anchor=(.5,.74),z=235,**FX(t,.95,shadow=.35,shadow_blur=6,shadow_off=(3,4)))   # the straw hat stays on
 # ------------------------------------------------ gag 1: the hunt goes home
 def march(p): return keys(p,[(0,-1160),(4.6,-560),(5.4,-500),(5.75,-490)],lambda u:u)
 BODY=('body','head','earL','earR','legR','legL','tail','eye','spear')
+BLAST=(1.875,3.0)       # the horn rabbit walks backwards and blows into the face of the first carrier
+def turnk(p,a):
+    """paper figure turning round at time a: thin for one pose"""
+    return .35 if a<=p<a+.125 else 1.
 def hunt(S,t):
-    p=step(t); x=march(p); mv=p<5.75; g=402; z=gz(g); h=262; f=FX(t,1.,shadow=.42,shadow_blur=10,shadow_off=(5,8)); fa={**f,'shadow':.2}; late=p>14.5
-    w=lambda q:dm.beast_walk(p+q,1.25) if mv else dict(head=2*sin(p*2+q*9),earL=5*sin(p*3+q*5)); bob=-7*abs(sin(2*pi*p*1.25)) if mv else 0; py=g-192; sw=4.*sin(2*pi*(p-.18)*1.25) if mv else 1.4*sin(p*2)
-    for dx,w_ in((-385,90),(-190,95),(195,95),(365,95),(0,280)): contact(S,x+dx,g+2,w_,16,.42 if dx else .24,z=z)
-    fr=pick(p,[(0,'calm'),(2.5,'front'),(3.,'front_blink'),(3.125,'front'),(3.75,'front_happy'),(4.25,'calm'),(9,'front'),(10,'calm'),(14.375,'front_shock'),(14.75,'calm')])
-    S.rabbit_spear.draw(x-385,g-3,h*.95,t=t,pose=w(.3),face='angry' if p<14.4 else 'shock',z=z,seed=5,**f)
-    cr=((S.rabbit_spear,195,w(.0),'smug' if p<14.4 else 'shock',6),(S.rabbit,-190,w(.4),fr,3))
-    for P_,dx,po,fc,sd in cr: P_.draw(x+dx,g,h,t=t,pose=po,face=fc,hide=('spear',),z=z,seed=sd,**f)
-    # the hunter: hands and feet over the pole, belly up
-    k=sin(p*13)*(1 if 1.5<p<2.6 or 3.2<p<4.2 else .15); pose=dict(armL=82+3*k,armR=-92+3*k,foreR=-8,legL=-68-4*k,shinL=-10,legR=-74+4*k,shinR=-12,head=16+9*sin(p*3.1)+5*k,torso=6)
-    hf=pick(p,[(0,'scared'),(2.,'shock'),(2.6,'scared'),(3.25,'sad'),(3.5,'blink'),(3.625,'sad'),(4.25,'scared'),(14.4,'shock')]); q=S.vil_pointer; M=q.draw(x+168,py+bob+158,400,t=t,pose=pose,face=hf,rot=-90+sw,z=z,seed=8,**f)
-    S.sprite(C+'pole.png',x+4,py+bob,w=540,rot=.8*sin(p*5),z=z,**FX(t,1.,shadow=.4,shadow_blur=8,shadow_off=(4,8)))
-    for pt,pr in(('foreR',(60,190)),('shinR',(70,190))): a=q.point(M,pt,*pr); S.sprite(C+'rope.png',a[0],py+bob,h=42,z=z,**f)
-    for P_,dx,po,fc,sd in cr: P_.draw(x+dx,g,h,t=t,pose=po,face=fc,hide=BODY,z=z,seed=sd,**fa)
-    S.rabbit_horn.draw(x+372,g+4,h*1.02,t=t,pose=add(w(.2),dm.play(p,'rabbit_horn') if p<14.4 else {}),face='happy' if p<14.4 else 'shock',z=z,seed=4,**f)
+    """four rabbits, four tempers. The horn turns round and blows into the first carrier's face; he loses his step and the pole shakes; the one behind looks at us; the last one discovers the Marotte"""
+    p=step(t); x=march(p); mv=p<5.75; g=402; z=gz(g); h=262; f=FX(t,1.,shadow=.42,shadow_blur=10,shadow_off=(5,8)); fa={**f,'shadow':.2}; late=p>14.4
+    def w(q,rate,amp=1.): return dm.beast_walk(p+q,rate,amp) if mv else dict(head=2*sin(p*2+q*9),earL=5*sin(p*3+q*5),root=(0,0,0))
+    bl=BLAST[0]<=p<BLAST[1]; hit=2.<=p<3.; n=int(p*8+1e-6); py0=g-190; bob=-7*abs(sin(2*pi*p*1.25)) if mv else 0
+    dip=((14,-6,16,4,12,-4,8,0)[int((p-2.)*8+1e-6)] if hit else 0); py=py0+bob; sw=4.*sin(2*pi*(p-.18)*1.25) if mv else 1.4*sin(p*2); sw+=(9*sin(p*19) if hit else 0); roll=dip*.32+.8*sin(p*5)
+    for dx,w_ in((-385,90),(-205,95),(228,95),(392,90),(10,250)): contact(S,x+dx,g+2,w_,16,.42 if dx!=10 else .22,z=z)
+    # the last one, with the spear: gloomy, ears down; a stick with a face hops past him; he stops dead, ears up, looks at it, then at us
+    lk=3.625<=p<4.625; m=int((p-3.625)*8+1e-6); q=add(w(.3,1.0,.9),dict(head=7,earL=-26,earR=-20,spear=6)) if not lk else dict(root=((-7,-9,-6,-6,-4,-2,-2,0)[m],0,(-14,-6,0,0,0,0,0,0)[m]),head=(-10,-4,10,13,12,2,0,3)[m],earL=(40,56,52,54,50,48,30,0)[m],earR=(34,50,46,50,44,42,24,0)[m],spear=(-10,-8,-4,-4,-2,0,2,4)[m],legL=5,legR=-6)
+    S.rabbit_spear.draw(x-385,g-3,h*.93,t=t,pose=q,face=pick(p,[(0,'angry'),(3.625,'shock'),(4.25,'us'),(4.5,'blink'),(4.625,'angry'),(14.4,'shock')]),z=z,seed=5,**f)
+    # carriers: in front a proud one with upright ears, behind a tired one with one ear down
+    e=8*sin(p*31); pa=add(w(.0,1.5,1.25),dict(head=-6,earL=52,earR=44)) if not hit else dict(root=(-9 if n%2 else -5,0,0),head=-15+(4 if n%2 else 0),earL=-20+e,earR=-14-e,legL=20*(1 if n%4<2 else -1),legR=-18*(1 if n%4<2 else -1),armR=3)
+    if 3.<=p<3.375: pa=dict(root=(3,0,0),head=8,earL=10,earR=4,legL=4,legR=-4)
+    fr=pick(p,[(0,'calm'),(3.,'front'),(3.375,'front_blink'),(3.5,'front'),(3.75,'front_happy'),(4.25,'calm'),(9,'front'),(10,'calm'),(14.375,'front_shock'),(14.75,'calm')]); fw=pick(p,[(0,'smug'),(2.,'shock'),(2.25,'blink'),(2.5,'shock'),(2.625,'blink'),(2.875,'shock'),(3.,'angry'),(3.75,'smug'),(14.4,'shock')])
+    pb=add(w(.4,1.25,.8),dict(head=5 if fr=='calm' else 0,earL=0 if fr!='calm' else 30,earR=0 if fr!='calm' else -34))
+    cr=((S.rabbit_spear,228,pa,fw,6,h*1.04),(S.rabbit,-205,pb,fr,3,h*.98))
+    for P_,dx,po,fc,sd,hh_ in cr: P_.draw(x+dx,g,hh_,t=t,pose=po,face=fc,hide=('spear',),z=z,seed=sd,**f)
+    # the hunter hangs by hands and feet, his seat the lowest point; the feet come out of the hem of his coat
+    k=sin(p*13)*(1 if 1.75<p<3.1 or 3.6<p<4.4 else .15); A=HUNT; pose={**{n_:v for n_,v in A['pose'].items()}}; pose=add(pose,dict(armL=3*k,armR=3*k,legL=-3*k,legR=3*k,head=7*sin(p*3.1)+5*k,torso=2*k))
+    hf=pick(p,[(0,'scared'),(2.,'shock'),(3.,'scared'),(3.625,'sad'),(3.75,'blink'),(3.875,'sad'),(4.25,'scared'),(14.4,'shock')]); q=S.vil_pointer; M=q.draw(x+A['x'],py+A['y']+dip*.4,A['h'],t=t,pose=pose,face=hf,rot=A['rot']+sw*.6,z=z,seed=8,**f)
+    S.sprite(C+'pole.png',x+8,py+dip*.3,w=580,rot=roll,z=z,**FX(t,1.,shadow=.4,shadow_blur=8,shadow_off=(4,8)))
+    for pt,pr in A['ties']: a=q.point(M,pt,*pr); S.sprite(C+'rope.png',a[0],py+dip*.3+(a[0]-x-8)*math.tan(math.radians(roll)),h=44,rot=roll,z=z,**f)
+    for P_,dx,po,fc,sd,hh_ in cr: P_.draw(x+dx,g,hh_,t=t,pose=po,face=fc,hide=BODY,z=z,seed=sd,**fa)
+    # the horn: small and fat, blows with the whole body
+    b=(n%4)<2; po=add(w(.2,1.6,1.2),dm.play(p,'rabbit_horn') if not late else dict(horn=62,head=-8,armR=16)); po['root']=(po.get('root',(0,0,0))[0]+(-7 if bl and b else 3 if bl else 0),0,po.get('root',(0,0,0))[2] if mv else 0,turnk(p,BLAST[0])*turnk(p,BLAST[1])*1.08,1.04 if bl and b else 1.)
+    if bl: po=add(po,dict(earL=26 if b else -10,earR=20 if b else -12,horn=0)); po['horn']=(0,0,0,1.06,1.16) if b else (0,0,0,1.,1.)
+    hx,hy=x+(392 if not bl else 408),g+4; S.rabbit_horn.draw(hx,hy,h*.92,t=t,pose=po,face='happy' if not late else 'shock',flip=bl,z=z,seed=4,**f)
+    if bl and b and 2.<=p: blast(S,hx-168,hy-216,z)
+HUNT=dict(x=152,y=-12,h=345,rot=-128,pose=dict(torso=58,head=-14,armL=84,armR=-150,foreR=-4,legL=-6,shinL=-4,legR=4,shinR=0),ties=(('foreR',(60,190)),('shinR',(70,190))))
+def blast(S,x,y,z):
+    """three short ink strokes in front of the horn, as a penman would draw a noise"""
+    def f(c):
+        g=skia.Paint(AntiAlias=True,StrokeCap=skia.Paint.kRound_Cap,StrokeWidth=4.4,Color=0xFF2A1612)
+        for a in(-34,0,34): r=math.radians(180+a); c.drawLine(44+16*cos(r),16*sin(r),44+(46 if a else 56)*cos(r),(46 if a else 56)*sin(r),g)
+    S.draw2d(f,key='blast',w=140,h=120,x=x,y=y,z=z)
 # ------------------------------------------------ gag 3: the sitting
 def flipx(p,ts):
     """1 .. 0 .. 1 squash while the panel turns on its easel"""
@@ -167,31 +253,63 @@ def sitter(S,t,p,g,z,f):
 # ------------------------------------------------ gag 4: the windows
 ZT,ZM,ZC=330,900,260
 EYES=[(405,-174,40,0,ZT,12.375),(455,-174,40,0,ZT,12.375),(296,-48,44,0,ZT,12.5),(372,-54,44,0,ZT,12.5),(213,22,32,0,ZM,12.625),(251,20,32,0,ZM,12.625),(-72,12,44,0,ZM,12.75),(-138,12,44,0,ZM,12.75),(-352,-80,40,0,ZC,12.875),(-422,-78,52,0,ZC,12.875),(-495,-80,46,0,ZC,13.),(-861,-452,54,0,ZC,13.125),
- (880,-128,42,0,ZT,12.625),(611,-236,44,0,ZT,12.75),(702,-248,50,0,ZT,12.875),(761,-250,50,0,ZT,12.875),(814,-250,40,0,ZT,13.),(751,-146,58,0,ZT,13.25)]
+ (880,-128,42,0,ZT,12.625),(611,-236,44,0,ZT,12.75),(702,-248,50,0,ZT,12.875),(761,-250,50,0,ZT,12.875),(814,-250,40,0,ZT,13.),(751,-146,58,0,ZT,13.125)]
 def eyes(S,t):
     p=step(t); fx_,fy_,_=keys(t,FOC); d=dusk(t)
     for i,(x,y,w,ro,z,t0) in enumerate(EYES):
-        a=p-t0; last=i==len(EYES)-1; again=14.875+(i*7%18)*.035<=p<16.375; f=FX(t,.95); 
+        a=p-t0; again=14.875+(i*7%18)*.035<=p<16.375; f=FX(t,.95); 
         if again: f=dict(emit=.55*d,bright=1-.1*d,tint=(1,lerp(1,.62,d),lerp(1,.30,d)))
         S.points([[x,y]],[[w*1.25,w*.95]],(.05,.02,.03,.8*(1-d)),z=z)
-        if a<0 or again or (last and .5<=a<1.):
+        if a<0 or again:
             tx,ty=(0,-60) if again else (fx_,fy_); dx,dy=tx-x,ty-y; n=math.hypot(dx,dy)+1e-6; m=min(1,n/260); lx,ly=dx/n*m,dy/n*m
-            if last and .5<=a<1.: lx,ly=(-1,0) if a<.75 else (1,0)
             wd=1.14 if (9.1<p<9.6 or -.25<a<0 or 14.8<p<15.6) else 1.
             if (p*8+i*13)%37<1 and not again: S.sprite(C+'eye_shut.png',x,y,w=w,rot=ro,z=z,**f); continue
             S.sprite(C+'eye_white.png',x,y,w=w*wd,rot=ro,z=z,**f); S.sprite(C+'eye_pup.png',x+lx*w*.13,y+ly*w*.055,w=w*wd,rot=ro,z=z,glint=.5,**f); S.sprite(C+'eye_lid.png',x,y-w*.02*(wd>1),w=w*wd,rot=ro,z=z,**f)
         else: n=0<=a<.125; S.sprite(C+'eye_shut.png',x,y,w=w*(1.28 if n else 1.),rot=ro,sy=.8 if n else 1.,z=z,**f)
 # ------------------------------------------------ the Marotte
-HOPS=[(2.625,-1290),(3.125,-1190),(3.625,-1095),(4.125,-1000),(4.625,-900),(11.0,-620),(11.5,-520),(12.,-400),(12.375,-285),(12.75,-160),(13.125,-20),(14.125,-20),(14.5,80),(17.5,80)]
+HOPS=[(2.625,-1290),(3.125,-1190),(3.625,-1095),(4.125,-1000),(4.625,-900)]            # behind the hunt, on the clock of the gags
+WIDE=[(10.5,-540,508),(10.875,-390,508),(11.25,-240,508),(11.625,-80,508),(12.0,62,508),(15.25,62,508),(15.625,54,440),(16.0,44,378),(16.375,34,324),(99,34,324)]   # in the wide shot, on the scene's own clock: she comes, stands, and sets off into the picture towards the tower
 def marotte(S,t):
-    """hops after them, stops, looks for the Fool up on the far tower, hops on, and is stopped by the sun"""
-    p=step(t)
+    """The Marotte hops after the hunt. In the wide shot the violet light flares; she stops, turns, sees him on his tower; after the insert she sets off towards him, the only one who does not turn to the sun and keeps some of her red in the dark"""
+    p=step(t); R=S.R_; q=step(R); H=300
     if p<2.625: return
-    x=HOPS[-1][1]; j=0; sq=1.
-    for (a,xa),(b,xb) in zip(HOPS,HOPS[1:]):
-        if a<=p<b: u=min(1,(p-a)/.3); mv=xb!=xa; x=lerp(xa,xb,smooth(u)) if mv else xa; j=sin(pi*u) if mv else 0; sq=.86 if (mv and 1<=(p-a)/.3<1.5) or (not mv and p-a<.12) else 1.; break
-    look=13.25<=p<14.125; end=p>=14.75; face=pick(p,[(0,'worry'),(12,'worry'),(13.25,'wonder'),(13.625,'sad'),(14.125,'worry'),(14.75,'shock'),(15.5,'wonder')]); g=508; z=gz(g); lean=-15 if look else -9 if end else 9*(j-.3) if j else 0
-    contact(S,x,g+2,74*(1-.4*j),15,.5,z=z); S.mar.draw(x,g-62*j,272,t=t,squash=sq,face=face,flip=look,pose=dict(root=(lean,0,0),head=lean*.9,crest=-14*j+6,earL=16*j-5-(8 if look else 0),earR=-16*j+5,thread=12*sin(p*7)),z=z,seed=9,**FX(t,1.,shadow=.42,shadow_blur=9,shadow_off=(5,8)))
+    j=0; sq=1.; wide=q>=10.5; g=508; p_=q if wide else p; L=WIDE if wide else [(a,b,508) for a,b in HOPS]+[(5.1,-800,508),(99,-800,508)]; x,g=L[-1][1:]
+    for (a,xa,ya),(b,xb,yb) in zip(L,L[1:]):
+        if a<=p_<b: u=min(1,(p_-a)/.3) if b<99 else 1; mv=xb!=xa; x=lerp(xa,xb,smooth(u)) if mv else xa; g=lerp(ya,yb,smooth(u)) if mv else ya; j=sin(pi*u) if mv else 0; sq=.86 if (mv and 1<=(p_-a)/.3<1.5) or (not mv and p_-a<.12) else 1.; break
+    H*=lerp(1,.60,clamp((508-g)/186)); z=gz(g); lean=9*(j-.3) if j else 0; flip=False; face='worry'; ear=0; up=0; th=1.
+    if wide and q>=12.0:      # away from the hunt: what was that light?
+        face=pick(q,[(12.,'worry'),(12.125,'us'),(12.25,'blink'),(12.375,'shock'),(12.5,'wonder'),(CUT1,'sad'),(15.,'happy'),(15.125,'delight')]); flip=q>=12.375; th=.45 if 12.25<=q<12.375 else 1.
+        if 12.375<=q<CUT0: ear=26; lean=(4,-7,-15,-17,-17,-16,-17)[min(6,int((q-12.375)*8+1e-6))]; up=(10,0,0,0,0,0,0)[min(6,int((q-12.375)*8+1e-6))]
+        elif CUT1<=q<15.25: i=int((q-CUT1)*8+1e-6); lean=(-14,8,-10)[min(2,i)]; up=(0,0,16)[min(2,i)]; ear=(10,-14,24)[min(2,i)]; sq=(1.,.88,1.04)[min(2,i)]
+        elif q>=15.25: lean+=5
+    k=H/300.; f=FX(t,1.,shadow=.42,shadow_blur=9,shadow_off=(5,8)); d=dusk(t); f.update(flat=d*.42,flatcol=(.16,.02,.03),tint=(1.,1-.50*d,1-.55*d)); contact(S,x,g+2,80*k*(1-.4*j),16*k,.5,z=z); S.mar.draw(x,g-(66*j+up)*k,H,t=t,squash=sq,face=face,flip=flip,pose=dict(root=(lean,0,0,th,1),head=lean*.7,crest=-14*j+6-ear*.5,earL=16*j-5-ear*.4,earR=-16*j+5+ear*.4,thread=12*sin(p*7)),z=z,seed=9,**f)
+# ------------------------------------------------ the insert: he wants to be seen
+W_=(-130,-5,-89,100)      # the Compass held up high: upper arm, forearm, Compass, the other arm
+def insert(S,R):
+    """13.25-14.875. The Fool on his tower, crown on, Compass held up high: look at me! The last house with open eyes looks at him, and shuts them. His face drops."""
+    u=R-CUT0; p=step(R); v=step(u); S.camera(8*smooth(u/1.6),0,0,1.+.035*smooth(u/1.6)); S.post.update(vig=.36,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02); cpu=getattr(S,'cpu',0); tx,ty,k=-300,262,.92
+    S.sprite(P+'sky_day.png',120,-110,w=2700,z=2600)
+    if not cpu:
+        if S.w10 is None: S.w10=_mod('s11_w10','scenes/s10/world.py')
+        with S.group(keep=True) as g: S.w10.rift(S,-800,-330,520,side=1.)
+        S.w10.tear(S,-800,-330,300,R,.85,5,g)
+    S.sprite('assets/plates/s02/far3.png',60,130,w=2500,anchor=(.5,0),z=1800,flat=.22,flatcol=(.62,.76,.88)); S.sprite(P+'middle.png',420,640,w=1300,anchor=(.5,1),z=900,flat=.22,flatcol=(.50,.62,.76))
+    S.sprite(C+'bushB.png',-70,335,w=190,anchor=(.5,1),z=900,flat=.25,flatcol=(.50,.62,.76))
+    # the house
+    hx,hy,hk=195,-300,1.42; f=dict(shadow=.4,shadow_blur=22,shadow_off=(10,12)); S.sprite(C+'pcity.png',hx,hy,scale=hk,anchor=(0,0),tint=(1.0,.97,.92),sat=1.2,contrast=1.1,z=60,**f)
+    for i,(ex,ey,w,ts) in enumerate(((234,252,126,.625),(330,252,126,.75))):
+        X,Y=hx+ex*hk,hy+ey*hk; S.points([[X,Y]],[[w*1.25,w*.95]],(.05,.02,.03,.85),z=60)
+        if v<ts:
+            wd=1.1 if v>=ts-.25 else 1.; S.sprite(C+'eye_white.png',X,Y,w=w*wd,z=60); lx,ly=(-.9,.05) if v<.375 else (-.55,-.6); S.sprite(C+'eye_pup.png',X+lx*w*.15,Y+ly*w*.07,w=w*wd,z=60,glint=.5); S.sprite(C+'eye_lid.png',X,Y+(w*.07 if v>=ts-.125 else 0),w=w*wd,z=60)
+        else: n=v<ts+.125; S.sprite(C+'eye_shut.png',X,Y,w=w*(1.26 if n else 1.),sy=.8 if n else 1.,z=60)
+    S.sprite(C+'bushB.png',290,680,w=420,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3); S.sprite(C+'bushA.png',900,740,w=520,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3)
+    # him
+    if v<.875: n=int(v*8+1e-6); w=(0,16,-6,16,-4,6,2)[n]; ps=dict(root=(3 if n%2 else 0,0,-10 if n in(1,3) else 0),torso=2,head=-6 if n<5 else -2,armR=W_[0]+w,foreR=W_[1]+w*.8,h_compass=W_[2]-w,armL=W_[3]-w,foreL=16,crest=-8); fc='delight' if n<5 else 'happy' if n<6 else 'blank'
+    if .75<=v<.875: ps.update(head=0,torso=0); fc='shock'
+    if v>=.875: n=int((v-.875)*8+1e-6); a=(.45,.9,1.06,1.,1.,1.)[min(n,5)]; ps=dict(root=(2*a,0,0),torso=5*a,head=13*a,crest=24*a,armR=lerp(W_[0],-14,a),foreR=lerp(W_[1],-12,a),h_compass=lerp(W_[2],64,a),armL=lerp(W_[3],9,a),foreL=lerp(16,4,a)); fc='worry' if n<1 else 'sad'
+    ll=dict(shadow=.4,shadow_blur=11,shadow_off=(6,10),rim=.35)
+    ftower(S,R,tx,ty,k,0,dict(shadow=.42,shadow_blur=20,shadow_off=(14,18)),ll,add(dangle(R,1.2 if v<.875 else .4,1.5),ps),fc,True,hf=1.16,back='tower_back',front='tower_front',d='assets/cut/s10/',parts_fx=dict(crown=dict(glint=.5)),swap={'eyes':'down'} if v>=1.25 else None)
+    S.sprite('assets/plates/s02/near_branch.png',1000+4*sin(R*.7),-726,w=560,anchor=(.05,0),flip=True,rot=-3,screen=True,sharp=1.6,flat=.40,flatcol=(.03,.025,.035))
 # ------------------------------------------------ birds put up by the sun
 def _bird(up):
     def f(c):
@@ -210,9 +328,17 @@ def near(S,t):
     if 7.9<t<8.75: S.sprite('assets/plates/s02/fg_tree.png',40,640,h=1500,anchor=(.148,1),z=-480,sharp=2.2,flat=.5,flatcol=(.03,.03,.03))      # the pan passes behind a near tree
     u=ramp(t,11.9,13.2)
     if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-734-130*(1-u),w=640,anchor=(.05,0),flip=True,rot=-3+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
-def shell(S,t):
-    if t>2.4: return
-    u=prog(t,.30,1.95); e=u*u*(3-2*u)*.5+.5*u**1.6; dm.shell_fill(S,3600,x=-3150*e,y=26*sin(e*9)*e,rot=-7*e,screen=True,shadow=.55 if t>.2 else 0,shadow_blur=40,shadow_off=(34,20))
+VSH=1400.      # the contract with s10: the spiral centre slides left in a straight line, x=-VSH*t, and never stops
+def shell(S,R):
+    if VSH*R<3300: dm.shell_fill(S,3600,x=-VSH*R,screen=True,shadow=.55 if R>.01 else 0,shadow_blur=40,shadow_off=(34,20))
 def draw(S,t):
-    S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(t,.4,1.6); d=dusk(t); S.post.update(vig=.34*v,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
-    back(S,t); birds(S,t); middle(S,t); castle(S,t); town(S,t); eyes(S,t); ground(S,t); missiles(S,t); sitting(S,t); hunt(S,t); near(S,t); marotte(S,t); spot(S,t); shell(S,t)
+    S.R_=R=t
+    if CUT0<=R<CUT1: insert(S,R); return
+    t=TT(R); S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(R,.05,1.2); d=dusk(t); S.post.update(vig=.34*v,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+    back(S,t); birds(S,t); middle(S,t); castle(S,t); town(S,t); eyes(S,t); ground(S,t); missiles(S,t)
+    far=wide_far(R)
+    if far: marotte(S,t)
+    sitting(S,t); hunt(S,t); near(S,t)
+    if not far: marotte(S,t)
+    spot(S,t); shell(S,R)
+def wide_far(R): return R>=15.75      # she is behind the others now

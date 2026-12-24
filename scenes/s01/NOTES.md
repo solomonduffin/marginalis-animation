@@ -1,6 +1,6 @@
 # s01 THE BOOK OPENS (8.5 s)
 
-Files: `book3d.py` (the whole Blender set, used by s01 and s19), `path.py` (all motion of both scenes as plain functions of time), `book2d.py` (lays the painted page into the 3D frame; light, gold, dust, grade), `scene.py`, `prep.py` (textures from the scans), `pages.py` (paints the kit page to a picture), `turns.py` (my own turn-taking in the GPU queue).
+Files: `book3d.py` (the whole Blender set, used by s01 and s19), `path.py` (all motion of both scenes as plain functions of time), `book2d.py` (lays the painted page into the 3D frame; light, gold, dust, grade), `scene.py`, `prep.py` and `ornament.py` (textures from the scans; the second one takes the letters off the brass), `pages.py` (paints the kit page to a picture), `turns2.py` (my own turn-taking in the GPU queue).
 
 3D frames: `out/frames3d/s01/00000.npz` to `00203.npz` (Cycles, 1920 px). Each holds the light in the picture and, for every pixel of the painted page, where on the page it lies. So the painting can be changed without rendering 3D again.
 Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 --b 204 --w 1920 --samples 28 --out out/frames3d/s01`
@@ -14,6 +14,7 @@ Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 
 - Candle, stick, ink pot, quill, snail shell, two dishes of pigment, thread and needle are modelled, no scan.
 
 ## Decisions
+- No letters: the straps and the two plates on the cover carried gothic letters in the scan. Their relief is now a vine between two rows of beads, drawn by `ornament.py` in the colour of the scanned brass.
 - The cover scan is upright and has its clasps on another side. It was mirrored round the boss, turned to landscape, and the clasp plates moved to the front edge.
 - The clasps open by themselves, 1.2 and 1.6 s. Nobody is in the room.
 - The board is heavy: a slow start, a fall, a small rebound on the table at 4.25 with a ring of dust.
