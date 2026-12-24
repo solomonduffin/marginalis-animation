@@ -8,7 +8,7 @@ from scipy.interpolate import PchipInterpolator as PCH
 DUR=10.5
 F=1600.; C='assets/cut/s03/'
 TR=['t_spin','t_spin1','t_main','t_dl','t_dl2','t_ivy','t_left','t_two','t_thin','t_beh','t_r','t_trunk']
-LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag','b_a','b_b','b_c']
+LV=['t_giant','t_birch','t_pale','t_twigL','t_twigR','f_big','f_hang','f_hang2','f_crown','f_wallA','f_wallB','f_wallC','f_low','f_low2','w_far','g_slope','g_flat','g_flat2','g_tuss1','g_tuss2','g_tuss0','p_dock','p_blue','p_stump','p_mush','p_stag','p_stag_shut','b_a','b_b','b_c']
 MIST=(.150,.315,.300); GOLD=(1.0,.60,.20); COOL=(.26,.58,.54)
 GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
@@ -23,7 +23,7 @@ vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); 
 LIT='''uniform sampler2D tx; uniform vec2 dir,ctr; uniform float gk,ck,dk,siz; uniform vec3 gc,cc;
 vec4 image(vec2 p){ vec2 u=v; vec4 c=texture(tx,u); if(c.a<.002) return vec4(0); vec3 r=c.rgb/c.a; float l=dot(r,vec3(.3,.59,.11));
  vec2 px=1./R; float s=R.y/1080.; float e=0.; for(int i=1;i<=3;i++) e+=c.a-texture(tx,u+dir*px*s*float(i)*1.5).a; e=clamp(e/3.,0.,1.);
- float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*2.4).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*cc*(.60+.55*f)*dk*(1.-.66*ed*(1.-.75*f)); o+=r*gc*gk*(.10+1.1*f*f); o+=(gc*gk*1.1+vec3(.35,.62,.6)*ck)*e*(.35+.65*l+.3*f); return vec4(o,c.a); }'''
+ float mn=1.; for(int i=0;i<8;i++){ float a=float(i)*.785398; mn=min(mn,texture(tx,u+vec2(cos(a),sin(a))*px*s*(i%2==0?3.4:2.0)).a); } float ed=c.a*(1.-mn); float f=smoothstep(-.9,1.,dot((p-ctr)/siz,dir)); vec3 o=mix(vec3(l),r,.86)*cc*(.60+.55*f)*dk*(1.-.80*ed*(1.-.80*f)); o+=r*gc*gk*(.10+1.1*f*f); o+=(gc*gk*1.1+vec3(.35,.62,.6)*ck)*e*(.35+.65*l+.3*f); return vec4(o,c.a); }'''
 CAST='''uniform sampler2D tx; uniform vec2 ft; uniform float a,b,k,siz; vec4 image(vec2 p){ if(p.y>ft.y+.02) return vec4(0); float hh=(ft.y-p.y)/b; float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; float r0=(.006+.05*hh/siz)*siz;
  for(int i=0;i<18;i++){ float q=sqrt((float(i)+.5)/18.)*r0; float an=float(i)*2.39996+j; vec2 o=vec2(cos(an),sin(an))*q; vec2 c=vec2(p.x+a*hh+o.x,ft.y+hh+o.y); vec2 u=vec2(c.x*R.y/R.x,c.y)*.5+.5; s+=texture(tx,u).a; } s/=18.; return vec4(0.,.012,.018,s*k*(1.-.55*smoothstep(0.,siz*1.1,hh))); }'''
 # ------------------------------------------------------------------ the Fool: every pose of the scene, feet locked to the ground
@@ -142,7 +142,7 @@ def paint(S,t,T0=None):
     row(2850,215,((-760,'b_a',420,0),(-215,'b_c',330,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag',492,146,2450,250,flip=True,br=1.25); pc('f_low',590,285,2380,190,flip=True); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if n in(26,45,71) else 'p_stag',492,146,2450,250,flip=True,br=1.25); pc('f_low',590,285,2380,190,flip=True); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
@@ -161,7 +161,7 @@ def paint(S,t,T0=None):
     row(-120,585,((610,'g_tuss2',200,0),(-420,'g_tuss0',130,1)))
     pc('p_blue',560,520,-110,130,flip=True)
     mist(6,.10,-.75,.25)
-    if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[100,100],[27,27]],[(GOLD[0]*.30*r,GOLD[1]*.33*r,GOLD[2]*.42*r,1.),(2.3*r,1.72*r,.80*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
+    if t>9.3: r=keys(t,[(9.3,0),(10.35,1)]); S.points([[GX,GY]]*2,[[84,84],[25,25]],[(GOLD[0]*.26*r,GOLD[1]*.29*r,GOLD[2]*.36*r,1.),(1.0*r,.74*r,.34*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
     # ---- near and dark
     row(-250,-190,((-700,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
     pc('t_giant',-900,900,-420,1700,ax=.30,br=1.1); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
@@ -219,7 +219,7 @@ def fool(S,t,n,g,dk,gx,gy):
     fx,fy=S.project(x+6,YG*F/(F+z)+2,z); vis=min(1.,(far-130)/260)
     S.points([[x+5,YG*F/(F+z)+3]],[[230,34]],(0.,.010,.014,.80*vis),z=z)
     S.shader(CAST,dict(tx=G['tex'],ft=(fx/540,-fy/540),a=float(dx/nn*1.15),b=.30,k=float((.20+.42*min(1,g))*vis),siz=float(h*k/540)))
-    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.58),ck=.62*dk,dk=1.14*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
+    S.shader(LIT,dict(tx=G['tex'],dir=d,ctr=(sx/540,-sy/540),siz=h*k*.55/540,gk=float(g*.58),ck=.42*dk,dk=1.14*dk,gc=GOLD,cc=(.66,.86,.84)),opacity=min(1.,(far-130)/260))
 CUR=[# behind
 (-980,'t_beh',1700,1,.62,.90,.55),(-800,'t_r',1750,0,.55,.95,.55),(-585,'t_thin',1900,1,.46,1.0,.55),(-335,'t_two',1600,1,.34,1.1,.55),(-60,'t_r',1650,1,.22,1.2,.5),(300,'t_left',1700,1,.30,1.1,.55),(560,'t_two',1600,0,.42,1.05,.55),(790,'t_beh',1700,0,.52,1.0,.55),(990,'t_thin',1900,0,.6,.95,.55),
 # in front

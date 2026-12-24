@@ -77,7 +77,7 @@ def place(t):
         c=float(ss(t,q['t1'],q['t1']+1.1)); a=math.radians(90)*(1-op)+math.radians(86)*c
         x,up=unit(bil(Rr,q['i'],q['j'])),bil(Uu,q['i'],q['j']); up=unit(up-x*(up@x)); al=np.cross(up,x); z=up*math.cos(a)+al*math.sin(a); y=np.cross(z,x); k=max(1-c,0.)**.6; p=bil(V,q['i'],q['j'])+al*q['dy']-up*.05
         if 'castle' in q['tex']:      # four strips on four ridges: they stay one castle (no gap wider than a hair) and keep a little of their face to us when the mountain turns
-            P4=np.array([bil(V,q['i'],j_) for j_ in (9,11,13,15)]); d4=np.diff(P4,axis=0); d4*=np.minimum(1,q['w']*.985/np.maximum(np.linalg.norm(d4,axis=1),1e-6))[:,None]; Q4=np.vstack([[0,0,0],np.cumsum(d4,0)]); p=(Q4-Q4.mean(0)+P4.mean(0))[(q['j']-9)//2]-up*.12
+            P4=np.array([bil(V,q['i'],j_) for j_ in (9,11,13,15)]); d4=np.diff(P4,axis=0); w4=np.array([c_['w'] for c_ in POP if 'castle' in c_['tex']]); d4*=np.minimum(1,(w4[1:]+w4[:-1])*.5*.985/np.maximum(np.linalg.norm(d4,axis=1),1e-6))[:,None]; Q4=np.vstack([[0,0,0],np.cumsum(d4,0)]); p=(Q4-Q4.mean(0)+P4.mean(0))[(q['j']-9)//2]-up*.12+al*q['dy']
             v=cp-p; v=v-up*(v@up); w_=float(np.arctan2(v@x,-(v@al))); w_=max(-1.,min(1.,w_))*.72*float(ss(t,10.6,13.2)); cw,sw=math.cos(w_),math.sin(w_); q_=lambda e:e*cw+np.cross(up,e)*sw+up*(up@e)*(1-cw); x,y,z=q_(x),q_(y),q_(z)
         out.append((q,Mw@mat4(x*k,y*k,z*k,p) if k>.03 else None,0))
     ts=math.floor(t*8+1e-6)/8

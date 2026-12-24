@@ -1,0 +1,30 @@
+# s01 THE BOOK OPENS (8.5 s)
+
+Files: `book3d.py` (the whole Blender set, used by s01 and s19), `path.py` (all motion of both scenes as plain functions of time), `book2d.py` (lays the painted page into the 3D frame; light, gold, dust, grade), `scene.py`, `prep.py` (textures from the scans), `pages.py` (paints the kit page to a picture), `turns.py` (my own turn-taking in the GPU queue).
+
+3D frames: `out/frames3d/s01/00000.npz` to `00203.npz` (Cycles, 1920 px). Each holds the light in the picture and, for every pixel of the painted page, where on the page it lies. So the painting can be changed without rendering 3D again.
+Again from zero: `python tools/blend.py "s01 3D" scenes/s01/book3d.py s01 --a 0 --b 204 --w 1920 --samples 28 --out out/frames3d/s01`
+
+## Sources on screen (names as in research/sources, topic book)
+- `ljs300_front_cover`, `ljs300_back_cover_straps`, `ljs300_spine`: the binding, its brass and the two straps (Public domain).
+- `w10_fore_edge`: the edge of the leaves (Public domain).
+- `vellum_ljs101_flyleaf2r`, `vellum_ljs101_flyleaf2v`, `vellum_ljs225_endleaf`, `vellum_w478_lowerboard`: blank leaves and the inside of the board (Public domain).
+- `table_wood_worn`: the table (CC0).
+- The page itself: kit page 'ivy' (docs/cast/page.md). Leaves only, nobody in the border.
+- Candle, stick, ink pot, quill, snail shell, two dishes of pigment, thread and needle are modelled, no scan.
+
+## Decisions
+- The cover scan is upright and has its clasps on another side. It was mirrored round the boss, turned to landscape, and the clasp plates moved to the front edge.
+- The clasps open by themselves, 1.2 and 1.6 s. Nobody is in the room.
+- The board is heavy: a slow start, a fall, a small rebound on the table at 4.25 with a ring of dust.
+- Three blank leaves follow, each later than the one before; they bend as they lift and go flat last at the free edge.
+- On the way down the candlelight leaves the page little by little, so that the last frame can be the exact first frame of s02.
+
+## Sound cues
+- 0.0 room: a candle flame, very soft
+- 1.20 first clasp clicks open; 1.72 its strap drops on the table
+- 1.60 second clasp; 2.12 its strap
+- 2.5 to 4.2 leather and wood creak, getting faster
+- 3.62, 4.02, 4.46 one vellum leaf each: lift, air, fall (about 1 s each)
+- 4.25 the board lands: a deep soft thud, table and dust
+- 5.5 to 8.5 falling into the page: air, the room goes away

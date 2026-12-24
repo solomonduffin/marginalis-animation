@@ -1,2 +1,15 @@
 [queue] s07 preview: waiting for gpu, 16 in line
 [queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 18 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 15 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 16 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 17 in line
+[queue] s07 preview: waiting for gpu, 15 in line
+[queue] s07 preview: waiting for gpu, 14 in line
+setup 3.0s
+out/preview/s07.mp4 456 frames in 5.7s

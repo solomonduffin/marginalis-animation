@@ -46,3 +46,8 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 - **The outsider** (`kit/outsider.py`): the small iridescent star solid that foreshadows them all in 04 and survives in 17, 18 and 19.
 - **Scene 13, the blue heaven:** `scenes/s13/heaven.glsl`, seen in `python render.py s13look --scene scenes/s13/look.py --at 4,18`. A sky of painted strokes that follow slow currents, lapis with threads of gold. Still wanted: gold stars that drift with the current, more paint and less satin, the rings of angels.
 - **Scene 15, the folding:** `scenes/s15/fold.py` and `look.py`, seen in `out/frames/s15_look.png`. The land is the painting itself, folded by Miura-ori, a rigid origami tiling, so the folding is exact and calm.
+
+## Rules added after watching the first previews (21:15)
+- **The Fool never stands with both arms straight out and legs together.** It reads as a crucifixion. Use an X, a V, one arm up and one down, a lean, a bent knee.
+- **No legible words or letters anywhere**, not even Latin on a ribbon, a book page or a banner. Use music notes, ornament, ruled lines or scribble too small to read. Numbers on instruments are fine.
+- **Big foreground shapes must be recognisable** within half a second, or go.

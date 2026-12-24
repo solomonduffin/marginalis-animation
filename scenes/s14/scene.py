@@ -35,9 +35,29 @@ def setup(S):
 
 def camera(t):
     foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
+SHUT=1/48.                                                 # half-open shutter for the giants: they are smooth, and a page this dense would flicker without it
+def speed(a,b):
+    """how far the picture moves between two moments, in pixels: every joint, and a point beyond it"""
+    m=0.
+    for (k,A),(_,C) in zip(a['W'],b['W']):
+        if any(k is w for w in a['walk']): continue
+        for o in((0,0,0,1.),(0,5.,0,1.),(3.,0,0,1.)):
+            P=(A@np.array(o))[:,:3]-a['cam'].eye; Q=(C@np.array(o))[:,:3]-b['cam'].eye; ok=(P[:,2]>4)&(Q[:,2]>4)
+            if not ok.any(): continue
+            u=P[ok,:2]/P[ok,2:]*a['cam'].foc; v=Q[ok,:2]/Q[ok,2:]*b['cam'].foc; ok=(np.abs(u)<(1150,700)).all(1)
+            if ok.any(): m=max(m,float(np.linalg.norm(u[ok]-v[ok],axis=1).max()))
+    return m
 def draw(S,t):
-    d=S.d; I=d['I']; cam=camera(t); r=200*cam.foc/B; ecl=sm(t,17.2,20.3)
-    S.shader(SKY,dict(T=t,sr=r/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)]))))
+    d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
+    S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(t,[(.6,1.),(4.,0.)]))))
+    n=min(10,1+int(speed(world(S,t-SHUT/2),world(S,t+SHUT/2))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
+    for k in range(n): g=world(S,t+((k+.5)/n-.5)*SHUT); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
+    if ecl>0: moon(S,t,ecl)
+    paper(S,t,None)
+    S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)
+def world(S,t):
+    """everything that is built, at one moment: camera, models with their joints, clouds, light"""
+    d=S.d; I=d['I']; cam=camera(t); ecl=sm(t,17.2,20.3)
     W=[]; add=lambda k,M:W.append((k,np.asarray(M)))
     Mx=lambda x,y,z,s=1.,ry=0.,rz=0.,rx=0.:T(x,y,z)@Ry(ry)@Rz(rz)@Rx(rx)@Sc(s)
     # the great roads: all of them run to the sun, each with its own idea of down
@@ -52,9 +72,9 @@ def draw(S,t):
     for i,(x,y,z,s,k,q) in enumerate([(-27,19,74,1.7,0,1.),(-16.5,27,120,2.1,1,2.),(33,31,132,2.3,2,.5),(9,41,185,2.7,0,1.7),(-58,40,200,3.2,2,2.6),(70,52,240,3.6,1,.2)]):
         g=(t+q)/2.2; g=math.floor(g)+sm(g%1.,.0,.75); add(d['hang'][k],[Mx(x,y-g*.42*s,z,s,20*i)])
     # the Lifter sets a town on nothing
-    up=sm(t,1.6,6.2); st=sm(t,6.4,7.6); off=sm(t,7.9,10.6); bx,by,bz=-11.3+2.6*st,-7+14.6*up+1.0*st-.7*sm(t,7.4,8.1),47.; add(d['blk'][0],[Mx(bx,by,bz,1.55,14-6*st)])
+    up=sm(t,1.6,6.2); st=sm(t,6.4,7.6); off=sm(t,7.9,11.6); bx,by,bz=-11.3+2.6*st,-7+14.6*up+1.0*st-.7*sm(t,7.4,8.1),47.; add(d['blk'][0],[Mx(bx,by,bz,1.55,14-6*st)])
     LR=Mx(-27.,-14.3+1.0*up-.5*off,61,2.35,-14); hx1=lambda dx,dy,dz:np.array([bx+dx,by+dy,bz+dz]); rest=[(-37.,-20.,50.),(-19.,-20.,46.)]; HA=[]; tw=tower_w(cam,t)
-    for e in(-1,1): p=hx1(e*4.9-.4,-8.2,1.2); p=p+(np.array(rest[0 if e<0 else 1])-p)*off; HA.append(dict(space='world',to=p,pole=(e,-.7,-.1),hand=(0.,1-1.6*off,-.35-.4*off),palm=(-e*.2,.5,-1),curl=(12+20*off,14),thumb=(30,5)))
+    for e in(-1,1): p=hx1(e*4.9-.4,-8.2,1.2); p=p+(np.array(rest[0 if e<0 else 1])-p)*off; HA.append(dict(space='world',to=p,pole=(e,-.7,-.1),hand=(0.,1-1.6*off,-.35-.4*off),palm=(-e*.2,.5,-1),curl=(12+20*off,14),thumb=(30,5) if e>0 else (-58,32)))
     LC=Rx(-4-6*sm(t,1.2,2.2)*(1-up))@Ry(-3); hp=np.array([-27.,1.5,60.]); f=uni(uni(np.array([bx,by,bz])-hp)*(1-off)+uni(tw-hp)*off*.55+np.array([-.05,-.02,-.75])*(.55+.45*off))
     add(d['lift'],pose(LR,chest=LC,headM=headto(LR,LC,f,-3*off),lid=.18,look=(.09*(1-off)+.10*sm(t,11.2,11.6),.05*(1-off)-.10*sm(t,11.2,11.6)),arms=HA))
     for x,y,z,s,k,q in [(5.2,16.5+15*(1-sm(t,0.,5.)),88,1.25,1,1.),(12.5,-3-9*(1-sm(t,.4,5.6)),104,1.2,0,2.4)]: add(d['blk'][k],[Mx(x,y+.5*math.sin(t*.35+q),z,s,20*q+t*.6)])
@@ -64,10 +84,7 @@ def draw(S,t):
     ex=[(x+.12*(t-12),top-.55*j-w*asp[k][1]/asp[k][0]*.5-9.5*(1-sw),z,w,k,f,tone,id_,sh) for x,top,z,w,k,f,tone,id_,sh in SWELL]; c=np.concatenate([c,np.array(ex,'f4')]) if sw>.001 else c
     ec2=sm(t,18.7,20.5); hz=(30.-3*j,520.-430*j,.93,0.) if ec2<=0 else (30.*(1-ec2)-1,520.-500*ec2,.93+.07*ec2,0.)
     bounds=(tuple(np.array((0,3,58.))+(np.array((4,-1,24.))-np.array((0,3,58.)))*j),46.-29.*j)
-    I.nocast={id(x) for x in d['beam']}; I.draw(cam,W,PAL,cl=c,cpal=CPAL,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.6,20.8))
-    if ecl>0: moon(S,t,ecl)
-    paper(S,t,cam)
-    S.post.update(bloom=.30,paper=.30,vig=.30,grain=.018,sharpen=.10)
+    return dict(cam=cam,W=W,walk=d['walk'],kw=dict(cl=c,light=(-.62,.55,-.56),sun=(0,0,2500),bounds=bounds,haze=hz,hazec=((1.,.70,.32),(.86,.36,.14)),low=(-9,-24,.55-.38*j),lowc=(1.,.74,.40),lw=1.,ecl=ecl,ea=(.22,.31,.38),eb=(.74,.78,.77),opacity=1-sm(t,19.6,20.8)))
 def uni(v): v=np.asarray(v,float); return v/max(np.linalg.norm(v),1e-9)
 def headto(root,chest,f,roll=0.):
     """local head matrix that makes the mask face the world direction f, whatever the body does"""
@@ -81,12 +98,12 @@ def look(S,d,cam,t,add):
     ball_=np.array([10.5,12.6-1.6*sm(t,2.,5.4)+.25*math.sin(t*.5),52.]); add(d['ball'],[T(*ball_)@Ry(t*7)@Sc(.82)])
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
     tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
-    tw_=sm(t,11.7,13.05)*(1-sm(t,14.3,15.5)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,t); front=np.array([-.25,-.02,-1.])
+    tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,t); front=np.array([-.25,-.02,-1.])
     f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(t)                                              # screen place of the tower's right side
-    tip=cam.unproj(tx+float(ks(t,[(11.9,760),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(15.4,820)])),ty+float(ks(t,[(11.9,300),(13.05,0),(14.3,0),(15.4,240)])),9.6)
-    reach=sm(t,9.4,11.)*(1-sm(t,15.6,17.)); away=sm(t,6.6,9.); hold=ball_+np.array([7.0+1.6*sm(t,5.8,7.),-1.2+.5*sm(t,5.8,7.),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
+    tip=cam.unproj(tx+float(ks(t,[(11.1,900),(13.05,40),(13.35,40),(13.55,0),(14.15,0),(14.5,30),(16.1,900)])),ty+float(ks(t,[(11.1,330),(12.9,0),(14.3,0),(16.,270)])),9.6)
+    reach=sm(t,8.7,11.2)*(1-sm(t,15.4,17.8)); away=sm(t,6.6,9.); hold=ball_+np.array([7.0+1.6*sm(t,5.8,7.),-1.2+.5*sm(t,5.8,7.),-1.5]); low0=mix((14.5,-21.,54.),(-2.,-19.,26.),j); work=np.array([34.,-20.,50.])
     dirn=uni([-1.,.07,.16]); Lh=(1.15+1.20)*1.35*2.45; wr=tip-dirn*Lh-np.array([0,.36*1.35*2.45,0]); to=mix(work,wr,reach)
     A_=[dict(space='world',to=mix(hold,low0,away),pole=mix((-.9,-.2,-.5),(-1,-.2,.2),away),hand=mix((-1.,.45,-.1),(-.2,-1,-.3),away),palm=mix((-.3,-.2,1.),(0,0,1.),away),curl=tuple(mix((14,16),(20,25),away)),thumb=(35,10)),
         dict(space='world',to=mix(work,wr,reach),pole=mix((1,-.3,.1),(1.,.1,.2),reach),hand=mix((0,-1,-.1),dirn@root[:3,:3]/2.45,reach),palm=mix((-.3,0,1.),np.array([0,-.25,1.])@root[:3,:3]/2.45,reach),curl=tuple(mix((28,30),(72,78),reach)),index=tuple(mix((16,20),(6,9),reach)),thumb=tuple(mix((30,20),(-58,32),reach)))]

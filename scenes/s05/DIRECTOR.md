@@ -1,0 +1,3 @@
+From the director, 21:08, after watching the preview. The scene tells its story and the bread rain is a joy. Two changes:
+1. MOST IMPORTANT. From 0.0 to 5 s the Fool hangs before the sun with arms straight out and legs together: it reads as a crucifixion, which is not our story. Make an X, not a T: arms up in a V, legs apart, one knee bent, weight on one foot, Marotte or compass in one hand. A delighted show-off, never the same arm height left and right. The X also rhymes with the Geometer's measuring of the Fool in s16. Same rule for every later pose in this scene.
+2. The Fool is often lost against sun and crowd (blue sleeve on blue sky, 8 to 11 s). Keep a clear gap around the figure, and let the face, not the profile of the cap, be what we see at 4.5 s and 14 s.

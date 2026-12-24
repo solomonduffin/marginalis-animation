@@ -61,3 +61,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **20:50** Watched first previews of 09 (the ritual and the tear) and 16 (the Geometer): both already carry the film. Draft film rebuilt: 12 of 19 scenes are real pictures.
 
 **20:53** Scene 02 final, full 19 s, delivered at 20:51 and sent into the gauntlet (rounds 2 to 4) with the ploughman frame against Bening.
+
+**21:08** Watched first previews of 05 06 07 08 10 12: every story reads without words. Notes to builders in scenes/sNN/DIRECTOR.md. New rules: no crucifix pose for the Fool, no legible letters anywhere (scene 10 had Latin on a ribbon). GPU found held at 55 W of 125 W by the laptop's own heat limit: system setting, left alone.

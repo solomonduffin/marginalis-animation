@@ -13,6 +13,9 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - The gods are solid models (blocks, ledges, spires) drawn with flat inks, contours and engraved hatching that lives on the walls, so nothing crawls when they move.
 - Four designs: the Lifter (tower crown, pale stone), the Looker (fan of obelisks), a seated one with four arms and a wheel halo in front of the sun, a horned one in the haze.
 - All great roads run to the sun, each with its own up and down.
+- Pilgrims with lanterns walk on all three roads: upright on the lower one, sideways on the left one, head down on the upper one. They glide, they are not paper.
+- The giants get a half-open shutter (a frame is blended from up to 10 moments when they move fast, from 1 when they rest), so the dense line-work does not flicker. The paper people never blur.
+- The hands of the Looker are solved so that the real fingertip touches the real tower (`chk.py` prints the distance).
 - In the joke the background loses its inks (haze closes in), so that the face, the finger and the tower are alone.
 - The far gods look at the little tower too.
 - The world drains to blue and dissolves behind the pale sphere; the last frame holds the sphere and an empty blue sky only.
@@ -26,9 +29,9 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - 8.2-8.6 the Looker's eyes slide to the little tower. 8.5-8.8 stone eyelids open.
 - 8.75-11.25 it leans down: the lowest sound of the film, swelling. 9.0-10.1 birds leave the shoulder towns. 9.3-10.6 the crowd cries out and ducks. 9.6 a hat blows off, lands 11.6.
 - 11.25-13.0 the long look: near silence, one held breath. 11.65-11.92 a slow blink (two stone clicks). 11.6-12.5 the head tilts.
-- 12.0-13.05 the finger comes in and stops. 13.05-13.35 pause, silence.
+- 11.5-13.05 the finger comes in, slowly, and stops. 13.05-13.35 pause, silence.
 - 13.55-14.15 the push: a small dry scrape of the paper tower. 13.5-14.45 the Fool's bells, frantic.
-- 14.35-14.85 a satisfied blink. 14.3-15.0 the head tilts the other way. 14.15-15.4 the finger leaves.
+- 14.35-14.85 a satisfied blink. 14.3-15.0 the head tilts the other way. 14.2-16.1 the finger leaves.
 - 15.1-17.4 it rises again, wind. 15.2-17.3 murmur of the crowd.
 - 17.1-20.35 the pale sphere rises, 17.2-20.3 all colour turns blue: everything fades to one high, cold tone. 20.35 it stops in the centre. Silence until 21.0.
 

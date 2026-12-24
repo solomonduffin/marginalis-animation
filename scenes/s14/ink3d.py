@@ -143,6 +143,8 @@ class Ink:
         n=atlas.layers[0].shape[0]; t=g.texture_array((n,n,len(atlas.layers)),1,np.stack(atlas.layers).astype('u1').tobytes()); t.build_mipmaps(); t.anisotropy=16.; t.repeat_x=t.repeat_y=True; s.atl=t
         W,H=S.RW,S.RH; mk=lambda c,d:g.texture((W,H),c,dtype=d); s.t0=mk(4,'f2'); s.t1=mk(4,'f2'); s.td=g.depth_texture((W,H)); s.td.compare_func=''; s.t0.repeat_x=s.t0.repeat_y=s.t1.repeat_x=s.t1.repeat_y=s.td.repeat_x=s.td.repeat_y=False; s.fb=g.framebuffer([s.t0,s.t1],s.td)
         for t in(s.t1,s.td): t.filter=(moderngl.NEAREST,moderngl.NEAREST)
+        s.at=mk(4,'f2'); s.at.filter=(moderngl.NEAREST,moderngl.NEAREST); s.af=g.framebuffer([s.at]); s.pb=g.program(vertex_shader=FULL,fragment_shader='''#version 430
+in vec2 v; out vec4 o; uniform sampler2D a; void main(){ o=texture(a,v); }'''); s.vb=g.simple_vertex_array(s.pb,S._quad,'uv')
         s.sd=g.depth_texture((sm,sm)); s.sd.compare_func='<='; s.sd.filter=(moderngl.LINEAR,moderngl.LINEAR); s.sf=g.framebuffer(depth_attachment=s.sd)
     def upload(s,model):
         d=model.data() if hasattr(model,'data') else model; b=s.g.buffer(d.tobytes()); F='3f 3f 2f 4f 2f'
@@ -154,7 +156,7 @@ class Ink:
         for i,f in enumerate(files):
             im=Image.open(f).convert('RGBA'); w,h=im.size; k=min(1.6,(N-8)/max(w,h)); im=im.resize((int(w*k),int(h*k)),Image.LANCZOS); a=np.zeros((N,N,4),'u1'); q=np.asarray(im); a[:q.shape[0],:q.shape[1]]=q; L.append(a); s.casp[i]=(q.shape[1]/N,q.shape[0]/N)
         t=g.texture_array((N,N,len(L)),4,np.stack(L).tobytes()); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; s.ctex=t
-    def draw(s,cam,items,pal,cl=None,cpal=None,light=(-.5,.6,-.62),sun=(0,0,3000),bounds=((0,0,0),20.),haze=(0,1,0,0),hazec=((1,.5,.2),(1,.5,.2)),low=(-1e9,-1e9,0),lowc=(1,.6,.3),ink=(.03,.025,.045),lw=1.,ksun=.35,kkey=.62,amb=.17,hatch=1.,ornk=1.,ecl=0.,ea=(.1,.2,.3),eb=(.7,.75,.8),jump=.5,shadow=True,opacity=1.):
+    def draw(s,cam,items,pal,cl=None,cpal=None,light=(-.5,.6,-.62),sun=(0,0,3000),bounds=((0,0,0),20.),haze=(0,1,0,0),hazec=((1,.5,.2),(1,.5,.2)),low=(-1e9,-1e9,0),lowc=(1,.6,.3),ink=(.03,.025,.045),lw=1.,ksun=.35,kkey=.62,amb=.17,hatch=1.,ornk=1.,ecl=0.,ea=(.1,.2,.3),eb=(.7,.75,.8),jump=.5,shadow=True,opacity=1.,acc=(0,1)):
         """items: [(vao from upload, bones (n,4,4))]. Draws and composites onto the current layer."""
         g=s.g; S=s.S; g.disable(moderngl.BLEND); g.enable(moderngl.DEPTH_TEST); L=np.array(light,float); L/=np.linalg.norm(L); B=[]
         for it,bo in items: a=np.tile(np.eye(4,dtype='f4'),(48,1,1)); a[:len(bo)]=bo; B.append(a.transpose(0,2,1).tobytes())
@@ -171,6 +173,12 @@ class Ink:
         for (it,bo),b in zip(items,B): p['bones'].write(b); it[0].render(moderngl.TRIANGLES)
         if cl is not None and len(cl):
             p=s.pc; b=g.buffer(np.asarray(cl,'f4').tobytes()); va=g.vertex_array(p,[(S._quad,'2f','uv'),(b,'3f 4f 2f/i','pos','inf','inf2')]); p['VP'].write(cam.vp().astype('f4').T.tobytes()); p['asp'].write(s.casp.tobytes()); q=np.zeros((16,3),'f4'); a=np.array(cpal,'f4').reshape(-1,3); q[:len(a)]=a; p['CP'].write(q.tobytes()); s.ctex.use(4); p['ctex']=4; va.render(moderngl.TRIANGLE_STRIP,instances=len(cl)); va.release(); b.release()
-        g.disable(moderngl.DEPTH_TEST); g.enable(moderngl.BLEND); g.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA); S._cur.use(); p=s.pr; s.t0.use(4); s.t1.use(5); s.td.use(6)
-        for k,v in dict(c0=4,c1=5,dz=6,R=(float(S.RW),float(S.RH)),ss=float(S.ss),nf=(2.,4000.),foc=cam.foc,eye=tuple(cam.eye),cam=tuple(cam.R.T.ravel()),inkc=tuple(ink),hz=tuple(haze),hzc=tuple(hazec[0]),hzc2=tuple(hazec[1]),low=tuple(low),lowc=tuple(lowc),lw=lw,ecl=ecl,ea=tuple(ea),eb=tuple(eb),jump=jump,opac=opacity).items(): u(p,k,v)
+        g.disable(moderngl.DEPTH_TEST); g.enable(moderngl.BLEND); k_,n_=acc
+        if n_==1: g.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA); S._cur.use()
+        else:
+            s.af.use(); g.blend_func=(moderngl.ONE,moderngl.ONE)
+            if k_==0: s.af.clear(0,0,0,0)
+        p=s.pr; s.t0.use(4); s.t1.use(5); s.td.use(6)
+        for k,v in dict(c0=4,c1=5,dz=6,R=(float(S.RW),float(S.RH)),ss=float(S.ss),nf=(2.,4000.),foc=cam.foc,eye=tuple(cam.eye),cam=tuple(cam.R.T.ravel()),inkc=tuple(ink),hz=tuple(haze),hzc=tuple(hazec[0]),hzc2=tuple(hazec[1]),low=tuple(low),lowc=tuple(lowc),lw=lw,ecl=ecl,ea=tuple(ea),eb=tuple(eb),jump=jump,opac=opacity/n_).items(): u(p,k,v)
         s.vr.render(moderngl.TRIANGLE_STRIP)
+        if n_>1 and k_==n_-1: g.blend_func=(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA); S._cur.use(); s.at.use(4); s.pb['a']=4; s.vb.render(moderngl.TRIANGLE_STRIP)

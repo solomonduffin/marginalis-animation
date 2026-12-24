@@ -10,8 +10,8 @@ LAP=(.05,.10,.34)
 def setup(S): S.sky=Sky(S); S.an=Angels(S); S.fool=Puppet(S,'assets/cut/fool/motley')
 # ------------------------------------------------------------------ camera (smooth)
 def camera(t):
-    x=keys(t,[(0,0),(9.0,0),(11.0,-75),(14.7,-132),(15.3,-132),(17.3,-40),(19.85,0)],ease=smooth); y=keys(t,[(0,0),(9.0,0),(11.0,752),(14.7,768),(15.3,768),(17.3,742),(19.85,0)],ease=smooth)
-    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.475)),(9.0,math.log(.482)),(11.0,math.log(1.48)),(14.7,math.log(1.98)),(15.3,math.log(1.98)),(17.3,math.log(1.46)),(19.9,0.)],ease=smooth); return x,y,math.exp(lz)
+    x=keys(t,[(0,0),(9.0,0),(11.0,-75),(14.7,-132),(15.3,-132),(16.5,-104),(17.3,-92),(19.85,0)],ease=smooth); y=keys(t,[(0,0),(9.0,0),(11.0,752),(14.7,768),(15.3,768),(16.5,702),(17.3,708),(19.85,0)],ease=smooth)
+    lz=keys(t,[(0,math.log(1.0)),(3.2,math.log(.98)),(7.6,math.log(.475)),(9.0,math.log(.482)),(11.0,math.log(1.48)),(14.7,math.log(1.98)),(15.3,math.log(1.98)),(16.5,math.log(1.52)),(17.3,math.log(1.44)),(19.9,0.)],ease=smooth); return x,y,math.exp(lz)
 def skyclock(t): # the currents wake slowly
     return t-1.1*(1-math.exp(-t/1.1)) if t<60 else t
 # ------------------------------------------------------------------ rings: neck radius, angel height, angle, haze
@@ -20,8 +20,8 @@ def ring_state(i,t,p):
     if i==0:
         a=keys(p,[(0,-66),(8.9,-7.5,lambda u:u),(10.6,0,ease_out),(17.4,0)])+(0 if p<17.4 else 3.4*(p-17.4)**1.3/1.5); rn=lerp(808,782,g); return rn,480,a,0.
     if i==1:
-        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(150,500,up),278,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-6.6*p-3,lerp(.75,.10,up)+.42*far
-    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(70,374,up),160,far); r=lerp(r,341,g); return r,r*lerp(.30,.236,g),7.2*p,lerp(.9,.17,up)+.42*far
+        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(150,500,up),240,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-6.6*p-3,lerp(.75,.10,up)+.42*far
+    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,17.2,19.5))); r=lerp(lerp(70,374,up),140,far); r=lerp(r,341,g); return r,r*lerp(.30,.236,g),7.2*p,lerp(.9,.17,up)+.42*far
 N=(12,24,48)
 def draw_far_ring(S,i,t,p,warm):
     rn,h,a0,hz=ring_state(i,t,p); t0=3.4+i*1.1 # they light up one after another, from the foot of the ring round both sides to the top
@@ -78,7 +78,7 @@ def near_ring(S,t,p,warm,front=False):
 # ------------------------------------------------------------------ the Fool
 FH=560.
 def fool(S,t,p):
-    cx=keys(p,[(0.5,150),(2.2,60),(4.6,-14),(8.4,0),(10.9,-372),(12.0,-384),(12.5,-388),(13.0,-372),(14.875,-372),(15.625,-396),(16.375,-300),(17.0,-170),(17.75,-60),(18.7,-14),(20.4,0)]); cy=keys(p,[(0.5,960),(2.2,320),(4.4,30),(8.4,-6),(10.9,806),(12.0,818),(15.0,806),(15.625,800),(16.375,640),(17.0,450),(17.75,235),(18.7,50),(20.4,0)])
+    cx=keys(p,[(0.5,150),(2.2,60),(4.6,-14),(8.4,0),(10.9,-372),(12.0,-384),(12.5,-388),(13.0,-372),(14.875,-372),(15.625,-396),(16.25,-350),(16.75,-286),(17.125,-190),(17.75,-60),(18.7,-14),(20.4,0)]); cy=keys(p,[(0.5,960),(2.2,320),(4.4,30),(8.4,-6),(10.9,806),(12.0,818),(15.0,806),(15.625,804),(16.25,716),(16.75,622),(17.125,470),(17.75,235),(18.7,50),(20.4,0)])
     cy+=10*math.sin(p*1.25)*(1 if p<16 else 0); rot=keys(p,[(0.5,186),(2.5,168),(4.6,72),(6.6,8),(8.4,-8),(10.8,9),(12.,7),(15.2,5),(16.6,16),(18.2,30),(20.4,64)]); h=keys(p,[(0,FH),(15.8,FH),(17.0,470),(17.9,330),(18.8,200),(20.3,26)]); 
     if p<.45 or p>20.2: return
     fall=1-smooth(prog(p,3.2,7.2)); go=smooth(prog(p,15.6,17.)); w=p*2*math.pi

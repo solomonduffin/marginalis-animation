@@ -22,7 +22,7 @@ class Fool:
         for z,n in items:
             if zr!='all' and ((9.15<=z<=9.7)!=(zr=='arms')): continue
             if n=='crest':
-                g,u=crest_grid(c,lag); o=np.array([1186-4,640-4.]); 
+                g,u=crest_grid(c,lag,0.,1. if head=='hood' else .5); o=np.array([1186-4,640-4.]); 
                 if cflip: g=g.copy(); g[...,0]=2*1160-g[...,0]
                 q=(g-o)@M['crest'][:2,:2].T+M['crest'][:2,2]; tx=s.crest[kind]; uv=(u-s.org)/np.array(tx.size); S.mesh(tx,q,uv=uv); continue
             if n=='crown' and held: oo=s.orig(view)['armUp']; S.sprite_m(s.crown,M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]]),**fx); continue

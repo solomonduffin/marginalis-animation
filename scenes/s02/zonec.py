@@ -1,10 +1,10 @@
 """Zone C, 10-19 s: the crooked house, two builders, the pig who gains a hat, the Fool and the snail, the dark trunk."""
-from kit import *; import math, numpy as np, valley
+from kit import *; import math, os, numpy as np, valley; from PIL import Image
 C='assets/cut/s02/'; K='assets/cut/cast/'; P2='assets/plates/s02/'; sin=math.sin
 GAG=11.72           # beam meets cap
-PEEK=12.5; OUT=13.; TRIP=14.375; FLAT=14.625; SIT=15.125; TIP=16.25; DRY=16.625; UP=17.125
+PEEK=12.875; OUT=13.25; TRIP=14.25; FLAT=14.625; SEAT=15.375; SIT=15.625; TIP=16.375; DRY=16.875; UP=17.125
 RX,RY=2948,374; FX=3600; SX=3668; FH=470
-def setup(S): S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.snail=Puppet(S,K+'snail')
+def setup(S): S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.fool=Puppet(S,C+'fool2'); S.snail=Puppet(S,K+'snail'); S.hull={n:_hull(S.fool,n) for n in {k for v in WEIGHT.values() for k in v}}; S.toe0=3560
 def ground(S,x,y,w,h=22,k=.40,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
 SH=dict(shadow=.42,shadow_blur=10,shadow_off=(5,8))
 def house(S,t):
@@ -44,35 +44,76 @@ def snail(S,t):
     if TRIP<=p<SIT: pose['neck']=(-6,120,34,.58,.9); pose['head']=(-4,90,30,.8,.8); face='blink'
     elif quiet: pose['neck']=(-8 if p<TIP else keys(p,[(TIP,-8),(TIP+.2,8),(TIP+.35,8),(TIP+.5,-8)]),0,0); pose['head']=(-10,0,0); face='up' if p<SIT+.7 or p>SIT+.85 else 'blink'
     ground(S,x,414,120,12,.45); S.snail.draw(x,416,84,t=t,pose=pose,face=face,flip=True,seed=8,shadow=.38,shadow_blur=7,shadow_off=(3,5))
+# ---- the Fool. fool2 is the Fool of assets/cut/fool with purpose-made legs, seat, open hand and a sleeve that hangs by itself (bake_fool2.py)
+def _hull(P,n):
+    """outline points of a part, for setting a pose down on the ground"""
+    a=np.asarray(Image.open(os.path.join(P.dir,P.parts[n]['img'])))[...,3]>90; ys,xs=np.where(a); q=[]
+    for d in np.linspace(0,2*np.pi,28,endpoint=False): i=int(np.argmax(xs*np.cos(d)+ys*np.sin(d))); q.append((xs[i],ys[i],1.))
+    return np.array(q,float).T
+WEIGHT=dict(sit=('seat','sitL','sitR','torso','armL'),kneel=('kneL','kneR'),crouch=('croL','croR'),stand=('shinL','shinR'),prone=('torso','hips','armL','legL','legR'))
+def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,arm=None,slv=0,**kw):
+    """draw one pose. grp: which legs. T: tilt of the stick on the page whatever the arm does; plant: slide the hand along the stick until its end is on the ground.
+    The body is always set down on its lowest point; lift raises it. toe: slide the pose until the toe of the leading foot is at that x. slv: turn of the hanging sleeve, where it lies on the ground."""
+    F=S.fool; po=dict(dangle(t)); po.update({k:v for k,v in add(dangle(t),pose).items()}); a=lambda k:(po.get(k,0)[0] if isinstance(po.get(k,0),tuple) else po.get(k,0)); body=a('root')+a('torso'); R_=body+a('armR')+a('foreR'); L_=body+a('armL')
+    po['sleeveR']=a('sleeveR')+slv-.92*(((R_+180)%360)-180); po['tasB']=a('tasB')-.6*slv
+    if arm: po['drapeL']=-(L_+a('foreLs'))+8
+    if T is not None: po['m_stick']=T-R_
+    F.parts['m_stick']['pivot'][1]=155.+grip; r=a('root'); s=FH/F.h; show=('marotte',)+((grp,) if grp in('sit','kneel','crouch') else ())+((arm,) if arm else ()); po['root']=(r,0,0)
+    M=F.solve(x,Y,FH,po,flip=True,seed=9,t=t); low=max(float((M[n]@S.hull[n])[1].max()) for n in WEIGHT[grp]); po['root']=(r,0,Y+5-low-lift); M=F.solve(x,Y,FH,po,flip=True,seed=9,t=t)
+    if toe is not None: x+=toe-F.point(M,'shinL',72,1185)[0]
+    elif grp in('sit','prone'): x+=x-F.point(M,'hips',358,168)[0]      # x is where the hips are, however he is turned
+    if toe is not None or grp in('sit','prone'): M=F.solve(x,Y,FH,po,flip=True,seed=9,t=t)
+    if plant: h=F.point(M,'foreR',196,208); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))))
+    F.draw(x,Y,FH,t=t,pose=po,flip=True,seed=9,show=show,**{**SH,**kw}); F.parts['m_stick']['pivot'][1]=155.; return x,M
+LOOK=(-1,1)                                       # mirrors the head only: he looks back over his shoulder
 def fool_behind(S,t):
-    """drawn before the house: first the cock's head, then the delighted face, round the corner post"""
+    """drawn before the house: first the cock's head, then the delighted face, round the corner post; he looks after the dog"""
     p=step(t)
     if not PEEK<=p<OUT: return
-    i=int(round((p-PEEK)*8)); x=[3326,3352,3372,3384][min(i,3)]; r=[-13,-13,-17,-19][min(i,3)]
-    S.fool.draw(x,334,FH*.96,t=t,pose=add(dangle(t),dict(root=(r,0,0),head=[-8,10,-6,4][min(i,3)],crest=[-10,-18,14,-6][min(i,3)],armR=-6,foreR=-14,armL=[-14,-14,40,56][min(i,3)],foreL=[-20,-20,20,30][min(i,3)],m_stick=8,m_head=[0,0,-10,8][min(i,3)])),face='delight',mface='happy',flip=True,show=('marotte',),seed=9,**SH)
+    i=int(round((p-PEEK)*8)); x=[3340,3368,3384,3384][min(i,3)]; r=[-13,-15,-19,-19][min(i,3)]
+    pose=add(dangle(t),dict(root=(r,0,0),head=[-8,8,-6,4][min(i,3)],crest=[-10,-18,14,-6][min(i,3)],armR=-6,foreR=-14,sleeveR=20,armL=[-14,20,50,56][min(i,3)],foreL=[-20,0,20,30][min(i,3)],m_stick=8,m_head=[0,-10,8,8][min(i,3)])); S.fool.draw(x,334,FH*.96,t=t,pose=pose,face='delight',mface='happy',flip=True,show=('marotte',),seed=9,**SH)
+def dust(S,t,t0,x,y,n=60,w=300,seed=4):
+    v=step(t)-t0
+    if not 0<=v<.9: return
+    r=np.random.RandomState(seed); q=r.uniform(0,1,n); vx=r.uniform(-230,230,n); f=np.stack([x+q*w+vx*v*.6,y+4-r.uniform(60,260,n)*v+420*v*v],1); f[:,1]=np.minimum(f[:,1],y+r.uniform(0,20,n)); cols=np.array([(.95,.93,.84,1),(.84,.28,.20,1),(.47,.62,.24,1),(.35,.52,.20,1)])[r.randint(0,4,n)]; S.points(f,np.stack([r.uniform(6,13,n),r.uniform(4,8,n)],1),cols,rot=q*300+v*400)
+HX=3946                                           # where he sits
 def fool(S,t):
-    p=step(t); H=FH; Y=398; kw=dict(show=('marotte',),seed=9,**SH); d=dangle(t)
+    p=step(t); Y=398
     if p<OUT: return
-    if p<13.625:                                  # out he skips, over the dog
-        x=keys(p,[(OUT,3506),(13.625,FX-84)],ease=lambda v:v); y=keys(p,[(OUT,380),(13.625,Y)]); u=(p-OUT)/.625; up=[-10,-46,-74,-60,-16][min(4,int(round((p-OUT)*8)))]
-        ground(S,x,Y,150,18,.42*(1+up/110)); S.fool.draw(x,y,H,t=t,pose=add(d,dict(root=(3,0,up),torso=3-6*sin(u*3.1),head=-6+12*u,legL=26*sin(u*3.1),shinL=-34*sin(u*3.1),legR=-30*sin(u*3.1),shinR=40*sin(u*3.1),armL=40+34*sin(u*3.1),foreL=22,armR=-22,foreR=-16,m_stick=8,m_head=9*sin(p*12),crest=12*sin(p*15))),face='delight',mface='shock' if .2<u<.8 else 'happy',flip=True,**kw); return
-    if p<TRIP:                                    # pleased with everything, walks on, telling the Marotte about it
-        x=keys(p,[(13.625,FX-84),(TRIP,FX)],ease=lambda v:v); nod=16*max(0,sin((p-13.75)*15)) if 13.875<=p<14.25 else 0
-        pose=add(walk(p,1.15,.7),d,dict(head=8 if p<14.2 else 0)); pose['armR']=-14+3*sin(p*5); pose['foreR']=-16; pose['m_stick']=8; pose['m_head']=nod; ground(S,x,Y,150,18)
-        S.fool.draw(x,Y,H,t=t,pose=pose,face='happy' if p<14.125 else 'delight',swap={'eyes':'right'},mface='happy',flip=True,**kw); return
-    if p<SIT:                                     # toe, air, and down on his front, chest and head up on his hands
-        i=int(round((p-TRIP)*8)); rot,dx,dy=[(-20,14,-10),(-50,60,-46),(-84,64,-34),(-78,72,-52),(-84,72,-34)][min(i,4)]; ground(S,FX+(60 if i<2 else 210),Y+4,220 if i<2 else 400,24,.45)
-        a=dict(root=(rot,dx,dy),armL=72,foreL=-10,armR=-74,foreR=-30,legL=18,shinL=30,legR=-20,shinR=26,head=-14,tasA=30,tasB=-30) if i<2 else dict(root=(rot,dx,dy),torso=[34,50,46][min(i-2,2)],head=[-16,22,16][min(i-2,2)],armL=-20,foreL=-6,armR=-52,foreR=-30,legL=6,shinL=[40,20,26][min(i-2,2)],legR=-6,shinR=[14,48,34][min(i-2,2)],earL=22 if i==2 else -8,earR=-22 if i==2 else 8,crest=20 if i==2 else -14,m_head=20 if i==2 else -6)
-        S.fool.draw(FX,Y,H,t=t,pose=a if i<3 else add(a,d),face='shock' if i<4 else 'stare',mface='shock',flip=True,**kw)
-        if i>=2:
-            v=p-FLAT; r=np.random.RandomState(4); n=60; q=r.uniform(0,1,n); vx=r.uniform(-230,230,n); f=np.stack([FX+60+q*300+vx*v*.6,Y+4-r.uniform(60,260,n)*v+420*v*v],1); f[:,1]=np.minimum(f[:,1],Y+r.uniform(0,20,n)); cols=np.array([(.95,.93,.84,1),(.84,.28,.20,1),(.47,.62,.24,1),(.35,.52,.20,1)])[r.randint(0,4,n)]; S.points(f,np.stack([r.uniform(6,13,n),r.uniform(4,8,n)],1),cols,rot=q*300+v*400)
-        return
-    if p<UP:                                      # sits; the two look at each other; he bows and lifts the point of his cap; the Marotte looks at him
-        v=p-SIT; b=0 if p<TIP else [.5,1.,1.,1.,.4][min(4,int(round((p-TIP)*8)))] if p<TIP+.625 else 0; dry=p>=DRY; ground(S,FX+272,Y+4,300,26,.48)
-        pose=dict(root=(0,0,206),torso=-5-17*b,head=-11-9*b+(0 if not dry else 9),legL=112,shinL=-96 if v>.12 else -70,legR=74,shinR=6,armR=-88+17*b,foreR=-58,m_stick=142,armL=14+62*b,foreL=-10+162*b,earL=-30*b,crest=-10*b,m_head=0 if not dry else -14)
-        pose=add(pose,d,dict(head=1.*sin(p*2),earL=8*(v<.3),earR=-8*(v<.3)))
-        S.fool.draw(FX+272,Y,H,t=t,pose=pose,face=pick(p,[(0,'stare'),(SIT+.625,'blink'),(SIT+.75,'curious'),(TIP,'happy'),(DRY+.25,'worry')]),swap={'eyes':'right'} if p>=DRY+.25 else {'eyes':'left'} if SIT+.75<=p<TIP else None,mface=pick(p,[(0,'shock'),(SIT+.5,'calm'),(DRY,'smug')]),**kw); return
-    x=keys(p,[(UP,FX+272),(UP+.25,FX+272),(19.,FX+272+560)],ease=lambda v:v); mv=p>=UP+.25; ground(S,x,Y,150,18); S.fool.draw(x,Y,H,t=t,pose=add(walk(p,1.3,.9),d,dict(head=-3)) if mv else add(idle(p),d,dict(root=(0,0,30),legL=10,legR=-10,torso=6)),face='happy',mface='smug',flip=True,**kw)
+    n=int(round((p-OUT)*8))
+    if n<5:                                       # knees bend on the timber, a hop with the knees up, a landing that gives, and up
+        x=[3478,3506,3528,3540,3546][n]; gy=[372,372,392,398,398][n]; lift=[0,58,46,0,0][n]; g='crouch' if n in(0,3) else 'stand'
+        ground(S,x+(0 if n else -6),gy,170,18,.45*(1-lift/110)); q=[dict(torso=-14,head=10,armL=-30,foreL=-10,armR=-30),dict(torso=4,head=-8,legL=52,shinL=-78,legR=20,shinR=-64,armL=95,foreL=15,armR=-60,foreR=-10,crest=14),dict(torso=-2,head=-4,legL=40,shinL=-40,legR=6,shinR=-34,armL=80,foreL=20,armR=-48,crest=18),dict(torso=-16,head=12,armL=40,foreL=10,armR=-36,crest=-18),dict(root=(-3,0,0),torso=-3,head=-3,legL=8,legR=-10,armL=22,armR=-18)][n]
+        fd(S,t,x,q,g,T=[14,30,26,10,8][n],Y=gy,lift=lift,face='delight',mface='shock' if n in(1,2) else 'happy',swap={'eyes':'left'}); return
+    if p<TRIP:                                    # walks on with his nose in the air, eyes on the dog far ahead
+        u=(p-OUT-.625)/(TRIP-OUT-.625); x=3552+(S.toe0-3552)*u; pose=add(walk(p,1.15,.7),dict(head=9,torso=2)); pose['armR']=-14+3*sin(p*5); pose['foreR']=-16; ground(S,x,Y,150,18)
+        fd(S,t,x,pose,'stand',T=8,face='happy',swap={'eyes':'left'},mface='happy'); return
+    if p<SEAT:
+        n=int(round((p-TRIP)*8)); 
+        if n<2:                                   # the toe stops dead against the shell; everything above it goes on
+            pose=[dict(root=(-5,0,0),torso=-3,head=-6,legL=27,shinL=-6,legR=-13,shinR=-6,armL=48,foreL=10,armR=-40,foreR=-14,crest=-16),dict(root=(-15,0,0),torso=-9,head=16,legL=36,shinL=-8,legR=-22,shinR=-10,armL=100,foreL=16,armR=-80,foreR=-26,crest=-26,earL=24,earR=-24)][n]
+            ground(S,S.toe0-14,Y+2,170,18,.45); fd(S,t,3600,pose,'stand',T=[16,38][n],toe=3636,face='happy' if n==0 else 'shock',swap={'eyes':'wide'} if n==0 else None,mface='shock'); return
+        if n==2:                                  # air
+            ground(S,3770,Y+4,330,22,.30); fd(S,t,3705,dict(root=(-56,0,0),torso=-8,head=26,legL=26,shinL=-40,legR=-20,shinR=-46,armL=112,foreL=20,armR=-70,foreR=-20,crest=-30,earL=30,earR=-30),'prone',T=-28,grip=700,lift=46,toe=3662,face='shock',mface='shock'); return
+        if n<6:                                   # flat on his front, heels in the air; the heels come down; a long moment
+            k=n-3; ground(S,3850,Y+4,470,26,.55); fd(S,t,3764+6*k,dict(root=([-92,-86,-88][k],0,0),torso=[6,16,10][k],head=[-14,34,24][k],legL=[-6,2,0][k],shinL=[-96,-60,-24][k],legR=[4,-2,2][k],shinR=[-62,-84,-12][k],armL=[128,134,132][k],foreL=[14,8,10][k],armR=[96,92,92][k],foreR=10,crest=[-24,16,0][k],earL=[30,-14,0][k],earR=[-30,14,0][k]),'prone',T=[-84,-74,-82][k],grip=[1150,1100,1150][k],slv=-60,lift=[0,9,0][k],face=['shock','shock','stare'][k],mface='shock' if k<2 else 'worry')
+            dust(S,t,TRIP+.375,3790,Y); return
+        k=n-6; rot,x,l=[(-140,3846,0),(-232,3896,0),(-326,3934,0)][k]; ground(S,x+10,Y+4,300,26,.55)          # over he goes: head down, on his back, up on his seat
+        fd(S,t,x,dict(root=(rot,0,0),torso=[-22,-16,-10][k],head=[-30,-26,-14][k],armL=[70,60,50][k],foreL=[40,34,20][k],armR=[20,-20,-30][k],foreR=0,crest=[30,40,20][k],earL=[-30,-40,-20][k],earR=[30,40,20][k]),'sit',T=[-52,-14,34][k],grip=[1250,1300,900][k],lift=l,slv=[0,0,-50][k],face=['shock','shock','blink'][k],mface='shock'); dust(S,t,TRIP+.375,3790,Y); return
+    if p<UP:                                      # sits; the stars go; he looks round; the two consider each other; hand to the cap, a bow, a flourish
+        v=int(round((p-SEAT)*8)); w=int(round((p-TIP)*8)); back=v>=3; ground(S,HX+20,Y+6,380,30,.62); ground(S,HX+6,Y+1,250,16,.60)
+        pose=dict(root=([-7,3,0][min(v,2)],0,0),torso=[-9,5,-2][min(v,2)]+1.*sin(p*2.4),armR=6,foreR=-14,armL=46,foreL=-34,tasA=-20,head=[10,-8,-2][min(v,2)]); hv=[10,-8,-2][min(v,2)]; T=[62,70,74][min(v,2)]; arm=None
+        if back: hv=9+1.2*sin(p*2.1); pose['torso']+=5
+        if w>=0:
+            arm='salute' if w<5 else None; e=min(w,5); pose.update(armL=[62,92,95,96,58,24][e],torso=[4,8,15,16,6,2][e]); pose['foreLs']=([-70,-118,-116,-117,-40,0][e]-pose['torso']-pose['armL']); hv=[6,12,24,25,12,8][e]; pose['crest']=[0,8,26,20,0,-6][e]
+        dry=p>=DRY; pose['head']=(hv,0,0)+(LOOK if back else (1,1)); pose['m_head']=(-62 if not dry else -40,0,0)+(LOOK if not dry else (1,1))
+        fd(S,t,HX,pose,'sit',T=T,grip=0,arm=arm,slv=-58,face=('blink' if v in(0,2) else 'worry' if v==1 else pick(p,[(0,'stare'),(SEAT+.75,'blink'),(SEAT+.875,'curious'),(TIP,'happy'),(TIP+.25,'happy'),(TIP+.625,'happy')])),swap={'eyes':'left'} if SEAT+.875<=p<TIP+.125 else None,mface=pick(p,[(0,'shock'),(SEAT+.5,'calm'),(DRY,'smug')])); return
+    n=int(round((p-UP)*8))
+    if n<4:                                       # leans on the stick, one knee, half way, up
+        x=[HX,HX+4,HX+10,HX+18][n]; g=['sit','kneel','crouch','stand'][n]; ground(S,x,Y+3,[360,330,220,160][n],22,.55)
+        q=[dict(torso=9,head=4,armR=-74,foreR=-46,armL=48,foreL=-30),dict(root=(4,0,0),torso=-12,head=10,armR=-52,foreR=-40,armL=20,foreL=26),dict(root=(-3,0,0),torso=-13,head=8,armR=-40,foreR=-26,armL=34,foreL=16),dict(root=(1,0,0),torso=3,head=-6,legL=9,legR=-9,armR=-18,foreR=-16,armL=12)][n]
+        fd(S,t,x,q,g,T=[3,2,4,7][n],plant=True,face=['happy','blink','happy','happy'][n],mface='smug'); return
+    x=HX+22+(p-UP-.5)*330; ground(S,x,Y,150,18); pose=add(walk(p,1.3,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,face='happy',mface='smug')
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
 def actors(S,t):

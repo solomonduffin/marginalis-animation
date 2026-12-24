@@ -1,18 +1,19 @@
-"""The last picture of scene 5 without the Fool, in three sheets: backdrop, tub, front crowd. Drawn with scene 5's own code on the CPU; run again when scene 5 changes. python scenes/s06/bake_flat.py [t]"""
+"""The last picture of scene 5 without the Fool, in three sheets: backdrop, tub, front crowd. Scene 5's own draw() runs on the CPU stand-in; at its calls of tub() and fool() the sheet is changed.
+Run again when scene 5 changes: python scenes/s06/bake_flat.py [t]"""
 import sys,os; sys.path[:0]=['scenes/s06','.']
 import numpy as np, importlib.util; from PIL import Image; from cpu import CPU
 CPU.shader=lambda s,*a,**k:None
 q=importlib.util.spec_from_file_location('s05','scenes/s05/scene.py'); m=importlib.util.module_from_spec(q); q.loader.exec_module(m); T=float(sys.argv[1]) if len(sys.argv)>1 else 15.95
-S=CPU(1.); m.setup(S); O='assets/plates/s06/'
-def pic(fn,name,alpha=True):
-    F=[]
-    for bg in((0,255) if alpha else (0,)):
-        S.begin(T); S.b[:]=bg; S.camera(0,0,0,1.); fn(); F.append(S.b.copy())
-    if alpha: a=1-np.clip((F[1]-F[0]).mean(-1,keepdims=True)/255,0,1); c=np.where(a>.004,F[0]/np.maximum(a,.004),0); im=np.dstack([c,a*255])
-    else: im=np.dstack([F[0],np.full(F[0].shape[:2],255.)])
-    Image.fromarray(im.clip(0,255).astype(np.uint8)).save(O+name+'.png'); print(name)
-def back(): m.sky(S,T); m.clouds(S,T); m.town(S,T); m.birds(S,T); m.folk(S,T,(0,400))
-def front(): m.folk(S,T,(400,999)); m.kneelers(S,T); m.bearers(S,T); m.marotte(S,T)
-pic(back,'flat_back',False); pic(lambda:m.tub(S),'flat_tub'); pic(front,'flat_front')
-def fool(): back(); m.tub(S); m.fool(S,T); front()
-S.begin(T); S.camera(0,0,0,1.); fool(); Image.fromarray(S.finish()).resize((960,540)).save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/s05end.jpg')
+S=CPU(1.); m.setup(S); O='assets/plates/s06/'; tub0,fool0=m.tub,m.fool; L={}
+def run(bg):
+    L.clear(); S.begin(T); S.b[:]=0
+    def next_(n,b=None): L[n]=S.b.copy(); S.b[:]=bg
+    m.tub=lambda *a:(next_('back'),tub0(*a)); 
+    def fool(*a,**k): next_('tub'); keep=S.b; S.b=S.b.copy(); r=fool0(*a,**k); S.b=keep; return r
+    m.fool=fool; m.draw(S,T); L['front']=S.b.copy(); return {k:v for k,v in L.items()}
+A,B=run(0),run(255)
+yy,xx=np.mgrid[:1080,:1920]; d=np.hypot((xx-960)/540,(yy-540+236)/540); A['back']+=(np.array([1.,.80,.42])*255*(.16*np.exp(-d*d*1.1)+.05)[...,None])     # its warm light, which the stand-in leaves out
+for n in('back','tub','front'):
+    if n=='back': im=np.dstack([A[n],np.full(A[n].shape[:2],255.)])
+    else: a=1-np.clip((B[n]-A[n]).mean(-1,keepdims=True)/255,0,1); im=np.dstack([np.where(a>.004,A[n]/np.maximum(a,.004),0),a*255])
+    Image.fromarray(im.clip(0,255).astype(np.uint8)).save(O+f'flat_{n}.png'); print(n)

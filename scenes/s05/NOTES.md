@@ -1,6 +1,6 @@
 # s05 MIRACLES (16.0 s)
 
-**Hand-over to s06 (last frame, fixed):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, pose `dict(armL=30,foreL=34,armR=-10,foreR=-14,torso=-2,head=3,crest=6,legL=-2,legR=3)` + dangle, face 'smug', eyes gold (emit .25), show=('crown',), compass in the hand on screen right (h_compass.png at foreL (326,408), turned -8, scale .235): the same as `fool_wide()` of s06 at p=0. He stands on the tub lid (centre 0,196; 210 wide). Behind his head the sun as a plain gold disc, centre (0,-236), radius 231. Horizon of the ground y 262. All others kneel. The Marotte stands at left, about (-640,508).
+**Hand-over to s06 (last frame, fixed):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, pose `dict(armL=30,foreL=34,armR=-10,foreR=-14,torso=-2,head=3,crest=6,legL=-2,legR=3)` + dangle, face 'smug', eyes gold (emit .25), show=('crown',), compass in the hand on screen right (h_compass.png at foreL (326,408), turned -8, scale .235): the same as `fool_wide()` of s06 at p=0. He stands on the tub lid (centre 0,196; 210 wide). Behind his head the sun as a plain gold disc, centre (0,-236), radius 231. Horizon of the ground y 262. All others kneel. The Marotte stands at left, about (-740,508).
 
 **IN (from s04):** ring centre (0,-40) r 330 at camera (0,-290): the painted sun, asleep, fills it. The Fool hangs in it in the last pose of s04.
 

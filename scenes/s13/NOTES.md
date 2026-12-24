@@ -42,7 +42,8 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 | 14.25-15.0 | he looks at her | the quietest moment of the scene |
 | 15.125-15.75 | he draws the Compass to his chest | cloth, one cap bell |
 | 15.2-15.95 | the circle draws itself round him | one pure sine-like tone, a little off the choir's note; it fades 16.7-17.5 |
-| 16.25 | he looks back | nothing |
+| 16.25-16.75 | he looks back at her, whole in the frame, inside his circle | nothing; hold the breath |
+| 16.75-17.6 | he rises out of the picture | cap bells going away |
 | 16.5-17.75 | her hand comes down; 17.375 she closes her eyes and bows | the hum returns, one voice short |
 | 18.0-19.0 | the ring closes | `bell_glass` once at 18.95, when the last hands meet |
 | 16.4-20.6 | the light grows (in view from 18.2) | warmth and brightness swell; this is the only crescendo |
@@ -50,3 +51,12 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 | 19.75-20.7 | the light settles into flat bands | s14's sound may begin underneath |
 | 21.0 | cut on the disc | hard cut |
 
+## Known weak spots
+- The Fool overlaps the inner rings while the camera goes down (9.3-10.3): he crosses in front of the ring of 48.
+- The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
+- Close to the lens (14-15 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
+- `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
+
+## The two joins (checked)
+- IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
+- OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (still of 20:18). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.

@@ -1,0 +1,30 @@
+# s07 The tower (19.0 s)
+Files: `scene.py` (everything on screen), `lib.py`, `bake_wall.py`, `bake_wood.py`, `bake_top.py`, `bake_veil.py`, `bake_birds.py` (plates and cut-outs), `cpu.py` (layout preview without the GPU: `cpu.py out.jpg 3.25,9 2`).
+
+## What happens
+- 0.00 the gold line of s06 at x=0, the rest dark. 0.50 first stones jump out of the line; the light comes up; the tower builds itself outward and upward.
+- 1.00 the camera leaves the ground: mortar man, three carriers, tub. 1.9 the snail is on the right edge of the tower. It is there again on every storey.
+- 2.1 platform 1 claps on. 3.25 **the slap**: mortar on the bricklayer's hat, a man at the window has come to watch and laughs. Ladder man, hoist, a lover going up in a basket.
+- 4.3-5.9 storey 2: a man runs in the treadwheel (it is what pulls the basket), four carry a fifth who has had enough, two birds.
+- 5.8-7.6 storey 3: carriers with the hat of Order, in lockstep, round and round the tower; the overseer beats time in the doorway. The sky turns from blue to crimson.
+- 8.25 storey 4: four trumpeters blow, six birds go up. The hem of the robe hangs down to here.
+- 9.2-10.4 a man holds up a very small moon and moves it aside for us.
+- 10.25-11.7 we go through a gold cloud; its upper edge uncovers the Fool.
+- 12.10 the camera stops. 12.62 the cock's head on the cap turns first. 12.87 the gold eyes become human. 13.00 the halo stops.
+- 13.62 he reaches, 14.00 he holds the Marotte, 14.37-15.12 tenderness, eyes shut from 14.62.
+- 15.25 the gold comes back into the eyes and the halo starts with a clunk. 15.50 the hand opens. 15.75 the Marotte drops.
+- 15.86-19.0 the fall, past everything again in reverse, faster and faster. From 18.42 the streak plate of s08 comes up under ours, on the clock of s08.
+
+## Handover
+- IN: line at x=0, full height, everything else at about a tenth of its light.
+- OUT: Marotte centre (0,0), 300 tall, pivot .52 from the foot, rotation -6-48*k with k=(p-15.75)*8, so k=25 on the last pose. s08 goes on with k=26. `out/handover/s07_last.png`.
+
+## Sources (names in research/sources)
+babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchronik_ark_carpenters, weltchronik_golden_image, alexandre_tomb_builders, manesse_basket_hoist (basket), manesse_poet_among_birds_flowers (birds), miracles_three_moons (moon), getty_ms101_rebel_angels_gold (cloud bands), throne_frondenberg_coronation (throne), gold_worn_luke (gold ground). Shared: villagers, trumpeters, snail, Fool, Marotte, valley planes of s02. Streak plate: assets/cut/s08/streak.png (read only).
+
+## Decisions
+- The walls are painted anew from washes, mortar strokes and openings taken from the Getty leaf, because no scan has a tower of 5000 units. Platforms, wheel, ladder and halo are drawn.
+- The Marotte is 640 units at the throne (not 300), so that the tenderness can be read.
+
+## Sound cues
+0.50-2.40 stones clicking into place, faster and faster, low to high | 2.10 wooden clap (platform) | 3.25 wet slap, 3.37 a laugh inside the wall | 2.4-6.0 pulleys, rope | 4.3-6.0 wooden wheel, running feet, eight steps a second | 5.8-8.0 feet in lockstep, four poses a step, a stick beating time | 8.25 trumpets, wings | 9.4 small creak (moon) | 10.25-11.7 soft rush of cloud, choir opens | 12.0-13.0 halo ratchet, eight clicks a second | 13.00 ratchet stops, silence | 14.00 tiny bell (Marotte held) | 14.37-15.12 one warm held note | 15.25 clunk, ratchet starts again | 15.50 hand opens, no sound | 15.75 bell | 15.86-19.0 wind rising, all the storeys backwards and too fast: trumpets 17.4, feet 18.0, wheel 18.4, slap 18.8 | 19.0 cut

@@ -1,6 +1,7 @@
 # included by geo.py. Pop-ups stand on ridges (odd j); people: (time, row i from near to far, ridge j). They never hurry and never look up.
 CI,CH=12.0,5.6
-for k,j in enumerate((9,11,13,15)): pop('castle',CI,j,CH,(max(0,k/4-.006),0,min(1,(k+1)/4+.006),1),dy=.06*(k%2))
+CUTS=(0,.168,.4136,.594,1)      # between the buildings: gate tower, keep, tall tower, wall with the round tower
+for k,j in enumerate((9,11,13,15)): pop('castle',CI,j,CH,(max(0,CUTS[k]-.004),0,min(1,CUTS[k+1]+.004),1),dy=.06*(k%2))
 rg=np.random.default_rng(4)
 for i0,js,h0 in [(14.6,(3,5,7,17,19,21,23,25,27),2.9),(15.8,(1,3,5,7,9,17,19,21,23,25),3.1),(9.0,(23,25,27),2.3),(8.2,(1,3),2.4),(6.3,(25,27),2.0),(17.2,(1,4,8,18,22,26),2.7)]:
     for j in js: pop('tree_round' if rg.random()<.62 else 'tree_flora',i0+rg.uniform(-.35,.35),j,h0*rg.uniform(.82,1.18),flip=rg.random()<.5)

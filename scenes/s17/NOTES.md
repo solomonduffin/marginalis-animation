@@ -5,19 +5,25 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
 - The Fool, his crown and the Marotte: the shared puppets in `assets/cut/fool`, Cloisters Playing Cards, about 1475-80 (Met, CC0). The back view, the crossed legs and the raised arm are drawn new in the same ink and pigments.
-- At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); angel head and wing-tip: `ethiopian_green` of docs/cast/world.md.
+- At the edge: cat paw and head `w102_f078v_cat_cymbal`, cock head and claw `w102_f077v_cock_censer`, rabbit after `w102_f081r_rabbit_belltower` (Walters W.102, CC BY-SA); angel head and wing-tip `w835_michael_yellow` (Walters W.835, Ethiopia; as `ethiopian_green` in the cast).
 
 ## Decisions
 - The outline Fool is his own ink: lines lifted from the card by a black-hat filter, laid on bare skin. Line, pigment and arrival time are three rigs with the same joints, so the colour can soak from the lap outwards at any pose.
-- Colour arrives twice: a red wash first, the true pigments a moment behind it. The face is last, the eyes last of all.
+- Colour arrives twice: a red wash first, the true pigments a moment behind it. The face blushes instead of turning red (full red looked like a devil); the eyes are last of all.
 - The page is darkest during the hold, so that the uncoloured Fool is the palest thing on it. The warmth returns with the Marotte.
 - The crown catches on the edge of the hole, hesitates, then goes.
 - The camera rests close on the hole, right of centre, so that moving back uncovers the Fool.
 - The first frame corrects for the house grade and measures #E9DDC0.
 - Figures: 8 poses a second. Camera, wind, fibres, dust, light and the soaking colour: smooth.
 
+## Weak spots
+- The crossed legs and the back view are plainer than the parts cut from the card.
+- The left hand is one fixed cut from the card: it rests on the thread, it does not close round it.
+- The look over the shoulder uses the card's three-quarter face, so the head turns less than a real one would.
+- The four rips added to the hole are a little regular.
+
 ## For s18 (same set)
-`sys.path.insert(0,'scenes/s17'); from world import World,GY`; `W=World(S)`; `S.camera(-292,16,0,1)`; `W.page(t,group,**mood(29))`; `W.fibres(t)`; `W.dust(t)`. Hole centre is world (0,0), the ruled line is y=212, the Fool sits at x=-470 (450 tall), the Marotte stands at x=-1010 (358 tall). The last frame is `out/handover/s17_last.png`.
+`sys.path.insert(0,'scenes/s17'); from world import World,GY`; `W=World(S)`; `S.camera(-292,16,0,1)`; `W.page(t,group,**L)` with L = `{'night': 1.0, 'dark': (0.46, 0.32, 0.165), 'warm': (1.26, 1.0, 0.85), 'pool': (-380.0, -60, 990.0, 620.0), 'glow': (-480, 20, 430, 0.55)}`; `W.fibres(t)`; `W.dust(t)`. Hole centre is world (0,0), the ruled line is y=212, the Fool sits at x=-470 (450 tall), the Marotte stands at x=-1010 (358 tall). The last frame is `out/handover/s17_last.png`.
 
 ## Sound cues (seconds in the scene)
 | t | cue |

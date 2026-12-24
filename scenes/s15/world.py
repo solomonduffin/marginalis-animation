@@ -75,7 +75,14 @@ mM=Mat('moon',1.,0.); fw=(MOON-CAM0)/MD; rt=np.cross(fw,[0,0,1.]); rt/=np.linalg
 gn=mM.N('ShaderNodeNewGeometry').outputs['Normal']; dt=mM.N('ShaderNodeVectorMath',operation='DOT_PRODUCT'); mM.L(gn,dt.inputs[0]); dt.inputs[1].default_value=LV; ml=mM.math('ADD',mM.math('MULTIPLY',dt.outputs['Value'],.5),.5)
 def sst(a,b): n=mM.N('ShaderNodeMapRange',interpolation_type='SMOOTHSTEP'); mM.L(ml,n.inputs[0]); n.inputs[1].default_value=a; n.inputs[2].default_value=b; return n.outputs[0]
 mc=mM.mix(sst(.26,.42),lin((.60,.63,.63)),lin((.775,.77,.725))); mc=mM.mix(sst(.44,.66),mc,lin((.93,.90,.82))); vt=mM.tex('assets/plates/s15/land_back.jpg',mM.N('ShaderNodeTexCoord').outputs['UV'],ext='MIRROR'); mc=mM.mix(.35,mc,mM.mix(1.,vt.outputs[0],(1.6,1.6,1.62),'MULTIPLY'),'MULTIPLY'); em=mM.N('ShaderNodeEmission'); mM.L(mc,em.inputs[0]); em.inputs[1].default_value=1.; mM.haze(1e6,shader=em.outputs[0],swallow=True)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=80,radius=MR,location=MOON); moon=bpy.context.object; bpy.ops.object.shade_smooth(); moon.data.materials.append(mM.m); moon.rotation_euler=(.5,.4,.2)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=80,radius=MR,location=MOON); moon=bpy.context.object; bpy.ops.object.shade_smooth(); moon.data.materials.append(mM.m); moon.rotation_euler=(0,0,0)
+from mathutils import Euler
+MV0=np.zeros(len(moon.data.vertices)*3,'f4'); moon.data.vertices.foreach_get('co',MV0); MV0=MV0.reshape(-1,3)@np.array(Euler((.5,.4,.2)).to_matrix()).T
+def moon_round(t):
+    """a wide lens draws a ball near the edge as an egg; an inked moon stays round"""
+    p,_,_,f,_=view(t); d=unit(MOON-p); c=float(d@f); e=d*c-f; n=float(np.linalg.norm(e)); v=MV0
+    if n>1e-4: e/=n; v=MV0-(1-c)*np.outer(MV0@e,e)
+    moon.data.vertices.foreach_set('co',(v*(c if n>1e-4 else 1.)).ravel().astype('f4')); moon.data.update()
 mD=Mat('ship',.7,.12); mD.cool=True
 def shipmat():
     tc=mD.N('ShaderNodeTexCoord').outputs['Object']; mp=mD.N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.5,.5,.09); mD.L(tc,mp.inputs[0]); n=mD.N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9.; n.inputs['Detail'].default_value=8.; mD.L(mp.outputs[0],n.inputs[0])
@@ -132,7 +139,7 @@ C=bpy.data.cameras.new('c'); C.sensor_width=36; C.clip_end=20000; CO=bpy.data.ob
 def update(sc,dg=None):
     t=sc.frame_current/24. if FT_OVER[0] is None else FT_OVER[0]
     V=fold(t); me.vertices.foreach_set('co',V.reshape(-1).astype('f4')); me.update(); land.matrix_world=Matrix(body(t).tolist())
-    d=dusk(t); 
+    d=dusk(t); moon_round(t)
     for k,(p,cc) in enumerate(SKY): a=np.array(lin(cc)); b=np.array(lin(NIGHT[k])); x=a**(1-d)*b**d; el[k].color=(*x,1)
     hz=np.array(lin((.80,.77,.69)))**(1-d)*np.array(lin(NIGHT[0]))**d
     bs=1.0-.2*d; hz=hz*(1-d+d*bs); hc=np.array(lin((.585,.63,.64)))**(1-d)*np.array(lin(NIGHT[1]))**d
@@ -155,7 +162,7 @@ if __name__=='__main__':
     if a[0]=='dry':
         for t in (0,4,6,9,12,15,17,20): FT_OVER[0]=t; update(s)
         print('DRY RUN OK'); sys.stdout.flush(); os._exit(0)
-    mode,out,W_,H_,SMP=a[0],a[1],int(a[2]),int(a[3]),int(a[4]); gpu(s,SMP,W_,H_,adaptive=.03 if SMP<40 else .015); s.cycles.max_bounces=5; s.cycles.diffuse_bounces=3; s.cycles.glossy_bounces=2; s.cycles.transparent_max_bounces=24; s.cycles.sample_clamp_indirect=4; s.cycles.use_fast_gi=False
+    mode,out,W_,H_,SMP=a[0],a[1],int(a[2]),int(a[3]),int(a[4]); SMP=min(SMP,14) if mode=='final' else SMP; s.render.image_settings.compression=2; gpu(s,SMP,W_,H_,adaptive=.03 if SMP<40 else .015); s.cycles.max_bounces=5; s.cycles.diffuse_bounces=3; s.cycles.glossy_bounces=2; s.cycles.transparent_max_bounces=24; s.cycles.sample_clamp_indirect=4; s.cycles.use_fast_gi=False
     s.view_settings.view_transform='Standard'; os.makedirs(AP(out),exist_ok=True)
     if mode=='still':
         for t in a[5].split(','):
@@ -163,7 +170,7 @@ if __name__=='__main__':
     else:
         bpy.app.handlers.frame_change_pre.append(update); f0,f1=int(a[5]),int(a[6]); st=int(a[7]) if len(a)>7 else 1; ch=float(a[8]) if len(a)>8 else 85
         out=AP(out); t0=time.time()
-        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0],f))      # 'final': coarse first, so there is always a whole scene
+        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0]+(f%2==1 and not any(a_<=f<=b_ for a_,b_ in ((8,78),(122,180),(214,336),(354,436)))),f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
         for f in fr:
             p=os.path.join(out,f'{f:05d}.png')
             if os.path.exists(p): continue

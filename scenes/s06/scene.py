@@ -7,9 +7,12 @@ DUR=20.; B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s0
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there
-CUTM,CUT1,CUT2=10.125,11.5,15.25
+CUTM,CUT1,CUT2=10.25,11.5,15.25
 VP=dict(sky2='sky',far3='far',castle='castle',patmos='patmos')
+def goldline():      # same light as in scene 7
+    x=np.arange(64)-31.5; a=np.clip(np.exp(-(x/2.6)**2)+.30*np.exp(-(x/11.)**2),0,1); o=np.zeros((8,64,4),np.uint8); o[...,:3]=(255,196,84); o[...,3]=(a*255).astype(np.uint8)[None]; return o
 def setup(S):
+    S.goldline=S.tex(goldline(),'s06gold')
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,K+n+'_rig'))
     S.comp=Puppet(S,'assets/cut/fool/compass'); S.crowd=Crowd(S,FOLK,seed=5)
     S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.fool=Puppet(S,'assets/cut/fool/motley'); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
@@ -102,10 +105,18 @@ def lodger(S,t,p,back,frnt):
     f=P6+'v_house_done.png'; q=np.array([[at(150,470),at(455,470)],[at(150,672),at(455,752)]]); S.mesh(f,q,np.full((2,2),.10),uv=[[[.5,.3],[.6,.3]],[[.5,.4],[.6,.4]]],z=VZ)
     lift=(.6,1.,.92,1.)[min(i,3)]; h0,h1=q[0,0],q[1,0]; up=np.array([-16.,-58.])*lift; S.mesh(f,np.array([[h0,h0+up],[h1,h1+up]]),np.full((2,2),.8),uv=[[[.178,.50],[.236,.50]],[[.178,.81],[.236,.83]]],z=VZ)
     k=S.crowd; n='vil_green'; H=520; h=236; tb=11.25; u=p-tb; on=u>=0; fc='blink' if i==0 or u==0 else 'order' if u>=.12 else ('scared' if i==1 else 'shock'); T,ax,ay=k.bake(n,'look_up' if i>=2 and not on else 'stand',(0,2,4,5,6,7)[min(i,5)],fc,on,H); s=h/H; dy=(34,-7,0)[min(i,2)]+((15,-4)[int(u*8)] if 0<=u<.25 else 0); fl=-1 if i==1 else 1
-    c=q.mean((0,1)); x,y=c[0]+3,c[1]+15+dy; v=(ay-.58*H-dy/s)/T.size[1]; S.sprite_m(T,np.array([[s*fl,0,x-s*fl*ax],[0,s,y+.58*h-s*ay],[0,0,1.]]),z=VZ,crop=(0,0,1,v),shadow=.3,shadow_blur=6,shadow_off=(4,5),rim=.25)
+    c=q.mean((0,1)); x,y=c[0]+11,c[1]+15+dy; v=(ay-.58*H-dy/s)/T.size[1]; S.sprite_m(T,np.array([[s*fl,0,x-s*fl*ax],[0,s,y+.58*h-s*ay],[0,0,1.]]),z=VZ,crop=(0,0,1,v),shadow=.3,shadow_blur=6,shadow_off=(4,5),rim=.25)
     hp,(kx,ky)=hatpos(u,130)
     if hp is not None and not on: g=mat(x+2,y-.40*h,-4,.20*kx,.20*ky,174,180); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,z=VZ,shadow=.35,shadow_blur=5,rim=.3)
 SHEEP=[('sheep1',300,500,64,(2,0)),('sheep2',735,452,60,(5,2)),('lamb1',350,512,42,(2,2)),('sheep3',455,540,62,(4,1)),('sheep1',760,300,46,(3,2)),('sheep2',-60,400,50,(-1,1)),('lamb2',-20,414,34,(-2,0))]
+NEIGH=[('vil_orange',352,300,(2,1),True,11),('vil_rosegown',800,452,(5,1),True,12)]
+def neighbours(S,t,p,L):
+    """two people of the valley: they see it coming, are put on their tiles, and stand there"""
+    for n,x0,y0,(c,k),fl,i in NEIGH:
+        x1,y1,s1=gp(c*TS,k+.42); tb=6.25+.125*k+.125; u=p-tb; tr,li,sq=hop(u,60); x,y=lerp(x0,x1,tr),lerp(y0,y1,tr); h=172*lerp((y0+150)/690,s1,tr)*sq; q=int(round(p*8))
+        if tr<.5: a,fc=('walk','calm') if p<1.25 else ('point','happy') if p<1.875 else ('look_up','shock') if p<3.125+.125*(i-11) else ('tremble','scared') if p<5.6 else ('look_up','shock')
+        else: a,fc=('stand','scared' if u<.6 else 'shock' if 9.4<p<10.9 else 'blink' if q%13==i-11 else 'calm')
+        L.append((y,lambda S,n=n,x=x,y=y,h=h,li=li,a=a,fc=fc,fl=fl,i=i,tr=tr:(ground(S,x,y-1,h*.5,9,.36,VZ),S.crowd.draw([(x,y+li,h,a,fc,fl if tr<.5 else (i==11)==False,0,dict(who=n,id=i))],t if tr<.5 else 0.,z=VZ))))
 def flock(S,t,p,L):
     for i,(n,x,y,h,(c,k)) in enumerate(SHEEP):
         x1,y1,s=gp(c*TS,k+.42); tb=6.25+.15625*k+.08; u=math.floor((p-tb)*8+.999)/8; tr,li,sq=hop(u,46); x,y=lerp(x,x1,tr),lerp(y,y1,tr); h=lerp(h,84*s*(.7 if 'lamb' in n else 1),tr)
@@ -207,7 +218,7 @@ def wide(S,t):
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
     if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
-    trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L)
+    trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
     tip2=None; done=False
     for y,f in sorted(L,key=lambda q:q[0]):
         if not done and y>-60: tip2=rules(S,t,p); done=True
@@ -248,8 +259,9 @@ def person(S,n,x,tb,t,p):
         elif n=='builder2': pose=dict(torso=-4+2*q,head=-8+3*q if not wake else -14,legL=-9,legR=8,hands=2*q); x-=30; y+=22; fl=True
         else: pose=dict(foreR=-9+13*sin(p*5.2),torso=2*q,head=3*q if not wake else -9,pot=1.5*q)
     else:
-        b=((p-tb)%B)*8; nod=2.5 if b<1 else 0; pose=dict(torso={'poet':-2,'builder1':-2}.get(n,0),head=nod+{'ploughman':-6,'poet':-9,'builder1':-4,'builder2':-2}.get(n,0),legL=0,legR=0)
-        if n=='painter': pose=dict(foreR=-9+(13 if int((p-tb)*8/2.5)%2 else -6),head=nod)
+        b=int(round(((p-11.25)%B)*8))%5; tt=1 if int((p-11.25+1e-6)/B)%2 else -1; still=p>=15.; nod=0 if still else tt*(5.5 if b else 2); up=0 if still or b!=0 else -7; pose=dict(torso={'poet':-2,'builder1':-2}.get(n,0),head=nod+{'ploughman':-6,'poet':-9,'builder1':-4,'builder2':-2}.get(n,0),legL=0,legR=0)
+        if n=='painter': pose=dict(foreR=-9+(13 if int((p-tb)*8/2.5)%2 else -6)*(not still),head=nod*.8)
+        pose['root']=(0,0,up)      # tick, tock: all heads together
     if n=='builder1': hide=('cap',)+(('shovel',) if on else ())
     if n=='builder2': hide=('beam',)
     ground(S,x,y+3,210,22,.5); M=P.draw(x,y,H,t=t,pose=pose,flip=fl,hide=hide,squash=hop1,seed=3,jitter=0 if on else 1,shadow=.42,shadow_blur=10,shadow_off=(6,9))
@@ -360,7 +372,8 @@ def close(S,t):
     dk=smooth((t-18.3)/1.35); 
     if dk>0: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-980,-560,1960,1120),skia.Paint(Color=0xFF060407)),key='night',screen=True,opacity=dk)
     if t>=18.125:
-        u=ease_io((t-18.125)/1.35,2.2); d=ease_io((t-18.4)/.9,2); y0=stem(LEN,0.)[0][11][1]-10; gold(S,(0,lerp(y0,580,d)),(0,lerp(y0,-580,u)),9,9,z=0,glow=1.5+.5*smooth((t-19.)/.8))
+        u=ease_io((t-18.125)/1.35,2.2); d=ease_io((t-18.4)/.9,2); y0=stem(LEN,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-19.1)/.75); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=1-q)
+        if ya-yb>2: S.sprite(S.goldline,0,(ya+yb)/2,w=63,sy=(ya-yb)/(8*63/64),anchor=(.5,.5),opacity=.55+.45*q,emit=.8*q,blend='add')      # the line as scene 7 begins with it
 def draw(S,t):
     k=smooth((t-2)/9); S.post.update(paper=.30,vig=.30,sat=1.05,contrast=1.03,gain=(1+.035*k,1.,1-.10*k))
     if t<CUT1: wide(S,t)

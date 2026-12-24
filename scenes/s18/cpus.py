@@ -15,4 +15,4 @@ for t in map(float,sys.argv[2].split(',')):
     try: X.draw(S,t)
     except Exception: traceback.print_exc(limit=6)
     ims.append((np.clip(S.F,0,1)*255).astype(np.uint8)); print(t,round(time.time()-t0,1))
-n=len(ims); c=1 if n==1 else 2 if n<5 else 3; ims+= [ims[0]*0]*(-n%c); Image.fromarray(np.vstack([np.hstack(ims[i:i+c]) for i in range(0,len(ims),c)])).save(sys.argv[1],quality=90)
+n=len(ims); c=1 if n==1 else 2 if n<5 else 3 if n<13 else 6; ims+= [ims[0]*0]*(-n%c); Image.fromarray(np.vstack([np.hstack(ims[i:i+c]) for i in range(0,len(ims),c)])).save(sys.argv[1],quality=90)

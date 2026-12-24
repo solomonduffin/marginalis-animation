@@ -16,20 +16,23 @@ RA='heavenhell/getty_ms101_rebel_angels_gold.jpg'
 def ribbon():
     """the nebuly cloud band of the rebel angels, pulled straight"""
     q=np.array([(52,60),(80,150),(140,214),(230,270),(330,312),(420,337),(520,348),(640,350),(760,346),(880,336),(1000,308),(1100,262),(1190,214),(1246,165)],float)*2.0+np.array([380,2380]); d=np.concatenate([[0],np.cumsum(np.hypot(*(q[1:]-q[:-1]).T))]); L=int(d[-1]); u=np.arange(L); from numpy import interp as I
-    x,y=blur(I(u,d,q[:,0])[None].astype(np.float32),50)[0],blur(I(u,d,q[:,1])[None].astype(np.float32),50)[0]; tx,ty=np.gradient(x),np.gradient(y); n=np.hypot(tx,ty); nx,ny=-ty/n,tx/n; v=np.arange(-130,112)[:,None]; im=cv2.remap(src(RA),(x+v*nx).astype(np.float32),(y+v*ny).astype(np.float32),cv2.INTER_CUBIC); return im
+    x,y=blur(I(u,d,q[:,0])[None].astype(np.float32),50)[0],blur(I(u,d,q[:,1])[None].astype(np.float32),50)[0]; tx,ty=np.gradient(x),np.gradient(y); n=np.hypot(tx,ty); nx,ny=-ty/n,tx/n; v=np.arange(-130,112)[:,None]; im=cv2.remap(src(RA),(x+v*nx).astype(np.float32),(y+v*ny).astype(np.float32),cv2.INTER_CUBIC).copy()
+    k=im.shape[1]/1900.; X=np.arange(im.shape[1])/k; top=np.interp(X,[0,428,432,512,516,936,940,1080,1280,1440,1600,1770,1900],[0,0,17,17,0,0,17,21,23,29,35,40,40])*k     # feet of angels and an ink line lie across the top: paint them blue
+    m=blur((np.arange(im.shape[0])[:,None]<top[None]).astype(np.float32),1.5)[...,None]; b=np.median(im[int(.30*im.shape[0]):int(.40*im.shape[0]),int(700*k):int(716*k)],(0,1)); im=im*(1-m)+b*(.92+.16*noise(im.shape[0],im.shape[1],9,9,5)[...,None])*m
+    return im[:,int(258*k):int(1774*k)].astype(np.float32)
 def bank(rib,w,rows,seed,pal,f,sc=.62,fill=260):
     """a bank of cloud: rows of nebuly ribbon, each lower one nearer. Everything above the white line of the top row is cut away along that line."""
     r=np.random.RandomState(seed); rh=int(rib.shape[0]*sc); st=int(rh*.50); H=rh+st*(rows-1)+fill; c=np.zeros((H,w,3),np.float32); a=np.zeros((H,w),np.float32); R0=cv2.resize(rib,(int(rib.shape[1]*sc),rh),interpolation=cv2.INTER_AREA)
     for k in range(rows):
         t=[];tw=0
-        while tw<w+R0.shape[1]: z=R0[:,::-1] if r.rand()<.5 else R0; o=r.randint(0,z.shape[1]//2); t.append(z[:,o:]); tw+=t[-1].shape[1]
+        while tw<w+R0.shape[1]: z=R0[:,::-1] if r.rand()<.5 else R0; o=0 if t else r.randint(0,z.shape[1]//2); t.append(z[:,o:]); tw+=t[-1].shape[1]
         S=t[0]
         for z in t[1:]: n=50; ww=np.linspace(0,1,n)[None,:,None]; S=np.concatenate([S[:,:-n],S[:,-n:]*(1-ww)+z[:,:n]*ww,z[:,n:]],1)
         S=S[:,:w]; l=S@np.array([.3,.59,.11],np.float32); wall=(l>.60).astype(np.uint8); wall=cv2.morphologyEx(wall,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); wall[:int(rh*.06)]=0; wall[int(rh*.62):]=1; fm=np.zeros((rh+2,w+2),np.uint8); fm[1:-1,1:-1]=wall; z=wall.copy()
         for x in range(0,w,8):
             if fm[1,x+1]==0: cv2.floodFill(z,fm,(x,0),2)
-        op=(z==2).astype(np.uint8); op=cv2.morphologyEx(op,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)); m=ss(.35,.65,1-blur(op.astype(np.float32),1.3)); body=pal(S,1.); wash=pal(np.repeat(np.repeat(np.array([[[.26,.42,.56]]],np.float32),H,0),w,1)*(.75+.55*fbm(H,w,90,seed+k,4)[...,None]),1.)
-        y0=k*st; q=np.clip((np.arange(rh)[:,None]-rh*(.36+.62*fbm(rh,w,120,seed+60+k,3)))/(rh*.34),0,1)[...,None]; body=body*(1-q)+wash[y0:y0+rh]*q; sh=np.roll(m,-10,0)*(1-m); c[y0:y0+rh]*=(1-.35*blur(np.clip(m,0,1),8)*(1-m))[...,None]
+        op=(z==2).astype(np.uint8); op=cv2.morphologyEx(op,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)); n_,lb,st_,_c=cv2.connectedComponentsWithStats(1-op); op=np.where(np.isin(lb,[q_ for q_ in range(1,n_) if st_[q_,4]<2500]),1,op).astype(np.uint8); m=ss(.35,.65,1-blur(op.astype(np.float32),1.3)); body=pal(S,1.); wash=pal(np.repeat(np.repeat(np.array([[[.26,.42,.56]]],np.float32),H,0),w,1)*(.75+.55*fbm(H,w,90,seed+k,4)[...,None]),1.)
+        y0=k*st; q=np.clip((np.arange(rh)[:,None]-rh*(.34+.36*fbm(rh,w,120,seed+60+k,3)))/(rh*.22),0,1)[...,None]; body=body*(1-q)+wash[y0:y0+rh]*q; sh=np.roll(m,-10,0)*(1-m); c[y0:y0+rh]*=(1-.35*blur(np.clip(m,0,1),8)*(1-m))[...,None]
         c[y0:y0+rh]=c[y0:y0+rh]*(1-m[...,None])+body*m[...,None]; a[y0:y0+rh]=np.maximum(a[y0:y0+rh],m); c[y0+rh:]=wash[y0+rh:]; a[y0+rh:]=1; e=np.abs(cv2.Sobel(m,cv2.CV_32F,1,0))+np.abs(cv2.Sobel(m,cv2.CV_32F,0,1)); c[y0:y0+rh]*=(1-.55*np.clip(blur(e,.8),0,1))[...,None]
     v=np.arange(H)[:,None]/H; a=a*ss(1.,.55,v+.10*(fbm(H,w,160,seed+40,3)-.5)); wr(f,c,a)
 def blue(S,k): return np.clip(S*np.array((1.02,1.03,1.03))+.05*k,0,1)
@@ -122,7 +125,7 @@ def robe():
 if __name__=='__main__':
     YO=[3254,1101]; todo=sys.argv[1:] or ['stretcher','sky','bank','throne','halo','robe']
     if 'stretcher' in todo: stretcher()
-    if 'bank' in todo: R=ribbon(); wr(PL+'_rib.jpg',R); bank(R,2300,3,1,blue,PL+'bank_blue.png'); bank(R,2300,3,5,red,PL+'bank_red.png'); bank(R,1500,2,9,gold,PL+'bank_gold.png',.5,150)
+    if 'bank' in todo: R=ribbon(); wr(PL+'_rib.jpg',R); bank(R,2300,3,1,blue,PL+'bank_blue.png'); bank(R,2300,3,5,red,PL+'bank_red.png'); bank(R,2300,3,9,gold,PL+'bank_gold.png')
     if 'throne' in todo: throne()
     if 'halo' in todo: halo()
     if 'robe' in todo: robe()

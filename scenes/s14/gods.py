@@ -66,8 +66,9 @@ def walkers(at,L,seed,P=26.):
     while z<P-1.2:
         n=int(r.integers(1,4))
         for i in range(n):
-            x=(i-(n-1)/2)*.62+r.normal()*.07; zz=z+r.random()*.4; h=.50+.10*r.random(); mt=[RUST,TEAL,BONE,RUST][int(r.integers(4))]; q.box(x,0,zz,.34,h*.78,.30,top=.42,tex=None,mat=mt,size=1.); q.box(x,h*.78,zz,.13,h*.22,.13,top=.8,tex=None,mat=GOLD if r.random()<.4 else BONE,size=1.); q.box(x,h,zz,.10,h*.34,.10,top=.05,tex=None,mat=mt,size=1.)
-            if r.random()<.22: q.box(x+.2,0,zz-.05,.035,1.25,.035,tex=None,mat=DARK,size=1.); q.box(x+.2+.17,.86,zz-.05,.34,.36,.03,tex=None,mat=[GOLD,RUST][int(r.integers(2))],size=1.)
+            x=(i-(n-1)/2)*.62+r.normal()*.07; zz=z+r.random()*.4; h=.50+.10*r.random(); mt=[RUST,TEAL,BONE,RUST][int(r.integers(4))]; q.box(x,0,zz,.34,h*.78,.30,top=.42,tex=None,mat=mt,size=.3); q.box(x,h*.78,zz,.13,h*.22,.13,top=.8,tex=None,mat=GOLD if r.random()<.4 else BONE,size=.3); q.box(x,h,zz,.10,h*.34,.10,top=.05,tex=None,mat=mt,size=.3)
+            if r.random()<.5: q.box(x-.24,.52,zz-.12,.13,.17,.13,tex=None,mat=EYE,size=.3); q.box(x-.24,.69,zz-.12,.17,.05,.17,tex=None,mat=DARK,size=.3)          # lanterns
+            if r.random()<.22: q.box(x+.2,0,zz-.05,.035,1.25,.035,tex=None,mat=DARK,size=.3); q.box(x+.2+.17,.86,zz-.05,.34,.36,.03,tex=None,mat=[GOLD,RUST][int(r.integers(2))],size=.3)
         z+=.75+1.5*r.random()**2
     for k in range(int(L/P)+2): m.merge(q,T(0,0,(k-1)*P))
     return m

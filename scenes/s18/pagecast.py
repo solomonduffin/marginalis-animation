@@ -149,7 +149,7 @@ class Cast:
         p=step(t) if p is None else p; s.M={}
         s.houses(S,t,p); s.fruit(S,t,p); s.line(S,t,p)
         g=s.grown('sprig',p,6)
-        if g>0: r=2*L(p,1); S.sprite(s.sprig2,1366,868,h=200*g,rot=-58+r,anchor=(.18,.98),shadow=.4,rim=.2); S.sprite(s.sprig,1384,868,h=190*g,rot=-28-r,anchor=(.12,.98),shadow=.4,rim=.2)
+        if g>0: r=2*L(p,1); S.sprite(s.sprig2,1366,874,h=262*g,rot=-62+r,anchor=(.18,.98),shadow=.4,rim=.2); S.sprite(s.sprig,1384,874,h=236*g,rot=-32-r,anchor=(.12,.98),shadow=.4,rim=.2)
         for k in ORDER:
             if k in skip or k not in s.P: continue
             if k=='rabbitA': s.cards(S,t,p)

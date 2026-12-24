@@ -448,6 +448,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s08/2049_s08.mp4)
 
+**20:49  s16.** First preview of the Geometer.
+
+![](s16/2049_w16.jpg)
+
+**20:49  s09.** First preview of the ritual and the tear.
+
+![](s09/2049_w09.jpg)
+
 **20:50  s17.** s17: final version 3
 
 [watch the clip](s17/2050_final.mp4)
@@ -467,3 +475,101 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:52  s02.** Scene 2 at final quality: four moments, two hours after the first jumbled frame.
 
 ![](s02/2052_hero.jpg)
+
+**20:54  s14.** s14: final version 3
+
+[watch the clip](s14/2054_final.mp4)
+
+**20:55  s04.** s04: preview version 3
+
+[watch the clip](s04/2055_preview.mp4)
+
+**20:55  s14.** First final: the push. One god straightens the Fool's proud tower the way one straightens a picture.
+
+![](s14/2055_s14_nudge.jpg)
+
+**20:55  s14.** First final: the wide view, four gods, towns on nothing, the crowd in groups on its strip of vellum.
+
+![](s14/2055_s14_wide.jpg)
+
+**20:56  s13.** s13: final version 4
+
+[watch the clip](s13/2056_final.mp4)
+
+## 2026-12-23 21:00
+
+**21:01  s09.** s09: preview version 2
+
+[watch the clip](s09/2101_preview.mp4)
+
+**21:02  s06.** s06: preview version 1
+
+[watch the clip](s06/2102_preview.mp4)
+
+**21:02  s05.** s05 miracles, first complete version, 6.63 s
+
+![](s05/2102_s05_6.63.jpg)
+
+**21:02  s05.** s05 miracles, first complete version, 9.01 s
+
+![](s05/2102_s05_9.01.jpg)
+
+**21:02  s05.** s05 miracles, first complete version, 14.30 s
+
+![](s05/2102_s05_14.30.jpg)
+
+**21:02  s05.** s05 miracles, first complete version, 15.99 s
+
+![](s05/2102_s05_15.99.jpg)
+
+**21:03  s10.** s10: preview version 1
+
+[watch the clip](s10/2103_preview.mp4)
+
+**21:04  s07.** s07: preview version 1
+
+[watch the clip](s07/2104_preview.mp4)
+
+**21:05  s17.** s17: final version 4
+
+[watch the clip](s17/2105_final.mp4)
+
+**21:05  s14.** Pilgrims with lanterns walk on every causeway: upright below, sideways on the left, head down on the right.
+
+![](s14/2105_s14_3.60.jpg)
+
+**21:05  s04.** s04: final version 4
+
+[watch the clip](s04/2105_final.mp4)
+
+**21:05  s13.** He looks back at her, alone inside his own circle; before, his head was already out of the frame
+
+![](s13/2105_s13_16.70.jpg)
+
+**21:05  s12.** First preview of the great revelation: colour leaves everyone else as the great form rises.
+
+![](s12/2105_w12.jpg)
+
+**21:05  s05.** First preview of the miracles.
+
+![](s05/2105_w05.jpg)
+
+**21:06  s04.** The last wide: he looks round and the painted ones freeze with their eyes shut, one more round of the game
+
+![](s04/2106_f_18.5.jpg)
+
+**21:08  s07.** First preview of the tower climb: up through the building site to the throne, and the Marotte falls.
+
+![](s07/2108_ws07.jpg)
+
+**21:08  s08.** First preview of the city of eyes: the poet who smells a flower is turned to gold.
+
+![](s08/2108_ws08.jpg)
+
+**21:08  s06.** First preview of the march of order: river, trees, hats, portraits, poppy.
+
+![](s06/2108_ws06.jpg)
+
+**21:08  s10.** First preview of the parade out of the hole in the page.
+
+![](s10/2108_ws10.jpg)

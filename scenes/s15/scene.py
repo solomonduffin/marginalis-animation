@@ -12,9 +12,8 @@ def setup(S):
     import json; S.mp=json.load(open(os.path.join(R,'scenes/s15/moon.json')))
     S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')} for d in DIRS]; S.ft=None
 def frame(S,n):
-    for h in S.have:                      # final frames first, rough ones where the final is missing
-        if n in h: return h[n]
-    H=S.have[0] if len(S.have[0])>=60 or not S.have[1] else S.have[1]; k=min(H,key=lambda q:abs(q-n)); return H[k]
+    """the final frames once there are enough of them (the nearest one where one is missing), before that the rough ones; never a mixture"""
+    H=S.have[0] if len(S.have[0])>=60 or not S.have[1] else S.have[1]; return H[n] if n in H else H[min(H,key=lambda q:(abs(q-n),q))]
 def draw(S,t):
     n=min(int(round(t*24)),479); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im))
     if S.ft is None: S.ft=S.tex(a,key='s15frame')

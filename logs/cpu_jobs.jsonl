@@ -69,3 +69,10 @@
 {"at": "20:50:35", "label": "s07 walls", "wait": 0.0, "run": 40.2}
 {"at": "20:51:45", "label": "s06 fine floor", "wait": 0.0, "run": 11.7}
 {"at": "20:52:45", "label": "s07 veil", "wait": 0.0, "run": 2.6}
+{"at": "20:53:34", "label": "s12 hair", "wait": 0.0, "run": 3.6}
+{"at": "20:53:37", "label": "s07 banks", "wait": 0.0, "run": 1.5}
+{"at": "20:53:53", "label": "s07 banks", "wait": 0.0, "run": 7.5}
+{"at": "20:54:11", "label": "s07 banks", "wait": 0.0, "run": 8.3}
+{"at": "20:54:32", "label": "s12 hair", "wait": 0.0, "run": 5.3}
+{"at": "21:02:05", "label": "s03 bake", "wait": 0.0, "run": 0.8}
+{"at": "21:07:53", "label": "s18 strips", "wait": 0.0, "run": 52.6}

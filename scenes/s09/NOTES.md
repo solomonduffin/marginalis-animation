@@ -34,7 +34,7 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - 0.0 ring hum; 0.6-2.8 paper wheels start one after another, each its own slow ratchet; wind from 2.6
 - 5.00 the point is planted (wood and brass, one hit)
 - 6.45-7.05 the rod shoots out (long metal slide)
-- 7.35-12.00 the pen draws (gold scratch, rising); it passes over the painted frame at about 7.7, 9.0, 10.4 and 11.2
+- 7.35-12.00 the pen draws (gold scratch, rising); it starts and ends at the top, over the ivy, and crosses the painted frame eight times: 8.28 in, 8.55 out, 8.92 in, 9.04 out, 10.31 in, 10.43 out, 10.80 in, 11.07 out
 - 11.00, 11.12, 11.25, 11.38, 11.62, 11.75 planet clicks
 - 12.00 the ring closes: silence, wind stops too
 - 12.60 cut; 13.00, 13.25, 13.75, 14.25 skin creaks as the point presses
@@ -43,5 +43,11 @@ Three shots: 0-12.6 the instrument, the tower, the great circle; 12.6-16.95 the 
 - 15.95 a thin high tone with the thread of light
 - 16.375 he jumps back; 16.45 first rips
 - 16.95 cut, big hit; 17.0-18.5 eight long rips running outwards
-- 17.6-21.0 vellum curling (heavy, leathery); 18.3-22.0 leaves and stems pulled off (stitches popping, then a rush)
+- 17.6-21.2 seven curls, starting at 17.57, 17.79, 17.91, 18.23, 18.35, 18.72 and 18.92 (heavy, leathery); from 17.7 the whole page starts to crease; 18.3-22.0 leaves and stems pulled off (stitches popping, then a rush)
 - 21.7-22.86 everything swells to white
+
+## Weak spots
+- 17.1-18.3: before the curls rise, the eight bright rips can still read as lightning.
+- The Fool is small in the wide shots (7.5-12.6); his leaning after the pen is a detail there.
+- The hole is fully open at about 21.2 and then only the light, the leaves and the camera move until the white.
+- A faint dark stroke on the nose of the gold face, where the thread was.

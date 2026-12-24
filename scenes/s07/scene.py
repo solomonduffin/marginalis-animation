@@ -24,7 +24,7 @@ def camy(t):
     u=t-T0; return YC+.5*948*u*u+60*u if u>0 else YC
 def vel(t): return (camy(t+.02)-camy(t-.02))/.04
 def camera(t):
-    z=keys(t,[(0,1.),(9.6,1.),(12.1,1.),(13.1,1.),(14.5,1.34),(15.3,1.38),(15.9,1.3),(16.7,1.),(19,1.)]); x=keys(t,[(0,0),(12.6,0),(14.5,130),(15.3,136),(16.7,0),(19,0)]); dy=keys(t,[(0,0),(12.6,0),(14.5,-70),(15.3,-76),(16.3,0),(19,0)]); return x,camy(t)+dy,z
+    z=keys(t,[(0,1.),(9.6,1.),(12.1,1.),(13.1,1.),(14.5,1.68),(15.2,1.78),(15.55,1.42),(15.95,1.3),(16.7,1.),(19,1.)]); x=keys(t,[(0,0),(12.6,0),(14.5,125),(15.2,128),(15.55,140),(16.7,0),(19,0)]); dy=keys(t,[(0,0),(12.6,0),(14.5,-128),(15.2,-136),(15.55,-80),(16.3,0),(19,0)]); return x,camy(t)+dy,z
 BLUR='''uniform sampler2D tx; uniform float L; uniform float jit;
 vec4 image(vec2 p){ vec2 uv=vec2(p.x*R.y/R.x,p.y)*.5+.5; vec4 a=vec4(0); float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; float w=0.; for(int i=0;i<30;i++){ float s=(float(i)+.5+j*.9)/30.-.5; vec4 c=texture(tx,vec2(uv.x,clamp(uv.y+s*L,.001,.999))); a+=c; w+=1.; } a/=w; return vec4(a.rgb/max(a.a,1e-4),a.a); }'''
 def goldline():
@@ -33,7 +33,7 @@ def setup(S):
     S.V=valley.load(S); t=S.tex
     S.sky=t(PL+'sky.jpg'); S.wall=[t(f'{PL}wall{i}.png') for i in range(6)]; S.hole={i:t(f'{PL}hole{i}.png') for i in(1,2,3)}; S.plat=[t(f'{PL}plat{i}.png') for i in range(5)]
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand'): setattr(S,'t_'+n,t(C+n+'.png'))
-    S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.crow=[t(f'assets/plates/s02/crow{i}.png') for i in range(3)]
+    S.veil=t(PL+'veil.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank={k:t(f'{PL}bank_{k}.png') for k in('blue','red','gold')}; S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood')
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.crowd_hod=Crowd(S,['wrk_hod'],seed=1); S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10)
@@ -60,13 +60,21 @@ def far(S,t,cy):
 CL=[('blue',40,-1050,2700,3600,1.),('blue',-90,-1240,2500,1500,.95),('blue',110,-1960,2500,800,1.),('red',-80,-2620,2500,1500,1.),('red',100,-3330,2500,900,1.),('gold',-60,-4080,2450,1100,1.)]
 def clouds(S,t):
     for k,(n,x,y,w,z,o) in enumerate(CL): S.sprite(S.bank[n],x+22*math.sin(t*.25+k*2),y,w=w,z=z,anchor=(.5,0),flip=bool(k%2),opacity=o,shadow=.30,shadow_off=(0,-3),shadow_blur=22)
-def birds(S,t):
-    """crows: three cross behind the tower at the wheel, six go up when the trumpets blow"""
-    p=step(t); fx=dict(shadow=.2,flat=.12,flatcol=(.1,.05,.06))
-    for i in range(3): u=p-5.1-i*.22; S.sprite(S.crow[int(p*8+i*2)%3],-1050+u*620,camy(5.7)-120-75*i-u*70+16*math.sin(p*6+i),w=170-16*i,flip=False,z=0,**fx) if 0<u<4 else None
-    for i in range(6):
-        sg=-1 if i%2 else 1; u=p-8.25-.125*(i//2)
-        if 0<u<3: S.sprite(S.crow[int(p*8+i)%3],sg*(560+u*(150+60*(i%3))),-3890-60*(i//2)-u*(330+50*i)+14*math.sin(p*7+i),w=165,flip=sg<0,z=-20,**fx)
+HG=dict(black=((.41,.273),(.70,.34),1.373),green=((.43,.315),(.56,.37),.873))
+def bird(S,kind,x,y,w,t,flip=False,rot=0,ph=0,z=0,**fx):
+    """a painted bird of three pieces; the wings turn on their hinges"""
+    p=step(t); n=(int(p*8)+ph)%4; q=(-34,-4,30,8)[n]; ha,hb,asp=HG[kind]; h=w*asp; s=-1 if flip else 1; r=math.radians(rot); y+=(6,-4,-9,2)[n]*w/160
+    def part(k,hinge,ang):
+        dx,dy=(hinge[0]-.5)*w*s,(hinge[1]-.5)*h; S.sprite(S.bd[kind][k],x+dx*math.cos(r)-dy*math.sin(r),y+dx*math.sin(r)+dy*math.cos(r),w=w,rot=rot+ang*s,anchor=(hinge if not flip else (1-hinge[0],hinge[1])),flip=flip,z=z,**{**dict(shadow=.3,shadow_off=(6,10),shadow_blur=10),**fx})
+    part('wingA',ha,-q); part('body',(.5,.5),0); part('wingB',hb,q)
+def birds(S,t,front=False):
+    """two cross the wheel storey; six go up when the trumpets blow; a pair is still there when the fall comes back"""
+    u=t-4.7
+    if not front:
+        if 0<u<4: bird(S,'black',760-u*52,camy(5.6)-150-u*150,150,t,z=60); bird(S,'green',-640-u*40,camy(5.6)-330-u*120,150,t,ph=2,z=60)
+        for i in range(6):
+            u=t-8.25-.125*(i//2)-(.06 if i%2 else 0); sg=1 if i%2 else -1
+            if 0<u<3.2: v=smooth(clamp(u*3)); bird(S,('black','green')[(i//2+i)%2],sg*(600+45*(i//2)+u*(40+95*(i//2)+(70 if sg>0 else 0))),-3830-50*(i//2)-v*70-u*(420-95*(i//2)+(40 if sg>0 else 0)),(170,140,155)[i//2],t,flip=sg>0,rot=-sg*0+sg*(8+6*(i%3)),ph=i,z=-20)
 # ---------- tower ----------
 XB=[-510,-353,-235,-118,0,118,235,353,510]
 def born(i,c,j):
@@ -191,7 +199,7 @@ def near(S,t):
             if y-900>TOPF-500: rope(S,s*930,y-352,s*968,y-340,22,**{**kk,'shadow':0}); rope(S,s*932,y-338,s*968,y-326,22,**{**kk,'shadow':0})
 def veil(S,t,cy):
     """a cloud between us and the tower: its upper edge uncovers the Fool"""
-    f=1600/(1600-620); y=-560+camy(10.42)*f; S.sprite(S.veil,-30,y,w=2700,z=-620,anchor=(.5,0),shadow=.55,shadow_off=(0,14),shadow_blur=34)
+    f=1600/(1600-620); y=-560+camy(10.42)*f+700*smooth(clamp((t-10.9)/1.9)); S.sprite(S.veil,-30,y,w=2700,z=-620,anchor=(.5,0),shadow=.55,shadow_off=(0,14),shadow_blur=34)
 def dust(S,t):
     """where the blocks come to rest"""
     p=step(t); q=[];c=[];z=[]
@@ -213,7 +221,7 @@ def poseF(p):
     """arm, head and body of the Fool on the stepped clock"""
     A=[(0,0),(13.375,0),(13.5,8),(13.75,-55),(14.0,-55),(14.125,-50),(14.25,-74),(14.375,-98),(14.625,-94),(15.25,-94),(15.375,-88),(15.5,-80),(19,-80)]
     F=[(0,0),(13.375,0),(13.5,8),(13.75,45),(14.0,45),(14.125,42),(14.25,58),(14.375,72),(14.625,70),(15.25,70),(15.375,56),(15.5,40),(19,40)]
-    crest=pick(p,[(0,0),(12.5,-10),(12.625,28),(13.25,32),(14.375,20),(15.25,0),(15.75,-8)]); head=pick(p,[(0,-3),(12.875,2),(13.0,8),(13.5,12),(14.125,8),(14.375,13),(14.625,17),(15.25,2),(15.375,-3)])
+    crest=pick(p,[(0,0),(12.5,-10),(12.625,28),(13.25,32),(14.375,20),(15.25,0),(15.75,-8)]); head=pick(p,[(0,-3),(12.875,2),(13.0,8),(13.5,12),(14.125,8),(14.375,13),(14.625,16),(14.75,18),(14.875,20),(15.0,19),(15.125,16),(15.25,2),(15.375,-3)])
     return dict(armR=keys(p,A,lambda u:u),foreR=keys(p,F,lambda u:u),crest=crest,head=head,torso=pick(p,[(0,0),(13.375,-3),(13.5,3),(13.75,7),(14.125,4),(14.375,2),(14.625,4),(15.25,0)]),armL=8,foreL=-6)
 def faceF(p): return pick(p,[(0,'blank'),(12.875,'shock'),(13.25,'curious'),(13.625,'wonder'),(14.125,'delight'),(14.375,'calm'),(14.625,'happy'),(15.125,'sad'),(15.25,'blank')])
 def swapF(p): return pick(p,[(0,None),(12.875,dict(eyes='right')),(13.25,dict(eyes='right')),(13.625,dict(eyes='right')),(14.125,dict(eyes='right')),(14.375,dict(eyes='right')),(14.625,None)])
@@ -228,14 +236,14 @@ def top(S,t,falling=False):
     # the congregation, each the size of a thumb
     row=[(-640,150),(-560,160),(-470,152),(-392,158),(690,150),(622,158)]; S.crowd.draw([(x,TOPF+YO(x)*.55+YI(x*.76)*.45-10,h,'kneel' if False else 'stand','calm',x>0,0.) for x,h in row],t,shadow=.4)
     fx=dict(shadow=.5,shadow_off=(7,12),shadow_blur=14); H=1250; fy=y+950
-    M=S.fool.draw(-8,fy,H,t=t,pose=q,face=faceF(p),swap=swapF(p),show=('robe','crown'),hide=('handR','legL','legR','shinL','shinR','tasC','tasD'),seed=7,jitter=.35,parts_fx={'eyes':dict(emit=1.1)} if faceF(p)=='blank' else None,**fx)
+    M=S.fool.draw(-8,fy,H,t=t,pose=q,face=faceF(p),swap=swapF(p),show=('robe','crown'),hide=('handR','legL','legR','shinL','shinR','tasC','tasD'),seed=7,jitter=.35,parts_fx={'eyes':dict(emit=.45)} if faceF(p)=='blank' else None,**fx)
     # the robe goes on without him
     S.sprite(S.t_robe,0,y+196,w=980,anchor=(.5,0),wave=(7,520,p*2.4,1),wave_pin='top',shadow=.55,shadow_off=(8,12),shadow_blur=22)
-    hx,hy=S.fool.point(M,'handR',78,106); gy=TOPF+34; gx=470
+    hx,hy=S.fool.point(M,'handR',78,106); gy=TOPF+34; gx=520
     if loose:
-        k=(1 if int(p*8)%2 else -1)*(1 if p>9 else 0); lean=pick(p,[(0,-19+k),(12.0,-19+1.3*k),(13.0,-23+1.3*k),(13.625,-15)]); S.points([[gx,gy]],[[170,30]],(.05,.02,.02,.5)); S.mar.draw(gx,gy,MH,t=t,pose=dict(head=-9+2*k,crest=8*k,earL=6*k,earR=-6*k),face=pick(p,[(0,'worry'),(13.0,'wonder'),(13.625,'delight')]),rot=lean,seed=9,**K)
+        k=(1 if int(p*8)%2 else -1)*(1 if p>9 else 0); lean=pick(p,[(0,-22+k),(12.0,-24+1.3*k),(12.625,-27+1.3*k),(13.0,-30+1.5*k),(13.5,-31+1.8*k),(13.75,-26),(13.875,-21)]); S.points([[gx,gy]],[[170,30]],(.05,.02,.02,.5)); S.mar.draw(gx,gy,MH,t=t,pose=dict(head=-9+2*k,crest=8*k,earL=6*k,earR=-6*k),face=pick(p,[(0,'worry'),(13.0,'wonder'),(13.625,'delight')]),rot=lean,seed=9,**K)
     if 14.0<=p<15.75:
-        rot=pick(p,[(14.0,-15),(14.125,-14),(14.25,-20),(14.375,-24),(14.625,-32),(15.25,-20),(15.5,-6)]); r=math.radians(rot); d=MH*.66; cx,cyy=(hx,hy) if held else HOLD(S); S.mar.draw(cx-d*math.sin(r),cyy+d*math.cos(r),MH,t=t,pose=dict(head=pick(p,[(14.0,0),(14.375,-8),(14.625,-14),(15.25,0)]),crest=8*math.sin(p*9)),face=pick(p,[(14.0,'delight'),(14.375,'calm'),(14.625,'happy'),(15.25,'curious'),(15.5,'shock')]),rot=rot,seed=9,**K)
+        rot=pick(p,[(14.0,-15),(14.125,-14),(14.25,-20),(14.375,-24),(14.625,-31),(14.75,-33),(14.875,-36),(15.0,-34),(15.125,-32),(15.25,-20),(15.5,-6)]); r=math.radians(rot); d=MH*.66; cx,cyy=(hx,hy) if held else HOLD(S); S.mar.draw(cx-d*math.sin(r),cyy+d*math.cos(r),MH,t=t,pose=dict(head=pick(p,[(14.0,0),(14.375,-8),(14.625,-14),(15.25,0)]),crest=8*math.sin(p*9)),face=pick(p,[(14.0,'delight'),(14.375,'calm'),(14.625,'happy'),(15.25,'curious'),(15.5,'shock')]),rot=rot,seed=9,**K)
     if p<15.5: S.sprite_m('assets/cut/fool/motley/handR.png',M['handR'],**{**fx,'shadow':.25})
     else: S.sprite(S.t_openhand,hx+8,hy-4,h=120,rot=-70,anchor=(.30,.42),**fx)
 _H={}

@@ -85,7 +85,7 @@ def lens(S,t):
     """now and then something enormous crosses close to the lens; the cuts hide behind it"""
     p=step(t); S.camera(0,0,0,1); S.shake=(0,0)
     if 5.55<t<6.45: u=prog(t,5.55,6.45); S.sprite('assets/cut/cast/snail_knight/shell.png',lerp(-2700,2700,u),60,w=2750,rot=9*math.sin(p*5)+30*u,bright=.42,tint=(.75,.72,1.1),sharp=2.2,screen=True)
-    if 8.8<t<9.7: u=prog(t,8.8,9.7); S.boar.draw(lerp(-4900,4900,u),1930+120*math.sin(p*11),2900,t=p,rot=4*math.sin(p*11),pose=dm.gallop(p,2.2),bright=.50,tint=(.95,.80,1.0),sharp=1.8,seed=77)
+    if 8.95<t<9.57: u=prog(t,8.95,9.57); S.boar.draw(lerp(-4900,4900,u),1930+120*math.sin(p*11),2900,t=p,rot=4*math.sin(p*11),pose=dm.gallop(p,2.2),bright=.50,tint=(.95,.80,1.0),sharp=1.8,seed=77)
     if 12.52<t<13.4: S.sprite('assets/cut/cast/violet/wingR.png',keys(t,[(12.52,3100),(13.0,230),(13.4,-2900)],lambda u:u),-40,w=3700,rot=-24+26*prog(t,12.52,13.4)+4*math.sin(p*9),bright=.44,tint=(.85,.78,1.05),sharp=2.0,screen=True)
 POUR='uniform vec2 c; uniform float r; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.,-p.y*540.)-c; q.y*=q.y>0.?.9:1.; float d=length(q)/r; float a=atan(q.x,q.y); float n=vnoise(vec2(a*7.,T*.35))*.5+vnoise(vec2(a*19.,T*.6+3.))*.5; vec3 k=mix(vec3(.72,.55,1.),vec3(.55,.85,1.),smoothstep(.4,.7,n)); return vec4(k*exp(-d*2.1)*(.62+.75*smoothstep(.35,.8,n)),1.); }'
 def pour(S,c,r,k,mask=None):
@@ -163,10 +163,10 @@ def quarrel(S,t):
     q=np.array(S.project(H3[0],H3[1])); S.points([q],[[430,430]],(1.02,.97,1.10,.92),screen=True); S.points([q],[[900,900]],(.50,.40,.62,.30),blend='add',screen=True)
     gust(S,t,(H3[0],H3[1]),16,250,1500,64,(-50,150),3.2,8)
     marotte3(S,t,p,L)
-    if p<11.4: near3(S,t,p)
+    if p<10.9: near3(S,t,p)
     S.post.update(vig=.40,vcol=(.24,.20,.40),bloom=.42,paper=.28,sat=1.06)
 def near3(S,t,p):
-    x=lerp(330,1500,prog(p,9.25,11.1)); S.elephant.draw(x,1010,1240,t=p,pose=dm.beast_walk(p,1.5),flip=False,bright=.46,tint=(.80,.76,1.12),sharp=.9,seed=71)
+    x=lerp(560,1560,prog(p,9.25,10.75)); S.elephant.draw(x,1010,1240,t=p,pose=dm.beast_walk(p,1.5),flip=False,bright=.46,tint=(.80,.76,1.12),sharp=.9,seed=71)
 MID=[(-430,112,46),(-350,143,66),(-230,160,86),(-60,186,112),(180,212,150),(440,258,196),(700,340,262),(930,470,350),(1180,640,460)]
 def onroad(u):
     x=clamp(u)*(len(MID)-1.001); i=int(x); f=x-i; return tuple(lerp(a,b,f) for a,b in zip(MID[i],MID[i+1]))

@@ -8,8 +8,8 @@ def path():
     """the way round the margins: along the branch to the left, then clockwise, and back to the seam from the right"""
     X,Y0,Y1=1274,-778,852; c=200
     return [(462,1000),(405,by(405)),(320,by(320)),(180,by(180)),(0,by(0)),(-200,by(-200)),(-400,by(-400)),(-600,by(-600)),(-760,by(-760)),(-880,1050),(-985,960),(-X+c,Y1+10),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1+10),(985,960),(870,1050),(720,by(720)),(600,by(600)),(505,by(505))]
-HERO=[(-830.,575.,560.,992.)]
-ROOMS=[(-1520,455,-1060,730),(-1500,-950,-1080,-660),(-90,-930,210,-650),(1210,700,1530,1100),(1080,-440,1520,-150)]        # clear skin for the big set pieces; everybody else sits in a scroll
+HERO=[(-830.,752.,-330.,992.),(-330.,690.,-60.,992.),(-60.,560.,560.,992.)]
+ROOMS=[(-1520,455,-1060,730),(-1470,-910,-1110,-668),(-90,-930,210,-650),(1210,700,1530,1100),(1080,-440,1520,-150)]        # clear skin for the big set pieces; everybody else sits in a scroll
 def build(): return dict(clip=CLIP,avoid=tuple([INNER]+HERO+list(ROOMS)),fill=True,rooms=1)
 def border(S=None):
     """the planned vine, minus the stalks that would run across somebody's room"""
@@ -32,7 +32,7 @@ def border(S=None):
     def bend(p): p=np.array(p,float); m=(p[:,1]>860)&(p[:,0]>-960)&(p[:,0]<700); p[m,1]+=dy(p[m,0]) if m.any() else 0; return p
     V.stem=bend(st)
     for r in V.rib: r['p']=bend(r['p']).astype(r['p'].dtype)
-    a=V.arr.copy(); q=bend(a[:,:2]); a[:,:2]=q; V.arr=a; ip=np.array(V.ip,float); q=bend(ip); bad=(q[:,0]>-840)&(q[:,0]<565)&(q[:,1]>600)&(q[:,1]<np.vectorize(by)(q[:,0])+2); V.ip=q.astype(V.ip.dtype) if hasattr(V.ip,'dtype') else q
+    a=V.arr.copy(); q=bend(a[:,:2]); a[:,:2]=q; V.arr=a; ip=np.array(V.ip,float); q=bend(ip); top=np.where(q[:,0]<-330,746,np.where(q[:,0]<-60,686,560)); bad=(q[:,0]>-835)&(q[:,0]<562)&(q[:,1]>top)&(q[:,1]<np.vectorize(by)(q[:,0])+2); V.ip=q.astype(V.ip.dtype) if hasattr(V.ip,'dtype') else q
     for k in('arr','ig','ip','il'): setattr(V,k,getattr(V,k)[~bad])
     for q in V.perches:
         if q['y']>860 and -960<q['x']<700: q['y']+=float(dy(q['x']))

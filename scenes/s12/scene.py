@@ -14,7 +14,7 @@ def setup(S):
     for f in ('silk.jpg','blue.jpg','stripA.png','stripB.png','stripP.png','stripE.png','rays0.png','rays1.png','rays2.png'): S.tex(PL+f)
 # ---------------------------------------------------------------- camera (smooth)
 def camera(t):
-    x=keys(t,[(0,-430),(1.5,-430),(5.4,-250),(7.4,-110),(9.4,-30),(11.9,0)]); y=keys(t,[(0,50),(1.5,50),(5.4,-44),(7.4,-14),(11.9,0),(13.4,0),(18.8,-205),(21.6,-205),(23.9,-820)])
+    x=keys(t,[(0,-430),(1.5,-430),(5.4,-250),(7.4,-110),(9.4,-30),(11.9,0)]); y=keys(t,[(0,50),(1.5,50),(5.4,-44),(7.4,-14),(11.9,0),(13.4,0),(18.8,-252),(21.6,-258),(23.9,-860)])
     z=math.exp(keys(t,[(0,math.log(2.)),(1.5,math.log(1.98)),(5.4,math.log(1.34)),(7.4,math.log(1.15)),(11.9,0.),(13.3,0.),(21.6,math.log(.972))]))
     return x,y,z
 def dusk(t): return smooth(prog(t,13.4,18.4))
@@ -27,9 +27,12 @@ def turned(p):
 DEEP=lambda t,z:lerp(1.,{ZA:1.,ZB:.80,ZC:.60}.get(z,.86),dusk(t))
 def person(S,name,x,y,h,t,p,flip=False,seed=1,paper='J',u=0.,move=1.,z=0,q=None,f=None,rate=1.,**fx):
     sx,bk=turned(p); P=S.P[name]
+    if q is None and not bk: w_=2*math.pi*(min(p,STOP)+seed*.37)*rate; y-=h*.05*abs(math.sin(w_))*move; wad={'root':(4.2*math.sin(w_)*move,0,0)}
+    else: wad=None
     if bk: q,_=bow(name,round(u*8)/8); f='down'; flip=not flip
     elif p>=STOP: q=q or stride(name,STOP*1.0+seed*.37,rate); f=f or look(STOP+seed*.5)
     else: q=q or stride(name,p+seed*.37,rate,move); f=f or look(p+seed*.5)
+    if wad: q=add(q,wad)
     if sx<1: q=add(q,{'root':(0,0,0)}); r=q['root']; q['root']=(*r[:3],sx,1.)
     fx={**dict(shadow=.38,shadow_off=(4,7),shadow_blur=9,rim=.35),**fx}; tn=tuple(DEEP(t,z)*c for c in night(t)); fx['tint']=tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),tn)); vr=.94+.12*rnd('paper',seed,name)
     if bk: fx.update(flat=.84,flatcol=tuple(a*b*vr for a,b in zip(BACK[paper],tn)),sat=.5,rim=.5,shadow=.38+.2*dusk(t))
@@ -136,7 +139,7 @@ def tower(S,t,p):
         elif 0<=v<.75: S.sprite(R_+S.fool.parts[pt]['img'],TX+x0+vx*v,TY+24+y0+60*v+90*v*v,w=w,rot=sp*v,sy=1-.35*v,z=ZT,tint=night(t,.3))
     S.sprite(A+'tower_front.png',TX,TY-38,**f)
 # ---------------------------------------------------------------- the Universal Form (smooth 24; it has its own calm camera)
-K0=.272; HY=190.; IN0,IN1=21.75,25.0; MEND=19.; HX_,HY_=134.6,86. # an open place of pure night at the Form's own left side, where the heart is
+K0=.272; HY=190.; IN0,IN1=21.75,25.0; MEND=19.6; HX_,HY_=70.4,109.1 # an open place of pure night at the Form's own left side, where the heart is
 def near(t): return smoother(prog(t,IN0,IN1+.05))
 def form(S,t):
     if t<RISE: return
@@ -202,7 +205,7 @@ def draw(S,t):
     tierB(S,t,p); marotte(S,t,p); flyers(S,t,p); tierC(S,t,p); rabbits(S,t,p)
     d=dusk(t)*(1-smooth(prog(t,21.7,23.4)))
     if d>0: S.sprite(PL+'foot.png',0,540,w=1930,h=None,anchor=(.5,1),screen=True,opacity=.7*d)
-    g=1-smooth(prog(t,.1,1.4)); S.post.update(bloom=.4,paper=.5-.05*g,vig=.34,sat=1+.05*g,contrast=1+.02*g) # begins with the finish of s11
+    g=1-smooth(prog(t,.1,1.4)); S.post.update(bloom=.4,paper=.5-.05*g,vig=.34,sat=1+.05*g,contrast=1+.02*g,vcol=(.42-.08*g,.30-.04*g,.22+.12*g)) # begins with the finish of s11
 def sun(S,t):
     f=F_(600); sy=ramp(t,12.9,16.5,0,330,ease_in); S.sprite('assets/plates/s11/sun.png',-430*f,-30+50*f+sy,w=228,z=600)
 def F_(z): return 1600/(1600+z)

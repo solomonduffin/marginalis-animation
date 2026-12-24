@@ -33,8 +33,8 @@ class Margin:
         return s._soft
     def draw(s,t,veil=1.,light=1.):
         S=s.S; p=step(t); s.veil(veil)
-        X=np.linspace(-880,870,150); P=np.stack([X,by(X)],1); u=np.linspace(0,1,150); w=15*np.clip(np.minimum(u,1-u)/.10,.12,1)**.7
-        _ribbons(S,PA+'stem_green.png',[(P,w,0.)],1.); leaves(S,s.rows,shadow=.25,off=(3,6),glint=.3)
+        if veil>0: X=np.linspace(-880,870,150); P=np.stack([X,by(X)],1); u=np.linspace(0,1,150); w=15*np.clip(np.minimum(u,1-u)/.10,.12,1)**.7; _ribbons(S,PA+'stem_green.png',[(P,w,0.)],1.); leaves(S,s.rows,shadow=.25,off=(3,6),glint=.3)
+        else: leaves(S,[q for q in s.rows if -640<q[1]<330 and q[3]>0],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
         # ---- light from the last pinhole, and the snail that sits on it
         lk=light*pick(p,[(0,1.),(SIT+.25,.75),(SIT+.375,.5),(SIT+.5,.22),(DARK,0.)]); hole(S,HX,HY,15,t,.12,light=(.93,.89,1.) if lk>.05 else None,seed=3,power=max(.05,lk))

@@ -207,7 +207,13 @@ def p_stump(): ext('p_stump','stump',1.1,med=5)
 @J
 def p_mush(): ext('p_mush','mush',1.2,keep=.7)
 @J
-def p_stag(): ext('p_stag','stag',1.,keep=.5,g=.8)
+def p_stag():
+    ext('p_stag','stag',1.,keep=.5,g=.8)
+    for k,col in(('',(74,92,72)),('_g',(60,60,60))):      # the same head with its lid down
+        a=np.asarray(Image.open(OUT+'p_stag'+k+'.png')).copy(); im=a[...,:3].copy(); m=np.zeros(im.shape[:2],np.uint8); cv2.ellipse(m,(445,430),(23,25),0,0,360,255,-1,cv2.LINE_AA); m=G(m.astype(np.float32)/255,1.3)[...,None]; tex=im[455:510,395:450].astype(np.float32); f=np.tile(tex,(20,20,1))[:im.shape[0],:im.shape[1]]*.6+np.array(col,np.float32)*.4
+        im=(im*(1-m)+f*m).astype(np.uint8)
+        if not k: im=im.copy(); cv2.ellipse(im,(446,428),(18,14),0,8,172,(12,20,20),4,cv2.LINE_AA); cv2.ellipse(im,(446,426),(20,24),0,195,345,(22,34,32),2,cv2.LINE_AA)
+        a[...,:3]=im; Image.fromarray(a).save(OUT+'p_stag_shut'+k+'.png')
 @J
 def p_owl():
     """body, head (turns about the neck) and head with shut lids"""
