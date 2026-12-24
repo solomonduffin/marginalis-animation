@@ -13,6 +13,21 @@
 - s09 and s10: the flame feathers behind the tear are very regular.
 - Nobody has listened to the sound. It was made and checked by measurement only (docs/SOUND.md lists ten moments to listen to).
 
+## Found in the last check of the finished film (24 December, 10:37), not repaired
+- 4:27.2 (s15): the Marotte at the edge of the lifted cap vanishes for about half a second, then comes up on the ball.
+- 5:44.9 (s18): the Fool goes from mid-jump to sitting on the vine with no landing pose.
+- 6:05.0 (s19): about three frames where two versions of the book are dissolved and do not line up (monkey and straps look double).
+- 6:03.4 to the page turn (s19): the slime trail of the snail can look like a small tear.
+- 4:26.4 to 4:27.5 (s15): a small pink figure sticks out of the ball like a loose scrap.
+- From 5:42 (s18, s19): the frame round the jewel is an ornamental initial shaped like an O. Solomon has the last word: "no words at all".
+
+## Next: Solomon's own critique
+- Nobody but AI critics had seen the film when it was finished, and nobody had heard it. Solomon's notes outrank every critic in docs/.
+- A time in the film belongs to a scene: `python edit/film.py times`. Then read that scene's `scenes/sNN/NOTES.md` and `DIRECTOR.md`, and docs/DIRECTION.md for the story.
+- How builders work and the render line: docs/BUILDER.md, docs/KIT.md. The lock times in them are over.
+- Before a change: copy the scene's code and final to `out/versions/`. The finished film of 10:38 stays as it is until a new one is checked: copy it to `out/film/old/` first.
+- Open question to Solomon: upload the full 1080p film (1.5 GB) as a GitHub release? Not done, not answered.
+
 # History of this file: notes from the night
 
 # How to pause everything (the user will announce a power and internet cut, time unknown)
