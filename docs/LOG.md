@@ -125,3 +125,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:31** Blind critics this round: s07 r1, s08 r1, s09 r1 lost to their benchmarks (figures assembled from parts; witnesses do not react in 08; the Fool stiff in 09); fixes running. Fresh-eyes checks: 04 09 05 11 08 02 03 07 done.
 
 **00:42** User: power and internet go in about 5 minutes. PAUSE is on.
+
+**00:43** Pause complete: render line held (task bgy3tflbp), film build stopped (tasks bt6tjz6ad, b69a4fkvj; finished segments kept), 3D frames of s15 done (out/frames3d/s15_d2). After the user says power and internet are back: rm logs/PAUSE, tools/flows.py, restart direct.js for dead helpers, film build again.

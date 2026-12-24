@@ -58,3 +58,8 @@ scene.py (the scene; the small turret in `middle()` hides a seam of the plate) Â
 
 ## State, 00:22
 All points of the director up to 00:03 are in out/scenes/s11.mp4 (00:20, 396 frames, 16.500 s). Versions: out/versions/s11_dir2/ (before; s11_0002 first new version; s11_0020 this one).
+
+## PAUSE, 00:44 (work in progress; scene.py runs)
+- Done in scene.py, seen on the CPU only: red hats on everybody, portraits on the tower, snail on the front of the statue, hair in the wind, the open-mouthed laugh, the big Marotte (stop 11.75, looks up left 12.0, joy 12.5, sets off 14.875), insert 12.75-14.75 with three shakes, eyes close in six groups with a half shut stage, birds still there at the cut. New parts: bake_city.py.
+- Half done: nothing rendered on the GPU yet (stills tag q1 and the final wait in the line).
+- Next: look at the stills, final, handover frames, out/handover/s11_tail for s12, new times in this file.

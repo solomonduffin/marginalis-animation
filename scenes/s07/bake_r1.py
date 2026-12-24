@@ -146,31 +146,34 @@ def train():
     al=np.maximum(out,inn)*ss(100,112,Y); d=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5); over(c,PEN,ss(3,4.5,d)*(1-ss(8,10,d))*ss(0,2,al*2)); over(c,np.array([.84,.75,.58],np.float32),1-ss(2,4,d)); wr(C+'train.png',c,al)
 # ---------------------------------------------------------------- clouds in the same pen: every one a different shape, large and small, one before the other
 def cloudbank(name,W,H,rows,cream,wash,deep,seed,solid=True,f=1.):
-    r=np.random.RandomState(seed); im=np.zeros((H,W,3),np.float32); al=np.zeros((H,W),np.float32); GR=1+(grain(H,W,1.5,seed)-1)*.8; n1=fbm(H,W,13,seed+1,3,2.); n2=fbm(H,W,90,seed+2)
-    if solid: g=ss(rows[0][0]*H+30*f,rows[0][0]*H+120*f,np.mgrid[:H,:W][0].astype(np.float32)); im[:]=deep; al[:]=g*(1-ss(H*.62,H*.97,np.mgrid[:H,:W][0].astype(np.float32)+60*f*(n2-.5)*2))
-    for yr,wm,flip in rows:
-        cl=[]; x=-wm*.5
-        while x<W+wm*.4: cw=wm*r.uniform(.62,1.45); cl.append((x+cw/2,cw)); x+=cw*r.uniform(.52,.80)
+    """a cloud is a heap of billows, the lower ones before the upper ones; each has its own round line, some a curl"""
+    r=np.random.RandomState(seed); im=np.zeros((H,W,3),np.float32); al=np.zeros((H,W),np.float32); GR=1+(grain(H,W,1.5,seed)-1)*.8; n1=fbm(H,W,13,seed+1,3,2.); n2=fbm(H,W,90,seed+2); lw=4.4*f
+    if solid: Y=np.mgrid[:H,:W][0].astype(np.float32); im[:]=deep; al[:]=ss(rows[0][0]*H+30*f,rows[0][0]*H+120*f,Y)*(1-ss(H*.62,H*.97,Y+60*f*(n2-.5)*2))
+    for k,(yr,wm) in enumerate(rows):
+        cl=[]; x=-wm*.6
+        while x<W+wm*.4: cw=wm*r.choice([.55,.75,1.,1.3,1.7])*r.uniform(.9,1.1); cl.append((x+cw/2,cw)); x+=cw*r.uniform(.62,.86)
         r.shuffle(cl)
         for cxx,cw in cl:
-            ch=cw*r.uniform(.40,.58); cy=yr*H+r.randn()*ch*.16; s=-1 if flip else 1; nl=r.randint(5,9); L=[]
-            for i in range(nl): u=-1+2*(i+.5)/nl+r.uniform(-.06,.06); rad=cw*r.uniform(.11,.19)*(1.15-.45*u*u); L.append((cxx+u*cw*.42,cy-s*(1-u*u)*ch*.55*r.uniform(.75,1.15),rad))
-            x0,x1,y0,y1=[int(v) for v in(max(0,cxx-cw*.75),min(W,cxx+cw*.75),max(0,cy-ch*1.3),min(H,cy+ch*1.0))]
+            ch=cw*r.uniform(.44,.60)*(1. if cw<wm*1.3 else .82); cy=yr*H+r.randn()*ch*.14; L=[]; pk=r.uniform(-.35,.35)
+            for v,n,g in((0.,4,.185),(.36,5,.165),(.68,6,.135)):
+                for i in range(n):
+                    u=-1+2*(i+.5)/n+r.uniform(-.10,.10); wd=(.58,.82,1.)[int(v*3)]; top=(1-abs(u-pk*(1-v))**1.7)*.55; L.append((cxx+u*wd*cw*.44+pk*cw*.10*(1-v),cy-ch*(.42-v)-ch*top*(1-v)*.62,cw*g*r.uniform(.72,1.28)))
+            L.sort(key=lambda q:q[1]); shd=[int(v) for v in(max(0,cxx-cw*.8),min(W,cxx+cw*.8),max(0,cy-ch*1.3),min(H,cy+ch*1.1))]; x0,x1,y0,y1=shd
             if x1-x0<8 or y1-y0<8: continue
-            hh,ww=y1-y0,x1-x0; m=np.zeros((hh,ww),np.uint8); q=lambda a,b:(int((a-x0)*8),int((b-y0)*8)); cv2.ellipse(m,q(cxx,cy-s*ch*.08),(int(cw*.46*8),int(ch*.36*8)),0,0,360,255,-1,cv2.LINE_AA,3)
-            for a,b,rd in L: cv2.circle(m,q(a,b),int(rd*8),255,-1,cv2.LINE_AA,3)
-            m=m.astype(np.float32)/255; yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32); d=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5); v=(s*(yy-cy)/ch+.62)/1.0; S_=(slice(y0,y1),slice(x0,x1)); sh=ss(.30,.72,v+(n1[S_]-.5)*.55+(n2[S_]-.5)*.5); c=cream*(1-.10*(n2[S_][...,None]))*np.ones((hh,ww,1),np.float32); c=c*(1-sh[...,None]*.86)+wash*sh[...,None]*.86; ds=ss(.72,1.05,v+(n1[S_]-.5)*.4); c=c*(1-ds[...,None]*.8)+deep*ds[...,None]*.8
-            p=np.zeros((hh,ww),np.float32); lw=4.6*f
-            for i,(a,b,rd) in enumerate(L):                                 # every billow has its own round line and a curl inside
-                a0=r.uniform(-.25,.1)*np.pi; t=np.linspace(-np.pi*.98+a0*.3,-.1+a0,12) if i<nl/2 else np.linspace(-.02-a0*.3,-np.pi*.9-a0,12); stroke(p,[(a+rd*math.cos(q_)-x0,b+s*rd*math.sin(q_)-y0) for q_ in t],lw*.8,seed+i,1.)
-                if rd>cw*.13: t=np.linspace(0,1,11); g0=r.uniform(-2.8,-2.); dr=1 if i<nl/2 else -1; stroke(p,[(a+dr*rd*(.68-.42*q_)*math.cos(g0+q_*4.4)-x0,b+s*rd*(.68-.42*q_)*math.sin(g0+q_*4.4)-y0) for q_ in t],lw*.55,seed+50+i,.7)
-            for i in range(int(cw/16)): a=cxx+r.uniform(-.36,.36)*cw; b=cy+s*r.uniform(.02,.22)*ch; stroke(p,[(a-x0,b-y0),(a+r.uniform(12,30)*f-x0,b+r.uniform(-2,2)-y0)],lw*.42,int(a),.5)
-            line=np.maximum(blur(p,.6)*ss(1,3,d)*.92,(1-ss(lw*.8,lw*1.25,d))*m); c=c*(1-line[...,None])+PEN*line[...,None]; shd=blur(m,9*f)*.45; o=al[S_]; im[S_]*=(1-(shd*(1-m)*.7))[...,None]; im[S_]=im[S_]*(1-m[...,None])+c*m[...,None]; al[S_]=np.maximum(o,m)
+            z=np.zeros((y1-y0,x1-x0),np.uint8); [cv2.circle(z,(int(a-x0),int(b-y0)),int(rd+7*f),255,-1) for a,b,rd in L]; S_=(slice(y0,y1),slice(x0,x1)); im[S_]*=(1-blur(z.astype(np.float32)/255,9*f)*.45)[...,None]
+            for i,(a,b,rd) in enumerate(L):
+                q0,q1,p0,p1=[int(v) for v in(max(0,a-rd-6),min(W,a+rd+6),max(0,b-rd-6),min(H,b+rd+6))]
+                if q1-q0<6 or p1-p0<6: continue
+                Q=(slice(p0,p1),slice(q0,q1)); yy,xx=np.mgrid[p0:p1,q0:q1].astype(np.float32); dd=np.hypot((xx-a)*1.02,yy-b)*(1+.05*np.sin(np.arctan2(yy-b,xx-a)*3+i)); m=ss(rd+.8,rd-.8,dd); v=(yy-cy)/ch+.45; lo=((xx-a)*.45+(yy-b))/rd
+                sh=ss(.42,.86,v*.62+lo*.30+(n1[Q]-.5)*.6+(n2[Q]-.5)*.35)[...,None]; ds=ss(.80,1.10,v*.75+lo*.34+(n1[Q]-.5)*.4)[...,None]; c=cream*(1.03-.10*n2[Q][...,None]); c=c*(1-sh*.85)+wash*sh*.85; c=c*(1-ds*.8)+deep*ds*.8; p=np.zeros(m.shape,np.float32)
+                if rd>cw*.115 and r.rand()<.5: t=np.linspace(0,1,12); dr=1 if a>cxx else -1; g0=r.uniform(-2.2,-1.5); stroke(p,[(a+dr*rd*(.66-.44*q_)*math.cos(g0+q_*4.7)-q0,b+rd*(.66-.44*q_)*math.sin(g0+q_*4.7)-p0) for q_ in t],lw*.62,seed+i,.5)
+                for j in range(int(rd/11)): e=r.uniform(-.5,.3)*rd; g_=b+r.uniform(.35,.8)*rd; stroke(p,[(a+e-q0,g_-p0),(a+e+r.uniform(.18,.4)*rd-q0,g_-p0-r.uniform(0,3))],lw*.45,j,.4)
+                line=np.maximum(blur(p,.6)*ss(rd-2,rd-6,dd),ss(rd-lw*1.1,rd-lw*.75,dd))*m; c=c*(1-line[...,None]*.95)+PEN*line[...,None]*.95; im[Q]=im[Q]*(1-m[...,None])+c*m[...,None]; al[Q]=np.maximum(al[Q],m)
     wr(PL+name,np.clip(im*GR,0,1),al)
 def clouds():
-    cr,wa,de=[np.array(v,np.float32) for v in((.93,.80,.55),(.80,.42,.17),(.52,.17,.07))]; cloudbank('veil_r1.png',3000,520,[(.62,300,False),(.50,250,False),(.66,360,False),(.58,230,True),(.74,330,True)],cr,wa,de,11,False)
-    cloudbank('bank_gold_r1.png',3600,877,[(.16,330,False),(.27,420,False),(.40,520,False)],cr,wa,de,5,True,1.3)
-    cr,wa,de=[np.array(v,np.float32) for v in((.80,.62,.50),(.52,.16,.13),(.24,.035,.045))]; cloudbank('bank_red_r1.png',3600,877,[(.16,350,False),(.28,430,False),(.41,540,False)],cr,wa,de,7,True,1.3)
+    cr,wa,de=[np.array(v,np.float32) for v in((.93,.80,.55),(.80,.42,.17),(.52,.17,.07))]; cloudbank('veil_r1.png',3000,520,[(.36,250),(.50,330),(.68,420)],cr,wa,de,11,False)
+    cloudbank('bank_gold_r1.png',3600,877,[(.17,330),(.28,430),(.41,560)],cr,wa,de,5,True,1.3)
+    cr,wa,de=[np.array(v,np.float32) for v in((.80,.62,.50),(.52,.16,.13),(.24,.035,.045))]; cloudbank('bank_red_r1.png',3600,877,[(.17,350),(.28,440),(.42,560)],cr,wa,de,7,True,1.3)
 def throne():
     """no angels and no crosses over a fool: dark empty niches with a turned wooden grille"""
     a=rgba(C+'throne.png'); h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w].astype(np.float32); m=np.zeros((h,w),np.float32); p=np.zeros((h,w),np.float32); r=np.random.RandomState(2)

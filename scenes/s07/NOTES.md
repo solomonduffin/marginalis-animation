@@ -1,3 +1,8 @@
+# PAUSED in the middle of round 1 of the blind critic (00:44)
+- DONE: new emperor in one pen (`bake_r1.py`; assets/cut/s07/king2, train.png), wired into scene.py, which runs. The old version is in out/versions/s07_r1/. New clouds (assets/plates/s07/*_r1.png) and a throne without angels (throne_r1.png) are painted but NOT yet used by scene.py.
+- HALF DONE: `bake_r1.py sleeve torso fist train` must run once more (the red is still too pink; the new grade is in the code). The clouds need smaller, softer billows.
+- NEXT: longer hinge 14.75 to 15.375 (the Compass stirs first, he resists), courtiers who bow in place of the people praying, camera closer at 12.7, the drop, then stills, strips and a render. No new video exists yet: out/scenes/s07.mp4 is still the version before this round.
+
 # s07 The tower (19.0 s)
 **Round of 23:38 (director's notes 23:38 and 23:41).** Changed: the first second, the carriers, the throne from 12.5 to the end of the fall. The rise itself, its speed and the last picture are as before. Before this round: out/versions/s07_dir2/.
 

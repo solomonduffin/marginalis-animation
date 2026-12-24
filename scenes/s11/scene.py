@@ -11,7 +11,7 @@ def _mod(n,f): s=_u.spec_from_file_location(n,os.path.join(R_,f)); m=_u.module_f
 vm=_mod('s11_vil','scenes/t_villagers/moves.py'); hh=_mod('s11_hh','scenes/t_heavenhell/moves.py')
 CUT0,CUT1=12.75,14.75      # the insert: the Fool on his tower
 TW=[(0,.5),(5.5,6.),(6.25,7.),(6.625,7.375),(6.6251,7.625),(10.5,11.5),(11.75,12.9),(12.75,13.25)]
-T2=[(14.75,13.3),(15.2,13.7),(16.5,16.75),(17.5,19.1)]      # after the insert: first half a second in which only the Marotte moves, then the evening
+T2=[(14.75,13.3),(15.125,13.7),(16.5,16.75),(17.5,19.1)]      # after the insert: first half a second in which only the Marotte moves, then the evening
 def TT(t):
     if t<CUT1 and t>=CUT0: return 14.
     return keys(t,TW,lambda u:u) if t<CUT0 else keys(t,T2,lambda u:u)
@@ -58,7 +58,7 @@ def back(S,t):
 
 FX_,FY_,FK=-226,-286,.275      # middle of the red wheel on top of the Fool's round tower, and its scale (FK*660 = width of its crown)
 TWR='assets/cut/s09/tower.png'
-def ftower(S,p,x,y,k,z,fx,ffx,pose,face,flip,hf=1.12,**fk):
+def ftower(S,p,x,y,k,z,fx,ffx,pose,face,flip,hf=1.30,**fk):
     """the one tower of the film (s09): floor centre at pixel (567,267) of 1134x2148; his feet near (450,300)"""
     q=k*660/1134; S.sprite(TWR,x,y,h=2148*q,anchor=(.5,267/2148),z=z,**fx); X,Y=x-60*q,y+46*q
     if z<100: S.points([[X+14*q,Y-6*q],[X+6*q,Y-4*q]],[[330*q,44*q],[190*q,26*q]],[(.10,.03,.02,.45),(.08,.02,.02,.55)],z=z)
@@ -220,7 +220,7 @@ def redhat(S,t):
         else: a=j%4; b=a%2; po={**side,'torso':(-9,-5,6,1)[a],'head':(-17,-9,3,-7)[a],'armL':(46,38,30,40)[a],'foreL':(-104,-96,-88,-98)[a],'armR':(-40,-34,-22,-34)[a],'foreR':(96,90,78,92)[a]}; fc='laugh'; hop=(0,15,0,12)[a]; sq=(1.035,.975,.955,1.02)[a]; x+=12+(0,3,0,-3)[a]
     z=gz(y); f=FX(t,1.,shadow=.42,shadow_blur=12,shadow_off=(6,9)); contact(S,x,y+2,120,18,.5,z=z)
     M=P_.solve(x,y-hop,GH,pose=po,squash=sq,seed=15,t=t)
-    if hair is not None: S.sprite_m(C+f'hair_{hair%4}.png',M['head']@np.array([[.64,0,200-.64*660],[0,.64,60-.64*240],[0,0,1.]]),z=z,edge=.85,**f)      # the picture is made double size, head pixel (x,y) at (2x-260,2y+120); here a little larger, held at the crown of his head
+    if hair is not None: S.sprite_m(C+f'hair_{hair%4}.png',M['head']@np.array([[.64,0,200-.64*140],[0,.64,60-.64*240],[0,0,1.]]),z=z,edge=.85,**f)      # the picture is made double size, head pixel (x,y) at (2x-260,2y+120); here a little larger, held at the crown of his head
     P_.draw(x,y-hop,GH,t=t,pose=po,face=fc,show=show,z=z,seed=15,squash=sq,**f)
     if 0<=j<12: u=(j+.6)/8; S.sprite(C+'redhat.png',GX+26+300*u,GY-GH-4-430*u+190*u*u,w=112,rot=25+430*u,z=z-20,edge=.85,**f)
 # ------------------------------------------------ gag 1: the hunt goes home

@@ -74,3 +74,8 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 ## The two joins (checked)
 - IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
 - OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (checked again against s14's final of 24 Dec 00:13: every band within a few levels). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.
+
+## PAUSE 00:43 (power cut announced)
+- Done: out/scenes/s13.mp4 (00:35) is a complete final of the present scene.py (22.0 s; the refusal in three steps, no circle). scene.py runs, nothing in it is half changed.
+- Half done: nothing on screen. Only read: both versions compared (the circle version is whole in out/versions/s13_measure/).
+- Next: bring the measuring of her hand and the gold circle (1.0 s drawn, 0.75 s held) back between his empty hand and the pull; his face turned up to the Compass; a larger turn of her head; the crown slipping in the fall with his hand catching it. Then stills, strips, final, notes, handover.
