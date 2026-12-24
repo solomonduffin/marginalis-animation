@@ -21,7 +21,7 @@ def inkline(al,seed,w0=1.4,w1=4.2):
 def arm(f,fs,side,name,seed):
     S0=np.array([130.,130.]); E0=np.array([130.,530.]); r=math.radians(f); D=np.array([-math.sin(r),math.cos(r)]); LF=465*fs; C0=E0+D*LF; rad=min(230.,LF*.55)
     a=E0-np.array([0,rad]); b=E0+D*rad*.9; A=[S0+np.array([0,-104.])+(a-S0+np.array([0,104.]))*u for u in np.linspace(0,1,300,endpoint=False)]; B=[(1-u)**2*a+2*u*(1-u)*E0+u*u*b for u in np.linspace(0,1,260,endpoint=False)]; Cc=[b+(C0-b)*u for u in np.linspace(0,1,300)]
-    P=np.array(A+B+Cc); sl=np.concatenate([[0],np.cumsum(np.hypot(*(P[1:]-P[:-1]).T))]); L=sl[-1]; n=int(L/.45); s=np.linspace(0,L,n); px=np.interp(s,sl,P[:,0]); py=np.interp(s,sl,P[:,1]); tx=blur(np.gradient(px)[None].astype(np.float32),14)[0]; ty=blur(np.gradient(py)[None].astype(np.float32),14)[0]; tl=np.hypot(tx,ty); nx,ny=-ty/tl,tx/tl
+    P=np.array(A+B+Cc); sl=np.concatenate([[0],np.cumsum(np.hypot(*(P[1:]-P[:-1]).T))]); L=sl[-1]; tg=abs((f+180)%360-180)>140; st=.16 if tg else .45; sg_=250 if tg else 14; n=int(L/st); s=np.linspace(0,L,n); px=np.interp(s,sl,P[:,0]); py=np.interp(s,sl,P[:,1]); tx=blur(np.gradient(px)[None].astype(np.float32),sg_)[0]; ty=blur(np.gradient(py)[None].astype(np.float32),sg_)[0]; tl=np.hypot(tx,ty); nx,ny=-ty/tl,tx/tl
     se=float(np.interp(550,np.arange(860),sl)); se=(sl[300]+sl[560])/2; cu=134*fs; sc=L-cu
     bend=min(1.,abs(f)/120.) if abs(f)<180 else min(1.,(360-abs(f))/120.); ff=(f+180)%360-180; inn=1. if ff>0 else -1.               # which side of the arm the elbow closes on
     hw=np.interp(s,[0,20,60,110,300,se-60,se+60,sc,L],[34,72,103,114,113,118,120,122+16*fs,120+30*fs]); hw=blur(hw[None].astype(np.float32),12)[0]*(1+.035*np.sin(s/47.+seed)+.02*np.sin(s/19.+seed*2))
@@ -40,16 +40,17 @@ def arm(f,fs,side,name,seed):
         if light: brush(lt,q+np.array([w*.55,w*.62])*-1.,wd*.8)
         if line: brush(pn,q[:20]+np.array([w*.1,w*.34]),np.maximum(.3,wd[:20]*.17+.6))
     if bend>.12:                                                             # the elbow: the cloth bunches on the inside and pulls over the outside
-        for k,(ds,e,w) in enumerate(((-150,-.45,20),(-88,-.20,30),(-34,.02,36),(30,.0,38),(92,-.25,30),(158,-.5,20))):
-            crease(se+ds*.55,se+ds*1.7,inn*.99,inn*e,w*(.45+.6*bend),bow=6*math.copysign(1,ds))
-        for k in(-1,1): crease(se+k*22,se+k*150,-inn*.62,-inn*.97,13*bend,line=False)
+        tight=bend>.93                                                       # folded right up: only the forearm shows, two folds go round it
+        for k,(ds,e,w) in enumerate(((60,-.30,20),(150,-.55,15)) if tight else ((-112,.02,17),(-40,.22,22),(34,.10,23),(112,-.12,17))):
+            crease(se+ds*.6,se+ds*1.5,inn*.99,inn*e,w*(.5+.5*bend),line=k==1,bow=-14*math.copysign(1,ds))
+        crease(se+30,se+170,-inn*.55,-inn*.95,11*bend,line=False)
     for k,(a0,a1,u0,u1,w) in enumerate(((60,250,.9,.1,22),(118,330,.96,.35,20),(70,210,-.55,-.15,14))): crease(a0,a1,side*-u0,side*-u1,w,bow=8)          # from the shoulder and the armpit
     for k in range(3): u0=(-.55,.05,.6)[k]+R.uniform(-.08,.08); crease(sc+4,sc-R.uniform(110,190),u0,u0*.7+R.uniform(-.12,.12),17,bow=5)                       # gathered into the cuff
-    e=blur(dk,1.6); e=ss(.25,.7,e+nz*.35); c=c*(1-ss(.3,.7,blur(lt,2.)+nz*.4)[...,None]*.55)+HI*ss(.3,.7,blur(lt,2.)+nz*.4)[...,None]*.55; over(c,DK,e*.80)
+    e=blur(dk,1.6); e=ss(.25,.7,e+nz*.35); c=c*(1-ss(.3,.7,blur(lt,2.)+nz*.4)[...,None]*.55)+HI*ss(.3,.7,blur(lt,2.)+nz*.4)[...,None]*.55; over(c,DK,e*.66)
     hat=np.zeros((H,W),np.float32)                                          # hatching as on his neck: short strokes that go round the arm
     for q_ in np.arange(40,sc-14,8.5):
         ds=1. if np.interp(q_,s,nx)*-.62+np.interp(q_,s,ny)*-.78<0 else -1.; u0=.97*ds; ln=R.uniform(.20,.46); t=np.linspace(0,1,9); brush(hat,path(q_+R.uniform(-2,2)+7*t,u0-ds*ln*t),1.9*(1-t*.75))
-    over(c,INK,hat*.42); over(c,INK,blur(pn,.6)*.85)
+    over(c,INK,hat*.42); over(c,INK,blur(pn,.6)*.62)
     # the cuff: ermine from the hem of the robe
     CW,CH_=290,150; et=ermine_tex(CW,CH_,side<0); lw=sc+4*np.sin(mU*5+seed)-9*(1-mU*mU); m=ss(-1.,1.,mS-lw); er=cv2.remap(et,((mU*.5+.5)*(CW-2)).astype(np.float32),np.clip((mS-lw)/cu*(CH_-3)+1,0,CH_-1).astype(np.float32),cv2.INTER_LINEAR); er=er*(1-ss(.2,.75,-lam+nz*.5)[...,None]*np.array([.24,.28,.30],np.float32)); c=c*(1-m[...,None])+er*m[...,None]
     over(c,INK,(1-ss(1.2,2.9,np.abs(mS-lw+3)))*(.5+.5*ss(.3,.5,fbm(H,W,30,seed+2,2)))*(al>.5)); over(c,INK,(1-ss(0,20*fs,mS-lw))*(mS>lw)*.22)
@@ -86,7 +87,7 @@ def train():
     c=samp(sx,sy)
     # light and dark of the old drawing (its salmon and its red wash), as two washes with a brushed edge
     lum=np.where(cm>.5,rgb[...,1],0.45); g=blur((1-ss(.10,.24,rgb[...,1]))*(1-dark),3.); ink_=dark*cm; nz=fbm(H,W,22,9,3,2.2)-.5
-    w1=ss(.35,.6,blur(g,5)+nz*.5); fade=.35+.65*(1-ss(620,1000,Y)); c=c*(1-w1[...,None]*np.array([.42,.55,.45],np.float32)*fade[...,None])
+    w1=ss(.35,.65,blur(g,9)+nz*.22); fade=.12+.88*(1-ss(430,640,Y)); c=c*(1-w1[...,None]*np.array([.42,.55,.45],np.float32)*fade[...,None])
     # the two knees come forward: bright tops, a dark round their sides, hatching that follows the round
     hat=np.zeros((H,W),np.float32); R=np.random.RandomState(4)
     for sg,(kx,ky) in((-1,(-158,372)),(1,(158,366))):
@@ -96,6 +97,7 @@ def train():
             if a<-118 and sg>0 or a>-62 and sg<0 or True: brush(hat,np.stack([px_,py_],1),3.0*(1-.7*t))
     lineA=ink_*(.30+.45*ss(.35,.6,fbm(H,W,60,21,2))); thin=blur(cv2.erode(ink_,np.ones((5,5),np.uint8)),1.1); over(c,INK,np.clip(thin*1.2,0,1)*(.45+.45*ss(.35,.6,fbm(H,W,60,21,2)))); over(c,DK,ink_*(1-np.clip(thin,0,1))*.45); over(c,INK,hat*.34*cm)
     er=np.clip(rgb*np.array([1.02,.95,.84],np.float32),0,1); 
+    er=er*(1-(1-ss(70,230,Y+nz*60))[...,None]*np.array([.50,.56,.58],np.float32))          # under his arms the fur lies in shadow
     d=cv2.distanceTransform((cm>.5).astype(np.uint8),cv2.DIST_L2,5); out=er*(1-cm[...,None])+c*cm[...,None]; over(out,INK,(1-ss(2.,4.6,d+nz*3))*cm*.9)
     wr(C+'train_r2.png',out,al)
 # ---------------------------------------------------------------- hands in the colour and the line of his face; the gold cuff without its zigzag
@@ -129,7 +131,7 @@ def hands():
 # ---------------------------------------------------------------- the Compass: its arc ends at the second leg however far it is open
 def compass():
     D=C+'compass/'; rg=json.load(open(D+'rig.json')); a=rgba(D+'legA.png'); h,w=a.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32)-871,np.arange(h,dtype=np.float32)-52); th=np.degrees(np.arctan2(X,Y)); out={}
-    for g in (0,4,12,17,22,27,29): lim=19.1-g+2.2; keep=np.maximum(1-ss(lim,lim+.25,th),(th<-12.5).astype(np.float32)); keep=np.where(Y<330,1,keep); wr(D+f'legA_{g}.png',a[...,:3],a[...,3]*keep); out[f'a{g}']=f'legA_{g}.png'
+    for g in (0,4,12,17,22,27,29): lim=19.1-g+2.2; keep=np.maximum(1-ss(lim,lim+.25,th),(th<-12.5).astype(np.float32)); keep=np.where((Y<330)&(np.abs(X)<420),1,keep); wr(D+f'legA_{g}.png',a[...,:3],a[...,3]*keep); out[f'a{g}']=f'legA_{g}.png'
     rg['parts']['legA']['faces']=out; rg['parts']['joint']['scale']=1.75; os.makedirs(C+'compass_r2',exist_ok=True)
     for k in rg['parts'].values():
         k['img']='../compass/'+k['img']

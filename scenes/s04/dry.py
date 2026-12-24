@@ -4,8 +4,8 @@ import scene as m
 class D(dict):
     def __getattr__(s,k): return lambda *a,**q:None
 class S:
-    def __init__(s): s.post={}; s.cam=(0,0,0); s.T=0
-    def camera(s,x=0,y=0,z=0,zoom=1,rot=0): s.cam=(x,y,z); s.zm=zoom
+    def __init__(s): s.post={}; s.cam=(0,0,0,1.,0.); s.T=0
+    def camera(s,x=0,y=0,z=0,zoom=1,rot=0): s.cam=(x,y,z,zoom,rot); s.zm=zoom
     def project(s,x,y,z=0): d=max(1.,1600+z-s.cam[2]); f=1600/d*getattr(s,'zm',1); return (x-s.cam[0])*f,(y-s.cam[1])*f
     @contextlib.contextmanager
     def group(s,**k): yield {'tex':None}

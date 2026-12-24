@@ -214,3 +214,6 @@
 {"at": "05:27:16", "label": "s07 bake arms", "wait": 0.0, "run": 51.0}
 {"at": "05:30:23", "label": "s15 ink", "wait": 0.0, "run": 66.0}
 {"at": "05:32:35", "label": "s15 ink", "wait": 0.0, "run": 116.3}
+{"at": "05:33:29", "label": "sound mix", "wait": 0.0, "run": 91.6}
+{"at": "05:34:03", "label": "s07 bake arms", "wait": 0.0, "run": 47.6}
+{"at": "05:35:49", "label": "s07 bake arms", "wait": 0.0, "run": 36.7}

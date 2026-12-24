@@ -40,7 +40,7 @@
 {"t":9.055,"s":"syn:grunt","g":-14,"k":{"p":1.0},"pan":0.2,"note":"the pig"},
 {"t":9.09,"s":"mus_strela_do_dia","g":-1.5,"in":14.72,"hit":14.78,"len":2.13,"a":0.05,"r":0.05,"bus":"music","rev":0.05,"lp":[[0,650],[0.6,900],[0.67,16000]],"env":[[0,-45],[0.3,-34],[0.52,-18],[0.6,-11],[0.67,0]],"note":"FOOL THEME, first muffled, somebody behind the house; it opens as he looks round the corner (12.875) and is cut at 14.5, before its last note"},
 {"t":9.125,"s":"syn:step","g":-15,"k":{"seed":33,"w":0.6},"pan":0.05},
-{"t":9.37,"s":"hold","len":0.35,"max":-32,"note":"he sees the pig in his cap"},
+{"t":9.33,"s":"hold","len":0.32,"max":-32,"note":"he sees the pig in his cap"},
 {"t":9.75,"s":"syn:capbells","g":-12,"k":{"n":5,"spread":0.25,"seed":1},"pan":0.6,"rev":0.08,"sp":"air","key":"the Fool looks round the corner"},
 {"t":10.0,"s":"syn:many","g":-17,"k":{"kind":"step","at":[0,0.1,0.2,0.3,0.4,0.5],"seed":40,"w":0.7},"pan":[[0,0.5],[0.5,0.9]],"note":"the dog bolts"},
 {"t":10.25,"s":"syn:capbells","g":-15,"k":{"n":4,"spread":0.2,"seed":3},"pan":0.4,"note":"hop"},

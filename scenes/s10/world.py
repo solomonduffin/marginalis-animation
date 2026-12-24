@@ -33,14 +33,18 @@ uniform sampler2D g; uniform vec2 c; uniform float zm,seed;
 vec4 image(vec2 p){ vec2 q=vec2(p.x*540.,-p.y*540.); vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec2 w=(q-c)/zm+seed; vec2 jg=(vec2(vnoise(w*.024),vnoise(w*.024+31.))-.5)*34.+(vec2(vnoise(w*.085+7.),vnoise(w*.085+53.))-.5)*15.+(vec2(vnoise(w*.31+3.),vnoise(w*.31+71.))-.5)*5.; v+=vec2(jg.x,-jg.y)*zm/vec2(1920.,1080.); vec4 t=textureLod(g,v,0.); float n=fbm(w*.021)*.74+vnoise(w*.13)*.21+vnoise(w*.45)*.05; float th=.50+.60*(n-.5); float e=smoothstep(th-.035,th+.035,t.a); vec3 k=t.rgb/max(t.a,.01); e*=1.-(1.-smoothstep(.30,.50,dot(k,vec3(.3,.6,.1))))*(1.-smoothstep(.90,.985,t.a)); if(e<=0.) return vec4(0.);
  vec2 d=normalize(c-q); vec2 u=vec2(d.x,-d.y)/vec2(1920.,1080.); float s=0.; for(int i=1;i<=6;i++) s+=1.-smoothstep(.2,.6,textureLod(g,v+u*float(i)*1.1*min(zm,1.6),0.).a); s/=6.; vec3 ir=mix(vec3(.92,.74,1.25),vec3(.55,.96,1.12),.6*smoothstep(.35,.9,.5+.5*sin(atan(d.x,d.y)*3.+T*.5)));
  float ed=smoothstep(.16,.0,t.a-th); k=mix(k,vec3(.93,.88,.78)*(.86+.2*vnoise(w*.35)),max(ed*.9,.45)*(1.-smoothstep(.0,.5,s))); k*=1.-.16*smoothstep(.34,.17,t.a-th)*smoothstep(.08,.17,t.a-th); vec2 fl=(q-c)/zm; float po=vnoise(fl*.55+9.)*vnoise(fl*.9+3.); k*=1.-.20*smoothstep(.30,.62,po); k*=.93+.14*fbm(fl*.012+seed); float ru=abs(fract((fl.y*.96+fl.x*.27+5.*vnoise(fl*.01))/46.)-.5)*46.; k=mix(k,k*vec3(.80,.55,.50),.55*smoothstep(1.7,.5,ru)*smoothstep(.1,.5,vnoise(fl*vec2(.03,.2)))); k=mix(k,vec3(1.,.97,.92),s*.60); return vec4(k,e); }'''
-def tear(S,x,y,r,t,tr,seed,behind,near=0.):
+def tear(S,x,y,r,t,tr,seed,behind,near=0.,neat=False):
     '''a torn hole in the painted page: what is behind, then the raw skin round it, crisp where the paint has flaked off'''
     m=hole_mask(S,x,y,r,t,tr,seed); S.layer(behind,mask=m['tex'])
-    with S.group(keep=True) as a: hole(S,x,y,r,t,tr,light=LIGHT,behind=False,seed=seed,power=.02)
+    from kit import page as pg; keep=pg._ribbons        # neat: without the thin cracks that run on over the blue like stray scribbles, and a crisper paper shadow. (s11 uses this function too, without neat)
+    if neat: pg._ribbons=lambda *a_,**k_:None
+    try:
+        with S.group(keep=True) as a: hole(S,x,y,r,t,tr,light=LIGHT,behind=False,seed=seed,power=.02)
+    finally: pg._ribbons=keep
     c=S.project(x,y); b=S.project(x+100,y); zm=math.hypot(b[0]-c[0],b[1]-c[1])/100
     with S.group(keep=True) as g: S.shader(CRISP,dict(g=a['tex'],c=(c[0],c[1]),zm=zm,seed=float(seed)*17.3))
     g['tex'].build_mipmaps(); 
-    with S.group(mask=m['tex'],invert=True): S.layer_sprite(g,9*zm,17*zm,opacity=.42,flat=1.,flatcol=(.02,.01,.08),sharp=2.2+math.log2(max(zm,.5)),screen=True)
+    with S.group(mask=m['tex'],invert=True): S.layer_sprite(g,(7 if neat else 9)*zm,(13 if neat else 17)*zm,opacity=.46 if neat else .42,flat=1.,flatcol=(.02,.01,.08),sharp=(1.3 if neat else 2.2)+math.log2(max(zm,.5)),screen=True)
     S.layer(g); return m
 def lit(S,g,L,amb=(1.02,.985,.95),rc=None,rw=6.,wash=0.,rim=.85,dark=.26,hem=.8,inhole=False,veil=0.,veilc=(1.02,.985,1.05),rr=3.2):
     """inhole: the whole group stands before the light. Otherwise the thin light edge shows only where the opening (S.hm) is right behind it. (wash is no longer used)"""

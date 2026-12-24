@@ -1606,6 +1606,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s02/0532_q_s02.jpg)
 
+**05:33  s19.** s19: final version 8
+
+[watch the clip](s19/0533_final.mp4)
+
+**05:34  s02.** The good valley, last round: three men refuse him one after the other, and his hurt face stays
+
+![](s02/0534_s02_fin_16.jpg)
+
+**05:35  s16.** s16: final version 10
+
+[watch the clip](s16/0535_final.mp4)
+
+**05:35  s16.** The being holds out an open hand beside him, like the angel before
+
+![](s16/0535_z_16.0.jpg)
+
+**05:35  s16.** Scene 16: the blink, the red friend, the farewell, the gift
+
+![](s16/0535_q_s16.jpg)
+
+**05:36  s16.** The giving, last round: the Compass stands on his open hand, the engraved lines circle the eye
+
+![](s16/0536_z_give.jpg)
+
+**05:36  s14.** Scene 14: he draws a small sun on the giant's nail and it stays
+
+![](s14/0536_ring.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

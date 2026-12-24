@@ -4,7 +4,7 @@ from kit.motion import dangle
 import numpy as np, math
 from vmoves import *
 from vmoves import _own
-from clock import tau,near,CUT0,CUT1
+from clock import tau,near,CUT0,CUT1,step
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
 TX=-196.; TH=352.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):

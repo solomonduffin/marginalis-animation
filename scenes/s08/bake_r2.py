@@ -27,7 +27,8 @@ def city():
     r=skia.Rect.MakeLTRB(1172,214,1530,250); c.drawRect(r,pt((.62,.38,.13,1))); c.drawRect(r,pt(ink,7)); [c.drawLine(x_,218,x_+10,246,pt(ink,3)) for x_ in range(1184,1524,15)]; s.flushAndSubmit()
     n=noise(h,w,46,9); bb=b.astype(np.float32); bb[...,:3]*=(.72+.5*n)[...,None]; a=over(a,np.clip(bb,0,255).astype(np.uint8)); save('city2.png',a)
 def window():
-    lo=load(C+'low.png'); print(lo.shape); s=1.42; W,H=3400,2200; cw,ch=int(W/s),int(H/s); x0,y0=(2750-cw)//2+60,0; q=lo[y0:y0+ch,x0:x0+cw]; q=cv2.resize(q,(W,H),interpolation=cv2.INTER_LANCZOS4); al=q[...,3:].astype(np.float32)/255; w=q[...,:3].astype(np.float32)/255*al+np.array([.06,.022,.025],np.float32)*(1-al); cx=W/2; OY=340; o=load(C+'window.png').astype(np.float32)/255
+    lo=load(C+'low.png'); print(lo.shape); s=.84; W,H=3400,2200; q=cv2.resize(lo,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); q=np.clip(q.astype(np.float32)*1.7-cv2.GaussianBlur(q,(0,0),1.6).astype(np.float32)*.7,0,255).astype(np.uint8); px,py=W-q.shape[1],560; q=cv2.copyMakeBorder(q,py,H-q.shape[0]-py if H-q.shape[0]-py>0 else 0,px//2,px-px//2,cv2.BORDER_REFLECT)[:H];      # the woodcut at its own size (it was 1.42: thick soft lines); only the middle is ever seen
+    al=q[...,3:].astype(np.float32)/255; w=q[...,:3].astype(np.float32)/255*al+np.array([.06,.022,.025],np.float32)*(1-al); cx=W/2; OY=340; o=load(C+'window.png').astype(np.float32)/255
     def lancet(a0,a1,top,bot): r=a1-a0; return [(a0,bot)]+[(a1-r*math.cos(v),top+r*.88-r*math.sin(v)) for v in np.linspace(0,math.pi/3,20)]+[(a0+r*math.cos(v),top+r*.88-r*math.sin(v)) for v in np.linspace(math.pi/3,0,20)]+[(a1,bot)]
     def pm(P,b=.8): m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.round(np.array(P)*8).astype(np.int32)],255,cv2.LINE_AA,3); return cv2.GaussianBlur(m,(0,0),b).astype(np.float32)/255
     big=pm(lancet(cx-330,cx+330,150+OY,1290+OY)); d=cv2.distanceTransform((big<.5).astype(np.uint8),cv2.DIST_L2,5)

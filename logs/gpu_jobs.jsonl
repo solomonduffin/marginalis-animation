@@ -970,3 +970,13 @@
 {"at": "05:32:11", "label": "s08 frames", "wait": 338.7, "run": 2.6, "setup": 1.7}
 {"at": "05:32:23", "label": "s17 frames", "wait": 297.8, "run": 11.5, "setup": 9.2}
 {"at": "05:32:40", "label": "s16_hinge frames", "wait": 5.6, "run": 4.6, "setup": 2.4}
+{"at": "05:33:33", "label": "s19 final", "wait": 570.9, "run": 53.3, "setup": 7.2}
+{"at": "05:35:27", "label": "s16 final", "wait": 38.5, "run": 113.4, "setup": 2.4}
+{"at": "05:35:44", "label": "s15 frames", "wait": 378.8, "run": 8.2, "setup": 0.9}
+{"at": "05:35:49", "label": "s11_r2 frames", "wait": 333.2, "run": 4.6, "setup": 3.0}
+{"at": "05:35:57", "label": "s14_ring frames", "wait": 1.7, "run": 8.1, "setup": 6.2}
+{"at": "05:36:05", "label": "s19_n7 frames", "wait": 253.3, "run": 7.7, "setup": 6.5}
+{"at": "05:36:12", "label": "s12_n3 frames", "wait": 199.1, "run": 7.1, "setup": 5.7}
+{"at": "05:36:20", "label": "s18_r2 frames", "wait": 187.2, "run": 8.3, "setup": 6.5}
+{"at": "05:36:29", "label": "s14_ring frames", "wait": 3.6, "run": 8.9, "setup": 7.2}
+{"at": "05:36:39", "label": "s07 frames", "wait": 137.0, "run": 9.9, "setup": 8.8}

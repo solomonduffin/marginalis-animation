@@ -10,10 +10,14 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - His real forearms: from the shared rig; the brush sits in the new hand (`handL`).
 - The glance: when the light is out the hare beside him turns its head and sees him (4.125 to 5.125); he sees the hare (4.375), lifts the brush in greeting (4.5 to 4.875), then looks at us (5.0). Until 2.5 s the hare does what it does in scene 18.
 - The painted snail goes on its way at 4.375, out of our sight; in the last view of the page its place is empty and a thin shining trail (`props2.py`) runs from the pinhole over the foot of the page and off its edge.
-- The violet flare: `FLARE` in margin.py. At t<=0 it is still scene 18's, so that the cut does not jump; within half a second the beams turn into small cut-paper gold rays with a warm glint, which go in when the snail sits down.
+- The violet flare is out (`FLARE=0` in margin.py): small cut-paper gold rays with a warm glint, which go in when the snail sits down. Scene 18 draws the same rays as soon as it is rendered again; its final of 05:07 still has the violet beams in the last 2.5 s.
 - The last picture: the candle burns 1 s longer after the snail has lifted its eyes (`clock`, `WAIT` in scene.py; the 3D frames 446 to 449 are held, the flame sways, the horns move, the flame stands in its eyes). A warm pool lies on the snail; after the candle is out the ember still finds it, and it is the last thing that goes dark.
 - Nothing on leather, table and facing page burns out any more (a soft limit in `book19.py`, scene 19's own copy of `book2d.py`; scene 01 is untouched).
 - The clasps glint as they click.
+- The see-through board at 9.25 to 9.83 s: every second 3D frame (361 to 379, odd) was only the mean of its neighbours. Those ten are rendered now (`out/frames3d/s19_r2`; the old ones lie in `s19_ghost`).
+- New closed hands (`kit.hands.fists`), put on once in margin.py; the fingers lie over the brush. Scene 18 must NOT call `fists` again on `S.mg.fool`: the size would shrink a second time.
+- The page: `s18dir()` in scene.py. While scene 18's code is newer than its video, the page comes from `out/versions/s18_r1_0522` (the code of its final of 05:07), so that it is exactly that last frame. When s18 has a new final, simply render s19 again: it takes the new page by itself.
+- The very end: the ember goes first (15.2), the snail last (about 15.5).
 
 ## Round 2: the last picture staged again
 - The snail (1.3 times larger) sits front left in the strip of candlelight between the shadow of the inkwell and the shadow of the book; the red thread runs along the front of the table, once round the snail, and ends in the needle. When the board falls shut the light comes free and lands on them.
@@ -31,6 +35,7 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 
 ## Link with s18
 - The page is scene 18's own and alive: `scene.py` loads `scenes/s18/scene.py` and calls its `fullpage()` every frame, then draws `Margin` on top. If s18's page changes, render s19 again; no 3D is needed.
+- (05:32) See `s18dir()`: live only when s18's video is newer than its code.
 - If that file cannot be loaded, s19 falls back to a baked page (`assets/plates/s19/page_s18.png`). `S19BAKED=1` forces this.
 - s18 draws `Margin` on the foot of its page. Do not move `by`, `HX`, `HY`, `IX`, `IY`, and do not change its look at t <= 0, without telling s18.
 - NEW: the facing page and the clasps lie in the dark from the first frame. s18 should draw the same table in its last wide shot: one line, `S.mg.desk()`, see `out/handover/s19_desk_NOTE.txt`. Until then the two dark strips beside the page differ across the cut (the page itself is the same).
@@ -65,6 +70,7 @@ The first and last frames as pictures: `out/handover/s19_first.png`, `out/handov
 
 ## Weak spots
 - The leaves have no motion blur.
+- The square with the round window still looks like a decorated initial, and a few ink squiggles in the bottom margin like figures (both belong to the page of s18).
 - The table wood repeats its saw marks. Changing it means rendering all 3D frames of s01 and s19 again.
 - In s18's page, not mine to change: the ink squiggles in the bottom margin (some look like figures), the paper tag with characters on the red ogre at the left border, the skin round the laced tear, the initial O (part of the join, asked for in the script).
 - If s18 changes again, compare the join and render s19 once more.

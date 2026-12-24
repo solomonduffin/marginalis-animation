@@ -191,8 +191,8 @@ def fool_at(p):
 BACKSTEP=[(21.75,dict(root=(4,-3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,foreLo=40,armR=-58,foreR=-34,h_compass=64,crest=22,legL=-6,shinL=4,legR=7,shinR=-6)),   # a start
  (21.875,dict(root=(-3,-14,5,1.01,.98),torso=8,head=(-12,0,6),armL=66,foreLo=52,armR=-44,foreR=-40,h_compass=70,crest=10,legL=-20,shinL=6,legR=16,shinR=-20)),              # a step back, towards us
  (22.0,dict(root=(-5,-27,13,1.01,.98),torso=10,head=(-16,0,8),armL=74,foreLo=62,armR=-62,foreR=-50,h_compass=60,crest=-6,legL=-16,shinL=20,legR=20,shinR=-6)),               # another
- (22.125,dict(root=(-13,-38,20),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
- (22.25,dict(root=(-34,-46,22),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
+ (22.125,dict(root=(-13,-43,26),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
+ (22.25,dict(root=(-34,-50,25),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
 def behind(S,p):
     """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
     back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))
@@ -224,6 +224,12 @@ def tower(S,t,p):
     M=P.draw(TX+dx,TY+24-up,FH,t=t,pose=add(q,dangle(min(p,17.5) if p<RB else p,amp=1. if p<12.5 else .3)),face=face,swap=sw,show=sh,flip=turn,seed=5,z=ZT,shadow=.4,rim=.4,parts_fx=pf,jitter=0 if TURN<p<13 or 17.5<=p<HA else .6,**fo); S.tip=P.point(M,'h_compass',*TIP)
     if p>=RB and p<21.75: heap(S,t,p)                          # it lies round his feet; when he steps back he steps over it
     S.sprite(A+'ftower_front.png',TX,y0,**f)
+    if 22.125<=p<22.75:                                       # three bits of the edge go down with his heel
+        for i,(dx_,dy_,r_,vx) in enumerate(((38,25,3.4,9),(44,23,2.2,20),(33,27,1.8,-6))):
+            w=p-22.125+.04*i; S.draw2d(lambda c,r_=r_,i=i:stone(c,r_,i),key=f'stone{i}',x=TX+dx_+vx*w,y=TY+dy_+190*w*w+10*w,w=14,h=14,res=8,z=ZT,rot=200*w*(1 if i%2 else -1),shadow=.3,shadow_off=(1,2),shadow_blur=3)
+def stone(c,r,i):
+    g=np.random.default_rng(40+i); a=np.sort(g.uniform(0,2*math.pi,7)); P=skia.Path(); P.addPoly([skia.Point(float(r*math.cos(q)*g.uniform(.8,1.15)),float(r*.8*math.sin(q)*g.uniform(.8,1.15))) for q in a],True)
+    c.drawPath(P,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.80,.62,.42,1))); c.drawPath(P,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.22,.13,.08,1),Style=skia.Paint.kStroke_Style,StrokeWidth=.45)); [c.drawLine(-r*.4+j*r*.35,-r*.3,-r*.1+j*r*.35,r*.4,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.28,.17,.1,.8),StrokeWidth=.3)) for j in range(3)]
 TIP=(3,1168)
 # ---------------------------------------------------------------- his circle: the same thin ring of light as always
 def ring(S,x,y,r,a=1.,z=0,arc=1.,a0=-90.,w=3.,emit=.10):

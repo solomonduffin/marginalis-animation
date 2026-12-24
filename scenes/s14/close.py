@@ -6,7 +6,7 @@ from kit.puppet import mat
 import numpy as np, math, skia
 from ink3d import *
 from gods import pose,spire,ledge,town,STONE,TEAL,RUST,GOLD,DARK,BLACK,BONE,EYE
-from clock import CUT0,CUT1
+from clock import CUT0,CUT1,step
 FOC=1500.; TS=.62; FX,FY=-410.,270.                          # tower scale, floor centre on the screen
 FH=480.                                                       # height of the Fool in this shot
 # ---- the hand: a building one could walk on. fingers along -y, palm to -z, thumb on +x; unit = width of the palm
@@ -101,6 +101,17 @@ def uni(v): v=np.asarray(v,float); return v/max(np.linalg.norm(v),1e-9)
 def aim_(d,n):
     y=-uni(d); z=-uni(n); x=uni(np.cross(y,z)); z=np.cross(x,y); m=np.eye(4); m[:3,0],m[:3,1],m[:3,2]=x,y,z; return m
 # clouds of this shot: x,y,z (world), width, picture, flip, tone, id, shade
+def ring(S,to,B,yc,r,z,p,t,big=1.):
+    """what he leaves on the giant: the circle of light he has drawn in every scene, a small one. First try: an arc. Second try: it closes, the Compass snaps shut, and the ring stays, a little above the nail"""
+    a=float(keys(p,[(0,0.),(12.,0.),(12.375,.36),(12.875,.36),(13.5,1.)]))
+    if a<=0: return
+    done=1.*(t>=13.5); lift=float(ks_(t,[(13.6,0.),(14.15,1.)]))*(.034+.008*math.sin(t*5.)); fl=math.exp(-max(0.,t-13.5)/.16)*done; o=1. if done or p<12.5 or p>=12.875 else .55
+    an=-2.2+np.linspace(0,2*math.pi*a,max(8,int(260*a))); L=np.array([to((B@np.array([r*math.cos(q),yc+r*math.sin(q),z+.006+lift,1.]))[:3]) for q in an])
+    if lift>.002: S.points(np.array([to((B@np.array([r*math.cos(q),yc+r*math.sin(q),z+.006,1.]))[:3]) for q in an]),7*big,(.30,.13,.03,.20))      # its shadow on the nail
+    c_=to((B@np.array([0,yc,z+.006,1.]))[:3]); R_=float(np.max(np.hypot(*(L-c_).T))) if a>.6 else 62*big; g_=min(1.,a*1.6)*o; S.points([c_],[R_*4.2],(.30,.10,.02,.62*g_)); S.points([c_],[R_*2.6],(.26,.08,.02,.34*g_))      # the nail darkens under the light
+    S.points(L,15*big,(.30,.11,.02,.34*o)); S.points(L,(34+46*fl)*big,(1.,.55,.12,(.060+.10*fl)*o),blend='add'); S.points(L,(7.4+3*fl)*big,(1.9,1.55,.85,1.*o)); 
+    if not done and p in np.arange(12.,13.51,.125): S.points([L[-1]],[34*big],(1.,.85,.5,.8),blend='add')
+def ks_(t,K): (a,x),(b,y)=K; u=min(1.,max(0.,(t-a)/(b-a))); return x+(y-x)*u*u*(3-2*u)
 BACK=[(-9.8,-5.6,23.,13.,2,1,3,.13,.10),(-3.4,-5.6,18.,8.,0,-1,3,.31,.08),(9.5,-6.5,17.,11.,1,1,0,.43,.0),(2.8,-7.0,16.5,10.,4,1,3,.52,.05)]
 FRONT=[(-3.7,-2.95,7.2,3.6,3,1,1,.21,-.05),(-1.5,-3.05,7.0,3.2,5,-1,3,.63,.02),(1.0,-3.25,6.9,3.0,1,1,0,.72,.0),(3.4,-3.30,6.8,3.2,0,-1,2,.83,.02),(-5.0,-2.6,7.3,2.6,4,-1,2,.91,.0)]
 def draw(S,t,SKY,PAL,CPAL,ks,sm,headto):
@@ -124,9 +135,9 @@ def draw(S,t,SKY,PAL,CPAL,ks,sm,headto):
         d['marks']=[]
         for k0 in(3.625,4.5):
             n0,n1=nail(k0); _,A_,B_,_=legs(k0,(n0,n1)); hb=H(lim(CUT0+k0)); kz=1.+.05*sm(CUT0+k0,CUT0-1.5,CUT1+1.); c_=Cam((0,0,0),foc=FOC*kz); far=lambda y_:np.hypot(*(np.array(scr(c_,(hb[K0+3]@np.array([0,y_,NTOP,1.]))[:3]))/kz-n0)); ys=np.linspace(-L3-.012,-L3*.15,300); ds=np.array([far(y_) for y_ in ys]); ya,yb=[float(np.interp(np.hypot(*(v_-n0)),ds,ys)) for v_ in(A_,B_)]; d['marks'].append(d['_up'][1](scratch(d['_up'][0],ya,yb-ya)))
-    ms=[m_ for m_,t_ in zip(d['marks'],(12.25,13.125)) if p>=t_-1e-6]
+    ms=[]      # the scratches gave way to the ring of light
     for i in range(n): hb=H(t+((i+.5)/n-.5)/48); I.draw(cam,[(d['hand'],hb)]+[(m_,hb) for m_ in ms],PAL,acc=(i,n),cl=fc,cpal=CPAL,bounds=((2.2,-.6,8.),5.),haze=(0,1,0,0),**{**kw,'low':(-1e9,-1e9,0),'lw':.95})
-    q['nail']=nail; fool(S,q,t,p,lum); H(t)
+    q['nail']=nail; hb=H(t); S.camera(0,0,0,k); ring(S,lambda P_:np.array(scr(cam,P_))/k,hb[K0+3],-.255,.060,NTOP,p,t); fool(S,q,t,p,lum); H(t)
     S.post.update(bloom=.30,paper=.55,sat=.95,contrast=.97,lift=(.045,.030,.017),vig=.34,grain=.018,sharpen=.10)
 # ---- the Compass that will not open wide enough: (film pose, opening in degrees, where the first point stands, slope of the finger, how far down the leg he holds it)
 LEG=2670*.4415*FH/3130

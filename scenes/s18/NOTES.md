@@ -96,3 +96,24 @@ MOVED: 21.1 -> 20.375 jump, 20.5 claws in the leaf, 21.0 climbs, 21.25 stands, t
 MOVED: 22.1 and 22.4 -> 22.375 the giant sits down, 22.5 two small ones thrown up, 22.75 they land
 MOVED: no landing is seen any more for nurikabe, laundry, angel, cards, cock, oni, codex god, simurgh, birdhouses, birds, cloak ghost, tengu, fruit, elephants, lantern, long neck, pig, dog, snail knight, spear rabbit, sulker, hellmouth: silent, they are found at 27.45-29.1
 MOVED: picture cuts (no sound needed) at 18.5 and 20.0
+
+
+## Round 2 of the gauntlet (24 December, 05:21-). Everything below holds over the tables above
+**Clocks.** Up to 20.0 as before. From 20.0 the vine, the painting-in and the acted arrivals run D = 1.0 s ahead (`S.tv`), people's loops, valley and scene 19's foot of the page run on film time - 2 as before (so the cut to s19 fits).
+**The border is one design now.** `layout.py`: one family of leaves (list OUT = what is no longer used: scissor edges, grey smears), 18 big curls, no pen squiggles, gold only near a stem; `vines()` paints the foliage one step quieter than the people. `pagecast.py`: only those who climbed out of the hole, one to a curl, plus the gold sun, the little angel (now top right, far from the gong spirit), the snail knight and two birds; three curls hold only a flower. The plan is kept in assets/cut/s18/vine_*.pkl.
+**The seam** (`pucker`, `Pull`): when the thread is pulled tight the seam also gets shorter from the top, so it ends below the golden line. Its foot is one round loop that runs on as the vine; the green end of the vine slips under that loop.
+**The pinhole** of scene 19 is not there before its light (29.3 s).
+**Table**: scene 19's own (`Margin.desk`).
+
+MOVED: 1.25 -> 1.25-1.875 the gong spirit, lifted out on his open hand (1.375 grip, 1.5 pull, 1.625-1.75 held up in the clear), hops over the hole 1.875, lands 2.75
+MOVED: 2.125 -> 1.875-2.5 the winged head with the halo (2.0 hand under it, 2.125 up, 2.25-2.375 held, wings open 2.25), flies 2.5
+MOVED: 1.0 -> 2.5 cat; 1.375 -> 2.625 cock; 1.5 -> 2.75 dog; 1.625 -> 2.625 second rabbit; 2.125 -> 2.75 giant; 1.75 -> 2.875 and 2.0 -> 2.875 two demons; 2.125 -> 3.0 and 1.875 -> 3.0 two more; 2.25 -> 2.875 second winged head: they tumble out together, one long cork-pop roll 2.5-3.1
+MOVED: 2.375-3.375 -> gone, the "second help" of the small green one; he comes out by himself 3.125
+MOVED: 1.55-3.2 -> 2.5-3.75 the polyhedron
+MOVED: 14.5 new: the two rabbits and the Marotte turn and look up at him (one soft hop), held to the leap at 15.625
+MOVED: 20.375-21.25 -> gone, the cat in the leaf. Cut at 20.0 stays, now straight to the giant
+MOVED: 21.875/22.0/22.125 -> 20.875/21.0/21.125 giant's steps; 22.25 -> 21.25 jump; 22.375 -> 21.375 SITS; 22.5 -> 21.5 squeak; 22.75 -> 21.75 they land
+MOVED: 22.6 -> 21.6 the ring closes, chord; 22.85-23.85 -> 21.85-22.85 three hops of the Marotte
+MOVED: 22.6-25.1 -> 21.6-24.1 paint (broad strokes from 22.0). The hat-and-beam joke stays at 24.0-24.75 and is now seen on the finished picture
+MOVED: 25.0-25.9 -> 24.5-25.375 flesh (gold flakes); 25.75 -> 25.375 draws back; 25.9-26.15 -> 25.5-25.75 the sniff; 27.0 -> 26.75 breath out
+MOVED: 27.45-29.1 -> 26.7-28.1 camera goes back; 28.1-29.3 the finished page, still; 27.7 -> 29.3 the pinhole opens, its light and thin tone 29.4-29.95

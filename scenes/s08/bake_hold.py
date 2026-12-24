@@ -77,3 +77,19 @@ for cx,cy,r in((148,161,66),(460,168,73)):
     base=np.dstack([np.full((h,w),v,np.float32) for v in(92,205,236)])*(.93+.12*noise(h,w,7,3))[...,None]*(1-.12*ss(cy-10,cy-r,yy))[...,None]; mv=cv2.warpAffine(e[...,:3],np.float32([[1,0,dx],[0,1,dy]]),(w,h),borderMode=cv2.BORDER_REPLICATE); disk=ss(r+1,r-1,np.hypot(xx-cx-dx,yy-cy-dy))[...,None]
     o[...,:3]=o[...,:3]*(1-im)+(base*(1-disk)+mv*disk)*im
 cv2.imwrite(O+'eyes_golddn.png',o.clip(0,255).astype(np.uint8))
+# ---- eyes, brows and mouth by the same hand as the skin: the grain of his own cheek, a line that swells, thins and wavers
+os.makedirs(O+'face',exist_ok=True); hr=hd[...,2::-1]; l=lum(hr); y0,x0=[int(v) for v in(h_*.60,w_*.30)]; best=None
+for yy_ in range(int(h_*.45),int(h_*.80),30):
+    for xx_ in range(int(w_*.2),int(w_*.8),30):
+        q=hd[yy_:yy_+150,xx_:xx_+150]
+        if q.shape[:2]==(150,150) and q[...,3].min()>.99: v=bl(lum(q[...,2::-1]),12).std(); best=(v,yy_,xx_) if best is None or v<best[0] else best
+_,yy_,xx_=best; q=l[yy_:yy_+150,xx_:xx_+150]; gr=(q/bl(q,14)); gr=np.vstack([np.hstack([gr,gr[:,::-1]]),np.hstack([gr[::-1],gr[::-1,::-1]])]); print('grain from',best,'std',gr.std())
+P_=json.load(open('assets/cut/fool/motley/rig.json'))['parts']; FACE={}
+for part in('eyes','brows','mouth'):
+    for k_,f in P_[part]['faces'].items():
+        if k_=='orig' or os.path.exists(O+'face/'+f) and False: continue
+        a=cv2.imread('assets/cut/fool/motley/'+f,-1).astype(np.float32)/255; h,w=a.shape[:2]; sd=len(k_)*7+len(part); pm=a.copy(); pm[...,:3]*=pm[...,3:]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); D=lambda s_:(noise(h,w,46,sd+s_)-.5)*11+(noise(h,w,15,sd+s_+1)-.5)*6
+        pm=cv2.remap(pm,xx+D(1),yy+D(3),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT); al=pm[...,3]; c=pm[...,2::-1]/np.maximum(al,1e-3)[...,None]; G=np.tile(gr,(h//300+1,w//300+1))[:h,:w]; lu=lum(c); line=ss(.50,.30,lu); gold=ss(.25,.45,c[...,0]-c[...,2])*(1-line)
+        c=c*(np.clip(G,.5,1.5)**1.25)[...,None]; c=c*(1-.55*line[...,None])+np.array([.31,.20,.14])*(.75+.5*noise(h,w,9,sd))[...,None]*.55*line[...,None]; c=c*(1-(.10*(1-gold)*(1-line))[...,None]*np.array([.2,.7,1.4])); thin=1-line*(.38*ss(.52,.80,noise(h,w,26,sd+5))+.28*ss(.55,.9,noise(h,w,8,sd+6))); al=al*thin
+        cv2.imwrite(O+'face/'+f,(np.dstack([c[...,::-1],al]).clip(0,1)*255+.5).astype(np.uint8)); FACE.setdefault(part,{})[k_]='../../s08/hold/face/'+f
+json.dump(FACE,open(O+'face.json','w'))

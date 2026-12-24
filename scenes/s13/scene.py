@@ -28,7 +28,7 @@ def skyclock(t): # the currents wake slowly
 # ------------------------------------------------------------------ rings: neck radius, angel height, angle, haze
 def ring_state(i,t,p):
     g=smoother(prog(t,19.0,21.2)) # the closing
-    dim=smoother(prog(p,8.8,9.7))*(1-smoother(prog(p,19.0,20.5)))*(1-.5*shine(p)) # they step back into shadow before he crosses them
+    dim=smoother(prog(p,8.8,9.7))*(1-smoother(prog(p,19.0,20.5)))*(1-.22*shine(p)) # they step back into shadow before he crosses them
     if i==0:
         a=keys(p,[(0,-66),(8.9,-7.5,lambda u:u),(10.6,0,ease_out),(19.2,0)])+(0 if p<19.2 else 3.4*(p-19.2)**1.3/1.5); rn=lerp(808,782,g); return rn,480,a,0.
     if i==1:
@@ -68,7 +68,7 @@ def near_ring(S,t,p,warm,front=False):
         if e<=0: continue
         q=math.radians(th); x,y=r*math.cos(q),r*math.sin(q); phi=th-90; k=2*math.pi*j/n; hh=h*(.84 if j==0 else 1.)
         def clasp(m): # shared point with neighbour j+m
-            o=(j+m)%n; t2,r2,e2=A[o]; lk=smooth(prog(min(e,e2),.93,1.)); d=((t2-th+180)%360)-180; am=math.radians(th+d/2); rr=(r+r2)/2+h*(.085+.02*math.sin(p*2.+(j+min(m,0))*2.1)); wx,wy=rr*math.cos(am),rr*math.sin(am)
+            o=(j+m)%n; t2,r2,e2=A[o]; lk=smooth(prog(min(e,e2),.93,1.)); d=((t2-th+180)%360)-180; rr=(r+r2)/2; am=math.radians(th+d/2-math.copysign(math.degrees((5. if 0 in(j,o) else 17.)/rr)*lk,d)); rr=(r+r2)/2+h*(.085+.02*math.sin(p*2.+(j+min(m,0))*2.1)); wx,wy=rr*math.cos(am),rr*math.sin(am)
             fx,fy=x+math.cos(q)*h*.10-m*-1*math.sin(q)*h*.0,y; s_=m; loc=(-s_*h*.31,h*(.16+.03*math.sin(p*3+k))); ph=math.radians(phi); lx=x+loc[0]*math.cos(ph)-loc[1]*math.sin(ph); ly=y+loc[0]*math.sin(ph)+loc[1]*math.cos(ph)
             return lerp(lx,wx,lk),lerp(ly,wy,lk)
         hl,hr=clasp(1),clasp(-1); hands=['hand_a','hand_a']; hrot=[0,0]; sway=1.6*math.sin(p*1.7+k*3); head=4*math.sin(p*1.3+k*5); lift=(0,0); bend=(1,1)
@@ -133,14 +133,15 @@ ACT=[(0.5,dict(AL=232,FL=262,HL=258,AR=-48,FR=-84,legL=10,shinL=8,legR=-14,shinR
  (7.5,dict(AL=142,FL=100,HL=90,AR=-20,FR=-34)),(7.625,dict(AL=138,FL=98,HL=88,AR=26,FR=30)),(7.75,dict(AL=140,FL=104,HL=96,AR=42,FR=64)),(8.0,dict(AL=238,FL=292,HL=300,AR=38,FR=60,legL=54,shinL=-78,legR=-8,shinR=6,torso=-9,head=8,HT=-14,G=-10)),(8.625,dict(AL=236,FL=288,HL=296,AR=36,FR=62,legL=52,shinL=-76,legR=-8,shinR=6,torso=-8,head=6,HT=0,G=-6)),
  (9.0,dict(AL=160,FL=100,HL=90,AR=40,FR=98,legL=58,shinL=-84,legR=-46,shinR=80,torso=10,head=12,HT=-10,G=10)),(9.375,dict(AL=248,FL=268,HL=268,AR=-66,FR=-84,legL=10,shinL=6,legR=-10,shinR=14,torso=-4,head=8,HT=120,G=20)),(10.25,dict(AL=238,FL=262,HL=262,AR=-52,FR=-74,legL=18,shinL=8,legR=-16,shinR=26,torso=-3,head=10,HT=150,G=14)),
  (10.5,dict(TE=44,AL=234,FL=256,HL=258,AR=28,FR=62,HT=120,G=0)),(10.75,dict(AL=140,FL=118,HL=110,AR=34,FR=56,legL=17,shinL=26,legR=-10,shinR=20,torso=0,head=-4,HT=0,G=-4)),(10.875,dict(head=9,TE=0)),(11.125,dict()),
- (11.25,dict(AL=150,FL=120,HL=110,AR=44,FR=72,torso=-8,head=6,legL=10,shinL=34,legR=-16,shinR=36,G=20)),(11.375,dict(AL=116,FL=78,HL=62,AR=8,FR=-2,G=62,torso=-2,HT=10)),(11.5,dict(AL=74,FL=42,HL=24,AR=-40,FR=-68,torso=2,head=3,G=110,HT=16)),(11.75,dict(AL=40,FL=26,HL=12,AR=-52,FR=-72,torso=10,head=7,legL=24,shinL=16,legR=-8,shinR=24,G=152,HT=-6)),(12.125,dict(HT=0)),(12.375,dict()), # 1. his empty hand goes out to hers
+ (11.25,dict(AL=150,FL=120,HL=110,AR=44,FR=72,torso=-8,head=6,legL=10,shinL=34,legR=-16,shinR=36,G=20)),(11.375,dict(AL=116,FL=78,HL=62,AR=8,FR=-2,G=335,torso=-2,HT=10)),(11.5,dict(AL=74,FL=42,HL=24,AR=-40,FR=-68,torso=2,head=3,G=248,HT=16)),(11.75,dict(AL=40,FL=26,HL=12,AR=-52,FR=-72,torso=10,head=7,legL=24,shinL=16,legR=-8,shinR=24,G=207,HT=-6)),(12.125,dict(HT=0)),(12.375,dict()), # 1. his empty hand goes out to hers
  (12.5,dict(TE=48,head=-26,AR=-40,FR=-62,G=180,torso=5)),(12.625,dict(TE=34,head=-34,AR=-36,FR=-56,G=190,torso=4,HT=12)),(12.875,dict(HT=0)),(13.125,dict()), # 2. the Compass shines: he turns his face up to it
- (13.25,dict(TE=0,head=12,torso=9,AR=-52,FR=-72,G=168,HT=0)),(13.5,dict()), # and back at her hand
+ (13.25,dict(TE=0,head=12,torso=9,AR=-52,FR=-72,G=203,HT=0)),(13.5,dict()), # and back at her hand
  (13.625,dict(AL=112,FL=22,HL=0,AR=-30,FR=-88,torso=3,head=6,G=222,HT=14,cl=6)),(13.75,dict(AR=-14,FR=-104,G=286,cl=12)),(13.875,dict(AL=102,FL=-13,HL=-6,AR=-24,FR=-26,torso=8,head=13,legL=22,shinL=26,legR=-10,shinR=24,G=335,HT=0,cl=18)),(14.75,dict()), # 3. his hand goes to his own breast, the Compass goes to hers: he measures it
  (14.875,dict(AL=130,FL=0,HL=0,AR=-26,FR=-38,G=338,cl=10,torso=4,head=6)),(15.0,SPIN),(16.25,SPIN),(16.375,dict(head=15)),(16.625,dict()),(16.75,dict(head=10,torso=-3,G=278,legL=36,shinL=-38,legR=-30,shinR=56,HT=8)), # 4. he draws the circle; it closes; he sees her hand outside it
  (16.875,dict(two=1.,torso=-5,head=17,G=218,GX=262.,GY=205.,legL=30,shinL=-20,legR=-26,shinR=48,HT=-10)),(17.0,dict(HT=0)), # 5. both fists on the Compass
  (17.125,dict(GX=290.,GY=-260.,SX=120.,G=192,torso=2,head=-6,legL=26,shinL=-10,legR=-10,shinR=40,HT=-20)),(17.25,dict(GX=300.,GY=-560.,SX=270.,G=190,torso=4,head=2,legL=24,shinL=-30,legR=-6,shinR=34,HT=34)),(17.375,dict(legL=44,shinL=-80,legR=-22,shinR=70,HT=20)),(17.5,dict(G=196,torso=0,head=18,legL=58,shinL=-96,legR=-10,shinR=52,HT=26)),(17.625,dict(legL=36,shinL=-66,legR=-34,shinR=96)), # it pulls, he hangs from it and looks back
  (17.75,dict(G=212,head=22,legL=58,shinL=-98,legR=-12,shinR=56)),(17.875,dict(legL=40,shinL=-72,legR=-30,shinR=90,head=22)),(18.0,dict(G=222,legL=54,shinL=-90,legR=-16,shinR=64,HT=30)),(18.125,dict(head=2)),(18.25,dict(head=-20,G=226,legL=40,shinL=-66,legR=-28,shinR=80,HT=20)),(18.625,dict(legL=48,shinL=-76,legR=-18,shinR=62,HT=30)),(19.0,dict(legL=36,shinL=-56,legR=-26,shinR=70,HT=22)),(19.4,dict(G=226,head=-12,legL=30,shinL=-30,legR=-18,shinR=44,torso=-3)),(20.2,dict(head=2,legL=22,shinL=14,legR=-14,shinR=24)),(21.3,dict(legL=30,legR=-22))]
+ACT=[(_t,{**_d,'G':_d['G']-360} if _t>11.3 and 'G' in _d else _d) for _t,_d in ACT] # from here on it is counted the other way round: up over the right side
 KEY=[]; _q=dict(P0,HR=0)
 for _t,_d in ACT: _q={**_q,**_d}; KEY.append((_t,_q))
 def crown(p): # upside down his crown falls off his head (that is: up is down); he snatches it and claps it on again, crooked. (tilt, sideways, away from the cap)

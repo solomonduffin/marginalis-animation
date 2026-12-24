@@ -1,4 +1,4 @@
-# s14 THE BUILDERS OF THE IMPOSSIBLE (21.0 s)
+# s14 THE BUILDERS OF THE IMPOSSIBLE (18.0 s)
 
 Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.py` (builds and poses the gods, blocks, roads, hanging towers, the sphere with the stair), `ink3d.py` (draws them as an inked plate), `sky.glsl`, `paper.py` (vellum strip, crowd, Fool and tower, birds), `close.py` (the shot on the tower top: the offered palm, its own hand model, the Fool's poses), `clock.py` (`tau(t)`: the wide shots are keyed in an older timing, this turns film seconds into it), `geo.py` (prints where fist, Compass points, open hand and fingertip are, without drawing), `atlas.py` and `clouds.py` (cut the ornament and the clouds from the scans, run them only to rebuild `assets/cut/s14`), `cpu.py` (staging sheet without the GPU: `python scenes/s14/cpu.py out.jpg 0,5,12.6 3`). `god.glsl` and `look.py` are the director's first look and are not used.
 
@@ -69,15 +69,32 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - In the close shot the Fool is drawn in soft paint and the giant in hard ink. It is meant (paper against another world), but the lines have different weights.
 - The floor of the shared tower carries small old numerals (a calendar wheel). They are no words, but in the close shot single figures can be made out.
 
-## Moved events (for the sound; the full list with the new times is above)
-MOVED: 5.35 -> 5.8, the town is set on nothing
-MOVED: 5.7 -> 6.3, the giant's eyes slide to the tower; 5.9 -> 6.5 its eyelids open
-MOVED: 6.1-8.0 -> 6.7-8.5, it leans down; 6.3 -> 6.9 birds; 6.5 -> 7.1 the crowd; 6.75 -> 7.35 the hat
-MOVED: 8.3 -> none, no click of eyelids before the cut
-MOVED: 11.625 -> 11.375, his eyes go to the Compass; 12.0 -> 11.75 he turns
-MOVED: 12.25 -> 12.0, the Compass is set on the nail; 12.5 and 12.625 -> 12.125 and 12.25 the ratchet clicks
-MOVED: new, 12.5 the Compass snaps shut for the first time
-MOVED: 13.25 -> 13.625, it snaps shut the second time; 13.5 -> 13.75 he stumbles back; 13.625 -> 13.875 he crouches
-MOVED: 13.5 -> 13.86, the giant shuts its eyes; 13.8 -> 14.05 it sighs
-MOVED: 14.9 -> 15.08, the finger touches the tower and pushes until 15.68; new, 16.12 one small tap
-MOVED: 15.7 -> 16.4, the satisfied blink; 15.6 -> 16.6 the finger leaves
+## THE SCENE IS 18 s LONG (the director, 24 December, 05:36)
+The code keeps its old seconds; `clock.old()` turns film seconds into them (`draw` is the wrapper, `draw_old` the scene). Gone: 2 s between 2.4 and 4.6, 1 s between 15.0 and 17.6. The scratches on the nail gave way to a RING OF LIGHT (`close.ring`), which stays on the finger until it leaves. The 21 s version is in out/versions/s14_21s.
+
+All events in the seconds of the film (for the sound; they replace every older list):
+MOVED: -> 4.08, the town is set on nothing
+MOVED: -> 4.36, the giant's eyes slide to the tower
+MOVED: -> 4.70, it leans down (until 6.50)
+MOVED: -> 4.90, birds
+MOVED: -> 5.10, the crowd
+MOVED: -> 5.35, the hat
+MOVED: -> 6.63, CUT to the tower top, the open hand
+MOVED: -> 7.35, the tower shakes a little
+MOVED: -> 9.38, his eyes go to the Compass
+MOVED: -> 9.75, he turns
+MOVED: -> 10.00, the Compass is set on the nail, the first arc of light is drawn
+MOVED: -> 10.50, it snaps shut, the arc dims
+MOVED: -> 10.88, second try: the light runs on
+MOVED: -> 11.50, THE RING CLOSES: a flash, one clear high tone that stays
+MOVED: -> 11.62, the Compass snaps shut
+MOVED: -> 11.75, he stumbles back; the ring rises a little and floats, humming
+MOVED: -> 11.86, the giant shuts its eyes
+MOVED: -> 12.05, it sighs
+MOVED: -> 12.50, CUT to the wide shot
+MOVED: -> 13.08, the finger touches the tower and pushes until 13.68
+MOVED: -> 14.12, one small tap
+MOVED: -> 14.40, the satisfied blink
+MOVED: -> 14.60, the finger leaves, with the ring
+MOVED: -> 15.19, all colour begins to drain (until 17.36)
+MOVED: -> 15.98, the pale sphere rises

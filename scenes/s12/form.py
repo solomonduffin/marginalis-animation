@@ -61,7 +61,7 @@ class Form:
     # ------------------------------------------------------------ the wheel: ten arms a side, twenty different drawings, all rooted behind the shoulder
     # (name, mirrored, elevation above the horizon, reach of the hand in scan pixels from the centre); 'H' is the open hand
     CX,CY=411.,3150.
-    WHEEL=dict(L=[('L1',0,55.,1790),('H',1,48.5,1560),('L2',0,42.,1800),('L3',0,35.5,1500),('L5',0,29.,1800),('L8',0,22.5,1500),('L7',0,16.,1800),('L6',0,9.5,1500),('L4',0,3.,1830)],
+    WHEEL=dict(L=[('L1',0,55.,1790),('H',1,48.5,1560),('L2',0,42.,1800),('L3',0,35.5,1500),('L5',0,29.,1800),('L8',0,22.5,1500),('L7',0,16.,1800),('L6',0,9.5,1500),('R11',1,3.,1800)],
                R=[('R2',0,55.,1790),('H',0,48.5,1560),('R4',0,42.,1800),('R5',0,35.5,1500),('R3',0,29.,1800),('R6',0,22.5,1500),('R7',0,16.,1800),('R10',0,9.5,1500),('R8',0,3.,1830)])
     def arm_at(s,n,X,Y,k,rot,mir,img=None,p=None,**fx):
         """the shoulder point of arm n lands on stage point (X,Y), turned by rot"""

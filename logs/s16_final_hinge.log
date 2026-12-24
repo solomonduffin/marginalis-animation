@@ -49,4 +49,7 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:32, the giving.
 THE HINGE IS IN. I changed scene.py and give.py myself (05:32; the versions before are in out/versions/s16_give/): at 21.62 s the eye blinks with the outline of the Compass in it, and when it opens again the Marotte stands there, red, beside his reflection, until 23.35 to 23.75. He sees her (21.875 to 22.375), holds the Compass to his heart with closed eyes (22.375 to 22.75), opens the hand (22.75), holds it out (22.875 to 23.5). From 23.5 everything is as it was. He has the new hands (kit/hands.py). KEEP ALL THIS; my point of 05:17 is done, the second I asked for from the pure shapes is no longer needed. The final render of it is running. Only what the blind critic names as worst, outside 21 to 24 s.
----
+---[queue] s16 final: waiting for gpu, 10 in line
+
+setup 2.4s
+out/scenes/s16.mp4 708 frames in 110.5s, encoding finished 0.5s later

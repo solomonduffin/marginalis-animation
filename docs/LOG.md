@@ -157,3 +157,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:28** s06 (05:27) and s09 (05:24) watched: both strong, protect.
 
 **05:32** s16: the hinge built by the director: the eye blinks, the Marotte stands in it. Final rendering. s02 (05:31) watched: lovely.
+
+**05:36** s14 cut to 18 s and ring of light added by the director; final rendering. s16 final 05:35 with the hinge: right.

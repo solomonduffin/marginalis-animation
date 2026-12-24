@@ -6,7 +6,8 @@ from ink3d import *; from gods import *
 from paper import paper,psetup,tower_at,TOUCH,TAP
 from clock import tau,near,CUT0,CUT1
 import close
-DUR=21.
+import clock
+DUR=18.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
 def hx(*h): return [tuple(int(x[i:i+2],16)/255 for i in(0,2,4)) for x in h]
 PAL=[hx('1a1420','5a2a22','b8562a','eca04a','ffe2a0'),hx('0d1a22','173f47','2f7a78','e0a24e','ffe6ab'),hx('220f14','6a1f18','b23a1c','ee7f30','ffd27c'),hx('2a1512','7a3d1a','cf8a2c','f7c654','fff0bc'),hx('0c0d14','1c2028','3a3436','8a5a38','d89a54')]+[hx('1c1622','5e3428','c48650','efc27c','fff0cc')]+[hx('000000','000000','000000','000000','000000')]*3+[hx('fff0c0','fff0c0','fff4d0','fff0c0','fff0c0'),hx(*['0c0810']*5)]
@@ -53,7 +54,9 @@ def speed(a,b):
             u=P[ok,:2]/P[ok,2:]*a['cam'].foc; v=Q[ok,:2]/Q[ok,2:]*b['cam'].foc; ok=(np.abs(u)<(1150,700)).all(1)
             if ok.any(): m=max(m,float(np.linalg.norm(u[ok]-v[ok],axis=1).max()))
     return m
-def draw(S,t):
+def draw(S,s):
+    clock.FILM[0]=s; draw_old(S,clock.old(s))
+def draw_old(S,t):
     if CUT0-1e-6<=t<CUT1-1e-6: close.draw(S,t,SKY,PAL,CPAL,ks,sm,headto); return
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
     S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(tau(t),[(1.,1.),(4.,0.)])),calm=0.,off=(0.,0.)))
@@ -62,6 +65,8 @@ def draw(S,t):
     for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*SHUT)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
+    if t>=CUT1-1e-6 and t<18.2:      # the ring stays on his finger, also from far away
+        BN_=next(M for m_,M in reversed(g['W']) if m_ is d['look'])[20]; S.camera(0,0,0,1.); c_=g['cam']; close.ring(S,lambda P_:np.array(close.scr(c_,P_)),BN_,-.56,.115,.20,14.,t,.8)
     old=1.-ecl; S.post.update(bloom=.30,paper=.30+.25*old,sat=1.-.05*old,contrast=1.-.03*old,lift=tuple(x*old for x in FADE['lift']),vig=.30,grain=.018,sharpen=.10)
 def world(S,t):
     """everything that is built, at one moment: camera, models with their joints, clouds, light"""
@@ -128,7 +133,7 @@ def look(S,d,cam,rt,add):
     if reach>.02:                                                                      # put the real fingertip where it belongs
         for _ in range(4): A_[1]['to']=A_[1]['to']+(tip-(P[20]@np.array([0,-.87,0,1.]))[:3])*reach*(1-sm(t,15.0,15.7)); P=pose(root,arms=A_,**kw)
     d['tip']=(cam.proj((P[20]@np.array([0,-.87,0,1.]))[:3]),(tx,ty)); add(d['look'],P); d['j']=j
-    for m_ in d['nailw'][:1 if rt<CUT1 else 3]: add(m_,P)                                 # his long nail; after the close shot it keeps the two scratches of the Compass
+    for m_ in d['nailw'][:1]: add(m_,P)                                 # his long nail; after the close shot it keeps the two scratches of the Compass
 MOON='''uniform float my,ecl; vec4 image(vec2 p){ p.y-=my; float R=.55556,r=length(p),a=1.5/540.; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
  float lat=n.y*.92+n.x*.18; float w=smoothstep(.62,.10,l); float h=abs(fract(asin(clamp(lat,-1.,1.))*46.)-.5)*2.; c*=1.-.42*w*smoothstep(1.-w*.75,1.-w*.75+.22,h)*smoothstep(1.,.96,r/R); c*=1.-.035*step(.5,fbm(p*5.+3.))*smoothstep(.3,.6,l); c=mix(c,vec3(.20,.24,.28),smoothstep(R-3.*a,R-1.2*a,r)*.85); return vec4(c,smoothstep(R+a*.7,R-a*.7,r)); }'''
 def moon(S,t,ecl):

@@ -140,7 +140,7 @@ def marotte(S,t):
     if not 15.75<=s<17.25: return
     cx,cy,*_=act.cut(t); up=pick(s,[(0,-.60),(15.875,-.25),(16.,.10),(16.125,0.),(16.875,-.0),(17.,-.35),(17.125,-.95)]); h=345.; up=up*.62-.40; x=cx-70; y=act.cut(t)[4]-up*h; al=1.      # the stick stands in a fold, the head is what matters
     po=pick(s,[(0,dict(head=-10,stick=6)),(16.,dict(head=8,stick=-6,crest=16)),(16.125,dict(head=16,stick=6,crest=-14,earL=12,earR=-10)),(16.5,dict(head=20,stick=8,crest=-20)),(16.75,dict(head=2,stick=4,crest=20,earL=-14,earR=14))]); fa=pick(s,[(0,'curious'),(16.125,'wonder'),(16.5,'worry'),(16.75,'sad')])
-    with S.group(keep=True) as g: S.mar.draw(x,y,h,t=t,pose=add(po,dangle(t,.8)),face=fa,flip=True,seed=8,jitter=.5,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.08,1.04,.96))
+    with S.group(keep=True) as g: S.mar.draw(x,y,h,t=t,pose=add(po,dangle(t,.8)),face=fa,swap={'eyes':'up'} if 16.125<=s<16.75 else {},flip=True,seed=8,jitter=.5,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.08,1.04,.96))
     if up<-.01 or y>cy: 
         with S.group(keep=True) as m: S.draw2d(sil(t),key=None,screen=True)
         S.layer(g,mask=m['tex'],invert=True)
@@ -153,7 +153,7 @@ def draw(S,t):
     z=near(t)
     if z>1.0005:
         with S.group(keep=True) as G: paint(S,t)
-        S.layer_sprite(G,140*(1-z),-100*(1-z),w=1920*z,screen=True)
+        S.layer_sprite(G,-150*(1-z),-100*(1-z),w=1920*z,screen=True)
     else: paint(S,t)
 def paint(S,t):
     n=min(int(round(t*24)),431); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im)); tb=geo.told(t)

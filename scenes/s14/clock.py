@@ -19,3 +19,15 @@ def tau(t):
     K,m=(_A,_SA) if t<CUT1-1e-6 else (_B,_SB); x,y=K.T; i=int(np.clip(np.searchsorted(x,t)-1,0,len(x)-2)); h=x[i+1]-x[i]; u=(t-x[i])/h
     if u<0 or u>1: return float(y[i if u<0 else i+1]+(t-x[i if u<0 else i+1])*m[i if u<0 else i+1])
     return float((2*u**3-3*u*u+1)*y[i]+(u**3-2*u*u+u)*h*m[i]+(-2*u**3+3*u*u)*y[i+1]+(u**3-u*u)*h*m[i+1])
+# ---- THE FILM'S CLOCK (24 December, 05:40, the director): the scene is 18 s long. Everything in this scene is still timed in the seconds of the 21 s version;
+# old() turns seconds of the film into those: 2.0 s are gone between 2.4 and 4.6, 1.0 s between 15.0 and 17.6. Everything else runs at its own speed.
+_F=np.array([(0,0.,1.),(2.4,2.4,1.),(4.6,6.6,1.),(15.,17.,1.),(17.6,20.6,1.),(18.,21.,1.)],float); FILM=[0.]
+def old(s):
+    x,y,m=_F.T; i=int(np.clip(np.searchsorted(x,s,side='right')-1,0,len(x)-2)); h=x[i+1]-x[i]; u=(s-x[i])/h
+    if u<0 or u>1: return float(y[i if u<0 else i+1]+s-x[i if u<0 else i+1])
+    return float((2*u**3-3*u*u+1)*y[i]+(u**3-2*u*u+u)*h*m[i]+(-2*u**3+3*u*u)*y[i+1]+(u**3-u*u)*h*m[i+1])
+def step(t,fps=8):
+    """8 poses a second of the FILM, also where the old clock runs faster"""
+    import math
+    f=lambda v:math.floor(v*fps+1e-6)/fps
+    return old(f(FILM[0])) if abs(t-old(FILM[0]))<1e-6 else f(t)

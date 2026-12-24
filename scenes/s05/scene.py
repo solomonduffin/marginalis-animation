@@ -54,6 +54,7 @@ def ring(S,cx,cy,r,pr=1.,k=1.,head=0.,z=0,a0=pi/2):
     """the Fool's circle: perfect, thin, of light. A soft dark under it so that it also reads on a bright sky"""
     if k<=0 or pr<=0: return
     x,y=S.project(cx,cy,z); f=(S.project(cx+100,cy,z)[0]-x)/100; u=dict(CC=(x/540,-y/540),RD=r*f/540); S.shader(EDGE,dict(u,K=float(k),A0=float(a0),PR=float(pr))); S.shader(RING,dict(u,PX=2.7/540,A0=float(a0),PR=float(pr),K=float(k),HD=float(head)),blend='add')
+LID=150.                 # the lid of the barrel, where his toes first touch
 TIP=(906.*.02,1165.)
 def thread(S,x0,y0,x1,y1,k=1.):
     """screen points: a taut thread of gold leaf from the point of the Compass to the head of the light, so that nobody has to guess who draws the ring"""
@@ -67,7 +68,11 @@ def spoke(S,t,cx,cy,r,t0,t1,z=0,M=None):
     if M is None or not t0<=t<=t1+.05: return
     pr=ramp(t,t0,t1,ease=lin); a=-pi/2+2*pi*pr; x,y=S.project(*S.fool.point(M,'h_compass',*TIP),0); X,Y=S.project(cx+r*cos(a),cy+r*sin(a),z); thread(S,x,y,X,Y)
 def flash(S,x,y,r,k,z=0):
-    if k>.01: S.points([[x,y],[x,y]],[[r*2.6]*2,[r*1.1]*2],[(1.*k*.5,.72*k*.5,.3*k*.5,1),(1.2*k*.6,1.*k*.6,.6*k*.6,1)],z=z,blend='add')
+    if k>.01: S.points([[x,y],[x,y]],[[r*2.6]*2,[r*1.1]*2],[(1.*k*.34,.66*k*.34,.24*k*.34,1),(1.*k*.3,.78*k*.3,.4*k*.3,1)],z=z,blend='add')
+def burst(S,x,y,r,t,t0,z=0):
+    """three poses of cut gold rays round the thing that has just become"""
+    n=int(round((step(t)-t0)*8))
+    if 0<=n<3: S.sprite(S.c_sun2_rays,x,y,scale=r/660*(.86,1.12,1.3)[n],rot=(0,11.25,4)[n],z=z,gild=1.,shadow=.35,shadow_blur=8,shadow_off=(4,8),opacity=(1.,1.,.55)[n])
 # ---- sun, clouds, birds ----
 def sunpos(t):      # at-rest place at z 3000; it leaves room for the Fool
     if t>=CR:       # his head is its middle, whatever the camera does; at the end it stands where scene 06 begins
@@ -84,8 +89,8 @@ def sky(S,t):
     if wake: S.points([[x,y],[x,y]],[[r*5.2]*2,[r*3.2]*2],[(.55,.42,.16,.34),(.7,.55,.22,.35)],z=3000,blend='add')
     if wake: S.sprite(S.c_sun2_rays,x,y,scale=r/660*min(1,.70+q*2.4)*(1.+.02*(int(p*4)%2)),rot=11.25*(int(p*4)%2),z=3000,shadow=.3,shadow_blur=9,shadow_off=(4,7),glint=.25*dm,**DK)      # they turn on the pose
     im=S.c_sun2_disc if t>=CUT else S.c_sun2_asleep if not wake else (S.c_sun2_awake if q<.75 or int(t*8)%37==0 else S.c_sun2_happy)
-    fk=dict(scale=r/1320*k*pul,rot=rot*.5*(t<CUT),z=3000,**(dict(tint=(.86,.86,.92),sat=.78,contrast=.9) if not wake else DK)); S.sprite(im,x,y,**fk); qu=1-ramp(t,2.1,2.9)
-    if qu>0: S.sprite(S.c_sun2q_awake if wake else S.c_sun2q_asleep,x,y,opacity=qu,**fk)          # as long as he hangs before it the face keeps quiet
+    fk=dict(scale=r/1320*k*pul,rot=rot*.5*(t<CUT),z=3000,**(dict(tint=(.66,.64,.70),sat=.8,contrast=.9) if not wake else DK)); S.sprite(im,x,y,**fk); qu=1-ramp(t,2.1,2.9)
+    if qu>0: S.sprite(S.c_sun2q_awake if wake else S.c_sun2q_asleep,x,y,opacity=qu,**{**fk,**(dict(bright=.80,sat=1.05) if wake else {})})          # as long as he hangs before it the face keeps quiet
     S.sprite(S.c_sun2_ring,x,y,scale=r/660*pul,z=3000,shadow=.30,shadow_blur=8,shadow_off=(4,6),glint=.3*dm+(1.1*math.exp(-(t-UPP)*4) if t>=UPP else 0),**(dict(tint=(.86,.86,.90)) if not wake else DK))
 CL=[('cloud1',-742,-330,.86,-1.,0.),('cloud0',700,-350,.95,1.,.06),('cloud2',-860,-60,.80,-1.,.10),('cloud1',880,-40,.74,1.,.14),('cloud2',-352,-604,.90,-.7,.05),('cloud0',372,-622,.86,.8,.02),('cloud0',-560,150,.62,-1.1,.18),('cloud2',600,170,.66,1.1,.2)]
 def clouds(S,t):
@@ -120,7 +125,7 @@ def town(S,t):
     if 7.15<t<CUT: cx,cy,_=cam(t); S.sprite(S.p_cloud1,FX-.579*cx+6*sin(p*.7),2-1.06*cy+3*sin(p*.9),w=600,anchor=(.5,.5),z=2200,bright=1.18,sat=.7,add=(.06,.05,.02),shadow=.35,shadow_blur=14,shadow_off=(6,12))
     HZ=(.62,.74,.86); [S.sprite(S.far,k*1056+140,486,w=1600,anchor=(.5,1),z=1900,flat=.34,flatcol=(.13,.27,.55),bright=.9,crop=(.17,0,.83,1),flip=k%2==1) for k in(-1,0,1)]
     k=dict(shadow=.40,shadow_blur=16,shadow_off=(9,9),z=420)
-    S.sprite(S.p_tree,960,340,h=430,anchor=(.5,1),flip=True,wave=(2.5,170,p*1.7,1),wave_pin='bottom',**{**k,'z':800})
+    if t>=CUT: S.sprite(S.p_tree,960,340,h=430,anchor=(.5,1),flip=True,wave=(2.5,170,p*1.7,1),wave_pin='bottom',**{**k,'z':800})
     c=t>=CUT; low=T1<=t<TO
     if not low: S.sprite(S.p_chapel,-545 if c else -430,330,h=560,anchor=(.5,1),**k); S.sprite(S.p_tree,-476 if c else -272,344,h=350,anchor=(.5,1),wave=(2.2,150,p*1.8,1),wave_pin='bottom',**{**k,'z':415}); S.sprite(S.p_hut,-905,346,h=430,anchor=(.5,1),**k);
     S.sprite(S.c_palace,515,346,h=640,anchor=(.5,1),crop=(0,0,1,.935),**k); S.sprite(S.p_hut,2330,350,h=440,anchor=(.5,1),flip=True,**k);
@@ -131,7 +136,7 @@ ROPES=[(-1330,-190,-905,-20,46),(-905,-20,-520,-165,40),(690,-150,1130,-60,60)]
 def bunting(S,t):
     import skia; p=step(t); cols=[(1,1,1),(1.35,1.15,.35),(.45,.75,1.1),(.55,.95,.45),(1.25,1.2,1.1)]
     for j,(x0,y0,x1,y1,sag) in enumerate(ROPES):
-        if j==1 and t>=CUT: x1-=115
+        if j==1: x1,y1=(x1-115,y1) if t>=CUT else (-452,-196)          # tied to the point of the chapel
         sg=sag+2*sin(p*1.1+j); mx,my=(x0+x1)/2,(y0+y1)/2
         def rope(c,x0=x0,x1=x1,y0=y0,y1=y1,sg=sg):
             q=skia.Path(); q.moveTo(x0-mx,y0-my)
@@ -175,13 +180,15 @@ X2=dict(FLOAT,armL=98,foreL=26,armR=-112,foreR=-14,torso=7,head=-6,legL=14,shinL
 def FALL(p):
     """on the way down: the air lifts cap, bells and coat; first the knees come up, then the feet reach for the ground"""
     if p<1.36 or p>=3.1: return {}
+    if 2.49<p<2.8: return dict(armL=-10,armR=22,foreR=-30,torso=6 if p<2.7 else -4,head=10 if p<2.7 else -4,legL=22 if p<2.7 else 2,shinL=-24 if p<2.7 else 6,legR=-20 if p<2.7 else 6,shinR=26 if p<2.7 else -8,root=(0,0,16 if p<2.7 else 0),crest=24 if p<2.7 else -8)
+    if p>=2.8: return dict(armL=-12,armR=14,torso=3,head=6,legL=14,shinL=-44,legR=-12,shinR=46,crest=-26)
     if p<1.6: return dict(armL=-10,foreL=8,armR=12,foreR=-6,torso=5,head=-6,legL=26,shinL=-44,legR=-22,shinR=44,crest=-10)
-    if p<2.8: k=1 if int(round(p*8))%4<2 else -1; return dict(armL=-8+8*k,foreL=8,armR=14+8*k,foreR=-8,torso=3*k,head=8,legL=24+4*k,shinL=-46,legR=-22+4*k,shinR=48,crest=-26-5*k)
+    if p<2.4: k=1 if int(round(p*8))%4<2 else -1; return dict(armL=-8+8*k,foreL=8,armR=14+8*k,foreR=-8,torso=3*k,head=8,legL=24+4*k,shinL=-46,legR=-22+4*k,shinR=48,crest=-26-5*k)
     return dict(armL=-4,armR=16,torso=-2,head=12,legL=4,shinL=-6,legR=-3,shinR=5,crest=-30)
 def fool_state(t):
     p=step(t); d=dangle(p,1.1); C1=('compass',)
     if p<3.125:        # floats down out of the ring, exactly as he left the cave; the sway fades in
-        k=ramp(p,.375,.875)*(1 if p>POP1+.3 else .3); y=keys(p,[(0,-51),(1.25,-51),(1.5,-68),(3.0,GY-6),(3.125,GY)],ease=lambda u:u*u*(3-2*u)); sw=sin(p*2.6)*k; w=sin(p*1.7)*k; g=smooth(clamp((p-1.5)/.4))*smooth(clamp((3.1-p)/.4))
+        k=ramp(p,.375,.875)*(1 if p>POP1+.3 else .3); y=keys(p,[(0,-51),(1.25,-51),(1.5,-68),(2.5,LID),(2.75,LID),(2.875,96),(3.0,246),(3.125,GY)],ease=lambda u:u*u*(3-2*u) if p<2.5 else u); sw=sin(p*2.6)*k; w=sin(p*1.7)*k; g=smooth(clamp((p-1.5)/.4))*smooth(clamp((2.5-p)/.4))
         return dict(x=0,y=y+3*w,flip=False,pose=add(FLOAT,dict(torso=2.5*sw,head=3*w,armL=5*sw+4*g,armR=5*w,legL=4*sw-8*g*sw,legR=-3*w,shinR=5*g),{a:b*k for a,b in dangle(p,1.5).items()},FALL(p)),face='power',show=C1) if not R1[0]<p<1.12 else dict(x=0,y=y,flip=False,pose=dict(FLOAT,armR=-180+360*clamp((p-R1[0])/(R1[1]-R1[0])),foreR=0,h_compass=12,head=(-10,10,12,-4,-10)[min(4,int(round((p-R1[0])*8)))],armL=122,torso=(-7,-2,5,-1,-7)[min(4,int(round((p-R1[0])*8)))]),face='power',show=C1)
     if p<3.375: return dict(x=0,y=GY,flip=False,pose=add(dict(torso=3,head=6,armL=22,foreL=-6,armR=-12,foreR=-24,legL=14,legR=-12,h_compass=62,root=(0,0,10 if p<3.25 else 0)),d),face='blink' if p<3.25 else 'happy',show=C1)
     if p<POP2-.01:     # behind the tub: sees the loaf, lifts the compass high, draws
@@ -240,21 +247,31 @@ def fool_state(t):
     f['big']=bool(g); return f
 RIM=(50.,338.)          # where the fist takes the crown, in the crown's own pixels (bake_bust.py)
 HC=84.          # how the Compass hangs in the close-up: no loose end of its arc in the corner
+GOLD=[(9.95,.45),(10.08,.85),(CUT,.85),(CUT+.12,.6),(CUT+.25,.35),(CUT+.37,.15),(CUT+.5,0.)]      # he turns himself to gold inside his own ring, before the cut; the gold ebbs away when they kneel
 LAST=dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4)      # the last picture: compass high in one hand, the other fist on his hip, his weight on one leg, the other knee bent. Never again two arms down and out before that halo
 BASE=dict(armL=20,foreL=34,armR=-4,foreR=-26,h_compass=60,legL=17,shinL=-8,legR=-13,shinR=5)
 VPOSE=dict(armL=46,foreL=-88,armR=-128,foreR=10,head=9,torso=-8,h_compass=40,legL=30,shinL=-24,legR=-15,shinR=5,crest=10)      # the show-off: compass high, fist on the hip, one knee bent. Never two arms out (it would read as a cross before that halo)
+def frame(S,t):
+    """13.5 to 15.8: clouds of the manna page left and right of the sun, near us; they part when we go back"""
+    if not CR<=t<TO+OUT: return
+    u=smooth(clamp((t-TO)/OUT)); dm=dim(t); n=int(round((min(step(t),TO)-CR)*8)); fx=dict(screen=True,shadow=.45,shadow_blur=18,shadow_off=(8,14),bright=.80*(.72+.28*dm),sat=.62,contrast=1.1)
+    for im,x,y,w,d,f,r in(('cloud1',-820,392,900,-1,False,-3),('cloud2',-905,120,560,-1,True,4),('cloud1',838,412,900,1,True,3),('cloud2',930,170,600,1,False,-4),('cloud0',-880,-505,900,-1,False,2),('cloud2',900,-500,720,1,True,0)):
+        S.sprite(getattr(S,'p_'+im),x+d*(980*u+.7*n),y+(120 if y>0 else -160)*u,w=w,flip=f,rot=r,**fx)
 def fool(S,t):
     f=dict(fool_state(t)); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
     if 3.0<t<CUT: ground(S,x,max(y,440 if t>6.97 else y)+2,190,20,.42 if y>300 else .2)
     if t>=CUT: ground(S,x,y+2,130,18,.5)
+    if t>=7.49 and t<CUT:        # one shadow under each shoe
+        M0=who.solve(x,y,520,f['pose'],f['flip'],seed=4,t=t); q=[who.point(M0,n,100,1170) for n in('shinL','shinR')]; g9=y+4; [ground(S,X,g9-(4 if i else 0),92,15,.75*clamp(1-(g9-Y-20)/60)) for i,(X,Y) in enumerate(q)]
     b=3.2/cam(t)[2]**.7 if t<CR else 0.       # a paper edge like the villagers have: he stands clear of sky, sun and crowd
-    if t<3.:            # before the disc he is russet and whole blue with an ink contour, and throws a real shadow on the gold; in the sky he gets his own colours and his paper edge back
-        u=1. if step(t)>=2.7 else 0.; nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.3+.9*u; col=tuple(float(lerp(a,c,u)) for a,c in zip((.085,.035,.02),(.95,.90,.78)))
-        for i in range(10): a=i*pi/5; S.solid.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=col,shadow=.62-.2*u if i==2 else 0.,shadow_blur=13-4*u,shadow_off=(17-12*u,20-12*u),edge=0.)
-        M=S.solid.draw(x,y,520,t=t,**f,seed=4,edge=0.,rim=0.,shadow=.5*(1-u),shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']))
-        return M
+    k9={}
+    if t<CUT:           # his own colours, middle tones a breath darker; a thin ink edge parts him from disc, sky and cloud
+        gd=0. if t<GOLD[0][0] else pick(step(t),GOLD); k9=dict(bright=.95,contrast=1.05,edge=.9,**(dict(gild=gd) if gd else {}))
+        nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.1/cam(t)[2]**.5; dk=t<2.6
+        for i in range(10): a=i*pi/5; who.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=(.10,.06,.045),shadow=(.62 if dk else .42) if i==2 else 0.,shadow_blur=13 if dk else 9,shadow_off=(17,20) if dk else (5,8),edge=0.)
+        return who.draw(x,y,520,t=t,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']),**k9)
+    if t<CUT+.75: gd=pick(step(t),GOLD); kw.update(gild=gd) if gd else None
     if b>.2:
-        if t<CUT: who=S.solid; kw['edge']=0.; kw['rim']=0.
         for i in range(10): a=i*pi/5; who.draw(x+b*cos(a),y+b*sin(a),520,t=t,**{**f,'hide':tuple(f.get('hide',()))+('h_compass',)},seed=4,flat=1.,flatcol=(.95,.90,.78),shadow=.42 if i==2 else 0.,shadow_blur=9,shadow_off=(5,8))
         kw['shadow']=0.
     return who.draw(x,y,520,t=t,**f,**kw)
@@ -312,9 +329,24 @@ def eaters(S,t,front):
     if front:
         if t<4.9 or p<5.5: 
             if p>3.4 or t<4: ground(S,-420,506,230,20); S.sprite(S.c_sad,-420,508+1.5*sin(p*1.5),h=250,anchor=(.5,1),rot=.8*sin(p*1.2),**SH)
-        if 5.75<=p: u=p-5.75; dy=210 if u<.1 else 70 if u<.2 else -14 if u<.35 else 0; ground(S,-420,506,230,20); S.sprite(S.c_bender,-430,510+dy,h=262,anchor=(.5,1),rot=2.5*(1 if int(p*4)%2 else -1),**SH)
-        if 6.0<=p: dy=260 if p<6.1 else 90 if p<6.2 else -16 if p<6.35 else 0; ground(S,505,506,180,20); S.sprite(S.c_pair,520,512+dy,h=400,anchor=(.5,1),rot=1.2*(1 if int(p*3)%2 else -1),**SH)
+        if 5.5<=p: n=int(round((p-5.5)*8)); X=-430-[470,350,230,120,40,0][min(n,5)]; dy=-12 if n<5 and n%2 else 0; ground(S,X+10,506,230,20); S.sprite(S.c_bender,X,510+dy,h=262,anchor=(.5,1),rot=[-7,3,-7,3,-5][n] if n<5 else 2.5*(1 if int(p*4)%2 else -1),**SH)
+        if 5.625<=p: n=int(round((p-5.625)*8)); X=520+[440,340,240,140,60,0][min(n,5)]; dy=-10 if n<5 and n%2 else 0; ground(S,X-15,506,180,20); S.sprite(S.c_pair,X,512+dy,h=400,anchor=(.5,1),rot=[3,-2,3,-2,2][n] if n<5 else 1.2*(1 if int(p*3)%2 else -1),**SH)
 # ---- miracle 3: the house puts its hat on ----
+def footing(S,p):
+    """stones of a footing and grass along the lower edge: the house stands in the earth, and the edge is no longer a hull"""
+    import skia; r=np.random.RandomState(9); E=[(96,640),(112,650),(330,746),(545,818),(770,828),(985,800),(1000,790)]; pt=lambda u:(float(np.interp(u,[a for a,_ in E],[b for _,b in E])))
+    def f(c):
+        P=lambda col,w=0:skia.Paint(AntiAlias=True,Color=skia.Color(*col),Style=skia.Paint.kStroke_Style if w else skia.Paint.kFill_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)
+        def blob(x,y,a,b,col):
+            q=skia.Path(); n=9; z=[(x+a*math.cos(k*2*pi/n)*r.uniform(.86,1.1),y+b*math.sin(k*2*pi/n)*r.uniform(.86,1.1)) for k in range(n)]; q.moveTo((z[-1][0]+z[0][0])/2,(z[-1][1]+z[0][1])/2)
+            for k in range(n): m=z[(k+1)%n]; q.quadTo(*z[k],(z[k][0]+m[0])/2,(z[k][1]+m[1])/2)
+            q.close(); c.drawPath(q,P(col)); c.save(); c.clipPath(q,True); c.drawCircle(x+a*.35,y+b*.75,a*.95,P((60,38,22,70))); [c.drawLine(x+a*(.1+.25*k),y+b*.9,x+a*(.35+.25*k),y+b*.1,P((52,34,22,130),1.1)) for k in range(3)]; c.restore(); c.drawPath(q,P((44,28,18,235),2.2))
+        u=92.
+        while u<1004: a=r.uniform(13,25); u+=a*.92; g=r.uniform(-14,14); blob((u-549)*HS,(pt(u)+2-800)*HS+r.uniform(-2,3),a*HS*1.05,r.uniform(9,14)*HS*1.15,(int(168+g),int(140+g),int(98+g*.7),255)); u+=a*.72
+        for k in range(64):
+            u=r.uniform(90,1004); x,y=(u-549)*HS,(pt(u)+14-800)*HS
+            for j in range(r.randint(3,6)): h=r.uniform(9,22); d=r.uniform(-9,9); q=skia.Path(); q.moveTo(x+j*2.2,y+3); q.quadTo(x+j*2.2+d*.2,y-h*.6,x+j*2.2+d,y-h); c.drawPath(q,P((70,78,30,235) if r.rand()<.6 else (120,104,44,235),1.9))
+    S.draw2d(f,x=HX,y=HY,w=760,h=260,key='footing')
 def housem(cx,by,s,sx,sy,rot,pad=0): return mat(cx,by,rot,s*sx,s*sy,549+pad,800+pad)
 def hshadow(S,p):
     """the sun stands behind it on the left: the house throws a real shadow to the right and towards us"""
@@ -371,19 +403,19 @@ def bearer_pose(t,k):
 def bearers(S,t):
     """they come up from below with the crown already high: two poses, then they stand still"""
     p=step(t)
-    if p<T1+.875: return
-    q=[]; kn=clamp((p-T1-.625)/.375)
+    if p<T1+.75: return
+    q=[]; kn=clamp((p-T1-.625)/.5)
     for k,(P_,X,f,s) in enumerate(((S.cpB if t<CR else S.cp,CX-143,False,21),(S.coB if t<CR else S.co,CX+123,True,22))):
         ground(S,X,BY-2,230,22,.42*kn); M=P_.draw(X,BY+330*(1-kn)**2,BH,t=T1 if t<CR-.375 else t,pose=bearer_pose(t,k),face='calm',hide=('crown',),flip=f,seed=s,**SH); q.append(P_.point(M,'crown',P_.parts['crown']['pivot'][0],P_.parts['crown']['pivot'][1]))
     S.hands=((q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2)
 def crown(S,t,M):
     """from their four hands through the air into his one"""
     p=step(t)
-    if p<T1+.875 or p>=CR-.06: return
+    if p<T1+.75 or p>=CR-.06: return
     kw=dict(shadow=.35,shadow_blur=8,shadow_off=(4,8),rim=.2); g=.8*math.exp(-abs(t-T1-1.03)*5)+(.35+.35*sin(t*5) if t>T1+1.625 else 0); x,y=S.hands; r=0
     if p>=CR-.125:            # in his hand
         S.sprite_m(FO+'motley/crown.png',M['crown'],glint=g,**kw); B=S.big; S.sprite_m(os.path.join(B.dir,'a_take.png'),M['a_take'],edge=.85); return
-    if p>=CR-.25: hx,hy=S.big.point(M,'a_lean',*S.big.parts['a_lean']['palm']); x,y,r=x*.45+hx*.55,min(y,hy)-26,-28
+    if p>=CR-.25: hx,hy=S.big.point(M,'a_lean',*S.big.parts['a_lean']['palm']); u=[.28,.62,.92][min(2,max(0,int(round((t-CR+.25)*24))))]; x,y,r=x+(hx-x)*u,y+(hy-20-y)*u-150*u*(1-u)*1.6,-60*u          # on ones: up, over, down into his hand
     S.sprite(FO+'motley/crown.png',x,y+8,w=126 if p<CR-.25 else 112,anchor=(.5,.72),rot=r,glint=g,**kw)
 def kneelers(S,t):
     """the nearest row: backs and shoulders, they hide his feet"""
@@ -426,15 +458,15 @@ def draw(S,t):
     w=11.9 if T1<=t<CR else t      # in the two-shot the world holds its breath
     sky(S,t); clouds(S,w); town(S,t); birds(S,t)
     th=t+SH3
-    if 6.65<t<CUT: house(S,th)
+    if 6.65<t<CUT: burst(S,HX,HY-330,330,th,POP3); house(S,th); footing(S,th)
     if t<CUT:
         folk(S,t,(0,400)); rain(S,t,False)
-        if t<3.0: M=fool(S,t); tub(S)
+        if t<2.99: tub(S); ground(S,0,LID+2,130 if step(t)>2.4 else 60,14,.42*clamp((t-1.7)/.7)); M=fool(S,t)
         else: M=fool(S,t) if t<6.97 else None; tub(S)
-        bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
+        burst(S,LX,LY-40,150,t,POP2); bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
         M9=fool(S,t) if t>=6.97 else None; M=M or M9; spoke(S,t+SH3,HX,HY-430,262,8.06,8.55,0,M9)
     else:
-        folk(S,w,(0,400)); rain(S,w,False); tub(S); M=fool(S,t); folk(S,w,(400,999)); rain(S,w,True); kneelers(S,w); marotte(S,t); bearers(S,t); crown(S,t,M); marotte_big(S,t)
+        folk(S,w,(0,400)); rain(S,w,False); tub(S); frame(S,t); M=fool(S,t); folk(S,w,(400,999)); rain(S,w,True); kneelers(S,w); marotte(S,t); bearers(S,t); crown(S,t,M); marotte_big(S,t)
     if t>=CUT: M9=None
     light(S,t)
     # the circles, last: light lies on everything

@@ -11,7 +11,7 @@ from kit.hands import fists          # his new closed hands: put on once, here; 
 import moves as dm
 GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
 HARE=4.125,4.375,5.125; OFF=4.375                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
-FLARE=1.                                             # up to t=0 the pinhole keeps the violet light and the beams of scene 18's last frame, so that the cut does not jump; in the first half second they turn into small cut-paper gold rays. FLARE=0 and a new render of s18: gold in both
+FLARE=0.                                             # the violet beams are out (the director, 05:25): small cut-paper gold rays in both scenes; s18 takes them over with its next render. FLARE=1: the beams of old up to t=0, gone by .5
 def pink(t): return FLARE*(1-smooth(max(0.,min(1.,t/.5))))
 TB=(330.,950.,620.,1290.)                            # the box of the snail's trail on the page
 TRAIL=[(388,982),(420,1000),(470,1030),(492,1066),(462,1104),(412,1134),(398,1170),(430,1206),(462,1236),(474,1282)]

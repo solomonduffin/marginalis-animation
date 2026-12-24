@@ -72,7 +72,7 @@ def hand(D,w,ang,s,mir):
         else: marks+=[([T_(23,0,-rr*.75),T_(23,3,0),T_(23,0,rr*.45)],2.5),([T_(37,0,-rr*.6),T_(37,3,0),T_(37,0,rr*.3)],2.3)]
     red=cv2.resize(red,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; al=cv2.resize(al,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; k=red.copy()
     for p,w_ in marks+[([f(*z) for z in p],w_*s) for p,w_ in D['c']]: pen(k,p,w_)
-    h,ww=SKP.shape[:2]; c_=cv2.remap(SKP,np.mod(X,ww).astype(np.float32),np.mod(Y,h).astype(np.float32),cv2.INTER_LINEAR); c_=c_*(1-.42*bsh[...,None]*A(.02,.42,.46)); sd=dist(al-red*.99); c_=c_*(1-.16*ss(13,3,sd)[...,None]*A(.4,1.,1.)); k=np.clip(k,0,1)[...,None]; return c_*(1-k)+A(.40,.29,.235)*k,al
+    h,ww=SKP.shape[:2]; c_=cv2.remap(SKP,np.mod(X,ww).astype(np.float32),np.mod(Y,h).astype(np.float32),cv2.INTER_LINEAR); c_=c_*A(.97,.90,.80); c_=c_*(1-.42*bsh[...,None]*A(.02,.42,.46)); sd=dist(al-red*.99); c_=c_*(1-.16*ss(13,3,sd)[...,None]*A(.4,1.,1.)); k=np.clip(k,0,1)[...,None]; return c_*(1-k)+A(.40,.29,.235)*k,al
 def fist(mid,ang,s=.24):
     """the shared closed hand; its fore-arm comes in at 45 degrees"""
     r=math.radians(ang-45); c,q=math.cos(r)*s,math.sin(r)*s; f=cv2.resize(np.dstack([FI*FA[...,None],FA]),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); M=np.array([[2*c,-2*q,mid[0]+OX-(c*700-q*516)],[2*q,2*c,mid[1]+OY-(q*700+c*516)]],np.float32); z=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA); return z[...,:3]/np.maximum(z[...,3:],.02),z[...,3]

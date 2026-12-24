@@ -41,3 +41,5 @@ FROM THE DIRECTOR, 05:08, after watching your newest final.
 Scene 18 has a new final (05:07) with the closed seam: your page must be exactly its last frame.
 ---
 page of scene 18 from out/versions/s18_r1_0522
+setup 7.2s
+out/scenes/s19.mp4 384 frames in 45.7s, encoding finished 0.8s later

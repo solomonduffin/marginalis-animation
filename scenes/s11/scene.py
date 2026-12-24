@@ -46,7 +46,7 @@ vec4 image(vec2 p){ float d=length(p-c)/r; float g=exp(-pow(max(d-.82,0.)*1.05,1
 def spot(S,t):
     x,y,r=keys(t,FOC); px,py=S.project(x,y,150); qx,qy=S.project(FX_,FY_-70,3000); r2=250*ramp(t,12.75,13.05)*(1-ramp(t,14.1,14.6))+.01; k=keys(t,LIT)*(.70+.30*ramp(t,4.4,5.) if t<8 else 1.); w2=1.; R=S.R_
     if 10.9<R<CUT0:      # the light leaves the painter and finds him; a second, weaker one finds the Marotte, everything else falls into shadow
-        u=smoother(clamp((R-11.)/.7)); ax,ay,ak=kingat(R); ax,ay=S.project(ax-10,ay-150*ak/.38,3000); px,py=lerp(px,ax,u),lerp(py,ay,u); r=lerp(r,330,u); qx,qy=S.project(66,190,-10); r2=190*ramp(R,11.5,11.9)+.01; w2=.62
+        u=smoother(clamp((R-11.)/.7)); ax,ay,ak=kingat(R); ax,ay=S.project(ax-10,ay-150*ak/.38,3000); px,py=lerp(px,ax,u),lerp(py,ay,u); r=lerp(r,330,u); qx,qy=S.project(66,190,-10); r2=190*ramp(R,11.5,11.9)+.01; w2=.8
     S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,c2=(qx/540,-qy/540),r2=r2*S.cam[3]/540,w2=w2,k=k,d=dusk(t)),blend='mul')
 def contact(S,x,y,w,h=20,k=.42,z=0):
     d=dusk(S.T_)
@@ -104,7 +104,7 @@ def plate(S,n,x0,y0,k,z,t,near,**fx): S.sprite(P+n+'.png',x0,y0,scale=1/k,anchor
 def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.84,shadow=0); S.sprite(C+'rtower.png',95,122,h=222,anchor=(.5,1),z=900,**FX(t,.84,shadow=.25,shadow_blur=6,shadow_off=(4,4)))      # a turret where two pieces of the painted town meet
 JX,JY,JW=-555,-200,250
 def castle(S,t):
-    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(P+'jround.png',JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84 if dusk(t)<=.93 else 92,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORT,-476,16,-3,(.5,.5),0),(PORT,-376,20,4,(.5,.5),0)) if dusk(t)>.93 else ((PORTW[0],-490,0,-1,(.5,.5),0),(PORTW[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; snail(S,t)
+    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(P+'jround.png',JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84 if dusk(t)<=.93 else 92,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORT,-476,16,-3,(.5,.5),0),(PORT,-376,20,4,(.5,.5),0)) if dusk(t)>.93 else ((PORTW[0],-490,0,-1,(.5,.5),0),(PORTV[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; snail(S,t)
 def town(S,t): plate(S,'town',200,-560,1.6,330,t,.92,shadow=.3,shadow_blur=16,shadow_off=(-6,8))
 # ------------------------------------------------ gag 2: the snail and the wall
 def padd(*q):
@@ -196,10 +196,10 @@ def missiles(S,t):
         S.sprite(K+h+'.png',x,y,w=w,rot=ro,**sh)
     if p>=7.125: x,y=S.snail.point(S.M_snail,'eyeL',20,20); S.sprite(K+'hat_straw.png',x,y+3,w=104,rot=-5+4*sin(p*5),anchor=(.5,.74),z=235,edge=.85,**FX(t,.95,shadow=.35,shadow_blur=6,shadow_off=(3,4)))   # the straw hat stays on
 # ------------------------------------------------ his city: the painter's portraits of him, his golden statue, a man in the red hat of Order
-PORT='assets/cut/s06/port0.png'; PORTW=(C+'port_w1.png',C+'port_w2.png'); STAT=C+'statue.png'      # a copy of assets/cut/s08/bk/col_0.png of 04:52 (his forearms are the new ones)
+PORT='assets/cut/s06/port0.png'; PORTW=(C+'port_w1.png',C+'port_w2.png'); PORTV=(PORTW[0],C+'port_w3.png',PORTW[1],C+'port_w4.png'); STAT=C+'statue.png'      # a copy of assets/cut/s08/bk/col_0.png of 04:52 (his forearms are the new ones)
 def portraits(S,t):
     q=step(t); back_=dict(flat=.22*(1-ramp(q,4.6,5.)*ramp(q,7.6,8.6)),flatcol=(.36,.33,.32)) if dusk(t)<=0 else {}      # behind the gag of the hats they step back
-    for i,(x,y,w,ro) in enumerate(((-262,138,82,-3),(-166,134,82,2),(-60,138,82,-2),(36,146,82,11))): S.sprite(PORTW[i%2] if dusk(t)<=.93 else PORT,x,y,w=w,rot=ro,anchor=(.5,.5),z=890,edge=.85,**{**FX(t,.84,shadow=.45,shadow_blur=5,shadow_off=(3,5)),**back_})
+    for i,(x,y,w,ro) in enumerate(((-262,138,82,-3),(-166,134,82,2),(-60,138,82,-2),(36,146,82,11))): S.sprite(PORTV[i] if dusk(t)<=.93 else PORT,x,y,w=w,rot=ro,anchor=(.5,.5),z=890,edge=.85,**{**FX(t,.84,shadow=.45,shadow_blur=5,shadow_off=(3,5)),**back_})
 SX,SY=96,334
 def statue(S,t):
     """the golden colossus of s08, small; a snail climbs on it. In the wide shot it lies on its back"""
@@ -456,15 +456,16 @@ def insert(S,R):
     S.sprite(C+'bushB.png',330,720,w=430,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3); S.sprite(C+'bushA.png',900,740,w=520,anchor=(.5,1),z=30,tint=(.72,.78,.70),shadow=.3)
     # him
     sw=None; hc=lambda a:(a,0,0,1.,1.); up=dict(armR=-22,foreR=-128,h_compass=hc(-24)); low=dict(armR=-18,foreR=-96,h_compass=hc(-30)); down=dict(armR=-16,foreR=-24,h_compass=hc(-10))
-    if n<4: ps=dict(up,root=((0,0,0),(2,14,-10),(0,4,-2),(1,8,-4))[n],torso=(4,-3,-1,-2)[n],head=(6,-9,-6,-8)[n],crest=(10,-16,-8,-10)[n],armL=(12,34,28,31)[n],foreLo=(96,120,112,116)[n]); fc='angry'; sw={'mouth':('flat','o','laugh','o')[n],'eyes':'wide'}      # LOOK AT ME
-    elif n<7: i=n-4; ps=dict(up if i<1 else low,torso=(-2,0,1)[i],head=(-5,-3,0)[i],crest=(-2,4,8)[i],armL=(28,26,22)[i],foreLo=(110,100,84)[i]); fc=('shock','worry','worry')[i]; sw={'eyes':'left','mouth':('o','flat','flat')[i]}      # they are shutting. Really?
-    elif n<9: i=n-7; ps=dict(low if i<1 else down,torso=(2,4)[i],head=(4,7)[i],crest=(14,20)[i],armL=(16,8)[i],foreLo=(48,20)[i]); fc='sad'; sw={'eyes':'wide'} if i==0 else {'eyes':'left'}
+    if n<4: ps=dict(up,root=((0,0,0),(2,14,-10),(0,4,-2),(1,8,-4))[n],torso=(4,-3,-1,-2)[n],head=(6,-9,-6,-8)[n],crest=(10,-16,-8,-10)[n],armL=(10,26,17,21)[n],foreLo=(96,134,132,133)[n]); fc='angry'; sw={'mouth':('flat','o','o','o')[n],'eyes':'wide'}      # LOOK AT ME
+    elif n<7: i=n-4; ps=dict(up if i<1 else low,torso=(-2,0,1)[i],head=(-5,-3,0)[i],crest=(-2,4,8)[i],armL=(20,18,15)[i],foreLo=(122,106,82)[i]); fc=('shock','worry','worry')[i]; sw={'eyes':'left','mouth':('o','flat','flat')[i]}      # they are shutting. Really?
+    elif n<9: i=n-7; ps=dict(low if i<1 else down,torso=(2,4)[i],head=(4,7)[i],crest=(14,20)[i],armL=(11,8)[i],foreLo=(48,20)[i]); fc='sad'; sw={'eyes':'wide'} if i==0 else {'eyes':'left'}
     elif n<11: i=n-9; ps=dict(down,torso=(5,6)[i],head=(12,14)[i],crest=(26,28)[i],armL=8,foreLo=10); fc='sad'; sw={'eyes':'down'}      # his face falls
     elif n<12: ps=dict(down,torso=6,head=14,crest=28,armL=8,foreLo=10); fc='sad'; sw={'eyes':'closed'}
     else: i=n-12; ps=dict(low if i<1 else up,torso=(1,-3,-4,-4)[i],head=(3,-5,-7,-7)[i],crest=(6,-10,-12,-12)[i],armL=6,foreLo=6); fc='power'; sw={'mouth':'flat' if i<2 else 'smirk'}      # gold
     ll=dict(shadow=.42,shadow_blur=16,shadow_off=(10,14),rim=.3)
     ps=add(dangle(R,1.0,1.5),{k_:v_ for k_,v_ in ps.items() if not isinstance(v_,tuple)},{k_:v_ for k_,v_ in ps.items() if isinstance(v_,tuple)})
-    H=3130*HEADK; S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.3) if gold else {}),**ll)
+    H=3130*HEADK; cz=S.fool.parts['h_compass']; z0=cz['z']; cz['z']=7.2      # the Compass behind the robe, so that its arc does not lie on his chest
+    S.fool.draw(FGX,FGY,H,t=p,z=0,flip=True,seed=2,pose=ps,face=fc,swap=sw,show=('robe','crown','compass','openL'),sleeves='front',parts_fx=dict(crown=dict(glint=.5),eyes=dict(emit=1.3) if gold else {}),**ll); cz['z']=z0
 FGX,FGY=-300,2650
 # ------------------------------------------------ birds put up by the sun
 def _bird(up):
