@@ -1,6 +1,6 @@
 """Download one image and log its source. Every asset that may appear in the film MUST come through here.
 python tools/fetch.py URL TOPIC NAME --title "..." --creator "..." --date "..." --holder "..." --page "source page url" --license "Public domain" --use film|refonly --notes "what it is good for" [--max 7000]
-Saves research/raw/TOPIC/NAME.(jpg|png) and appends research/sources/TOPIC.jsonl. Licences allowed for --use film: public domain, CC0, CC BY, CC BY-SA, CC BY-NC(-SA), Gallica non-commercial. NEVER -ND, never "all rights reserved"."""
+Saves research/raw/TOPIC/NAME.(jpg|png) and appends research/sources/TOPIC.jsonl. Licences allowed for --use film: public domain, CC0, CC BY, CC BY-NC(-SA), Gallica non-commercial. NEVER -ND, never plain BY-SA (it cannot be mixed with NC material; the film itself is CC BY-NC-SA 4.0), never "all rights reserved"."""
 import argparse,requests,io,json,os,time,sys,hashlib
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
@@ -13,6 +13,8 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if o.use=='film':
     l=o.license.lower()
     if not l or 'nd' in l.replace('-',' ').split() or 'all rights' in l: sys.exit('REFUSED: licence missing or not usable in the film: '+o.license)
+    q=l.replace('-',' ').split()
+    if 'by' in q and 'sa' in q and 'nc' not in q: sys.exit('REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.')
     if not o.page: sys.exit('REFUSED: --page is required for film assets')
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import net
 r=net.get(o.url)

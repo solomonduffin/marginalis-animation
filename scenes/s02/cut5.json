@@ -1,0 +1,10 @@
+[{"src":"research/raw/landscapes/spinola_may_music.jpg","box":[2440,4860,2750,5270],"out":"assets/cut/s02/b1.png","border":0},
+ {"src":"research/raw/landscapes/spinola_may_music.jpg","box":[2770,4855,3100,5370],"pos":[[2830,5100],[2950,5250],[2960,4920]],"out":"assets/cut/s02/b2.png","border":0,"keep":2},
+ {"src":"research/raw/landscapes/spinola_may_music.jpg","box":[3110,4825,3435,5270],"out":"assets/cut/s02/b3.png","border":0},
+ {"src":"research/raw/people/cleres_flora_garden.jpg","box":[530,160,1130,1180],"pos":[[800,350],[900,700],[870,1000]],"neg":[[700,900],[1000,1000]],"out":"assets/cut/s02/tree_flora.png","border":0},
+ {"src":"research/raw/people/cleres_flora_garden.jpg","box":[1770,1690,2220,2300],"pos":[[1850,2100],[2100,1920],[1850,1750]],"out":"assets/cut/s02/fence_flora.png","border":0},
+ {"src":"research/raw/people/cleres_zenobia_triumph.jpg","box":[130,960,1420,2250],"pos":[[500,1500],[800,1650],[300,1250],[950,1950]],"neg":[[1450,1500],[700,1000]],"out":"assets/cut/s02/whitehorse.png"},
+ {"src":"research/raw/people/bening_villagers_church.jpg","box":[4070,3150,4430,3370],"out":"assets/cut/s02/dog.png"},
+ {"src":"research/raw/people/spinola_reaping.jpg","box":[700,60,1420,480],"out":"assets/cut/s02/brownhorse.png"},
+ {"src":"research/raw/landscapes/spinola_apr_milking.jpg","box":[1140,4380,1640,4800],"out":"assets/cut/s02/cow1.png"},
+ {"src":"research/raw/landscapes/bles_john_baptist_cleveland.jpg","box":[4450,3680,5330,3960],"pos":[[4900,3860],[4590,3780],[4900,3800],[5110,3810]],"out":"assets/cut/s02/skiff.png","border":0}]

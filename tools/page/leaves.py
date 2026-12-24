@@ -1,0 +1,136 @@
+"""Cuts the painted leaves, flowers, gold dots and stems of two real borders into one atlas for kit/page.py.
+ acanthus family: Leaf from a Book of Hours, Saint James (Cleveland, CC0). ivy family: Hours of Charles the Noble f. 3r and 80r (Cleveland, CC0).
+ python tools/page/leaves.py   -> assets/cut/page/atlas.png, atlas.json, stem_*.png and a check sheet out/frames/_page/atlas.jpg"""
+import json,math,os,sys
+import numpy as np, cv2
+from PIL import Image
+Image.MAX_IMAGE_PIXELS=None
+B='research/raw/book/'; O='assets/cut/page/'
+src={k:np.asarray(Image.open(B+f).convert('RGB')) for k,f in dict(J='page_landscape_james_acanthus.jpg',N='page_noble_3r_calendar.jpg',M='throng_noble_80r.jpg').items()}
+VW=dict(z3=('J',1.5538,0,200),z2=('J',1/.6,0,4100),z6=('J',1/.65,0,2400),z4=('J',1/.7,1700,4900),z5=('J',1/.7,2800,100),n2=('N',1/.6,500,150),n1=('M',1/.6,900,150))
+def bg(img):
+    """local vellum colour: a big median of the light pixels"""
+    s=cv2.resize(img,None,fx=.125,fy=.125,interpolation=cv2.INTER_AREA).astype(np.float32); l=s.max(-1); sat=l-s.min(-1); ok=((l>165)&(sat<62)).astype(np.float32)[...,None]
+    n=cv2.GaussianBlur(s*ok,(0,0),16); d=cv2.GaussianBlur(ok[...,0],(0,0),16)[...,None]; b=n/np.maximum(d,1e-3); return cv2.resize(b,(img.shape[1],img.shape[0]),interpolation=cv2.INTER_LINEAR)
+BG={k:bg(v) for k,v in src.items()}
+def alpha(S,x0,y0,x1,y1,lo=26,hi=70):
+    a=src[S][y0:y1,x0:x1].astype(np.float32); b=BG[S][y0:y1,x0:x1]; d=np.sqrt(((a-b)**2*np.array([1.,1.15,.9])).sum(-1)); al=np.clip((d-lo)/(hi-lo),0,1)
+    fg=np.clip((a-b*(1-al[...,None]))/np.maximum(al[...,None],.25),0,255); return fg,al
+def finish(fg,al,m,keep=1,near=None):
+    al=al*m; n,lab,st,ce=cv2.connectedComponentsWithStats((al>.35).astype(np.uint8),connectivity=8)
+    if n<2: return None
+    if near is not None:
+        d=cv2.distanceTransform((lab==0).astype(np.uint8),cv2.DIST_L2,3); order=sorted(range(1,n),key=lambda i:-st[i,4]/(1+np.hypot(*(ce[i]-near))/40.))
+    else: order=sorted(range(1,n),key=lambda i:-st[i,4])
+    k=np.isin(lab,order[:keep]).astype(np.uint8); k=cv2.dilate(k,np.ones((5,5),np.uint8)); al=al*k
+    # solid inside
+    h=(al>.5).astype(np.uint8); inv=1-h; n2,l2,s2,_=cv2.connectedComponentsWithStats(inv,connectivity=4)
+    for i in range(1,n2):
+        if s2[i,4]<140 and s2[i,0]>0 and s2[i,1]>0: al[l2==i]=1
+    e=cv2.dilate((al>.9).astype(np.uint8),np.ones((3,3),np.uint8)); return np.dstack([fg,al*255]).clip(0,255).astype(np.uint8)
+items=[]
+def put(name,kind,rgba,base,tip):
+    a=rgba[...,3]; ys,xs=np.where(a>12); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1; c=rgba[y0:y1,x0:x1]
+    # bleed colour outwards so scaling never picks up vellum
+    items.append(dict(name=name,kind=kind,img=c,base=(base[0]-x0,base[1]-y0),ang=math.atan2(tip[1]-base[1],tip[0]-base[0])))
+def poly(name,kind,view,pts,base,tip,sub=(),keep=1,lo=26,hi=70):
+    S,f,ox,oy=VW[view]; P=np.array(pts,float)*f+[ox,oy]; x0,y0=np.floor(P.min(0)).astype(int)-4; x1,y1=np.ceil(P.max(0)).astype(int)+4; x0=max(x0,0); y0=max(y0,0)
+    fg,al=alpha(S,x0,y0,x1,y1,lo,hi); m=np.zeros(al.shape,np.float32); cv2.fillPoly(m,[np.int32(P-[x0,y0])],1.)
+    for s in sub: cv2.fillPoly(m,[np.int32(np.array(s,float)*f+[ox,oy]-[x0,y0])],0.)
+    m=cv2.GaussianBlur(m,(0,0),1.2); r=finish(fg,al,m,keep)
+    if r is None: print('empty',name); return
+    g=lambda p:np.array(p,float)*f+[ox,oy]-[x0,y0]; put(name,kind,r,g(base),g(tip))
+# ---------------- acanthus family -----------------
+poly('crown','big','z3',[(75,200),(250,160),(390,165),(400,270),(475,310),(470,345),(395,335),(370,440),(425,585),(425,625),(385,625),(330,520),(260,500),(205,560),(195,505),(95,490),(75,400)],(408,610),(200,290))
+poly('pinktop','leaf','z3',[(400,262),(480,268),(590,340),(610,440),(600,575),(570,580),(540,520),(470,520),(400,420),(440,380),(470,345),(475,310)],(585,570),(430,300))
+poly('bluehook','leaf','z3',[(515,495),(540,500),(590,560),(620,575),(620,480),(670,470),(665,420),(730,385),(815,400),(820,480),(760,490),(785,520),(720,600),(620,615),(540,570)],(575,585),(780,440))
+poly('orangeflower','flower','z3',[(560,740),(570,660),(740,660),(770,740),(757,850),(570,865),(590,810),(560,800)],(570,768),(750,768))
+poly('goldpink','leaf','z3',[(125,520),(190,500),(215,570),(300,590),(290,640),(350,660),(345,730),(390,790),(380,900),(270,985),(235,960),(190,1020),(120,1010),(120,880),(220,855),(240,780),(150,780),(130,640)],(260,975),(180,560))
+poly('hookorange','leaf','z3',[(220,985),(290,970),(360,1030),(360,1110),(330,1160),(350,1220),(255,1300),(215,1290),(210,1170),(240,1060),(225,1010)],(232,1290),(290,1000))
+poly('bluearc','big','z3',[(185,1165),(215,1290),(255,1300),(290,1230),(300,1330),(420,1410),(436,1500),(430,1560),(410,1500),(385,1480),(390,1540),(350,1560),(370,1590),(300,1680),(210,1700),(165,1695),(165,1790),(115,1780),(60,1560),(65,1460),(140,1370),(95,1310),(175,1300)],(428,1510),(150,1440))
+poly('pinkarc','big','z3',[(445,1500),(520,1440),(540,1350),(560,1220),(600,1270),(640,1290),(735,1270),(740,1310),(680,1390),(752,1430),(752,1740),(740,1710),(730,1700),(650,1800),(525,1820),(490,1700),(485,1580),(590,1550),(600,1530),(470,1530)],(450,1490),(700,1500))
+poly('goldleafR','leaf','z3',[(515,1110),(560,1045),(600,1000),(630,990),(640,1040),(672,1080),(664,1180),(645,1290),(610,1270),(605,1190),(550,1170),(515,1140)],(640,1285),(590,1020))
+poly('berryL','berry','z3',[(95,1830),(250,1820),(260,1960),(330,2110),(290,2130),(210,1990),(110,1980)],(312,2115),(178,1910))
+poly('goldball','berry','z3',[(300,1790),(470,1790),(470,1900),(440,1910),(440,2000),(320,2000),(320,1910)],(383,1990),(383,1800))
+poly('redflower','flower','z6',[(550,800),(600,830),(660,884),(700,860),(770,835),(768,1000),(700,1050),(650,960),(632,930),(622,1030),(612,960),(590,880)],(562,805),(730,960))
+poly('goldleafM','leaf','z6',[(500,955),(560,960),(600,915),(612,960),(612,1160),(530,1190),(500,1110),(440,1100),(490,1030)],(545,1180),(590,950))
+poly('greenred','leaf','z6',[(265,1000),(330,1000),(370,1080),(370,1160),(410,1155),(400,1250),(420,1340),(480,1370),(470,1385),(330,1340),(245,1190),(265,1070)],(475,1378),(320,1030))
+poly('trumpet','flower','z6',[(100,730),(200,752),(205,680),(240,690),(255,800),(270,840),(270,1080),(255,1160),(190,950),(100,810)],(256,1150),(160,740))
+poly('darkflower','flower','z6',[(75,1190),(200,1190),(200,1240),(160,1270),(230,1265),(250,1350),(300,1360),(312,1400),(290,1450),(250,1440),(240,1590),(245,1640),(180,1650),(125,1580),(75,1520),(75,1350),(100,1300),(100,1240)],(308,1405),(90,1425))
+poly('blueberry','berry','z6',[(588+82*math.cos(a),1348+82*math.sin(a)) for a in np.linspace(0,6.28,24)],(640,1405),(545,1290))
+poly('greentip','leaf','z4',[(225,120),(262,62),(335,70),(340,120),(330,150),(375,120),(425,170),(430,195),(500,170),(545,100),(548,30),(590,40),(590,200),(598,290),(540,215),(520,240),(420,290),(290,375),(290,330),(330,285),(250,250)],(570,45),(280,220))
+poly('bluepink','big','z4',[(625,20),(700,10),(690,60),(725,30),(790,30),(820,100),(880,170),(880,330),(895,390),(700,395),(640,460),(560,340),(515,230),(540,210),(570,240),(600,290),(650,200),(670,250),(760,220),(790,300),(790,220),(680,200),(735,160),(640,120)],(528,215),(860,330))
+poly('pinkswirl','big','z4',[(1040,110),(1200,95),(1215,130),(1250,60),(1296,65),(1298,130),(1370,190),(1500,245),(1535,275),(1530,320),(1400,385),(1290,330),(1160,480),(1005,400),(1085,330)],(1268,75),(1150,340))
+poly('cigar','bud','z4',[(1300,100),(1360,95),(1580,185),(1660,265),(1640,275),(1440,230),(1350,170)],(1310,108),(1650,268))
+poly('pinkfl1','flower','z2',[(1055,160),(1240,185),(1250,245),(1195,300),(1150,240),(1150,290),(1090,295),(1070,260)],(1090,280),(1190,195))
+poly('pinkfl2','flower','z2',[(860,375),(920,355),(970,360),(985,370),(1040,370),(1040,425),(1070,410),(1050,490),(1050,545),(985,550),(870,420)],(1035,378),(930,500))
+poly('goldleafB','leaf','z2',[(635,360),(720,335),(715,290),(830,360),(878,370),(860,560),(830,590),(770,520),(690,490),(640,480),(710,430),(640,370)],(850,575),(680,380))
+poly('bluelong','big','z2',[(595,680),(770,600),(745,515),(790,520),(840,590),(1010,605),(940,650),(985,700),(1030,830),(940,840),(880,870),(795,840),(800,800),(880,790),(890,680),(850,780),(810,775),(800,680),(600,705)],(605,692),(980,760))
+poly('orangehook','leaf','z2',[(580,250),(640,235),(720,270),(700,340),(640,330),(690,420),(610,390),(580,320)],(680,412),(660,250))
+poly('blueRed','big','z2',[(1640,340),(1700,210),(1800,170),(1930,195),(1985,240),(1950,275),(1955,320),(2012,345),(1925,365),(1860,460),(1675,435),(1700,395),(1725,390),(1700,345),(1745,295),(1700,275),(1660,350)],(1650,335),(1930,330))
+poly('redblue','leaf','z2',[(90,520),(190,495),(190,570),(240,570),(290,560),(340,460),(370,410),(372,560),(330,650),(200,700),(140,790),(130,770),(170,700),(95,600)],(358,430),(130,600))
+poly('pinkleaf','leaf','z2',[(345,600),(370,540),(430,520),(430,580),(510,565),(510,610),(580,640),(560,690),(690,685),(600,735),(440,730),(360,660)],(690,694),(390,560))
+poly('greenberry','berry','z2',[(310,740),(385,730),(395,700),(415,705),(405,740),(435,780),(420,840),(360,850),(312,810)],(398,708),(355,820))
+poly('bluespray','big','z5',[(380,230),(480,210),(520,180),(560,170),(575,240),(640,210),(700,290),(810,310),(800,345),(700,360),(550,395),(540,375),(470,330),(460,300),(450,345),(430,375),(385,340)],(805,325),(420,290))
+poly('bluespray2','big','z5',[(780,380),(810,390),(830,480),(940,495),(920,570),(860,580),(935,650),(930,680),(855,685),(850,740),(780,810),(650,790),(645,740),(770,760),(775,690),(720,710),(750,580)],(796,385),(760,770))
+poly('redbud','bud','z5',[(790,345),(765,400),(595,548),(585,535),(640,450),(700,370)],(785,350),(595,540))
+# gold dots with ink rays, squiggles and little rings: found by themselves in the clean parts of the James border
+def auto():
+    im=src['J']; H,W=im.shape[:2]; fg,al=alpha('J',0,0,W,H,40,95); m=np.zeros((H,W),np.uint8)
+    for x0,y0,x1,y1 in((130,380,1140,4000),(130,4000,1130,5500),(1130,4330,4250,5560),(3300,300,4260,1100),(3700,1000,4350,4300)): m[y0:y1,x0:x1]=1
+    f=im.astype(np.float32); n,lab,st,ce=cv2.connectedComponentsWithStats(((al>.4)&(m>0)).astype(np.uint8),connectivity=8); D=[];Q=[]
+    for i in range(1,n):
+        x,y,w,h,a=st[i]
+        if a<60 or w>230 or h>230 or a>16000 or x<140: continue
+        k=lab[y:y+h,x:x+w]==i; c=f[y:y+h,x:x+w][k]; mx=c.max(-1); mn=c.min(-1); sat=(mx-mn); r,g,b=c.T
+        gold=((r-b>45)&(r>120)&(g>.6*r)&(g<r)).mean(); ink=((mx<110)&(sat<42)).mean(); col=((sat>60)&~((r-b>45)&(g>.6*r)&(g<r))).mean()
+        if col>.10: continue
+        R=np.dstack([fg[y:y+h,x:x+w],al[y:y+h,x:x+w]*k*255]).astype(np.uint8)
+        if gold>.12 and a>900 and ink>.15: D.append((a,R))
+        elif ink>.55 and 150<a<2600 and max(w,h)<150 and max(w,h)>24: Q.append((a,R))
+    D.sort(key=lambda v:-v[0]); Q.sort(key=lambda v:-v[0]); print('dots',len(D),'squiggles',len(Q)); return D,Q
+D,Q=auto()
+for i,(a,R) in enumerate(D[:44]): h,w=R.shape[:2]; put(f'dot{i}','dot',R,(w/2,h/2),(w,h/2))
+for i,(a,R) in enumerate(Q[:60]): h,w=R.shape[:2]; put(f'squig{i}','squig',R,(w/2,h/2),(w,h/2))
+# ---------------- ivy family -----------------
+def leaf(name,view,base,tip,kind='ivy',rf=.66):
+    S,f,ox,oy=VW[view]; b=np.array(base,float)*f+[ox,oy]; t=np.array(tip,float)*f+[ox,oy]; c=b+(t-b)*.5; L=np.hypot(*(t-b)); r=max(L*rf,30); x0,y0=np.int32(c-r-4); x1,y1=np.int32(c+r+4)
+    fg,al=alpha(S,x0,y0,x1,y1,52 if S=='N' else 60,100 if S=='N' else 112); yy,xx=np.mgrid[y0:y1,x0:x1]; d=(t-b)/L; m=((np.hypot(xx-c[0],yy-c[1])<r)&((xx-b[0])*d[0]+(yy-b[1])*d[1]>-3)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1.)
+    R=finish(fg,al,m,1,near=c-[x0,y0])
+    if R is not None: put(name,kind,R,b-[x0,y0],t-[x0,y0])
+IV=[('gold',(483,285),(493,160)),('gold',(1108,352),(1115,262)),('gold',(1387,350),(1400,245)),('blue',(1232,362),(1240,262)),('blue',(978,370),(960,270)),('blue',(930,440),(938,525)),('gold',(790,435),(770,512)),('gold',(1045,425),(1060,505)),('red',(1180,432),(1168,520)),('red',(715,378),(592,398)),('gold',(705,270),(600,215)),('blue',(778,215),(770,95)),('gold',(865,262),(995,235)),('red',(1655,175),(1610,90)),('gold',(1780,160),(1830,50)),('pink',(1830,215),(1915,185)),('red',(1757,310),(1755,395)),('gold',(1630,240),(1515,215)),('pink',(1640,365),(1535,340)),('blue',(1640,540),(1535,540)),('gold',(1715,555),(1815,510)),('gold',(1625,645),(1520,625)),('blue',(1680,655),(1780,690)),('red',(1600,775),(1495,770)),('gold',(1650,770),(1735,830)),('gold',(1600,900),(1495,900))]
+for i,(c,b,t) in enumerate(IV): leaf(f'ivy_{c}{i}','n2',b,t,'ivy_'+c)
+BU=[('n2',(425,162),(443,104)),('n2',(1492,205),(1497,131)),('n2',(1012,148),(931,143)),('n2',(588,112),(668,98)),('n1',(596,158),(511,167)),('n1',(363,165),(372,238)),('n1',(1608,152),(1532,136)),('n1',(938,196),(934,266)),('n1',(1118,228),(1130,300)),('n1',(1630,366),(1703,350)),('n1',(1668,480),(1588,470))]
+for i,(v,b,t) in enumerate(BU): leaf(f'bell{i}',v,b,t,'bell',.62)
+# ---------------- pack -----------------
+W=4096; pad=14; x=y=pad; row=0; items.sort(key=lambda d:-d['img'].shape[0]); place=[]
+for d in items:
+    h,w=d['img'].shape[:2]
+    if x+w+pad>W: x=pad; y+=row+pad*2; row=0
+    d['at']=(x,y); x+=w+pad*2; row=max(row,h)
+H=int(math.ceil((y+row+pad)/64)*64); A=np.zeros((H,W,4),np.uint8); J={}
+for d in items:
+    x,y=d['at']; h,w=d['img'].shape[:2]; A[y:y+h,x:x+w]=d['img']; c=d['img'].astype(float); al=c[...,3:]/255; J[d['name']]=dict(kind=d['kind'],box=[x,y,w,h],base=[round(float(v),1) for v in d['base']],ang=round(math.degrees(d['ang']),1),area=int(al.sum()))
+os.makedirs(O,exist_ok=True); Image.fromarray(A).save(O+'atlas.png'); json.dump(dict(size=[W,H],items=J),open(O+'atlas.json','w'),indent=0); print('atlas',W,H,len(items))
+im=Image.new('RGB',(W,H),(233,221,192)); a=Image.fromarray(A); im.paste(a,(0,0),a)
+from PIL import ImageDraw,ImageFont
+dr=ImageDraw.Draw(im); ft=ImageFont.truetype('arial.ttf',30)
+for d in items:
+    x,y=d['at']; bx,by=x+d['base'][0],y+d['base'][1]
+    if d['kind'] not in('dot','squig'): dr.ellipse([bx-7,by-7,bx+7,by+7],fill=(255,0,200)); dr.line([bx,by,bx+60*math.cos(d['ang']),by+60*math.sin(d['ang'])],fill=(255,0,200),width=4); dr.text((x,y-12),d['name'],fill=(0,0,0),font=ft)
+im.save('out/frames/_page/atlas.jpg',quality=88)
+# ---------------- stems: straightened out of the painting -----------------
+def strip(name,S,f,ox,oy,pts,half,L=640):
+    P=np.array(pts,float)*f+[ox,oy]; seg=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; n=int(seg[-1]); s=np.linspace(0,seg[-1],n); from_=np.stack([np.interp(s,seg,P[:,0]),np.interp(s,seg,P[:,1])],1)
+    k=max(3,int(n*.12)|1); pp=np.pad(from_,((k,k),(0,0)),'edge'); from_=np.stack([np.convolve(pp[:,i],np.ones(k)/k,'same')[k:-k] for i in(0,1)],1); T=np.gradient(from_,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); v=np.linspace(-half,half,64)
+    M=(from_[:,None]+N[:,None]*v[None,:,None]).astype(np.float32); a=cv2.remap(src[S],M[...,0],M[...,1],cv2.INTER_CUBIC).astype(np.float32); b=cv2.remap(BG[S],M[...,0],M[...,1],cv2.INTER_LINEAR)
+    d=np.sqrt(((a-b)**2).sum(-1)); al=np.clip((d-28)/50,0,1)
+    # recentre each row on its paint, so the strip is straight
+    for j in range(len(al)):
+        w=al[j]; c=(w*np.arange(64)).sum()/max(w.sum(),1e-3) if w.sum()>8 else 31.5; sh=31.5-c
+        if j: sh=osh*.93+sh*.07
+        osh=sh; m=np.float32([[1,0,sh],[0,1,0]]); a[j]=cv2.warpAffine(a[j:j+1],m,(64,1),borderMode=cv2.BORDER_REPLICATE)[0].reshape(64,3); al[j]=cv2.warpAffine(al[j:j+1],m,(64,1))[0]
+    Image.fromarray(np.dstack([a,al*255]).clip(0,255).astype(np.uint8)).save(O+f'raw_{name}.png'); print(name,a.shape)
+strip('green','J',1/.6,0,4100,[(1330,422),(1440,447),(1500,462),(1600,475),(1720,486),(1835,503)],24)
+strip('blue','J',1.5538,0,200,[(415,640),(440,720),(462,800),(478,870),(480,940),(470,1020),(450,1120)],24)
+strip('green2','J',1/.65,0,2400,[(395,585),(400,700),(405,800),(410,900)],24)

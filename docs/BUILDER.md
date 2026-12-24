@@ -22,7 +22,7 @@ You own one scene. You are a film-maker, not a coder filling a ticket: the goal 
 - Performance: keep final rendering under about 0.4 s a frame if you can. Pre-composite static layers with big textures, cache draw2d with keys.
 
 **Rules**
-- Edit only scenes/sNN/, assets/cut/sNN*/, assets/plates/sNN*/. Shared puppets (assets/cut/fool, assets/cut/cast) are read-only. New scans only through tools/fetch.py (topic name sNN). Allowed licences are in its docstring.
+- Edit only scenes/sNN/, assets/cut/sNN*/, assets/plates/sNN*/. Shared puppets (assets/cut/fool, assets/cut/cast) are read-only. New scans only through tools/fetch.py (topic name sNN). Allowed licences are in its docstring. A source whose record says `"use": "refonly"` may be looked at but never put on screen; check the record before you cut.
 - All GPU rendering goes through render.py, tools/blend.py or kit.gpuq. Never more than one job of yours waiting.
 - Run commands in the foreground and keep each under about 2 minutes; split longer work.
 - Do not touch git. Do not install software. Never put names, emails or project details in web requests. Kill only processes you started.

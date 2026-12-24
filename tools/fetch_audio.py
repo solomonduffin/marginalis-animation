@@ -2,7 +2,7 @@
 python tools/fetch_audio.py URL NAME --title "..." --creator "..." --date "..." --holder "..." --page "source page url" --license "CC BY 4.0" --use film|refonly --notes "what it is good for"
 python tools/fetch_audio.py --list items.jsonl      (each line: url,name,title,creator,date,holder,page,license,use,notes)
 Saves audio/raw/NAME.ext and appends research/sources/sound.jsonl: the fields of fetch.py (w,h are 0) plus dur (s), peak (dBTP), lufs, lra, codec, rate, ch.
-Licences allowed for --use film: public domain, CC0, CC BY, CC BY-SA, CC BY-NC(-SA). NEVER -ND. A NAME already logged is skipped, so a list can be re-run to rebuild audio/raw."""
+Licences allowed for --use film: public domain, CC0, CC BY, CC BY-NC(-SA). NEVER -ND, never plain BY-SA (cannot be mixed with NC). A NAME already logged is skipped, so a list can be re-run to rebuild audio/raw."""
 import argparse,requests,json,os,time,sys,hashlib,subprocess,re
 UA={'User-Agent':'Mozilla/5.0 (compatible; AssetResearch/1.0; generic research script)'}
 F=('title','creator','date','holder','page','license','notes')
@@ -19,14 +19,16 @@ def fetch(it):
     old=[d for d in done if d['name']==it['name']]
     if old and os.path.exists(os.path.join(root,old[0]['file'])): print('have',it['name']); return
     l=it.get('license','').lower()
-    if it['use']=='film' and (not l or 'nd' in l.replace('-',' ').split() or 'all rights' in l or not it.get('page')): print('REFUSED licence/page',it['name']); return
+    if it['use']=='film' and (not l or 'nd' in l.replace('-',' ').split() or 'all rights' in l or ('by' in l.replace('-',' ').split() and 'sa' in l.replace('-',' ').split() and 'nc' not in l.replace('-',' ').split()) or not it.get('page')): print('REFUSED licence/page',it['name']); return
     for i in range(6):
         try:
             r=requests.get(it['url'],headers=UA,timeout=240)
             if r.status_code==200: break
             print('http',r.status_code,it['name'])
             if r.status_code in(401,403,404): return
-            time.sleep(max(int(r.headers.get('retry-after') or 0) if (r.headers.get('retry-after') or '0').isdigit() else 0,5*(i+1)))
+            w=r.headers.get('retry-after') or '0'; w=int(w) if w.isdigit() else 0
+            if w>90: sys.exit(f'STOP: server asks for a {w} s pause. Run the list again after that; finished items are skipped.')
+            time.sleep(max(w,5*(i+1)))
         except Exception as e: print('retry',e); time.sleep(4*(i+1))
     else: print('FAILED',it['name']); return
     ext=(re.search(r'\.(wav|flac|mp3|ogg|oga|opus|aiff?|m4a)(?:$|\?)',it['url'],re.I) or [0,'mp3'])[1].lower()
