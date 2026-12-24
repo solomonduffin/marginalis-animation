@@ -1,5 +1,6 @@
 """Blind pairs for critics.
  python tools/blind.py make sNN --frame out/frames/x.png --bench research/raw/.../y.jpg [--crop x0,y0,x1,y1]   -> out/blind/<code>/A.jpg and B.jpg, order random, same size, no names. Prints ONLY the folder.
+ (leave out --bench to use the scene's official benchmark from edit/bench.json)
  python tools/blind.py make sNN --frame new.png --bench old.png --kind versus
  python tools/blind.py reveal <code>       (never run by the critic) -> which letter was which
  python tools/blind.py record <code> A|B "reason"   -> appends the verdict to docs/gauntlet.jsonl"""
@@ -10,6 +11,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); K='l
 def keys(): return json.load(open(K)) if os.path.exists(K) else {}
 a=argparse.ArgumentParser(); a.add_argument('cmd'); a.add_argument('x'); a.add_argument('rest',nargs='*'); a.add_argument('--frame'); a.add_argument('--bench'); a.add_argument('--crop'); a.add_argument('--kind',default='benchmark'); o=a.parse_args()
 if o.cmd=='make':
+    if not o.bench: q=json.load(open('edit/bench.json'))[o.x]; o.bench=f'research/raw/{q[0]}.jpg'; o.crop=o.crop or (','.join(map(str,q[1])) if q[1] else None)
     c=os.urandom(4).hex(); d=f'out/blind/{c}'; os.makedirs(d); f,b=Image.open(o.frame).convert('RGB'),Image.open(o.bench).convert('RGB')
     if o.crop: b=b.crop([int(v) for v in o.crop.split(',')])
     ims=[('frame',f),('bench',b)]; random.SystemRandom().shuffle(ims); k={}

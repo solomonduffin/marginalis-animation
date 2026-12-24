@@ -13,14 +13,14 @@ PW,PH=4125,2900     # 1.25 px per page unit: page is 3300 x 2320 units
 def page():
     a=rd('vellum_w75_flyleaf_r')[120:5880,90:4150]; a=cv2.rotate(a,cv2.ROTATE_90_COUNTERCLOCKWISE); s=PH/a.shape[0]*1.04; a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA).astype(np.float32); y=(a.shape[0]-PH)//2; x=(a.shape[1]-PW)//2; a=a[y:y+PH,x:x+PW]
     low=G(cv2.resize(a,None,fx=.125,fy=.125,interpolation=cv2.INTER_AREA),60); low=cv2.resize(low,(PW,PH)); r=a/low                       # the skin itself: pores, folds, shine
-    m=cv2.resize(G(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),2.),(PW,PH)); pores=(a/m); r=r*pores**1.1
-    r=r.mean(-1,keepdims=True)*.75+r*.25
+    m=cv2.resize(G(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),2.),(PW,PH)); pores=(a/m); r=r*pores**-.25; r=1+(r-1)*np.where(r<1,.50,.62)
+    mid=cv2.resize(G(cv2.resize(r,None,fx=.125,fy=.125,interpolation=cv2.INTER_AREA),9),(PW,PH)); r=r/mid**.72; r=r.mean(-1,keepdims=True)*.75+r*.25
     b=rd('vellum_ljs225_endleaf')[430:5420,560:3780]; b=cv2.rotate(b,cv2.ROTATE_90_CLOCKWISE).astype(np.float32); b=cv2.resize(b,(PW//4,PH//4),interpolation=cv2.INTER_AREA); b=G(b,5); b=b/np.median(b,axis=(0,1)); b=cv2.resize(b,(PW,PH),interpolation=cv2.INTER_CUBIC)
-    col=np.array([236,224,196.],np.float32); im=col*r*(1+(b-1)*.62)
+    col=np.array([234,222,194.],np.float32); im=col*r*(1+(b-1)*.42)
     # hair follicles in patches, as on the hair side of a real skin
-    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**w
+    f=rd('vellum_ljs101_flyleaf2r')[330:3500,240:3000]; f=cv2.resize(cv2.rotate(f,cv2.ROTATE_90_CLOCKWISE),(PW,PH),interpolation=cv2.INTER_AREA).astype(np.float32); ff=f/G(cv2.resize(cv2.resize(f,None,fx=.25,fy=.25),(PW,PH)),24); w=np.clip(.5+.5*noise(PH,PW,420,3),0,1)[...,None]*.55; im*=ff.mean(-1,keepdims=True)**(w*.8)
     # toning towards the edges, where thumbs have been
-    yy,xx=np.mgrid[0:PH,0:PW].astype(np.float32); d=np.minimum(np.minimum(xx,PW-1-xx),np.minimum(yy,PH-1-yy)); n1=noise(PH,PW,90,7); n2=noise(PH,PW,18,8); e=np.exp(-np.maximum(d+n1*34,0)/150.)*.16+np.exp(-np.maximum(d+n2*7+n1*8,0)/26.)*.22; im*=1-e[...,None]*np.array([.55,.80,1.35],np.float32)
+    yy,xx=np.mgrid[0:PH,0:PW].astype(np.float32); d=np.minimum(np.minimum(xx,PW-1-xx),np.minimum(yy,PH-1-yy)); n1=noise(PH,PW,90,7); n2=noise(PH,PW,18,8); e=np.exp(-np.maximum(d+n1*34,0)/150.)*.16+np.exp(-np.maximum(d+n2*7+n1*8,0)/26.)*.22; im*=1-e[...,None]*np.array([.60,.78,1.08],np.float32)
     # faint ruling: a frame for the picture and its lines, brown lead, almost gone; pricked at the edge
     U=1.25; cx,cy=PW/2,(540+540)*U; L=np.zeros((PH,PW),np.float32)
     def line(x0,y0,x1,y1,k):
@@ -46,7 +46,7 @@ def edges():
     a=rd('torn_L34_1r'); H,W=a.shape[:2]; sub=a[3000:6400,900:4000]; g=G(sub.max(-1).astype(np.float32),1.5); m=(g<50).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(m); big=1+st[1:,4].argmax(); m=(l==big).astype(np.uint8)
     c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); c=max(c,key=cv2.contourArea)[:,0].astype(np.float32); ok=(c[:,0]>12)&(c[:,1]>12)&(c[:,0]<sub.shape[1]-13)&(c[:,1]<sub.shape[0]-13); idx=np.where(ok)[0]; br=np.where(np.diff(idx)>5)[0]; runs=np.split(idx,br+1); run=max(runs,key=len); c=c[run]; print('torn edge',len(c),c[0]+[900,3000],c[-1]+[900,3000]); T=strip('torn',unwrap(sub.astype(np.float32),c,False,30))
     A,c=contour(rd('hole_zhl_27r'),(3400,5450,4300,6300)); E=strip('egg',unwrap(A,c,True,22)); A,c=contour(rd('hole_zhl_44r_ragged'),(1200,400,1660,960)); R=strip('rag',unwrap(A,c,True,22,out=60),out=60); print(T.shape,E.shape,R.shape)
-    Image.fromarray(T).save(O+'edge_torn.png'); Image.fromarray(E).save(O+'edge_smooth.png')
+    T=T[1720:4215]; al=E[...,3].copy(); al[:,58:]=np.maximum(al[:,58:],np.median(al[:,58:],axis=0)[None]); hole=(E[...,3]<al-12).astype(np.uint8); hole=cv2.dilate(hole,np.ones((15,15),np.uint8)); E3=cv2.inpaint(E[...,:3].copy(),hole,5,cv2.INPAINT_TELEA); E=np.dstack([E3,al]); Image.fromarray(T).save(O+'edge_torn.png'); Image.fromarray(E).save(O+'edge_smooth.png')
     show=Image.new('RGB',(2000,800),(120,30,60))
     for i in range(3): q=Image.fromarray(np.rot90(T[i*2000:(i+1)*2000],1).copy()); show.paste(q,(0,i*165),q)
     q=Image.fromarray(np.rot90(E[:2000],1).copy()); show.paste(q,(0,500),q); q=Image.fromarray(np.rot90(R[:2000],1).copy()); show.paste(q,(0,670),q); show.save('out/frames/_page/edges.png')
@@ -60,7 +60,7 @@ def silk():
     o=np.concatenate(out); o=cv2.resize(o,(48,int(len(o)*2.4)),interpolation=cv2.INTER_CUBIC); l=o.max(-1); l=l/G(l,40); x=(np.arange(48)-23.5)/23.5; body=np.clip((.70-np.abs(x))/.08,0,1)[None]
     tw=np.arange(len(o))[:,None]*.20+x[None]*2.6; twist=.5+.5*np.sin(tw); round_=np.sqrt(np.clip(1-(x/.72)**2,0,1))[None]; hl=np.exp(-((x+.22)/.16)**2)[None]
     L=(.42+.62*round_)*(l**.9)*(.86+.20*twist); col=np.stack([214*L,52*L**1.25,38*L**1.3],-1); col+=(hl*(.35+.65*twist))[...,None]*np.array([40,72,58.]); dark=np.clip((np.abs(x)-.54)/.14,0,1)[None,:,None]; col=col*(1-dark*.62)+np.array([74,16,18.])*dark*.62
-    al=body*np.clip(1.05+.0*l,0,1); jag=noise(len(o),48,2.2,3)*.10; al=np.clip((.70+jag-np.abs(x)[None])/.09,0,1); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)).save(O+'silk.png'); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)[:900].transpose(1,0,2).copy()).save('out/frames/_page/silk.png')
+    al=body*np.clip(1.05+.0*l,0,1); jag=noise(len(o),48,3.5,3)*.035; al=np.clip((.70+jag-np.abs(x)[None])/.09,0,1); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)).save(O+'silk.png'); Image.fromarray(np.dstack([col,al*255]).clip(0,255).astype(np.uint8)[:900].transpose(1,0,2).copy()).save('out/frames/_page/silk.png')
 if __name__=='__main__':
     import sys
     for f in (sys.argv[1:] or ['page','edges','silk']): globals()[f]()

@@ -24,6 +24,31 @@ Times are the film clock. Each scene starts at its own t = 0. "IN" and "OUT" are
 | 18 | s18 | 5:37.0 | 28 | kit |
 | 19 | s19 | 6:05.0 | 21 | kit + Blender book |
 
+## Benchmarks
+The image each scene must stand beside. Style may differ; drawing, colour, detail and composition must match. Files and crops: `edit/bench.json`. "Look only" images are copyrighted: study them, never use a pixel.
+
+| Scene | Benchmark |
+|---|---|
+| s01 | Pieter Claesz, Still Life with a Skull and a Writing Quill, 1628. One light, real weight, real dust. (`landscapes/claesz_book_skull`) |
+| s02 | Simon Bening workshop, Villagers on their way to church, about 1550. A big soft world full of small busy people. (`landscapes/bening_villagers_church`) |
+| s03 | Gerard David, forest panel, about 1510. Dark that is full of leaves. (`landscapes/david_forest_left`) |
+| s04 | Bungie, drowned temple (look only). Scale, one light, silence. (`modern_ref/destiny_drowned_temple`) |
+| s05 | Regensburg Weltchronik, Manna from heaven, about 1400. A crowd where every face does something. (`people/weltchronik_manna`) |
+| s06 | Livre de la chasse, forest in rows, about 1430. Pattern that is still alive. (`landscapes/phebus_forest_rows`) |
+| s07 | Regensburg Weltchronik, Tower of Babel, about 1400. Clear, dense, funny labour. (`architecture/babel_getty_ms33`) |
+| s08 | Getty Ms. 51, walled city at dusk. Gold domes, starry blue, menace. (`architecture/city_getty_ms51_walled`) |
+| s09 | Peter Apian, Astronomicum Caesareum, 1540. Paper wheels you want to turn. (`cosmos/apian_star_wheel`) |
+| s10 | Rebel angels, Bonnes meurs, about 1430. A swarm that still reads. (`heavenhell/getty_bonnes_meurs_rebel_angels`) |
+| s11 | Lieven van Lathem, Saint George, about 1470. Action, jewel colour, deep space. (`landscapes/lathem_george_castle`) |
+| s12 | Vishvarupa, India, 1800s (Minneapolis). Every arm counted, total authority. (`asia/vishvarupa_mia`) |
+| s13 | Giovanni di Paolo, Creation of the World, 1445. Rings of colour, a hand from the sky. (`heavenhell/dipaolo_creation_rings`) |
+| s14 | Philippe Druillet (look only). Impossible scale, burning gold, ink everywhere. (`modern_ref/druillet_star_crossing`) |
+| s15 | Kay Sage, The Three Cities (look only). Stillness, cloth, long shadows. (`modern_ref/sage_three_cities`) |
+| s16 | Hiroshi Sugimoto, Mathematical Form 0006 (look only). One light on one perfect surface. (`modern_ref/sugimoto_0006_kuen`) |
+| s17 | Yuri Norstein, Tale of Tales (look only). Warm emptiness, tenderness. (`modern_ref/norstein_bull_skipping`) |
+| s18 | Lieven van Lathem, Saint Michael page, about 1470. A border so alive it nearly wins over the picture. (`heavenhell/getty_lathem_michael`) |
+| s19 | Pieter Claesz again: the same table as scene 01, later that night. (`landscapes/claesz_book_skull`) |
+
 ---
 ## ACT 1
 

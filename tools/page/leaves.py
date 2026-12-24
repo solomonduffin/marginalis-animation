@@ -161,6 +161,7 @@ strip('green2','J',1/.65,0,2400,[(395,585),(400,700),(405,800),(410,900)],24)
 def tile(name,raw,a,b):
     r=np.asarray(Image.open(O+f'raw_{raw}.png')).astype(np.float32)[a:b]; al=r[...,3:]/255; al=np.stack([cv2.GaussianBlur(al[...,0],(3,1),0)],-1)
     r=np.concatenate([r[...,:3],r[...,3:]],-1); m=np.zeros((len(r),64),np.float32); m[:,5:59]=1; m=cv2.GaussianBlur(m,(5,5),0); r[...,3]*=m; Image.fromarray(r.clip(0,255).astype(np.uint8)).save(O+f'stem_{name}.png'); os.remove(O+f'raw_{raw}.png') if raw!='green' else None
+bar=None
 tile('green','green',400,850); tile('blue','blue',0,240); os.remove(O+'raw_green2.png')
 # ivy stems are painted exactly as on the page: ink edge, flat body, one white hair line, a little uneven
 def paint(name,body,seed):
@@ -172,3 +173,7 @@ def ink(name,body,seed):
     rg=np.random.default_rng(seed); L=1024; w=32; y,x=np.mgrid[0:L,0:w].astype(np.float32); wob=lambda s,a:(cv2.GaussianBlur(rg.normal(size=(L,1)).astype(np.float32),(0,0),sigmaX=1,sigmaY=s)*s**.5*1.9*a); e=np.abs(x-15.5-wob(20,.8))-(9.5+wob(12,1.6)); n=cv2.GaussianBlur(rg.normal(size=(L,w)).astype(np.float32),(0,0),2)*7
     Image.fromarray(np.dstack([np.array(body)*(1+.14*n[...,None]),np.clip(.5-e/3,0,1)*(235+16*n)]).clip(0,255).astype(np.uint8)).save(O+f'stem_{name}.png')
 ink('ink',(38,32,30.),3); ink('gold',(196,146,40.),4)
+# the frame bar: gold, black, blue, white line, black  (straight piece of the James frame, right-hand side of the foot)
+def bar():
+    a=src['J'][4270:4410,1350:3300].astype(np.float32); Image.fromarray(a.astype(np.uint8)).save('out/frames/_page/bar_raw.jpg',quality=95)
+bar()

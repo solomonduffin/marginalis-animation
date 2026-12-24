@@ -17,6 +17,13 @@ def lama(rgb,m,tag):
     o=np.asarray(Image.open(f+'_io.png').convert('RGB')).astype(np.float32); a=cv2.GaussianBlur((k>.02).astype(np.float32),(0,0),1.5)[...,None]; out=rgb.copy(); out[y0:y1,x0:x1]=c*(1-a)+o*a; return out
 def paper(h,w,seed=1):
     r=np.random.RandomState(seed); n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),1.2)*9+cv2.resize(r.normal(0,1,(h//24+2,w//24+2)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*5; return np.clip(np.array([238,226,200],np.float32)+n[...,None]*np.array([1,1,1.1]),0,255).astype(np.float32)
+def smoothline(P,n=12):
+    P=[np.array(q,float) for q in P]
+    if len(P)<3: return np.array(P)
+    q=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]]; o=[]
+    for i in range(1,len(q)-2):
+        for k in range(n): t=k/n; a,b,c,d=q[i-1:i+3]; o.append(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t**3))
+    return np.array(o+[P[-1]])
 class Fig:
     def __init__(s,name,src=None,raw=None,add=(),sub=(),pad=70,out=1.,box=None):
         """raw: name of a mask in seg.F (default: name). box: display box to work in (default: mask bounds)"""
@@ -49,9 +56,11 @@ class Fig:
         m=cv2.GaussianBlur(s.m,(0,0),1.); s.mm=m; g=(cv2.GaussianBlur(m,(0,0),smooth*2)>.5).astype(np.uint8); g=np.maximum(g,(m>.5).astype(np.uint8)); d=cv2.distanceTransform(1-g,cv2.DIST_L2,5); d=cv2.GaussianBlur(d,(0,0),smooth); q=np.random.RandomState(seed); nz=cv2.resize(q.normal(0,1,(s.h//70+2,s.w//70+2)).astype(np.float32),(s.w,s.h),interpolation=cv2.INTER_CUBIC); s.A=np.maximum(np.clip(r*(1+.2*nz)-d+.5,0,1),m)
         if kind=='paper': pa=paper(s.h,s.w,seed); k=cv2.GaussianBlur(s.m,(0,0),.9)[...,None]; s.rgb=s.rgb*k+pa*(1-k)
         s.kind=kind; return s
-    def part(s,name,q=None,pivot=(0,0),parent=None,z=0,cap=0,over=None,fill=None,fillpoly=None,cut=None,mask=None,minus=None,grow=2,plate=None):
+    def inkline(s,rgb,ln,w=3.2,col=(44,30,22),al=.85):
+        z=np.zeros((s.h,s.w),np.uint8); P=np.array([s.L(p) for p in ln],np.float32); P=smoothline(P); cv2.polylines(z,[np.round(P*16).astype(np.int32)],False,255,max(1,int(round(w*s.K))),cv2.LINE_AA,shift=4); a=cv2.GaussianBlur(z.astype(np.float32)/255,(0,0),.9)*al; r=np.random.RandomState(3); g=cv2.GaussianBlur(r.normal(0,1,(s.h,s.w)).astype(np.float32),(0,0),2.); a=np.clip(a*(1-.12*np.clip(g/g.std(),-1,2)),0,1)[...,None]; return rgb*(1-a)+np.array(col,np.float32)*a
+    def part(s,name,q=None,pivot=(0,0),parent=None,z=0,cap=0,over=None,fill=None,fillpoly=None,cut=None,mask=None,minus=None,grow=2,plate=None,ink=None,inkw=3.2,inkc=(44,30,22)):
         """q polygon(s) (None = everything not claimed). mask: a SAM mask instead of/with q. over: extra polygons also kept. fill: polygon(s) to invent with lama (hidden area); plate: names whose pixels must be painted away there"""
-        s.P[name]=dict(q=q,pivot=pivot,parent=parent,z=z,cap=cap,over=over,fill=fill,mask=mask,minus=minus,grow=grow,plate=plate); return s
+        s.P[name]=dict(q=q,pivot=pivot,parent=parent,z=z,cap=cap,over=over,fill=fill,mask=mask,minus=minus,grow=grow,plate=plate,ink=ink,inkw=inkw,inkc=inkc); return s
     def bake(s):
         """work out each part's alpha and pixels"""
         s.al={}; s.px={}; U=np.zeros((s.h,s.w),np.float32)
@@ -62,8 +71,14 @@ class Fig:
             else: a=s.polys(p['q'])*s.A
             if p['minus'] is not None: a=a*(1-(p['minus'] if isinstance(p['minus'],np.ndarray) else s.polys(p['minus'])))
             s.al[n]=a; U=np.maximum(U,a)
+        rest=[n for n in s.P if n not in s.al]
+        for n in rest:
+            r=s.A*(1-U); b=(r>.3).astype(np.uint8); c,l,st,_=cv2.connectedComponentsWithStats(b); big=1+int(st[1:,4].argmax()); keepm=cv2.dilate((l==big).astype(np.uint8),el(2))
+            for i in range(1,c):
+                if i==big: continue
+                q=cv2.dilate((l==i).astype(np.uint8),el(5))>0; best=max(s.al,key=lambda k:float((s.al[k]*q).sum())); s.al[best]=np.maximum(s.al[best],s.A*q*(cv2.dilate((l==i).astype(np.uint8),el(1))>0)) if (s.al[best]*q).sum()>0 else s.al[best]
+            s.al[n]=r*keepm
         for n,p in s.P.items():
-            if n not in s.al: s.al[n]=s.A*(1-U)
             a=s.al[n]
             if p['over'] is not None: a=np.maximum(a,s.polys(p['over'])*s.A)
             if p['cap']: a=np.maximum(a,s.disc(p['pivot'],p['cap'])*s.A)
@@ -71,10 +86,13 @@ class Fig:
             if p['fill'] is not None:
                 f=s.polys(p['fill']); kill=np.clip(f*(1-(a>.9)),0,1)
                 if p['plate']: kill=np.maximum(kill,f*np.maximum.reduce([cv2.dilate(s.al[k],el(5)) if isinstance(k,str) else k for k in p['plate']]))
-                bg=s.rgb.copy(); src=(a>.5)&(kill<.02); ctx=cv2.dilate(kill,el(90))*(1-(kill>.02)); out=(a<.5)&(kill<.02)
+                bg=s.rgb.copy(); src=(a>.5)&(kill<.02)&(s.mm>.9); ctx=cv2.dilate(kill,el(90))*(1-(kill>.02)); out=(a<.5)&(kill<.02)
                 if out.any() and src.any():   # give lama only the part's own colours around the hole
                     q=np.where(out[...,None],0,bg*src[...,None]).astype(np.float32); w=src.astype(np.float32); B=cv2.GaussianBlur(q,(0,0),30); Wt=cv2.GaussianBlur(w,(0,0),30)[...,None]; mean=s.rgb[src].mean(0); bg=np.where(out[...,None],np.where(Wt>1e-3,B/np.maximum(Wt,1e-3),mean),bg)
                 rgb=lama(bg.astype(np.float32),kill,s.name+n); a=np.maximum(a,cv2.GaussianBlur(f,(0,0),1.))
+            for ln in (p['ink'] or []): rgb=s.inkline(rgb,ln,p['inkw'],p['inkc'])
+            b=(a>.35).astype(np.uint8); c,l,st,_=cv2.connectedComponentsWithStats(b)
+            if c>2: big=1+int(st[1:,4].argmax()); a=a*(cv2.dilate((l==big).astype(np.uint8),el(3))>0)
             s.al[n]=cv2.GaussianBlur(a,(0,0),.7); s.px[n]=rgb
         return s
     def save(s,foot,height=None,out=None,**meta):
