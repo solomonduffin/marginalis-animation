@@ -80,14 +80,14 @@ def figures(S,t,zs,fpos,lum=1.,blurry=-.5,only=None,gk=None,**fx):
             if t>=17: x,y,h=FEND[n]
             po,hd=G[n]; s=h/1000; hy=y-(1130-150)*s; q=S.project(x,hy,z); ff=S.project(FEND['e'][0],FEND['e'][1]-150,1400) if t>=18.75 and n!='e' else f0; l=hd if hd=='shut' else look(*q,*ff); toL=ff[0]<q[0]
             if po=='reach': po='reachL' if toL else 'reachR'
-            lean=0 if po=='still' else (-3 if toL else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,emit=1.5*lum,sharp=blurry,**fx)
+            lean=0 if po=='still' else (-3 if toL else 3)*(1 if po!='awe' else 0); j=(rnd(n,p,1)-.5)*.6*(po!='still'); kw=dict(z=z,emit=1.5*lum*(.42 if t>=17 and n=='e' else 1.),sharp=blurry,**fx)
             S.sprite(S.figs[k,po],x,y,scale=s,anchor=(.5,1350/1400),rot=lean+j,**kw)
             a=math.radians(lean); hx=x+sin(a)*1010*s; S.sprite(S.heads[k,l],hx,y-cos(a)*1010*s,scale=s*1.42,rot=lean*2.2+(9 if l.endswith('l') else -9 if l.endswith('r') else 0)*(l[0]=='d')+j*2,**kw)
     return g
 STEN=[(-690,-60,64,-250,0,-8),(-745,30,60,-250,1,12),(-700,120,56,-250,3,-4),(-760,200,62,-250,4,6),(-110,-176,46,1400,0,8)]
 def stencils(S,zs):
     for x,y,h,z,i,r in STEN:
-        if z in zs: S.sprite(S.sten[i],x,y,h=h*1.35,rot=r,z=z,blend='mul',emit=1.5)
+        if z in zs and not(z==1400 and S.T>=TF): S.sprite(S.sten[i],x,y,h=h*1.35,rot=r,z=z,blend='mul',emit=1.5)
 # ---- light in the air ----
 SHAFT='''uniform vec2 A,B; uniform float K; uniform float TT; uniform float W0,W1;
 vec4 image(vec2 p){ vec2 d=B-A; float L=length(d); d/=L; vec2 q=p-A; float u=dot(q,d)/L; float v=dot(q,vec2(-d.y,d.x)); float w=mix(W0,W1,u); float e=v/w; float s=exp(-e*e*1.6)*smoothstep(-.04,.10,u)*smoothstep(1.35,.35,u);
@@ -276,7 +276,7 @@ def scene_set(S,t,hold=None,blurry=None,fpos=None,only_back=False,cg=None):
     lit(S,'inner',px,py,kc*1.35,kg*.95,m0,z=1400,**k); stencils(S,(1400,)); figures(S,t,(1400,),fp,blurry=blurry)
     if not only_back: shaft(S,kc)
     wr=1. if only_back or t<9.2 else .75 if getattr(S,'floor',0) else ramp(t,9.2,10.6,1.,.34)      # once the ring is lit the right side sinks into the dark: no lit wall draws the shape of the finger
-    lit(S,'right',px,py,kc*1.45*(.4+.6*wr),kg*1.25*wr,m0,z=200,shadow=.95,shadow_blur=80,shadow_off=(-58,8),**k); 
+    lit(S,'right',px,py,kc*1.45*(.4+.6*wr),kg*1.25*wr,m0,z=200,shadow_col=(.004,.007,.008),shadow=.95,shadow_blur=80,shadow_off=(-58,8),**k); 
     if kc>.3: S.sprite(S.right_c,px,py,z=200,tint=(.62*kc,.80*kc,.78*kc),blend='add',mask=lamp(S,330,-60,210,z=200),**k)
     if t>9.2: S.sprite(S.right_a,px,py,z=200,tint=tuple(1.5*wr*kg*ramp(t,9.2,10.5)*g for g in GOLD),blend='add',mask=lamp(S,RC[0]+150,RC[1]+120,210,z=200),**k)
     return m0,m1,kc,kg
@@ -303,7 +303,7 @@ def stage(S,t,actor=True):
     if t>=18.7:      # inside the line the child has no colour left: the lamp goes out
         x_,y_=S.project(*RC); f_=(S.project(RC[0]+100,RC[1])[0]-x_)/100
         with S.group(keep=True) as gm: S.shader(INSIDE,dict(CC=(x_/540,-y_/540),RD=rr*f_/540))
-        a_=1-.42*smooth(prog(t,18.95,19.5)); g_=figures(S,t,(1400,),(RC[0],RC[1]-50),only='e',gk=dict(keep=True),blurry=0.,sat=0.,flat=.42,flatcol=(.80,.76,.68),tint=(.62*a_,.60*a_,.55*a_)); S.layer(g_,mask=gm['tex'])
+        a_=1-.42*smooth(prog(t,18.95,19.5)); g_=figures(S,t,(1400,),(RC[0],RC[1]-50),only='e',gk=dict(keep=True),lum=0.,blurry=0.,sat=0.,flat=.10,flatcol=(.62,.59,.52),tint=(1.66*a_,1.50*a_,1.22*a_)); S.layer(g_,mask=gm['tex'])
     if 8.5<=t<10.875: jx,jy,jr,op=drawing_compass(t); compass(S,jx,jy,CL,jr,t,op=op,tint=CT,contrast=1.25,emit=.10,shadow=.5)
     if True:
         st=fool_state(t)
@@ -312,7 +312,7 @@ def stage(S,t,actor=True):
         x,y,M,k=draw_fool(S,t,st)
         if 17<=t<18.4: visitor(S,t,x,y,k)
         if t>=17:      # his eyes are still rings of gold, however small he is
-            for ex in(145,458) if t>=19.25 else (): star(S,*S.fool.point(M,'eyes',ex,163),5.5,.75)
+            for ex in(145,458) if t>=19.25 else (): star(S,*S.fool.point(M,'eyes',ex,163),4.5,.22)
         if kg>.2 and t>6.4:      # gold on the side that faces the light
             mm=lamp(S,CJ[0]-20,CJ[1]-70,60) if t<9.5 else lamp(S,RC[0],RC[1]+20,RR*1.2,pw=1.)
             k2={a:b for a,b in k.items() if not a.startswith('shadow') and a!='rim'}; solid(S,mm,lambda:S.fool.draw(x,y,FH,tint=tuple((.30*min(kg,.7) if t<9.5 else .05)*g for g in GOLD),**k2))
@@ -328,7 +328,7 @@ def stage(S,t,actor=True):
     else:
         pr=max(0.,pen(t)); ring(S,*RC,rr,pr=pr if t<10.3 else 1.,k=keys(t,[(8.5,.75),(10.3,.8),(10.42,1.9),(11.0,1.05),(21,1.05)]),head=1. if 8.875<t<10.3 else 0,a0=a0,dr=-1.,px=None if t<17 else 2.6*S.cam[3]**.7)
         if 18.4<=t<19.1:      # its hands against the line
-            ks=ramp(t,18.45,18.6)*(1-ramp(t,18.95,19.1)); c_=rr*RR; star(S,RC[0]-c_*.985,RC[1]+c_*.17,17+5*sin(t*40),.9*ks)
+            ks=ramp(t,18.45,18.6)*(1-ramp(t,18.95,19.1)); c_=rr*RR; star(S,RC[0]-c_*.99,RC[1]+c_*.13,26+6*sin(t*40),1.5*ks)
     shaft(S,0)
     lit(S,'cap',318,478,kc*1.1,kg*.6,m1,z=-120,anchor=(.5,1),scale=.62,rot=104,shadow=.5)
     lit(S,'left',-1013.8,-653.3,kc*1.35,kg*.55,m1,z=-250,anchor=(0,0),scale=.66,shadow=.7,shadow_blur=40,shadow_off=(14,6)); stencils(S,(-250,))
@@ -352,7 +352,7 @@ def tight(t):
     """last shot: the ring he has worn since it was drawn is squeezed tight, he shoves it outward with his whole body, and it takes the child in"""
     if t<17: return 1.
     v=1-.055*sum(ramp(t,a,a+.07) for a in(18.,18.125,18.25,18.375))+.13*smooth(prog(t,18.5,18.875))      # four squeezes; he pushes; the line crawls to the child's hands
-    return v+.26*back_out(prog(t,18.875,19.09))-.17*smooth(prog(t,19.12,19.7))                          # it gives way, runs over the child, comes to rest
+    return v+.30*back_out(prog(t,18.875,19.09))-.21*smooth(prog(t,19.12,19.7))                          # it gives way, runs over the child, comes to rest
 FEND={'a':(-514,60,222),'b':(-446,130,296),'c':(-370,102,236),'e':(-239.5,47.6,222)}      # last shot: x, foot, height. The child is nearer; the flower stands clear of the ring, the child is taken whole
 def cam_wide(t):
     q=tw(t)+(.45*smooth(prog(t,5.4,6.5)) if t<T0 else 0)
@@ -464,7 +464,7 @@ def cpose(c):
     e=pick(p,[(13,'wide'),(13.375,'tight'),(13.5,'goldwide'),(14.0,'gold'),(15.0,'goldwide'),(16.125,'golddn1'),(16.25,'golddn2')]); b=pick(p,[(13,'up'),(13.375,'flat'),(13.5,'up'),(14.25,'up'),(15.0,'wild'),(15.75,'up'),(15.875,'sad')]); mo=pick(p,[(13,'o'),(13.5,'o'),(14.125,'smile'),(14.375,'laugh'),(15.0,'mad'),(15.75,'flat'),(15.875,'wobble')])
     cr=pick(p,[(13,(0,0,0)),(13.25,(3,-8,10)),(13.5,(7,-18,22)),(13.625,(12,-30,38)),(14.0,(-20,5,20)),(14.125,(-36,8,34)),(14.25,(-21,5,20)),(14.375,(-26,6,25)),(15.0,(-32,7,30)),(15.75,(-20,5,20)),(15.875,(-8,2,8)),(16.0,(-14,3,13)),(16.875,(-22,5,21))]); hd=pick(p,[(13,-6),(13.375,-2),(13.5,-8),(14.125,-2),(14.375,4),(14.5,2),(14.625,5),(14.75,3),(15.0,0),(15.625,4),(15.75,7),(15.875,9),(16.0,8),(16.875,3)])
     # both arms go up beside the head: left upper arm, left forearm, right arm, shoulders up or down, torso
-    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(24,30,-22,-40,-13)),(15.125,(20,24,-18,-26,-11)),(15.625,(12,12,-10,-20,-6)),(15.75,(-4,-4,4,10,0)),(15.875,(-50,68,-6,60,-9)),(16.0,(-47,70,-3,46,-8)),(16.5,(-46,66,-5,50,-9))])
+    q=pick(p,[(13,(-4,0,2,18,3)),(13.375,(-8,-4,6,32,4)),(13.5,(9,8,-12,-26,-7)),(13.625,(6,5,-8,-14,-5)),(14.0,(-1,2,-2,10,-1)),(14.125,(-3,0,1,18,1)),(14.25,(-4,-1,3,24,2)),(14.375,(8,6,-10,-30,4)),(14.5,(2,1,-2,10,-3)),(14.625,(9,7,-12,-34,5)),(14.75,(2,1,-2,12,-3)),(14.875,(12,8,-14,-40,2)),(15.0,(24,30,-16,16,-13)),(15.125,(20,24,-13,26,-11)),(15.625,(12,12,-8,14,-6)),(15.75,(-4,-4,4,10,0)),(15.875,(-50,68,-6,60,-9)),(16.0,(-47,70,-3,46,-8)),(16.5,(-46,66,-5,50,-9))])
     # mad: he hunches over it; afraid: he shrinks away from the violet thing, his open hand before him
     bo=pick(p,[(13,(0,0)),(14.125,(14,0)),(14.75,(6,0)),(15.0,(40,34)),(15.625,(24,20)),(15.75,(0,6)),(15.875,(-66,22)),(16.0,(-54,18)),(16.25,(-60,20))]); br=2.0*sin(p*2.2)*(0 if mad else 1 if p<15.75 else .4)
     j=1 if int(p*8)%2 else -1; d_={} if mad else dangle(p,.9 if p<15.75 else .35); d_.pop('tasB',0); fi=pick(p,[(13,0),(13.5,-9),(14.125,3),(14.375,-6),(14.5,3),(14.625,-7),(14.75,3),(15.0,-14),(15.75,0),(15.875,14),(16.0,9)])
@@ -505,7 +505,7 @@ def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
 def final(S,t):
     """cause and effect in one view: the child on the wall and him in the ring, near; then back to the picture scene 05 begins with"""
-    f=330/RR; v=smoother(prog(t,18.95,19.83)); w=smoother(prog(t,18.8,19.75)); cx=-285+30*smooth(prog(t,TF,18.6))
+    f=330/RR; v=smoother(prog(t,18.95,19.83)); w=smoother(prog(t,18.8,19.75)); cx=-292+24*smooth(prog(t,TF,18.6))
     S.camera(x=lerp(cx,RC[0],w),y=lerp(-127,RC[1]+40/f,w),z=1600*(1-1/f),zoom=lerp(1.40+.05*smooth(prog(t,TF,18.9)),1.,v)); stage(S,t)
 TB,TD,TF=12.75,13.875,17.5      # cuts: the floor, the face, the last wide
 SH=.875      # after the touch everything runs this much later than the numbers in the functions above say

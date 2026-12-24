@@ -203,7 +203,8 @@ def helped(S,k,p,W):
     if k=='rabbitA': q=dict(armR=pick(p,[(0,4),(.75,-8),(1.0,10)]),legL=pick(p,[(0,-6),(.75,16),(.875,26),(1.0,-20),(1.125,0)]),legR=pick(p,[(0,6),(.75,-10),(.875,-22),(1.0,14),(1.125,0)]),earL=pick(p,[(0,10),(.75,22),(1.0,-14),(1.125,-4)]),earR=pick(p,[(0,8),(.75,18),(1.0,-10),(1.125,0)]),head=pick(p,[(0,-8),(1.0,4)])); part,px,py='armR',235,45; ro=pick(p,[(0,0),(.75,7),(.875,12),(1.0,-9),(1.125,0)])
     elif k=='oni': q=dict(head=pick(p,[(0,-9),(1.5,6),(1.625,-4),(1.75,3)]),legL=pick(p,[(0,-8),(1.5,22),(1.625,-14),(1.75,8)]),legR=pick(p,[(0,8),(1.5,-18),(1.625,16),(1.75,-10)]),sleeve=pick(p,[(0,10),(1.5,-26),(1.625,-12)]),jaw=pick(p,[(0,4),(1.625,0)])); part,px,py='robe',87,238; ro=pick(p,[(0,-4),(1.5,10),(1.625,-7),(1.75,-3)])
     else: w=pick(p,[(0,-16),(2.25,34),(2.375,44)]); q=dict(wingL=w,wingR=-w,tipL=w*.6,tipR=-w*.6,head=pick(p,[(0,6),(2.25,-4)])); part,px,py='head',170,392; ro=pick(p,[(0,5),(2.125,-6),(2.25,0)])
-    P=S.cast.P[k]; fl=k=='rabbitA'; M=P.solve(0,0,h,q,flip=fl,rot=ro,jitter=0); a=P.point(M,part,px,py); o=dict(rabbitA=(16,16),oni=(4,4),halo=(4,-6))[k]; return HX+S.palm[0]-a[0]+o[0],HY+S.palm[1]-a[1]+o[1],ro,1.,q,fl
+    P=S.cast.P[k]; fl=k=='rabbitA'; M=P.solve(0,0,h,q,flip=fl,rot=ro,jitter=0); a=P.point(M,part,px,py); o=dict(rabbitA=(16,16),oni=(4,4),halo=(8,-44))[k]          # he carries the winged head ON his hand, he does not touch the face
+    return HX+S.palm[0]-a[0]+o[0],HY+S.palm[1]-a[1]+o[1],ro,1.,q,fl
 CP={k:(t0,xy) for k,t0,xy in CROWD}
 SIDE=dict(cat=70,oni=84,cock=-40,dog=62,rabbitB=-92,stocking=-14,worrier=88,laundry=-60,giant=84,sulker=4,green=66,halo=-76)
 def outpath(k,p):
@@ -467,9 +468,9 @@ def vines(S,V,k):
     from kit.page import _ribbons,_P
     g=k*V.G; red=900.; O=np.zeros(2)
     if g/V.G>.955:                                                       # the ring closes: the green end tapers and slips under the loop of the red thread
-        e=np.array(V.stem[-1]); u=clamp((k-.955)/.04); a=S.C.fwd(PRK[-1],S.cl); q=resample_([e+(26,1.5),e,e+(-14,-2),(484,1025),(468,1014)])[:max(3,int(40*u))]; _ribbons(S,PA+'stem_green.png',[(q,np.linspace(9.6,5.5,len(q))*1.45,.3)],1.,opacity=.92)
+        e=np.array(V.stem[-1]); u=clamp((k-.955)/.04); a=S.C.fwd(PRK[-1],S.cl); q=resample_([e+(26,1.5),e,e+(-14,-2),(484,1025),(468,1014)])[:max(3,int(40*u))]; _ribbons(S,PA+'stem_green.png',[(q,np.linspace(8.7,5.,len(q))*1.45,.3)],1.,opacity=.92)
     n=min(len(V.stem),int(min(g,red)/6)+1)
-    if n>2: P=V.stem[:n]; u=np.arange(n)*6./red; w=9.3*np.clip((1.-u)/.45,0,1)**.7*1.12*np.clip((g-np.arange(n)*6.)/40.,.3,1); _ribbons(S,_P(S)['soft'],[(P,w*1.9,0.)],1.,0,.30,(.16,.05,.05),off=(2.2,4.5)); _ribbons(S,PA+'silk.png',[(P,w*1.45,0.)],1.)
+    if n>2: P=V.stem[:n]; u=np.arange(n)*6./red; w=9.3*np.clip((1.-u)/.45,0,1)**.7*1.12*np.clip((g-np.arange(n)*6.)/40.,.3,1)*np.clip(.42+np.arange(n)*6./150.,0,1); _ribbons(S,_P(S)['soft'],[(P,w*1.9,0.)],1.,0,.30,(.16,.05,.05),off=(2.2,4.5)); _ribbons(S,PA+'silk.png',[(P,w*1.45,0.)],1.)
 def resample_(P):
     from kit.page import resample
     return resample(P,1.6)

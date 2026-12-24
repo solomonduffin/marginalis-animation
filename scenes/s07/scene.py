@@ -78,7 +78,7 @@ def slit(t): return keys(t,[(0,0),(.085,.85),(.55,.84),(1.2,1.)]),keys(t,[(0,90)
 def lit(x,t):
     """how much of the light of the gold line falls on a thing at x: the slit opens like a door, and there is work going on behind it"""
     d=keys(t,[(0,0),(.10,.004),(.55,.12),(1.8,1)]); g,r=slit(t); l=.92*g*math.exp(-(x/r)**2); b=max(d,l); w=1-d; return dict(tint=(b,b*(1-.10*w),b*(1-.34*w)))
-TS=18.56; TL=18.0+23/24                      # the streaks begin; the last frame
+TS=18.60; TL=18.0+23/24                      # the streaks begin; the last frame
 def far(S,t,cy):
     S.sprite(S.sky,0,-840,scale=1.,z=SZ)
     if cy>-2600:

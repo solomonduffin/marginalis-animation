@@ -17,6 +17,7 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - The see-through board at 9.25 to 9.83 s: every second 3D frame (361 to 379, odd) was only the mean of its neighbours. Those ten are rendered now (`out/frames3d/s19_r2`; the old ones lie in `s19_ghost`).
 - New closed hands (`kit.hands.fists`), put on once in margin.py; the fingers lie over the brush. Scene 18 must NOT call `fists` again on `S.mg.fool`: the size would shrink a second time.
 - The page: `s18dir()` in scene.py. While scene 18's code is newer than its video, the page comes from `out/versions/s18_r1_0522` (the code of its final of 05:07), so that it is exactly that last frame. When s18 has a new final, simply render s19 again: it takes the new page by itself.
+- Newest final: 05:45, page from the kept code of the s18 final of 05:07. To go back: `out/versions/s19_last0` (state of 01:25) and `s19_0533.mp4` in it.
 - The very end: the ember goes first (15.2), the snail last (about 15.5).
 
 ## Round 2: the last picture staged again

@@ -163,3 +163,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:39** README written (honest about the two small local models: SAM for cutting, LaMa for holes). s14 final 18 s watched: good. s17 hug: right.
 
 **05:42** s15 final 05:42 watched: superb.
+
+**05:43** s13 final 05:43 watched: finished.
+
+**05:45** s10 and s08 finals 05:44 watched: finished.
+
+**05:46** s07, s19, s11 finals 05:45-05:46 watched: finished.

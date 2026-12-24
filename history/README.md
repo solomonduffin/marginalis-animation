@@ -1662,6 +1662,54 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s15/0542_q15.jpg)
 
+**05:43  s13.** s13: final version 12
+
+[watch the clip](s13/0543_final.mp4)
+
+**05:43  s13.** Scene 13: the outstretched hand or the light
+
+![](s13/0543_q_s13.jpg)
+
+**05:43  s18.** The last page rebuilt as one design: one vine, one family of leaves, one creature to a curl
+
+![](s18/0543_s18_r2b_28.90.jpg)
+
+**05:43  s13.** The choice in one picture: he in his circle, her open hand, and the light
+
+![](s13/0543_n_17.9.jpg)
+
+**05:44  s10.** s10: final version 9
+
+[watch the clip](s10/0544_final.mp4)
+
+**05:44  s08.** s08: final version 8
+
+[watch the clip](s08/0544_final.mp4)
+
+**05:45  film.** Scene 10: tug-of-war over the music; scene 8: the king alone in his hall
+
+![](film/0545_q2e.jpg)
+
+**05:45  s19.** s19: final version 9
+
+[watch the clip](s19/0545_final.mp4)
+
+**05:45  s07.** s07: final version 9
+
+[watch the clip](s07/0545_final.mp4)
+
+**05:46  s11.** s11: final version 7
+
+[watch the clip](s11/0546_final.mp4)
+
+**05:46  film.** Scene 7: painted crimson, the hand lets go; scene 19 finished
+
+![](film/0546_q2f.jpg)
+
+**05:46  s11.** Scene 11: he commands, and the city closes its eyes
+
+![](s11/0546_q_s11.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

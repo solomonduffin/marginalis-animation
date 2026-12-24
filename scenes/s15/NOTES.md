@@ -7,6 +7,8 @@
 - The Marotte (2D, large) comes over the edge of the ball too late, looks up at him, and the folds take it.
 - On the crest he is larger, the page comes 20 percent nearer (11 to 16 s), and he has three thoughts: how high; what lies under him; what he has done.
 - He kneels earlier and holds the Compass over the land before it touches. The climb has even footholds.
+- New closed hands (`kit.hands.fists`); the points of the Compass touch the same places as before (measured).
+- Checked in the finished video: 432 frames, first frame identical, last frame the same picture, no jump between frames except the two cuts (5.0 and 7.75). Best still: 14.95; also 6.9 and 16.3.
 - The gold line is burnished leaf in a scored groove. His shadow bends over the folds. A little clear air behind him in the busiest shot (7.75 to 10.4).
 
 ## Files
@@ -82,6 +84,9 @@ A 0 to 5.0 (own camera, further back) | B 5.0 to 7.75 (closer shot) | C 7.75 to 
 - The first fold is exact across the sheet, but its running front stretches the paper a little for a tenth of a second.
 - Walkers are in the 3D frames: some pass right behind or in front of him (12.5, 14.0 to 14.7) and touch his outline; from 15.0 the cap covers some of them.
 - Nobody in the valley reacts to the folding; that would need new 3D frames.
+- 7.75 to 10.3: he is still small against a busy land; the clear air behind him helps but does not solve it. His shadow there falls in pieces, because it only lies on the facets the sun reaches, and it also lies over sheep and people.
+- 15.0: the 3D castle changes to the drawn one on the cap in one frame, under the last flash of the line. The cap is brighter than the land it comes from, and brings a tree that did not stand there.
+- From 11 to 16 s the 3D picture is enlarged by up to a fifth, so it is a little softer there than the figures.
 MOVED: 6.5 -> 6.25, he crouches and kneels (the touch stays at 6.75)
 MOVED: 15.75 -> 15.0, the last scrap tears loose
 MOVED: 17.7 -> 17.5, he is out of the picture

@@ -102,3 +102,10 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - In-between poses added at 11.375 (Compass going up) and 16.75 (drawn in before both fists close).
 - `build/collar.py`: an embroidered yoke over the foot of every neck in the near ring.
 - The rose stays out of the top edge from 11 to 17 s.
+- All twelve near angels have the wide sleeves; where two hands meet each stops a little short, so both are seen and they hold. The Compass goes up over the right side (11.375-11.75) and no longer lies across the crown.
+- Final of 24 Dec 05:43: 528 frames, 22.0 s. First frame identical pixel for pixel; the sun in the last frame is the same within the paper grain. Only what stands round the sun in the last frame differs (sleeves, yokes, hands).
+- Still weak: the little angel has one drawn face, so she acts with head, lean and hand; from 18.5 to 19.4 he passes in front of the dim inner rose; the lower left is empty blue on purpose (the place he leaves).
+
+MOVED: 19.9 -> 17.5, the light is first seen (rays 17.4, disc from 17.6, whole from 17.8); from there on it stays in the picture
+MOVED: 18.2 -> 21.4, he does not leave the picture any more; from 18.2 he is small beside the light and still climbing
+MOVED: 18.5 -> 18.25, she has raised her face after him

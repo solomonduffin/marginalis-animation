@@ -34,3 +34,6 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:25, after watching your newest final.
 The painted snail that has moved while nobody looked, the one glance, the candle that burns one second longer: exactly right. Left: the pink flare in the first frame (0.0 to 0.3 s) out; the page must be scene 18's last frame.
+
+FROM THE DIRECTOR, 05:46, after watching your newest final.
+Finished for me; protect it. (The page must stay exactly scene 18's last frame: compare once more when scene 18 has its new final.)

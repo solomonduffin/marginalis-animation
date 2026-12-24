@@ -259,7 +259,7 @@ def frame(S,t):
     for im,x,y,w,d,f,r in(('cloud1',-820,392,900,-1,False,-3),('cloud2',-905,120,560,-1,True,4),('cloud1',838,412,900,1,True,3),('cloud2',930,170,600,1,False,-4),('cloud0',-880,-505,900,-1,False,2),('cloud2',900,-500,720,1,True,0)):
         S.sprite(getattr(S,'p_'+im),x+d*(980*u+.7*n),y+(120 if y>0 else -160)*u,w=w,flip=f,rot=r,**fx)
 def fool(S,t):
-    f=dict(fool_state(t)); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
+    f=dict(fool_state(t)); f['hide']=tuple(f.get('hide',()))+(('shinL','shinR') if 3.05<=t<6.97 else ()); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
     if 3.0<t<CUT: ground(S,x,max(y,440 if t>6.97 else y)+2,190,20,.42 if y>300 else .2)
     if t>=CUT: ground(S,x,y+2,130,18,.5)
     if t>=7.49 and t<CUT:        # one shadow under each shoe
@@ -267,7 +267,7 @@ def fool(S,t):
     k9={}
     if t<CR:            # his own colours, middle tones a breath darker; a thin ink edge parts him from disc, sky and cloud
         gd=0. if t<GOLD[0][0] else pick(step(t),GOLD); k9=dict(bright=.96,contrast=1.04,edge=.9,**(dict(gild=gd) if gd else {}))
-        nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.1/cam(t)[2]**.5; dk=t<2.6
+        nc={**f,'hide':tuple(f.get('hide',()))+('h_compass',)}; e=2.1/cam(t)[2]**.5; dk=t<2.2
         for i in range(10): a=i*pi/5; who.draw(x+e*cos(a),y+e*sin(a),520,t=t,**nc,seed=4,flat=1.,flatcol=(.10,.06,.045),shadow=(.62 if dk else .42) if i==2 else 0.,shadow_blur=13 if dk else 9,shadow_off=(17,20) if dk else (5,8),edge=0.)
         return who.draw(x,y,520,t=t,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx={**(eyefx(f['face']) or {}),**({'head':dict(gild=.55*gd),'eyes':dict(gild=0.,emit=.5),'brows':dict(gild=0.),'mouth':dict(gild=0.)} if gd else {})} or None,**k9)
     return who.draw(x,y,520,t=t,**f,**kw)
@@ -328,21 +328,21 @@ def eaters(S,t,front):
         if 5.5<=p: n=int(round((p-5.5)*8)); X=-430-[470,350,230,120,40,0][min(n,5)]; dy=-12 if n<5 and n%2 else 0; ground(S,X+10,506,230,20); S.sprite(S.c_bender,X,510+dy,h=262,anchor=(.5,1),rot=[-7,3,-7,3,-5][n] if n<5 else 2.5*(1 if int(p*4)%2 else -1),**SH)
         if 5.625<=p: n=int(round((p-5.625)*8)); X=520+[440,340,240,140,60,0][min(n,5)]; dy=-10 if n<5 and n%2 else 0; ground(S,X-15,506,180,20); S.sprite(S.c_pair,X,512+dy,h=400,anchor=(.5,1),rot=[3,-2,3,-2,2][n] if n<5 else 1.2*(1 if int(p*3)%2 else -1),**SH)
 # ---- miracle 3: the house puts its hat on ----
-def footing(S,p):
+def footing(S,p,E=None,X0=549.,X1=1004.,at=None,n=64,key='footing',big=1.):
     """stones of a footing and grass along the lower edge: the house stands in the earth, and the edge is no longer a hull"""
-    import skia; r=np.random.RandomState(9); E=[(96,640),(112,650),(330,746),(545,818),(770,828),(985,800),(1000,790)]; pt=lambda u:(float(np.interp(u,[a for a,_ in E],[b for _,b in E])))
+    import skia; r=np.random.RandomState(9); E=E or [(96,640),(112,650),(330,746),(545,818),(770,828),(985,800),(1000,790)]; pt=lambda u:(float(np.interp(u,[a for a,_ in E],[b for _,b in E])))
     def f(c):
         P=lambda col,w=0:skia.Paint(AntiAlias=True,Color=skia.Color(*col),Style=skia.Paint.kStroke_Style if w else skia.Paint.kFill_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap)
         def blob(x,y,a,b,col):
             q=skia.Path(); n=9; z=[(x+a*math.cos(k*2*pi/n)*r.uniform(.86,1.1),y+b*math.sin(k*2*pi/n)*r.uniform(.86,1.1)) for k in range(n)]; q.moveTo((z[-1][0]+z[0][0])/2,(z[-1][1]+z[0][1])/2)
             for k in range(n): m=z[(k+1)%n]; q.quadTo(*z[k],(z[k][0]+m[0])/2,(z[k][1]+m[1])/2)
             q.close(); c.drawPath(q,P(col)); c.save(); c.clipPath(q,True); c.drawCircle(x+a*.35,y+b*.75,a*.95,P((60,38,22,70))); [c.drawLine(x+a*(.1+.25*k),y+b*.9,x+a*(.35+.25*k),y+b*.1,P((52,34,22,130),1.1)) for k in range(3)]; c.restore(); c.drawPath(q,P((44,28,18,235),2.2))
-        u=92.
-        while u<1004: a=r.uniform(13,25); u+=a*.92; g=r.uniform(-14,14); blob((u-549)*HS,(pt(u)+2-800)*HS+r.uniform(-2,3),a*HS*1.05,r.uniform(9,14)*HS*1.15,(int(168+g),int(140+g),int(98+g*.7),255)); u+=a*.72
-        for k in range(64):
-            u=r.uniform(90,1004); x,y=(u-549)*HS,(pt(u)+14-800)*HS
+        u=E[0][0]-4.
+        while u<X1: a=r.uniform(13,25)*big; u+=a*.92; g=r.uniform(-14,14); blob((u-X0)*HS,(pt(u)+2-800)*HS+r.uniform(-2,3),a*HS*1.05,r.uniform(9,14)*HS*1.15*big,(int(168+g),int(140+g),int(98+g*.7),255)); u+=a*.72
+        for k in range(n):
+            u=r.uniform(E[0][0],X1); x,y=(u-X0)*HS,(pt(u)+14-800)*HS
             for j in range(r.randint(3,6)): h=r.uniform(9,22); d=r.uniform(-9,9); q=skia.Path(); q.moveTo(x+j*2.2,y+3); q.quadTo(x+j*2.2+d*.2,y-h*.6,x+j*2.2+d,y-h); c.drawPath(q,P((70,78,30,235) if r.rand()<.6 else (120,104,44,235),1.9))
-    S.draw2d(f,x=HX,y=HY,w=760,h=260,key='footing')
+    S.draw2d(f,x=(at or (HX,HY))[0],y=(at or (HX,HY))[1],w=760,h=260,key=key)
 def housem(cx,by,s,sx,sy,rot,pad=0): return mat(cx,by,rot,s*sx,s*sy,549+pad,800+pad)
 def hshadow(S,p):
     """the sun stands behind it on the left: the house throws a real shadow to the right and towards us"""
@@ -459,7 +459,7 @@ def draw(S,t):
         folk(S,t,(0,400)); rain(S,t,False)
         if t<2.99: tub(S); ground(S,0,LID+2,130 if step(t)>2.4 else 60,14,.42*clamp((t-1.7)/.7)); M=fool(S,t)
         else: M=fool(S,t) if t<6.97 else None; tub(S)
-        burst(S,LX,LY-34,104,t,POP2); bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
+        footing(S,t,E=[(-148,694),(-28,756),(76,790),(112,790),(144,756)],X0=0.,X1=140.,at=(0,GY-8),n=22,key='tubfoot',big=.8) if t<7.4 else None; burst(S,LX,LY-34,104,t,POP2); bread(S,t); folk(S,t,(400,999)); bonk(S,t); eaters(S,t,True); rain(S,t,True); builders(S,th)
         M9=fool(S,t) if t>=6.97 else None; M=M or M9; spoke(S,t+SH3,HX,HY-430,262,8.06,8.55,0,M9)
     else:
         folk(S,w,(0,400)); rain(S,w,False); tub(S); frame(S,t); M=fool(S,t); folk(S,w,(400,999)); rain(S,w,True); kneelers(S,w); marotte(S,t); bearers(S,t); crown(S,t,M); marotte_big(S,t)

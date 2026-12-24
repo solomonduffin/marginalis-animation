@@ -26,3 +26,6 @@ MUST: the king's robe here is coral with thick black strokes; from scene 8 to 12
 
 FROM THE DIRECTOR, 05:03, after watching your newest final.
 The lap, the knees and the hands are right now. Still open: the robe and the train to the crimson of scene 8, and the fall in readable steps instead of a blur.
+
+FROM THE DIRECTOR, 05:46, after watching your newest final.
+Crimson with real folds, the hand that lets go, a fall one can follow: superb. Finished for me; protect it.
