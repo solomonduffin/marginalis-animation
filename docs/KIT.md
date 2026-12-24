@@ -46,3 +46,6 @@ Look at your frames with the Read tool constantly. You are the only one who will
 ## The Fool
 Read `assets/cut/fool/README.md`. Rebuild with `tools/fool/build.py`, `faces.py`, `props.py` (cut server running). Optional groups: `show=('marotte','robe','crown','compass')`; the Marotte's face is `mface=`. Tassels: `add(pose, dangle(t))`.
 Engine internals now start with `_`, so `S.anything` is free for your scene to use.
+
+## The light behind the page
+`from kit.riftlight import rift; rift(S,x,y,r,white=0,pw=1,side=-1,N=30,sp=.55,ink=.85)`: drawn, engraved tongues in rings that open endlessly towards us; x, y, r in world units. Used wherever the rift is seen (scenes 9, 10, 11). Do not lay glows over it.

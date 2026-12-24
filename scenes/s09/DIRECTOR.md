@@ -6,3 +6,6 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 
 FROM THE DIRECTOR, 23:33, after watching your newest final.
 The new cape, the wheels, the planted Compass, the torn page: one of the three best scenes of the film. It now goes to the blind critics. Known small things: before the flaps lift (17.1 to 18.3 s) the bright rips read as lightning: show dark torn paper thickness along them from the first frame. Behind the battlements at the back of the tower there is a gap through which the wheels show: close it with dark wall (scenes/s09/tower_card.py shows how). The letters XY on a paper tab and single letters on the wheels: cover them, numbers may stay.
+
+FROM THE DIRECTOR, 23:38, newest section.
+The light behind the page is now DRAWN: kit/riftlight.py (`rift(S,x,y,r,white,pw,side)`), an endless funnel of engraved tongues; scene 10 uses it (stills out/frames/t_rift_1.50.png and t_rift_11.00.png). A blind critic called the old blurred rays "stock tie-dye". MUST: use the same light behind your tear, so that the join from 9 to 10 is one thing. Your SKY shader in tear.py: replace its picture by the source of kit/riftlight.py (SRC; map q and r to your camera and centre) and keep your flood to white and your iris light on the paper. What breaks through should be a wonder: hold the open hole at least 1.5 s before the white.

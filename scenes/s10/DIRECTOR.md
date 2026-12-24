@@ -8,3 +8,11 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 5. The first shadows in the light are milky lilac with overlapping transparent shapes. Make ONE flat dark silhouette group with one density that sharpens as it comes nearer, and keep the deep magenta, violet and cyan of the end of s09 at the rim; only the centre is white.
 6. The Marotte against the stream: one clear shot of about 1 s, large, pushed aside, hopping on.
 7. The shell at the end must never stop: it slides at one steady speed through the cut into s11.
+
+FROM THE DIRECTOR, 23:38, newest section.
+Read scenes/s10/CRITIC.md first. I have already solved its worst point: the light behind the page is now DRAWN: kit/riftlight.py, an endless funnel of engraved tongues, crisp, smooth at 24 fps. world.rift() already uses it (stills: out/frames/t_rift_1.50.png, t_rift_8.00.png). Your work:
+a. MUST. Tune it into every shot: the glow layers laid over it (POUR, the white veil, wash on the figures) must not fog it again; keep the white heart small enough that the engraved rings are seen well inside; the lilac light edge on every cut-out goes away, except a thin one on figures that stand directly before the hole.
+b. MUST. The snarling fox at 9.25 to 12.9 s wears a bishop's mitre and carries a crozier: take both away or use another animal. No clergy as beasts, no religion as a joke.
+c. MUST. The dark shapes that come out of the light (0.4 to 4.8 s) are blurred black shadows: make them sharp cut paper with a thin light edge and visible inner lines, growing out of the white.
+d. The blind critic's other points, worst first, as far as time allows. The angels and drolleries quarrel over the scroll of music: that must read at a glance (who pulls, who sings, who is hit).
+e. Length stays 18.0 s; first picture (white) and last picture (the two flat halves) stay.

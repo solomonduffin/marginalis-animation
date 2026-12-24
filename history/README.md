@@ -1091,3 +1091,9 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **22:42  s19.** s19: final version 3
 
 [watch the clip](s19/2242_final.mp4)
+
+## 2026-12-23 23:00
+
+**23:37  s10.** The light behind the page, before and after: now drawn as engraved tongues
+
+![](s10/2337_t_rift_1.50.jpg)

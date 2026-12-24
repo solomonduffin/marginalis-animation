@@ -9,3 +9,6 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 6. The Marotte: one clear second near the barrel in open space, looking up at him, ignored. Now it is lost at the left edge.
 7. The sun face is the largest thing here and the softest. Use a sharper painted or engraved sun, with a leaf-gold ring like the throne in s07. Less speckle in the sky.
 8. At 11.2 s he teleports from the house to the barrel: put the cut on the flash of a compass ring.
+
+FROM THE DIRECTOR, 23:38, newest section.
+Strangers understood the crowd, the bread and the wish. Still not on screen: (4b) the crown slipping over his eyes and being pushed back, big in the frame; (6b) the Marotte looking up at him, ignored: he once looked at it, now he does not. Also the pale halos (aged edge in single sprites, edge=.85). The house and the ground at 7.5 to 9.8 s are softer and flatter than the people: sharper ground, a real shadow under the house. The sun with the red face behind him is wonderful: at 15 s his head should be exactly in its centre, because this is the first time he wears it like a halo.

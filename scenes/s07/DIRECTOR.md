@@ -2,3 +2,10 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 1. MUST, the worst fault in the film. The fall plays twice: you dissolve to red-brown streaks at 18.6 to 18.95 s, then s08 jumps back to blue and dissolves again. YOU do the only dissolve: your last frame is the full red-brown streaks with the Marotte at a given angle. Save it as out/handover/s07_last.png. s08 will start from exactly there.
 2. The climb has one even speed. Slow for half a second at the treadwheel, then faster than before. Same total, 19 s.
 3. Over the red robe a blue sleeve and a round disc lie on top of the cloth, though the robe has its own empty sleeves. Put the arms through or behind the robe.
+
+FROM THE DIRECTOR, 23:38, newest section.
+The rise through the tower is one of the best things in the film. What a stranger may still miss:
+a. The king above the clouds: the Fool gives the Marotte away without looking (14.5 to 16.9 s). Let the Marotte's face change in three poses: laughing, puzzled, horrified, big enough to read (at least 180 px of face), before the hand opens. He never looks down.
+b. The masons carrying stones at 7.25 and 8.5 s are one drawing eight times in the same pose: different walk phases, two or three different hats and loads, one of them looks up at the gold.
+c. The cut paper has pale halos: the aged edge comes by itself in puppets; add edge=.85 to single sprites (not to clouds and landscape).
+d. The first second: the slit of light opens onto the building site. Something must be moving on it from the first visible frame.

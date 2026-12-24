@@ -101,3 +101,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **22:55** Usage limit reached. All agents stopped, complete film built (6:23.5, 1080p, all scenes full renders, temporary sound). What is unfinished and how to go on: docs/STATE.md.
 
 **23:32** Work resumed. Hour 4.85 of 10, 5.15 h left. Complete film exists (22:55). Plan: direction and gauntlet for all scenes, weakest first; whole-film critics now; sound from about 02:30; no new scenes after 01:40; last hour from 03:40.
+
+**23:34** Started: direction + gauntlet for 12 scenes (15 16 12 04 | 13 14 17 11 | 02 06 08 18) and three fresh critics on the whole film (watch2, 6:23). Next wave: 03 05 07 09 10 01 19.
+
+**23:36** New shared rift light (kit/riftlight.py): an endless funnel of engraved tongues instead of the blurred rays the blind critic called tie-dye

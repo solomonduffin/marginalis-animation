@@ -385,3 +385,27 @@
 {"at": "22:40:41", "label": "blender s01 s19", "wait": 115.7, "run": 115.9}
 {"at": "22:42:24", "label": "blender s01 s19", "wait": 115.3, "run": 103.5}
 {"at": "22:42:24", "label": "blender s01 s19", "wait": 102.8, "run": 0.0}
+{"at": "23:35:36", "label": "s11_d2 frames", "wait": 0.0, "run": 5.6, "setup": 3.2}
+{"at": "23:35:47", "label": "s02_d2a frames", "wait": 0.0, "run": 6.6, "setup": 3.5}
+{"at": "23:35:56", "label": "s12 frames", "wait": 6.1, "run": 8.4, "setup": 7.2}
+{"at": "23:36:01", "label": "s04 frames", "wait": 5.6, "run": 5.3, "setup": 4.5}
+{"at": "23:36:03", "label": "s13_d0 frames", "wait": 9.1, "run": 1.9, "setup": 0.9}
+{"at": "23:36:14", "label": "s06 frames", "wait": 10.8, "run": 11.0, "setup": 1.5}
+{"at": "23:36:21", "label": "s02_d2a frames", "wait": 6.7, "run": 6.6, "setup": 3.5}
+{"at": "23:36:30", "label": "t_rift frames", "wait": 5.0, "run": 9.6, "setup": 6.7}
+{"at": "23:36:48", "label": "s12 frames", "wait": 22.5, "run": 17.8, "setup": 4.6}
+{"at": "23:36:52", "label": "s13_d0 frames", "wait": 38.3, "run": 3.6, "setup": 0.7}
+{"at": "23:36:57", "label": "t_rift frames", "wait": 1.8, "run": 5.5, "setup": 3.2}
+{"at": "23:37:03", "label": "s02_d2a frames", "wait": 34.1, "run": 5.8, "setup": 3.2}
+{"at": "23:37:08", "label": "s11_k frames", "wait": 23.5, "run": 4.4, "setup": 2.5}
+{"at": "23:37:11", "label": "s04_u frames", "wait": 6.7, "run": 3.1, "setup": 2.2}
+{"at": "23:37:15", "label": "s13_d0 frames", "wait": 9.0, "run": 3.9, "setup": 0.7}
+{"at": "23:37:27", "label": "s06_w frames", "wait": 5.8, "run": 11.8, "setup": 1.5}
+{"at": "23:37:30", "label": "s13_d0 frames", "wait": 8.9, "run": 2.7, "setup": 0.6}
+{"at": "23:37:41", "label": "s11_r frames", "wait": 0.0, "run": 3.6, "setup": 2.0}
+{"at": "23:37:41", "label": "t_rift_alone frames", "wait": 1.2, "run": 0.5, "setup": 0.0}
+{"at": "23:37:49", "label": "s11_e frames", "wait": 0.0, "run": 4.8, "setup": 2.1}
+{"at": "23:37:54", "label": "t_rift frames", "wait": 0.0, "run": 4.8, "setup": 3.1}
+{"at": "23:37:57", "label": "t_rift_alone frames", "wait": 0.0, "run": 0.5, "setup": 0.0}
+{"at": "23:38:16", "label": "s12 frames", "wait": 0.0, "run": 5.4, "setup": 4.6}
+{"at": "23:38:25", "label": "s12 frames", "wait": 0.0, "run": 5.8, "setup": 5.0}

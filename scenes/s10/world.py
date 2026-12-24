@@ -18,10 +18,10 @@ vec4 image(vec2 p){ vec2 q=(vec2(p.x*540.,-p.y*540.)-c)/r; float d=length(q); fl
  float k=smoothstep(.06,.55,d); o=mix(o,o*vec3(.60,.50,.90),ln*.42*k); o+=vec3(.95,.92,1.05)*smoothstep(.72,1.,m)*.26*k;
  float fan=pow(.5+.5*sin(a*46.+f1*7.+t*.25),4.)*.6+pow(.5+.5*sin(a*97.-f2*6.-t*.4),6.)*.5; o+=W*fan*.20*smoothstep(1.7,.2,d);
  o=mix(o*pw,vec3(.930,.890,1.),white); return vec4(o,1.); }'''
-def rift(S,x,y,r,white=0.,pw=1.08,side=-1.):
-    a=S.project(x,y); b=S.project(x+r,y); R=math.hypot(b[0]-a[0],b[1]-a[1])
-    if getattr(S,'cpu',0): S.fill((.80,.72,.98)); return
-    S.shader(RIFT,dict(c=(a[0],a[1]),r=R,white=white,pw=pw,side=side))
+def rift(S,x,y,r,white=0.,pw=1.,side=-1.):
+    """the drawn light of kit/riftlight.py (the old blurred one, RIFT above, is no longer used)"""
+    from kit.riftlight import rift as drawn
+    drawn(S,x,y,r,white,min(pw,1.),side)
 LIT='''
 uniform sampler2D g; uniform vec2 L; uniform vec3 amb; uniform float rw,wash,rim,dark,hem;
 float A(vec2 v){ return texture(g,v).a; }
