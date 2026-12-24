@@ -6,15 +6,15 @@ from base import *
 from land import *
 from beast import *
 # ---------------------------------------------------------------- the clock (seconds; everything on eighths)
-LOOK,LANDS,FILE,TREE,ROLL=1.75,2.375,4.25,6.25,7.625
+LOOK,LANDS,FILE,TREE,ROLL=1.75,2.375,4.25,6.375,7.625
 FACE,PROC,TIP,SLIP=9.5,11.875,12.5,12.875
 SNAP,CROWN,HIM,DUR=13.75,14.5,15.75,19.0
 import beast; beast.CLOCK.update(LAND=LANDS,OPEN=2.75,SNAP=SNAP,CHEW=14.0,SPIT=CROWN,DARK=FACE+1.625,END=DUR,ROLL=ROLL,HATS=FACE)
 def setup(S):
     setup_base(S); setup_land(S)
 # ---------------------------------------------------------------- the people of the ruled land
-LINE=[('vil_pointer',-235),('vil_pilgrim',-345),('vil_rosegown',-455),('vil_yellow',-675),('vil_orange',-785),('vil_green',-895)]; T0=FILE+.25
-HATT=[T0+(-235-x)/440. for _,x in LINE]                # when the basket devil comes to each of them: one step, one hat
+LINE=[('vil_pointer',-205),('vil_pilgrim',-315),('vil_rosegown',-425),('vil_orange',-755),('vil_green',-865)]; T0=FILE+.25
+HATT=[T0+(-205-x)/440. for _,x in LINE]                # when the basket devil comes to each of them: one step, one hat
 def people(S,t,p):
     """they stand in line in their red hats; the mouth lands and they jump; the hats are taken: they have their own hair again"""
     y=300.; h=240.; up=p>=LOOK; j=pick(p,[(0,0),(LANDS,-54),(LANDS+.125,-70),(LANDS+.25,-16),(LANDS+.375,0)])
@@ -32,8 +32,8 @@ def coming(S,t):
     u=clamp((t-LANDS+.5)/.5)
     if 0<u and t<LANDS: S.points([(MX-250,GY-30)],[(1900*u,330*u)],(.01,.0,.03,.75*u))
 # ---------------------------------------------------------------- the devils, in single file, in step
-GX=-500.                                               # the green one is the last; he stops at the tree
-def file_x(i,p): return -130.-440*(p-T0)+(0,250,420)[i]
+GX=-530.                                               # the green one is the last; he stops at the tree
+def file_x(i,p): return -100.-440*(p-T0)+(0,250,420)[i]
 def step2(p): return int(math.floor((p-FILE)*4+1e-6))%2
 def member(S,i,p):
     """a function that draws him, and where he stands"""
@@ -57,7 +57,7 @@ def file_out(S,t,p):
         if q and q[0]<=-90: foot(S,q[0],q[1],130); figs(S,t,q[2],off=(16,18),drop=.5,edge=1.2,own=1.,amb=1.18)
 # ---- (1) the tree, like a carrot
 #      u     tree up  turn of tree  lean of the devil  face
-TP=[(0,0,0,0,'effort'),(.125,-8,-2,8,'effort'),(.25,-3,0,2,'effort'),(.375,-60,-3,12,'effort'),(.5,-168,4,15,'happy')]; OUT,THROW=.375,.875
+TP=[(0,0,0,0,'effort'),(.125,-8,-2,8,'effort'),(.25,-60,-3,12,'effort'),(.375,-168,4,15,'happy')]; OUT,THROW=.25,.75
 def tree(S,t,p):
     """he takes hold | tugs | out it comes, with a root | holds it up | over the shoulder"""
     u=p-TREE; T_=[q for q in TP if u>=q[0]-1e-6][-1]; up,tr,ln,fc=T_[1:] if u>=0 else (0,0,0,'happy'); h=398.; y=474.; arms=pick(u,[(0,8),(OUT,-8),(OUT+.125,-14),(THROW,-34),(THROW+.125,-46)]); fly=u>=THROW+.125
@@ -203,7 +203,7 @@ def wide(S,t):
     def inside():
         if FILE<=p<TREE: figs(S,t,lambda:file_in(S,p),drop=0,edge=1.1,inmouth=True,own=.7)
         if fly and spot[0]>-60: figs(S,t,lambda:tr_(*spot),drop=0,edge=1.,inmouth=True)
-        if SLIP+.375<=p<PROC+9: figs(S,t,lambda:king_in(S,p),drop=0,edge=1.,gold=1.,inmouth=True)
+        if SLIP+.375<=p<PROC+9: figs(S,t,lambda:king_in(S,p),drop=.85,off=(0,3),edge=1.,gold=1.25)
     if p>=LANDS-.375: mouth(S,t,p,inside)
     if t<TREE: standing_tree(S,t)
     if FILE<=p<ROLL: file_out(S,t,p)

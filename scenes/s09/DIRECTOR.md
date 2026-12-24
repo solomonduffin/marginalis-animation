@@ -15,3 +15,6 @@
 **Director, 13:05, after the first render: superb. Keep the eyes, the shapes under the floor, the shapes in the light exactly so.** One thing: from 23.5 to 25 s the Compass stands beside him on the tower like a yellow letter A. No letters in this film: he holds it, or it lies on the floor, half open, seen from the side.
 
 **Director, 13:40: longest length 31.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The gold falling out of his eyes is the turning point of the film and has the right time. Before it: ONE bulge too many (the second one, with the hand, repeats the first: take it out or let both come in one breath), and the great circle takes 1.25 s too long. Longest length 29 s.

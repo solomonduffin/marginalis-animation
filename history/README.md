@@ -2282,6 +2282,108 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s01/1442_final.mp4)
 
+**14:44  s22.** s22: final version 2
+
+[watch the clip](s22/1444_final.mp4)
+
+**14:45  s24.** s24: final version 2
+
+[watch the clip](s24/1445_final.mp4)
+
+**14:46  s19.** s19: final version 14
+
+[watch the clip](s19/1446_final.mp4)
+
+**14:48  s12.** s12: final version 14
+
+[watch the clip](s12/1448_final.mp4)
+
+**14:50  s02.** s02: final version 18
+
+[watch the clip](s02/1450_final.mp4)
+
+**14:50  s11.** s11: final version 14
+
+[watch the clip](s11/1450_final.mp4)
+
+**14:52  s23.** s23: final version 1
+
+[watch the clip](s23/1452_final.mp4)
+
+**14:53  s18.** s18: final version 16
+
+[watch the clip](s18/1453_final.mp4)
+
+**14:54  s23.** November, the yard: the scan above, the first frame of the scene below
+
+![](s23/1454_s23_scan_and_scene.jpg)
+
+**14:54  s17.** s17: final version 15
+
+[watch the clip](s17/1454_final.mp4)
+
+**14:55  s08.** s08: final version 12
+
+[watch the clip](s08/1455_final.mp4)
+
+**14:57  s05.** s05: final version 14
+
+[watch the clip](s05/1457_final.mp4)
+
+## 2026-12-24 15:00
+
+**15:00  s21.** s21: final version 3
+
+[watch the clip](s21/1500_final.mp4)
+
+**15:00  s06.** s06: final version 13
+
+[watch the clip](s06/1500_final.mp4)
+
+**15:01  s24.** s24: final version 3
+
+[watch the clip](s24/1501_final.mp4)
+
+**15:06  s16.** s16: final version 17
+
+[watch the clip](s16/1506_final.mp4)
+
+**15:08  s09.** s09: final version 14
+
+[watch the clip](s09/1508_final.mp4)
+
+**15:11  s07.** s07: final version 13
+
+[watch the clip](s07/1511_final.mp4)
+
+**15:13  s05.** s05: final version 15
+
+[watch the clip](s05/1513_final.mp4)
+
+**15:16  s06.** s06: final version 14
+
+[watch the clip](s06/1516_final.mp4)
+
+**15:21  s25.** s25: final version 1
+
+[watch the clip](s25/1521_final.mp4)
+
+**15:22  s23.** s23: final version 2
+
+[watch the clip](s23/1522_final.mp4)
+
+**15:27  s12.** s12: final version 15
+
+[watch the clip](s12/1527_final.mp4)
+
+**15:30  s22.** s22: final version 3
+
+[watch the clip](s22/1530_final.mp4)
+
+**15:32  s07.** s07: final version 14
+
+[watch the clip](s07/1532_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

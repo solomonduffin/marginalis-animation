@@ -12,7 +12,7 @@ Seven seconds shorter, by the director's note of 13:40. The crown passage keeps 
 | 1.65-2.0 | camera to his face | gold eyes, still |
 | 2.375 | | he shuts them; the gold light goes out |
 | 2.625 | | opens them: his OWN eyes, `delight`; held |
-| 3.375 | B | CUT. The Compass, shut, in both fists. 3.875-4.375 he pulls the legs apart (metal click 4.25), glint 4.45, held |
+| 3.375 | B | CUT. The Compass, shut, in both fists. 3.875-4.25 he pulls the legs apart (metal click 4.25), glint 4.475, held |
 | 5.125 | C near | CUT. One loaf, hungry faces round it. Still |
 | 5.5-5.9 | | the circle round the loaf |
 | 6.0 | | POP: the loaf becomes a heap in four poses (6.0, 6.125, 6.25, 6.375): it runs over the lid and lies on the ground. 6.1-6.6 camera back |
@@ -43,6 +43,13 @@ Seven seconds shorter, by the director's note of 13:40. The crown passage keeps 
 | 22.0 | L wide | CUT. The last picture, 0.5 s; s06 holds it on |
 
 **First frame:** as before; new: a small gold light on his eyes. **Last frame:** pose `LAST`, place, camera, sun, Marotte, the two bearers and the two big kneelers as before. **One change:** the men in short coats kneel in their coats, without the thin bent legs. The cloth of s06 shows the old ones: see out/handover/s05_last_NOTE.txt. The scene ends at 22.5 now: `--at 22.458` wherever an older time (15.958, 19.458, 29.458) is written.
+
+## Weak spots
+- `tools/acting.py s05` says FAIL for one line: the shut eyes at 2.375 (0.25 s). It is the blink the director asked for, between the gold eyes and his own.
+- The two men with the crown, the big red and the blue kneeler are painted more roughly and 1.5 times larger than the small crowd; the two men and the red one are there from 12.25 now, the blue one only from 22.0.
+- In the last picture the two men's hands are empty again: the crown is on his head.
+- 12.25: the house shot jumps to the stump; his leap explains it, but it is a cut in time.
+- In shot B his blue upper arm shows its round pinned end before the tan half of the jacket.
 
 ## How it is built now
 - `seg(t)` = the shot (A B C D E M X F L); `old(t)` turns film time into the clock of version 1; `BREAD`, `ROOF`, `TDN`, `TBL`, `TOW`, `CROWN_E`, `GRIPS`, `BL`, `UPP`, `FALLS` are the event times.

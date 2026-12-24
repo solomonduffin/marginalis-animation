@@ -16,3 +16,11 @@
 Gone: the ring on the fingernail, the measuring, the straightening of the tower, the smile at the end. The giants themselves, the sky and the city: untouched, they are magnificent.
 
 **Director, 13:40: longest length 26 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. Everybody understands the hand now, but the scene is "the angel told again, more slowly". It becomes the SHORT ECHO that ends with the new thing: too late.
+- **The beginning is broken:** he fell off the tower in s12, into the sun in s13, and now kneels on the tower again. Show it: a black speck in the sun grows, he falls out of the light together with pieces of his tower, and lands on the largest piece, which wedges itself between the houses of the city (thud, dust). 1.5 to 2 s, readable. Then the giant's eyes.
+- **The hole is in this sky, too:** small, torn, violet, beside the sun. The giant looks from it to him.
+- The palm in full, as a hand (not three block-shaped fingertips), waits 1 s; one look at the hand, one at the Compass, he hugs it and turns his shoulder: ONE turn, not three. The giant's hand closes: this may have its time.
+- **Then the tower sinks, and now HE stretches out his hand, too late: near, his face and his open hand, held 1.5 s.** That is what this scene is for.
+Longest length 22 s.

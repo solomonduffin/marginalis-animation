@@ -15,3 +15,6 @@
 | 28 to 32 | Behind them claws and paws come over the torn edge, small faces, lit violet from below: frightened, not frightening. He sees them. Last frame. |
 
 **Director, 13:40: longest length 33.25 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The heart of the film. The silence with the bare head and the hug: untouched. After the tear reaches his cheek in the hug: +0.75 s before the camera leaves. The view of the whole page: -0.75 s. From behind, the blank Fool looks like a vase until he turns his head: a small change of pose (a hand, the points of the cap) helps. When we come out through the hole, its white middle fades to black in half a second: it has burnt out; so everybody knows it is the same hole.

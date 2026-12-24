@@ -35,13 +35,16 @@ Ground: still, cold yard air; a few pigeons cooing; pigs, low, at the right. Coo
 - Only things added to faces: the open eyes of the two men while they look up (red_head_look, blue_head_look). All else in faces and hands is the painter's.
 - The pigeons are drawn new (birds.py) after the few he put on the ridge; his own were a few pixels each. The dark ones on the ledge of the dovecote are his and stay.
 - The slops are strokes like the few pale ones he set under the basket.
+- The curled tails of the two near pigs are drawn new over the painter's place and line, a little larger, so that their wag can be seen.
+- cpu.py shows a thin pale rim round drawn lines; the real render has none.
+- gold.png: the painter's own gold strokes in the straw, taken out by colour, added as light (scene.py, shine).
 
 ## Build again
-bake1, bake2, bake3 (left, sky, right, join), bake4, bake6, `bake7.py fresh`, birds.py; the cut server (tools/cutserver.py) must run for 1, 2, 3 and 6. **After any run of bake6, run `bake7.py fresh`**: it closes the line in the sky, cleans the roofs and the yard. cpu.py looks at frames without the graphics card.
+bake1, bake2, bake3 (left, sky, right, join), bake4, bake6, `bake7.py fresh`, birds.py; the cut server (tools/cutserver.py) must run for 1, 2, 3 and 6. **After any run of bake6, run `bake7.py fresh`**: it closes the line in the sky, cleans the roofs, the yard, and two cut edges (flax woman's shoulder, skirt at the right). cpu.py looks at frames without the graphics card.
 
 ## Weak
 - Red's raised arm: elbow and sleeve are folded from one painted sleeve; his fist is the one painted for holding the stick low.
-- Between 4.25 and 4.5 the birds are a tight knot at the left turn; single wings are hard to read.
+- Around 4.25 the birds are close together at the left turn; single wings are hard to read there. Three or four stragglers come round late (to 6.3).
 - Birds in the air are drawn cleaner than the painting is.
 - The man in the barn only rocks from the hips.
 - The far right strip of wall is mirrored paint.

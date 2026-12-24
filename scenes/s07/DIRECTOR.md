@@ -13,3 +13,6 @@
 | 17.5 to 20 | She falls past everything we climbed. Last frame. |
 
 **Director, 13:40: longest length 22 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. One grin on the throne is enough before he touches the Marotte. The rise should not stop at the wheel. Her song, her worry and her fall: untouched.

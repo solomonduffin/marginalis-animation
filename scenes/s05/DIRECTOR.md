@@ -14,3 +14,6 @@
 | 16.5 to 18 | Then, not at the same time: the Marotte at the left, alone and large enough, her smile falls. One change, 1 s. Last frame. |
 
 **Director, 13:40: longest length 22.5 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 29.5 s now: too leisurely for pure delight. Keep all pictures and the rain over the house; the loaves, the roof and the kneeling go faster, the face with the crown keeps its time. The dimmed view with the Marotte: 1.5 s.
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. Bread and roof are two miracles of one size: the roof goes quicker. The crown must not be held by loose sleeves out of empty blue: show that kneeling people hold it up.

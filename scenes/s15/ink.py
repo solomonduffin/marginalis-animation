@@ -58,7 +58,11 @@ def frame(n):
     if tb>=geo.LN[0]:
         X=geo.ap(geo.body(tb),V.reshape(-1,3)); lo=X[geo.TR][...,2].min(1)<-.012; q=geo.pxc(X,CF)[geo.TR]; q=q[~(lo|lid.gone_tris(t)) if cutoff else ~lo] if yl_(tb)<-1e4 else q; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
         if yl<-1e4 and lo.any(): L+=[(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR][lo],-.012,2)) if p[:,2].min()>.3]      # what is under the ground is not seen
-        if yl<-1e4:      # the cut edge of the sheet has a thickness
+        k_=geo.kN(t)
+        if geo.KE<=k_<=geo.KR1:      # version 4: the land has run out from his arc as far as this; beyond it still the engraved plain
+            L=[e for e in L if e[1]!='tri']; r_=geo.ringN(k_); g_=.24; xs=np.arange(geo.X0.min(),geo.X0.max(),g_); ys=np.arange(geo.Y0.min(),geo.Y0.max(),g_); xs,ys=[a_.ravel() for a_ in np.meshgrid(xs,ys)]; ok=np.hypot(xs+g_/2-geo.ARC[0],ys+g_/2-geo.ARC[1])<r_; xs,ys=xs[ok],ys[ok]
+            if len(xs): Q=np.stack([np.stack([xs+dx*g_*1.04,ys+dy*g_*1.04,0*xs],-1) for dx,dy in ((0,0),(1,0),(1,1),(0,1))],1); Q=geo.pxc(Q,CF); Q=Q[Q[...,2].min(1)>.3]; L+=[(float(z),'tri',q_) for z,q_ in zip(Q[...,2].mean(1),Q[...,:2])]
+        if yl<-1e4 and not geo.KE<=k_<=geo.KR1:      # the cut edge of the sheet has a thickness
             Mb=geo.body(tb); th=.003+.047*float(geo.ss(tb,7.,8.)); Lo=geo.ap(Mb,V-geo.frames_(V)[2]*th*1.35); Up=X.reshape(V.shape)
             for sl in ((0,slice(None)),(-1,slice(None)),(slice(None),0),(slice(None),-1)):
                 a_,b_=geo.pxc(Up[sl],CF),geo.pxc(Lo[sl],CF)

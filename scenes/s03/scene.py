@@ -12,7 +12,7 @@ GX,GY,GZ=185,-12,8200.; GXW,GYW=GX*(GZ+F)/F,GY*(GZ+F)/F; ZEND=6500.
 # ------------------------------------------------------------------ camera, light
 # VERSION 4 (round 2 of repairs). Through the trunks; stands while the eyes open; to him (knees up) and stands; nearer, to the two heads, while the light begins, and stands for all that is played there; back to let him go; and on past him, over the brow, into the light
 FLY=13.0; TE=14.44
-_cz=PCH([0,.8,1.6,2.4,3.2,4.0,5.55,6.2,11.7,12.5,FLY,FLY+.25,FLY+.50,FLY+.72,FLY+.92,FLY+1.12,TE],[-950,-430,-20,70,112,1100,1108,1325,1335,850,710,770,1060,1720,3200,5400,ZEND]); _cx=PCH([0,1.2,2.4,3.2,4.0,5.55,6.2,11.7,12.5,FLY,FLY+.50,FLY+.72,FLY+.92,TE],[-190,-225,-255,-280,-312,-312,-300,-298,-60,30,140,430,760,GXW]); _cy=PCH([0,1.6,2.4,3.2,4.0,5.55,6.2,11.7,12.5,FLY,FLY+.50,FLY+.92,TE],[-40,40,60,70,76,76,72,72,-20,-62,-84,-60,GYW+40*(GZ+F-ZEND)/F])
+_cz=PCH([0,.8,1.6,2.4,3.2,4.0,5.55,6.2,11.55,12.0,12.6,FLY,FLY+.25,FLY+.50,FLY+.72,FLY+.92,FLY+1.12,TE],[-950,-430,-20,70,112,1100,1108,1325,1335,1160,850,710,770,1060,1720,3200,5400,ZEND]); _cx=PCH([0,1.2,2.4,3.2,4.0,5.55,6.2,11.55,12.0,12.6,FLY,FLY+.50,FLY+.72,FLY+.92,TE],[-190,-225,-255,-280,-312,-312,-300,-298,-190,-55,30,140,430,760,GXW]); _cy=PCH([0,1.6,2.4,3.2,4.0,5.55,6.2,11.55,12.0,12.6,FLY,FLY+.50,FLY+.92,TE],[-40,40,60,70,76,76,72,72,40,-22,-62,-84,-60,GYW+40*(GZ+F-ZEND)/F])
 CX0,CY0,CZ0=-275.,95.,480.      # the camera of version 1, for which the berries were placed (at)
 def at(px,py,z):
     '''where to put a thing so that it stands at screen point px,py during the trick; and how much larger it looks there'''
@@ -20,7 +20,7 @@ def at(px,py,z):
 def cam(t):      # arrives just before the last frame (17.958), so that the glint sits exactly where s04 begins
     t=min(t,TE); return float(_cx(t)),float(_cy(t)),float(_cz(t))
 def gold(t): return keys(t,[(0,0),(5.625,0),(6.6,.42),(8.4,.80),(11.,.98),(13.,1.10),(14.5,1.15)],ease=lambda u:u)      # it only grows
-_dk=PCH([0,1.4,FLY,FLY+.62,FLY+.76,FLY+.88,FLY+.98,FLY+1.06,FLY+1.12,TE],[.55,1.,1.,.95,.74,.50,.30,.15,.07,.05])      # the end: down to the lone glint
+_dk=PCH([0,1.4,FLY,FLY+.66,FLY+.82,FLY+.93,FLY+1.01,FLY+1.08,FLY+1.14,TE],[.55,1.,1.,.96,.76,.50,.30,.15,.07,.05])      # the end: down to the lone glint
 def dark(t): return float(_dk(min(t,TE)))
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
 vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); float n=fbm(q+vec2(T*.03,0.)+.6*fbm(q*2.+seed)); float f=fbm(p*vec2(7.,19.)+seed); n=smoothstep(.22,.82,n*.8+f*.2);
@@ -39,6 +39,8 @@ vec4 image(vec2 p){ vec2 u=v; vec4 c=texture(tx,u); vec2 px=1./R; float s=R.y/10
 BACKSH='''uniform sampler2D tx; uniform float k; uniform vec2 of; uniform float bl; vec4 image(vec2 p){ float s=0.,j=hash12(gl_FragCoord.xy)*6.283; for(int i=0;i<24;i++){ float q=sqrt((float(i)+.5)/24.)*bl; float a=float(i)*2.39996+j; s+=texture(tx,v+(of+vec2(cos(a),sin(a))*q)/vec2(R.x/R.y*1080.,1080.)).a; } return vec4(.004,.030,.036,s/24.*k); }'''
 BANK='''uniform vec2 c; uniform float amt; uniform vec3 mc; vec4 image(vec2 p){ vec2 q=p*vec2(1.3,3.1)+vec2(CAM.x*.0006,0.); float n=fbm(q+vec2(T*.05,1.7)+.7*fbm(q*1.9+3.)); n=smoothstep(.18,.80,n*.85+.15*fbm(p*vec2(6.,17.)));
  vec2 w=(p-c)*vec2(.80,1.02); float g=exp(-dot(w,w)*2.6); float low=exp(-pow((p.y-c.y+.62)/.20,2.))*exp(-pow((p.x-c.x)*.62,2.)); return vec4(mc*(.80+.35*n),clamp(amt*(g*(.50+.62*n)+low*.42*n),0.,.88)); }'''
+ROAD='''uniform vec2 a,b; uniform float fr; vec4 image(vec2 p){ vec2 d=b-a; float u=dot(p-a,d)/dot(d,d); vec2 n=normalize(vec2(-d.y,d.x)); float q=dot(p-a,n); float uy=(a.y-p.y)/max(a.y-b.y,.01); vec2 c=mix(a,b,uy); float w=.09+1.15*min(uy,.3)+.30*uy; float x=(p.x-c.x)/w+.18*(fbm(vec2(p.x*3.,uy*9.))-.5);
+ float m=exp(-x*x*2.6)*smoothstep(-.02,.05,uy)*(1.-smoothstep(fr*.45,fr*1.02+.001,uy*(1.+.5*(fbm(p*7.)-.5)))); return vec4(1.,1.,1.,m*(.95-.35*uy)); }'''
 CAST='''uniform sampler2D tx; uniform vec2 ft; uniform float a,b,k,siz; vec4 image(vec2 p){ if(p.y>ft.y+.02) return vec4(0); float hh=(ft.y-p.y)/b; float s=0.; float j=hash12(gl_FragCoord.xy)*6.283; float r0=(.006+.05*hh/siz)*siz;
  for(int i=0;i<18;i++){ float q=sqrt((float(i)+.5)/18.)*r0; float an=float(i)*2.39996+j; vec2 o=vec2(cos(an),sin(an))*q; vec2 c=vec2(p.x+a*hh+o.x,ft.y+hh+o.y); vec2 u=vec2(c.x*R.y/R.x,c.y)*.5+.5; s+=texture(tx,u).a; } s/=18.; return vec4(0.,.012,.018,s*k*(1.-.55*smoothstep(0.,siz*1.1,hh))); }'''
 # ------------------------------------------------------------------ the Fool: every pose of the scene, feet locked to the ground
@@ -51,12 +53,12 @@ SHUT=36                         # 4.5   on the pose his eyes arrive up there: li
 LIGHT=45                        # 5.625 the light begins; from here on it only grows
 COCK=46                         # 5.75  the cock on his cap lifts its head to it first
 OPEN=51                         # 6.375 his face opens: wonder
-NO=67                           # 8.375 the Marotte turns to him and shakes her head
-DOWN=78                         # 9.75  he looks down at her
-BACK=87                         # 10.875 and back to the light, his hand goes out to it
-GO,BROW=93,105                  # 11.625 he goes, and does not stop again; 13.125 he is on the brow and goes on over it
+NO=66                           # 8.25  the Marotte turns to him and shakes her head
+DOWN=79                         # 9.875 he looks down at her
+BACK=88                         # 11.0 and back to the light, his hand goes out to it
+GO,BROW=94,106                  # 11.75 he goes, and does not stop again; 13.25 he is on the brow and goes on over it
 NP=118
-CRW=(4,-6,-14,-12); FWD=(12,0,0,-1,1); REAR=(0,0,0,1,1)      # which way the cock on his cap looks
+CRW=((0,0,0,.45,1.05),(3,0,-5,-.45,1.1),(6,0,-10,-1,1.13),(6,0,-8,-1,1.08)); FWD=(0,0,0,-1,1); REAR=(0,0,0,1,1)      # which way the cock on his cap looks
 STK=1.14; PL=590.; PQ=470.      # his stick, a hand longer than in the rig, so that it stands on the ground while he holds it
 # Arms are given the way one sees them: angles from hanging straight down, 90 = level in front of him, 180 = up.  far=(upper, fore) of the far arm, whose shoulder is hidden behind the chest;
 # grip=('carry',hx,hy,w): the near fist at hx,hy of the torso picture, the stick leaning w (minus = forward);  grip=('plant',d,w): the stick stands on the ground d in front of him
@@ -68,32 +70,32 @@ def _stride(s,k):     # a large step up the hill
     return [dict(_leg(s,42,-70,-4,-8,-20,0)),dict(_leg(s,31,-18,-11,-8,14,0)),dict(_leg(s,20,-9,-17,-20,0,-24))][k]
 NEAR=('carry',14,424,-11)      # the Marotte held close, her head at his cheek
 SHOW=('carry',-128,452,-3)      # held a little away from him, so that we see them both
-LOW=('carry',-90,560,4); REACH=(58,82)      # he goes to the light: she is still in his fist, but lower, under his eyes; his free hand goes out past her
+LOW=('carry',-114,566,4); REACH=(58,82)      # he goes to the light: she is still in his fist, but lower, under his eyes; his free hand goes out past her
 from kit.acting import beats
 LEGS1=_creep('LR'[((STOP-STEP0)//SLEN)%2],3)      # frozen in the middle of a step, both feet on the ground
 FREE=(34,92)                   # his free hand, open before him, feeling its way
 ACT=[dict(t=0,pose=dict(LEGS1,torso=-5,head=-5,_far=FREE,_grip=NEAR),face='worry',mface='worry'),
      dict(t=UP/8,mv=2,ant=False,fs=2,pose=dict(LEGS1,torso=7,head=17,_far=(16,112),_grip=NEAR),face='worry',swap={'eyes':'up'},mface='worry'),      # the eyes arrive up there on the very pose the lids begin to fall
      dict(t=(OPEN-1)/8,mv=4,ant=False,fs=2,pose=dict(LEGS1,torso=-5,head=7,_far=(36,78),_grip=SHOW),face='wonder',swap={'eyes':'left'},mface='worry'),
-     dict(t=DOWN/8,mv=3,ant=False,fs=1,pose=dict(LEGS1,torso=0,head=-20,_far=(28,62),_grip=('carry',-160,462,-2)),face='curious',swap={'eyes':'left','mouth':'o','brows':'one'},mface='worry'),
+     dict(t=DOWN/8,mv=3,ant=False,fs=1,pose=dict(LEGS1,torso=0,head=-20,_far=(28,62),_grip=('carry',-160,462,-2)),face='curious',swap={'eyes':'left'},mface='worry'),
      dict(t=BACK/8,mv=4,ant=False,fs=1,pose=dict(LEGS1,torso=-11,head=12,_far=REACH,_grip=LOW),face='wonder',swap={'eyes':'left'},mface='worry')]
 # her head: (turn -2 to him .. 2 away from him, tilt, eyes, brows, mouth) from pose NO on. She turns to him and looks at him; then one clear shake of the head, away, to him, away, to him, and her eyes never leave him
 _N=lambda y,r:(y,r,'left','angry','frown')
-SHAKE=[(-1,3,'left','sad','wobble')]+[(-2,5,'left','sad','wobble')]*3+[_N(0,0)]+[_N(2,-7)]*2+[_N(0,0)]+[_N(-2,7)]*2+[_N(0,0)]+[_N(2,-7)]*2+[_N(0,0)]+[(-2,5,'left','sad','frown')]
+SHAKE=[(-1,3,'left','sad','wobble')]+[(-2,5,'left','sad','wobble')]*2+[_N(0,0)]+[_N(2,-7)]*2+[_N(0,0)]+[_N(-2,7)]*2+[_N(0,0)]+[_N(2,-7)]*2+[_N(0,0)]+[(-2,5,'left','sad','frown')]
 def film():
     """(pose, face, swap, mface, stance) for each pose number"""
     R=[]; yl=0.
     for n in range(NP):
-        cr=FWD; her=(1,-2,'right','sad','wobble') if n>=OPEN else (0,0,'right','sad','wobble')
+        cr=REAR; her=(1,-2,'right','sad','wobble') if n>=OPEN else (0,0,'right','sad','wobble')
         if n<=STOP:
             i,k=divmod(n-STEP0,SLEN); s='LR'[i%2]; o='R' if s=='L' else 'L'; q=dict(ACT[0]['pose']); q.update(_creep(s,k)); st=o
             q['torso']=[-4,-3,-6,-7,-6,-5][k]; q['head']=[-4,-2,-3,-7,-6,-5][k]; f,sw,m='worry',{},'worry'
         elif n<GO:
             a=beats(n/8+1e-4,ACT,soft=0); q=dict(a['pose']); f,sw,m=a['face'],a['swap'],a['mface']; st='LR'[((STOP-STEP0)//SLEN)%2]
-            if n>=COCK: v=CRW[min(n-COCK,len(CRW)-1)]; cr=(v,0,0,-1,1.)      # it lifts its head to the light in three poses and stays so
+            if n>=COCK: cr=CRW[min(n-COCK,3)]      # it has looked back over his shoulder all the time; now it turns round to the light, edge on in between, and stretches its neck
             if n>=NO: her=SHAKE[min(n-NO,len(SHAKE)-1)]
         else:      # he goes, and does not stop again
-            i,k=divmod(n-GO,4); s='LR'[i%2]; o='R' if s=='L' else 'L'; q=_stride(s,min(k,2)); st=o; q.update(torso=-11,head=11,_far=REACH,_grip=LOW); f,sw,m='wonder',{'eyes':'left'},'worry'; cr=(CRW[-1],0,0,-1,1.); her=SHAKE[-1]
+            i,k=divmod(n-GO,4); s='RL'[i%2]; o='R' if s=='L' else 'L'; q=_stride(s,min(k,2)); st=o; q.update(torso=-11,head=11,_far=REACH,_grip=LOW); f,sw,m='wonder',{'eyes':'left'},'worry'; cr=CRW[-1]; her=SHAKE[-1]
         y,r,e,b,mo=her; sx=(1.,.94,.82)[abs(y)]; dx=52.*y; sw={**sw,'m_head':f'y{y}','m_eyes':e,'m_brows':b,'m_mouth':mo}      # the face slides round inside the hood (bake_r9.py)
         q.update(crest=cr,m_head=(r,0,0,-1.18,1.18/STK),m_eyes=(0,dx,0,sx,1.12),m_brows=(0,dx,-6,sx,1.12),m_mouth=(0,dx*.95,0,sx,1.1),m_earL=(-9*(y-yl)+2*y,6*y,0),m_earR=(-9*(y-yl)+2*y,-4*y,0),m_crest=(-4*(y-yl)-2*y,0,0)); yl=yl+.5*(y-yl)
         R.append((q,f,sw,m,st))
@@ -136,6 +138,7 @@ def newparts(S,P):
     Q['handR'].update(img='handL_v4.png',pivot=[478.,516.],at=[236.,470.],scale=.262); Q['armL'].update(at=[84.,158.],z=-2.); Q['foreLo'].update(z=-1.); Q['palm']=dict(img=U+'p_palm8.png',pivot=[300.,44.],parent='foreLo',at=[200.,388.],z=-1.5,scale=.292)
     for k in 'crest earL earR tasL tasR tasC tasD m_crest m_earL m_earR'.split(): Q[k]['img']=U+f'p_t9_{k}.png'; S.tex(J(P.dir,Q[k]['img']))      # without their pale paper rim (bake_r9.py)
     Q['m_head'].update(img=U+'p_t9_m_head_0.png',faces={f'y{i}':U+f'p_t9_m_head_{i}.png' for i in range(-2,3)}); [S.tex(J(P.dir,v)) for v in Q['m_head']['faces'].values()]
+    Q['crest']['z']=14.6      # the cock's head lies before the hood, so that one always sees its face
     Q['tasR']['z']=9.9      # his tassel hangs behind the Marotte, never over her face
     for s,z in(('L',2.5),('R',.5)): Q['shoe'+s]=dict(img=U+'p_shoe.png',pivot=[380.,110.],parent='shin'+s,at=[150.,850.],z=z)
     Q['pinN']=dict(img=U+'p_pin.png',pivot=[132,132],parent='armR',at=[150.,92.],z=8.25,scale=.36,fx=dict(edge=0,rim=0)); return P
@@ -185,7 +188,7 @@ def paint(S,t,T0=None):
         if max(tint)>.012: S.sprite(S.lt[k],x,y,tint=tint,blend='add',**kw,**{k:v for k,v in fx.items() if k in('wave','wave_pin','crop','sx')})
     def ground(z,top,h,xs,br):
         for i,(x,fl,up) in enumerate(xs): pc('g_flat2' if fl else 'g_flat',x,top+h-up,z,h,flip=fl==2,br=br,gk=1.,sh=.3)
-    def mist(seed,amt,base=-.12,wid=.30): S.shader(MISTSH,dict(seed=float(seed),amt=float(amt),base=base,wid=wid,mc=tuple(m*dk for m in MIST),gc=tuple(c*dk for c in GOLD),gp=gn,gg=float(g*.5*(1-.95*smooth(prog(t,FLY+.62,FLY+1.12))))),res=.25)
+    def mist(seed,amt,base=-.12,wid=.30): S.shader(MISTSH,dict(seed=float(seed),amt=float(amt),base=base,wid=wid,mc=tuple(m*dk for m in MIST),gc=tuple(c*dk for c in GOLD),gp=gn,gg=float(g*.5*(1-.95*smooth(prog(t,FLY+.82,FLY+1.12))))),res=.25)
     def row(z,y,L,**k):
         for a in L: pc(a[1],a[0],y,z,a[2],flip=bool(a[3]),**k)
     # ---- the far wood: 15500 to 6000 away
@@ -224,6 +227,11 @@ def paint(S,t,T0=None):
     fool(S,t,n,g,dk,gx,gy,299.9,2000)      # once he is over the brow the hill hides his feet
     for gx_,fl in((0,False),(-2246,True),(2246,True)): pc('g_slope8',gx_,1050,300,1000,flip=fl,sh=0 if fl else .6,gk=1.25,br=.70,lx=0,sx=1.3)      # one meadow, continued in mirror image left and right
     for gx_,fl in((0,False),(-2246,True))[:2 if t<4.0 else 1]: pc('g_blades8',gx_,1050-1000*(1-1186/(1276*1.55)),300,1000*1186/(1276*1.55),flip=fl,sh=0,gk=1.25,br=.78,lx=0,sx=1.3)      # drawn grass on the very same slope
+    k_=keys(t,[(5.9,0),(7.4,.55),(11.,1.),(FLY,1.),(FLY+.7,0)])
+    if k_>0:      # the light wants him: over the dark grass it comes creeping to his feet, a road of gold, wider the nearer it is; it only grows
+        ay=S.project(0,110,300)[1]; ax=gx; bx,by=S.project(STAND+70,YG+30,0); fr=keys(t,[(5.9,0),(8.2,.13),(10.,.24),(11.2,.6),(12.,1.1)],ease=lambda u:u)
+        with S.group(keep=True) as K_: S.shader(ROAD,dict(a=(ax/540,-ay/540),b=(bx/540,-by/540),fr=float(fr)))
+        for nm_,y_,h_,kk_ in(('g_slope8',1050,1000,1.7),('g_blades8',1050-1000*(1-1186/(1276*1.55)),1000*1186/(1276*1.55),3.2)): S.sprite(S.tx[nm_],0,y_,h=h_,z=300,anchor=(.5,1.),sx=1.3,tint=tuple(c*kk_*k_*dk for c in(1.45,.52,.16)),blend='add',mask=K_['tex'],shadow=0)
     row(280,190,((-470,'f_low',120,0),(520,'f_low',150,1)))
     row(260,372,((610,'g_tuss2',250,0),(-760,'g_tuss1',330,1),(-1130,'f_low',330,0)))
     if t<5: pc('f_low',-1150,420,200,430,br=.55); pc('f_low2',-1105,452,196,230,flip=True,br=.6)      # hides the seam of the meadow at the left edge
@@ -240,13 +248,13 @@ def paint(S,t,T0=None):
     if t>FLY+.4: rays(S,t,n,g,.45*smooth(prog(t,FLY+.4,FLY+.8))); r=keys(t,[(FLY+.4,0),(FLY+1.08,1)]); S.points([[GX,GY]]*2,[[50,50],[21,21]],[(GOLD[0]*.34*r,GOLD[1]*.36*r,GOLD[2]*.40*r,1.),(1.5*r,1.1*r,.52*r,1.)],z=GZ,blend='add')      # the last thing left is the glint
     # ---- near and dark
     row(-250,-190,((-800,'f_hang',760,1),(900,'f_big',900,0)),br=.8)
-    pc('t_giant',-985,900,-420,1700,ax=.30,br=.50); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
+    pc('t_giant',-925,900,-420,1700,ax=.30,br=.50); pc('t_spin',985,960,-440,2000,flip=True,br=.9)
     if t<5.0: pc('f_top',-1010,-788,-420,340,ax=.30,br=1.1,sh=0)      # the giant's crown goes on above the edge of the scan
-    row(-560,640,((-900,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
+    row(-560,640,((-1010,'p_dock',470,0),(640,'p_blue',280,0),(980,'p_dock',470,1)),br=.8)
     if t<3: curtain(S,t,dk)
     if t<.95: S.sprite(C+'in_trunk.png',-1060-(3300*t+900*t*t),0,h=1290,anchor=(0,.5),screen=True,shadow=.8,shadow_blur=60,shadow_off=(10,6),shadow_col=(0,.012,.012))      # the trunk that closed s02 slides on
 def glint(S,t,g,dk):
-    k=.86; g=g*(1-smooth(prog(t,FLY+.80,FLY+1.12))); u=prog(t,FLY,FLY+1.); w=190*(1+1.9*u*u)      # we fly into it: it grows until its glow has passed us, and in its heart remains the glint
+    k=.86; g=g*(1-smooth(prog(t,FLY+.90,FLY+1.14))); u=prog(t,FLY,FLY+1.); w=190*(1+1.9*u*u)      # we fly into it: it grows until its glow has passed us, and in its heart remains the glint
     if g<=0: return
     S.points([[GX,GY]],[[w,w]],(GOLD[0]*.8*g,GOLD[1]*.82*g,GOLD[2]*1.0*g,.5*g),z=GZ,blend='add'); S.points([[GX,GY]],[[36,36]],(2.4*g*k,1.8*g*k,.95*g*k,1.),z=GZ,blend='add')
 def rays(S,t,n,g,f=1.):
@@ -284,13 +292,14 @@ def eye(c,kind,shut,lx,ly):
             if shut==1: q=skia.Path(); q.moveTo(-w-2,-h*2); q.lineTo(w+2,-h*2); q.lineTo(w+2,-1); q.quadTo(0,h*.50,-w-2,-1); q.close(); c.drawPath(q,skia.Paint(Color=skia.Color(*LID),AntiAlias=True)); c.drawPath(q,W(2.2,(10,14,14)))
             c.restore(); c.drawPath(P,W(2.,(12,16,16)))
         else:      # the lid is down: the same eye, covered by its lid from above; one dark line where the lids meet, low and round, and three short lashes at the outer corner
-            if kind=='owl': f=lambda u:(w*u,h*.98*(1-u*u)**.5)
+            if kind=='owl': f=lambda u:(w*u*.99,h*(.12+.50*(1-u*u)))
             else: f=lambda u:(w*u,-.05*h*(1+u)*.5+h*.70*(1-u*u))
             U=np.linspace(-1,1,40); P2=skia.Path(); P2.addPath(P); c.drawPath(P2,skia.Paint(Color=skia.Color(*LIDS),AntiAlias=True)); c.save(); c.clipPath(P2,True)
             q=skia.Path(); q.moveTo(-w*1.1,-h*.55); q.quadTo(0,-h*1.15,w*1.1,-h*.40); c.drawPath(q,W(1.5,(44,42,26))); q=skia.Path(); q.moveTo(-w*.7,-h*.1); q.quadTo(0,-h*.55,w*.7,-h*.05); c.drawPath(q,W(3.4,(176,158,98,120))); c.restore(); c.drawPath(P2,W(1.6,(14,18,16)))
+            if kind=='owl': q=skia.Path(); q.moveTo(*f(-1)); [q.lineTo(*f(u)) for u in U]; q.quadTo(w*.8,h*1.2,0,h*1.2); q.quadTo(-w*.8,h*1.2,*f(-1)); q.close(); c.save(); c.clipPath(P2,True); c.drawPath(q,skia.Paint(Color=skia.Color(62,58,36),AntiAlias=True)); c.restore()      # the lower lid, darker
             q=skia.Path(); q.moveTo(*f(U[0])); [q.lineTo(*f(u)) for u in U]; c.drawPath(q,W(3.4,(8,12,12))); [c.drawLine(*f(u),f(u)[0]+2.5+3.*u,f(u)[1]+3.6,W(1.7,(8,12,12))) for u in(.35,.65,.92)]
         c.restore()
-EYES=[(-470,-400,2350,156,'owl',1.375),(650,-330,2300,180,'cat',1.75),(-60,-430,2100,140,'dog',2.125),(376,-440,2350,156,'owl',2.5),(850,-60,2000,160,'cat',2.875),(-640,-110,2300,136,'dog',3.25),(480,-190,2300,140,'dog',3.625)]      # seen from the near camera (NEARCAM): screen place, depth, width of the pair, and when they open: one pair after another, the last before the camera moves
+EYES=[(-470,-400,2350,156,'owl',1.25),(650,-330,2300,180,'cat',1.625),(-60,-430,2100,140,'dog',2.0),(376,-440,2350,156,'owl',2.375),(872,-215,2000,160,'cat',2.625),(-640,-110,2300,136,'dog',2.875),(646,-70,2300,140,'dog',3.125)]      # seen from the near camera (NEARCAM): screen place, depth, width of the pair, and when they open: one pair after another, the last before the camera moves
 NEARCAM=(-312.,76.,1103.)
 def eyes(S,t,n,g,dk):
     '''one pair after another they open and look at him; on the very pose he looks up all of them are shut, and stay shut'''

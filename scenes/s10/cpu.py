@@ -50,7 +50,7 @@ class St:
     def mesh(s,img,pts,shade=None,z=0,uv=None,opacity=1,tint=(1,1,1),**k):
         C=s.cammat(z); q=np.asarray(pts,float); r,c=q.shape[:2]; P=(q.reshape(-1,2)@C[:2,:2].T+C[:2,2]).reshape(r,c,2)
         for i in range(r-1):
-            for j in range(c-1): col=.85*float(shade[i,j] if shade is not None else 1); cv2.fillConvexPoly(s.f,np.round(P[[i,i,i+1,i+1],[j,j+1,j+1,j]]).astype(np.int32),(col,col*.95,col*.8,1.))
+            for j in range(c-1): col=.85*float(shade[i,j] if shade is not None else 1); cv2.fillConvexPoly(s.f,np.round(P[[i,i,i+1,i+1],[j,j+1,j+1,j]]).astype(np.int32),(col*.75,col*.1,col*.1,1.) if img is getattr(s,'gown',0) else (col,col*.95,col*.8,1.))
     def shader(s,*a,**k): pass
     def draw2d(s,*a,**k): pass
 class _V:

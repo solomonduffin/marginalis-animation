@@ -4,7 +4,7 @@ import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
 SW=[.375,1.625]
-LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(158,162,108),(146,156,100),(136,150,98),(168,168,118)]
+LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(176,176,116),(162,168,106),(150,160,102),(188,184,130)]
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
     """tapering stroke: th lean from upright (deg, right positive), curl bends the tip further"""
@@ -48,7 +48,7 @@ class G:
             else:   # struck, tipping, down
                 q=min(3,int(u)); th=(34,66,b['f']-6,b['f'])[q]; dx=(10,34,48,52)[q]; dy=(-10,-8,4,8)[q]
                 if b['k']=='d' and q>=2: continue
-                L=b['L']*(1,1,.92,.88)[q]; ex,ey=blade(c,pt,b['x']+dx,b['y']+dy+10*(b['r']-.5),L,th,(b['cu'] if q<2 else abs(b['cu'])*.35),b['w'],b['c2'] if q>=1 else b['c'],.8 if b['k']=='l' else .4)
+                L=b['L']*(1,1,.92,.88)[q]; ex,ey=blade(c,pt,b['x']+dx,b['y']+dy+10*(b['r']-.5),L,th,(b['cu'] if q<2 else abs(b['cu'])*.35),b['w'],b['c2'] if q>=1 else b['c'],.9 if b['k']=='l' else .52)
             if b['fl'] and (u<2 or b['r']<.6): dab(c,pt,ex,ey,4.2,b['fl'],.85,b['r'])
     def paint(s,S,p,fn,z=40.,box=(860,1040,3240,1545)):
         x0,y0,x1,y1=box; cx,cy=(x0+x1)/2,(y0+y1)/2; pt=skia.Paint(AntiAlias=True)
@@ -68,7 +68,7 @@ class G:
         a=keys(p,[(0,0),(1.125,0),(1.25,1,'hold'),(1.375,.55,'hold'),(1.5,.9,'hold'),(1.625,.2,'hold'),(1.75,0,'hold'),(2.75,0),(2.875,1,'hold'),(3.,.55,'hold'),(3.125,.9,'hold'),(3.25,.2,'hold'),(3.375,0,'hold')])
         def f(c,pt):
             R=random.Random(5)
-            for i in range(26): u=i/25; blade(c,pt,468+R.uniform(-5,5),905+u*16,R.uniform(104,132),-(168-78*a)+(u-.5)*22+R.uniform(-5,5),-34+64*a,R.uniform(4.,6.4),R.choice(((196,186,164),(212,204,184),(168,156,136),(142,130,112))),.86)
+            for i in range(58): u=i/57; blade(c,pt,466+R.uniform(-5,5),900+u*24,R.uniform(100,150)*(1-.25*abs(u-.5)),-(168-78*a)+(u-.5)*26+R.uniform(-4,4),-34+64*a,R.uniform(5.,8.),R.choice(((196,186,164),(212,204,184),(168,156,136),(142,130,112))),.95)
         s.paint(S,p,f,z=z,box=(300,740,560,1080))
     def cur(s,p): return sum(p>=v+1.0 for v in SW[:-1])
     def flowers(s,S,p,sun):

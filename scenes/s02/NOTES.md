@@ -1,4 +1,28 @@
-# s02 The good valley: notes. Version 2, round c1 (24 December, 14:50, after a stranger's first look; length limit 31 s)
+# s02 The good valley: notes. Version 2, round c1r2 (24 December, 15:30, after the second stranger; length kept, 31 s)
+**31.0 s (744 frames).** The director has closed the times: length and events are as in round c1, except the few lines under MOVED. First and last frame are the same pictures. Before this round: out/versions/s02_c1r2/ (and s02_c1r1/). The section "round c1" below still holds where nothing else is said here.
+
+**New file:** bake_c2.py (bfly_red.png; cast6/builder1; cast6/poet/armUp2.png). It must run after bake_c1.py, because bake_c1.py makes cast6/poet anew.
+
+## What round c1r2 changed, and why
+- **The butterfly is red** (it was white on a white page). It sits in the middle of the poet's page; the dog jumps at IT and comes down with the page; it flies off in plain sight.
+- **The page** keeps one size (112 units). Hand, page and mouth are in one line: he bites, hangs on it with his fore paws in the air and pulls (two poses), then it is his. It is held between the teeth: the upper jaw is drawn once more over it (act2.muzzle).
+- **The boat** has a place of its own: from 1.5 to 4.5 s it lies on the open river between the horse and the painter, no reeds in front. Behind the poet, the page and the dog there is only grass and water now. The butterfly flies over the heads of the musicians.
+- **The plank accident:** the camera is at the builders 0.25 s earlier; the dog is three poses under the lad (8.0 to 8.375), the lad's foot on its back.
+- **The man in red** is awake: eyes open and on his spade (face 'work'). His head is painted in the manner of his coat, in all his faces.
+- **The Marotte is his companion:** he carries her before him in both hands, face to face, and skips with his eyes on her; that is why he does not see the snail. The arm stretched out to the right is gone. The camera comes nearer (13.2 to 14.3) and is still while they laugh.
+- **The empty path is empty:** a tuft of grass. The snail is behind it and creeps out from 13.3 on, while he talks.
+- One pose more in getting up (17.0, a hand still on the ground), one more in turning the snail.
+- **He notices them:** 18.625 his head goes up, his arm goes out: three poses with the camera still. Only then (19.0) the camera goes to see what he sees.
+- **The poet** stands well away from the man in red, at the left. His raised arm is sewn from his own painted sleeve and hand and hangs at the shoulder; his chin is under the book. The book comes up to his nose (two poses, he looks over it), then it covers him. He is almost out of the close view.
+- **The way out:** he walks higher on the grass, clear of the snail, which has crept on along the edge of the path. The wood throws a shade on the grass; he goes dark in it as a whole, stick and all.
+
+## MOVED (from the times of round c1)
+MOVED: 17.75 -> 17.625, the snail begins to turn (it stands at 17.875 as before)
+MOVED: 18.75 -> 18.625, he looks up, the small bright bell
+MOVED: 18.875 -> 19.0, the camera goes to the workers (still from 19.5 as before)
+MOVED: 8.25 -> 8.125, the lad's foot goes up on the dog's back (grunt); the dog is free of him at 8.375 and out at the right at 9.0
+
+# Round c1 (24 December, 14:50, after a stranger's first look; length limit 31 s)
 **31.0 s (744 frames)**, before: 30.5. First frame the same picture as before, last frame the same trunk in the same place. Everything below the line "NOTES OF VERSION 1" is history: its times no longer hold. The film before this round: out/versions/s02_c1r1/. A slower cut of the same round, 39 s, made before the limit was set: code in out/versions/s02_c1_39s/.
 
 **Files.** act2.py holds all events of this version in FILM time (the times are constants at its top). scene.py: camera, far planes, field, flock, painter, boat. zonec.py and dog.py keep the old story in their old clock, because scene 18 plays parts of it (zonec.house, zonec.builders, scene.flock, scene.painter, scene.river_acts): do not change them. (This round zonec.fd only got one more optional argument, sx: narrow, for turning round.) In zonec.py only house, wood, seam, tufts, digger, carrier, pig, cap_path and fd (draws one pose of the Fool) are still used here. bake_c1.py makes assets/cut/s02/cast6/poet = cast5/poet plus a second face, 'oh'.
@@ -28,8 +52,8 @@
 - 23.5 his face falls. `sad`. Dead still 23.875 to 25.375. 25.375 to 26.0 one slow turn of the head to the Marotte; her face is sad too; held to 26.875.
 - 26.875 he hangs his head, she sinks, 27.0 to 27.25 he turns his back. 27.25 the camera goes back, 27.375 he goes, bowed, slow steps, the stick behind him, past the snail, which looks after him. 29.4 to 30.2 in behind the first trunk. 29.8 the trees cross the picture, 30.8 the old trunk fills it.
 
-## Sound events (film time, round c1, 31 s)
-0.0 plough and harness | 0.125 flutter | 0.625 dog running (steady to 4.75) | 3.0 to 4.5 sheep scatter | 4.5 the butterfly settles | 4.75 dog stops | 5.5 snap on paper | 5.75 paws land, paper stretched, a small growl to 6.0 | 6.0 the page comes free | 6.125 a small "oh" | 6.5 to 7.25 quiet (the empty hand) | 7.25 the dog bolts, paws fast to 8.95 | 8.0 dog through the legs | 8.25 grunt, the lad teeters | 9.0 beam on cap | 9.375 cap flies | 10.0 cap on pig | 10.375 pat on the bald head | 10.5 to 11.0 near silence | 11.75 to 12.625 STILLNESS, wind; the bells of his cap from far off may begin at about 12.25 | 12.625 bells nearer; hops land at 13.125, 13.75, 14.375 (bells with each) | 14.625 to 15.375 he chatters, 14.75 she laughs, dry and small | 15.375 a hop | 15.625 toe on shell | 15.875 whoop | 16.125 thud | 16.25 to 16.875 silence | 16.875 hands and knees | 17.0 stick on the ground | 17.5 hand on the shell | 17.875 the snail set down, soft | 18.0 tiny (its eyes come out) | 18.75 small bright bell ("people!") | 19.25 the spade of the man in red, one or two strokes to 20.4 | 19.5 gets up, stick on ground | 20.125 breath in | 20.375 leap, bells | 20.875 landing | 21.0 one proud jingle, then NOTHING | 21.5 cloth: the man in red turns his head; 22.25 back | 22.375 the book goes up | 22.5 to 23.5 silence | 23.0 a last soft bell as the arm sinks | 23.875 to 25.375 only wind | 25.875 very small bell of the Marotte | 27.0 cloth, he turns round | 27.25 a low breath from the wood | 27.375 slow steps on grass, one about every 0.8 s, the stick dragging | 27.5 on, far away the spade | 29.4 to 30.2 he is behind the tree: a rustle | 29.9 to 31.0 dark whoosh of the trees
+## Sound events (film time, round c1r2, 31 s)
+0.0 plough and harness | 0.125 flutter | 0.625 dog running (steady to 4.75) | 3.0 to 4.5 sheep scatter | 4.5 the butterfly settles | 4.75 dog stops | 5.5 snap on paper | 5.75 paws land, paper stretched, a small growl to 6.0 | 6.0 the page comes free | 6.125 a small "oh" | 6.5 to 7.25 quiet (the empty hand) | 7.25 the dog bolts, paws fast to 8.0, again 8.375 to 9.0 | 8.0 dog under the lad, against his legs (to 8.375) | 8.125 grunt, the lad teeters | 9.0 beam on cap | 9.375 cap flies | 10.0 cap on pig | 10.375 pat on the bald head | 10.5 to 11.0 near silence | 11.75 to 12.625 STILLNESS, wind; the bells of his cap from far off may begin at about 12.25 | 12.625 bells nearer; hops land at 13.125, 13.75, 14.375 (bells with each) | 14.625 to 15.375 he chatters, 14.75 she laughs, dry and small | 15.375 a hop | 15.625 toe on shell | 15.875 whoop | 16.125 thud | 16.25 to 16.875 silence | 16.875 hands and knees | 17.0 stick on the ground | 17.5 hand on the shell | 17.625 shell scrapes round | 17.875 the snail set down, soft | 18.0 tiny (its eyes come out) | 18.625 small bright bell ("people!") | 19.25 the spade of the man in red, one or two strokes to 20.4 | 19.5 gets up, stick on ground | 20.125 breath in | 20.375 leap, bells | 20.875 landing | 21.0 one proud jingle, then NOTHING | 21.5 cloth: the man in red turns his head; 22.25 back | 22.375 the book goes up | 22.5 to 23.5 silence | 23.0 a last soft bell as the arm sinks | 23.875 to 25.375 only wind | 25.875 very small bell of the Marotte | 27.0 cloth, he turns round | 27.25 a low breath from the wood | 27.375 slow steps on grass, one about every 0.8 s, the stick dragging | 27.5 on, far away the spade | 29.4 to 30.2 he is behind the tree: a rustle | 29.9 to 31.0 dark whoosh of the trees
 
 ## Decisions in version 2
 - He looks back at the Marotte while he skips: that is why he falls, and why we can look at his face.
@@ -42,7 +66,8 @@
 ## Weak spots of version 2
 - His turn from the close view to his back is one pose, while the camera is going back.
 - In his slow turn of the head two poses are narrow (a paper head turning): seen alone they look squeezed.
-- The poet's painted face looks down past his empty hand rather than straight at it.
+- The poet's painted face looks down past his empty hand rather than straight at it. That he is a poet is not said; he is a man who reads.
+- The lad with the plank is not seen again after 11.3 s.
 - The camera goes quickly from the poet to the builders (8.1 to 9.7) and from the pig to the path (11.9 to 12.9).
 - When he enters, the corner post of the house is behind him for the first second.
 

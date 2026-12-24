@@ -12,7 +12,7 @@ def drop(p):
     L=CLOCK['LAND']; return pick(p,[(0,-1500),(L-.25,-980),(L-.125,-420),(L,16),(L+.125,-22),(L+.25,6),(L+.375,0)])
 def fire(t):
     """how much red light there is"""
-    q=openq(step(t)) if t>=CLOCK['OPEN'] else 1.; s=openq(t) if 0 else q; k=lerp(1.,.42 if t>CLOCK['SNAP'] else 0.,clamp(q)**1.3) if t>=CLOCK['OPEN'] else 0.; return k*(1+.05*math.sin(t*9)+.035*math.sin(t*23))
+    q=openq(step(t)) if t>=CLOCK['OPEN'] else 1.; s=openq(t) if 0 else q; k=lerp(1.,.55 if t>CLOCK['SNAP'] else 0.,clamp(q)**1.3) if t>=CLOCK['OPEN'] else 0.; return k*(1+.05*math.sin(t*9)+.035*math.sin(t*23))
 def darkness(t):
     """he blows out the light: it flickers twice and is gone"""
     D=CLOCK['DARK']; return keys(t,[(D-.06,0.),(D+.04,.45),(D+.10,.25),(D+.2,.7),(D+.27,.55),(D+.42,1.)]) if t<D+.5 else 1.
@@ -44,7 +44,7 @@ SU=([480,600,700,800,900,1000,1090,1200,1340],[720,712,668,600,535,480,455,350,2
 def J(x,y,q,up,dy): x,y=np.asarray(x,float),np.asarray(y,float); s=np.interp(x,*SU)*q if up else -np.interp(x,*SL)*q; Y=np.minimum(y+s,1196.) if up else y+s; return np.stack([MX+(x-1100)*MS,GY+(Y-1186)*MS+dy],-1)
 def jaw(S,f,up,q,dy):
     xs=np.linspace(*((470,1180,26) if up else (186,1180,28))); ys=np.linspace(*((30,802,12) if up else (536,1192,8))); X,Y=np.meshgrid(xs,ys); S.mesh(f,J(X,Y,q,up,dy),uv=np.stack([X/1340,Y/1240],-1),shade=np.ones(X.shape))
-RED='''uniform sampler2D g; uniform float b; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); float l=clamp(dot(c.rgb,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,c.b-c.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); return vec4(k*b,c.a); }'''
+RED='''uniform sampler2D g; uniform float b,z; uniform vec2 c; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 a_=texture(g,v); vec3 cr=a_.rgb; float d=length(vec2(p.x*540.,-p.y*540.)-c)/z; float l=clamp(dot(cr,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,cr.b-cr.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); k+=vec3(.45,.13,.02)*exp(-d*d/62000.)*.6+vec3(.42,.34,.34)*exp(-d*d/7000.); return vec4(k*b,1.); }'''
 def throat(S,t,p,q,dy):
     P=_paths(S); U,L=J(P['up'][:,0],P['up'][:,1],q,True,dy),J(P['lo'][:,0],P['lo'][:,1],q,False,dy); e0,e1=L[-1],U[0]+np.array([20,-34]); d=e1-e0; n=np.array([d[1],-d[0]])/max(1,np.hypot(*d)); n=n if n[0]<0 else -n; w=clamp((p-CLOCK['OPEN']-.25)/.5)*clamp(1-q*1.6); lick=[]
     for i in range(6): ln=(46+80*rnd('fl',i)+26*math.sin(p*9+i*2.3))*w; A,B=e0+d*i/6-n*16*w,e0+d*(i+1)/6-n*16*w; T=e0+d*(i+.70)/6+n*ln*1.15+np.array([0,-46*w]); lick+=[(1-v)**2*A+2*v*(1-v)*(A+d*.02+n*ln*1.0)+v*v*T for v in np.linspace(0,1,9)]+[(1-v)**2*T+2*v*(1-v)*(B-d*.05+n*ln*.10)+v*v*B for v in np.linspace(.12,1,8)]
@@ -53,12 +53,12 @@ def throat(S,t,p,q,dy):
         A,c=TR._aff(S); m=S.polymask(pts@A.T+c)
         with S.group(keep=True) as F: S.fill((.85,.25,.05))
         S.layer(F,mask=m['tex']); return
-    with S.group(keep=True) as F: S.fill((1.,1.,.9)); TR.flames(S,MX-150,60+dy,420,t*1.2,1.,0.,1.,26)
+    with S.group(keep=True) as F: S.shader('vec4 image(vec2 p){ return vec4(1.,1.,.9,1.); }',{}); TR.flames(S,MX-150,60+dy,420,t*1.2,1.,0.,1.,26)
     with S.group(keep=True) as M:
         def fn(c):
             k=skia.Path(); k.moveTo(*pts[0]); [k.lineTo(*v) for v in pts[1:]]; k.close(); c.drawPath(k,skia.Paint(AntiAlias=True,Color=skia.ColorWHITE))
         S.draw2d(fn,w=2400,h=1500)
-    with S.group(mask=M['tex']): S.shader(RED,dict(g=F['tex'],b=lerp(1.,.55,clamp(q)))); S.points([(MX-150,60+dy)]*2,[(760,740),(300,290)],[(.50,.14,.03,.5),(.42,.20,.22,.9)],blend='add')
+    with S.group(mask=M['tex']): c_=S.project(MX-150,60+dy); S.shader(RED,dict(g=F['tex'],b=lerp(1.,.55,clamp(q)),c=(float(c_[0]),float(c_[1])),z=float(S.cam[3])))
 def look(p):
     c=CLOCK; return 'l' if c['OPEN']+1.4<p<c['SNAP'] else 'us'
 def mouth(S,t,p,inside,far=False):

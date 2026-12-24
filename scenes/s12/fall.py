@@ -9,7 +9,7 @@ T0,T1,TE=22.625,24.68,25.05      # the cut; they are stars; the camera is at res
 H0=170*3.7                       # his height when he goes over (FH and the camera of the shot before), in pixels
 P0=(480.,40.); R0=68.            # his middle on the screen then, and how far he has tipped
 U0=math.log(2.42)/math.log(19.6) # how near the Form is at the cut (19.6: at the end)
-A0,A1=(14.,74.),(-11.,198.)       # where he is on the Form (stage units): under the garland; the open night above and between the hands
+A0,A1=(20.,66.),(-11.,198.)       # where he is on the Form (stage units): under the garland; the open night above and between the hands
 def _near(t):
     v=clamp((t-T0)/(TE-T0),0,1); w=.5*(v**3-2*v*v+v)+3*v*v-2*v**3; return U0+(1-U0)*w
 def near(t,old):

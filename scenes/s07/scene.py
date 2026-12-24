@@ -126,7 +126,7 @@ def walls(S,t):
     p=step(t)
     for i,k,sh in((0,0,0.),(1,2,SB),(2,5,SU),(2,4,SU)):
         cam(S,t,sh); y0=FL[k]-1000
-        if k==5: S.sprite(S.wall[5],0,y0,w=1020,anchor=(.5,0),crop=(0,.79,1,1)); continue
+        if k==5: [S.sprite(S.wall[5],0,y0-d,w=1020,anchor=(.5,0),crop=(0,.79,1,1)) for d in(48,0)]; continue      # twice: up under the planks of the dais
         if i or t>LID+.4:
             if i==0 or t>DONE: S.sprite(S.wall[k],0,y0,w=1020,anchor=(.5,0))
             continue
@@ -168,7 +168,7 @@ def basket(S,t):
     if not up: foot(S,X,yb-4,300)
     if t>=LID-.375: rope(S,-806,py-36,top[0],top[1]+pop(t,LID,3,300)*-1,**({} if up else {}))
     S.sprite(S.t_blocks,X,yb,w=250,rot=a,anchor=(.5,1.),**k)
-    if t>=LID-.375:
+    if t>=LID or t>T0:                          # the rope has come down: now it holds the board
         for s in(-1,1): rope(S,top[0],top[1],X+s*112*math.cos(r)+10*math.sin(r),yb-12+s*112*math.sin(r),11)
 def props4(S,t):
     """two trumpeters, one on each side, large and firmly on the planks, one long blast together: the trumpets go up when the camera comes to them, stay up, and go down"""
@@ -211,7 +211,7 @@ GX,GY=508.,-40.                              # where her foot stands, from the e
 # ---- the emperor: few poses, each one held. fR, sz: his right forearm (angle, size). After a change here run bake_v2.py (every arm pose is a painting)
 BF=[dict(t=0,pose=dict(head=-3,torso=0,armR=-34,armL=42),fR=82.,sz=1.,hx=0.),
     dict(t=TURN,pose=dict(head=3,torso=2,armR=-34,armL=42),mv=4,ant=False),
-    dict(t=REACH,pose=dict(head=3,torso=4,armR=30.5,armL=42),fR=-143.,mv=4,ant=False),
+    dict(t=REACH,pose=dict(head=3,torso=4,armR=1.,armL=42),fR=-148.5,mv=4,ant=False),
     dict(t=LIFT,pose=dict(head=0,torso=3,armR=12.,armL=42),fR=-134.,mv=4,ant=False),
     dict(t=LEAN,pose=dict(head=0,torso=3,armR=24.,armL=42),fR=-134.5,mv=3,ant=False),
     dict(t=OFF,pose=dict(head=0,torso=2,armR=1.,armL=42),fR=-123.5,mv=3,ant=False),
@@ -230,7 +230,7 @@ def _carry(B):
 _carry(BF)
 def poseF(p):
     a=beats(p,BF,soft=0); q=dict(a['pose']); q['foreR']=(a['fR'],0,0,a['sz'],a['sz']); q['foreL']=-206; q['head']=(q['head'],a['hx'],0,turned(p),1)
-    q['mouth']=(-13,0,4,.92,1.); q['brows']=(0,0,-20); q['eyes']=(0,0,0,1.3,1.3)       # ONE face for the whole scene: the great golden rings, a straight mouth. It does not change for her, and it does not change when she falls
+    q['mouth']=(5,0,4,1.05,1.4); q['brows']=(0,0,-20); q['eyes']=(0,0,0,1.3,1.3)       # ONE face for the whole scene: the great golden rings, a straight mouth. It does not change for her, and it does not change when she falls
     q['crest']=pick(p,[(0,0),(TURN,-10),(TURN+.5,8),(TURN+.625,0),(CREST,-8),(CREST+.125,-26),(CREST+.25,-44),(CREST+.375,-36),(LOOK,-10),(LOOK+.5,8),(LOOK+.625,0)]); return q
 def faceF(p): return 'blank'
 def swapF(p): return dict(eyes='goldwide',brows='flat',mouth='flat')
@@ -238,7 +238,7 @@ def swapF(p): return dict(eyes='goldwide',brows='flat',mouth='flat')
 BM=[dict(t=0,rot=-24.,h=MH,pose=dict(head=-6,crest=0,earL=0,earR=0)),
     dict(t=NOD,rot=-31.,pose=dict(head=-17,crest=12,earL=26,earR=-16),mv=3),
     dict(t=LIFT,rot=-4.,h=M0,pose=dict(head=-4,crest=4,earL=24,earR=-18),mv=4,ant=False),
-    dict(t=LEAN,rot=-32.,pose=dict(head=-9,crest=10,earL=30,earR=-24),mv=3,ant=False),
+    dict(t=LEAN,rot=-29.,pose=dict(head=-9,crest=10,earL=30,earR=-24),mv=3,ant=False),
     dict(t=OFF,rot=2.,pose=dict(head=-6,crest=4,earL=24,earR=-18),mv=3,ant=False),
     dict(t=FEAR,rot=6.,pose=dict(head=7,crest=-16,earL=-70,earR=58),mv=3,ant=False),
     dict(t=AWAY,rot=-5.,pose=dict(head=4,crest=-16,earL=-64,earR=54),mv=5,ant=False)]
@@ -361,9 +361,9 @@ def tumble(S,t):
     # gx: where along the stick the point (x,y) lies: its middle, and nearer to the face when it comes close
     z0=camera(TR)[2]; T=lambda u:T0+u
     x=keys(t,[(T0,640),(T(.6),600),(T(1.1),430),(T(1.6),240),(T(2.2),100),(DUR-.2,0),(DUR,0)]); y=keys(t,[(T0,330),(T(.6),240),(T(1.1),60),(T(1.6),0),(DUR-.2,0),(DUR,0)])
-    H=keys(t,[(TR,M0*z0),(T(.25),M0*z0),(T(.75),1280),(T(1.35),1240),(T(1.9),980),(T(2.45),640),(DUR-.125,310),(DUR,300)]); gx=keys(t,[(T(.4),.52),(T(.9),.74),(T(2.0),.72),(T(2.7),.52)])      # she falls away from us: a little smaller at every storey, never all at once
+    H=keys(t,[(TR,M0*z0),(T(.25),M0*z0),(T(.75),1280),(T(1.35),1240),(T(1.9),980),(T(2.45),640),(DUR-.125,300),(DUR,300)]); gx=keys(t,[(T(.4),.52),(T(.9),.74),(T(2.0),.72),(T(2.7),.52)])      # she falls away from us: a little smaller at every storey, never all at once
     if t<T0+.6:                                   # first she simply drops in his world, straight down, away from the open hand; then the camera catches up with her
-        u=max(0.,t-TR); b=1-smooth(clamp((t-T0-.15)/.45)); wx=xw+keys(t,[(TR,0),(T0+.4,40)]); wy=yw+1900*u*u; x=x*(1-b)+(wx-c)*z*b; y=y*(1-b)+(wy-cy)*z*b; H=H*(1-b)+M0*z*b
+        u=max(0.,t-TR); b=1-smooth(clamp((t-T0-.15)/.45)); wx=xw+keys(t,[(TR,0),(T0+.4,40)]); wy=yw+2700*u*u; x=x*(1-b)+(wx-c)*z*b; y=y*(1-b)+(wy-cy)*z*b; H=H*(1-b)+M0*z*b
     a=math.radians(r); d=H*gx; big=1-smooth(clamp((p-DUR+.75)/.375)); v=lambda s,f:f*flut
     pose=dict(mouth=(0,0,14*big,1+.25*big,1+.75*big),eyes=(0,0,-4*big,1+.18*big,1+.18*big),brows=(0,0,-16*big),head=16*math.sin(k*1.7)*flut,crest=24*math.sin(k*2.1)*flut-26*streak*(1-flut),earL=26*math.sin(k*1.3)*flut+(44+7*(k%2))*streak*(1-flut),earR=-26*math.sin(k*1.9)*flut-(44+7*(k%2))*streak*(1-flut),thread=40*math.sin(k*1.1)*flut-(100+12*(k%2))*streak*(1-flut))
     (S.marA if p<DUR-.5 else S.mar).draw(x-d*math.sin(a),y+d*math.cos(a),H,t=t,pose=pose,face='shock',swap=SCREAM if p<DUR-.5 else None,rot=r,seed=9,screen=True,shadow=.5,shadow_off=(10,16),shadow_blur=18,rim=.5)
@@ -396,7 +396,7 @@ def draw(S,t):
             S.shader(TORN,dict(tx=g['tex'],e=e))
         if e>.05:                              # stones in the earth, just under the edge: we are under the ground now. They are gone before the last picture
             cam(S,t)
-            for i in range(11): S.sprite(S.t_grey,-820+165*i+60*(rnd('ex',i)-.5),EARTH+75+185*rnd('ey',i),w=60+95*rnd('ew',i),rot=360*rnd('er',i),anchor=(.5,.5),tint=(.50,.31,.19),edge=.6,shadow=.5,shadow_off=(3,6),shadow_blur=10)
+            for i in range(15): S.sprite(S.t_grey,-880+125*i+90*(rnd('ex',i)-.5),EARTH+62+(54*(i%3)+28*rnd('ey',i)),w=50+100*rnd('ew',i),rot=360*rnd('er',i),flip=bool(i%2),anchor=(.5,.5),tint=(.50,.31,.19),edge=.6,shadow=.5,shadow_off=(3,6),shadow_blur=10)
     e=smooth(clamp((t-DUR+.45)/.3))
     if t>=TR: tumble(S,t)
     red=smooth(clamp((-cy-1000)/1500)); L=lambda a,b:a+(b-a)*e; S.post.update(gain=(1+.05*red,1-.02*red,1-.09*red),vig=L(.38,.44),vcol=(L(.42,.32),L(.30,.17),L(.22,.18)),sat=1.03,expo=L(1.,1.06))

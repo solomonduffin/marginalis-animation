@@ -25,6 +25,6 @@ def saw():
 if __name__=='__main__': blocks(); grey(); saw()
 def sky():
     """the torn upper edge of the red cloth goes down behind the clouds of the throne: nobody could say what the red spikes were"""
-    a=cv2.imread('assets/plates/s07/sky.jpg').astype(np.float32); H,W=a.shape[:2]; k=W/900.; red=(a[...,2]>1.9*a[...,1]); red=cv2.medianBlur(red.astype(np.uint8)*255,21)>0; y0,y1=int(215*k),int(345*k); b=np.array([y0+np.argmax(red[y0:y1+80,x]) if red[y0:y1+80,x].any() else y1 for x in range(W)],np.float32)-9
-    B=342*k+5*np.sin(np.arange(W)/37.)+3*np.sin(np.arange(W)/11.); T=150*k; yy,xx=np.mgrid[:H,:W].astype(np.float32); my=np.where(yy<T,yy,np.where(yy<B,T+(yy-T)*(b-T)/(B-T),yy)); o=cv2.remap(a,xx,my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); sh=np.clip(1-(yy-B)/26.,0,1)*(yy>=B)*.6; cv2.imwrite('assets/plates/s07/sky_c2.jpg',np.clip(o*(1-sh[...,None]),0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95])
+    a=cv2.imread('assets/plates/s07/sky.jpg').astype(np.float32); H,W=a.shape[:2]; k=W/900.; B=342*k+5*np.sin(np.arange(W)/37.)+3*np.sin(np.arange(W)/11.); T=205*k; yy,xx=np.mgrid[:H,:W].astype(np.float32); my=np.where((yy>T)&(yy<B),2*T-yy,yy)       # the rays of the gold go on downwards, mirrored
+    o=cv2.remap(a,xx,my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); sh=np.clip(1-(yy-B)/26.,0,1)*(yy>=B)*.6; cv2.imwrite('assets/plates/s07/sky_c2.jpg',np.clip(o*(1-sh[...,None]),0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95])
 if __name__=='__main__': sky()

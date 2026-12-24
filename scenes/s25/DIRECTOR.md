@@ -19,3 +19,6 @@ Solomon: "traditional old European demonic chaos for sure at first", "generally 
 **Leave out:** the tug of war, the painter and her devil (they are in s11), any crowd that does several things at once.
 
 **Director, 13:40: longest length 19 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The scene does not exist yet in that version, and everybody missed it: "all the fear together is five seconds, nothing bad is done to anybody". So it carries the fear of the whole film. What I have seen of it is superb. One wish from the editor: ONE quiet picture in the middle of it (for example a single house, a light in the window, and the shadow of the great head coming over it, 1.5 s), so that the noise has something to break.

@@ -43,7 +43,7 @@ def emit(name,col,e): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node
 O={}
 def obj(n,nu,nv,mat): me=grid_mesh(n,nu,nv); me.materials.append(mat); o=bpy.data.objects.new(n,me); s.collection.objects.link(o); O[n]=(o,nu,nv); return o
 Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008); Mh=plaster('hand',(8,12),scr=.35,line=0.)
-obj('main',480,280,Mm); obj('Hp',96,200,Mh); [obj(f'Hf{i}',48,110,Mh) for i in range(5)]; SP=tl.parts_spec()
+obj('main',480,280,Mm); obj('Hp',96,200,Mh); obj('Ha',96,320,Mh); [obj(f'Hf{i}',48,110,Mh) for i in range(5)]; SP=tl.parts_spec()
 for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mh,finger=Mh)[sp[3]])
 ring=emit('ring',(1,.95,.86),3.); ringh=emit('ringh',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ringh)
 blk=bpy.data.materials.new('pupil'); blk.use_nodes=True; b=blk.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0,.0,.0,1); b.inputs['Roughness'].default_value=.05; b.inputs['Specular IOR Level'].default_value=.5; obj('pupil',80,60,blk)
@@ -139,6 +139,23 @@ if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples
 t0=time.time(); lim=88. if mode in('v2','c1') else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
+def clo_setup(f):
+    """the rippled disc closes into the ball: same camera and light as before and after it, the thin grid fades"""
+    u=f/tl.NCLO; setup(tl.clo_cam(u)); s.render.use_border=False
+    for n,(o,_,_) in O.items(): o.hide_render=True
+    for q in SOL: q.hide_render=True
+    for v in WIRE: v.outputs[0].default_value=1-tl.ramp(u,0,.35)
+    e=[n for n in Mm.node_tree.nodes if n.type=='MAP_RANGE' and n.interpolation_type=='LINEAR' and n.inputs[2].default_value==0. and n.inputs[3].default_value==0. and n.inputs[4].default_value==1.]; assert len(e)==1,len(e); e[0].inputs[1].default_value=max(1e-4,.05*(1-tl.ramp(u,.55,.85)))      # the coloured rim is gone when it meets itself
+    put('main',tl.clo_mesh(O['main'][1],O['main'][2],u))
+def arm_setup(phi,k,what):
+    """the being's own arm: it comes from behind the ball (the ball stands in front of the shoulder), elbow in the picture, open hand"""
+    s.render.use_border=False; setup(tl.LIDT)
+    for n,(o,_,_) in O.items(): o.hide_render=True
+    for q in SOL: q.hide_render=True
+    put('eye',tl.part(next(x for x in SP if x[0]=='eye'),tl.LIDT)); O['eye'][0].is_holdout=True
+    put('Ha',tl.harm(96,320,phi)); O['Ha'][0].is_holdout=what=='fing'
+    for i in range(5): put(f'Hf{i}',tl.hturn(tl.hplace(tl.hfinger(48,110,i,k)),phi))
+    c0=tl.hturn(tl.hplace(np.array([[[0,0,.2]]])),phi)[0,0]; aim(FIL,c0+[-1.5,-6.,1.5],c0); FIL.data.energy=120; FIL.data.size=4; BNC.data.energy=50
 def hand_setup(k,what):
     s.render.use_border=False; setup(tl.LIDT)
     for n,(o,_,_) in O.items(): o.hide_render=True
@@ -166,7 +183,10 @@ for w,f in dict.fromkeys(JOB):
     q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w in('nw','q','spi')
     tl.SPH[0]=None; tl.LIDK[0]=None
     if w=='sph': tl.SPH[0]=f/24; setup(tl.W_(f/24)); z,ox,oy=tl.sz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
-    elif w=='q': setup(f/240)
+    elif w=='q': tl.SPH[0]=99. if f/240<18.45 else None; setup(f/240)      # before 18.45 the ball is a true ball already
+    elif w=='clo': clo_setup(f)
+    elif w=='swg': arm_setup(tl.swing(f/tl.NSWG),0.,'hand')
+    elif w in('arm','fing3'): arm_setup(0.,f/24,'hand' if w=='arm' else 'fing')
     elif w=='spi': setup(f/240); z,ox,oy=tl.SPIZ; s.render.use_border=False; c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     elif w=='lid': tl.LIDK[0]=tl.lidk(tl.LID0+(tl.LID1-tl.LID0)*f/tl.NLID); setup(tl.LIDT)
     elif w in('hand2','fing2'): hand_setup(f/24,w[:4])

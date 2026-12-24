@@ -240,9 +240,20 @@ def hogs(S,p):
 def pigs(S,p):
     k=lambda s,q=1.:(0,1,1,0,-1,-1,0,0)[int(p*2*q+s)%8]
     for n,px,py,s,z in(('pigA',1400,985,0,1050),('pigB',1260,1095,3,740)): put(S,n,A(1.6*k(s),1,1,px,py),z)
-    B=A(1.1*k(2),1,1,1935,1550); put(S,'pigC_t',B@A(tail(p,0),1,1,1916,1372),130); put(S,'pigC',B,130)
-def pigD(S,p): B=A((0,0,1.5,1.5,0,0,-1,-1)[int(p*2+1)%8],1,1,2110,1740); put(S,'pigD_t',B@A(tail(p,2),1,1,2088,1640),-20); put(S,'pigD',B,-20)
-def tail(p,seed): return (0,26,0,-22,0,26,0,0)[int(p*8)%8] if int(p+seed*.7)%3!=2 else 0        # three quick wags, then still
+    B=A(1.1*k(2),1,1,1935,1550); curl(S,B,(1925,1370),TC,tail(p,0),130); put(S,'pigC',B,130)
+def pigD(S,p): B=A((0,0,1.5,1.5,0,0,-1,-1)[int(p*2+1)%8],1,1,2110,1740); curl(S,B,(2092,1646),TD,tail(p,2),-20); put(S,'pigD',B,-20)
+TC=[(0,0),(-13,1),(-23,-7),(-18,-18),(-5,-21),(2,-13),(-7,-3),(-21,4),(-32,9)]; TD=[(0,0),(-13,6),(-25,2),(-28,-10),(-19,-19),(-7,-16),(-6,-6),(-17,2)]      # the two curls as painted, from the root
+def tail(p,seed): u=(p+seed*.6)%2.5; return (0,1,0,-1,0,1,1,0)[int(u*8)] if u<1 else 0        # three quick wags in a second, then still
+def curl(S,B,o,P,w,z):
+    """a tail of one stroke: 0 the painter's curl, 1 flicked up and opened, -1 dropped"""
+    a=rad((0,38,-26)[w]); k=(1.12,1.28,1.2)[w]; q=[]
+    for i,(x,y) in enumerate(P): f=1+(.16*i/len(P) if w==1 else 0); x,y=x*k*f,y*k*(1. if w!=1 else .8); q.append(tr(B,(o[0]+x*cos(a)-y*sin(a),o[1]+x*sin(a)+y*cos(a))))
+    def f(c):
+        pa=skia.Path(); pa.moveTo(*q[0])
+        for i in range(1,len(q)-1): pa.quadTo(*q[i],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2)
+        pa.lineTo(*q[-1])
+        for col,wd,al in(((98,78,60),5.6,.85),((132,102,70),3.0,.9)): c.drawPath(pa,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(col[0]/255,col[1]/255,col[2]/255,al),Style=skia.Paint.kStroke_Style,StrokeWidth=wd,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join))
+    ink(S,f,('curl',P is TC,w,round(q[0][0],1),round(q[0][1],1)),(o[0]-75,o[1]-75,o[0]+40,o[1]+75),z)
 def barnman(S,p):
     z=880; n=int(round((p-HITS[1][0])*8)); a=0
     if n>=0 and p<HARD+.3: a=(34,34,33,30,18,6,0,0,0,-3,-3,16)[(n+3)%12]

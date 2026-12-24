@@ -1,8 +1,9 @@
-"""many stills of s19 in one turn of the GPU queue.  look19.py NAME t,t,t [cols] [big] [bake] [ss2]  -> out/tmp19/NAME.jpg (contact sheet); big: every still in full size too; bake: the drawings of the pinhole first"""
+"""many stills of s19 in one turn of the GPU queue.  look19.py NAME t,t,t|@file [cols] [big] [bake] [ss2]  -> out/tmp19/NAME.jpg (contact sheet); big: every still in full size too; bake: the drawings of the pinhole first"""
 import sys,os; R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R); sys.path[:0]=[R,os.path.join(R,'scenes','s19')]
 import importlib.util,traceback,time; from PIL import Image,ImageDraw; from kit.gpuq import gpu_slot
-name=sys.argv[1]; ts=[float(v) for v in sys.argv[2].split(',')]; c=int(sys.argv[3]) if len(sys.argv)>3 else 4; big='big' in sys.argv; os.makedirs('out/tmp19',exist_ok=True)
+name=sys.argv[1]; rd=lambda:[float(v) for v in (open(sys.argv[2][1:]).read() if sys.argv[2][0]=='@' else sys.argv[2]).split(',')]; ts=rd(); c=int(sys.argv[3]) if len(sys.argv)>3 else 4; big='big' in sys.argv; os.makedirs('out/tmp19',exist_ok=True)
 with gpu_slot('s19 frames'):
+    ts=rd()          # @file: the list is read when it is our turn
     from kit.engine import Stage
     t0=time.time(); S=Stage(ss=2 if 'ss2' in sys.argv else 1)
     if 'bake' in sys.argv: import pinbake; pinbake.bake(Stage(ss=1)); print('baked',round(time.time()-t0,1))

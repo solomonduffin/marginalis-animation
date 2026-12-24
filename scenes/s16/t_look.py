@@ -33,9 +33,9 @@ def shot(t,W=960):
     if k.get('island'): i=Image.open('assets/cut/s16/island_fold.png'); r=k['island']*h/i.size[0]; c.put('assets/cut/s16/island_fold.png',np.array([[r,0,x-.6*r*i.size[0]],[0,r,y-.455*r*i.size[1]],[0,0,1.]]))
     if k['name']=='G' and t>=act.LIT:
         e=act.eye(t); m=MAR.solve(e[0]+act.SHE[0],e[1]+act.SHE[1],act.SHE[2],dict(head=-6,earL=8,earR=-8,crest=6),False,0,1.,0,2,t); L=Cv(W); L.o[:]=0; L.o=np.zeros((L.H,L.W,3),'f4'); c0=c.o; c.o=c.o.copy(); c.pup(MAR,m,dict(face='worry',swap=act.she_face(t))); msk=np.zeros((c.H,c.W,1),'f4'); cv2.ellipse(msk,(int(e[0]*c.k+c.W/2),int(e[1]*c.k+c.H/2)),(int(e[2]*c.k),int(e[3]*c.k)),0,0,360,1.,-1); msk=msk.reshape(c.H,c.W,1); c.o=c0*(1-msk)+c.o*msk
-    if k['name']=='G' and t>=act.HIN:
-        dx,dy=act.hand_at(t); i=act.shut(t); q=near('hand2',i,3) or (near('hand',int(i/24*20),3)); c.put(q,full(0,dx,dy),.9)
-        if not has: c.put(C,act.laid(t,INK),1.1); q=near('fing2',i,3); (q and i>=5) and c.put(q,full(0,dx,dy),.9)
+    if k['name']=='G':
+        dx=dy=0; d,i=act.arm_at(t); q=near(d,i,3); q and c.put(q,full(0,dx,dy),.9)
+        if not has: c.put(C,act.laid(t,INK),1.1); q=near('fing3',i,3); (q and i>=5) and c.put(q,full(0,dx,dy),.9)
     if has: c.pup(P,M,a,sh,hide=('handR',)); c.put(C,act.compass(P,M,a),1.1); c.pup(P,M,a,sh,only=('handR',))
     else: c.pup(P,M,a,sh)
     o=Image.fromarray(c.o.clip(0,255).astype('u1')); d=ImageDraw.Draw(o); d.text((6,4),f'{t:.3f} {k["name"]} {a["face"]} T{T:.2f}',fill=(255,200,90)); return o

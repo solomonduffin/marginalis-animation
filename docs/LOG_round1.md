@@ -14,3 +14,7 @@
 | 13:50 to 14:30 | A pause of the machine's helpers; all of them went on afterwards |
 | 14:42 | s01 dives into May now (page repainted with s21's first frame, join 1.3 of 255) |
 | 14:45 | `render.py --final` refuses a scene that is longer than its limit; `tools/lengths.py` writes real lengths into edit/film.json; new order of the film: s01, the four pictures of the year, s02 to s10, the demons' hour, s11 to s19 |
+| 14:57 | First complete draft of the new film (9:43). Three strangers watched all of it: one who knows nothing, an editor, an auditor with the critique in hand. Reports: docs/views/whole_film_1.txt. Of the 13 points of the critique 9 are solved, 4 partly (the outburst from the hole, the fear, the giant, the middle of the film) |
+| 15:10 | Their findings went into the last section of every DIRECTOR.md. Main decisions: the flap of sky in s10 goes out and its time goes to six beings that push through the hole one by one; the hole stays in the sky of every world; the giant becomes a short echo that ends with his hand stretched out too late; s15 has one want (home); the shapes in s16 become one thought; the payoffs in s18 get more time |
+| 15:20 | s06: two holds of 0.75 s added (the painter's tear, his own eyes). s05, s07, s08 finished |
+| 15:32 | s25, the demons' hour, has its first final: the fear the film was missing. Quick stills now go far ahead of long finals in the queue. Temporary sound started for s05 to s08 (docs/SOUND_TEMP.md) |

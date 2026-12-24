@@ -1,4 +1,30 @@
-# s15 THE FOLDED LAND. VERSION 2 (24 December, 13:05), 25.0 s = 600 frames
+# s15 THE FOLDED LAND. VERSION 3 (round 1 of repairs, 24 December), 25.0 s = 600 frames
+He is home; it is torn; he wants to mend it and folds it up. Own eyes everywhere. The state before: `out/versions/s15_c1r1/`.
+Faces: `sad` 0.75 to 6.5 | `happy` with open eyes, he looks at them, 6.5; laughing 7.5 to 10.0 | `worry` 10.0 to 12.125 | `concentrate` 12.125 | `happy`, eyes on the gold line (the hope of the brief), 13.875 | `worry` 15.0 | `shock` 16.0 | `sad` 20.75 to the end.
+
+| s | shot | what happens |
+|---|---|---|
+| 0 to 5.5 | A | the pale ball, the camera comes down and nearer (1.42) to him. He gets up (2.25 to 2.75) beside the broken-off top of his tower, with the battlements and the great dial. 3.5 the line of light leaves the horizon, 5.1 at his feet; the valley stands behind it. 4.375 he leans towards it, his hand comes up |
+| 5.5 to 9.0 | H, close | he looks at the valley, still sad, one second. In front of the crooked house of scene 5 three people see him and lift their arms (6.0). 6.5 he knows them: `happy`, eyes open. 7.5 he laughs, his hand goes out to them |
+| 9.0 to 11.5 | N1 | the same place, the same people, from further off. 9.25 the crack starts among them, 10.75 at his feet. 9.875 the people start back, arms down, afraid. 10.0 `worry`, hand to his mouth |
+| 11.5 to 16.875 | N2, near (1.24) | on his knees, the Compass hugged. 12.5 its two points stand on both sides of the crack. 12.875 to 13.6 the legs close and the crack with them. 13.625 the gold line; 13.875 to 14.875 he smiles at it. 14.875 the first fold; `worry`. 15.625 he presses it down with hand and Compass, the page goes back. 16.0 all folds spring up and take him |
+| 16.875 to 25 | C, one shot, no cut | near on him, the folds hand him up along his ridge to the castle (16.875 to 18.375) while the page goes back: the great folding. 18.9 to 19.5 the mountain closes quickly, there is no jump any more. 19.625 to 20.25 the dark tear round the cap, 20.25 it comes off. 20.75 `sad`, he looks down. 21.5 to 21.9 the Marotte comes out of the hole, 22.25 she leans after him, 23.25 to 23.7 the folds take her. He dwindles into the upper right corner, gone by about 24.7. The ball alone, at rest from about 24.6 |
+
+## Sound events (seconds)
+0 to 2.2 air, the ball rises | 2.25 a stone rolls, 2.75 he stands up, one tired bell | 3.5 to 5.1 the line of light, a thin breath growing | 4.2 to 5.4 the valley stands up, riffle of card, castle about 4.6 | 6.0 to 6.25 three pairs of arms go up, cloth, far voices without words | 6.5 HOME, the tune of the valley, to 9.25 | 7.5 to 7.9 his hand goes out, a bell | 9.25 to 10.75 the crack: dry tearing coming nearer, the sound of the tear; the tune breaks off | 9.875 to 10.25 the people start back, cloth, small steps | 10.0 bells, he starts back | 12.5 two points on the paper | 12.875 to 13.6 it closes, step by step, 6 small creaks | 13.625 the gold line runs, 0.5 s | 13.875 to 14.875 silence, hope (perhaps two notes of the tune) | 14.875 one hard crack of card: the first fold | 15.5 hand and metal on card | 15.625 pressed flat, a dull push | 16.0 to 16.875 all folds, two by two, very loud; bells | 16.875 to 18.375 eleven pushes, eight a second, each hands him higher | 16.875 to 19.5 the great gathering, heavy card, strongest 18.4 to 19.4 | 19.625 to 20.25 a tear runs round | 20.25 the cap comes off, one dry crack, crumbs | 20.75 to 25 night, wind only | 21.75 one small bell, hers | 23.25 to 23.7 dry clicks, she is folded in | 24.5 to 25 nearly nothing
+MOVED (old -> new): line of light 4.25 -> 3.5; HOME 6.75 -> 6.5; crack at his feet 10.5 -> 10.75; first fold 14.375 -> 14.875; all folds 15.875 -> 16.0; cap 20.5 -> 20.25; Marotte 22.0 -> 21.75; folds take her 23.5 -> 23.25. The cuts are now 5.5, 9.0, 11.5, 16.875 (the cut at 19.75 is gone).
+
+## How it is made now
+- `act2.py`: all times, beats, `old(t)`. `scene.py`: one function a shot. The people of H, N1 and N2 are puppets (`folk`, vil_green, vil_orange, vil_yellow); places in `FOLK` are points in the picture of N1.
+- The land was rendered again (`render_r1.sh`, into `out/frames3d/s15_r1`: frames 50 to 101, 223 to 431, 2400, 2406 to 2422, and one large still for the close view in `hr/`), then inked (`inkr.py`, into `s15_rk`). Changed in it: the crooked house of scene 5 stands where the moated house stood; the astronomer, the lady in orange and the people of the underside are not in it (their painted-over traces were the ragged patch under his legs and the pink scrap on the ball); a tree stands before the straight-cut corner of the castle, the ground has no cut teal block (`land2.jpg`, `p_house.png`: `repair_art.py`). `fewer.py` is no longer needed.
+- `cpu.py`: stills without the GPU queue, about one second each (no tear light, no grade): `python scenes/s15/cpu.py out.jpg 6.4,7.2 .5 2`.
+- The Compass is in his left fist through the whole of N2: hugged, set, closed, pressing, thrown up. It is never laid down.
+- He sits on the ridge with both legs in front of the folds; his long shadow no longer falls on the folds (that was the see-through ghost shapes).
+- First and last frame as before; the ball turns at the old speed in the last picture. The grey of the moon round it is taken out.
+
+---
+# HISTORY: version 2 (13:05)
+## s15 THE FOLDED LAND. VERSION 2 (24 December, 13:05), 25.0 s = 600 frames
 He is home; it is torn; he wants to mend it and folds it up. Faces: `sad` 0.75 to 6.75 | `happy` 6.75 | `worry` 10.0 | `concentrate` 12.0 | `shock` 15.875 | `sad` 21.0 to the end. Own eyes everywhere. tools/acting.py: PASS (6 faces, none too short, body at rest 83 %).
 Half a second over the limit of the brief (24.5): the farewell on the ball needed it.
 

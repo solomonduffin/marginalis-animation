@@ -1,4 +1,4 @@
-"""s18 version 2: the land gets well. In the empty frame the ruled, grey, ruined land comes back as a drawing; colour runs out from the seam like water, and one thing after the other gets well. Page units (= picture units; the middle of the frame is 0,0)"""
+"""s18 version 3: the land gets well. In the empty frame the ruled, grey, ruined land comes back as a drawing; colour runs out from the seam like water, and one thing after the other gets well. Page units (= picture units; the middle of the frame is 0,0)"""
 import math
 from kit import *
 from kit.motion import clamp,smooth
@@ -19,7 +19,7 @@ def trees(S,p):
         j=(i*5)%12; t0=TREE+.0625*j; t0=round(t0*8)/8.; k=round((p-t0)*8)
         a,b=TR0[i],TR1[i]
         if k<0: x,y,h,r,sq=(*a,0,1.)
-        elif k<5: u=[.0,.3,.65,1.,1.][k]; x,y,h=(lerp(m,n,u) for m,n in zip(a,b)); y-=[0,46,40,0,0][k]; r=[0,-12,10,0,0][k]*(1 if i%2 else -1); sq=[.80,1.10,1.05,.82,1.05][k]
+        elif k<6: u=[.0,.22,.50,.78,1.,1.][k]; x,y,h=(lerp(m,n,u) for m,n in zip(a,b)); y-=[0,52,68,46,0,0][k]; r=[0,-14,-4,12,0,0][k]*(1 if i%2 else -1); sq=[.78,1.12,1.06,1.05,.80,1.05][k]
         else: x,y,h=b; r,sq=1.2*math.sin(p*1.571+i),1.
         S.points([(CX+x,y-2)],[(h*.62,h*.13)],(.06,.09,.05,.45)); S.sprite('assets/cut/s06/maytree.png',CX+x,y,h=h,anchor=(.5,.985),rot=r,sy=sq,sx=1/sq**.5,flip=bool(i%2),tint=(.98,1.02,.92))
 # ================================================================ 2 the ditch, straight as a ruler, becomes a brook again
@@ -37,7 +37,7 @@ class Squash:
     def __init__(s,S,k,y0): s.S=S; s.k=k; s.y0=y0
     def __getattr__(s,n): return getattr(s.S,n)
     def sprite(s,img,x=0,y=0,sy=1,**k): s.S.sprite(img,x,s.y0+(y-s.y0)*s.k,sy=sy*max(s.k,.05),**k)
-def houseup(p): return ok(p,HOUSE,[.13,.08,.50,1.22,.90,1.06,1.])
+def houseup(p): return ok(p,HOUSE,[.13,.08,.08,.24,.42,.60,.82,1.16,.92,1.05,1.])
 def house0(S,t): k=S.hk; S_=S if k==1 else Squash(S,k,318.); HOUSE0(S_,t)
 HOUSE0=None
 # ================================================================ 4 the red hats fly off, all together, like birds: place, width, lean, direction
@@ -65,11 +65,11 @@ def eyes(S,p):
         else: g=[.55,1.18,.94,1.][min(k-4,3)]; S.draw2d(window,key='s18win',w=80,h=130,x=X,y=y,sx=w/112.*g,sy=w/112.*g,shadow=.3,shadow_off=(2,3),shadow_blur=3)
 # ================================================================ 6 the golden poet
 def poet(p):
-    """k: 0 gold .. 1 flesh; u: how far he bends to his daisy; the spots of blue, picture units"""
-    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=pick(p,[(0,0.),(POET+1.,-.25),(POET+1.125,.6),(POET+1.25,1.08),(POET+2.25,.8),(POET+2.375,.35),(POET+2.5,.30)]); return k,u,[(-118.,52.,float(R))] if R else []
+    """k: 0 gold .. 1 flesh; u: how far he bends to his daisy; the spots of blue, picture units; o: how far he has turned to the Fool and holds the daisy out to him"""
+    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=pick(p,[(0,0.),(POET+.875,.30)]); o=pick(p,[(0,0.),(OFFER,-.12),(OFFER+.125,.35),(OFFER+.25,.80),(OFFER+.375,1.08),(OFFER+.5,1.),(CUT0,0.)]); return k,u,[(-118.,52.,float(R))] if R else [],o
 # ================================================================ the picture
 def acts(S,p,vt):
-    k,u,S.blots=poet(p); a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
+    k,u,S.blots,S.offer=poet(p); a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
     a['far']=lambda s,t:(eyes(s,p),hats(s,p,True)); a['field']=lambda s,t:trees(s,p)
     def stage(s,t): brook(s,p); st(s,t); hats(s,p,False)
     a['stage']=stage; return a
@@ -81,7 +81,7 @@ def well(S,vt):
     c=S.cc; S.camera(c[0],c[1],0,c[2]); S.layer_sprite(g,0,0,w=1920)
 #      how far the drawing, how far the colour has run from the seam (units)
 def drawn(t): return keys(t,[(PEN,0.),(PEN+1.,1250.,lambda u:u**1.3)])
-def ran(t): return keys(t,[(TREE-.625,0.),(TREE,150.,smooth),(TREE+.6,430.,smooth),(BROOK-.25,440.),(BROOK+.25,610.,smooth),(HOUSE-.25,620.),(HOUSE+.375,900.,smooth),(EYES-.75,910.),(EYES+.25,1300.,smooth)])
+def ran(t): return keys(t,[(TREE-.75,0.),(TREE-.125,170.,smooth),(TREE+.6,430.,smooth),(BROOK-.375,440.),(BROOK+.125,610.,smooth),(HOUSE-.375,620.),(HOUSE+.125,900.,smooth),(HATS-.25,910.),(HATS+.75,1300.,smooth)])
 HEALF='''
 uniform sampler2D g; uniform float A,C,ss; 
 float gr(vec2 u){ return dot(textureLod(g,u,0.).rgb,vec3(.3,.59,.11)); }
@@ -101,24 +101,29 @@ def land(S,t,vt):
 def initial(S,t):
     S.sprite(S.mg.ini,95.,692.,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8); outsider(S,clock(t),95.,692.+9*math.sin(t*1.7)*0,56,open=1.)
 P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=3,legR=-5)
-B=[dict(t=HEAL,pose=dict(P0,head=10),face='calm',swap=dict(eyes='left')),
+UPY=536.          # where he stands: in the grass, just inside the frame
+B=[dict(t=HEAL,pose=dict(P0,head=10),face='wonder',swap=dict(eyes='left')),
  dict(t=TREE+.25,pose=dict(P0,torso=-4,head=-6,armL=34,foreLo=40,armR=-20,foreRo=-14),face='wonder',swap=dict(eyes='left')),
- dict(t=HOUSE+.5,pose=dict(P0,torso=-5,head=-10,armL=34,foreLo=40,armR=-44,foreRo=-40),face='wonder',swap=dict(eyes='up')),
- dict(t=LOOK+.125,pose=dict(P0,torso=-5,head=-12,armL=84,foreLo=36,armR=-84,foreRo=-36,legL=8,legR=-10),face='wonder',swap=dict(eyes='up'),mv=4),
- dict(t=DOWN,pose=dict(P0,torso=-15,head=-16,armL=44,foreLo=-8,armR=-34,foreRo=-22,legL=6,legR=-8,shinR=-6),face='happy',swap=dict(eyes='down'),mv=4)]
-J=[(LEAP-.25,130,552,520,0,.90),(LEAP-.125,132,554,520,2,.80),(LEAP,60,404,520,-12,1.08),(LEAP+.125,-40,372,520,-8,1.06),(LEAP+.25,-140,520,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.),(LEAP+.75,-300,790,510,-6,1.06)]
-WALK=HEAL+.25
+ dict(t=HOUSE+.75,pose=dict(P0,torso=-5,head=-10,armL=34,foreLo=40,armR=-44,foreRo=-40),face='wonder',swap=dict(eyes='up')),
+ dict(t=EYES,pose=dict(P0,torso=-2,head=2,armL=16,foreLo=16,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
+ dict(t=OFFER+.5,pose=dict(P0,torso=-7,head=-6,armL=52,foreLo=44,armR=-26,foreRo=-20),face='wonder',swap=dict(eyes='left'),mv=4),          # somebody looks at him
+ dict(t=DOWN,pose=dict(P0,torso=-10,head=-15,armL=26,foreLo=20,armR=-24,foreRo=-20,legL=5,legR=-7),face='happy',swap=dict(eyes='down'),mv=4),          # his friends down there
+ dict(t=LINE,pose=dict(P0,torso=-6,head=-10,armL=74,foreLo=26,armR=-78,foreRo=-34,legL=58,shinL=-40,legR=-3,shinR=2),face='happy',swap=dict(eyes='down'),mv=3)]          # one foot over the line; there he stops
+J=[(LINE,96,540,520,0,1.),(LINE+.125,70,556,520,-2,1.03),(LINE+.25,52,574,520,0,.98),(LINE+.375,52,574,520,0,1.),(LEAP-.25,52,580,520,0,.90),(LEAP-.125,50,582,520,2,.80),(LEAP,0,440,520,-10,1.08),(LEAP+.125,-80,400,520,-8,1.06),(LEAP+.25,-160,560,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.)]
+WALK=HEAL+.375
 def fool(S,t):
     p=step(t); from pagecast import dm
-    a=beats(t,B,seed=11); x,y,h,r,sq=130.,552.,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
+    a=beats(t,B,seed=11); x,y,h,r,sq=130.,UPY,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
     if p>=J[0][0]: x,y,h,r,sq=[v[1:] for v in J if p>=v[0]-1e-6][-1]
     if p>=LEAP-.25: f,sw='happy',dict(eyes='down'); q=dict(torso=-14,head=2,armL=-20,foreLo=-14,armR=-50,foreRo=-30,legL=30,shinL=-60,legR=34,shinR=-62) if p<LEAP else dict(torso=-5,head=8,armL=100,foreLo=14,armR=-86,foreRo=-46,legL=70,shinL=-66,legR=-36,shinR=-40) if p<LEAP+.375 else dict(torso=-2,head=4,armL=84,foreLo=36,armR=-70,foreRo=-42,legL=12,shinL=-26,legR=8,shinR=-26)
     w=(p-WALK)*8; fl=False
     if w<6.5:          # he comes from where he stood and pulled, past the seam, to the other side of it; one step a pose
         if w<0: return
         i=int(round(w)); x=[-520,-410,-300,-190,-80,25,110][i]; y+=(0,-14)[i%2]; e=(1,-1)[i%2]; fl=i<6; q=dict(P0,torso=4,head=4,legL=22*e,legR=-22*e,shinL=-14*(e<0),shinR=-14*(e>0),armL=10-20*e,armR=-10-20*e)
-    if p<LEAP: VA.zonec.ground(S,x-4,549,150,9,.34)
+    if p<LEAP: VA.zonec.ground(S,x-4,y-1,150,11,.42)
     S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
+    if p<LINE:          # he stands IN the grass: blades before his shoes
+        for i,(dx,k) in enumerate(((-44,.40),(-8,.46),(34,.40),(66,.34))): S.sprite(f'assets/plates/s02/tuft{i%3}.png',x+dx,y+9,scale=k,anchor=(.5,.86),flip=bool(i%2),tint=(1.06,1.02,.88))
 def setup(S):
     global HOUSE0
     if HOUSE0 is None:

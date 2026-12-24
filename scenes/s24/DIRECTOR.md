@@ -24,3 +24,5 @@ The boat on the far water may keep its lantern. The leaves on the oak: one falls
 **What shines:** the window. After it comes, by a hard cut, the spring valley of s02 in full sun.
 
 **Director, 13:40: longest length 11 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:46: the picture is lovely, 8 s is too short for it. Longest length 11 s, and please use them.** Day, snow, dusk, night, the walk home and the windows now follow each other without a breath. This opening exists so that we LIVE in these places for a moment: 1.5 s of quiet day before the first flake; the flake on the hand held 1 s; the walk home at a tired man's pace; then the lit windows in the blue night at least 2 s, nothing else moving but snow and smoke. The hard cut to the morning of s02 comes out of that rest.

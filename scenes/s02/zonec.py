@@ -86,10 +86,10 @@ def fd(S,t,x,pose,grp='stand',T=None,grip=0,plant=False,Y=398,lift=0,toe=None,ar
     if toe is not None: x+=toe-F.point(M,'shinL',72,1185)[0]
     elif grp in('sit','prone'): x+=x-F.point(M,'hips',358,168)[0]      # x is where the hips are, however he is turned
     if toe is not None or grp in('sit','prone'): M=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)
-    more=0.
-    if plant: h=F.point(M,'foreR',*F.parts['handR']['at']); need=(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-need); more=min(420.,max(0.,need-1610)); Q=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)['m_stick']; S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.62,1,1),opacity=float(more>6),z=z,**(SH if more>6 else {}))
+    more=0.; lit={k:kw[k] for k in('tint','sat') if k in kw}      # the added end of the stick stands in the same light as he
+    if plant: h=F.point(M,'foreR',*F.parts['handR']['at']); need=(Y+4-h[1])/s/max(.3,math.cos(math.radians(T or 0))); F.parts['m_stick']['pivot'][1]=155.+max(0,1610-need); more=min(420.,max(0.,need-1610)); Q=F.solve(x,Y,FH_,po,flip=flip,seed=9,t=t)['m_stick']; S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.62,1,1),opacity=float(more>6),z=z,**lit,**(SH if more>6 else {}))
     F.draw(x,Y,FH_,t=t,pose=po,flip=flip,seed=9,show=show,z=z,**{**SH,**kw})
-    if more>6: S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.90,1,1) if more<170 else (0,.62,1,1),edge=.85,z=z)      # and once more on top, so that no end of the shorter stick shows across it
+    if more>6: S.sprite_m(os.path.join(F.dir,F.parts['m_stick']['img']),Q@np.array([[1,0,.0108*more],[0,1,more],[0,0,1.]]),crop=(0,.90,1,1) if more<170 else (0,.62,1,1),edge=.85,z=z,**lit)      # and once more on top, so that no end of the shorter stick shows across it
     F.parts['m_stick']['pivot'][1]=155.; return x,M
 LEAD=1160
 TL,TM=22,2                                        # the bell on the near ear hangs away from his eye while we are close

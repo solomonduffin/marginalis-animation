@@ -18,8 +18,9 @@ def probe(p):
     try: return int(sp.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().strip(','))
     except Exception: return 0
 def best(s):
-    c=[(os.path.getmtime(p),p) for p in (f'out/scenes/{s}.mp4',f'out/preview/{s}.mp4') if os.path.exists(p)]
-    fin=f'out/scenes/{s}.mp4'
+    D=os.environ.get('FILM_SRC','out/scenes')          # FILM_SRC=folder: cut from copies, so a render can replace its own file meanwhile
+    c=[(os.path.getmtime(p),p) for p in (f'{D}/{s}.mp4',f'out/preview/{s}.mp4') if os.path.exists(p)]
+    fin=f'{D}/{s}.mp4'
     return fin if os.path.exists(fin) else (c[0][1] if c else None)
 def slate(s):
     p=f'{W}/slate_{s["id"]}.png'; im=Image.new('RGB',(1920,1080),(233,221,192)); d=ImageDraw.Draw(im); f=lambda z:ImageFont.truetype('C:/Windows/Fonts/georgia.ttf',z); d.rectangle((60,60,1860,1020),outline=(120,60,40),width=4); d.text((960,460),s['name'],anchor='mm',font=f(84),fill=(70,45,35)); d.text((960,580),f"{s['id']}  {s['len']:.1f} s  (not made yet)",anchor='mm',font=f(38),fill=(120,60,40)); im.save(p); return p
@@ -46,7 +47,7 @@ def build(name,draft):
     sp.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',L,*au,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-af','apad','-t',f'{T:.4f}','-movflags','+faststart',tmp],check=True)
     want=sum(n for _,_,n in segs); got=probe(tmp)
     if got!=want: sys.exit(f'FRAME COUNT WRONG {got} != {want}; old film kept')
-    os.replace(tmp,out); print(out,f'{T/60:.0f}:{T%60:04.1f}',f'{got} frames',f'{os.path.getsize(out)/1e6:.0f} MB')
+    os.replace(tmp,out); print(out,f'{int(T//60)}:{T%60:04.1f}',f'{got} frames',f'{os.path.getsize(out)/1e6:.0f} MB')
     print(' '.join(f"{s['id']}:{'FINAL' if p and 'scenes' in p else 'preview' if p else 'SLATE'}" for s,(_,p,_) in zip(S,segs)))
 def grab(p,t,o,w=640): sp.run(['ffmpeg','-y','-loglevel','error','-ss',f'{max(0,t):.4f}','-i',p,'-frames:v','1','-vf',f'scale={w}:-2',o],check=True); return Image.open(o).convert('RGB')
 def cuts():

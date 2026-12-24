@@ -1,5 +1,66 @@
-# s06 ORDER, VERSION 2, ROUND 1 (24 December, after a stranger watched it without the story): 32 s, 768 frames
-This part holds. "VERSION 2, 21.5 s" and "VERSION 1" below are history (sources and bakes there are still true). The version the stranger saw: out/versions/s06_c1r1/ (code and video).
+# s06 ORDER: 24.0 s, 576 frames (director, 15:20)
+**Two holds were added in scene.py (HOLDS, inner()): the painter's tear and his own eyes. All times below this paragraph are ACTION seconds. Real seconds of the scene: up to 17.25 the same; from there to 20.25 add 0.75; after 20.25 add 1.5.** So: cut to the flower 18.125, the hand closes 18.875, IT BREAKS 19.75, his own eyes 20.25 (silence to 22.0), the crown glows 22.0, gold over his eyes 22.125 to 22.375, fingers open 22.625, the flower lies 23.125, the gold line shoots up 23.42, dark 23.56, end 24.0.
+
+# s06 ORDER, VERSION 2, ROUND 2 (24 December, second stranger): 22.5 s, 540 frames
+This part holds. Everything below the first line of dashes is history (its sources and bakes are still true). The version of 32 s: out/versions/s06_c1r2/ (code and video).
+All times are constants at the top of scene.py. `python scenes/s06/cpu.py 11.7,12.7 .45` draws any second without the GPU -> out/frames/s06_cpu.jpg.
+
+**Length:** 32.0 -> 22.5 s, the director's longest length. Gone: her canvas that turned over, the camera move to it and back, the painting of the stem and leaf, half a second in each rest.
+
+**His faces:** `power` (gold) 0 to 7.75 | `concentrate`, tongue out, gold 7.75 to 9.875 | `angry`, gold 17.625 to 19.5 | `sad`, HIS OWN EYES 19.5 to 20.875 (the gold runs down over them from 20.625) | `blank`, wide gold 20.875 to the end.
+
+## What happens
+| s | shot |
+|---|---|
+| 0 to 1 | Scene 5's last picture is a painted cloth; it goes up. Behind it the crooked country. |
+| 1 to 1.875 | One jump down the hill towards us, his shadow running under him; he lands at 1.375 with his shoes in the picture; we look over the country. |
+| 1.875 to 7.75 | Raise, strike, stand, three times. River (2.375 to 3). Fields and trees (4.25 to 5.125). Houses (6.25 to 6.75), and the same stroke goes on: he lifts the Compass from the houses to the horizon (6.625 to 7), and under it the towns stand up and the gate comes down (7.25). |
+| 7.75 to 9.875 | CLOSE. His arm comes from behind his chest; his fist holds the Compass under its joint, one leg on each side of the crooked house. It closes; the house goes thin; held; it falls over backwards (two poses) and lies flat, whole in the picture; he takes the Compass back. |
+| 9.875 to 11.875 | Closer. The flat house alone for half a second; the hatch; the man; the hat; blink; the painted smile. |
+| 11.875 to 14 | The people, near: a poet, two of the town, the painter with the king's portrait. All look up, all hats land, one red smile. The wall of portraits. The camera stands still. |
+| 14 to 17.375 | The painter puts the last touch to a poppy on his portrait and is glad. ALL PORTRAITS TURN ANGRY, the one on her easel too, a step nearer and lighter. Her eye opens wide, held 0.75 s. Her brush goes to the flower, stops, and paints it out in three strokes. We go to her face; the tear over the smile. |
+| 17.375 to 22.5 | The last flower. Annoyed, he takes the crooked stem, pulls it straight, it breaks; he is still angry. A petal lets go and falls past him; THEN his own eyes, sorry; nothing moves for 0.75 s. The whole crown (now inside the picture) turns gold, the gold runs down over his eyes, the empty face; the hand opens; the flower falls, lies 0.3 s. The line. Dark. |
+
+## Second: what is heard
+0.25 rope jerks, bar lifts off; 0.25 to 1.0 heavy painted cloth pulled up
+1.0 he gathers himself; 1.375 lands near us (soft thud)
+1.875 raises the Compass; **2.25 STRIKE ONE**; 2.375 to 2.875 the gold line runs to the horizon; 2.375, 2.625, 2.875 the river snaps straight in three pieces, done 3.0; quiet
+3.75 raises; **4.125 STRIKE TWO**; 4.375 to 5.125 one wave front to back, squares and trees every .125; quiet
+5.75 raises; **6.125 STRIKE THREE**; houses 6.375, 6.5, 6.625, 6.75
+6.625 the Compass goes up to the horizon; 6.75 to 7.25 gold line along it, old skyline sinks (low rumble); towns 6.875, 7.0, 7.125; **7.25 the gate (the strongest)**; quiet
+7.75 cut to him, the house creaks; 8.125 to 8.875 it is squeezed (wood groans higher and higher); 8.875 to 9.125 held, nothing
+9.125 it tips over; **9.375 LIES FLAT (slap, straw)**; 9.625 he takes the Compass back
+9.875 cut; silence; 10.375 the hatch opens; 11.125 the hat lands on the man; 11.375 he smiles
+11.875 cut to the people (a little talk); 12.25 all look up, silence; **12.625 ALL HATS LAND, one sound**; 12.875 all smile
+13.375, 13.5, 13.625 the portraits clap in, three times; then nothing
+14.0 cut to her; 14.375 one small touch of the brush: the poppy is done (one small warm note)
+**15.0 ALL PORTRAITS TURN ANGRY (one hard sound)**; 15.25 her eye opens; then nothing
+15.75 the brush goes to the flower and stops; 16.0, 16.125, 16.25 three broad brush strokes; then nothing
+16.5 a tear comes, runs 16.625 to 17.125
+17.375 cut; one flower, evening, almost silence; 17.625 to 18.0 he comes in; 18.125 the hand closes round the stem
+18.375, 18.5, 18.625 the stem creaks, 18.75 straight, taut; **19.0 IT BREAKS**
+19.25 the petal lets go, falls without a sound, lies at 19.875; **19.5 his own eyes**; silence to 20.5
+20.5 the crown glows (thin high note); 20.625 to 20.875 the gold runs down over his eyes; 20.875 the empty face
+21.125 the fingers open; 21.375 the flower is free; 21.625 it lies
+21.92 the gold line shoots up out of the cut stem; 22.06 dark; 22.5 end
+
+## Decisions of this round
+- The towns and the gate now have a cause: LIFTED in acting.py, a second half of the third stroke.
+- arm() draws both close arms. The shoulder is behind the chest; the old arm at the flower came from outside the picture.
+- The soft figures (digger with the grey patch, beam carrier, man in the red coat) are out of this scene; NEAR in scene.py puts two sharp people of the town there.
+- Folk (scene.py) inks the pale cut edge of every limb brown: no white seams in the clothes.
+- Sheep start near the tile they end on; tiles no longer begin as bare bars; the two women only stand; the Marotte keeps scene 5's face for the whole shot.
+- bake_r2.py (last of all bakes): portal.png, portar.png (angry portraits), pt_fear.png (her frightened eye), vil_orange_smile.png, vil_green_smile.png. No new source.
+- First frame: scene 5's new last picture (its round 2: six people of the kneeling crowd without the thin bent legs), carried into cloth.png by bake_cloth_patch.py. Run it only once; the cloth before it is out/versions/s06_c1r2/cloth.png. Last frame: as before.
+
+## Weak spots
+- His face in the wide shots is still small; the body tells it there.
+- The line at the end comes from the needs of scene 7, not from the story.
+- In the close shot of the house he holds the Compass in the other hand than on the hill.
+
+---
+# HISTORY: s06 ORDER, VERSION 2, ROUND 1 (24 December, after a stranger watched it without the story): 32 s, 768 frames
+(replaced by the part above) "VERSION 2, 21.5 s" and "VERSION 1" below are history (sources and bakes there are still true). The version the stranger saw: out/versions/s06_c1r1/ (code and video).
 All times are constants at the top of scene.py. scenes/s06/cpu.py draws any second without the GPU, about half a second a frame: `python scenes/s06/cpu.py 11.7,12.7 .45` -> out/frames/s06_cpu.jpg.
 
 **Length:** 21.5 -> 32.0 s. That is ten seconds more than DIRECTOR.md allows (20 + 1.5). Nearly every point of the stranger was "too fast"; ACTING.md rule 10 lets the holds have the time. No new business came in, except that we now SEE her paint the poppy. To shorten, take it from the three rests (4.75 to 5.5, 7.25 to 8.0, 10.6 to 11.375) and from 18.875 to 20, not from the last shot.

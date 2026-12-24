@@ -1,49 +1,50 @@
-# s13 THE BLUE HEAVEN, version 2, after the second round of repairs (24 December, 14:50). 27.0 s, 648 frames
-He is falling, the angels catch him, he is offered a hand; and he cannot let go. Brief: DIRECTOR.md. The state before these repairs (30.5 s): out/versions/s13_c1r2; before that (25.5 s): out/versions/s13_c1r1. Version 1 (22.0 s): `v1/scene_v1.py`. Everything under "VERSION 1" below is history: its times no longer hold.
+# s13 THE BLUE HEAVEN, version 2, after the second round of repairs (24 December, 15:25). 26.0 s, 624 frames
+He is falling, the angels catch him, he is offered a hand; and he cannot let go. Brief: DIRECTOR.md, with its last section of 15:06. The state before these repairs (30.5 s): out/versions/s13_c1r2; before that (25.5 s): out/versions/s13_c1r1. Version 1 (22.0 s): `v1/scene_v1.py`. Everything under "VERSION 1" below is history: its times no longer hold.
 
 ## What happens, and what he feels
 | s | on screen | his face |
 |---|---|---|
-| 0 to 0.25 | lapis with gold stars, as before | |
-| 0.25 to 3.2 | He falls in from above, head first, both fists on the Compass, turning half round. Near stars go up past him, each with one thin line of light. From 1.5 angels come in below; the four lowest join hands (2.4, 2.65). | `shock` |
+| 0 | lapis with gold stars, as before, and NEW: THE HOLE, small and torn, violet-white, at the upper right (screen (640,-262), radius 66). It gets smaller above him while he falls (44 at 3.25), still there behind the rings until 9.2. | |
+| 0.25 to 3.2 | He falls in from above, head first, both fists on the Compass, turning half round. Near stars go up past him, each with one thin line of light. From 2.0 he looks up at the hole. From 1.6 angels come in below; the four lowest join hands (2.4, 2.65). | `shock`, eyes tiny, from 2.0 eyes up |
 | 3.25 to 4.1 | THE CATCH. He drops in BEHIND the linked arms of the two lowest angels: their arms lie across his lap, give, and lift him again. Sparks at the hands. Both their faces are free. | `shock`, from 3.875 `wonder` |
-| 3.875 to 12.25 | He looks up. The ring closes over him (hands meet 3.5, 4.0, 4.4, 4.65). 4.1 to 6.75 the camera goes out. Ring of 24: 4.75 to 6.4. Ring of 36: 5.9 to 7.5. | `wonder` |
-| 7.375 to 8.1 | The last hands meet: a LIGHT is lit in the heart of the rose, behind him, five paper discs and thin rays. It is the sun of the end and of s14; from here on it is always there. Full rose 7.75 to 8.75. | `wonder` |
-| 8.25 to 10.5 | Two hands let go, a wide place opens in the ring beside the little angel; from 8.75 he sinks down to it and the camera goes with him. | `wonder` |
-| 10.125 to 11.0 | Her arm swings up, palm up; still from 11.0. | `wonder`, he does not see it |
-| 12.25 | He sees it. | `happy` |
-| 13.0 to 13.6 | The camera goes to him and the Compass. | |
-| 13.75 | He holds the Compass a little away from him and looks at it; the gold catches the light; the smile goes out. | eyes down on it, brows sad, mouth flat |
-| 14.875 to 15.75 | He smiles at her again; one hand comes off the Compass and goes out to hers; the camera goes with it. | `happy` |
-| 15.75 to 16.5 | Two hands, not touching. The other fist is still shut on the Compass. | |
-| 16.5 to 17.1 | He stretches for the last inch: the gap shrinks to almost nothing, AND in the same poses the Compass tips in his other fist. Held. Camera back 17.1 to 17.6. | `happy` |
-| 17.75 to 18.25 | The Compass runs down through his closed fist, faster and faster. He does not notice: he smiles at her. | `happy` |
-| 18.25 | It is out of his fist and falls. He sees it. | `shock` |
-| 18.75 to 19.5 | He takes the offered hand back and dives; two fists on it (18.875), held. | `shock` |
-| 19.5 to 20.0 | Up to his breast, both arms crossed over it. | |
-| 20.125 | He looks at her. Her hand is still open, empty. | `sad`, to the end |
-| 21.0 to 21.5 | The camera goes to her alone: her face and her hand. | |
-| 21.5 to 22.5 | Her head sinks; the fingers close in three states (21.75, 22.0, 22.25), her eyes shut (22.125). | |
-| 22.4 to 23.1 | The camera goes back, her arm goes down (22.5 to 23.25). The rose with its light is at his back; its orange falls on his sad face, held to 23.6. | `sad` |
-| 23.625 to 25.0 | It draws him away backwards, upright, the Compass in his arms, his face to her all the time; near stars run into the light with him. | `sad` |
-| 25.0 to 26.75 | He turns dark over six poses while he is in front of the light, a small black jester with his Compass; the picture comes to the middle, the rings open; he is a speck, gone at 26.875. Her ring closes without him (25.9). | |
-| 27.0 | The sun of s14 in the rings of angels. | |
+| 3.875 to 11.375 | He looks up. The ring closes over him (hands meet 3.5, 4.0, 4.4, 4.65). 4.1 to 6.4 the camera goes out. Ring of 24: 4.6 to 6.25. Ring of 36: 5.6 to 7.25. | `wonder` |
+| 7.0 to 7.75 | The last hands meet: a LIGHT is lit in the heart of the rose, behind him, five paper discs and thin rays. It is the sun of the end and of s14; from here on it is always there. Full rose 7.25 to 8.25. | `wonder` |
+| 7.875 to 9.875 | Two hands let go, a wide place opens in the ring beside the little angel; from 8.25 he sinks down to it and the camera goes with him. | `wonder` |
+| 9.5 to 10.375 | Her arm swings up, palm up; still from 10.375 (until 20.75). | `wonder`, he does not see it |
+| 11.375 | He sees it. | `happy` |
+| 12.125 to 12.75 | The camera goes to him and the Compass. | |
+| 12.875 | He holds the Compass a little away from him and looks at it; the gold catches the light; the smile goes out. | eyes down on it, brows sad, mouth flat |
+| 14.0 to 14.875 | He smiles at her again; one hand comes off the Compass and goes out to hers; the camera goes with it. | `happy` |
+| 14.875 to 15.625 | Two hands, not touching. The other fist is still shut on the Compass. | |
+| 15.625 to 16.25 | He stretches for the last inch: the gap shrinks to almost nothing, AND in the same poses the Compass tips in his other fist. Held. Camera back 16.25 to 16.75. | `happy` |
+| 16.875 to 17.375 | The Compass runs down through his closed fist, faster and faster. He does not notice: he smiles at her. | `happy` |
+| 17.375 | It is out of his fist and falls. He sees it. | `shock` |
+| 17.875 to 18.5 | He takes the offered hand back and dives; two fists on it (18.0), held. | `shock` |
+| 18.5 to 19.0 | Up to his breast, both arms crossed over it. | |
+| 19.125 | He looks at her. Her hand is still open, empty. | `sad`, to the end |
+| 20.0 to 20.5 | The camera goes to her alone: her face and her hand. | |
+| 20.5 to 21.6 | Her head sinks; the fingers close in three states (20.75, 21.0, 21.25), her eyes shut (21.125). Held. | |
+| 21.5 to 22.25 | The camera goes back, her arm goes down (21.625 to 22.4). The rose with its light is at his back; its orange falls on his sad face, held to 22.75. | `sad` |
+| 22.75 to 24.1 | It draws him away backwards, upright, the Compass in his arms, his face to her all the time; near stars run into the light with him. | `sad` |
+| 24.0 to 25.75 | He turns dark over six poses in front of the light, a small black jester with his Compass; the picture comes to the middle, the rings open; he is a speck, gone at 25.875. Her ring closes without him (24.9). | |
+| 26.0 | The sun of s14 in the rings of angels. | |
 
 ## Sound events (seconds in the scene)
-0.25 he drops into the picture; 0.25 to 3.2 air going past, steady and fast; 2.4, 2.65 hands join below him; 3.25 he lands in their arms (soft, cloth and all cap bells), 3.35 to 3.75 they give and lift him, and the air stops; 3.5, 4.0, 4.4, 4.65 hands join above him; 4.75 to 6.4 ring of 24; 5.9 to 7.5 ring of 36; 7.4 the light is lit, five soft paper discs 7.4 to 8.1; 7.75 to 8.75 the full rose, choir at its fullest; 8.25 two hands let go (one glass note backwards, or nothing); 8.75 to 10.5 down to her, choir thins to one voice; 10.1 to 11.0 her arm comes up (cloth); 11.0 to 12.25 stillness; 12.25 he sees it (one cap bell); 13.75 he looks at the Compass (it hums, till 14.9); 14.875 his hand comes off it (small metal tick), cloth to 15.75; 15.75 to 16.5 the quietest moment of the scene; 16.5 he stretches, the Compass creaks in his fist; 17.75 to 18.25 it runs through his fist (metal on skin, rising); 18.25 to 18.8 it falls: nothing at all; 18.875 two fists catch it (dry metal, all cap bells); 19.5 to 20.0 up to his breast; 20.125 to 21.5 silence; 21.75, 22.0, 22.25 her fingers close (almost nothing); 22.5 her sleeve goes down (cloth); 22.75 a slow warm swell begins, the only crescendo, to 26.5; 23.625 he is drawn away (cap bells going off); 25.9 last two hands meet without him (one glass note); 26.875 he is gone; 27.0 hard cut.
+0 the far crackle of the hole, getting thinner, gone by 4; 0.25 he drops into the picture; 0.25 to 3.2 air going past, steady and fast; 2.4, 2.65 hands join below him; 3.25 he lands in their arms (soft, cloth and all cap bells), 3.35 to 3.75 they give and lift him, and the air stops; 3.5, 4.0, 4.4, 4.65 hands join above him; 4.6 to 6.25 ring of 24; 5.6 to 7.25 ring of 36; 7.0 the light is lit, five soft paper discs 7.0 to 7.7; 7.25 to 8.25 the full rose, choir at its fullest; 7.875 two hands let go; 8.25 to 9.875 down to her, choir thins to one voice; 9.5 to 10.375 her arm comes up (cloth); 10.375 to 11.375 stillness; 11.375 he sees it (one cap bell); 12.875 he looks at the Compass (it hums, till 14.0); 14.0 his hand comes off it (small metal tick), cloth to 14.875; 14.875 to 15.625 the quietest moment of the scene; 15.625 he stretches, the Compass creaks in his fist; 16.875 to 17.375 it runs through his fist (metal on skin, rising); 17.375 to 17.9 it falls: nothing at all; 18.0 two fists catch it (dry metal, all cap bells); 18.5 to 19.0 up to his breast; 19.125 to 20.5 silence; 20.75, 21.0, 21.25 her fingers close (almost nothing); 21.625 her sleeve goes down (cloth); 21.9 a slow warm swell begins, the only crescendo, to 25.6; 22.75 he is drawn away (cap bells going off); 24.9 last two hands meet without him (one glass note); 25.875 he is gone; 26.0 hard cut.
 
 ## How it is made
 - `scene.py`: the beats are constants at the top; `ACT` is his acting for `kit.acting.beats`. `C_(v)` and `E_(v)` turn the times of the closing in version 2 and version 1 into today's; `KC` is how much quicker it runs. The last frame stays the same picture.
+- `hole()`: the tear of the film (`kit/tear.py`, `small`), painted straight on the sky, behind everything. It hangs in the sky (moves with 35 % of the camera, like the sky).
 - What he holds runs through his fist: `held()` puts the wrist so that the leg of the Compass lies in the fist (`hL`, `hR` = 1: that fist is on it; 0: open and free; `X` = 1: his arms cross over it, each fist on the far leg). `RUN` / `tipped()`: the Compass turns about his one fist and slides through it. After that `compass()` lets it fall in the picture to `FALL`. Can be copied by s14.
-- `near_ring`: the four lowest angels arrive first (`ARR`), `sag` is how their arms give. Until 8.75 he is drawn behind this ring (`behind` in `draw`).
-- `heart(t)`: the middle of heaven moves to his back while the camera is close on her (21.9 to 22.6, not seen).
+- `near_ring`: the four lowest angels arrive first (`ARR`), `sag` is how their arms give. Until 8.25 he is drawn behind this ring (`behind` in `draw`).
+- `heart(t)`: the middle of heaven moves to his back while the camera is close on her (21.0 to 21.7, not seen).
 - The light on him: he is drawn once and laid on top of himself in orange through a soft mask that points at the sun (`fool`, end).
-- First frame: the same stars in the same places as before (do not change seed 55 in `sky.py`: s12 ends on them). Last frame: the same sun, centre (0,0), radius 300.
+- First frame: the same stars in the same places as before (do not change seed 55 in `sky.py`: s12 ends on them), and the hole. Last frame: the same sun, centre (0,0), radius 300.
 
 ## Weak spots
 - She has one painted face: open eyes or shut, and her head's tilt.
-- From 6 to 9 s he is small; his wonder is read from the near pictures before (3.9 to 5.5) and after (10 to 12.2).
-- The look at the Compass (13.75) uses his sad brows and a flat mouth, a mixture the brief does not name; with the smile left on nobody saw a doubt.
+- From 5.5 to 8.7 s he is small; his wonder is read from the near pictures before (3.9 to 5.3) and after (9.5 to 11.3).
+- The look at the Compass (12.875) uses his sad brows and a flat mouth, a mixture the brief does not name; with the smile left on nobody saw a doubt.
 - Her hand and face are a little softer than his in the closest view.
 
 ---

@@ -39,7 +39,13 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 86r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
 - Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 98r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
 - Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 98r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
+- Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 98r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
 - Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 99r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
+- Livre de la Vigne nostre Seigneur, MS. Douce 134, fol. 99r (detail), French illuminator, 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
+
+### Bodleian Libraries, University of Oxford, MS. Douce 134
+
+- Livre de la Vigne nostre Seigneur, fol. 50v, Unknown French illuminators, c. 1450-1470. CC BY-NC 4.0. <https://digital.bodleian.ox.ac.uk/objects/171e2f9a-37fa-4d0b-ac70-9cab486f7ace/>
 
 ### British Library
 
@@ -150,6 +156,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - Gathering Twigs, Simon Bening, about 1550. CC0. <https://www.getty.edu/art/collection/object/103RXG>
 
+### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 2
+
+- February Calendar Page; Working in a Vineyard; Pisces, Workshop of the Master of the First Prayer Book of Maximilian, about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/103S7P>
+
 ### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 276v
 
 - Saint John the Baptist Preaching and Christ with the Apostles, Master of James IV of Scotland (workshop circle), about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/105VY3>
@@ -169,6 +179,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 4v
 
 - July Calendar Page; Mowing; Leo, Workshop of the Master of the First Prayer Book of Maximilian, about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/105VVN>
+
+### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 5
+
+- August Calendar Page; Reaping; Virgo, Workshop of the Master of the First Prayer Book of Maximilian, about 1510-1520. CC0. <https://www.getty.edu/art/collection/object/105VVR>
 
 ### J. Paul Getty Museum, Ms. Ludwig IX 18, fol. 5v
 

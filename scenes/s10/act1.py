@@ -1,16 +1,18 @@
-"""s10, version 2, 0 to 14.25 s: one set (the tower before the tear), one want: to shut it.
-0-3 they rush out over him | 3-7.1 he hauls the great flap across the light, a claw takes it from him | 7.1-14.25 the Compass: the circle, one breath of hope, it rips open twice as wide."""
+"""s10, round 1 of the repairs, 0 to 15.0 s: one set (the tower before the tear), one want: to shut it.
+0-3 they rush out over him, he curls up | 3-7.25 he hauls the great flap across the light, a claw takes it from him | 7.25-15 the Compass: the circle, one breath of hope, the line snaps, it rips open twice as wide.
+He is the robed actor of scene 9 (actor10.py): his hands and feet go where they are told. Poses in units of a figure 372 high, from the point on the floor under him, for facing LEFT."""
 from world import *
+import actor10 as Ac
 from kit import tear as TR
 from kit.tear import tear as ktear
 from kit.motion import _mix
 def mix_(a,b,u): return tuple(v if i<3 else b[i] for i,v in enumerate(_mix(a,b,u))) if isinstance(b,tuple) else _mix(a,b,u)
-TC=(40.,-10.); R0=430.; TX,TY=-20.,300.; TW=740; H=560.; FLOOR=TY+20; END=14.875
-RUN,LEAP,CATCH,GRIP,SPRING,LAND=3.5,3.875,4.0,6.375,6.875,7.25
-PICK,DRAW0,DRAW1,SHUT0,SHUT1,HOPE,SNAP,GASP,WORRY=8.0,8.875,9.75,9.875,10.375,10.75,11.75,12.25,13.375
-LINE=11.625          # the gold line breaks; two poses later (SNAP) the page rips
+TC=(40.,-10.); R0=430.; TX,TY=-20.,300.; TW=740; H=560.; FLOOR=TY+20; END=15.0; KH=H/372.
+DIVE,UP,RUN,LEAP,CATCH,FEET=1.0,2.875,3.5,4.0,4.125,4.5
+TUG=(4.75,5.125,5.5); CLAW,GRIP,SEEN,PULL,SPRING,LAND=5.75,6.0,6.25,6.75,6.875,7.25
+PICK,STAND,DRAW0,DRAW1,SHUT0,SHUT1,HOPE=7.75,8.125,8.375,9.125,9.25,9.75,10.125
+LINE,GASP,SLIT,RIP,DROP,WORRY=11.25,11.5,11.625,12.0,12.75,13.5          # the gold line snaps | he sees it | a slit of light | the page rips | the Compass falls | hands on his head
 FD='assets/cut/fool/motley/'
-SHOW=('robe','crown')
 _kt=ktear
 def ktear(S,x,y,r,t,**k):
     """the tear of the kit; for cpu.py (layout check without the GPU) only its outline and the great flap"""
@@ -23,123 +25,153 @@ def ktear(S,x,y,r,t,**k):
     S.layer(F,mask=S.hm['tex']); T.group=S.hm; T.mask=S.hm['tex']; T.light=F['tex']
     if g('ring',1)>0: a=np.linspace(0,2*np.pi*g('ring',1),90); [S.disc(*T.pt(TR.RING*math.sin(u),-TR.RING*math.cos(u)),4,(1,.8,.2)) for u in a]
     P=TR._flap(S,T,0,t,1.,g('haul',0))[0]; S.mesh('assets/cut/page/vellum.png',P[...,:2]*r+np.array([x,y])); return T
-# ---------------------------------------------------------------- arms that really reach: two bones, one target
-def reach(P,x,y,h,pose,flip,rot,seed,p,side,to,open_=False,bend=1,squash=1.,k=1.):
-    """angles for the arm on `side` ('L' or 'R' of the rig) so that the fist (or the open palm) lies on the stage point `to`"""
-    a,f=('armL','foreLo' if open_ else 'foreL') if side=='L' else ('armR','foreRo' if open_ else 'foreR'); hp=((215,560) if side=='L' else (205,560)) if open_ else P.parts['handL' if side=='L' else 'handR']['at']
-    q={n:v for n,v in pose.items() if n not in(a,f)}; q[a]=(0,0,0,k,k); M=P.solve(x,y,h,q,flip,rot,squash,1.,seed,p); S=np.array(P.point(M,a,*P.parts[a]['pivot'])); E=np.array(P.point(M,f,*P.parts[f]['pivot'])); W=np.array(P.point(M,f,*hp)); T=np.array(to,float)
-    L1,L2=np.hypot(*(E-S)),np.hypot(*(W-E)); v=T-S; d=min(max(np.hypot(*v),abs(L1-L2)+1),L1+L2-.5); A=math.acos(max(-1,min(1,(L1*L1+d*d-L2*L2)/(2*L1*d)))); th=math.atan2(v[1],v[0])+bend*A; E2=S+L1*np.array([math.cos(th),math.sin(th)]); T2=S+v/max(np.hypot(*v),1e-6)*d; ph=math.atan2(*(T2-E2)[::-1])
-    sg=-1 if flip else 1; w=lambda q:(q+180)%360-180; t1=w(math.degrees(th-math.atan2(*(E-S)[::-1]))*sg); t2=w(math.degrees(ph-math.atan2(*(W-E)[::-1]))*sg-t1); return {a:t1 if k==1 else (t1,0,0,k,k),f:t2}
-def onhead(P,x,y,h,pose,flip,rot,seed,p,L=(10,150),R=(980,330),k=1.12):
-    """both open hands on his cap"""
-    M=P.solve(x,y,h,pose,flip,rot,1.,1.,seed,p); o={}
-    for s,q in(('L',L),('R',R)): o.update(reach(P,x,y,h,pose,flip,rot,seed,p,s,P.point(M,'head',*q),True,-1 if (s=='L')!=flip else 1,k=k))
-    return o
 # ---------------------------------------------------------------- what the page does
 def haul(p):
-    if p<2.75: return .10+.05*math.sin(p*5)
-    if p<CATCH: return pick(p,[(2.75,.30),(2.875,.52),(3.0,.66),(3.125,.70),(3.25,.67),(3.375,.70),(3.5,.68),(3.625,.70),(3.75,.68)])           # the wind lays it over the light: that gives him the idea
-    if p<SPRING: return pick(p,[(CATCH,.69),(4.375,.73),(4.5,.77),(4.625,.79),(5.0,.82),(5.125,.86),(5.5,.90),(5.625,.93),(6.0,.97),(6.125,1.0),(6.75,.985)])
-    return pick(p,[(SPRING,.72),(7.0,.36),(7.125,.05),(7.25,-.0),(7.375,.12),(7.5,.06),(7.625,.10)])
+    if p<2.375: return .10+.04*math.sin(p*5)
+    if p<CATCH: return pick(p,[(2.375,.26),(2.5,.44),(2.625,.58),(2.75,.64),(2.875,.57),(3.0,.60),(3.125,.585),(3.25,.595),(3.5,.585),(3.75,.595)])           # the last of them knocks the flap loose: it swings down and hangs before the light. That gives him the idea
+    if p<PULL: return pick(p,[(CATCH,.60),(4.25,.615),(4.375,.67),(FEET,.72),(TUG[0],.76),(TUG[0]+.125,.81),(TUG[1],.85),(TUG[1]+.125,.89),(TUG[2],.93),(TUG[2]+.125,.97),(6.375,.965),(6.5,.98),(6.625,.965)])
+    return pick(p,[(PULL,.88),(SPRING,.66),(7.0,.36),(7.125,.05),(LAND,-.0),(7.375,.12),(7.5,.06),(7.625,.10)])
 def shut(p):
     if p<SPRING: return .30*prog(haul(p),.79,1.) if p>=CATCH else 0.
-    if p<SHUT0: return pick(p,[(SPRING,.16),(7.0,0.)])
-    if p<SNAP+.125: return pick(p,[(SHUT0,.22),(10.0,.50),(10.125,.76),(10.25,.93),(SHUT1,1.)])
-    return pick(p,[(0,.55),(SNAP+.25,.12),(SNAP+.375,0.)])
-def grow(p): return pick(p,[(0,0.),(SNAP+.125,.18),(SNAP+.25,.62),(SNAP+.375,1.08),(SNAP+.5,1.0)])
-def flaptip(S,T,h,row=-4,col=7): P=TR._flap(S,T,0,T.t,1.,h)[0][row,col]; return float(P[0]*T.r+T.x),float(P[1]*T.r+T.y)
+    if p<SHUT0: return pick(p,[(SPRING,.10),(7.0,0.)])
+    if p<SLIT: return pick(p,[(SHUT0,.22),(9.375,.50),(9.5,.76),(9.625,.93),(SHUT1,1.)])
+    return pick(p,[(SLIT,.96),(SLIT+.125,.90),(SLIT+.25,.86),(RIP,.62),(RIP+.125,.34),(RIP+.25,.12),(RIP+.375,0.)])
+def grow(p): return pick(p,[(0,0.),(RIP+.125,.18),(RIP+.25,.62),(RIP+.375,1.08),(RIP+.5,1.0)])
+def flaptip(S,T,h,row=-7,col=7): P=TR._flap(S,T,0,T.t,1.,h)[0][row,col]; return float(P[0]*T.r+T.x),float(P[1]*T.r+T.y)
 # ---------------------------------------------------------------- the dark shapes that rush out over us
 def dark(S,name,x,y,s,rot,flip=False,**k): S.sprite(name,x,y,scale=s,rot=rot,flip=flip,anchor=(.5,.5),tint=(.20,.13,.30),contrast=1.1,edge=0,**k)
 def shape(S,k,x,y,s,ro):
     CA='assets/cut/cast/'
     if k=='claw':
-        k_=s*1.35; r=math.radians(ro); T_=np.array([math.cos(r),math.sin(r)]); e=np.array([x+(236*T_[0]-78*T_[1])*k_,y+(236*T_[1]+78*T_[0])*k_]); c=np.array([TC[0]+30,TC[1]+10.]); D=np.hypot(*(c-e))
+        k_=s*1.35; r=math.radians(ro); T_=np.array([math.cos(r),math.sin(r)]); e=np.array([x+(236*T_[0]-78*T_[1])*k_,y+(236*T_[1]+78*T_[0])*k_]); c=np.array([TC[0]-30,TC[1]-60.]); D=np.hypot(*(c-e))
         if D>110:       # the forearm goes on, thinner and thinner, back into the light
             U=np.linspace(0,1,20)[:,None]; q=e*(1-U)**2+2*U*(1-U)*(e+T_*D*.5)+c*U*U; d=np.gradient(q,axis=0); d/=np.maximum(np.hypot(*d.T),1e-6)[:,None]; N=np.stack([-d[:,1],d[:,0]],1); w=lerp(30*k_,4.,1-(1-U)**1.5)*(1+.08*np.sin(U*40)); S.mesh('assets/cut/page/vellum.png',np.stack([q+N*w,q,q-N*w],1),shade=np.full((20,3),1.)*(.8+.2*np.sin(U*44)),tint=(.085,.058,.125))
         dark(S,CA+'sitter/foreR.png',x,y,k_,ro)
     elif k=='wing': dark(S,CA+'simurgh/wingR.png',x,y,s*1.5,ro)
-    elif k=='wings': S.eth.draw(x,y+260*s,520*s,t=S.T,rot=ro,tint=(.17,.11,.26),edge=0,seed=61)
     elif k=='horned': dark(S,'assets/cut/s10/sil_horned.png',x,y+45*s,s,ro)
     elif k=='giant': S.giant.draw(x,y+340*s,760*s,t=S.T,rot=ro,tint=(.17,.11,.26),edge=0,seed=62,pose=dict(armL=20,armR=-20))
-    elif k=='bird': S.simurgh.draw(x,y+200*s,430*s,t=S.T,rot=ro,tint=(.18,.12,.28),edge=0,seed=63)
-    elif k=='arms':
-        for i in range(9): a=-104+26*i+ro; r=math.radians(a); S.sprite(FD+'foreL_open.png',x+math.sin(r)*60*s,y-math.cos(r)*60*s,scale=s*.62,rot=a+180,anchor=(.48,.08),tint=(.20,.13,.30),edge=0)
-        S.points([(x,y)],[150*s],(.075,.05,.11,1.))
-    elif k in('pyramid','sting'): dark(S,C+f'sil_{k}.png',x,y,s*.86,ro)
-#      start  what      flies to (degrees, 0 right, 90 down)   size  rot0  spin
-RUSH=[(.75,'horned',-128,.85,-8,-14),(1.0,'wing',-28,1.0,8,20),(1.25,'claw',172,1.1,6,8),(1.5,'giant',-84,.95,-6,10),(1.75,'pyramid',38,.95,0,16),(2.0,'arms',-150,.90,0,-26),(2.25,'sting',-40,.95,-20,40)]
+    elif k=='sting': dark(S,C+f'sil_{k}.png',x,y,s*.86,ro)
+#      start  what      flies to (degrees, 0 right, 90 down)   size  rot0  spin.  Five, one after the other, each to its own side; nothing passes before him while he throws himself down
+RUSH=[(.5,'horned',-132,.92,-8,-14),(.875,'wing',-24,1.05,8,20),(1.25,'claw',172,1.1,6,8),(1.625,'giant',-80,.95,-6,10),(2.0,'sting',-148,.95,-20,30)]; FLY=.95
 def rush(S,p,off=(0,0),grow_=1.):
     for t0,k,a,sz,r0,sp in RUSH:
-        u=(p-t0)/.75
+        u=(p-t0)/FLY
         if not 0<=u<=1.01: continue
-        s=.10*math.exp(3.35*u)*sz; d=900*(math.exp(2.4*u)-1)/(math.e**2.4-1)*1.15; r=math.radians(a); shape(S,k,TC[0]+math.cos(r)*d+off[0]*s,TC[1]-10+math.sin(r)*d*.72+off[1]*s,s*grow_,r0+sp*u)
-# ---------------------------------------------------------------- him
-def fool(S,p,T):
-    """(x, y, height, kwargs), and which hand holds the Compass"""
-    P=S.fool2 if (1.125<=p<3.125 or CATCH<=p<SPRING or 8.5<=p<HOPE or p>=WORRY) else S.fool; h=H; seed=2; q=lambda **k:k; dg=lambda a:dangle(p,a,1.5 if a>.8 else .7)
-    fc,sw=pick(p,[(0,('shock',{'eyes':'wide'})),(3.125,('effort','')),(SPRING,('shock',{'eyes':'wide'})),(PICK,('conc','')),(HOPE,('happy','')),(GASP,('shock',{'eyes':'wide'})),(WORRY,('worry',''))]); 
-    look=lambda e:{'eyes':e}
-    if fc=='effort': fc,sw='concentrate',{'eyes':'left' if p<4.4 else 'tight' if p>=4.875 else 'left','mouth':'flat' if p<CATCH else 'mad'}
-    elif fc=='conc': fc,sw='concentrate',{'eyes':'left'}
-    elif fc=='happy': sw={'eyes':'left'}
-    elif fc=='worry': sw={'eyes':'left'}
-    out=lambda x,y,fl,ro,ps,show,**k:(P,x,y,h,dict(pose=add(dg(k.pop('sw',.5)),ps),face=fc,swap=sw,flip=fl,rot=ro,show=SHOW+show,seed=seed,parts_fx=dict(robe=dict(wave=(k.pop('blow',10),760,-p*9,1),wave_pin='top'),crown=dict(glint=.5)),**k))
-    if p<1.125:         # thrown back, an open hand against the light
-        A=q(root=(9,0,0),torso=7,head=9,armL=84,foreLo=42,armR=-68,foreR=-40,h_compass=76,crest=16,earL=14,earR=-16); return out(-150,FLOOR,True,0,A,('compass','openL'),blow=22,sw=1.4)
-    if p<3.125:         # he throws himself down, both hands over his head
-        i=min(3,int((p-1.125)*8+.01)); ro=(-22,-52,-80,-78)[i]; x=(-60,60,190,190)[i]; y=FLOOR+(-14,10,0,0)[i]; base=q(torso=(4,8,8,8)[i],head=(6,10,12,12)[i],crest=10)
-        if p>=2.875: ro,x,y=((-56,150,FLOOR),(-34,110,FLOOR))[int((p-2.875)*8+.01)]; base['head']=0
-        return out(x,y,True,ro,{**base,**onhead(P,x,y,h,base,True,ro,seed,p)},('openL','openR'),blow=16,sw=.9,sleeves='front')
-    if p<RUN: b=q(torso=-3,head=8,armL=46,foreLo=52,armR=-30,foreRo=-20,crest=6); return out(70,FLOOR,False,0,b,('openL','openR'))          # he has seen the flap: that is how to shut it
-    if p<LEAP:          # three running steps to the edge
-        i=int((p-RUN)*8+.01); x=(0,-90,-165)[i]; b=q(root=(-8+3*i,0,(-14,0,-14)[i]),torso=-8,head=6,armL=(70,30,80)[i],foreLo=(30,20,20)[i],armR=(20,-40,24)[i],foreRo=-10); return out(x,FLOOR,False,(-3,3,-3)[i],b,('openL','openR'),sw=1.4,blow=18)
-    if p<SPRING:        # both fists on the flap
-        hl=haul(p); tx,ty=flaptip(S,T,hl); tip2=flaptip(S,T,hl,-4,9); 
-        if p<4.625: i=int((p-LEAP)*8+.01); ro=(4,10,-6,4,8,12)[min(i,5)] if i>=0 else 0; x=tx+38; y=min(FLOOR,ty+470) if p>=CATCH else FLOOR-70; b=q(root=(0,0,0),torso=-2,head=-10,crest=14)
+        s=.13*math.exp(2.95*u)*sz; d=1080*(math.exp(2.3*u)-1)/(math.e**2.3-1); r=math.radians(a); shape(S,k,TC[0]-50+math.cos(r)*d+off[0]*s,TC[1]-70+math.sin(r)*d*.72+off[1]*s,s*grow_,r0+sp*u)
+# ---------------------------------------------------------------- his poses
+K=lambda **k:k
+def pose(b,**k): return {**b,**k}
+def mixp(a,b,u):
+    o={}
+    for n in {**a,**b}:
+        v,w=a.get(n,b.get(n)),b.get(n,a.get(n)); o[n]=tuple(lerp(i,j,u) for i,j in zip(v,w)) if isinstance(v,tuple) else lerp(v,w,u)
+    return o
+def wob(p,q,a):
+    """he trembles: whole body, never the feet"""
+    w=lambda f,k,s=0: a*k*math.sin(p*f+s); r=dict(q); r['lean']+=w(17,2.2); r['head']+=w(23,2.6,1); r['hy']+=w(19,2.); r['sk']+=w(13,5); r['c1']+=w(9,5); return r
+stand=K(hx=0,hy=6,lean=2,head=-4,crest=0,fL=(-26,1),fR=(20,4),tL=0,tR=0,hL=(-46,-150),hR=(50,-152),sk=0,fw=.04,ls=1.,c1=12)
+thrown=K(hx=16,hy=26,lean=20,head=-6,crest=28,fL=(-56,-4),fR=(46,8),tL=-14,tR=0,hL=(-58,-292),hR=(112,-186),sk=24,fw=.22,ls=.93,c1=80)
+dive=K(hx=6,hy=62,lean=-26,head=0,crest=24,fL=(-34,2),fR=(56,6),tL=0,tR=20,hL=(-84,-246),hR=(20,-300),eR=1.,sk=22,fw=.2,ls=.78,c1=40)
+curled=K(hx=30,hy=122,lean=-62,head=46,crest=30,fL=(-22,2),fR=(34,4),tL=0,tR=20,hL=(-40,-212),hR=(22,-212),eL=1.,eR=1.,sk=30,fw=.30,ls=.40,c1=30)
+kneel=K(hx=14,hy=76,lean=-14,head=8,crest=10,fL=(-34,2),fR=(48,4),tL=0,tR=20,hL=(-70,-150),hR=(48,-130),sk=14,fw=.2,ls=.70,c1=24)
+see=pose(stand,lean=6,head=12,hL=(-104,-206),hR=(56,-160),crest=8,sk=2,c1=18)
+RUNS=[pose(stand,lean=-20,head=6,hy=16,fL=(-64,-8),fR=(52,-20),tL=-18,tR=44,hL=(-100,-214),hR=(70,-196),sk=26,fw=.2,c1=70),pose(stand,lean=-16,head=6,hy=2,fL=(4,-2),fR=(-14,-30),tL=0,tR=30,hL=(-66,-170),hR=(20,-160),sk=16,fw=.12,c1=54),pose(stand,lean=-20,head=6,hy=16,fL=(52,-20),fR=(-64,-6),tL=44,tR=-18,hL=(-40,-190),hR=(60,-150),sk=26,fw=.2,c1=70),pose(stand,lean=-14,head=6,hy=2,fL=(-12,-30),fR=(8,-2),tL=30,tR=0,hL=(-60,-180),hR=(40,-160),sk=16,fw=.12,c1=54)]
+squat=pose(stand,hy=48,lean=-10,head=16,fL=(-30,2),fR=(30,4),hL=(-30,-120),hR=(60,-110),sk=6,fw=.16,ls=.84,c1=10)
+hang=pose(stand,hx=4,hy=-4,lean=4,head=14,crest=16,fL=(-14,12),fR=(30,2),tL=30,tR=44,sk=10,fw=.12,c1=26)
+heave=pose(stand,hx=-4,hy=30,lean=30,head=-8,crest=-10,fL=(-66,0),fR=(-10,4),tL=-22,tR=-6,sk=16,fw=.16,ls=.90,c1=40)
+stepq=pose(stand,hx=4,hy=20,lean=18,head=-4,crest=4,fL=(-40,2),fR=(48,0),tL=0,tR=-14,sk=8,fw=.2,ls=.93,c1=28)
+flung=[pose(stand,hx=0,hy=10,lean=34,head=-14,fL=(-96,-60),fR=(-70,-28),tL=-30,tR=-30,hL=(-20,-300),hR=(110,-250),sk=-44,fw=.2,c1=-40,crest=-30),pose(stand,hx=10,hy=60,lean=66,head=-14,fL=(-110,-96),fR=(-84,-60),tL=-50,tR=-40,hL=(60,-240),hR=(150,-190),sk=-64,fw=.22,c1=-60,crest=-30)]
+back=pose(stand,hx=0,hy=128,lean=66,head=-30,crest=10,fL=(-116,-4),fR=(-66,2),tL=-30,tR=0,hL=(40,-6),hR=(134,-20),sk=-74,fw=.14,ls=.74,c1=-70)
+reachc=pose(back,hR=(66,6),head=-6,lean=54)
+rise=pose(kneel,lean=10,hL=(-74,-170),hR=(56,-150),head=-4)
+aim=pose(stand,lean=-6,head=2,hy=10,fL=(-40,1),fR=(24,4),hL=(-104,-236),hR=(48,-168),sk=6,c1=20)
+hope=pose(stand,lean=2,head=2,hy=4,hL=(-52,-176),hR=(66,-172),c1=8)
+gasp=pose(stand,lean=14,head=-6,hy=14,hL=(-88,-236),hR=(92,-196),fL=(-44,0),fR=(30,4),sk=10,fw=.12,c1=40,crest=20)
+hands=pose(stand,lean=4,head=4,hy=14,hL=(-27,-338),hR=(35,-342),eL=-1.,eR=1.,c1=24,crest=-12)
+fallc=pose(gasp,hR=(98,-214))
+def hinge(S): return S.tex(FD+'h_compass.png')
+def held(S,k,rot):
+    """the Compass in his fist, by its hinge"""
+    return lambda f,d='R': S.sprite(hinge(S),*f[d],scale=.86*H*k/3130,rot=rot,anchor=(369.16/hinge(S).size[0],275.88/hinge(S).size[1]),shadow=.4,edge=.85,glint=.45)
+def him(S,t,x,y,q,face,sw=None,k=1.,comp=None,hand='R',flip=False,grip='',wind=.4,h=H,light=(-1.,0.),**kw):
+    """he, at once with the right hands. comp: turn of the Compass in his fist"""
+    kk=dict(gripL='L' in grip or (comp is not None and hand=='L'),gripR='R' in grip or (comp is not None and hand=='R'),front='LR')
+    if comp is not None: g=held(S,k*h/H,comp); kk['hold']=('front',lambda f:g(f,hand)); q=dict(q,**{'g'+hand:comp-60.})
+    return Ac.actor(S,t,x,y,q,h=h*k,face=face,swap=sw,flip=flip,capes=((q.get('c1',10),1.,.86),),wind=wind,wave=wind,dim=(1.02,.98,.98),light=light,lit=.55,shade=.30,hot=(1.15,.80,1.25),cool=(.46,.36,.60),eyes=.1,**kw,**kk)
+SHOCK=('shock',dict(eyes='wide')); GRIT=('concentrate',dict(eyes='left',brows='angry',mouth='grit')); CONC=('concentrate',dict(eyes='left',mouth='flat')); JOY=('happy',dict(eyes='left')); WOE=('worry',dict(eyes='left',brows='sad'))
+def face(p): return pick(p,[(0,SHOCK),(3.125,CONC),(CATCH,GRIT),(SEEN,SHOCK),(PICK,CONC),(HOPE,JOY),(GASP,SHOCK),(WORRY,WOE)])
+def mag(t): return keys(t,[(9.75,1.),(10.1,1.6),(RIP-.05,1.6),(RIP+.4,1.),(13.1,1.),(13.42,1.6)])         # the two moments that carry the story: he himself is nearer
+HEADY=FLOOR-325*KH
+def fool(S,t,p,T):
+    """draws him; returns (x, lying)"""
+    fc,sw=face(p); go=lambda x,q,y=FLOOR,**k:(him(S,t,x,y,q,fc,sw,**k),(x,k.pop('lie',0)))[1]; i=lambda t0:int((p-t0)*8+.01); u=lambda v:(v[0]/KH,v[1]/KH)
+    if p<DIVE: return go(135,wob(p,thrown,.8),comp=-30,wind=1.)
+    if p<UP:
+        j=min(3,i(DIVE)); q=(thrown,dive,mixp(dive,curled,.7),curled)[j]; q=pose(q,hR=(60,-250)) if j==0 else q; x=(135,120,110,110)[j]; go(x,wob(p,q,.35 if j==3 else 0),wind=.6); return x,0
+    if p<RUN: j=i(UP); return go((112,118,122)[min(j,2)],(kneel,mixp(kneel,see,.6),see)[min(j,2)],wind=.5)          # he has seen the flap: that is how to shut it
+    if p<LEAP: j=i(RUN); return go((50,-30,-115,-200)[j],RUNS[j],y=FLOOR-(8,0,8,0)[j],wind=.9)          # four running steps to the edge
+    if p<PULL:
+        fx,fy=flaptip(S,T,haul(p)); 
+        if p<CATCH: return go(-236,squat,wind=.3)
+        if p<FEET: j=i(CATCH); x=fx+(34,44,48)[j]; y=min(FLOOR,fy+(372,366,362)[j]*KH*.99); q=hang; q=pose(q,lean=(-4,8,4)[j],sk=(-14,18,8)[j])          # he hangs on it, his feet off the floor; it comes down under his weight
         else:
-            k=pick(p,[(4.625,0),(4.75,1),(5.125,0),(5.25,1),(5.625,0),(5.75,1),(6.125,1)]); mv=any(abs(p-v)<.01 for v in(4.875,5.0,5.375,5.5,5.875,6.0)); ro=(12 if not k else 21)+(6 if p>=6.0 else 0); x=tx+(16 if not k else -14); y=FLOOR+4; b=q(torso=5,head=-14,crest=-12); x+=2*math.sin(p*50)*k
-        if p<CATCH: tx,ty=-205,-235; tip2=(tx+16,ty+10)
-        o=dict(b)
-        o.update(reach(P,x,y,h,b,False,ro,seed,p,'L',(tx-8,ty-12),False,-1,k=1.15)); o.update(reach(P,x,y,h,b,False,ro,seed,p,'R',(tx+10,ty+22),False,1,k=1.4)); return out(x,y,False,ro,o,(),sleeves='front',sw=.8 if p<4.6 else .4,blow=12)
-    if p<PICK:          # flung back, on his back at the other side
-        i=min(3,int((p-SPRING)*8+.01)); x=(90,-10,-110,-100)[i]; ro=(40,62,84,78)[i]; y=FLOOR-(60,90,4,0)[i]; b=q(torso=(6,4,-6,-6)[i],head=(-14,-10,-18,-16)[i],armL=(80,110,60,40)[i],foreLo=(20,10,30,30)[i],armR=(-60,-90,-40,-30)[i],foreRo=(-20,-10,-20,-20)[i],crest=(-20,-20,16,4)[i])
-        if p>=7.75: b.update(reach(P,x,y,h,b,False,ro,seed,p,'L',CPOS,True,1))                                         # his hand falls on it: the Compass!
-        return out(x,y,False,ro,b,('openL','openR'),blow=14)
-    CX=160
-    if p<8.5: i=int((p-PICK)*8+.01); ro=(62,34,14,4)[i]; x=(-40,50,150,CX)[i]; b=q(torso=(-4,0,2,0)[i],head=(-14,-8,0,4)[i],armL=40,foreLo=40,armR=(-20,-60,-110,-128)[i],foreR=(-30,-30,-30,-20)[i],h_compass=(40,60,80,90)[i]); return out(x,FLOOR,False,ro,b,('compass','openL'))
+            n=sum(p>=v-1e-6 for v in TUG); mv=n and p<TUG[n-1]+.125; ln=1+.16*n; x=fx+((70,96,112,112)[n] if not mv else (60,84,100)[n-1]); y=FLOOR; q=pose(stepq if mv or not n else heave)
+            if not mv and n: q['lean']+=2.*math.sin(p*50); q['hy']+=3*n-3
+        a,b=flaptip(S,T,haul(p),-12,6),flaptip(S,T,haul(p),-7,7); q=pose(q,hL=u((a[0]-x,a[1]-y)),hR=u((b[0]-x,b[1]-y)),gL=-20.,gR=-10.); return go(x,q,y=y,grip='LR',wind=.5)
+    if p<PICK:
+        if p<SPRING: fx,fy=flaptip(S,T,haul(p)); a,b=flaptip(S,T,haul(p),-12,6),flaptip(S,T,haul(p),-7,7); x=fx+128; return go(x,pose(stepq,lean=-8,hx=-10,fL=(-30,0),fR=(56,-10),tR=30,hL=u((a[0]-x,a[1]-FLOOR)),hR=u((b[0]-x,b[1]-FLOOR)),sk=20),grip='LR',wind=.8)          # it is stronger: he is jerked along
+        j=min(3,i(SPRING)); x=(70,120,160,150)[j]; q=(flung[0],flung[1],back,back)[j]; q=reachc if p>=7.625 else q; return go(x,q,y=FLOOR-(40,46,0,0)[j],wind=.7 if j<2 else .2)
+    CX=175.
+    if p<STAND: j=i(PICK); return go((160,165,172)[j],(reachc,rise,mixp(rise,aim,.7))[j],comp=(150,20,60)[j],hand='R' if j<1 else 'L')
     if p<HOPE:
-        base=q(torso=-5,head=6,crest=8); a=360*prog(p,DRAW0,DRAW1); r=math.radians(a); rad=0 if p<DRAW0 or p>=DRAW1 else 46; c0=(CX-150,FLOOR-H*.70); to=(c0[0]+math.sin(r)*rad,c0[1]-math.cos(r)*rad); L_=reach(P,CX,FLOOR,h,base,False,-4,seed,p,'L',(to[0]+4,to[1]+16),False,-1,k=1.2); R_=reach(P,CX,FLOOR,h,base,False,-4,seed,p,'R',to,False,1,k=1.62); base.update(L_); base.update(R_); base['h_compass']=(18+14*math.sin(r)-R_['armR'][0]-R_['foreR']+4+180)%360-180; return out(CX,FLOOR,False,-4,base,('compass',),sw=.35,sleeves='front')
-    if p<GASP:     # it holds. one breath
-        b=q(torso=3,head=3,armL=18,foreLo=10,armR=-22,foreR=-36,h_compass=34,crest=0); return out(CX,FLOOR,False,0,b,('compass','openL'),sw=.0,blow=0)
-    if p<WORRY:
-        i=min(2,int((p-GASP)*8+.01)); b=q(root=((8,14,11)[i],0,0),torso=6,head=-12,armL=(60,86,78)[i],foreLo=(40,50,46)[i],armR=(-50,-78,-70)[i],foreR=(-30,-30,-26)[i],h_compass=50,crest=18); return out(CX+(6,20,16)[i],FLOOR,False,0,b,('compass','openL'),sw=1.2,blow=22)
-    i=min(3,int((p-WORRY)*8+.01)); b=q(root=(2,0,(0,6,14,12)[i]),torso=(3,-2,-4,-4)[i],head=(-6,2,7,6)[i],crest=(10,0,-14,-12)[i],earL=-8,earR=10); hd=onhead(P,CX+10,FLOOR,h,b,False,0,seed,p); lo=q(armL=50,foreLo=60,armR=-50,foreRo=-60); k=(.35,.8,1,1)[i]; b.update({n:mix_(lo[n],v,k) for n,v in hd.items()}); return out(CX+10,FLOOR,False,0,b,('openL','openR'),sleeves='front',sw=.5,blow=16)
-CPOS=(150.,FLOOR+34.)
-def compass_down(p): return (1.125<=p<PICK) or p>=WORRY
+        a=2*math.pi*prog(p,DRAW0,DRAW1); r=0 if p<DRAW0 or p>=DRAW1 else 24; q=pose(aim,hL=(aim['hL'][0]+math.sin(a)*r,aim['hL'][1]-math.cos(a)*r)); m=mag(t); return go(CX+100*(m-1),q,y=HEADY+(FLOOR-HEADY)*m,k=m,comp=96+14*math.sin(a),hand='L',wind=.3)
+    m=mag(t); y=HEADY+(FLOOR-HEADY)*m; X=CX+100*(m-1)
+    if p<GASP: q=mixp(aim,hope,.6) if p<HOPE+.125 else hope; return go(X,q,y=y,k=m,comp=-14,hand='R',wind=.1)          # it holds. one breath
+    if p<DROP: j=i(GASP); q=mixp(hope,gasp,(.6,1.12)[j]) if j<2 else gasp; return go(X,q,y=y,k=m,comp=-24,hand='R',wind=.6 if p>=RIP else .2)
+    if p<WORRY: return go(X,fallc,y=y,k=m,wind=.6)          # the Compass has slipped out of his hand
+    j=i(WORRY); return go(X,mixp(gasp,hands,(.35,.8)[j]) if j<2 else hands,y=y,k=m,wind=.4)
 def compass(S,p):
-    x,y,ro=pick(p,[(0,(-250,120,30)),(1.25,(-60,250,120)),(1.375,(60,FLOOR+10,200)),(1.5,(130,FLOOR+22,250)),(1.625,(150,FLOOR+30,262)),(WORRY,(150,240,150)),(WORRY+.125,(120,FLOOR+20,230)),(WORRY+.25,(110,FLOOR+34,258))]); sc=.86*H/3130
-    foot_shadow(S,x,y+12,150); S.sprite(FD+'h_compass.png',x,y,scale=sc,rot=ro,anchor=(.5,.5),shadow=.4,edge=.85,glint=.4)
+    """on the floor, or falling out of his hand"""
+    q=None
+    if DIVE<=p<PICK: q=pick(p,[(DIVE,(290,120,60)),(1.125,(300,260,110)),(1.25,(262,FLOOR+20,170)),(1.375,(248,FLOOR+30,200))])
+    elif DROP<=p<13.2: q=pick(p,[(DROP,(318,60,20)),(DROP+.125,(326,210,60)),(DROP+.25,(300,FLOOR+26,110)),(DROP+.375,(290,FLOOR+32,120))])
+    if q: foot_shadow(S,q[0],FLOOR+44,130) if q[1]>FLOOR else None; S.sprite(FD+'h_compass.png',q[0],q[1],scale=.86*H/3130,rot=q[2],anchor=(.5,.5),shadow=.4,edge=.85,glint=.4)
 def foot_shadow(S,x,y,w): S.points([(x,y)],[(w*2.2,w*.44)],(.04,.02,.07,.55))
 # ---------------------------------------------------------------- the claw that comes round the edge
 def claw(S,p,T,front=False):
-    """the arm lies behind the torn edge, the fingers over the flap"""
-    if not 6.0<=p<7.25: return
-    x,y=flaptip(S,T,haul(min(p,6.875)),-9,1); k=pick(p,[(6.0,.60),(6.125,.25),(6.25,.06),(GRIP,0.),(SPRING,-.04),(7.0,.35),(7.125,.8)]); x+=92-430*k; y+=-34+30*k
-    if front and p>=7.0: return
-    S.sprite('assets/cut/cast/sitter/foreR.png',x+56,y,w=600,rot=pick(p,[(0,-6),(GRIP,3),(6.75,-7),(SPRING,-16)]),flip=True,anchor=(0.,.22),edge=.85,tint=(1,1,1) if front else (.80,.78,.86),**(dict(crop=(0,0,.44,1)) if front else {}))
+    """the arm lies behind the flap; only the ends of its fingers come round the edge of the cloth and hold it"""
+    if not CLAW<=p<7.25: return
+    x,y=flaptip(S,T,haul(min(p,7.0)),-13,1); k=pick(p,[(CLAW,.62),(CLAW+.125,.20),(GRIP,0.),(PULL,.0),(SPRING,-.0),(7.0,.10),(7.125,.6)]); ro=pick(p,[(0,-4),(GRIP,6),(PULL,-10),(SPRING,-18)]); x+=52-430*k; y+=-112+60*k
+    if front and (p<GRIP or p>=7.0): return
+    S.sprite('assets/cut/cast/sitter/foreR.png',x+56,y,w=640,rot=ro,flip=True,anchor=(0.,.22),edge=.85,tint=(.96,.95,.98),**(dict(crop=(0,0,.20,1)) if front else {}))
+# ---------------------------------------------------------------- the gold line that breaks
+def goldline(S,q,w=4.6):
+    q=np.asarray(q,float); d=np.gradient(q,axis=0); d/=np.maximum(np.hypot(*d.T),1e-6)[:,None]; N=np.stack([-d[:,1],d[:,0]],1); n=len(q)
+    for ww,c,o in((w+3.,(.16,.08,.05),(0,0)),(w,(1.5,1.0,.22),(0,0)),(w*.35,(2.1,1.75,.8),(-1.2,-.6))): S.mesh('assets/cut/page/vellum.png',np.stack([q+N*ww,q-N*ww],1)+np.array(o),shade=np.full((n,2),1.),tint=c)
+SN=278.           # where it breaks (degrees clockwise from the top: left, at the height of his eyes)
+def snapped(S,T,p):
+    """the circle parts at one place; the two ends spring back and roll themselves up"""
+    j=int((p-LINE)*8+.01); a=np.radians(np.arange(0,361,2.)); ring=lambda g:np.array([T.pt(TR.RING*math.sin(v),-TR.RING*math.cos(v)) for v in g])
+    fr=(0,5,13,22,30,38)[min(j,5)]; roll=(0,150,300,420,500,560)[min(j,5)]; ln=(0,110,190,230,240,240)[min(j,5)]
+    for s in(-1,1):
+        g=np.radians(np.arange(SN+s*fr,SN+s*180,s*2.)); q=ring(g)[::-1]; out=[q]
+        if ln:
+            e=q[-1]; d=q[-1]-q[-4]; h=math.atan2(d[1],d[0]); n=36; c=[e]
+            for i in range(n): h+=math.radians(roll)/n*(i/n*1.9)*(-s)*1.; c.append(c[-1]+ln/n*np.array([math.cos(h),math.sin(h)]))
+            out.append(np.array(c[1:]))
+        goldline(S,np.vstack(out))
+    if j<2: b=ring([math.radians(SN)])[0]; S.points([b,b],[[(170,90)[j]]*2,[(50,20)[j]]*2],[(1.8,1.2,.4,.7),(2.6,2.3,1.6,1.)],blend='add')
 # ---------------------------------------------------------------- the shot
 def cam(S,t):
-    z=keys(t,[(0,1.22),(.9,1.22),(2.6,.98),(3.4,.98),(4.5,1.02),(6.2,1.06),(6.9,1.06),(7.7,.96),(10.375,.96),(10.72,2.25),(SNAP+.04,2.25),(SNAP+.42,.84),(12.98,.84),(13.35,2.2),(END,2.3)])
-    x=keys(t,[(0,-40),(.9,-40),(2.6,10),(10.375,30),(10.72,120),(SNAP+.04,120),(SNAP+.42,40),(12.98,40),(13.35,196),(END,204)]); y=keys(t,[(0,40),(.9,40),(2.6,0),(10.375,-14),(10.72,-96),(SNAP+.04,-96),(SNAP+.42,0),(12.98,0),(13.35,-112),(END,-122)]); S.camera(x,y,0,z)
+    z=keys(t,[(0,1.16),(.9,1.16),(1.9,1.04),(2.3,1.04),(3.0,1.22),(7.0,1.22),(7.6,.98),(9.75,.98),(10.1,2.25),(RIP-.05,2.25),(RIP+.4,.84),(13.1,.84),(13.42,2.2),(END,2.28)])
+    x=keys(t,[(0,30),(.9,30),(1.9,10),(2.3,10),(3.0,-50),(7.0,-40),(7.6,30),(9.75,30),(10.1,92),(RIP-.05,92),(RIP+.4,40),(13.1,40),(13.42,150),(END,156)]); y=keys(t,[(0,20),(.9,20),(1.9,0),(2.3,0),(3.0,-62),(7.0,-62),(7.6,-10),(9.75,-10),(10.1,-150),(RIP-.05,-150),(RIP+.4,0),(13.1,0),(13.42,-160),(END,-164)]); S.camera(x,y,0,z)
 def shake(S,t,t0,a,dur=.5):
     if t0<=t<t0+dur: u=(t-t0)/dur; e=a*(1-u)**2; S.shake=(S.shake[0]+e*math.sin(t*61),S.shake[1]+e*math.cos(t*73))
 def act1(S,t):
-    p=step(t); S.hm=None; cam(S,t); [shake(S,t,a,b) for a,b in((1.375,6),(5.0,3),(5.5,3),(6.0,3),(LAND,9),(SNAP,6),(SNAP+.25,16))]
-    L=S.project(*TC); c0=S.cam[:]; far=SHUT0<=p<SNAP+.375 and not getattr(S,'cpu',0)
-    hl,sh,gr=haul(p),shut(p),grow(p); dr=DRAW0<=p<LINE; ring=prog(p,DRAW0-.125,DRAW1-.125) if dr else 1.; hot=(1. if p<SHUT1 else .45) if dr else 0.
-    if PICK<=p<DRAW0: ring=1.
-    fx=dict(between=(lambda:claw(S,p,S.TT)) if 6.<=p<7.25 else None,haul=max(0.,hl),shut=sh,grow=gr,ring=ring,snap=0. if dr else 1.,ringhot=hot,ringw=1.25 if dr else 1.,white=1-smooth(prog(t,.04,.5)))
-    if p>=SNAP: fx['snap']=1.
+    p=step(t); S.hm=None; cam(S,t); [shake(S,t,a,b) for a,b in((1.25,5),(TUG[0]+.125,3),(TUG[1]+.125,3),(TUG[2]+.125,3),(PULL,5),(LAND,9),(LINE,4),(RIP,8),(RIP+.25,16))]
+    c0=S.cam[:]; far=SHUT0<=p<RIP+.375 and not getattr(S,'cpu',0)
+    hl,sh,gr=haul(p),shut(p),grow(p); dr=DRAW0<=p<LINE; br=LINE<=p<RIP; ring=prog(p,DRAW0-.125,DRAW1-.125) if dr else 0. if br else 1.; hot=(1. if p<SHUT1 else .45) if dr else 0.
+    fx=dict(between=(lambda:claw(S,p,S.TT)) if CLAW<=p<7.25 else None,haul=max(0.,hl),shut=sh,grow=gr,ring=ring,snap=0. if dr else 1.,ringhot=hot,ringw=1.25 if dr else 1.,white=1-smooth(prog(t,.04,.5)))
     S.TT=TT=TR.Tear(); TT.x,TT.y,TT.r,TT.shut,TT.zp,TT.op,TT.t=TC[0],TC[1],R0,sh,0.,1.,t; TT.G=1+gr*(TR.GROW-1); TT.Gw=TT.G**.55
     def page(): S.sprite(S.sky3,40,10,w=2560 if not far else 2900,bright=.86,glint=.55); return ktear(S,TC[0],TC[1],R0,t,**fx)
     if far:
@@ -149,25 +181,29 @@ def act1(S,t):
         with S.group(keep=True) as gm: S.layer_sprite(T.group,w=1920*c0[3]/zb,screen=True)
         T.group=gm; T.mask=gm['tex']; S.hm=gm
     else: T=page()
-    T.t=t
+    T.t=t; L=S.project(*TC)
+    if br: snapped(S,T,p)
     if dr and p<DRAW1: a=2*math.pi*ring; q=T.pt(TR.RING*math.sin(a),-TR.RING*math.cos(a)); S.points([q,q],[[150,150],[46,46]],[(1.6,.9,.25,.55),(2.4,1.9,1.1,.95)],blend='add')
+    close=mag(t)>1.05
     with S.group(keep=True) as G:
         tw=lambda im:S.sprite(im,TX,TY-150*TW/660,w=TW,anchor=(.5,0))
         with S.group(keep=True) as gb: tw(S.twb)
         gb['tex'].build_mipmaps(); lit(S,gb,L,rw=5,rim=.7,dark=.12,amb=(.96,.90,.90))
-        it=fool(S,p,T); lying=(1.375<=p<3.) or (7.1<=p<8.1)
-        if p<LEAP or p>=4.5: foot_shadow(S,it[1]+(0 if not lying else (-200 if p<4 else 200)),FLOOR+8,130 if not lying else 230)
-        if compass_down(p): compass(S,p)
-        wave(S,p,[it],L,None,0,hm=T.group,rw=5,rim=.9 if sh<.9 else .3,dark=.10,off=(9,14),drop=.34,amb=(1.05,1.02,1.0))
+        fw_=1. if not (CATCH<=p<FEET) else .55
+        with S.group(keep=True) as gA: x_,_=fool(S,t,p,T)
+        if not close: foot_shadow(S,x_+(0 if not LAND<=p<PICK else 30),FLOOR+8,(130 if not (1.25<=p<UP or LAND<=p<PICK) else 210)*fw_)
+        compass(S,p)
+        if not getattr(S,'cpu',0): gA['tex'].build_mipmaps()
+        dropsh(S,gA,(9,14),.34,T.group); S.layer(gA)
         with S.group(keep=True) as gf: tw(S.twf)
         gf['tex'].build_mipmaps(); lit(S,gf,L,rw=6,rim=.75,dark=.22,amb=(.96,.89,.88))
     G['tex'].build_mipmaps(); dropsh(S,G,(18,30),.42,T.group,3.2); S.layer(G)
-    if 6.25<=p<7.125:
+    if GRIP<=p<7.0:
         with S.group(keep=True) as gc: claw(S,p,T,True)
-        gc['tex'].build_mipmaps(); dropsh(S,gc,(8,14),.4,None,2.); lit(S,gc,L,rw=5,rim=.8,dark=.15,amb=(.80,.78,.86))
-    if .7<p<3.4:
+        S.layer(gc)
+    if .45<p<3.05:
         with S.group(keep=True) as gs: rush(S,p,off=(-50,150),grow_=1.05)
-        gs['tex'].build_mipmaps(); S.layer_sprite(gs,opacity=.55,flat=1.,flatcol=(.03,.015,.07),sharp=4.,screen=True,mask=G['tex'])
+        gs['tex'].build_mipmaps(); S.layer_sprite(gs,opacity=.50,flat=1.,flatcol=(.03,.015,.07),sharp=4.,screen=True,mask=G['tex'])
         with S.group(mask=T.mask,invert=True): dropsh(S,gs,(-40,60),.45,None,4.6)
         with S.group(keep=True) as gr_: rush(S,p)
         lit(S,gr_,L,rw=7,rim=.8,dark=.0,hem=0,inhole=True,amb=(1,1,1),rr=3.)

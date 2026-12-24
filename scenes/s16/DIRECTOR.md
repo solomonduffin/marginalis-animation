@@ -14,3 +14,6 @@
 | 30 to 33 | `calm`. The eye closes slowly. Black. |
 
 **Director, 13:40: longest length 34.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. From the eye on it is excellent. Before it: "a different film without him; this is where I looked away" (all three viewers). The mathematics stay, Solomon loves them, but as ONE thought in 7 to 8 s instead of 14: the ball falls to points, the points ripple, the ripple closes into a surface, the surface opens as the eye. No rings, spool, seed, saddle one after the other. He is not a sticker in the corner: a quarter of the frame high, in the light of what he sees, turning towards it (`sad`, then `wonder`), and the points run past him. The white being hangs still 1.25 s too long. While his colour is taken: +0.75 s. The long white arm must visibly belong to the being. Longest length 29 s.

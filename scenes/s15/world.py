@@ -64,7 +64,9 @@ bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0,-.012)); pl=bpy.context.ob
 # the painted face
 mL=Mat('land',.82,.14); uvn=mL.N('ShaderNodeUVMap').outputs[0]; tx=mL.tex('assets/plates/s15/land2.jpg',uvn,ext='EXTEND'); su=mL.N('ShaderNodeSeparateXYZ'); mL.L(uvn,su.inputs[0])
 cr=mL.tex('assets/plates/s15/crease.png',uvn,ext='EXTEND',cs='Non-Color'); hs=mL.N('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.86; hs.inputs['Value'].default_value=1.04; mL.L(tx.outputs[0],hs.inputs['Color']); c=mL.mix(mL.math('MULTIPLY',cr.outputs[0],mL.val('wear')),hs.outputs[0],lin((.86,.80,.68)))
-pv=painted(mL); wy=mL.math('ADD',mL.math('MULTIPLY',su.outputs[1],float(np.ptp(Y0))),float(Y0.min())); pf=mL.math('GREATER_THAN',wy,mL.val('line')); c=mL.mix(pf,pv,c); mL.color(c)
+pv=painted(mL); wy=mL.math('ADD',mL.math('MULTIPLY',su.outputs[1],float(np.ptp(Y0))),float(Y0.min())); pf=mL.math('GREATER_THAN',wy,mL.val('line')); c=mL.mix(pf,pv,c)
+_wx=mL.math('ADD',mL.math('MULTIPLY',su.outputs[0],float(np.ptp(X0))),float(X0.min())-float(ARC[0])); _wy=mL.math('SUBTRACT',wy,float(ARC[1])); _dd=mL.math('SQRT',mL.math('ADD',mL.math('MULTIPLY',_wx,_wx),mL.math('MULTIPLY',_wy,_wy)))      # version 4: the land runs out from his arc
+c=mL.mix(mL.math('GREATER_THAN',_dd,mL.val('ring',1e5)),c,mL.mix(mL.math('LESS_THAN',_dd,mL.val('ringo',1e5)),pv,(1.9,1.72,1.40))); mL.color(c)
 bp=mL.N('ShaderNodeBump'); bp.inputs['Strength'].default_value=.10; bp.inputs['Distance'].default_value=.03; mL.L(tx.outputs[0],bp.inputs['Height']); mL.L(bp.outputs[0],mL.b.inputs['Normal']); mL.haze(900)
 mB=Mat('back',.9,.1); mB.color(vellum(mB,1.0,world=False,tint=lin((.83,.775,.67)),k=.8)); mB.haze(900)
 mR=Mat('rim',.9,.1); mR.color(lin((.86,.80,.68))); mR.haze(900)
@@ -156,12 +158,12 @@ def update(sc,dg=None):
     for h,cool in HAZE: h.inputs[0].default_value=(*(hc*(1-d+d*bs) if cool else hz),1)
     bg.inputs[1].default_value=1.0-.2*d; _mx.inputs[0].default_value=(1.-float(ss(d,.15,.8))); sun.energy=4.7-.2*d
     yl=line_y(t); on=LN[0]<=t<LN[1]
-    DYNV=dict(night=float(ss(t,15.8,18.9)),line=yl if t<LN[1] else -1e5,wear=float(.34*ss(t,7.6,11.5)))
+    DYNV=dict(night=float(ss(t,15.8,18.9)),line=yl if t<LN[1] else -1e5,wear=float(.34*ss(t,7.6,11.5)),ring=ringN(kN(T)),ringo=ringN(kN(T))*1.012+.045)
     for k,ns in DYN.items():
         for n in ns: n.outputs[0].default_value=DYNV.get(k,0.)
     p,tg,ln=CF; CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
     strip.hide_render=not on; dist=max(yl+45.6,1.); strip.location=(0,yl,.02); strip.scale=(max(60,6*dist),max(.035,.0042*dist),1); LE.inputs[1].default_value=7.
-    so.thickness=.003+.047*float(ss(t,7.0,8.0)); land.hide_render=t<LN[0]      # its edge must not catch the sun before the light has painted it
+    so.thickness=.003+.047*float(ss(t,7.0,8.0)); land.hide_render=t<LN[0] or kN(T)==KE; so.thickness=.003 if KE<=kN(T)<=KR1 else .028 if 41<=kN(T)<=43 else .012 if 44<=kN(T)<=49 else so.thickness      # its edge must not catch the sun before the light has painted it
     for k,o in enumerate(SH): o.location,_,o.rotation_euler=ship(k,min(T,8.)); o.hide_render=d>.995 or (sh in 'BN' and k in B_HIDE)
     props(t,tpeople(T),V,CF[0])
     for q in WK:
@@ -181,9 +183,11 @@ if __name__=='__main__':
         for t in a[5].split(','):
             q=time.time(); FT_OVER[0]=float(t); s.frame_set(int(float(t)*24)); update(s); s.render.filepath=AP(f'{out}/t{float(t):05.2f}.png'); bpy.ops.render.render(write_still=True); print('STILL',t,round(time.time()-q,2),flush=True)
     else:
-        bpy.app.handlers.frame_change_pre.append(update); f0,f1=int(a[5]),int(a[6]); st=int(a[7]) if len(a)>7 else 1; ch=float(a[8]) if len(a)>8 else 85
+        if mode=='list' and not os.path.exists(AP(out+'/hr/t100.00.png')):      # the large still of the close view first
+            os.makedirs(AP(out+'/hr'),exist_ok=True); s.render.resolution_x,s.render.resolution_y=3264,1836; FT_OVER[0]=100.; s.frame_set(2400); update(s); s.render.filepath=AP(out+'/hr/t100.00.png'); bpy.ops.render.render(write_still=True); FT_OVER[0]=None; s.render.resolution_x,s.render.resolution_y=W_,H_
+        bpy.app.handlers.frame_change_pre.append(update); f0,f1=int(a[5]) if mode!='list' else 0,int(a[6]) if mode!='list' else 0; st=int(a[7]) if len(a)>7 else 1; ch=float(a[8]) if len(a)>8 else 110
         out=AP(out); t0=time.time()
-        fr=range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0],f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
+        fr=[int(x) for x in open(AP(a[5])).read().split(',')] if mode=='list' else range(f0,f1,st) if mode=='frames' else sorted(range(f0,f1),key=lambda f:([k for k,q in enumerate((40,8,4,2,1)) if f%q==0][0],f))      # 'final': coarse first, so there is always a whole scene; the slow passages last
         for f in fr:
             p=os.path.join(out,f'{f:05d}.png')
             if os.path.exists(p): continue

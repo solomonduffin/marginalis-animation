@@ -13,3 +13,6 @@
 Gone: the circle he draws round himself, the pointing, the raising of the Compass.
 
 **Director, 13:40: longest length 27 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 30.5 s now: shorten the fall and the drifting away, not the hand.
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The two hands, the slip, the grab: "the best acting of the second half". Shorter: the rings once the pattern stands (1.5 s), the stare before the smile (1 s). The angel's closing hand deserves +0.5 s. **New: the hole.** For 80 seconds of film the hole is not to be seen, so nobody knows that all these worlds come out of it. In the first four seconds, while he falls, it is there in the lapis at the upper right, a small torn star of violet and white light, far away; he looks up at it. After that it may be hidden by the rings. Longest length 26 s.

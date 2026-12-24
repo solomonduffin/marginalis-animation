@@ -13,3 +13,6 @@
 No gold eyes, no grin, no sleep.
 
 **Director, 13:40: longest length 21 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The sun as a plug is the best comic timing of the film. The boot is one joke too many: out. No stars in the sky if any are seen (the horn blew them off in s10). The Marotte among the silhouettes at the end is seen for under a second: 1.25 s, lit, looking for him.

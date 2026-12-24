@@ -1,31 +1,28 @@
-"""s16, round 1 of repairs: THE FOOL. Every pose, face and time of him in one list (kit.acting.beats: move, arrive, hold). Screen seconds.
+"""s16, after the first viewing of the whole film (29 s): THE FOOL. Every pose, face and time of him in one list (kit.acting.beats: move, arrive, hold). Screen seconds.
 He is never flipped: the hand with the Compass is always on the side of what he looks at. `look` 1: his head looks to the right (mirrored), -1: to the left.
 `ca` is the angle of the Compass on the SCREEN (0: legs hang straight down, -90: legs to the right); `hand` where the Compass hand is (screen, close shot only: solved by ik())."""
 import math,numpy as np,tl
 from kit.acting import beats
 from kit.motion import add
-S0,CB,CC,CD,CE=tl.S0,tl.CB_,tl.CC_,tl.CD_,tl.CE_
-CORNER=(-672.,300.,270.)      # wide shots: feet, height; he hangs on his scrap of the valley
-NEAR=(-470.,1090.,1390.)      # the two close shots in which he sees what the world is made of
+S0=tl.S0
+CORNER=(-640.,318.,330.)      # the wide shot: feet, height; he hangs on his scrap of the valley, a good quarter of the picture high
 PLACE=(-440.,985.,1150.)      # last close shot: his feet are below the picture
 # ------------------------------------------------------------------ the times
-REACH,LAND,TURN,WON=.875,2.875,3.25,3.5        # his open hand goes out to the ball | a scrap of it lands in the hand | it turns to light | he sees it
-SEEN,TEE0=14.75,16.0
-MS=(16.2,16.4,16.85,16.9,17.35,17.4,17.85)       # the ray reaches him | circle | triangle | square
-SW0,SW1,SW2=18.1,19.0,19.6                       # the line of light goes down him (he is bare above it) | reaches the ground | the ground is gone
-GREY=19.5; LIT,CRY=20.75,21.25
-HIN,HARR=22.75,23.5            # the great hand comes in, stands still
-LOOKH,LOOKC,LOOKM=23.5,24.75,25.75
-OUT,LAY,OFF=26.75,27.75,28.5
-SHUT0,SHUT1=29.25,30.25        # the great hand closes
-GLOW=30.5; CALM=31.0
+TOIT,WON,WINGS=1.0,2.875,5.75                    # he turns to it, sad | the rings have reached him: wonder | the ball bursts into wings, he leans back
+SEEN,TEE0=8.75,9.75
+MS=(9.95,10.15,10.6,10.65,11.1,11.15,11.6)       # the ray reaches him | circle | triangle | square
+SW0,SW1,SW2=11.85,13.2,14.1                      # the line of light goes down him (he is bare above it) | reaches the ground | the ground is gone
+GREY=14.0; LIT,CRY=15.25,15.75
+HIN,HARR=17.25,18.0            # the being's arm lifts its open hand, it stands still
+LOOKH,LOOKC,LOOKM=18.0,19.25,20.25
+OUT,LAY,OFF=21.25,22.25,23.0
+SHUT0,SHUT1=23.75,24.75        # the great hand closes
+GLOW=25.0; CALM=25.5
 L=dict(legL=11,shinL=-4,legR=-9,shinR=4)
 SAD0 =dict(L,armL=3,foreL=6,armR=-3,foreR=-10,torso=5,head=21,crest=10)                          # everything hangs
 SADR=dict(L,armL=-64,foreLo=-34,armR=6,foreR=0,torso=8,head=10,crest=8)                        # an open hand goes out to it
-CUP=dict(armL=-60,foreLo=-42,armR=24,foreR=10,torso=4,head=17,crest=8)                         # near: the open hand before him, he looks into it
-CUPW=dict(armL=-60,foreLo=-42,armR=24,foreR=10,torso=-4,head=-12,crest=-6)                      # his head goes up
 WOND =dict(L,armL=6,foreL=10,armR=-14,foreR=-30,torso=-7,head=-15,crest=-6)
-GIVEW=dict(armL=-66,foreLo=-52,armR=24,foreR=8,torso=-5,head=-13,crest=-6)                      # near: hand out to the turning form
+GIVEW=dict(L,armL=-66,foreLo=-52,armR=-4,foreR=-14,torso=-6,head=-14,crest=-6)                   # his head goes up, his open hand stays out to it
 SHOCK=dict(armL=78,foreLo=58,armR=-66,foreR=-48,torso=-13,head=-6,crest=-16,legL=20,legR=-18)      # he starts back
 TEE  =dict(armL=88,foreLo=4,armR=-88,foreR=-6,torso=0,head=-4,crest=-4,legL=17,legR=-17)          # held in the lines, arms and legs apart
 OWN  =dict(L,armL=-66,foreLo=-54,armR=22,foreR=8,torso=3,head=15,crest=8)                       # his own hand before his eyes
@@ -38,13 +35,10 @@ LAID =dict(L,armL=8,foreL=-50,torso=17,head=10,crest=4,root=(0,64,4))
 FREE =dict(L,armL=8,foreL=-40,armR=44,foreRo=-146,torso=0,head=13,crest=2,root=(0,-24,0))
 REST =dict(L,armL=8,foreL=-40,armR=-34,foreRo=-92,torso=-4,head=-14,crest=-4,root=(0,-24,0))
 UP,DN=dict(eyes='up'),dict(eyes='down')
-B=[dict(t=0,     pose=SAD0, face='sad',swap=DN,look=1,ca=4,show=''),
-   dict(t=REACH, pose=SADR, face='sad',look=1,ca=0,mv=4,show='openL'),
-   dict(t=CB,    pose=CUP,  face='sad',swap=DN,look=1,ca=6,mv=1,show='openL'),
-   dict(t=WON,   pose=CUPW, face='wonder',swap=UP,look=1,ca=0,mv=5,show='openL'),
-   dict(t=CC,    pose=WOND, face='wonder',swap=UP,look=1,ca=-12,mv=1,show=''),
-   dict(t=CD,    pose=GIVEW,face='wonder',swap=UP,look=1,ca=0,mv=1,show='openL'),
-   dict(t=CE,    pose=WOND, face='wonder',swap=UP,look=1,ca=-12,mv=1,show=''),
+B=[dict(t=0,     pose=SAD0, face='sad',swap=DN,look=-1,ca=4,show=''),
+   dict(t=TOIT,  pose=SADR, face='sad',look=1,ca=0,mv=5,show='openL'),
+   dict(t=WON,   pose=GIVEW,face='wonder',swap=UP,look=1,ca=-6,mv=4,show='openL'),
+   dict(t=WINGS, pose=WOND, face='wonder',swap=UP,look=1,ca=-12,mv=4,show=''),
    dict(t=SEEN,  pose=SHOCK,face='shock',look=1,ca=-30,mv=2,show='openL'),
    dict(t=TEE0,  pose=TEE,  face='shock',look=1,ca=-42,mv=3,show='openL'),
    dict(t=GREY,  pose=OWN,  face='sad',swap=DN,look=1,ca=6,mv=4,show='openL'),
@@ -58,12 +52,8 @@ B=[dict(t=0,     pose=SAD0, face='sad',swap=DN,look=1,ca=4,show=''),
    dict(t=CALM,  pose=REST, face='calm',swap=UP,look=1,ca=-50,mv=5,show='')]
 def shot(t):
     """which shot: where he stands (feet, height, tilt), is he bare, how wide is his scrap of land"""
-    if t<CB: n='A'
-    elif t<CC: return dict(name='B',place=(*NEAR,0.),bare=False)
-    elif t<CD: n='C'
-    elif t<CE: return dict(name='D',place=(*NEAR,0.),bare=False)
-    elif t<S0: n='E'
-    else: return dict(name='G',place=(*PLACE,0.),bare=True)
+    if t>=S0: return dict(name='G',place=(*PLACE,0.),bare=True)
+    n='A' if t<tl.C1 else 'E'
     return dict(name=n,place=wide(t),bare=t>=SW1,island=0. if t>SW2 else .98)
 def wide(t):
     """feet, height, tilt. He hangs in the lower left corner; when the camera goes in he is brought near"""
@@ -73,11 +63,11 @@ MID=(-560.,398.,560.)      # his place in front of the eye: feet, height
 def plate(t,near):
     """the plaster frame of this moment for t_look.py: file, (zoom, x, y)"""
     T=tl.W_(t); n=shot(t)['name']
-    if n=='D': return near('spi',round(T*240)),(1.,0,0)
     if n=='G': return near('hi',round(T*24)),(1.,0,0)
-    if n=='E' and T<18.45: return near('sph',round(tl.sph_at(T)*24)),(1.,0,0)
+    if tl.C0<=t<tl.C1: return near('clo',round((t-tl.C0)*24)),(1.,0,0)
+    if n=='E' and t<tl.GO1+.2: return near('q',round(T*240)),(1.,0,0)
     if T<8.7 and T>5.3: return None,(1.,0,0)
-    return near('hi',round(T*24)),tuple(tl.keys(T,tl.ZOOM)) if n=='C' else (1.,0,0)
+    return near('hi',round(T*24)),(1.,0,0)
 # ------------------------------------------------------------------ what he holds
 PALM=(196.,600.)      # the middle of his open left hand, in the pixels of foreL_open
 GR,GL=(510.,320.,19.8),(196.,540.,-19.4)      # in the last shot the Compass is turned over (mir), so that its arc lies on his side, clear of the waiting hand
@@ -111,7 +101,7 @@ def state(t,P,place=PLACE,rot=0.):
     sw=dict(a['swap'])
     if any(abs(p-b)<.01 for b in BLINK): sw['eyes']='closed'
     return dict(pose=pose,face=a['face'],swap=sw,show=(a['show'],) if a['show'] else (),i=a['i'],ca=a['ca'],g=p>=S0-1e-6)
-BLINK=(1.75,6.0,9.75,13.0,25.375,29.0)
+BLINK=(1.875,4.75,7.25,19.875,23.5)
 def a_look(t):
     p=math.floor(t*8+1e-6)/8; v=1
     for b in B:
@@ -119,8 +109,9 @@ def a_look(t):
     return v
 def has(t): return math.floor(t*8+1e-6)/8<OFF      # he still holds it
 # ------------------------------------------------------------------ the great hand and what lies in it
-HX=56.                         # it stands a little further to the right than the picture was made
-def hand_at(t): u=tl.cl((t-HIN)/(HARR-HIN)); return HX+980.*(1-u)**2.6,46.*(1-u)**2
+def arm_at(t):
+    """the being's arm: which plaster frames, which one. It hangs, lifts the open hand, waits, closes"""
+    return ('swg',int(round(tl.cl((t-HIN)/(HARR-HIN))*tl.NSWG))) if t<HARR else ('arm',shut(t))
 def shut(t):
     """frame of the closing hand, 0..24, even in time (the frames themselves are eased)"""
     u=tl.cl((t-SHUT0)/(SHUT1-SHUT0)); return int(round(24*(.3*u+.7*(.5-math.sin(math.asin(1-2*u)/3)))))

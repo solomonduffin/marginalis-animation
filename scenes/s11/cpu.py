@@ -3,7 +3,7 @@ import sys,os,time; sys.path.insert(0,'.'); sys.path.insert(0,'scenes/s11')
 import numpy as np,cv2,contextlib,math; cv2.setNumThreads(4)
 from PIL import Image,ImageDraw
 from kit.engine import Stage
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s11/'; K=float(os.environ.get('K','.5')); W,H=int(1920*K),int(1080*K)
+SP=os.environ.get('S11SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/680452973034/scratchpad/'); K=float(os.environ.get('K','.5')); W,H=int(1920*K),int(1080*K)
 class T:
     def __init__(s,a): s.a=a; s.size=(a.shape[1],a.shape[0]); s.m={}
     def build_mipmaps(s): pass
@@ -40,8 +40,8 @@ class St:
         p=s.f; s.f=np.zeros((H,W,4),np.float32); g={}; yield g
         g['tex']=T(s.f); s.f=p
         if not keep: s.layer(g,opacity=opacity)
-    def layer(s,g,opacity=1.,**k):
-        a=(g['tex'] if isinstance(g,dict) else g).a*opacity; s.f=a+s.f*(1-a[...,3:])
+    def layer(s,g,opacity=1.,mask=None,**k):
+        a=(g['tex'] if isinstance(g,dict) else g).a*opacity; a=a*mask.a[...,3:] if mask is not None else a; s.f=a+s.f*(1-a[...,3:])
     def points(s,xy,size,color=(1,1,1,1),rot=0,img=None,z=0,blend='over',screen=False):
         xy=np.asarray(xy,float).reshape(-1,2); n=len(xy); C=s.cammat(z,screen); q=xy@C[:2,:2].T+C[:2,2]; k=abs(C[0,0]); sz=np.asarray(size,float); sz=np.broadcast_to(sz.reshape(-1,1) if sz.ndim==1 else sz,(n,2))*k; col=np.broadcast_to(np.asarray(color,float),(n,4)).astype(np.float32)
         for (x,y),(w,h),c in zip(q,sz,col):
@@ -67,13 +67,16 @@ class St:
         s.sprite(s.c[k],x,y,w=w,z=z,**{a:b for a,b in fx.items() if a!='key'})
 def _lv(S,rows,z=0,tint=(1,1,1),**k):
     if rows: S.points([(r[1],r[2]) for r in rows],[r[4]*1.1 for r in rows],[(.9*tint[0],.25*tint[1],.3*tint[2],1.) for r in rows],z=z)
+def _tear(S,x,y,r,t,z=0,between=None,glow=1.,**k):
+    g=glow(t) if callable(glow) else glow; S.points([[x,y]],[[r*5.2,r*5.2]],(.9,.85,.75,1.),z=z); S.points([[x,y]],[[r*4.2,r*4.2]],(.55*g+.02,.25*g,.95*g+.02,1.),z=z)
+    if between: between()
 def main(ts,name='cpu',c=3,w=720):
-    import scene as sc; sc.leaves=_lv; S=St(); S.post=_Post(); sc.setup(S); h=int(w*9/16); ts=[float(x) for x in ts]; o=Image.new('RGB',(c*w,((len(ts)+c-1)//c)*h)); d=ImageDraw.Draw(o)
+    import scene as sc; sc.leaves=_lv; sc.tear=_tear; sc.small=_tear; S=St(); S.post=_Post(); sc.setup(S); h=int(w*9/16); ts=[float(x) for x in ts]; o=Image.new('RGB',(c*w,((len(ts)+c-1)//c)*h)); d=ImageDraw.Draw(o)
     for i,t in enumerate(ts):
         S.begin(t); sc.draw(S,t); im=Image.fromarray((np.clip(S.f[...,:3],0,1)*255).astype(np.uint8)).resize((w,h),Image.LANCZOS); o.paste(im,((i%c)*w,(i//c)*h)); d.text(((i%c)*w+6,(i//c)*h+4),f'{t:.3f}',fill='#ff0')
     o.save(SP+name+'.jpg',quality=88); print(SP+name+'.jpg')
 def crop(ts,name,b,w=640):
-    import scene as sc; sc.leaves=_lv; S=St(); S.ss=K; S.RW,S.RH=W,H; S.post=_Post(); sc.setup(S); ims=[]
+    import scene as sc; sc.leaves=_lv; sc.tear=_tear; sc.small=_tear; S=St(); S.ss=K; S.RW,S.RH=W,H; S.post=_Post(); sc.setup(S); ims=[]
     for t in ts: S.begin(float(t)); sc.draw(S,float(t)); im=Image.fromarray((np.clip(S.f[...,:3],0,1)*255).astype(np.uint8)).crop([int(v*K) for v in b]); im=im.resize((w,int(w*im.height/im.width)),Image.LANCZOS); ImageDraw.Draw(im).text((5,4),t,fill='#ff0'); ims.append(im)
     c=min(3,len(ims)); o=Image.new('RGB',(c*w,((len(ims)+c-1)//c)*ims[0].height)); [o.paste(q,((i%c)*w,(i//c)*ims[0].height)) for i,q in enumerate(ims)]; o.save(SP+name+'.jpg',quality=88); print(SP+name+'.jpg')
 if __name__=='__main__':

@@ -5,7 +5,7 @@ import acting as A_
 from moves import *; from crowd import Crowd,TOWN as FOLK
 from kit.hands import fists; from kit.acting import beats
 from kit.motion import step   # moves.py must not shadow it
-DUR=22.5; B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s02/'; P6='assets/plates/s06/'; K='assets/cut/cast/'
+DUR=24.; HOLDS=((17.25,.75),(20.25,.75)); B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s02/'; P6='assets/plates/s06/'; K='assets/cut/cast/'
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there
@@ -16,8 +16,8 @@ LIFT,HOR,TOWNS,CASTLE=6.625,6.875,6.875,7.25  # the third stroke runs on: he lif
 CB,SQ,POP=7.75,8.125,9.125                    # he takes the crooked house between the legs of the Compass; squeezes; it falls over
 FLAT=POP+.25                                  # and lies flat
 CC,HATCH,HAT1=9.875,10.375,11.125             # closer: the hatch, the hat
-CD,HATS,WALL=11.875,12.625,13.125             # the people: all hats at once, one smile; the wall of portraits
-CE,OWN,EYES,SEEN,STROKE,TEAR=13.875,14.25,15.,15.25,16.,16.5 # the painter: glad of her poppy; every portrait turns angry; she sees it; she paints it out
+CD,HATS,WALL=11.875,12.625,13.375             # the people: all hats at once, one smile; the wall of portraits
+CE,OWN,EYES,SEEN,STROKE,TEAR=14.,14.375,15.,15.25,16.,16.5 # the painter: glad of her poppy; every portrait turns angry; she sees it; she paints it out
 CF,COME,GRAB,PULL,SNAP=17.375,17.625,18.125,18.375,19. # the last flower
 PETAL,SAD,BLANK,GOLD,OPEN,FREE,LIES=19.25,19.5,20.5,20.875,21.125,21.375,21.625 ; LINE,NIGHT=LIES+.295,LIES+.435
 VP=dict(sky2='sky',far3='far',castle='castle',patmos='patmos')
@@ -272,7 +272,7 @@ def wide(S,t):
     p=step(t); u=smooth((t-PAN[0])/(PAN[1]-PAN[0])); cx=lerp(-560,0,u); zm=1+.0015*max(0,t-PAN[1]); i8=int(round(p*8)); up=0; V=S.V
     med=t>=CB; cy=0
     for g in(G1,G2,G3): cy+={0:-6.,1:3.}.get(i8-int(g[2]*8),0.)      # a small shake when a blow lands
-    if t>=CC: u=smooth((t-CC)/2.); cx,cy,zm=lerp(738,744,u),lerp(474,482,u),lerp(2.70,2.85,u)      # closer: only the flat house
+    if t>=CC: u=smooth((t-CC)/2.); cx,cy,zm=lerp(770,774,u),lerp(508,514,u),lerp(3.25,3.4,u)      # closer: only the flat house
     elif med: cx,cy,zm=PCAM; cy+={0:-8,1:4}.get(i8-int(POP*8),0)
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
@@ -376,7 +376,7 @@ def near(S,t,p):
     i=int(math.floor((p-HATS)*8+1e-4))
     if t>=CE: return
     for n,x,y,H,fl,k in NEAR:
-        ground(S,x,y+2,200,22,.5); S.crowd.draw([(x,y,H*((.88,1.04,.99)[i] if 0<=i<3 else 1.),'look_up' if -3<=i<0 else 'stand' if i>=0 else 'point','shock' if -3<=i<0 else 'calm' if i<0 else 'blink' if i==1 else 'order',fl,0,dict(who=n,id=k,rate=.8,order=i>=0))],min(p,HATS+.25),shadow=.42,shadow_blur=10,shadow_off=(6,9),edge=.9)
+        ground(S,x,y+2,200,22,.5); S.crowd.draw([(x,y,H*((.95,1.02,1.)[i] if 0<=i<3 else 1.),'look_up' if -3<=i<0 else 'stand' if i>=0 else 'point','shock' if -3<=i<0 else 'calm' if i<0 else 'blink' if i==1 else 'order',fl,0,dict(who=n,id=k,rate=.8,order=i>=0))],min(p,HATS+.25),shadow=.42,shadow_blur=10,shadow_off=(6,9),edge=.9)
         if -3<=i<0: S.sprite(K+'hat_of_order.png',x,y-H*(.98+{-3:.85,-2:.45,-1:.16}[i]),w=.24*H,anchor=(.5,1),edge=.85,shadow=.3,shadow_blur=5)
 def bgrow(S,z=700):
     V=S.V; S.sprite(V['sky'],0,-560,w=2900,anchor=(.5,0),z=z,bright=.9); 
@@ -448,13 +448,13 @@ def close(S,t):
     HR=65.; W=22; HK=112     # stem width; distance from the stem's end to the heart of the flower
     leaf=lambda Pt,a,k:S.sprite(C+'leaf2.png',Pt[0]+3,Pt[1],scale=.46*k,rot=math.degrees(a)-6,anchor=(.09,.97),shadow=.3,shadow_blur=8,shadow_off=(8,9))
     top=lambda Pt,a,k=1.,sy=1.:head(Pt[0]+HK*.55*k*math.sin(a),Pt[1]-HK*.55*k*math.cos(a),math.degrees(a),k,sy)
-    i=int(round((p-COME)*8)); off=([1150,740,380,60][i] if i<4 else 90 if p<PULL else 45 if p<PULL+.125 else 0) if p>=COME else 0.      # he stoops over it from the right, and leans in when he pulls
+    i=int(round((p-COME)*8)); off=([1150,740,400,170][i] if i<4 else 90 if p<PULL else 45 if p<PULL+.125 else 0) if p>=COME else 0.      # he stoops over it from the right, and leans in when he pulls
     lastline(S,t,1.)      # it rises behind him, behind the hand, out of the cut stem
     # first where everything is, then the pictures from back to front
     AR=dict(DUSK,sho=(424.+off,166.),l1=250.,l2=262.); ha=None
     if not snap:
         P,th=stem(LEN*g,bend+sway); G_=P[-11]; j=int(round((p-GRAB+.25)*8))
-        if p>=GRAB-.25: ha=(G_[0]+{0:270,1:96}.get(j,0),G_[1]+{0:300,1:84}.get(j,0),{0:26,1:4}.get(j,math.degrees(th[-11])*.42),4 if j<2 else 0)      # the open hand comes up, then closes round the stem
+        if p>=GRAB-.25: ha=(G_[0]+{0:270,1:70}.get(j,0),G_[1]+{0:300,1:40}.get(j,0),{0:26,1:4}.get(j,math.degrees(th[-11])*.42),4 if j<2 else 0)      # the open hand comes up, then closes round the stem
     else:
         i=int(round((p-SNAP)*8)); P,th=stem(LEN,0.); m=12; bx,by=P[m-1]
         jx,jy,a=[(60,-60,13),(130,-94,17),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.05,.18,.42,.72,.98,.86,.92][min(i,7)]; n=12; s_=np.linspace(0,1,n); L_=LEN*(26-m)/25; k=0 if p<OPEN else FINGERS[min(2,int(round((p-OPEN)*8)))]; j=int(round((p-FREE)*8))
@@ -497,8 +497,13 @@ def close(S,t):
     # night comes down on everything but the line
     dk=smooth((t-NIGHT)/.32)
     if dk>0: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-980,-560,1960,1120),skia.Paint(Color=0xFF060407)),key='night',screen=True,opacity=dk); lastline(S,t,dk)
+def inner(t):
+    """seconds of the scene -> seconds of the action. HOLDS: at this action time everything stands still for so long (director, 15:20: the painter's tear and his own eyes were over too soon)"""
+    for a,d in HOLDS:
+        if t>a: t=max(a,t-d)
+    return t
 def draw(S,t):
-    k=smooth((t-2)/5.5); j=smooth((t-.45)/1.2)      # j: from scene 5's print to this one
+    t=inner(t); k=smooth((t-2)/5.5); j=smooth((t-.45)/1.2)      # j: from scene 5's print to this one
     S.post.update(paper=lerp(.34,.28,j),vig=lerp(.32,.26,j),sat=lerp(1.06,1.07,j),contrast=lerp(1.11,1.05,j),expo=lerp(1.,1.05,j),bloom=lerp(.35,.55,j),gain=(1+.035*k,1.,1-.10*k))
     if t<CD: wide(S,t)
     elif t<CF: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)

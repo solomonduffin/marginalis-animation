@@ -22,3 +22,5 @@
 **What shines:** the meadow with its flowers.
 
 **Director, 13:40: longest length 7 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:46: good.** Up to 8.5 s are allowed (longest length 8.5 s) if the look towards the woman with the basket needs a rest at the end. The butterflies are lovely.

@@ -36,7 +36,7 @@ def ground(S,t,p):
                     f1,x,y,h,f=T_(sg*X,k,(i,sg,q)); L.append((y,lambda a=(f1,x,y,h,f):(S.points([[a[1],a[2]-1]],[[a[3]*.42,a[3]*.07]],[(.05,.03,.04,.4)]),S.sprite(a[0],a[1],a[2],h=a[3],flip=a[4],anchor=(.5,1),shadow=.3,shadow_blur=6,shadow_off=(4,5)))))
         [f() for y,f in sorted(L,key=lambda q:q[0])]
     grade(S,g,S.L,fire(t),darkness(t),0.,hy=S.project(0,HZ)[1],floor=1.,amb=.80)
-TREEX,TREEH=-588.,480.; TREEP=C6+'ph_a.png'
+TREEX,TREEH=-545.,480.; TREEP=C6+'ph_a.png'
 def standing_tree(S,t):
     foot(S,TREEX,446,110); figs(S,t,lambda:S.sprite(TREEP,TREEX,446,h=TREEH,anchor=(.5,1),edge=.5),off=(12,12),drop=.36)
 def tower(S,t,p):

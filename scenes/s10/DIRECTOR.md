@@ -18,3 +18,14 @@
 **Director, 13:30, from your test frames: this is going to be the heart of the film.** (1) kit/tear.py is changed: the flap he hauls over the light now shows its painted front, the starry sky, with folds running to his hands (the pale skin with a round spot looked like a body). Nothing to do for you but to render those frames again. (2) At 1.6 s he lies stiff like a statue: when he throws himself down he curls up, knees drawn in, arms over his head, face visible. (3) In the wide pictures his face is small: give the two moments that carry the story (it holds, he hopes; it rips, hands on his head) a view in which his face is a quarter of the frame.
 
 **Director, 13:40: longest length 30 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. This is the most important scene of the film and the only one that still fails, in one place: THE OUTBURST. "Seven dark things in two and a half seconds; nobody will recognise the later scenes from them." New plan, in this order:
+1. **0.5 to 7 s, the outburst: SIX beings, one after the other, each on screen at least 1 s, each big, and LIT by the light behind it (rim light and enough colour that one can say what it is):** the tusked devil's head; the giant's stone hand (as in s14, s18); an angel wing with a gold angel behind it; the many arms of the Form (as in s12); a stone pyramid (as in s15); a white glass wing of the Geometer (as in s16). Use their own pictures from those scenes, darkened to dusk, not black. They push out THROUGH the hole: they start behind its edge, the edge bends and tears a little under them, they squeeze through, they fly off over us. In the middle, after the third, 1 s of HIS FACE, close: `shock`, a shadow running over it.
+2. **The flap of sky is OUT, whole** (hauling, claw, falling over). Two of three viewers did not understand it: blue on blue. He presses the bulges down in s09, draws the circle here, plugs the hole with the sun in s11: those are his three attempts.
+3. **The circle:** as it is. When it closes he believes it: `happy`, 1 s, close enough to see. Everything still. Then it bursts, wider than before; `shock`.
+4. **The hell mouth and the devils:** good. The great tusked devil's face before the lens: hold it 2.5 to 3 s; it looks at us, then past us, then grins.
+5. **The horn blows the stars off: after that there are NO stars in the sky** until the end of the scene (they were all back one cut later).
+6. **The angels:** keep them (beauty comes out as well), but three, of different size and pose, not five copies of one; 1.5 s.
+7. His robe is the closed red cloak with fur of s09, in every shot; at the moment it looks like red trousers.
+Longest length 33 s.

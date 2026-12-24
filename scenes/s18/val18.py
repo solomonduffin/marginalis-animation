@@ -22,8 +22,8 @@ def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                
 def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
 def poet(N,t,cx,k=1.,u=0.):
     """he comes straight from scene 08, a gold statue bent over his flower. k: 0 gold, 1 flesh again. u 0..1: the sniff. Then he looks up, pleased."""
-    S=N; p=step(t); x,y,H=cx+FX,FY,FH; live=k>=.86; zonec.ground(S,x,y+1,150,18); w=math.sin(TAU*p/4) if live else 0.
-    po=dict(torso=4+5*u+.6*w,head=9+10*u+1.6*w,armL=8+4*u,foreR=13-13*u+1.2*w); kw=dict(t=t if live else 0.,pose=po,seed=4,hide=('book',),jitter=1. if live else 0.)
+    S=N; p=step(t); x,y,H=cx+FX,FY,FH; live=k>=.86; zonec.ground(S,x,y+1,150,18); w=math.sin(TAU*p/4) if live else 0.; o=getattr(N,'offer',0.)          # o: he looks at the Fool and holds the daisy out to him
+    po=dict(torso=4+5*u+.6*w+2*o,head=9+10*u+1.6*w-27*o,armL=8+4*u,foreR=(13-13*u+1.2*w-16*o,46*o,-10*o)); kw=dict(t=t if live else 0.,pose=po,seed=4,hide=('book',),jitter=1. if live else 0.)
     M=S.poet.draw(x,y,H,shadow=.42,shadow_blur=10,shadow_off=(5,8),**kw)
     if k<1:                                                             # blue comes back from where the brush touches him (helper18.py): spots that grow and run together; the gold chips off along their edges
         bl=[(cx+a,b,r) for a,b,r in N.blots]; n=72; an=np.linspace(0,2*math.pi,n); d=np.stack([np.cos(an),np.sin(an)],1); sq=S.tex(np.full((4,4,4),255,np.uint8),'s18sq')
@@ -34,7 +34,7 @@ def poet(N,t,cx,k=1.,u=0.):
         if bl:
             R=np.random.RandomState(int(p*8)); a,b,r=bl[-1] if bl[-1][2]>50 or len(bl)<2 else bl[-2]; q=R.rand(70,5); g=q[:,0]*TAU; X=a+np.cos(g)*r*(.92+.18*q[:,1]); Y=b+np.sin(g)*r*(.98+.18*q[:,1])+26*q[:,4]**2; ok=(abs(X-x)<84)&(Y>y-H+20)&(Y<y-30); q=q[ok]
             if len(q): S.points(np.stack([X[ok],Y[ok]],1),np.stack([5+9*q[:,2],3+6*q[:,3]],1),np.array([(1.5,1.08,.36,.95),(1.1,.78,.25,.9)])[(q[:,2]>.5).astype(int)],rot=q[:,3]*360)
-    F=M['foreR']@mat(66,96,14,1,1)@mat(0,0,-4,.56,.56,372,640); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
+    F=M['foreR']@mat(66,96,14+66*o,1+.12*o,1+.12*o)@mat(0,0,-4,.56,.56,372,640+90*o); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
     return M
 TAU=2*math.pi
 def cream(S,t):

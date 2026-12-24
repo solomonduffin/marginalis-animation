@@ -16,3 +16,11 @@
 Keep: the plank joke, the held pose with the book going up, the bent walk into the dark. Gone: all quick looks between 0:23 and 0:25 of the old film.
 
 **Director, 13:40: longest length 31 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:54: this is it. 31 s, keep.** Only faults may still be repaired; no change of times.
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. They know exactly who he is after this scene. Two repairs, nothing else moves:
+- The poet's book looks like "a brown box stuck on his head". It must read as an OPEN BOOK held up before his face from the first pose: two covers with a spine between them, the cream edge of the pages showing above and at both sides, his fingers round the edges. This is the insult that starts the whole story. The builder looks away first, then half a second later the book goes up: one after the other, not together.
+- The woman painter is passed too fast: rest on her and her landscape 1 s longer (her tear in s06 needs us to know her).
+Longest length 32 s.

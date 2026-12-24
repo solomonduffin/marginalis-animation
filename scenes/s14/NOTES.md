@@ -1,44 +1,35 @@
-# s14 THE BUILDERS OF THE IMPOSSIBLE, VERSION 4 (24 December, round 1 of repairs): 26.0 s
-**Only this part holds. Everything below the line "OLDER" is history.** Versions before: out/versions/critique1_before/ (the one Solomon saw), out/versions/s14_c1r1/ (version 2, 25.5 s), out/versions/s14_c1r1b_35s/ (version 3: the same staging, 35.4 s, made before the longest length of 26 s was set).
-The tower falls, a giant holds out a hand to save him, he will not let go of the Compass; and then it is too late.
-His faces: `shock` 0-9.5 | `worry` 9.5-20.25 (eyes down on the Compass 11.0-12.25, shut while he shakes his head 14.0-15.6) | `shock` 20.25-23.0.
+# s14 THE BUILDERS OF THE IMPOSSIBLE, VERSION 6 (24 December, after the first viewing of the whole film): 22.0 s
+**Only this part holds. Everything below the line "OLDER" is history.** The version before (26 s, with its notes): out/versions/s14_c1r2/.
+The short echo of the angel, that ends with the new thing. He falls out of the sun on a piece of his tower; a giant holds out a hand to save him; he will not let go of the Compass; and then, too late, he stretches out his own.
+His faces: `shock` 0-6.5 | `worry` 6.5-15.875 (eyes down on the Compass 8.375-9.125) | `shock` 15.875-18.9.
 
 | s | what is on screen |
 |---|---|
-| 0-4.0 | Wide: out of the sun, the builders, roads up and down. His broken tower shrinks into its place with the rest (it does not rise). A slow push. 2.875 it gives way once, pieces fall; 3.1-3.5 the crowd throws up its arms. |
-| 4.0-6.0 | The giant's face, very large, the tower small at its chin. 4.25 its eyes open and go to the tower, the head follows (5.25), it holds. |
-| 6.0-8.0 | Near. 6.25 first jerk, the turret breaks off. 7.0 second jerk, stones. He kneels, both arms round the Compass: `shock`. |
-| 8.0-10.5 | THE SECOND HAND. The palm comes in from the right and stands still from 9.25 to 15.5. The giant smiles. 9.5 he looks at the hand and shrinks back: `worry`. He never reaches for it. |
-| 10.5-13.0 | Close: his face, the Compass, the tips of the fingers at the edge. He looks at the hand; 11.0-11.5 he holds the Compass out before him with both hands and looks at it; 12.25-12.6 he presses it to himself, his eyes back on the hand. |
-| 13.0-17.125 | Near, he and the palm. 13.125-13.875 two steps back on his knees. 14.0-15.5 he shakes his head, eyes shut: left, right, left, right. 15.5-16.25 the palm comes nearer. 16.0-16.6 he turns his back to it, then only the face looks back over the shoulder. |
-| 17.125-19.5 | Both again. 17.25-17.9 the giant's eyes sink, its smile goes. 17.75-19.05 the hand closes. 18.5-19.3 hand and giant go out to the right. |
-| 19.5-23.0 | Alone before the sun. He has turned round in the cut and looks after the hand. 20.25 the tower cracks: `shock`. 20.625-21.0 his open hand, held 0.5 s. 21.5 the tower goes; he sinks after it into the clouds; 22.5-23.0 only the hand is left, and the cut comes while it stands there. |
-| 23.0-26.0 | Wide: dust where the tower stood, the giant turned away; nothing else for 1.25 s. 24.3 the pale ball comes up behind the clouds, moves in front of the sun, and as it covers it (24.6-25.5) the light and the colours go; half a second of ball and cold sky. |
+| 0-3.0 | Wide. A black speck in the sun grows: he, on his knees on the upper part of his tower, falls out of the light with stones round him, turns coloured (1.0-1.4), comes over our heads (1.5) and drops into the city. **2.0 the piece lands between two houses**, pushes them apart, rocks (until 2.5), dust; the crowd throws up its arms (2.1-2.4). The camera flies backwards at the same time (0-2.4). The tear hangs small above the sun. |
+| 3.0-5.25 | The giant's face, he below it at the left, the tear above him. 3.25 its eyes open: they are on the tear. 3.75 they go down to him, the head follows (until 4.5). **4.625 the piece of tower sinks a jerk**, stones fall. |
+| 5.25-8.0 | THE SECOND HAND. It comes in from the right and stands still from 6.375 to 12.0. The giant smiles. **6.5-7.125 he shuffles away from it**: `worry`. |
+| 8.0-10.875 | Near: he on the left, the whole open hand on the right. 8.375-8.75 he bows his head to the Compass in his arms; 9.125-9.5 he hugs it, his eyes on the hand; 9.75-10.0 he turns his back to it, once; his face still looks at it. Hold. No head shake any more (the director: one turn, not three). |
+| 10.875-14.375 | Both. 11.0-11.65 the giant's eyes sink, its smile goes, it only looks until 12.0. The hand closes, little finger first (until 13.2). 13.0-13.75 it turns its face away, 13.25-14.2 hand and giant go. The sky is empty. |
+| 14.375-16.375 | Near, alone, his back still turned (no change of side in the cut). 14.625-15.0 he turns round and leans after it; hold. **15.875 the tower cracks**: `shock`. |
+| 16.375-19.25 | Very near: his face and his open hand. 16.75-18.25 held for 1.5 s while the tower sinks under him, slowly. **18.25 it falls**; from 18.875 only his hand stands above the cloud. |
+| 19.25-22.0 | Wide, the same picture as at 2.9 s: the houses still lean apart, between them nothing but dust and stones; both giants look down at the place with sunken eyes. Still for 1 s. From 20.25 the light drains (until 21.7), the pale ball rises BEHIND the near clouds like a moon; the world and the tear fade last (20.9-21.9). |
 
 ## Sound events (seconds of the scene; they replace every older list)
-0.0 cut on the sun, wind, low note, birds until 2.4 | 2.6 the town is set on nothing (deep soft thud) | **2.875 the tower gives way once**: crack, groan; stones strike the ground 3.6-4.0; the crowd cries out 3.125 |
-4.0 cut to the giant: near silence | 4.25 its eyelids open (stone) | 4.4-5.25 its head turns (one slow stone hinge) |
-6.0 cut near: high wind | **6.25 first jerk** (crack, groan, bells), turret breaks off | **7.0 second jerk**, louder, stones until 7.9 |
-8.0-9.25 the great hand comes (stone sliding, slowing down) | **9.25 it stands still: near silence**, a warm low hum until 17.25 | 9.5 he shrinks back (soft bells) |
-11.0 he lifts the Compass before him (one thin gold ping at 11.4, let it ring) | 12.25 he presses it to himself (cloth, bells, brass) | 13.125 and 13.5 two shuffling steps on his knees (cloth, leather) |
-14.0, 14.375, 14.75, 15.125 head shake (bells, four times, even) | 15.5-16.25 the hand comes nearer (stone, soft) | 16.0-16.6 he turns round (cloth, bells) |
-17.25-17.9 eyelids sink (stone) | 17.75-19.05 the hand closes (many small stone joints) | 18.5-19.3 it goes | 19.5-20.25 SILENCE, wind |
-**20.25 the tower cracks** | 20.625 his arm (bells) | 21.0-21.5 creaking, breath held | **21.5 it falls**: long rumble, stones, bells going down until 22.4 | 22.5-23.0 only the hand: wind |
-23.0 dust, last small stones until 23.6 | 24.3 the pale ball rises | 24.6-25.5 all colour drains into one high cold tone, goes on through the cut
+0.0 cut on the sun, wind, low note | 0.3-1.9 he falls: a rush of air that grows, bells, his cry from 1.0 | **2.0 THUD, the piece lands between the houses** (stone on stone, all bells, many small roofs), second knock 2.125, third 2.25; stones until 2.7; the crowd cries out 2.15 |
+3.0 cut to the giant: near silence, the tear hums far away | 3.25 its eyelids open (stone) | 3.875-4.5 its head turns down to him (one slow stone hinge) | **4.625 the piece sinks a jerk** (crack, groan, bells), stones until 5.3 |
+5.25-6.375 the great hand comes (stone sliding, slowing down) | **6.375 it stands still: near silence**, a warm low hum until 11.0 | 6.5 and 6.875 he shuffles away on his knees, two pushes (cloth, leather, bells) |
+8.375 he bows his head to the Compass (one thin gold ping at 8.75, let it ring) | 9.125 he hugs it (cloth, bells, brass) | 9.75-10.0 he turns his back (cloth, bells) |
+11.0-11.65 eyelids sink (stone), the hum ends | 12.0-13.2 the hand closes, four fingers one after the other: 12.1, 12.22, 12.34, 12.46, thumb 12.8 (stone joints), shut 13.2 | 13.0-13.75 the head turns away | 13.25-14.2 they go (stone sliding away) | 14.25-15.875 SILENCE, wind | 14.625 he turns round (cloth, one bell) |
+**15.875 the tower cracks** | 16.375 his arm (bells) | 16.75-18.25 creaking, slowly sinking, breath held; single stones 16.875, 17.5 | **18.25 it falls**: long rumble, stones, bells going down until 18.9 | 18.875-19.25 only the hand: wind |
+19.25 dust, last small stones until 19.8 | 20.25-21.7 all colour drains into one high cold tone, goes on through the cut | 20.4 the pale ball looks out behind the clouds, rises to the end
 
 ## Files
-`palm.py` (all shots from 4.0 to 23.0: cuts, tower, stones, giant, hand, the Fool's beats), `fool14.py` (the Fool on his knees; `hold` bends both arms until the middle of each fist lies on a leg of the dividers; `raised` moves the shoulder pin in and up for a raised arm; `turn`, `head`: he turns round in narrow poses), `fine.py` (NEW: the tower for the near shots, 2.5 times finer; ragged pieces of its wall instead of the small stones; the dividers without the long arc that stuck out behind his elbow), `broken.py` (broken edges are ragged now, no stairs), `clock.py` (the two wide views; `lens`: the push, `fly`: the way back), `scene.py`, `paper.py`, `close.py`, `gods.py`, `ink3d.py`. `cpu.py` stages any moment without the GPU: `CPUK=.4 python scenes/s14/cpu.py out.jpg 11.75,16.9 3`.
+`palm.py` (all shots from 3.0 to 19.25: cuts, tower, stones, houses, giant, hand, tear, the Fool's beats), `clock.py` (the two wide views; `back`: the way back out of the sun in seconds of the film; `LUR`: the landing), `paper.py` (`falling`, `FLY`: the fall out of the sun, pose by pose), `scene.py` (`houses`, `thud`; `PALW`: the wide views have their own blue-green, so that the giant has one colour in the whole scene; `gone`: how the world fades; the ball is drawn behind the near clouds), `piece.py` (NEW: cuts assets/cut/s14/piece.png, the upper part of the tower with a torn foot), `fool14.py` (no soft shadow round him: on the white sun it became a yellow-green smear), `fine.py`, `broken.py`, `close.py`, `gods.py`, `ink3d.py`. The tear is `kit.tear.small`. `cpu.py` stages any moment without the GPU: `CPUK=.3 python scenes/s14/cpu.py out.jpg 1.01,16.9 3`.
 No new scans.
 
 ## For the neighbours
-Last frame as before (pale ball, centre (0,+0.6), radius 300, rising 14 px a second). First frame: the same sun, centre (0,0), radius 300; the giant arm that was cut off at the right edge is gone. The Fool leaves the scene with the Compass and the crown.
-The scene is 26.0 s: the longest length of the brief. What went out against version 3: his turning round alone on the tower (it happens in the cut now), and the waiting between the beats.
-
-## Still weak
-- 0.8-1.9: the flight backwards is fast.
-- 18.0-19.2: the closing hand is blurred while it moves.
-- He turns round (16.0) as a flat paper figure, through two narrow poses; the halves of his costume change sides, as in the whole film.
-- 10.5-13.0: the giant's hand is only a corner of the picture in the close view.
+First picture: the same sun, centre (0,0), radius 300, the same places; new in it: a black speck in the middle of the sun (scene 13 ends with him as a speck) and the small tear above the sun at (-128,-338); sunlit blue-green stones are blue-green now, not sand. Last picture as before: pale ball, centre (0,+0.6), radius 300, rising 14 px a second, empty blue sky. The Fool leaves the scene with the Compass and the crown.
+22.0 s: the longest length of the brief.
 
 ---
 # OLDER

@@ -16,3 +16,6 @@
 | 21.5 to 24 | The ring sweeps over the painted child: it turns grey, its hand torn out of its sister's. Hold it 1.2 s, dead still. Then the wide ring, last frame. |
 
 **Director, 13:40: longest length 26 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The best scene of the first half. Hold +1 s when the open hand lets the Marotte go: her frightened face in the open palm, then the empty palm. It is the wrong choice of the whole film. Take the second from the climb. The grey child at the end is perfect.

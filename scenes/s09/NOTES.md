@@ -1,42 +1,53 @@
-# s09 THE RITUAL, version 2 (31.5 s, 756 frames; 24 December, after Solomon's first critique)
+# s09 THE RITUAL, version 3 (31.5 s, 756 frames; 24 December, round 1 of the repairs after a stranger watched it)
 
-Before: `v1/` (code) and out/versions/critique1_before/. New shots in `act3.py`; `scene.py` keeps the sky machine, the point, and the burst. `assets/cut/s09/eyes_own.png` = HIS OWN EYES (white, large dark pupil), used from 17.25 on.
+The version before is in out/versions/s09_c1r1/ (code and film). Up to 12.1 s only two things changed: the sun on the tower floor is as large as in s10, and the camera is a little earlier at the whole page, so that the burning point never leaves the frame. From 12.1 on everything is staged and timed anew.
 
 ## What happens
 | s | on screen | he |
 |---|---|---|
-| 0 to 14.5 | as in version 1: ring, wheels, tower, small circle, the great circle, the point presses and goes through | `mad`, gold ring eyes in every frame |
-| 14.5 to 16.375 | the hole, nothing; 15.0-15.375 he bends in from the left; 15.75 the thread of light stands up and colours his face | `mad` |
-| 16.375 to 19.0 | CLOSE: his face, half the frame high. 17.0 the gold flickers, 17.25 it burns away, leaf falls down his cheeks, 17.5 his own eyes; held 1.5 s | `mad`, then `shock` from 17.25 |
-| 19.0 to 23.5 | THE FLOOR. 19.125 a lump runs from the hole to the right; 19.625-20.0 a horned face pushes up; 20.375 he leaps, 20.75 both hands on it, 21.25 flat; 21.25-21.75 the lump runs to the left behind him; 21.625-22.0 a clawed hand; 22.375 leap, 22.75 hands on it, 23.25 flat; two new lumps already run | `shock`, `worry` from 20.375 |
-| 23.5 to 25.375 | THE SKY. 23.5 horned face right, 23.75 wing left, 24.0 hand with eight fingers over him; 24.25 he puts up his left hand against it; the Compass, half open, stays low in his right (director, 13:05: no letter A beside him); 24.625-25.2 the skin cracks, violet inside | `shock` |
-| 25.375 to 26.125 | it bursts: the beam, first rips, he is thrown back | `shock` |
-| 26.125 to 28.75 | THE WHOLE PAGE, framing of film 2:28 (`S.camera(0,80,0,.4655)`, `tear(S,0,80,370,...,reach=2.7,arc=..)`): open 26.825, whole outline until 28.75; circle breaks 26.3-26.7, rip along it 26.5-27.2; leaves and stems come off; he flies across the light, one slow turn, lands 27.875 on what is left of the tower | `shock` |
-| 28.75 to 31.5 | HE FROM BEHIND on the broken tower (picture of s10) before the tear. In the light: tall one with many wings, pyramid, fan of arms, horned one, giant hand. Still until 30.375, then they come at us; white from 30.8, flat #EDE3FF from 31.375 | no face |
+| 0 to 12.1 | as before: ring, wheels, tower, small circle, the great circle over the frame; 12.0 it closes | `mad`, gold ring eyes |
+| 12.1 to 13.1 | the camera runs in to him; 12.5 both hands on the Compass, 12.75 and 12.875 he leans his whole weight on it and it goes in, twice | `mad` |
+| 13.1 to 16.625 | the point on the sun, presses, goes through (15.0); nothing; 15.5 he bends in; 16.125 the thread of light | `mad` |
+| 16.625 to 19.125 | CLOSE. From 17.0 the gold dims (no flicker), 17.375 it breaks and falls off his cheeks, from 17.625 his own eyes, held 1.5 s | `mad`, then `shock` |
+| 19.125 to 24.75 | THE FLOOR, the whole wheel seen from above, his small gold circle on it. He kneels, the point of his Compass still in the hole; 19.625 a lump comes out from under it and runs right; 20.0 he lets the Compass go, it falls over and stays there; 20.375-20.75 the horned face; 21.125 leap; 21.5 both hands on its brow, held; 21.75-22.25 it goes down under his weight; 22.125-22.75 the lump runs back under the Compass; 22.75-23.125 the clawed hand; 23.375 leap; 23.75 hands on it, the skin cracks; 24.0-24.5 down; while he presses three more run off, up and away | `shock`, `worry` from 21.125 |
+| 24.75 to 26.75 | THE SKY. The same floor: hole, thread of light, gold circle, the Compass lying there. The three climb the sky and swell together: wing left, horned face right (25.0), many-fingered hand over him (25.125). 25.625 he cowers, both arms up; 25.8-26.45 the skin cracks, violet inside | `shock` |
+| 26.75 to 27.25 | same view: it bursts, the beam, he is thrown back | `shock` |
+| 27.25 to 29.5 | THE WHOLE PAGE, framing of film 2:28. 27.35-28.1 light runs along HIS gold circle, clockwise from the top, and it breaks behind it; 28.0-28.6 the page gives way; 28.125 he is thrown across the light; the top of the tower breaks off, sinks to the lower left; 29.0 he lands on it; 28.625-29.25 dark shapes come up out of the heart of the light | `shock` |
+| 29.5 to 31.5 | He on the broken tower of s10, seen from the side, his face visible; he clings to the shut Compass and stares. Six dark shapes wait: giant hand, tall one with six wings, fan of arms, horns, pyramid. 30.5 they come out over the torn edge, he shrinks behind the Compass; 31.0 white, 31.375 all white | `shock` |
 
-## Sound (seconds in the scene). Up to 14.5 all as before
-- 0.0 ring hum; 0.6-2.8 wheels start; wind from 2.6; 5.00 the point is planted; 5.25-5.875 small circle; 6.45-7.05 the rod shoots out; 7.35-12.00 the pen; 11.00, 11.12, 11.25, 11.38, 11.62, 11.75 planet clicks; 12.00 the ring closes: silence; 12.375 he leans on the Compass; 13.00, 13.25, 13.75, 14.25 skin creaks; 14.50 small pop; then nothing
-- 15.0-15.375 bells of the hood, he bends in; 15.75 a thin high tone: the thread of light (goes on until 25.375)
-- 17.0, 17.125 two flickers; 17.25-17.5 the gold goes out (a small breath, a lamp); 17.3-18.3 leaf falls (tiny, dry)
-- 19.125-19.625 something runs under the skin (dull, drum skin); 19.625-20.0 pushes up: skin creaks; 20.375 he leaps (cloth, bells); 20.75 both hands slap on it; 20.875-21.25 pressed down (a groan of leather)
-- 21.25-21.75 runs back under him; 21.625-22.0 the claws; 22.375 leap; 22.75 slap; 22.875-23.25 pressed down; 23.125 two more run
-- 23.5, 23.75, 24.0-24.375 three thumps from behind the sky, each larger; 24.625-25.2 cracks (dry tearing)
-- 25.375 IT BURSTS: big hit, the beam roars; he is thrown back; 25.8 the second blow
-- 26.125 cut to the whole page: 26.125-26.8 the long tear; 26.3-26.7 the gold circle snaps; 26.5-27.2 rips along it; 26.8-28.7 leaves and stems (stitches popping, a rush); 27.875 he lands (cloth, thud)
-- 28.75-30.375 almost silence: a deep breath behind the light; 30.375 they come: a rising rush of everything; 31.375 all white
+## Files
+`act3.py` all shots after the hole (times T1..T5 at the top), `scene.py` 0 to 16.625 and `burst()`, `try_sticks.py` stick figures of the poses without the graphics card. New pictures: `assets/cut/s09/floor_big.jpg` (the whole floor wheel, sharp middle from hub.jpg, outer part from d_floor.png, same scan) and `d_floor_in.png` (its inner wheel, lies on the tower now, the same cut of the wheel as in s10).
+
+## Sound: every event that is heard (seconds in the scene)
+- 0.0 ring hum; 0.6-2.8 wheels start; wind from 2.6; 5.00 the point is planted; 5.25-5.875 small circle; 6.45-7.05 the rod shoots out; 7.35-12.00 the pen; 11.00, 11.12, 11.25, 11.38, 11.62, 11.75 planet clicks; 12.00 the ring closes: silence
+- 12.5 he grips the Compass (cloth); 12.75, 12.875 it goes in under his weight (brass, two short groans)
+- 13.5, 13.75, 14.25, 14.75 skin creaks; 15.0 small pop; then nothing
+- 15.5-15.875 bells of the hood, he bends in; 16.125 a thin high tone: the thread of light (goes on until 26.75)
+- 17.0-17.375 the tone sinks with the gold; 17.375 it breaks (a small breath, a lamp goes out); 17.4-18.6 leaf falls (tiny, dry)
+- 19.625-20.375 something runs under the skin (dull, drum skin); 20.25 the Compass falls on the floor (brass, one clang, settles 20.5); 20.375-20.75 pushes up: skin creaks; 21.125 he leaps (cloth, bells); 21.5 both hands slap on it; 21.75-22.25 pressed down (a groan of leather)
+- 22.125-22.75 runs back, 22.4 under the Compass (it rattles); 22.75-23.125 the claws; 23.375 leap; 23.75 slap; 23.75-24.1 a dry crack; 24.0-24.5 pressed down; 24.0-24.75 three more run off, three pitches, rising
+- 25.0-25.5 they rise behind the sky (one great swelling creak); 25.625 bells, he cowers; 25.8-26.45 cracks (dry tearing)
+- 26.75 IT BURSTS: big hit, the beam roars; he is thrown back
+- 27.25 cut to the whole page; 27.35-28.1 a fuse runs along the circle (hiss, once round, rising); 28.0-28.6 the page tears (the longest, deepest tear); 28.2-29.5 leaves and stems (stitches popping); 29.0 he lands (cloth, thud, stone)
+- 29.5-30.5 almost silence: a deep breath behind the light; 30.5 they come: a rising rush of everything; 31.375 all white
 
 ## Contracts
-- First frame as before: gold ring, centre (0,0), radius 300, on black. Last frames (31.375 to 31.5): flat #EDE3FF. Frame 0 is pixel for pixel that of version 1.
-- Every event after 14.5 has moved, the scene is 23.0 -> 31.5 s: cues of version 1 after 14.5 are wrong.
+- First frame as before (gold ring, centre (0,0), radius 300, on black). Last frames (31.375 to 31.5): flat #EDE3FF. Length unchanged: 31.5 s.
+- MOVED: every event after 12.1 (the sound edit made for version 2 is wrong from there on).
 
-## Checked in the final / still weak
-- `tools/acting.py s09`: PASS, 6 faces, body at rest 61 %. Hands touch both bulges (20.8, 22.8).
-- The whole torn outline stands about 1.9 s (26.83 to 28.75) in a shot of 2.6 s.
-- 28.75: from behind he is `fool_back` of s12: sleeves blue and tan, not the red ones of the King. The Compass in his hand crosses the fan of arms.
-- 23.75: the wing behind the sky pushes through a planet and is hard to read as a wing.
-- On the whole page he is small and dark; his landing at 27.875 is easy to miss.
-- `loose.py`: one ribbon for each piece of stem (before, thin lines ran across the gaps).
-- Pictures of other scenes used, not changed: tower of s10, `fool_back` of s12, wing of s13, sitter and heads of the cast.
+## Decisions
+- From 20.25 to the burst the Compass LIES on the floor, nearly shut, seen from the side (director: no letter A). On the broken tower he clings to it, quite shut: a golden staff.
+- The violet dashes round the pushing shapes are gone (`thin=0`); violet is seen only where the skin really breaks. Behind the shapes in the sky the painting pales to bare vellum, so that they stand clear of the wheels.
+- Checked in the final: 756 frames, 31.5 s; frame 0 is pixel for pixel that of versions 1 and 2; `tools/acting.py s09` PASS (5 faces, body at rest 52 %).
+- The guilt (he looks from the Compass to the hole) got half a second of its own; more did not fit into 31.5 s.
+
+## Still weak
+- The guilt after the light: he kneels with the point of the Compass in the hole and stares, 0.5 s before the first lump, 0.9 s until he lets go; shock is plain, guilt is only suggested.
+- From 24.75 the shapes come up together (one crowd); the wing on the left may be taken for a dragon.
+- On the whole page he is small: his flight (28.1-29.0) is a red figure without a face.
+- While the great circle is drawn (about 9-10 s) the long rod still disappears behind the drum of the tower.
+- 24.15: while he presses the hand, the second new lump starts partly behind his robe.
+- `tower.png` (the card for other scenes) still shows the whole floor wheel with the smaller sun.
 
 ---
 # Version 1 (history; paths and times below are of the 23 s version)

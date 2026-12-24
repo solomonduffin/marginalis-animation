@@ -27,6 +27,11 @@ class Fake:
         if 'sr' in u: s.img[:]=np.array([.9,.42,.15])*(1-.25*py[...,None]); s.img[r<u['sr']]=(1,.93,.6)
         elif 'my' in u: s.img[np.hypot(px,py-u['my'])<.5556]=(.93,.9,.82)
     def points(s,*a,**k): pass
+    def group(s,opacity=1.,**k):
+        import contextlib
+        @contextlib.contextmanager
+        def g(): b=s.img.copy(); yield {}; s.img[:]=b*(1-opacity)+s.img*opacity
+        return g()
     def draw2d(s,*a,**k): pass
 MC=np.array([(.75,.42,.22),(.18,.45,.47),(.68,.25,.13),(.92,.70,.30),(.2,.18,.2),(.87,.66,.44)]+[(0,0,0)]*3+[(1,1,.92),(0,0,0),(0,0,0),(.9,.83,.64)])
 CLC=[]
@@ -55,6 +60,9 @@ class FakeInk:
         while ci<len(cs): cloud(cl[cs[ci][1]]); ci+=1
         S.img=im.astype('f4')/255
 import ink3d; ink3d.Ink=FakeInk
+import kit.tear as TR
+def _small(S,x,y,r,t,**k): q=S.project(x,y); cv2.circle(S.img,(int(q[0]*K+W/2),int(q[1]*K+H/2)),max(2,int(r*S.cam[3]*K)),(.55,.3,.95),-1)
+TR.small=_small
 import scene as SC
 if __name__=='__main__':
     SC.Ink=FakeInk; S=Fake(); SC.setup(S); S.d['I'].S=S; ts=[float(x) for x in sys.argv[2].split(',')]; cols=int(sys.argv[3]) if len(sys.argv)>3 else 3; O=[]

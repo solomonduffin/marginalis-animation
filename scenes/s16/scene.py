@@ -4,8 +4,8 @@ import cv2
 import numpy as np, skia, os, sys
 sys.path.insert(0,'scenes/s16'); import tl, solid, act
 from tl import cl, sm, s3
-DUR=34.5
-# ROUND 1 OF REPAIRS (24 December, 13:30): six shots, see act.shot. Two clocks: t = the scene on screen, T = the clock the plaster frames were made on (tl.W_ turns t into T; from the cut into the close shot on T = 100 + plaster second).
+DUR=29.0
+# AFTER THE FIRST VIEWING OF THE WHOLE FILM (24 December, 15:10): two shots, see act.shot. Two clocks: t = the scene on screen, T = the clock the plaster frames were made on (tl.W_ turns t into T; from the cut into the close shot on T = 100 + plaster second).
 NOW=[0.]      # screen clock of this frame
 def W(t): return tl.W_(t)
 S0=tl.S0; _kstep=step
@@ -28,7 +28,7 @@ def soft_line():
 from kit.hands import fists
 def setup(S):
     d='assets/cut/fool/'; S.fool=fists(S,Puppet(S,d+'motley')); S.inkf=fists(S,Puppet(S,d+'outline'),'outline'); S.island=S.tex('assets/cut/s16/island_fold.png'); S.ln=S.tex(soft_line(),key='ln')
-    S.chip=S.tex('assets/cut/s16/chip.png'); S.big={}; S.marE=Puppet(S,'assets/cut/fool/marotte_short')
+    S.big={}; S.marE=Puppet(S,'assets/cut/fool/marotte_short')
     S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.hct
     # ---- the paint of the solid, as points
     rng=np.random.default_rng(3); V,Q,UV=solid.load(); N=104000; A=V[Q]; e1=A[:,1]-A[:,0]; e2=A[:,3]-A[:,0]; ar=np.linalg.norm(np.cross(e1,e2),axis=1); f=rng.choice(len(Q),N,p=ar/ar.sum()); a,b=rng.random((2,N,1)); B=lambda T:(1-a)*(1-b)*T[f,0]+a*(1-b)*T[f,1]+a*b*T[f,2]+(1-a)*b*T[f,3]
@@ -67,8 +67,8 @@ def dark(S,t):      # the plaster behind the great hand steps back: x, y, size, 
     return (0.,0.,1.,0.) if t<90 else (260.,250.,430.,.62*tl.ramp(NOW[0],act.HIN,act.HARR))
 def dark2(t):
     """the lower right wing has a hard step in its edge: it hangs in the shade"""
-    if t>90 or NOW[0]<11.8: return (0.,0.,1.,0.)
-    s=NOW[0]; return tuple(float(v) for v in tl.keys(s,[(12.,(150.,130.,150.,0.)),(12.5,(150.,150.,150.,.80)),(14.,(170.,215.,140.,.80)),(tl.GO0,(170.,240.,140.,.80)),(tl.GO1,(800.,400.,250.,.90))]))
+    if t>90 or NOW[0]<6.4: return (0.,0.,1.,0.)
+    s=NOW[0]; return tuple(float(v) for v in tl.keys(s,[(6.6,(150.,130.,150.,0.)),(7.1,(150.,150.,150.,.80)),(8.6,(170.,215.,140.,.80)),(tl.GO0,(170.,240.,140.,.80)),(tl.GO1,(800.,400.,250.,.90))]))
 _im={}
 def pic(p):
     if p not in _im:
@@ -104,11 +104,11 @@ def frame_of(t):
     s=NOW[0]
     if s>=tl.LID0: return (*one('lid',cl((s-tl.LID0)/(tl.LID1-tl.LID0))*tl.NLID),'lid')
     if t>90: return (*two('hi',t*24),'hi')
-    if tl.CD_<=s<tl.CE_: return (*one('spi',t*240),'spi')
-    if s>=tl.CE_:
-        if t<18.45: return (*one('sph',tl.sph_at(t)*24),'sph')
-        if t<20.2 or t>21.82: return (*(two if t>23.1 else one)('q',t*240),'nw')
-        if t>21.7: return (*two('hi',t*24),'hi')
+    if tl.C0<=s<tl.C1: return (*one('clo',(s-tl.C0)*24),'clo')
+    if s>=tl.C1:
+        w=1-(s-tl.C1)/.21
+        if w>.02: return one('q',t*240)[0],one('clo',tl.NCLO)[0],w,'q'      # the closed ball goes over into the being's ball
+        return (*(two if s>tl.GO1+.2 else one)('q',t*240),'q')
     return (*one('hi',t*24),'hi')
 def plaster(S,t,op=1.,**fx):
     p,p2,u,kind=frame_of(t)
@@ -120,11 +120,9 @@ def plaster(S,t,op=1.,**fx):
         if key[1] and p2!=p:
             b=pic(p2); A=cv2.multiply(a[...,3].astype('f4'),1-u); B=cv2.multiply(b[...,3].astype('f4'),u); al=A+B; c=(a[...,:3]*A[...,None]+b[...,:3]*B[...,None])/np.maximum(al,1e-3)[...,None]; a=np.dstack([c,al]).clip(0,255).astype(np.uint8)
         S._last=(key,S.tex(np.ascontiguousarray(a),key='plaster'))
-    kn=kind in('sph','spi'); nw=kind=='nw'
     if t<5.4: S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx}); return
-    z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); an=(ox,oy)
-    if kn: an=tuple(tl.sz(tl.sph_at(t))[1:]) if kind=='sph' else tuple(tl.SPIZ[1:]); z,ox,oy=1.,0.,0.
-    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>18.45 else an)),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),dk2=dark2(t),mr=-1. if t>=tl.NOWIRE or kn or nw else 0.,**ball(t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))      # hk: how much of the engraver
+    z,ox,oy=1.,0.,0.; u=cl((NOW[0]-tl.C0)/(tl.C1-tl.C0)); hk=tl.ramp(9.6,9.2,10.4); hk=hk+(1-hk)*tl.ramp(u,0,.7) if kind=='clo' else tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.))      # hk: how much of the engraver
+    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>16. else (0.,0.))),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),dk2=dark2(t),mr=-1. if t>16. else 0.,**ball(t),hk=float(hk)))
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)
@@ -158,8 +156,18 @@ def waves(S,t,op):
 # ------------------------------------------------------------------ the Fool: poses, faces and times are in act.py
 HAND={n:dict(tint=(.979,.933,.822)) for n in('foreL','foreR','foreLo','foreRo')}      # the paper of the forearms is a little greyer than the body: brought to one paper
 def shine(t):
-    """the light of what he sees, on him"""
-    p=_kstep(t); return tuple(float(v) for v in keys(p,[(0,np.array([.92,.84,.74])),(tl.CB_-.01,np.array([.90,.84,.76])),(tl.CB_,np.array([.84,.78,.72])),(act.TURN,np.array([.84,.78,.72])),(act.TURN+.5,np.array([.92,.94,1.0])),(tl.CC_,np.array([.80,.86,1.02])),(7.1,np.array([.88,.90,.96])),(7.9,np.array([1.,.97,.90])),(22,np.array([1.,.98,.94]))])*(1+(.07*math.sin(p*9.)*tl.ramp(p,act.TURN,act.TURN+.5)*(1-tl.ramp(p,7.,7.7)))*np.array([1,-.6,-.3])))
+    """the light of what he sees, on him: warm from the painted ball, cold and restless from the waves, white from the plaster"""
+    p=_kstep(t); return tuple(float(v) for v in keys(p,[(0,np.array([.86,.78,.68])),(1.6,np.array([.86,.78,.70])),(2.5,np.array([.66,.72,.90])),(4.0,np.array([.70,.76,.92])),(4.9,np.array([.92,.90,.86])),(6.5,np.array([1.,.98,.94]))])*(1+.07*math.sin(p*9.)*tl.ramp(p,1.8,2.5)*(1-tl.ramp(p,4.2,4.9))*np.array([1,-.6,-.3])))
+def fall(S,t,g):
+    """the light of the ball, the waves and the plaster falls on him and on his land from the right: the rings themselves run over him"""
+    T=W(t); k=1-tl.ramp(t,8.2,tl.GO0)
+    if k<=0: return
+    x,y,h,_=act.wide(t); c=tl.keys(t,[(.1,(.55,.40,.22)),(1.5,(.50,.40,.26)),(2.4,(.30,.42,.75)),(4.0,(.34,.44,.70)),(4.8,(.62,.58,.50)),(6.4,(.40,.38,.34))])*k*(1+.16*math.sin(_kstep(t)*8.)*tl.ramp(t,1.9,2.5)*(1-tl.ramp(t,4.2,4.8)))
+    with S.group(keep=True) as l:
+        S.points([(x+.62*h,y-.62*h)],[1.5*h],(*(float(v) for v in c),.62),blend='add')
+        w=wave_op(T)
+        if w>0 and T<9.75: waves(S,T,.55*w)
+    S.layer(l,mask=g['tex'],blend='add')
 def ink(S,x,y,h,a,t,has,tint=(.93,.90,.83),comp=True,**fx):
     """the drawn Fool; the Compass keeps its gold"""
     kw=dict(t=t,pose=a['pose'],seed=5,jitter=.6); k=dict(face=a['face'],swap=a['swap'],parts_fx={n:dict(tint=tuple(np.array(v['tint'])*np.array(tint)/np.array([.93,.90,.83]))) for n,v in HAND.items()},tint=tint,**fx); sh=('crown',)+a['show']
@@ -176,7 +184,10 @@ def fool(S,t):
     """the wide shots: in colour on his scrap of land; the line of light goes down over him and leaves him bare; then the land goes"""
     q=act.shot(t); x,y,h,rot=q['place']; a=act.state(t,S.inkf if t>=act.SW1 else S.fool,(x,y,h),rot); tn=shine(t); isl=h*(.98-.10*tl.ramp(t,tl.GO0,tl.GO1)); kw=dict(t=t,pose=a['pose'],rot=rot,seed=5,jitter=.35 if h<300 else .6); fc=dict(face=a['face'],swap=a['swap']); on=t>=act.SW0; S.fm=(x,y,h,rot,None)
     land=lambda: S.sprite(S.island,x,y,w=isl,rot=rot*1.2,anchor=(.60,.455),bright=.95,tint=tn)
-    if not on: land(); colour(S,t,x,y,h,rot,a,kw,fc,tn); return
+    if not on:
+        if t>=tl.GO0: land(); colour(S,t,x,y,h,rot,a,kw,fc,tn); return
+        with S.group(keep=True) as g: land(); colour(S,t,x,y,h,rot,a,kw,fc,tn)
+        S.layer(g); fall(S,t,g); return
     ly=sweep_y(t)
     def cut(up):
         def fn(cv): cv.drawRect(skia.Rect.MakeLTRB(-960,-540 if up else ly,960,ly if up else 540),skia.Paint(AntiAlias=True,Color=0xFFFFFFFF))
@@ -275,13 +286,13 @@ def big(S,d,i):
     if k not in S.big: p=f'{D3}{d}/{i:05d}.png'; S.big[k]=S.tex(Image_open(p).convert('RGBA'),key=f'big{d}{i}') if os.path.exists(p) else None
     return S.big[k]
 def great_hand(S,t,part='hand'):
-    if t<act.HIN: return
-    i=act.shut(t); q=big(S,part+'2',i)
+    d,i=act.arm_at(t)
+    if part=='fing' and (d!='arm' or i<5): return
+    q=big(S,'fing3' if part=='fing' else d,i); dx=dy=0.
     if q is None: return
-    if part=='fing' and i<5: return
-    dx,dy=act.hand_at(t)
+    lm=.34+.66*tl.ramp(t,act.HIN,act.HIN+.55)      # it hangs in the shade until it is needed
     if part=='hand': S.sprite(q,dx,dy,w=1920,anchor=(.5,.5),shadow=.62,shadow_off=(-16,40),shadow_blur=46,shadow_col=(.0,.0,.004))
-    T=W(t); S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=q,z=1.,anc=(tl.HAT[0]+dx,tl.HAT[1]+dy),off=(dx,dy),op=1.,ct=1.10,dk=(0.,0.,1.,0.),dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=.72))
+    T=W(t); S.shader('uniform float LM;\n'+PL.replace('PRE','c.rgb/max(c.a,1e-3)').replace('mix(b,e,hk),a*op','mix(b,e,hk)*LM,a*op'),dict(LM=float(lm),pic=q,z=1.,anc=(tl.HAT[0]+dx,tl.HAT[1]+dy),off=(dx,dy),op=1.,ct=1.10,dk=(0.,0.,1.,0.),dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=.72))
 def laid(S,t):
     """the Compass in the great palm: it lies where he let go of it, and slides a little deeper when the hand closes"""
     if t<act.OFF: return
@@ -302,41 +313,32 @@ def close(S,t):
     """from the cut on: he, the eye, the hand"""
     T=W(t); plaster(S,T,.86); eye_light(S,t); she(S,t); great_hand(S,t); laid(S,t); great_hand(S,t,'fing')
     a,g=lit(t); w=.5*a+.5*g; o=(tl.lidk(t)/.92 if t>=tl.LID0 else 1.); A=act.state(t,S.inkf); M=ink(S,*act.PLACE,A,t,act.has(t),tint=(.93+.05*w*o,.90-.03*w*o,.83-.10*w*o)); S.fm=(*act.PLACE,0.,M); tears(S,t,M); flakes(S,t)
-# ------------------------------------------------------------------ B and D: he, near, and what he sees
-def near_fool(S,t,tn):
-    x,y,h=act.NEAR; a=act.state(t,S.fool,act.NEAR); kw=dict(t=t,pose=a['pose'],rot=0.,seed=5,jitter=.6); M=colour(S,t,x,y,h,0.,a,kw,dict(face=a['face'],swap=a['swap']),tn,shadow=0.); S.fm=(x,y,h,0.,M); return M
-def palm(S,t):
-    a=act.state(t,S.fool,act.NEAR); M=S.fool.solve(*act.NEAR,a['pose'],False,0.,1.,0,5,0); return (M['foreLo']@np.array([*act.PALM,1.]))[:2]
-def grain(S,t):
-    """B: a scrap of his valley comes down out of the dust, lands in his open hand, and turns into light: rings go out from it"""
-    c=S.hc_=palm(S,act.LAND) if not hasattr(S,'hc_') else S.hc_; g=t-act.TURN; F=266.7*1.9; q=(c[0]/F,-c[1]/F)
-    if g>0:
-        C,r,u,f,FF=tl.cam(5.4); R,_=tl.main_pose(5.4); v=1.5*min(1.,g/.3); S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(R[:,0]),ey=tuple(R[:,1]),ez=tuple(R[:,2]),FF=float(FF*1.9),wt=2.2*tl.OM*g,LAM=tl.LAM*1.15,s0=q,s1=q,s2=q,AA=(1.,0.,0.),ring=float(v),cont=0.,lvl=.9,only=0.,amp=0.,fr=float(.05+1.25*g)),opacity=1.,blend='add')
-def chip(S,t):
-    c=S.hc_; g=t-act.TURN; p=_kstep(t); u=cl((p-tl.CB_)/(act.LAND-tl.CB_)); e=1-u
-    if g<.6: x=c[0]+e*150+26*math.sin(u*7.)*e; y=c[1]-26-e*560; S.sprite(S.chip,x,y,h=150,rot=-8+e*70*math.sin(u*5+1),anchor=(.5,.62),dissolve=cl(g/.5) if g>0 else 0.,dissolve_col=(1.5,1.5,1.6),shadow=.35 if u>=1 else 0.,tint=(.98,.94,.88),edge=.5)
-    if g>-.05: k=tl.ramp(g,-.05,.45); l=1+.12*math.sin(p*9); S.points([c-[0,30]],[760],(.62,.74,1.,.16*k*l),blend='add'); S.points([c-[0,30]],[150],(.9,.95,1.,.38*k*l),blend='add'); S.points([c-[0,30]],[34],(1.7,1.7,1.8,k),blend='add')
-def dust(S,t,front):
-    """the last coloured grains sink past him; when the light comes they are light too"""
-    if not hasattr(S,'du'): r=np.random.default_rng(21); n=420; i=r.choice(len(S.pt['col']),n); S.du=dict(x=r.uniform(-960,960,n),y=r.uniform(-700,620,n),v=r.uniform(26,64,n),s=r.random(n),c=S.pt['col'][i],p=r.random(n)*6.28)
-    d=S.du; f=d['s']>.82 if front else d['s']<=.82; a=t-tl.CB_; X=np.stack([d['x'][f]+16*np.sin(a*1.1+d['p'][f]),(d['y'][f]+d['v'][f]*a*1.6+700)%1320-700],1); r=np.hypot(*(X-S.hc_).T); w=np.clip(((t-act.TURN)*640-r)/160,0,1)[:,None]; c=np.clip((d['c'][f]-d['c'][f].mean(1,keepdims=True))*1.6+d['c'][f]*1.35,0,1.2)*(1-w)+np.array([.9,.95,1.05])*w; al=.95*(1-tl.ramp(t,act.TURN+1.,tl.CC_)*.7); S.points(X,(7.+9*d['s'][f]**3)*(1.7 if front else 1.),np.concatenate([c,np.full((len(c),1),al)],1))
-def shot_b(S,t): grain(S,t); dust(S,t,False); near_fool(S,t,shine(t)); chip(S,t); dust(S,t,True)
-def shot_d(S,t): plaster(S,W(t),.90); near_fool(S,t,(1.02,.98,.92))
+# ------------------------------------------------------------------ the points run past him
+def stream(S,t,front):
+    """large grains of the painted ball: they run out of it to the left, past him, behind him and before him, round him, and back to their places on the rings"""
+    if not .3<t<3.6: return
+    if not hasattr(S,'st'):
+        r=np.random.default_rng(12); n=620; a=r.uniform(-np.pi,np.pi,n); q=r.random((6,n)); i=r.choice(len(S.pt['col']),n); ra=165*np.sqrt(q[0]); th=np.pi+r.normal(0,.95,n); rr=(np.round(r.uniform(2,14,n))+.25)*tl.LAM*266.7
+        S.st=dict(p0=np.stack([ra*np.cos(a),ra*np.sin(a)],1),p1=np.stack([-700-420*q[1],-190+700*q[2]],1),p2=np.stack([rr*np.cos(th),rr*np.sin(th)],1),t=.42+1.05*q[3],d=1.15+.45*q[4],s=q[5],c=S.pt['col'][i])
+    d=S.st; f=(d['s']>.74) if front else (d['s']<=.74); u=(t-d['t'][f])/d['d'][f]; on=u>0
+    if not on.any(): return
+    u=np.clip(u[on],0,1)[:,None]; e=u*u*(3-2*u)*.6+u*.4; P0,P1,P2=(d[k][f][on] for k in('p0','p1','p2')); X=(1-e)**2*P0+2*e*(1-e)*P1*1.25+e*e*P2; c=d['c'][f][on]; m=c.mean(1,keepdims=True); c=np.clip((c-m)*1.6+c*1.35,0,1.25); w=np.clip((e-.72)/.25,0,1); c=c*(1-w)+np.array([.86,.92,1.05])*w
+    al=np.clip(u[:,0]*9,0,1)*(1-tl.ramp(t,2.5,3.3)); s=d['s'][f][on]; near=np.sin(np.pi*e[:,0]); S.points(X,(5.+7.*(s%.26)/.26)*(1.+(.9 if front else .3)*near),np.concatenate([c,(al*.95)[:,None]],1))
 # ------------------------------------------------------------------
+def wave_op(T): return tl.ramp(T,5.0,5.9)*(1-tl.ramp(T,8.95,9.75))
 def world(S,t):
-    T=W(t); n=act.shot(t)['name']; S.shader(ROOM,dict(k=float(tl.ramp(T,8.6,10.6)*(.75+.25*tl.ramp(T,17,20))),c=(0.,.05) if n!='D' else (.45,.05),n=float(1-tl.ramp(T,0,2.4))))
+    T=W(t); n=act.shot(t)['name']; S.shader(ROOM,dict(k=float(tl.ramp(T,8.6,10.6)*(.75+.25*tl.ramp(T,17,20))),c=(0.,.05),n=float(1-tl.ramp(T,0,2.4))))
     if n=='G': close(S,t); return
-    if n=='B': shot_b(S,t); return
-    if n=='D': shot_d(S,t); return
-    if n=='A': plaster(S,T,contrast=1+.10*tl.ramp(T,0,2.4))
+    if T<5.4: plaster(S,T,contrast=1+.10*tl.ramp(T,0,2.4))
     if T<6.1: paint_points(S,T)
-    w=tl.ramp(T,5.25,5.9)*(1-tl.ramp(T,8.95,9.75)) if n=='C' else 0.
+    w=wave_op(T)
     if w>0 and T<9.0: waves(S,T,w)
     if 8.7<=T: plaster(S,T,tl.ramp(T,8.75,9.5))
     if 9.0<=T<9.75: waves(S,T,w)
-    if t>=.125: fool(S,t); flakes(S,t); measure(S,t); eye_light(S,t)
+    stream(S,t,False)
+    if t>=.125: fool(S,t); stream(S,t,True); flakes(S,t); measure(S,t); eye_light(S,t)
 BLACK=(8/255,7/255,12/255)
-END=34.25      # from here plain near-black
+END=28.75      # from here plain near-black
 def draw(S,t):
     NOW[0]=t; T=W(t); S.camera(0,0,0,1)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.42,thresh=.94,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)

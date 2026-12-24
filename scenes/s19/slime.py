@@ -17,4 +17,5 @@ def apply(L,n):
     if M.max()<=0: return L
     ys,xs=np.where(M>0); y0,y1,x0,x1=max(0,ys.min()-6),min(h,ys.max()+7),max(0,xs.min()-6),min(w,xs.max()+7); s=(slice(y0,y1),slice(x0,x1)); M=cv2.GaussianBlur(M[s],(0,0),1.1); V=cv2.GaussianBlur(V[s],(0,0),1.3); A=L[s]; R,G,B=A[...,0],A[...,1],A[...,2]; lum=A@np.array([.3,.6,.1],np.float32)
     Q=cv2.GaussianBlur(A,(0,0),1.6); R,G,B=Q[...,0],Q[...,1],Q[...,2]; rb=6.2 if n==205 else 3.9; grey=np.clip((rb-R/(B+1e-4))/.6,0,1)*np.clip((R/(G+1e-4)-1.31)/.05,0,1); g=cv2.GaussianBlur(grey.astype(np.float32),(0,0),1.2)*M; lit=np.clip(cv2.GaussianBlur(lum,(0,0),9)/.10,0,1.6)
-    f=(.36+.48*V+np.clip(V-.62,0,1)*(2.5+10.*lit))*(.80 if n==205 else 1.); L[s]=A*(1-g[...,None])+A*f[...,None]*g[...,None]*np.array([1.03,1.,.97],np.float32); return L
+    f=.42+.50*V; sh=np.clip(V-.46,0,1)*M*np.clip(.35+1.1*lit,0,1.5)*np.clip(.25+g*1.2,0,1)*GLOW; L[s]=A*(1-g[...,None])+A*f[...,None]*g[...,None]*np.array([1.03,1.,.97],np.float32)+sh[...,None]*np.array([1.,.80,.50],np.float32); return L
+GLOW=.62          # how bright the wet way shines where it is wet: one must see at a glance where the snail came from

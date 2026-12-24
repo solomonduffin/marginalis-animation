@@ -18,3 +18,20 @@
 **Director, 13:30, after the first render: wonderful, both of Solomon's questions are answered. Keep the order and the pace.** (1) The first of the great ones is a white bird now; it must be the HELLMOUTH of s10 with its devils (scenes/s10/hell.py), because it was the first that came: everybody knows it again. The bird may go. (2) From the sewn seam (28 s) to the picture that heals (29 s) we must feel that it is the same page: the same seam at the same place, the camera drawing back from it without a cut if you can.
 
 **Director, 13:40: longest length 49 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. All three understood it and were moved. The payoffs are shorter than their set-ups; the seconds for them come from the farewell and the tour of the border:
+- The angel's hand (the answer to s13): +1 s.
+- **The painted child of s04 comes last and ALONE in the frame:** grey, takes his hand, turns red from the hand up, smiles: 3 s. "The answer to the worst thing he did."
+- **Where the thread comes from:** in 1.5 to 2 s, before the sewing: he looks at the hole, at his own torn seam; the Marotte pulls the loose red thread out of his sleeve and holds it up; he understands. Then the sewing.
+- **He stands between the poet and the builder in the healed picture: one of them must LOOK AT HIM.** The poet lowers the book, sees him, and holds out the daisy, or the builder nods. 2 s. That answers s02. Then he chooses the margin.
+- **The step over the frame:** he stops on the line for a moment, one foot out. +1 s.
+- The changes in the land (hats, eyes to windows, gold man blue): one after the other and larger; go closer for the gold man.
+- Farewell of the great ones: the hell mouth stays; pyramids out if you need time. The giant's hand must not end in a straight cut at the wrist. The tour of the border: 2 s shorter.
+Longest length 53 s.
+
+**Director, 15:18, after the first blind viewer of this version ("nothing tells going home from being eaten"):**
+- **Going home is a decision, being swallowed is not.** Each great one arrives at the edge, STOPS there (half a second to a second), turns to him once, and goes in by itself, forward, unhurried, at its own weight: the hell mouth shuts its jaws and slinks in like a dog; the many-faced one lowers its heads to him and he lowers his; the giant's hand waves with one finger, or lays itself for a moment on the edge like a hand on a gate; the white one looks at him with its eye and shuts it. No flash when they are through: the light in the hole gets a little CALMER and darker each time. Pyramids: out. Three or four beings with a goodbye are better than six without.
+- He answers the first or second one with a small gesture (his hand, a nod): then everybody knows it is a farewell.
+- The angel: he takes her hand, seen, nothing in front of it; the rabbit's paw is somewhere else at that moment. She does not change sides across the cut.
+- The rope: hands on it, seen, at least of three of the small ones; it has an end.

@@ -103,7 +103,7 @@ def foolC(S,t):
             with S.group(keep=True) as lm: S.draw2d(land(o,CF),key=None,screen=True)
             with S.group(keep=True) as sg: pshadow(S,g,a,CF,o)
             S.layer(sg,mask=lm['tex'],opacity=a['sh']*.7*(1-ramp(o,10.6,11.4)))      # lying down he has no long shadow
-    ed=calm_k(t)
+    ed=.8*calm_k(t)
     if ed>0:      # a dark edge of paper all round him, and his shadow close behind him
         M_=dict(mask=mask,invert=True) if mask is not None else {}
         with S.group(keep=True) as gg:
@@ -112,7 +112,7 @@ def foolC(S,t):
             for i in range(12): S.layer_sprite(g,e_*math.cos(i*math.pi/6),e_*math.sin(i*math.pi/6),flat=1.,flatcol=(.055,.035,.03),opacity=ed)
         S.layer(gg,**M_)
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
-def calm_k(t): return 0.      # version 2: he stands against the sky
+def calm_k(t): return 1-ramp(t,18.5,19.1)      # while the folds carry him: a dark edge round him, the folds behind him a little quieter; on the top he sits against the sky
 def calm(S,t):
     """the folds behind him lie in quiet shade, so that his blue and ochre stand before them; only the paper, soft towards the outside, never the sky"""
     k=calm_k(t); a=act2.fool(t)
@@ -122,7 +122,7 @@ def calm(S,t):
         c.saveLayer(); f(c); c.save(); c.translate(x,y); c.scale(1.,1.0); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn,Shader=skia.GradientShader.MakeRadial(skia.Point(0,0),h*1.05,[0xffffffff,0xf4ffffff,0x90ffffff,0x00ffffff],[0.,.42,.70,1.]))); c.restore(); c.restore()
     with S.group(keep=True) as mk: S.draw2d(m,key=None,screen=True)
     with S.group(keep=True) as q: S.sprite(S.ft,0,0,w=1920,screen=True,sat=.62,contrast=.52,tint=(.50,.50,.54))
-    S.layer(q,mask=mk['tex'],opacity=.86*k)
+    S.layer(q,mask=mk['tex'],opacity=.42*k)
 def leaf(cv,P,W0,seed=0,al=1.,glint=None):
     """a line of burnished leaf in a scored crease: P screen points, W0 widths. Dark groove, gold of uneven width, light along the upper edge, broken"""
     P=np.asarray(P,float); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; n=max(int(d[-1]/2.5),2); D=np.linspace(0,d[-1],n); X=np.interp(D,d,P[:,0]); Y=np.interp(D,d,P[:,1]); W_=np.interp(D,d,W0)*(.62+.62*np.array([.6*rnd(seed,int(q/23.))*(1-q/23.%1)+.6*rnd(seed,int(q/23.)+1)*(q/23.%1)+.4*rnd(seed,'b',int(q/7.)) for q in D])); tx,ty=np.gradient(X),np.gradient(Y); l=np.hypot(tx,ty)+1e-6; nx,ny=-ty/l,tx/l; s_=np.sign(ny.mean()) or 1.; nx,ny=nx*s_,ny*s_; tp=np.clip(np.minimum(D,d[-1]-D)/14.,.25,1)
@@ -191,8 +191,16 @@ def plate(S,t):
         if hy<1080: A=A.copy(); A[max(hy,0):]=G[max(hy,0):]
         return A
     o=old(t); lo=o<15.; n=min(int(round(o*24)),431); n=min(n,359) if t<LOOSE else max(n,360); a=pic(S,n)
-    if abs(n/24.-o)<1e-4: return a
-    c0,c1=geo.camF(n/24.),geo.camF(o); f=geo.viewc(c1)[3]; m=geo.ap(geo.body(geo.told(o)),geo.BC); return wp(a,homog(c0,c1,f,float(f@m)))
+    if abs(n/24.-o)<1e-4: return bare(a,o)
+    c0,c1=geo.camF(n/24.),geo.camF(o); f=geo.viewc(c1)[3]; m=geo.ap(geo.body(geo.told(o)),geo.BC); return bare(wp(a,homog(c0,c1,f,float(f@m))),o)
+def bare(a,o):
+    """at the end nothing is left round the ball: the last grey of the moon and the hanging stones goes into the dark"""
+    k=float(geo.ss(o,16.75,17.5))
+    if k<=0: return a
+    q=geo.pxc(geo.ap(geo.body(geo.told(o)),geo.paper(o).reshape(-1,3)),geo.camF(o)); m=np.zeros(a.shape[:2],np.uint8)
+    for t_ in geo.TR:
+        if q[t_,2].min()>.3: cv2.fillConvexPoly(m,np.round((q[t_,:2]+[960,540])*16).astype(np.int32),255,cv2.LINE_AA,4)
+    m=cv2.GaussianBlur(cv2.dilate(m,np.ones((7,7),np.uint8)),(0,0),1.5)[...,None]/255.; c=np.median(a[:60,:60].reshape(-1,3),0); return (a*(1-(1-m)*k)+c*(1-m)*k).clip(0,255).astype(np.uint8)
 def moon(S,a,c,t,o):
     m=geo.pxc(geo.MOON,c); mp=(float(m[0]),float(m[1]),float(geo.viewc(c)[4]*geo.MR/np.linalg.norm(geo.MOON-c[0]))); dm=1.
     if m[2]>0 and abs(mp[0])<960+mp[2] and abs(mp[1])<540+mp[2]:
@@ -204,9 +212,9 @@ def finish(S,e=1.,d=0.):
     mix=lambda a,b:a+(b-a)*e; w0=(.42,.30,.22); w1=(.34,.36,.40); S.post.update(bloom=mix(.30,.12),vig=.30+.1*d,paper=mix(.30,.13),grain=.02,sat=1.0,contrast=mix(1.,1.03),sharpen=.10,vcol=tuple(mix(a,b) for a,b in zip(w0,w1)))
 def contact(S,x,y,w,h,a=.5): S.draw2d(lambda c:c.drawOval(skia.Rect(x-w,y-h,x+w,y+h),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.04,.06,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,max(h*.5,1.)))),key=None)
 # ---------------------------------------------------------------- A: the empty plain, and home
-STONES=[('stone0',2.0,-22.9,.42,10),('chunk0',-2.9,-22.3,1.15,6),('stone2',-1.5,-23.3,.42,0),('stone1',.95,-23.7,.46,30)]      # picture, place, height in the world, turn
+STONES=[('stone0',2.0,-22.9,.42,10),('chunk0',-2.9,-22.3,1.15,-24),('stone2',-1.5,-23.3,.42,0),('stone1',.95,-23.7,.46,30)]      # picture, place, height in the world, turn
 TOP_=(3.55,-22.0,3.3)      # the top of his tower with the battlements and the great dial: where it lies, its height
-ZA,XA,YA=1.30,1300.,664.       # the page comes nearer: how much, and which point of the picture is then in the middle
+ZA,XA,YA=1.42,1178.,650.       # the page comes nearer: how much, and which point of the picture is then in the middle
 def shotA(S,t):
     e=ramp(t,.05,1.25); a=plate(S,t); put(S,a); CF=geo.camA(camt(t)); e2=float(geo.ss(t,.9,2.5)); z=1+(ZA-1)*e2; S.camera()      # a little nearer and to the right: the turned frame ends 57 px before the right edge
     with S.group(keep=True) as G:
@@ -220,18 +228,18 @@ def shotA(S,t):
                 S.sprite(f'assets/cut/s14/{n}.png',float(p[0]),float(p[1])+hh*k*.08,h=hh*k,rot=ro,anchor=(.5,1),tint=(1.16,1.12,1.04),sat=.7,contrast=.72,bright=1.05)
             wt=np.array([TOP_[0],TOP_[1],0.]); pt_=geo.pxc(wt,CF); ht=F*TOP_[2]/pt_[2]
             with S.group(keep=True) as tg: S.sprite(S.top,float(pt_[0]),float(pt_[1])+.05*ht,h=ht,anchor=(.5,1),tint=(1.12,1.08,1.0),sat=.78,contrast=.80)
-            shadow(S,tg,dict(x=float(pt_[0]),y=float(pt_[1]),h=ht*1.6,world=wt,up=up,sh=.55),CF); S.layer(tg)
+            shadow(S,tg,dict(x=float(pt_[0]),y=float(pt_[1]),h=ht*1.6,world=wt,up=up,sh=.55),CF)
             for r in STONES:
                 if r[2]>-22.6: stone(*r)
             with S.group(keep=True) as g: S.fool.draw(A['x'],A['y'],h,t=t,pose=scaled(b['pose'],h),face=b['face'],swap=b['swap'],show=b['show'] or C,seed=3,jitter=.5,sat=.90,contrast=1.02,shadow=.30,shadow_off=(1.5,2.5),shadow_blur=2,tint=(.93,.91,.86))
-            shadow(S,g,A,CF); S.layer(g)
+            shadow(S,g,A,CF); S.layer(tg); S.layer(g)
             for r in STONES:
                 if r[2]<=-22.6: stone(*r)
     S.layer_sprite(G,(960-XA)*z*e2,(540-YA)*z*e2,w=1920*z); finish(S,e)
 # ---------------------------------------------------------------- H: his face over the little valley. HOME
 HRX=1.7                                 # the still of N1 is rendered so much larger for this shot
 HX,HY,HH=905.,600.,3750.                # the middle of the close view in the picture of N1
-FOLK=[('vil_yellow',(1010,640),1.72,(1,-.25),2),('vil_green',(742,752),1.95,(-1,.12),1),('vil_orange',(846,664),1.85,(-.9,-.45),4)]      # who, where the feet stand in the picture of N1, height in the world, where he steps back to, seed
+FOLK=[('vil_yellow',(1040,655),1.9,(1,-.25),2),('vil_green',(742,756),2.2,(-1,.12),1),('vil_orange',(822,660),2.05,(-1.,-.2),4)]      # who, where the feet stand in the picture of N1, height in the world, where he steps back to, seed
 def ground(CF,x,y):
     """the place on the flat land under a point of the picture"""
     p,r,u,f,F=geo.viewc(CF); d=f+(x-960)/F*r-(y-540)/F*u; return p+d*(-p[2]/d[2])
@@ -263,7 +271,7 @@ def wedge(x,y,e,w):
 def home(S):
     """the background of the close view: the same land as in the next shot, rendered larger; where the pen went over the small picture its lines are taken from there"""
     if S.home is not None: return S.home
-    raw=pic_('out/frames3d/s15_r1/02400.png'); ink=pic(S,2400); hr=pic_('out/frames3d/s15_r1/hr/t100.00.png',(3264,1836)); up=lambda a:cv2.resize(a,(3264,1836),interpolation=cv2.INTER_LANCZOS4)
+    up=lambda a:cv2.resize(a,(3264,1836),interpolation=cv2.INTER_LANCZOS4); ink=pic(S,2400); big=os.path.exists(os.path.join(R,'out/frames3d/s15_r1/hr/t100.00.png')); raw=pic_('out/frames3d/s15_r1/02400.png') if big else ink; hr=pic_('out/frames3d/s15_r1/hr/t100.00.png',(3264,1836)) if big else up(ink)
     m=np.abs(ink.astype(np.float32)-raw.astype(np.float32)).max(-1); m=np.clip((cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3),np.uint8)),(0,0),1.6)-9)/14,0,1); m=up(m)[...,None]; a=hr.astype(np.float32); a=a*(1-m)+up(ink).astype(np.float32)*m; d=a-cv2.GaussianBlur(a,(0,0),2.4); a=a+d*.55
     n=np.random.default_rng(5).normal(0,1,a.shape[:2]).astype(np.float32); n=cv2.GaussianBlur(n,(0,0),.9); a=a*(1+n[...,None]*.045); x0,y0=int(HX*HRX-985),int(HY*HRX-555); a=a[max(y0,0):max(y0,0)+1110,x0:x0+1970].clip(0,255).astype(np.uint8); S.home=S.tex(np.ascontiguousarray(np.dstack([a,np.full(a.shape[:2],255,np.uint8)])),key='s15home'); return S.home
 def pic_(p,size=(1920,1080)): im=Image.open(os.path.join(R,p)).convert('RGB'); im=im if im.size==size else im.resize(size,Image.BICUBIC); return np.asarray(im)
@@ -299,7 +307,7 @@ def shotN1(S,t):
         SO=lambda e:S.fool.solve(A['x'],A['y'],h,{**pose,**e},jitter=0,seed=3,t=t); M=SO({}); m=np.array(S.fool.point(M,'head',318,901)); a0=np.array(S.fool.point(M,'foreLo',200,640)); u=[.45,.9,1.][min(int(round((p-T_WORRY)*8)),2)]; pose.update(ik(S.fool,SO,a0*(1-u)+(m+[.004*h,.040*h])*u,'L',-1))
     with S.group(keep=True) as g: S.fool.draw(A['x'],A['y'],h,t=t,pose=pose,face=b['face'],swap=b['swap'],show=CO,seed=3,jitter=.5,sat=.92,contrast=1.02,shadow=.30,shadow_off=(2,3),shadow_blur=4,tint=(.95,.93,.88))
     shadow(S,g,A,CF); M=S.fool.solve(A['x'],A['y'],h,pose,jitter=0,seed=3,t=t)
-    for n in('shinL','shinR'): h_,w_=S.fool.px[n]; X,Y=S.fool.point(M,n,w_*.5,h_*.96); contact(S,X-.01*h,max(Y,A['y']-.02*h)+2,h*.055,h*.010)      # one under each foot, where the foot is
+    for n in('shinL','shinR'): w_,h_=S.tex(os.path.join(S.fool.dir,S.fool.parts[n]['img'])).size; X,Y=S.fool.point(M,n,w_*.5,h_*.96); contact(S,X-.01*h,max(Y,A['y']-.02*h)+2,h*.055,h*.010)      # one under each foot, where the foot is
     S.layer(g); finish(S)
 def legs(S,ap_,pl,pr,fx):
     """the Compass between his fist and two points on the ground"""
@@ -321,7 +329,7 @@ def tools(p,CF,h,chest,V):
 def opening(p): return 1. if p<CLOSE else [.84,.66,.48,.30,.14,.05,.0][min(int(round((p-CLOSE)*8)),6)]
 def nearer(t):
     """N2: close to the wound and his face; the folds push the page away again while he presses"""
-    u=1-float(geo.ss(t,FOLD1+.5,BURST)); z=1+.24*u; return z,(960-1100)*z*u,(540-690)*z*u
+    u=1-float(geo.ss(t,FOLD1+.5,BURST)); z=1+.24*u; return z,(960-1100)*z*u,-(540*(z-1)-1.5*u)      # the lower edge of the picture stays the lower edge of the frame
 def shotN2(S,t):
     z,X_,Y_=nearer(t); S.camera()
     with S.group(keep=True) as G: paintN2(S,t)
@@ -358,7 +366,7 @@ def ikR(P,SO,T):
 def lens(t):
     """the page comes nearer while he is carried up; near for the moment the cap breaks off; then she and he in one picture; at the end the ball alone"""
     s=lambda a,b:float(geo.ss(t,a,b))
-    K=[np.array([1.62,-150.,235.]),np.array([1.72,-371.,385.]),np.array([1.,0,0])]; u=s(TC+.6,19.2); a0=s(18.9,19.9); a=s(LOOSE+.375,21.75); b=s(GO,24.625); v=np.array([1+.16*u,-20*u,30*u])*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
+    K=[np.array([1.62,-150.,235.]),np.array([1.72,-371.,385.]),np.array([1.,0,0])]; u=s(TC+.6,19.2); a0=s(18.9,19.9); a=s(LOOSE+.375,21.75); b=s(GO,24.625); c=1-s(TC+.2,18.3); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
 def tearline(S,t):
     """the cap breaks loose: a dark crack runs over the folds from both sides, with crumbs"""
     if not LOOSE-.625<=step(t)<LOOSE: return
@@ -376,7 +384,7 @@ def marotte(S,t):
     """she has climbed after him and comes too late: on top of the ball, large enough to see her face; she looks after him"""
     s=step(t)
     if not 21.5<=s<23.75: return
-    o=old(t); c=geo.pxc(geo.ap(geo.body(geo.told(o)),geo.BC),geo.camF(o)); F=geo.viewc(geo.camF(o))[4]; r=geo.SOLR*F/c[2]; up=pick(s,[(0,.22),(21.625,.52),(21.75,.82),(21.875,1.05),(22.,1.),(23.25,.90),(23.375,.62),(23.5,.32),(23.625,.05)]); H=720.; hd=236.; x=float(c[0])-r*.40; y=float(c[1])-r*1.02+(1-up)*hd*1.3; lean=0 if s<22.25 else 13      # she comes up, sees him, leans after him
+    o=old(t); c=geo.pxc(geo.ap(geo.body(geo.told(o)),geo.BC),geo.camF(o)); F=geo.viewc(geo.camF(o))[4]; r=geo.SOLR*F/c[2]; up=pick(s,[(0,.60),(21.625,.74),(21.75,.90),(21.875,1.05),(22.,1.),(23.25,.90),(23.375,.76),(23.5,.62),(23.625,.48)]); H=720.; hd=236.; x=float(c[0])-r*.40; y=float(c[1])-r*1.02+(1-up)*hd*1.3; lean=0 if s<22.25 else 13      # she comes up, sees him, leans after him
     with S.group(keep=True) as g: M=S.mar.solve(0,0,H,flip=True); q=S.mar.point(M,'head',*S.mar.parts['head']['pivot']); S.mar.draw(x-q[0],y-q[1],H,t=t,pose=add(dict(head=-5-lean,crest=-10-lean*.5),dangle(t,.5)),face='sad',swap={'eyes':'left'},flip=True,seed=8,jitter=.4,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.0,.96,.88))
     with S.group(keep=True) as m: S.draw2d(rest(o),key=None)
     S.layer(g,mask=m['tex'],invert=True)

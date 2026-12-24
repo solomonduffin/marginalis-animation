@@ -1,3 +1,75 @@
+# s04 THE RELIC, version 4, 26 s = 624 frames (24 December, round 2 of repairs after a stranger watched version 3). This section holds over everything below it.
+
+**What a stranger should read:** he has nobody but the Marotte; somebody looks at him at last and he waves back; the light is stronger; a child holds him by the sleeve, he pulls himself free with his whole weight; to take the light he lets go of his friend; the Compass draws its ring round him; the first harm is done.
+
+**What changed against version 3 (same length):** the child in the close view is one clean figure and its hand goes ROUND his cuff (palm behind, four fingers in front); he pulls, both arms stretch, free; the climb is near enough to see him, with the child on the wall right behind him; the painted ones lean over to him behind his back and snap upright when he looks round; no Compass in the picture before its point lights up; the open palm with her frightened face in it is held for almost a second, the empty palm for half a second; she falls upright, not across the picture; the point he holds draws the ring while the Compass whirls him round once; the two hands are parted in clear poses; the last wide is 1.25 s, begins near and goes back, and he still has the mad grin.
+
+| s | shot | what happens | his face |
+|---|---|---|---|
+| 0-2.75 | wide | only the glint; 0.2-1.25 the camera draws nearer, then it is at rest for 1.5 s; 0.625-1.75 he tiptoes in; stands. Four painted figures asleep, the two smallest hand in hand | worry |
+| 2.75-7.875 | medium, camera fixed | he looks down at the Marotte at his cheek; 3.375 behind his back all four open their eyes, 3.75 they look at him and lean over to him; 4.25 he turns his head; 4.375 they snap upright, eyes front; 4.75 the child smiles and waves (5.0, 5.25, 5.5, 5.75), hand up from 6.0; 5.125 he lights up; 5.25 his hand goes up, waves 5.75, 6.0, 6.25, still from 6.5; 6.5-6.875 the point of the Compass lights up in the dark at the right, gold falls on her and on him; 6.875 he turns to it; 7.25 the child's smile is gone, 7.375-7.5 its hand sinks | worry, 5.125 delight, 6.875 wonder |
+| 7.875-9 | nearer, camera fixed | 7.875 he pulls himself up on the first stone finger; 8.125 one foot on the next; 8.5 stands before the light, 8.5-8.625 stretches the Marotte out to it; still to 9 | wonder |
+| 9-13 | close, camera fixed | he reaches; 9.25-9.625 the child's arm leaves the wall in four poses; 9.75 its hand closes round his cuff, he is pulled back; 10.25 he looks at it; 11.25 he looks at the light; 11.875-12.25 he leans away, both arms stretch, the child is dragged along; 12.375 free: his arm goes to his side, the child's open hand stays in the air | wonder, 10.25 worry, 11.25 wonder |
+| 13-16.5 | that hand, nothing else | she looks at him; 13.5 the fingers loosen; 13.625 she takes fright; 13.875 the palm is open, only his thumb still lies on her: held to 14.75 (14.375 she slips a finger's breadth); 14.75 the thumb lifts, she falls, gone by 15.25; the empty palm, still, to 15.75; it moves over, 16.0-16.125 it closes round the Compass, light | - |
+| 16.5-19.5 | floor | he stands with the Compass; 16.75 she falls in at the left, 17.0 hits the stone, 17.25 lies still, 17.375 looks up at him; 17.625 he lifts the Compass, its point flares; 17.75-18.0 it carries him up; 18.0-19.0 it whirls him once round, eight poses, and its point draws the ring; 19.0 closed, gold; still to 19.5 | wonder (small) |
+| 19.5-22.375 | face, camera fixed | eyes shut; 20.25 they open, gold rings; 21.375 the grin | shut, 20.25 power, 21.375 mad |
+| 22.375-24.75 | the child | one hand in its sister's, the other held out to him; he grins over its head; 22.625 it is afraid; 22.875 the ring jumps over it, grey by 23.125; the line stops between it and the two hands, they hold on to 23.375; 23.375 they slip, 23.5 a gap, 23.625 torn away; dead still 23.75-24.75 | mad (still) |
+| 24.75-26 | wide | from near: he and the grey child in one ring; 24.87-25.375 the camera goes back, the other three stand outside; at rest to the end. Last frame: ring centre (0,-40), radius 330, he in FLOAT, face mad (was power) | mad |
+
+## Sound events (all new times; every older table below is dead)
+| s | heard |
+|---|---|
+| 0.0 | near silence, one small high tone for the glint; 0.1-1.2 the room breathes in; far water |
+| 0.625-1.75 | tiptoe, one soft step every half second; 1.75 he stands, silence |
+| 2.2 | one water drop lands |
+| 2.75 | cut closer: his breath, bells very small |
+| 3.375 | eight painted eyes open together behind him: one dry scrape |
+| 3.75-3.875 | they lean over to him: a long soft scrape |
+| 4.25 | he turns his head, bells once; 4.375 they snap upright: one hard dry click; then silence |
+| 4.75 | small scrape, the child lifts its hand; 5.0, 5.25, 5.5, 5.75 four tiny scrapes, the waving |
+| 5.125 | he is seen: the warm note of the scene, held to 6.5 |
+| 5.75, 6.0, 6.25 | he waves back: three small bells |
+| 6.5-6.875 | the point lights up: the high tone of the glint comes back and grows; 6.875 his head turns, bells; the warm note is gone |
+| 7.375-7.5 | the child's hand sinks: one small falling scrape |
+| 7.875, 8.125, 8.5 | climbing: pull, one foot on stone, stands |
+| 9-13 | the glint close and steady |
+| 9.25-9.625 | the painted arm leaves the wall: dry scrape in four; 9.75 it closes on the sleeve: cloth, bells once |
+| 10.25-11.25 | he looks at the child: the tone sinks back; 11.25 he looks at the light: it is there again |
+| 11.875-12.25 | he pulls: cloth stretches, creaks; 12.375 free: one snap of cloth, bells; then nothing |
+| 13.0 | cut to the hand: near silence |
+| 13.5 | the fingers loosen: skin on wood; 13.625 her small gasp; 13.875-14.75 the open palm: NOTHING, only at 14.375 wood slides a finger's breadth |
+| 14.75-15.25 | the thumb lifts, she falls: wood along skin, bells going down |
+| 15.25-15.75 | the empty palm: silence |
+| 16.125 | the hand closes on the Compass: metal, a deep soft hum begins |
+| 16.5 | cut to the wide: the hum, small and far |
+| 17.0, 17.25 | she hits the stone: wood, loud, then small; thread and bells to 17.4 |
+| 17.4-17.625 | nothing at all |
+| 17.625 | he lifts the Compass: the hum swells; 17.75-18.0 off the stone, pebbles |
+| 18.0-19.0 | the ring is drawn: one pure rising tone going once round, eight soft ticks of metal (every 0.125) |
+| 19.0 | it closes: the big gold chord |
+| 19.5 | cut to the face: chord muffled |
+| 20.25 | his eyes open, gold: one small bright click, the chord opens |
+| 21.375 | the grin: the chord goes a little sour and stays so |
+| 22.375 | cut to the child: soft |
+| 22.625-22.875 | the line creeps: low metal groan |
+| 22.875 | it jumps: thud, the hardest hit of the scene; one voice of the chord goes out by 23.125 |
+| 23.125-23.375 | the two hands hold on: a dry strain, very small |
+| 23.375-23.625 | they slip apart: one tear of paper, in three small steps; from 23.75 dead silence for a second |
+| 24.75 | cut to both in the ring: the chord without its one voice, opening with the camera to 25.4, held to 26.0 |
+
+## Decisions of this round
+- The director's note of 15:10 (DIRECTOR.md, last section): one second more for the open hand, taken from the climb (now 1.125 s, two steps). So that she does not stand in the air before an open palm, the thumb still lies across her stick until 14.75: rh_palm, rh_thumb (bake_c2.py, pen and skin of bake_v2.py). The grey child at the end is timed as it was.
+- New drawing, no new source: `bake_c2.py` (brush of bake_grey.py) -> c2_body, c2_stick, c2_open, c2_palm, c2_fing (the child in parts) and pg_D_end (grey child whose arm ends before it touches him). The child of the close view is painted over the wall, so no hole in the plaster crosses its face.
+- `reach_to()` finds the angles of his left arm for a given place of the cuff: the hand that holds him is the fixed point, he moves away from it.
+- `ringpose()` turns the Compass in his fist until one point lies on the ring; `S.PR`, `S.A0` tell `stage()` how much of the ring is drawn. He turns round the middle of the ring; the point is on the line in every pose.
+- `S.LN` leans the painted ones; `S.nofig` leaves them out (the face shot: they were scraps round his head).
+- In the child shot he looks the same way as in the face shot before and the wide after, chin up, over the child.
+- `cpuview.py OUT.jpg t1,t2,...`: poses and places without the graphics card, no light. Use it before you queue a strip.
+- Version 3: out/versions/s04_c1r2.
+
+---
+(Version 3 from here on, all times below are dead)
+
 # s04 THE RELIC, version 3, 26 s (24 December, round 1 of repairs after a stranger watched it). This section holds over everything below it.
 
 **What a stranger should read:** he has nobody but the Marotte; somebody looks at him at last and he waves back; the light is stronger; a child holds him, he pulls himself free; to take the light he has to let go of his friend; the first harm is done.

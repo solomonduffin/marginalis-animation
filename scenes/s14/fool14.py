@@ -3,6 +3,7 @@ from kit import *
 from kit.puppet import mat
 import numpy as np, math
 RIG=3130.
+INK_=(.42,.20,.09)                                                   # the shadow of arms and Compass on his own body: narrow and brown like a pen line, so that it leaves no smear on the sun
 ARMS=('foreR','handR','armL','foreL','handL','foreLo')
 KN=dict(legL=62,shinL=-138,legR=30,shinR=-112)                       # on both knees
 HUG=dict(armR=16,foreR=118,armL=-6,foreL=-112)                       # both arms round it
@@ -49,6 +50,6 @@ def draw(S,F,x,y,H,pose,face,t=0.,swap=None,open_=False,flip=True,seed=3,c=(330,
     if edge:          # a dark ink line round him where he is small
         for a in range(8): F.draw(x+edge*math.cos(a*math.pi/4),y+edge*math.sin(a*math.pi/4),H,**{**kw,'tint':(.3,.3,.3)},flat=1.,flatcol=(.13,.06,.045),shadow=0,rim=0,edge=0.)
     F.draw(x,y,H,hide=ARMS+('tasA','tasB'),**kw,**fx)
-    compass(S,M,c,H,tint=(.86*lum[0],.78*lum[1],.70*lum[2]),contrast=1.1,shadow=.5,shadow_off=(-3,6),shadow_blur=6,rim=.35)
-    F.draw(x,y,H,hide=[n for n in F.parts if n not in ARMS],**kw,**{**fx,'shadow':.35,'shadow_off':(-3,5),'shadow_blur':6})
+    compass(S,M,c,H,tint=(.86*lum[0],.78*lum[1],.70*lum[2]),contrast=1.1,shadow=.42,shadow_off=(-1.5,3),shadow_blur=2.2,shadow_col=INK_,rim=.35)
+    F.draw(x,y,H,hide=[n for n in F.parts if n not in ARMS],**kw,**{**fx,'shadow':.40,'shadow_off':(-1.5,2.5),'shadow_blur':2.2,'shadow_col':INK_})
     return M,x,y

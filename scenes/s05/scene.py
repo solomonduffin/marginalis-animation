@@ -1,8 +1,8 @@
-"""s05 MIRACLES, version 3 (round 1 of repairs), 29.5 s. One feeling after the other: delight (his own eyes) - wonder (the crown) - power (gold eyes).
-A the ring is the sleeping sun; it wakes; he floats down, close: gold eyes; he shuts them; his OWN eyes. | B close: the Compass opens in his hands.
-C one loaf and hungry faces; the circle, forty loaves; up they go; it rains bread. | D rain falls through the broken roof, a man props his house up; he walks in, circle, a whole roof hangs in the air, it drops on, the man's face.
-E on the barrel; the sun behind him turns red; one wave of kneeling; hands lift a crown out of the crowd. | M hands hold it up to him; wonder; he takes it, puts it on. | X it slips over his eyes, he pushes it up: gold.
-F the Marotte, large at the left, behind him; her smile falls. | L the last picture = first picture of s06.
+"""s05 MIRACLES, version 4 (round 2 of repairs), 22.5 s. One feeling after the other: delight (his own eyes) - wonder (the crown) - power (gold eyes).
+A the ring is the sleeping sun; it wakes; he floats down and lands on the stump, close: gold eyes; he shuts them; his OWN eyes. | B close: the Compass opens in his hands.
+C one loaf and hungry faces; the circle; a heap that lies on the ground; it shoots up and rains bread. | D rain falls through the broken roof on a man bent under his beam; he walks in, circle, a whole roof hangs in the air, it drops on, the man's face.
+E he jumps on the stump, the disc behind him is red; one wave of kneeling; a crown comes up between two men's hands. | M the same hands hold it up to him; wonder; he takes it, puts it on. | X it slips over his eyes, he pushes it up: gold.
+F the Marotte, large; her smile falls; he in the dark at the right. | L the last picture = first picture of s06.
 Sky, crowd, bread, house and the last picture run on the clock of version 1 (POP1, POP2, POP3, CUT): old(t) turns film time into it. The Fool, camera, crown and Marotte run on t."""
 import os,sys; H0=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H0); sys.path.insert(0,os.path.join(os.path.dirname(H0),'t_villagers'))
 from kit import *
@@ -291,7 +291,7 @@ def fool(S,t):
         return who.draw(x,y,520,t=T,**f,seed=4,rim=0.,shadow=.3 if dk else 0.,shadow_blur=6,shadow_off=(5,8),parts_fx=eyefx(f['face']),**k9)
     return who.draw(x,y,520,t=T,**f,**kw)
 # ---- B: the Compass opens in his hands ----
-def opening(t): p=step(t); return pick(p,[(B0,1.6),(4.5,1.0),(4.625,7.),(4.75,14.),(4.875,20.5),(5.0,19.)])       # half the angle between the legs
+def opening(t): p=step(t); return pick(p,[(B0,1.6),(B0+.5,1.0),(B0+.625,7.),(B0+.75,14.),(B0+.875,20.5),(B0+1.,19.)])       # half the angle between the legs
 CYB,CLB=-425.,860.; CXB_=lambda th:float(np.interp(th,[1.6,7.,14.,19.,20.5],[200.,140.,60.,8.,-4.]))           # its joint, and how long it is on the screen
 BP=dict(x=580.,y=2250.,h=2700.)        # he, very near
 def closeup(S,t):
@@ -301,7 +301,7 @@ def closeup(S,t):
     th=opening(t); CXB=CXB_(th); s=CLB/2583; M=grip(S,th); hid=('compass',)
     f=dict(pose=M['pose'],face='delight',swap={'eyes':'left'},show=(),seed=4,t=t)
     S.fool.draw(BP['x'],BP['y'],BP['h'],**f,edge=.9,bright=.96,contrast=1.04,shadow=.4,shadow_blur=14,shadow_off=(8,12))
-    g=.2+.7*math.exp(-abs(t-5.1)*6)
+    g=.2+.7*math.exp(-abs(t-B0-1.1)*6)
     k=dict(shadow=.5,shadow_blur=14,shadow_off=(12,18),glint=g)
     S.sprite_m(S.cA,mat(CXB,CYB,th-18.7,s,s,871,52),**k); S.sprite_m(S.cB,mat(CXB,CYB,19.1-th,s,s,78,-52),**k); S.sprite_m(S.cJ,mat(CXB,CYB,0,s,s,144,129),**k)
     for n in('handL','handR'): S.sprite_m(os.path.join(S.fool.dir,S.fool.parts[n]['img']),M['M'][n],edge=.9,bright=.96,contrast=1.04,shadow=.45,shadow_blur=8,shadow_off=(5,8))

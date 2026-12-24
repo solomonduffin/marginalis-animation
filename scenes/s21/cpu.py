@@ -27,8 +27,14 @@ class CPU:
     def mesh(s,img,P,uv=None,screen=True,**k):
         a=s.tex(img); h,w=a.shape[:2]; X=P[...,0]*s.ss+s.RW/2; Y=P[...,1]*s.ss+s.RH/2; ys=np.arange(max(0,int(Y[0,0])),min(s.RH,int(Y[-1,0])+1)); x0=np.interp(ys,Y[:,0],X[:,0]); x1=np.interp(ys,Y[:,0],X[:,-1]); v=np.interp(ys,Y[:,0],uv[:,0,1])*h; xs=np.arange(s.RW)[None]; mx=((xs-x0[:,None])/(x1-x0)[:,None]*w-.5).astype(np.float32); my=np.repeat((v-.5)[:,None],s.RW,1).astype(np.float32); c=cv2.GaussianBlur(a,(0,0),.5/s.ss) if s.ss<1 else a; b=cv2.remap(c,mx,my,cv2.INTER_LINEAR); q=s.im[ys[0]:ys[-1]+1]; q[...]=q*(1-b[...,3:])+b[...,:3]
     def draw2d(s,fn,key=None,x=0,y=0,z=0,screen=False,**k):
-        a=np.zeros((s.RH,s.RW,4),np.uint8); sf=skia.Surface(a); c=sf.getCanvas(); c.translate(s.RW/2,s.RH/2); c.scale(s.ss,s.ss); fn(c); b=a.astype(np.float32)/255; b=b[...,[2,1,0,3]] if skia.kN32_ColorType==skia.kBGRA_8888_ColorType else b
+        a=np.zeros((s.RH,s.RW,4),np.uint8); sf=skia.Surface(a); c=sf.getCanvas(); c.translate(s.RW/2,s.RH/2); c.scale(s.ss,s.ss); fn(c); b=a.astype(np.float32)/255; b=b[...,[2,1,0,3]] if skia.kN32_ColorType==skia.kBGRA_8888_ColorType else b; b=b.copy(); b[...,:3]*=b[...,3:]
         C=s.cammat(z,screen); D=C@np.linalg.inv(s.cammat(0,True)); b=cv2.warpAffine(b,D[:2],(s.RW,s.RH),flags=cv2.INTER_LINEAR); s.im[...]=s.im*(1-b[...,3:])+b[...,:3]
+    def group(s,opacity=1.,**k):
+        import contextlib
+        @contextlib.contextmanager
+        def g():
+            keep=s.im; s.im=np.zeros_like(keep); yield; s.im=keep*(1-opacity)+s.im*opacity
+        return g()
     def frame(s,t):
         s.im=np.zeros((s.RH,s.RW,3),np.float32); s.post.clear(); scene.draw(s,t); a=s.im*np.array(s.post.get('gain',(1,1,1)),np.float32); return np.clip(a*255,0,255).astype(np.uint8)
 if __name__=='__main__':

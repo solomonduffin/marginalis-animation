@@ -75,7 +75,10 @@ def place(t,tp=None,V=None,eye=None):
     tp=t if tp is None else tp; V=fold(t) if V is None else V; Mw=body(t); Rr,Aa,Uu=frames_(V); cp=ap(np.linalg.inv(Mw),cam(t)[0] if eye is None else eye); out=[]
     for q in POP:
         if t<q['t0']: out.append((q,None,0)); continue
+        g_=stands(kN(tp),float(np.interp(q['j'],np.arange(NJ),X0[0])),float(np.interp(q['i'],np.arange(NI),Y0[:,0])))      # version 4: it stands up when the land has run past it
+        if g_ is None: out.append((q,None,0)); continue
         u=min(max((t-q['t0']-.04*(q['s']%4))/.75,0),1); op=1+2.4*(u-1)**3+1.4*(u-1)**2 if u<1 else 1.
+        op=g_ if g_!=1. else op
         c=float(ss(t,q['t1'],q['t1']+1.1)); a=math.radians(90)*(1-op)+math.radians(86)*c
         x,up=unit(bil(Rr,q['i'],q['j'])),bil(Uu,q['i'],q['j']); up=unit(up-x*(up@x)); al=np.cross(up,x); z=up*math.cos(a)+al*math.sin(a); y=np.cross(z,x); k=max(1-c,0.)**.6; p=bil(V,q['i'],q['j'])+al*q['dy']-up*.05
         if 'castle' in q['tex']:      # four strips on four ridges: they stay one castle (no gap wider than a hair) and keep a little of their face to us when the mountain turns
@@ -180,3 +183,37 @@ def paperN(k):
     H=ridgeN(k)
     if not H.any(): return FV[0]
     V=FV[0].copy(); dX=np.diff(X0,axis=1); dz=np.diff(H,axis=1); dx=np.sqrt(np.maximum(dX**2-dz**2,1e-6)); X=np.concatenate([np.zeros((NI,1)),np.cumsum(dx,1)],1); X+=(X0[:,TJN]-X[:,TJN])[:,None]; V[...,0]=X; V[...,2]+=H; return V
+
+# ------------------------------------------------------------------ VERSION 4 (24 December, 15:30, the brief after the first viewing): he makes the valley with one arc, he folds it once over the hole
+#   k 30: the empty plain in the view of N2.  31 to 40: the land has run out from his arc as far as RING; what stands on it stands up, near things first.
+#   41 to 46: one fold, on the ridge TJN, goes up (3) and over to the left (3) and lies.  47 to 49: beside it other folds spring up by themselves; then 16 to 22 as before
+ARC=np.array([3.05,-20.45,0.]); RAD=1.32; KE,KR0,KR1,KF0,KF1,KS1=30,31,40,41,46,49
+RING=[1.36,2.1,3.2,4.8,7.2,10.8,16.,24.,60.,120.]
+OPEN_=(.30,.72,1.07,1.)
+def kN(t): return int(round((t-100)*24)) if t>=100 else -1
+def ringN(k): return RING[k-KR0] if KR0<=k<=KR1 else (0. if k==KE else 1e5)
+def stands(k,x,y):
+    """how far a thing at this place has stood up in state k: None not yet, 1 upright"""
+    if not KE<=k<=KR1: return 1.
+    d=math.hypot(x-ARC[0],y-ARC[1]); a=[m for m in range(KR0,k+1) if RING[m-KR0]>=d]; return OPEN_[min(len(a)-1,3)] if a else None
+FOLDS={41:(26.,0),42:(56.,0),43:(83.,0),44:(56.,1),45:(20.,1),46:(-6.,1),47:(-6.,1),48:(-5.,1),49:(4.,1)}      # the angle of the flap over the ground; 1: it has gone over
+def paperF(k):
+    a,over=FOLDS[k]; a=math.radians(a); V=FV[0].copy(); J=TJN; W=np.diff(X0,axis=1); H=np.zeros((NI,NJ)); i=np.arange(NI)
+    f=np.clip((6.3-i)/2.9,0,1); f=f*f*(3-2*f)
+    if k>=47:
+        u0=k-47
+        for n in (1,2,3):
+            u=u0-(n-1)*.8
+            if u<0: continue
+            up=np.clip((5.+u*9.+1.-i)/3.,0,1); up=up*up*(3-2*up); am=(.94-.03*n)*(.55 if u<1 else 1.14 if u<2 else 1.)
+            for j in {J-2*n,J+2*n}: H[:,j]=am*up
+    dz=np.diff(H,axis=1); dx=np.sqrt(np.maximum(W**2-dz**2,1e-6)); X=np.concatenate([np.zeros((NI,1)),np.cumsum(dx,1)],1); X+=(X0[:,J+1]-X[:,J+1])[:,None]
+    w1,w2=W[:,J-1],W[:,J]; b=X0[:,J+1]; z18=.20*over*(1-max(math.sin(a),0.)); ax=b-w2*math.cos(a); az=z18+w2*math.sin(a) if over else w2*math.sin(a)
+    lx=(ax+w1*np.sqrt(np.maximum(1-(az/w1)**2,0.))-.02 if over else ax-w1*math.cos(a)); lx=np.minimum(lx,b-.02)
+    sh=(lx-X0[:,J-1])*f; XF=X.copy(); XF[:,:J]+=((X0[:,J-1]-X[:,J-1])[:,None]*0)+sh[:,None]; XF[:,J]=X0[:,J]*(1-f)+ax*f; H[:,J]=az*f; H[:,J+1]=H[:,J+1]+z18*f
+    V[...,0]=XF; V[...,2]+=H; return V
+_paperN=paperN
+def paperN(k): return FV[0] if KE<=k<=KR1 else paperF(k) if KF0<=k<=KS1 else _paperN(k)
+def edgeF(k,i):
+    """the flap in state k at row i: its foot on the right, its crest, its foot on the left"""
+    V=paperN(k); return [bil(V,i,float(j)) for j in (TJN+1,TJN,TJN-1)]

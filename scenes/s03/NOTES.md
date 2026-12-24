@@ -1,4 +1,42 @@
-# s03 The dark wood. VERSION 3 (24 December, repairs round 1, 18.0 s). This part holds over everything below it.
+# s03 The dark wood. VERSION 4 (24 December, repairs round 2, 14.5 s). This part holds over everything below it.
+
+**In one line:** he is a little afraid, and then the light wants him; she says no, he smiles at her and goes. Faces: `worry` (eyes up when he looks up) | `wonder` | once `curious`, down at the Marotte | `wonder`. No others.
+
+| s | what happens |
+|---|---|
+| 0 to 1.1 | The trunk of s02 slides off, the trunks part. Nobody is there yet. |
+| 1.1 to 3.4 | He comes out from behind the great dark trunk at the left, one step every 0.75 s, a wait after each. Seven pairs of eyes open, one after another, a little faster towards the end (1.25 to 3.125), and follow him. |
+| 3.2 to 4.0 | The camera goes in to him (knees up). 3.375 his foot comes down and stays. All eyes are on him, nothing moves. |
+| 4.375 to 4.625 | He lifts his head. On the pose his eyes arrive up there (4.5) all the lids fall, 4.625 they are shut. |
+| 4.625 to 5.6 | Dead still, tassels too: he holds his breath, all the eyes pretend to sleep. From 5.35 they sink into the dark. |
+| 5.625 | The light begins and only grows. 5.75 to 6.125 the cock on his cap, which has looked back over his shoulder all the time, turns round to it. 5.55 to 6.2 the camera goes in to the two heads and stands there until 11.55. |
+| 6.375 to 8.25 | His face opens: wonder, held. From 5.9 to 11.0 a road of gold comes creeping over the dark grass from the light to his feet. |
+| 8.25 to 9.75 | The Marotte turns to him, looks at him, and shakes her head with open eyes: away, to him, away, to him. |
+| 9.875 to 11.0 | He looks down at her and smiles a little. |
+| 11.0 to 11.75 | Back to the light: she sinks under his chin, his free hand goes out past her. He stands so for half a second. |
+| 11.75 to 13.8 | He goes and does not stop again: up the hill, on the brow at 13.25, over it. His back and front darken step by step, his edge towards the light stays gold. |
+| 13.0 to 14.1 | We fly after him and past him into the light (he passes the lens at about 13.7). |
+| 14.1 to 14.5 | The lone glint on near-black. Last frame as before. |
+
+**Sound events (seconds from the start of the scene)**
+- 0.0-0.6 the big trunk slides off, fast; 0.2-1.4 the trunks part (low creaks); insects and a held low note from 1.0
+- his careful steps, the foot is put down at 1.125, 1.875, 2.625, 3.375 (the last one stops dead)
+- eyes open, a tiny click each: 1.25 1.625 2.0 2.375 2.625 2.875 3.125
+- 4.375 he looks up, a small rustle. 4.5-4.625 all eyes shut at once: one click, and everything goes silent, insects too, until 5.625
+- 5.625 the light begins: one soft tone that only swells, never flickers, until 13.8. 5.75-6.125 the cock's head clicks round (3 tiny clicks)
+- 6.375 his small gasp of wonder (he breathes again). Then nothing but the light to 8.25
+- 8.25 the Marotte turns to him, two small bells. Her shake, bells on each turn: 8.75 away, 9.125 to him, 9.5 away, 9.875 to him again. Then her bells are still
+- 9.875 a small rustle, he looks down at her
+- 11.0-11.4 he looks up again, his arm goes out: sleeve, her bells once, muffled
+- 11.75 he goes: feet come down at 12.0, 12.5, 13.0, 13.5 (soft grass)
+- 13.1-14.0 rushing air, we fly past him (13.7); the tone of the light is loudest at 13.8, from then on everything sinks; near silence at 14.5
+
+**How:** the pose numbers stand at the top of the Fool's part of scene.py (STOP UP SHUT LIGHT COCK OPEN NO DOWN BACK GO BROW), FLY and TE next to the camera. ACT is the list of his held poses, SHAKE the list of her head: turn, tilt, eyes, brows, mouth. `bake_c2.py` makes the far arm anew in two pieces that join without a disc, and the light masks of his face and of the cock. ROAD is the gold on the grass (g_slope8 and g_blades8 drawn once more, added, under a mask). Once he is over the brow he is painted before the hill, so that it hides his feet. eye() draws three states with one outline: open, half, shut (a lid with one dark line below). `eyecheck.py out.png` shows them large, `posecheck.py` the poses.
+**Taken out:** the stump, the red lantern berries, the hand on his breast, laying the Marotte on his shoulder, standing still on the brow, the second push of the camera.
+@@STATE@@
+
+---
+# Version 3 (24 December, repairs round 1, 18.0 s), older
 
 **In one line:** he is a little afraid, and then the light wants him; she says no, and he puts her aside. Faces: `worry` (eyes up when he looks up) | `wonder` | once `curious` with a straight mouth, down at the Marotte | `wonder`. No others.
 

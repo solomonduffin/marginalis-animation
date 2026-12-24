@@ -1,4 +1,4 @@
-"""s13 THE BLUE HEAVEN, second round of repairs (24 Dec 13:45). 27 s. He falls, the angels catch him, he is offered a hand, and he cannot let go.
+"""s13 THE BLUE HEAVEN, second round of repairs (24 Dec 15:20). 26 s. He falls, the angels catch him, he is offered a hand, and he cannot let go.
 IN: lapis field with small gold stars. OUT: rings of angels round (0,0), opening radius 300 full of orange light. Before: out/versions/s13_c1r2. Version 1: scenes/s13/v1/scene_v1.py"""
 import os,sys,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -7,36 +7,37 @@ from kit.acting import beats
 import numpy as np
 from sky import Sky
 from angels import Angels,T,R,Z,ap
+from kit import tear as TR
 LAP=(.05,.10,.34)
 DK=.4415; JO=(871*DK,52*DK); LEAN=18.9 # the Compass with real legs (build/divider.py): its joint, and how far each leg leans from upright (degrees)
 # ------------------------------------------------------------------ the beats, in seconds
 CATCH=3.25      # he drops into the linked arms of the two lowest angels: they close in front of him and hold him
 WONDER=3.875    # fear -> wonder
-OUTC=4.75       # the ring closes over him
-R24,R36=4.75,5.875 # the two inner rings
-LIT=7.375       # the last hands meet: the light in the heart of the rose is lit
-GAP=8.25        # two hands let go: a place opens beside the little angel
-DOWN=8.75       # the camera and he leave the rose and go down to her
-HAND=11.         # her hand is out and still (it begins to rise at 10.125)
-SEES=12.25      # he sees it: happy
-CLOSE=13.       # the camera goes to him and the Compass, there at 13.625
-LOOKS=13.75     # he looks at the Compass: the smile goes out
-REACH=14.875    # he smiles at her again; one hand comes off the Compass and goes out to hers
-ALMOST=15.75    # two hands, a finger's breadth apart
-STRETCH=16.5    # he stretches for the last inch; the Compass tips in his other fist
-SLIPS=17.75     # it runs down through his fist
-SHOCK=18.25     # it is out: he sees it go
-SNATCH=18.75    # both arms after it
-GOT=19.         # two fists on it, held
-HUGS=19.5       # back to his breast, both arms round it, there at 20.0
-SAD=20.125      # he looks at her
-HERS=21.        # the camera goes to her
-SINKS=21.5      # her head
-SHUTS=21.75     # her fingers, one state after the other, then her eyes
-LOWER=22.5      # her arm goes down
-LIGHT0=22.5     # the camera goes back: the light of the rose is at his back and falls on him
-DRIFT=23.625    # it draws him away from her
-DUR=27.; KC=.867; C_=lambda v:DUR-(25.5-v)*KC; E_=lambda v:DUR-(22.-v)*KC; END=DUR-22. # C_, E_: the closing, in the times of version 2 and version 1, a little quicker
+OUTC=4.625       # the ring closes over him
+R24,R36=4.625,5.625 # the two inner rings
+LIT=7.          # the last hands meet: the light in the heart of the rose is lit
+GAP=7.875        # two hands let go: a place opens beside the little angel
+DOWN=8.25       # the camera and he leave the rose and go down to her
+HAND=10.375         # her hand is out and still (it begins to rise at 9.5)
+SEES=11.375      # he sees it: happy
+CLOSE=12.125       # the camera goes to him and the Compass, there at 12.75
+LOOKS=12.875     # he looks at the Compass: the smile goes out
+REACH=14.    # he smiles at her again; one hand comes off the Compass and goes out to hers
+ALMOST=14.875    # two hands, a finger's breadth apart
+STRETCH=15.625    # he stretches for the last inch; the Compass tips in his other fist
+SLIPS=16.875     # it runs down through his fist
+SHOCK=17.375     # it is out: he sees it go
+SNATCH=17.875    # both arms after it
+GOT=18.125         # two fists on it, held
+HUGS=18.5       # back to his breast, both arms round it, there at 19.0
+SAD=19.125      # he looks at her
+HERS=20.        # the camera goes to her
+SINKS=20.5      # her head
+SHUTS=20.75     # her fingers, one state after the other, then her eyes
+LOWER=21.625      # her arm goes down
+LIGHT0=21.625     # the camera goes back: the light of the rose is at his back and falls on him
+DRIFT=22.75    # it draws him away from her
+DUR=26.; KC=.867; C_=lambda v:DUR-(25.5-v)*KC; E_=lambda v:DUR-(22.-v)*KC; END=DUR-22. # C_, E_: the closing, in the times of version 2 and version 1, a little quicker
 def setup(S):
     S.sky=Sky(S); S.an=Angels(S); F=S.fool=Puppet(S,'assets/cut/s13/fool13v3'); q=F.parts; D='../divider/'; M='../../fool/motley/'
     q['foreL']['img'],q['foreR']['img']='foreL_b.png','foreR_b.png'; q['head']['img']='head_b.png' # head_b: without the white sliver beside the goatee (build/repair.py)
@@ -49,10 +50,10 @@ def setup(S):
 # ------------------------------------------------------------------ camera (smooth). It never moves while a face changes.
 NEAR=(-182.,694.,2.6); FACE=(-372.,634.,3.8); HANDS=(-176.,742.,5.0); BACK=(-205.,702.,2.75); HER=(-62.,748.,4.1); WIDE2=(-262.,560.,1.55); LIGHT=(-610.,372.) # the places it stands in, and where the light is at the end: at his back, away from her
 def heart(t): # the middle of heaven (rose, light, rays). It lies far behind the near ring and slides against it when the camera moves
-    b=C_(22.7); c=C_(24.25); return keys(t,[(21.9,0),(22.6,LIGHT[0],smooth),(b,LIGHT[0]),(c,0,smoother)]),keys(t,[(DOWN,0),(10.4,-62,smoother),(21.9,-62),(22.6,LIGHT[1],smooth),(b,LIGHT[1]),(c,0,smoother)])
+    b=C_(22.7); c=C_(24.25); return keys(t,[(LOWER-.6,0),(LOWER+.1,LIGHT[0],smooth),(b,LIGHT[0]),(c,0,smoother)]),keys(t,[(DOWN,0),(DOWN+1.55,-62,smoother),(LOWER-.6,-62),(LOWER+.1,LIGHT[1],smooth),(b,LIGHT[1]),(c,0,smoother)])
 def shine(t): return smooth(prog(t,LIGHT0+.25,LIGHT0+.875)) # its light on everything
 def camera(t):
-    K=[(0,(0.,0.,0.)),(1.25,(0.,0.,0.)),(CATCH-.25,(0.,300.,math.log(.86))),(WONDER+.25,(0.,300.,math.log(.86))),(6.75,(0.,0.,math.log(.485))),(DOWN,(0.,0.,math.log(.492))),(10.5,NEAR),(CLOSE,NEAR),(CLOSE+.625,FACE),(REACH+.25,FACE),(REACH+.875,HANDS),(STRETCH+.625,HANDS),(SLIPS-.125,BACK),(HERS,BACK),(HERS+.5,HER),(LIGHT0-.125,HER),(LIGHT0+.625,WIDE2),(C_(22.5),WIDE2),(C_(24.6),(0.,0.,0.))]
+    K=[(0,(0.,0.,0.)),(1.25,(0.,0.,0.)),(CATCH-.25,(0.,300.,math.log(.86))),(WONDER+.25,(0.,300.,math.log(.86))),(6.375,(0.,0.,math.log(.485))),(DOWN,(0.,0.,math.log(.492))),(DOWN+1.625,NEAR),(CLOSE,NEAR),(CLOSE+.625,FACE),(REACH+.25,FACE),(REACH+.875,HANDS),(STRETCH+.625,HANDS),(SLIPS-.125,BACK),(HERS,BACK),(HERS+.5,HER),(LIGHT0-.125,HER),(LIGHT0+.625,WIDE2),(C_(22.5),WIDE2),(C_(24.6),(0.,0.,0.))]
     K=[(a,(b[0],b[1],b[2] if b[2]<=0 else math.log(b[2]))) for a,b in K]; x,y,l=keys(t,K,ease=smoother); return x,y,math.exp(l)
 def skyclock(t): # the currents wake slowly
     return t-1.1*(1-math.exp(-t/1.1)) if t<60 else t
@@ -64,8 +65,8 @@ def ring_state(i,t,p):
     g=smoother(prog(t,C_(23.2),C_(24.75))); back=smoother(prog(p,C_(23.2),C_(24.5))) # the closing: first the middle of heaven comes back to the middle, then the rings open
     dim=.30*smoother(prog(p,DOWN-.1,DOWN+.7))*(1-back)*(1-shine(p)) # a little shadow while the two are alone; round the light they shine
     if i==0:
-        a=keys(p,[(0,-47),(CATCH+.5,-45),(DOWN,-7.5,smooth),(10.3,0,ease_out),(C_(22.7),0)])+(0 if p<C_(22.7) else 3.4*((p-C_(22.7))/KC)**1.3/1.5); rn=lerp(lerp(735,808,smooth(prog(p,OUTC,6.5))),782,g); return rn,480,a,0.
-    far=smoother(prog(p,DOWN+.3,10.4))*(1-back)
+        a=keys(p,[(0,-47),(CATCH+.5,-45),(DOWN,-7.5,smooth),(DOWN+1.5,0,ease_out),(C_(22.7),0)])+(0 if p<C_(22.7) else 3.4*((p-C_(22.7))/KC)**1.3/1.5); rn=lerp(lerp(735,808,smooth(prog(p,OUTC,6.25))),782,g); return rn,480,a,0.
+    far=smoother(prog(p,DOWN+.3,DOWN+1.55))*(1-back)
     if i==1: r=lerp(lerp(512,245,far),474,g); return r,lerp(lerp(200,100,far),210.9,g),-6.6*(p-END)-3,.02+.60*dim
     r=lerp(lerp(338,165,far),349,g); return r,lerp(lerp(116,52,far),101.9,g),7.2*(p-END),.06+.63*dim
 N=(12,24,36)
@@ -109,7 +110,7 @@ def near_ring(S,t,p,warm,front=False):
         if gap>0 and j==1: # the neighbour across the gap lets go and waits, hand low
             ph=math.radians(phi); lo=(h*.31,h*(.13+.012*math.sin(p*2))); rx=x+lo[0]*math.cos(ph)-lo[1]*math.sin(ph); ry=y+lo[0]*math.sin(ph)+lo[1]*math.cos(ph); g=smooth(prog(gap,0,.6)); hr=(lerp(hr[0],rx,g),lerp(hr[1],ry,g))
         if j==0:
-            o=offer(p); g=smooth(prog(p,DOWN+.1,10.25))*(1-smooth(prog(p,C_(23.4),C_(24.3)))); hl=(lerp(hl[0],x+o[0],g),lerp(hl[1],y+o[1],g))
+            o=offer(p); g=smooth(prog(p,DOWN+.1,DOWN+1.5))*(1-smooth(prog(p,C_(23.4),C_(24.3)))); hl=(lerp(hl[0],x+o[0],g),lerp(hl[1],y+o[1],g))
             if g>.4: hands[0]=pick(p,[(0,'hand_offer'),(SHUTS,'hand_offer_1'),(SHUTS+.25,'hand_offer_2'),(SHUTS+.5,'hand_offer_3')]); hrot[0]=keys(p,[(HAND-.75,26),(HAND-.25,14),(HAND,10),(SHUTS,10),(SHUTS+.5,4),(LOWER,4),(LOWER+.75,-14),(C_(23.2),-14),(C_(23.8),-30)])*(-1)
             head=lerp(head,keys(p,[(HAND-.625,-2),(HAND-.125,6),(SINKS,6),(SINKS+.125,3),(SINKS+.375,-10),(SINKS+.5,-13),(C_(23.2),-14),(C_(24.2),0)]),g); sway=lerp(sway,keys(p,[(HAND-.625,0),(HAND,-6),(LOWER,-6),(LOWER+.75,-1),(C_(23.2),-1),(C_(24.2),0)]),g) # she looks at him all the time; one movement: her head sinks
         if j and gap>0: near_=max(0,1-(abs(off)-1)/3.); head=lerp(head,head*.4,gap)+near_*gap*(1 if off>0 else -1)*keys(p,[(HAND-.5,0),(HAND,9),(SINKS+.25,9),(SINKS+.75,-6),(C_(23.4),-6),(C_(24.2),0)]) # the ones beside the gap look at the two hands
@@ -153,14 +154,15 @@ def reach(F,q,kw,tip,w): # bend the right arm so that the fingertips of the open
 HUG=(520.,-6.,-6.,12.) # the Compass on his breast: its joint beside his chin, its legs down before him
 LOOK=(600.,64.,4.,8.) # held a little away from him, where he can look at it
 P0=dict(torso=0,head=0,crest=0,legL=24,shinL=20,legR=-18,shinR=16,hL=1,hR=1,X=0.,dL=330,dR=560,LX=400,LY=400,OL=14,LS=1,RX=815,RY=330,OH=24,RS=-1,reach=0.,gap=1.,mo=1.)
-AFRAID=dict(eyes='tiny',brows='sad',mouth='o'); AWE=dict(eyes='up',brows='up',mouth='o'); GLAD=dict(eyes='left',brows='up',mouth='smile'); TORN=dict(eyes='downside',brows='sad',mouth='flat'); LOST=dict(eyes='down',brows='sad',mouth='o'); SORRY=dict(eyes='left',brows='sad',mouth='frown'); SORRY2=dict(eyes='downside',brows='sad',mouth='frown')
+AFRAID=dict(eyes='tiny',brows='sad',mouth='o'); ABOVE=dict(eyes='up',brows='sad',mouth='o'); AWE=dict(eyes='up',brows='up',mouth='o'); GLAD=dict(eyes='left',brows='up',mouth='smile'); TORN=dict(eyes='downside',brows='sad',mouth='flat'); LOST=dict(eyes='down',brows='sad',mouth='o'); SORRY=dict(eyes='left',brows='sad',mouth='frown'); SORRY2=dict(eyes='downside',brows='sad',mouth='frown')
 ACT=[dict(t=0,face='shock',swap=AFRAID,torso=6,head=8,legL=40,shinL=-60,legR=-44,shinR=70),                 # falling: a ball round the Compass
  dict(t=1.5,mv=5,legL=12,shinL=-20,legR=-66,shinR=84),
- dict(t=CATCH-.25,mv=3,ant=False,torso=0,head=2,legL=-18,shinL=26,legR=-34,shinR=42),                       # he drops into their linked arms; they are in front of him
+ dict(t=2.,mv=4,ant=False,swap=ABOVE,head=-8),                                                              # he looks up at the hole he fell out of
+ dict(t=CATCH-.25,mv=3,ant=False,torso=0,head=-6,legL=-18,shinL=26,legR=-34,shinR=42),                       # he drops into their linked arms; they are in front of him
  dict(t=CATCH+.125,mv=2,ant=False,torso=10,head=16,legL=-34,shinL=40,legR=-52,shinR=60),
  dict(t=WONDER,mv=4,ant=False,face='wonder',swap=AWE,mo=.66,torso=-5,head=-14,legL=-6,shinL=20,legR=-40,shinR=46), # caught: he looks up at them
- dict(t=6.25,mv=8,torso=-7,head=-9,legL=10,shinL=12,legR=-30,shinR=44),dict(t=7.5,mv=8,torso=-4,head=-15,legL=28,shinL=-14,legR=-12,shinR=12),
- dict(t=DOWN,mv=10,torso=-3,head=-12,legL=20,shinL=12,legR=-16,shinR=26),dict(t=10.125,mv=3,torso=-5,head=-17),
+ dict(t=5.875,mv=8,torso=-7,head=-9,legL=10,shinL=12,legR=-30,shinR=44),dict(t=7.125,mv=8,torso=-4,head=-15,legL=28,shinL=-14,legR=-12,shinR=12),
+ dict(t=DOWN,mv=10,torso=-3,head=-12,legL=20,shinL=12,legR=-16,shinR=26),dict(t=DOWN+1.375,mv=3,torso=-5,head=-17),
  dict(t=SEES,mv=3,face='happy',swap=GLAD,mo=1.,torso=4,head=9),                                              # her hand
  dict(t=LOOKS,mv=3,swap=TORN,torso=2,head=25),                                                               # the Compass: the smile goes out
  dict(t=REACH,mv=5,ant=False,swap=GLAD,torso=8,head=6,hR=0.,RS=1,OH=8,reach=.5,RX=880,RY=520),               # he smiles at her again; one hand comes off it and goes out to her
@@ -191,21 +193,21 @@ def compass(F,p,t,q):
     m,g=torso(F,p,t,q); v=np.linalg.inv(m['torso'])@np.array([X,Y,1.]); return mixc((v[0],v[1],G-g,lerp(HUG[3],0.,u)),HUG,clamp((p-HUGS+.125)/.625) if p>=HUGS else 0.)
 def place(p,t): # his breast (he turns about it), his height, his tilt
     l=lambda u:u; C=CATCH; hip=735-.19*1050; d=DRIFT # where his breast is when he sits on their arms
-    x=keys(p,[(.25,170),(1.25,120,ease_out),(C-.125,10),(C,0),(DOWN,0),(10.25,-392),(REACH,-392),(REACH+.625,-360),(STRETCH,-360),(STRETCH+.375,-348),(SNATCH-.125,-348),(GOT,-322),(HUGS,-322),(HUGS+.5,-372),(d,-372),(d+1.375,LIGHT[0]+10,ease_io)])
-    y=keys(p,[(.125,-1250),(1.2,-40,ease_out),(2.4,70,l),(C-.125,hip-120,ease_in),(C,hip+20,l)]) if p<C else hip+sag(p)*1.05 if p<C+.5 else keys(p,[(C+.5,hip+26),(4.875,130,ease_out),(6.75,-129),(DOWN,-129),(10.25,666),(REACH,666),(REACH+.625,674),(SNATCH-.125,674),(GOT,738),(HUGS,738),(HUGS+.5,666),(d,666),(d+1.375,LIGHT[1]-10,ease_io)])
-    h=keys(p,[(0,1480.),(1.5,1480.),(C,1050.),(C+.5,1050.),(4.625,1360.),(6.75,FH),(d,FH),(d+.625,410.),(d+1.25,215.),(d+1.625,185.),(d+2.125,165.),(d+2.625,84.),(d+3.0,30.),(d+3.25,14.)],ease=l); y+=5*math.sin(p*1.5)*(h/FH)*smooth(prog(p,4.25,5.))*(1-smooth(prog(p,9.75,10.25)))
-    rot=keys(p,[(.25,200),(C-.125,14,lambda u:u**1.15),(C+.25,-4),(C+.75,4),(6.5,-6),(7.75,5),(DOWN+.4,10),(10.25,0),(REACH,0),(REACH+.625,7),(STRETCH,7),(STRETCH+.375,10),(SNATCH-.125,10),(GOT,27),(HUGS,27),(HUGS+.5,-4),(SAD+.375,1),(d,1),(d+.75,7),(d+3.25,12)])
+    x=keys(p,[(.25,170),(1.25,120,ease_out),(C-.125,10),(C,0),(DOWN,0),(DOWN+1.5,-392),(REACH,-392),(REACH+.625,-360),(STRETCH,-360),(STRETCH+.375,-348),(SNATCH-.125,-348),(GOT,-322),(HUGS,-322),(HUGS+.5,-372),(d,-372),(d+1.375,LIGHT[0]+10,ease_io)])
+    y=keys(p,[(.125,-1250),(1.2,-40,ease_out),(2.4,70,l),(C-.125,hip-120,ease_in),(C,hip+20,l)]) if p<C else hip+sag(p)*1.05 if p<C+.5 else keys(p,[(C+.5,hip+26),(4.75,130,ease_out),(6.375,-129),(DOWN,-129),(DOWN+1.5,666),(REACH,666),(REACH+.625,674),(SNATCH-.125,674),(GOT,738),(HUGS,738),(HUGS+.5,666),(d,666),(d+1.375,LIGHT[1]-10,ease_io)])
+    h=keys(p,[(0,1480.),(1.5,1480.),(C,1050.),(C+.5,1050.),(4.5,1360.),(6.375,FH),(d,FH),(d+.625,410.),(d+1.25,215.),(d+1.625,185.),(d+2.125,150.),(d+2.5,84.),(d+2.875,32.),(d+3.125,14.)],ease=l); y+=5*math.sin(p*1.5)*(h/FH)*smooth(prog(p,4.25,5.))*(1-smooth(prog(p,DOWN+1.,DOWN+1.5)))
+    rot=keys(p,[(.25,200),(C-.125,14,lambda u:u**1.15),(C+.25,-4),(C+.75,4),(6.125,-6),(7.375,5),(DOWN+.4,10),(DOWN+1.5,0),(REACH,0),(REACH+.625,7),(STRETCH,7),(STRETCH+.375,10),(SNATCH-.125,10),(GOT,27),(HUGS,27),(HUGS+.5,-4),(SAD+.375,1),(d,1),(d+.75,7),(d+3.25,12)])
     if d<p<=d+1.5: ox,oy=heart(t); k=smooth(prog(p,d+.375,d+1.125)); x+=(ox-LIGHT[0])*k; y+=(oy-LIGHT[1])*k # the light moves back to the middle, and he with it
     if p>d+1.5: ox,oy=heart(t); k=smooth(prog(p,d+1.5,d+2.)); x,y=ox+10*(1-k),oy-10*(1-k)-.23*h*k
     return x,y,h,rot
 def fool(S,t,p):
-    if p<.25 or p>=DRIFT+3.25: return
+    if p<.25 or p>=DRIFT+3.125: return
     x,y,h,rot=place(p,t); F=S.fool; q=beats(t,B,soft=0); face,swap=q['face'],q['swap']; q=dict(q); q['rot']=rot; q['C']=compass(F,p,t,q); w=p*2*math.pi
     if STRETCH<=p<SHOCK: q['dL']=run(p)[1]
-    q['HT']=keys(p,[(0,172),(2.6,168),(CATCH,150),(CATCH+.25,0),(CATCH+.5,-26),(CATCH+.875,8),(DOWN,0),(9.4,30),(10.4,0),(SNATCH,0),(GOT,24),(HUGS+.25,40),(HUGS+.625,-14),(SAD+.25,0),(DRIFT,0),(DRIFT+.5,-14)])+(7 if p<4.5 else 3)*math.sin(w*.55); q['crest']=4*math.sin(w*.7)
+    q['HT']=keys(p,[(0,172),(2.6,168),(CATCH,150),(CATCH+.25,0),(CATCH+.5,-26),(CATCH+.875,8),(DOWN,0),(DOWN+.65,30),(DOWN+1.6,0),(SNATCH,0),(GOT,24),(HUGS+.25,40),(HUGS+.625,-14),(SAD+.25,0),(DRIFT,0),(DRIFT+.5,-14)])+(7 if p<4.5 else 3)*math.sin(w*.55); q['crest']=4*math.sin(w*.7)
     if p>=DRIFT: q['HB']=keys(p,[(DRIFT,0),(DRIFT+.375,-58),(DRIFT+1.5,-66)])+3*math.sin(w*.55) # the tassels of the coat trail towards her; those of the cap stay out of his face
     if p<CATCH: q['HT']+=12*math.sin(w*1.7)
-    if any(a<=p<a+.1 for a in(5.5,8.125,11.75)): swap={**swap,'eyes':'closed'} # he blinks
+    if any(a<=p<a+.1 for a in(5.375,7.75,10.875)): swap={**swap,'eyes':'closed'} # he blinks
     r=math.radians(rot); foot=(x-math.sin(r)*h*.73,y+math.cos(r)*h*.73); kw=dict(x=foot[0],y=foot[1],height=h,rot=rot,seed=13,jitter=.5,t=t); q['reach']=clamp(q['reach'])
     if S.tip: q=reach(F,q,kw,(S.tip[0]-lerp(5.5,13.,q['gap']),S.tip[1]-1.),q['reach']) # a finger's breadth from hers
     wm=shine(p); d=DRIFT; sil=keys(p,[(d+1.,0),(d+1.75,1)]); glow=.8*math.sin(math.pi*prog(p,LOOKS+.125,REACH+.125)) # while he looks at it the gold catches the light
@@ -228,7 +230,7 @@ SUN='''uniform float rad,am,zoom,r0,fl,o0,o1,o2,o3,o4; uniform vec2 ce; vec4 ima
  B*=(.92+.16*br)*(1.-.22*bl)*(1.-.17*ln); B+=vec3(.07,.05,.01)*exp(-u*u*7.); c=mix(c,B,.90*cov*fl); c*=1.-dk*.6*(o1>0.?1.:fl);
  c*=1.-.35*smoothstep(.985,1.,u); float g=exp(-max(r-R0,0.)*5.5)*.55*am; vec3 G=vec3(1.0,.42,.10)*g; return vec4(mix(G,c,d),max(d,0.)); }'''
 def lit(t): return smooth(prog(t,LIT,LIT+.75)) # when the last hands meet, a light is lit in the heart of the rose; from then on it is there, seen or not
-def sunrad(t): far=smoother(prog(t,DOWN+.3,10.4)); a=lerp(158,122,far); return a*ease_out(prog(t,LIT,LIT+.75))+178*smoother(prog(t,C_(23.0),C_(25.0)))
+def sunrad(t): far=smoother(prog(t,DOWN+.3,DOWN+1.55)); a=lerp(158,122,far); return a*ease_out(prog(t,LIT,LIT+.75))+178*smoother(prog(t,C_(23.0),C_(25.0)))
 def sun(S,t,cam):
     rad=sunrad(t)
     if rad<1: return 0
@@ -241,28 +243,31 @@ def call(S,t,cam): # thin rays of gold round the light, as painters draw the lig
     x,y,z=cam; ox,oy=heart(t); ce=((ox-x)*z/540,(y-oy)*z/540); a=ease_out(prog(t,LIT+.25,LIT+1.25)); f=(1-smooth(prog(t,C_(22.9),C_(23.9))))
     if a>.004 and f>.004: S.shader(CALL,dict(ce=ce,am=a*(.80+.10*shine(t)),fa=f*.8,few=.52,zoom=z))
 def spheres(t,p,z,hinge):
-    a=smooth(prog(t,6.25,7.5))*(1-hinge)
+    a=smooth(prog(t,5.875,7.125))*(1-hinge)
     if a<=0: return ()
     r=[ring_state(i,t,p) for i in range(3)]; top=lambda q:q[0]-q[1]*.285; hem=lambda q:q[0]+q[1]*.70
     return (((hem(r[2])+top(r[1]))/2*z,13*z**.6,a),((hem(r[1])+top(r[0]))/2*z,17*z**.6,a),((hem(r[0])+26)*z,20*z**.6,a*.9))
 _r=np.random.RandomState(4); FS=dict(x=_r.uniform(-1000,1000,34),y=_r.uniform(0,1,34),k=_r.uniform(.8,1.7,34),s=_r.uniform(16,40,34),r=_r.uniform(-25,25,34))
+def hole(S,t,cam): # THE HOLE he fell out of, far up in the lapis at the upper right: he falls away from it, it gets smaller, and the rings hide it
+    if t>DOWN+1.: return
+    x,y,z=cam; k=z**.35; sx,sy=(640-x*.35)*k,(-262-62*fallen(t)-y*.35)*k; r=keys(t,[(0,66),(CATCH,44,lambda u:1-(1-u)**1.6),(6.375,24)]); TR.small(S,x+sx/z,y+sy/z,r/z,t,amb=(.80,.72,.74),white=.22)
 def falling_stars(S,t): # he falls: near stars go up past him, fast and steady, and stop when he is caught
     a=smooth(prog(t,.2,.7))*(1-smooth(prog(t,CATCH+.5,CATCH+1.25)))
     if a<=0: return
     d=1150*min(t,CATCH)+(170*(1-math.exp(-(t-CATCH)*7)) if t>CATCH else 0); v=1. if t<CATCH else math.exp(-(t-CATCH)*7); y=760-((FS['y']*1520+d*FS['k'])%1520); s=FS['s']*FS['k']*.8; c=np.stack([1.7*a+0*y,1.32*a+0*y,.7*a+0*y,.85*a+0*y],1)
-    for j in range(1,25): S.points(np.stack([FS['x'],y+j*s*.17*(.05+v)],1),np.maximum(3.,s*.26*(1-j/26.)),c*np.array([.62,.62,.62,.55*(1-j/25.)*v]),screen=True)
+    for j in range(1,61): S.points(np.stack([FS['x'],y+j*s*.075*(.05+v)],1),np.maximum(5.,s*.24*(1-j/64.)),c*np.array([.62,.62,.62,.34*(1-j/61.)*v]),screen=True)
     S.points(np.stack([FS['x'],y],1),s*1.9,c,rot=FS['r'],img=S.sky.star,screen=True)
 _r2=np.random.RandomState(9); DS=dict(a=_r2.uniform(0,6.283,46),r=_r2.uniform(0,1,46),k=_r2.uniform(.75,1.3,46),s=_r2.uniform(13,30,46))
 def drawn_stars(S,t,cam): # the light draws everything near it: the same near stars now run towards it, and he with them
     a=smooth(prog(t,DRIFT-.5,DRIFT+.25))*(1-smooth(prog(t,DRIFT+2.0,DRIFT+2.75)))
     if a<=0: return
     ox,oy=heart(t); X,Y=S.project(ox,oy)[:2]; X0,Y0=S.project(cam[0],cam[1])[:2]; X,Y=(X-X0),(Y-Y0); r=1-((DS['r']+.55*DS['k']*(t-DRIFT+.5))%1.); ca,sa=np.cos(DS['a']),np.sin(DS['a']); e=a*np.clip(r*4-.5,0,1)*np.clip((1-r)*5,0,1)
-    for j in range(24,-1,-1): rr=190+1500*r+j*DS['s']*.17; o=1. if j==0 else .5*(1-j/25.); c=np.stack([1.7*e,1.25*e,.55*e,.9*e*o],1); S.points(np.stack([X+rr*ca,Y+rr*sa],1),DS['s']*(.55+.75*r)*(1.9 if j==0 else .30*(1-j/27.)),c,rot=0,img=S.sky.star if j==0 else None,screen=True)
+    for j in range(60,-1,-1): rr=190+1500*r+j*DS['s']*.075; o=1. if j==0 else .32*(1-j/61.); c=np.stack([1.7*e,1.25*e,.55*e,.9*e*o],1); S.points(np.stack([X+rr*ca,Y+rr*sa],1),DS['s']*(.55+.75*r)*(1.9 if j==0 else np.maximum(.16,.30*(1-j/64.))),c,rot=0,img=S.sky.star if j==0 else None,screen=True)
 def draw(S,t):
-    p=step(t); cam=camera(t); x,y,z=cam; S.tip=None; S.camera(x,y,0,z); warm=1-(1-smooth(prog(t,E_(18.8),E_(21.4))))*(1-.45*shine(t)); ox,oy=heart(t); wake=smooth(prog(t,.1,2.0)); hinge=smooth(prog(t,DOWN+.3,10.5))*(1-smooth(prog(t,C_(22.5),C_(23.9))))
+    p=step(t); cam=camera(t); x,y,z=cam; S.tip=None; S.camera(x,y,0,z); warm=1-(1-smooth(prog(t,E_(18.8),E_(21.4))))*(1-.45*shine(t)); ox,oy=heart(t); wake=smooth(prog(t,.1,2.0)); hinge=smooth(prog(t,DOWN+.3,DOWN+1.625))*(1-smooth(prog(t,C_(22.5),C_(23.9))))
     calm=(lerp(0,-120,hinge),lerp(0,-30,hinge),lerp(420,760,hinge),lerp(.55*smooth(prog(t,4,8)),.92,hinge)); down=290*fallen(t)-12*max(0,t-6.)
     S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35+down),zoom=z**.35,calm=calm,warm=warm*.9,wc=((ox-x)*z,(oy-y)*z),t=t,rings=spheres(t,p,z,hinge))
-    sun(S,t,cam); call(S,t,cam)
+    hole(S,t,cam); sun(S,t,cam); call(S,t,cam)
     draw_far_ring(S,2,t,p,warm); draw_far_ring(S,1,t,p,warm*.7)
     S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.5,y*.5+down*1.5),zoom=z**.42,calm=calm,t=t); falling_stars(S,t); drawn_stars(S,t,cam)
     behind=p>=DRIFT+.75 or p<DOWN # he falls in behind their arms, so that they hold him and nobody's face is covered

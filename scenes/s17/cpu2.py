@@ -52,7 +52,7 @@ def frame(p,W,box=None):
     for _,n in its:
         if n=='MAR': Q=pup(A+'marotte'); puppet(im,T,Q,Q.solve(m[0],m[1],1156*X.KM,m[4],rot=m[2],squash=m[3],jitter=0,flip=True,seed=1,t=p),m[5]); continue
         if n=='dome': comp(im,A+'others/dome.png',T@M['head']@np.array([[3.,0,-3.*F.dorg[0]],[0,3.,-3.*F.dorg[1]],[0,0,1.]])); continue
-        if n=='CROWN': comp(im,A+'crown_line.png',T@(X.crownworn(M) if not o['held'] else X.crownin(F.palm(M,v,'handL'),F.tilt,not F.out))); continue
+        if n=='CROWN': comp(im,A+'crown_line.png',T@(X.crownworn(M) if not o['held'] else X.crownin(F.palm(M,v,F.fist),F.tilt,not F.out))); continue
         if n=='crest' and v=='turn' and o['c']<.05: continue
         if n=='crest': crest(im,kind,T@M[n],o['c'],o['lag'],o['head'],o['cflip'],v); continue
         q=P.parts[n]; f=q.get('faces',{}); i=f.get(o['swap'].get(n),q['img']) if f else q['img']; comp(im,os.path.join(P.dir,i),T@M[n])
@@ -67,12 +67,12 @@ def frame(p,W,box=None):
     if p>=X.PAWS:
         lay=np.zeros((H,W,3),np.float32)-1; tmp=im.copy()
         for i,(img,deg,an,h,f,tilt,fl) in enumerate(X.LIMBS):
-            t0=X.PAWS+.125*(i%2) if 'rabbit' in img else X.REST-.25+.125*(i%2)
+            t0=X.PAWS+.125*(i%2) if 'rabbit' in img else X.REST-.125+.125*(i%2)
             if p<t0: continue
             x,y=X.rim_(f,.004-.05*X.go(p,[(0,0.),(X.DUCK,1.,2),(X.UP,0.,5)])); oo=math.degrees(math.atan2(y-80,x)); w_,h_=Image.open(img).size; k=h/h_; a=math.radians(oo-deg+tilt); R=np.array([[k*math.cos(a),-k*math.sin(a),x+170],[k*math.sin(a),k*math.cos(a),y-160],[0,0,1.]])@np.array([[1,0,-an[0]*w_],[0,1,-an[1]*h_],[0,0,1.]]); comp(tmp,img,T@R)
         im=im*hl+tmp*(1-hl)
-    if p>=X.DAISY:
-        q=X.DPATH[min(len(X.DPATH)-1,round((p-X.DAISY)*8))]; cv2.circle(im,(int((q[0]-x0)*z),int((q[1]-y0)*z)),int(26*z*q[2]),(250,250,245),-1,cv2.LINE_AA)
+    if p>=X.HEADS:
+        q=X.DPATH[min(4,max(0,round((p-X.GIFT)*8)))]; cv2.circle(im,(int((q[0]-x0)*z),int((q[1]-y0)*z)),int(26*z),(250,250,245),-1,cv2.LINE_AA)
     pi=Image.fromarray(im.clip(0,255).astype(np.uint8)); ImageDraw.Draw(pi).text((6,4),f'{p:.3f}',fill=(120,0,0)); return pi
 if __name__=='__main__':
     out,c=sys.argv[1],int(sys.argv[2]); ts=[]; box=None

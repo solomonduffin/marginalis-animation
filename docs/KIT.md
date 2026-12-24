@@ -48,4 +48,4 @@ Read `assets/cut/fool/README.md`. Rebuild with `tools/fool/build.py`, `faces.py`
 Engine internals now start with `_`, so `S.anything` is free for your scene to use.
 
 ## The light behind the page
-`from kit.riftlight import rift; rift(S,x,y,r,white=0,pw=1,side=-1,N=30,sp=.55,ink=.85)`: drawn, engraved tongues in rings that open endlessly towards us; x, y, r in world units. Used wherever the rift is seen (scenes 9, 10, 11). Do not lay glows over it.
+`from kit.riftlight import rift; rift(S,x,y,r,white=0,pw=1,side=-1,N=30,sp=.55,ink=.85)`: drawn, engraved tongues in rings that open endlessly towards us; x, y, r in world units. This is only the light INSIDE the hole. **The hole itself is always `kit/tear.py`** (manual: docs/TEAR.md): one outline in every scene, 9 to 19, so that it is recognised like a face. Do not lay glows over it.

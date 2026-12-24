@@ -15,3 +15,8 @@
 | 24 to 27 | The edge of the broken floor crumbles under his foot: he falls, clearly an accident, hugging the Compass, into the starry breast. |
 
 **Director, 13:40: longest length 28.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:54: very clear now, and strong. Longest length 31 s** (it is 35). Keep the whole time of: the friendly look of the big white guest (9.7 to 12), the blow, the paper-white faces, his hand on the pale cheek (17 to 20.5), the many-faced one opening. Take the 4 s from the first arrivals (1.5 to 9: they may overlap, two come while a third is still climbing out), from the turned back at 26 to 28.5 and from the fall at the end.
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. He must strike the guests in PANIC, not in pride: eyes open, not shut, no lordly raised palm. The guests may come in one breath. **The hole stays in the picture to the end:** when the many-faced one opens, the hole hangs small but bright at the upper left behind the arms; when he falls into the dark blue, it is the last thing we see above him, getting small. Longest length 31 s.

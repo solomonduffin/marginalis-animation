@@ -12,3 +12,8 @@
 | 15 to 20 | The one crooked poppy. (a) He takes it, annoyed: gold eyes, 1.2 s. (b) A petal falls: his own eyes are back, `sad`, 1.4 s, nothing moves: the last time we see HIM. (c) The gold comes over his eyes, `blank`; the hand opens; the poppy drops, 1.5 s. Line. |
 
 **Director, 13:40: longest length 22.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. The best-built scene. The painter's tear: hold +1 s. His own human eyes after the poppy: +0.75 s, it is his last chance. Take the time from the slow start (before and after the first straight river).
+
+**Director, 15:20: finished at 24 s** (two holds of 0.75 s added by me: the tear, his own eyes). Longest length 24 s.

@@ -22,8 +22,8 @@ stare=K(x=-104,hx=0,hy=5,lean=-3,head=-20,crest=-8,fL=(27,1),fR=(-19,4),tL=0,tR=
 # ---------------------------------------------- the great circle (his left hand is on the Compass: hL comes from there)
 proud=K(x=-104,hx=0,hy=0,lean=2,head=-6,crest=0,fL=(24,2),fR=(-28,4),tL=0,tR=0,hR=(-34,-176),eR=1.,eL=1.,sk=-13,fw=.12,ls=1.,c1=-57,c2=-80)
 dip=pose(proud,hx=8,hy=30,lean=13,head=10,crest=16,hR=(-60,-140),sk=-8,ls=.93)
-up=pose(proud,x=-94,hx=-8,hy=-2,lean=-13,head=-16,crest=-14,fR=(-36,4),hR=(-128,-262),sk=-18,c1=-66,c2=-92)
-stab=pose(proud,hx=8,hy=40,lean=20,head=10,crest=20,fL=(44,2),fR=(-56,4),hR=(-104,-268),sk=-20,fw=.22,ls=.90,c1=-84,c2=-108)
+up=pose(proud,x=-94,hx=-8,hy=9,lean=-13,head=-16,crest=-14,fR=(-36,4),hR=(-84,-376),sk=-18,c1=-66,c2=-92)
+stab=pose(proud,hx=8,hy=40,lean=20,head=10,crest=20,fL=(44,2),fR=(-56,4),hR=(-92,-352),sk=-20,fw=.22,ls=.90,c1=-84,c2=-108)
 draw_=pose(proud,hx=6,hy=22,lean=14,head=20,crest=8,fL=(34,2),fR=(-42,4),hR=(-84,-196),sk=-12,ls=.95,c1=-60,c2=-82)
 look=pose(draw_,hy=14,lean=10,head=24,crest=2,hR=(-66,-158),c1=-40,c2=-58)
 nope=pose(proud,hy=4,lean=-6,head=2,crest=-20,hR=(-26,-176),c1=-44,c2=-62)
@@ -58,7 +58,7 @@ def circle_act(p,c=None):
     if p<4.0: return mix(proud,dip,.6),'mad',None,.60
     if p<4.25: return dip,'mad',None,.58
     if p<4.375: return mix(dip,up,.5),'mad',None,.56
-    if p<5.0: return (up if p<4.8 else pose(up,lean=-17,hy=-5,crest=-26)),'mad',None,.52
+    if p<5.0: return (up if p<4.8 else pose(up,lean=-17,hy=8,crest=-26)),'mad',None,.52
     if p<5.25: return stab,'mad',None,.56
     if p<5.875:                                      # the first circle, a small one: he follows it with his whole head
         u=(p-5.25)/.625; a=6.283*u; return pose(draw_,lean=14+5*math.cos(a),head=20+5*math.cos(a),hx=6+4*math.cos(a)),'mad',None,.58
@@ -69,10 +69,10 @@ def circle_act(p,c=None):
     if p<11.5:
         u=smooth(prog(p,7.35,8.)); C,Q=math.cos(c),math.sin(c); return pose(push,lean=push['lean']+u*15*C,hx=push['hx']+u*9*C,hy=push['hy']+u*(8+6*Q),head=push['head']+u*(12+16*Q),hR=(-126+u*(8-8*C),-262+u*(24+50*Q)),c1=push['c1']+u*14*Q,c2=push['c2']+u*16*Q,sk=push['sk']+u*9*C),'mad',None,.60
     if p<12.: return mix(push,pose(swell,lean=-6,hy=14,head=2),.5+.5*prog(p,11.5,11.875)),'mad',None,.60
-    if p<12.25: return swell,'mad',None,.60                             # it is closed: he swells with pride, until we are near him
-    if p<12.5: return mix(swell,press,.5),'mad',None,.60
-    if p<12.75: return press,'mad',None,.60                             # both hands on the Compass
-    d=1. if p<12.875 else 2.; return wob(p,pose(press,lean=press['lean']+5*d,hy=press['hy']+9*d,crest=30),.5),'mad',None,.60          # he leans his whole weight on it, twice, and it goes in
+    if p<12.5: return swell,'mad',None,.60                             # it is closed: he swells with pride, until we are near him
+    if p<12.625: return mix(swell,press,.5),'mad',None,.60
+    if p<12.875: return press,'mad',None,.60                             # both hands on the Compass
+    d=1. if p<13.125 else 2.; return wob(p,pose(press,lean=press['lean']+5*d,hy=press['hy']+9*d,crest=30),.5),'mad',None,.60          # he leans his whole weight on it, twice, and it goes in
 def mix(a,b,u): return {k:(tuple(np.array(a[k],float)*(1-u)+np.array(b[k],float)*u) if isinstance(a[k],tuple) else a[k] if k in('eL','eR') else a[k]*(1-u)+b[k]*u) for k in a if k in b}
 def wob(p,q,a):
     """he trembles: whole body, never the feet"""

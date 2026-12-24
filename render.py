@@ -12,11 +12,14 @@ o=a.parse_args()
 from kit.gpuq import gpu_slot
 _dn=f'scenes/{o.sid}/DIRECTOR.md'
 if os.path.exists(_dn): print(f'--- note from the director, {_dn} ---\n'+open(_dn,encoding='utf-8').read().strip()+'\n---')
+if os.path.exists(_dn) and time.time()-os.path.getmtime(_dn)<5400:
+    import atexit                       # said last, so nobody misses it who looks only at the end of the output
+    atexit.register(lambda: print(f"\n!! THE BRIEF HAS CHANGED at {time.strftime('%H:%M',time.localtime(os.path.getmtime(_dn)))}: read the LAST SECTION of {_dn} before your next step. It outranks the viewers' reports and what you were told at the start.",flush=True))
 import numpy as np
 from PIL import Image,ImageDraw
 path=o.scene or f'scenes/{o.sid}/scene.py'; compile(open(path,encoding='utf-8').read(),path,'exec')     # a typing error shows now, not after the wait
 import re as _re
-_cap=_re.findall(r'longest length ([\d.]+) s',open(_dn,encoding='utf-8').read()) if os.path.exists(_dn) and not o.scene else []; CAP=float(_cap[-1])+.5 if _cap and o.final and not o.t1 and not o.tag else None
+_cap=_re.findall(r'(?i)longest length ([\d.]+) s',open(_dn,encoding='utf-8').read()) if os.path.exists(_dn) and not o.scene else []; CAP=float(_cap[-1])+.5 if _cap and o.final and not o.t1 and not o.tag else None
 def too_long(d):
     """a final longer than the director allows is refused, best before the wait in line"""
     if CAP and d>CAP: raise SystemExit(f'REFUSED: {o.sid} is {d:g} s, the longest length in {_dn} is {CAP-.5:g} s. Clear is not slow (docs/ACTING.md, rule 11): shorten what lies between the important faces, then render again. Nothing was rendered.')

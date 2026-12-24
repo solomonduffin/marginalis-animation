@@ -14,3 +14,6 @@
 The mirrored robe-king without a face is gone. The mirror frame, the hall, the room are good: keep them.
 
 **Director, 13:40: longest length 27 s.** Clear is not slow (docs/ACTING.md, rule 11). It is 32 s now. The mirror is right: king first, then the old Fool: keep its times. Take the seconds out of the parade, the walk to the daisy and the camera moves.
+
+## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
+Three strangers watched all 24 scenes in one go. Do not touch the timing of the mirror. Only: his HAND must lead the Compass round, all the way.

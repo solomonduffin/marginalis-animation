@@ -26,3 +26,5 @@ Leave out the boatman in the orange hood with ears: he would be taken for our Fo
 **What shines:** the water.
 
 **Director, 13:40: longest length 7.5 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:46: good, keep the first frame exactly as it is** (s01 is rendered to dive into it). Longest length 8.5 s.

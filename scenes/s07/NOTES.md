@@ -1,3 +1,53 @@
+# VERSION 4 (24 Dec, round 2 of repairs after the stranger). 22.0 s, 528 frames. This part holds over everything below
+Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_grey, halo_saw, sky_c2); arms painted again with `bake_v2.py` (king3).
+
+**The story in one line:** a thing on a throne, one golden stare from first to last; his old friend nestles against him, he looks at her like at an object he has never seen; then the Compass flares, he turns to it, and the hand that still holds her out over the edge opens by itself.
+**His face: ONE, `blank` with the great golden rings, in every frame.** It does not change for her and does not change when she falls. No grin any more: the grin that closed at her and came back at the drop was read as spite.
+
+## What happens when, and what is heard
+| s | on screen | sound |
+|---|---|---|
+| 0.0 | the gold line of s06, x=0, rest black (first frame unchanged) | |
+| 0.25 to 0.5 | HIS HAND comes in, red sleeve, ermine | cloth |
+| 0.5 | the point of the Compass is set on the line, stands to 0.75 | steel point |
+| 0.75 to 2.375 | the point runs up the line; the light opens; the stones jump out under it, 0.9 to 3.1 | one rising scratch; stones clap into place, low to high |
+| 1.2 to 4.2 | three men carry stones **in at the door**: the first is swallowed by the dark at 2.75 to 3.0, the second at 3.9 | slow heavy steps, two a second |
+| 3.25 | the planks land like a lid; the rope has come down with them to three stones that wait on a board | heavy wood; the rope tightens |
+| 3.4 to 4.5 | we leave the ground, the stones with us | |
+| 4.0 to 6.5 | the treadwheel hoists the stones past us. Camera stands 4.5 to 5.625 | creak of the wheel, steps, rope |
+| 5.9 | the hem of the red robe | |
+| 6.75 to 8.25 | two trumpeters, one long blast | trumpets, TWO |
+| 7.5 to 8.3 | nothing but the robe | |
+| 8.3 to 9.2 | up through the gold cloud; he appears | soft wind |
+| 9.5 to 10.75 | THE THRONE, wide and still; the halo is a saw blade and turns | ratchet of the saw, low, from 9.0 as long as we are at the throne |
+| 9.75 to 10.125 | the three on the left bow together, once, and stay bowed | cloth, three together |
+| 10.75 to 11.375 | nearer: his face and hers. From here the camera stands still until 17.75 | |
+| 11.375 | she stretches up to him: look at me. Held | small bells, a question |
+| 12.125 to 12.625 | his head turns to her in five poses. The same face. Held | cloth, a tassel |
+| 12.75 to 13.125 | his open hand comes up from his lap behind the stick; 13.25 the fist closes | hand on wood |
+| 13.375 to 13.75 | he lifts her | bells, happy |
+| 13.875 to 14.125 | **she lays her cheek against his**, eyes shut, laughing. Held 1 s. He does not move | bells, warm, soft |
+| 15.125 to 15.375 | he moves her off, upright before his face; she opens her eyes, still laughing | cloth |
+| 15.5 to 15.875 | **his head tilts slowly to one side**, 15.875 to 16.25 the cock's head falls over the crown after it. He stares | slow creak; one bell |
+| 16.25 | **HER SMILE FALLS**, ears down. Held | the bells stop. Only the ratchet |
+| 17.125 | **the Compass flares** | a thin steel note, swelling |
+| 17.25 to 17.75 | his head turns to it and stays there | tassel |
+| 17.75 to 18.25 | his other arm drifts out, she hangs beyond the edge of the dais over the dark; the camera draws back | cloth |
+| 18.625, 18.75 | the hand opens, she drops. He looks at the Compass | almost nothing |
+| 18.75 | she screams | one bell, a thin scream falling |
+| 19.0 to 22.0 | the fall: cloud 19.6, trumpeters 20.1, wheel 20.7, yard 21.0 | wind, growing; trumpets 20.1, wheel 20.7 |
+| 21.2 to 21.8 | the ground of the yard ends in a torn vellum edge; stones in the earth; she is under the ground | 21.25 a tearing thud, then the wind swallows all |
+| 21.9583 | last frame: the contract with s08, unchanged (rot -126, 300 tall, centre, streaks y=400 moving 1760 a second) | no cut in the sound |
+
+## Changed against version 3, and why
+- One face; the Compass, not a grin, is the reason: flare, turn, and only then the arm and the hand.
+- She rests larger and nearer beside him (680) and is 920 in his hand (was 640 to 1150): no swelling. The two faces share one still frame for 6.4 s.
+- The tilt goes towards her, like a bird that looks at a thing; the cock's head falls over the crown where one can see it.
+- The dais ends just behind her (`PX`), nobody stands on the right any more: she hangs over nothing.
+- The open hand lies BEHIND the stick (it is drawn in `top`, so it is blurred with him) and she drops straight away from it. The single pointing finger is out.
+- Out: the man in the basket, the grey ring, the bucket, the two courtiers on the right, the red spikes behind the clouds (`sky_c2.jpg`).
+- The smear of the fall has a soft kernel: no double outlines. She gets smaller all the way down, not in the last half second.
+
 # VERSION 3 (24 Dec, 13:30, round 1 of repairs after the stranger). 28.0 s, 672 frames. This part holds over everything below
 Before: out/versions/s07_c1r1/ (21.5 s). New art: `bake_c1.py` (wheel_rim, marotte_c1, king3/arm_long, hedge_c1). `python tools/acting.py s07`: PASS.
 

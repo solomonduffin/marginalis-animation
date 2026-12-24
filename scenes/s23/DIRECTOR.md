@@ -23,3 +23,5 @@ Birds: cut the pigeons of this picture and give them two or three wing positions
 **What shines:** the straw and the wings.
 
 **Director, 13:40: longest length 7 s.** Clear is not slow (docs/ACTING.md, rule 11).
+
+**Director, 14:46:** longest length 8.5 s.
