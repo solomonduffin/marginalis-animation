@@ -225,3 +225,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **09:54** 09:55 film with all locked scenes built 09:53 (watch6.mp4), three fresh critics watching; credits refreshed; last mix under way.
 
 **09:56** 09:56 last mix (09:54) in the film: numbers in docs/SOUND.md, ten moments for a human ear in docs/SOUND.md.
+
+**10:01** 10:02 three fresh critics on the finished film (docs/watch_0957.md): story retold in full without help, 'I would release it', no point worth holding it back. Safe copy out/film/old/film_0956.mp4. One last round for the heart of the story: the wall child comes back and the stitches become a seam (s18, s19), the grey child held longer (s04), the giant's thumb (s14), the wish before the fold (s15), the siege (s11). In line by 10:32.
