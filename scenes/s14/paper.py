@@ -4,7 +4,7 @@ from kit.motion import dangle
 import numpy as np, math
 from vmoves import *
 from vmoves import _own
-from clock import tau,CUT0,CUT1
+from clock import tau,creep,CUT0,CUT1
 C='assets/cut/cast/'; GY=462.                                       # the ground line in paper units
 TX=-196.; TH=352.; TS=TH/2148; AX=490/1134; TUFT=9.4                          # the tower of scene 09: place of its foot, height, scale, where the middle of its shaft is
 def tpt(x,rot,px,py):
@@ -39,7 +39,9 @@ def psetup(S):
 def pcam(t):
     """zoom and centre of the paper layer, following the push-in"""
     rt=t; t=tau(t)
-    z=ks(t,[(8.7,1.),(11.,1.5),(14.9,1.5),(17.,1.)]); k=(z-1)/.5; return z,60*k,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
+    lean=ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)]); k=1-(1-.6*creep(rt))*(1-lean); z=1+.5*k; cx=60*k
+    if rt<CUT1: X=TX+32.; cx=X-(X+((X-60)*1.5-X)*lean)/z          # the tower keeps its place in the picture and only grows
+    return z,cx,(GY-430/1.5)*k-(1-sm(t,1.9,4.6))*560-sm(rt,17.6,20.2)*640
 def push(t):
     """the tower: shift and lean (degrees). It stands a little crooked; it is moved slightly to the left."""
     t=tau(t)

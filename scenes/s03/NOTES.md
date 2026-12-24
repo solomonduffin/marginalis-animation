@@ -18,25 +18,29 @@
 
 ## Decisions
 - IN is the very trunk that ended s02. It slides on out of frame and more trunks part behind it.
-- GRANDMOTHER'S FOOTSTEPS (round 3, 2.25 to 5.0): the camera is near (he is about half the frame high) and pale mist stands behind him. 2.25 the owl hoots, he stops dead on one leg, the other up behind him, clear of the stick. 3.00 he looks round: on that very pose every eye in the wood is shut (8 poses). 4.00 he turns back, relieved: on that very pose every eye is open and on him (8 poses). Only the Marotte sees them. The three pose numbers are HOOT, LOOK, AWAY at the top of the Fool's part in scene.py.
+- GRANDMOTHER'S FOOTSTEPS (round 5, 2.25 to 5.0): the camera is near (he is about half the frame high) and pale mist stands behind him. First the cause, then the effect, two poses apart, both ways. 2.25 the owl hoots, he stops dead on one leg. 2.50 the cock looks round. 2.625 HE TURNS ROUND: the whole paper figure turns over on his toe (one pose edge on), from 2.75 he faces left with his hand out, his own eyes screwed up. 3.00 he dares to look: on that pose every eye in the wood is shut (10 poses). 3.875 HE TURNS BACK (one pose edge on), from 4.00 he faces right, relieved. 4.25 every eye is open and on him (6 poses, and they stay open). Only the Marotte sees them. The pose numbers are HOOT, TURN, LOOK, BACK, AWAY at the top of the Fool's part in scene.py; turned(n) says which way he faces.
 - The fox creeps right behind him, sleeps when he looks, stares when he does not, and backs away from the light (5.9 to 6.7). Most of the eyes slip away too, so the Marotte has the stage for its two noes.
 - Places in EYES, LAMPS and the fox are given as screen points during the trick; at() turns them into stage units.
 - The snail from s02 follows him along the path, at its own speed.
-- The cock's head looks forward while he creeps and snaps backward at 2.50, half a second before he turns.
+- The cock's head looks forward while he creeps and snaps backward at 2.50, one pose before he turns.
 - The camera flies the last 2.4 s with real motion blur (20 samples a frame). The stag stands still, blinks once (8.88) and watches us pass.
 - The glint opens as painters drew holy light: fine gold rays, one straight, one waved, behind the trunks. They are strongest at 5.08 and fade to a whisper.
 - The Marotte says no by really turning its head (mirror image on each pose), not by wobbling.
 
-- Round 4 (23:40 to 00:15): the eyes are drawn with a wobbling pen and streaky paint instead of clean vector shapes; the fox and the berries are muted so that the Fool stays the strongest colour; he gets a little more light during the trick (lift in fool()); a bush closes the hole under the stag's chin; the owl appears only from 1.125, because at 1.0 its head sat on the Fool's shoulders.
+- Round 4 (23:40 to 00:15): the eyes are drawn with a wobbling pen and streaky paint instead of clean vector shapes; the fox and the berries are muted so that the Fool stays the strongest colour; a bush closes the hole under the stag's chin; the owl appears only from 1.125, because at 1.0 its head sat on the Fool's shoulders.
+- Round 5 (00:20 to 00:50), contrast on the Fool alone: `so` in the LIT shader (driven by `lift` in fool()): thin ink round the whole cut-out, blue cloth without the white holes, darks darker, lights in their own warm colour instead of the green of the wood, and a soft shadow of his own on the mist (BACKSH). Full strength until 4.85, a little less than half after the glint. Mist and wood are unchanged.
+- Round 5, brass pins: two extra parts on his shoulder joints (pins() in scene.py, picture p_pin.png made by bake_r5.py out of the pin on his own sleeve), about 1.7 times the size of the pin in the shared rig and polished. The shared rig is untouched, so the pins are larger in this scene only.
 - In the flight all sub-frames of one picture share one pose (tt in fool()); before, the tassels showed five times.
 - IN and OUT measured against the neighbours: first frame against out/handover/s02_last.png, last frame against the first frame of s04 (glint 36 px wide at half height in both, centre (0,-40)).
 
-## Sound cues (seconds from the start of the scene). Changed in round 3 up to 5.0; the rest is as before, plus the fox
+## Sound cues (seconds from the start of the scene). Changed in round 5 between 2.5 and 5.0 (the eyes now open at 4.25, not 4.0); the rest is as before
 - 0.0-0.9 the big trunk slides off (wood, air); 0.3-1.7 trunks part (low creaks); insects and a held low note from 1.0
 - creeping steps, soft leaves: 0.5 1.0 1.5 2.0 (seen from about 1.1). The fox pads after him: 1.625 1.875 2.125, lighter
-- 2.25 one owl hoot, he gasps and stops dead. 2.50 cock's head clicks round. 2.50-3.0 nothing but the insects
-- 3.00 he looks back: everything goes silent, one tiny click of all eyes shutting at once. SILENCE to 4.0 (at most a small false snore of the fox at 3.4)
-- 4.00 all eyes open: the same click, a little brighter, and the insects start again. 4.375, 4.625 two pads of the fox. 4.75 his foot is set down, very soft
+- 2.25 one owl hoot, he gasps and stops dead. 2.50 cock's head clicks round
+- 2.625 he turns round on his toe: a quick swish of stiff paper with small bells, down by 2.75. 2.75-3.0 nothing, he holds his breath
+- 3.00 everything goes silent, one tiny click of all eyes shutting at once. SILENCE to 3.875 (at most a small false snore of the fox at 3.4)
+- 3.875 he turns back: the same paper swish, softer. 4.00 a small breath of relief
+- 4.25 all eyes open: the same click, a little brighter, and the insects start again. 4.625, 4.875 two pads of the fox. 4.875 his foot is set down, very soft
 - 5.00 the glint: one soft bell, light comes up. 5.0-5.4 his gasp. 5.875-6.7 the fox pads backwards, quick and light; eyes click shut one by one
 - 6.00 the Marotte turns to him. First no 6.25-6.75 (4 small shakes, small bells). Second no 7.13-7.63 (4 larger shakes)
 - 7.88 he leans back; 8.13 he goes: steps 8.4 8.9
@@ -44,12 +48,12 @@
 
 ## Weak spots
 - The fox walks on two poses only (LEGS and stride() in bake_r4.py); a plant in front hides half of it.
-- His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the head turn and the eyes of the wood.
+- His face is about 70 px high during the trick: it reads, but it is not a close-up. The joke is carried by the turn of the whole figure and the eyes of the wood.
 - Bushes and tussocks come from four cuts and repeat if one looks for it. The left end of the meadow is a mirror image for the first two seconds.
 - The painted ground under the drawn grass is still David's panel enlarged about 1.4 times.
 
 ## Commands
-`python scenes/s03/bake.py [names]`, `python scenes/s03/bake_r4.py [fox grass stump ivy lamp]`, `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)
+`python scenes/s03/bake.py [names]`, `python scenes/s03/bake_r4.py [fox grass stump ivy lamp]`, `python scenes/s03/bake_r5.py` (pin), `python scenes/s03/dry.py`, `python render.py s03 --final` (about 0.13 s a frame)
 
 ## State (00:16)
 - Final rendered 00:10, 252 frames, 10.5 s. First frame against the last frame of s02 (video of 00:09): same picture, only the film grain differs. Last frame against the first frame of s04 (video of 00:10): glint 36 px wide at half height in both, centres within 0.2 px.

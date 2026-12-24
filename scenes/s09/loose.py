@@ -9,7 +9,7 @@ class Loose:
         s.V=V; s.C=np.array(C,float); g=np.random.default_rng(seed); s.n=len(V.arr); s.h=g.random((s.n,6)); s.R=R; s.ip=V.ip
         s.T=s.when(V.ip)+.95*s.h[:,0]**1.6+np.where(V.il==1,.0,.12); s.dur=1.25+.55*s.h[:,1]; s.t0=t0; s.vis=V.arr.copy(); s.kill=None
     def when(s,p):
-        d=p-s.C; r=np.hypot(d[...,0],d[...,1]); f=np.arctan2(-d[...,0],d[...,1])%(2*np.pi); up=np.abs(f-np.pi)/np.pi; return np.clip((r-s.R)/620,-.3,1.4)*1.0+1.15*up
+        d=p-s.C; r=np.hypot(d[...,0],d[...,1]); f=np.arctan2(-d[...,0],d[...,1])%(2*np.pi); up=np.abs(f-np.pi)/np.pi; w=(d[...,1]>0)&(np.abs(d[...,0])<216+.20*r); return np.clip((r-s.R)/620,-.3,1.4)*1.0+1.15*up+99.*w          # the strip that carries the tower keeps its ivy
     def split(s,t):
         """(what still lies on the page, what is in the air)"""
         V=s.V; u=(t-s.t0-s.T)/s.dur; L=copy.copy(V); L.arr=V.arr[u<=0]; L.ig=V.ig[u<=0]; L.ip=V.ip[u<=0]; L.il=V.il[u<=0]; rs=[]; fl=[]
@@ -20,7 +20,8 @@ class Loose:
             if len(k)>2 and not (len(q)<16 and q.max()>.10): rs.append(dict(r,p=r['p'][k],g=r['g'][k],w=r['w'][k]))
             if len(q)<16 and q.max()>.10: continue
             m=np.where(q>-.02)[0]
-            if len(m)>1 and q.min()<1: fl.append((r,m,q[m]))
+            for m in np.split(m,np.where(np.diff(m)>1)[0]+1):
+                if len(m)>1 and q[m].min()<1: fl.append((r,m,q[m]))
         L.rib=rs; return L,fl,u
     def fly(s,S,t,fl,u,dark=0.,glint=.5):
         V=s.V; C=s.C; byt={}

@@ -51,7 +51,8 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 
 ## Frames
 - First frame: the same picture as out/handover/s02_first.png, pixel for pixel (still at 0.0). Not exported again.
-- Last frame: changed a little and exported again to out/handover/s02_last.png. The camera now comes to rest a hair earlier, so the trunk lies exactly on the first frame of scene 03 (scale 1.000, shift 0.0 px against out/scenes/s03.mp4; before: scale 1.003, 6 px in the video).
+- Last frame: exported again to out/handover/s02_last.png (still at 18.9583). Nearly the same picture as before; in the finished video the trunk lies on the first frame of out/scenes/s03.mp4 (24 Dec, 00:10) with a shift under 0.02 px.
+- Video of round 5: out/scenes/s02.mp4, 456 frames, 19.000 s. Its first frame lies on the last frame of out/scenes/s01.mp4 (24 Dec, 00:15) with a shift under 0.01 px.
 
 ## Decisions in round 3
 - assets/cut/s02/cast3 holds s02's own copies of poet, painter and the two builders: thinner and darker cut edge, poet in old rose, carrier in sage green, so the painter is the one blue figure until the Fool comes. The shared cast is untouched, so scene 06 still shows them in blue. To match, load these folders instead of the cast rigs (same parts, same poses).
@@ -67,8 +68,3 @@ bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_b
 - The painter enters through the right edge of the frame between 2.3 and 2.8 s, because the camera runs with the dog.
 - The camera runs fast from 7.4 to 8.6 s, because it follows the dog, and in the last half second, through the wood.
 - The leap over the snail is long for one bound; he walks back past the snail behind its shell.
-
-## State at the pause (24 Dec, 00:11)
-- Done: round 5 is in the code and in out/scenes/s02.mp4 (rendered 00:09, 456 frames, 19.000 s).
-- Half done: first and last frame of that video not yet compared with s01, s03 and out/handover; out/handover/s02_last.png not yet exported again.
-- Next: that comparison, a look at a contact sheet of the video, then the hand-over still at 18.9583.

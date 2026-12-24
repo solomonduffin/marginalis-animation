@@ -6,7 +6,7 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - `getty_starnina_musical_angels` (heavenhell, CC0): seven heads, all hands, the dotted gold cloth, the green and red robes (gilded), the feathered wings, one halo rim, and every star in the sky (the star on the Virgin's shoulder).
 - `montepulciano_angel_musicians` (heavenhell, CC0): three heads, one halo with rays, one robe (gilded).
 - `getty_michael_devil` (heavenhell, CC0): the long yellow wing with the blue star border.
-- The Fool and the Compass: `assets/cut/fool/motley`, with new forearms and hands (round 2, `build/arms.py`, rig in `assets/cut/s13/fool13`) by the same card painter: sleeve and gold cuff of `cloisters_knave_tethers`, open hand of `cloisters_king_nooses` (both CC0).
+- The Fool and the Compass: `assets/cut/fool/motley`, with new forearms and hands (`build/arms.py`, rig in `assets/cut/s13/fool13`) by the same card painter: sleeve and gold cuff of `cloisters_knave_tethers`, open hand of `cloisters_king_nooses` (both CC0).
 - The sky is computed: about 28,000 brush strokes that ride one steady flow. It replaces `heaven.glsl` in this scene; the director's palette and the idea of currents are kept.
 
 ## Decisions
@@ -67,9 +67,10 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
 - Close to the lens (11-19 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
 - `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
+- The angels' arms are still tubes with a round overlap at the elbow, and five heads serve three rings; at the edges of the frame at 20.5-22 s neighbours can match.
+- While he hangs from the Compass (15.5-18) his left arm comes from behind his neck, so his left shoulder is bare: the paper arm is too short to reach over his head from its own pin.
+- From 14.6 to 15.25 one leg of the Compass runs close past his cheek.
 
 ## The two joins (checked)
 - IN: s12 draws its last frame with this scene's own stars (`assets/plates/s12/stars.npz`, taken from the sky cache). Compared at 20:49's s12 preview: every star in the same place, same blue. So do not change the star block (seed 55) or the flow (seed 3) in `sky.py` without rebuilding s12's plate.
-- OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (still of 20:18; checked again against s14's final of 20:54). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.
-- The angels' arms are still tubes with a round overlap at the elbow, and five heads serve three rings; at the edges of the frame at 20.5-22 s neighbours can match.
-- At 14.375 (one pose) his fist passes close to his own cheek while the Compass swings down.
+- OUT: disc centred at (0,0), radius 300, five flat bands with the radii and colours of the sun in s14's first frame (checked again against s14's final of 24 Dec 00:13: every band within a few levels). If s14 changes its sun, change the band colours in `SUN` in `scene.py`.

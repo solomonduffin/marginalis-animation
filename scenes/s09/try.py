@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 import scene as m
 o,c,ss=sys.argv[1],int(sys.argv[2]),float(sys.argv[3]); ts=[float(x) for x in sys.argv[4:]]; F=[]
-with gpu_slot('s09 try'):
+with gpu_slot('s09_try frames'):
     from kit.engine import Stage
     a=time.time(); S=Stage(ss=ss); m.setup(S); print('setup',round(time.time()-a,1)); a=time.time()
     for t in ts:

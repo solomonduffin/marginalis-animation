@@ -6,12 +6,12 @@
 | Time | Shot |
 |---|---|
 | 0 to 1.5 | s11's last picture is rolled up from the right to the left |
-| 1.5 to 5 | close: the night parade. Three far ones cross the sun as dark shapes, one with a rake passes near the lens (1.2 to 2.9), the oni stops, looks at us, blinks, grins (2.75 to 3.9), a green one runs by near the lens (4 to 6.2) |
+| 1.5 to 5 | close: the night parade. Three far ones cross the sun as dark shapes, one with a rake passes low in front, below the sun (1.4 to 3.1), the oni stops, looks at us, blinks, grins (2.75 to 3.9), a green one runs by near the lens (4 to 6.2) |
 | 5 to 8.3 | one long move back; the lords jump down from their folded book; Persian rocks, Ethiopian arch, our own meadow slide in |
 | 8.3 to 10.25 | the full page; everybody has come |
 | 10.25 to 11.875 | close to the Fool (45 percent of the frame high): proud, winds up, lifts the Compass, draws a small ring. Lower left the frog-faced lady looks at him (10.5) and smiles (11.0) |
 | 11.875 to 13.5 | wide: the ring runs outwards; blank paper behind it (12.0 to 13.0); half a second of nothing |
-| 13.5 to 15.25 | the same close shot, blank backs: pleased, looks left, looks right, calls with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (14.8) and he does not see it |
+| 13.5 to 15.25 | the same close shot, blank backs: still pleased (13.5); he bends to the blank lady who had smiled at him, and the smile goes (13.75 to 14.0); calls her with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (14.8) and he does not see it |
 | 15.25 to 18.375 | wide: the Form rises out of the blue, veiled at first. He turns round to it at 16.25, last of all. 17.5 to 18.375 nothing moves but the gold |
 | 18.375 to 20.0 | close, the starry breast behind him: robe slides off (18.625 to 19.25), he looks down at himself, then up, hand on his heart (19.25 to 20.0) |
 | 20.0 to 21.875 | wide: the arms open (seen from 20.1 to 21.4), then still |
@@ -25,7 +25,7 @@
 ## Sound cues (second: what is heard)
 - 0.12 to 1.5: a long paper roll, right to left; lowest hiss at 0.8
 - 1.5 to 10.25: procession, a small drum on the oni's step (every 0.5; he is silent from 2.5 to 3.9), shuffles; one more people, one more instrument
-- 1.3 to 2.9: heavy near steps of the one with the rake, right to left
+- 1.4 to 3.1: near steps of the one with the rake, right to left
 - 3.25: a small grin, a click of teeth
 - 3.9 to 6.2: light running feet near the lens, right to left
 - 4.75: the folded book slaps on (out of the picture, soft); leaves open 4.9 to 7.4, one clack about every 0.6
@@ -36,7 +36,7 @@
 - **10.25: everybody stands; all the instruments hold one chord**
 - 10.875: breath in; 11.125 the Compass goes up, a thin ringing starts and draws a circle until 11.5
 - **11.5 to 13.0: the ring grows and runs outwards, the ringing opens; from 12.0 to 13.0 a wave of paper flaps from the middle to both sides, one instrument after another is gone**
-- **13.0 to 14.1: silence**
+- **13.0 to 14.1: silence** (13.75: only the cloth of his robe, as he bends down to look at her)
 - 14.125 to 14.5: his small call (one breath, no word); nobody answers
 - 14.8: very low breath begins; the blue ground rises until 17.3
 - 15.3: the crown comes up behind the tower; 15 to 17.4 the four tiers of faces unfold; the crowd bows, paper creak, from the middle outwards

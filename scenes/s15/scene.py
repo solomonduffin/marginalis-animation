@@ -47,7 +47,7 @@ def line(S,t):
     """as in scene 6: from the point of the Compass one thin gold line runs over the land. This time the land folds along it"""
     q=t-geo.TOUCH
     if q<-.02 or t>geo.TC+.9: return
-    CF=geo.camF(t); V=geo.paper(t); M=geo.body(geo.told(t)); n=min(max(q,0.)/.20,1.)*11.6; I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/1.0,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
+    CF=geo.camF(t); V=geo.paper(t); M=geo.body(geo.told(t)); n=min(max(q,0.)/.20,1.)*11.6; I=np.append(np.arange(0,n,.5),n); U=np.clip(geo.ridge(t)[:,geo.TJ]/.05,0,1) if t<geo.TC else np.ones(geo.NI); w=np.interp(I,np.arange(geo.NI),U)[:,None]; Z=np.array([geo.bil(V,float(i),float(geo.TJ)) for i in I]); x1=float(geo.X0[:,geo.TJ].mean()); T_=np.stack([geo.TP[0]+(x1-geo.TP[0])*np.minimum(I/6.,1.),np.interp(I,np.arange(geo.NI),geo.Y0[:,geo.TJ]),0*I],-1); o=T_*(1-w)+Z*w+[0,0,.03];      # ruled dead straight; where the paper rises the line becomes its edge
     P=geo.pxc(o,CF); P=P[P[:,2]>.5]
     if len(P)<2: P=np.repeat(P,2,0)
     al=1-ramp(t,geo.TC+.1,geo.TC+.8); tip=P[0]; K=viewscale=geo.viewc(CF)[4]

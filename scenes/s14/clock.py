@@ -7,6 +7,10 @@ _B=np.array([(14.5,13.22),(14.75,13.42),(15.45,14.15),(15.7,14.35),(16.2,14.85),
 def _slopes(K):
     x,y=K.T; h=np.diff(x); d=np.diff(y)/h; m=np.empty(len(x)); m[0],m[-1]=d[0],d[-1]; m[1:-1]=2/(1/d[:-1]+1/d[1:]); return m      # monotone cubic: no jump of speed at the keys
 _SA,_SB=_slopes(_A),_slopes(_B)
+def creep(t):
+    """the slow push towards his tower (seconds of the film): it starts while the view still draws back and never stops before the cut. 0..1"""
+    if t>=CUT1-1e-6: return 0.
+    x=max(0.,t-2.7); return min(1.,(x*x/2 if x<1. else x-.5)/4.3)
 def tau(t):
     K,m=(_A,_SA) if t<CUT1-1e-6 else (_B,_SB); x,y=K.T; i=int(np.clip(np.searchsorted(x,t)-1,0,len(x)-2)); h=x[i+1]-x[i]; u=(t-x[i])/h
     if u<0 or u>1: return float(y[i if u<0 else i+1]+(t-x[i if u<0 else i+1])*m[i if u<0 else i+1])

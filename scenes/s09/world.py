@@ -14,7 +14,7 @@ def ell(img,S,cx,cy,a,b,rot=0,n=40,shade=None,persp=.10,**k):
     S.mesh(img,P,uv=uv,shade=shade,**k)
 # ------------------------------------------------ the sky
 PLAN=[('p_half',-398,58,0),('p_sun',-598,78,1),('d_wheel',-816,92,2),('p_half2',398,56,3),('p_moon',598,78,4),('p_red',816,90,5)]
-def sky(S,t,q,ang,lit=1.,reveal=9e3,k=1.,dim=1.,dragon=1.):
+def sky(S,t,q,ang,lit=1.,reveal=9e3,k=1.,dim=1.,dragon=1.,ecl=0.):
     """q = centre; ang = dict of wheel angles; reveal = radius that is already lit (picture units)"""
     x,y=q; tn=(.98*dim,.86*dim,.68*dim)
     def d(img,r,px,rot,sh=.6,off=(10,16),bl=22,tint=tn,**f): S.sprite(img,x,y,w=2*r*(px+12)/px,rot=rot,shadow=sh,shadow_off=off,shadow_blur=bl,tint=tint,rim=.35,**f)
@@ -25,7 +25,7 @@ def sky(S,t,q,ang,lit=1.,reveal=9e3,k=1.,dim=1.,dragon=1.):
     d(S.w_d_band,506*k,2040,ang['band'],.75,tint=dk(.90))
     if dragon>0: S.sprite(S.w_dragon,x,y,h=880*k,rot=ang['dragon'],anchor=(.539,.497),shadow=.55,shadow_off=(9,14),shadow_blur=14,tint=dk(.92),rim=.3,opacity=dragon)
     d(S.w_d_black,303*k,1246,ang['black'],.8,tint=(1.02*dim,.94*dim,.80*dim),contrast=1.16,glint=.5)
-    d(S.w_d_face,97*k,400,ang['face'],.7,off=(4,7),bl=10,tint=(1.08*dim,.98*dim,.82*dim),glint=.35)
+    d(S.w_d_face,97*k,400,ang['face'],.7,off=(4,7),bl=10,tint=(1.08*dim*(1-.70*ecl),.98*dim*(1-.76*ecl),.82*dim*(1-.74*ecl)),glint=.35*(1-ecl),sat=1-.35*ecl)
 def planets(S,t,q,pang,dim=1.,k=1.):
     x,y=q
     for n,rr,r,i in PLAN:
@@ -41,12 +41,17 @@ def wall(S,cx,cy,Aw,Bw,h,v0,v1,front=True,dim=1.,tint=(1,1,1),n=48,**k):
 def tower(S,t,dy=0,dim=1.,part='back',frot=0.,shaft=True):
     x,y=CP; y+=dy; T=(1.0,.86,.66)
     if part=='back':
-        if shaft: S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.66*dim,.54*dim,.40*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
+        if shaft: S.sprite(S.w_shaft,x+4,y+128,w=430,anchor=(.5,.0),crop=(0,.0,.80,1),tint=(.84*dim,.70*dim,.52*dim),contrast=1.1,shadow=.7,shadow_off=(14,6),shadow_blur=30)
         wall(S,x,y+15,266,80,58,.45,.95,False,.34*dim,T); wall(S,x,y-6,268,78,62,0.,.30,False,.52*dim,T)          # dark masonry closes the gaps between the battlements
         ell(S.w_dark,S,x,y+6,277,94,0,n=12); wall(S,x,y+66,252,74,62,.45,.95,True,.42*dim,T)
         ell(S.w_d_floor,S,x,y,252,74,frot,tint=(.98*dim,.86*dim,.72*dim))
     else:
-        wall(S,x,y+172,284,86,212,0.,1.,True,.92*dim,T)
+        corbel(S,x,y,dim,T); wall(S,x,y+172,284,86,212,0.,1.,True,.92*dim,T)
+def corbel(S,cx,cy,dim,T,n=58):
+    """the stone collar that carries the drum, and the shadow the drum throws on the shaft"""
+    q=np.linspace(-1,1,n); x=.42*q+.58*np.sin(q*math.pi/2); e=np.sqrt(np.clip(1-(x*.97)**2,0,1)); u=np.linspace(0,1,n)
+    for i,o in enumerate((.50,.34,.22,.14)): S.mesh(S.w_dark,np.stack([np.stack([cx+x*212,cy+150+e*60],-1),np.stack([cx+x*212,cy+226+i*26+e*62],-1)],0),uv=np.full((2,n,2),.5),opacity=o*.62)
+    P=np.stack([np.stack([cx+x*a,cy+yy+e*b],-1) for a,b,yy in((270,80,166),(262,78,196),(238,70,214),(219,64,240))],0); uv=np.stack([np.stack([(u*3.)%1.*0+u,np.full(n,v)],-1) for v in(.56,.68,.80,.93)],0); teeth=.72+.28*np.sign(np.sin(q*math.pi*11)); sh=(.50+.40*np.sqrt(np.clip(1-(q+.25)**2/1.7,0,1)))*dim; S.mesh(S.w_crown,P,uv=uv,shade=np.stack([sh*.34,sh*.50*teeth,sh*.66*teeth,sh*.74],0),tint=T)
 def contact(S,x,y,w,h,a): S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-w/2,-h/2,w,h),skia.Paint(Color4f=skia.Color4f(.05,.02,.03,1),AntiAlias=True,ImageFilter=skia.ImageFilters.Blur(h*.35,h*.35))),key=('ct',w,h),w=int(w*2),h=int(h*4),x=x,y=y,opacity=a)
 # ------------------------------------------------ the Fool
 def fool(S,t,x,y,h=340,pose=None,face='power',flip=True,wind=1.,dim=(1,1,1),seed=2,swap=None,rot=0,squash=1.,eyes=.9,show=('robe','crown'),cape=True,wdir=-1,**k):
@@ -57,17 +62,18 @@ def fool(S,t,x,y,h=340,pose=None,face='power',flip=True,wind=1.,dim=(1,1,1),seed
     return S.fool.draw(x,y,h,t=t,pose=add(dangle(t,1.+1.2*wind,1.5),pose or {}),face=face,flip=flip,show=show,seed=seed,swap=swap,rot=rot,squash=squash,shadow=.5,shadow_off=(5,8),shadow_blur=9,rim=.35,tint=dim,parts_fx=dict(robe=dict(wave=(26*w,760,-p*12,1),wave_pin='top'),eyes=dict(emit=eyes),crown=dict(glint=.5)),**k)
 # ------------------------------------------------ the compass
 CS=.112; HA=math.atan2(-2523,855)                                   # leg A: from its point up to the hinge
-def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=0.,shadow=.45):
+def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=0.,shadow=.45,part='AB'):
     """point: where leg A stands. pen: (x,y) that leg B reaches for (a rod slides out as far as needed). open_: angle between the legs if there is no pen."""
     s=CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s; hx,hy=point[0]+L*math.cos(HA+r),point[1]-lift+L*math.sin(HA+r); f=dict(gild=.35,glint=gl,shadow=shadow,shadow_off=(5+lift*.3,8+lift*.6),shadow_blur=7+lift*.1,z=z)
     aB=math.atan2(2502,862)                                         # rest direction of leg B
     if pen is not None: ab=math.atan2(pen[1]-hy,pen[0]-hx); D=math.hypot(pen[0]-hx,pen[1]-hy)
     else: ab=HA+r+math.pi-math.radians(open_ if open_ is not None else 37); D=0
     LB=math.hypot(2502,862)*s*.965
-    if D>LB*1.02:
+    if D>LB*1.02 and 'B' in part:
         c,q=math.cos(ab),math.sin(ab); w=5.2*max(sc,1.); rod(S,(hx+c*LB*.80,hy+q*LB*.80),(hx+c*(D-LB*.1),hy+q*(D-LB*.1)),w,shadow)
         S.sprite(S.c_B,pen[0],pen[1],scale=s,rot=math.degrees(ab-aB),anchor=(940/955,2448/2460),crop=(0,.78,1,1),**f)
-    S.sprite(S.c_B,hx,hy,scale=s*(1. if D==0 or D>LB else D/LB),rot=math.degrees(ab-aB),anchor=(78/955,-52/2460),**f)
+    if 'B' in part: S.sprite(S.c_B,hx,hy,scale=s*(1. if D==0 or D>LB else D/LB),rot=math.degrees(ab-aB),anchor=(78/955,-52/2460),**f)
+    if 'A' not in part: return hx,hy
     S.sprite(S.c_A,point[0],point[1]-lift,scale=s,rot=lean,anchor=(16/2058,2575/2583),**f)
     S.sprite(S.c_J,hx,hy,scale=s,rot=lean+math.degrees(ab)*.3,anchor=(.512,.471),**f); return hx,hy
 def rod(S,a,b,w,shadow=.4):
@@ -81,7 +87,7 @@ def rod(S,a,b,w,shadow=.4):
     # soft shadow then the rod itself, as meshes so that it can be longer than the screen
     P=np.stack([np.stack([a-n*w*1.9,b-n*w*1.9]),np.stack([a+n*w*1.9,b+n*w*1.9])])+np.array([5,9.])
     S.mesh(S.rodsh,P,opacity=shadow); 
-    P=np.stack([np.stack([a+(b-a)*i/m-n*w*1.05 for i in range(m+1)]),np.stack([a+(b-a)*i/m+n*w*1.05 for i in range(m+1)])]); uv=np.stack([np.stack([[float(i%2),0.] for i in range(m+1)]),np.stack([[float(i%2),1.] for i in range(m+1)])]); S.mesh(S.rodt,P,uv=uv)
+    wi=[w*1.05*(1.9-.95*min(1.,i/m*1.5)) for i in range(m+1)]; P=np.stack([np.stack([a+(b-a)*i/m-n*wi[i] for i in range(m+1)]),np.stack([a+(b-a)*i/m+n*wi[i] for i in range(m+1)])]); uv=np.stack([np.stack([[float(i%2),0.] for i in range(m+1)]),np.stack([[float(i%2),1.] for i in range(m+1)])]); S.mesh(S.rodt,P,uv=uv)
 def rodtex(S):
     y_,x_=np.mgrid[-1:1:128j,-1:1:128j]; k_=np.zeros((128,128,4),np.uint8); k_[...,:3]=(16,10,10); k_[...,3]=np.clip((1-np.hypot(x_,y_))*30,0,1)*255; S.w_dark=S.tex(k_,key='w_dark')
     im=np.zeros((32,512,4),np.uint8); y=np.linspace(-1,1,32); g=np.interp(y,[-1,-.55,-.2,.1,.5,1],[.25,.55,1.25,.95,.6,.2]); body=np.abs(y)<.5; col=np.array([222,165,58.])

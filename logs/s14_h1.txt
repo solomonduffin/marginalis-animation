@@ -1,2 +1,40 @@
 [queue] s14_h1 frames: waiting for gpu, 18 in line
 [queue] s14_h1 frames: waiting for gpu, 18 in line
+[queue] s14_h1 frames: waiting for gpu, 17 in line
+[queue] s14_h1 frames: waiting for gpu, 17 in line
+[queue] s14_h1 frames: waiting for gpu, 12 in line
+--- note from the director, scenes/s14/DIRECTOR.md ---
+NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
+1. STORY, MUST. This is the second open hand, and nobody can find the Fool: he is 12 pixels high. At about 11.5 to 14 s cut or push in to the tower top: the Fool a third of the frame high, crown and Compass; the giant fingertip and palm arrive and WAIT, an offer. He holds the tiny Compass against it to measure it. He shrinks back. A blink of the giant eyes above; the hand withdraws and, on its way, moves his tower slightly to the left (the joke).
+2. Take the time from the still wide shots: the first 1.5 s (something must already be moving on frame 1: crane arm, clouds), 4.5 to 7 s, and the return at 17 to 18.25 s. Total stays 21 s.
+3. The tower is the round printed one from s09 with a plain light or dark patch of cloud behind it.
+4. The pale ball at the end keeps rising slowly through the cut into s15; it must not park.
+5. If you can: the Marotte hops along the green strip among the little people, under one second.
+Everything else is magnificent. Do not touch the gods.
+TOOL FOR THIS (21:58): the Fool now has a real open hand, show=('openL',) or ('openR',), see the end of docs/cast/FOOL.md. Use it here for his free hand held up to the giant palm.
+THE TOWER (22:32) is ready as assets/cut/s09/tower.png, one transparent picture 1134x2148: floor centre at pixel (567,267), wheel floor about 1040 px wide, his feet go on the floor near (450,300); place it with S.sprite and let the bottom run out of frame or behind clouds. The file names in earlier notes were wrong.
+
+FROM THE DIRECTOR, 23:33, after watching your newest final.
+The finger that straightens the tower like a picture on a wall is wonderful and stays. The scene still needs the hand OFFERED to him (first MUST of the direction above): he must be big enough to be seen refusing it.
+
+FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
+1. The joke of the offered hand: he holds the Compass against one fingernail and it does not open wide enough. He tries again. The giant looks, sighs, straightens his tower and turns away. A humiliation he cannot answer.
+2. It looks like another artist's picture beside the painted scenes: paper grain and slight fading over the flat colours, contours a little thinner and dark brown instead of black, cut-paper edges and drop shadows on clouds and great heads. The little people on the green strip are blurred: sharp at their final size, or fewer.
+3. He and his tower twice as large in the wide shots, against one calm area, with the same cream edge as everywhere.
+
+FROM THE DIRECTOR, 00:15, after watching your newest final.
+The measured finger, the withdrawn hand, the straightened tower: story and joke both work now. The seconds from 2.5 to 7 are still one unchanged wide shot: a slow continuous push towards his tower, so that we know where to look.
+---
+setup 6.9s
+out/frames/s14_h1_5.00.png
+out/frames/s14_h1_11.30.png
+out/frames/s14_h1_12.30.png
+out/frames/s14_h1_12.70.png
+out/frames/s14_h1_12.90.png
+out/frames/s14_h1_13.10.png
+out/frames/s14_h1_13.30.png
+out/frames/s14_h1_13.60.png
+out/frames/s14_h1_13.90.png
+out/frames/s14_h1_14.30.png
+out/frames/s14_h1_15.20.png
+out/frames/s14_h1_18.60.png

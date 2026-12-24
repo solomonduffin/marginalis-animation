@@ -191,11 +191,12 @@ def marotte_hill(S,t,p):
     if i<2: S.mar.draw(x,y,375,t=15.95+t,pose=dict(root=(4,0,0),head=-7,earL=-6,earR=6,crest=12),face='sad',**FX); return      # scene 5's own last pose
     b=1.5*sin(p*2.1); lean=-10 if 45<=i<75 else -7 if i in(2,3,4,5) else 6 if i in(10,20,30,40) else 7; k=6 if i in(2,15,20,25,30,40,45) else 0
     S.mar.draw(x,y-k,375,t=t,pose=dict(root=(lean+b,0,0),head=-lean*.7+(6 if 49<=i<75 else 0),earL=-10+4*b-(14 if i in(2,3,15) else 0),earR=10-4*b+(14 if i in(2,3,15) else 0),crest=-14 if 49<=i<75 else 5*b),face=f,**FX)
-def cloth(S,r):
+def cloth(S,r,cap=False):
     """scene 5 was only a painted cloth: from the very first frame its bar is pulled up"""
     f=int(round(r*24)); k=f//3
-    if k>5: return
+    if k>5 or (cap and k): return
     d=0 if f==0 else (20,66,180,380,660,980)[k]; w=(1920,1920,1990,2000,2010,2010)[k]; rot=(0,0,-.7,.9,1.5,-1.)[k]; h=w*9/16; x0=-560; y0=-540-d-(h-1080)*.5
+    if cap: S.sprite(P6+'cloth_cap.png',x0,y0,w=w,anchor=(.5,0)); return      # the kneeling man's cap hides the tips of his shoes, as in scene 5
     S.sprite(P6+'cloth.png',x0,y0,w=w,anchor=(.5,0),rot=rot,shadow=.6 if f else 0,shadow_blur=30,shadow_off=(0,16)); a=math.radians(rot); bx,by=x0-math.sin(a)*h,y0+math.cos(a)*h
     if f: S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=rot,shadow=.5)
 def fool_wide(S,t,p):
@@ -236,6 +237,7 @@ def wide(S,t):
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
     if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
+    if i8<10: S.sprite(P6+'hill2.png',-150,330,scale=.62,anchor=(0,0),flip=True,bright=.8)      # the next hill, until the valley is up
     cam(2200,up); hills(S,t,p); cam(VZ,up); floor(S,t,p); cam(2200,up); skyline(S,t,p); cam(VZ,up); L=[]
     trees(S,t,p,L); houses(S,t,p,L); crooked(S,t,p,L); flock(S,t,p,L); neighbours(S,t,p,L)
     tip2=None; done=False
@@ -255,7 +257,7 @@ def wide(S,t):
         for y,x,n,m,o in fl:
             if a<=y<b: S.sprite(P2+n+'.png',x,y,scale=.24+.0008*(y-180),anchor=(.5,1),flip=m,rot=o)
     if i8>=6: flowers(0,MARX[1]); ground(S,-566,FEET+2,190,16,.34); marotte_hill(S,t,p); flowers(MARX[1],2000)
-    else: flowers(0,2000); cloth(S,S.rt); tip=fool_wide(S,t,p); marotte_hill(S,t,p)      # the cloth hangs behind the two of them
+    else: flowers(0,2000); cloth(S,S.rt); tip=fool_wide(S,t,p); cloth(S,S.rt,True); marotte_hill(S,t,p)      # the cloth hangs behind the two of them
     if tip2 is not None and tip is not None:
         q=S.cammat(0)[:2]; k=S.cammat(VZ)@np.array([tip2[0],tip2[1],1.]); e=np.linalg.inv(S.cammat(0))@k; gold(S,tip,e[:2],3.2,1.6,z=0,glow=1.8,opacity=.8)
 # ---------------------------------------------------------------- the parade

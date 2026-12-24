@@ -1,6 +1,7 @@
 # s05 MIRACLES (16.0 s)
 
-**Hand-over to s06 (last frame):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, seed 4, pose `dict(armL=16,foreL=20,armR=-16,foreR=-30,h_compass=60,legL=-2,legR=3,head=-3,torso=-1.5)` + dangle(p,.7), face 'power' with mouth 'smirk', eyes emit .3, show=('compass','crown'): the same as before. The compass is in the hand at screen left from the cut at 10.25 to the last frame. He holds this pose from 15.625. Halo centre (0,-236), radius 231. Horizon of the ground y 262.
+**Hand-over to s06 (last frame):** camera (0,0) zoom 1.0. Fool feet (0,180), 520 tall, flip=True, seed 4, pose `LAST` in scene.py = `dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4)` + dangle(p,.7), face 'power' with mouth 'smirk', eyes emit .3, show=('compass','crown'). NEW since 00:30: compass high, fist on the hip, legs apart, one knee bent; the old pose (both arms sloping down) read as a saint's statue. Scene 06 still has the old one in `fool_wide` (i<2). The compass is in the hand at screen left from the cut at 10.25 to the last frame. He holds this pose from 15.625. Halo centre (0,-236), radius 231. Horizon of the ground y 262.
+**Changed for s06, 00:30:** the pose (above) and the sky: no pale flakes and no scraps of cloud along the top edge. The cloth of s06 must be baked again (out/frames/s05_empty_15.96.png is new).
 **Changed for s06, 23:50:** pose, camera, people, sun: all as before. New: the ground (sharper, drawn) and brown instead of white paper edges. out/handover/s05_last.png is the true last frame; out/handover/s05_last_nofool.png is the same picture without the Fool (made with scenes/s05/last_nofool.py), to be lifted away behind him.
 **Changed for s06, 22:06:** new sun; calmer sky; the Marotte stands beside the barrel at (-262,506), 375 tall, sad; chapel at x -545 and tree at -476; the kneeling people left of the barrel moved left (x' = -985+(x+985)*.62), the blue kneeler to x -600. `scenes/s06/bake_flat.py` must run again.
 
@@ -19,13 +20,14 @@
 | 6.375 | one loaf hits the scholar on the head and stays | same |
 | **6.85-7.37** | whip pan right; the Fool flies over the roof, lands **7.5** | 7.62, 8.25 |
 | **7.31-7.80** | circle over the crooked house; pause | 8.06 |
-| **8.125** | POP: a whole roof hangs in the air | 8.875 |
-| **8.375 / 8.5** | the house hops up into it / sits with a squash, dust; scaffold falls | 9.125 / 9.25 |
-| **8.625** | builder drops his beam; 8.75 hats go up | 9.4 / 9.5 |
-| 8.75-9.45 | push in to the Fool | new |
-| **9.25** | he crouches; 9.375 up; 9.5-9.625 a paper turn on his toes | new |
-| **9.37-9.87** | the compass draws a circle of light round HIMSELF (syn:circle); fist on the hip, compass high; pause | new |
-| **10.08-10.25** | the ring swells to a flash | new |
+| **8.125** | POP: a whole roof hangs in the air. Both builders jump, eyes and mouths wide open; the red one's cap flies off (small whistle) | 8.125 |
+| **8.375 / 8.5** | the house hops up into it / sits with a squash, short dust (gone 8.8); the scaffold clatters down 8.45 to 8.6; the cap lands 8.625 | same |
+| **8.75** | the blue builder's beam hits the ground (it leaves his shoulder at 8.625) | 8.625 |
+| **8.7-9.5** | REST, 0.8 s. The camera stands, the house stands, nothing flies: no hats, no birds, no smoke. Only the man in red: 8.75 he leans in (is it true?), 8.875 head up, 9.0 a small start backwards, 9.125 leaning back, speechless, held. 9.375 the man in blue takes one step back (one soft step). It could be almost silent here | new; the hats in the air (8.75) are GONE, so no applause with whoosh there |
+| **9.5** | the Fool crouches (step); the camera leaves for him 9.5-9.98 | 9.25 |
+| **9.58-9.98** | the compass draws a circle of light round HIMSELF (syn:circle, 0.4 s) | 9.37-9.87 |
+| **9.625-9.875** | a paper turn on his toes (flutter, cap bells); 9.875 there he stands, compass high, fist on the hip | 9.375-9.68 |
+| **10.08-10.25** | the ring swells to a flash | same |
 | **10.25** | CUT on the flash: same place, same size, he stands on the barrel and the ring is his halo. MUSIC STOPS here | 11.2 |
 | **10.25-11.1** | the wave of kneeling, left to right (quicker than before) | 10.25-12.0 |
 | **10.5-11.1** | the Marotte hops in from the left, small in the wide: wooden taps at 10.625, 10.875 | 10.5-11.25 |
@@ -53,7 +55,7 @@
 | **15.4-15.95** | out to the wide; 15.625 the last pose; the Marotte alone beside the barrel, sad | 15.05-15.92 |
 | 16.0 | the last picture | |
 
-**For the sound editor:** nothing has moved up to 12.0 s. Everything from 12.0 to 15.95 has moved against the version of 22:35 (third column).
+**For the sound editor:** NEW at 00:30: only 8.5 to 10.08 has moved (table above): no hats, a quiet rest 8.7-9.5, crouch 9.5, circle 9.58, turn 9.625. The flash and the stop of the music stay at 10.25. Everything from 12.0 to 15.95 is as in the version of 00:14, moved against 22:35 (third column).
 
 ## Sources (all "use":"film")
 Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, cloud bank, lace, ground, bender, pair, sad man), _log_hut (hut), _temple (chapel), _samson_gate (gate, tree), _golden_calf, _miller (tub), _fire_worship. palace_getty_samson (loggia with spectators). Codex Manesse, manesse_poet_among_birds_flowers (birds). Augsburg Book of Miracles: fludd_sun_face (the engraved sun, since 22:00; before: miracles_sun_rings, miracles_gold_ring), gold_worn_luke (its gold leaf). House, hills, beams, ladder: s02 plates (Spinola Hours). Puppets: docs/cast.
@@ -77,20 +79,29 @@ Weltchronik, Regensburg about 1400-10 (Getty Ms. 33): weltchronik_manna (bread, 
   Ground and house: `bake_ground.py`. New ground, 6300 px wide, one picture point for one screen point: ochre wash of the same page, brushed waves as under weltchronik_cart, stones, grass, pen ticks. House: ink over its own lines, long side in the shade, shadow under the eaves (assets/cut/s05/h2_*.png), and a real cast shadow on the ground (`hshadow`), the sun being behind it on the left. The old ground is assets/plates/s05/_ground_old.png.
 - `bake_marotte.py` trims the broad paper edge of the shared rig for the two-shot (assets/cut/s05/marotte_big; same drawing, same joints). `flip` mirrors the angles.
 
+- 00:30, after the checker's list. `bake_solid.py` makes the new parts.
+  First 2.4 s: the Fool is a re-inked copy of the shared rig (assets/cut/s05/fool_sun: tan is russet, worn blue is whole blue, the pale paper edge is ink; same drawing, joints, faces), with an ink contour and a real cast shadow on the gold; behind him the engraved face has its ink half drowned (sun2q_asleep, sun2q_awake). From 2.35 to 3.0, when he leaves the disc for the blue sky, his own colours and the paper edge come back, and the face gets its full ink. The warm glow over the picture is weaker until 3.2 so that he does not bleach.
+  Sky: the lace strip of the manna page is gone for good (it read as damage); the cloud bank leaves the picture completely after the storm and after the bread.
+  Compass: never any paper band round it.
+  House: the rest is paid for with the hats (gone: from a distance they were floppy things in the way of the house) and with a quicker crouch and turn. The heads b1_wow, b2_wow are painted over the builders' own heads.
+  Last pose: see the hand-over.
+
 ## Weak spots
-- The house has only 0.4 s after it sits down before the camera leaves it; the joke with the shoveller's purple cap is now at the edge of the push-in.
+- 9.5 to 10.25 is dense now: pan, crouch, turn, circle, flash in 0.75 s. It is the fourth circle, so we know the trick, but there is no pause in it.
+- The man in red stands near the left edge in the rest; his face is about 80 px wide.
 - The kneeling man in red hides part of the barrel, so the Marotte stands beside his back as much as beside the barrel.
 - The crowd are the shared villagers; the same green man and blue lady stand twice in the wide shots.
 - 0.0 to 1.0: the Fool hangs in front of the sleeping face and hides its nose; the ring contract with s04 asks for it.
+- At the cut from s04 his tan parts turn from sand to russet: he comes from the dark into the light.
 
-- The dust when the house lands (8.5 to 8.9) is soft round puffs, softer than the drawing around it.
+- The dust when the house lands (8.5 to 8.8) is soft round puffs, softer than the drawing around it.
 - The house's ink is made from its own scan lines; seen close (9.5 to 10.2) the roof looks a little rough.
 - In the close-up there is only blue sky beside the sun: a clear emblem, but no life at the edges for 1.9 s.
 - The kneeling bearer in pink has a hard brown line inside his sleeve (the joint of the shared rig), plain at 12.0 to 13.5.
 
-## Joins, checked 00:15 on 24 December
-- s04 (final of 00:10) -> s05: same pose, same ring. Fits.
-- s05 -> s06: the s06 video on disk is still the one of 21:58 with the old sun and does not fit; its new final was in the queue. out/handover/s05_last.png is the true last frame, s05_last_nofool.png the same without the Fool. bake_flat.py runs with the new code (tried, nothing written).
-- audio/cues/s05.json is older than this version: from 12.0 s on it needs the new times.
+## Joins, 24 December, third round
+- s04 -> s05: same pose, same ring, same place.
+- s05 -> s06: place, size, camera, sun, crown, Marotte and people are the same; the pose of the Fool and the top of the sky are new, so s06 has to take over the pose and bake its cloth again (out/handover/s05_last_NOTE.txt says how).
+- audio/cues/s05.json: 8.5 to 10.08 needs the new times (table).
 
-Older versions: out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.
+Older versions: out/versions/s05_r0014.mp4 (before this round), out/versions/s05_dir2 (before 23:38), out/versions/s05_dir, out/versions/s05_r2215.mp4.

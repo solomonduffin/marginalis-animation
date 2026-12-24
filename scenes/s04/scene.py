@@ -154,7 +154,7 @@ PATHS=None
 NO=lambda p:dict(m_head=pick(p,[(7.375,0),(7.5,-17),(7.625,15),(7.75,-15)]),m_crest=pick(p,[(7.375,0),(7.5,12),(7.625,-12),(7.75,12)]))
 def fool_state(t):
     """x, y, flip, pose, face kwargs, for the wide and middle shots. flat = he stands: feet turned out and set on the ground at y"""
-    t=climb(t) if t<T0 else t; p=step(t); S=PATHS; X1=-560.; X2=S.paths['w2'][-1]; X3=S.paths['w3'][-1]; F=dict(flat=True,y=449,mface='worry')
+    t=climb(t) if t<T0 else t; p=step(t); S=PATHS; X1=-560.; X2=S.paths['w2'][-1]; X3=S.paths['w3'][-1]; F=dict(flat=True,y=434,mface='worry')
     if p<2.0: return dict(F,x=on(S,'w1',p,.25),flip=False,pose=add(tiptoe(p,-1),dict(head=6,torso=3)),face='worry',swap={'eyes':'left'})      # he backs in, watching the way he came
     if p<2.5: return dict(F,x=X1,flip=True,pose=dict(torso=-9,head=-9 if p>2.1 else 6,armL=34,foreL=38,armR=-20,foreR=-24,legL=8,legR=-10,crest=-20 if p>2.1 else 10),face='shock' if p<2.25 else 'stare',mface='shock')
     if p<2.875: return dict(F,x=on(S,'w2',p,2.5),flip=True,pose=add(tiptoe(p),dict(head=-6)),face='curious')
@@ -196,18 +196,18 @@ def tiptoe(p,d=1,sp=1.):
     i=int(math.floor(d*p*8*sp+1e-6))%8; L=[(42,-52,-20,4),(50,-30,-28,10),(36,-6,-16,4),(26,-6,-2,-3)]; a=L[i%4]; b=dict(legL=a[0],shinL=a[1],legR=a[2],shinR=a[3]) if i<4 else dict(legR=a[0],shinR=a[1],legL=a[2],shinL=a[3]); return dict(b,torso=7,head=-5,armL=30+6*(i%2),foreL=44,armR=-12,foreR=-26,crest=6*(1 if i%2 else -1))
 def light_at(t,x,y):
     kc,kg=kcold(t),kgold(t); lx,ly=(CJ[0]-20,CJ[1]-60) if t<10 else RC; d=math.hypot(x-lx,y-ly)/(rgold(t)*.8); g=kg*1/(1+d*d)**1.1; c=kc*(keys(t,[(0,1.62),(5.4,1.62),(7.2,1.08)])+.10*math.exp(-((x+120)/380)**2)); g=1.9*g/(1+.85*g); e=ramp(t,9.6,10.6,1.,.78); return tuple(e*(c*a+g*b) for a,b in zip((.50,.70,.68),(1.06,.84,.60)))
-DAY='''uniform sampler2D FT; uniform vec2 LD,PC; uniform float DW,PS,RK; uniform vec3 LT,SD;
+DAY='''uniform sampler2D FT; uniform vec2 LD,PC; uniform float DW,PS,RK,GX,EK; uniform vec3 LT,SD;
 float al(vec2 p){ return texture(FT,vec2(p.x*R.y/R.x,p.y)*.5+.5).a; }
-vec4 image(vec2 p){ vec4 c=texture(FT,v); if(c.a<.004) return vec4(0); float s=0.; for(int i=1;i<=8;i++) s+=al(p-LD*DW*float(i)/8.); s/=8.; float g=smoothstep(-1.,1.,dot(p-PC,LD)/PS); float m=smoothstep(.30,1.,s)*mix(.30,1.,g); float e=1.-al(p+LD*DW*.16);
+vec4 image(vec2 p){ vec4 c=texture(FT,v); if(c.a<.004) return vec4(0); float s=0.; for(int i=1;i<=8;i++) s+=al(p-LD*DW*float(i)/8.); s=mix(1.,s/8.,EK); float g=smoothstep(-1.,1.,.45*dot(p-PC,LD)/PS+.75*(p.x-PC.x)/GX-.18); float m=smoothstep(.30,1.,s)*(.06+.94*g); float e=1.-al(p+LD*DW*.16);
  return vec4(c.rgb/c.a*(mix(SD,LT,m)+LT*RK*e*(.4+.6*g)),c.a); }'''
-def daylight(S,fn,x,y,h,lt,sd,ld=(.62,.78),dw=.072,rk=.35,cast=None):
+def daylight(S,fn,x,y,h,lt,sd,ld=(.62,.78),dw=.075,rk=.35,gx=.17,ek=1.,cast=None):
     """a whole puppet under one light: lit from the hole in the roof, dark on the far side, with a real shadow on the floor. cast=(foot x, foot y, along x, along y, strength)"""
     px,py=S.project(x,y); f=S.project(x+100,y)[0]/100-px/100; n=math.hypot(*ld); ld=(ld[0]/n,ld[1]/n)
     with S.group(keep=True) as g: r=fn()
     if cast:
         cx,cy,kx,ky,k=cast; qx,qy=S.project(cx,cy); hs=np.linspace(-.05,1.22,16)*h*f; xs=np.linspace(-1.,1.,11)*h*f; uv=np.array([[((qx+a+960)/1920,1-(qy-b+540)/1080) for a in xs] for b in hs])
-        for i in range(9): j=(i-4)/4; S.mesh(g['tex'],np.array([[(qx+a-b*kx*(1+.09*j),qy+b*ky*(1+.45*j)) for a in xs] for b in hs]),uv=uv,tint=(0,0,0),opacity=k,screen=True)
-    S.shader(DAY,dict(FT=g['tex'],LD=ld,PC=(px/540,-(py-h*.5*f)/540),DW=dw*h*f/540,PS=h*.46*f/540,RK=float(rk),LT=tuple(float(c) for c in lt),SD=tuple(float(c) for c in sd))); return r
+        for i in range(9): j=(i-4)/4; S.mesh(g['tex'],np.array([[(qx+a-b*kx*(1+.05*j),qy+b*ky*(1+.28*j)) for a in xs] for b in hs]),uv=uv,tint=(0,0,0),opacity=k,screen=True)
+    S.shader(DAY,dict(FT=g['tex'],LD=ld,PC=(px/540,-(py-h*.5*f)/540),DW=dw*h*f/540,PS=h*.46*f/540,RK=float(rk),GX=gx*h*f/540,EK=float(ek),LT=tuple(float(c) for c in lt),SD=tuple(float(c) for c in sd))); return r
 def draw_fool(S,t,st=None,z=0,**kw):
     f=dict(st or fool_state(t)); x,y,pose,flip=f.pop('x'),f.pop('y'),f.pop('pose'),f.pop('flip'); tint=light_at(t,x,y-80); fr=8.<=t<8.5; sq=f.get('squash',1.)
     if f.pop('flat',False): pose=flatpose(pose); f['show']=tuple(f.get('show',('marotte',)))+('flat',); y=y+1-(max(v[1] for g in soles(S,pose,flip,x,y,sq) for v in g)-y)
@@ -215,7 +215,7 @@ def draw_fool(S,t,st=None,z=0,**kw):
     f.setdefault('show',('marotte',)); k=dict(t=8. if fr else t,pose=pose,flip=flip,z=z,seed=4,sharp=.3,shadow=.45,shadow_off=(3,6),shadow_blur=8,rim=0.,sat=ramp(t,8.8,10.2,.74,1.),**f); k.update(kw)
     if t<T0:
         k.update(shadow=0.,sat=.66); flat='flat' in k['show']; fx_=x; near=t<5.5
-        M=daylight(S,lambda:S.fool.draw(x,y,FH,**k),x,y,FH,tuple(a*b for a,b in zip(tint,(.86,.98,.84))),tuple(a*b for a,b in zip(tint,(.13,.22,.24))),cast=(x,y-1,.95 if near else .5,.17 if near else .08,.17) if flat else None); return x,y,M,k
+        M=daylight(S,lambda:S.fool.draw(x,y,FH,**k),x,y,FH,tuple(a*b for a,b in zip(tint,(1.16,1.34,1.24))),tuple(a*b for a,b in zip(tint,(.12,.21,.24))),cast=(x,y-2,.56 if near else .4,.215 if near else .07,.19) if flat else None); return x,y,M,k
     M=S.fool.draw(x,y,FH,tint=tint,parts_fx=eyefx(f.get('face')),**k); 
     c=.62*kcold(t)*ramp(t,9,10,1,.0)
     if c>.02: k3={a:b for a,b in k.items() if not a.startswith('shadow') and a!='rim'}; solid(S,lamp(S,x-34,y-FH*1.02,46,pw=1.7),lambda:S.fool.draw(x,y,FH,tint=(.72*c,1.0*c,.94*c),**k3))
@@ -252,7 +252,9 @@ def stage(S,t,actor=True):
     m0,m1,kc,kg=scene_set(S,t); frz=8<=t<8.5
     lit(S,'root2',610,-690,kc*.9,kg*.5,m0,z=120,anchor=(.5,0),scale=.62,flip=True,shadow=.5,shadow_blur=24)
     ground(S,kc*1.7,kg*(1.9 if getattr(S,'floor',0) else 1),lamp(S,-330,430,520,pw=1.6) if getattr(S,'floor',0) else m1)
-    if t<T0: S.points([[-440,452],[-470,456]],[[860,120],[520,64]],[(.050*kc,.090*kc,.084*kc,1),(.045*kc,.080*kc,.074*kc,1)],blend='add')      # daylight from the roof lies on the floor where he walks
+    if t<T0:
+        with S.group(mask=lamp(S,-440,468,215,pw=2.2),blend='add'): ground_mesh(S,S.ground_c,(1.1*kc,1.2*kc,1.15*kc))
+        S.points([[-440,476]],[[980,210]],[(.095*kc,.160*kc,.146*kc,1)],blend='add')      # daylight from the roof lies on the floor where he walks
     lit(S,'col1',-556,424,kc*1.3,kg*.8,m1,z=230,anchor=(.5,1),scale=.40,shadow=.5,shadow_blur=20,shadow_off=(-8,8)); shade(S,-556,424,130,14,.7,z=230)
     shade(S,560,443,190,18,.8,z=60); lit(S,'col2',560,446,kc*1.3,kg*.8,m1,z=60,anchor=(.5,1),scale=.46,shadow=.5,shadow_blur=20)
     shade(S,20,446,470,26,.85); hand_c(S,kc,kg,m1)
@@ -310,7 +312,7 @@ def tight(t):
     return 1-.10*(ramp(t,18.0,18.17)-ramp(t,18.5,19.1))
 def cam_wide(t):
     q=tw(t)+(.45*smooth(prog(t,5.4,6.5)) if t<T0 else 0)
-    x=keys(q,[(0,TX),(.8,TX),(2.6,-330),(3.6,-318),(5.0,-296),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(.8,TY+40),(2.6,174),(5.0,174),(5.75,150),(7.0,14),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(.8,0),(2.6,690),(5.0,700),(5.75,690),(7.0,900),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x+3*jolt(t),y+9*jolt(t),z+26*jolt(t)
+    x=keys(q,[(0,TX),(.8,TX),(2.6,-330),(3.6,-318),(5.0,-296),(7.0,-84),(8.0,-76),(11.4,-140),(20.5,-140)]); y=keys(q,[(0,TY+40),(.8,TY+40),(2.6,185),(5.0,185),(5.75,156),(7.0,14),(8.0,-12),(8.8,-78),(9.6,-88),(20.5,-94)]); z=keys(q,[(0,0),(.8,0),(2.6,690),(5.0,700),(5.75,690),(7.0,900),(8.0,1000),(9.0,890),(10.2,880),(20.5,880)]); return x+3*jolt(t),y+9*jolt(t),z+26*jolt(t)
 def medium(S,t):
     """his head in front, theirs behind: the joke in one look"""
     p=step(t); u=smooth(prog(t,2.625,3.875)); S.camera(x=-905+16*u,y=12,z=1370+40*u); ff=(-1200,60) if p<3.25 else (-300,60)
@@ -319,7 +321,7 @@ def medium(S,t):
     S.shader('vec4 image(vec2 p){ float d=smoothstep(-.1,-1.05,p.y)*.75+smoothstep(.9,1.9,abs(p.x-.1))*.55; return vec4(.004,.014,.018,clamp(d,0.,.92)); }',{})
     S.camera(x=-6*u,y=0,z=20*u); H=2150; f=dict(st); [f.pop(q) for q in('x','y','flat','flip')]; pose=dict(f.pop('pose'),armL=-6 if p<3.5 else 12,foreL=14 if p<3.5 else 26); bob={2.625:-14,2.75:4}.get(p,0) if p<2.875 else 0
     kw=dict(t=t,pose=pose,flip=True,seed=4,show=('marotte',),shadow=.5,shadow_blur=26,shadow_off=(14,16),rim=.16,**f); X=-420+(-40 if p<2.75 else 0); Y=2040+bob
-    [kw.pop(q) for q in('shadow','shadow_blur','shadow_off','rim')]; daylight(S,lambda:S.foolc.draw(X,Y,H,**kw),X,Y-H*.55,H*.45,(.76,.95,.92),(.17,.26,.28),dw=.09,rk=.12); mm=lamp(S,640,-160,560); solid(S,mm,lambda:S.foolc.draw(X,Y,H,tint=tuple(.50*g for g in GOLD),**kw))
+    [kw.pop(q) for q in('shadow','shadow_blur','shadow_off','rim')]; daylight(S,lambda:S.foolc.draw(X,Y,H,**kw),X,Y-H*.55,H*.45,(.80,.98,.95),(.17,.25,.28),dw=.02,rk=.10,gx=.42,ek=.6); mm=lamp(S,640,-160,560); solid(S,mm,lambda:S.foolc.draw(X,Y,H,tint=tuple(.50*g for g in GOLD),**kw))
 # ---- the turning point, close: 6.5 to 9.0. They beg him not to; he does it anyway with his bare hand; it wakes
 T0,TC,TW,T1=6.5,8.125,8.625,9.5         # cut in, contact, it wakes, cut out
 TH,TXY=2500,(-165,2105)
@@ -428,11 +430,12 @@ def close(S,t):
     M=S.fool2.draw(hx,hy,CH,t=15. if mad else t,parts_fx={'eyes':dict(emit=(.30 if e.startswith('gold') else 0)*(1.5 if mad else 1))},tint=tint,shadow=.55,shadow_blur=26,shadow_off=(10,18),rim=.18,**kw)
     if OUT0<=t<OUT1:      # tiny and steady. Its light turns his cheek violet, and one eye goes to it, alone
         o=smooth(prog(t,OUT0,OUT0+.15))*(1-smooth(prog(t,OUT1-.15,OUT1)))
-        with S.group(keep=True) as g: S.fool2.draw(hx,hy,CH,t=t,tint=(.74,.40,1.62),sat=.75,**kw)
-        ck=S.fool2.point(M,'head',*CK); S.layer(g,mask=lamp(S,ck[0],ck[1],150,pw=1.9),opacity=.92*o); S.layer(g,mask=lamp(S,OX-120,OY-30,190,pw=1.7),opacity=.75*o)
+        with S.group(keep=True) as g: S.fool2.draw(hx,hy,CH,t=t,tint=(.62,.38,1.72),sat=.75,**kw)
+        ck=S.fool2.point(M,'head',*CK); S.layer(g,mask=lamp(S,ck[0],ck[1],140,pw=1.9),opacity=.92*o); S.layer(g,mask=lamp(S,OX-120,OY-30,190,pw=1.7),opacity=.75*o)
+        S.fool2.draw(hx,hy,CH,t=t,tint=tint,parts_fx={'eyes':dict(emit=.30)},hide=[n for n in S.fool2.parts if n!='eyes'],**kw)      # the eyes stay gold
         S.points([[OX,OY],[OX,OY]],[[230,230],[104,104]],[(.17*o,.07*o,.36*o,1),(.26*o,.16*o,.58*o,1)],blend='add'); outsider(S,t*1.1,OX,OY,34,open=o)
 OUT0,OUT1,OX,OY=16.0,16.8,452,346
-CK=(520,760)      # his cheek, on the side of the crystal, in pixels of the head
+CK=(545,800)      # his cheek, on the side of the crystal, in pixels of the head
 def motes_close(S,t):
     r=np.random.RandomState(6); n=70; x=r.uniform(-960,960,n)+20*np.sin(t*.5+r.uniform(0,6,n)); y=((r.uniform(0,1100,n)-(t-13)*r.uniform(30,110,n))%1150)-575; S.points(np.stack([x,y],1),r.uniform(3,11,n),np.stack([1.3*np.ones(n),.85*np.ones(n),.35*np.ones(n),r.uniform(.15,.7,n)],1),blend='add')
 def final(S,t):

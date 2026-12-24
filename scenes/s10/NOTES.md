@@ -1,14 +1,9 @@
-# CONTRACT WITH s11 (checked in the finished video, 22:20): THE SHELL NEVER STOPS
+# CONTRACT WITH s11 (checked in the finished video, 24 Dec 00:28: the picture moves -58.3 px from the last frame of s10 to the first of s11): THE SHELL NEVER STOPS
 Spiral centre moves in a straight line to the LEFT at a constant **1400 px per second**, `y=0`, `rot=0`, `w=3600`, no easing.
 s10: `x = 1400*(18.0-t)`. s11 (its own clock): `x = -1400*t`. So the first frame of s11 has the spiral centre at exactly (0,0), and the last frame of s10 (t=17.958) has it at x=+58.
 Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No shadow on the first frames.
 
-## STATE AT THE PAUSE, 24 Dec 00:06 (remove when the final is made)
-DONE: all shots staged and looked at as stills and strips; painted shell, new snail skin, notes, sound cues. out/scenes/s10.mp4 is STILL THE OLD VIDEO of 22:19.
-HALF DONE: last small changes (rabbit's eye larger at 3.625, riders higher until 3.875, Marotte smaller in the wide view, gold notes darker, shell rim browner) are in the code but not yet seen in a picture.
-NEXT: `render.py s10 --at 3.62,4.0,4.12,7.5,9.62,11.38,12.12,12.88,16.75,17.33 --tag n7`, look, `render.py s10 --final`, check 18.0 s, first and last frame, write out/handover/s10_first.png and s10_last.png.
-
-# s10 THE FLOOD (18.0 s), version of 24 Dec, 00:05
+# s10 THE FLOOD (18.0 s), version of 24 Dec, 00:30
 
 One painted page (lapis with gold stars) is torn open by the outside light. The Fool stands on what is left of his tower and sees what he did. Nobody looks at him. Then the drolleries pour out, wave by wave; an angel and a devil fight over a scroll of music until the angel opens its hands; the Marotte tries to get to him against the stream.
 
@@ -50,7 +45,7 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 - 0.0 light roar carried over from s09, thinning by 0.9 as the white runs back; robe flapping; 1.0 a small metal tick of the Compass
 - 1.125 ears pop up behind him; 1.75 the rabbit lands on the wheel; 1.875-2.6 six soft steps
 - 2.75 it jumps; 3.0 lands on the skin; 3.5 the Fool's hand sinks (one low note, or nothing); 3.5 blink, 3.625 its eye turns to us (small silence, 3.6-4.2); 4.125 blink
-- 4.25 the lance pokes in; 4.375 the rabbit's shock; 4.75 it flees; 4.95, 5.45, 5.95, 6.45 snail thuds
+- 3.9-4.375 the three dark riders drop behind the lip (low rumble); 4.25 the lance pokes in; 4.375 the rabbit's shock, ears shoot up; 4.75 it flees; 4.95, 5.45, 5.95, 6.45 snail thuds
 - 6.5-9.0 the band, beat 2 per second (bagpipes, cymbal, bells); 7.375 the bull stops and the band bumps up behind him; until 7.875 he breathes in
 - 7.95 THE BLAST; the stars come off; 8.5-8.9 they land and ring on the skin like coins; 8.625 the bull looks at us
 - 9.0-12.25 a choir sings without a break; under it: 9.0 devil grunts and hauls, 9.375 angel hauls (wings beat fast), 9.875-10.0 the devil's big heave, the skin creaks; 10.125 LET GO (a flick, tiny silence); 10.25 the scroll whips through the air; 10.375 SMACK on the friend's head and the devil's fall, notes rattle down until 11.2; 11.25-11.625 he is helped up; 11.5 the friend sulks
@@ -61,6 +56,8 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 
 ## Known weak spots
 - In the tug of war the faces are small; it is told by the bodies.
+- At 4.25 the dark riders and the first real lance are both in the picture for one pose (1/8 s).
+- The elephant hides the far Fool for about three poses when it comes in (12.4-12.7).
 - In the wide shot of the cavalry (5-6.5) the Fool's face is small; the acting there is in the body.
 - The numerals on the tower's wheel stay (the director allows numbers).
 - The knights' own snails and the hellmouth are still the old drawing; only THE snail has the new shell and skin.

@@ -62,10 +62,10 @@ CAM=[(0,(0,0,0)),]
 def camera(t):
     """x, y, zoom. A long fall towards the dot, a rest at the hole, then a slow drift to the one who sits beside it."""
     if t<3.3: u=ramp(t,.30,3.3,0,1,lambda q:smooth(q)**.92); z=math.exp(lerp(math.log(Z0),math.log(2.36),u)); q=smooth((z-.55)/1.8); return 138*q,-20*q,z
-    k=keys(t,[(3.3,(138.,-20.,math.log(2.36))),(4.0,(140.,-20.,math.log(2.42))),(6.0,(-292.,16.,0.),smoother),(15.9,(-292.,16.,math.log(1.045)),lambda u:u),(18.1,(-590.,22.,math.log(1.27)),smoother),(20.5,(-598.,18.,math.log(1.30)),lambda u:u),(22.7,(-474.,-52.,math.log(1.78)),smoother),(24.5,(-478.,-56.,math.log(1.86)),lambda u:u),(25.75,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
+    k=keys(t,[(3.3,(138.,-20.,math.log(2.36))),(4.0,(140.,-20.,math.log(2.42))),(6.0,(-292.,16.,0.),smoother),(6.875,(-292.,16.,0.)),(8.75,(-384.,-14.,math.log(1.56)),smoother),(12.625,(-376.,-12.,math.log(1.60)),lambda u:u),(15.25,(-292.,16.,math.log(1.03)),smoother),(15.9,(-292.,16.,math.log(1.045)),lambda u:u),(18.1,(-590.,22.,math.log(1.27)),smoother),(20.5,(-598.,18.,math.log(1.30)),lambda u:u),(22.7,(-474.,-52.,math.log(1.78)),smoother),(24.5,(-478.,-56.,math.log(1.86)),lambda u:u),(25.75,(-292.,16.,0.),smoother),(29,(-292.,16.,0.))]); return k[0],k[1],math.exp(k[2])
 def mood(t):
     """0 = bare flat colour of the page, 1 = evening light. warmth comes with the Marotte"""
-    n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=ramp(t,12.0,14.7)-ramp(t,14.9,17.5)
+    n=ramp(t,.5,3.0); w=ramp(t,16.6,21.5); g=ramp(t,20.8,23.4); d=.55*ramp(t,6.7,8.3)+.45*ramp(t,12.0,14.7)-ramp(t,14.9,17.5)          # it gets darker for the white flower, and once more when the crown is gone
     return dict(night=n,dark=(.40-.13*d+.06*w,.283-.097*d+.037*w,.165-.055*d+.0*w),warm=(1.21-.33*d+.05*w,1.0-.285*d+.0*w,.85-.28*d+.0*w),pool=(-360+30*d-20*w,-60,930-130*d+60*w,600-80*d+20*w),glow=(-480,20,430,.55*g*(1-.62*near(t))))
 def near(t):
     """1 in the close shot: thinner, sharper shadows and less glow there"""
@@ -189,7 +189,7 @@ def daisy(S,p):
     """the poet's daisy (scene 8) comes up out of the hole and lies down at his knee, and a flake of gold leaf after it. It stays there: s18 sews it into the seam"""
     if p<DAISY: return
     O=A+'others/'; n=len(DPATH)-1; i=min(n,round((p-DAISY)*8)); x,y,k=DPATH[i]; r=[-30,-22,-10,4,18,26,20,2,-18,-30,-14,10,24,8,-20,-50,-80][i]; r=[-80,-68,-76][min(2,round((p-LAND)*8)-1)] if p>LAND else r; lt=clamp((k-.30)/.62)
-    S.sprite(O+'daisy.png',x,y,h=164*(.45+.55*k),rot=r,anchor=(.366,.157),tint=(.16+.86*lt,.16+.82*lt,.18+.74*lt),shadow=.55*(k>=1.),shadow_off=(4,6) if p>=LAND else (12,18),shadow_blur=6 if p>=LAND else 11,edge=.95)
+    S.sprite(O+'daisy.png',x,y,h=164*(.45+.55*k),rot=r,anchor=(.366,.157),tint=(.92+.30*lt,.92+.27*lt,.90+.24*lt),shadow=.55*(k>=1.),shadow_off=(4,6) if p>=LAND else (12,18),shadow_blur=6 if p>=LAND else 11,edge=.95)
     j=round((p-DAISY)*8)-5
     if j>=0: j=min(n+2,j); x,y,k=DPATH[min(j,n)]; dx,dy=(34,10) if j<n else ((40,26),(44,34),(43,33))[j-n]; S.sprite(O+'flake.png',x+dx,y+dy,h=19*k,rot=j*47 if j<=n else 20,tint=(1.25*k,1.15*k,.95*k),shadow=.3*(k>=1.),shadow_off=(2,3),shadow_blur=4,glint=.6)
 def others(S,t,p):

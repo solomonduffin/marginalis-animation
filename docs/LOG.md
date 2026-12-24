@@ -119,3 +119,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **00:14** User: the cut is not happening yet, time unknown, they will announce it. Pause lifted after 10 minutes (00:04-00:14), work goes on.
 
 **00:14** GPU line: finals waited up to 18 min behind stills; now stills get 5 min head start instead of 15, finals wait at most about 6 min.
+
+**00:20** All scenes but 10, 15, 16, 17 have a new version with the new direction in place.

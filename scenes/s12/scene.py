@@ -85,7 +85,7 @@ def far_ones(S,t,p):
 def nearest(S,t,p):
     """close to the camera, out of focus of nobody: a gaunt one with a rake, then a green one who runs after the others"""
     x=120-560*(p-1.25)
-    if 1.125<=p<3.75: person(S,'rake_dog',x,452,430,t,p,flip=True,seed=50,z=-260,move=1.2,rate=1.3,tint=(.80,.74,.70),shadow=.45,shadow_off=(14,18),shadow_blur=26,rim=.2)
+    if 1.125<=p<3.75: person(S,'rake_dog',x,436,262,t,p,flip=True,seed=50,z=-260,move=1.2,rate=1.3,tint=(.80,.74,.70),shadow=.45,shadow_off=(14,18),shadow_blur=26,rim=.2)
     x=190-400*(p-3.75)
     if 3.625<=p<7.: single(S,'spear',x,424,322,t,p,52,z=-200,rock=6.,tint=(.96,.90,.84),shadow=.45,shadow_off=(12,16),shadow_blur=22,rim=.2)
 # ---------------------------------------------------------------- the peoples of the book that folds
@@ -161,6 +161,10 @@ LOOKL=q_(root=(-3,0,0),torso=-5,head=-13,armL=16,foreL=10,armR=-52,foreR=-34,h_c
 LOOKR=q_(root=(4,0,0),torso=5,head=15,armL=16,foreL=10,armR=-28,foreR=-24,h_compass=70,crest=14)
 CALLL=q_(root=(-7,-3,0),torso=-8,head=-10,armL=62,foreLo=34,armR=-18,foreR=-16,h_compass=74,crest=-12)
 CALL2=q_(root=(-9,-5,0),torso=-9,head=-13,armL=68,foreLo=24,armR=-20,foreR=-18,h_compass=74,crest=-20)
+HOLD=q_(root=(1,0,0),torso=2,head=-3,armL=16,foreL=10,armR=-70,foreR=-32,h_compass=60,crest=10)
+TURNL=q_(root=(-3,0,0),torso=-4,head=-14,armL=18,foreL=10,armR=-50,foreR=-30,h_compass=66,crest=0)
+BENDL=q_(root=(-8,2,-2,1.01,.98),torso=-11,head=-24,armL=28,foreLo=10,armR=-34,foreR=-24,h_compass=72,crest=-14)
+BENDL2=q_(root=(-10,3,-2,1.015,.975),torso=-13,head=-27,armL=44,foreLo=18,armR=-28,foreR=-20,h_compass=74,crest=-20)
 FALTER=q_(root=(-2,-2,1),torso=-1,head=-11,armL=34,foreLo=24,armR=-14,foreR=-10,h_compass=76,crest=-26)
 DROP=q_(root=(0,0,3),torso=5,head=-22,armL=11,foreLo=4,armR=-10,foreR=-6,h_compass=76,crest=-36,earL=14,earR=-14)
 STARE=q_(root=(-2,0,0),torso=-4,head=-14,armL=16,foreLo=6,armR=-14,foreR=-8,h_compass=74,crest=16)
@@ -168,12 +172,12 @@ BARE=q_(root=(3,0,4,1.02,.97),torso=6,head=-17,armL=34,foreLo=-46,armR=-20,foreR
 SMALL=q_(root=(0,0,6,1.01,.97),torso=3,head=11,armL=30,foreLo=-124,armR=-12,foreR=-8,h_compass=76,crest=-8,legL=7,shinL=-8,legR=-8,shinR=10)
 SMALL2=q_(root=(-1,0,5,1.01,.975),torso=0,head=15,armL=30,foreLo=-130,armR=-10,foreR=-6,h_compass=77,crest=-2,legL=7,shinL=-8,legR=-8,shinR=10)
 GLOW=q_(root=(2,0,0),torso=3,head=10,armL=12,foreL=6,armR=-12,foreR=-10,h_compass=76,crest=4)
-ACTS=[(0,PROUD),(10.5,PROUD2),(10.875,WIND),(11.125,LIFT),(11.375,LIFT2),(13.0,SINK),(13.625,LOOKL),(13.875,LOOKR),(14.125,CALLL),(14.375,CALL2),(14.5,FALTER),(14.625,DROP),(15.625,GLOW),(18.375,STARE),(18.75,BARE),(19.25,SMALL),(19.625,SMALL2)]
-MOOD=[(0,('smug',{})),(4.,('delight',{})),(7.,('smug',{})),(10.25,('smug',dict(eyes='left'))),(10.5,('smug',dict(eyes='right'))),(10.875,('concentrate',{})),(11.125,('power',{})),(12.625,('smug',dict(eyes='closed'))),(13.625,('curious',dict(eyes='left'))),(13.875,('worry',dict(eyes='right'))),(14.125,('worry',dict(eyes='left',mouth='o'))),(14.5,('worry',dict(eyes='left'))),(14.625,('sad',dict(eyes='down'))),(15.625,('wonder',dict(eyes='right'))),(15.875,('wonder',dict(eyes='up'))),(18.375,('wonder',dict(eyes='up'))),(18.75,('shock',dict(eyes='down'))),(19.25,('wonder',dict(eyes='up')))]
+ACTS=[(0,PROUD),(10.5,PROUD2),(10.875,WIND),(11.125,LIFT),(11.375,LIFT2),(13.0,SINK),(13.5,HOLD),(13.625,TURNL),(13.75,BENDL),(14.0,BENDL2),(14.125,CALLL),(14.375,CALL2),(14.5,FALTER),(14.625,DROP),(15.625,GLOW),(18.375,STARE),(18.75,BARE),(19.25,SMALL),(19.625,SMALL2)]
+MOOD=[(0,('smug',{})),(4.,('delight',{})),(7.,('smug',{})),(10.25,('smug',dict(eyes='left'))),(10.5,('smug',dict(eyes='right'))),(10.875,('concentrate',{})),(11.125,('power',{})),(12.625,('smug',dict(eyes='closed'))),(13.5,('smug',dict(eyes='left'))),(13.625,('curious',dict(eyes='left'))),(13.75,('curious',dict(eyes='down'))),(13.875,('worry',dict(eyes='down'))),(14.0,('worry',dict(eyes='left'))),(14.125,('worry',dict(eyes='left',mouth='o'))),(14.5,('worry',dict(eyes='left'))),(14.625,('sad',dict(eyes='down'))),(15.625,('wonder',dict(eyes='right'))),(15.875,('wonder',dict(eyes='up'))),(18.375,('wonder',dict(eyes='up'))),(18.75,('shock',dict(eyes='down'))),(19.25,('wonder',dict(eyes='up')))]
 def fool_at(p):
     """pose, face, swap, groups. He faces screen left; the Compass is in his right hand (screen right)"""
     q=dict(pick(p,ACTS)); f,sw=pick(p,MOOD); sh=('robe','crown','compass') if p<RB else ('crown','compass')
-    if 14.125<=p<15.625 or HA<=p<HB: sh=sh+('openL',)
+    if 13.75<=p<15.625 or HA<=p<HB: sh=sh+('openL',)
     if p<4.7: q=add(q,dict(head=2*math.sin(p*2.6)))
     elif p<10.25: q=add(q,dict(head=5*math.sin(p*2.1),armL=6*math.sin(p*3.1),torso=2*math.sin(p*1.7))) # he receives them, one people after another
     return q,f,sw,sh

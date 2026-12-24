@@ -4,7 +4,7 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 
 Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new pen, new cloth, the embrace, shoes, crest, the busts at the edge; targets `emb sit crest bust back`) and `tears.py` (the torn lines and the worn gold circle, baked into `assets/plates/s17/vellum.png`; the plate without them is `vellum_plain.png`). `assets/cut/s17/_motley0` is a copy of the older card-coloured Fool, so that the arms equal those of the last second. The state before round 3 is in `out/versions/s17_dir2`.
 
-**State, 24 Dec 00:10:** picture work done and judged in stills and strips. Half done: the final render (stopped by the pause of the render queue). Next: `render.py s17 --final`, check 29.0 s and the first and last frame, export `out/handover/s17_last.png`.
+@@STATE@@
 
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
@@ -29,6 +29,7 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 
 - Round 3, the story: he looks left, nobody (6.1). The daisy comes up out of the hole (7.25), he follows it down to his knee (9.1) and looks at it for seven poses. Only then he takes the crown off, looks at it, and throws it in. The hold after it is shorter by the same time; the scene is still 29.0 s and the bell still comes at 15.0.
 - Round 3, the embrace: near arm bent round the stick, both fists cut from the card and closed round the wood; legs, skirt and sleeves in the card's own cloth with a thin, uneven, broken brown line; shoes, tassels and crest with tighter scissors. `sit_*` has the same joints as before but the new legs and skirt, so nothing changes at 27.25 except the arms he moves.
+- Direction of 00:24: the near sleeve is a bent forearm with a fold at the elbow and a blue cuff before the fist, about half the old area. The camera goes closer from 6.9 s (zoom 1.56 at 8.75), stays with him until the crown has gone (12.6), and draws back during the silence (15.25). The page gets a little darker from 6.7 s, so that the daisy, white from its first pose, is the brightest small thing on it.
 - He no longer pats the Marotte on the back; he shakes with laughter, because both fists are closed.
 - Before the thread he and the ones in the hole look at each other: his head turns to them (26.0) and he holds out an open hand (26.125 to 26.75).
 - The first colour is gold where he holds the stick, not red all over (it read as blood).

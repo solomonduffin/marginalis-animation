@@ -38,8 +38,8 @@ The snail on the desk was rendered into the finished 3D frames 345 to 468 (only 
 - 11.0 thud, air, dust (the snail pulls in its horns, the flame ducks)
 - 11.5 and 11.96 the clasps click
 - 12.0 one horn of the snail, 12.12 the other; 12.2 to 12.6 a small step (one soft wet slide); 12.55 it looks at the candle. Nothing else moves
-- 12.88 the flame flutters; 13.167 it goes out, a breath; ember and smoke until 15.3
-- 15.3 one small bell, in the dark; black from 15.35
+- 12.88 the flame flutters; 13.167 it goes out, a breath; ember and smoke until 15.1
+- 15.2 one small bell, in the dark; black from 15.2
 
 
 ## Join with s18
@@ -49,3 +49,4 @@ The first and last frames as pictures: `out/handover/s19_first.png`, `out/handov
 ## Weak spots
 - The leaves have no motion blur; at 9.5 to 9.7 two or three frames of the rising board are a mix of two frames and look slightly double when stopped.
 - The camera leaves the Fool quickly (4.95 to 6.0).
+- s18 was changed once more at 00:25 on Dec 24, after its last film (00:11). s19 was rendered at 00:26 with that newer page. If s18 changes again, or takes over `S.mg.desk()`, compare the join and render s19 once more (`touch logs/ready_s19; python scenes/s19/both.py`).

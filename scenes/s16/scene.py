@@ -46,8 +46,8 @@ def setup(S):
     # ring places: evenly on the crests of the first wave
     lam=tl.LAM; k=np.arange(1,20); w=k/k.sum(); kk=rng.choice(k,N,p=w); order=np.argsort(kk,kind='stable'); th=np.zeros(N); pos=0
     for q in k: c=int((kk==q).sum()); th[order[pos:pos+c]]=2*np.pi*(np.arange(c)+rng.random(c)*.25)/max(c,1)+rng.random(); pos+=c
-    xy0,_=tl.project(P@solid.turn(0.).T,0.); d0=np.hypot((xy0[:,0]-150)/1.,(xy0[:,1]-14)/2.2); w0=(P@solid.turn(0.).T)[:,1]<-.05; ii=np.nonzero((d0<42)&w0)[0]; ii=ii[np.argsort(d0[ii]+rng.random(len(ii))*30)][:900]; T=T.copy(); T[ii]=np.linspace(0,1,len(ii))**.62*1.30-.13; S.early=ii[:60]      # frame 1: the first grains leave the seam
-    rr=rng.random((4,N)); rr[0,S.early]=.9; rr[2,S.early]=.80+.18*rng.random(60); S.pt=dict(P=P,n=nr,T=T,col=col,k=kk,th=th,r=rr,pin=rng.normal(size=(N,3)))
+    xy0,_=tl.project(P@solid.turn(0.).T,0.); d0=np.hypot((xy0[:,0]-150)/1.,(xy0[:,1]-14)/2.2); w0=(P@solid.turn(0.).T)[:,1]<-.05; ii=np.nonzero((d0<42)&w0)[0]; ii=ii[np.argsort(d0[ii]+rng.random(len(ii))*30)][:900]; T=T.copy(); T[ii]=np.linspace(0,1,len(ii))**.80*1.30-.15; S.early=ii[:60]; S.hot=np.zeros(N); S.hot[ii]=np.linspace(1,0,len(ii))      # frame 1: the first grains leave the seam
+    rr=rng.random((4,N)); rr[0,S.early]=1.3; rr[2,S.early]=.80+.18*rng.random(60); S.pt=dict(P=P,n=nr,T=T,col=col,k=kk,th=th,r=rr,pin=rng.normal(size=(N,3)))
     S._last=None
 def Image_open(p):
     from PIL import Image; return Image.open(p)
@@ -95,14 +95,15 @@ def arc_light(S,c,r,a0,a1,op=1.,w=1.7,sp=1.3):
 # ------------------------------------------------------------------ 0-5 the paint lets go
 def paint_points(S,t):
     p=S.pt; T=p['T']; on=(t>T)&(t<6.1); 
-    if not on.any(): return
+    if not on.any() or NOW[0]<.02: return      # frame 0 is scene 15's last picture, untouched; on frame 1 the first grains are off the seam
     P,n,T,c,k,th=p['P'][on],p['n'][on],T[on],p['col'][on],p['k'][on],p['th'][on]; r=p['r'][:,on]; pin=p['pin'][on]; a=(t-T)[:,None]
     ang=np.array([solid.angle(x) for x in np.linspace(0,6,601)]); A=np.interp(T,np.linspace(0,6,601),ang); slow=1-np.exp(-1.1*a[:,0]); A=A-slow*(1.1+.9*r[1]); QQ=solid.frame(); rad=1+(.95+1.0*r[0][:,None])*(1-np.exp(-1.25*a))
     X=P*rad+pin*.05*np.minimum(a,1.5)+np.stack([np.sin(3*P[:,1]+t+6*r[2]),np.cos(2.6*P[:,2]+t*.8),np.sin(2.8*P[:,0]-t*.9)],-1)*.10*np.minimum(a,2); ca,sa=np.cos(A),np.sin(A); X=X@QQ; X=np.stack([ca*X[:,0]-sa*X[:,1],sa*X[:,0]+ca*X[:,1],X[:,2]],-1)@QQ.T
     rr=tl.LAM*(k+.25+tl.OM*t/(2*np.pi)-tl.OM*5.2/(2*np.pi)//1-1); rr=np.maximum(rr,0.); G=np.stack([rr*np.cos(th),0*rr,rr*np.sin(th)],-1)
     t1=np.maximum(T+.9,4.75+.75*r[3]); u=np.clip((t-(t1-1.25))/1.25,0,1); u=(u*u*u*(u*(u*6-15)+10))[:,None]; X=X*(1-u)+G*u; xy,d=tl.project(X,t); hid=(X[:,1]>.0)&(np.hypot(X[:,0],X[:,2])<.72*solid.size(t))&(u[:,0]<.3)
     w=np.clip((u-.15)/.7,0,1); li=X/(np.linalg.norm(X,axis=1,keepdims=True)+1e-6)@np.array([[-.545],[-.633],[.550]]); li=.42+.85*np.clip(.25+.75*li,0,1)**1.3; col=np.clip(c*1.12*li,0,1.2)*(1-w)+np.array([.86,.90,1.])*w;      # the cloud is lit from the same side as the solid
-    al=np.minimum(a[:,0]*8,1)*(1-tl.ramp(t,5.45,6.05))*(.95-.25*w[:,0]); al=np.where(hid,0,al); sz=(2.5+4.2*r[2]**5)*(tl.cam(t)[4]/d/266.7)*(1-.15*u[:,0]); o=np.argsort(-d); S.points(xy[o],sz[o]*1.35,np.concatenate([col,al[:,None]],1)[o])
+    ht=(S.hot[on]*np.exp(-a[:,0]/1.1))[:,None]; col=col*(1-ht)+np.array([1.45,1.15,.70])*ht      # the first grains catch the light
+    al=np.minimum(a[:,0]*8,1)*(1-tl.ramp(t,5.45,6.05))*(.95-.25*w[:,0]); al=np.where(hid,0,al); sz=(2.5+4.2*r[2]**5+1.0*ht[:,0])*(tl.cam(t)[4]/d/266.7)*(1-.15*u[:,0]); o=np.argsort(-d); S.points(xy[o],sz[o]*1.35,np.concatenate([col,al[:,None]],1)[o])
 # ------------------------------------------------------------------ 5-10 waves
 def waves(S,t,op):
     C,r,u,f,F=tl.cam(t); R,_=tl.main_pose(t); (a,b,c),A=tl.sources(t); k=tl.ramp(t,6.5,8.0)
@@ -175,7 +176,7 @@ def flakes(S,t):
         a=np.asarray(buf); yy,xx=np.nonzero(a[...,3]>200); i=rng.choice(len(xx),7000); X=np.stack([xx[i]-960.,yy[i]-540.],1); c=a[yy[i],xx[i],:3]/255.; j=c.max(1)-c.min(1)>.10; X,c=X[j],c[j]; r=rng.random((4,len(X))); n=(X[:,1]-X[:,1].min())/np.ptp(X[:,1]); S.fk=dict(X=X,c=c,T=PAINT[0]+(PAINT[1]-PAINT[0])*(.10+.55*n+.35*r[0]),r=r,at=fool_place(25.5,25.5)[:3])
     k=S.fk; a=t-k['T']; on=(a>0)&(a<2.2); 
     if not on.any(): return
-    a=a[on]; r=k['r'][:,on]; X=k['X'][on].copy(); x,y,h=S.fm[:3]; s=h/k['at'][2]; X=(X-np.array(k['at'][:2]))*s; X[:,0]+=s*(-26*a*(.4+r[1])-22*a*a*r[2]+7*np.sin(5*a+6*r[3])); X[:,1]+=s*(30*a*(r[2]-.35)+70*a*a*(.5+r[1])); al=np.clip(1-a/(1.1+1.1*r[3]),0,1); S.points(X+np.array([x,y]),(3.6+5*r[1]**2)*s,np.concatenate([k['c'][on]*1.15,al[:,None]],1))
+    a=a[on]; r=k['r'][:,on]; X=k['X'][on].copy(); x,y,h=S.fm[:3]; s=h/k['at'][2]; X=(X-np.array(k['at'][:2]))*s; X[:,0]+=s*(-26*a*(.4+r[1])-22*a*a*r[2]+7*np.sin(5*a+6*r[3])); X[:,1]+=s*(30*a*(r[2]-.35)+70*a*a*(.5+r[1])); al=np.clip(1-a/(1.1+1.1*r[3]),0,1)*(1-tl.ramp(NOW[0],tl.G0+.8,tl.G0+1.55)); S.points(X+np.array([x,y]),(3.6+5*r[1]**2)*s,np.concatenate([k['c'][on]*1.15,al[:,None]],1))
 # ------------------------------------------------------------------ measuring, after Villard
 def measure(S,t):
     lt=late(); s=NOW[0]

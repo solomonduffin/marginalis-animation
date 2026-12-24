@@ -4,7 +4,7 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, math, atlas as A
 from ink3d import *; from gods import *
 from paper import paper,psetup,tower_at
-from clock import tau,CUT0,CUT1
+from clock import tau,creep,CUT0,CUT1
 import close
 DUR=21.
 B=1500.                                                    # focal length in 1080p pixels when the camera is at rest
@@ -38,7 +38,7 @@ def setup(S):
     d['blk']=[U(block(at,6,4,5,s)) for s in(3,8)]; d['hang']=[U(hang(at,3,20,s)) for s in(4,9,15)]; d['ball']=U(ball(at)); d['walk']=[U(walkers(at,300,s)) for s in(5,11,17)]; close.models(S,at,U); d['beam']=[U(beam(at,1000,5.,3,n=100,mat=STONE,mat2=RUST)),U(beam(at,1000,5.,6,n=100,mat=TEAL,mat2=STONE))]
 
 def camera(t):
-    t=tau(t); foc=B*float(ks(t,[(.7,1.5),(4.8,1.),(8.7,1.),(11.,1.22),(14.9,1.22),(17.,1.)])); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t; return Cam((0,0,z),foc=foc)
+    c=creep(t); t=tau(t); lean=float(ks(t,[(8.7,0.),(11.,1.),(14.9,1.),(17.,0.)])); foc=B*(float(ks(t,[(.7,1.5),(4.8,1.)]))+.22*(1-(1-.6*c)*(1-lean))); z=float(ks(t,[(.5,17.),(5.2,0.)]))-.10*t+1.8*c; return Cam((0,0,z),foc=foc)
 SHUT=1/48.                                                 # half-open shutter for the giants: they are smooth, and a page this dense would flicker without it
 def speed(a,b):
     """how far the picture moves between two moments, in pixels: every joint, and a point beyond it"""
@@ -107,7 +107,7 @@ def look(S,d,cam,rt,add):
     x,y,z=mix((24.5,-13.5,58),(6.9,-12.1,36.5),j); root=T(x,y,z)@Ry(float(mix(16,10,j)))@Sc(2.45)
     tilt=float(ks(t,[(11.6,0.),(12.5,-9.),(14.3,-9.),(15.0,8.),(15.7,2.)]))
     tw_=sm(t,11.2,13.05)*(1-sm(t,14.3,16.)); chest=Ry(20*tw_)@Rx(-39*j-3-3*tw_)@Rz(-3*j); hp=(root@chest@np.array([0,7.,0,1.]))[:3]; tw=tower_w(cam,rt); front=np.array([-.25,-.02,-1.])
-    f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.80,-.02,-.62]),sm(t,15.0,16.5)));       # done: it turns away from him
+    f0=uni(uni(ball_-hp)*.55+front*.6); f1=uni(uni(tw-hp)*.75+front*.35); f=uni(mix(f0,f1,sm(t,8.35,9.5)*(1-.8*sm(t,15.3,17.)))); f=uni(mix(f,uni([.58,-.02,-.80]),sm(t,15.0,16.5)));       # done: it turns away from him
     hd=headto(root,chest,f,tilt)
     lid=float(keys(t,[(0,.30),(8.5,.30),(8.8,0.),(11.65,0.),(11.8,1.),(11.92,1.),(12.15,.12),(14.35,.12),(14.5,1.),(14.62,1.),(14.85,.2),(21,.3)])); br=float(ks(t,[(8.5,0),(9.,.12),(11.9,.10),(12.5,.0),(14.6,.0),(15.,.12)])); fr=float(ks(t,[(11.9,0),(12.5,1),(14.6,1),(15.,0)]))
     lk=mix((-.08,.05),(-.07,-.10),sm(t,8.2,8.6)); tx,ty=tower_at(rt)                                              # screen place of the tower's right side

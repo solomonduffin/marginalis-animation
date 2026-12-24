@@ -11,3 +11,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 2. The hole must be HIS tear: thin torn lines running out of it and a faint gold trace of the great circle on the page round it.
 3. The page has the parchment texture from the first frame (agree with scene 16's last frame, out/handover).
 4. In the hug his near sleeve is a big smooth egg with a hand on its end: redraw it as an arm bent round the stick.
+
+FROM THE DIRECTOR, 00:24, after watching your newest final.
+The daisy, the flake of gold, the crown into the hole, the silence, the hug: this is the heart of the film and it works. Only: (a) the tan near sleeve in the hug is still one very large triangle; a clear fold at the elbow and a cuff before the hand, 15 percent smaller. (b) When he looks at the daisy (8.75 to 10 s) he is a third of the frame high: go a little closer, so that his face can be read. (c) The daisy is white and must stay the brightest small thing in the frame from the moment it appears.

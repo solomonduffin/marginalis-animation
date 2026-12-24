@@ -20,3 +20,6 @@ FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last
 3. The giving hand of the being should have the same gesture as the angel's hand in scene 13 (open, waiting): a second chance.
 4. He arrives 0.5 s earlier or brighter in the corner.
 5. The page at the end is a plain cream gradient: use the parchment of scene 17 with its fibres and colour from the first frame it appears.
+
+FROM THE DIRECTOR, 00:31, after watching your newest final.
+The giving is now what the film is about: the drawn man, the open hand, the great eye with his reflection. Superb. Small: (a) at 5 to 6.25 s the coloured wave fringes are thicker and softer than everything else: finer, sharper. (b) At 26 to 27.5 s he is tiny again: half a second of his calm face first (in the close shot, after the Compass has left the frame), then the wide shot shorter. (c) The great close-up of the eyeball shows the mesh as a square grid at 22 to 25 s: let the engraved lines curve with the ball as in the wide shot, no crossing grid.

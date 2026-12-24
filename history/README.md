@@ -1248,6 +1248,46 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s12/0020_a.jpg)
 
+**00:24  s17.** s17: final version 8
+
+[watch the clip](s17/0024_final.mp4)
+
+**00:24  s17.** Scene 17: the daisy comes out of the hole, he understands
+
+![](s17/0024_r_s17.jpg)
+
+**00:24  s17.** The hug, one drawing now, 00:24
+
+![](s17/0024_a.jpg)
+
+**00:25  s13.** s13: final version 8
+
+[watch the clip](s13/0025_final.mp4)
+
+**00:26  s10.** s10: final version 5
+
+[watch the clip](s10/0026_final.mp4)
+
+**00:26  s10.** Scene 10 with the drawn light, 00:26
+
+![](s10/0026_r_s10.jpg)
+
+**00:26  s19.** s19: final version 5
+
+[watch the clip](s19/0026_final.mp4)
+
+**00:27  s13.** The refusal in three plain steps: he holds the Compass with both hands and it pulls him away from her open hand
+
+![](s13/0027_s13_e2_15.75.jpg)
+
+**00:30  s16.** s16: final version 6
+
+[watch the clip](s16/0030_final.mp4)
+
+**00:30  s16.** Scene 16: he gives the Compass, 00:30
+
+![](s16/0030_r_s16.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

@@ -11,8 +11,8 @@ DK=.4415; JO=(871*DK,52*DK); GRIP=(JO[0]-18.5,JO[1]+226.); TA=(16*DK,2575*DK); T
 def divider(F): # give this Fool the Compass whose legs open and close
     D='../divider/'; F.parts.update(q_A=dict(img=D+'legA.png',pivot=GRIP,parent='handR',at=F.parts['h_compass']['at'],z=11,grp='divider',scale=.86),q_B=dict(img=D+'legB.png',pivot=(78*DK,-52*DK),parent='q_A',at=JO,z=11.1,grp='divider'),q_J=dict(img=D+'joint.png',pivot=(144*DK,129*DK),parent='q_A',at=JO,z=11.2,grp='divider')); [F.S.tex('assets/cut/s13/divider/'+n+'.png') for n in('legA','legB','joint')]; return F
 def setup(S):
-    S.sky=Sky(S); S.an=Angels(S); S.fool=divider(Puppet(S,'assets/cut/s13/fool13')); S.foolC=divider(Puppet(S,'assets/cut/s13/fool13')); q=S.foolC.parts; q['foreL']['z'],q['handL']['z']=19.9,19.8 # C: his left hand lies on the crown, in front of it
-    for F in(S.fool,S.foolC): F.parts['q_F']=dict(img='fist.png',pivot=(25.,106.),parent='foreL',at=F.parts['handL']['at'],z=12.4,grp='fistL')
+    S.sky=Sky(S); S.an=Angels(S); S.fool=divider(Puppet(S,'assets/cut/s13/fool13')); S.foolC=divider(Puppet(S,'assets/cut/s13/fool13')); S.foolP=divider(Puppet(S,'assets/cut/s13/fool13')); q=S.foolP.parts; q['armL']['z'],q['foreL']['z'],q['tasA']['z']=3.4,3.5,3.45; q=S.foolC.parts; q['foreL']['z'],q['handL']['z']=19.9,19.8 # C: his left hand lies on the crown, in front of it; P: pulled up, his left arm reaches from behind his neck
+    for F in(S.fool,S.foolC,S.foolP): F.parts['q_F']=dict(img='fist.png',pivot=(25.,106.),parent='foreL',at=F.parts['handL']['at'],z=12.4,grp='fistL')
     #   # the Fool with arms that end in a hand (build/arms.py)
 # ------------------------------------------------------------------ camera (smooth)
 def camera(t):
@@ -89,12 +89,12 @@ def near_ring(S,t,p,warm,front=False):
     return info
 # ------------------------------------------------------------------ the Fool
 FH=560.
-sink=lambda u:ease_in(u,1.75)
+sink=lambda u:ease_in(u,2.05)
 def deg(v): return math.degrees(math.atan2(v[1],v[0]))
 def rig(F,q,mirror=True):
     """Pose the Fool by where things point in his own body (0 right, 90 down, 180 left, 270 up): AL FL HL = left arm, forearm, open hand; AR FR = right arm, forearm with the fist; G = Compass, HT = tassels, both as seen on screen (0 hangs down)."""
     a=F.rig['aim']; o={k:q[k] for k in('legL','shinL','legR','shinR','torso','crest') if k in q}; tr=q['torso']; al=q['AL']-tr-deg(a['armL']); fl=q['FL']-tr-al-90; ar=q['AR']-tr-deg(a['armR']); fr=q['FR']-tr-ar-90
-    o.update(armL=al,foreL=fl,handL=q['HL']-tr-al-fl-deg(a['handL']),armR=ar,foreR=fr,handR=90+q.get('HR',0)); w=q['rot']+tr; o['q_A']=q['G']-q['cl']*.5-w-ar-fr-o['handR']; o['q_B']=q['cl']; o['q_J']=q['cl']*.5; o['q_F']=90; o['crown']=-q['cr']; o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85
+    o.update(armL=(al,q['SX'],0),foreL=fl,handL=q['HL']-tr-al-fl-deg(a['handL']),armR=ar,foreR=fr,handR=90+q.get('HR',0)); w=q['rot']+tr; o['q_A']=q['G']-q['cl']*.5-w-ar-fr-o['handR']; o['q_B']=q['cl']; o['q_J']=q['cl']*.5; o['q_F']=90; o['crown']=-q['cr']; o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85
     hd=q['head']; o['head']=(hd,0,0,-1,1) if mirror else hd; hang=(q['HT']-w-hd)*.8; o['tasL']=o['tasR']=-hang if mirror else hang; return o
 def limb(sx,sy,tx,ty,l1,l2,sg): # two bones from a shoulder to a point: angles of upper arm and forearm; sg = side of the elbow
     dx,dy=tx-sx,ty-sy; d=min(max(math.hypot(dx,dy),abs(l1-l2)+20),l1+l2-1); th=math.atan2(dy,dx); e=math.acos(max(-1,min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))); a1=th+sg*e; ex,ey=l1*math.cos(a1),l1*math.sin(a1); return math.degrees(a1),math.degrees(math.atan2(d*math.sin(th)-ey,d*math.cos(th)-ex))
@@ -102,14 +102,14 @@ def near(a,b): return a+360*round((b-a)/360)
 def both(F,q,w): # both fists on the Compass, which is held at (GX,GY) from his right shoulder, in his own pixels
     if w<=0: return q
     a=F.rig['aim']; R_,L_=F.parts['armR']['at'],F.parts['armL']['at']; tr=q['torso']; g=math.radians(q['G']-q['rot']-tr); X,Y=R_[0]+q['GX'],R_[1]+q['GY']; q=dict(q); ln=lambda k:math.hypot(*a[k])
-    a1,a2=limb(R_[0],R_[1],X,Y,ln('armR'),ln('foreR')+62,1); b1,b2=limb(L_[0],L_[1],X+125*math.sin(g),Y-125*math.cos(g),ln('armL'),ln('foreL')+62,1 if q['GY']>-100 else -1)
+    a1,a2=limb(R_[0],R_[1],X,Y,ln('armR'),ln('foreR')+62,1); b1,b2=limb(L_[0]+q['SX'],L_[1],X+125*math.sin(g),Y-125*math.cos(g),ln('armL'),ln('foreL')+62,1 if q['GY']>-100 else -1)
     for k,v in(('AR',a1),('FR',a2),('AL',b1),('FL',b2)): q[k]=lerp(q[k],near(v+tr,q[k]),w)
     return q
 def reach(F,q,kw,tip,w,sg=1): # bend the left arm so that the fingertips are at `tip` (stage units)
     if w<=0: return q
     M=F.solve(pose=rig(F,q),**kw)['torso']; s=kw['height']/F.h; a=F.rig['aim']; g=math.radians(q['HL']+kw['rot']); lh=math.hypot(*a['handL'])*s; v=np.linalg.inv(M)@np.array([tip[0]-lh*math.cos(g),tip[1]-lh*math.sin(g),1.]); sh=F.parts['armL']['at']; dx,dy=v[0]-sh[0],v[1]-sh[1]; l1,l2=math.hypot(*a['armL']),math.hypot(*a['foreL']); d=min(max(math.hypot(dx,dy),abs(l1-l2)+20),l1+l2-1); A=math.atan2(dy,dx); e=sg*math.acos(max(-1,min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))); a1=A+e; ex,ey=l1*math.cos(a1),l1*math.sin(a1); a2=math.atan2(d*math.sin(A)-ey,d*math.cos(A)-ex); tr=q['torso']; q=dict(q); q['AL']=lerp(q['AL'],near(math.degrees(a1)+tr,q['AL']),w); q['FL']=lerp(q['FL'],near(math.degrees(a2)+tr,q['FL']),w); return q
 # what he does: (time, pose). Between two poses he moves in steps of 1/8 s. A pose lists only what changes.
-P0=dict(torso=0,head=-6,AL=215,FL=236,HL=230,AR=-28,FR=-52,G=10,HT=0,legL=24,shinL=20,legR=-18,shinR=16,crest=10,cl=0.,two=0.,GX=240.,GY=230.,cr=17.)
+P0=dict(torso=0,head=-6,AL=215,FL=236,HL=230,AR=-28,FR=-52,G=10,HT=0,legL=24,shinL=20,legR=-18,shinR=16,crest=10,cl=0.,two=0.,GX=240.,GY=230.,cr=17.,SX=0.)
 ACT=[(0.5,dict(AL=232,FL=262,HL=258,AR=-48,FR=-84,legL=10,shinL=8,legR=-14,shinR=10,HT=14)),(1.75,dict(AL=214,FL=236,HL=226,AR=-24,FR=-44,legL=26,shinL=16,legR=-12,shinR=34,HT=-6)),(2.5,dict(AL=226,FL=256,HL=250,AR=-40,FR=-70,legL=14,shinL=30,legR=-30,shinR=12,HT=4)),
  (3.0,dict(AL=170,FL=128,HL=120,AR=30,FR=74,legL=52,shinL=-74,legR=-44,shinR=70,torso=8,head=8,HT=-8,G=30)),(3.5,dict(AL=236,FL=262,HL=262,AR=-62,FR=-88,legL=8,shinL=4,legR=-58,shinR=18,torso=-10,head=-12,HT=38,G=-20)),(4.0,dict(AL=250,FL=286,HL=290,AR=24,FR=52,legL=50,shinL=-46,legR=-40,shinR=30,torso=2,head=-4,HT=34,G=-10,cr=12)),(4.375,dict(cr=0.,AL=246,FL=276,HL=280,AR=30,FR=44,legL=52,shinL=-60,legR=-28,shinR=44,torso=5,head=4,HT=24,G=4)),
  (5.0,dict(AL=222,FL=252,HL=256,AR=-30,FR=-58,legL=34,shinL=-18,legR=-26,shinR=20,torso=-7,head=10,HT=-22,G=34)),(6.0,dict(AL=226,FL=256,HL=262,AR=-26,FR=-52,legL=32,shinL=-16,legR=-24,shinR=22,torso=-7,head=8,HT=0,G=30)),
@@ -121,14 +121,14 @@ ACT=[(0.5,dict(AL=232,FL=262,HL=258,AR=-48,FR=-84,legL=10,shinL=8,legR=-14,shinR
  (13.0,dict(head=-20,AR=-60,FR=-82,G=164,torso=7)),(13.25,dict(AR=-64,FR=-88,G=168,HT=12)),(13.75,dict()), # 2. the Compass shines: he looks up at it
  (13.875,dict(head=12,torso=9,AR=-52,FR=-72,HT=0)),(14.375,dict()), # and back at her hand
  (14.5,dict(AL=70,FL=10,HL=0,AR=-20,FR=-60,torso=0,head=4,G=184,HT=12,two=.5)),(14.625,dict(two=1.,torso=-6,head=16,G=196,GX=235.,GY=215.,legL=12,shinL=38,legR=-14,shinR=44,HT=-10)),(14.75,dict(HT=0)),(15.25,dict(head=19)), # 3. he takes it back and holds the Compass with both hands
- (15.375,dict(GX=130.,GY=-330.,G=214,torso=2,head=-6,legL=20,shinL=10,legR=2,shinR=14,HT=-20)),(15.5,dict(GX=-10.,GY=-600.,G=214,torso=6,head=2,legL=2,shinL=8,legR=-12,shinR=6,HT=30)),(15.75,dict(G=212,torso=0,head=10,legL=18,shinL=14,legR=-4,shinR=26,HT=24)), # it pulls, he hangs from it and looks back
- (16.25,dict(G=210,head=17,legL=8,shinL=26,legR=-14,shinR=10)),(16.75,dict(legL=20,shinL=10,legR=-4,shinR=30)),(17.25,dict(legL=8,shinL=22,legR=-14,shinR=12,HT=18)),(18.0,dict(legL=18,shinL=12,legR=-6,shinR=26)),(19.4,dict(G=226,head=4,legL=22,shinL=14,legR=-14,shinR=24,torso=-3)),(21.3,dict(legL=30,legR=-22))]
+ (15.375,dict(GX=290.,GY=-260.,SX=120.,G=204,torso=2,head=-6,legL=20,shinL=10,legR=2,shinR=14,HT=-20)),(15.5,dict(GX=300.,GY=-680.,SX=270.,G=212,torso=5,head=0,legL=2,shinL=8,legR=-12,shinR=6,HT=30)),(15.75,dict(G=202,torso=0,head=12,legL=18,shinL=14,legR=-4,shinR=26,HT=24)), # it pulls, he hangs from it and looks back
+ (16.25,dict(G=206,head=18,legL=8,shinL=26,legR=-14,shinR=10)),(16.75,dict(legL=20,shinL=10,legR=-4,shinR=30)),(17.25,dict(legL=8,shinL=22,legR=-14,shinR=12,HT=18)),(18.0,dict(legL=18,shinL=12,legR=-6,shinR=26)),(19.4,dict(G=226,head=4,legL=22,shinL=14,legR=-14,shinR=24,torso=-3)),(21.3,dict(legL=30,legR=-22))]
 KEY=[]; _q=dict(P0,HR=0)
 for _t,_d in ACT: _q={**_q,**_d}; KEY.append((_t,_q))
 def place(p):
     cx=keys(p,[(0.5,190),(1.75,70),(2.5,16),(3.0,4),(4.6,-14),(6.4,10),(7.4,-10),(8.6,0),(9.0,10),(10.5,-500),(10.75,-486),(11.125,-490),(11.25,-508),(11.875,-338),(12.75,-332),(13.375,-326),(14.375,-332),(14.625,-366),(15.25,-368),(15.5,-352),(18.25,-120,sink),(19.2,-60),(20.6,-6),(21.4,0)])
-    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.875,790),(12.75,792),(13.25,774),(13.875,788),(14.375,790),(14.75,782),(15.25,786),(15.375,800),(15.625,770),(18.25,-30,sink),(19.2,20),(20.6,4),(21.4,0)]); cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
-    rot=keys(p,[(0.5,204),(1.75,170),(2.5,184),(3.0,192),(3.5,104,ease_out),(4.25,14),(4.75,-17),(5.5,6),(6.0,8),(6.75,-9),(7.375,-7),(8.0,9),(8.625,7),(9.0,-6),(9.5,30),(10.4,26),(10.75,7),(11.125,7),(11.25,-3),(11.875,17),(12.75,18),(13.25,11),(13.875,17),(14.375,17),(14.625,2),(15.25,0),(15.375,8),(15.5,38),(15.75,28),(16.375,35),(17.0,28),(17.75,35),(18.25,32),(19.4,34),(21.4,64)])
+    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.875,790),(12.75,792),(13.25,774),(13.875,788),(14.375,790),(14.75,782),(15.25,786),(15.375,800),(15.625,770),(18.25,110,sink),(19.2,20),(20.6,4),(21.4,0)]); cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
+    rot=keys(p,[(0.5,204),(1.75,170),(2.5,184),(3.0,192),(3.5,104,ease_out),(4.25,14),(4.75,-17),(5.5,6),(6.0,8),(6.75,-9),(7.375,-7),(8.0,9),(8.625,7),(9.0,-6),(9.5,30),(10.4,26),(10.75,7),(11.125,7),(11.25,-3),(11.875,17),(12.75,18),(13.25,11),(13.875,17),(14.375,17),(14.625,2),(15.25,0),(15.375,6),(15.5,28),(15.75,10),(16.375,20),(17.0,11),(17.75,20),(18.25,16),(19.4,34),(21.4,64)])
     h=keys(p,[(0,FH),(8.8,FH),(9.75,FH*1.13),(10.75,FH),(15.5,FH),(18.25,370,sink),(19.5,225),(20.7,150),(21.4,26)]); return cx,cy,rot,h
 def tug(t): return ease_out(prog(t,12.95,13.25))*(1-.7*smooth(prog(t,13.8,14.5)))*(1-smooth(prog(t,15.2,16.2))) # the light above pulls at the Compass, for the first time
 def fool(S,t,p):
@@ -141,6 +141,7 @@ def fool(S,t,p):
     if face in('delight','happy','curious') and (p*8)%31<1: swap={**swap,'eyes':'closed'}
     r=math.radians(rot); foot=(cx-math.sin(r)*h*.5,cy+math.cos(r)*h*.5); q['rot']=rot; kw=dict(x=foot[0],y=foot[1],height=h,rot=rot,seed=13,jitter=.6,t=t); w_=(1 if S.tip else 0)*keys(p,[(11.375,0),(11.875,1),(14.375,1),(14.5,.2),(14.625,0)]); hx,hy=S.tip or (0,0); gap=keys(p,[(11.375,60),(11.875,18),(12.125,12),(12.375,8),(12.625,4),(12.875,4),(13.0,8),(13.375,19),(13.75,19),(14.0,8),(14.375,8),(14.5,40)]); q=reach(S.fool,q,kw,(hx-gap,hy+1),w_)
     F=S.fool; two=q['two']; q=both(F,q,two); hc=1-smooth(prog(p,4.0,4.4)) # falling, he holds the crown on his cap
+    if two>.9 and q['GY']<-250: F=S.foolP
     if hc>0: F=S.foolC if hc>.5 else F; q['HL']=lerp(q['HL'],302+q['torso'],hc); M=F.solve(pose=rig(F,q),**kw); q=reach(F,q,kw,F.point(M,'crown',455,250),hc,-1)
     gl=smooth(prog(p,12.875,13.125))*(1-smooth(prog(p,17.6,18.4)))*(.82+.18*math.sin(p*9)); wm=max(smooth(prog(t,15.4,16.4)),.8*tug(t))
     sil=smooth(prog(p,19.2,20.0)); deep=max(smooth(prog(p,9.0,9.5))*(1-smooth(prog(p,10.5,11.0))),0); fx=dict(shadow=.34+.22*deep,shadow_off=(6+16*deep,10+26*deep),shadow_blur=12+16*deep,shadow_col=(.01,.015,.07),rim=.4,flat=.80*sil,flatcol=(.10,.025,.03),tint=(1+.20*wm,1+.03*wm,1-.20*wm))
