@@ -15,6 +15,8 @@
 {"t":10.375,"s":"syn:tock","g":-23,"k":{"p":1.7},"key":"the crown is lifted off","note":"only a drawing of a crown now"},
 {"t":11.375,"s":"syn:whoosh","g":-23,"k":{"d":0.45,"lo":300,"hi":1800,"l":0,"r":0.25,"peak":0.35,"seed":1773},"key":"HE THROWS THE CROWN"},
 {"t":11.875,"s":"syn:tink","g":-18,"k":{"f":1176,"q":0.04},"pan":0.25,"key":"it catches on the edge"},
+{"t":12.0,"s":"syn:tink","g":-22,"k":{"f":1048,"q":0.04},"pan":0.25,"note":"it rocks on the edge"},
+{"t":12.125,"s":"syn:tink","g":-20,"k":{"f":1176,"q":0.04},"pan":0.25},
 {"t":12.25,"s":"syn:breath","g":-29,"k":{"d":0.3,"seed":1774,"lo":600,"hi":2400,"up":0},"pan":0.25,"note":"it slips in, and never lands"},
 {"t":12.75,"s":"hold","len":2.2,"max":-49,"note":"GREAT SILENCE 3. The crown falls and never lands. Do not fill it"},
 {"t":13.5,"s":"syn:breath","g":-33,"k":{"d":0.9,"seed":1775,"lo":250,"hi":1300,"up":0},"pan":-0.1,"note":"he sighs, far below everything"},

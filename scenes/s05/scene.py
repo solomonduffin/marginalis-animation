@@ -7,6 +7,7 @@ import os,sys; H0=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 from kit import *
 from kit.puppet import mat
 import numpy as np, math
+from kit.hands import fists
 from moves import *; from crowd import Crowd,TOWN
 DUR=16.; C='assets/cut/s05/'; P='assets/plates/s05/'; K='assets/cut/cast/'; FO='assets/cut/fool/'; P2='assets/plates/s02/'; C2='assets/cut/s02/'
 sin,cos,pi=math.sin,math.cos,math.pi; lin=lambda u:u
@@ -26,7 +27,7 @@ class Aged:
     def tex(s,a,key=None): return s.S.tex(age(a,max(3.,a.shape[0]*.0125)),key=('s05aged',)+tuple(key or ()))
 def setup(S):
     from PIL import Image; old=lambda f,w:S.tex(age(Image.open(f).convert('RGBA'),w),key=('s05aged',f))
-    S.fool=Puppet(S,FO+'motley'); S.solid=Puppet(S,C+'fool_sun'); S.big=Puppet(S,C+'fool_big'); S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange'); S.cpB=Puppet(S,C+'bearer_pink'); S.coB=Puppet(S,C+'bearer_orange')
+    S.fool=fists(S,Puppet(S,FO+'motley')); S.big=fists(S,Puppet(S,C+'fool_big'),left=False); S.mar=Puppet(S,FO+'marotte_short'); S.marB=Puppet(S,C+'marotte_big'); S.b1=Puppet(S,K+'builder1_rig'); S.b2=Puppet(S,K+'builder2_rig'); S.cp=Puppet(S,K+'crown_bearer_pink'); S.co=Puppet(S,K+'crown_bearer_orange'); S.cpB=Puppet(S,C+'bearer_pink'); S.coB=Puppet(S,C+'bearer_orange')
     S.crowd=Crowd(Aged(S),TOWN,seed=5); S.loaf=[S.tex(C+f'loaf{i}.png') for i in range(27)]; S.birds=[S.tex(C+f'bird{i}.png') for i in range(1,8)]
     for n in('sky','ground','cloud','cloud0','cloud1','cloud2','hut','chapel','tree'): setattr(S,'p_'+n,S.tex(P+n+'.png'))
     for n in('sun2q_asleep','sun2q_awake','b1_wow','b2_wow','sun2_awake','sun2_asleep','sun2_happy','sun2_disc','sun2_ring','sun2_rays','palace'): setattr(S,'c_'+n,S.tex(C+n+'.png'))
@@ -211,44 +212,39 @@ def fool_state(t):
     base=BASE; br=1.2*sin(p*1.6)*(CUT+.3<p<T1)      # he breathes, but not in the pictures where only one thing may move
     L=dict(eyes='left'); k=1.38; IN=dict(armL=24,foreL=-86,armR=-6,foreR=-30)          # the crown is too big for him: k times the one that will sit there in the end
     US=dict(armL=26,foreL=60,head=8,torso=1,crest=14); FW='fwd'
-    BR=dict(sB=-9,hB=40); RE=lambda a,h: dict(sO=a,hO=-141+h)            # his sleeve and hand of this size (bake_arm.py): on the breast; reaching out: angle of the arm, bend of the wrist
+    UPC=lambda a,y=-330:(a,0,y)            # his free arm is one painting per pose (bake_bust.py): the last word of each line is its name; UPC: the cap rises THROUGH the crown and curls out of its top
     CB=dict(crown=(6,8,462,k,k)); HI=lambda dx,dy,r=0: (r,dx,dy,k,k); BB=dict(armR=-6,foreR=-30,h_compass=HC)
-    F=[(CUT,'power',VPOSE,{'mouth':'grin'},''),(T1,'power',dict(VPOSE,**BR),{'mouth':'grin'},'aBreast'),
-       (T1+.625,'calm',dict(BR,armR=-2,head=17,torso=7,crest=12),{'eyes':'right','brows':'one','mouth':'flat'},'aBreast'),                 # one short look down at the Marotte ...
-       (T1+1.,'wonder',dict(RE(62,14),armR=2,head=-16,torso=-11,crest=-18),{'eyes':'left','brows':'up','mouth':'o'},'aReach'),                  # ... and away: there is something golden
-       (T1+1.375,'calm',dict(US,**BR),{'eyes':FW,'brows':'flat','mouth':'flat'},'aBreast'),(T1+1.625,'calm',dict(US,**BR),{'eyes':'closed','brows':'flat','mouth':'flat'},'aBreast'),(T1+1.75,'calm',dict(US,head=-14,torso=-4,crest=-16,**BR),{'eyes':'left','brows':'flat','mouth':'flat'},'aBreast'),        # us; a blink; the crown again
-       (CR-.375,'curious',dict(RE(44,20),head=-13,torso=-7,crest=-16),{'eyes':'left','brows':'up','mouth':'smirk'},'aReach'),(CR-.25,'delight',dict(RE(66,4),armR=0,head=-14,torso=14,crest=-16),L,'aReach'),(CR-.125,'power',dict(armR=0,head=-12,torso=3,crown=HI(-1000,-250,-8)),{'eyes':'left','mouth':'grin'},'grip'),
+    F=[(CUT,'power',VPOSE,{'mouth':'grin'},''),(T1,'power',dict(VPOSE),{'mouth':'grin'},'breast'),
+       (T1+.625,'calm',dict(armR=-2,head=17,torso=7,crest=12),{'eyes':'right','brows':'one','mouth':'flat'},'breast'),                 # one short look down at the Marotte ...
+       (T1+1.,'wonder',dict(armR=2,head=-16,torso=-11,crest=-18),{'eyes':'left','brows':'up','mouth':'o'},'reach'),                  # ... and away: there is something golden
+       (T1+1.375,'calm',dict(US),{'eyes':FW,'brows':'flat','mouth':'flat'},'breast'),(T1+1.625,'calm',dict(US),{'eyes':'closed','brows':'flat','mouth':'flat'},'breast'),(T1+1.75,'calm',dict(US,head=-14,torso=-4,crest=-16),{'eyes':'left','brows':'flat','mouth':'flat'},'breast'),        # us; a blink; the crown again
+       (CR-.375,'curious',dict(head=-13,torso=-7,crest=-16),{'eyes':'left','brows':'up','mouth':'smirk'},'reach2'),(CR-.25,'delight',dict(armR=0,head=-14,torso=14,crest=-16),L,'lean'),(CR-.125,'power',dict(armR=0,head=-12,torso=3,crown=HI(-1000,-250,-8)),{'eyes':'left','mouth':'grin'},'take'),
        # 13.5 the crown is on, his hand still at its rim; 13.75 the hand goes to his breast: how he likes himself
-       (CR,'power',dict(BB,head=3,torso=1,root=(0,0,14),crown=(0,0,-190,k,k*.95)),{'eyes':'up','brows':'up','mouth':'smirk'},'grip'),(CR+.125,'power',dict(BB,head=-2,torso=-2,crown=(0,0,-205,k,k)),{'mouth':'grin'},'grip'),
-       (CR+.25,'power',dict(BB,**BR,head=-5,torso=-6,crown=(0,0,-205,k,k)),{'mouth':'grin'},'aBreast'),
+       (CR,'power',dict(BB,head=3,torso=1,root=(0,0,14),crest=UPC(10,-300),crown=(0,0,-190,k,k*.95)),{'eyes':'up','brows':'up','mouth':'smirk'},'set'),(CR+.125,'power',dict(BB,head=-2,torso=-2,crest=UPC(-4),crown=(0,0,-205,k,k)),{'mouth':'grin'},'set2'),
+       (CR+.25,'power',dict(BB,head=-5,torso=-6,crest=UPC(6),crown=(0,0,-205,k,k)),{'mouth':'grin'},'breast'),
        # it is too big: for a moment his own eyes are back, and doubt; it tips, slides to the brow, drops over his eyes
-       (CR+.5,'worry',dict(BB,**BR,head=-3,torso=-5,crown=(9,40,-150,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'aBreast'),(BL-.125,'shock',dict(BB,**BR,head=-4,torso=-6,crown=(15,50,120,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'aBreast'),
-       (BL,'blink',dict(BB,**BR,head=9,torso=2,root=(0,0,7),crown=(3,8,500,k,k*.92)),{'mouth':'o'},'aBreast'),(BL+.125,'blink',dict(BB,**BR,head=2,torso=-3,**CB),{'mouth':'flat'},'aBreast'),
+       (CR+.5,'worry',dict(BB,head=-3,torso=-5,crest=UPC(8,-290),crown=(9,40,-150,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'breast'),(BL-.125,'shock',dict(BB,head=-4,torso=-6,crest=UPC(14,-150),crown=(15,50,120,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'breast'),
+       (BL,'blink',dict(BB,head=9,torso=2,root=(0,0,7),crown=(3,8,500,k,k*.92)),{'mouth':'o'},'breast'),(BL+.125,'blink',dict(BB,head=2,torso=-3,**CB),{'mouth':'flat'},'breast'),
        # blind, he feels for the world with his empty hand: low, high; the fingers find the rim
-       (BL+.375,'blink',dict(BB,**RE(48,8),head=-9,torso=-7,**CB),{'mouth':'wobble'},'aReach'),(BL+.5,'blink',dict(BB,**RE(76,40),head=-5,torso=-4,**CB),{'mouth':'o'},'aReach'),(BL+.625,'blink',dict(BB,head=-3,torso=-3,**CB),{'mouth':'flat'},'find'),
+       (BL+.375,'blink',dict(BB,head=-9,torso=-7,**CB),{'mouth':'wobble'},'low'),(BL+.5,'blink',dict(BB,head=-5,torso=-4,**CB),{'mouth':'o'},'high'),(BL+.625,'blink',dict(BB,head=-3,torso=-3,**CB),{'mouth':'flat'},'find'),
        # 15.0 they hook under it, he pushes with all his might; 15.125 up it goes
-       (BL+.75,'blink',dict(BB,head=8,torso=3,root=(0,0,12),crown=(10,8,410,k,k)),{'mouth':'mad'},'grip'),
-       (UPP,'power',dict(BB,head=-3,torso=-3,crest=14,crown=(-4,0,-110,1.25,1.25)),{'mouth':'grin'},'grip')]
+       (BL+.75,'blink',dict(BB,head=8,torso=3,root=(0,0,12),crown=(10,8,410,k,k)),{'mouth':'mad'},'hook'),
+       (UPP,'power',dict(BB,head=-3,torso=-3,crest=UPC(6,-230),crown=(-4,0,-110,1.25,1.25)),{'mouth':'grin'},'push')]
     if p>=TO+.2:
         f=dict(x=0,y=180,flip=True,pose=add(LAST,dangle(p,.7)),face='power',swap={'mouth':'smirk'},show=('compass','crown'))      # scene 06 begins with exactly this
-        if p<TO+.3: f['pose'].update(BR,tB=9+dangle(p,1.)['tasA']); f['show']+=('aBreast','cap'); f['big']=True                     # in the first pose of the move he is still large: still the sleeve of the close-up
+        if p<TO+.3: f['pose']['t_breast']=9+dangle(p,1.)['tasA']; f['show']+=('a_breast',); f['big']=True                     # in the first pose of the move he is still large: still the arm of the close-up
         return f
     i=max([0]+[j for j,f in enumerate(F) if p>=f[0]-.06]); t0,fc,a,sw,g=F[i]; dp=t0+min(.25,p-t0) if p>=T1 else p       # after a new pose the tassels swing twice more, then all is still
     q=int(round((p-T1-1.75)*8)); f=dict(x=0,y=180,flip=True,pose=add({**base,**a},dict(torso=br,head=br*.5),dangle(dp,.7),{'earL':(14,-12,6)[q],'earR':(-12,10,-5)[q]} if 0<=q<3 else {}),face=fc,swap=sw,show=(('compass','crown') if p>=CR-.06 else C1),hide=('eyes','brows') if BL-.05<=p<UPP-.05 else ())
-    if g in('grip','find'): f['pose'],f['show']=hold(f['pose'],t,g),f['show']+(('aLift',) if g=='grip' else ('aLift','aFind'))
-    elif g: f['show']+=(g,); f['pose']['tB']=9+dangle(dp,1.)['tasA']; f['pose']['tO']=-f['pose'].get('sO',0)+dangle(dp,1.)['tasA']
-    if g: f['show']+=('cap',)
+    if g: f['show']+=('a_'+g,); f['pose']['t_'+g]=dangle(dp,1.)['tasA']-(f['pose'].get('torso',0) if not isinstance(f['pose'].get('torso',0),tuple) else 0)
     f['big']=bool(g); return f
-def hold(pose,t,g):
-    """his hand holds the crown wherever the crown is: shoulder, wrist and finger tips are worked out from it (two links, the wrist always on the far side of the head)"""
-    B=RIG[0]; M=B.solve(0,180,520,pose,True,seed=4,t=t); px=(112.,338.) if g=='grip' else (52.,330.); v=np.linalg.inv(M['torso'])@M['crown']@np.array([px[0],px[1],1.]); P=B.parts; A=np.array(P['sL']['at']); w=(np.array(P['hG']['at'])-np.array(P['sL']['pivot']))*P['sL']['scale']; L1=math.hypot(*w); L2=168. if g=='grip' else 212.; a0=math.atan2(w[1],w[0])
-    d=v[:2]-A; D=min(max(math.hypot(*d),abs(L1-L2)+4),L1+L2-3); b=math.atan2(d[1],d[0]); c=math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)); f=min((b+c,b-c),key=lambda q:math.cos(q)); W=A+L1*np.array([math.cos(f),math.sin(f)]); h=math.atan2(v[1]-W[1],v[0]-W[0]); sL=math.degrees(f-a0); return {**pose,'sL':sL,('hG' if g=='grip' else 'hO2'):math.degrees(h)+90-sL,'tL':-sL}
-RIG=[None]; HC=84.          # how the Compass hangs in the close-up: no loose end of its arc in the corner
+RIM=(50.,338.)          # where the fist takes the crown, in the crown's own pixels (bake_bust.py)
+HC=84.          # how the Compass hangs in the close-up: no loose end of its arc in the corner
 LAST=dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4)      # the last picture: compass high in one hand, the other fist on his hip, his weight on one leg, the other knee bent. Never again two arms down and out before that halo
 BASE=dict(armL=20,foreL=34,armR=-4,foreR=-26,h_compass=60,legL=17,shinL=-8,legR=-13,shinR=5)
 VPOSE=dict(armL=46,foreL=-88,armR=-128,foreR=10,head=9,torso=-8,h_compass=40,legL=30,shinL=-24,legR=-15,shinR=5,crest=10)      # the show-off: compass high, fist on the hip, one knee bent. Never two arms out (it would read as a cross before that halo)
 def fool(S,t):
-    RIG[0]=S.big; f=dict(fool_state(t)); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
+    f=dict(fool_state(t)); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
     if 3.0<t<CUT: ground(S,x,max(y,440 if t>6.97 else y)+2,190,20,.42 if y>300 else .2)
     if t>=CUT: ground(S,x,y+2,130,18,.5)
     b=3.2/cam(t)[2]**.7 if t<CR else 0.       # a paper edge like the villagers have: he stands clear of sky, sun and crowd
@@ -386,8 +382,8 @@ def crown(S,t,M):
     if p<T1+.875 or p>=CR-.06: return
     kw=dict(shadow=.35,shadow_blur=8,shadow_off=(4,8),rim=.2); g=.8*math.exp(-abs(t-T1-1.03)*5)+(.35+.35*sin(t*5) if t>T1+1.625 else 0); x,y=S.hands; r=0
     if p>=CR-.125:            # in his hand
-        S.sprite_m(FO+'motley/crown.png',M['crown'],glint=g,**kw); B=S.big; Q={k:v for k,v in B.parts.items() if k in('hG','sL')}; [S.sprite_m(os.path.join(B.dir,B.parts[n]['img']),M[n],edge=.85) for n in('hG','sL')]; return
-    if p>=CR-.25: hx,hy=S.big.point(M,'hO',150,120); x,y,r=x*.45+hx*.55,min(y,hy)-26,-28
+        S.sprite_m(FO+'motley/crown.png',M['crown'],glint=g,**kw); B=S.big; S.sprite_m(os.path.join(B.dir,'a_take.png'),M['a_take'],edge=.85); return
+    if p>=CR-.25: hx,hy=S.big.point(M,'a_lean',*S.big.parts['a_lean']['palm']); x,y,r=x*.45+hx*.55,min(y,hy)-26,-28
     S.sprite(FO+'motley/crown.png',x,y+8,w=126 if p<CR-.25 else 112,anchor=(.5,.72),rot=r,glint=g,**kw)
 def kneelers(S,t):
     """the nearest row: backs and shoulders, they hide his feet"""

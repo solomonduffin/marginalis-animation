@@ -14,11 +14,12 @@
 | 13.5 to 17.5 | one shot. Close, blank backs, the sun a pale disc: still pleased (13.5); he bends to the blank face of the lady who had smiled at him, whole in the picture beside his hand, and the smile goes (13.75 to 14.0); calls her with his open hand (14.125), lets the head hang (14.625); the blue comes up behind him (from 14.5), then the crown and the veiled faces (15.0 to 15.7), and he does not see it. He looks aside (15.375), gapes (15.625), his left hand open, turns (15.75), his face over his shoulder, looking up (15.875 to 16.375, four poses); from 16.375 we see him from behind, head laid back, the Compass sinking. From 16.375 to 17.5 the camera draws back until the whole Form is there |
 | 17.5 to 18.375 | wide: nothing moves but the gold |
 | 18.375 to 20.0 | close, from behind, the starry breast before him: still (to 18.75); the robe slides off (18.75 to 19.4), he looks after it over his shoulder, then down at himself (19.125); from 19.5 he looks up again, a small man in blue and tan |
-| 20.0 to 21.875 | wide: the arms open (seen from 20.1 to 21.4), then still |
-| 21.875 to 25 | his feet leave the floor, he falls upwards, feet first; the Marotte ducks (22.125), leaps out of the crowd (22.375) and flies right behind him, whole stick in the open night (22.6 to 23.5); we fly past both into the stars (24.0) |
+| 20.0 to 21.625 | wide: the wheel opens pair by pair from the bottom up (20.0 to 21.2), behind it a darker ring of open hands (20.55 to 21.4), then still |
+| 21.625 to 22.375 | close, from behind: he starts (21.75), steps back towards us (21.875, 22.0), his heel goes over the broken edge (22.125), he goes over (22.25) |
+| 22.375 to 25 | wide: he is in the air, tips over and falls upwards, feet first; the Marotte leaps out of the crowd (22.375) and flies right behind him, whole stick in the open night (22.6 to 23.5); we fly past both into the stars (24.0) |
 
 ## Sources (all "use": film)
-- The Form: `vishvarupa_mia` (Minneapolis Institute of Art), cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py`, calmed by `bake_world2.py breast` and `bake_world3.py breast`. Faces, arms, crown, garlands are the painter's own pixels. NOT in the painting: the strands of the breast are lapis with stars from the start; the four small faces and the leaf with writing in the breast are covered with the painting's own strands; the back of one round shield is painted in; the outer rings repeat its own arms; the blue ground is rebuilt from its ground; the gold rays are drawn (`bake_sky.py`).
+- The Form: `vishvarupa_mia` (Minneapolis Institute of Art), cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py`, calmed by `bake_world2.py breast` and `bake_world3.py breast`. Faces, arms, crown, garlands are the painter's own pixels. NOT in the painting: the strands of the breast are lapis with stars from the start; the four small faces and the leaf with writing in the breast are covered with the painting's own strands; the back of one round shield is painted in; the wheel is twenty of its own arms, each a different drawing (only the blessing hand at the top stands on both sides), with the weapons silver again as they were painted before the silver went black (`bake_wheel.py`); the ring behind them is its own open hand; the hand that held the leaf is that open hand too, the rest is mended by `bake_body.py`; the blue ground is rebuilt from its ground; the gold rays are drawn, one stroke each (`bake_wheel.py`).
 - Japanese world: `yashima_screen`, `ichinotani_screen` (gold clouds, pines, hills, waves), `night_parade_mia`, cast puppets of docs/cast/world.md. `bake_world3.py` gives the clouds clean scalloped edges and paints out the writing on the oni and the lantern (own copies: assets/cut/s12/oni_rig, lantern_rig).
 - Persia `white_div_shahnama`; Ethiopia `w838_canon_table_birds`, `w659_archangel_michael` (Walters, W.659 CC BY-NC-SA); book strip `nuttall_75`, screenfold Codex Borgia; meadow: our own page (out/handover/page_full_clean.png); tower: assets/cut/s09/tower.png through s11's front and back halves; rabbits Walters W.102; opening picture: last frame of `out/scenes/s11.mp4`.
 
@@ -45,10 +46,10 @@
 - **15.75: he turns round, one swish of the heavy robe; 15.875 he stands and looks up**
 - 16.375 to 17.5: we draw back, the tone opens until the whole Form is there
 - **17.5 to 18.75: a held breath**
-- 18.75 to 19.4: the heavy robe slides down and over the edge
-- 20.0 to 21.4: three ranks of arms open, one behind another
+- 18.75 to 19.5: the heavy robe falls in on itself, hits the floor at 19.25, spreads and stays there
+- 20.0 to 21.2: ten pairs of arms open, from the bottom up, one every 0.075; 20.55 to 21.4 the quiet ring behind them
 - 21.4 to 21.875: the whole Form, open and still: the longest note
-- 21.875: his feet leave the floor, the bells of the cap turn over
+- 21.75: he starts, breath in; 21.875 and 22.0 two steps back; **22.125 the heel over the edge, a bit of stone**; 22.25 he goes over, the bells of the cap turn over; 22.375 he is in the air
 - 22.125: the Marotte ducks; 22.375 it leaps, one bell; to 23.6 both rise, he above, it below
 - 22.1: the flight begins (felt from 22.4), fastest at 23.6, at rest at 25.0: only stars
 - the gold breathes with a period of 4.6 s, brightest at 17.2 and 21.8
@@ -65,7 +66,6 @@
 - 5.75 to 6.75: the first lords drop in from above before the book they come from is in the picture.
 - 12.1 to 12.7: some figures are still in colour a pose or two after the ring has passed them; the ground under them is already blank.
 - The wheel floor of the tower carries small number signs of the old print (the tower is shared by the whole film).
-- The outer rings of arms repeat the painted arms; a patient eye will find it.
 - 15.1 to 15.5: the crown of the Form passes right behind his head.
 - 14.6 to 16.3 the blue ground is enlarged about two and a half times and a little soft.
 - 15.875 to 16.25: his head is before the lowest row of faces; the veil keeps them apart.
@@ -74,6 +74,7 @@
 ## If a neighbour changes
 - s11's last frame: setup runs `last11.py` by itself when `out/scenes/s11.mp4` is newer, and plays out/handover/s11_tail/00..17.jpg on the sheet (0 to .75 s) if they belong to that video; else the still. Render s12 again.
 - s13's stars: run `bake_stars.py`, then render s12 again.
-- The parts: `bake_world.py`, `bake_world2.py`, `bake_world3.py`, `bake_back.py`, in this order.
+- The parts: `bake_world.py`, `bake_world2.py`, `bake_world3.py`, `bake_back.py`, `bake_back2.py`, `bake_wheel.py`, `bake_body.py`, in this order.
 
 MOVED: 16.25 -> 16.375, he shows us the back of his head (his look up over the shoulder is held four poses, from 15.875); no sound hangs on it
+MOVED: 21.875 -> 22.375, his feet leave the floor (new before it, for the director's point of 04:55: 21.75 he starts, 21.875 and 22.0 steps back, 22.125 heel over the edge, 22.25 he goes over); the Marotte still leaps at 22.375

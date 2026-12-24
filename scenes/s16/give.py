@@ -3,7 +3,7 @@ Everything here is a function of the pose clock (8 a second), except the Compass
 import math,numpy as np,tl
 from kit.motion import keys,pick,dangle,add,smooth
 PLACE=(-450.,860.,960.)      # his feet are below the picture: head to knees
-LAY=22.375      # the fist opens, the Compass lies on the palm
+LAY=22.75      # the fist opens, the Compass lies on the palm
 B=dict(armL=12,foreL=6,legL=2,legR=-2)
 # head: angle, 0,0, mirrored
 def H(a): return (a,0,0,-1,1)
@@ -18,18 +18,19 @@ GIVEo=dict(B,armR=-84,foreRo=-22,torso=9,head=-6,root=(0,10,0))
 GIVE =dict(B,armR=-76,foreRo=-28,torso=6,head=-9,root=(0,5,0))                        # held out on the open hand
 LET  =dict(B,armR=-82,foreRo=-30,torso=4,head=-14,root=(0,3,0))                       # the weight is gone
 CALM =dict(B,armR=-74,foreRo=-24,torso=2,head=-10,root=(0,0,0))
-K=[(19.625,LOOK),(20.25,LOOK),(20.375,LOOK2),(20.75,LOOK2),(20.875,UPm),(21.0,UP),(21.625,UP),(21.75,HUG),(22.25,HUG),(22.375,OPEN),(22.625,OPEN),(22.75,GIVEo),(22.875,GIVE),(23.5,GIVE),(23.75,LET),(24.375,LET),(24.75,CALM),(26.,CALM)]
+K=[(19.625,LOOK),(20.25,LOOK),(20.375,LOOK2),(20.75,LOOK2),(20.875,UPm),(21.0,UP),(22.25,UP),(22.375,HUG),(22.625,HUG),(22.75,OPEN),(22.75+1e-3,OPEN),(22.875,GIVEo),(23.0,GIVE),(23.5,GIVE),(23.75,LET),(24.375,LET),(24.75,CALM),(26.,CALM)]
 def pose(p):
     ks=sorted({k for _,d in K for k in d}); f=lambda d,k:np.array((lambda v:(v if isinstance(v,tuple) else (v,0,0)))(d.get(k,0)),float)
     o={k:tuple(float(x) for x in keys(p,[(t,f(d,k)) for t,d in K],smooth)) for k in ks}; o={k:(v if any(v[1:]) else v[0]) for k,v in o.items()}; h=o['head']; o['head']=H(h[0] if isinstance(h,tuple) else h); fr=o.get('foreRo',0.); o['foreRo']=0.; o=add(o,dangle(p,.16)); o['foreRo']=(fr,0,0,-1,1); return o      # the forearm is mirrored: thumb up, the palm is a cradle
 def lean(p): return 0.
 def face(p):
-    f=pick(p,[(0,'sad'),(20.875,'wonder'),(21.75,'sad'),(22.375,'worry'),(24.25,'calm')]); sw={}
+    f=pick(p,[(0,'sad'),(20.875,'wonder'),(21.75,'sad'),(22.75,'worry'),(24.25,'calm')]); sw={}
     if p<20.875: sw={'eyes':'down'}
-    if 21.75<=p<22.375: sw={'eyes':'closed'}
-    if 21.0<=p<21.75: sw={'eyes':'up'}
-    if 22.375<=p<22.75: sw={'eyes':'down','brows':'sad','mouth':'flat'}
-    if 22.75<=p<23.625: sw={'eyes':'up','brows':'up','mouth':'flat'}      # brave, and not sure
+    if 21.875<=p<22.375: sw={'eyes':'up','brows':'sad','mouth':'o' if p<22.0 else 'wobble'}      # the eye has opened again and his friend stands in it
+    if 22.375<=p<22.75: sw={'eyes':'closed'}
+    if 21.0<=p<21.875: sw={'eyes':'up'}
+    if 22.75<=p<22.875: sw={'eyes':'down','brows':'sad','mouth':'flat'}
+    if 22.875<=p<23.625: sw={'eyes':'up','brows':'up','mouth':'flat'}      # brave, and not sure
     if 23.625<=p<24.25: sw={'eyes':'up','brows':'up','mouth':'o'}          # it goes
     if any(a<=p<a+.125 for a in(20.375,24.875)): sw={'eyes':'closed'}
     return f,sw
@@ -41,7 +42,7 @@ def at_rest(P):
     if 'g' not in _g: _g['g']=palm(P.solve(*PLACE,pose(23.),False,0,1.,0,5,0))
     return _g['g']
 HINGE=(.40,.045)      # the round head of the Compass in its picture
-def stand(p): return pick(p,[(0,-107.),(22.75,-142.),(22.875,-170.)])      # it lies on the palm; when he holds it out it rises on its round head, towards the eye: the hand below stays free to see
+def stand(p): return pick(p,[(0,-107.),(22.875,-142.),(23.0,-170.)])      # it lies on the palm; when he holds it out it rises on its round head, towards the eye: the hand below stays free to see
 def hinge_off(size,a,k):
     r=math.radians(a); dx,dy=(HINGE[0]-.42)*size[0]*k,(HINGE[1]-.45)*size[1]*k; return np.array([math.cos(r)*dx-math.sin(r)*dy,math.sin(r)*dx+math.cos(r)*dy])
 FLY=[(0.,(0.,0.,-170.)),(.45,(6.,-44.,-160.)),(1.0,(70.,-178.,-84.)),(1.55,(190.,-400.,-24.)),(2.05,(290.,-720.,-4.))]      # after it has left the hand: how far, which way up (the eye follows tl.comp_path, the same way)

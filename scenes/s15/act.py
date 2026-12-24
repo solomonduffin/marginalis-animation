@@ -61,13 +61,22 @@ A_=[(0,STAND,'calm',C),(1.0,GAZE,'wonder',C),(2.5,SEE,'curious',C),(3.0,BACK,'wo
 B_=[(5.0,REACH,'delight',CO),(5.375,STEP1,'happy',CO),(5.5,STEP2,'delight',CO),(5.875,STOP,'curious',CO),(6.0,THINK,'concentrate',CO),(6.25,WIND,'concentrate',CO),(6.375,AIM1,'concentrate',CO),(6.5,AIM2,'concentrate',CO),(6.75,SET,'concentrate',CO),(7.0,JUMP,'shock',CO),(7.125,SHOCK,'shock',CO),(7.25,SHOC2,'shock',CO),(7.375,SHOCK,'shock',CO),(7.5,SHOC2,'shock',CO),(7.625,AFTER,'worry',CO)]
 RUN0,LEAPT,SEAT,DOWN,OFF=8.5,10.25,10.5,11.875,13.875        # he runs; throws himself down; holds on; sits up and sees what he has done; it leaves the ground
 AIMC,STAB,RING,TEAR,FREE,TURN,GONE=14.25,14.5,14.625,15.,15.625,16.375,17.58      # to hold on he drives the Compass into the crest; from its point the gold line runs round him and the castle, as at 6.75; the cap comes off along the line; it is free; he looks where he is going, not back; out of the picture
+def crest(t,x):
+    """the outline of the folded land against the sky: the highest y on screen at every x"""
+    CF=camF(t); q=pxc(ap(body(told(t)),paper(t).reshape(-1,3)),CF)[TR][...,:2]; A=np.concatenate([q[:,0],q[:,1],q[:,2]]); B=np.concatenate([q[:,1],q[:,2],q[:,0]]); x=np.atleast_1d(np.asarray(x,float)); o=[]
+    for v in x:
+        m=(A[:,0]-v)*(B[:,0]-v)<=0; d=B[m,0]-A[m,0]; k=np.where(np.abs(d)>1e-6,(v-A[m,0])/np.where(np.abs(d)>1e-6,d,1),0); o.append(float((A[m,1]+(B[m,1]-A[m,1])*k).min()) if m.any() else 700.)
+    return np.array(o)
+_cut={}
 def cut(t):
-    """the line round the crest along which the cap comes off: middle, half axes"""
-    q=min(t,17.6); CF=camF(q); s0=pxc(ap(body(told(q)),bil(paper(q),11.5,17.)),CF); return float(s0[0])-30,float(s0[1])-15,150.,20.
+    """the line round the crest along which the cap comes off: middle, half axes, height of its two ends (on the outline)"""
+    q=min(t,17.6)
+    if q not in _cut: CF=camF(q); s0=pxc(ap(body(told(q)),bil(paper(q),11.5,17.)),CF); cx,rx=float(s0[0])-32,112.; e=crest(q,cx+rx*np.array([-1.08,-1,-.92,.92,1,1.08])); _cut[q]=(cx,.5*(e[:3].mean()+e[3:].mean())+2,rx,19.,float(e[:3].mean())+2,float(e[3:].mean())+2)
+    return _cut[q]
 def isle(t):
     """the last scrap: where his feet stand on screen, his height, its width, its tilt, how far it has come out of the crest"""
-    CF=camF(min(t,FREE)); w=ap(body(told(min(t,FREE))),bil(paper(min(t,FREE)),11.5,17.)); s0=pxc(w,CF); u=t-TEAR; k=max(t-FREE,0.)/(GONE-FREE); up=13*min(max(u/.08,0),1)+30*max(u,0)**1.4*(1+.12*math.sin(u*17))
-    x=float(s0[0])+7*min(max(u,0)/.5,1)*math.sin(u*9)*(1-min(k*2,1))+905*k**1.5; y=float(s0[1])-up*(1-.55*k)-150*k**.95+6*math.sin(t*2.6)*k; q=float(ss(t,FREE-.1,GONE)); h=TOP*(1-.42*q); ro=(8.5*math.exp(-max(u,0)*1.5)*math.sin(u*8.4) if u>0 else 0.)+5*k; return x,y,h,h*(1.38-.36*float(ss(t,TEAR+.3,16.6))),ro,up
+    CF=camF(min(t,FREE)); w=ap(body(told(min(t,FREE))),bil(paper(min(t,FREE)),11.5,17.)); s0=pxc(w,CF); u=t-TEAR; k=max(t-FREE,0.)/(GONE-FREE); up=13*min(max(u/.08,0),1)+62*max(u,0)**1.4*(1+.12*math.sin(u*17))
+    x=float(s0[0])+7*min(max(u,0)/.5,1)*math.sin(u*9)*(1-min(k*2,1))+905*k**1.5; y=float(s0[1])-up*(1-.55*k)-150*k**.95+6*math.sin(t*2.6)*k; q=float(ss(t,FREE-.1,GONE)); h=TOP*(1-.42*q); ro=(8.5*math.exp(-max(u,0)*1.5)*math.sin(u*8.4) if u>0 else 0.)+5*k; return x,y,h,h*(1.22-.20*float(ss(t,TEAR+.3,16.6))),ro,up
 TOP=272.        # his height on the crest, px
 def where(t):
     """his place on the paper (row, ridge) in shot C"""

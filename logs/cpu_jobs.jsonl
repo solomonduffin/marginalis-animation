@@ -210,3 +210,7 @@
 {"at": "05:23:42", "label": "s07 bake king", "wait": 0.0, "run": 28.8}
 {"at": "05:24:23", "label": "s11 bake portrait", "wait": 0.0, "run": 5.1}
 {"at": "05:24:49", "label": "s11 bake portrait", "wait": 0.0, "run": 5.1}
+{"at": "05:26:18", "label": "s07 bake arms", "wait": 0.0, "run": 1.8}
+{"at": "05:27:16", "label": "s07 bake arms", "wait": 0.0, "run": 51.0}
+{"at": "05:30:23", "label": "s15 ink", "wait": 0.0, "run": 66.0}
+{"at": "05:32:35", "label": "s15 ink", "wait": 0.0, "run": 116.3}

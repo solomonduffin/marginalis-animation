@@ -1,7 +1,7 @@
 """ROUND 05:20: the emperor in ONE hand, the hand of his face. All his cloth is now the real painted robe of the Cloisters card (assets/cut/fool/motley/robe.png, king_nooses family, CC0):
 crimson, broken folds, brown line. Chest = the scan. Every arm pose = one drawing, shoulder to cuff, the folds of the scan led along the bent arm, bunched at the elbow. Lap and train = the same cloth over the old knees.
 bake_r2.py [torso] [train] [arms] [hands] [compass]"""
-import sys,json; sys.path.insert(0,'scenes/s07'); from bake_r1 import *
+import sys,json,os; sys.path[:0]=['scenes/s07',os.getcwd()]; from bake_r1 import *
 import re
 SRC=rgba('assets/cut/fool/motley/robe.png'); BX0,BX1,BY0,BY1=222,758,400,1270
 INK=np.array([.17,.055,.05],np.float32); DK=np.array([.27,.02,.045],np.float32); HI=np.array([.90,.21,.13],np.float32); PINK=np.array([.90,.42,.32],np.float32)
@@ -56,7 +56,7 @@ def arm(f,fs,side,name,seed):
     # where one part of the arm lies over the other: a line and a small painted dark
     jump=(cv2.dilate(mS,np.ones((3,3),np.uint8))-cv2.erode(np.where(mS<0,1e6,mS),np.ones((3,3),np.uint8))>60)&(cv2.erode((mS>=0).astype(np.uint8),np.ones((5,5),np.uint8))>0); jl=blur(jump.astype(np.float32),1.1); over(c,INK,np.clip(jl*1.5,0,1)*.9); low=blur(jump.astype(np.float32),9)*(mS<se); over(c,DK*.7,np.clip(low*5,0,1)*.6)
     over(c,INK,inkline(al,seed)); mx=ss(0,60,mS); open_=ss(.0,1.,mS/70.+nz*.8+.15); al=al*np.where(mS<90,open_,1)
-    wr(K2+name,c,al); return dict(img=name,x=x0,y=y0)
+    wr(K2+name,c,al); wr(K2+name[:-4]+'_c.png',c,al*ss(-3,-1,mS-lw)); return dict(img=name,x=x0,y=y0)
 def arms():
     """every pose of the right and the left arm that scene.py uses (poseF at 8 a second)"""
     import importlib.util as iu; sp=iu.spec_from_file_location('sc7','scenes/s07/scene.py'); m=iu.module_from_spec(sp); sp.loader.exec_module(m); out={}; done={}
@@ -90,7 +90,7 @@ def train():
     # the two knees come forward: bright tops, a dark round their sides, hatching that follows the round
     hat=np.zeros((H,W),np.float32); R=np.random.RandomState(4)
     for sg,(kx,ky) in((-1,(-158,372)),(1,(158,366))):
-        r=np.sqrt(((X-kx)/128)**2+((Y-ky-34)/(118+0*Y))**2); dm=ss(1.02,.35,r+nz*.35) if False else 1-ss(.30,.98,r+nz*.45); dm=dm*(1-ss(ky+40,ky+170,Y)); c=c*(1-dm[...,None]*.34)+HI*(.80+.4*fbm(H,W,8,12,2)[...,None])*dm[...,None]*.34; top=(1-ss(.18,.42,np.sqrt(((X-kx+26)/110)**2+((Y-ky+34)/52)**2)+nz*.3)); c=c*(1-top[...,None]*.30)+PINK*top[...,None]*.30
+        r=np.sqrt(((X-kx)/128)**2+((Y-ky-34)/(118+0*Y))**2); dm=ss(1.02,.35,r+nz*.35) if False else 1-ss(.30,.98,r+nz*.45); dm=dm*(1-ss(ky+40,ky+170,Y)); c=c*(1-dm[...,None]*.46)+HI*(.80+.4*fbm(H,W,8,12,2)[...,None])*dm[...,None]*.46; top=(1-ss(.18,.42,np.sqrt(((X-kx+26)/110)**2+((Y-ky+34)/52)**2)+nz*.3)); c=c*(1-top[...,None]*.30)+PINK*top[...,None]*.30
         for a in np.arange(-150,-28,5.5) if True else ():
             aa=math.radians(a); t=np.linspace(0,1,8); rr=1.13-.24*t*R.uniform(.7,1.2); ph=aa+.05*t; px_=(kx+128*rr*np.cos(ph)+W/k/2)*k; py_=(ky+34+128*rr*np.sin(ph))*k
             if a<-118 and sg>0 or a>-62 and sg<0 or True: brush(hat,np.stack([px_,py_],1),3.0*(1-.7*t))
@@ -108,15 +108,15 @@ def hands():
     for i in range(24): x=70+i*13; t=np.linspace(0,1,8); brush(hat,np.stack([x+34*t,880-i*4.5-70*t*R.uniform(.7,1.3)],1),6.*(1-.7*t))
     over(fl,LN,hat*.45); over(fl,LN*.85,ln*(.72+.28*ss(.3,.6,fbm(h,w,60,8,2)))); wr(K2+'fist_r2.png',fl,o[...,3])
     # an open hand in the same pen, seen from its back: it rests on the knee, reaches, lets go. fingers point down as in foreR_open.png (420 x 720), here at 3x of its hand
-    F=3; w,h=420*F,380*F; c=np.zeros((h,w,3),np.float32)+SKN; al=np.zeros((h,w),np.float32); q=lambda L:[(x*F,y*F) for x,y in L]; line=np.zeros((h,w),np.float32); gr=fbm(h,w,9,3,3)
+    F=3; w,h=420*F,380*F; c=np.zeros((h,w,3),np.float32)+SKN; al=np.zeros((h,w),np.float32); q=lambda L:[(x*F,y*F) for x,y in L]; line=np.zeros((h,w),np.float32); gr=fbm(h,w,9,3,3); GR=1+(grain(h,w,2.2,2)-1)*.75
     def lay(L,seed,lw=4.6*F,pink=None):
         nonlocal c,al,line
-        m=fill(h,w,q(L)); f=SKN*(.93+.15*gr[...,None]); 
+        m=fill(h,w,q(L)); f=SKN*(.90+.12*gr[...,None])*GR; 
         if pink: z=np.zeros((h,w),np.float32); cv2.circle(z,(int(pink[0]*F),int(pink[1]*F)),int(pink[2]*F),1.,-1); f=f*(1-blur(z,5*F)[...,None]*.5)+np.array([.86,.42,.33],np.float32)*blur(z,5*F)[...,None]*.5
         dsh=ss(.1,.5,blur(np.roll(m,(-7*F,-7*F),(0,1)),4*F)*0+1-np.roll(m,(-8*F,-9*F),(0,1))+(gr-.5)*.4); f=f*(1-dsh[...,None]*np.array([.18,.30,.32],np.float32)); line*=1-m; c=c*(1-m[...,None])+f*m[...,None]; al=np.maximum(al,m); z=np.zeros((h,w),np.float32); pen(z,q(L),lw,seed,True); z*=blur(al,1)>.3; line=np.maximum(line*(1-m*(z<.1)),z)
     # thumb, palm, four fingers (the forefinger is on the thumb's side, left)
     lay([(150,60),(120,96),(98,140),(84,182),(92,204),(112,204),(132,176),(158,146),(176,110)],1,pink=(96,186,12))
-    fg=[((152,176),(134,262),15.5),((184,190),(176,296),16.5),((216,188),(218,288),16),((244,172),(258,250),14)]
+    fg=[((156,172),(136,268),18.5),((188,188),(178,304),19.5),((221,186),(224,296),19),((250,168),(266,256),16.5)]
     lay([(150,-20),(144,40),(136,96),(136,150),(144,190),(180,206),(222,204),(256,182),(266,140),(262,80),(250,30),(246,-20)],2)
     for i,((x0,y0),(x1,y1),r_) in enumerate(fg):
         dx,dy=x1-x0,y1-y0; L_=math.hypot(dx,dy); ux,uy=dx/L_,dy/L_; nx,ny=-uy,ux; pt=lambda a,b:(x0+ux*a*L_+nx*b*r_,y0+uy*a*L_+ny*b*r_); lay([pt(-.10,.95),pt(.2,1.05),pt(.5,.96),pt(.62,1.06),pt(.92,.88),pt(1.05,.45),pt(1.09,0),pt(1.05,-.45),pt(.92,-.88),pt(.62,-1.06),pt(.5,-.96),pt(.2,-1.05),pt(-.10,-.95),pt(-.2,0)],3+i,pink=(*pt(0.02,0),8))

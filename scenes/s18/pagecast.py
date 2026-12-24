@@ -25,27 +25,23 @@ def bl(p,at,base='calm',alt='blink'): u=(p-at)%4; return alt if u<.13 else base
 SH=dict(shadow=.40,shadow_off=(4,6),shadow_blur=7,rim=.25)
 # who: puppet, x, y (feet), height, flip, arrival (kind, dx, dy, hops)
 WHO=dict(
- rabbitA=('rabbit',-1098,1012,262,0,('hop',420,-120,4)), rabbitB=('rabbit_horn',-858,1016,258,1,('hop',520,-150,4)),
- worrier=('worrier',-1430,912,225,0,('hop',500,-160,5)), nurikabe=('nurikabe',-1352,1118,176,0,('slide',420,60,3)), whome=('whome',-1246,896,200,0,('hop',430,-60,4)),
- laundry=('laundry',-1104,742,218,1,('hop',430,120,5)), oni=('oni',-1262,474,262,0,('hop',560,150,5)), angel=('little_gold',-1280,232,258,1,('fly',420,260,0)), cock=('cock',-1062,252,146,1,('hop',300,40,3)),
- lord=('lord_feather',-1228,-206,262,0,('hop',520,140,4)), simurgh=('simurgh',-1322,-752,240,0,('fly',900,420,0)), cloak=('cloak_one',-1006,-618,216,0,('hop',150,330,3)),
+ rabbitA=('rabbit',-1098,1012,262,0,('hop',420,-120,4)), rabbitB=('rabbit_horn',-858,1016,258,1,('hop',520,-150,4)), whome=('whome',-1246,896,200,0,('hop',430,-60,4)),
+ worrier=('worrier',-1351,846,236,0,('hop',500,-160,5)), oni=('oni',-1204,474,240,0,('hop',560,150,5)), cat=('cat',-1203,-212,236,1,('hop',-300,90,3)), laundry=('laundry',-978,-590,226,0,('hop',430,120,5)), cock=('cock',-632,-752,160,1,('hop',300,40,3)),
  green=('ethiopian_green',-326,-640,156,0,('fly',60,520,0)), sun=('nasca_sun',60,-634,280,0,('rise',0,300,0)), halo=('ethiopian_halo',372,-632,160,0,('fly',-60,520,0)),
- tengu=('tengu_toy',706,-706,232,1,('hop',-160,330,3)), elA=('sheep',1046,-612,226,0,('hop',-260,340,3)), elB=('bull',1398,-742,226,1,('fly',-420,520,0)),
- lantern=('lantern',1346,-500,214,0,('fly',-460,260,0)), neck=('neck',1452,-92,238,0,('hop',-560,120,4)),
- dog=('dog',1322,196,232,0,('hop',-420,60,4)), pig=('pig',1476,330,206,1,('hop',-560,80,5)), cat=('cat',1098,318,212,0,('hop',-300,90,3)),
- sknight=('snail_knight',1388,588,198,0,('slide',300,30,0)), spear=('rabbit_spear',1106,598,214,0,('hop',-300,-60,3)),
- sulker=('sulker',1112,828,206,0,('hop',-380,60,4)), hell=('hellmouth',1372,1112,320,0,('hop',-560,-90,5)), giant=('giant',936,1012,262,1,('hop',-300,-150,4)),
- sewer=('sewer',776,1062,208,1,('hop',-220,-60,3)), stocking=('stocking',640,1046,208,0,('hop',-160,-40,3)))
-ORDER=['sun','simurgh','green','halo','cloak','tengu','lantern','elA','elB','lord','angel','cock','oni','laundry','neck','cat','dog','pig','spear','sknight','whome','sulker','rabbitA','rabbitB','worrier','nurikabe','sewer','stocking','giant','hell']
-FR=[('a',1138,-330,112,44),('c',1444,-392,104,30),('b',1222,-196,92,70),('d',1110,-176,74,40),('e',1318,-206,84,60)]          # polyhedra as fruit: x, y, size, stalk
-HOUSES=[(0,-806,-716,138,62),(1,-640,-690,130,46),(2,-478,-722,138,70)]                                                     # birdhouses: top x, y, height, string
-BIRDS=((-1200,1100,66,0,0,0),(-960,-430,64,1,0,1),(1000,-470,66,0,0,0),(-560,1120,60,1,0,1),(560,-600,58,1,0,1),(1530,-560,58,0,0,0),(-1500,-560,60,0,0,1),(820,640,62,0,0,0))
+ angel=('little_gold',1067,-590,240,0,('fly',420,260,0)), sulker=('sulker',1341,-470,230,0,('hop',-380,60,4)), dog=('dog',1349,218,236,0,('hop',-420,60,4)), sknight=('snail_knight',1212,560,176,0,('slide',300,30,0)),
+ giant=('giant',936,1012,262,1,('hop',-300,-150,4)), sewer=('sewer',776,1062,208,1,('hop',-220,-60,3)), stocking=('stocking',640,1046,208,0,('hop',-160,-40,3)))
+ORDER=['sun','green','halo','angel','cock','laundry','cat','oni','sulker','dog','sknight','worrier','whome','rabbitA','rabbitB','sewer','stocking','giant']
+HEART=[(-1346,17,112,-12),(1206,-242,112,20),(1281,813,112,6)]                       # curls where nobody lives have a flower in the middle, so that the eye can rest
+BIRDS=((-1310,-588,96,0,0,0),(724,-752,96,1,0,1))
+def heart(S):
+    import cv2
+    b=[int(v) for v in json.load(open(PA+'atlas.json'))['items']['orangeflower']['box']]; q=cv2.imread(PA+'atlas.png',-1)[b[1]:b[1]+b[3],b[0]:b[0]+b[2]]; return S.tex(cv2.cvtColor(q,cv2.COLOR_BGRA2RGBA),key='s18heart')
 def sag(a,b,s,n=9): return [(a[0]+(b[0]-a[0])*i/(n-1),a[1]+(b[1]-a[1])*i/(n-1)+4*s*(i/(n-1))*(1-i/(n-1))) for i in range(n)]
 class Cast:
     def __init__(s,S,only=None):
         s.S=S; s.P={k:Mini(S,v[0]) for k,v in WHO.items() if only is None or k in only}; s.T={k:-99. for k in list(WHO)+['line','houses','fruit','cards','sprig','drip']+[f'bird{i}' for i in range(len(BIRDS))]}; s.dur={}; s.big={}
         s.fr={k:S.tex(K+f'fruit_{k}.png') for k in 'abcde'}; s.ho=[S.tex(K+f'house{i}.png') for i in range(3)]; s.card=[S.tex(K+f'card{i}.png') for i in range(5)]; s.back=S.tex(K+'cardback.png'); s.tub=S.tex('assets/cut/cast/tub.png'); s.finch=S.tex(K+'finch.png'); s.bee=S.tex(K+'bee_eater.png')
-        s.sheet=S.tex(K+'sheet.png'); s.robe=S.tex(K+'robe_s.png'); s.hat=S.tex('assets/cut/cast/hat_of_order.png'); s.straw=S.tex('assets/cut/cast/hat_straw.png'); s.pot=S.tex('assets/cut/s02/pot.png'); s.sprig=S.tex('assets/cut/page/sprig_acanthus_a.png'); s.sprig2=S.tex('assets/cut/page/sprig_acanthus_b.png'); s.crown=S.tex('assets/cut/fool/motley/crown.png'); s.M={}
+        s.sheet=S.tex(K+'sheet.png'); s.robe=S.tex(K+'robe_s.png'); s.hat=S.tex('assets/cut/cast/hat_of_order.png'); s.straw=S.tex('assets/cut/cast/hat_straw.png'); s.pot=S.tex('assets/cut/s02/pot.png'); s.sprig=S.tex('assets/cut/page/sprig_acanthus_a.png'); s.sprig2=S.tex('assets/cut/page/sprig_acanthus_b.png'); s.heart=heart(S); s.crown=S.tex('assets/cut/fool/motley/crown.png'); s.M={}
     # ---------------------------------------------------------------- arriving
     def arrive(s,k,p):
         """None = not here yet; else dx,dy,rot,squash,moving"""
@@ -151,9 +147,9 @@ class Cast:
             q=(p+i*.77)%4; hopx=(6 if 1<q<2.5 else 0)*(1 if f else -1); S.sprite(s.bee if b else s.finch,x+hopx,y,h=h*g,rot=r+(12 if 2.9<q<3.15 or 3.3<q<3.5 else 0)*(1 if f else -1),anchor=(.45,.80 if not b else .72),flip=bool(f),shadow=.35,shadow_off=(3,4),shadow_blur=4)
     def draw(s,S,t,skip=(),p=None):
         p=step(t) if p is None else p; s.M={}
-        s.houses(S,t,p); s.fruit(S,t,p); s.line(S,t,p)
         g=s.grown('sprig',p,6)
-        if g>0: r=2*L(p,1); S.sprite(s.sprig2,1366,874,h=262*g,rot=-62+r,anchor=(.18,.98),shadow=.4,rim=.2); S.sprite(s.sprig,1384,874,h=236*g,rot=-32-r,anchor=(.12,.98),shadow=.4,rim=.2)
+        if g>0:
+            for i,(x,y,z,r) in enumerate(HEART): S.sprite(s.heart,x,y,h=z*g,rot=r+2*L(p,1,i*.3),anchor=(.5,.5),sat=.86,shadow=.25,shadow_off=(2,4),shadow_blur=5)
         for k in ORDER:
             if k in skip or k not in s.P: continue
             if k=='rabbitA': s.cards(S,t,p)

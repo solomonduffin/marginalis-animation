@@ -6,7 +6,7 @@ D='assets/cut/s12/form/'; AX=3160.
 class Form:
     def __init__(s,S):
         s.S=S; m=json.load(open(D+'form.json')); s.K=m['K']; s.P=m['parts']; s.im={k:D+k+'.png' for k in s.P}
-        s.im.update({k:D+k+'2.png' for k in('body','breast','hair') if os.path.exists(D+k+'2.png')}); s.kb=m.get('kb',.8); [S.tex(v) for v in s.im.values()]; S.tex(D+'w_H.png'); [S.tex(D+'w_'+k+'.png') for k in s.P if k[0] in 'LR']
+        s.im.update({k:D+k+'2.png' for k in('body','breast','hair') if os.path.exists(D+k+'2.png')}); s.kb=m.get('kb',.8); [S.tex(v) for v in s.im.values()]; S.tex(D+'w_H.png'); [S.tex(D+'x_'+w[0]+'.png') for sd in 'LR' for w in s.WHEEL[sd] if w[0]!='H']; S.tex(D+'w_R0.png')
         s.arms={'L':[f'L{i}' for i in range(12)],'R':[f'R{i}' for i in range(14)]}; s.ang={}
         for sd in 'LR':
             for a in s.arms[sd]: b=s.P[a]['box']; p=s.P[a]['pivot']; c=((b[0]+b[2])/2,(b[1]+b[3])/2); s.ang[a]=math.degrees(math.atan2(c[1]-p[1],c[0]-p[0]))
@@ -59,13 +59,13 @@ class Form:
         """scan point p of part n lands on stage point (X,Y)"""
         b=s.P[n]['box']; c=math.cos(math.radians(rot)); q=math.sin(math.radians(rot)); e=k/s.K; ox,oy=b[0]-p[0],b[1]-p[1]; s.S.sprite_m(D+n+'_f.png',np.array([[c*e,-q*e,X+k*(c*ox-q*oy)],[q*e,c*e,Y+k*(q*ox+c*oy)],[0,0,1.]]),**fx)
     # ------------------------------------------------------------ the wheel: ten arms a side, twenty different drawings, all rooted behind the shoulder
-    # (name, mirrored, elevation above the horizon, reach of the hand in scan pixels from the centre)
+    # (name, mirrored, elevation above the horizon, reach of the hand in scan pixels from the centre); 'H' is the open hand
     CX,CY=411.,3150.
-    WHEEL=dict(L=[('R0',1,70.,1730),('L0',0,61.5,1500),('L1',0,54.,1790),('L3',0,46.,1500),('L2',0,38.5,1800),('L4',0,31.,1500),('L5',0,23.5,1800),('L6',0,16.5,1500),('L7',0,9.5,1830),('L8',0,2.5,1530)],
-               R=[('R0',0,70.,1730),('R2',0,61.5,1500),('R3',0,54.,1790),('R4',0,46.,1500),('R5',0,38.5,1800),('R6',0,31.,1500),('R7',0,23.5,1800),('R8',0,16.5,1500),('R10',0,9.5,1830),('R11',0,2.5,1530)])
+    WHEEL=dict(L=[('L1',0,55.,1790),('H',1,48.5,1560),('L2',0,42.,1800),('L3',0,35.5,1500),('L5',0,29.,1800),('L8',0,22.5,1500),('L7',0,16.,1800),('L6',0,9.5,1500),('L4',0,3.,1830)],
+               R=[('R2',0,55.,1790),('H',0,48.5,1560),('R4',0,42.,1800),('R5',0,35.5,1500),('R3',0,29.,1800),('R6',0,22.5,1500),('R7',0,16.,1800),('R10',0,9.5,1500),('R8',0,3.,1830)])
     def arm_at(s,n,X,Y,k,rot,mir,img=None,p=None,**fx):
         """the shoulder point of arm n lands on stage point (X,Y), turned by rot"""
-        P=s.P[n]; b=P['box']; p=p or P['pivot']; c=math.cos(math.radians(rot)); q=math.sin(math.radians(rot)); f=-1. if mir else 1.; e=k/s.K; ox,oy=f*(b[0]-p[0]),b[1]-p[1]; s.S.sprite_m(D+(img or 'w_'+n)+'.png',np.array([[f*c*e,-q*e,X+k*(c*ox-q*oy)],[f*q*e,c*e,Y+k*(q*ox+c*oy)],[0,0,1.]]),**fx)
+        P=s.P[n]; b=P['box']; p=p or P['pivot']; c=math.cos(math.radians(rot)); q=math.sin(math.radians(rot)); f=-1. if mir else 1.; e=k/s.K; pad=0. if img else 340./s.K; ox,oy=f*(b[0]-pad-p[0]),b[1]-pad-p[1]; s.S.sprite_m(D+(img or 'x_'+n)+'.png',np.array([[f*c*e,-q*e,X+k*(c*ox-q*oy)],[f*q*e,c*e,Y+k*(q*ox+c*oy)],[0,0,1.]]),**fx)
     def wheel(s,x,y,k,t,T0,gap,dur,fx,fx2=None):
         """pair by pair from the bottom up, each a little too far and back, then quite still"""
         for sd,sg in (('L',-1),('R',1)):
@@ -73,18 +73,23 @@ class Form:
             for i in sorted(range(n),key=lambda i:(-W[i][3]>-1600,-i)):       # the far reaching ones lie behind the near ones
                 a,mir,e,rh=W[i]; w=prog(t,T0+(n-1-i)*gap,T0+(n-1-i)*gap+dur)
                 if w<=0: continue
-                u=back_out(w,1.25); p=s.P[a]['pivot']; h=s.hand[a]; vx,vy=(h[0]-p[0])*(-1 if mir else 1),h[1]-p[1]; ln=math.hypot(vx,vy); f=min(1.32,max(1.12,(rh-560)/ln)); E=math.radians(e-24*(1-u)+.30*math.sin(t*.9-i*.5)*smooth(prog(w,.9,1.))); dx,dy=sg*math.cos(E),-math.sin(E)
+                u=back_out(w,1.25)
+                if a=='H':
+                    E=math.radians(e-24*(1-u)+.30*math.sin(t*.9-i*.5)*smooth(prog(w,.9,1.))); s.long_hand(cx,cy,sg,E,(rh-330-1500*(1-u))*k,k*1.22,**fx); continue
+                p=s.P[a]['pivot']; h=s.hand[a]; vx,vy=(h[0]-p[0])*(-1 if mir else 1),h[1]-p[1]; ln=math.hypot(vx,vy); f=min(1.32,max(1.12,(rh-560)/ln)); E=math.radians(e-24*(1-u)+.30*math.sin(t*.9-i*.5)*smooth(prog(w,.9,1.))); dx,dy=sg*math.cos(E),-math.sin(E)
                 rot=math.degrees(math.atan2(dy,dx)-math.atan2(vy,vx)); r=(rh-ln*f)-1500*(1-u); s.arm_at(a,cx+dx*r*k,cy+dy*r*k,k*f,rot,mir,**{**fx,**((fx2 or {}) if rh>1600 else {})})
+    def long_hand(s,cx,cy,sg,E,r,k,**fx):
+        """the open hand on a long arm: the wrist, at (150,300) of the picture, lies at r from the centre"""
+        e=k/s.K; X,Y=cx+sg*math.cos(E)*r,cy-math.sin(E)*r; th=math.atan2(sg*math.cos(E),math.sin(E)); c,q=math.cos(th),math.sin(th); f=float(-sg)
+        s.S.sprite_m(D+'w_H.png',np.array([[f*c*e,-q*e,X-(f*c*e*150-q*e*300)],[f*q*e,c*e,Y-(f*q*e*150+c*e*300)],[0,0,1.]]),**fx)
     def halo(s,x,y,k,t,T0,gap,dur,fx,cols):
         """behind the wheel: a quiet ring of open hands on long arms, darker, only a rhythm"""
-        e=k/s.K
         for sg in (-1,1):
             cx,cy=x+sg*s.CX*k,y+(s.CY-s.YH)*k
             for i in range(9):
                 w=prog(t,T0+i*gap,T0+i*gap+dur)
                 if w<=0: continue
-                u=back_out(w,1.1); E=math.radians(6.+7.5*i-20*(1-u)); r=(2060-1300*(1-u))*k; X,Y=cx+sg*math.cos(E)*r,cy-math.sin(E)*r; th=math.atan2(sg*math.cos(E),math.sin(E)); c,q=math.cos(th),math.sin(th); f=float(-sg) # the wrist, at (150,300) of the picture, lies at r; the hand points outwards
-                s.S.sprite_m(D+'w_H.png',np.array([[f*c*e,-q*e,X-(f*c*e*150-q*e*300)],[f*q*e,c*e,Y-(f*q*e*150+c*e*300)],[0,0,1.]]),**{**fx,'tint':cols[(i*2+(sg>0))%len(cols)]})
+                u=back_out(w,1.1); s.long_hand(cx,cy,sg,math.radians(6.2+6.5*i-20*(1-u)),(2060-1300*(1-u))*k,k,**{**fx,'tint':cols[(i*2+(sg>0))%len(cols)]})
     def rows(s):
         if not hasattr(s,'_rows'):
             s._rows=[]

@@ -21,6 +21,7 @@ class Fool:
     def draw(s,view,kind,pose,t,head='hood',c=0.,lag=0.,cflip=False,crown=False,up=False,face=None,swap=None,zr='all',x=FX,y=GY,seed=3,fx=None,hide=(),zo={},held=False,arms=None,flip=False,worn=False):
         P=s.p[view,kind]; S=s.S; s.M=M=s.solve(view,pose,t,x,y,seed,flip); fx={'edge':.62,**(fx or {})}; fc=P.parts
         hid=set(hide)|set(NOSL)|(ARMS-set(arms) if arms else set())
+        if view=='turn': hid.add('cape')          # the open collar and the buttons of the front view, not a round collar
         if view=='back': hid|=set(FRONTHEAD+(() if up else ('cape',)) if head=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if up else 'armUp'}
         cz=17 if view=='back' and head=='hood' else 11.9; zo={k:v for k,v in zo.items() if k!='armL'}          # his arm has a shoulder of its own now: it lies on the jacket, not behind it
         items=sorted([(zo.get(n,fc[n].get('z',0)) if n!='crest' else cz,n) for n in fc if n not in hid]+([(zo.get('crown',16.5),'crown')] if crown or held else [])+([(11.95,'dome')] if view=='turn' else []))
@@ -229,7 +230,7 @@ def wind(t): return .6*math.sin(t*1.25)+.4*noise1(t*1.9,4)
 DAISY=7.25; LAND=9.125; CR=10.; THROW=11.375; BACK=12.75          # the daisy rises, it lands, his hand goes to the crown, he throws it in, he turns his back again
 def crownpos(p):
     """he throws it; it catches on the edge, thinks about it, and is gone"""
-    i=round((p-THROW)*8); T=[(-258,-52,34,1),(-214,-92,84,1),(-178,-84,136,1),(-152,-52,184,1),(-134,-30,206,1),(-139,-37,198,1),(-129,-28,211,1),(-92,-4,250,.90),(-50,18,312,.68),(-18,34,384,.44),(0,42,450,.24)]
+    i=round((p-THROW)*8); T=[(-258,-52,34,1),(-214,-92,84,1),(-178,-84,136,1),(-152,-52,184,1),(-134,-30,206,1),(-144,-46,182,1),(-127,-25,224,1),(-92,-4,250,.90),(-50,18,312,.68),(-18,34,384,.44),(0,42,450,.24)]
     return T[i] if 0<=i<len(T) else None
 # ================================================================ the others, at the edge
 HB=dict(cat=383.,dog=365.,cock=346.,rabbit=449.)          # head heights in the bust pictures; the head's lower edge is at (420,560) of 840 x 1080

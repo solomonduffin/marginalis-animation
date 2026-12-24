@@ -85,3 +85,6 @@ All times below are SCREEN times.
 - In the collapse (28.22 to 29.2) the last plaster picture of the wide shot (03077) stays; before, the old hands came back there.
 
 MOVED: 10.40 -> 9.65, the third form (the knot) is there; the rush through many forms before it is gone (8.80 to 9.65 is one smooth fold), and from 9.65 to 10.5 the knot is on top of us
+MOVED: new, 21.62 the eye blinks (closed for a moment) and opens on the Marotte, 21.9; her only sound here: one small bell, close and dry
+MOVED: 21.75 -> 22.375, he holds the Compass to his heart
+MOVED: 22.375 -> 22.75, the hand opens; 22.875 -> 23.0 he holds it out; 23.5 it leaves the hand (as before)

@@ -9,13 +9,33 @@ def path():
     X,Y0,Y1=1274,-778,852; c=200
     return [(462,1000),(405,by(405)),(320,by(320)),(180,by(180)),(0,by(0)),(-200,by(-200)),(-400,by(-400)),(-600,by(-600)),(-760,by(-760)),(-880,1050),(-985,960),(-X+c,Y1+10),(-X+c*.3,Y1-c*.3),(-X,Y1-c),(-X,0),(-X,Y0+c),(-X+c*.3,Y0+c*.3),(-X+c,Y0),(0,Y0),(X-c,Y0),(X-c*.3,Y0+c*.3),(X,Y0+c),(X,0),(X,Y1-c),(X-c*.3,Y1-c*.3),(X-c,Y1+10),(985,960),(870,1050),(720,by(720)),(600,by(600)),(505,by(505))]
 HERO=[(-830.,752.,-330.,992.),(-330.,690.,-60.,992.),(-60.,560.,560.,992.)]
-ROOMS=[(-1520,455,-1060,730),(-1470,-910,-1110,-668),(-90,-930,210,-650),(1210,700,1530,1100),(1080,-440,1520,-150)]        # clear skin for the big set pieces; everybody else sits in a scroll
+ROOMS=[(-90,-930,210,-650)]        # clear skin for the gold sun; everybody else sits in a curl
 def build(): return dict(clip=CLIP,avoid=tuple([INNER]+HERO+list(ROOMS)),fill=True,rooms=1)
+# one family of leaves: blue with a red or rose curl, gold, vermilion and rose flowers, blue and green berries. Out: everything with a straight scissor edge or grey smears of its old page
+OUT=('crown','greenred','greentip','pinkleaf','pinktop','pinkswirl','goldpink','darkflower','trumpet','redbud','goldleafB','bluelong','berryL')
+def _plan(S):
+    """kit/page.py's own planner with the short list of leaves; kept on disk"""
+    import json,pickle,os,hashlib
+    from kit.page import Vine,_P
+    P=_P(S) if S is not None else dict(items=json.load(open('assets/cut/page/atlas.json'))['items'],vines={})
+    if 's18r2' in P['vines']: return P['vines']['s18r2']
+    B=dict(build(),dense=.55,leafs=.92); h=hashlib.md5(repr((path(),SEED,WIDTH,sorted(B.items()),OUT)).encode()).hexdigest()[:12]; f=f'assets/cut/s18/vine_{h}.pkl'
+    if os.path.exists(f): V=Vine.__new__(Vine); V.__dict__.update(pickle.load(open(f,'rb')))
+    else:
+        Q=dict(P); Q['items']={n:v for n,v in P['items'].items() if n not in OUT}; Q.pop('mask',None); V=Vine(S,path(),WIDTH,SEED,'acanthus',_P0=Q,**B); t=f+f'.{os.getpid()}'; pickle.dump({a:b for a,b in V.__dict__.items() if a not in('S','P')},open(t,'wb')); os.replace(t,f)
+    V.S=S; V.P=P; P['vines']['s18r2']=V; return V
+def curls(V):
+    """the big curls: middle x, y, foot y, half width, half height"""
+    return [((q[:,0].min()+q[:,0].max())/2,(q[:,1].min()+q[:,1].max())/2,q[:,1].max(),np_ptp(q[:,0])/2,np_ptp(q[:,1])/2) for r in V.rib if r['l']==0 and r['tex']!='ink' and r['w'].max()>8 for q in [r['p']]]
+def P_items(S):
+    from kit.page import _P
+    return _P(S)['items'] if S is not None else __import__('json').load(open('assets/cut/page/atlas.json'))['items']
+def np_ptp(a): return float(a.max()-a.min())
 def border(S=None):
     """the planned vine, minus the stalks that would run across somebody's room"""
     import numpy as np
     from kit.page import plan
-    V=plan(S,path(),seed=SEED,width=WIDTH,style='acanthus',**build())
+    V=_plan(S)
     if getattr(V,'s18',0): return V
     B=HERO+list(ROOMS); ins=lambda p:np.max([((p[:,0]>b[0])&(p[:,0]<b[2])&(p[:,1]>b[1])&(p[:,1]<b[3])).mean() for b in B]); keep=[]; drop=[]
     for r in V.rib:
@@ -36,14 +56,15 @@ def border(S=None):
     for k in('arr','ig','ip','il'): setattr(V,k,getattr(V,k)[~bad])
     for q in V.perches:
         if q['y']>860 and -960<q['x']<700: q['y']+=float(dy(q['x']))
-    # the pen squiggles that look like figures and letters become plain hairlines and small tendrils; none of them stacks into a column
-    from kit.page import _P
-    I=_P(S)['items'] if S is not None else __import__('json').load(open('assets/cut/page/atlas.json'))['items']; own={tuple(v['box']):n for n,v in I.items() if v['kind']=='squig'}; hair=[I[n] for n in('squig9','squig16','squig36','squig13','squig15','squig10')]; a=V.arr.copy(); keep=np.ones(len(a),bool)
-    for i in range(len(a)):
-        n=own.get(tuple(int(round(v)) for v in a[i,6:10]))
-        if n is None: continue
-        if (i*7)%10<4: keep[i]=False; continue
-        h=hair[(i*5)%6]; k=min(1.25,max(a[i,8:10])/max(h['box'][2:])); c=np.array(V.ip[i],float); t=1.1*math.sin(c[0]*.011+c[1]*.017)+(.5 if i%2 else -.4); u=np.array([math.cos(t),math.sin(t)])*np.hypot(a[i,2],a[i,3])*k; v=np.array([-u[1],u[0]]); a[i,2:4]=u; a[i,4:6]=v; a[i,6:10]=h['box']; a[i,:2]=c-u*h['base'][0]-v*h['base'][1]; a[i,10]=.62
-    V.arr=a
+    # no pen squiggles at all; gold only where it belongs to a stem, with air round it, never in a row along the edge
+    I=P_items(S); own={tuple(v['box']):v['kind'] for v in I.values()}; R=np.vstack([r['p'] for r in V.rib if r['tex']!='ink']); keep=np.ones(len(V.arr),bool); got=[]
+    for i in range(len(V.arr)):
+        kd=own.get(tuple(int(round(v)) for v in V.arr[i,6:10])); q=np.array(V.ip[i],float)
+        if kd=='squig': keep[i]=False
+        elif kd=='dot':
+            d=np.hypot(*(R-q).T).min(); keep[i]=22<d<125 and abs(q[0])<1500 and -960<q[1]<1105 and all(math.hypot(q[0]-a,q[1]-b)>92 for a,b in got)
+            if keep[i]: got.append(tuple(q))
+    gone=[tuple(V.ip[i]) for i in range(len(keep)) if not keep[i]]; G_=np.array(gone) if gone else np.zeros((1,2))-9999
     for k in('arr','ig','ip','il'): setattr(V,k,getattr(V,k)[keep])
+    V.rib=[r for r in V.rib if r['tex']!='ink' or (np.array(got).size and np.hypot(*(np.array(got)-r['p'][0]).T).min()<26)]          # the hair stalks go with their gold
     V.s18=1; return V

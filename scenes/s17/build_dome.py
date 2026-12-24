@@ -20,4 +20,11 @@ def gap():
     O='assets/plates/s17/'; a=np.asarray(Image.open(O+'vellum.png')).astype(np.float32); b=np.asarray(Image.open(O+'vellum_plain.png')).astype(np.float32); H,W=a.shape[:2]; K=1.56; Y,X=np.mgrid[0:H,0:W].astype(np.float32); X=X/K-1500; Y=Y/K-760; rad=np.hypot(X,Y); an=np.degrees(np.arctan2(Y,X))%360
     n=cv2.GaussianBlur(np.random.default_rng(5).normal(size=(H,W)).astype(np.float32),(0,0),9); n/=n.std(); k=np.clip((38-np.abs(rad-500))/10,0,1)*np.clip((an-(172+3*n))/9,0,1)*np.clip(((243+4*n)-an)/9,0,1)
     Image.fromarray((a*(1-k[...,None])+b*k[...,None]).clip(0,255).astype(np.uint8)).save(O+'vellum_gap.png',compress_level=2); print('gap')
-if __name__=='__main__': [globals()[n]() for n in(sys.argv[1:] or('dome','gap'))]
+def front():
+    """the turned view gets the jacket of the later front view: its opening and two buttons (the round collar is hidden in scene.py). Writes turn_line/torso_c.png and puts it in the rig"""
+    import build_hug as H; d='assets/cut/s17/turn_line/'; a=np.asarray(Image.open(d+'torso.png').convert('RGBA')).astype(np.float32); h,w=a.shape[:2]; p=H.Pen((0,0,w,h)); p.seed=77
+    p.line([(128,92),(116,190),(96,300),(84,410),(88,520),(100,618)],9,.92,.2,seed=1)
+    for i,y in enumerate((372,436)): x=112-i*4; r=11; p.line([(x+r*np.cos(t),y+r*np.sin(t)) for t in np.linspace(0,6.5,12)],6,.9,.1,seed=3+i); p.line([(x+18,y+2),(x+34,y+3)],5,.7,.4,seed=7+i)
+    p.line([(208,560),(170,520),(150,470)],5.5,.6,.5,seed=12); p.line([(232,300),(206,330),(196,372)],5.5,.55,.5,seed=13)
+    k=(np.clip(p.ink*(.5+.5*H.pend(h,w,78)),0,1)*(a[...,3]>200))[...,None]; a[...,:3]=a[...,:3]*(1-k)+np.array(H.INK,np.float32)*k; Image.fromarray(a.clip(0,255).astype(np.uint8)).save(d+'torso_c.png'); r=json.load(open(d+'rig.json')); r['parts']['torso']['img']='torso_c.png'; json.dump(r,open(d+'rig.json','w')); print('front')
+if __name__=='__main__': [globals()[n]() for n in(sys.argv[1:] or('dome','gap','front'))]

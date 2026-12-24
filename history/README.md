@@ -1578,6 +1578,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](film/0524_q3b.jpg)
 
+**05:27  s06.** s06: final version 7
+
+[watch the clip](s06/0527_final.mp4)
+
+**05:28  film.** Scene 6: he holds the one poppy in his fingertips; scene 9: the parchment tears in its own colour, 05:28
+
+![](film/0528_q2d.jpg)
+
+**05:28  s06.** The painter's smile, tear and orange patch: before, clean digital shapes; after, strokes of a brush
+
+![](s06/0528_before_after_painter.jpg)
+
+**05:29  s16.** s16: final version 9
+
+[watch the clip](s16/0529_final.mp4)
+
+**05:31  s02.** s02: final version 12
+
+[watch the clip](s02/0531_final.mp4)
+
+**05:31  s16.** The hinge: the great eye blinks and shows him the friend he left behind
+
+![](s16/0531_hinge.jpg)
+
+**05:32  s02.** Scene 2, the last round
+
+![](s02/0532_q_s02.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

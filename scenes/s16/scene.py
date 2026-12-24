@@ -36,8 +36,10 @@ vec4 image(vec2 p){ float r=length(p)*540.; float th=atan(p.y,p.x);
  c=mix(c,vec3(.012,.010,.010),smoothstep(.25,.95,raw)); return vec4(c,a); }'''
 def soft_line():
     x=np.linspace(-1,1,64); a=np.exp(-(x*3.2)**2); im=np.zeros((64,4,4),np.uint8); im[...,:3]=255; im[...,3]=(a[:,None]*255).astype(np.uint8); return im
+from kit.hands import fists
 def setup(S):
-    d='assets/cut/fool/'; S.fool=Puppet(S,d+'motley'); S.inkf=Puppet(S,d+'outline'); S.island=S.tex('assets/cut/s16/island_fold.png'); S.ln=S.tex(soft_line(),key='ln')
+    d='assets/cut/fool/'; S.fool=Puppet(S,d+'motley'); S.inkf=fists(S,Puppet(S,d+'outline'),'outline'); S.island=S.tex('assets/cut/s16/island_fold.png'); S.ln=S.tex(soft_line(),key='ln')
+    S.marE=Puppet(S,'assets/cut/fool/marotte_short')
     S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img'])
     # ---- the paint of the solid, as points
     rng=np.random.default_rng(3); V,Q,UV=solid.load(); N=104000; A=V[Q]; e1=A[:,1]-A[:,0]; e2=A[:,3]-A[:,0]; ar=np.linalg.norm(np.cross(e1,e2),axis=1); f=rng.choice(len(Q),N,p=ar/ar.sum()); a,b=rng.random((2,N,1)); B=lambda T:(1-a)*(1-b)*T[f,0]+a*(1-b)*T[f,1]+a*b*T[f,2]+(1-a)*b*T[f,3]
@@ -261,8 +263,12 @@ def eye_light(S,t):
             M=ink_fool(S,c[0],c[1],hh,p,t,edge=0.)
             if p<give.LAY: S.sprite_m(S.hct,M['h_compass'],emit=.1); S.inkf.draw(c[0],c[1],hh,t=t,pose=give.pose(p),seed=5,jitter=.5,hide=set(S.inkf.parts)-{'handR'},tint=(.93,.90,.83))
             else: m=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); T=np.array([[kk,0,c[0]-kk*x],[0,kk,c[1]-kk*y],[0,0,1.]]); S.sprite_m(S.hct,T@m,emit=.1,opacity=1-tl.ramp(s,tl.LEAVE+.55,tl.LEAVE+.95))
-        k2=tl.ramp(s,20.75,21.10)*(1-tl.ramp(s,22.05,22.45))*(tl.lids(t)/.92)**2
+        k2=tl.ramp(s,20.75,21.10)*(s<21.62)*(tl.lids(t)/.92)**2
         if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,215./S.hct.size[1],-9.),sat=0.,tint=(.80,.90,1.12),contrast=1.25,opacity=.52*k2,emit=.05); S.points([at],[430],(.55,.65,.95,.17*k2),blend='add')      # a ghost of the real thing, never a sign or a letter
+        k3=(s>=21.62)*(1-tl.ramp(s,23.35,23.75))*min(1.,tl.lids(t)/.92)**2
+        if k3>0:      # THE HINGE: the eye blinks, and where the Compass was stands his Marotte, the only red in this world. It knows what he really misses
+            at=e+np.array([84.,112.]); S.points([at-np.array([0,105.])],[420],(1.,.30,.16,.11*k3),blend='add')
+            with S.group(opacity=.90*k3): S.marE.draw(at[0],at[1],236,t=p,pose=dict(head=-7 if p<22.25 else -11,earL=8,earR=-8,crest=6),jitter=0,swap=dict(eyes='left',brows='sad',mouth='wobble'),tint=(1.,.95,.93),sat=1.12,emit=.10,edge=0.)
         return
     if late(): return
     if 21.8<t<28.7:      # he is in its eye

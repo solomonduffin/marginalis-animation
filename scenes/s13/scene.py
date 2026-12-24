@@ -15,13 +15,14 @@ def setup(S):
     for F in(S.fool,S.foolC,S.foolP): F.parts['q_F']=dict(img='../../fool/motley/handL_v3.png',pivot=(8.,106.),parent='foreL',at=(F.parts['handL']['at'][0],F.parts['handL']['at'][1]+7),z=12.4,grp='fistL'); F.parts['eyes']['faces'].update(goldup='../fool13/eyes_goldup.png',downside='../fool13/eyes_downside.png'); [S.tex('assets/cut/s13/fool13/'+n+'.png') for n in('eyes_goldup','eyes_downside')]
     # fool13v3: the shared Fool with his real forearms (build/arms3.py); only the open hand in profile is this scene's own
 # ------------------------------------------------------------------ camera (smooth)
-CAM2=(-300.,560.,1.2); LIGHT=(90.,232.) # the picture of the choice: he, her open hand and the light together (18.05-19.25)
+CAM2=(-292.,566.,1.3); LIGHT=(92.,268.) # the picture of the choice: he, her open hand and the light together (18.05-19.25)
+def e2(u): return smooth(u**.85)
 def heart(t): # the middle of heaven (rose, light, rays). It lies far behind her, so it slides against the near ring when the camera moves, and it leans down to him when the Compass pulls
-    ez=smoother; return keys(t,[(17.0,0),(18.05,LIGHT[0],ez),(19.25,LIGHT[0]),(21.2,0,ez)]),keys(t,[(8.9,0),(10.9,-62,ez),(17.0,-62),(18.05,LIGHT[1],ez),(19.25,LIGHT[1]),(21.2,0,ez)])
+    ez=smoother; return keys(t,[(17.0,0),(18.0,LIGHT[0],e2),(19.25,LIGHT[0]),(21.2,0,ez)]),keys(t,[(8.9,0),(10.9,-62,ez),(17.0,-62),(18.0,LIGHT[1],e2),(19.25,LIGHT[1]),(21.2,0,ez)])
 def shine(t): return smooth(prog(t,17.15,18.05)) # its light on everything
 def camera(t):
-    ez=smoother; x=keys(t,[(0,0),(.5,0),(2.125,10),(3.0,10),(4.5,0),(8.9,0),(10.9,-212),(17.0,-236),(18.05,CAM2[0],ez),(19.25,CAM2[0]),(21.2,0,ez)],ease=smooth); y=keys(t,[(0,0),(.5,0),(2.125,215),(3.0,205),(4.4,0),(8.9,0),(10.9,698),(17.0,674),(18.05,CAM2[1],ez),(19.25,CAM2[1]),(21.2,0,ez)],ease=smooth)
-    lz=keys(t,[(0,math.log(1.0)),(.5,0),(2.125,math.log(1.62)),(3.0,math.log(1.62)),(4.5,math.log(.96)),(7.6,math.log(.475)),(8.9,math.log(.482)),(10.9,math.log(1.31)),(17.0,math.log(1.49)),(18.05,math.log(CAM2[2]),ez),(19.25,math.log(CAM2[2])),(21.25,0.,ez)],ease=smooth); return x,y,math.exp(lz)
+    ez=smoother; x=keys(t,[(0,0),(.5,0),(2.125,10),(3.0,10),(4.5,0),(8.9,0),(10.9,-212),(17.0,-236),(18.0,CAM2[0],e2),(19.25,CAM2[0]),(21.2,0,ez)],ease=smooth); y=keys(t,[(0,0),(.5,0),(2.125,215),(3.0,205),(4.4,0),(8.9,0),(10.9,698),(17.0,674),(18.0,CAM2[1],e2),(19.25,CAM2[1]),(21.2,0,ez)],ease=smooth)
+    lz=keys(t,[(0,math.log(1.0)),(.5,0),(2.125,math.log(1.62)),(3.0,math.log(1.62)),(4.5,math.log(.96)),(7.6,math.log(.475)),(8.9,math.log(.482)),(10.9,math.log(1.31)),(17.0,math.log(1.49)),(18.0,math.log(CAM2[2]),e2),(19.25,math.log(CAM2[2])),(21.25,0.,ez)],ease=smooth); return x,y,math.exp(lz)
 def skyclock(t): # the currents wake slowly
     return t-1.1*(1-math.exp(-t/1.1)) if t<60 else t
 # ------------------------------------------------------------------ rings: neck radius, angel height, angle, haze
@@ -31,8 +32,8 @@ def ring_state(i,t,p):
     if i==0:
         a=keys(p,[(0,-66),(8.9,-7.5,lambda u:u),(10.6,0,ease_out),(19.2,0)])+(0 if p<19.2 else 3.4*(p-19.2)**1.3/1.5); rn=lerp(808,782,g); return rn,480,a,0.
     if i==1:
-        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,19.0,20.5))); r=lerp(lerp(150,500,up),240,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-6.6*p-3,lerp(.36,.10,up)+.52*dim
-    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,19.0,20.5))); r=lerp(lerp(70,374,up),140,far); r=lerp(r,349,g); return r,r*lerp(.36,.292,g),7.2*p,lerp(.5,.17,up)+.52*dim
+        up=smoother(prog(p,3.6,8.2)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,19.0,20.5))); r=lerp(lerp(150,500,up),212,far); r=lerp(r,474,g); return r,r*lerp(.46,.445,g),-6.6*p-3,lerp(.36,.10,up)+.52*dim
+    up=smoother(prog(p,4.6,8.8)); far=smoother(prog(p,9.2,11.0))*(1-smoother(prog(p,19.0,20.5))); r=lerp(lerp(70,374,up),126,far); r=lerp(r,349,g); return r,r*lerp(.36,.292,g),7.2*p,lerp(.5,.17,up)+.52*dim
 N=(12,24,36)
 def draw_far_ring(S,i,t,p,warm):
     rn,h,a0,hz=ring_state(i,t,p); OX,OY=heart(t); t0=3.9+i*1.1 # each ring arrives folded, like a paper chain, from below, and opens round both sides until the last two hands meet at the top
@@ -80,7 +81,7 @@ def near_ring(S,t,p,warm,front=False):
         if j and gap>0: near_=max(0,1-(abs(off)-1)/3.); head+=near_*gap*(1 if off>0 else -1)*keys(p,[(10.9,0),(11.3,8),(12.75,11),(13.75,-3),(15.0,-3),(15.5,4),(15.875,4),(16.125,12),(16.875,12),(17.75,-10),(19.3,-12),(20.4,-10),(20.9,0)]) # the ones beside the gap watch it all
         gl=.5+.5*math.sin(k*2-p*1.1); f=dict(bright=.90+.16*gl,opacity=min(1,e*6),tint=(1+.08*warm,1-.03*warm,1-.16*warm),rim=.35)
         if lit>0: k_=lit*(1. if j==0 else .55 if j in(1,11) else 0.); f['tint']=(f['tint'][0]*(1+.20*k_),f['tint'][1]*(1+.07*k_),f['tint'][2]*(1-.10*k_)); f['rim']=.35+.5*k_
-        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.,one=j in(0,1,11),shut=j==0 and pick(p,[(0,False),(6.5,True),(6.625,False),(10.375,True),(10.5,False),(11.25,True),(11.375,False),(14.375,True),(14.5,False),(17.0,True),(17.125,False),(19.75,True),(20.5,False)]))
+        late+=S.an.draw(x,y,hh,phi,look=j,hl=hl,hr=hr,head=head,sway=sway,skirt=4.5*math.sin(p*1.7-.6+k*3)+(1-e)*24*(1 if j%2 else -1),wing=5*math.sin(p*(2.2 if e>=1 else 6)+k*4),wspread=-4,fx=f,hands=hands,hrot=hrot,late=False,headk=1.16 if j==0 else 1.,wk=1.25 if j==0 else 1.,one=True,shut=j==0 and pick(p,[(0,False),(6.5,True),(6.625,False),(10.375,True),(10.5,False),(11.25,True),(11.375,False),(14.375,True),(14.5,False),(17.0,True),(17.125,False),(19.75,True),(20.5,False)]))
         info[j]=dict(x=x,y=y,hl=hl)
     S.tip=None
     for a,M,k in late:
@@ -147,11 +148,11 @@ def crown(p): # upside down his crown falls off his head (that is: up is down); 
 def spin(p): return keys(p,[(T0,0.),(T0+1/12,.015),(T0+2/12,.06),(T0+3/12,.14),(T0+4/12,.25),(T0+5/12,.37),(T0+6/12,.49),(T0+7/12,.61),(T0+8/12,.725),(T0+9/12,.825),(T0+10/12,.905),(T0+11/12,.965),(T0+1,1.)],ease=lambda u:u)
 def place(p,t=None):
     """middle of his body, tilt, height, how far he has turned while drawing, middle of his circle"""
-    cx=keys(p,[(0.5,190),(1.75,70),(2.5,16),(3.0,4),(4.6,-14),(6.4,10),(7.4,-10),(8.6,0),(9.0,10),(10.5,-500),(10.75,-486),(11.125,-490),(11.25,-508),(11.75,-314),(12.375,-306),(13.125,-304),(13.5,-306),(13.625,-330),(13.875,-336),(14.75,-336),(15.0,CX),(17.0,CX),(17.125,CX+6),(17.25,CX+12),(17.5,-436),(17.75,-376),(18.0,-282),(18.25,-212),(18.5,-168),(19.25,-90,ease_out)],ease=lambda u:u)
-    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.75,798),(12.375,802),(12.625,786),(13.125,786),(13.25,798),(13.5,801),(13.875,786),(14.75,786),(15.0,CY)]); cy=keys(p,[(17.0,CY),(17.125,CY-22),(17.25,CY-54),(17.5,606),(17.75,532),(18.0,478),(18.25,444),(18.5,420),(19.25,384,ease_out)],ease=lambda u:u) if p>17 else cy; cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
-    if p>19.25: OX,OY=heart(p if t is None else t); k=smooth(prog(p,19.25,20.6)); cx,cy=OX+lerp(-90-LIGHT[0],0,k),OY+lerp(384-LIGHT[1],0,k) # into the light
+    cx=keys(p,[(0.5,190),(1.75,70),(2.5,16),(3.0,4),(4.6,-14),(6.4,10),(7.4,-10),(8.6,0),(9.0,10),(10.5,-500),(10.75,-486),(11.125,-490),(11.25,-508),(11.75,-314),(12.375,-306),(13.125,-304),(13.5,-306),(13.625,-330),(13.875,-336),(14.75,-336),(15.0,CX),(17.0,CX),(17.125,CX+6),(17.25,CX+12),(17.5,-440),(17.75,-392),(18.0,-312),(18.25,-236),(18.5,-176),(19.25,-62,ease_out)],ease=lambda u:u)
+    cy=keys(p,[(0.5,960),(1.625,190,ease_out),(2.25,96),(3.0,128),(3.5,76),(4.4,24),(5.5,0),(8.6,-6),(9.0,-34),(10.5,800),(10.75,772),(11.125,782),(11.25,790),(11.75,798),(12.375,802),(12.625,786),(13.125,786),(13.25,798),(13.5,801),(13.875,786),(14.75,786),(15.0,CY)]); cy=keys(p,[(17.0,CY),(17.125,CY-22),(17.25,CY-54),(17.5,612),(17.75,552),(18.0,512),(18.25,488),(18.5,472),(19.25,446,ease_out)],ease=lambda u:u) if p>17 else cy; cy+=7*math.sin(p*1.5)*(1 if p<12 else 0)
+    if p>19.25: OX,OY=heart(p if t is None else t); k=smooth(prog(p,19.25,20.6)); cx,cy=OX+lerp(-62-LIGHT[0],0,k),OY+lerp(446-LIGHT[1],0,k) # into the light
     rot=keys(p,[(0.5,204),(1.75,170),(2.5,184),(3.0,192),(3.5,104,ease_out),(4.25,14),(4.75,-17),(5.5,6),(6.0,8),(6.75,-9),(7.375,-7),(8.0,9),(8.625,7),(9.0,-6),(9.5,30),(10.4,26),(10.75,7),(11.125,7),(11.25,-3),(11.75,17),(12.375,18),(12.5,9),(13.125,8),(13.25,17),(13.5,17),(13.875,13),(14.75,13),(15.0,ROT0),(17.0,ROT0),(17.125,8),(17.25,20),(17.5,2),(17.75,22),(18.0,34),(18.25,26),(18.5,33),(18.875,28),(19.25,34),(21.4,64)])
-    h=keys(p,[(0,FH),(8.8,FH),(9.75,FH*1.13),(10.75,FH),(14.75,FH),(15.0,SH),(17.0,SH),(17.25,505),(17.5,455),(18.0,360),(18.5,296),(19.25,244),(20.6,186),(20.9,140),(21.4,26)])
+    h=keys(p,[(0,FH),(8.8,FH),(9.75,FH*1.13),(10.75,FH),(14.75,FH),(15.0,SH),(17.0,SH),(17.25,508),(17.5,468),(18.0,392),(18.5,324),(19.25,270),(20.6,186),(20.9,140),(21.4,26)])
     turn=360*spin(p) if p<T0+1 else 0.; rot-=turn; r=math.radians(rot); of=keys(p,[(16.875,0),(17.0,6),(17.125,34),(17.25,62),(18.6,62),(19.4,24),(20.2,0)])*h/SH; return cx-math.sin(r)*of,cy+math.cos(r)*of,rot,h,turn,(cx,cy)
 def tug(t): return ease_out(prog(t,12.4,12.7))*(1-smooth(prog(t,13.2,13.8))) # the light above pulls at the Compass, for the first time
 def fool(S,t,p):
@@ -172,7 +173,7 @@ def fool(S,t,p):
     if two>.9 and q['GY']<-250: F=S.foolP
     if hc>0: F=S.foolC if hc>.4 else F; on=smooth(prog(p,2.5,2.75)); q['HL']=lerp(q['HL'],lerp(302,356,on)+q['torso'],hc); M=F.solve(pose=rig(F,q),**kw); q=reach(F,q,kw,F.point(M,'crown',lerp(285,165,on),lerp(250,0,on)),hc,-1) # first he grips its side, then he presses it down from above
     gl=max(math.sin(math.pi*prog(p,12.375,13.625)),smooth(prog(p,14.75,15.0))*(1-smooth(prog(p,18.9,19.6)))*(.85+.15*math.sin(p*9))); wm=max(smooth(prog(t,17.0,17.9)),.8*tug(t))
-    sil=smooth(prog(p,19.25,20.0)); deep=max(smooth(prog(p,9.0,9.5))*(1-smooth(prog(p,10.5,11.0))),0); fx=dict(shadow=.34+.22*deep,shadow_off=(6+16*deep,10+26*deep),shadow_blur=12+16*deep,shadow_col=(.01,.015,.07),rim=.4+.9*shine(p)*(1-sil),flat=.80*sil,flatcol=(.10,.025,.03),tint=(1+.20*wm,1+.03*wm,1-.20*wm))
+    sil=smooth(prog(p,19.25,20.0)); deep=max(smooth(prog(p,9.0,9.5))*(1-smooth(prog(p,10.5,11.0))),0); fx=dict(shadow=.34+.22*deep,shadow_off=(6+16*deep,10+26*deep),shadow_blur=12+16*deep,shadow_col=(.01,.015,.07),rim=.4+.45*shine(p)*(1-sil),flat=.80*sil,flatcol=(.10,.025,.03),tint=(1+.20*wm,1+.03*wm,1-.20*wm))
     pose=rig(F,q); kw.pop('x'); kw.pop('y'); kw.pop('height'); return F.draw(foot[0],foot[1],h,pose=pose,face=face,swap=swap,show=('divider','crown')+(('fistL',) if two>.7 else ()),hide=('handL',) if two>.7 else (),parts_fx={k:dict(glint=.8*gl,emit=.42*gl) for k in('q_A','q_B','q_J')},**kw,**fx)
 CIRC='''uniform vec2 ce; uniform float rad,am,a0,sw,wd,dk; vec4 image(vec2 p){ vec2 q=p-ce; float r=length(q); float an=atan(-q.y,q.x); float a=fract((a0-an)/6.28318); float on=1.-smoothstep(sw-.0015,sw+.0015,a); if(sw>=1.) on=1.; if(sw<=0.) on=0.;
  float tx=.55*fbm(vec2(an*13.+7.,r*260.))+.45*fbm(vec2(an*71.,r*700.)); float w=wd*(.52+1.0*fbm(vec2(an*21.,3.))); float d=abs(r-rad+wd*.35*(fbm(vec2(an*5.,8.))-.5)); float l=1.-smoothstep(w-.0009,w+.0009,d); float sh=(1.-smoothstep(w,w+.012,abs(r-rad-.004)))*.35; float gl=exp(-d*80.)*.13;
@@ -202,14 +203,14 @@ def sun(S,t,cam,glow=False):
     if rad<1: return 0
     x,y,z=cam; ox,oy=heart(t); p=step(t); o=[clamp((step(t,12)-a)/.26,0,1) for a in(20.88,21.11,21.34,21.57)] # the first disc is his own circle; it opens and turns the glow flat over four poses, then the other four follow
     S.shader(SUN,dict(rad=rad,r0=wide(S,p,rad)/rad,fl=pick(p,[(0,0.),(20.625,.25),(20.75,.5),(20.875,.75),(21.0,1.)]),o0=1. if p>=20.625 else 0.,o1=o[0],o2=o[1],o3=o[2],o4=o[3],am=max(.75*shine(t),smooth(prog(t,18.4,21))),zoom=z,ce=((ox-x)*z/540,(y-oy)*z/540))); return rad
-CALL='''uniform vec2 ce; uniform float am,fa,os,zoom; vec4 image(vec2 p){ vec2 q=p-ce; float lq=length(q); float r=lq/zoom*1.48; float an=atan(q.x,-q.y); float n=176.; float k=an/6.28318*n; float id=floor(k); float h=hash11(id+211.),h2=hash11(id+57.3); float fr=abs(fract(k)-.5)*6.28318/n*lq*540.;
- float foc=exp(-(an+.5)*(an+.5)*11.); float len=(1.02+.55*h*h+.62*foc*(.45+.55*h2))*am; float wpx=(1.0+2.0*h2)*(1.-.75*smoothstep(.3*len,len+.001,r)); float ln=(1.-smoothstep(wpx-.7,wpx+.8,fr))*(1.-smoothstep(len-.10,len+.001,r))*smoothstep(.16,.26,r); ln*=.68+.32*smoothstep(.35,.60,fbm(vec2(id*3.7,r*14.)));
- float st=fbm(vec2(an*22.,r*1.3-T*.22))*.6+fbm(vec2(an*64.,r*3.-T*.3))*.4; float g=exp(-max(r-.62,0.)*2.4)*am; float ok=smoothstep(.76,.84,st+g*.58)*smoothstep(.16,.36,g)*os; vec3 co=mix(vec3(.70,.30,.06),vec3(1.12,.64,.18),smoothstep(.35,.95,g+(st-.5))); vec3 c=mix(vec3(.88,.52,.13),vec3(1.24,.94,.46),h); return vec4(mix(co,c,ln),max(ok*.85*am,ln*.94)*fa); }'''
+CALL='''uniform vec2 ce; uniform float am,fa,few,zoom; vec4 image(vec2 p){ vec2 q=p-ce; float lq=length(q); float r=lq/zoom*1.48; float an=atan(q.x,-q.y); float n=176.; float k=an/6.28318*n; float id=floor(k); float h=hash11(id+211.),h2=hash11(id+57.3); float fr=abs(fract(k)-.5)*6.28318/n*lq*540.;
+ float foc=exp(-(an+.5)*(an+.5)*11.); float len=(1.02+.55*h*h+.62*foc*(.45+.55*h2))*am; float wpx=(1.0+2.0*h2)*(1.-.75*smoothstep(.3*len,len+.001,r)); float ln=(1.-smoothstep(wpx-.7,wpx+.8,fr))*(1.-smoothstep(len-.10,len+.001,r))*smoothstep(.16,.26,r); ln*=.68+.32*smoothstep(.35,.60,fbm(vec2(id*3.7,r*14.))); ln*=step(few,hash11(id+91.7));
+ vec3 c=mix(vec3(.88,.52,.13),vec3(1.24,.94,.46),h); return vec4(c,ln*.94*fa); }'''
 def call(S,t,cam): # what calls him: thin rays of gold, as painters draw the light of heaven, shoot down from the middle of the rings long before we see where they come from
     g=tug(t); x,y,z=cam; ce=(-x*z/540,y*z/540)
-    if g>.004: S.shader(CALL,dict(ce=ce,am=.55+.52*g,fa=.85*smooth(g*1.6),os=0.,zoom=z)) # 12.5: they reach for the Compass for a moment and let go
+    if g>.004: S.shader(CALL,dict(ce=ce,am=.55+.52*g,fa=.85*smooth(g*1.6),few=0.,zoom=z)) # 12.5: they reach for the Compass for a moment and let go
     ox,oy=heart(t); ce=((ox-x)*z/540,(y-oy)*z/540); a=ease_out(prog(t,17.0,17.9)); f=(1-smooth(prog(t,19.4,20.4)))*lerp(1,.62,smooth(prog(t,18.4,19.0)))
-    if a>.004 and f>.004: S.shader(CALL,dict(ce=ce,am=a*lerp(1,.86,smooth(prog(t,18.4,19.0))),fa=f,os=0.,zoom=z)) # and grow quieter when he is far: then only her hand counts
+    if a>.004 and f>.004: S.shader(CALL,dict(ce=ce,am=a*lerp(1,.86,smooth(prog(t,18.4,19.0))),fa=f,few=.52,zoom=z)) # and grow quieter when he is far: then only her hand counts
 def spheres(t,p,z,hinge):
     a=smooth(prog(t,6.2,8.4))*(1-hinge)
     if a<=0: return ()

@@ -18,7 +18,7 @@ Files: `scene.py` (camera, rings, acting, light), `sky.py` (the painted sky), `a
 - Two older versions are kept whole, code and video: `out/versions/s13_measure/` (circle, without the crown joke and the two fists) and `out/versions/s13_hands/` (three steps, no measuring and no circle).
 - The Compass in this scene has real legs (parts q_A, q_B, q_J, group 'divider', added to the Fool's rig in `setup`); `both()` puts both fists on it.
 - The crown in the fall: he falls upside down, so the crown drops off his head (1.75-2.125), hangs in the air below him while he stares at it (2.125-2.375), he snatches it (2.5) and claps it on again crooked (2.75), and holds it so with one hand until 4.25. The camera goes nearer for this (zoom 1.62 at 2.1-3.0) and is back out at 4.5. From 7.0 the crown sits straight. So the crown is off his head for about three quarters of a second; that is the joke.
-- The camera is locked from 14.5 to 19.25.
+- The camera pushes slowly towards him from 10.9 to 17.0 (zoom 1.31 to 1.49), pulls back and tilts up with him from 17.0 to 18.0 and is locked from 18.0 to 19.25.
 - The crown stays on his cap.
 - He never stands with his arms straight out: in the centre he passes through three dancing poses (both arms up; one up and one down with a bent knee; one over the head with a raised knee).
 - The light in the opening is where the Fool is drawn to: he goes on past her and ends as a small black figure in the orange.
@@ -62,13 +62,14 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 | 16.0-16.875 | he stands in it, her hand is open outside (at 16.375 he sees it) | silence; the most silent moment of the scene |
 | 16.875 | both fists close on the Compass | one dry metal tick |
 | 17.125 | it jerks and pulls him up | a tug: rope or cloth snapping tight, all cap bells at once |
-| 17.25-18.2 | he hangs from it, rising in his circle, looking back | cap bells going away, irregular; thin gold light from above |
-| 18.2-19.25 | her open, empty hand, the gap in the ring; at 18.5 she looks far up after him | one voice alone |
+| 17.25-18.125 | the camera pulls back: the burning light comes into the picture above her (whole from about 17.75); he hangs from the Compass, rising in his circle, kicking, looking back at her | cap bells going away, irregular; thin gold light from above |
+| 18.125 | he turns his face from her up to the light | the thin gold sound opens a little |
+| 18.2-19.25 | her open, empty hand in the blue, the gap in the ring; he is small now, still climbing beside the light | one voice alone |
 | 19.25-20.25 | the camera rises, her hand comes down | the hum returns, one voice short |
 | 20.75 | the ring closes, the last hands meet | `bell_glass` once |
-| 18.3-21.5 | the light grows (first seen at 19.9) | warmth and brightness swell; this is the only crescendo |
+| 18.9-21.5 | the light grows (it is in the picture since about 17.75) | warmth and brightness swell; this is the only crescendo |
 | 19.9-21.4 | the Fool, black and tiny, goes into the light | last cap bell at 21.1 |
-| 20.65, 20.9, 21.1, 21.35, 21.6 | five paper discs open on the light, one on the other | five soft paper sounds, rising; s14's sound may begin underneath |
+| 20.65, 20.9, 21.1, 21.35, 21.6 | five paper discs open on the light, one on the other; the first is his own circle: it lets him go, opens until it is the edge of the sun, and the glow turns flat over four poses | five soft paper sounds, rising; s14's sound may begin underneath |
 | 22.0 | cut on the disc | hard cut |
 
 ## Known weak spots
@@ -76,9 +77,8 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - The little angel has one drawn eye open and one shut state, no other expression. Her hand and her head do the acting.
 - Close to the lens (11-19 s) the heads and hands of the panel angels are enlarged beyond their scan and are a little soft.
 - His forearm with a fist is as long here as the shared arm with the open hand (elbow to middle of the fist about 390 rig units); the shared closed arm is shorter (240). Kept on purpose: the Compass must reach her hand and draw the circle.
-- The quadrant arc of the Compass crosses his gold line while he holds the picture (16.0-16.875).
 - `sky.py` keeps a cache of about 10 MB in `build/sky_*.pkl`. After any edit of `sky.py` run `warm.py` first, or the next render builds it while it holds the GPU.
-- The little angel and her two neighbours have one-piece wide sleeves now. The other nine near angels and the small rings still have tube arms with a round overlap at the elbow (seen at 4-8 s and at the edges at 20.5-22 s); five heads serve three rings, so there neighbours can match.
+- The little angel and her two neighbours have one-piece wide sleeves now. Since 24 Dec 05:27 all twelve have them; only the small rings still have tube arms; five heads serve three rings, so there neighbours can match.
 - While he hangs from the Compass (17.1-18.2) his left arm comes from behind his neck, so his left shoulder is bare: the paper arm is too short to reach over his head from its own pin.
 
 ## The two joins (checked)
@@ -94,3 +94,11 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - In the pull he draws up his knees, so his shoes stay inside the circle.
 - No event has moved. Length 528 frames.
 - Final of 24 Dec 04:59: 528 frames, 22.0 s. First frame identical to the one before, pixel for pixel. Last frame: the sun unchanged; only a small edge of the new sleeves at the border of the picture differs. out/handover/s13_*.png are still from the final of 01:18 and stay valid for the join.
+
+## Critic's round 1, 24 Dec 05:15-05:40 (backup: out/versions/s13_r1; the older folder of that name is now out/versions/s13_r1_2154)
+- The choice in one picture (17.25-19.25): he in his circle, her open hand and the light together. New functions in `scene.py`: `heart(t)` moves the middle of heaven (rose, sun, rays), which lies far behind the near ring and leans down to him; `CAM2` and `LIGHT` hold that composition; `shine(t)` is the light on her, on her two neighbours and on his back.
+- His circle stays round him until 20.65 and then opens to be the edge of the sun (`wide`). The glow turns flat over four poses, 20.625-21.0 (director, 04:55).
+- The Compass is planted while he draws: one point at his belt, the other on the line. The turn runs on 12 poses a second for that one second, with a slow start and a slow close. Same circle, same place, same times.
+- In-between poses added at 11.375 (Compass going up) and 16.75 (drawn in before both fists close).
+- `build/collar.py`: an embroidered yoke over the foot of every neck in the near ring.
+- The rose stays out of the top edge from 11 to 17 s.

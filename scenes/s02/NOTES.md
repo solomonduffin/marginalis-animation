@@ -30,7 +30,7 @@ Paper: vellum_ljs225_endleaf. Shared puppets: Fool and Marotte, the snail (Bodle
 ## Rebuild order
 bake1, 2, 3, bake_cast, patch4, bake4, patch5, bake5, bake6, bake_horse, bake_rim, patch6, cut6, cut7, bake7, bake8, bake_dog, rig1 to rig4, bake_strokes, bake9, then bake_fool2, bake_r2, bake_r3, bake_r4 (edges, digger, far, mend, towns, pins, wood; first argument is a scratch folder; mend only right after far), bake_r5 (far, blue, digger, leaf), bake_r6 (eyes, digger). bake_r5 blue and digger start from the round 4 pictures in out/versions/s02_dir2/plates and /builder1: after a new bake_r4, copy its far_ink.png and builder1 there first.
 bake9 is the palette pass. It keeps each plate as it was in assets/plates/s02/_before9 and always starts from that copy: after re-running an earlier bake, delete the matching file there. bake6 and bake7 take wood grain from field2.png, so run them before bake9.
-bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared rig, the digger's faces head7_*.png and the poet's armUp.png and bookUp.png.
+bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared rig, the digger's faces head7_*.png and torso7_b.png, and the poet's armUp.png and bookUp.png.
 
 ## Decisions in round 7 (24 December, 05:00 to 05:35)
 - Found: nothing was half done. The code of 01:07 was the code of the video of 01:14; only the real forearms (01:24) were missing.
@@ -39,6 +39,8 @@ bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared r
 - Real forearms everywhere. The hanging sleeve (read as a second forearm) and the greeting arm are gone from the rig. The pose on hands and knees and the first seat were set again for them.
 - The bell on his near ear hangs away from his eye while we are close (TL, TM in zonec.py). The Marotte stands beside his face, not behind the bell.
 - The digger's eyes are small and painted now, in all five faces; scene 18 gets them by itself.
+- The hole at the digger's belt (where his left arm was taken off) is closed and the belt goes round (torso7_b.png).
+- The dog runs in front of the snail when it bolts, not behind it.
 - The cover of the poet's book has only lines, studs and a lozenge: no writing.
 - cpu.py follows the camera when it goes in now; it still shows the wood wrongly.
 

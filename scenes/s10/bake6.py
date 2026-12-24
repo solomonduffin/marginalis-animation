@@ -23,3 +23,17 @@ if __name__=='__main__':
         s=np.full((1000,800,3),(200,60,200),np.uint8); x=0
         for a in (out,a): h,w=a.shape[:2]; k=a[...,3:]/255.; s[:h,x:x+w]=(a[...,:3]*k+s[:h,x:x+w]*(1-k)).astype(np.uint8); x+=w+10
         cv2.imwrite(sys.argv[1],s)
+    # the flowered bar without the mirror seam in its middle: the left half goes on, cut in the plain blue between two flowers
+    b=cv2.imread('assets/cut/s10/bar.png',-1).astype(np.float32); o=b.copy(); x0,s0,w=2385,212,40; n=2425-s0; src=b[:,s0:s0+n]; r=np.clip(np.arange(n)/w,0,1)[None,:,None]; o[:,x0:x0+n]=o[:,x0:x0+n]*(1-r)+src*r; e=x0+n-60; r=np.clip(np.arange(b.shape[1]-e)/60.,0,1)[None,:,None]; o[:,e:]=o[:,e:]*(1-r)+b[:,e:]*r; cv2.imwrite('assets/cut/s10/bar2.png',o.astype(np.uint8))
+    # the same scroll with its notes knocked off: only the red lines are left (the end of it after the blow, 10.25). Every row is filled from its own free pixels, so the lines run on
+    a=cv2.imread('assets/cut/s10/scroll.png',-1); g=a[...,:3].max(-1); m=((g<128)&(a[...,3]>200)); m[:24]=0; m[-24:]=0; m=cv2.dilate(m.astype(np.uint8),np.ones((7,7),np.uint8))>0; X=np.arange(a.shape[1]); rs=np.random.RandomState(3); no=cv2.GaussianBlur(rs.normal(0,1,a.shape[:2]).astype(np.float32),(0,0),1.6)*9
+    for y in range(24,a.shape[0]-24):
+        k=m[y]
+        if k.any() and not k.all():
+            for c in range(3): a[y,k,c]=np.clip(np.interp(X[k],X[~k],a[y,~k,c])+no[y,k],0,255)
+    cv2.imwrite('assets/cut/s10/scroll_bare.png',a)
+    # the elephant: a stray sliver under the body goes, the staff ends in an iron point instead of a straight cut
+    a=cv2.imread('assets/cut/cast/elephant/body.png',-1); k=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(k,[np.array([(70,782),(127,782),(136,870),(190,1030),(60,1030)])],255); a[...,3][k>0]=0; cv2.imwrite('assets/cut/s10/eleph_body.png',a)
+    a=cv2.imread('assets/cut/cast/elephant/staff.png',-1); h,w=a.shape[:2]; xs=np.where(a[h-8,:,3]>128)[0]; c=(xs.min()+xs.max())/2; hw=(xs.max()-xs.min())/2; n=92
+    for y in range(h-n,h): q=(h-y)/n; d=np.abs(np.arange(w)-c)-hw*min(1.,q*1.5)*(1 if q<.98 else 1.15); a[y,:,3]=np.minimum(a[y,:,3],np.clip(-d*255,0,255)); a[y,:,:3]=(a[y,:,:3]*.35+np.array([52,48,46])*(1.15-.5*(np.arange(w)>c))[:,None]*.65).astype(np.uint8)
+    cv2.imwrite('assets/cut/s10/eleph_staff.png',a)

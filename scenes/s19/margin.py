@@ -7,6 +7,7 @@ from kit import *
 from kit.page import page,hole,rays,leaves,names,_ribbons,resample,A as PA
 from kit.outsider import outsider
 from kit.puppet import mat
+from kit.hands import fists          # his new closed hands: put on once, here; scene 18 must not do it again to this puppet
 import moves as dm
 GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
 HARE=4.125,4.375,5.125; OFF=4.375                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
@@ -25,7 +26,7 @@ IX,IY=95.,692.                                        # the initial
 def by(x): return 1022-20*np.sin((np.asarray(x,float)+500)/330.)+.000045*(np.asarray(x,float))**2      # the branch
 class Margin:
     def __init__(s,S):
-        s.S=S; s.fool=Puppet(S,'assets/cut/fool/motley'); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png'); s.ray=[S.tex(f'assets/cut/s19/ray{i}.png') for i in range(3)]
+        s.S=S; s.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png'); s.ray=[S.tex(f'assets/cut/s19/ray{i}.png') for i in range(3)]
         r=np.random.default_rng(5); q=names('leaf'); b=names('berry')+names('bud'); f=names('flower'); s.rows=[]
         for i,x in enumerate(np.linspace(-830,790,15)):
             up=i%2==0; y=float(by(x)); x+=r.uniform(-30,30)
@@ -99,6 +100,7 @@ class Margin:
         m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(pick(p,[(0,6),(1.75,14),(2.875,8),(DARK,-6),(DARK+.4,8)]),0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face=pick(p,[(0,'happy'),(1.0,'blink'),(1.125,'happy'),(1.75,'curious'),(2.375,'laugh'),(3.,'happy'),(3.375,'wonder'),(DARK+.125,'delight'),(DARK+.625,'happy'),(US+.5,'blink'),(US+.625,'happy')]),flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap=sw,flip=True,seed=11,**a)
         hx,hy=s.fool.parts['handL']['at']; S.sprite_m(s.brush,M['foreL']@mat(hx,hy,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
+        if 'handL' in M: S.sprite_m(os.path.join(s.fool.dir,s.fool.parts['handL']['img']),M['handL'],edge=.62,shadow=0)          # the fingers lie over the brush
         s.F=M
     def glow(s,t,k=1.):
         """what comes from outside: drawn after the candlelight, because it needs none"""

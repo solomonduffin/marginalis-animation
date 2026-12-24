@@ -22,10 +22,13 @@ ROWS=dict(
 UNTIL=dict(rabbitA=CUT1,rabbitB=CUT1,whome=CUT1,halo=CUT2,green=CUT2,cat=22.0,giant=23.95,sewer=23.95,stocking=23.95)
 # centre, radius, time table: how far the vine gives way
 BEND=[(-1098,1005,190,[(17.625,56),(17.75,-34),(17.875,24),(18.0,-8),(18.125,2),(18.25,0)]),(372,-650,150,[(19.5,28),(19.625,-13),(19.75,5),(19.875,0)]),(1165,235,170,[(20.5,30),(20.625,62),(20.75,44),(20.875,52),(21.0,36),(21.125,18),(21.25,-14),(21.375,3),(21.5,0)]),(936,1030,300,[(22.375,76),(22.5,28),(22.625,54),(22.75,44),(23.75,0)])]
+D=1.                                                                 # the station with the blue cat is out: the giant's shot comes a second earlier
+ROWS.pop('cat'); ROWS={k:[(q[0]-D if q[0]>CUT2+.01 else q[0],*q[1:]) for q in v] if k in('giant','sewer','stocking') else v for k,v in ROWS.items()}
+BEND=[(x_,y_,w_,[(t_-D if t_>CUT2+.01 else t_,d_) for t_,d_ in T_]) for x_,y_,w_,T_ in BEND if x_!=1165]
 def acting(k,r): return k in ROWS and ROWS[k][0][0]<=r+1e-6<UNTIL[k]
 def draw(S,r,only=None):
     p=step(r); C=S.cast
-    for k in ('whome','rabbitB','rabbitA','green','halo','cat','giant','sewer','stocking'):
+    for k in ('whome','rabbitB','rabbitA','green','halo','giant','sewer','stocking'):
         if not acting(k,r): continue
         t0,x,y,ro,sq,fl,q,fc=[a for a in ROWS[k] if a[0]<=p+1e-6][-1]
         if q=='fly': q=PC.wm.flap('ethiopian_'+k,p,1.6)

@@ -18,6 +18,7 @@ def crest(im,kind,M,c,lag,head,cflip,Z):
 def frame(p,box,W):
     x0,y0,x1,y1=box; z=W/(x1-x0); H=int((y1-y0)*z); im=np.tile(np.array((214,188,140),np.float32),(H,W,1)); T=np.array([[z,0,-x0*z],[0,z,-y0*z],[0,0,1.]]); cv2.ellipse(im,(int(-x0*z),int(-y0*z)),(int(145*z),int(215*z)),0,0,360,(20,18,20),-1); cv2.line(im,(0,int((212-y0)*z)),(W,int((212-y0)*z)),(170,130,90),1)
     o=X.fool(p,p); m=X.marotte(p); v=o['view']; kind='col' if X.tau(p)>.5 else 'line'; P=F.p[v,kind]; M=F.M=F.solve(v,o['pose'],p,flip=o['flip']); hid=set(NOSL)|(ARMS-set(o['arms']) if o['arms'] else set())
+    if v=='turn': hid.add('cape')
     if v=='back': hid|=set(FRONTHEAD+(() if o['up'] else ('cape',)) if o['head']=='hood' else BACKHEAD)|set(NOBR)|{'tasS3'}|{'armR' if o['up'] else 'armUp'}
     its=sorted([(o['zo'].get(n,q.get('z',0)) if n!='crest' else (17 if v=='back' and o['head']=='hood' else 11.9),n) for n,q in P.parts.items() if n not in hid]); lap=m and m[6]=='lap'
     if v=='turn': its=sorted(its+[(11.95,'dome')])

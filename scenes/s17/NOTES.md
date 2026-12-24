@@ -7,6 +7,16 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 **State, 24 Dec 05:00 (the last round).** Round 5 had been finished in code but never rendered as a whole; this final holds round 5 and the last round. Before the last round: `out/versions/s17_last0` (code, parts, and the video of 00:39, which has neither); older: `s17_dir4`, `s17_dir3`. For the cuts to s16 and s18 see `out/handover/s17_NOTE.txt`.
 **After a rebuild with `build_hug.py emb` or `sit` always run `build_arms.py`**: it puts the real arms into `emb_*`, `sit_*` and `turn_line`.
 
+## The critic's round of 05:18 (24 Dec)
+Before it: `out/versions/s17_r1_0518` (code, rigs, video). New file `build_dome.py` (targets `dome gap front`); after a rebuild of `turn_line` with `build_arms.py`/`build_turn.py` run `build_dome.py front` again.
+- **The embrace** (21.25 to 25.9) is a new pose: his back bends in an arc over the little one (`curl()`, `bend()` in `scene.py`: the finished picture of the two is bent above the waist, whole), cheek on cheek, the loose flap behind its head; the near arm goes right round it and the OPEN shared hand lies behind its neck; only the lower hand is a fist. Inside the hold: squeeze (22.25), breath (22.875), rock (23.25, 23.5), head up (24.25), laughter. By 26.125 everything is as it was, so the last pictures are the old ones.
+- **Camera**: wider and lower (1.64 to 1.71 instead of 1.78 to 1.86), feet and hole whole; it stays close until 24.9 (was 24.5), and is back at 25.75 as before.
+- **The leap** (20.625 to 21.0): a tilt, a higher arc, his hands come to meet it. Same times.
+- **The turn** (direction of 04:55): from 16.625 he has the body of the later views, narrow first, then broad. The turned views (8.0 to 12.75) have its open collar, front and two buttons (`torso_c.png`, the round collar is hidden). The hold with his back to us is untouched.
+- **The hood** has a round crown when the crown is off (`others/dome.png`).
+- **The gold circle** no longer touches his hat: `vellum_gap.png` until 24.95, then it fades to `vellum.png` during the camera move (25.7). The last frame still has the whole circle, for s18.
+- The crown rocks on the edge of the hole (11.875 to 12.125) instead of hanging still.
+
 ## The last round (24 Dec, 04:35): his real forearms
 - `build_arms.py` (new) puts the shared arms (pins, fitted sleeves, gold cuffs, closed and open hands, `rig.json` v3) into this scene's three rigs: seated `emb`, `sit`, and the turned view `turn`. In colour they are the shared pictures untouched. In bare ink they are the same shapes, drawn with this scene's own pen, because the shared outline is blotchy beside his face. All private arms, sleeves and fists (`aL_* aR_* armF armN armG armH`) are out of the rigs.
 - One new piece, `foreRh`: the ochre sleeve and cuff of his open right hand, without the hand, with pressed folds at the elbow. It is the near arm of the hug: a slim forearm bent at the elbow, a gold cuff, the shared fist round the stick. The large ochre triangle is gone; the blue jacket shows.
@@ -51,8 +61,8 @@ Round 3 (24 Dec, direction of 21:51, 23:33 and 23:41) added `build_hug.py` (new 
 ## Weak spots
 - The crossed legs and the back view are plainer than the parts cut from the card.
 - The creatures now have necks and shoulders that sink into the dark, but those are plain; the cat's head lies sideways, as in the manuscript.
-- The crossed legs under the hug are plainer than the arms. The two fists are the shared fist twice (one mirrored): the same drawing seen two times.
-- The back view keeps the older, heavier pen and its own full sleeves (no forearm or hand is seen there); at 8.0 and 12.75 they change to the fitted ones with the turn.
+- The crossed legs under the hug are plainer than the arms.
+- The back view keeps the older, heavier pen, its pleated skirt and its own full sleeves; at 8.0, 12.75 and 16.625 they change with the turn. The turned view still has the pleated skirt.
 - The look over the shoulder uses the card's three-quarter face, so the head turns less than a real one would.
 - The four rips added to the hole are a little regular.
 

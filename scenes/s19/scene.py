@@ -4,8 +4,7 @@ from kit import *
 import numpy as np
 import path as PT
 from book19 import Book
-if os.environ.get('S19NEW'): from margin_new import Margin,HARE
-else: from margin import Margin,HARE
+from margin import Margin,HARE
 DUR=16.0
 # ---- the clock of the last picture: when the snail has lifted its eyes the candle burns 1 s longer (WAIT); only the flame and the horns move in that time
 WAIT=1.; EYES=12.667; HOLD=(446.4,449.7)          # film time when the eyes are up; the 3D frames that are held
@@ -36,13 +35,18 @@ def cream(m):
         try: f(S,t)
         finally: m.ramp=r
     m.flock=flock; m._cream=1
+PIN='out/versions/s18_r1_0522'          # the code of the s18 final of 05:07
+def s18dir():
+    """the page must be the last frame of s18's FINAL. While somebody is working on scene 18 (its code is newer than its video) the page comes from the kept code of that final; as soon as a new final is there, the page is live again"""
+    L='scenes/s18'; F=[f'{L}/{n}.py' for n in('scene','layout','pagecast','acts18','val18','skin')]; m='out/scenes/s18.mp4'
+    live=not os.path.isdir(PIN) or (os.path.exists(m) and max(os.path.getmtime(f) for f in F if os.path.exists(f))<=os.path.getmtime(m)); d=L if live else PIN; print('page of scene 18 from',d,flush=True); return d
 def setup(S):
     """The page is scene 18's own, alive (its fullpage()). If that scene cannot be loaded: the baked page with the people drawn over it."""
     S._blm.repeat_x=S._blm.repeat_y=False          # or the glow of the bright page on the left comes in again at the right edge
     S.X=S.cast=None
     if os.path.exists('scenes/s18/scene.py') and not os.environ.get('S19BAKED'):
-        sys.path.insert(0,'scenes/s18')
-        try: import pagecast; X=pagecast._load('s18_page','scenes/s18/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02); old=S.cast.p_rabbitB; S.cast.p_rabbitB=lambda p,mv: old(p,mv) if S.t19<2.5 else hare(step(S.t19))
+        D18=s18dir(); sys.path.insert(0,D18)
+        try: import pagecast; X=pagecast._load('s18_page',D18+'/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02); old=S.cast.p_rabbitB; S.cast.p_rabbitB=lambda p,mv: old(p,mv) if S.t19<2.5 else hare(step(S.t19))
         except Exception as e: print('scene 18 not usable, baked page instead:',repr(e)); S.X=None; S.cast=pagecast.Cast(S) if REAL else None
     S.mg=Margin(S); S.book=Book(S,os.environ.get('S19DIR','out/frames3d/s19_r2,out/frames3d/s19,out/frames3d/s19_rough').split(','),PAGE); S.pt=S.tex(PAGE); S.wood=S.tex('assets/plates/s18/wood.jpg' if os.path.exists('assets/plates/s18/wood.jpg') else 'assets/plates/s01/wood.jpg'); S.plate=S.book.load(PLATE) if os.path.exists(PLATE) else None
 def cam2(S,P):

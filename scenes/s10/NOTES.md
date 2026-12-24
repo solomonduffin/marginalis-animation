@@ -5,6 +5,16 @@ Same grade in both at the cut: vig 0, paper .45, sat 1.05, contrast 1.02. No sha
 
 # s10 THE FLOOD (18.0 s), version of 24 Dec, 04:55
 
+## Blind critic round 1 (24 Dec, 05:20-05:45). Length 432 frames, first and last picture untouched
+- **The tug of war (9.0-10.75) is a big two-shot now.** She leans back on the left, he digs his heels in on the right, both about two thirds of the frame high, the scroll thin and straight from hand to hand before the light. Nobody else is in the frame. 10.0 both hands open, 10.0-10.125 he slips and hangs in the air, 10.25 he lands flat and the end of the scroll strikes his friend, 10.375 he bounces, 10.625 he lies still. 10.75-11.25 the one pull back to the whole page. The light behind them is the same tear: during the pull back it goes from `HD_` to `HW` (scene.py), so on the screen it only gets smaller.
+- The wide view: the light is a quarter larger, the parade 1.28 times larger and out of the two-shot, the stars darker. 11.5-12.75 all three sway to the song, the sulking friend gives in (12.0 looks up, 12.375 smiles).
+- The end of the scroll that struck him has lost its notes (`scroll_bare.png`); nine ink notes fly instead of six.
+- HALT (director, 04:55): 1.625-2.75 the arm straight out, the open palm upright and half as large again; the hare walks past under it. 2.375 he looks down at it.
+- The trumpeter (director, 04:55): stops at 7.0, blows at 7.6 and holds it to 8.5, 0.4 s longer; gold leaves fly out of the horn; the stars lie on the road for half a second before the cut and he looks at us over the lowered horn. The second row stands further back and smaller, the two pipers are no longer neighbours. The dark vines in the lower corners are gone.
+- `bake6.py` (new, run last): the devils' legs without pale rims and slivers, a foot for the green devil's second leg, the flowered bar without its mirror seam (`bar2.png`), the bare scroll, the elephant's body without the sliver and its staff with an iron point.
+- The Marotte (12.75-14.75) has three faces, each held at least half a second: worry, shock at the knock, anger. In the far row the rabbit with the horn stands where the cock with the censer was.
+- The first snail climbs over the torn edge nose up (4.75-5.0) instead of changing layers at once.
+
 ## The last round (24 Dec, 04:35-05:10). No event moved, length 432 frames
 - Checked again in the finished video: first frame identical; last frame the same picture (0.00 px shift, differences are only encoding noise); the step to the first frame of s11 is still -58.3 px.
 - The Fool has the shared real forearms in all three shots (lip, wide view, against). This scene has no private arms. Because the fist now sits further out, the hinge of the Compass ran into the tassel of his cap: all poses with a raised Compass are set anew, so that it hangs free, point down, beside his face (1.0-1.75 he holds it away from himself and looks at it; 1.75, 3.5, 4.375, 5.25 likewise; the small Fool on the far tower too).
@@ -22,7 +32,7 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 ## Shots
 - 0.0-6.5 `lip`. 0-0.85 the white runs back into its heart and the engraved light stands there. To 1.0 the Fool, thrown back, an open hand against the light. 1.0-1.75 he looks at the Compass: what have I done. 0.5-4.3 the three riders: dark and sharp from their first pose, tiny in the white heart, they grow by size only, come down, and march in behind the lip. 1.125 ears behind him; 1.75-2.6 the rabbit walks past along the front rim while he stands quite still; 2.75 it jumps off, he holds the open hand out after it; 3.5 the hand sinks, sad. 3.5-4.25 the rabbit looks at US (only its eye turns). 4.25 the lance, then the cavalry: a knight on the blue snail, one on a red snail, a hare with a boar spear on a brown one.
 - 6.5-9.0 `band`: the musicians; the bull blows the gold stars off the sky.
-- 9.0-12.75 `quarrel`. WHO PULLS: green devil on the road (right), white angel in the air (left). 9.0 devil, 9.375 angel, 9.75 devil with all his weight. 10.0 the angel opens its hands. WHO SINGS: one big angel alone in a part of the sky without stars, mouth wide open, red notes out of it. WHO IS HIT: the devil's friend, alone on the right: 10.125 he looks up, 10.25 the end of the scroll lands flat on his head, he goes down under it, the singer stops for four poses. The camera moves a little closer before the blow and holds it until 10.75. 10.75-11.25 pull back, while the angel comes down and gives the devil its hands. 11.25-12.75 THE WIDE VIEW RESTS (1.5 s): she sings, the lute plays, the friend sulks, the Marotte hops left along the border.
+- 9.0-12.75 `quarrel`. WHO PULLS: green devil (right), white angel (left), both on the road. 9.0 devil, 9.375 angel, 9.75 devil with all his weight. 10.0 the angel opens its hands. WHO SINGS: one big angel alone in a part of the sky without stars, mouth wide open, red notes out of it. WHO IS HIT: the devil's friend, alone on the right: 10.125 he looks up, 10.25 the end of the scroll lands flat on his head, he goes down under it, the singer stops for four poses. The camera moves a little closer before the blow and holds it until 10.75. 10.75-11.25 pull back, while the angel comes down and gives the devil its hands. 11.25-12.75 THE WIDE VIEW RESTS (1.5 s): she sings, the lute plays, the friend sulks, the Marotte hops left along the border.
 - 12.75-14.75 `against`: the Marotte large, hopping left towards the small far tower with the Fool on it; the pilgrim elephant knocks it aside (13.375 contact); 13.75-14.5 it is angry; 14.5 it hops on.
 - 14.75-18.0 `border` (half a second shorter: that time went to the wide view): the hellmouth eats the border vine (one bite, 15.0), is pleased, sees something; the giant snail slides past, 15.8 to the cut, and never stops.
 
@@ -56,17 +66,16 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 - 1.125 ears pop up behind him; 1.75 the rabbit lands on the wheel; 1.875-2.6 six soft steps
 - 2.75 it jumps; 3.0 lands on the skin; 3.5 the Fool's hand sinks (one low note, or nothing); 3.5 blink, 3.625 its eye turns to us (small silence, 3.6-4.2); 4.125 blink
 - 3.9-4.375 the three dark riders drop behind the lip (low rumble); 4.25 the lance pokes in; 4.375 the rabbit's shock, ears shoot up; 4.75 it flees; 4.95, 5.45, 5.95, 6.45 snail thuds
-- 6.5-9.0 the band, beat 2 per second (bagpipes, cymbal, bells); 7.375 the bull stops and the band bumps up behind him; until 7.875 he breathes in
-- 7.95 THE BLAST; the stars come off; 8.5-8.9 they land and ring on the skin like coins; 8.625 the bull looks at us
-- 9.0-12.75 ONE clear voice sings (lute under it), and it STOPS from 10.25 to 10.75. Under it: 9.0 devil grunts and hauls, 9.375 angel hauls (wings beat fast), 9.75-9.875 the devil's big heave, the skin creaks; 10.0 LET GO (a flick, tiny silence); 10.125 the scroll whips through the air; 10.25 SMACK on the friend's head, and the devil is flat on his back (his fall 10.0-10.25); notes rattle down until 11.1; 10.75 she sings on as if nothing had happened; 10.875-11.375 he is helped up; 11.25 the friend sulks
+- 6.5-9.0 the band, beat 2 per second (bagpipes, cymbal, bells); 7.0 the bull stops and the band bumps up behind him; until 7.5 he breathes in
+- 7.575 THE BLAST, held until 8.5; the stars come off; 8.1-8.6 they land and ring on the skin like coins; 8.625 the bull looks at us
+- 9.0-12.75 ONE clear voice sings (lute under it), and it STOPS from 10.25 to 10.75. Under it: 9.0 devil grunts and hauls, 9.375 angel hauls (wings beat fast), 9.75-9.875 the devil's big heave, the skin creaks; 10.0 LET GO (a flick, tiny silence); 10.125 the scroll whips through the air; 10.25 SMACK on the friend's head, and the devil lands flat on his back (his fall 10.0-10.25; a small second bump at 10.5); notes rattle down until 11.1; 10.75 she sings on as if nothing had happened; 10.875-11.375 he is helped up; 11.25 the friend sulks
 - Marotte hops (wood), small: up at 10.875 (from below the frame), 11.25, 11.75, 12.25; they land at 11.125, 11.625, 12.125, 12.625
 - 12.75-14.75 marching feet of the stream, close; wooden hop lands at 12.875, 13.25; 13.375 THE KNOCK (elephant's staff on wood, one big step); 13.75 a cross little rattle; 14.5 hop, 14.7 lands
 - 15.0 one bite (crunch, leaves); 15.125 gulp; 15.375 it looks at us; 15.5 blink; 15.75 shock
 - 15.0, 15.5, 16.0, 16.5 giant snail thuds, coming nearer; from 15.8 a heavy wet slide at one steady level that runs through the cut into s11; no hold at the end
 
 ## Known weak spots
-- In the tug of war the faces of the two who pull are small; it is told by their bodies.
-- At the blow itself (one pose, 10.25) the friend's face is pressed low under the scroll; from 10.375 it is quite free. The witnesses on the road are small.
+- At the blow itself (one pose, 10.25) the friend's face is pressed low under the scroll; from 10.375 it is quite free.
 - From 1.5 to 4.2 the dark riders are large and hang in the air before the light, without ground, until they drop behind the lip.
 - The egg creature has only one bite left before it sees the snail.
 - At 4.25 the dark riders and the first real lance are both in the picture for one pose (1/8 s).
@@ -79,3 +88,7 @@ Rebuild plates in this order: `bake.py sky bar roads`, `bake2.py` (it needs `_bl
 ## Kit problem
 - docs/cast/drolleries.md says to cut from the live snail to `shell_fill` with `w = height*2.03`. The right ratio is `w = height*1574/1540` (about 1.02), see `HF` in scene.py. With 2.03 the shell jumps to double size.
 
+MOVED: 7.375 -> 7.0, the bull stops and the band bumps up behind him (director's point 2, 04:55)
+MOVED: 7.95 -> 7.575, THE BLAST (held until 8.5 as before)
+MOVED: 8.5-8.9 -> 8.1-8.6, the stars land
+MOVED: 1.75 -> 1.625, the open palm goes up: HALT (it stays up until 2.75)

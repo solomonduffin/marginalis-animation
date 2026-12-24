@@ -29,13 +29,14 @@ def quadm(M,w,h,crop,CF,size):
     u0,v0,u1,v1=crop; a,b=size; s=[(u0*a,(1-v0)*b),(u1*a,(1-v0)*b),(u1*a,(1-v1)*b),(u0*a,(1-v1)*b)]; m=skia.Matrix()
     if not m.setPolyToPoly([skia.Point(*map(float,x)) for x in s],[skia.Point(float(x+960),float(y+540)) for x,y in q[:,:2]]): return None,None
     X_=[x[0] for x in s]; Y_=[x[1] for x in s]; return (m,(min(X_),min(Y_),max(X_),max(Y_))),float(q[:,2].mean())      # only its own strip of the picture
-def clip(T,yl):
+yl_=lambda tb:geo.line_y(tb) if tb<geo.LN[1] else -1e5
+def clip(T,yl,ax=1):
     """the part of the flat sheet which the light has already passed"""
     for t in T:
         o=[]
         for a,b in zip(t,np.roll(t,-1,0)):
-            if a[1]>=yl: o.append(a)
-            if (a[1]>=yl)!=(b[1]>=yl): o.append(a+(b-a)*(yl-a[1])/(b[1]-a[1]))
+            if a[ax]>=yl: o.append(a)
+            if (a[ax]>=yl)!=(b[ax]>=yl): o.append(a+(b-a)*(yl-a[ax])/(b[ax]-a[ax]))
         if len(o)>2: yield np.array(o)
 def ship(k,t):
     (x,y,z),s,(rx,_,rz)=geo.ship(k,t); c,s_=math.cos(rx),math.sin(rx); Rx=np.array([[1,0,0],[0,c,-s_],[0,s_,c]]); c,s_=math.cos(rz),math.sin(rz); Rz=np.array([[c,-s_,0],[s_,c,0],[0,0,1]]); return geo.SHIPV*s@(Rz@Rx).T+np.array([x,y,z])
@@ -54,21 +55,22 @@ def frame(n):
         if q[:,2].min()>1: L.append((float(q[:,2].mean()),'ship',(k,P,q)))
     slots=[]; gone=[]
     if tb>=geo.LN[0]:
-        X=geo.ap(geo.body(tb),V.reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
+        X=geo.ap(geo.body(tb),V.reshape(-1,3)); lo=X[geo.TR][...,2].min(1)<-.012; q=geo.pxc(X,CF)[geo.TR]; q=q[~lo] if yl_(tb)<-1e4 else q; q=q[q[...,2].min(1)>.3]; yl=geo.line_y(tb) if tb<geo.LN[1] else -1e5; L+=[(float(z),'tri',p) for z,p in zip(q[...,2].mean(1),q[...,:2])] if yl<-1e4 else [(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR],yl))]; old=None
+        if yl<-1e4 and lo.any(): L+=[(float(p[:,2].mean()),'tri',p[:,:2]) for p in (geo.pxc(k,CF) for k in clip(X[geo.TR][lo],-.012,2)) if p[:,2].min()>.3]      # what is under the ground is not seen
         if yl<-1e4:      # the cut edge of the sheet has a thickness
             Mb=geo.body(tb); th=.003+.047*float(geo.ss(tb,7.,8.)); Lo=geo.ap(Mb,V-geo.frames_(V)[2]*th*1.35); Up=X.reshape(V.shape)
             for sl in ((0,slice(None)),(-1,slice(None)),(slice(None),0),(slice(None),-1)):
                 a_,b_=geo.pxc(Up[sl],CF),geo.pxc(Lo[sl],CF)
                 for i in range(len(a_)-1):
                     k=np.array([a_[i],a_[i+1],b_[i+1],b_[i]])
-                    if k[:,2].min()>.3: L.append((float(k[:,2].mean()),'tri',k[:,:2]))
+                    if k[:,2].min()>.3 and min(Up[sl][i][2],Up[sl][i+1][2],Lo[sl][i][2],Lo[sl][i+1][2])>-.03: L.append((float(k[:,2].mean()),'tri',k[:,:2]))
         for w,M,K in geo.place(tb,geo.tpeople(t),V,CF[0]):
             if M is None: old=None; continue
             walk='path' in w; mar=w.get('name')=='marotte'
             if mar and sh!='C': continue
             p=w['tex']%K if walk else w['tex']; k=tex(p,walk); m,d=quadm(M,w['w'],w['h'],w.get('crop',(0,0,1,1)),CF,(k[0].width(),k[0].height()))
             if m is None: old=None; continue
-            if mar and t>=TAKE: gone.append((m,k)); continue
+            if t>=TAKE and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
             L.append((d-(.25 if walk else .1),'walk' if walk else 'pop',(m,k)))
             if 'castle' in p:
                 e=geo.pxc(np.array([(-w['w']/2,0,0),(-w['w']/2,0,w['h']),(w['w']/2,0,0),(w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3],CF)[:,:2]+[960,540]
@@ -117,8 +119,8 @@ def frame(n):
             ys,xs=np.where(sl); y0,y1,x0,x1=max(ys.min()-6,0),min(ys.max()+7,H),max(xs.min()-14,0),min(xs.max()+15,W)
             if y1-y0>8 and x1-x0>8:
                 b=(im[y0:y1,x0:x1]*255).clip(0,255).astype(np.uint8); g=b.mean(-1); nb=np.minimum(cv2.erode(np.roll(g,12,1),np.ones((1,1))),np.roll(g,-12,1)); s=((sl[y0:y1,x0:x1]>0)&(g<nb*.86)).astype(np.uint8)*255; s=cv2.dilate(s,np.ones((3,5),np.uint8))&sl[y0:y1,x0:x1]; b=cv2.inpaint(np.ascontiguousarray(b),s,4,cv2.INPAINT_TELEA); q=(s>0)[...,None]; im[y0:y1,x0:x1]=np.where(q,b/255.+ro.normal(0,.02,b.shape[:2]+(1,)),im[y0:y1,x0:x1])
-    for m,k in gone:
-        sf=skia.Surface(W,H); cv=sf.getCanvas(); cv.clear(0); pic(cv,k[0],m); q=sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]; q=cv2.dilate((q>8).astype(np.uint8)*255,np.ones((7,7),np.uint8))
+    for dl in (19,9):      # the four strips of the castle at once, then the Marotte
+        sf=skia.Surface(W,H); cv=sf.getCanvas(); cv.clear(0); [pic(cv,k[0],m) for m,k,d_ in gone if d_==dl]; q=sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]; q=cv2.dilate((q>8).astype(np.uint8)*255,np.ones((dl,dl),np.uint8))
         if q.any():
             ys,xs=np.where(q); y0,y1,x0,x1=max(ys.min()-12,0),min(ys.max()+13,H),max(xs.min()-12,0),min(xs.max()+13,W); b=(im[y0:y1,x0:x1]*255).clip(0,255).astype(np.uint8); im[y0:y1,x0:x1]=cv2.inpaint(np.ascontiguousarray(b),q[y0:y1,x0:x1],5,cv2.INPAINT_TELEA)/255.
     # the people: their own colours again (the 3D paint was a third grey), half the rim

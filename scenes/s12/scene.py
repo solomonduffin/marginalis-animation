@@ -188,11 +188,11 @@ def fool_at(p):
     if p<4.7: q=add(q,dict(head=2*math.sin(p*2.6)))
     elif p<10.25: q=add(q,dict(head=5*math.sin(p*2.1),armL=6*math.sin(p*3.1),torso=2*math.sin(p*1.7))) # he receives them, one people after another
     return q,f,sw,sh
-BACKSTEP=[(21.75,dict(root=(4,3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,foreLo=40,armR=-58,foreR=-34,h_compass=64,crest=22,legL=-6,shinL=4,legR=7,shinR=-6)),   # a start
- (21.875,dict(root=(-3,15,6,1.01,.98),torso=8,head=(-12,0,6),armL=66,foreLo=52,armR=-44,foreR=-40,h_compass=70,crest=10,legL=-20,shinL=6,legR=16,shinR=-20)),              # a step back, towards us
- (22.0,dict(root=(-5,28,14,1.01,.98),torso=10,head=(-16,0,8),armL=74,foreLo=62,armR=-62,foreR=-50,h_compass=60,crest=-6,legL=-16,shinL=20,legR=20,shinR=-6)),               # another
- (22.125,dict(root=(-13,40,21),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
- (22.25,dict(root=(-34,47,23),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
+BACKSTEP=[(21.75,dict(root=(4,-3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,foreLo=40,armR=-58,foreR=-34,h_compass=64,crest=22,legL=-6,shinL=4,legR=7,shinR=-6)),   # a start
+ (21.875,dict(root=(-3,-14,5,1.01,.98),torso=8,head=(-12,0,6),armL=66,foreLo=52,armR=-44,foreR=-40,h_compass=70,crest=10,legL=-20,shinL=6,legR=16,shinR=-20)),              # a step back, towards us
+ (22.0,dict(root=(-5,-27,13,1.01,.98),torso=10,head=(-16,0,8),armL=74,foreLo=62,armR=-62,foreR=-50,h_compass=60,crest=-6,legL=-16,shinL=20,legR=20,shinR=-6)),               # another
+ (22.125,dict(root=(-13,-38,20),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
+ (22.25,dict(root=(-34,-46,22),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26))]                 # he goes
 def behind(S,p):
     """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
     back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))
@@ -253,14 +253,14 @@ def form(S,t):
     if t<RISE: return
     main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(HX_*(1-q),HY_*(1-q),0,M) if not (GA<=t<GB or close(t)) else formcam(S,main,t) if t<GB else S.camera(0 if t<HB else 13,145,0,main[3]/.985); M=max(M,S.cam[3] if close(t) else 0); g=smooth(prog(t,24.45,24.8))
     F=S.form; rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
-    dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.70*(1-smooth(prog(t,15.6,17.2))),flatcol=(.115,.20,.36)) # it comes out of the blue, and clears as it rises above him
+    dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.90*(1-smooth(prog(t,15.5,17.2))),flatcol=(.085,.145,.29)) # it comes out of the blue, and clears as it rises above him
     if g<1:
         S.sprite(PL+'blue.jpg',0,-960,anchor=(.5,0),w=2700,tint=(.52,.61,.80)) if dm>=1 else S.sprite(PL+'dome.png',0,lerp(400,-940,dm),anchor=(.5,0),w=2800,tint=(.52,.61,.80),shadow=.5,shadow_off=(0,-8),shadow_blur=40,shadow_col=(.10,.06,.04)); ga=smooth(prog(t,14.4,17.6)); breath=lambda ph:.5+.5*math.sin(2*math.pi*(t-16.)/4.6-ph)
         for i,ph in ((1,.9),(0,0.)): b=breath(ph); S.sprite(PL+f'sun{i}.png',0,Y-60,w=2520*(.985+.015*b)*lerp(.55,1.,ga),opacity=ga*(.62+.38*b)*lerp(1.,.62,smooth(prog(t,20.,21.))),bright=1.+.5*b,gild=.45,rot=(1. if i else -1.)*(t-20)*.12)   # long rays in one stroke from the shoulders to the edge
         S.points([(0,Y-80)],2300,(.95,.60,.20,.06*ga*(.6+.4*breath(.4))),blend='add')
         if M<7:
             sh_=dict(shadow=.5,shadow_off=(3,8),shadow_blur=14); F.halo(0,Y,k,t,20.55,.045,.5,dict(sh_,flat=.42,flatcol=(.08,.14,.27),sat=1.1,shadow=.35),((1.5,.72,.42),(1.45,1.12,.45),(1.2,1.2,1.2),(1.0,1.12,.52),(1.4,1.05,.72)))
-            F.wheel(0,Y,k,t,20.0,.075,.55,dict(sh_,bright=1.22,sat=1.28,contrast=1.04),dict(bright=1.08))
+            F.wheel(0,Y,k,t,20.0,.08,.55,dict(sh_,bright=1.22,sat=1.28,contrast=1.04),dict(bright=1.08))
     F.body(0,Y,k,**veil,bright=1.06,sat=1.05,shadow=.5*al,shadow_off=(0,10),shadow_blur=24)
     if M>1.02: F.part('breast',0,Y-F.YH*k,k,bright=1.06,sat=1.05,opacity=smooth(prog(M,1.02,1.4)))
     if M<7: F.heads(0,Y,k,lambda r:smoother(prog(t,14.2+(3-r)*.22,16.6+(3-r)*.28)),dict(**veil,shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
@@ -274,7 +274,7 @@ def form(S,t):
             F.part('hair',0,Y-F.YH*k,k,opacity=n)
             if g>0: S.draw2d(flat_lapis,key='lapis',screen=True,opacity=g)
             stars(S,t,math.exp(math.log(5.)*(u-1))*(3.3 if close(t) else 1.),st)
-    if M<7: X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
+    if M<7: X,Y_=(3622-AX)*k,Y+(3352-F.YH)*k; b=F.P['R0']['box']; F.arm_at('R0',X,Y_,k,-40,True,img='w_R0',p=(b[0]+145/F.K,b[1]+171/F.K),crop=(0,0,1,.545),**veil,bright=1.06,sat=1.05,shadow=.4,shadow_off=(2,5),shadow_blur=10)
     S.camera(*main)
 def flat_lapis(c): import skia; c.drawColor(skia.Color4f(.063,.122,.361,1.))
 def stars(S,t,z,a):

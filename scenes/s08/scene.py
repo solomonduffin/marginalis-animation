@@ -11,7 +11,7 @@ def setup(S):
     for n in('low','wall','heap','cope','floor','column','leafwall','flower','petal','street','streak','ramp','rope','disc','slot','eye_white','eye_lid','eye_pup'): setattr(S,n,S.tex(K+n+'.png'))
     S.flower=S.tex(K+'flower2.png'); S.tuft=[S.tex(K+f'tuft_{q}.png') for q in 'bf']; S.ray=S.tex(K+'ray.png'); S.hole=S.tex(K+'hole.png'); S.flowerG=S.tex(K+'flower_g.png'); S.flowerH=S.tex(K+'flower_h.png'); S.city=S.tex(K+'city2.png'); S.banner=S.tex(K+'banner2.png'); S.dtower=S.tex(K+'dtower2.png'); S.window=S.tex(K+'window2.png'); S.frame=S.tex(K+'mirror2.png'); S.glass=S.tex(K+'glass2.png'); S.eye_shut=S.tex(K+'eye_shut2.png'); S.crownt=S.tex('assets/cut/fool/motley/crown.png')
     S.skyt=S.tex('assets/plates/s08/sky.png'); S.T_=np.array(table()+small()); S.nb=len(table()); S.beam=S.tex('assets/cut/s02/beam.png'); S.hats=[S.tex(CAST+f'hat_{n}.png') for n in('straw','mauve','grey')]+[S.tex('assets/cut/s02/cap_purple.png'),S.tex('assets/cut/s02/hat_pink.png')]; S.easel=S.tex('assets/cut/s02/easel_2.png'); S.book=S.tex('assets/cut/s02/book.png'); S.pot=S.tex('assets/cut/s02/pot.png'); S.basket=S.tex(CAST+'basket.png')
-    S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marS=Puppet(S,'assets/cut/fool/marotte_short'); S.king=Puppet(S,'assets/cut/fool/motley'); S.kingC=Puppet(S,'assets/cut/fool/motley'); S.kingC.parts['foreR']['z']=9.6; S.kingC.parts['armR']['z']=7.3; S.comp=Puppet(S,'assets/cut/fool/compass'); S.J={}; [S.J.update(json.load(open(os.path.join(ROOT,BK,f'bk_{n}.json')))) for n in('poet','crowd','colossus')]
+    S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marS=Puppet(S,'assets/cut/fool/marotte_short'); S.king=Puppet(S,'assets/cut/fool/motley'); S.HJ=json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/hold.json'))); S.king.parts['eyes']['faces']['golddn']='../../s08/hold/eyes_golddn.png'; S.tex('assets/cut/s08/hold/eyes_golddn.png'); S.J={}; [S.J.update(json.load(open(os.path.join(ROOT,BK,f'bk_{n}.json')))) for n in('poet','crowd','colossus')]
     S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); y=np.linspace(-1,1,64); a=np.exp(-(np.abs(y)*2.6)**1.3)-math.exp(-2.6**1.3); im=np.zeros((64,8,4),np.uint8); im[...,:3]=255; im[...,3]=(a.clip(0,1)*255)[:,None]; S.glowt=S.tex(im,key='glowt'); w=np.full((16,8,4),255,np.uint8); w[0,:,3]=w[-1,:,3]=0; w[1,:,3]=w[-2,:,3]=130; S.white_=S.tex(w,key='wht')
 # ------------------------------------------------ small tools
 def line(S,tex,a,b,w,z=0,**fx):
@@ -48,6 +48,7 @@ def effigy(S,x,y,h,t,p,rot=0.,z=0):
     """x, y: the middle of the litter, resting on the poles"""
     s=h/640.; r=math.radians(rot); R=lambda a,b:(x+math.cos(r)*a*s-math.sin(r)*b*s,y+math.sin(r)*a*s+math.cos(r)*b*s); beat=int(math.floor(p*3+1e-6)); sway=1.6*(1 if beat%2 else -1)*(1 if p*3%1<.7 else .3)
     dot(S,x,y-h*.62,h*1.7,h*1.9,(.05,.008,.012),.66,z=z); v=pick((p*.75)%1*4,[(0,0),(1,1),(2,2),(3,1)]); n=f'col_{v}'
+    dot(S,*R(0,-h*.80/s),h*1.02,h*1.12,(.030,.006,.012),.60,z=z); dot(S,*R(14,-h*.97/s),h*.86,h*.62,(.022,.004,.010),.86,z=z)      # calm dark air behind his head and arms
     S.sprite(S.cope,*R(0,-44),scale=1,sx=470*s/(.46*1960),sy=88*s/(.21*882),z=z,rot=rot,crop=(.20,.395,.66,.605),anchor=(.43,.5),shadow=.45,tint=(.86,.66,.62))
     for yy,wd,hh in((-88,500,17),(-3,500,17)): S.sprite(S.beam,*R(0,yy),scale=1,sx=wd*s/928,sy=hh*s/74,rot=rot,z=z,tint=(.86,.55,.24),bright=1.05,shadow=.4)
     X,Y=R(0,-93); M=put(S,n,X,Y,h,rot=rot+sway*.6,z=z,shadow=.55,tint=(.80,.76,.72),contrast=1.08)
@@ -80,10 +81,10 @@ def A(S,t):
     def man(i,x,y,h,who,b=None,tn=1.,rot=0,**k):
         if not -1150<x<1200: return
         foot(S,x,y,h); c=shade(i); put(S,f'{who}_{b or "m"}{(fr+(0 if b!="t" else 0))%8}',x,y,h,flip=True,rot=rot,tint=(c[0]*tn*.86,c[1]*tn*.80,c[2]*tn*.76),**{**G,**k})
-    for i,o in enumerate(range(-570,1500,118)): c=abs(o)<440; man(i,e+o,398,218,BE[i%5] if c else BA[(i*3+2)%11],'b' if c else None,.60)
+    for i,o in enumerate(range(-570,1500,118)): c=abs(o)<440; man(i,e+o,398,218,BE[i%5] if c else BA[(i*3+2)%11],'b' if c else None,.40 if c else .60)
     if e<1350: pole(S,e,ly-10,lur,13,(.34,.21,.13)); effigy(S,e,ly,520,t,p,lur); pole(S,e,ly+16,lur,16,(.60,.38,.23))
-    for i,o in enumerate(range(-430,1500,123)):
-        c=abs(o)<450; st=c and o<-150 and 2.5<=p<3.0; man(50+i,e+o,413+(7 if st else 0),238,BE[(i*2+1)%5] if c else FR[(i*2+1)%9],'b' if c else None,.98,rot=-7 if st else 0)
+    for i,o in enumerate([-425,-215,-5,205,415]+list(range(560,1500,132))):
+        c=abs(o)<450; st=c and o<-150 and 2.5<=p<3.0; man(50+i,e+o,413+(7 if st else 0),238,BE[(3,0,2,1,4)[i]] if c else FR[(i*2+1)%9],'b' if c else None,.98,rot=-7 if st else 0)
     for i,(o,n_) in enumerate(((-655,'trm_red'),(-560,'trm_pink'))): man(90+i,e+o,414,246,n_)
     poetA(S,t,p,e)
     # near things
@@ -241,7 +242,7 @@ RX,RY=MX,MY-44                                                                  
 R0=12.; ON=13.25                                                                   # the ring lights up
 def C(S,t):
     if t>=TM: close(S,t); return
-    p=step(t); cz=keys(t,[(10,175),(10.95,215,lin),(11.75,672,lambda u:ease_io(u,1.8))]); X,Y=keys(t,[(10,-52),(10.95,-52),(11.7,20)]),keys(t,[(10,104),(10.95,100),(11.6,8),(11.75,6)]); Z=1.; S.camera(X,Y,cz,Z); S.sun=(.45+.03*(t-10),.35)
+    p=step(t); cz=keys(t,[(10,175),(11.04,219,lin),(11.75,672,lambda u:ease_io(u,1.8))]); X,Y=keys(t,[(10,-52),(11.04,-52),(11.7,20)]),keys(t,[(10,104),(11.04,100),(11.6,8),(11.75,6)]); Z=1.; S.camera(X,Y,cz,Z); S.sun=(.45+.03*(t-10),.35)
     hall(S,t,p,1.)
     if cz<638:
         S.sprite(S.window,0,-8,scale=1.,z=ZW,tint=(.84,.80,.78)); S.sprite(S.cope,-2,516,scale=1,sx=600/(.46*1960),sy=78/(.21*882),crop=(.20,.395,.66,.605),anchor=(.43,.5),z=ZW,tint=(.62,.44,.40),shadow=.5); WE=np.array([[-470,-250,150],[-760,-120,96],[505,-395,118],[640,60,210],[-700,170,170],[-905,250,120],[880,-180,96],[560,420,92],[-430,60,70],[905,400,130],[-1050,-420,150],[1080,120,90]],float); eyes(S,WE,toward((0,20)),np.array([not(10.625<=p<10.75 and i%3==0) for i in range(len(WE))]),tint=(.86,.66,.50),z=ZW,glow=.05)
@@ -259,7 +260,7 @@ def arms(P,q):
     return q
 KING=[(10,'delight',{},dict(torso=1,head=7,crest=-6,L=(-330,-60),armR=-12,foreR=-10)),(10.125,'delight',{},dict(torso=1,head=9,crest=8,L=(-270,-110),armR=-12,foreR=-10)),(10.25,'smug',dict(eyes='down'),dict(torso=-3,head=-10,crest=-8,L=(-330,20),armR=-12,foreR=-10)),
  (10.5,'worry',dict(eyes='down'),dict(torso=-5,head=-15,crest=-34,earL=10,earR=-8,L=(-250,300),armR=-8,foreR=-4)),(10.625,'sad',dict(eyes='down'),dict(torso=-4,head=-12,crest=-42,earL=16,earR=-14,L=(40,285),armR=-6,foreR=-2)),
- (11.0,'sad',{},dict(torso=1,head=6,crest=-30,armL=8,foreLo=6,armR=-6,foreR=-4)),(11.375,'calm',{},dict(torso=-2,head=-4,crest=-12,armL=8,foreLo=6,armR=-6,foreR=-4))]
+ (10.875,'sad',dict(eyes='closed'),dict(torso=-6,head=-15,crest=-48,earL=18,earR=-16,L=(30,290),armR=-6,foreR=-2)),(11.0,'sad',{},dict(torso=1,head=6,crest=-30,armL=8,foreLo=6,armR=-6,foreR=-4)),(11.375,'calm',{},dict(torso=-2,head=-4,crest=-12,armL=8,foreLo=6,armR=-6,foreR=-4))]
 def below(S,p,X,Y,cz,Z):
     """what he sees from the window: the man he turned to gold, his living daisy, and everybody's back"""
     k=1600/670.; S.camera(X*k,Y*k,0,Z*670/(670-cz)); G=650.; hp=292.; px=-520.
@@ -280,13 +281,15 @@ def hall(S,t,p,dk):
     with S.group(keep=True) as m: S.sprite(S.glass,MX,MY,h=MH)
     with S.group(keep=True) as r:
         S.sprite(S.sq,MX,MY,scale=1,sx=mw/7,sy=MH/7,tint=(.020*dk,.009*dk,.013*dk)); S.sprite(S.cope,MX+30,MY-10,h=MH*1.1,tint=g(.13),sat=.6); dot(S,MX,MY,mw*2.,MH*1.1,(.012,.006,.01),.5)
-        if p>=11.5: S.king.draw(MX+4,MY+318,455,t=t,pose=q,face=fc,swap=sw,show=SHOW,sleeves='front',jitter=.3,tint=g(.66),sat=.82)
+        rx=keys(p,[(11.375,-112),(11.5,-46,lin),(11.625,4)])
+        if p>=11.375: S.king.draw(MX+rx,MY+318,455,t=t,pose=q,face=fc,swap=sw,show=SHOW,sleeves='front',jitter=.3,tint=g(.66),sat=.82)
         S.mesh(S.sq,np.array([[[MX-150,MY+170],[MX-60,MY+170]],[[MX+60,MY-220],[MX+120,MY-220]]]),tint=(.8,.75,.7),opacity=.05*dk)
     S.layer(r,mask=m['tex']); S.sprite(S.frame,MX,MY,h=MH,shadow=.6,shadow_off=(8,12),shadow_blur=18,tint=g(.66),glint=.10*dk); S.sprite(S.crownt,MX,MY-MH/2+12,w=84,anchor=(.5,1),tint=g(.62),shadow=.5)
     # at the window, and from there to the mirror, always ahead of us; the hem of his robe stays on the floor
-    u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))]); x,y,h,z=[a+(b-a)*u for a,b in((-86,-150),(806,338),(890,528),(-868,0))]; w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
+    u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))]); x,y,h,z=[a+(b-a)*u for a,b in((-86,-150),(806,302),(890,500),(-868,0))]; w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
     if 11.125<=p<11.625: q['torso']=q['torso']+1.6*w_; q['head']=q['head']-2*w_; bob=5.*(w_>0)
     if p>=11.375: dot(S,x+4,y+2,250,46,(.012,.004,.006),1.,z=z); dot(S,x-30,y+8,360,60,(.012,.004,.006),.8,z=z)
+    if 11.0<=p<11.125: q['root']=(0,0,0,.40,1)
     M=S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2); cuff(S,M,z=z,tint=(1.02,.97,.90))
 SHOW=('robe','crown','compass','openL')
 # ------------------------------------------------ the mirror, close: his head on the left, the other one on the right
@@ -294,23 +297,39 @@ TM=11.75; FX,FY,FH_=468.,34.,1110.                                              
 QX,QY=452.,-44.; R1=66.                                                             # where the face in the glass is, and the ring in it
 HK,HR=3340.,2740.
 # time, face, swap, where his face is, pose (L, R: see arms())
-CK=(-130,92)                                                                         # the cheek he touches
-CL=[(11.75,'smug',{},(-376,-30),dict(torso=-3,head=-8,crest=-10,armL=12,foreLo=8)),(11.875,'smug',{},(-364,-28),dict(torso=-4,head=1,crest=6,armL=14,foreLo=16)),(12.0,'smug',{},(-356,-26),dict(torso=-4,head=-3,crest=-4,L=(-190,120))),(12.125,'smug',{},(-350,-26),dict(torso=-4,head=0,crest=4,L=CK,front=1)),
- (12.25,'curious',{},(-338,-24),dict(torso=-5,head=-4,crest=-8,L=CK,front=1)),(12.375,'wonder',dict(eyes='wide'),(-318,-22),dict(torso=-7,head=-8,crest=-14,L=(-150,100),front=1)),
- (12.5,'shock',{},(-432,-58),dict(torso=8,head=17,crest=30,earL=24,earR=-30,L=(-290,60))),(12.625,'shock',{},(-460,-50),dict(torso=9,head=12,crest=-16,earL=16,earR=-18,L=(-270,20))),(12.75,'shock',{},(-452,-46),dict(torso=8,head=14,crest=12,earL=8,earR=-10,L=(-240,50))),
- (12.875,'shock',{},(-444,-42),dict(torso=6,head=9,crest=-8,earL=4,earR=-4,L=CK,front=1)),(13.0,'cry',dict(eyes='wide'),(-440,-38),dict(torso=5,head=7,crest=-20,earL=8,earR=-8,L=(-122,84),front=1)),(13.125,'cry',dict(eyes='wide'),(-436,-36),dict(torso=4,head=5,crest=-26,earL=10,earR=-10,L=CK,front=1)),
- (13.25,'shock',{},(-444,-42),dict(torso=6,head=12,crest=18,earL=14,earR=-6,L=(-200,110))),(13.375,'wonder',{},(-416,-34),dict(torso=2,head=3,crest=6,L=(-250,190))),(13.5,'wonder',dict(eyes='gold'),(-400,-30),dict(torso=-1,head=-1,crest=0,L=(-290,210))),(13.625,'wonder',dict(eyes='goldwide'),(-392,-28),dict(torso=-2,head=-3,crest=-4,L=(-310,205))),
- (13.75,'power',{},(-384,-28),dict(torso=-3,head=-6,crest=-8,L=(-310,215))),(13.875,'power',{},(-382,-30),dict(torso=-3,head=-2,crest=6,L=(-290,260))),(14.0,'power',dict(eyes='closed'),(-388,-26),dict(torso=-2,head=3,crest=10,armL=14,foreLo=10,R=(-80,470),comp=(34,26))),
- (14.125,'power',{},(-398,-22),dict(torso=0,head=7,crest=4,armL=6,foreLo=6,R=(-140,375),comp=(12,23))),(14.25,'power',{},(-402,-20),dict(torso=0,head=-9,crest=-10,armL=4,foreLo=4,R=(-150,340),comp=(6,17))),(14.5,'power',{},(-402,-22),dict(torso=0,head=-7,crest=-4,armL=4,foreLo=4,R=(-150,344),comp=(3,15))),(14.75,'power',{},(-402,-20),dict(torso=0,head=-9,crest=6,armL=4,foreLo=4,R=(-150,340),comp=(5,15)))]
-def kingAt(S,where,h,pose,flip,t,jit,glow=None,**k):
-    """draw him so that the middle of his face is at a given place. comp: (tilt, opening) of the raised Compass, held up between his face and the glass"""
-    q=dict(pose); comp=q.pop('comp',None); P=S.kingC if comp else S.king; P.parts['foreLo']['z']=18 if q.pop('front',0) else 9; 
-    if comp: q['Rs']=(-150,20)
-    q=arms(P,q); M=P.solve(0,0,h,q,flip=flip,jitter=0); a=P.point(M,'head',325,655); X,Y=where[0]-a[0],where[1]-a[1]; M=P.draw(X,Y,h,t=t,pose=q,flip=flip,jitter=jit,show=SHOW if not comp else('robe','crown','openL'),hide=() if not comp else('handR',),sleeves='front',**k); cuff(S,M,bool(comp),**{a_:b_ for a_,b_ in k.items() if a_ in('tint','sat')})
-    if comp:
-        s_=h/P.h; c=P.point(M,'handR',78,106); C=S.comp; k={a_:b_ for a_,b_ in k.items() if a_ in('tint','sat','rim')}; r0=C.parts[C.root]['pivot']; H=C.h*s_*KC; ro=(198+comp[0])*(1 if flip else -1); hg=C.point(C.solve(0,0,H,{'legB':comp[1]},flip=flip,rot=ro,jitter=0),'legA',871,52); C.draw(c[0]-hg[0],c[1]-hg[1],H,t=t,pose={'legB':comp[1]},rot=ro,flip=flip,jitter=0,shadow=.35,shadow_off=(-8,12),shadow_blur=14,glint=.25,**k); S.sprite_m('assets/cut/fool/motley/handR_v3.png',M['handR'],edge=.85,**k)
+CK=(-110,50)                                                                         # the cheek he touches
+# L: the tips of his open hand, seen from his face (rig units); Lr: where the fingers point (0 = up, minus = towards his face)
+# hold: the Compass in his fist: (x, y of the fist on the stage, lean, opening)
+CL=[(11.75,'smug',{},(-376,-30),dict(torso=-3,head=-8,crest=-10)),(11.875,'smug',{},(-364,-28),dict(torso=-4,head=1,crest=6,L=(-250,430),Lr=8)),(12.0,'smug',{},(-356,-26),dict(torso=-4,head=-3,crest=-4,L=(-205,170),Lr=2)),(12.125,'smug',{},(-350,-26),dict(torso=-4,head=0,crest=4,L=CK,Lr=-22)),
+ (12.25,'curious',{},(-338,-24),dict(torso=-5,head=-4,crest=-8,L=CK,Lr=-22)),(12.375,'wonder',dict(eyes='wide'),(-318,-22),dict(torso=-7,head=-8,crest=-14,L=(-150,96),Lr=-6)),
+ (12.5,'shock',{},(-432,-58),dict(torso=14,head=7,crest=30,earL=24,earR=-30,L=(-262,20),Lr=16)),(12.625,'shock',{},(-460,-50),dict(torso=13,head=4,crest=-16,earL=16,earR=-18,L=(-275,-20),Lr=22)),(12.75,'shock',{},(-452,-46),dict(torso=12,head=5,crest=12,earL=8,earR=-10,L=(-250,20),Lr=12)),
+ (12.875,'shock',{},(-444,-42),dict(torso=9,head=4,crest=-8,earL=4,earR=-4,L=(-160,60),Lr=-6)),(13.0,'cry',dict(eyes='wide'),(-440,-38),dict(torso=7,head=4,crest=-20,earL=8,earR=-8,L=CK,Lr=-24)),(13.125,'cry',dict(eyes='wide'),(-436,-36),dict(torso=6,head=2,crest=-26,earL=10,earR=-10,L=(-104,78),Lr=-20)),
+ (13.25,'shock',{},(-444,-42),dict(torso=8,head=7,crest=18,earL=14,earR=-6,L=(-190,110),Lr=6)),(13.375,'wonder',{},(-416,-34),dict(torso=2,head=3,crest=6,L=(-245,150),Lr=14)),(13.5,'wonder',dict(eyes='gold'),(-400,-30),dict(torso=-1,head=-1,crest=0,L=(-270,160),Lr=20)),(13.625,'wonder',dict(eyes='goldwide'),(-392,-28),dict(torso=-2,head=-3,crest=-4,L=(-282,152),Lr=23)),
+ (13.75,'power',{},(-392,-28),dict(torso=-3,head=-6,crest=-8,L=(-276,172),Lr=20)),(13.875,'power',dict(eyes='golddn'),(-398,-20),dict(torso=-3,head=5,crest=10,L=(-262,400),Lr=26)),
+ (14.0,'power',dict(eyes='golddn'),(-410,-14),dict(torso=-2,head=9,crest=16,hold=(-44,735,13,5))),(14.125,'power',dict(eyes='golddn'),(-414,-16),dict(torso=-1,head=7,crest=4,hold=(-52,520,8,5))),
+ (14.25,'power',{},(-442,-32),dict(torso=2,head=-8,crest=-20,hold=(-36,306,-5,4))),(14.375,'power',{},(-436,-24),dict(torso=1,head=-5,crest=8,hold=(-48,358,3,5))),
+ (14.5,'power',{},(-436,-24),dict(torso=1,head=-9,crest=-10,hold=(-48,352,4,27))),(14.625,'power',{},(-433,-24),dict(torso=0,head=-7,crest=-2,hold=(-48,355,3,20))),(14.875,'power',{},(-433,-22),dict(torso=0,head=-9,crest=6,hold=(-48,356,3.5,20)))]
+HO='assets/cut/s08/hold/'; KS=.52
+def kingAt(S,where,h,pose,flip,t,jit,glow=None,rx=None,**k):
+    """draw him so that the middle of his face is at a given place, with the painter's own hands (bake_hold.py). rx: where the fist stands if not where the pose says (the reflection)"""
+    q=dict(pose); L=q.pop('L',None); Lr=q.pop('Lr',0); hd=q.pop('hold',None); P=S.king; M=P.solve(0,0,h,q,flip=flip,jitter=0); a=P.point(M,'head',325,655); X,Y=where[0]-a[0],where[1]-a[1]
+    M=P.draw(X,Y,h,t=t,pose=q,flip=flip,jitter=jit,show=('robe','crown','openL'),hide=('armL','foreLo','armR','foreR','handR','tasB'),**k); kk={a_:b_ for a_,b_ in k.items() if a_ in('tint','sat')}; s=h/HK; J=S.HJ; sg=1 if flip else -1      # sg: +1 he looks to the right
+    sh=dict(shadow=.45,shadow_off=(-7*s,13*s),shadow_blur=15*s)
+    if L is not None:
+        k_=h/P.h; tip=np.array([where[0]-sg*L[0]*k_,where[1]+L[1]*k_]); o=J['open']; v=np.array(o['tip'])-o['wrist']; q0=math.degrees(math.atan2(v[0],-v[1])); g=.44*s; r=math.radians(Lr*sg); w=tip-np.hypot(*v)*g*np.array([math.sin(r),-math.cos(r)])
+        el=np.array([where[0]+sg*150*s+(w[0]-where[0]-sg*150*s)*.55,980*s]); arm(S,'sleeveL',w+(el-w)/np.hypot(*(el-w))*6*s,el,sg<0,s*.46,s*.37,near=lambda:S.sprite_m(HO+'open.png',mat(w[0],w[1],Lr*sg-q0*sg,g*sg,g,*o['wrist']),edge=.85,**sh,**kk),**sh,**kk)
+    if hd:
+        x,y,lean,op=hd; x=x if rx is None else rx(x); c=KS*s; F=J['fist']; Mf=mat(x,y,lean*sg,-c*sg,c,*F['grip']); at_=lambda p:(Mf@np.array([*F[p],1.]))[:2]; hg=at_('hinge'); w=at_('wrist')
+        arm(S,'sleeveR',w,w+np.array([-sg*math.cos(math.radians(57)),math.sin(math.radians(57))]),sg>0,s*.60,s*.42,**sh,**kk)
+        lg=380.*s/1332; ta=lean+sg*0; gd=dict(edge=0.,contrast=1.12,shadow=.4,shadow_off=(-6*s,10*s),shadow_blur=10*s,glint=.12*max(kk['tint'][0],0),**kk)
+        for n in('legA','legB'): d0=J[n]['ang']*-sg; want=180+lean*sg+(-op/2 if n=='legA' else op/2)*sg; S.sprite_m(HO+n+'.png',mat(hg[0],hg[1],want-d0,-lg*sg,lg,*J[n]['pivot']),**gd)
+        S.sprite_m(HO+'fist.png',Mf,edge=.85,**sh,**kk); S.sprite_m('assets/cut/fool/compass/joint.png',mat(hg[0],hg[1]-6*s,lean*sg,-.35*s*sg,.35*s,144,129),**gd)
     return M
-KC=.215
+def arm(S,n,w,el,mir,sx,sy,near=None,**k):
+    """a sleeve from the wrist w towards the elbow el (out of the picture below); the hand first, so that the cuff closes round the wrist"""
+    if near: near()
+    d=np.asarray(el)-w; a=math.degrees(math.atan2(d[1],d[0])); sx=max(sx,(790-w[1])/max(.3,d[1]/np.hypot(*d))/752);      # long enough to leave the picture
+    S.sprite_m(HO+n+'.png',mat(w[0],w[1],a-180 if mir else a,-sx if mir else sx,sy,*S.HJ[n]['cuff']),edge=.85,**k)
 def cuff(S,M,right=False,**k):
     """plain gold over the zigzag of his cuffs: small, the zigzag looks like letters (W A V)"""
     for part,x,y,a,w,h in(('foreLo',200,376,0,94,29),)+((('foreR',188.6,182.2,-46.2,107,29),) if right else ()): S.sprite_m(S.beam,M[part]@mat(x,y,a,w/92.8,h/74,.35*928,37),crop=(.30,0,.40,1),gild=1.,**k)
@@ -326,14 +345,14 @@ def close(S,t):
         with S.group(keep=True) as m: S.sprite(S.glass,FX,FY,h=FH_)
         with S.group(keep=True) as r:
             S.sprite(S.sq,FX,FY,scale=1,sx=mw/7,sy=FH_/7,tint=(.020*dk,.010*dk,.014*dk)); S.sprite(S.cope,FX+60,FY-10,h=FH_*1.15,tint=g(.15),sat=.5); dot(S,FX,FY,mw*1.9,FH_*1.1,(.012,.006,.01),.45)
-            fa=(QX+(-352-at[0])*.22*(1-smooth(prog(p,13.125,13.375))),QY+(at[1]+46)*.3*(1-smooth(prog(p,13.125,13.375)))); M=kingAt(S,fa,HR,q,False,t,.35 if p<13.125 else 0,face=fc if p<12.375 else 'blank',swap=sw if p<12.375 else {},tint=g(.70),sat=.80)
+            fa=(QX+(-352-at[0])*.22*(1-smooth(prog(p,13.125,13.375))),QY+(at[1]+46)*.3*(1-smooth(prog(p,13.125,13.375)))); M=kingAt(S,fa,HR,q,False,t,.35 if p<13.125 else 0,rx=lambda x:QX-(x-at[0])*.53,face=fc if p<12.375 else 'blank',swap=sw if p<12.375 else {},tint=g(.70),sat=.80)
             if gone>0:
                 c=S.king.point(M,'head',325,655); hs=HR/3130/3; an=math.degrees(math.atan2(M['head'][1,0],M['head'][0,0]))
                 S.sprite(S.hole,c[0],c[1],scale=1,sx=600*hs/512*1.12*gone,sy=830*hs/512*1.12*gone,rot=an)      # it opens from the middle of the face; never a dark veil over a face
             if lit>0: dot(S,QX,QY,760,760,(1.,.55,.16),.16*lit*dk,blend='add')
             S.mesh(S.sq,np.array([[[FX-330,FY+470],[FX-190,FY+470]],[[FX+110,FY-520],[FX+250,FY-520]]]),tint=(.8,.75,.7),opacity=.045*dk)
         S.layer(r,mask=m['tex']); S.sprite(S.frame,FX,FY,h=FH_,shadow=.6,shadow_off=(-14,18),shadow_blur=30,tint=g(.70),glint=.10*dk)
-        with S.group(keep=True) as gk: kingAt(S,at,HK,q,True,t,.35,face=fc,swap=sw,tint=(dk*1.0,dk*.95,dk*.88),rim=.2,parts_fx=dict(eyes=dict(emit=.9)) if p>=13.5 else None)
+        with S.group(keep=True) as gk: kingAt(S,at,HK,q,True,t,.35,face=fc,swap=sw,tint=(dk*1.0,dk*.95,dk*.88),rim=.2*dk,parts_fx=dict(eyes=dict(emit=.9)) if p>=13.5 else None)
         S.layer(gk)
         if lit>0:
             fx=at[0]; edge_=fx+330-430*lit      # how far to the left the light has come

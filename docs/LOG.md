@@ -153,3 +153,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:01** Watched new finals s05 s10 s12 s13: arms read well; s05 Fool too dark (note).
 
 **05:25** New closed hands for the Fool (kit/hands.py, opt-in), notes to all scenes with him. s14 still 21 s: first point for its next fix. s19 and s03 good.
+
+**05:28** s06 (05:27) and s09 (05:24) watched: both strong, protect.
+
+**05:32** s16: the hinge built by the director: the eye blinks, the Marotte stands in it. Final rendering. s02 (05:31) watched: lovely.
