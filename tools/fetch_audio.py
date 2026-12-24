@@ -8,9 +8,9 @@ UA={'User-Agent':'Mozilla/5.0 (compatible; AssetResearch/1.0; generic research s
 F=('title','creator','date','holder','page','license','notes')
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LOG=os.path.join(root,'research','sources','sound.jsonl')
 def measure(p):
-    j=json.loads(subprocess.run(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams','-select_streams','a:0',p],capture_output=True,text=True).stdout or '{}')
+    j=json.loads(subprocess.run(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams','-select_streams','a:0',p],capture_output=True,text=True,encoding='utf-8',errors='replace').stdout or '{}')
     if not j.get('streams'): return None
-    s=j['streams'][0]; e=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-map','0:a:0','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,errors='replace').stderr
+    s=j['streams'][0]; e=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-map','0:a:0','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,encoding='utf-8',errors='replace').stderr
     t=e[e.rfind('Summary:'):] if 'Summary:' in e else ''
     g=lambda k:(lambda m:float(m[1]) if m else None)(re.search(k+r':\s+(-?[\d.]+)',t))
     return dict(dur=round(float(j['format'].get('duration',0)),2),peak=g('Peak'),lufs=g('I'),lra=g('LRA'),codec=s['codec_name'],rate=int(s['sample_rate']),ch=s['channels'])

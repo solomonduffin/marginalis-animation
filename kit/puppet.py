@@ -35,11 +35,13 @@ class Puppet:
         return M
     def point(self,M,part,px,py):
         v=M[part]@np.array([px,py,1.]); return float(v[0]),float(v[1])
-    def draw(self,x,y,height,t=0,pose=None,face=None,swap=None,hide=(),flip=False,z=0,rot=0,squash=1.,jitter=1.,seed=0,parts_fx=None,**fx):
-        """face: name used by any part that has 'faces'. swap: {part:facename}. fx goes to Stage.sprite (tint, gild, shadow...). parts_fx:{part:{...}}"""
-        M=self.solve(x,y,height,pose,flip,rot,squash,jitter,seed,t); swap=swap or {}
+    def draw(self,x,y,height,t=0,pose=None,face=None,swap=None,hide=(),show=(),mface=None,flip=False,z=0,rot=0,squash=1.,jitter=1.,seed=0,parts_fx=None,**fx):
+        """face: name used by any part that has 'faces'. swap: {part:facename}. show: optional groups to switch on, e.g. ('marotte',) or ('robe','crown','compass'); mface: the marotte's own face when the Fool holds it. fx goes to Stage.sprite (tint, gild, shadow...). parts_fx:{part:{...}}"""
+        M=self.solve(x,y,height,pose,flip,rot,squash,jitter,seed,t); swap=swap or {}; hidden=set(hide)
+        for g in show: hidden|=set(self.rig.get('hides',{}).get(g,()))
         for n in sorted(self.parts,key=lambda n:self.parts[n].get('z',0)):
-            if n in hide: continue
-            p=self.parts[n]; f=p.get('faces',{}); img=f.get(swap.get(n,face),p['img']) if f else p['img']
-            self.S.sprite_m(os.path.join(self.dir,img),M[n],z=z,**{**fx,**(parts_fx or {}).get(n,{})})
+            p=self.parts[n]
+            if n in hidden or (p.get('grp') and p['grp'] not in show): continue
+            f=p.get('faces',{}); img=f.get(swap.get(n,mface if p.get('grp')=='marotte' else face),p['img']) if f else p['img']
+            self.S.sprite_m(os.path.join(self.dir,img),M[n],z=z,**{**fx,**p.get('fx',{}),**(parts_fx or {}).get(n,{})})
         return M

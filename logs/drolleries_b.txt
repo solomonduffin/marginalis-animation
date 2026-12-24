@@ -1,0 +1,8 @@
+snail_spearman OK research/raw/drolleries/w90_f134r_snail_spearman.jpg (5821, 7000) from (6571, 7902) 
+knight_vs_ape OK research/raw/drolleries/w90_f078v_knight_vs_ape.jpg (5590, 7000) from (6310, 7902) 
+ape_joust OK research/raw/drolleries/w90_f067v_ape_joust.jpg (5730, 7000) from (6477, 7912) 
+knights_joust OK research/raw/drolleries/w90_f075r_knights_joust.jpg (5631, 7000) from (6373, 7923) 
+joust OK research/raw/drolleries/w90_f155r_joust.jpg (5781, 7000) from (6561, 7944) 
+devils_cart OK research/raw/drolleries/w90_f194v_devils_cart.jpg (6177, 7000) from (7019, 7954) 
+musicians OK research/raw/drolleries/w90_f061v_musicians.jpg (5645, 7000) from (6372, 7902) 
+hares OK research/raw/drolleries/w90_f153r_hares.jpg (5858, 7000) from (6613, 7902) 

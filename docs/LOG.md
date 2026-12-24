@@ -18,3 +18,7 @@
 - The GitHub repo is public, so `references/` stays out of git: it holds copyrighted art and a browser screenshot with private bookmarks. Raw scans also stay local; the source log has every URL.
 - Druillet, Sage, Destiny, Sparth etc. are style references only. None of their pixels appear in the film.
 - Figures from living religions appear as awe, never as villains or jokes.
+
+**19:22** Lead character finished. The Fool is cut from the Knave of Nooses (Cloisters Playing Cards, about 1475-80, Met, CC0): 21 body parts plus 20 swappable expressions drawn in the card's own ink. Props built: the Marotte (whole and broken, with its own 20 faces), the Compass (1600s dividers, Cleveland, CC0, gilded), the emperor's robe and crown (King of Horns), and an ink-only version of the Fool for s16 and s17. Checked by eye in 15 poses.
+Decision: the crown sits on top of the fool's cap, so he is always readable as the same fool.
+Fixed: scene variables could overwrite engine internals (S.P and others). Internals renamed with a leading underscore.

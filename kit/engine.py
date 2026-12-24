@@ -71,32 +71,32 @@ in vec2 v; in float s; out vec4 o; uniform sampler2D tex; uniform float opacity;
 BL={'over':(moderngl.ONE,moderngl.ONE_MINUS_SRC_ALPHA),'add':(moderngl.ONE,moderngl.ONE),'screen':(moderngl.ONE,moderngl.ONE_MINUS_SRC_COLOR),'mul':(moderngl.DST_COLOR,moderngl.ONE_MINUS_SRC_ALPHA)}
 class Stage:
     def __init__(self,ss=1,w=W,h=H):
-        self.c=moderngl.create_standalone_context(require=430)
-        if 'NVIDIA' not in self.c.info['GL_VENDOR']: print('WARNING: not on the NVIDIA GPU:',self.c.info['GL_RENDERER'],file=sys.stderr)
-        self.w,self.h,self.ss=w,h,ss; self.RW,self.RH=int(w*ss),int(h*ss); c=self.c; c.enable(moderngl.BLEND)
-        q=c.buffer(np.array([0,0,1,0,0,1,1,1],'f4').tobytes()); self.q=q
+        self._gl=moderngl.create_standalone_context(require=430)
+        if 'NVIDIA' not in self._gl.info['GL_VENDOR']: print('WARNING: not on the NVIDIA GPU:',self._gl.info['GL_RENDERER'],file=sys.stderr)
+        self.w,self.h,self.ss=w,h,ss; self.RW,self.RH=int(w*ss),int(h*ss); c=self._gl; c.enable(moderngl.BLEND)
+        q=c.buffer(np.array([0,0,1,0,0,1,1,1],'f4').tobytes()); self._quad=q
         n=49; g=np.stack(np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,n)),-1).reshape(-1,2).astype('f4'); idx=[]
         for j in range(n-1):
             for i in range(n-1): a=j*n+i; idx+=[a,a+1,a+n,a+1,a+n+1,a+n]
-        self.gv=c.buffer(g.tobytes()); self.gi=c.buffer(np.array(idx,'i4').tobytes())
+        self._gv=c.buffer(g.tobytes()); self._gi=c.buffer(np.array(idx,'i4').tobytes())
         mk=lambda v,f:c.program(vertex_shader=v,fragment_shader=f)
-        self.P=dict(sp=mk(VS,FS),sh=mk(VS,SH),comp=mk(FULL,COMP),br=mk(FULL,BR),post=mk(FULL,POST),pt=mk(PV,PF),mesh=mk(MV,MF)); self.va={}
-        for k in('sp','sh'): self.va[k]=c.simple_vertex_array(self.P[k],q,'uv'); self.va[k+'g']=c.vertex_array(self.P[k],[(self.gv,'2f','uv')],self.gi)
-        for k in('comp','br','post'): self.va[k]=c.simple_vertex_array(self.P[k],q,'uv')
-        self.texs={}; self.shp={}; self.pool=[]; self.stack=[]; self.base=self._fbo(); self.fbo=self.base
-        self.blm=c.texture((self.RW//2,self.RH//2),4,dtype='f2'); self.blf=c.framebuffer([self.blm]); self.out=c.framebuffer([c.texture((w,h),3)])
-        self.white=c.texture((1,1),4,b'\xff'*4); self.d2={}
-        pp=os.path.join(ROOT,'assets','tex','vellum_mul.png'); self.pap=None
+        self._prog=dict(sp=mk(VS,FS),sh=mk(VS,SH),comp=mk(FULL,COMP),br=mk(FULL,BR),post=mk(FULL,POST),pt=mk(PV,PF),mesh=mk(MV,MF)); self._va={}
+        for k in('sp','sh'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv'); self._va[k+'g']=c.vertex_array(self._prog[k],[(self._gv,'2f','uv')],self._gi)
+        for k in('comp','br','post'): self._va[k]=c.simple_vertex_array(self._prog[k],q,'uv')
+        self._texs={}; self._shp={}; self._pool=[]; self._stack=[]; self._base=self._fbo(); self._cur=self._base
+        self._blm=c.texture((self.RW//2,self.RH//2),4,dtype='f2'); self._blf=c.framebuffer([self._blm]); self._out=c.framebuffer([c.texture((w,h),3)])
+        self._white=c.texture((1,1),4,b'\xff'*4); self._d2={}
+        pp=os.path.join(ROOT,'assets','tex','vellum_mul.png'); self._pap=None
         if os.path.exists(pp):
-            im=Image.open(pp).convert('L'); self.pap=c.texture(im.size,1,im.tobytes()); self.pap.build_mipmaps(); self.pap.repeat_x=self.pap.repeat_y=True; self.papw=im.size[0]
+            im=Image.open(pp).convert('L'); self._pap=c.texture(im.size,1,im.tobytes()); self._pap.build_mipmaps(); self._pap.repeat_x=self._pap.repeat_y=True; self._papw=im.size[0]
         self.reset()
     # ---------- frame ----------
     def reset(self):
         self.post=dict(bloom=.55,thresh=1.02,vig=.35,vcol=(.42,.30,.22),grain=.022,paper=.55,expo=1.,sat=1.,contrast=1.,sharpen=.12,lift=(0,0,0),gain=(1,1,1),fade=0.,fcol=(0,0,0),ca=0.); self.cam=[0.,0.,0.,1.,0.]; self.shake=(0.,0.); self.sun=(1.,.6); self.light=(-1.6,-2.0); self.T=0.
     def begin(self,t,bg=(0,0,0)):
-        self.reset(); self.T=t; self.fbo=self.base; self.base.use(); self.c.clear(*bg,1.)
+        self.reset(); self.T=t; self._cur=self._base; self._base.use(); self._gl.clear(*bg,1.)
     def camera(self,x=0,y=0,z=0,zoom=1,rot=0): self.cam=[float(x),float(y),float(z),float(zoom),float(rot)]
-    def _fbo(self): t=self.c.texture((self.RW,self.RH),4,dtype='f2'); t.repeat_x=t.repeat_y=False; return self.c.framebuffer([t])
+    def _fbo(self): t=self._gl.texture((self.RW,self.RH),4,dtype='f2'); t.repeat_x=t.repeat_y=False; return self._gl.framebuffer([t])
     def cammat(self,z=0,screen=False):
         """stage units at depth z -> render pixels"""
         s=self.ss
@@ -114,14 +114,14 @@ class Stage:
         if isinstance(img,moderngl.Texture): return img
         if isinstance(img,str):
             p=img if os.path.isabs(img) else os.path.join(ROOT,img); k=os.path.normpath(p)
-            if k in self.texs: return self.texs[k]
+            if k in self._texs: return self._texs[k]
             a=np.asarray(Image.open(p).convert('RGBA'))
         else:
             k=key or id(img)
-            if k in self.texs: return self.texs[k]
+            if k in self._texs: return self._texs[k]
             a=np.asarray(img.convert('RGBA') if isinstance(img,Image.Image) else img)
         a=a.astype(np.uint16); al=a[...,3:4]; rgb=(a[...,:3]*al+127)//255; a=np.concatenate([rgb,al],-1).astype(np.uint8)
-        t=self.c.texture((a.shape[1],a.shape[0]),4,np.ascontiguousarray(a).tobytes()); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; self.texs[k]=t; return t
+        t=self._gl.texture((a.shape[1],a.shape[0]),4,np.ascontiguousarray(a).tobytes()); t.build_mipmaps(); t.anisotropy=8.; t.repeat_x=t.repeat_y=False; self._texs[k]=t; return t
     # ---------- sprites ----------
     def sprite(self,img,x=0,y=0,scale=None,w=None,h=None,rot=0,anchor=(.5,.5),flip=False,z=0,sx=1,sy=1,**fx):
         """Give ONE of scale, w or h (stage units). anchor in 0..1 of the image."""
@@ -136,24 +136,24 @@ class Stage:
         sc=math.sqrt(abs(A[0,0]*A[1,1]-A[0,1]*A[1,0]))
         if sc<1e-6: return
         g='g' if wave else ''; N=np.diag([1/self.RW,1/self.RH,1.]); wv=(*(wave or (0,1,0,0)),0,0,0)[:4]; wp=(0,0,0,0) if wave_pin is None else (1,1 if wave_pin=='bottom' else 0,0,0)
-        self.fbo.use(); t.use(0)
+        self._cur.use(); t.use(0)
         if shadow>0:
-            p=self.P['sh']; k=sc/self.ss; zf=k/max(1e-6,math.sqrt(abs(M[0,0]*M[1,1]-M[0,1]*M[1,0]))); bl=shadow_blur*zf/k; off=np.array([[1,0,shadow_off[0]*zf*self.ss],[0,1,shadow_off[1]*zf*self.ss],[0,0,1.]])
-            S=(N@off@A).astype('f4'); p['M'].write(S.T.tobytes()); p['px']=(tw,th); cw,ch=(crop[2]-crop[0])*tw,(crop[3]-crop[1])*th; p['pad']=(bl*1.1/cw,bl*1.1/ch); p['crop']=tuple(crop); p['wave']=wv; p['wave2']=wp; p['blur']=bl; p['k']=shadow*opacity; p['scol']=tuple(shadow_col); self.c.blend_func=BL['over']; self._dr('sh',g)
-        p=self.P['sp']; p['M'].write((N@A).astype('f4').T.tobytes())
+            p=self._prog['sh']; k=sc/self.ss; zf=k/max(1e-6,math.sqrt(abs(M[0,0]*M[1,1]-M[0,1]*M[1,0]))); bl=shadow_blur*zf/k; off=np.array([[1,0,shadow_off[0]*zf*self.ss],[0,1,shadow_off[1]*zf*self.ss],[0,0,1.]])
+            S=(N@off@A).astype('f4'); p['M'].write(S.T.tobytes()); p['px']=(tw,th); cw,ch=(crop[2]-crop[0])*tw,(crop[3]-crop[1])*th; p['pad']=(bl*1.1/cw,bl*1.1/ch); p['crop']=tuple(crop); p['wave']=wv; p['wave2']=wp; p['blur']=bl; p['k']=shadow*opacity; p['scol']=tuple(shadow_col); self._gl.blend_func=BL['over']; self._dr('sh',g)
+        p=self._prog['sp']; p['M'].write((N@A).astype('f4').T.tobytes())
         def u(k,v):
             if k in p: p[k]=v
         u('px',(tw,th)); u('pad',(0,0)); u('crop',tuple(crop)); u('wave',wv); u('wave2',wp); u('tint',tuple(tint)); u('addc',tuple(add)); u('opacity',opacity); u('sat',sat); u('bright',bright); u('contrast',contrast); u('gild',gild); u('glint',glint); u('rim',rim); u('dissolve',dissolve); u('dcol',tuple(dissolve_col)); u('emit',emit); u('T',self.T); u('flatc',flat); u('flatcol',tuple(flatcol)); u('lodb',sharp)
         a,b,cc,d=A[0,0],A[0,1],A[1,0],A[1,1]; dt=a*d-b*cc; lx,ly=self.light[0]*self.ss,self.light[1]*self.ss; u('L',((d*lx-b*ly)/dt,(-cc*lx+a*ly)/dt)); u('sun',tuple(self.sun)); u('tex',0); u('mtex',1); u('hasm',1 if mask is not None else 0)
         if mask is not None: mask.use(1)
-        self.c.blend_func=BL[blend]; self._dr('sp',g)
-    def _dr(self,k,g): self.va[k+g].render(moderngl.TRIANGLES if g else moderngl.TRIANGLE_STRIP)
+        self._gl.blend_func=BL[blend]; self._dr('sp',g)
+    def _dr(self,k,g): self._va[k+g].render(moderngl.TRIANGLES if g else moderngl.TRIANGLE_STRIP)
     def mesh(self,img,pts,shade=None,z=0,opacity=1.,tint=(1,1,1),uv=None,blend='over',screen=False):
         """Warp an image over a grid. pts: array (rows,cols,2) of stage positions; shade: (rows,cols) brightness. For page turns, folds, perspective."""
         t=self.tex(img); C=self.cammat(z,screen); pts=np.asarray(pts,float); r,c=pts.shape[:2]; q=pts.reshape(-1,2)@C[:2,:2].T+C[:2,2]
         if uv is None: uv=np.stack(np.meshgrid(np.linspace(0,1,c),np.linspace(0,1,r)),-1)
         sh=np.ones(r*c) if shade is None else np.asarray(shade,float).reshape(-1); d=np.concatenate([q,np.asarray(uv,float).reshape(-1,2),sh[:,None]],1).astype('f4'); i,j=np.meshgrid(np.arange(c-1),np.arange(r-1)); a=(j*c+i).ravel(); ix=np.stack([a,a+1,a+c,a+1,a+c+1,a+c],1).astype('i4')
-        vb,ib=self.c.buffer(d.tobytes()),self.c.buffer(ix.tobytes()); p=self.P['mesh']; va=self.c.vertex_array(p,[(vb,'2f 2f 1f','pos','uv','shade')],ib); self.fbo.use(); t.use(0); p['R']=(self.RW,self.RH); p['opacity']=opacity; p['tint']=tuple(tint); self.c.blend_func=BL[blend]; va.render(); va.release(); vb.release(); ib.release()
+        vb,ib=self._gl.buffer(d.tobytes()),self._gl.buffer(ix.tobytes()); p=self._prog['mesh']; va=self._gl.vertex_array(p,[(vb,'2f 2f 1f','pos','uv','shade')],ib); self._cur.use(); t.use(0); p['R']=(self.RW,self.RH); p['opacity']=opacity; p['tint']=tuple(tint); self._gl.blend_func=BL[blend]; va.render(); va.release(); vb.release(); ib.release()
     def points(self,xy,size,color=(1,1,1,1),rot=0,img=None,z=0,blend='over',screen=False):
         """Many small sprites at once: xy (N,2); size scalar, (N,) or (N,2); color (4,) or (N,4), may exceed 1 to glow; img None = soft dot."""
         xy=np.asarray(xy,float).reshape(-1,2); n=len(xy)
@@ -162,56 +162,56 @@ class Stage:
         if C is None: return
         q=xy@C[:2,:2].T+C[:2,2]; k=math.sqrt(abs(np.linalg.det(C[:2,:2]))); sz=np.asarray(size,float); sz=np.broadcast_to(sz.reshape(-1,1) if sz.ndim==1 else sz,(n,2))*k; col=np.broadcast_to(np.asarray(color,float),(n,4)); ro=np.radians(np.broadcast_to(np.asarray(rot,float),(n,)))[:,None]
         if img is not None: t=self.tex(img); t.use(0); sz=sz*np.array([1.,t.size[1]/t.size[0]])
-        b=self.c.buffer(np.concatenate([q,sz,ro,col],1).astype('f4').tobytes()); p=self.P['pt']; va=self.c.vertex_array(p,[(self.q,'2f','uv'),(b,'2f 3f 4f/i','ipos','isz','icol')]); self.fbo.use(); p['R']=(self.RW,self.RH); p['hast']=0 if img is None else 1; self.c.blend_func=BL[blend]; va.render(moderngl.TRIANGLE_STRIP,instances=n); va.release(); b.release()
+        b=self._gl.buffer(np.concatenate([q,sz,ro,col],1).astype('f4').tobytes()); p=self._prog['pt']; va=self._gl.vertex_array(p,[(self._quad,'2f','uv'),(b,'2f 3f 4f/i','ipos','isz','icol')]); self._cur.use(); p['R']=(self.RW,self.RH); p['hast']=0 if img is None else 1; self._gl.blend_func=BL[blend]; va.render(moderngl.TRIANGLE_STRIP,instances=n); va.release(); b.release()
     # ---------- drawing ----------
     def draw2d(self,fn,key=None,w=W,h=H,x=0,y=0,z=0,res=None,**fx):
         """Vector drawing with Skia. fn(canvas): origin at centre, stage units. Give a key when the drawing does not change, so it is reused."""
         r=res or self.ss; k=('d2',key,w,h,r)
-        if key is None or k not in self.d2:
+        if key is None or k not in self._d2:
             a=np.zeros((int(h*r),int(w*r),4),np.uint8); s=skia.Surface(a); c=s.getCanvas(); c.translate(w*r/2,h*r/2); c.scale(r,r); fn(c); s.flushAndSubmit() if hasattr(s,'flushAndSubmit') else None; a=np.ascontiguousarray(a)
             if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: a=a[...,[2,1,0,3]].copy()
-            t=self.c.texture((a.shape[1],a.shape[0]),4,a.tobytes()); t.repeat_x=t.repeat_y=False; t.build_mipmaps()
-            if key is not None: self.d2[k]=t
-        else: t=self.d2[k]
+            t=self._gl.texture((a.shape[1],a.shape[0]),4,a.tobytes()); t.repeat_x=t.repeat_y=False; t.build_mipmaps()
+            if key is not None: self._d2[k]=t
+        else: t=self._d2[k]
         self.sprite(t,x,y,scale=1/r,z=z,**fx)
         if key is None: t.release()
     def shader(self,src,uniforms=None,opacity=1.,blend='over',res=1.):
         """Full-screen GLSL. src defines: vec4 image(vec2 p){...}  p.y runs -1..1 upwards, aspect-corrected; T=time. Return straight RGBA, may exceed 1 to glow. kit/lib.glsl is included."""
         k=hash(src)
-        if k not in self.shp:
-            p=self.c.program(vertex_shader=FULL,fragment_shader=SHH.replace('//BODY',src)); self.shp[k]=(p,self.c.simple_vertex_array(p,self.q,'uv'))
-        p,va=self.shp[k]; n=2
+        if k not in self._shp:
+            p=self._gl.program(vertex_shader=FULL,fragment_shader=SHH.replace('//BODY',src)); self._shp[k]=(p,self._gl.simple_vertex_array(p,self._quad,'uv'))
+        p,va=self._shp[k]; n=2
         for a,v in {**dict(R=(self.RW,self.RH),T=self.T,opacity_=opacity,CAM=(self.cam[0],self.cam[1],self.cam[2])),**(uniforms or {})}.items():
             if a not in p: continue
             if isinstance(v,(moderngl.Texture,str)): self.tex(v).use(n); p[a]=n; n+=1
             else: p[a]=v
-        if res>=1: self.fbo.use(); self.c.blend_func=BL[blend]; va.render(moderngl.TRIANGLE_STRIP); return
+        if res>=1: self._cur.use(); self._gl.blend_func=BL[blend]; va.render(moderngl.TRIANGLE_STRIP); return
         sz=(int(self.RW*res),int(self.RH*res)); kk=('low',sz)
-        if kk not in self.texs: tt=self.c.texture(sz,4,dtype='f2'); tt.repeat_x=tt.repeat_y=False; self.texs[kk]=self.c.framebuffer([tt])
-        f=self.texs[kk]; f.use(); f.clear(); self.c.blend_func=(moderngl.ONE,moderngl.ZERO); va.render(moderngl.TRIANGLE_STRIP); self.fbo.use(); self._comp(f.color_attachments[0],blend=blend)
+        if kk not in self._texs: tt=self._gl.texture(sz,4,dtype='f2'); tt.repeat_x=tt.repeat_y=False; self._texs[kk]=self._gl.framebuffer([tt])
+        f=self._texs[kk]; f.use(); f.clear(); self._gl.blend_func=(moderngl.ONE,moderngl.ZERO); va.render(moderngl.TRIANGLE_STRIP); self._cur.use(); self._comp(f.color_attachments[0],blend=blend)
     @contextlib.contextmanager
     def group(self,mask=None,invert=False,opacity=1.,tint=(1,1,1),blend='over',keep=False):
         """Draw into a separate layer, then composite it. mask: texture from another group(keep=True). with S.group(keep=True) as g: ... ; g['tex'] can be a mask, a shader input or a sprite (w=1920)."""
-        f=self.pool.pop() if self.pool else self._fbo(); prev=self.fbo; self.fbo=f; f.use(); self.c.clear(0,0,0,0); g=dict(tex=f.color_attachments[0],fbo=f)
+        f=self._pool.pop() if self._pool else self._fbo(); prev=self._cur; self._cur=f; f.use(); self._gl.clear(0,0,0,0); g=dict(tex=f.color_attachments[0],fbo=f)
         yield g
-        self.fbo=prev; prev.use()
-        if keep: self.stack.append(f)
-        else: self._comp(g['tex'],mask,invert,opacity,tint,blend); self.pool.append(f)
+        self._cur=prev; prev.use()
+        if keep: self._stack.append(f)
+        else: self._comp(g['tex'],mask,invert,opacity,tint,blend); self._pool.append(f)
     def _comp(self,t,mask=None,invert=False,opacity=1.,tint=(1,1,1),blend='over'):
-        p=self.P['comp']; t.use(0); p['tex']=0; p['mtex']=1; p['hasm']=0 if mask is None else 1; p['inv']=1. if invert else 0.; p['opacity']=opacity; p['tint']=tuple(tint)
+        p=self._prog['comp']; t.use(0); p['tex']=0; p['mtex']=1; p['hasm']=0 if mask is None else 1; p['inv']=1. if invert else 0.; p['opacity']=opacity; p['tint']=tuple(tint)
         if mask is not None: mask.use(1)
-        self.c.blend_func=BL[blend]; self.va['comp'].render(moderngl.TRIANGLE_STRIP)
-    def layer(self,g,**k): """composite a kept group""" ; self.fbo.use(); self._comp(g['tex'] if isinstance(g,dict) else g,**k)
+        self._gl.blend_func=BL[blend]; self._va['comp'].render(moderngl.TRIANGLE_STRIP)
+    def layer(self,g,**k): """composite a kept group""" ; self._cur.use(); self._comp(g['tex'] if isinstance(g,dict) else g,**k)
     def layer_sprite(self,g,x=0,y=0,w=1920,**fx):
         """use a kept group (a whole rendered picture) as a sprite. Handles the upside-down storage of render targets."""
         t=g['tex'] if isinstance(g,dict) else g; s=w/t.size[0]; self.sprite_m(t,np.array([[s,0,x-w/2],[0,-s,y+s*t.size[1]/2],[0,0,1.]]),**fx)
     # ---------- output ----------
     def finish(self):
         """Post-process and return the frame as uint8 (h,w,3)"""
-        c=self.c; o=self.post; t=self.base.color_attachments[0]; c.disable(moderngl.BLEND)
-        self.blf.use(); t.use(0); self.P['br']['tex']=0; self.P['br']['th']=o['thresh']; self.va['br'].render(moderngl.TRIANGLE_STRIP); self.blm.build_mipmaps(); self.out.use(); p=self.P['post']; t.use(0); self.blm.use(1); (self.pap or self.white).use(2)
-        cx,cy,_,zm,_=self.cam; v=dict(tex=0,blm=1,pap=2,R=(self.RW,self.RH),T=self.T,haspap=1. if self.pap else 0.,pa=(cx,cy,1/max(zm,1e-3),(self.papw if self.pap else 900.)*.6))
+        c=self._gl; o=self.post; t=self._base.color_attachments[0]; c.disable(moderngl.BLEND)
+        self._blf.use(); t.use(0); self._prog['br']['tex']=0; self._prog['br']['th']=o['thresh']; self._va['br'].render(moderngl.TRIANGLE_STRIP); self._blm.build_mipmaps(); self._out.use(); p=self._prog['post']; t.use(0); self._blm.use(1); (self._pap or self._white).use(2)
+        cx,cy,_,zm,_=self.cam; v=dict(tex=0,blm=1,pap=2,R=(self.RW,self.RH),T=self.T,haspap=1. if self._pap else 0.,pa=(cx,cy,1/max(zm,1e-3),(self._papw if self._pap else 900.)*.6))
         for a in('bloom','vig','grain','paper','expo','sat','contrast','sharpen','lift','gain','vcol','fade','fcol','ca'): v[a]=o[a]
         for a,b in v.items():
             if a in p: p[a]=b
-        self.va['post'].render(moderngl.TRIANGLE_STRIP); a=np.frombuffer(self.out.read(components=3,alignment=1),np.uint8).reshape(self.h,self.w,3)[::-1]; c.enable(moderngl.BLEND); self.pool+=self.stack; self.stack=[]; return a
+        self._va['post'].render(moderngl.TRIANGLE_STRIP); a=np.frombuffer(self._out.read(components=3,alignment=1),np.uint8).reshape(self.h,self.w,3)[::-1]; c.enable(moderngl.BLEND); self._pool+=self._stack; self._stack=[]; return a

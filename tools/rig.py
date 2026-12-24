@@ -50,7 +50,7 @@ def build(sp):
     for n,d in rig['parts'].items():
         if d.get('parent'): ox,oy=orig[d['parent']]; px,py=P[n]['pivot']; d['at']=[float(px-ox),float(py-oy)]
     for n,e in sp.get('extra',{}).items():
-        i=Image.open(e['img']).convert('RGBA'); i.save(f'{out}/{n}.png'); ox,oy=orig[e['parent']]; rig['parts'][n]=dict(img=n+'.png',pivot=e['pivot'],parent=e['parent'],at=[e['at'][0]-ox,e['at'][1]-oy],scale=e.get('scale',1),z=e.get('z',9),rest=e.get('rot',0))
+        i=Image.open(e['img']).convert('RGBA'); i.save(f'{out}/{n}.png'); ox,oy=orig[e['parent']]; rig['parts'][n]=dict(img=n+'.png',pivot=e['pivot'],parent=e['parent'],at=[float(e['at'][0]-ox),float(e['at'][1]-oy)],scale=e.get('scale',1),z=e.get('z',9),rest=e.get('rot',0))
     root=next(n for n,d in rig['parts'].items() if not d.get('parent')); f=sp.get('foot',[w/2,h-4]); rig['foot']=[float(f[0]-orig[root][0]),float(f[1]-orig[root][1])]; rig['height']=sp.get('height',h); json.dump(rig,open(out+'/rig.json','w'),indent=1); print('rig',out,list(rig['parts'])); return out
 def check(dirs,path,H=430):
     import importlib.util

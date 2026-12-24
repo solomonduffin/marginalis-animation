@@ -42,3 +42,7 @@ Units are 1080p pixels, origin at screen centre, x right, **y down**. `z` is dep
 ## Rendering
 `python render.py s02 --at 1.5,6` | `--sheet` | `--strip 3.0` | `--preview` | `--final`. All of them take turns on the GPU by themselves. For Blender or any other GPU program: `python -m kit.gpuq run "s14 blender" -- <command>`; for heavy CPU work: `python -m kit.gpuq cpu "label" -- <command>`. Never start GPU work outside the queue. Blender is `tools/bin/blender-4.5.18-windows-x64/blender.exe` (the installed 5.3 silently renders on the CPU). Use `tools/blend_common.py` to switch Cycles to CUDA and assert it. Render Blender frames in chunks of about 2 minutes so others can get frames in between.
 Look at your frames with the Read tool constantly. You are the only one who will notice an ugly edge.
+
+## The Fool
+Read `assets/cut/fool/README.md`. Rebuild with `tools/fool/build.py`, `faces.py`, `props.py` (cut server running). Optional groups: `show=('marotte','robe','crown','compass')`; the Marotte's face is `mface=`. Tassels: `add(pose, dangle(t))`.
+Engine internals now start with `_`, so `S.anything` is free for your scene to use.

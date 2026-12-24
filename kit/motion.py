@@ -72,3 +72,10 @@ def work(t,rate=.9,a0=-60,a1=35,part='armR',fore='foreR'):
     """Raise slowly, strike fast."""
     u=(t*rate)%1; v=ease_io(u/.65) if u<.65 else 1-ease_in((u-.65)/.12,2) if u<.77 else 0
     return {part:lerp(a1,a0,v),fore:lerp(-5,-30,v),'torso':lerp(5,-4,v),'head':lerp(4,-5,v)}
+
+def dangle(t,amp=1.,rate=1.1,seed=0):
+    """lagging swing for the Fool's tassels, ears and crest. Add to any pose: add(walk(p), dangle(t))"""
+    import math
+    T=math.floor(t*8+1e-6)/8; o={}
+    for i,(k,a) in enumerate((('tasA',16),('tasB',16),('tasC',13),('tasD',13),('tasL',12),('tasR',12),('earL',5),('earR',7),('crest',6),('m_thread',14),('m_crest',5),('thread',14))): o[k]=amp*a*math.sin(2*math.pi*rate*(T-.125)+i*1.7+seed*2.3)
+    return o
