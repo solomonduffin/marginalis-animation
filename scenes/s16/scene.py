@@ -89,6 +89,11 @@ def plaster(S,t,op=1.,**fx):
         for g in(0,-1,1,-2,2,-3,3,-4,4):
             q=f'{D3}knot/{kf+g:05d}.png'
             if os.path.exists(q): p=q; break
+    nw=False
+    if 427<=f<=455 and t<90:      # the ball and the first wings, without the grid
+        for g in(0,-1,1):
+            q=f'{D3}nw/{f+g:05d}.png'
+            if os.path.exists(q): p=q; nw=True; break
     if not p: return
     if S._last and S._last[0]!=p: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(p,S.tex(Image_open(p).convert('RGBA'),key='plaster'))
@@ -96,7 +101,7 @@ def plaster(S,t,op=1.,**fx):
     if t<5.4: S.sprite(S._last[1],0,0,w=1920,opacity=op,**{**dict(contrast=1.10,bright=1.0),**fx}); return
     z,ox,oy=(float(v) for v in tl.keys(t,ZOOM)); an=(ox,oy)
     if kn: an=tuple(tl.kz(NOW[0])[1:]); z,ox,oy=1.,0.,0.
-    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else an)),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),mr=-1. if t>=tl.NOWIRE or kn else 0.,**ball(t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
+    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=z,anc=tuple(float(v) for v in (tl.project(tl.root(t),t)[0] if t>17.9 else an)),off=(ox,oy),op=float(op),ct=1.10,dk=dark(S,t),mr=-1. if t>=tl.NOWIRE or kn or nw else 0.,**ball(t),hk=float(tl.ramp(t,9.2,10.4)*(1-.25*tl.ramp(t,17.9,19.)))))
 def line(S,a,b,w=2.,col=(1,1,1),op=1.,blend='add'):
     """a perfect line of light; w = visible width in pixels"""
     a,b=np.asarray(a,float),np.asarray(b,float); d=b-a; L=np.hypot(*d)

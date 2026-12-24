@@ -14,7 +14,7 @@ def math2(m,op,a,b=None,c=None):
         if isinstance(x,(int,float)): n.inputs[i].default_value=x
         else: m.node_tree.links.new(x,n.inputs[i])
     return n.outputs[0]
-WIRE=[]
+WIRE=[]; NW=[False]
 def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785,.745)):
     """old plaster: engraved curvature lines, the marks of the scraper, stains, small pits, and a breath of spectrum where it is thinnest"""
     m=bpy.data.materials.new(name); m.use_nodes=True; l=m.node_tree.links; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.62; b.inputs['Specular IOR Level'].default_value=.22
@@ -86,7 +86,7 @@ def setup(t):
         for v in vs: v.outputs[0].default_value=ck if t>=solid.T0 else -.1
         z=max(solid.size(t),1e-3); o.matrix_world=mathutils.Matrix((*[(*[float(q) for q in r],0) for r in solid.turn(t)*z],(0,0,0,1))); o.hide_render=z<.01
         C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920; aim(KEY,(-7.08,-8.22,7.15),(0,0,0)); z=tl.ramp(t,.1,3.2); KEY.data.energy=2150-250*z; KEY.data.color=(1,.925+.06*z,.82+.14*z); KEY.data.size=.5+1.1*z; BNC.data.energy=1.5+8.5*z; FIL.data.energy=600*(1-z); return
-    for v in WIRE: v.outputs[0].default_value=0. if t>=tl.NOWIRE or tl.KS[0] is not None else 1.
+    for v in WIRE: v.outputs[0].default_value=0. if NW[0] or t>=tl.NOWIRE or tl.KS[0] is not None else 1.
     if SOLID: SOLID[0].hide_render=True
     FIL.data.energy=0; KEY.data.color=(1,.985,.96)
     for n,(o,_,_) in O.items(): o.hide_render=True
@@ -135,7 +135,7 @@ if mode=='at':
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
 if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_percentage=20; s.render.threads_mode='FIXED'; s.render.threads=4      # a quick look without the GPU
-t0=time.time(); lim=140. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
+t0=time.time(); lim=150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
 if mode=='knot': JOB=knot_frames()
@@ -143,13 +143,14 @@ elif A[1].endswith('.txt'):      # a plan file: lines a:b:step, or the word knot
     for l in open(A[1]):
         l=l.split('#')[0].strip()
         if l=='knot': JOB+=knot_frames()
+        elif l.startswith('nw '): a,b,st=l[3:].split(':'); JOB+=[('nw',f) for f in range(int(a),int(b),int(st))]      # frame numbers: the ball and the first wings without the grid
         elif l: a,b,st=l.split(':'); JOB+=[(mode,f) for f in range(round(float(a)*24),round(float(b)*24),int(st))]
 else: JOB=[(mode,f) for f in range(round(float(A[1])*24),round(float(A[2])*24),int(A[3] if len(A)>3 else 1))]
 for w,f in dict.fromkeys(JOB):
     d=OUT+w; os.makedirs(d,exist_ok=True); p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
-    q=time.time(); c.shift_x=c.shift_y=0
+    q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w=='nw'
     if w=='knot': tl.KS[0]=f/24; setup(tl.kT(f/24)); z,ox,oy=tl.kz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     else: tl.KS[0]=None; setup(f/24)
     s.render.filepath=p[:-4]+f'.{os.getpid()}.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(s.render.filepath,p); print('FRAME',w,f,round(time.time()-q,2)); sys.stdout.flush()

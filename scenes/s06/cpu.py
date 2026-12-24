@@ -70,7 +70,7 @@ def shots(ts,k=.5):
     for t in ts: a=time.time(); S.begin(t); m.draw(S,t); out.append(S.finish()); print(f'{t:.3f} {time.time()-a:.1f}s',flush=True)
     return out
 if __name__=='__main__':
-    a=sys.argv[1:]; SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+    a=sys.argv[1:]; SP=os.environ.get('SPAD','C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/')
     if a[0]=='--sheet': n,t0,dt=int(a[1]),float(a[2]),float(a[3]); ts=[t0+i*dt for i in range(n)]; k=.333; c=4
     else: ts=[float(v) for v in a[0].split(',')]; k=float(a[2]) if len(a)>2 else .5; c=1 if len(ts)==1 else 2
     F=shots(ts,k); h,w=F[0].shape[:2]; R=(len(F)+c-1)//c; W=np.zeros((R*(h+4),c*(w+4),3),np.uint8)

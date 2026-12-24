@@ -276,7 +276,7 @@ def hatpos(u,h=300):
     """u seconds from the beat: falls for three poses, lands on it"""
     i=int(math.floor(u*8+1e-4)); return None if i<-3 else {-3:-h*1.5,-2:-h*.75,-1:-h*.22}.get(i,0),(1.05,.82) if i==0 else (1.,1.)
 # The painter alone, 15 poses (forearm, head, torso; + is down). She has painted one thing for herself, a small crooked poppy; the painted eyes find it (5); she looks up at them, and for a whole beat her brush stands over the red flower; then three strokes (10, 11, 12) and only the orange patch is left
-PLAY={0:(-15,5,0),1:(-12,7,1),2:(-16,6,1),3:(-12,7,1),4:(-16,6,0),5:(-18,-8,-2),6:(-18,-12,-3),7:(-17,-10,-2),8:(-16.5,4,0),9:(-17.5,7,1),10:(-17,9,1),11:(-10,10,2),12:(-3,12,2),13:(10,14,3),14:(16,15,3)}
+PLAY={0:(-13,5,0),1:(-10,7,1),2:(-14,6,1),3:(-10,7,1),4:(-14,6,0),5:(-15,-8,-2),6:(-15,-12,-3),7:(-14,-10,-2),8:(-13.5,4,0),9:(-14.5,7,1),10:(-15,9,1),11:(-9,10,2),12:(-3,12,2),13:(10,14,3),14:(16,15,3)}
 def person(S,n,x,tb,t,p):
     P=getattr(S,n); u=p-tb; on=u>=0; i=int(math.floor(u*8+1e-4)); sm=u-.3125; hop1=(.86,1.05,.985)[i] if 0<=i<3 else 1.
     H=dict(ploughman=505,poet=FH+4,builder1=500,builder2=505,painter=FH+10)[n]; y=FY; fl=False; hide=()
@@ -299,12 +299,12 @@ def person(S,n,x,tb,t,p):
     FX=dict(t=t,pose=pose,flip=fl,squash=hop1,seed=3,jitter=0 if on else 1,shadow=.42,shadow_blur=10,shadow_off=(6,9))
     ground(S,x,y+3,210,22,.5); M=P.draw(x,y,H,hide=hide+(('foreR',) if n=='painter' else ()),**FX)
     if n=='painter':      # her brush, between the fingers
-        S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(478,-66,-43,.72,.80,696,23),shadow=.42,shadow_blur=5,shadow_off=(5,9)); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
+        S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(503,-92,-43,.80,.95,696,23),shadow=.42,shadow_blur=5,shadow_off=(5,9)); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
     if n=='painter' and p>=15.875:      # the smile is painted on. This is not
-        v=clamp((p-16.125)/.625); z_=.17*min(1,.55+2.*(p-15.875)); ty=lerp(388,480,v**1.2); S.sprite_m(C+'trail.png',M['head']@np.diag([1/3,1/3,1.]),crop=(0,0,1,(ty-2)/600)); S.sprite_m(C+'tear.png',M['head']@mat(float(np.interp(ty,[388,404,424,446,470,492],[437,433,428,425,421,420])),ty,5,z_,z_,92,178))
+        v=clamp((p-16.125)/.625); z_=.215*min(1,.55+2.*(p-15.875)); ty=lerp(388,480,v**1.2); S.sprite_m(C+'trail.png',M['head']@np.diag([1/3,1/3,1.]),crop=(0,0,1,(ty-2)/600)); S.sprite_m(C+'tear.png',M['head']@mat(float(np.interp(ty,[388,404,424,446,470,492],[437,433,428,425,421,420])),ty,5,z_,z_,92,178))
     hp,(kx,ky)=hatpos(u)
     if hp is not None:
         hx,hy,sc,rot=SEAT[n]; g=M['head']@mat(hx,hy,rot,sc*kx,sc*ky,174,180); g=g.copy(); g[1,2]+=hp; S.sprite_m(K+'hat_of_order.png',g,edge=.85,shadow=.4,shadow_blur=8,rim=.3)
@@ -390,15 +390,19 @@ def close(S,t):
     W=22; HK=112     # stem width; distance from the stem's end to the heart of the flower
     leaf=lambda Pt,a,k:S.sprite(C+'leaf2.png',Pt[0]+3,Pt[1],scale=.46*k,rot=math.degrees(a)-6,anchor=(.09,.97),shadow=.3,shadow_blur=8,shadow_off=(8,9))
     top=lambda Pt,a,k=1.,sy=1.:head(Pt[0]+HK*.55*k*math.sin(a),Pt[1]-HK*.55*k*math.cos(a),math.degrees(a),k,sy)
-    fool=lambda:None; hand=None; i=int(round((p-16.125)*8)); HS_=1.75
+    fool=lambda:None; hand=None; i=int(round((p-16.125)*8))
     if p>=16.125:       # the Fool, very large
         off=[1150,740,300,-30,12][i] if i<5 else 0; hh=4300; fc=pick(p,[(0,'curious'),(16.625,'concentrate'),(17.375,'delight'),(17.75,'stare'),(18.,'blink'),(18.125,'sad'),(18.75,'blank')]); sw={'eyes':'left'} if fc in('curious','stare') else {'eyes':'gold'} if fc=='delight' else {'eyes':'left','mouth':'wobble'} if fc=='sad' else {'eyes':'goldwide','brows':'flat','mouth':'flat'} if fc=='blank' else None; ch=pick(p,[(0,0),(17.75,4),(18.125,-5),(18.75,5)]); cr=pick(p,[(0,-14),(17.375,12),(17.75,-16),(18.125,-30),(18.75,16)])      # joy; what have I done; and then the gold comes back
         pose=dict(head=[14,12,8,-3,1][min(i,4)]+(3 if 16.625<=p<17.4 else 0)-(5 if 17.375<=p<17.5 else 0)+ch,torso=-6,crest=cr,earL=6*(i<5)-(10 if 17.75<=p<18.75 else 0),earR=10 if 17.75<=p<18.75 else 0,armR=-30,armL=-20,tasL=4*sin(p*3)*(p<17.5),tasR=3*sin(p*3+1)*(p<17.5))
-        ox,oy=lens(S.fool,'head',573,900,650+off,-70-off*.16,hh,pose=dict(torso=-6),rot=-8,jitter=0); S.fool.draw(ox,oy,hh,t=t,pose=pose,rot=-8,jitter=0 if p>=17.375 else .5,face=fc,swap=sw,show=('crown',),hide=('armL','foreL','tasA'),shadow=.6,shadow_blur=60,shadow_off=(-46,40),tint=(.95,.88,.82),parts_fx={'eyes':dict(emit=.15 if p<18.75 else .5)})
-    def hold(px,py,a=90,dx=0,front=False): S.sprite_m(C+('fingers.png' if front else 'arm.png'),mat(px+dx,py,a,-HS_,HS_,338,414),shadow=.3 if front else .45,shadow_blur=6 if front else 18,shadow_off=(-3,4) if front else (-10,18),tint=(1.0,.94,.88),bright=1.05,edge=.85)
+        ox,oy=lens(S.fool,'head',573,900,650+off,-70-off*.16,hh,pose=dict(torso=-6),rot=-8,jitter=0); S.fool.draw(ox,oy,hh,t=t,pose=pose,rot=-8,jitter=0 if p>=17.375 else .5,face=fc,swap=sw,show=('crown',),hide=('armL','foreL','foreLo','handL','tasA'),shadow=.6,shadow_blur=60,shadow_off=(-46,40),tint=(.95,.88,.82),parts_fx={'eyes':dict(emit=.15 if p<18.75 else .5)})
+    PIN=(432.,338.); ARM=435.      # his left shoulder; from the pin to the middle of the palm in the drawing
+    def hold(px,py,turn=0.,front=False):
+        """his real left arm: pinned at the shoulder, the palm behind the stem at (px,py), the thumb in front of it. turn: degrees he lowers it"""
+        bx=PIN[0]+(off if i<5 else 0); vx,vy=px-bx,py-PIN[1]; q=math.degrees(math.atan2(-vx,vy)); l=math.hypot(vx,vy)/ARM; l=l+(1.374-l)*min(1,abs(turn)/20)
+        S.sprite_m(C+('thumb2.png' if front else 'arm2.png'),mat(bx,PIN[1],q-turn,-1.374/2,l/2,400,140),shadow=.35 if front else .5,shadow_blur=6 if front else 18,shadow_off=(-3,5) if front else (-10,18),tint=(1.0,.94,.88),bright=1.03,edge=.85)
     if g>0:
         if not snap:
-            P,th=stem(LEN*g,bend+sway); G_=P[-5]; ha=(G_[0],G_[1],90-(6 if p in(16.875,17.125) else 0),{0:900,1:420}.get(int(round((p-16.375)*8)),0))
+            P,th=stem(LEN*g,bend+sway); G_=P[-5]; ha=(G_[0],G_[1],{0:78,1:34}.get(int(round((p-16.375)*8)),0))
             if p>=16.375: hold(*ha)
             drawstem(S,P,th,W*(.6+.4*g)); k=(.30+.70*clamp((g-.35)/.65)) if g<1 else 1.
             if g>.6: leaf(P[8],th[8],g)
@@ -408,15 +412,18 @@ def close(S,t):
             i=int(round((p-17.5)*8)); P,th=stem(LEN,0.); m=12; drawstem(S,P[:m],th[:m],W,1-(m/26),1.); leaf(P[8],th[8],1.); bx,by=P[m-1]
             S.draw2d(lambda c:[c.drawPath(skia.Path.Polygon([skia.Point(a*22-13,2),skia.Point(a*22-7+e,-h_),skia.Point(a*22-1,2)],True),skia.Paint(AntiAlias=True,Color=q)) for a,e,h_,q in((0,2,20,0xFFA9AE62),(.45,-3,30,0xFF7F8A45),(.8,4,15,0xFFC6C98A))],key='frayed',w=80,h=80,x=bx,y=by+7)
             jx,jy,a=[(60,-60,13),(150,-96,22),(132,-84,17),(140,-88,19),(139,-87,18.5)][min(i,4)]; a=math.radians(a); lp=[0,.10,.4,1.0,1.9,2.75,2.5,2.62][min(i,7)]; n=12; s_=np.linspace(0,1,n); tr=a+lp*np.clip((s_-.45)/.55,0,1)**1.3; tr=a-lp*np.clip((s_-.42)/.45,0,1)**1.2; L_=LEN*(26-m)/25; d=L_/(n-1); x0,y0=bx+jx,by+jy
-            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=(R_[4][0],R_[4][1],90+math.degrees(a)*.5)
+            R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=(R_[4][0],R_[4][1],0)
             if p>=18.875:      # he lets go of it; the hand has something else to do
-                j=min(5,int(round((p-18.875)*8))); ha=(ha[0]+(8,34,80,140,200,260)[j],ha[1]+(14,80,210,420,700,1000)[j],ha[2]+(1,3,6,9,12,15)[j]); f_=math.radians((6,18,34,52,70,80)[j]); c_=R_[4]; R_=c_+(R_-c_)@np.array([[math.cos(f_),math.sin(f_)],[-math.sin(f_),math.cos(f_)]])+np.array([-8*j,(6,60,170,330,560,900)[j]]); tr=tr+f_
+                j=min(5,int(round((p-18.875)*8))); ha=(ha[0],ha[1],(5,20,42,66,88,104)[j]); f_=math.radians((6,18,34,52,70,80)[j]); c_=R_[4]; R_=c_+(R_-c_)@np.array([[math.cos(f_),math.sin(f_)],[-math.sin(f_),math.cos(f_)]])+np.array([-8*j,(6,60,170,330,560,900)[j]]); tr=tr+f_
+            def petals():
+                for j,(t0,x_,y_) in enumerate(((17.5,-150,FB+44),(17.75,-300,FB+16),(18.25,-60,FB+66))):     # petals, one after the other
+                    v=p-t0
+                    if v<0: continue
+                    e=min(1,v/(.75+.25*j)); hx,hy=R_[-1][0]-60,R_[-1][1]-20; X_=lerp(hx,x_,e)+46*sin(v*6+j)*(1-e); Y_=lerp(hy,y_,e**1.6); ground(S,X_,y_+8,70*e,10,.35*e); S.sprite(C+'petal2.png',X_,Y_,scale=.36,rot=50*j+160*e,shadow=.35,shadow_blur=8,shadow_off=(6+10*(1-e),8+30*(1-e)))
+            if p>=18.875: petals()      # they lie on the ground, his hand comes down over them
             hold(*ha); drawstem(S,R_,tr,W,0.,1-(m/26)); top(R_[-1],tr[-1])
             S.sprite(C+'poppy_foot.png',4,FB+16,scale=.46,anchor=(.462,.965),shadow=.4,shadow_blur=10,shadow_off=(8,8)); hold(*ha,front=True)
-            for j,(t0,x_,y_) in enumerate(((17.5,-150,FB+44),(17.75,-300,FB+16),(18.25,-60,FB+66))):     # petals, one after the other
-                v=p-t0
-                if v<0: continue
-                e=min(1,v/(.75+.25*j)); hx,hy=R_[-1][0]-60,R_[-1][1]-20; X_=lerp(hx,x_,e)+46*sin(v*6+j)*(1-e); Y_=lerp(hy,y_,e**1.6); ground(S,X_,y_+8,70*e,10,.35*e); S.sprite(C+'petal2.png',X_,Y_,scale=.36,rot=50*j+160*e,shadow=.35,shadow_blur=8,shadow_off=(6+10*(1-e),8+30*(1-e)))
+            if p<18.875: petals()
     # night comes down on everything but the line
     dk=smooth((t-18.75)/1.1); 
     if dk>0: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-980,-560,1960,1120),skia.Paint(Color=0xFF060407)),key='night',screen=True,opacity=dk)

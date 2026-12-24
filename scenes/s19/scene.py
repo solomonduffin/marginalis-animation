@@ -3,9 +3,28 @@ import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=
 from kit import *
 import numpy as np
 import path as PT
-from book2d import Book
-from margin import Margin
+from book19 import Book
+if os.environ.get('S19NEW'): from margin_new import Margin,HARE
+else: from margin import Margin,HARE
 DUR=16.0
+# ---- the clock of the last picture: when the snail has lifted its eyes the candle burns 1 s longer (WAIT); only the flame and the horns move in that time
+WAIT=1.; EYES=12.667; HOLD=(446.4,449.7)          # film time when the eyes are up; the 3D frames that are held
+def clock(t):
+    if t<EYES: return PT.clock(t)
+    e=WAIT+(HOLD[1]-HOLD[0])/24
+    if t<EYES+e: return (HOLD[0]+(HOLD[1]-HOLD[0])*(t-EYES)/e)/24
+    return PT.clock(t-WAIT)
+OUT=PT.film(PT.OUTAT)+WAIT          # the candle is out: 14.17
+VX=[(0,0),(1.,0),(1.4,0),(2.5,-95),(3.60,-88),(4.35,-415),(5.30,-415),(PT.T3N,0)]; VY=[(0,80),(1.,0),(1.4,0),(2.5,868),(3.60,864),(4.35,915),(5.30,915),(PT.T3N,80)]; VZ=[(0,.4655),(1.,.361),(1.4,.363),(2.5,1.13),(3.60,1.21),(4.35,1.46),(5.30,1.49),(PT.T3N,.405)]
+def flat19(t):
+    """out from the page of s18 to the view of s01 at 6 s; down to the foot of the page; over to the Fool and the hare who sees him; out again"""
+    P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(math.exp(PT.spline(t,[(a,math.log(b)) for a,b in VZ]))),target=(*PT.pg(PT.spline(t,VX),PT.spline(t,VY)),PT.H)); return P
+def hare(p):
+    """the hare beside him looks out of the page like everybody else; then it turns its head and sees him"""
+    a,_,c=HARE
+    if p<a: return dict(armR=-4,head=2*math.sin(p*1.7),earL=4*math.sin(p*3.1),earR=-4*math.sin(p*3.1+1)),'front',dict(hide=('horn',))
+    if p<c: i=int(round((p-a)*8)); e=(26,-8,4,0,0,2,0,0)[min(i,7)]; return dict(armR=-10,head=(9,-9,-6,-6,-3,-6,-6,-6)[min(i,7)],earL=-e,earR=e*.8),('shock' if i<2 else 'happy'),dict(hide=('horn',))
+    return dict(armR=-4,head=2*math.sin(p*1.7),earL=4*math.sin(p*3.1),earR=-4*math.sin(p*3.1+1)),('front' if p>=c+.125 else 'blink'),dict(hide=('horn',))
 PAGE=next(p for p in('assets/plates/s19/page_s18.png','assets/plates/s19/page_standin.png','assets/plates/s01/page_ivy.png') if os.path.exists(p)); REAL='s18' in PAGE     # page_s18.png is made by pagebake.py from scene 18 itself
 PLATE='assets/plates/s19/plate.npz'
 def cream(m):
@@ -23,7 +42,7 @@ def setup(S):
     S.X=S.cast=None
     if os.path.exists('scenes/s18/scene.py') and not os.environ.get('S19BAKED'):
         sys.path.insert(0,'scenes/s18')
-        try: import pagecast; X=pagecast._load('s18_page','scenes/s18/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02)
+        try: import pagecast; X=pagecast._load('s18_page','scenes/s18/scene.py'); X.fullpage; X.setup(S); S.X=X; cream(X.VA.s02); old=S.cast.p_rabbitB; S.cast.p_rabbitB=lambda p,mv: old(p,mv) if S.t19<2.5 else hare(step(S.t19))
         except Exception as e: print('scene 18 not usable, baked page instead:',repr(e)); S.X=None; S.cast=pagecast.Cast(S) if REAL else None
     S.mg=Margin(S); S.book=Book(S,os.environ.get('S19DIR','out/frames3d/s19_r2,out/frames3d/s19,out/frames3d/s19_rough').split(','),PAGE); S.pt=S.tex(PAGE); S.wood=S.tex('assets/plates/s18/wood.jpg' if os.path.exists('assets/plates/s18/wood.jpg') else 'assets/plates/s01/wood.jpg'); S.plate=S.book.load(PLATE) if os.path.exists(PLATE) else None
 def cam2(S,P):
@@ -38,22 +57,35 @@ def live(S,t,C):
         if S.cast: S.cast.draw(S,30.+t,p=step(30.+t))
     S.mg.draw(t,veil=0. if REAL or S.X else 1.)
 def draw(S,t):
-    sm,pr=PT.sm,PT.pr
+    sm,pr=PT.sm,PT.pr; S.t19=t
     S.T=(S.X.DUR if S.X else 30.)+t          # the shaders (rays of the pinhole, glints of the gold) go on from the end of scene 18 without a jump
     if t<PT.T3N:
-        P=PT.flat19(t); C=cam2(S,P)
+        P=flat19(t); C=cam2(S,P)
         with S.group(keep=True) as g: live(S,t,C)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         L=PT.plate(); k=P['dist']/L['dist']; f=2666.667/L['dist']; win=(.5+(P['target'][0]-L['target'][0])*f/1920,.5-(P['target'][1]-L['target'][1])*f/1080,k)
-        flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.4,2.5))*(1-sm(pr(t,5.16,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.2,PT.T3N)))
+        flat=1-sm(pr(t,.08,1.05)); near=sm(pr(t,1.4,2.5))*(1-sm(pr(t,5.30,PT.T3N))); fl=1+(.06*math.sin(t*5.1)*math.sin(t*1.9)+.025*math.sin(t*13.))*(1-sm(pr(t,5.2,PT.T3N)))
         S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat)); cam2(S,P); S.mg.glow(t)
         mx=lambda u,v:u+(v-u)*flat; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
-    o=PT.clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); pg=None          # o: the clock of the 3D frames
+    o=clock(t); P=PT.s19(min(o,PT.TEND)); f=round(min(o,PT.TEND)*24,3); pg=None; hold=sm(pr(t,EYES-.2,EYES+.2))*(1-sm(pr(t,EYES+WAIT,EYES+WAIT+.25)))          # o: the clock of the 3D frames
     if o<13.3:
         with S.group(keep=True) as g: live(S,t,(0,80,.4655)); S.mg.glow(t,.8)
         pg=g['tex']; pg.build_mipmaps(); pg.filter=(9987,9729)
-    after=1-.45*sm(pr(o,19.45,20.2))-.55*sm(pr(o,20.2,21.15)); S.camera(); S.book.draw(o,P,f=f,page=pg,mini=False,ex=EX+(1.35-EX)*sm(pr(o,PT.T3,14.)),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.)
-    if 18.98<o<19.45: S.book.breath(o,P,(PT.SNOUT[0],PT.SNOUT[1],PT.SNOUT[2]),18.99)
-    if o>PT.OUTAT+.1: S.book.smoke(o,PT.s19(PT.TEND),PT.OUTAT+.15,1-sm(pr(t,14.9,15.35)),life=1.6,em=.70)
-    S.post.update(fade=sm(pr(t,15.0,15.35)))
+    # the last light: the board is shut -> a warm pool on the snail; the candle goes out -> the ember still finds it; it is the last thing we see
+    late=sm(pr(o,16.8,18.4)); gone=sm(pr(t,OUT-.06,OUT+.30)); q=PT.project(P,SNP) if late>0 else None; px=2666.7/q[2] if q else 1.; sx,sy=(q[0]/1920+.5,q[1]/1080+.5) if q else (0,0)
+    fl=PT.flick(t*1.0) if hold>0 else 1.; P['flame']*=1+(fl-1)*hold; B=S.book
+    after=1-.62*sm(pr(t,OUT+.25,OUT+.75))-.38*sm(pr(t,OUT+.55,OUT+1.15)); last=1-sm(pr(t,15.0,15.62))
+    S.camera(); B.draw(o,P,f=f,page=pg,mini=False,ex=(EX+(1.35-EX)*sm(pr(o,PT.T3,14.)))*(1+.55*(fl-1)*hold),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.,
+        spot=(sx,sy,.40*px/1000*1.0,last*sm(pr(t,OUT-.1,OUT+.1))),pool=(sx,sy,.62*px/1080,late*(.75+1.5*gone)),poolc=(1.,.72-.10*gone,.42-.14*gone),
+        sway=(.010*hold*(PT.nz(t*1.6,31)+.5*PT.nz(t*4.3,32)),.006*hold*PT.nz(t*2.2,33)),nod=(sx+NOD[0]*px/1920,sy+NOD[1]*px/1080,.17*px/1080,.0024*hold*math.sin((t-EYES)*4.2)))
+    if hold>0:          # the flame stands in its two black eyes
+        sw=.0024*1920*.78*hold*math.sin((t-EYES)*4.2); tw=hold*(.80+.20*fl); S.points([(692-960+sw+2.5,758-540-3),(692-960+sw+2.5,789-540-3)],[7.,7.],[(1.7,1.25,.75,.95*tw)]*2,blend='add'); S.points([(692-960+sw,758-540),(692-960+sw,789-540)],[26.,26.],[(1.,.55,.20,.16*tw)]*2,blend='add')
+    if clock(t)>18.98 and o<19.45 and t<OUT+.4: B.breath(o,P,(PT.SNOUT[0],PT.SNOUT[1],PT.SNOUT[2]),18.99)
+    for n,c in enumerate(PT.CLICKS):          # the clasps catch the light as they click home
+        d=t-PT.film(c)
+        if 0<=d<.30: a=PT.project(P,CLASP[n]); k=math.exp(-d*11); S.points([a[:2]]*2,[70,17],[(1.,.60,.24,.42*k),(1.5,1.15,.7,.95*k)],blend='add')
+    if t>OUT+.03: B.smoke(PT.OUTAT+t-OUT,PT.s19(PT.TEND),PT.OUTAT+.05,1-sm(pr(t,15.15,15.6)),life=.8,em=1.5)
+    S.post.update(fade=sm(pr(t,15.25,15.65)))
+SNP=(.55-.93*math.cos(math.radians(31))+.80*math.sin(math.radians(31)),-.93*math.sin(math.radians(31))-.80*math.cos(math.radians(31)),.08); NOD=(.09,-.11);          # the middle of the snail on the table; from there to its horns
+CLASP=[(PT.HX+PT.BW*.93,(.5-.73)*PT.BH,PT.H+PT.BT+.01),(PT.HX+PT.BW*.93,(.5-.27)*PT.BH,PT.H+PT.BT+.01)]
 EX=1.80

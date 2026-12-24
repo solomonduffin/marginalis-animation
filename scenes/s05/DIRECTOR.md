@@ -31,3 +31,6 @@ He looks like a sticker: a thick cream rim with a second line inside, and paler 
 
 FROM THE DIRECTOR, 05:01, after watching your newest final.
 MUST: from 0 to 12 s he is now far too dark: his ochre has become chocolate brown and he looks like another man than in the close-up at 13.5 s (which is right). His colours are those of the shared puppet: ochre stays ochre, blue stays blue, skin stays skin. At most 8 percent darker middle tones; separate him from the cloud with the thin ink edge and a slightly greyer cloud instead. The same colours in every shot of the scene.
+
+FROM THE DIRECTOR, 05:11, after watching your newest final.
+STILL OPEN AND NOW THE FIRST POINT: the russet puppet `fool_sun` (S.solid, bake_solid.py) is retired as a colour. From 0 to 12 s he wears the colours of the shared puppet: sand ochre, not russet brown. Keep the solid body and the thin ink edge, change only its colour (take the ochre, skin and blue values straight from assets/cut/fool/motley). If he is hard to see before the sleeping gold face, darken the FACE behind him a little, not him. Then render the final again.

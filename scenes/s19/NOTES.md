@@ -5,6 +5,16 @@ Files: `margin.py` (Fool, Marotte, snail, pinhole, initial on their branch, and 
 0 to 6.0 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.2 s on every frame is 3D with the living page laid into it: `out/frames3d/s19_r2` first (round 2: the new desk, 325 to 468), then `out/frames3d/s19` (264 to 324; the older desk lies there too, unused).
 The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when. Whole numbers only from the first leaf on: a mix of two frames shows a moving leaf or board twice (that was the see-through parchment at 9.5 s).
 
+## The last round (24 December, 05:03-05:40)
+- Found at the start: nothing half done. The new last picture (round 2) was already in the video of 01:25; CRITIC.md speaks of the version before it.
+- His real forearms: from the shared rig; the brush sits in the new hand (`handL`).
+- The glance: when the light is out the hare beside him turns its head and sees him (4.125 to 5.125); he sees the hare (4.375), lifts the brush in greeting (4.5 to 4.875), then looks at us (5.0). Until 2.5 s the hare does what it does in scene 18.
+- The painted snail goes on its way at 4.375, out of our sight; in the last view of the page its place is empty and a thin shining trail (`props2.py`) runs from the pinhole over the foot of the page and off its edge.
+- The violet flare: `FLARE` in margin.py. At t<=0 it is still scene 18's, so that the cut does not jump; within half a second the beams turn into small cut-paper gold rays with a warm glint, which go in when the snail sits down.
+- The last picture: the candle burns 1 s longer after the snail has lifted its eyes (`clock`, `WAIT` in scene.py; the 3D frames 446 to 449 are held, the flame sways, the horns move, the flame stands in its eyes). A warm pool lies on the snail; after the candle is out the ember still finds it, and it is the last thing that goes dark.
+- Nothing on leather, table and facing page burns out any more (a soft limit in `book19.py`, scene 19's own copy of `book2d.py`; scene 01 is untouched).
+- The clasps glint as they click.
+
 ## Round 2: the last picture staged again
 - The snail (1.3 times larger) sits front left in the strip of candlelight between the shadow of the inkwell and the shadow of the book; the red thread runs along the front of the table, once round the snail, and ends in the needle. When the board falls shut the light comes free and lands on them.
 - The glare on the leather is a light of its own (`cover_g`) and is turned down while the book shuts, so the tooling shows. Softer shadows and a warm light thrown back from the left (`bounce`) grow at the same time (`warm` in `path.s19`).
@@ -29,7 +39,7 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - At 1.0 to 1.4 s the page has the size and place it had in s01 at 6 s: the once bare border can be compared with the full one.
 - The snail is still being painted when it leaves. The Fool's next dabs land on nothing. He looks at the brush.
 - The light is squeezed out in three steps when the snail sits down, then the snail looks at us.
-- The Fool throws up his arm, lets it sink, and looks at US, content, from 4.625 s until the leaf covers him (6.5 s). The camera goes over to him for it; he is over a third of the picture high until 5.5 s (7 poses).
+- The Fool greets the hare and looks at US, content, from 5.0 s until the leaf covers him (6.75 s). The camera is with him from 4.35 to 5.3 s.
 - One trace in the real world: a real snail with red dots on its shell. The thud drives its horns in; then they come out one by one, it makes a small step, looks at the candle and blows it out.
 - The small solid in the initial calms down (smaller, dimmer) from 0.9 to 2.4 s, so that it does not draw the eye from the snail and the Fool.
 - The candle is shorter than in s01 and the red thread is half used.
@@ -39,15 +49,15 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - 0.375 a wet dab of the brush; 1.375 and 2.0 the same dab, no shell: a small swish
 - 0.5 to 3.375 the snail: five slow slides, one about every 0.58 s
 - 0 to 3.875 the pinhole: a very high thin tone; 3.5 to 3.875 squeezed out in three steps; then silence
-- 4.0 the Fool throws up his arm (tassels), 4.375 to 4.75 it sinks in steps; 4.625 he looks at us; 5.625 he blinks
+- 4.125 the hare turns its head (a rustle of ears), 4.375 he sees it, 4.5 to 4.875 he lifts the brush in greeting (tassels), it sinks to 5.375; 5.0 he looks at us; 5.75 he blinks
 - 6.2 the room opens: table, candle
 - 6.75, 7.46, 8.08, 8.58 a leaf turns (the last two hurry)
 - 9.21 to 11.0 the board lifts and closes, creaking, leaves settling
 - 11.0 thud, a small second knock at 11.2, air, dust (the snail pulls in its horns, the flame ducks low)
 - 11.5 and 11.96 the clasps click
-- 11.8 one horn of the snail, 11.92 the other; 12.1 to 12.4 a small step (one soft wet slide); 12.42 it looks at the candle
-- 12.79 the snail draws breath (tiny); 13.04 it blows; 13.17 the candle goes out; ember and smoke until 15.1
-- 15.2 one small bell, in the dark; black from 15.35
+- 11.8 one horn of the snail, 11.92 the other; 12.1 to 12.4 a small step (one soft wet slide); 12.42 it looks at the candle, until 12.67; then a second of nothing but the flame
+- 13.79 the snail draws breath (tiny); 14.04 it blows; 14.17 the candle goes out; ember and smoke until 15.6
+- 15.4 one small bell, in the dark; black from 15.65
 
 ## Join with s18
 Same page, same camera, same light. From its first frame s19 lets the clock of the shaders run on from the end of s18 (`S.T`), so the rays of the pinhole and the glints of the gold do not jump.
@@ -58,3 +68,13 @@ The first and last frames as pictures: `out/handover/s19_first.png`, `out/handov
 - The table wood repeats its saw marks. Changing it means rendering all 3D frames of s01 and s19 again.
 - In s18's page, not mine to change: the ink squiggles in the bottom margin (some look like figures), the paper tag with characters on the red ogre at the left border, the skin round the laced tear, the initial O (part of the join, asked for in the script).
 - If s18 changes again, compare the join and render s19 once more.
+- At the cut the two dark strips beside the page still differ: s18 (05:07) shows bare planks, here lie the facing page and the clasps. One line in s18 mends it: `S.mg.desk()`, see `out/handover/s19_desk_NOTE.txt`.
+
+MOVED: 4.0 -> 4.5, he lifts his arm (now a greeting to the hare)
+MOVED: 4.375-4.75 -> 4.875-5.375, the arm sinks
+MOVED: 4.625 -> 5.0, he looks at us; blink 5.625 -> 5.75
+MOVED: 12.79 -> 13.79, the snail draws breath
+MOVED: 13.04 -> 14.04, it blows
+MOVED: 13.17 -> 14.17, the candle goes out; ember and smoke until 15.1 -> 15.6
+MOVED: 15.2 -> 15.4, the bell; black from 15.35 -> 15.65
+NEW: 4.125 the hare turns its head; 4.375 the painted snail leaves (not seen)

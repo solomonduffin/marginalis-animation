@@ -34,3 +34,11 @@ FROM THE DIRECTOR, 04:55. Three strangers have just watched the whole film. They
 MUST 1, THE HINGE OF THE FILM: nobody understands WHY he gives the Compass away. After he has clutched it to his chest, the outline of the Compass in the great pupil fades, and in its place beside his own reflection stands the MAROTTE: small, alone, looking for him (0.8 to 1 s, clearly readable, a little warm light on it). He sees it. He looks at the Compass in his hand. Only then he opens the hand. Take the time from the pure shapes at 8.6 to 11.1 s (the badly cropped ones): the funnel goes straight to the round form.
 2. No red and blue colour fringes on the rings (4 to 6 s): cream lines only. A faint grain of black paper over all the black.
 3. The last 0.5 s of your page already uses scene 17's smooth warm paper, so that nothing pops at the join.
+
+FROM THE DIRECTOR, 05:17, after watching your newest final.
+The open hands of the Geometer are wonderful. BUT THE HINGE OF THE FILM IS STILL MISSING, it comes before everything else:
+- 22.0 to 22.4: he clutches the Compass, the outline of the Compass glows in the pupil (you have this).
+- 22.4 to 23.4: that outline fades and in ITS place, beside his own small reflection, appears the MAROTTE, upright, in its own red, as large as his reflection, with its worried face, looking at him (assets/cut/fool/marotte_short, with the same dark glass and highlight over it as his reflection). It is the only warm colour in the black and white picture. One whole second, nothing else moves.
+- 23.4: he looks at it (head turned, face sad), 23.7: he looks down at the Compass in his hand, 24.1: he opens the hand and holds it out.
+- Everything after moves back by about 1 s; take that second from the pure shapes between 8.6 and 11.1 s, so the whole middle starts 1 s earlier. Same length, same last frame. Write the MOVED lines.
+Also: at 28.25 the open hands have become needles again; they stay hands to the end.

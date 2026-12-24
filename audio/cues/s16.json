@@ -15,9 +15,9 @@
 {"t":9.9,"s":"syn:swell","g":-17,"k":{"d":0.3,"f":134.75},"a":0.15,"r":0.3,"pan":0.3},
 {"t":10.4,"s":"syn:swell","g":-15,"k":{"d":0.6,"f":147.0},"a":0.15,"r":0.3,"pan":-0.3,"note":"the knot"},
 {"t":11.1,"s":"syn:swell","g":-15,"k":{"d":0.6,"f":196.0},"a":0.15,"r":0.3,"pan":0.3,"note":"a closed ball"},
-{"t":11.32,"s":"mute","len":0.29,"a":0.12,"r":0.06,"of":["music","amb"],"note":"A BREATH before the wings open"},
+{"t":11.32,"s":"mute","len":0.29,"a":0.12,"r":0.06,"of":["music","amb","fx"],"note":"A BREATH before the wings open"},
 {"t":11.4,"s":"hold","len":0.2,"max":-40},
-{"t":11.62,"s":"syn:presence","g":-1,"k":{"d":16.7,"rise":1.7},"bus":"music","a":0.4,"rev":0.1,"sp":"cosmos","env":[[0,2],[2.6,1],[3.0,-5],[7.9,-6],[8.02,-15],[14.6,-15],[14.8,-9],[16.7,-9]],"note":"THE GEOMETER is there"},
+{"t":11.62,"s":"syn:presence","g":-1,"k":{"d":16.7,"rise":1.7},"bus":"music","a":0.4,"rev":0.1,"sp":"cosmos","env":[[0,2],[2.6,1],[3.0,-5],[7.9,-6],[8.02,-23],[14.6,-20],[14.8,-9],[16.7,-9]],"note":"THE GEOMETER is there"},
 {"t":11.66,"s":"syn:sub","g":-6,"k":{"d":3,"f0":49,"f1":49,"a":0.35,"q":3},"note":"wings, hands"},
 {"t":12.32,"s":"syn:step","g":-19,"k":{"seed":1610},"pan":0.3,"note":"the Fool on his scrap of folded land"},
 {"t":13.16,"s":"syn:flat","g":-25,"k":{"d":1.8,"f":2352},"a":0.8,"r":0.5,"bus":"music","note":"the empty place in the ring, in the shape of the Compass"},
@@ -48,10 +48,10 @@
 {"t":26.85,"s":"syn:tink","g":-8,"k":{"f":2352,"q":0.12},"key":"CLICK: it is home"},
 {"t":26.85,"s":"syn:tock","g":-10,"k":{"p":1.7}},
 {"t":26.87,"s":"syn:circle","g":-9,"k":{"d":0.28,"hold":0.05,"spread":3,"turn":1},"bus":"music","note":"the ring closes, a light runs round it"},
-{"t":26.87,"s":"syn:bloom","g":-9,"k":{"d":1.2},"bus":"music","rev":0.2},
+{"t":26.87,"s":"syn:bloom","g":-9,"k":{"d":1.2},"bus":"music","rev":0.2,"len":1.34,"r":0.05},
 {"t":27.48,"s":"syn:rule","g":-13,"k":{"d":0.17,"up":1},"note":"a line"},
 {"t":27.66,"s":"syn:circle","g":-10,"k":{"d":0.8,"hold":0.05,"spread":4,"turn":1},"rate":1.5,"len":0.55,"r":0.05,"bus":"music","note":"a circle round the pupil"},
 {"t":28.22,"s":"mute","len":0.98,"a":0.01,"r":0.02,"note":"EVERYTHING GOES"},
 {"t":28.3,"s":"hold","len":0.85,"max":-60},
-{"t":29.22,"s":"syn:dot","g":0,"bus":"solo","len":0.26,"r":0.05,"key":"ONE FULL STOP","note":"on the D the tune was waiting for"}
+{"t":29.22,"s":"syn:dot","g":-3,"bus":"solo","len":0.26,"r":0.05,"key":"ONE FULL STOP","note":"on the D the tune was waiting for"}
 ]

@@ -19,6 +19,9 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 **Camera of the tear:** near him until 17.8 (he is half the frame high), out to the whole page 18.1-18.7, in to him by 19.45 (z 1.27 to 1.42). The page is painted at the size it is seen while the camera is near (`pv` in tear.py), so it is no longer soft. The curls leave the frame at 21 (`hsc`); leaves and stems keep clear of him.
 **The great circle, why he does it:** 5.25-5.875 he draws a small circle on the tower floor; it closes; he looks down at it (5.875); a frown (6.25): not enough; then the rod shoots out at 6.45 as before. After the big ring has closed he swells with pride (12.0) and at 12.375 leans on the Compass with both hands: that is why the point goes through the skin after the cut.
 - The burning point is a cut, engraved gold star.
+- `vanes.py`: the two small crosses on the spires at the lower right are weathervanes now, copied from the next spire of the same print (`city_r_s.png`; the old one is in out/versions/s09_last0/).
+- Close shot (15.2-16.9): same drawing and timing; only the pale tan rims round his head and pendants became a thin dark contour.
+- No new sources were used.
 
 ## Sources (names in research/sources)
 - cosmos: `apian_black_rays`, `apian_concentric`, `apian_title`, `apian_planet_hours`, `apian_star_map`, `apian_star_wheel`, `apian_wheel_red`, `apian_dragon_disc`, `apian_eclipse_pink`, `apian_epicycle_grey`, `apian_epicycle_red`. Peter Apian, Astronomicum Caesareum, 1540. Licence CC BY-NC 2.0 AT: they need a credit line and the film must stay non-commercial.
@@ -81,7 +84,9 @@ The worst problem was the king himself in every wide shot. He is now a new actor
 - The painted print and the drawn light are still two hands.
 - The ink lines on the buckled page slide a little while the page trembles (19.5-20.5).
 - `assets/cut/s09/tower.png` (the card for later scenes) was not rebuilt: its red wheel still carries the small day letters that `d_floor.png` has lost.
-- Numerals stay (director: numbers may stay). Small crosses stand on some spires of the printed town.
+- Numerals stay (director: numbers may stay). 
+- While the great circle is drawn (about 9-11 s) the long rod still disappears behind the drum of the tower.
+- In the third pull (20.25) his lower hand sits a little beside the leg of the Compass.
 - The border repeats its leaves; the page kit is shared and Act 1 borders hold only leaves.
 
 MOVED: nothing. All events are at the old times; new are only the small circle at 5.25-5.875 and the lean at 12.375.

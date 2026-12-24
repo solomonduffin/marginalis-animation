@@ -14,6 +14,7 @@ vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); if
  if(abs(sway.x)+abs(sway.y)>1e-5){ vec2 e=(u-flamep.xy)*A_; float hh=clamp((.012-e.y)/.075,0.,1.3); float w=exp(-pow(abs(e.x)/.034,3.))*smoothstep(.0,.25,hh)*(1.-smoothstep(.075,.115,-e.y)); u.x-=sway.x*hh*hh*w; u.y+=sway.y*hh*w; }
  if(abs(nod.w)>1e-5){ vec2 e=(u-nod.xy)*A_; float w=1.-smoothstep(.45,1.,length(e)/nod.z); float hh=clamp(.5-e.y/nod.z,0.,1.); u.x-=nod.w*w*hh; }
  vec3 L=texture(RGB,u).rgb; vec3 h=texture(PG,u).rgb;
+ float far_=smoothstep(.10,.24,length((vec2(s.x,1.-s.y)-flamep.xy-vec2(0.,.03))*A_*vec2(1.,.62))); if(scr<.5){ float m=max(max(L.r,L.g),L.b)*EX,k0=.80,k1=.62; if(m>k0){ float n=k0+k1*(1.-exp(-(m-k0)/k1)); L*=mix(1.,n/m,far_); } }
  if(pool.w>0.){ vec2 e=(vec2(s.x,1.-s.y)-pool.xy)*A_*vec2(1.,1.55); L*=1.+pool.w*poolc*exp(-pow(length(e)/pool.z,2.4)); } vec3 disp;
  vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx,-lim,lim); gy=clamp(gy,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
  if(h.b>.004){ vec4 pc=scr>.5?texture(PGT,s):pageat(q,gx,gy); pc.rgb/=max(pc.a,.01); vec3 pl=toL(pc.rgb); vec3 S=L/.75;

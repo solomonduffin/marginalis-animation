@@ -1464,6 +1464,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s13/0459_final.mp4)
 
+**04:59  s11.** The town laughs: the horn, the laugh and the hats now each have their own place
+
+![](s11/0459_s11_n_3.40.jpg)
+
 ## 2026-12-24 05:00
 
 **05:01  s05.** s05: final version 8
@@ -1517,6 +1521,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **05:08  film.** Scene 18: the hole stays sewn, close to the growing vine; scene 11: three gags in turn, 05:07
 
 ![](film/0508_q2.jpg)
+
+**05:08  s04.** s04: final version 10
+
+[watch the clip](s04/0508_final.mp4)
+
+**05:11  s05.** s05: final version 9
+
+[watch the clip](s05/0511_final.mp4)
+
+**05:11  film.** Scene 4 finished: the hands, the painted people; scene 5, 05:11
+
+![](film/0511_q2b.jpg)
+
+**05:12  s05.** The crown is too big for him: one painted sleeve, from the shoulder to the hand that pushes it up
+
+![](s05/0512_s05_crowned.jpg)
+
+**05:12  s09.** s09: final version 8
+
+[watch the clip](s09/0512_final.mp4)
+
+**05:17  s16.** s16: final version 8
+
+[watch the clip](s16/0517_final.mp4)
+
+**05:17  film.** Scene 16: the Geometer has open hands; scene 9: he acts while his world tears, 05:17
+
+![](film/0517_q2c.jpg)
 
 ## 2026-12-24 23:00
 

@@ -39,7 +39,7 @@ def smile(n):
     for sg in((-1,1) if not pr else ()):
         for j in range(6): X=sg*.60+(j-2.5)*.050+r.uniform(-.012,.012); Y=-.33+r.uniform(-.03,.03); l=r.uniform(.085,.125); stroke(im,pt([(X+.045,Y-l),(X+.01,Y),(X-.035,Y+l)]),k*.0105,(190,84,60),seed=sd+j+(7 if sg>0 else 0),alpha=.62,dry=.5,hairs=3)
     # three strokes: the long one goes down and up again, a second, lighter one lies under its middle, a last short one mends the corner
-    M=1. if n in('painter_rig','poet_rig') else 1.22
+    M=1. if n in('painter_rig','poet_rig') else 1.25 if n=='ploughman_rig' else 1.55
     stroke(im,pt([(-.255,.055),(-.10,.128),(.06,.138),(.235,.062)]),k*.040*M,(168,58,38),seed=sd+31,alpha=.82,dry=.62,hairs=7,taper=(.2,.45))
     stroke(im,pt([(-.505,-.185),(-.44,-.075),(-.27,.050),(-.02,.105),(.24,.055),(.41,-.055),(e,-.150)]),k*.033*M,(108,38,26),seed=sd+32,alpha=.95,dry=.50,hairs=7,taper=(.16,.55))
     stroke(im,pt([(-.565,-.150),(-.515,-.195),(-.455,-.222)]),k*.026*M,(112,40,28),seed=sd+33,alpha=.92,dry=.4,hairs=5,taper=(.2,.5))
@@ -65,9 +65,10 @@ def ports():
         frame=(x<38)|(x>=W_-42+0)|(y>=H_-44)|(y<42); f=np.where(frame[...,None],a[...,:3],f); a[...,:3]=f; sv(a,n)
 def easel():
     a=rgba(O+'old/easel.png'); c=a[...,:3]; H_,W_=a.shape[:2]; y,x=np.mgrid[:H_,:W_]; pale=(c.min(-1)>150)&(c.max(-1)-c.min(-1)<75)&(a[...,3]>40)&(cv2.distanceTransform((a[...,3]>40).astype(np.uint8),cv2.DIST_L2,5)<34)&(y>900); k=cv2.dilate(pale.astype(np.uint8),np.ones((5,5))); m=cv2.GaussianBlur(k.astype(np.float32),(0,0),1.)[...,None]; q=np.array([84,58,38],np.float32)+noise((H_,W_),2.,2)[...,None]*6; a[...,:3]=c*(1-m)+q*m
-    z=(x>830)&(x<965)&(y>930)&(y<1250)&pale; z=cv2.dilate(z.astype(np.uint8),np.ones((7,7))); a[...,3]*=1-cv2.GaussianBlur(z.astype(np.float32),(0,0),1.2); sv(a,'easel')
+    w=(x>880)&(x<929)&(y>895)&(y<985); red=w&(c[...,0]-c[...,1]>42)&(c[...,2]<90)&(c[...,1]<62); wh=w&(c.min(-1)>120); k=cv2.GaussianBlur(cv2.dilate((red|wh).astype(np.uint8),np.ones((3,3))).astype(np.float32),(0,0),.8)[...,None]; a[...,:3]=a[...,:3]*(1-k)+(np.array([50,34,30],np.float32)+noise((H_,W_),2.,2)[...,None]*4)*k      # the corner where the legs meet: shadow, not paper
+    z=(x>652+(1362-y)*.497+48)&(x<929)&(y>984)&(y<1340)&(c.min(-1)>112)&(c.max(-1)-c.min(-1)<92); z=cv2.dilate(z.astype(np.uint8),np.ones((7,7))); a[...,3]*=1-cv2.GaussianBlur(z.astype(np.float32),(0,0),1.2); sv(a,'easel')
 def brushes():
-    for n,col,dk in(('brush',(190,40,26),(120,22,18)),('brush2',(226,128,40),(150,70,24))):
+    for n,col,dk in(('brush',(190,40,26),(120,22,18)),('brush2',(244,170,72),(150,74,24))):
         im=np.zeros((92,1400,4),np.float32); r=np.random.RandomState(3); yc=46
         stroke(im,[(10,yc-2),(360,yc+1),(700,yc),(1010,yc)],13,(120,70,38),seed=11,alpha=1,dry=.02,hairs=11,dark=.35,wet=.6,taper=(.25,.005)); stroke(im,[(60,yc-4),(420,yc-4),(960,yc-5)],2.6,(188,130,76),seed=12,alpha=.8,dry=.3,hairs=3)      # wood, and light along it
         for j in range(24): X=1000+j*5.6+r.uniform(-1,1); stroke(im,[(X+3,yc-15+r.uniform(-1.5,1.5)),(X+1,yc),(X-2,yc+15+r.uniform(-1.5,1.5))],2.9,(196,152,82) if j%3 else (112,74,40),seed=20+j,alpha=.95,dry=.1,hairs=2,taper=(.1,.1))      # wound with thread
@@ -84,6 +85,7 @@ def patch():
         stroke(im,q,w,col,seed=70+j,alpha=.985,dry=.16,hairs=21,dark=.72,wet=.35,taper=(.02,.05))
         for i in range(7): z=r.uniform(-.8,.8)*w; a0=r.uniform(.05,.35); a1=a0+r.uniform(.25,.55); P=np.array(q); L=lambda t:P[0]*(1-t)+P[-1]*t+np.array([0,z-10*np.sin(t*3.1)]); stroke(im,[L(a0),L((a0+a1)/2),L(min(.93,a1))],r.uniform(3,8),[(196,62,34),(246,176,84),(204,84,36),(240,160,70)][r.randint(4)],seed=200+j*9+i,alpha=.55,dry=.6,hairs=4,taper=(.2,.5))      # the red of the poppy comes through and is drawn along
         if j in(0,2,5): k+=1; sv(im,f'pat{k}')
+if __name__!='__main__': sys.argv=['','none']
 todo=sys.argv[1:] or ['smile','tear','trail','ports','easel','brushes','patch']
 if 'smile' in todo: [smile(n) for n in H]
 for f in(tear,trail,ports,easel,brushes,patch):

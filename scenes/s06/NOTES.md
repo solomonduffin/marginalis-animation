@@ -4,7 +4,7 @@
 
 ## Decisions
 - The beat is 0.625 s (five poses), as DIRECTOR.md, docs/SOUND.md and audio/cues/s06.json say. The first brief said 0.615; that would drift off the eight poses a second.
-- The village of scene 5 is one painted cloth: its real last picture without the Fool and the Marotte (`bake_cloth.py`). A wooden bar pulls it up out of the picture from the very first frame. The Fool and the Marotte are no paint: they stay where they were.
+- The village of scene 5 is one painted cloth: its real last picture without the Fool and the Marotte (`bake_cloth.py`). It stands for a quarter of a second, then a wooden bar pulls it up out of the picture. The Fool and the Marotte are no paint: they stay where they were.
 - The Marotte stands exactly where scene 5 leaves her, same size, near to us at the left edge of the hill, and watches.
 - One gesture fewer between 2 and 8 s: at 3.125 he strikes once for all the trees and holds it.
 - The far town is one woodcut cut out as a block of paper (town3.png), stamped side by side with clear gaps.
@@ -17,13 +17,14 @@
 - Smiles are one single painted smile, pasted on five different faces. Hats: one hat. Towns: one woodcut six times, with gaps, as in the Nuremberg Chronicle.
 - At the flower he uses finger and thumb, not the compass: a hand at a stem is understood at once.
 
-## Second: what is heard (19.375 s, list of 24 Dec 01:10; replaces every older time)
-0.0: a rope jerks tight and the wooden bar lifts off (first frame)
-0.125 to 0.75: the painted cloth of the village is pulled up and away, faster and faster, heavy cloth and wood; gone at 0.75
-0.5 to 0.75: the compass whirls once round in his right fist (light whoosh); it is not thrown any more
-0.875: it slaps into the hand, and he lands on the hill (small tock, soft thud)
+## Second: what is heard (19.375 s, list of 24 Dec 05:20; replaces every older time; what moved since 01:10 is at the very end)
+0.0 to 0.25: nothing moves, scene 5's last picture stands
+0.25: a rope jerks tight and the wooden bar lifts off
+0.375 to 1.0: the painted cloth of the village is pulled up and away, faster and faster, heavy cloth and wood; gone at 1.0
+0.75 to 1.0: the compass whirls once round in his right fist (light whoosh); it is not thrown any more
+1.125: it slaps into the hand, and he lands on the hill (small tock, soft thud)
 1.25: the valley clicks home; the first gold rule starts, arrives 1.875
-1.875: he STAMPS (knee up 1.75) and the RIVER, first piece, snaps straight
+1.875: he STAMPS (knee up, high, from 1.625; earth and grass jump up) and the RIVER, first piece, snaps straight
 2.25: river, second piece (light)
 2.5: river, third piece, straight to the horizon; second gold rule starts, arrives 3.125
 3.125: TREES, one stroke of the compass, nine pops, one every .125, the last at 4.125 (3.125 is the strong one; 3.875, 4.0, 4.125 are whole rows)
@@ -33,7 +34,7 @@
 5.25: second row, two more towns
 5.5: third row, the last two towns
 5.625: fourth row; the CASTLE clicks into the middle; his heels come together
-5.625 to 6.25: everything is finished. One beat of still air; 6.0 a small smug nod
+5.625 to 6.25: everything is finished. One beat of still air; 5.75 he turns round to the Marotte, 6.0 a small smug nod
 6.25: two gold lines close on the crooked house, it creaks and is squeezed, wobbling, until 7.375 (cut closer at 7.125)
 7.5: THE HOUSE POPS FLAT; straw and dust until 8.1
 7.625 to 8.375: silence, nothing moves
@@ -48,11 +49,12 @@
 12.75 to 12.875: the one crooked canvas is put straight (tock at 12.875)
 13.125: cut to her. Everything stops. We go slowly closer until 14.6
 13.25, 13.5: two tiny dabs of her brush on the little poppy (almost nothing)
-13.75: ALL THE PAINTED EYES TURN (one soft eyeturn). She freezes and looks up at them
-14.0: a tear comes; it runs from 14.25 to 15.0
-14.25 to 14.375: first long brush stroke, over the poppy
-14.5 to 14.625: second long brush stroke. The poppy is gone
-14.75 to 15.0: nothing
+13.75: ALL THE PAINTED EYES TURN (one soft eyeturn). She freezes, looks up at them; her brush stands over the red flower for one whole beat, 13.75 to 14.375, trembling a little
+14.0: a tear comes; it runs from 14.25 to 14.875, over the painted smile
+14.375: first brush stroke, orange, across the heart of the poppy
+14.5: second stroke, the flower's head is gone
+14.625: third stroke, stem and leaf are gone
+14.75 to 15.0: nothing; only the orange patch
 15.0: cut; one flower grows crooked, until 15.5
 15.5 to 16.0: the Fool leans in, very large
 16.25 to 16.8: straightens it, small creaks
@@ -66,16 +68,17 @@
 19.375: end
 
 ## The Fool's poses in the wide shot (one for each command; compass always in the right hand)
-0.0 scene 5's last pose (compass high, fist on the hip), 0.25 gathers himself; 0.5 whirls it, 0.875 catches; 1.25 points it across his chest with his whole body; 1.75 knee up, 1.875 stamps, compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head, open hand forward; 3.125 one stroke for the trees, held; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard, a glance back at the Marotte and at 6.0 a small smug nod; 6.25 both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands near to us at the left, where scene 5 left her, and does not nod back.
+0.0 scene 5's last pose (compass high, fist on the hip), held; 0.5 gathers himself; 0.75 whirls it, 1.125 catches; 1.25 points it across his chest with his whole body; 1.625 knee up high, 1.875 stamps (earth jumps), compass planted before him, left arm up; 2.125 leans back and judges, compass on the shoulder; 2.5 the fencer, compass over his head; 3.125 one stroke for the trees, a long diagonal (left hand high, compass low behind him), held: no more T; 3.75 deep, down at the fields, left hand at his brow; 4.375 compass on the shoulder, fist on the hip, chest out; 4.875 compass straight up, 5.0 a signpost; 5.625 heels together like a guard; 5.75 he turns round to the Marotte (drawn facing left), 6.0 the smug nod; 6.25 back to the valley, both arms up, narrower and straighter with the house. The table is ACT in scene.py. The Marotte stands near to us at the left, where scene 5 left her, and does not nod back.
 
 ## Joins
-Frame 0 uses scene 5's last pose of the Fool and of the Marotte, its light and its grade, which blends into this scene's by 1.6, and its last picture as the cloth. Matched to scene 5's third round (24 Dec, 00:30): new last pose (compass high, fist on the hip), plain blue sky. The last frame uses scene 7's own line sprite.
+Frame 0 uses scene 5's last pose of the Fool and of the Marotte, its light and its grade, which blends into this scene's by 1.6, and its last picture as the cloth. Compared again at 05:12 with s05's final of 05:11 (new forearms, same people): the cloth still fits, no new bake. Matched to scene 5's third round (24 Dec, 00:30): new last pose (compass high, fist on the hip), plain blue sky. The last frame uses scene 7's own line sprite.
 clock() in scene.py turns film seconds into the seconds the later shots were first timed in.
 
 ## Weak spots
 - The front five keep their own arms (each rig is one drawn gesture), so 'same pose' is same step, same nod, same hat, same smile.
 - The Fool is small in the wide shot, about half the frame high: his poses carry it, not his face.
-- The straightened stem passes in front of his sleeve, held by two fingers drawn over it; look closely and it is paper.
+- At the flower his arm is one piece from the shoulder pin to the hand (sleeve of the forearm, drawn a little longer or shorter with the reach), not upper arm and forearm.
+- The strokes over the poppy appear one per pose; her hand only roughly follows them.
 
 ## Sources (all with "use": "film" in research/sources)
 - Before: scene 2's plates as they were at 20:30, frozen in assets/plates/s06/v_*.
@@ -89,9 +92,18 @@ bake_trees, bake_town, bake_misc, bake_hold, bake_ground, bake_order2, bake_clos
 bake_extra: the Fool's arm with a straight sleeve and his fingers, tidied flower head, leaf, petal (after bake_flower).
 easel.png: scene 2's easel_4 with a smoothed cut edge; tear.png: painted by hand; portl/portr: the portrait looking aside.
 bake_own.py: the painter's poppy, brush (clean and with gold) and two gold strokes, all from art already in this scene.
-bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder.
+bake_shoulder.py: run once after bake_extra.py; gives the big sleeve (arm.png) a rounded shoulder. arm.png and fingers.png are no longer used.
+**bake_paint.py** (24 Dec, 05:10; last of all the bakes): everything painted over a scan, with a brush of hairs instead of vector lines: the smile of Order on five faces, tear.png and trail.png, the orange patch pat1..3.png, her brushes; and it closes the white slit in the robe of port0, portl, portr and the paper in the corner of easel.png. It reads the older pictures from assets/cut/s06/old/.
+**bake_arm.py** (after bake_paint.py): arm2.png and thumb2.png, his real left arm (forearm with gold cuff and open hand from the shared rig, re-inked, brass pin) for the flower. The palm is behind the stem, the thumb in front.
 **When scene 5's end changes:** the commands are at the top of `bake_cloth.py` (scene 5 without its two figures, then two or three passes), then the final render. Run bake_flat.py first if the kneeling man in the middle moved (cloth_cap.png takes its outline from flat_front.png). bake_match.py and bake_fine.py made the older cloth of three sheets and are no longer used.
 bake_city.py (after bake_town.py): town2.png, the city panel with a wall tower on each joint; castle.png, the town's own gate mirrored between its two bell towers. Same woodcut, no new source. keep.png is no longer used. Then bake_block.py: town3.png, the same block with one cut paper edge all round.
 bake_maytree.py: scene 2's tree_may_r with its sliced side rebuilt.
 
 The 20 s version is kept as out/versions/s06_20s.mp4. The length 19.375 was confirmed by the director at 22:03.
+
+MOVED (04:55 orders of the director; the sound follows these):
+MOVED: 0.0 -> 0.25, the rope jerks and the wooden bar lifts off (cloth gone 0.75 -> 1.0)
+MOVED: 0.5 -> 0.75, the compass whirls (0.5 to 0.75 -> 0.75 to 1.0)
+MOVED: 0.875 -> 1.125, the compass slaps into the hand and he lands
+MOVED: 14.25 -> 14.375, first brush stroke over the poppy
+MOVED: 14.5 -> 14.5 and 14.625, second and third stroke (it was one long stroke 14.5 to 14.625)

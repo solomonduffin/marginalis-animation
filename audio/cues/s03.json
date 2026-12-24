@@ -14,7 +14,7 @@
 {"t":2.6,"s":"syn:flutter","g":-9,"k":{"d":0.14,"r0":22,"r1":14,"seed":63},"pan":-0.05,"rev":0.15,"sp":"stone","note":"stiff paper turns on its toe"},
 {"t":2.63,"s":"syn:capbells","g":-12,"k":{"n":2,"spread":0.06,"seed":64},"pan":-0.05},
 {"t":3.0,"s":"syn:tock","g":-17,"k":{"p":1.9},"pan":-0.3,"key":"he looks back: all eyes shut","note":"one tiny click of all of them at once"},
-{"t":3.0,"s":"hold","len":0.36,"max":-60},
+{"t":3.0,"s":"hold","len":0.36,"max":-55},
 {"t":3.06,"s":"mute","len":0.78,"a":0.04,"r":0.02,"of":["music","amb","fx"],"note":"the wood holds its breath"},
 {"t":3.42,"s":"syn:breath","g":-31,"k":{"d":0.3,"seed":65,"lo":200,"hi":900},"bus":"solo","pan":-0.6,"note":"the fox pretends to snore"},
 {"t":3.85,"s":"syn:flutter","g":-13,"k":{"d":0.14,"r0":22,"r1":14,"seed":63},"pan":-0.05,"rev":0.15,"sp":"stone","note":"stiff paper turns on its toe"},
@@ -34,9 +34,11 @@
 {"t":6.25,"s":"syn:bell","g":-13,"pan":-0.1,"rev":0.15,"sp":"stone","duck":5,"rep":4,"every":0.125,"key":"NO"},
 {"t":7.13,"s":"syn:bell","g":-9.5,"pan":0.1,"rev":0.15,"sp":"stone","duck":5,"rep":4,"every":0.125,"key":"NO, larger"},
 {"t":7.88,"s":"syn:capbells","g":-18,"k":{"n":4,"spread":0.2,"seed":13},"note":"leans back"},
-{"t":8.1,"s":"syn:whoosh","g":-8,"k":{"d":2.4,"lo":110,"hi":1300,"l":0,"r":0,"peak":0.72,"seed":15},"note":"we fly past him, towards the glint"},
 {"t":8.13,"s":"syn:step","g":-13,"k":{"seed":17},"rev":0.15,"sp":"stone","key":"he goes anyway"},
-{"t":8.4,"s":"syn:step","g":-14,"k":{"seed":18},"pan":0.1,"rev":0.15,"sp":"stone"},
-{"t":8.9,"s":"syn:step","g":-16,"k":{"seed":19},"pan":0.2,"rev":0.15,"sp":"stone"},
-{"t":9.1,"s":"sfx_sheet_movement","g":-13,"in":12.8,"len":0.6,"a":0.05,"r":0.3,"hp":500,"pan":[[0,-0.3],[0.5,0.8]],"note":"leaves brush the lens"}
+{"t":8.15,"s":"syn:breath","g":-20,"k":{"d":0.6,"seed":71,"lo":200,"hi":1500}},
+{"t":8.375,"s":"syn:step","g":-14,"k":{"seed":18},"pan":0.1,"rev":0.15,"sp":"stone"},
+{"t":8.625,"s":"syn:step","g":-14,"k":{"seed":19},"pan":0.2,"rev":0.15,"sp":"stone","key":"he lands on the brow of the hill"},
+{"t":8.7,"s":"syn:whoosh","g":-8,"k":{"d":1.9,"lo":110,"hi":1300,"l":0,"r":0,"peak":0.42,"seed":15},"note":"we fly after him, into the light; from 9.3 it sinks evenly"},
+{"t":9.1,"s":"sfx_sheet_movement","g":-13,"in":12.8,"len":0.6,"a":0.05,"r":0.3,"hp":500,"pan":[[0,-0.3],[0.5,0.8]],"note":"leaves brush the lens"},
+{"t":9.1,"s":"syn:step","g":-19,"k":{"seed":70},"pan":0.2,"rev":0.3,"sp":"stone"}
 ]

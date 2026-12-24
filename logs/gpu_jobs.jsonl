@@ -930,3 +930,14 @@
 {"at": "05:08:09", "label": "s02_q7 frames", "wait": 199.1, "run": 4.2, "setup": 2.8}
 {"at": "05:08:13", "label": "s09_try frames", "wait": 138.6, "run": 4.1}
 {"at": "05:08:20", "label": "s03 frames", "wait": 95.9, "run": 6.9, "setup": 2.5}
+{"at": "05:08:25", "label": "s16_n5 frames", "wait": 100.0, "run": 5.3, "setup": 2.0}
+{"at": "05:08:42", "label": "s04 final", "wait": 386.4, "run": 16.9, "setup": 2.5}
+{"at": "05:08:52", "label": "s14 frames", "wait": 99.8, "run": 10.2, "setup": 7.9}
+{"at": "05:11:06", "label": "s05 final", "wait": 328.2, "run": 133.9, "setup": 3.0}
+{"at": "05:12:41", "label": "s09 final", "wait": 453.1, "run": 94.9, "setup": 1.5}
+{"at": "05:12:51", "label": "s14 frames", "wait": 202.6, "run": 9.3, "setup": 8.0}
+{"at": "05:12:59", "label": "s03 frames", "wait": 211.1, "run": 8.5, "setup": 3.1}
+{"at": "05:13:09", "label": "s19_n1 frames", "wait": 158.2, "run": 9.3, "setup": 7.0}
+{"at": "05:15:43", "label": "blender s16 hi", "wait": 437.2, "run": 154.1}
+{"at": "05:17:32", "label": "s16 final", "wait": 543.4, "run": 109.2, "setup": 2.7}
+{"at": "05:17:53", "label": "s06_a frames", "wait": 351.3, "run": 21.2, "setup": 1.2}

@@ -84,6 +84,7 @@ The little gold angel is scene 13's puppet (assets/cut/s13/little_gold) with a c
 - The clocks of the three close shots: `_cA`, `_cB`, `_cC` in scene.py; in shot 3 the vine is ahead of the cat, so that it fills the frame.
 - The pinhole and its light, the brush and his arms on the branch are scene 19's. `LookUp` puts the brush into the new hand as long as scenes/s19/margin.py still holds it at the old place (292,432); when s19 corrects it, this one stops by itself.
 - scenes/s17/scene.py is loaded live (pose and faces at 0-0.125 s): if s17 changes its last pose, look at the first frame here.
+- LAST FRAME: camera, light and places are as before, but details in it changed (blue robe, upright angel, sheep and bull for the elephants, brush in the hand, cleaner squiggles). s19 loads this page live, so it must be rendered again after this version, otherwise these details jump at the cut.
 - out/handover/page_full*.png and page_alive are older than this version (nobody loads them live).
 
 MOVED (against the list of 00:35; only arrivals in the border, 16.2-22.6; everything before 16.2 and from 22.6 on is where it was):

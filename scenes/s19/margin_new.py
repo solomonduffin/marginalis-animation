@@ -10,6 +10,8 @@ from kit.puppet import mat
 import moves as dm
 GO=.5; SIT=3.375; DARK=3.875; US=5.0                            # the snail sets off, arrives, the light is out, the Fool looks at us
 HARE=4.125,4.375,5.125; OFF=4.375                    # the hare turns its head to him, he sees it, it turns away again (it looks for 1 s); the snail goes on its way, off the page
+FLARE=1.                                             # up to t=0 the pinhole keeps the violet light and the beams of scene 18's last frame, so that the cut does not jump; in the first half second they turn into small cut-paper gold rays. FLARE=0 and a new render of s18: gold in both
+def pink(t): return FLARE*(1-smooth(max(0.,min(1.,t/.5))))
 TB=(330.,950.,620.,1290.)                            # the box of the snail's trail on the page
 TRAIL=[(388,982),(420,1000),(470,1030),(492,1066),(462,1104),(412,1134),(398,1170),(430,1206),(462,1236),(474,1282)]
 def trail(n=200):
@@ -50,7 +52,8 @@ class Margin:
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
         # ---- light from the last pinhole, and the snail that sits on it
         lk=light*pick(p,[(0,1.),(SIT+.125,.75),(SIT+.25,.5),(SIT+.375,.22),(DARK,0.)]); 
-        if p<OFF: s.rays(p,lk); hole(S,HX,HY,15,t,.12,light=(1.,.86,.55) if lk>.05 else None,seed=3,power=max(.05,.35*lk))
+        k_=pink(t)
+        if p<OFF: s.rays(p,lk*(1-k_)); hole(S,HX,HY,15,t,.12,light=(1.-.07*k_,.86+.03*k_,.55+.45*k_) if lk>.05 else None,seed=3,power=max(.05,lk*(.35+.65*k_)))
         else: s.trail(p,t)
         s.lk=lk
         if p<OFF+.75: s._snail(p,t)
@@ -103,5 +106,8 @@ class Margin:
         if lk>.02:
             with S.group(keep=True) as g: s._snail(step(t),t)
             with S.group(mask=g['tex'],invert=True,blend='add'):
-                fl=1+.06*math.sin(t*7)+.04*math.sin(t*11.3); S.points([(HX,HY)],[190*fl],(1.,.62,.24,.22*lk*k)); S.points([(HX,HY)],[58*fl],(1.,.84,.52,.60*lk*k)); S.points([(HX,HY)],[26],(1.5,1.35,1.05,.9*lk*k))          # a small warm glint, no beams; the gold leaves in rays() do the shining
-        c=smooth(max(0.,min(1.,(t-.9)/1.5))); outsider(S,t+3.,IX,IY,56,open=1.-.42*c,opacity=(1.-.45*c)*k)          # it calms down and turns on, small, in its window: here the snail and the Fool act
+                fl=1+.06*math.sin(t*7)+.04*math.sin(t*11.3); o=lk*k*pink(t); g=lk*k*(1-pink(t))
+                if o>.01: rays(S,HX,HY,15,k=.55*o*fl); S.points([(HX,HY)],[330*fl],(.62,.50,1.,.34*o)); S.points([(HX,HY)],[92*fl],(.90,.84,1.,.85*o)); S.points([(HX,HY)],[34],(1.6,1.5,1.9,1.*o))
+                S.points([(HX,HY)],[190*fl],(1.,.62,.24,.22*g)); S.points([(HX,HY)],[58*fl],(1.,.84,.52,.60*g)); S.points([(HX,HY)],[26],(1.5,1.35,1.05,.9*g))          # a small warm glint, no beams; the gold leaves in rays() do the shining
+            if o>.01: S.points([(HX,HY-20)],[560*fl],(.42,.30,.95,.13*o),blend='add')
+        c=smooth(max(0.,min(1.,(t-.9)/1.5))); outsider(S,t+3.,IX,IY,56,open=1.-.45*c,opacity=(1.-.62*c)*k)          # it calms down and turns on, small, in its window: here the snail and the Fool act

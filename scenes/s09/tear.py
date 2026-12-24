@@ -31,9 +31,10 @@ uniform sampler2D page,vel; uniform sampler2D shadow; uniform float amb,rift,T; 
 vec3 iris(float a,float r){ vec3 v=vec3(.56,.30,1.0),c=vec3(.10,.86,1.0),k=vec3(1.0,.22,.66); float s=.5+.5*sin(a*2.+T*.7+r*.0016); float q=.5+.5*sin(a*3.-T*.9+1.7+r*.0023); vec3 o=mix(v,c,smoothstep(.45,1.,s)); return mix(o,k,smoothstep(.50,1.,q)); }
 uniform vec3 pv; vec4 pagetex(vec2 p){ vec2 u=vec2(((p.x-pv.x)*pv.z+960.)/1920.,((p.y-pv.y)*pv.z+540.)/1080.); return texture(page,vec2(u.x,1.-u.y)); }
 vec3 vellum(vec2 p){ vec2 u=vec2(p.x/3300.+.5,p.y/2320.+.5); u=1.-abs(1.-mod(u,2.)); return texture(vel,.04+.92*u).rgb; }   // mirrored: the lookup must never run off the sheet
+float CB=1.; vec3 tint(vec3 I){ return mix(vec3(.60,.52,.42),I,CB); }      // CB: 1 in the band along a torn edge (coloured light), 0 on the open page (warm light of the same strength: parchment and vine keep their colour)
 vec3 lit(vec3 col,vec3 n,vec3 W,float trans,float shadowv){        // n faces the viewer; W relative to C (y down, z to the viewer)
  vec3 key=normalize(vec3(-.45,-.62,.72)); float k=max(dot(n,key),0.)/key.z; float a=amb*(.30+.70*k)*shadowv;
- float r=length(W.xy); float an=atan(-W.x,W.y); vec3 L=vec3(-W.xy*.75,-190.-W.z*.35); float D=length(L); L/=D; float at=1./(1.+pow(D/760.,2.)); float fr=max(dot(n,L),0.); float bk=max(dot(-n,L),0.); vec3 I=iris(an,r);
+ float r=length(W.xy); float an=atan(-W.x,W.y); vec3 L=vec3(-W.xy*.75,-190.-W.z*.35); float D=length(L); L/=D; float at=1./(1.+pow(D/760.,2.)); float fr=max(dot(n,L),0.); float bk=max(dot(-n,L),0.); vec3 I=tint(iris(an,r));
  vec3 o=col*(a*vec3(1.,.96,.90)); o+=rift*at*I*(fr*1.75*(col*.85+.12)+bk*trans*1.35*vec3(1.05,.72,.80)*(col*.85+.12)); return o; }
 '''.replace('%VK%',str(VK))
 FSH='''#version 430
@@ -48,9 +49,9 @@ void main(){ vec4 c=pagetex(p); if(c.a<.02) discard; vec3 col=c.rgb/max(c.a,1e-3
  float T_=mix(17.,8.,smoothstep(-.5,.6,sd))*(.70+.60*vnoise(p*.05+3.))+2.*(vnoise(p*.16+9.)-.5);
  if(d<0.){ if(d<-T_) discard; float k=-d/T_; float lay=vnoise(vec2(d*.55+n*9.,dot(p,vec2(gd.y,-gd.x))*.045)),fi=vnoise(p*vec2(.42,.42)+17.); vec3 w=mix(vec3(.125,.070,.046),vec3(.34,.215,.125),smoothstep(-.2,.9,sd)*.75+.25*lay); w*=(.55+.75*lay)*(.75+.5*fi)*mix(1.25,.45,k); w=mix(w,vec3(.46,.33,.21),smoothstep(3.2,.6,-d)*(.30+.45*smoothstep(-.1,.8,sd)))*(.35+.75*amb); w+=I*rift*glo*.34*smoothstep(.72,1.,k); o=vec4(w,1.); return; }
  { float bw=mix(.38,1.,smoothstep(-.4,.7,sd)); float band=smoothstep((21.+14.*m)*bw,5.*bw,d); vec3 rawc=vellum(p*2.3+vec2(300,40))*(.86+.35*vnoise(p*vec2(.5,.11)*2.))*vec3(.86,.73,.57); col=mix(col,rawc,band*step(raw,60.)); glow=(.07*exp(-max(d,0.)/7.)+.20*exp(-max(d,0.)/60.))*step(raw,200.); col*=1.-.42*smoothstep(34.*bw,13.*bw,d)*smoothstep(7.*bw,15.*bw,d)*step(raw,60.); col*=1.-.75*smoothstep(3.4,.4,d)*step(raw,60.); }
- vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; vec3 nn=normalize(N); float hat=0.; if(buck>.01){ float a=buck*smoothstep(R0_-20.,R0_+160.,r); float h0=crease(p); vec2 g=vec2(crease(p+vec2(7.,0.))-h0,crease(p+vec2(0.,7.))-h0)/7.; nn=normalize(nn+vec3(-g*a*.95,0.)); float hv=dot(p,vec2(.52,.85))*.088+1.6*vnoise(p*.0055)+.25*vnoise(p*.03),fw=fwidth(hv); float sh_=clamp(1.02-dot(nn,normalize(vec3(-.45,-.62,.72)))*1.05,0.,1.); float wd=mix(.02,.46,smoothstep(.12,.85,sh_))*(.75+.5*vnoise(p*.05)); hat=a*smoothstep(wd+fw*1.6,wd-fw*1.6,abs(fract(hv)-.5)*2.)*smoothstep(.55,.22,fw)*smoothstep(.010,.040,fw); }
- if(raw0<110.&&lip>.01){ float q=max(raw0,0.); nn=normalize(nn+vec3(gd*lip*(1.5*exp(-q/24.)+.35*exp(-q/70.)),0.)); col*=1.-.42*lip*exp(-pow((q-46.)/26.,2.))*smoothstep(-.2,.9,dot(gd,normalize(vec2(.55,.83)))); } vec3 x=lit(col,nn,W,.0,sh); x+=I*rift*glow*(.35+.8*col)*1.25*glo;
- float fo=exp(-max(r-R0_,0.)/420.); x+=I*rift*col*fo*.42*sh; x*=mix(vec3(1.),vec3(.40,.34,.42),hat*.50); o=vec4(x*c.a,c.a); }'''.replace('R0_','1000.')
+ vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; vec3 nn=normalize(N); float hat=0.; if(buck>.01){ float a=buck*smoothstep(R0_-20.,R0_+160.,r); float h0=crease(p); vec2 g=vec2(crease(p+vec2(7.,0.))-h0,crease(p+vec2(0.,7.))-h0)/7.; nn=normalize(nn+vec3(-g*a*.47,0.)); float hv=dot(p,vec2(.52,.85))*.088+1.6*vnoise(p*.0055)+.25*vnoise(p*.03),fw=fwidth(hv); float sh_=clamp(1.02-dot(nn,normalize(vec3(-.45,-.62,.72)))*1.05,0.,1.); float wd=mix(.02,.46,smoothstep(.12,.85,sh_))*(.75+.5*vnoise(p*.05)); hat=a*smoothstep(wd+fw*1.6,wd-fw*1.6,abs(fract(hv)-.5)*2.)*smoothstep(.55,.22,fw)*smoothstep(.010,.040,fw); }
+ if(raw0<110.&&lip>.01){ float q=max(raw0,0.); nn=normalize(nn+vec3(gd*lip*(1.5*exp(-q/24.)+.35*exp(-q/70.)),0.)); col*=1.-.42*lip*exp(-pow((q-46.)/26.,2.))*smoothstep(-.2,.9,dot(gd,normalize(vec2(.55,.83)))); } CB=exp(-max(raw0,0.)/62.); vec3 x=lit(col,nn,W,.0,sh); x+=I*rift*glow*(.35+.8*col)*1.25*glo;
+ float fo=exp(-max(r-R0_,0.)/420.); x+=tint(I)*rift*col*fo*.42*sh; x*=mix(vec3(1.),vec3(.40,.34,.42),hat*.26); o=vec4(x*c.a,c.a); }'''.replace('R0_','1000.')
 FPE='''#version 430
 '''+LIB+LIGHT+'''
 in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float seed; uniform float camz;
@@ -58,7 +59,7 @@ void main(){ float m=vnoise(p*.36+seed); float n=vnoise(p*.034+seed)*.60+vnoise(
  vec3 nn=normalize(N); bool front=dot(nn,normalize(vec3(-W.xy,camz-W.z)))>.05; vec4 c=pagetex(p); vec3 col; float tr;
  vec3 v=vellum(p*1.4+seed*90.); v*=.90+.16*fbm(p*vec2(.03,.012)+seed); 
  if(front){ col=c.rgb/max(c.a,1e-3); tr=.35; } else { col=v*vec3(1.02,.98,.93); vec3 g=c.rgb; float ink=dot(g,vec3(.3,.6,.1)); col*=mix(.86,1.,smoothstep(.0,.6,ink)); tr=1.; }
- float band=smoothstep(13.+8.*m,4.,d); col=mix(col,v*vec3(.95,.83,.68),band); if(!front) nn=-nn; vec3 x=lit(col,nn,W,tr,1.); { float sh_=clamp(1.05-dot(nn,normalize(vec3(-.45,-.62,.72))),0.,1.); float hv=atan(-p.x,p.y)*62.+.9*vnoise(p*.012+seed)+.3*vnoise(p*.05),fw=fwidth(hv); float wd=mix(-.14,.40,smoothstep(.20,.95,sh_))*(.55+.9*vnoise(p*.05+seed)); x*=mix(vec3(1.),vec3(.46,.38,.46),.60*smoothstep(wd+fw*1.6,wd-fw*1.6,abs(fract(hv)-.5)*2.)*smoothstep(.55,.22,fw)*(front?.35:1.)); } float ed=exp(-max(d,0.)/7.); x+=iris(atan(-W.x,W.y),length(W.xy))*rift*ed*.10; x=mix(x,vec3(.13,.075,.05)*(.5+.6*rift),smoothstep(5.5,2.,d)*.85); o=vec4(x,1.); }'''
+ float band=smoothstep(13.+8.*m,4.,d); col=mix(col,v*vec3(.95,.83,.68),band); if(!front) nn=-nn; CB=(front?.05:.22)+(front?.95:.78)*exp(-max(d,0.)/62.); vec3 x=lit(col,nn,W,tr,1.); { float sh_=clamp(1.05-dot(nn,normalize(vec3(-.45,-.62,.72))),0.,1.); float hv=atan(-p.x,p.y)*62.+.9*vnoise(p*.012+seed)+.3*vnoise(p*.05),fw=fwidth(hv); float wd=mix(-.14,.40,smoothstep(.20,.95,sh_))*(.55+.9*vnoise(p*.05+seed)); x*=mix(vec3(1.),vec3(.46,.38,.46),.60*smoothstep(wd+fw*1.6,wd-fw*1.6,abs(fract(hv)-.5)*2.)*smoothstep(.55,.22,fw)*(front?.35:1.)); } float ed=exp(-max(d,0.)/7.); x+=iris(atan(-W.x,W.y),length(W.xy))*rift*ed*.10; x=mix(x,vec3(.13,.075,.05)*(.5+.6*rift),smoothstep(5.5,2.,d)*.85); o=vec4(x,1.); }'''
 FSM='''#version 430
 in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; void main(){ o=vec4(1.); }'''
 BLUR='''#version 430
@@ -81,7 +82,7 @@ class Tear:
         """buckling: ridges that run into the hole, and corners that lift"""
         r=np.hypot(p[...,0],p[...,1]); f=np.arctan2(-p[...,0],p[...,1]); out=np.clip((r-R)/140,0,1); e=np.exp(-np.clip(r-R,0,None)/520); h=0
         for k,a,ph,sp in((9,30,.4,.9),(14,20,2.2,-1.3),(23,9,1.,2.1),(5,34,3.,.6)): h=h+a*np.sin(k*f+ph+sp*t+.9*np.sin(2*f+t*.7))
-        h=h*e*out+13*np.sin((r-R)*.020-t*7.)*out*np.exp(-np.clip(r-R,0,None)/380); cx=np.clip((np.abs(p[...,0])-1050)/600,0,1); cy=np.clip((np.abs(p[...,1])-650)/600,0,1); h=h*3.3+340*(cx*cy)**1.4*b; q=1-np.clip((.62-np.abs((f+np.pi)%(2*np.pi)-np.pi))/.5,0,1)*0; return h*b
+        h=h*e*out+13*np.sin((r-R)*.020-t*7.)*out*np.exp(-np.clip(r-R,0,None)/380); cx=np.clip((np.abs(p[...,0])-1050)/600,0,1); cy=np.clip((np.abs(p[...,1])-650)/600,0,1); h=h*3.3+340*(cx*cy)**1.4*b; q=1-np.clip((.62-np.abs((f+np.pi)%(2*np.pi)-np.pi))/.5,0,1)*0; return h*b*.5
     def pull(s,p,b):
         """the sheet is dragged towards the hole"""
         r=np.hypot(p[...,0],p[...,1])[...,None]; return p*(1-.055*b*np.clip((r-R)/600,0,1)*np.clip(R/np.maximum(r,1),0,1))

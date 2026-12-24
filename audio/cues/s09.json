@@ -10,6 +10,8 @@
 {"t":5.0,"s":"syn:tink","g":-9,"k":{"f":1960,"q":0.18},"rev":0.2},
 {"t":5.0,"s":"syn:thud","g":-8,"k":{"f":45,"d":1.4},"rev":0.2},
 {"t":5.0,"s":"syn:drums","g":-9,"k":{"step":0.4375,"pat":"X..xX..xX.x.X.xX","n":16,"f":50,"seed":9},"bus":"music","env":[[0,-9],[4,-4],[7,2]],"rev":0.15,"note":"sixteen steps from the point going in to the ring closing"},
+{"t":5.25,"s":"syn:quill","g":-14,"k":{"d":0.62,"seed":931,"rate":26},"pan":[[0,0.1],[0.3,-0.1],[0.6,0.1]],"note":"a small circle on the floor: not enough"},
+{"t":5.875,"s":"syn:tink","g":-12,"k":{"f":1960,"q":0.1},"rev":0.2,"key":"the small circle closes"},
 {"t":6.45,"s":"syn:whoosh","g":-11,"k":{"d":0.6,"lo":900,"hi":7000,"l":0,"r":0.5,"peak":0.85,"seed":901},"note":"the rod shoots out"},
 {"t":7.0,"s":"syn:gongrev","g":-6,"k":{"d":5.0,"seed":9},"r":0.01,"bus":"music","env":[[0,-6],[3,-3],[5,1]],"note":"bowed metal rising into it"},
 {"t":7.05,"s":"syn:tink","g":-9,"k":{"f":1568,"q":0.2},"pan":0.4,"rev":0.2,"key":"the rod locks"},

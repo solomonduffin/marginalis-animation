@@ -10,7 +10,7 @@ crouch=K(x=-122,hx=-10,hy=40,lean=17,head=4,crest=18,fL=(48,2),fR=(-44,6),tL=0,t
 shield=K(x=-140,hx=-18,hy=32,lean=-27,head=4,crest=-30,fL=(66,-8),fR=(-50,8),tL=24,tR=0,hL=(-2,-318),hR=(-126,-172),eL=1.,eR=1.,sk=-30,fw=.24,ls=.92,c1=-82,c2=-104,cl=62)
 half=pose(shield,x=-132,hx=-14,hy=40,lean=-4,head=8,crest=30,fL=(56,-2),tL=8,hL=(44,-262),hR=(-104,-158),sk=-18,c1=-58,c2=-76,cl=56)
 sag=pose(shield,hy=44,lean=-14,head=10,crest=10,fL=(52,0),tL=4,hL=(12,-296),hR=(-108,-140),sk=-6,ls=.88,c1=-30,c2=-46,cl=54)
-drag=K(x=-42,hx=18,hy=46,lean=-57,head=4,crest=34,fL=(124,2),fR=(160,-50),tL=30,tR=-18,hL=(-79,-238),hR=(-88,-200),eL=1.,eR=1.,sk=66,fw=.26,ls=.88,c1=78,c2=101,cl=-34)
+drag=K(x=-42,hx=18,hy=46,lean=-57,head=11,crest=34,fL=(124,2),fR=(160,-50),tL=30,tR=-18,hL=(-79,-238),hR=(-88,-200),eL=1.,eR=1.,sk=66,fw=.26,ls=.88,c1=78,c2=101,cl=-34)
 reach=pose(drag,x=-59,hx=-6,hy=34,lean=-34,head=8,crest=6,fL=(40,2),fR=(74,-2),tL=8,tR=10,sk=30,c1=38,c2=60)                    # the passing pose: he has turned and got hold of it, the cape begins to fill
 kneel=K(x=-104,hx=-4,hy=66,lean=24,head=12,crest=8,fL=(44,2),fR=(-62,6),tL=0,tR=-20,hL=(58,-70),hR=(-70,-124),eL=1.,eR=1.,sk=-4,fw=.22,ls=.80,c1=-20,c2=-34,cl=-62,gf=.74,op=12)
 rise=K(x=-104,hx=-2,hy=24,lean=9,head=-2,crest=2,fL=(28,2),fR=(-34,4),tL=0,tR=0,hL=(44,-118),hR=(-56,-138),eL=-1.,eR=1.,sk=0,fw=.10,ls=.93,c1=-10,c2=-20,cl=-55,gf=.82,op=10)
@@ -36,7 +36,7 @@ def tear_act(p):
     if p<18.5: return wob(p,sag,.6),'carry','shock',W,.6
     if p<18.75: return reach,'hang','shock',W,.9
     if p<20.375:                                     # three pulls (18.75, 19.25, 19.75): each time he slips a little nearer to the light
-        n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+7*n,px=-209.+5*n,cl=drag['cl']-2.*n)
+        n=int((p-18.75)/.5+1e-6); u=(p-18.75)%.5; q=pose(drag,x=drag['x']+6*n,px=-209.+6*n,cl=drag['cl']+.6*n)
         if u<.12: q=pose(q,x=q['x']+8,lean=q['lean']-7,fR=(172,-74),hy=q['hy']-8,sk=q['sk']+12,crest=48)
         return wob(p,q,1.),'hang','shock',dict(W,eyes='wide' if n!=1 else 'tight'),1.2
     if p<20.5: return pose(reach,x=reach['x']+14,px=-199.,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
@@ -85,7 +85,7 @@ def play(S,t,q,y=114.,kind='carry',**kw):
         hold=('front',lambda f: Kg.held(S,t,f['R'],q['cl'],f=q.get('gf',.70),sc=.72,open_=q.get('op',20))); return Ac.actor(S,t,x,y,dict(q,gR=q['cl']),gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),**kw)
     pt=(q.get('px',-209.),y-6.); on={}
     hold=('front',lambda f: compassM(S,pt,q['cl'],.86,open_=19)); a=Wd.HA+math.radians(q['cl']); L=math.hypot(855,2523)*Wd.CS*.86; on=lambda k:(pt[0]-L*k*math.cos(a)-x,pt[1]+L*k*math.sin(a)-y)
-    return Ac.actor(S,t,x,y,dict(q,hL=on(.79),hR=on(.97),gL=10,gR=14,sR=(-150,-20)),flip=False,gripL=True,gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
+    return Ac.actor(S,t,x,y,dict(q,hL=on(.77),hR=on(1.0),gL=10,gR=14,sR=(-190,-40)),flip=False,gripL=True,gripR=True,front='L',hold=hold,capes=((q['c1'],1.,.94),(q['c2'],.76,.80)),**kw)
 def show(S,t,n,x,y,**kw):
     q=dict(globals()[n]); dx=x-q['x']; sw=dict(eyes='wide')
     if n in('proud','dip','up','stab','draw_','look','nope','push','swell','press'):

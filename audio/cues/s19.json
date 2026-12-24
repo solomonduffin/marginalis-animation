@@ -1,5 +1,5 @@
 [
-{"t":-0.5,"s":"sfx_fire_kindling","g":-20,"in":12,"len":13.67,"a":1.0,"r":0.06,"bus":"amb","rev":0.12,"sp":"room","env":[[0,-6],[6.0,-4],[8.0,2]],"note":"the candle; it was there all the time. Goes out at 19.12"},
+{"t":-0.5,"s":"sfx_fire_kindling","g":-20,"in":12,"len":14.67,"a":1.0,"r":0.06,"bus":"amb","rev":0.12,"sp":"room","env":[[0,-6],[6.0,-4],[8.0,2]],"note":"the candle; it was there all the time. Goes out at 19.12"},
 {"t":0,"s":"syn:air","g":-31,"k":{"d":18.0,"seed":19,"lp":420},"a":1.5,"r":1.4,"bus":"amb","note":"the room"},
 {"t":0,"s":"syn:ringtone","g":-21,"k":{"d":11,"f":1176,"beat":1.3},"a":0.8,"r":0.03,"len":3.9,"bus":"music","pan":0.25,"env":[[0,0],[3.5,0],[3.52,-4],[3.62,-4],[3.64,-9],[3.75,-9],[3.77,-15],[3.9,-15]],"note":"ONE PINHOLE, a very high thin tone. The snail squeezes it out in three steps"},
 {"t":0.2,"s":"syn:tune","g":-24,"k":{"notes":"B1","u":0.26,"o":0,"soft":0.6},"bus":"music","lp":2600,"pan":-0.5,"note":"a far fiddle on the page, very small"},
@@ -17,10 +17,13 @@
 {"t":3.5,"s":"syn:wet","g":-11,"k":{"p":0.45,"seed":1910},"pan":0.25,"key":"SQUEEZED SHUT"},
 {"t":3.63,"s":"syn:wet","g":-11,"k":{"p":0.39,"seed":1911},"pan":0.25},
 {"t":3.76,"s":"syn:wet","g":-11,"k":{"p":0.33,"seed":1912},"pan":0.25},
-{"t":4.0,"s":"syn:capbells","g":-14,"k":{"n":5,"spread":0.2,"seed":1950},"pan":0.1,"key":"he throws up his arm"},
-{"t":4.4,"s":"syn:breath","g":-24,"k":{"d":0.35,"seed":1951,"up":0},"pan":0.1,"note":"and settles"},
-{"t":4.95,"s":"hold","len":0.55,"max":-42,"note":"the hole is closed. Nothing whistles"},
-{"t":5.625,"s":"syn:blink","g":-20,"k":{"seed":1952},"pan":0.1,"note":"he looks at us, and blinks"},
+{"t":4.125,"s":"syn:step","g":-21,"k":{"seed":1957,"w":0.5},"pan":-0.35,"key":"one head turns to him","note":"the hare: a rustle of ears"},
+{"t":4.17,"s":"syn:flutter","g":-25,"k":{"d":0.14,"r0":14,"r1":10,"seed":1958,"size":0.6},"pan":-0.35},
+{"t":4.5,"s":"syn:capbells","g":-14,"k":{"n":4,"spread":0.3,"seed":1950},"pan":0.1,"key":"he lifts the brush in greeting"},
+{"t":4.52,"s":"syn:bell","g":-22,"pan":0.12,"rev":0.2,"sp":"room","note":"and the Marotte says it too, very small"},
+{"t":4.95,"s":"syn:breath","g":-26,"k":{"d":0.35,"seed":1951,"up":0},"pan":0.1,"note":"the arm sinks"},
+{"t":5.35,"s":"hold","len":0.35,"max":-40,"note":"the hole is closed. Nothing whistles"},
+{"t":5.75,"s":"syn:blink","g":-20,"k":{"seed":1952},"pan":0.1,"note":"he looks at us, and blinks"},
 {"t":6.1,"s":"syn:gust","g":-22,"k":{"d":1.0,"seed":1915,"lo":100,"hi":700},"note":"the room opens"},
 {"t":6.75,"s":"sfx_pages_turning","g":-7,"in":2.45,"hit":2.65,"len":0.95,"a":0.05,"r":0.3,"pan":[[0,-0.3],[0.9,0.4]],"rev":0.2,"sp":"room","key":"a leaf turns","at":6.75},
 {"t":7.05,"s":"sfx_creature_chatter","g":-21,"in":2.4,"len":0.45,"a":0.05,"r":0.2,"lp":2500,"pan":-0.3,"note":"somebody on that page"},
@@ -45,8 +48,8 @@
 {"t":11.92,"s":"syn:tock","g":-27,"k":{"p":2.5},"pan":0.45,"note":"the other"},
 {"t":11.96,"s":"syn:clasp","g":-9,"k":{"seed":1},"in":0.1,"pan":0.15,"rev":0.35,"sp":"room","key":"clasp"},
 {"t":12.1,"s":"syn:snail","g":-17,"k":{"d":0.32,"n":1,"seed":1954},"pan":0.45,"key":"a small step"},
-{"t":12.79,"s":"syn:breath","g":-20,"k":{"d":0.2,"seed":1955,"lo":900,"hi":4200},"pan":0.4,"note":"the snail draws breath"},
-{"t":13.04,"s":"syn:puff","g":-9,"rev":0.2,"sp":"room","key":"the candle goes out","note":"13.17 the candle goes out"},
-{"t":13.39,"s":"syn:breath","g":-30,"k":{"d":1.2,"seed":1956,"lo":1500,"hi":5000,"up":0},"pan":0.2,"note":"the wick"},
-{"t":15.2,"s":"syn:bell","g":-9.5,"rev":0.35,"sp":"room","key":"IN THE DARK, ONE SMALL BELL","note":"it rings out over two seconds of black"}
+{"t":13.79,"s":"syn:breath","g":-19,"k":{"d":0.2,"seed":1955,"lo":900,"hi":4200},"pan":0.4,"note":"the snail draws breath"},
+{"t":14.04,"s":"syn:puff","g":-9,"rev":0.2,"sp":"room","key":"the candle goes out","note":"a tenth of a second later the candle is out"},
+{"t":14.39,"s":"syn:breath","g":-30,"k":{"d":1.0,"seed":1956,"lo":1500,"hi":5000,"up":0},"pan":0.2,"note":"the wick"},
+{"t":15.4,"s":"syn:bell","g":-9.5,"rev":0.35,"sp":"room","key":"IN THE DARK, ONE SMALL BELL","note":"it rings out over two seconds of black"}
 ]

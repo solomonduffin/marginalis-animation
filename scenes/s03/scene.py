@@ -21,8 +21,8 @@ def at(px,py,z):
 def cam(t):      # arrives just before the last frame (10.458), so that the glint sits exactly where s04 begins
     t=min(t,10.44); return float(_cx(t)),float(_cy(t)),float(_cz(t))
 def gold(t): return keys(t,[(0,0),(4.80,0),(4.95,.10),(5.12,1.35),(5.5,.75),(6.3,1.),(8.2,1.),(9.4,1.1),(10.5,.95)])
-def dark(t):      # from 9.3 on evenly down to the lone glint (even to the eye: a straight line in screen brightness)
-    return keys(t,[(0,.55),(1.4,1.),(8.6,1.),(9.3,.95)])*(1-.739*min(1.,max(0.,(t-9.3)/1.14)))**2.2
+_dk=PCH([0,1.4,8.6,9.3,9.5,9.65,9.8,10.0,10.2,10.35,10.44],[.55,1.,1.,.95,.70,.60,.51,.385,.26,.155,.05])      # the end: from 9.3 on evenly down to the lone glint (measured: a straight line in screen brightness)
+def dark(t): return float(_dk(min(t,10.44)))
 MISTSH='''uniform float seed,amt,base,wid; uniform vec3 mc,gc; uniform vec2 gp; uniform float gg;
 vec4 image(vec2 p){ vec2 q=p*vec2(1.1,2.6)+vec2(seed*3.7+CAM.x*.0004,seed*1.9); float n=fbm(q+vec2(T*.03,0.)+.6*fbm(q*2.+seed)); float f=fbm(p*vec2(7.,19.)+seed); n=smoothstep(.22,.82,n*.8+f*.2);
  float g=exp(-pow((p.y-base)/wid,2.)); vec2 w=(p-gp)*vec2(.62,1.); float c=exp(-dot(w,w)*2.2); float a=amt*(.25+.95*n)*(g*.7+c*.75);
@@ -95,7 +95,7 @@ def film():
         elif n<BROW or n>=OVER:        # ...and goes anyway: big strides up the path
             k=[1,2,3,1][(n-GO)%4]; i=(n-GO+1)//4 if n<BROW else (n-OVER)//4; i=0 if n<GO+3 else 1 if n<BROW else i; s='LR'[i%2]; q=_step(s,k); q['torso']-=7; st=s if k==3 else ('R' if s=='L' else 'L'); f='delight'; cr=(-12,0,0,-1,1.08); m='shock'; mh=(-8 if n%2 else 8,-1.18); far=(92,100) if k==1 else (84,92); grip=('carry',40,380,-34); hd=4
         else:        # on the brow, black against the light, reaching for it
-            q=dict(legL=16,shinL=-10,legR=-16,shinR=-8,shoeL=0,shoeR=-10); q['torso']=-9; far=(100,106) if n%2 else (98,110); hd=7; f='delight'; cr=(-20,0,-4,-1,1.1); m='shock'; mh=(-6 if n%2 else 6,-1.18); grip=('carry',60,400,-20); st='L'
+            q=dict(legL=16,shinL=-10,legR=-16,shinR=-8,shoeL=0,shoeR=-10); q['torso']=-9; far=(66,78) if n%2 else (64,82); hd=7; f='delight'; cr=(-20,0,-4,-1,1.1); m='shock'; mh=(-6 if n%2 else 6,-1.18); grip=('carry',60,400,-20); st='L'
         q['head']=hd; q['crest']=cr; q['m_head']=(mh[0],0,0,mh[1],abs(mh[1])/STK); q['_far']=far; q['_grip']=grip; R.append((q,f,sw,m,st))
     return R
 def limbs(P,q,x0=0,xb=0,low=0,fl=1):
@@ -120,12 +120,12 @@ def lock(P,R):
         plant=x+ft[st][0]; ps=st; prev=(x,ft); out.append([x,-low,plant]); R[n]=(limbs(P,q,low=low*s),f,sw,m,st)
     return np.array(out)
 STAND=-318.   # where he stops
-HILL=[(-245,346,40),(-158,302,100),(-78,250,170),(-10,196,232),(48,146,288)]      # GO..BROW: his way up the path (true units)
+HILL=[(-252,347,38),(-180,306,96),(-116,256,166),(-62,202,230),(-18,150,288)]      # GO..BROW: his way up the path (true units)
 def way(n):
     '''where he is in the wood: true x, y, depth. Up the path, a moment on the brow, over it, and on before us between the trees until the light has him'''
     if n<GO: return None
     if n<OVER: return HILL[min(n-GO,len(HILL)-1)]
-    z=float(np.interp(n,[73,74,75,76,77,78,80,82,84],[520,900,1500,2300,3300,4400,6250,7500,8000])); return 48+990*(z-288)/7900,(300 if n==OVER else 388),z
+    z=float(np.interp(n,[73,74,75,76,77,78,80,82,84],[520,900,1500,2300,3300,4400,6250,7500,8000])); return -18+1056*(z-288)/7900,(300 if n==OVER else 388),z
 def newparts(S,P):
     '''a body that holds together (bake_r6.py): closed chest, near arm from the near shoulder, one fist at the end of one sleeve, far arm from behind the chest, shoes that stand on their soles. In memory only; the shared rig stays as it is'''
     U='../../s03/'; Q=P.parts; J=__import__('os').path.join
@@ -149,9 +149,10 @@ def draw(S,t):
     v=abs(cam(t+.02)[2]-cam(t-.02)[2])/.04
     K=1 if v<830 else 20
     if K==1: return paint(S,t)
+    sh_=.012*(.35+.65*smooth(prog(t,9.1,9.7)))      # while he is near in the picture the shutter is quicker, so that he stays a clear cut-out
     for i in range(K):
         n0=len(S._stack)
-        with S.group(keep=True) as G: paint(S,min(DUR,t+(i/K-.5+.5/K)*.012),t)
+        with S.group(keep=True) as G: paint(S,min(DUR,t+(i/K-.5+.5/K)*sh_),t)
         S.shader('uniform sampler2D tx; vec4 image(vec2 p){ return vec4(texture(tx,v).rgb,1.); }',dict(tx=G['tex']),opacity=1./(i+1))
         while len(S._stack)>n0: S._pool.append(S._stack.pop())      # hand the layers back at once, or twelve sub-frames would eat the memory
 def paint(S,t,T0=None):
@@ -200,10 +201,10 @@ def paint(S,t,T0=None):
     fool(S,t,n,g,dk,gx,gy,2990,5000)
     # ---- the middle wood
     row(3000,-150,((-300,'f_wallA',520,1),(470,'f_wallB',470,0)))
-    row(2850,215,((-760,'b_a',420,0),(-215,'b_c',290,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
+    row(2850,215,((-760,'b_a',420,0),(-215,'b_b',250,1),(-232,'f_low2',150,0),(-160,'f_low',120,1),(840,'b_b',430,0),(1180,'b_a',430,1)))
     row(2700,176,((-900,'t_ivy',1500,0),(-457,'t_dl',1600,1),(650,'t_pale',860,0),(1010,'t_ivy',1500,1)))
     row(2500,262,((-1050,'f_low',330,0),(-420,'f_low',300,1),(380,'f_low2',240,1),(980,'f_low',360,1)))
-    pc('p_stag_shut' if SHUT<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,290,2380,175,flip=True); pc('f_low2',560,274,2402,165,br=1.05); pc('f_low2',538,246,2400,158,flip=True,br=1.05); pc('f_low',-640,275,2380,250,flip=True)
+    pc('p_stag_shut' if SHUT<=n<AWAY or n in(12,45,71) else 'p_stag',548,249,2450,312,flip=True,br=1.25); pc('f_low',700,322,2380,190,flip=True); pc('f_low2',560,274,2402,165,br=1.05); pc('f_low2',538,246,2400,158,flip=True,br=1.05); pc('f_low',-640,275,2380,250,flip=True)
     ground(2330,156,560,[(-1250,0,20),(1350,2,10),(60,0,0)],.80)
     row(2300,-120,((-900,'f_wallC',760,1),(980,'f_wallC',760,0)))
     mist(5,.24,-.30,.22)
@@ -326,7 +327,7 @@ def fool(S,t,n,g,dk,gx,gy,lo=-1,hi=300):
     if W: r=F/(F+W[2]); x,yg,z=W[0]*r,W[1]*r,W[2]; ft_=x; dy*=r
     else: yg=YG; r=1.
     if not lo<=z<hi: return
-    y=yg+dy; h=H0*r; far=F+z-S.cam[2]; fd=1-smooth(prog(t,9.95,10.3))
+    y=yg+dy; h=H0*r; far=F+z-S.cam[2]; fd=1-smooth(prog(t,10.0,10.38))
     if far<130 or fd<=0: return
     tt=n/8+1e-4; lift=keys(t,[(0,1.),(4.85,1.),(5.08,.5),(5.4,.42)]); sh_=keys(t,[(4.8,1.),(5.1,0)])      # sub-frames of one picture share one pose. lift: how solid he is before the mist
     if z==0: snail(S,n,tt,g,dk,gx,gy)

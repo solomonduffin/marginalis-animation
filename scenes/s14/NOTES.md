@@ -17,7 +17,7 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - The pointing finger of the wide shots wears the same nail (`close.widenail`, laid over the Looker's finger, bone 20; `gods.py` is untouched), and after the cut it still has the two scratches.
 - **His arms** are the shared ones everywhere (real forearms, closed hand, the shared open hand). The scene has no private arm; the fist is found with `parts['handR']['at']`.
 - **The print** (after three strangers saw the film): paper grain as in the painted scenes, colours a little faded, contours thinner and dark brown, a rim of cut paper and a dropped shadow round clouds, heads and buildings (`cut`, `ink` in `ink3d.py`; `FADE`, `BROWN` in `scene.py`). All of it fades out with the colours before the last picture, so the join to scene 15 is as it was.
-- **The slow push** (`push_in`, `near` in `clock.py`): the view has drawn back by 2.6; from 2.3 to the cut the lens goes to his tower in one even speed. The tower doubles, comes nearer to the middle and stands before one calm red cloud; the gods grow slowly. The town and the left arm of the Looker are at rest before the giant wakes (6.5), so nothing else leads the eye away.
+- **The slow push** (`push_in`, `near` in `clock.py`): the view has drawn back by 2.6; from 2.3 to the cut the lens goes to his tower in one even speed. The tower doubles, comes nearer to the middle and stands before one calm red cloud, which comes into the picture together with it; the gods grow slowly. The town and the left arm of the Looker are at rest before the giant wakes (6.5), so nothing else leads the eye away.
 - His tower stands crooked (6.5 degrees) from the first moment. After the cut the finger travels in from the right, touches it, sets it straight with one long push, the giant puts its head on one side to see whether it hangs straight, and gives it one small tap.
 - The Fool's tower is 1.55 times as high as before in the wide views and stands before one calm cloud that is always there.
 - After the cut the giant straightens his tower and turns its head away from him: he has no answer to that.
@@ -52,11 +52,11 @@ Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.p
 - **14.5 CUT back to the wide view.** 14.5-15.05 the finger travels in from the right to the tower: stone sliding, slowing down.
 - **15.08 it touches the tower: a small tock. 15.08-15.68 the push**: a dry scrape of the paper tower. 15.0-15.6 the Fool's bells, frantic. 14.95-15.15 the giant's eyes open wide.
 - 15.7-16.1 the giant puts its head on one side and looks: silence.
-- **16.12 one small tap**: tock. His bells once. 16.4-17.9 the finger leaves and sinks out of sight.
+- **16.12 one small tap**: tock. His bells once. 16.6-17.0 the finger leaves quickly and sinks out of sight.
 - 16.4-16.8 a satisfied blink. 16.4-17.8 the head turns away from him (one slow stone hinge).
 - 16.5-18.7 it rises again, wind. 16.6-17.6 murmur of the crowd.
 - 16.625-17.75 the Marotte hops from right to left along the green strip, towards his tower: small bell and a tap of wood on the ground at 16.625, 17.125, 17.625.
-- 17.1-21.0 the pale sphere rises, 17.2-20.3 all colour turns blue: everything fades to one high, cold tone. It does not stop: at 21.0 it still rises, very slowly, through the cut.
+- 18.3-21.0 the pale sphere rises from below the picture, 17.2-20.3 all colour turns blue: everything fades to one high, cold tone. It does not stop: at 21.0 it still rises, very slowly, through the cut.
 
 ## For the neighbours
 - First picture (scene 13 ends into it): sun, centre (0,0), radius 300, as before. `out/handover/s14_first.png`.
@@ -80,4 +80,4 @@ MOVED: new, 12.5 the Compass snaps shut for the first time
 MOVED: 13.25 -> 13.625, it snaps shut the second time; 13.5 -> 13.75 he stumbles back; 13.625 -> 13.875 he crouches
 MOVED: 13.5 -> 13.86, the giant shuts its eyes; 13.8 -> 14.05 it sighs
 MOVED: 14.9 -> 15.08, the finger touches the tower and pushes until 15.68; new, 16.12 one small tap
-MOVED: 15.7 -> 16.4, the satisfied blink; 15.6 -> 16.4 the finger leaves
+MOVED: 15.7 -> 16.4, the satisfied blink; 15.6 -> 16.6 the finger leaves
