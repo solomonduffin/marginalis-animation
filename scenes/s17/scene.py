@@ -338,10 +338,10 @@ def draw(S,t):
             hw,hh=960/zm,540/zm; g0=np.stack(np.meshgrid(np.linspace(cx-hw,cx+hw,97),np.linspace(cy-hh,cy+hh,73)),-1); uv=np.stack(np.meshgrid(np.linspace(0,1,97),np.linspace(1,0,73)),-1)
             with S.group(keep=True) as V: S.mesh(U['tex'],bend(g0,cu),uv=uv)
             U=V
-        W=S.W; full=ramp(t,24.95,25.7); pk=dict(soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),**mood(t)); W.plate=S.gap if full<1 else S.full; W.page(t,U,**pk)
+        W=S.W; full=ramp(t,24.95,25.7); pk=dict(soft=17.-7.*kn,soff=(13.+3.*kn,9.+5.*kn),**mood(t)); W.plate=S.gap; W.page(t,U,**pk)
         if 0<full<1:
-            W.plate=S.full
+            W.plate=S.gap
             with S.group(opacity=full): W.page(t,U,**pk)
-        W.plate=S.full; others(S,t,p); mt=ramp(t,TOUCH,24.); tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night']))*(1-.10*(ramp(t,12.7,14.4)-ramp(t,15.2,17.5))) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))); S.layer(U,tint=tint)
+        W.plate=S.gap; others(S,t,p); mt=ramp(t,TOUCH,24.); tint=tuple(lerp(a,b,mt)*(1-.05*(1-mood(t)['night']))*(1-.10*(ramp(t,12.7,14.4)-ramp(t,15.2,17.5))) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))); S.layer(U,tint=tint)
         silk(S,t,p,o,m); fists(S,t,p,o,kw,tint)
     S.W.fibres(t,wind=.75+.25*wind(t),op=ramp(zm,.55,1.1) if t>3.7 else ramp(zm,.28,.85)); S.W.dust(t,ramp(t,2.8,4.2))

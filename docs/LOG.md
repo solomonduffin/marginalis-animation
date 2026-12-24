@@ -195,3 +195,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:20** s07 final 06:19 watched: letting go and fall read. Finished.
 
 **06:20** s11 final 06:20 watched: he pulls the sun down himself. Superb, finished.
+
+**06:23** 06:22 whole-film watch by three fresh critics (docs/watch_0622.md): story retold correctly without help, all 18 joins work, nothing breaks the film. Last touches: s16 (me: decision +1 s), s02 poet in blue, s18 brush frees the poet, s09 torn page +0.5 s, s11 veil, s08 elbow, s06 arm. Picture lock now 06:55.
+
+**06:26** 06:27 s05 final approved (arm joint right, the Marotte's worry reads). s16: the decision now lasts 0.75 s longer with a second look at the Marotte; s17 keeps the page without the wire to its end. Both finals rendering.

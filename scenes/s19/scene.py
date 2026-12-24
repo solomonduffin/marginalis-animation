@@ -77,7 +77,7 @@ def draw(S,t):
     fl=PT.flick(t*1.0) if hold>0 else 1.; P['flame']*=1+(fl-1)*hold; B=S.book
     after=1-.62*sm(pr(t,OUT+.25,OUT+.75))-.38*sm(pr(t,OUT+.55,OUT+1.15)); last=1-sm(pr(t,15.0,15.62))
     S.camera(); B.draw(o,P,f=f,page=pg,mini=False,ex=(EX+(1.35-EX)*sm(pr(o,PT.T3,14.)))*(1+.55*(fl-1)*hold),flat=.10*(1-sm(pr(o,11,12.5))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,grp=1.,dust=1.,side=1.,
-        spot=(sx,sy,.40*px/1000*1.0,last*sm(pr(t,OUT-.1,OUT+.1))),pool=(sx,sy,.62*px/1080,late*(.75+1.5*gone)),poolc=(1.,.72-.10*gone,.42-.14*gone),
+        spot=(sx,sy,.40*px/1000*1.0,last*sm(pr(t,OUT-.1,OUT+.1))),pool=(sx,sy,.62*px/1080,late*(.40+1.5*gone)),poolc=(1.,.72-.10*gone,.42-.14*gone),
         sway=(0.,0.) if new else (.010*hold*(PT.nz(t*1.6,31)+.5*PT.nz(t*4.3,32)),.006*hold*PT.nz(t*2.2,33)),nod=(0.,0.,.1,0.) if new else (sx+NOD[0]*px/1920,sy+NOD[1]*px/1080,.17*px/1080,.0024*hold*math.sin((t-EYES)*4.2)),emb=1-sm(pr(t,14.70,15.20)))
     if hold>0 and not new:          # the flame stands in its two black eyes
         sw=.0024*1920*.78*hold*math.sin((t-EYES)*4.2); tw=hold*(.80+.20*fl); S.points([(692-960+sw+2.5,758-540-3),(692-960+sw+2.5,789-540-3)],[7.,7.],[(1.7,1.25,.75,.95*tw)]*2,blend='add'); S.points([(692-960+sw,758-540),(692-960+sw,789-540)],[26.,26.],[(1.,.55,.20,.16*tw)]*2,blend='add')

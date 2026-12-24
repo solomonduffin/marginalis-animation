@@ -34,11 +34,11 @@ def digger():
         def draw(c): eye(c,404,424,100,104,px,py,-.3,br,.21); eye(c,497,424,52,84,px*.5,py,-.3,[v*.6 for v in br],.21)
         save(d+f'head7_{k_}.png',lay(o,sk(w,h,draw))); r['parts']['head']['faces'][k_]=f'head7_{k_}.png'
     json.dump(r,open(d+'rig.json','w'))
-def poet():
+def poet(d='assets/cut/s02/cast4/poet/',rimc=(46,28,30),crease=(66,34,34)):
     """the poet hides behind his book: a raised sleeve of his own cloth with his own hand, and the outside of the open book (two boards, a spine, gold lines, no writing)"""
     import sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H]
     import numpy as np,skia,cv2; from bake_r3 import sk,st,fl,lay; from bakelib import src,save
-    d='assets/cut/s02/cast4/poet/'; T=src(d+'torso.png'); f=src(d+'foreR.png'); W,Hh=460,740; X0,Y0=430,0      # canvas pixel (0,0) = torso pixel (X0,Y0-160)
+    T=src(d+'torso.png'); f=src(d+'foreR.png'); W,Hh=460,740; X0,Y0=430,0      # canvas pixel (0,0) = torso pixel (X0,Y0-160)
     Y,X=np.mgrid[0:Hh,0:W].astype(np.float32); C=lambda x,y:np.array([x-150-X0,y-350+160.],np.float32)      # from the sheet I drew it on
     S,E,Wr=C(742,628),C(862,770),C(800,560); fold=np.clip(T[320:640,150:262,:3],0,255); fold=np.concatenate([fold,fold[:,::-1]],1)
     def cap(a,b,ra,rb):
@@ -46,11 +46,11 @@ def poet():
     F=np.zeros((Hh,W,4),np.float32)
     for a,b,ra,rb in((S,E,78,74),(E,Wr,72,50)):
         g,v,t=cap(a,b,ra,rb); m=np.clip(g+.5,0,1); mx=(np.clip((v+1)*110+5*np.sin(t*.03),0,222)).astype(np.float32); my=np.abs(np.mod(t*1.0+200,636)-318).astype(np.float32); c=cv2.remap(fold.astype(np.float32),mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); c=c*(1.04-.30*np.clip(v,-1,1)[...,None]**1)*(1-.25*np.abs(v[...,None])**4)
-        e=np.clip((7-g)/3.,0,1)[...,None]*.8; c=c*(1-e)+np.array([46,28,30])*e; F=lay(F,np.dstack([c,m*255]))
+        e=np.clip((7-g)/3.,0,1)[...,None]*.8; c=c*(1-e)+np.array(rimc)*e; F=lay(F,np.dstack([c,m*255]))
     def cuff(c):
         e=(Wr-E)/np.hypot(*(Wr-E)); n=np.array([-e[1],e[0]]); 
         for k,(w,col) in enumerate(((22,(40,44,60)),(15,(222,218,214)))): q=skia.Path(); a=Wr-n*46; b=Wr+n*46; m=Wr+e*16; q.moveTo(*map(float,a)); q.quadTo(*map(float,m),*map(float,b)); c.drawPath(q,st(w,col))
-        for u in(0,1,2): a=E+np.array([-52+9*u,-34-20*u]); b=a+np.array([46.-6*u,30.-4*u]); q=skia.Path(); q.moveTo(*map(float,a)); q.quadTo(float(a[0]+26),float(a[1]+4),*map(float,b)); c.drawPath(q,st(3.4,(66,34,34)))      # the creases in the crook of the elbow
+        for u in(0,1,2): a=E+np.array([-52+9*u,-34-20*u]); b=a+np.array([46.-6*u,30.-4*u]); q=skia.Path(); q.moveTo(*map(float,a)); q.quadTo(float(a[0]+26),float(a[1]+4),*map(float,b)); c.drawPath(q,st(3.4,crease))      # the creases in the crook of the elbow
     F=lay(F,sk(W,Hh,cuff))
     m=np.zeros(f.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32([[40,66],[56,44],[92,38],[128,40],[148,58],[142,92],[120,118],[84,124],[56,112],[42,92]])],255); m=cv2.GaussianBlur(m,(0,0),1.); h=f.copy(); h[...,3]*=m/255.; pm=h.copy(); pm[...,:3]*=pm[...,3:]/255; k=1.12; an=np.radians(38); wr=np.array([134.,98.]); to=Wr+(Wr-E)/np.hypot(*(Wr-E))*10; c_,s_=np.cos(an)*k,np.sin(an)*k; M=np.array([[c_,-s_,to[0]-(c_*wr[0]-s_*wr[1])],[s_,c_,to[1]-(s_*wr[0]+c_*wr[1])]]); Q=cv2.warpAffine(pm,M,(W,Hh),flags=cv2.INTER_CUBIC); Q=np.clip(Q,0,255); Q[...,:3]=np.where(Q[...,3:]>1,Q[...,:3]*255/np.maximum(Q[...,3:],1),0)
     F=lay(F,Q); g=cv2.GaussianBlur(cv2.dilate(F[...,3],np.ones((5,5),np.uint8)),(0,0),1.); F=lay(np.dstack([np.full(F.shape[:2],150.),np.full(F.shape[:2],126.),np.full(F.shape[:2],92.),g]).astype(np.float32),F); save(d+'armUp.png',F)

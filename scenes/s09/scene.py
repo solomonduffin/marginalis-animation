@@ -137,8 +137,8 @@ def tear_state(t):          # first the peel, then the flames, then the leaves; 
     j=np.arange(Te.NJ); st0=TT+np.array([.50,.34,.10,-.17,-.11,.14,.38,.56]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
     return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.4,TT+4.)),amb=.86-.44*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.44*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.28,22.80)),pow=keys(t,[(TT,.80),(18.8,.80),(19.7,1.04),(22.2,1.0),(22.7,1.35)]),rr=keys(t,[(TT,470.),(20.4,540.),(22.15,600.),(22.8,2600.,ease_in)]),halo=keys(t,[(TT,0.),(18.2,0.),(19.0,.45),(20.6,.62),(21.4,.90)]))
 from scipy.interpolate import PchipInterpolator as _P
-_Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,18.72,19.10,19.45,20.30,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.49,.90,1.27,1.38,1.32,1.42,1.56,2.7]))
-def zoom3(t): return math.exp(float(_Z(t)))          # near him while he shields his face; back with the running rips until the whole page is seen; then in again, to him, who is being dragged
+_Z=_P([TT-.1,TT,17.25,17.80,18.10,18.52,19.24,19.62,19.97,20.55,21.20,22.20,22.45,22.95],np.log([1.40,1.41,1.50,1.42,1.02,.49,.487,.90,1.27,1.37,1.32,1.42,1.56,2.7]))
+def zoom3(t): return math.exp(float(_Z(t)))          # near him while he shields his face; back with the running rips until the whole page is seen, and it stays whole for 0.7 s while the hole opens and the flaps curl (18.5-19.24); then in again, to him, who is being dragged
 def shot3(S,t):
     st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
     if not hasattr(S,'loose'):
@@ -147,7 +147,7 @@ def shot3(S,t):
         S.loose=loose.Loose(V,C,1000.,TT+1.35)
     tl=TT+1.35+(t-18.72)*1.92; st['hsc']=1+.24*smooth(prog(t,20.0,21.2)); st['H']=st['H']*st['hsc']; still,fl,u=S.loose.split(tl)          # the border is gone when the hole stands open
     # the painted page as one texture
-    z=zoom3(t); u_=prog(math.log(z/WIDE),0,1.11); cy=80-152*u_; cx=u_*float(np.interp(smooth(prog(t,18.5,19.4))-smooth(prog(t,20.3,21.3)),[0,1],[-56,-4])); vk=max(Te.VK,.92*z) if t<18.45 else Te.VK; o_=prog(vk,Te.VK,.95); st['pv']=(cx*o_,(cy-80)*o_,vk)          # near him the page is painted as large as it is seen
+    z=zoom3(t); u_=prog(math.log(z/WIDE),0,1.11); cy=80-152*u_; cx=u_*float(np.interp(smooth(prog(t,19.0,19.9))-smooth(prog(t,20.3,21.3)),[0,1],[-56,-4])); vk=max(Te.VK,.92*z) if t<18.45 else Te.VK; o_=prog(vk,Te.VK,.95); st['pv']=(cx*o_,(cy-80)*o_,vk)          # near him the page is painted as large as it is seen
     S.camera(cx*o_,80+(cy-80)*o_,0,vk); S.sun=(.5,.5)
     with S.group(keep=True) as pg:
         page(S,'bare',0,0,1.,paper=None); still.S=S; still.draw(1.,0,0,1.)
@@ -169,9 +169,9 @@ def shot3(S,t):
     q,kind,fa,sw,wi=acts.tear_act(p); x=q['x']; g_=1-.5*smooth(prog(t,19.,20.6)); Wd.contact(S,x+10,113,210,30,.42*g_)
     for f_ in 'LR':
         if q['f'+f_][1]>-12: Wd.contact(S,x+q['f'+f_][0],115+min(q['f'+f_][1],3),50,11,.62*g_)
-    if 18.75<=p<20.3 and (p-18.75)%.5<.3:             # his heel scrapes over the floor
+    if 19.125<=p<20.675 and (p-19.125)%.5<.3:             # his heel scrapes over the floor
         g=np.random.default_rng(int(p*8)).random((22,4)); S.points(np.stack([x+q['fL'][0]-10-90*g[:,0],118-26*g[:,1]**2],1),3+6*g[:,2],(.80,.66,.55,.7))
-    lt=1.; up=smooth(prog(t,18.7,19.8)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=(1-.10*k)*(1-.50*lb)
+    lt=1.; up=smooth(prog(t,19.05,20.15)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=(1-.10*k)*(1-.50*lb)
     acts.play(S,t,q,114.,kind,face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+1.1*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
     with S.group(keep=True) as gt: Wd.tower(S,12.7,0,d,'front')
     St.front(S,gt,cam,max(.92*k,.80*lb))

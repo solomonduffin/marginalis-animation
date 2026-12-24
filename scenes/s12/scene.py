@@ -194,7 +194,7 @@ BACKSTEP=[(21.75,dict(root=(4,-3,-3,.99,1.02),torso=6,head=(-6,0,4),armL=52,fore
  (22.125,dict(root=(-13,-43,26),torso=-6,head=(-20,0,10),armL=118,foreLo=30,armR=-104,foreR=-20,h_compass=40,crest=-26,legL=-40,shinL=-16,legR=10,shinR=-2)),                 # the heel is over the edge
  (22.25,dict(root=(-34,-50,25),torso=-12,head=(-10,0,6),armL=150,foreLo=16,armR=-140,foreR=-10,h_compass=30,crest=-34,legL=-62,shinL=-10,legR=-8,shinR=26)),                # he goes
  (22.375,dict(root=(-31,-50,25),torso=-15,head=(-15,0,8),armL=166,foreLo=14,armR=-106,foreR=-12,h_compass=44,crest=-14,legL=-70,shinL=-2,legR=-10,shinR=28)),                 # the tipping point: his arms go round once more
- (22.5,dict(root=(-37,-51,26),torso=-9,head=(-6,0,5),armL=172,foreLo=26,armR=-132,foreR=-2,h_compass=20,crest=-42,legL=-66,shinL=-22,legR=-5,shinR=22))]                        # no use
+ (22.5,dict(root=(-37,-51,26),torso=-9,head=(-6,0,5),armL=152,foreLo=18,armR=-132,foreR=-2,h_compass=20,crest=-42,legL=-66,shinL=-22,legR=-5,shinR=22))]                        # no use
 def behind(S,p):
     """pose, puppet, face, swap of the Fool who has turned to it. He is mirrored, so positive degrees go to the left"""
     back=dict(crown=(0,0,70,1.,1.08),crest=(10,0,50))

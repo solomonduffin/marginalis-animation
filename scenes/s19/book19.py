@@ -1,8 +1,8 @@
 """scene 19's own copy of scenes/s01/book2d.py (24 December, last round). New: pool (a warm light on one place: the snail), sway (the flame moves while the 3D frame is held), nod (the horns move a little in the same time), knee (nothing on the leather burns out)."""
 import os,math,sys
-import numpy as np, moderngl
+import numpy as np, moderngl, cv2
 sys.path.insert(1,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'s01'))
-import path as PT
+import path as PT, slime
 from kit import *
 SRC='''
 uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP; uniform vec3 win; uniform float scr; uniform float grp; uniform vec4 spot; uniform vec4 pool; uniform vec3 poolc; uniform vec2 sway; uniform vec4 nod; uniform float emb;
@@ -31,10 +31,10 @@ class Book:
     def raw(b,f):
         """rgb and page of 3D frame f (whole number). From 1000 on: a frame of the film; where only a part of it was rendered (box), or where the new set takes over (10.9 to 12.4 s), it is laid over the older frame with the same camera (b.old)"""
         if f>=1000:
-            z=np.load(f'{b.film}/{f:05d}.npz'); part='box' in z.files; n=f-1000
-            if not part and n>=298: return z['rgb'],z['page']
-            o,pg=b.raw(b.old(n)); k=0. if part else float(np.clip((n-262)/36,0,1)); k=k*k*(3-2*k); x0,x1,y0,y1=z['box'] if part else (0.,.60,.50,1.); h,w=o.shape[:2]; X=np.arange(w)/w; Y=np.arange(h)/h; fe=.035
-            m=(np.clip((x1-X)/fe,0,1)[None]*np.clip((Y-y0)/(fe*1.6),0,1)[:,None]).astype(np.float32); m=m*m*(3-2*m)*min(1.,(n-202)/7.); m=(m+(1-m)*k)[...,None]; return (o.astype(np.float32)*(1-m)+z['rgb'].astype(np.float32)*m).astype(np.float16),(z['page'] if not part else pg)
+            z=np.load(f'{b.film}/{f:05d}.npz'); part='box' in z.files; n=f-1000; new=slime.apply(z['rgb'].astype(np.float32),n)
+            if not part and n>=298: return new.astype(np.float16),z['page']
+            o,pg=b.raw(b.old(n)); k=0. if part else float(np.clip((n-262)/36,0,1)); k=k*k*(3-2*k); x0,x1,y0,y1=z['box'] if part else (0.,.60,.50,1.); h,w=new.shape[:2]; o=o.astype(np.float32); o=o if o.shape[:2]==(h,w) else np.maximum(cv2.resize(o,(w,h),interpolation=cv2.INTER_LINEAR),0); X=np.arange(w)/w; Y=np.arange(h)/h; fe=.035
+            m=(np.clip((x1-X)/fe,0,1)[None]*np.clip((Y-y0)/(fe*1.6),0,1)[:,None]).astype(np.float32); m=m*m*(3-2*m)*min(1.,(n-202)/7.); m=(m+(1-m)*k)[...,None]; return (o*(1-m)+new*m).astype(np.float16),(z['page'] if not part else pg)
         for d in b.dirs:
             for g in((f,) if 'rough' not in d else (f,f-1,f+1)):
                 p=f'{d}/{g:05d}.npz'
@@ -50,7 +50,7 @@ class Book:
         if w<.03: a,g=b.raw(n)
         else: (a,g),(a2,g2)=b.raw(n),b.raw(n+1); a=(a.astype(np.float32)*(1-w)+a2.astype(np.float32)*w).astype(np.float16); g=np.round(g.astype(np.float32)*(1-w)+g2.astype(np.float32)*w).astype(np.uint16)
         z=dict(rgb=a,page=g)
-        c=b.S._gl; a=z['rgb']; g=z['page']; h,w=a.shape[:2]; t1=c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2); t2=c.texture((w,h),3,g.tobytes(),dtype='nu2',alignment=2)
+        c=b.S._gl; a=z['rgb']; g=z['page']; h,w=a.shape[:2]; t1=c.texture((w,h),3,a.tobytes(),dtype='f2',alignment=2); t2=c.texture((g.shape[1],g.shape[0]),3,g.tobytes(),dtype='nu2',alignment=2)
         for t in(t1,t2): t.repeat_x=t.repeat_y=False
         for k in list(b.cache): 
             for t in b.cache.pop(k): t.release()

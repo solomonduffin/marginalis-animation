@@ -139,7 +139,7 @@ def spark(cv,p,t,r=20.,seed=0):
     """where the point cuts: short burin strokes, no glow"""
     n=int(t*12); 
     for i in range(9):
-        a=2*math.pi*(i+rnd(seed,n,i)*.7)/9; r0=r*.30; r1=r*(.55+.6*rnd(seed,n,i,'b')); cv.drawLine(float(p[0]+r0*math.cos(a)),float(p[1]+r0*math.sin(a)),float(p[0]+r1*math.cos(a)),float(p[1]+r1*math.sin(a)),skia.Paint(AntiAlias=True,StrokeWidth=1.7,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(1.,.78,.36,.95)))
+        a=2*math.pi*(i+rnd(seed,n,i)*.7)/9; r0=r*.30; r1=r*(.55+.6*rnd(seed,n,i,'b')); cv.drawLine(float(p[0]+r0*math.cos(a)),float(p[1]+r0*math.sin(a)),float(p[0]+r1*math.cos(a)),float(p[1]+r1*math.sin(a)),skia.Paint(AntiAlias=True,StrokeWidth=1.2,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(.98,.72,.30,.95)))
 def ring(S,t):
     """the second line of his Compass: he only wanted to hold on. From the point down to the cut, then both ways round, over the folds"""
     if not act.RING-.02<=t<act.TEAR: return
@@ -153,8 +153,8 @@ def ring(S,t):
                 while m<i2 and fr[m]: m+=1
                 if m-k>3: leaf(cv,P[k:m],np.full(m-k,5.2),11,1.,q)
                 k=m+1
-            if q<1: spark(cv,P[i1],t,12,1); spark(cv,P[i2-1],t,12,2)
-        else: spark(cv,tip+(P[i0]-tip)*g,t,17,3)
+            if q<1: spark(cv,P[i1],t,9,1); spark(cv,P[i2-1],t,9,2)
+        else: spark(cv,tip+(P[i0]-tip)*g,t,12,3)
     S.draw2d(f,key=None,screen=True,emit=.10)
 def chips(S,t):
     """the tear throws a few crumbs of paper"""
@@ -208,7 +208,7 @@ def draw(S,t):
     else: paint(S,t)
     S.post.update(sharpen=.10+.5*max(z-1.2,0))
 def paint(S,t):
-    n=min(int(round(t*24)),431); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im)); tb=geo.told(t)
+    n=min(int(round(t*24)),431); n=min(n,359) if t<act.TEAR else max(n,360); im=Image.open(frame(S,n)).convert('RGBA'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); a=np.ascontiguousarray(np.asarray(im)); tb=geo.told(t)
     if S.ft is None: S.ft=S.tex(a,key='s15frame')
     else: S.ft.write(a.tobytes()); S.ft.build_mipmaps()
     S.camera(); S.sprite(S.ft,0,0,w=1920,screen=True); CF=geo.camF(min(t,1.99)); m=geo.pxc(geo.MOON,CF); mp=(float(m[0]),float(m[1]),float(geo.viewc(CF)[4]*geo.MR/np.linalg.norm(geo.MOON-CF[0])))

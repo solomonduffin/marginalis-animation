@@ -41,15 +41,16 @@ LIT=[(0,0),(.5,.2),(1.6,1),(11.9,1),(12.2,.88),(13.25,.92),(13.251,.8),(14.0,.7)
 def FX(t,near=1.,**k):
     """near 0..1: how black it goes when the sun stands behind it"""
     d=dusk(t); return dict(flat=d*(.55+.40*near),flatcol=(.24-.17*near,.065-.035*near,.10-.045*near),**k)
-SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d; uniform vec2 c2; uniform float r2; uniform float w2;
-vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float n=.10*(fbm(p*2.2)-.5); float a=smoothstep(r*1.35,r*.45,length(q)+n); a=max(a,w2*smoothstep(r2*1.35,r2*.45,length(p-c2)+n)); vec3 lo=mix(vec3(1),vec3(.50,.53,.70),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
+SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d; uniform vec2 c2; uniform float r2; uniform float w2; uniform float e;
+vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float n=.10*(fbm(p*2.2)-.5); float a=smoothstep(r*1.35,r*.45,length(q)+n); a=max(a,w2*smoothstep(r2*1.35,r2*.45,length(p-c2)+n)); vec3 lo=mix(vec3(1),mix(vec3(.50,.53,.70),vec3(.86,.78,.68),e),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
 GLOW='''uniform vec2 c; uniform float r; uniform float k;
 vec4 image(vec2 p){ float d=length(p-c)/r; float g=exp(-pow(max(d-.82,0.)*1.05,1.)*1.5); vec3 col=mix(vec3(.62,.05,.03),vec3(1.0,.42,.12),exp(-max(d-1.,0.)*2.2)); return vec4(col*g*k,0.); }'''
+def warm(R): return smoother(clamp((R-3.9)/.75))*(1-smoother(clamp((R-6.95)/.65)))+smoother(clamp((R-10.95)/.5)) if R<CUT0 else 0.      # 1 in the two wide shots of the town: the edge is then a light warm brown, not the strong blue grey; it changes only while the camera moves
 def spot(S,t):
     x,y,r=keys(t,FOC); px,py=S.project(x,y,150); qx,qy=S.project(FX_,FY_-70,3000); r2=250*ramp(t,12.75,13.05)*(1-ramp(t,14.1,14.6))+.01; k=keys(t,LIT)*(.70+.30*ramp(t,4.4,5.) if t<8 else 1.); w2=1.; R=S.R_
     if 10.9<R<CUT0:      # the light leaves the painter and finds him; a second, weaker one finds the Marotte, everything else falls into shadow
         u=smoother(clamp((R-11.)/.7)); ax,ay,ak=kingat(R); ax,ay=S.project(ax-10,ay-150*ak/.38,3000); px,py=lerp(px,ax,u),lerp(py,ay,u); r=lerp(r,330,u); qx,qy=S.project(66,190,-10); r2=190*ramp(R,11.5,11.9)+.01; w2=.8
-    S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,c2=(qx/540,-qy/540),r2=r2*S.cam[3]/540,w2=w2,k=k,d=dusk(t)),blend='mul')
+    S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,c2=(qx/540,-qy/540),r2=r2*S.cam[3]/540,w2=w2,k=k,d=dusk(t),e=warm(R)),blend='mul')
 def contact(S,x,y,w,h=20,k=.42,z=0):
     d=dusk(S.T_)
     if d>.02: n=9; u=np.arange(n)/n; S.points(np.stack([x+x*.16*u,y+130*u],1),np.stack([w*(.85+.5*u),60+0*u],1),np.stack([.06+0*u,.02+0*u,.04+0*u,.34*d*(1-u)],1),z=z)
@@ -554,7 +555,7 @@ def shell(S,R):
 def draw(S,t):
     S.R_=R=t; _RR[0]=R
     if CUT0<=R<CUT1: insert(S,R); return
-    t=TT(R); S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(R,.05,1.2); d=dusk(t); S.post.update(vig=.34*v,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+    t=TT(R); S.T_=t; x,y,zm=cam(t); S.camera(x,y,0,zm); v=ramp(R,.05,1.2); d=dusk(t); e=warm(R); S.post.update(vig=lerp(.34,.15,e)*v,vcol=(lerp(.34,.46,e),lerp(.26,.32,e),lerp(.34,.20,e)),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     _PN[:]=[t,_step(TT(_step(R)))] if R>=CUT1 else [None,None]
     back(S,t); birds(S,t); middle(S,t); crowd(S,t); portraits(S,t); castle(S,t); town(S,t); eyes(S,t); ground(S,t); statue(S,t); missiles(S,t); sitting(S,t); hunt(S,t); horn(S,t); redhat(S,t); horn(S,t,True); near(S,t); marotte(S,t)
     spot(S,t); shell(S,R)

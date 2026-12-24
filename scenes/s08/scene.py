@@ -286,10 +286,11 @@ def hall(S,t,p,dk):
         S.mesh(S.sq,np.array([[[MX-150,MY+170],[MX-60,MY+170]],[[MX+60,MY-220],[MX+120,MY-220]]]),tint=(.8,.75,.7),opacity=.05*dk)
     S.layer(r,mask=m['tex']); S.sprite(S.frame,MX,MY,h=MH,shadow=.6,shadow_off=(8,12),shadow_blur=18,tint=g(.66),glint=.10*dk); S.sprite(S.crownt,MX,MY-MH/2+12,w=84,anchor=(.5,1),tint=g(.62),shadow=.5)
     # at the window, and from there to the mirror, always ahead of us; the hem of his robe stays on the floor
-    u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))]); x,y,h,z=[a+(b-a)*u for a,b in((-86,-150),(806,302),(890,500),(-868,0))]; w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
+    edge=11.0<=t<11.0+1/30; u=keys(p,[(11.0,0),(11.625,1,lambda v:ease_out(v,2.0))])+(.2 if 11.0<=p<11.125 and not edge else 0); x,y,h,z=[a+(b-a)*u for a,b in((-56,-150),(806,302),(890,500),(-868,0))];      # edge: the paper on its edge, one frame only
+    w_=1 if int(p*8)%2 else -1; q=dict(q); bob=0.
     if 11.125<=p<11.625: q['torso']=q['torso']+1.6*w_; q['head']=q['head']-2*w_; bob=5.*(w_>0)
     if p>=11.375: dot(S,x+4,y+2,250,46,(.012,.004,.006),1.,z=z); dot(S,x-30,y+8,360,60,(.012,.004,.006),.8,z=z)
-    if 11.0<=p<11.125: q['root']=(0,0,0,.40,1)
+    if edge: q['root']=(0,0,0,.40,1)
     M=S.king.draw(x,y-bob,h,t=t,pose=q,face=fc,swap=sw,flip=p>=11.0,show=SHOW,sleeves='front',jitter=.5,z=z,shadow=.5,tint=(1.02,.97,.90),rim=.2)      # his cuff is the painter's own now (bake_hold.py)
 SHOW=('robe','crown','compass','openL')
 # ------------------------------------------------ the mirror, close: his head on the left, the other one on the right

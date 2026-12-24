@@ -62,3 +62,6 @@ FROM THE DIRECTOR, 06:00.
 
 FROM THE DIRECTOR, 06:04: the last word on the Compass and the ring.
 The blind comparison was right that the version without the bar did not close the ring, and right that the old one reads as a letter A. Now: hinge down, points up, exactly as it left his hand; its curved bar is the missing piece of the ring (LIE=180, BIG=2.3, UP=-.039). The final is rendering (logs/s16_final_crown.log), a copy goes to out/versions/s16_crown/. THIS VERSION STAYS: nobody restores an older one, whatever a comparison says.
+
+FROM THE DIRECTOR, 06:26: the decision has its time now (whole-film critics: "over in under a second").
+Holds the Compass to the heart 22.375, eyes open and one more look at the Marotte 22.875-23.25, eyes closed, hand opens 23.5, held out 23.75, leaves the hand 24.25; the Marotte stays in the eye until 24.35-24.85. The outline in the eye comes earlier (20.45) and hinge down. The eye's rendered frames run on tl.PLK (LEAVEP = as rendered). Final rendering by me; nobody else changes this scene.

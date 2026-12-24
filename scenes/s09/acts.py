@@ -31,12 +31,13 @@ press=pose(proud,x=-106,hx=4,hy=44,lean=20,head=26,crest=24,fL=(44,2),fR=(-58,4)
 push=pose(proud,x=-84,hx=-6,hy=2,lean=-10,head=-12,crest=-12,fL=(34,2),fR=(-42,4),hR=(-128,-262),sk=-18,fw=.18,c1=-66,c2=-92)
 swell=pose(push,x=-80,hx=-4,hy=-3,lean=-17,head=-24,crest=-20,fL=(28,2),fR=(-34,4),hR=(-126,-284),sk=-22,c1=-80,c2=-104)
 def tear_act(p):
-    """17.0 bent over the hole, 17.375 thrown back, the arm between face and light; 18.75 the light has his cape, he hangs on; 20.375 it lets go; 21.25 he stands and stares. Returns pose, kind, face, swap, wind"""
+    """17.0 bent over the hole, 17.375 thrown back, the arm between face and light; 19.125 the light has his cape, he hangs on; 20.75 it lets go; 21.25 he stands and stares. Returns pose, kind, face, swap, wind"""
     W=dict(eyes='wide',brows='wild',mouth='o')          # the gold goes out of his eyes: they are his own again
     if p<17.125: return blown,'carry','shock',W,1.
     if p<17.375: return wob(p,shield,1.3),'carry','shock',W,1.
     if p<17.5: return pose(blown,x=-142),'carry','shock',W,1.          # the second blow: the rips are over the parapet
-    if p<18.25: return wob(p,pose(shield,x=-146),1.),'carry','shock',W,1.
+    if p<18.625: return wob(p,pose(shield,x=-146),1.),'carry','shock',W,1.          # he shields himself while the whole page is seen
+    if p<21.25: p=p-.375                             # turning, hanging on and landing come 0.375 later than the numbers below say
     if p<18.375: return wob(p,sag,.6),'carry','shock',W,.6
     if p<18.5: return pose(turn,px=-168.,py=-64.),'hang','shock',W,.7
     if p<18.75: return reach,'hang','shock',W,.9
@@ -47,10 +48,8 @@ def tear_act(p):
         return wob(p,q,1.),'hang','shock',dict(W,eyes='wide' if n!=1 else 'tight'),1.2
     if p<20.5: return pose(reach,x=-52,px=-193.,cl=-32,lean=-22,head=14,sk=14,c1=14,c2=30,hy=48,ls=.84),'hang','worry',dict(eyes='tight',brows='sad',mouth='wobble'),.4          # the pull is gone, the cape falls
     if p<20.625: return pose(land,px=-186.),'hang','worry',dict(eyes='closed',brows='sad',mouth='wobble'),.25
-    if p<20.75: return pose(land,px=-186.,hy=70,head=16,ls=.74),'hang','worry',dict(eyes='wide',brows='sad',mouth='flat'),.2
-    if p<20.875: return pose(pluck,px=-178.,py=-26.),'hang','worry',dict(eyes='wide',brows='up',mouth='flat'),.2          # he pulls it out
-    if p<21.125: return rise,'carry','wonder',dict(eyes='wide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
-    if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
+    if p<20.75: return pose(pluck,px=-178.,py=-26.),'hang','worry',dict(eyes='wide',brows='up',mouth='flat'),.2          # he pulls it out
+    if p<20.875: return rise,'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
     u=0. if p<21.5 else .45 if p<21.625 else .8 if p<21.75 else 1.; w=dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat')          # his free hand rises, open, towards the light
     return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+58*u,-141-165*u),eL=-1. if u<.4 else 1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
 def circle_act(p,c=None):

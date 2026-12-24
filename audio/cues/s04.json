@@ -86,7 +86,7 @@
 {"t":18.5,"s":"syn:rule","g":-13,"k":{"d":0.36,"up":0.75},"note":"rising"},
 {"t":18.52,"s":"syn:groan","g":-15,"k":{"d":0.34,"p":1.15,"seed":80},"rev":0.2,"sp":"stone"},
 {"t":18.6,"s":"syn:swell","g":-10,"k":{"d":2.4,"f":49},"bus":"music","note":"the ring pulls us into the sky of s05"},
-{"t":18.625,"s":"sfx_stone_on_stone","g":-14,"in":4.48,"hit":4.56,"len":0.12,"r":0.04,"rate":0.95,"pan":-0.75,"rev":0.35,"sp":"stone","key":"a leaf hides"},
+{"t":18.625,"s":"sfx_stone_on_stone","g":-19,"in":4.48,"hit":4.56,"len":0.12,"r":0.04,"rate":0.95,"pan":-0.75,"rev":0.35,"sp":"stone"},
 {"t":18.68,"s":"sfx_stone_on_stone","g":-15,"in":2.58,"hit":2.66,"len":0.1,"r":0.03,"rate":1.7,"hp":700,"pan":-0.08,"note":"two small painted hands scrape on it","rev":0.35,"sp":"stone"},
 {"t":18.78,"s":"sfx_stone_on_stone","g":-15,"in":0.15,"hit":0.22,"len":0.1,"r":0.03,"rate":1.8,"hp":700,"pan":-0.04,"rev":0.35,"sp":"stone"},
 {"t":18.875,"s":"syn:thud","g":-5.5,"k":{"f":52,"d":0.9},"rev":0.3,"sp":"stone","key":"THE RING SPRINGS OUT over the child"},

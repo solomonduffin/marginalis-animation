@@ -5,6 +5,14 @@ Files: `margin.py` (Fool, Marotte, snail, pinhole, initial on their branch, and 
 0 to 6.0 s is 2D over one large 3D still taken straight from above (`assets/plates/s19/plate.npz`), so page and puppets stay sharp in the close-up and still lie in the candlelight. From 6.2 s on every frame is 3D with the living page laid into it: `out/frames3d/s19_r2` first (round 2: the new desk, 325 to 468), then `out/frames3d/s19` (264 to 324; the older desk lies there too, unused).
 The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` says which one is seen when. Whole numbers only from the first leaf on: a mix of two frames shows a moving leaf or board twice (that was the see-through parchment at 9.5 s).
 
+## The crossing (24 December, 05:55-06:35): the snail leaves the page and we see it
+- **On the page** (`margin.py`): when the light is out the snail turns (4.125), crawls down to the foot of the page while the Fool and the hare greet each other behind its back, puts head and horns over the edge onto the dark wood (4.9), stops on the edge and looks at us (5.4 to 5.6), then its own weight takes it (5.625 to 6.1). One camera holds hare, Fool and snail together (4.15 to 5.55); then the pull back as before.
+- **Paper becomes flesh** (`Margin.cross`, shader `CROSS`): the same drawing, but past the lip it is round, wet and lit by the candle, without its paper rim, bends down with the edge, throws a shadow on the wood. Above the lip it is still the cut-out. The trail (`props2.py`, `TRAIL`) is only where it has been.
+- **The living snail is the painted one** (`prep3.py`, `mk3d.py`, `book3d19.py`): shell, dots and skin are the painted ones laid over a shape made from the same drawing (whorls raised along the drawn spiral), white eyes with pupils that look: at the book, at us (13.0 to 13.5, with a blink at 13.2), at the flame. Its wet trail comes from the foot of the book, round to its tail (`slime.py` breaks up the even film of the 3D set).
+- **The set**: scene 19 has its own copy now, `book3d19.py`, made by `mk3d.py` out of `scenes/s01/book3d.py` (scene 1 untouched): the end of the spine has a rolled leather edge, the backs of the gatherings and a sewn headband; leather and corner plates fold over the edges of the boards (no streaks); old plaster on the wall.
+- **3D frames**: `out/frames3d/s19_f/`, 1000 + number of the film frame. 203 to 261: only the lower left part, laid over the older frames; 262 on: whole frames, faded in over the older ones until 298 (`Book.raw`). 304 to 336 on twos (the camera stands). `frames3d.py` renders what `logs/s19_jobs.txt` lists. `clock19.py`: film time to the clock of the set. Without the folder s19_f the scene falls back to the older frames.
+- To go back: `out/versions/s19_r1` (video `s19.mp4`; the older `s19_r1` of the night is `s19_r1_night`).
+
 ## The last round (24 December, 05:03-05:40)
 - Found at the start: nothing half done. The new last picture (round 2) was already in the video of 01:25; CRITIC.md speaks of the version before it.
 - His real forearms: from the shared rig; the brush sits in the new hand (`handL`).
@@ -55,6 +63,7 @@ The 3D frames keep the clock of the first, 21 second version. `path.clock(t)` sa
 - 0.375 a wet dab of the brush; 1.375 and 2.0 the same dab, no shell: a small swish
 - 0.5 to 3.375 the snail: five slow slides, one about every 0.58 s
 - 0 to 3.875 the pinhole: a very high thin tone; 3.5 to 3.875 squeezed out in three steps; then silence
+- 4.125 the snail sets off again (slow wet slides, one every half second), 4.9 its head is over the edge of the page, 5.4 to 5.6 it stops, 5.625 to 6.1 it slides over the edge (a small wet slip, no fall)
 - 4.125 the hare turns its head (a rustle of ears), 4.375 he sees it, 4.5 to 4.875 he lifts the brush in greeting (tassels), it sinks to 5.375; 5.0 he looks at us; 5.75 he blinks
 - 6.2 the room opens: table, candle
 - 6.75, 7.46, 8.08, 8.58 a leaf turns (the last two hurry)
@@ -85,3 +94,4 @@ MOVED: 13.04 -> 14.04, it blows
 MOVED: 13.17 -> 14.17, the candle goes out; ember and smoke until 15.1 -> 15.6
 MOVED: 15.2 -> 15.4, the bell; black from 15.35 -> 15.65
 NEW: 4.125 the hare turns its head; 4.375 the painted snail leaves (not seen)
+MOVED: 4.375 -> 4.125, the painted snail leaves (now seen); 4.9 head over the edge of the page; 5.625 to 6.1 it slides off

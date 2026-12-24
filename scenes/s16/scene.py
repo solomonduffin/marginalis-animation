@@ -264,9 +264,9 @@ def eye_light(S,t):
             M=ink_fool(S,c[0],c[1],hh,p,t,edge=0.)
             if p<give.LAY: S.sprite_m(S.hct,M['h_compass'],emit=.1); S.inkf.draw(c[0],c[1],hh,t=t,pose=give.pose(p),seed=5,jitter=.5,hide=set(S.inkf.parts)-{'handR'},tint=(.93,.90,.83))
             else: m=give.compass_matrix(s,S.hct.size,S.inkf,S.fm[4]); T=np.array([[kk,0,c[0]-kk*x],[0,kk,c[1]-kk*y],[0,0,1.]]); S.sprite_m(S.hct,T@m,emit=.1,opacity=1-tl.ramp(s,tl.LEAVE+.55,tl.LEAVE+.95))
-        k2=tl.ramp(s,20.75,21.10)*(s<21.62)*(tl.lids(t)/.92)**2
-        if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,215./S.hct.size[1],-9.),sat=0.,tint=(.80,.90,1.12),contrast=1.25,opacity=.52*k2,emit=.05); S.points([at],[430],(.55,.65,.95,.17*k2),blend='add')      # a ghost of the real thing, never a sign or a letter
-        k3=(s>=21.62)*(1-tl.ramp(s,23.35,23.75))*min(1.,tl.lids(t)/.92)**2
+        k2=tl.ramp(s,20.45,20.80)*(s<21.62)*(tl.lids(t)/.92)**2
+        if k2>0: at=e+np.array([88.,-8.]); S.sprite_m(S.hct,upright(S,at,215./S.hct.size[1],171.),sat=0.,tint=(.80,.90,1.12),contrast=1.25,opacity=.68*k2,emit=.05); S.points([at],[430],(.55,.65,.95,.17*k2),blend='add')      # a ghost of the real thing, never a sign or a letter
+        k3=(s>=21.62)*(1-tl.ramp(s,24.35,24.85))*min(1.,tl.lids(t)/.92)**2
         if k3>0:      # THE HINGE: the eye blinks, and where the Compass was stands his Marotte, the only red in this world. It knows what he really misses
             at=e+np.array([84.,112.]); S.points([at-np.array([0,105.])],[420],(1.,.30,.16,.11*k3),blend='add')
             with S.group(opacity=.90*k3): S.marE.draw(at[0],at[1],236,t=p,pose=dict(head=-7 if p<22.25 else -11,earL=8,earR=-8,crest=6),jitter=0,swap=dict(eyes='left',brows='sad',mouth='wobble'),tint=(1.,.95,.93),sat=1.12,emit=.10,edge=0.)

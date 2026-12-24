@@ -1,6 +1,6 @@
 # s12 THE TEN THOUSAND FORMS (25.0 s, 600 frames)
 
-**Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books arrives with its own strip of its own painted world, until the page is full. One of them looks at the Fool and smiles. He does not see it: he raises the Compass. His thin gold ring runs out over all of them, and where it passes they turn to blank paper. He calls; nobody turns round. Behind him, unnoticed, the answer rises; he notices it last of all, turns round and looks up. The robe falls, he is a small man in blue and tan, and he falls upwards into the night in the breast of the Form. The Marotte jumps after him.
+**Idea.** The evening over the besieged town is rolled away like a sheet of paper: the red sun was painted on a Japanese scroll all along. Every people of the world's books arrives with its own strip of its own painted world, until the page is full. One of them looks at the Fool and smiles. He does not see it: he raises the Compass. His thin gold ring runs out over all of them, and where it passes they turn to blank paper. He calls; nobody turns round. Behind him, unnoticed, the answer rises; he notices it last of all, turns round and looks up. The robe falls, he is a small man in blue and tan, and he falls into the night in the breast of the Form. The Marotte jumps after him.
 
 ## Shots
 | Time | Shot |
@@ -15,8 +15,8 @@
 | 17.5 to 18.375 | wide: nothing moves but the gold |
 | 18.375 to 20.0 | close, from behind, the starry breast before him: still (to 18.75); the robe slides off (18.75 to 19.4), he looks after it over his shoulder, then down at himself (19.125); from 19.5 he looks up again, a small man in blue and tan |
 | 20.0 to 21.625 | wide: the wheel opens pair by pair from the bottom up (20.0 to 21.2), behind it a darker ring of open hands (20.55 to 21.4), then still |
-| 21.625 to 22.375 | close, from behind: he starts (21.75), steps back towards us (21.875, 22.0), his heel goes over the broken edge (22.125), he goes over (22.25) |
-| 22.375 to 25 | wide: he is in the air, tips over and falls upwards, feet first; the Marotte leaps out of the crowd (22.375) and flies right behind him, whole stick in the open night (22.6 to 23.5); we fly past both into the stars (24.0) |
+| 21.625 to 22.625 | close, from behind: he starts (21.75), steps back towards us (21.875, 22.0), his heel goes over the broken edge (22.125), he goes over (22.25) and hangs at the tipping point, arms going round (to 22.625) |
+| 22.625 to 25 | wide, without tower and crowd (`fall.py`): he is in the air before the starry breast, clear of all hands, and falls in one arc, turning over himself at 8 poses a second; the camera hangs on him, stars and garland go up past him, the hands slide out at the sides (last one 24.4); the Marotte dives after him head first (in the picture from 22.8); both get smaller and go out in two stars of s13's first picture (24.6, 24.7) |
 
 ## Sources (all "use": film)
 - The Form: `vishvarupa_mia` (Minneapolis Institute of Art), cut by `cut_form.py`, `patch_cheeks.py`, `bake_hair.py`, calmed by `bake_world2.py breast` and `bake_world3.py breast`. Faces, arms, crown, garlands are the painter's own pixels. NOT in the painting: the strands of the breast are lapis with stars from the start; the four small faces and the leaf with writing in the breast are covered with the painting's own strands; the back of one round shield is painted in; the wheel is nine arms a side, sixteen different drawings and one open blessing hand that stands on both sides; their forearms are drawn out longer so that every arm goes behind the shoulder, with the weapons silver again as they were painted before the silver went black (`bake_wheel.py`); the ring behind them is its own open hand; the hand that held the leaf is that open hand too, the rest is mended by `bake_body.py`; the blue ground is rebuilt from its ground; the gold rays are drawn, one stroke each (`bake_wheel.py`).
@@ -49,9 +49,9 @@
 - 18.75 to 19.5: the heavy robe falls in on itself, hits the floor at 19.25, spreads and stays there
 - 20.0 to 21.2: nine pairs of arms open, from the bottom up, one every 0.08; 20.55 to 21.4 the quiet ring behind them
 - 21.4 to 21.875: the whole Form, open and still: the longest note
-- 21.75: he starts, breath in; 21.875 and 22.0 two steps back; **22.125 the heel over the edge, a bit of stone**; 22.25 he goes over, the bells of the cap turn over; 22.375 he is in the air
-- 22.125: the Marotte ducks; 22.375 it leaps, one bell; to 23.6 both rise, he above, it below
-- 22.1: the flight begins (felt from 22.4), fastest at 23.6, at rest at 25.0: only stars
+- 21.75: he starts, breath in; 21.875 and 22.0 two steps back; **22.125 the heel over the edge, a bit of stone**; 22.25 he goes over, the bells of the cap turn over, he hangs there; **22.625 he is in the air**
+- 22.75: the Marotte dives after him, one bell; 24.6 and 24.75 two stars gleam once, very soft
+- 22.625: the fall begins, fastest at 23.6, at rest at 25.0: only stars
 - the gold breathes with a period of 4.6 s, brightest at 17.2 and 21.8
 
 ## Decisions
@@ -60,7 +60,7 @@
 - His arms are the shared ones (rig v3) in all shots; `bake_back.py` copies them into assets/cut/s12/fool_back: run it again if the shared arms change. His left hand is open from 13.75 to 21.875.
 - From 15.75 on he is seen from behind. `bake_back.py` makes the parts (assets/cut/s12/fool_back): the clean left panel of his own robe laid out twice, his own ermine, a hood of his own blue and tan cloth, the coat without buttons. Same joints and names as the shared rig, which is only read. It also gives the oni the face `us`.
 - The Form has its own camera in that shot too (`formcam`): close to him it is only twice as large as in the wide picture, so it stays far away and huge.
-- He falls out of this scene upwards, feet first, because s13 brings him in that way.
+- He falls down and away from us (`fall.py`, 24 December, 06:20); s13 brings him in feet first, near, after three quarters of a second of stars.
 
 ## Weak spots
 - 5.75 to 6.75: the first lords drop in from above before the book they come from is in the picture.
@@ -69,12 +69,10 @@
 - 15.1 to 15.5: the crown of the Form passes right behind his head.
 - 14.6 to 16.3 the blue ground is enlarged about two and a half times and a little soft.
 - 15.875 to 16.25: his head is before the lowest row of faces; the veil keeps them apart.
-- 22.375 to 22.5: the lower half of the Marotte's stick is still in the crowd.
 
 - 22.125: the three bits of stone fall a little to the left of his heel, not right under it.
-- 22.375 to 22.8: he passes before the painted hands at the right of the breast.
 - 5 to 10 s: many newcomers in little time; the lords land without much weight. Not touched in round 2.
-- After 23.9 only stars.
+- 22.8 to 23.1: the Marotte passes before the garland. 23.4 to 24.1: the hands are enlarged and a little soft.
 
 ## If a neighbour changes
 - s11's last frame: setup runs `last11.py` by itself when `out/scenes/s11.mp4` is newer, and plays out/handover/s11_tail/00..17.jpg on the sheet (0 to .75 s) if they belong to that video; else the still. Render s12 again.
@@ -85,3 +83,6 @@ MOVED: 16.25 -> 16.375, he shows us the back of his head (his look up over the s
 MOVED: 21.875 -> 22.375, his feet leave the floor (new before it, for the director's point of 04:55: 21.75 he starts, 21.875 and 22.0 steps back, 22.125 heel over the edge, 22.25 he goes over); the Marotte still leaps at 22.375
 MOVED: 19.4 -> 19.25, the robe hits the floor and stays there (it no longer goes over the edge)
 MOVED: 21.4 -> 21.2, the last big pair of arms is open (the darker ring behind is open at 21.4)
+MOVED: 22.375 -> 22.625, he is in the air (the tipping point is held three poses, from 22.25)
+MOVED: 22.375 -> 22.75, the Marotte comes after him (it dives, it no longer leaps up)
+Repair of 06:20: `fall.py` is the whole fall; `bake_hair3.py` (after bake_hair.py) covers the small red face the tower used to hide and the thorns at the hands, only used from 22.625 on; old version in out/versions/s12_peak

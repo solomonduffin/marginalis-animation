@@ -422,7 +422,7 @@ def close(S,t):
     W=22; HK=112     # stem width; distance from the stem's end to the heart of the flower
     leaf=lambda Pt,a,k:S.sprite(C+'leaf2.png',Pt[0]+3,Pt[1],scale=.46*k,rot=math.degrees(a)-6,anchor=(.09,.97),shadow=.3,shadow_blur=8,shadow_off=(8,9))
     top=lambda Pt,a,k=1.,sy=1.:head(Pt[0]+HK*.55*k*math.sin(a),Pt[1]-HK*.55*k*math.cos(a),math.degrees(a),k,sy)
-    fool=lambda:None; hand=None; i=int(round((p-16.125)*8))
+    off=0.; i=int(round((p-16.125)*8))
     lastline(S,t,1.)      # it rises behind him, behind the hand, out of the cut stem
     if p>=16.125:       # the Fool, very large
         off=[1150,740,300,-30,12][i] if i<5 else 0; hh=4300; fc=pick(p,[(0,'curious'),(16.625,'concentrate'),(17.375,'delight'),(17.75,'stare'),(18.,'blink'),(18.125,'sad'),(18.75,'blank')]); sw={'eyes':'left'} if fc in('curious','stare') else {'eyes':'gold'} if fc=='delight' else {'eyes':'left','mouth':'wobble'} if fc=='sad' else {'eyes':'goldwide','brows':'flat','mouth':'flat'} if fc=='blank' else None; ch=pick(p,[(0,0),(17.75,4),(18.125,-5),(18.75,5)]); cr=pick(p,[(0,-14),(17.375,12),(17.75,-16),(18.125,-30),(18.75,16)])      # joy; what have I done; and then the gold comes back

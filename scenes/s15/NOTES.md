@@ -91,3 +91,8 @@ MOVED: 6.5 -> 6.25, he crouches and kneels (the touch stays at 6.75)
 MOVED: 15.75 -> 15.0, the last scrap tears loose
 MOVED: 17.7 -> 17.5, he is out of the picture
 NEW: 14.5 the Compass goes into the crest; 14.6 to 14.95 the gold line round him; 15.9 to 17.2 the Marotte on top of the ball
+
+## 06:27, the cut of the crown repaired (14.2 to 17.1 s; no event moved)
+- The cap is now cut out of frame 359 itself (`lid.py`): the same folded castle, the same man in yellow and man in green, the same folds, along a plane through the folded paper. The gold line lies on that cut, the Compass stays in sight down to the paper, and the woman in orange stays behind on the ball. His folds spring out below the cap from 15.25 on. The drawn island `last_scrap.png` is no longer used here (only its underside, `lid_under.png`): scene 16 still shows the unfolded one.
+- Under the cap is a real hole: frames 360 to 412 were made again without the cap (`inkcut.py`, into `out/frames3d/s15_ink2`; the old ones are untouched in `s15_ink`), one sees into the pleats, and the hole closes from 16.3 to 17.1. The big Marotte stands behind its rim.
+- The page comes closer for the cut (1.6 times, from 13.8 to 15.7 s), so the 3D picture is softer than he is there. Open: the straight gold drop from the point of the Compass to the cut does not follow the folds. Old state: `out/versions/s15_peak/`.

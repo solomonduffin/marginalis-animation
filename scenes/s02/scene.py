@@ -5,7 +5,7 @@ DUR=19.; C='assets/cut/s02/'; K='assets/cut/cast/'; O4=C+'cast4/'
 INKED=dict(far='far_ink.png',castle='castle_ink.png',patmos='patmos_ink.png',cliff='cliff_ink.png',july='hill_ink.png')      # the same planes, drawn over with fine ink
 def setup(S):
     S.V=valley.load(S); S.V['near_tree']=S.V['near_grass']; S.V['field']=S.tex('assets/plates/s02/field3.png'); S.V['clump_b']=S.tex('assets/plates/s02/clump_b3.png'); S.V['patmos']=S.tex('assets/plates/s02/patmos3.png'); S.perch=(2000,0); zonec.setup(S)
-    for n,d in dict(plough0=K+'ploughman_rig',horse0=K+'ploughhorse_rig',sower0=C+'sower_rig',plough=O4+'ploughman',horse=O4+'ploughhorse',painter=O4+'painter',poet=O4+'poet',sower=O4+'sower').items(): setattr(S,n,Puppet(S,d))
+    for n,d in dict(plough0=K+'ploughman_rig',horse0=K+'ploughhorse_rig',sower0=C+'sower_rig',plough=O4+'ploughman',horse=O4+'ploughhorse',painter=O4+'painter',poet=C+'cast5/poet',sower=O4+'sower').items(): setattr(S,n,Puppet(S,d))
     for n,f in INKED.items(): S.V[n+'_soft']=S.V[n]; S.V[n+'_ink']=S.tex('assets/plates/s02/'+f)
 def ground(S,x,y,w,h=22,k=.40,z=0):
     """contact shadow: a wide soft one and a small dark one"""

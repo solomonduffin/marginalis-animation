@@ -4,7 +4,7 @@ An animated film without words, cut out of medieval books.
 
 A wandering Fool finds the golden compasses that drew the world, uses them to make the world perfect, and tears a hole in the page. What comes through it, and what the Fool does next, is this film's answer to an old question: why are the margins of medieval books full of snails, rabbit knights and impossible beasts?
 
-![The hug](history/s17/0538_q17.jpg)
+![The hug](history/s17/the_embrace.jpg)
 
 ## How it looks
 

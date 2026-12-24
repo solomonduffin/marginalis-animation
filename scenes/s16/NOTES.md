@@ -92,3 +92,6 @@ MOVED: 10.40 -> 9.65, the third form (the knot) is there; the rush through many 
 MOVED: new, 21.62 the eye blinks (closed for a moment) and opens on the Marotte, 21.9; her only sound here: one small bell, close and dry
 MOVED: 21.75 -> 22.375, he holds the Compass to his heart
 MOVED: 22.375 -> 22.75, the hand opens; 22.875 -> 23.0 he holds it out; 23.5 it leaves the hand (as before)
+MOVED: 22.75 -> 23.5, the hand opens; 23.0 -> 23.75 he holds it out; 23.5 -> 24.25 it leaves the hand (flight as long as before, gone at the top at 26.3; click in the ring unchanged)
+MOVED: new, 22.875 he opens his eyes and looks once more at the Marotte; 23.25 closes them
+MOVED: 23.35-23.75 -> 24.35-24.85, the Marotte fades from the eye

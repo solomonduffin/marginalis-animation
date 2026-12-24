@@ -27,9 +27,9 @@ D2R=math.pi/180
 CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(0,-20.2,-3.1, 0,0,-.75, 1640)),(23.1,(-1.05,-10.35,-3.67, -1.0,0,-3.60, 1640)),(26.0,(-1.05,-10.1,-3.67, -1.0,0,-3.64, 1640)),(28.2,(-1.0,-10.0,-3.67, -1.0,0,-3.62, 1640)),(29.35,(0,-19.6,-1.9, 0,0,0, 1640)),(31,(0,-19.6,-1.9, 0,0,0, 1640))]
 # ------------------------------------------------------------------ the giving: a second clock
 # From G0 on the screen the plaster has its own frames. There t = 100 + screen seconds. G0..G1: the close shot (locked). G1..G2: the wide shot in which the Compass comes home.
-G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVE=23.50
+G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVE=24.25; LEAVEP=23.50      # LEAVE: on the screen; LEAVEP: on the plaster clock, as the eye was rendered
 S0,S1,SCL=19.625,26.375,26.85      # the same three moments on the screen
-PLK=[(S0,G0),(21.25,21.25),(25.6,25.6),(S1-1e-5,G1-.042),(S1,G1),(G2,G2)]      # screen second -> plaster second: slower at both ends of the close shot, a little faster in the wide shot
+PLK=[(S0,G0),(21.25,21.25),(22.4,22.4),(LEAVE,LEAVEP),(S1-1e-5,G1-.042),(S1,G1),(G2,G2)]      # screen second -> plaster second: slower at both ends of the close shot, a little faster in the wide shot
 def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
 def tp(t): return t-98.5 if t>90 else t      # the clock of everything that only breathes; meets the old clock again at G2
 EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye stands on the screen in the close shot, pixels per unit there, distance
@@ -40,7 +40,7 @@ CAMC=[(G1,(0,-18.6,-1.9, 0,0,-.05, 1640)),(27.3,(0,-19.6,-1.9, 0,0,0, 1640))]
 PALM=(-121.,66.)      # where the Compass lies on his open hand (screen, centre of the Compass)
 def comp_path(s):
     """the Compass after it leaves the hand, close shot: hangs a moment over the palm, then rises past the great pupil and out of the picture. x, y, turn"""
-    k=spline(s,[(LEAVE,(*PALM,-107.)),(LEAVE+.45,(PALM[0]+10,PALM[1]-46,-99.)),(LEAVE+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVE+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVE+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
+    k=spline(s,[(LEAVEP,(*PALM,-107.)),(LEAVEP+.45,(PALM[0]+10,PALM[1]-46,-99.)),(LEAVEP+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVEP+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVEP+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
 def cam(t):
     if t>90:
         if t-100<G1: return camB()
@@ -170,9 +170,9 @@ def lids(t):
 def look_at(t):
     if t>90:
         s=t-100; Y=RB[1]-2.2; face=unproj(-420,30,Y); hand_=unproj(-120,70,Y); up=np.array([0,-3.4,3.5])
-        if s<LEAVE+.12: return keys(s,[(20.3,face),(20.62,unproj(-270,90,Y)),(21.2,unproj(-270,90,Y)),(21.45,face),(22.55,face),(22.95,hand_),(LEAVE+.12,hand_)])
+        if s<LEAVEP+.12: return keys(s,[(20.3,face),(20.62,unproj(-270,90,Y)),(21.2,unproj(-270,90,Y)),(21.45,face),(22.55,face),(22.95,hand_),(LEAVEP+.12,hand_)])
         if s<G1:
-            x,y,_=comp_path(s-.10); tgt=unproj(x*1.0-20,max(y,-900)*1.25,Y); k=ramp(s,LEAVE+.12,LEAVE+.5); return hand_*(1-k)+tgt*k
+            x,y,_=comp_path(s-.10); tgt=unproj(x*1.0-20,max(y,-900)*1.25,Y); k=ramp(s,LEAVEP+.12,LEAVEP+.5); return hand_*(1-k)+tgt*k
         return keys(s,[(G1,up),(CLICK+.30,up),(CLICK+.75,(0,-19.6,-1.9))])
     """what the eye looks at (world point)"""
     f=FOOL+[0,0,.85]; c=np.array([0,-17.,-1.5]); hand=FOOL+[.86,0,.45]

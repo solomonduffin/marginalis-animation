@@ -93,3 +93,8 @@ MOVED: 7.375 -> 7.0, the bull stops and the band bumps up behind him (director's
 MOVED: 7.95 -> 7.575, THE BLAST (held until 8.5 as before)
 MOVED: 8.5-8.9 -> 8.1-8.6, the stars land
 MOVED: 1.75 -> 1.625, the open palm goes up: HALT (it stays up until 2.75)
+
+## Repair of the tug of war, 24 Dec, 06:22 (old version: out/versions/s10_peak). Event times unchanged
+- 9.0-9.99: both HOLD the strip: two closed fists each, one ahead of the other, thumb or palm behind it, fingers in front, the paper gathered in folds in the grip; bent arms on the one who is winning, straight arms on the one being pulled. New parts: `bake7.py` -> assets/cut/s10/tug_*.png (own drawing on paint sampled from v82_demons and cloisters_vial_angels), placed by `grips()`, `limb()`, `tugarms()` in scene.py. The angel has a chest, a neckline and clean head edges instead of the grey patch.
+- 10.0 the angel's hands spring open; the devil still has the end in his fists and swings it over himself as he falls (10.0, 10.125); 10.25 it lies on his friend's head and his hands are open and empty until 11.0; then the old arms come back (small, during the pull back).
+- Paper shadows now also fall on the road and on the devil's body (`S.hr`): the loose grey scraps beside his tail were shadows cut off by the mask of the hole. Still weak: the angel's face is cut close under the chin; the blow is still only one pose after the swing.

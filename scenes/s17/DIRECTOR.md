@@ -37,3 +37,4 @@ FROM THE DIRECTOR, 06:00.
 The hug: draw it as an embrace. The near arm goes round the Marotte with bent elbow, fingers visible on the far side of the staff; the lower hand is the new closed hand (kit.hands). No plank, no mitten. Last frame unchanged.
 "Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
 
+FROM THE DIRECTOR, 06:26: the embrace is the heart of the film. Finished; nobody changes this scene any more. (I only let the page without the piece of gold circle behind his hat stay to the end; scene 18 does the same. Final by me.)

@@ -19,11 +19,11 @@ _t=np.linspace(T0,T1+.02,400); _v=np.array([1-smooth(prog(t,22.95,24.5)) for t i
 _y=np.concatenate([[0],np.cumsum((_v/_m)[1:]+(_v/_m)[:-1])*_d/2]); _s=np.concatenate([[0],np.cumsum(_w[1:]+_w[:-1])*_d/2])
 def where(t): f=float(np.interp(t,_t,_y))/_y[-1]; return lerp(A0[0],A1[0],f),lerp(A0[1],A1[1],f)
 def star_off(t): return float(_s[-1]-np.interp(t,_t,_s))
-def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.4*v**2.7)
+def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.2*v**3.2)
 S1,S2=(-5.5,-4.7),(-40.1,-137.)  # the two stars of the next scene that they become
 def screen(t):
     """his middle on the screen: one arc from the upper left, then in the middle"""
-    a=clamp((t-T0)/1.25,0,1); return lerp(-215,S1[0],1-(1-a)**2),lerp(-150,S1[1],a**1.4*(2.4-1.4*a))
+    a=clamp((t-T0)/1.25,0,1); return lerp(-130,S1[0],1-(1-a)**2),lerp(-150,S1[1],a**1.4*(2.4-1.4*a))
 def cam(t): x,y=where(t); sx,sy=screen(t); M=M_(t); return x-sx/M,y-sy/M
 SPRAWL=dict(torso=-7,head=(8,0,4),armL=140,foreLo=-20,armR=-112,foreR=-16,legL=40,shinL=-14,legR=-34,shinR=16,h_compass=50,crest=-22)
 KICK=dict(torso=6,head=(-10,0,6),armL=96,foreLo=34,armR=-150,foreR=-20,legL=10,shinL=-46,legR=-52,shinR=44,h_compass=62,crest=20)
@@ -35,9 +35,9 @@ def turning(P,x,y,h,mid,**k):
     kk={a:b for a,b in k.items() if a in('pose','flip','jitter','seed','t')}; M=P.solve(0,0,h,**kk); a,b=P.point(M,*mid); return P.draw(x-a,y-b,h,**k)
 def draw(S,t):
     p=step(t); n=round((p-T0)*8)
-    for (sx,sy),a in ((S1,T1-.08),(S2,T1+.02)): # where each of them went out a star gives one short gleam; at 24.93 it is as before
-        k=math.sin(math.pi*clamp((t-a)/.25,0,1))
-        if 0<k: S.points([(sx,sy)],62+30*k,(1.5*k,1.1*k,.5*k,0.),rot=.3,img=S.star,blend='add'); S.points([(sx,sy)],120,(.8*k,.5*k,.16*k,.1*k),blend='add')
+    for c,a in ((S1,T1-.10),(S2,T1)): # where each of them went out, that star gives one short gleam; at 24.93 it is as before
+        k=math.sin(math.pi*clamp((t-a)/.25,0,1)); d=S.st
+        if k>.01: i=int(np.argmin(((d['xy']-np.array(c))**2).sum(1))); S.points([tuple(d['xy'][i])],float(d['sz'][i])*1.9*(1+.4*k),(2.0,1.6,.9,k),rot=float(d['ro'][i]),img=S.star)
     if t>=T1+.06: return
     f=1-smooth(prog(t,T1-.10,T1+.05)); sh=1-smooth(prog(t,23.2,24.0))
     fx=dict(shadow=.42*sh,shadow_off=(10,20),shadow_blur=12,rim=.4*sh,opacity=f,jitter=.6*sh)

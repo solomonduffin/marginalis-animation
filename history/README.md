@@ -1880,6 +1880,22 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s11/0620_q_s11b.jpg)
 
+**06:21  s17.** s17: final version 12
+
+[watch the clip](s17/0621_final.mp4)
+
+**06:21  s17.** Scene 17: the embrace, redrawn with real hands
+
+![](s17/0621_q17c.jpg)
+
+**06:25  s05.** s05: final version 11
+
+[watch the clip](s05/0625_final.mp4)
+
+**06:26  s05.** Scene 5: the crown and the worried friend
+
+![](s05/0626_q_s05b.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
