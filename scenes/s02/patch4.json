@@ -1,0 +1,2 @@
+[{"op":"patch","src":"assets/plates/s02/far.png","out":"assets/plates/s02/far2.png","polys":[[[2455,235],[2600,195],[2650,200],[2640,440],[2500,520],[2440,500]]]},
+ {"op":"patch","src":"assets/plates/s02/hedge.png","out":"assets/plates/s02/hedge_c.png","polys":[[[960,285],[1430,285],[1430,560],[960,560]],[[1650,370],[1750,370],[1750,440],[1650,440]]]}]

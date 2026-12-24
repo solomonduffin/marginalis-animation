@@ -1,0 +1,23 @@
+[('W88', 57, 'f026r', 'gryllus_blue_tail', 'Hybrid with drum and blue bird body, head on tail'), ('W88', 65, 'f030r', 'two_dragon_men', 'Two hooded dragon-men butting heads'), ('W88', 107, 'f051r', 'gryllus_fiddler', 'Hybrid fiddler with hat and a second hatted head on its tail')]
+gryllus_fiddler  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+gryllus_blue_tail  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+two_dragon_men  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+hybrid_harpist  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+fox_table  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+two_hybrids_pot  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+pair_hat_dragons  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+dragon_men_duel  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+hybrid_and_goose  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+two_grylli  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+winged_gryllus_puller  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+ape_on_stag  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+coiled_hooded_man  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+hybrid_bagpipe_green  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+two_tailhead_beasts  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+two_hooded_birdmen  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+owl_face_two_dragons  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+many_headed_wheel  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+trumpet_rider  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+dragon_and_trumpeter  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+double_trumpet_lion  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+apes_chess  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.

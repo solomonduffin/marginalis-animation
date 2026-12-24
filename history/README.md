@@ -61,3 +61,15 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:27  s02.** Scene 2, first assembly: the painter by the river.
 
 ![](s02/1927_s02_7.50.jpg)
+
+**19:32  s15.** The folding land, first test: a painting folded by a real origami tiling (Miura-ori) under silent ships. The painting is still a placeholder.
+
+![](s15/1932_s15_look.jpg)
+
+**19:33  s13.** The blue heaven, first test: a sky painted in strokes that follow slow currents.
+
+![](s13/1933_s13look_4.00.jpg)
+
+**19:33  s13.** The blue heaven opening onto the orange world of the next scene.
+
+![](s13/1933_s13look_18.00.jpg)
