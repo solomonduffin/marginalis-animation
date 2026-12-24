@@ -3,7 +3,7 @@
 The whole film has a soundtrack: 19 cue files, about 520 cues, mixed by a script and tied to the edit. Every beat in docs/SCRIPT.md has its sound at its time. **Nobody has listened to it yet.** It was checked with meters, onset times, pitch measurements and spectrograms, so timing, tuning and level are facts and beauty is a guess.
 
 ## The five ideas
-1. **One key.** Everything sits around G and D. The light in 09 slides from G up to B flat, and 10 and 11 stay there with the shawms and bagpipes. The return to G is in 13.
+1. **One key.** Home is G, with D. The light in 09 slides from G up to B flat, and 10 and 11 stay there with the pipes. The choir in 12 opens on G again and brings us back; 13 rests on its neighbours C and F, and from 14 to the end it is home.
 2. **One tune, never finished.** The Fool's tune is "Santa Maria, Strela do Dia" (13th century). It keeps being cut before its last note: by the fall in 02, by the wood in 03, by the bad thought in 04, by the open hand in 07. The Geometer plays it in pure sines and stops on the same hanging note. It reaches its end for the first time in 17, when the red comes back, on one plucked string.
 3. **The bell is that last note.** The Marotte's bell is a D, the note the tune is always waiting for. One recipe (`syn:bell`), never changed in pitch or length.
 4. **The perfect circle is one sound** (`syn:circle`): four gliding tones that lock into an exact fifth, with no beating left. 04, the three miracles in 05, too large in 09, and in 16 it turns out to be the Geometer's eye. The ragged hole in 17 and the finished border in 18 use the same sound drawn by hand: it wobbles and never locks.
@@ -53,8 +53,8 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | Loudness of the whole film | -16.2 LUFS |
 | True peak | -1.05 dBTP |
 | Music, while sounding | -17.5 LUFS |
-| Effects, while sounding | -20.3 LUFS |
-| Beds, while sounding | -30.0 LUFS |
+| Effects, while sounding | -20.4 LUFS |
+| Beds, while sounding | -30.1 LUFS |
 | Cues | 518, none failed |
 | Unplanned holes | none |
 <!-- measured end -->

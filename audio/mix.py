@@ -105,7 +105,9 @@ def main(only=None,check=False):
         y,_=limit(x[max(0,int(A*SR)):int(B*SR)]*10**(G/20)); sf.write(f'out/audio/{only}.wav',y,SR,subtype='PCM_24'); print(f'out/audio/{only}.wav (starts at {max(0,A):.2f} s of the film)',f'{lufs(y):.1f} LUFS, failed {len(bad)}',*bad,sep='\n  '); return
     G=-16.-lufs(x)
     for _ in range(3): y,red=limit(x*10**(G/20)); e=-16.-lufs(y); G+=e;
-    y,red=limit(x*10**(G/20)); tp=truepeak(y)
+    C=.84; y,red=limit(x*10**(G/20)); tp=truepeak(y)
+    for _ in range(2):   # a peak between samples got through: a lower ceiling, not a quieter film
+        if tp>-1.05: C*=10**((-1.1-tp)/20); y,red=limit(x*10**(G/20),C); tp=truepeak(y)
     if tp>-1.05: y*=10**((-1.05-tp)/20); tp=-1.05
     y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))

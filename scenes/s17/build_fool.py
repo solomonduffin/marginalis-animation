@@ -104,8 +104,10 @@ class Set:
     def arr(s,n,sh,b,org,k,a8,A):
         x0,x1,y0,y1=b; yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32); X=org[0]+xx/k; Y=org[1]+yy/k; d=np.array([A[3]-A[0],A[4]-A[1]],float); L=max(1.,(d**2).sum()); u=((X-A[0])*d[0]+(Y-A[1])*d[1])/L; h,w=a8.shape; q=max(1,int(k)); hh,ww=h//q+2,w//q+2; N=.55*nz(hh,ww,46,hash_(n))+.32*nz(hh,ww,15,hash_(n)+1)+.16*nz(hh,ww,4,hash_(n)+2); N=cv2.resize(N,(w,h)); t=A[2]+(A[5]-A[2])*u.clip(-.15,1.15)+N*.040; g=(t*255).clip(1,255); Image.fromarray(np.dstack([g,g,g,a8]).astype(np.uint8)).save(f'{s.dirs["arr"]}/{n}.png',compress_level=2)
     def node(s,n,pivot,parent=None): z=np.zeros((8,8,3)); [Image.fromarray(np.zeros((8,8,4),np.uint8)).save(f'{d}/{n}.png') for d in s.dirs.values()]; s.o[n]=(pivot[0]-4,pivot[1]-4); s.sc[n]=1.; s.p[n]=dict(img=n+'.png',pivot=[4,4],z=-99,_piv=pivot); s.p[n].update(dict(parent=parent) if parent else {})
-    def kitpart(s,n,parent,z,arr,pivot=None,name=None,edge=0,flip=False,**kw):
-        rgb,al,o,k=kit(n); ex=(cord_ink(n) if n[:3]=='tas' else contour_ink(al,k,seed=len(n)*7)*edge) if edge else None
+    def kitpart(s,n,parent,z,arr,pivot=None,name=None,edge=0,flip=False,clip=None,**kw):
+        rgb,al,o,k=kit(n)
+        if clip: al=al*cv2.resize(polym((al.shape[0]//int(k)+1,al.shape[1]//int(k)+1),clip,o),(al.shape[1],al.shape[0]))
+        ex=(cord_ink(n) if n[:3]=='tas' else contour_ink(al,k,seed=len(n)*7)*edge) if edge else None
         if n in('foreL','armL'): Y=(np.arange(al.shape[0])/k+o[1])[:,None]; ex=ex*(np.clip((Y-1500)/8,0,1) if n=='foreL' else np.clip((1440-Y)/8,0,1))
         st=STROKES.get(n)
         if st:
@@ -182,7 +184,12 @@ def back():
         for f in([(988,960),(1040,985),(1096,988)],[(1282,960),(1236,986),(1180,990)],[(1000,1004),(1050,1024),(1110,1030)],[(1266,1006),(1216,1026),(1166,1030)]): d.line(f,6,.6,.1)
         d.hatch([(1322,760),(1322,870),(1290,945)],48,13,62,seed=20); d.hatch([(952,790),(956,880),(986,950)],40,14,-62,seed=21); d.hatch([(1376,1076),(1320,1040),(1280,1006)],34,13,-80,seed=22); d.hatch([(900,1080),(950,1040),(990,1010)],32,13,80,seed=23,al=.5); d.hatch([(1160,650),(1172,740),(1160,850)],26,17,-60,seed=24,al=.42)
     draw(s,'hood',(850,560,1420,1190),hood,(1135,1040),'neck',12,(1130,1140,.44,1130,610,.60))
-    s.kitpart('head','neck',12,(1150,1060,.44,1150,620,.60),pivot=(1135,1040)); s.faces(12); headgear(s)
+    def cape(d):                                           # looking over the shoulder: the back of the cape stays where it is, the head turns above it
+        o=[(1006,1004),(990,1010),(946,1044),(884,1086),(996,1130),(1130,1150),(1268,1130),(1386,1080),(1318,1036),(1276,1006),(1262,996),(1204,1022),(1134,1032),(1064,1026)]
+        X=np.arange(d.w)[None]+d.x; Y=np.arange(d.h)[:,None]+d.y; seam=1140+16*np.sin((Y-600)/150.); left=np.clip((seam-X)/2,0,1).astype(np.float32); d.shape(o,'ochre',clip=left); d.shape(o,'blue2',clip=1-left); d.line(o[1:9],9.5); d.line(o[9:]+[o[0]],8.,.85); d.line([(x,y-15) for x,y in o[4:7]],4.5,.55); d.line([(1140+16*np.sin((y-600)/150.),y) for y in np.linspace(1036,1144,5)],6.5,.8)
+        d.hatch([(1376,1076),(1320,1040),(1290,1016)],34,13,-80,seed=22); d.hatch([(900,1080),(950,1044),(984,1018)],32,13,80,seed=23,al=.5); d.hatch([(1070,1034),(1130,1042),(1200,1032)],20,14,-8,seed=25,al=.45)
+    draw(s,'cape',(850,960,1420,1190),cape,(1135,1040),'torso',12.8,(1130,1140,.44,1130,1000,.46))
+    s.kitpart('head','neck',12,(1150,1060,.44,1150,620,.60),pivot=(1135,1040),clip=[(860,560),(1500,560),(1500,900),(1300,960),(1262,1010),(1262,1060),(1010,1060),(1010,1010),(960,940),(860,900)]); s.faces(12); headgear(s)
     # ears for the front head, as on the card; for the hood from behind the same two, mirrored
     s.kitpart('earL','neck',11,(1024,668,.58,970,600,.64)); s.kitpart('tasL','earL',14,(957,600,.64,870,860,.74),edge=.9); s.kitpart('earR','neck',11,(1255,782,.58,1340,700,.64)); s.kitpart('tasR','earR',14,(1370,692,.64,1500,980,.74),edge=.9)
     for a,b,px in(('earL','earBR',1136),('earR','earBL',1136)):
@@ -232,9 +239,24 @@ def mud():
     src='assets/cut/fool/marotte_short/'; O=OUT+'marotte/'; os.makedirs(O,exist_ok=True)
     for f in os.listdir(src):
         if f.endswith('.json') or f.split('_')[0] in('eyes','brows','mouth'): shutil.copy(src+f,O+f); continue
-        a=np.asarray(Image.open(src+f).convert('RGBA')).astype(np.float32); h,w=a.shape[:2]; k=3 if f=='head.png' else 1; hh,ww=h//k+2,w//k+2; sd=hash_(f); n=.6*nz(hh,ww,30,sd)+.4*nz(hh,ww,9,sd+1)+.22*nz(hh,ww,3,sd+2); y=np.linspace(0,1,hh)[:,None]; bias={'stick.png':-.9+1.9*y**1.5,'head.png':-1.0+.55*(y>.75),'coil.png':-1.5+0*y,'thread.png':-1.4+0*y}.get(f,-.55+0*y); m=cv2.resize(np.clip((n+bias)/.35,0,1),(w,h))[...,None]*.80; ln=a[...,:3].mean(-1,keepdims=True)/255; br=np.array([116,90,62.])*(.45+.75*ln); rgb=a[...,:3]*(1-m)+br*m; e=np.clip(1-np.abs(cv2.resize(n+bias,(w,h))-.12)/.10,0,1)[...,None]*.35; rgb*=1-e*np.array([.5,.6,.7]); Image.fromarray(np.dstack([rgb,a[...,3:]]).clip(0,255).astype(np.uint8)).save(O+f,compress_level=2)
+        a=np.asarray(Image.open(src+f).convert('RGBA')).astype(np.float32); h,w=a.shape[:2]; k=3 if f=='head.png' else 1; hh,ww=h//k+2,w//k+2; sd=hash_(f); n=.6*nz(hh,ww,30,sd)+.4*nz(hh,ww,9,sd+1)+.22*nz(hh,ww,3,sd+2); y=np.linspace(0,1,hh)[:,None]; bias={'stick.png':-.62+1.7*y**1.3,'head.png':-1.0+.55*(y>.75),'crest.png':-.35+0*y,'coil.png':-1.5+0*y,'thread.png':-1.4+0*y}.get(f,-.55+0*y); m=cv2.resize(np.clip((n+bias)/.35,0,1),(w,h))[...,None]*.80; ln=a[...,:3].mean(-1,keepdims=True)/255; br=np.array([116,90,62.])*(.45+.75*ln); rgb=a[...,:3]*(1-m)+br*m; e=np.clip(1-np.abs(cv2.resize(n+bias,(w,h))-.12)/.10,0,1)[...,None]*.35; rgb*=1-e*np.array([.5,.6,.7]); Image.fromarray(np.dstack([rgb,a[...,3:]]).clip(0,255).astype(np.uint8)).save(O+f,compress_level=2)
+def others():
+    """the ones at the edge: heads and limbs cut again without their paper rims, eyes put in"""
+    C='assets/cut/cast/'; O=OUT+'others/'; os.makedirs(O,exist_ok=True)
+    def cut(a,thr=46,grow=26,er=1):
+        a=a.astype(np.float32); al=a[...,3]/255; lab=cv2.cvtColor(np.pad(a[...,:3],((6,6),(6,6),(0,0)),'edge').astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32)[...,:]; al=np.pad(al,6); cr=np.sqrt((((lab-np.array([232,128,146.]))*[.8,1.4,.9])**2).sum(-1))<thr; o=(al<.5); k=np.ones((3,3),np.uint8)
+        for _ in range(grow): o=o|((cv2.dilate(o.astype(np.uint8),k)>0)&cr)
+        m=(~o).astype(np.uint8); nn,lb,st,_=cv2.connectedComponentsWithStats(m); m=(lb==1+np.argmax(st[1:,4])).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7))); m=G(m.astype(np.float32),1.6); m=np.clip((m-.45)/.4,0,1); return np.dstack([a[...,:3],m[6:-6,6:-6]*255]).clip(0,255).astype(np.uint8)
+    rd=lambda f:np.asarray(Image.open(C+f).convert('RGBA')); sv=lambda n,a:Image.fromarray(a).save(O+n+'.png')
+    for k,f in dict(front='',shock='_shock',blink='_blink').items(): sv('rabbit_'+k,cut(rd(f'rabbit/head_front{f}.png')))
+    for d in('cat','cock'):
+        r=json.load(open(C+d+'/rig.json'))['parts']; h=cut(rd(d+'/head.png')); x,y=[r['eye']['at'][i]-r['eye']['pivot'][i] for i in(0,1)]
+        for k,f in dict(calm='',shock='_shock',blink='_blink').items(): im=Image.fromarray(h).copy(); e=Image.open(f'{C}{d}/eye{f}.png').convert('RGBA'); l=Image.new('RGBA',im.size); l.paste(e,(round(x),round(y))); sv(f'{d}_{k}',np.asarray(Image.alpha_composite(im,l)))
+    for k in('left','shock','blink'): sv('angel_'+k,cut(rd(f'ethiopian_green/head_{k}.png'),60,34))
+    sv('paw',cut(rd('cat/armR.png'))); sv('claw',cut(rd('cock/legR.png'),40)); sv('wing',cut(rd('ethiopian_green/tipR.png'),40,10))
+    h=np.zeros((120,72,4),np.float32); Y,X=np.mgrid[0:120,0:72]; r=np.hypot((X-36)/np.interp(Y,[0,20,60,85,112,120],[1,5,17,25,14,1]),0); d=np.hypot(X-36,(Y-82)*1.0); m=np.clip((1-r)*6,0,1); e=np.clip((1-r)*2.6,0,1); h[...,:3]=np.array([176,203,214])*e[...,None]+np.array([62,70,84])*(1-e[...,None]); gl=np.exp(-(((X-28)/5.)**2+((Y-84)/11.)**2)); h[...,:3]+=gl[...,None]*70; h[...,3]=m*235; sv('tear',h.clip(0,255).astype(np.uint8))
 def crown():
     a=np.asarray(Image.open(M+'crown.png').convert('RGBA')).astype(np.float32); al=a[...,3]/255; rgb=a[...,:3]; q=inkmap(rgb,al,.62); q=np.maximum(q,contour_ink(al,1,5,5)*.85); h,w=al.shape; Image.fromarray(np.dstack([((PAPER*(1+(skin[:h,:w,None]-1)*.55))*(1-q[...,None])+INK*q[...,None]).clip(0,255),al*255]).astype(np.uint8)).save(OUT+'crown_line.png')
 if __name__=='__main__':
-    w=sys.argv[1:] or ['back','sit','crown','crest','mud']
+    w=sys.argv[1:] or ['back','sit','crown','crest','mud','others']
     for f in w: globals()[f](); print('done',f)

@@ -111,3 +111,7 @@
 {"at": "20:15:22", "label": "s02_zc frames", "wait": 208.1, "run": 12.1}
 {"at": "20:15:33", "label": "blender s19 test", "wait": 216.8, "run": 10.7}
 {"at": "20:16:56", "label": "blender s16 lo", "wait": 193.9, "run": 83.4}
+{"at": "20:17:05", "label": "t_heavenhell frames", "wait": 257.3, "run": 8.3}
+{"at": "20:17:12", "label": "t_world_b frames", "wait": 255.9, "run": 6.6}
+{"at": "20:17:19", "label": "t_drolleries frames", "wait": 258.9, "run": 7.9}
+{"at": "20:17:47", "label": "s04 preview", "wait": 231.9, "run": 27.4}

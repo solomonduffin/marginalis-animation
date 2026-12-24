@@ -22,7 +22,7 @@ def render(items,W,H,k,bg=(222,208,178)):
     im=np.tile(np.array(bg,np.float32),(H,W,1))
     for d,x,y,pose,kw in items:
         p=Puppet(D,d); M=p.solve(x,y,p.h*k,pose,jitter=0,flip=kw.get('flip',False)); fc=kw.get('face'); sw=kw.get('swap',{}); hide=kw.get('hide',())
-        for n in sorted(p.parts,key=lambda n:p.parts[n].get('z',0)):
+        for n in sorted(p.parts,key=lambda n:kw.get('zo',{}).get(n,11.9 if n=='crest' and 'head' not in kw.get('hide',()) else p.parts[n].get('z',0))):
             q=p.parts[n]
             if n in hide or q.get('grp'): continue
             if n=='crest': crest(im,d,M[n],kw.get('c',0.),kw.get('lag',0.)); continue
@@ -30,7 +30,9 @@ def render(items,W,H,k,bg=(222,208,178)):
     return im.clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     A='assets/cut/s17/'; from poses import *
-    k=.62; W,H=2000,1900; it=[]
-    for i,kind in enumerate(('line','col')):
-        it+=[(A+'back_'+kind,500,820+i*930,BACK0,dict(hide=FRONTHEAD+NOBR,c=0 if i==0 else 1)),(A+'sit_'+kind,1450,820+i*930,SIT0,dict(face='sad',hide=('tasA','tasB'),c=0. if i==0 else .6))]
-    Image.fromarray(render(it,W,H,k)).save(sys.argv[1] if len(sys.argv)>1 else 'out/frames/_s17/fool.png')
+    k=.46; it=[]; T=('tasA','tasB'); U=('armUp',)
+    F=lambda **q:{**SIT0,**q}; B=lambda **q:{**BACK0,**q}; z=dict(armL=6.5)
+    L=[('back',B(neck=(-5,0,8)),dict(hide=('hood','earBL','tasBL')+NOBR+U,c=0)),('back',B(neck=(5,0,8,-1,1),armUp=46),dict(hide=('hood','earBL','tasBL','armR')+NOBR,c=0)),('back',B(armUp=0),dict(hide=FRONTHEAD+NOBR+('armR','cape'),c=0)),
+       ('sit',F(armL=26,foreL=22,armR=-34,foreR=-14),dict(hide=T,c=1,face='wonder')),('sit',F(armL=(44,70,0),foreL=22,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(36,70,0),foreL=112,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(20,60,0),foreL=138,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(60,70,0),foreL=60,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z))]
+    for i,(v,q,kw) in enumerate(L): it.append((A+v+('_line' if i<4 else '_col'),330+(i%4)*640,640+(i//4)*700,q,kw))
+    Image.fromarray(render(it,2560,1400,k)).save(sys.argv[1] if len(sys.argv)>1 else 'out/frames/_s17/fool.png')

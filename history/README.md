@@ -188,6 +188,18 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s16/2005_s16_20.90.jpg)
 
+**20:05  s16.** Scene 16: the Geometer measures the Fool, second version of the being.
+
+![](s16/2005_s16_25.60_2.jpg)
+
+**20:05  s16.** Scene 16: the eye opens. Layered wings and separate hands since the first look test.
+
+![](s16/2005_s16_20.90_2.jpg)
+
+**20:05  s03.** Scene 3, second version: a forest full of leaves and eyes.
+
+![](s03/2005_s03_6.75_2.jpg)
+
 **20:06  s01.** Scene 1, first good stills: the real book of about 1500, one candle, and the thread that will mend the world
 
 ![](s01/2006_s01_2.00.jpg)
@@ -204,9 +216,25 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s09/2007_s09_14.40.jpg)
 
+**20:07  s09.** Scene 9: the compass point goes through the page, in the middle of the painted sun.
+
+![](s09/2007_s09_15.80.jpg)
+
 **20:08  s14.** First full frame of the orange world: gods, causeways that all run to the sun, towns on nothing, clouds cut from Durer's Apocalypse.
 
 ![](s14/2008_s14_3.00.jpg)
+
+**20:08  s14.** Scene 14: a god of buildings leans down over the paper strip. First animated version; still crowded.
+
+![](s14/2008_s14_12.80.jpg)
+
+**20:08  s14.** Scene 14: the pale sphere that leads into scene 15.
+
+![](s14/2008_s14_20.90.jpg)
+
+**20:14  s17.** Scene 17: the Fool sits by the hole, the red thread is drawn out.
+
+![](s17/2014_s17_28.90.jpg)
 
 **20:15  s13.** The hinge: the little angel offers a hand, the Fool can only offer the Compass
 
@@ -231,3 +259,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:16  cast.** The shared cast: villagers, cut and jointed from real scans.
 
 ![](cast/2016_cast_villagers.jpg)
+
+**20:17  s04.** s04: preview version 1
+
+[watch the clip](s04/2017_preview.mp4)

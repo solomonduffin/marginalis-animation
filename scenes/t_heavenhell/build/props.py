@@ -29,3 +29,8 @@ for q in('whome/torso.png','helper/body.png','worrier/armR.png','golden/wingL.pn
 # last hairlines, by hand
 for q,l in [('whome/torso.png', [[259, -26], [303, -27], [297, 125], [283, 125], [268, 96]]), ('helper/body.png', [[680, 128], [918, 127], [918, 179], [680, 189]]), ('helper/armR.png', [[418, -87], [654, -122], [661, -71], [480, -44]]), ('worrier/armR.png', [[347, 238], [412, 160], [425, 189], [354, 282]]), ('worrier/torso.png', [[799, 361], [864, 282], [877, 311], [806, 405]])]:
     p=C+q; a=np.asarray(Image.open(p)).copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(l)],255); a[...,3]=np.where(m>0,0,a[...,3]); Image.fromarray(a).save(p)
+for q,l in [('whome/foreL.png', [[185, -6], [224, -12], [238, 129], [214, 133]])]:
+    p=C+q; a=np.asarray(Image.open(p)).copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(l)],255); a[...,3]=np.where(m>0,0,a[...,3]); Image.fromarray(a).save(p)
+import glob
+for p in glob.glob(C+'helper/head*.png'):
+    a=np.asarray(Image.open(p)).copy(); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32([[411, 385], [631, 360], [631, 424], [424, 424]])],255); a[...,3]=np.where(m>0,0,a[...,3]); Image.fromarray(a).save(p)

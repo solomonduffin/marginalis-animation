@@ -11,6 +11,9 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
 **Rim.** These cuts have their paper edge painted in, so the kit's `rim` light is switched off inside the rigs (it drew pale arcs over the joints). Passing rim= does nothing; use parts_fx if you want it on one part.
 **Height** in the draw call is the figure's own height without ears or horns that stick out. "Max" is the height at which the scan is still sharp.
 
+**What is original and what is not.** Repainted by us: both snails (redrawn over the enlarged scan), all `front` rabbit faces, all faces except `calm`. Assembled from two or more pages: pig, rabbit_horn, rabbit_spear, snail_knight, the hellmouth's legs. The rest are the real drawings, cut out.
+**Credits owed.** Ormesby Psalter: CC BY-NC (non-commercial only). Walters W.102 and W.90: CC BY-SA. Getty: CC0.
+
 ## Moves (`scenes/t_drolleries/moves.py`)
 | helper | for | note |
 |---|---|---|
@@ -45,7 +48,7 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
 | **boar** | Boar with a mattock in its mouth | W.102 f. 80v | right | head with tool (-4..5), armR armL (+-5), legL legR (+-12), tail (+-15) | 100 to 700 | B |
 | **neck** | Dog-headed, all neck, orange stockings | Walters W.90 f. 155r | left | neckB (+-16), neckA (+-15), head (-20..20), legs (+-12), tail | 100 to 850 | A |
 | **hood** | A face in a very long hood on two red legs | W.90 f. 67v | left | head (+-10), horn = the hood's tail (+-15), legs (+-12) | 100 to 350, crowd only: the face is faint | C |
-| **snailman** | Bearded gentleman in a snail shell, on his hands | Ormesby Psalter f. 131r | left | head (-6..5), armL armR (+-12). No swappable face | 80 to 420, small scan | B |
+| **snailman** | Bearded gentleman in a snail shell, on his hands | Ormesby Psalter f. 131r | left | head (-3..5, a gap opens at the neck below that), armL armR (+-8). No swappable face | 80 to 420, small scan | B |
 | **knight** | The snail's knight on foot | W.90 f. 134r | left | lance (-12..8), shield (+-10), head (+-10), legL legR (+-10) | 100 to 640 | A |
 
 ## Copy these

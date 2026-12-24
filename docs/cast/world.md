@@ -26,7 +26,7 @@ Walkers sink by joints. Those with no legs (angels, winged head, lantern, sun ma
 - `ACT[name]` holds three ready poses with a face each; `SIZE[name]` is the factor that makes them look the same size as the others.
 
 ## The puppets
-Angles are degrees, positive is clockwise on screen. "Faces" are for `face=`; `calm` is the untouched original. Height is the range in stage pixels that stays sharp; double it for nothing.
+Angles are degrees, positive is clockwise on screen. "Faces" are for `face=`; `calm` is the untouched original. Height is the useful range in stage pixels; the upper end is where the scan runs out of detail.
 
 ### Japan, the night parade
 | name | what | looks to | joints and useful range | faces | height |
@@ -38,7 +38,7 @@ Angles are degrees, positive is clockwise on screen. "Faces" are for `face=`; `c
 | `mask_lady` | Kyosai goblin with a white mask face and a drum | left | body +-5, head +-12, sleeve +-16, hand +-18, drum +-7, footL footR +-12 | left right up shock down happy | 300-950 |
 | `tengu_toy` | tengu with a fan and a small toy | right | body +-6, head -8..40, toy +-12 (child of head), wing +-16, fan +-18, armR +-18, legR +-10, footL +-14 | left right up shock down happy | 300-950 |
 | `nurikabe` | **the cheerful big one**: a soft white three-eyed wall of a beast | right | body +-3, head +-6, legL legR +-14, hind +-12 | left right up shock down blink happy | 300-800, very wide (3.5 : 2.2) |
-| `lantern` | Hokusai's torn paper lantern ghost, floats, no legs | right | body +-12, hair +-14, mane +-5 | left right up shock down happy | 300-950 |
+| `lantern` | Hokusai's torn paper lantern ghost, floats, no legs | right | body +-12, hair +-14 (the loose lock on the right) | left right up shock down happy | 300-950 |
 
 ### Iran, Central Asia, Ottoman Turkey
 | name | what | looks to | joints and useful range | faces | height |
@@ -46,7 +46,7 @@ Angles are degrees, positive is clockwise on screen. "Faces" are for `face=`; `c
 | `div` | demon in the manner of Siyah Qalam; his chains are taken off, the collar stays | three-quarter left | torso +-4, head +-10, skirt +-6, legL legR +-14 | calm2 left right up shock down happy | 300-1100 |
 | `simurgh` | the great bird with long waving plumes; (x,y) is the middle of the body | left, flying level (24 to 44 degrees flatter than on the page) | body +-10, head -11..10, wingL wingR +-28, legs +-6, tailA tailC +-10, tailB +-12, tailA2 tailC2 +-20 | left shock down | 250-900 body box; wingspan and tail about 1.5 x that |
 | `persian_wings` | crowned head with a collar and two long wings | front | head +-6, wingL -22..18, wingR -18..22, tipL tipR +-24 | left right up shock down | 150-550, three times as wide |
-| `elephant_blue`, `elephant_pink` | two winged elephant-headed men | blue right, pink left | torso +-5 (kneel 20), head +-12, trunk +-30, armA armB +-26, wingA wingB +-20, legL legR +-20 | shock up down happy, blue also right, pink also left | 300-950 |
+| `elephant_blue`, `elephant_pink` | two winged elephant-headed men | blue right, pink left | torso +-5 (kneel 20), head +-12, trunk +-30, armA armB +-26, wingA wingB +-18 (blue: always both the same way), legL legR +-20 | shock up down happy, blue also right, pink also left | 300-950 |
 
 ### Mesoamerica
 | name | what | looks to | joints and useful range | faces | height |
@@ -100,4 +100,44 @@ Panels open one after another to the right with alternating folds, and stay slig
 - `research/raw/asia/vishvarupa_mia.jpg`, 6325 x 7866, Public domain, Minneapolis. Superb.
 - `research/raw/asia/vishvarupa_bilaspur.jpg`, 1848 x 3000, CC0, National Museum of Asian Art.
 
-@@WEAK@@
+## Honest notes
+**Strongest:** simurgh, oni, nurikabe, lantern, the three lords, both Ethiopian angels, nasca_sun. Use these near the camera.
+**Weaker, keep them mid-size or in the crowd:**
+- `nurikabe` has a painted mouth that turns down. He is cheerful by his bulk, his wag and `face='happy'` (laughing eyes); the mouth never smiles.
+- `mask_lady` is pale and nearly the colour of the vellum. Give her shadow .5 or a darker ground.
+- `div` has small dark eyes: his glances only read above about 600 px. His arms stay behind his back, as painted, although the chains are gone.
+- `borgia_earth` comes from a 590 px drawing. Never above 600 px.
+- `rake_dog` is one piece except for the head and one leg, so he hops; he cannot swing the rake.
+- `lord_*` in the kneel: some scraps of cloth and strap show at the hip. Put someone's shoulder in front, or keep u at .7. Small ones do not show it.
+- `elephant_*`: pen strokes at the neck stick out a little when torso passes 12.
+- `red_one` and `paracas_flyer` lower themselves only a little: their legs are short.
+- Angels, winged head, lantern and sun mask cannot kneel. They fold and close their eyes.
+**Missing:** the umbrella spirit (its host refused the download again and again), tools with legs, and any Mughal animal. The Qazwini figures are from an Ottoman Turkish copy, not a Persian one.
+**Left out on purpose:** the trophy heads the Nasca figure carries on the cloth, and the demon's chains.
+Seams where a cut runs through a plain area (red_one, cloak_one, elephants) are melted with `fade()` in `scenes/t_world/lib.py`; `build.py` does it by itself after each build.
+
+## One line each, ready to copy
+
+    p = step(t)
+    S.oni.draw(x,y,520,t=t,pose=stride('oni',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.red_one.draw(x,y,520,t=t,pose=stride('red_one',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.cloak_one.draw(x,y,520,t=t,pose=stride('cloak_one',p),face=look(p,('peek','calm','left','calm','right','calm')),seed=1,shadow=.4,rim=.4)
+    S.div.draw(x,y,520,t=t,pose=stride('div',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.persian_wings.draw(x,y,260,t=t,pose=flap('persian_wings',p,.8),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.elephant_blue.draw(x,y,520,t=t,pose=stride('elephant_blue',p),face=look(p,('calm','up','calm','right')),seed=1,shadow=.4,rim=.4)
+    S.elephant_pink.draw(x,y,520,t=t,pose=stride('elephant_pink',p),face=look(p,('calm','up','calm','left')),seed=1,shadow=.4,rim=.4)
+    S.lord_plain.draw(x,y,520,t=t,pose=stride('lord_plain',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.lord_jaguar.draw(x,y,520,t=t,pose=stride('lord_jaguar',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.lord_feather.draw(x,y,520,t=t,pose=stride('lord_feather',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.nasca_dancer.draw(x,y,520,t=t,pose=stride('nasca_dancer',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.ethiopian_green.draw(x,y,380,t=t,pose=flap('ethiopian_green',p,.8),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.ethiopian_halo.draw(x,y,360,t=t,pose=flap('ethiopian_halo',p,.8),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.mask_lady.draw(x,y,520,t=t,pose=stride('mask_lady',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.tengu_toy.draw(x,y,520,t=t,pose=stride('tengu_toy',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.rake_dog.draw(x,y,520,t=t,pose=stride('rake_dog',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.paracas_flyer.draw(x,y,520,t=t,pose=stride('paracas_flyer',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.nasca_sun.draw(x,y,420,t=t,pose=sunrays(p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.nurikabe.draw(x,y,330,t=t,pose=stride('nurikabe',p),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.simurgh.draw(x,y,390,t=t,pose=add(flap('simurgh',p,.7),tailwave(p)),face='left',seed=1,shadow=.4,rim=.4)
+    S.lantern.draw(x,y,470,t=t,pose=dict(body=5*math.sin(p*2),hair=9*math.sin(p*2-.8)),face=look(p),seed=1,shadow=.4,rim=.4)
+    S.borgia_earth.draw(x,y,480,t=t,pose=stride('borgia_earth',p),face=look(p),seed=1,shadow=.4,rim=.4)

@@ -43,7 +43,7 @@ def Image_open(p):
 def LAND(): return next(p for p in('assets/plates/s15/land.jpg','assets/plates/s16/land.jpg','out/frames/s02_7.50.png') if os.path.exists(p))
 D3='out/frames3d/s16/'
 def plaster(S,t,op=1.,**fx):
-    f=int(round(t*24)); p=None
+    f=min(int(round(t*24)),713); p=None
     for g in(0,-1,1,-2,2,-3,3):
         for m in('hi','lo'):
             q=f'{D3}{m}/{f+g:05d}.png'
