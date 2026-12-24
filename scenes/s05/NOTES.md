@@ -138,3 +138,8 @@ Older versions: out/versions/s05_last0 (04:36: the video of 00:59 with the unfin
 MOVED: 3.125 -> 2.5, first touch of his toes on the lid of the barrel (soft wooden tap; the landing behind it stays at 3.125)
 MOVED: 5.75 and 6.0 -> 5.5 and 5.625, the bender and the two women now walk in (no sound needed)
 MOVED: 12.0 -> 11.875, the crown shows at the lower edge one pose earlier (its glint stays at 12.15)
+
+## 06:17, the figure in the close-up (13.5 to 15.6), after the blind critic of 05:55
+- `bake_bust.py`: his free arm comes out from UNDER the edge of the jacket (new armhole, slimmer side, no empty bag beside it), in the worn blue and the soft brown broken line of face and hood; the hand at the crown is new (`GRIP`: four fingers over the rim, thumb under it, the rim's corner in the fork, worked out from the crown's own place in each pose); the fist at the Compass has no finger-nails (`handR_calm.png`); plain gold cuff (its zigzag read as W A V), whole buttons (they read as C and U).
+- `scene.py`: the crown pushes the cock's head of the cap over (`FLP`), it hangs down behind him, so the crown stands clean before the red and we read "too big, slipped over his eyes"; a shadow of the crown falls on hair and face. No event, length, first or last frame changed. The same arm is in the two-shot (11.125 to 13.5).
+- Before this: out/versions/s05_peak (video, code, and the old parts in fool_big/). To go back, copy fool_big/ to assets/cut/s05/ too. Still open: the kneelers at 15.6 to 16, the hard paper edges on the crowd, 15.58 to 15.62 the arms still jump inside the camera move.

@@ -35,7 +35,7 @@ def bend(img,bones):
 fing=im.copy(); fing[...,3]*=1-mask([(58,-4),(100,2),(136,18),(146,26),(138,52),(124,50),(100,40),(60,22)]); th=im.copy(); th[...,3]*=tm
 J=json.load(open(D+'parts.json')); pv=J['hand_offer']['piv']
 f1,f2,f3=(-.80,.60),(-.94,-.34),(-.62,-.78)     # which way each joint of the fingers looks
-for n,(a,b,c,t1,t2) in enumerate(((16,20,18,-4,-6),(36,46,34,-7,-9),(48,62,34,-14,-18)),1):
+for n,(a,b,c,t1,t2) in enumerate(((15,18,14,3,4),(36,46,34,-7,-9),(48,62,34,-14,-18)),1):
     F=bend(fing,[(92,88,7,a,(-1,.1)),(44,72,6,b,(-.8,-.5)),(20,42,5,c,(-.45,-.9))]); T=bend(th,[(148,48,8,t1,(-1,-.4)),(104,30,6,t2,(-1,-.3))])
     # a soft painted shadow of the thumb on the fingers, then the thumb
     sh=cv2.GaussianBlur(np.roll(np.roll(T[...,3],6,0),-3,1),(0,0),5)/255*.5; sh*=1/(1+np.exp((np.arange(W*2)[None]-(P+92)*2)/14.)); F[...,:3]*=1-sh[...,None]*np.array([.8,.95,1.]); A=T[...,3:]/255

@@ -11,6 +11,7 @@ OX,OY,W,H=880,640,1560,1420          # the canvas: torso point (0,0) lies at (OX
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); X,Y=xx-OX,yy-OY
 T,TA=rd(F+'torso.png'); CL=T[70:600,250:470]; CL=np.vstack([CL,CL[::-1]]); CL=np.hstack([CL,CL[:,::-1]])       # the worn blue of the jacket, tiled by reflection
 FI,FA=rd(F+'handR_v4.png'); GO,_=rd(F+'foreL_open.png'); GO=GO[364:388,157:244]
+_g=(GO[2:-2,3:-3]*255).clip(0,255).astype(np.uint8); _g=cv2.inpaint(_g,cv2.dilate((_g.max(-1)<168).astype(np.uint8),np.ones((3,3),np.uint8)),4,cv2.INPAINT_TELEA); GO=cv2.resize(_g,(GO.shape[1],GO.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255          # plain leaf: the zigzag of the cuff looked like the letters W A V
 INK=A(.115,.105,.115); BR=A(.27,.205,.165); rs=np.random.RandomState(7); N=[(lambda n:n/n.std())(bl(rs.randn(H,W).astype(np.float32),s)) for s in(2.,7.,26.)]
 v=lambda a,l:np.array([math.cos(math.radians(a)),math.sin(math.radians(a))])*l
 def seg(p,q):
@@ -98,7 +99,7 @@ def arm(S,E,Wr,hnd,ha=0.,up=False,s=1.18,mir=False):
     inn=n1*tr; f1+=[([E-d1*150-inn*40,E-d1*95-inn*62,E-d1*34-inn*30],4.2),([E-d1*128+inn*8,E-d1*80-inn*30,E-d1*44-inn*2],3.8)]
     cr=E+inn*60 if bend<=50 else E+(inn-d1)*42      # the crook, where all folds meet
     f2=[]; mi=n2*tr
-    for k_,(u,o,l) in enumerate(((4,-46,.9),(30,-40,.8),(62,-26,.7),(98,-8,.6))): q=E+d2*u-mi*o*-1; c0=E+d2*(34+u*.6)+mi*50; f2.append(([c0,(c0+q)/2+d2*(10+4*k_),c0+(q-c0)*l],5.-.5*k_))
+    for k_,(u,o,l) in enumerate(((2,-52,.95),(46,-46,.74),(104,-40,.86))): q=E+d2*u-mi*o*-1; c0=E+d2*(34+u*.6)+mi*50; f2.append(([c0,(c0+q)/2+d2*(12,4,-8)[k_],c0+(q-c0)*l],(4.8,3.6,4.)[k_]))
     f2+=[([E+d2*(L2*.30)-mi*34,E+d2*(L2*.55)-mi*44,E+d2*(L2*.86)-mi*26],3.8),([E+d2*(L2*.52)+mi*18,E+d2*(L2*.7)+mi*4,E+d2*(L2-18)+mi*12],3.6),([E+d2*(L2*.66)-mi*6,E+d2*(L2*.8)-mi*16,E+d2*(L2-18)-mi*10],3.)]
     far=ss(46,84,np.hypot(X-E[0],Y-E[1])); keep=np.where(up_>0,np.maximum(far,ss(-6,18,(X-E[0])*inn[0]+(Y-E[1])*inn[1])*.95*(bend>50)),1.)
     cu,mu=paint(cloth(S,E,60),up_,f1,keep=np.where(lo>0,0,1)); cu=cu*(1-.46*(ss(30,2,hx-X+N[1]*2)*(np.hypot(X-S[0],Y-S[1])<130))[...,None]*A(1.,.92,.8)); cl_,ml=paint(cloth(E,Wr,150),lo,f2,keep=keep)
@@ -109,7 +110,7 @@ def arm(S,E,Wr,hnd,ha=0.,up=False,s=1.18,mir=False):
     else: ch,ah=hand(OPEN if hnd=='open' else FLAT,Wr+d2*18,a2+ha,s,mir)
     c,a=(cu,mu); fa=ss(30,110,np.hypot(X-E[0],Y-E[1])); q=bl(np.roll(np.maximum(ml,ah),(8,-6),(0,1)),6)*.42*fa*(1-ml); c=c*(1-q[...,None]); c,a=over(c,a,ch,ah); c,a=over(c,a,cl_,ml_)
     # the gold cuff, in his own leaf
-    u,w,L,_=seg(E,Wr); g=np.clip((L-u+6)/34,0,1)*22+1; hh=GO.shape; G=cv2.remap(GO,np.clip((w+53)/106*(hh[1]-1),0,hh[1]-1).astype(np.float32),np.clip(24-(L-u+14)/36*23,0,hh[0]-1).astype(np.float32),cv2.INTER_LINEAR); sd=np.minimum(np.minimum(L+14-u+(w/53)**2*-6,u-(L-22)+(w/53)**2*6),53-np.abs(w))+N[0]*.4; mg=ss(-.8,.8,sd); G=G*1.05; k=ss(3.6,1.6,sd)[...,None]; G=G*(1-k)+BR*.8*k; c,a=over(c,a,G,mg,.35)
+    u,w,L,_=seg(E,Wr); g=np.clip((L-u+6)/34,0,1)*22+1; hh=GO.shape; G=cv2.remap(GO,np.clip((w+53)/106*(hh[1]-1),0,hh[1]-1).astype(np.float32),np.clip(24-(L-u+14)/36*23,0,hh[0]-1).astype(np.float32),cv2.INTER_LINEAR); sd=np.minimum(np.minimum(L+14-u+(w/53)**2*-6,u-(L-22)+(w/53)**2*6),53-np.abs(w))+N[0]*.4; mg=ss(-.8,.8,sd); G=G*(1.02+.05*N[1][...,None])*(1-.22*ss(26,50,np.abs(w))[...,None]*A(.7,1.,1.2)); bead=np.minimum(np.abs(L-u+7+(w/53)**2*-6),np.abs(u-(L-15)+(w/53)**2*6)); k=np.maximum(ss(3.6,1.6,sd),.75*ss(1.8,.7,bead+N[0]*.3)); st=np.hypot(np.mod(w+9,18)-9,(u-(L-4)+(w/53)**2*6)); k=np.maximum(k,.8*ss(1.3,.5,np.abs(st-4.2))*(np.abs(w)<46))[...,None]; G=G*(1-k)+BR*.8*k; c,a=over(c,a,G,mg,.35)
     do=cv2.distanceTransform((a<=.5).astype(np.uint8),cv2.DIST_L2,5); rim=ss(4.6,2.8,do+N[0]*.4); al=np.maximum(a,rim); 
     c=np.where((a>.5)[...,None],c,A(.60,.47,.33)); return np.clip(c,0,1),al
 def ik(S,V,L1,L2,reach):

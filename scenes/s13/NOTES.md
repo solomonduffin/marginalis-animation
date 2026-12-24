@@ -106,6 +106,11 @@ Names are those in `research/sound_cues.json`. Music idea from `research/sound.m
 - Final of 24 Dec 05:43: 528 frames, 22.0 s. First frame identical pixel for pixel; the sun in the last frame is the same within the paper grain. Only what stands round the sun in the last frame differs (sleeves, yokes, hands).
 - Still weak: the little angel has one drawn face, so she acts with head, lean and hand; from 18.5 to 19.4 he passes in front of the dim inner rose; the lower left is empty blue on purpose (the place he leaves).
 
+## The refusal from near, 24 Dec 06:01-06:15 (backup, code and video: out/versions/s13_peak)
+- 12.95-15.5: the camera goes in (zoom 2.42, held 13.95-14.75) and comes out again while he begins his circle. His fingertips almost touch hers (13.375-13.5), he takes the hand back to his own breast, stands the Compass at his own belt and has gold eyes only for it. It no longer touches her hand. The three ticks at 14.0 / 14.25 / 14.375 stay where they are: now the first is the point on his belt, the other two are the legs opening click by click (the cue names "the Compass on her hand" are out of date).
+- Her answer: her hand reaches after him (13.75), stays open and empty until 14.5, her head sinks, her eyes close (14.5-15.375), the fingers close on nothing (14.5 / 14.625 / 14.75) and the hand sinks. While he turns she looks up and opens it again (15.5-15.75), so everything from 16.0 on is as before. New: `build/fold.py` (three folded states bent out of her own painted hand), `eyes_goldside`, `near_by`/`CLOSE` in `scene.py`.
+- In the whole scene: the new fists (handR_v4) and a plain cuff with pearls (`build/cuff.py`) in place of the zigzag that looked like a letter. No event has moved. Final of 24 Dec 06:19: 528 frames, 22.0 s; first frame identical pixel for pixel, last frame the same picture (only video compression noise in the sun).
+
 MOVED: 19.9 -> 17.5, the light is first seen (rays 17.4, disc from 17.6, whole from 17.8); from there on it stays in the picture
 MOVED: 18.2 -> 21.4, he does not leave the picture any more; from 18.2 he is small beside the light and still climbing
 MOVED: 18.5 -> 18.25, she has raised her face after him

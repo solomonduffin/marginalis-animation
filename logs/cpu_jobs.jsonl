@@ -236,3 +236,7 @@
 {"at": "06:08:51", "label": "sound mix", "wait": 0.0, "run": 88.2}
 {"at": "06:11:32", "label": "s04 bake peak", "wait": 0.0, "run": 67.3}
 {"at": "06:12:54", "label": "s15 ink cut", "wait": 0.0, "run": 224.0}
+{"at": "06:16:53", "label": "sound mix", "wait": 0.0, "run": 224.9}
+{"at": "06:17:48", "label": "s04 bake peak", "wait": 207.3, "run": 54.2}
+{"at": "06:18:13", "label": "s15 ink cut", "wait": 0.0, "run": 311.1}
+{"at": "06:20:51", "label": "sound mix", "wait": 0.0, "run": 118.5}

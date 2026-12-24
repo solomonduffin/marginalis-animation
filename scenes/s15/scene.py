@@ -56,10 +56,21 @@ def quad(M,x,y,w,h,n=2): X,Y=np.meshgrid(np.linspace(x,x+w,n),np.linspace(y,y+h,
 def lidpose(t,a):
     """the cap keeps the place, size and tilt of the frame before the tear and moves from there: matrix, and where he is on it"""
     b=act.fool(T0); i0=act.isle(act.TEAR); e=1-ramp(t,act.TEAR,act.TEAR+.4); s=a['h']/act.TOP; x=a['x']+(b['x']-i0[0])*e; y=a['y']+(b['y']-i0[1])*e; w=math.radians(a['irot']); c,q=s*math.cos(w),s*math.sin(w); M=np.array([[c,-q,x-c*b['x']+q*b['y']],[q,c,y-q*b['x']-c*b['y']],[0,0,1.]])
-    st=ramp(step(t),15.25,15.5); return M,dict(x=x,y=y,h=b['h']*s,rot=b['rot']*(1-st)+a['irot']*(.8+.2*(1-st))),s
+    st=ramp(step(t),15.25,15.5); g=ramp(step(t),15.25,15.375); return M,dict(x=x-20*s*g,y=y-4*s*g,h=b['h']*s,rot=b['rot']*(1-st)+a['irot']*(.8+.2*(1-st))),s
+def edge(cv,M,t):
+    """the torn lower edge of the cap: the thickness of the paper, and what is left of the gold"""
+    P=CUT['pts']@M[:2,:2].T+M[:2,2]; fr=CUT['free']; k=0; N=len(P); z=lens(t)[0]
+    while k<N:
+        m=k
+        while m<N and fr[m]: m+=1
+        if m-k>3:
+            p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in P[k:m:2]],False)
+            for w,dy,co in ((3.6,1.6,(.13,.08,.05,.8)),(2.6,.4,(.80,.68,.48,1.))): cv.save(); cv.translate(0,dy); cv.drawPath(p,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeJoin=skia.Paint.kRound_Join,Color4f=skia.Color4f(*co))); cv.restore()
+            leaf(cv,P[k:m]-[0,2.4],np.full(m-k,2.6),11,1.,(t*.8)%1.4)
+        k=m+1
 def under(S,t,M):
     """its folds spring out below it, like a paper lantern; first there is only the dark edge"""
-    q=keys(t,[(0,.10),(act.TEAR+.16,.13),(act.TEAR+.42,1.10),(act.TEAR+.54,.94),(act.TEAR+.66,1.)]); p0,p1=np.array([-6.,-150.]),np.array([236.,-138.]); d=p1-p0; n=np.array([-d[1],d[0]]); L=math.hypot(*d); H=L*549/1404*q; X,Y=np.meshgrid(np.linspace(0,1,9),np.linspace(0,1,9)); P=p0+X[...,None]*d+Y[...,None]*n/L*H; P=np.stack([M[0,0]*P[...,0]+M[0,1]*P[...,1]+M[0,2],M[1,0]*P[...,0]+M[1,1]*P[...,1]+M[1,2]],-1); k=.40+.52*min(max(q,0),1); S.mesh(S.under,P,shade=(.62+.38*np.minimum(Y*3,1))*k)
+    q=keys(t,[(0,.10),(act.TEAR+.25,.12),(act.TEAR+.50,1.10),(act.TEAR+.62,.94),(act.TEAR+.74,1.)]); p0,p1=np.array([-6.,-150.]),np.array([236.,-138.]); d=p1-p0; n=np.array([-d[1],d[0]]); L=math.hypot(*d); H=L*549/1404*q; X,Y=np.meshgrid(np.linspace(0,1,9),np.linspace(0,1,9)); P=p0+X[...,None]*d+Y[...,None]*n/L*H; P=np.stack([M[0,0]*P[...,0]+M[0,1]*P[...,1]+M[0,2],M[1,0]*P[...,0]+M[1,1]*P[...,1]+M[1,2]],-1); k=.40+.52*min(max(q,0),1); S.mesh(S.under,P,shade=(.62+.38*np.minimum(Y*3,1))*k)
     # the shadow of the cap on the ball while it is near
     return
 def fool(S,t):
@@ -75,11 +86,18 @@ def fool(S,t):
     k=(1.-.10*d)*a.get('dim',1.)
     k=min(k*1.04,1.)
     if 'isl' in a:      # he stays exactly where he was: the same castle, the same two men, the same folds, cut loose
-        k=1.; M,b,q=lidpose(t,a); a.update(b); under(S,t,M)
+        k=1.; M,b,q=lidpose(t,a); a.update(b); sh=1-ramp(t,15.3,15.75)
+        if sh>0:      # its shadow lies in the hole it leaves
+            Q=M.copy(); Q[:2,2]+=(16,26-.0*q)
+            with S.group(keep=True) as lm: S.draw2d(sil(t),key=None,screen=True)
+            with S.group(keep=True) as sg: S.sprite_m(S.lid,Q@np.array([[1,0,-100.],[0,1,-480.],[0,0,1]]),tint=(.02,.02,.03))
+            S.layer(sg,mask=lm['tex'],opacity=.62*sh*ramp(t,act.TEAR,act.TEAR+.08))
+        under(S,t,M)
         S.mesh(S.lid,quad(M,-100,-480,480,480),screen=False,tint=(1.03,1.02,1.))
+        S.draw2d(lambda cv:edge(cv,M,t),key=None,screen=True)
         if step(t)<15.375:
             fn=before(S,act.fool(T0)|{'z':act.fool(T0)['depth']},T0,geo.camF(T0))
-            with S.group(keep=True) as mk: S.draw2d(lambda c:(c.save(),c.concat(skia.Matrix([float(v) for v in M.reshape(-1)])),fn(c),c.restore()),key=None,screen=True)
+            with S.group(keep=True) as mk: S.draw2d(lambda c:(c.save(),c.concat(skia.Matrix([float(v) for v in M.reshape(-1)])),fn(c),c.drawRect(skia.Rect(228,-160,360,-20),skia.Paint(Color=0xffffffff)),c.restore()),key=None,screen=True)
             mask=mk['tex']
     elif t<10.4 and not A:      # clear air behind him in the busiest shot
         q=ramp(t,geo.TC,geo.TC+.25)*(1-ramp(t,9.7,10.4)); S.points([[a['x'],a['y']-h*.48]],[[h*1.9,h*2.1]],(.76,.735,.66,.44*q),screen=True)
@@ -114,9 +132,6 @@ def line(S,t):
     if q<.55:
         h=P[-1]; tip=P[0]; S.points([tip[:2]],[max(16,60*(1-q/.35))],(1.3,.95,.42,.6*(1-q/.55)),blend='add',screen=True)
         if q<.42: S.points([h[:2]],[30 if n<11.5 else 46*(1-(q-.2)/.22)],(1.4,1.05,.5,.8),blend='add',screen=True)
-def rim(t,n=73,k=1.):
-    """the cut line on the crest, the half that looks at us: it runs over the edges of the folds in teeth, like the edge of the cap; its ends lie on the outline of the land"""
-    cx,cy,rx,ry,yl,yr=act.cut(t); x=cx+rx*k*np.linspace(-1,1,n); u=(x-cx)/rx; tooth=np.abs((np.linspace(0,9,n))%1-.5)*2; return np.stack([x,yl+(yr-yl)*(u+1)/2+ry*np.sqrt(np.clip(1-(u/k)**2,0,1))+(tooth-.5)*11*k*np.clip((1-np.abs(u/k))*8,0,1)],-1)
 def cutline(t):
     """the line of the cut on the folded paper itself: it climbs over every fold"""
     X=geo.ap(geo.body(geo.told(t)),geo.paper(t)).reshape(-1,3)[geo.TR[CUT['tri']]]; return geo.pxc((X*CUT['ba'][...,None]).sum(1),geo.camF(t))[:,:2]
@@ -124,7 +139,7 @@ def spark(cv,p,t,r=20.,seed=0):
     """where the point cuts: short burin strokes, no glow"""
     n=int(t*12); 
     for i in range(9):
-        a=2*math.pi*(i+rnd(seed,n,i)*.7)/9; r0=r*.30; r1=r*(.55+.6*rnd(seed,n,i,'b')); cv.drawLine(float(p[0]+r0*math.cos(a)),float(p[1]+r0*math.sin(a)),float(p[0]+r1*math.cos(a)),float(p[1]+r1*math.sin(a)),skia.Paint(AntiAlias=True,StrokeWidth=1.7,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(1.,.86,.50,.95)))
+        a=2*math.pi*(i+rnd(seed,n,i)*.7)/9; r0=r*.30; r1=r*(.55+.6*rnd(seed,n,i,'b')); cv.drawLine(float(p[0]+r0*math.cos(a)),float(p[1]+r0*math.sin(a)),float(p[0]+r1*math.cos(a)),float(p[1]+r1*math.sin(a)),skia.Paint(AntiAlias=True,StrokeWidth=1.7,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(1.,.78,.36,.95)))
 def ring(S,t):
     """the second line of his Compass: he only wanted to hold on. From the point down to the cut, then both ways round, over the folds"""
     if not act.RING-.02<=t<act.TEAR: return
@@ -138,7 +153,7 @@ def ring(S,t):
                 while m<i2 and fr[m]: m+=1
                 if m-k>3: leaf(cv,P[k:m],np.full(m-k,5.2),11,1.,q)
                 k=m+1
-            if q<1: spark(cv,P[i1],t,17,1); spark(cv,P[i2-1],t,17,2)
+            if q<1: spark(cv,P[i1],t,12,1); spark(cv,P[i2-1],t,12,2)
         else: spark(cv,tip+(P[i0]-tip)*g,t,17,3)
     S.draw2d(f,key=None,screen=True,emit=.10)
 def chips(S,t):
@@ -147,14 +162,29 @@ def chips(S,t):
     if not 0<=u<.75: return
     P=cutline(T0); st=step(t)-act.TEAR+.06
     def f(cv):
-        for i in range(16):
-            p=P[int(rnd('c',i)*(len(P)-1))]; vx=(p[0]-115)*1.5+90*(rnd('x',i)-.5); vy=-60-150*rnd('y',i); x=p[0]+vx*st; y=p[1]+vy*st+420*st*st; r=2.2+3.2*rnd('r',i); w=6.28*rnd('w',i)+st*14; co=[(.80,.68,.48),(.52,.60,.28),(.70,.47,.30),(.45,.62,.64)][i%4]; q=skia.Path(); q.addPoly([skia.Point(float(x+r*e*math.cos(w+b)),float(y+r*e*.7*math.sin(w+b))) for b,e in ((0,1.2),(1.7,.8),(3.0,1.1),(4.6,.7))],True); cv.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*co,float(1-ramp(u,.5,.75)))))
+        for i in range(11):
+            p=P[int(rnd('c',i)*(len(P)-1))]; vx=(p[0]-115)*1.5+90*(rnd('x',i)-.5); vy=-60-150*rnd('y',i); x=p[0]+vx*st; y=p[1]+vy*st+420*st*st; r=2.+2.4*rnd('r',i); w=6.28*rnd('w',i)+st*14; co=[(.80,.68,.48),(.50,.52,.28),(.66,.46,.30),(.72,.62,.44)][i%4]; q=skia.Path(); q.addPoly([skia.Point(float(x+r*e*math.cos(w+b)),float(y+r*e*.7*math.sin(w+b))) for b,e in ((0,1.2),(1.7,.8),(3.0,1.1),(4.6,.7))],True); cv.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*co,float(1-ramp(u,.5,.75)))))
     S.draw2d(f,key=None,screen=True)
 def sil(t):
     CF=geo.camF(t); X=geo.ap(geo.body(geo.told(t)),geo.paper(t).reshape(-1,3)); q=geo.pxc(X,CF)[geo.TR]; q=q[q[...,2].min(1)>.3]
     def f(cv):
         pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.2)
         for k in q: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in k[:,:2]],True); cv.drawPath(p,pa)
+    return f
+def rest(t):
+    """the outline of the ball without the piece that was cut out"""
+    CF=geo.camF(t); X=geo.ap(geo.body(geo.told(t)),geo.paper(t)).reshape(-1,3); q=geo.pxc(X,CF); lm=float(geo.ss(t,16.3,17.1))*(CUT['s'].max()+.01); v=CUT['s']; o=[]
+    for tr in geo.TR:
+        if q[tr,2].min()<.3: continue
+        e=[]
+        for a,b in ((0,1),(1,2),(2,0)):
+            A,B=tr[a],tr[b]
+            if v[A]<=lm: e.append(q[A,:2])
+            if (v[A]<=lm)!=(v[B]<=lm): k=(lm-v[A])/(v[B]-v[A]); e.append(q[A,:2]*(1-k)+q[B,:2]*k)
+        if len(e)>2: o.append(e)
+    def f(c):
+        pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.)
+        for e in o: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in e],True); c.drawPath(p,pa)
     return f
 def marotte(S,t):
     """it has climbed after him and comes too late: alone on top of the finished ball, it looks up at him. He does not look back"""
@@ -164,12 +194,12 @@ def marotte(S,t):
     po=pick(s,[(0,dict(head=-10,stick=6)),(16.,dict(head=8,stick=-6,crest=16)),(16.125,dict(head=16,stick=6,crest=-14,earL=12,earR=-10)),(16.5,dict(head=20,stick=8,crest=-20)),(16.75,dict(head=2,stick=4,crest=20,earL=-14,earR=14))]); fa=pick(s,[(0,'curious'),(16.125,'wonder'),(16.5,'worry'),(16.75,'sad')])
     with S.group(keep=True) as g: S.mar.draw(x,y,h,t=t,pose=add(po,dangle(t,.8)),face=fa,swap={'eyes':'up'} if 16.125<=s<16.75 else {},flip=True,seed=8,jitter=.5,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(1.08,1.04,.96))
     if up<-.01 or y>cy: 
-        with S.group(keep=True) as m: S.draw2d(sil(t),key=None,screen=True)
+        with S.group(keep=True) as m: S.draw2d(rest(t),key=None,screen=True)
         S.layer(g,mask=m['tex'],invert=True)
     else: S.layer(g)
 def lens(t):
     """the page comes nearer while he is alone up there; close for the cut; it draws back as the cap lifts"""
-    ss=lambda a,b:float(geo.ss(t,a,b)); w=.20*ss(10.8,12.6)*(1-ss(14.95,16.)); u=ss(13.8,14.5)*(1-ss(15.06,15.66)); return 1+w+.42*u,150*w-195*u,100*w+172*u
+    ss=lambda a,b:float(geo.ss(t,a,b)); w=.20*ss(10.8,12.6)*(1-ss(14.95,16.)); u=ss(13.8,14.5)*(1-ss(15.06,15.66)); return 1+w+.42*u,150*w-195*u,100*w+205*u
 def draw(S,t):
     z,x,y=lens(t)
     if z>1.0005:

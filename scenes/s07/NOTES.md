@@ -120,3 +120,7 @@ babel_getty_ms33 (stone, mortar, windows, doors, masons, hoist, wood), weltchron
 
 MOVED: 18.3 -> 18.2, the feet of the carriers in the fall (floors now come one by one: cloud 17.4, trumpets 17.8, feet 18.2, wheel 18.55; a short whoosh between two floors)
 MOVED: 18.36 -> 18.60, the red-brown streaks begin (as torn paper: a rip fits)
+
+06:14, THE LETTING GO (backup: out/versions/s07_peak; new code: bake_peak.py, letgo() and the first part of tumble() in scene.py; new pictures: king2/let_a..d.png, king2/eyes_onegold.png). His eyes: 15.25 he glances at the Compass, still smiling; 15.375 one eye gold, the other his own, the mouth trembles; 15.5 both gold; 15.625 wide and empty.
+The hand, in the pen and size of his fist: 16.25 the forefinger lifts, 16.375 (hand opens, as before) two fingers and the thumb, 16.5 all open, 16.625 wide. It stays in front of the staff; the Marotte slides down behind it, its face slips off his fingertips at 16.75 to 16.9 and it falls clear of his arm and robe before it turns over. The empty hand stays in the air.
+No event, no length moved; the last five poses of the fall, first and last frame are as they were (no new MOVED line). Weak: the falling head covers one of the two small people on the right for two poses (16.9 to 17.05); at 17.25 to 17.3 it still crosses the ermine edge of the train.

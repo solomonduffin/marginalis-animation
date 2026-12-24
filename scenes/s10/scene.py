@@ -295,7 +295,7 @@ def tug(S,t,p,rm,L):
     HA,HD=352,352
     yg=grounded(S,p,[(S.stocking,X,Y,HD,kd)])[0][2]
     if k<8: Y=yg
-    Ma=S.helper.solve(x,y,HA,ka['pose'],False,r,1.,1.,92,p); Md=S.stocking.solve(X,Y,HD,kd['pose'],False,R,1.,1.,91,p); arm=k<15; hA=hD=None; G=grips(S,o,Ma,Md,p) if arm else None
+    Ma=S.helper.solve(x,y,HA,ka['pose'],False,r,1.,1.,92,p); Md=S.stocking.solve(X,Y,HD,kd['pose'],False,R,1.,1.,91,p); arm=k<17; hA=hD=None; G=grips(S,o,Ma,Md,p) if arm else None
     if k<8: hA,hD=G['aN'],G['dN']
     # one plays, one sings. The singer has the bare part of the sky for herself; only the blow stops her, for four poses
     hit=p-HIT; hush=0<=hit<.5; n_=int(round(p*8)); gf='oh' if hush else ('wide','wide','half','wide','wide','wide','half','blink')[n_%8]; sw=0 if hush else math.sin(p*2.4); GH=310
@@ -319,7 +319,11 @@ def tug(S,t,p,rm,L):
             for n in('legL','legR'): u,v=max((S.stocking.point(Md,n,a,b) for a,b in S.stocking.soles[n]),key=lambda q:q[1]); S.points([(u+6,v-3)],[(84,17)],(.05,.02,.06,.62))
     devil=lambda:wave(S,p,[(S.stocking,X,Y,HD,dict(kd,hide=('arms',)) if arm else kd)],L,rm,.42,shk=.7,hm=S.hr,amb=(1.08,1.04,1.))
     if arm: tugarms(S,p,G,'back',L)
-    if k<8: soles(); devil()
+    if k<8:
+        soles(); dg=devil(); keep=S.hr
+        if keep:                # the shadow of the strip falls on him, too
+            with S.group(keep=True) as S.hr:
+                with S.group(mask=dg['tex'],invert=True): S.layer(keep)
     ribbon(S,p,o,tugribbon(p,o,hA,hD),L,friend)
     if k>=8:
         soles(); devil()
@@ -351,7 +355,7 @@ def grips(S,o,Ma,Md,p):
     if k<8:
         rd_=[88,80,74,106,114,116,86,76][k]; ra=[88,96,100,74,66,64,86,100][k]; u=np.array([1.,.3]); u/=np.hypot(*u)
         for _ in range(4): aF=G['saF']+u*ra+np.array([0,10]); dF=G['sdF']-u*rd_+np.array([0,30]); u=(dF-aF)/np.hypot(*(dF-aF))
-        G.update(u=u,aF=aF,aN=aF-u*31,dF=dF,dN=dF+u*40); o['grip']=[G['aF'],G['aN'],G['dF'],G['dN']]; dN=G['dN']; v=P_(S.stocking,Md,'torso',352,380)-dN; o['side']=dN+v*.45+u*np.dot(v,u)*.55
+        G.update(u=u,aF=aF,aN=aF-u*31,dF=dF,dN=dF+u*40); o['grip']=[G['aF'],G['aN'],G['dF'],G['dN']]; dN=G['dN']; v=P_(S.stocking,Md,'torso',352,380)-dN; o['side']=dN+v*.35+u*np.dot(v,u)*.65+u*16
     elif k<10:
         dF=G['sdF']+np.array([(-52,-62),(-14,-88)][k-8]); dN=dF+np.array([(36,-14),(38,-16)][k-8]); G.update(dF=dF,dN=dN); o.update(tail=1,g1=dF,g0=dN,grip=[dF,dN])
     return G
@@ -368,18 +372,19 @@ def tugarms(S,p,G,part,L):
                 if part=='back': limb(S,w,sF,wrist(w,qF,an,sx),L1,L2,bend,hw); hand(S,w,'palm',qF,an,sx<0); hand(S,w,'thumb',qN,an,sx<0)
                 else: hand(S,w,'tips',qF,an,sx<0); limb(S,w,sN,wrist(w,qN,an,sx),L1,L2,bend,hw); hand(S,w,'fist',qN,an,sx<0)
             else:                       # open and empty
-                if c=='a': j=min(k-8,6); vF=[(90,-24),(88,-30),(84,-34),(84,-30),(82,-26),(80,-20),(78,-14)][j]; vN=[(84,14),(80,18),(78,16),(76,22),(74,26),(72,30),(70,34)][j]
-                else: j=min(k-10,4); vF=[(-58,-86),(-66,-70),(-40,-92),(-56,-80),(-48,-86)][j]; vN=[(18,-96),(34,-80),(6,-96),(22,-88),(14,-92)][j]
+                if c=='a': j=min(k-8,8); vF=[(90,-24),(88,-30),(84,-34),(84,-30),(82,-26),(80,-20),(78,-14),(82,-6),(86,2)][j]; vN=[(84,14),(80,18),(78,16),(76,22),(74,26),(72,30),(70,34),(74,34),(80,34)][j]
+                else: j=min(k-10,6); vF=[(-58,-86),(-80,-58),(-52,-86),(-68,-72),(-60,-80),(-84,-52),(-94,-26)][j]; vN=[(18,-96),(-20,-88),(2,-97),(-12,-90),(-6,-94),(-62,-76),(-84,-46)][j]
                 for far in((False,) if part=='front' else (True,)):
                     a,v=(sF,vF) if far else (sN,vN); b=a+np.array(v,float); T=limb(S,w,a,b,L1,L2,1 if c=='a' else (-1 if far else 1),hw); ang=up(T)+(0 if c=='a' else (-10 if far else 12)); r=math.radians(ang); s=1.12; q=b+np.array([math.sin(r),-math.cos(r)])*14*FS[w]*s; hand(S,w,'open',q,ang,(c=='a')!=far,s)
     if not getattr(S,'cpu',0): g['tex'].build_mipmaps()
-    dropsh(S,g,(9,16),.34,S.hr if part=='back' else None); lit(S,g,L,rw=4,rim=.5,dark=.10,hem=.5,amb=(1.06,1.03,1.))
+    dropsh(S,g,(9,16),.34,S.hr if part=='back' else None); lit(S,g,L,rw=4,rim=.18 if part=='front' else .5,dark=.10,hem=.25 if part=='front' else .5,amb=(1.06,1.03,1.))
 S_=[None]
 def ribbon(S,p,o,ctl,L,mid=None):
     """mid(): who stands between the scroll and its shadow, so that the shadow does not fall on his face"""
     n=170; us=np.linspace(0,1,n); m=len(ctl)-1; Pt=np.array([bez(ctl,u) for u in us])
     if not o['free']:                                      # pulled tight: a straight line from hand to hand, trembling
         f=us*m-5; k=(f>0)&(f<1); a,b=np.array(ctl[5],float),np.array(ctl[6],float); q=f[k][:,None]; nn=np.array([-(b-a)[1],(b-a)[0]])/np.hypot(*(b-a)); Pt[k]=a+(b-a)*q+nn*(np.sin(math.pi*q)*(5 if o['pull']<0 else 2)+1.6*np.sin(q*22+p*40)*np.sin(math.pi*q))
+        h=us*m-6; k=h>0; q=(np.clip(h[k],0,2)/2)[:,None]; A,B_,C_=(np.array(ctl[i],float) for i in(6,7,8)); K_=2*B_-(A+C_)/2; Pt[k]=A*(1-q)**2+2*K_*q*(1-q)+C_*q*q        # the loose end: one calm curve from his rear fist, under his arm and out
     T_=np.gradient(Pt,axis=0); T_/=np.maximum(np.hypot(*T_.T),1e-6)[:,None]; N=np.stack([-T_[:,1],T_[:,0]],1); s=np.r_[0,np.cumsum(np.hypot(*np.diff(Pt,axis=0).T))]
     w=1.2+50*smooth_a(us/.62); tw=np.cos(us*13-p*1.6)*.42+.66; tw=np.clip(tw,.2,1.); tight=smooth_a((us-.40)/.12); tw=tw*(1-tight)+1.*tight
     if not o['free']:

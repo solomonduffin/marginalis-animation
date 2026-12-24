@@ -452,10 +452,10 @@ def insert(S,R):
         if S.w10 is None: S.w10=_mod('s11_w10','scenes/s10/world.py')
         with S.group(keep=True) as g: S.w10.rift(S,-960,-470,470,side=1.)
         S.w10.tear(S,-960,-470,270,R,.85,5,g)
-    S.sprite('assets/plates/s02/far3.png',60,170,w=2500,anchor=(.5,0),z=1800,flat=.22,flatcol=(.62,.76,.88)); mx,my,mk=250,720,.98; S.sprite(P+'middle.png',mx,my,scale=mk,anchor=(.5,1),z=700,flat=.14,flatcol=(.50,.62,.76))
+    S.sprite('assets/plates/s02/far3.png',60,170,w=2500,anchor=(.5,0),z=1800,flat=.22+.60*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.62,.62),(.76,.20),(.88,.14)))); mx,my,mk=250,720,.98; S.sprite(P+'middle.png',mx,my,scale=mk,anchor=(.5,1),z=700,flat=.14+.30*dk,flatcol=tuple(lerp(a,b,min(1,1.6*dk)) for a,b in((.50,.30),(.62,.08),(.76,.09))))
     for ex,ey in((557,435),(451,435)): S.sprite(C+'eye_shut.png',mx+(ex-752)*mk,my+(ey-992)*mk,w=70*mk,z=700,flat=.14,flatcol=(.50,.62,.76))      # the red house has obeyed nobody: it sleeps already
     # the last house
-    hx,hy,hk=205,-330,1.5; f=dict(shadow=.4,shadow_blur=22,shadow_off=(10,12)); S.sprite(C+'pcity.png',hx,hy,scale=hk,anchor=(0,0),tint=(1.0,.97,.92),sat=1.2,contrast=1.1,z=60,**f)
+    hx,hy,hk=205,-330,1.5; f=dict(shadow=.4,shadow_blur=22,shadow_off=(10,12)); S.sprite(C+'pcity.png',hx,hy,scale=hk,anchor=(0,0),tint=(1.-.26*dk,.97-.37*dk,.92-.36*dk),sat=1.2,contrast=1.1,z=60,**f)
     for i,(ex,ey,w) in enumerate(((237,249,132),(331,249,132),(513,164,74))):
         X,Y=hx+ex*hk,hy+ey*hk; m=n+(2 if i==2 else 0); k=LID[m] if m<len(LID) else 0.; new=m==len(LID); S.points([[X,Y]],[[w*1.25,w*.95]],(.05,.02,.03,.8),z=60)
         if k>0:

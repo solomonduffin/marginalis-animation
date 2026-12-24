@@ -17,3 +17,5 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 FROM THE DIRECTOR, 06:00.
 "Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
 
+FROM THE DIRECTOR, 06:14, after watching your final of 06:14.
+Now one sees him go. Finished; nothing more here.

@@ -71,7 +71,7 @@ def frame(n):
             p=w['tex']%K if walk else w['tex']; k=tex(p,walk); m,d=quadm(M,w['w'],w['h'],w.get('crop',(0,0,1,1)),CF,(k[0].width(),k[0].height()))
             if m is None: old=None; continue
             if cutoff and ('castle' in p or w.get('name') in lid.ON+lid.HID and w.get('side',1)>0): continue      # they are on the cap (lid.py)
-            if t>=(15.62 if cutoff else TAKE) and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
+            if t>=(15.37 if cutoff else TAKE) and (mar or 'castle' in p): gone.append((m,k,9 if mar else 19)); continue
             L.append((d-(.25 if walk else .1),'walk' if walk else 'pop',(m,k)))
             if 'castle' in p:
                 e=geo.pxc(np.array([(-w['w']/2,0,0),(-w['w']/2,0,w['h']),(w['w']/2,0,0),(w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3],CF)[:,:2]+[960,540]

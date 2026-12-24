@@ -185,3 +185,13 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **06:11** s14 final 06:10 watched: finished (brass ring on the nail).
 
 **06:12** s03 final 06:12 watched: finished.
+
+**06:14** s02 final 06:14 watched: finished (the exit is seen).
+
+**06:19** 06:16 complete film built: 6:16.4, 9033 frames, all scenes final. Watch-through by three fresh critics running.
+
+**06:19** s13 final 06:19 watched: the refusal reads now. Finished. Film 06:16 measured: -16.1 LUFS, peak -2.2 dBFS.
+
+**06:20** s07 final 06:19 watched: letting go and fall read. Finished.
+
+**06:20** s11 final 06:20 watched: he pulls the sun down himself. Superb, finished.

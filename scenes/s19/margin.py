@@ -83,9 +83,6 @@ class Margin:
         s.lk=lk
         if p<OFF: s._snail(p,t)
         elif p<OFF+2.: g=s._layer(p,t,1.); c=S.cam; S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),LIP=LIP))          # the paper snail ends at the edge of the leaf; the rest is drawn by cross()
-        q=p-SIT-.125
-        if 0<=q<1.:          # the last light is put out: a breath of smoke from under its foot, on both sides
-            for j in range(9): sd=-1 if j%2 else 1; r=q*(60+17*j); S.points([(HX+4+sd*(26+r*.42+9*math.sin(j*2.3+q*5)),HY+34-r*1.05-6*(j%3))],[30+74*q+5*(j%4)],(.30,.25,.21,.50*(1-q)**1.3*(.5 if j>5 else 1.)))
         s._fool(p,t); return lk
     def rays(s,p,lk):
         """cut-paper gold round the last pinhole: ten leaves, long and short, that twitch from pose to pose and go in when the light is squeezed out"""

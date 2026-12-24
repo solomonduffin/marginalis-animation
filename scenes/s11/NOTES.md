@@ -76,3 +76,8 @@ MOVED: 13.25 -> 13.38 (small) and 13.38 -> 13.62 (big), the last house shuts its
 MOVED: 13.75-14.38 -> gone, the rattling of the Compass
 MOVED: 14.50 -> 13.88, his sigh
 MOVED: new at 14.25, his eyes turn gold
+
+
+24 December, 06:15, the one repair (before: out/versions/s11_peak/): the close framing now runs 12.75-15.375 and HE pulls the evening down. The small sun of s05 stands in the sky from 12.75; 14.38 the Compass sinks at the left, 14.50 it comes up in his other hand, 14.62 open round the sun, 14.75 shut on it (its rays go out, 14.88 its face sleeps), 15.00-15.25 dragged down out of the picture while the light goes orange, then red. Cut wide at 15.375: sky already orange, the red sun goes on sinking beside him to its old place (0,-60), there at 16.12. Length, first and last frame as before; the events after 15.4 keep their times. This replaces "14.75 Wide again" above.
+Known weak: he changes the Compass from one hand to the other below the picture (14.38-14.50), nobody sees how; in the wide shot he turns away at 15.88 because the last frame belongs to s12, too.
+MOVED: 14.75 -> 15.375, the cut to the wide shot; hops and bells of the Marotte at 14.88 and 15.25 -> gone (she is not in the picture); NEW at 14.62 a rising ring of metal, 14.75 the Compass snaps shut on the sun (small bright click, the light flinches), 15.00-15.25 one long heavy drag downwards, going into the gong

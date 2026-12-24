@@ -56,6 +56,7 @@
 - **Meadow** (bake_r8.py turf): drawn grass combed by the wind, leaning blades on the ridge, small flowers. g_slope8, g_blades8.
 - Pale ring in the leaves and scratches on the middle trunk covered (bake_r8.py spots; originals in assets/cut/s03/before_r8). The two mushrooms, which looked like discs, are gone. A hint of brow and muzzle at the eyes. Rays of uneven weight, some lying over trunks.
 - Not done: the stag, owl and fox are still from different hands; the hills in the flight (9.4 to 10) are still plain strips of grass; the first half second is still only bark; the shut lids are still one design.
+- **State (06:13):** final rendered 06:12, 252 frames, 10.5 s. First and last frame equal to the version of 05:20 (mean difference 0.009 of 255); last frame against the first of s04 (05:50) 0.08. Best still: 5.29. s02 is being rendered again: if its last frame changes, see fit_in.py.
 - Version before this round: out/versions/s03_r1_0547 (s03_r1 holds the still older one of 04:56 and was left alone).
 
 ## Weak spots (older)

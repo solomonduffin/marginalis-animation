@@ -37,7 +37,7 @@ def headp(name,kind,yaw,pit,eye,pup,mouth,brow,seed,lid=0.):
     k.out('pk_'+name,flake=.20,seed=seed)
 if 'wall' not in sys.argv:
     figp('D_reach','D',(100,90,18,-12),40,9); figp('D_push','D',(103,88,8,-6),41,9); figp('D_hit','D',(106,100,2,-20),42,9); figp('D_drop','D',(100,94,72,84),43,9)
-    figp('C_look','C',(108,96,64,-34),30,7); figp('C_reach','C',(116,120,50,-4),31,7,(196,140)); figp('C_hide','C',(118,-64,62,244),32,7)
+    figp('C_look','C',(108,96,66,-74),30,7,(170,120)); figp('C_reach','C',(116,120,40,-8),31,7,(150,95)); figp('C_hide','C',(118,-64,62,244),32,7)
     headp('hD_see','D',.62,.12,1.08,1.,'w',9,34); headp('hD_fear','D',.60,.06,1.24,.80,'wob',12,34); headp('hD_hit','D',.42,.0,1.36,.58,'o',14,34); headp('hD_still','D',.0,.04,1.36,.50,'o',12,34); headp('hD_ask','D',-.60,.10,1.22,.80,'wob',13,34)
     headp('hC_see','C',.60,.06,1.05,1.,'w',8,33); headp('hC_fear','C',.62,.14,1.26,.72,'o',12,33); headp('hC_hand','C',.40,.55,1.22,.8,'wob',13,33)
 # the plaster, seen from near: hatching of the print, scale 1.5, old limewash, flakes that never lie on a face

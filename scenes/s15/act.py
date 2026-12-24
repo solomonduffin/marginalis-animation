@@ -45,7 +45,7 @@ SITW =P(dy=445,dx=10,legL=94,shinL=-88,legR=74,shinR=-82,torso=4,head=16,armL=58
 SITL =P(dy=445,dx=6,legL=94,shinL=-88,legR=74,shinR=-82,torso=-24,head=-20,armL=58,foreLo=2,armR=-20,foreR=60,h_compass=-30,crest=-26)
 LIFTC={**HOLD1,'torso':-22,'head':8,'armR':-104.,'foreR':-48.,'h_compass':58.,'crest':28}
 STAB1={**HOLD1,'head':34}; STAB2={**HOLD1,'head':40,'crest':-14}
-CLING={**HOLD2}
+CLING={**HOLD1,'head':26,'crest':30}; CLIN2={**HOLD1,'head':44,'crest':-20}
 RISE =P(dy=230,dx=0,legL=66,shinL=-104,legR=-10,shinR=-62,torso=-14,head=8,armL=96,foreLo=20,armR=-76,foreR=-24,h_compass=50,crest=26)
 WOB1 =P(dy=40,legL=30,shinL=-36,legR=-26,shinR=-22,torso=18,head=-14,armL=128,foreLo=10,armR=-52,foreR=-10,h_compass=60,crest=28)
 WOB2 =P(dy=34,legL=34,shinL=-30,legR=-14,shinR=-40,torso=-20,head=12,armL=58,foreLo=30,armR=-124,foreR=-20,h_compass=60,crest=-26)
@@ -75,7 +75,7 @@ def cut(t):
     return _cut[q]
 def isle(t):
     """the last scrap: where his feet stand on screen, his height, its width, its tilt, how far it has come out of the crest"""
-    CF=camF(min(t,FREE)); w=ap(body(told(min(t,FREE))),bil(paper(min(t,FREE)),11.5,17.)); s0=pxc(w,CF); u=t-TEAR; k=max(t-FREE,0.)/(GONE-FREE); up=13*min(max(u/.08,0),1)+62*max(u,0)**1.4*(1+.12*math.sin(u*17))
+    CF=camF(min(t,FREE)); w=ap(body(told(min(t,FREE))),bil(paper(min(t,FREE)),11.5,17.)); s0=pxc(w,CF); u=t-TEAR; k=max(t-FREE,0.)/(GONE-FREE); up=20*min(max(u/.08,0),1)+62*max(u,0)**1.4*(1+.12*math.sin(u*17))
     x=float(s0[0])+7*min(max(u,0)/.5,1)*math.sin(u*9)*(1-min(k*2,1))+905*k**1.5; y=float(s0[1])-up*(1-.55*k)-150*k**.95+6*math.sin(t*2.6)*k; q=float(ss(t,FREE-.1,GONE)); h=TOP*(1-.42*q); ro=(8.5*math.exp(-max(u,0)*1.5)*math.sin(u*8.4) if u>0 else 0.)+5*k; return x,y,h,h*(1.22-.20*float(ss(t,TEAR+.3,16.6))),ro,up
 TOP=272.        # his height on the crest, px
 def where(t):
@@ -100,7 +100,7 @@ def fool(t):
         elif s<AIMC: pose,face=(HOLD1 if int(round(s*8))%2 else HOLD2),'shock'
         elif s<STAB: pose,face=LIFTC,'worry'
         elif s<TEAR: pose,face=(STAB1,'concentrate') if s<RING+.2 else (STAB2,'worry'); sw={} if s<RING+.2 else {'eyes':'wide'}
-        elif s<15.375: pose,face=(CLING,'shock')
+        elif s<15.375: pose,face=(CLING if s<15.25 else CLIN2,'shock'); sw={'eyes':'wide'} if s<15.25 else {'eyes':'down'}
         elif s<15.5: pose,face=RISE,'worry'
         elif s<16.: pose,face=(WOB1 if int(round(s*8))%2==0 else WOB2),'shock'
         elif s<TURN: pose,face=FLY1,'wonder'

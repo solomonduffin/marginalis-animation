@@ -231,7 +231,7 @@ def fool_state(t):
        (CR,'power',dict(BB,head=3,torso=1,root=(0,0,14),crest=FLP(38,0,-50),crown=(0,0,-50,k,k*.95)),{'eyes':'up','brows':'up','mouth':'smirk'},'set'),(CR+.125,'power',dict(BB,head=-2,torso=-2,crest=FLP(56),crown=(0,0,-66,k,k)),{'mouth':'grin'},'set2'),
        (CR+.25,'power',dict(BB,head=-5,torso=-6,crest=FLP(48),crown=(0,0,-66,k,k)),{'mouth':'grin'},'breast'),
        # it is too big: for a moment his own eyes are back, and doubt; it tips, slides to the brow, drops over his eyes
-       (CR+.5,'worry',dict(BB,head=-3,torso=-5,crest=FLP(50,0,-30),crown=(9,40,-20,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'breast'),(BL-.125,'shock',dict(BB,head=-4,torso=-6,crest=FLP(34,0,120),crown=(15,50,190,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'breast'),
+       (CR+.5,'worry',dict(BB,head=-3,torso=-5,crest=FLP(50,0,-30),crown=(9,40,-20,k,k)),{'mouth':'flat','eyes':'up','brows':'sad'},'breast'),(BL-.125,'shock',dict(BB,head=-4,torso=-6,crest=FLP(58,0,30),crown=(15,50,190,k,k)),{'mouth':'o','eyes':'up','brows':'up'},'breast'),
        (BL,'blink',dict(BB,head=9,torso=2,root=(0,0,7),crest=FLP(28,60,360),crown=(3,8,500,k,k*.92)),{'mouth':'o'},'breast'),(BL+.125,'blink',dict(BB,head=2,torso=-3,**CB),{'mouth':'flat'},'breast'),
        # blind, he feels for the world with his empty hand: low, high; the fingers find the rim
        (BL+.375,'blink',dict(BB,head=-9,torso=-7,**CB),{'mouth':'wobble'},'low'),(BL+.5,'blink',dict(BB,head=-5,torso=-4,**CB),{'mouth':'o'},'high'),(BL+.625,'blink',dict(BB,head=-3,torso=-3,**CB),{'mouth':'flat'},'find'),
@@ -258,7 +258,7 @@ def frame(S,t):
     for im,x,y,w,d,f,r in(('cloud1',-820,392,900,-1,False,-3),('cloud2',-905,120,560,-1,True,4),('cloud1',838,412,900,1,True,3),('cloud2',930,170,600,1,False,-4),('cloud0',-880,-505,900,-1,False,2),('cloud2',900,-500,720,1,True,0)):
         S.sprite(getattr(S,'p_'+im),x+d*(980*u+.7*n),y+(120 if y>0 else -160)*u,w=w,flip=f,rot=r,**fx)
 def fool(S,t):
-    f=dict(fool_state(t)); f['hide']=tuple(f.get('hide',()))+(('shinL','shinR') if 3.05<=t<6.97 else ()); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7))} if CR-.06<=t<CR+.6 or UPP<=t<TO+.2 else {})} or None)
+    f=dict(fool_state(t)); f['hide']=tuple(f.get('hide',()))+(('shinL','shinR') if 3.05<=t<6.97 else ()); who=S.big if f.pop('big',False) else S.fool; x,y=f.pop('x'),f.pop('y'); kw=dict(shadow=.42,shadow_blur=9,shadow_off=(5,8),rim=.15,seed=4,parts_fx={**(eyefx(f['face']) or {}),**({'crown':dict(shadow=.52,shadow_blur=12,shadow_off=(2,13),**(dict(glint=.9*math.exp(-abs(t-(UPP+.1 if t>15. else CR+.14))*7)) if t<CR+.6 or UPP<=t else {}))} if CR-.06<=t<TO+.2 else {})} or None)
     if 3.0<t<CUT: ground(S,x,max(y,440 if t>6.97 else y)+2,190,20,.42 if y>300 else .2)
     if t>=CUT: ground(S,x,y+2,130,18,.5)
     if t>=7.49 and t<CUT:        # one shadow under each shoe

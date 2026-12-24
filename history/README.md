@@ -1840,6 +1840,46 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s03/0612_q_s03.jpg)
 
+**06:13  s03.** s03: the close-up before and after. One body in one hand, and the gold light falls on his face
+
+![](s03/0613_s03_before_after.jpg)
+
+**06:14  s02.** s02: final version 13
+
+[watch the clip](s02/0614_final.mp4)
+
+**06:14  s02.** Scene 2: nobody looks up, and the Fool walks into the wood
+
+![](s02/0614_q_s02.jpg)
+
+**06:17  film.** The whole film at 06:16, all nineteen scenes in the versions of the last round
+
+[watch the clip](film/0617_film_0616.mp4)
+
+**06:19  s13.** s13: final version 13
+
+[watch the clip](s13/0619_final.mp4)
+
+**06:19  s13.** Scene 13: the hand is refused
+
+![](s13/0619_q_s13b.jpg)
+
+**06:19  s07.** s07: final version 10
+
+[watch the clip](s07/0619_final.mp4)
+
+**06:20  s11.** s11: final version 9
+
+[watch the clip](s11/0620_final.mp4)
+
+**06:20  s07.** Scene 7: the fingers open one by one
+
+![](s07/0620_q_s07b.jpg)
+
+**06:20  s11.** Scene 11: he pinches the sun and pulls the evening down
+
+![](s11/0620_q_s11b.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

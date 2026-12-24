@@ -29,7 +29,12 @@ class Book:
         r=np.random.default_rng(11); n=420; b.m0=np.stack([r.uniform(-2.2,2.2,n),r.uniform(-1.6,1.7,n),r.uniform(.05,1.7,n)],1); b.mv=r.normal(0,1,(n,3))*np.array([.030,.030,.022]); b.mp=r.uniform(0,6.28,(n,6)); b.ms=r.uniform(.5,1.6,n)**2
         k=700; b.k0=np.zeros((k,3)); u=r.uniform(0,1,k); side=r.integers(0,3,k); X0=PT.HX-PT.BW; b.k0[:,0]=np.where(side==0,X0+r.normal(0,.01,k),X0*u); b.k0[:,1]=np.where(side==0,(u-.5)*1.06,np.where(side==1,-.53,.53)); b.k0[:,2]=.02; o=np.zeros((k,3)); o[:,0]=np.where(side==0,-1.,r.normal(0,.35,k)); o[:,1]=np.where(side==0,r.normal(0,.35,k),np.where(side==1,-1.,1.)); o[:,2]=r.uniform(.05,.9,k); b.kv=o*r.uniform(.25,1.5,k)[:,None]; b.ks=r.uniform(.4,1.5,k)
     def raw(b,f):
-        """rgb and page of 3D frame f (whole number)"""
+        """rgb and page of 3D frame f (whole number). From 1000 on: a frame of the film; where only a part of it was rendered (box), or where the new set takes over (10.9 to 12.4 s), it is laid over the older frame with the same camera (b.old)"""
+        if f>=1000:
+            z=np.load(f'{b.film}/{f:05d}.npz'); part='box' in z.files; n=f-1000
+            if not part and n>=298: return z['rgb'],z['page']
+            o,pg=b.raw(b.old(n)); k=0. if part else float(np.clip((n-262)/36,0,1)); k=k*k*(3-2*k); x0,x1,y0,y1=z['box'] if part else (0.,.60,.50,1.); h,w=o.shape[:2]; X=np.arange(w)/w; Y=np.arange(h)/h; fe=.035
+            m=(np.clip((x1-X)/fe,0,1)[None]*np.clip((Y-y0)/(fe*1.6),0,1)[:,None]).astype(np.float32); m=m*m*(3-2*m)*min(1.,(n-202)/7.); m=(m+(1-m)*k)[...,None]; return (o.astype(np.float32)*(1-m)+z['rgb'].astype(np.float32)*m).astype(np.float16),(z['page'] if not part else pg)
         for d in b.dirs:
             for g in((f,) if 'rough' not in d else (f,f-1,f+1)):
                 p=f'{d}/{g:05d}.npz'

@@ -45,7 +45,7 @@ def near():
     s=d.poly(spl(o,closed=True)); form(d,s,'ochreC',9.2,seed=12,shade=.20,tex=cloth_(d,(226,164,96),61))
     shade(d,s,.24*side([(196,370),(262,420),(326,470),(396,518),(462,548),(528,557),(578,532)],46)**1.3+.18*side([(612,240),(617,316),(614,396),(600,480)],30)**1.3)          # lower side and back of the arm lie in shade
     shade(d,s,.30*side([(408,378),(446,398),(486,404)],40)**1.6)                                          # the crook of the elbow
-    L=lambda *p,w=6.5,a=.8,t=.18,sd=0:d.line(p,w*1.15,a,t,seed=sd)
+    L=lambda *p,w=6.5,a=.8,t=.18,sd=0:d.line(p,w*1.3,min(1.,a*1.15),t,seed=sd)
     # the cloth is pulled into the crook and bends round the elbow
     L((404,374),(440,398),(488,408),(524,400),w=8,a=.95); L((396,384),(424,424),(470,452),(520,452),(546,430),w=7); L((380,384),(396,430),(436,480),(488,502),w=6.5,a=.75); L((356,376),(364,416),(388,458),w=5.5,a=.65)
     L((436,322),(470,346),(508,350),w=6.5,a=.75); L((448,270),(484,300),(512,306),(520,296),w=5.5,a=.6)
@@ -74,7 +74,7 @@ def far():
     o=[(66,136),(22,150),(-16,206),(-60,290),(-108,376),(-156,456),(-186,520),(-184,578),(-146,616),(-90,628),(-30,624),(20,622),(34,574),(40,524),(8,512),(-34,496),(-58,474),(-40,424),(4,352),(48,282),(84,232),(98,180)]
     s=d.poly(spl(o,closed=True)); form(d,s,'blueC',9.2,seed=16,shade=.22)
     shade(d,s,.42*side([(-190,540),(-176,594),(-120,628),(-40,630),(20,628)],50)**1.4+.40*side([(-58,474),(-90,488),(-124,488)],34)**1.6,(1.,.85,.6))
-    L=lambda *p,w=6.5,a=.8,t=.18,sd=0:d.line(p,w*1.15,a,t,seed=sd)
+    L=lambda *p,w=6.5,a=.8,t=.18,sd=0:d.line(p,w*1.3,min(1.,a*1.15),t,seed=sd)
     L((-52,478),(-86,494),(-126,492),(-150,476),w=8,a=.95); L((-48,484),(-72,522),(-112,542),(-150,534),w=6.5,a=.8); L((-30,494),(-44,536),(-78,572),w=5.5,a=.7); L((-44,426),(-84,440),(-116,430),w=6,a=.75); L((-14,376),(-54,392),(-78,380),w=5.5,a=.6); L((2,514),(-4,548),(-18,578),w=5,a=.6); L((-22,232),(-60,318),(-98,384),w=5,a=.45)
     d.hatch([(-176,590),(-124,624),(-40,622),(14,616)],24,12,-62,seed=17,al=.6)
     band(d,[(16,508),(50,512),(46,632),(10,630)],23)
@@ -110,5 +110,5 @@ def build():
 def seam():
     """the bare paper along the cut right edge of his jacket (a white sliver beside the elbow) takes the colour of the shadowed cloth. Only the rig of these shots, not the one of the last second"""
     f=O+'emb_col/torso.png'; bk=O+'emb_col/torso_0.png'; a=np.asarray(Image.open(bk if os.path.exists(bk) else f).convert('RGBA')).astype(np.float32); (None if os.path.exists(bk) else Image.fromarray(a.astype(np.uint8)).save(bk)); h,w=a.shape[:2]; m=np.pad((a[...,3]>128).astype(np.uint8),1); dd=cv2.distanceTransform(m,cv2.DIST_L2,5)[1:-1,1:-1]; X=np.arange(w)[None,:]; Y=np.arange(h)[:,None]; L=a[...,:3].mean(-1); sat=a[...,2]-a[...,0]
-    k=np.clip((16-dd)/5,0,1)*np.clip((X-330)/30.,0,1)*np.clip((Y-300)/40.,0,1)*np.clip((L-95)/40,0,1)*np.clip((40-sat)/30,0,1); k=G(k.astype(np.float32),.8)[...,None]; a[...,:3]=a[...,:3]*(1-k)+np.array([46,74,98],np.float32)*(.8+.4*(L/160.).clip(0,1))[...,None]*k; Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f)
+    k=np.clip((16-dd)/5,0,1)*np.clip((X-330)/30.,0,1)*np.clip((Y-300)/40.,0,1)*np.clip((L-95)/40,0,1)*np.clip((40-sat)/30,0,1); k=G(k.astype(np.float32),.8)[...,None]; a[...,:3]=a[...,:3]*(1-k)+np.array([66,62,66],np.float32)*(.7+.35*(L/160.).clip(0,1))[...,None]*k; Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f)
 if __name__=='__main__': build(); seam()

@@ -19,7 +19,7 @@ _t=np.linspace(T0,T1+.02,400); _v=np.array([1-smooth(prog(t,22.95,24.5)) for t i
 _y=np.concatenate([[0],np.cumsum((_v/_m)[1:]+(_v/_m)[:-1])*_d/2]); _s=np.concatenate([[0],np.cumsum(_w[1:]+_w[:-1])*_d/2])
 def where(t): f=float(np.interp(t,_t,_y))/_y[-1]; return lerp(A0[0],A1[0],f),lerp(A0[1],A1[1],f)
 def star_off(t): return float(_s[-1]-np.interp(t,_t,_s))
-def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.6*v**2.4)
+def size(t): v=clamp((t-T0)/(T1-T0),0,1); return H0*math.exp(-3.4*v**2.7)
 S1,S2=(-5.5,-4.7),(-40.1,-137.)  # the two stars of the next scene that they become
 def screen(t):
     """his middle on the screen: one arc from the upper left, then in the middle"""
@@ -35,12 +35,15 @@ def turning(P,x,y,h,mid,**k):
     kk={a:b for a,b in k.items() if a in('pose','flip','jitter','seed','t')}; M=P.solve(0,0,h,**kk); a,b=P.point(M,*mid); return P.draw(x-a,y-b,h,**k)
 def draw(S,t):
     p=step(t); n=round((p-T0)*8)
+    for (sx,sy),a in ((S1,T1-.08),(S2,T1+.02)): # where each of them went out a star gives one short gleam; at 24.93 it is as before
+        k=math.sin(math.pi*clamp((t-a)/.25,0,1))
+        if 0<k: S.points([(sx,sy)],62+30*k,(1.5*k,1.1*k,.5*k,0.),rot=.3,img=S.star,blend='add'); S.points([(sx,sy)],120,(.8*k,.5*k,.16*k,.1*k),blend='add')
     if t>=T1+.06: return
     f=1-smooth(prog(t,T1-.10,T1+.05)); sh=1-smooth(prog(t,23.2,24.0))
     fx=dict(shadow=.42*sh,shadow_off=(10,20),shadow_blur=12,rim=.4*sh,opacity=f,jitter=.6*sh)
     # the Marotte, a third of a second behind him on the same path
     h=size(t); x,y=screen(t); g=h/H0
-    w=keys(p,[(T0,138),(23.0,146),(23.75,172),(24.4,180)],ease=lambda u:u)+5*math.sin(n*2.1); wd=math.radians(keys(t,[(T0,140),(23.0,146),(23.75,170),(24.4,180)],ease=lambda u:u)); b=lerp(790,365,ease_out(prog(t,T0+.05,23.3)))*g; z=smooth(prog(t,24.0,T1))
+    w=keys(p,[(T0,138),(23.0,146),(23.75,172),(24.4,180)],ease=lambda u:u)+5*math.sin(n*2.1); wd=math.radians(keys(t,[(T0,140),(23.0,146),(23.75,170),(24.4,180)],ease=lambda u:u)); b=lerp(800,425,ease_out(prog(t,T0+.05,23.3)))*g; z=smooth(prog(t,24.0,T1))
     ox,oy=lerp(-math.sin(wd)*b,S2[0]-S1[0],z),lerp(math.cos(wd)*b,S2[1]-S1[1],z); mt=S.mar
     turning(mt,x+ox,y+oy,h*1.42,(mt.root,mt.parts[mt.root]['pivot'][0],mt.foot[1]*.45),t=t,pose=dict(root=(w,0,0),head=6*math.sin(p*9),crest=-18,earL=16*math.sin(p*11),earR=-14*math.sin(p*10)),face='shock',seed=9,tint=(1.10,1.06,1.02),**fx)   # it dives after him, head first
     q=dict(ORDER[n%len(ORDER)]); q['root']=(-(66+37*n),0,0)

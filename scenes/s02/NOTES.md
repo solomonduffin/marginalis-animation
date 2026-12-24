@@ -79,7 +79,8 @@ bake_r7.py last: it makes fool2/rig.json from fool2/rig_v2.json and the shared r
 ## Frames
 - First frame: the same picture as out/handover/s02_first.png, pixel for pixel (still at 0.0). Not exported again.
 - Last frame: exported again to out/handover/s02_last.png (still at 18.9583; the trunk is in the same place, at most 8 of 255 steps different from the picture before). In the finished video it lies on the first frame of out/scenes/s03.mp4 (24 Dec, 01:02) with a shift under 0.02 px.
-- Video of round 7: out/scenes/s02.mp4, 456 frames, 19.000 s, 24 Dec, 05:31. First frame the same as in round 6 pixel for pixel; last frame the same picture (still at 18.9583 within 1 of 255 steps of out/handover/s02_last.png; in the videos only the noise of the compression differs). Nothing exported again.
+- Video of round 8: out/scenes/s02.mp4, 456 frames, 19.000 s, 24 Dec, 06:14, full quality. First frame the same as in round 7 pixel for pixel; last frame within 8 of 255 steps of out/handover/s02_last.png as a still, and as near to the first frame of out/scenes/s03.mp4 (06:12) as round 7 was. Nothing exported again.
+- Video of round 7 (now out/versions/s02_r1/s02.mp4), 456 frames, 19.000 s, 24 Dec, 05:31. First frame the same as in round 6 pixel for pixel; last frame the same picture (still at 18.9583 within 1 of 255 steps of out/handover/s02_last.png; in the videos only the noise of the compression differs). Nothing exported again.
 - Video of round 6 (now out/versions/s02_last0/s02.mp4), 456 frames, 19.000 s, 24 Dec, 01:14. Its first frame lies on the last frame of out/scenes/s01.mp4 (24 Dec, 00:15) with a shift under 0.01 px.
 
 ## Decisions in round 3

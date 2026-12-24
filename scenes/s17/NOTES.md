@@ -107,3 +107,8 @@ Before it: `out/versions/s17_r1_0518` (code, rigs, video). New file `build_dome.
 | 27.5 | he sets it down: wood on skin, one bell |
 | 27.75 / 28.125 | it hops off by itself / lands |
 | 28.4 | the thread snaps taut: one clear plucked note, ringing into s18 |
+
+## The hug, last repair (24 December, 06:15)
+- 21.125 to 26.125 s: both arms are drawn new for the embrace (`build_peak.py`: `hugR` + thumb `hugT`, `hugL` + hand `hugF`; the far arm stays until 26.875): one bent sleeve each, four separate fingers over the neck of the stick and round its far edge, a closed hand with a thumb below, gold bands without a zigzag. They hang on the chest, so the stick keeps one place in his arms (`HUGS`); the thumb strokes the little one twice (22.4 to 23.6). `look_peak.py` shows the hug in the pixels of `torso.png`.
+- The camera goes further left in the hug (22.7 to 24.9 s: x -526 to -532, zoom 1.66 to 1.74), so that the two faces are in the middle and the black hole is cut by the edge of the picture. From 25.75 s all is as before. No event moved; first and last frame unchanged.
+- Not touched: the crossed legs (they must match the last second and s18), and the older arms before 21.125 and after 26.875. Backup: out/versions/s17_peak. After build_arms.py run build_peak.py again.

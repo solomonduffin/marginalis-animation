@@ -65,7 +65,7 @@ def game(t):
             if 15.0<=p<15.75: s=('hide','shut')
         elif n=='e': s=pick(p,[(17,('awe','look')),(18.0,('still','look'))])      # what it does from 18.5 to 19.5 is drawn in peak()
         elif n=='a': s=pick(p,[(17,('awe','look')),(18.125,('lean','look')),(18.625,('hide','look'))])
-        else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))]+([(19.375,('lean','look')),(19.75,('reach','look'))] if n=='c' else []))      # the cat and the flower reach after it, too late
+        else: s=pick(p,[(17,('awe','look')),(18.25 if n=='b' else 18.125,('lean','look')),(18.875,('awe','look')),(19.125 if n=='b' else 19.0,('reach','look'))]+([(19.375,('still','look')),(19.75,('reach','look'))] if n=='c' else []))      # the cat and the flower reach after it, too late
         o[n]=s
     return o
 def look(fx,fy,x,y):
@@ -511,7 +511,7 @@ def pline(t):
     """x of the line at the height of the middle: it crawls to the fingers, stops there, breaks through, slows on the face"""
     return keys(t,[(18.5,350),(18.86,266),(18.875,266),(19.0,-160,lambda u:u**.8),(19.21,-425,lambda u:u),(19.33,-590,lambda u:1-(1-u)**2),(19.625,-612)])
 def pchild(p): return pick(p,[(18.5,('D_reach','hD_see',-2,-3,0)),(18.625,('D_reach','hD_fear',2,2,8)),(18.75,('D_push','hD_fear',4,5,14)),(18.875,('D_hit','hD_hit',-3,-10,-2)),(19.0,('D_hit','hD_hit',-3,-7,-4)),(19.125,('D_hit','hD_hit',-2,-5,-2)),(19.25,('D_hit','hD_still',0,-2,0)),(19.375,('D_drop','hD_still',0,0,0)),(19.5,('D_drop','hD_ask',0,-6,0))])      # body, head, lean, tilt of the head, x
-def pflower(p): return pick(p,[(18.5,('C_look','hC_see',0,2,0)),(18.75,('C_look','hC_fear',1,4,0)),(19.0,('C_reach','hC_fear',2,6,4)),(19.125,('C_reach','hC_fear',3,8,8)),(19.375,('C_hide','hC_hand',-2,-6,-6)),(19.5,('C_hide','hC_fear',-1,4,-4))])
+def pflower(p): return pick(p,[(18.5,('C_look','hC_see',0,2,0)),(18.75,('C_look','hC_fear',1,4,0)),(19.0,('C_reach','hC_fear',2,6,4)),(19.125,('C_reach','hC_fear',3,8,8)),(19.375,('C_reach','hC_hand',2,0,6)),(19.5,('C_hide','hC_fear',-2,-5,-8))])
 def pfigs(S,p,which=('C','D'),**fx):
     for k,(bo,hd,ln,ti,dx),x0,y0,h0,hs in(('C',pflower(p),FX,FY,FHH,1.42),('D',pchild(p),PX,PY,PH,1.60)):
         if k not in which: continue
@@ -533,10 +533,10 @@ def peak(S,t):
     st=fool_state(t); pose=st['pose']; H=1240.; S.fool.draw(PCX-50,PCY+.53*H,H,t=t,pose=pose,flip=False,face=st['face'],swap=st['swap'],seed=4,show=('compass','openS'),tint=(.66,.52,.36),sat=.8,shadow=0.,rim=0.,parts_fx={'eyes':dict(emit=.35)})
     ring(S,PCX,PCY,rr,k=1.0+1.1*hit,px=3.7,a0=.6)
     pflakes(S,t)
-    if t<19.05: star(S,xl-3,62,36+7*sin(t*40)+46*hit,(.9*ramp(t,18.6,18.86)+.7*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
+    if t<19.05: star(S,xl-3,86 if t<18.875 else keys(t,[(18.875,-36),(18.9167,-14),(18.98,58)]),36+7*sin(t*40)+46*hit,(.9*ramp(t,18.6,18.86)+.7*hit)*(1-ramp(t,18.98,19.05)))      # its hand against the line
     motes_close(S,t)
 def final(S,t):
-    """cause and effect in one view: the child on the wall and him in the ring, near; then back to the picture scene 05 begins with"""
+    """the child on the wall and him in the ring, near (17.5 to 18.5); after peak() the picture scene 05 begins with (19.625 to 20)"""
     f=330/RR; v=smoother(prog(t,18.95,19.83)); w=smoother(prog(t,18.8,19.75)); cx=-292+24*smooth(prog(t,TF,18.6))
     S.camera(x=lerp(cx,RC[0],w),y=lerp(-127,RC[1]+40/f,w),z=1600*(1-1/f),zoom=lerp(1.40+.05*smooth(prog(t,TF,18.9)),1.,v)); stage(S,t)
 TB,TD,TF=12.75,13.875,17.5      # cuts: the floor, the face, the last wide

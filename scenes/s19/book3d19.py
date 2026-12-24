@@ -390,7 +390,19 @@ def fresh(d):
     if not os.path.exists(d): return False
     with np.load(d) as z: return 'p' in z.files and int(z['p'])>=3
 t0=time.time()
-if o.patch:
+if o.which=='s19jobs':
+    for l in open('logs/s19_jobs.txt'):
+        if not l.strip(): continue
+        w_=l.split(); bx=tuple(float(v) for v in w_[3].split(',')) if len(w_)>3 else None
+        for f in range(int(w_[0]),int(w_[1]),int(w_[2])):
+            d=os.path.abspath(os.path.join(o.out,f'{1000+f:05d}'))
+            if os.path.exists(d+'.npz'): continue
+            if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+            if bx is None: shoot(fn(f/24),d,f+1,f/24); continue
+            t1=time.time(); D,_=shoot(fn(f/24),d,f+1,f/24,bx); N=D['rgb']
+            if N.shape[:2]!=(HH,o.w): full=np.zeros((HH,o.w,3),np.float32); X_,Y_=int(round(bx[0]*o.w)),int(round(bx[2]*HH)); full[Y_:Y_+N.shape[0],X_:X_+N.shape[1]]=N[:HH-Y_,:o.w-X_]; N=full
+            np.savez(d+'.tmp.npz',p=np.int8(3),box=np.array(bx),rgb=N.astype(np.float16)); os.replace(d+'.tmp.npz',d+'.npz'); print('FRAME',f,round(time.time()-t1,2),flush=True)
+elif o.patch:
     for f in range(o.a,o.b,o.step):
         d=os.path.abspath(os.path.join(o.out,f'{f:05d}.npz'))
         if os.path.exists(d): z=np.load(d)
