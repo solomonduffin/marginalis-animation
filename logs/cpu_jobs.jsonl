@@ -105,3 +105,10 @@
 {"at": "21:54:55", "label": "sound mix", "wait": 0.0, "run": 93.2}
 {"at": "21:55:28", "label": "s08 set", "wait": 0.0, "run": 9.4}
 {"at": "21:58:14", "label": "s08 folk", "wait": 0.0, "run": 175.9}
+{"at": "21:58:47", "label": "sound: read picture motion", "wait": 0.0, "run": 169.8}
+{"at": "21:59:31", "label": "s05 sun and sky", "wait": 60.1, "run": 44.3}
+{"at": "21:59:50", "label": "sound mix", "wait": 136.0, "run": 96.0}
+{"at": "21:59:57", "label": "s05 sky", "wait": 18.8, "run": 6.9}
+{"at": "22:00:05", "label": "s16 in-betweens", "wait": 80.1, "run": 33.7}
+{"at": "22:02:23", "label": "sound mix", "wait": 0.0, "run": 25.3}
+{"at": "22:02:47", "label": "s16 halo and eye", "wait": 0.0, "run": 135.7}

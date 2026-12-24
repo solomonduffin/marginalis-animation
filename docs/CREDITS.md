@@ -72,12 +72,20 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - Fribourg, Bibliotheque cantonale et universitaire, Ms. L 34, f. 001r, Unknown scribe, 14th c.. CC BY-NC 4.0. <https://www.e-codices.unifr.ch/en/bcuf/L0034/001r>
 
+### Getty Research Institute
+
+- Utriusque cosmi historia, radiant sun face, Robert Fludd; engraved by the workshop of Johann Theodor de Bry, 1617. Public domain. <https://archive.org/details/utriusquecosmima01flud>
+- Perspectiva corporum regularium, six cube-family solids in circles, Wenzel Jamnitzer (design), Jost Amman (engraver), 1568. Public domain. <https://archive.org/details/gri_33125012889602>
+- Perspectiva corporum regularium, six dodecahedral solids in circles, Wenzel Jamnitzer (design), Jost Amman (engraver), 1568. Public domain. <https://archive.org/details/gri_33125012889602>
+- Perspectiva corporum regularium, six icosahedral solids in circles, Wenzel Jamnitzer (design), Jost Amman (engraver), 1568. Public domain. <https://archive.org/details/gri_33125012889602>
+
 ### Harold B. Lee Library, Brigham Young University
 
 - Nurikabe, Bakemono no e, Unknown Japanese painter, Edo period. Public domain. <https://commons.wikimedia.org/wiki/File:Nurikabe_Bakemono_no_e_BYU.jpg>
 
 ### J. Paul Getty Museum
 
+- Alexander Having a Tomb Built for His Horse Bucephalus (Ms. 130 (2025.32), fol. 55), Unknown, about 1290–1300. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1Y9PJZ>
 - Construction of the Tower of Babel, Ms. 33, fol. 13. CC0. <https://www.getty.edu/art/collection/object/103RYH>
 - Villagers on Their Way to Church (Ms. 50 (93.MS.19), recto), Simon Bening, about 1550. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/103RXE>
 - Battle before Roussillon's Castle, Ms. Ludwig XIII 6. CC0. <https://www.getty.edu/art/collection/object/105W5D>
@@ -91,6 +99,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Justice Leading the Virgin and Child and Chosen Women to the City of Ladies (Ms. 129 (2024.156), fol. 139v), Etienne Colaud; Christine de Pizan, about 1450–1475, illumination added about 1515–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1KA7MV>
 - Zenobia Being Paraded in a Roman Triumph (Ms. 129 (2024.156), fol. 74v), Master of François de Rohan; Giovanni Boccaccio, about 1450–1475, illumination added about 1515–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/1KA7GR>
 - King Avenir, Josaphat and Nachor Behold the Hell Mouth (Ms. Ludwig XV 9 (83.MR.179), fol. 261), Hans Schilling, workshop of Diebold Lauber, 1469. CC0. <https://www.getty.edu/art/collection/object/105X38>
+- The Fall of the Rebel Angels (Ms. Ludwig XIV 9 (83.MQ.170), fol. 3v), Unknown illuminator, about 1430. CC0. <https://www.getty.edu/art/collection/object/105WFX>
 - The Fall of the Rebel Angels (Ms. 101 (2008.3), fol. 6), Unknown illuminator, about 1480-1490. CC0. <https://www.getty.edu/art/collection/object/109DK6>
 - Madonna and Child with Musical Angels (82.PB.108), Gherardo Starnina (Master of the Bambino Vispo), about 1410. CC0. <https://www.getty.edu/art/collection/object/103RF2>
 - Samson Pulling Down the Pillars of the Palace (Ms. 33 (88.MP.70), fol. 147). CC0. <https://www.getty.edu/art/collection/object/105T8B>
@@ -98,8 +107,12 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - September Calendar Page; Plowing and Sowing; Scorpio (Ms. Ludwig IX 18 (83.ML.114), fol. 5v), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVQ>
 - August Calendar Page; Reaping; Virgo (Ms. Ludwig IX 18 (83.ML.114), fol. 5), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVR>
 - Anne of Brittany Enthroned and Accompanied by Her Ladies-in-Waiting (Ms. 121, fol. 55). CC0. <https://www.getty.edu/art/collection/object/109Q8Z>
+- Villagers on Their Way to Church (Ms. 50, recto). CC0. <https://www.getty.edu/art/collection/object/103RXE>
 - The Column of Sin; The Construction of the Ark (Ms. 33 (88.MP.70), fol. 8), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T4A>
+- Nimrod and his Companions Venerating Fire (Ms. 33 (88.MP.70), fol. 11v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T4G>
 - The Casting of the Golden Calf; The Dance around the Golden Calf (Ms. 33 (88.MP.70), fol. 87v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T70>
+- The Adoration of a Golden Image (Ms. 33 (88.MP.70), fol. 212), Unknown; Jansen Enikel, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105TA2>
+- The Anakitic Giant before the Israelites; The Spies with the Grapes (Ms. 33 (88.MP.70), fol. 98), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T73>
 - Nebuchadnezzar Given Hospitality by a Family of Charcoal Burners (Ms. 33 (88.MP.70), fol. 216), Unknown; Jansen Enikel, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105TAA>
 - The Israelites Collecting Manna from Heaven (Ms. 33 (88.MP.70), fol. 81v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T6R>
 - Samson Working in the Corn Mill (Ms. 33 (88.MP.70), fol. 146v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T89>
@@ -177,6 +190,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Luzern, Zentral- und Hochschulbibliothek, P 33 4o, f. 027r (detail), Unknown scribe, c. 1200. CC BY-NC 4.0. <https://www.e-codices.unifr.ch/en/zhl/P0033-4/027r>
 - Luzern, Zentral- und Hochschulbibliothek, P 33 4o, f. 044r, Unknown scribe, c. 1200. CC BY-NC 4.0. <https://www.e-codices.unifr.ch/en/zhl/P0033-4/044r>
 
+### Meister der Weltenchronik
+
+- Tower of Babel, Weltchronik, 14th century. Public domain. <https://commons.wikimedia.org/wiki/File:Meister_der_Weltenchronik_001.jpg>
+
 ### Metropolitan Museum of Art
 
 - Leaf from a Beatus: the Seventh Angel, Spanish, San Pedro de Cardena, c. 1180. CC0. <https://www.metmuseum.org/art/collection/search/466193>
@@ -199,6 +216,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Night Parade of One Hundred Demons, Unknown, Japan, c. 1830s. Public domain. <https://collections.artsmia.org/art/122188>
 - Demon Reciting Buddhist Prayers (otsu-e), Unknown, Japan, 18th century. Public domain. <https://collections.artsmia.org/art/32419>
 - Tengu, Unknown, Japan, 19th century. Public domain. <https://collections.artsmia.org/art/122196>
+- The Cosmic Form of Krishna, Unknown, India, c. 1750-75. Public domain. <https://collections.artsmia.org/art/137909>
 
 ### Musei Capitolini, Rome
 
@@ -207,6 +225,12 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Poly Haven
 
 - Wood Table texture, modern photo-scan. CC0. <https://polyhaven.com/a/wood_table>
+
+### Private collection (via Wikimedia Commons)
+
+- Augsburg Book of Miracles, golden ring round the sun, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_Folio_24?„Goldener_Sonnenring“.jpg>
+- Augsburg Book of Miracles, folio 165, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_folio_165_—_Sonnenringe_über_Nördlingen_(1549).jpg>
+- Augsburg Book of Miracles, three moons, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_Folio_49?_„Drei_Monde“.jpg>
 
 ### Rijksmuseum AK-MAK-930
 
@@ -224,10 +248,12 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - Hours of Queen Isabella the Catholic, f. 276v, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.276.b>
 - Hours of Queen Isabella the Catholic, f. 4v March, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.4.b>
+- Hours of Queen Isabella the Catholic, f. 8v July, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.8.b>
 - Hours of Charles the Noble, King of Navarre, 1964.40.123.a: Green dragon with red ears; red hooded blue musician, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.123.a>
 - Hours of Charles the Noble, King of Navarre, 1964.40.24.a: Red and blue hybrid with a triangle; green bird-beast at a blue well, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.24.a>
 - Leaf from a Book of Hours: Saint James the Greater, Creator not recorded here; confirm on the museum page before crediting, c. 1440-50. CC0. <https://clevelandart.org/art/2011.59>
 - Hours of Charles the Noble, King of Navarre, f. 3r March, Creator not recorded here; confirm on the museum page before crediting, c. 1405. CC0. <https://clevelandart.org/art/1964.40.3.a>
+- Coronation of the Virgin, Master of the Fröndenberg Altarpiece (German), c. 1410. CC0. <https://clevelandart.org/art/1929.920>
 - Hours of Charles the Noble, King of Navarre, f. 80r, Creator not recorded here; confirm on the museum page before crediting, c. 1405. CC0. <https://clevelandart.org/art/1964.40.80.a>
 
 ### The Metropolitan Museum of Art
@@ -246,6 +272,14 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Chimneypiece in the Egyptian style: Two mummies in profile, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/365615>
 - Chimneypiece in the Egyptian style: Groups of three, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/365616>
 - Chimneypiece: Frieze of trophies and winged Victories, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/365613>
+
+### The Metropolitan Museum of Art, New York
+
+- Panel with Byzantine Ivory Carving of the Crucifixion, Byzantine (ivory), Spanish (setting), 10th century (ivory); late 11th century (setting). CC0. <https://www.metmuseum.org/art/collection/search/464015>
+- King of Nooses, from The Cloisters Playing Cards, unknown, ca. 1475–80. CC0. <https://www.metmuseum.org/art/collection/search/475565>
+- Manuscript Illumination with the Evangelist Luke, Byzantine, late 13th-early 14th c.. CC0. <https://www.metmuseum.org/art/collection/search/473633>
+- Cope, unknown, fourth quarter 15th century. CC0. <https://www.metmuseum.org/art/collection/search/158344>
+- Book of Flower Studies, opening, Master of Claude de France, c. 1510-15. CC0. <https://www.metmuseum.org/art/collection/search/823979>
 
 ### The Metropolitan Museum of Art, The Cloisters
 
@@ -282,6 +316,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### Universitaetsbibliothek Heidelberg
 
+- Codex Manesse (Cod. Pal. germ. 848), fol. 071v, Kristan von Hamle: man hoisted up a tower in a basket by a winch, Grundstockmaler and Nachtragsmaler, Zurich, c. 1300-1340. Public domain (Public Domain Mark 1.0). <https://digi.ub.uni-heidelberg.de/diglit/cpg848>
 - Codex Manesse (Cod. Pal. germ. 848), fol. 030r, Heinrich von Veldeke: poet seated among flowers and birds, Grundstockmaler and Nachtragsmaler, Zurich, c. 1300-1340. Public domain (Public Domain Mark 1.0). <https://digi.ub.uni-heidelberg.de/diglit/cpg848>
 
 ### University of Pennsylvania Libraries, Schoenberg Collection
@@ -295,8 +330,13 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### Walters Art Museum, W.659
 
+- Turkish version of the Wonders of Creation (al-Qazwini), W.659, image 95, Ottoman, Muhammad ibn Muhammad Shakir Ruzmah-i Nathani, 1717. CC BY-NC-SA 3.0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W659/>
 - Turkish version of the Wonders of Creation (al-Qazwini), W.659, image 288, Ottoman, Muhammad ibn Muhammad Shakir Ruzmah-i Nathani, 1717. CC BY-NC-SA 3.0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W659/>
 - Turkish version of the Wonders of Creation (al-Qazwini), W.659, image 99, Ottoman, Muhammad ibn Muhammad Shakir Ruzmah-i Nathani, 1717. CC BY-NC-SA 3.0. <https://www.thedigitalwalters.org/Data/WaltersManuscripts/html/W659/>
+
+### see Commons page
+
+- Ystoires Abel.jpg, 15th century. Public domain. <https://commons.wikimedia.org/wiki/File:Ystoires_Abel.jpg>
 
 ### via Wikimedia Commons
 
@@ -325,7 +365,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Branle du chandelier, Le maitre de maison, Branle des chevaux, Alerions, 1984. CC BY-NC-SA 2.0 FR. <https://archive.org/details/jamendo-129024>
 - Santa Maria, Strela do Dia (CSM 100), Jaime Heras. CC BY-NC-SA 3.0. <https://archive.org/details/jamendo-498919>
 - Drummers at Jack in the Green, Hastings, andy (radio aporee), 2022-05-02. Public domain (uploader mark). <https://archive.org/details/aporee_57114_65361>
-- Palermo Easter procession, drums part 3, Frank Schulte (radio aporee), 2024-03-29. Public domain (uploader mark). <https://archive.org/details/aporee_63860_73626>
 - Water gurgling in shallow river, Justin Bennett (radio aporee), 2021-08-30. Public domain (uploader mark). <https://archive.org/details/aporee_57001_65198>
 - skylark singing from post, david m (radio aporee), 2023-06-07. CC BY 3.0. <https://archive.org/details/aporee_60707_69766>
 - Alma Redemptoris, plainchant, solemn tone, Zefiro (live early music ensemble). CC BY-NC 3.0. <https://archive.org/details/Zefiro-MarianAntiphons_158>
@@ -340,10 +379,8 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - G28-05-Low Murmuring Crowd, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - CRWDReac_Crowd reactions; oohs; ahh; cheering; laughing;, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
 - G30-69-Outdoor Crowd Walla, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
-- G30-78-Several Crowds Screaming, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - G28-24-Whispering Crowd Walla, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - G28-23-Mixed Crowd Whispers - Surreal, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
-- WINDDsgn_Cold wind with changing tones; very spooky, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WIND>
 - G55-06-Desolate Wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - G55-03-Wind in Trees, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - WINDTonl_Spooky singing ghost wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WIND>
@@ -351,6 +388,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - WINDTonl_Eerie wind; strong whistling; very tonal, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WIND>
 - G56-17-Howling Voices Wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - BELLHand_Glass bell; medium size, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_BELLS>
+- G20-20-Hand Bell Chimes, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_19_20_Bells_Buzzers>
 - R28-05-Many Church Bells Ring, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - R04-36-Small Bell, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - G43-09-Low Muffled Rumble, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_43_Seismic_Effects>
@@ -358,7 +396,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - R05-03-Chinese Gong Crescendo, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Music>
 - R05-02-Gong Hit, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Music>
 - WOODImpt_Battering ram hits castle door; big wooden, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WOOD>
-- CRWDBatl-SWORDS_Large crowd fighting outdoors with swords, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
 - METLImpt_Blacksmith hitting anvil with hammer; two, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_METAL>
 - G12-36-Cat Meows, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_12_Animals>
 - CRWDChld_Children laughing, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
@@ -368,7 +405,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - CREAEthr_Many demons scream for Sinbad; nested loops, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CREATURES>
 - R09-65-Kindling Fire, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Fire>
 - CREAAvian_Giant fantasy bird wings flapping, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CREATURES>
-- R28-41-Hammer Metal Stakes or Nails, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Tools>
 - R26-10-Shaking Heavy Cloth, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_3>
 - R10-12-Heavy Leather and Wood Foley, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_1>
 - ANMLHors_Foley horse gallops in with bridle jingle;, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_ANIMALS>
@@ -389,15 +425,9 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - ANMLFarm_Sheep bleating and walking with bells ringing, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_ANIMALS>
 - R19-10-Sheet of Paper Movement and Crumple, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_2>
 - ROCKCrsh_Heavy stone falling onto stone, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_ROCKS>
-- THUN_Thunder; long distant rolling sound, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WEATHER>
 - THUN_Thunder claps with long ring out; variation, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WEATHER>
 - R09-74-Fire Torch, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Fire>
 - R26-05-Very Large Door Creaks, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Creaks>
 - R23-43-Water Against Wood, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Water_2>
-- R30-19-Foley Bird Flight with Cloth, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_5>
 - R22-34-Light Wood Creaks, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_2>
 - G27-04-Wood Pulley Creak, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_27_Creaks>
-
-### Wikimedia Commons
-
-- Growing plants (sound effect): This sound consists of a squeezed sheet of bubble wrap coupled with the sound of a squeezed sponge., Pixelmaniac pictures (leave a reply), 2014-04-06 20:20:40. Public domain. <https://commons.wikimedia.org/wiki/File:Growing_plants_(sound_effect).ogg>

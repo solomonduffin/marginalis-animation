@@ -279,3 +279,10 @@
 {"at": "21:56:22", "label": "s11 final", "wait": 936.8, "run": 27.7, "setup": 3.8}
 {"at": "21:58:10", "label": "s06 final", "wait": 809.9, "run": 108.6, "setup": 2.7}
 {"at": "21:58:17", "label": "t_pose_open frames", "wait": 13.9, "run": 6.1, "setup": 5.1}
+{"at": "22:00:31", "label": "blender s01 s19", "wait": 912.6, "run": 134.3}
+{"at": "22:00:33", "label": "t_pose_q frames", "wait": 56.7, "run": 2.4, "setup": 1.9}
+{"at": "22:00:50", "label": "s08 frames", "wait": 30.8, "run": 16.3, "setup": 3.6}
+{"at": "22:01:37", "label": "s03 final", "wait": 930.5, "run": 46.9, "setup": 5.9}
+{"at": "22:01:52", "label": "s10 frames", "wait": 41.7, "run": 15.2, "setup": 9.0}
+{"at": "22:02:26", "label": "s05 frames", "wait": 26.4, "run": 33.9, "setup": 5.0}
+{"at": "22:02:35", "label": "s04_r2 frames", "wait": 43.2, "run": 8.8, "setup": 7.0}

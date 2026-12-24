@@ -913,3 +913,21 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:58  fool.** The open hand: the gesture the whole film turns on. Left the king in colour, right the drawing he becomes.
 
 ![](fool/2158_t_pose_open_1.20.jpg)
+
+## 2026-12-23 22:00
+
+**22:00  s19.** s19: preview version 1
+
+[watch the clip](s19/2200_preview.mp4)
+
+**22:01  s03.** s03: final version 3
+
+[watch the clip](s03/2201_final.mp4)
+
+**22:02  s03.** Final: the glint at 5.1 s, finer rays
+
+![](s03/2202_g51.jpg)
+
+**22:02  s03.** Final: flying past the stag towards the light
+
+![](s03/2202_g91.jpg)

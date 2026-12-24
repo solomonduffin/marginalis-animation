@@ -41,7 +41,7 @@ def put(S,name,x,y,h,flip=False,rot=0,z=0,**fx):
     q=S.J[name]; s=h/q['h']; M=mat(x,y,rot,-s if flip else s,s,*q['p']['foot']); S.sprite_m(BK+name+'.png',M,z=z,**{**dict(shadow=.42,shadow_off=(h*.018,h*.03),shadow_blur=max(2,h*.035)),**fx}); return M
 def pt(S,M,name,k): v=M@np.array([*S.J[name]['p'][k],1.]); return float(v[0]),float(v[1])
 def foot(S,x,y,h,a=.8,w=.6): dot(S,x+h*.02,y+h*.004,h*w,h*.085,(.02,.008,.01),a); dot(S,x,y+h*.006,h*w*.6,h*.045,(.01,.004,.006),a*.8)
-FR=['vil_green','vil_redlady','vil_yellow','vil_astronomer','sol_red','vil_redhood','vil_pilgrim','vil_orange','vil_overseer','vil_pinkrobe']; BA=['vil_pointer','sol_green','vil_overseer','vil_pinkrobe','vil_green','sol_red','vil_orange','vil_pilgrim','sol_green','vil_redlady','vil_yellow']; BE=['vil_redhood','vil_overseer','vil_yellow','vil_green','vil_pilgrim']
+FR=['vil_green','vil_redlady','vil_yellow','vil_astronomer','sol_red','vil_redhood','vil_pilgrim','vil_overseer','vil_pinkrobe']; BA=['vil_pointer','sol_green','vil_overseer','vil_pinkrobe','vil_green','sol_red','vil_astronomer','vil_pilgrim','sol_green','vil_redlady','vil_yellow']; BE=['vil_redhood','vil_overseer','vil_yellow','vil_green','vil_pilgrim']
 def shade(i): v=rnd('cl',i); return ((1.0,.80,.66),(.92,.82,.70),(1.05,.74,.60),(.86,.76,.70))[int(v*3.99)]
 # ------------------------------------------------ the golden colossus on its litter
 def effigy(S,x,y,h,t,p,rot=0.,z=0):
@@ -50,9 +50,9 @@ def effigy(S,x,y,h,t,p,rot=0.,z=0):
     dot(S,x,y-h*.62,h*1.7,h*1.9,(.05,.008,.012),.66,z=z); v=pick((p*.75)%1*4,[(0,0),(1,1),(2,2),(3,1)]); n=f'col_{v}'
     S.sprite(S.cope,*R(0,-44),scale=1,sx=470*s/(.46*1960),sy=88*s/(.21*882),z=z,rot=rot,crop=(.20,.395,.66,.605),anchor=(.43,.5),shadow=.45,tint=(.86,.66,.62))
     for yy,wd,hh in((-88,500,17),(-3,500,17)): S.sprite(S.beam,*R(0,yy),scale=1,sx=wd*s/928,sy=hh*s/74,rot=rot,z=z,tint=(.86,.55,.24),bright=1.05,shadow=.4)
-    X,Y=R(0,-93); M=put(S,n,X,Y,h,rot=rot+sway*.6,z=z,shadow=.55)
+    X,Y=R(0,-93); M=put(S,n,X,Y,h,rot=rot+sway*.6,z=z,shadow=.55,tint=(.80,.76,.72),contrast=1.08)
     for k,sx in(('tL',-1),('tR',1)): a=pt(S,M,n,k); line(S,S.rope,R(sx*222,-90),(a[0],a[1]+10*s),5*s,z=z,tint=(.95,.78,.60))
-    for k in('eL','eR'): dot(S,*pt(S,M,n,k),40*s,40*s,(1.,.62,.18),.55,z=z,blend='add')
+    for k in('eL','eR'): dot(S,*pt(S,M,n,k),24*s,24*s,(1.,.62,.18),.35,z=z,blend='add')
 def pole(S,x,y,rot,w,tn,s=.8): r=math.radians(rot); d=560*s; line(S,S.beam,(x-math.cos(r)*d,y-math.sin(r)*d),(x+math.cos(r)*d,y+math.sin(r)*d),w,tint=tn,shadow=.5,shadow_off=(4,8),shadow_blur=7)
 # ------------------------------------------------ A: the city
 XC,YC,SC=(38.,-488.,.625); ZC=700.                                                # raw city pixels -> stage
@@ -60,11 +60,11 @@ HX,HY=-742.,424.                                                                
 def ex(t): return keys(t,[(0,1500),(3.5,640,lin),(3.75,618,lin),(4.25,440,lin),(6,14,lin)])
 STOP,FH=30.,242.                                                                  # the man in blue
 def A(S,t):
-    p=step(t); fall=keys(t,[(0,-1500),(.26,-640,lin),(.64,14,ease_out),(.8,0)]); u=keys(t,[(.16,0),(.62,1),(1.34,1),(2.55,0)]); push=smoother(prog(t,4.5,6.3)); zm=1+.48*u+.20*push; cx=-350*u+34*push; cy=fall+165*u+44*push; S.camera(cx,cy,0,zm); q=math.exp(-(t-L0)*9) if t>L0 else 0; S.shake=(0,9*q*math.cos((t-L0)*70)); S.sun=(.62+.03*t,.30)
+    p=step(t); fall=keys(t,[(0,-1500),(.26,-640,lin),(.64,14,ease_out),(.8,0)]); u=keys(t,[(.16,0),(.62,1),(1.34,1),(2.55,0)]); push=smoother(prog(t,4.5,6.3)); zm=1+.82*u+.20*push; cx=-455*u+34*push; cy=fall+238*u+44*push; S.camera(cx,cy,0,zm); q=math.exp(-(t-L0)*9) if t>L0 else 0; S.shake=(0,9*q*math.cos((t-L0)*70)); S.sun=(.62+.03*t,.30)
     hx=XC-1730*SC
     S.sprite(S.skyt,-60,-320,w=3300,z=5000)
     dot(S,250,-150,2300,900,(.95,.30,.06),.20,z=4000,blend='add')
-    S.sprite(S.city,XC,YC,scale=SC/.8,anchor=(.5,0),z=ZC,bright=1.14)
+    S.sprite(S.city,XC,YC-170*SC/.8,scale=SC/.8,anchor=(.5,0),z=ZC,bright=1.14)
     E=S.T_*SC; E=np.stack([E[:,0]+hx,E[:,1]+YC,E[:,2]],1); n=len(E); idx=np.arange(n); un=np.array([rnd('o',i) for i in idx]); first=int(np.argmin(np.hypot(S.T_[:,0]-893/.52,S.T_[:,1]-500/.52))); dist=np.hypot(E[:,0]-E[first,0],E[:,1]-E[first,1]); wake=1.5+dist/1900*.62+un*.12; wake[first]=1.25
     op=p>=wake; bl=np.array([rnd('b',i,math.floor(p*8))<.010 for i in idx]); op&=~(bl&(p>2.6)); e=ex(p); tgt=(e-20,-250); L=toward((HX,HY-60)); R=toward(tgt)
     look=L if p<2.375 else mixlook(L,R,1.22) if p<2.5 else R
@@ -82,15 +82,15 @@ def A(S,t):
     for i,o in enumerate(range(-570,1500,118)): c=abs(o)<440; man(i,e+o,398,218,BE[i%5] if c else BA[(i*3+2)%11],'b' if c else None,.60)
     if e<1350: pole(S,e,ly-10,lur,13,(.34,.21,.13)); effigy(S,e,ly,520,t,p,lur); pole(S,e,ly+16,lur,16,(.60,.38,.23))
     for i,o in enumerate(range(-430,1500,123)):
-        c=abs(o)<450; st=c and o<-150 and 3.5<=p<4.0; man(50+i,e+o,413+(7 if st else 0),238,BE[(i*2+1)%5] if c else FR[(i*3+1)%10],'b' if c else None,.98,rot=-7 if st else 0)
+        c=abs(o)<450; st=c and o<-150 and 3.5<=p<4.0; man(50+i,e+o,413+(7 if st else 0),238,BE[(i*2+1)%5] if c else FR[(i*2+1)%9],'b' if c else None,.98,rot=-7 if st else 0)
     for i,(o,n_) in enumerate(((-655,'trm_red'),(-560,'trm_pink'))): man(90+i,e+o,414,246,n_)
     poetA(S,t,p,e)
     # near things
     S.sprite(S.dtower,1075,-250,h=1650,anchor=(.5,0),z=-260,tint=(.30,.19,.19),shadow=.5); WN=np.array([[922,196,92],[922,366,92]],float); slots(S,WN,(.44,.28,.24),-260); eyes(S,WN,look,np.array([p>=1.875,p>=2.0]),tint=(.66,.47,.37),z=-260)
     heap(S,t,p)
-    if t<.42: S.sprite(S.streak,0,300-1760*t,w=1940,sy=1.35,screen=True,opacity=1-smooth(prog(t,.05,.42)),bright=.90)       # the last picture of s07 goes on
+    if t<.42: S.sprite(S.streak,0,327-1760*t,w=1940,sy=1.35,screen=True,opacity=1-smooth(prog(t,.04,.42)))       # the last picture of s07 goes on
     marotte(S,t,p,cx,cy)
-    S.post.update(vig=.42,vcol=(.32,.17,.18),bloom=.5,sat=1.03,expo=1.06)
+    S.post.update(vig=.44,vcol=(.32,.17,.18),bloom=.5,sat=1.03,expo=1.06)
 def grab(S,name,M,h,rot,gy=None,k=.42):
     """the daisy in his hand; with the fingers over the stem. gy: which point of the stem he holds (flower px)"""
     s=h/1651*.70; X,Y=pt(S,M,name,'hand'); gy=gy or 815; gx=372-(860-gy)*.0875; S.sprite_m(S.flower,mat(X,Y,rot,s,s,gx,gy),shadow=k,shadow_off=(h*.007,h*.011),shadow_blur=h*.014,rim=.25,tint=(1.03,1.03,1.03)); return X,Y
@@ -147,17 +147,17 @@ def B(S,t):
     for i,(bx,by,bh) in enumerate(((395,-470,560),)): S.sprite(S.banner,bx,by,h=bh,anchor=(.5,0),z=490,wave=(7,300,p*4.5+i*1.7,1),wave_pin='top',shadow=.5,tint=(.80,.66,.60))
     veil(S,-60,330,(.035,.012,.018),.80,z=300)
     if lit>.01:
-        P=S.project(*bc,500); f=S.cammat(500)[0,0]/S.cammat(0)[0,0]; P2=S.project(PX+20,PY-20,0); S.camera(0,0,0,1); r_=bw*.175*f*1.13; dot(S,*P,r_*9,r_*9,(1.,.55,.14),.50*lit,blend='add'); ring(S,P,r_,4.6,1.7*min(1.3,lit),min(1,lit))
-        sh=.17*lit*keys(t,[(7.78,0),(7.95,1),(8.9,.8),(9.2,0)]); d=np.array(P2)-np.array(P); nn=np.array([-d[1],d[0]])/np.hypot(*d); a,b=np.array(P)+d*.03,np.array(P2)+d*.10; S.mesh(S.glowt,np.stack([np.stack([a-nn*r_*.8,b-nn*250]),np.stack([a+nn*r_*.8,b+nn*250])]),uv=np.array([[[.1,0],[.9,0]],[[.1,1],[.9,1]]]),tint=(1.,.62,.22),opacity=max(sh,0),blend='add') if sh>.004 else None
+        P=S.project(*bc,500); f=S.cammat(500)[0,0]/S.cammat(0)[0,0]; P2=S.project(PX+20,PY-20,0); S.camera(0,0,0,1); r_=bw*.175*f*1.13; dot(S,*P,r_*10,r_*10,(1.,.55,.14),.22*lit,blend='add'); dot(S,*P,r_*1.7,r_*1.7,(.02,.008,.01),.9); ring(S,P,r_,4.6,1.7*min(1.3,lit),min(1,lit))
+        sh=.27*lit*keys(t,[(7.78,0),(7.95,1),(8.9,.8),(9.2,0)]); d=np.array(P2)-np.array(P); nn=np.array([-d[1],d[0]])/np.hypot(*d); a,b=np.array(P)+d*.03,np.array(P2)+d*.10; S.mesh(S.glowt,np.stack([np.stack([a-nn*r_*.8,b-nn*250]),np.stack([a+nn*r_*.8,b+nn*250])]),uv=np.array([[[.1,0],[.9,0]],[[.1,1],[.9,1]]]),tint=(1.,.62,.22),opacity=max(sh,0),blend='add') if sh>.004 else None
         S.camera(cx,cy,z,1)
-    S.sprite(S.street,0,286,w=2700,anchor=(.5,0),bright=.8); dot(S,PX,420,1900,420,(.85,.36,.10),.16,blend='add')
+    S.sprite(S.street,0,286,w=2700,sy=1.32,anchor=(.5,0),bright=.8); dot(S,PX,420,1900,420,(.85,.36,.10),.16,blend='add')
     # the citizens: they stop (two of them late), they do not turn, they go on
     go=9.625; v=300
     for row,(y,h,o0,dx,tn) in enumerate(((340,372,60,200,.46),(394,430,-40,232,.76))):
         for i in range(-2,14):
             late=.25 if (i+row*2)%7==3 else .125 if (i+row)%5==1 else 0; s0,g0=SW+late,go+.125*((i*3+row)%3); T=p if p<s0 else s0 if p<g0 else s0+(p-g0); x=o0+i*dx-v*(T-TB)-560+row*30-(26 if late>.2 else 0)
             if not -1250<x<1250: continue
-            who=(BA if row==0 else FR)[(i*(3 if row else 4)+row*2+4)%(11 if row==0 else 10)]; mv=p<s0 or p>=g0; b=f'm{int(T*12+.01+i%2*0)%8}' if mv else 't' if (i+row)%6==2 and p>SW+.5 else 's'; c=shade(i+20*row); foot(S,x,y,h); put(S,f'{who}_{b}',x,y,h,flip=True,tint=(tn*c[0],tn*c[1]*.92,tn*c[2]*.88),sat=.60)
+            who=(BA if row==0 else FR)[(i*4+row*2+4)%(11 if row==0 else 9)]; mv=p<s0 or p>=g0; b=f'm{int(T*12+.01+i%2*0)%8}' if mv else 't' if (i+row)%6==2 and p>SW+.5 else 's'; c=shade(i+20*row); foot(S,x,y,h); put(S,f'{who}_{b}',x,y,h,flip=True,tint=(tn*c[0],tn*c[1]*.92,tn*c[2]*.88),sat=.60)
     poetB(S,t,p)
     S.sprite(S.dtower,-1010,-430,h=1900,anchor=(.5,0),z=-220,tint=(.30,.18,.18),shadow=.5,flip=True); WN=np.array([[-868,40,96],[-868,214,96]],float); slots(S,WN,(.46,.30,.25),-220); eyes(S,WN,(lambda E_:(up if p<SW else me)(E_)),np.array([p!=SW-.125,p>=SW]),tint=(.70,.50,.38),z=-220)
     S.post.update(vig=.55,vcol=(.26,.14,.17),bloom=.5,sat=1.04)
@@ -167,7 +167,7 @@ def poetB(S,t,p):
     if t>G0-.02 and n+'_g' in S.J:
         g=S.J[n+'_g']; Mg=M@mat(*S.J[n]['p']['foot'],0,1,1,*g['p']['foot']); lev=keys(p,[(G0,.05),(8.125,.075),(8.25,.09),(8.5,.115),(8.625,.27),(8.75,.45),(8.875,.60),(9.0,.665),(9.125,1.08)],) if p<G1 else 1.1; yl=PY+16-(PH+40)*lev; m=170; x=np.linspace(-430,430,m); e=np.array([rnds(-1,1,'e',i//3,int(p*8)%3)*6+rnds(-2,2,'f',i,int(p*8))+9*math.sin(i*.13+p*3)+5*math.sin(i*.31) for i in range(m)]); Z=lambda a,b:S.mesh(S.sq,np.stack([np.stack([PX+x,a],1),np.stack([PX+x,b],1)]))
         with S.group(keep=True) as g1: Z(yl+e,np.full(m,PY+60.))
-        S.sprite_m(BK+n+'_g.png',Mg,mask=g1['tex'],bright=1.12)
+        S.sprite_m(BK+n+'_g.png',Mg,mask=g1['tex'],tint=(.95,.91,.86))
         if p<G1:
             with S.group(keep=True) as g2: Z(yl+e-3,yl+e+6)
             S.sprite_m(BK+n+'_g.png',Mg,emit=2.6,mask=g2['tex']); q=np.random.default_rng(int(t*24)).random((26,3)); S.points(np.stack([PX-150+300*q[:,0],yl-10-70*q[:,1]],1),4+7*q[:,2],(1.7,1.1,.4,.8),blend='add')
@@ -178,19 +178,21 @@ def poetB(S,t,p):
         if t>=9.25: b=prog(t,9.25,9.7); dot(S,PX+30,PY-PH*.55,500*(1-b)+300,900,(1.,.62,.2),.30*(1-b),blend='add')
     # the daisy
     hx,hy=reach(S,PH); gm=860-(-hy)/(PH/1651*.70); a=S.J[n].get('ang',0)
-    if p<6.375: ground_flower(S,PX+hx,PY,PH,p,0 if p<6.125 else 3); hand(S,n,M,**k)
+    if p<6.625:
+        c0=pt(S,M,n,'hand'); bx=PX+hx; dv=(c0[0]-bx,c0[1]-PY); q=PH/1651*.70; dot(S,bx,PY+2,74,20,(.02,.008,.01),.85); S.sprite_m(S.flower,mat(bx,PY,(math.degrees(math.atan2(dv[0],-dv[1])) if p>=6.375 else 0),q,q*(math.hypot(*dv)/-hy if p>=6.375 else 1),372,860),shadow=.4,shadow_off=(4,7),shadow_blur=9,rim=.25,tint=(1.03,1.02,1.)); hand(S,n,M,**k); rot=0; X,Y=c0
+    elif p<0: ground_flower(S,PX+hx,PY,PH,p,0 if p<6.125 else 3); hand(S,n,M,**k)
     else:
-        rot,gy={'tug':(-9,gm),'free':(24,gm+60),'up':(-12,800),'nose':(-9,815),'in1':(-15,815),'in2':(-17,815),'out':(-8,815),'hear':(-4,815)}.get(n[5:],(a*.55-6,815)); nod=3.5*math.sin((p-9.0)*5)*math.exp(-(p-9.0)*.8) if p>=9.0 else 0; X,Y=grab(S,n,M,PH,rot+nod,gy)
+        rot,gy={'free':(20,gm+70),'up':(16,720),'nose':(-4,640),'in1':(-9,628),'in2':(-12,622),'out':(-2,640),'hear':(10,690),'look':(22,770),'feet':(24,770),'pul1':(16,770),'pul2':(26,770),'pul3':(14,770),'turn':(-8,640),'shld':(-28,588),'end':(-34,578)}[n[5:]]; nod=3.5*math.sin((p-9.0)*5)*math.exp(-(p-9.0)*.8) if p>=9.0 else 0; X,Y=grab(S,n,M,PH,rot+nod,gy)
         if lev>.62 and n+'_h' in S.J: hand(S,n,M,gild=1.,bright=1.05,contrast=1.3)
         else: hand(S,n,M,**k)
         if 6.625<=p<7.1: v=prog(t,6.6,7.1); q=np.random.default_rng(8).random((22,3)); S.points(np.stack([PX+hx+(q[:,0]-.5)*150*(.3+v),PY-8-90*q[:,1]*math.sin(math.pi*min(1,v*1.1))+20*v],1),5+9*q[:,2],(.20,.10,.06,.9*(1-v)))
-    if p>=9.375: pb=min(step(t-9.375),.625); u=pb/.625; r=math.radians(rot); hd=(X+math.sin(r)*640*PH/1651*.70,Y-math.cos(r)*640*PH/1651*.70); S.sprite(S.petal,hd[0]+14+70*u+26*math.sin(pb*9),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=36,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.08,1.06,1.02))
+    if p>=9.375: pb=min(step(t-9.375),.625); u=pb/.625; r=math.radians(rot); hd=(X+math.sin(r)*(gy-175)*PH/1651*.70,Y-math.cos(r)*(gy-175)*PH/1651*.70); S.sprite(S.petal,hd[0]+14+70*u+26*math.sin(pb*9),hd[1]+12+(PY+6-hd[1]-12)*u**1.4,h=36,rot=60+190*pb if u<1 else 84,shadow=.45,rim=.2,tint=(1.08,1.06,1.02))
 # ------------------------------------------------ C: the hall, the mirror
-MX,MY,MH=212.,-26.,440.; ZW=-900.                                                  # the mirror's middle and height at rest; the window wall
+MX,MY,MH=212.,-6.,408.; ZW=-900.                                                  # the mirror's middle and height at rest; the window wall
 RX,RY=MX,MY-44                                                                     # the ring in it
 R0=15.; ON=13.5                                                                   # the ring lights up
 def C(S,t):
-    p=step(t); cz=keys(t,[(10,-150),(11.7,672,lambda u:ease_io(u,1.8)),(14.0,728,lin),(17,745,lin)]); e=ramp(t,14.0,16.7,0,1,lambda u:ease_io(u,2.1)); f=1600/(1600-cz); cx,cyy=keys(t,[(10,0),(11.7,20),(14,36)]),keys(t,[(10,-40),(11.7,8),(14,4)]); Z=(300/(R0*f))**e; k=(1-smooth(prog(t,14.0,15.9))); X,Y=RX-(RX-cx)*k/Z,RY-(RY-cyy)*k/Z; S.camera(X,Y,cz,Z); S.sun=(.45+.03*(t-10),.35)
+    p=step(t); cz=keys(t,[(10,-150),(11.7,672,lambda u:ease_io(u,1.8)),(14.0,728,lin),(17,745,lin)]); e=ramp(t,14.0,16.7,0,1,lambda u:ease_io(u,2.1)); f=1600/(1600-cz); cx,cyy=keys(t,[(10,78),(11.7,20),(14,36)]),keys(t,[(10,-40),(11.7,8),(14,4)]); Z=(300/(R0*f))**e; k=(1-smooth(prog(t,14.0,15.9))); X,Y=RX-(RX-cx)*k/Z,RY-(RY-cyy)*k/Z; S.camera(X,Y,cz,Z); S.sun=(.45+.03*(t-10),.35)
     dk=1-smooth(prog(t,15.3,16.45))
     if dk>0: hall(S,t,p,dk)
     if cz<638:
@@ -218,7 +220,7 @@ def hall(S,t,p,dk):
         S.sprite(S.sq,MX,MY,scale=1,sx=mw/7,sy=MH/7,tint=(.020*dk,.009*dk,.013*dk)); S.sprite(S.cope,MX+30,MY-10,h=MH*1.1,tint=g(.13),sat=.6); dot(S,MX,MY,mw*2.,MH*1.1,(.012,.006,.01),.5); M=put(S,n,ox,oy,rh,shadow=0,tint=g(.66),sat=.82); c=pt(S,M,n,'face'); fs=S.J[n]['fs']*s
         if gone>0: S.sprite(S.disc,c[0],c[1],scale=1,sx=830*fs/256,sy=1000*fs/256,rot=S.J[n]['ang'],tint=(.012,.006,.010),opacity=gone)
         S.mesh(S.sq,np.array([[[MX-150,MY+170],[MX-60,MY+170]],[[MX+60,MY-220],[MX+120,MY-220]]]),tint=(.8,.75,.7),opacity=.05*dk)
-    S.layer(r,mask=m['tex']); S.sprite(S.frame,MX,MY,h=MH,shadow=.6,shadow_off=(8,12),shadow_blur=18,tint=g(.66),glint=.10*dk); S.sprite(S.crownt,MX,MY-MH/2+16,w=118,anchor=(.5,1),tint=g(.62),shadow=.5)
+    S.layer(r,mask=m['tex']); S.sprite(S.frame,MX,MY,h=MH,shadow=.6,shadow_off=(8,12),shadow_blur=18,tint=g(.66),glint=.10*dk); S.sprite(S.crownt,MX,MY-MH/2+12,w=84,anchor=(.5,1),tint=g(.62),shadow=.5)
     x=keys(p,[(10,-168),(11.375,-168),(11.625,-140),(12.0,-126),(12.375,-122),(12.5,-150),(12.625,-172),(13.25,-160),(13.5,-150)]); foot(S,x,292,478,.85*dk,.62); put(S,n,x,294,478,flip=True,shadow=.5,tint=(dk*1.02,dk*.97,dk*.90))
     if 12.125<t<13.2:
         with S.group(mask=m['tex']): v=prog(t,12.125,13.1); [ring_small(S,RX,RY,14+120*ease_out(clamp(v*1.3-.2*i)),.40*(1-v)) for i in range(2) if v*1.3-.2*i>0]

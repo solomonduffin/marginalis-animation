@@ -1,4 +1,4 @@
-"""One GPU job at a time, first come first served, across all processes. Also a 2-slot queue for CPU-heavy jobs.
+"""One GPU job at a time across all processes: stills first, then previews, then full renders, each in order of arrival. Also a 2-slot queue for CPU-heavy jobs.
     with gpu_slot('s02 preview'): ...
     python -m kit.gpuq run "label" -- command args...      (wrap any external GPU command)
     python -m kit.gpuq cpu "label" -- command args...
@@ -50,7 +50,8 @@ def slot(q,label,n=1,quiet=False,late=0.):
                 except OSError: time.sleep(.05)
 def gpu_slot(label,late=None):
     if os.environ.get('GPU_FRONT'): late=-7200          # the director only: next in line
-    return slot('gpu',label,1,late=late if late is not None else (90 if any(w in label for w in('blender','preview','final')) else 0))
+    if late is None: late=-900 if label.endswith(' frames') else -240 if label.endswith(' preview') else 90       # stills take seconds: they go before full renders, so builders can keep looking
+    return slot('gpu',label,1,late=late)
 def cpu_slot(label): return slot('cpu',label,2)
 if __name__=='__main__':
     if sys.argv[1]=='status':

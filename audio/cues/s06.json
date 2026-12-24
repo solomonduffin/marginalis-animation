@@ -33,7 +33,7 @@
 {"t":11.25,"s":"syn:grid","k":{"bars":[[4,2],[4,2],[4,2]],"gate":0.5},"g":-5.5,"a":0.002,"bus":"music","note":"the dance sticks: the same two beats three times. This is where it stops being funny"},
 {"t":11.25,"s":"syn:flips","k":{"kind":"hat","n":6,"every":0.625,"l":-0.7,"r":0.7,"seed":65},"g":-5.9,"note":"same hat on every head","key":"hats"},
 {"t":11.5625,"s":"syn:quill","k":{"d":0.2,"seed":7,"rate":22},"g":-12,"rep":5,"every":0.625,"note":"same smile painted on every face"},
-{"t":13.125,"s":"syn:flips","k":{"kind":"flip","n":30,"every":0.118,"accel":0.954,"seed":66,"l":0.9,"r":-0.9},"g":-7,"note":"her canvas flips, then forty more from the right, all the Fool; done by 14.7","key":"canvases"},
+{"t":13.125,"s":"syn:flips","k":{"kind":"flip","n":30,"every":0.112,"accel":0.94,"seed":66,"l":0.9,"r":-0.9},"g":-7,"note":"her canvas flips, then forty more from the right, all the Fool; the last at 14.7","key":"canvases"},
 {"t":14.75,"s":"syn:tock","g":-9,"k":{"p":1.5},"pan":0.2,"key":"the crooked canvas is put straight"},
 {"t":15.0,"s":"mute","len":0.05,"of":["music"],"r":0.02,"note":"the band stops, echoes too"},
 {"t":15.0,"s":"amb_wind_in_trees","in":30,"len":5.2,"g":-22,"a":0.8,"r":1.5,"bus":"amb","hp":200,"note":"air"},

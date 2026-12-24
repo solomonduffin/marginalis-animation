@@ -1,6 +1,6 @@
 # s17 THE BLANK PAGE (29.0 s)
 
-Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hole, fibres, dust, shadows; importable), `poses.py` (rest poses, the bending cock's crest), `plate.py` (builds the skin plate), `build_fool.py` (builds the seated Fool as ink and as pigment, the crown, the muddy Marotte, the ones at the edge), `look_fool.py` (pose check on the CPU, no queue), `mont.py`, `round.sh`.
+Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hole, fibres, dust, shadows; importable), `poses.py` (rest poses, the bending cock's crest), `plate.py` (builds the skin plate), `build_fool.py` (builds the seated Fool as ink and as pigment, the crown, the muddy Marotte, the ones at the edge), `look_fool.py` (pose check on the CPU, no queue), `mont.py`, `round.sh`. Round 2 added `build_turn.py` (the special drawings for the turn, the crown and the embrace; the clean pen for head, ears and tassels), `look_turn.py` (stills of those drawings) and `cpu_poses.py` (flick book of the real acting on the CPU: use this before waiting for the GPU).
 
 ## Sources on screen (names as in research/sources)
 - `hole_zhl_27r_foot`, `hole_zhl_27r_side` (s17): the real sewn-up hole in the skin of Luzern, ZHB, P 33 4o, f. 27r, about 1200 (e-codices, CC BY-NC 4.0). Hole, needle pricks, skin and ruling. Four small rips were added.
@@ -16,8 +16,15 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 - The first frame corrects for the house grade: the page measures (231,219,192) around the dot, 2 levels under #E9DDC0; the corners carry the house vignette (.35), as s16 sets for its own ending.
 - Figures: 8 poses a second. Camera, wind, fibres, dust, light and the soaking colour: smooth.
 
+- Round 2: the turn, the open arms, the catch and the embrace are drawn poses, not bent pieces. Rigs `turn` (three quarters from behind, also mirrored for the crown) and `emb` (front, with drawn arms: rest, open, hug). `sit_*` and `crest_col` are untouched because s18 starts from them. The card's own arms return at 27.25, when he takes the thread, so the last second is unchanged.
+- The bare ink of the head, ears and tassels is drawn with the same pen as the body; the ink lifted from the card was blotchy.
+- The camera moves in on him from 15.9 s, so the fall, the fainting and the faces are readable, and has settled again (25.75 s) before the paw arrives.
+- In the close shot the paper shadow is thinner and falls down and to the right (`near()`).
+
 ## Weak spots
 - The crossed legs and the back view are plainer than the parts cut from the card.
+- The creatures in the hole are loose heads without bodies. Their final look belongs to the last second, which s18 continues, so only their arrival was changed.
+- At 27.25 s the drawn sleeves change to the card's sleeves in one pose, inside a big movement.
 - The left hand is one fixed cut from the card: it rests on the thread, it does not close round it.
 - The look over the shoulder uses the card's three-quarter face, so the head turns less than a real one would.
 - The four rips added to the hole are a little regular.
@@ -41,14 +48,16 @@ Files: `scene.py` (acting, camera, light, timing), `world.py` (the skin, the hol
 | 17.1, 17.75 | the Marotte lands: wood on skin, with bell |
 | 18.4 | it falls flat, bell jangle; small bounce 18.5 |
 | 19.0-19.25 | scrabble, up |
-| 19.75 | lands, stops |
-| 20.6 / 21.1 | leaps / lands in his lap |
+| 20.0 | lands, stops |
+| 20.25 | sleeves: he opens his arms |
+| 20.6 / 21.1 | leaps / he catches it, a hand closes on the wood |
 | 21.1-23.9 | the colour soaks in: a warm chord that opens |
 | 23.6 | he closes his eyes; opens them 23.9 |
-| 24.5-25.8 | he laughs or cries |
-| 25.4 | a paw slaps over the edge |
-| 26.0 | wing-tip, rustle |
-| 26.4 | claw, scratch |
-| 26.75, 27.0 | two tugs at the silk |
+| 24.4-25.8 | he laughs or cries |
+| 24.5-25.75 | he pats it on the back, four soft pats a second |
+| 25.75 | a paw slaps over the edge |
+| 26.25 | wing-tip, rustle |
+| 26.75 | claw, scratch |
+| 26.75, 27.0 | it shakes the silk loose / his hand takes the end |
 | 27.25 / 27.75 | the Marotte hops off / lands |
 | 28.4 | the thread snaps taut: one clear plucked note, ringing into s18 |

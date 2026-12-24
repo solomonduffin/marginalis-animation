@@ -9,6 +9,9 @@ from kit.page import thread
 DUR=29.0
 A='assets/cut/s17/'; K=.36; KM=.31; FX=-470.          # card pixel -> units, for the Fool and for the Marotte; where the Fool sits
 # ================================================================ the seated Fool
+def crownhold(oo,deg=-16):
+    """the crown in the closed hand of the turned view: its rim lies in the fist"""
+    a=math.radians(deg); R=.80*np.array([[math.cos(a),-math.sin(a)],[math.sin(a),math.cos(a)]]); d=np.array([752-oo[0],1046-oo[1]])-R@np.array([330.,330.]); return np.array([[R[0,0],R[0,1],d[0]],[R[1,0],R[1,1],d[1]],[0,0,1.]])
 class Fool:
     def __init__(s,S):
         s.S=S; s.p={(v,k):Puppet(S,f'{A}{v}_{k}') for v,ks in(('back',('line',)),('turn',('line',)),('emb',('line','col','arr')),('sit',('line','col','arr'))) for k in ks}; s.crest={k:S.tex(f'{A}crest_{k}.png') for k in('line','col','arr')}; s.org=np.array(json.load(open(A+'crest.json'))['org']); s.crown=S.tex(A+'crown_line.png'); s.last=None; s.tear=None
@@ -25,7 +28,7 @@ class Fool:
                 g,u=crest_grid(c,lag,0.,1. if head=='hood' else .5); o=np.array([1186-4,640-4.]); 
                 if cflip: g=g.copy(); g[...,0]=2*1160-g[...,0]
                 q=(g-o)@M['crest'][:2,:2].T+M['crest'][:2,2]; tx=s.crest[kind]; uv=(u-s.org)/np.array(tx.size); S.mesh(tx,q,uv=uv); continue
-            if n=='crown' and view=='turn': oo=s.orig(view)['armH']; S.sprite_m(s.crown,M['armH']@np.array([[-.80*.94,.80*.34,752-oo[0]+.80*(259*.94-200*.34)],[-.80*-.34*-1,.80*.94,1042-oo[1]-.80*(200*.94-259*.34)-70],[0,0,1.]]),**fx); continue
+            if n=='crown' and view=='turn': oo=s.orig(view)['armH']; S.sprite_m(s.crown,M['armH']@crownhold(oo),**fx); continue
             if n=='crown' and held: oo=s.orig(view)['armUp']; S.sprite_m(s.crown,M['armUp']@np.array([[.80,0,927-oo[0]],[0,.80,424-oo[1]],[0,0,1.]]),**fx); continue
             if n=='crown':
                 m=M['neck']@np.array([[.80*.98,0,1138-4-1131-.80*259+0*0],[0,.80,1040-4-1036+ -.80*382-318],[0,0,1.]]); S.sprite_m(s.crown,m,**fx); continue
@@ -83,7 +86,7 @@ def marotte(p):
         i=min(10,round((p-18.0)*8)); x=-1076+[0,4,10,16,18,18,18,18,16,8,0][i]; r=[14,34,66,97,88,93,92,92,74,34,-12][i]; y=[0,0,0,0,-7,0,0,0,-6,-20,0][i]; f='shock' if i<4 else 'asleep' if i<7 else 'worry' if i==7 else 'concentrate'; q=dict(head=[0,-6,-14,10,-4,2,0,-14,-20,-10,8][i])          # down, out cold, one eye, and up again
     elif p<20.125: x,y,r,sq=hop(19.375,-1076,-868,84); f='curious'
     elif p<20.625: x=-868; f='wonder' if p>20.2 else 'worry'; q=dict(head=-8 if p>20.12 else 0); sq=.80 if p>=20.5 else 1.; r=-10 if p>=20.5 else 0
-    elif p<21.125: u=[.18,.45,.72,.93][min(3,round((p-20.625)*8))]; X,Y,ro=hold(21.125); x=lerp(-868,X,u); y=lerp(0,Y-GY,u)-150*hopy(u); r=lerp(-6,ro,u); sq=1.07; f='delight'
+    elif p<21.125: u=[.18,.43,.66,.86][min(3,round((p-20.625)*8))]; X,Y,ro=hold(21.125); x=lerp(-868,X,u); y=lerp(0,Y-GY,u)-105*hopy(u); r=lerp(-6,ro,u); sq=1.07; f='delight'
     elif p<LEAVE:
         wh='lap'; x,Y,r=hold(p); y=Y-GY; f=pick(p,[(21,'delight'),(21.625,'happy'),(23.9,'wonder'),(24.25,'laugh'),(25.25,'happy'),(25.875,'curious'),(26.25,'worry'),(26.625,'concentrate')]); q=dict(head=pick(p,[(21,-14),(21.25,10),(21.375,4),(26.625,-8),(26.75,10),(26.875,-8),(27.,8),(27.125,0)]))
     else:
@@ -97,7 +100,7 @@ LAP=(-517.,GY-8.); LEAVE=27.25
 TOUCH=21.125
 def hold(p):
     """the little one in his arms: it goes where his chest goes"""
-    cx,cy,ro=pick(p,[(21.125,(940,1668,-3)),(21.25,(985,1656,2)),(21.375,(976,1650,-15)),(21.5,(972,1650,-12)),(26.625,(972,1650,-14)),(26.75,(966,1650,-20)),(26.875,(972,1650,-12)),(27.,(966,1650,-20)),(27.125,(970,1650,-15))]); o=fool(p,p); M=_F.solve('emb',o['pose'],p); P=_F.pt(M,'emb','torso',cx,cy); return P[0],P[1],ro+.8*math.degrees(math.atan2(M['torso'][1,0],M['torso'][0,0]))
+    cx,cy,ro=pick(p,[(21.125,(908,1672,-9)),(21.25,(950,1662,-11)),(21.375,(976,1650,-15)),(21.5,(972,1650,-12)),(26.625,(972,1650,-14)),(26.75,(966,1650,-20)),(26.875,(972,1650,-12)),(27.,(966,1650,-20)),(27.125,(970,1650,-15))]); o=fool(p,p); M=_F.solve('emb',o['pose'],p); P=_F.pt(M,'emb','torso',cx,cy); return P[0],P[1],ro+.8*math.degrees(math.atan2(M['torso'][1,0],M['torso'][0,0]))
 def tau(t): return ramp(t,TOUCH,23.95,-.05,1.16,lambda u:u**.92)
 def fool(p,t):
     """everything about the Fool at pose time p"""
@@ -176,7 +179,7 @@ ON=next(i/8 for i in range(8*24,8*26) if tau(i/8)>1.02)
 def wind(t): return .6*math.sin(t*1.25)+.4*noise1(t*1.9,4)
 def crownpos(p):
     """the wind takes it out of the hand; it catches on the edge, thinks about it, and is gone"""
-    i=round((p-9.0)*8); T=[(-312,-122,24,1),(-258,-134,76,1),(-204,-104,132,1),(-156,-60,184,1),(-134,-30,206,1),(-139,-37,198,1),(-129,-28,211,1),(-92,-4,250,.90),(-50,18,312,.68),(-18,34,384,.44),(0,42,450,.24)]
+    i=round((p-9.0)*8); T=[(-258,-52,34,1),(-214,-92,84,1),(-178,-84,136,1),(-152,-52,184,1),(-134,-30,206,1),(-139,-37,198,1),(-129,-28,211,1),(-92,-4,250,.90),(-50,18,312,.68),(-18,34,384,.44),(0,42,450,.24)]
     return T[i] if 0<=i<len(T) else None
 # ================================================================ the others, at the edge
 def others(S,t,p):

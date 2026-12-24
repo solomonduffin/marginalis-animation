@@ -29,8 +29,8 @@ def hop(u,H=60):
     if i>=3: return 1.,0.,1.
     return {-3:(0.,0.,.80),-2:(.35,-.8*H,1.14),-1:(.8,-H,1.06),0:(1.,0.,.78),1:(1.,-.10*H,1.08),2:(1.,0.,.97)}[i]
 # ---- the valley before ----
-WT=[('tree_flora',K2+'tree_flora.png',-236,300,330,0,-5),('may_r',K2+'tree_may_r.png',330,176,250,0,3),('round',K2+'tree_round.png',478,214,170,0,-3),('rl',K2+'tree_round.png',-300,66,96,1,4),('b',P6+'v_clump_b.png',-420,130,210,0,0),
-    ('pat',K2+'tree_patmos.png',150,-26,78,0,5),('r2',K2+'tree_round.png',640,40,92,0,-6),('m2',K2+'tree_may_r.png',900,96,170,1,-4),('r3',K2+'tree_round.png',-40,-66,44,0,3)]
+WT=[('tree_flora',K2+'tree_flora.png',-236,300,330,0,-5),('may_r',C+'maytree.png',330,176,250,0,3),('round',K2+'tree_round.png',478,214,170,0,-3),('rl',K2+'tree_round.png',-300,66,96,1,4),('b',P6+'v_clump_b.png',-420,130,210,0,0),
+    ('pat',C+'maytree.png',150,-26,82,1,5),('r2',K2+'tree_round.png',640,40,92,0,-6),('m2',C+'maytree.png',900,96,170,1,-4),('r3',K2+'tree_round.png',-40,-66,44,0,3)]
 PH='abcdefgh'; TPOP=[3.75+.3125*i for i in range(9)]; AVX=TS/2+26+56
 def wild_tree(i): n,f,x,y,h,fl,r=WT[i]; return f,x,y,h,fl,r
 def tree_after(X,k,seed): x,y,s=gp(X,k); return C+f'ph_{PH[int(rnd(seed,"tr")*8)]}.png',x,y,344*s,rnd(seed,'fl')<.5

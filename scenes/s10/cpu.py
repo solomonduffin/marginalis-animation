@@ -3,7 +3,7 @@ import sys,os,time; sys.path.insert(0,'.'); sys.path.insert(0,'scenes/s10')
 import numpy as np,cv2,contextlib,math
 from PIL import Image,ImageDraw
 from kit.engine import Stage,F
-SP=os.environ.get('SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'); K=.5; W,H=int(1920*K),int(1080*K)
+SP=os.environ.get('SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'); K=float(os.environ.get('CK','.5')); W,H=int(1920*K),int(1080*K)
 class T: 
     def __init__(s,a): s.a=a; s.size=(a.shape[1],a.shape[0]); s.m={}
     def build_mipmaps(s): pass

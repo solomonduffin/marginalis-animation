@@ -211,7 +211,7 @@ def pebbles(S,t,front):
         y=ledge(x)-s*.3; u=max(0,T-t0) if t>=8.5 else 0; up=230*h*smooth(u/3.6)+4*u; xx=x+v*34*smooth(u/3)+5*sin(u*1.3+i); yy=y-up+3*sin(u*1.7+i); c=light_at(t,xx,yy); rock(S,xx,yy,k,s,(rnd(i,'r')*360+u*v*70),tuple((.42+.62*smooth(u))*a*b for a,b in zip(c,(1.,1-.22*min(u,1),1-.52*min(u,1)))),z=-8 if front else 6)
 def fall(t):
     """the Marotte on its way down the stone fingers: world x,y (middle of the stick), rot"""
-    K=[(10.625,(-118,-128),14),(10.75,(-92,-92),40),(10.875,(-58,-40),78),(11.0,(-30,-8),112),(11.125,(-44,-16),160),(11.25,(-72,52),215),(11.375,(-92,106),262),(11.5,(-118,88),318),(11.625,(-150,168),392),(11.75,(-190,226),455),(11.875,(-226,300),520),(12.0,(-262,440),585)]
+    K=[(10.625,(-150,-176),-130),(10.75,(-112,-128),-78),(10.875,(-66,-62),-6),(11.0,(-32,-14),78),(11.125,(-44,-16),160),(11.25,(-72,52),215),(11.375,(-92,106),262),(11.5,(-118,88),318),(11.625,(-150,168),392),(11.75,(-190,226),455),(11.875,(-226,300),520),(12.0,(-262,440),585)]
     p=step(t); v=K[0]
     for k in K:
         if p>=k[0]-1e-6: v=k
@@ -288,7 +288,7 @@ def cam_wide(t):
 def medium(S,t):
     """his head in front, theirs behind: the joke in one look"""
     p=step(t); u=smooth(prog(t,2.625,3.875)); S.camera(x=-486+16*u,y=2,z=2085+40*u); ff=(-1200,60) if p<3.25 else (-300,60)
-    kc,kg=kcold(t),kgold(t); m0=lamp(S,CJ[0]-20,CJ[1]-60,rgold(t),z=500); k=dict(anchor=(0,0),scale=.66)
+    kc,kg=kcold(t),kgold(t); m0=lamp(S,CJ[0]-20,CJ[1]-60,rgold(t)*1.6,z=1400); k=dict(anchor=(0,0),scale=.66)
     lit(S,'inner',-1013.8,-653.3,kc*1.25,kg*.95,m0,z=1400,**k); stencils(S,(1400,)); st=fool_state(t); S.fpx=(-520,-60); figures(S,t,(1400,),(0,0)); S.fpx=None
     S.shader('vec4 image(vec2 p){ float d=smoothstep(-.1,-1.05,p.y)*.75+smoothstep(.9,1.9,abs(p.x-.1))*.55; return vec4(.004,.014,.018,clamp(d,0.,.92)); }',{})
     S.camera(x=-6*u,y=0,z=20*u); H=2150; f=dict(st); [f.pop(q) for q in('x','y','flat','flip')]; pose=dict(f.pop('pose'),armL=-6 if p<3.5 else 12,foreL=14 if p<3.5 else 26); bob={2.625:-14,2.75:4}.get(p,0) if p<2.875 else 0

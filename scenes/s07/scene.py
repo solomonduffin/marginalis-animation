@@ -16,7 +16,7 @@ YI=lambda x:float(np.interp(x,[-500,-353,0,353,500],[-80,-23,0,-23,-80]))      #
 YO=lambda x:float(np.interp(x,[-668,-476,0,476,668],[-64,44,98,44,-64]))       # outer edge of a platform
 def floor(k,x,d=.55): return FL[k]+YI(x*.76)*(1-d)+YO(x)*d
 # ---------- camera ----------
-_V=[(0,0),(.95,0),(1.9,5.4),(3.0,3.9),(3.5,4.2),(4.2,8.6),(4.875,.45),(5.375,.45),(6.1,5.0),(7.0,4.5),(8.0,5.9),(8.9,5.6),(10.0,7.7),(10.8,7.9),(12.1,0),(20,0)]   # it stops with the man in the treadwheel, then goes faster and faster
+_V=[(0,0),(0.95,0),(1.9,6.26),(3.0,4.76),(3.5,4.87),(4.25,7.66),(5.0,0.4),(5.5,0.4),(6.05,6.4),(6.9,5.0),(8.0,6.0),(9.0,6.4),(10.0,7.8),(11.1,8.3),(12.12,0),(20,0)]   # it stops with the man in the treadwheel, then goes faster and faster
 _T=np.linspace(0,13,1301); _S=np.array([keys(float(t),_V) for t in _T]); _Y=np.concatenate([[0],np.cumsum((_S[1:]+_S[:-1])/2)]); _Y*=YC/_Y[-1]
 T0=15.86                                     # the camera lets go
 def camy(t):
@@ -113,7 +113,7 @@ def inside(S,t):
         S.sprite(S.hole[1],0,y0,w=1020,anchor=(.5,0))
     if FL[2]-900<camy(t)+900 and camy(t)-700<FL[2] :          # storey 2: two at the windows watch the man in the wheel
         y0=FL[2]-1000; n=6*math.sin(p*7)
-        S.green.draw(226,y0+590+335,330,t=t,pose=dict(head=-6+n*(1.6 if 4.7<p<5.6 else 1)),face=pickf(t,'laugh' if 4.7<p<5.6 else 'happy'),flip=True,seed=52,**dim); S.sprite(S.hole[2],0,y0,w=1020,anchor=(.5,0))
+        S.green.draw(226,y0+590+335,330,t=t,pose=dict(head=-6+n*(1.6 if 4.8<p<5.7 else 1)),face=pickf(t,'laugh' if 4.8<p<5.7 else 'happy'),flip=True,seed=52,**dim); S.sprite(S.hole[2],0,y0,w=1020,anchor=(.5,0))
     if FL[3]-900<camy(t)+900 and camy(t)-700<FL[3]:           # storey 3: the overseer in the doorway beats time
         y0=FL[3]-1000; b=int(p*8)%4; S.over.draw(176,y0+343+584,430,t=t,pose=dict(armR=(-34,-20,6,-10)[b],armL=(-20,-12,4,-6)[b],head=(-4,0,6,2)[b]),face=pickf(t,'angry'),flip=True,seed=53,**dim)
         S.redl.draw(-172,y0+343+590,390,t=t,pose=dict(head=8*math.sin(p*3)),face=pickf(t,'sad'),seed=54,**{**dim,'tint':(.52,.47,.46)}); S.sprite(S.hole[3],0,y0,w=1020,anchor=(.5,0))
@@ -161,18 +161,18 @@ def props1(S,t):
     # rows of stones waiting, and the crank man on the rope
     for i,(xx,ww) in enumerate(((210,120),(300,112),(250,116))): S.sprite(S.wall[0],xx,floor(1,xx,.5)-(0 if i<2 else 62),w=1020*ww/118,anchor=(.0,.30),crop=(.0+.23,.24,.23+.1155,.30),**K) if False else None
     person(S,S.crank,1,556,385*max(q3,.02),t,WORK(S.crank,p,'crank'),pickf(t,'calm' if (p*8)%11>1 else 'blink'),d=.7,seed=8)
-_WT=np.linspace(0,20,2001); _WV=np.array([keys(float(q),[(0,1.),(4.375,1.),(4.625,.45),(4.75,0,'hold'),(5.0,-.35,'hold'),(5.375,2.0,'hold'),(20,2.0)]) for q in _WT]); _WI=np.concatenate([[0],np.cumsum((_WV[1:]+_WV[:-1])*.005)])
+_WT=np.linspace(0,20,2001); _WV=np.array([keys(float(q),[(0,1.),(4.5,1.),(4.75,.45),(4.875,0,'hold'),(5.125,-.35,'hold'),(5.5,2.0,'hold'),(20,2.0)]) for q in _WT]); _WI=np.concatenate([[0],np.cumsum((_WV[1:]+_WV[:-1])*.005)])
 def wheel(p):
-    """how far the wheel has been trodden: he tires at 4.6, stands from 4.75, it rolls back with him from 5.0, he runs for his life from 5.375"""
+    """how far the wheel has been trodden: he tires at 4.7, stands from 4.875, it rolls back with him from 5.125, he runs for his life from 5.5"""
     return float(np.interp(p,_WT,_WI))
 def props2(S,t):
-    p=step(t); R=292; wx,wy=-150,floor(2,-150,.3)-R-34; w=wheel(p) if t<T0 else p; ang=-w*1.4*.60*300/ (R-60)*57.3*.9; tired=4.625<=p<5.375 and t<T0
+    p=step(t); R=292; wx,wy=-150,floor(2,-150,.3)-R-34; w=wheel(p) if t<T0 else p; ang=-w*1.4*.60*300/ (R-60)*57.3*.9; tired=4.75<=p<5.5 and t<T0
     # treadwheel in its frame, rope to a pulley at the far left, a lover in a basket
     board(S,wx,wy-10,wx-225,FL[2]+20,34); board(S,wx,wy-10,wx+245,FL[2]+52,36)
-    S.sprite(S.t_wheel,wx,wy,w=2*R,rot=-ang,**K); h=305; rx,ry=wx+132,wy+math.sqrt((R-58)**2-132**2); foot(S,rx,ry-4,130,.3); slip=pick(p,[(0,0),(5.0,-14),(5.125,-34),(5.25,-52),(5.375,-20),(5.5,0)]) if t<T0 else 0
-    if tired: k=int(p*8)%2; q=dict(legL=-9,legR=11,shinL=4,shinR=2,torso=pick(p,[(0,16),(4.75,27+4*k),(5.0,10),(5.125,-9),(5.25,-15)]),head=pick(p,[(0,8),(4.75,17+5*k),(5.0,-6),(5.125,-14),(5.25,-16)]),armL=pick(p,[(0,0),(4.75,-24),(5.0,30),(5.125,62),(5.25,78)]),armR=pick(p,[(0,0),(4.75,-18),(5.0,-34),(5.125,-66),(5.25,-84)])); fc=pick(p,[(0,'sad'),(5.0,'shock')])
-    else: q=VWALK(S.runner,w,h,rate=1.9,amp=1.25); q={**q,'torso':14,'head':-8} if p>=5.375 and t<T0 else q; fc=pickf(t,'scared' if int(p*2)%3 else 'shock')
-    S.runner.draw(rx+slip,ry-.18*abs(slip),h,t=t,pose=q,face=fc,seed=3,**K)
+    S.sprite(S.t_wheel,wx,wy,w=2*R,rot=-ang,**K); h=305; rx,ry=wx+132,wy+math.sqrt((R-58)**2-132**2); slip=pick(p,[(0,0),(5.125,16),(5.25,38),(5.375,60),(5.5,34),(5.625,10),(5.75,0)]) if t<T0 else 0; ry2=wy+math.sqrt((R-58)**2-(132+slip)**2)
+    if tired: k=int(p*8)%2; q=dict(legL=-9,legR=11,shinL=4,shinR=2,torso=pick(p,[(0,16),(4.875,27+4*k),(5.125,6),(5.25,-3),(5.375,2)]),head=pick(p,[(0,8),(4.875,17+5*k),(5.125,-6),(5.25,-14),(5.375,-16)]),armL=pick(p,[(0,0),(4.875,-24),(5.125,30),(5.25,62),(5.375,78)]),armR=pick(p,[(0,0),(4.875,-18),(5.125,-34),(5.25,-66),(5.375,-84)])); fc=pick(p,[(0,'sad'),(5.125,'shock')])
+    else: q=VWALK(S.runner,w,h,rate=1.9,amp=1.25); q={**q,'torso':14,'head':-8} if p>=5.5 and t<T0 else q; fc=pickf(t,'scared' if int(p*2)%3 else 'shock')
+    S.runner.draw(rx+slip,ry2,h,t=t,pose=q,face=fc,rot=.10*slip,seed=3,**K)
     if t<T0:
         for i in range(3): u=((p*2.2+i/3)%1); S.points([[rx-30-50*u,ry-h*.86-24*u+60*u*u+i*9]],9,(.75,.88,.98,.95*(1-u)))
     board(S,wx,wy-14,wx-215,floor(2,wx-215,.86),38); S.sprite(S.t_pulley,wx,wy,w=70,rot=-ang,**K)
@@ -235,10 +235,10 @@ MH=640.                                      # the Marotte beside the throne
 LIN=lambda u:u
 def poseF(p):
     """arm, head and body of the Fool on the stepped clock. From 12.875 to 15.25 his head is turned to the Marotte (sx=-1)"""
-    A=[(0,-16),(13.375,-16),(13.5,-6),(13.75,-52),(14.0,-58),(14.125,-50),(14.25,-44),(14.375,-38),(14.625,-35),(15.0,-34),(15.25,-34),(15.375,-58),(15.5,-74),(19,-74)]
-    F=[(0,-8),(13.375,-8),(13.5,-34),(13.75,-44),(14.0,-30),(14.125,-62),(14.25,-86),(14.375,-104),(14.625,-110),(15.25,-110),(15.375,-70),(15.5,-34),(19,-34)]
+    A=[(0,-16),(13.375,-16),(13.5,-6),(13.75,-52),(14.0,-58),(14.125,-50),(14.25,-42),(14.375,-32),(14.625,-14),(15.0,-12),(15.25,-16),(15.375,-64),(15.625,-64),(15.75,-70),(19,-70)]
+    F=[(0,-8),(13.375,-8),(13.5,-34),(13.75,-44),(14.0,-30),(14.125,-62),(14.25,-86),(14.375,-106),(14.625,-124),(15.25,-122),(15.375,-46),(15.625,-46),(15.75,-34),(19,-34)]
     crest=pick(p,[(0,0),(12.5,-10),(12.625,28),(12.875,20),(14.375,12),(15.25,0),(15.75,-8)]); hd=pick(p,[(0,-3),(12.75,-7),(12.875,2),(13.0,7),(13.5,10),(14.125,4),(14.375,8),(14.625,13),(14.75,15),(14.875,17),(15.0,16),(15.125,12),(15.25,2),(15.375,-3)])
-    return dict(armR=keys(p,A,LIN),foreR=keys(p,F,LIN),crest=crest,head=(hd,0,0,-1 if TURN[0]<=p<TURN[1] else 1,1),torso=pick(p,[(0,0),(13.375,-3),(13.5,3),(13.75,7),(14.125,4),(14.375,2),(14.625,4),(15.25,0)]),armL=pick(p,[(0,34),(14.125,29),(14.625,25),(15.25,38),(15.375,34)]),foreL=pick(p,[(0,-163),(13.0,-158),(14.125,-146),(14.625,-138),(15.25,-172),(15.375,-163)]))
+    return dict(armR=keys(p,A,LIN),foreR=keys(p,F,LIN),crest=crest,head=(hd,0,0,-1 if TURN[0]<=p<TURN[1] else 1,1),torso=pick(p,[(0,0),(13.375,-3),(13.5,3),(13.75,7),(14.125,4),(14.375,2),(14.625,4),(15.25,0)]),armL=pick(p,[(0,42),(14.125,38),(14.625,34),(15.25,47),(15.375,42)]),foreL=pick(p,[(0,-196),(13.0,-192),(14.125,-178),(14.625,-168),(15.25,-208),(15.375,-196)]))
 TURN=(12.875,15.25)
 def faceF(p): return pick(p,[(0,'blank'),(12.75,'blink'),(12.875,'shock'),(13.25,'curious'),(13.625,'wonder'),(14.125,'delight'),(14.375,'calm'),(14.625,'happy'),(15.125,'sad'),(15.25,'blank')])
 def swapF(p): return pick(p,[(0,None),(12.875,dict(eyes='fwd')),(13.125,None),(13.25,dict(eyes='left')),(13.625,None),(14.375,dict(eyes='half',mouth='smile')),(14.625,None),(15.125,dict(eyes='half')),(15.25,None)])
@@ -260,15 +260,15 @@ def top(S,t,falling=False):
     # the robe goes on without him
     S.sprite(S.t_robe,0,y+196,w=980,anchor=(.5,0),wave=(7,520,p*2.4,1),wave_pin='top',shadow=.55,shadow_off=(8,12),shadow_blur=22)
     # the Compass, his sceptre
-    r=math.radians(CR(p)); lx,ly=S.king.point(M,'handL',150,130); d=CH*.60; S.comp.draw(lx-d*math.sin(r),ly+d*math.cos(r),CH,t=t,pose=dict(legB=pick(p,[(0,8),(15.25,-16),(15.375,-5),(15.5,8)])),rot=CR(p),seed=12,jitter=.3,emit=.55*lightF(p),glint=.5 if lightF(p) else 0,**fx); S.sprite_m(C+'king/fistL.png',M['handL'],**{**fx,'shadow':.25})
+    r=math.radians(CR(p)); lx,ly=S.king.point(M,'handL',150,130); d=CH*.60; S.comp.draw(lx-d*math.sin(r),ly+d*math.cos(r),CH,t=t,pose=dict(legB=pick(p,[(0,25),(15.25,-14),(15.375,4),(15.5,25)])),flip=True,rot=CR(p)+18.7-pick(p,[(0,0),(15.25,8),(15.375,4),(15.5,0)]),seed=12,jitter=.3,emit=.55*lightF(p),glint=.5 if lightF(p) else 0,**fx); S.sprite_m(C+'king/fistL.png',M['handL'],**{**fx,'shadow':.25})
     hx,hy=S.king.point(M,'handR',150,130); gy=TOPF+34; gx=520
     if loose:
         k=(1 if int(p*8)%2 else -1)*(1 if p>9 else 0); lean=pick(p,[(0,-22+k),(12.0,-24+1.3*k),(12.625,-27+1.3*k),(13.0,-30+1.5*k),(13.5,-31+1.8*k),(13.75,-26),(13.875,-21)]); S.points([[gx,gy]],[[170,30]],(.05,.02,.02,.5)); S.mar.draw(gx,gy,MH,t=t,pose=dict(head=-9+2*k,crest=8*k,earL=6*k,earR=-6*k),face=pick(p,[(0,'worry'),(13.0,'wonder'),(13.625,'delight')]),rot=lean,seed=9,**K)
     if 14.0<=p<15.75:
         rot=pick(p,[(14.0,-15),(14.125,-14),(14.25,-20),(14.375,-24),(14.625,-31),(14.75,-33),(14.875,-36),(15.0,-34),(15.125,-32),(15.25,-20),(15.5,-6)]); r=math.radians(rot); d=MH*.66; cx,cyy=(hx,hy) if held else HOLD(S); S.mar.draw(cx-d*math.sin(r),cyy+d*math.cos(r),MH,t=t,pose=dict(head=pick(p,[(14.0,0),(14.375,-8),(14.625,-14),(15.25,0)]),crest=8*math.sin(p*9)),face=pick(p,[(14.0,'delight'),(14.375,'calm'),(14.625,'happy'),(15.25,'curious'),(15.5,'shock')]),rot=rot,seed=9,**K)
     if p<15.5: S.sprite_m(C+'king/fist.png',M['handR'],**{**fx,'shadow':.25})
-CH=560.
-def CR(p): return pick(p,[(0,-9),(13.0,-11),(14.125,-20),(14.625,-27),(15.25,-3),(15.375,-9)])
+CH=470.
+def CR(p): return pick(p,[(0,-12),(13.0,-14),(14.125,-24),(14.625,-31),(15.25,-6),(15.375,-12)])
 _H={}
 def HOLD(S):
     """where the Marotte was when the hand opened"""

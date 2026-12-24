@@ -54,3 +54,7 @@ Short look-ups, crops and contact sheets do not need it. Put `import cv2; cv2.se
 9. **Pale rims against black** look like stickers. On dark pictures tint the rim down to the light of the scene.
 
 render.py now reads your scene when its turn comes, not when you start it: edits made while waiting are in the picture. scenes/*/late.py is no longer needed.
+
+## Two rules added at 22:03
+- Where scenes/sNN/DIRECTOR.md and your brief differ (length too), DIRECTOR.md holds. You do not need to ask.
+- Do not edit audio/cues/sNN.json. Put your event times in scenes/sNN/NOTES.md as a list "second: what is heard"; the sound editor cuts from that.

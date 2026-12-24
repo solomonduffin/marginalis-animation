@@ -85,3 +85,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:56** Fool's shoulders rebuilt (brass pins from the Compass joint), slit behind the fist, robe over the arms. Live in the shared rig; old one in out/versions/fool_v2.
 
 **21:58** The Fool can open his hand: new forearms for both arms, in colour and as a drawing (from the salute arm of scene 02, same playing card).
+
+**22:00** GPU queue: stills now go before previews, previews before full renders. Stills took 6 s but waited up to 15 min; they were only 4 % of the GPU time.
+
+**22:01** Watched s02, s03, s09, s11, s12, s14, s16, s18 as contact sheets: s02, s03, s09, s14, s18 strong; s16 pure forms still look like default 3D, first half of s12 is small and sparse (both already in the notes).
+
+**22:02** s06 builder asked which length holds: 19.375 s (31 beats). Retiming now; sound to be re-cut from the scene's NOTES.

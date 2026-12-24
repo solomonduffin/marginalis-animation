@@ -8,3 +8,8 @@ NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First re
 2. LENGTH 19.375 s (31 beats). The ruling of the land gets faster as it goes: river 1.5 s, trees 1 s, grid 0.75 s, houses and castle 0.75 s. The PAINTER forced to paint only him is the heart of the scene and lasts 0.63 s: give her close-up 1.7 s. The squashed house 0.5 s longer before the man climbs out.
 3. The Compass stays in his right hand (first frame from s05).
 4. The city is one panel repeated with bare vertical cut edges against the sky: finish each edge with a wall, tower or tree, and make the castle a clean symmetrical front.
+
+ANSWER TO YOUR QUESTION, 22:03: 19.375 s HOLDS (31 beats of 0.625 s). These notes replace your brief where they differ: please retime the scene now.
+- Do not touch audio/cues/s06.json, the sound editor re-cuts it. Write the new timing into scenes/s06/NOTES.md as a plain list "second: what is heard". Every snap on a multiple of 0.625 s.
+- Copy the present 20 s final to out/versions/s06_20s.mp4 before you overwrite it.
+- New in the shared kit: the Fool has real shoulders with brass pins, the robe lies over the arms, and an open hand exists (end of docs/cast/FOOL.md). Stills now go to the front of the GPU queue: check with --at often.

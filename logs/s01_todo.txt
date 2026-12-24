@@ -1,5 +1,4 @@
-3d s19 --a 264 --b 469 --step 2 --w 1600 --samples 32 --out out/frames3d/s19
-35 render.py s19 --preview
-12 render.py s01 --preview
-3d s19 --a 289 --b 434 --w 1600 --samples 32 --out out/frames3d/s19
-60 render.py s19 --final
+72 render.py s19 --final --t0 0 --t1 11 --out out/frames3d/s19/partA.mp4
+3d s19 --a 289 --b 360 --w 1600 --samples 32 --out out/frames3d/s19
+3d s19 --a 375 --b 410 --w 1600 --samples 32 --out out/frames3d/s19
+44 render.py s19 --final --t0 11 --t1 21 --out out/frames3d/s19/partB.mp4

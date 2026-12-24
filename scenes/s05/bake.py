@@ -62,7 +62,7 @@ def sky():
     T=[]
     for t in tex: c=t[...,:3]; f=np.dstack([cv2.medianBlur(np.clip(c,0,255).astype(np.uint8)[...,i].copy(),15) for i in range(3)]).astype(np.float32); c=f*.86+c*.14; T.append(c-cv2.GaussianBlur(c,(0,0),130))       # brush, not speckle (director, 21:51)
     for k in range(120):
-        t=T[0]; t=t[:,::-1] if r.rand()<.5 else t; h,wd=t.shape[:2]; x=r.randint(-wd//2,Ww-wd//2); y=r.randint(-h//2,Hh-h//2); yy,xx=np.mgrid[0:h,0:wd].astype(np.float32); e=np.minimum(np.minimum(xx,wd-xx)/90,np.minimum(yy,h-yy)/90)+noise(h,wd,50,k)*.25; m=np.clip(e,0,1)[...,None]; x0,y0,x1,y1=max(x,0),max(y,0),min(x+wd,Ww),min(y+h,Hh); s=(slice(y0-y,y1-y),slice(x0-x,x1-x)); d=(slice(y0,y1),slice(x0,x1)); D[d]=D[d]*(1-m[s])+t[s]*m[s]
+        t=T[0]; t=t[:,::-1] if r.rand()<.5 else t; h,wd=t.shape[:2]; x=r.randint(-wd//2,Ww-wd//2); y=r.randint(-h//2,Hh-h//2); yy,xx=np.mgrid[0:h,0:wd].astype(np.float32); e=np.minimum(np.minimum(xx,wd-xx)/90,np.minimum(yy,h-yy)/90)*(1+noise(h,wd,50,k)*.5); m=(np.clip(e,0,1)**1.5)[...,None]; x0,y0,x1,y1=max(x,0),max(y,0),min(x+wd,Ww),min(y+h,Hh); s=(slice(y0-y,y1-y),slice(x0-x,x1-x)); d=(slice(y0,y1),slice(x0,x1)); D[d]=D[d]*(1-m[s])+t[s]*m[s]
     yy=np.linspace(0,1,Hh)[:,None,None]; stops=[(0,(40,88,164)),(.35,(52,106,184)),(.62,(98,150,206)),(.82,(168,200,222)),(1,(214,222,214))]; col=np.stack([np.interp(yy[...,0],[s[0] for s in stops],[s[1][i] for s in stops]) for i in range(3)],-1); wob=noise(Hh,Ww,420,2)[...,None]*7+noise(Hh,Ww,90,3)[...,None]*3; o=col+D*1.15+wob
     save(P+'sky.png',np.dstack([np.clip(o,0,255),np.full((Hh,Ww),255.)]).astype(np.float32))
 def sun():

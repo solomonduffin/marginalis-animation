@@ -62,6 +62,8 @@
 {"t":15.6,"s":"syn:thud","g":-6.5,"k":{"f":40,"d":1.0,"seed":132},"pan":0.25,"key":"A GIANT SNAIL"},
 {"t":15.6,"s":"syn:snail","g":-3,"k":{"d":0.35,"n":2,"seed":135},"rate":0.36,"a":0.02,"r":0.3,"pan":0.25},
 {"t":15.6,"s":"syn:sub","g":-9,"k":{"d":3.2,"f0":38,"f1":50,"a":0.8,"q":9},"note":"into the spiral of its shell"},
+{"t":16.0,"s":"syn:gust","g":-9,"k":{"d":3.5,"seed":138,"lo":60,"hi":520,"peak":0.57},"pan":[[0,0.8],[2,0],[3.5,-0.8]],"note":"the same slide, as air"},
 {"t":16.3,"s":"syn:thud","g":-6.5,"k":{"f":40,"d":1.0,"seed":133},"pan":0.0,"key":"A GIANT SNAIL"},
-{"t":16.3,"s":"syn:snail","g":-3,"k":{"d":0.35,"n":2,"seed":136},"rate":0.36,"a":0.02,"r":0.3,"pan":0.0}
+{"t":16.3,"s":"syn:snail","g":-3,"k":{"d":0.35,"n":2,"seed":136},"rate":0.36,"a":0.02,"r":0.3,"pan":0.0},
+{"t":16.4,"s":"syn:snail","g":-4,"k":{"d":0.6,"n":2,"seed":137},"rate":0.38,"a":0.3,"r":0.4,"pan":[[0,0.8],[1.6,0.1]],"note":"the shell slides to the left, one steady speed, through the cut"}
 ]

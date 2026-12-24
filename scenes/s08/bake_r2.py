@@ -12,7 +12,8 @@ def city():
     a=load(C+'city.png'); h,w=a.shape[:2]; f=a[...,:3].astype(np.float32); y,x=np.mgrid[0:h,0:w]; gold=((f[...,0]-f[...,2])>38)&(f[...,1]>f[...,0]*.52)
     top=(y<232)&(x>1165)&(x<1535); a[top,3]=0
     m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[np.array([(1066,596),(1125,492),(1343,474),(1580,492),(1642,596),(1351,566)])],255); mm=cv2.GaussianBlur(m.astype(np.float32)/255,(0,0),2)[...,None]; L=(f@np.array([.299,.587,.114],np.float32))[...,None]/255; tile=.94+.10*((np.sin(x*.19+(y//17)%2*3.14)>.0)&(y%17>3))[...,None]; red=np.array([150,22,14],np.float32)*(.35+1.25*L)*tile; f=f*(1-mm)+red*mm; a[...,:3]=np.clip(f,0,255)
-    b,s,c=lay(h,w); ink=(.045,.02,.022,1); X0=1350
+    cv2.polylines(a,[np.array([(1066,596),(1125,492),(1343,474),(1580,492),(1642,596)])],False,(12,6,6,255),6,cv2.LINE_AA)
+    U=170; a=np.concatenate([np.zeros((U,w,4),np.uint8),a],0); h+=U; b,s,c=lay(h,w); c.translate(0,U); ink=(.045,.02,.022,1); X0=1350
     def horn(base0,base1,ctl,tip,wd,cols,n=9):
         t=np.linspace(0,1,80)[:,None]; P0=np.array([(base0[0]+base1[0])/2,(base0[1]+base1[1])/2]); q=(1-t)**3*P0+3*t*(1-t)**2*np.array(ctl[0])+3*t*t*(1-t)*np.array(ctl[1])+t**3*np.array(tip); d=np.gradient(q,axis=0); nn=np.stack([-d[:,1],d[:,0]],1); nn/=np.linalg.norm(nn,axis=1)[:,None]; w_=(wd*(1-t[:,0])**.75*(1+.25*np.sin(t[:,0]*3.1))+7)[:,None]; l,r=q+nn*w_/2,q-nn*w_/2
         for i in range(n):
@@ -22,7 +23,7 @@ def city():
         for i in range(0,n): i0=int(i*79/n); c.drawLine(*l[i0],*r[i0],pt(ink,3.2))
         c.restore(); c.drawPath(p,pt(ink,8.)); c.drawCircle(*tip,21,pt((.80,.52,.14,1))); c.drawCircle(*tip,21,pt(ink,6)); c.drawLine(tip[0]-12,tip[1]+4,tip[0]+12,tip[1]+4,pt(ink,4)); c.drawCircle(tip[0]-6,tip[1]-8,4,pt((1,.86,.5,1)))
     R_=(.52,.065,.045,1); O=(.60,.35,.11,1); K_=(.16,.05,.045,1)
-    horn((1190,236),(1330,236),((1210,60),(1080,-10)),(1010,150),150,(R_,O)); horn((1370,236),(1512,236),((1500,60),(1640,0)),(1704,160),150,(O,K_)); horn((1240,240),(1460,240),((1270,60),(1350,-14)),(1486,70),190,(O,R_),10)
+    horn((1190,236),(1330,236),((1210,60),(1080,-10)),(1010,150),150,(R_,O)); horn((1370,236),(1512,236),((1500,60),(1640,0)),(1704,160),150,(O,K_)); horn((1240,240),(1460,240),((1250,20),(1330,-150)),(1500,10),190,(O,R_),10)
     r=skia.Rect.MakeLTRB(1172,214,1530,250); c.drawRect(r,pt((.62,.38,.13,1))); c.drawRect(r,pt(ink,7)); [c.drawLine(x_,218,x_+10,246,pt(ink,3)) for x_ in range(1184,1524,15)]; s.flushAndSubmit()
     n=noise(h,w,46,9); bb=b.astype(np.float32); bb[...,:3]*=(.72+.5*n)[...,None]; a=over(a,np.clip(bb,0,255).astype(np.uint8)); save('city2.png',a)
 def window():
