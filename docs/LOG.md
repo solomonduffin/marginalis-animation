@@ -30,4 +30,6 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 
 **19:29** Licence decision. The film mixes public-domain, CC0, BY, BY-NC and BY-NC-SA sources, so the finished film has to be shared as **CC BY-NC-SA 4.0** (public, non-commercial, as asked). Plain BY-SA cannot be mixed with NC, so 17 images and 6 recordings with that licence are now reference only, and the downloaders refuse them. The Walters manuscripts are fine: the museum's manuscripts site now states CC0 (records corrected).
 
-**19:38** Benchmarks chosen for all 19 scenes (edit/bench.json, table in SCRIPT.md). Script is final, 32 minutes before the 20:10 limit. All four worlds of Act 2 that break out of the page have working look tests (13, 14, 15, 16). History folder added at the user's request.
+**19:35** Benchmarks chosen for all 19 scenes (edit/bench.json, table in SCRIPT.md). Script is final, 35 minutes before the 20:10 limit. All four worlds of Act 2 that break out of the page have working look tests (13, 14, 15, 16). History folder added at the user's request.
+
+**19:36** Ahead of schedule, so the builders of the five hardest scenes (01+19, 13, 14, 15, 16) start now, because they need only the finished parts of the kit. Everyone else starts when the shared cast is delivered. Polish of any scene waits until the test scene has passed its critic.

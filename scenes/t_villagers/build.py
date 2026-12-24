@@ -23,11 +23,13 @@ class B:
             c,_=cv2.findContours((m>.5).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); z=np.zeros(s.sh,np.uint8); cv2.drawContours(z,c,-1,255,-1); m=np.maximum(m,z/255.)
         for q in sp.get('sub',[]): m=np.minimum(m,1-pm(s.sh,q,s.o))
         s.m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),1.); s.H=sp['foot'][1]-min(P(p['poly'])[:,1].min() for p in sp['parts'].values() if 'poly' in p); s.rim=max(5.,.0058*s.H); s.out=out or f'assets/cut/cast/{sp.get("name",n)}'; os.makedirs(s.out,exist_ok=True); s.img={}; s.d={}; s.og={}
-    def fill(s,m,fp,tag):
+    def fill(s,m,fp,tag,free=False,fr=()):
         """m: piece as seen. fp: polygons to invent behind other limbs"""
         F_=np.zeros(s.sh,np.float32)
         for q in fp: F_=np.maximum(F_,pm(s.sh,q,s.o))
-        F_=F_*(1-m); src=cv2.erode(m,np.ones((5,5))); bg=np.where((src>.5)[...,None],s.rgb,extend(s.rgb,src)); hole=(cv2.dilate((F_>.02).astype(np.uint8),np.ones((25,25)))>0)&(src<.6); o=lama(np.clip(bg,0,255).astype(np.uint8),hole.astype(np.float32),'vil_'+s.n+tag).astype(np.float32); k=cv2.GaussianBlur((src>.5).astype(np.float32),(0,0),1.)[...,None]; rgb=s.rgb*k+o*(1-k); U=np.maximum(m,F_)
+        F_=F_*(cv2.dilate(s.m,np.ones((3,3))) if not free else 1)
+        for q in fr: F_=np.maximum(F_,pm(s.sh,q,s.o))
+        F_=F_*(1-m); src=cv2.erode(m,np.ones((5,5))); lum=s.rgb@np.array([.3,.59,.11],np.float32); g=((cv2.erode(m,np.ones((9,9)))>.5)&(lum>75)).astype(np.float32); blur=lambda a,r:cv2.GaussianBlur(a,(0,0),r); c1=blur(s.rgb*g[...,None],14)/(blur(g,14)[...,None]+1e-4); c2=blur(s.rgb*g[...,None],70)/(blur(g,70)[...,None]+1e-5); kk=np.clip(blur(g,14)*30,0,1)[...,None]; cloth=c1*kk+c2*(1-kk); bg=np.where((src>.5)[...,None],s.rgb,cloth); hole=(cv2.dilate((F_>.02).astype(np.uint8),np.ones((25,25)))>0)&(src<.6); o=lama(np.clip(bg,0,255).astype(np.uint8),hole.astype(np.float32),'vil_'+s.n+tag).astype(np.float32); k=cv2.GaussianBlur((src>.5).astype(np.float32),(0,0),1.)[...,None]; rgb=s.rgb*k+o*(1-k); U=np.maximum(m,F_)
         d=cv2.distanceTransform((U>.5).astype(np.uint8),cv2.DIST_L2,5); w=.0042*s.H*(1+.25*noise(s.sh,9,3)); band=np.clip(w-d+.5,0,1)*(cv2.GaussianBlur((F_>.3).astype(np.float32),(0,0),1.2)>.3)*np.clip(.86+.1*noise(s.sh,2,4),0,1); return rgb*(1-band[...,None])+INK*band[...,None],U
     def put(s,name,rgb,m,piv,par=None,z=0,rim=True,o=None,inner=True,**k):
         o=s.o if o is None else o; h,w=m.shape; pad=int(s.rim+6); rgb=cv2.copyMakeBorder(rgb.astype(np.float32),pad,pad,pad,pad,cv2.BORDER_REPLICATE); m=np.pad(m,pad); al=m
@@ -47,12 +49,14 @@ class B:
         for n,q in allm.items(): body=body*(1-cv2.dilate(q,np.ones((3,3))))
         for n,l in sp.get('legs',{}).items():
             if 'poly' in l: body=body*(1-pm(s.sh,l['poly'],s.o))
+        lp=[P(l['poly'])[:,1].min() for l in sp.get('legs',{}).values() if 'poly' in l]
+        if lp: op=cv2.morphologyEx((body>.5).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(23,23))); op=cv2.dilate(op,np.ones((3,3))); body=np.where(Y+s.o[1]>min(lp)-30,body*op,body)
         nb,lb,st,_=cv2.connectedComponentsWithStats((body>.5).astype(np.uint8)); keep=np.isin(lb,[i for i in range(1,nb) if st[i,4]>max(1500,.02*st[1:,4].max())]); body=body*cv2.dilate(keep.astype(np.uint8),np.ones((3,3))); root='torso'
         if 'belt' in sp:
             root='hips'; b=P(sp['belt']); yb=np.interp(X[0]+s.o[0],b[:,0],b[:,1])-s.o[1]; dy=Y-yb[None]; c=sp.get('waist') or tuple(b.mean(0)); wd=np.ptp(b[:,0])*.5; ov=.028*s.H
-            rgb,U=s.fill(body,sp.get('fillhips',[])+sp.get('filltorso',[]),'b'); cap=lambda sg:np.clip(ov*np.sqrt(np.clip(1-((X+s.o[0]-c[0])/(wd*1.02+1))**2,0,1))-sg*dy+.5,0,1)
+            rgb,U=s.fill(body,sp.get('fillhips',[])+sp.get('filltorso',[]),'b',fr=sp.get('free',[])); cap=lambda sg:np.clip(ov*np.sqrt(np.clip(1-((X+s.o[0]-c[0])/(wd*1.02+1))**2,0,1))-sg*dy+.5,0,1)
             hip=U*np.maximum((dy>0)*1.,cap(-1)); s.put('hips',rgb,hip,c,None,0); tor=U*np.maximum((dy<=0)*1.,cap(1)*.999); s.put('torso',rgb,tor,c,'hips',2)
-        else: rgb,U=s.fill(body,sp.get('filltorso',[])+sp.get('fillhips',[]),'b'); s.put('torso',rgb,U,sp.get('waist',sp['foot']),None,0)
+        else: rgb,U=s.fill(body,sp.get('filltorso',[])+sp.get('fillhips',[]),'b',fr=sp.get('free',[])); s.put('torso',rgb,U,sp.get('waist',sp['foot']),None,0)
         for n,l in sp.get('legs',{}).items():
             if 'poly' in l: s.leg(n,{**l,'par':root})
         for n,l in sp.get('legs',{}).items():
@@ -65,21 +69,26 @@ class B:
             for o in p.get('under',[]): m=m*(1-allm[o])
             for c in p.get('cap',[]): m=np.maximum(m,disc(s.sh,c[:2],c[2],s.o)*s.m)
             rgb=s.rgb
-            if p.get('fill') or p.get('holesin'): rgb,m=s.fill(m,p['fill'],n)
+            if p.get('fill') or p.get('holesin'): rgb,m=s.fill(m,p['fill'],n,free=True)
             if p.get('mirror'): x=p['mirror']-s.o[0]; M=np.float32([[-1,0,2*x],[0,1,0]]); rgb=cv2.warpAffine(rgb,M,s.sh[::-1]); m=cv2.warpAffine(m,M,s.sh[::-1])
             s.put(n,rgb,m,p['piv'],p.get('par','torso'),p.get('z',5),**p.get('kw',{}))
         s.save(root)
     def save(s,root):
         sp=s.sp; parts={}
+        if sp.get('faces')=='left':   # everybody ends up facing RIGHT: mirror the pictures, swap L and R
+            sw=lambda n:n[:-1]+{'L':'R','R':'L'}[n[-1]] if n and n[-1] in 'LR' else n; X=2000.; sp={**sp,'foot':(X-sp['foot'][0],sp['foot'][1])}; ext={}
+            if 'hat' in sp: h=sp['hat']; sp['hat']=(X-h[0],h[1],h[2],-h[3])
+            for n,e in sp.get('extra',{}).items(): ext[sw(n)]={**e,'at':(X-e['at'][0],e['at'][1]),'rot':-e.get('rot',0),'par':sw(e['par']),'flip':True}
+            sp['extra']=ext; og={sw(n):(X-(v[0]+s.img[n].shape[1]),v[1]) for n,v in s.og.items()}; s.d={sw(n):{**d,'img':sw(n)+'.png','piv':(X-d['piv'][0],d['piv'][1]),'par':sw(d['par']),'rest':-d.get('rest',0)} for n,d in s.d.items()}; s.img={sw(n):i[:,::-1] for n,i in s.img.items()}; s.og=og
         for n,d in s.d.items():
             Image.fromarray(s.img[n]).save(f'{s.out}/{n}.png',compress_level=3); q=dict(img=d['img'],pivot=[float(d['piv'][0]-s.og[n][0]),float(d['piv'][1]-s.og[n][1])],z=d['z'])
             if d['par']: q['parent']=d['par']; q['at']=[float(d['piv'][0]-s.og[d['par']][0]),float(d['piv'][1]-s.og[d['par']][1])]
             for k in('rest','grp','scale'):
                 if d.get(k): q[k]=d[k]
             parts[n]=q
-        r=dict(parts=parts,foot=[float(sp['foot'][0]-s.og[root][0]),float(sp['foot'][1]-s.og[root][1])],height=float(s.H),src=W+F[sp.get('mask',s.n)][0]+'.jpg',origin={k:[float(v[0]),float(v[1])] for k,v in s.og.items()},faces_side=sp.get('faces','right'),hides={})
+        r=dict(parts=parts,foot=[float(sp['foot'][0]-s.og[root][0]),float(sp['foot'][1]-s.og[root][1])],height=float(s.H),src=W+F[sp.get('mask',s.n)][0]+'.jpg',origin={k:[float(v[0]),float(v[1])] for k,v in s.og.items()},faces_side='right',mirrored=sp.get('faces')=='left',hides={})
         for n,e in sp.get('extra',{}).items():   # e: img, piv (in its own px), par, at (source px), w (source px wide), rot, z, grp
-            i=Image.open(e['img']).convert('RGBA'); i.save(f'{s.out}/{n}.png'); parts[n]=dict(img=n+'.png',pivot=list(e.get('piv',(i.width/2,i.height))),parent=e['par'],at=[float(e['at'][0]-s.og[e['par']][0]),float(e['at'][1]-s.og[e['par']][1])],scale=e['w']/i.width,rest=e.get('rot',0),z=e['z'],**({'grp':e['grp']} if e.get('grp') else {}))
+            i=Image.open(e['img']).convert('RGBA'); i=i.transpose(Image.FLIP_LEFT_RIGHT) if e.get('flip') else i; e['piv']=((i.width-e['piv'][0],e['piv'][1]) if e.get('flip') and 'piv' in e else e.get('piv',(i.width/2,i.height))); i.save(f'{s.out}/{n}.png'); parts[n]=dict(img=n+'.png',pivot=list(e.get('piv',(i.width/2,i.height))),parent=e['par'],at=[float(e['at'][0]-s.og[e['par']][0]),float(e['at'][1]-s.og[e['par']][1])],scale=e['w']/i.width,rest=e.get('rot',0),z=e['z'],**({'grp':e['grp']} if e.get('grp') else {}))
         if 'hat' in sp and os.path.exists(HAT):
             x,y,w,rot=sp['hat']; i=Image.open(HAT); parts['order_hat']=dict(img='order_hat.png',pivot=[i.width*.5,i.height*.86],parent='head',at=[float(x-s.og['head'][0]),float(y-s.og['head'][1])],scale=w/i.width,rest=rot,z=12,grp='order'); i.save(s.out+'/order_hat.png'); r['hat']=dict(x=float(x-s.og['head'][0]),y=float(y-s.og['head'][1]),scale=w/i.width,rot=rot,note='seat of the hat of Order in head.png pixels; the hat pivot is (.5,.86) of its picture'); r['hides']['order']=[k for k in('hat','hat2') if k in parts]
         json.dump(r,open(s.out+'/rig.json','w'),indent=1); print('built',s.out,list(parts),'h',round(s.H))

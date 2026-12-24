@@ -1,23 +1,10 @@
-[('W88', 57, 'f026r', 'gryllus_blue_tail', 'Hybrid with drum and blue bird body, head on tail'), ('W88', 65, 'f030r', 'two_dragon_men', 'Two hooded dragon-men butting heads'), ('W88', 107, 'f051r', 'gryllus_fiddler', 'Hybrid fiddler with hat and a second hatted head on its tail')]
-gryllus_fiddler  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-gryllus_blue_tail  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-two_dragon_men  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-hybrid_harpist  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-fox_table  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-two_hybrids_pot  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-pair_hat_dragons  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-dragon_men_duel  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-hybrid_and_goose  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-two_grylli  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-winged_gryllus_puller  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-ape_on_stag  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-coiled_hooded_man  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-hybrid_bagpipe_green  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-two_tailhead_beasts  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-two_hooded_birdmen  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-owl_face_two_dragons  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-many_headed_wheel  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-trumpet_rider  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-dragon_and_trumpeter  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-double_trumpet_lion  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
-apes_chess  REFUSED for film: plain BY-SA cannot be mixed with the NC sources. Use --use refonly, or find another scan.
+[('W88', 57, 'f026r', 'gryllus_blue_tail', 'Hybrid with drum and blue bird body, head on tail'), ('W88', 107, 'f051r', 'gryllus_fiddler', 'Hybrid fiddler with hat and a second hatted head on its tail'), ('W88', 133, 'f064r', 'hybrid_harpist', 'Hybrid playing a giant psaltery')]
+hybrid_harpist OK research/raw/drolleries/w88_f064r_hybrid_harpist.jpg (5352, 7000) from (6018, 7871) 
+gryllus_fiddler OK research/raw/drolleries/w88_f051r_gryllus_fiddler.jpg (5504, 7000) from (6164, 7839) 
+gryllus_blue_tail OK research/raw/drolleries/w88_f026r_gryllus_blue_tail.jpg (5398, 7000) from (6070, 7871) 
+two_hybrids_pot OK research/raw/drolleries/w88_f091v_two_hybrids_pot.jpg (5393, 7000) from (6112, 7933) 
+pair_hat_dragons OK research/raw/drolleries/w88_f092v_pair_hat_dragons.jpg (5423, 7000) from (6154, 7944) 
+dragon_men_duel OK research/raw/drolleries/w88_f118r_dragon_men_duel.jpg (5340, 7000) from (6060, 7944) 
+ape_on_stag OK research/raw/drolleries/w88_f122v_ape_on_stag.jpg (5313, 7000) from (6029, 7944) 
+two_grylli OK research/raw/drolleries/w88_f126r_two_grylli.jpg (5191, 7000) from (5945, 8017) 
+winged_gryllus_puller OK research/raw/drolleries/w88_f129v_winged_gryllus_puller.jpg (5351, 7000) from (6049, 7913) 

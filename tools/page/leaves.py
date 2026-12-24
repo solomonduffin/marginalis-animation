@@ -175,5 +175,8 @@ def ink(name,body,seed):
 ink('ink',(38,32,30.),3); ink('gold',(196,146,40.),4)
 # the frame bar: gold, black, blue, white line, black  (straight piece of the James frame, right-hand side of the foot)
 def bar():
-    a=src['J'][4270:4410,1350:3300].astype(np.float32); Image.fromarray(a.astype(np.uint8)).save('out/frames/_page/bar_raw.jpg',quality=95)
+    L=1900; x=np.arange(L); y1=4270+91+x*(103-92)/1950.; v=np.arange(96)            # row 0 = the outer black edge, going in
+    M=np.repeat((1350+x)[None],96,0).astype(np.float32); N=(y1[None]+5-v[:,None]).astype(np.float32); a=cv2.remap(src['J'],M,N,cv2.INTER_CUBIC).astype(np.float32); o=a.copy()
+    al=np.ones((96,L),np.float32); l=cv2.GaussianBlur(a.max(-1),(0,0),1.); al[:9]=np.clip((150-l[:9])/60,0,1); jag=cv2.GaussianBlur(np.random.default_rng(2).normal(size=(1,L)).astype(np.float32),(0,0),5)[0]*6; al*=np.clip((93+jag*1.2-v[:,None]-2)/3,0,1)
+    ink=np.clip((v[:,None]-84-jag)/2.5,0,1)[...,None]; o=o*(1-ink)+np.array([30,26,28.])*ink; Image.fromarray(np.dstack([o,al*255]).clip(0,255).astype(np.uint8).transpose(1,0,2).copy()).save(O+'bar.png')
 bar()

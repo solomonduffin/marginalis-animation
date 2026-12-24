@@ -174,7 +174,7 @@ class Vine:
                     if kind=='dot' and R.random()<.55:           # a hair stalk with a curl
                         t=R.uniform(0,6.283); e=c+np.array([math.cos(t),math.sin(t)])*h*sc*.45; b=np.array([math.cos(t+.8),math.sin(t+.8)]); st=resample([e,e+(e-c)*.7+b*4*z,e+(e-c)*.9+b*15*z,e+(e-c)*.5+b*20*z],3.); q2=px(st[-1]); 
                         if 0<=q2[0]<gw and 0<=q2[1]<gh and not occ[q2[1],q2[0]]: rib.append(dict(p=st,g=g+np.arange(len(st))*3.,w=np.linspace(1.9*z,1.2*z,len(st)),tex='ink',v=R.random(),l=0)); cv2.polylines(occ,[px(st)],False,1,3)
-                    y0,x0=max(0,y-40),max(0,x-40); yy,xx=np.ogrid[y0:min(gh,y+41),x0:min(gw,x+41)]; D=np.hypot(yy-y,xx-x)-rad; dt[y0:y0+81,x0:x0+81]=np.minimum(dt[y0:y0+81,x0:x0+81],np.maximum(D,0)); cntr+=1
+                    y0,x0=max(0,y-40),max(0,x-40); yy,xx=np.ogrid[y0:min(gh,y+41),x0:min(gw,x+41)]; D=np.hypot(yy-y,xx-x)-rad; V=dt[y0:y0+D.shape[0],x0:x0+D.shape[1]]; np.minimum(V,np.maximum(D,0),out=V,casting='unsafe'); cntr+=1
                     if cntr>cnt*dense: break
         items.sort(key=lambda v:-v[4]); self.rib=rib; self.arr=np.array([v[0] for v in items],float).reshape(-1,14); self.ig=np.array([v[1] for v in items]); self.ip=np.array([(v[2],v[3]) for v in items]).reshape(-1,2); self.il=np.array([v[4] for v in items])
         T2=ST_; best=[i for i in range(4,len(stem)-4) if abs(T2[i][1])<.30 and stem[i][1]<=stem[max(0,i-8):i+9][:,1].min()+3]; last=-999
