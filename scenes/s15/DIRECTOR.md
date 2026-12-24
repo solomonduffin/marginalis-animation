@@ -25,3 +25,8 @@ FROM THE DIRECTOR, 05:42, after watching your newest final.
 Superb: the engraved ground, the inked moon and stones, the folded land. Protect it. Only what the blind critic names as worst, and only if it is quick and certain to be better; the last frame stays as it is (scene 16 begins on it).
 
 FROM THE DIRECTOR, 05:57: the black scribble right of the king at 10.25-11.25 s was his own shadow added up over many facets (pshadow). I have fixed it in scene.py (one strength for the whole shadow, gone when he lies down) and render the final myself. Keep that fix.
+
+FROM THE DIRECTOR, 06:00.
+My shadow repair is in and its final is rendering. The change at 14.96 to 15.00 s: let the summit that is cut off be the same castle with the same two people as the moment before. If the old picture cannot be found again in ten minutes, hide the change inside the flash of the cut.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

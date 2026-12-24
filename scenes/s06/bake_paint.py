@@ -79,12 +79,14 @@ def brushes():
 def patch():
     # the frame of the pictures: u .06 to .38, v .30 to .64 of the portrait (169 x 231 of its pixels), four times as large
     W_,H_=676,924; im=np.zeros((H_,W_,4),np.float32); X=lambda u:(u-.06)/.32*W_; Y=lambda v:(v-.30)/.34*H_; r=np.random.RandomState(4); k=0
-    B=[(.408,.088,.312,84),(.352,.094,.296,74),(.462,.092,.316,80),(.512,.098,.348,78),(.556,.102,.362,74),(.597,.110,.362,62)]
-    for j,(v,u0,u1,w) in enumerate(B):
-        col=[(222,104,40),(228,122,44),(218,96,38),(226,126,46),(230,140,50),(226,134,46)][j]; u0+=r.uniform(-.006,.006); u1+=r.uniform(-.012,.010); q=[(X(u0),Y(v)+6),(X(u0*.66+u1*.34),Y(v)-7+r.uniform(-4,4)),(X(u0*.33+u1*.67),Y(v)-3+r.uniform(-4,4)),(X(u1),Y(v)+8)]
-        stroke(im,q,w,col,seed=70+j,alpha=.985,dry=.16,hairs=21,dark=.72,wet=.35,taper=(.02,.05))
-        for i in range(7): z=r.uniform(-.8,.8)*w; a0=r.uniform(.05,.35); a1=a0+r.uniform(.25,.55); P=np.array(q); L=lambda t:P[0]*(1-t)+P[-1]*t+np.array([0,z-10*np.sin(t*3.1)]); stroke(im,[L(a0),L((a0+a1)/2),L(min(.93,a1))],r.uniform(3,8),[(196,62,34),(246,176,84),(204,84,36),(240,160,70)][r.randint(4)],seed=200+j*9+i,alpha=.55,dry=.6,hairs=4,taper=(.2,.5))      # the red of the poppy comes through and is drawn along
-        if j in(0,2,5): k+=1; sv(im,f'pat{k}')
+    # four goes of the brush (scene.py STROKES knows where each one ends): across the heart, back over the top, down over the stem, the leaf. The gold ochre of the portrait's own ground, darker where the red of the poppy is dragged along
+    B=[(1,.432,.088,.312,84,(198,104,38)),(2,.378,.306,.092,88,(204,128,42)),(3,.487,.086,.312,84,(196,122,40)),(3,.530,.306,.094,82,(206,138,48)),(4,.575,.092,.318,80,(200,134,46)),(4,.612,.300,.110,46,(192,128,44))]
+    for j,(k,v,u0,u1,w,col) in enumerate(B):
+        sg=np.sign(u1-u0); u0+=r.uniform(-.006,.006); u1+=r.uniform(-.006,.006); q=[(X(u0),Y(v)+10),(X(u0*.66+u1*.34),Y(v)-10+r.uniform(-5,5)),(X(u0*.33+u1*.67),Y(v)-4+r.uniform(-5,5)),(X(u1),Y(v)+7)]
+        stroke(im,q,w,col,seed=70+j,alpha=.97,dry=.24,hairs=17,dark=.60,wet=.55,taper=(.05,.10))
+        for i in range(9): z=r.uniform(-.82,.82)*w; a0=r.uniform(.02,.35); a1=a0+r.uniform(.3,.6); P=np.array(q); L=lambda t:P[0]*(1-t)+P[-1]*t+np.array([0,z-10*np.sin(t*3.1)]); stroke(im,[L(a0),L((a0+a1)/2),L(min(.95,a1))],r.uniform(2.5,7),[(168,56,30),(232,178,84),(150,86,28),(222,160,66),(140,74,26)][r.randint(5) if j<3 else 1+r.randint(4)],seed=200+j*9+i,alpha=.60,dry=.6,hairs=4,taper=(.2,.5))
+        stroke(im,[(X(u1)-sg*16,Y(v)-w*.55),(X(u1)-sg*2,Y(v)),(X(u1)-sg*14,Y(v)+w*.55)],7,(236,186,92),seed=400+j,alpha=.75,dry=.3,hairs=5,taper=(.3,.3))      # the wet ridge where the brush was lifted
+        sv(im,f'pat{k}')
 if __name__!='__main__': sys.argv=['','none']
 todo=sys.argv[1:] or ['smile','tear','trail','ports','easel','brushes','patch']
 if 'smile' in todo: [smile(n) for n in H]

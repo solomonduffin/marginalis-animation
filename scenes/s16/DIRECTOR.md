@@ -56,3 +56,7 @@ The critic says the upright Compass on top of the ring reads as a capital letter
 
 FROM THE DIRECTOR, 05:55: the critic's worst point is DONE.
 In the wide shots the Compass has no quarter-circle bar now (h_compass_plain.png) and stands with one point ON the ring and the other pointing at the eye (LIE, BIG, UP). No letter any more. KEEP IT. The final is rendering (logs/s16_final_stand.log). Compare new against out/versions/s16_hinge/s16.mp4; report; do not change the scene any further.
+
+FROM THE DIRECTOR, 06:00.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

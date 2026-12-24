@@ -51,6 +51,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Revelation of St. John, plate 3, Albrecht Durer, 1511. CC0. <https://clevelandart.org/art/1922.94.3>
 - Revelation of St. John, plate 6, Albrecht Durer, 1511. CC0. <https://clevelandart.org/art/1922.94.6>
 - Demon in chains, Iran or Central Asia, Timurid or Turkoman Period, c. 1453. CC0. <https://clevelandart.org/art/1982.63>
+- Rustam's seventh course: He kills the White Div, folio 124 from a Shah-nama (Book of Kings) of Firdausi (Persian, about 934–1020), Iran, Tabriz, Safavid period (1501-1722), 1522–37. CC0. <https://clevelandart.org/art/1988.96.a>
 
 ### Cleveland Museum of Art 1940.530
 
@@ -107,8 +108,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - September Calendar Page; Plowing and Sowing; Scorpio (Ms. Ludwig IX 18 (83.ML.114), fol. 5v), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVQ>
 - August Calendar Page; Reaping; Virgo (Ms. Ludwig IX 18 (83.ML.114), fol. 5), Master of James IV of Scotland, about 1510–1520. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105VVR>
 - Anne of Brittany Enthroned and Accompanied by Her Ladies-in-Waiting (Ms. 121, fol. 55). CC0. <https://www.getty.edu/art/collection/object/109Q8Z>
+- The Abbot and Monks before King Avenir on his Throne (Ms. Ludwig XV 9 (83.MR.179), fol. 189). CC0. <https://www.getty.edu/art/collection/object/105X00>
 - Villagers on Their Way to Church (Ms. 50, recto). CC0. <https://www.getty.edu/art/collection/object/103RXE>
 - The Column of Sin; The Construction of the Ark (Ms. 33 (88.MP.70), fol. 8), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T4A>
+- The Ark of the Covenant Brought to Jerusalem (Ms. 33 (88.MP.70), fol. 187), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T93>
 - Nimrod and his Companions Venerating Fire (Ms. 33 (88.MP.70), fol. 11v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T4G>
 - The Casting of the Golden Calf; The Dance around the Golden Calf (Ms. 33 (88.MP.70), fol. 87v), Unknown; Rudolf von Ems, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105T70>
 - The Adoration of a Golden Image (Ms. 33 (88.MP.70), fol. 212), Unknown; Jansen Enikel, about 1400–1410. CC0 (Getty Open Content). <https://www.getty.edu/art/collection/object/105TA2>
@@ -203,6 +206,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - The Rest on the Flight into Egypt, Netherlandish (Antwerp) Painter, ca. 1530. CC0. <https://www.metmuseum.org/art/collection/search/437211>
 
+### Metropolitan Museum of Art, 36.14a-c
+
+- The Penitence of Saint Jerome (triptych), Joachim Patinir, ca. 1515. CC0. <https://www.metmuseum.org/art/collection/search/437261>
+
 ### Metropolitan Museum of Art, Cloisters Collection 68.174
 
 - The Cloisters Apocalypse: Angels of the waters; marginal centaur, Normandy, unknown illuminators, c. 1330. CC0. <https://www.metmuseum.org/art/collection/search/471869>
@@ -244,11 +251,17 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - View in a Forest, outer right wing of a triptych, Gerard David, c. 1505 - c. 1515. CC0. <https://id.rijksmuseum.nl/200109728>
 
+### Rijksmuseum, SK-A-3336
+
+- Landscape with the Temptation of Saint Anthony Abbot, Workshop of Joachim Patinir, 16th century. CC0. <https://id.rijksmuseum.nl/200109805>
+
 ### The Cleveland Museum of Art
 
 - Hours of Queen Isabella the Catholic, f. 276v, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.276.b>
 - Hours of Queen Isabella the Catholic, f. 4v March, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.4.b>
 - Hours of Queen Isabella the Catholic, f. 8v July, Creator not recorded here; confirm on the museum page before crediting, c. 1500. CC0. <https://clevelandart.org/art/1963.256.8.b>
+- Leaf from a Book of Hours: Penitential Psalms, The 1520s Hours Workshop (per museum page), c. 1530-35. CC0. <https://clevelandart.org/art/2003.174.2>
+- Hours of Charles the Noble, King of Navarre, 1964.40.112.a: Red fox-beast; pink trumpeter, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.112.a>
 - Hours of Charles the Noble, King of Navarre, 1964.40.123.a: Green dragon with red ears; red hooded blue musician, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.123.a>
 - Hours of Charles the Noble, King of Navarre, 1964.40.24.a: Red and blue hybrid with a triangle; green bird-beast at a blue well, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.24.a>
 - Leaf from a Book of Hours: Saint James the Greater, Creator not recorded here; confirm on the museum page before crediting, c. 1440-50. CC0. <https://clevelandart.org/art/2011.59>
@@ -277,6 +290,8 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 - Panel with Byzantine Ivory Carving of the Crucifixion, Byzantine (ivory), Spanish (setting), 10th century (ivory); late 11th century (setting). CC0. <https://www.metmuseum.org/art/collection/search/464015>
 - King of Nooses, from The Cloisters Playing Cards, unknown, ca. 1475–80. CC0. <https://www.metmuseum.org/art/collection/search/475565>
+- King of Tethers, from The Cloisters Playing Cards, unknown, ca. 1475–80. CC0. <https://www.metmuseum.org/art/collection/search/475539>
+- Knave of Tethers, from The Cloisters Playing Cards, unknown, ca. 1475–80. CC0. <https://www.metmuseum.org/art/collection/search/475541>
 - Manuscript Illumination with the Evangelist Luke, Byzantine, late 13th-early 14th c.. CC0. <https://www.metmuseum.org/art/collection/search/473633>
 - Cope, unknown, fourth quarter 15th century. CC0. <https://www.metmuseum.org/art/collection/search/158344>
 - Book of Flower Studies, opening, Master of Claude de France, c. 1510-15. CC0. <https://www.metmuseum.org/art/collection/search/823979>
@@ -340,7 +355,9 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### via Wikimedia Commons
 
+- Battle of Ichi-no-Tani, folding screen, Kano school, 17th century. Public domain. <https://commons.wikimedia.org/wiki/File:Battle_of_Ichi-no-Tani_Folding_Screen_by_Kano_School.jpg>
 - The simurgh arrives to assist with the birth of Rustam, Unknown Persian painter, see Commons page. Public domain. <https://commons.wikimedia.org/wiki/File:The_simurgh_arrives_to_assist_with_the_birth_of_Rustam.jpg>
+- Battle of Yashima, folding screen, Kano school, 17th century. Public domain. <https://commons.wikimedia.org/wiki/File:Battle_of_Yashima_Folding_Screens_Kano_School.jpg>
 
 ### via Wikimedia Commons (original 1624x1624)
 
@@ -375,7 +392,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Internet Archive (USC optical and tape effects)
 
 - R04-34-Bird Songs, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Animals_Birds>
-- G28-28-Happy Crowd Applause, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - G28-05-Low Murmuring Crowd, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - CRWDReac_Crowd reactions; oohs; ahh; cheering; laughing;, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
 - G30-69-Outdoor Crowd Walla, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
@@ -402,7 +418,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - TOOLHand_Chiseling; Striking chisel with wooden hammer, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_TOOLS>
 - R12-46-Blowing Note on Cow Horn, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - CREAAvian_Prehistoric bird; clucking and excited chatter, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CREATURES>
-- CREAEthr_Many demons scream for Sinbad; nested loops, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CREATURES>
 - R09-65-Kindling Fire, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Fire>
 - CREAAvian_Giant fantasy bird wings flapping, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CREATURES>
 - R26-10-Shaking Heavy Cloth, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_3>
@@ -419,7 +434,6 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - R18-58-Crumple Heavy Paper, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_2>
 - R17-42-Paper Rattling, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_2>
 - R20-12-Paper Rips, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Foley_Props_4>
-- BIRDMisc_Raven scolding, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_BIRDS>
 - WATRFlow_Gentle river or stream flowing, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WATER>
 - R01-73-Rooster Crowing, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Animals_Birds>
 - ANMLFarm_Sheep bleating and walking with bells ringing, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_ANIMALS>

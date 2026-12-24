@@ -52,7 +52,7 @@ def tear_act(p):
     if p<21.125: return rise,'carry','wonder',dict(eyes='wide' if p<20.99 else 'closed',brows='up',mouth='flat'),.2
     if p<21.25: return mix(rise,stare,.6),'carry','wonder',dict(eyes='wide',brows='up',mouth='flat'),.2
     u=0. if p<21.5 else .45 if p<21.625 else .8 if p<21.75 else 1.; w=dict(eyes='wide',brows='up',mouth='o' if p>=21.5 else 'flat')          # his free hand rises, open, towards the light
-    return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+76*u,-141-118*u),eL=-1. if u<.5 else 1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
+    return pose(stare,head=stare['head']-3*u,lean=stare['lean']+4*u,hL=(42+58*u,-141-165*u),eL=-1. if u<.4 else 1.,c1=stare['c1']+4*math.sin(p*3),sk=2+2*math.sin(p*2.6)),'carry','wonder',w,.25
 def circle_act(p,c=None):
     """the great circle. c: angle of the drawing point (radians) while he draws. Returns pose, face, swap, part of the leg he holds"""
     if p<3.75: return proud,'power',None,.60

@@ -40,3 +40,8 @@ Finished for me; protect it. (The page must stay exactly scene 18's last frame: 
 
 FROM THE DIRECTOR, 05:55, after watching your newest final.
 Scene 18 has a new page (05:55), so I am rendering this scene again now (logs/s19_final_page.log). Do not start another one.
+
+FROM THE DIRECTOR, 06:00.
+The critic is right about the snail: that it leaves the page is the point of this scene, and it happens where nobody looks. Between 5.6 and 7.1 s, in the wide view of the page on the table, let one see it: the painted snail at the lower edge of the page, larger than now and well lit, its head and horns already reaching over the edge onto the wood (their shadow falls on the table), then it is gone from the page and its slime shines on the wood. A cut-out laid over the plate from above is enough. After that the real one stands on the table as now. First frame stays exactly the page of scene 18.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

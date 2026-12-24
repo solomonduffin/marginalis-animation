@@ -1786,6 +1786,16 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s16/0558_q_s16.jpg)
 
+## 2026-12-24 06:00
+
+**06:00  s15.** s15: final version 7
+
+[watch the clip](s15/0600_final.mp4)
+
+**06:01  s15.** Scene 15: the land gathers into a ball, the wrong shadow is gone
+
+![](s15/0601_q_s15.jpg)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

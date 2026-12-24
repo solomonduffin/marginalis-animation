@@ -1,39 +1,91 @@
-# s08: what the last fresh eyes said (collected 04:33, 24 December)
+# Blind critic, round 2 (24 December, about 05:55)
+Picked: the benchmark. Understood: False
 
-## Blind critic (critic:s08 r2): picked bench, story NOT clear
+## Why
+The siege miniature is the better crafted picture. One consistent hand renders steel, mail, horsehair, stone and leaf at every depth. The overlapping riders lead the eye through the gate into real space, and it holds up when enlarged. The king-and-mirror picture has the bolder idea: a strong two-part composition, a face answered by a void, and a good red, blue and gold on near-black. But it is assembled from parts that do not match. The king's head is a small drawing blown up until it is grain. The mirror frame is a smeared, mirror-flipped gold texture with no bevel or form. The ochre sleeve is an empty shape. The fist and dividers come from other hands, and the glowing ring is a perfect, even computer line.
 
-**Why:** I chose A before knowing which was which. One sure hand draws everything in it: helmets, mail, horse hair, tower and water are all modelled by the same small brush strokes, depth runs clearly from foreground riders to far roofs, and the blue, brick and green balance. B has the stronger dramatic idea and a clear focal point: a blue coat turning gold under a beam from an eye. Up close it falls apart. The outlines are ragged with a pale brown fringe, painted faces sit beside thick black woodcut lines, the peach man's raised arm and torso join in slabs, the gold is a contrast-heavy recolour of the coat, and the ground is one brown murk.
+## WORST
+11.75-15.5 s, the king and mirror close-up, worst across the right half of the frame. This is the climax and the longest-held view, and it has the weakest surfaces in the scene. The mirror frame fills nearly half the picture. It is a flat, blotchy gold texture flipped left to right, with no bevel, no thickness and no light direction. Its straight sides are cut with a ruler, and there is an ugly step where the arch meets them (about x 1000, y 430 and again at x 1820). The reflection is the same cut-out flipped and dimmed, white paper edges included, so it sits like a sticker instead of lying in glass. The ring is a perfect, even, glowing computer line, and it lights nothing: not the inner edge of the frame, not the rim of the hole, not the king's cheek or the dividers.
 
-**What they thought happens:** 0.0-0.6 s: A jester's-head stick tumbles down past long brown vertical streaks and a red starry sky. It lands upright in a heap of cast-off things (basket, open book, bag, bowl) beside a dark castle wearing a giant jester's hat. All the castle's painted eyes are shut.
-0.6-1.5 s: The stick's little face looks worried. One eye on the castle opens and seems to look at it.
-1.6-2.4 s: All the eyes snap open as the camera pulls back. A parade enters from the right: trumpeters, people in fool's hats, and bearers carrying a huge gold statue of a grinning crowned fool-king holding a pair of compasses. In the crowd is one man in a bright blue coat and red hat, the only one without a fool's hat.
-2.5-4.9 s: The parade crosses to the left under the staring eyes. The blue man, dreamy and out of step, notices a single white daisy growing in the road and bends to it while the others march on.
-5.0-6.4 s: Close on him. He picks the daisy, lifts it to his face, closes his eyes and smiles. He wants only this small real thing and he is content.
-6.5-7.0 s: A very large eye above left lights up and fires a fan of gold rays at his feet. He is startled.
-7.0-9.2 s: He recoils and gasps. Gold climbs his body from shoes to hat. He holds the daisy out at arm's length, I think to save it. The crowd shrinks back, hands to mouths and heads.
-9.3-9.9 s: He is now a gold statue. The daisy stays white and alive, and one petal falls. The crowd turns away and moves on.
-10.0-11.1 s: The real king, in red and with the compasses, leans in a tall lit arch above the crowd, looks down at the gilded man and puts a hand to his chest. I guess he is pleased or flattered.
-11.1-12.1 s: The camera moves in through the arch. The king turns to a big jewelled mirror and preens.
-12.2-13.2 s: He passes a hand over his face. In the mirror his face is now a black hole. He throws his arms up in shock.
-13.3-14.9 s: A glowing gold ring appears in the hole. His fear turns at once to a smile, his eyes become gold rings, and he turns his head away grinning. I guess he is bewitched, or accepts the emptiness.
-15.0-17.0 s: The camera pushes into the mirror. The ring squashes flat and opens again like a blinking eye, then grows until only a thin gold circle on black is left.
+A master would redraw this one object by hand at full size. The frame would have a carved, chased edge with a lit side and a shadow side, and stones each with their own highlight. The glass would be darker and cooler, with the reflection sunk into it and no paper edge. The ring would be laid in like shell gold, slightly uneven in weight. When it lights at 13.4 s, its light would strike the inner lip of the frame and rake across the king's face. That one repainted prop, plus light that really falls, would lift the last five seconds from collage to painting.
 
-**Unclear:** Why the king goes from horror to delight between 13.1 and 13.4 s. The ring appears and the smile arrives almost in the same instant, so I guessed 'bewitched'. | Whether the king ordered the gilding, or the eye acts by itself. Nothing on screen links his compasses, the big eye and the beam. | What the king feels when he looks down at the gilded man at 10.0-10.9 s: pride, pity or greed. The hand on the chest could be any of them. | Who the jester stick is and why it matters here. It lands, looks worried, and is never seen again after about 4.9 s. | Why his face vanishes only in the mirror and only after his hand passes over it. It could read as him wiping it off himself. | That the ring on the banners, in the king's eyes and in the mirror is one and the same thing. The banners are dark and easily missed, so I only made the link on a second look. | Whether he holds the flower away to save it or is just losing his balance.
+## Others
+- 10.0-11.7 s, the hinge of the story is rushed and badly weighted. The gold man is at bottom left, cropped at the shins, behind a row of dim figures looking in all directions. The king needs a clear look down at him, a held beat, then the turn. Give it about one more second and frame both figures whole.
+- 11.0 s, centre: the king's turn is the whole flat figure squeezed to a third of its width for one pose, face included. It reads as an image being scaled, not a puppet turning. A drawn edge-on or back-view pose is needed.
+- 11.1-11.7 s: the king holds one frozen mid-stride pose with a foot in the air while the camera pushes in and the reflection slides into the mirror. He seems to hover on the chequered floor.
+- 9.0-9.2 s: the man's last human face is a frown with lowered eyes. The gold face that replaces it has a new head tilt, open eyes and a faint smirk. The statue should freeze the exact fear or the reach for the flower. As it is, the tragedy turns mild.
+- 9.3-11 s, gold man: a faint lattice of diamonds and small circles lies over his whole body, unaffected by folds. It looks exactly like a stock-photo watermark. The parade statue has it too. Bend it to the cloth or remove it.
+- Both gold figures look like a gold filter over a high-contrast photo: burnt whites, brown blacks, crunchy edges. They do not look like leaf or cast metal.
+- 6.9-9.2 s: the rays are about ten hard yellow strands of even width, like dry spaghetti. They run over the red-hooded man's hand and the victim's sleeve with no falloff, and nobody casts a shadow away from them. The glowing cut line on the coat is much better than the beam feeding it.
+- 2.5-4.9 s, parade: the bearers' hands reach into empty air below or in front of the poles and nobody grips one. The poles run behind heads and stop at a man's back. The heavy statue rides on nothing.
+- 2.0-4.9 s: too much at one volume. There are dozens of eyes, banners, the city's hat, the statue, the ropes and about fifteen walkers. The daisy, which the story depends on, is about 80 pixels tall and gets lost against the trumpeters' and bearers' legs until 3.4 s.
+- 5.0-6.5 s: repeated stamps. The woman in the orange striped dress and the grey-purple woman beside her are the same cut-out in the same pose, only darkened. The same fool's cap sits on nearly every head, and the three-window eye strip is pasted all over the walls.
+- 10.0-10.9 s: the king's near arm is two flat blue capsules with a rivet, lying on top of the cloak like a splint (about x 960, y 470 at 10.5 s). His far fist is a pink oval with squiggles that looks like a brain (about x 1245, y 545).
+- 14.2-15.0 s: the raised sleeve is a blank ochre shape with no folds beside a richly painted red cloak, and the fist is drawn in a softer, different hand.
+- Mixed sharpness: the king's face is visibly enlarged grain, while the daisy, ring, eyes and dividers are crisp and clean. The daisy has a hard modern outline and an oversized green cup, and looks like clip art beside the painted coat.
+- 3.0-3.9 s, bottom right: the dark foreground tower cuts the stage and the walkers with a ruler-straight vertical edge at about x 1790. The left foreground hill is a similar near-black mass with little drawing in it.
+- 10.0-10.9 s: the king's cloak ends in a dead straight line on the platform edge (about y 870), so he looks like a bust standing behind a shelf.
+- Letters: I found no readable word. Near misses to clean: the hatching on the tip of the man's collar at 7.5 s (about x 848, y 485) and the strokes on the barrel hoop at 1.4 s (about x 140, y 747) both look like tiny writing. The open book has rows of tally strokes, which is acceptable. The hat bells look like modern 'minus' buttons. The open dividers at 14.5-15 s stand like a large gold V.
+- Sensitivity, religion: the robed, crowned gold figure carried shoulder-high on poles is close to a Catholic processional statue or a carried temple image, here with a goblin face. The fool's cap and dividers push it towards a mock king, but keep every sacred sign off it. At 15.5-15.6 s the ring flattens into an ellipse that looks exactly like a halo floating in an empty head. Make the blink look more like an eyelid.
+- Sensitivity, caricature: a big-nosed, grinning ruler joined with gold, an all-seeing eye and dividers sits near old conspiracy imagery used against Jews and Freemasons. I do not read it as intended, but the enlarged nose in the 14-15 s close-up is the part to soften.
 
-**WORST:** The king at the mirror, 11.4-14.9 s, left half of frame. This is the turning point of the last third and it is staged as a loose doll hung in front of a wall. At 11.6 s (feet around x 640, y 1000 of 1920x1080) he tilts as one stiff board on a single dangling toe, with his hem in the air and a faint shadow well below him, so he hovers. His body never turns to the glass. The change that matters, fear to gold-eyed bliss, happens on a face about 100 pixels wide in roughly a quarter of a second at 13.1-13.4 s, and then the camera leaves him for the mirror. A master would plant both feet flat with the weight on one leg and turn him three-quarters towards the glass. He would then cut to a close two-shot with the king's head large on one side and the faceless reflection on the other. He would hold the empty hole and the fear for a full second, let the ring light up, let its gold creep across the king's cheek and into his eyes, and only then let the smile come. The time can be taken from the bare ring at the end, which hardly changes from 16.5 to 17.0 s.
+## Unclear
+- 10.2-11.0 s: why the king's mood drops. He goes from beaming to worried in about a quarter of a second. The gold man who should be the cause is small, in the bottom-left corner with his feet cut off, and the king does not clearly look at him.
+- 14.0-15.0 s: what the dividers are for. They rise and open like a threat, or like a tool being shown, but touch nothing and draw nothing. I had to invent the link between dividers and ring.
+- Who commands the eyes. The link from wall eye to king to ring is only hinted at by the banners, which show a black disc in a gold ring.
+- Whether the man in blue is asleep, blind, praying or just blissful. His shut eyes in the wide shot are too small to read, so the wake-up at 6.5 s loses force.
+- Whether the big gold statue is a portrait or an earlier victim. It has the same gold as the changed man, so it could be either.
+- What the jester's stick is to the story. It gets the whole opening, then leaves the frame at about 4.9 s and never pays off in this scene.
+- 0.0-0.3 s: what the brown vertical streaks are (curtain, trunks or a fast blur). They are gone before they can be read.
 
-**Also:** 8.25-9.9 s, centre: the gilding is a level wipe going up a figure who has stopped acting. Body, arm and sideways frown barely change while the line passes chest, neck and face. The free hand should claw, the head should strain to the flower, and each part should lock as the gold reaches it. | 9.25-9.9 s, centre: the finished gold man is the same drawing with a gold, high-contrast recolour. Pen lines and coat stripes burn to white and black, so it looks like a photo filter and not like cast metal or gold leaf. At 9.25 s the skin round the eyes is still grey-blue. He needs redrawn broad highlights, simple planes and blank eyes. | 12.5-13.2 s, king: the raised arms are bent tubes with no elbow, and the hands are small pale mitts stuck on the ends of square cuffs. At 13.4-14.8 s the free hand flips angle at the wrist as if pinned on. | 7.4-9.9 s, right, about x 1250-1500: the peach-coloured man's raised arm, shoulder and chest meet in flat slabs with hard straight cuts. The waist is a visible join and the purse floats over it. He holds one pose for over a second, then snaps to another at about 8.9 s. | 7.4-9.6 s, left, about x 230-450: the green man's arm lies straight across the woman's chest and ends in a stump-like fist. It reads as a punch or a grab, not as a frightened clutch. | 5.0-9.9 s, blue man: a brown-grey fringe runs round the whole cut-out. There are nicks at the collar and right shoulder, and the bend at 5.0-5.5 s folds the coat like rubber with the near arm coming out of the hip. | 5.0-9.9 s, whole background: brown on brown. The town, back row and floor sink into one murky tone and the back row is only grey ghosts. The floor meets the wall in a ruler-straight line at about y 825. | 2.4-4.9 s, wide shot: the blue man and daisy are tiny and low in a frame full of eyes, windows, banners, a statue and a hat. Only the blue coat saves him. The moment he notices the flower is easy to miss. | Eyes everywhere are the same one or two drawings scaled and flipped, and the little three-window eye strips repeat in the same stack all over the castle. The banners are identical. It looks stamped, not drawn. | 10.0-11.0 s: the king is cut off along a dead straight sill at about y 820 and his hand is sliced by the window edge at about x 770. Paler rectangles show at the foot of both jambs, at about y 850-905. | 11.5-12.4 s: a faint dark see-through box sticks out past the right side of the mirror's plinth, at about x 1560-1585. The red columns and tiled floor look like textured computer solids beside the flat painted king. | 15.4-16.0 s: the mirror push-in enlarges the king's head past its sharpness, so it goes soft beside a razor-clean glowing ring. The red sleeve at right has stair-stepped edges, and the hole in the face is a plain black blob with a thin outline. | 0.0-0.5 s: the opening fall is over in half a second against blurred streaks with a hard-edged stick on top. The fall and the reveal of the castle blur into each other. | No readable letter, number or word found: the open book in the heap at 0.6-1.5 s has only rows of dashes. Nothing mocks a living religion outright. The one thing to watch is the statue carried on poles by a crowd at 2.4-4.9 s, which resembles a saint's procession. The fool's crown, compasses and jester hats keep it a satire of a vain king, so keep crosses, haloes and clergy out of it.
+## Motion
+The 8-poses-a-second stepping is steady and suits paper puppets. The camera moves smoothly over it, and that contrast works.
 
-**Motion:** I judged from still sheets at half-second and eighth-second steps, not from live playback, so these notes concern poses and timing.
-Good: the single eye opening at 1.25 s, held, then the flood of eyes with the pull-back is well timed. The statue sways on its poles at 2.6-3.0 s and has weight. The flower pick has a clear bend, pluck, lift and rest, and the closed-eye hold at 6.0-6.4 s is long enough to feel. The recoil at 7.0-7.6 s has real changes of pose and a gasp. The falling petal is a good quiet beat. The king's hand passing over his face to reveal the hole is a neat trick.
-Weak: from 8.25 to 9.9 s the hero is almost a still picture with an effect moving over it, and the front crowd is frozen too, then shifts pose suddenly at about 8.9 s. The king moves by tilting whole, pivoting on one toe, so he swings like a sign and never steps. His poses at 12.4-12.5, 13.3-13.4 and 14.0-14.1 s jump from one extreme to the next with no wind-up or settle; eight poses a second allows snap, but the big changes still need one in-between and one overshoot. At 14.1 s his head flips to face the other way in a single step, which reads as a mirrored drawing, not a turn.
-Pacing: the first 2.4 s hold a fall, a landing, a waking castle and a parade, which is too much. The last half second is a nearly unchanging ring. Move time from the end into the king's change of heart.
+Good motion:
+- The stick's landing, with a burst of lines and a wobble (0.6-1.0 s).
+- One eye opening before all the others (1.25-1.75 s).
+- The statue rocking on its platform (2.5-3.0 s).
+- The bend and pluck of the daisy (4.4-5.9 s), which has a real arc.
+- The recoil at 12.4-12.5 s, with the crown tassels swinging late.
+- The ring blinking at 15.5-15.6 s.
 
-**Best, keep it:** The daisy. One man in clean blue stops in a brown, staring crowd for one white flower, smiles with his eyes shut, and is punished for it. When he is solid gold the flower is still white and drops a single petal (9.3-9.9 s). That is clear, wordless and sad, and the colour does the telling. Close behind it is the shut castle opening one eye and then all of them at 1.25-2.0 s.
+Weak motion:
+- The first half second drops through three different views in about four poses, and the city cannot be read.
+- In the parade the walkers' upper bodies barely change. Arms stay locked straight out while legs cycle, so they glide like cards on a rail.
+- During the gilding the crowd is nearly still for two seconds. One clear reaction, such as a step back, would help.
+- The crowd's light goes off figure by figure in single-pose jumps (9.6-9.9 s). It can pass as a choice but looks like popping.
+- The king's three moods at 10.0-11.0 s get about a third of a second each.
+- The turn at 11.0 s is a sideways squash, and the pose is then frozen until the cut at about 11.7 s.
+- From 14.4 to 15.0 s the king only grins and holds. The dividers need a purpose in that time.
 
-## Director's points not visible on screen at the check (check:s08); a later pass may have done some
+There is no truly dead stretch. The scene is over-full, and the last half second or so on the plain ring (16.5-17.0 s) is a welcome rest.
 
-- First notes, 3b: then he smiles | The smile is there from about 13.3 s, with gold ringed eyes from about 13.6 s, but the face is only about 5% of the frame width and the black hole in the mirror holds the eye. I missed it on the first pass. It needs a bigger face or a moment when the mirror is not competing.
-- First notes, 3c: he turns to the Compass, and only then the ring | He turns his head and raises the compass at 14.0 s, but the bright ring lights in the mirror at 14.12 s, one pose later, and the camera then pushes right, away from him. The eye goes to the ring. I missed the turn on the first pass. It needs about 0.4-0.5 s alone before the ring.
-- 23:41 notes, 2b (STORY): his smile drops for 3 poses | It is in the frames: smile at 10.0-10.46 s, crooked mouth at 10.5 s, frown with hand on chest at 10.63-10.96 s. But the face is only about 4% of the frame width, and the smile lasts under half a second straight after a cut, while the viewer is still finding the king and the poet. The hand on the chest reads; the change of face does not. I missed it on the first pass. It needs a closer frame or a longer smile first.
-- 00:15 note: only one Marotte, no second red stick flying past at the right | Not fixed in this file, which was rendered at 00:09, before the note. The second red stick leaves the heap at about 0.66 s, spins in the air at the right until about 1.25 s and lies at the bottom edge at 1.4-1.5 s, while she already stands in the heap. It is easy to see and distracting.
+## Best: protect
+6.4-9.4 s, the turning to gold. The staging is clear: eye top left, victim centre, flower held out to the right, witnesses either side with space around him. The blue coat is the only cool colour in a brown and red world, and we watch it being eaten from the hem up behind a bright ragged edge. He stretches the daisy away from the light, so his wish is plain without a word. The one falling petal afterwards is the best small idea in the scene. Close behind it is 12.25-13.4 s, where the reflection loses its face while the king touches his own cheek. It is simple, frightening and instantly readable.
+
+## What the critic saw happening
+Written from the frames alone. Guesses are marked.
+
+0.0-1.0 s: A jester's stick with a carved face tumbles down past a curtain or tree trunks and lands upright in a rubbish heap of old books, a barrel and cloth. Behind it is a sleeping city whose walls are covered in closed eyes.
+
+1.1-2.0 s: The stick looks about, shocked. One eye opens in the wall, then all of them. The stick is frightened.
+
+2.0-4.9 s: A parade crosses to the left, with trumpeters and men in fool's caps. They carry a huge gold statue of a grinning crowned king holding dividers. The city itself wears a fool's cap. Among them drifts a man in blue with his eyes shut (GUESS: asleep, or dreaming on his feet). A single white daisy grows from the boards. He alone stops and bends to it while the rest march on.
+
+5.0-6.4 s: Closer, still with eyes shut, he picks the daisy and holds it to his chest, tender and content. All the wall eyes blink at once.
+
+6.5-6.9 s: He opens his eyes and looks up in alarm. A huge eye has fixed on him.
+
+6.9-9.2 s: The eye shoots gold rays that turn him to gold from the feet up. He twists away, frowns, and holds the flower out of reach to save it. The crowd stares, one with hands raised, and does not help.
+
+9.3-9.9 s: He is a gold statue. Only the flower is still alive, and it drops one petal. The light leaves the crowd and they turn away.
+
+10.0-11.0 s: The real king stands in a doorway with a dark mirror behind him. He first waves or salutes, pleased. Then his face falls, he puts a hand to his chest and turns away. (GUESS: he has seen the gold man and is troubled, or jealous, or fears for himself.)
+
+11.1-12.2 s: Inside, he goes to the mirror and admires himself smugly.
+
+12.25-13.3 s: In the glass his face is eaten away by a black hole. He gasps and touches his own cheek.
+
+13.4-15.0 s: A thin gold ring lights up in the hole. His eyes turn into matching glowing rings, his horror becomes a fixed grin, and he lifts the dividers and opens them. (GUESS: the ring has taken him over and he will now draw circles, or measure the world, for it.)
+
+15.0-17.0 s: The camera goes into the hole. The ring blinks once like an eye, and only the ring is left on black.

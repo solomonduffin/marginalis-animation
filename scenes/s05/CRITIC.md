@@ -1,72 +1,82 @@
-# s05: what the last fresh eyes said (collected 04:33, 24 December)
+# Blind critic, round 2 (24 December, about 05:55)
+Picked: the benchmark. Understood: True
 
-## Blind critic (critic:s05 r1): picked bench, story clear
+## Why
+I chose B, before being told which was which. Its figures come from one confident hand. The drapery turns around bodies, the hands point and grip, the faces look somewhere, and every person has a different attitude (chin in hand, pointing up, stooping for a loaf). A (the film frame) has the stronger poster layout: gold sun, red disc, blue field, and the figure large and central. The drawing inside it is weaker. The jester is assembled from parts with three different line weights. The raised arm is a flat blue tube stuck on the lapel instead of growing from a shoulder. Both fists are mittens with fingernails. The crown and cock's-head hat tangle into one lump. The two lower clouds are near mirror copies.
 
-**Why:** I chose A, which turned out to be the bench picture, and it was not close. A is drawn by one hand all the way through. The drapery is modelled in confident light-over-dark strokes. Its seven figures each have their own face, weight and gesture, and the falling dots set up a rhythm the poses answer. B (the frame) has the stronger poster design: a centred gold and red disc on blue, instantly legible, with a lovely crown. Its figure does not survive the enlargement. The raised arm is two straight tubes pinned to the front of the chest. The hand is a mitten that collides with the crown without gripping it. The fist is a scribble, the grin and spiral eyes are clean modern line on top of grainy paint, and a thick even brown halo surrounds every part.
+## WORST
+13.5-15.5s, the centre of the frame: the jester's body in the big close-up. This is the emotional peak, the largest drawing in the scene, and the worst drawn.
 
-**What they thought happens:** A jester with glowing spiral eyes hangs, arms flung wide, in front of a sleeping sun under heavy cloud. A frightened town watches from below. A line of light runs round the sun, it wakes, its rays pop out, the clouds part and birds burst away. He sinks down behind a barrel-table in the town square, looking delighted with himself, and the crowd smiles.
+What is wrong:
+- His raised blue arm begins on the lapel, in the middle of the chest, with an empty bag of tan jacket hanging outside it. It reads as a sausage pinned on the front, not a limb from a shoulder.
+- That arm has hard black outlines and pen folds. The face and hood have soft brown broken lines, and the sun has clean even lines. It looks like three artists on one figure.
+- Both fists are the same mitten with a nail on every finger. The one 'gripping' the crown at 15.25s only lies on top of it.
+- The crown, the cock's-head peak and the blue brim merge into one lump exactly when we must read 'the crown is too big and has slipped over his eyes'.
 
-One loaf lies on the table. He spreads his arms, a ring of light draws itself round the loaf, and it becomes a mountain of loaves that shoots up and rains on everyone. People cheer and gather bread, and one loaf lands on the bearded man's turban.
+What a master would do: redraw this one figure from the waist up as a single drawing, in the soft brown line and worn paint of the face. Give it a real far shoulder, a sleeve that overlaps and folds at the elbow, and two purpose-drawn hands: one with the thumb under the crown's rim and fingers over it, one closed round the compass leg. Push the hood peak down behind the crown so the crown has a clean silhouette against the red.
 
-He flies over the crowd to a half-built house where two workmen are labouring. Another ring appears, the roof jumps up, and the house slams down finished. The scaffolding falls in sticks, one man's hat flies off and both gape. He wants to be admired, and he is.
+## Others
+- 15.6-16.0s, centre right: the kneeling men are the crudest cut-outs in the scene. Faces are enlarged until the brushwork breaks up. The pink man's upper arm is a separate flat slab with a hard straight edge across his chest. The orange man's hand covers half his face. The legs are unrelated scraps stuck under the skirts, and the right one ends in a black strip. They are also far bigger than the people beside them, and this is the closing image.
+- 11.1-13.4s, bottom centre: the kneeling red figure is cropped to a glossy orange disc with two dark claws over the front of the block. Lower him out of frame or show his head and shoulders properly.
+- White hairlines at shoulders, elbows, necks and waists across the crowd, very plain at 4.0s on the orange-robed woman, the green man at centre left and the bearded green man at right. They read as cutting errors, not as puppet joints.
+- 4.0s, left: the green-hooded man's raised finger has a thick white paper edge and is laid across his own face like a scar.
+- The canopy at right, throughout: a pink arm sticks out at its left with a black block of the old background still attached (clear at 4.0s and 12.5s). There are leftover scraps on the roof corners and the right side is chopped off in a straight vertical.
+- The dark curtain under the canopy is a small texture mirrored again and again, with matching pairs of white specks like little eyes (2.0s, 4.0s).
+- Leftover blue from the original paintings shows in the tree foliage and along the top edge of the thatched hut (10.12s, right edge).
+- The cottage (7.1-10.2s) is harsher and more over-sharpened than everything near it, with crunchy speckled edges and yellow fringes. It looks like a small photo enlarged beside softly painted people. There are odd holes at its base where the ground shows through.
+- 5.0-7.0s: the row of loaves sticks out far beyond the block on both sides with nothing under it, so it hangs in the air. It should spill down the sides.
+- One loaf design with the same three slashes is stamped dozens of times. The rain at 6.5s looks like tokens, and loaves passing in front of the sun go pale and washed out.
+- The crowd repeats itself: the bearded green man, the blue-capped man and the white-veiled woman appear on both sides of the same frame (2.0s, 7.0s), some only recoloured.
+- The magic ring is a thin neon tube with a soft bloom, the one element that looks like a stock digital effect. Gold leaf laid on in flickering, uneven pieces would suit this world better.
+- 8.75s and 10.12s: the jester hangs above the ground with toes pointing down and his shadow apart from his feet. He seems hung up, not standing or deliberately flying.
+- 11.1-13.4s: the left third is mostly empty blue with one cloud, while the crown, the two men and the canopy are jammed into the lower right corner. The crown is the key prop and has the least room.
+- Letters: I found no readable word. Two near misses: the three slashes on every loaf look like a tally or the numeral three, and the two broken brass buttons on the jacket at 15.25s look a little like a C and a U.
+- Religion: the target is clearly the vain fool, not believers, and the chapel shows no cross. But bread from the sky, a glory behind the figure and people at prayer together come close to a parody of sacred pictures. The red-robed figure in a broad round red hat can be taken for a cardinal, and the dark-bearded man in blue robe and wound headcloth (11.0s, 15.9s) for a member of a particular faith bowing to an idol. Plain townsfolk's clothes on those two would remove the risk.
 
-Next he draws a ring round himself. In a flash he is back on the barrel with a blazing red and gold sun-disc behind him like a halo. The sun's own face is gone, so I guessed he has taken its place. The crowd kneels, including a figure in a big red hat at his feet.
+## Unclear
+- Who or what the jester's-head stick is. It appears among the crowd at about 10.5s, stands by itself in the soil at 11.0s, is missing from the first frames of the closer shot (11.12s) and then pops in at 11.25s. I guessed friend or conscience.
+- What the ringed gold eyes mean, and whether the return to normal eyes at about 14.0s is a moment of sanity. It is a good idea, but in the wide shots the eyes are only a few pixels across.
+- Who the two men with the crown are and where the crown comes from. They rise from the bottom right corner at 11.9-12.1s with no entrance.
+- Whether the crown is thrown, summoned or snatched at 13.2-13.3s. It crosses the gap in about two poses.
+- Where the real sun goes. At 10.12s its edge is still at upper left; at 10.25s there is a different sun with the jester in it. I could not tell whether he replaced it, stole its place or only imitated it, and that is the point of the scene.
+- What the orange-red shape at the foot of the block is in the closer shot (11.1-13.4s). Cropped, it is a glossy disc with two dark claws. Only the wide shot shows a kneeling person seen from behind.
 
-A jester's stick with a face pops up beside him, laughing at first. Two men offer a crown, he reaches for it, and the stick becomes alarmed and tugs at his sleeve. He ignores it, and it droops, sad. He puts on the crown and is pleased. For a moment his eyes turn normal and he looks doubtful. The crown drops over his eyes, the disc goes dark, and he gropes about blind and worried. He pushes it back up, the light returns, his eyes are gold again, and he gives a big greedy toothy grin. The view pulls back to show everyone kneeling and the little stick alone and miserable.
+## Motion
+The 8-poses-a-second puppet movement is consistent and suits the work. Most big actions have a wind-up and a reaction. The trouble is where the time is spent.
 
-What I guessed: that the big compasses he carries are what make the rings, that he has replaced the sun, that the stick is his conscience or old friend, and that the spiral eyes mean he is drunk on power.
+Too fast:
+- 6.92-7.33s: the leap from block to cottage is about three body poses while the camera also races sideways. One crouch held longer and one clear pose at the top of the arc would fix it.
+- 13.17-13.46s: the crown leaves the men, crosses the frame, is caught and raised in about a third of a second, then a cut hides him putting it on. This is his fatal choice. Give it about a second: reach, hesitate, glance at the sad stick, take it.
+- 15.5-15.8s: the pull back covers close-up to full wide in about 0.3s, and the arms jump from hand-on-crown to compass-raised between 15.58s and 15.62s. The final picture then gets only about a quarter of a second, too short to find the lonely stick. Hold it for at least a second.
 
-**Unclear:** 0.0-1.1s: the scene opens mid-action. The ring runs round the sun with no visible cause and the jester does not move, so it is not clear that he is doing it. | All four rings: he carries compasses, but they never touch or trace the light. It draws itself away from him, so 'his tool makes the magic' has to be guessed. | 10.12-10.25s: he rings himself beside the house and is instantly on the barrel in the square. The matched pose is clever, but the jump in place is confusing, and so is the loss of the smiling sun-face, which looks like a different prop rather than something he has taken. | 10.4-11.4s: where the stick comes from. It is half hidden in the crowd, then stands alone in the dirt, then in the closer shot is a giant several times larger than the people's heads. Nobody holds it. | 13.12-13.5s: how the crown gets from the two men to his hand and head. It is at their chests, then on the end of his sleeve, then on his head, within about four poses. | 14.0-14.25s: why the crown falls. The switch from gold eyes to plain eyes is a fine idea but lasts about two poses.
+Too slow:
+- 8.75-9.5s: the finished house is held with everyone nearly frozen. Some of that time could go to the crown.
+- 0.0-0.3s: almost still, though acceptable as an opening breath.
 
-**WORST:** 13.5-15.6s, the crowned close-up, centre to right of frame: his free arm and hand. This is the emotional climax and the biggest the hero ever appears, yet the arm is the weakest drawing in the scene and changes design three times in about a second.
+Popping:
+- 11.12-11.25s: the stick is absent, then simply there. Let it rise from below the frame.
+- 10.21-10.25s: the cut matched on the ring is smart and works, but house, real sun and field all vanish in one frame. Letting the real sun visibly dim or be pushed aside first would make the vanity clearer.
 
-- At 13.4s it is a flared, belled sleeve.
-- At 13.5s it is a crumpled blue shape whose hand vanishes behind the crown.
-- At 13.6s it is a tube with a tiny hand on the hip.
-- From 14.62s it is two straight round-ended tubes with a hard-edged gold cuff and a fingerless pink mitten, pinned on top of the chest rather than growing from a shoulder.
+Works well: the line of light running round the sun with the compass point following it (0.4-0.9s); the roof lifting, props collapsing and house squashing on landing (8.1-8.6s); the workman's hat flying off; the stick's face going from laugh to worry to 'oh' to sorrow (11.9-13.2s); the narrow in-between when the jester turns round at 9.62s.
 
-At 14.62-14.88s it sticks out sideways like a plank. At 15.0-15.5s the mitten overlaps the crown's right finial and never takes hold of it, so the key act of pushing the crown back up is not actually performed.
+## Best: protect
+The idea of the crown beat, 14.0-15.4s. The mad ringed eyes clear, he looks frightened for a moment, the crown drops over his eyes and the whole sun behind him goes dull. Then he shoves it back up and the grin and the light come back together. It tells us without words that he was warned and chose not to see. The three-step build is also clear: ring round the sun, ring round the bread, ring round the house, then ring round himself. The bread heap that buries him to the chin at 5.25s is a real laugh, and the deep blue, vermilion and gold hold the scene together.
 
-A master would redraw the whole upper body for this shot size. It would keep one consistent flared sleeve with its bells, a real shoulder overlapping the torso, and a wrist that bends. It would have a hand with separate fingers in three drawings: groping open, finding the rim, and hooking thumb and fingers under the blue band to shove it up. The face would be redrawn at the same line weight and grain as the body.
+## What the critic saw happening
+Written from the frames only; guesses are marked.
 
-**Also:** 13.12-13.5s: the crowning is thrown away. The crown is handed over, lifted and worn in under half a second, while four near-identical ring-drawings get about a second each. Take time from the rings and give the crown a slow lift and a held beat above his head. | 6.9-7.4s: the flight to the house is one frozen spread-eagle pose, the same one he held on the barrel, slid across the screen with his head cropped by the top edge. There is no crouch, no tuck, no trailing bells and no landing squash. It is a stamp being dragged, and his feet pass over the carpenter's head. | 2.75-6.9s: the hero is hard to find in his own miracle. He is pale tan and speckled blue against blue sky, gold sun and gold bread, with a pale outline like everyone else, and the barrel cuts him off at the waist. In the first two seconds he was dark with a black outline and read perfectly. That contrast washes out at 2.6-2.9s, and the change looks like an exposure slip. | 11.0s and 15.9s: the kneeling crowd is badly assembled. The man in green at right is still an upright standing torso with hands clasped, and tiny bent orange legs stick out from under the hem. The red-hooded man has the same stub legs. At far left a grey leg pokes out from under a robe. They look broken, not kneeling. | 12.0-13.4s, lower right: the two crown-bearers are blown-up small paintings with coarse, blurry brushwork beside crisp neighbours. Their faces are blotched, and new black smile-lines sit over the original eyes so both show. The pink man's arm is a hard-cornered polygon with a thick brown edge laid across his chest. | Pale hairline cracks run across necks, shoulders and elbows of the crowd wherever the cut-outs were split, for example the purple lady, the bearded man and the green man at 3.0-6.5s. At 5.25s the seams form visible polygons. | 0.0-1.1s and 5.6-6.9s: the storm-cloud ceiling is a mirrored texture with an obvious centre seam at the top middle. It forms symmetrical blots, and at 6.0-6.5s a blue slit opens in it. It also looks like grey stone, unlike the painted clouds beneath. | 5.0-7.0s: every loaf is the same drawing with the same three slashes, only rotated and scaled. The stacked ones line up in rows like roof tiles. The ghostly pale-blue loaves behind read as out-of-focus light spots or dirt rather than distant bread. | The rings and flashes at 0-1.4s, 4.1-5.0s, 7.3-8.4s and 9.75-10.6s are smooth neon with a lens sparkle and a white bloom. They are the one element that looks like stock software light in a world of paint and paper. Gold leaf, scratched ink or a cut-paper ring would belong. | The finished house at 8.5-10.1s is a photographic-looking, heavily sharpened, pixelly enlargement in strong perspective, beside flat figures. It hovers on a soft black shadow, and its ragged bottom edge does not meet the ground. | Empty areas: the whole left third at 11.1-13.4s is blank blue apart from the stick, and the right half at 9.75-10.1s is bare ground and sky. | Lettering: I found no real word. However, the gold cuff at 14.62-15.5s, about x 1165 y 420 at 15.2s, is cut from ornament into upright V and A shapes, and at normal size reads like 'VAV' or 'MAW'. Replace it with a plain band. The open book held by the bearded man shows only scribble, which is fine. | Religious sensitivity: the bread multiplying on a table and raining from heaven, the arms-out pose in a disc, the halo, and the kneeling worshippers with a red-hatted, cardinal-like figure at the jester's feet add up to a clear echo of Christian and Jewish miracles performed by a fool. The film reads as mocking the fool's vanity, not the faith, and the unhappy stick makes that plain. The red hat front and centre is the most likely thing to offend and could simply be a townsman. The turbaned bearded man with a book, and the kneeling man in a head-shawl, should not be given comic business such as the loaf on the head at 6.9s, because they can be read as a Muslim or Jewish believer being laughed at.
+0.0-1.1s: Under heavy grey clouds a worried crowd looks up. A jester stands in front of a dull brown disc with a sleeping face. He sweeps a pair of golden compasses and a line of light runs round the rim.
 
-**Motion:** 0.0-1.1s: almost a still. Jester and crowd hold while only the light line travels, so it is a slow start for a scene that later has no time to spare.
+1.1-3.0s: The disc lights up, opens its eyes and sprouts rays. The clouds pull away, birds burst out and the crowd brightens. The jester rides down and bounces off a big wooden block. He is delighted with himself and his eyes turn into gold rings (guess: he is getting drunk on the power).
 
-1.1-2.9s: a good release. The rays pop out in stages, the clouds slide off and the birds scatter in two directions. The jester descends in one unchanged pose, so he is lowered like a sign rather than arriving. He ends behind the barrel with his feet showing under it, which reads as standing behind a table but hides his body.
+3.1-6.9s: One loaf sits on the block. A hungry old man crouches in front (guess: he stands for want). The jester draws a ring round the loaf. It erupts into a heap that buries him to the chin, shoots into the sky and rains down as bread. People gape, laugh, throw up their arms and gather loaves.
 
-3.1-5.0s: clear anticipation, with arms down, ring, flash, arms up. The surprised mouths and wide eyes in the crowd at 5.0-5.25s are well timed.
+6.9-9.5s: He leaps over the canopy to a half-roofed cottage where two workmen are labouring. He draws a ring; the roof flies up, the scaffolding collapses, and the house drops back finished. One workman loses his hat, the other his beam, and both stare. The jester shows off his work.
 
-5.0-5.6s: the bread mound grows, hides him to the eyes, then bursts upward. This is the best comic timing of the first half.
+9.5-11.0s: He turns, pauses, and this time draws the ring round himself. He flashes gold and is suddenly on the block with a red and gold sun behind him. People stop cheering and kneel. He wants to be adored.
 
-5.75-6.9s: the frame gets very crowded. New gatherers pop in at the bottom left at 5.75s and the right at 6.0s in finished poses with no entrance.
+11.1-13.4s: A jester's-head stick with a living face pops up beside him. It grins, then worries, says 'oh', and ends up sad (guess: it is his friend or conscience warning him). Two bearded men hold up a crown. He puts a hand to his chest as if to say 'who, me?', then reaches out and the crown flies to his hand.
 
-6.9-7.5s: fast sideways travel with the hero frozen in one pose. He changes pose only once he is down.
+13.5-15.5s: Close-up. He puts the crown on with a mad toothy grin and ringed eyes. His eyes clear for a moment and he looks alarmed. The crown slips over his eyes and the sun behind him dims. He gropes about, shoves the crown back up, and the grin and the light return. He had a warning and ignored it.
 
-8.0-8.75s: excellent. The roof leaves, the house hangs, sticks fall, there is a thud with dust, then a settle and matching gasps from both workmen. 8.75-9.6s is then a long hold with little new happening, about half a second too much.
-
-9.6-9.9s: he flips to face the other way by being squeezed thin like a turning card. It suits paper puppets, but at 9.75s he looks like a stretched image for a pose or two.
-
-10.12-10.25s: the matched-pose cut works as a trick but skips the place change.
-
-11.0-11.12s: a hard jump closer. The stick is missing for a pose, then rises into view.
-
-11.5-13.0s: the strongest acting, with stick and jester pulling opposite ways and clean silhouettes on blue.
-
-13.12-13.5s: far too fast, and the crown skips between owners.
-
-14.0-15.1s: the beats are right (doubt, drop, dark, grope, push, grin), but the arm swaps design and the grope is only three poses. The push goes from groping to fully up with no strain.
-
-15.5-16.0s: the pull-back covers a big change of view in about three poses, and the final wide picture is on screen only about a quarter of a second. It deserves at least a full second, because it is the picture that sums the scene up.
-
-Across the scene the camera moves smoothly while the figures step at eight poses a second. That is acceptable, though in the fast pans figures seem to slide over the ground.
-
-**Best, keep it:** The acting idea in the last five seconds. The little stick goes from laughing to alarmed to tugging his sleeve to heartbroken, in clear, funny, readable faces, while he looks the other way at the crown. Then the crown drops over his eyes and the whole sun-disc dims with it, a wordless image of power blinding him that lands at once. The final pull-back, with him blazing in the middle and the stick small and alone in a gap in the kneeling crowd, is the best-composed picture in the scene. Close behind it is the house gag: roof up, whole house in the air, sticks dropping, slam, hat gone.
-
-## Director's points not visible on screen at the check (check:s05); a later pass may have done some
-
-- 21:08 no.1, 'same rule for every later pose': never the same arm height left and right, legs apart, weight on one foot | 15.6-16.0 s, the final picture: both arms slope down and outward almost symmetrically. The legs are straight and together, and he stands dead centre before a halo with people kneeling. It reads as a saint's statue, close to the pose the note forbids, and it is the image that scene 06 picks up. Missing: one arm clearly higher, a bent knee, legs apart. The poses from 7.5 to 13.4 s are fine.
-- 21:51 no.7: less speckle in the sky | The middle of the sky is clean, but rows of pale flaky garland-like patches stay along the top edge at 1.6-3.6 s, 5.3-8.9 s, 10.2-11.1 s and 15.8-16.0 s. They look like damage or snow. Pale flakes also lie over his hands and the top of the disc at 0-1.7 s.
-- 23:41 no.4: no band round the thin legs of the Compass | It is right at 0.0 s, where there is no band. By 0.75 s, and still at 1.25-1.5 s and 4.5 s, a pale double line runs round both compass legs and makes them look like a ghost or a double image on the disc. It is small, but it feeds the see-through look of the opening.
-- 23:41 no.2: the finished house gets 0.7 s of rest with the builder's reaction | There is no rest. The scaffolding is still falling until about 8.95 s. Pink and gold floppy objects start flying up at 8.9 s, and the camera moves off to the right from 9.0 s. By 9.4 s the house is cut by the left edge and the next ring has begun. There is no readable reaction either. The man in blue keeps the same pose, leaning on the wall with a blank face, from 8.6 to 10.1 s. The man in red only loses his cap, looks down and leaves the frame. Missing: a still camera, a still house with nothing flying, and one builder who clearly marvels.
-- 23:41 no.5 and 00:15 (newest note): in the first 1.5 s he is solid on the disc, darker than the face behind him | 0.0-2.2 s: he still melts into the sun. No dots show through him, so he is technically opaque, but his tan leg, tunic half, cap and arm have the colour of the disc. The tan leg measures the same brightness as the cheek beside it at 0.0 s (156 against 150) and at 0.75 s (145 against 151). After the flash it is darker (177 against 228) but pale and washed out, with pale outlines and cloud flakes over his hands. At full speed one sees a sleeping face with blue scraps on it. The big eyes and beard win over him. Missing: clearly darker and stronger tan parts, a real cast shadow or dark edge, a quieter face behind him, and no flakes over his arms.
+15.5-16.0s: Fast pull back. He poses crowned in his false sun, everyone is on their knees, and the stick stands alone and miserable.

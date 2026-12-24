@@ -36,7 +36,7 @@ def small_ring(S,t):
     S.draw2d(lambda c:(c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(.30,.12,.02,.75),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,AntiAlias=True)),c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(1.,.78,.30,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=3.,AntiAlias=True))),key=('small',n),w=300,h=110,x=C[0],y=C[1],emit=1.1*(1-.75*smooth(prog(t,6.0,7.2)))+1.6*math.exp(-abs(t-SM1)*9),opacity=1.)
 def sweep(t): u=prog(t,7.35,12.0); return 360*(.42*u+.58*u*u*(3-2*u))
 def view(t):
-    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(11.7,WIDE,ease_out),(12.06,WIDE),(12.6,.985,smoother)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(11.7,80),(12.06,80),(12.6,-4,smoother)]); return 0.,y,z
+    z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(11.05,WIDE,ease_out),(12.06,WIDE),(12.6,.985,smoother)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(11.05,80),(12.06,80),(12.6,-4,smoother)]); return 0.,y,z
 def glow_at(S,x,y,r,col,a=1.,z=0): S.points([[x,y]],r*2,(*[c*a for c in col],a),z=z,blend='add')
 def star(S,t,P,k):
     """the drawing point burns as a cut gold star with engraved rays, not as a soft ball"""
@@ -54,7 +54,7 @@ def sparks(S,t,t0,t1,rate,pos,grav=130,col=(1.6,1.0,.35),size=5.,life=1.1,seed=1
 # ------------------------------------------------ shot 1: from the wheels to the whole page
 def world_pic(S,t,dim=1.,silent=0.,fool=True):
     p=step(t); w=wheel(p); q=(0.,keys(t,[(0,0.),(1.5,0.),(4.5,-190.)],smoother)); ang=dict(stars=w*1.0,hours=8-w*1.9,sun=w*3.6,band=-w*2.6,dragon=205+w*5.,black=w*.8,face=2.*math.sin(p*1.1) if t<12 else 0.)
-    ecl=smooth(prog(t,3.3,4.1))*(1-.62*smooth(prog(t,7.2,9.2))); Wd.sky(S,t,q,ang,dim=dim,ecl=ecl); Wd.planets(S,t,q,pang(t),dim); dy=ramp(t,1.7,4.5,860,0,smoother); Wd.city(S,t,dy*.62,dim); Wd.tower(S,t,dy,dim,'back',0.)
+    ecl=.42*smooth(prog(t,3.0,4.6)); Wd.sky(S,t,q,ang,dim=dim,ecl=ecl); Wd.planets(S,t,q,pang(t),dim); dy=ramp(t,1.7,4.5,860,0,smoother); Wd.city(S,t,dy*.62,dim); Wd.tower(S,t,dy,dim,'back',0.)
     return q,dy
 def night(S,t,q,a=1.):
     """evening the light: dark outside, warm behind the Fool"""

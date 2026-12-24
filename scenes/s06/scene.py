@@ -22,6 +22,7 @@ def goldline():      # same light as in scene 7
 def setup(S):
     S.goldline=S.tex(goldline(),'s06gold')
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,K+n+'_rig'))
+    S.painter.parts['torso']['img']=os.path.relpath(C+'painter_torso.png',S.painter.dir).replace('\\','/'); S.tex(C+'painter_torso.png')
     S.comp=Puppet(S,'assets/cut/fool/compass'); S.crowd=Crowd(S,FOLK,seed=5)
     S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
 def ground(S,x,y,w,h=22,k=.40,z=0): S.points([[x,y],[x,y-1]],[[w,h],[w*.62,h*.55]],[(.07,.05,.05,k*.75),(.06,.04,.04,k)],z=z)
@@ -279,8 +280,15 @@ def hatpos(u,h=300):
     """u seconds from the beat: falls for three poses, lands on it"""
     i=int(math.floor(u*8+1e-4)); return None if i<-3 else {-3:-h*1.5,-2:-h*.75,-1:-h*.22}.get(i,0),(1.05,.82) if i==0 else (1.,1.)
 # The painter alone, 15 poses (forearm, head, torso; + is down). She has painted one thing for herself, a small crooked poppy; the painted eyes find it (5); she looks up at them, and for a whole beat her brush stands over the red flower; then three strokes (10, 11, 12) and only the orange patch is left
-BTIP=(318,-122,-115)      # where the tip of her brush is, on her forearm, and its angle
-PLAY={0:(5,5,0),1:(7.5,7,1),2:(3,6,1),3:(7.5,7,1),4:(4,6,0),5:(5.5,-8,-1),6:(6.5,-12,-2),7:(5,-10,-1),8:(3.6,4,0),9:(2.6,7,1),10:(5.5,9,1),11:(10,10,2),12:(17,12,2),13:(24,14,3),14:(26,15,3)}
+# pose: head, torso, and where on the canvas (u,v) the tip of her brush is; her arm follows it
+PLAY={0:(5,0,.262,.462),1:(7,1,.242,.474),2:(6,1,.268,.458),3:(7,1,.240,.470),4:(6,0,.268,.450),5:(-8,-1,.272,.432),6:(-12,-2,.278,.440),7:(-10,-1,.272,.430),8:(4,0,.266,.426),9:(7,1,.262,.430),10:(9,1,.306,.436),11:(10,2,.104,.384),12:(12,2,.300,.492),13:(14,3,.312,.580),14:(15,3,.322,.590)}
+def oncanvas(x,u,v): a,b,c,d=(622,146),(1254,150),(56,1030),(652,1362); q=[(a[i]*(1-u)+b[i]*u)*(1-v)+(c[i]*(1-u)+d[i]*u)*v for i in(0,1)]; return np.array([x+4+q[0]*.2436,FY-2096*.2436+q[1]*.2436])
+GRIP=np.array([366.,50.]); BL=112.      # where her fingers hold the brush, on her forearm; from there to its tip
+def reach(P,x,H,head,torso,T):
+    """turns her forearm, and the brush in her fingers, until its tip is at T. Returns the pose and the angle of the brush"""
+    pv=np.array(P.parts['foreR']['pivot'],float); pose=dict(head=head,torso=torso,foreR=0); M=P.solve(x,FY,H,pose=pose,jitter=0)['foreR']; M=np.asarray(M)[:2]; c=M@[pv[0],pv[1],1.]; k=math.hypot(M[0,0],M[1,0]); a0=math.degrees(math.atan2(M[1,0],M[0,0])); v=(np.asarray(T)-c)/k; l=math.hypot(*v); g=GRIP-pv
+    f=lambda b:g+BL*np.array([math.cos(math.radians(b)),math.sin(math.radians(b))]); b=min(np.linspace(-122,-48,75),key=lambda b:(abs(math.hypot(*f(b))-l),b)); q=f(b); e=l-math.hypot(*q); d=v/l*e*k; r=math.degrees(math.atan2(v[1],v[0])-math.atan2(q[1],q[0]))-a0
+    c_,s_=math.cos(math.radians(-a0)),math.sin(math.radians(-a0)); d=d/k; pose['foreR']=(r,d[0]*c_-d[1]*s_,d[0]*s_+d[1]*c_); return pose,b
 def person(S,n,x,tb,t,p):
     P=getattr(S,n); u=p-tb; on=u>=0; i=int(math.floor(u*8+1e-4)); sm=u-.3125; hop1=(.86,1.05,.985)[i] if 0<=i<3 else 1.
     H=dict(ploughman=505,poet=FH+4,builder1=500,builder2=505,painter=FH+10)[n]; y=FY; fl=False; hide=()
@@ -296,14 +304,16 @@ def person(S,n,x,tb,t,p):
         b=int(round(((p-11.25)%B)*8))%5; tt=1 if int((p-11.25+1e-6)/B)%2 else -1; still=p>=15.; nod=0 if still else tt*(5.5 if b else 2); up=0 if still or b!=0 else -7; pose=dict(torso={'poet':-2,'builder1':-2}.get(n,0),head=nod+{'ploughman':-6,'poet':-9,'builder1':-4,'builder2':-2}.get(n,0),legL=0,legR=0)
         if n=='painter':
             pose=dict(foreR=-9+(13 if int((p-tb)*8/2.5)%2 else -6)*(not still),head=nod*.8)
-            if still: pose=PLAY[max(k for k in PLAY if k<=int(round((p-15.)*8)))]; pose=dict(foreR=pose[0],head=pose[1],torso=pose[2])
+            ba=-62.
+            if still: q_=PLAY[max(k for k in PLAY if k<=int(round((p-15.)*8)))]; pose,ba=reach(P,x,H,q_[0],q_[1],oncanvas(x-6,q_[2],q_[3]))
         pose['root']=(0,0,up)      # tick, tock: all heads together
     if n=='builder1': hide=('cap',)+(('shovel',) if on else ())
     if n=='builder2': hide=('beam',)
     FX=dict(t=t,pose=pose,flip=fl,squash=hop1,seed=3,jitter=0 if on else 1,shadow=.42,shadow_blur=10,shadow_off=(6,9))
     ground(S,x,y+3,210,22,.5); M=P.draw(x,y,H,hide=hide+(('foreR',) if n=='painter' else ()),**FX)
     if n=='painter':      # her brush, between the fingers
-        S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(*BTIP,.80,1.0,696,23),crop=(.52,0,1,1),shadow=.55,shadow_blur=5,shadow_off=(6,10),edge=.5); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
+        S.sprite_m(C+('brush.png' if p<15.625 else 'brush2.png'),M['foreR']@mat(GRIP[0]+BL*math.cos(math.radians(ba)),GRIP[1]+BL*math.sin(math.radians(ba)),ba,.80,1.0,696,23),crop=(.50,0,1,1),shadow=.55,shadow_blur=5,shadow_off=(6,10),edge=.5); P.draw(x,y,H,hide=tuple(k for k in P.parts if k!='foreR'),**FX)
+    if n=='painter': S.sprite_m(C+'collar.png',M['torso']@mat(470,20,0,1/3,1/3,0,0),shadow=.35,shadow_blur=5,shadow_off=(2,5))      # a linen collar over the place where head and body meet
     if on:
         if sm>=-.01: S.sprite_m(C+f'smile_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
         elif sm>=-.13: S.sprite_m(C+f'mouth0_{n}_rig.png',M['head']@np.diag([1/3,1/3,1.]))
@@ -322,7 +332,7 @@ def easel(S,t,p,x):
     if p>=CUTP:
         on_=lambda f,u0,v0,u1,v1:S.mesh(C+f,np.array([[(q[0,0]*(1-u)+q[0,1]*u)*(1-v)+(q[1,0]*(1-u)+q[1,1]*u)*v for u in np.linspace(u0,u1,5)] for v in np.linspace(v0,v1,5)]),np.full((5,5),1.02)); i=int(round((p-CUTP)*8))
         if i<12: on_('ownflower.png',.115,.335,.115+.20*QF,.335+.24*QF)
-        if i>=10: on_(f'pat{min(3,i-9)}.png',.06,.30,.38,.64)      # orange: her red is still in it
+        if i>=10: on_(f'pat{min(4,i-9)}.png',.06,.30,.38,.64)      # orange gold: her red is still in it
 def canvases(S,t,p):
     w=190; h=w*680/528; 
     for j in range(40):
@@ -436,10 +446,10 @@ def close(S,t):
             tr=a-lp*np.clip((s_-.42)/.45,0,1)**1.2-.05*min(k,3)*s_; d=L_/(n-1); x0,y0=bx+jx,by+jy
             R_=np.stack([x0+np.concatenate([[0],np.cumsum(np.sin((tr[1:]+tr[:-1])/2))])*d,y0-np.concatenate([[0],np.cumsum(np.cos((tr[1:]+tr[:-1])/2))])*d],1); ha=[R_[3][0],R_[3][1],math.degrees(a),k]; flat=1.
             if j>=0:      # it is free: it tips over to the left, falls, and lies still on the tile beside its petals
-                R_,tr=limb(*((104,34,.02,-1.75),(-6,196,-.72,-1.95),(-150,452,-1.12,-1.62),(-150,440,-1.16,-1.70),(-150,452,-1.12,-1.62))[min(j,4)],L_); flat=(1.,.92,.66,.76,.70)[min(j,4)]; e=(.25,.6,1.)[min(j,2)]; ha[0]+=(16,30,26)[min(j,2)]; ha[1]+=(-10,-2,6)[min(j,2)]; ha[2]=(12,4,2)[min(j,2)]; ground(S,-470,472,330*e,60*e,.5*e)
+                R_,tr=limb(*((104,34,.02,-1.75),(-70,214,-.78,-1.98),(-150,452,-1.12,-1.62),(-150,440,-1.16,-1.70),(-150,452,-1.12,-1.62))[min(j,4)],L_); flat=(1.,.92,.66,.76,.70)[min(j,4)]; e=(.25,.6,1.)[min(j,2)]; ha[0]+=(16,30,26)[min(j,2)]; ha[1]+=(-10,-2,6)[min(j,2)]; ha[2]=(12,4,2)[min(j,2)]; ground(S,-470,472,330*e,60*e,.5*e)
             hc=(R_[-1][0]+HK*.55*math.sin(tr[-1]),R_[-1][1]-HK*.55*math.cos(tr[-1]))
             def petals():
-                for q,(t0,x_,y_) in enumerate(((17.5,-196,FB+72),(17.75,-300,FB+112),(18.25,-60,FB+66),(LIES,-690,FB+58))):     # petals, one after the other; the last one springs off when it lands
+                for q,(t0,x_,y_) in enumerate(((17.5,-190,FB+74),(17.75,-286,FB+36),(18.25,-70,FB+62),(LIES,-700,FB+50))):     # petals, one after the other; the last one springs off when it lands
                     v=p-t0
                     if v<0: continue
                     e=min(1,v/((.75+.25*q) if q<3 else .25)); hx,hy=hc[0]-104,hc[1]+78

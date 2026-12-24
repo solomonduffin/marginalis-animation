@@ -1,0 +1,20 @@
+export const meta = {
+  name: 'marginalia-peaks',
+  description: 'One more repair for the scenes whose blind critic named one clear weakness, then blind new against old',
+  phases: [{ title: 'Repair' }, { title: 'Versus' }],
+}
+const CD = `Work in Bash from: cd "/c/Users/Solomon/Documents/Projects/marginalis-animation". Python: .venv/Scripts/python.exe . Keep commands under 90 seconds. Do not touch git, do not install anything.`
+const FIXR = { type: 'object', required: ['changed', 'new_video', 'backup', 'hero_time', 'final_rendered'], properties: { changed: { type: 'string' }, new_video: { type: 'string' }, backup: { type: 'string', description: 'folder with the old scene files and old video' }, hero_time: { type: 'number', description: 'best still that shows the repaired moment' }, final_rendered: { type: 'boolean' }, notes: { type: 'string' } } }
+const VS = { type: 'object', required: ['picked', 'why', 'motion_better'], properties: { picked: { type: 'string', enum: ['new', 'old', 'tie'] }, why: { type: 'string' }, motion_better: { type: 'string', enum: ['new', 'old', 'same'] }, still_wrong: { type: 'array', items: { type: 'string' } } } }
+const out = await pipeline(args.scenes,
+  s => agent(`You repair ONE moment of scene ${s} of the film "The Margin", an animated film without words made of cut-outs from old public-domain art. ${CD}
+Read, in this order: scenes/${s}/DIRECTOR.md (the newest sections count most, above all the last ones: they say exactly what to do), scenes/${s}/CRITIC.md (its WORST point is your task), scenes/${s}/NOTES.md, the last section of docs/BUILDER.md and "Lessons from the gauntlet" there, docs/KIT.md where you need it, then the code in scenes/${s}/. Look at the moment in out/scenes/${s}.mp4 with tools/frames.py before you change anything.
+First back up: mkdir -p out/versions/${s}_peak; copy scenes/${s}/*.py, *.glsl and the video (named ${s}.mp4) there.
+Repair that one moment properly: better drawing, clearer acting, nothing else. New art comes only from sources cleared in research/sources/*.jsonl with "use":"film" or already used in the film; shared rigs are read-only, your own parts go to assets/cut/${s}/. No readable letters or words anywhere. Length, event times, first and last frame of the scene stay exactly as they are.
+Judge with stills (--at, several times in one command) and one --strip, full size, honestly. Run date often: the final must be in the render line by 06:37 (render.py ${s} --final; only render.py writes out/scenes/${s}.mp4). If you see by 06:33 that the repair is not clearly better than what is there, restore your backup and say so: that is a good result, too. After the final, check length and first and last frame, and add three lines to scenes/${s}/NOTES.md. Report honestly.`, { label: `repair:${s}`, phase: 'Repair', schema: FIXR }),
+  (f, s) => !f || !f.final_rendered ? { id: s, fix: f } : agent(`You compare two versions of one animated shot without knowing which is newer. ${CD} Edit nothing. Do not open docs/, scenes/, research/ or history/.
+1. .venv/Scripts/python.exe tools/frames.py out/scenes/${s}.mp4 --at ${f.hero_time} -o out/blind/${s}_n.png ; .venv/Scripts/python.exe tools/frames.py out/versions/${s}_peak/${s}.mp4 --at ${f.hero_time} -o out/blind/${s}_o.png
+2. .venv/Scripts/python.exe tools/blind.py make ${s} --frame out/blind/${s}_n.png --bench out/blind/${s}_o.png --kind versus    then look at A.jpg and B.jpg in the folder it prints and choose the better crafted picture (drawing, colour, detail, composition, clarity). Lock it in with: .venv/Scripts/python.exe tools/blind.py record FOLDER A "reason"  (or B). It then prints frame (= new) or bench (= old).
+3. Compare the motion of the two videos within 3 seconds of that time with tools/frames.py sheets (--every 0.125): which tells its story more clearly and moves better? Then one sheet of each whole video at --every 0.8: did anything break elsewhere?
+Finish within 6 minutes. Report honestly; if they are equal say tie.`, { label: `versus:${s}`, phase: 'Versus', schema: VS }).then(v => { log(`${s}: ${v ? v.picked : '?'} wins`); return { id: s, fix: f, versus: v } }))
+return out

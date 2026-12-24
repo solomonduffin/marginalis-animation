@@ -168,7 +168,7 @@ def knoll(S):
     """the meadow itself, lifted in a soft swell under the corner of the crooked house, so that the house has ground to stand on"""
     if S.cam[0]<1500: return
     u=np.linspace(2360,3040,35); v=np.linspace(0,1,7); ut=(u-250)/.92; top=np.array([(valley.meadow_y(q)-92)/.92-26 for q in u]); lift=92*np.exp(-((u-2705)/135.)**2); vv=top[None]+v[:,None]*150; Y=92+.92*vv-lift[None]*(1-v[:,None])**1.3; S.mesh('assets/plates/s02/meadow2.png',np.stack([np.tile(u,(7,1)),Y],-1),uv=np.stack([np.tile(ut/5400.,(7,1)),vv/823.],-1))
-FLW=[q if q[1]<1000 else (q[0],q[1],q[2],q[3]*(.72+.5*((i*7)%5)/4),*q[4:]) for i,q in enumerate(valley.FLOW) if q[1]<1000 or (i%5 in(0,2) and not 138<q[0]-valley.meadow_y(q[1])<232)]      # fewer, of several sizes, never on the path
+FLW=[q if q[1]<1000 else (q[0],q[1],q[2],q[3]*(.72+.5*((i*7)%5)/4),*q[4:]) for i,q in enumerate(valley.FLOW) if q[1]<1000 or (i%5 in(0,2) and not 138<q[0]-valley.meadow_y(q[1])<232 and not (q[1]>3480 and q[0]>335))]      # fewer, of several sizes, never on the path
 def blooms(S,t):
     o=1-.5*slow(t)
     for y,x,n,k,f,ro in FLW:
@@ -214,6 +214,7 @@ def draw(S,t):
     q=ramp(t,.04,.9)                               # the inked planes and the little cities come in over the first second, so that frame 0 is the picture scene 01 ends on
     if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
     else: S.V.update({n:S.V[n+'_ink'] for n in INKED})
+    if S.film>14.9: fx['patmos']['opacity']=0.      # the great rock would look over the roof in the last wide view
     acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(dg.butterfly(S,t,True),zonec.closing(S,t))); order=valley.ORDER
     def over(S,t,n):
         if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})

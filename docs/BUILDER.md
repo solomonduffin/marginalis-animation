@@ -71,4 +71,4 @@ render.py now reads your scene when its turn comes, not when you start it: edits
 - **Length and event times are LOCKED.** The sound is being cut to them now. Same length in frames, same first and last frame, every event at the time in your NOTES.md. If an event must move by more than 2 frames, write it as the last line of NOTES.md: `MOVED: old -> new, what`.
 - **He has real forearms now** (docs/cast/FOOL.md, last section). Every scene with him is rendered again.
 - What the critics still choose the old masters for: nobody reacts at the key moment; crowds fuse; bodies like balloons; one figure drawn by three hands. One thing repaired completely is worth more than five touched.
-- Plan: first pass done by about 05:25, second by 06:20, picture locked 06:30.
+- Plan: first pass done by about 05:25, second by 06:20, picture locked 06:45.

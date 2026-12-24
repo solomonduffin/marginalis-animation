@@ -42,3 +42,9 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:51, after watching your newest final.
 The arms in full colour, the bleached crowd, the fall into the night sky: overwhelming in the right way. Finished for me; protect it.
+
+FROM THE DIRECTOR, 06:00.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+
+FROM THE DIRECTOR, 06:01: YOUR ONE REPAIR.
+The critic is right about the fall (22.38 to 24.0). One clear action: hold the trip one beat longer at the tipping point (to about 22.6), cut wide with him already clear of all hands, small but whole, against the plain starry blue of the chest; he drops in one readable arc, turning over himself at 8 poses a second, the camera stays ON him, so the blue grows round him and collar, hands and rays slide out at the edges; he gets smaller towards the end and is gone at about 24.7, so that the last frame is exactly the starry blue it is now (it belongs to scene 13). He never floats up. The Marotte falls after him, a little behind.

@@ -33,3 +33,7 @@ Third: the wide shots are crowded orange. Let the clouds behind the tower be one
 
 FROM THE DIRECTOR, 05:36: DONE BY ME, KEEP IT.
 The scene is 18 s long now (DUR=18.; clock.old turns film seconds into the seconds the code is timed in; see the end of NOTES.md) and the ring of light is on the nail (close.ring), closing at 11.5 s of the film and staying on the finger in the wide shot. The final is being rendered. Points one and two of 05:25 are done. Only what the blind critic names as worst, and the third point (a calm pale shape behind his tower in the wide shots) if it is quick and safe. All times you read from the video are film seconds; the code wants clock.old() of them.
+
+FROM THE DIRECTOR, 06:00.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

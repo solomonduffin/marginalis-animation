@@ -28,3 +28,8 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:43, after watching your newest final.
 Now one sees what he chooses: her hand or the light. Finished for me; protect it.
+
+FROM THE DIRECTOR, 06:00.
+The refusal needs one closer look: at 13.6 to 15.0 s go in so that her open hand and his turning away fill a third of the picture, and let her answer: her head sinks a little, the hand stays open a moment longer, then closes.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

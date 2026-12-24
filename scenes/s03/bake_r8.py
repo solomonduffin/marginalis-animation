@@ -165,11 +165,18 @@ def turf():
                 cc.drawCircle(ex,ey,R*.30,skia.Paint(Color4f=skia.Color4f(.42*kk,.30*kk,.09*kk,1.),AntiAlias=True))
     from bake_r4 import out
     del S,S2; out('g_blades8',A); out('g_blades8_g',A2)
+def spots():
+    """a pale ring in the leaves that looked like an eye, and scratches on the middle trunk that looked like writing: covered with the same leaves and bark. Always starts from before_r8/"""
+    for n in('f_crown','f_crown_g'):
+        a=cv2.imread(O+'before_r8/'+n+'.png',-1).astype(np.float32)/255; H,W=a.shape[:2]; Y,X=np.mgrid[0:H,0:W].astype(np.float32); m=ss(1.15,.75,np.hypot((X-110)/125,(Y-985)/95))[...,None]; src=np.roll(a,(60,-330),(0,1)); pre=a.copy(); pre[...,:3]*=a[...,3:]; sp=src.copy(); sp[...,:3]*=src[...,3:]; o=pre*(1-m)+sp*m; o[...,:3]/=o[...,3:]+1e-4; cv2.imwrite(O+n+'.png',(o.clip(0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,3])
+    for n in('t_left2','t_left2_l','t_left2_r'):
+        a=cv2.imread(O+'before_r8/'+n+'.png',-1).astype(np.float32)/255; H,W=a.shape[:2]; v=(np.arange(H)/H)[:,None]; m=(ss(.66,.70,v)*ss(.92,.88,v))[...,None]; c=a[...,:3]; L=c@np.array([.11,.59,.30],np.float32); lo=G(L,16); d=L-lo; g=G(q.normal(size=(H,W)).astype(np.float32),1.0); g=cv2.GaussianBlur(g,(0,0),sigmaX=.6,sigmaY=6); g/=g.std(); L2=lo+np.clip(d,-.030,.022)*.55+lo*.07*g; c2=c*((L2.clip(0)+.003)/(L+.003))[...,None]; a[...,:3]=c*(1-m)+c2*m; cv2.imwrite(O+n+'.png',(a.clip(0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,3])
 if __name__=='__main__':
-    w=sys.argv[1:] or ['body','masks','turf']
+    w=sys.argv[1:] or ['body','masks','turf','spots']
     if 'body' in w: body()
     if 'palm' in w: palm()
     if 'torso' in w: torso()
     if 'arms' in w: arms()
     if 'masks' in w: masks()
     if 'turf' in w: turf()
+    if 'spots' in w: spots()

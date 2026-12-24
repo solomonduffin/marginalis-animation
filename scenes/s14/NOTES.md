@@ -1,5 +1,15 @@
 # s14 THE BUILDERS OF THE IMPOSSIBLE (18.0 s)
 
+## ROUND 1 OF THE GAUNTLET (24 December, 06:00). This holds where the older text below differs. The version before is in out/versions/s14_r1.
+- **The nail** is horn now (`HORN`), engraved with fine lines, with a pale moon; the finger is a third larger (`HBIG`), its dark side is hatched.
+- **He measures** (10.0-10.5): the Compass, open as wide as it goes, covers a third of the nail. It snaps shut. **He draws** (10.75-11.5): the point is planted (`PLANT`), the other leg walks round in six poses, and a strip of gold leaf on red bole comes out exactly under it (`ringmodel`, `swing`): a coin on that nail. No light, no blur: the ring is part of the giant's model, so it moves, blurs and hides with the finger. It is at the tip that touches the tower.
+- His fist is put on the Compass by bending the arm (`fit`); his feet stay where they are. Between the snap and the crouch: he ducks (11.62) and is in the air (11.75).
+- The floor of the tower is crooked in the close shot too (`ROT`), and has no numerals: `dial.py` makes `assets/cut/s14/tower_dial.png` (suns, stars, dots), the tuft of grass and the hole at the tower's foot.
+- Walls with Egyptian signs or rows of letters wear leaves and dancers (`atlas.atlas`; the shapes of the models are the same).
+- **2.5-5.0: the tower creaks, sinks over, he slides, holds on to the wall, climbs back and waves.** This is what the finger puts right later. Behind him one pale cloud.
+- People near the tower throw up their hands when it stands straight. Fewer copies of the same person.
+- The picture at the cut (12.5) was wrong for a frame because of a rounding error in `clock.old`: repaired.
+
 Files: `scene.py` (camera, staging, the two acting gods, eclipse, moon), `gods.py` (builds and poses the gods, blocks, roads, hanging towers, the sphere with the stair), `ink3d.py` (draws them as an inked plate), `sky.glsl`, `paper.py` (vellum strip, crowd, Fool and tower, birds), `close.py` (the shot on the tower top: the offered palm, its own hand model, the Fool's poses), `clock.py` (`tau(t)`: the wide shots are keyed in an older timing, this turns film seconds into it), `geo.py` (prints where fist, Compass points, open hand and fingertip are, without drawing), `atlas.py` and `clouds.py` (cut the ornament and the clouds from the scans, run them only to rebuild `assets/cut/s14`), `cpu.py` (staging sheet without the GPU: `python scenes/s14/cpu.py out.jpg 0,5,12.6 3`). `god.glsl` and `look.py` are the director's first look and are not used.
 
 ## Sources on screen (names as in research/sources, all public domain or CC0)
@@ -98,3 +108,12 @@ MOVED: -> 14.40, the satisfied blink
 MOVED: -> 14.60, the finger leaves, with the ring
 MOVED: -> 15.19, all colour begins to drain (until 17.36)
 MOVED: -> 15.98, the pale sphere rises
+NEW in round 1 (same clock, seconds of the film):
+2.55: the tower gives way a little: a creak, his bells
+3.25: it sinks over: a long creak, stone grinding; he slides (cloth, bells) until 3.55
+3.55: he holds on to the wall: a small bump, silence; 4.5 he climbs back and waves (bells)
+MOVED: 10.00 -> 10.00, the Compass is set on the nail to MEASURE (tick); opens 10.12, 10.25 (two ratchet clicks), trembles until 10.50. No arc of light any more
+MOVED: 10.88 -> 10.75, the point is planted (tock)
+MOVED: 10.88 -> 10.88, the gold line begins, six strokes: 10.88, 11.00, 11.12, 11.25, 11.38, 11.50 (scratch of metal on horn, rising)
+MOVED: 11.50 -> 11.50, the ring closes. It is gold leaf, not light: a clear small ping, no hum afterwards
+MOVED: 13.20 -> 13.20, the people cheer (until 14.6)

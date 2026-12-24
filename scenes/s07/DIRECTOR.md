@@ -29,3 +29,8 @@ The lap, the knees and the hands are right now. Still open: the robe and the tra
 
 FROM THE DIRECTOR, 05:46, after watching your newest final.
 Crimson with real folds, the hand that lets go, a fall one can follow: superb. Finished for me; protect it.
+
+FROM THE DIRECTOR, 06:00.
+The letting go: his eyes go gold in three poses, not one; the fingers open one after another (two in-between hands are enough); the open palm stays IN FRONT of the staff until it falls.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

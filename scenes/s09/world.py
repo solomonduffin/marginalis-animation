@@ -79,7 +79,7 @@ def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=
     else: ab=HA+r+math.pi-math.radians(open_ if open_ is not None else 37); D=0
     LB=math.hypot(2502,862)*s*.965
     if D>LB*1.02 and 'B' in part:
-        c,q=math.cos(ab),math.sin(ab); w=5.2*max(sc,1.); rod(S,(hx+c*LB*.80,hy+q*LB*.80),(hx+c*(D-LB*.1),hy+q*(D-LB*.1)),w,shadow)
+        c,q=math.cos(ab),math.sin(ab); w=5.2*max(sc,1.)*min(1.9,max(1.,.80/max(S.cam[3],.1))); rod(S,(hx+c*LB*.80,hy+q*LB*.80),(hx+c*(D-LB*.1),hy+q*(D-LB*.1)),w,shadow)
         S.sprite(S.c_B,pen[0],pen[1],scale=s,rot=math.degrees(ab-aB),anchor=(940/955,2448/2460),crop=(0,.78,1,1),**f)
     if 'B' in part: S.sprite(S.c_B,hx,hy,scale=s*(1. if D==0 or D>LB else D/LB),rot=math.degrees(ab-aB),anchor=(78/955,-52/2460),**f)
     if 'A' not in part: return hx,hy

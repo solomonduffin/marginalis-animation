@@ -173,3 +173,7 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **05:55** s16: Compass on the ring read as a letter A; now without bar, standing on the ring, one point to the eye. Final rendering. s04, s12, s18 finals watched: finished.
 
 **05:59** 05:59 all joins checked on the new finals: 16 seamless, 2 deliberate match cuts (4>5 ring, 13>14 sun). s16 Compass standing on the ring final; s15 black shadow repaired, final rendering; s19 re-rendered on the new page of s18. Next: complete film.
+
+**06:01** Picture lock moved from 06:30 to 06:45. New workflow peaks.js: one repair each for s04 s05 s07 s10 s11 s12 s13 s15 s17 (the moments the second critics named), then blind new against old.
+
+**06:02** Credits refreshed: 259 sources, all licences fit CC BY-NC-SA. s15 final 06:00 checked: black shadow gone.

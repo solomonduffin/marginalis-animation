@@ -40,3 +40,8 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:48, after watching your newest final.
 Right colours, right hands, a wonderful sequence of small miracles. Finished for me; protect it.
+
+FROM THE DIRECTOR, 06:00.
+The blue arm in the close-up must begin at the shoulder, not on the chest: move its root outwards and up under the edge of the jacket, and give it the same softer line as the body.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

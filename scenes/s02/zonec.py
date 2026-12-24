@@ -233,11 +233,19 @@ def actors(S,t):
 def front(S,t):
     if S.cam[0]>1700 and step(t)<DROP: snail(S,t)
     if step(t)>=GO+.25: S.sprite(P2+'wood_trunk.png',WX,WY,scale=WK,anchor=(0,1240/1290.),shadow=.40,shadow_blur=18,shadow_off=(-10,5))      # the first trunk stands before him; the others behind
+    if S.film>=9.5: seam(S)
 WX,WY,WK=4020,420,.78                             # the dark wood stands here, at the end of the meadow, from the moment the camera gets that far
 def wood(S,t):
     if S.film<9.5 or S.cam[0]<3000: return
     if (WX-S.cam[0])*S.cam[3]*1600/max(60.,1600-S.cam[2])>1000: return
     S.points([[WX+40,WY+4],[WX+330,WY+10]],[[520,64],[900,84]],[(.03,.05,.05,.50),(.02,.05,.05,.62)]); S.sprite(P2+'closing4.png',WX,WY,scale=WK,anchor=(0,1240/1290.),shadow=.45,shadow_blur=30,shadow_off=(-16,6))
+_SR=np.random.RandomState(31); SEAM=sorted((WY+_SR.uniform(26,62),WX+150+_SR.rand()*1050,int(_SR.randint(0,3)),_SR.uniform(.26,.44),_SR.rand()<.5,_SR.uniform(0,1)) for _ in range(120))
+def seam(S):
+    """the floor of the wood runs out into the lit grass: a soft shade over the edge, and tufts of every tone between the two"""
+    if (WX+100-S.cam[0])*S.cam[3]*1600/max(60.,1600-S.cam[2])>1000: return
+    S.points([[WX+520,WY+38],[WX+860,WY+44]],[[900,58],[900,72]],[(.03,.06,.03,.62),(.03,.06,.03,.62)])
+    for y,x,n,k,f,q in SEAM:
+        d=min(1.,max(0.,(y-WY-24)/40.)); a=.34+.40*d+.12*q; S.sprite(P2+f'tuft{n}.png',x,y,scale=k,flip=f,anchor=(.5,1),tint=(a*.92,a*1.02,a*.70))
 def closing(S,t):
     """the camera follows him in: it goes nearer to the wood (the same wood, in the same place) and past the first trees, until the old trunk of the hand-over fills the frame"""
     t=S.film                                      # the time in the film, not in the story

@@ -115,12 +115,15 @@ def main(only=None,check=False,patch=False):
         C=json.load(open('out/audio/gain.json')).get('ceil',.80) if os.path.exists('out/audio/gain.json') else .80
         i,j=max(0,int(A*SR)),min(int(B*SR),len(x)); y,_=limit(x[i:j]*10**(G/20),C)
         if patch:
-            with sf.SoundFile('out/audio/mix.wav','r+') as F:
-                if len(F)!=len(x): sys.exit('the film has changed length: run the full mix')
+            import shutil; tmp='out/audio/_mix_patch.wav'; shutil.copyfile('out/audio/mix.wav',tmp); ok=True
+            with sf.SoundFile(tmp,'r+') as F: ok=len(F)==len(x)
+            if not ok: os.remove(tmp); sys.exit('the film has changed length: run the full mix')
+            with sf.SoundFile(tmp,'r+') as F:
                 F.seek(i); old=F.read(j-i,dtype='float32'); c=int(.25*SR); e=int(1.2*SR); w=np.ones(j-i,np.float32)
                 if i: w[:e-c]=0; w[e-c:e]=np.linspace(0,1,c)
                 if j<len(x): w[len(w)-e+c:]=0; w[len(w)-e:len(w)-e+c]=np.linspace(1,0,c)
                 F.seek(i); F.write(old*(1-w[:,None])+y*w[:,None])
+            swap(tmp)
             print(f'{only} set into out/audio/mix.wav, {lufs(y):.1f} LUFS, true peak {truepeak(y):.2f}, failed {len(bad)}, {time.time()-t0:.1f} s',*bad,sep='\n  '); return
         sf.write(f'out/audio/{only}.wav',y,SR,subtype='PCM_24'); print(f'out/audio/{only}.wav (starts at {max(0,A):.2f} s of the film)',f'{lufs(y):.1f} LUFS, failed {len(bad)}',*bad,sep='\n  '); return
     G=-16.-lufs(x)
@@ -133,7 +136,7 @@ def main(only=None,check=False,patch=False):
         y,red=limit(x*10**(G/20),C); tp=truepeak(y); ap=aac_peak(y)
         if max(tp,ap)<=-1.52: break
         C*=10**((-1.65-max(tp,ap))/20)
-    y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); os.replace('out/audio/_mix.wav','out/audio/mix.wav'); json.dump(dict(dB=float(G),ceil=float(C)),open('out/audio/gain.json','w')); g=10**(G/20)
+    y=y.astype(np.float32); y[-7200:]*=np.linspace(1,0,7200,dtype=np.float32)[:,None]; sf.write('out/audio/_mix.wav',y,SR,subtype='PCM_24'); swap('out/audio/_mix.wav'); json.dump(dict(dB=float(G),ceil=float(C)),open('out/audio/gain.json','w')); g=10**(G/20)
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(lambda b:sf.write(f'out/audio/stems/{b}.flac',np.clip(bus[b]*g,-1,1),SR,subtype='PCM_24'),BUS))
     m=moment(y); act=lambda z:(lambda q:-99. if not len(q) else 10*np.log10(np.mean(10**(q/10))))((lambda q:q[q>-50])(moment(z)))
     L=[f"length {len(y)/SR:.3f} s (film {T:.3f})",f"loudness {lufs(y):.1f} LUFS, true peak {tp:.2f} dBTP (as AAC 256k: {ap:.2f}), loudest moment {m.max():.1f}, limiter at most {red.max():.1f} dB, gain {G:+.1f} dB",f"cues {len(J)}, failed {len(bad)}"]+['  FAILED '+q for q in bad]+[f'  SLATE? {i} t={c["t"]}: {slate(c)}' for _,c,i in J if slate(c)]
@@ -150,6 +153,12 @@ def main(only=None,check=False,patch=False):
         d=open('docs/SOUND.md',encoding='utf-8').read(); a_,b_='<!-- measured start -->','<!-- measured end -->'
         if a_ in d: t_='\n'.join(['Written by the last full mix; the long version is out/audio/report.txt.','','| | |','|---|---|',f'| Loudness of the whole film | {lufs(y):.1f} LUFS |',f'| True peak | {tp:.2f} dBTP, and {ap:.2f} dBTP after AAC encoding |',*[f'| {n}, while sounding | {act(bus[b]*g):.1f} LUFS |' for n,b in(('Music','music'),('Effects','fx'),('Beds','amb'))],f'| Cues | {len(J)}, none failed |',f"| Unplanned holes | {', '.join(hole) or 'none'} |"]); open('docs/SOUND.md','w',encoding='utf-8',newline='\n').write(d[:d.index(a_)+len(a_)]+'\n'+t_+'\n'+d[d.index(b_):])
     L.append(f'time: cues {t1-t0:.1f} s, spaces {t2-t1:.1f} s, all {time.time()-t0:.1f} s'); open('out/audio/report.txt','w',encoding='utf-8').write('\n'.join(L)); print('\n'.join(L))
+def swap(tmp,p='out/audio/mix.wav'):
+    """the finished file takes the place of the old one in one step: nobody ever reads half a mix. Waits up to two minutes while a player or the film build holds the old one"""
+    for k in range(120):
+        try: os.replace(tmp,p); return
+        except PermissionError: time.sleep(1)
+    sys.exit(f'{p} is in use; the new mix is {tmp}')
 def jumps(y,m,S,J):
     """short-term loudness (3 s): where does it move by more than 9 LU within a second, and is there a hit of the picture or a planned silence? And how loud is it on both sides of every cut?"""
     e=10**(np.asarray(m)/10); w=lambda a,b:(lambda q:-70. if not len(q) else max(-70.,10*np.log10(q.mean()+1e-9)))(e[max(0,int(round(a*10))):max(0,int(round(b*10)))]); T=len(y)/SR; st=np.array([w(t-3,t) for t in np.arange(0,T,.1)]); d=st[10:]-st[:-10]; K=[(s0+c.get('at',c['t']),sid,c['key']) for s0,c,sid in J if c.get('key')]; o=[]; i=0

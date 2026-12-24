@@ -32,3 +32,8 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:38, after watching your newest final.
 This is the hug the film needed: cheek to cheek, the hand on her back. Protect it. One thing: the LOWER hand (round the stick) is still the old oval fist; put handR_v4.png / handL_v4.png there (kit/hands.py), wrist at the blue cuff. Only that, and the last frame stays exactly as it is, because scene 18 begins on it.
+
+FROM THE DIRECTOR, 06:00.
+The hug: draw it as an embrace. The near arm goes round the Marotte with bent elbow, fingers visible on the far side of the staff; the lower hand is the new closed hand (kit.hands). No plank, no mitten. Last frame unchanged.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

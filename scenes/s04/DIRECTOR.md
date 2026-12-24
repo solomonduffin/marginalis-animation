@@ -24,3 +24,8 @@ This is the best version by far: the hands, the painted people, the star that co
 
 FROM THE DIRECTOR, 05:55, after watching your newest final.
 Finished for me in the version of 05:50; protect it. Only the ending if the critic's point there is still open: the ring over the painted people must be large and slow enough to be understood, before 06:20.
+
+FROM THE DIRECTOR, 06:00.
+The ending: hold the child's face large enough and with open eyes when the ring reaches it, one beat (three or four poses) longer, taking the time from the pause before it; the others look at the child, not ahead.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+

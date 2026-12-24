@@ -39,3 +39,9 @@ NEW HANDS. The blind critics call his oval fist with the wormy lines the weakest
 
 FROM THE DIRECTOR, 05:46, after watching your newest final.
 He commands and the house closes its eyes; his face falls. That is the scene. Finished for me; protect it.
+
+FROM THE DIRECTOR, 06:00.
+"Protect it" means: lose nothing of it. The ONE worst point of the newest critic you may still fix, if you can do it by 06:35. Your final must be in the render line by 06:37 (I moved the picture lock to 06:45); what is not in by then stays as it is. First and last frame, length and event times stay. A half-finished fix is worse than none: then leave the good final alone and say so.
+
+FROM THE DIRECTOR, 06:01: YOUR ONE REPAIR.
+The critic is right: he must bring the evening down HIMSELF. After his eyes turn gold (14.25) stay on the close framing until about 15.3: the open Compass comes up into clear sky beside his face, its two legs close round the sun (a small painted sun may stand there from 13.2 on), and he drags it down out of the picture, 4 to 6 poses, while the light on face and robe goes from day to orange to red. THEN cut wide, with the sun still sinking on the same line, the sky already orange, and end exactly on the last frame as it is now (it belongs to scene 12). This replaces the wide shot at 14.75 to 15.4.

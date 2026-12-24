@@ -61,8 +61,9 @@ def draw_old(S,t):
     d=S.d; I=d['I']; foc=camera(t).foc; ecl=sm(t,17.2,20.3)
     S.shader(SKY,dict(T=t,sr=200*foc/B/540,ecl=ecl,warm=float(ks(tau(t),[(1.,1.),(4.,0.)])),calm=0.,off=(0.,0.)))
     side=(lambda u:min(u,CUT0-1e-4)) if t<CUT0 else (lambda u:max(u,CUT1))                        # the shutter never looks across a cut
-    n=min(10,1+int(speed(world(S,side(t-SHUT/2)),world(S,side(t+SHUT/2)))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
-    for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*SHUT)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
+    sh_=SHUT*(.45 if t>16.4 else 1.)                                                  # when it leaves, the giant is nearly as sharp as the paper in front of it
+    n=min(10,1+int(speed(world(S,side(t-sh_/2)),world(S,side(t+sh_/2)))/2.2)); d['n']=n; I.nocast={id(x) for x in d['beam']}
+    for k in range(n): g=world(S,side(t+((k+.5)/n-.5)*sh_)); I.draw(g['cam'],g['W'],PAL,cpal=CPAL,acc=(k,n),**g['kw'])
     if ecl>0: moon(S,t,ecl)
     paper(S,t,None)
     old=1.-ecl; S.post.update(bloom=.30,paper=.30+.25*old,sat=1.-.05*old,contrast=1.-.03*old,lift=tuple(x*old for x in FADE['lift']),vig=.30,grain=.018,sharpen=.10)
