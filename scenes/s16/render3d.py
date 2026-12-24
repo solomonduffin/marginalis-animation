@@ -89,7 +89,9 @@ def setup(t):
     for n,(o,_,_) in O.items(): o.hide_render=True
     C,r,u,f,F=tl.cam(t); co.matrix_world=mathutils.Matrix(((r[0],u[0],-f[0],C[0]),(r[1],u[1],-f[1],C[1]),(r[2],u[2],-f[2],C[2]),(0,0,0,1))); c.lens=F*36/1920
     g=tl.ramp(t,16.9,19.4); lp=np.array([-9.,-2.6,2.2])*(1-g)+np.array([-14.5,-3.6,7.0])*g; R0=tl.root(t); aim(KEY,lp+R0*.8,R0*.8+[0,0,-.6*g]); KEY.data.energy=900*(1-g)+4300*g; KEY.data.size=1.9*(1-g)+2.8*g; BNC.data.energy=9*(1-g)+26*g
-    if t<16.95: put('main',tl.main(t,O['main'][1],O['main'][2])); 
+    if t<16.95:
+        P=tl.main(t,O['main'][1],O['main'][2]); put('main',P); q=tl.project(P.reshape(-1,3),t)[0]; a0,b0=q.min(0)-14; a1,b1=q.max(0)+14; s.render.use_border=True; s.render.use_crop_to_border=False; k=lambda x:min(1.,max(0.,float(x)))
+        s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=k(.5+a0/1920),k(.5+a1/1920),k(.5-b1/1080),k(.5-b0/1080)
     else:
         for sp in SP:
             P=tl.part(sp,t)

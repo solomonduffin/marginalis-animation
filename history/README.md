@@ -352,6 +352,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s10/2037_s10_3.00.jpg)
 
+**20:40  s11.** First light on the besieged town: rabbits, a hunter, and far too much grass
+
+![](s11/2040_s11_2.80.jpg)
+
 **20:43  s13.** The far rings now light up one after another in shadowed gold; before, they faded in as grey ghosts
 
 ![](s13/2043_s13_6.50.jpg)
@@ -558,6 +562,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s04/2106_f_18.5.jpg)
 
+**21:07  s11.** Grass cut back, windows open: the rabbits take the hunter home and the whole town watches
+
+![](s11/2107_s11_3.20.jpg)
+
+**21:07  s11.** The red sun rolls up and every window opens to look at it
+
+![](s11/2107_s11_15.60.jpg)
+
 **21:08  s07.** First preview of the tower climb: up through the building site to the throne, and the Marotte falls.
 
 ![](s07/2108_ws07.jpg)
@@ -585,3 +597,27 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:11  s06.** s06: preview version 2
 
 [watch the clip](s06/2111_preview.mp4)
+
+**21:11  s10.** s10: torn edge made crisp, the Marotte hops against the current
+
+![](s10/2111_s10_12.40.jpg)
+
+**21:13  s06.** Order, second preview: forty canvases, one Fool, one hat, one smile
+
+![](s06/2113_h1.jpg)
+
+**21:13  s06.** Order: the crooked house is flat now, and somebody lives in it
+
+![](s06/2113_h2.jpg)
+
+**21:13  s06.** Order: the last crooked flower is put straight
+
+![](s06/2113_h3.jpg)
+
+**21:13  s05.** s05: final version 2
+
+[watch the clip](s05/2113_final.mp4)
+
+**21:13  s04.** Designing one pose: the Fool lifted by the power. Left: the first version, a cross. Far right: the chosen dancer.
+
+![](s04/2113_t_pose_0.50.jpg)

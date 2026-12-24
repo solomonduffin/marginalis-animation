@@ -249,7 +249,7 @@ def border(S,t):
             for i in range(7): a,c,d,e=rnd('l',j,i),rnd('m',j,i),rnd('n',j,i),rnd('o',j,i); rows.append((S.ivy[int(e*len(S.ivy))%len(S.ivy)],q[0]+40+(a-.35)*420*u,q[1]-40-(260+260*c)*u+900*u*u,d*360+u*500*(a-.5),44+34*e))
     if rows: leaves(S,rows,glint=.8)
     if t>=14.9: giant(S,t,p,L)
-    q=prog(t,16.4,17.5); S.post.update(vig=.40*(1-q)+.35*q,vcol=(.24,.20,.40) if t<17.5 else (.42,.30,.22),bloom=.42+.13*q,paper=.28+.27*q,sat=1.06-.06*q)
+    q=prog(t,16.4,17.5); S.post.update(vig=.40*(1-q),vcol=(.24,.20,.40),bloom=.42,paper=.28+.17*q,sat=1.06-.01*q,contrast=1.+.02*q)
 HF=1540*3600/1574.    # the snail's height at which its shell is exactly shell_fill(3600)
 def giant(S,t,p,L):
     """slides past the lens, then the lens falls into the spiral; poses stay stepped, the light fades to neutral"""

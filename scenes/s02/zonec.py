@@ -107,7 +107,7 @@ def fool(S,t):
         pose=dict(root=([-7,3,0][min(v,2)],0,0),torso=[-9,5,-2][min(v,2)]+1.*sin(p*2.4),armR=6,foreR=-14,armL=46,foreL=-34,tasA=-20,head=[10,-8,-2][min(v,2)]); hv=[10,-8,-2][min(v,2)]; T=[62,70,74][min(v,2)]; arm=None
         if back: hv=9+1.2*sin(p*2.1); pose['torso']+=5
         if w>=0:
-            arm='salute' if w<5 else None; e=min(w,5); pose.update(armL=[62,92,95,96,58,24][e],torso=[4,8,15,16,6,2][e]); pose['foreLs']=([-70,-118,-116,-117,-40,0][e]-pose['torso']-pose['armL']); hv=[6,12,24,25,12,8][e]; pose['crest']=[0,8,26,20,0,-6][e]
+            arm='salute' if w<5 else None; e=min(w,5); pose.update(armL=[62,102,106,107,58,24][e],torso=[4,7,12,13,6,2][e]); pose['foreLs']=([-66,-106,-103,-104,-40,0][e]-pose['torso']-pose['armL']); hv=[6,10,18,19,12,8][e]; pose['crest']=[0,8,26,20,0,-6][e]
         dry=p>=DRY; pose['head']=(hv,0,0)+(LOOK if back else (1,1)); pose['m_head']=(-62 if not dry else -40,0,0)+(LOOK if not dry else (1,1))
         fd(S,t,HX,pose,'sit',T=T,grip=0,arm=arm,slv=-58,Y=Y+7,face=('blink' if v in(0,2) else 'worry' if v==1 else pick(p,[(0,'stare'),(SEAT+.75,'blink'),(SEAT+.875,'curious'),(TIP,'happy'),(TIP+.25,'happy'),(TIP+.625,'happy')])),swap={'eyes':'left'} if SEAT+.875<=p<TIP+.125 else None,mface=pick(p,[(0,'shock'),(SEAT+.5,'calm'),(DRY,'smug')])); return
     n=int(round((p-UP)*8))
@@ -118,12 +118,12 @@ def fool(S,t):
     x=HX+22+(p-UP-.5)*330; ground(S,x,Y,150,18); pose=add(walk(p,1.3,.9),dict(head=-3)); fd(S,t,x,pose,'stand',T=8,face='happy',mface='smug')
 def stage(S,t):
     if S.cam[0]>1500: fool_behind(S,t); house(S,t)
-_TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(74))
+_TF=np.random.RandomState(14); TUFT=sorted((248+158*_TF.rand()**.8,3400+_TF.rand()*1150,int(_TF.randint(0,3)),_TF.uniform(.75,1.2),_TF.rand()<.5) for _ in range(58))
 def tufts(S,front=False):
     """sharp little marks of grass over the stretch of meadow that the close look enlarges; two of them stand in front of the seated Fool and bed him in"""
     if S.cam[0]<2700: return
     for y,x,n,k,f in TUFT:
-        if abs(x-S.cam[0])<960 and y>valley.meadow_y(x)+14: S.sprite(P2+f'tuft{n}.png',x,y,scale=k*(.12+.16*(y-240)/160),flip=f,anchor=(.5,1),tint=(1.02,1.04,.74),opacity=.9)
+        if abs(x-S.cam[0])<960 and y>valley.meadow_y(x)+14: S.sprite(P2+f'tuft{n}.png',x,y,scale=k*(.10+.13*(y-240)/160),flip=f,anchor=(.5,1),tint=(1.02,1.04,.74),opacity=.62)
 def actors(S,t):
     if S.cam[0]<1700: return
     tufts(S); p=step(t); through=11.375<=p<=11.625

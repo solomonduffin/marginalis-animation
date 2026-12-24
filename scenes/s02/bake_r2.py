@@ -14,7 +14,7 @@ def closing():
     H=1290; a=src(P+'closing.png'); a=cv2.resize(pre(a),None,fx=.86,fy=.86,interpolation=cv2.INTER_AREA); F=np.zeros((H,LEAD+a.shape[1],4),np.float32)
     G=np.zeros((H,LEAD+260,4),np.float32); T=[('t_two',690,1.60,1,.62),('t_main',590,.66,0,.7),('t_left',470,1.28,0,.80),('t_ivy',395,.80,1,.9),('t_r',240,1.62,0,1.),('t_two',820,1.6,0,.42)]
     for n,x,k,f,m in T: b=src(W3+n+'.png'); y=H-b.shape[0]*k+30; put(G,b,x,min(0,y),k,f,(m*1.02,m*.98,m*.72)); (put(G,b,x,-b.shape[0]*k+min(0,y)+60,k,f,(m*1.02,m*.98,m*.72)) if y>0 else None)
-    L=src(W3+'f_big.png'); put(G,L,-10,-520,.62,True,(1.1,1.1,.62)); L=L[330:]; put(G,L,250,-700,.70,False,(.8,.85,.55)); put(G,L,30,840,.36,True,(1.1,1.1,.6))
+    L=src(W3+'f_big.png'); put(G,L,-10,-520,.62,True,(1.1,1.1,.62)); L=L[330:]; put(G,L,250,-700,.70,False,(.8,.85,.55))
     e=ramp(LEAD+260,LEAD-90,LEAD+88)[None,:,None]; e=e*e*(3-2*e); F[:,:LEAD+260]=G; b=a[:H].copy(); b[:,:260]*=e[:,LEAD:]; F[:,LEAD:]=b+F[:,LEAD:]*(1-b[...,3:]/255); out(P+'closing2.png',F)
 def clod(F,x,y,q,sq=.62,dark=1.):
     """one lump of earth: ink edge, brown body, a lit cap from the upper left"""
@@ -48,6 +48,7 @@ def blades(n,w,h,seed,name,cols=((62,84,30),(92,116,40),(128,146,58),(168,176,84
     for i in range(n):
         u=i/n; x=q.uniform(.1,.9)*w; L=h*q.uniform(.35,1.)*(1-1.1*abs(x/w-.5)**1.5); b=q.normal(0,.30)+(x/w-.5)*.55; t=np.linspace(0,1,9); X=x+b*L*t**1.7; Y=h+8-L*t*(1-.10*abs(b)*t); wd=q.uniform(.9,2.1)*(1-t)**.8+.35; c=np.array(cols[min(3,int(u*3.4*q.uniform(.5,1.3)))],float)*q.uniform(.75,1.12)
         pl=np.concatenate([np.stack([X-wd,Y],1),np.stack([X+wd,Y],1)[::-1]]); cv2.fillPoly(F,[np.int32(pl*16)],(*c,255.),cv2.LINE_AA,4)
+    al=F[...,3]/255; X=np.arange(w)[None]; edge=h+2-9*np.abs(np.sin(X*.21+seed))-7*np.abs(np.sin(X*.083))-16*np.abs(X/w-.5)*2; F[...,3]=al*np.clip((edge-np.arange(h+16)[:,None])/(h*.34),0,1)*255
     save(P+name,F)
 def plough():
     """less paper, more wood: the cream border goes from ten pixels to three, the wheel becomes round"""

@@ -217,3 +217,6 @@
 {"at": "21:11:24", "label": "t01_trytest preview", "wait": 4.4, "run": 2.2, "setup": 1.7}
 {"at": "21:11:41", "label": "s06 preview", "wait": 533.4, "run": 16.3, "setup": 0.9}
 {"at": "21:11:48", "label": "s10 frames", "wait": 458.1, "run": 4.8, "setup": 2.1}
+{"at": "21:13:24", "label": "s05 final", "wait": 515.1, "run": 96.3, "setup": 1.1}
+{"at": "21:13:28", "label": "s02_r4 frames", "wait": 76.2, "run": 4.5, "setup": 3.0}
+{"at": "21:13:30", "label": "t_pose frames", "wait": 66.8, "run": 1.5, "setup": 0.5}

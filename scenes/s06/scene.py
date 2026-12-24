@@ -21,7 +21,7 @@ def gold(S,a,b,wa,wb,z=VZ,glow=1.5,**k):
     """a ruled gold line from a to b, wa and wb thick"""
     a,b=np.array(a,float),np.array(b,float); d=b-a; L=np.hypot(*d)
     if L<1: return
-    n=np.array([-d[1],d[0]])/L; S.mesh(C+'gold.png',[[a-n*wa/2,b-n*wb/2],[a+n*wa/2,b+n*wb/2]],uv=[[[0,0],[min(1,L/900),0]],[[0,1],[min(1,L/900),1]]],z=z,tint=(glow,glow,glow*.9),**k)
+    n=np.array([-d[1],d[0]])/L; S.mesh(C+'gold.png',[[a-n*wa/2,b-n*wb/2],[a+n*wa/2,b+n*wb/2]],uv=[[[0,0],[min(1,L/900),0]],[[0,1],[min(1,L/900),1]]],z=z,tint=(glow*1.04,glow*.84,glow*.62),**k)
 def hop(u,H=60):
     """u: seconds from the landing. Returns (travel 0..1, lift, squash)"""
     i=int(math.floor(u*8+1e-4))
@@ -213,7 +213,7 @@ def flatdrop(p,front):
 def wide(S,t):
     p=step(t); cx=keys(t,[(.5,-560),(1.25,-60),(1.6,0),(11.25,0)]); zm=1+.0035*max(0,t-1.6); i8=int(round(p*8)); up=0 if i8>=10 else RISE.get(i8,2000); V=S.V
     med=t>=CUTM; cy=0.
-    if med: u=(t-CUTM)/(CUT1-CUTM); cx,cy,zm=lerp(724,690,smooth(u*1.4-.2)),lerp(318,468,smooth(u*1.5-.25)),lerp(2.02,2.62,smooth(u*1.4-.2))      # closer: only the crooked house
+    if med: u=(t-CUTM)/(CUT1-CUTM); cx,cy,zm=lerp(724,690,smooth(u*1.4-.2)),lerp(318,468,smooth(u*1.5-.25)),lerp(2.02,2.62,smooth(u*1.4-.2)); cy+=(-9 if p==10.625 else 4 if p==10.75 else 0)      # closer: only the crooked house
     cam=lambda z=0,d=0:S.camera(x=cx,y=cy-d*(1600+z)/1600,zoom=zm); cam()
     S.sprite(V['sky'],-1090,-560,scale=.80,anchor=(0,0),z=9000); S.sprite(V['far'],-1185,-372,scale=.74,anchor=(0,0),z=5200,flat=.05,flatcol=valley.HAZE)
     if t<1.7: S.sprite(V['far'],-1183,-372,scale=.74,anchor=(0,0),z=5200,flip=True,flat=.05,flatcol=valley.HAZE)
@@ -375,7 +375,7 @@ def close(S,t):
         u=ease_io((t-18.125)/1.35,2.2); d=ease_io((t-18.4)/.9,2); y0=stem(LEN,0.)[0][11][1]-10; ya,yb=lerp(y0,600,d),lerp(y0,-600,u); q=smooth((t-19.1)/.75); gold(S,(0,ya),(0,yb),9,9,z=0,glow=1.5,opacity=1-q)
         if ya-yb>2: S.sprite(S.goldline,0,(ya+yb)/2,w=63,sy=(ya-yb)/(8*63/64),anchor=(.5,.5),opacity=.55+.45*q,emit=.8*q,blend='add')      # the line as scene 7 begins with it
 def draw(S,t):
-    k=smooth((t-2)/9); S.post.update(paper=.30,vig=.30,sat=1.05,contrast=1.03,gain=(1+.035*k,1.,1-.10*k))
+    k=smooth((t-2)/9); S.post.update(paper=.28,vig=.26,sat=1.07,contrast=1.05,expo=1.05,gain=(1+.035*k,1.,1-.10*k))
     if t<CUT1: wide(S,t)
-    elif t<CUT2: S.post.update(gain=(1.045,1.,.88),vig=.34); parade(S,t)
-    else: S.post.update(gain=(1.04,.98,.90),vig=.62*(1-smooth((t-18.4)/1.3))+.05,paper=.30*(1-.8*smooth((t-18.4)/1.3))); close(S,t)
+    elif t<CUT2: S.post.update(gain=(1.045,1.,.90),vig=.28,expo=1.07); parade(S,t)
+    else: S.post.update(gain=(1.04,.98,.90),expo=1.05,vig=.50*(1-smooth((t-18.4)/1.3))+.05,paper=.30*(1-.8*smooth((t-18.4)/1.3))); close(S,t)

@@ -65,3 +65,5 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 **21:08** Watched first previews of 05 06 07 08 10 12: every story reads without words. Notes to builders in scenes/sNN/DIRECTOR.md. New rules: no crucifix pose for the Fool, no legible letters anywhere (scene 10 had Latin on a ribbon). GPU found held at 55 W of 125 W by the laptop's own heat limit: system setting, left alone.
 
 **21:11** Renderer: encoding now runs beside the drawing and finishes after the GPU is freed. Frames identical, only about 5 percent faster: finals are really limited by drawing, not encoding. It also prints the director's notes to each builder. Failed encode tested: exits and frees the queue.
+
+**21:13** Designed the shared pose FLOAT for the Fool (end of 04, start of 05). It replaces the arms-out pose that read as a cross.

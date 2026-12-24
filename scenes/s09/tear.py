@@ -17,7 +17,7 @@ float angj(int j,float r){ float o=offj(j,r)/max(r,70.); float s=asin(clamp((238
 float opening(vec2 p){                       // signed distance in page units, negative = nothing there any more
  float r=length(p); float f=atan(-p.x,p.y); if(f<0.) f+=6.2831853; float d=1e3; int sec=7; float e[8];
  for(int j=0;j<8;j++){ float ac=angj(j,r); e[j]=(f-ac)*r; if(f>ac) sec=j; }
- for(int j=0;j<8;j++){ if(Lj[j]>0.){ float w=wj[j]*sqrt(clamp(1.-r/Lj[j],0.,1.)); d=min(d,r<Lj[j]?abs(e[j])-w:length(vec2(e[j],r-Lj[j]))); }
+ for(int j=0;j<8;j++){ if(Lj[j]>0.){ float w=wj[j]*sqrt(clamp(1.-r/Lj[j],0.,1.))*(.80+.42*sin(r*.017+pj[j]*3.1)+.22*sin(r*.043+pj[j]*5.)); d=min(d,r<Lj[j]?abs(e[j])-w:length(vec2(e[j],r-Lj[j]))); }
   if(gj[j]>0.){ float ex=abs(f-aj[j])*r; float w=wr*sqrt(clamp(1.-ex/gj[j],0.,1.)); float q=r-1000.-6.*sin(f*31.)-3.*sin(f*83.+1.); d=min(d,ex<gj[j]?abs(q)-w:length(vec2(q,ex-gj[j]))); }
   int o=-1; if(sec==j) o=(j+7)%8; else if(sec==(j+7)%8) o=j; if(o>=0) d=min(d,length(max(vec2(abs(e[j]),r-Rh[o]),0.))); }
  d=min(d,r-Rh[sec]); if(r0>0.) d=min(d,r-r0*(1.+.25*sin(f*3.+1.)+.12*sin(f*7.)));
@@ -37,13 +37,13 @@ vec3 lit(vec3 col,vec3 n,vec3 W,float trans,float shadowv){        // n faces th
 '''.replace('%VK%',str(VK))
 FSH='''#version 430
 '''+LIB+OPEN+LIGHT+'''
-in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float buck;
+in vec2 p; in vec3 N; in vec3 W; in vec2 E; out vec4 o; uniform float buck; uniform float lip,glo;
 float rdg(float v){ return 1.-abs(2.*v-1.)*2.2; }
 float crease(vec2 q){ float r=max(length(q),1.); vec2 w=q+38.*vec2(vnoise(q*.011),vnoise(q*.011+7.)); return 44.*rdg(vnoise(w/r*4.6+w*.0015+4.))+20.*rdg(vnoise(w*.0052+9.))+6.*rdg(vnoise(w*.0125+2.)); }     // creases that run into the hole, and small crumples
 void main(){ vec4 c=pagetex(p); if(c.a<.02) discard; vec3 col=c.rgb/max(c.a,1e-3); float d=1e3; float glow=0.;
  { d=opening(p)-1.; float n=fbm(p*.05); float m=vnoise(p*.36); float raw=d; d+=(n-.5)*(15.+8.*smoothstep(200.,900.,length(p)))+(m-.5)*5.; float h=vnoise(vec2(atan(p.x,p.y)*420.,3.7))*7.*step(.0,raw); 
    if(d<0.&&raw<200.) discard; float band=smoothstep(25.+16.*m,7.,d); vec3 rawc=vellum(p*2.3+vec2(300,40))*(.86+.35*vnoise(p*vec2(.5,.11)*2.)); col=mix(col,rawc*1.06,band*step(raw,60.)); glow=.30*exp(-max(d,0.)/7.)*step(raw,200.)+.22*exp(-max(d,0.)/60.)*step(raw,300.); col*=1.-.38*smoothstep(34.,14.,d)*smoothstep(8.,17.,d)*step(raw,60.); }
- vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; float r=length(p); vec3 n=normalize(N); if(buck>.01){ float a=buck*smoothstep(R0_-20.,R0_+160.,r); float h0=crease(p); vec2 g=vec2(crease(p+vec2(7.,0.))-h0,crease(p+vec2(0.,7.))-h0)/7.; n=normalize(n+vec3(-g*a*.95,0.)); } vec3 x=lit(col,n,W,.0,sh); float an=atan(-p.x,p.y); x+=iris(an,r)*rift*glow*(.55+.6*col)*1.25;
+ vec2 su=gl_FragCoord.xy/RR; float sh=1.-.72*texture(shadow,su).r; float r=length(p); vec3 n=normalize(N); if(buck>.01){ float a=buck*smoothstep(R0_-20.,R0_+160.,r); float h0=crease(p); vec2 g=vec2(crease(p+vec2(7.,0.))-h0,crease(p+vec2(0.,7.))-h0)/7.; n=normalize(n+vec3(-g*a*.95,0.)); } vec2 gd=vec2(0.); float raw0=opening(p); if(raw0<110.&&lip>.01){ gd=vec2(opening(p+vec2(5.,0.))-raw0,opening(p+vec2(0.,5.))-raw0)/5.; float q=max(raw0,0.); n=normalize(n+vec3(gd*lip*(1.5*exp(-q/24.)+.35*exp(-q/70.)),0.)); col*=1.-.42*lip*exp(-pow((q-46.)/26.,2.))*smoothstep(-.2,.9,dot(gd,normalize(vec2(.55,.83)))); } vec3 x=lit(col,n,W,.0,sh); float an=atan(-p.x,p.y); x+=iris(an,r)*rift*glow*(.55+.6*col)*1.25*glo;
  float fo=exp(-max(r-R0_,0.)/420.); x+=iris(an,r)*rift*col*fo*.42*sh; o=vec4(x*c.a,c.a); }'''.replace('R0_','1000.')
 FPE='''#version 430
 '''+LIB+LIGHT+'''
@@ -105,7 +105,7 @@ class Tear:
     # ---- one frame
     def draw(s,S,page,cam,st):
         """page: a kept group painted with camera (0,80,0,VK). cam=(cx,cy,zoom,(shake)). st: dict of the tear's state (see scene.py)"""
-        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(buck=float(st['buck']),aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
+        c=S._gl; t=S.T; prev=S._cur; H=st['H']; Lj=st['L']; U=dict(buck=float(st['buck']),lip=float(st['lip']),glo=float(st['glo']),aj=[float(v) for v in AJ],pj=[float(v) for v in PH],Lj=[float(v) for v in Lj],wj=[float(v) for v in st['w']],Rh=[float(v) for v in H]+[0.],gj=[float(v) for v in st['g']],r0=float(st.get('r0',0)),wr=float(st.get('wr',5)),T=t,amb=float(st['amb']),rift=float(st['rift']),RR=(S.RW,S.RH))
         U['Rh']=[float(h) if h>30 else 0. for h in U['Rh']]
         with S.group(keep=True) as L:
             S.shader(SKY,dict(cc=((C[0]-cam[0])+cam[3][0]/cam[2],(C[1]-cam[1])+cam[3][1]/cam[2]),zm=cam[2],flood=float(st.get('flood',0)),pow_=float(st.get('pow',1)),grow=float(st.get('grow',0))),res=.5)

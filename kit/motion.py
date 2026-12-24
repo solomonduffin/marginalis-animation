@@ -79,3 +79,5 @@ def dangle(t,amp=1.,rate=1.1,seed=0):
     T=math.floor(t*8+1e-6)/8; o={}
     for i,(k,a) in enumerate((('tasA',16),('tasB',16),('tasC',13),('tasD',13),('tasL',12),('tasR',12),('earL',5),('earR',7),('crest',6),('m_thread',14),('m_crest',5),('thread',14))): o[k]=amp*a*math.sin(2*math.pi*rate*(T-.125)+i*1.7+seed*2.3)
     return o
+# The Fool lifted by the power (end of s04, start of s05): a dancer in a circle, never a cross. Add small sways and dangle() on top.
+FLOAT=dict(torso=-7,head=10,armL=138,foreL=-22,armR=-104,foreR=-20,legL=34,shinL=-18,legR=-26,shinR=20,h_compass=50,crest=-16)

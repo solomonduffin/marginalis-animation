@@ -122,7 +122,7 @@ def peek(S,t,p,li,tx,ty):
 # ------------------------------------------------ shot 3: the page tears
 def tear_state(t):
     j=np.arange(Te.NJ); st0=TT+np.array([.55,.40,.18,.0,.05,.25,.45,.62]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,2.),(a+.5,15.),(a+1.6,44.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+2.3),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.5)) for a in sH])
-    return dict(L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+.7,TT+3.8)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=4+8*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,21.7,22.75)),pow=1.05-.05*prog(t,TT,TT+3)+.5*smooth(prog(t,21.4,22.6)),grow=smooth(prog(t,19.5,22.3)))
+    return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+.7,TT+3.8)),amb=.86-.56*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.48*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=4+8*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,21.7,22.75)),pow=1.05-.05*prog(t,TT,TT+3)+.5*smooth(prog(t,21.4,22.6)),grow=smooth(prog(t,19.5,22.3)))
 def shot3(S,t):
     st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
     if not hasattr(S,'loose'):
@@ -139,15 +139,15 @@ def shot3(S,t):
         S.layer(g,mask=m['tex']); frame(S,0,0,1.,0,1.,.5)
         Wd.tower(S,12.7,0,1.,'front')
         Wd.ring(S,np.array(C),1000.,0,360,6.2,1.2,1.)
-    sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); z=keys(t,[(TT,.52),(TT+.9,WIDE,ease_out),(TT+4.4,.60),(22.9,1.5,ease_in)]); cy=keys(t,[(TT,80),(TT+4.4,60),(22.9,40)]); cam=(0.,cy,z,shake)
+    sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); z=keys(t,[(TT,.52),(TT+.9,WIDE,ease_out),(TT+3.7,.575),(22.9,1.75,ease_in)]); cy=keys(t,[(TT,80),(TT+4.4,60),(22.9,40)]); cam=(0.,cy,z,shake)
     S.camera(0,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
     S.tear.draw(S,pg,cam,st); 
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.66*k; S.camera(0,cy,0,z); S.shake=shake; Wd.tower(S,12.7,0,d,'back',0.,shaft=False)
     S.loose.fly(S,t,fl,u,dark=.42*k)
     hl=st['r0']; S.points([[C[0],C[1]]],[[hl*3.4,hl*1.3]],(1.0,.85,1.3,1.),blend='add') if a>0 else None
-    q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.75+.42*k; Wd.contact(S,-150,112,190,30,.6); d2=1-.42*k
-    with S.group(keep=True) as g: Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d2*.95,d2*.84,d2*.98),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)]))
+    q=keys(p,[(TT,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.12,dict(torso=-26,head=-16,armL=30,armR=-30)),(TT+.3,dict(torso=26,head=18,armL=140,foreL=24,armR=-125,foreR=-40,crest=-30),ease_out),(TT+.8,dict(torso=20,head=13,armL=118,foreL=34,armR=-112,foreR=-46,crest=-26))]); w=.75+.42*k; up=smooth(prog(p,20.9,22.3)); Wd.contact(S,-150,112,190*(1+.3*up),30,.6*(1-.7*up)); d2=1-.42*k
+    with S.group(keep=True) as g: Wd.fool(S,t,keys(p,[(TT+.12,-112),(TT+.35,-160,ease_out)]),114+3*math.sin(p*17)*k-58*up,372,pose=add(q,dict(armL=9*math.sin(p*15),armR=9*math.sin(p*13+1),torso=3*math.sin(p*11))),face='shock',swap=dict(eyes='goldwide'),wind=w,dim=(d2*.95,d2*.84,d2*.98),eyes=.3,rot=keys(p,[(TT+.12,4),(TT+.35,-9)])-9*up)
     S.layer(g)
     if k>.02:                                          # the light of the rift falls on him, from the point outwards
         with S.group(keep=True) as h: S.points([[C[0]-20,C[1]-30]],[[330,330]],(.95*k,.42*k,1.15*k,1.),blend='add'); S.points([[C[0]+10,C[1]-190]],[[260,300]],(.12*k,.62*k,.95*k,1.),blend='add')
