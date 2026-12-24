@@ -1,3 +1,3 @@
-From the director, 21:20, after watching the preview. Superb: the hand, the watching painted figures, the falling Marotte, the spiral eyes. One change:
+From the director, 21:13, after watching the preview. Superb: the hand, the watching painted figures, the falling Marotte, the spiral eyes. One change:
 1. From 10 s to the end the lifted Fool has both arms straight out and legs together: it reads as a crucifixion. Use the shared pose `FLOAT` from kit.motion (it comes with `from kit import *`), plus your small sways and dangle(). Picture: out/frames/t_pose_0.50.png, far right. Go into it on the snap when the circle closes. In the close-up (13.5 to 17 s) raise the arms the same way so the hands frame the head and leave the picture upwards.
    THE LAST FRAME must be FLOAT with no sway (sway fades to 0 over the last half second): s05 starts on exactly that pose. Export out/handover/s04_last.png again.

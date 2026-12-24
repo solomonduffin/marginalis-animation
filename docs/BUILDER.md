@@ -41,3 +41,12 @@ Many builders work at once on one laptop. The GPU has a queue that render.py and
     .venv/Scripts/python.exe -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake.py
 
 Short look-ups, crops and contact sheets do not need it. Put `import cv2; cv2.setNumThreads(4)` near the top of heavy scripts. Bake once, save the result, and never recompute what has not changed.
+
+## Lessons from the gauntlet (what blind critics name most; check your scene for each)
+1. **Soft beside sharp.** A blurred or stretched background under needle-sharp cut-outs is the first thing they see. Never enlarge a scan past 1.6x. If a plate is softer than the figures, use a better scan, make the plate smaller, or give everything one shared paper grain and brush texture so the eye reads one surface.
+2. **Thick pale rims cut in straight facets.** The cut-paper edge should be thin (2 to 3 px at 1080p), follow the curve of the drawing, be the colour of old vellum in that light, never white, and be darker on the shadow side.
+3. **Figures that sit on the picture instead of in it.** Contact shadow under every foot, a few blades of grass or earth in front, the plough cuts into the soil, the hoof presses it. One light direction, one colour of shadow.
+4. **Different scales of brush mark.** Neighbours should have marks of similar size. Do not put a huge enlargement next to a small one.
+5. **A gesture that hides its own point.** The hand or face that tells the joke must be large and in the clear, against a plain background, held at least 4 poses.
+6. **A jump with no pose in between.** From lying to sitting needs one pose that shows how.
+7. **Cause must touch effect.** If the dog trips the workman, we must see the contact for one held pose.

@@ -283,7 +283,7 @@ def draw(S,t):
     x,cy,z=camera(t); S.camera(x,cy,0,z); v=vel(t) if t>T0 else 0.; up=clamp(-cy/5200)
     def back():
         far(S,t,cy); clouds(S,t); birds(S,t)
-        if t<1.9: S.draw2d(lambda c:c.clear(skia.Color(8,9,16)),key='dark',screen=True,opacity=keys(t,[(0,1.),(.10,.995),(.55,.88),(1.8,0)]))
+        if t<1.9: S.draw2d(lambda c:c.clear(skia.Color(1,1,3)),key='dark',screen=True,opacity=keys(t,[(0,1.),(.10,.995),(.55,.88),(1.8,0)]))
     if v<120:
         back(); world(S,t,cy); near(S,t); (veil(S,t,cy) if 8.5<t<13 or t>T0 else None)
     else:
