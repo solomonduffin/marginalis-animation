@@ -1914,3 +1914,8 @@
 {"at": "21:06:27", "label": "s25 final", "wait": 1269.2, "run": 204.2, "setup": 1.6}
 {"at": "21:06:28", "label": "acting s15 frames", "wait": 46.2, "run": 1.7}
 {"at": "21:08:00", "label": "s10 final", "wait": 1313.9, "run": 92.0, "setup": 3.0}
+{"at": "21:08:27", "label": "s14 final", "wait": 1356.3, "run": 26.2, "setup": 8.7}
+{"at": "21:09:17", "label": "s19 final", "wait": 1215.0, "run": 50.4, "setup": 10.6}
+{"at": "21:09:21", "label": "acting s10 frames", "wait": 26.7, "run": 3.6}
+{"at": "21:10:51", "label": "s18 final", "wait": 1095.8, "run": 89.9, "setup": 7.6}
+{"at": "21:11:00", "label": "acting s14 frames", "wait": 83.8, "run": 8.6}

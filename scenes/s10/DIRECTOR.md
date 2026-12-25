@@ -38,3 +38,5 @@ Longest length 33 s.
 5. Hands really on his head in the close view (fingers in the hair or on the crown's rim). The Compass does not change hands between 10.75 and 12.9 s.
 
 **Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM, in addition to 20:17.** Five beings instead of six was right (two more viewers ask for it). And: the hell mouth opens again 18 s later in s25 and is better there. So here the green devil who peels off the border goes OUT (nobody reads it; the border stays whole, no continuity trouble); mouth opens - the devil with the hook comes, he ducks - then at once the big horned head, 0.75 s shorter than now. Longest length 31.5 s.
+
+**Director, 21:11: ACCEPTED as it is (final of 21:08, 31.5 s). ALL TIMES STAY, the sound is being made to them.** Only what is visibly broken (a hole in a figure, a flash, a cut limb), smallest change, at most one more final, exactly 31.5 s, first and last frame unchanged. If nothing is broken: change nothing, bring the table of times in scenes/s10/NOTES.md up to date and hand in.

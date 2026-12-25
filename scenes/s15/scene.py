@@ -330,19 +330,24 @@ def toolsP(p,CF,h,chest):
 def nearer(t):
     """N2: close to the hole and his face; when the folds run on, the page goes back"""
     u=1-float(geo.ss(t,RUN1,BURST+.5)); z=1+.13*u; return z,-(960*(z-1)-2*u),-(540*(z-1)-1.5*u)      # the lower edge of the picture stays the lower edge of the frame
+FAR,OUT=(120.,-10.),(-.012,.03)      # how far the shoulder goes in (pixels of the torso) and the fist out (parts of his height) when he bends down
 def man(S,t,CF,B,T_of,right=None,V=None,k=6,holes=()):
     """on his knees, large: the Compass in his left fist all the time, the right hand open"""
     p=step(t); w=geo.bil(geo.paperN(geo.K2),*geo.MAN); q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo.FH/q[2]; x,y=float(q[0]),float(q[1]); b=beats(t,B,seed=3); pose=scaled(b['pose'],h); P=S.fool; up=B is B2 and p>=BURST
     if up:      # the fold springs up under him and takes him with it
         r=geo.pxc(geo.bil(V,1.0,19.),CF); u=[.45,.85,1.][min(int(round((p-BURST)*8)),2)]; x,y=x+(float(r[0])+.02*h-x)*u,y+(float(r[1])-y)*u
-    SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t); pt=lambda part,a,b_:np.array(P.point(SO({}),part,a,b_))
+    lean=0. if right is None or up else min(max((-pose['torso']-24)/6.,0.),1.)      # N2, bent forward: his far shoulder lies under the chest, not on its edge, and the arm hangs out from behind it
+    far=lambda q:{**q,'armL':(q.get('armL',0.),FAR[0]*lean,FAR[1]*lean)} if lean else q
+    SO=lambda e:P.solve(x,y,h,far({**pose,**e}),rot=0,jitter=0,seed=3,t=t); pt=lambda part,a,b_:np.array(P.point(SO({}),part,a,b_))
     if up: f=pt('handL',*P.parts['handL']['pivot']); L=.335*h; T_=(f,*(f+L*np.array([-math.sin(v),math.cos(v)]) for v in(math.radians(150),math.radians(112))))
     else:
-        chest=pt('head',*P.parts['head']['pivot'])+[-.085*h,.135*h]; T_=T_of(p,CF,h,chest); pose.update(ik(P,SO,T_[0],'Lc',1)); rest_=T_[0]*.86+(T_[1]+T_[2])*.07+[.035*h,.02*h]; g_=None if right is None else right(p); pose.update(ikR(P,SO,rest_ if g_ is None else rest_*(1-g_[1])+g_[0]*g_[1]))
+        chest=pt('head',*P.parts['head']['pivot'])+[(-.085+OUT[0]*lean)*h,(.135+OUT[1]*lean)*h]; T_=T_of(p,CF,h,chest); pose.update(ik(P,SO,T_[0],'Lc',1)); rest_=T_[0]*.86+(T_[1]+T_[2])*.07+[.035*h,.02*h]; g_=None if right is None else right(p); pose.update(ikR(P,SO,rest_ if g_ is None else rest_*(1-g_[1])+g_[0]*g_[1]))
+    pose=far(pose); arm=('armL','foreL') if lean>.3 else ()
     A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.])); fx=dict(sat=.92,contrast=1.02,tint=(.95,.93,.88)); kw=dict(t=t,pose=pose,face=b['face'],swap=b['swap'],show=('crown','openR'),seed=3,jitter=.5,**fx); lay=dict(tint=(.98,.95,.88),shadow=.4,shadow_off=(3,5),shadow_blur=6)
     for e in holes(p,T_) if holes else (): S.draw2d(lambda c,e=e:c.drawOval(skia.Rect(float(e[0])-9,float(e[1])-4,float(e[0])+9,float(e[1])+5),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.03,.04,.85))),key=None)
     with S.group(keep=True) as g:
-        P.draw(x,y,h,hide=('handL',),shadow=.32,shadow_off=(3,5),shadow_blur=7,**kw); legs(S,*T_,lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handL'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)
+        if arm: P.draw(x,y,h,hide=[n for n in P.parts if n not in arm],shadow=.3,shadow_off=(3,5),shadow_blur=7,**kw)
+        P.draw(x,y,h,hide=('handL',)+arm,shadow=.32,shadow_off=(3,5),shadow_blur=7,**kw); legs(S,*T_,lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handL'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)
         if not up: P.draw(x,y,h,hide=[n for n in P.parts if n not in('foreRo','palmR')],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
     if k==geo.KE or k<=geo.K2 or 31<=k<=46: shadow(S,g,A,CF)
     if not up: contact(S,x-.02*h,y+.012*h,h*.17,h*.02)

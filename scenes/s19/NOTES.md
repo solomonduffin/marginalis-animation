@@ -1,4 +1,4 @@
-# s19 The book closes, Version 2, round 2 of repairs (16.0 s, 24 December, 20:30)
+# s19 The book closes, Version 2, round 2 of repairs (16.0 s, final of 24 December, 21:09)
 
 What the scene must say: the last hole is shut, by a snail that sits down on it; it is only a book. But look at its margins; and the snail got out. The Fool is content, one face: calm. DIRECTOR.md, last section (19:42), was the brief for this round.
 
@@ -50,6 +50,8 @@ Its code is kept in `out/versions/s19_s18page4`. **When scene 18 has a new last 
 - The clasps click (11.92, 12.29) at the dark right edge while the snail comes up at the left; hardly anybody will see them, the sound tells it.
 - The breath is thin bright threads and the candle is as in round 1: not touched, by order.
 - s18's page: a small gap between the end of the red thread and the green vine right of it.
+- **The join (21:10).** The first frame is the same picture as in the final before (largest difference 13 of 255). Against the s18 final of 20:38 the mean difference is 3.56 of 255 (one pose earlier inside s18: 2.37): the Fool's arm and foot are about one pose apart and some leaves shine a little differently, because s18 has been worked on since its page was kept (13:40). Scene 18 was still being changed at 20:51. When it has its last final, do the three steps above.
+- From 11.5 on the only difference to round 1 is the missing wet trail (compared picture by picture at 12.5, 13.3, 14.8).
 - To go back: `out/versions/s19_c1r2` (code and video of 15:52).
 
 ---
