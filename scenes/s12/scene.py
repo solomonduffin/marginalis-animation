@@ -24,7 +24,7 @@ G0=25.375    # he stands at the broken edge; the floor breaks under him
 LEANS,SMILE,SHRINK=6.625,7.125,7.5                # the turtle man; he draws back from the smile
 PANIC,LIFT,DRAW=8.25,8.875,9.625                  # panic: eyes and mouth open, the Compass clutched | he thrusts it at the guest's breast (there at 9.125), and holds | the legs open and draw the circle on the guest
 RUN,RING0,RING1,LOWER=10.75,10.75,12.25,12.5      # the circle runs outwards; he takes his arms back
-OPEN,REACH,TOUCH,PULL,SAD=13.625,14.125,14.625,15.125,15.375      # he sees it; one finger goes out; touches the cheek, and it gives; he pulls the finger away, the sheet rocks; he understands
+OPEN,REACH,TOUCH,PULL,SAD=13.625,14.125,14.625,15.125,15.5      # he sees it; one finger goes out; touches the cheek, and it gives; he pulls the finger away, the sheet rocks; he understands
 BLUE,FEEL,TURN=16.5,16.875,17.375                 # the blue comes up behind him; he lifts his head: something is there; he turns, looks up
 RISEN=20.375                                      # the whole Form is there; then its arms open
 BACKL,SLIDE=23.125,23.75                          # he leans back to look higher, his arms sink; the robe slides
@@ -114,9 +114,9 @@ def monk(p):
 L_IN,L_ON,L_JUMP,L_LAND=2.0,2.125,2.375,3.0
 def leap(p):
     """the second: he leaps in one high arc over the tower to the other side, clear of the Fool"""
-    X,Y,H,_=WHO['lord_jaguar']['w']; x0,y0=ends(.55); k=round((p-L_IN)*8)
+    X,Y,H,_=WHO['lord_jaguar']['w']; x0,y0=ends(-.38); k=round((p-L_IN)*8)
     if k<0: return None
-    if p<L_ON: u=(k+1)/3.; return 'in',lerp(TX_+.3*TR,x0,u),lerp(TY_+.3*TR,y0+20,u),lerp(.2*H,.56*H,u),ZR,1.,{}
+    if p<L_ON: u=(k+1)/3.; return 'in',lerp(TX_-.15*TR,x0,u),lerp(TY_+.3*TR,y0+20,u),lerp(.2*H,.56*H,u),ZR,1.,{}
     if p<L_JUMP: return 'on',x0,y0+3,.60*H,ZR,.92 if p<L_ON+.125 else 1.,WHO['lord_jaguar']['q']
     j=((p-L_JUMP)*8+1)/6.
     if j<1: return 'air',lerp(x0,X,j),(-70,-165,-196,-196,-40)[min(4,k-round((L_JUMP-L_IN)*8))],H*(.60,.56,.56,.60,.80)[min(4,k-round((L_JUMP-L_IN)*8))],lerp(ZR,ZA,j),1.,JUMPQ['lord_jaguar']
@@ -247,8 +247,8 @@ CLOSE=[dict(t=0,pose=dict(HUGQ),face='worry',swap=dict(eyes='left')),
 AFTER=[dict(t=0,pose=dict(F12.HUG,torso=8,head=6),face=PANICF[0],swap=PANICF[1]),
        dict(t=OPEN,pose=dict(torso=1,head=-6),face='shock',swap=dict(eyes='left'),mv=3,ant=False),               # they are blank
        dict(t=REACH,pose=dict(torso=-5,head=-7,hL=0.,LX=-250,LY=60,LS=-1,OH=176),face='shock',swap=dict(eyes='left'),mv=5,ant=False),   # one finger goes out to the cheek
-       dict(t=PULL,pose=dict(torso=-1,head=-9,hL=0.,LX=-95,LY=130,LS=-1,OH=188),face='shock',swap=dict(eyes='left'),mv=2,ant=False),    # he pulls it away
-       dict(t=SAD,pose=dict(torso=-5,head=-12,LX=-105,LY=205,OH=176),face='sad',swap=dict(eyes='left'),mv=3,ant=False),                # paper
+       dict(t=PULL,pose=dict(torso=0,head=-9,hL=1.,LX=398.,LY=388.,LS=1,OH=180),face='shock',swap=dict(eyes='left'),mv=3,ant=False),      # he pulls it away, back to the Compass
+       dict(t=SAD,pose=dict(torso=-4,head=-12),face='sad',swap=dict(eyes='left'),mv=2,ant=False),                # paper. Both arms round the Compass
        dict(t=FEEL,pose=dict(torso=3,head=6),face='sad',swap=dict(eyes='left'),mv=2,ant=False)]                  # something is behind him: he lifts his head and listens
 FING=350*.511                                          # from the wrist to the tip of the finger, on the screen
 def aim_finger(S,q):
@@ -271,10 +271,12 @@ def closeup(S,t,p):
         if k<2: pq['root']=(0,0,0,(.62,.45)[k],1.)
         F12.draw(S,S.hug,CX+(6,14,20)[min(k,2)],CY,CH,q,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=fl,pose=pq,**kw); return
     a=beats(t,poses(AFTER if blank else CLOSE),soft=0); q=dict(shaken(a['pose'],p) if not blank and p>=LIFT+.375 else a['pose'],HT=ht)
+    if blank and PULL<=p<TURN:                               # the same way back: off the cheek, down, home
+        k=round((p-PULL)*8); q.update(dict(hL=1.,LS=1) if k>2 else dict(hL=0.,LS=-1,LX=(-70,-60,-20)[k],LY=(80,290,430)[k],OH=(180,172,158)[k]))
     if blank and REACH<=p<PULL:                              # under his arm, forward, up to the cheek; four poses, then he follows the paper as it gives
         k=round((p-REACH)*8); X_,Y_=aim_finger(S,{**q,'hL':0.,'LS':-1,'OH':176,'LX':-250,'LY':60})
         if k<1: q.update(hL=1.,LS=1)
-        else: q.update(hL=0.,LS=-1,LX=(-40,-130,X_+60)[k-1] if k<4 else X_-give(p)/.511*.78,LY=(430,300,Y_+20)[k-1] if k<4 else Y_,OH=(150,168,176)[k-1] if k<4 else 176)
+        else: q.update(hL=0.,LS=-1,LX=(-40,-130,X_+165)[k-1] if k<4 else X_-give(p)/.511*.78,LY=(430,300,Y_+20)[k-1] if k<4 else Y_,OH=(150,168,176)[k-1] if k<4 else 176)
     M=F12.draw(S,S.hug,CX,CY,CH,q,a['face'],t,swap=a['swap'],open_=False,hand='finger' if q['hL']<.8 else None,jitter=0 if PANIC<=p<C0 else .5,**kw)
     if DRAW<=p<C0: ring(S,*C_,1.,0,w=9.,emit=.5)       # always from point to point: the Compass makes it
 # ------------------------------------------------------------------ shot F: his face. The robe slides

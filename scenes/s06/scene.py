@@ -5,7 +5,7 @@ import acting as A_
 from moves import *; from crowd import Crowd,TOWN as FOLK
 from kit.hands import fists; from kit.acting import beats
 from kit.motion import step   # moves.py must not shadow it
-DUR=24.; HOLDS=((17.25,.75),(20.25,.75)); B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s02/'; P6='assets/plates/s06/'; K='assets/cut/cast/'
+DUR=25.; HOLDS=((13.1,.5),(13.85,.5),(17.25,.75),(20.25,.75)); B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s02/'; P6='assets/plates/s06/'; K='assets/cut/cast/'
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
 sin=math.sin
 def gp(X,k): Z=1+k*TD; return X/Z,YH+H0/Z,1/Z            # a place on the valley floor: stage x, y and size there

@@ -1,19 +1,24 @@
 """s11 THE TOWN BESIEGED, version 4 (24 December, critique 1, round 2). The tear over the town; the rabbit that jumps out of it and blows his horn; the painter; and HE, who stops the hole with the sun, and so makes the night.
-Clocks: N the scene's own second (all times in NOTES.md); R the second of version 1, used only in the last picture (birds).
-Version 1: scenes/s11/v1/scene.py; version 2: out/versions/s11_c1r1/; version 3: out/versions/s11_c1r2/ (there also scene_with_boot_r2.py: this version with the snail and the boot)."""
+Clocks: t the second of the scene as one sees it (all times in NOTES.md); N=t-LATE, the clock on which everything after the opening was timed (S.N, all the constants below); R the second of version 1, used only in the last picture (birds).
+Version 1: scenes/s11/v1/scene.py; version 2: out/versions/s11_c1r1/; version 3: out/versions/s11_c1r2/; version 4, 20 s, without the black hole at the beginning: out/versions/s11_finish/ (there also scene_with_boot_r2.py: this version with the snail and the boot)."""
 import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); R_=os.path.dirname(os.path.dirname(H_)); sys.path[:0]=[H_,os.path.join(R_,'scenes','t_drolleries'),R_]
 from kit import *
 from kit.hands import fists
 from kit.tear import tear,small
 from kit.acting import beats
 import numpy as np, skia, moves as dm
-DUR=20.; P='assets/plates/s11/'; C='assets/cut/s11/'; K='assets/cut/cast/'; sin,cos,pi=math.sin,math.cos,math.pi
+DUR=21.; LATE=1.; P='assets/plates/s11/'; C='assets/cut/s11/'; K='assets/cut/cast/'; sin,cos,pi=math.sin,math.cos,math.pi
 import importlib.util as _u
 def _mod(n,f): s=_u.spec_from_file_location(n,os.path.join(R_,f)); m=_u.module_from_spec(s); s.loader.exec_module(m); return m
 vm=_mod('s11_vil','scenes/t_villagers/moves.py'); hh=_mod('s11_hh','scenes/t_heavenhell/moves.py')
 N0,N1=9.5,17.75      # his close shot: from .. to; then the last wide picture
 CUT1=15.375      # the cut to the last picture on the clock R (birds)
-DV0,RB0,RB1,RBL=.75,1.5,1.875,2.625      # a devil falls out of the tear; the horn rabbit sits in it, jumps, lands
+FIRE,DV0,RB0,RB1,RBL=.5,1.25,1.75,2.,2.625      # on the clock N: the black hole catches fire; a devil falls out of it; the horn rabbit sits in it, jumps, lands
+BURN=(.55,.05,.75,.18,.45,.74,1.)      # pose by pose after FIRE: a flicker, black, a second flicker, dark, then the blaze
+BLACK=.03
+def burn(t):
+    """how bright the hole burns at second t of the scene: in s25 the giant has blown it out"""
+    k=int(math.floor((t-LATE-FIRE)*8+1e-6)); return BLACK if k<0 else BURN[min(k,len(BURN)-1)]
 HB,LAU=3.25,4.5      # the blast, and all the hats go; the laugh, when they are gone
 PA0,PA1=5.25,5.75      # the camera goes over to the painter
 PT,PS,PI,PG,PB,PR=5.75,6.125,6.875,7.375,7.75,8.375      # the painter: the panel turns, he sees himself, he is insulted, he takes the brush, he paints over his picture, it is done
@@ -47,7 +52,7 @@ SPOT='''uniform vec2 c; uniform float r; uniform float k; uniform float d; unifo
 vec4 image(vec2 p){ vec2 q=(p-c)/vec2(1.25,1.); float n=.10*(fbm(p*2.2)-.5); float a=smoothstep(r*1.35,r*.45,length(q)+n); a=max(a,w2*smoothstep(r2*1.35,r2*.45,length(p-c2)+n)); vec3 lo=mix(vec3(1),mix(vec3(.50,.53,.70),vec3(.86,.78,.68),e),k), hi=mix(vec3(1),vec3(1.10,1.05,.96),k); vec3 m=mix(lo,hi,a); m=mix(m,vec3(1.),d); return vec4(m,1.); }'''
 GLOW='''uniform vec2 c; uniform float r; uniform float k;
 vec4 image(vec2 p){ float d=length(p-c)/r; float g=exp(-pow(max(d-.82,0.)*1.05,1.)*1.5); vec3 col=mix(vec3(.62,.05,.03),vec3(1.0,.42,.12),exp(-max(d-1.,0.)*2.2)); return vec4(col*g*k,0.); }'''
-def warm(N): return 1-smoother(clamp((N-1.9)/.6))      # 1 in the wide picture: the edge is a light warm brown, not the strong blue grey
+def warm(N): return 1-smoother(clamp((N-RB1)/.6))      # 1 in the wide picture: the edge is a light warm brown, not the strong blue grey
 def spot(S,N):
     if late(): return
     x,y,r=keys(N,FOCN); px,py=S.project(x,y,150); S.shader(SPOT,dict(c=(px/540,-py/540),r=r*S.cam[3]/540,c2=(9.,9.),r2=.01,w2=0.,k=keys(N,LITN)*.95,d=0.,e=warm(N)),blend='mul')
@@ -75,18 +80,23 @@ def unproj(S,sx,sy,z):
     a,b=S.project(0,0,z); k=S.project(1,0,z)[0]-a; return (sx-a)/k,(sy-b)/k,k
 def flood(S,N):
     """over the town the tear, beside it the sun, as big; he on his tower. Out of the tear falls a devil, then the rabbit with the horn sits in it"""
-    p=step(N); hz=dict(flat=.03,flatcol=(.46,.60,.78)); sx,sy,sr=keys(N,SKYN,smoother); X,Y,k=unproj(S,sx,sy,3000); r=sr/k; u=(p-DV0)/1.125
+    p=step(N); hz=dict(flat=.03,flatcol=(.46,.60,.78)); sx,sy,sr=keys(N,SKYN,smoother); X,Y,k=unproj(S,sx,sy,3000); r=sr/k; u=(p-DV0)/.875; g=burn(S.t)
     def devil():
-        h=lerp(215,270,min(1,u*2)); ro=-8-64*u; a=math.radians(ro); x,y=X+6+74*u,Y+(66,22)[min(1,int(u*9+1e-6))]+560*u**1.7; w=9*sin(p*5); S.d_laundry.draw(x-sin(a)*h*.5,y+cos(a)*h*.5,h,t=p,rot=ro,pose=dict(armL=-30+w,armR=30-w,legL=10+w,legR=-10-w,tail=2*w,head=-6),z=2990,seed=30,shadow=.35,shadow_blur=8,shadow_off=(4,8),**hz)
+        h=lerp(215,270,min(1,u*2)); ro=-8-64*u; a=math.radians(ro); x,y=X+6+74*u,Y+(150,22)[min(1,int(u*7+1e-6))]+700*u**1.7; w=9*sin(p*5); S.d_laundry.draw(x-sin(a)*h*.5,y+cos(a)*h*.5,h,t=p,rot=ro,pose=dict(armL=-30+w,armR=30-w,legL=10+w,legR=-10-w,tail=2*w,head=-6),z=2990,seed=30,shadow=.35,shadow_blur=8,shadow_off=(4,8),**hz)
     def inside():
-        if 0<=u<.2: devil()
-        if RB0<=p<RB1: q=int(round((p-RB0)*8)); S.rabbit_horn.draw(X+4,Y+(250,200,186)[min(q,2)],236,t=p,pose=dict(horn=(20,10,0)[min(q,2)],head=(0,-4,-8)[min(q,2)],earL=30,earR=24,armR=-6),face='smug',z=2990,seed=4,shadow=.3,shadow_blur=8)
+        if 0<=u<.28: devil()
+        if RB0<=p<RB1: q=int(round((p-RB0)*8)); S.rabbit_horn.draw(X+4,Y+(236,190,186)[min(q,2)],236,t=p,pose=dict(horn=(20,10,0)[min(q,2)],head=(0,-4,-8)[min(q,2)],earL=30,earR=24,armR=-6),face='smug',z=2990,seed=4,shadow=.3,shadow_blur=8)
     out=smoother(clamp((N-RB1)/(RBL-RB1)))      # sun and tower leave the picture at the top while the camera goes down; nothing vanishes in a standing picture
     if N<RBL+.05: x,y,w=SUNA; y-=170*out; S.sprite('assets/cut/s05/sun2_rays.png',x,y,scale=w/660*.80,rot=11.25*(int(p*2)%2),z=3010); S.sprite('assets/cut/s05/sun2_awake.png',x,y,w=2*w,z=3010,emit=.10)
-    S.points([[X,Y]],[[r*4.4,r*4.4]],(.42,.24,.86,.30),z=3000,blend='add')
-    tear(S,X,Y,r,N,z=3000,amb=(1.,.97,.93),between=inside)
-    if .2<=u<=1: devil()
-    x,y,k=TOWA; ftower(S,p,x+50*out,y-210*out,k,3000,dict(flat=.06,flatcol=(.46,.60,.78)),dict(),add(dangle(N,.6,1.5),dict(root=(3,0,0),torso=4,head=-4,crest=10,armL=62,foreLo=58,armR=-14,foreR=-16,h_compass=(12,0,0,1.2,1.2))),'worry',False)
+    if g>.1: S.points([[X,Y]],[[r*4.4,r*4.4]],(.42,.24,.86,.30*g),z=3000,blend='add')
+    T=tear(S,X,Y,r,S.t,z=3000,glow=burn,amb=(1.,.97,.93),between=inside,spill=min(1.,g*1.2))
+    if g<.5: S.shader(EMBER,dict(m=T.mask,k=1-g*1.4,s=float(int(p*8)%3)))
+    if .28<=u<=1: devil()
+    a,b=(0,.5,1.)[max(0,min(2,int(round((p-FIRE)*8))))],(0,.4,.8,1.)[max(0,min(3,int(round((p-FIRE-.125)*8))))]      # the hole is out: he looks down over the town; it flickers: his head goes up to it, then his hand against it
+    x,y,k=TOWA; ftower(S,p,x+50*out,y-210*out,k,3000,dict(flat=.06,flatcol=(.46,.60,.78)),dict(),add(dangle(N,.6,1.5),dict(root=(3,0,0),torso=lerp(-5,4,a),head=lerp(-14,8,a),crest=lerp(-8,18,a),armL=lerp(10,62,b),foreLo=lerp(8,58,b),armR=-14,foreR=-16,h_compass=(12,0,0,1.2,1.2))),'worry',False)
+EMBER='''uniform sampler2D m; uniform float k,s;
+vec4 image(vec2 p){ vec2 u=vec2(p.x*540./1920.+.5,p.y*.5+.5); float a=texture(m,u).a; if(a<.02) return vec4(0.); float n=vnoise(p*9.+s*3.); float e=0.,f=0.; for(int i=0;i<16;i++){ float q=6.28318*float(i)/16.; vec2 d=vec2(cos(q)/1920.,sin(q)/1080.); e=max(e,1.-texture(m,u+d*(2.5+3.*n)).a); f+=1.-texture(m,u+d*13.).a; } f/=16.;
+ vec3 c=mix(vec3(.80,.26,1.35),vec3(1.45,.62,1.35),smoothstep(.3,.7,n)); return vec4(mix(vec3(.42,.08,.80),c,e),max(e*(.30+.85*smoothstep(.25,.75,n)),f*.55)*a*k); }'''      # the thin glowing edge of the black hole
 FX_,FY_,FK=232,-232,.40      # the last picture: his tower stands where it stood in the first one, to the right of the tear; between them the sun has fallen
 TX2,TY2=-70,-404
 def babel(S,t):
@@ -106,7 +116,7 @@ def middle(S,t): plate(S,'middle',-420,-260,1.6,900,t,.84,shadow=0);  S.sprite(C
 def wall(S,t): S.sprite(C+'wall_front.png',-420,-260,scale=1/1.6,anchor=(0,0),z=900,**FX(t,.84,shadow=0))
 JX,JY,JW=-555,-200,250
 def castle(S,t):
-    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(HP(S,'jround')[0],JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORTW[0],-490,0,-1,(.5,.5),0),(PORTV[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; snail(S,t)
+    plate(S,'castle',-1250,-560,1.6,270,t,.92,shadow=.25,shadow_blur=14); knights(S,t); S.sprite(HP(S,'jround')[0],JX,JY,w=JW,anchor=(0,0),z=260,**FX(t,.95,shadow=.35,shadow_blur=14,shadow_off=(7,8))); [S.sprite(im,x,y,w=84,rot=ro+so,anchor=an,z=259,edge=.85,**FX(t,.95,shadow=.5,shadow_blur=7,shadow_off=(4,6))) for im,x,y,ro,an,so in(((PORTW[0],-490,0,-1,(.5,.5),0),(PORTV[1],-424,-50,15,(.06,.05),2.2*sin(step(t)*2.3)*(1-dusk(t)))))]; late() and snail(S,t)      # the giant snail only as a black shape in the last picture: in the first one it stood beside the shell that slides away
 def town(S,t): plate(S,'town',200,-560,1.6,330,t,.92,shadow=.3,shadow_blur=16,shadow_off=(-6,8))
 # ------------------------------------------------ gag 2: the snail and the wall
 def padd(*q):
@@ -268,7 +278,7 @@ def eyes(S,t):
         if i in(4,5) and not late(): continue      # the women stand before this house
         S.points([[x,y]],[[w*1.25,w*.95]],(.05,.02,.03,.8*(1-d)),z=z)
         if k>0:
-            tx,ty=(0,-60) if again else (-40,-330) if S.N<1.9 else (fx_,fy_); dx,dy=tx-x,ty-y; n=math.hypot(dx,dy)+1e-6; m=min(1,n/260); lx,ly=dx/n*m,dy/n*m; wd=1.
+            tx,ty=(0,-60) if again else (-40,-330) if S.N<RB1 else (fx_,fy_); dx,dy=tx-x,ty-y; n=math.hypot(dx,dy)+1e-6; m=min(1,n/260); lx,ly=dx/n*m,dy/n*m; wd=1.
             if (p*8+i*13)%61<1 and not late() and S.N>3: S.sprite(C+'eye_shut.png',x,y,w=w,rot=ro,z=z,**f); continue
             S.sprite(C+'eye_white.png',x,y+w*.05*(k<1),w=w*wd,rot=ro,sy=k,z=z,**f); S.sprite(C+'eye_pup.png',x+lx*w*.13,y+ly*w*.055+w*.05*(k<1),w=w*wd,rot=ro,sy=k,z=z,glint=.5,**f); S.sprite(C+'eye_lid.png',x,y-w*.02*(wd>1)+w*.06*(k<1),w=w*wd,rot=ro,sy=.7 if k<1 else 1.,z=z,**f)
         else: S.sprite(C+'eye_shut.png',x,y,w=w,rot=ro,z=z,**f)
@@ -410,17 +420,17 @@ def near(S,t):
     u=1. if late() else 0.
     if u>0: S.sprite('assets/plates/s02/near_branch.png',1015+520*(1-u)+4*sin(t*.7),-734-130*(1-u),w=640,anchor=(.05,0),flip=True,rot=-3+1.1*sin(t*.9),screen=True,sharp=1.6,flat=.40+.55*d,flatcol=(.03,.025,.035))
 VSH=1400.      # the contract with s10: the spiral centre slides left in a straight line, x=-VSH*t, and never stops
-def shx(R): return -VSH*R-1500*max(0,R-.25)**2      # the same speed at the cut, then faster: the town is there sooner
+def shx(R): return -VSH*R-3100*max(0,R-.25)**2      # the same speed at the cut, then faster: the town is there sooner
 def shell(S,R):
     if shx(R)>-3300: dm.shell_fill(S,3600,x=shx(R),screen=True,edge=.85,shadow=.55 if R>.01 else 0,shadow_blur=40,shadow_off=(34,20))
 def draw(S,t):
-    S.N=N=t; shot=1 if N<N0 else 2 if N<N1 else 3; 
+    S.t=t; S.N=N=t-LATE; shot=1 if N<N0 else 2 if N<N1 else 3; 
     if shot==2: _RR[0]=S.R_=14.; _PN[:]=[None,None]; close(S,N); return
-    if shot==1: R=0.; _PN[:]=[None,None]
+    if shot==1: R=0.; t=N; _PN[:]=[None,None]
     else: R=15.5+N-N1; t=15.25+N-N1; _PN[:]=[None,None]      # the paper people stand still in the last picture
     _RR[0]=S.R_=R; S.T_=t
     if shot==1:
-        x,y,zm=keys(N,CAMN,smoother); e=warm(N); v=ramp(N,.05,1.2); S.camera(x,y,0,zm); S.post.update(vig=lerp(.34,.15,e)*v,vcol=(lerp(.34,.46,e),lerp(.26,.32,e),lerp(.34,.20,e)),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
+        x,y,zm=keys(N,CAMN,smoother); e=warm(N); v=ramp(S.t,.05,1.2); S.camera(x,y,0,zm); S.post.update(vig=lerp(.34,.15,e)*v,vcol=(lerp(.34,.46,e),lerp(.26,.32,e),lerp(.34,.20,e)),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     else: S.camera(0,0,0,1.); S.post.update(vig=.34,vcol=(.34,.26,.34),bloom=.42,paper=.45,sat=1.05,contrast=1.02)
     back(S,t); birds(S,t); middle(S,t)
     if PA0+.1<N<PA1+.2: S.sprite(C+'bushB.png',-425,250,h=430,anchor=(.5,1),z=890,flat=.10,flatcol=(.50,.60,.70))      # a tree before the left end of the painted wall: it shows only in the fast pan
@@ -429,4 +439,4 @@ def draw(S,t):
     if shot==1: horn(S,N,True); hats(S,N)
     near(S,t)
     if shot==3: marotte(S,N)
-    spot(S,N); shell(S,N)
+    spot(S,N); shell(S,S.t)

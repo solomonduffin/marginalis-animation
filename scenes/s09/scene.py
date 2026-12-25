@@ -25,19 +25,16 @@ def setup(S):
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # ------------------------------------------------ the pen
 A0=-90.
-SM=(118.,35.); SM0,SM1=5.25,5.875                                    # the first, small circle on the floor: half axes, begin, end
+SM=(118.,35.); SM0,SM1=6.25,5.2                                     # the gold ring that springs from the planted point: half axes; SM0: the leg begins to grow; SM1: the flash
 def pen(t):
     """(radius, angle in degrees) of the drawing point round the compass point"""
     if t<SM0: return None
-    if t<6.25: th=small(t); x,y=SM[0]*math.cos(th),SM[1]*math.sin(th); return math.hypot(x,y),math.degrees(math.atan2(y,x))
-    r=keys(t,[(6.25,118.),(6.35,205.),(6.45,235.),(7.05,Wd.RB*1.012,ease_io),(7.2,Wd.RB)]); a=keys(t,[(6.25,0.),(6.45,A0)]); return r,a
-def small(t): return 6.2832*ease_io(prog(t,SM0,SM1),1.6)
+    r=keys(t,[(6.25,228.),(6.45,235.),(7.05,Wd.RB*1.012,ease_io),(7.2,Wd.RB)]); a=keys(t,[(6.25,-27.),(6.45,A0)]); return r,a
 def small_ring(S,t):
-    """it stays on the floor, thin and gold"""
-    if t<SM0: return
-    n=int(48*small(t)/6.2832+.5); C=Wd.CP
-    if n<1: return
-    S.draw2d(lambda c:(c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(.30,.12,.02,.75),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,AntiAlias=True)),c.drawArc(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),0,360*n/48,False,skia.Paint(Color4f=skia.Color4f(1.,.78,.30,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=3.,AntiAlias=True))),key=('small',n),w=300,h=110,x=C[0],y=C[1],emit=1.1*(1-.75*smooth(prog(t,6.0,7.2)))+1.6*math.exp(-abs(t-SM1)*9),opacity=1.)
+    """it springs out of the point when that is planted (two poses), and stays on the floor, thin and gold"""
+    if t<5.: return
+    k=keys(step(t),[(5.,.34),(5.125,.76),(5.25,1.)]); C=Wd.CP
+    S.draw2d(lambda c:(c.drawOval(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),skia.Paint(Color4f=skia.Color4f(.30,.12,.02,.75),Style=skia.Paint.kStroke_Style,StrokeWidth=5.5,AntiAlias=True)),c.drawOval(skia.Rect.MakeXYWH(-SM[0],-SM[1],2*SM[0],2*SM[1]),skia.Paint(Color4f=skia.Color4f(1.,.78,.30,1.),Style=skia.Paint.kStroke_Style,StrokeWidth=3.,AntiAlias=True))),key='smallring',w=300,h=110,x=C[0],y=C[1],sx=k,sy=k,emit=1.1*(1-.75*smooth(prog(t,6.0,7.2)))+1.6*math.exp(-abs(t-SM1)*9),opacity=1.)
 def sweep(t): u=prog(t,7.35,12.0); return 360*(.42*u+.58*u*u*(3-2*u))
 def view(t):
     z=keys(t,[(0,1.),(2.6,1.0),(4.7,1.50),(6.15,1.56),(8.3,.80,ease_io),(10.5,WIDE,ease_out),(12.12,WIDE),(12.62,1.62,smoother),(13.35,1.69)]); y=keys(t,[(0,0),(2.6,0),(4.7,-52),(6.15,-58),(8.3,20),(9.5,80),(12.12,80),(12.62,-50,smoother),(13.35,-46)]); return 0.,y,z
@@ -73,7 +70,7 @@ def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.,tn=None):
     small_ring(S,t); wv=.7+.3*wind if t<12.1 else .25
     acts.circle(S,tn,q,C,lean,hand,behind=behind,y=114.+dy,pen=W,gl=.5,sc=1.08,lift=lf if pn is None else 0.,open_=42,act=dict(face=f,swap=sw,dim=dim,wind=.8*wv,wave=wv,eyes=.55,light=(.94,.34),lit=.42,shade=.42,hot=(1.10,.62,.22),cool=(.50,.36,.46)))
 def shot1(S,tn):
-    t=old1(tn); ps=old1(step(tn)); x,y,z=view(t); hit=math.exp(-(t-5)*7) if t>5 else 0; clo=math.exp(-(t-12)*6) if t>12 else 0
+    t=old1(tn); tc=oldc(tn); ps=oldc(step(tn)); x,y,z=view(tc); hit=math.exp(-(tn-5)*7) if tn>5 else 0; clo=math.exp(-(t-12)*6) if t>12 else 0
     S.shake=(5*hit*math.sin(t*70)*z,7*hit*math.cos(t*61)*z); S.camera(x,y,0,z); full=z<(1.35 if t>12 else .997)
     pn=pen(t); sw=sweep(t); C=Wd.CP; pp=lambda v:(C[0]+pen(v)[0]*math.cos(math.radians(pen(v)[1]+sweep(v))),C[1]+pen(v)[0]*math.sin(math.radians(pen(v)[1]+sweep(v))))
     if pn: X,Y=S.project(*pp(t)); S.sun=(X/1920+.5,Y/1080+.5)
@@ -82,21 +79,21 @@ def shot1(S,tn):
     if full:
         S.sprite(S.table,0,80,w=5200,bright=.34,tint=(1.,.9,.85)); page(S,'ivy',0,0,1.,shadow=.75,paper=None,glint=.55+.5*clo,tint=(.96*dim*pd,.92*dim*pd,.88*dim*pd))
         with S.group(keep=True) as m: S.sprite(S.sq,0,0,sx=1920/8,sy=1080/8)
-        with S.group(keep=True) as g: q,dy=world_pic(S,t,dim,p=ps); night(S,t,q,.9)
+        with S.group(keep=True) as g: q,dy=world_pic(S,tc,dim,p=ps); night(S,t,q,.9)
         S.layer(g,mask=m['tex'])
         with S.group(mask=m['tex']): S.shader('uniform float zm; uniform vec2 c; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)/zm+c; vec2 d=vec2(960.,540.)-abs(w); float e=min(d.x-(w.x<0.?-6.:6.)*0.,d.y); return vec4(.03,.01,.02,.72*exp(-max(e-(w.y<0.?6.:0.),0.)/(w.y<0.||w.x<0.?17.:7.))); }',dict(zm=z,c=(x,y)))
         frame(S,0,0,1.,0,1.,.5)
-    else: q,dy=world_pic(S,t,p=ps); night(S,t,q,ramp(t,2.6,4.6,.55,.9))
+    else: q,dy=world_pic(S,tc,p=ps); night(S,t,q,ramp(t,2.6,4.6,.55,.9))
     fool_here(S,t,dy,dim=(1.*dim,.95*dim,.88*dim),tn=tn); Wd.tower(S,t,dy,dim,'front')
     # opening: the light grows out of the ring
     if t<3.4:
         rv=keys(t,[(0,0.),(.55,0.),(1.25,292.),(1.6,306.),(3.4,1700.,ease_in)]); S.shader('uniform float r,f; uniform vec2 q; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)-q; float d=length(w); float k=smoothstep(r*f-60.*f,r*1.02+4.,d+0.); float m=clamp(k,0.,1.); return vec4(vec3(.004,.002,.003)+vec3(.9,.42,.08)*.25*exp(-abs(d-r)/40.)*step(20.,r)*m,m); }',dict(r=max(rv,.01),f=.82,q=q))
         Wd.ring(S,np.array(q),300.,-90,270.,5.,ramp(t,1.6,3.2,1.6,.0),ramp(t,1.7,3.2,1,0))
-    if 5<t<5.7: glow_at(S,C[0],C[1],130*(1+hit),(1.3,.75,.25),.9*hit); a=t-5; g=np.random.default_rng(4).random((46,3)); an=g[:,0]*6.283; d=(1-np.exp(-a*5))*(60+150*g[:,1]); k=clamp(1-a/.65); S.points(np.stack([C[0]+np.cos(an)*d,C[1]+np.sin(an)*d*.32-90*a*g[:,2]+160*a*a],1),4+7*g[:,1],(.62*k,.50*k,.36*k,.8*k))
+    if 5<tn<5.7: glow_at(S,C[0],C[1],130*(1+hit),(1.3,.75,.25),.9*hit); a=tn-5; g=np.random.default_rng(4).random((46,3)); an=g[:,0]*6.283; d=(1-np.exp(-a*5))*(60+150*g[:,1]); k=clamp(1-a/.65); S.points(np.stack([C[0]+np.cos(an)*d,C[1]+np.sin(an)*d*.32-90*a*g[:,2]+160*a*a],1),4+7*g[:,1],(.62*k,.50*k,.36*k,.8*k))
     if pn:
         P=pp(t); fl=.8+.2*math.sin(t*41)*math.sin(t*23)
         if t>7.3: Wd.ring(S,np.array(C),Wd.RB,A0,A0+max(sw,.1) if t<12 else A0+360,6.2,1.45+2.4*clo,1.)
-        if t<12.05: glow_at(S,*P,95 if t>6.3 else 40,(1.5,.95,.35),(.95 if t>6.3 else .5)*fl); star(S,t,P,1+.9*prog(t,7.,9.)); sparks(S,t,5.5,12.,46,pp,size=11 if t>6.4 else 6,spread=120)
+        if t<12.05: glow_at(S,*P,95 if t>6.3 else 40,(1.5,.95,.35),(.95 if t>6.3 else .5)*fl); star(S,t,P,1+.9*prog(t,7.,9.)); sparks(S,t,6.25,12.,46,pp,size=11 if t>6.4 else 6,spread=120)
         if clo>.02: glow_at(S,C[0],C[1]-Wd.RB,420,(1.6,1.05,.45),clo)
     S.post.update(vig=.42,vcol=(.30,.20,.20),bloom=.42+.9*clo,sat=1.02-.10*smooth(prog(t,12.1,12.5)))
 # ------------------------------------------------ shot 2: the point on the skin
@@ -174,12 +171,22 @@ def burst(S,T):
     St.front(S,gt,cam,max(.92*k,.80*lb))
     S.tear.add_rays(S,0.,.45*st['flood'])
     S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
-CLOSED,FAST=10.5,1.5                                             # the great circle closes at 10.5 (on the old clock 12.0)
-def old1(t): return t if t<=8. else t+FAST*((t-8.)/(CLOSED-8.))**1.6 if t<CLOSED else t+FAST
-CUT2=11.85
+# version 5. The clocks: v4() turns film time into the time of version 4, old1() into the older clock of shot1. The point is planted at 5.0; no small circle is drawn any more: the leg grows at once (1.5 s less); G0 to G1 is his face (act3.greed), the great circle waits for it
+G0,G1=8.125,9.875
+JOIN=7.2; CUT2=12.1                                                  # CUT2: the point on the skin
+FAST=1.5
+def v4(t): return t-.25 if t>=G1 else t+1.5
+def _o(t): return t if t<=8. else t+FAST*((t-8.)/2.5)**1.6 if t<10.5 else t+FAST
+_J=_o(JOIN+1.5)
+def old1(t): return t if t<5.375-1e-6 else float(np.interp(t,[5.375,5.5,6.05,6.2,JOIN],[6.25,6.45,7.05,7.35,_J])) if t<JOIN else _o(v4(t))
+def oldc(t):
+    """the same clock for the heavens and the camera, without the jump: they only run faster and faster from 4.5 to JOIN"""
+    if t<4.5 or t>=JOIN: return old1(t)
+    d=JOIN-4.5; u=(t-4.5)/d; return 4.5+(_J-4.5)*u*u*(3-2*u)+d*(u**3-2*u*u+u)+1.45*d*(u**3-u*u)
 def old2(t): o=t-CUT2+TM; return o if o<15.5-1e-6 else o+.125                    # one pose of waiting less before the light
 def draw(S,t):
-    if t<CUT2: shot1(S,t)
+    if G0<=t<G1: act3.greed(S,t-G0,globals())
+    elif t<CUT2: shot1(S,t)
     elif t<act3.T1: shot2(S,old2(t))
     elif t<act3.TB: act3.draw(S,t,globals())
     elif t<act3.T4: burst(S,t)

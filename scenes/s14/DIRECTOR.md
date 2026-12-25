@@ -24,3 +24,9 @@ Three strangers watched all 24 scenes in one go. Everybody understands the hand 
 - The palm in full, as a hand (not three block-shaped fingertips), waits 1 s; one look at the hand, one at the Compass, he hugs it and turns his shoulder: ONE turn, not three. The giant's hand closes: this may have its time.
 - **Then the tower sinks, and now HE stretches out his hand, too late: near, his face and his open hand, held 1.5 s.** That is what this scene is for.
 Longest length 22 s.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. This is the most wanted change of the whole film. It outranks everything above. Longest length 22 s.** All viewers understand "a giant offers help and he does not take it"; nobody understands WHY he does not, and one could think he is afraid of a big face.
+1. **While the palm waits, his tower breaks.** A crack runs through the floor, a piece falls away, the tower sinks a jerk, dust: he needs that hand. Seen, not only heard.
+2. **The still shot of the waiting hand (about 8.0 to 10.9 s) goes out. In its place: HIM, close** (waist up, large, face and Compass and the edge of the palm in one picture): he looks at the palm (1 s, hope) - he looks down at the Compass (1 s): to take the hand he would have to let go - he presses it to his breast with both arms, eyes shut (1 s, held). The Compass is BRIGHT GOLD here, clearly brighter than his clothes, with a glint when he looks at it.
+3. After the hand has closed and gone he stretches out his own hand AT ONCE (no waiting in the old pose, minus 1.5 s): with real fingers (a painted hand from the kit, like s04), the arm out of the shoulder.
+4. His kneeling pose: the lower leg lies like a loose plank across under him, the trousers end in the air, one upper arm is a stump. Repair it or hide it (robe of dust, parapet in front of the knees), it is seen for 12 s.

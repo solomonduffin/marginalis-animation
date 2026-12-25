@@ -1,1 +1,35 @@
-[]
+[
+{"t":0,"s":"amb_wind_desolate","g":-18,"in":41.6,"len":9.0,"a":0.9,"r":0.8,"hp":160,"lp":2600,"bus":"amb","env":[[0,0],[2.9,0],[3.4,-4],[3.8,-4],[4.4,-1],[6.5,-2],[9.0,-2]],"note":"ONE PLACE: still, cold yard air. Takes over from the warm wind of s22 (gone at 1.0), the same wind as s24, thinner; s24 takes it over (its own starts at 8.2 here); gone 0.5 s into s24"},
+{"t":0.12,"s":"syn:throat","g":-20,"k":{"d":0.5,"f0":300,"f1":275,"F":[300,620,1300],"rough":0.7,"breathy":0.1,"seed":2301,"a":0.08,"r":0.18},"lp":1200,"pan":0.3,"rev":0.4,"sp":"air","bus":"amb","note":"one pigeon on the ridge: we know that they are there before they fly"},
+{"t":1.14,"s":"syn:grunt","g":-23,"k":{"p":0.9,"seed":2302},"lp":1100,"pan":0.5,"rev":0.3,"sp":"air","bus":"amb","rep":2,"every":0.21,"note":"the pigs at the trough, far away, between two blows"},
+{"t":1.86,"s":"syn:many","g":-24,"k":{"kind":"throat","at":[0,0.17,0.31],"g":[0.7,0.8,1.0],"seed":2303,"d":0.08,"f0":520,"f1":430,"F":[600,1300,2600],"breathy":0.2,"a":0.008,"r":0.04},"lp":2400,"pan":-0.55,"rev":0.5,"sp":"air","bus":"amb","note":"a hen behind the house, far away, three small clucks"},
+
+{"t":0.75,"s":"syn:hat","g":-16,"k":{"seed":231},"rate":0.8,"pan":0.2,"rev":0.12,"sp":"air","key":"blue strikes","note":"THE THRESHING takes over the pulse of the lute: ONE, two, ONE, two, a blow every 0.75 s. Dull: wood on straw on earth"},
+{"t":0.75,"s":"sfx_sheet_movement","g":-12,"in":13.05,"hit":13.08,"len":0.4,"rate":1.05,"a":0.01,"r":0.3,"hp":700,"lp":6500,"pan":0.22,"note":"the straw jumps and falls (the same hay as in s22)"},
+{"t":1.5,"s":"syn:hat","g":-16.5,"k":{"seed":232},"rate":0.68,"pan":-0.2,"rev":0.12,"sp":"air","key":"red strikes","note":"the other tool, heavier and a little lower"},
+{"t":1.5,"s":"sfx_sheet_movement","g":-14,"in":14.2,"hit":14.23,"len":0.4,"a":0.01,"r":0.3,"hp":600,"lp":5500,"pan":-0.2},
+{"t":2.25,"s":"syn:hat","g":-16,"k":{"seed":231},"rate":0.8,"pan":0.2,"rev":0.12,"sp":"air","key":"blue strikes again"},
+{"t":2.25,"s":"sfx_sheet_movement","g":-12,"in":13.05,"hit":13.08,"len":0.4,"a":0.01,"r":0.3,"hp":700,"lp":6500,"pan":0.22},
+{"t":3.0,"s":"syn:hat","g":-16.5,"k":{"seed":232},"rate":0.68,"pan":-0.2,"rev":0.12,"sp":"air","key":"red strikes again","note":"then nothing but air until 3.75: blue takes a longer breath"},
+{"t":3.0,"s":"sfx_sheet_movement","g":-14,"in":14.2,"hit":14.23,"len":0.4,"rate":0.94,"a":0.01,"r":0.3,"hp":600,"lp":5500,"pan":-0.2},
+{"t":3.75,"s":"syn:hat","g":-10.5,"k":{"seed":233},"rate":0.72,"pan":0.2,"rev":0.3,"sp":"air","key":"THE HARD BLOW"},
+{"t":3.75,"s":"sfx_large_wood_set_down","g":-9,"in":11.03,"hit":11.06,"len":0.3,"rate":0.85,"a":0.004,"r":0.2,"lp":2600,"pan":0.2,"rev":0.3,"sp":"air","note":"this time the wood is heard, and the yard answers"},
+{"t":3.75,"s":"sfx_sheet_movement","g":-9,"in":12.84,"hit":12.87,"len":0.7,"rate":0.9,"a":0.01,"r":0.45,"hp":500,"lp":7000,"pan":0.22,"note":"more straw, higher"},
+
+{"t":0.75,"s":"syn:pluck","g":-19,"k":{"f":196,"d":1.6,"seed":2311,"soft":0.8},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"the bass of the lute, very soft, exactly under the blows: G for blue, D for red. No tune: the work is the tune"},
+{"t":1.5,"s":"syn:pluck","g":-19,"k":{"f":147,"d":1.6,"seed":2312,"soft":0.8},"pan":0.12,"bus":"music","rev":0.2,"sp":"air"},
+{"t":2.25,"s":"syn:pluck","g":-19,"k":{"f":196,"d":1.6,"seed":2313,"soft":0.8},"pan":0.12,"bus":"music","rev":0.2,"sp":"air"},
+{"t":3.0,"s":"syn:pluck","g":-19,"k":{"f":147,"d":1.2,"seed":2314,"soft":0.8},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"the last one; no string under the hard blow and none while they fly"},
+
+{"t":3.83,"s":"syn:flutter","g":-9,"in":0.06,"env":[[0,2],[0.13,2],[0.3,-2],[0.84,-4]],"k":{"d":0.9,"r0":12,"r1":9,"seed":2321,"size":1.1},"a":0.005,"r":0.35,"hp":250,"lp":5000,"pan":[[0,0.28],[0.9,0.0]],"rev":0.15,"sp":"air","at":3.875,"key":"THE FIRST THREE PIGEONS GO UP","note":"single claps of wings"},
+{"t":3.95,"s":"sfx_wings_cloth","g":-7,"in":13.75,"len":3.0,"a":0.25,"r":0.7,"hp":300,"env":[[0,-8],[0.3,-4],[0.85,0],[1.7,0.5],[2.0,-3],[2.4,-10],[3.0,-18]],"lp":[[0,3800],[1.0,6500],[1.8,6500],[2.5,3000],[3.0,2200]],"pan":[[0,0.25],[0.75,0.08],[1.1,0.1],[1.6,0.35],[2.1,0.55],[3.0,0.5]],"rev":0.12,"sp":"air","key":"the whole flock is in the air","at":4.75,"note":"THE EVENT: thicker until all are up (4.75), in front of the barns 5.0 to 5.75, round the right side behind the dovecote and thinner to 6.4. The place in the picture follows the birds"},
+{"t":4.9,"s":"syn:flutter","g":-14,"k":{"d":1.1,"r0":10,"r1":8,"seed":2322,"size":1.3},"a":0.15,"r":0.4,"hp":250,"lp":5500,"pan":[[0,0.0],[1.1,0.6]],"rev":0.1,"sp":"air","note":"the nearest birds pass over the yard"},
+{"t":6.375,"s":"syn:flutter","g":-19,"k":{"d":0.26,"r0":13,"r1":8,"seed":2323,"size":0.9},"a":0.02,"r":0.1,"hp":300,"lp":4500,"pan":0.15,"rev":0.25,"sp":"air","key":"they begin to sit down"},
+{"t":6.75,"s":"syn:flutter","g":-20,"k":{"d":0.24,"r0":13,"r1":8,"seed":2324,"size":0.9},"a":0.02,"r":0.1,"hp":300,"lp":4500,"pan":0.5,"rev":0.25,"sp":"air"},
+{"t":7.0,"s":"syn:flutter","g":-22,"k":{"d":0.22,"r0":13,"r1":8,"seed":2325,"size":0.8},"a":0.02,"r":0.1,"hp":300,"lp":4500,"pan":0.62,"rev":0.25,"sp":"air"},
+{"t":7.3,"s":"syn:flutter","g":-16,"k":{"d":0.3,"r0":12,"r1":9,"seed":2326,"size":0.9},"a":0.02,"r":0.12,"hp":300,"lp":5000,"pan":0.2,"rev":0.25,"sp":"air","at":7.375,"key":"the last one, the white one, comes in"},
+
+{"t":7.5,"s":"syn:pluck","g":-20,"k":{"f":196,"d":2.8,"seed":2331,"soft":0.7},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","key":"the last pigeon sits: the string that rings over the cut","note":"the lute again, where it rings at the end of s21 and s22 too: G and D together; gone 1.8 s into s24, before the snowflake (2.25 there)"},
+{"t":7.5,"s":"syn:pluck","g":-20,"k":{"f":294,"d":2.6,"seed":2332,"soft":0.65},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"D"},
+{"t":7.95,"s":"syn:throat","g":-20,"k":{"d":0.55,"f0":300,"f1":270,"F":[300,620,1300],"rough":0.7,"breathy":0.1,"seed":2305,"a":0.08,"r":0.2},"lp":1200,"pan":0.3,"rev":0.4,"sp":"air","bus":"amb","note":"the same pigeon as at the beginning: everything is as it was"}
+]

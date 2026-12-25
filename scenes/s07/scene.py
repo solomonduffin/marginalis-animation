@@ -1,4 +1,4 @@
-"""s07 THE TOWER, version 4 (24 Dec, round 2 of repairs), 22 s. His hand draws the line and the tower comes out of it; stones go in at the door and up on the rope; the trumpets; the throne; one face, blank and golden, from first to last. She nestles against him, he does not know what she is; the Compass shines, he turns to it, and the hand that holds her out over the edge opens by itself; the fall."""
+"""s07 THE TOWER, version 5 (24 Dec, after the second viewing), 23 s. His hand draws the line and the tower comes out of it; stones go in at the door and up on the rope; the trumpets; the throne; one face, blank and golden, from first to last. She nestles against him, he does not know what she is; the Compass shines, he turns to it, and the hand that holds her out over the edge opens by itself; she is gone and we stay with him one second, his hand empty; the fall."""
 from kit import *
 from kit.puppet import mat
 from kit.acting import beats
@@ -10,7 +10,7 @@ def _load(n,p): s=_iu.spec_from_file_location(n,p); m=_iu.module_from_spec(s); s
 dm=_load('dmoves','scenes/t_drolleries/moves.py')
 from crowd import Crowd
 import valley
-DUR=22.
+DUR=23.
 C='assets/cut/s07/'; PL='assets/plates/s07/'; CA='assets/cut/cast/'
 # Everything is still drawn in the old coordinates of the tall tower. Storeys 1 and 3 are taken out (fewer things, each a little longer): what stood above them is let down by SB (treadwheel), SU (trumpeters, throne)
 YC=-5200.; TOPF=-4800.                       # old coordinates: where the climb ends; the floor of the dais
@@ -30,7 +30,8 @@ BOW=9.75                                     # the three on the left bow, one mo
 IN0,IN1=10.75,11.375                         # after the still view of the throne the camera comes nearer, and then does not move until AWAY
 NOD,TURN,REACH,GRAB,LIFT,LEAN,OFF,TILT,CREST,FEAR=11.375,12.125,12.75,13.25,13.375,13.875,15.125,15.5,15.875,16.25
 SHINE,LOOK,AWAY=17.125,17.25,17.75           # the Compass flares | he turns to it | his other hand has nothing to do with him any more and drifts out over the edge
-OP,TR,T0=18.625,18.75,19.0                   # the hand opens | the Marotte drops | the camera lets go
+OP,TR,T0=18.625,18.75,20.0                   # the hand opens | the Marotte drops | the camera lets go
+NR0,NR1=18.875,19.25                         # while she drops out of the picture the camera comes a little nearer to him: the golden stare, the Compass, the empty hand; then it stands still until T0
 yard=lambda t:max(0.,t-OPEN+.04)             # clock of the yard: 0 = dark
 VF,VE,TV=1535.,1760.,.5                      # the fall never waits: TV seconds to VF, then faster and faster to VE, the speed of the streaks of scene 8
 TL=DUR-1/24                                  # the last frame
@@ -45,10 +46,10 @@ def camy(t):
     return float(np.interp(t,_RT,_RY))
 def vel(t): return (camy(t+.02)-camy(t-.02))/.04
 def camera(t):
-    """it is still while a face changes. At the wheel a little nearer; at the throne first wide and still, then the two faces, and there it stands until he holds her out: then back, so that the edge and the depth are seen"""
-    ZC,XC,YC_=2.35,118.,-108.; z=keys(t,[(0,1.),(CLB+.1,1.),(W0,1.15),(W1,1.15),(6.7,1.),(IN0,1.),(IN1,ZC),(AWAY,ZC),(AWAY+.625,1.22),(T0,1.22),(T0+.5,1.),(DUR,1.)])
-    x=keys(t,[(0,0),(CLB+.1,0),(W0,-215),(W1,-215),(6.7,0),(IN0,0),(IN1,XC),(AWAY,XC),(AWAY+.625,215),(T0,215),(T0+.6,0),(DUR,0)])
-    dy=keys(t,[(0,0),(IN0,0),(IN1,YC_),(AWAY,YC_),(AWAY+.625,85),(T0,85),(T0+.5,0),(DUR,0)]); return x,camy(t)+dy,z
+    """it is still while a face changes. At the wheel a little nearer; at the throne first wide and still, then the two faces, and there it stands until he holds her out: then back, so that the edge and the depth are seen; when she has dropped, nearer to him, and it stays"""
+    ZC,XC,YC_=2.35,118.,-108.; ZN,XN,YN=1.7,275.,-72.; z=keys(t,[(0,1.),(CLB+.1,1.),(W0,1.15),(W1,1.15),(6.7,1.),(IN0,1.),(IN1,ZC),(AWAY,ZC),(AWAY+.625,1.22),(NR0,1.22),(NR1,ZN),(T0,ZN),(T0+.6,1.),(DUR,1.)])
+    x=keys(t,[(0,0),(CLB+.1,0),(W0,-215),(W1,-215),(6.7,0),(IN0,0),(IN1,XC),(AWAY,XC),(AWAY+.625,215),(NR0,215),(NR1,XN),(T0,XN),(T0+.6,0),(DUR,0)])
+    dy=keys(t,[(0,0),(IN0,0),(IN1,YC_),(AWAY,YC_),(AWAY+.625,85),(NR0,85),(NR1,YN),(T0,YN),(T0+.6,0),(DUR,0)]); return x,camy(t)+dy,z
 BLUR='''uniform sampler2D tx; uniform float L; uniform float jit;
 vec4 image(vec2 p){ vec2 uv=vec2(p.x*R.y/R.x,p.y)*.5+.5; vec4 a=vec4(0); float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; float w=0.; for(int i=0;i<56;i++){ float s=(float(i)+.5+j)/56.-.5; vec4 c=texture(tx,vec2(uv.x,clamp(uv.y+s*L,.001,.999))); float k=1.-abs(2.*s); a+=c*k; w+=k; } a/=w; return vec4(a.rgb/max(a.a,1e-4),a.a); }'''
 TORN='''uniform sampler2D tx; uniform float e;      // e: height of the edge of the ground, 0..1 of the picture from below
@@ -348,18 +349,21 @@ def drawhand(S,t):
     if ty<540: S.points([[0,ty],[0,ty],[0,ty]],[[34,34],[90,90],[230,230]],[(1.8,1.5,.8,.95),(1.6,1.0,.35,.5),(1.4,.8,.2,.25)])
 # ---------- the fall
 K0=DUR-3.25                                   # the count of the poses: k=25 is the last one (contract with scene 8)
-K1=int(round((TR-K0)*8)); _g=[1.13**i for i in range(25-K1)]; ROT={K1:-5.}
+WAIT=K0-TR                                    # how long the camera stays with him after the drop, before it goes down after her
+K1=0; _g=[1.13**i for i in range(25-K1)]; ROT={K1:-5.}
 for _k in range(K1+1,26): ROT[_k]=ROT[_k-1]-121.*_g[_k-K1-1]/sum(_g)      # upright, then slowly over, then head down: ends at -126
 def tumble(S,t):
-    """the Marotte in the air: poses at 8, the path smooth. It starts where the hand let go and shrinks to 300 as it falls away from us"""
-    p=step(t); k=int(round((p-K0)*8)); hx,hy=HOLD(S); r0=math.radians(-5); xw,yw=hx-M0*.14*math.sin(r0),hy+M0*.14*math.cos(r0); c,cy,z=camera(t); cy-=SU
+    """the Marotte in the air: poses at 8, the path smooth. It starts where the hand let go, drops out of the picture (the camera stays with him); from T0 the camera catches up with her, and she shrinks to 300 as she falls away from us"""
+    drop=t<T0; p=step(t); k=int(round((p-K0+(WAIT if drop else 0))*8)); hx,hy=HOLD(S); r0=math.radians(-5); xw,yw=hx-M0*.14*math.sin(r0),hy+M0*.14*math.cos(r0); c,cy,z=camera(t); cy-=SU
     r=ROT[min(max(k,K1),25)]; flut=smooth(clamp((k-14)/9.)); streak=smooth(clamp((p-TR)*2.5))
     # gx: where along the stick the point (x,y) lies: its middle, and nearer to the face when it comes close
     z0=camera(TR)[2]; T=lambda u:T0+u
     x=keys(t,[(T0,640),(T(.6),600),(T(1.1),430),(T(1.6),240),(T(2.2),100),(DUR-.2,0),(DUR,0)]); y=keys(t,[(T0,330),(T(.6),240),(T(1.1),60),(T(1.6),0),(DUR-.2,0),(DUR,0)])
     H=keys(t,[(TR,M0*z0),(T(.25),M0*z0),(T(.75),1280),(T(1.35),1240),(T(1.9),980),(T(2.45),640),(DUR-.125,300),(DUR,300)]); gx=keys(t,[(T(.4),.52),(T(.9),.74),(T(2.0),.72),(T(2.7),.52)])      # she falls away from us: a little smaller at every storey, never all at once
-    if t<T0+.6:                                   # first she simply drops in his world, straight down, away from the open hand; then the camera catches up with her
-        u=max(0.,t-TR); b=1-smooth(clamp((t-T0-.15)/.45)); wx=xw+keys(t,[(TR,0),(T0+.4,40)]); wy=yw+2700*u*u; x=x*(1-b)+(wx-c)*z*b; y=y*(1-b)+(wy-cy)*z*b; H=H*(1-b)+M0*z*b
+    if drop:                                      # first she simply drops in his world, straight down, away from the open hand
+        u=max(0.,t-TR); x=(xw+40*min(1.,u/.65)-c)*z; y=(yw+2700*u*u-cy)*z; H=M0*z
+        if y-H>560: return                        # gone
+    elif t<T0+.9: y+=1150*(1-smooth(clamp((t-T0-.15)/.7)))       # the camera catches up with her: she comes in from below
     a=math.radians(r); d=H*gx; big=1-smooth(clamp((p-DUR+.75)/.375)); v=lambda s,f:f*flut
     pose=dict(mouth=(0,0,14*big,1+.25*big,1+.75*big),eyes=(0,0,-4*big,1+.18*big,1+.18*big),brows=(0,0,-16*big),head=16*math.sin(k*1.7)*flut,crest=24*math.sin(k*2.1)*flut-26*streak*(1-flut),earL=26*math.sin(k*1.3)*flut+(44+7*(k%2))*streak*(1-flut),earR=-26*math.sin(k*1.9)*flut-(44+7*(k%2))*streak*(1-flut),thread=40*math.sin(k*1.1)*flut-(100+12*(k%2))*streak*(1-flut))
     (S.marA if p<DUR-.5 else S.mar).draw(x-d*math.sin(a),y+d*math.cos(a),H,t=t,pose=pose,face='shock',swap=SCREAM if p<DUR-.5 else None,rot=r,seed=9,screen=True,shadow=.5,shadow_off=(10,16),shadow_blur=18,rim=.5)

@@ -1,9 +1,9 @@
-"""s10 THE FLOOD, 31.625 s: chaos comes in and he can do nothing about it.
-act1.py 0-15.75: six beings push out through the hole one by one (burst.py); the Compass; it rips open twice as wide. hell.py 15.75-22.125: the hellmouth, the devils, the great face.
-here: 22.125-25.25 the band and the bull (inside on its old clock), after its blast there is no star left; 25.25-26.875 the angels; 26.875-31.625 the Marotte, the giant snail, whose shell never stops. far.py: he, small, in every shot of the flood."""
+"""s10 THE FLOOD, 33.0 s: chaos comes in and he can do nothing about it.
+act1.py 0-16.125: six beings push out through the hole one by one (burst.py); the Compass; it rips open twice as wide. hell.py 16.125-23.75: the hellmouth, the devils, the great face.
+here: 23.75-26.875 the band and the bull (inside on its old clock), after its blast there is no star left; 26.875-28.5 the angels; 28.5-33.0 the Marotte, the giant snail, whose shell never stops. far.py: he, small, in every shot of the flood."""
 import sys,os,skia; sys.path.insert(0,"scenes/s10")
 from world import *
-DUR=31.625
+DUR=33.0
 import act1 as A1; from act1 import act1,END,ktear
 from hell import hell,D1
 
@@ -20,7 +20,7 @@ def setup(S):
     S.stocking.parts['legR']['pivot']=[S.stocking.parts['legR']['pivot'][0]+60,S.stocking.parts['legR']['pivot'][1]]
     S.cat.parts['drum']['img']='../../s10/cat_drum.png'
     S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]; dm.SHELL=C+'shell_big.png'      # the painted shell (bake_shell.py); s11 uses the same one
-    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky0=S.tex(P+'sky0.jpg'); [S.tex(C+n+'.png') for n in('six_hand0','six_hand1','six_pyr','six_wing','six_armsL','six_armsR','six_form','lens_us','lens_past','lens_us_grin')]; S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.ivy=names('ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
+    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky0=S.tex(P+'sky0.jpg'); [S.tex(C+n+'.png') for n in('six_hand0','six_hand1','six_pyr','six_wing','six_armsL','six_armsR','six_form','lens_us','lens_past','lens_us_grin','six_palm0','six_palm1','six_palm2','six_pyr2','six_eye_shut','six_eye_half','six_eye_him','six_eye_us')]; S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.ivy=names('ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
     S.fool2=Puppet(S,'assets/cut/fool/motley'); [S.fool2.parts[n].update(z=z) for n,z in(('armR',8.3),('foreR',17.8),('foreRo',18.),('handR',18.2),('h_compass',18.1),('foreL',17.9),('foreLo',18.),('handL',18.3),('tasB',8.25))]      # both arms before the robe
     S.eth=Puppet(S,'assets/cut/cast/ethiopian_green')
 def sky(S,x=0,y=0,w=2400,img=None,**k): S.sprite(img or S.skyt,x,y,w=w,glint=.55,**k)
@@ -47,17 +47,17 @@ BOX2=(-1200,60,1200,640); BLAST=7.575; STOP=7.0
 VB=440.        # px per second: they really walk now
 def ground2(x): return 352+.088*x+8*math.sin(x*.004)
 def band(S,t):
-    p=step(t); S.hm=None; cx=keys(t,[(6,-60),(9.25,60)],lambda u:u); S.camera(cx,0,0,1.02); shake(S,t,BLAST,8,.7); sky(S,120,0,2400,img=S.sky2,bright=.80,z=260)
+    p=step(t); S.hm=None; cx=keys(t,[(6,-46),(9.25,-14)],lambda u:u); S.camera(cx,0,0,1.02); shake(S,t,BLAST,8,.7); sky(S,120,0,2400,img=S.sky2,bright=.80,z=260)
     if p>=BLAST+.05:          # the blast wipes the painted stars out, from the mouth of the horn outwards: after this there are none
         c=S.project(430,-60); r=1500.*(p-BLAST-.05)+120
         with S.group(keep=True) as mk: S.shader(DISC,dict(c=(float(c[0]),float(c[1])),r=float(r))) if not getattr(S,'cpu',0) else S.disc(430,-60,r,(1,1,1))
         with S.group(mask=mk['tex']): sky(S,120,0,2400,img=S.sky0,bright=.90,z=260)
-    T=ktear(S,-900,-330,372,t,grow=1.); S.hm=T.group        # the same tear, twice as wide
-    tower_far(S,p,-640,-60,.62,S.project(-900,-330))
+    T=ktear(S,-400,-236,268,t,grow=1.); S.hm=T.group        # the same tear, twice as wide; he at its left edge, as before
+    tower_far(S,p,-832,-84,.52,S.project(-400,-236),act=pick(p,[(0,'hands'),(BLAST+.05,'flinch'),(BLAST+.3,'duck'),(8.6,'rise')]))
     # gold stars that hang ahead of the trumpet, then fall off the page
     stars2(S,t,p); 
-    S.sprite(P+'road_side.png',0,350,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,S.project(-880,-300),1500,.18,mask=rm['tex'])
-    stop=min(p,STOP); x0=95-(STOP-stop)*VB; st=p>=STOP; L=S.project(-880,-360)
+    S.sprite(P+'road_side.png',0,350,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,S.project(-400,-230),1500,.18,mask=rm['tex'])
+    stop=min(p,STOP); x0=95-(STOP-stop)*VB; st=p>=STOP; L=S.project(-400,-300)
     play=lambda n,h,**k: (dm.play(p,n,2.) if st else add(mwalk(p,VB/(.70*h),.06*(ord(n[0])%5)),{a:v for a,v in dm.play(p,n,2.).items() if a in('armR','drum','horn','armL','bellR')}))
     bx=dict(root=(0,0,0)); f='calm'
     if st: bx=keys(p,[(7.0,dict(root=(0,0,0),head=0,armR=0)),(7.25,dict(root=(-8,-6,0,.96,1.04),head=-12,armR=-10),ease_out),(7.5,dict(root=(-13,-12,0,.93,1.07),head=-13,armR=-11)),(7.625,dict(root=(12,26,0,1.08,.94),head=8,armR=6)),(7.75,dict(root=(7,14,0,1.04,.97),head=5,armR=4)),(8.5,dict(root=(6,12,0,1.03,.98),head=5,armR=4)),(8.625,dict(root=(-3,-4,0),head=-4,armR=16))]); f=pick(p,[(7.0,'calm'),(7.125,'blink'),(7.6,'shock'),(8.625,'us')])
@@ -71,7 +71,7 @@ def band(S,t):
         it.append((getattr(S,n),X,ground2(X)-(8 if i%2 else 26),h,dict(pose=q,face=fc,seed=40+i,**WARM.get(n,{}))))
     X=x0; it.append((S.bull,X,ground2(X)+26,640,dict(pose=bull,face=f,seed=46,**WARM['bull'])))
     dusk(S,.26,-.45); wave(S,p,grounded(S,p,it),L,rm,.44,shk=.8,hm=S.hm,amb=(1.10,1.07,1.05))
-    stars2(S,t,p,front=True); gust(S,t,(-1010,-560),7,560,2300,80,(8,62),3.0,5)
+    stars2(S,t,p,front=True); gust(S,t,(-520,-460),7,560,2300,80,(8,62),3.0,5)
     puff(S,t,p)
     S.post.update(vig=.22,vcol=(.26,.22,.40),bloom=.34,paper=.26,sat=1.06)
 DISC='uniform vec2 c; uniform float r; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.,-p.y*540.); return vec4(1.,1.,1.,1.-smoothstep(r-90.,r,length(q-c))); }'
@@ -96,8 +96,8 @@ def grounded(S,p,items):
                 P_.soles={}
                 for n in ls:
                     im=skia.Image.open(os.path.join(P_.dir,P_.parts[n]['img'])).toarray(colorType=skia.kRGBA_8888_ColorType)[...,3]; hy=im.shape[0]; P_.soles[n]=[(xx,float(np.where(im[:,xx]>128)[0].max())) for xx in range(0,im.shape[1],max(1,im.shape[1]//24)) if (im[:,xx]>128).any()]
-            M=P_.solve(x,y,h,k.get('pose'),k.get('flip',False),k.get('rot',0),1.,1.,k.get('seed',0),p); low=max(P_.point(M,n,a,b)[1] for n in ls for a,b in P_.soles[n]); lift=max(0.,-(k.get('pose') or {}).get('root',(0,0,0))[2])*h/P_.h if isinstance((k.get('pose') or {}).get('root',0),tuple) else 0.
-            y0=y; y=y+(y-low)-lift*.6+h*.016; k=dict(k,gy=y0)
+            M=P_.solve(x,y,h,k.get('pose'),k.get('flip',False),k.get('rot',0),1.,1.,k.get('seed',0),p); lx,low=max((P_.point(M,n,a,b)[:2] for n in ls for a,b in P_.soles[n]),key=lambda v:v[1]); lift=max(0.,-(k.get('pose') or {}).get('root',(0,0,0))[2])*h/P_.h if isinstance((k.get('pose') or {}).get('root',0),tuple) else 0.
+            y0=y; y=y+(y-low)-lift*.6+h*.016; k=dict(k,gy=y0,gx=float(lx))
         out.append((P_,x,y,h,k))
     return out
 def stars2(S,t,p,front=False):
@@ -138,32 +138,33 @@ def giant(S,t,p,L):
     if k>0: dm.shell_fill(S,1574*H/1540,x=X,y=Y,opacity=k,screen=True)
 # ------------------------------------------------ 23.0 - 25.25: angels rise out of the light behind him, quite calm, and leave upwards. He looks after them
 #    puppet    x0   x1  late  height face
-AN=[('golden',30,40,0.,690,'smile'),('violet',330,500,.125,470,'smile'),('lute',-130,-330,.25,430,'smile')]
+AN=[('golden',30,40,0.,690,'smile'),('violet',330,500,.125,470,'smile'),('lute',-262,-318,.25,430,'smile')]
 def angels(S,t):
     p=step(t); u=t-D2; q=step(u); S.hm=None; S.camera(0,lerp(40,-130,smooth(prog(u,0.,1.625))),0,1.0); sky(S,0,-90,2560,img=S.sky0,bright=.86); L=S.project(0,300); it=[]
     for i,(n,x0,x1,lag,h,f) in enumerate(AN):
-        v=.50+max(0.,q-lag)*1.12; y=700-430*v+34*v*v; x=lerp(x0,x1,ease_out(min(1.,v/2.4))); w=math.sin(q*4.2+i*1.3); hh_=h*lerp(1.05,.86,min(1.,v/2.4)); G_=.80; k=dict(wingL=11*w,wingR=-11*w,head=5*math.sin(q*1.7+i))
+        v=.50+max(0.,q-lag)*1.12; y=700-430*v+34*v*v; x=lerp(x0,x1,ease_out(min(1.,v/2.4))); w=math.sin(q*4.2+i*1.3); hh_=h*lerp(1.05,.86,min(1.,v/2.4)); G_=.80; am=dict(tint=(1.5,1.34,1.02),bright=1.1) if n=='lute' else {}; b=(16,2,-17,-6)[int(q*8+i)%4]; k=dict(wingL=b,wingR=-b,head=5*math.sin(q*1.7+i))          # a slow, full beat of the wings: four poses
         if n=='golden': k.update(armL=10+9*math.sin(q*1.9),armR=-10-9*math.sin(q*1.9))
-        it.append((getattr(S,n),x,y,hh_,dict(face=f,seed=100+i,jitter=.4,gild=G_,glint=.5,rot=3*math.sin(q*1.4+i*2),parts_fx=dict(body=dict(wave=(9,520,-p*4-i,1),wave_pin='top')),pose=k)))
+        it.append((getattr(S,n),x,y,hh_,dict(face=f,seed=100+i,jitter=.4,gild=G_,glint=.5,**am,rot=3*math.sin(q*1.4+i*2),parts_fx=dict(body=dict(wave=(9,520,-p*4-i,1),wave_pin='top')),pose=k)))
     def inside():
         for a in it[::-1]: wave(S,p,[a],L,None,0,rw=5,rim=.7,drop=.0,off=(14,26),amb=(1.12,1.06,.98))
     T=ktear(S,0,300,300,t,grow=1.,between=inside); S.hm=T.group
     for a in it[::-1]:          # what has risen over the edge stands before the page
         with S.group(keep=True) as g: wave(S,p,[a],L,None,0,rw=5,rim=.7,drop=.36,hm=S.hm,off=(14,26),amb=(1.12,1.06,.98))
         S.shader(ABOVE,dict(g=g['tex'],y0=float(S.project(0,330)[1]))) if not getattr(S,'cpu',0) else S.layer(g)
-    tower_far(S,p,-470,456,.66,L,act='up')
+    tower_far(S,p,-509,452,.66,L,act=pick(q,[(0,'hands'),(.5,'half'),(.625,'free')]))          # for once his hands sink: he looks after them
     S.post.update(vig=.22,vcol=(.26,.22,.40),bloom=.42,paper=.26,sat=1.06)
 ABOVE='uniform sampler2D g; uniform float y0; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); return vec4(c.rgb/max(c.a,.001),c.a*(1.-smoothstep(y0-130.,y0+130.,-p.y*540.))); }'
-# ------------------------------------------------ 25.25 - 30.0: the Marotte sees him; she hops to him against the stream; the giant snail comes between
+# ------------------------------------------------ 28.5 - 33.0: the Marotte sees him, far off and small; she hops to him, against the wind that blows out of the hole; she is almost there when the giant snail comes between
 #      from   x   feet  jump rot squash height.  She is close to us at first and gets smaller: she goes to him
-MH=[(0.,(640,900,60,16,1.04,1240)),(.125,(500,900,0,8,.88,1240)),(.25,(490,900,0,5,1.,1240)),(.75,(490,900,46,-3,1.05,1240)),(.875,(486,900,0,-9,.95,1240)),(1.0,(486,900,0,-8,1.,1240)),(1.625,(486,890,0,-3,.86,1220)),(1.75,(400,800,84,-17,1.07,1130)),(1.875,(310,720,92,-11,1.05,1040)),(2.0,(250,660,0,-2,.86,980)),(2.125,(250,656,0,-7,1.,976)),(2.5,(250,650,0,-2,.86,970)),(2.625,(180,600,80,-17,1.07,900)),(2.75,(90,556,88,-11,1.05,840)),(2.875,(30,526,0,-2,.86,800)),(3.0,(30,522,0,-7,1.,796))]
+MH=[(0.,(500,900,46,6,1.04,1240)),(.125,(490,900,0,2,.90,1240)),(.25,(486,900,0,-2,1.,1240)),(.625,(490,900,44,3,1.05,1240)),(.75,(488,900,0,-5,.95,1240)),(.875,(486,900,0,-4,1.,1240)),(1.375,(484,892,0,-3,.86,1225)),(1.5,(400,830,84,-17,1.07,1110)),(1.625,(300,740,92,-11,1.05,1000)),(1.75,(220,664,0,-2,.86,900)),(1.875,(218,660,0,-6,1.,895)),(2.0,(214,656,0,-2,.87,890)),(2.125,(130,590,76,-17,1.07,760)),(2.25,(30,510,78,-11,1.05,640)),(2.375,(-50,452,0,-2,.87,560)),(2.5,(-54,450,0,-5,.94,556)),(2.625,(-120,414,54,-16,1.07,480)),(2.75,(-190,376,52,-10,1.05,420)),(2.875,(-242,352,0,-2,.88,380)),(3.0,(-244,350,0,-9,1.,378))]
+FS=[(-560+118*i+60*rnd('fs',i),352+110*rnd('ft',i),.34+.3*rnd('fu',i),50*rnd('fv',i)-25) for i in range(12)]          # stars that the horn blew down
 def against(S,t):
-    p=step(t); u=p-D3; tu=t-D3; S.hm=None; S.camera(keys(tu,[(0,40),(1.5,40),(2.3,0),(3.2,-30)]),keys(tu,[(0,-24),(1.5,-24),(2.3,30)]),0,keys(tu,[(0,1.42),(1.5,1.42),(2.3,1.10)])); sky(S,60,20,2400,img=S.sky0,bright=.86,z=200); T=ktear(S,-470,-250,330,t,grow=1.); S.hm=T.group; L=S.project(-470,-250); tower_far(S,p,-430,80,.66,L)
-    S.sprite(P+'road_side.png',0,360,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1500,.18,mask=rm['tex']); dusk(S,.22,-.45)
-    far=[('pig',-1330,290),('sheep',-1060,310),('cat',-770,330)]; V=230.          # the stream goes the other way, behind her
-    wave(S,p,grounded(S,p,[(getattr(S,a),x+V*u,ground2(x+V*u)-6,h,dict(pose=mwalk(p,V/(.70*h),i*.3),seed=80+i,face='calm',**WARM.get(a,{}))) for i,(a,x,h) in enumerate(far)]),L,rm,.40,shk=.7,hm=S.hm,amb=(1.02,1.,1.))
-    x,gy,j,ro,sq,hh_=pick(u,MH); foot_at(S,x,gy,70*(1-j/160)); q=dict(crest=-.14*j+6,earL=.2*j-6+(16 if .75<=u<1.6 else 0),earR=-.2*j+6-(16 if .75<=u<1.6 else 0),thread=14*math.sin(p*5),head=(-.35*ro)); fc=pick(u,[(0,dict(eyes='right',brows='up',mouth='flat')),(.75,dict(eyes='left',brows='up',mouth='o')),(1.625,dict(eyes='left',brows='sad',mouth='wobble'))])          # she looks for him | she sees him | she goes to him
-    wave(S,p,[(S.mar,x,gy-j,hh_,dict(rot=ro,face='worry',swap=fc,squash=sq,pose=q,seed=8,sat=.84,contrast=.94))],L,None,0,rw=8,hm=S.hm,off=(16,24),drop=.42,amb=(1.10,1.03,.98))
+    p=step(t); u=p-D3; tu=t-D3; S.hm=None; S.camera(keys(tu,[(0,30),(1.4,30),(2.7,-60)]),keys(tu,[(0,-24),(1.4,-24),(2.7,0)]),0,keys(tu,[(0,1.42),(1.4,1.42),(2.7,1.22)])); sky(S,60,20,2400,img=S.sky0,bright=.86,z=200); T=ktear(S,-150,-132,170,t,grow=1.); S.hm=T.group; L=S.project(-150,-132); tower_far(S,p,-438,-34,.335,L)
+    S.sprite(P+'road_side.png',0,360,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1200,.18,mask=rm['tex']); dusk(S,.22,-.45)
+    for i,(x,y,s_,ro) in enumerate(FS): star(S,i,x,y,s_,ro,sy=.45,glint=.7,shadow=.35,shadow_off=(2,4))
+    gust(S,t,(-150,-150),9,150,1500,64,(-26,52),2.6,7)
+    x,gy,j,ro,sq,hh_=pick(u,MH); foot_at(S,x,gy,.056*hh_*(1-j/160)); q=dict(crest=-.14*j+6,earL=.2*j-6+(16 if .625<=u<1.375 else 0),earR=-.2*j+6-(16 if .625<=u<1.375 else 0),thread=14*math.sin(p*5),head=(-.35*ro)); fc=pick(u,[(0,dict(eyes='left',brows='up',mouth='flat')),(.625,dict(eyes='left',brows='up',mouth='o')),(1.375,dict(eyes='left',brows='sad',mouth='wobble'))])          # she looks: is that he? | it is | she goes to him
+    wave(S,p,[(S.mar,x,gy-j,hh_,dict(rot=ro,face='worry',swap=fc,squash=sq,pose=q,seed=8,sat=.84,contrast=.94))],L,None,0,rw=8*max(.45,hh_/1240),hm=S.hm,off=(16*hh_/1240,24*hh_/1240),drop=.42,amb=(1.10,1.03,.98))
     ts=t+VS; [shake(S,ts,a,7,.4) for a in(16.0,16.5)]
     if ts>=15.6: giant(S,ts,step(ts),L)
     q=prog(ts,16.6,17.5); S.post.update(vig=.26*(1-q),vcol=(.26,.22,.42),bloom=.34+.08*q,paper=.28+.17*q,sat=1.06-.01*q,contrast=1.+.02*q)

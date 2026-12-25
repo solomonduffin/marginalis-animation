@@ -40,7 +40,7 @@ def poet(N,t,cx,k=1.,u=0.):
     return M
 TAU=2*math.pi
 import json,os as _os
-_J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lift2=(44,160),hold=(74,186))          # how the flower leans in his hand, how tall it is
+_J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lift2=(44,160),hold=(94,148))          # how the flower leans in his hand, how tall it is
 def holdout(S,x,y,H,n):
     """the poet of scene 8 in his own later drawings (scenes/s08/bake_folk.py): he looks up; he holds the daisy out to the right"""
     from PIL import Image

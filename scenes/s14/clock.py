@@ -33,7 +33,7 @@ def tau(t):
 # ---- THE FILM'S CLOCK (24 December, 05:40, the director): the scene is 18 s long. Everything in this scene is still timed in the seconds of the 21 s version;
 # old() turns seconds of the film into those: 2.0 s are gone between 2.4 and 4.6, 1.0 s between 15.0 and 17.6. Everything else runs at its own speed.
 # VERSION 4 (24 December, 14:40): 26 s, the longest the brief allows. This clock only drives the two wide views, 0 to W0 and W1 to DUR. Between them palm.py has its own times, in seconds of the film.
-W0,W1,DUR=3.,19.25,22.                                   # end of the first wide view, beginning of the last, end
+W0,W1,DUR=3.,18.25,21.                                   # end of the first wide view, beginning of the last, end
 LUR=2.                                                     # he has fallen out of the sun with a piece of his tower: now it lands, wedged between two houses
 _F=np.array([(0,0.,1.),(2.,2.3,1.3),(2.5,3.1,1.6),(W0,3.9,1.6),(W1,17.6,1.1),(DUR,21.,1.)],float); FILM=[0.]
 def old(s): return round(_old(s),7)                        # rounded: the cuts must fall on the same frame everywhere

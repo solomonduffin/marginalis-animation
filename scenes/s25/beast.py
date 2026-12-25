@@ -7,7 +7,7 @@ def openq(p):
     c=CLOCK; O,N,CH=c['OPEN'],c['SNAP'],c['CHEW']; NC=2; q=pick(p,[(0,1.),(O,.93),(O+.125,.82),(O+.25,.66),(O+.375,.48),(O+.5,.30),(O+.625,.14),(O+.75,.03),(O+.875,-.03),(O+1.,0.)])
     if O+1.<p<N: q=.018*math.sin(p*3.1)
     W=c['SWALLOW']
-    if W<=p<N: q=pick(p,[(W,.62),(W+.125,1.06),(W+.25,1.),(W+.375,.84),(W+.5,1.05),(W+.625,1.),(c['BACK'],0.)])      # it shuts on the rolled-up field and swallows; out of sight it opens again
+    if W<=p<N: q=pick(p,[(W,.62),(W+.125,1.06),(W+.25,1.),(W+.5,.965),(W+.625,1.),(c['BACK'],0.)])      # it shuts on the tree and the caps and swallows; out of sight it opens again
     if p>=N: q=pick(p,[(N,.62),(N+.125,1.05),(N+.25,1.)]+[(CH+.25*i+.125*j,(.86,1.03)[j]) for i in range(NC) for j in(0,1)]+[(c['SPIT']-.125,1.05),(c['SPIT'],.80),(c['SPIT']+.125,.97),(c['SPIT']+.25,1.)])
     return q
 def drop(p):
@@ -93,3 +93,6 @@ def steam(S,t,p,q,dy,k):
     u=t-CLOCK['LAND']
     if 0<=u<1.9:
         for i in range(7): v=clamp(u/1.6); x=MX-880+i*150; S.sprite(C10+f'smoke{i%5}.png',x+(i-3)*46*v**.5,GY-16-190*v**.6-40*(i%3)*v,scale=(.30+.62*v**.5)*(1.1 if i%2 else .85),rot=i*53+26*v,opacity=.72*min(1,u*9)*(1-v)**1.1,flat=.80,flatcol=(.50,.40,.60),edge=0)
+    u=t-CLOCK['SWALLOW']-.125
+    if 0<=u<CLOCK['BACK']-CLOCK['SWALLOW']:          # it has shut on the tree and the caps: dark smoke out of its nostrils and from between its teeth
+        for i,(x,y,dx,g) in enumerate(((92,196,-190,1.),(128,180,-40,.9),(20,372,-230,.8),(250,366,-60,.9),(410,352,40,.8))): v=clamp(u/.95); S.sprite(C10+f'smoke{i%5}.png',x+dx*v**.7,y-300*g*v**.75,scale=g*(.14+.44*v**.6),rot=i*61+34*v,opacity=.86*min(1,u*10+.35)*(1-v)**.6,flat=.88,flatcol=(.055,.03,.07),edge=0)

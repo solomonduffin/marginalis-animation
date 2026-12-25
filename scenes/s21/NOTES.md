@@ -50,14 +50,14 @@ Not the painter's: the two raised hands and her raised sleeve (drawn, with his p
 - The ferryman keeps the head from the February page (browner and sharper than the others), because it is in the first frame.
 
 ## Handover
-out/handover/s21_first.png is frame 0 (the page of the book in s01), unchanged since 15:00; s21_last.png the last frame.
+out/handover/s21_first.png is frame 0 (the page of the book in s01), same picture as since 15:00, exported again from this final; s21_last.png the last frame.
 
 ## For the kit
 S.draw2d (kit/engine.py) hands unmultiplied Skia colours to a shader that expects multiplied ones: every half-transparent stroke comes out much too bright, with hard edges (this made the "pure white one-pixel dashes"). Here vec() in scene.py works round it. Other scenes that draw pale half-transparent strokes will have the same fault.
-@FINAL@
+A final of this scene takes 125 s now (before: 526); the cause was vec(), which painted and converted three full canvases on the processor for every frame.
 
 ## Checks
-@CHECKS@
+Final of 20:21, looked at as single frames and as strips of all poses from 1.5 to 7.25, not in motion. Frame 0 differs from the picture s01 was made from by 0.21 of 255 on average (video compression; the final before: 0.22). Outside the riders' part of the bridge the film is the same as before. tools/acting.py finds no figure to measure here.
 
 MOVED: length 7.5 -> 8.5; drink 1.5 -> 1.4 (the jug does not come down any more); riders 2.0-4.4 -> 1.5-3.6; hand up 4.6 -> 4.9; lute stops 4.75 (same); her hand answers 5.1-5.75 (new); swan 5.7-7.1 -> 6.9-8.05
 

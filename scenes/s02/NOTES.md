@@ -227,3 +227,12 @@ MOVED: 17.75 -> 16.875, breath from the wood
 MOVED: 18.0 -> 17.125, first step; steps to 17.875, he stops at 18.0
 MOVED: new at 18.0 to 18.25, he stands and looks back: wind only
 MOVED: 18.25 -> 18.45, the first trunks cross the lens
+
+## Temporary sound, round 1 (24 December, 20:15; picture of 20:00, 32.0 s)
+Table: audio/cues/s02.json, 50 entries (7 of them the place, 3 music, 1 protected silence, 39 effects); the one before: out/versions/cues_before/s02.json. Tested alone with `audio/mix.py --only s02`; not listened to by a person.
+What plays: light wind in trees from the first picture to 31.35. At 0.0, on the hard cut out of the winter, the first lark, the plough and the harness of the horse. From 1.98 (the boat with the musicians comes in) only the drone and the beat of the song, no tune yet; it stops at 11.5, when the man in red sees the pig. Over it the dog's paws, the sheep, two strokes of the brush, the page (6.5, 7.0), the poet's gasp (7.125), beam (10.0), cap (10.375, 11.0). 11.5 to 13.55 wind and one lark.
+**The tune, twice.** 13.55 to 16.88: the band, merry, `mus_strela_do_dia`; he lands on its beats (14.125, 14.75, 15.375); it is cut when he goes over the snail, and its last note would fall on 17.17: there he lies flat (17.125, the biggest knock of the scene). 19.65 to 23.23: the same line on one gut string (`syn:tune`), only for them; its last note would fall on 23.25: there the book goes up. After that no music at all.
+Then only wind and work: the spade of the man in red at 22.95, 24.5 (his face falls on it), 26.0, 27.5, 29.07, 30.56, farther off each time; one last cap bell (24.0), the Marotte very small (26.875), three slow steps (28.79, 29.59, 30.39), the dark trees (30.7 to 32.1).
+For a composer: the two cuts are the scene. Each time the tune breaks off one note before its end, and something hard stands in the place of that note. Keep 3.6 s from the first note to the missing one. The tune may not come back after 23.25; the lark is heard for the last time at 17.56 and is silent while he is sad.
+To know: in the close view (24.5 to 28.1) the man in red stands still in the picture although his spade is heard; he moves again from 28.125.
+For the neighbours: s24 must be quiet at its end (nothing of s02 begins before 0.0). The wind of s03 comes in from 30.5, that of s02 fades from 30.65; the trees of s02 end 0.15 s into s03.

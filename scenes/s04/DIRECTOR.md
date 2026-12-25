@@ -19,3 +19,7 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. The best scene of the first half. Hold +1 s when the open hand lets the Marotte go: her frightened face in the open palm, then the empty palm. It is the wrong choice of the whole film. Take the second from the climb. The grey child at the end is perfect.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. Longest length 26 s, ALL TIMES STAY (the sound is finished).** Two hands only:
+1. **The most important grip of the film (about 16.0 to 16.9 s) does not grip:** one sees a palm with finger nails, four fingers like sausages beside it, and the tool runs behind it. The hand must CLOSE ROUND the leg of the Compass: back of the hand or fist seen, fingers in front of the gold, thumb over them, the gold visible above and below the fist. Look for a painted closed hand in the kit (docs/cast, the fist that held the Marotte at 13.1 s in this very scene grips well: the same hand, the same way).
+2. **The painted child's fist (10.0 to 12.2 s)** lies on his wrist and his grey hand sticks out stiffly behind it: the child holds his FINGERS or his cuff, his hand hangs softly in it; the child's arm comes from its shoulder, not from its chin.

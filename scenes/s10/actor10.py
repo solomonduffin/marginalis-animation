@@ -40,7 +40,7 @@ def actor(S,t,x,y,q,h=372.,face='wonder',swap=None,flip=True,wind=.4,dim=(1,1,1)
     with S.group(keep=True) as g:
         for i,(a,b,l) in enumerate(capes): S.sprite(S.cape,n[0],n[1],h=2568*1.03*s*l,rot=-a+6*wave*math.sin(p*5.2+i*1.7),flip=(i%2==1)!=(not flip),anchor=(.47 if (i%2==0)==flip else .53,.03),tint=(.84*b,.72*b,.74*b),wave=(60*wave,900,-p*11+i*2,1),wave_pin='top',contrast=1.1,edge=.9)
         back=[d for d in 'LR' if d not in front]
-        draw(LEG,bright=.92)
+        draw(('footL','footR') if q.get('feet') else LEG,bright=.92)          # feet: he crouches, the closed robe hides his legs
         for d in back: draw(AR[d][1:] if False else AR[d],bright=.86)
         S.mesh(S.gown,pts+np.array([3.,5.])*k,shade=np.zeros(pts.shape[:2]),opacity=.35); S.mesh(S.gown,pts,shade=shd)
         if hold and hold[0]=='body': hold[1](f)

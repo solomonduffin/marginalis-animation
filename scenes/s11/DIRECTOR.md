@@ -16,3 +16,8 @@ No gold eyes, no grin, no sleep.
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. The sun as a plug is the best comic timing of the film. The boot is one joke too many: out. No stars in the sky if any are seen (the horn blew them off in s10). The Marotte among the silhouettes at the end is seen for under a second: 1.25 s, lit, looking for him.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. Longest length 21 s.** Two changes at the beginning only:
+1. In the scene before (s25) a giant has blown the hole out: it is BLACK. Here it burns again and nobody saw why; viewers thought they had missed something. So: when the snail shell has slid away the hole in the sky is still black with a thin glowing edge; after 0.75 s it catches fire again from the inside (a flicker, a second flicker, then the full violet blaze in four or five poses) and only THEN the first devil drops out of it. The king on his tower looks up at it.
+2. This first full view of the town stays one second longer before the camera goes in (there is much to see: hole, sun, king, eyes in the houses, painter and devil).
+Everything after that is the same, one second later. First frame (shell) and last frame unchanged. The giant snail that slides out and a second snail behind the tower are on the screen together: take the second one out until the shell is gone, or for good.

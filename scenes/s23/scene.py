@@ -44,7 +44,7 @@ def drawing(p,who):
         n=nr(p,HITS[0][0]); return 'high' if n<-2 else 'high2' if n==-2 else CYC[n%12]
     if p>=HITS[3][0]+.125:
         m=nr(p,HARD); return 'rest' if m<5 else 'look1' if m<7 else 'look2' if m<9 else 'look3'
-    n=nr(p,HITS[1][0]); return 'rest' if n<-8 else CYC[n%12].replace('down','lift2')
+    n=nr(p,HITS[1][0]); return 'rest' if n<-8 else CYC[n%12]
 def man(S,p,who,z):
     d=drawing(p,who); x,y,w,h=S.MJ[f'{who}_{d}']; dx=RX if who=='red' else BX
     for fx,fy,fw in ([(1000,1652,64),(1196,1664,72)] if who=='red' else [(1450,1598,70),(1590,1648,92)]): S.points([[(fx+dx-VX)*K,(fy-VY)*K]],[[fw*K*2.1,15]],[(.10,.07,.05,.34)],z=z)
@@ -63,19 +63,21 @@ def straws(S,p,back):
     for i,(t0,who) in enumerate(HITS):
         n=nr(p,t0); hard=t0==HARD
         if not 0<=n<(16 if hard else 9): continue
-        cx,cy=(1322+RX,1694) if who=='red' else (1742+BX,1606); r=np.random.RandomState(20+i); N=36 if hard else 20; q=[]; T=n/8.+.045
+        cx,cy=(1322+RX,1694) if who=='red' else (1742+BX,1606); r=np.random.RandomState(20+i); N=46 if hard else 17; q=[]; T=n/8.+.045
         for k in range(N):
-            a=r.uniform(-2.7,-.45); v=r.uniform(330,760)*(1.4 if hard else 1.); x0=cx+r.uniform(-60,60); y0=cy+r.uniform(-16,16); land=cy+r.uniform(-26,40); ro=r.uniform(0,360); sp=r.uniform(-420,420); l=r.uniform(12,40); m=r.randint(4); g=2300.; vy=sin(a)*v; vx=cos(a)*v*.42; tl=(-vy+math.sqrt(max(0,vy*vy+2*g*(land-y0))))/g if land>y0 or vy<0 else 0; u=min(T,tl); fl=T>=tl
+            a=-1.57+(-1 if k%2 else 1)*r.uniform(.25,1.32); v=r.uniform(330,760)*(1.5 if hard else 1.); x0=cx+r.uniform(-42,42)+cos(a)*34; y0=cy+r.uniform(-14,14)+sin(a)*12; land=cy+r.uniform(-26,40); ro=r.uniform(0,360); r.uniform(-420,420); l=r.uniform(11,30); m=r.randint(4); g=2500.; vy=sin(a)*v; vx=cos(a)*v*.58; tl=(-vy+math.sqrt(max(0,vy*vy+2*g*(land-y0))))/g if land>y0 or vy<0 else 0; u=min(T,tl); fl=T>=tl
             if (k%2==0)!=back: continue
             if fl and n>(5 if hard else 3)+k%4: continue          # it is one of the many on the floor again
-            q.append((x0+vx*u,y0+vy*u+g*u*u/2,(ro%36-18) if fl else ro+sp*u,l,m,fl))
+            if fl and not back and who=='blue' and x0+vx*u<cx-70: continue          # none lies on his shoe
+            an=math.degrees(math.atan2(vy+g*u,vx))+(ro%36-18)          # a stalk flies along its own way, it does not stand upright
+            q.append((x0+vx*u,y0+vy*u+g*u*u/2,((x0-cx)*.35+ro%26-13) if fl else an,l,m,fl))
         def f(c,q=q):
             for x,y,ro,l,m,fl in q:
-                c.save(); c.translate(x,y); c.rotate(ro); b=l*(.08+.16*((l*3.7)%1))*(1 if m%2 else -1)
-                for col,w,o,al in(((86,70,46),3.6,.8,.4 if fl else .6),(((150,126,76),(174,150,98),(126,104,64),(204,184,134))[m],2.5,-.2,1.),((214,192,134),1.,-.9,.0 if fl else .5)):
-                    pa=skia.Path(); pa.moveTo(-l/2,o); pa.quadTo(0,b+o,l/2,o+.4*b); c.drawPath(pa,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(col[0]/255,col[1]/255,col[2]/255,al),Style=skia.Paint.kStroke_Style,StrokeWidth=w*(.75+.5*((l*7.3)%1)),StrokeCap=skia.Paint.kRound_Cap))
+                c.save(); c.translate(x,y); c.rotate(ro); b=l*(.10+.20*((l*3.7)%1))*(1 if m%2 else -1); th=.8+.5*((l*7.3)%1)
+                for col,w,o,al in(((104,90,66),2.4,.7,.30 if fl else .42),(((146,128,90),(164,146,108),(126,108,74),(186,170,132))[m],1.7,-.1,.95),((206,192,156),.7,-.7,.0 if fl else .45)):
+                    pa=skia.Path(); pa.moveTo(-l/2,o); pa.quadTo(0,b+o,l/2,o+.4*b); c.drawPath(pa,skia.Paint(AntiAlias=True,Color4f=skia.Color4f((col[0]/255)**1.9,(col[1]/255)**1.72,(col[2]/255)**1.9,al),Style=skia.Paint.kStroke_Style,StrokeWidth=w*th,StrokeCap=skia.Paint.kRound_Cap))
                 if m==1:          # an ear
-                    for e in range(4): c.drawOval(skia.Rect.MakeXYWH(l/2-4+e*3.4,-3+(e%2)*2.4,6.5,3.4),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.74,.60,.32,1)))
+                    for e in range(4): c.drawOval(skia.Rect.MakeXYWH(l/2-4+e*3.,-2+(e%2)*1.8,5.2,2.5),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.38,.31,.13,.95)))
                 c.restore()
         if q: ink(S,f,('straw',i,n,back),(cx-620,cy-760,cx+620,cy+130),20 if back else 60)
 # ---------- the pigeons ----------
@@ -128,7 +130,7 @@ def pigeons(S,p,layer):
         else:
             po=('up','mid','down','mid')[m%4]; ro=max(-30,min(30,math.degrees(math.atan2(vy,abs(vx)+1e-3))))*(1 if right else -1)*.8+5*sin(i*3.1)
             if (n>.6 and (m+i)%8==1) or (abs(vx)<9 and w<.3 and m%2): po='bank'
-        s=(k+.085*max(0,n-.2)-.03*(n<.3))*q; S.sprite(S.bird[f'{COLS[i]}_{po}'],(x-VX)*K,(y-VY)*K,scale=s*K,rot=ro,flip=not right,z=900-650*n,anchor=(.5,.5))
+        s=(k+.085*max(0,n-.2)-.03*(n<.3))*q; s*=1+(.38*(1-.6*w)*max(0.,min(1.,(p-6.)/.75)) if i==LAST else 0); fx=dict(tint=(.80,.785,.765) if i!=LAST else (1.,.985,.96),contrast=.9) if COLS[i]=='white' else {}; S.sprite(S.bird[f'{COLS[i]}_{po}'],(x-VX)*K,(y-VY)*K,scale=s*K,rot=ro,flip=not right,z=900-650*n,anchor=(.5,.5),**fx)
 # ---------- the pigs: they only breathe, and now and then one shifts its weight ----------
 def pigs(S,p):
     k=lambda s:(0,0,1,1,1,0,0,0,0,-1,-1,0)[int(p*2+s)%12]; J=S.J

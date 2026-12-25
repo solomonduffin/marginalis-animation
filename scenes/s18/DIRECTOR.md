@@ -44,3 +44,14 @@ Longest length 53 s.
 5. **No one vanishes at a cut** (19.4 and 22.4 s): the angel and the small ones are seen at the edge of the next picture, the child too.
 6. The rope runs through the hands of the angel, the devil and the monk; they lean back with every pull. His shadow is soft, close to him, without a hard line.
 Everything not named here works: leave it. First and last frame as they are.
+
+**Director, 20:45, AFTER THE SECOND VIEWING OF THE WHOLE FILM. In addition to 19:47; where they disagree, this counts. Longest length 58 s.**
+1. **THE STEP INTO THE MARGIN (now 45 to 48 s) is the decision the whole film leads to, and it is over in one second, far away, his head out of the frame.** It becomes a scene of its own, about 5 s, no somersault, one place, nearer than now (he is half the height of the frame, the lower edge of the picture's frame across the middle, the margin with the small ones below):
+   a) he stands at the lower edge of the healed picture, behind him the people go on with their work, nobody needs him; he looks back at them once, content (1 s);
+   b) below, in the margin, the red child looks up to him and stretches out ITS HAND to him, as on the wall in the cave (1 s): the last offered hand of the film;
+   c) he looks down, sees it, his face opens (1 s, held);
+   d) he takes the hand, puts one foot OVER THE FRAME (seen: a red shoe on the gold bar) and steps down to them, slowly, four or five poses, whole in the picture (1.25 s);
+   e) he stands among them, hand in hand, held (0.75 s), before anything else moves or cuts.
+2. **The grey child turns red (now 21 to 24 s): 1 s more**, on its red face and on his face, both in the picture. It answers what he did to it in the cave.
+3. **The thread (24 to 27 s): 1 s more**, one clear pull by the Marotte, he understands; then the end goes from hand to hand (angel, monk, devil) and only then they stand in line.
+4. To pay for it: the great ones go home OVERLAPPING (the next one comes while the last is getting small; each still looks at him): minus 2.5 s. The standing about after the healing (poet, builder, now 43.5 to 45 s): the poet looks at him and gives him the flower, then at once to the step.

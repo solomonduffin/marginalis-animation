@@ -1,1 +1,35 @@
-[]
+[
+{"t":0,"s":"amb_wind_in_trees","g":-17,"in":16.5,"len":9.5,"a":0.8,"r":1.1,"hp":350,"lp":5000,"bus":"amb","note":"July: a light warm wind over the meadow. Takes over from the river and wind of s21 (gone at 1.1); gone 1.0 s into s23"},
+{"t":0,"s":"sfx_skylark_malton","g":-17,"in":62.1,"len":8.6,"a":0.12,"r":0.25,"hp":1500,"pan":0.15,"bus":"amb","rev":0.15,"sp":"air","note":"one lark, high up: a short phrase before the first cut (0.15 to 1.0), three notes at 4.4, and a long phrase in the rest (6.4 to 8.45). It ends with the scene: no larks in November"},
+{"t":0,"s":"syn:cricket","g":-25,"k":{"d":8.7,"seed":22,"rate":2.6},"a":0.6,"r":0.4,"bus":"amb","rev":0.1,"sp":"air","note":"grasshoppers in the hay; they end at the cut"},
+
+{"t":0.5,"s":"syn:pluck","g":-15,"k":{"f":196,"d":2.2,"seed":221,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","key":"the lute goes on","note":"THE LUTE of the four calm pictures, straight on from s21: one chord a second, bass G"},
+{"t":0.5,"s":"syn:pluck","g":-14,"k":{"f":490,"d":2.0,"seed":222,"soft":0.55},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: B. The answer to the tune of s21 (G A B A G) is B A B D B G"},
+{"t":1.5,"s":"syn:pluck","g":-15,"k":{"f":147,"d":2.2,"seed":223,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"bass D. No string at 1.0: there the scythes answer"},
+{"t":1.5,"s":"syn:pluck","g":-14,"k":{"f":441,"d":2.0,"seed":224,"soft":0.55},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: A"},
+{"t":2.5,"s":"syn:pluck","g":-15,"k":{"f":196,"d":2.2,"seed":225,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"bass G"},
+{"t":2.5,"s":"syn:pluck","g":-14,"k":{"f":490,"d":2.0,"seed":226,"soft":0.55},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: B"},
+{"t":3.0,"s":"syn:pluck","g":-18,"k":{"f":294,"d":1.6,"seed":227,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"single string D: she begins to lift the flask"},
+{"t":3.5,"s":"syn:pluck","g":-15,"k":{"f":147,"d":2.2,"seed":228,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"bass D"},
+{"t":3.5,"s":"syn:pluck","g":-14,"k":{"f":588,"d":2.0,"seed":229,"soft":0.55},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: high D, the highest, with the flask up in the sky"},
+{"t":4.0,"s":"syn:pluck","g":-18,"k":{"f":294,"d":1.6,"seed":230,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"D"},
+{"t":4.5,"s":"syn:pluck","g":-16,"k":{"f":196,"d":2.2,"seed":231,"soft":0.7},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"bass G; from here slower and softer, no string between"},
+{"t":4.5,"s":"syn:pluck","g":-15,"k":{"f":490,"d":2.0,"seed":232,"soft":0.6},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: B"},
+{"t":5.5,"s":"syn:pluck","g":-18,"k":{"f":147,"d":2.6,"seed":233,"soft":0.75},"pan":0.12,"bus":"music","rev":0.25,"sp":"air","note":"bass D"},
+{"t":5.5,"s":"syn:pluck","g":-16,"k":{"f":392,"d":2.6,"seed":234,"soft":0.7},"pan":0.12,"bus":"music","rev":0.25,"sp":"air","key":"both men lean on their scythes","note":"tune: home on G; then nothing for the butterflies"},
+{"t":7.5,"s":"syn:pluck","g":-17,"k":{"f":196,"d":4.0,"seed":235,"soft":0.7},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","key":"the string that rings over the cut","note":"one last low G, still on the beat; rings about 1.5 s into s23 (first blow there at 0.75)"},
+
+{"t":0.47,"s":"sfx_sheet_movement","g":-19,"in":12.43,"hit":12.46,"len":0.45,"a":0.02,"r":0.2,"hp":700,"pan":-0.7,"key":"the hay goes up on the fork"},
+{"t":0.885,"s":"syn:whoosh","g":-11,"k":{"d":0.46,"lo":900,"hi":6500,"l":-0.3,"r":-0.05,"peak":0.5,"seed":2201},"at":1.125,"key":"the red man's scythe","note":"blade moves in three poses, 1.0, 1.125, 1.25: the hiss is strongest on the middle one"},
+{"t":0.895,"s":"syn:whoosh","g":-15,"k":{"d":0.44,"lo":1200,"hi":7500,"l":0.55,"r":0.8,"peak":0.5,"seed":2202},"at":1.125,"note":"the second scythe, in step, further right"},
+{"t":1.125,"s":"sfx_sheet_movement","g":-18,"in":14.16,"hit":14.26,"len":0.36,"a":0.03,"r":0.15,"hp":1300,"pan":0.0,"note":"the grass that falls"},
+{"t":1.375,"s":"syn:walk","g":-25,"k":{"n":6,"every":0.25,"seed":2210,"w":0.6},"lp":3000,"pan":[[0,-0.6],[1.3,-0.4]],"note":"the woman's steps, far away: six, 1.375 to 2.625"},
+{"t":2.145,"s":"syn:whoosh","g":-11,"k":{"d":0.46,"lo":900,"hi":6500,"l":-0.3,"r":-0.05,"peak":0.5,"seed":2203},"at":2.375,"key":"the red man's scythe again","note":"2.25, 2.375, 2.5"},
+{"t":2.155,"s":"syn:whoosh","g":-15,"k":{"d":0.44,"lo":1200,"hi":7500,"l":0.55,"r":0.8,"peak":0.5,"seed":2204},"at":2.375,"note":"the second scythe"},
+{"t":2.375,"s":"sfx_sheet_movement","g":-18,"in":14.16,"hit":14.26,"len":0.36,"rate":0.94,"a":0.03,"r":0.15,"hp":1300,"pan":0.05,"note":"the grass that falls"},
+{"t":3.6,"s":"sfx_water_against_wood","g":-17,"in":14.36,"hit":14.43,"len":0.4,"rate":1.6,"a":0.02,"r":0.2,"hp":300,"lp":4000,"pan":-0.35,"key":"the flask is up","note":"it stops beside her head (last pose 3.625): a little water in leather, just after the string"},
+{"t":4.5,"s":"sfx_large_wood_set_down","g":-15,"in":10.95,"hit":11.06,"len":0.35,"rate":1.7,"r":0.18,"lp":2500,"pan":-0.2,"key":"the red man sets his scythe on the ground"},
+{"t":4.65,"s":"syn:breath","g":-21,"k":{"d":0.6,"up":0,"seed":2220},"pan":-0.2,"note":"he breathes out"},
+{"t":5.125,"s":"sfx_wood_creaks_light","g":-19,"in":5.62,"hit":5.72,"len":0.6,"rate":0.75,"r":0.2,"hp":150,"pan":0.6,"key":"the second man leans on his","note":"wood under his weight, as the pole in s21"},
+{"t":5.35,"s":"syn:gust","g":-19,"k":{"d":1.5,"seed":2230,"lo":300,"hi":3200,"peak":0.4},"pan":[[0,-0.7],[1.5,0.6]],"bus":"amb","rep":2,"every":1.6,"note":"a breath of wind through the grass from left to right, 5.4 and 7.0. Nothing for the butterflies"}
+]

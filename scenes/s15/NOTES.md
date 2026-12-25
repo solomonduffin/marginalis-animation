@@ -1,4 +1,29 @@
-# s15 THE FOLDED LAND. VERSION 4 (round 1 of repairs, after the first viewing of the whole film, 24 December), 24.0 s = 576 frames
+# s15 THE FOLDED LAND. VERSION 5 (24 December, evening: the brief after the second viewing of the whole film), 25.0 s = 600 frames
+One want: HOME, and hiding the hole. He makes the valley of the beginning with one arc of the Compass; a hole tears open in it; he folds the land over it: gone; it opens again beside the fold, and now the land folds itself and takes everything. Before this round: `out/versions/s15_c1r1/`. Version 4 (24.0 s): `out/versions/s15_c1r1_v4/`.
+New against version 4: the one fold lasts 1.5 s and is held upright before it goes over; the second hole; hands with five painted fingers; no dark edge round him while the folds carry him; 0.75 s more for his hand to the Marotte; the pale ball sinks half a second quicker.
+Faces: `sad` from the start | `concentrate` 3.25 | `happy`, eyes on the valley, 5.0; laughing from 7.125 | `worry` 9.375 | `concentrate` 11.125 | `happy`, relief, 13.125 | `shock` 14.25 | `sad` 19.625 to the end.
+
+| s | shot | what happens |
+|---|---|---|
+| 0 to 2.75 | A | the pale ball, the camera comes down over the empty plain. He, alone, small, beside the broken-off top of his tower. 1.75 he gets up on his knees |
+| 2.75 to 6.125 | P, he large in front | 3.25 to 3.5 the Compass is set down. 3.625 to 4.25 he draws one arc, bone-white. 4.375 the land lies inside it and runs out in rings; what stands on it stands up like a pop-up book, castle and house 5.375 to 5.75. 5.0 he lifts his face: `happy` |
+| 6.125 to 8.625 | H, close | home. 6.375 the people lift their arms. 7.125 he laughs and lifts his hand to them, five fingers |
+| 8.625 to 10.75 | N1 | the whole valley. 8.875 to 9.25 the hole tears open, small, violet. 9.25 the people start back. 9.375 `worry`, hand to his mouth |
+| 10.75 to 15.875 | N2, near (1.13) | on his knees beside it. 11.375 he takes hold of the land, 11.625 to 11.875 he lifts it, holds it upright till 12.375; it goes over, 12.625 it lies on the hole, his hand on it. 13.125 to 14.25 relief. 14.125 to 14.5 it opens again beside the fold; 14.25 `shock`. 14.75 that strip of field rises by itself and squeezes the hole shut, then more folds, faster. 15.25 one under him throws him up |
+| 15.875 to 25 | C, one shot, no cut | the folds hand him up to the castle (to 17.375), the great folding, quickest 17.4 to 18.4. 18.5 the dark tear round the cap, 19.125 it comes off. 19.625 `sad`. 20.375 to 20.75 the Marotte comes out of the ball and looks after him. 21.0 he sees her; 21.25 he throws himself to the edge, his hand out to her, 2.25 s. 23.5 the folds take her; he dwindles to the upper right. The ball alone |
+
+## Sound events (seconds)
+0 to 1.75 air, the ball rises | 1.75 a stone rolls, one tired bell | 3.25 to 3.5 the Compass is set down (point in the ground 3.5) | 3.625 to 4.25 the scratch of the arc, one stroke | 4.375 to 5.75 the valley: a riffle of card growing outward; castle and house 5.375 to 5.625 | 5.0 HOME, the tune of the valley, to 8.875 | 6.375 the arms go up | 7.125 his hand up, a bell | 8.875 to 9.25 the hole tears, the tune breaks off | 9.25 the people start back | 9.375 bells | 9.25 to 12.625 the hole hums, soft | 11.375 a hand on card | 11.625 to 11.875 the card is lifted; creaks, held, to 12.375 | 12.375 to 12.625 it goes over | 12.625 one flat clap, the hum is cut off | 12.625 to 14.125 silence, relief | 14.125 to 14.5 it tears again, shorter; the hum is back | 14.75 a crack of card by itself (the hum is pressed out by 15.25), 15.0 and 15.125 more | 15.25 to 15.875 all the folds, loud, bells | 15.875 to 17.375 a push eight times a second | 15.875 to 18.4 the great gathering, strongest 17.4 to 18.4 | 18.5 to 19.125 the tear runs round the cap | 19.125 the cap comes off, crumbs | 19.625 to 25 night wind | 20.625 one small bell, hers | 21.25 his bells, he reaches | 23.5 to 23.9 dry clicks, she is folded in | 24.5 to 25 nearly nothing
+The cuts are 2.75, 6.125, 8.625, 10.75, 15.875.
+
+## How it is made now (what is new; the rest as below under version 4)
+- `hands15.py`: the open hand of scene 3 with its own forearms (`assets/cut/s15/palm_*.png, sleeve_*.png`); `fingers(S,P)` puts it on a rig. In the reach of shot C it is 1.45 times larger.
+- `act2.py`: `ta(t)` is the clock of shot A (half a second quicker in its middle, begins as scene 14 leaves it). `land2`: 41, 42, 43 held till `TIP`, 44, 45, 46.
+- `scene.py`: `HI2, HJ2` is the place of the second hole; it is pressed shut in the land states 47 to 49.
+
+---
+# HISTORY: version 4 (24.0 s; its times are half a second to a second off now)
+## s15 THE FOLDED LAND. VERSION 4 (round 1 of repairs, after the first viewing of the whole film, 24 December), 24.0 s = 576 frames
 One want: HOME, and hiding the hole. He makes the valley of the beginning with one arc of the Compass; a hole tears open in it; he folds the land over it, once; gone; then the folding runs on by itself and takes everything. The version of before this round: `out/versions/s15_c1r1/`.
 Faces (tools/acting.py: PASS, 9 faces, none too short): `sad` from the start | `concentrate` 3.75 | `happy`, eyes on the valley, 5.5; laughing from 7.625 | `worry` 9.875 | `concentrate` 11.875 | `happy`, relief, 13.25 | `shock` 14.375 | `sad` 19.25 to the end.
 

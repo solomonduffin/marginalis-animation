@@ -1,6 +1,6 @@
 # s25 THE DEMONS' HOUR, Version 3 (23.0 s, 552 frames; the director's longest length since 15:45)
 **In one line:** everything he forced into order in s06 is carried off to hell, one thing after another, at last his own golden statue; and his hand goes to his own crown: mine is next.
-`scene.py` who does what when; `land.py` the ruled land, the row of trees, the far tower; `beast.py` the hellmouth and the light; `base.py` tools and the shell; `cpu.py` quick layout pictures without the graphics card (22 s for 20 poses: use it when the line is long); `bake.py`, `cuts.json` the pictures in assets/cut/s25/; `try.py` single poses, not in the film. Version 2 is in out/versions/s25_c1r1/.
+`scene.py` who does what when; `land.py` the ruled land, the row of trees, the far tower; `beast.py` the hellmouth and the light; `base.py` tools and the shell; `cpu.py` quick layout pictures without the graphics card (22 s for 20 poses: use it when the line is long); `bake.py`, `cuts.json` the pictures in assets/cut/s25/; Version 2 is in out/versions/s25_c1r1/.
 
 ## What happens
 | s | on screen |

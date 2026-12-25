@@ -20,11 +20,11 @@
 {"t":4.5,"s":"syn:pluck","g":-14,"k":{"f":392,"d":2.4,"seed":54,"soft":0.6},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"tune: home on G; she has seen him, and it dies away by itself while the hands go up"},
 
 {"t":1.5,"s":"sfx_horse_gallop_bridle","g":-17,"in":7.29,"hit":7.33,"len":0.13,"r":0.06,"hp":170,"pan":-0.6,"rev":0.12,"sp":"stone","note":"HOOVES ON THE BRIDGE, single steps cut from a real horse. The falconer sets off"},
-{"t":1.875,"s":"sfx_horse_gallop_bridle","g":-20,"in":9.33,"hit":9.37,"len":0.2,"r":0.08,"hp":170,"rate":0.92,"pan":-0.45,"rev":0.12,"sp":"stone","note":"the second horse sets off"},
+{"t":1.625,"s":"sfx_horse_gallop_bridle","g":-20,"in":9.33,"hit":9.37,"len":0.2,"r":0.08,"hp":170,"rate":0.92,"pan":-0.45,"rev":0.12,"sp":"stone","note":"the second horse sets off"},
 {"t":2.125,"s":"sfx_horse_gallop_bridle","g":-16,"in":7.98,"hit":8.02,"len":0.16,"r":0.07,"hp":170,"pan":-0.63,"rev":0.12,"sp":"stone","key":"the white hoof comes down"},
 {"t":2.5,"s":"sfx_horse_gallop_bridle","g":-19,"in":9.61,"hit":9.65,"len":0.2,"r":0.08,"hp":170,"rate":0.92,"pan":-0.5,"rev":0.12,"sp":"stone","key":"the brown hoof comes down"},
 {"t":2.75,"s":"sfx_horse_gallop_bridle","g":-17,"in":7.52,"hit":7.56,"len":0.12,"r":0.05,"hp":170,"pan":-0.67,"rev":0.12,"sp":"stone"},
-{"t":3.25,"s":"sfx_horse_gallop_bridle","g":-20,"in":9.33,"hit":9.37,"len":0.2,"r":0.08,"hp":170,"rate":0.9,"pan":-0.53,"rev":0.12,"sp":"stone","note":"the second horse stands"},
+{"t":3.75,"s":"sfx_horse_gallop_bridle","g":-20,"in":9.33,"hit":9.37,"len":0.2,"r":0.08,"hp":170,"rate":0.9,"pan":-0.53,"rev":0.12,"sp":"stone","note":"the second horse stands"},
 {"t":3.375,"s":"sfx_horse_gallop_bridle","g":-15,"in":8.27,"hit":8.31,"len":0.16,"r":0.07,"hp":170,"lp":5000,"pan":-0.7,"rev":0.12,"sp":"stone","key":"the white hoof comes down again","note":"last step; he stands at 3.6"},
 
 {"t":4.5,"s":"sfx_wings_cloth","g":-14,"in":6.82,"hit":6.87,"rate":0.8,"len":0.55,"a":0.02,"r":0.2,"hp":350,"pan":-0.72,"rev":0.1,"sp":"air","key":"the falcon beats its wings","note":"two beats, 4.5 and 4.75, as in the picture; it draws the eye to the bridge as his hand goes up. No bell on the falcon: the only small bell in this film is the Marotte"},

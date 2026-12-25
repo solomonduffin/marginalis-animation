@@ -1,5 +1,6 @@
-# VERSION 4 (24 Dec, round 2 of repairs after the stranger). 22.0 s, 528 frames. This part holds over everything below
-Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_grey, halo_saw, sky_c2); arms painted again with `bake_v2.py` (king3).
+# VERSION 5 (24 Dec, after the second viewing of the whole film). 23.0 s, 552 frames. This part holds over everything below
+Before: out/versions/s07_finish/ (version 4, 22.0 s). Only one change: when she has dropped, the camera stays with him (18.75 to 20.0, nearer: zoom 1.7, was 1.22), then the same fall as before, 1.0 s later. Up to 18.875 every frame is the same as in version 4.
+Version 4, before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_grey, halo_saw, sky_c2); arms painted again with `bake_v2.py` (king3).
 
 **The story in one line:** a thing on a throne, one golden stare from first to last; his old friend nestles against him, he looks at her like at an object he has never seen; then the Compass flares, he turns to it, and the hand that still holds her out over the edge opens by itself.
 **His face: ONE, `blank` with the great golden rings, in every frame.** It does not change for her and does not change when she falls. No grin any more: the grin that closed at her and came back at the drop was read as spite.
@@ -35,9 +36,14 @@ Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_gr
 | 17.75 to 18.25 | his other arm drifts out, she hangs beyond the edge of the dais over the dark; the camera draws back | cloth |
 | 18.625, 18.75 | the hand opens, she drops. He looks at the Compass | almost nothing |
 | 18.75 | she screams | one bell, a thin scream falling |
-| 19.0 to 22.0 | the fall: cloud 19.6, trumpeters 20.1, wheel 20.7, yard 21.1 | wind, growing; trumpets 20.1, wheel 20.7 |
-| 21.2 to 21.8 | the ground of the yard ends in a torn vellum edge; stones in the earth; she is under the ground | 21.25 a tearing thud, then the wind swallows all |
-| 21.9583 | last frame: the contract with s08, unchanged (rot -126, 300 tall, centre, streaks y=400 moving 1760 a second) | no cut in the sound |
+| 18.875 to 19.25 | she drops out of the picture (gone at 19.2); meanwhile the camera comes nearer to him | the scream goes down and away |
+| 19.25 to 20.0 | **THE CAMERA STAYS on him**: the same golden stare at the Compass, the empty open hand still out. Nothing moves but the saw and the tassels | only the ratchet and the thin note of the Compass |
+| 20.0 to 23.0 | the fall: the camera lets go of him and catches up with her, she comes in from below at 20.45; cloud 20.6, trumpeters 21.1, wheel 21.7, yard 22.1 | wind, growing; trumpets 21.1, wheel 21.7 |
+| 22.2 to 22.8 | the ground of the yard ends in a torn vellum edge; stones in the earth; she is under the ground | 22.25 a tearing thud, then the wind swallows all |
+| 22.9583 | last frame: the contract with s08, unchanged (rot -126, 300 tall, centre, streaks y=400 moving 1760 a second) | no cut in the sound |
+
+## How the new second is built
+`NR0 NR1` (the camera comes nearer), `ZN XN YN` in `camera`, `T0` (the camera lets go), `WAIT` = 1.0 s between the drop and the fall in `tumble`. The fall hangs on `T0` and `DUR`: move both together.
 
 ## Changed against version 3, and why
 - Director, 15:10 ("one grin on the throne is enough before he touches the Marotte; the rise should not stop at the wheel"): there is no grin at all now, one stare; from the throne to his hand on her it is 3.75 s (was 5.1). The rise is a table of speeds (`_RV`).

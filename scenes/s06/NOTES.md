@@ -1,4 +1,7 @@
-# s06 ORDER: 24.0 s, 576 frames (director, 15:20)
+# s06 ORDER: 25.0 s, 600 frames (director, 20:42)
+**Now four holds (HOLDS in scene.py, action seconds): 13.1 (+0.5, the hats), 13.85 (+0.5, the portraits), 17.25 (+0.75, the painter's tear), 20.25 (+0.75, his own eyes).** Real times: the paragraph of 15:20 below, everything after 13.1 plus 0.5, after 14.35 plus 1.0.
+
+## State of 15:20 (24.0 s)
 **Two holds were added in scene.py (HOLDS, inner()): the painter's tear and his own eyes. All times below this paragraph are ACTION seconds. Real seconds of the scene: up to 17.25 the same; from there to 20.25 add 0.75; after 20.25 add 1.5.** So: cut to the flower 18.125, the hand closes 18.875, IT BREAKS 19.75, his own eyes 20.25 (silence to 22.0), the crown glows 22.0, gold over his eyes 22.125 to 22.375, fingers open 22.625, the flower lies 23.125, the gold line shoots up 23.42, dark 23.56, end 24.0.
 
 # s06 ORDER, VERSION 2, ROUND 2 (24 December, second stranger): 22.5 s, 540 frames

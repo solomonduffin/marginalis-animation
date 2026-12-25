@@ -105,7 +105,7 @@ FX_,FYG,FH=-560.,476.,640.
 SEWF=[dict(t=0,pose=dict(torso=6,head=6,armL=62,foreL=30,armR=48,foreR=44,legL=6,legR=-8),face='concentrate')]
 def fool(S,t,p):
     h=heave(p); e=after(p); q=dict(torso=5-9*h,head=4+7*h,armL=66-6*h,foreL=26+16*h,armR=50-6*h,foreR=36+18*h,legL=10+16*max(0,h),shinL=-6*max(0,h),legR=-12-8*max(0,h),shinR=-10*max(0,h),crest=-8*h)
-    f='concentrate'
+    f='concentrate' if p>=ST0+.25 else 'happy'          # the smile lasts until the first stitch is through
     if e: q=dict(torso=3,head=4,armL=40,foreL=34,armR=30,foreR=30,legL=4,legR=-7); f='happy'          # he still has the thread in his hands
     if p<LIFT_: q=dict(torso=-5,head=(-8,0,0,-1,1),armL=66,foreL=26,armR=-46,foreR=-62,legL=8,legR=-10); f='happy'          # he looks round at them and calls them with his arm
     S.points([(FX_+4,FYG-4)],[(230,30)],(.20,.11,.06,.42))

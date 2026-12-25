@@ -46,7 +46,9 @@ def tree_row(S,t,which,dy=0.):
     for i in which: x,n=TREES[i]; foot(S,x,TY,110); figs(S,t,lambda:tree_(S,x,TY+dy,0,n),off=(12,12),drop=.36)
 def tower(S,t,p):
     """far off: his broken tower, and he, both hands on his head"""
-    k=.50; x,y=-815.-(500 if CLOCK['ROLL']<=t<CLOCK['HATS'] else 0),-128.
+    k=.50; x,y=-815.,-128.
     def fn():
-        S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); h=560*k*1.1; X,Y=x+6*k,y+16*k; b=dict(root=(2*math.sin(p*1.5),0,0),head=6,torso=-3); b.update(onhead(S.fool,X,Y,h,b,True,0,2,p)); S.fool.draw(X,Y,h,t=p,pose=add(dangle(p,.5,1.),b),face='worry',swap={'eyes':'wide'},show=('robe','crown','openL','openR'),sleeves='front',seed=2,flip=True); S.sprite(S.twf,x,y-150*k,w=660*k,anchor=(.5,0))
-    figs(S,t,fn,off=(6,9),drop=.35,amb=1.15,own=.7)
+        S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); h=560*k*1.1; X,Y=x+6*k,y+16*k; down=p>=CLOCK['SPIT']+1.; b=dict(torso=5,head=9,armL=-2,foreLo=6,armR=-8,foreRo=-14) if down else dict(root=(2*math.sin(p*1.5),0,0),head=6,torso=-3)          # when the crown lies there his arms sink: as in the near shot that follows
+        if not down: b.update(onhead(S.fool,X,Y,h,b,True,0,2,p))
+        S.fool.draw(X,Y,h,t=p,pose=add(dangle(p,.5,1.),b),face='shock' if down else 'worry',swap={'eyes':'down' if down else 'wide'},show=('robe','crown','openL','openR'),sleeves='front',seed=2,flip=True); S.sprite(S.twf,x,y-150*k,w=660*k,anchor=(.5,0))
+    figs(S,t,fn,off=(6,9),drop=.35,amb=1.45,own=.9)

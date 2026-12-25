@@ -16,3 +16,5 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. One grin on the throne is enough before he touches the Marotte. The rise should not stop at the wheel. Her song, her worry and her fall: untouched.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. Longest length 23 s.** One change only. When his hand opens (18.75) it looks almost like an accident, and the camera leaves at once. So: the hand opens, she falls out of the picture, and THE CAMERA STAYS on him for one second more: his unmoved face with the golden eyes on the Compass, large enough to read (a little nearer than now), his empty open hand still out. Nothing else moves. Only then the camera goes down after her. Everything before 18.625 and the fall itself stay as they are (the fall simply starts one second later). First and last frame unchanged.

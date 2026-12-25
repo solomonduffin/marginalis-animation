@@ -88,7 +88,7 @@ def falling(S,d,t):
     for x,y,w,im,r0,v in LOOSE:
         u,q=x*.42*k,y*.42*k; S.sprite(d['stone'][im%5],X+u*math.cos(a*.6)-q*math.sin(a*.6),Y+u*math.sin(a*.6)+q*math.cos(a*.6),w=w*.42*k,rot=r0+v*n/8,anchor=(.5,.5),tint=T_,shadow=0,rim=.3*lit)
     S.sprite(d['piece'],X,Y,scale=f,rot=rot,anchor=(540/1134,300/2148),tint=T_,sat=.95,shadow=0,rim=.42*lit)
-    G.draw(S,d['f14'],X-4*k*math.cos(a),Y+4*k,FOOLH*k,dict(**G.KN,torso=8,head=2,armR=16,foreR=118,armL=-6,foreL=-112),'shock',t=t,rot=rot,seed=3,lum=T_,jitter=.4,shadow=0,rim=.42*lit)
+    G.draw(S,d['f14'],X-4*k*math.cos(a),Y+4*k,FOOLH*k,dict(**G.KN,torso=8,head=2,armR=16,foreR=118,armL=-6,foreL=-112),'shock',t=t,rot=rot,seed=3,lum=T_,jitter=.4,shadow=0,rim=.42*lit); parapet(S,X-4*k*math.cos(a),Y+4*k,FOOLH*k/560.,rot,T_)
 def breaks(S,d,x,tint):
     """what falls from it at the jerk: the wall behind right, and stones out of the two bites in the shaft"""
     k=math.floor((clock.FILM[0]-LUR)*8+1e-6)
@@ -109,10 +109,13 @@ def flock(S,t):
     for i in range(7):
         r=np.random.default_rng(300+i).random(5); u=p-.05*i; x=-470+(250+50*r[0])*u-62*i*(1 if i%2 else .6)+30*r[1]; y=-10-46*u*(1+.4*r[2])+44*((i+1)//2)*(1 if i%2 else -1)*.7+12*math.sin(p*3+r[3]*6)
         S.sprite(S.pp['crow'][[0,1,2,1][int(p*8+i*1.7)%4]],x*k,y*k,w=(54+20*r[4])*k,flip=False,rot=-10+6*math.sin(p*2+i),tint=(.30,.16,.17),shadow=0)
+def parapet(S,x,y,k,rot,tint):
+    """the broken piece of battlement before his knees, the same as in the near shots (palm.parapet). k: his size, 1 = as there"""
+    a=math.radians(rot); S.sprite(S.pp['para'],x-24*k*math.sin(a),y+24*k*math.cos(a),w=276*k,rot=rot,anchor=(.5,1.),tint=tint,sat=.95,shadow=.35,shadow_off=(-3*k,4*k),shadow_blur=5*k,rim=.3)
 def fool(S,d,t,p,top,rot,tint):
     """small on his broken tower: on his knees, both arms round the Compass. He does nothing else"""
     import fool14 as G
-    G.draw(S,d['f14'],top[0]-4,top[1]+4,FOOLH,dict(**G.KN,**G.HUG,torso=4,head=-4),'shock',t=t,rot=rot*.6,seed=3,lum=tuple(.98*v for v in tint),edge=1.7/pcam(t)[0],jitter=.5,shadow=0,rim=.12)
+    G.draw(S,d['f14'],top[0]-4,top[1]+4,FOOLH,dict(**G.KN,**G.HUG,torso=4,head=-4),'shock',t=t,rot=rot*.6,seed=3,lum=tuple(.98*v for v in tint),edge=1.7/pcam(t)[0],jitter=.5,shadow=0,rim=.12); parapet(S,top[0]-4,top[1]+4,FOOLH/560.,rot,tint)
 FOOLH=560/.62*TS          # the same size on the same tower as in the near shots (palm.FH, palm.TS)
 def crowd(S,d,t,p,j,tone,tx):
     o=tau(p)                                                                  # the old timing, for what they react to; p keeps the 8 poses

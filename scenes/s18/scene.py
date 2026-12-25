@@ -37,7 +37,7 @@ def camera(S,t):
 # ================================================================ the seated Fool of scene 17 goes on: same rig, new faces and one free hand
 _fool0=S17.fool; _mar0=S17.marotte; T0=S17.DUR
 CALM=dict(S17.CALM); WORRY=dict(eyes='left',brows='worry',mouth='worry'); HAPPY=dict(eyes='left',brows='delight',mouth='delight'); HAPPYF=dict(eyes='down',brows='delight',mouth='delight')
-FACES=[(0,CALM),(.75,WORRY),(BOW1+.375,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(THREAD,CALM),(TORN+.125,dict(eyes='dl',brows='up',mouth='smirk')),(SEES,dict(eyes='left',brows='up',mouth='o')),(KNOWS,HAPPY)]
+FACES=[(0,CALM),(.75,WORRY),(BOW1+.375,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(TORN+.125,dict(eyes='dl',brows='up',mouth='smirk')),(SEES,dict(eyes='left',brows='up',mouth='o')),(KNOWS,HAPPY)]
 #      time, how the head is turned (degrees, dx, dy); -1 = to the right
 HEADS=[(0,(3,14,2)),(.875,(9,14,6)),(BOW1+.375,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(CLOSE1,(-2,14,0)),(TIP-.25,(6,14,4)),(GEO+.25,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(THREAD,(2,14,2)),(TORN,(19,12,14)),(SEES,(4,-4,4)),(KNOWS,(-3,14,0))]
 LEFT=(SEES,KNOWS)          # then he looks over his shoulder at the thread
@@ -114,7 +114,7 @@ class LookUp:
     def __getattr__(s,k): return getattr(s.P,k)
     def draw(s,x,y,h,pose=None,face='calm',swap=None,**k):
         if s.p<24.5 and not s.on:
-            j=round((s.p-(28.-(DUR-CUT0)))*8); d=(0,0,0,1,1,1,1,0,0,0,1,1)[max(0,min(11,j))]; pose={**(pose or {}),'torso':(6.+9.*d,0,0),'head':(6.+2*d,0,0)}; g=(-250.,846.) if d else (-318.,822.); hx,hy=s.P.parts['handL']['at']; best=None
+            j=round((s.p-(28.-(DUR-CUT0)))*8); d=(0,0,0,1,1,1,1,0,0,0,1,1)[max(0,min(11,j))]; pose={**(pose or {}),'torso':(6.+13.*d,0,0),'head':(6.+2*d,0,0)}; g=(-212.,858.) if d else (-318.,822.); x=x+32*d; hx,hy=s.P.parts['handL']['at']; best=None
             for a in range(26,86,6):          # shoulder and elbow are turned until the point of the brush lies on the shell
                 for f in range(-10,71,8):
                     M=s.P.solve(x,y,h,{**pose,'armL':a,'foreL':f},k.get('flip',False),0,1.,0.,k.get('seed',1),k.get('t',0)); q=M['foreL']@mat(hx,hy,-76,1.02,1.02,400,45)@np.array([BRUSHTIP[0],BRUSHTIP[1],1.]); e=math.hypot(q[0]-g[0],q[1]-g[1])+.25*abs(a-56)+.15*abs(f-30)

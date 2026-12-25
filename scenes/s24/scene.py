@@ -10,16 +10,18 @@ sy=lambda Y:(Y-CY)*K
 _Z=[(0,2600),(950,2600),(1150,2100),(1400,1500),(1700,850),(1900,480),(2000,360),(2400,60),(2560,0),(2900,-90)]
 def zy(Y): return float(np.interp(Y,[a for a,_ in _Z],[b for _,b in _Z]))      # how far away the ground is at the height Y of the picture
 # ---- when (seconds)
-UP=.375; HIT=.625; LEAF=.5; DOWN=1.125; FIRST=1.5; HAND=1.75; LAND=2.25; CLOSE=3.5; LAY=3.625; TURN=3.875; GO2=4.125; NOTICE=4.375; LIFT=4.75; COVER=5.5; PAST=6.25; WIN=5.25
-MANIN=4.625; LAMP=6.25; GOB=6.125; OPEN=7.375; INR=7.75; INB=8.375; SHUT=8.625; FAR2=8.625; FAR3=8.875; BOAT=6.75
+UP=.375; HIT=.625; LEAF=.5; DOWN=1.125; FIRST=1.5; HAND=1.75; LAND=2.25; CLOSE=3.5; LAY=3.625; TURN=3.875; GO2=4.125; NOTICE=4.375; LIFT=4.75; UPSH=5.25; BACK=5.375; FACE=5.5; GOB=5.625; GOR=5.75; WIN=5.25
+MANIN=4.75; LAMP=6.25; OPEN=7.375; INB=7.75; INR=8.375; SHUT=8.625; FAR2=8.625; FAR3=8.875; BOAT=6.75
 def lin(u): return u
+def lampa(p): return [.26,.46,.66,.84,1.][min(4,int(round((p-LAMP)*8)))] if p>=LAMP else 0.      # the wick catches and grows, half a second
 def dusk(p): return keys(p,[(0,0.),(1.5,0.),(3.4,.13),(5.6,.46),(7.5,.82),(9.1,1.)],ease=lin)      # the snow cloud takes the light first, then the evening comes; a little with every pose
 def lying(p): return keys(p,[(0,0.),(3.2,0.),(4.3,.15),(5.6,.32),(7.,.50),(8.8,.66),(11,.72)],ease=lin)
 def setup(S):
     for n in('bg2','ltree','oak','house','house_open','room','doorlow','woman','lit2','man','wife','s2_bg','s2_ltree','s2_oak','s2_house'): setattr(S,n,S.tex(P+n+'.png'))
     S.J={n:json.load(open(P+n+'.json')) for n in('ltree','oak','house','room','doorlow','woman','lit','man','wife')}; S.J['pole']=json.load(open(C+'pole.json'))
     S.red=Puppet(S,C+'red2_rig'); S.blue=Puppet(S,C+'blue2_rig'); S.hung=hung(S); S.pole=S.tex(C+'pole2.png'); S.bun=S.tex(C+'bundle.png')
-    a=np.zeros((60,120,4),np.uint8); yy,xx=np.mgrid[0:60,0:120]; w=20-5*np.clip((52-xx)/20,0,1)*np.clip((xx-24)/20,0,1); e=np.hypot(np.maximum(np.abs(xx-60)-34,0),(yy-30)*18/w)/18; e2=np.hypot(np.maximum(np.abs(xx-62)-27,0),(yy-34)*10/w*1.7)/10; dk=np.clip((1-e2)/.4,0,1)[...,None]; a[...,:3]=(np.array([.62,.38,1.])*(1-dk)+np.array([.60,.27,1.])*dk)*255; nz=cv2.GaussianBlur(np.random.RandomState(6).normal(0,1,(60,120)).astype(np.float32),(0,0),3); nz/=nz.std(); a[...,3]=(np.clip((1-e+.24*nz)/.34,0,1)*255).astype(np.uint8); S.step_=S.tex(a,key='s24step6')      # a print in the snow: a hollow in blue shadow, in its middle the ground
+    yy,xx=np.mgrid[0:60,0:120].astype(np.float32); nz=cv2.GaussianBlur(np.random.RandomState(6).normal(0,1,(60,120)).astype(np.float32),(0,0),3); nz/=nz.std(); e=np.minimum(np.hypot((xx-72)/34,(yy-30)/(17-4*np.clip((72-xx)/34,0,1))),np.hypot((xx-22)/14,(yy-31)/12))+.07*nz; v=np.clip((1-e)/.16,0,1); lip=np.clip((yy-30)/22,0,1)*.25
+    a=np.zeros((60,120,4),np.uint8); a[...,0]=a[...,2]=255; a[...,1]=(255*(.40+lip)).astype(np.uint8); a[...,3]=(v*255).astype(np.uint8); S.step_=S.tex(a,key='s24step7')      # a print in the snow, sole and heel: only the light is taken from the snow, the twigs stay as they are
     S.flk=[S.tex(flake(i),key=f's24dab{i}') for i in range(7)]; S.field=field()
     S.palm=(302,64)
 def flake(i,n=96):
@@ -68,12 +70,14 @@ def sb(Y): return float(np.interp(Y,[1940,1985,2346],[.335,.365,1.]))
 R0,R2=(1677.,2558.),(2420.,2398.); B0=(2930.,2346.)
 class Way:
     """a way over the ground, measured in the walker's own steps"""
-    def __init__(s,pts,size,h,t0,t1,n,start=None):
-        s.start=start
+    def __init__(s,pts,size,h,t0,t1,n,start=None,soft=0.):
+        s.start=start; s.soft=soft      # soft: the first steps out of standing are shorter
         P_=[pts[0]]
         for a,b in zip(pts,pts[1:]): P_+=[(a[0]+(b[0]-a[0])*i/40,a[1]+(b[1]-a[1])*i/40) for i in range(1,41)]
         P_=np.array(P_); d=np.diff(P_,axis=0); m=(P_[1:]+P_[:-1])/2; w=np.hypot(d[:,0],d[:,1]*1.5)/np.array([size(y)*h for y in m[:,1]]); s.u=np.r_[0,np.cumsum(w)]; s.P=P_; s.L=s.u[-1]/n; s.n=n; s.t0,s.t1=t0,t1; s.dt=(t1-t0)/n
-    def at(s,u): return float(np.interp(u,s.u,s.P[:,0])),float(np.interp(u,s.u,s.P[:,1]))
+    def at(s,u):
+        if s.soft: x=min(max(u/s.L,0),s.n); u=s.L*(x-s.soft*(1-math.exp(-1.2*x))*(s.n-x)/s.n)
+        return float(np.interp(u,s.u,s.P[:,0])),float(np.interp(u,s.u,s.P[:,1]))
     def feet(s,p):
         """body, the two feet (even, odd) and how high each is lifted; a foot that stands does not move"""
         q=min(max((p-s.t0)/s.dt,0),s.n-1e-6); n=int(q); f=q-n; fall=lambda k:s.L*min(max(k+.5,0),s.n) if k>=0 else 0.
@@ -90,15 +94,17 @@ def reach(Pp,M,par,leg,hip,sole,target,mirror):
     """turn and stretch one leg from the hip (parent pixels) so that its sole stands on the target"""
     piv=Pp.parts[leg]['pivot']; at=Pp.parts[leg]['at']; T=np.linalg.inv(M[par])@np.array([*target,1.]); dx,dy=T[0]-hip[0],T[1]-hip[1]; vx,vy=(sole[0]-piv[0])*(-1 if mirror else 1),sole[1]-piv[1]
     a=math.degrees(math.atan2(dy,dx)-math.atan2(vy,vx)); a=(a+180)%360-180; k=min(max(math.hypot(dx,dy)/math.hypot(vx,vy),.80),1.13); return (a,hip[0]-at[0],hip[1]-at[1],-k if mirror else k,k)
-WR=Way([(1680.,2558.),(2060.,2452.),(2420.,2398.),(2930.,2384.),(3260.,2215.),(3480.,2092.),(3650.,2016.),(3776.,1976.)],sr,1029,GO2,INR,8,start=((1800.,2583.),(1552.,2569.)))
+_P=[(1680.,2558.),(2060.,2452.),(2420.,2398.),(2930.,2384.),(3260.,2215.),(3480.,2092.),(3650.,2016.),(3776.,1976.)]; _W=Way(_P,sr,1029,0,1,8); _M=_W.at(1.5*_W.L)
+WR1=Way([a for a in _P if a[0]<_M[0]-20]+[_M],sr,1029,GO2,GO2+.906,2,start=((1800.,2583.),(1552.,2569.)))      # two steps, then he waits: the other one takes up his bundle in the open
+WR2=Way([_M]+[a for a in _P if a[0]>_M[0]+20],sr,1029,GOR,INR,6,start=(WR1.at(2*WR1.L),WR1.at(1.5*WR1.L)),soft=.6)      # and follows him home
 WB=Way([(2944.,2340.),(3260.,2196.),(3480.,2090.),(3640.,2018.),(3774.,1978.)],sb,800,GOB,INB,5)
 DOWNARM=(-157,-48,95)
 def hung(S):
     """the billhook stays where his fist held it, hanging from the belt, when the hand lets go"""
     M=S.red.solve(0,0,1029,dict(armU=DOWNARM),jitter=0); T=np.linalg.inv(M['torso'])@M['hook']; P_=S.red.parts; v=T@np.array([*P_['hook']['pivot'],1.]); at=P_['beltk']['at']; return (math.degrees(math.atan2(T[1,0],T[0,0]))-P_['beltk'].get('rest',0),v[0]-at[0],v[1]-at[1])
 def walk_red(S,p,way):
-    (X,Y),(a,la),(b,lb),f=way.feet(p); s=sr(Y); h=1029*s*K; lift=26*s; w=math.cos(math.pi*f)*(1 if int(min(max((p-way.t0)/way.dt,0),way.n-1e-6))%2 else -1); q=dict(armU=DOWNARM,beltk=S.hung,head=3); q['torso']=(1.4*math.cos(math.pi*f)+1,0,-9*math.sin(math.pi*f)+7); q['armD']=3*w; px,py=sx(X+3*s),sy(Y)
-    M=S.red.solve(px,py,h,q,flip=True,jitter=0,t=p,seed=3); fa=lambda F,l,far:(sx(F[0]+(24 if far else -16)*sr(F[1])),sy(F[1]-(52 if far else 0)*sr(F[1])-lift*l))
+    (X,Y),(a,la),(b,lb),f=way.feet(p); s=sr(Y); h=1029*s*K; lift=15*s; w=math.cos(math.pi*f)*(1 if int(min(max((p-way.t0)/way.dt,0),way.n-1e-6))%2 else -1); q=dict(armU=DOWNARM,beltk=S.hung,head=3); q['torso']=(1.4*math.cos(math.pi*f)+1,0,-9*math.sin(math.pi*f)+7); q['armD']=3*w; px,py=sx(X+3*s),sy(Y)
+    M=S.red.solve(px,py,h,q,flip=True,jitter=0,t=p,seed=3); fa=lambda F,l,far:(sx(F[0]+(24 if far else -16)*sr(F[1])),sy(F[1]-(40 if far else 0)*sr(F[1])-lift*l))
     q['legL']=reach(S.red,M,'torso','legL',(179,587),(88,374),fa(a,la,False),False); q['legR']=reach(S.red,M,'torso','legR',(319,577),(58,318),fa(b,lb,True),False); return px,py,h,q,Y
 def walk_blue(S,p,way):
     (X,Y),(a,la),(b,lb),f=way.feet(p); s=sb(Y); h=677*s*K; lift=26*s; q=dict(UPR,backb=(0,0,3*math.sin(math.pi*f))); q['skirt']=(14+1.6*math.cos(math.pi*f),0,-22-9*math.sin(math.pi*f)); px,py=sx(X),sy(Y)
@@ -123,12 +129,13 @@ def red(S,p):
     if p>=INR:
         k=n(INR)
         if k>1: return None
-        X,Y=[(3782,1962),(3798,1956)][k]; o['inside']=[.95,.62][k]; s=.285-.01*k; return sx(X),sy(Y),1029*K*s,dict(armU=DOWNARM,beltk=S.hung,head=3,legL=6,legR=-6),Y,o
-    px,py,h,q,Y=walk_red(S,max(p,GO2),WR)
+        X,Y=[(3782,1962),(3798,1956)][k]; o['inside']=[.62,.40][k]; s=.285-.01*k; return sx(X),sy(Y),1029*K*s,dict(armU=DOWNARM,beltk=S.hung,head=3,legL=6,legR=-6),Y,o
+    px,py,h,q,Y=walk_red(S,p,WR2) if p>=GOR else walk_red(S,max(p,GO2),WR1)
+    if GO2+.9<p<GOR: q['head']=[1,-2,-3][min(n(GO2+.9),2)]      # he looks across at his friend and waits
     if p<GO2:
         a=[8,3][min(n(TURN),1)]; M=S.red.solve(px,py,h,dict(q,torso=(-a,0,7)),flip=True,jitter=0,t=p,seed=3); q=dict(q,torso=(-a,0,7),head=2)
         for leg,hip,sole in(('legL',(179,587),(88,374)),('legR',(319,577),(58,318))):
-            M0=S.red.solve(px,py,h,walk_red(S,GO2,WR)[3],flip=True,jitter=0,t=p,seed=3); q[leg]=reach(S.red,M,'torso',leg,hip,sole,S.red.point(M0,leg,*sole),False)
+            M0=S.red.solve(px,py,h,walk_red(S,GO2,WR1)[3],flip=True,jitter=0,t=p,seed=3); q[leg]=reach(S.red,M,'torso',leg,hip,sole,S.red.point(M0,leg,*sole),False)
     return px,py,h,q,Y,o
 def blue(S,p):
     n=lambda t0:int(round((p-t0)*8)); sw={}; hide={'bundle','hands','backb'}; o=dict(swap=sw,hide=hide,flip=False); X,Y=B0; px,py,h=sx(X),sy(Y),677*K; o['cord']=p<LIFT
@@ -136,20 +143,26 @@ def blue(S,p):
         up=[1.6,3.2,4.2,4.2,4.2,2.2,.6][n(.875)] if .875<=p<1.75 else 0.
         return px,py,h,dict(upper=up,head=-up*.4),Y,o
     if p<LIFT: k=n(NOTICE); return px,py,h,dict(upper=[1,2][min(k,1)],head=[3,6][min(k,1)]),Y,o
-    if p<COVER:      # he takes up the bundle and lets the other one pass
+    if p<BACK:      # he takes up the bundle, holds it, heaves it to his shoulder
         k=n(LIFT)
         if k==0: q=dict(upper=-4,head=4)
         elif k==1: hide-={'bundle','hands'}; q=dict(upper=9,head=2,skirt=(3,0,-6),legF=(-2,14,4),legB=(-1,0,4),bundle=(26,-16,40))
+        elif p>=UPSH: sw['skirt']='b'; hide-={'bundle','hands'}; q=dict(upper=20,head=-7,skirt=(8,0,-18),legF=(-15,56,16,1,1.03),legB=(9,-8,-3),bundle=(-14,10,-6))
         else: sw['skirt']='b'; hide-={'bundle','hands'}; q=dict(upper=17,head=-2,skirt=(9,0,-14),legF=(-16,56,16,1,1.02),legB=(9,-8,-4),bundle=(12,-8,16))
         return px,py,h,q,Y,o
-    o['flip']=True; sw['skirt']='b'; hide-={'backb'}; o['strap']=1      # behind the older man's back he has swung it on his own, and turned
+    o['flip']=p>=FACE; sw['skirt']='b'; hide-={'backb'}; o['strap']=1      # it lies on his back; then he turns towards home
     if p<GOB: return px,py,h,dict(UPR,skirt=(14,0,-22),legF=(-26,68,20,1,1.06),legB=(14,-10,-4)),Y,o
     if p>=INB:
         k=n(INB)
         if k>1: return None
-        X,Y=[(3786,1962),(3802,1956)][k]; o['inside']=[.95,.62][k]; s=.355-.012*k; return sx(X),sy(Y),677*K*s,dict(UPR,skirt=(14,0,-22),legF=(-30,68,20,1,1.06),legB=(20,-10,-4)),Y,o
+        X,Y=[(3786,1962),(3802,1956)][k]; o['inside']=[.62,.40][k]; s=.355-.012*k; return sx(X),sy(Y),677*K*s,dict(UPR,skirt=(14,0,-22),legF=(-30,68,20,1,1.06),legB=(20,-10,-4)),Y,o
     px,py,h,q,Y=walk_blue(S,p,WB); return px,py,h,q,Y,o
-def shade(S,X,Y,w,z,k=.34): S.points([[sx(X),sy(Y)],[sx(X),sy(Y)]],[[w*K*1.5,w*K*.34],[w*K*.9,w*K*.2]],[(.05,.05,.08,k*.8),(.04,.04,.06,k)],z=z)
+def shade(S,at,w,z,snow=False,k=1.):
+    """a small dark place under each sole and a faint one between them; on the snow it only takes the light away"""
+    (ax,ay),(bx,by)=at; m=((ax+bx)/2,(ay+by)/2); q=[(ax,ay),(bx,by),m]; z_=[(w*.62,w*.17),(w*.62,w*.17),(w*1.5+abs(ax-bx)*.6,w*.36)]
+    if snow: S.points(q,z_,[(1,.34,1,.95),(1,.34,1,.95),(1,.55,1,.75)],z=z,blend='mul')
+    else: S.points(q,z_,[(.04,.04,.06,.80*k),(.04,.04,.06,.80*k),(.05,.05,.08,.34*k)],z=z)
+SOLES=dict(r=(('legL',88,366),('legR',58,310)),b=(('legF',62,366),('legB',352,406)))
 def polefx(S,p,**fx):
     j=S.J['pole']; n=int(round((p-LAY)*8)); a=[8,20,34,32,33][min(n,4)] if n>=0 else 0; k=int(round((p-HIT)*8)); a+=1.3 if k==0 else -.5 if k==1 else 0
     px,py=1440,2452; S.sprite(S.pole,sx(px),sy(py),scale=K,anchor=((px-j['x'])/j['w'],(py-j['y'])/j['h']),rot=a,z=0,**fx)
@@ -170,10 +183,10 @@ def men(S,p,t,black=None,inside=False):
         r=f(S,p)
         if r is None or (('inside' in r[5])!=inside): continue
         L.append((r[4],who,r))
-    for Y,who,(px,py,h,q,_,o) in sorted(L,key=lambda a:a[0]+(200 if a[1]=='r' and p<PAST else 0)):
+    for Y,who,(px,py,h,q,_,o) in sorted(L,key=lambda a:a[0]):
         z=zy(Y) if Y<2550 else 0; c=o.get('inside'); tint=(1,1,1) if black is None else (black,)*3; fx=dict(edge=0.,z=z,tint=tint)
-        if inside: fx['z']=ZH; fx['tint']=(c*1.5,c*1.05,c*.72) if black is None else (black,)*3
-        if black is None and not inside: shade(S,px/K+CX+(10 if who=='r' else 0),Y+2,(330 if who=='r' else 420)*h/(1029*K if who=='r' else 677*K),z,.32)
+        if inside: fx['z']=ZH; fx['tint']=(c*1.12,c*1.0,c*.86) if black is None else (black,)*3
+        if not inside: Q=S.red if who=='r' else S.blue; M=Q.solve(px,py,h,q,flip=o.get('flip',False),jitter=0,t=p,seed=3); shade(S,[Q.point(M,*a) for a in SOLES[who]],300*K*h/(1029*K if who=='r' else 700*K),z,black==0.,1. if o.get('flip') else .5)
         if who=='b' and p<LIFT+.125 and not inside: S.sprite(S.bun,sx(2607),sy(2193),scale=K,anchor=(0,0),z=z,tint=tint)
         M=(S.red if who=='r' else S.blue).draw(px,py,h,t=t,pose=q,seed=3 if who=='r' else 4,flip=o.get('flip',False),hide=o['hide'],swap=o['swap'],jitter=.3 if p<GO2 else .12,parts_fx=dict(legL=dict(crop=(0,.105,1,1)),legR=dict(crop=(0,.125,1,1))) if who=='r' and o.get('flip') else None,**fx)      # walking, the strip of apron above his knees must not look out at the sides
         if who=='b' and o.get('cord') and black is None: cords(S,M,z)
@@ -181,7 +194,7 @@ def men(S,p,t,black=None,inside=False):
 def prints(S,p):
     """dark steps in the thin snow, exactly where the feet stood"""
     q=[]
-    for w,size,k0 in((WR,sr,1.),(WB,sb,1.25)):
+    for w,size,k0 in((WR1,sr,1.),(WR2,sr,1.),(WB,sb,1.25)):
         for X,Y,k in w.prints(p):
             s=size(Y)*k0; far=k%2; q.append((sx(X+(24 if far else -16)*s),sy(Y-(40 if far else -4)*s),Y,s))
     return q
@@ -193,17 +206,17 @@ def people(S,p,**fx):
 DARK=(.33,.35,.46)
 def cottage(S,p,lamp=False):
     """the big cottage; from the lighting of the lamp on its door is a real door with a room behind it. lamp=True: only what shines, for the light picture"""
-    lit=p>=LAMP; a=[.55,.8,1.][min(2,int(round((p-LAMP)*8)))] if lit else 0; fl=1+.03*math.sin(math.floor(p*4)*2.4); g=lambda v:dict(tint=(v*a*fl,)*3)
+    lit=p>=LAMP; a=lampa(p); fl=1+.03*math.sin(math.floor(p*4)*2.4); g=lambda v:dict(tint=(v*a*fl,)*3)
     if p<WIN:
         if not lamp: lay(S,S.house,S.J['house'],ZH)
         return
-    lay(S,S.room,S.J['room'],ZH,**(g(.80) if lamp else {} if lit else dict(tint=DARK)))
+    lay(S,S.room,S.J['room'],ZH,**(g(.74) if lamp else dict(tint=tuple(v+(1-v)*a for v in DARK))))
     w=int(round((p-WIN)*8))
     if w<5 and not lamp: j=S.J['woman']; S.sprite(S.woman,sx(j['x']-[6,18,36,58,84][w]),sy(j['y']),scale=K,anchor=(0,0),z=ZH)      # she sees how dark it grows and goes in; then the lamp is lit
     men(S,p,p,None if not lamp else .15,inside=True)
     if not(OPEN<=p<SHUT): j=S.J['doorlow']; half=OPEN-.13<p<OPEN or SHUT<=p<SHUT+.12; S.sprite(S.doorlow,sx(j['x']),sy(j['y']),scale=K,anchor=(0,0),sx=.45 if half else 1,z=ZH,**(dict(tint=(0,0,0)) if lamp else {}))
     lay(S,S.house_open,S.J['house'],ZH,**(dict(tint=(0,0,0)) if lamp else {}))      # the wall in front: nobody inside shows through it
-    if lit and not lamp: lay(S,S.lit2,S.J['lit'],ZH)
+    if lit and not lamp: lay(S,S.lit2,S.J['lit'],ZH,opacity=a)
 GRADE='''
 uniform sampler2D A; uniform sampler2D N; uniform sampler2D Lm; uniform float k; uniform float amt; uniform float hor;
 vec4 image(vec2 p){ vec2 u=gl_FragCoord.xy/R; vec3 c=texture(A,u).rgb; vec4 n=texture(N,u); float T=1.02-amt;
@@ -219,7 +232,7 @@ vec4 image(vec2 p){ vec2 u=gl_FragCoord.xy/R; vec3 c=texture(A,u).rgb; vec4 n=te
  return vec4(o,1.); }'''
 def lights(S,p):
     """where the lamp falls, multiplied into the paint: the wall, the snow before the door, the heap of wood; then what shines itself, and who stands in front of it"""
-    a=[.55,.8,1.][min(2,int(round((p-LAMP)*8)))] if p>=LAMP else 0.; fl=1+.035*math.sin(math.floor(p*4)*2.4)
+    a=lampa(p); fl=1+.035*math.sin(math.floor(p*4)*2.4)
     if a:
         cottage(S,p,True); z=ZH; op=1.16 if OPEN<=p<SHUT else 1.; q=[((3950,1700),(560,380),.50),((3782,1760),(300,330),.38),((3850,2050),(880,230),.50*op),((3700,2080),(620,170),.33*op),((4090,1850),(420,300),.18),((3775,2010),(300,150),.30*(op>1))]
         S.points([(sx(x),sy(y)) for (x,y),_,_ in q],[(w*K*1.5,h*K*1.5) for _,(w,h),_ in q],[(1.*e*a*fl,.60*e*a*fl,.20*e*a*fl,1) for *_,e in q],z=z,blend='add')
@@ -227,7 +240,7 @@ def lights(S,p):
         if p>=t0: S.points([(sx(X),sy(Y))],[(r*K*1.7,r*K*1.1)],(.62*min(1,.5+(p-t0)*4),.36*min(1,.5+(p-t0)*4),.11,1),z=zy(Y),blend='add')
     if a: lay(S,S.lit2,S.J['lit'],ZH,tint=(.94*a*fl,)*3); men(S,p,p,.16); lay(S,S.oak,S.J['oak'],ZO,tint=(0,0,0))
 def lamps(S,p):
-    if p>=LAMP: a=[.55,.8,1.][min(2,int(round((p-LAMP)*8)))]; S.points([(sx(3950),sy(1700)),(sx(3780),sy(1760))],[(380*K,270*K),(230*K,330*K)],[(.20*a,.105*a,.03*a,1),(.12*a,.062*a,.016*a,1)],z=ZH,blend='add')
+    if p>=LAMP: a=lampa(p); S.points([(sx(3950),sy(1700)),(sx(3780),sy(1760))],[(380*K,270*K),(230*K,330*K)],[(.20*a,.105*a,.03*a,1),(.12*a,.062*a,.016*a,1)],z=ZH,blend='add')
     def pane(ps,col):
         def f(c):
             for x,y,w,h in ps: c.drawRect(skia.Rect.MakeXYWH(x,y,w,h),skia.Paint(AntiAlias=True,Color=col))
@@ -267,7 +280,7 @@ def draw(S,t):
         bgmesh(S,S.bg2); people(S,p); smoke(S,p); lay(S,S.ltree,S.J['ltree'],ZL); cottage(S,p); men(S,p,t); polefx(S,p); leaf(S,p); lay(S,S.oak,S.J['oak'],ZO)
     with S.group(keep=True) as N:
         bgmesh(S,S.s2_bg); q=prints(S,p); people(S,p,tint=(0,0,0))
-        for x,y,Y,s in q: S.points([(x,y)],[40*s+3],(1,1,1,1),img=S.step_,z=zy(Y),rot=-14)
+        for x,y,Y,s in q: S.points([(x,y)],[36*s+3],(1,1,1,.85),img=S.step_,z=zy(Y),rot=-12,blend='mul')
         lay(S,S.ltree,S.J['ltree'],ZL,tint=(0,0,0)); lay(S,S.s2_ltree,S.J['ltree'],ZL); lay(S,S.house,S.J['house'],ZH,tint=(0,0,0)); lay(S,S.s2_house,S.J['house'],ZH)
         men(S,p,t,0.); polefx(S,p,tint=(0,0,0)); lay(S,S.oak,S.J['oak'],ZO,tint=(0,0,0)); lay(S,S.s2_oak,S.J['oak'],ZO)
     with S.group(keep=True) as Lg: lights(S,p)

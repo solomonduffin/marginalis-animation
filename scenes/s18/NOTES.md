@@ -1,3 +1,54 @@
+# s18 THE MENDING, version 4 (53.0 s, 24 December, round 2 of repairs)
+
+What the scene must say: the great ones say goodbye and go home of their own will; the small ones stay; the hole is sewn up with the thread from his own torn sleeve, and everybody pulls; the land gets well; somebody in the picture looks at him at last, and he chooses the margin. His feelings in this order and no others: calm, worry, calm, happy, (calm, wonder), happy, concentrate, happy, wonder, happy.
+
+## What happens when (seconds of the scene; the names are those of `timing.py`)
+| s | camera (page units) | what | his face |
+|---|---|---|---|
+| 0-1.75 | -190,100,1.05 (= last frame of s17), from 1.25 back to -90,30,.92 | the wind takes the last leaves into the hole and dies (over by 1.75) | calm, from .75 worry |
+| 1.5-4.125 | -90,30,.92 | the HELLMOUTH comes from the right with fire and devils in its jaws and STOPS at the edge (2.125); 2.5-2.625 it shuts its jaws, the fire is out; 2.875-3.125 it lowers its head to him; he lifts his hand (3.0-3.875); 3.5 it goes in, low, head first, by itself | calm from 2.875 |
+| 4.125-6.5 | same | the many-armed FORM on its clouds stands from 4.625 with open arms, 5.25-5.6 it bows its heads, 5.875 it goes | calm |
+| 6.5-9.125 | -330,20,1.35 | the GIANT'S HAND comes out of its cloud from the right; 7.75 the tip of its finger touches his hand; 8.375 it draws back, closes and goes | calm |
+| 9.125-11.25 | same | the white GEOMETER: stands from 9.625, its eye turns to him 9.875-10.5 (he looks back), 10.625 the lid shuts, 10.75 it goes | calm |
+| 11.25-14.75 | -440,104,1.62 | the LITTLE ANGEL comes, stands from 11.875, 12.5 hand in hand; 14.0-14.625 she goes behind his back and stays there, her hand on his back | happy from 12.625 |
+| 14.75-18.5 | -400,215,1.50, from 16.75 back to -385,170,1.00 | hare (15.0) and gong monk (16.125) one after the other over his open palm, each stands on it for three quarters of a second; 17.125 the other four jump out all together; 18.375 they stand: four behind him in a row, dog and cock on the right | happy |
+| 18.5-21.5 | -290,236,1.80 | THE PAINTED CHILD, alone: grey; 19.375 it has his hand; 19.875-20.875 the red runs through it; 20.875 it smiles | happy |
+| 21.5-24.75 | -590,128,2.0 | WHERE THE THREAD COMES FROM: the torn seam at his shoulder, a loose red end hangs out of it (it is there from the angel on). 22.0 he looks down at it; 22.625 the Marotte bends over and pulls it out, long; 23.25 he looks; 24.0 he looks at the hole and knows | happy, calm from 22.0, wonder from 23.25, happy from 24.0 |
+| 24.75-29.375 | sewing, wide | he stands and calls them with his arm; the thread lies on the ground in front of them; 25.125 they pick it up. Stitches at 25.5, 26.5, 27.5, 28.5 (prick), half a second later all lean back and the hole is a fifth smaller | happy, concentrate from 25.75 |
+| 29.375-33.375 | -160,138,1.36 | 29.5 the fifth stitch; 30.0-31.0 the LAST PULL, slow: slit, line, nothing. 31.0-31.75 NOBODY MOVES. Then the child takes three steps and puts the daisy into the seam at 32.25 | concentrate, happy from 31.25 |
+| 33.375-37.625 | from the seam (2.6) back to -250,104,1.22 | the same stitches, now in the ruined land: 33.5 the pen draws it, he walks in 34.25-35.125, 34.875 colour runs out of the seam; 36.0 the trees unfold, 37.0 the ditch becomes a brook | wonder |
+| 37.625-39.125 | -440,-40,1.60 | 38.0 the eyes in the walls shut, by 38.75 they are windows | wonder |
+| 39.125-41.875 | 190,20,1.06 | 39.875 the flat house gets up; 40.75 all red hats jump and fly away together | wonder |
+| 41.875-45.25 | -20,176,2.05 | 42.5-43.25 the golden poet turns blue; 43.375 he looks AT THE FOOL and holds the daisy out; 44.125 the Fool puts his nose into it | wonder, happy from 44.375 |
+| 45.25-48.0 | to 0,566,.92 | he looks down at his friends; 46.125 one foot over the line of the frame, stops; 47.125 jumps, 47.5 lands on the snail | happy |
+| 48.0-49.5 | CUT to the lower margin | he sits between hares and child and paints: the brush lies on the shell 48.375-48.875 and 49.25-49.5 | concentrate |
+| 49.5-51.625, still to 53.0 | to 0,80,.4655 | the camera goes back while the vine runs round the page (closed 51.25). Last frame as before | he looks up at the land |
+
+## Sound of version 4 (seconds of the scene)
+- Wind .25-1.75, dies. **Hellmouth**: in 1.5-2.125, fire 1.5-2.5, jaws shut 2.5-2.625, a breath 2.875-3.125, goes 3.5, gone 4.125.
+- **Form**: down 4.125, stands 4.625, heads bow 5.25-5.6 (small rattle), goes 5.875, gone 6.5. **Giant's hand**: in from 6.5, finger tip on his hand 7.75 (one soft wooden knock), draws back 8.375, gone 9.125. **Geometer**: down 9.125, stands 9.625, eye turns 9.875, lid shuts 10.625, goes 10.75, gone 11.25. No bang at any of the four.
+- **Little angel**: wings 11.25, stands 11.875, hands touch 12.5, goes behind him 14.0-14.625.
+- **The small ones**: hare leaves the edge 15.125, on his palm 15.25, lands on the ground 16.375, 16.75, 17.125. Gong monk leaves 16.25, palm 16.375, ground 17.5, 17.875, 18.25. Cat and worrier 17.25, ground 17.5, 17.875, 18.25. Dog and cock land 17.5.
+- **Painted child**: comes up 18.75, has his hand 19.375, the red runs 19.875-20.875, smile 20.875.
+- **Thread**: 22.625 the Marotte bends, pulls it out until 23.125; 23.25 he sees; 24.0 he knows.
+- **Sewing**: he calls 24.75; rope picked up 25.125-25.25; pricks 25.5, 26.5, 27.5, 28.5, 29.5; the pulls 26.0, 27.0, 28.0, 29.0, 30.0; the last pull 30.0-31.0, shut 31.0. SILENCE 31.0-31.75. Three small steps from 31.75; daisy 32.25.
+- **Pen** 33.5-34.5; his steps 34.25-35.125; colour from 34.875; trees 36.0; brook 37.0; eyes shut 38.0, windows by 38.75; house 39.875-40.6; hats duck 40.75 and fly 41.0; gold to blue 42.5-43.25; daisy held out 43.375; sniff 44.125.
+- **Over the line**: foot 46.125-46.375, still until 46.875, leap 47.125, lands on the snail 47.5; cut 48.0.
+- **Brush** 48.375 and 49.25. **Vine** round the page 49.5-51.25; whole page from 51.625; end 53.0.
+
+## What to know about version 4
+- `scenes/s17/scene.py` is loaded LIVE: the seated Fool, the Marotte, the edge animals and the daisy are its puppets. If s17 changes them, render this again.
+- `scenes/s19` is pinned to a kept copy of the old page (out/versions/s19_s18page4). From CUT0 on nothing of the page was changed (sheep and builders are moved only before the cut).
+- `great18.turned()`: the angel was drawn with the scene's camera and so cut and mirrored at the edge of the frame; the camera is now centred on her while she is drawn.
+- `TR.page_after(fig=...)` throws the Fool's shadow on the ruled line and the pull of the skin tears it to pieces: fig is None from SEW on, he has the shadow of his puppet only.
+- The Hellmouth can shut its jaws at `SHUT_=(-41,33)`; further, its two pictures come apart. Shut, its body starts as a narrow neck behind the head.
+- `VA.bloom()`: the flower the poet holds out is drawn after the Fool, so that his nose is behind it.
+- `LookUp.draw` (scene.py) turns shoulder and elbow of scene 19's Fool until the tip of the brush lies on the shell; only before BACK.
+- The copy before this round: out/versions/s18_c1r2/.
+
+---
+Below: the notes of version 3, 2 and 1, kept as history. Their times are no longer true.
+
 # s18 THE MENDING, version 3 (53.0 s, 24 December, round 1 of repairs)
 
 What the scene must say: the great ones go home; the small ones stay; the hole is sewn up with the thread from his own torn sleeve; the land gets well; somebody in the picture looks at him at last, and he chooses the margin. His feelings in this order and no others: worry, calm, happy, (calm, wonder), concentrate, happy, wonder, happy.

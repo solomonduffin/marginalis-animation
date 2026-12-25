@@ -29,3 +29,12 @@ Three strangers watched all 24 scenes in one go. This is the most important scen
 6. **The angels:** keep them (beauty comes out as well), but three, of different size and pose, not five copies of one; 1.5 s.
 7. His robe is the closed red cloak with fur of s09, in every shot; at the moment it looks like red trousers.
 Longest length 33 s.
+
+**Director, 20:17: a stranger who knows nothing called this scene CLEAR and told its story in one sentence. For the last repair only this, in this order; 8.0 to 15.7 s is untouchable; longest length 33 s; one final:**
+1. **The outburst: FIVE beings, not six.** The grey stone wedge goes out (nobody recognises it, and it does not come home in s18). Its second goes to the others: each one is already half its full size when it is first seen (it comes out of the light and not from behind the tower) and is LARGE, WHOLE and unhidden for a full second. They must be recognised again later: the giants' hand (s14, s18): open, five fingers spread towards us, solid paper to the last frame, no fading into mist, no loose thumb; the winged eye (s16, s18): the eye open and looking.
+2. **The cut at 22.1 s.** The hell mouth, the fire and the devil may not vanish in a cut: before the cut the big devil goes out of the picture upwards or to the left and the mouth pushes on out of the picture to the right with its smoke (they are on their way into the land: s25), and the border stays torn in the next shot.
+3. **He reacts, seen twice.** When the hooked devil passes he ducks, alone and uncovered; at the angels he takes his hands down and stretches one arm after them, and they fly on without him (that is what the angels mean here: he is left alone).
+4. **The Marotte** looks TO HIM from her first picture on; he is small and far away behind the stream; she hops towards him, one sees that she cannot get through; then the snail.
+5. Hands really on his head in the close view (fingers in the hair or on the crown's rim). The Compass does not change hands between 10.75 and 12.9 s.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM, in addition to 20:17.** Five beings instead of six was right (two more viewers ask for it). And: the hell mouth opens again 18 s later in s25 and is better there. So here the green devil who peels off the border goes OUT (nobody reads it; the border stays whole, no continuity trouble); mouth opens - the devil with the hook comes, he ducks - then at once the big horned head, 0.75 s shorter than now. Longest length 31.5 s.

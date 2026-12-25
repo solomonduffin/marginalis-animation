@@ -5,26 +5,30 @@ from kit.motion import step,add,dangle
 from kit.acting import beats
 import geo,act
 from act import P
-DUR=24.; TP,TH,T1,T2,TC=3.25,6.625,9.125,11.375,15.5         # the cuts. From TC to the end one shot
-SET=3.875; DRAW=4.125; RUNS=4.875; FULL=6.25; T_HAPPY=5.5     # the Compass stands; he draws the arc; the land runs out from it; everything stands; he lifts his face: happy
-GREET=6.875; T_LAUGH=7.625                                  # the people lift their arms to him; he laughs and answers them
-HOLE=9.375; T_FOLK=9.75; T_WORRY=9.875                      # the hole tears open among them
-T_CARE=11.875; GRIP=12.125; FOLD=12.375; GONE=13.; T_GLAD=13.25; RUN1=14.375; BURST=14.875      # he takes hold of the land, folds it over the hole, once; gone; then the folds run on by themselves
-LOOSE=18.75; BYE=19.75; GO=22.375; T_SAD=19.25; MAR=20.; T_SEES=20.625; T_REACH=20.875
+DUR=25.; TP,TH,T1,T2,TC=2.75,6.125,8.625,10.75,15.875       # the cuts. From TC to the end one shot
+SET=3.375; DRAW=3.625; RUNS=4.375; FULL=5.75; T_HAPPY=5.0     # the Compass stands; he draws the arc; the land runs out from it; everything stands; he lifts his face: happy
+GREET=6.375; T_LAUGH=7.125                                  # the people lift their arms to him; he laughs and answers them
+HOLE=8.875; T_FOLK=9.25; T_WORRY=9.375                      # the hole tears open among them
+T_CARE=11.125; GRIP=11.375; FOLD=11.625; TIP=12.375; GONE=12.625; T_GLAD=13.125      # he takes hold of the land; lifts it, holds it upright; it goes over; it lies on the hole, his hand on it: gone; relief
+HOLE2=14.125; T_AGAIN=14.25; RUN1=14.75; BURST=15.25         # it opens again beside it; now the land folds itself, faster and faster
+LOOSE=19.125; BYE=20.125; GO=23.5; T_SAD=19.625; MAR=20.375; T_SEES=21.; T_REACH=21.25
 C=('compass','crown'); CO=('compass','crown','openL'); O=('crown','openL','openR')
+def ta(t):
+    """shot A: the sinking of the pale ball is half a second quicker in its middle; it begins as scene 14 leaves it"""
+    u=min(max(t/1.75,0.),1.); return t+.5*u*u*(3-2*u)
 def old(t):
     """film time -> the time of the 3D frames"""
-    if t<TP: return min(t,2.08)
+    if t<TP: return min(ta(t),2.08)
     if t<LOOSE: return float(geo.spline(t,[(TC,9.3),(TC+.5,9.8),(TC+1.9,12.1),(TC+2.5,13.9),(LOOSE,15.)]))      # quick where the mountain only stands
     if t<GO: return float(geo.spline(t,[(LOOSE,15.0),(BYE,15.98),(GO,16.45)]))
     d=DUR-GO; x=(t-GO)/d; return 16.45*(2*x**3-3*x*x+1)+18.*(3*x*x-2*x**3)+1.*d*(x**3-x*x)      # at the last picture the ball turns at the speed at which scene 16 takes it over
 def camt(t):
     """the camera of shot A goes on settling while the land waits"""
-    u=max(t-1.4,0.); return t-(.25*u*u if u<1 else .25+.5*(u-1))
+    t=ta(t); u=max(t-1.4,0.); return t-(.25*u*u if u<1 else .25+.5*(u-1))
 # ---------------------------------------------------------------- A: he gets up, alone
 HEAP=P(dy=392,dx=-20,hips=-8,torso=-62,legL=34,shinL=-112,legR=2,shinR=-80,head=-26,crest=-30,armL=34,foreL=8,armR=46,foreR=10,h_compass=30)
 PUSH=P(dy=330,dx=-10,hips=-4,torso=-34,legL=62,shinL=-108,legR=0,shinR=-92,head=-30,crest=-22,armL=26,foreL=20,armR=30,foreR=0,h_compass=30)
-BA=[dict(t=0,pose=HEAP,face='sad'),dict(t=2.25,pose=PUSH,face='sad')]
+BA=[dict(t=0,pose=HEAP,face='sad'),dict(t=1.75,pose=PUSH,face='sad')]
 # ---------------------------------------------------------------- N1
 JOY =P(legL=8,shinL=-6,legR=-10,shinR=2,torso=-7,head=2,crest=8,armL=62,foreLo=26,armR=-14,foreR=6,h_compass=20)
 FEAR=P(dx=26,legL=20,shinL=-16,legR=-20,shinR=-6,torso=13,head=-10,crest=24,armL=46,foreLo=88,armR=-12,foreR=4,h_compass=18)
@@ -47,10 +51,11 @@ def landP(p):
     n=int(round((p-RUNS)*8)); return [31,31,32,33,34,35,36,37,38,39,40][n] if n<11 else geo.K2
 # N2: one fold
 LEAN=P(dy=388,dx=-20,hips=-10,torso=-32,head=-2,crest=-10,armL=34,foreL=30,armR=40,foreRo=40,**K_)
-B2=[dict(t=T2,pose=KNEE,face='worry'),dict(t=T_CARE,pose=LEAN,face='concentrate'),dict(t=FOLD+.25,pose=PUSHD,face='concentrate',mv=2),dict(t=GONE-.125,pose=DOWNH,face='concentrate',mv=2),dict(t=T_GLAD,pose=HOPE,face='happy',swap=dict(eyes='down'),mv=3),dict(t=RUN1,pose=BACK,face='shock',mv=2,ant=False),dict(t=BURST,pose=UP,face='shock',mv=3,ant=False)]
+B2=[dict(t=T2,pose=KNEE,face='worry'),dict(t=T_CARE,pose=LEAN,face='concentrate'),dict(t=FOLD+.25,pose=PUSHD,face='concentrate',mv=2),dict(t=GONE-.125,pose=DOWNH,face='concentrate',mv=2),dict(t=T_GLAD,pose=HOPE,face='happy',swap=dict(eyes='down'),mv=3),dict(t=T_AGAIN,pose=BACK,face='shock',mv=2,ant=False),dict(t=BURST,pose=UP,face='shock',mv=3,ant=False)]
 def land2(p):
     if p<FOLD: return geo.K2
-    if p<RUN1: return geo.KF0+min(int(round((p-FOLD)*8)),5)
+    if p<TIP: return geo.KF0+min(int(round((p-FOLD)*8)),2)
+    if p<RUN1: return geo.KF0+3+min(int(round((p-TIP)*8)),2)
     if p<BURST: return [47,47,48,49][min(int(round((p-RUN1)*8)),3)]
     return 16+min(int(round((p-BURST)*8)),6)
 # ---------------------------------------------------------------- C, D: carried up; the cap
@@ -59,7 +64,7 @@ CLNG=P(dy=440,dx=0,hips=2,torso=4,legL=88,shinL=-58,legR=58,shinR=-60,head=-4,cr
 DOWN=P(dy=440,dx=0,hips=2,torso=-20,legL=88,shinL=-58,legR=58,shinR=-60,head=-24,crest=-30,armL=30,foreLo=8,armR=-6,foreR=40,h_compass=-10)
 SEE  =P(dy=440,dx=0,hips=2,torso=-13,legL=88,shinL=-58,legR=58,shinR=-60,head=-10,crest=4,armL=34,foreLo=14,armR=-6,foreR=40,h_compass=-10)      # he sees her
 REACH=P(dy=440,dx=-400,hips=-8,torso=-46,legL=80,shinL=-44,legR=60,shinR=-52,head=12,crest=4,armL=112,foreLo=0,armR=-22,foreR=58,h_compass=-10)      # his hand goes out to her
-TOPS=17.                                                      # the folds have carried him to the top
+TOPS=17.375                                                      # the folds have carried him to the top
 B3=[dict(t=TC,pose=CARR,face='shock'),dict(t=TOPS,pose=CLNG,face='shock'),dict(t=T_SAD,pose=DOWN,face='sad',mv=4),dict(t=T_SEES,pose=SEE,face='sad',mv=3),dict(t=T_REACH,pose=REACH,face='sad',mv=4,ant=False)]
 def climb(t):
     """the folds hand him up: row on his ridge, his height in the picture"""

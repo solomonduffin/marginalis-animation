@@ -139,7 +139,7 @@ if mode=='at':
     for t in [float(x) for x in A[1].split(',')]: q=time.time(); setup(t); print('SETUP',round(time.time()-q,2),flush=True); s.render.filepath=os.path.abspath(f'{OUT}at/{A[2] if len(A)>2 else ""}{t:05.2f}.png'); bpy.ops.render.render(write_still=True); print('RENDER',t,round(time.time()-q,2)); sys.stdout.flush()
     os._exit(0)
 if os.environ.get('TEST'): OUT+='test/'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_percentage=20; s.render.threads_mode='FIXED'; s.render.threads=4      # a quick look without the GPU
-t0=time.time(); lim=88. if mode in('v2','c1') else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
+t0=time.time(); lim=(9e9 if os.environ.get('CPU') else 108.) if mode in('v2','c1') else 150. if A[1].endswith('plan_hand.txt') else float(os.environ.get('CHUNK','85'))
 def knot_frames(): return [('knot',f) for f in range(math.ceil(tl.KN0*24),int(tl.KN1*24)+1)]      # the third form, numbered by the screen
 JOB=[]
 def clo_setup(f):

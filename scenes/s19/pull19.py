@@ -12,7 +12,9 @@ def _nv():
 NV=_nv()
 def v1(t):
     """film time -> time of version 1"""
-    k=int(round((t-7.)*24)); return NV[max(0,min(len(NV)-1,k))]/24
+    k=int(round((t-7.)*24)); v=NV[max(0,min(len(NV)-1,k))]
+    if v>=312: v=math.floor(v+1e-6); v-=v<337 and v%2          # the camera hardly moves any more: whole pictures, on twos until the snail blows, as in version 1
+    return v/24
 def old(t): c=min(CK.clock(v1(t)),PT.TEND); return PT.s19(c)
 def _state(P): return [P['el'],P['az'],math.log(P['dist']),*P['target']]
 _J=_state(old(TJ)); _J1=_state(old(TJ+3/24)); VJ=[(b-a)*8 for a,b in zip(_J,_J1)]          # where the join is and how fast the camera of version 1 moves there

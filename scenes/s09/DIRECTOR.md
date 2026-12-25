@@ -18,3 +18,9 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. The gold falling out of his eyes is the turning point of the film and has the right time. Before it: ONE bulge too many (the second one, with the hand, repeats the first: take it out or let both come in one breath), and the great circle takes 1.25 s too long. Longest length 29 s.
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. Outranks everything above. Longest length 30 s.** The scene is clear and strong. Missing: WHY he does it, and time for the shock.
+1. **Greed, seen, before the great circle closes.** One close view of his face, 1.75 s: golden ring eyes, the grin growing slowly, the light of the closing ring runs over his face from one side to the other (about where the ring closes round the whole page, 9 to 10.5 s): he wants ALL of it. Then he leans on the point.
+2. **The terror gets three seconds** (it has 1.6): the gold crumbles out of his eyes, white eyes, BOTH eyebrows up and afraid (one is still angry now), mouth open, held still.
+3. To pay for it: the small circle on the table before the great one shorter by 1.5 s (one circle, one idea); one bulge less when he presses them down (minus 1 s).
+4. Everything else, also the tear, the black shapes, first and last frame: untouched.

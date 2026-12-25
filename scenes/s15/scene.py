@@ -4,7 +4,7 @@ from kit.hands import fists
 import numpy as np, os, sys, glob, json, math, skia
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,os.path.join(R,'scenes/s15'))
-import importlib,cv2,geo,act,act2; importlib.reload(geo); importlib.reload(act); importlib.reload(act2); from act2 import *; from kit.tear import crack; cv2.setNumThreads(4)
+import importlib,cv2,geo,act,act2; importlib.reload(geo); importlib.reload(act); importlib.reload(act2); from act2 import *; from kit.tear import crack; from hands15 import fingers; cv2.setNumThreads(4)
 CUT={k:v for k,v in np.load(os.path.join(R,'scenes/s15/lid.npz')).items()}; T0=359/24.      # lid.py: the line of the cut in paper coordinates; the frame before the tear, from which the cap is cut
 DIRS=[os.path.join(R,'out/frames3d/s15_rk'),os.path.join(R,'out/frames3d/s15_nk'),os.path.join(R,'out/frames3d/s15_few'),os.path.join(R,'out/frames3d/s15_ink2'),os.path.join(R,'out/frames3d/s15_ink'),os.path.join(R,'out/frames3d/s15_d2')]      # ink.py: the 3D frames gone over with the pen; the bare ones where one is missing
 MOON='''uniform vec3 mp; uniform float dm; vec4 image(vec2 p){ p=(p-vec2(mp.x,-mp.y)/540.)*300./mp.z; float R=.55556,r=length(p),a=1.5/540.*300./mp.z; if(r>R+.02) return vec4(0.); vec3 n=vec3(p/R,sqrt(max(0.,1.-dot(p,p)/R/R))); float l=dot(n,normalize(vec3(-.62,.42,.66)))*.5+.5; vec3 c=mix(vec3(.62,.64,.63),vec3(.93,.90,.82),smoothstep(.30,.36,l)*.5+smoothstep(.52,.56,l)*.5);
@@ -13,7 +13,7 @@ SKY14='''uniform vec3 mp; uniform float T14; vec4 image(vec2 p){ float r=length(
  vec3 b=mix(vec3(.80,.80,.74),vec3(.60,.67,.69),smoothstep(.05,.42,g)); b=mix(b,vec3(.42,.51,.57),smoothstep(.42,.75,g)); b=mix(b,vec3(.33,.42,.50),smoothstep(.75,1.1,g)); return vec4(b,smoothstep(mp.z/540.-.004,mp.z/540.,length(p-vec2(mp.x,-mp.y)/540.))); }'''      # the last sky of scene 14 (scenes/s14/sky.glsl, ecl=1): it dissolves into ours, round the moon, while the lens opens
 SUN=np.array([.811,.507,-.292])       # the way the light travels in world.py
 def setup(S):
-    S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')+glob.glob(d+'/?????.jpg')} for d in DIRS]; S.ft=None; S.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); S.lid=S.tex('assets/cut/s15/lid.png'); S.under=S.tex('assets/cut/s15/lid_under.png'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.near=near_rig(S); S.folk={n:Puppet(S,'assets/cut/cast/'+n) for n in('vil_green','vil_orange','vil_yellow')}; S.home=None; S.top=S.tex('assets/cut/s15/tower_top.png')
+    S.have=[{int(os.path.basename(p)[:5]):p for p in glob.glob(d+'/?????.png')+glob.glob(d+'/?????.jpg')} for d in DIRS]; S.ft=None; S.fool=fingers(S,fists(S,Puppet(S,'assets/cut/fool/motley'))); S.lid=S.tex('assets/cut/s15/lid.png'); S.under=S.tex('assets/cut/s15/lid_under.png'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.near=near_rig(S); S.folk={n:Puppet(S,'assets/cut/cast/'+n) for n in('vil_green','vil_orange','vil_yellow')}; S.home=None; S.top=S.tex('assets/cut/s15/tower_top.png')
     for n in('legA','legB','joint'): S.tex(f'assets/cut/fool/compass/{n}.png')
     for n in('chunk0','stone0','stone1','stone2'): S.tex(f'assets/cut/s14/{n}.png')
 def frame(S,n):
@@ -78,7 +78,6 @@ def under(S,t,M):
     return
 def foolC(S,t):
     a=act2.fool(t); o=old(t)
-    if t>=24.875: return
     CF=geo.camF(o); s=step(t); A=False; mask=None; h=a['h']; d=ramp(geo.told(o),15.2,18.9); a['z']=a['depth']
     # round 1: he sits ON the ridge with both legs over the slope in front of him; nothing cuts him off, and no shadow of his is torn over the folds
     k=(1.-.10*d)*a.get('dim',1.)*(1+.09*calm_k(t))
@@ -93,6 +92,7 @@ def foolC(S,t):
         under(S,t,M)
         S.mesh(S.lid,quad(M,-100,-480,480,480),screen=False,tint=(1.03,1.02,1.))
         S.draw2d(lambda cv:edge(cv,M,t),key=None,screen=True)
+    S.fool.parts['palmL']['scale']=.42*(1.45 if step(t)>=T_REACH+.125 else 1.)      # the hand he stretches out to her is the largest thing about him
     with S.group(keep=True) as g: S.fool.draw(a['x'],a['y'],h,t=t,flip=a.get('flip',False),pose=a['pose'],face=a['face'],swap=a['swap'],show=a['show'],rot=a['rot'],seed=3,jitter=.6,shadow=.30,shadow_off=(1.5,2.5),shadow_blur=max(2.,h*.010),sat=.90,contrast=1.02,tint=(k*.97,k*.95,k*.90))
     on=0.
     if 'isl' not in a: contact(S,a['x']+.02*h,a['y']+.02*h,h*.17,h*.035,.55)
@@ -103,16 +103,8 @@ def foolC(S,t):
             with S.group(keep=True) as lm: S.draw2d(land(o,CF),key=None,screen=True)
             with S.group(keep=True) as sg: pshadow(S,g,a,CF,o)
             S.layer(sg,mask=lm['tex'],opacity=a['sh']*.7*(1-ramp(o,10.6,11.4)))      # lying down he has no long shadow
-    ed=.8*calm_k(t)
-    if ed>0:      # a dark edge of paper all round him, and his shadow close behind him
-        M_=dict(mask=mask,invert=True) if mask is not None else {}
-        with S.group(keep=True) as gg:
-            S.layer_sprite(g,7*h/420.,11*h/420.,flat=1.,flatcol=(.02,.015,.02),opacity=.5*ed)
-            e_=max(1.4,min(2.7,2.7*(h/420.)**1.2))
-            for i in range(12): S.layer_sprite(g,e_*math.cos(i*math.pi/6),e_*math.sin(i*math.pi/6),flat=1.,flatcol=(.055,.035,.03),opacity=ed)
-        S.layer(gg,**M_)
     S.layer(g,**(dict(mask=mask,invert=True) if mask is not None else {}))
-def calm_k(t): return 1-ramp(t,TC+1.625,TC+2.225)      # while the folds carry him: a dark edge round him, the folds behind him a little quieter; on the top he sits against the sky
+def calm_k(t): return 1-ramp(t,TC+1.625,TC+2.225)      # while the folds carry him the folds behind him are a little quieter (no dark edge round him any more); on the top he sits against the sky
 def calm(S,t):
     """the folds behind him lie in quiet shade, so that his blue and ochre stand before them; only the paper, soft towards the outside, never the sky"""
     k=calm_k(t); a=act2.fool(t)
@@ -216,12 +208,12 @@ STONES=[('stone0',2.0,-22.9,.42,10),('chunk0',-2.9,-22.3,1.15,-24),('stone2',-1.
 TOP_=(3.55,-22.0,3.3)      # the top of his tower with the battlements and the great dial: where it lies, its height
 ZA,XA,YA=1.42,1178.,650.       # the page comes nearer: how much, and which point of the picture is then in the middle
 def shotA(S,t):
-    e=ramp(t,.05,1.25); a=plate(S,t); put(S,a); CF=geo.camA(camt(t)); e2=float(geo.ss(t,.9,2.5)); z=1+(ZA-1)*e2; S.camera()      # a little nearer and to the right: the turned frame ends 57 px before the right edge
+    T=ta(t); e=ramp(T,.05,1.25); a=plate(S,t); put(S,a); CF=geo.camA(camt(t)); e2=float(geo.ss(T,.9,2.5)); z=1+(ZA-1)*e2; S.camera()      # a little nearer and to the right: the turned frame ends 57 px before the right edge
     with S.group(keep=True) as G:
-        S.sprite(S.ft,0,0,w=1920); C0=geo.camF(min(t,1.99)); m=geo.pxc(geo.MOON,C0); mp=(float(m[0]),float(m[1]),float(geo.viewc(C0)[4]*geo.MR/np.linalg.norm(geo.MOON-C0[0])))
-        if e<1: S.shader(SKY14,dict(mp=mp,T14=21.+t),opacity=1-e)
-        moon(S,a,CF,t,0.)
-        if t>=.75:
+        S.sprite(S.ft,0,0,w=1920); C0=geo.camF(min(T,1.99)); m=geo.pxc(geo.MOON,C0); mp=(float(m[0]),float(m[1]),float(geo.viewc(C0)[4]*geo.MR/np.linalg.norm(geo.MOON-C0[0])))
+        if e<1: S.shader(SKY14,dict(mp=mp,T14=21.+T),opacity=1-e)
+        moon(S,a,CF,T,0.)
+        if T>=.75:
             F=geo.viewc(CF)[4]; q=geo.pxc(geo.FOOL,CF); up=np.array([0,0,1.]); b=beats(t,BA,seed=3); h=F*geo.FH/q[2]*1.06; A=dict(x=float(q[0]),y=float(q[1]),h=h,world=geo.FOOL,up=up)
             def stone(n,x,y,hh,ro):
                 p=geo.pxc(np.array([x,y,0.]),CF); k=F/p[2]; s=geo.pxc(np.array([x,y,0.])+np.array([.811,.507,0])*hh*1.5,CF); S.draw2d(lambda c:c.drawLine(float(p[0]),float(p[1]-hh*k*.10),float(s[0]),float(s[1]),skia.Paint(AntiAlias=True,StrokeWidth=hh*k*.30,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(.02,.03,.05,.62))),key=None)
@@ -279,7 +271,7 @@ def home(S):
     m=np.abs(ink.astype(np.float32)-raw.astype(np.float32)).max(-1); m=np.clip((cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3),np.uint8)),(0,0),1.6)-9)/14,0,1); m=up(m)[...,None]; a=hr.astype(np.float32); a=a*(1-m)+up(ink).astype(np.float32)*m; d=a-cv2.GaussianBlur(a,(0,0),2.4); a=a+d*.55
     n=np.random.default_rng(5).normal(0,1,a.shape[:2]).astype(np.float32); n=cv2.GaussianBlur(n,(0,0),.9); a=a*(1+n[...,None]*.045); x0,y0=int(HX*HRX-985),int(HY*HRX-555); a=a[max(y0,0):max(y0,0)+1110,x0:x0+1970].clip(0,255).astype(np.uint8); S.home=S.tex(np.ascontiguousarray(np.dstack([a,np.full(a.shape[:2],255,np.uint8)])),key='s15home'); return S.home
 def pic_(p,size=(1920,1080)): im=Image.open(os.path.join(R,p)).convert('RGB'); im=im if im.size==size else im.resize(size,Image.BICUBIC); return np.asarray(im)
-def near_rig(S): return fists(S,Puppet(S,'assets/cut/fool/motley'))
+def near_rig(S): return fingers(S,fists(S,Puppet(S,'assets/cut/fool/motley')))
 def shotH(S,t):
     q=(t-TH)/(T1-TH); z=1+.02*q; S.camera(); S.sprite(home(S),0,0,w=1970*z,screen=True); CF=geo.camN(100.); K=HRX*z; folk(S,t,CF,'home',pic=lambda x,y:((((x+960)-HX)*K,((y+540)-HY)*K),K))
     B=[dict(t=TH,pose=dict(torso=-8,head=6,armL=8,foreLo=10,armR=-26,foreR=20,earL=4,earR=-3),face='happy',swap=dict(eyes='left'),mv=3),dict(t=T_LAUGH,pose=dict(torso=-8,head=10,armL=30,foreLo=118,armR=-26,foreR=20,earL=4,earR=-3),face='happy',mv=4,fs=2)]
@@ -288,10 +280,11 @@ def shotH(S,t):
     S.post.update(bloom=.12,vig=.36,paper=.13,grain=.02,sat=1.0,contrast=1.03,sharpen=.16,vcol=(.34,.36,.40))
 # ---------------------------------------------------------------- N: the crack
 HI,HJ=np.linspace(1.42,2.72,7),np.linspace(15.92,15.22,7)      # where the hole lies in the land: rows and columns of the paper
-def hole(S,CF,t,V,op=1.,run=1.):
+HI2,HJ2=np.linspace(1.30,2.45,7),np.linspace(14.90,14.24,7)      # the second one, beside the fold: on the strip of field that then rises first
+def hole(S,CF,t,V,op=1.,run=1.,at=None,seed=4):
     """the hole of the film, small, in the middle of the valley: kit/tear.py, short and wide, laid on the ground. The heart of its light lies up and to the left in both shots, so it is violet in both"""
-    M=np.array([geo.bil(V,float(i),float(j)) for i,j in zip(HI,HJ)]); q=geo.pxc(M,CF); w=.27*np.array([.45,.85,1.,1.05,.95,.75,.4])*geo.viewc(CF)[4]/q[:,2]; r=float(w.max())*3.8; c=q[3,:2]+[-.80*r,-.50*r]
-    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,3.),amb=(.96,.93,.88),seed=4,jag=.14,r=r,center=c)
+    M=np.array([geo.bil(V,float(i),float(j)) for i,j in zip(*(at or (HI,HJ)))]); q=geo.pxc(M,CF); w=.27*np.array([.45,.85,1.,1.05,.95,.75,.4])*geo.viewc(CF)[4]/q[:,2]; r=float(w.max())*3.8; c=q[3,:2]+[-.80*r,-.50*r]
+    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,3.),amb=(.96,.93,.88),seed=seed,jag=.14,r=r,center=c)
 def flapmask(k):
     """the outline of the lifted flap in the picture: what lies behind it is not seen"""
     CF=geo.camN(100+geo.K2/24.); E=[[geo.pxc(p,CF)[:2] for p in geo.edgeF(k,float(i))] for i in np.arange(0,4.51,.5)]
@@ -304,6 +297,7 @@ def flapmask(k):
         for a in E[:1]: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in a],True); cv.drawPath(p,pa)
     return f
 def shotN1(S,t):
+    S.fool.parts['palmL']['scale']=.42
     p=step(t); CF=geo.camN(100.); a=pic(S,2400); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); moon(S,a,CF,5.,5.)
     if p>=HOLE: n=int(round((p-HOLE)*8)); hole(S,CF,t,geo.FV[0],[.30,.66,1.10,1.][min(n,3)],[.55,.85,1.,1.][min(n,3)])
     folk(S,t,CF,'start')
@@ -349,7 +343,7 @@ def man(S,t,CF,B,T_of,right=None,V=None,k=6,holes=()):
     for e in holes(p,T_) if holes else (): S.draw2d(lambda c,e=e:c.drawOval(skia.Rect(float(e[0])-9,float(e[1])-4,float(e[0])+9,float(e[1])+5),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.03,.04,.85))),key=None)
     with S.group(keep=True) as g:
         P.draw(x,y,h,hide=('handL',),shadow=.32,shadow_off=(3,5),shadow_blur=7,**kw); legs(S,*T_,lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handL'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)
-        if not up: P.draw(x,y,h,hide=[n for n in P.parts if n!='foreRo'],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
+        if not up: P.draw(x,y,h,hide=[n for n in P.parts if n not in('foreRo','palmR')],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
     if k==geo.KE or k<=geo.K2 or 31<=k<=46: shadow(S,g,A,CF)
     if not up: contact(S,x-.02*h,y+.012*h,h*.17,h*.02)
     S.layer(g)
@@ -379,10 +373,12 @@ def paintN2(S,t):
             with S.group(keep=True) as g: S.sprite(S.ft,0,0,w=1920)
             with S.group(keep=True) as m: S.draw2d(flapmask(k),key=None)
             S.layer(g,mask=m['tex'])
+    if HOLE2<=p<BURST:      # it is open again, beside his fold; the strip it lies in rises and squeezes it shut
+        n=int(round((p-HOLE2)*8)); u={47:.86,48:.5,49:.26}.get(k,[.34,.72,1.08,1.][min(n,3)]); hole(S,CF,t,V,u,[.55,.85,1.,1.][min(n,3)],(HI2,HJ2),9)
     folk(S,t,CF,'afraid',V=V)
     def right(p):
         if p<GRIP or p>=T_GLAD: return None
-        e=geo.edgeF(min(k,46),.9) if k>=geo.KF0 else geo.edgeF(41,.9); T=geo.pxc(e[1],CF)[:2]
+        e=geo.edgeF(min(k,46),{43:1.6,44:1.05}.get(k,.9)) if k>=geo.KF0 else geo.edgeF(41,.9); T=geo.pxc(e[1],CF)[:2]+({43:[-14.,24.],44:[-34.,14.]}.get(k,[0.,0.]))      # upright, its front corner is behind him: he holds it where one sees the edge, his fingers over it
         if k<geo.KF0: T=geo.pxc(geo.bil(V,.9,17.),CF)[:2]
         return T,min((p-GRIP)*8+1,3)/3.
     man(S,t,CF,B2,lambda p,CF,h,chest:held(chest,h),right=right,V=V,k=k)
@@ -393,7 +389,7 @@ def ikR(P,SO,T):
 def lens(t):
     """the page comes nearer while he is carried up; near for the moment the cap breaks off; then she and he in one picture; at the end the ball alone"""
     s=lambda a,b:float(geo.ss(t,a,b))
-    K=[np.array([1.62,-150.,235.]),np.array([1.98,-435.,479.]),np.array([1.,0,0])]; u=s(TC+.6,LOOSE-1.05); a0=s(LOOSE-1.35,LOOSE-.35); a=s(LOOSE+.375,LOOSE+1.5); b=s(GO,GO+1.3); c=1-s(TC+.2,TC+1.425); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
+    K=[np.array([1.62,-150.,235.]),np.array([1.98,-435.,479.]),np.array([1.,0,0])]; u=s(TC+.6,LOOSE-1.05); a0=s(LOOSE-1.35,LOOSE-.35); a=s(LOOSE+.375,LOOSE+1.5); b=s(GO,GO+1.25); c=1-s(TC+.2,TC+1.425); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
 def tearline(S,t):
     """the cap breaks loose: a dark crack runs over the folds from both sides, with crumbs"""
     if not LOOSE-.625<=step(t)<LOOSE: return

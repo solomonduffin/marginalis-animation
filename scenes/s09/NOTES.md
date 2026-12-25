@@ -1,62 +1,58 @@
-# s09 THE RITUAL, version 4 (29.0 s, 696 frames; 24 December, round 2 of the repairs)
+# s09 THE RITUAL, version 5 (29.5 s, 708 frames; 24 December, after the second viewing of the whole film)
 
-The version before is in out/versions/s09_c1r2/ (code and film, 31.5 s). 0 to 8 s are unchanged except for his free arm at 4.4-5.1. From 8 s on EVERY time has moved.
+The version before (4, 29.0 s) is in out/versions/s09_finish/ (code, notes and film).
+New: his face while the great circle closes (greed), 3 s of terror, the small circle is no longer drawn, two lumps instead of three run off. Everything else is the picture of version 4, only its times have moved.
 
 ## What happens
 | s | on screen | he |
 |---|---|---|
-| 0 to 8.0 | as before: ring, wheels, tower, small circle, the leg of the Compass grows over the frame (4.4-5.1 his free arm is raised above his head; before, a hand without an arm lay on the cape; his feet stand on the floor) | `mad`, gold ring eyes |
-| 8.0 to 10.5 | the great circle, 1.5 s shorter: the pen runs faster and faster, 10.5 it closes | `mad` |
-| 10.6 to 11.85 | the camera runs in; he stands proud until it has arrived; 11.125 both hands on the Compass, 11.375 and 11.625 he leans his whole weight on it | `mad` |
-| 11.85 to 15.375 | the point on the sun (unchanged, 1.25 s earlier): 13.75 it goes through; nothing; 14.25 he bends in; 14.875 the thread of light | `mad` |
-| 15.375 to 17.875 | CLOSE (unchanged): 15.75 the gold dims, 16.125 it breaks and falls, from 16.375 his own eyes, held 1.5 s | `mad`, then `shock` |
-| 17.875 to 22.125 | THE FLOOR. He stands beside the hole and holds the shut Compass up before him: this has done it. 18.5 a lump comes out of the hole; 18.625 he lets the Compass go, it falls over (18.75-19.25); 19.0-19.375 the horned face rises out of the lump; 19.875 leap; 20.25 both hands on its brow; 20.5-21.0 it goes down under his weight; 21.0-22.1 three lumps run off from under his hands, left, up, up; 21.375 he straightens and looks after them | `shock`, `worry` from 19.875 |
-| 22.125 to 24.125 | THE SKY. The three climb behind it and swell together into ONE huge thing that leans over the tower: horned head, a clawed hand on each side (22.375-22.75). 22.875 he ducks, both arms over his head. 23.375-24.0 the skin cracks | `shock` |
-| 24.125 to 24.625 | same view: it bursts, the beam; the thing falls back behind the sky in two poses; he is thrown back | `shock` |
-| 24.625 to 26.375 | THE WHOLE PAGE, framing of film 2:28. 24.66-25.43 light runs once round his gold circle and the page tears open behind it, all the way round; 25.33-26.08 the middle gives way; 25.625 he is thrown up with the light, the Compass in his hand; 25.75-26.25 the top of the tower (the same drawing) breaks off and sinks to the lower left | `shock` |
-| 26.375 to 29.0 | CLOSE to the tear. He falls across the light, large, 26.75 he lands on the broken tower; 26.75-27.125 dark shapes come out of the white; 27.125 he pulls himself up on the Compass, both fists round it, and stares; they stand still until 28.0; 28.0 a first small step, 28.125 he shrinks behind the Compass; 28.375 the giant hand comes over the torn edge above him, all of them grow; white 28.54-28.88 | `shock` |
+| 0 to 5.25 | as before: ring, wheels, tower; 5.0 the point is planted. A thin gold ring springs out of the point in two poses (5.0-5.25) and stays on the floor | `mad`, gold ring eyes |
+| 5.375 to 8.125 | at once the leg of the Compass grows (5.4-6.05) over the frame; 6.2 the pen begins to run; the camera draws back to the whole page; 8.125 the great circle is two thirds round (pen at the lower left) | `mad` |
+| **8.125 to 9.875** | **GREED, close.** The great circle burns behind him; its point runs up the left, over the crown (8.7-8.9) and down the right; its light goes over his face from left to right (middle of the face 8.85). Closed one-sided smile to 8.875, then the grin grows pose by pose (8.875-9.5) and is held | `mad`, gold; mouth `smirk`, then `mad` |
+| 9.875 to 10.85 | the whole page again, where we left it; 10.75 the circle closes, flash | `mad` |
+| 10.85 to 12.1 | the camera runs in; 11.375 both hands on the Compass, 11.625 and 11.875 he leans his whole weight on it | `mad` |
+| 12.1 to 15.625 | the point on the sun: 14.0 it goes through; nothing; 14.5 he bends in; 15.125 the thread of light | `mad` |
+| **15.625 to 19.375** | **CLOSE.** 16.0 the gold dims, 16.375 it breaks and falls (to 17.6): from 16.375 to 19.375 TERROR, 3.0 s: his own white eyes, both eyebrows up and afraid, mouth wide open, still | `mad`, then `shock` |
+| 19.375 to 22.625 | THE FLOOR. He holds the shut Compass up before him; 19.75 a lump comes out of the hole; 19.875 he lets the Compass go, it falls over (to 20.5); 20.125-20.5 the horned face rises; 20.875 leap; 21.25 both hands on its brow; 21.375-21.875 it goes down under his weight; 21.75-22.6 two lumps run off from under his hands, one to the left, one up; 22.0 he straightens and looks after them | `shock`, `worry` from 20.875 |
+| 22.625 to 24.625 | THE SKY. They swell into ONE huge thing that leans over the tower (22.875-23.25). 23.375 he ducks. 23.875-24.5 the skin cracks | `shock` |
+| 24.625 to 25.125 | it bursts, the beam; he is thrown back | `shock` |
+| 25.125 to 26.875 | THE WHOLE PAGE. 25.16-25.93 light runs once round his gold circle and the page tears behind it; 25.83-26.58 the middle gives way; 26.125 he is thrown up, the Compass in his hand; 26.25-26.75 the top of the tower breaks off and sinks | `shock` |
+| 26.875 to 29.5 | CLOSE to the tear. He falls, 27.25 he lands on the broken tower; 27.25-27.625 dark shapes come out of the white; 27.625 he pulls himself up on the Compass and stares; 28.5 a first small step, 28.625 he shrinks; 28.875 the giant hand comes over the torn edge, all of them grow; white 29.04-29.38 | `shock` |
 
 ## Files
-`act3.py` all shots after the hole (times T1..T5 at the top), `scene.py` 0 to 15.375 and `burst()`; `old1()` and `old2()` in scene.py turn film time into the older clocks of the shots. `try_sticks.py` stick figures of the poses without the graphics card. Pictures: `assets/cut/s09/floor_big.jpg`, `d_floor_in.png` (inner wheel, the same cut as in s10).
+`act3.py` greed() and all shots after the hole (times T1..T5 at the top), `scene.py` 0 to 15.625 and `burst()`. Clocks in scene.py: `v4()` film time to the time of version 4, `old1()` and `old2()` to the older clocks of the shots, `oldc()` the same without a jump for heavens and camera. G0, G1: the cut to his face and back. `try_sticks.py` stick figures of the poses without the graphics card. Pictures: `assets/cut/s09/floor_big.jpg`, `d_floor_in.png` (inner wheel, the same cut as in s10).
 
 ## Sound: every event that is heard (seconds in the scene)
-- 0.0 ring hum; 0.6-2.8 wheels start; wind from 2.6; 5.00 the point is planted; 5.25-5.875 small circle; 6.45-7.05 the rod shoots out; 7.35-10.50 the pen (gold scratch, rising, faster from 8.0); planet clicks 9.75, 9.84, 9.94, 10.03, 10.22, 10.31; 10.50 the ring closes: silence
-- 11.125 he grips the Compass (cloth); 11.375, 11.625 his weight on it (brass, two short groans); 11.85 cut to the point
-- 12.25, 12.5, 13.0, 13.5 skin creaks; 13.75 small pop; then nothing
-- 14.25-14.625 bells of the hood, he bends in; 14.875 a thin high tone: the thread of light (goes on until 24.125)
-- 15.75-16.125 the tone sinks with the gold; 16.125 it breaks (a small breath, a lamp goes out); 16.15-17.35 leaf falls (tiny, dry)
-- 18.5-19.125 something runs under the skin (dull, drum skin); 18.625 he opens his hand; 19.0 the Compass hits the floor (brass, one clang, settles 19.25); 19.0-19.375 it pushes up: skin creaks; 19.875 he leaps (cloth, bells); 20.25 both hands slap on it; 20.5-21.0 pressed down (a groan of leather)
-- 21.0-22.1 three run off, one after another (21.0, 21.125, 21.25), three pitches, rising
-- 22.375-22.75 it rises behind the sky (one great swelling creak); 22.875 bells, he ducks; 23.375-24.0 cracks (dry tearing)
-- 24.125 IT BURSTS: big hit, the beam roars; he is thrown back
-- 24.625 cut to the whole page; 24.66-25.43 a fuse runs once round the circle and the page tears behind it (hiss and tearing, rising); 25.33-26.08 the middle gives way (the deepest tear); 25.625 he is thrown up; 25.75-26.25 stone breaks and grinds; from 25.8 leaves and stems (stitches popping, soft)
-- 26.375 cut: he falls (cloth flapping), 26.75 he lands (thud, stone, the Compass clangs beside him); 27.125 he pulls himself up (brass on stone)
-- 27.1-28.0 almost silence: a deep breath behind the light; 28.0 they stir; 28.375 they come: a rising rush of everything; 28.88 all white
+- 0.0 ring hum; 0.6-2.8 wheels start; wind from 2.6; 5.00 the point is planted and a gold ring springs from it (5.0-5.25); NO small circle any more; 5.4-6.05 the rod shoots out; 6.2-8.125 the pen (gold scratch, rising, faster and faster)
+- 8.125 CUT to his face: the pen goes round behind him, left to right, nearest at 8.85; 8.875-9.5 the grin grows (teeth); held to 9.875
+- 9.875 CUT back to the page; 9.875-10.75 the pen, fastest; planet clicks 10.0, 10.09, 10.19, 10.28, 10.47, 10.56; 10.75 the ring closes: silence
+- 11.375 he grips the Compass (cloth); 11.625, 11.875 his weight on it (brass, two short groans); 12.1 cut to the point
+- 12.5, 12.75, 13.25, 13.75 skin creaks; 14.0 small pop; then nothing
+- 14.5-14.875 bells of the hood, he bends in; 15.125 a thin high tone: the thread of light (goes on until 24.625)
+- 16.0-16.375 the tone sinks with the gold; 16.375 it breaks (a small breath, a lamp goes out); 16.4-17.6 leaf falls (tiny, dry); then only the thin tone until 19.375: he does not move
+- 19.75-20.25 something runs under the skin (dull, drum skin); 19.875 he opens his hand; 20.25 the Compass hits the floor (brass, one clang, settles 20.5); 20.125-20.5 it pushes up: skin creaks; 20.875 he leaps (cloth, bells); 21.25 both hands slap on it; 21.375-21.875 pressed down (a groan of leather)
+- 21.75-22.6 two run off, one after another (21.75, 21.875), two pitches, rising
+- 22.875-23.25 it rises behind the sky (one great swelling creak); 23.375 bells, he ducks; 23.875-24.5 cracks (dry tearing)
+- 24.625 IT BURSTS: big hit, the beam roars; he is thrown back
+- 25.125 cut to the whole page; 25.16-25.93 a fuse runs once round the circle and the page tears behind it (hiss and tearing, rising); 25.83-26.58 the middle gives way (the deepest tear); 26.125 he is thrown up; 26.25-26.75 stone breaks and grinds; from 26.3 leaves and stems (stitches popping, soft)
+- 26.875 cut: he falls (cloth flapping), 27.25 he lands (thud, stone, the Compass clangs beside him); 27.625 he pulls himself up (brass on stone)
+- 27.6-28.5 almost silence: a deep breath behind the light; 28.5 they stir; 28.875 they come: a rising rush of everything; 29.38 all white
 
 ## Contracts
-- First frame as before (gold ring, centre (0,0), radius 300, on black). Last frames (28.88 to 29.0): flat #EDE3FF.
-- MOVED: every event after 8.0 (the sound edit made for version 3 is wrong from there on).
+- First frame as before (gold ring, centre (0,0), radius 300, on black). Last frames (29.38 to 29.5): flat #EDE3FF.
+- MOVED against version 4 (29.0 s): 0 to 5.25 same; 5.25 to 6.45 (small circle) is gone; old 6.45-7.35 is now 5.5-6.2; old 8.7-9.625 minus 1.5; 8.125-9.875 is new; old 9.625-17.875 plus 0.25; old 17.875-22.125 is new timing (19.375-22.625); old 22.125 and later plus 0.5.
 
-## Decisions (round 2)
-- The second bulge (the hand on the floor) is out, as the director wrote. In its place three lumps run off from under his hands and he looks after them: he presses one down, three come.
-- In the sky there are no longer three things (wing, face, seven-fingered hand: read as an octopus) but one: horned head and two clawed hands with five fingers each. The wing and the many fingers of the brief are given up for clearness; wings and many hands are seen in the light at the end. The painting pales less than before, so the wheels and lines bend over the shapes as on the floor; only the face lies on paler skin.
-- The Compass is never with its point in the hole any more: he holds it up, lets it fall, it lies on the floor until the burst, flies up in his hand, lands with him.
-- On the whole page nothing but the tear happens until 25.6. His flight is cut in two: up (small, whole page), down across the light (large, close view). The dark shapes come only in the close view, out of the white, without a lower edge.
-- When they come only hands lie over the torn edge; bodies and arms stay behind it (`waiting(..., over=True)`): no cut-off arm, no violet block.
-- `his_circle` tears the page all round with `kit.tear.crack` (six pieces, `white=.32`, so that it reads as light and not as a striped ribbon); the kit's own `arc` is off in this scene.
-- The burst: the stray ends of the great circle in the corners are gone; what pushed at the sky sinks back in two poses.
-
+## Decisions (version 5)
+- The small circle is not drawn at all: the point strikes, a gold ring springs from it, the leg grows. One circle, one idea. The ring stays on the floor because the later shots show it there.
+- The great circle waits while we see his face: the pen is where we left it when we come back, so that we see it close.
+- The brows of his `shock` are `sad` (both inner ends up) in the whole scene; in the close view brows and mouth are drawn once more, dark, over the coloured light.
+- Of the lumps that run off, the one to the upper right (behind his back) is out; the two that are left go where he looks.
 
 ## Still weak
-- 28.4 to 28.7: the coming of the shapes is seen for about 0.4 s before the white takes over; he has shrunk just before it (28.125).
-- 24.67 to 25.45: the fuse is quick (once round in 0.76 s) and while it runs he stands small and still.
-- Between 24.6 and 26.4 he has the Compass in his hand from the moment he is thrown up (25.625); that he catches it is not shown, only lying before and held after.
-- 26.375 to 26.75: the fall is three poses.
-- Why he wants the great circle is still only shown as mad joy; guilt after the light is one pose (he holds the Compass before him, 0.75 s).
-- The angel and the horned one stand side by side in the light: threat or wonder stays open (kept as the director ordered).
-- While the great circle is drawn (8.8 to 9.4) the long rod still disappears behind the drum of the tower.
-- `tower.png` (the card for other scenes) still shows the whole floor wheel with the smaller sun.
-- NOTES of version 3: out/versions/s09_c1r2/NOTES.md.
+- 5.375 to 5.5: the leg swings up from its open place in two poses; quick.
+- 22.0 to 22.625: his look after the two lumps is short (0.6 s).
+- The points of version 4 that were not in the order: 28.9 to 29.2 the coming of the shapes is short; the fall 26.875 to 27.25 is three poses.
+- NOTES of version 4 (with the decisions of round 2): out/versions/s09_finish/NOTES.md.
 
 ---
 # Version 1 (history; paths and times below are of the 23 s version)

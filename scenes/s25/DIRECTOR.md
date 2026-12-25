@@ -36,3 +36,11 @@ Three strangers watched all 24 scenes in one go. The scene does not exist yet in
 5. The tree: the devil's hands ON the trunk, pull, out comes the carrot, held up for a moment, thrown.
 6. The statue stands ON its platform, on shoulders, and slides down it.
 If the length is not enough: the caps go out, not the end.
+
+**Director, 20:24: ACCEPTED (final of 20:17, 23.0 s), a wonderful scene.** Repairer of round 2: only what is visibly BROKEN or unreadable at normal speed; ALL TIMES STAY (the sound is being made on them); one final at most (it takes eight minutes: everybody waits for it). One wish if it costs little: the people and the first two devils a little lighter against the evening (gain on the figures, not on the sky).
+
+**Director, 20:36, AFTER THE SECOND VIEWING OF THE WHOLE FILM. This outranks "all times stay" from 20:24: the sound waits for you. Longest length 23 s.** The viewers: "too many jokes in a row, nobody is hurt; the one really frightening picture, the lit house swallowed by a black claw, is gone in one second". So, fewer things, each longer:
+1. **The rolled-up field goes OUT completely** (8.4 to 10.7 s: it starts in the middle, its hands do not touch, it changes its shape). The tree with the carrot goes into the fire and THE JAWS SHUT on it (the caps with it), 0.75 s, dark smoke. Then the quiet picture.
+2. **The house gets double the time, 3 s:** 1 s nothing but the lit window in the violet evening (a tiny person at the window, if it is easy); then the shadow grows over it slowly, 1.25 s; the window goes dark; 0.75 s black shape against the sky, still.
+3. **The giant**: 0.5 s more on his face before he blows; one sees that he blows AT THE HOLE.
+4. The rest (hats, tree, statue, crown, his hand to his crown) as it is, with the small repairs the viewer named.

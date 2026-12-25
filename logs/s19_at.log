@@ -1,4 +1,8 @@
-[queue] s19 frames: waiting for gpu, 10 in line
+[queue] s19 frames: waiting for gpu, 11 in line
+[queue] s19 frames: waiting for gpu, 11 in line
+[queue] s19 frames: waiting for gpu, 14 in line
+[queue] s19 frames: waiting for gpu, 15 in line
+[queue] s19 frames: waiting for gpu, 15 in line
 --- note from the director, scenes/s19/DIRECTOR.md ---
 # s19 The book closes: the director's brief, version 2 (24 December, 12:30). docs/ACTING.md is part of it.
 **Length now 16 s, new about 16 s (you may take up to 1.5 s more if a hold needs it). In story order:** it is only a book. But look at its margins.
@@ -18,16 +22,15 @@ The brush: he simply sits and watches it go. No painting, no gesture.
 Do not touch the first and last frame, the kiss or the candle. Longest length 17 s.
 ---
 page of scene 18 from out/versions/s19_s18page4
-setup 8.2s
-out/frames/s19_5.25.png
-out/frames/s19_5.50.png
-out/frames/s19_6.25.png
-out/frames/s19_6.75.png
-out/frames/s19_7.20.png
-out/frames/s19_7.34.png
-out/frames/s19_7.39.png
-out/frames/s19_9.50.png
+setup 10.0s
+out/frames/s19_1.60.png
+out/frames/s19_2.80.png
+out/frames/s19_3.05.png
+out/frames/s19_3.30.png
+out/frames/s19_3.55.png
+out/frames/s19_4.40.png
+out/frames/s19_9.70.png
+out/frames/s19_9.79.png
 out/frames/s19_10.09.png
-out/frames/s19_10.17.png
 
 !! THE BRIEF HAS CHANGED at 19:37: read the LAST SECTION of scenes/s19/DIRECTOR.md before your next step. It outranks the viewers' reports and what you were told at the start.

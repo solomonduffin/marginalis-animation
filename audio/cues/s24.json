@@ -1,1 +1,40 @@
-[]
+[
+{"t":-0.3,"s":"amb_wind_desolate","g":-14,"in":29.4,"len":11.4,"a":0.8,"r":0.25,"hp":120,"lp":[[0,5200],[3.6,5200],[5.0,2600],[7.0,1300],[9.2,950],[11.4,900]],"bus":"amb","env":[[0,-1],[1.0,0],[1.9,-1],[2.5,-12],[3.7,-12],[4.4,-3],[5.6,-4],[7.2,-4],[9.2,-4],[11.4,-4]],"note":"ONE PLACE: cold open air. The wind holds its breath for the flake (2.25 to 3.4), comes back once, and is then wrapped up by the snow: darker and softer to the cut. Nothing of it runs into s02"},
+
+{"t":0.625,"s":"sfx_chop_wood","g":-15,"in":3.55,"hit":3.61,"len":0.4,"rate":1.12,"r":0.2,"hp":150,"pan":-0.35,"rev":0.15,"sp":"air","key":"the billhook comes down on the pole","note":"one dry knock, the only hard sound of the scene"},
+{"t":0.875,"s":"sfx_wood_creaks_light","g":-17,"in":15.05,"hit":15.1,"len":0.75,"rate":0.6,"a":0.03,"r":0.2,"hp":200,"lp":3500,"pan":0.15,"note":"the younger man draws his cord tight"},
+{"t":1.15,"s":"sfx_raven_scolding","g":-22,"in":3.75,"hit":3.8,"len":0.4,"rate":0.72,"a":0.02,"r":0.1,"hp":350,"lp":3000,"pan":-0.6,"rev":0.7,"sp":"air","bus":"amb","note":"one crow, very far off; the knock has woken it"},
+
+{"t":2.25,"s":"syn:pluck","g":-17,"k":{"f":1568,"d":0.9,"seed":81,"soft":0.6},"hp":700,"pan":-0.35,"bus":"music","rev":0.5,"sp":"air","key":"THE FLAKE lies in his open hand","note":"one tiny high G, no more; then nothing until 3.5"},
+{"t":2.7,"s":"hold","len":0.75,"max":-34,"note":"he looks at the flake"},
+
+{"t":3.625,"s":"syn:pluck","g":-15,"k":{"f":392,"d":2.4,"seed":82,"soft":0.7},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","key":"the hand sinks, they go home","note":"THE LUTE of s21, the same tune G A B A G for the last time this year: slower (a note every 1.31 s, there every 1.0) and one string only. G"},
+{"t":3.625,"s":"syn:pluck","g":-20,"k":{"f":196,"d":2.4,"seed":83,"soft":0.8},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"bass G"},
+{"t":3.875,"s":"syn:clatter","g":-19,"k":{"seed":84,"d":0.5},"lp":2600,"pan":-0.35,"rev":0.1,"sp":"air","key":"the pole lies among the twigs","note":"wood on twigs, low"},
+{"t":4.625,"s":"syn:hat","g":-21,"k":{"seed":91},"lp":1500,"pan":-0.28,"key":"his first step","note":"THE OLDER MAN WALKS HOME: two steps on grass, then snow under the foot, each a little softer than the one before"},
+{"t":4.875,"s":"syn:many","g":-18,"k":{"kind":"crack","at":[0,0.05,0.13,0.2],"g":[1,0.5,0.7,0.35],"seed":85,"p":1.4},"lp":5000,"pan":0.15,"key":"the bundle is in his arms","note":"dry twigs"},
+{"t":4.9375,"s":"syn:pluck","g":-15,"k":{"f":441,"d":2.4,"seed":86,"soft":0.7},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"tune: A"},
+{"t":5.1,"s":"syn:hat","g":-22,"k":{"seed":92},"lp":1300,"pan":-0.1},
+{"t":5.51,"s":"sfx_paper_heavy_crumple","g":-19,"in":8.38,"hit":8.46,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":2400,"pan":0.08,"note":"the first step on snow"},
+{"t":5.99,"s":"sfx_paper_heavy_crumple","g":-20,"in":3.33,"hit":3.42,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":2200,"pan":0.25},
+
+{"t":6.25,"s":"syn:pluck","g":-14,"k":{"f":490,"d":3.0,"seed":87,"soft":0.7},"pan":0.2,"bus":"music","rev":0.35,"sp":"air","key":"THE LAMP is lit","note":"tune: B, the highest, on the lamp"},
+{"t":6.25,"s":"syn:pluck","g":-18,"k":{"f":196,"d":3.0,"seed":88,"soft":0.8},"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"bass G"},
+{"t":6.25,"s":"syn:pluck","g":-15.5,"k":{"f":245,"d":3.5,"seed":89,"soft":1.0,"damp_":0.998},"a":0.05,"lp":900,"pan":0.5,"bus":"music","rev":0.6,"sp":"room","note":"WINDOW 1, the near house: a round warm note without a pluck, B. The three windows are B, D, G: together the chord of home"},
+{"t":6.47,"s":"sfx_paper_heavy_crumple","g":-20,"in":4.98,"hit":5.05,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":2000,"pan":0.36},
+{"t":6.62,"s":"sfx_paper_heavy_crumple","g":-23,"in":7.0,"hit":7.08,"len":0.22,"a":0.03,"r":0.12,"hp":220,"lp":2200,"pan":0.25,"note":"THE YOUNGER MAN follows, lighter"},
+{"t":6.88,"s":"sfx_paper_heavy_crumple","g":-21,"in":8.38,"hit":8.46,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":1800,"pan":0.43},
+{"t":7.08,"s":"sfx_paper_heavy_crumple","g":-24,"in":11.05,"hit":11.12,"len":0.22,"a":0.03,"r":0.12,"hp":220,"lp":2000,"pan":0.35},
+{"t":7.25,"s":"syn:clasp","g":-21,"in":0.09,"k":{"seed":90},"lp":1700,"pan":0.5,"rev":0.15,"sp":"room","key":"the door opens","note":"the latch, small and wooden"},
+{"t":7.35,"s":"sfx_paper_heavy_crumple","g":-22,"in":3.33,"hit":3.42,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":1700,"pan":0.48},
+{"t":7.49,"s":"sfx_paper_heavy_crumple","g":-25,"in":4.98,"hit":5.05,"len":0.22,"a":0.03,"r":0.12,"hp":220,"lp":1800,"pan":0.42},
+{"t":7.5625,"s":"syn:pluck","g":-16,"k":{"f":441,"d":2.4,"seed":93,"soft":0.8},"pan":0.12,"bus":"music","rev":0.35,"sp":"air","note":"tune: A"},
+{"t":7.75,"s":"syn:hat","g":-20,"k":{"seed":94},"lp":900,"pan":0.5,"rev":0.2,"sp":"room","key":"the older man is in","note":"a foot on the sill"},
+{"t":7.97,"s":"sfx_paper_heavy_crumple","g":-25,"in":7.0,"hit":7.08,"len":0.22,"a":0.03,"r":0.12,"hp":220,"lp":1600,"pan":0.46},
+{"t":8.375,"s":"syn:hat","g":-22,"k":{"seed":95},"lp":900,"pan":0.5,"rev":0.2,"sp":"room","key":"the younger man is in"},
+
+{"t":8.625,"s":"syn:pluck","g":-20,"k":{"f":294,"d":3.0,"seed":96,"soft":1.0,"damp_":0.998},"len":2.4,"a":0.03,"r":1.1,"lp":1000,"pan":0.0,"bus":"music","rev":0.8,"sp":"air","key":"the window of the middle cottage","note":"WINDOW 2: D, farther off"},
+{"t":8.75,"s":"syn:hat","g":-19,"k":{"seed":97},"lp":600,"pan":0.5,"rev":0.2,"sp":"room","key":"the door is shut","note":"soft, felt more than heard"},
+{"t":8.875,"s":"syn:pluck","g":-21.5,"k":{"f":392,"d":3.0,"seed":98,"soft":1.0,"damp_":0.998},"len":2.15,"a":0.03,"r":1.1,"lp":1200,"pan":-0.35,"bus":"music","rev":1.0,"sp":"air","key":"the window on the far hill","note":"WINDOW 3: G, very far"},
+{"t":8.875,"s":"syn:pluck","g":-18,"k":{"f":196,"d":3.0,"seed":99,"soft":0.8},"len":2.1,"r":1.0,"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"the lute comes home on a low G and rings out over the snow; gone before the cut"}
+]

@@ -1,43 +1,45 @@
-# s10 THE FLOOD, repairs round 1, second half (24 December, evening). 31.625 s, 759 frames
-Chaos comes in, and he can do nothing about it. Follows the LAST SECTION of DIRECTOR.md (15:10). Earlier versions: `out/versions/s10_c1r1b/` (30.0 s, with the flap he hauls), `out/versions/s10_c1r1/` (30.5 s). Version 1: `v1/scene.py`.
+# s10 THE FLOOD, repairs round 2 (24 December, 20:45). 33.0 s, 792 frames
+Chaos comes in, and he can do nothing about it. Follows the LAST SECTION of DIRECTOR.md (15:10) and the report of the stranger who saw the 31.6 s version. That version: `out/versions/s10_c1r2/`. Older: `s10_c1r1b/`, `s10_c1r1/`; version 1: `v1/scene.py`.
 
-## CONTRACT WITH s11, unchanged in the picture, only the clock moved: THE SHELL NEVER STOPS
-s10: spiral centre `x = 1400*(31.625-t)`, y=0, rot 0, w=3600, moving left 1400 px/s, no easing. s11: `x = -1400*t`. Last frame of s10 (frame 758, t=31.583) x=+58. Grade at the cut: vig 0, bloom .42, paper .45, sat 1.05, contrast 1.02.
+## CONTRACT WITH s11, the same picture, only the clock moved: THE SHELL NEVER STOPS
+s10: spiral centre `x = 1400*(33.0-t)`, y=0, rot 0, w=3600, moving left 1400 px/s, no easing. s11: `x = -1400*t`. Last frame of s10 (frame 791, t=32.958) x=+58. Grade at the cut: vig 0, bloom .42, paper .45, sat 1.05, contrast 1.02.
 
 ## What happens
 | time | what | his face |
 |---|---|---|
-| 0-0.5 | the violet white runs back into the heart of the tear; he is blown back, cape flying, the Compass in his hand | shock |
-| 0.5-3.75 | THE OUTBURST, first three (`burst.py`): 0.5 the tusked devil, 1.5 the giant's stone hand, 2.5 the golden angel. Each 1.25 s = 10 poses: up out of the light, against the edge from behind (+.25, the page swells, the hole gives a little), through it (+.625, scraps fly), off over us. 1.0-1.375 he drops the Compass and throws himself down, hands on his head, and stays so | shock |
-| 3.75-4.75 | his face, close; the shadow of a great wing runs over it | shock |
-| 4.75-8.0 | the other three: 4.75 the Form with its heads and many arms, 5.75 the hanging pyramid, 6.75 the winged eye of the Geometer | shock |
-| 8.0-9.125 | they are gone. He looks up, 8.375 reaches for the Compass, 8.5 has it, 8.875 stands | concentrate |
-| 9.125-10.5 | the gold circle round the tear (to 9.875); 10.0-10.5 it pulls the tear shut | concentrate |
-| 10.875-12.0 | large: shut. Nothing moves. He believes it | happy |
-| 12.0-12.75 | still large: 12.0 the gold line SNAPS beside his face, its two ends spring back and roll up; 12.25 he sees it; 12.375 a slit of light runs down the seam and widens | 12.25 shock |
-| 12.75-13.85 | the page rips open twice as wide, the camera is thrown back; 13.5 the Compass slips out of his hand | shock |
-| 14.17-15.75 | large: both hands on his head | 14.25 worry |
-| 15.75-22.125 | `hell.py`. HE STANDS SMALL ON HIS TOWER AT THE LEFT ALL THE TIME, hands on his head. A snout pushes in, 16.75-17.25 it opens, the fire comes up in five steps. 17.25 the black devil with the hook comes out, stands before us, steps over the lens, gone at 18.75. 18.125 the green devil, 18.75-19.25 he tears a strip off the border of the page, leaps away with it. **19.375 the great tusked face rises, 19.75 looks at us, 20.625 looks past us at him, 21.25 at us again and grins** | small, worry |
-| 22.125-25.25 | the band walks, the bull stops, breathes in, 23.575 blows the stars off the sky. From here on there is NO star (`assets/plates/s10/sky0.jpg`) | small, worry |
-| 25.25-26.875 | three different golden angels, one large, two small, rise out of the light | small, worry, looks up |
-| 26.875-31.625 | the Marotte, close: she looks for him, 27.625 she SEES him, 28.5 hops to him, against the stream. 29.6 the giant snail comes between, shell | hers: blank, shock, worry |
+| 0-0.5 | the violet white runs back into the heart of the tear; he is blown back, cape flying, the Compass held up against it | shock |
+| 0.5-4.0 | THE OUTBURST, first three (`burst.py`), 1.125 s apart: 0.5 the tusked devil, 1.625 the giant's stone hand (upright, five fingers, palm to us; it begins to close), 2.75 the golden angel. Each: three poses in the hole (strikes the edge +.125, is out +.375), then FIVE poses whole and large before the page, BEHIND him and his tower, then two poses off over us. 1.125 he throws himself down, one arm over his head, the Compass hugged | shock |
+| 4.0-5.0 | his face, close, the Compass in his fist; the shadow of a great wing runs over it | shock |
+| 5.0-8.5 | the other three: 5.0 the Form with its heads and many arms, 6.125 a pyramid of laid stones with a door (it tips over and flies off point down, as they hang in s15), 7.25 the Geometer: folded, eye shut; 7.625 it spreads its wings, the eye opens, looks at him, 8.0 at us | shock |
+| 8.5-9.5 | they are gone. He looks up, 8.75 looks at the Compass in his hand, 9.25 holds it out | concentrate |
+| 9.5-10.875 | HE DRAWS the gold circle (to 10.25): a thin gold thread runs from the point of his Compass to the bright point that draws the line. 10.375-10.875 the circle pulls the tear shut | concentrate |
+| 11.25-12.375 | large: shut. Nothing moves. He believes it | happy |
+| 12.375-13.125 | 12.375 the gold line SNAPS, its ends roll up; 12.625 he sees it; 12.75 a slit of light runs down the seam | 12.625 shock |
+| 13.125-14.4 | the page rips open twice as wide; he holds the Compass up against it, no use | shock |
+| 14.4-16.125 | large: 14.5 the Compass slips out of his hand and falls through the picture; both hands to his head, held | 14.625 worry |
+| 16.125-23.75 | `hell.py`, he small on his tower at the LEFT edge of the hole. 17.125-17.625 the jaws open: fire; 17.25 he starts back, 17.5 ducks. 17.625 the black devil with the hook comes out, 18.375 stands before us, steps over the lens, gone at 19.125. 18.5 the green devil, 19.25-19.75 tears a strip off the border, shows it (to 20.125), leaps away with it, gone 20.5. He gets up at 20.0. **20.5 the great devil comes out of the throat, 20.875 stands and looks at us, 21.625 looks at him (he shrinks), 22.25 grins at us, 23.0 goes off over us.** 23.25-23.625 behind it the fire goes out, the jaws shut and draw back behind the edge: the hole is empty | small, worry |
+| 23.75-26.875 | the SAME hole, he still at its left edge. The band walks, the bull stops, breathes in, 25.2 blows the stars off the sky; he ducks. From here on there is NO star | small, worry |
+| 26.875-28.5 | three golden angels rise out of the light, wings beating slowly. 27.375 his hands sink, he looks after them | small, worry |
+| 28.5-33.0 | the Marotte, close; far off and small at the left he, hands on his head. She looks at him, 29.125 gasps, 29.875 worry; hops to him against the wind out of the hole, past the fallen stars: 30.0, 30.625, 31.125. 31.375 she stands below his tower, almost there; the giant snail comes between, shell | hers: calm, shock, worry |
 
 ## Sound events (new times, s)
-0.0 white runs back. **Six blows against the page (skin stretching, then a rip): strike / through / over us:** devil 0.75 / 1.125 / 1.5, stone hand 1.75 / 2.125 / 2.5, angel 2.75 / 3.125 / 3.5, the Form 5.0 / 5.375 / 5.75, pyramid 6.0 / 6.375 / 6.75, winged eye 7.0 / 7.375 / 7.75. 1.0 the Compass leaves his hand, 1.375 it lies on the stone. **3.75-4.75 close on his face: everything muffled, his breath, one great wing passes at 4.25.** 8.0 sudden quiet. 8.5 hand on the Compass. 9.125-9.875 the gold line is drawn. **10.0-10.5 the tear is pulled shut**. 10.5-12.0 silence. **12.0 the gold line snaps (a string)**, 12.375 the seam begins to tear (small), **12.75 the page rips, 13.125 fully open**. 13.5 the Compass falls, 13.875 on the stone. 14.25 hands on his head.
-15.75 the snout pushes in, 16.375 second push, **16.75-17.25 the jaws open: fire**. 17.25-18.0 running steps of the black devil, 18.375 big step, 18.5 over us. 18.75-19.25 the strip tears, 19.375 the green one leaps off. 19.375 the great face rises, 19.75 stands (breath), 20.625 eyes go to him, 21.25 grin.
-22.125 the band, steps; 23.0 the bull stops, 23.05-23.5 breathes in, **23.575 the horn** (to 24.6), stars lie on the road from 24.55. 25.25 angels, quite calm. 26.875 a hop of the Marotte lands 27.0; **27.625 she sees him** (small jump, bells), lands 27.75; hops leave / land 28.625 / 28.875, 29.5 / 29.75. The snail: heavy at 29.625, 30.125; the shell covers everything from 30.7 and goes on into s11.
+0.0 white runs back. **Six blows against the page (skin stretching, then a rip): strike / through / over us:** devil 0.625 / 0.875 / 1.5, stone hand 1.75 / 2.0 / 2.625, angel 2.875 / 3.125 / 3.75, the Form 5.125 / 5.375 / 6.0, pyramid 6.25 / 6.5 / 7.125, Geometer 7.375 / 7.625 (wings open; eye open 7.75) / 8.25. The stone fingers begin to close at 2.375. **4.0-5.0 close on his face: everything muffled, his breath, one great wing passes at 4.5.** 8.5 sudden quiet. 9.5-10.25 the gold line is drawn (one singing note going round). **10.375-10.875 the tear is pulled shut**. 10.875-12.375 silence. **12.375 the gold line snaps (a string)**, 12.75 the seam begins to tear (small), **13.125 the page rips, 13.5 fully open**. 14.5 the Compass slips out of his hand, falls to 14.875 (metal, going away). 14.875 hands on his head.
+16.125 the snout pushes in, 16.75 second push, **17.125-17.625 the jaws open: fire**. 17.625-18.375 running steps of the black devil, 18.75 big step, 18.875 over us. 19.0 the green one lands, 19.25-19.75 the strip tears, 20.125 he leaps off. 20.5 the great devil comes up out of the fire, 20.875 stands (breath), 21.625 eyes go to him, 22.25 grin, **23.0-23.375 off over us (one huge rush)**, 23.375 the fire goes out, the jaws clap shut, 23.5 they slide away.
+23.75 the band, steps; 24.625 the bull stops, 24.675-25.125 breathes in, **25.2 the horn** (to 26.225), stars lie on the road from 26.175. 26.875 angels, quite calm; wings: one beat every half second. 28.5 a hop of the Marotte lands 28.625; **29.125 she gasps** (small jump, bells), lands 29.25; hops leave / land 30.0 / 30.25, 30.625 / 30.875, 31.125 / 31.375 (each smaller and further away). The snail: heavy at 31.0, 31.5; the shell covers everything from 32.1 and goes on into s11.
 
-MOVED: length 30.5 -> 31.625; everything after 0.5 has a new time. First and last picture as before.
+MOVED: length 31.625 -> 33.0; everything after 0.5 has a new time. First and last picture as before. The Compass no longer falls at the beginning and is not picked up.
 
 ## Files
-`act1.py` 0-15.75, `burst.py` the six beings (table W: place, size, turn, squeeze for each of the ten poses), `hell.py` 15.75-22.125, `scene.py` the rest, `far.py` he on his tower, small, for every shot of the flood. `actor10.py`: he is the robed actor of scene 9 (a copy of scenes/s09/actor.py). `bake_six.py`: the six cut-outs `assets/cut/s10/six_*.png`, each made from the picture of its own later scene (hand: s18's cut of the giant; pyramid: the etched stone of s15; eye: s18's cut of the Geometer; the Form: assembled by scenes/s12/form.py), copied so that later changes there do not break this scene. `bake_eyes.py`: the great face that can look (`lens_us`, `lens_past`, `lens_us_grin`) and the sky without stars. `bake8.py`: closed puffs of smoke, a round chin for the hellmouth. `look.py`: stills through the queue; `cpu.py`: layout without the GPU. The tear is kit/tear.py; the old `tear()` in `world.py` is untouched because s11 imports it. In the band `old()` turns the new clock into that of version 1.
-While the tear is shut (10.0-13.125) the page is drawn from further away and enlarged: the kit can only pull skin that is in the picture. In the three close views he himself is drawn up to 1.6 times larger (`mag`).
-Dropped: the flap he hauls and the claw that takes it (director), the five dark shapes, the fork of the green devil, the claw on the glass, two of the angels.
+`act1.py` 0-16.125, `burst.py` the six beings (table W: place, size, turn, squeeze for each of the ten poses; `inside` behind the edge, `mid` before the page and behind him, `over` over the lens), `hell.py` 16.125-23.75, `scene.py` the rest, `far.py` he on his tower, small, and what he does in each shot of the flood (`act`). `actor10.py`: he is the robed actor of scene 9 (a copy of scenes/s09/actor.py; `feet`: when he crouches the closed robe hides his legs). `bake_six.py`, then `bake_six2.py` (new): the six cut-outs. Hand: s18's cut of the giant, turned upright (`six_palm0..2`); pyramid: drawn by us, with the grain of the etched stone of s15; the Form: its chest without the loose hands, three garlands (its own necklace); the Geometer: s18's cut, its eye drawn larger, with a lid. `bake_eyes.py`: the great face that can look, and the sky without stars. `bake8.py`: smoke, the chin of the hellmouth. `look.py`: stills through the queue; `cpu.py`: layout without the GPU. The tear is kit/tear.py; the old `tear()` in `world.py` stays because s11 imports it. In the band `old()` turns the new clock into that of version 1.
+In act 1 the sky is the one without stars, and the stars are set one by one beside the hole: where the skin is pulled together there is nothing painted that could smear. His gold line is drawn by `goldline()` from the first stroke until it snaps, so it never changes its look.
+The contact shadow of the walking beasts lies under the foot that stands (`gx` in `world.py`, `grounded()` in `scene.py`).
+
+WEAK
 
 ## New sources
 - Hellmouth, black devil, hook: `research/raw/heavenhell/vigne_050v_trumpets.jpg`, Livre de la Vigne nostre Seigneur, Bodleian Library MS. Douce 134 fol. 50v, CC BY-NC 4.0 (needs its credit line). The neck beyond the frame of the miniature, a tusk and his orange eyes are ours.
 - Devil at the glass: the cast's `sitter`, eyes of one of his heads, mouth of another. Green devil: `stocking`. "violet" in the director's list of devils is an angel in the cast; not used.
-- Smoke: clouds of the Nuremberg Chronicle as cut by s14, inked in soot and fire. Fork, pyramid and scorpion tail: drawn by us.
+- Smoke: clouds of the Nuremberg Chronicle as cut by s14, inked in soot and fire.
 
 ---
 # s10 THE FLOOD (18.0 s), version of 24 Dec, 04:55

@@ -17,3 +17,5 @@
 Three strangers watched all 24 scenes in one go. The best-built scene. The painter's tear: hold +1 s. His own human eyes after the poppy: +0.75 s, it is his last chance. Take the time from the slow start (before and after the first straight river).
 
 **Director, 15:20: finished at 24 s** (two holds of 0.75 s added by me: the tear, his own eyes). Longest length 24 s.
+
+**Director, 20:42, after the second viewing: longest length 25 s.** Two holds of 0.5 s more: everybody in the same hat (action 13.1), the wall of his portraits (action 13.85). Done in HOLDS.

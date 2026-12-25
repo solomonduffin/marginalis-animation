@@ -30,7 +30,7 @@ def bank(S,L,x,y,k,**fx):
 SH=dict(shadow=.42,shadow_off=(26,44),shadow_blur=26)
 # ---------------------------------------------------------------- the hellmouth of scene 10 (assets/cut/s10/hell_*.png), the first that came: a great head, its jaws, the fire, the black devil with his hook. Here one sees that it has a body
 # rows: time, x and y of the hinge of the jaws, scale, turn of the whole, upper jaw, lower jaw, 1 = open with fire and devils, how deep (-1 = still on the page)
-SHUT_=(-52,43); H_=HELL; B_=BOW1; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
+SHUT_=(-41,33); H_=HELL; B_=BOW1; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
 #   it comes with open jaws, fire and devils, and STOPS at the edge; shuts its mouth: the fire is out; lowers its head to him, and stays so; then it goes in by itself, low, like a dog
 HM=[(H_,1300,60,.50,0,-10,5,1,-1),(H_+.125,1140,52,.50,0,-7,3,1,-1),(H_+.25,1010,60,.50,0,-10,5,1,-1),(H_+.375,905,52,.50,0,-7,3,1,-1),(H_+.5,830,60,.50,0,-5,2,1,-1),(H_+.625,800,60,.50,0,0,0,1,-1),
     (B_,800,60,.50,0,-15,12,1,-1),(B_+.125,800,62,.50,0,*SHUT_,0,-1),(B_+.375,792,78,.50,-6,*SHUT_,0,-1),(B_+.5,782,104,.50,-14,*SHUT_,0,-1),(B_+.625,778,112,.50,-17,*SHUT_,0,-1)]+[(B_+1.+.125*i,*v) for i,v in enumerate([(690,100,.46,-12,*SHUT_,0,-1),(560,92,.40,-8,*SHUT_,0,-1),(420,84,.33,-5,*SHUT_,0,-1),(290,80,.25,-3,*SHUT_,0,-1),(180,80,.175,0,*SHUT_,0,.35),(90,82,.10,0,*SHUT_,0,.7)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
@@ -62,8 +62,8 @@ def devil(S,x,y,h,p,st=0.,lean=0.):
     f('leg',-54-24*st+lean*.3,22,6,bright=.72); f('leg',-18+24*st+lean*.3); f('body',lean+3*st)
 def body(S,v,p,rim=None):
     """behind the head: a long body of the same hide, thinner and thinner. rim: only what still lies on the page to the right of this x"""
-    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; cx=(20 if v[4]>-20 else -120)+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u; c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560+2.5*min(20.,max(0.,-v[4]))-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
-    if v[4]<-20: w=w*np.sqrt(np.clip(1-(1-np.clip(u/.14,0,1))**2,0,1))*.92          # with the jaws shut the shoulders are round
+    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; shut=v[4]<-20; k0=np.clip(u/.13,0,1); k0=k0*k0*(3-2*k0); cx=(-150 if shut else 20)+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u+(150*(1-k0) if shut else 0); c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560+2.5*min(20.,max(0.,-v[4]))-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
+    if shut: w=w*(.46+.46*k0)          # with the jaws shut the neck comes narrow out of the back of the head and widens to the shoulders
     g=_turn(c[:,None]+N[:,None]*(w[:,None]*k[None])[...,None],r)*s+np.array([x,y]); uv=np.stack([np.repeat(u[:,None],11,1),np.repeat((k*.5+.5)[None],n,0)],-1); sh=np.repeat((.42+.62*(1-k**2)**.5-.10*k)[None],n,0)
     if rim is not None:
         m=np.where(g[:,5,0]>=rim)[0]

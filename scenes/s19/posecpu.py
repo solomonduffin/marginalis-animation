@@ -1,4 +1,4 @@
-"""look at the snail's poses on the CPU: python scenes/s19/_cpu.py out.jpg t t t"""
+"""look at the poses of the snail without the graphics card: python scenes/s19/posecpu.py out.jpg 2.75 3 3.25"""
 import sys,os; sys.path[:0]=['.','scenes/s19','scenes/s01','scenes/t_drolleries']
 import numpy as np, cv2, math
 from kit.puppet import Puppet,mat

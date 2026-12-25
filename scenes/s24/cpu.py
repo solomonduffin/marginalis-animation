@@ -18,10 +18,12 @@ class St(c2.CStage):
     def points(s,xy,size,color=(1,1,1,1),rot=0,img=None,z=0,blend='over',screen=False,**k):
         xy=np.asarray(xy,float).reshape(-1,2); n=len(xy); s.scr=screen
         if img is not None:
-            sz=np.broadcast_to(np.asarray(size,float),(n,)); ro=np.broadcast_to(np.asarray(rot,float),(n,)); [s.sprite(img,x,y,w=w,rot=r,z=z) for (x,y),w,r in zip(xy,sz,ro)]; s.scr=False; return
+            sz=np.broadcast_to(np.asarray(size,float),(n,)); ro=np.broadcast_to(np.asarray(rot,float),(n,)); o=s.F; m=blend=='mul'; s.F=np.ones_like(o) if m else o; [s.sprite(img,x,y,w=w,rot=r,z=z) for (x,y),w,r in zip(xy,sz,ro)]; s.F=o*s.F if m else s.F; s.scr=False; return
         C=s.cm(z); s.scr=False; q=xy@C[:2,:2].T+C[:2,2]; sz=np.broadcast_to(np.asarray(size,float).reshape(-1,1) if np.ndim(size)==1 else np.asarray(size,float),(n,2))*C[0,0]; col=np.broadcast_to(np.asarray(color,float),(n,4)); Y,X=np.mgrid[0:s.H,0:s.W]
         for a,b,c in zip(q,sz,col):
-            d=np.hypot((X-a[0])/b[0],(Y-a[1])/b[1])*2; m=(np.exp(-d*d*4)*np.clip((1-d)/.2,0,1))[...,None].astype(np.float32); s.F[:]=s.F*(1-m*c[3]*(blend!='add'))+m*c[:3].astype(np.float32)*(c[3] if blend!='add' else 1.)
+            d=np.hypot((X-a[0])/b[0],(Y-a[1])/b[1])*2; m=(np.exp(-d*d*4)*np.clip((1-d)/.2,0,1))[...,None].astype(np.float32)
+            if blend=='mul': s.F[:]=s.F*(1-m*c[3]*(1-c[:3].astype(np.float32))); continue
+            s.F[:]=s.F*(1-m*c[3]*(blend!='add'))+m*c[:3].astype(np.float32)*(c[3] if blend!='add' else 1.)
     def draw2d(s,fn,key=None,w=1920,h=1080,x=0,y=0,z=0,res=None,**fx):
         import skia; r=res or 1; a=np.zeros((int(h*r),int(w*r),4),np.uint8); f=skia.Surface(a); c=f.getCanvas(); c.translate(w*r/2,h*r/2); c.scale(r,r); fn(c); f.flushAndSubmit(); a=a[...,[2,1,0,3]] if skia.kN32_ColorType==skia.kBGRA_8888_ColorType else a; s.sprite(T(a.astype(np.float32)/255),x,y,scale=1/r,z=z,**fx)
     def shader(s,src,u,**kw):

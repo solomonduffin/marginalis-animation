@@ -88,17 +88,19 @@ un=lambda D,ks:np.clip(sum(P(D[k],0) for k in ks),0,1)
 def red_all(D):
     r=raw('red'); fl=raw('rflail'); tool=red_tool(); armL=un(RP,('uL','fL','hL')); armR=un(RP,('uR','fR','hR')); stick=P([(1140,1296),(1152,1298),(1204,1350),(1240,1390),(1236,1420),(1196,1380),(1130,1316)],0)
     hole=cv2.GaussianBlur(cv2.dilate(np.clip(armL+armR+stick,0,1),np.ones((9,9))),(0,0),1.2)
+    yy,xx=np.mgrid[0:H,0:Wd]; hole=hole*np.clip((np.where(xx<1130,yy-1058,yy-1092)+6)/12.,0,1)          # the caps of both shoulders stay on the body: no nick, no dip when an arm moves
     b=over(part('red_legs'),part('red_torso')); keep=r.copy(); keep[...,3]*=(1-hole)*(1-np.maximum(P([(1160,1216),(1190,1216),(1206,1262),(1206,1304),(1176,1306),(1158,1262)],1.)*(G_(r[...,2]-r[...,1])<62),0)); b=over(b,keep); b[...,3]*=1-cv2.dilate((P([(1160,1216),(1190,1216),(1210,1262),(1210,1306),(1176,1306),(1158,1262)],0)*(G_(b[...,2]-b[...,1])<62)).astype(np.float32),np.ones((3,3))); X_=slice(1062,1192); Y_=slice(1300,1392); k=P([(1074,1306),(1168,1306),(1186,1330),(1186,1384),(1090,1388),(1070,1340)],5.)[Y_,X_][...,None]; src=b[Y_,slice(X_.start-104,X_.stop-104),:3]; b[Y_,X_,:3]=b[Y_,X_,:3]*(1-k)+src*k; lo=part('red_head_look'); lk=over(b,lo); b[...,:3]=bleed(b[...,:3],b[...,3]); lk[...,:3]=bleed(lk[...,:3],lk[...,3])
     aL=cut(r,tight(r[...,3])*cv2.GaussianBlur(armL,(0,0),1.)); aR=cut(r,tight(r[...,3])*cv2.GaussianBlur(armR,(0,0),1.)*(1-P([(1186,1296),(1196,1296),(1197,1340),(1186,1340)],.8)))
     line2(aL,[(1078,1096),(1082,1150),(1086,1205),(1100,1236)],(44,38,120),4,.55); line2(aR,[(1199,1100),(1194,1160),(1190,1215),(1192,1290)],(44,38,120),4,.5)
-    fist=cut(r,tight(r[...,3])*P([(1174,1352),(1196,1338),(1230,1344),(1242,1376),(1226,1410),(1193,1406),(1172,1390)],.8)); bag=part('red_torso').copy(); bag[...,3]=bag[...,3]*P([(905,1220),(972,1220),(972,1318),(905,1318)],0); rest=over(over(bag,r),fl); rest[...,:3]=bleed(rest[...,:3],rest[...,3]); cL=[(1030,1088),(1012,1222),(1122,1302)]; cR=[(1228,1090),(1240,1232),(1206,1374)]; KR=Chain(cR,17)
-    def pose(n,rot=0,up=0,dx=0,hd=0,hy=0,tool_at=None,look=False,slide=0,side=(1,.6),behind=False):
+    fist=cut(r,tight(r[...,3])*P([(1174,1352),(1196,1338),(1230,1344),(1242,1376),(1226,1410),(1193,1406),(1172,1390)],.8)); nr_=1-P([(1160,1345),(1190,1345),(1198,1368),(1212,1394),(1238,1388),(1244,1425),(1160,1425)],.8)*np.clip((G_(r[...,2]-r[...,1])-58)/14.,0,1); fist[...,3]*=nr_; aR[...,3]*=nr_          # no scrap of his coat on the fist
+    bag=part('red_torso').copy(); bag[...,3]=bag[...,3]*P([(905,1220),(972,1220),(972,1318),(905,1318)],0); rest=over(over(bag,r),fl); rest[...,:3]=bleed(rest[...,:3],rest[...,3]); cL=[(1030,1088),(1012,1222),(1122,1302)]; cR=[(1228,1090),(1240,1232),(1206,1374)]; KR=Chain(cR,17)
+    def pose(n,rot=0,up=0,dx=0,hd=0,hy=0,tool_at=None,look=False,slide=0,side=(1,.6),k=1.):
         """tool_at=(x,y,th): where his left fist is and the direction of the tool there; None = it stays on the straw"""
         F=Field(); T=M(rot,1085,1440,dx,-up); Hd=M(hd,1160,1062,0,hy); w=lambda V:smooth((1520-V[:,1])/190.)[:,None]
         def body(V): h=smooth((1072-V[:,1])/42.)[:,None]; U=V*(1-h)+ap(Hd,V)*h; return V*(1-w(V))+ap(T,U)*w(V)
         base=np.array([1130.,1304.]); d0=math.degrees(math.atan2(1372-1304,1205-1130)); G=M(0) if tool_at is None else M(tool_at[2]-d0,base[0],base[1],tool_at[0]-base[0],tool_at[1]-base[1])
         gL=ap(G,np.array([1122.,1302.])); gR=ap(G,np.array([1206.,1374.])) if not slide else ap(G,spl(RL)[np.argmin(abs(np.r_[0,np.cumsum(np.hypot(*np.diff(spl(RL),axis=0).T))]-(135+slide)))])
-        F.put(lk if look else b,body); S1=ap(T,cR[0]); E1=elbow(S1,gR,142,146,side); S0=ap(T,cL[0]); l1,l2=np.hypot(18,134),np.hypot(110,80); E0=elbow(S0,gL,l1,l2,(-1,.8)); e=lambda V:smooth(((V-cL[1])@(np.array([.42,.9]))*-1*0+((V-np.array(cL[1]))@np.array([.80,.60]))+26)/62.)[:,None]
+        F.put(lk if look else b,body); S1=ap(T,cR[0]); E1=elbow(S1,gR,142*k,146*k,side); S0=ap(T,cL[0]); l1,l2=np.hypot(18,134),np.hypot(110,80); E0=elbow(S0,gL,l1,l2,(-1,.8)); e=lambda V:smooth(((V-cL[1])@(np.array([.42,.9]))*-1*0+((V-np.array(cL[1]))@np.array([.80,.60]))+26)/62.)[:,None]
         mu,mf=limb(cL[0],cL[1],S0,E0),limb(cL[1],cL[2],E0,gL)
         if tool_at is None and not rot: E1=np.array(cR[1])+[0,-up*.55]
         sh=lambda V,a,b,lo,hi:smooth(((V-np.array(a,float))@((np.subtract(b,a))/np.hypot(*np.subtract(b,a)))-lo)/(hi-lo))[:,None]
@@ -106,12 +108,13 @@ def red_all(D):
         def fL_(V): q=sh(V,cL[0],cL[1],-6,74); return ap(T,V)*(1-q)+(ap(mu,V)*(1-e(V))+ap(mf,V)*e(V))*q
         F.put(aR,fR_); F.put(tool,(lambda V:ap(G,V))); F.put(fist,fR_); F.put(aL,fL_); F.out('red_'+n,D)          # the stick lies over the sleeve, the fist over the stick
     F=Field(); F.put(rest); F.out('red_rest',D)
-    pose('hit',rot=1.5,up=-5,hd=3,hy=2,tool_at=(1128,1308,42))
-    pose('lift1',rot=-2,up=6,hd=-2,tool_at=(1140,1258,37),side=(1,.2))
-    pose('lift2',rot=-5,up=11,hd=-3,tool_at=(1140,1196,-50),slide=20,side=(-1,.3))
-    pose('high',rot=-7,up=15,hd=-6,tool_at=(1268,1140,-62),slide=52,side=(.6,1))
-    pose('high2',rot=-9,up=19,hd=-7,tool_at=(1262,1118,-76),slide=56,side=(.6,1))
-    pose('down',rot=2,up=4,hd=2,tool_at=(1142,1208,-43),slide=20,side=(-1,.3))
+    # round 2: he lifts the tool no higher than the painted arms can carry it: both fists stay on the shaft, the arms bend at the painted elbows, the beater comes up to his knee
+    pose('hit',rot=2.5,up=-7,hd=3,hy=2,tool_at=(1129,1312,42))
+    pose('lift1',rot=1,up=2,hd=1,tool_at=(1130,1276,40),k=.97)
+    pose('lift2',rot=-1,up=7,hd=-1,tool_at=(1135,1240,35),k=.92,slide=8)
+    pose('high',rot=-3,up=12,hd=-3,tool_at=(1138,1200,31),k=.86,slide=20)
+    pose('high2',rot=-4.5,up=16,hd=-4,tool_at=(1138,1184,29),k=.85,slide=24)
+    pose('down',rot=0,up=3,hd=0,tool_at=(1133,1250,37),k=.94,slide=6)
     pose('look1',rot=-1,up=5,hd=-3); pose('look2',rot=-2,up=10,hd=-8,hy=-2); pose('look3',rot=-2.5,up=13,hd=-13,hy=-4)
 BP=dict(hF=[(1672,1012),(1700,1006),(1722,1020),(1726,1050),(1712,1062),(1700,1066),(1682,1046)],hN=[(1694,1072),(1712,1062),(1738,1078),(1740,1104),(1724,1124),(1706,1122),(1694,1100)],
  aF=[(1552,1092),(1604,1074),(1640,1056),(1668,1034),(1702,1072),(1640,1100),(1575,1108)],aN=[(1436,1080),(1472,1050),(1520,1078),(1570,1096),(1640,1090),(1698,1068),(1724,1130),(1704,1154),(1640,1176),(1570,1184),(1500,1176),(1448,1156)])
@@ -134,9 +137,9 @@ def blue_all(D):
     pose('high2',lean=-3,up=5,hd=-3,tool_at=(1704,1078,-116))
     pose('up',lean=-7,up=16,hd=-7,tool_at=(1684,1046,-122),side=(.2,1))
     pose('down',lean=9,up=-2,hd=5,tool_at=(1722,1190,-28))
-    pose('hit',lean=17,up=-12,hd=9,tool_at=(1672,1312,58),slip=1); pose('hitH',lean=22,up=-18,hd=12,tool_at=(1676,1334,57),slip=1); pose('rest',lean=15,up=-9,hd=8,tool_at=(1670,1302,59),slip=1)
-    pose('lift1',lean=10,up=-4,hd=5,tool_at=(1690,1244,36),slip=1); pose('lift2',lean=4,up=0,hd=2,tool_at=(1712,1150,-56))
-    pose('look1',lean=10,up=-5,hd=2,tool_at=(1662,1276,58),slip=40); pose('look2',lean=5,up=0,hd=-6,hy=-2,tool_at=(1660,1250,64),slip=70); pose('look3',lean=1,up=4,hd=-13,hy=-4,tool_at=(1656,1236,66),slip=84)
+    pose('hit',lean=17,up=-12,hd=9,tool_at=(1672,1312,58),slip=1,gap=44); pose('hitH',lean=22,up=-18,hd=12,tool_at=(1676,1334,57),slip=1,gap=44); pose('rest',lean=15,up=-9,hd=8,tool_at=(1670,1302,59),slip=1,gap=44)
+    pose('lift1',lean=10,up=-4,hd=5,tool_at=(1690,1244,36),slip=1,gap=36); pose('lift2',lean=4,up=0,hd=2,tool_at=(1712,1150,-56))
+    pose('look1',lean=10,up=-5,hd=2,tool_at=(1662,1276,58),slip=40,gap=40); pose('look2',lean=5,up=0,hd=-6,hy=-2,tool_at=(1660,1250,64),slip=70,gap=36); pose('look3',lean=1,up=4,hd=-13,hy=-4,tool_at=(1656,1236,66),slip=84,gap=34)
 def sheet(D,f,sel=None,sc=.42,k=6):
     E=[]
     for n in D:

@@ -1,0 +1,13 @@
+[queue] acting s12 frames: waiting for gpu, 13 in line
+[queue] acting s12 frames: waiting for gpu, 15 in line
+[queue] acting s12 frames: waiting for gpu, 15 in line
+[queue] acting s12 frames: waiting for gpu, 14 in line
+  0.02  film 5:16.6   8.25 s            worry eyes:left
+  8.27  film 5:24.9   5.38 s            shock brows:sad eyes:tiny mouth:o
+ 13.64  film 5:30.3   1.75 s            shock eyes:left
+ 15.39  film 5:32.0   2.00 s            sad eyes:left
+ 17.39  film 5:34.0   9.38 s            wonder eyes:up mouth:o
+ 26.77  film 5:43.4   3.88 s            shock brows:sad eyes:tiny mouth:o
+
+s12: on screen 30.6 s, 6 faces (0.20 a second, limit 0.70), 0 too short, half of the faces last over 4.62 s, body at rest 77 % of the time (aim: 40 or more; walking and falling count as moving)
+PASS

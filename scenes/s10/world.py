@@ -65,14 +65,14 @@ def wave(S,t,items,L,road=None,sh=.42,Ls=None,shk=.6,drop=.30,off=(13,20),hm=Non
         with S.group(keep=True) as g:
             for p,x,y,h,k in items:
                 if k.get('air'): continue
-                q={a:b for a,b in k.items() if a not in('air','shadow','gy')}; p.S=_Sh(S,(x,k.get('gy',y)-2),shadow_dir((x,y),Ls,shk),1.); p.draw(x,y,h,t=t,**q); p.S=S
+                q={a:b for a,b in k.items() if a not in('air','shadow','gy','gx')}; p.S=_Sh(S,(x,k.get('gy',y)-2),shadow_dir((x,y),Ls,shk),1.); p.draw(x,y,h,t=t,**q); p.S=S
         if getattr(S,'cpu',0): S.layer_sprite(g,3,3,opacity=sh,sharp=2.6,screen=True,mask=road['tex'] if road else None)
         else:
             g['tex'].build_mipmaps()
             with S.group(mask=road['tex'] if road else None): S.shader(SHIFT,dict(g=g['tex'],off=(3.,3.),lo=2.6,k=float(sh),col=(.09,.04,.14)))
-    if road and contact>0: S.points([(x,k.get('gy',y)-1) for p,x,y,h,k in items if not k.get('air')],[(h*w_,h*w_*.17) for w_,h in ((1.5 if p in(getattr(S,'snail',0),getattr(S,'snail_knight',0)) else .46,h) for p,x,y,h,k in items if not k.get('air'))],(.05,.02,.06,contact))
+    if road and contact>0: S.points([(k.get('gx',x),k.get('gy',y)-1) for p,x,y,h,k in items if not k.get('air')],[(h*w_,h*w_*.17) for w_,h in ((1.5 if p in(getattr(S,'snail',0),getattr(S,'snail_knight',0)) else .30 if 'gx' in k else .46,h) for p,x,y,h,k in items if not k.get('air'))],(.05,.02,.06,contact))
     with S.group(keep=True) as g:
-        for p,x,y,h,k in items: q={a:b for a,b in k.items() if a not in('air','gy')}; p.draw(x,y,h,t=t,**q)
+        for p,x,y,h,k in items: q={a:b for a,b in k.items() if a not in('air','gy','gx')}; p.draw(x,y,h,t=t,**q)
     if drop>0:
         if not getattr(S,'cpu',0): g['tex'].build_mipmaps()
         dropsh(S,g,off,drop,hm)

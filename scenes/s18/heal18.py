@@ -108,7 +108,7 @@ def land(S,t,vt):
 # ================================================================ he stands in the middle of the picture; then he goes down to his friends
 def initial(S,t):
     S.sprite(S.mg.ini,95.,692.,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8); outsider(S,clock(t),95.,692.+9*math.sin(t*1.7)*0,56,open=1.)
-XF,XN=130.,84.          # where he stands; where he stands when he bends to the poet's flower
+XF,XN=130.,94.          # where he stands; where he stands when he bends to the poet's flower
 P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=3,legR=-5)
 UPY=536.          # where he stands: in the grass, just inside the frame
 B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=30,foreLo=36,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
@@ -119,7 +119,7 @@ B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=30,foreLo=36,armR=-16,foreRo=-
  dict(t=SMELL+.25,pose=dict(P0,torso=-14,head=-15,armL=30,foreLo=52,armR=-24,foreRo=-20,legL=6,legR=-8),face='happy',swap=dict(eyes='left'),mv=1),
  dict(t=DOWN,pose=dict(P0,torso=-10,head=-15,armL=26,foreLo=20,armR=-24,foreRo=-20,legL=5,legR=-7),face='happy',swap=dict(eyes='down'),mv=4),          # his friends down there
  dict(t=LINE,pose=dict(P0,torso=-6,head=-10,armL=74,foreLo=26,armR=-78,foreRo=-34,legL=58,shinL=-40,legR=-3,shinR=2),face='happy',swap=dict(eyes='down'),mv=3)]          # one foot over the line; there he stops
-J=[(LINE,62,540,520,0,1.),(LINE+.125,58,556,520,-2,1.03),(LINE+.25,52,574,520,0,.98),(LINE+.375,52,574,520,0,1.),(LEAP-.25,52,580,520,0,.90),(LEAP-.125,50,582,520,2,.80),(LEAP,0,440,520,-10,1.08),(LEAP+.125,-80,400,520,-8,1.06),(LEAP+.25,-160,560,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.)]
+J=[(LINE,62,540,520,0,1.),(LINE+.125,58,556,520,-2,1.03),(LINE+.25,52,574,520,0,.98),(LINE+.375,52,574,520,0,1.),(LEAP-.25,52,580,520,0,.90),(LEAP-.125,50,582,520,2,.80),(LEAP,-6,528,520,-8,1.05),(LEAP+.125,-92,520,520,-6,1.0),(LEAP+.25,-166,640,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.)]
 def fool(S,t):
     p=step(t); from pagecast import dm
     a=beats(t,B,seed=11); x,y,h,r,sq=pick(p,[(0,XF),(SMELL-.125,XF-14),(SMELL,XF-32),(SMELL+.125,XN)]),pick(p,[(0,UPY),(SMELL-.125,UPY-20),(SMELL,UPY-22),(SMELL+.125,UPY-31),(DOWN+.125,UPY-10),(DOWN+.25,UPY)]),520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']

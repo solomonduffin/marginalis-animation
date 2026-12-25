@@ -1,4 +1,4 @@
-"""s25: tools. Copies of what s10 uses (reach, onhead, the black devil), the light of this scene, a cut-out that walks."""
+"""s25: tools. Copies of what s10 uses (reach, onhead), the light of this scene, a cut-out that walks."""
 from kit import *
 import numpy as np,math,os,skia
 from kit.puppet import mat
@@ -13,14 +13,14 @@ dm=_mod('dm25','scenes/t_drolleries/moves.py'); vm=_mod('vm25','scenes/t_village
 C10='assets/cut/s10/'; S25='assets/cut/s25/'; CA='assets/cut/cast/'
 def setup_base(S):
     S.cpu=getattr(S,'cpu',0); dm.SHELL=C10+'shell_big.png'
-    S.V_={n:Puppet(S,CA+n) for n in('vil_green','vil_orange','vil_yellow','vil_rosegown','vil_pilgrim','vil_pointer','vil_redhood')}
+    S.V_={n:Puppet(S,CA+n) for n in('vil_green','vil_orange','vil_yellow','vil_rosegown')}
     S.stocking=Puppet(S,CA+'stocking'); 
     for q in('legL','legR','torso','tail'): S.stocking.parts[q]['img']=f'../../s10/clean_stocking_{q}.png'
     S.stocking.parts['hip']=dict(img='../../s10/hip.png',pivot=[80,90],z=.5,parent='torso',at=[252,545]); S.stocking.parts['legR']['pivot']=[S.stocking.parts['legR']['pivot'][0]+60,S.stocking.parts['legR']['pivot'][1]]
     S.giant=Puppet(S,CA+'giant'); S.snail=Puppet(S,CA+'snail'); S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]
     S.fool=Puppet(S,'assets/cut/fool/motley'); [S.fool.parts[n].update(z=z) for n,z in(('armR',8.3),('foreR',17.8),('foreRo',18.),('handR',18.2),('h_compass',18.1),('foreL',17.9),('foreLo',18.),('handL',18.3),('tasB',8.25))]
     S.twb=S.tex(C10+'tower_back.png'); S.twf=S.tex(C10+'tower_front.png'); S.sky3=S.tex('assets/plates/s10/sky3.jpg')
-    for n in('d1','d3','d4','d5','d8','d9','d10','luc','luc_blow','hell_up_us','hell_up_l','hell_up_r','hell_back','roll_end','field_top','tongue','root','hell_back2'): S.tex(S25+n+'.png')
+    for n in('d1','d3','d4','d5','d8','d9','d10','luc','luc_blow','hell_up_us','hell_up_l','root','hell_back2','hell_back3'): S.tex(S25+n+'.png')
 def small(S,*a,**k):
     if S.cpu: S.disc(a[0],a[1],a[2],(.6,.35,.9)); return
     return _small(S,*a,**k)
@@ -38,9 +38,6 @@ def onhead(P,x,y,h,pose,flip,rot,seed,p,L=(10,150),R=(980,330),k=1.12):
     M=P.solve(x,y,h,pose,flip,rot,1.,1.,seed,p); o={}
     for s,q in(('L',L),('R',R)): o.update(reach(P,x,y,h,pose,flip,rot,seed,p,s,P.point(M,'head',*q),True,-1 if (s=='L')!=flip else 1,k=k))
     return o
-def blackdevil(S,x,y,h,st=0.,lean=0.,flip=False):
-    k=h/730.; g=-1 if flip else 1; X,Y=x,y-300*k; f=lambda n,a,dx=0,dy=0,**q: S.sprite(C10+f'hell_devil_{n}.png',X+g*dx*k,Y+dy*k,scale=k,rot=g*a,anchor=(492/660,440/770),flip=flip,edge=0,**q)
-    f('leg',-54-24*st+lean*.3,22,6,bright=.72); f('leg',-18+24*st+lean*.3); f('body',lean+3*st)
 # hip (part of the height), middle of the body (part of the width)
 DEV=dict(d1=(.60,.32),d3=(.55,.52),d4=(.60,.62),d5=(.50,.48),d8=(.55,.55),d9=(.55,.50),d10=(.62,.46))
 def dev(S,n,x,y,h,open_=1.,rot=0.,flip=False,tint=(1,1,1)):
@@ -49,7 +46,7 @@ def dev(S,n,x,y,h,open_=1.,rot=0.,flip=False,tint=(1,1,1)):
     fx=.5 if n not in('d9','d10','d8') else .5; X=((u[None]-mid)*k[:,None]+(mid-fx)*0)*w; X=X+(mid-mid)*w; Y=(v[:,None]-1)*h*np.ones_like(X); X=-X if flip else X; a=math.radians(rot); G=np.stack([x+X*math.cos(a)-Y*math.sin(a),y+X*math.sin(a)+Y*math.cos(a)],-1); S.mesh(T_,G,uv=np.stack(np.broadcast_arrays(u[None],v[:,None]),-1).astype(float),shade=np.ones(X.shape),tint=tint)
 def beam(S,a,b,w,tn): d=math.hypot(b[0]-a[0],b[1]-a[1]); T_=S.tex('assets/cut/s02/beam.png'); S.sprite(T_,(a[0]+b[0])/2,(a[1]+b[1])/2,scale=1,sx=d/T_.size[0],sy=w/T_.size[1],rot=math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])),tint=tn)
 # ---------------------------------------------------------------- the snail that goes by: same shell, same speed as in s10 and s11
-VSH=1400.; VAC=600.; HF=1540*3600/1574.
+VSH=1400.; VAC=1000.; HF=1540*3600/1574.
 def shell(S,t,DUR):
     """it goes by to the left. At the cuts exactly as fast as in s10 and s11 (1400 px/s); in between it hurries, so that the picture is free sooner"""
     if t<2.2:

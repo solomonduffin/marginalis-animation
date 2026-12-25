@@ -64,6 +64,12 @@ def cam(t):
         k=keys(t-100,CAMC,lambda u:1-(1-cl(u))**3); C,T,F=k[:3],k[3:6],k[6]; f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); return C,r,np.cross(r,f),f,F
     k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]*wz(t)
     if t<4.6: d=5.8+6.2*ramp(t,.4,4.5); C=np.array([0,-d,0.]); F=d*3200/12       # starts with scene 15's lens and draws back while it closes: the solid keeps its size
+    if 19.<t<23.1:      # the ball goes one straight way on the screen: middle, a little high, then to its place beside him
+        E=root(t); q=ramp(t,19.1,20.25)*(1-ramp(t,21.6,23.1)); D=np.array([0,-62.])*(1-ramp(t,21.6,23.1))+np.array([240.,-192.])*ramp(t,21.6,23.1)
+        w=1. if t>20.25 else ramp(t,19.1,20.25); w=w*(1-ramp(t,22.6,23.1))
+        for _ in range(3):
+            f=T-C; L=np.linalg.norm(f); f=f/L; r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); e=E-C; d=e@f; x,y=F*(e@r)/d,-F*(e@u)/d; T=T+(r*(x-D[0])-u*(y-D[1]))*w*L/F
+            if w<1: break
     f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); return C,r,u,f,F
 def project(P,t):
     """world -> 1080p stage units (origin centre, y down), depth, pixels per unit"""
@@ -332,7 +338,16 @@ def hturn(P,phi):
 
 # ==== ROUND 2 OF REPAIRS (24 December, 20:00)
 SCR0,SCR1=4.25,S0            # plaster frames `scr`, numbered by the picture on the screen (second x 24): disc, closing, wings, the eye, the way to him, the measuring
-def scr_list(): return [f for f in range(int(SCR0*24),math.ceil(SCR1*24)+3) if f/24<GO1+.25 or f%3==0]
+QOK=7.1                      # from C1 to here the lens has not moved yet: the older frames `q` still hold
+def scr_list():
+    """the numbers that are needed: one for every picture; where the being hangs nearly still every third or eighth (scene.py mixes two)"""
+    o=[]
+    for f in range(int(SCR0*24),math.ceil(SCR1*24)+9):
+        s=f/24
+        if C1-1e-6<=s<QOK: continue
+        if 9.3<s<GO0-.05 and f%3 or s>GO1+.3 and f%8: continue
+        o.append(f)
+    return o
 def arm_wide(P,T):
     """the hanging arm of the close shot, at the same place of the same ball in the wide shot: it comes out behind the ball while the camera goes to him"""
     S=unproj(*SHO); g=ramp(T,21.85,23.0); return S+(P-S)*g-RB+root(T)

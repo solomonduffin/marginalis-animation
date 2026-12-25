@@ -27,3 +27,5 @@ Birds: cut the pigeons of this picture and give them two or three wing positions
 **Director, 14:46:** longest length 8.5 s.
 
 **Director, 15:42, for the last repair: LESS. This is a painting that breathes, not a comedy with parts.** Repair what a viewer sees at normal speed (a limb that breaks, a thing that pops, a jump), and take out rather than add. No exchanged, mirrored or squeezed heads: the painted head stays, a tilt of a few degrees is enough. One event, clearly seen, with rest before and after it. If the length allowed is not needed, leave it; if a rest is too short, use it.
+
+**Director, 20:10: ACCEPTED (final of 20:04).** Repairer of round 2: only what is visibly BROKEN at normal speed, same times, one final at most. If nothing is broken, hand in the present version.
