@@ -48,9 +48,9 @@
 {"t":16.98,"s":"syn:breath","g":-9,"k":{"d":0.22,"seed":1196,"lo":400,"hi":3000},"pan":0.4,"key":"his breath stops"},
 {"t":17.9,"s":"syn:snail","g":-13,"k":{"d":0.4,"n":2,"seed":15},"rate":0.55,"pan":-0.5,"key":"the sun slips out"},
 {"t":18.2,"s":"syn:ringtone","g":-14,"hp":400,"k":{"d":6.0,"f":466.16,"beat":1.3},"in":0.9,"len":3.6,"a":0.25,"r":0.9,"bus":"music","note":"the hole is open again: the same hum, an octave higher, so that it stands above the gong"},
-{"t":18.6,"s":"syn:thud","g":-2,"k":{"f":44,"d":1.4},"rev":0.15,"pan":-0.2,"key":"THE SUN IS DOWN"},
-{"t":18.6,"s":"perc_gong_hit","g":-7,"in":0.12,"hit":0.17,"len":3.7,"a":0.02,"r":3.2,"rate":0.98,"bus":"music","rev":0.15,"note":"near B flat; it rings over the cut into s12"},
+{"t":18.6,"s":"syn:thud","g":-4.5,"k":{"f":44,"d":1.4},"rev":0.15,"pan":-0.2,"key":"THE SUN IS DOWN"},
+{"t":18.6,"s":"perc_gong_hit","g":-9.5,"in":0.12,"hit":0.17,"len":3.7,"a":0.02,"r":3.2,"rate":0.98,"bus":"music","rev":0.15,"note":"near B flat; it rings over the cut into s12"},
 {"t":18.85,"s":"syn:flutter","g":-17,"k":{"d":1.0,"r0":12,"r1":9,"seed":125},"env":[[0,0],[1.0,-9]],"pan":[[0,-0.3],[1,0.4]],"note":"night: a few birds"},
-{"t":19.125,"s":"syn:many","g":-7,"k":{"kind":"eyepop","at":[0,0.125,0.25,0.375,0.5,0.625],"g":[1,0.9,0.8,0.7,0.6,0.5],"p":0.9,"dp":-0.3,"l":-0.6,"r":0.5,"seed":1179},"key":"THE EYES IN THE WINDOWS GO OUT, six groups"},
-{"t":19.875,"s":"syn:bell","g":-5,"pan":-0.05,"rev":0.15,"sp":"air","key":"THE MAROTTE looks up to him"}
+{"t":19.125,"s":"syn:many","g":-9,"k":{"kind":"eyepop","at":[0,0.125,0.25,0.375,0.5,0.625],"g":[1,0.9,0.8,0.7,0.6,0.5],"p":0.9,"dp":-0.3,"l":-0.6,"r":0.5,"seed":1179},"key":"THE EYES IN THE WINDOWS GO OUT, six groups"},
+{"t":19.875,"s":"syn:bell","g":-13,"pan":-0.05,"rev":0.15,"sp":"air","key":"THE MAROTTE looks up to him"}
 ]

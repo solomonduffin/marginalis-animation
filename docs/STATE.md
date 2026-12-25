@@ -1,20 +1,31 @@
-# WHERE THE WORK STANDS (24 December, 20:40): round 1 after Solomon's first critique, in its last repairs
-The film is being rebuilt (24 scenes, about 9:15). Rules: docs/ACTING.md. What was promised: docs/CHANGELIST_1.md. Diary: docs/LOG_round1.md. Two viewings of the whole new film by strangers: docs/views/whole_film_1.txt and whole_film_2.txt. The last orders are the last section of every scenes/sNN/DIRECTOR.md. The film Solomon criticised is safe in out/versions/critique1_before/ and out/film/old/.
+# WHERE THE WORK STANDS (24 December 2026, 21:45): the second version is finished and waits for Solomon's second critique
+**The film to watch:** `out/film/the_margin_v2.mp4`, 9:20.0, 24 scenes, 1080p, with a temporary soundtrack (only on the laptop, 1.9 GB). Small copies: `out/film/the_margin_v2_small.mp4` and `history/film/2137_the_margin_v2.mp4`.
+The film Solomon criticised is safe: `out/versions/critique1_before/`, `out/film/film.mp4` (6:16), `out/film/old/`.
 
-**To watch now:** out/film/draft_b.mp4 (9:13, all 24 scenes, before the last orders).
+- What was promised: docs/CHANGELIST_1.md. How he acts: docs/ACTING.md. The one tear: docs/TEAR.md. Diary of the round: docs/LOG_round1.md. Two viewings of the whole new film by strangers: docs/views/whole_film_1.txt and whole_film_2.txt (both before the last orders of 20:36).
+- Scene times: `python edit/film.py times`. The last orders for a scene are the last section of its `scenes/sNN/DIRECTOR.md`; its sound events are in `NOTES.md`.
+- To cut again: `python tools/lengths.py`, `python audio/mix.py`, then `FILM_SRC=out/film/src_c python edit/film.py build --name NAME` (16 minutes at full quality, about 2 with `--draft`). `out/film/src_c` holds copies of the finals the film was cut from: copy a new final there first.
+- s19 shows the last page of s18 from the kept code in `out/versions/s19_s18page4`. If s18's page changes: `python scenes/s19/keep18.py`, `render.py s19 --final`, `python scenes/s19/join.py` (3.04 now).
 
-**Picture and sound finished:** s01, s02, s03, s05, s06, s08, s13, s17, s21, s22.
-**Picture finished, sound in work:** s12.
-**Accepted, a tiny last repair may still arrive:** s23, s24 (sound done).
-**Finished before, now getting one last ordered change** (then their sound must be moved with audio/retime.py): s04, s07, s09, s11, s14. The versions before it: out/versions/sNN_finish/.
-**In the last repair, sound still to do after it:** s10, s15, s16, s18, s19, s25.
+**Nobody has listened to any of the sound; it is only measured.** Checked by measurement: every silence of the film is planned, the tear in s09 (3:35 + 26.0) is the loudest moment, no join has a hole.
 
-**Then:** 1. s18 final, then s19 again (scenes/s19/keep18.py, render.py s19 --final, scenes/s19/join.py). 2. tools/lengths.py. 3. Sound for the scenes above, audio/mix.py (full), audio/sync.py. 4. edit/film.py build, tools/joins.py, look at every join. 5. Small copy into history/, tools/credits.py, commit. No full 1080p render: Solomon wants to give a second critique first.
-Nobody has listened to any of the sound; it is only measured.
+## Weak points we know of
+- s25: his grip on the cap does not convince; the beast's fall is quick.
+- s14: the giant's hand is smaller in the close view than in the wide one; for the first 3 seconds he is an older, small drawing.
+- s15: between cuts he stands, then kneels; from 15.9 to 17.4 he is small and stiff on the rising folds, and the Compass changes hands.
+- s18: he seems to hang in the air while he sews; his face is small when he sees the child's hand; the poet has his flower again on the last page.
+- s12: the first second of his fall. s10: he gets out of hell's mouth quickly.
+- s19: four frames at 10.0 in which the painted and the modelled snail are dissolved.
+- Costume: red robe sleeves in some shots, bare blue arms in others, between s10, s25, s11 and s12.
+
+## For Solomon to decide
+- "No words at all": the signs on the astrolabe disc in s09, and the ornamental initial shaped like an O around the jewel in s18 and s19.
+- The editor who watched the whole film wanted the four pictures of the year shorter. They were kept at 8.5 to 11 s, because he asked for a longer beginning.
+- After the second critique: new scenes at the beginning, more demonic chaos after the portal (his own order of work), then the real sound and the last full render.
 
 ---
 
-# Finished, 24 December 2026
+# The FIRST version, finished 24 December 2026, 10:38 (6:16; everything below is about that film)
 
 **The film:** `out/film/film.mp4` (only on the laptop, too large for the repository). Small copy: `history/film/`. Length 6:16.4, 1080p, 24 frames a second, 19 scenes. Older complete versions: `out/film/old/`.
 

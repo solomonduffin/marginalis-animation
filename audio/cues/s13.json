@@ -1,5 +1,5 @@
 [
-{"t":-0.5,"s":"amb_wind_desolate","g":-17,"in":25,"len":27.3,"a":0.9,"r":0.9,"hp":350,"lp":4500,"bus":"amb","env":[[0,0],[3.6,0],[4.6,-7],[8.7,-7],[14.6,-9],[15.45,-22],[17.3,-22],[18.4,-10],[21.0,-10],[23.0,-5],[27.3,-3]],"note":"ONE PLACE: open air, no low end. Quiet once the angels have him, hardly there while the two hands are apart"},
+{"t":-0.5,"s":"amb_wind_desolate","g":-17,"in":25,"len":27.3,"a":0.9,"r":0.9,"hp":350,"lp":4500,"bus":"amb","env":[[0,0],[3.6,0],[4.6,-7],[8.7,-7],[14.6,-9],[15.2,-18.2],[15.6,-25.0],[17.2,-25.0],[17.6,-18.7],[18.4,-10],[19.45,-10.0],[19.85,-14.5],[20.5,-14.5],[20.9,-10.0],[21.0,-10],[23.0,-5],[27.3,-3]],"note":"ONE PLACE: open air, no low end. Quiet once the angels have him, hardly there while the two hands are apart"},
 {"t":-0.3,"s":"amb_wind_tonal","g":-17,"in":3,"len":4.6,"a":0.6,"r":2.4,"hp":900,"rate":0.9,"bus":"amb","pan":0.4,"env":[[0,0],[1.5,-2],[4.6,-12]],"note":"THE HOLE at the upper right: the draught of s11 and s17, thin and far, gone when the ring closes"},
 {"t":0.2,"s":"syn:gust","g":-11,"k":{"d":3.25,"seed":1301,"lo":450,"hi":3200,"peak":0.8},"r":0.22,"pan":[[0,0],[1.5,-0.15],[3.2,0]],"note":"he falls: air going past, faster and faster; it stops in their arms"},
 {"t":0.42,"s":"syn:capbells","g":-17,"k":{"n":5,"spread":0.5,"seed":131},"rev":0.3,"sp":"cosmos","key":"he drops into the picture"},

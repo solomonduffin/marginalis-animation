@@ -32,3 +32,6 @@
 | 21:08 | s10 accepted (five beings instead of six, one after the other). s14: the tower breaks while the giant's palm waits; close, he looks at the palm, at the Compass, and presses the Compass to his breast |
 | 21:10 | s18 accepted, 56.75 s: the great ones go home overlapping; the child turns red; the thread goes from hand to hand; the poet gives him the daisy; his step into the margin is a scene of its own, and he takes the red child's hand |
 | 21:15 | Sound done for s09, s11, s12, s15, s16, s25; in work for s10, s14, s18; s19 follows s18, because the tune ends in one of the two |
+| 21:18 | s15 and s18: the last repairers changed only what was visibly broken (one arm in s15, nothing in s18). s19 rendered from the final page of s18; the cut measures 3.04 (3.48 before) |
+| 21:26 | Sound done for s10, s14, s18, s19: all 24 scenes. The tune (Strela do Dia) is played to its end for the first time in s18, its last note as his foot touches the margin. Full mix: the Marotte's bell in s11 was louder than the tear and was lowered; the tear is the loudest moment again. The board in s01 now knocks when it lands |
+| 21:37 | The whole film cut at full quality: out/film/the_margin_v2.mp4, 9:20.0, 13440 frames. All 23 joins looked at, all silences and black stretches are planned ones. Waiting for the second critique |

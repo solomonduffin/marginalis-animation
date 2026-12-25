@@ -66,13 +66,13 @@ Written by the last full mix; the long version is out/audio/report.txt.
 
 | | |
 |---|---|
-| Loudness of the whole film | -16.1 LUFS |
-| True peak | -1.77 dBTP, and -1.76 dBTP after AAC encoding |
-| Music, while sounding | -17.0 LUFS |
-| Effects, while sounding | -17.7 LUFS |
-| Beds, while sounding | -28.0 LUFS |
-| Cues | 1198, none failed |
-| Unplanned holes | s10+20, s10+21, s10+22, s10+23, s10+24, s10+25, s10+26, s10+27, s10+28, s10+29, s10+30, s10+31, s25+0, s25+1, s25+2, s25+3, s25+4, s25+5, s25+6, s25+7, s25+8, s25+9, s25+10, s25+11, s25+12, s25+13, s25+14, s25+15, s25+16, s25+17, s25+18, s25+19, s25+20, s25+21, s15+20, s15+21, s15+22, s15+23, s18+32, s18+33, s18+34, s18+35, s18+36, s18+37, s18+38, s18+39, s18+40, s18+41, s18+42, s18+43, s18+44, s18+45, s18+46, s18+47, s18+48, s18+49, s18+50, s18+51, s18+52 |
+| Loudness of the whole film | -16.0 LUFS |
+| True peak | -2.54 dBTP, and -2.38 dBTP after AAC encoding |
+| Music, while sounding | -17.8 LUFS |
+| Effects, while sounding | -17.0 LUFS |
+| Beds, while sounding | -25.3 LUFS |
+| Cues | 1137, none failed |
+| Unplanned holes | none |
 <!-- measured end -->
 
 ### Is it in time?

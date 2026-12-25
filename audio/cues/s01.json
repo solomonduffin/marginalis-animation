@@ -10,7 +10,7 @@
 {"t":2.95,"s":"sfx_heavy_leather_wood","g":-9,"in":7.6,"hit":7.69,"len":1.15,"a":0.02,"r":0.25,"rate":0.88,"rev":0.3,"sp":"room","note":"leather at the joint"},
 {"t":3.3,"s":"syn:whoosh","g":-14,"k":{"d":1.0,"lo":120,"hi":900,"l":0.4,"r":-0.6,"peak":0.8},"note":"air under the falling board"},
 {"t":3.96,"s":"sfx_pages_turning","g":-7.0,"in":2.45,"hit":2.65,"len":1.0,"a":0.05,"r":0.3,"pan":[[0,0.3],[0.9,-0.45]],"rev":0.2,"sp":"room","note":"blank leaf 1: lift, air"},
-{"t":4.25,"s":"sfx_large_wood_set_down","g":-7,"in":7.0,"hit":7.11,"len":0.9,"r":0.4,"pan":-0.35,"rev":0.35,"sp":"room","key":"the board lands"},
+{"t":4.25,"s":"sfx_large_wood_set_down","g":-7,"in":7.06,"hit":7.335,"len":1.0,"r":0.4,"pan":-0.35,"rev":0.35,"sp":"room","key":"the board lands"},
 {"t":4.25,"s":"syn:thud","g":-11,"k":{"f":58,"d":0.9},"note":"its weight"},
 {"t":4.4,"s":"sfx_pages_turning","g":-7.5,"in":4.2,"hit":4.39,"len":1.0,"a":0.05,"r":0.3,"pan":[[0,0.2],[0.9,-0.45]],"rev":0.2,"sp":"room","note":"blank leaf 2: lift, air"},
 {"t":4.4,"s":"syn:hat","g":-19,"k":{"seed":13},"pan":-0.4,"rev":0.3,"sp":"room","note":"and flat"},

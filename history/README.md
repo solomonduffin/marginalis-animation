@@ -2608,6 +2608,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s19/2119_final.mp4)
 
+**21:21  s17.** s17: final version 18
+
+[watch the clip](s17/2121_final_2.mp4)
+
+**21:37  film.** The second version, after the first critique: 9:20, 24 scenes. Four pictures of the year open it, each feeling is held, one tear runs through the whole film, and it is sewn up at the end.
+
+[watch the clip](film/2137_the_margin_v2.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
