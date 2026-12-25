@@ -12,5 +12,5 @@ def eyes(src,dst,dx,dy=0.):
         a[...,:3]=a[...,:3]*(1-M)+np.array((16,10,12.))*M; a[...,:3]=a[...,:3]*(1-N)+e*N
     a=cv2.resize(a,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA); a[...,:3]/=np.maximum(a[...,3:],1)/255; Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(C+dst+'.png'); print(dst,a.shape)
 def sky():
-    s=np.asarray(Image.open(P+'sky.jpg').convert('RGB')).astype(np.float32); b=np.load(P+'_blue.npy').astype(np.float32); d=np.abs(s-b).sum(2); m=np.clip((cv2.GaussianBlur(d,(0,0),2)-60)/60,0,1)[...,None]; Image.fromarray(np.clip(b*(1-.17*m),0,255).astype(np.uint8)).save(P+'sky0.jpg',quality=95); print('sky0',b.mean((0,1)))
+    s=np.asarray(Image.open(P+'sky.jpg').convert('RGB')).astype(np.float32); b=np.load(P+'_blue.npy').astype(np.float32); d=np.abs(s-b).sum(2); m=np.clip((cv2.GaussianBlur(d,(0,0),2)-60)/60,0,1)[...,None]; Image.fromarray(np.clip(b*(1-.08*m),0,255).astype(np.uint8)).save(P+'sky0.jpg',quality=95); print('sky0',b.mean((0,1)))
 eyes('lens_wait','lens_us',0); eyes('lens_wait','lens_past',-10.5,-1.); eyes('lens_grin','lens_us_grin',0); sky()

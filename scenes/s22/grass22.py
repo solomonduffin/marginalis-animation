@@ -3,7 +3,7 @@ Two extra rows stand before his painted edge; each swing of the scythes lays one
 import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
-SW=[.375,1.625,2.875]
+SW=[.5,1.75]
 LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(176,176,116),(162,168,106),(150,160,102),(188,184,130)]
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
@@ -38,7 +38,15 @@ class G:
         s.fl=[dict(x=R.uniform(930,3200),y=(lambda u:880+u*u*330)(R.random()),c=R.choice((PINK,PINK,YEL,YEL,YEL,(214,208,178))),r=R.random()) for _ in range(150)]
         s.fl=[f for f in s.fl if not (1230<f['x']<1700 and f['y']<1120) and not (2200<f['x']<2650)]
     def wind(s,x,p,r):
-        g=.6+.5*smooth(prog(p,3.75,5.0)); gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(.2,4.6,6.9)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))+17*gust      # a breath of wind runs over the meadow from left to right
+        g=.6+.5*smooth(prog(p,3.75,5.0)); gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(.1,5.4,7.0)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))+17*gust+s.cut(x,p)      # a breath of wind runs over the meadow from left to right
+    def cut(s,x,p):
+        """the grass bows where the two blades pass and stands up again; none of it falls"""
+        o=0.
+        for t0 in SW:
+            for x0,x1 in((1300,1560),(2720,2980)):
+                for k,a in((0,.5),(1,.8),(2,1.),(3,.6),(4,.25)):
+                    if abs(p-(t0+.5+k/8))<.01: o+=30*a*math.exp(-((x-lerp(x0,x1,min(1,k/2)))/130)**2)
+        return o
     def row(s,c,pt,T,p,lying):
         for b in T:
             u=(p-b['t'])*8
@@ -89,16 +97,11 @@ class G:
                 if 1535<e['x']<1715: continue
                 x,y=blade(c,pt,e['x'],e['y'],e['L'],e['th']+s.wind(e['x'],p,e['r']),e['cu'],e['w'],e['c'],.74)
                 if e['fl']: dab(c,pt,x,y,4.,e['fl'],.85,e['r'])
-            for w,i,T in sorted(s.rows,key=lambda r:-r[1]):
-                s.row(c,pt,T,p,True)
-                if i>n: s.row(c,pt,T,p,False)
         s.paint(S,p,f)
     def front(s,S,p):
         n=s.cur(p)
         def f(c,pt):
             for e in s.edge:
                 if 1535<e['x']<1715: blade(c,pt,e['x'],e['y'],e['L'],e['th']+s.wind(e['x'],p,e['r']),e['cu'],e['w'],e['c'],.74)
-            for w,i,T in s.rows:
-                if i<=n: s.row(c,pt,T,p,False)
         s.paint(S,p,f,box=(1340,1040,3240,1545))
 def build(): return G()

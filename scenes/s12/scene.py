@@ -1,4 +1,4 @@
-"""s12 THE TEN THOUSAND FORMS, version 3 (24 Dec, first repairs after a stranger watched it). 31 s. The strangers of the whole world come out of the tear, one at a time, and look at him; he pushes them away and draws his circle; they turn to blank paper; and then something comes that he cannot send away.
+"""s12 THE TEN THOUSAND FORMS, version 5 (24 Dec, second repairs after a stranger watched it). 31 s. The strangers of the whole world come out of the tear, one at a time, and look at him; he pushes them away and draws his circle; they turn to blank paper; and then something comes that he cannot send away.
 IN: last picture of s11 (red sun). OUT: lapis field #101F5C full of small gold stars (first frame of s13). Version 1: scenes/s12/v1/, version 2: out/versions/s12_c1r1/"""
 import os,sys,math
 H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_); sys.path.insert(0,os.path.join(H_,'..','t_world'))
@@ -14,37 +14,36 @@ import skia,fall,fool12 as F12
 DUR=31.0
 A='assets/cut/s12/'; PL='assets/plates/s12/'; W='assets/cut/s12/w/'
 # ------------------------------------------------------------------ the shots
-N0=2.625    # he in front, the tear behind: they come out of it one at a time and land round him
-B0=6.5       # close: the turtle man leans in and smiles; he is seized with panic and strikes at them with the Compass
-C0=10.625    # wide: the ring runs outward, they turn to blank paper
-D0=13.375    # close: he sees what he has done; he touches the turtle man; the blue comes up; he feels it and turns
-E0=18.5      # wide, the same place: the Form rises before the page; the hole goes away into the depth, up to the left
-F0=23.0      # close: wonder; he leans back, the robe slides from his shoulders
-G0=25.875    # from behind: the floor breaks under his foot
-I0=28.375    # and without a cut he falls (fall.py)
-LEANS,SMILE,SHRINK=6.875,7.375,7.75               # the turtle man; he draws back from the smile
-PANIC,LIFT,DRAW=8.625,9.375,9.5                   # panic: eyes and mouth open, the Compass clutched | with both fists he throws it up between them | the circle
-RUN,RING0,RING1,LOWER=10.875,10.875,12.375,12.625 # the circle runs outwards; he takes his arms back
-OPEN,REACH,TOUCH,SAD=13.875,14.875,15.25,15.375   # he sees it; the hand goes out; touches; he understands
-BLUE,TURN=16.75,17.5                              # the blue comes up behind him; he feels it, turns, looks up
-RISEN=21.0                                        # the whole Form is there; then its arms open
-BACKL,SLIDE=23.625,24.125                         # he leans back to look higher; the robe slides
-STEP,SPLIT,CRACK,HUGT,TIPS=26.375,26.75,27.125,27.375,27.875   # one step back | the floor cracks | breaks | he holds on to the Compass, one foot in the air | goes over
+N0=3.0       # he in front, the tear behind: they come out of it one after the other and land beside him
+B0=6.25      # close: the turtle man leans in and smiles; he is seized with panic and strikes at him with the Compass
+C0=10.5      # wide: the ring runs outward from the guest, they turn to blank paper
+D0=13.125    # close: he sees what he has done; one finger touches the turtle man; the blue comes up; he feels it and turns
+E0=18.125    # wide, the same place: the Form rises before the page; the hole goes away into the depth, up to the left
+F0=22.5      # close: wonder; he leans back, the robe slides from his shoulders
+G0=25.375    # he stands at the broken edge; the floor breaks under him
+LEANS,SMILE,SHRINK=6.625,7.125,7.5                # the turtle man; he draws back from the smile
+PANIC,LIFT,DRAW=8.25,8.875,9.625                  # panic: eyes and mouth open, the Compass clutched | he thrusts it at the guest's breast (there at 9.125), and holds | the legs open and draw the circle on the guest
+RUN,RING0,RING1,LOWER=10.75,10.75,12.25,12.5      # the circle runs outwards; he takes his arms back
+OPEN,REACH,TOUCH,PULL,SAD=13.625,14.125,14.625,15.125,15.375      # he sees it; one finger goes out; touches the cheek, and it gives; he pulls the finger away, the sheet rocks; he understands
+BLUE,FEEL,TURN=16.5,16.875,17.375                 # the blue comes up behind him; he lifts his head: something is there; he turns, looks up
+RISEN=20.375                                      # the whole Form is there; then its arms open
+BACKL,SLIDE=23.125,23.75                          # he leans back to look higher, his arms sink; the robe slides
+SPLIT,CRACK,TIPS,I0=fall.SPLIT,fall.CRACK,fall.TIPS,fall.I0   # the floor cracks | gives way | he drops | the camera goes with him (no cut)
 RISE=13.375
 def ot(t):
     """the Form keeps the clock of version 1, only slower"""
     return float(np.interp(t,[0,E0-.001,E0,RISEN,RISEN+.25,F0-.1,F0,G0],[13.,13.,15.4,17.5,20.0,21.35,21.4,21.5]))
-def fclock(t): return float(np.interp(t,[I0,I0+.95,DUR],[22.625,22.98,25.0]))   # the clock of the fall: slow at first
+def fclock(t): return float(np.interp(t,[I0,DUR],[22.625,25.0]))   # the clock of the fall
 def F_(z): return 1600/(1600+z)
 I_OLD=22.625                                         # the clock of the fall begins
 def setup(S):
     v,e='out/scenes/s11.mp4',PL+'end11.png' # the last picture of s11 is always the newest one
     if os.path.getmtime(v)>os.path.getmtime(e): import subprocess; subprocess.run([sys.executable,os.path.join(H_,'last11.py')],check=False)
     S.tail=[q for q in (f'out/handover/s11_tail/{i:02d}.jpg' for i in range(18)) if os.path.exists(q)]; S.tail=S.tail if len(S.tail)==18 and os.path.getmtime(S.tail[0])>os.path.getmtime(v)-900 else []; [S.tex(q) for q in S.tail]
-    S.P={n:Puppet(S,A+n+'_rig' if n=='oni' else f'assets/cut/cast/{n}') for n in ('oni','mask_lady','lord_jaguar','elephant_pink','ethiopian_halo')}; S.form=Form(S); S.tex(A+'form/hair3.png'); S.W=World(S,None,night,BACK,ringtime); S.W.t0,S.W.t1,S.W.radius,S.W.centre=RING0,RING1,RT,RC
-    S.hug=F12.load(S); S.foolo=fists(S,Puppet(S,'assets/cut/fool/motley')); [S.foolo.parts[n].update(img='../../s12/fool_back/'+n+'.png') for n in('robe','torso','hips','shinL','shinR')]; S.foolo.parts['robe']['pivot']=[587.,51.]
+    S.P={n:Puppet(S,A+n+'_rig' if n=='oni' else f'assets/cut/cast/{n}') for n in ('oni','mask_lady','lord_jaguar','ethiopian_halo')}; S.form=Form(S); S.tex(A+'form/hair3.png'); S.W=World(S,None,night,BACK,ringtime); S.W.t0,S.W.t1,S.W.radius,S.W.centre=RING0,RING1,RT,RC
+    S.hug=F12.load(S)
     S.st=dict(np.load(PL+'stars.npz')); S.star=S.tex('assets/cut/s13/parts/star.png'); S.stw=dict(xy=np.concatenate([S.st['xy']+np.array([3134.*i,2050.*j]) for i in(-1,0,1) for j in(-3,-2,-1,0,1)]),**{k:np.tile(S.st[k],15) for k in('sz','ph','ro')})
-    for f in [PL+f for f in('silk.jpg','blue.jpg','stripB.png','sun0.png','sun1.png','dome.png','end11.png')]+[A+f'ftower_{n}.png' for n in('front','back')]+[A+f'fool_back/{n}.png' for n in('robe','torso','hips','shinL','shinR')]+['assets/plates/s11/sun.png']: S.tex(f)
+    for f in [PL+f for f in('silk.jpg','blue.jpg','stripB.png','sun0.png','sun1.png','dome.png','end11.png')]+[A+f'ftower_{n}.png' for n in('front','back')]+[A+f'fool_back/{n}.png' for n in('robe',)]+['assets/plates/s11/sun.png']: S.tex(f)
 # ------------------------------------------------------------------ camera (smooth)
 WIDE=(0.,13.,1.10)
 def camera(t):
@@ -54,13 +53,13 @@ def camera(t):
 def dusk(t): return smooth(prog(ot(t),13.4,17.6))
 def night(t,k=1.): d=dusk(t)*k; return (lerp(1.,.97,d),lerp(1.,.95,d),lerp(1.,.93,d))      # the blank crowd keeps its clean cream
 # ------------------------------------------------------------------ his circle runs outwards; what it passes is blank paper
-RC=(-11.,-167.)                                       # the point of his Compass in the wide picture
-def RT(t): return lerp(14,1330,prog(t,RING0,RING1)**1.35)
+RC=(-285.,92.); RR=(46.,)                              # on the breast of the turtle man, where the Compass has drawn it in the close picture
+def RT(t): return lerp(RR[0],1330,prog(t,RING0,RING1)**1.35)
 def ringtime(x,y):
     """the pose at which the circle has passed this place (plane z=0)"""
-    d=math.hypot(x-RC[0],y-RC[1]); return max(RING0+.125,math.ceil((RING0+(RING1-RING0)*clamp((d-14)/1316,0,1)**(1/1.35))*8)/8)
-BACK=dict(J=(.80,.775,.705),M=(.845,.775,.655),P=(.80,.735,.585),E=(.79,.70,.53),N=(.70,.60,.47))
-INK=lambda name:.57 if name.startswith('ethiopian') else .67 if name in('simurgh','elephant_blue','elephant_pink') else .73 # how blank the paper is; the rest is ink that shows through
+    d=math.hypot(x-RC[0],y-RC[1]); return max(RING0+.125,math.ceil((RING0+(RING1-RING0)*clamp((d-46)/1284,0,1)**(1/1.35))*8)/8)
+BACK=dict(J=(.92,.89,.81),M=(.92,.86,.75),P=(.80,.735,.585),E=(.79,.70,.53),N=(.70,.60,.47))
+INK=lambda name:.62 if name.startswith('ethiopian') else .60 if name=='mask_lady' else .66 # how blank the paper is; the rest is ink that shows through
 ZR,ZA,ZT,ZB,ZC=300,260,120,60,-40
 DEEP=lambda t,z:lerp(1.,{ZA:1.,ZB:.97}.get(z,.90),dusk(t))
 # ------------------------------------------------------------------ the tear
@@ -69,23 +68,34 @@ def tear_at(): return TX_,TY_,TR
 def ends(k): return (abs(k)*0+TX_+k*TR,TY_+TR*(1.05-.22*k*k))  # a place on the sill, k -1..1, picture plane
 # ------------------------------------------------------------------ the peoples: one of each. Place and height in the wide picture; place and height in the picture where they arrive; when
 q_=lambda **k:k
-WHO=dict( # name: wide (x,y,h,z), arrival (x,y,h), t0, sill, mirrored, paper, eyes, pose
+WHO=dict( # name: wide (x,y,h,z), arrival (x,y,h), t0, sill, mirrored, paper, eyes, pose; lean: how he bends towards him when he has landed
  oni=q_(w=(-640,196,270,'ZA'),a=(-840,440,330),t0=0,k=0.,fl=False,pp='J',ey='right',q=q_(head=6,hand=20)),
- mask_lady=q_(w=(-300,200,300,'ZA'),a=(-140,450,430),t0=2.75,k=.5,fl=True,pp='J',ey='left',q=q_(head=6,hand=8)),
- lord_jaguar=q_(w=(330,205,300,'ZA'),a=(735,480,470),t0=3.25,k=.1,fl=False,pp='M',ey='left',q=q_(torso=-2,head=8)),
- elephant_pink=q_(w=(-470,452,280,'ZB'),a=(-590,515,370),t0=3.75,k=-.45,fl=True,pp='P',ey='left',q=q_(torso=3,head=12,trunk=20,armA=12,armB=10)),
- ethiopian_halo=q_(w=(735,-95,300,'ZC'),a=(745,-235,330),t0=4.25,k=.6,fl=False,pp='E',ey='left',q={}))
-JUMPQ=dict(mask_lady=q_(footL=12,footR=-12,hand=16,sleeve=-14),lord_jaguar=q_(legL=16,legR=-16,torso=4),elephant_pink=q_(legL=-18,legR=18,wingA=16,wingB=-16,armA=20,armB=-16),oni=q_(legL=12,legR=-12,sleeve=-14,hand=20))
+ lord_jaguar=q_(w=(330,205,300,'ZA'),a=(760,480,450),t0=0,k=.55,fl=False,pp='M',ey='left',q=q_(torso=-2,head=8)),
+ mask_lady=q_(w=(-300,200,300,'ZA'),a=(-215,460,465),t0=3.0,k=.45,fl=True,pp='J',ey='left',q=q_(head=6,hand=8),lean=q_(body=-6,head=9,hand=8)),
+ ethiopian_halo=q_(w=(735,-95,300,'ZC'),a=(738,-262,330),t0=4.375,k=.12,fl=False,pp='E',ey='left',q={}))
+JUMPQ=dict(mask_lady=q_(footL=12,footR=-12,hand=16,sleeve=-14),lord_jaguar=q_(legL=16,legR=-16,torso=4),oni=q_(legL=12,legR=-12,sleeve=-14,hand=20))
 def put(S,n,x,y,h,z,t,p,flip,seed,paper,q,f,sq=1.,hot=0.,**fx):
     """one of them at a place of the picture plane. When his circle has passed he spins once like a card and is blank paper; and there he stays, as he stood"""
-    tn=tuple(DEEP(t,z)*c for c in night(t)); T=ringtime(x,y-h*.5); k=round((p-T)*8) if p>=RUN else -9; bk=k>=2; w=1. if k<0 or k>2 else (.55,.10,.55)[k]
-    if RUN<=p<T-.01: f='shock'
+    tn=tuple(DEEP(t,z)*c for c in night(t)); T=ringtime(x,y-h*.5); k=round((p-T)*8) if p>=RUN else -9; bk=k>=2; w=1. if k<0 or k>4 else (.62,.14,.30,.62,.90)[k]
+    if RUN<=p<T-.01 and n!='mask_lady': f='shock'
     a={**dict(shadow=.38,shadow_off=(4,7),shadow_blur=9,rim=.35),**fx}; a['tint']=tuple(c*d for c,d in zip(a.get('tint',(1,1,1)),tn))
-    if bk: vr=.94+.12*rnd('paper',seed,n); a.update(flat=INK(n),flatcol=tuple(c*d*vr for c,d in zip(BACK[paper],tn)),sat=.32,rim=.5,shadow=.38+.2*dusk(t)); f='happy' if n=='mask_lady' else f
+    if n=='mask_lady' and p>=RUN: f='happy'                       # he smiled to the last, and the paper smiles still
     if w<1: q=dict(q); r=q.get(S.P[n].root,0); r=r if isinstance(r,tuple) else (r,); r=tuple(r)+(0,0,0,1,1)[len(r):]; q[S.P[n].root]=(*r[:3],r[3]*w,r[4])
     if hot>0: a['add']=(.10*hot,.03*hot,.12*hot)
-    if n=='mask_lady' and t>=E0: backing(S,x-8,y-h*.278,h*.36,h*.30,a['flatcol'],z)
+    if bk:
+        vr=.96+.08*rnd('paper',seed,n); col=tuple(c*d*vr for c,d in zip(BACK[paper],tn))
+        def fig():
+            if n=='mask_lady': backing(S,x-8,y-h*.278,h*.36*w,h*.30,(1,1,1),z)
+            S.P[n].draw(x,y,h,t=t,pose=q,face=f,flip=flip,seed=seed,z=z,squash=sq,jitter=0.,shadow=0,rim=0,edge=0)
+        sheet(S,fig,col,INK(n),shadow=.40+.2*dusk(t),shadow_off=(4,7),shadow_blur=9); return
     S.P[n].draw(x,y,h,t=t,pose=q,face=f,flip=flip,seed=seed,z=z,squash=sq,jitter=0. if p>=RUN else .6,**a)
+def sheet(S,fig,col,ink,bend=None,**fx):
+    """a figure as ONE sheet of blank paper: only the ink of its drawing shows through. bend(x,y) -> dx,dy,shade: the sheet gives"""
+    with S.group(keep=True) as g: fig()
+    if bend:
+        c,r=65,37; X,Y=np.meshgrid(np.linspace(-960,960,c),np.linspace(-540,540,r)); dx,dy,sh=bend(X,Y); g0=g
+        with S.group(keep=True) as g: S.mesh(g0['tex'],np.stack([X+dx,Y+dy],-1),shade=sh,uv=np.stack(np.meshgrid(np.linspace(0,1,c),np.linspace(1,0,r)),-1),screen=True)
+    tx=g['tex']; tx.build_mipmaps(); S.layer_sprite(tx,0,0,1920,screen=True,sat=0.,contrast=1.3,bright=1.18,flat=ink,flatcol=col,rim=.45,edge=.55,**fx); tx.filter=(9729,9729)
 def crowd(S,t,p,names):
     """as they stand round him in the wide picture"""
     for i,n in enumerate(WHO):
@@ -101,6 +111,16 @@ def monk(p):
     j=(p-M_JUMP)*8/5+.2
     if j<1: return 'air',lerp(x0,X,smooth(j)),lerp(y0,Y,j**1.7)-math.sin(math.pi*j)*70,lerp(.62*H,H,smooth(j)),lerp(ZR,ZA,j),1.,JUMPQ['oni'],'down'
     return 'there',X,Y,H,ZA,(.86 if p<M_LAND+.125 else 1.),dict(head=6,hand=20),'right'
+L_IN,L_ON,L_JUMP,L_LAND=2.0,2.125,2.375,3.0
+def leap(p):
+    """the second: he leaps in one high arc over the tower to the other side, clear of the Fool"""
+    X,Y,H,_=WHO['lord_jaguar']['w']; x0,y0=ends(.55); k=round((p-L_IN)*8)
+    if k<0: return None
+    if p<L_ON: u=(k+1)/3.; return 'in',lerp(TX_+.3*TR,x0,u),lerp(TY_+.3*TR,y0+20,u),lerp(.2*H,.56*H,u),ZR,1.,{}
+    if p<L_JUMP: return 'on',x0,y0+3,.60*H,ZR,.92 if p<L_ON+.125 else 1.,WHO['lord_jaguar']['q']
+    j=((p-L_JUMP)*8+1)/6.
+    if j<1: return 'air',lerp(x0,X,j),(-70,-165,-196,-196,-40)[min(4,k-round((L_JUMP-L_IN)*8))],H*(.60,.56,.56,.60,.80)[min(4,k-round((L_JUMP-L_IN)*8))],lerp(ZR,ZA,j),1.,JUMPQ['lord_jaguar']
+    return 'there',X,Y,H,ZA,.88 if p<L_LAND+.125 else 1.,WHO['lord_jaguar']['q']
 # ------------------------------------------------------------------ the tower and the Fool
 TX,TY=0,-20; FH=170                                     # his height on the tower
 def tower_back(S,t):
@@ -108,25 +128,26 @@ def tower_back(S,t):
 def tower_front(S): S.sprite(A+'ftower_front.png',TX,S.ty,**S.tw)
 HUGQ=dict(F12.HUG,torso=3,head=-6)
 PANICF=('shock',dict(eyes='tiny',brows='sad',mouth='o'))                          # eyes wide open, all through the blow
-CLUTCH=dict(torso=17,head=12,KX=470,KY=-20,KG=20)                               # he shrinks together round it
-STRIKE=dict(torso=10,head=11,KX=160,KY=300,KG=135,cl=26,dL=150,dR=230)          # both fists throw it up between him and them
-def shaken(q,p): i=round(p*8)%2; return {**q,'KG':q['KG']+(2.5,-2.5)[i],'head':q['head']+(-1,1)[i]}      # he trembles
+CLUTCH=dict(torso=13,head=9,TL=24)                                             # he shrinks together round it; the tassel flies away from his face
+AIM=dict(torso=8,head=7,TL=20,KX=330,KY=215,KG=62.,cl=30,dL=150,dR=235)        # both fists thrust it at the breast of the smiling guest
+OPENC=dict(AIM,KG=76.,cl=2)                                                   # the legs have opened: the circle hangs between their points
+WSTRIKE=dict(F12.HUG,**OPENC)
+def shaken(q,p): i=round(p*8)%2; return {**q,'KG':q['KG']+(.5,-.5)[i],'head':q['head']+(-1,1)[i]}      # he trembles
 AWEM=dict(mouth=(0,0,0,.60,.60))                          # wonder is a small open mouth; shock a wide one
 def poses(L):
     """beats, each one the last with some numbers changed"""
     o=[]; q=dict(F12.HUG)
     for b in L: q={**q,**b['pose']}; o.append({**b,'pose':dict(q)})
     return o
-SENT=poses([dict(t=0,pose={**HUGQ,**STRIKE},face=PANICF[0],swap=PANICF[1]),
-            dict(t=LOWER,pose=dict(F12.HUG,torso=8,head=6),face=PANICF[0],swap=PANICF[1],mv=3,ant=False)])
+SENT=poses([dict(t=0,pose=WSTRIKE,face=PANICF[0],swap=PANICF[1]),
+            dict(t=LOWER,pose=dict(F12.HUG,torso=8,head=6,TL=0),face=PANICF[0],swap=PANICF[1],mv=3,ant=False)])
 def fool_wide(S,t,p):
     lum=night(t,.1)
     if p<N0: F12.draw(S,S.hug,TX+18,TY+26,FH,dict(HUGQ,torso=5,head=-8,HT=5*math.sin(p*1.7)),'worry',t,swap=dict(eyes='left'),z=ZT,lum=lum)     # `worry`: he holds on to the Compass
     elif p<D0: a=beats(t,SENT,soft=0); F12.draw(S,S.hug,TX+18,TY+26,FH,dict(shaken(a['pose'],p) if p<LOWER else a['pose'],HT=3*math.sin(p*1.7)),a['face'],t,swap=a['swap'],z=ZT,lum=lum,jitter=0)
-    else: S.foolo.draw(TX,TY+24,FH,t=t,pose=add({**behind(),**AWEM},dangle(p,.3)),face='wonder',swap=dict(eyes='up',mouth='o'),show=('robe','crown','compass'),flip=True,seed=5,z=ZT,shadow=.4,rim=.4,tint=lum,jitter=.5,parts_fx={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)})
-def behind():
-    """he has turned to it: we see his back, and his face over the shoulder, looking up. One pose, held"""
-    return dict(root=(-3,0,0),torso=-3,head=(29,0,6),armL=16,foreL=10,armR=-20,foreR=-16,h_compass=70,crest=16)
+    else: F12.draw(S,S.hug,TX-18,TY+26,FH,UP1,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=True,pose={**F12.rig(S.hug,UP1),**AWEM},z=ZT,lum=lum)
+UP1=dict(F12.HUG,torso=4,head=13,TL=12)                         # he has turned to it (flip=True) and looks up
+UP2=dict(F12.HUG,torso=10,head=19,KY=62.,KG=-3.,TL=10)          # leans back to look higher; his arms sink
 # ------------------------------------------------------------------ shots A, C, E: the wide world
 SILK=(1.03,.95,.80)
 SUNX,SUNY=-236.,-206.
@@ -144,18 +165,20 @@ def world(S,t,p):
         if t<N0: S.sprite(PL+'silk.jpg',-400,-60,w=1900,z=880,tint=SILK)
         S.W.japan_far(t,0.); sun(S,t); S.W.japan_near(t,0.)
         if late: S.W.ethiopia(t,20.); crowd(S,t,p,('ethiopian_halo',))
-        m=monk(p) if t<N0 else None; k=(p-M_IN)*8
+        m=monk(p) if t<N0 else None; l=leap(p) if t<N0 else None; k=(p-M_IN)*8
+        def lord():
+            if l: ph,a,b,h,z,sq,q=l; put(S,'lord_jaguar',a,b,h,z,t,p,False,22,'M',q,'left',sq,.7 if ph=='in' else .2 if ph=='on' else 0.,**(dict(shadow=0,rim=.15,tint=(.70,.64,.78)) if ph=='in' else {}))
         def him():
             if m: ph,a,b,h,z,sq,q,f=m; put(S,'oni',a,b,h,z,t,p,False,20,'J',q,f,sq,.9-.15*k if ph=='in' else .2 if ph=='on' else 0.,**(dict(shadow=0,rim=.15,tint=(.6+.08*k,.52+.10*k,.72+.05*k)) if ph=='in' else {}))
-        a,b,r=tear_at(); t<E0 and tear(S,a,b,r,t,z=ZR,amb=(1.,.95,.84),between=(lambda:him()) if m and m[0]=='in' else None)
+        a,b,r=tear_at(); t<E0 and tear(S,a,b,r,t,z=ZR,amb=(1.,.95,.84),between=(lambda:(m and m[0]=='in' and him(),l and l[0]=='in' and lord())) if (m and m[0]=='in') or (l and l[0]=='in') else None)
     if t>=E0: form(S,to,t,hole=lambda:hole_wide(S,t))
     tower_back(S,t); fool_wide(S,t,p); tower_front(S); S.W.shore(t,0.,174,ZA)
     if t<N0 and m and m[0]!='in': him()
-    if late: crowd(S,t,p,('oni','mask_lady','lord_jaguar')); S.W.persia(t,20.,ZC)
+    if t<N0 and l and l[0]!='in': lord()
+    if late: crowd(S,t,p,('oni','mask_lady','lord_jaguar'))
     strip(S,t,p)
-    if late: crowd(S,t,p,('elephant_pink',))
     dusk_town(S,t)
-    if C0<=t<RUN: ring(S,RC[0],RC[1],14,1.,0,w=3.5,emit=.35)
+    if C0<=t<RUN: ring(S,RC[0],RC[1],RR[0],1.,0,w=3.5,emit=.35)
     if RUN<=t<RING1+.1: ring(S,RC[0],RC[1],RT(t),1.,0,w=lerp(3.5,6.,prog(t,RUN,RUN+.4)),emit=.35)
 # ------------------------------------------------------------------ the hole stays in the picture to the end (screen places; the last one is the first of s13: (640,-262), radius 66)
 def far_hole(S,x,y,r,t,am=1.):
@@ -165,84 +188,105 @@ def hole_wide(S,t):
     """the blue covers the page, but not the hole: it goes away into the depth, up to the left, and hangs there behind the arms"""
     z=WIDE[2]; u=smoother(prog(t,E0+.125,RISEN)); far_hole(S,lerp(TX_*z,-690,u),lerp((TY_-WIDE[1])*z,-345,u),math.exp(lerp(math.log(TR*z),math.log(84),u)),t,u)
 def hole_fall(S,t):
-    """above him, up to the right; he falls away from it: it gets smaller and moves towards the middle, as far things do"""
-    u=prog(t,I0,DUR)**1.2; far_hole(S,lerp(735,640,u),lerp(-272,-262,u),lerp(100,66,u),t)
+    """above him; he falls away from it: at the end it is a third as large, where s13 has it"""
+    far_hole(S,*fall.hole(t),t)
 # ------------------------------------------------------------------ shot N: he in front, afraid; behind him they come out of the tear, one at a time, land round him and look at him
 NTX,NTY,NTR=-650.,-175.,300.
-NF=[dict(t=0,pose=dict(HUGQ,torso=3,head=-6),x=285),dict(t=WHO['lord_jaguar']['t0']+1.375,pose=dict(HUGQ,torso=8,head=-3),x=305,mv=3)]      # now there is one behind his back as well: he draws in
+NF=[dict(t=0,pose=dict(HUGQ,torso=3,head=-6),x=300),dict(t=WHO['mask_lady']['t0']+1.125,pose=dict(HUGQ,torso=8,head=-3),x=325,mv=3)]      # the first lands close to him: he draws back
+NFY,NFH=1010,1190
 def ground(S):
     S.sprite(PL+'silk.jpg',-60,40,w=2500,tint=SILK); S.sprite('assets/plates/s11/sun.png',-95,-215,w=400)
     S.sprite(W+'cloud4.png',60,215,w=2700,anchor=(.5,0),shadow=.35,shadow_off=(0,-6),shadow_blur=16,rim=.2,tint=(1.04,.99,.92))
 def newcomer(S,n,t,p,i):
+    """two poses in the light, two on the torn edge, four in the air; lands, and a little later bends towards him: who are you?"""
     w=WHO[n]; X,Y,H=w['a']; k=round((p-w['t0'])*8); fly=n=='ethiopian_halo'; kx=w['k']; x1,y1=NTX+kx*NTR,NTY+NTR*(1.05-.22*kx*kx); fx={}; sq=1.; hot=0.; q=w['q']
-    if k<3: u=(k+1)/3.; x,y,h=lerp(NTX+.6*kx*NTR,x1,u),lerp(NTY+.34*NTR,y1+.10*NTR,smooth(u)),lerp(.2*H,.55*H,u); hot=.9-.25*k; fx=dict(shadow=0,rim=.15,tint=(.62+.1*k,.55+.12*k,.74+.07*k)); q={}
-    elif k<5: x,y,h=x1,y1+4,.62*H; sq=.92 if k==3 else 1.; hot=.2
-    elif k<10:
-        j=(k-4)/6.; q=JUMPQ.get(n,{}); h=lerp(.62*H,H,smooth(j)); x=lerp(x1,X,smooth(j) if fly else j)
-        y=lerp(y1,Y,j)-math.sin(math.pi*j)*(210 if fly else 60+.14*abs(X-x1))
-    else: x,y,h=X,Y,H; sq=.88 if k==10 and not fly else 1.
-    if fly: q=flap(n,p*.62+.2*i,1.); y+=0 if k<10 else 5*math.sin(2*math.pi*p*.31)
+    if k<2: u=(k+1)/2.5; x,y,h=lerp(NTX+.6*kx*NTR,x1,u),lerp(NTY+.34*NTR,y1+.10*NTR,smooth(u)),lerp(.2*H,.55*H,u); hot=.8-.35*k; fx=dict(shadow=0,rim=.15,tint=(.66+.14*k,.60+.16*k,.76+.1*k)); q={}
+    elif k<4: x,y,h=x1,y1+4,.62*H; sq=.92 if k==2 else 1.; hot=.2
+    elif k<(9 if fly else 8):
+        j=(k-3)/(6. if fly else 5.); q=JUMPQ.get(n,{}); h=lerp(.62*H,H,smooth(j)) if not fly else H*(.62,.60,.62,.70,.84)[k-4]; x=lerp(x1,X,smooth(j) if fly else j)
+        y=lerp(y1,Y,j)-math.sin(math.pi*j)*(60+.14*abs(X-x1)) if not fly else (-60,-262,-372,-380,-300)[k-4]
+    else:
+        x,y,h=X,Y,H; sq=.88 if k==8 and not fly else 1.; e=clamp((k-9)/3.,0,1); e=e*e*(3-2*e)
+        if 'lean' in w: q={a:lerp(q.get(a,0),w['lean'].get(a,0),e) for a in {**q,**w['lean']}}
+    if fly: q=flap(n,p*.62+.2*i,1.); y+=0 if k<9 else 5*math.sin(2*math.pi*p*.31)
     S.P[n].draw(x,y,h,t=t,pose=q,face=w['ey'],flip=w['fl'],seed=20+i,squash=sq,jitter=.5,**{**dict(shadow=.42,shadow_off=(7,11),shadow_blur=14,rim=.35,add=(.10*hot,.03*hot,.12*hot)),**fx}); return k
 def arrive(S,t,p):
-    S.camera(0,0,0,1); ground(S); seq=[n for n in WHO if n!='oni' and p>=WHO[n]['t0']]; K={n:round((p-WHO[n]['t0'])*8) for n in seq}
-    sl=lambda n,d:(1-back_out(prog(p,WHO[n]['t0']+.625,WHO[n]['t0']+1.25),1.05))*d                                                    # each brings a piece of its own painted world
-    if 'ethiopian_halo' in K and K['ethiopian_halo']>=5: S.sprite(W+'arch.png',745,-545-sl('ethiopian_halo',700),w=430,anchor=(.5,0),shadow=.45,shadow_off=(5,9),shadow_blur=14,rim=.3,tint=(1.12,1.04,.94))
-    inn=[n for n in seq if K[n]<3]; tear(S,NTX,NTY,NTR,t,amb=(1.,.95,.84),between=(lambda:[newcomer(S,n,t,p,i) for i,n in enumerate(WHO) if n in inn]) if inn else None)
-    if 'lord_jaguar' in K and K['lord_jaguar']>=5: S.sprite(PL+'stripB.png',455-.30*.86*S.tex(PL+'stripB.png').size[0]+sl('lord_jaguar',620),470,anchor=(0,0),scale=.86,crop=(.30,0,.85,1),shadow=.4,shadow_off=(0,-6),shadow_blur=14)
-    w=WHO['oni']; X,Y,H=w['a']; S.P['oni'].draw(X,Y,H,t=t,pose=w['q'],face=w['ey'],seed=20,jitter=.5,shadow=.42,shadow_off=(7,11),shadow_blur=14,rim=.35)
-    if 'elephant_pink' in K and K['elephant_pink']>=5: S.sprite(W+'rockB.png',-600-sl('elephant_pink',900),345,w=900,anchor=(.5,0),shadow=.5,shadow_off=(4,8),shadow_blur=12,rim=.22)
-    [newcomer(S,n,t,p,i) for i,n in enumerate(WHO) if n in seq and K[n]>=3]
-    a=beats(t,poses(NF),soft=0); F12.draw(S,S.hug,a['x'],965,1250,dict(a['pose'],HT=5*math.sin(p*1.7)),'worry',t,swap=dict(eyes='left'),shadow=.45,shadow_off=(12,18),shadow_blur=22)
+    """nothing but the tear, the sun, he, and those who come: no scraps of land"""
+    S.camera(0,0,0,1); ground(S); STAND=('oni','lord_jaguar'); seq=[n for n in WHO if n not in STAND and p>=WHO[n]['t0']]; K={n:round((p-WHO[n]['t0'])*8) for n in seq}
+    inn=[n for n in seq if K[n]<2]; tear(S,NTX,NTY,NTR,t,amb=(1.,.95,.84),between=(lambda:[newcomer(S,n,t,p,i) for i,n in enumerate(WHO) if n in inn]) if inn else None)
+    for i,n in enumerate(STAND): w=WHO[n]; X,Y,H=w['a']; S.P[n].draw(X,Y,H,t=t,pose=w['q'],face=w['ey'],seed=20+i,jitter=.5,shadow=.42,shadow_off=(7,11),shadow_blur=14,rim=.35)
+    [newcomer(S,n,t,p,i) for i,n in enumerate(WHO) if n in seq and K[n]>=2]
+    a=beats(t,poses(NF),soft=0); F12.draw(S,S.hug,a['x'],NFY,NFH,dict(a['pose'],HT=5*math.sin(p*1.7)),'worry',t,swap=dict(eyes='left'),shadow=.45,shadow_off=(12,18),shadow_blur=22)
 # ------------------------------------------------------------------ shots B and D: close, he and the turtle man. The camera stands still
 CX,CY,CH=120.,1290.,1600.                             # where he stands
 def backing(S,x,y,w,h,col,z=0):
     """paper behind the gaps of a blank figure, so that no blue looks through him"""
     S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-w/2,-h/2,w,h),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*[float(v) for v in col],1))),x=x,y=y,w=w+10,h=h+10,res=1,z=z)
+CREAM=(1.0,.955,.85)
+CHEEK=(-338.,-66.)                                     # where his finger meets the paper
+def give(p):
+    """how far the paper cheek gives under his hand: he presses, it bends away and stays bent; then it springs back and rocks"""
+    return keys(p,[(0,0),(TOUCH-.01,0),(TOUCH,20),(TOUCH+.125,58),(TOUCH+.25,84),(PULL,84),(PULL+.125,-44),(PULL+.25,32),(PULL+.375,-20),(PULL+.5,11),(PULL+.625,-3),(PULL+.75,0)],ease=lambda u:u)
 def turtle(S,t,p,blank):
-    """he leans in and smiles; afterwards he is paper, in the same pose, and the smile is only a trace"""
-    a=beats(t,[dict(t=0,pose=dict(body=2,head=0),x=-570),dict(t=LEANS,pose=dict(body=-7,head=5,sleeve=-6),x=-470,mv=4)],soft=0); q=a['pose']; f='left' if p<SMILE else 'happy'; x=a['x']; sway=0.
-    if blank: f='happy'; q=dict(q); sway=keys(p,[(0,0),(TOUCH,0),(TOUCH+.125,3.2),(TOUCH+.25,-1.8),(TOUCH+.375,1.),(TOUCH+.5,0)],ease=lambda u:u); q['body']=q['body']+sway; q['head']=q['head']+sway*.8
-    fx=dict(shadow=.45,shadow_off=(10,16),shadow_blur=22,rim=.35)
-    if blank: fx.update(flat=.84,flatcol=(.83,.80,.72),sat=.25,contrast=1.1,rim=.6)
-    if blank: backing(S,x-25,390,330,270,(.83,.80,.72))
-    S.P['mask_lady'].draw(x,640,900,t=t,pose=q,face=f,flip=True,seed=3,jitter=.0 if blank else .5,**fx)
+    """he leans in and smiles; afterwards he is one sheet of paper, in the same pose, and still smiles"""
+    a=beats(t,[dict(t=0,pose=dict(body=2,head=0),x=-570),dict(t=LEANS,pose=dict(body=-7,head=5,sleeve=-6),x=-470,mv=4)],soft=0); q=a['pose']; f='left' if p<SMILE else 'happy'; x=a['x']
+    if not blank: S.P['mask_lady'].draw(x,640,900,t=t,pose=q,face=f,flip=True,seed=3,jitter=.5,shadow=.45,shadow_off=(10,16),shadow_blur=22,rim=.35); return
+    g=give(p)
+    def bend(X,Y):
+        w=np.clip((420-Y)/900,0,1); d=np.exp(-(((X-CHEEK[0])/230)**2+((Y-CHEEK[1])/170)**2)); r=np.clip((X+960)/700,0,1); return -g*(1.1*w**1.6+.55*d)*r,g*.22*w*r,1-abs(g)/84*.30*np.sin(np.clip((X-CHEEK[0]+330)/330,0,1)*math.pi)*w**.5
+    sheet(S,lambda:(backing(S,x-25,390,330,270,(1,1,1)),S.P['mask_lady'].draw(x,640,900,t=t,pose=q,face='happy',flip=True,seed=3,jitter=0.,shadow=0,rim=0,edge=0)),CREAM,.56,bend if abs(g)>.01 else None,shadow=.45,shadow_off=(10+g*.2,16),shadow_blur=22)
 def other(S,t,p,blank):
-    fx=dict(shadow=.45,shadow_off=(10,16),shadow_blur=22,rim=.35)
-    if blank: fx.update(flat=.84,flatcol=(.80,.77,.70),sat=.25,contrast=1.1,rim=.6)
-    S.P['lord_jaguar'].draw(815,700,690,t=t,pose=dict(torso=-2,head=8),face='left',seed=4,jitter=0. if blank else .5,**fx)
+    kw=dict(t=t,pose=dict(torso=-2,head=8),face='left',seed=4)
+    if blank: sheet(S,lambda:S.P['lord_jaguar'].draw(815,700,690,jitter=0.,shadow=0,rim=0,edge=0,**kw),tuple(.96*c for c in CREAM),.72,shadow=.45,shadow_off=(10,16),shadow_blur=22)
+    else: S.P['lord_jaguar'].draw(815,700,690,jitter=.5,shadow=.45,shadow_off=(10,16),shadow_blur=22,rim=.35,**kw)
 CLOSE=[dict(t=0,pose=dict(HUGQ),face='worry',swap=dict(eyes='left')),
        dict(t=SHRINK,pose=dict(torso=8,head=-3),face='worry',swap=dict(eyes='left'),mv=3),                        # he shrinks from the smile
-       dict(t=PANIC,pose=CLUTCH,face=PANICF[0],swap=PANICF[1],mv=2,ant=False),                                   # one behind him, one before him, and that one comes nearer: panic
-       dict(t=LIFT,pose=STRIKE,face=PANICF[0],swap=PANICF[1],mv=2,ant=False)]                                    # away! Both fists throw the Compass up between them
+       dict(t=PANIC,pose=CLUTCH,face=PANICF[0],swap=PANICF[1],mv=2,ant=False),                                   # that one comes nearer: panic
+       dict(t=LIFT,pose=AIM,face=PANICF[0],swap=PANICF[1],mv=3,ant=False),                                       # away! Both fists thrust the Compass at the smiling face; held
+       dict(t=DRAW,pose=OPENC,face=PANICF[0],swap=PANICF[1],mv=4,ant=False)]                                     # its legs open, and between their points hangs the circle
 AFTER=[dict(t=0,pose=dict(F12.HUG,torso=8,head=6),face=PANICF[0],swap=PANICF[1]),
        dict(t=OPEN,pose=dict(torso=1,head=-6),face='shock',swap=dict(eyes='left'),mv=3,ant=False),               # they are blank
-       dict(t=REACH,pose=dict(torso=-5,head=-7,hL=0.,LX=-268,LY=70,LS=-1,OH=186),face='shock',swap=dict(eyes='left'),mv=4,ant=False),   # his hand goes out
-       dict(t=SAD,pose=dict(torso=-6,head=-12),face='sad',swap=dict(eyes='left'),mv=2,ant=False)]                # paper
+       dict(t=REACH,pose=dict(torso=-5,head=-7,hL=0.,LX=-250,LY=60,LS=-1,OH=176),face='shock',swap=dict(eyes='left'),mv=5,ant=False),   # one finger goes out to the cheek
+       dict(t=PULL,pose=dict(torso=-1,head=-9,hL=0.,LX=-95,LY=130,LS=-1,OH=188),face='shock',swap=dict(eyes='left'),mv=2,ant=False),    # he pulls it away
+       dict(t=SAD,pose=dict(torso=-5,head=-12,LX=-105,LY=205,OH=176),face='sad',swap=dict(eyes='left'),mv=3,ant=False),                # paper
+       dict(t=FEEL,pose=dict(torso=3,head=6),face='sad',swap=dict(eyes='left'),mv=2,ant=False)]                  # something is behind him: he lifts his head and listens
+FING=350*.511                                          # from the wrist to the tip of the finger, on the screen
+def aim_finger(S,q):
+    """the wrist that brings the tip of the finger exactly to the cheek"""
+    M=S.hug.solve(CX,CY,CH,pose=F12.rig(S.hug,q),jitter=0.,seed=5)['torso']; v=np.linalg.inv(M)@np.array([CHEEK[0]+FING,CHEEK[1]+4,1.]); return float(v[0]),float(v[1])
 def closeup(S,t,p):
     blank=t>=D0; S.camera(0,0,0,1); S.sprite(PL+'silk.jpg',-60,40,w=2500,tint=SILK)
     sf=dict(flat=.90,flatcol=(.80,.765,.67),sat=.1,shadow=.30,shadow_off=(5,9),shadow_blur=16) if blank else {}
     S.sprite('assets/plates/s11/sun.png',-560,-150,w=640,**sf); pf=dict(flat=.62,flatcol=(.80,.775,.705),sat=.45) if blank else {}
     S.sprite(W+'cloud4.png',150,250,w=2700,anchor=(.5,0),shadow=.35,shadow_off=(0,-6),shadow_blur=16,rim=.2,tint=(1.04,.99,.92),**pf)
     if t>=BLUE: S.sprite(PL+'dome.png',0,lerp(600,-330,smooth(prog(t,BLUE,BLUE+1.25))),anchor=(.5,0),w=2800,tint=(.52,.61,.80),shadow=.5,shadow_off=(0,-8),shadow_blur=40,shadow_col=(.10,.06,.04)) # behind him
-    other(S,t,p,blank); turtle(S,t,p,blank); kw=dict(shadow=.45,shadow_off=(12,18),shadow_blur=22); ht=5*math.sin(p*1.7)
-    if p>=TURN:                                              # he feels it, turns round and looks up
-        k=round((p-TURN)*8); q=dict(F12.HUG,torso=2 if k<2 else -5,head=0 if k<2 else -15,HT=ht+(26,12,-10,4,0)[min(k,4)]); pq={**F12.rig(S.hug,q),**AWEM}
-        if k<1: pq['root']=(0,0,0,.45,1.)
-        F12.draw(S,S.hug,CX+20,CY,CH,q,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=True,pose=pq,**kw); return
-    a=beats(t,poses(AFTER if blank else CLOSE),soft=0); q=dict(shaken(a['pose'],p) if not blank and p>=LIFT+.25 else a['pose'],HT=ht); M=F12.draw(S,S.hug,CX,CY,CH,q,a['face'],t,swap=a['swap'],open_=q['hL']<.8,jitter=0 if PANIC<=p<C0 else .5,**kw)
-    if DRAW<=p<C0: x,y=F12.tip(S.hug,M); ring(S,x,y,88,1.,0,arc=min(1.,(p-DRAW+.125)/.375),a0=90,w=9.,emit=.5)
+    b=smooth(prog(t,BLUE+.2,BLUE+1.)); kw=dict(shadow=.45,shadow_off=(12,18),shadow_blur=22,lum=(1-.12*b,1-.07*b,1+.05*b)); ht=5*math.sin(p*1.7)          # and its blue falls on him
+    other(S,t,p,blank); turtle(S,t,p,blank)
+    if DRAW<=p<C0:                                          # where the circle lies on him the colour is gone at once
+        M=S.hug.solve(CX,CY,CH,pose=F12.rig(S.hug,dict(shaken(beats(t,poses(CLOSE),soft=0)['pose'],p),HT=ht)),jitter=0.,seed=5,t=t); (x0,y0),(x1,y1)=F12.tips(S.hug,M); C_=((x0+x1)/2,(y0+y1)/2,math.hypot(x1-x0,y1-y0)/2)
+        with S.group(keep=True) as gm: S.draw2d(lambda c:c.drawCircle(0,0,C_[2],skia.Paint(AntiAlias=True,Color4f=skia.Color4f(1,1,1,1))),x=C_[0],y=C_[1],w=2*C_[2]+8,h=2*C_[2]+8,res=1)
+        with S.group(mask=gm['tex']): turtle(S,t,p,True)
+    if p>=TURN:                                              # he turns round and looks up
+        k=round((p-TURN)*8); q=dict(UP1,torso=(3,2,3,4)[min(k,3)],head=(4,0,7,13)[min(k,3)],HT=ht+(20,26,-14,6,0)[min(k,4)]); fl=k>=1; pq={**F12.rig(S.hug,q),**AWEM}
+        if k<2: pq['root']=(0,0,0,(.62,.45)[k],1.)
+        F12.draw(S,S.hug,CX+(6,14,20)[min(k,2)],CY,CH,q,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=fl,pose=pq,**kw); return
+    a=beats(t,poses(AFTER if blank else CLOSE),soft=0); q=dict(shaken(a['pose'],p) if not blank and p>=LIFT+.375 else a['pose'],HT=ht)
+    if blank and REACH<=p<PULL:                              # under his arm, forward, up to the cheek; four poses, then he follows the paper as it gives
+        k=round((p-REACH)*8); X_,Y_=aim_finger(S,{**q,'hL':0.,'LS':-1,'OH':176,'LX':-250,'LY':60})
+        if k<1: q.update(hL=1.,LS=1)
+        else: q.update(hL=0.,LS=-1,LX=(-40,-130,X_+60)[k-1] if k<4 else X_-give(p)/.511*.78,LY=(430,300,Y_+20)[k-1] if k<4 else Y_,OH=(150,168,176)[k-1] if k<4 else 176)
+    M=F12.draw(S,S.hug,CX,CY,CH,q,a['face'],t,swap=a['swap'],open_=False,hand='finger' if q['hL']<.8 else None,jitter=0 if PANIC<=p<C0 else .5,**kw)
+    if DRAW<=p<C0: ring(S,*C_,1.,0,w=9.,emit=.5)       # always from point to point: the Compass makes it
 # ------------------------------------------------------------------ shot F: his face. The robe slides
-FX,FY,FFH=-400.,1300.,1600.
-HEADP=('head','crest','earL','tasL','earR','tasR','eyes','brows','mouth','crown')
-AWECAM=(-140.,-20.,0,2.8)                              # its faces are where he looks
-UPQ=dict(root=(-3,0,0),torso=-3,head=(24,0,6),armL=14,foreL=8,armR=-18,foreR=-12,h_compass=72,crest=16); UPQ2=dict(root=(-9,-26,0),torso=-5,head=(31,0,6),armL=3,foreL=3,armR=-7,foreR=-6,h_compass=78,crest=10)
+FX,FY,FFH=-420.,1320.,1600.
+AWECAM=(-155.,-28.,0,2.45)                             # its faces are where he looks
 def awe(S,t,p):
-    # he leans back to look higher, his shoulders sink: that is why the robe slides
-    S.camera(0,0,0,1); form(S,ot(t),t,cam=AWECAM,hole=lambda:far_hole(S,-560,-400,92,t)); S.camera(0,0,0,1)
-    g=smooth(prog(t,F0,F0+.9)); lum=(1.02+.16*g,.98+.08*g,.96-.06*g); q=beats(t,[dict(t=0,pose=UPQ),dict(t=BACKL,pose=UPQ2,mv=3,ant=False)],soft=0)['pose']; P=S.foolo; kw=dict(t=t,pose=add({**q,**AWEM},dangle(p,.35)),face='wonder',swap=dict(eyes='up',mouth='o'),flip=True,seed=5,shadow=.45,shadow_off=(12,18),shadow_blur=22,rim=.45,tint=lum,jitter=.4)
-    v=round((p-SLIDE)*8); M=P.draw(FX,FY,FFH,show=('crown','compass'),hide=HEADP,parts_fx={'h_compass':dict(emit=.2,glint=.4)},**kw)
-    if v<len(SL): robe(S,M['robe'],max(v,-1),lum)
-    P.draw(FX,FY,FFH,show=('crown',),hide=[n for n in P.parts if n not in HEADP],parts_fx={'crown':dict(glint=.5)},**kw)
+    # he leans back to look higher, his arms sink, his shoulders drop: that is why the robe slides
+    S.camera(0,0,0,1); form(S,ot(t),t,cam=AWECAM,hole=lambda:far_hole(S,-345,-404,98,t)); S.camera(0,0,0,1)
+    g=smooth(prog(t,F0,F0+.9)); lum=(1.02+.16*g,.98+.08*g,.96-.06*g); q=beats(t,[dict(t=0,pose=UP1),dict(t=BACKL,pose=UP2,mv=4,ant=False)],soft=0)['pose']; q=dict(q,HT=5*math.sin(p*1.7)); F=S.hug; pq={**F12.rig(F,q),**AWEM}
+    v=round((p-SLIDE)*8); M=F.solve(FX,FY,FFH,pose=pq,flip=True,jitter=.0,seed=5,t=t)
+    if v<len(SL): sx=1.24; robe(S,M['torso']@np.array([[1.03*sx,0,328-628*1.03*sx],[0,1.03,97-150*1.03],[0,0,1.]]),max(v,-1),lum)
+    F12.draw(S,F,FX,FY,FFH,q,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=True,pose=pq,robe=False,jitter=0,lum=lum,shadow=.45,shadow_off=(12,18),shadow_blur=22,rim=.45)
 SL=[(0,0,0.),(70,0,.25),(190,40,.5),(300,150,.8),(300,230,1.),(300,230,1.),(420,360,1.),(640,600,1.),(960,930,1.),(1400,1380,1.),(1900,1880,1.),(2500,2500,1.),(3200,3200,1.)]
 def robe(S,M,v,lum):
     """a red cloth with its weight: first one shoulder, then the other; it hangs a moment at his elbows; then it goes down"""
@@ -255,7 +299,7 @@ def ragged(P_,seed=5,n=5,a=1.5):
         x1,y1=P_[(i+1)%len(P_)]; l=math.hypot(x1-x0,y1-y0); nx,ny=-(y1-y0)/l,(x1-x0)/l
         for j in range(n): u=j/n+(g.uniform(-.06,.06) if j else 0); d=g.uniform(-a,a) if j else 0; o.append((x0+(x1-x0)*u+nx*d,y0+(y1-y0)*u+ny*d))
     return o
-CHUNK=ragged([(27,22),(44,17),(66,19),(80,27),(72,40),(52,45),(34,40)])        # the piece of floor that breaks off (stage units about the tower)
+CHUNK=ragged([(22,24),(40,16),(66,18),(82,27),(74,41),(52,46),(30,41)])        # the piece of floor that breaks off (stage units about the tower)
 def poly(c,P_,col=(1,1,1,1)): q=skia.Path(); q.addPoly([skia.Point(float(a),float(b)) for a,b in P_],True); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*col)))
 GCAM=(40.,-40.,0.,3.7); GFORM=(-85.,172.,0,3.3)
 def broken(S,t,p,him):
@@ -267,38 +311,28 @@ def broken(S,t,p,him):
         S.draw2d(lambda c:poly(c,[(a-x0,b-y0) for a,b in CHUNK],(.10,.05,.03,.9)),key='chunkd',x=TX+x0,y=TY+y0,w=80,h=60,res=8,z=ZT)
     else:
         tower_back(S,t)
-        if p>=SPLIT: n=(len(CHUNK)*(round((p-SPLIT)*8)+1))//3; S.draw2d(lambda c,n=n:split(c,[(a-x0,b-y0) for a,b in CHUNK][:n+1]),key=f'split{n}',x=TX+x0,y=TY+y0,w=80,h=60,res=8,z=ZT)     # first it cracks
+        if p>=SPLIT: n=(len(CHUNK)*(round((p-SPLIT)*8)+1))//4; S.draw2d(lambda c,n=n:split(c,[(a-x0,b-y0) for a,b in CHUNK][:n+1]),key=f'split{n}',x=TX+x0,y=TY+y0,w=80,h=60,res=8,z=ZT)     # first it cracks
     heap(S,t,p); him()
     if fell:
         with S.group(mask=h['tex'],invert=True): tower_front(S)
     else: tower_front(S)
     if fell:
-        w=max(0.,p-CRACK-.125); X,Y,rt=TX+x0+7*w,TY+y0+4+230*w*w,5+60*w; k=292/792; kw=dict(x=X,y=Y,z=ZT,rot=rt)
+        w=max(0.,p-TIPS); X,Y,rt=TX+x0+fall.VX/3.7*w,TY+y0+4+fall.V0/3.7*w+(fall.G/3.7+45)*w*w,7+34*w+60*w*w; k=292/792; kw=dict(x=X,y=Y,z=ZT,rot=rt)
         S.draw2d(lambda c:poly(c,[(a-x0,b-y0+6) for a,b in CHUNK],(.30,.19,.11,1)),key='slabside',w=80,h=70,res=8,shadow=.45,shadow_off=(3,6),shadow_blur=6,**kw)
         with S.group(keep=True) as h2: S.draw2d(lambda c:poly(c,[(a-x0,b-y0) for a,b in CHUNK]),key='chunkm',w=80,h=60,res=8,**kw)
         f2={**S.tw,'anchor':((393*k+x0)/292,(TY+y0-S.ty)/(852*k)),'shadow':0}
         with S.group(mask=h2['tex']): S.sprite(A+'ftower_back.png',X,Y,rot=rt,**f2)
         S.draw2d(lambda c:outline(c,[(a-x0,b-y0) for a,b in CHUNK]),key='slabline',w=80,h=60,res=8,**kw)
         for i,(dx_,dy_,r_,vx) in enumerate(((40,34,3.6,12),(56,30,2.6,26),(30,36,2.0,-10),(66,34,1.8,34))): w=max(0.,t-CRACK-.05*i); S.draw2d(lambda c,r_=r_,i=i:stone(c,r_,i),key=f'stone{i}',x=TX+dx_+vx*w,y=TY+dy_+200*w*w+14*w,w=14,h=14,res=8,z=ZT,rot=200*w*(1 if i%2 else -1),shadow=.3,shadow_off=(1,2),shadow_blur=3)
-def split(c,P_): q=skia.Path(); q.addPoly([skia.Point(float(a),float(b)) for a,b in P_],False); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.09,.04,.03,1),Style=skia.Paint.kStroke_Style,StrokeWidth=1.7,StrokeJoin=skia.Paint.kRound_Join))
-FALLQ=dict(F12.HUG,mir=1,torso=4,head=6)
-def over(p):
-    """from the moment he holds on to the Compass: feet, turn and pose. He hangs on the edge, one foot in the air, and then goes over, slowly"""
-    k=round((p-TIPS)*8)
-    if p<TIPS: return TX+24,TY+28,9,dict(FALLQ,torso=-6,head=2,legL=-46,shinL=22,legR=-6,shinR=-4,HT=-14)
-    x,y,r=((26,30,22),(33,33,36),(43,36,50),(55,38,62))[min(k,3)]; return TX+x,TY+y,r,dict(FALLQ,torso=2,head=4,legL=-34,shinL=30,legR=6,shinR=2,HT=r*.8)
+def split(c,P_): q=skia.Path(); q.addPoly([skia.Point(float(a),float(b)) for a,b in P_],False); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.09,.04,.03,1),Style=skia.Paint.kStroke_Style,StrokeWidth=2.6,StrokeJoin=skia.Paint.kRound_Join))
 def edge_shot(S,t,p):
+    """he stands at the broken edge and looks up; the floor cracks round his feet, gives way, and he drops. One puppet from here to the end"""
     S.camera(*GCAM); form(S,I_OLD,t,cam=GFORM); hole_fall(S,t); S.camera(*GCAM); lum=(1.08,1.05,1.0)
-    def him():
-        if p<HUGT: q,f,sw=stance(p); q={**q,**AWEM} if f=='wonder' else q; S.foolo.draw(TX,TY+24,FH,t=t,pose=add(q,dangle(p,.3)),face=f,swap=sw,show=('crown','compass'),flip=True,seed=5,z=ZT,shadow=.4,rim=.4,tint=lum,jitter=.3,parts_fx={'h_compass':dict(emit=.25,glint=.4),'crown':dict(glint=.5)})
+    if p<CRACK: q=dict(UP1,torso=5,head=15,legL=-9,shinL=4,legR=9,shinR=-4,HT=6*math.sin(p*1.7)); him=lambda:F12.draw(S,S.hug,TX+fall.FEET[0],TY+fall.FEET[1],FH,q,'wonder',t,swap=dict(eyes='up',mouth='o'),flip=True,pose={**F12.rig(S.hug,q),**AWEM},robe=False,z=ZT,lum=lum,seed=13,jitter=.3)
+    else: him=lambda:None
     broken(S,t,p,him)
-    if p>=HUGT: x,y,r,q=over(p); fall.hug(S,x,y,FH,r,q,t,lum=lum,z=ZT)
+    if p>=CRACK: S.camera(0,0,0,1); fall.body(S,t,p,lum)
 def outline(c,P_): q=skia.Path(); q.addPoly([skia.Point(float(a),float(b)) for a,b in P_],True); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.20,.10,.05,1),Style=skia.Paint.kStroke_Style,StrokeWidth=.6))
-def stance(p):
-    up=dict(eyes='up',mouth='o')
-    if p<STEP: return dict(root=(-2,-14,2),torso=-3,head=(27,0,6),armL=14,foreL=8,armR=-20,foreR=-14,h_compass=72,crest=16,legL=-8,shinL=6,legR=9,shinR=-7),'wonder',up
-    if p<CRACK: return dict(root=(-2,-44,16),torso=-2,head=(25,0,6),armL=20,foreL=12,armR=-24,foreR=-16,h_compass=70,crest=12,legL=-20,shinL=8,legR=18,shinR=-14),'wonder',up   # one step back, still looking up
-    return dict(root=(-8,-52,30),torso=2,head=(-6,0,8),armL=40,foreL=30,armR=-18,foreR=-10,h_compass=66,crest=-24,legL=-34,shinL=2,legR=14,shinR=-6),'shock',dict(eyes='tiny',brows='sad',mouth='o')                 # the floor is gone under his foot
 # ------------------------------------------------------------------ small drawings
 def heap(S,t,p):
     """the robe falls in on itself: the hem stays where it is, the cloth comes down in folds, spreads, and stays on the floor"""
@@ -327,7 +361,7 @@ def formcam(S,main,t):
 def form(S,t,T,cam=None,hole=None):
     """t: the Form's own clock (ot), T: the clock of the film; cam: a camera of its own (close shots)"""
     if t<=RISE: return
-    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(*cam) if cam else S.camera(*fall.cam(t),0,M) if t>=I_OLD else formcam(S,main,t); M=max(M,S.cam[3] if cam and t<=I_OLD else 0); closer=cam is not None and t<I_OLD; g=smooth(prog(t,24.45,24.8))
+    main=list(S.cam); u=near(t); M=math.exp(math.log(MEND)*u); q=(1-smoother(prog(u,.35,1)))/M; S.camera(*cam) if cam else S.camera(*fall.cam(t),0,M) if t>=I_OLD else formcam(S,main,t); M=max(M,S.cam[3] if cam and t<=I_OLD else 0); closer=cam is not None and t<I_OLD; g=smooth(prog(t,23.95,24.9))
     F=S.form; F.im['hair']='assets/cut/s12/form/'+('hair3.png' if t>=I_OLD else 'hair2.png'); rise=smoother(prog(t,RISE,17.5)); Y=HY+(1-rise)*780; k=K0; al=1-g
     dm=smoother(prog(t,RISE,17.3)); veil=dict(flat=.90*(1-smooth(prog(t,15.5,17.2))),flatcol=(.085,.145,.29)) # it comes out of the blue, and clears as it rises above him
     if g<1:
@@ -340,6 +374,7 @@ def form(S,t,T,cam=None,hole=None):
             F.wheel(0,Y,k,t,20.0,.08,.55,dict(sh_,bright=1.22,sat=1.28,contrast=1.04),dict(bright=1.08))
     F.body(0,Y,k,**veil,bright=1.06,sat=1.05,shadow=.5*al,shadow_off=(0,10),shadow_blur=24)
     if M>1.02: F.part('breast',0,Y-F.YH*k,k,bright=1.06,sat=1.05,opacity=smooth(prog(M,1.02,1.4)))
+    if M<7: S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-36,-13,72,26),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.062,.108,.345,1),ImageFilter=skia.ImageFilters.Blur(1.5,1.5))),key='neck',x=2,y=Y-223,w=90,h=44,res=6,opacity=smooth(prog(t,16.6,17.4)))       # the bare lilac under the lowest chin becomes night
     if M<7: F.heads(0,Y,k,lambda r:smoother(prog(t,14.2+(3-r)*.22,16.6+(3-r)*.28)),dict(**veil,shadow=.32,shadow_off=(3,4),shadow_blur=8,bright=1.1,sat=1.08))
     dk=smooth(prog(t,16.3,17.5))*(1-smooth(prog(u,.05,.35)))*(t<I_OLD)
     if dk>0: S.draw2d(lambda c:c.drawOval(skia.Rect.MakeXYWH(-96,-120,192,240),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(0.045,.032,.055,.70),ImageFilter=skia.ImageFilters.Blur(52,52))),key='dark',x=2,y=150,w=620,h=660,opacity=dk) # a quiet dark place in the breast, right behind him
@@ -376,10 +411,10 @@ def roll(c,r):
 # ------------------------------------------------------------------
 def falling(S,t,p):
     """no cut: he goes over the edge, the tower slides away up and to the left, and there is nothing but the Form and him"""
-    to,po=fclock(t),fclock(p); w=smoother(prog(t,I0,I0+1.1)); M=fall.M_(to); a=fall.cam(to); z=math.exp(lerp(math.log(GFORM[3]),math.log(M),w)); b=(1/z-1/GFORM[3])/(1/M-1/GFORM[3]) if abs(M-GFORM[3])>1e-3 else w; b=lerp(w,b,.5)
-    S.camera(0,0,0,1); form(S,to,t,cam=(lerp(GFORM[0],a[0],b),lerp(GFORM[1],a[1],b),0,z) if w<1 else None); hole_fall(S,t); u=t-I0
-    if u<1.1: S.camera(GCAM[0]+380*u**1.5+20*u,GCAM[1]+400*u**1.6+30*u,0,GCAM[3]); broken(S,t,p,lambda:None)
-    S.cam=[0.,0.,0.,1.,0.]; fall.draw(S,to,po,t); w=smooth(prog(to,24.0,24.4)); S.post.update(bloom=lerp(.4,.45,w),paper=lerp(.5,.42+.08*(25-to),w),vig=lerp(.34,.30,w))
+    to=fclock(t); w=smoother(prog(t,I0,I0+1.1)); M=fall.M_(to); a=fall.cam(to,t); z=math.exp(lerp(math.log(GFORM[3]),math.log(M),w)); b=(1/z-1/GFORM[3])/(1/M-1/GFORM[3]) if abs(M-GFORM[3])>1e-3 else w; b=lerp(w,b,.5)
+    S.camera(0,0,0,1); form(S,to,t,cam=(lerp(GFORM[0],a[0],b),lerp(GFORM[1],a[1],b),0,z)); hole_fall(S,t); u=t-I0
+    if u<1.4: dx,dy=fall.tower(t); S.camera(GCAM[0]-dx/GCAM[3]*1720/1600,GCAM[1]-dy/GCAM[3]*1720/1600,0,GCAM[3]); broken(S,t,p,lambda:None)
+    S.cam=[0.,0.,0.,1.,0.]; fall.draw(S,to,t,p); w=smooth(prog(to,24.0,24.4)); S.post.update(bloom=lerp(.4,.45,w),paper=lerp(.5,.42+.08*(25-to),w),vig=lerp(.34,.30,w))
 def draw(S,t):
     p=step(t)
     if t>=I0: falling(S,t,p); return

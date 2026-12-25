@@ -353,7 +353,7 @@ def fn(t):
     c=clock19.clock(t); P=PT.s19(min(c,PT.TEND)); P['film']=t; P['now']=min(c,PT.TEND); h=clock19.hold(t)
     if h>0: P['bend']=(P['bend'][0]+h*(.34*PT.nz(t*1.6,31)+.16*PT.nz(t*4.3,32)),P['bend'][1]+h*.2*PT.nz(t*2.2,33)); P['flame']*=1+(PT.flick(t)-1)*h
     return P
-os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
+os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp' if o.which!='s19pull' else f'_tmp{os.getpid()}')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
 if o.blend: pose(fn(1.)); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
 def boxes(P):
     ST=straps if not o.snail else []
@@ -390,7 +390,28 @@ def fresh(d):
     if not os.path.exists(d): return False
     with np.load(d) as z: return 'p' in z.files and int(z['p'])>=3
 t0=time.time()
-if o.which=='s19jobs':
+if o.which=='s19wood':
+    # the wood at the foot of the page once more, four times finer, seen by the camera of the big light picture (path.plate): for the close view of the snail on the table
+    for x in [SNOB['skin'],*SNOB['shell'],*SNOB['horn'],*[x for e in SNOB['eye'] for x in e],*SNOB['knob'],SNOB['mouth'],SNOB['trail']]: x.hide_render=True
+    bx=(.252,.675,.788,.956); r_=S.render; r_.resolution_x,r_.resolution_y,r_.resolution_percentage=9600,5400,100; r_.use_border=True; r_.use_crop_to_border=True; r_.border_min_x,r_.border_max_x,r_.border_min_y,r_.border_max_y=bx[0],bx[1],1-bx[3],1-bx[2]; S.frame_set(1); P=PT.plate(); P['lens']*=.8; P['film']=9.; P['now']=16.; pose(P)
+    for x in [SNOB['skin'],*SNOB['shell'],*SNOB['horn'],*[x for e in SNOB['eye'] for x in e],*SNOB['knob'],SNOB['mouth'],SNOB['trail']]: x.hide_render=True
+    r_.filepath=os.path.join(tmp,'x.png'); bpy.ops.render.render(); p=os.path.join(tmp,'rgb_0001.exr'); i=bpy.data.images.load(p); i.colorspace_settings.name='Non-Color'; iw,ih=i.size; q=np.empty(iw*ih*4,np.float32); i.pixels.foreach_get(q); np.savez(os.path.abspath('assets/plates/s19/wood_close.npz'),rgb=q.reshape(ih,iw,4)[::-1,:,:3].astype(np.float16),box=(np.array(bx)-.5)*1.25+.5); print('FRAME wood',iw,ih,round(time.time()-t0,1),flush=True)
+elif o.which=='s19pull':
+    # round 2: the one movement back (pull19.py). File 1000+k is film frame k. No trail; the modelled snail only from the join on (before it, scene.py paints the snail)
+    import pull19 as QP
+    ME_=[SNOB['skin'],*SNOB['shell'],*SNOB['horn'],*[x for e in SNOB['eye'] for x in e],*SNOB['knob'],SNOB['mouth']]; SNOB['trail'].hide_render=True; pose0=pose; fn0=fn; KJ=round(QP.TJ*24)
+    def pose(P):
+        for x in ME_: x.hide_render=False
+        pose0(P)
+        if P.get('snail')==0:
+            for x in ME_: x.hide_render=True
+    for k in (QP.frames() if not os.environ.get('REV') else QP.frames()[::-1]):          # REV: from the end (the CPU helps while the GPU line is long)
+        d=os.path.abspath(os.path.join(o.out,f'{1000+k:05d}'))
+        if os.path.exists(d+'.npz') or (o.t and str(k) not in o.t.split(',')): continue
+        if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+        if k<KJ: fn=QP.cam; shoot(fn(k/24),d,k+1,k/24)
+        else: fn=fn0; v=QP.v1(k/24); shoot(fn(v),d,k+1,v)
+elif o.which=='s19jobs':
     for l in open('logs/s19_jobs.txt'):
         if not l.strip(): continue
         w_=l.split(); bx=tuple(float(v) for v in w_[3].split(',')) if len(w_)>3 else None

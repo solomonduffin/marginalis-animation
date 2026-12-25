@@ -19,3 +19,5 @@
 | 15:20 | s06: two holds of 0.75 s added (the painter's tear, his own eyes). s05, s07, s08 finished |
 | 15:32 | s25, the demons' hour, has its first final: the fear the film was missing. Quick stills now go far ahead of long finals in the queue. Temporary sound started for s05 to s08 (docs/SOUND_TEMP.md) |
 | 15:48 | s03, s11, s13 finished; the hole hangs in heaven and over the giants' city now. Sound for s05 to s08 and s11 done. Work interrupted by a usage limit; docs/STATE.md says exactly what is left |
+| 19:35 | The machine stood still from 16:12 to 19:30 (limit); all repairers went on where they had stopped. About 3 h 15 min of the 5 hours used, so the end is planned for about 21:20 |
+| 20:07 | s02, s04, s07, s09, s14, s17, s21, s22, s24 finished; s16 understood by a stranger who knows nothing (first scene of the wild middle that was). Sound done for s01, s03 to s09, s11, s13, s17, s21. Open: s10, s12, s15, s16, s18, s19, s23, s25 in their last repair |

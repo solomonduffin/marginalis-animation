@@ -43,11 +43,20 @@ The version before is in out/versions/s09_c1r2/ (code and film, 31.5 s). 0 to 8 
 - The Compass is never with its point in the hole any more: he holds it up, lets it fall, it lies on the floor until the burst, flies up in his hand, lands with him.
 - On the whole page nothing but the tear happens until 25.6. His flight is cut in two: up (small, whole page), down across the light (large, close view). The dark shapes come only in the close view, out of the white, without a lower edge.
 - When they come only hands lie over the torn edge; bodies and arms stay behind it (`waiting(..., over=True)`): no cut-off arm, no violet block.
-- `his_circle` tears the page all round with `kit.tear.crack` (six pieces); the kit's own `arc` is off in this scene.
+- `his_circle` tears the page all round with `kit.tear.crack` (six pieces, `white=.32`, so that it reads as light and not as a striped ribbon); the kit's own `arc` is off in this scene.
 - The burst: the stray ends of the great circle in the corners are gone; what pushed at the sky sinks back in two poses.
 
 
-@@WEAK@@
+## Still weak
+- 28.4 to 28.7: the coming of the shapes is seen for about 0.4 s before the white takes over; he has shrunk just before it (28.125).
+- 24.67 to 25.45: the fuse is quick (once round in 0.76 s) and while it runs he stands small and still.
+- Between 24.6 and 26.4 he has the Compass in his hand from the moment he is thrown up (25.625); that he catches it is not shown, only lying before and held after.
+- 26.375 to 26.75: the fall is three poses.
+- Why he wants the great circle is still only shown as mad joy; guilt after the light is one pose (he holds the Compass before him, 0.75 s).
+- The angel and the horned one stand side by side in the light: threat or wonder stays open (kept as the director ordered).
+- While the great circle is drawn (8.8 to 9.4) the long rod still disappears behind the drum of the tower.
+- `tower.png` (the card for other scenes) still shows the whole floor wheel with the smaller sun.
+- NOTES of version 3: out/versions/s09_c1r2/NOTES.md.
 
 ---
 # Version 1 (history; paths and times below are of the 23 s version)
@@ -165,3 +174,11 @@ MOVED: 17.375 -> 16.95, he is thrown back (at 17.375 there is a second, smaller 
 ## Last touch (24 Dec, 09:35): the torn page is held. The version before is in out/versions/s09_touch/
 The whole page stays in the frame from 18.45 to 19.25 (before: to 18.75); in that time the hole opens and the flaps lift and curl; then the camera goes in to him, 19.25-20.0. Only `zoom3` and the pan in `scene.py` and the pose times in `acts.tear_act` changed. The tear, the leaves, the light and the white are at their old times. The time comes from his landing (one pose shorter) and from his standing still before 21.25. The list of sound cues above still gives the OLD times for the events in the next line.
 MOVED (his poses, all 0.375 later unless noted): 18.5 -> 18.875, the Compass is stabbed into the floor; 18.75, 19.25, 19.75 -> 19.125, 19.625, 20.125, the three slips (at the third his right hand is torn off); 20.375 -> 20.75, the pull lets go; 20.5 -> 20.875, he lands; 20.75 -> 21.0, he pulls the Compass out. From 21.25 on everything is at the old times.
+
+
+# Temporary sound, round 1 (24 December, for the 29.0 s version)
+audio/cues/s09.json, 60 lines, about 27 events. The table before: out/versions/cues_before/s09.json. Measured, not heard by a person.
+**What plays.** Place: the low engine under the heavens, with wind from 2.4, to 10.5; the engine again, faint, 11.1 to 13.9; and once more, growing, from 17.9 to 23.2; voices in the wind from 26.8. Feeling: large and calm first: the ring's hum from s08 and ONE slow gong roll whose top is the closing ring (10.5); there everything stops and only the pure fifth of the circle rings on, 0.8 s. From 14.96 to 23.2 there is no music but the thread of light, one thin tone (2352 Hz, D, the Compass's note an octave up). From 24.12 the light (`syn:light`, G sliding to B flat) into s10. Hits: first wheel 0.67, point 5.0, small circle closes 5.875, rod 6.3 to 6.7, circle 7.35 to 10.5, his weight 11.375 and 11.625, creaks 12.25, 12.5, 13.0, 13.5, through 13.75, bells 14.25, the gold goes out 16.125, lump 18.5, Compass falls 19.0, face 19.05, leap 19.875, hands 20.25, three run off 21.0, the huge one 22.375, he ducks 23.0, one dry crack 23.58, the light bursts out 24.125, the page tears round the circle 24.66, THE HOLE 25.5, he lands 26.75, pulls himself up 27.125, a breath 27.3, the giant hand 28.375, white 28.88.
+**For a composer.** Two silences are meant and must be real: 13.95 to 14.25 (a hole, nothing) and 23.28 to 24.12 before the light bursts out (only one dry crack in it, at 23.58). The loudest moment is 25.5 to 26.2 and nothing in the scene comes near it. `syn:rip` is heard twice, at 24.66 (once round) and at 25.5; the second, k = {"d":1.5,"seed":2,"sub":1.1,"wide":1}, is THE tear, and s17 must use the same k. The breath at 16.125 is the same blown-out lamp as the face in the glass (s08, 23.75), and the hum that dies there is the ring's hum. The Compass has one clang (D, 1176 Hz) at 19.0 and 26.75.
+**Times seen in the picture that differ from the list above:** he ducks at 23.0 (not 22.875, there he only leans back); the thread is seen from 14.96 (not 14.875); the first crack in the sky is seen at about 23.6 (not 23.375); the cracks shoot out from the middle at 25.5 (not 25.33), the hole opens at 25.7; the rod moves at 6.33 and leaves the picture at 6.71 (not 6.45 to 7.05).
+**Over the cut.** The light runs to 1.5 s into s10, the wind voices 0.1 s. s10 should open under it and not start a second light.

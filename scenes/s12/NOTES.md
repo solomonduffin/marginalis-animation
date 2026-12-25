@@ -36,9 +36,12 @@
 - 18.5 to 23.0: before the Form he is small as a doll (the brief wants it); his face is read in the shot before and after.
 - 23.0 to 25.875: seen from behind, his neck is a cut edge laid on the back of the coat.
 - 25.875 to 28.375: his face is about a tenth of the frame; the accident is read from the floor and the body.
+- 25.875 to 29.0: the hole touches the fist of one of the Form's right hands, as if it held it by its string.
+- 9.375, one pose: on its way up the Compass points at the face of the turtle man. Left so: it is the blow.
 - 29.6 to 30.2: the hands of the Form are enlarged and a little soft.
 
-MOVED: every time after 2.75 s, see the list above. First frame: the last picture of s11 (render s12 again after every new s11). Last frame: NEW, the stars of s13 as before and the hole of its version of 15:17.
+MOVED: every time after 2.75 s, see the list above. First frame: goes on where the s11 of 15:38 ends (its 18 frames in out/handover/s11_tail/); render s12 again after every new s11. Last frame: NEW, the stars of s13 as before and the hole; compared with the first frame of the s13 of 15:43: same place, same size, only the flames one step further.
+Final of 15:49.
 
 ---
 # VERSION 1 (what Solomon saw; history)

@@ -17,3 +17,9 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. From the eye on it is excellent. Before it: "a different film without him; this is where I looked away" (all three viewers). The mathematics stay, Solomon loves them, but as ONE thought in 7 to 8 s instead of 14: the ball falls to points, the points ripple, the ripple closes into a surface, the surface opens as the eye. No rings, spool, seed, saddle one after the other. He is not a sticker in the corner: a quarter of the frame high, in the light of what he sees, turning towards it (`sad`, then `wonder`), and the points run past him. The white being hangs still 1.25 s too long. While his colour is taken: +0.75 s. The long white arm must visibly belong to the being. Longest length 29 s.
+
+**Director, 19:58: a stranger called this scene CLEAR. For the last repair only these four things; everything else stays exactly as it is, 29 s, one final:**
+1. The Compass never crosses his face or throat (16.0 to 21.5 s): he holds it low, closed, points down, at his chest or side; one sees that it IS the Compass.
+2. Letting go: he lays it INTO THE MIDDLE of the white palm, it touches the palm (no floating, no soft shadow under it, hinge and legs over the hand and not over air). His fist opens; one held pose of 0.75 s with his open hand still over it; then he draws the hand back. In the closed fist it is held through the middle, not through the wrist.
+3. The moment without colour (14.1 to 15.5 s): one still picture of a full second in which his eyes are ON his own colourless hand. No change of pose right before the cut.
+4. In the fright (8.9 to 13 s) both feet stand on the hill.

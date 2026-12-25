@@ -22,7 +22,9 @@ def pong(t,a=8.,n=2.): u=t%(2*n); return a+(u if u<n else 2*n-u)                
 def at(N,fn,t,X,sx,z=0.): c=list(N._S.cam); N._S.camera(x=(X-sx)/(1600./(1600+z)) if z else X-sx); fn(N,t); N._S.cam=c
 def poet(N,t,cx,k=1.,u=0.):
     """he comes straight from scene 08, a gold statue bent over his flower. k: 0 gold, 1 flesh again. u 0..1: the sniff. Then he looks up, pleased."""
-    S=N; p=step(t); x,y,H=cx+FX,FY,FH; live=k>=.86; zonec.ground(S,x,y+1,150,18); w=math.sin(TAU*p/4) if live else 0.; o=getattr(N,'offer',0.)          # o: he looks at the Fool and holds the daisy out to him
+    S=N; p=step(t); x,y,H=cx+FX,FY,FH; live=k>=.86; zonec.ground(S,x,y+1,150,18); w=math.sin(TAU*p/4) if live else 0.; o=0.; nm=getattr(N,'offer',None)
+    if nm: return holdout(S,x,y,H,nm)
+             # o: he looks at the Fool and holds the daisy out to him
     po=dict(torso=4+5*u+.6*w+2*o,head=9+10*u+1.6*w-27*o,armL=8+4*u,foreR=(13-13*u+1.2*w-16*o,46*o,-10*o)); kw=dict(t=t if live else 0.,pose=po,seed=4,hide=('book',),jitter=1. if live else 0.)
     M=S.poet.draw(x,y,H,shadow=.42,shadow_blur=10,shadow_off=(5,8),**kw)
     if k<1:                                                             # blue comes back from where the brush touches him (helper18.py): spots that grow and run together; the gold chips off along their edges
@@ -37,6 +39,18 @@ def poet(N,t,cx,k=1.,u=0.):
     F=M['foreR']@mat(66,96,14+22*o,1+.12*o,1+.12*o)@mat(0,0,-4,.56,.56,372,640+90*o); S.sprite_m('assets/cut/s08/flower.png',F,shadow=.4,shadow_off=(4,6),rim=.25)
     return M
 TAU=2*math.pi
+import json,os as _os
+_J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lift2=(44,160),hold=(74,186))          # how the flower leans in his hand, how tall it is
+def holdout(S,x,y,H,n):
+    """the poet of scene 8 in his own later drawings (scenes/s08/bake_folk.py): he looks up; he holds the daisy out to the right"""
+    from PIL import Image
+    q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; hx,hy=q['p']['hand']; sz=lambda m:S.tex(f'assets/cut/s08/bk/poet_{m}.png').size; w,h=sz(n); S.sprite(f'assets/cut/s08/bk/poet_{n}.png',x,y,scale=k,anchor=(f[0]/w,f[1]/h),shadow=.42,shadow_blur=10,shadow_off=(5,8))
+    if n!='hold': bloom(S,x,y,H,n)
+def bloom(S,x,y,H,n):
+    """the daisy in his hand, and his fingers over the stem. Held out, it is drawn after the Fool (scene.py): his nose is behind it"""
+    q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; hx,hy=q['p']['hand']; sz=lambda m:S.tex(f'assets/cut/s08/bk/poet_{m}.png').size
+    r,t=STEM[n]; X,Y=x+(hx-f[0])*k,y+(hy-f[1])*k; S.sprite('assets/cut/s08/flower.png',X,Y,h=t,anchor=(372/560,640/960),rot=r,shadow=.4,shadow_off=(4,6),shadow_blur=7,rim=.25)
+    g=_J['poet_'+n+'_h']['p']['foot']; w,h=sz(n+'_h'); S.sprite(f'assets/cut/s08/bk/poet_{n}_h.png',x,y,scale=k,anchor=(g[0]/w,g[1]/h),shadow=0)
 def cream(S,t):
     """s02's flock, without the shadow that falls on it there"""
     r=s02.ramp; s02.ramp=lambda *a,**k:0.
@@ -51,8 +65,8 @@ def acts(N,poet_k=1.,poet_u=0.,cx=None,people=True):
         for i in range(15):                                              # the grass has grown up along the foot of the wall: the house stands in the meadow, not on it
             u=i/14.; S.sprite(f'assets/plates/s02/tuft{i%3}.png',cx+150+366*u+rnds(-8,8,'tf',i),178+134*u**1.05+rnds(4,14,'tg',i),scale=rnds(.42,.60,'ts',i),anchor=(.5,.86),flip=bool(i%2),rot=6+rnds(-5,5,'tr',i),tint=(1.10,1.02,.86))
         if not people: return
-        q=pong(t); c=list(N._S.cam)
-        at(S,cream,q-4.,900,-470); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,q,2908,632); N._S.cam=c
+        q=pong(t); c=list(N._S.cam); qb=getattr(N,'frz',None); qb=q if qb is None else qb          # while the Fool is in the picture the two builders stand still behind him
+        at(S,cream,(q if getattr(N,'frz',None) is None else 8.5+.25*math.sin(step(t)*1.571))-4.,900,-470+getattr(N,'flockx',0.)); at(S,s02.painter,pong(t,5.),1262,-800); N._S.cam=c; poet(S,t,cx,poet_k,poet_u); at(S,zonec.builders,qb,2908,632); N._S.cam=c
     return dict(river=river,stage=stage)
 def draw(N,t,ac=None,cx=CX):
     S=N; N._S.camera(x=cx); valley.draw_valley(S,t,S.V,acts=ac if ac is not None else acts(N,cx=cx),skip=SKIP,planes=PL)

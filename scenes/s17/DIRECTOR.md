@@ -18,3 +18,5 @@
 
 ## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
 Three strangers watched all 24 scenes in one go. The heart of the film. The silence with the bare head and the hug: untouched. After the tear reaches his cheek in the hug: +0.75 s before the camera leaves. The view of the whole page: -0.75 s. From behind, the blank Fool looks like a vase until he turns his head: a small change of pose (a hand, the points of the cap) helps. When we come out through the hole, its white middle fades to black in half a second: it has burnt out; so everybody knows it is the same hole.
+
+**Director, 19:50: ACCEPTED as it is (final of 19:4x).**

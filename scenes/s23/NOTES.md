@@ -1,50 +1,49 @@
-# s23, November, the yard (8.5 s)
+# s23, November, the yard (8.5 s). Round 1 of repairs, 24 December
 
-The Spinola Hours miniature (research/raw/landscapes/spinola_nov_threshing.jpg, Getty, CC0) in 16:9 and breathing. The still at 0 is the painting: only the sky above its top edge and strips at the far left and right are new, made from its own paint.
+The Spinola Hours miniature (research/raw/landscapes/spinola_nov_threshing.jpg, Getty, CC0) in 16:9. The rule of this version: the picture is the painting and holds still; only the two threshers, the straw and the pigeons move. One event.
 
 ## What happens
 Poses 8 a second. The camera only leans in (about 2 per cent, 0.4 to 8.1).
 
 | time | on screen |
 |---|---|
-| 0–0.4 | rest. Blue holds his flail high, red has his on the straw, as painted |
-| 0.75 | blue strikes. Then in turn: red 1.5, blue 2.25, red 3.0. Each blow rests three poses, straw jumps, the gold in the straw brightens for a moment |
-| 1.125, 2.625 | the woman at the left strikes the flax with her swingle, then lifts it again and waits |
-| 1.0–2.1, 3.0–4.0 | the woman at the right tips her basket, slops run into the trough; the two hogs behind the bars nod |
-| 0–8.5 | pigs shift, three quick wags of a tail now and then; the man in the barn swings until the birds go up; pigeons turn their heads |
-| 3.75 | blue strikes harder: more straw, higher |
-| 3.875 | all pigeons go up within two poses, swing out to the left, pass in front of the dovecote (4.6–5.6), go round its right side and come back behind it |
-| 4.375–4.5 | red turns; from 4.5 both men stand, flails on their shoulders, eyes open and up, heads following the birds |
-| 6.25–6.875 | the birds sit down one after another in their old places |
-| 7.375 | the last white one pushes in between two others, who shuffle aside |
-| 7.9–8.5 | rest |
+| 0–0.5 | rest: the painting. Red has his beater on the straw, blue holds his high |
+| 0.75, 2.25 | blue strikes; 1.5, 3.0 red strikes. In turn: one is down while the other is up. Down is held four poses, up five or six; straw jumps at every blow |
+| 3.0–3.5 | red stays down, blue takes a longer breath and stretches up |
+| 3.75 | the hard blow: more straw, higher; blue stays bent for four poses |
+| 3.875 | three pigeons on the ridge go up; the others follow, 4.0 to 4.75 (all are in the air at 4.75) |
+| 4.25–4.875 | both men straighten in four steps and lift their faces a little; then they stand, tools on the straw |
+| 4.1–6.2 | the flock goes left past the bare tree, comes round over the yard in front of barns and dovecote (5.0–5.9), round the right side and back behind it |
+| 6.25–7.125 | they sit down one after another where they sat; heads of the men sink a little (6.625, 6.875) |
+| 7.5 | the last one, white, alone in the sky from about 7.125, sits down on the ridge |
+| 7.5–8.5 | rest |
 
 ## Sound events
-Ground: still, cold yard air; a few pigeons cooing; pigs, low, at the right. Cooing stops at 3.875 and comes back from about 6.9.
-- flail on straw: 0.75, 1.5, 2.25, 3.0 (dull thump and rustle), **3.75 hard**
-- swingle on flax, light and dry, left: 1.125, 2.625
-- slops into the trough, right: 1.0–2.1, 3.0–4.0
-- the man in the barn, far and small: about 1.9, 3.4
-- all wings at once 3.875, thick until 4.4; loudest passing in front 4.7–5.4; to the right 5.6; thinner behind until 6.2
-- landings, single small flaps: 6.25, 6.375, 6.5, 6.625, 6.75, 6.875
-- the last one: flap 7.2–7.375, a short shuffle and one coo to 7.75
-- then only the air until 8.5
+Ground: still, cold yard air; a few pigeons cooing; pigs, low, at the right. Cooing stops at 3.875 and comes back from about 7.5.
+- beater on straw, dull thump and rustle: 0.75 (right of the middle), 1.5 (left of the middle), 2.25, 3.0, **3.75 hard**; straw falling for half a second after each
+- wings: 3.875 three birds, thicker to 4.75, passing in front 5.0–5.9, thinner to 6.3
+- landings, single small flaps: 6.25 to 7.125, two or three on every eighth of a second
+- the last one: 7.375–7.5
+- then only the air and one coo until 8.5
+MOVED: gone are swingle on flax (1.125, 2.625), slops in the trough, the man in the barn, and the shuffle on the ridge (7.4 to 7.75). Landings 6.25 to 7.125 instead of 6.25 to 6.875, the last one 7.5 instead of 7.375.
+
+## How it is made
+- men.py: every pose of the two men is one whole drawing out of the scan (assets/cut/s23/men). Body and head bend softly as one piece, each arm is one whole sleeve with its fist, the tools are the painter's own, closed only where a hand lay over them. The first drawing of both is the untouched scan. No other heads, only a tilt of up to 13 degrees.
+- bake8.py: the flax woman, her stool, the board, the man in the barn, the hogs, the basket and the woman at the right are the scan again (no cut-out, no rim). His 23 pigeons are cut one by one (assets/cut/s23/pig8) and sit where he set them.
+- birds.py: only the flying birds are drawn, smaller and softer than before, in the dark colours of his pigeons.
+- scene.py puts it together; cpu.py shows it without the graphics card (about 1 s a small frame).
 
 ## Decisions
-- 8.5 s instead of 7: the wheel of the birds needs 2.4 s and the row needs its rest.
-- Only things added to faces: the open eyes of the two men while they look up (red_head_look, blue_head_look). All else in faces and hands is the painter's.
-- The pigeons are drawn new (birds.py) after the few he put on the ridge; his own were a few pixels each. The dark ones on the ledge of the dovecote are his and stay.
-- The slops are strokes like the few pale ones he set under the basket.
-- The curled tails of the two near pigs are drawn new over the painter's place and line, a little larger, so that their wag can be seen.
-- cpu.py shows a thin pale rim round drawn lines; the real render has none.
-- gold.png: the painter's own gold strokes in the straw, taken out by colour, added as light (scene.py, shine).
+- The men stand a little further apart than on the page (red 46 px left, blue 69 px right on screen) and the upper pig 98 px to the right, so that the tools have room to swing and touch nobody.
+- The two women, the hogs and the man in the barn do not move any more: five actions at once was the main reason why nobody could follow.
+- November: a bare tree behind the gate, by Simon Bening, from the same circle (bening_gathering_twigs, Getty, CC0, logged), mirrored; and the painter's own cool silver light instead of the yellow grade.
+- The pigeon he painted in the air is left out (it would hang still).
 
 ## Build again
-bake1, bake2, bake3 (left, sky, right, join), bake4, bake6, `bake7.py fresh`, birds.py; the cut server (tools/cutserver.py) must run for 1, 2, 3 and 6. **After any run of bake6, run `bake7.py fresh`**: it closes the line in the sky, cleans the roofs, the yard, and two cut edges (flax woman's shoulder, skirt at the right). cpu.py looks at frames without the graphics card.
+bake1, bake2, bake3 (left, sky, right, join), bake4, bake6, `bake7.py fresh`, birds.py, men.py, `bake8.py fresh`. The cut server (tools/cutserver.py) must run for 1, 2, 3 and 6. men.py, birds.py and bake8.py need nothing else.
 
 ## Weak
-- Red's raised arm: elbow and sleeve are folded from one painted sleeve; his fist is the one painted for holding the stick low.
-- Around 4.25 the birds are close together at the left turn; single wings are hard to read there. Three or four stragglers come round late (to 6.3).
-- Birds in the air are drawn cleaner than the painting is.
-- The man in the barn only rocks from the hips.
-- The far right strip of wall is mirrored paint.
+- The painter's threshing tools look like a spade and a rake; only the blows say what they are.
+- Red's lifted right arm is folded from one painted sleeve; at 0.625 and 1.375 it lies across his chest for one pose.
+- The faces are painted looking down; tilted by a few degrees they look up only a little.
+- Between 5.6 and 6.1 the birds are close together at the right turn.

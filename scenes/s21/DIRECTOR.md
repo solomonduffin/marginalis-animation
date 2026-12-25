@@ -30,3 +30,5 @@ Leave out the boatman in the orange hood with ears: he would be taken for our Fo
 **Director, 14:46: good, keep the first frame exactly as it is** (s01 is rendered to dive into it). Longest length 8.5 s.
 
 **Director, 15:42, for the last repair: LESS. This is a painting that breathes, not a comedy with parts.** Repair what a viewer sees at normal speed (a limb that breaks, a thing that pops, a jump), and take out rather than add. No exchanged, mirrored or squeezed heads: the painted head stays, a tilt of a few degrees is enough. One event, clearly seen, with rest before and after it. If the length allowed is not needed, leave it; if a rest is too short, use it.
+
+**Director, 19:50: ACCEPTED as it is (final of 19:44).** If you are the repairer of round 2: change nothing and start no final, unless something is visibly BROKEN at normal speed (then the smallest possible change, and first make the final fast: it takes 516 s because `vec()` paints whole canvases on the processor every frame; draw them once per pose and keep them). A viewer who misses the greeting is no reason for a change. Hand in the present version.

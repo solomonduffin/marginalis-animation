@@ -11,7 +11,9 @@ def load(S):
     q['k_A']['pivot']=JO; q['k_A']['z'],q['k_B']['z'],q['k_J']['z']=8.5,8.6,8.7                       # placed by its joint, whole, before his breast
     q['handR'].update(img=M+'handL_v4.png',pivot=(743.,516.)); q['armR']['z']=7.5                     # the ochre arm lies over the robe from the shoulder on, like the blue one
     q['head']['img']='../../s13/fool13v3/head_b.png'
-    for n in(M+'handL_v4.png',q['head']['img']): S.tex(D+'/'+n)
+    q['q_P']=dict(img='hand_finger.png',scale=.264,pivot=(1400.,470.),parent='foreL',at=[201.,405.],z=12.4,grp='fingerL')      # one finger put out (bake_finger.py)
+    F.rig.setdefault('hides',{})
+    for n in(M+'handL_v4.png',q['head']['img'],'hand_finger.png'): S.tex(D+'/'+n)
     return F
 def limb(sx,sy,tx,ty,l1,l2,sg):
     dx,dy=tx-sx,ty-sy; d=min(max(math.hypot(dx,dy),abs(l1-l2)+20),l1+l2-1); th=math.atan2(dy,dx); e=math.acos(max(-1,min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))); a1=th+sg*e; ex,ey=l1*math.cos(a1),l1*math.sin(a1); return math.degrees(a1),math.degrees(math.atan2(d*math.sin(th)-ey,d*math.cos(th)-ex))
@@ -28,11 +30,16 @@ def rig(F,q):
     al=a1-deg(a['armL']); fl=a2-al-90; ar=b1-deg(a['armR']); fr=b2-ar-90
     o.update(armL=wr(al),foreL=wr(fl),q_F=wr(FL-a2+90),armR=wr(ar),foreR=wr(fr),handR=wr(FR-b2+90+q['OR']))
     ah=a['handL']; o['handL']=(wr(q['OH']-(a2-90)-math.degrees(math.atan2(-ah[1],ah[0]))),0,0,1,-1)
+    o['q_P']=wr(q['OH']-180-(a2-90))
     o['k_A']=(q['KG'],q['KX'],q['KY']); o['k_B']=q['cl']; o['k_J']=q['cl']*.5
-    hd=q['head']; mir=q.get('mir',0); o['head']=(hd,0,0,-1,1) if mir else hd; hang=(q['HT']-w-hd)*.8; o['tasR']=-hang if mir else hang; o['tasL']=-clamp(hang,-150,-14) if mir else hang; o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85
+    hd=q['head']; mir=q.get('mir',0); o['head']=(hd,0,0,-1,1) if mir else hd; hang=(q['HT']-w-hd)*.8; o['tasR']=-hang if mir else hang; o['tasL']=-clamp(hang,-150,-14) if mir else hang
+    if q.get('TL'): o['tasL']=q['TL']+q['HT']*.6            # thrown aside by a jerk, clear of his face
+    o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85
     if 'root' in q: o['root']=q['root']
     return o
-def draw(S,F,x,y,h,q,face,t=0.,swap=None,open_=False,robe=True,flip=False,rot=0,seed=5,jitter=.5,lum=(1,1,1),pose=None,**fx):
-    sh=('crown',)+(('robe',) if robe else ())+(('openL',) if open_ else ('fistL',))+('fistR',)
+def draw(S,F,x,y,h,q,face,t=0.,swap=None,open_=False,robe=True,flip=False,rot=0,seed=5,jitter=.5,lum=(1,1,1),pose=None,hand=None,**fx):
+    sh=('crown',)+(('robe',) if robe else ())+(('fingerL',) if hand=='finger' else ('openL',) if open_ else ('fistL',))+('fistR',)
     return F.draw(x,y,h,t=t,pose=pose or rig(F,q),face=face,swap=swap or {},show=sh,flip=flip,rot=rot,seed=seed,jitter=jitter,tint=lum,sleeves='front',parts_fx={**{k:dict(glint=.35,emit=.08) for k in('k_A','k_B','k_J')},'crown':dict(glint=.4)},**{**dict(shadow=.4,rim=.4),**fx})
-def tip(F,M): return F.point(M,'k_B',418,1080)
+def tips(F,M):
+    """both points of the Compass"""
+    return F.point(M,'k_A',3,1138),F.point(M,'k_B',415,1083)

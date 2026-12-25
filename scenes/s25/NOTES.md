@@ -1,42 +1,44 @@
-# s25 THE DEMONS' HOUR, Version 2 (19.0 s, 456 frames; the director's longest length)
-**In one line:** everything he forced into order in s06 is carried off to hell, one thing after another, at last his own golden statue; and his hand goes to his own crown.
-New scene, there is no version 1. `scene.py` who does what when; `land.py` the ruled land (plates and numbers of s06, copied, 100 px lower); `beast.py` the hellmouth and the light; `base.py` tools (copies of what s10 uses); `cpu.py` quick layout pictures without the graphics card; `bake.py` and `cuts.json` make the pictures in assets/cut/s25/.
+# s25 THE DEMONS' HOUR, Version 3 (23.0 s, 552 frames; the director's longest length since 15:45)
+**In one line:** everything he forced into order in s06 is carried off to hell, one thing after another, at last his own golden statue; and his hand goes to his own crown: mine is next.
+`scene.py` who does what when; `land.py` the ruled land, the row of trees, the far tower; `beast.py` the hellmouth and the light; `base.py` tools and the shell; `cpu.py` quick layout pictures without the graphics card (22 s for 20 poses: use it when the line is long); `bake.py`, `cuts.json` the pictures in assets/cut/s25/; `try.py` single poses, not in the film. Version 2 is in out/versions/s25_c1r1/.
 
 ## What happens
 | s | on screen |
 |---|---|
-| 0 - 1.95 | the shell slides off to the LEFT (it goes on exactly as s10 ends). Dusk. The ruled land: canal, chessboard, trees and houses in rows, five people in red hats in line, the small tear, far left he on his broken tower, `worry`, both hands on his head |
-| 1.75 | the people look up |
-| 2.125 - 2.375 | the hellmouth falls out of the sky and lands across the canal, jaws shut. Land and people jump once, steam |
-| 2.75 - 3.625 | the jaws open slowly, red light on everything; its eye looks at us; hold to 4.25 |
-| 4.25 - 7.625 | nearer. The devils come out in single file, in step. The first has a tub on his back: **at every step one red hat**, over his shoulder into the tub (4.5, 4.75, 5.0, 5.75, 6.0). The people have their own heads again, lift their arms, are glad. The black one with the hook goes along. The last, the green one, stops at the tree: grips (6.375), tugs, **out it comes with a carrot root** (6.625), holds it up (6.75-7.125), over the shoulder, into the jaws (7.5) |
-| 7.625 - 9.5 | two devils roll up the chessboard field like a carpet, three people run on top as on a ball; under it is the bare skin of the page. It stops at 9.0 at the jaws, hold |
-| 9.5 - 11.875 | the many-headed one looks at us, sniffs, 9.875 and 10.0 nearer, **10.125 his face fills half the picture, eyes glowing; quite still until 11.0**. 11.125 he blows: the daylight flickers twice and is out (11.55). Only the jaws and his eyes are left |
-| 11.875 - 13.75 | red light. Eight devils carry the golden statue in step (four in front, four behind), stop, tip the litter (12.5-12.875), its feet slip, it slides in on its back, feet first, the gold face last. It lies between the teeth 13.5-13.75 |
-| 13.75 - 14.5 | SNAP. The devils go. Silence. It chews twice (14.0, 14.25) |
-| 14.5 - 15.75 | a small gold crown is spat out, bounces (14.875), rolls to the front, spins (15.25), falls over (15.5), lies there |
-| 15.75 - 19.0 | he, near: `shock`, own eyes wide, looks down to the right. From 16.75 his open hand goes up, 17.0 it lies on his own crown. The shell comes in from the right (17.03), covers his face at about 17.7 and fills the frame: last frame, spiral centre at x=0, moving LEFT, as at the end of s10 |
+| 0 - 1.1 | the shell slides off to the LEFT; at the cut 1400 px/s as in s10, then faster |
+| 1.1 - 2.375 | the ruled land alone: canal, chessboard, a row of trees, four people in red caps in line, he on his broken tower (larger, beside THE HOLE), `worry`, both hands on his head. 1.5 they look up |
+| 2.375 | the hellmouth falls across the canal, jaws shut; land, trees and people jump, steam |
+| 2.625 - 3.5 | the jaws open, red light; hold to 4.0 |
+| 4.0 - 6.5 | nearer. One devil with a tub goes along BEHIND the line, bows, fist on the cap (4.375, 5.0, 5.625), lifts it (4.625, 5.25, 5.875), into the tub an eighth later. Each stands `shock`, hand on his own hair. 6.0 all four run away to the left |
+| 6.5 - 8.375 | the green devil, both fists round a trunk of the row: pulls (6.75), out it comes (7.0) with a carrot root, held up 7.125 - 7.75, over the shoulder (7.75, 7.875), flies (8.0), in the fire (8.125). The place of the first tree is already empty |
+| 8.375 - 10.75 | two devils push the field up into a roll, from thin to thick; two people run on top, 9.0 and 9.125 they jump off and run away to the left. 9.625 the roll goes over the teeth INTO the mouth, 10.125 it shuts, 10.25 it is shut, swallows (10.5, 10.625). Under the field: the bare ruled skin of the page |
+| 10.75 - 12.25 | QUIET. One small house, one lit window. 11.25 the shadow of the many heads climbs over it, 11.875 the window goes dark |
+| 12.25 - 13.5 | the many-headed one comes at us in three jumps (12.5, 12.625, 12.75), stands still; the blazing hole beside his head |
+| 13.375 - 14.5 | cheeks round, he turns to the hole and blows AT IT (13.5): drawn wind; it flickers and is OUT (13.9); the light goes after it, dark at 14.3; a thread of smoke. The hole stays black to the end of the scene |
+| 14.5 - 16.5 | red light. The golden statue ON its plinth, on a litter, on six devils' shoulders; three steps; 15.0 the front end is let down on the lower lip; 15.375 its feet slip, it falls on its back, slides down the litter, feet first between the teeth, the face last (16.25) |
+| 16.5 - 17.25 | SNAP (16.5, shut 16.625). The devils go. It chews (16.75, 17.0). Silence |
+| 17.25 - 18.625 | the crown is spat out, bounces (17.625), comes to the front (18.0), falls on its side (18.25), lies there |
+| 18.625 - 23.0 | he, near, same night, hole out, the crown lies in front at the lower right. `shock`, he looks down at it. 19.75 his open hand starts, slowly, 20.5 it lies on his own crown and stays; 20.625 his eyes go wide. The shell enters at 21.62, face covered about 22.0, last frame as before |
 
 ## Sound, exact times
-0.0-1.95 shell slides off - 1.75 silence - 2.125 whistle of the fall - **2.375 LANDS** (heavy, water hisses, steam to 4.0) - 2.75-3.625 jaws creak open, fire roars up, fire stays to 13.75 - steps in file every .25 from 4.25 to 6.375 - hats plucked 4.5, 4.75, 5.0, 5.75, 6.0 (each lands in the tub .25 later) - 6.5 tug - **6.625 the tree pops out** - 7.125 throw - 7.5 it burns - 7.625-9.0 carpet rolls, little feet running on it - 9.0 it stops - 9.625, 9.875 two sniffs - 10.125-11.0 nothing but the fire - **11.125 he blows**, flicker 11.22, 11.40, dark 11.55 - procession steps every .25 from 11.875 to 12.375, slow drum - 12.5-12.875 wood tips and creaks - 12.875 gold slips, 13.5 lies on the teeth - **13.75 SNAP, fire muffled** - silence - 14.0, 14.25 chewing - **14.5 spits**, 14.875 crown bounces, 15.125 rolls, 15.25-15.5 spins, 15.5 falls over - 15.75 his breath stops - 17.03 shell comes in
+0.0-1.1 shell slides off - 1.1-2.2 evening silence - 2.2 whistle of the fall - **2.375 LANDS** (heavy, water hisses, steam to 4.0) - 2.625-3.5 jaws creak open, fire roars up; fire stays to 10.125 - 4.0-4.25 hoofs - caps: fist 4.375, 5.0, 5.625; plucked **4.625, 5.25, 5.875** (small pop), in the tub 4.75, 5.375, 6.0 - 6.0-6.5 many feet run away - 6.75 tug, wood creaks - **7.0 the tree pops out** - 7.75-7.875 swing - 8.125 it burns - 8.375-9.6 carpet rolls, little feet on it - 9.0, 9.125 two jump off, run left to 10.4 - 9.625-10.0 it rumbles over the teeth - **10.125 jaws shut, fire muffled at once** - 10.5, 10.625 swallows - **10.75-12.25 QUIET, almost nothing** (a cricket) - 11.25-11.75 the shadow, a low breath - 11.875 the window goes out (tiny click) - 12.25 fire back; three steps 12.5, 12.625, 12.75 - 12.75-13.25 nothing but the fire - 13.375 he draws breath - **13.5 he blows** - 13.9 the hole is out, 14.0-14.3 dark, a hiss - 14.5-14.875 three procession steps, slow drum - 15.0-15.25 litter creaks down on the lip - 15.375 gold slips, 15.75-16.125 slides - **16.5 SNAP, fire muffled** - silence - 16.75, 17.0 chewing - **17.25 spits**, 17.625 crown bounces, 17.875 lands, 18.0-18.25 tips over - silence - 18.625 his breath stops - 20.5 hand on metal, very small - 21.6 shell comes in
 
 ## Decisions
-- 19 s is the longest length (ACTING.md rule 11), and the brief had about 27 s of clear acting in it. **Out went:** the shadow of the wing (instead the shadow of the mouth itself grows on the canal), the licking of the lips and the look round at the end. The hats moved into the march of the file, one step one hat, so three deeds need two shots.
-- The shell goes to the LEFT at both ends. The brief says "to the right", but s10 hands it over going left and s11 takes it going left; to the right it would jump.
-- The jaws close by bending the drawing (`J` in beast.py): turned like stiff pieces the lips do not meet and leave a hole. That is why it lands shut and can chew.
-- The close devil is another one than in s10 (black, at 19 s): here the many-headed Lucifer, and he does almost nothing. His blowing mouth and round cheeks are painted for this scene (`luc_blow.png`).
-- After the field is rolled up the ground stays bare skin until the end.
+- Both shells pass faster in the middle (VAC in base.py): the first frame, the last frame and the speed at both cuts are unchanged.
+- **Out went:** the black devil who pushed the basket devil, the third devil of the file, the many pushers' crowd, two of the eight bearers (six read more clearly), the look of the king's far face in the giant's shot (his tower is outside that picture).
+- In the giant's shot the hole hangs lower and larger than in the wide shots, so that it is seen beside his head.
+- The jaws close by bending the drawing (`J` in beast.py). What goes into the mouth is cut off at the corner of the jaws (`gullet`).
+- The statue is painted twice, left of x=-150 in front of everything, right of it behind the teeth (`XL`): so it never jumps in depth.
 
 ## tools/acting.py
-Says FAIL for one line, 6.39-6.77 `effort`. That is not him: the default filter of the tool contains `king`, and the folder of the green devil is called `stocking`; `happy` and `effort` between 4.27 and 7.64 are the devil's. He himself has two faces, `worry` (far off, 0-15.75) and `shock` (15.75-19). For him alone use `--who motley` (not run).
+FAIL for one line, 6.52-7.14 `effort`, and that is not him: the filter of the tool contains `king`, and the folder of the green devil is called `stocking`. He himself has `worry` (far off, 0-18.6) and `shock` (18.625-23, eyes down for 2 s, then wide).
 
 ## Weak spots
-- Between 4.25 and 7.6 much is seen in a short time; the hats carry it because everything else walks past.
-- The statue lies on its back in the flames, face to us; it is not "upside down" as the brief wants.
-- The people's lifted arms read as "glad", not clearly as "feeling their own hair". They do not run away in that shot; they run on the carpet in the next.
-- From 13.875 to 15.75 the picture is dark (mean grey about 23 of 255); eye, teeth and crown carry it. On a bad screen the leaving devils are lost.
-- He is near for only 1.95 s before the shell covers his face, his hand on the crown for about .6 s of it. (The final takes about 300 s to render.)
-- The devils walk by bent drawings, not by legs with joints.
+- 8.375 - 9.0: the roll begins at the left edge, thin, the people already on it; the first lifting of the edge is not shown.
+- The bearers' arms hang; the poles lie across their shoulders, nobody grips them.
+- The devils' faces in the red dark are brown on brown; the gold, the eye and the teeth carry 14.5 - 18.6.
+- The shell reads as a curtain, not as a living snail (no head, no foot is seen).
+- No shadow of a wing over the people at the start, no licking of the lips at the end: no room in 23 s.
 
 ## Sources
 Devils d1-d10 and the many-headed one: Livre de la Vigne nostre Seigneur, France, about 1450-1470, Bodleian Libraries, University of Oxford, MS. Douce 134, fol. 98r and 99r, CC BY-NC 4.0. New scan: `v98_head` (research/sources/s25.jsonl). Hellmouth, black devil, green devil, shell, tower, land, villagers, statue: as in s10, s06, s08.

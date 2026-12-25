@@ -231,7 +231,7 @@ def skin(S,t,fig=None):
 def setup(S):
     S.F=globals()['_F']=Fool(S); S.M=Puppet(S,A+'marotte'); S.folk={r[0]:Puppet(S,CC_+r[0]) for r in FOLK}
 def plain(g):
-    """a kept group whose picture is read without its smaller copies: a layer of the pool may still hold the small copies of the flames of an earlier frame (tear() builds them), and they showed as a dark wedge or a flicker at the left edge"""
+    """a kept group whose picture is read without its smaller copies. A precaution only: it was meant against a dark wedge seen once at the left edge (still 26.60), but a test with and without it showed no difference, see NOTES.md, Known"""
     g['tex'].filter=(9729,9729); return g
 def people(S,t,p):
     """the Fool, the Marotte, the falling crown: a kept group"""

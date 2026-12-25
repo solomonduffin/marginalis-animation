@@ -210,7 +210,7 @@ def moon(S,a,c,t,o):
     return mp
 def finish(S,e=1.,d=0.):
     mix=lambda a,b:a+(b-a)*e; w0=(.42,.30,.22); w1=(.34,.36,.40); S.post.update(bloom=mix(.30,.12),vig=.30+.1*d,paper=mix(.30,.13),grain=.02,sat=1.0,contrast=mix(1.,1.03),sharpen=.10,vcol=tuple(mix(a,b) for a,b in zip(w0,w1)))
-def contact(S,x,y,w,h,a=.5): S.draw2d(lambda c:c.drawOval(skia.Rect(x-w,y-h,x+w,y+h),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.05,.04,.06,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,max(h*.5,1.)))),key=None)
+def contact(S,x,y,w,h,a=.5): S.draw2d(lambda c:c.drawOval(skia.Rect(x-w,y-h,x+w,y+h),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(0,0,0,a*.92),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,max(h*.5,1.)))),key=None)
 # ---------------------------------------------------------------- A: the empty plain, and home
 STONES=[('stone0',2.0,-22.9,.42,10),('chunk0',-2.9,-22.3,1.15,-24),('stone2',-1.5,-23.3,.42,0),('stone1',.95,-23.7,.46,30)]      # picture, place, height in the world, turn
 TOP_=(3.55,-22.0,3.3)      # the top of his tower with the battlements and the great dial: where it lies, its height
@@ -295,10 +295,12 @@ def hole(S,CF,t,V,op=1.,run=1.):
 def flapmask(k):
     """the outline of the lifted flap in the picture: what lies behind it is not seen"""
     CF=geo.camN(100+geo.K2/24.); E=[[geo.pxc(p,CF)[:2] for p in geo.edgeF(k,float(i))] for i in np.arange(0,4.51,.5)]
+    G=[[geo.pxc(geo.edgeF(k,float(i))[0]+[d,0,0],CF)[:2] for d in (0.,1.6)] for i in np.arange(0,4.51,.5)]      # nothing of the hole shows on the far side of the crease
     def f(cv):
         pa=skia.Paint(AntiAlias=True,Color=0xffffffff,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=2.)
         for a,b in zip(E,E[1:]):
             for m in (0,1): p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in (a[m],a[m+1],b[m+1],b[m])],True); cv.drawPath(p,pa)
+        for a,b in zip(G,G[1:]): p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in (a[0],a[1],b[1],b[0])],True); cv.drawPath(p,pa)
         for a in E[:1]: p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in a],True); cv.drawPath(p,pa)
     return f
 def shotN1(S,t):
@@ -391,7 +393,7 @@ def ikR(P,SO,T):
 def lens(t):
     """the page comes nearer while he is carried up; near for the moment the cap breaks off; then she and he in one picture; at the end the ball alone"""
     s=lambda a,b:float(geo.ss(t,a,b))
-    K=[np.array([1.62,-150.,235.]),np.array([1.72,-371.,385.]),np.array([1.,0,0])]; u=s(TC+.6,LOOSE-1.05); a0=s(LOOSE-1.35,LOOSE-.35); a=s(LOOSE+.375,LOOSE+1.5); b=s(GO,GO+1.3); c=1-s(TC+.2,TC+1.425); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
+    K=[np.array([1.62,-150.,235.]),np.array([1.98,-435.,479.]),np.array([1.,0,0])]; u=s(TC+.6,LOOSE-1.05); a0=s(LOOSE-1.35,LOOSE-.35); a=s(LOOSE+.375,LOOSE+1.5); b=s(GO,GO+1.3); c=1-s(TC+.2,TC+1.425); v=(np.array([1+.16*u,-20*u,30*u])*(1-c)+np.array([1.55,-528.,-297.])*c)*(1-a0)+K[0]*a0; v=v*(1-a)+K[1]*a; v=v*(1-b)+K[2]*b; return tuple(v)
 def tearline(S,t):
     """the cap breaks loose: a dark crack runs over the folds from both sides, with crumbs"""
     if not LOOSE-.625<=step(t)<LOOSE: return

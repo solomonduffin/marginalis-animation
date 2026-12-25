@@ -2420,6 +2420,92 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s02/1546_final.mp4)
 
+**15:49  s12.** s12: final version 16
+
+[watch the clip](s12/1549_final.mp4)
+
+**15:52  s19.** s19: final version 16
+
+[watch the clip](s19/1552_final.mp4)
+
+**15:54  s09.** s09: final version 15
+
+[watch the clip](s09/1554_final.mp4)
+
+**15:54  s07.** s07: final version 15
+
+[watch the clip](s07/1554_final.mp4)
+
+**15:54  s14.** s14: final version 21
+
+[watch the clip](s14/1554_final.mp4)
+
+**15:55  s24.** s24: final version 4
+
+[watch the clip](s24/1555_final.mp4)
+
+## 2026-12-24 16:00
+
+**16:03  s21.** s21: final version 4
+
+[watch the clip](s21/1603_final.mp4)
+
+**16:04  s04.** s04: final version 18
+
+[watch the clip](s04/1604_final.mp4)
+
+**16:06  s17.** s17: final version 17
+
+[watch the clip](s17/1606_final.mp4)
+
+**16:07  s18.** s18: final version 17
+
+[watch the clip](s18/1607_final.mp4)
+
+**16:12  s16.** s16: preview version 18
+
+[watch the clip](s16/1612_preview.mp4)
+
+## 2026-12-24 19:00
+
+**19:35  s09.** s09: final version 16
+
+[watch the clip](s09/1935_final.mp4)
+
+**19:44  s21.** s21: final version 5
+
+[watch the clip](s21/1944_final.mp4)
+
+**19:50  s16.** s16: final version 19
+
+[watch the clip](s16/1950_final.mp4)
+
+**19:51  s14.** s14: final version 22
+
+[watch the clip](s14/1951_final.mp4)
+
+**19:58  s15.** s15: final version 12
+
+[watch the clip](s15/1958_final.mp4)
+
+## 2026-12-24 20:00
+
+**20:00  s02.** s02: final version 20
+
+[watch the clip](s02/2000_final.mp4)
+
+**20:00  s24.** s24: final version 5
+
+[watch the clip](s24/2000_final.mp4)
+
+**20:03  s22.** s22: final version 4
+
+[watch the clip](s22/2003_final.mp4)
+
+**20:04  s23.** s23: final version 3
+
+[watch the clip](s23/2004_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

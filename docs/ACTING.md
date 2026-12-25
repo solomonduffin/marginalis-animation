@@ -16,7 +16,7 @@ Solomon: "It changes too quickly to get a read on him. I like the general motion
 10. Longer is fine. Solomon does not hold us to a length. Do not fill the new time with new business: give it to the holds.
 
 11. **Clear is not slow** (13:40). The repairs had begun to stretch scenes by a third: the film would lose its drive. Every scene has a longest length now (below, and in its DIRECTOR.md). Spend the time on the two or three faces and pictures that carry the story; everything between them is brisk: a walk, a turn, a camera move, a second look, a gag that has landed. If something new is needed for clearness, something else goes out. Never cure "not understood" by adding seconds everywhere.
-   s02 32 | s03 14.5 | s04 26 | s05 22.5 | s06 24 | s07 22 | s08 27 | s09 29 | s10 33 | s11 21 | s12 31 | s13 26 | s14 22 | s15 24 | s16 29 | s17 33.25 | s18 53 | s19 16 | s21 7.5 | s22 7 | s23 7 | s24 11 | s25 23 (seconds)
+   s02 32 | s03 14.5 | s04 26 | s05 22.5 | s06 24 | s07 22 | s08 27 | s09 29 | s10 33 | s11 21 | s12 31 | s13 26 | s14 22 | s15 24 | s16 29 | s17 33.25 | s18 56 | s19 17 | s21 7.5 | s22 7 | s23 7 | s24 11 | s25 23 (seconds)
 
 **Tools.** `from kit.acting import beats` does move-arrive-hold for you (read its docstring). `python tools/acting.py sNN` measures the scene: it must say PASS, or you say in your report why a line is right as it is. A PASS is not the goal: a stranger who can say what he feels and what he wants is.
 

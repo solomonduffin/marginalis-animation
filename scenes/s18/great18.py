@@ -18,6 +18,10 @@ def row(p,R):
     """the last row that has begun: R=[(time, values...)]; None before the first"""
     q=[r for r in R if p>=r[0]-1e-6]; return q[-1][1:] if q else None
 def deep(k): return dict(tint=tuple(lerp(1.,v,k) for v in VIO),bright=1.-.25*k)          # the deeper, the more violet
+def moved(S,fn,px,py,rot,dx,dy):
+    """fn() drawn, then turned as one piece about (px,py) and shifted"""
+    with S.group(keep=True) as g: fn()
+    c=S.cam; t=g['tex']; s=1920/c[3]/t.size[0]; a=math.radians(rot); C,Q=math.cos(a),math.sin(a); B=np.array([[s,0,c[0]-960/c[3]],[0,-s,c[1]+s*t.size[1]/2],[0,0,1.]]); R=np.array([[C,-Q,px+dx-C*px+Q*py],[Q,C,py+dy-Q*px-C*py],[0,0,1.]]); S.sprite_m(t,R@B)
 def flat(S,g,**fx): c=S.cam; S.layer_sprite(g,c[0],c[1],w=1920/c[3],**fx)          # a kept group as one sheet of paper, with its shadow
 CL='assets/plates/s05/'
 def bank(S,L,x,y,k,**fx):
@@ -26,8 +30,10 @@ def bank(S,L,x,y,k,**fx):
 SH=dict(shadow=.42,shadow_off=(26,44),shadow_blur=26)
 # ---------------------------------------------------------------- the hellmouth of scene 10 (assets/cut/s10/hell_*.png), the first that came: a great head, its jaws, the fire, the black devil with his hook. Here one sees that it has a body
 # rows: time, x and y of the hinge of the jaws, scale, turn of the whole, upper jaw, lower jaw, 1 = open with fire and devils, how deep (-1 = still on the page)
-SHUT_=(-13,11); H_=HELL; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
-HM=[(H_,1300,60,.52,0,-10,5,1,-1),(H_+.125,1190,52,.52,0,-7,3,1,-1),(H_+.25,1080,60,.52,0,-10,5,1,-1),(H_+.375,985,52,.52,0,-7,3,1,-1),(H_+.5,915,60,.52,0,-5,2,1,-1),(H_+.625,880,60,.52,0,4,-3,1,-1),(H_+.75,884,60,.52,0,0,0,1,-1)]+[(H_+1.25+.125*i,*v) for i,v in enumerate([(890,60,.52,2,-6,5,1,-1),(884,66,.52,4,*SHUT_,1,-1),(880,66,.52,4,*SHUT_,1,-1),(700,30,.47,-4,*SHUT_,1,-1),(520,16,.40,-8,*SHUT_,1,-1),(370,24,.33,-10,*SHUT_,1,-1),(250,38,.26,-10,*SHUT_,1,-1),(160,52,.195,-8,*SHUT_,1,-1),(100,64,.14,-6,*SHUT_,1,.45),(60,72,.085,-4,*SHUT_,1,.75)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
+SHUT_=(-52,43); H_=HELL; B_=BOW1; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
+#   it comes with open jaws, fire and devils, and STOPS at the edge; shuts its mouth: the fire is out; lowers its head to him, and stays so; then it goes in by itself, low, like a dog
+HM=[(H_,1300,60,.50,0,-10,5,1,-1),(H_+.125,1140,52,.50,0,-7,3,1,-1),(H_+.25,1010,60,.50,0,-10,5,1,-1),(H_+.375,905,52,.50,0,-7,3,1,-1),(H_+.5,830,60,.50,0,-5,2,1,-1),(H_+.625,800,60,.50,0,0,0,1,-1),
+    (B_,800,60,.50,0,-15,12,1,-1),(B_+.125,800,62,.50,0,*SHUT_,0,-1),(B_+.375,792,78,.50,-6,*SHUT_,0,-1),(B_+.5,782,104,.50,-14,*SHUT_,0,-1),(B_+.625,778,112,.50,-17,*SHUT_,0,-1)]+[(B_+1.+.125*i,*v) for i,v in enumerate([(690,100,.46,-12,*SHUT_,0,-1),(560,92,.40,-8,*SHUT_,0,-1),(420,84,.33,-5,*SHUT_,0,-1),(290,80,.25,-3,*SHUT_,0,-1),(180,80,.175,0,*SHUT_,0,.35),(90,82,.10,0,*SHUT_,0,.7)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
 RED='''uniform sampler2D g; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); float l=clamp(dot(c.rgb,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,c.b-c.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); return vec4(k,c.a); }'''
 def _turn(q,a): r=math.radians(a); c,s=math.cos(r),math.sin(r); q=np.asarray(q,float); return np.stack([q[...,0]*c-q[...,1]*s,q[...,0]*s+q[...,1]*c],-1)
 def beast(S,v,p,t):
@@ -47,7 +53,7 @@ def beast(S,v,p,t):
         with S.group(keep=True) as M: S.draw2d(poly,w=1500,h=1100,x=x,y=y)
         with S.group(mask=M['tex']): S.shader(RED,dict(g=F['tex']))
     else: S.draw2d(lambda c:poly(c,skia.Color(26,8,10)),w=1500,h=1100,x=x,y=y,res=1)
-    jaw=lambda n,j:S.sprite(C10+f'hell_{n}.png',x,y,scale=s,rot=r+j,anchor=(HI[0]/1340,HI[1]/1240),edge=0)
+    jaw=lambda n,j:S.sprite(C10+f'hell_{n}.png',x,y,scale=s,rot=r+j,anchor=(HI[0]/1340,HI[1]/1240),edge=0,crop=(0,0,1. if a>-20 else .845,1))          # shut: without the stiff strip of neck behind the hinge, the body goes on in its place
     jaw('up',a)
     if op: devil(S,*at((900,985)),400*s,p,.4,-6.); devil(S,*at((640,1018)),610*s,p,.5*math.sin(p*6),4*math.sin(p*7))
     jaw('low',b)
@@ -56,7 +62,8 @@ def devil(S,x,y,h,p,st=0.,lean=0.):
     f('leg',-54-24*st+lean*.3,22,6,bright=.72); f('leg',-18+24*st+lean*.3); f('body',lean+3*st)
 def body(S,v,p,rim=None):
     """behind the head: a long body of the same hide, thinner and thinner. rim: only what still lies on the page to the right of this x"""
-    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; cx=20+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u; c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560+2.5*max(0.,-v[4])-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
+    x,y,s,r=v[:4]; n=44; u=np.linspace(0,1,n); L=2000.; cx=(20 if v[4]>-20 else -120)+L*u; cy=18+150*u*np.sin(u*6.2-p*7.)+120*u*u; c=np.stack([cx,cy],1); T=np.gradient(c,axis=0); T/=np.hypot(*T.T)[:,None]; N=np.stack([-T[:,1],T[:,0]],1); w=(560+2.5*min(20.,max(0.,-v[4]))-16*np.sin(np.clip(u*9,0,3.1416)))*(1-u)**.72+4; k=np.linspace(-1,1,11)
+    if v[4]<-20: w=w*np.sqrt(np.clip(1-(1-np.clip(u/.14,0,1))**2,0,1))*.92          # with the jaws shut the shoulders are round
     g=_turn(c[:,None]+N[:,None]*(w[:,None]*k[None])[...,None],r)*s+np.array([x,y]); uv=np.stack([np.repeat(u[:,None],11,1),np.repeat((k*.5+.5)[None],n,0)],-1); sh=np.repeat((.42+.62*(1-k**2)**.5-.10*k)[None],n,0)
     if rim is not None:
         m=np.where(g[:,5,0]>=rim)[0]
@@ -70,33 +77,37 @@ def hell(S,p,ins,t):
     flat(S,g,**(deep(v[7]) if ins else SH))
 # ---------------------------------------------------------------- the Form: x, y of the heart, stage units per scan pixel, arms open 0..1, deep
 F_=FORM
-FO=[(F_,0,-700,.162,1.,-1),(F_+.125,0,-440,.162,1.,-1),(F_+.25,0,-230,.162,1.,-1),(F_+.375,0,-90,.162,1.,-1),(F_+.5,0,-50,.162,1.,-1),(F_+1.,0,-46,.162,.80,-1),(F_+1.125,0,-46,.162,.55,-1),(F_+1.25,0,-46,.162,.28,-1),(F_+1.375,0,-46,.162,0.,-1)]+[(F_+1.625+.125*i,*v) for i,v in enumerate([(0,-20,.142,0.,-1),(0,14,.120,0.,-1),(0,44,.097,0.,-1),(0,64,.074,0.,.35),(0,80,.050,0.,.6),(0,92,.028,0.,.85)])]+[(FORMG,0,130,0,0,2.)]
-NOD={8:10,9:22,10:26,11:20,12:6}          # it bows its heads to him, in eighths after FORM
+FO=[(F_,0,-700,.162,1.,-1),(F_+.125,0,-440,.162,1.,-1),(F_+.25,0,-230,.162,1.,-1),(F_+.375,0,-90,.162,1.,-1),(F_+.5,0,-50,.162,1.,-1)]+[(F_+1.75+.125*i,*v) for i,v in enumerate([(0,-24,.142,1.,-1),(0,14,.112,1.,-1),(0,46,.082,1.,.2),(0,70,.054,1.,.5),(0,88,.030,1.,.8)])]+[(FORMG,0,130,0,0,2.)]
+NODF=[(0,0.),(BOW2,.30),(BOW2+.125,.80),(BOW2+.25,1.06),(BOW2+.375,1.)]          # it bows its heads down to him, and stays bowed until it is home
 SEATC=[(2,-150,20,300,-6),(1,150,24,320,5),(0,0,52,330,0)]          # the clouds he sits on (the scan ends there in a straight line)
 def form(S,p,ins):
     v=row(p,FO)
     if not v or v[4]>=2 or (v[4]>=0)!=ins: return
     x,y,k,o,d=v; F=S.form; fx=deep(d) if d>=0 else {}
     with S.group(keep=True) as g:
-        if o>0: F.wheel(x,y,k,o*1.2,0.,.08,.55,dict(bright=1.12,sat=1.15,**fx),dict(bright=1.02))
-        F.body(x,y,k,**fx); F.part('breast',x,y-F.YH*k,k,**fx); n=NOD.get(round((p-FORM)*8),0)*k/.162 if FORM+.99<p<FORM+1.51 else 0; F.part('hair',x,y+n-F.YH*k,k,**fx); F.heads(x,y+n,k,lambda r:1.,fx); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
+        if o>0: F.wheel(x,y,k,o*1.2,0.,.08,.55,{**dict(bright=1.12,sat=1.15),**fx},dict(bright=1.02*fx.get('bright',1.)))
+        F.body(x,y,k,**fx); F.part('breast',x,y-F.YH*k,k,**fx); n=pick(p,NODF); q_=k/.162
+        F.part('hair',x,y-F.YH*k,k,**fx)
+        def heads(): F.heads(x,y,k,lambda r:1.,fx)
+        moved(S,heads,x,y-150*q_,-15*n,-34*q_*n,58*q_*n) if n else heads(); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
     flat(S,g,**(SH if d<0 else {}))
 # ---------------------------------------------------------------- the giant's hand (scene 14): x, y of its middle, width, turn, picture, deep
-CL_=CLOSE1; W_=WIDE1
-HA=[(CL_+.25+.125*i,lerp(-1500.,330.,i/14.),-292+6*math.sin(i*.45),760,-3,0,-1) for i in range(15)]+[(W_-.125,2000,0,10,0,0,-1),(W_,-60,-60,860,0,0,-1),(W_+.25,-46,-52,860,2,1,-1),(W_+.5,-46,-52,860,2,0,-1),(W_+.625,-30,-30,820,4,1,-1),(W_+.75,0,26,640,8,2,-1),(W_+.875,0,40,450,9,2,-1),(W_+1.,0,62,310,10,2,.35),(W_+1.125,0,80,180,11,2,.7),(HANDG,0,0,0,0,0,2.)]
+CL_=CLOSE1; A_=TIP+.625
+#   it comes from the right over the hole, as in scene 14, and stops before him; he lays his hand on its finger tip (TIP); it draws back, closes and goes home
+HA=[(CL_+.125*i,x,122,760,0,0,-1) for i,x in enumerate((1000,640,360,160,30,-50,-75))]+[(A_,-52,120,740,0,0,-1),(A_+.125,-10,116,640,-2,1,-1),(A_+.25,14,108,500,-3,1,-1),(A_+.375,14,100,360,-4,2,.25),(A_+.5,10,94,230,-5,2,.5),(A_+.625,4,88,120,-5,2,.8),(HANDG,0,0,0,0,0,2.)]
 CUFF=[[(2,-.03,-.17,.30,88),(1,-.02,.05,.30,96),(0,.05,-.06,.26,84)],[(2,-.03,-.13,.30,88),(1,-.02,.08,.30,96),(0,.05,-.02,.26,84)],[(2,-.02,-.10,.44,88),(1,-.01,.17,.44,96),(0,.08,.04,.36,84)]]          # the cloud it comes out of, like the hand of God in old books. Parts of the width, from the middle of the wrist side
 def hand(S,p,ins):
     v=row(p,HA)
     if not v or v[5]>=2 or (v[5]>=0)!=ins: return
-    x,y,w,r,n,d=v; close=p<W_; fx=deep(d) if d>=0 else dict(shadow=.55,shadow_off=(40,250),shadow_blur=34) if close else SH
-    S.sprite(A+f'giant_hand{n}.png',x,y,w=w,flip=True,rot=r,**fx); a=math.radians(r); X,Y=x-.5*w*math.cos(a),y-.5*w*math.sin(a); f=fx.get('tint'); bank(S,[(i,dx*w*math.cos(a)-dy*w*math.sin(a),dx*w*math.sin(a)+dy*w*math.cos(a),q*w,g+r) for i,dx,dy,q,g in CUFF[n]],X,Y,1.,**(dict(tint=tuple(u*v for u,v in zip(f,(1.1,1.02,.92))),bright=fx['bright']) if f else {}))
+    x,y,w,r,n,d=v; fx=deep(d) if d>=0 else SH
+    S.sprite(A+f'giant_hand{n}.png',x,y,w=w,rot=r,**fx); a=math.radians(r); X,Y=x+.5*w*math.cos(a),y+.5*w*math.sin(a); f=fx.get('tint'); bank(S,[(i,-dx*w*math.cos(a)-dy*w*math.sin(a),-dx*w*math.sin(a)+dy*w*math.cos(a),q*w,g+r) for i,dx,dy,q,g in CUFF[n]],X,Y,1.,**(dict(tint=tuple(u*v for u,v in zip(f,(1.1,1.02,.92))),bright=fx['bright']) if f else {}))
 # ---------------------------------------------------------------- the white Geometer with the Compass, last
 G_=GEO; IMGW,IMGH=Image.open(A+'geometer.png').size; EYE=(830.,478.)          # the middle of its one eye in the picture
-GE=[(G_,0,-760,1060,-1),(G_+.125,0,-500,1060,-1),(G_+.25,0,-300,1060,-1),(G_+.375,0,-170,1060,-1),(G_+.5,0,-130,1060,-1)]+[(G_+1.125+.125*i,*v) for i,v in enumerate([(0,-70,880,-1),(0,-20,700,-1),(0,24,530,.1),(0,52,380,.3),(0,74,250,.55),(0,92,140,.8)])]+[(GEOG,0,0,0,2.)]
+GE=[(G_,-10,-760,900,-1),(G_+.125,-10,-480,900,-1),(G_+.25,-10,-270,900,-1),(G_+.375,-10,-130,900,-1),(G_+.5,-10,-90,900,-1)]+[(SHUTEYE+.25+.125*i,*v) for i,v in enumerate([(-6,-54,740,-1),(0,0,540,-1),(0,44,340,.25),(0,74,180,.6)])]+[(GEOG,0,0,0,2.)]
 def eye(S,x,y,w,p,fx):
     """its one eye: it looks at him (left and down), then the lid comes down"""
     import skia
-    k=w/IMGW; X,Y=x+(EYE[0]-IMGW/2)*k,y+(EYE[1]-IMGH/2)*k; q=[(0,0,0.),(-16,10,0.),(-30,18,0.),(-30,18,.55),(-30,18,1.)]; a,b,l=q[0] if p<GEO+.5 else q[1] if p<GEO+.625 else q[2] if p<GEO+.875 else q[3] if p<GEO+1. else q[4]
+    k=w/IMGW; X,Y=x+(EYE[0]-IMGW/2)*k,y+(EYE[1]-IMGH/2)*k; q=[(0,0,0.),(-18,10,0.),(-34,18,0.),(-34,18,.55),(-34,18,1.)]; a,b,l=q[0] if p<GEO+.625 else q[1] if p<GEO+.75 else q[2] if p<SHUTEYE else q[3] if p<SHUTEYE+.125 else q[4]
     if (a,b,l)==(0,0,0.): return
     def f(c):
         P=lambda col,**z:skia.Paint(AntiAlias=True,Color=col,**z); W=skia.Color(232,234,238); R=78.
@@ -119,24 +130,25 @@ def draw(S,t,p,ins):
     if p<HELL or p>=ANGEL: return
     hell(S,p,ins,t); [f(S,p,ins) for f in(form,hand,geometer)]
 # ---------------------------------------------------------------- the wind: the last leaves of the old border fly into the tear
-R_=np.random.RandomState(8); LV=[(R_.uniform(.25,1.75),R_.uniform(0,2*math.pi),R_.uniform(760,1300),R_.uniform(72,118),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for _ in range(52)]
+R_=np.random.RandomState(8); LV=[(R_.uniform(.25,1.0),R_.uniform(0,2*math.pi),R_.uniform(760,1300),R_.uniform(72,118),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for _ in range(52)]
 IVY=('ivy_gold','ivy_red','ivy_blue','ivy_gold','ivy_red')
 def wind(S,t,p):
-    if p>3.25: return
+    if p>2.: return
     rows=[]
     for i,(t0,a,r0,L,k,fl,sw) in enumerate(LV):
-        u=(p-t0)/1.25
+        u=(p-t0)/.875
         if not 0<=u<1: continue
         N=KP.names(IVY[k]); r=r0*(1-u*u)+30; b=a+sw*.9*u*u; k_=clamp(r/330.); rows.append((N[i%len(N)],r*math.cos(b),80+r*math.sin(b)*.9,math.degrees(b)+180+40*math.sin(p*9+i),L*(.25+.75*k_),fl,1. if r>90 else .5))
     if rows: KP.leaves(S,rows,shadow=.35,off=(10,16),glint=.4)
 # ---------------------------------------------------------------- the little angel
 PALM=(-476.,150.)          # where the two hands meet: over the bright skin, clear of the hole and of the hare
 AN=[(ANGEL,190,-200,10),(ANGEL+.125,40,-140,9),(ANGEL+.25,-110,-90,8),(ANGEL+.375,-230,-50,6),(ANGEL+.5,-300,-28,3),(ANGEL+.625,-326,-22,0)]
-AWAY=[(PASS,-350,-60,-4,0),(PASS+.125,-440,-92,-8,0),(PASS+.25,-580,-100,-6,0),(PASS+.375,-730,-74,4,1),(PASS+.5,-850,-4,4,1),(PASS+.625,-890,52,1,1)]          # she lets go and goes behind him; there she turns to where he looks
+AWAY=[(PASS,-372,-22,-3,0),(PASS+.125,-470,-14,-4,0),(PASS+.25,-590,-4,-3,0),(PASS+.375,-710,10,3,1),(PASS+.5,-815,28,3,1),(PASS+.625,-880,46,1,1)]          # she lets go and goes behind him; there she turns to where he looks
 def turned(S,x,fn):
     """fn(x) drawn in a mirror that stands at x: she can look to the right, too"""
+    c=S.cam; o=list(c); S.camera(x,c[1],0,c[3])          # the camera stands before her while she is drawn: otherwise the edge of the picture cuts her in half and the cut is mirrored into the frame
     with S.group(keep=True) as g: fn(x)
-    c=S.cam; t=g['tex']; s=1920/c[3]/t.size[0]; S.sprite_m(t,np.array([[-s,0,2*x-c[0]+960/c[3]],[0,-s,c[1]+s*t.size[1]/2],[0,0,1.]]))
+    S.camera(o[0],o[1],0,o[3]); t=g['tex']; s=1920/o[3]/t.size[0]; S.sprite_m(t,np.array([[-s,0,x+960/o[3]],[0,-s,o[1]+s*t.size[1]/2],[0,0,1.]]))
 def angel(S,t,p,front):
     """she stops before him and holds out her hand once more; he takes it, and they hold on; then she goes behind him: she stays. front: before him (her hand lies in his), else behind his back"""
     if front!=(p<PASS): return

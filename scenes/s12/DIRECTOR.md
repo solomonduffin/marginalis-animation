@@ -22,3 +22,10 @@
 Three strangers watched all 24 scenes in one go. He must strike the guests in PANIC, not in pride: eyes open, not shut, no lordly raised palm. The guests may come in one breath. **The hole stays in the picture to the end:** when the many-faced one opens, the hole hangs small but bright at the upper left behind the arms; when he falls into the dark blue, it is the last thing we see above him, getting small. Longest length 31 s.
 
 **Director, 15:48: the cut to s13.** s13 is finished, and the hole hangs in its first frame at the upper right, small, far away (out/handover/s13_first.png; code: scenes/s13/scene.py, hole()). So your last frame is that picture: when he falls into the dark blue, the hole is above him, gets smaller, and arrives exactly at that place and size. Compare your last frame with out/handover/s13_first.png.
+
+**Director, 19:46, for the last repair. In this order; longest length still 31 s:**
+1. **The fall.** The same puppet before and after the floor breaks (no exchange in view: change it while the crack runs, or hide it in one pose behind the slab). The floor drops, he drops WITH it at once (no standing in the air), feet first through the gap, then tumbling slowly, arms reaching up to the hole. The hole is ABOVE HIM and gets clearly smaller (a third of its size at the end) until it is s13's first picture; no hand or arm of the giant touches it.
+2. **The blow.** He points the Compass straight at the pale guest's chest and holds it there 0.5 s; the gold ring starts AT THE GUEST and runs out over all of them. Not at the sky.
+3. **It is paper.** One finger on the white cheek; the cheek gives, the sheet bends and wobbles back; he pulls the finger away. Then his face.
+4. The pendant of the crown never hangs over his eyes in a close view.
+5. If time is missing: one guest fewer (the elephant-man), so the others come more calmly, one after the other; nobody flies behind his head.

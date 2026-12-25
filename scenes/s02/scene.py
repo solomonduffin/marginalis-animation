@@ -1,7 +1,7 @@
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import json, numpy as np, skia, math, valley, zonec, dog as dg, act2
-DUR=act2.DUR; C='assets/cut/s02/'; K='assets/cut/cast/'; O4=C+'cast4/'
+DUR=32.; HOLD=1.; REST0=4.; C='assets/cut/s02/'; K='assets/cut/cast/'; O4=C+'cast4/'
 INKED=dict(far='far_ink.png',castle='castle_ink.png',patmos='patmos_ink.png',cliff='cliff_ink.png',july='hill_ink.png')      # the same planes, drawn over with fine ink
 def setup(S):
     S.V=valley.load(S); S.V['near_tree']=S.V['near_grass']; S.V['field']=S.tex('assets/plates/s02/field3.png'); S.V['clump_b']=S.tex('assets/plates/s02/clump_b3.png'); S.V['patmos']=S.tex('assets/plates/s02/patmos3.png'); S.perch=(2000,0); zonec.setup(S)
@@ -98,8 +98,10 @@ def river_acts(S,t,dx=0.):
 def river(S,t):
     """the boat has its own place now: it comes down the river from the right in the first seconds and lies open on the water between the horse and the painter, no reeds before it; behind the poet the water is empty"""
     bankside(S,t); p=step(t); sk=slow(t)
+    swan=lambda i,n,x0,y,s,v,fl: S.sprite(C+'v2/'+n+'.png',x0+v*min(p,4.),y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))
+    swan(1,'swan2',842,226,.44,-9,1)                      # one swan stays where it is, and the boat goes by in front of it; the other makes room
     x=1185 if p<.125 else keys(t,[(0,1500),(2.6,BOATX+40),(4.4,BOATX-10),(12,BOATX-60)]); S.sprite('assets/plates/s02/boat.png',x,214+2.2*sin(p*1.4),scale=.30,anchor=(.5,1),rot=.7*sin(p*1.1),z=430,shadow=.35,shadow_blur=8,shadow_off=(2,8),sat=1-.14*sk,tint=(1-.08*sk,1-.08*sk,1-.06*sk))
-    for i,(n,x0,y,s,v,fl) in enumerate((('swan1',760,236,.50,-68,0),('swan2',842,226,.44,19,1))): S.sprite(C+'v2/'+n+'.png',x0+v*min(p,4.),y+1.2*sin(p*2+i),scale=s*(1 if i==0 else .92),sy=1 if i==0 else .94,flip=bool(fl),anchor=(.5,1),z=400,shadow=.25,shadow_blur=5,shadow_off=(0,5),tint=(1-.34*sk,1-.29*sk,1-.20*sk))      # the two swans make room for it
+    swan(0,'swan1',760,236,.50,-68,0)
 BOATX=700
 MY=valley.meadow_y
 def hop(k):
@@ -132,12 +134,12 @@ def page_fall(S,t):
         S.sprite(P2+'page.png',bx+dx,by+dy,h=h,rot=ro,sx=sx,shadow=.45,shadow_blur=6+min(n,6),shadow_off=(4+min(n,6),6+2.5*min(n,6)),wave=(3 if n>2 else 1,50,p*9,1)); return
     ground(S,1846,404,104,13,.45); S.sprite(P2+'page.png',1846,397,h=68,rot=76,sx=.72,shadow=.38,shadow_blur=6,shadow_off=(3,4))
 STR=json.load(open(C+'strokes/strokes.json')); T_STR=[.375+.375*i for i in range(9)]+[7.5,8.,8.5,9.,9.5]
-def painter(S,t):
+def painter(S,t,T=None):
     """fourteen strokes: load the brush at the pot, then pull it across; the paint appears under the tip. 4.1 to 7.5 she steps back to look, and stays there while the page falls."""
-    p=step(t); y=334; H=386; q_=H/430.; s=H/2135; ex=1262+(1188-180-966)*s; ey=y-2060*s+(140-176)*s; back=ramp(p,4.125,4.5)-ramp(p,7.25,7.5); x=1262-62*back; lift=-5*abs(sin(p*12.5)) if 0<back<1 else 0
+    p=step(t); y=334; H=386; q_=H/430.; s=H/2135; ex=1262+(1188-180-966)*s; ey=y-2060*s+(140-176)*s; T_=T or T_STR; back=0. if T else ramp(p,4.125,4.5)-ramp(p,7.25,7.5); x=1262-62*back; lift=-5*abs(sin(p*12.5)) if 0<back<1 else 0
     ground(S,x+6,y+2,206,22); ground(S,1410,y+4,170,17); S.sprite(C+'easel_0.png',ex,ey,scale=s,anchor=(0,0),shadow=.42,shadow_blur=10,shadow_off=(6,8))
-    n=sum(1 for q in T_STR if p>=q); k=n-1; u=0.; act=False
-    if n: i=int(round((p-T_STR[k])*8)); act=i<4; u=min(1.,i/3.)
+    n=sum(1 for q in T_ if p>=q); k=n-1; u=0.; act=False
+    if n: i=int(round((p-T_[k])*8)); act=i<4; u=min(1.,i/3.)
     for j in range(n):
         d=STR[j]; v=1. if j<k else u
         if v>0: S.sprite(C+f'strokes/{j}.png',ex+d['x']*s,ey+d['y']*s,scale=s,anchor=(0,0),crop=(0,0,v,1))
@@ -184,8 +186,14 @@ def blooms(S,t):
     o=1-.5*slow(t)
     for y,x,n,k,f,ro in FLW:
         if abs(x-S.cam[0])<1080: S.sprite(P2+n+'.png',x,y,scale=k,flip=f,rot=ro,anchor=(.5,1),opacity=o)
-def flock_t(t): return float(np.interp(t,[0,act2.SHEEP,act2.SCARE,99],[0,dg.SHEEP,dg.SCARE,99+dg.SCARE-act2.SCARE]))      # flock() keeps its own older clock (scene 18 uses it)
-def stage(S,t): knoll(S); blooms(S,t); act2.stage(S,t); flock(S,flock_t(t)); painter(S,min(t,4.)); draw_tree(S,t,act2.TREE,step(t),step(t)-HIT,0,0); act2.poet(S,t); act2.actors(S,t); act2.butterfly(S,t); act2.front(S,t)
+def flock_t(t): return float(np.interp(t,[0,act2.SHEEP+1,act2.SCARE+1,99],[0,dg.SHEEP,dg.SCARE,98+dg.SCARE-act2.SCARE]))      # flock() keeps its own older clock (scene 18 uses it)
+def story(t):
+    """film time -> story time of act2.py: at the woman painter everybody else stands still for one second, out of the picture"""
+    return t if t<REST0 else REST0 if t<REST0+HOLD else t-HOLD
+F_=lambda s:s+HOLD                                       # the times of act2.py after the rest, in film time
+T_HER=[.375+.375*i for i in range(9)]+[4.,4.625,5.25]     # her strokes, in film time: three while we look at her
+def stage(S,t):
+    s=story(t); knoll(S); blooms(S,t); act2.stage(S,s); flock(S,flock_t(t)); painter(S,min(t,5.75),T_HER); draw_tree(S,s,act2.TREE,step(s),step(s)-HIT,0,0); act2.poet(S,s); act2.actors(S,s); act2.butterfly(S,t-HOLD); act2.front(S,s,t-HOLD)
 def curve(K):
     """smooth camera path through its keys, never overshooting (monotone cubic)"""
     x,y=map(np.array,zip(*[(float(a),float(b)) for a,b in K])); h=np.diff(x); d=np.diff(y)/h; m=np.zeros(len(x))
@@ -193,33 +201,33 @@ def curve(K):
     m[0],m[-1]=d[0],d[-1]
     def f(t): i=int(np.clip(np.searchsorted(x,t)-1,0,len(h)-1)); u=min(1,max(0,(t-x[i])/h[i])); return float(y[i]*(1+2*u)*(1-u)**2+m[i]*h[i]*u*(1-u)**2+y[i+1]*u*u*(3-2*u)+m[i+1]*h[i]*u*u*(u-1))
     return f
-# ---- the camera, in film time. One long walk to the right with rests: near the poet for the page (5.2 to 7.25), the plank (9.0 to 10.75), the empty path where he comes in (11.75 to 16.2: it does not move while he skips, stops and falls),
+# ---- the camera, in film time (the seconds in this paragraph are story time, see story()). One long walk to the right with rests: near the poet for the page (5.2 to 7.25), the plank (9.0 to 10.75), the empty path where he comes in (11.75 to 16.2: it does not move while he skips, stops and falls),
 # a little nearer for the snail (still from 17.0 to 18.875), back to the workers when he has seen them (still from 19.5), along with his leap (20.4 to 21.0: still until 22.875), in to his face (still from 23.375 to 27.25), out again, and after him to the wood.
 WX=act2.WX; T=DUR; A2=act2; IN_=A2.CLOSE+.5; OUT2=A2.CAMSTILL; ZO=1.42; LEND=zonec.WY-1240*zonec.WK+645*zonec.WK-250*(1/zonec.WK-1)      # so that the wood comes to stand exactly as scene 03 finds it
 NEAR=A2.ENTER+.6                                         # when he is well in the picture the camera comes nearer: his face and hers
-ZOOM=curve([(0,1.),(.5,1.03),(1.8,1.32),(2.7,1.42),(3.3,1.40),(4.1,1.24),(5.2,2.0),(A2.OFF,2.0),(A2.LEGS+.05,1.26),(A2.BUMP-.05,1.27),(A2.LEAVE,1.27),(A2.REST,1.60),(NEAR,1.60),(A2.STOP-.1,1.88),(A2.HIT+.1,1.88),(A2.FLAT+.2,2.0),(A2.PAN,2.0),(A2.PAN2,1.40),(A2.LEAP,1.40),(A2.TADA,1.55),(A2.CLOSE,1.55),(IN_,1.2),(A2.CAMOUT,1.2),(OUT2,ZO),(T-1.3,ZO),(T-.2,1/zonec.WK),(T,1/zonec.WK)])
-LOW=curve([(0,0),(.5,4),(1.8,72),(2.7,78),(3.3,64),(4.2,6),(5.2,-76),(A2.OFF,-76),(A2.LEGS+.05,0),(A2.LEAVE,0),(A2.REST,8),(NEAR,8),(A2.STOP-.1,-62),(A2.HIT+.1,-62),(A2.FLAT+.2,0),(A2.PAN,0),(A2.PAN2,-20),(A2.LEAP,-20),(A2.TADA,-42),(A2.CLOSE,-42),(IN_,0),(OUT2,0),(T-1.3,0),(T-.2,LEND),(T,LEND)])      # low over the field with the dog, then level
-DOLLY=curve([(0,0),(A2.CLOSE,0),(IN_,625),(A2.CAMOUT,625),(OUT2,0),(T,0)])
+ZOOM=curve([(0,1.),(.5,1.03),(1.8,1.32),(2.7,1.42),(3.3,1.45),(4.0,1.88),(5.0,1.90),(6.2,2.0),(F_(A2.OFF),2.0),(F_(A2.LEGS)+.05,1.26),(F_(A2.BUMP)-.05,1.27),(F_(A2.LEAVE),1.27),(F_(A2.REST),1.60),(F_(NEAR),1.60),(F_(A2.STOP)-.1,1.88),(F_(A2.HIT)+.1,1.88),(F_(A2.FLAT)+.2,2.0),(F_(A2.PAN),2.0),(F_(A2.PAN2),1.40),(F_(A2.LEAP),1.40),(F_(A2.TADA),1.55),(F_(A2.CLOSE),1.55),(F_(IN_),1.2),(F_(A2.CAMOUT),1.2),(F_(OUT2),ZO),(T-1.3,ZO),(T-.2,1/zonec.WK),(T,1/zonec.WK)])
+LOW=curve([(0,0),(.5,4),(1.8,72),(2.7,78),(3.3,64),(4.0,-66),(5.0,-67),(6.2,-76),(F_(A2.OFF),-76),(F_(A2.LEGS)+.05,0),(F_(A2.LEAVE),0),(F_(A2.REST),8),(F_(NEAR),8),(F_(A2.STOP)-.1,-62),(F_(A2.HIT)+.1,-62),(F_(A2.FLAT)+.2,0),(F_(A2.PAN),0),(F_(A2.PAN2),-20),(F_(A2.LEAP),-20),(F_(A2.TADA),-42),(F_(A2.CLOSE),-42),(F_(IN_),0),(F_(OUT2),0),(T-1.3,0),(T-.2,LEND),(T,LEND)])      # low over the field with the dog, then level
+DOLLY=curve([(0,0),(F_(A2.CLOSE),0),(F_(IN_),625),(F_(A2.CAMOUT),625),(F_(OUT2),0),(T,0)])
 zonec.WOOD=curve([(T-1.3,215),(T-1.2,180),(T-1.0,80),(T-.8,-130),(T-.6,-500),(T-.4,-1030),(T-.2,-1060-1160+570),(T-.0417,-1060-1160)])      # left edge of the wood on screen at the end; scene 03 takes over at -1060-1160 with the same speed
-CAM0=curve([(0,0),(.6,6),(1.2,40),(1.8,160),(2.4,400),(3.0,730),(3.6,1080),(4.2,1440),(4.7,1700),(5.2,1795),(A2.OFF,1797),(A2.OFF+.35,2060),(A2.LEGS-.1,2560),(A2.LEGS+.1,2725),(A2.LEGS+.35,2790),(A2.BUMP-.05,2830),(A2.LEAVE,2838),(A2.LEAVE+.33,2950),(A2.LEAVE+.67,3480),(A2.REST,3850),(NEAR,3850),(A2.STOP-.1,3735),(A2.HIT+.1,3735),(A2.FLAT+.2,3936),(A2.PAN,3936),(A2.PAN2,3512),(A2.LEAP,3510),(A2.TADA,3430),(A2.CLOSE,3430),(IN_,3513),(A2.CAMOUT,3513),(OUT2,3570),(T-1.2,WX-zonec.WOOD(T-1.2)/ZOOM(T-1.2))])
+CAM0=curve([(0,0),(.6,6),(1.2,40),(1.8,160),(2.4,400),(3.0,730),(3.5,1030),(4.0,1226),(5.0,1232),(5.7,1620),(6.2,1795),(F_(A2.OFF),1797),(F_(A2.OFF)+.35,2060),(F_(A2.LEGS)-.1,2560),(F_(A2.LEGS)+.1,2725),(F_(A2.LEGS)+.35,2790),(F_(A2.BUMP)-.05,2830),(F_(A2.LEAVE),2838),(F_(A2.LEAVE)+.33,2950),(F_(A2.LEAVE)+.67,3480),(F_(A2.REST),3850),(F_(NEAR),3850),(F_(A2.STOP)-.1,3735),(F_(A2.HIT)+.1,3735),(F_(A2.FLAT)+.2,3936),(F_(A2.PAN),3936),(F_(A2.PAN2),3512),(F_(A2.LEAP),3510),(F_(A2.TADA),3430),(F_(A2.CLOSE),3430),(F_(IN_),3513),(F_(A2.CAMOUT),3513),(F_(OUT2),3570),(T-1.2,WX-zonec.WOOD(T-1.2)/ZOOM(T-1.2))])
 def CAM(t): return CAM0(t) if t<T-1.2 else WX-zonec.WOOD(min(t,T-.0417))/ZOOM(t)
 def cam(t): return CAM(t)
 Y_FACE=6.                                          # what stands in the middle of the close view: x 3596, y 6, on him
 def CAMY(t):
-    y=250*(ZOOM(t)-1)+LOW(t); u=ramp(t,act2.CLOSE,IN_)*(1-ramp(t,act2.CAMOUT,OUT2)); return y+(.5*(Y_FACE+zonec.ANCH[1])-y)*u
-zonec.OUT2=OUT2; at_=lambda q:[CAM(q),250*(ZOOM(q)-1)+LOW(q)]; zonec.ANCH[:]=at_(act2.CLOSE); zonec.ANC2=at_(OUT2)
+    y=250*(ZOOM(t)-1)+LOW(t); u=ramp(t,F_(act2.CLOSE),F_(IN_))*(1-ramp(t,F_(act2.CAMOUT),F_(OUT2))); return y+(.5*(Y_FACE+zonec.ANCH[1])-y)*u
+zonec.OUT2=OUT2; at_=lambda q:[CAM(q),250*(ZOOM(q)-1)+LOW(q)]; zonec.ANCH[:]=at_(F_(act2.CLOSE)); zonec.ANC2=at_(F_(OUT2))
 SET=dict(valley.PLANES); SET['field']=(valley.P+'field3.png',)+valley.PLANES['field'][1:]; SET['near_tree']=(valley.P+'near_grass.png',4900,436,.86,-200,0,0)
 def _move(n,dx=0,dy=0): f,x,y,s_,z,h,fl=SET[n]; SET[n]=(f,x+dx,y+dy,s_,z,h,fl)
 _move('cliff',550,0); _move('july',330,70)               # open sky and pale river behind the Fool's head
 def draw(S,t):
-    act2.setwood(t); zm=ZOOM(t); S.edge=old(t); S.camera(x=CAM(t),y=CAMY(t),z=DOLLY(t),zoom=zm); S.film=t; S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(t,5.2,6.4)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
-    k=slow(t); far_k=k*(1-ramp(t,5.3,6.9)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
+    s=story(t); act2.setwood(s); zm=ZOOM(t); S.edge=old(t); S.camera(x=CAM(t),y=CAMY(t),z=DOLLY(t),zoom=zm); S.film=s; S.post.update(paper=.30,vig=.26+.10*(slow(t)-ramp(s,5.2,6.4)),sat=1.0,contrast=1.04,gain=(1.025,1.0,.955))
+    k=slow(t); far_k=k*(1-ramp(s,5.3,6.9)); h=lambda n,q,a=0.:dict(flat=SET[n][5]+q*k+.05*far_k,sat=1-.10*k-a*far_k)
     fx=dict(fg_hedge=dict(opacity=1-ramp(t,.02,.5)),far=h('far',.03),castle=h('castle',.20,.12),patmos=h('patmos',.24,.10),cliff=h('cliff',.15),july=h('july',.14),clump_far=dict(sat=1-.2*far_k),clump_b=dict(sat=1-.10*k),clump_a=dict(tint=(1-.12*k,)*3,sat=1-.25*k),bank=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),bank2=dict(sat=1-.22*far_k,tint=(1-.13*far_k,)*3),hedge=dict(sat=1-.35*k,tint=(1-.14*k,)*3),water=dict(tint=(1-.20*far_k,1-.17*far_k,1-.12*far_k)),field=dict(tint=(1-.20*k,1-.21*k,1-.20*k),sat=1-.15*k))
     q=ramp(t,1.2,2.3)                               # the inked planes and the little cities come in while the camera runs with the dog (nobody looks up there then), so that the first picture is the one scene 01 ends on
     if q<1: S.V.update({n:S.V[n+'_soft'] for n in INKED})
     else: S.V.update({n:S.V[n+'_ink'] for n in INKED})
-    if t>act2.CLOSE+.33: fx['patmos']['opacity']=0.      # the great rock would look over the roof in the last wide view
-    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(act2.butterfly(S,t,True),act2.closing(S,t))); order=valley.ORDER
+    if s>act2.CLOSE+.33: fx['patmos']['opacity']=0.      # the great rock would look over the roof in the last wide view
+    acts=dict(far=far,mid=mid_acts,river=river,field=team,stage=stage,front=lambda S,t:(act2.butterfly(S,t-HOLD,True),act2.closing(S,story(t)))); order=valley.ORDER
     def over(S,t,n):
         if 0<q<1: valley.plane(S,{n:S.V[n+'_ink']},n,SET,**{**fx[n],'opacity':q,'shadow':0})
         if n=='far' and q>0: towns(S,q)

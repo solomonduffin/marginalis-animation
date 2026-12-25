@@ -25,7 +25,7 @@ def ktear(S,x,y,r,t,**k):
     if g('ring',1)>0: a=np.linspace(0,2*np.pi*g('ring',1),90); [S.disc(*T.pt(TR.RING*math.sin(u),-TR.RING*math.cos(u)),4,(1,.8,.2)) for u in a]
     P=TR._flap(S,T,0,t,1.,g('haul',0))[0]; S.mesh('assets/cut/page/vellum.png',P[...,:2]*r+np.array([x,y])); return T
 # ---------------------------------------------------------------- what the page does
-def haul(p): return .08+(.03*math.sin(p*9) if p<UP else 0.)          # the loose piece of the page hangs in the draught; nobody pulls at it
+def haul(p): return .03+(.03*math.sin(p*9) if p<UP else 0.)          # the loose piece of the page hangs in the draught; nobody pulls at it
 def shut(p):
     if p<SHUT0: return 0.
     if p<SLIT: return pick(p,[(SHUT0,.22),(SHUT0+.125,.50),(SHUT0+.25,.76),(SHUT0+.375,.93),(SHUT1,1.)])
@@ -45,16 +45,16 @@ def wob(p,q,a):
 stand=K(hx=0,hy=6,lean=2,head=-4,crest=0,fL=(-26,1),fR=(20,4),tL=0,tR=0,hL=(-46,-150),hR=(50,-152),sk=0,fw=.04,ls=1.,c1=12)
 thrown=K(hx=16,hy=26,lean=20,head=-6,crest=28,fL=(-56,-4),fR=(46,8),tL=-14,tR=0,hL=(-58,-292),hR=(112,-186),sk=24,fw=.22,ls=.93,c1=80)
 dive=K(hx=6,hy=62,lean=-26,head=0,crest=24,fL=(-34,2),fR=(56,6),tL=0,tR=20,hL=(-84,-246),hR=(20,-300),eR=1.,sk=22,fw=.2,ls=.78,c1=40)
-curled=K(hx=30,hy=122,lean=-62,head=46,crest=30,fL=(-22,2),fR=(34,4),tL=0,tR=20,hL=(-40,-212),hR=(22,-212),eL=1.,eR=1.,sk=30,fw=.30,ls=.40,c1=30)
-kneel=K(hx=14,hy=76,lean=-14,head=8,crest=10,fL=(-34,2),fR=(48,4),tL=0,tR=20,hL=(-70,-150),hR=(48,-130),sk=14,fw=.2,ls=.70,c1=24)
+curled=K(hx=30,hy=122,lean=-62,head=46,crest=30,fL=(-22,2),fR=(34,4),tL=0,tR=20,hL=(-40,-212),hR=(22,-212),eL=1.,eR=1.,sk=30,fw=.30,ls=.40,c1=30,cl=.44)
+kneel=K(hx=14,hy=76,lean=-14,head=8,crest=10,fL=(-34,2),fR=(48,4),tL=0,tR=20,hL=(-70,-150),hR=(48,-130),sk=14,fw=.2,ls=.70,c1=24,cl=.60)
 see=pose(stand,lean=6,head=12,hL=(-104,-206),hR=(56,-160),crest=8,sk=2,c1=18)
 reachc=pose(kneel,lean=-30,head=16,hy=84,ls=.62,hL=(-112,-22),hR=(40,-120),sk=8)
 cower=pose(stand,hy=26,lean=8,head=-10,ls=.9,fL=(-30,2),fR=(40,4),hL=(-66,-262),hR=(74,-236),sk=8,c1=22,crest=18)
 rise=pose(kneel,lean=10,hL=(-74,-170),hR=(56,-150),head=-4)
-aim=pose(stand,lean=-6,head=2,hy=10,fL=(-40,1),fR=(24,4),hL=(-104,-236),hR=(48,-168),sk=6,c1=20)
+aim=pose(stand,lean=-6,head=2,hy=10,fL=(-40,1),fR=(24,4),hL=(-104,-236),hR=(48,-168),sk=6,fw=.12,c1=9)
 hope=pose(stand,lean=2,head=2,hy=4,hL=(-52,-176),hR=(66,-172),c1=8)
-gasp=pose(stand,lean=14,head=-6,hy=14,hL=(-88,-236),hR=(92,-196),fL=(-44,0),fR=(30,4),sk=10,fw=.12,c1=40,crest=20)
-hands=pose(stand,lean=4,head=4,hy=14,hL=(-27,-338),hR=(35,-342),eL=-1.,eR=1.,c1=24,crest=-12)
+gasp=pose(stand,lean=14,head=-6,hy=14,hL=(-88,-236),hR=(92,-196),fL=(-44,0),fR=(30,4),sk=10,fw=.20,c1=22,crest=20)
+hands=pose(stand,lean=4,head=4,hy=14,hL=(-27,-338),hR=(35,-342),eL=-1.,eR=1.,fw=.17,c1=7,crest=-12)
 fallc=pose(gasp,hR=(98,-214))
 def hinge(S): return S.tex(FD+'h_compass.png')
 def held(S,k,rot):
@@ -64,7 +64,7 @@ def him(S,t,x,y,q,face,sw=None,k=1.,comp=None,hand='R',flip=False,grip='',wind=.
     """he, at once with the right hands. comp: turn of the Compass in his fist"""
     kk=dict(gripL='L' in grip or (comp is not None and hand=='L'),gripR='R' in grip or (comp is not None and hand=='R'),front='LR')
     if comp is not None: g=held(S,k*h/H,comp); kk['hold']=('front',lambda f:g(f,hand)); q=dict(q,**{'g'+hand:comp-60.})
-    return Ac.actor(S,t,x,y,q,h=h*k,face=face,swap=sw,flip=flip,capes=((q.get('c1',10),1.,.86),),wind=wind,wave=wind,dim=(1.02,.98,.98),light=light,lit=.55,shade=.30,hot=(1.15,.80,1.25),cool=(.46,.36,.60),eyes=.1,**kw,**kk)
+    return Ac.actor(S,t,x,y,q,h=h*k,face=face,swap=sw,flip=flip,capes=((q.get('c1',10),1.,q.get('cl',.86)),),wind=wind,wave=wind,dim=(1.02,.98,.98),light=light,lit=.55,shade=.30,hot=(1.15,.80,1.25),cool=(.46,.36,.60),eyes=.1,**kw,**kk)
 SHOCK=('shock',dict(eyes='wide')); CONC=('concentrate',dict(eyes='left',mouth='flat')); JOY=('happy',dict(eyes='left')); WOE=('worry',dict(eyes='left',brows='sad'))
 def face(p): return pick(p,[(0,SHOCK),(UP,CONC),(HOPE,JOY),(GASP,SHOCK),(WORRY,WOE)])
 def mag(t):          # the moments that carry the story: he himself is nearer
@@ -76,10 +76,10 @@ def fool(S,t,p,T):
     if p<DIVE: return go(135,wob(p,thrown,.8),comp=-30,wind=1.)
     if FC0<=p<FC1: m=mag(t); return go(250,wob(p,cower,.25),y=HEADY+(FLOOR-HEADY)*m,k=m,wind=.8)
     if p<UP:
-        j=min(3,i(DIVE)); q=(thrown,dive,mixp(dive,curled,.7),curled)[j]; q=pose(q,hR=(60,-250)) if j==0 else q; x=(135,120,110,110)[j]; go(x,wob(p,q,.35 if j==3 else 0),wind=.6); return x,0
-    if p<PICK: j=i(UP); return go((112,112,112)[min(j,2)],(mixp(curled,kneel,.6),kneel,pose(kneel,head=14))[min(j,2)],wind=.4)          # they are gone. he looks up, he sees the Compass
+        j=min(3,i(DIVE)); q=(thrown,dive,mixp(dive,curled,.7),curled)[j]; q=pose(q,hR=(60,-250)) if j==0 else q; x=(150,170,185,185)[j]; go(x,wob(p,q,.35 if j==3 else 0),wind=.6); return x,0
+    if p<PICK: j=i(UP); return go(185,(mixp(curled,kneel,.6),kneel,pose(kneel,head=14))[min(j,2)],wind=.4)          # they are gone. he looks up, he sees the Compass
     CX=175.
-    if p<STAND: j=i(PICK); return go((106,106,120,150)[min(j,3)],(reachc,reachc,rise,mixp(rise,aim,.7))[min(j,3)],comp=(-96,-96,20,60)[min(j,3)] if j else None,hand='L',wind=.3)
+    if p<STAND: j=i(PICK); return go((185,185,182,176)[min(j,3)],(reachc,reachc,rise,mixp(rise,aim,.7))[min(j,3)],comp=(-96,-96,20,60)[min(j,3)] if j else None,hand='L',wind=.3)
     if p<HOPE:
         a=2*math.pi*prog(p,DRAW0,DRAW1); r=0 if p<DRAW0 or p>=DRAW1 else 24; q=pose(aim,hL=(aim['hL'][0]+math.sin(a)*r,aim['hL'][1]-math.cos(a)*r)); m=mag(t); return go(CX+100*(m-1),q,y=HEADY+(FLOOR-HEADY)*m,k=m,comp=96+14*math.sin(a),hand='L',wind=.3)
     m=mag(t); y=HEADY+(FLOOR-HEADY)*m; X=CX+100*(m-1)
@@ -90,7 +90,7 @@ def fool(S,t,p,T):
 def compass(S,p):
     """on the floor, or falling out of his hand"""
     q=None
-    if DIVE<=p<PICK+.125: q=pick(p,[(DIVE,(20,60,-20)),(1.125,(-30,210,-60)),(1.25,(-64,FLOOR+20,-100)),(1.375,(-76,FLOOR+30,-96))])
+    if DIVE<=p<PICK+.125: q=pick(p,[(DIVE,(60,60,-20)),(1.125,(30,210,-60)),(1.25,(12,FLOOR+20,-100)),(1.375,(4,FLOOR+30,-96))])
     elif DROP<=p<DROP+.45: q=pick(p,[(DROP,(318,60,20)),(DROP+.125,(326,210,60)),(DROP+.25,(300,FLOOR+26,110)),(DROP+.375,(290,FLOOR+32,120))])
     if q: foot_shadow(S,q[0],FLOOR+44,130) if q[1]>FLOOR else None; S.sprite(FD+'h_compass.png',q[0],q[1],scale=.86*H/3130,rot=q[2],anchor=(.5,.5),shadow=.4,edge=.85,glint=.4)
 def foot_shadow(S,x,y,w): S.points([(x,y)],[(w*2.2,w*.44)],(.04,.02,.07,.55))

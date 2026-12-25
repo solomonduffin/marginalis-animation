@@ -1,4 +1,17 @@
-# s02 The good valley: notes. Version 2, round c1r2 (24 December, 15:30, after the second stranger; length kept, 31 s)
+# s02 The good valley: notes. Version 2, round c1r3 (24 December, evening, after the first viewing of the whole film; 32 s)
+**32.0 s (768 frames).** The two repairs the director asked for at 15:10, nothing else. Video out/scenes/s02.mp4, 24 December, 20:00. First frame the same as before pixel for pixel, last frame the same but for the paper grain (out/handover/s02_first.png, s02_last.png exported anew). The 31 s cut before this: out/versions/s02_c1r3/. "Second by second" and "Sound events" below are up to date; times in the sections "round c1r2" and "round c1" are those of the 31 s cut (from 4.0 on: film = that time + 1).
+- **The poet's book** was read as a brown box on his head. Now it is his own red book, open, seen from outside: two covers, ribbed spine, the cream block of the leaves above and at both sides, both his hands with the fingers round the covers (bake_c3.py: openbook.png, armBR.png, armBL.png, group 'openbook' in cast6/poet/rig.json; the old group 'hideface' is still there). It stands before his face from its first pose.
+- **One after the other:** the man in red looks up already at 22.125 and is back at his spade at 22.75; the book goes up at 23.25.
+- **The woman painter** has 1 s more: the butterfly sits on her easel, the dog stops below, the camera is near and still (4.0 to 5.0), she makes two strokes. She is alone with her landscape, the boat behind her.
+- **Clocks:** act2.py is in STORY time. scene.story(t): up to 4.0 the same as film time, stands from 4.0 to 5.0, then film - 1. The dog and the butterfly run on film - 1 from the beginning. The camera curves in scene.py are in film time (F_ adds the second). So every picture from 5.2 s of the 31 s cut on is unchanged, one second later, except the look and the book.
+- The great far castles come in while the camera runs (1.2 to 2.3 s). One swan stays behind the boat. zonec.fd got `lit` (no effect without tint).
+- Order of the bakes: bake_c1.py, bake_c2.py, bake_c3.py.
+MOVED: everything from 4.5 on is 1.0 s later (butterfly on the page 4.5 -> 5.5, and so on to the end), except:
+MOVED: 21.5 -> 22.125, the man in red turns his head (back: 22.25 -> 22.75)
+MOVED: 22.375 -> 23.25, the poet's book goes up
+NEW: 3.75 the dog stops and the butterfly settles on the easel; 4.0 and 4.625 brush strokes; 4.875 they are off again
+
+# Round c1r2 (24 December, 15:30, after the second stranger; 31 s)
 **31.0 s (744 frames).** The director has closed the times: length and events are as in round c1, except the few lines under MOVED. First and last frame are the same pictures. Before this round: out/versions/s02_c1r2/ (and s02_c1r1/). The section "round c1" below still holds where nothing else is said here.
 
 **New file:** bake_c2.py (bfly_red.png; cast6/builder1; cast6/poet/armUp2.png). It must run after bake_c1.py, because bake_c1.py makes cast6/poet anew.
@@ -39,21 +52,22 @@ MOVED: 8.25 -> 8.125, the lad's foot goes up on the dog's back (grunt); the dog 
 - Knee and both soles on the ground. The white rims of the first picture melt away over a second instead of snapping off; the soft dark blot at the lower left is gone after half a second.
 - Gone, to pay for it: the dog's stop and crouch before the sheep, the painter's step back, half of the skip.
 
-## Second by second
-- 0.0 the wide valley of scene 01. 0.125 the butterfly, 0.625 the dog after it; the camera sinks and runs with it. Plough, horse, sower. 3.0 it runs in among the sheep, they hop apart. The painter at her easel, the boat with the musicians. The camera comes near to the poet (still from 5.2).
-- 4.5 the butterfly sits down on the loose page in the poet's hand. 4.75 the dog stops before it, 5.25 crouches, 5.5 has the page, 5.75 pulls, the butterfly flies up, 6.0 the page is his; he stands with it. 6.125 the poet's face: oh! 6.5 arm out, still, until he is out of the picture.
-- 7.25 the dog bolts. 8.0 between the carrier's legs, 8.25 the lad on one leg, 8.95 the dog is out at the right.
-- 9.0 the beam against the cap, held three poses, 9.375 the cap flies, 10.0 it sits on the pig, 10.125 a hand to the bald head, 10.5 he sees the pig, held; the camera leaves from 10.75.
-- 11.75 the camera stands: an empty path, a snail on it, the dark wood at the right edge. 12.625 the Fool's hand comes in.
-- 12.625 to 14.375 he skips in alone, looking back at the Marotte. 14.375 to 15.375 he stands and tells her something, she laughs. 15.375 hops on, eyes still on her. `delight`
-- 15.625 his toe against the shell, two poses; 15.875 over; 16.125 flat, lies there 0.75 s; the snail lies on its back. 16.875 hands and knees; 17.0 on one knee, turned to what he fell over. `shock`
-- 17.25 he smiles and bends down, 17.5 his hand is on the snail, 17.75 turns it, 17.875 it stands, 18.0 its eyes come out and look up at him; held to 18.75. `happy`
-- 18.75 he looks up: people! `delight`, brows up, to 23.5. 18.875 to 19.5 the camera goes to them, he only looks. 19.5 gets up, stands and looks to 20.125, knees, 20.375 one leap, 20.875 lands, 21.0 THERE HE STANDS, arm out to them, held 1.9 s. 21.5 the man in red turns his head to him, 22.25 back to his spade. 22.375 the poet's book goes up. Nobody else moves. 22.875 to 23.375 the camera goes in; he still beams, only the arm sinks.
-- 23.5 his face falls. `sad`. Dead still 23.875 to 25.375. 25.375 to 26.0 one slow turn of the head to the Marotte; her face is sad too; held to 26.875.
-- 26.875 he hangs his head, she sinks, 27.0 to 27.25 he turns his back. 27.25 the camera goes back, 27.375 he goes, bowed, slow steps, the stick behind him, past the snail, which looks after him. 29.4 to 30.2 in behind the first trunk. 29.8 the trees cross the picture, 30.8 the old trunk fills it.
+## Second by second (film time, 32 s)
+- 0.0 the wide valley, plough team, sower. 0.125 the butterfly, 0.625 the dog after it; the camera sinks and runs with it. 1.5 to 4 the boat with the musicians on the open river. 2.9 it runs in among the sheep, 3.0 they hop apart.
+- **3.75 the butterfly sits down on the top of the painter's easel, the dog stops below and looks up. The camera is near her and still from 4.0 to 5.0: she, her landscape, two strokes of her brush (4.0, 4.625).** 4.875 the butterfly flies on, the dog after it, the camera with them.
+- 5.5 it sits down on the loose page in the poet's hand. 5.75 the dog stops before it, 6.25 crouches, 6.5 has the page, 6.75 pulls, the butterfly flies away, 7.0 the page is his. 7.125 the poet's face: oh! 7.5 arm out, still, until he is out of the picture.
+- 8.25 the dog bolts. 9.0 to 9.375 under the lad with the plank, 9.125 the lad's foot on its back; 10.0 it is out at the right.
+- 10.0 the beam against the cap, 10.375 the cap flies, 11.0 it sits on the pig, 11.125 a hand to the bald head, 11.5 he sees the pig, held; the camera leaves from 11.75.
+- 12.75 the camera stands: an empty path, the dark wood at the right edge. 13.625 the Fool's hand comes in, he skips in alone, face to face with the Marotte; from 14.3 the snail creeps out of the grass. 15.375 to 16.375 he stands and tells her something, she laughs. 16.375 hops on, eyes still on her. `delight`
+- 16.625 his toe against the shell; 16.875 over; 17.125 flat, the snail on its back. 17.875 hands and knees; 18.0 on one knee. `shock`
+- 18.25 he smiles and bends down, 18.5 his hand is on the snail, 18.625 turns it, 18.875 it stands, 19.0 its eyes come out and look up at him. `happy`
+- 19.625 he looks up, arm out: people! `delight`, brows up, to 24.5. 20.0 to 20.5 the camera goes to them. 20.5 gets up, looks, 21.125 knees, 21.375 one leap, 21.875 lands, 22.0 THERE HE STANDS, held 1.9 s.
+- **22.125 the man in red turns his head to him, 22.75 back to his spade. Half a second later, 23.25, the poet's open book goes up before his face; from the first pose it is an open book.** 23.875 to 24.375 the camera goes in; he still beams, only the arm sinks.
+- 24.5 his face falls. `sad`. Dead still 24.875 to 26.375. 26.375 to 27.0 one slow turn of the head to the Marotte; held to 27.875.
+- 27.875 he hangs his head, 28.0 to 28.25 he turns his back. 28.25 the camera goes back, 28.375 he goes, bowed, slow steps. 30.4 to 31.2 in behind the first trunk. 30.8 the trees cross the picture, 31.8 the old trunk fills it.
 
-## Sound events (film time, round c1r2, 31 s)
-0.0 plough and harness | 0.125 flutter | 0.625 dog running (steady to 4.75) | 3.0 to 4.5 sheep scatter | 4.5 the butterfly settles | 4.75 dog stops | 5.5 snap on paper | 5.75 paws land, paper stretched, a small growl to 6.0 | 6.0 the page comes free | 6.125 a small "oh" | 6.5 to 7.25 quiet (the empty hand) | 7.25 the dog bolts, paws fast to 8.0, again 8.375 to 9.0 | 8.0 dog under the lad, against his legs (to 8.375) | 8.125 grunt, the lad teeters | 9.0 beam on cap | 9.375 cap flies | 10.0 cap on pig | 10.375 pat on the bald head | 10.5 to 11.0 near silence | 11.75 to 12.625 STILLNESS, wind; the bells of his cap from far off may begin at about 12.25 | 12.625 bells nearer; hops land at 13.125, 13.75, 14.375 (bells with each) | 14.625 to 15.375 he chatters, 14.75 she laughs, dry and small | 15.375 a hop | 15.625 toe on shell | 15.875 whoop | 16.125 thud | 16.25 to 16.875 silence | 16.875 hands and knees | 17.0 stick on the ground | 17.5 hand on the shell | 17.625 shell scrapes round | 17.875 the snail set down, soft | 18.0 tiny (its eyes come out) | 18.625 small bright bell ("people!") | 19.25 the spade of the man in red, one or two strokes to 20.4 | 19.5 gets up, stick on ground | 20.125 breath in | 20.375 leap, bells | 20.875 landing | 21.0 one proud jingle, then NOTHING | 21.5 cloth: the man in red turns his head; 22.25 back | 22.375 the book goes up | 22.5 to 23.5 silence | 23.0 a last soft bell as the arm sinks | 23.875 to 25.375 only wind | 25.875 very small bell of the Marotte | 27.0 cloth, he turns round | 27.25 a low breath from the wood | 27.375 slow steps on grass, one about every 0.8 s, the stick dragging | 27.5 on, far away the spade | 29.4 to 30.2 he is behind the tree: a rustle | 29.9 to 31.0 dark whoosh of the trees
+## Sound events (film time, 32 s)
+0.0 plough and harness | 0.125 flutter | 0.625 dog running (steady to 3.75) | 3.0 to 4.5 sheep scatter | 3.75 dog stops, paws in grass; the butterfly settles on the easel | 4.0 and 4.625 a brush stroke, soft, long (0.4 s each); else quiet | 4.875 flutter, the dog runs again (to 5.75) | 5.5 the butterfly settles on paper | 5.75 dog stops | 6.5 snap on paper | 6.75 paws land, paper stretched, a small growl to 7.0 | 7.0 the page comes free | 7.125 a small "oh" | 7.5 to 8.25 quiet (the empty hand) | 8.25 the dog bolts, paws fast to 9.0, again 9.375 to 10.0 | 9.0 dog under the lad, against his legs (to 9.375) | 9.125 grunt, the lad teeters | 10.0 beam on cap | 10.375 cap flies | 11.0 cap on pig | 11.375 pat on the bald head | 11.5 to 12.0 near silence | 12.75 to 13.625 STILLNESS, wind; the bells of his cap from far off may begin at about 13.25 | 13.625 bells nearer; hops land at 14.125, 14.75, 15.375 (bells with each) | 15.625 to 16.375 he chatters, 15.75 she laughs, dry and small | 16.375 a hop | 16.625 toe on shell | 16.875 whoop | 17.125 thud | 17.25 to 17.875 silence | 17.875 hands and knees | 18.0 stick on the ground | 18.5 hand on the shell | 18.625 shell scrapes round | 18.875 the snail set down, soft | 19.0 tiny (its eyes come out) | 19.625 small bright bell ("people!") | 20.25 the spade of the man in red, one or two strokes to 21.4 | 20.5 gets up, stick on ground | 21.125 breath in | 21.375 leap, bells | 21.875 landing | 22.0 one proud jingle, then NOTHING | 22.125 cloth: the man in red turns his head; 22.75 back | 23.25 the book goes up: leather and leaves, dry | 23.4 to 24.0 silence | 24.0 a last soft bell as the arm sinks | 24.875 to 26.375 only wind | 26.875 very small bell of the Marotte | 28.0 cloth, he turns round | 28.25 a low breath from the wood | 28.375 slow steps on grass, one about every 0.8 s, the stick dragging | 28.5 on, far away the spade | 30.4 to 31.2 he is behind the tree: a rustle | 30.9 to 32.0 dark whoosh of the trees
 
 ## Decisions in version 2
 - He looks back at the Marotte while he skips: that is why he falls, and why we can look at his face.
@@ -67,8 +81,8 @@ MOVED: 8.25 -> 8.125, the lad's foot goes up on the dog's back (grunt); the dog 
 - His turn from the close view to his back is one pose, while the camera is going back.
 - In his slow turn of the head two poses are narrow (a paper head turning): seen alone they look squeezed.
 - The poet's painted face looks down past his empty hand rather than straight at it. That he is a poet is not said; he is a man who reads.
-- The lad with the plank is not seen again after 11.3 s.
-- The camera goes quickly from the poet to the builders (8.1 to 9.7) and from the pig to the path (11.9 to 12.9).
+- The lad with the plank is not seen again after 12.3 s.
+- The camera goes quickly from the poet to the builders (8.3 to 9.1) and from the pig to the path (11.9 to 12.75).
 - When he enters, the corner post of the house is behind him for the first second.
 
 ---

@@ -35,3 +35,12 @@ Longest length 53 s.
 - He answers the first or second one with a small gesture (his hand, a nod): then everybody knows it is a farewell.
 - The angel: he takes her hand, seen, nothing in front of it; the rabbit's paw is somewhere else at that moment. She does not change sides across the cut.
 - The rope: hands on it, seen, at least of three of the small ones; it has an end.
+
+**Director, 19:47, for the last repair. This scene is the reward of the whole film. In this order; longest length 56 s:**
+1. **They go home, they are not swallowed (0 to 12 s).** Nothing is sucked in any more: no leaves flying into the hole, no flash when somebody enters, the rabbit at the edge is curious, not horrified. Each great one does the same three things, slowly, one after the other: STOPS before the hole, LOOKS AT HIM (0.75 s, its eyes or its face towards him, he looks back), then goes in by itself, away from us, getting smaller. The hell mouth: if the jaws cannot close, it lowers its head to him like a dog, its fire goes down to a glow, and only then it goes in. The many-faced one keeps its arms (no arms vanishing): it bows its heads, he bows his. The hand: open, flat, still, no shadow on his face; it goes in fingers last. The winged eye: looks at him 0.75 s, then the lid. If there is too little time: the hand goes out, not the looks.
+2. **The seam is closed (29 to 32 s).** The angel is whole in the frame (never cut off by an edge). Last stitch, the violet light goes out, the child puts the daisy into the seam, seen; THEN ONE SECOND in which nothing moves and everybody looks at the seam.
+3. **Somebody looks at him.** The poet lifts his eyes from the flower TO HIM, holds the daisy out, larger, away from the seam's daisy; the Fool takes it. Both faces in the picture. The builder stands still meanwhile.
+4. **The thread.** He looks at the hole, looks down at his own sleeve: the red seam there is seen (from the first picture of the scene on, a little open); the Marotte takes its end in her teeth and pulls; he understands. The cord comes from the sleeve, not from the collar.
+5. **No one vanishes at a cut** (19.4 and 22.4 s): the angel and the small ones are seen at the edge of the next picture, the child too.
+6. The rope runs through the hands of the angel, the devil and the monk; they lean back with every pull. His shadow is soft, close to him, without a hard line.
+Everything not named here works: leave it. First and last frame as they are.

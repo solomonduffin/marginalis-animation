@@ -1,3 +1,54 @@
+# s19 The book closes, Version 2, round 2 of repairs (16.0 s, 24 December, 20:30)
+
+What the scene must say: the last hole is shut, by a snail that sits down on it; it is only a book. But look at its margins; and the snail got out. The Fool is content, one face: calm. DIRECTOR.md, last section (19:42), was the brief for this round.
+
+## What happens when (seconds of the scene; names are those of `margin.py`, `pull19.py`, `scene.py`)
+| s | camera | what |
+|---|---|---|
+| 0-0.17 | the whole page = last frame of s18 | |
+| 0.17-1.2 | ONE way in to the foot of the page (`FOOT`) | the Fool lets the brush sink into his lap (0.125 to 0.75) and from then on only watches; at the end of the seam the last light, small and round as in s18 (`PR`, never larger), now with rays |
+| 1.2-4.875 | stands still | 1.0 (`GO`) the snail sets off; 1.75 (`LOOK`) stops before the light and looks at it; 2.25 (`ONTO`) crawls on; 2.625 (`LIFT`) lifts its front, the light lies free under it; 3.0 (`PRESS`) lowers its foot on it; 3.125 to 3.625 the light gets smaller under the foot, step by step; 3.75 (`DARK`) out. 3.5 to 4.125 eyes shut, content |
+| | | 4.125 to 4.375 it turns round (three poses), 4.5 (`TURN`) looks to the left: the seam is shut, a red stitch where the light was; 4.75 (`CRAWL`) it goes |
+| 4.875-5.5 | a little down with the snail (`EDGE`), same size | 5.1 its head is over the edge: paper becomes flesh; 5.875 (`REST`) it stands level on the wood, golden, wet, with a shadow that lies on the table; 6.0 it looks at us |
+| 6.25-10 | the ONE movement back (`BACK`), quickest at 6.9, then slower and slower; from 7.5 (`TN`) new 3D frames | 6.5 (`W0`) the snail goes on, to the left round the corner of the book, always in the picture; 9.25 it turns to the right; 10.0 (`W1`) it stands where the modelled snail stands, same size, same direction; 10.0 to 10.17 the modelled one takes over |
+| | | 7.7 the first leaf rises; 8.3-9.0 ape and green beast lie open; 8.95 three leaves together; 9.6-10.9 the school of apes, the candle finds it |
+| 10.04-16 | the time of round 1, unchanged | board lifts, 11.5 thud, the snail ducks; 12.83 it is up again; 13.04 its nose at the book, 13.25-13.67 eyes shut; 14.08 it draws breath; 14.58 it blows; 15.0-15.2 the candle is out; 15.29 the snail lies down; 15.5-15.9 black |
+
+## Sound (seconds of the scene). NEW until 10.04, unchanged after it
+- 0.125 to 0.75 cloth: he lowers the brush
+- 1.0 to 1.75 the snail: two slow wet slides (1.0, 1.375); 2.25 to 2.625 a third; 2.625 a small wet sound, it lifts its front
+- 0 to 3.125 the last light: the thin high tone of the TEAR, nearer with the camera until 1.2; 3.0 the foot comes down on it (soft, wet); 3.125 to 3.75 it gets thinner in five steps and is gone at 3.75. No hiss, no fuse
+- 3.75 to 4.125 silence
+- 4.125 to 4.5 the snail turns (small, wet)
+- 4.75, 5.25 slides, down the page; 5.1 its head is over the edge, the sound becomes real: wood; 5.875 it stands
+- 5.875 to 6.25 rest. 6.3 the room opens: table, candle
+- 6.5 to 10.0 it creeps on, half a second a slide, further and further away; 9.25 it turns
+- 7.7 to 8.5 a leaf turns, slow; 8.95 to 9.8 three leaves together, a rush
+- 10.04 to 11.5 the board lifts and closes, creaking, leaves settling
+- 11.5 thud, a small second knock at 11.71, air, dust
+- 11.92 and 12.29 the clasps click
+- 12.17 one horn of the snail, 12.25 the other; 12.38 to 12.67 a small step; 12.83 it is up
+- 13.04 its nose at the book, 13.25 to 13.67 eyes shut: the quietest and tenderest moment
+- 14.08 it draws breath, holds it 14.3 to 14.5; 14.58 it blows (until 15.0); 15.08 the candle goes out; ember and smoke until 15.9
+- 15.7 one small bell, in the dark; it rings on into the black after the film
+
+## Round 2: what was changed and why
+1. **The light goes out, seen.** It keeps the size and place it has at the end of s18 (it no longer grows into a slit). The snail stops, lifts itself, lowers its foot; the light shrinks downwards under the foot (`hole`, `pin`, `rays`, `lk`), a little of it shines through its flesh (`glow`). The shell never comes over the place. The painted scar beside the seam is gone: what one sees afterwards is the last red stitch of s18's own page.
+2. **One snail.** The painted snail walks round on the table (`WAYB`, `walk`) in every frame until it stands exactly on the place of the modelled one; it grows and takes its pose on the way (`_snail`, `e`), then 4 frames of cross-fade. Its shadow lies on the table (`GR` in the shader `CROSS`).
+3. **One pull-back.** `pull19.py` holds one curve for the whole movement; 3D frames 7.5 to 16 are new (`out/frames3d/s19_p`, number = 1000 + film frame; `pull3d.py` makes what is missing, 5 turns of 2 minutes). From 10.04 on the camera and all events are the old ones.
+4. No painting, no farewell: he sits and watches.
+5. The wet trail is gone everywhere (it read as dirt on the page and as torn film on the table). The wood under the snail is a 3D still four times finer (`assets/plates/s19/wood_close.npz`, mode `s19wood` in book3d19.py). The small solid in the initial stays, dimmer, and does not vanish.
+
+## The page of s18
+Its code is kept in `out/versions/s19_s18page4`. **When scene 18 has a new last final**, from the project folder: `scenes/s19/keep18.py`, then `render.py s19 --final`, then `scenes/s19/join.py` (prints the difference at the cut, writes `out/handover/s19_first.png`, `s19_last.png`). No 3D frame has to be made. `t<=0` in margin.py is what s18 shows on its last frames and was not changed.
+
+## Known
+KNOWN_HERE
+- To go back: `out/versions/s19_c1r2` (code and video of 15:52).
+
+---
+(Below: the notes of round 1, then of version 1. Their times are old.)
+
 # s19 The book closes, Version 2, round 1 of repairs (16.0 s, 24 December)
 
 What the scene must say: the last hole is shut by a snail; it is only a book. But look at its margins; and the snail got out. The Fool is content, one face: calm.
@@ -7,22 +58,22 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 |---|---|---|
 | 0-0.08 | the whole page = last frame of s18 | the Fool paints the shell of the snail |
 | 0.08-1.15 | ONE way in to the foot of the page (`FOOT`) | 0.125 the brush lies on the shell; 0.875 (`GO`) the snail sets off; the small light at the end of the seam is seen to be a HOLE, torn like the great tear (`Margin.hole`: radius 24 -> 57 page units) |
-| 1.15-4.0 | stands still: child, Fool, snail, hole | 1.0-1.5 the Fool lays the brush in his lap; 1.75-2.1 (`LOOK`) the snail stops before the hole and bends down to it; 2.5 (`SIT`) it sits on it; 2.625, 2.75, 2.875 the light gets less, 3.0 (`DARK`) out; eyes shut, content, until 3.375 (`OFF`) |
+| 1.15-4.0 | stands still: child, Fool, snail, hole | 1.0-1.5 the Fool lays the brush in his lap; 1.75-2.1 (`LOOK`) the snail stops before the hole and bends down to it; 2.5 (`SIT`) it sits on it; its shell and foot cover the light completely by 2.5; the steps 2.625 to 3.0 (`DARK`) are hardly seen; eyes shut, content, until 3.375 (`OFF`) |
 | | | 3.5 it turns round, 3.625 (`TURN`) looks back at the Fool; 3.75-4.25 he lifts the brush: good-bye |
 | 4.0-5.125 | a little down with the snail (`EDGE`) | 4.125 (`CRAWL`) it crawls down the page (where it sat the seam is shut: a welt with a hair line), 4.6 its head is over the edge: paper becomes flesh; 5.25 (`REST`) it stands whole, golden and wet, on the table, 5.375 it looks at us |
-| 5.875-10 | the ONE movement back (`BACK`); 3D frames from 7.0 (`TN`) | 6.125 (`ON`) the snail goes on, to the left, along the lower edge of the picture, and leaves a shining trail; it is out of the picture at about 8.4 |
-| | | 7.54 the first leaf rises; 8.2-8.9 the green beast, the ape and the bishop lie open, nearly still; then two quick leaves; 9.8-10.0 the school of apes, the candle finds it (`pool`) |
+| 5.875-10 | the ONE movement back (`BACK`); 3D frames from 7.0 (`TN`) | 6.125 (`ON`) the snail goes on, to the left, along the lower edge of the picture, and leaves a shining trail; the last of its shell leaves the picture at about 8.75 |
+| | | 7.54 the first leaf rises; 8.2-8.9 the green beast, the ape and the bishop lie open, nearly still; then two quick leaves; 9.6-10.3 the school of apes, the candle finds it (`pool`) |
 | 10.04-16 | the 3D frames of version 1 in a new time (`_nv`) | 11.5 thud, the snail ducks; 12.83 it is up again; 13.04 its nose at the book, 13.25-13.67 eyes shut; 14.08 it draws breath and holds it; 14.58 it blows (one sees the breath), the flame lies down; 15.0-15.2 out; 15.29 the snail lies down, still seen; 15.5-15.9 black |
 
 ## Sound (seconds of the scene). ALL TIMES ARE NEW
 - 0.125 a wet dab of the brush, it stays on the shell
 - 0.875 to 1.75 the snail: two slow wet slides (0.875, 1.375); 2.125 to 2.5 a third
-- 0 to 2.5 the last light: the thin high tone of the TEAR, nearer with the camera until 1.15; 2.25 muffled by the snail; 2.625, 2.75, 2.875 less, 3.0 silence. No hiss
+- 0 to 2.5 the last light: the thin high tone of the TEAR, nearer with the camera until 1.15; 2.25 muffled by the snail; 2.5 covered, gone to the eye; fade to silence by 3.0. No hiss
 - 1.0 to 1.5 cloth: he lowers his arm; 3.0 to 3.4 silence
 - 3.5 the snail turns (small, wet); 3.75 to 4.25 he lifts the brush (cloth, tassels)
 - 4.125, 4.625, 5.125 slides, down the page; 4.6 its head is over the edge, the sound becomes real: wood; 5.25 it stands
 - 5.4 to 5.875 rest. 5.9 the room opens: table, candle
-- 6.125 to 8.4 it creeps on, half a second a slide, to the lower left and away
+- 6.125 to 8.75 it creeps on, half a second a slide, to the lower left and away
 - 7.54, 8.21 (slow, the leaf only lifts its corner; it flies at 8.9), 9.12, 9.38 a leaf turns
 - 10.04 to 11.5 the board lifts and closes, creaking, leaves settling
 - 11.5 thud, a small second knock at 11.71, air, dust
@@ -41,12 +92,12 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 
    (keep the code; render; print the difference at the cut and write `out/handover/s19_first.png`, `s19_last.png`). No 3D frame has to be made. If the kept page cannot be loaded the render stops and says so (before, it silently took an old picture).
 2. **The last light** is the tear itself, small: 36 drawings (8 a second) made with `kit/tear.py` by `pinbake.py` -> `assets/cut/s19/pin00..35.png` (`pinf..`: the flames alone, for the glow after the candlelight). `Margin.pin()` and `glow()` draw it. Gold rays, yellow spark and smoke are gone (`puff.py`, `ray*.png` are not used any more).
-3. **One movement back**: `view(t)` in scene.py. The old way out at 0-1.0 s is gone. From 5.125 s the scale falls with a speed that joins the speed of the 3D camera at 6.625, so there is no stop between page and table.
+3. **One movement back**: `view(t)` in scene.py. The old way out at 0-1.0 s is gone. From 5.875 s the scale falls with a speed that joins the speed of the 3D camera at 7.0, so there is no stop between page and table.
 
 ## Acting
-- The Fool: `calm`, one blink at 2.25, one at 4.875; three gestures: paints / brush in his lap / brush lifted (`PAINT`, kit/acting.py beats). Nobody else acts while he does.
+- The Fool: `calm`, one blink at 2.25, one at 4.875; three gestures: paints / brush in his lap / brush lifted (`PAINT`, kit/acting.py beats). While he lowers the brush the snail is already crawling; the farewell he has for himself.
 - Snail: calm; bends down to the light; eyes shut while it sits; looks back at him; looks at us on the table. Marotte happy, child smiles, hare stands.
-- `t<=0` in margin.py is what s18 shows on its last frames: meant to be unchanged. The cut measures 3.06 of 255 now, 3.05 before (join.py).
+- `t<=0` in margin.py is what s18 shows on its last frames: meant to be unchanged. See Known for the measured cut.
 
 ## Round 1: what was changed and why
 - The light is large enough to be seen as a hole with torn lips; nothing swells when the snail sits down (`glow`). The solid in the initial above stops and goes out by 1.0 s.
@@ -56,11 +107,11 @@ What the scene must say: the last hole is shut by a snail; it is only a book. Bu
 - The breath is drawn (`breath`), the inhale and the blowing are held; after the candle the snail stays visible until it has lain down.
 
 ## Known
-- The cut from s18, measured with join.py against the s18 final of 14:53 (it already shows the violet light): mean difference 3.05 of 255; two neighbouring poses inside s18 differ by 2.3. Only the figures that change their pose differ, and the light. The kept code is still that of 13:41; the page is the same.
+- The cut from s18, measured with join.py against the s18 final of 16:07: mean difference 3.57 of 255; two neighbouring poses inside s18 differ by 2.17. Looked at side by side: the same page, the figures are in another pose. The kept code of s18 is still that of 13:41.
 - 6.0 to 7.0 the beam knocks the cap off the man in red in the painted valley (scene 2's own gag, it was there in version 1 too). It happens during the movement back.
 - In the page of s18 there is a gap of about 20 units between the end of the red thread and the green vine (page 470 to 490, 1010); one sees it in our close view.
 - The leaves turn and the board closes by themselves: no hand, no wind.
-- The painted snail (7.0 to 8.4) and the 3D snail (from 9.2) are two pictures; the second is about a third larger. Between them the picture has no snail for 0.8 s, only its trail.
+- The painted snail (7.0 to 8.75) and the 3D snail (from 9.4) are two pictures; the second is about a third larger. Between them the picture has no snail for about 0.6 s.
 - The clasps click at the dark right edge while the snail comes up at the left.
 - `assets/plates/s19/page_s18.png` (the texture under the 3D page, only seen if the live page is off) is still the old page.
 - To go back: `out/versions/s19_c1r1`.

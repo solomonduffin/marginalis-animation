@@ -432,3 +432,24 @@
 {"at": "15:47:14", "label": "s15 ink", "wait": 0.0, "run": 85.1}
 {"at": "15:47:39", "label": "acting s18", "wait": 13.4, "run": 24.9}
 {"at": "15:47:49", "label": "acting s15", "wait": 0.0, "run": 62.5}
+{"at": "16:08:56", "label": "acting s16", "wait": 0.0, "run": 52.1}
+{"at": "19:33:01", "label": "acting s12", "wait": 0.0, "run": 58.4}
+{"at": "19:33:04", "label": "acting s04", "wait": 51.5, "run": 3.2}
+{"at": "19:33:10", "label": "acting s17", "wait": 45.8, "run": 5.4}
+{"at": "19:33:17", "label": "acting s14", "wait": 40.2, "run": 6.9}
+{"at": "19:33:23", "label": "acting s07", "wait": 40.8, "run": 6.8}
+{"at": "19:33:32", "label": "s15 ink", "wait": 0.0, "run": 97.2}
+{"at": "19:35:47", "label": "s15 ink", "wait": 0.0, "run": 95.3}
+{"at": "19:36:34", "label": "s15 ink", "wait": 0.0, "run": 43.0}
+{"at": "19:36:39", "label": "acting s09", "wait": 0.0, "run": 60.7}
+{"at": "19:45:15", "label": "acting s19", "wait": 0.0, "run": 26.2}
+{"at": "19:45:31", "label": "acting s18", "wait": 0.0, "run": 21.3}
+{"at": "19:46:22", "label": "acting s10", "wait": 0.0, "run": 17.7}
+{"at": "19:46:40", "label": "acting s21", "wait": 0.0, "run": 38.5}
+{"at": "19:51:20", "label": "acting s25", "wait": 0.0, "run": 32.9}
+{"at": "19:54:39", "label": "s21 look", "wait": 0.0, "run": 8.9}
+{"at": "19:58:35", "label": "acting s14", "wait": 0.0, "run": 4.7}
+{"at": "20:01:18", "label": "acting s15", "wait": 0.0, "run": 38.5}
+{"at": "20:01:54", "label": "s19 pull cpu", "wait": 0.0, "run": 2.1}
+{"at": "20:03:18", "label": "s19 pull cpu", "wait": 0.0, "run": 76.8}
+{"at": "20:03:50", "label": "acting s02", "wait": 0.0, "run": 6.8}

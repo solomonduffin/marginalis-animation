@@ -127,4 +127,10 @@ def snow2():
     for cx,cy,rx,ry in((520,1735,92,46),(600,2110,108,54),(1035,2520,100,50),(2247,1905,78,54),(2480,1920,76,50),(3450,2010,62,32)):      # a soft cap on every stump: round, lit from above, blue below; the rim of the wood stays
         y0_,y1_,x0_,x1_=[int(v_) for v_ in (cy-Y0-2*ry,cy-Y0+2.2*ry,max(0,cx-X0-2*rx),cx-X0+2*rx)]; W1=(slice(y0_,y1_),slice(x0_,x1_)); X_,Y_=Xx[W1],Yy[W1]; nn=fbm(rs,*X_.shape,rx*.22,3,1.5); bl=fbm(rs,*X_.shape,rx*.05,2,3.); r=np.hypot((X_-cx)/rx,(Y_-(cy-ry*.12))/(ry*.94))+.055*nn; v=np.clip((Y_-(cy-ry))/(2*ry),0,1); q_=np.clip(.80-.24*v+.085*nn+.05*bl+.05*hp[W1],.3,.96); side=(np.hypot((X_-cx)/(rx*1.10),(Y_-(cy+ry*.10))/(ry*1.18))<1)&(Y_>cy-ry*.2); o[W1]=np.where(r<.93,q_,np.where(side,o[W1]*.42,o[W1])); shd[W1]=np.where(r<.93,1.0-.34*v**1.7+.05*bl-.20*np.clip((r-.72)/.22,0,1)*(v>.45),shd[W1]); st[W1]=np.where(r<.93,1.,st[W1])
     out('bg',o,shd,st*(land>.5)+(far>.5)*(o>.02)*1.*(land<.5))
-if __name__=='__main__': globals()[sys.argv[1]+'2']()
+def trim2():
+    """a scrap of the pale sky hung on the end of the billhook's handle and showed when the arm came down"""
+    from PIL import Image; import cv2
+    p='assets/cut/s24/red2_rig/hook.png'; a=np.array(Image.open(p).convert('RGBA')); m=np.zeros(a.shape[:2],np.float32); cv2.fillPoly(m,[np.array([(189,205),(183,219),(174,222),(166,222),(170,259),(239,259),(239,205)],np.int32)],1.); a[...,3]=(a[...,3]*(1-cv2.GaussianBlur(m,(0,0),.8))).astype(np.uint8); Image.fromarray(a).save(p)
+if __name__=='__main__':
+    globals()[sys.argv[1]+'2']()
+    if sys.argv[1]=='men': trim2()

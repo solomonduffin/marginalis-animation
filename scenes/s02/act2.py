@@ -1,11 +1,12 @@
-"""Scene 02, version 2: everything that happens, in FILM time (24 December, after the first critique; docs/ACTING.md).
+"""Scene 02, version 2: everything that happens, in STORY time (24 December, after the first critique; docs/ACTING.md).
+The film stands still at the woman painter for one second (scene.py: REST0, HOLD): up to 4.0 story and film time are the same, from film time 5.0 on it is film = story + 1. The dog and the butterfly run on the later clock (film - 1) from the beginning.
 dog.py and zonec.py keep the older story in their own clock, because scene 18 plays parts of it (zonec.house, zonec.builders, scene.flock, scene.painter, scene.river_acts). This file takes their drawings and gives them new times.
 One thing at a time: field, sheep, painter, the page, the plank, the empty path, HE, the snail, the trick, his face, the way out."""
 from kit import *; from kit.acting import beats; import math, numpy as np, valley, zonec as Z, dog as dg
 sin=math.sin; fd=Z.fd; ground=Z.ground; SH=Z.SH; C=Z.C; P2=Z.P2; ZF=Z.ZF; LOOK=(-1,1)
-DUR=31.
-# ---- the times ---- (31 s is the longest length the director allows: the time belongs to the poet's empty hand, the snail, the trick, the hurt face and the way out; all between them is brisk)
-IN=.625; SHEEP=2.9; SCARE=3.                              # the dog bursts out / runs in among the sheep, they hop apart; it does not stop
+DUR=31.                                                  # story time; the scene is 32 s long
+# ---- the times ---- (the time belongs to the poet's empty hand, the snail, the trick, the hurt face and the way out; all between them is brisk)
+IN=-.375; SHEEP=1.9; SCARE=2.; DS=2.75; ON=3.875         # (clock of the dog, film - 1) it bursts out / runs in among the sheep, they hop apart; it does not stop / it stops before the painter: the butterfly sits on her easel / it flies on, and the dog after it
 SITS=4.5; SPOT=4.75; CROUCH=5.25; BITE=5.5; TUG=5.75; LAND=6.      # the butterfly sits down on the page / the dog stops before it / crouches / has the page: hand, page and mouth in one picture / down, and pulls / it is his
 LOOKS=6.125; OFF=7.25; LEGS=8.                            # the poet turns his face to his empty hand (still from 6.5; the dog waits with its prize) / the dog bolts / between the carrier's legs, and on along the path, out at the right
 BUMP=9.; CAP=9.375; PIG=10.; FEEL=10.125; SEES=10.5       # beam on the cap / the cap flies / sits on the pig / a hand to the bald head / he sees it, held
@@ -13,21 +14,21 @@ LEAVE=10.75; REST=11.75; ENTER=12.625                     # the camera leaves / 
 STOP=14.375; GO2=15.375; HIT=15.625; FLAT=16.125; HANDS=16.875; KNEEL=17.      # he stands still and tells the Marotte his joke / hops on / toe on the shell / flat / hands and knees / on his knees, turned to what he fell over
 SEE=17.25; TOUCH=17.5; TURN=17.625; UPR=17.875; EYES=18.   # he smiles and bends down to it / hand on it / over / it stands / its eyes come out
 WORK=18.625; PAN=19.; PAN2=19.5; RISE=19.5; CROU=20.125; LEAP=20.375; DOWN=20.875; TADA=21.      # he looks up: people! (three poses, the camera still) / the camera goes to see them, while he only looks / it stands; he gets up and looks / knees / one long leap / landing / there he stands
-GLANCE=21.5; BACKD=22.25; BOOK=22.375; CLOSE=22.875       # the man in red looks up / down again / the poet's book goes up / the camera goes in to him
+GLANCE=21.125; BACKD=21.75; BOOK=22.25; CLOSE=22.875      # the man in red looks up / down again / and then, half a second after him, the poet's book goes up / the camera goes in to him
 FALL=23.5; TURNM=25.375; OUT=26.875; BACK=27.125; GO=27.375      # his face falls / he turns his head to the Marotte / he bows and turns his back, the camera still close / his back / he goes
 CAMOUT=27.25; CAMSTILL=28.125                             # the camera goes back
 WXA,WX=4210,3898                                         # the wood: while he skips and falls / from the close view on (it changes place while nobody sees it), so that his way into it is short
 def setwood(t): Z.WX=WXA if t<FALL else WX
 SX=3825; TOE=SX-32; KX=SX+226; TX=3590                    # the snail / where his toe meets it / where he kneels / where he lands and stands
 # ---- the dog ----
-_X=[(IN,-650),(IN+.125,-560),(IN+.25,-470),(IN+.375,-395),(SPOT,1574),(SPOT+.25,1616),(CROUCH,1616),(BITE-.125,1608),(BITE,1704),(TUG-.125,1708),(TUG,1733),(TUG+.125,1722),(LAND,1706),(OFF,1706),(LEGS,2408),(LEGS+.25,2432),(LEGS+.375,2600),(LEGS+1.,3830)]
-_Y=[(IN,540),(IN+.125,478),(IN+.25,452),(IN+.375,456),(2.4,456),(SHEEP,440),(SPOT,430),(LEGS,428),(LEGS+.5,424),(LEGS+1.,424)]
-_S=[(0,.42),(2.4,.42),(SHEEP,.385),(SCARE+.5,.36),(SPOT,.33),(LEGS+1.,.33)]
+_X=[(IN,-650),(IN+.125,-560),(IN+.25,-470),(IN+.375,-395),(DS,1046),(DS+.125,1072),(DS+.25,1080),(ON,1080),(SPOT,1574),(SPOT+.25,1616),(CROUCH,1616),(BITE-.125,1608),(BITE,1704),(TUG-.125,1708),(TUG,1733),(TUG+.125,1722),(LAND,1706),(OFF,1706),(LEGS,2408),(LEGS+.25,2432),(LEGS+.375,2600),(LEGS+1.,3830)]
+_Y=[(IN,540),(IN+.125,478),(IN+.25,452),(IN+.375,456),(1.4,456),(SHEEP,440),(SPOT,430),(LEGS,428),(LEGS+.5,424),(LEGS+1.,424)]
+_S=[(-1,.42),(1.4,.42),(SHEEP,.385),(SCARE+.5,.36),(SPOT,.33),(LEGS+1.,.33)]
 lin=lambda u:u
 def dx(p): return keys(p,_X,ease=lin)
 def dpose(p):
     n=int(round(p*8))
-    for a,b,k in((0,IN+.25,'leap'),(SPOT,SPOT+.25,'skid'),(SPOT+.25,CROUCH,'alert'),(CROUCH,BITE,'crouch'),(BITE,TUG,'leap'),(TUG,LAND,'tugA'),(LAND,OFF,'alert'),(LEGS,LEGS+.375,'skid')):
+    for a,b,k in((IN,IN+.25,'leap'),(DS,DS+.25,'skid'),(DS+.25,ON,'alert'),(SPOT,SPOT+.25,'skid'),(SPOT+.25,CROUCH,'alert'),(CROUCH,BITE,'crouch'),(BITE,TUG,'leap'),(TUG,LAND,'tugA'),(LAND,OFF,'alert'),(LEGS,LEGS+.375,'skid')):
         if a<=p<b-1e-6: return k
     return 'g'+str(n%6)
 def drot(p): return (-20,-27)[int(round((p-TUG)*8))%2] if TUG<=p<LAND else 0.      # it hangs on the page with its fore paws in the air, and pulls
@@ -39,7 +40,7 @@ BITEV=.045                                               # how far below the poi
 def dog(S,t):
     p=step(t)
     if p<IN or p>LEGS+1.: return
-    s=keys(p,_S,ease=lin); X,Y=dx(p),keys(p,_Y,ease=lin); n=dpose(p); lift=dlift(p); air=dg.J['poses'][n]['air']+lift; sun=1-ramp(p,2.9,4.3)
+    s=keys(p,_S,ease=lin); X,Y=dx(p),keys(p,_Y,ease=lin); n=dpose(p); lift=dlift(p); air=dg.J['poses'][n]['air']+lift; sun=1-ramp(p,1.9,3.3)
     if abs(X-S.cam[0])>1200: return
     if sun>0 and p>IN+.2: dg.glow(S,X+40,Y-30,sun); dust(S,p,X,Y,sun)
     w=230 if n[1:]=='0' or n=='leap' else 150 if n[1:] in('2','3') else 190; k=.46*(1-.6*min(1,air/45)); S.points([[X,Y+2],[X,Y+1]],[[w*(1-.25*min(1,air/45)),20],[w*.6,10]],[(.07,.05,.05,k*.8),(.06,.04,.04,k)])
@@ -53,15 +54,16 @@ def dust(S,p,X,Y,k):
     for j in range(1,6):
         p0=p-j*.125
         if p0<IN+.25 or p0>SHEEP+.1: continue
-        r=np.random.RandomState(int(round(p0*8))); a=j/6.
+        r=np.random.RandomState(int(round(p0*8))+8); a=j/6.
         for i in range(5): q.append([dx(p0)-60+r.uniform(-34,34),keys(p0,_Y,ease=lin)-4-r.uniform(4,34)*a*1.6]); s=r.uniform(14,34)*(.6+a); w.append([s*1.5,s]); c.append((.93,.78,.56,.42*(1-a)*k))
     if q: S.points(np.array(q),np.array(w),np.array(c),z=0)
-_B=([0,IN,1.75,2.75,3.1,4.3,99],[0,.5,1.6,2.875,3.375,4.9,98.5])
+EASEL=(1461,-37)                                         # the top of her easel
+_B=([-1,IN,.75,1.75,2.1,3.3,98],[0,.5,1.6,2.875,3.375,4.9,98.5])
 def butterfly(S,t,front=False):
-    """the red butterfly (red, so that it is seen on the white page) keeps its lane (dog.py), a third slower; from 4.5 it sits on the poet's loose page, and that is why the dog wants the page; when the dog has it, it flies up and away"""
+    """the red butterfly (red, so that it is seen on the white page) keeps its lane (dog.py), a third slower; at the painter it sits down on the top of her easel for a second, and the dog stops below; from SITS on it sits on the poet's loose page, and that is why the dog wants the page; when the dog has it, it flies up and away"""
     p=step(t); q=float(np.interp(p,*_B))
-    if p<.125 or front!=(dg.IN<=q<2.25): return
-    w=dg.low(q); n=int(round(p*8)); on=SITS<=p<BITE; u=ramp(p,4.,SITS); hx,hy=S.perch; fx,fy=dg.fly(q); fy=fy*(1-w)+(431+6*sin(p*9))*w-78*math.exp(-((q-3.2)/.42)**2); X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u; v=max(0.,p-BITE); X-=150*v+18*sin(v*9); Y-=420*v
+    if p<-.875 or front!=(dg.IN<=q<2.25): return
+    w=dg.low(q); n=int(round(p*8)); on=SITS<=p<BITE or DS<=p<ON; u=ramp(p,ON,SITS); e1=ramp(p,2.125,DS); hx,hy=S.perch; fx,fy=dg.fly(q); fy=fy*(1-w)+(431+6*sin(p*9))*w-78*math.exp(-((q-3.2)/.42)**2); fx+=(EASEL[0]-fx)*e1; fy+=(EASEL[1]-fy)*e1; X,Y=fx+(hx-fx)*u,fy+(hy-fy)*u-70*sin(math.pi*u); v=max(0.,p-BITE); X-=150*v+18*sin(v*9); Y-=420*v
     if v>1.1: return
     if abs(X-S.cam[0])>1100: return
     f=.92 if on and int(p*1.2)%3 else .66 if on else (1.,.62,.34,.70)[n%4]; ro=20 if on else 14+10*sin(p*4); k=.20-.03*u; k*=1+(.42-.14*w)*(1-ramp(q,3.2,4.8)); e=k/.20; B=C+'bfly_red.png'; a=dict(scale=k,anchor=(.70,.835))
@@ -216,9 +218,9 @@ def village(S,t):
     if p<WORK or S.cam[0]<2900: return
     TURN_=(0,0,-1,1); dk=ramp(t,CLOSE,CLOSE+.8)*(1-.6*ramp(t,CAMOUT,CAMSTILL)); FX=dict(SH,tint=(1-.13*dk,1-.14*dk,1-.11*dk),sat=1-.24*dk)
     w=min(p,LEAP)+max(0.,p-BACK); st=sin(w*4.2); y=Z.RY; PXV=2926      # the poet stands well away from the man in red; while the camera is close he is quite out of the picture
-    x=PXV-70*(CLOSE+.5<=p<CAMOUT); ground(S,x,y-6,160,18); m=int(round((p-BOOK)*8)); po=dict(torso=2,armL=-14,head=9 if m<0 else ((9,0,10),(9,0,10),(11,0,26),(12,0,40))[min(m,3)])
-    if m>=0: po['armUp'],po['bookUp']=(((12,4,10),(-12,16,190)),((12,4,10),(-12,16,190)),((5,0,4),(-5,6,112)),((0,0,0),(0,0,46)))[min(m,3)]      # up to his nose: he looks over the edge for two poses; then up, and he is gone behind it
-    S.poet.draw(x,y-6,436,t=t,pose=po,flip=True,seed=4,show=('hideface',) if m>=0 else (),**FX)
+    x=PXV-70*(CLOSE+.5<=p<CAMOUT); ground(S,x,y-6,160,18); m=int(round((p-BOOK)*8)); po=dict(torso=2,armL=-14,head=9 if m<0 else ((7,0,0),(5,0,0),(4,0,0))[min(m,2)])
+    if m>=0: k=((4,0,46),(0,0,-6),(0,0,0))[min(m,2)]; po.update(openbook=k,armBR=(0,0,k[2]*.6),armBL=(0,0,k[2]*.6))      # his own red book, open, in both hands: from the first pose it stands before his face; one more push, and it stays (bake_c3.py)
+    S.poet.draw(x,y-6,436,t=t,pose=po,flip=True,seed=4,show=('openbook',) if m>=0 else (),**FX)
     x=3282; g=GLANCE<=p<BACKD; po=dict(torso=3.4*st+(3 if p>=BACK else 0),shovel=6*sin(w*4.2+.9),head=25+2*st); f='work'      # bent over his spade, his own face, turned away from the Fool
     if p>=GLANCE-.125 and p<BACKD+.125: po=dict(torso=-9 if g else -2,shovel=0,head=(-11,)+TURN_ if g else 20); f='look7' if g else 'work'
     ground(S,x,y+8,190,20); ground(S,x-104,y+25,120,16,.5); S.b1.draw(x,y+8,855*.5,t=t,pose=po,swap=dict(head=f,torso='two'),hide=('cap',),flip=True,seed=6,**FX)
@@ -235,9 +237,9 @@ def actors(S,t):
     else:
         if p<HIT and S.cam[0]>2900: snail(S,t); cover(S); fool(S,t)
         else: fool(S,t); snail(S,t)                         # it is nearer to us than his feet
-def front(S,t):
+def front(S,t,run):
     p=step(t)
-    if not under(p): dog(S,t)
+    if not under(p): dog(S,run)
     if p>=BACK and S.cam[0]>3000: S.sprite(P2+'wood_trunk.png',WX,Z.WY,scale=Z.WK,anchor=(0,1240/1290.),shadow=.40,shadow_blur=18,shadow_off=(-10,5))      # the first trunk stands before him
     if S.cam[0]>2900: Z.seam(S)
 def wood(S,t): Z.wood(S,t)

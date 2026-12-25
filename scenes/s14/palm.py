@@ -51,7 +51,7 @@ class View(Cam):
 def view(t):
     if t<T2: return .72,250.,-250.
     if t<T3: return 1.,0.,0.
-    if t<T4: return 1.75,-42.,62.
+    if t<T4: return 1.36,98.,142.
     if t<T45: return 1.,0.,0.
     if t<REACH: return 1.85,-300.,72.
     return 3.,-272.,40.

@@ -6,10 +6,12 @@ def openq(p):
     """1 shut, 0 wide open"""
     c=CLOCK; O,N,CH=c['OPEN'],c['SNAP'],c['CHEW']; NC=2; q=pick(p,[(0,1.),(O,.93),(O+.125,.82),(O+.25,.66),(O+.375,.48),(O+.5,.30),(O+.625,.14),(O+.75,.03),(O+.875,-.03),(O+1.,0.)])
     if O+1.<p<N: q=.018*math.sin(p*3.1)
+    W=c['SWALLOW']
+    if W<=p<N: q=pick(p,[(W,.62),(W+.125,1.06),(W+.25,1.),(W+.375,.84),(W+.5,1.05),(W+.625,1.),(c['BACK'],0.)])      # it shuts on the rolled-up field and swallows; out of sight it opens again
     if p>=N: q=pick(p,[(N,.62),(N+.125,1.05),(N+.25,1.)]+[(CH+.25*i+.125*j,(.86,1.03)[j]) for i in range(NC) for j in(0,1)]+[(c['SPIT']-.125,1.05),(c['SPIT'],.80),(c['SPIT']+.125,.97),(c['SPIT']+.25,1.)])
     return q
 def drop(p):
-    L=CLOCK['LAND']; return pick(p,[(0,-1500),(L-.25,-980),(L-.125,-420),(L,16),(L+.125,-22),(L+.25,6),(L+.375,0)])
+    L=CLOCK['LAND']; return -1010+820*clamp((p-L+.17)/.128)**1.2 if L-.17<=p<L else pick(p,[(0,-1900),(L,16),(L+.125,-22),(L+.25,6),(L+.375,0)])
 def fire(t):
     """how much red light there is"""
     q=openq(step(t)) if t>=CLOCK['OPEN'] else 1.; s=openq(t) if 0 else q; k=lerp(1.,.55 if t>CLOCK['SNAP'] else 0.,clamp(q)**1.3) if t>=CLOCK['OPEN'] else 0.; return k*(1+.05*math.sin(t*9)+.035*math.sin(t*23))
@@ -44,10 +46,10 @@ SU=([480,600,700,800,900,1000,1090,1200,1340],[720,712,668,600,535,480,455,350,2
 def J(x,y,q,up,dy): x,y=np.asarray(x,float),np.asarray(y,float); s=np.interp(x,*SU)*q if up else -np.interp(x,*SL)*q; Y=np.minimum(y+s,1196.) if up else y+s; return np.stack([MX+(x-1100)*MS,GY+(Y-1186)*MS+dy],-1)
 def jaw(S,f,up,q,dy):
     xs=np.linspace(*((470,1180,26) if up else (186,1180,28))); ys=np.linspace(*((30,802,12) if up else (536,1192,8))); X,Y=np.meshgrid(xs,ys); S.mesh(f,J(X,Y,q,up,dy),uv=np.stack([X/1340,Y/1240],-1),shade=np.ones(X.shape))
-RED='''uniform sampler2D g; uniform float b,z; uniform vec2 c; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 a_=texture(g,v); vec3 cr=a_.rgb; float d=length(vec2(p.x*540.,-p.y*540.)-c)/z; float l=clamp(dot(cr,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,cr.b-cr.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); k+=vec3(.45,.13,.02)*exp(-d*d/62000.)*.6+vec3(.42,.34,.34)*exp(-d*d/7000.); return vec4(k*b,1.); }'''
+RED='''uniform sampler2D g; uniform float b,z; uniform vec2 c; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 a_=texture(g,v); vec3 cr=a_.rgb; float d=length(vec2(p.x*540.,-p.y*540.)-c)/z; float l=clamp(dot(cr,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,cr.b-cr.r); vec3 k=mix(vec3(.30,.022,.02),vec3(.66,.055,.025),smoothstep(.0,.22,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); k+=vec3(.45,.13,.02)*exp(-d*d/62000.)*.6+vec3(.42,.34,.34)*exp(-d*d/7000.); return vec4(k*b,1.); }'''
 def throat(S,t,p,q,dy):
     P=_paths(S); U,L=J(P['up'][:,0],P['up'][:,1],q,True,dy),J(P['lo'][:,0],P['lo'][:,1],q,False,dy); e0,e1=L[-1],U[0]+np.array([20,-34]); d=e1-e0; n=np.array([d[1],-d[0]])/max(1,np.hypot(*d)); n=n if n[0]<0 else -n; w=clamp((p-CLOCK['OPEN']-.25)/.5)*clamp(1-q*1.6); lick=[]
-    for i in range(6): ln=(46+80*rnd('fl',i)+26*math.sin(p*9+i*2.3))*w; A,B=e0+d*i/6-n*16*w,e0+d*(i+1)/6-n*16*w; T=e0+d*(i+.70)/6+n*ln*1.15+np.array([0,-46*w]); lick+=[(1-v)**2*A+2*v*(1-v)*(A+d*.02+n*ln*1.0)+v*v*T for v in np.linspace(0,1,9)]+[(1-v)**2*T+2*v*(1-v)*(B-d*.05+n*ln*.10)+v*v*B for v in np.linspace(.12,1,8)]
+    for i in range(6): ln=(46+80*rnd('fl',i)+26*math.sin(p*9+i*2.3))*w; A,B=e0+d*i/6+n*12*w,e0+d*(i+1)/6+n*12*w; T=e0+d*(i+.70)/6+n*ln*1.15+np.array([0,-46*w]); lick+=[(1-v)**2*A+2*v*(1-v)*(A+d*.02+n*ln*1.0)+v*v*T for v in np.linspace(0,1,9)]+[(1-v)**2*T+2*v*(1-v)*(B-d*.045+n*ln*.30)+v*v*B for v in np.linspace(.12,1,8)]
     pts=np.vstack([U,L,np.array(lick)])
     if S.cpu:
         A,c=TR._aff(S); m=S.polymask(pts@A.T+c)
@@ -56,16 +58,23 @@ def throat(S,t,p,q,dy):
     with S.group(keep=True) as F: S.shader('vec4 image(vec2 p){ return vec4(1.,1.,.9,1.); }',{}); TR.flames(S,MX-150,60+dy,420,t*1.2,1.,0.,1.,26)
     with S.group(keep=True) as M:
         def fn(c):
-            k=skia.Path(); k.moveTo(*pts[0]); [k.lineTo(*v) for v in pts[1:]]; k.close(); c.drawPath(k,skia.Paint(AntiAlias=True,Color=skia.ColorWHITE))
+            k=skia.Path(); k.moveTo(*pts[0]); [k.lineTo(*v) for v in pts[1:]]; k.close(); c.drawPath(k,skia.Paint(AntiAlias=True,Color=skia.ColorWHITE,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,2.2)))
         S.draw2d(fn,w=2400,h=1500)
     with S.group(mask=M['tex']): c_=S.project(MX-150,60+dy); S.shader(RED,dict(g=F['tex'],b=lerp(1.,.55,clamp(q)),c=(float(c_[0]),float(c_[1])),z=float(S.cam[3])))
+    if w>.1:
+        def ln(c):
+            k=skia.Path(); k.moveTo(*lick[0]); [k.lineTo(*v) for v in lick[1:]]; c.drawPath(k,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=9,StrokeJoin=skia.Paint.kRound_Join,Color=skia.Color(214,58,18))); c.drawPath(k,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=3.4,StrokeJoin=skia.Paint.kRound_Join,Color=skia.Color(255,176,66)))
+        S.draw2d(ln,w=2400,h=1500)
 def look(p):
-    c=CLOCK; return 'l' if c['OPEN']+1.4<p<c['SNAP'] else 'us'
+    c=CLOCK; return 'l' if c['OPEN']+1.4<p<c['SWALLOW'] or c['BACK']<=p<c['SNAP'] else 'us'
+def gullet(S,p,dy=0.):
+    """mask: all that lies in front of the throat, up to the corner of its jaws. What goes in there cannot come out through the cheek"""
+    q=openq(p); P=_paths(S); U,L=J(P['up'][:,0],P['up'][:,1],q,True,dy),J(P['lo'][:,0],P['lo'][:,1],q,False,dy); return [(-1600,-1200),(U[0][0]+40,-1200)]+[tuple(v) for v in U]+[tuple(v) for v in L]+[(L[-1][0]-20,560),(-1600,560)]
 def mouth(S,t,p,inside,far=False):
-    q=openq(p); dy=drop(p) if p<CLOCK['LAND']+.5 else 0.; k=fire(t); dk=darkness(t); L=S.L
+    q=openq(p); dy=drop(t if t<CLOCK['LAND'] else p) if p<CLOCK['LAND']+.5 else 0.; k=fire(t); dk=darkness(t); L=S.L
     if dy>-300: S.points([(MX-60,GY+6),(MX+60,GY+10)],[(1500,130),(1100,90)],(.01,.0,.03,.66))
     xs=np.linspace(1040,1680,14); ys=np.linspace(0,1240,10); X,Y=np.meshgrid(xs,ys); D=np.interp(X,[1040,1120,1240,1400,1680],[430,385,220,70,0])*q*np.clip((1186-Y)/1110,0,1)
-    with S.group(keep=True) as g: S.mesh(S25+'hell_back.png',np.stack([MX+(X-1100)*MS,GY+(Y+D-1186)*MS+dy],-1),uv=np.stack([(X-1040)/640,Y/1240],-1),shade=np.ones(X.shape))
+    with S.group(keep=True) as g: S.mesh(S25+'hell_back2.png',np.stack([MX+(X-1100)*MS,GY+(Y+D-1186)*MS+dy],-1),uv=np.stack([(X-1040)/640,Y/1240],-1),shade=np.ones(X.shape))
     grade(S,g,L,k*.80,dk,.0)
     if q<.985 or p>=CLOCK['OPEN']: throat(S,t,p,q,dy)
     inside()

@@ -1,58 +1,62 @@
-# s16 THE GEOMETER. ROUND 1 OF REPAIRS (24 December, 14:50), 34.5 s (828 frames, the longest length allowed). In story order: he sees what the world is made of; he sees what he has lost; he lets go.
+# s16 THE GEOMETER. AFTER THE FIRST VIEWING OF THE WHOLE FILM (24 December, 15:10): 29.0 s (696 frames, the longest length allowed). In story order: he sees what the world is made of; it sees him; he sees what he has lost; he lets go.
 
-**First frame:** unchanged (the folded ball on near-black, he is not in it). **Last frames:** 34.25 to 34.5 plain near-black (8,7,12), no figure.
-The version before this round is in `out/versions/s16_c1r1/` (code and video).
+**First frame:** unchanged (the folded ball on near-black, he is not in it). **Last frames:** 28.75 to 29.0 plain near-black (8,7,12), no figure.
+Older versions with code and video: `out/versions/s16_c1r1/` (before the repairs), `out/versions/s16_c1r1_34s/` (first form of the repairs, 34.5 s, with two near shots, saddle and spiral; never in the film).
 
 ## What happens (screen seconds)
 | s | shot | |
 |---|---|---|
-| 0 to 2.25 | A, wide | The ball loses its paint as a cloud of colour. He drifts in from the lower left on his scrap of the valley (270 px high, was 190). `sad`; from 0.875 his open hand goes out to the ball |
-| 2.25 to 5.25 | B, near | NEW. He, large, among the last coloured grains. A scrap of the painted valley (river, field, trees) sinks down and lands in his open hand (2.875). 3.25 it turns to light; rings of light go out from it. 3.5 he sees it: `wonder`, held to 14.75 |
-| 5.25 to 8.5 | C, wide | One source of rings, two, three (5.5 to 6.8); 6.9 to 7.3 the light becomes a plaster disc; 7.7 to 8.35 the saddle. He watches from his corner |
-| 8.5 to 11.0 | D, near | NEW. He stands before the saddle, hand out to it; from 8.8 it opens and is the spiral at 11.0. New plaster frames. The spiral that rolled up into a ball is gone |
-| 11.0 to 15.5 | E, wide | The closed ball; from 11.2 wings, tail, rings, one after another; 13.45 to 14.05 the eye opens; 14.4 to 14.8 a blink while it turns to him. 14.75 `shock`: he starts back, arms and legs apart, held |
-| 15.5 to 16.2 | | The camera goes to him. Round him the picture gets black and quiet |
-| 16.2 to 17.85 | | The ray from the eye 16.2; circle 16.4, triangle 16.9, square 17.4, done 17.85. All three stand till 18.1 |
-| 18.1 to 19.6 | | NEW: the upper side of the square comes down over him. Above the line he is bare, his colour blows off. 19.0 it reaches the ground, 19.6 his scrap of land is dust |
-| 19.5 | | `sad`: he looks at his own colourless hand. 20.0 CUT to the last close shot in the same pose, held to 21.25 |
-| 20.0 to 34.25 | G, close | His own bare image stands in the pupil. 20.75 to 21.4 it goes out and the Marotte is there in its place, red and warm, larger than before; she looks at him, worried |
-| 21.25 | | He looks up to her: `cry`. A tear from 21.6 to 23.8, its line stays |
-| 22.75 to 23.5 | | THE THIRD HAND from the right, open, palm up. Still from 23.5 to 29.25; nothing touches it before he gives |
-| 23.5 / 24.75 / 25.75 | | He looks at the hand / lifts the Compass and looks at it / looks at her. `sad` |
-| 26.75 / 27.75 / 28.5 | | He holds the Compass out over the palm / lays it in (arrives 28.1) / opens his fingers and draws his hand back (arrives 29.0) |
-| 29.25 to 30.25 | | The great hand closes: a real fist round one leg of the Compass, its head stands out above, its points below |
-| 30.5 | | She glows once, brighter, and smiles (back to her quiet light by 31.8) |
-| 31.0 | | `calm`: he smiles up at her, his empty open hand goes up towards her, held to the end |
-| 32.5 to 33.75 | | The eye closes slowly, in full light. 33.65 to 34.25 it gets dark |
+| 0 to 9.25 | 1, wide, no cut | ONE THOUGHT. He is in it from 0.125: he drifts in from the left on his scrap of the valley, 330 px high (was 190), looking down, away from it: `sad`. The light of what he sees falls on him from the right (`fall`): warm from the ball, cold and restless from the waves (the rings themselves run over him), white from the plaster |
+| 0.3 to 2.3 | | The ball falls to points. Large grains run out of it, past him, behind him and before him, and back (`stream`, 0.42 to 3.3). 1.0 he turns to it and holds out his open hand, still `sad` |
+| 2.3 to 3.95 | | The points ripple: one source, two, three, rainbow edges. 2.875 `wonder`, held to 8.75 |
+| 3.95 to 4.375 | | The light becomes a rippled plaster disc |
+| 4.375 to 5.625 | | NEW: the disc closes like a bag into a ball; its ripples die away on the way (plaster frames `clo`). No saddle, no spiral, no second form |
+| 5.625 to 8.0 | | Wings, tail and rings come out of the ball, one after another; 5.75 he leans back |
+| 8.075 to 8.475 | | The lids part; the eye turns to him |
+| 8.75 | | `shock`: he starts back, arms and legs apart, held |
+| 9.25 to 9.95 | | The camera goes to him (the still hang of the being before it is gone). Round him the picture gets black and quiet |
+| 9.95 to 11.6 | | The ray from the eye 9.95; circle 10.15, triangle 10.65, square 11.15, done 11.6. All three stand till 11.85 |
+| 11.85 to 14.1 | | The upper side of the square comes down over him, 2.25 s (was 1.5). Above the line he is bare, his colour blows off. 13.2 it reaches the ground, 14.1 his scrap of land is dust |
+| 14.0 | | `sad`: he looks at his own colourless hand. 14.5 CUT to the close shot in the same pose, held to 15.75 |
+| 14.5 to 28.75 | 2, close | His own bare image stands in the pupil. The being's arm hangs in the shade: it comes from behind the ball, its elbow is in the picture. 15.25 to 15.9 his image goes out and the Marotte is there in its place, red and warm; she looks at him, worried |
+| 15.75 | | He looks up to her: `cry`. A tear from 16.1 to 18.3, its line stays |
+| 17.25 to 18.0 | | THE THIRD HAND: the hanging arm lifts, elbow still, and brings the open hand, palm up. Still from 18.0 to 23.75; nothing touches it before he gives |
+| 18.0 / 19.25 / 20.25 | | He looks at the hand / lifts the Compass and looks at it / looks at her. `sad` |
+| 21.25 / 22.25 / 23.0 | | He holds the Compass out over the palm / lays it in (arrives 22.6) / opens his fingers and draws his hand back (arrives 23.5) |
+| 23.75 to 24.75 | | The great hand closes: a real fist round one leg of the Compass, its head stands out above, its points below |
+| 25.0 | | She glows once, brighter, and smiles (back to her quiet light by 26.3) |
+| 25.5 | | `calm`: he smiles up at her, his empty open hand goes up towards her, held to the end |
+| 27.0 to 28.25 | | The eye closes slowly, in full light. 28.15 to 28.75 it gets dark |
 
 ## Sound events (second: what is heard)
-0.04 first grains leave the seam, very quiet; 0.5 paint comes off in clouds; 2.25 cut, close and quiet; 2.875 a scrap of painted land lands in his hand (paper on skin); 3.25 it turns to light, one clear small tone, rings go out from it; 5.25 cut, the rings are everywhere; 5.5 second source; 6.2 third; 6.9 to 7.3 light becomes plaster; 7.7 to 8.35 disc becomes saddle; 8.8 to 11.0 the saddle opens slowly into the spiral; 11.0 cut, the ball; 11.2 to 13.4 wings unfold; 13.45 to 14.05 the eye opens; 14.6 a blink; 14.75 he starts back; 15.5 to 16.2 the great head comes near; 16.2 line of light; 16.4 circle; 16.9 triangle; 17.4 square; 18.1 to 19.0 the line comes down over him, his colour blows off like dust; 19.0 to 19.6 his land goes; last grains 20.8; 20.0 cut, silence; 20.75 she lights up (her one small bell, warm); 21.6 the tear; 22.75 to 23.5 the hand arrives, almost nothing; 23.5 to 26.75 quiet; 28.1 the Compass touches the palm; 28.6 his fingers let go; 29.25 to 30.25 the hand closes, 30.2 shut; 30.5 she glows (bell again, fuller); 32.5 to 33.75 the lids close, 33.75 shut; 34.25 silence.
+0.04 first grains leave the seam, very quiet; 0.4 paint comes off in clouds, grains run past him till 2.3; 2.3 the first rings; 2.5 second source; 2.9 third; 3.95 to 4.375 light becomes plaster; 4.375 to 5.6 the disc closes, 5.6 shut; 5.7 to 8.0 wings unfold; 8.075 to 8.475 the eye opens; 8.75 he starts back; 9.25 to 9.95 the great head comes near; 9.95 line of light; 10.15 circle; 10.65 triangle; 11.15 square; 11.85 to 13.2 the line comes down over him, his colour blows off like dust; 13.2 to 14.1 his land goes; last grains 15.3; 14.5 cut, silence; 15.25 she lights up (her one small bell, warm); 16.1 the tear; 17.25 to 18.0 the arm lifts, almost nothing; 18.0 to 21.25 quiet; 22.6 the Compass touches the palm; 23.1 his fingers let go; 23.75 to 24.75 the hand closes, 24.7 shut; 25.0 she glows (bell again, fuller); 27.0 to 28.25 the lids close, 28.25 shut; 28.75 silence.
 
-MOVED against version 2: 20.75 she lights up (as before); 21.75 -> 21.6 the tear; 23.0-24.0 -> 22.75-23.5 the hand; 29.0 -> 28.1 the Compass in the palm; 29.5 -> 28.6 fingers off; 30.625-31.5 -> 29.25-30.25 the hand closes; 31.625 -> 30.5 she glows; 32.95-34.15 -> 32.5-33.75 the lids; 14.875 -> 14.75 the shock; 17.0-18.35 -> 16.2-17.85 the measuring; 18.35-19.1 -> 18.1-19.6 colour and land.
+EVERY EVENT HAS MOVED against version 2 (the 34.5 s in the film until now): shock 14.875 -> 8.75; measuring 17.0-18.35 -> 9.95-11.6; colour and land 18.35-19.1 -> 11.85-14.1; Marotte 20.75 -> 15.25; tear 21.75 -> 16.1; hand 23.0-24.0 -> 17.25-18.0; Compass in the palm 29.0 -> 22.6; fingers off 29.5 -> 23.1; hand closes 30.625-31.5 -> 23.75-24.75; she glows 31.625 -> 25.0; lids 32.95-34.15 -> 27.0-28.25.
 
 ## Files
-`act.py` (every pose, face and time of the Fool, the six shots `shot()`, his places, how he and the great hand hold the Compass `compass_m`, `laid`), `tl.py` (one clock for 2D and 3D: `WARP`, `PLK`, cuts `CB_..S0`; the fist `hfinger`, `thumb`), `scene.py`, `render3d.py` (new mode `c1`), `t_look.py` (ANY moment of the scene on the CPU in a few seconds, no GPU), `t_fist.py` (the great hand on the CPU).
-New plaster frames in `out/frames3d/s16/`: `spi` (saddle to spiral, near shot D), `q` (the being growing, and the way to him, without its old hands and without the thin grid), both numbered by the old clock T x 240; `hand2`, `fing2` (0 to 24: open to fist; `fing2` = fingers and thumb only, laid over the Compass). All real renders. Again: `python tools/blend.py "s16 plaster" scenes/s16/render3d.py c1 all out/frames3d/s16/c1_all.txt` with MORE=3.
-New cut: `assets/cut/s16/chip.png`, a torn scrap of `assets/plates/s15/land.jpg` (the land of the ball).
+`act.py` (every pose, face and time of the Fool, the shots `shot()`, his places, how he and the great hand hold the Compass `compass_m`, `laid`), `tl.py` (one clock for 2D and 3D: `WARP`, `PLK`, `C0..S0`; the closing disc `clo_mesh`; the arm `harm`, `hturn`, the fist `hfinger`, `thumb`), `scene.py`, `render3d.py` (mode `c1`), `t_look.py` (ANY moment of the scene on the CPU in a few seconds, no GPU), `t_fist.py` (the great hand on the CPU).
+Plaster frames in `out/frames3d/s16/`: `clo` (0 to 30, disc to ball), `q` (the being growing, and the way to him, without hands and thin grid, numbered by the old clock T x 240), `swg` (0 to 18, the arm lifts), `arm`, `fing3` (0 to 24: open to fist; `fing3` = fingers and thumb only, laid over the Compass). All real renders. Again: `python tools/blend.py "s16 arm" scenes/s16/render3d.py c1 all out/frames3d/s16/c2_all.txt` with MORE=3 (older `q` frames: `c1_q.txt`). Not used any more: `sph`, `spi`, `hand2`, `fing2`, `assets/cut/s16/chip.png`.
 
 ## Decisions
 - He is never flipped: the hand with the Compass is always on the side he looks to. In the last shot the COMPASS is turned over, so that its arc lies on his side and not over the waiting fingers.
-- His fist now lies round one leg of the Compass (`act.compass`), in every shot.
+- His fist lies round one leg of the Compass (`act.compass`), in every shot.
 - In the closing of the great hand he does nothing; his hand is well away from it.
-- The being has no hands of its own in the wide shots (`nohands` for the old frames, new frames made without): its hand is seen once only.
+- The being shows its hand once only, in the close shot; there the arm hangs from its shoulder behind the ball from the cut on.
 - In the close shot the plaster stands nearly still; the eye looks at him, down to the palm while he gives, then at him again.
 
 ## Weak spots
-- In the wide shots (A, C, E) he is 270 px high: his face is read in the near shots B and D, in the wide ones only the pose.
-- Whose hand it is: it comes from the right edge and is not joined to the winged body; it has the same stripes, no more.
-- The lower right wing has a hard step in its edge (its own form, a notch in the feather); it is put in the shade (`dark2`), not rebuilt.
-- 14.2 to 14.75 uses the frames of version 1, some shown twice.
-- The two fingers of light and the drawing of circle, triangle and square are still quick (0.45 s each), but thick, on black, and all three stand together for 0.25 s.
-- The arc of the Compass lies on the other side in the last shot than in the shots before (the cut hides it).
-- The closing lids stand a little off the ball (33.2 to 33.7).
+- In the wide shot he is 330 px high: turning, open hand and bearing are read, his face only just (about 45 px). `sad` and `wonder` there live mostly from the pose.
+- 5.5 to 5.8 the closed ball rests a moment before the wings come: a small stop between two parts of the one thought.
+- The being hangs behind him from 8.0 to 9.25 with little movement but the lids and the eye.
+- The two fingers of light and the drawing of circle, triangle and square are quick (0.45 s each), but thick, on black, and all three stand together for 0.25 s.
+- The lower right wing has a hard step in its edge (a notch in the feather); it is put in the shade (`dark2`), not rebuilt.
+- In the wide shots the being shows no arm; it is there from the cut into the close shot on (14.5), hanging in the shade.
+- The arc of the Compass lies on the other side in the last shot than in the shot before (the cut hides it).
+- The closing lids stand a little off the ball (27.7 to 28.2).
 - Not played with sound.
 
 ---
+
 # Version 1 (history; its times and its last frame no longer hold)
 # s16 THE GEOMETER (29.5 s)
 

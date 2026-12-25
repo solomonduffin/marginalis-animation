@@ -4,15 +4,15 @@ from world import *
 from kit import tear as TR
 ON=((.5,'devil'),(1.5,'hand'),(2.5,'angel'),(4.75,'form'),(5.75,'pyramid'),(6.75,'wing')); LIFE=1.25; FC0,FC1=3.75,4.75
 HIT=tuple(a+.25 for a,_ in ON); OUT=tuple(a+.625 for a,_ in ON)          # it strikes the edge | it is through
-AMB=dict(devil=(.98,.84,.98),hand=(.70,.62,.82),angel=(.86,.74,.82),form=(.80,.72,.92),pyramid=(.86,.82,1.05),wing=(.92,.90,1.08))
+AMB=dict(devil=(1.16,1.0,1.08),hand=(1.12,.98,1.14),angel=(1.42,1.22,1.0),form=(1.05,.94,1.10),pyramid=(1.10,1.04,1.28),wing=(1.06,1.04,1.20))
 # pose by pose, from the middle of the hole:  x  y  size  turn  squeeze(width)
 W=dict(
- devil=((-20,60,300,-4,1.),(-70,30,470,2,1.),(-190,-30,640,8,1.),(-235,-50,690,10,1.03),(-250,-60,700,7,.97),(-330,-110,760,-6,.84),(-430,-170,960,-12,1.05),(-560,-250,1260,-16,1.),(-760,-360,1640,-20,1.),(-1060,-540,2100,-24,1.)),
- hand=((0,10,300,20,1.),(0,0,500,8,1.),(-10,-10,700,-2,1.),(-10,-4,740,-6,1.),(-10,-10,730,-4,1.),(-30,-20,900,-8,1.),(-60,-40,1240,-14,1.),(-60,-60,1620,-24,1.),(-40,-120,2050,-38,1.),(60,-330,2600,-56,1.)),
- angel=((10,150,240,0,1.),(20,190,420,3,1.),(30,190,620,6,1.),(40,170,690,8,1.),(44,150,700,5,1.),(60,100,760,2,.86),(110,60,960,6,1.05),(190,10,1240,10,1.),(310,-90,1600,14,1.),(470,-330,2050,18,1.)),
- form=((0,170,360,0,1.),(0,170,560,0,1.),(0,150,760,-2,1.),(0,120,860,2,1.),(0,100,880,-1,1.),(0,80,960,0,.90),(0,60,1180,0,1.04),(0,30,1460,0,1.),(0,-40,1850,0,1.),(0,-260,2400,0,1.)),
- pyramid=((0,0,220,30,1.),(-40,20,400,40,1.),(-110,70,600,48,1.),(-130,86,640,51,1.),(-134,90,650,50,1.),(-210,120,800,54,.88),(-330,180,1080,58,1.),(-500,260,1440,64,1.),(-740,380,1900,70,1.),(-1080,560,2450,76,1.)),
- wing=((0,-10,340,-30,1.),(40,-30,560,-20,1.),(110,-60,800,-12,1.),(130,-76,880,-9,1.),(134,-80,890,-11,1.),(210,-120,1060,-6,.88),(330,-190,1460,2,1.),(500,-300,1960,12,1.),(740,-460,2500,22,1.),(1080,-700,3100,32,1.)))
+ devil=((-120,-20,300,-4,1.),(-150,-40,480,2,1.),(-225,-70,640,8,1.),(-262,-84,690,10,1.03),(-272,-90,700,7,.97),(-340,-120,770,-6,.84),(-430,-170,960,-12,1.05),(-560,-250,1260,-16,1.),(-760,-360,1640,-20,1.),(-1060,-540,2100,-24,1.)),
+ hand=((30,-30,280,-16,1.),(30,-30,440,-8,1.),(24,-30,560,-2,1.),(24,-30,600,2,1.),(24,-30,590,0,1.),(20,-36,780,6,1.),(24,-46,1080,12,1.),(30,-60,1460,22,1.),(20,-200,1950,38,1.),(-60,-700,2500,58,1.)),
+ angel=((-90,40,240,0,1.),(-96,56,430,-3,1.),(-100,60,610,-5,1.),(-108,52,690,-8,1.),(-110,48,700,-6,1.),(-140,30,780,-10,.88),(-200,10,900,-15,1.05),(-300,-30,1080,-20,1.),(-480,-120,1380,-26,1.),(-860,-330,1850,-32,1.)),
+ form=((-60,90,300,0,1.),(-70,80,500,0,1.),(-80,60,700,-2,1.),(-80,40,790,2,1.),(-80,30,800,-1,1.),(-90,10,900,0,.90),(-100,0,1120,0,1.04),(-110,-20,1420,0,1.),(-120,-80,1850,0,1.),(-120,-300,2400,0,1.)),
+ pyramid=((-60,-60,240,24,1.),(-110,-40,430,34,1.),(-180,10,620,42,1.),(-206,30,670,46,1.),(-210,34,680,44,1.),(-280,70,840,50,.88),(-400,140,1120,56,1.),(-570,230,1480,62,1.),(-800,360,1940,70,1.),(-1120,560,2450,76,1.)),
+ wing=((-40,-70,360,-30,1.),(0,-90,580,-20,1.),(70,-120,820,-12,1.),(96,-136,900,-9,1.),(100,-140,910,-11,1.),(190,-180,1080,-6,.88),(320,-240,1460,2,1.),(500,-340,1960,12,1.),(740,-480,2500,22,1.),(1080,-700,3100,32,1.)))
 SHD=dict(devil=(60,90),hand=(70,60),angel=(60,90),form=(40,90),pyramid=(40,100),wing=(80,90))
 def at(p):
     """the beings on screen now, the older one last (it is nearer to us): (name, pose number)"""
@@ -21,8 +21,8 @@ def draw(S,n,j,p,C):
     x,y,h,ro,sq=W[n][j]; x+=C[0]; y+=C[1]; w=math.sin(j*1.9)
     if n=='devil':
         S.sprite('assets/cut/cast/sitter/torso.png',x,y+h*.17,w=h*.98*sq,rot=ro*.4,anchor=(.5,.06),edge=0,bright=.8); S.sprite('assets/cut/s10/lens_us.png' if j<5 else 'assets/cut/s10/lens_us_grin.png',x,y,h=h,sx=sq,rot=ro,anchor=(.5,.62),edge=0)
-    elif n=='hand': S.sprite('assets/cut/s10/six_hand1.png' if j in(3,4,5) else 'assets/cut/s10/six_hand0.png',x,y,w=h*1.12,rot=ro,flip=True,anchor=(.93,.30),edge=0)          # it takes hold of the edge, then opens again
-    elif n=='angel': S.golden.draw(x,y+h*.42,h,t=S.T,rot=ro,edge=0,seed=62,squash=2-sq,pose=dict(wingL=(-16,12,-20,10)[j%4],wingR=(16,-12,20,-10)[j%4],armL=26,armR=-26,head=4*w))
+    elif n=='hand': S.sprite('assets/cut/s10/six_hand1.png' if j in(3,4,5) else 'assets/cut/s10/six_hand0.png',x,y,w=h*1.12,rot=ro,anchor=(.90,.34),edge=0)          # it takes hold of the edge, then opens again
+    elif n=='angel': S.golden.draw(x,y+h*.42,h,t=S.T,rot=ro,edge=0,gild=.75,glint=.4,seed=62,squash=2-sq,pose=dict(wingL=(-16,12,-20,10)[j%4],wingR=(16,-12,20,-10)[j%4],armL=26,armR=-26,head=4*w))
     elif n=='form':
         k=h/1512*1.25; op=pick(j,[(0,24),(1,16),(2,8),(3,3),(5,0),(6,-3)]); 
         for a,s in(('L',-1),('R',1)): S.sprite(f'assets/cut/s10/six_arms{a}.png',x+s*230*k*sq,y+280*k,scale=k,sx=sq,rot=-s*op+1.6*math.sin(j*1.7+s),anchor=(.5+s*.117,.685),edge=0)
@@ -35,7 +35,7 @@ def body(S,n,j,p,C,L,amb=1.):
     if not getattr(S,'cpu',0): g['tex'].build_mipmaps()
     return g
 def light(S,g,n,L,j):
-    k=min(1.,.72+.05*j); a=tuple(v*k for v in AMB[n]); lit(S,g,L,amb=a,rw=11,rim=1.15,dark=.20,hem=0.,inhole=True,rr=5.)
+    k=min(1.,.80+.04*j); a=tuple(v*k for v in AMB[n]); lit(S,g,L,amb=a,rw=11,rim=1.15,dark=.20,hem=0.,inhole=True,rr=5.)
 def inside(S,p,C,L):
     """between the light and the page"""
     for n,j in at(p):
@@ -47,7 +47,7 @@ def swell(S,p,C,T):
         if 1<=j<5:
             def fig():
                 with S.group(mask=T.mask,invert=True): draw(S,n,j,p,C)
-            TR.bulge(S,fig,amount=(0,.45,.85,1.,.9)[j],height=1.25,crack=(0,0,.25,.6,.75)[j],thin=.7,wrinkle=1.,hatch=.5,detail=.45,seed=3.)
+            TR.bulge(S,fig,amount=(0,.35,.60,.70,.62)[j],height=.62,crack=(0,0,.10,.25,.3)[j],thin=.5,wrinkle=.7,hatch=.25,detail=.25,seed=3.,amb=(1.25,1.2,1.15))
 def over(S,p,C,L,hm,man):
     """it is through: its shadow runs over the page, it goes off over us"""
     for n,j in at(p):
@@ -66,7 +66,7 @@ def scraps(S,p,C,R):
         u=p-a-.5
         if not 0<=u<.8: continue
         x,y=W[n][4][:2]; q=math.hypot(x,y)+1e-3
-        if n in('hand','form'): x,y=((1,-.2) if n=='hand' else (0,-1)); q=1.02
+        if n in('hand','form'): x,y=((-1,-.1) if n=='hand' else (0,-1)); q=1.02
         dx,dy=x/q,y/q
         for k in range(9):
             r=rnd('sc%d'%i,k); r2=rnd('sd%d'%i,k); r3=rnd('se%d'%i,k); an=math.atan2(dy,dx)+(r-.5)*1.5; d=R*.95+u*(420+700*r2); X=C[0]+math.cos(an)*d; Y=C[1]+math.sin(an)*d+560*u*u; s=(9+22*r3)*(1+1.2*u); ro=r*6+u*9*(1 if k%2 else -1); c,q_=math.cos(ro),math.sin(ro); f=.35+.65*abs(math.cos(u*11+k))
@@ -74,4 +74,4 @@ def scraps(S,p,C,R):
 def cross(S,p):
     """the shadow of a great wing runs over his face"""
     u=(p-FC0-.125)/.875
-    if 0<=u<=1.: S.sprite('assets/cut/s10/six_wing.png',lerp(1500,-1500,u),lerp(-60,40,u),w=2300,rot=-18+10*u,flat=1.,flatcol=(.05,.02,.13),opacity=.50,edge=0,sharp=4.,screen=True)
+    if 0<=u<=1.: S.sprite('assets/cut/s10/six_wing.png',lerp(1500,-1500,u),lerp(-60,40,u),w=2300,rot=-18+10*u,flat=1.,flatcol=(.05,.02,.13),opacity=.52,edge=0,sharp=3.4,screen=True)

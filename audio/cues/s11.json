@@ -10,9 +10,9 @@
 {"t":1.95,"s":"syn:whoosh","g":-15,"k":{"d":0.66,"seed":1112,"up":false,"lo":300,"hi":2600,"l":-0.2,"r":-0.35,"peak":0.7},"note":"the rabbit jumps down"},
 {"t":2.625,"s":"syn:thud","g":-6,"k":{"f":82,"d":0.5},"pan":-0.35,"key":"THE HORN RABBIT LANDS"},
 {"t":2.875,"s":"syn:breath","g":-10,"k":{"d":0.35,"seed":1113,"lo":400,"hi":2800},"pan":-0.35,"note":"he fills his cheeks"},
-{"t":3.25,"s":"sfx_cow_horn","g":-3,"in":0.17,"hit":0.21,"len":0.72,"a":0.01,"r":0.08,"rate":0.92,"pan":-0.2,"key":"ONE RUDE BLAST"},
+{"t":3.25,"s":"sfx_cow_horn","g":-5,"in":0.17,"hit":0.21,"len":0.72,"a":0.01,"r":0.08,"rate":0.92,"pan":-0.2,"key":"ONE RUDE BLAST"},
 {"t":3.27,"s":"syn:pop","g":-10,"k":{"p":1.1},"pan":0,"note":"his hat"},
-{"t":3.5,"s":"syn:many","g":-7,"k":{"kind":"pop","at":[0,0.05,0.1],"p":1.4,"dp":0.4,"l":0.25,"r":0.5},"key":"the hats of the three women"},
+{"t":3.5,"s":"syn:many","g":-9,"k":{"kind":"pop","at":[0,0.05,0.1],"p":1.4,"dp":0.4,"l":0.25,"r":0.5},"key":"the hats of the three women"},
 {"t":3.7,"s":"syn:flutter","g":-10,"k":{"d":0.95,"r0":11,"r1":15,"seed":1150},"env":[[0,0],[0.95,-9]],"pan":[[0,0],[0.9,0.6]],"note":"the hats are birds, away"},
 {"t":4.5,"s":"syn:laugh","g":-7,"k":{"n":6,"p":0.62,"seed":1152,"every":0.14},"pan":0,"key":"HE LAUGHS","note":"and the piper with him"},
 

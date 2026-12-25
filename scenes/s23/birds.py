@@ -1,10 +1,10 @@
 """The pigeons, drawn after the painter's own (round head, full breast, dark bars on the wing): 7 drawings in 4 plumages, facing right. -> assets/cut/s23/birds/<col>_<pose>.png, 480 x 480, origin = centre."""
 import skia,numpy as np,math,os
 OUT='assets/cut/s23/birds/'; N=480
-COL=dict(ash=dict(body=(146,142,154),wing=(178,174,182),tip=(84,78,90),hi=(226,224,228),neck=(112,98,122),line=(62,54,60)),
- white=dict(body=(226,218,206),wing=(243,238,228),tip=(186,174,162),hi=(255,252,244),neck=(212,202,190),line=(118,98,86)),
- umber=dict(body=(96,80,78),wing=(128,108,100),tip=(58,48,50),hi=(182,164,152),neck=(78,62,66),line=(40,32,34)),
- roux=dict(body=(228,214,198),wing=(182,112,76),tip=(116,66,50),hi=(244,226,204),neck=(196,140,108),line=(92,58,46)))
+COL=dict(ash=dict(body=(122,122,128),wing=(150,151,156),tip=(84,82,90),hi=(196,198,202),neck=(98,94,106),line=(92,88,94)),
+ white=dict(body=(214,208,198),wing=(236,232,224),tip=(178,170,164),hi=(250,247,240),neck=(202,194,184),line=(150,138,128)),
+ umber=dict(body=(88,80,78),wing=(112,102,98),tip=(64,57,58),hi=(158,148,140),neck=(74,66,68),line=(62,55,56)),
+ roux=dict(body=(120,92,78),wing=(134,104,90),tip=(88,66,58),hi=(190,168,150),neck=(108,76,64),line=(84,62,54)))
 C=lambda c,a=1.:skia.Color4f(c[0]/255,c[1]/255,c[2]/255,a)
 def smooth(P,close=True):
     P=[np.array(p,float) for p in P]; n=len(P); p=skia.Path(); p.moveTo(*map(float,P[0]))
@@ -14,7 +14,7 @@ def smooth(P,close=True):
     return p
 class Draw:
     def __init__(s,cv,k,seed): s.c=cv; s.k=k; s.r=np.random.RandomState(seed)
-    def fill(s,path,col,line=5.5,la=.9):
+    def fill(s,path,col,line=5.5,la=.42):
         s.c.drawPath(path,skia.Paint(skia.Color4f(*C(col)),AntiAlias=True)) if False else s.c.drawPath(path,skia.Paint(AntiAlias=True,Color4f=C(col)))
         if line: s.c.drawPath(path,skia.Paint(AntiAlias=True,Color4f=C(s.k['line'],la),Style=skia.Paint.kStroke_Style,StrokeWidth=line,StrokeJoin=skia.Paint.kRound_Join))
     def strokes(s,path,lines,cols,w=(3,7),a=(.35,.8)):
@@ -75,7 +75,7 @@ def make():
             a=np.zeros((N*S,N*S,4),np.uint8); su=skia.Surface(a); cv=su.getCanvas(); cv.scale(S,S); cv.translate(N/2,N/2); pose(Draw(cv,k,j*10+i+1),n); su.flushAndSubmit() if hasattr(su,'flushAndSubmit') else None; b=a.astype(np.float32).reshape(N,S,N,S,4).mean((1,3)); al=b[...,3:]
             if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: b=b[...,[2,1,0,3]]
             rgb=b[...,:3]*255/np.maximum(al,1); r=np.random.RandomState(j*31+i); import cv2
-            g=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),1.4); g2=cv2.resize(r.normal(0,1,(40,40)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC); rgb=rgb*(1+.10*g/g.std()*.55+.05*g2)[...,None]
+            g=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),1.4); g2=cv2.resize(r.normal(0,1,(40,40)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC); rgb=rgb*(1+.10*g/g.std()*.9+.09*g2)[...,None]; wob=cv2.GaussianBlur(r.normal(0,1,(N,N,2)).astype(np.float32),(0,0),6); wob=wob/wob.std()*2.6; Yg,Xg=np.mgrid[0:N,0:N].astype(np.float32); pm=cv2.remap(np.dstack([rgb*al/255,al]).astype(np.float32),Xg+wob[...,0],Yg+wob[...,1],cv2.INTER_LINEAR); pm=cv2.GaussianBlur(pm,(0,0),1.6); al=pm[...,3:]; rgb=pm[...,:3]*255/np.maximum(al,1)
             o=np.dstack([np.clip(rgb,0,255),al[...,0]]).astype(np.uint8); from PIL import Image; Image.fromarray(o).save(OUT+f'{c}_{n}.png'); im=Image.fromarray(o).resize((240,240),Image.LANCZOS); s=Image.fromarray(sheet[j*240:j*240+240,i*240:i*240+240]); s.paste(im,(0,0),im); sheet[j*240:j*240+240,i*240:i*240+240]=np.asarray(s)
     from PIL import Image; Image.fromarray(sheet).save('out/tmp_s23/birdsheet.png')
 if __name__=='__main__': make()

@@ -41,6 +41,7 @@ What the scene must say: the great ones go home; the small ones stay; the hole i
 - `scenes/s19` is pinned to a kept copy of the old page (out/versions/s19_s18page4). The last frame keeps the same camera, vine, seats and pale needle holes.
 - Going home (`great18.py`): each stops at the edge, says goodbye in its own way, goes in by itself. The pyramids are out. `glow()` in `scene.py` opens the light before each one and less each time.
 - The copy before this round: out/versions/s18_c1r1/.
+- Known: the hellmouth narrows its jaws but cannot shut them (its two pictures break apart at the hinge beyond about 13 degrees). The Fool bows his head over the torn sleeve, his eyes stay on the hole. He does not take the daisy the poet holds out.
 
 ---
 Below: the notes of version 2 and 1, kept as history. Their times are no longer true.

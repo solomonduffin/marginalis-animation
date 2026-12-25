@@ -61,6 +61,11 @@ def hat():
     """his hat again, along its painted edge"""
     k=[(1392,673),(1399,665),(1421,653),(1441,645),(1452,633),(1470,620),(1494,612),(1525,609.5),(1554,611),(1576,616),(1588,624),(1603,630),(1625,633),(1641,639),(1648,648),(1645,657),(1630,668),(1603,678),(1570,686),(1525,692.5),(1485,697),(1454,698),(1425,693),(1403,684)]
     a=curve(k); out('red','hat2',NS,a)
+def head2():
+    """his painted head as it is, with the painted hair whole on both sides; the hat lies over it and never leaves it"""
+    A=smooth(mask('red')); own=A*un([(1440,680),(1441,717),(1449,729),(1463,741),(1482,755),(1500,764),(1530,766),(1556,757),(1574,738),(1586,722),(1604,726),(1620,722),(1622,680)])/255
+    red=np.clip((NS[...,2]-NS[...,1]-70)/14,0,1); own=own*np.where(((XX>1580)|(XX<1474))&(YY>712),1-G(np.clip((NS[...,2]-NS[...,1]-44)/12,0,1),.8),1); br=np.interp(np.arange(W),[1383,1408,1420,1460,1510,1562,1612],[684,692,698,702,701,693,678])[None]
+    c,_=lay('red/face'); k=np.clip((YY-br-1)/2,0,1)[...,None]; c=c*(1-k)+NS*k; f=un([(1452,690),(1600,680),(1606,700),(1452,712)])*(YY<br+6); out('red','head2',c,np.maximum(own,f))
 def curve(k,s=.6):
     from scipy.interpolate import splprep,splev
     q=np.array(k+k[:1],float); t,_=splprep(q.T,s=len(k)*.3,per=True); x,y=splev(np.linspace(0,1,600),t); z=np.zeros((H,W),np.uint8); cv2.fillPoly(z,[(np.stack([x,y],1)*16).round().astype(np.int32)],255,cv2.LINE_AA,4); return G(z,s)
@@ -86,14 +91,14 @@ def secbody():
     B.fill(B.path([(2362,724),(2432,724),(2440,752),(2446,782),(2400,796),(2362,790),(2352,770)]),(120,92,70))      # the neck in the shade of hat and hair
     st=B.path([(2404,783),(2424,777),(2446,779),(2463,788),(2472,799),(2460,806),(2440,803),(2410,800)]); B.fill(st,(146,56,38)); B.c.save(); B.c.clipPath(st,True)
     for i in range(60): x=R.uniform(2404,2488); y=R.uniform(776,818); B.ink(B.path([(x,y),(x+R.uniform(3,8),y+R.uniform(1,4))],False),[(190,96,44),(132,44,34),(206,160,76)][R.randint(3)],1.5,.7)
-    B.c.restore(); B.ink(B.path([(2314,745),(2323,758),(2337,771)],False),(168,164,160),6); cl=[(2334,768),(2348,779),(2374,786),(2404,785),(2428,775),(2442,766)]; B.ink(B.path(cl,False),(120,116,118),13); B.ink(B.path(cl,False),(196,194,190),10); 
+    B.c.restore(); B.ink(B.path([(2321,757),(2328,764),(2337,771)],False),(150,128,98),5); cl=[(2334,768),(2348,779),(2374,786),(2404,785),(2428,775),(2442,766)]; B.ink(B.path(cl,False),(120,116,118),13); B.ink(B.path(cl,False),(196,194,190),10); 
     for i in range(26): u=R.uniform(0,.98)*(len(cl)-1); j=int(u); p=np.array(cl[j])+(np.array(cl[j+1])-cl[j])*(u-j)+[0,R.uniform(-4,4)]; d=(np.array(cl[j+1])-cl[j]); d=d/np.linalg.norm(d)*6; B.ink(B.path([tuple(p-d),tuple(p+d)],False),(226,226,222) if R.rand()<.6 else (150,146,146),1.6,.7)
     br,ba=B.done(.05,7); k=(a/255)[...,None]; ba=G(ba,.5); n=br*(1-k)+c*k; out('right','torso2',np.where((a+ba>0)[...,None],n,c),np.maximum(a,ba))
 def flask():
     """the painter's own leather flask; only the side that touched the skirt and the loop have been closed"""
     al=curve([(1212,503),(1221,499),(1229,506),(1232,522),(1236,536),(1246,548),(1255,562),(1259,578),(1257,594),(1250,607),(1238,615),(1222,616),(1212,610),(1208,596),(1207,574),(1207,552),(1209,534),(1210,518)],.7); c=NS.copy(); k=np.clip((1213-XX)/4,0,1)[...,None]; mv=cv2.remap(NS,(XX+7).astype(f32),YY.astype(f32),1); c=c*(1-k)+mv*.86*k
     d=cv2.distanceTransform((al>120).astype(np.uint8),cv2.DIST_L2,5); e=np.clip((3-d)/3,0,1)[...,None]*np.clip((YY-512)/8,0,1)[...,None]*.5; c=c*(1-e)+np.array([44,52,96],f32)*e
-    B=Brush(1195,480,50,50); B.ink(B.path([(1213,512),(1211,502),(1217,496),(1225,498),(1227,508)],False),(104,62,48),3.4); B.ink(B.path([(1213,512),(1211,502),(1217,496),(1225,498),(1227,508)],False),(172,122,92),1.3,.8); br,ba=B.done(.08,3); c,al=over(c,al,br,ba); mx=np.float32([[1.16,0,-.16*1218],[0,1,0]]); out('woman','flask',cv2.warpAffine(c,mx,(W,H),flags=cv2.INTER_CUBIC),cv2.warpAffine(al,mx,(W,H)))
+    B=Brush(1195,480,50,50); B.ink(B.path([(1213,512),(1211,502),(1217,496),(1225,498),(1227,508)],False),(104,62,48),3.4); B.ink(B.path([(1213,512),(1211,502),(1217,496),(1225,498),(1227,508)],False),(172,122,92),1.3,.8); br,ba=B.done(.08,3); c,al=over(c,al,br,ba); lum=c.mean(-1,keepdims=True); c=lum+(c-lum)*.84; c=c*.74+np.array([116,146,176],f32)*.26; c=G(c,.5); mx=np.float32([[1.16,0,-.16*1218],[0,1,0]]); out('woman','flask',cv2.warpAffine(c,mx,(W,H),flags=cv2.INTER_CUBIC),cv2.warpAffine(al,mx,(W,H)))
 def armup():
     """her other arm, the one she holds the basket with, seen in the mirror: the painter's sleeve, linen and hand"""
     al=curve([(1087,302),(1096,297),(1107,301),(1111,318),(1111,345),(1112,362),(1124,377),(1138,384),(1136,404),(1122,414),(1106,412),(1094,404),(1084,394),(1079,378),(1077,352),(1079,334),(1086,326)],.6); c=NS.copy(); li=NS[446:478,1207:1217].reshape(-1,3).mean(0); z=G(un([(1080,330),(1108,330),(1110,366),(1098,378),(1084,384),(1080,360)]),1.5)[...,None]/255; hi=NS-G(NS,5); c=c*(1-z*.75)+(li*1.02+hi*1.1)*z*.75
@@ -121,11 +126,11 @@ def armdown():
     d=cv2.distanceTransform((al>120).astype(np.uint8),cv2.DIST_L2,5); e=np.clip((2.2-d)/2,0,1)[...,None]*.35; c=c*(1-e)+np.array([92,96,108],f32)*e; out('woman','armdn',c,al)
 def redbody():
     """his left shoulder keeps the painter's folds"""
-    c,a=lay('red/torso'); z=G(un([(1588,724),(1614,727),(1640,744),(1662,772),(1668,810),(1600,800),(1584,770)]),2)/255*(smooth(mask('red'))>200); k=z[...,None]; c=c*(1-k)+NS*k; out('red','torso2',c,np.maximum(a,z*255*(XX<1640)))
+    c,a=lay('red/torso'); z=G(un([(1588,724),(1614,727),(1640,744),(1662,772),(1668,810),(1600,800),(1584,770)]),2)/255*(smooth(mask('red'))>200); k=z[...,None]; c=c*(1-k)+NS*k; a=np.maximum(a,z*255*(XX<1640)); z=np.maximum(un([(1436,708),(1470,720),(1484,738),(1484,758),(1436,752)]),un([(1578,740),(1590,718),(1628,704),(1630,738),(1590,748)]))/255*np.clip((NS[...,2]-NS[...,1]-40)/12,0,1)*(smooth(mask('red'))/255); z=G(z,.8); k=(z*(1-a/255))[...,None]; c=c*(1-k)+NS*k; out('red','torso2',c,np.maximum(a,z*255))
 def sky():
     """the added upper sky as light and as warm as the painted one"""
     a=cv2.imread(PL+'land.png').astype(f32); N=300; t=np.linspace(1,0,N)[:,None,None]; old=1-t*np.array([.045,.115,.20],f32); new=1-t*np.array([-.005,.03,.065],f32); a[:N]*=new/old; y=np.arange(a.shape[0])[:,None,None]; k=np.clip((430-y)/160,0,1)*np.clip((y+60)/300,0,1); lum=a.mean(-1,keepdims=True); k=k*np.clip((lum-150)/18,0,1); a*=1+k*np.array([.0,.025,.055],f32); cv2.imwrite(PL+'land2.png',np.clip(a,0,255).astype(np.uint8))
 EY=dict(rot=13,s=1.10,x=1511,y=711); EYEBAND=[(1400,700),(1418,690),(1440,682),(1462,680),(1474,686),(1476,706),(1468,716),(1456,722),(1456,734),(1438,738),(1428,728),(1408,728),(1402,716)]
 if __name__=='__main__':
-    for n in sys.argv[1:] or ['face','hat','sec','secbody','flask','armup','bread','sitlegs','armdown','redbody','sky']: globals()[n]()
+    for n in sys.argv[1:] or ['face','hat','head2','sec','secbody','flask','armup','bread','sitlegs','armdown','redbody','sky']: globals()[n]()
     json.dump(META,open(D+'parts.json','w'),indent=0)

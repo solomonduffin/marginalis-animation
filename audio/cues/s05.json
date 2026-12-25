@@ -42,9 +42,9 @@
 {"t": 18.25, "s": "syn:thud", "g": -6, "k": {"f": 62, "d": 0.5}, "key": "IT DROPS OVER HIS EYES"},
 {"t": 18.25, "s": "syn:hat", "g": -10, "k": {"seed": 526}},
 {"t": 18.875, "s": "syn:tink", "g": -15, "k": {"f": 784, "q": 0.05}, "note": "his fingers hook under the rim"},
-{"t": 19.0, "s": "syn:crown", "g": -3, "rev": 0.25, "key": "POWER: gold eyes. The biggest moment"},
-{"t": 19.0, "s": "syn:bloom", "g": -3, "k": {"d": 1.4, "f": 98}, "len": 1.75, "r": 0.4, "bus": "music", "rev": 0.3, "note": "the big chord, G and D"},
-{"t": 19.0, "s": "syn:thud", "g": -7, "k": {"f": 49, "d": 1.2}},
+{"t": 19.0, "s": "syn:crown", "g": -6, "rev": 0.25, "key": "POWER: gold eyes. The biggest moment"},
+{"t": 19.0, "s": "syn:bloom", "g": -6, "k": {"d": 1.4, "f": 98}, "len": 1.75, "r": 0.4, "bus": "music", "rev": 0.3, "note": "the big chord, G and D"},
+{"t": 19.0, "s": "syn:thud", "g": -10, "k": {"f": 49, "d": 1.2}},
 {"t": 19.1, "s": "syn:ringtone", "g": -12, "k": {"d": 5.5}, "in": 0.5, "len": 3.6, "a": 0.4, "r": 0.3, "bus": "music", "env": [[0, 0], [1.35, 0], [1.5, -7], [3.6, -9]], "note": "his ring stays, small, under the Marotte and over the cut until the cloth of s06 goes up (0.25)"},
 {"t": 20.56, "s": "syn:bell", "g": -9, "pan": -0.15, "rev": 0.12, "sp": "air", "key": "THE MAROTTE beams up at him: her bell"},
 {"t": 21.25, "s": "syn:bell", "g": -16, "pan": -0.15, "rev": 0.12, "sp": "air", "key": "her smile is gone: the bell once more, very small"}

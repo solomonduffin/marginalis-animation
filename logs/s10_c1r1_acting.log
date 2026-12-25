@@ -1,0 +1,14 @@
+[queue] acting s10 frames: waiting for gpu, 10 in line
+  0.02  film 4:01.0   8.00 s            shock eyes:wide
+  8.02  film 4:09.0   2.88 s            concentrate eyes:left mouth:flat
+ 10.89  film 4:11.9   1.38 s            happy eyes:left
+ 12.27  film 4:13.3   2.00 s            shock eyes:wide
+ 14.27  film 4:15.3   1.50 s            worry brows:sad eyes:left
+ 15.77  film 4:16.8   2.50 s            worry brows:sad eyes:wide
+ 18.27  film 4:19.3   1.50 s            happy
+ 19.77  film 4:20.8   5.50 s            worry brows:sad eyes:wide
+ 25.27  film 4:26.3   1.62 s            worry brows:sad eyes:up
+ 26.89  film 4:27.9   4.75 s            worry brows:sad eyes:wide
+
+s10: on screen 31.6 s, 10 faces (0.32 a second, limit 0.70), 0 too short, half of the faces last over 2.25 s, body at rest 86 % of the time (aim: 40 or more; walking and falling count as moving)
+PASS

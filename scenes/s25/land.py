@@ -36,12 +36,17 @@ def ground(S,t,p):
                     f1,x,y,h,f=T_(sg*X,k,(i,sg,q)); L.append((y,lambda a=(f1,x,y,h,f):(S.points([[a[1],a[2]-1]],[[a[3]*.42,a[3]*.07]],[(.05,.03,.04,.4)]),S.sprite(a[0],a[1],a[2],h=a[3],flip=a[4],anchor=(.5,1),shadow=.3,shadow_blur=6,shadow_off=(4,5)))))
         [f() for y,f in sorted(L,key=lambda q:q[0])]
     grade(S,g,S.L,fire(t),darkness(t),0.,hy=S.project(0,HZ)[1],floor=1.,amb=.80)
-TREEX,TREEH=-545.,480.; TREEP=C6+'ph_a.png'
-def standing_tree(S,t):
-    foot(S,TREEX,446,110); figs(S,t,lambda:S.sprite(TREEP,TREEX,446,h=TREEH,anchor=(.5,1),edge=.5),off=(12,12),drop=.36)
+TREEH=440.; TY=356.; TREES=[(-262,'a'),(-478,'c'),(-694,'e')]; PULL=1      # his row of trees behind the line of people; the second one is pulled out before our eyes
+def tree_(S,x,y,r=0.,n='a',root=False,**k):
+    """a tree of the row; (x,y) the foot of its trunk; with its root, when it is out: a carrot"""
+    a=math.radians(r)
+    if root: S.sprite(S25+'root.png',x+12*math.sin(a),y-12*math.cos(a),h=172,w=None,rot=r,anchor=(.5,.0),bright=1.25,sat=1.2,**k)
+    S.sprite(C6+f'ph_{n}.png',x,y,h=TREEH,rot=r,anchor=(.5,1),edge=.5,**k)
+def tree_row(S,t,which,dy=0.):
+    for i in which: x,n=TREES[i]; foot(S,x,TY,110); figs(S,t,lambda:tree_(S,x,TY+dy,0,n),off=(12,12),drop=.36)
 def tower(S,t,p):
     """far off: his broken tower, and he, both hands on his head"""
-    k=.36; x,y=-742.-(500 if CLOCK['ROLL']<=t<CLOCK['HATS'] else 0),-172.
+    k=.50; x,y=-815.-(500 if CLOCK['ROLL']<=t<CLOCK['HATS'] else 0),-128.
     def fn():
         S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); h=560*k*1.1; X,Y=x+6*k,y+16*k; b=dict(root=(2*math.sin(p*1.5),0,0),head=6,torso=-3); b.update(onhead(S.fool,X,Y,h,b,True,0,2,p)); S.fool.draw(X,Y,h,t=p,pose=add(dangle(p,.5,1.),b),face='worry',swap={'eyes':'wide'},show=('robe','crown','openL','openR'),sleeves='front',seed=2,flip=True); S.sprite(S.twf,x,y-150*k,w=660*k,anchor=(.5,0))
-    figs(S,t,fn,off=(6,9),drop=.35,amb=1.1)
+    figs(S,t,fn,off=(6,9),drop=.35,amb=1.15,own=.7)

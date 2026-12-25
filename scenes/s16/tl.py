@@ -30,21 +30,21 @@ CAM=[(16.7,(0,-12,0, 0,0,0, 3200)),(20.4,(0,-20.5,-3.1, 0,0,-.75, 1640)),(21.6,(
 G0,G1,G2=20.125,25.875,28.22; CLICK=26.60; LEAVEP=23.50      # the plaster frames of the close shot were made on this clock (version 1)
 # VERSION 2 (24 December, 13:00). t = seconds on the screen, T = the old clock the plaster was made on.
 # AFTER THE FIRST VIEWING OF THE WHOLE FILM (24 December, 15:10): 29 s. One wide shot up to the measuring: the ball falls to points, the points ripple, the ripple closes into a surface, the surface opens as the eye. Then the close shot.
-C0,C1=4.375,5.625            # the rippled disc closes into the ball (frames `clo`, 0..NCLO, one for every picture)
-OPEN=8.075                   # the wings are out, the lids part
-GO0,GO1=9.25,9.95            # the camera goes to him
-S0=14.5                      # the cut into the last close shot
+C0,C1=4.75,6.25              # the rippled disc closes into the ball (frames `clo`, 0..NCLO, one for every picture)
+OPEN=8.0                     # the wings are out, the lids part: slowly, and large in the picture (cam(): wz)
+GO0,GO1=9.85,10.55           # the camera goes to him
+S0=14.625                    # the cut into the last close shot
 SB0,SB1=9.8,11.9             # frames of the closing ball, numbered by the screen of version 2 (out/frames3d/s16/sph): not shown any more
-LID0,LID1=27.0,28.25         # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
-NLID=32; LIDK=[None]; LIDT=122.30
+LID0,LID1=27.25,28.35        # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
+NLID=26; LIDK=[None]; LIDT=122.30
 SPIZ=(1.30,400.,-10.)
-WARP=[(0,0),(.3,.85),(1.85,4.3),(2.3,5.5),(3.95,8.7),(C0-1e-4,9.6),(C0,16.7),(C1,17.35),(6.025,18.45),(OPEN,20.25),(8.475,20.85),(8.75,21.7),(GO0,21.8),(GO1,23.1),(GO1+.2,23.15),(S0,23.6)]
+WARP=[(0,0),(.3,.85),(1.9,4.3),(2.75,5.5),(4.3,8.7),(C0-1e-4,9.6),(C0,16.7),(C1,17.35),(6.6,18.45),(OPEN,20.25),(8.9,20.85),(9.2,21.7),(GO0,21.8),(GO1,23.1),(GO1+.2,23.15),(S0,23.6)]
 OLDW=[(0,0),(.4,.85),(2.75,4.5),(3.4,5.25),(5.7,8.75),(SB0,12.40),(10.3,16.2),(11.0,17.6),(SB1,18.45)]      # the clock on which `sph` was numbered
 def sph_at(T): return float(np.interp(T,[b for _,b in OLDW],[a for a,_ in OLDW]))
-PLK=[(S0,21.96),(21.2,22.36),(22.1,23.15),(24.1,23.25),(24.9,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
+PLK=[(S0,21.96),(22.0,22.36),(22.8,23.15),(24.6,23.25),(25.4,22.40),(LID0,22.30)]      # close shot: the eye looks at him; down to the palm while he gives; at him again
 def pl(s): return 100.+float(np.interp(s,[a for a,_ in PLK],[b for _,b in PLK]))
 def W_(s): return pl(s) if s>=S0 else clo_cam((s-C0)/(C1-C0)) if C0<=s<C1 else float(np.interp(s,[a for a,_ in WARP],[b for _,b in WARP]))
-def lidk(s): return .92*(1-s3((s-LID0)/(LID1-LID0)))      # how far the eye is open while it closes for good
+def lidk(s): return .92*(1-s3((s-LID0)/(LID1-LID0)/.93))      # how far the eye is open while it closes for good
 def tp(t): return t-98.5 if t>90 else t      # the clock of everything that only breathes; meets the old clock again at G2
 EB=(400,-235); KB=430.; DB=9.; RB=np.array([.2,-2.3,-2.70])      # where the eye stands on the screen in the close shot, pixels per unit there, distance
 CB=RB-np.array([EB[0]/KB,DB,-EB[1]/KB]); CB=np.array([RB[0]-EB[0]/KB,RB[1]-DB,RB[2]+EB[1]/KB]); FB=KB*DB
@@ -55,11 +55,14 @@ PALM=(-121.,66.)      # where the Compass lies on his open hand (screen, centre 
 def comp_path(s):
     """the Compass after it leaves the hand, close shot: hangs a moment over the palm, then rises past the great pupil and out of the picture. x, y, turn"""
     k=spline(s,[(LEAVEP,(*PALM,-107.)),(LEAVEP+.45,(PALM[0]+10,PALM[1]-46,-99.)),(LEAVEP+1.0,(PALM[0]+95,PALM[1]-190,-52.)),(LEAVEP+1.55,(PALM[0]+225,PALM[1]-430,-16.)),(LEAVEP+2.05,(PALM[0]+330,PALM[1]-760,-4.))]); return k
+def wz(t):
+    """round 2 of repairs: the lens goes in on the being before its lids part, and gives way again when the camera goes to him"""
+    return 1. if not 19.<t<23.1 else 1.9**(ramp(t,19.1,20.25)*(1-ramp(t,21.6,23.1)))
 def cam(t):
     if t>90:
         if t-100<G1: return camB()
         k=keys(t-100,CAMC,lambda u:1-(1-cl(u))**3); C,T,F=k[:3],k[3:6],k[6]; f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); return C,r,np.cross(r,f),f,F
-    k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]
+    k=keys(t,CAM); C,T,F=k[:3],k[3:6],k[6]*wz(t)
     if t<4.6: d=5.8+6.2*ramp(t,.4,4.5); C=np.array([0,-d,0.]); F=d*3200/12       # starts with scene 15's lens and draws back while it closes: the solid keeps its size
     f=T-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); return C,r,u,f,F
 def project(P,t):
@@ -78,8 +81,9 @@ def height(x,y,t):
     P,A=sources(t); h=0
     for (a,b),k in zip(P,A): r=np.sqrt((x-a)**2+(y-b)**2+.0025); h=h+k*np.sin(2*np.pi*r/LAM-OM*t)/(1+1.5*r)
     return h
+SEAM=.42      # where the sheet is joined (part of a turn): at the back, out of sight
 def wave(nu,nv,t,amp=1.):
-    u,v=uv(nu,nv); a=2*np.pi*u; r=.02+(RMAX-.02)*v**.8; x,y=r*np.cos(a),r*np.sin(a); e=1-np.clip((r-RMAX*.86)/(RMAX*.14),0,1)**2; return np.stack([x,y,amp*.075*height(x,y,t)*e],-1)
+    u,v=uv(nu,nv); a=2*np.pi*(u+SEAM); r=.02+(RMAX-.02)*v**.8; x,y=r*np.cos(a),r*np.sin(a); e=1-np.clip((r-RMAX*.86)/(RMAX*.14),0,1)**2; return np.stack([x,y,amp*.075*height(x,y,t)*e],-1)
 def catenoid(nu,nv,k): 
     u,v=uv(nu,nv); a=2*np.pi*(u-.5); w=(v-.5)*2.9; c,s=math.cos(k),math.sin(k); return np.stack([c*np.sinh(w)*np.sin(a)+s*np.cosh(w)*np.cos(a),-c*np.sinh(w)*np.cos(a)+s*np.cosh(w)*np.sin(a),a*c+w*s],-1)
 def enneper(nu,nv,R=1.5,n=2):
@@ -162,7 +166,7 @@ def sphere(nu,nv,r=1.,b0=1e-3): u,v=uv(nu,nv); a,b=2*np.pi*u,b0+(np.pi-.001-b0)*
 def lid(nu,nv,up,op):
     """half a thin dome in front of the eye; op 0 shut .. 1 open"""
     u,v=uv(nu,nv); q=1-np.abs(2*u-1); side=np.where(u<.5,1.,-1.); r=1.075-side*.012*(1-q**8*0); az=(v-.5)*np.pi*1.02; el=q*np.pi*.5; el=el; P=np.stack([r*np.sin(az),-r*np.cos(az)*np.sin(el),r*np.cos(az)*np.cos(el)],-1)   # q=1: the rim, facing us
-    a=(90*op-(1-op)*.6)*D2R; P=P@rx(-a).T
+    a=(90*op-(1-op)*1.6)*D2R; P=P*(1.004 if up else 1.)@rx(-a).T
     return P*[1,1,1 if up else -1]
 def tube(nu,nv,R,r,a0,a1): u,v=uv(nu,nv); a=a0+(a1-a0)*u; b=2*np.pi*v; q=R+r*np.cos(b); return np.stack([q*np.cos(a),r*np.sin(b),q*np.sin(a)],-1)
 def spire(nu,nv,L,r,cur):
@@ -308,7 +312,7 @@ NCLO=30; TCLO=9.6
 def clo_cam(u): return 16.7+(17.35-16.7)*s3(cl(u))      # the clock of camera and light while it closes: ends where the being begins
 def clo_mesh(nu,nv,u):
     """the sheet of the wave, bent more and more until its rim meets at one point; the ripples die away"""
-    k=max(s3(cl(u/.94)),1e-3); t=TCLO+2.5*(u-.5*u*u); a,v=uv(nu,nv); a=2*np.pi*a; q=.004+.996*v**.8; L=RMAX+(np.pi-RMAX)*k; R=L/(k*np.pi); th=q*k*np.pi; x0,y0=RMAX*q*np.cos(a),RMAX*q*np.sin(a); h=.075*height(x0,y0,t)*(1-np.clip((q-.86)/.14,0,1)**2)*(1-ramp(u,.25,.85))
+    k=max(s3(cl(u/.94)),1e-3); t=TCLO+2.5*(u-.5*u*u); a,v=uv(nu,nv); a=2*np.pi*(a+SEAM); q=.004+.996*v**.8; L=RMAX+(np.pi-RMAX)*k; R=L/(k*np.pi); th=q*k*np.pi; x0,y0=RMAX*q*np.cos(a),RMAX*q*np.sin(a); h=.075*height(x0,y0,t)*(1-np.clip((q-.86)/.14,0,1)**2)*(1-ramp(u,.25,.85))
     r=R-h; P=np.stack([r*np.sin(th)*np.cos(a),r*np.sin(th)*np.sin(a),R-r*np.cos(th)-R*(1-math.cos(k*math.pi/2))],-1); return P@main_pose(TCLO)[0].T
 # ---- the arm: from behind the ball down to an elbow in the picture, the forearm hangs, then lifts the open hand (frames `swg`, 0..18)
 HAT=(246.,250.); ELB=(850.,330.,-4.0); SHO=(590.,40.,-1.25); NSWG=18; SWING=84.
@@ -325,3 +329,10 @@ def harm(nu,nv,phi=0.):
     W=np.interp(g,[0,.12,.36,.50,.64,1.],[.186,.20,.225,.235,.225,.27])*k; D=np.interp(g,[0,.12,.36,.50,.64,1.],[.145,.165,.20,.225,.215,.26])*k; a=2*np.pi*uv(nu,2)[0][:,:1]; arm=J(C)[None]+(W*np.cos(a))[...,None]*J(N)[None]+(D*np.sin(a))[...,None]*J(B)[None]; arm=arm+(hand[:,:1]*2-hand[:,1:2]-arm[:,-1:])*(np.clip(1-g/.14,0,1)**2)[None,:,None]; return np.concatenate([arm,hand],1)      # it meets the wrist without a step
 def hturn(P,phi):
     E=unproj(*ELB); return (P-E)@ry(-phi*D2R).T+E if phi else P
+
+# ==== ROUND 2 OF REPAIRS (24 December, 20:00)
+SCR0,SCR1=4.25,S0            # plaster frames `scr`, numbered by the picture on the screen (second x 24): disc, closing, wings, the eye, the way to him, the measuring
+def scr_list(): return [f for f in range(int(SCR0*24),math.ceil(SCR1*24)+3) if f/24<GO1+.25 or f%3==0]
+def arm_wide(P,T):
+    """the hanging arm of the close shot, at the same place of the same ball in the wide shot: it comes out behind the ball while the camera goes to him"""
+    S=unproj(*SHO); g=ramp(T,21.85,23.0); return S+(P-S)*g-RB+root(T)

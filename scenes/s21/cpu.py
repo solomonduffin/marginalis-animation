@@ -33,7 +33,7 @@ class CPU:
         import contextlib
         @contextlib.contextmanager
         def g():
-            keep=s.im; s.im=np.zeros_like(keep); yield; s.im=keep*(1-opacity)+s.im*opacity
+            keep=s.im; s.im=keep.copy(); yield; s.im=keep*(1-opacity)+s.im*opacity
         return g()
     def frame(s,t):
         s.im=np.zeros((s.RH,s.RW,3),np.float32); s.post.clear(); scene.draw(s,t); a=s.im*np.array(s.post.get('gain',(1,1,1)),np.float32); return np.clip(a*255,0,255).astype(np.uint8)

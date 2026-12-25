@@ -3,7 +3,7 @@ python scenes/s15/lid.py make   -> assets/cut/s15/lid.png, scenes/s15/lid.npz (t
 import sys,os; sys.path[:0]=['scenes/s15','.']
 import numpy as np,cv2,skia,geo
 from PIL import Image
-N0=359; BOX=(860,60,480,480); W,H=1920,1080; ON=('vil_yellow','vil_green'); HID=('poet_rig','vil_redhood','vil_astronomer','vil_pointer')      # who is on the cap; who was hidden behind the castle and stays unseen
+N0=359; BOX=(860,60,480,480); W,H=1920,1080; ON=(); HID=('poet_rig','vil_redhood','vil_astronomer','vil_pointer')      # who is on the cap; who was hidden behind the castle and stays unseen
 FILE='scenes/s15/lid.npz'
 def world(t): return geo.ap(geo.body(geo.told(t)),geo.paper(t)).reshape(-1,3)
 def raster(t,box,ss=2,s=None,lim=None):
@@ -52,7 +52,7 @@ def make():
         if q[0] in ON+('castle',) and q[3]>0: lid|=I==-10-k
     print([(q[0],round(q[1],1),int((I==-10-k).sum())) for k,q in enumerate(T)])
     c,l,st,_=cv2.connectedComponentsWithStats(lid.astype(np.uint8)); g=1+int(np.argmax(st[1:,4])); m=(l==g); m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); fl=np.zeros((m.shape[0]+2,m.shape[1]+2),np.uint8); inv=(1-m).copy(); cv2.floodFill(inv,fl,(0,0),2); m=((m>0)|((inv==1)&(land>-.4))).astype(np.uint8)
-    a=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.); a=np.clip((a-.32)/.5,0,1); a=cv2.resize(a,(box[2],box[3]),interpolation=cv2.INTER_AREA); im=np.asarray(Image.open(f'out/frames3d/s15_ink/{N0:05d}.jpg').convert('RGB'))[box[1]:box[1]+box[3],box[0]:box[0]+box[2]]
+    a=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.); a=np.clip((a-.32)/.5,0,1); a=cv2.resize(a,(box[2],box[3]),interpolation=cv2.INTER_AREA); im=np.asarray(Image.open(f'out/frames3d/s15_rk/{N0:05d}.jpg').convert('RGB'))[box[1]:box[1]+box[3],box[0]:box[0]+box[2]]
     Image.fromarray(np.dstack([im,(a*255+.5).astype(np.uint8)])).save('assets/cut/s15/lid.png')
     # the visible cut: the lower border of the land on the cap (the men stand in front of it), in paper coordinates
     g_=(Ir>=0)&(cv2.morphologyEx((land>0).astype(np.uint8),cv2.MORPH_OPEN,np.ones((9,9),np.uint8))>0); c,l,st,_=cv2.connectedComponentsWithStats(g_.astype(np.uint8)); g_=l==1+int(np.argmax(st[1:,4])); pts=[]
@@ -108,4 +108,4 @@ def base(im,n):
 if __name__=='__main__':
     make(); _D.clear(); a=Image.open('assets/cut/s15/lid.png'); Z=Image.new('RGB',(a.width*2,a.height*4),'#b06090'); b=a.resize((a.width*2,a.height*2),3); Z.paste(b,(0,0),b)
     from PIL import ImageDraw
-    f=Image.open(f'out/frames3d/s15_ink/{N0:05d}.jpg').convert('RGB').crop((BOX[0],BOX[1],BOX[0]+BOX[2],BOX[1]+BOX[3])).resize(b.size,3); D=np.load(FILE); d=ImageDraw.Draw(f); d.line([tuple(((p+[960,540]-D['box'][:2])*2).tolist()) for p in D['pts']],fill=(255,220,0),width=3); Z.paste(f,(0,b.height)); Z.save(sys.argv[1])
+    f=Image.open(f'out/frames3d/s15_rk/{N0:05d}.jpg').convert('RGB').crop((BOX[0],BOX[1],BOX[0]+BOX[2],BOX[1]+BOX[3])).resize(b.size,3); D=np.load(FILE); d=ImageDraw.Draw(f); d.line([tuple(((p+[960,540]-D['box'][:2])*2).tolist()) for p in D['pts']],fill=(255,220,0),width=3); Z.paste(f,(0,b.height)); Z.save(sys.argv[1])

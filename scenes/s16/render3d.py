@@ -15,7 +15,7 @@ def math2(m,op,a,b=None,c=None):
         else: m.node_tree.links.new(x,n.inputs[i])
     return n.outputs[0]
 WIRE=[]; NW=[False]
-def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785,.745)):
+def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785,.745),per=False):
     """old plaster: engraved curvature lines, the marks of the scraper, stains, small pits, and a breath of spectrum where it is thinnest"""
     m=bpy.data.materials.new(name); m.use_nodes=True; l=m.node_tree.links; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.62; b.inputs['Specular IOR Level'].default_value=.22
     u=N(m,'ShaderNodeUVMap').outputs[0]; q=N(m,'ShaderNodeSeparateXYZ'); l.new(u,q.inputs[0]); U,V=q.outputs[0],q.outputs[1]
@@ -23,7 +23,10 @@ def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785
     def ln(x,k,M): f=math2(m,'MULTIPLY',math2(m,'PINGPONG',math2(m,'MULTIPLY',x,float(k)),.5),math2(m,'DIVIDE',M,float(k))); r=N(m,'ShaderNodeMapRange',interpolation_type='SMOOTHSTEP'); l.new(f,r.inputs[0]); r.inputs[1].default_value=0; r.inputs[2].default_value=width; r.inputs[3].default_value=1; r.inputs[4].default_value=0; return r.outputs[0]
     L=math2(m,'MAXIMUM',ln(U,lines[0],MU),ln(V,lines[1],MV))
     wv=N(m,'ShaderNodeValue'); wv.outputs[0].default_value=1.; WIRE.append(wv); L=math2(m,'MULTIPLY',L,wv.outputs[0])      # 0 in the close shot: there the engraving is drawn by scene.py and curves with the ball
+    if per:      # the grain runs on across the join of the sheet: u goes round a circle
+        a_=math2(m,'MULTIPLY',U,2*math.pi); cu,su=math2(m,'COSINE',a_),math2(m,'SINE',a_)
     def noise(sx,sy,det=4,ro=.6):
+        if per: q_=N(m,'ShaderNodeCombineXYZ'); l.new(math2(m,'MULTIPLY',cu,sx/6.283),q_.inputs[0]); l.new(math2(m,'MULTIPLY',su,sx/6.283),q_.inputs[1]); l.new(math2(m,'MULTIPLY',V,sy),q_.inputs[2]); n=N(m,'ShaderNodeTexNoise'); l.new(q_.outputs[0],n.inputs['Vector']); n.inputs['Scale'].default_value=1; n.inputs['Detail'].default_value=det; n.inputs['Roughness'].default_value=ro; return n.outputs[0]
         mp=N(m,'ShaderNodeMapping'); l.new(u,mp.inputs[0]); mp.inputs['Scale'].default_value=(sx,sy,1); n=N(m,'ShaderNodeTexNoise'); l.new(mp.outputs[0],n.inputs['Vector']); n.inputs['Scale'].default_value=1; n.inputs['Detail'].default_value=det; n.inputs['Roughness'].default_value=ro; return n.outputs[0]
     k=lines[0]/40.; stain=noise(5*k,4,5,.62); scrape=noise(230*k,7,3,.7); scrape2=noise(16*k,150,3,.7); pits=noise(150*k,95,2,.5); pit=N(m,'ShaderNodeMapRange'); l.new(pits,pit.inputs[0]); pit.inputs[1].default_value=.70; pit.inputs[2].default_value=.76; pit.inputs[3].default_value=0; pit.inputs[4].default_value=1
     tone=math2(m,'MULTIPLY_ADD',stain,.42,.76); tone=math2(m,'MULTIPLY',tone,math2(m,'MULTIPLY_ADD',scrape,.16,.92)); tone=math2(m,'MULTIPLY',tone,math2(m,'SUBTRACT',1.,math2(m,'MULTIPLY',L,line))); tone=math2(m,'MULTIPLY',tone,math2(m,'SUBTRACT',1.,math2(m,'MULTIPLY',pit.outputs[0],.35)))
@@ -42,7 +45,7 @@ def plaster(name,lines,edge=(None,None),width=.013,line=.27,scr=1.,col=(.80,.785
 def emit(name,col,e): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; n.remove(n['Principled BSDF']); q=n.new('ShaderNodeEmission'); q.inputs[0].default_value=(*col,1); q.inputs[1].default_value=e; m.node_tree.links.new(q.outputs[0],n['Material Output'].inputs[0]); return m
 O={}
 def obj(n,nu,nv,mat): me=grid_mesh(n,nu,nv); me.materials.append(mat); o=bpy.data.objects.new(n,me); s.collection.objects.link(o); O[n]=(o,nu,nv); return o
-Mm=plaster('main',(36,24),('v',.05),width=.006); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008); Mh=plaster('hand',(8,12),scr=.35,line=0.)
+Mm=plaster('main',(36,24),('v',.05),width=.006,per=True); Mw=plaster('wing',(32,15),('v',.16),scr=.8); Mb=plaster('body',(150,14),('v',.09)); Mc=plaster('collar',(48,14),('v',.14)); Me=plaster('eye',(72,30),width=.009,line=.5,scr=.5); Ml=plaster('lid',(24,24),scr=.5,width=.009); Mf=plaster('finger',(8,12),scr=.5,width=.008); Mh=plaster('hand',(8,12),scr=.35,line=0.)
 obj('main',480,280,Mm); obj('Hp',96,200,Mh); obj('Ha',96,320,Mh); [obj(f'Hf{i}',48,110,Mh) for i in range(5)]; SP=tl.parts_spec()
 for sp in SP: obj(sp[0],sp[1],sp[2],dict(eye=Me,wing=Mw,body=Mb,collar=Mc,lid=Ml,palm=Mh,finger=Mh)[sp[3]])
 ring=emit('ring',(1,.95,.86),3.); ringh=emit('ringh',(1,.95,.86),3.); obj('iris',160,10,ring); obj('halo',420,10,Mf); obj('halo2',420,8,ringh)
@@ -180,11 +183,25 @@ for w,f in dict.fromkeys(JOB):
     d=OUT+w; os.makedirs(d,exist_ok=True); p=os.path.abspath(f'{d}/{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>lim: print('CHUNK DONE'); sys.stdout.flush(); os._exit(int(os.environ.get('MORE','0')))
-    q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w in('nw','q','spi')
+    q=time.time(); c.shift_x=c.shift_y=0; NW[0]=w in('nw','q','spi','scr')
     tl.SPH[0]=None; tl.LIDK[0]=None
     if w=='sph': tl.SPH[0]=f/24; setup(tl.W_(f/24)); z,ox,oy=tl.sz(f/24); c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920
     elif w=='q': tl.SPH[0]=99. if f/240<18.45 else None; setup(f/240)      # before 18.45 the ball is a true ball already
     elif w=='clo': clo_setup(f)
+    elif w=='scr':
+        S_=f/24
+        if S_<tl.C0-1e-6: setup(tl.W_(S_)); s.render.use_border=False
+        elif S_<tl.C1-1e-6:
+            clo_setup((S_-tl.C0)/(tl.C1-tl.C0)*tl.NCLO)
+            for v in WIRE: v.outputs[0].default_value=0.
+        else:
+            T_=min(tl.W_(S_),23.62) if S_>=tl.S0 else tl.W_(S_)
+            if S_>=tl.S0: T_=23.6
+            tl.SPH[0]=99. if T_<18.45 else None; setup(T_)
+            if T_>21.85:
+                O['Ha'][0].is_holdout=False; put('Ha',tl.arm_wide(tl.harm(96,320,tl.swing(0.)),T_))
+                for i in range(5): put(f'Hf{i}',tl.arm_wide(tl.hturn(tl.hplace(tl.hfinger(48,110,i,0.)),tl.swing(0.)),T_))
+    elif w=='li2': tl.LIDK[0]=tl.lidk(tl.LID0+(tl.LID1-tl.LID0)*f/tl.NLID); setup(tl.LIDT)
     elif w=='swg': arm_setup(tl.swing(f/tl.NSWG),0.,'hand')
     elif w in('arm','fing3'): arm_setup(0.,f/24,'hand' if w=='arm' else 'fing')
     elif w=='spi': setup(f/240); z,ox,oy=tl.SPIZ; s.render.use_border=False; c.lens*=z; c.shift_x=-ox/1920; c.shift_y=oy/1920

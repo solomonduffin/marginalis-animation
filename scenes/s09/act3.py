@@ -180,7 +180,7 @@ def his_circle(S,t):
     u=ease_io(prog(t,RUN0,RUN1),1.15); C=np.array(Wd.CP); hd=-90+360*u
     if u<1: Wd.ring(S,C,1000.,hd,270.,6.2,1.7,1.,col=(1.35,.95,.40))
     for i in range(6):                                             # the page itself gives way along the line, as far as the light has come
-        a=np.radians(np.linspace(-90+60*i-3,-90+60*(i+1)+3,20)); TR.crack(S,C+1000*np.stack([np.cos(a),np.sin(a)],1),t,open=1.,run=clamp(u*6-i) if u<1 else 1.,width=17.,seed=11+i,jag=.6,center=tuple(C),r=2500.)
+        a=np.radians(np.linspace(-90+60*i-3,-90+60*(i+1)+3,20)); TR.crack(S,C+1000*np.stack([np.cos(a),np.sin(a)],1),t,open=1.,run=clamp(u*6-i) if u<1 else 1.,width=17.,seed=11+i,jag=.6,center=tuple(C),r=2500.,white=.32,lip=1.5)
     f=1-smooth(prog(t,RUN1,RUN1+.3))
     if 0<u and f>0:
         for i in range(26):                                        # what still glows behind the head: it cools without steps

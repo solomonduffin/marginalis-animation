@@ -53,7 +53,7 @@ Before: out/versions/s07_c1r2/ (28.0 s). New art: `bake_c2.py` (blocks, stone_gr
 - The turn of his head is still a card that gets narrow for two poses.
 - The stones in the earth are all the same stone.
 - The last picture is small and brown: the contract with s08.
-- `python tools/acting.py s07`: PASS, 1 face, at rest 85 %.
+- `python tools/acting.py s07`: PASS, 1 face, at rest 84 %.
 
 # VERSION 3 (24 Dec, 13:30, round 1 of repairs after the stranger). 28.0 s, 672 frames. This part holds over everything below
 Before: out/versions/s07_c1r1/ (21.5 s). New art: `bake_c1.py` (wheel_rim, marotte_c1, king3/arm_long, hedge_c1). `python tools/acting.py s07`: PASS.

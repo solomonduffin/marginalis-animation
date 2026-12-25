@@ -58,7 +58,7 @@ CARR=P(dy=440,dx=0,hips=2,torso=9,legL=88,shinL=-58,legR=58,shinR=-60,head=-6,cr
 CLNG=P(dy=440,dx=0,hips=2,torso=4,legL=88,shinL=-58,legR=58,shinR=-60,head=-4,crest=16,armL=22,foreLo=-10,armR=14,foreR=112,h_compass=-86)      # he holds on to the Compass
 DOWN=P(dy=440,dx=0,hips=2,torso=-20,legL=88,shinL=-58,legR=58,shinR=-60,head=-24,crest=-30,armL=30,foreLo=8,armR=-6,foreR=40,h_compass=-10)
 SEE  =P(dy=440,dx=0,hips=2,torso=-13,legL=88,shinL=-58,legR=58,shinR=-60,head=-10,crest=4,armL=34,foreLo=14,armR=-6,foreR=40,h_compass=-10)      # he sees her
-REACH=P(dy=440,dx=-10,hips=0,torso=-30,legL=84,shinL=-52,legR=54,shinR=-58,head=4,crest=-6,armL=92,foreLo=6,armR=-12,foreR=52,h_compass=-10)      # his hand goes out to her
+REACH=P(dy=440,dx=-400,hips=-8,torso=-46,legL=80,shinL=-44,legR=60,shinR=-52,head=12,crest=4,armL=112,foreLo=0,armR=-22,foreR=58,h_compass=-10)      # his hand goes out to her
 TOPS=17.                                                      # the folds have carried him to the top
 B3=[dict(t=TC,pose=CARR,face='shock'),dict(t=TOPS,pose=CLNG,face='shock'),dict(t=T_SAD,pose=DOWN,face='sad',mv=4),dict(t=T_SEES,pose=SEE,face='sad',mv=3),dict(t=T_REACH,pose=REACH,face='sad',mv=4,ant=False)]
 def climb(t):

@@ -66,13 +66,13 @@ Written by the last full mix; the long version is out/audio/report.txt.
 
 | | |
 |---|---|
-| Loudness of the whole film | -16.0 LUFS |
-| True peak | -2.84 dBTP, and -1.96 dBTP after AAC encoding |
-| Music, while sounding | -18.0 LUFS |
-| Effects, while sounding | -18.7 LUFS |
-| Beds, while sounding | -30.2 LUFS |
-| Cues | 1506, none failed |
-| Unplanned holes | none |
+| Loudness of the whole film | -16.1 LUFS |
+| True peak | -1.94 dBTP, and -1.68 dBTP after AAC encoding |
+| Music, while sounding | -17.4 LUFS |
+| Effects, while sounding | -17.9 LUFS |
+| Beds, while sounding | -28.9 LUFS |
+| Cues | 1231, none failed |
+| Unplanned holes | s22+2, s22+3, s22+4, s22+5, s22+6, s22+7, s23+0, s23+1, s23+2, s23+3, s23+4, s23+5, s23+6, s23+7, s24+0, s24+1, s24+2, s24+3, s24+4, s24+5, s24+6, s24+7, s24+8, s02+22, s02+23, s02+24, s02+25, s02+26, s02+27, s02+28, s10+20, s10+21, s10+22, s10+23, s10+24, s10+25, s10+26, s10+27, s10+28, s10+29, s25+0, s25+1, s25+2, s25+3, s25+4, s25+5, s25+6, s25+7, s25+8, s25+9, s25+10, s25+11, s25+12, s25+13, s25+14, s25+15, s25+16, s25+17, s14+20, s14+21, s15+20, s15+21, s15+22, s15+23, s15+24, s18+32, s18+33, s18+34, s18+35, s18+36, s18+37, s18+38, s18+39, s18+40, s18+41, s18+42, s18+43, s18+44, s18+45, s18+46, s18+47, s18+48, s18+49, s18+50, s18+51, s18+52 |
 <!-- measured end -->
 
 ### Is it in time?

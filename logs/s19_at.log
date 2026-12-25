@@ -1,31 +1,33 @@
-[queue] s19_d6 frames: waiting for gpu, 18 in line
-[queue] s19_d6 frames: waiting for gpu, 19 in line
-[queue] s19_d6 frames: waiting for gpu, 17 in line
-[queue] s19_d6 frames: waiting for gpu, 17 in line
-[queue] s19_d6 frames: waiting for gpu, 11 in line
+[queue] s19 frames: waiting for gpu, 10 in line
 --- note from the director, scenes/s19/DIRECTOR.md ---
-From the director, 21:39, after watching the final of scene 01. A magnificent opening: I believe this book exists. One must:
-1. MUST. The two metal clasps (about 3 to 7 s, clearest at 6.0 s) carry raised gothic letters. The film has no letters anywhere. Replace the relief with ornament (a vine, a row of beads or lozenges, from the same or another cleared scan) in the texture used by BOTH scene 01 and scene 19, BEFORE rendering more of scene 19. Then re-render only the frames of scene 01 in which the clasps can be seen.
+# s19 The book closes: the director's brief, version 2 (24 December, 12:30). docs/ACTING.md is part of it.
+**Length now 16 s, new about 16 s (you may take up to 1.5 s more if a hold needs it). In story order:** it is only a book. But look at its margins.
+**His faces in this scene, and no others:** `calm`, painting the snail
+**First frame:** last frame of the new s18.
+**Last frame:** as now: black.
 
-NEW DIRECTION, 21:51, after three fresh critics watched the whole film. First read "THE SPINE" at the end of docs/DIRECTION.md. Points marked MUST decide whether the film works.
-2. LENGTH 16.0 s, not 21: 0 to 6 the page and its border, alive in small ways: the snail crawls over the last pinhole of light and sits on it, the light goes out, the Fool settles; 6 to 12 the room, leaves turning (creatures in every margin), the cover closes, the clasps click; 12 to 16 the candle goes out, a small bell in the dark. If 3D frames for the longer version exist already, choose the best and drop the rest.
-3. The start must match the first picture of the film: the same camera angle as in s01 at 6 s, so that we can compare the once simple border with the full one.
-4. One trace in the real world, small, a smile: the red thread hanging out of the closed book, or a real snail on the desk where the empty shell lay in s01.
+As now, with three changes. (1) The page is the new one of s18. (2) What still glows in the seam is one last pinhole of the VIOLET light of the tear, not a yellow spark on the thread; the snail crawls over it, sits, the light is out. It must not look like a fuse. (3) ONE pull-back, not two: hold until the snail has left the page and is on the table, then go back.
 
-FROM THE DIRECTOR, 23:33, after watching your newest final.
-The full border, the light under the snail, the real snail on the desk, the last smoke: exactly the ending I wanted. Only polish:
-a. The snail on the desk is hard to see: a touch more candle light on its shell and horns, and let it move a little (one horn, a small step) while everything else is still.
-b. In the page the Fool settles and then looks at US for a moment, content, before the leaf turns. Hold 6 poses.
-c. Scene 18 may still change: your first frame must equal its last.
+**Director, 13:40: longest length 16 s.** Clear is not slow (docs/ACTING.md, rule 11).
 
-FROM THE DIRECTOR, 23:41. Three strangers have just watched the whole film (last complete version); these points are new or matter most. Where your newest work already solves one, good.
-1. After the candle goes out: the wick glows and the smoke lives 2 to 2.5 s, 1 s of black, not more.
-2. The snail moves BEFORE the light goes: horns out, looks at the candle; then the light goes out.
-3. The facing page and the clasps fade up out of nowhere at 0.4 s: let them be there in the dark from the start.
+**Director, 19:42, for the last repair. Only three things, in this order; the rest is good and stays:**
+1. **The last pinhole goes out, seen.** The violet light is small (a thumbnail, not taller than the snail's foot is high), with rays. The snail crawls onto it, stops, lifts itself a little and LOWERS ITS FOOT: the light gets smaller under it and goes out over half a second, before the shell comes over the place. When it turns away, the closed red stitch is there.
+2. **One snail.** The golden snail on the table must not be swapped for another one in view (8.6 to 9.5 s). Let it crawl out of the picture calmly and completely before the camera moves on, or let a turning leaf cover the change; the real one is then found at the table lamp's side, same direction, same size as it would be.
+3. **One pull-back**: no second jerk at 9.3 s; one ease from page to table.
+The brush: he simply sits and watches it go. No painting, no gesture.
+Do not touch the first and last frame, the kiss or the candle. Longest length 17 s.
 ---
-setup 6.9s
-out/frames/s19_d6_0.00.png
-out/frames/s19_d6_6.88.png
-out/frames/s19_d6_8.88.png
-out/frames/s19_d6_9.67.png
-out/frames/s19_d6_12.79.png
+page of scene 18 from out/versions/s19_s18page4
+setup 8.2s
+out/frames/s19_5.25.png
+out/frames/s19_5.50.png
+out/frames/s19_6.25.png
+out/frames/s19_6.75.png
+out/frames/s19_7.20.png
+out/frames/s19_7.34.png
+out/frames/s19_7.39.png
+out/frames/s19_9.50.png
+out/frames/s19_10.09.png
+out/frames/s19_10.17.png
+
+!! THE BRIEF HAS CHANGED at 19:37: read the LAST SECTION of scenes/s19/DIRECTOR.md before your next step. It outranks the viewers' reports and what you were told at the start.

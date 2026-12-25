@@ -8,7 +8,8 @@ def save(n,a): a=np.clip(a,0,255).astype(np.uint8); m=a[...,3]>8; y=np.where(m.a
 def rd(p): return np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
 def rs(a,k): b=a.copy(); b[...,:3]*=b[...,3:]/255; b=cv2.resize(b,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC); b[...,:3]/=np.maximum(b[...,3:],1)/255; return b
 def hands():
-    for i in(0,1): save(f'six_hand{i}',rs(rd(f'assets/cut/s18/giant_hand{i}.png'),.6))
+    for i in(0,1):          # the arm comes out of the light: towards the elbow it dissolves in it
+        a=rs(rd(f'assets/cut/s18/giant_hand{i}.png'),.6); w=a.shape[1]; u=np.clip((np.arange(w)/w-.80)/.17,0,1)[None,:,None]; a[...,:3]=a[...,:3]*(1-u)+np.array((255,250,255.))*u; a[...,3:]*=1-u**2*(3-2*u); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(O+f'six_hand{i}.png')
 def pyramid():
     """seen from below: a pale face and a dark one, both in the engraved stone of s15"""
     e=np.asarray(Image.open('assets/plates/s15/etched.jpg').convert('RGB')).astype(np.float32); W,H=900,1360; o=np.zeros((H,W,4),np.float32); A,B,C,T=(40,70),(330,20),(860,52),(372,1330); K=[]
