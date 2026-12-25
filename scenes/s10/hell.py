@@ -78,7 +78,7 @@ def smoke(S,u,t):
 def away(S,u,p,L):
     """the mouth has turned: it pushes on over the page and out of the picture to the right, its smoke behind it"""
     if u<AWAY: return
-    d=pick(u,[(AWAY,480),(AWAY+.125,820),(AWAY+.25,1220),(AWAY+.375,1660),(AWAY+.5,2150)]); a,b=pick(u,[(AWAY,(-34,16)),(AWAY+.125,(-42,20)),(AWAY+.25,(-45,21))])
+    d=pick(u,[(AWAY,480),(AWAY+.125,640),(AWAY+.25,900),(AWAY+.375,1420),(AWAY+.5,2150)]); a,b=pick(u,[(AWAY,(-34,16)),(AWAY+.125,(-42,20)),(AWAY+.25,(-45,21))])
     with S.group(keep=True) as h: [jaw(S,n,r,(HX+110,HY)) for n,r in(('low',b),('up',a))]
     with S.group(keep=True) as g:
         S.sprite_m(h['tex'],np.array([[-1920/h['tex'].size[0],0,960.+d],[0,-1920/h['tex'].size[0],540.],[0,0,1.]]),screen=True) if not getattr(S,'cpu',0) else S.sprite_m(h['tex'],np.array([[-1920/h['tex'].size[0],0,960.+d],[0,1920/h['tex'].size[0],-540.],[0,0,1.]]),screen=True)
@@ -106,7 +106,7 @@ def hell(S,t):
     S.post.update(vig=.30,vcol=(.26,.12,.16),bloom=.36,paper=.26,sat=1.06)
 def lens(S,u,p,L):
     """one of them puts his face to the glass and grins"""
-    x,y,h,ro=pick(u,[(FACE,(300,150,330,-8)),(FACE+.125,(270,140,520,5)),(FACE+.25,(236,112,860,-3)),(UP_,(214,86,1100,1)),(UP_+.125,(215,84,1080,0)),(PAST,(205,76,1080,-4)),(PAST+.125,(199,84,1080,-7)),(GRIN,(215,100,1080,-2)),(GRIN+.125,(215,90,1080,4)),(GRIN+.25,(215,84,1080,3)),(LUNGE,(150,30,1300,-5)),(LUNGE+.125,(-60,-60,2000,-10)),(LUNGE+.25,(-520,-330,2900,-16)),(LUNGE+.375,(-1300,-900,3900,-22))]); n='lens_us' if u<PAST else 'lens_past' if u<GRIN else 'lens_us_grin'
+    x,y,h,ro=pick(u,[(FACE,(300,150,330,-8)),(FACE+.125,(270,140,520,5)),(FACE+.25,(236,112,860,-3)),(UP_,(214,86,1100,1)),(UP_+.125,(215,84,1080,0)),(PAST,(205,76,1080,-4)),(PAST+.125,(199,84,1080,-7)),(GRIN,(215,100,1080,-2)),(GRIN+.125,(215,90,1080,4)),(GRIN+.25,(215,84,1080,3)),(LUNGE,(150,30,1300,-5)),(LUNGE+.125,(-90,-90,2000,-10)),(LUNGE+.25,(-1000,-180,2900,-9)),(LUNGE+.375,(-2450,150,3900,-8))]); n='lens_us' if u<PAST else 'lens_past' if u<GRIN else 'lens_us_grin'
     def fn():
         S.sprite('assets/cut/cast/sitter/torso.png',x-10,y+h*.18,w=h*1.0,anchor=(.5,.06),edge=0,bright=.8)
         S.sprite(C+n+'.png',x,y,h=h,rot=ro,anchor=(.5,.62),edge=.6)

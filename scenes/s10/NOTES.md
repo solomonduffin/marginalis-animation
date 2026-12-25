@@ -31,7 +31,7 @@ OUT: the stone pyramid, the green devil and the torn strip of the border, the se
 READY BUT NOT USED, because 8.0 to 15.7 is not to be touched: `out/versions/s10_r2_33s/act1.py` has the same action with one gold line from the first stroke to the snap (now it changes its look at 12.0 and 12.75), a thread from the Compass to the line, no stars that smear beside the closed seam, and his feet inside the rim of the tower.
 
 ## Weakest
-- The great devil's way out and the mouth's way out overlap (20.875-21.375, each pose 1/8 s): the mouth is seen turned and leaving for two poses only, half behind the devil; its smoke is seen longer than its teeth.
+- The great devil's way out and the mouth's way out overlap (20.875-21.375, poses of 1/8 s): the turned mouth is seen whole for two poses only, 21.0 half behind the devil, 21.125 free; then its smoke.
 - In the crouch his face is hidden by his arms; the outburst has his face only in the close view 4.375-5.375.
 - Left as it was in 8.0-15.75 by order: the gold line changes its look at 12.0 and 12.75, stars smear beside the closed seam, his rear foot stands past the rim.
 

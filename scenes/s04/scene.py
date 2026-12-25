@@ -394,14 +394,14 @@ def relic(S,jx,jy,r,L,eye,mk,gain=1.,dim=1.):
     solid(S,mk,metal)
 # ---- 12.75 to 16.5: the same hand and nothing else. The fingers loosen; she takes fright; the palm is open, only the thumb still lies on her: held; the thumb lifts and she falls; the empty palm, held; it closes round the Compass
 HOPEN,HSCARE,HPALM,HFALL,HGO,HSHUT=13.25,13.375,13.5,14.5,15.75,16.
-LEAN=math.radians(180-CROT+15.3); GRIP=60.      # lean of the leg he takes; how far below its eye the fist sits (the eye is inside the fist, gold above and below)
+LEGA=math.radians(180-CROT+15.3); GRIP=60.      # lean of the leg he takes; how far below its eye the fist sits (the eye is inside the fist, gold above and below)
 def hand(S,t):
     p=step(t); S.camera(x=172-OFF+130,y=-52,z=2050); wall=dict(anchor=(0,0),scale=.66,sharp=.6); S.sprite(S.inner_c,-1013.8,-653.3,z=1400,tint=(.40,.50,.50),**wall); S.camera()
     on_=ramp(t,HSHUT+.04,HSHUT+.3); L=2350; lx,ly=250.,150.; r=CROT; tx,ty=0.,-570.; jx,jy=leg_pt(tx,ty,r,(-PIN[0],-PIN[1]),L); k=(ly-ty)/max(1,jy-ty); lx=tx+(jx-tx)*k
     gl=.55+.03*sin(t*5)+.42*on_; S.shader('vec4 image(vec2 p){ return vec4(.004,.012,.016,.45); }',{}); S.points([[lx+30,ly-40],[lx+30,ly-40]],[[1500,1500],[620,620]],[(.20*gl,.12*gl,.045*gl,1),(.16*gl,.10*gl,.035*gl,1)],blend='add')
     relic(S,jx,jy,r,L,leg_pt(jx,jy,r,EYE,L),lamp(S,lx,ly,520,pw=1.2),1.+.5*on_)
-    st=pick(p,[(CE_,'fist'),(HOPEN,'half'),(HPALM,'palm'),(HFALL,'open'),(HSHUT,'half'),(HSHUT+.125,'fist')]); ex,ey=leg_pt(jx,jy,r,EYE,L); gx,gy=ex+GRIP*sin(LEAN),ey+GRIP*cos(LEAN); hx=pick(p,[(CE_,-250),(HGO,-264),(HGO+.125,20),(HSHUT,gx-4),(HSHUT+.125,gx)]); hy=pick(p,[(CE_,230),(HOPEN,236),(HGO,234),(HGO+.125,150),(HSHUT,gy+4),(HSHUT+.125,gy)])
-    ha=pick(p,[(CE_,0),(HGO+.125,-14),(HSHUT,-math.degrees(LEAN))]); ca,sa=cos(math.radians(ha)),sin(math.radians(ha))      # the hand turns with the leg it takes: the gold lies straight across the fist, as her stick did
+    st=pick(p,[(CE_,'fist'),(HOPEN,'half'),(HPALM,'palm'),(HFALL,'open'),(HSHUT,'half'),(HSHUT+.125,'fist')]); ex,ey=leg_pt(jx,jy,r,EYE,L); gx,gy=ex+GRIP*sin(LEGA),ey+GRIP*cos(LEGA); hx=pick(p,[(CE_,-250),(HGO,-264),(HGO+.125,20),(HSHUT,gx-4),(HSHUT+.125,gx)]); hy=pick(p,[(CE_,230),(HOPEN,236),(HGO,234),(HGO+.125,150),(HSHUT,gy+4),(HSHUT+.125,gy)])
+    ha=pick(p,[(CE_,0),(HGO+.125,-14),(HSHUT,-math.degrees(LEGA))]); ca,sa=cos(math.radians(ha)),sin(math.radians(ha))      # the hand turns with the leg it takes: the gold lies straight across the fist, as her stick did
     u=0 if p<HSCARE else 12 if p<HPALM else 26 if p<HPALM+.5 else 46 if p<HFALL else [110,250,500,950,1700,2600][int(clamp(round((p-HFALL)*8),0,5))]; HS=.60; litf=lambda c:tuple(min(c,.78)*g for g in (1.,.80,.54)); m=lamp(S,lx-60,ly,620,pw=1.05)
     def arm(**fx): S.sprite(S.sleeve,hx-268*ca+118*sa,hy-268*sa-118*ca,scale=1.55,sy=1.75,rot=-78+ha,anchor=(.5,.965),edge=.9,**fx)
     def lay_(n): return lambda **fx: S.sprite(S.rh[n],hx,hy,scale=HS,rot=ha,anchor=((350+20)*2/1600,(258+100)*2/1280),edge=.5,**fx)

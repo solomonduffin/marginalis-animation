@@ -1,7 +1,6 @@
-"""s09 THE RITUAL, version 4 (critique 1, round 2). shot1 runs on its own clock (old1() below: the great circle is drawn 1.5 s faster), shot2() and close() on the clock of version 2 (old2(), act3.draw).
-Version 2: 0-12.6 the wheels of heaven, the circle that is too big; 12.6-16.375 the point, the hole, the thread of light;
-16.375-19 close: the gold goes out of his eyes; 19-23.5 something is behind the page, he presses it down; 23.5-26.125 the sky; it bursts; 26.125-28.75 the whole page, the tear; 28.75-31.5 they wait in the light, and come.
-New shots: act3.py. The old last part (three-dimensional tearing) lives on in burst()."""
+"""s09 THE RITUAL, version 5. Film time: 0-8.125 the wheels of heaven, the point is planted, the great circle; 8.125-9.875 his face, greed (act3.greed); 9.875-12.1 the circle closes, he leans on the point; 12.1-15.625 the point, the hole, the thread of light;
+15.625-19.375 close: the gold goes out of his eyes, terror; 19.375-22.625 something is behind the page; 22.625-25.125 the sky, it bursts; 25.125-26.875 the whole page tears; 26.875-29.5 they wait in the light, and come (act3.py).
+shot1 and shot2 run on older clocks: v4(), old1(), oldc(), old2() at the end of this file."""
 from kit import *
 from kit.page import *
 import numpy as np, math, sys, os, skia

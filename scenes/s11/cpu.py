@@ -70,6 +70,7 @@ def _lv(S,rows,z=0,tint=(1,1,1),**k):
 def _tear(S,x,y,r,t,z=0,between=None,glow=1.,**k):
     g=glow(t) if callable(glow) else glow; S.points([[x,y]],[[r*5.2,r*5.2]],(.9,.85,.75,1.),z=z); S.points([[x,y]],[[r*4.2,r*4.2]],(.55*g+.02,.25*g,.95*g+.02,1.),z=z)
     if between: between()
+    return type('Tear',(),dict(mask=None))()
 def main(ts,name='cpu',c=3,w=720):
     import scene as sc; sc.leaves=_lv; sc.tear=_tear; sc.small=_tear; S=St(); S.post=_Post(); sc.setup(S); h=int(w*9/16); ts=[float(x) for x in ts]; o=Image.new('RGB',(c*w,((len(ts)+c-1)//c)*h)); d=ImageDraw.Draw(o)
     for i,t in enumerate(ts):
