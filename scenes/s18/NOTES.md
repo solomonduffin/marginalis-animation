@@ -1,4 +1,4 @@
-# s18 THE MENDING, version 5 (56.75 s, 24 December, round 2 of repairs, after the director's words of 19:47 and 20:45)
+# s18 THE MENDING, version 5 (57.0 s, 24 December, round 2 of repairs, after the director's words of 19:47 and 20:45)
 
 What the scene must say: the great ones say goodbye and go home of their own will; the small ones stay; the hole is sewn up with the thread from his own torn sleeve, and everybody pulls; the land gets well; somebody in the picture looks at him at last and gives him a flower; and he chooses the margin, because a small hand is held out to him there. His feelings in this order and no others: calm, worry, calm, happy, (calm, wonder), happy, concentrate, happy, wonder, happy, content, happy, (concentrate, happy).
 
@@ -23,7 +23,7 @@ What the scene must say: the great ones say goodbye and go home of their own wil
 | 46.0-46.875 | to -215,560,1.04 | he goes, the flower in his hand, before them all to the lower edge of the picture | happy |
 | 46.875-51.875 | same, from 50.25 down to -215,645,1.04 | THE STEP: he looks back at them once (47.0-48.25); 47.75 the painted child on the shell of the snail stretches its hand up to him; 48.25 he looks down and sees it, held; 49.25 a red shoe on the gold bar, he bends down, 49.625 hand in hand; 49.875 one foot over the frame; 50.25-50.875 he lets himself down, the foot on the shell 50.5; 51.0 he stands there hand in hand, held | content, happy from 48.25 |
 | 51.875-53.375 | CUT to -690,842,1.34 | he sits between hares and child and paints: the brush lies on the shell 52.25-52.75 and 53.125-53.375 | concentrate |
-| 53.375-55.5, still to 56.75 | to 0,80,.4655 | the camera goes back while the vine runs round the page (closed 55.125). Last frame as before | he looks up at the land |
+| 53.375-55.5, still to 57.0 | to 0,80,.4655 | the camera goes back while the vine runs round the page (closed 55.125). Last frame as before | he looks up at the land |
 
 ## Sound of version 5 (seconds of the scene)
 - Wind .125-1.25, dies; leaves on the ground 1.0-1.75. **Hellmouth**: in 1.0-1.625, fire 1.0-1.875, jaws shut 2.0, a breath 2.25-2.5, goes 2.875, gone 3.625.
@@ -35,7 +35,7 @@ What the scene must say: the great ones say goodbye and go home of their own wil
 - **Sewing**: he calls 24.125; the end goes from hand to hand 24.625, 24.875, 25.125, 25.375, 25.625; tight 25.75; pricks 26.125, 27.125, 28.125, 29.125, 30.125; pulls 26.625, 27.625, 28.625, 29.625, 30.625; the last pull 30.625-31.625, shut 31.625. Three small steps 32.0-32.375; daisy 32.5. SILENCE 32.75-33.5.
 - **Pen** 34.375-35.4; his steps 35.125-36.0; colour from 35.75; trees 36.875; brook 37.875; eyes shut 38.875, windows by 39.625; house 40.75-41.5; hats duck 41.625, fly 41.875; gold to blue 43.375-44.125; daisy held out 44.75; it is his 45.25; sniff 45.375.
 - **The step**: his steps through the grass 46.0-46.75; the child's hand goes up 47.75; he sees it 48.25; shoe on the bar 49.25; hand in hand 49.5; foot over the bar 49.875; lets himself down from 50.25, first foot on the shell 50.5, both 50.875; still 51.0-51.875; cut 51.875.
-- **Brush** 52.25 and 53.125. **Vine** round the page 53.375-55.125; whole page from 55.5; end 56.75.
+- **Brush** 52.25 and 53.125. **Vine** round the page 53.375-55.125; whole page from 55.5; end 57.0.
 
 ## What to know about version 5
 - New file `step18.py`: the poet's flower in the Fool's hand, the child on the shell, the step. `stance()` turns arms and legs until hand and shoes are where they should be (`ik`). The old leap and the bounce of the crowd are gone.

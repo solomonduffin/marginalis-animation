@@ -1,1 +1,7 @@
 [queue] acting s19 frames: waiting for gpu, 4 in line
+page of scene 18 from out/versions/s19_s18page4
+  0.02  film 8:58.3   0.12 s            concentrate
+  0.14  film 8:58.4   8.88 s            calm
+
+s19: on screen 9.0 s, 2 faces (0.22 a second, limit 0.70), 0 too short, half of the faces last over 4.50 s, body at rest 88 % of the time (aim: 40 or more; walking and falling count as moving)
+PASS

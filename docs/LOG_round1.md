@@ -26,3 +26,9 @@
 | 20:36 | Not followed: the editor's cuts in the four pictures of the year. Solomon asked for a longer beginning and for time to live in it |
 | 20:32 | s06: two more holds of 0.5 s (the hats, the wall of portraits), 25.0 s, sound moved with them. s12 has its last picture, 31.0 s |
 | 20:56 | s04 (the grip on the Compass, the child holds his fingers), s07 (one still moment on his unmoved face before the camera falls after her, 23.0 s, sound reshaped), s12, s16, s23, s24 have their last pictures. s12 has sound; s16 in work. The rest waits for the graphics card: s15, s11, s09, s25, s10, s14, s19, s18 |
+| 21:02 | s15 has its last picture: he draws his home, the hole opens in it, he folds the land over it, relief, it tears open again. A viewer who knows nothing calls it clear (so did s10, s16, s25) |
+| 21:03 | s11: the blown-out hole is black, flickers twice, burns again, then the first devil. s09: one close view of his greedy golden face before the great circle closes; the terror is held three seconds |
+| 21:06 | s25: the rolled field is out, the lit house has three quiet seconds before the shadow swallows it, the giant is seen to blow at the hole |
+| 21:08 | s10 accepted (five beings instead of six, one after the other). s14: the tower breaks while the giant's palm waits; close, he looks at the palm, at the Compass, and presses the Compass to his breast |
+| 21:10 | s18 accepted, 56.75 s: the great ones go home overlapping; the child turns red; the thread goes from hand to hand; the poet gives him the daisy; his step into the margin is a scene of its own, and he takes the red child's hand |
+| 21:15 | Sound done for s09, s11, s12, s15, s16, s25; in work for s10, s14, s18; s19 follows s18, because the tune ends in one of the two |

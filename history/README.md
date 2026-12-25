@@ -2592,6 +2592,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s18/2110_final.mp4)
 
+**21:11  s04.** s04: final version 20
+
+[watch the clip](s04/2111_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it
