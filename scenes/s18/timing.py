@@ -1,5 +1,5 @@
 """s18 version 5 (round 2 of repairs, after the second viewing): when things happen (seconds of the scene). The cut between two shots is always one of these names."""
-DUR=57.0          # 53 + 4: the page moves in a loop of 4 seconds, so the last picture is the one scene 19 begins on
+DUR=56.75
 # version 5 (the director, 19:47 and 20:45): the great ones go home one overlapping the other; the child and the thread have more time; the thread goes from hand to hand; the step into the margin is a scene of its own
 HELL=1.0; BOW1=1.875; HELLG=3.625          # the hellmouth comes and stops at the edge; shuts its jaws and lowers its head to him; is home
 FORM=3.125; BOW2=4.0; FORMG=5.5             # the many-armed one comes while the hellmouth is getting small; bows its heads; is home
