@@ -1,0 +1,10 @@
+[queue] acting s25: waiting for cpu, 3 in line
+  0.02  film 4:34.6   6.38 s            worry eyes:wide
+  6.39  film 4:41.0   0.62 s  TOO SHORT effort
+  7.02  film 4:41.6   1.88 s            happy
+ 11.89  film 4:46.5   6.50 s            worry eyes:wide
+ 18.39  film 4:53.0   2.38 s            shock eyes:down
+ 20.77  film 4:55.4   2.25 s            shock eyes:wide
+
+s25: on screen 20.0 s, 6 faces (0.30 a second, limit 0.70), 1 too short, half of the faces last over 2.31 s, body at rest 88 % of the time (aim: 40 or more; walking and falling count as moving)
+FAIL

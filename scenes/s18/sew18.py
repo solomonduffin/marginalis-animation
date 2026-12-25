@@ -22,7 +22,7 @@ _LIMB=dict(rabbit='rabbit/',cat='cat/',worrier='worrier/',oni='oni/',cock='claw.
 def left(S17,p):
     """who still hangs on to the edge"""
     if not hasattr(S17,'_folk0'): S17._folk0=list(S17.FOLK); S17._limb0=list(S17.LIMBS)
-    g=gone(p); calm=p>=HAND+.375; ease=p>=BOW1+.5; duck=ANGEL<=p<HAND; F=[]
+    g=gone(p); calm=p>=HAND+.375; ease=p>=.5; duck=ANGEL<=p<HAND; F=[]
     for r in S17._folk0:
         n=r[0]; q=list(r)
         if n in g or p>=CHILD: q[4]=q[4]+4000
@@ -95,19 +95,19 @@ def shut(p):
     if i==N-1: return min(1.,lerp(a,b,pick(u,[(0,.16),(.125,.32),(.25,.47),(.375,.60),(.5,.72),(.625,.82),(.75,.90),(.875,.955),(1.,1.)])))          # the last one slowly: a slit, a line, nothing
     return min(1.,lerp(a,b,pick(u,[(0,.25),(.125,.55),(.25,.85),(.375,1.06),(.5,1.)])))
 def heave(p):
-    if p<ST0: return pick(p,[(0,0.),(LIFT_+.125,.25),(ST0-.125,.15)])
+    if p<ST0: return pick(p,[(0,0.),(LIFT_,.35),(LIFT_+.125,.5),(LIFT_+.25,.3),(ST0-.125,.15)])
     i=min(N-1,int((p-ST0)/GAP+1e-6)); u=p-T_(i)
     if i==N-1 and u>=PULL: return pick(p,[(0,.6),(LASTPULL+.125,.9),(LASTPULL+.375,1.1),(SHUTT,.6),(SHUTT+.125,.2),(SHUTT+.25,0.)])
     return pick(u,[(0,.15),(PULL-.25,-.25),(PULL-.125,.3),(PULL,.75),(PULL+.125,1.),(PULL+.25,1.1),(PULL+.375,1.),(PULL+.5,.5)])
 def after(p): return p>=SHUTT+.25          # they stand quite still and look at the seam
-def lifted(p): return pick(p,[(0,0.),(LIFT_,.45),(LIFT_+.125,1.)])          # the thread lies on the ground; they take it up
+def has(p): return sum(p>=g for g in GIVE)          # how many of them have the thread: angel, demon, cat, monk, hare
 FX_,FYG,FH=-560.,476.,640.
 SEWF=[dict(t=0,pose=dict(torso=6,head=6,armL=62,foreL=30,armR=48,foreR=44,legL=6,legR=-8),face='concentrate')]
 def fool(S,t,p):
     h=heave(p); e=after(p); q=dict(torso=5-9*h,head=4+7*h,armL=66-6*h,foreL=26+16*h,armR=50-6*h,foreR=36+18*h,legL=10+16*max(0,h),shinL=-6*max(0,h),legR=-12-8*max(0,h),shinR=-10*max(0,h),crest=-8*h)
     f='concentrate' if p>=ST0+.25 else 'happy'          # the smile lasts until the first stitch is through
     if e: q=dict(torso=3,head=4,armL=40,foreL=34,armR=30,foreR=30,legL=4,legR=-7); f='happy'          # he still has the thread in his hands
-    if p<LIFT_: q=dict(torso=-5,head=(-8,0,0,-1,1),armL=66,foreL=26,armR=-46,foreR=-62,legL=8,legR=-10); f='happy'          # he looks round at them and calls them with his arm
+    if p<LIFT_: q=dict(torso=-5,head=(-8,0,0,-1,1),armL=66,foreL=26,armR=-46,foreR=-62,legL=8,legR=-10) if p<GIVE[0]-.125 else {**q,'torso':1,'head':(-5,0,0,-1,1)}; f='happy'          # he looks round, holds the end out behind him; then he watches it go from hand to hand
     S.points([(FX_+4,FYG-4)],[(230,30)],(.20,.11,.06,.42))
     S.fx_=FX_-26*h; M=S.mgfool.draw(S.fx_,FYG,FH,t=t,pose=add(q,dangle(t,.6)),face=f,swap=dict(eyes='left'),flip=True,rot=-7*h,seed=11,shadow=.40,shadow_off=(7,12),shadow_blur=12,rim=.3); P=S.mgfool; S.fM=M; q=[P.point(M,n,*P.parts[n]['pivot']) for n in('handL','handR')]; S.fist=sorted(q); return M
 # who pulls, behind him: name, x, y of the feet, height; the dog plays the pipes, the cock crows the time
@@ -118,31 +118,34 @@ HIDE=dict(rabbit=('armR',),cat=('armR','drum'),oni=('hand','sleeve'),worrier=('a
 #    paw on the thread: picture, the middle of the paw in it, height, turn
 CC='assets/cut/cast/'; PAW=dict(rabbit=(CC+'rabbit/armR.png',(.86,.22),92,8),cat=(CC+'cat/armR.png',(.88,.30),92,-4),oni=(CC+'oni/hand.png',(.30,.16),96,22),worrier=(CC+'worrier/armR.png',(.18,.90),150,-68))
 def rope(p):
-    """where the thread runs behind him: from hand to hand, and its end hangs from the last one"""
-    h=heave(p); f1=S_.fist[0]; e=after(p); R=[(f1[0]-60,f1[1]+16),(-742-34*h,266),(-806-34*h,300)]+[(x+46-34*h,404+4*(i%2)) for i,(n,x,y,hh) in enumerate(ROW1)]+[(-1236-34*h,420),(-1262-34*h,462),(-1250-34*h,500)]
-    if e: R=[(R[0][0],R[0][1]+26)]+R[1:]
-    k=lifted(p); G=[(f1[0]-14,f1[1]+190),(f1[0]-40,500),(f1[0]-120,532)]+[(x+46,534+5*(i%2)) for i,(n,x,y,hh) in enumerate(ROW1)]+[(-1250,538),(-1282,530),(-1300,540)]; return [(lerp(a[0],b[0],k),lerp(a[1],b[1],k)) for a,b in zip(G,R)]
+    """where the thread runs behind him: from hand to hand, and its end hangs from the last one. Before LIFT_ it is handed on: the end goes from him to the angel, and on"""
+    h=heave(p); f1=S_.fist[0]; e=after(p); A=[(-742-34*h,266),(-806-34*h,300)]; B=[(x+46-34*h,404+4*(i%2)) for i,(n,x,y,hh) in enumerate(ROW1)]; k=has(p)
+    if k==0: return [(f1[0]-16,f1[1]+40),(f1[0]-22,f1[1]+92),(f1[0]-14,f1[1]+140)]
+    R=[(f1[0]-60,f1[1]+16+(26 if e else 0)+(20 if k<5 else 0))]+A+B[:k-1]; q=R[-1]
+    if k==5: return R+[(-1236-34*h,420),(-1262-34*h,462),(-1250-34*h,500)]
+    if p>=GIVE[k]-.125: n=B[k-1]; return R+[((q[0]+n[0])/2,(q[1]+n[1])/2+16),(n[0]+16,n[1]-4),(n[0]-6,n[1]+16)]          # held out to the next one
+    return R+[(q[0]-24,q[1]+34),(q[0]-30,q[1]+78),(q[0]-20,q[1]+118)]
 S_=None
 def paws(S,p):
     """the hands that hold the thread, over the thread"""
     h=heave(p); R=rope(p)
-    if lifted(p)<.4: P=S.mgfool; [S.sprite_m(os.path.join(P.dir,P.parts[n]['img']),S.fM[n],edge=.62,shadow=0) for n in('handL',)]; return
+    k_=has(p)
     if getattr(S,'anH',None): GR.turned(S,S.anH[0],lambda X:[S.an.part(n,M,**k) for n,M,k in S.anH[1]])          # her hands lie over the thread, too
-    for i,(n,x,y,hh) in enumerate(ROW1): im,an,k,r=PAW[n]; q=R[3+i]; S.sprite(im,q[0],q[1],h=k,rot=r-6*h,anchor=an,edge=.8,shadow=.35,shadow_off=(3,5),shadow_blur=5)
+    for i,(n,x,y,hh) in enumerate(ROW1[:max(0,k_-1)]): im,an,k,r=PAW[n]; q=R[3+i]; S.sprite(im,q[0],q[1],h=k,rot=r-6*h,anchor=an,edge=.8,shadow=.35,shadow_off=(3,5),shadow_blur=5)
     P=S.mgfool; [S.sprite_m(os.path.join(P.dir,P.parts[n]['img']),S.fM[n],edge=.62,shadow=0) for n in('handL','handR')]
 def crew(S,t,p):
     """everybody in one line behind him, the thread in their hands; they lean back together. The angel, too, has it in both hands"""
     global S_; S_=S; h=heave(p); e=after(p); F=SMILE_ if e else WORK
     S.points([(x-6*h,y-2) for n,x,y,hh in ROW1],[(150,22)]*4,(.20,.11,.06,.40))
     S.fist=S.fist if hasattr(S,'fist') else [(-600.,260.)]*2
-    x,y=-774-34*h,120.; a=-9*h; k=lifted(p); S.anH=None
+    x,y=-774-34*h,120.; a=-9*h; k=has(p); S.anH=None
     def lady(X):
-        H=S.an.draw(X,y,430.,-a,look=0,hl=(X-34,266) if k>.4 else (X-60,300),hr=(X+30,300) if k>.4 else (X+34,310),head=4,wing=3*h,shadow=.3,late=k<=.4)
-        if k>.4: [S.an.part(n,M,**q) for n,M,q in H]; S.anH=(x,H)
+        H=S.an.draw(X,y,430.,-a,look=0,hl=(X-34,266) if k else (X-60,300) if p<GIVE[0]-.125 else (X-60,262),hr=(X+30,300) if k else (X+34,310),head=4,wing=3*h,shadow=.3,late=k<1)
+        if k: [S.an.part(n,M,**q) for n,M,q in H]; S.anH=(x,H)
     GR.turned(S,x,lady)
     fool(S,t,p)
-    lo=k<.4; bend=lifted(p)==.45
-    for n,x,y,hh in ROW1: S.folk[n].draw(x-10*h,y,hh,t=p,face=F[n] if not lo else SMILE_[n],flip=True,rot=-15*h+(14 if bend else 0),squash=.92 if bend else 1.,seed=len(n)*7,jitter=.6,hide=HIDE[n] if not lo else (),**SHF)
+    lo=p<LIFT_
+    for i,(n,x,y,hh) in enumerate(ROW1): mine=k>=i+2; now=mine and p<GIVE[i+1]+.125; nxt=not mine and p>=GIVE[i+1]-.125; S.folk[n].draw(x-10*h,y,hh,t=p,face=F[n] if not lo else SMILE_[n],flip=True,rot=-15*h+(9 if nxt else -4 if now else 0),squash=.94 if now else 1.04 if nxt else 1.,seed=len(n)*7,jitter=.6,hide=HIDE[n] if mine else (),**SHF)
     dx=-70*shut(p); S.points([(400+dx,558),(520+dx,554)],[(130,18)]*2,(.20,.11,.06,.40)); S.folk['dog'].draw(400+dx,560,250,t=p,face='happy' if e or lo else 'calm',flip=False,seed=21,jitter=.6,**SHF); S.folk['cock'].draw(520+dx,556,230,t=p,face='happy' if e or lo else 'calm',flip=False,seed=28,jitter=.6,**SHF)          # these two look on from the other side
     if p<CLOSE2: flag(S,p)          # at the last stitch it walks in front of the thread: see front()
 KW=dict(h=247.)

@@ -46,6 +46,7 @@ def tree_row(S,t,which,dy=0.):
     for i in which: x,n=TREES[i]; foot(S,x,TY,110); figs(S,t,lambda:tree_(S,x,TY+dy,0,n),off=(12,12),drop=.36)
 def tower(S,t,p):
     """far off: his broken tower, and he, both hands on his head"""
+    if S.cam[0]>200: return             # in the giant's shot only a scrap of it would stand at the edge
     k=.50; x,y=-815.,-128.
     def fn():
         S.sprite(S.twb,x,y-150*k,w=660*k,anchor=(.5,0)); h=560*k*1.1; X,Y=x+6*k,y+16*k; down=p>=CLOCK['SPIT']+1.; b=dict(torso=5,head=9,armL=-2,foreLo=6,armR=-8,foreRo=-14) if down else dict(root=(2*math.sin(p*1.5),0,0),head=6,torso=-3)          # when the crown lies there his arms sink: as in the near shot that follows

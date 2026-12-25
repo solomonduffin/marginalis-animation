@@ -38,7 +38,7 @@ EVERY EVENT HAS MOVED against the version before: shock 8.75 -> 9.25; ray 9.95 -
 
 ## Files
 `act.py` (every pose, face and time of the Fool, the shots, his places, how he and the great hand hold the Compass: `compass_m`, `legs`, `laid`), `tl.py` (one clock for 2D and 3D: `WARP`, `PLK`, `C0..S0`; the lens `cam`, `wz`; the closing disc `clo_mesh`; the arm `harm`, `arm_wide`, the fist `hfinger`), `scene.py`, `render3d.py` (mode `c1`), `cut_marotte.py` (her own copy without the pale border: `assets/cut/s16/marotte`), `t_look.py` (ANY moment on the CPU in a few seconds, no GPU).
-Plaster frames in `out/frames3d/s16/`: `hi` (the folded ball, by the old clock x 24; the close shot from 02883), `scr` (NEW: 4.25 to 14.6, numbered by the screen second x 24, one for every picture up to 10.8, then every third), `li2` (NEW: 0 to 26, the lids for good), `swg` (0 to 18, the arm lifts), `arm`, `fing3` (0 to 24: open to fist; `fing3` = fingers only, laid over the Compass). Again: `MORE=3 python tools/blend.py "s16 plaster" scenes/s16/render3d.py c1 all out/frames3d/s16/r2_full.txt`. If a time between 4.25 and 14.6 in `tl.WARP` changes, `scr` must be rendered again. Not used any more: `clo`, `q`, `lid`, `sph`, `spi`, `hand2`, `fing2`.
+Plaster frames in `out/frames3d/s16/`: `hi` (the folded ball, by the old clock x 24; the close shot from 02883), `scr` (NEW: 4.25 to 14.6, numbered by the screen second x 24, one for every picture where it moves, every third or eighth where it hangs still: `tl.scr_list()`), `q` (still used from 6.25 to 7.1, before the lens moves), `li2` (NEW: 0 to 26, the lids for good), `swg` (0 to 18, the arm lifts), `arm`, `fing3` (0 to 24: open to fist; `fing3` = fingers only, laid over the Compass). Again: `MORE=3 python tools/blend.py "s16 plaster" scenes/s16/render3d.py c1 all out/frames3d/s16/r2_full.txt`. If a time between 4.25 and 14.6 in `tl.WARP` changes, `scr` must be rendered again. Not used any more: `clo`, `lid`, `sph`, `spi`, `hand2`, `fing2`.
 
 ## Decisions
 - What he gets for the Compass: her light, in his empty hand. It is still there when the eye is shut, so the end is a promise and not a loss. The rest of the answer is scene 17.
@@ -52,6 +52,8 @@ Plaster frames in `out/frames3d/s16/`: `hi` (the folded ball, by the old clock x
 - The lower right wing has a hard step in its edge; it hangs in the shade (`dark2`).
 - When the great hand folds the Compass shut, the middle of the movement (24.7 to 25.0) is covered by its fingers.
 - The arc of the shut Compass stands out behind the wrist (25.2 to 28.3): it is the real length of that arc.
+- 15.4 to 17.0: head and hand say that he looks at his own hand; his pupils look a little past it, towards us.
+- 14.5 to 14.625: the wide picture without his land stands only three frames before the cut; the still picture of him without colour is the close one.
 - Not played with sound.
 
 ---

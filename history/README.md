@@ -2530,6 +2530,34 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s06/2031_final.mp4)
 
+**20:38  s18.** s18: final version 18
+
+[watch the clip](s18/2038_final.mp4)
+
+**20:40  s24.** s24: final version 6
+
+[watch the clip](s24/2040_final.mp4)
+
+**20:41  s23.** s23: final version 4
+
+[watch the clip](s23/2041_final.mp4)
+
+**20:47  s12.** s12: final version 18
+
+[watch the clip](s12/2047_final.mp4)
+
+**20:50  s07.** s07: final version 16
+
+[watch the clip](s07/2050_final.mp4)
+
+**20:54  s16.** s16: final version 20
+
+[watch the clip](s16/2054_final.mp4)
+
+**20:55  s04.** s04: final version 19
+
+[watch the clip](s04/2055_final.mp4)
+
 ## 2026-12-24 23:00
 
 **23:57  s12.** the ring runs out over all the peoples and leaves blank paper behind it

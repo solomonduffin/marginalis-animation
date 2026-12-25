@@ -93,8 +93,8 @@ def form(S,p,ins):
     flat(S,g,**(SH if d<0 else {}))
 # ---------------------------------------------------------------- the giant's hand (scene 14): x, y of its middle, width, turn, picture, deep
 CL_=CLOSE1; A_=TIP+.625
-#   it comes from the right over the hole, as in scene 14, and stops before him; he lays his hand on its finger tip (TIP); it draws back, closes and goes home
-HA=[(CL_+.125*i,x,122,760,0,0,-1) for i,x in enumerate((1000,640,360,160,30,-50,-75))]+[(A_,-52,120,740,0,0,-1),(A_+.125,-10,116,640,-2,1,-1),(A_+.25,14,108,500,-3,1,-1),(A_+.375,14,100,360,-4,2,.25),(A_+.5,10,94,230,-5,2,.5),(A_+.625,4,88,120,-5,2,.8),(HANDG,0,0,0,0,0,2.)]
+#   it comes from the right over the hole, as in scene 14, and stops before him; he lays his hand on its finger tip (TIP); it draws back, open as it is, and goes home, the fingers last
+HA=[(CL_+.125*i,x,122,760,0,0,-1) for i,x in enumerate((1000,640,360,160,30,-50,-75))]+[(A_,-52,120,740,0,0,-1),(A_+.125,-8,116,640,-2,0,-1),(A_+.25,22,108,500,-4,0,-1),(A_+.375,26,100,360,-6,0,.25),(A_+.5,20,94,230,-8,0,.5),(A_+.625,10,88,120,-8,0,.8),(HANDG,0,0,0,0,0,2.)]
 CUFF=[[(2,-.03,-.17,.30,88),(1,-.02,.05,.30,96),(0,.05,-.06,.26,84)],[(2,-.03,-.13,.30,88),(1,-.02,.08,.30,96),(0,.05,-.02,.26,84)],[(2,-.02,-.10,.44,88),(1,-.01,.17,.44,96),(0,.08,.04,.36,84)]]          # the cloud it comes out of, like the hand of God in old books. Parts of the width, from the middle of the wrist side
 def hand(S,p,ins):
     v=row(p,HA)
@@ -127,19 +127,19 @@ def geometer(S,p,ins):
     if not v or v[3]>=2 or (v[3]>=0)!=ins: return
     x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); eye(S,x,y,w,p,fx); q=w/1060.; S.comp18.draw(x-106*q,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
 def draw(S,t,p,ins):
-    if p<HELL or p>=ANGEL: return
+    if p<HELL or p>=max(ANGEL,GEOG): return
     hell(S,p,ins,t); [f(S,p,ins) for f in(form,hand,geometer)]
-# ---------------------------------------------------------------- the wind: the last leaves of the old border fly into the tear
-R_=np.random.RandomState(8); LV=[(R_.uniform(.25,1.0),R_.uniform(0,2*math.pi),R_.uniform(760,1300),R_.uniform(72,118),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for _ in range(52)]
+# ---------------------------------------------------------------- the wind dies: the last leaves of the old border come loose and sink to the ground. Nothing flies into the hole
+R_=np.random.RandomState(8); LV=[(.125+.05*i,x,y,R_.uniform(74,112),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for i,(x,y) in enumerate(((-820,-330),(560,-360),(-420,-420),(760,-250),(-700,-120),(480,-120),(-930,60),(660,40),(-500,-300),(880,-60),(410,180)))]
 IVY=('ivy_gold','ivy_red','ivy_blue','ivy_gold','ivy_red')
 def wind(S,t,p):
-    if p>2.: return
+    if p>2.5: return
     rows=[]
-    for i,(t0,a,r0,L,k,fl,sw) in enumerate(LV):
-        u=(p-t0)/.875
-        if not 0<=u<1: continue
-        N=KP.names(IVY[k]); r=r0*(1-u*u)+30; b=a+sw*.9*u*u; k_=clamp(r/330.); rows.append((N[i%len(N)],r*math.cos(b),80+r*math.sin(b)*.9,math.degrees(b)+180+40*math.sin(p*9+i),L*(.25+.75*k_),fl,1. if r>90 else .5))
-    if rows: KP.leaves(S,rows,shadow=.35,off=(10,16),glint=.4)
+    for i,(t0,x,y,L,k,fl,sw) in enumerate(LV):
+        u=p-t0
+        if u<0: continue
+        N=KP.names(IVY[k]); g=536+18*(i%3); v=y+60*u+330*u*u; d=v>=g; v=min(v,g); w=1-smooth(clamp((p-1.75)/.5)); rows.append((N[i%len(N)],x+34*math.sin(u*5+i)*(not d)+(34*math.sin(i*2.) if d else 0),v,(90+30*math.sin(p*7+i)*(1.-.0) if not d else 170+20*math.sin(i*3)),L,fl,1.*w))
+    if rows: KP.leaves(S,[r for r in rows if r[-1]>.02],shadow=.35,off=(8,12),glint=.4)
 # ---------------------------------------------------------------- the little angel
 PALM=(-476.,150.)          # where the two hands meet: over the bright skin, clear of the hole and of the hare
 AN=[(ANGEL,190,-200,10),(ANGEL+.125,40,-140,9),(ANGEL+.25,-110,-90,8),(ANGEL+.375,-230,-50,6),(ANGEL+.5,-300,-28,3),(ANGEL+.625,-326,-22,0)]

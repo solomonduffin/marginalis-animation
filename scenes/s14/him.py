@@ -22,10 +22,11 @@ def rig(F,q):
     a1,a2=limb(*P['armL']['at'],LX,LY,ln('armL'),ln('foreL'),q['LS']); b1,b2=limb(*P['armR']['at'],RX,RY,ln('armR'),ln('foreR'),q['RS'])
     al=a1-deg(a['armL']); fl=a2-al-90; ar=b1-deg(a['armR']); fr=b2-ar-90; wr=lambda v:(v+180)%360-180
     o.update(armL=wr(al),foreL=wr(fl),q_F=wr(FL-a2+90),handL=wr(q['OL']-a2+90-deg(a['handL'])),armR=wr(ar),foreR=wr(fr),handR=wr(FR-b2+90),q_O=wr(q['OH']-b2+90))
-    o['k_A']=(c[2],c[0],c[1]); o['k_B']=c[3]; o['k_J']=c[3]*.5; o['mouth']=(0,0,0,q['mo'],q['mo']); hd=q['head']; o['head']=(hd,0,0,-1,1); hang=(q['HT']-w-hd)*.8; o['tasR']=-hang; o['tasL']=-min(-14.,max(-150.,hang)); o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85; return o
+    o['k_A']=(c[2],c[0],c[1]); o['k_B']=c[3]; o['k_J']=c[3]*.5; o['mouth']=(0,0,0,q['mo'],q['mo']); hd=q['head']; u_=cl01(q['up']); o['head']=(hd,0,70*u_,-1,1); o['armR']=(o['armR'],-40*u_,-120*u_);          # up: an arm that is thrown up lifts its shoulder, and the head goes between the shoulders
+    hang=(q['HT']-w-hd)*.8; o['tasR']=-hang; o['tasL']=-min(-14.,max(-150.,hang)); o['tasA']=q['HT']-w-al-fl; o['tasB']=q['HT']-w-ar-fr; o['tasC']=o['tasD']=(q['HT']-q['rot'])*.85; return o
 HUG=dict(cx=520.,cy=-6.,ct=-6.,cc=12.)          # on his breast: its joint beside his chin
 LOOK=dict(cx=600.,cy=64.,ct=4.,cc=8.)          # held a little away from him, where he can look at it
-P0=dict(torso=0,head=0,crest=0,legL=62,shinL=-138,legR=30,shinR=-112,hL=1.,hR=1.,X=0.,dL=330.,dR=560.,LX=400.,LY=400.,OL=14.,LS=1,RX=815.,RY=330.,OH=0.,RS=-1,mo=1.,rot=0.,HT=0.,**HUG)
+P0=dict(torso=0,head=0,crest=0,legL=62,shinL=-138,legR=30,shinR=-112,hL=1.,hR=1.,X=0.,dL=330.,dR=560.,LX=400.,LY=400.,OL=14.,LS=1,RX=815.,RY=330.,OH=0.,RS=-1,mo=1.,up=0.,rot=0.,HT=0.,**HUG)
 INK_=(.42,.20,.09)          # the shadow of arms and Compass on his own body: narrow and brown like a pen line, so that it leaves no smear on the sun
 def acts(A):
     """fill up a short list of beats: what is not named stays as it was"""
@@ -37,5 +38,6 @@ def solve(F,x,y,H,q,t):
     kw=dict(rot=q['rot'],seed=13,t=t); po=rig(F,q); M=F.solve(x,y,H,po,jitter=0.,**kw); lo=max([F.point(M,s,150,1185)[1] for s in('shinL','shinR')]+[F.point(M,s,194,40)[1] for s in('shinL','shinR')]); return po,y+y-lo,kw
 def draw(S,x,y,H,q,face,swap,t,lum=(1,1,1),glow=0.,only=None,jitter=.4):
     F=S.pp['him']; po,y,kw=solve(F,x,y,H,q,t); oL,oR=q['hL']<.5,q['hR']<.5; sh=dict(shadow=.42,shadow_off=(-1.2,2.4),shadow_blur=2.2,shadow_col=INK_); gold=dict(glint=.55+.45*glow,emit=.22+.30*glow,tint=(1.10,1.04,.86),sat=1.15,**sh)          # the Compass is the brightest thing on him
+    for n,z,zo in(('armR',6,8.82),('foreR',7,8.88),('q_O',6.9,8.85)): F.parts[n]['z']=zo if oR else z          # an arm that reaches out lies over the Compass, not under it
     pf={**{k:sh for k in('armL','foreL','handL','q_F','handR','q_O','foreR')},**{k:gold for k in('k_A','k_B','k_J')}}; hide=[n for n in F.parts if only and n not in only]
     F.draw(x,y,H,pose=po,face=face,swap=swap,show=('crown','openL' if oL else 'fistL','openR' if oR else 'fistR'),hide=hide+(['tasB'] if oR else []),jitter=jitter,parts_fx=pf,tint=lum,shadow=0,rim=.42,**kw); return F.solve(x,y,H,po,jitter=jitter,**kw)

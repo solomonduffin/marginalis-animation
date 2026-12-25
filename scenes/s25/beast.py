@@ -94,5 +94,7 @@ def steam(S,t,p,q,dy,k):
     if 0<=u<1.9:
         for i in range(7): v=clamp(u/1.6); x=MX-880+i*150; S.sprite(C10+f'smoke{i%5}.png',x+(i-3)*46*v**.5,GY-16-190*v**.6-40*(i%3)*v,scale=(.30+.62*v**.5)*(1.1 if i%2 else .85),rot=i*53+26*v,opacity=.72*min(1,u*9)*(1-v)**1.1,flat=.80,flatcol=(.50,.40,.60),edge=0)
     u=t-CLOCK['SWALLOW']-.125
-    if 0<=u<CLOCK['BACK']-CLOCK['SWALLOW']:          # it has shut on the tree and the caps: dark smoke out of its nostrils and from between its teeth
-        for i,(x,y,dx,g) in enumerate(((92,196,-190,1.),(128,180,-40,.9),(20,372,-230,.8),(250,366,-60,.9),(410,352,40,.8))): v=clamp(u/.95); S.sprite(C10+f'smoke{i%5}.png',x+dx*v**.7,y-300*g*v**.75,scale=g*(.14+.44*v**.6),rot=i*61+34*v,opacity=.86*min(1,u*10+.35)*(1-v)**.6,flat=.88,flatcol=(.055,.03,.07),edge=0)
+    if 0<=u<CLOCK['BACK']-CLOCK['SWALLOW']:          # it has shut on the tree and the caps: dark smoke out of its nostrils, up into the sky
+        for i,(x,y,dx,g,d) in enumerate(((84,196,-150,1.05,0.),(120,182,20,1.,.03),(96,190,-60,.85,.16),(70,200,-250,.8,.10))):
+            v=clamp((u-d)/.80)
+            if v>0: S.sprite(C10+f'smoke{i%5}.png',x+dx*v**.8,y-30-470*g*v**.7,scale=g*(.12+.56*v**.6),rot=i*61+34*v,opacity=.92*min(1,v*9)*(1-v)**.35,flat=.90,flatcol=(.045,.022,.06),edge=0)

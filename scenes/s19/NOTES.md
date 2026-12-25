@@ -35,7 +35,7 @@ What the scene must say: the last hole is shut, by a snail that sits down on it;
 ## Round 2: what was changed and why
 1. **The light goes out, seen.** It keeps the size and place it has at the end of s18 (it no longer grows into a slit). The snail stops, lifts itself, lowers its foot; the light shrinks downwards under the foot (`hole`, `pin`, `rays`, `lk`), a little of it shines through its flesh (`glow`). The shell never comes over the place. The painted scar beside the seam is gone: what one sees afterwards is the last red stitch of s18's own page.
 2. **One snail.** The painted snail walks round on the table (`WAYB`, `walk`) in every frame until it stands exactly on the place of the modelled one; it grows and takes its pose on the way (`_snail`, `e`), then 4 frames of cross-fade. Its shadow lies on the table (`GR` in the shader `CROSS`).
-3. **One pull-back.** `pull19.py` holds one curve for the whole movement; 3D frames 7.5 to 16 are new (`out/frames3d/s19_p`, number = 1000 + film frame; `pull3d.py` makes what is missing, 5 turns of 2 minutes). From 10.04 on the camera and all events are the old ones.
+3. **One pull-back.** `pull19.py` holds one curve for the whole movement; 3D frames 7.5 to 16 are new (`out/frames3d/s19_p`, number = 1000 + film frame; `pull3d.py` makes what is missing, three turns of 2 minutes; after 10.04 the 3D time stands on whole pictures, on twos while the snail rests, as in version 1). From 10.04 on the camera and all events are the old ones.
 4. No painting, no farewell: he sits and watches.
 5. The wet trail is gone everywhere (it read as dirt on the page and as torn film on the table). The wood under the snail is a 3D still four times finer (`assets/plates/s19/wood_close.npz`, mode `s19wood` in book3d19.py). The small solid in the initial stays, dimmer, and does not vanish.
 
@@ -43,7 +43,13 @@ What the scene must say: the last hole is shut, by a snail that sits down on it;
 Its code is kept in `out/versions/s19_s18page4`. **When scene 18 has a new last final**, from the project folder: `scenes/s19/keep18.py`, then `render.py s19 --final`, then `scenes/s19/join.py` (prints the difference at the cut, writes `out/handover/s19_first.png`, `s19_last.png`). No 3D frame has to be made. `t<=0` in margin.py is what s18 shows on its last frames and was not changed.
 
 ## Known
-KNOWN_HERE
+- Leaves and board move by themselves; no hand is seen (since version 1).
+- Between 6.5 and 9 s the painted snail is a flat side view on a table seen from above; it stands right only when the camera has come down (9.5). Its size against the inkpot is right from 9.6 on.
+- 10.0 to 10.17: for four frames painted and modelled snail lie over each other; looked at frame by frame one sees doubled horns, in motion a glint.
+- 9.25: its turn on the table is three poses, one of them seen from the front and very narrow.
+- The clasps click (11.92, 12.29) at the dark right edge while the snail comes up at the left; hardly anybody will see them, the sound tells it.
+- The breath is thin bright threads and the candle is as in round 1: not touched, by order.
+- s18's page: a small gap between the end of the red thread and the green vine right of it.
 - To go back: `out/versions/s19_c1r2` (code and video of 15:52).
 
 ---

@@ -135,11 +135,11 @@ def quiet(S,t):
     v=clamp((p-GROW)/1.25); sh=lambda:S.sprite(S25+'luc.png',-560+(40-60*v)/1.16,40+lerp(560,-385,v**.9)/1.16,w=1250/1.16,anchor=(.5,0),flat=1.,flatcol=(.014,.0,.028),opacity=lerp(.80,.94,clamp((p-WOUT)/.25)),edge=0,sharp=1.6)
     if p>=GROW: sh()
     S.draw2d(win)
+    if lit: S.points([(wx,wy),(wx,wy)],[(520,470),(170,150)],[(1.1,.52,.12,.42),(1.4,.9,.35,.45)],blend='add'); S.points([(wx-40,Y+34)],[(420,90)],(1.0,.5,.14,.30),blend='add')
     if lit and p<HEAD:         # somebody at the window: head and shoulders against the light
         def who(c):
-            c.save(); c.clipRect(skia.Rect.MakeLTRB(wx-29*k,wy-24*k,wx+29*k,wy+24*k)); q=skia.Paint(AntiAlias=True,Color=skia.Color(58,26,20)); hx=wx+13*k; c.drawOval(skia.Rect.MakeLTRB(hx-9*k,wy-13*k,hx+9*k,wy+9*k),q); w_=skia.Path(); w_.moveTo(hx-17*k,wy+26*k); w_.quadTo(hx-16*k,wy+9*k,hx-4*k,wy+7*k); w_.lineTo(hx+4*k,wy+7*k); w_.quadTo(hx+16*k,wy+9*k,hx+17*k,wy+26*k); w_.close(); c.drawPath(w_,q); w_=skia.Path(); w_.moveTo(hx-10*k,wy-3*k); w_.quadTo(hx,wy-23*k,hx+10*k,wy-3*k); w_.lineTo(hx+13*k,wy+10*k); w_.lineTo(hx+7*k,wy+4*k); w_.quadTo(hx,wy-8*k,hx-7*k,wy+4*k); w_.lineTo(hx-13*k,wy+10*k); w_.close(); c.drawPath(w_,q); c.restore()
+            c.save(); c.clipRect(skia.Rect.MakeLTRB(wx-29*k,wy-24*k,wx+29*k,wy+24*k)); q=skia.Paint(AntiAlias=True,Color=skia.Color(78,38,26)); hx=wx-13*k; c.drawOval(skia.Rect.MakeLTRB(hx-9*k,wy-13*k,hx+9*k,wy+9*k),q); w_=skia.Path(); w_.moveTo(hx-17*k,wy+26*k); w_.quadTo(hx-16*k,wy+9*k,hx-4*k,wy+7*k); w_.lineTo(hx+4*k,wy+7*k); w_.quadTo(hx+16*k,wy+9*k,hx+17*k,wy+26*k); w_.close(); c.drawPath(w_,q); w_=skia.Path(); w_.moveTo(hx-10*k,wy-3*k); w_.quadTo(hx,wy-23*k,hx+10*k,wy-3*k); w_.lineTo(hx+13*k,wy+10*k); w_.lineTo(hx+7*k,wy+4*k); w_.quadTo(hx,wy-8*k,hx-7*k,wy+4*k); w_.lineTo(hx-13*k,wy+10*k); w_.close(); c.drawPath(w_,q); c.restore()
         S.draw2d(who)
-    if lit: S.points([(wx,wy),(wx,wy)],[(520,470),(170,150)],[(1.1,.52,.12,.42),(1.4,.9,.35,.45)],blend='add'); S.points([(wx-40,Y+34)],[(420,90)],(1.0,.5,.14,.30),blend='add')
     S.post.update(vig=.42,vcol=(.10,.03,.12),bloom=.45,paper=.30,sat=1.04)
 # ---------------------------------------------------------------- the many-headed one
 LU=[(0,330,1.3),(.25,390,1.7),(.375,470,2.3),(.5,560,3.05)]; HOLE=(-330.,-205.,142.)

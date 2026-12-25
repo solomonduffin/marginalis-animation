@@ -54,7 +54,7 @@ def greed(S,u,G):
     Wd.sky(S,u,q,dict(stars=9.+u*5,hours=-20.-u*9,sun=31.+u*14,band=-20.-u*12,dragon=205.+u*18,black=7.+u*4,face=0.),k=2.75,dim=.50,dragon=0.)
     S.shader('vec4 image(vec2 p){ float r=length(p*vec2(.75,1.)); return vec4(.050,.022,.018,clamp(.22+.42*smoothstep(.35,1.25,r),0.,.80)); }',{})
     run=prog(u,.04,1.42); an=158.+226.*run; A=math.radians(an); P=(GC[0]+GR*math.cos(A),GC[1]+GR*math.sin(A)); C=np.array(GC)
-    Wd.ring(S,C,GR,110.,an,11.,1.5,1.); G['glow_at'](S,*P,330,(1.5,.95,.35),.85); G['star'](S,u,P,2.6)
+    Wd.ring(S,C,GR,110.,an,11.,1.5,1.); G['glow_at'](S,*P,330,(1.5,.95,.35),.85); G['star'](S,u,P,2.6); G['glow_at'](S,*P,110,(1.6,1.1,.5),.9)
     h=5300.; s=h/3130.; ro=9.; x,y=-150.,455.; r=math.radians(ro); nx,ny=0.,-(3130-610)*s; X=x-(math.cos(r)*nx-math.sin(r)*ny); Y=y-(math.sin(r)*nx+math.cos(r)*ny)
     # the grin: first closed and to one side, then it grows, pose by pose
     small=p<.75-1e-6; g=pick(p,[(0,1.),(.75,.72),(.875,.84),(1.0,.95),(1.125,1.05),(1.25,1.14),(1.375,1.2)]); fc,sw='mad',(dict(mouth='smirk') if small else None)

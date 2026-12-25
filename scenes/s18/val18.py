@@ -40,12 +40,12 @@ def poet(N,t,cx,k=1.,u=0.):
     return M
 TAU=2*math.pi
 import json,os as _os
-_J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lift2=(44,160),hold=(94,148))          # how the flower leans in his hand, how tall it is
+_J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lift2=(44,160),hold=(74,190))          # how the flower leans in his hand, how tall it is
 def holdout(S,x,y,H,n):
     """the poet of scene 8 in his own later drawings (scenes/s08/bake_folk.py): he looks up; he holds the daisy out to the right"""
     from PIL import Image
     q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; hx,hy=q['p']['hand']; sz=lambda m:S.tex(f'assets/cut/s08/bk/poet_{m}.png').size; w,h=sz(n); S.sprite(f'assets/cut/s08/bk/poet_{n}.png',x,y,scale=k,anchor=(f[0]/w,f[1]/h),shadow=.42,shadow_blur=10,shadow_off=(5,8))
-    if n!='hold': bloom(S,x,y,H,n)
+    if n!='hold' and not getattr(S,'given',False): bloom(S,x,y,H,n)
 def bloom(S,x,y,H,n):
     """the daisy in his hand, and his fingers over the stem. Held out, it is drawn after the Fool (scene.py): his nose is behind it"""
     q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; hx,hy=q['p']['hand']; sz=lambda m:S.tex(f'assets/cut/s08/bk/poet_{m}.png').size

@@ -127,7 +127,7 @@ def draw(S,t,SKY,PAL,CPAL):
     if shut_in: flash(S,t,p); front(S,t); return
     # the clouds in front: he and the stones go down behind them
     fc=np.array(FRONT,'f4'); fc[:,0]+=np.array([.05,-.05,.06,-.05,.04])*drift(t); u=ss(t,DROP+.05,DROP+.75)
-    if u>0: du=np.array(DUST,'f4'); du[:,1]+=-2.6*(1-u)+.96*u; du[:,0]-=.22; du[:,3]*=.55+.55*u; fc=np.concatenate([fc,du])
+    if u>0: du=np.array(DUST,'f4'); du[:,1]+=-2.6*(1-u)+1.12*u; du[:,0]-=.22; du[:,3]*=.55+.55*u; fc=np.concatenate([fc,du])
     if BRK<=t<T3:          # dust where the side broke off
         u=t-BRK; g=(1-(1-min(1.,u/.35))**2)*(1-.35*ss(u,.5,1.1)); fc=np.concatenate([fc,np.array([((x-20*u)/C.FOC*6.4,-(y+30*u)/C.FOC*6.4,6.4-.01*i,w*g/C.FOC*6.4,k_,f_,0,.2+.13*i,.10) for i,(x,y,w,k_,f_) in enumerate(PUFF)],'f4')])
     I.draw(cam,[],PAL,cl=fc,cpal=CPAL,shadow=False,haze=(0,1,0,0),low=(-1e9,-1e9,0),**{**kw,'lw':.95})
@@ -138,17 +138,17 @@ POS=json.load(open('assets/cut/s14/break3.json'))
 # ---- the Fool. His faces: shock | hope | torn, his eyes on the Compass | eyes shut | shock
 X0=-318.; XB=X0+22.
 FEAR=dict(eyes='tiny',brows='sad',mouth='o'); GLAD=dict(eyes='left',brows='up',mouth='smile'); TORN=dict(eyes='downside',brows='sad',mouth='flat'); TIGHT=dict(eyes='closed',brows='sad',mouth='frown'); LOST=dict(eyes='left',brows='sad',mouth='o')
-B=Q.acts([dict(t=0,x=X0,face='shock',swap=FEAR,torso=-4,head=4),                                          # he has just come down: on his knees, both fists on the Compass
+B=Q.acts([dict(t=0,x=X0,up=0.,face='shock',swap=FEAR,torso=-4,head=4),                                          # he has just come down: on his knees, both fists on the Compass
    dict(t=J0,x=XB,mv=2,ant=False,torso=11,head=-4),                                                         # the jerk
    dict(t=T2,mv=1,torso=2,head=2),                                                                          # something comes. He holds still
    dict(t=BRK,mv=2,ant=False,torso=13,head=-8),                                                             # the floor beside him falls away
    dict(t=HOPE,mv=3,ant=False,face='happy',swap=GLAD,torso=3,head=-6),                                      # the hand!
    dict(t=LOOK,mv=3,ant=False,face='worry',swap=TORN,torso=2,head=25,**Q.LOOK),                             # but the Compass: he holds it a little away from him and looks at it
    dict(t=HUGT,mv=4,ant=False,face='sad',swap=TIGHT,torso=-6,head=20,dL=455.,dR=330.,X=1.,**Q.HUG),          # and presses it to his breast, both arms crossed over it, his eyes shut
-   dict(t=WAKE,mv=2,ant=False,face='shock',swap=LOST,torso=-2,head=2),                                       # he looks up: it is going
-   dict(t=REACH,mv=3,ant=False,torso=13,head=4,X=0.,dL=330.,hR=0.,RX=1176.,RY=52.,OH=-13.,ct=16.),                    # his open hand, after the hand that is gone
-   dict(t=DROP,mv=4,ant=False,torso=4,head=-6,RX=700.,RY=-425.,OH=-84.)])
-FALLS=[8,46,122,222,304,322,328,331]   # how far he has sunk, pose by pose: slower than the stones; in the end only his hand is left
+   dict(t=WAKE,mv=2,ant=False,face='shock',swap=LOST,torso=-2,head=2,RX=1080.,RY=260.,OH=18.),                                       # he looks up: it is going
+   dict(t=REACH,mv=3,ant=False,torso=13,head=4,X=0.,dL=330.,hR=0.,RX=1176.,RY=52.,OH=-13.,ct=2.),                    # his open hand, after the hand that is gone
+   dict(t=DROP,mv=4,ant=False,torso=4,head=-14,RX=690.,RY=-425.,OH=-86.,up=1.)])
+FALLS=[8,40,92,148,184,200,205,207]   # how far he has sunk, pose by pose: slower than the stones; in the end only his hand is left
 def fool(S,t,p,k):
     a=dict(beats(t,B,soft=0)); x=a['x']; w=p*2*math.pi; jolt=max([math.exp(-(p-t0)*2.2) for t0 in(J0,BRK,LOOK,HUGT,REACH) if p>=t0-1e-6] or [0.]); a['HT']=(3+15*jolt)*math.sin(w*.55+p*2.2); a['crest']=4*math.sin(w*.7); a['rot']=0.; y=floor_(x,p)+4; only=None
     if a['hR']<.5 or p>=REACH-1e-6: a['hR']=0.

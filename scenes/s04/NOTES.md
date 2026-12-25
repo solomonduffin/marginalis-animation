@@ -70,6 +70,7 @@
 - Version 3: out/versions/s04_c1r2.
 
 ## Weak spots
+- 16.0 is one pose of a half closed hand (0.125 s): the finger ends still look round and thick; the closed fist follows at once.
 - The climb (7.875-8.875) is three poses: he is a fifth to two fifths of the picture high, his face cannot be read there.
 - In the one pose between two sides of his head (4.25, 6.875, 10.125, 11.125) the head is half as wide: in a still it looks squeezed.
 - 17.75-19.5: he is about a sixth of the picture high; the ring and the whirl read, his face does not.

@@ -73,10 +73,12 @@ def eyes(S,p):
 # ================================================================ 6 the golden poet
 def poet(p):
     """k: 0 gold .. 1 flesh; u: how far he bends to his daisy; the spots of blue, picture units; o: how far he has turned to the Fool and holds the daisy out to him"""
-    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear'),(OFFER+.375,'lift2'),(OFFER+.5,'hold'),(CUT0,None)]);          # he hears that somebody is there and looks up from his flower; then he holds it out to him
+    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear'),(OFFER+.375,'lift2'),(OFFER+.5,'hold'),(SMELL+.625,'lift2'),(SMELL+.75,'hear'),(CUT0,None)]); S_.v2.given=SMELL+.25<=p<CUT0;          # he hears that somebody is there and looks up from his flower; then he holds it out to him
     return k,u,[(-118.,52.,float(R))] if R else [],o
 # ================================================================ the picture
+S_=None
 def acts(S,p,vt):
+    global S_; S_=S
     k,u,S.blots,S.offer=poet(p); S.v2.frz=8. if p<CUT0 else None; S.v2.flockx=128. if p<CUT0 else 0.; VA.CARX=85. if p<CUT0 else 0.; a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
     a['far']=lambda s,t:(eyes(s,p),hats(s,p,True)); a['field']=lambda s,t:trees(s,p)
     def stage(s,t): brook(s,p); st(s,t); hats(s,p,False)
@@ -108,30 +110,26 @@ def land(S,t,vt):
 # ================================================================ he stands in the middle of the picture; then he goes down to his friends
 def initial(S,t):
     S.sprite(S.mg.ini,95.,692.,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8); outsider(S,clock(t),95.,692.+9*math.sin(t*1.7)*0,56,open=1.)
-XF,XN=130.,94.          # where he stands; where he stands when he bends to the poet's flower
+XF=130.          # where he stands
 P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=3,legR=-5)
 UPY=536.          # where he stands: in the grass, just inside the frame
 B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=30,foreLo=36,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
  dict(t=EYES-.25,pose=dict(P0,torso=-5,head=-12,armL=34,foreLo=40,armR=-30,foreRo=-26),face='wonder',swap=dict(eyes='left')),
  dict(t=HOUSE+.25,pose=dict(P0,torso=-6,head=-14,armL=34,foreLo=34,armR=-52,foreRo=-46),face='wonder',swap=dict(eyes='up')),
  dict(t=POET,pose=dict(P0,torso=-2,head=2,armL=16,foreLo=16,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
- dict(t=SMELL-.125,pose=dict(P0,torso=-13,head=-13,armL=30,foreLo=52,armR=-24,foreRo=-20,legL=6,legR=-8),face='wonder',swap=dict(eyes='left'),mv=3),          # somebody looks at him: he steps nearer and puts his nose into the flower
- dict(t=SMELL+.25,pose=dict(P0,torso=-14,head=-15,armL=30,foreLo=52,armR=-24,foreRo=-20,legL=6,legR=-8),face='happy',swap=dict(eyes='left'),mv=1),
- dict(t=DOWN,pose=dict(P0,torso=-10,head=-15,armL=26,foreLo=20,armR=-24,foreRo=-20,legL=5,legR=-7),face='happy',swap=dict(eyes='down'),mv=4),          # his friends down there
- dict(t=LINE,pose=dict(P0,torso=-6,head=-10,armL=74,foreLo=26,armR=-78,foreRo=-34,legL=58,shinL=-40,legR=-3,shinR=2),face='happy',swap=dict(eyes='down'),mv=3)]          # one foot over the line; there he stops
-J=[(LINE,62,540,520,0,1.),(LINE+.125,58,556,520,-2,1.03),(LINE+.25,52,574,520,0,.98),(LINE+.375,52,574,520,0,1.),(LEAP-.25,52,580,520,0,.90),(LEAP-.125,50,582,520,2,.80),(LEAP,-6,528,520,-8,1.05),(LEAP+.125,-92,520,520,-6,1.0),(LEAP+.25,-166,640,515,-2,1.05),(LEAP+.375,-215,866,510,3,.78),(LEAP+.5,-215,826,510,-3,1.06),(LEAP+.625,-215,832,510,0,1.)]
+ dict(t=SMELL-.125,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=6,legR=-8),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
+ dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=5,legR=-7),face='happy',swap=dict(eyes='left'),mv=2)]          # and smells it
 def fool(S,t):
     p=step(t); from pagecast import dm
-    a=beats(t,B,seed=11); x,y,h,r,sq=pick(p,[(0,XF),(SMELL-.125,XF-14),(SMELL,XF-32),(SMELL+.125,XN)]),pick(p,[(0,UPY),(SMELL-.125,UPY-20),(SMELL,UPY-22),(SMELL+.125,UPY-31),(DOWN+.125,UPY-10),(DOWN+.25,UPY)]),520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
-    if p>=J[0][0]: x,y,h,r,sq=[v[1:] for v in J if p>=v[0]-1e-6][-1]
-    if p>=LEAP-.25: f,sw='happy',dict(eyes='down'); q=dict(torso=-14,head=2,armL=-20,foreLo=-14,armR=-50,foreRo=-30,legL=30,shinL=-60,legR=34,shinR=-62) if p<LEAP else dict(torso=-5,head=8,armL=100,foreLo=14,armR=-86,foreRo=-46,legL=70,shinL=-66,legR=-36,shinR=-40) if p<LEAP+.375 else dict(torso=-2,head=4,armL=84,foreLo=36,armR=-70,foreRo=-42,legL=12,shinL=-26,legR=8,shinR=-26)
+    a=beats(t,B,seed=11); x,y,h,r,sq=XF,UPY,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
     w=(p-WALK)*8; fl=False
     if w<7.5:          # he comes from where he stood and pulled, past the seam, to the other side of it; one step a pose
         if w<0: return
         i=int(round(w)); x=[-830,-690,-550,-410,-270,-130,5,100][i]; y+=(0,-16)[i%2]; e=(1,-1)[i%2]; fl=i<7; q=dict(P0,torso=6,head=2,legL=30*e,legR=-30*e,shinL=-26*(e<0),shinR=-26*(e>0),armL=10-34*e,armR=-10-34*e)          # long steps, one a pose, his legs in full view
-    if p<LEAP: VA.zonec.ground(S,x-4,y-1,150,11,.42)
-    S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
-    if WET+.375<=p<LINE:          # he stands IN the grass: blades before his shoes
+    VA.zonec.ground(S,x-4,y-1,150,11,.42)
+    if p>=SMELL-.125: ST.takes(S,t,p,x,y,h,q,f,sw)
+    else: S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
+    if WET+.375<=p<GO:          # he stands IN the grass: blades before his shoes
         for i,(dx,k) in enumerate(((-44,.40),(-8,.46),(34,.40),(66,.34))): S.sprite(f'assets/plates/s02/tuft{i%3}.png',x+dx,y+9,scale=k,anchor=(.5,.86),flip=bool(i%2),tint=(1.06,1.02,.88))
 HATD=(6.,-62.)          # from his neck to the brim of the cap
 def setup(S):

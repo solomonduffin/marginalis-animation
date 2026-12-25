@@ -1,14 +1,14 @@
-"""s10 THE FLOOD, 33.0 s: chaos comes in and he can do nothing about it.
-act1.py 0-16.125: six beings push out through the hole one by one (burst.py); the Compass; it rips open twice as wide. hell.py 16.125-23.75: the hellmouth, the devils, the great face.
-here: 23.75-26.875 the band and the bull (inside on its old clock), after its blast there is no star left; 26.875-28.5 the angels; 28.5-33.0 the Marotte, the giant snail, whose shell never stops. far.py: he, small, in every shot of the flood."""
+"""s10 THE FLOOD, 31.5 s: chaos comes in and he can do nothing about it.
+act1.py 0-15.75: five beings push out through the hole one by one (burst.py); the Compass; it rips open twice as wide. hell.py 15.75-21.5: the hellmouth, the devil with the hook, the great face; both go out into the land.
+here: 21.5-24.625 the band and the bull (inside on its old clock), after its blast there is no star left; 24.625-26.75 the angels; 26.75-31.5 the Marotte, the giant snail, whose shell never stops. far.py: he, small, in every shot of the flood."""
 import sys,os,skia; sys.path.insert(0,"scenes/s10")
 from world import *
-DUR=33.0
+DUR=31.5
 import act1 as A1; from act1 import act1,END,ktear
 from hell import hell,D1
 
 from far import tower_far
-D2,D3=D1+3.125,D1+4.75
+D2,D3=D1+3.125,D1+5.25
 CAST=('snail','snail_knight','rabbit','rabbit_horn','rabbit_spear','hellmouth','dog','pig','cat','bull','elephant','cock','sheep','centaur','boar','neck','knight','snailman')
 HH=('sulker','stocking','whome','violet','helper','golden','lute','sitter','sewer','worrier','laundry','giant','simurgh')
 VM=[(-1350,150),(-700,185),(0,130),(700,185),(1350,150)]
@@ -20,7 +20,7 @@ def setup(S):
     S.stocking.parts['legR']['pivot']=[S.stocking.parts['legR']['pivot'][0]+60,S.stocking.parts['legR']['pivot'][1]]
     S.cat.parts['drum']['img']='../../s10/cat_drum.png'
     S.snail.parts['shell']['img']='../../s10/shell_small.png'; [S.snail.parts[n].update(img=f'../../s10/snail_{n}.png') for n in('foot','neck','head')]; dm.SHELL=C+'shell_big.png'      # the painted shell (bake_shell.py); s11 uses the same one
-    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky0=S.tex(P+'sky0.jpg'); [S.tex(C+n+'.png') for n in('six_hand0','six_hand1','six_pyr','six_wing','six_armsL','six_armsR','six_form','lens_us','lens_past','lens_us_grin','six_palm0','six_palm1','six_palm2','six_pyr2','six_eye_shut','six_eye_half','six_eye_him','six_eye_us')]; S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.ivy=names('ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
+    S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=Puppet(S,'assets/cut/fool/motley'); S.fool.parts['foreLo']['img']='../../s10/foreL_halt.png'; S.twb=S.tex(C+'tower_back.png'); S.twf=S.tex(C+'tower_front.png'); S.skyt=S.tex(P+'sky.jpg'); S.sky2=S.tex(P+'sky2.jpg'); S.sky0=S.tex(P+'sky0.jpg'); [S.tex(C+n+'.png') for n in('six_hand0','six_hand1','six_pyr','six_wing','six_armsL','six_armsR','six_form','lens_us','lens_past','lens_us_grin','six_palm0','six_eye_shut','six_eye_half','six_eye_him','six_eye_us')]; S.sky3=S.tex(P+'sky3.jpg'); S.golden.parts['head']['faces'].update({n:f'../../s10/golden_{n}.png' for n in('wide','half','oh')}); S.ivy=names('ivy'); S.viv=plan(S,VM,seed=3,width=230,style='ivy')
     S.fool2=Puppet(S,'assets/cut/fool/motley'); [S.fool2.parts[n].update(z=z) for n,z in(('armR',8.3),('foreR',17.8),('foreRo',18.),('handR',18.2),('h_compass',18.1),('foreL',17.9),('foreLo',18.),('handL',18.3),('tasB',8.25))]      # both arms before the robe
     S.eth=Puppet(S,'assets/cut/cast/ethiopian_green')
 def sky(S,x=0,y=0,w=2400,img=None,**k): S.sprite(img or S.skyt,x,y,w=w,glint=.55,**k)
@@ -136,13 +136,13 @@ def giant(S,t,p,L):
     wave(S,p,[(S.snail,X-dx,Y-dy,H,dict(pose=ps,face=pick(p,[(0,'us'),(16.375,'blink'),(16.5,'us')]),jitter=.4*(1-q),seed=1))],L,None,0,off=(26,44),drop=.42*(1-.3*q),rw=13,rim=.85*(1-q),dark=.26*(1-q),hem=.8*(1-q),amb=(1.,1.,1.))
     k=smooth(prog(t,17.1,17.5))
     if k>0: dm.shell_fill(S,1574*H/1540,x=X,y=Y,opacity=k,screen=True)
-# ------------------------------------------------ 23.0 - 25.25: angels rise out of the light behind him, quite calm, and leave upwards. He looks after them
+# ------------------------------------------------ 24.625 - 26.75: angels rise out of the light, quite calm, and leave upwards. His hands sink, he stretches one arm after them; they fly on without him
 #    puppet    x0   x1  late  height face
 AN=[('golden',30,40,0.,690,'smile'),('violet',330,500,.125,470,'smile'),('lute',-262,-318,.25,430,'smile')]
 def angels(S,t):
-    p=step(t); u=t-D2; q=step(u); S.hm=None; S.camera(0,lerp(40,-130,smooth(prog(u,0.,1.625))),0,1.0); sky(S,0,-90,2560,img=S.sky0,bright=.86); L=S.project(0,300); it=[]
+    p=step(t); u=t-D2; q=step(u); S.hm=None; S.camera(0,lerp(30,-44,smooth(prog(u,0.,1.5))),0,1.0); sky(S,0,-90,2560,img=S.sky0,bright=.86); L=S.project(0,300); it=[]
     for i,(n,x0,x1,lag,h,f) in enumerate(AN):
-        v=.50+max(0.,q-lag)*1.12; y=700-430*v+34*v*v; x=lerp(x0,x1,ease_out(min(1.,v/2.4))); w=math.sin(q*4.2+i*1.3); hh_=h*lerp(1.05,.86,min(1.,v/2.4)); G_=.80; am=dict(tint=(1.5,1.34,1.02),bright=1.1) if n=='lute' else {}; b=(16,2,-17,-6)[int(q*8+i)%4]; k=dict(wingL=b,wingR=-b,head=5*math.sin(q*1.7+i))          # a slow, full beat of the wings: four poses
+        v=.50+max(0.,q-lag)*1.42; y=700-430*v+34*v*v-175*max(0.,q-.6)**2; x=lerp(x0,x1,ease_out(min(1.,v/2.4))); w=math.sin(q*4.2+i*1.3); hh_=h*lerp(1.05,.86,min(1.,v/2.4)); G_=.80; am=dict(tint=(1.5,1.34,1.02),bright=1.1) if n=='lute' else {}; b=(16,2,-17,-6)[int(q*8+i)%4]; k=dict(wingL=b,wingR=-b,head=5*math.sin(q*1.7+i))          # a slow, full beat of the wings: four poses
         if n=='golden': k.update(armL=10+9*math.sin(q*1.9),armR=-10-9*math.sin(q*1.9))
         it.append((getattr(S,n),x,y,hh_,dict(face=f,seed=100+i,jitter=.4,gild=G_,glint=.5,**am,rot=3*math.sin(q*1.4+i*2),parts_fx=dict(body=dict(wave=(9,520,-p*4-i,1),wave_pin='top')),pose=k)))
     def inside():
@@ -151,19 +151,22 @@ def angels(S,t):
     for a in it[::-1]:          # what has risen over the edge stands before the page
         with S.group(keep=True) as g: wave(S,p,[a],L,None,0,rw=5,rim=.7,drop=.36,hm=S.hm,off=(14,26),amb=(1.12,1.06,.98))
         S.shader(ABOVE,dict(g=g['tex'],y0=float(S.project(0,330)[1]))) if not getattr(S,'cpu',0) else S.layer(g)
-    tower_far(S,p,-509,452,.66,L,act=pick(q,[(0,'hands'),(.5,'half'),(.625,'free')]))          # for once his hands sink: he looks after them
+    tower_far(S,p,-509,452,.66,L,act=pick(q,[(0,'hands'),(.5,'sink'),(.75,'reach')]))
     S.post.update(vig=.22,vcol=(.26,.22,.40),bloom=.42,paper=.26,sat=1.06)
 ABOVE='uniform sampler2D g; uniform float y0; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); return vec4(c.rgb/max(c.a,.001),c.a*(1.-smoothstep(y0-130.,y0+130.,-p.y*540.))); }'
-# ------------------------------------------------ 28.5 - 33.0: the Marotte sees him, far off and small; she hops to him, against the wind that blows out of the hole; she is almost there when the giant snail comes between
+# ------------------------------------------------ 26.75 - 31.5: the Marotte sees him, far off and small behind the stream of beasts; she hops to him; the elephant walks into her and throws her back: she cannot get through; the giant snail comes between
 #      from   x   feet  jump rot squash height.  She is close to us at first and gets smaller: she goes to him
-MH=[(0.,(500,900,46,6,1.04,1240)),(.125,(490,900,0,2,.90,1240)),(.25,(486,900,0,-2,1.,1240)),(.625,(490,900,44,3,1.05,1240)),(.75,(488,900,0,-5,.95,1240)),(.875,(486,900,0,-4,1.,1240)),(1.375,(484,892,0,-3,.86,1225)),(1.5,(400,830,84,-17,1.07,1110)),(1.625,(300,740,92,-11,1.05,1000)),(1.75,(220,664,0,-2,.86,900)),(1.875,(218,660,0,-6,1.,895)),(2.0,(214,656,0,-2,.87,890)),(2.125,(130,590,76,-17,1.07,760)),(2.25,(30,510,78,-11,1.05,640)),(2.375,(-50,452,0,-2,.87,560)),(2.5,(-54,450,0,-5,.94,556)),(2.625,(-120,414,54,-16,1.07,480)),(2.75,(-190,376,52,-10,1.05,420)),(2.875,(-242,352,0,-2,.88,380)),(3.0,(-244,350,0,-9,1.,378))]
-FS=[(-560+118*i+60*rnd('fs',i),352+110*rnd('ft',i),.34+.3*rnd('fu',i),50*rnd('fv',i)-25) for i in range(12)]          # stars that the horn blew down
+KN=2.5
+MH=[(0.,(500,900,46,6,1.04,1240)),(.125,(490,900,0,2,.90,1240)),(.25,(486,900,0,-2,1.,1240)),(.625,(490,900,44,3,1.05,1240)),(.75,(488,900,0,-5,.95,1240)),(.875,(486,900,0,-4,1.,1240)),(1.375,(484,892,0,-3,.86,1225)),(1.5,(412,820,84,-17,1.07,1090)),(1.625,(330,730,92,-11,1.05,960)),(1.75,(262,650,0,-2,.86,850)),(1.875,(258,646,0,-6,1.,845)),(2.125,(256,642,0,-3,.87,840)),(2.25,(200,590,74,-17,1.07,750)),(2.375,(150,545,66,-12,1.05,690)),(KN,(118,520,40,13,.94,660)),(KN+.125,(196,540,58,27,1.03,680)),(KN+.25,(262,560,0,12,.84,700)),(KN+.375,(268,560,0,-8,1.,700))]
+#        beast  x at the beginning  height.  They all go to the right at one speed; the elephant is the nearest
+STR=[('centaur',240,300),('cock',-70,290),('snail_knight',-1040,330)]; VS_=250.; EL=(-660,470,520)
 def against(S,t):
-    p=step(t); u=p-D3; tu=t-D3; S.hm=None; S.camera(keys(tu,[(0,30),(1.4,30),(2.7,-60)]),keys(tu,[(0,-24),(1.4,-24),(2.7,0)]),0,keys(tu,[(0,1.42),(1.4,1.42),(2.7,1.22)])); sky(S,60,20,2400,img=S.sky0,bright=.86,z=200); T=ktear(S,-150,-132,170,t,grow=1.); S.hm=T.group; L=S.project(-150,-132); tower_far(S,p,-438,-34,.335,L)
+    p=step(t); u=p-D3; tu=t-D3; S.hm=None; S.camera(keys(tu,[(0,30),(1.4,30),(2.5,-40)]),keys(tu,[(0,-24),(1.4,-24),(2.5,6)]),0,keys(tu,[(0,1.42),(1.4,1.42),(2.5,1.20)])); sky(S,60,20,2400,img=S.sky0,bright=.86,z=200); T=ktear(S,-150,-150,170,t,grow=1.); S.hm=T.group; L=S.project(-150,-150); tower_far(S,p,-438,-46,.335,L); shake(S,t,D3+KN,7,.4)
     S.sprite(P+'road_side.png',0,360,w=2400); rm=road_mask(S,'road_side',BOX2); pour(S,L,1200,.18,mask=rm['tex']); dusk(S,.22,-.45)
-    for i,(x,y,s_,ro) in enumerate(FS): star(S,i,x,y,s_,ro,sy=.45,glint=.7,shadow=.35,shadow_off=(2,4))
-    gust(S,t,(-150,-150),9,150,1500,64,(-26,52),2.6,7)
-    x,gy,j,ro,sq,hh_=pick(u,MH); foot_at(S,x,gy,.056*hh_*(1-j/160)); q=dict(crest=-.14*j+6,earL=.2*j-6+(16 if .625<=u<1.375 else 0),earR=-.2*j+6-(16 if .625<=u<1.375 else 0),thread=14*math.sin(p*5),head=(-.35*ro)); fc=pick(u,[(0,dict(eyes='left',brows='up',mouth='flat')),(.625,dict(eyes='left',brows='up',mouth='o')),(1.375,dict(eyes='left',brows='sad',mouth='wobble'))])          # she looks: is that he? | it is | she goes to him
+    hit=KN<=u<KN+.5; it=[(getattr(S,a),x+VS_*u,ground2(x+VS_*u)-4,h,dict(pose=mwalk(p,VS_/(.70*h),i*.3),seed=80+i,face='calm',**WARM.get(a,{}))) for i,(a,x,h) in enumerate(STR)]
+    it.append((S.elephant,EL[0]+VS_*u,EL[1],EL[2],dict(pose=add(mwalk(p,VS_/(.70*EL[2]),.1),dict(trunk=-8 if hit else 0)),seed=71,face='calm',**WARM['elephant'])))
+    wave(S,p,grounded(S,p,it),L,rm,.40,shk=.7,hm=S.hm,amb=(1.02,1.,1.))
+    x,gy,j,ro,sq,hh_=pick(u,MH); foot_at(S,x,gy,.056*hh_*(1-j/160)); up=16 if .625<=u<1.375 or hit else 0; q=dict(crest=-.14*j+6,earL=.2*j-6+up,earR=-.2*j+6-up,thread=14*math.sin(p*5),head=(-.35*ro)); fc=pick(u,[(0,dict(eyes='left',brows='up',mouth='flat')),(.625,dict(eyes='left',brows='up',mouth='o')),(1.375,dict(eyes='left',brows='sad',mouth='wobble'))])          # she looks: is that he? | it is | she goes to him
     wave(S,p,[(S.mar,x,gy-j,hh_,dict(rot=ro,face='worry',swap=fc,squash=sq,pose=q,seed=8,sat=.84,contrast=.94))],L,None,0,rw=8*max(.45,hh_/1240),hm=S.hm,off=(16*hh_/1240,24*hh_/1240),drop=.42,amb=(1.10,1.03,.98))
     ts=t+VS; [shake(S,ts,a,7,.4) for a in(16.0,16.5)]
     if ts>=15.6: giant(S,ts,step(ts),L)
