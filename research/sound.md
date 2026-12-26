@@ -1,15 +1,14 @@
-# Sound: catalogue and cue sheet
+# Sound: catalogue of the recordings
 
-133 recordings are in `audio/raw/` (not in git): 115 cleared for the film, 18 `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. The timed cue list is `research/sound_cues.json`: film start and end, file, in-point, gain, fades. Every excerpt in it was cut and measured; none is silent or too short.
+133 recordings are in `audio/raw/` (not in git): 115 cleared for the film, 18 `refonly`. Sources, licences and measurements are in `research/sources/sound.jsonl`. What the film uses, and when, stands in `audio/cues/` and docs/SOUND.md.
 
 **How this was checked.** I cannot hear. Every file was decoded and measured with ffmpeg (EBU R128), tagged by an audio classifier (AST, AudioSet), and the main ones were viewed as spectrograms (`research/sheets/sound_spec1` to `5.jpg`). That confirms what is playing, not whether it is beautiful. A person must listen before anything is locked.
 
 ## Read first
 1. **Licences.** The film is CC BY-NC-SA 4.0, so plain BY-SA recordings are `refonly` (rows marked **SA** below: listen, do not use). Every cue uses public domain, CC0, BY, BY-NC or BY-NC-SA. All BY sources need a credit; names are in the log.
 2. **Freesound is on hold.** Eleven previews were fetched before I saw that freesound.org's robots.txt refuses automated agents. I stopped. They are logged as `refonly`, and no cue uses them. The licences (CC BY 4.0, CC0, BY-NC) are fine, and Kyster's medieval band is worth having: a person can download the originals from the logged pages, then switch `use` to `film`.
-3. **Commons is pending.** 12 more licence-safe files wait in `research/sound_pending.jsonl`; Commons keeps asking for 10 minute pauses. When no other job is using Commons, run `python tools/fetch_audio.py --list research/sound_pending.jsonl` and repeat until it prints no STOP. Finished items are skipped. Most wanted: `bell_tiny_jingles`, `bell_15cm_strikes`, `vox_dies_irae`, `vox_santa_maria_strela` (the Fool theme, sung alone).
-4. **Field recordings of players** carry the recordist's licence. Only the hurdy-gurdy page also states the player's permission. "Public domain (uploader mark)" means the uploader declared it.
-5. **Voices.** The old USC effects tapes often start with a spoken slate. Seconds to avoid are in each log entry's `notes`.
+3. **Field recordings of players** carry the recordist's licence. Only the hurdy-gurdy page also states the player's permission. "Public domain (uploader mark)" means the uploader declared it.
+4. **Voices.** The old USC effects tapes often start with a spoken slate. Seconds to avoid are in each log entry's `notes`.
 
 ## Keepers
 In and out are seconds in the file. Scenes in the last column.
@@ -67,33 +66,6 @@ In and out are seconds in the file. Scenes in the last column.
 | Sky | sfx_thunder_long_ring, sfx_thunder_distant, amb_wind_desolate, amb_wind_changing_tones, amb_wind_voices |
 
 **Skip:** mus_tourdion_vvs, mus_spectaculum_vvs, mus_cantiga_23_chasma (sound sequenced), sfx_stone_carving_workshop (hum and talk), sfx_mud_severn (only rumble).
-
-## Cue sheet
-Times are from the treatment (6:20). The edit now runs 6:26, so shift them to match it. In-points and gains are in `sound_cues.json`. Levels aim at music -20, effects -22, beds -32 LUFS. Finish the mix at -16 LUFS, -1 dBTP.
-
-**One key.** Home is **G**, the centre of the Fool theme. The flood jumps to **B flat**, the shared key of both bagpipe cues. Raise the bowl by 3.21 semitones to sit on G. The last scene returns to G.
-
-| Scene | Time | Music | Effects | Moment to hit |
-|---|---|---|---|---|
-| 01 | 0:00-0:08 | none | candle, boards creak, leather, leaves | birds arrive before the picture does, 0:06.5 |
-| 02 | 0:08-0:27 | Fool theme | skylark, sheep, river, then hammers | snail squelch; one Marotte bell |
-| 03 | 0:27-0:38 | theme stops mid-phrase | wind in trees, tonal wind, owl | low-pass closes as trees close |
-| 04 | 0:38-0:58 | far plainchant, singing wind, bowl | glass bell at the touch, 0:46 | 24 fps thing: dry sine cluster, a third of a second, no reverb |
-| 05 | 0:58-1:14 | branle, full band | cock crow, village bell, fair, "ooh" | crowd drops out as the crown is offered |
-| 06 | 1:14-1:34 | the branle locked to a grid, Palermo drums | houses click as stone, marching | everything lands on 0.615 s; house squashed, 1:28 |
-| 07 | 1:34-1:54 | Perotin organum | anvil, chisels, pulleys, wind with height, bells | all music cut as the Marotte falls: wind and one small bell, falling |
-| 08 | 1:54-2:12 | low drums only | marching, whispers | total silence for the gilding, half a second |
-| 09 | 2:12-2:34 | rumble, gong swell | torch, two rips, thunder | gong peaks on the puncture, 2:24; 0.3 s of nothing, then the rip |
-| 10 | 2:34-2:52 | bombarde and pipes, street drums | demons, cat, chatter, hooves | first beat of 2:34 |
-| 11 | 2:52-3:10 | carnival bagpipe | horn, ram, swords | snail squelch answers the ram |
-| 12 | 3:10-3:34 | shawm and drums, hard stop, gong, far Machaut | nothing | the stop, 3:18 |
-| 13 | 3:34-3:54 | Dufay over the bowl | slow wings | no low end at all |
-| 14 | 3:54-4:14 | wind harp, storm bed | boulder at half speed | sub drop on the break from the page |
-| 15 | 4:14-4:34 | river strings | cloth and paper at half speed | valley birds, pitched down two octaves |
-| 16 | 4:34-5:04 | synthesised, over processed hurdy-gurdy | none | the theme as pure sines; hard cut at 5:02 |
-| 17 | 5:04-5:32 | silence | room tone, bell at about 5:16, pen from 5:26 | hold 12 s before the bell |
-| 18 | 5:32-6:00 | theme returns with flute | skylark, river, sheep, children | the pipe drone returns, now in tune |
-| 19 | 6:00-6:20 | none, then the bell | candle, leaves, boards shut 6:14 | last stroke at 6:16.7, rings on over black |
 
 ## Make in code
 - **The Marotte's bell.** It must be ours, one sound, always the same: 4 to 6 decaying partials near 2.1, 4.4, 5.7 and 7.9 kHz, 0.6 s, plus a wooden tick. No tiny solo bell I could fetch was clean enough.

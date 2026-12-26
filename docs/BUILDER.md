@@ -72,7 +72,7 @@ Then look at the present picture and at the ends of your neighbours. The picture
 
 ## Sharing the computer
 - The graphics card does one job at a time. render.py and tools/blend.py wait in line by themselves; anything else goes through `python -m kit.gpuq run "label" -- COMMAND`. Never more than one job of yours waiting.
-- Your own work of more than about 15 seconds on the processor (baking, cutting, simulating) takes one of two places: `python -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake.py`. Put `cv2.setNumThreads(4)` into heavy scripts.
+- Your own work of more than about 15 seconds on the processor (baking, cutting, simulating) takes one of two places: `python -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake_r1.py`. Put `cv2.setNumThreads(4)` into heavy scripts.
 - Keep a command under about 100 seconds. Run a longer one in the background and look again. A render with an idle graphics card may still be working on the processor: do not stop it.
 
 ## Hand in

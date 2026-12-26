@@ -27,7 +27,7 @@ Temporary (`audio/cues/s17.json`). The draught of the hole breathes from the sta
 ## How it is built
 - `scene.py` times (constants at the top), camera, light, page, acting, small ones. `fig17.py` the Fool (three views; ink, colour, and a map of when the colour arrives; `reach()` puts a hand on a point). `poses.py` rest poses, the cock crest.
 - **`scene_v1.py` and `world.py` are still live: `scenes/s18/scene_v1.py` loads them.** They read `vellum*.png`, `sdf.png`, `skin.png` and `hole_contour.npy` in `assets/plates/s17/`.
-- Page and tear: `kit/tear.py`. Cut-outs: `assets/cut/s17/` (`back_line`, `turn_line`, `emb_*`, `sit_*`, `crest_*`, `others/`), `assets/cut/cast/`. t_tear and t_arm borrow `sit_line` and `emb_col`.
+- Page and tear: `kit/tear.py`. Cut-outs: `assets/cut/s17/` (`back_line`, `turn_line`, `emb_*`, `sit_*`, `crest_*`, `others/`), `assets/cut/cast/`. t_tear borrows `sit_line` and `emb_col`.
 - Makers, in this order: `build_fool.py`, `build_turn.py`, `build_hug.py` (targets emb sit crest bust back), `build_arms.py` (real arms), `build_peak.py` (hugging arms), `build_down.py` (resting arm in colour), `build_r2.py` (arm back eyes border rags), `build_dome.py`. They change the same rigs in place: after an early one, run the later ones again. Their inputs are in `assets/cut/_inputs/s17/` and `assets/cut/s17/_motley0/`.
 - Plates: `border17.png` and `rags.png` (`build_r2.py`; rags from `lost.png`, which `lost_pic.py` renders out of s09), `vellum*.png` (`plate.py`, `tears.py`, `build_dome.py`). `place_folk.py` prints `FOLK`.
 - Look without the graphics card: `python scenes/s17/cpu2.py out.jpg 6 22.0:23.5,30.0` (uses `look_fool.py`).

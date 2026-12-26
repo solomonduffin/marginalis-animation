@@ -2,7 +2,7 @@
 
 **Style reference only. Nothing listed here goes into the film.** All 74 images are logged `refonly` in `research/sources/modern_ref.jsonl` and stay in the gitignored `research/raw/modern_ref/`. Take light, proportion, rhythm and restraint from them, never a shape, character or composition.
 
-`docs/DIRECTION.md` and `docs/SCRIPT.md` win wherever this file disagrees. The notes under "Next push" are about the look frames as they stood at about 19:45 on 23 December.
+`docs/DIRECTION.md` wins wherever this file disagrees. The notes under "Next push" are about the look frames as they stood at about 19:45 on 23 December.
 
 ## What separates the great ones from generic sci-fi
 
@@ -107,7 +107,7 @@ c = cos(th)*tan(g);  q = sqrt(1+c*c)
 S = b*c/q;  V = b/q;  H = a*sin(th)*sin(g);  L = a*sqrt(1-(sin(th)*sin(g))^2)
 vertex(i,j) = ( S*i,  L*j + V*(i odd),  H*(j odd) )
 ```
-  `scenes/s15/fold.py` uses the same formula, and with one `th` for the whole sheet it is exact (0% stretch). **A fold that travels is not exact.** Worst edge stretch, measured through that function for `th` going from 0.2 to 1.2, sheet 25 vertices across:
+  The first version of the folding used the same formula, and with one `th` for the whole sheet it is exact (0% stretch). **A fold that travels is not exact.** Worst edge stretch, measured through that function for `th` going from 0.2 to 1.2, sheet 25 vertices across:
 
   | Ramp length | fold travels along i | fold travels along j |
   |---|---|---|

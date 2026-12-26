@@ -3,6 +3,9 @@ Written 26 December 2026, after the second pass, for an agent who remembers noth
 
 **Read in this order:** this file, `docs/SOLOMON.md` (everything Solomon has said, word for word), `docs/SCENES.md` (what is on screen, minute by minute), `docs/DIRECTION.md` and `docs/ACTING.md`. `docs/PROMPT.md` is the first prompt; its section on how to work still holds. Watch the film before you judge anything: `out/film/the_margin_v2.mp4` (you see it as sheets of frames: `tools/frames.py`).
 
+**For Solomon, to start a new chat:** paste this and add your notes.
+> This is the third pass on The Margin. Read docs/HANDOFF.md first and follow its reading order, then watch version 2. Below is my second critique; my notes outrank everything else. Save them word for word, turn them into a changelist by scene and show it to me before you change anything.
+
 ## The film in five lines
 "The Margin": a wordless animated film of paper puppets cut from real medieval art. A Fool who wants to be seen finds the golden Compass that drew the world. It takes him over, he makes the world perfect and breaks the page. Everything from outside pours in through the hole, and each try to close it makes it worse. Three times a hand is offered to him; the third time he lets go of the Compass. With thread, a friend and many hands he sews the page shut, and steps out into the margin.
 Public, non-commercial, no words. Repository: github.com/solomonduffin/marginalis-animation (public, so nothing private goes in).
@@ -10,8 +13,8 @@ Public, non-commercial, no words. Repository: github.com/solomonduffin/marginali
 ## Where we have been
 | | What Solomon asked | What came out |
 |---|---|---|
-| **Pass 1**, 23 to 24 December, one night | The first prompt: 6 to 7 minutes, three acts, museum quality, marionettes from real scans, a rift with everything from demons to mathematics | Version 1: 6:16, 19 scenes. Git tag `version-1`, small copy `history/film/1041_the_margin_small.mp4` |
-| **Pass 2**, 24 December, about 9 hours of clock time with 4 lost to usage limits | The first critique. In short: loves the look; everything too fast and unclear, above all the Fool's feelings; portal, giant, mirror and ending not understood; longer beginning; no real sound yet | Version 2: 9:20, 24 scenes. Git tag `version-2`, small copy `history/film/2137_the_margin_v2.mp4` |
+| **Pass 1**, 23 to 24 December, 16 hours on the clock | The first prompt: 6 to 7 minutes, three acts, museum quality, marionettes from real scans, a rift with everything from demons to mathematics | Version 1: 6:16, 19 scenes. Git tag `version-1`, small copy `history/film/1041_the_margin_small.mp4` |
+| **Pass 2**, 24 December, 9 h 20 on the clock, 4 of them lost to a pause and a usage limit | The first critique. In short: loves the look; everything too fast and unclear, above all the Fool's feelings; portal, giant, mirror and ending not understood; longer beginning; no real sound yet | Version 2: 9:20, 24 scenes. Git tag `version-2`, small copy `history/film/2137_the_margin_v2.mp4` |
 
 The diaries of both passes are in `history/`. You do not need them to work.
 
@@ -22,7 +25,7 @@ The diaries of both passes are in `history/`. You do not need them to work.
 
 | Solomon's point | Now in the film | Verdict on the draft, and what was done after it |
 |---|---|---|
-| Feelings flip, movements too fast to follow | One feeling a shot, faces held, move then hold (docs/ACTING.md) | Mostly solved. The middle was still crowded; events were taken out of s10 and s25 |
+| Feelings flip, movements too fast to follow | One feeling a shot, faces held, move then hold (docs/ACTING.md) | Partly, most of the way. The middle was still crowded; events were taken out of s10 and s25 |
 | The Fool's introduction | 0:59 to 1:16: walks in, trips, performs, nobody looks, one long hurt face | Solved |
 | Longer beginning, daily life | Four pictures of the year, 0:08 to 0:45, then the valley | Solved. An AI editor wanted them shorter; kept, because Solomon asked for time in them |
 | The mirror | 3:24: he sees who he was; the old Fool begs with an open hand; the king wipes him out | Solved |
@@ -36,7 +39,7 @@ The diaries of both passes are in `history/`. You do not need them to work.
 | The hole at the end is a different hole | One tear in the whole film (`kit/tear.py`) | Solved |
 | Nothing is healed at the end | The great ones go home, the small stay, the hole is sewn, colour and people come back | Solved |
 
-**Weak points we know of** are listed with film times in `docs/SCENES.md`. The worst: he is small and stiff on the rising land at 6:54; the giant looks like an older, smaller drawing for the first three seconds of 6:17; his sleeves change between red robe and bare blue arms from 4:04 to 5:51; he hangs in the air while he sews (8:29); his grip on the cap at 4:36 does not convince.
+**Weak points we know of** are listed with film times in `docs/SCENES.md`. The worst: he is small and stiff on the rising land at 6:54; the giant looks like an older, smaller drawing for the first three seconds of 6:17; his sleeves change between red robe and bare blue arms from 4:04 to 5:51; he hangs in the air while he sews (8:29); the devil's grip on the cap at 4:40 does not convince; at the decision of the whole film, his step into the margin (8:52), his face is tiny.
 
 **Questions waiting for Solomon**
 1. Do two things break "no words"? The signs on the disc in the ritual (3:35), and the ornamental initial shaped like an O round the jewel at the end (s18, s19). Both were left in.
@@ -57,13 +60,18 @@ Solomon praised: the general motion and the low frame rate; the beginning; the a
 Standing rules: no words or letters anywhere. Real scans first; AI models only to cut out, fill holes and extend backgrounds. Every source logged with its licence; sources marked `"use": "refonly"` never on screen; `references/` is copyrighted and private and is never committed. One graphics-card render at a time, through the queue. At least 15 GB of free disk. Commit often. Keep `history/` growing. Holy figures of living religions are awe, never jokes or monsters. No gore, nothing sexual.
 
 ## How a pass runs (this worked last time)
-1. Save the critique word for word. Watch the film at the places it names, with your own eyes.
-2. Changelist by scene, in plain words: what Solomon will see, not how it is coded. Name what is NOT changed. Wait for the answer.
-3. Write an order for every scene into `scenes/sNN/DIRECTOR.md`: the one feeling, the beats with times, what must not be lost, the first and last frame, and as the last line `longest length N s` (render.py refuses a longer final).
-4. `edit/workflows/round.js`: for each scene a builder, then a viewer who knows nothing about the film and says what they understood, then a repair, twice. That viewer is what made version 2 clear. Agents inside a workflow cannot be sent messages; add a section to the DIRECTOR.md instead.
-5. `python tools/lengths.py`, a draft film, then `edit/workflows/view_film.js`: a stranger, an editor and an auditor with Solomon's points watch the whole film.
-6. `edit/workflows/finish.js`: one small, exact order for each scene that still has a fault. No new round of taste.
-7. `edit/workflows/temp_sound.js` for scenes whose timing changed, then mix, film, joins, credits, commit. Bring this file, `docs/SCENES.md` and the memory up to date.
+1. Save the critique word for word. Watch the film at the places it names, with your own eyes. Make a safe copy of the finals.
+2. **Turn the critique into something you can measure** before you give orders. "Too fast" became "426 changes of face in 240 seconds", then a rule (docs/ACTING.md), then a tool that says PASS (`tools/acting.py`). Builders then argue with the tool, not with taste.
+3. Changelist by scene, in plain words: what Solomon will see, not how it is coded. Name what is NOT changed. Wait for the answer.
+4. Write an order for every scene as the LAST SECTION of `scenes/sNN/DIRECTOR.md`: one feeling, the beats with times, the one picture that must stay in memory, what goes out for it, first and last frame, and as its last line `longest length N s` (render.py refuses a longer final). Shared things first (a puppet, the tear).
+5. `edit/workflows/round.js`: for each scene a builder, then a viewer who knows nothing about the film and says what they understood, then a repair, twice. **That stranger is the best instrument we have.** Never tell them the story or the critique. They always find something: stop when it is clear, and write ACCEPTED into DIRECTOR.md.
+6. A whole draft film as early as possible (last time after three hours), then `edit/workflows/view_film.js`: a stranger, an editor and an auditor with Solomon's points. Only they notice what goes wrong between scenes.
+7. `edit/workflows/finish.js`: one small, exact order for each scene that still has a fault. Then **view the whole film once more**; last time there was no time left for that.
+8. `edit/workflows/temp_sound.js` only for accepted pictures, then lengths, mix, film, joins, credits, commit. Bring this file, `docs/SCENES.md`, the diary for `history/` and the memory up to date.
+
+What it costs, measured in pass 2 (minutes of an agent's time for one scene, median): build 42, stranger 4, repair 48, second repair 60, exact finishing order 36, sound 7. Nine builders side by side were fine; more made the laptop crawl. The graphics card is not the bottleneck: all 24 finals together take about 35 minutes. Plan for a usage limit of three hours.
+
+New scenes: s21 to s24 worked best because each was made from ONE large painting, taken apart into layers, with three or four quiet movements (`"new": true` in round.js; docs/BUILDER.md).
 
 Read an agent's report with doubt and look at the picture yourself. Reports say "done" for things that cannot be seen on the screen.
 
@@ -86,12 +94,15 @@ Run from the project folder in Git Bash. Python is `.venv/Scripts/python.exe`.
 | Commit and push | `bash tools/commit.sh "message"` (refuses private files and files over 40 MB) |
 
 ## Traps
-- A usage limit can stop all agents for hours. Commit often, and keep the orders in files, so that work can go on where it stopped.
-- Every repair makes a scene longer. Hold the length line in DIRECTOR.md.
-- A scene's first and last frames must match its neighbours (`out/handover/`). Whoever changes one says so in NOTES.md, and the neighbour is checked.
-- s19 loads the last page of s18 from `out/versions/s19_s18page4/`. If s18 changes its ending, s19 must follow.
-- `scenes/s15`, `s16`, `s01` and `s19` play frames made in Blender (`out/frames3d/`). Changing the camera or the 3D there means hours of rendering; changing the figures in front does not.
-- `assets/cut/_inputs/` holds the pictures that some `bake_*.py` scripts start from. Without them the scripts cannot make their pictures again.
+- **You cannot send messages to agents inside a workflow.** Add a section to the scene's DIRECTOR.md: render.py prints THE BRIEF HAS CHANGED at the next job.
+- One writer per scene. Never touch a scene that has a builder, never let two workflows hold the same scene.
+- Every repair makes a scene longer. Hold the length line.
+- A scene's first and last frames must match its neighbours (`out/handover/`). Two joins are more than a picture: the first frame of s21 is painted on the book page of s01, and s19 begins on the last page of s18 (after a new s18: `scenes/s19/keep18.py`, final of s19, `scenes/s19/join.py`). s12 shows the end of s11 under its first second: before a new final of s12 run `touch out/handover/s11_tail/*.jpg`.
+- After any new final: `tools/lengths.py`, or the sound of every later scene is shifted.
+- s01, s15, s16 and s19 play frames made in Blender (`out/frames3d/`). A new camera or new 3D there costs hours; new figures in front of them do not. Use `tools/blend.py`: the other Blender on this laptop renders silently on the processor.
+- Some old-looking files are alive: `scenes/s21/scene0.py`, `scenes/s17/scene_v1.py`, `scenes/s18/scene_v1.py`, `scenes/t_villagers/`, `t_drolleries/`, `t_heavenhell/`, `t_page/`, `t_world/`, `t_arm/build_fist.py`. The clean-up of 26 December kept what is needed; do not tidy on suspicion.
+- `assets/cut/_inputs/` holds the pictures that some `bake_*.py` scripts start from.
+- To stop for power or internet: `date > logs/PAUSE`; no new render starts until the file is deleted. For a long unattended run start `tools/keepawake.ps1` (keeps the laptop awake for 11 hours) and stop it at the end.
 
 ## Where things are
 | Path | What |
@@ -106,4 +117,6 @@ Run from the project folder in Git Bash. Python is `.venv/Scripts/python.exe`.
 | `audio/cues/sNN.json` | The sound of each scene |
 | `history/` | For Solomon: how the film grew. `render.py --final` adds to it by itself |
 
-**Only on this laptop, not in git and with no other copy:** `out/scenes/` (the 24 finals), `out/film/`, `out/frames3d/` (Blender frames, many hours of work), `out/handover/`, `out/versions/s19_s18page4/` (code s19 needs), `assets/cut/` and `assets/plates/` (all cut-out art), `research/raw/` and `audio/raw/` (downloaded scans and recordings), `references/`. Look twice before deleting anything there.
+Everything that was removed on 26 December and was in git can be brought back: `git show version-2:PATH`.
+
+**Only on this laptop, not in git and with no other copy:** `history/film/1080p/the_margin_v1.mp4` (version 1 at full size), `out/scenes/` (the 24 finals), `out/film/`, `out/frames3d/` (Blender frames, many hours of work), `out/handover/`, `out/versions/s19_s18page4/` (code s19 needs), `assets/cut/` and `assets/plates/` (all cut-out art), `research/raw/` and `audio/raw/` (downloaded scans and recordings), `references/`. Look twice before deleting anything there. Safe to delete at any time: `out/frames/`, `out/texcache/`, `out/check/`, `audio/raw/.cache/` (all are made again when needed), and the copies in `out/versions/` once a pass is finished, **except `s19_s18page4`**.

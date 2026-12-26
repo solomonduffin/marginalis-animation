@@ -1,5 +1,0 @@
-[queue] s19 frames: waiting for gpu, 10 in line
-[queue] s19 frames: waiting for gpu, 14 in line
-[queue] s19 frames: waiting for gpu, 15 in line
-[queue] s19 frames: waiting for gpu, 15 in line
-[queue] s19 frames: waiting for gpu, 20 in line

@@ -10,16 +10,13 @@ assets/tex/
 audio/raw/
 audio/stems/
 out/
-logs/*.lock
 __pycache__/
 *.pyc
 *.blend1
 tools/bin/
 tools/models/
-logs/net/
-logs/queue/
 scenes/*/build/*.pkl
-logs/net/
-logs/PAUSE
 # Version 1 at full size: too large for GitHub, kept on this laptop
 history/film/1080p/
+# Written by the tools while they work
+logs/

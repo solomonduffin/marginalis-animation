@@ -1,2 +1,0 @@
-[queue] s04_w2 frames: waiting for gpu, 9 in line
-[queue] s04_w2 frames: waiting for gpu, 14 in line

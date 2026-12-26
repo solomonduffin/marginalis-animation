@@ -28,7 +28,7 @@ Temporary, measured, never heard by anybody. One place: a crowd in a square; it 
 - `cpu.py SECONDS SCALE NAME COLUMNS` shows the layout without the graphics card (`out/tmp_s05/`). s15 loads it too.
 - Pictures: `assets/cut/s05/`, `assets/plates/s05/` (not in git, only the scripts can remake them). `cut1-4.json` cut the figures from scans (`tools/cut.py`), then `bake.py` (figures, loaves, clouds, sky, roof, buildings), `bake_ground.py` (ground, house), `bake_sun.py`, `bake_solid.py` (sun with face, two gaping heads), `bake_people.py`, `bake_builder.py`, `bake_compass.py`, `bake_marotte.py`, and `bake_arm.py` followed by `bake_bust.py` (his large bust, `fool_big`). After a change of an arm pose: `bake_bust.py NAME`.
 - Order matters: the ground stage of `bake.py` would overwrite the better ground of `bake_ground.py`.
-- Borrowed: far landscape and house from s02, crowd from `scenes/t_villagers`, gold from `scenes/s07/bake_top.py`. Others use from here: s06 (whole scene, for its cloth), s11 (sun), s15 (house), s18 (plates), `t_arm` (bust).
+- Borrowed: far landscape and house from s02, crowd from `scenes/t_villagers`, gold from `scenes/s07/bake_top.py`. Others use from here: s06 (whole scene, for its cloth), s11 (sun), s15 (house), s18 (plates).
 
 ## Learned the hard way
 - No pose with both arms straight out before the round sun: it reads as a cross.

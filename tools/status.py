@@ -2,7 +2,7 @@
 import os,sys,time,json,subprocess,glob
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sh=lambda c: subprocess.run(c,capture_output=True,text=True).stdout.strip()
-now=time.time(); start=time.mktime((2026,12,23,18,40,56,0,0,-1)); print(time.strftime('%H:%M:%S'),f'  hour {(now-start)/3600:.2f} of 10   left {(36000-(now-start))/3600:.2f} h')
+now=time.time(); print(time.strftime('%A %d %B, %H:%M:%S'))
 p=sh(['powershell','-NoProfile','-Command',"$o=Get-CimInstance Win32_OperatingSystem; $c=(Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 1 -MaxSamples 3).CounterSamples.CookedValue; 'RAM free {0:N1} GB   CPU {1:N0} %   disk free {2:N0} GB' -f ($o.FreePhysicalMemory/1MB),(($c|Measure-Object -Average).Average),((Get-PSDrive C).Free/1GB)"]); print(p); print('GPU',sh(['nvidia-smi','--query-gpu=memory.used,utilization.gpu,temperature.gpu','--format=csv,noheader']))
 try:
     J=[json.loads(l) for l in open('logs/gpu_jobs.jsonl',encoding='utf-8')][-200:]; h=time.strftime('%H:%M:%S',time.localtime(now-900)); R=[j for j in J if j['at']>=h]; print(f"GPU queue, last 15 min: {len(R)} jobs, busy {sum(j['run'] for j in R)/9:.0f} %, longest wait {max([j['wait'] for j in R] or [0]):.0f} s")

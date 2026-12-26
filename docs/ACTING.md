@@ -21,8 +21,8 @@ Solomon: "It sort of changes too quickly and adhd to get a read on him." "I like
 **Tools.** `from kit.acting import beats` does move-arrive-hold for you (read its docstring). `python tools/acting.py sNN` measures the scene: it must say PASS, or you say in your report why a line is right as it is. A PASS is not the goal: a stranger who can say what he feels and what he wants is.
 
 ## His eyes tell the story
-- **His own eyes** (white, dark pupil): he is himself. s02, s03, s04 until the ring closes, s05 until the crown.
-- **Gold ring eyes**: the Compass has him. From the crown on. In s06 his own eyes come back ONCE, for the falling petal. From the throne of s07 until light comes out of the page in s09 they are gold in every frame, wide and crazed: faces `mad`, `power`, `cruel`, `blank` only.
+- **His own eyes** (white, dark pupil): he is himself. s02, s03, s04 until the ring closes, s05 from 2.6 until the crown.
+- **Gold ring eyes**: the Compass has him. A first flare when the ring closes (s04 from 20.25 to s05 at 2.6), then for good from the crown on (s05 at 19.0). In s06 his own eyes come back ONCE, for the falling petal. From the throne of s07 until light comes out of the page in s09 they are gold in every frame, wide and crazed: faces `mad`, `power`, `cruel`, `blank` only.
 - **The moment the light breaks through (s09) the gold goes out**, and never comes back in the film. After it: afraid, desperate, sorry, tender. Never proud, smug or grinning until the Marotte is in his lap. The one exception: a breath of hope (`happy`) when he believes the hole is shut or he is home (s10, s11, s15).
 
 ## What he wants after the tear: TO CLOSE IT
