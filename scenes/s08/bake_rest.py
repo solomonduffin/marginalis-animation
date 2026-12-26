@@ -77,7 +77,7 @@ def column():
 @job
 def streak0():
     """the last picture of s07 pulled into long streaks, without the Marotte: this scene starts in it"""
-    b=cv2.imread('out/frames/s07_18.95.png').astype(np.float32); b[440:640,780:1130]=b[640:840,780:1130][::-1]; t=np.concatenate([b[::-1],b,b[::-1]],0); k=cv2.blur(t,(1,300))*.55+cv2.blur(t,(1,90))*.45; k=k[190:190+2600]; cv2.imwrite(C+'streak0.png',cv2.resize(np.clip(k,0,255).astype(np.uint8),(1440,1950),interpolation=cv2.INTER_AREA))
+    b=cv2.imread('assets/cut/_inputs/s08/s07_18.95.png').astype(np.float32); b[440:640,780:1130]=b[640:840,780:1130][::-1]; t=np.concatenate([b[::-1],b,b[::-1]],0); k=cv2.blur(t,(1,300))*.55+cv2.blur(t,(1,90))*.45; k=k[190:190+2600]; cv2.imwrite(C+'streak0.png',cv2.resize(np.clip(k,0,255).astype(np.uint8),(1440,1950),interpolation=cv2.INTER_AREA))
 @job
 def eyes():
     import skia; k=4.

@@ -12,4 +12,4 @@ for n,t in enumerate((12.0,17.9,18.25)):
     S.begin(t); k,cx,cy=1.35,250.,300.; cam=palm.View(k,cx,cy)
     with S.group(keep=True) as g: I.nocast=set(); I.draw(cam,[(d['hand'],palm.palm(t))],X.PAL,bounds=((2.2,-1.2,8.),5.),haze=(0,1,0,0),low=(-1e9,-1e9,0),**{**kw,'lw':.95,'amb':.29,'kkey':.47})
     a=np.frombuffer(g['fbo'].read(components=4,dtype='f2',alignment=1),np.float16).reshape(S.RH,S.RW,4)[::-1].astype(np.float32); al=a[...,3:4]; print(t,al.min(),al.max(),a[...,:3].max())
-    rgb=np.where(al>1e-3,a[...,:3]/np.maximum(al,1e-3),0); q=(np.clip(np.concatenate([rgb,al],-1),0,1)*255).astype(np.uint8); Image.fromarray(q).save(f'out/tmp18/hand{n}.png')
+    rgb=np.where(al>1e-3,a[...,:3]/np.maximum(al,1e-3),0); q=(np.clip(np.concatenate([rgb,al],-1),0,1)*255).astype(np.uint8); Image.fromarray(q).save(f'assets/cut/_inputs/s18/hand{n}.png')

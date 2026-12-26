@@ -20,12 +20,12 @@ def draw(S,t):
     if k==5: S.camera(0,0,0,1); S.sprite(S.sky,0,0,w=2100); tear(S,0,0,380,3+u,haul=u*1.02)
     if k==6: S.camera(0,0,0,2.4); S.sprite(S.sky,0,0,w=2100); tear(S,300,200,380,3+u)
     if k==7:                       # things push up under the floor of the tower (s09)
-        S.camera(0,0,0,1); S.sprite('out/frames/s09_tearbg_15.12.png',0,0,w=1920); a=keys(u,[(0,1.),(.5,.6),(.9,.25)])
+        S.camera(0,0,0,1); S.sprite('assets/cut/_inputs/tear/s09_15.12.png',0,0,w=1920); a=keys(u,[(0,1.),(.5,.6),(.9,.25)])
         def th():
             S.sprite('assets/cut/cast/worrier/head.png',-520,-40,h=640,rot=-14); hand(S,470,60,760,n=5,spread=1.1,claw=1.,rot=12); S.sprite('assets/cut/cast/simurgh/wingL.png',60,-330,h=330,rot=8,opacity=.7)
         bulge(S,th,a,crack=clamp(a*1.6-.6),height=1.1); S.post['paper']=0
     if k==8:                       # the same under the painted sky
-        S.camera(0,0,0,1); S.sprite('out/frames/s09_tearbg_8.00.png',0,0,w=1920)
+        S.camera(0,0,0,1); S.sprite('assets/cut/_inputs/tear/s09_8.00.png',0,0,w=1920)
         def th(): hand(S,-430,-150,620,n=8,spread=1.2,rot=160); S.sprite('assets/cut/cast/oni/head_shock.png',480,-60,h=520,rot=10)
         bulge(S,th,.9,crack=.5,height=1.1); S.post['paper']=0
     if k==9: S.camera(0,80,0,.4655); page_after(S,3+u); S.post['paper']=.18

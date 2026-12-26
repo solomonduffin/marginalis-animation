@@ -1,5 +1,5 @@
 """s24, round c1r2, two small repairs of parts: the snow at the foot of the oak (it was a smeared block) and the bites in the lower edge of the bundle in the young man's arms.
-python scenes/s24/bake3.py     (after bake2.py; reads and rewrites s2_oak.png and blue2_rig/bundle.png; the parts before it are in out/versions/s24_c1r2/assets)"""
+python scenes/s24/bake3.py     (after bake2.py; reads and rewrites s2_oak.png and blue2_rig/bundle.png; the parts before it are in assets/cut/_inputs/s24)"""
 import json,numpy as np,cv2
 P='assets/plates/s24/'; C='assets/cut/s24/'; X0,Y0=290,268
 rd=lambda f:cv2.cvtColor(cv2.imread(f,-1),cv2.COLOR_BGRA2RGBA) if cv2.imread(f,-1).shape[2]==4 else cv2.cvtColor(cv2.imread(f,-1),cv2.COLOR_BGR2RGB)

@@ -1,7 +1,7 @@
 """Round 5 drawings, made over the plates of round 4 (bake_r4 first): rounder outlines and fine brush strokes on the far rocks, castle, cliff and hill (they were soft beside the sharp figures);
 the dark balloon-shaped smear out of the blue distance; the digger's beard softer, his raised hand a painted one.   python bake_r5.py SCRATCH [names]"""
 import os,sys,numpy as np,cv2,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from bakelib import *; from bake_rim import noise; from bake_r3 import lay,big; import bakelib; import bake_r4 as r4; from bake_r4 import ss,G; cv2.setNumThreads(4)
-P='assets/plates/s02/'; B1='assets/cut/s02/cast4/builder1/'; OLD='out/versions/s02_dir2/'
+P='assets/plates/s02/'; B1='assets/cut/s02/cast4/builder1/'; OLD='assets/cut/_inputs/s02/'
 def strokes(L,scale,seed=1,length=15,wid=.62):
     """fine brush strokes that follow the painted forms: noise drawn out along the direction in which the picture changes least"""
     h,w=L.shape; g=G(L,2.2/scale); gx=cv2.Sobel(g,cv2.CV_32F,1,0); gy=cv2.Sobel(g,cv2.CV_32F,0,1); s=9/scale; a,b,c=G(gx*gx,s),G(gy*gy,s),G(gx*gy,s); th=.5*np.arctan2(2*c,a-b)+np.pi/2; dx,dy=np.cos(th).astype(np.float32),np.sin(th).astype(np.float32)

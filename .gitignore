@@ -21,3 +21,5 @@ logs/queue/
 scenes/*/build/*.pkl
 logs/net/
 logs/PAUSE
+# Version 1 at full size: too large for GitHub, kept on this laptop
+history/film/1080p/

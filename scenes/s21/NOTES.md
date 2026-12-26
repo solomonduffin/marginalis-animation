@@ -1,70 +1,54 @@
-# s21 May, the river. 8.5 s, 204 frames (critique 1, round 2; before it: out/versions/s21_c1r2, and 7.5 s long: s21_c1r1)
-The lower picture of the May page of the Spinola Hours, taken apart into layers and put back in the same place. Nothing is stretched; the picture is shown at .74 of its own pixels.
+# s21 May, the river. 8.5 s, 204 frames
 
-## Second by second (poses at 8 a second; the times are constants at the top of scene.py)
-- 0.0 the whole picture, still. **Frame 0 is exactly the frame that s01 dives into** (director, 14:46): it is drawn by scene0.py, the scene as it was before critique 1. From frame 1 on the ferryman's pole is whole. Its bright dashes on the water fade out by 0.5. 0 to 2.0 the repaired water (silver green, the boat's reflection), the bower behind the musicians and the edge of the big tree come up slowly over the old ones, while the boat begins to move.
-- 0.5 to 3.9 the boat glides to the right, eased (about 175 px), rocking. The painter's own bow wave before the bow 0.75 to about 5, a soft fan behind the stern.
-- 0.5 to 4.75 the lute: one chord every second. The flute player sways 0.75 to 3.75. The ferryman leans on his pole once, 0.6 to 2.5.
-- 1.0 to 2.9 the man in blue takes one long pull: head, jug and arm go back together, a few degrees. The jug stays at his lips to the end, as painted.
-- 0.75 the bottle on its string begins to swing (fades out).
-- 1.5 to 3.6 the falconer rides on over the bridge, 1.6 to 3.75 the second rider close behind him, 1.75 to 3.6 the man on foot. They keep the painter's distances and end where he painted them. The horses nod, go up and down, the fore hoof lifts.
-- 3.75 to 4.1 the falconer tilts his head to the boat.
-- 4.25 to 4.9 his rein hand leaves the reins, passes before his chest and goes up; the falcon flaps. One small wave 5.1 to 5.6. The hand stays up to 6.4, back on the reins at 6.9.
-- 4.75 the lute stops. 4.875 to 5.4 she lifts her head to him, 5.125 to 5.75 her hand leaves the strings and goes up: the answer. Held to 6.5, back on the lute at 6.9. **5.75 to 6.4 both hands are up and nothing else happens: this is the event.**
-- 6.5 to 8.05 a swan comes out from behind the left pier (seen from about 6.9) and slides through the light under the first arch.
-- 8.05 to 8.5 rest.
-Camera: one slow push with a slight drift to the right, 0.4 to 8.0; nothing else.
+First of the four calm pictures (s21 to s24) before the story begins. The May page of the Spinola Hours: boats with music on a river, riders on a bridge. The painting itself moves, a little.
 
-## Round 2: what was changed and why
-The director had accepted the scene (19:50) unless something was visibly broken. One thing was: the hind part of the white horse, a pale invented block with a straight back edge, stood uncovered beside the greeting from 2 s to the end. Only that was repaired:
-- The brown horse walks as far as the white one (170 px of the painting, before 48) and covers the hind part, as painted. The man on foot walks on to 34 px from his painted place (before 74), so that he hides the end of the bridge's roadway.
-- bake9.py makes horse1c: the little that still shows of the added part has no dashes and no step, the belly goes into shade behind the wall.
-- The falconer's first two arm poses are steeper, so that his hand does not touch his neighbour.
-- vec() draws once per pose and converts only the part with strokes (same picture to the last value, tested on seven poses).
-Left as accepted, although the viewer named them: the lady's striped sleeve and quick hand, the look that does not turn, the jug at his lips, the swan, the bow wave, the soft foot of the barn 0 to 3 s, colour and grain.
+## What happens (scene seconds)
+- 0.0 the whole picture stands still. Then small lights on the water, and the water begins to move.
+- 0.5 to 3.9 the big boat with green boughs glides about 175 px to the right and rocks. A lady plays the lute, one chord a second from 0.5 to 4.5. A man beside her sways with his flute (0.75 to 3.75). The ferryman in the straw hat leans on his pole (0.6 to 2.5). A man in blue drinks from a jug (1.0 to 2.9); it stays at his lips. A bottle hangs on a string in the water and swings.
+- 1.5 to 3.6 on the bridge: a falconer on a white horse walks in, a second rider on a brown horse behind him (1.625 to 3.75), a man on foot with small birds on his arm (1.75 to 3.6). They stop above the boat.
+- 3.75 to 4.1 the falconer's head tilts toward the boat. 4.25 his hand leaves the reins, 4.5 to 4.9 it is up. The falcon beats its wings (4.4 to 5.0).
+- 4.75 the lady has stopped playing. 5.0 to 5.4 her head lifts; 5.25 to 5.75 her hand goes up.
+- **5.75 to 6.4 both hands are up and nothing else moves. This is the event: two people greet each other.**
+- 6.5 to 6.9 the hands go back to the reins and to the lute.
+- 7.0 to 8.0 a swan slides out from behind the left pier. 8.05 to 8.5 rest.
+- Camera: one slow push, 0.4 to 8.0, a little to the right.
 
-## Sources (all in research/sources, CC0 Getty)
-spinola_may_music (everything), spinola_feb_vineyard (straw hat and cloth of the ferryman), city_getty_ms51_walled (the swan: assets/cut/s02/v2/swan1.png, read only).
+## First and last frame
+First: it is the picture on the page in s01, exact to the pixel. s01 reads it from `out/handover/s21_first.png`. **Do not change frame 0.** If you must: export it there again and render s01 again. Last: hard cut to s22, nothing to match (`out/handover/s21_last.png`).
 
-## How it is made
-masks.py, bake1 to bake7 as before (frame away, empty picture, layers). **bake8.py + bake8b.py** (python scenes/s21/bake8.py [ferry lady blue riders hedge water reeds bridge swan crown]) make everything of this round out of E.png and those pieces; the old pieces stay. Working files in out/frames/s21. cpu.py, look.py, zoom.py, mag.py show frames and pieces without the GPU line (cpu.py now draws vector strokes in the right strength).
-Not the painter's: the two raised hands and her raised sleeve (drawn, with his paint grain), the hind part of the white horse (his fur strokes), the lower coat of the man on foot, the bower behind the musicians (his handfuls of leaves laid again), the reflection of the boat.
-**Made and taken out again** (director, 15:42: less; no exchanged, mirrored or bent heads): turned heads of the falconer and the lute player, a smile and a lowered jug for the man in blue, the ferryman's own face, flags and rushes on the bank, a swan that bends its neck. The pieces are still in assets/cut/s21 (r1_h1 to h4, lady_t1 t2, blue_smile, bm_head, flagA ...), nothing uses them.
+## Sound events
+- 0.0 to 8.5 slow river, light wind in leaves, a few birds
+- 0.5, 1.5, 2.5, 3.5, 4.5 lute, a chord each (down and up, 0.125 apart); 1.0, 2.0, 3.0, 4.0 a single string; nothing after 4.75
+- 0.75 to 4.5 flute, quiet long notes, ends just before the lute
+- 0.5 water at the hull, swells to 1.5, fades by 4.5; 0.7 the pole takes the weight, wood creaks
+- 1.5 to 3.75 hooves on stone, walking: white horse 1.5, 2.125, 2.75, 3.375; brown horse 1.625, 2.5, 3.75 (stands)
+- 4.4 to 5.0 the falcon ruffles its wings. It has no bell: the Marotte's is the only small bell of the film
+- 4.75 to 6.9 no music, only river and birds
+- 7.0 to 8.0 the swan: a soft wash, almost nothing
 
-## Sound events (scene time)
-- 0.0 to 8.5 place: a slow river, light wind in leaves, a few birds
-- 0.5, 1.5, 2.5, 3.5, 4.5 lute, one chord each (down and up, 0.125 apart); 1.0, 2.0, 3.0, 4.0 a single string; nothing after 4.75 (she stops)
-- 0.75 to 4.5 flute, quiet, long notes; ends just before the lute
-- 0.7 the pole takes the weight, wood creaks; 0.5 water at the hull, swells to 1.5, fades to 4.5
-- 1.4 to 2.4 two or three swallows
-- 1.5 to 3.75 hooves on stone, walking, two horses, one step about every 0.67 s. The brown horse sets off at 1.625, its hoof comes down at 2.5 (as before) and at 3.75, where it stands
-- 4.4 small bell and ruffle of the falcon as the arm goes up
-- 4.75 to 6.9 quiet: no music, only river and birds while the two greet each other
-- 6.9 to 8.0 swan: a soft wash, almost nothing
+## Sound now
+Table: `audio/cues/s21.json` (31 cues). River and leaves come over from s01 and are gone 1.1 s into s22. Lute on gut strings: tune G A B A G over G and D, D alone between; beat 0.5 s. The last chord dies away during the greeting: 4.75 to 7.0 has no music, leave it so. 7.0 G, 7.5 D, 8.0 G are the three strings that end s01; the last rings 1.5 s into s22 (her hand lies on the strings then but does not pluck). One bird at 5.8. The flute is missing (no recording). This lute tune comes back in s24 and is the first music of the world. Nobody has listened to it; checked with meters.
 
-## Weak spots
-- The greeting on the bridge is small in the frame (the hand is about 25 px); it lives from the raised arm between the two heads and her answer in the big boat.
-- The horses' legs are behind the parapet; only one hoof each is seen to step.
-- The third man in the boat (black cap) and the stork do not move. The flute stays at the mouth of the player when he has stopped.
-- The falconer's painted face looks to the left, away from the boat; only the tilt and the arm turn to it.
-- The ferryman keeps the head from the February page (browner and sharper than the others), because it is in the first frame.
+## How it is built
+- `scene.py` draws frame 1 to the end. `scene0.py` is the older version of the scene and is still live: it draws frame 0, exactly the picture that s01 shows, and lends some parts. The painter's water and trees fade in over it in the first 2 s.
+- The canvas is a crop of the scan `research/raw/landscapes/spinola_may_music.jpg` (rows 4040 to 5530, columns 1420 to 4260). All coordinates are in this crop; K .74 brings it to the screen.
+- Cut-outs: `assets/cut/s21`; empty picture, water, land, bridge: `assets/plates/s21`. `scene.py` loads EVERY file there, also many parts of a richer version that are not used (turned heads, a smile, flags).
+- Bakes, in order: `masks.py`, `bake1.py` to `bake8.py`, `bake9.py` (`lib21.py` has the helpers, `bake8b.py` is the second half of bake8). bake1 to 4 need the cut server (`tools/cutserver.py`). They work in `out/frames/s21`, which is gone: make the folder and write the crop there as `P.png` first.
+- Borrowed: the ferryman's head from `spinola_feb_vineyard` (same folder); the swan from `assets/cut/s02/v2/swan1.png`.
+- `cpu.py`: stills without the graphics card, `python scenes/s21/cpu.py 0,2.5,5.5` (writes to `out/frames/s21`).
+- Not by the painter: the two raised hands and her raised sleeve, the hind part of the white horse, the lower coat of the man on foot, the bower behind the musicians, the boat's reflection.
 
-## Handover
-out/handover/s21_first.png is frame 0 (the page of the book in s01), same picture as since 15:00, exported again from this final; s21_last.png the last frame.
+## Learned the hard way
+- `S.draw2d` hands Skia colours on in a way that makes half-transparent strokes much too bright, with hard edges. `vec()` in `scene.py` works round it. Any scene with pale thin strokes can have this fault.
+- `vec()` must draw once per pose, not once per frame: that took the render from 526 s to 125 s.
+- The brown horse must always cover the hind part of the white one, else a pale invented block shows. The man on foot hides the end of the roadway.
+- Other heads (turned, mirrored, smiling), the jug going down, flags, a bending swan: all built, all looked wrong or were too much. The director's rule became: LESS. A painting that breathes, not a comedy with parts.
+- The boatman of the scan wears an orange hood with ears. He was replaced so that nobody takes him for the Fool.
+- `tools/acting.py` finds nothing to measure here.
 
-## For the kit
-S.draw2d (kit/engine.py) hands unmultiplied Skia colours to a shader that expects multiplied ones: every half-transparent stroke comes out much too bright, with hard edges (this made the "pure white one-pixel dashes"). Here vec() in scene.py works round it. Other scenes that draw pale half-transparent strokes will have the same fault.
-A final of this scene takes 125 s now (before: 526); the cause was vec(), which painted and converted three full canvases on the processor for every frame.
-
-## Checks
-Final of 20:21, looked at as single frames and as strips of all poses from 1.5 to 7.25, not in motion. Frame 0 differs from the picture s01 was made from by 0.21 of 255 on average (video compression; the final before: 0.22). Outside the riders' part of the bridge the film is the same as before. tools/acting.py finds no figure to measure here.
-
-MOVED: length 7.5 -> 8.5; drink 1.5 -> 1.4 (the jug does not come down any more); riders 2.0-4.4 -> 1.5-3.6; hand up 4.6 -> 4.9; lute stops 4.75 (same); her hand answers 5.1-5.75 (new); swan 5.7-7.1 -> 6.9-8.05
-
-## Temporary sound, round 1
-31 cues in audio/cues/s21.json (the old list was empty). Place: river and light wind in leaves, taken over from s01 without a hole; both are gone 1.1 s into s22. Water at the hull 0.4 to 4.7, the pole creaks at 0.75.
-**The lute** (gut strings, G and D): one chord a second at 0.5, 1.5, 2.5, 3.5, 4.5 with the tune G A B A G on top, one single D between at 1.0, 2.0, 3.0, 4.0. The last chord dies away by itself while the two greet each other; no music from 4.75 to 7.0. When her hand is back on the strings the same three strings as at the end of s01 come again, 7.0 G, 7.5 D, 8.0 G, and the last one rings about 1.5 s into s22.
-Hooves on stone, single steps cut from a real horse: the falconer 1.5, 2.125, 2.75, 3.375, the second horse 1.875, 2.5, 3.25. The falcon beats its wings twice, 4.5 and 4.75. One bird at 5.8, while both hands are up. A soft wash for the swan at 6.9.
-Left out of the list above: the flute (no recording and no recipe for one here; the player is seen to sway from 0.75 to 3.75), the swallows (they are not in the finished picture), the bell of the falcon (the only small bell in this film is the Marotte).
-For a composer: beat 0.5 s, s22 begins on the beat, so its lute can go on at its 0.5. The quiet from 4.75 to 7.0 is the event of the scene: leave it free of music. A real flute over the lute would belong at 0.75 to 4.5. At 7.0 to 8.0 her hand lies on the strings but does not pluck in the picture. Checked with meters and against frames; nobody has listened to it.
-MOVED (round 2): second horse sets off 1.875 -> 1.625, stands 3.25 -> 3.75; man on foot 2.25-3.4 -> 1.75-3.6. Nothing else.
+## Weak points
+- The greeting on the bridge is tiny (his hand is about 25 px), and the falconer's painted face looks away from the boat. Only arm and tilt go to her.
+- The lady's raised sleeve is a stiff striped tube; her hand comes up fast.
+- Only the horses' upper halves are seen; walking reads as gliding.
+- The third man in the boat and the stork never move; the jug stays at the lips for more than five seconds; the flute stays at the mouth after the music.
+- The ferryman's head is browner and sharper than the others.

@@ -1,69 +1,56 @@
-# s22 July, the hay
+# s22 July, the hay. 8.5 s, 204 frames
 
-8.5 s (204 frames). The lower picture of the July page of the Spinola Hours comes alive. No letter, no frame, no calendar.
-Round c1r2 (24 December, evening), after the second stranger and the director's order of 15:39: LESS, a painting that breathes. The film before it: out/versions/s22_c1r2/ (code, video). A richer version of the same evening, code only, never rendered: out/versions/s22_c1r2_rich/ (hat pushed back by hand, his eyes, bread, the second mower turning round, the man sitting down). It was dropped for that order; its pictures are still in assets/cut/s22 (red/face, red/faceS, right/back, right/headq, right/head3, woman/bread, man/sitlegs, man/body2) and nothing uses them.
+Second of the four calm pictures. The July page of the Spinola Hours: two men mow, hay goes on a cart, a woman brings a drink. Work, then rest.
 
-`scene.py` (timing, poses), `warp22.py` (limbs in one piece, bent smoothly), `grass22.py` (swaying grass, wind), `parts.py`, `parts2.py`, `parts3.py` (the cuts, run in this order; parts3 also writes land2.png), `plate.py` + `land.py` (the empty picture), `tools_mask.py` (scythes, rake), `cpu.py` (quick stills without the GPU queue: `python scenes/s22/cpu.py out.jpg 0,1.25 --w 1920 --cols 2`; no paper, no grade), `lay.py` (parts laid over each other).
-All positions are pixels of `assets/plates/s22/P.png` (P = the scan cropped at 1202,3918, 3144 x 1633).
+## What happens (scene seconds)
+- 0 to 0.375 rest. The painting; the woman is not there yet.
+- 0.375 to 1.375 far left: a boy lifts a forkful of hay, the man on the cart pulls it in.
+- The two mowers in front swing together, twice: back 0.5 to 0.75, sweep 1.0 to 1.25; back 1.625 to 2.0, sweep 2.25 to 2.5. 2.75 to 3.125 back to the painted pose.
+- 1.375 a woman comes out from behind the hay (clear from 1.5), a basket on her head, a flask in her hand. 2.625 she stops at the fence.
+- **3.125 to 3.625 she lifts the flask beside her head and holds it up to the end. This is the event: a drink is coming.**
+- 4.125 to 4.75 the red mower in front stands up, sets his scythe upright, leans on it, tilts his hat to her. 5.0 to 5.5 the second mower at the right does the same.
+- From 5.9 two butterflies, a white and a yellow, come up out of the grass, circle each other and sit down again at about 7.1; their wings open and close. Wind goes through the grass at 5.4 and 7.0.
+- 7.2 to 8.5 rest.
+- Camera: almost still, a very small push. The meadow gets a little lighter from 4.2 to 7.2.
 
-## What happens when
-| s | on screen |
-|---|---|
-| 0-0.375 | rest: the painting, without the woman (she is still behind the hay) |
-| .375-1.375 | far left: the boy lifts the forkful, the man on the cart pulls it in, the fork comes free. After that both stand |
-| .5-1.25 and 1.75-2.5 | two swings of the two mowers in step: scythe back, held, sweep in three poses, held. The tall grass bows where the blades pass and stands up again |
-| 1.375-2.625 | the woman with the basket walks out from behind the hay and stops at the fence |
-| 2.75-3.125 | the mowers bring their scythes back to the first pose, the painted one |
-| 3.0-3.625 | she lifts the flask into the sky, slowly, five poses; so she stands to the end |
-| 4.125-4.75 | the red mower stops, stands up, sets the scythe upright and leans on it; his head tilts towards her |
-| 5.0-5.5 | the second mower straightens up, leans on his scythe, lifts his chin |
-| 5.4 and 7.0 | a breath of wind runs over the meadow from left to right |
-| 5.875-7.125 | two butterflies come up out of the grass, turn round each other once, sit down on the tips of the grass |
-| 7.125-8.5 | rest: grass, and their wings open and close |
-
-Camera: 9 px sideways and a push of 36 units over the whole scene, eased. The meadow grows a little lighter (4.2-7.2).
+## First and last frame
+Hard cuts on both sides, nothing to match. First: the painting without the woman. Last: two men leaning on their scythes, she with the flask up.
 
 ## Sound events
-- .5, 1.75 cloth and wood, a breath in (scythes go back)
-- 1.0, 2.25 long hiss of two scythes through grass, .25 s
-- .375-.625 hay rustles up on the fork; .875-1.125 hay pulled over hay; 1.125 the fork slides out
-- the grey crops grass: .25, .875, 2.0, 2.625, 4.0, 5.0
-- 1.375-2.625 her steps in grass, one every .25 s, soft, from the left
-- 3.0-3.625 she lifts the flask: a little water in leather at 3.5 (a call from far away is possible, no words)
-- 4.125-4.625 the first scythe is set upright: wood on cloth, iron on the ground at 4.5
-- 5.0-5.375 the second scythe: wood creaks under his weight
-- 5.4 and 7.0 wind in the grass; nothing for the butterflies: here the quiet is
-- All through: larks high up, grasshoppers, a light wind; from 5.5 only these
+- All through: larks high up, grasshoppers, a light warm wind; from 5.5 only these
+- 0.375 to 0.625 hay rustles up on the fork; 0.875 to 1.125 hay pulled over hay; 1.125 the fork slides out
+- 0.5 and 1.625 cloth and wood, a breath in (scythes go back)
+- 1.0 and 2.25 a long hiss of two scythes through grass, 0.25 s each
+- the grey horse crops grass: 0.25, 0.875, 2.0, 2.625, 4.0, 5.0
+- 1.375 to 2.625 her steps in grass, one every 0.25 s, soft, from the left
+- 3.125 to 3.625 she lifts the flask: a little water in leather at 3.5
+- 4.125 to 4.625 the first scythe is set upright: wood on cloth, iron on the ground at 4.5
+- 5.0 to 5.375 the second scythe: wood creaks under his weight
+- 5.4 and 7.0 wind in the grass; nothing for the butterflies, here the quiet is
 
-## What round c1r2 changed
-- The red mower keeps his own painted head and flat hat in every frame, one piece, it only tilts (up to 10 degrees). The August reaper's head is gone.
-- The second mower keeps his painted profile; the mirrored and squeezed head is gone. Collar and neck painted whole, so nothing orange or pink stands beside him. His far hand stays at its painted place on the pole: the grey stump cannot be seen any more, the scythe turns about that hand.
-- Cause before effect: flask up at 3.0-3.625, first reaction at 4.125.
-- The flask is the painter's own, paler; the raised arm is her own other arm in the mirror (sleeve, linen, hand); the hanging arm is cut again along its painted edge. No tube, no violet edge.
-- Out: bread, the falling rows of grass, the man sitting down, the turning boy, the turning raker, the horse's tail (the bay stands before it in the painting; every flick looked like a scratch).
-- The added upper sky is as light and warm as the painted one (land2.png); the grade is a little warmer.
-- The rake is .62 of its length, so that its head is clear of the scythe.
-- The butterflies come out from between blades with closed wings.
+## Sound now
+Table: `audio/cues/s22.json` (31 cues). Warm wind (it takes over from the river of s21 and is gone 1 s into s23), one lark, grasshoppers; both end at the cut, there are none in November. The lute goes on from s21 at 0.5: a chord a second, 60 beats a minute, tune B A B D B G; the high D falls on the flask (3.5). One last low G at 7.5 rings 1.5 s into s23. The scythes sound at the middle of each sweep (1.125, 2.375), between the chords. From 5.5 as little as possible. The scythes are filtered noise; a real one would be better. Nobody has listened to it; checked with meters.
 
-## Made new, not painted by the master of this page
-The rake's head, the fork, the butterflies, the swaying blades, the cloth under the first mower's left arm, collar and neck of the second mower under his hair, the ground behind the figures (clones of his own strokes), sky above and field at the right edge.
+## How it is built
+- `scene.py` (all times), `warp22.py` (bends an arm or a body smoothly as one piece), `grass22.py` (swaying grass and wind). Nothing else is loaded in a render.
+- The canvas is a crop of the scan `research/raw/landscapes/spinola_jul_mowing.jpg`: 3144 x 1633 from (1202, 3918), saved as `assets/plates/s22/P.png` (no script makes it). All coordinates are in this crop; KS .690 brings it to the screen.
+- Live picture files: `assets/plates/s22/land2.png` (the empty meadow, widened, with added sky) and the parts in `assets/cut/s22` (`parts.json`, red, right, woman, man, boy, hay, raker, fly).
+- Bakes, in order: `tools_mask.py` (scythes, fork, rake, and the picture without them), `plate.py` (`P_ns2.png`, empty picture, hay), `cut1.py` (figures), `land.py`, `parts.py`, `parts2.py`, `parts3.py`. The first three need the cut server (`tools/cutserver.py`). Trap: `plate.py` needs the masks of `cut1.py` and `cut1.py` needs the `P_ns2.png` of `plate.py`; from nothing, run plate (it stops half way), cut1, plate.
+- Unused parts of a richer version lie in `assets/cut/s22` (other heads, bread, a sitting man).
+- `cpu.py`: stills without the graphics card, `python scenes/s22/cpu.py out.jpg 0,1.25 --w 1920 --cols 2 [--crop x0,y0,x1,y1]`.
 
-## Decisions
-- The boy's turn of the head was praised by the stranger, but the director wants nobody to move after the second mower; it was also a mirrored head. Out.
-- 8.5 s kept: 5.5 to 8.5 is the rest.
-- Between 3.125 and 4.125 the mowers stand in the painter's own pose while she lifts the flask.
+## Learned the hard way
+- Keep the painted heads and only tilt them (10 degrees at most). Heads from other pages, mirrored or squeezed ones, looked wrong every time.
+- Cause before effect: the flask is up before the first man reacts. When both came together nobody understood it.
+- Arms with a pin at the elbow broke. One-piece limbs that bend (`warp22.py`) hold.
+- The second mower's far hand must stay at its painted place on the pole; the scythe turns about that hand. Else a grey stump shows.
+- Taken out because it was too much: bread, grass falling in rows, a man sitting down, a turning boy and raker, the horse's tail (every flick looked like a scratch on the film).
+- The rake is shortened to .62, so that it stays clear of the scythe.
+- `tools/acting.py` finds nothing to measure here.
 
-## Weak spots
-- The red mower's eyes are under his hat, as painted: his look is a tilt of the hat, nothing more. He still stands with one leg forward.
-- The second mower looks to the right, away from her: he stops because the other one does.
-- The woman walks frontally, as she is painted; her steps are two small shoes and a swinging skirt. In her first pose (1.375) hay, fork and boy still cover half of her.
-- The second blade runs out of the frame at the right.
-- tools/acting.py measures nothing here: the figures are the painting's own, not kit puppets.
-
-MOVED (from round c1r1): swings .375, 1.625 -> .5, 1.75; woman walks 1.875-3.5 -> 1.375-2.625; flask 3.625 -> 3.0; first mower 4.625 -> 4.125; second mower 5.75 -> 5.0; butterflies 6.75 -> 5.875; gone: horse's tail, pats on the hay, boy 5.5, raker 6.0, man sits 6.5
-
-## Temporary sound, round 1 (24 December, evening; audio/cues/s22.json, 31 cues; checked with meters and pictures, not heard)
-- **Place:** a light warm wind (0 to 9.5, takes over from the river of s21, 1 s into s23), one lark (a phrase at .2-1.0, three notes at 4.4, a long phrase at 6.4-8.45), grasshoppers. Lark and grasshoppers end at the cut: none in November.
-- **Music:** the lute of s21 goes straight on at .5, same strings, same place, one chord a second: tune B A B D B G over basses G D G D G D (.5 to 5.5); the high D is with the flask in the sky (3.5). Single strings between only at 3.0 and 4.0. Then no lute while the butterflies fly, one last low G at 7.5 that rings about 1.5 s into s23.
-- **Hits:** hay on the fork .5; both scythes 1.0-1.25 and 2.25-2.5 (hiss strongest on the middle pose, 1.125 and 2.375, the red man nearer, the second right and softer, a little falling grass under both); her six steps 1.375-2.625, almost nothing; water in the flask 3.6; scythe on the ground 4.5 with the chord, he breathes out 4.65; the second man's pole creaks 5.125; wind in the grass 5.4 and 7.0.
-- **For a composer:** 60 beats a minute, chords on the half seconds, so the two swings fall between the chords (1.125) and just before one (2.375 to 2.5). The hour of rest begins at 5.5: from there as little as possible. The scythes are filtered noise (`syn:whoosh`) with a real rustle under them; a recorded scythe would be better. The cropping of the grey horse, the fork that slides out (1.25) and the scythes going back have no sound on purpose.
+## Weak points
+- The scythes cut nothing: the grass stands as before after both sweeps.
+- The woman is small, pale and seen from the front while she goes sideways; her walk is a slide.
+- The red mower's left foot ends in a pale scribble of grass (about x 960, y 830), and when he stands he still looks half kneeling. His eyes are under the hat: his look is only a tilt.
+- The second mower looks to the right, away from her. His blade runs out of the frame.
+- A pale patch behind the second mower's shoulder (about x 1370, y 540).

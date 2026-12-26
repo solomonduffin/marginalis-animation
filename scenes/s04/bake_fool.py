@@ -55,7 +55,7 @@ def cream_fill(rgb,a,m,seed):
     src=rda('armR')[0][92:190,42:118]; t=np.pad(src,((rgb.shape[0],)*2,(rgb.shape[1],)*2,(0,0)),mode='reflect')[rgb.shape[0]-40:][:rgb.shape[0],:rgb.shape[1]]; t=t/np.maximum(blur(t,26),1e-3); ok=((a>.98)&(m<.5)).astype(np.float32); sm=min(30,20+0*seed); t=t*(blur(rgb*ok[...,None],sm)+1e-3*np.array([.84,.66,.42]))/(blur(ok,sm)+1e-3)[...,None]; return mix(rgb,np.clip(t,0,1),blur(m.astype(np.float32),2.2))
 def redmask(rgb): return cv2.dilate(((rgb[...,0]-rgb[...,1]>.30)&(rgb[...,1]<.55)).astype(np.uint8),np.ones((9,9)))
 for n,(jx,jy) in (('armR',(189,373)),('foreR',(65,81))):
-    rgb,a=rda(n) if n=='armR' else rda('../../../../out/versions/fool_v1/motley/foreR');      # the sleeve without the shared slit: this one gets its own
+    rgb,a=rda(n) if n=='armR' else rda('../../../../assets/cut/_inputs/s04/foreR');      # the sleeve without the shared slit: this one gets its own
     h,w=a.shape; yy,xx=grid(h,w); dj=np.hypot(xx-jx,yy-jy); m=(redmask(rgb)>0)|(dj<64); rgb=cream_fill(rgb,a,m,1)
     if n=='foreR':
         # the hand comes out of a slit in the hanging sleeve: dark opening, turned-back cuff

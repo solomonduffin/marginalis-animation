@@ -1,6 +1,6 @@
 # How the film was made
 
-Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies.
+Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies. The two finished films: [version 1](film/1041_the_margin_small.mp4) (6:16) and [version 2](film/2137_the_margin_v2.mp4) (9:20). Diaries of the work: [version 1](DIARY_version_1.md), [version 2](DIARY_version_2.md).
 
 ## 2026-12-23 18:00
 
@@ -2330,6 +2330,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s05/1457_final.mp4)
 
+**14:57  film.** The first full draft of version 2, two and a half hours into the second pass: 24 scenes, most of them before their last repairs.
+
+[watch the clip](film/1457_first_full_draft_of_version_2.mp4)
+
 ## 2026-12-24 15:00
 
 **15:00  s21.** s21: final version 3
@@ -2615,6 +2619,22 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **21:37  film.** The second version, after the first critique: 9:20, 24 scenes. Four pictures of the year open it, each feeling is held, one tear runs through the whole film, and it is sewn up at the end.
 
 [watch the clip](film/2137_the_margin_v2.mp4)
+
+**21:37  film.** Version 2 in twelve pictures: first snow, the mirror, the circle round the whole page, five beings push through, hell's mouth, the many-headed god, the angel's hand, the Compass given away, they go home, the sewing, the step into the margin, the snail.
+
+![](film/2137_version_2_in_twelve_pictures.jpg)
+
+**21:37  film.** Version 2, 4:23: what the first critique asked for: old European demons come first through the hole.
+
+![](film/2137_the_horned_devil.jpg)
+
+**21:37  film.** Version 2, 8:33: the same hole as in the middle of the film is sewn shut with red thread by all who stay.
+
+![](film/2137_the_sewing.jpg)
+
+**21:37  film.** Version 2, 8:53: he steps out of the healed picture into the margin.
+
+![](film/2137_the_step_into_the_margin.jpg)
 
 ## 2026-12-24 23:00
 

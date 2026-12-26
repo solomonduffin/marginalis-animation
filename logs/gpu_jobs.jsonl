@@ -1927,3 +1927,16 @@
 {"at": "21:18:25", "label": "acting s15 frames", "wait": 277.1, "run": 1.6}
 {"at": "21:19:40", "label": "s19 final", "wait": 0.0, "run": 44.2, "setup": 6.6}
 {"at": "21:21:27", "label": "s17 final", "wait": 0.0, "run": 29.9, "setup": 3.1}
+{"at": "16:25:20", "label": "s01_check final", "wait": 0.0, "run": 14.9, "setup": 1.5}
+{"at": "16:27:18", "label": "s21_check final", "wait": 0.0, "run": 115.9, "setup": 1.6}
+{"at": "16:29:27", "label": "s22_check final", "wait": 0.0, "run": 126.2, "setup": 0.8}
+{"at": "16:30:30", "label": "s23_check final", "wait": 0.0, "run": 61.2, "setup": 1.9}
+{"at": "16:30:49", "label": "s24_check final", "wait": 0.0, "run": 17.0, "setup": 3.9}
+{"at": "16:31:52", "label": "s02_check final", "wait": 0.0, "run": 59.7, "setup": 9.4}
+{"at": "16:32:34", "label": "s03_check final", "wait": 0.0, "run": 37.4, "setup": 11.2}
+{"at": "16:33:09", "label": "s04_check final", "wait": 0.0, "run": 31.1, "setup": 19.2}
+{"at": "16:35:16", "label": "s05_check final", "wait": 0.0, "run": 122.9, "setup": 7.0}
+{"at": "16:35:55", "label": "s06_check final", "wait": 0.0, "run": 32.6, "setup": 4.8}
+{"at": "16:36:22", "label": "s07_check final", "wait": 0.0, "run": 22.7, "setup": 12.8}
+{"at": "16:37:05", "label": "s08_check final", "wait": 0.0, "run": 36.7, "setup": 7.8}
+{"at": "16:39:02", "label": "s09_check final", "wait": 0.0, "run": 104.9, "setup": 11.8}

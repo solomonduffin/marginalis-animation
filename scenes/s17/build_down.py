@@ -1,8 +1,8 @@
 """round 1 of repairs: his lowered right arm in colour is made of the same painted sleeve as the arm of the hug (hugR.png), so that hugging arm and resting arm are ONE arm; the open hand gets the skin of the hugging hand; no white paper between chin and beard.
-   Same names, sizes, joints. The old pictures: out/versions/s17_c1r1/emb_col. python scenes/s17/build_down.py [check.png]"""
+   Same names, sizes, joints. The old pictures: assets/cut/_inputs/s17/emb_col. python scenes/s17/build_down.py [check.png]"""
 import sys,numpy as np,cv2
 from PIL import Image
-A='assets/cut/s17/emb_col/'; O='out/versions/s17_c1r1/emb_col/'
+A='assets/cut/s17/emb_col/'; O='assets/cut/_inputs/s17/emb_col/'
 rd=lambda p:np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
 def sim(s0,s1,d0,d1):
     a=complex(*(np.array(d1)-d0))/complex(*(np.array(s1)-s0)); L=np.array([[a.real,-a.imag],[a.imag,a.real]]); t=np.array(d0)-L@np.array(s0); return np.c_[L,t]

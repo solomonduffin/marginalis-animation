@@ -36,7 +36,7 @@ p['handR'].update(img='fist.png',pivot=[fw-78.-62.,106.],at=ptR['wrist'],parent=
 for t,q,f in(('tasA',ptL,'foreL'),('tasB',ptR,'foreR')): p[t].update(parent=f,at=q['bell'],scale=.8,z=6.5 if t=='tasB' else 8.5)
 r['aim']=dict(armL=[p['foreL']['at'][0]-p['armL']['pivot'][0],p['foreL']['at'][1]-p['armL']['pivot'][1]],armR=[p['foreR']['at'][0]-p['armR']['pivot'][0],p['foreR']['at'][1]-p['armR']['pivot'][1]],foreL=[ptL['wrist'][0]-pvL[0],ptL['wrist'][1]-pvL[1]],foreR=[ptR['wrist'][0]-pvR[0],ptR['wrist'][1]-pvR[1]],handL=[ptH['tip'][0]-pvH[0],ptH['tip'][1]-pvH[1]],handR=[1,0]); json.dump(r,open(OUT+'rig.json','w'),indent=0)
 # ---- the pointed wing: gold signs on the blue border become a row of gold beads
-src='out/versions/s13_r1/wing_m.png'
+src='assets/cut/_inputs/s13/arms/wing_m.png'
 if not os.path.exists(src): Image.open('assets/cut/s13/parts/wing_m.png').save(src)
 w_=np.asarray(Image.open(src)).astype(np.float32); c,al=w_[...,:3],w_[...,3]/255; blue=((c[...,2]>c[...,0]+18)&(al>.9)).astype(np.uint8); band=cv2.morphologyEx(np.pad(blue,60),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))[60:-60,60:-60]; band=cv2.erode(band,np.ones((5,5),np.uint8)); marks=cv2.dilate((band&(1-blue)).astype(np.uint8),np.ones((7,7),np.uint8))&band
 u=cv2.inpaint(c.astype(np.uint8),marks,6,cv2.INPAINT_TELEA).astype(np.float32); m=cv2.GaussianBlur(marks.astype(np.float32),(0,0),1.5)[...,None]; g=np.random.RandomState(3); med=np.median(c[blue>0],0); tex=med*(1+.16*cv2.GaussianBlur(g.normal(0,1,al.shape).astype(np.float32),(0,0),1.6)[...,None]*2); u=u*(1-m)+(.45*u+.55*tex)*m
@@ -50,7 +50,7 @@ def bead(x,y,rr):
 while y<y1-30: rr=(9,5)[i%2]*(1-.35*(y-y0)/(y1-y0)); bead(ys[int(y)],y,rr); y+=32; i+=1
 Image.fromarray(np.dstack([np.clip(u,0,255),w_[...,3]]).astype(np.uint8),'RGBA').save('assets/cut/s13/parts/wing_m.png')
 # ---- skirts h and r: the swirling gilt looked like varnished wood; hang real drawn folds (the green robe's) on the same shapes, softer, with the dotted cloth's gold flowers on one of them
-D='assets/cut/s13/parts/'; B='out/versions/s13_r1/'
+D='assets/cut/s13/parts/'; B='assets/cut/_inputs/s13/arms/'
 for n in('skirt_h','skirt_r','skirt_g','skirt_d'):
     if not os.path.exists(B+n+'.png'): Image.open(D+n+'.png').save(B+n+'.png')
 def op(n): q=np.asarray(Image.open(B+n+'.png')).astype(np.float32); return q[...,:3],q[...,3]/255

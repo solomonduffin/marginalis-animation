@@ -69,14 +69,14 @@ def arms():
     json.dump(done,open(K2+'arms.json','w'),indent=0); print(len(done),'arms')
 # ---------------------------------------------------------------- the chest is the scan itself
 def torso():
-    old=rgba('out/versions/s07_r1_0518/king2/robe.png'); H,W=old.shape[:2]; c=SRC[:H,:W,:3].copy(); al=old[...,3]; hs=cv2.cvtColor(c,cv2.COLOR_RGB2HSV); X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
+    old=rgba('assets/cut/_inputs/s07/king2/robe.png'); H,W=old.shape[:2]; c=SRC[:H,:W,:3].copy(); al=old[...,3]; hs=cv2.cvtColor(c,cv2.COLOR_RGB2HSV); X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
     red=(((hs[...,0]<16)|(hs[...,0]>335))&(hs[...,1]>.62)&(hs[...,2]>.18)).astype(np.float32); bad=ss(.25,.6,blur(cv2.dilate(1-red,np.ones((5,5),np.uint8)),2.)); reg=np.maximum(ss(752,790,X)*ss(300,340,Y),1-ss(175,215,X)); reg=np.maximum(reg,ss(835,880,X)); bad=np.maximum(bad*reg,1-ss(.5,1.,SRC[:H,:W,3]))
     bad=np.maximum(bad,ss(770,800,X)*ss(320,350,Y)); bad=np.maximum(bad,(1-ss(185,215,X)))
     f=samp(520+(X-520)*.72+18*np.sin(Y/60.),420+Y*1.02); nz=fbm(H,W,24,4,3)-.5; f=f*(1-ss(.35,.6,(X-600)/420+nz*.5)[...,None]*np.array([.4,.5,.4],np.float32)); c=c*(1-bad[...,None])+f*bad[...,None]
     over(c,INK,inkline(al,11)*(Y<520)); yy=ss(-1,1,Y-(520+34*np.sin((X-318)/530*np.pi))); c=c*(1-yy[...,None])+old[...,:3]*yy[...,None]; wr(K2+'robe.png',c,al)
 # ---------------------------------------------------------------- lap and train: the old drawing gives knees, valley and hem; the cloth is his own
 def train():
-    o=rgba('out/versions/s07_r1_0518/train_last.png'); H,W=o.shape[:2]; k=2.; rgb=o[...,:3]; al=o[...,3]; hs=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV); sat=hs[...,1]; val=hs[...,2]
+    o=rgba('assets/cut/_inputs/s07/train_last.png'); H,W=o.shape[:2]; k=2.; rgb=o[...,:3]; al=o[...,3]; hs=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV); sat=hs[...,1]; val=hs[...,2]
     X=(np.arange(W)/k-W/k/2)[None].astype(np.float32)+0*al; Y=(np.arange(H)/k)[:,None].astype(np.float32)+0*al
     dark=ss(.42,.26,val) if False else 1-ss(.25,.42,val); cm=ss(.45,.6,cv2.morphologyEx(((sat>.60)&(val>.3)).astype(np.float32),cv2.MORPH_CLOSE,np.ones((19,19),np.uint8))); n,l,st,_=cv2.connectedComponentsWithStats((cm>.5).astype(np.uint8)); big=1+int(np.argmax(st[1:,4])); cm=blur((l==big).astype(np.float32),1.2)
     # width of the cloth at every height, so the folds open over the hips and run down the train
@@ -105,7 +105,7 @@ SKN=np.array([.83,.62,.47],np.float32); LN=np.array([.36,.22,.17],np.float32)
 def face_grain(h,w,seed=2):
     q=cv2.cvtColor(cv2.imread('assets/cut/fool/motley/head.png',-1),cv2.COLOR_BGRA2RGBA).astype(np.float32)/255; return q
 def hands():
-    o=rgba('out/versions/s07_r1_0518/king2/fist.png'); c=o[...,:3]; l=c.mean(-1,keepdims=True); ln=1-ss(.24,.52,l[...,0]); fl=np.clip(SKN*(l/.70)**.9*np.array([1.06,1.0,.97],np.float32),0,1); red=np.clip((c[...,0]-c[...,1]-.22)*2.4,0,1); fl=fl*(1-red[...,None]*.45)+np.array([.86,.42,.33],np.float32)*red[...,None]*.45; h,w=l.shape[:2]; nz=fbm(h,w,20,5,3)-.5
+    o=rgba('assets/cut/_inputs/s07/king2/fist.png'); c=o[...,:3]; l=c.mean(-1,keepdims=True); ln=1-ss(.24,.52,l[...,0]); fl=np.clip(SKN*(l/.70)**.9*np.array([1.06,1.0,.97],np.float32),0,1); red=np.clip((c[...,0]-c[...,1]-.22)*2.4,0,1); fl=fl*(1-red[...,None]*.45)+np.array([.86,.42,.33],np.float32)*red[...,None]*.45; h,w=l.shape[:2]; nz=fbm(h,w,20,5,3)-.5
     X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); d=ss(.55,.8,Y/h*.8+X/w*.2+nz*.5); fl=fl*(1-d[...,None]*np.array([.14,.22,.24],np.float32)); hat=np.zeros((h,w),np.float32); R=np.random.RandomState(3)
     for i in range(24): x=70+i*13; t=np.linspace(0,1,8); brush(hat,np.stack([x+34*t,880-i*4.5-70*t*R.uniform(.7,1.3)],1),6.*(1-.7*t))
     over(fl,LN,hat*.45); over(fl,LN*.85,ln*(.72+.28*ss(.3,.6,fbm(h,w,60,8,2)))); wr(K2+'fist_r2.png',fl,o[...,3])

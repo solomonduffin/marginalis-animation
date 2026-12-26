@@ -1,6 +1,6 @@
-"""critic round 1: the two plaques with hooked strokes on the yellow castle painted out (town.png, pcity.png; the eyes sit there now); the devil's portrait of the lady without crown, ring and rays, in her own striped head-dress. Starts from the pictures kept in out/versions/s11_r1/assets."""
+"""critic round 1: the two plaques with hooked strokes on the yellow castle painted out (town.png, pcity.png; the eyes sit there now); the devil's portrait of the lady without crown, ring and rays, in her own striped head-dress. Starts from the pictures kept in assets/cut/_inputs/s11."""
 import os,sys; sys.path[:0]=['.','scenes/s11']; import numpy as np,cv2; from PIL import Image; cv2.setNumThreads(4)
-SRC='out/versions/s11_r1/assets/'
+SRC='assets/cut/_inputs/s11/'
 def wall(n,dst,discs,r,sy):
     a=np.asarray(Image.open(SRC+n).convert('RGBA')).copy(); m=np.zeros(a.shape[:2],np.uint8); [cv2.circle(m,(int(x),int(y)),int(r),255,-1) for x,y in discs]
     c=cv2.inpaint(a[...,:3].copy(),m,5,cv2.INPAINT_TELEA).astype(np.float32); g=lambda q,s:cv2.GaussianBlur(q,(0,0),s); y,x=int(discs[0][1])+5,int(discs[0][0]+discs[1][0])//2; ref=np.median(a[y-34:y+34,x-6:x+6,:3].reshape(-1,3),0); r_=np.random.RandomState(3); t=(g(r_.normal(0,1,m.shape).astype(np.float32),1.1)*16+g(r_.normal(0,1,m.shape).astype(np.float32),5)*22)[...,None]     # the colour of the bare wall between the two, with a paper grain

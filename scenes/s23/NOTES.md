@@ -1,67 +1,51 @@
-# s23, November, the yard (8.5 s). Round 2 of repairs, 24 December
+# s23 November, the yard. 8.5 s, 204 frames
 
-**Round 2 (after the second stranger).** Length, all event times and the shape of the scene are unchanged; only what was broken is repaired. Before it: out/versions/s23_c1r2/ (code, video, men, plates).
-- **Red's lift:** he no longer swings over his head. Both fists stay on the shaft, the painted arms bend at the elbows, the beater comes up to about his knee. The caps of his shoulders stay on the body (men.py, `hole`).
-- **Blue's hands:** the far fist sits further down the shaft with its own sleeve behind it (`gap` in men.py).
-- **The ring of straw** is laid again (bake9.py): unrolled, the covered places filled with the painter's own radial strokes from beside them, rolled up. The square patch, the flat band and the smeared floor inside are gone. The gold that catches the light is taken from the new ring.
-- **Flying straw:** thin, dull, along its own flight, in a fan; no upright strokes and crosses that look like writing. The hard blow throws nearly three times as much as the others.
-- **White pigeons in the air** are toned down towards the painted ones; only the last one stays white and comes a third larger (from 6.75), so that it is seen.
-- **Tree:** the branch that hung on nothing, the scrawl of a nest and a ring in the sky are out. The old shadow of the pig (right of the ring) is out.
-- Not done, on purpose (director, 15:42 and 20:10): the women, the hogs and the man in the barn stay still; no other heads for the men; the way of the flock is as it was.
+Third of the four calm pictures. The November page of the Spinola Hours: two men thresh corn in a farmyard under a dovecote, women and pigs around them. A bare tree, silver light.
 
-The Spinola Hours miniature (research/raw/landscapes/spinola_nov_threshing.jpg, Getty, CC0) in 16:9. The rule of this version: the picture is the painting and holds still; only the two threshers, the straw and the pigeons move. One event.
+## What happens (scene seconds)
+- 0 to 0.5 rest.
+- Two men beat the straw in turn: the man in blue (right) at 0.75 and 2.25, the man in red (left) at 1.5 and 3.0. Straw jumps at each blow and falls for half a second.
+- 3.0 to 3.5 a breath: red stays down, blue stretches up high.
+- **3.75 blue strikes hard, much straw flies. 3.875 three pigeons go up from the roof; after them the whole flock (about 23). This is the event.**
+- 4.25 to 4.875 both men stand up, lift their faces a little and stay so to the end.
+- The flock flies past the bare tree (4.25 to 5.0), in front of barns and dovecote (4.9 to 5.9), round the right side and behind the dovecote (5.6 to 6.2).
+- 6.25 to 7.125 they land on the roofs. 7.0 to 7.5 the last one, white, comes alone and sits down.
+- 7.5 to 8.5 rest.
+- The two women, the pigs and the man in the barn door stand still all the time. Camera: leans in about 2 percent, 0.4 to 8.1.
 
-## What happens
-Poses 8 a second. The camera only leans in (about 2 per cent, 0.4 to 8.1).
-
-| time | on screen |
-|---|---|
-| 0–0.5 | rest: the painting. Red has his beater on the straw, blue holds his high |
-| 0.75, 2.25 | blue strikes; 1.5, 3.0 red strikes. In turn: one is down while the other is up. Down is held four poses, up five; red lifts to the knee, blue over his head; straw jumps at every blow |
-| 3.0–3.5 | red stays down, blue takes a longer breath and stretches up |
-| 3.75 | the hard blow: more straw, higher; blue stays bent for four poses |
-| 3.875 | three pigeons on the ridge go up; the others follow, 4.0 to 4.75 (all are in the air at 4.75) |
-| 4.25–4.875 | both men straighten in four steps and lift their faces a little; then they stand, tools on the straw |
-| 4.1–6.2 | the flock goes left past the bare tree, comes round over the yard in front of barns and dovecote (5.0–5.9), round the right side and back behind it |
-| 6.25–7.125 | they sit down one after another where they sat; heads of the men sink a little (6.625, 6.875) |
-| 7.5 | the last one, white, alone in the sky from about 7.125, sits down on the ridge |
-| 7.5–8.5 | rest |
+## First and last frame
+Hard cuts on both sides, nothing to match. First: painting, tools on and over the straw. Last: two men looking up a little, pigeons on the roofs.
 
 ## Sound events
-Ground: still, cold yard air; a few pigeons cooing; pigs, low, at the right. Cooing stops at 3.875 and comes back from about 7.5.
-- beater on straw, dull thump and rustle: 0.75 (right of the middle), 1.5 (left of the middle), 2.25, 3.0, **3.75 hard**; straw falling for half a second after each
-- wings: 3.875 three birds, thicker to 4.75, passing in front 5.0–5.9, thinner to 6.3
-- landings, single small flaps: 6.25 to 7.125, two or three on every eighth of a second
-- the last one: 7.375–7.5
+- All through: still, cold yard air; a few pigeons cooing, they stop at 3.875 and one comes back from about 7.5; pigs, low, at the right
+- 0.75 blow on straw, dull thump and rustle, right of the middle; 1.5 left; 2.25 right; 3.0 left; **3.75 right, hard**. Straw falls for half a second after each
+- 3.875 wings: three birds; thicker to 4.75; passing in front 5.0 to 5.9; thinner to 6.3
+- 6.25 to 7.125 landings, single small flaps
+- 7.375 to 7.5 the last one lands
 - then only the air and one coo until 8.5
-MOVED: gone are swingle on flax (1.125, 2.625), slops in the trough, the man in the barn, and the shuffle on the ridge (7.4 to 7.75). Landings 6.25 to 7.125 instead of 6.25 to 6.875, the last one 7.5 instead of 7.375.
 
-## How it is made
-- men.py: every pose of the two men is one whole drawing out of the scan (assets/cut/s23/men). Body and head bend softly as one piece, each arm is one whole sleeve with its fist, the tools are the painter's own, closed only where a hand lay over them. The first drawing of both is the untouched scan. No other heads, only a tilt of up to 13 degrees.
-- bake8.py: the flax woman, her stool, the board, the man in the barn, the hogs, the basket and the woman at the right are the scan again (no cut-out, no rim). His 23 pigeons are cut one by one (assets/cut/s23/pig8) and sit where he set them.
-- birds.py: only the flying birds are drawn, smaller and softer than before, in the dark colours of his pigeons.
-- scene.py puts it together; cpu.py shows it without the graphics card (about 1 s a small frame).
+## Sound now
+Table: `audio/cues/s23.json` (29 cues). Cold wind (the same recording as in s24, thinner), one coo at 0.12 and at 7.95, two pig grunts, a hen far away. The threshing takes over the music: under each blow one very soft low lute string, G for blue, D for red; a blow every 0.75 s (80 a minute, s22 goes at 60). The hard blow is the loudest moment. Then no music from 3.875 to 7.5: the wings are the event, left and right follow the birds. At 7.5, when the last pigeon sits, the lute comes back with G and D and rings 1.8 s into s24. Blows, first claps and animals are synthetic; real ones would be better. Nobody has listened to it; checked with meters.
 
-## Decisions
-- The men stand a little further apart than on the page (red 46 px left, blue 69 px right on screen) and the upper pig 98 px to the right, so that the tools have room to swing and touch nobody.
-- The two women, the hogs and the man in the barn do not move any more: five actions at once was the main reason why nobody could follow.
-- November: a bare tree behind the gate, by Simon Bening, from the same circle (bening_gathering_twigs, Getty, CC0, logged), mirrored; and the painter's own cool silver light instead of the yellow grade.
-- The pigeon he painted in the air is left out (it would hang still).
+## How it is built
+- `scene.py` puts it together. It loads only pictures.
+- The canvas is a crop of the scan `research/raw/landscapes/spinola_nov_threshing.jpg`: 3160 x 1880 from (1160, 3720), saved as `assets/plates/s23/work/canvas.png` (no script makes it). The bare tree is from `bening_gathering_twigs.jpg`, mirrored.
+- `men.py`: each pose of the two men as ONE whole drawing (`assets/cut/s23/men`); body bends as one piece, each arm one sleeve with its fist. `birds.py`: the flying pigeons (`assets/cut/s23/birds`). `bake8.py`: women, pigs and man in the barn exactly as in the scan, and his 23 sitting pigeons cut one by one (`pig8`). `bake9.py`: the ring of straw. `pm.py`: fills holes with paint from the same picture (used by bake2 and bake3).
+- Bakes, in order: `bake1.py`, `bake2.py`, `bake3.py` (left, sky, right, join), `bake4.py`, `bake6.py`, `bake7.py fresh`, `birds.py`, `men.py`, `bake8.py fresh`, `bake9.py fresh`. bake1, 2, 3 and 6 need the cut server (`tools/cutserver.py`).
+- bake7, 8 and 9 keep copies of the picture before them in `assets/plates/s23/work` and start from those. After a change in an earlier step always say `fresh`, else the change is lost.
+- `cpu.py`: stills without the graphics card, `python scenes/s23/cpu.py out.jpg 0,0.5` or `0:3:8 [cols] [cell width] [x0,y0,x1,y1]`. It stands on `scenes/s02/cpu.py`.
+- The men stand further apart than in the painting (red 70 px left, blue 105 px right in scan pixels) and the upper pig 150 px to the right, so that the tools touch nobody.
 
-## Build again
-bake1, bake2, bake3 (left, sky, right, join), bake4, bake6, `bake7.py fresh`, birds.py, men.py, `bake8.py fresh`, `bake9.py fresh`. The cut server (tools/cutserver.py) must run for 1, 2, 3 and 6. men.py, birds.py, bake8.py and bake9.py need nothing else.
+## Learned the hard way
+- Five actions at once could not be read by anyone. Women, pigs and the man in the barn had to stop. One action, one answer.
+- Arms cut into parts broke in every swing. Whole drawings per pose work. The man in red must not swing over his head: he lifts only to the knee.
+- No other heads: only the painted ones, tilted up to 13 degrees.
+- Flying straw must be thin and lie along its flight, else it looks like writing.
+- White pigeons draw the eye: all are toned down except the last one.
+- The pigeon that the painter set in the air is left out; it would hang still.
 
-## Weak
-- The painter's threshing tools look like a spade and a rake; only the blows say what they are.
-- Red's lift is small now: blue has the big swing, red pounds.
-- Two women, the hogs and the man in the barn are quite still; after 7.5 nothing moves but the camera, until 8.1.
-- The flock passes in front of roofs and walls from 5.0 to 5.9 and is less clear there than against the sky.
-- The faces are painted looking down; tilted by a few degrees they look up only a little.
-- Between 5.6 and 6.1 the birds are close together at the right turn.
-
-## Temporary sound, round 1 (24 December, evening; audio/cues/s23.json, 29 cues, the old list was empty; checked with meters and against frames, nobody has listened to it)
-- **Place:** still, cold air (0 to 9.0): the same wind recording as s24, thinner. It takes over from the warm wind of s22 and hands over to s24. One pigeon coos at 0.1 and again at 7.95; two pig grunts at 1.15 and three clucks of a hen at 1.85, far away, very soft.
-- **The threshing is the music:** blue 0.75 and 2.25, red 1.5 and 3.0 (a little lower), a dull thump and jumping straw; under each blow one very soft low lute string, G for blue, D for red. No tune. From 3.1 to 3.75 only air. The hard blow 3.75 is the loudest moment: more straw, wood, and the yard answers.
-- **The wings are the event:** 3.875 single claps of the first three, then the flock, thicker to 4.75, fullest 5.0 to 5.75 in front of the barns, round the right side and thinner to 6.4; left and right follow the birds. No music while they fly. Landings 6.375, 6.75, 7.0; the last one 7.375.
-- **The end:** 7.5, the last pigeon sits, and the lute comes back with G and D together, where it also rings at the end of s21 and s22. It is gone 1.8 s into s24, before the snowflake (2.25 there).
-- **For a composer:** a blow every 0.75 s (80 a minute; the lute of s22 goes at 60). Leave 3.875 to 7.5 free of music. The thumps, the claps of the first birds and all the animals are synthetic; real flails and real pigeons would be better. The men lifting their faces (4.25 to 4.875) has no sound on purpose.
+## Weak points
+- The two tools look like a spade and a rake, not like flails; nobody will know it is threshing. The strokes of the man in red are small.
+- The flock cannot be followed well: lost in front of the roofs (5.0 to 5.9), crowded at the dovecote (5.6 to 6.1).
+- The men look up only a little; their faces are painted looking down.
+- Everybody else is frozen for 8.5 s, and after 7.5 nothing moves at all.
