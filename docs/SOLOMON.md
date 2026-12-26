@@ -1,0 +1,65 @@
+# Solomon's own words so far (after the first prompt)
+The first prompt is in docs/PROMPT.md, word for word. This file holds everything else Solomon has said about the film, word for word, in order. Where a summary anywhere in this project differs from these words, these words hold.
+
+## 23 December 2026, evening: answers to the questions before the first night
+| Question | Answer |
+|---|---|
+| Where might this film end up? | **Public, non-commercial.** (Allows sources with non-commercial terms; the film cannot be sold without replacing them.) |
+| How far may AI image models, running locally on the laptop, be used on the artwork? (1 = cutting out only; 2 = also patching holes behind removed figures and extending backgrounds; 3 = generating new figures) | "Go for 1 as much as possible, but if you determine 2 is necessary for best quality, you can fill holes and extend backgrounds. But only if the quality meets standard." |
+| Should the film have words? | **No words at all.** (Images, music and sound only, with no lettering that needs to be read.) |
+
+Later that evening:
+> I also created a github repo. Make sure to use it and commit often.
+
+> One more thing. I'd like you to build a history folder and save significant images and videos as you go, as a historical record so I can see the improvement history over time.
+
+## 24 December 2026, 11:41: the first critique (of version 1, 6:16, 19 scenes; its times are times in THAT film)
+> Read docs/STATE.md and docs/DIRECTION.md first. The film is finished; this is my first critique. My notes outrank all earlier critics. Turn them into a changelist by scene and show it to me before you change anything.
+>
+> - First of all, I want you to run a critique on character clarity on the manuscript characters, but especially the Fool. I felt like his motivations and expressions were unclear. It sort of changes too quickly and adhd to get a read on him. The frequency of expression change mainly is intense. The movements are jerky and hard to follow. I like the general motion, low frame rate, all of that, but it just moves too fast to follow. Think about simplification in some ways on the motion.
+>
+> Scenes I felt were unclear:
+> - The ritual scene at about 2:00. The mirror with his face turning black with a circle in it. I don't understand this.
+> - The scene with the giant 3D aztec Gods at 3:55, no clue what he's doing here. Not all the scenes need to "make sense" in this movie, but the problem is that it looks like the Fool and the gods are exchanging some favor, but the viewer is confused. In other scenes, the Fool is confused too so it works. (Okay I just read Claude's idea for this giant, and I had NO idea that he was refusing a hand given from the angel, the giant, and something else. This visual idea was not presented well. Again, things just happen very quickly and move too jerky and fast to get a good read.)
+>
+> Problem with the portal:
+> - I feel like when he accidentally opens the page and we see the portal and things coming through, it should show a lot more pushing their way into the book's reality. I don't think it's clear to the viewer that all of the things happening down the line getting weirder and weirder relate back to this moment. So while I am a fan of the portal sequence generally, I like the vibe and the horn blowing the stars off and all of that, I also want us seeing weird things clearly escaping the portal, even if we don't get a clear glimpse of what they are yet. Just like woah this really broke the world and there are many things coming out that are gonna start messing with things.
+>
+> The Fool:
+> - Okay. I feel like the Fool needs an emotional tuning. After opening the portal, he should be generally afraid and at the whim of the chaos. His emotions again are confusing. Randomly switching between happy and mad and scared, but never long enough to actually feel it. Just random flipping through emotional states. His emotional state should be directed and clear throughout. The portal opening should be a huge shift from his power hungry state (his eyes should be yellow and crazed through this entire phase once we see the tower scene and its clear he's been totally overcome), to "AHHHH what did I do?????". And trying to fix things or close the portal or shut it down but unable to. Like Mick ey Mouse in the Sorcerer's Apprentice. Also, the things coming through the portal should generally be more intense and a little scary. Not everything, again, some are just neutral or even beautiful like the angels, but we should see some traditional old European demonic chaos for sure at first. Like damn bro just let in absolute chaos into the world and can't do a thing about it.
+> - The Fool's introduction is very fast and we don't get a sense of him. Again, it's very fast. We meet him, he trips, looks at the forest for a split second with a strange expression, and then it cuts very fast.
+>
+> Beginning:
+> - I would love a bit longer beginning. Initially I was picturing a few cuts between beautiful environments in this world
+>   rather than one quick pan. I think this style is really fun, and so bringing some more pretty European daily life scenes into
+>   existence, and living in them a bit longer would be a good thing.
+>
+> Ending:
+> - I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different. 
+> - Also, we don't see anything being healed necessarily. As in.. did all of the crazy creatures get sucked back in before he sewed up the hole? Maybe this should be clear. That doesn't need to happen specifically, but something should.
+>
+> Music:
+> - Don't worry about it now. I want to nail the visuals. For anything you end up changing, just put in some basic temporary sounds. I'll do a sound pass once we've finalized the film.
+>
+> What I liked:
+> - Overall, I'm a big fan of this initial draft. It has the type of vibe I was looking for with the animation. The beginning is great aside from the length. I love a lot of the scenes, and the weirdness that it becomes toward the end with the mathematical structures, the Buddhist god, etc. I love the angel sequence, it's beautiful and what I was envisioning. I love the look of the purple portal. I like all of the weird characters, the colors, and the backgrounds. I like the visuals and the work that was put into everything. Every frame looks very interesting. It feels the right level of quality.
+>
+> Main critique:
+> - Again, overall the biggest problem is clarity and speed. We need longer beats and slower expressions. We need clearer motivations. Don't dumb it down, find a good balance. If this "hand offering" story beat feels meaningful, and I think it could be cool, it needs to make sense. Right now it just blends in with everything else. Everything he does with the compass is very confusing except for at the very beginning with the bread and the house. Nothing else is clear.
+>
+> How to work:
+> - Read the original prompt for how you should be working.
+> - Take your time again. Work for 5 or so more hours. Do a critique pass looking through the film and finding directions for how to remedy some of the issues I've presented, then go ahead and spawn agents to fix them. This is the most important thing. Don't add new scenes until you feel much more confident in the pacing and clarity. Fixing expressions, the portal, the ending.
+> - Once pacing and clarity is worked, you can add additional scenes like I mentioned, in the beginning, and some more demonic chaos scenes after the portal opening. But if you need all 5 hours just for the largest problems, take them, and push off new scenes.
+> - Don't do a final 1080p render. It's okay if some of the old scenes render to 1080p and some don't. I'll watch the final result, and I'll keep critiquing before we do a full render of the final film.
+>
+> If you have any questions, ask now. Make any other decisions on your own as you work. I won't answer anything else until you're done.
+
+## 24 December 2026, 12:17: the answer to the changelist
+The changelist asked two questions. (1) Is a longer film all right, about 7:20 to 8:00? Suggested: yes, because the clarity comes from longer holds. (2) At the end, do the small creatures stay in the margins, or does everything go back? Suggested: the small ones stay, because it explains why old books have monsters in their margins.
+> This sounds great. For the questions, your suggestions are good. My initial timing limit was for just limiting the initial draft, not something I need to stick to. Go ahead and start
+
+## 26 December 2026: before the third pass
+> Okay, I want to clear and do a third pass. The original prompt is saved in docs, the second one probably isn't, and there is no handoff. Figure out what needs to go to the next agent so it knows where we've been, where we're at, and I can tell it where we're going.
+
+> Go through and cleanup as well. Anything that is no longer necessary to exist, that won't help with important understanding of context, shows history for me (should all be in /history), or was only important for past finished actions should be removed.
