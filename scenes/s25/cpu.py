@@ -66,7 +66,7 @@ def main(ts,name='cpu',c=3,w=720):
     import importlib; sc=importlib.import_module('scene'); S=St(); St.cur=S; sc.setup(S); h=int(w*9/16); ts=[float(x) for x in ts]; o=Image.new('RGB',(c*w,((len(ts)+c-1)//c)*h)); d=ImageDraw.Draw(o)
     for i,t in enumerate(ts):
         S.begin(t); sc.draw(S,t); im=Image.fromarray((np.clip(S.f[...,:3],0,1)*255).astype(np.uint8)).resize((w,h),Image.LANCZOS); o.paste(im,((i%c)*w,(i//c)*h)); d.text(((i%c)*w+6,(i//c)*h+4),f'{t:.3f}',fill='#ff0')
-    o.save('out/frames/s25/cpu_'+name+'.jpg',quality=88); print('out/frames/s25/cpu_'+name+'.jpg')
+    o.save('out/frames/s25_cpu_'+name+'.jpg',quality=88); print('out/frames/s25_cpu_'+name+'.jpg')
 if __name__=='__main__':
     t0=time.time(); a=sys.argv[1:]; n='cpu'
     if a[0].startswith('-n'): n=a[0][2:]; a=a[1:]

@@ -1,5 +1,5 @@
 # Villagers (group VILLAGERS)
-One family: Weltchronik, Regensburg about 1400, Getty Ms. 33 (CC0), scans in research/raw/people. Sheet: out/frames/cast_villagers.jpg. Test scene: scenes/t_villagers/scene.py.
+One family: Weltchronik, Regensburg about 1400, Getty Ms. 33 (CC0), scans in research/raw/people. Sheet: docs/cast/villagers.jpg. Test scene: scenes/t_villagers/scene.py.
 
 **All of them face RIGHT.** `flip=True` turns them left. Stage 0,0 is the middle of the screen, (x,y) of a draw is where the feet stand.
 
@@ -42,9 +42,9 @@ For the other maker's rigs (not edited by me), checked by eye in a still:
 def order_hat(S,P,M,x,y,scale,rot,dy=0):          # M = what P.draw returned; dy lifts it in head pixels
     from kit.puppet import mat; S.sprite_m('assets/cut/cast/hat_of_order.png',M['head']@mat(x,y+dy,rot,scale,scale,174,180),shadow=.4,rim=.4)
 ```
-The two builders of scene 02 were not there yet when this was written.
 
 ## The people
+The scene numbers after "Scenes:" are suggestions from the time the figures were made, not a list of where they are used.
 Height range: villagers, workers, soldiers, trumpeters 90 to 700 px (vil_green, vil_bluelady, vil_yellow, vil_redhood, vil_overseer, sol_red and trm_pink were looked at up to 880 px, the others up to 440); kneelers 60 to 500 px. A kneeler next to a standing person of height h is about .72*h.
 
 ### vil_green  (A)

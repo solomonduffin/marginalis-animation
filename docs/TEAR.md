@@ -2,7 +2,7 @@
 
 One tear in the whole film: the same outline at every size, the same thick pale torn vellum, the same engraved purple and blue flames, the Fool's broken gold circle round it. Use only this, in every scene. Nothing else may look like a hole.
 
-**Its face** (never mirror it, never rotate it, never change its numbers): the GREAT FLAP curled back at the upper left; the TOOTH, a tongue of skin that hangs into the light right of the top; a small flap at the right; a low curled SILL at the bottom, where things climb over; eight cracks at the angles of the cracks of film 2:28.
+**Its face** (never mirror it, never rotate it, never change its numbers): the GREAT FLAP curled back at the upper left; the TOOTH, a tongue of skin that hangs into the light right of the top; a small flap at the right; a low curled SILL at the bottom, where things climb over; eight cracks, at the angles of the great cracks in the page of s09.
 
 ```python
 from kit.tear import *
@@ -12,7 +12,7 @@ T = tear(S, x, y, r, t, between=lambda: P.draw(...))     # P stands in the light
 ```
 Call it after the background and before whatever stands in front: it takes the picture painted so far on the current layer and paints into it. x, y = its middle, r = mean radius, in stage units (camera, zoom, z work). It reaches from about -1.05 r to +1.05 r; with skin, flaps and cracks about 1.6 r.
 
-Pictures (`out/frames/`): `t_tear_blaze.png` `t_tear_embers.png` `t_tear_open.png` `t_tear_grown.png` `t_tear_haul.png` `t_tear_halfshut.png` `t_tear_shut.png` `t_tear_sewing.png` `t_tear_figures.png` `t_tear_bulge_floor.png` `t_tear_bulge_sky.png` `t_tear_small.png` `t_tear_crack.png` `t_tear_page_wide.png` `t_tear_page_close.png`. The code of each: `scenes/t_tear/scene.py`.
+Every state on one sheet: `docs/tear.jpg` (open, blaze, grown, haul, figures, embers, small, crack, bulge_floor, bulge_sky, halfshut, sewing, shut, page_close, page_wide). The code of each: `scenes/t_tear/scene.py`; a large picture of one: `python render.py t_tear --at 0.5` (one state a second). The flap in "haul" has changed since: it now shows its painted front.
 
 ## tear(S,x,y,r,t,...)
 | parameter | what it does |
@@ -22,7 +22,7 @@ Pictures (`out/frames/`): `t_tear_blaze.png` `t_tear_embers.png` `t_tear_open.pn
 | `grow` | 0..1 torn on to 1.9 times the width, same features (s10) |
 | `shut` | 0..1 pulled together: slit, line, puckered seam. `zip=0` everywhere at once, `zip=1.5` from the top down, stitch by stitch |
 | `ring` | 0..1 his gold circle (radius 1.22 r), drawn clockwise from the top. `snap=0` whole, 1 broken (default). `ringhot=1` burning gold while he draws |
-| `haul` | 0..1 the great flap is dragged across the light (s10, he hauls on it). His hands go to about `T.pt(-.45,-.45)` at .5 and `T.pt(-.1,-.1)` at 1 |
+| `haul` | 0..1 the great flap is dragged across the light. In the film it is only used at .03, in s10, where the loose skin stirs in the draught. If someone pulls at it, the hands go to about `T.pt(-.45,-.45)` at .5 and `T.pt(-.1,-.1)` at 1 |
 | `between` | a function that draws figures between the light and the edge, same camera. `behind=` a kept group instead of the flames |
 | `amb` | (r,g,b) the light on the skin from outside. In a dark picture darker, for example (.7,.62,.55) |
 | `spill shadow band cracks flaps ringw` | strengths, 1 = normal. `reach` = how far the cracks run, in r (1.62; on the page 2.7) |
@@ -48,13 +48,13 @@ bulge(S, things, amount=.8, crack=.4)
 - Give it silhouettes with a strong outline: horns, spread fingers, claws, a wing. An arm must run out of the frame or end under something: a straight cut shows. `claw` of cloak_one, `worrier/head`, `oni/head_shock`, `simurgh/wingL` are good.
 
 ## small, crack
-- `small(S,x,y,r,t,...)`: the same tear far off in a sky (s11, s12), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
+- `small(S,x,y,r,t,...)`: the same tear far off in a sky (s25, s11 to s14), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
 - `crack(S,points,t,open=1,run=1,width=26,...)`: the crack in the valley (s15). points = the way it runs; run 0..1 how far it has got; open 0..1 how wide; width = half its width, one number or one for each point (near wide, far thin).
 
 ## The page: scenes 9, 17, 18
 Units of `kit/page.py`: (0,0) = middle of the picture frame, frame 1920 x 1080, page 3300 x 2320, y down.
 - **The middle of the tear: `PAGE_XY` = (0, 80). Its radius: `PAGE_R` = 370.** The opening is then about 830 wide and 805 high: x -425 to 405, y -320 to 487 (raw skin and flaps reach about 60 further, the great flap 170). The great circle of s09 has the same middle, `CIRCLE_R` = 1000.
-- **The same picture as film 2:28: `S.camera(0,80,0,.4655)`.** For s09: over the painted page call `tear(S,0,80,370,t,reach=2.7,arc=1,open=...)` in this framing and hold it for a second or more: it is the picture s17 comes back to.
+- **The wide picture of the torn page is the same in s09 (26.1 to 26.8 s) and s17 (about 3.5 s): `S.camera(0,80,0,.4655)`.** In s09 it is `tear(S,0,80,370,t,reach=2.7,arc=1,open=...)` over the painted page. The two pictures must stay the same: this is how one knows the hole again.
 - **He sits** left of it on the ruled line `SEAT_Y` = 372, his middle at x = -640, 450 units high. The tear is 1.8 times as high as he is. Free floor for others: x 480 to 930 on the right, -930 to -860 at the far left, and the margins.
 - Close: `S.camera(-190,70,0,1.12)` shows him and the whole tear. Zoom up to about 2 stays crisp.
 
@@ -81,8 +81,8 @@ x,y,a = sew(S, T, k)                                     # red thread; the needl
 - The drawn `hand` with curl=1 is a stump rather than a fist; for a fist use a small round shape or a real cut-out. Spread fingers are the strong ones.
 - bulge() on bare pale skin looks softer than on a painted picture: use hatch=.9 there.
 - `tear()` sets `S.hm` (the mask as a group), as s10 did.
-- The pictures 7 and 8 of the test scene need `out/frames/s09_tearbg_15.12.png` and `..._8.00.png` (`python render.py s09 --at 15.12,8.0 --tag tearbg`).
+- The pictures 7 and 8 of the test scene show the floor and the sky of s09, kept as `assets/cut/_inputs/tear/s09_15.12.png` and `s09_8.00.png` (stills of s09 at 15.12 and 8.0 s).
 - If the outline is ever changed, delete `assets/plates/tear/sdf.npy`. `border.png` beside it is the painted border of s09, made by itself when missing.
 - Name clashes: a scene that has its own `small`, `lit`, `tear`, `crack` or `hand` uses `from kit import tear as TR` and `TR.tear(...)`.
 
-**13:30:** `haul`: the flap rolls out from its hinge and shows its painted front (the picture that was painted on the layer before tear() was called), creased towards the pulling hand. So paint the background before you call tear().
+**`haul`:** the flap rolls out from its hinge and shows its painted front (the picture that was painted on the layer before tear() was called), creased towards the pulling hand. So paint the background before you call tear().

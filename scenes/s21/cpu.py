@@ -40,9 +40,9 @@ class CPU:
 if __name__=='__main__':
     ts=[float(v) for v in sys.argv[1].split(',')]; ss=float(sys.argv[2]) if len(sys.argv)>2 else 1.; S=CPU(ss); scene.setup(S)
     fr=[S.frame(t) for t in ts]
-    if len(fr)==1 or ss>=1: [Image.fromarray(f).save(f'out/frames/s21/cpu_{t:.2f}.png') for t,f in zip(ts,fr)]
+    if len(fr)==1 or ss>=1: [Image.fromarray(f).save(f'assets/cut/_inputs/s21/cpu_{t:.2f}.png') for t,f in zip(ts,fr)]
     else:
         n=int(sys.argv[3]) if len(sys.argv)>3 else 3
         while len(fr)%n: fr.append(np.zeros_like(fr[0]))
         for t,f in zip(ts,fr): cv2.putText(f,f'{t:.3f}',(8,22),0,.6,(255,255,0),2)
-        Image.fromarray(np.concatenate([np.concatenate(fr[i:i+n],1) for i in range(0,len(fr),n)],0)).save('out/frames/s21/cpu_sheet.png')
+        Image.fromarray(np.concatenate([np.concatenate(fr[i:i+n],1) for i in range(0,len(fr),n)],0)).save('assets/cut/_inputs/s21/cpu_sheet.png')

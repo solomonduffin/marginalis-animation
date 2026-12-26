@@ -1,13 +1,13 @@
 # The page: vellum, holes, silk, borders that grow
 
-The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, then `prelayout.py` (lays the two big borders out, 1 to 2 minutes, no GPU) and `sprigs.py` (GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.45` and `out/frames/cast_page.jpg`.
+The film's real stage. Everything is in `kit/page.py`; pictures in `assets/cut/page/`; rebuild with `tools/page/leaves.py`, `parchment.py`, then `prelayout.py` (lays the two big borders out, 1 to 2 minutes, no GPU) and `sprigs.py` (GPU queue). See it: `python render.py t_page --at 0.5,1.5,5.5,8.7,9.45` and `docs/cast/page.jpg`.
 
 ```python
 from kit import *
 from kit.page import *          # page frame vine Vine hole hole_mask punched dimple seam seam_points thread leaves names rays buckle ...
 ```
 
-All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (OUT of s01, IN of s02). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.4.
+All sizes are stage units. `scale=1` is the page at reading distance: **the picture frame is then exactly 1920 x 1080 and (x,y) is the centre of the picture**, so `page(S,'ivy',0,0,1)` puts the empty frame exactly over the screen (the end of s01). The page is 3300 x 2320 and its centre lies 80 lower (`PAGE_DY`). The whole page filling the height of the frame (OUT of s18, IN of s19): `s=.4655; page(S,'full',0,-PAGE_DY*s,s)`. Zoom between the two by animating scale, x and y together, or use `S.camera(zoom=)`. The sheet is 4125 px wide, sharp up to about scale 1.4.
 
 Colour: measured on finished frames the vellum is about #E2D6BB with the whole page in view and about #D3C4A9 in close-up near the frame edge (the house vignette darkens it), a little under the #E9DDC0 of the brief; raise `S.post['expo']` slightly if a scene needs it paler. `page()` sets `S.post['paper']=.18`, because the sheet brings its own grain; pass `paper=None` to leave the house paper alone.
 
@@ -45,6 +45,7 @@ Colour: measured on finished frames the vellum is about #E2D6BB with the whole p
 - `avoid=[(x0,y0,x1,y1)]` leaves holes in the foliage for big creatures (path coordinates).
 
 ## hole
+**The hole of the film is always `kit/tear.py` (docs/TEAR.md), never this one.** `hole` is a helper for small damage in the skin.
 `hole(S, x, y, r, t, tear, light=None, behind=None, seed=3, slit=0, ang=0, curl=1, part='all', power=1)` holds from r=6 to r=1100.
 - `tear` 0 = small clean puncture, .2 to .5 = ragged, 1 = ripped, tongues of skin curling back, rips running on. Animate r and tear together (`tear_open` in moves.py does it in jerks). Same `seed` = same hole.
 - `light=(.93,.89,1.)` pours the outside through: inside, edge and page are lit. Add `rays(S,x,y,r,k=..)` for shafts (smooth t).

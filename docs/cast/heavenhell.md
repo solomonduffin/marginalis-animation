@@ -1,6 +1,6 @@
 # Heaven and hell: 8 demons, 7 angels
 
-See them: `out/frames/cast_heavenhell.jpg`, or `python render.py t_heavenhell --at 0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5,9.5,10.5`.
+See them: `docs/cast/heavenhell.jpg`, or `python render.py t_heavenhell --at 0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5,9.5,10.5`.
 While the GPU queue is long: `python scenes/t_heavenhell/build/cpu.py 7.5 8.5` draws the same frames on the CPU in seconds (no lighting, to the scratch folder set in `SP`).
 
     P = Puppet(S,'assets/cut/cast/NAME')

@@ -1,6 +1,6 @@
 """Cuts the painted leaves, flowers, gold dots and stems of two real borders into one atlas for kit/page.py.
  acanthus family: Leaf from a Book of Hours, Saint James (Cleveland, CC0). ivy family: Hours of Charles the Noble f. 3r and 80r (Cleveland, CC0).
- python tools/page/leaves.py   -> assets/cut/page/atlas.png, atlas.json, stem_*.png and a check sheet out/frames/_page/atlas.jpg"""
+ python tools/page/leaves.py   -> assets/cut/page/atlas.png, atlas.json, stem_*.png and a check sheet out/frames/page_atlas.jpg"""
 import json,math,os,sys
 import numpy as np, cv2
 from PIL import Image
@@ -162,7 +162,7 @@ dr=ImageDraw.Draw(im); ft=ImageFont.truetype('arial.ttf',30)
 for d in items:
     x,y=d['at']; bx,by=x+d['base'][0],y+d['base'][1]
     if d['kind'] not in('dot','squig'): dr.ellipse([bx-7,by-7,bx+7,by+7],fill=(255,0,200)); dr.line([bx,by,bx+60*math.cos(d['ang']),by+60*math.sin(d['ang'])],fill=(255,0,200),width=4); dr.text((x,y-12),d['name'],fill=(0,0,0),font=ft)
-im.save('out/frames/_page/atlas.jpg',quality=88)
+im.save('out/frames/page_atlas.jpg',quality=88)
 # ---------------- stems: straightened out of the painting -----------------
 def strip(name,S,f,ox,oy,pts,half,L=640):
     P=np.array(pts,float)*f+[ox,oy]; seg=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; n=int(seg[-1]); s=np.linspace(0,seg[-1],n); from_=np.stack([np.interp(s,seg,P[:,0]),np.interp(s,seg,P[:,1])],1)

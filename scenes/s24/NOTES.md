@@ -40,7 +40,7 @@ Table: `audio/cues/s24.json`. One cold wind that holds its breath for the flake 
 - `scene.py`: all times are constants at the top. `Way` makes steps with standing feet, `reach()` the arm, the shader `GRADE` lays the snow and the evening over the picture (`lying(t)`, `dusk(t)`).
 - Coordinates are pixels of the scan `research/raw/landscapes/bening_gathering_twigs.jpg`. The open hand is the baptist's from `bening_baptism.jpg` (same folder).
 - Live pictures: `assets/plates/s24`, `assets/cut/s24/red2_rig` (older man), `blue2_rig` (younger man), `pole2.png`. In the `s2_*.png` plates red is the order in which a spot turns white, green the light on the snow, blue how much it covers.
-- Bakes, in order: `cuts1.json` to `cuts3.json` (jobs for `tools/cut.py`, need the cut server), `bake.py` (masks, fill, mend, trees, figs, house, snow), `bake2.py` (men, small, ground, house, snow, flakes; one word per call), `bake3.py` last. bake3 writes over its own inputs (`s2_oak.png`, `blue2_rig/bundle.png`): run it once, after bake2. The two files from before it are kept in `assets/cut/_inputs/s24`.
+- Bakes, in order: `cuts1.json` to `cuts3.json` (jobs for `tools/cut.py`, need the cut server), `bake.py` (masks, fill, mend, trees, figs, house, snow), `bake2.py` (men, small, ground, house, snow, flakes; one word per call), `bake3.py` last. bake3 writes over its own inputs (`s2_oak.png`, `blue2_rig/bundle.png`): run it once, after bake2. The pictures from before it are kept in `assets/cut/_inputs/s24`.
 - `cpu.py`: stills without the graphics card, `python scenes/s24/cpu.py out.jpg 0,3.5,7 [cols] [cell width] [x0,y0,x1,y1]`. It stands on `scenes/s02/cpu.py`.
 
 ## Learned the hard way

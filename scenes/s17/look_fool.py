@@ -35,4 +35,4 @@ if __name__=='__main__':
     L=[('back',B(neck=(-5,0,8)),dict(hide=('hood','earBL','tasBL')+NOBR+U,c=0)),('back',B(neck=(5,0,8,-1,1),armUp=46),dict(hide=('hood','earBL','tasBL','armR')+NOBR,c=0)),('back',B(armUp=0),dict(hide=FRONTHEAD+NOBR+('armR','cape'),c=0)),
        ('sit',F(armL=26,foreL=22,armR=-34,foreR=-14),dict(hide=T,c=1,face='wonder')),('sit',F(armL=(44,70,0),foreL=22,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(36,70,0),foreL=112,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(20,60,0),foreL=138,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z)),('sit',F(armL=(60,70,0),foreL=60,armR=10,foreR=58),dict(hide=T,c=1,face='happy',zo=z))]
     for i,(v,q,kw) in enumerate(L): it.append((A+v+('_line' if i<4 else '_col'),330+(i%4)*640,640+(i//4)*700,q,kw))
-    Image.fromarray(render(it,2560,1400,k)).save(sys.argv[1] if len(sys.argv)>1 else 'out/frames/_s17/fool.png')
+    Image.fromarray(render(it,2560,1400,k)).save(sys.argv[1] if len(sys.argv)>1 else 'out/frames/s17_fool.png')

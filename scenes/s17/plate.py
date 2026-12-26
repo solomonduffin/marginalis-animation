@@ -64,4 +64,4 @@ c,_=cv2.findContours(big,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); c=max(c,key=c
 s4=cv2.resize(sd,(W//3,H//3),interpolation=cv2.INTER_AREA)/K; enc=np.clip(s4/160*127.5+127.5,0,255); Image.fromarray(np.dstack([enc]*3+[np.full_like(enc,255)]).astype(np.uint8)).save(O+'sdf.png')
 # --- detail as a mirrored tile for the long fall towards the dot
 t=cr[20:1044,300:1324]-1; t=np.clip(1+t.mean(-1)*1.0,.5,1.5)*127.5; Image.fromarray(t.astype(np.uint8)).convert('RGBA').save(O+'skin.png')
-v=Image.fromarray(np.where(out[...,3:]>127,out[...,:3],10).astype(np.uint8)); v.resize((1950,1185),Image.LANCZOS).save('out/frames/_s17/plate.jpg'); v.crop((hx-500,hy-480,hx+500,hy+480)).save('out/frames/_s17/plate_hole.jpg')
+v=Image.fromarray(np.where(out[...,3:]>127,out[...,:3],10).astype(np.uint8)); v.resize((1950,1185),Image.LANCZOS).save('out/frames/s17_plate.jpg'); v.crop((hx-500,hy-480,hx+500,hy+480)).save('out/frames/s17_plate_hole.jpg')

@@ -1,22 +1,16 @@
-# s17 The blank page: the director's brief, version 2 (24 December, 12:30). docs/ACTING.md is part of it.
-**Length now 29 s, new about 32 s (you may take up to 1.5 s more if a hold needs it). In story order:** after everything: nobody. Then the bell.
-**His faces in this scene, and no others:** outline: `sad` (long) | `shock` small (the bell) | `happy` | in colour: `cry` that is a smile | `calm`
-**First frame:** NEW: near-black (8,7,12): we are INSIDE the hole.
-**Last frame:** NEW: he and the Marotte left of the tear, both looking at it: small frightened eyes and paws along its edge. Contract with s18 (out/handover/s17_last.png).
+# s17 The blank page: what this scene is for
+The lowest point and the turn. He got the crown and lost everything. The one who always loved him comes, and that gives him his colour back.
 
-| s | what we see |
-|---|---|
-| 0 to 5 | We draw back out of the black, past the last purple flames, past the thick torn edge: and there is the page, the SAME page we saw in s09 when it burst (same framing as film 2:28): the same tear, the broken gold circle round it, the broken painted frame, rags of the border. But the picture is gone: bare skin. The light in the tear is low and slow, like embers. Nobody can take this for another hole. |
-| 5 to 9 | He sits beside it, an outline without colour, his back to us. |
-| 9 to 13 | The crown: he takes it off, looks at it, lets it fall into the tear. (The daisy may come out before that, alone and slowly, 1.5 s; the gold flake goes.) |
-| 13 to 17 | Hold. Nothing. Only the light, a little lower. |
-| 17 to 22 | One bell. The cock's head lifts. Bell. She hops in, in colour, falls flat once, gets up. He opens his arms. No back and forth. |
-| 22 to 28 | The hug, the colour. (The best moment of the film: keep it whole.) |
-| 28 to 32 | Behind them claws and paws come over the torn edge, small faces, lit violet from below: frightened, not frightening. He sees them. Last frame. |
+**Feelings, in order** (his face): `sad` (0 to 16, long and still), `shock` (small, he hears a bell), `happy` (arms open), `cry` that is a smile (the hug), `calm` (he sees the small ones).
 
-**Director, 13:40: longest length 33.25 s.** Clear is not slow (docs/ACTING.md, rule 11).
+**The pictures that carry it**
+1. Out of the SAME hole he fell into, onto the same burst page as in s09.
+2. His bare back at the empty page.
+3. The hand opens and lets the crown go. It never lands.
+4. Two seconds of nothing, then a bell.
+5. The hug, and the colour that soaks into him from her.
+6. The hare lays the daisy at his knee: the monsters were never enemies.
 
-## AFTER THE FIRST VIEWING OF THE WHOLE FILM (director, 15:10). This outranks everything above.
-Three strangers watched all 24 scenes in one go. The heart of the film. The silence with the bare head and the hug: untouched. After the tear reaches his cheek in the hug: +0.75 s before the camera leaves. The view of the whole page: -0.75 s. From behind, the blank Fool looks like a vase until he turns his head: a small change of pose (a hand, the points of the cap) helps. When we come out through the hole, its white middle fades to black in half a second: it has burnt out; so everybody knows it is the same hole.
+**Must not be lost:** Solomon about the first version: "I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different." One tear for the whole film (`kit/tear.py`) is the answer; never draw another one here. Solomon also found the faces too quick, so the holds stay. The hug was liked by the AI viewers and is loved by the director; Solomon has not spoken about it.
 
-**Director, 19:50: ACCEPTED as it is (final of 19:4x).**
+longest length 33.25 s (limit of round 1; the next brief may change it)

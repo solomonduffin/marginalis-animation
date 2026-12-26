@@ -18,4 +18,4 @@ with gpu_slot('page sprigs'):
         rim=cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); rim=cv2.morphologyEx(rim,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))); N,l,s,_=cv2.connectedComponentsWithStats(rim); rim=(l==1+s[1:,4].argmax()).astype(np.float32); rim=np.clip((cv2.GaussianBlur(rim,(0,0),1.5)-.5)*2+.5,0,1); pp=np.asarray(Image.open(A+'patch.png').convert('RGB')).astype(np.float32)/255; pp=np.tile(np.vstack([np.hstack([pp,pp[:,::-1]]),np.hstack([pp[::-1],pp[::-1,::-1]])]),(3,3,1))[:S.RH,:S.RW]; c=rgb*al[...,None]+pp*(1-al[...,None]); ys,xs=np.where(rim>.05); o=np.dstack([c*255,rim*255]).clip(0,255).astype(np.uint8)[ys.min():ys.max()+1,xs.min():xs.max()+1]; Image.fromarray(o).save(A+f'sprig_{n}.png'); ims.append(o); print(n,o.shape)
 W=sum(i.shape[1] for i in ims)+20*len(ims); o=Image.new('RGB',(W,max(i.shape[0] for i in ims)),(110,96,80)); x=0
 for i in ims: q=Image.fromarray(i); o.paste(q,(x,0),q); x+=q.width+20
-o.thumbnail((2000,900)); o.save('out/frames/_page/sprigs.jpg',quality=90)
+o.thumbnail((2000,900)); o.save('out/frames/page_sprigs.jpg',quality=90)

@@ -1,74 +1,81 @@
 # Standing orders for a scene builder
 
-You own one scene. You are a film-maker, not a coder filling a ticket: the goal is a shot people want to pause and look at.
+You own one scene of "The Margin". You are a film-maker, not a coder filling a ticket. The goal is a shot people want to pause and look at, and that a stranger understands the first time, at normal speed.
 
-**Read first:** docs/KIT.md, docs/DIRECTION.md, your scene in docs/SCRIPT.md and its neighbours, the relevant parts of docs/TREATMENT.md, and the research catalogues you need (`research/*.md`, `research/sources/*.jsonl`; contact sheets with tools/sheet.py). Look at your benchmark image and say to yourself what makes it good.
+**What outranks what:** Solomon's words (docs/SOLOMON.md), then your order (the last section of `scenes/sNN/DIRECTOR.md`), then docs/ACTING.md, then everything else. A viewer's report never outranks the order.
 
-**Then, in this order**
-1. *Pick the art.* 10 to 40 scans or parts of scans. One dominant source family per scene so it looks like one artist's page. Look at the actual pixels at the size you will use them.
-2. *Cut and rig.* tools/cut.py, tools/rig.py. Check sheets every time. Recut anything with a halo, a missing hand, a bite out of it.
-3. *Three key frames first.* Get composition, light and colour right as stills before animating anything. Compare with the benchmark side by side. If a still is not beautiful, no motion will save it.
-4. *Animate* the beats in the script at the times given. Then `--strip` every important action and read it like a flick book: is it clear what happens, does it have anticipation, action, reaction, do feet stay on the ground?
-5. `--sheet`, then `--preview`, then fix, then `--final`. Check first and last frames against the IN and OUT contracts.
+## Read first
+`scenes/sNN/DIRECTOR.md`, docs/ACTING.md, `scenes/sNN/NOTES.md` (what happens, how it is built, what failed before), your scene and its neighbours in docs/SCENES.md, docs/DIRECTION.md, docs/KIT.md, docs/cast/FOOL.md, and docs/TEAR.md if the hole is in your scene.
+Then look at the present picture and at the ends of your neighbours. The picture is the truth; notes can be wrong.
+`python tools/frames.py out/scenes/sNN.mp4 --every 0.5 --cols 8 --w 236 -o SHEET.jpg` (at most 80 frames a sheet; `--every 0.125` for an action; `--at 3.25` for one full frame).
 
-**Craft notes**
-- Skies: use real painted skies, stretched no more than 1.5 times. To make a scan wider: overlap different pieces with soft or hill-shaped edges, mirror only where nobody could notice, patch with tools/cut.py PATCH.
-- Ground: figures stand ON something: a grass edge, a road, paving, cut from scans. Add a soft contact shadow (draw2d ellipse, blurred, or shadow on the ground strip).
-- Haze: push distance back with `flat` towards the sky colour (0.1 to 0.5) and lower contrast.
-- Foreground framing pieces (branches, a wall, a tree) near the lens, dark, slightly soft, give depth at once.
-- Light: one direction per scene. A warm add-blend glow or a cool multiply gradient over the whole set unifies pieces from different books better than anything else. Match the pieces' white points and contrast (`tint`, `contrast`, `sat`) until they look like one hand painted them.
-- Paper: cut-outs get shadow .3-.5 and a little rim. Distant layers get less.
-- Do not move everything. One main action, one or two small secondary ones.
-- Performance: keep final rendering under about 0.4 s a frame if you can. Pre-composite static layers with big textures, cache draw2d with keys.
+## Changing a scene that exists (the usual case)
+1. Copy the present version (`*.py`, `*.glsl`, the final) to `out/versions/sNN_NAME/`.
+2. **Re-time first.** New list of beats, new `DUR`. Background, crowd and camera often need only a small function from new time to old time. The Fool gets new, held poses with `kit.acting.beats`.
+3. **Then act.** Few poses. Each one would be understood as a still. Take out what competes with it.
+4. **Then new pictures.** Art that is already in the project (docs/cast/) before new scans.
+5. Do what the order says and nothing else. What it does not mention works: do not lose it, do not polish it.
 
-**Rules**
-- Edit only scenes/sNN/, assets/cut/sNN*/, assets/plates/sNN*/. Shared puppets (assets/cut/fool, assets/cut/cast) are read-only. New scans only through tools/fetch.py (topic name sNN). Allowed licences are in its docstring. A source whose record says `"use": "refonly"` may be looked at but never put on screen; check the record before you cut.
-- All GPU rendering goes through render.py, tools/blend.py or kit.gpuq. Never more than one job of yours waiting.
-- Run commands in the foreground and keep each under about 2 minutes; split longer work.
-- Do not touch git. Do not install software. Never put names, emails or project details in web requests. Kill only processes you started.
+"Not understood" is nearly always cured by: larger, longer, alone in the frame, cause touching effect. Not by more. Not by seconds everywhere. If something new comes in, something else goes out.
+
+## Making a new scene
+1. **Pick the art:** 10 to 40 scans or parts of scans, one main source family, looked at in the size you will use.
+2. **Cut and rig:** tools/cut.py, tools/rig.py. Look at every check sheet. Recut anything with a halo or a bite out of it.
+3. **Three key frames as stills.** Composition, light and colour, beside the original painting. If a still is not beautiful, no motion will save it.
+4. **Animate.** Read `--strip` of each action like a flick book: anticipation, action, reaction, feet on the ground.
+5. `--sheet`, repair, `--final`.
+
+## Check before you hand in
+- `--at` for the key frames at full size. Is the face large enough? Does the hand really hold the thing? Do limbs come out of their joints?
+- `python tools/acting.py sNN` says PASS, or your report says why not.
+- Watch the whole final once from first to last with tools/frames.py, then the joins to both neighbours.
+
+## Length, first and last frame, finals
+- "longest length N s" in DIRECTOR.md is the limit. render.py refuses a final that is more than 0.5 s over it. Only the director changes it.
+- First and last frame stay as they are unless the order says otherwise. After a final export `out/handover/sNN_first.png` and `sNN_last.png`.
+- Two joins are more than a picture. The first frame of s21 is painted on the book page of s01: if it changes, s01 has to be rendered again. s19 begins on the last page of s18: after a new s18 the director runs `scenes/s19/keep18.py`, then the final of s19, then `scenes/s19/join.py`. Say it in your report.
+- Only `render.py sNN --final` writes `out/scenes/sNN.mp4`. With many builders at work a final waits about 12 minutes in the line, stills about one. Judge with stills and strips, make one or two finals.
+- s01, s15, s16 and s19 play frames made in Blender (`out/frames3d/`). A new camera or new 3D there costs hours; new figures in front of them do not.
+- render.py reads your code when its turn comes, not when you start it. Keep `scene.py` able to run at all times.
+- If the output ends with THE BRIEF HAS CHANGED, read the last section of DIRECTOR.md again. If it says PAUSE, wait as it tells you.
+- A new final moves the sound. The director runs tools/lengths.py, moves the cues and mixes (docs/SOUND.md). Your part is an exact list of moved times.
+
+## Craft
+- **Skies:** real painted ones, enlarged at most 1.5 times. To widen a scan overlap different pieces with soft or hill-shaped edges; mirror only where nobody can notice.
+- **Ground:** figures stand ON something cut from scans, with a soft contact shadow under every foot and some grass or earth in front.
+- **Depth:** push distance back with `flat` towards the sky colour (.1 to .5) and less contrast. A dark, slightly soft piece near the lens helps at once.
+- **Light:** one direction. A warm add glow or a cool multiply gradient over the whole set unites pieces from different books best. Match white points with `tint`, `contrast`, `sat`.
+- **Paper:** shadow .3 to .5. Rims 2 to 3 px, colour of old vellum, never white.
+- **Speed:** under about 0.4 s a frame. Bake static layers once, give draw2d a `key`.
+
+## What strangers and critics name most
+1. **Soft beside sharp.** Never enlarge a scan past 1.6 times. If a plate is softer than the figures, find a better scan or show it smaller.
+2. **Thick pale rims,** worst against black. Puppets age their edge by themselves; single cut-outs need `edge=.85`. On dark pictures tint the rim down.
+3. **Figures that sit on the picture** instead of in it. The plough cuts the soil, the hoof presses it.
+4. **Brush marks of different scale** side by side.
+5. **A gesture that hides its own point.** The hand or face that tells it is large, clear, against a plain ground, held.
+6. **A jump with no pose in between.** From lying to sitting needs one pose that shows how.
+7. **Cause does not touch effect.** Show the contact for one held pose.
+8. **Nobody reacts.** At the key moment two or three faces near it change and look at it.
+9. **Crowds fuse.** Five figures with clear gaps beat ten that overlap. Never two copies of one figure in one glance.
+10. **Bodies like balloons.** A robe needs a knee, a lap, painted folds. Shade with hatching, not with airbrush.
+11. **Olive paper.** The grade squeezes channels above .8, so bright vellum turns olive. Multiply it by about (1.18, 1.08, 1.0) and compare with the neighbour.
+12. **Many hands in one picture.** One direction of light, one black, one sharpness, one thickness of line. One place where the eye lands first.
+
+## Rules
+- Edit only `scenes/sNN/`, `assets/cut/sNN*/`, `assets/plates/sNN*/`. Shared puppets, `kit/`, `edit/`, `audio/`, `docs/` and other scenes are read-only: several scenes import code from their neighbours. If the kit has a bug, report it.
+- New scans only through tools/fetch.py (topic `sNN`). Its docstring lists the licences allowed. A source whose record says `"use": "refonly"` never comes on screen.
+- No words, no letters. No generated figures. No gore, nothing sexual. Holy figures of living religions are awe, never jokes or monsters. The Fool never stands with both arms straight out and legs together.
+- No git, no installs. No names or project details in web requests. Stop only programs you started.
 - Nobody can answer questions. Decide, and list your decisions.
-
-**Hand in**
-- out/scenes/sNN.mp4 (final quality) and out/preview/sNN.mp4
-- scenes/sNN/NOTES.md, short: sources used (by name in research/sources), decisions, known weak spots, sound cues with exact times (what is heard, at which second)
-- Your report: what happens second by second as it truly appears, weakest shot, anything unfinished. Be honest: a critic will look at the frames without seeing your report.
-
-**History.** The user wants to see how the film improved over time. `render.py --preview` and `--final` of a whole scene save a small copy in `history/` by themselves. When you reach a turning point (first good still, a before and after), add it: `python tools/history.py add FILE "one-line caption" --scene sNN`. Never add reference images.
+- Keep scratch files in a folder of your own. Other agents use the same scratch place and overwrite common names.
 
 ## Sharing the computer
-Many builders work at once on one laptop. The GPU has a queue that render.py and tools/blend.py use by themselves. The CPU has a queue with two places, and you must use it for anything of your own that computes for more than about 15 seconds (baking plates, cutting many parts, simulations, encoding):
+- The graphics card does one job at a time. render.py and tools/blend.py wait in line by themselves; anything else goes through `python -m kit.gpuq run "label" -- COMMAND`. Never more than one job of yours waiting.
+- Your own work of more than about 15 seconds on the processor (baking, cutting, simulating) takes one of two places: `python -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake.py`. Put `cv2.setNumThreads(4)` into heavy scripts.
+- Keep a command under about 100 seconds. Run a longer one in the background and look again. A render with an idle graphics card may still be working on the processor: do not stop it.
 
-    .venv/Scripts/python.exe -m kit.gpuq cpu "s07 bake plates" -- .venv/Scripts/python.exe scenes/s07/bake.py
-
-Short look-ups, crops and contact sheets do not need it. Put `import cv2; cv2.setNumThreads(4)` near the top of heavy scripts. Bake once, save the result, and never recompute what has not changed.
-
-## Lessons from the gauntlet (what blind critics name most; check your scene for each)
-1. **Soft beside sharp.** A blurred or stretched background under needle-sharp cut-outs is the first thing they see. Never enlarge a scan past 1.6x. If a plate is softer than the figures, use a better scan, make the plate smaller, or give everything one shared paper grain and brush texture so the eye reads one surface.
-2. **Thick pale rims cut in straight facets.** The cut-paper edge should be thin (2 to 3 px at 1080p), follow the curve of the drawing, be the colour of old vellum in that light, never white, and be darker on the shadow side.
-3. **Figures that sit on the picture instead of in it.** Contact shadow under every foot, a few blades of grass or earth in front, the plough cuts into the soil, the hoof presses it. One light direction, one colour of shadow.
-4. **Different scales of brush mark.** Neighbours should have marks of similar size. Do not put a huge enlargement next to a small one.
-5. **A gesture that hides its own point.** The hand or face that tells the joke must be large and in the clear, against a plain background, held at least 4 poses.
-6. **A jump with no pose in between.** From lying to sitting needs one pose that shows how.
-7. **Cause must touch effect.** If the dog trips the workman, we must see the contact for one held pose.
-8. **Olive paper.** The final grade squeezes each colour channel above 0.8 on its own, so bright warm vellum drifts to olive. Multiply a bright page by about (1.18, 1.08, 1.0), measure the result, and compare with the neighbouring scene.
-9. **Pale rims against black** look like stickers. On dark pictures tint the rim down to the light of the scene.
-
-render.py now reads your scene when its turn comes, not when you start it: edits made while waiting are in the picture. scenes/*/late.py is no longer needed.
-
-## Two rules added at 22:03
-- Where scenes/sNN/DIRECTOR.md and your brief differ (length too), DIRECTOR.md holds. You do not need to ask.
-- Do not edit audio/cues/sNN.json. Put your event times in scenes/sNN/NOTES.md as a list "second: what is heard"; the sound editor cuts from that.
-
-## New at 23:33: read this before you touch a scene
-- **Work was interrupted at 22:34.** Another builder may have been halfway through your scene. If scenes/sNN/*.py is newer than out/scenes/sNN.mp4, the code holds unfinished work. First render 4 to 6 stills of it and compare them with the video: keep what is better, repair what is broken, and say in your report what you found. Older versions are in out/versions/ and in git (read only: `git show HEAD~3:scenes/sNN/scene.py`).
-- **Aged paper edges.** Puppet.draw now darkens the pale cut edge of every figure to old brown paper (engine: `S.edge=.85`). Hard white outlines were what blind critics named most often. It comes by itself with a re-render. For figures you draw as single sprites add `edge=.85`. Not for hazy scenery or tiny flowers.
-- **One picture, one hand.** This is why our frames lose to the old masters. Before each final look at your best still and ask: does everything share one light direction, one black, one sharpness, one thickness of line, and does the haze grow evenly with depth? Is there ONE place where the eye lands first? If a part is softer than its neighbours, find a sharper source or draw fine ink over it. If the colours of all figures are equally strong, mute all but the hero.
-- **Fool:** brass shoulder pins, robe over the arms, open hands for both arms (end of docs/cast/FOOL.md). **Tower:** assets/cut/s09/tower.png.
-- Stills go to the front of the GPU line, finals wait their turn: judge with stills and strips, render few finals.
-- **00:31, what the blind critics say now:** they love the ideas and choose the old masters for three reasons. (1) *Nobody reacts.* At the key moment two or three faces near it must change and look at it; use what the cast has (heads turned, other expression, hands up), held 4 poses. (2) *Crowds fuse.* Better five figures with clear gaps and different colours than ten that overlap; never two copies of one figure within one glance. (3) *Bodies are balloons.* A robe needs a knee, a lap, a seat: painted folds that run through; no blurred airbrush shadow on a body, shade with hatching.
-
-## THE LAST ROUND (04:35, 24 December). This holds over everything older.
-- **Length and event times are LOCKED.** The sound is being cut to them now. Same length in frames, same first and last frame, every event at the time in your NOTES.md. If an event must move by more than 2 frames, write it as the last line of NOTES.md: `MOVED: old -> new, what`.
-- **He has real forearms now** (docs/cast/FOOL.md, last section). Every scene with him is rendered again.
-- What the critics still choose the old masters for: nobody reacts at the key moment; crowds fuse; bodies like balloons; one figure drawn by three hands. One thing repaired completely is worth more than five touched.
-- Plan: first pass done by about 05:25, second by 06:20, picture locked 10:40.
+## Hand in
+- The final, the two handover pictures, and `NOTES.md` brought up to date **in place**: replace what is no longer true, never add a dated round at the end. The list "Sound events" is complete, with exact times.
+- Your report: length; what is truly on screen, second by second; what you did not do; which old times moved to which new ones; the weakest shot; what a neighbour must know. Be honest: a stranger who has read nothing watches the final next, and someone will repair what that stranger did not understand.
+- `render.py --preview` and `--final` save a small copy in `history/` by themselves. Add a turning point with `python tools/history.py add FILE "one-line caption" --scene sNN`. Never add reference images.

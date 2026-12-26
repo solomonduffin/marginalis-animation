@@ -23,4 +23,4 @@ for i in range(420):
     [cv2.line(out,tuple(int(v) for v in pts[j]),tuple(int(v) for v in pts[j+1]),(*[float(v) for v in c],255.),max(1,int(8-j)),cv2.LINE_AA) for j in range(7)]
 out[...,3]*=np.clip((xx-10-22*rg.random((H,1)))/8,0,1)
 save(out,'hell_back3.png')
-B=Image.new('RGB',(1700,1340),(110,80,170)); a=Image.open(O+'hell_back2.png'); B.paste(a,(0,100),a); a=Image.open(O+'hell_back3.png'); B.paste(a,(400,0),a); t=Image.open(O+'luc_blow.png').crop((900,1600,1290,2000)); B.paste(t,(1310,0),t); B.save('out/frames/s25/bake_r2.jpg',quality=88)
+B=Image.new('RGB',(1700,1340),(110,80,170)); a=Image.open(O+'hell_back2.png'); B.paste(a,(0,100),a); a=Image.open(O+'hell_back3.png'); B.paste(a,(400,0),a); t=Image.open(O+'luc_blow.png').crop((900,1600,1290,2000)); B.paste(t,(1310,0),t); B.save('out/frames/s25_bake_r2.jpg',quality=88)

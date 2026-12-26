@@ -2,7 +2,7 @@
 import os,sys,json,urllib.request,numpy as np,cv2
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R); cv2.setNumThreads(4)
-F='out/frames/s21/'; C='assets/cut/s21/'; L='assets/plates/s21/'; PH,PW=1490,2840
+F='assets/cut/_inputs/s21/'; C='assets/cut/s21/'; L='assets/plates/s21/'; PH,PW=1490,2840
 for d in(F,C,L): os.makedirs(d,exist_ok=True)
 def P(): return np.asarray(Image.open(F+'P.png').convert('RGB')).astype(np.float32)
 def call(op,j): return json.loads(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/'+op,json.dumps(j).encode()),timeout=90).read())

@@ -1,6 +1,6 @@
 # The drolleries: refugees of the margin
 
-Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.py t_drolleries --at 0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5` and `--preview` (9 to 15 s is a small parade using the moves). Rebuild: `tools/drolleries/` (masks.py, then w102.py, snail.py snail, snail.py snail_knight, hellmouth.py, extras.py; cut server running).
+Look at them: `docs/cast/drolleries.jpg` (labelled sheet), `python render.py t_drolleries --at 0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5` and `--preview` (9 to 15 s is a small parade using the moves). Rebuild: `tools/drolleries/` (masks.py, then w102.py, snail.py snail, snail.py snail_knight, hellmouth.py, extras.py; cut server running).
 
     S.snail = Puppet(S,'assets/cut/cast/snail')
     import sys; sys.path.insert(0,'scenes/t_drolleries'); import moves as dm      # helpers, all take p=step(t)
@@ -12,7 +12,7 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
 **Height** in the draw call is the figure's own height without ears or horns that stick out. "Max" is the height at which the scan is still sharp.
 
 **What is original and what is not.** Repainted by us: both snails (redrawn over the enlarged scan), all `front` rabbit faces, all faces except `calm`. Assembled from two or more pages: pig, rabbit_horn, rabbit_spear, snail_knight, the hellmouth's legs. The rest are the real drawings, cut out.
-**Credits owed.** Ormesby Psalter: CC BY-NC (non-commercial only). Walters W.102 and W.90: CC BY-SA. Getty: CC0.
+**Credits owed.** Ormesby Psalter: CC BY-NC (non-commercial only). Walters W.102 and W.90: CC0 by the museum's manuscripts site (an older data page said CC BY-SA 3.0; both are noted in docs/CREDITS.md). Getty: CC0.
 
 ## Moves (`scenes/t_drolleries/moves.py`)
 | helper | for | note |
@@ -31,8 +31,8 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
 | name | what it is | source | faces | parts (useful range) | height, max | grade |
 |---|---|---|---|---|---|---|
 | **snail** | THE snail. Patient, unhurried, slightly concerned | Ormesby Psalter, Bodleian MS Douce 366 f. 38r, about 1310 (CC BY-NC). 150 px in the scan, so every stroke and dot was drawn again in ink over the enlarged original | left | foot (root), neck (-14..14, may slide dx -40..70), head (-16..16), shell (-6..6, dy), eyeL eyeR (-25..25), feelL feelR (+-20), mouth | 60 to 1900; the shell alone is 1560 px wide and holds up filling the frame | A |
-| **snail_knight** | A blue-shelled snail ridden by a knight with kettle hat, lion shield and an unreasonable spear | same snail repainted after the blue snail of Walters W.90 f. 134r; the knight is the real man from that page (CC BY-SA) | left | as snail, plus rider (-10..10), lance (-12..8), shield (+-10), riderhead (+-10), riderlegL riderlegR (+-8). Snail's own faces and the rider's follow the same `face=`; split them with swap={'ridereye':'shock'} | 150 to 650 | A |
-| **rabbit** | Brown rabbit, upright. The one that looks at us | Walters W.102 f. 81r, about 1300 (CC BY-SA) | right | head (-12..12), earL earR (+-25), armR (-15..12), legL legR, tail. Extra faces that TURN THE HEAD to the camera: `front`, `front_blink`, `front_shock`, `front_happy`, `front_angry` (drawn new, in the page's ink) | 120 to 950 | A |
+| **snail_knight** | A blue-shelled snail ridden by a knight with kettle hat, lion shield and an unreasonable spear | same snail repainted after the blue snail of Walters W.90 f. 134r; the knight is the real man from that page (CC0) | left | as snail, plus rider (-10..10), lance (-12..8), shield (+-10), riderhead (+-10), riderlegL riderlegR (+-8). Snail's own faces and the rider's follow the same `face=`; split them with swap={'ridereye':'shock'} | 150 to 650 | A |
+| **rabbit** | Brown rabbit, upright. The one that looks at us | Walters W.102 f. 81r, about 1300 (CC0) | right | head (-12..12), earL earR (+-25), armR (-15..12), legL legR, tail. Extra faces that TURN THE HEAD to the camera: `front`, `front_blink`, `front_shock`, `front_happy`, `front_angry` (drawn new, in the page's ink) | 120 to 950 | A |
 | **rabbit_horn** | Red-gold hare blowing a horn | same hare, retinted; horn from f. 74r | right | as rabbit, plus horn (+-10). The horn vanishes in the `front` faces | 120 to 950 | A |
 | **rabbit_spear** | Grey hare with a boar spear | same hare, retinted; spear built from f. 73v staff and f. 82v arrowhead | right | as rabbit, plus spear (+-30) | 120 to 950 | B |
 | **hellmouth** | The mouth of hell on four chicken legs, with three resigned passengers | Barlaam und Josaphat, workshop of Diebold Lauber, 1469, Getty Ms. Ludwig XV 9 (CC0); legs from the W.102 cock | left | head = upper jaw (-32 shut .. +8 wide), flames (+-5), demon woman manR (move with dy -25..25), legL legR legL2 legR2 (+-20) | 200 to 1400 | A |
@@ -63,7 +63,7 @@ Look at them: `out/frames/cast_drolleries.jpg` (labelled sheet), `python render.
     S.centaur.draw(x, ground, 380, t=t, pose=dm.gallop(p), shadow=.38, seed=9)               # same for boar
     S.snailman.draw(x, ground, 300, t=t, pose=dict(armL=10*s, armR=-10*s, head=3*s), shadow=.38, seed=10)   # s = math.sin(p*7)
 
-## The shell that fills the frame (end of s10, start of s11)
+## The shell that fills the frame (end of s10, start and end of s25, start of s11)
 `assets/cut/cast/snail_shell.png` is the same shell redrawn at twice the size (3123 x 2693 px, no snail), so the spiral stays pen-sharp when it fills the screen.
 
     dm.shell_fill(S, w=3600, rot=0)          # big shell, centre of the spiral exactly at (0,0); 3600 covers the whole frame

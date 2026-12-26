@@ -53,7 +53,7 @@ def ground():
     for i in range(150): x=R.uniform(0,Wd); tuft(x,float(np.interp(x,np.arange(Wd),top[0]))+3,R.uniform(7,17))          # grass on the skyline
     a=cv.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32); al=a[...,3:]/255; col=np.clip(col,0,255)*(1-al)+a[...,:3]*al          # toarray gives straight colour
     m=np.clip((yy-top)/2.+.5,0,1); e=np.clip(1-np.abs(yy-top-5)/6,0,1)[...,None]*.8; col=col*(1-e)+np.array([40,30,18])*e; m=np.maximum(m,np.where(body>0,0,al[...,0])); f=np.clip((d-.72)/.28,0,1)[...,None]; col*=1-.24*f
-    save(P+'ground.png',np.dstack([np.clip(col,0,255),m*255]).astype(np.float32)); Image.fromarray(np.clip(col,0,255).astype(np.uint8)[:,1800:3720]).save('out/frames/s05d/newground.png'); print('ground',n)
+    save(P+'ground.png',np.dstack([np.clip(col,0,255),m*255]).astype(np.float32)); Image.fromarray(np.clip(col,0,255).astype(np.uint8)[:,1800:3720]).save('out/frames/s05d_newground.png'); print('ground',n)
 def firm(a,off=0,shade=True):
     """ink over its own lines, one side in the shade"""
     h,w=a.shape[:2]; c=a[...,:3]; m=a[...,3]/255; pre=c*m[...,None]+np.array([120,88,56])*(1-m[...,None]); raw=pre; pre=cv2.bilateralFilter(cv2.bilateralFilter(pre.astype(np.float32),7,26,3),7,22,3); u=lambda s:cv2.GaussianBlur(pre,(0,0),s); o=pre+(pre-u(1.8))*1.0+(pre-u(9))*.40+(raw-pre)*.30; L=cv2.GaussianBlur(pre.mean(-1),(0,0),1.); dg=cv2.GaussianBlur(L,(0,0),1.)-cv2.GaussianBlur(L,(0,0),4.2); ink=np.clip((-dg-4.2)/7.5,0,1); k0=(ink>.12).astype(np.uint8); n_,l_,st_,_=cv2.connectedComponentsWithStats(k0); ink*=np.where(st_[l_,4]>46,1.,0.)*.72

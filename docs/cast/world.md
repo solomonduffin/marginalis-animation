@@ -1,6 +1,6 @@
 # The world family: beings from outside Europe (s12, s17, s18)
 
-Look at them: `out/frames/cast_world.jpg` (labelled sheet). `python render.py t_world --at 0.5,1.5,...,10.5` shows two puppets a page as rest, two acts and the lowered pose; 14 to 21 s is a small parade that stops and kneels; 21 to 26 s opens the screenfold.
+Look at them: `docs/cast/world.jpg` (labelled sheet). `python render.py t_world --at 0.5,1.5,...,10.5` shows two puppets a page as rest, two acts and the lowered pose; 14 to 21 s is a small parade that stops and kneels; 21 to 26 s opens the screenfold.
 Rebuild one: `.venv/Scripts/python.exe scenes/t_world/build.py oni` (needs the cut server). All coordinates in `build.py` are pixels of the source scan.
 Each keeps its own art and its own page rim. Do not recolour one to match another.
 

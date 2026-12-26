@@ -1940,3 +1940,6 @@
 {"at": "16:36:22", "label": "s07_check final", "wait": 0.0, "run": 22.7, "setup": 12.8}
 {"at": "16:37:05", "label": "s08_check final", "wait": 0.0, "run": 36.7, "setup": 7.8}
 {"at": "16:39:02", "label": "s09_check final", "wait": 0.0, "run": 104.9, "setup": 11.8}
+{"at": "16:40:45", "label": "s10_check final", "wait": 0.0, "run": 96.2, "setup": 10.4}
+{"at": "16:44:26", "label": "s25_check final", "wait": 0.0, "run": 214.0, "setup": 3.3}
+{"at": "16:44:53", "label": "s11_check final", "wait": 0.0, "run": 23.7, "setup": 8.4}
