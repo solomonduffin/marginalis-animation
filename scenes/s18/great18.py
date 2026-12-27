@@ -7,13 +7,14 @@ from kit.motion import clamp,smooth
 import numpy as np
 import kit.page as KP
 from timing import *
+import jokes18 as JK
 sys.path.insert(0,'scenes/s12'); sys.path.insert(0,'scenes/s13')
 A='assets/cut/s18/'; VIO=(.62,.44,1.05)
 def setup(S):
     from form import Form
     from angels import Angels
     import importlib.util; sp=importlib.util.spec_from_file_location('dm18g','scenes/t_drolleries/moves.py'); S.dm=importlib.util.module_from_spec(sp); sp.loader.exec_module(S.dm)
-    S.form=Form(S); S.an=Angels(S); S.hellp=np.load('assets/cut/s10/hell_paths.npy',allow_pickle=True).item(); [S.tex('assets/cut/s10/hell_'+n+'.png') for n in('up','low','devil_body','devil_leg')]; S.tex(A+'hide.png'); [S.tex(A+n+'.png') for n in('giant_hand0','giant_hand1','giant_hand2','geometer')]; [S.tex(CL+f'cloud{i}.png') for i in range(3)]; S.comp18=Puppet(S,'assets/cut/fool/compass')
+    S.form=Form(S); S.an=Angels(S); S.hellp=np.load('assets/cut/s10/hell_paths.npy',allow_pickle=True).item(); [S.tex('assets/cut/s10/hell_'+n+'.png') for n in('up','low','devil_body','devil_leg')]; S.tex(A+'hide.png'); S.tex(A+'geometer.png'); [S.tex(A+f'reader/{n}.png') for n in[f'hand{i:02d}' for i in range(15)]+[f'leaf{i:02d}' for i in range(29)]]; [S.tex(CL+f'cloud{i}.png') for i in range(3)]; S.comp18=Puppet(S,'assets/cut/fool/compass')
 def row(p,R):
     """the last row that has begun: R=[(time, values...)]; None before the first"""
     q=[r for r in R if p>=r[0]-1e-6]; return q[-1][1:] if q else None
@@ -91,23 +92,49 @@ def form(S,p,ins):
         def heads(): F.heads(x,y,k,lambda r:1.,fx)
         moved(S,heads,x,y-150*q_,-15*n,-34*q_*n,58*q_*n) if n else heads(); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
     flat(S,g,**(SH if d<0 else {}))
-# ---------------------------------------------------------------- the giant's hand (scene 14): x, y of its middle, width, turn, picture, deep
-CL_=CLOSE1; A_=TIP+.625
-#   it comes from the right over the hole, as in scene 14, and stops before him; he lays his hand on its finger tip (TIP); it draws back, open as it is, and goes home, the fingers last
-HA=[(CL_+.125*i,x,122,760,0,0,-1) for i,x in enumerate((1000,640,360,160,30,-50,-75))]+[(A_,-52,120,740,0,0,-1),(A_+.125,-8,116,640,-2,0,-1),(A_+.25,22,108,500,-4,0,-1),(A_+.375,26,100,360,-6,0,.25),(A_+.5,20,94,230,-8,0,.5),(A_+.625,10,88,120,-8,0,.8),(HANDG,0,0,0,0,0,2.)]
-CUFF=[[(2,-.03,-.17,.30,88),(1,-.02,.05,.30,96),(0,.05,-.06,.26,84)],[(2,-.03,-.13,.30,88),(1,-.02,.08,.30,96),(0,.05,-.02,.26,84)],[(2,-.02,-.10,.44,88),(1,-.01,.17,.44,96),(0,.08,.04,.36,84)]]          # the cloud it comes out of, like the hand of God in old books. Parts of the width, from the middle of the wrist side
-def hand(S,p,ins):
-    v=row(p,HA)
-    if not v or v[5]>=2 or (v[5]>=0)!=ins: return
-    x,y,w,r,n,d=v; fx=deep(d) if d>=0 else SH
-    S.sprite(A+f'giant_hand{n}.png',x,y,w=w,rot=r,**fx); a=math.radians(r); X,Y=x+.5*w*math.cos(a),y+.5*w*math.sin(a); f=fx.get('tint'); bank(S,[(i,-dx*w*math.cos(a)-dy*w*math.sin(a),-dx*w*math.sin(a)+dy*w*math.cos(a),q*w,g+r) for i,dx,dy,q,g in CUFF[n]],X,Y,1.,**(dict(tint=tuple(u*v for u,v in zip(f,(1.1,1.02,.92))),bright=fx['bright']) if f else {}))
+# ---------------------------------------------------------------- the Reader (scene 33) in the place of the giant: the hand it has learned, right from the first, five fingers, palm up. There it copied his fist; here he lays his palm on it, and it keeps the print; it comes apart into leaves, the front one shows his open hand and tips once; the row runs home. It is no puppet: 24 pictures a second, no jitter
+RD='assets/cut/s18/reader/'; WH=820.; XH=-392.; YH=112.          # width and middle of the picture of the hand (bake_reader.py): its fingers lie under his palm
+PRINT="""
+.......##......
+....##.##......
+....##.##.##...
+....##.##.##...
+....##.##.##...
+.##.##.##.##...
+.##.##.##.##...
+.##.##.##.##...
+.##.##.##.##.##
+.##.##.##.##.##
+.##########..##
+.##########.###
+.#############.
+.#############.
+.############..
+..##########...
+...########....
+...#######.....
+...#######.....
+...#######.....""".split()          # the picture of holes of scenes/s33/atlas.py
+CELLS=np.array([((9.5-j)/10.,(i-7.)/7.5) for j,r in enumerate(PRINT) for i,c in enumerate(r) if c=='#'])
+def reader(S,t):
+    if not CLOSE1<=t<HANDG+.2: return
+    f=round((t-LEAF)*24)
+    if t<LEAF+.625:
+        u=clamp((t-CLOSE1+.10)/.46); u=1-(1-u)**3; k=lerp(.42,1.,u); x,y=lerp(60.,XH,u),lerp(96.,YH,u); dip=5*smooth(clamp((t-TIP+.03)/.09))*(1-smooth(clamp((t-LIFTP)/.2)))
+        S.sprite(RD+f'hand{min(14,max(0,f)):02d}.png',x,y+dip,w=WH*k,shadow=.42,shadow_off=(14,30),shadow_blur=20)
+        # rows of small lights run over his palm while it lies there; when he takes it away they stay: his open hand
+        a=np.array([[.128,-.022],[.014,.042]])*WH; P=np.array([x+.062*WH,y+dip+.022*WH])+CELLS@a; lie=clamp((t-TIP)/.45)
+        if TIP<=t<LEAF+.21: g=np.exp(-((CELLS[:,0]-1.15+2.5*lie)/.24)**2)*.9 if t<LIFTP else np.clip((t-LIFTP)*6-(1-CELLS[:,0])*.35,0,1)*(1-clamp((t-LEAF-.06)/.15)); q=np.stack([np.full(len(P),1.7),np.full(len(P),1.18),np.full(len(P),.46),g],1); S.points(P,np.tile([8.6,6.6],(len(P),1)),q,blend='add')
+def readerleaves(S,t):
+    f=round((t-LEAF)*24)
+    if 0<=f<=28: S.sprite(RD+f'leaf{f:02d}.png',-330.,20.,w=1920/1.35,shadow=.40,shadow_off=(14,26),shadow_blur=18)
 # ---------------------------------------------------------------- the white Geometer with the Compass, last
 G_=GEO; IMGW,IMGH=Image.open(A+'geometer.png').size; EYE=(830.,478.)          # the middle of its one eye in the picture
 GE=[(G_,-10,-760,900,-1),(G_+.125,-10,-480,900,-1),(G_+.25,-10,-270,900,-1),(G_+.375,-10,-130,900,-1),(G_+.5,-10,-90,900,-1)]+[(SHUTEYE+.25+.125*i,*v) for i,v in enumerate([(-6,-54,740,-1),(0,0,540,-1),(0,44,340,.25),(0,74,180,.6)])]+[(GEOG,0,0,0,2.)]
 def eye(S,x,y,w,p,fx):
     """its one eye: it looks at him (left and down), then the lid comes down"""
     import skia
-    k=w/IMGW; X,Y=x+(EYE[0]-IMGW/2)*k,y+(EYE[1]-IMGH/2)*k; q=[(0,0,0.),(-18,10,0.),(-34,18,0.),(-34,18,.55),(-34,18,1.)]; a,b,l=q[0] if p<GEO+.625 else q[1] if p<GEO+.75 else q[2] if p<SHUTEYE else q[3] if p<SHUTEYE+.125 else q[4]
+    k=w/IMGW; X,Y=x+(EYE[0]-IMGW/2)*k,y+(EYE[1]-IMGH/2)*k; q=[(0,0,0.),(-18,10,0.),(-34,18,0.),(-34,18,.55),(-34,18,1.)]; a,b,l=q[0] if p<GEO+.5 else q[1] if p<GEO+.625 else q[2] if p<SHUTEYE else q[3] if p<SHUTEYE+.125 else q[4]
     if (a,b,l)==(0,0,0.): return
     def f(c):
         P=lambda col,**z:skia.Paint(AntiAlias=True,Color=col,**z); W=skia.Color(232,234,238); R=78.
@@ -128,7 +155,9 @@ def geometer(S,p,ins):
     x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); eye(S,x,y,w,p,fx); q=w/1060.; S.comp18.draw(x-106*q,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
 def draw(S,t,p,ins):
     if p<HELL or p>=max(ANGEL,GEOG): return
-    hell(S,p,ins,t); [f(S,p,ins) for f in(form,hand,geometer)]
+    JK.queue(S,t,p,ins) if ins else None; hell(S,p,ins,t); JK.queue(S,t,p,ins) if not ins else None; form(S,p,ins)
+    if not ins: readerleaves(S,t)
+    geometer(S,p,ins)
 # ---------------------------------------------------------------- the wind dies: the last leaves of the old border come loose and sink to the ground. Nothing flies into the hole
 R_=np.random.RandomState(8); LV=[(.125+.05*i,x,y,R_.uniform(74,112),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for i,(x,y) in enumerate(((-820,-330),(560,-360),(-420,-420),(760,-250),(-700,-120),(480,-120),(-930,60),(660,40),(-500,-300),(880,-60),(410,180)))]
 IVY=('ivy_gold','ivy_red','ivy_blue','ivy_gold','ivy_red')

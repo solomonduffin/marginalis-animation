@@ -38,15 +38,19 @@ def cap(S,t):
 STAR='assets/cut/s13/parts/star.png'
 def _stars():
     if 'st' not in _n:
-        r=np.random.default_rng(12); P=[]
-        while len(P)<230:
-            v=r.normal(size=3); v/=np.linalg.norm(v)
-            if v[2]>.55: continue
-            if all(v@q[0]<math.cos(.085+.05*(q[1]>1)) for q in P): P.append((v,1.55 if len(P)<26 else r.uniform(.40,.95),r.uniform(0,90),r.uniform(0,6.28)))
-        _n['st']=(np.array([p[0] for p in P]),np.array([p[1] for p in P]),np.array([p[2] for p in P]),np.array([p[3] for p in P]))
+        r=np.random.default_rng(12); P=[]; k=0
+        for n,s0,s1,sep in((70,1.7,2.3,.20),(330,.70,1.15,.10),(700,.30,.50,.055)):
+            i=0
+            while i<n and k<60000:
+                k+=1; v=r.normal(size=3); v/=np.linalg.norm(v)
+                if v[2]>.6: continue
+                if P and (np.array([q[0] for q in P])@v).max()>math.cos(sep): continue
+                P.append((v,r.uniform(s0,s1),r.uniform(0,90),r.uniform(0,6.28))); i+=1
+        _n['st']=(np.array([p[0] for p in P]),np.array([p[1] for p in P]),np.array([p[2] for p in P]),np.array([p[3] for p in P])); r=np.random.default_rng(5); v=r.normal(size=(5200,3)); v/=np.linalg.norm(v,axis=1)[:,None]; g=np.array([.25,.35,.9]); g/=np.linalg.norm(g); keep=(abs(v@g+.12*np.sin(v[:,0]*7))<.17)|(r.uniform(size=5200)<.18); _n['du']=(v[keep],r.uniform(2.2,6.5,keep.sum()),r.uniform(.25,.9,keep.sum()))
     return _n['st']
 def sky(S,t):
     """ground lapis and gold stars, far away on a sphere"""
     e,r,u,f=K.cam(t); S.shader('''uniform vec3 r,u,f; vec4 image(vec2 p){ vec3 d=normalize(f*1.2222*1.7778+r*p.x+u*p.y); vec2 q=vec2(atan(d.x,-d.y+1e-4*0.+ (d.y>0.?-0.:0.)),d.z); q=vec2(d.x/(1.2+abs(d.y)),d.z)*3.;
  float a=fbm(q*1.6+3.1),b=fbm(q*6.+9.),c=vnoise(q*vec2(90.,70.)),g=vnoise(q*260.); vec3 k=mix(vec3(.018,.034,.125),vec3(.050,.105,.330),smoothstep(.25,.75,a)); k=mix(k,vec3(.085,.20,.46),smoothstep(.55,.85,b)*.30); k*=.86+.20*c+.16*g; k*=1.-.35*smoothstep(.35,1.05,length(p*vec2(.62,1.))); return vec4(k,1.);} ''',dict(r=tuple(r),u=tuple(u),f=tuple(f)))
-    V,s,ro,ph=_stars(); z=V@f; ok=z>.25; k=1920*K.FOC/z[ok]; xy=np.stack([V[ok]@r*k,-(V[ok]@u)*k],1); tw=1+.10*np.sin(t*2.+ph[ok]); S.points(xy,s[ok]*78*tw,np.stack([1.25*tw,1.12*tw,.92*tw,0*tw+1],1),rot=ro[ok]+0*t,img=STAR)
+    V,s,ro,ph=_stars(); D,ds,da=_n['du']; z=D@f; ok=z>.25; k=1920*K.FOC/z[ok]; S.points(np.stack([D[ok]@r*k,-(D[ok]@u)*k],1),ds[ok],np.stack([1.15*da[ok]/da[ok],.86+0*da[ok],.46+0*da[ok],da[ok]],1))
+    z=V@f; ok=z>.25; k=1920*K.FOC/z[ok]; xy=np.stack([V[ok]@r*k,-(V[ok]@u)*k],1); tw=1+.10*np.sin(t*2.+ph[ok]); S.points(xy,s[ok]*62*tw,np.stack([1.25*tw,1.12*tw,.92*tw,0*tw+1],1),rot=ro[ok]+0*t,img=STAR)

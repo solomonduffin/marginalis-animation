@@ -42,7 +42,7 @@ def man(S,t,n,path,faces,h=.61,acts=(),seed=1,hop=()):
     P.draw(XF(x),y,H,t=t,pose=pose,face=f,flip=flip,seed=seed,**{**SH,**b})
 def dog(S,t):
     """barks at the dot; runs when the others come; round and round in front"""
-    p=step(t); D=[(0,-.16,4.6),(3.5,-.16,4.6),(4.5,.75,2.0),(5.6,1.95,2.2),(6.6,.6,2.2),(7.6,-.9,2.2),(8.9,.55,2.2),(10.1,1.7,2.2),(11.3,.2,2.2),(12.1,-.25,3),(14,-.25,3)]; b=born(p,-.3,.1)
+    p=step(t); D=[(0,-.16,4.6),(3.5,-.16,4.6),(4.5,.75,2.0),(5.6,1.95,2.2),(6.6,.6,2.2),(7.6,-.9,2.2),(8.9,.55,2.2),(10.1,1.7,2.2),(11.3,.2,2.2),(12.1,-.42,3),(14,-.42,3)]; b=born(p,-.3,.1)
     if b is None: return
     i=max(j for j,q in enumerate(D) if q[0]<=p+1e-6); a=D[i]; c=D[min(i+1,len(D)-1)]; run=a[1]!=c[1]; u=clamp((p-a[0])/max(.01,c[0]-a[0])); x,k=a[1]+(c[1]-a[1])*u,a[2]+(c[2]-a[2])*u; fl=c[1]<a[1] if run else i>=9
     n='g%d'%(int(round(p*8))%6) if run else ('alert' if (p<2.2 or p>11.5) else ('crouch','alert','leap','alert')[int(round(p*8))%4] if p%1.<.5 else 'crouch')
@@ -57,8 +57,9 @@ def yellow(S,t):
     elif p<6.0: x=-1.93; pose=dict(armL=-95,foreL=-20,armR=-60,head=-10,torso=-12,root=(0,0,-22)); face='shock'; jug=False
     elif p<9.2: x=-2.09; k=int(p*8)%2; pose=dict(armL=-70+3*k,foreL=-35,armR=-40-3*k,head=-6+2*k,torso=-9); face='shock' if p<7.6 else 'scared'; jug=False
     elif p<11.: x=-2.0; r=p<10.3 and p>9.5; pose=dict(armL=-72 if r else -40,foreL=-8 if r else -50,armR=-10,head=2,torso=8 if r else -4); face='scared' if not r else 'calm'; jug=False
-    elif p<12.9: x=-2.0; pose=dict(armL=-40,foreL=-40,armR=-20,head=8,torso=2); face='shock'; jug=False
-    else: x=-1.88; d=int(round((p-12.9)*8))%4<2; pose=dict(armL=-38 if d else -58,foreL=22 if d else 4,armR=0,head=18,torso=22); face='scared'; jug=False
+    elif p<12.5: x=-2.0; pose=dict(armL=-40,foreL=-40,armR=-20,head=8,torso=2); face='shock'; jug=False
+    elif p<12.75: x=-1.86; pose=dict(armL=-55,foreL=-10,armR=-10,head=2,torso=26); face='shock'; jug=False
+    else: x=-1.78; d=int(round((p-12.75)*8))%4 in(1,2); pose=dict(armL=-80 if d else -92,foreL=45 if d else 14,armR=-30,head=-26 if d else -34,torso=65 if d else 60); face='scared' if p<13.5 else 'shock'; jug=False
     pose={**KNEEL(P,H,1.),**{k:v for k,v in pose.items() if k!='root'}} if not('root' in pose) else {**KNEEL(P,H,.5),**pose}
     M=P.draw(XF(x),fl,H,t=t,pose=pose,face=face,seed=4,**{**SH,**b})
     if b=={} or 'flat' not in b or b['flat']<.5:
@@ -78,12 +79,12 @@ def village(S,t):
     T('s02/v2/plough.png',-1.75,1,.36); T('s02/v2/sheep1.png',-.86,1,.25,dy=2*(int(p*2)%2)); T('s02/v2/sheep3.png',-.46,0,.30,e=.06); T('s02/v2/pig.png',2.2,1,.24,flip=True); T('s02/v2/lamb1.png',-1.16,.4,.18,flip=True)
     DI.draw(S,t,0.)
     cock(S,t); yellow(S,t)
-    man(S,t,'orange',[(0,.12,14.6,False),(4.4,.12,14.6),(5.2,-.32,14.2,False),(7.4,-.32,14.2),(8.8,.75,14.2),(14,.75,14.2,True)],[(3.0,'shock'),(12.9,'calm')],acts=[(2.6,'point'),(5.2,'tremble'),(8.8,'point')],seed=3)
+    man(S,t,'orange',[(0,.12,14.6,False),(4.4,.12,14.6),(5.2,-.32,14.2,False),(7.4,-.32,14.2),(8.8,.75,14.2),(14,.75,14.2,True)],[(3.0,'shock'),(13.2,'calm')],acts=[(2.6,'point'),(5.2,'tremble'),(8.8,'point')],seed=3)
     man(S,t,'pilgrim',[(0,1.72,12,True),(1.2,1.72,12),(2.6,1.28,9.2,True),(4.85,1.28,9.2),(5.6,1.74,11,True),(14,1.74,11,True)],[(3.0,'shock'),(4.8,'scared')],acts=[(2.6,'look'),(5.6,'tremble')],seed=5,hop=(4.85,8.6))
-    man(S,t,'green',[(0,1.0,7.6,True),(.9,1.0,7.6),(2.1,.36,7.6,True),(3.5,.36,7.6),(4.5,1.02,3),(5.4,2.0,3,True),(6.4,2.0,3),(7.9,.55,3),(8.4,.55,3),(9.9,-.8,3,False),(14,-.8,3,False)],[(2.35,'shock'),(3.6,'scared'),(13.,'shock')],acts=[(2.1,'look'),(2.7,'tremble'),(5.4,'tremble'),(9.9,'look')],seed=7,hop=(3.5,))
-    man(S,t,'redlady',[(0,-.62,5.6,False),(3.75,-.62,5.6),(4.7,-1.45,3.2,False),(6.9,-1.45,3.2),(8.6,-.25,3.4),(9.2,-.25,3.4),(10.6,1.05,3.4,True),(14,1.05,3.4,True)],[(2.6,'shock'),(3.75,'scared')],acts=[(2.5,'point'),(4.7,'tremble'),(8.6,'tremble'),(11,'point')],seed=9,hop=(3.75,9.2))
-    man(S,t,'bluelady',[(0,1.82,2.6,True),(4.2,1.82,2.6),(5.3,.7,2.9,True),(7.,.7,2.9),(8.8,-1.0,3,False),(9.6,-1.0,3),(10.9,.2,3,True),(14,.2,3,True)],[(3.2,'shock'),(4.2,'scared')],acts=[(3,'look'),(5.3,'point'),(8.8,'tremble')],seed=11)
-    man(S,t,'redhood',[(0,1.25,2.6,True),(1.,1.25,2.6),(2.6,.62,2.6,True),(3.6,.62,2.6),(4.7,1.45,1.2),(5.7,2.3,1.2,True),(7.4,2.3,1.2),(8.9,1.2,1.0),(10.2,.1,.8,False),(14,.1,.8,False)],[(2.6,'shock'),(3.6,'scared')],acts=[(2.6,'look'),(5.7,'tremble'),(10.2,'look')],seed=13)
+    man(S,t,'green',[(0,1.0,7.6,True),(.9,1.0,7.6),(2.1,.36,7.6,True),(3.5,.36,7.6),(4.5,1.02,3),(5.4,2.0,3,True),(6.4,2.0,3),(7.9,.55,3),(8.4,.55,3),(9.9,-.85,3,False),(14,-.85,3,False)],[(2.35,'shock'),(3.6,'scared'),(13.,'shock')],acts=[(2.1,'look'),(2.7,'tremble'),(5.4,'tremble'),(9.9,'look')],seed=7,hop=(3.5,))
+    man(S,t,'redlady',[(0,-.62,5.6,False),(3.75,-.62,5.6),(4.7,-1.45,3.2,False),(6.9,-1.45,3.2),(8.6,-.25,3.4),(9.2,-.25,3.4),(10.6,1.25,3.4,True),(14,1.25,3.4,True)],[(2.6,'shock'),(3.75,'scared')],acts=[(2.5,'point'),(4.7,'tremble'),(8.6,'tremble'),(11,'point')],seed=9,hop=(3.75,9.2))
+    man(S,t,'bluelady',[(0,1.82,2.6,True),(4.2,1.82,2.6),(5.3,.7,2.9,True),(7.,.7,2.9),(8.8,-1.0,3,False),(9.6,-1.0,3),(10.9,.12,3,True),(14,.12,3,True)],[(3.2,'shock'),(4.2,'scared')],acts=[(3,'look'),(5.3,'point'),(8.8,'tremble')],seed=11)
+    man(S,t,'redhood',[(0,1.25,2.6,True),(1.,1.25,2.6),(2.6,.62,2.6,True),(3.6,.62,2.6),(4.7,1.45,1.2),(5.7,2.3,1.2,True),(7.4,2.3,1.2),(8.9,1.5,1.2),(10.2,.62,1.0,True),(11.2,.62,1.0),(12.2,.85,2.4,True),(14,.85,2.4,True)],[(2.6,'shock'),(3.6,'scared')],acts=[(2.6,'look'),(5.7,'tremble'),(10.2,'look')],seed=13)
     dog(S,t)
 # ---------------------------------------------------------------- one picture
 def window(t):
@@ -114,7 +115,7 @@ def draw(S,t):
     else:
         cx,cy,z=window(t); S.camera(cx*U,-cy*U,0,z)
         with S.group(keep=True) as g: village(S,t)
-        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(6.9,8.0,t)*(1-K.sm(12.0,13.,t))
+        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(6.9,8.0,t)*(1-K.sm(11.6,12.45,t))
         f=layer(S,'shade',t)
         if f: show(S,f,blend='mul',opacity=w)
         f=layer(S,'hand',t)

@@ -7,6 +7,7 @@ from kit.acting import beats
 from kit.outsider import outsider
 from kit import tear as TR
 from timing import *
+import jokes18 as JK
 VA=None; CX=2560.; OLD=28.
 def clock(t): return t-DUR+OLD          # the people of the land move in a loop of 4 seconds; the last picture is their second 28
 TREE,BROOK,HOUSE,HATS,EYES,POET=CUE
@@ -80,8 +81,8 @@ S_=None
 def acts(S,p,vt):
     global S_; S_=S
     k,u,S.blots,S.offer=poet(p); S.v2.frz=8. if p<CUT0 else None; S.v2.flockx=128. if p<CUT0 else 0.; VA.CARX=85. if p<CUT0 else 0.; a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
-    a['far']=lambda s,t:(eyes(s,p),hats(s,p,True)); a['field']=lambda s,t:trees(s,p)
-    def stage(s,t): brook(s,p); st(s,t); hats(s,p,False)
+    a['far']=lambda s,t:(JK.far(s,p,vt),eyes(s,p),hats(s,p,True)); a['field']=lambda s,t:trees(s,p)
+    def stage(s,t): brook(s,p); JK.stage(s,p,vt); st(s,t); p>=CUE[0] and VA.at(s,lambda q,_:JK.sitter(q,_),t,1262,-800); hats(s,p,False)
     a['stage']=stage; return a
 def picture(S,p,vt):
     N=S.v2; VA.draw(N,vt,acts(N,p,vt))

@@ -101,7 +101,7 @@ def believes(S,t):
     lit=clamp(u*4) if u>=0 else 0.; floor(S,.36+.6*lit,at=(HX,-120),base=.035,cold=lit)
     if u<0: skin(S,p)
     if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if p<6.125 else .35,ringhot=1.,ringw=1.5,amb=(.42,.30,.24)); behindskin(S,p)
-    else: T=TR.tear(S,HX,HY,HR,t,shut=pick(u,[(0,.80),(.125,.30),(.25,0.)]),grow=pick(u,[(0,0.),(.125,.25),(.25,.8),(.375,1.1),(.5,1.)]),ring=0.,amb=(.7,.56,.52),white=pick(u,[(0,.25),(.25,.1),(.375,.05)]))
+    else: T=TR.tear(S,HX,HY,HR,t,shut=pick(u,[(0,.80),(.125,.30),(.25,0.)]),grow=pick(u,[(0,0.),(.125,.25),(.25,.8),(.375,1.1),(.5,1.)]),ring=0.,amb=(.7,.56,.52),white=.05)
     with CF.lit_by(S,T,.4 if u<0 else 1.,amb=(1.06,.90,.70) if u<0 else (1.08,1.04,1.05)):
         CF.fool(S,150,GY,H,t,[(0,dict(pose='STAND',lean=8,hL=(-52,-150))),(SNAP,'STOP2'),(6.375,'HEAD',2)] if u>=0 else dict(pose='STAND',lean=8,hL=(-52,-150)),'happy' if p<6.125 else 'shock' if u>=0 else 'happy',comp='L' if u<0 else None,wind=.2 if u<0 else 1.)
     if u>=.125: CF._shears(S,(330,GY+16),-98,30.,215)
@@ -110,7 +110,7 @@ def believes(S,t):
     if u>=0:
         for i in range(22):
             a=.30+rnd('sh',i)*4.1; v=900+1500*rnd('v',i); j=int(rnd('k',i)*38); rr=120+v*u; S.sprite(f'assets/cut/s26/s{"hb"[i%2]}_{j:02d}.png',HX+rr*math.cos(a),HY+rr*math.sin(a)*.8,h=60+420*u*rnd('z',i)*1.4,rot=360*(rnd('q',i)+u*(rnd('r',i)-.5)*3),shadow=.5,tint=(.75,.62,.60))
-    post(S,expo=1+(.35*math.exp(-u*9) if u>=0 else 0))
+    post(S)          # no pulse of light here: together with the jerk of the camera it made four light-dark changes in a second (limit 2)
 # ------------------------------------------------ 6c, 6d
 X0=640.; FX=X0+.31*H; HD=370.
 def snip_(S,t):
@@ -153,19 +153,19 @@ def chains(S,t):
     g=lambda i,n:0. if p<SN[i] else n*pick(p-SN[i],[(0,.18),(.125,.45),(.25,.8),(.375,1.)]); kw=dict(t=t,act='march',face='glee')
     def side(s,x,y,x1,y1,h,n,o,**k):          # out of his shears to one side; all show their faces, so the left one is pushed out from him
         if o<1: return
-        W=o*2*PD.halfwidth(h)*.974; q=[(x,y),(x+(x1-x)*.5,(y+y1)/2),(x1,y1)] if s>0 else [(x-W,y+(y1-y)*W/x1),(x,y)]; PD.chain(S,q,n,h,open=o,side='end',shift=(0 if s<0 else 60*(p-T4)),**{**kw,**k})
+        W=o*2*PD.halfwidth(h)*.974; q=[(x,y),(x+(x1-x)*.5,(y+y1)/2),(x1,y1)] if s>0 else [(x-W,y+(y1-y)*W/x1),(x,y)]; LP.solid(S,lambda **l:PD.chain(S,q,n,h,open=o,side='end',shift=(0 if s<0 else 60*(p-T4)),**{**kw,**dict(tint=LP.GREEN,shadow=.7,shadow_off=(10,14)),**k,**l}),.014*h)
     side(-1,-60,GY-80,1500,GY-40,250,16,g(0,16),bright=.9); side(1,60,GY-80,1500,GY-40,250,16,g(1,16),bright=.9)
     i=sum(p>=s for s in SN)-1; s0=SN[i]; fl=i==1
     with CF.lit_by(S,T,.9): CF.fool(S,(60,-60,40)[i],GY-20,560,t,'SHEARS',[(0,'shock')],flip=fl,shears=pick(p-s0,[(0,0.),(.25,.5),(.375,1.)]),wind=.8)
     side(-1,-120,GY+70,1500,GY+150,330,13,g(1,13)); side(1,120,GY+70,1500,GY+150,330,13,g(2,13))
-    if p>=SN[2]: v=pick(p-SN[2],[(0,.0),(.125,.3),(.25,.6),(.375,.85),(.5,1.)]); PD.row(S,0,GY+620-260*v,620,9,t,open=9*max(v,.12),face='glee',act='march',bright=.72,shadow=.6,wrong=5)
+    if p>=SN[2]: v=pick(p-SN[2],[(0,.0),(.125,.3),(.25,.6),(.375,.85),(.5,1.)]); LP.solid(S,lambda **l:PD.row(S,0,GY+620-260*v,620,9,t,open=9*max(v,.12),face='glee',act='march',wrong=5,**{**dict(bright=.92,shadow=.8,shadow_off=(14,20),tint=LP.GREEN),**l}),8.)
     snipimg(S); snippets(S,t,13.,n=110,sz=26); post(S)
 # ------------------------------------------------ 6e second half and 6f: the whole page
 def page(S,t):
     p=step(t); st=lambda a,b,n=1.:n*clamp((p-a)/(b-a)); snipimg(S)
-    cam=(TX(t),keys(t,[(T5,470),(16.4,360,smooth),(17.25,-30,ease_out),(T6,-62),(19.6,80,smooth)]),keys(t,[(T5,.70),(16.4,.76,smooth),(17.25,.79,ease_out),(T6,.85),(19.6,.4655,smooth)]),keys(t,[(T5,5),(17.25,-3),(T6,2.5),(19.6,0,smooth)]))
-    lift=pick(p,[(0,0.),(16.75,.3),(16.875,.7),(17.,1.)]); wr=p>=17.; f=dict(pose='WRAPPED',face='shock') if wr else dict(pose='STOP2',face='shock',flip=False)
+    cam=(TX(t),keys(t,[(T5,470),(16.4,360,smooth),(17.25,70,ease_out),(T6,40),(19.6,80,smooth)]),keys(t,[(T5,.70),(16.4,.76,smooth),(17.25,.68,ease_out),(T6,.74),(19.6,.4655,smooth)]),keys(t,[(T5,5),(17.25,-3),(T6,2.5),(19.6,0,smooth)]))
+    lift=pick(p,[(0,0.),(16.75,.3),(16.875,.7),(17.,1.)]); wr=p>=17.; f=dict(pose='WRAPPED',face='shock') if wr else dict(pose='STOP2',face='shock',flip=15.875<=p<16.5)
     if p>=LP.END: LP.last(S,t); return
-    LP.scene(S,t,t,cam=cam,tower_=st(T5-.4,16.6,LP.NT),rings_=st(16.1,17.6),frame=st(T6-.1,19.6,LP.NF),border=st(19.,20.3,LP.NB),near=st(19.4,20.4),hits=((16.75,.5),),lift=lift,wrap=st(16.9,17.6,LP.N['wrap']) if wr else None,fool=f,trem=6,lens=16.7,extra=lambda L:snippets(S,t,15.,n=160,spread=1700,y0=-1250,y1=1350,sz=34,seed=3))
+    LP.scene(S,t,t,cam=cam,tower_=st(T5-.5,16.9,LP.NT),frame=st(17.4,19.3,LP.NF),border=st(18.6,20.1,LP.NB),near=st(19.2,20.3),hits=((16.75,.5),),lift=lift,fool=f,trem=6,lens=16.7,extra=lambda L:snippets(S,t,15.,n=160,spread=1700,y0=-1250,y1=1350,sz=34,seed=3))
 def TX(t): return keys(t,[(T5,30),(T6,30),(19.6,0,smooth)])
 def draw(S,t): (alone if t<T1 else believes if t<T2 else snip_ if t<T4 else chains if t<T5 else page)(S,t)

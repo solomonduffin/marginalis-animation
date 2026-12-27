@@ -13,7 +13,7 @@ def _load(name,path): sp=importlib.util.spec_from_file_location(name,path); m=im
 V1=_load('s18_v1',os.path.join(HERE,'scene_v1.py')); S17=_load('s17_v2','scenes/s17/scene.py')
 import timing as TI
 from timing import *
-import great18 as GR, sew18 as SW, heal18 as HE, step18 as ST
+import jokes18 as JK, great18 as GR, sew18 as SW, heal18 as HE, step18 as ST
 VA,CH,PC,AC,LY,MG=V1.VA,V1.CH,V1.PC,V1.AC,V1.LY,V1.MG; drawcrowd=V1.drawcrowd; marotte=V1.marotte          # scene 19 asks for these
 SW.PC=PC; SW.CH=CH; SW.GR=GR; HE.VA=VA; HE.ST=ST; ST.CH=CH; ST.VA=VA
 # the rags of the border are torn off by the wind: one more number for the page of kit/tear.py (gone 0..1)
@@ -39,7 +39,7 @@ _fool0=S17.fool; _mar0=S17.marotte; T0=S17.DUR
 CALM=dict(S17.CALM); WORRY=dict(eyes='left',brows='worry',mouth='worry'); HAPPY=dict(eyes='left',brows='delight',mouth='delight'); HAPPYF=dict(eyes='down',brows='delight',mouth='delight')
 FACES=[(0,CALM),(.75,WORRY),(BOW1+.375,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(TORN+.125,dict(eyes='dl',brows='up',mouth='smirk')),(SEES,dict(eyes='left',brows='up',mouth='o')),(KNOWS,HAPPY)]
 #      time, how the head is turned (degrees, dx, dy); -1 = to the right
-HEADS=[(0,(3,14,2)),(.875,(9,14,6)),(BOW1+.375,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(CLOSE1,(-2,14,0)),(TIP-.25,(6,14,4)),(GEO+.25,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(THREAD,(2,14,2)),(TORN,(19,12,14)),(SEES,(4,-4,4)),(KNOWS,(-3,14,0))]
+HEADS=[(0,(3,14,2)),(.875,(9,14,6)),(BOW1+.375,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(CLOSE1,(-2,14,0)),(TIP-.25,(7,14,6)),(LEAF+.5,(13,15,14)),(LEAF+.75,(4,14,2)),(GEO+.375,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(THREAD,(2,14,2)),(TORN,(19,12,14)),(SEES,(4,-4,4)),(KNOWS,(-3,14,0))]
 LEFT=(SEES,KNOWS)          # then he looks over his shoulder at the thread
 WAVE_=[(BOW1+.5,HELLG-.25)]          # his open hand goes up: farewell. To the second he bows, the third he touches, before the fourth he bows again
 def freehand(p):
@@ -47,7 +47,7 @@ def freehand(p):
     for a,b in WAVE_:
         if a<=p<b+.25: k=round((p-a)*8); return S17.go(p,[(0,(-520.,300.)),(a,(-470.,64.),3),(b,(-520.,300.),3)]) if k<3 or p>=b else (-470.+[0,18,18,0,-14,-14,0,0,0,0][k-3 if k-3<9 else 9],64.)
     if p<CLOSE1+.625: return None
-    if p<GEO+.5: return S17.go(p,[(0,(-520.,300.)),(CLOSE1+.625,(-500.,110.),2),(TIP-.25,(-454.,60.),2),(TIP+.625,(-486.,84.),2),(GEO,(-520.,300.),3)])          # the giant's finger tip: this time he puts his hand on it
+    if p<GEO+.5: return S17.go(p,[(0,(-520.,300.)),(CLOSE1+.375,(-500.,96.),2),(TIP-.125,(-436.,122.),2),(LIFTP,(-478.,60.),2),(LEAF+.875,(-520.,300.),3)])          # the learned hand: this time he lays his palm on it
     if p<ANGEL+.75: return None
     if p<HAND: return S17.go(p,[(0,(-520.,300.)),(ANGEL+.75,(-508.,196.),2),(TAKE-.25,GR.PALM,3),(PASS+.125,(-486.,190.),2)])          # half way he waits; then their hands meet
     if p<CHILD: h=S17.go(p,[(0,(-478.,232.)),(HAND+.125,SW.PALM,2)]); return (h[0],h[1]+SW.palmdip(p))
@@ -99,6 +99,7 @@ def opening(S,t,p):
     if ANGEL<=t<HAND: GR.angel(S,t,p,False)
     elif HAND<=t<SEW: SW.behind(S,t,p)
     if sew: SW.seam(S,T,t,p); pagecam(S)
+    if not sew: GR.reader(S,t)          # under his hand
     S.layer(U,tint=tint)
     if sew: SW.front(S,T,t,p); return
     if t>=HELL: SW.thread(S,S17,t,p)          # his own seam is a little open from the first pictures on
@@ -139,20 +140,21 @@ def reached(S,k):
     if k in('rabbitA','rabbitB'): return True          # they are at their cards from the cut on
     if not hasattr(S,'_reach'):
         V=S.V; g=np.arange(len(V.stem))*6.; pp=[(q['x'],q['y'],q['g']) for q in V.perches if q['kind']=='scroll']; S._reach={}
-        for n,W in PC.WHO.items():
-            x,y=W[1],W[2]-W[3]*.4; d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); S._reach[n]=min(.985,(pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+60)/V.G)
+        for n,(x,y) in [(n,(W[1],W[2]-W[3]*.4)) for n,W in PC.WHO.items()]+list(JK.PLACES.items()):
+             d=[math.hypot(x-a,y-b) for a,b,_ in pp]; i=int(np.argmin(d)); S._reach[n]=min(.985,(pp[i][2]+40 if d[i]<150 else g[int(np.argmin(np.hypot(V.stem[:,0]-x,V.stem[:,1]-y)))]+60)/V.G)
     return S.k>=S._reach.get(k,0.)
 DAY='uniform float d; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); vec3 n=mix(vec3(1.,.90,.74),vec3(.64,.51,.38),smoothstep(.2,1.25,r)); return vec4(mix(n,vec3(1.),d),1.); }'
 def later(S,t,man=True):
     r=oldtime(t); c=S.cc; S.r=r; S.k=vineclock(t); seatd=t>=CUT0; S.tv=V1.warp(r); u=28.-(DUR-t) if seatd else S.tv; p=step(u); S.cl=1.; S.puck=S.scar=1.; S.pin=smooth(prog(r,27.6,27.9)) if t>=BACK else 0.; V=S.V; C=S.cast; vt=HE.clock(t)
     S.post.update(paper=.18,vig=.35,bloom=.55); pagecam(S)
     S.sprite(S.wood,0,80,w=5200,shadow=0) if t<BACK else S.mg.desk(1.)
+    if t>=BACK: JK.star(S)
     S.sprite(S.vel,0,KP.PAGE_DY,w=3300,shadow=.55,shadow_off=(10,18),shadow_blur=30); T=tearshape(S); HE.land(S,t,vt); pagecam(S)
     KP.frame(S,0,0,1,k=1.); AC.bent(V,r if not seatd else 29.,lambda: V1.vines(S,V,S.k)); pagecam(S); scar(S,T,seatd)
-    if not seatd: V1.snail(S,r); V1.drawcrowd(S,r,step(r),[k for k in V1.CP if k not in('halo','green')])
+    if not seatd: V1.snail(S,r); JK.wrongfoot(S,step(t)); V1.drawcrowd(S,r,step(r),[k for k in V1.CP if k not in('halo','green')])
     else:
         rows=AC.ROWS; AC.ROWS={k:v for k,v in rows.items() if False}          # everybody sits in his place when the vine has reached it
-        act=[q for q in AC.ROWS if AC.acting(q,r)]; C.draw(S,u,p=p,skip=[q for q in PC.WHO if q in act or not reached(S,q)]); AC.draw(S,r); AC.ROWS=rows
+        act=[q for q in AC.ROWS if AC.acting(q,r)]; C.draw(S,u,p=p,skip=[q for q in list(PC.WHO)+list(JK.PLACES) if q in act or not reached(S,q)]); AC.draw(S,r); AC.ROWS=rows
     if not seatd:
         HE.initial(S,t)
         S.an.draw(470.,786.+2*math.sin(step(t)*1.6),330.,0,look=0,hl=(474,900),hr=(494,896),head=-6,wing=2*math.sin(step(t)*2),shadow=.3)          # the little angel is with them
@@ -173,7 +175,7 @@ def scar(S,T,prick=True):
 # ================================================================
 def setup(S):
     S17.setup(S); N=S.N=V1.NS(S); N.M=Puppet(S,S17.A+'marotte'); S.C=Still(); CH.setup(S); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=V1.PC_pagekit(S); S.cast=PC.Cast(S); V1.timing(S); S.v2=VA.setup(S)
-    S.vel=S.tex(KP.A+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); GR.setup(S); SW.setup(S); HE.setup(S)
+    S.vel=S.tex(KP.A+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); GR.setup(S); JK.setup(S); SW.setup(S); HE.setup(S)
 def cleanpool(S):
     """kit/tear.py builds mipmaps in the shared layers of the stage; a layer that is used again keeps the old ones and shows them when it is drawn smaller (a violet veil over the land, only in some frames). So: plain filtering again at the start of every frame"""
     import moderngl

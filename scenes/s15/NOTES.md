@@ -6,9 +6,9 @@ All times are scene seconds. One want through the whole scene: HOME, and hiding 
 - **P, 0 to 3.875: the bare page.** He kneels on endless ruled vellum under a painted grey-blue sky: `sad`. 1.25 he sets the Compass down, 1.5 to 2.125 one white arc. 2.125 to 3.5 his valley runs out of it in rings, people, trees, castle and crooked house stand up like a pop-up book. 2.75 he looks up: `happy`.
 - **H, 3.875 to 6.375: his face, home.** 4.125 the people lift their arms, 4.75 he laughs and lifts his hand.
 - **N1, 6.375 to 8.375: the whole valley.** 6.625 a violet hole tears open at its edge. 7.0 the people start back. 7.125 hand to his mouth: `worry`.
-- **B, 8.375 to 13.125: from the front, the blanket.** He kneels on the page behind the edge of his land, the hole before him. 8.75 to 9.0 he lays the Compass down beside him. 9.125 to 9.25 both hands on the edge. 9.625 to 10.125 he lifts it, holds it upright; 10.25 to 10.5 it goes over the hole (the painting shows through its back, as in real books). He pats it at **11.0** and **11.375**: `happy`. 12.25 the land folds on by itself and draws the hem away from him; 12.375 hands up: `shock`.
+- **B, 8.375 to 13.125: from the front, the blanket.** He kneels on the page behind the edge of his land, the hole before him. 8.75 to 9.0 he lays the Compass down beside him. 9.25 both hands have the edge, a little raised, held. 9.625 to 10.125 he lifts it, holds it upright; 10.25 to 10.5 he lets go and it falls over the hole, flat at 11.0 (the painting shows through its back, as in real books). He pats it at **11.0** and **11.375**: `happy`. 12.25 a pleat springs up where he patted, then pleats run out to both sides, two more every eighth of a second, and the hem draws away from him; 12.375 hands up: `shock`.
 - **F, 13.125 to 15.375: the people fold too.** Four of them wave; one after the other they crease like cards and wave on: green 13.5, yellow 13.875, the lady in red 14.25, the red hood 14.625. Behind them the valley goes into pleats and rises.
-- **R, 15.375 to 18: left behind.** The land gathers into a ball, away from him (to about 16.2). 15.5 he reaches for the Marotte, who looks out of the folds at him; held until 16.9. 16.9 to 17.3 four small jerks, she is folded in. 17.0 on the ball leaves the ground, the light goes, he sinks out of the picture. The ball alone in the dark.
+- **R, 15.375 to 18: left behind.** The land gathers into a ball, away from him (to about 16.2). 15.5 he reaches for the Marotte, who looks out of the folds at him; held until 16.9. 16.9 to 17.3 four small jerks, she is drawn in part of the way and goes out with the light (17.35). 17.0 on the ball leaves the ground, the light goes, he sinks out of the picture. The ball alone in the dark.
 
 ## First and last frame
 - **First:** he alone at the right on the bare ruled page. It follows the Loom (s35) by a cut.
@@ -26,6 +26,14 @@ Blender draws the land, `ink3.py` finishes it, the figures are puppets.
 - The creased people: `card()`, creases in `CR`, angles in `angle()`.
 - Version 2 (25 s) lies in `out/versions/s15_v3_before/`.
 - Borrowed from here by others: s16 (`fold12.npz`, `last.json`, `land.jpg`), s36 and s26 (`land.jpg`), s10 (`etched.jpg`).
+
+## Weak points
+- 10.25 to 10.5 his hands leave the edge while it falls: he throws the blanket more than he lays it.
+- The lifted land is dark, and the top of the hole is cut by a straight line, the crease the land turns on.
+- The Compass lying on the page (9.0 to 13.1) has no shadow and its arc stands up: it seems to hang on a wall.
+- 11.5 to 12.25 nothing moves but small things: meant as relief, the emptiest picture of the scene.
+- The Marotte is not fully folded in before it is dark.
+- `out/handover/s15_last.png` is still the file of version 2 (s36 cuts its ball out of it); the new last frame is the same picture, mean difference 1.3 of 255.
 
 ## Thrown out
 - The hanging stones, the moon, the far rocks, the descent, the cap with the castle (order of version 3).

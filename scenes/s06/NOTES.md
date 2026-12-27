@@ -2,7 +2,9 @@
 
 All times are scene seconds, checked on the final.
 
-**Version 3 (27 December 2026): only the king's nose is new**, the softer nose of s08 (`scenes/s08/nose.py`, `soft_nose(..., always=True)`, so it does not jump when his own eyes come back). He has it from 1.125 (first pose in the air of the jump) to the end, and in every painted portrait, smiling and angry. Before 1.125 he keeps the old nose, because the first frame is the last of s05. Times, poses, light, sounds, first and last frame are those of version 2. Before: `out/versions/s06_v3_before/`.
+**Version 3 (27 December 2026): only the king's nose is new**, the softer nose of s08 (`scenes/s08/nose.py`, `soft_nose(..., always=True)`, so it does not jump when his own eyes come back). He has it from 1.125 (first pose in the air of the jump) to the end, and in every painted portrait, smiling and angry. Before 1.125 he keeps the old nose, because the first frame is the last of s05. Times, poses, light, sounds, first and last frame are those of version 2. Before: `out/versions/s06_v3_before/`. Checked again after the first stranger had seen it: the nose sits in every face, live and painted, no seam, no jump; nothing had to be changed, so `out/versions/s06_v3r1/` is the same film as the present final.
+
+**Comparing with the old final:** the old one is supersampled, the present one is a draft. Every edge therefore differs a little, and from 17.5 to 19.125, where the camera is close to the painter, the brown paper edge round her and the easel is about twice as wide. That comes from the kit, not from this scene (read from the code, not rendered both ways): `edge` in `kit/engine.py` is limited to 13 render pixels, and a draft pixel is twice as large. It goes back to the old width with full settings.
 
 ## What happens
 - **0 to 1.875.** The last picture of s05 stands still. 0.25 a rope jerks: it is a painted cloth. By 1.0 it is pulled up, and behind it lies a crooked green valley (the country of s02). The Fool and the Marotte stay. He jumps towards us, lands 1.375. The camera looks over the valley.
@@ -47,6 +49,11 @@ Temporary, measured, never heard by anybody. One place: air over the valley, sma
 - `from kit.motion import step` must stand after the import of `moves.py`, which has its own `step`.
 
 ## Weak points
+These are seen and left alone on purpose: the order for version 3 is "only the nose". The cures come from reading the code; none has been tried.
+- 1.4 to 7.75: the only shadow is one oval between his feet, so he seems to hang before the hill. Cure: in `fool_wide`, for `i>=3`, one `ground()` under each shoe instead of the single one.
+- 20.9 to 23.6: no stem comes out below the fist, but there is a long one when he lets go. 20.75: the pale leaf jumps to the top of the stump (`leaf(P[8],..)` is drawn behind his wrist before the break and in front after it).
+- 15 to 19: slits between the portraits show bits of the green crowd picture. Cure: one dark board behind `canvases`.
+- 0.25 to 1.0: the cloth is not understood as a cloth. 20.75: the fist hides the break; only the petal and the stump tell it. 6.25 to 7.25: houses, towns and gate come within one second.
 - 1.4 to 7.75: his face is small; only the body tells what he feels. The Marotte is a small forgotten thing at the left edge.
 - 7.75: he holds the Compass in the other hand than on the hill.
 - 11.375: the smile of the man in the hatch is hidden by his beard.

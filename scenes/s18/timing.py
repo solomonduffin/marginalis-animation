@@ -3,8 +3,8 @@ DUR=56.75
 # version 5 (the director, 19:47 and 20:45): the great ones go home one overlapping the other; the child and the thread have more time; the thread goes from hand to hand; the step into the margin is a scene of its own
 HELL=1.0; BOW1=1.875; HELLG=3.625          # the hellmouth comes and stops at the edge; shuts its jaws and lowers its head to him; is home
 FORM=3.125; BOW2=4.0; FORMG=5.5             # the many-armed one comes while the hellmouth is getting small; bows its heads; is home
-CLOSE1=5.25; TIP=6.25; HANDG=7.625          # the camera goes close; his hand on the giant's finger tip; it is home
-GEO=7.125; SHUTEYE=8.625; GEOG=9.375          # the white one; its eye has looked at him, the lid comes down; it is home
+CLOSE1=5.25; TIP=6.0; LIFTP=6.625; LEAF=6.875; HANDG=8.0          # the camera goes close; his palm lies on the learned hand of the Reader; he takes it away, the print shines; the hand comes apart into leaves; it is home
+GEO=7.5; SHUTEYE=8.625; GEOG=9.375          # the white one; its eye has looked at him, the lid comes down; it is home
 GONE=(HELLG,FORMG,HANDG,GEOG)
 ANGEL=9.125; TAKE=10.375; PASS=11.875             # the little angel comes; he takes her hand; she goes behind his back and stays at his shoulder
 HAND=12.625; HARE=12.875; MONK=14.0; WORR=99.; REST=15.0          # two over his open hand; then the other four, all together

@@ -178,13 +178,12 @@ def shotB(S,t):
     S.layer_sprite(G,60*(z-1),-540*(z-1),w=1920*z); finish(S); S.post.update(sharpen=.10+.35*(z-1))
 def paintB(S,t):
     p=step(t); k=landB(p); CF=geo3.camB3(); a=(pic(S,2500+k)*np.array([1.07,1.03,.97])).clip(0,255).astype(np.uint8); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); P=S.fool; b=beats(t,BB,seed=3)
-    if k<7: hole(S,CF,t,wd=.215,flip=-1)
-    if 3<k<9: layer_plate(S,flapB(k,CF))
-    u=min(max(round((p-(OVERT+.125))*8)+1,0),4)/4. if p<T_SHOCK else 1.; w=geo3.MANB*(1-u)+geo3.MANB2*u; q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/q[2]; x,y=float(q[0]),float(q[1]); pose=scaled(b['pose'],h); SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t)
+    if k==0: hole(S,CF,t,wd=.215,flip=-1)
+    u=min(max(round((p-(OVERT+.375))*8)+1,0),4)/4. if p<T_SHOCK else 1.; w=geo3.MANB*(1-u)+geo3.MANB2*u; q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/q[2]; x,y=float(q[0]),float(q[1]); pose=scaled(b['pose'],h); SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t)
     M=SO({}); chest=np.array(P.point(M,'head',*P.parts['head']['pivot']))+[.10*h,.14*h]; on=lambda X,Y,z=0.:geo.pxc(np.array([X,Y,z]),CF)[:2]; cx=geo3.HOLEB[0]
     spot=on(cx-1.75,geo3.YE-.30,.1); knee=on(cx+.42,geo3.YE-.45,.95)
-    def edge(s): e=geo3.edgeB(min(k,6),cx+s*.60); return on(*e)+np.array([0,.022*h if 0<k<5 else 0.])
-    pat=lambda s:on(cx+.95+s*.33,geo3.YE+1.72-.1*s,.05); up=np.array([0,-.10*h]); L_=R_=None; mix=lambda A,B,v:A*(1-v)+B*v
+    def edge(s): e=geo3.edgeB(min(k,6),cx+s*(.62 if s>0 else .46)); return on(*e)+np.array([0,.022*h if 0<k<5 else 0.])
+    pat=lambda s:on(cx+.95+s*.33,geo3.YE+2.1-.1*s,.05); up=np.array([0,-.10*h]); L_=R_=None; mix=lambda A,B,v:A*(1-v)+B*v
     if p<GRIP-.125: L_=knee; R_=chest if p<LAY else mix(chest,spot,min((p-LAY)*8+1,3)/3.)
     elif p<OVERT+.25: v=min((p-(GRIP-.125))*8+1,2)/2.; L_=mix(knee,edge(1),v); R_=mix(spot,edge(-1),v)
     elif p<T_SHOCK: v=min((p-(OVERT+.25))*8+1,3)/3.; z=1. if PAT[0]-.25<=p<PAT[0] or PAT[1]-.25<=p<PAT[1] else 0.; e=edge(1); f=edge(-1); L_=mix(e,pat(1),v)+up*z; R_=mix(f,pat(-1),v)+up*z
@@ -197,7 +196,7 @@ def paintB(S,t):
     if v>=1: legs(S,*T_,lay)
     P.draw(x,y,h,hide=ARMS if k>4 or k==0 else PALM,shadow=.32,shadow_off=(3,5),**fx)
     if v<1: legs(S,*T_,lay)
-    if 0<k<5: layer_plate(S,flapB(k,CF))
+    if 0<k<7: yc=float(on(cx,geo3.YE+geo3.WB)[1]); layer_plate(S,[[(-970,yc),(970,yc),(970,560),(-970,560)]]); hole(S,CF,t,wd=.215,flip=-1); layer_plate(S,flapB(k,CF))      # the hole is nearer to us than his foot
     if k>=9: layer_plate(S,sheetpoly(k,CF))
     ht=[n for n in P.parts if n not in (ARMS if k>4 or k==0 else PALM)]; P.draw(x,y,h,hide=ht,shadow=.38,shadow_off=(4,7),**fx)
 # ---------------------------------------------------------------- F: the people fold too, and wave on

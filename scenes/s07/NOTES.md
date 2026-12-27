@@ -46,8 +46,16 @@ Temporary, measured, never heard by anybody. One place: wind of the height, from
 - Zigzag cuffs read as letters. No cross and no angels over a throne.
 
 ## Weak points
+The order for version 3 allows only the nose, so these stand until a new order says otherwise. The first five are what a stranger did not understand or named.
+- 17.1 to 17.9: that the Compass CALLS him is only half seen: gold glow on a gold disc, and his eyes do not clearly land on it.
+- 18.62 to 19.12: the drop, the deed of the scene, lasts half a second, with the camera at its widest and her face small.
+- 15.4 to 17.0: why he tilts his head is not clear; the tilt slants the straight mouth into a trace of a smirk.
+- 14.0 to 15.1: her cheek does not touch his; a strip of gold and his blue tassel lie between them.
+- 12.9 to 13.0: his open hand comes in at the lower right without an arm before it.
+- 2.0 to 3.1: the flying stones throw hard square shadows on the sky. 3.0 to 3.4: no contact shadow under the tower.
 - 12.25 to 12.5 and 17.375 to 17.5: the turning head gets as narrow as a card for two poses.
 - 11.4 to 18.6: gold eyes in a quiet face; it reads as cold and absent, less as crazed.
+- Painting: crown and horn are rich, face, hands, long arm and the plum-coloured hedge are flat beside them (worst at 19.6).
 - 1.2 to 4.2: the three carriers are one man in different hats.
 - 21.0: she covers the trumpeter on the right; each floor of the fall is seen for about half a second.
 - 22.5 to 23.0: the stones in the earth are all one stone; the last picture is small and brown.

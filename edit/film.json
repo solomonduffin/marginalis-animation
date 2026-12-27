@@ -38,4 +38,4 @@
 ["s11", 21, "The town besieged"],
 ["s12", 31, "The ten thousand forms"],
 ["s14", 21, "The builders of the impossible"]],
-"tail":2.0,"skip":["s10", "s25", "s11", "s12", "s14"],"trim":{"s15": [7, 25]}}
+"tail":2.0,"skip":["s10", "s25", "s11", "s12", "s14"],"trim":{}}

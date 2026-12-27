@@ -99,7 +99,7 @@ class River:
         end=np.clip((F.MOUTH-s)/26,0,1); u=u*(.12+.88*end)-0*(1-end); y=y*(.25+.75*end)+(1-end)*.6
         hl=float(F.sm(9.75,10.5,t))      # hell: the current lies down on the ground, a river on the line to the mouth that leaves the giant and the statue free
         if hl>0: fly=r.ph>.90; en=.3+.7*np.clip((F.MOUTH-s)/20,0,1); uh=np.sign(r.u)*np.abs(r.u)**.8*(2.6+.05*np.maximum(0,F.MOUTH-s))*en; fr_=r.far&(r.ph<.75); q_=np.clip((F.MOUTH-s)/38,0,1); uh=np.where(fr_,uh*.6-15.*np.sin(q_*math.pi*1.05)*q_**.35,uh); uh=np.where(fly,np.sign(uh)*(2.4+np.abs(uh)),uh); uh=uh-3.3*(1-np.clip((F.MOUTH-s)/16,0,1)); w2=r.far&(r.ph<.34); v2=np.modf(r.ds/130+t*.045)[0]; s=np.where(w2&(hl>.5),140.+15.5*v2,s); uh=np.where(w2,-44+40*v2+(r.u*2.2),uh); fly=fly&~w2; yh=F.height(s,uh)+np.where(fly,2.2+3.2*r.y,.9*r.y**2*en-.05); u=u*(1-hl)+uh*hl; y=y*(1-hl)+yh*hl
-        X,Z=F.at(s,u); st=int(p*8); wob=np.sin(r.ph*60+st*(1.3+r.ph)); y=y+.10*wob; ro=np.radians(10*wob*(.4+r.ph)+np.where(r.far,30,16)*(r.y-.4)); wi=float(F.sm(5.9,6.8,t)*(1-F.sm(8.0,8.9,t))); a=np.where(r.ph<.62,1-wi,1.)*(np.clip((ds+3.6)/1.2,0,1) if t<10.3 else 1.)*(1. if t>1.8 else np.where(r.far|(ds>12),1.,float(F.sm(1.2,1.8,t))))*np.clip((F.MOUTH-s)/1.5,0,1)*(1-hl*np.clip((3.2-np.hypot(X-c['X'],Z-c['Z']))/1.0,0,1))*(np.clip((span-4-ds)/8,0,1) if t<10.3 else 1.)
+        X,Z=F.at(s,u); st=int(p*8); wob=np.sin(r.ph*60+st*(1.3+r.ph)); y=y+.10*wob; ro=np.radians(10*wob*(.4+r.ph)+np.where(r.far,30,16)*(r.y-.4)); wi=float(F.sm(5.9,6.8,t)*(1-F.sm(8.0,8.9,t))); a=np.where(r.ph<.62,1-wi,1.)*(np.clip((ds+3.6)/1.2,0,1) if t<10.3 else 1.)*(1. if t>1.8 else np.where(r.far|(ds>12),1.,float(F.sm(.75,1.15,t))))*np.clip((F.MOUTH-s)/1.5,0,1)*(1-hl*np.clip((3.2-np.hypot(X-c['X'],Z-c['Z']))/1.0,0,1))*(np.clip((span-4-ds)/8,0,1) if t<10.3 else 1.)
         dr=np.where(u<c['u'],1,-1)*r.face; w=r.h*r.asp*dr; co,si=np.cos(ro)[:,None],np.sin(ro)[:,None]; ri=np.array(W.r0)[None]; up=np.array([0,1.,0])[None]; ti=.72+.34*r.ph
         return dict(pos=np.stack([X,y,Z],1),right=(ri*co-up*si)*w[:,None],up=(up*co+ri*si)*r.h[:,None],uv=r.uv,col=np.stack([ti*1.05,ti,ti*.95,a],1),ex=np.stack([r.lay,0*a,r.ph,0*a],1),arr=r.arr)
     def launch(r,W,t,p):
@@ -152,8 +152,8 @@ def one(S,W,rows):
     return {k:np.array(v,float) if k!='arr' else np.array(v) for k,v in o.items()}
 BEAR=['div_akvan_bearer','div_white_lifter','cn_rock_lifter','d_laundry','div_yellow_lifter','kk_pink_oneeye']
 def litter(S,W,t,p,at,inn):
-    s,u,y=at; k=int(p*8); rows=[]; f=1-inn; Z_=1+.65*float(F.sm(10.3,11.2,t)); X,Z=F.at(s,u); c=lambda du,dz:(X+W.r0[0]*du+W.f0[0]*dz,Z+W.r0[2]*du+W.f0[2]*dz); ro=4*math.sin(t*2.1)+3*(1 if k%2 else -1); b=.05*(k%2)
-    x,z=c(0,.5); rows.append(('statue',x,y-1.,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),.34*f,2)); rows.append(('statue',x,y+.2,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),.34*f,2))
+    s,u,y=at; k=int(p*8); rows=[]; f=1-inn; hg=.34*(.35+.65*float(F.sm(1.0,1.6,t))); Z_=1+.65*float(F.sm(10.3,11.2,t)); X,Z=F.at(s,u); c=lambda du,dz:(X+W.r0[0]*du+W.f0[0]*dz,Z+W.r0[2]*du+W.f0[2]*dz); ro=4*math.sin(t*2.1)+3*(1 if k%2 else -1); b=.05*(k%2)
+    x,z=c(0,.5); rows.append(('statue',x,y-1.,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),hg*f,2)); rows.append(('statue',x,y+.2,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),hg*f,2))
     for i,du in enumerate((-.95,-.55,.05,.55,1.0,.25)):
         x,z=c(du*Z_,.18 if i%2 else -.22); n=BEAR[i]; hop=.07*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop,z,1.12*Z_,None,8*((k+i)%2)-4,i%2==1,(.95,.85,.8),f,0))
     x,z=c(0,0); rows.append(('plank_porter' if 'beam' not in S.J else 'beam',x,y-.06+b,z,.16*Z_,2.7*Z_,ro,False,(.75,.5,.3),f,0)); x,z=c(0,-.01); rows.append(('statue',x,y+.04+b,z,2.15*Z_,None,ro*1.2,False,(1,1,1),f,3))

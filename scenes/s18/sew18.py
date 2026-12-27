@@ -52,6 +52,7 @@ CK=1.65          # its size
 def child(S,p,back):
     """the painted child of scene 4 (he drained it grey there), alone: it looks over the edge; his hand is open; it takes the hand and hangs on it; the red runs from that hand through all of it; it smiles. back: still behind the torn edge"""
     if not CHILD<=p<SEW or back!=(p<GRIP): return
+    if not back: JK.wrong(S,None,p)
     H=150*CK; px,py=CPALM; X,Y=px+57*CK+14,py+178*CK
     if p<GRIP:
         i=round((p-CHILD)*8); y=Y+pick(p,[(0,170),(CHILD+.25,60),(CHILD+.375,22),(CHILD+.5,30)]); CH.put(S,X+74,y,'still','fear' if p<CHILD+.625 else 'up',4,-6 if p<CHILD+.625 else 5,0,1,c='g',h=H,shadow=0); return
@@ -147,6 +148,7 @@ def crew(S,t,p):
     lo=p<LIFT_
     for i,(n,x,y,hh) in enumerate(ROW1): mine=k>=i+2; now=mine and p<GIVE[i+1]+.125; nxt=not mine and p>=GIVE[i+1]-.125; S.folk[n].draw(x-10*h,y,hh,t=p,face=F[n] if not lo else SMILE_[n],flip=True,rot=-15*h+(9 if nxt else -4 if now else 0),squash=.94 if now else 1.04 if nxt else 1.,seed=len(n)*7,jitter=.6,hide=HIDE[n] if mine else (),**SHF)
     dx=-70*shut(p); S.points([(400+dx,558),(520+dx,554)],[(130,18)]*2,(.20,.11,.06,.40)); S.folk['dog'].draw(400+dx,560,250,t=p,face='happy' if e or lo else 'calm',flip=False,seed=21,jitter=.6,**SHF); S.folk['cock'].draw(520+dx,556,230,t=p,face='happy' if e or lo else 'calm',flip=False,seed=28,jitter=.6,**SHF)          # these two look on from the other side
+    JK.wrongsew(S,p,heave)
     if p<CLOSE2: flag(S,p)          # at the last stitch it walks in front of the thread: see front()
 KW=dict(h=247.)
 def kid(p):
@@ -196,4 +198,5 @@ def small(S,P):
 def stitched(S,T,prick=True):
     """the scar in the finished picture. prick=False: no pale skin round the needle holes (close views, on the grass); the last page keeps them, because scene 19 begins on it"""
     bars(S,T,1.,prick); x,y=T.pt(0.,.30); [S.sprite(f'assets/cut/s18/{n}.png',x,y,h=205,rot=-6,anchor=(.60,.62),**fx) for n,fx in(('daisy',dict(shadow=.4,shadow_off=(4,7),shadow_blur=7)),('daisy_top',{}))]
+import jokes18 as JK
 def setup(S): S.tex('assets/cut/s18/daisy.png'); S.tex('assets/cut/s18/daisy_top.png')

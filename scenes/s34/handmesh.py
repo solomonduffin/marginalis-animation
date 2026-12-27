@@ -12,7 +12,7 @@ class Hand:
         """bent, in the hand's own measure"""
         V=s.V; out=V*s.W[:,:1]; cu=K.curl(t)
         for i,(n,J,r,Rs) in enumerate(s.B):
-            a,b=cu[i]; ax=Rs[0][:,0]; M1=rot(ax,np.radians(a)); ax2=M1@Rs[1][:,0]; M2=rot(ax2,np.radians(b)); p1=J[0]; j1=p1+M1@(J[1]-p1); M3=rot(ax2,np.radians(b*.55)); 
+            a,b=cu[i]; ax=Rs[0][:,0]; M1=rot(ax,np.radians(a)); M1=rot((0,1,0),np.radians(K.thumb(t)))@M1 if n=='thumb' else M1; ax2=M1@Rs[1][:,0]; M2=rot(ax2,np.radians(b)); p1=J[0]; j1=p1+M1@(J[1]-p1); M3=rot(ax2,np.radians(b*.55)); 
             Q1=(V-p1)@M1.T+p1; Q2=(Q1-j1)@M2.T+j1; j2=(p1+M1@(J[2]-p1)-j1)@M2.T+j1; Q3=(Q2-j2)@M3.T+j2
             out+=s.W[:,1+3*i:2+3*i]*Q1+s.W[:,2+3*i:3+3*i]*Q2+s.W[:,3+3*i:4+3*i]*Q3
         return out
@@ -36,7 +36,7 @@ class Hand:
             if len(c)>5: L.append(X[c][:,:2])
         return L
 def build(h=.0115):
-    g=grid((-1.62,-1.05,-2.9),(1.3,.66,2.62),h); D=HD.sdf(pts(g),'suns',wrist=3.2,detail=.75); V,T=march(D,g); N=vnormals(V,T); P=(V[:,0],V[:,1],V[:,2]); B=HD.bones('suns')
+    g=grid((-1.62,-1.05,-2.9),(1.3,.66,2.62),h); D=HD.sdf(pts(g),'suns',wrist=3.2,detail=.5); V,T=march(D,g); N=vnormals(V,T); P=(V[:,0],V[:,1],V[:,2]); B=HD.bones('suns')
     d=[]; pal=None
     for a,b,r1,r2 in(((-.24,.02,.30),(-.35,.03,.98),.17,.150),((-.08,.03,.25),(-.115,.02,1.05),.185,.158),((.09,.03,.25),(.12,.03,1.0),.18,.150),((.22,.03,.28),(.33,.05,.90),.165,.128),((.02,.04,.3),(.02,.06,-3.2),.215,.215)): c=cap(P,a,b,r1,r2); pal=c if pal is None else np.minimum(pal,c)
     d=[pal]

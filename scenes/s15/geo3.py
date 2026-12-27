@@ -8,7 +8,7 @@ import geo
 from geo import *
 # ---------------------------------------------------------------- B: he kneels on the bare page, behind the edge of the land, and looks at us
 YE=float(Y0[0,0]); WB=1.2                      # the edge of the land; how much of it he turns over
-MANB=np.array([1.85,YE-.5,0.]); MANB2=np.array([1.85,YE+.62,.05]); FHB=4.6      # where he kneels; where he kneels when he pats it
+MANB=np.array([1.85,YE-.5,0.]); MANB2=np.array([1.85,YE+1.25,.05]); FHB=4.6      # where he kneels; where he kneels when he pats it
 HOLEB=(1.85,YE+1.5*WB+.02)                     # the middle of the hole
 def camB3(k=0): p=np.array([1.75,YE-.5+10.9,4.0]); return p,p+np.array([-.004,-math.cos(math.radians(16.0)),-math.sin(math.radians(16.0))])*40,2400/1920*36
 SW=.58                                        # the width of one pleat when it folds on by itself

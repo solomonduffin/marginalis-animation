@@ -88,18 +88,21 @@ def washday(S,t,m):
     if t<.375: return
     p=step(t); st='hang' if p<1.5 else 'feel' if p<2.625 else 'take'; k=tuple(v*1.05 for v in m); gags.washing(S,(282,322),(478,372),104,t,'shirt sheet imp',tint=k); gags.washerman(S,318,474,124,t,st,flip=True,tint=k)
 def rider(S,t,L):
-    """one hangs on to the leg of the Compass, goes with it all the way, and drops when it is over"""
+    """one hangs on to the leg of the Compass, climbs it, goes with it all the way, and drops when it is over"""
     p=step(t); F=L(); F['nr']=(1e4,2e4,0.)
     if .375<=p<HAPPY:
-        h,d,o,_,_=way(t); a=math.radians(d+(6+58*o)/2); q=600.; x,y=h[0]+q*sin(a),h[1]-q*cos(a); one(S,t,'hs_grey_dog',x+74*cos(a),y+74*sin(a),190,rot=math.degrees(a)+(8 if int(p*8)%2 else -4),face=-1,gait='still',anchor='mid',light=F)
+        h,d,o,_,_=way(t); a=math.radians(d+(6+58*o)/2); q=pick(p,[(0,300.),(.625,430.),(.75,600.)]); x,y=h[0]+q*sin(a),h[1]-q*cos(a); one(S,t,'hs_grey_dog',x+74*cos(a),y+74*sin(a),190,rot=math.degrees(a)+(8 if int(p*8)%2 else -4),face=-1,gait='still',anchor='mid',light=F)
     elif HAPPY<=p<2.75: u=max(0.,p-2.); one(S,t,'hs_grey_dog',-60+40*u,-150+1800*u*u,190,rot=-20+240*u,face=-1,gait='fall' if u else 'still',anchor='mid',light=F)
 # ------------------------------------------------ A
-ARMS=[(((TX,TY,40,40),(TX+60,TY-150,80,110),(-330,-330,120,170),(-150,-560,160,260),(200,-900,200,360)),9),
+ARMS=[(((TX,TY,40,40),(TX+20,TY-150,80,110),(-460,-330,110,170),(-440,-560,140,250),(-300,-900,200,360)),6),
       (((TX,TY,40,40),(-640,-120,80,110),(-860,-250,120,190),(-1240,-340,160,330)),9),
       (((TX,TY,40,40),(-590,170,80,120),(-800,330,140,230),(-1250,480,200,420)),9),
-      (((TX,TY,40,40),(-330,120,80,110),(-120,190,120,170),(180,120,150,230),(620,-60,200,300),(1240,-330,240,420)),10),
+      (((TX,TY,40,40),(-330,120,80,110),(-120,200,100,160),(180,170,120,200),(620,40,180,270),(1240,-250,240,400)),7),
       (((TX,TY,40,40),(-430,190,80,120),(-300,330,140,220),(40,450,200,350),(560,560,260,520),(1300,560,300,640)),7),
       (((TX,TY,40,40),(-560,-160,70,100),(-690,-330,110,170),(-760,-620,150,260)),7)]
+def hush(t):
+    """0 to 1 s: the crowd round the sun and the Compass stands in shadow, so that one sees him take the sun"""
+    return 1-smooth(clamp((step(t)-1.)/.5))
 def pour(S,t,L,only=None):
     """the current: out of the hole, over the land and past us. When the sun is in they stop in the air, look, and drop out of the picture, one arm after the other"""
     c=S.cam[:]
@@ -107,7 +110,7 @@ def pour(S,t,L,only=None):
         if only and i not in only: continue
         f=max(0.,step(t)-2.125-.125*((i*3)%5)); dy=.5*3600*f*f
         if dy>1300: continue
-        S.cam[1]=c[1]-dy; stream(S,t+1.2,(S.C+S.X)[i],w,rate=r,seed=i+3,air=True,light=L,shadow=.6,edge=.15,speed=3.0,clock=[(0,1),(PLUG+1.2,1),(PLUG+1.21,0)])
+        S.cam[1]=c[1]-dy; stream(S,t+1.2,(S.C+S.X)[i],w,rate=r,seed=i+3,air=True,light=L,shadow=.6,edge=.15,speed=3.0,clock=[(0,1),(PLUG+1.2,1),(PLUG+1.21,0)],tint=lerp3((1,1,1),{0:(.60,.62,.74),3:(.44,.46,.60),4:(.42,.44,.58)}.get(i,(.92,.92,.95)),hush(t)))
     S.cam[1]=c[1]
 def world(S,t):
     p=step(t); m=mood(t); r=red(t); q=quiet(t); L=crowdlight(t)

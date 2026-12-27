@@ -54,7 +54,7 @@ void main(){ float d=length(P-C); int m=int(ex.y+.5);      // ex: layer, mode, s
  vec2 e=vec2(max(txl*(textureSize(A,0).x>1500?11.:5.),length(vec2(dFdx(uv.x),dFdy(uv.y)))*1.6)); float n=min(min(texture(A,vec3(uv+vec2(e.x,0),ex.x)).a,texture(A,vec3(uv-vec2(e.x,0),ex.x)).a),min(texture(A,vec3(uv+vec2(0,e.y),ex.x)).a,texture(A,vec3(uv-vec2(0,e.y),ex.x)).a)); float lu=dot(r,vec3(.3,.6,.1)); if(m!=6) r*=mix(vec3(1.),vec3(.40,.27,.19),(1.-smoothstep(.05,.95,n))*smoothstep(.30,.55,lu));
  r=mix(vec3(dot(r,vec3(.3,.6,.1))),r,m==4?.42:1.22); r=max((r-.5)*1.12+.46,0.); r*=col.rgb; vec3 lt=amb+low*(1.-loc.y)*(1.-ex.w); 
  lt+=vec3(1.35,.80,.30)*statk*1.25/(1.+pow(length(P-stat)/1.15,2.2)); lt=min(lt,vec3(1.75)); lt+=vec3(.55,.45,1.5)*hole.w*1.3/(1.+pow(length(P-hole.xyz)/3.,2.)); r*=lt;
- if(m==4) f*=.8; r=mix(r,F*.9,f*(m==4?.8:1.)); r*=mix(.30,1.,smoothstep(.8,3.0,d)); float k=c.a*col.a*near; o=vec4(r*k,k); }'''
+ if(m==4) f*=.8; r=mix(r,F*.9,f*(m==4?.8:1.)); r*=mix(.52,1.,smoothstep(.8,3.0,d)); float k=c.a*col.a*near; o=vec4(r*k,k); }'''
 class World:
     def __init__(w,S,lib,arrays,ground,sky):
         """arrays: list of (n,H,W,4) premultiplied uint8; ground: (n,H,W,4)"""
@@ -71,6 +71,7 @@ class World:
         w.C=np.array(C,float); a,b,c=np.radians([yaw,pitch,roll]); f=np.array([math.sin(a)*math.cos(b),math.sin(b),math.cos(a)*math.cos(b)]); r=np.array([math.cos(a),0,-math.sin(a)]); u=np.cross(f,r); w.f0=np.array([math.sin(a),0,math.cos(a)]); w.r0=r
         u=u if u[1]>0 else -u; R=r*math.cos(c)-u*math.sin(c); U=u*math.cos(c)+r*math.sin(c); w.F,w.R,w.U=f,R,U; w.foc=foc; w.roll=roll
         n,fa=.25,400.; P=np.array([[foc/960,0,0,0],[0,foc/540,0,0],[0,0,(fa+n)/(fa-n),-2*fa*n/(fa-n)],[0,0,1,0]]); V=np.eye(4); V[0,:3],V[1,:3],V[2,:3]=R,U,f; w.VP=P@V
+    def look_d(w,p): return float((np.array(p)-w.C)@w.F)
     def project(w,p):
         """-> x,y on the 1080p stage (y down), depth"""
         d=np.asarray(p,float)-w.C; z=d@w.F; q=np.maximum(z,1e-3); return d@w.R/q*w.foc,-(d@w.U)/q*w.foc,z

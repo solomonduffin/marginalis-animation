@@ -128,7 +128,7 @@ def bluebeat(p,t0): n=nr(p,t0); return ('hit','rest','rest','lift1','lift2','hig
 def flax_(p): return ('up','up','mid','hit','low','hit','mid','up','up','up')[nr(p,5.)%10]
 def upward(S,t,L,k=1.):
     """the current of hell: up out of the floor, behind the head, in three arms, and over the roofs"""
-    a1,a2,a3=S.air; o=dict(air=True,light=L,shadow=.5,edge=.25); rings(S,t,S.small,HX+OFF[0],200,rate=40,life=1.6,h=(14,90),aim=(-90,.75),light=L,seed=4,start=4.6)
+    a1,a2,a3=S.air; o=dict(air=True,light=L,shadow=.5,edge=.25); rings(S,t,S.small,HX+OFF[0],200,rate=40,life=1.6,h=(14,58),aim=(-90,.75),light=L,seed=4,start=4.6)
     o_=OFF[0]; g=lambda P:tuple((x+o_*(1-min(1.,abs(y)/760) if x*o_<0 else 1),y,w,h) for x,y,w,h in P)
     stream(S,t,a1,g(((-160,150,110,60),(-430,-30,170,120),(-700,-230,240,180),(-1260,-450,360,320))),rate=8*k,speed=2.0,seed=2,**o); stream(S,t,a2,g(((60,150,110,60),(340,-50,170,120),(650,-240,240,180),(1260,-480,360,320))),rate=8*k,speed=2.0,seed=5,**o); stream(S,t,a3,g(((-40,120,140,60),(-110,-170,230,130),(-30,-400,320,200),(20,-760,420,300))),rate=6*k,speed=2.0,seed=8,**o)
 def ground(S,t,L):
@@ -184,7 +184,7 @@ def marcher(S,t,n,x,y,h,L,i):
     elif n in S.P: S.P[n].draw(x,by,h,t=t,pose=dict(root=(5*a,0,0)),flip=n in('oni','lantern','nurikabe'),seed=i,**({**w,'tint':(.86,.74,.62)} if n=='nurikabe' else w),**sh)
     else: one(S,t,n,x,by,h,face=-1,gait='walk',light=L,seed=i,rate=2.2)
 def goes(S,t,L,lim=(-9e9,9e9)):
-    p=step(t); s=(p-9.25)*760
+    p=step(t); s=(p-9.25)*760+70
     for i,(n,k) in reversed(list(enumerate(ORDER))):
         q=s-sum(46+88*k_ for _,k_ in ORDER[:i])
         if q<0: continue
@@ -207,9 +207,10 @@ def door_(S,t):
     """the leaves of the barn door are thrown open, light behind"""
     p=step(t); u=p-9.25; k=int(p*8)
     def f(c):          # behind it lies a winter night in another country: snow falls, one window is lit
-        c.clipPath(skia.PathBuilder().addRect(skia.Rect.MakeLTRB(2016,752,2198,1006)).detach() if hasattr(skia,'PathBuilder') else _rect(2016,752,2198,1006)); q=lambda col:skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*col,1)); c.drawRect(skia.Rect.MakeLTRB(2010,740,2210,1010),q((.13,.17,.33))); c.drawOval(skia.Rect.MakeLTRB(1960,900,2260,1100),q((.80,.84,.92)))
-        P=skia.Path(); P.addPoly([skia.Point(*z) for z in((2040,868),(2064,838),(2150,838),(2176,868))],True); c.drawRect(skia.Rect.MakeLTRB(2056,866,2160,918),q((.20,.13,.12))); c.drawPath(P,q((.86,.89,.95))); c.drawRect(skia.Rect.MakeLTRB(2090,876,2122,902),q((1.,.74,.30))); c.drawLine(2106,876,2106,902,skia.Paint(StrokeWidth=3,Color4f=skia.Color4f(.2,.13,.1,1))); r=np.random.RandomState(4)
-        for i in range(46): x,y,v=r.uniform(2016,2198),r.uniform(0,254),r.uniform(60,110); c.drawCircle(x+4*math.sin(p*3+i),752+(y+v*p)%254,r.uniform(1.6,3.4),q((.97,.98,1.)))
+        c.clipPath(skia.PathBuilder().addRect(skia.Rect.MakeLTRB(2016,752,2198,1006)).detach() if hasattr(skia,'PathBuilder') else _rect(2016,752,2198,1006)); q=lambda col:skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*col,1)); c.drawRect(skia.Rect.MakeLTRB(2010,740,2210,1010),q((.07,.09,.17))); [c.drawLine(2010+r0.uniform(0,180),752+z,2030+r0.uniform(0,190),754+z+r0.uniform(-3,3),skia.Paint(AntiAlias=True,StrokeWidth=5,Color4f=skia.Color4f(.08+z*.0006,.11+z*.0007,.20+z*.0010,.8))) for r0 in(np.random.RandomState(2),) for z in range(0,180,3)]; c.drawOval(skia.Rect.MakeLTRB(1960,900,2260,1100),q((.44,.50,.62))); c.drawOval(skia.Rect.MakeLTRB(1990,936,2300,1120),q((.56,.61,.70)))
+        P=skia.Path(); P.addPoly([skia.Point(*z) for z in((2040,868),(2064,838),(2150,838),(2176,868))],True); c.drawRect(skia.Rect.MakeLTRB(2056,866,2160,918),q((.20,.13,.12))); c.drawPath(P,q((.62,.67,.76))); c.drawRect(skia.Rect.MakeLTRB(2090,876,2122,902),q((1.,.74,.30))); c.drawLine(2106,876,2106,902,skia.Paint(StrokeWidth=3,Color4f=skia.Color4f(.2,.13,.1,1))); r=np.random.RandomState(4)
+        for i in range(46): x,y,v=r.uniform(2016,2198),r.uniform(0,254),r.uniform(60,110); c.drawCircle(x+4*math.sin(p*3+i),752+(y+v*p)%254,r.uniform(1.6,3.4),q((.84,.88,.93)))
+        for a_ in((2018,752,2018,1006),(2196,752,2196,1006),(2016,754,2198,754)): c.drawLine(*a_,skia.Paint(AntiAlias=True,StrokeWidth=11,Color4f=skia.Color4f(.12,.07,.05,1)))
     if u>=0: Y.ink(S,f,('winter28',k),(2014,750,2200,1007),860)
     patchglow(S,345,30,170,90,(1.0,.62,.20),.6*max(0,min(1,u*4))*(1-.5*min(1,u)))
     for sd in(-1,1):
@@ -221,7 +222,7 @@ def rubble(S):
 def joiners(S,t,L):
     """from the right they press after the parade: far ones along the wall, dark ones close to the lens"""
     stream(S,t,S.gr[2],((1330,330,120,260),(1000,270,110,200),(720,190,80,150),(480,120,50,110)),light=L,rate=3.8,speed=2.,seed=11); patchglow(S,622,190,110,80,(1.,.42,.10),.8)
-def fronts(S,t,L): stream(S,t,S.fr[1],((1500,760,60,660),(700,850,50,540),(-100,890,40,500),(-1300,860,50,620)),light=L(hz=(1,2,0),nr=(40,340,.74)),rate=2.2,speed=2.6,seed=12,shadow=.6)
+def fronts(S,t,L): stream(S,t,S.fr[1],((1500,790,60,600),(760,860,50,430),(-100,890,40,400),(-1300,870,50,540)),light=L(hz=(1,2,0),nr=(40,340,.74)),rate=2.2,speed=2.6,seed=12,shadow=.6)
 def parade(S,t):
     p=step(t); S.camera(keys(t,[(T3,330),(T4,40,smooth)]),keys(t,[(T3,80),(T4,90)]),0,keys(t,[(T3,1.36),(T4,1.14,smooth)]),keys(t,[(T3,1.6),(T4,-1.2)])); shake(S,t,[(9.25,.45),(10.75,.2)],trem=3); L=hell()
     yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L)); bats(S,t); gags.nest(S,628,-392,58,t,'eggs',z=330); patchglow(S,HX+OFF[0],HY-160,900,420,(.30,.11,.03),1.); upward(S,t,L,.9); pit(S); crater(S,'back'); rubble(S); door_(S,t); joiners(S,t,L); goes(S,t,L,(0,250))
@@ -233,13 +234,14 @@ def parade(S,t):
 SOW=[(12.,(300,260,230)),(12.125,(270,274,262)),(12.25,(236,290,300)),(12.375,(200,308,345)),(12.5,(160,328,400)),(12.625,(116,352,480)),(12.75,(70,390,590)),(12.875,(20,440,760)),(13.,(-10,530,1020)),(13.125,(-28,700,1420)),(13.25,(-38,950,1950)),(13.375,(-40,1290,2700)),(13.5,(-40,1740,3700)),(13.625,(-40,2280,4900)),(13.75,(-40,2730,5900)),(13.875,(-40,3000,6500))]
 def runner(S,x,y,h,k):
     """the sow from in front: x,y = the ground under her, h = the height of her body. He sits on her back and looks where she comes from; his tail hangs over her brow"""
-    a=(0,-.07)[k%2]*h if k<11 else 0; f=k//2%2; s=h/1491.; tl=(-4,5)[f]; q=y+a
+    a=(0,-.07)[k%2]*h if k<11 else 0; f=k//2%2; s=h/1491.; tl=(-4,5)[f] if k<10 else 1.5; q=y+a
     S.sprite(C+f'rider_{f}.png',x+tl*h*.004,q-h*.74,h=h*.74,anchor=(.5,1.),rot=-tl*2.2,shadow=.4); S.sprite(C+f'front_{f}.png',x,q,h=h,anchor=(.5,.985),rot=tl*.6,shadow=.5,shadow_off=(0,h*.02),shadow_blur=h*.03)
-    w=h*.80; S.sprite(C+f'sowhead_{k%2}.png',x-tl*h*.004,q-h*.52,w=w,rot=tl,shadow=.5,shadow_off=(0,h*.03),shadow_blur=h*.04)
+    w=h*.80; S.sprite(C+f'sowhead_{k%2 if k<10 else 0}.png',x-tl*h*.004,q-h*.52,w=w,rot=tl,shadow=.5,shadow_off=(0,h*.03),shadow_blur=h*.04)
 def sow(S,t):
     p=step(t); S.camera(-40,keys(t,[(T4,110),(DUR,60)]),0,keys(t,[(T4,1.24),(DUR,1.36)]),keys(t,[(T4,2.),(DUR,-2.)])); shake(S,t,trem=6); L=hell()
     yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L)); bats(S,t); patchglow(S,HX+OFF[0],HY-160,900,420,(.30,.11,.03),1.); upward(S,t,L,1.1); pit(S); crater(S,'back'); rubble(S); door_(S,t); goes(S,t,L,(0,250)); head(S,pick(p,[(0,'right'),(12.375,'open'),(12.75,'cross')])); small_life(S,t,L); redon(S,t,L); crater(S,'front'); tooth(S,t,L); lifted(S,t,.9); joiners(S,t,L)
     gags.queue(S,[(-470-i*62,452+i*9) for i in range(6)],112,t,'stand',shoes=3); gags.official(S,-400,462,130,t,'shoes',u=min(1,(p-12)/1.2),flip=False)
+    stream(S,t,S.fr[1],((1500,760,60,660),(760,850,50,540),(330,1010,40,480)),light=L(hz=(1,2,0),nr=(40,340,.74)),rate=1.6,speed=2.2,seed=12,shadow=.6)
     X=-760+(p-12)*680; [one(S,t,m,X+270+i*130,500+i*10,220,face=1,gait='run',light=L,seed=i) for i,m in enumerate(('kk_hat_frog','pegleg_dancer'))]; gags.goose(S,X,512,210,t,'run',shadow=.5)
     x,y,h=pick(p,SOW); runner(S,x,y,h,int(round((p-12)*8))); post(S)
 def draw(S,t):

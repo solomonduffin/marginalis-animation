@@ -43,4 +43,5 @@ def home(S,t):
     p=step(t+1e-4); y=float(LY.by(XH))+5; bo='reach'; hf=0; ti=2*math.sin(p*1.6); ln=1+.8*math.sin(p*1.3+.6)
     hd=pick(p,[(-99,'smile'),(-6,'smile'),(-2.25,'up'),(-1.25,'wink'),(-1.125,'up'),(-.375,'smile'),(1.5,'wink'),(1.625,'smile'),(2.5,'o'),(2.875,'smile'),(3.5,'see'),(4.125,'front'),(4.375,'smile'),(5.0,'front'),(5.75,'wink'),(5.875,'front'),(7.,'smile')])
     if 4.375<=p<5.: hf=1          # it, too, sees the hare
+    import jokes18 as JK; JK.front(S,t)
     put(S,XH,y,bo,hd,ln,ti,0,hf)

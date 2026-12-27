@@ -70,7 +70,7 @@ class Cards:
     """a list of put() turned into arrays; the ones that turn to the camera get their direction in frame()"""
     def __init__(c,W,J,L):
         n=len(L); c.n=n; g=lambda i,d=None:np.array([l[i] for l in L],float); s,u,h=g(1),g(2),g(3); c.s=s; X,Z=at(s,u); H=height(s,u); a=[J[l[0]] for l in L]; asp=np.array([q['w']/q['h'] for q in a]); c.pos=np.stack([X,H+g(4),Z],1); w=np.array([l[16] if l[16] else 0. for l in L]); c.h=h; c.w=np.where(w>0,w,h*asp)*g(14)*np.where([l[5] for l in L],-1,1); c.rot=np.radians(g(6)); c.fix=np.array([l[7] is not None for l in L]); c.yaw=np.radians(np.array([l[7] or 0. for l in L]))+head(s)
-        c.que=np.flatnonzero(np.array([l[11] is not None and l[11]==.5 for l in L])); c.look=np.array([-1. if q['face']=='left' else 1. for q in a]); c.uv=np.array([q['uv'] for q in a]); c.arr=np.array([q['arr'] for q in a]); c.col=np.concatenate([np.array([l[8] for l in L],float),g(9)[:,None]],1); c.ex=np.stack([np.array([q['layer'] for q in a],float),g(10),g(11),g(12)],1)
+        c.leg=np.flatnonzero(np.array([l[0]=='sq_antler_big' for l in L])); c.que=np.flatnonzero(np.array([l[11] is not None and l[11]==.5 for l in L])); c.look=np.array([-1. if q['face']=='left' else 1. for q in a]); c.uv=np.array([q['uv'] for q in a]); c.arr=np.array([q['arr'] for q in a]); c.col=np.concatenate([np.array([l[8] for l in L],float),g(9)[:,None]],1); c.ex=np.stack([np.array([q['layer'] for q in a],float),g(10),g(11),g(12)],1)
         e=.6; gs=(height(s,u+e)-height(s,u-e))/(2*e); c.tilt=np.arctan(gs)*g(13)
     def frame(c,r0,f0,sel=None,extra=None):
         r=np.where(c.fix[:,None],np.stack([np.cos(c.yaw),0*c.yaw,-np.sin(c.yaw)],1),np.array(r0)[None]); up=np.array([0,1.,0])[None]; ro=c.rot+(extra if extra is not None else 0)-c.tilt; co,si=np.cos(ro)[:,None],np.sin(ro)[:,None]; R=(r*co-up*si)*c.w[:,None]; U=(up*co+r*si)*c.h[:,None]
@@ -95,6 +95,7 @@ def draw(S,t):
             i=np.flatnonzero(ok&(STARS[:,3]==n)); k=STARS[i,2:3]
             if len(i): S.points(np.stack([x[i],y[i]],1),STARS[i,2]*62,np.concatenate([np.repeat(np.array([[1.35,1.12,.78]]),len(i),0),np.full((len(i),1),.95*he)],1),rot=STARS[i,4],img=f'assets/cut/s10/star{n:02d}.png')
     ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.9,12.05,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,statk=.8*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=hx(mix((.80,.72,.72),(.52,.59,.76)),(.74,.66,.72)),low=mix((.42,.15,.03),(.10,.10,.12)),hotk=.25+.30*he,wide=0.,mayk=1.,**sky)
+    S.fix.col[S.fix.leg,3]=float(W.look_d(S.fix.pos[S.fix.leg[0]])>1.75)      # the ox giant: we are through between his legs before they fill the picture
     if t>10.:      # R19: every head in the queue turns after the golden statue
         q=S.fix; i=q.que; side=(q.pos[i]-np.array([X,0,Z]))@W.r0; q.w[i]=np.abs(q.w[i])*np.where(side>0,-1,1)*q.look[i]
     D=[S.fix.frame(W.r0,W.f0,extra=places.sway(S.fix,p)),S.riv.frame(W,t,p,c),places.litter(S,W,t,p,(ss,su_,sy),inn),places.movers(S,W,t,p,c),S.riv.launch(W,t,p),places.sparks(S,W,t,c)]

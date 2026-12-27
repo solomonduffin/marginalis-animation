@@ -85,7 +85,7 @@ RIDERS=[(n,) for n in('div_orange_skirt','kk_flag_goblin','in_archer','griet','h
 def blade(S,t):
     u=t-T1; h=t-HITB; p=step(t); q=debris_time(max(0.,h)); CX,CY=330.,-140.; S.camera(CX+keys(t,[(T1,0),(HITB,0),(T2,60)]),CY,0,keys(t,[(T1,1.05),(HITB+.25,1.05),(T2,1.16,ease_in)]),keys(t,[(T1,-1.),(HITB,-1.),(HITB+.25,1.),(T2,5.,ease_in)])); shake(S,t,[(HITB,1.)],trem=5 if h>.25 else 0); S.edge=.85
     m=S.m; V=S.cr.V; dark=ramp(t,T1,HITB)
-    fx=dict(tint=(.62+.16*dark,.47+.19*dark,.50+.12*dark))
+    fx=dict(tint=(.50+.26*dark,.37+.28*dark,.42+.20*dark))
     S.sprite(V['sky'],-1300,-640,scale=.95,anchor=(0,0),z=9000,**fx)
     for n in('far','patmos','july','clump_far','water','clump_b','bank','hedge','bank2','clump_a','bush_a','bush_b','field'): valley.plane(S,V,n,m.SET,**fx)
     # birds: at the blow they all rise at once and for a moment keep the shape of the hills they sat on
@@ -115,8 +115,8 @@ def blade(S,t):
     k=back_out(min(1,max(0,h)/.10)) if h>0 else 0
     if k>0:
         g=S.lip; bx=g.base[g.vs,0]; f_=g.base[g.vs,1]; r=g.r[g.vs]; an=np.radians((r[:,0]-.5)*50+(8+14*f_)*(1+.0*h)+min(1,max(0,h-.25)*2)*18); X0=g.V[:,0]-bx; Y0=g.V[:,1]*k*(1+.15*r[:,1]); co,si=np.cos(an),np.sin(an); W=np.stack([bx+390+co*X0-si*Y0,GY+14+20*(r[:,2]-.5)+si*X0+co*Y0,-20-40*r[:,3]+.25*Y0],1); R.begin(); R.draw(S.fieldt,g,W,g.UV,hgt=30+r[:,4]*30,op=1.,dm=g.dm,k=.45,rimk=.8,tint=(1.25,1.02,.86),vell=(.84,.70,.52),crack=.35,shmin=.4); R.end(.9)
-    S.sprite(V['field'],-120,GY+12,scale=1.28,anchor=(0,0),tint=tuple(v*(.62+.26*dark) for v in(1.0,.86,.84)),shadow=.5,shadow_off=(0,-8),shadow_blur=20)
-    S.sprite(V['field'],-1000,GY+10,scale=1.28,anchor=(0,0),tint=tuple(v*(.62+.26*dark) for v in(1.0,.86,.84)),shadow=.5,shadow_off=(0,-8),shadow_blur=20)
+    S.sprite(V['field'],-120,GY+12,scale=1.28,anchor=(0,0),tint=tuple(v*(.50+.38*dark) for v in(1.0,.86,.84)),shadow=.5,shadow_off=(0,-8),shadow_blur=20)
+    S.sprite(V['field'],-1000,GY+10,scale=1.28,anchor=(0,0),tint=tuple(v*(.50+.38*dark) for v in(1.0,.86,.84)),shadow=.5,shadow_off=(0,-8),shadow_blur=20)
     # clods, crumbs, flakes of paint: they hang still for two poses
     if h>=0:
         r=np.random.RandomState(12); n=900; a=r.rand(n,7); x0=-1100+1560*a[:,0]**.55+390; v=500+1500*a[:,1]**1.4*(.5+.7*a[:,0]); vx=(a[:,2]-.35)*900; qq=q+.10; x=x0+vx*qq; y=GY+10-v*qq+900*qq*qq; z=3+20*a[:,3]**4+4*a[:,4]; col=np.array([(.30,.18,.10),(.22,.13,.08),(.78,.68,.50),(.42,.27,.15),(1.6,.62,.14)])[(a[:,5]*4.4).astype(int)]; S.points(np.stack([x,y],1),np.stack([z,z*(.4+.6*abs(np.sin(qq*12+a[:,6]*9)))],1),np.concatenate([col,np.ones((n,1))],1),rot=a[:,6]*360+qq*500*(a[:,2]-.5),img=S.cr.chip)
@@ -206,8 +206,8 @@ def split(S,t):
     S.sprite(S.page_,0,-40,w=3300*1.35,tint=(.42,.30,.30),sat=.7); T=TR.tear(S,0,-150,480,t,grow=.45,reach=2.2,ring=0.,arc=0.,amb=(.7,.55,.48)); cold_=night(at=(0,-150),amb=(.30,.26,.36),key=(1.5,1.36,1.28),rim=(3.4,2.7,3.3),fog=(.66,.54,.66)); cold_['hz']=(20,150,.5); cold_['nr']=(200,600,.6)
     rings(S,t,S.small,0,-150,rate=60,life=1.5,h=(9,80),black=(0,1),light=cold_,seed=4,keep=(0,-190,215))
     for i,(x,y) in enumerate(((-560,-560),(560,-600),(-200,-760),(240,-740))): stream(S,t,S.C[i%4],((0,-150,30,20),(x*.45,y*.45-60,70,90),(x,y,160,200),(x*1.9,y*1.35,260,320)),rate=6,speed=2.2,air=True,light=cold_,seed=i+11,part=[(0,-250,170)])
-    d=26+80*g; R=S.R3; R.glow=(.0,(1.2,.5,.15),0,1.); R.begin()
-    a=S.hell2.put(-d,FY,(.965,.70),.94,-5-2*g); a.draw(10,amp=.8,ember=1.,thick=26.,shm=(.55,1.14)); b=S.val2.put(d,FY-8,(.030,.76),1.0,5+2*g); b.draw(40,amp=.8,ember=.55,thick=26.,shm=(.55,1.10)); R.end(.9)
+    d=44+166*g; kk=HH/372.; hx_,hy_=128+104*g,-380+84*g; R=S.R3; R.glow=(.0,(1.2,.5,.15),0,1.); R.begin()
+    a=S.hell2.put(-d,FY,(.965,.70),.94,-5-2*g); tug(a,1.,.47,-hx_+58,FY+hy_); a.draw(10,bend=a.pull,amp=.8,ember=1.,thick=26.,shm=(.55,1.14)); b=S.val2.put(d,FY-8,(.030,.76),1.0,5+2*g); tug(b,0.,.52,hx_-58,FY+hy_+16); b.draw(40,bend=b.pull,amp=.8,ember=.55,thick=26.,shm=(.55,1.10)); R.end(.9)
     # what is deep down between his feet: another valley, at night, one window lit
     ny=520-26*g; S.sprite(S.cr.V['hedge'],0,ny+70,h=120,tint=(.16,.24,.62),opacity=ramp(g,.15,.5)); S.sprite(S.cr.V['castle'],-6,ny,h=190,anchor=(.5,.75),tint=(.26,.36,.85),opacity=ramp(g,.15,.5)); 
     if g>.4: S.points([(-34,ny-46)],[(9,13)],(2.6,1.9,.7,1),img=S.sq); S.points([(-34,ny-46)],[(60,60)],(.5,.32,.08,.5),blend='add')
@@ -215,12 +215,29 @@ def split(S,t):
     flames(S,t,[(*a.at(.955,.06+.62*i/8),.6+.5*rnd('q1',i)) for i in (0,1,8)],(150,300),7,op=.92); flames(S,t,[(*b.at(.045,.10+.56*i/8),.35+.55*rnd('q2',i)) for i in (0,1,8)],(130,260),9,op=.92)
     # they jump from one land to the other behind his back
     for i in range(7):
-        c=(t*.85+i/7)%1; X=-620+1240*c; Y=-10-300*math.sin(c*math.pi)+rnd('jy',i)*60+150; 
+        c=(t*.85+i/7)%1; X=-620+1240*c; Y=-600*math.sin(c*math.pi)+rnd('jy',i)*60+140; 
         if 60<abs(X): one(S,t,JUMP[(int(t*.85+i/7)*7+i)%len(JUMP)],X,Y,170,rot=-30+70*c,face=1,gait='run',rate=2.6,anchor='mid',light=lt,seed=i)
     gang(S,t,('div_white_lifter','kk_ringstaff_bird','in_pink_asura','red_ape'),*a.at(.955,.56),-430,165,520,300,-1,lt,40); gang(S,t,('div_spotted','kk_ear_dog','tr_jinn_green','cn_leaner'),*b.at(.05,.60),430,165,520,300,1,lt,50)
-    with CF.lit_by(S,T): stuck(S,-(.12+.20*g)*HH-78,FY+6,215,-104); kk=HH/372.; hl=a.at(.964,.41); hr=b.at(.036,.47); CF.fool(S,0,FY,HH,t,'SPLIT','worry',gap=.05+.95*g,wind=.8,hands=('fist','fist'),q=dict(hL=(hl[0]/kk,(hl[1]-FY)/kk),hR=(hr[0]/kk,(hr[1]-FY)/kk),lean=5*math.sin(g*6)),look='left' if (p-T3)%1<.5 else 'right')
+    with CF.lit_by(S,T): stuck(S,-(45+75*(.15+1.25*g))*kk-86,FY+6,215,-104); hv=max([0]+[1-abs(p-h_)*3 for h_ in HEAVE]); sw=(1 if int((p-T3)*2)%2 else -1); CF.fool(S,0,FY,HH,t,'SPLIT','worry',gap=.15+1.25*g,wind=.8,shake=.7,hands=('fist','fist'),hold=fistful(S),q=dict(hL=(-hx_/kk,hy_/kk),hR=(hx_/kk,(hy_+16)/kk),lean=sw*(13-9*hv),head=-sw*8),look='left' if (p-T3)%1<.5 else 'right')
     sparks(S,t,-960,960,-300,540,200,5); post(S)
 GANG='div_white_lifter kk_ringstaff_bird in_pink_asura red_ape div_spotted kk_ear_dog tr_jinn_green cn_leaner'.split(); JUMP='in_archer kk_frog_lamp cock_runner kk_black_hare hs_beak_warder strap_head kk_lute kk_flag_goblin hs_grey_dog mirror_fan sk_walker cn_guard_snake griet kasa_walker tr_jinn_mauve fish_dancer kk_drum_fish beast_blue lute_walker kk_mallet'.split()
+def fistful(S):
+    """the torn corner of the paper that sticks out of each fist towards the edge it belongs to"""
+    def pic(c,col):
+        G=lambda r,g,b,a0=1.:skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([(-34,0),(-112,0)],[skia.Color4f(r,g,b,a0).toColor(),skia.Color4f(r,g,b,0).toColor()]))
+        p=skia.Path(); p.moveTo(6,-8); p.lineTo(-26,-20); p.lineTo(-56,-24); p.lineTo(-120,-62); p.lineTo(-120,52); p.lineTo(-64,22); p.lineTo(-30,16); p.lineTo(6,9); p.close(); c.drawPath(p,G(*col))
+        q=skia.Path(); q.moveTo(0,-2); q.lineTo(-120,-22); q.lineTo(-120,-62); q.lineTo(-56,-24); q.close(); c.drawPath(q,G(1,.86,.62,.6))
+        def line(P,w):
+            k=G(.10,.04,.02); k.setStyle(skia.Paint.kStroke_Style); k.setStrokeWidth(w); l=skia.Path(); l.moveTo(*P[0]); [l.lineTo(*v) for v in P[1:]]; c.drawPath(l,k)
+        line([(6,-8),(-26,-20),(-56,-24),(-120,-62)],5); line([(6,9),(-30,16),(-64,22),(-120,52)],5); line([(0,0),(-120,-22)],2.5); line([(0,3),(-120,18)],2.5)
+    def hold(H):
+        for k,s,col in(('L',1,(.66,.26,.10)),('R',-1,(.58,.52,.30))): x,y=H[k][:2]; S.draw2d(lambda c,col=col:pic(c,col),key='s27fist'+k,w=290,h=200,x=x,y=y,sx=s,sy=1,res=2)
+    return hold
+def tug(L,u,v,x,y):
+    """the torn edge of a sheet comes to a point in his fist: the corner of a crease nearest to (u,v) is drawn to the place (x,y)"""
+    V=L.g.V; i=int(np.argmin(((V[:,0]/L.w-u)*3)**2+(V[:,1]/L.h-v)**2)); u0,v0=V[i,0]/L.w,V[i,1]/L.h; X0,Y0=L.at(u0,v0); X0+=(26 if u0<.5 else -26); a,k=L.M[5],L.M[4]; dx,dy=(x-X0)/k,(y-Y0)/k; c,s=math.cos(a),math.sin(a); DX,DY=c*dx+s*dy,-s*dx+c*dy
+    def f(U,W,X,Y): w=np.exp(-(((U-u0)*L.w/190)**2+((W-v0)*L.h/150)**2)); return X+DX*w,Y+DY*w
+    L.pull=f
 def crowd_on(S,t,L,lt,sd,n,ur,vr):
     """demons at work all over a sheet"""
     p=step(t); N=sorted((vr[0]+(vr[1]-vr[0])*rnd('cv',sd,i)**.8,ur[0]+(ur[1]-ur[0])*rnd('cu',sd,i),i) for i in range(n))
@@ -240,7 +257,7 @@ def whole(S,t):
     flames(S,t,[(*a.at(.03+.94*i/24,.045),.6+.6*rnd('w1',i)) for i in range(25)],(120,260),11); flames(S,t,[(*b.at(.04+.93*i/24,.05),.5+.7*rnd('w2',i)) for i in range(25)],(110,240),13); flames(S,t,[(*a.at(.95,.15+.8*i/10),.5+.6*rnd('w3',i)) for i in range(11)],(100,200),15)
     for i,(x,y) in enumerate(((-900,-620),(900,-640),(-1500,-240),(1500,-260))): stream(S,t,S.C[i],((0,-40,30,24),(x*.45,y*.55-80,90,90),(x,y,200,210),(x*1.7,y*1.1,330,330)),rate=7,speed=2.4,air=True,light=cold_,seed=i+61,part=[(0,-40,230)])
     for L_,sd in((a,1),(b,2)): far(S,t,S.small,[L_.at(u_,.50) for u_ in(.05,.35,.65,.93)],n=300,h=(20,44),rows=5,depth=110,z=0,light=lt,seed=sd)
-    with CF.lit_by(S,T): kk=400/372.; hl=a.at(.985,.36); hr=b.at(.02,.40); CF.fool(S,20,330,400,t,'SPLIT','shock',gap=.55+.2*math.sin(p*5),hands=('fist','fist'),q=dict(hL=((hl[0]-20)/kk,(hl[1]-330)/kk),hR=((hr[0]-20)/kk,(hr[1]-330)/kk)))
+    with CF.lit_by(S,T): kk=400/372.; hl=a.at(.985,.36); hr=b.at(.02,.40); CF.fool(S,20,330,400,t,'SPLIT','shock',gap=.55+.2*math.sin(p*5),hands=('fist','fist'),hold=fistful(S),q=dict(hL=((hl[0]-20)/kk,(hl[1]-330)/kk),hR=((hr[0]-20)/kk,(hr[1]-330)/kk)))
     for i,(x,y) in enumerate(((-1600,-880),(-1440,-720),(1540,-660),(530,-900),(1300,-940),(-1130,-560))):          # the painted flowers of the border catch fire one after the other
         v=ramp(p,10.75+.2*i,11.1+.2*i); flames(S,t,[(x-26,y+40,v),(x+20,y+50,v*.8)],(110,230),90+i)
     sparks(S,t,-1700,1700,-700,900,320,8,up=900.)

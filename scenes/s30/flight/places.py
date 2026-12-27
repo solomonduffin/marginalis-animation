@@ -48,7 +48,7 @@ def build(L,J):
     # ------------------------------------------------ WINTER: trunks, snow, the lit house
     for i,(n,s,u,h) in enumerate([('trunk0',76.6,1.75,8),('trunk1',78.5,-3.6,7.5),('trunk1',80,4.2,8),('trunk0',81.5,-2.3,8.5),('w_ltree',83,6.6,8),('w_ltree',84.5,-6.2,7.6),('trunk1',86.8,2.8,8.5),('trunk0',88.5,-4.0,7.5),('w_oak',91,-7.5,9.5),('trunk0',92,3.9,7.5),('trunk1',95.,-2.0,8.5),('w_ltree',85,11,9),('w_ltree',89,-11,9),('w_oak',93,10,10),('w_ltree',80,-10,9),('w_ltree',94,15,9),('w_ltree',87,17,9),('w_ltree',83,-16,9)]): P(n,s,u,h,y=-.15,flip=i%3==1,tint=(.62,.66,.82) if n=='w_oak' else (.80,.86,1.02) if n[:2]=='tr' else (.75,.8,1.),cold=1.)
     for i in range(22): u=(6.2+1.7*(i//2)+R('we',i))*(1 if i%2 else -1); P('w_oak' if i%4==0 else 'w_ltree',95.4+1.6*R('wf',i),u,7.5+2.5*R('wg',i),y=-.2,flip=i%3==0,tint=(.55,.60,.78),cold=1.)      # the edge of the wood hides what burns behind it
-    P('sq_antler_big',75.2,.5,8.4,y=-.2,tint=(.9,.8,.75)); P('in_dog_dragon',97.5,-3.4,4.4,y=-.1,tint=(.85,.82,.85)); P('w_house',90,7.2,5.4,y=-.3,tint=(.95,.95,1.1),cold=1.); P('w_house',86,-9.5,4.,y=-.3,flip=True,tint=(.8,.85,1.05),cold=1.)
+    P('sq_antler_big',75.2,.62,9.6,y=-.25,tint=(1.25,1.08,.98)); P('in_dog_dragon',97.5,-3.4,4.4,y=-.1,tint=(.85,.82,.85)); P('w_house',90,7.2,5.4,y=-.3,tint=(.95,.95,1.1),cold=1.); P('w_house',86,-9.5,4.,y=-.3,flip=True,tint=(.8,.85,1.05),cold=1.)
     P('wblue',87.6,1.5,1.2,cold=1.)
     # ------------------------------------------------ THE GOOD VALLEY, folded: walls of ploughland and meadow stand up, everything on them leans
     P('castle',114,-9.5,10,lean=.55,y=-1.4); burn(L,113.8,-11,5,6.6,3,2.6); P('knoll',119,9.5,9,lean=.5,y=-.8); P('town0',124,-15,9,lean=.4); burn(L,123.8,-15,6,5,3,3); P('town1',121,17,8,lean=.4); burn(L,120.8,17,5,5,3,3)
@@ -194,15 +194,19 @@ def actors(S,W,t,p,c):
     if t>10.9:
         x3,y3,z3=(lambda q:(lambda a:(q[0]*math.cos(a)-q[1]*math.sin(a),q[0]*math.sin(a)+q[1]*math.cos(a),q[2]))(math.radians(-roll)))(W.project(S.fp))
         if z3>.7:
-            k=W.foc/z3; h=1.5*k; w=2.1*k
+            k=W.foc/z3; h=1.95*k; w=2.6*k; cold=float(F.sm(11.7,12.55,t)); fk=.86+.14*math.sin(p*23)
             def back():
                 S.sprite('assets/cut/s10/tower_back.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.46,.40,.62))
-                CF.fool(S,x3,y3+.10*k,h*.94,t,[(0,'BACKSTOP'),(12.5,'BACKHEAD',1)],'shock',tint=(.92,.84,1.04),k_light=.9,wind=.9,seed=3)
+                with S.group(keep=True) as g: CF.fool(S,x3,y3+.10*k,h*.94,t,[(0,'BACKSTOP'),(12.5,'BACKHEAD',1)],'shock',tint=(.92,.84,1.04),k_light=.9,wind=.9,seed=3)
+                S.shader(HALO,dict(g=g['tex'],k=cold*fk)); S.shader(RIM,dict(g=g['tex'],k=cold*fk))
                 S.sprite('assets/cut/s10/tower_front.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.42,.36,.56),shadow=.4,crop=(0,0,1,.8))
-            M.append((z3,go(back)))
+            M.append((z3,go(back))); M.append((z3+.01,lambda:(S.camera(0,0,0),S.shader(COLD,dict(k=cold*fk*.55,t=float(p))))))      # the light of the hole behind us falls in from the left before he comes
     return M
 
+RIM="""uniform sampler2D g; uniform float k; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); if(c.a<.004) return vec4(0.); vec3 r=c.rgb/c.a; float a=0.,b=0.; for(int i=1;i<=6;i++){ a+=1.-texture(g,v+vec2(-.0010,.0006)*float(i)).a; b+=1.-texture(g,v+vec2(.0008,.0010)*float(i)).a; } a/=6.; b/=6.; r*=mix(vec3(1.),vec3(1.12,1.02,1.22),k); r+=k*(vec3(.45,1.15,2.1)*pow(a,1.1)+vec3(1.25,.40,1.75)*pow(b,1.3)); return vec4(r*c.a,c.a); }"""
+HALO="""uniform sampler2D g; uniform float k; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; float a=0.,n=0.; for(int j=1;j<=4;j++) for(int i=0;i<12;i++){ float w=1.2-.25*float(j),q=float(i)*.5236+float(j)*.3; a+=w*texture(g,v+vec2(cos(q)/R.x*R.y,sin(q))*.018*float(j)).a; n+=w; } a/=n; float l=k*pow(a,1.2)*1.3; return vec4(mix(vec3(.25,.45,1.2),vec3(.8,.3,1.2),smoothstep(-.1,.5,p.y))*l,l*.35); }"""
+COLD="""uniform float k,t; vec4 image(vec2 p){ float x=p.x/(R.x/R.y); vec2 d=p-vec2(-2.1,-.35); float an=atan(d.y,d.x),r=length(d); float ray=.55+.45*smoothstep(.35,.75,vnoise(vec2(an*9.,t*1.3))); float f=exp(-r*1.15)*(1.-smoothstep(-.9,.35,x))*ray; vec3 c=mix(vec3(.30,.55,1.35),vec3(.85,.30,1.25),smoothstep(-.5,.5,an)); return vec4(c*f*k*1.5,f*k*.25); }"""
 REACH=dict(pose='STOP',lean=-14,head=4,hx=-10,hL=(-200,-236),LH='palm',zL=4.6,aL=-52,hR=(26,-352),RH='back',zR=1.7,aR=-30,eR=1.,sk=-4,c1=44)      # the pose of the very first picture: one hand past the lens after the statue, the other holds the crown
 def fool_place(S):
     """his tower at the end stands where the camera of 13.2 s wants it: left third, his whole back"""
-    c=F.cam(13.2); a=math.radians(c['yaw']); z,x,y=3.65,-1.52,-1.42; S.fp=(c['X']+math.sin(a)*z+math.cos(a)*x,c['y']+y,c['Z']+math.cos(a)*z-math.sin(a)*x)
+    c=F.cam(13.2); a=math.radians(c['yaw']); z,x,y=3.65,-1.42,-1.50; S.fp=(c['X']+math.sin(a)*z+math.cos(a)*x,c['y']+y,c['Z']+math.cos(a)*z-math.sin(a)*x)

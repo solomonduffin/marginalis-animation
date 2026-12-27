@@ -34,3 +34,11 @@
 ## 27 December, 05:25: first previews of the six chaos scenes
 All six hold together as scenes already. Best: the head in the threshing floor (s28), the sun as a cork (s29), the bull and the stars (s30), the crowd of lights before the many-headed one (s32). Corrections written into the orders: s31 (paper devils at the climax thin out to haze, must be solid, larger, fewer), s27 (the great fold is too regular and gives s15 away; he must pull), small ones for the others.
 Nose: s06 and s07 have it too and go through a round of judges.
+- 05:27: s06 and s07 through the judges: both understood; in the blind test old nose against new nose the new one was picked both times. The strangers' other notes are about accepted parts and stay unanswered on purpose.
+- s26 is final after three rounds.
+
+## 27 December, 05:42: opening final, s15 in repair
+- s21, s22, s23, s24, s02 and s40 are final. In s24 the builder went beyond the order (a cut to a nearer view, so that the flake in the hand is seen; the older man lays the bundle on the younger one's back): looked at it, confirmed, it is the better scene.
+- s02: the Fool's straight arm at 22 to 24 s stays, he was to be left as he is.
+- s15 (18 s): story clear, but the wall behind him at the blanket loses the place, and the Marotte appears from nowhere: both in the order now. The trim in edit/film.json is gone.
+- s40 to s16: no visible change at the cut.

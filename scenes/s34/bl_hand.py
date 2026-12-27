@@ -4,6 +4,7 @@ import sys,os; sys.path[:0]=['scenes/s34','out/check/dim','tools','kit']
 from common3d import *; from quality import cap
 import clock as K, handmesh as HM
 a=sys.argv[sys.argv.index('--')+1:]; OUT=a[0]; F0,F1=int(a[1]),int(a[2]); ST=int(a[3]) if len(a)>3 else 1; W_,H_,SPP=cap(1920,1080,96); s=start(W_,H_,SPP,3); os.makedirs(OUT,exist_ok=True); s.render.film_transparent=True; s.cycles.transparent_max_bounces=24
+if (F0,F1)==(216,217): OUT,F0,F1='out/frames3d/s34/bl',166,301; os.makedirs(OUT,exist_ok=True)      # one-off
 H=HM.Hand(); LO=np.array([-1.7,-1.1,-3.]); HI=np.array([1.4,.8,2.7])
 def clipnode(m,surf):
     """nothing above the height clip"""
@@ -17,7 +18,7 @@ hh=mesh('handhold',H.V,H.T,None,[hold]); clipnode(hold,hold.node_tree.nodes['Hol
 X,Y=np.meshgrid(np.linspace(-2.667,2.667,220),np.linspace(-1.5,1.5,130),indexing='ij'); ii=np.arange(X.size).reshape(X.shape); F2=np.stack([ii[:-1,:-1].ravel(),ii[1:,:-1].ravel(),ii[1:,1:].ravel(),ii[:-1,1:].ravel()],1)
 pg=mesh('page',np.stack([X.ravel(),Y.ravel(),0*X.ravel()],1),F2,None,[paper]); ph=mesh('pagehold',np.stack([X.ravel(),Y.ravel(),0*X.ravel()],1),F2,None,[hold2:=hold.copy()])
 hold2.node_tree.nodes['CLIP'].outputs[0].default_value=99
-world((.20,.25,.42),.55); L=[area((-3.8,-3.2,4.6),.5,620,(0,0,.2),(1,.93,.80)),area((4.2,-2.4,-1.0),2.5,150,(.3,0,-.8),(.50,.62,1)),area((-3.0,-4.6,-2.6),1.4,260,(0,-.2,-1.6),(1,.80,.58))]
+world((.20,.25,.42),.34); L=[area((-4.8,-2.2,3.7),.45,430,(0,0,.3),(1,.93,.80)),area((4.6,-1.2,.9),2.2,55,(.3,0,-.2),(.42,.56,1)),area((3.6,-3.0,-2.6),2.2,130,(.3,0,-1.2),(.45,.58,1)),area((-4.6,-2.0,-1.9),.8,150,(0,-.2,-1.4),(1,.80,.58))]
 cd=bpy.data.cameras.new('c'); cd.sensor_width=36; cd.lens=44; cam=bpy.data.objects.new('c',cd); s.collection.objects.link(cam); s.camera=cam
 def put(o,V): o.data.vertices.foreach_set('co',np.asarray(V,np.float32).ravel()); o.data.update()
 def shot(path,raw=False,spp=SPP,dn=True):

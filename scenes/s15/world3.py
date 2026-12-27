@@ -40,7 +40,6 @@ def update3(n):
     if B:
         for w_ in POP: w_['o'].hide_render=True
 a=sys.argv[sys.argv.index('--')+1:]
-if a[0].endswith('/t1'): a=['out/frames3d/s15_v3','all']      # the first test took the place of the real run in the line
 out=a[0]; L=geo3.need() if a[1]=='all' else []
 for x in a[1].split(',') if a[1]!='all' else []: u=x.split('-'); L+=list(range(int(u[0]),int(u[-1])+1))
 kf=float(a[2]) if len(a)>2 else 1.; W_,H_,SMP=cap(1920,1080,48); W_,H_=int(W_*kf),int(H_*kf); SMP=int(a[3]) if len(a)>3 else min(SMP,24)

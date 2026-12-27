@@ -5,11 +5,11 @@ import numpy as np,cv2,glob; from concurrent.futures import ThreadPoolExecutor
 import hand as HD, clock as K, handmesh; from geo import sm
 cv2.setNumThreads(2); IN,OUT=sys.argv[1:3]; F0,F1=(int(sys.argv[3]),int(sys.argv[4])) if len(sys.argv)>4 else (0,9999); FORCE='force' in sys.argv
 LO=np.array([-1.7,-1.1,-3.]); HI=np.array([1.4,.8,2.7]); B=HD.bones('suns'); W,H=1920,1080
-rng=np.random.default_rng(1); NS=[cv2.GaussianBlur(rng.normal(size=(1024,1024)).astype(np.float32),(0,0),s,borderType=cv2.BORDER_WRAP) for s in(24,6,1.4)]; NS=[n/n.std() for n in NS]
+rng=np.random.default_rng(1); NS=[cv2.GaussianBlur(np.pad(rng.normal(size=(1024,1024)),100,mode='wrap').astype(np.float32),(0,0),s)[100:-100,100:-100] for s in(24,6,1.4)]; NS=[n/n.std() for n in NS]
 def samp(n,u,v): return cv2.remap(n,(u*300%1024).astype(np.float32),(v*300%1024).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
 def rd(p): a=cv2.imread(p,cv2.IMREAD_UNCHANGED).astype(np.float32)/65535.; a[...,:3]=a[...,2::-1]; return a
 def up(a,f=cv2.INTER_CUBIC): return cv2.resize(a,(W,H),interpolation=f)
-RV=np.array([0,.16,.34,.54,.74,.90,1.]); RC=np.array([(40,18,34),(84,34,40),(150,70,54),(212,130,94),(242,184,142),(253,220,184),(255,240,218)],np.float32)
+RV=np.array([0,.16,.34,.54,.74,.90,1.]); RC=np.array([(36,15,34),(88,32,40),(152,64,50),(200,108,74),(224,148,104),(238,182,138),(250,216,178)],np.float32)
 def line(ph,wd,px):
     """dark where the phase is near a whole number; wd = share of the spacing that is ink; px = spacing in pixels"""
     d=abs(ph-np.round(ph))*px; return np.clip(wd*px/2-d+.5,0,1)*np.clip(wd*px*1.6,0,1)
@@ -21,7 +21,7 @@ def hand(f):
     if len(ys)<50: cv2.imwrite(o,np.zeros((H,W,4),np.uint8)); return
     y0,y1,x0,x1=max(0,ys.min()-6),min(H,ys.max()+7),max(0,xs.min()-6),min(W,xs.max()+7); s=np.s_[y0:y1,x0:x1]; al,L,Q=al[s],L[s],Q[s]; R=Q[...,:3]/np.maximum(Q[...,3:4],.02)*(HI-LO)+LO; x,y,z=R[...,0],R[...,1],R[...,2]
     v=(L@np.array([.42,.44,.14],np.float32)); blue=np.clip((L[...,2]-L[...,0])*1.5,0,1); n0,n1,n2=[samp(n,x*.9+y*.55,z*.9+y*.35) for n in NS]
-    v=np.clip((v-.10)*1.16,0,1.02)+.022*n1+.012*n2; C=np.stack([np.interp(v,RV,RC[:,i]) for i in range(3)],-1).astype(np.float32); C*=(1+.035*n0+.03*n2)[...,None]; C+=(n0*np.clip(v,0,1))[...,None]*np.array([2,-4,-4.])
+    v=np.clip((v-.10)*1.10,0,1.02)+.022*n1+.012*n2; C=np.stack([np.interp(v,RV,RC[:,i]) for i in range(3)],-1).astype(np.float32); C*=(1+.035*n0+.03*n2)[...,None]; C+=(n0*np.clip(v,0,1))[...,None]*np.array([2,-4,-4.])
     C=C*(1-.62*blue[...,None])+np.array([74,104,190.])*(.25+v)[...,None]*.62*blue[...,None]
     dk=np.zeros_like(v); warm=np.zeros_like(v); nail=np.zeros_like(v); lun=np.zeros_like(v); ne=np.zeros_like(v)
     for n,J,r,Rs in B:
@@ -31,9 +31,9 @@ def hand(f):
             for off,am,wd in((0,1.,.80),(.036,.8,.62),(-.038,.8,.66),(.066,.5,.40),(-.072,.5,.45)): e=ss-off*r[k]/.13-(.016*np.sign(off)*(1-w*w))-.006*n1; dk=np.maximum(dk,near*am*np.exp(-(e/.0052)**2)*sm(wd,wd*.55,abs(w)))
         Rn=Rs[2]; tip=J[3]; rn=r[3]; q3=[(x-tip[0])*Rn[0,j]+(y-tip[1])*Rn[1,j]+(z-tip[2])*Rn[2,j] for j in range(3)]; e=np.sqrt((q3[0]/(rn*.70))**2+((q3[2]+rn*.10)/(rn*.98))**2); on=(q3[1]>0)&(abs(q3[2])<rn*1.5); nail=np.maximum(nail,on*sm(1.02,.96,e)); ne=np.maximum(ne,on*np.exp(-((e-1.02)/.045)**2)*sm(.95,.2,q3[2]/rn)); lun=np.maximum(lun,on*sm(.46,.38,np.sqrt((q3[0]/(rn*.70))**2+((q3[2]+rn*1.02)/(rn*.62))**2)*.8)*nail)
     C+=np.clip(warm,0,1.2)[...,None]*np.array([10,-14,-14.])*np.clip(v*1.4,0,1)[...,None]
-    NC=np.array([244,204,178.])*(.34+.72*np.clip(v,0,1))[...,None]; C=C*(1-.75*nail[...,None])+NC*.75*nail[...,None]; C+=lun[...,None]*np.array([12,24,26.])
+    NC=np.array([246,196,168.])*(.34+.72*np.clip(v,0,1))[...,None]; C=C*(1-.75*nail[...,None])+NC*.75*nail[...,None]; C+=lun[...,None]*np.array([12,24,26.])
     gz=lambda p: np.maximum(np.hypot(*np.gradient(p)),1e-4)
-    sp=.0172; ph=(z+.10*y+.012*n0+.0022*n1)/sp; g=gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.5)); px=np.clip(1/g,3.2,30.); dark=sm(.74,.14,v)*(1-.75*nail); I=line(ph,np.clip(.06+.46*dark,0,.56)*(dark>.02),px)
+    sp=.0172; ph=(z+.10*y+.012*n0+.0022*n1)/sp; g=gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.5)); px=np.clip(1/g,3.2,30.); dark=(.05+.95*sm(.80,.14,v))*(1-.75*nail); I=line(ph,np.clip(.06+.46*dark,0,.56)*(dark>.02),px)
     ph2=(z*.62+x*1.0+.35*y+.010*n0)/(.0205); px2=np.clip(1/gz(cv2.GaussianBlur(ph2.astype(np.float32),(0,0),1.5)),3.2,30.); d2=sm(.40,.10,v); I=np.maximum(I,line(ph2,.36*d2,px2)*(d2>.03)*.8)
     hi=sm(.70,.96,v)*(1-nail); Wt=line(ph+.5,.05+.26*hi,px)*(hi>.03)
     disc=np.zeros_like(v); m=(Q[...,3]>.9)
@@ -44,9 +44,9 @@ def hand(f):
     def lay(C,a,c): a=np.clip(a,0,1)[...,None]; return C*(1-a)+np.asarray(c)*a
     C=lay(C,dk*.62,(92,36,30)); C=lay(C,ne*.8,(104,44,36)); C=lay(C,I*.80,ik); C=lay(C,Wt*.85,(255,246,226)); C=lay(C,np.maximum(ink*.9,disc*.85),(40,14,20))
     # below the wrist the arm is no longer flesh: night, and the lines of the engraver in gold
-    zz=z+.10*n0+.05*n1; fl=sm(-1.25,-.35,zz); go=sm(-2.35,-1.0,zz); gold=np.array([236,182,84.]); night=np.array([16,30,86.])*(1+.2*n1)[...,None]; ln=np.clip(np.maximum(line(ph,.16+.30*np.clip(v,0,1),px),ink),0,1); N=lay(night,ln*(.25+.95*np.clip(v*1.2,0,1)),gold); aa=al*np.clip(np.maximum(fl,go*np.maximum(.72*sm(-1.9,-.9,zz),ln)),0,1); C=C*fl[...,None]+N*(1-fl[...,None])
+    zz=z+.10*n0+.05*n1; fl=sm(.02,.92,zz); go=sm(-1.5,.35,zz); gold=np.array([236,182,84.]); night=np.array([16,30,86.])*(1+.2*n1)[...,None]; ln=np.clip(np.maximum(line(ph,.16+.30*np.clip(v,0,1),px),ink),0,1); N=lay(night,ln*(.25+.95*np.clip(v*1.2,0,1)),gold); aa=al*np.clip(np.maximum(fl,go*np.maximum(.80*sm(-1.1,.45,zz),ln)),0,1); C=C*fl[...,None]+N*(1-fl[...,None])
     O=np.zeros((H,W,4),np.uint8); O[s]=np.dstack([C[...,::-1],aa*255]).clip(0,255).astype(np.uint8); cv2.imwrite(o+'.tmp.png',O,[cv2.IMWRITE_PNG_COMPRESSION,1]); os.replace(o+'.tmp.png',o)
-REF=np.array([.925,.905,.86])
+REF=np.array([1.0,.985,.965])
 def shade(f):
     o=f'{OUT}/shade/{f:05d}.png'
     if os.path.exists(o) and not FORCE: return

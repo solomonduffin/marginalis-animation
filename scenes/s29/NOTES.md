@@ -4,7 +4,7 @@ One gag: he plugs the hole with the sun, relief, the sun's cheeks swell, POP.
 | s | picture |
 |---|---|
 | 0 | Hell at full strength: six streams of devils pour out of the hole on the left. He stands on the right on his broken tower, the Compass stuck in it (gold cracks) |
-| 0.25 | he pulls it out, stones fly; one grey dog clings to a leg of it |
+| 0.25 | he pulls it out, stones fly; one grey dog clings to a leg of it and climbs up. To 1.0 the crowd round sun and Compass is thinner and in shadow (`hush`), an order of the director: one must see him take the sun |
 | 0.5–0.75 | the Compass opens over the sun and shuts on it like pincers; the sun gets a frightened face (0.625), its rays fall away |
 | 0.75–1.25 | it sits in the pincers |
 | 1.25–1.75 | off its nail, across to the hole. In the sky: a round patch of fresher blue and the nail |
@@ -32,6 +32,7 @@ The devil on the red roof between the towers hangs out washing, feels the sheet 
 - The sun over the lens for 0.25 s: too long, soft. Now about 0.15 s.
 - The washing behind the hole: never to be seen. Now on the roof in front.
 - Sky stretched from the plain part: coarse grain and a seam.
+- The crowd at full light and number from the start: one hardly saw him take the sun.
 ## Weak points
 - 3.5–3.8 the torn edge is nearly hidden by sun and tongues: one must have seen the plug before.
 - His face is covered by bodies for about 0.15 s at the POP.

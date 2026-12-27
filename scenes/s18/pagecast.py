@@ -8,6 +8,7 @@ from kit.puppet import Puppet,mat
 from kit.page import thread,leaves,names,_ribbons,A as PA,resample
 from kit.outsider import outsider
 import layout as LY
+import jokes18 as JK
 def _load(name,path): sp=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 dm=_load('dm18','scenes/t_drolleries/moves.py'); wm=_load('wm18','scenes/t_world/moves.py'); hm=_load('hm18','scenes/t_heavenhell/moves.py')
 K='assets/cut/s18/'; TAU=2*math.pi
@@ -31,8 +32,8 @@ WHO=dict(
  angel=('little_gold',1067,-590,240,0,('fly',420,260,0)), sulker=('sulker',1341,-470,230,0,('hop',-380,60,4)), dog=('dog',1349,218,236,0,('hop',-420,60,4)), sknight=('snail_knight',1212,560,176,0,('slide',300,30,0)),
  giant=('giant',936,1012,262,1,('hop',-300,-150,4)), sewer=('sewer',776,1062,208,1,('hop',-220,-60,3)), stocking=('stocking',640,1046,208,0,('hop',-160,-40,3)))
 ORDER=['sun','green','halo','angel','cock','laundry','cat','oni','sulker','dog','sknight','worrier','whome','rabbitA','rabbitB','sewer','stocking','giant']
-HEART=[(-1346,17,112,-12),(1206,-242,112,20),(1281,813,112,6)]                       # curls where nobody lives have a flower in the middle, so that the eye can rest
-BIRDS=((-1310,-588,96,0,0,0),(724,-752,96,1,0,1))
+HEART=[]                       # curls where nobody lives have a flower in the middle, so that the eye can rest
+BIRDS=((-1310,-588,96,0,0,0),)          # version 3: the three flowers and the second bird have given their curls to the running jokes (jokes18.py)
 def heart(S):
     import cv2
     b=[int(v) for v in json.load(open(PA+'atlas.json'))['items']['orangeflower']['box']]; q=cv2.imread(PA+'atlas.png',-1)[b[1]:b[1]+b[3],b[0]:b[0]+b[2]]; return S.tex(cv2.cvtColor(q,cv2.COLOR_BGRA2RGBA),key='s18heart')
@@ -160,7 +161,7 @@ class Cast:
             if k=='rabbitB' and s.arrive(k,p)[4]==0: s.fan(S,k,p,True); S.sprite(s.card[1],x+40,y-108,h=54,rot=24+4*L(p,1),anchor=(.5,.5),shadow=.3,shadow_off=(1.5,2),shadow_blur=2.5)
             if k=='lord' and s.arrive(k,p)[4]==0: s.pour(S,t,p,x,y)
             if k=='giant' and s.arrive(k,p)[4]==0: q=s.P[k].pt(M,'foreL',60,150); s.leaf(S,[(names('flower')[2],q[0],q[1],-78+5*L(p,1),62)])
-        s.birds(S,t,p)
+        s.birds(S,t,p); JK.page(S,p,skip)
     def pour(s,S,t,p,x,y):
         q=p%4; u=ramp(q,.3,.8)-ramp(q,2.8,3.3); px,py=x-104,y-136; S.sprite(s.pot,px,py,h=56,rot=8-52*u,anchor=(.55,.5),shadow=.35,shadow_off=(3,4),shadow_blur=4,rim=.25)
         if u>.7 or 2.8<q<3.4:

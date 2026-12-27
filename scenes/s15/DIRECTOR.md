@@ -30,4 +30,10 @@ longest length 25 s (limit of round 1; the next brief may change it)
 5. 15 to 18: the folding runs away from him; he is left behind on the bare page and reaches for the Marotte, who is folded in (1.5 s, silent); the ball rolls up without him. The scrap with the castle goes.
 **The last frame stays the picture out/handover/s15_last.png: the folded ball alone in the dark** (s36 begins with it). Old 3D frames are in out/frames3d (do not delete); new ones at draft settings.
 
+## The director has seen the first final (27 December, 05:40)
+The story is right. Laughing face, blanket, people who crease like cards, the ball: keep them. Two things break it:
+(1) **8.4 to 13.1 s: behind him stands an empty ruled wall.** Castle, house, trees and sky are gone, one does not know the place. Behind him the same bare page must run away to the same horizon with the same painted sky as in the first seconds (0 to 2 s), and at the sides a piece of his valley (a tree, the river's edge, one of his people who watches). The cut must be understood without thinking.
+(2) **The Marotte is suddenly there at 15.3 s.** She must be in the valley from the beginning: when it pops up (2.5 to 4 s) she stands planted in the grass beside him, and in his laughing close view he looks at HER first (she is why he is happy). At 13 s she stands among the four people and goes up with the folds. Then everybody knows whom he reaches for.
+(3) The last reach: the eyes and the open hand clearly after her; hold the silence.
+
 longest length 18 s

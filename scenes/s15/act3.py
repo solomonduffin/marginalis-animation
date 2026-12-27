@@ -16,17 +16,17 @@ HOLE=6.625; T_FOLK=7.; T_WORRY=7.125
 B1=[dict(t=T1,pose=JOY,face='happy'),dict(t=T_WORRY,pose=FEAR,face='worry',mv=4)]
 # B, from the front
 LAY=8.75; GRIP=9.25; LIFT=9.625; OVERT=10.125; DOWN_=10.625; PAT=(11.,11.375); T_GLAD=11.; RUNB=12.25; T_SHOCK=12.375
-STB=[(0.,0),(LIFT,1),(LIFT+.125,2),(LIFT+.25,3),(OVERT,4),(OVERT+.125,5),(OVERT+.25,6),(OVERT+.375,7),(PAT[0],8)]+[(RUNB+.125*i,9+i) for i in range(8)]
+STB=[(0.,0),(GRIP,1),(LIFT,2),(LIFT+.125,3),(OVERT,4),(OVERT+.125,5),(OVERT+.25,6),(OVERT+.375,7),(PAT[0],8)]+[(RUNB+.125*i,9+i) for i in range(8)]
 def landB(p): return [k for a,k in STB if p>=a-1e-6][-1]
 KB=dict(legL=34,shinL=-112,legR=2,shinR=-80)
 SITB=P(dy=386,hips=-4,torso=-3,head=-8,crest=-6,armL=30,foreLo=16,armR=-24,foreRo=-14,**KB)
 PUTB=P(dy=392,hips=-8,torso=-18,head=2,crest=-12,armL=30,foreLo=16,armR=-24,foreRo=-14,**KB)
-BENDB=P(dy=402,hips=-6,torso=-20,head=8,crest=-12,armL=20,foreLo=16,armR=-20,foreRo=-14,**KB)
+BENDB=P(dy=418,hips=0,torso=6,head=-10,crest=-12,armL=20,foreLo=16,armR=-20,foreRo=-14,**KB)
 UPB=P(dy=376,hips=-2,torso=5,head=-6,crest=12,armL=20,foreLo=16,armR=-20,foreRo=-14,**KB)
 PATB=P(dy=404,hips=-13,torso=-52,head=27,crest=-6,armL=20,foreLo=16,armR=-20,foreRo=-14,**KB)
 GLADB=P(dy=402,hips=-12,torso=-46,head=24,crest=14,armL=24,foreLo=22,armR=-24,foreRo=-20,**KB)
 SHKB=P(dy=378,dx=14,hips=0,torso=9,head=-12,crest=26,armL=64,foreLo=66,armR=-58,foreRo=-74,**KB)
-BB=[dict(t=T2,pose=SITB,face='worry',swap=dict(eyes='down')),dict(t=LAY,pose=PUTB,face='worry',swap=dict(eyes='down')),dict(t=GRIP-.125,pose=BENDB,face='concentrate',mv=2),dict(t=LIFT,pose=UPB,face='concentrate',mv=3),dict(t=OVERT+.125,pose=PATB,face='concentrate',mv=3),dict(t=T_GLAD+.0,pose=PATB,face='happy',mv=2),dict(t=PAT[1]+.375,pose=GLADB,face='happy',mv=3),dict(t=T_SHOCK,pose=SHKB,face='shock',mv=1,ant=False)]
+BB=[dict(t=T2,pose=SITB,face='worry',swap=dict(eyes='down')),dict(t=LAY,pose=PUTB,face='worry',swap=dict(eyes='down')),dict(t=GRIP-.125,pose=BENDB,face='concentrate',mv=2),dict(t=LIFT,pose=UPB,face='concentrate',mv=3,ant=False),dict(t=OVERT+.125,pose=PATB,face='concentrate',mv=3,ant=False),dict(t=T_GLAD+.0,pose=PATB,face='happy',mv=2),dict(t=PAT[1]+.375,pose=GLADB,face='happy',mv=3),dict(t=T_SHOCK,pose=SHKB,face='shock',mv=1,ant=False)]
 # F
 WAVE=13.125
 # R
