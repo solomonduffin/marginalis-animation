@@ -79,3 +79,7 @@ The changelist they answered: `history/CHANGELIST_version_2.md`. The changelist 
 > Small notes:
 >
 > * During the mathematical sequence from 7:00 to 7:11 or so, you added the Fool into the frame, but I don't like him there. He doesn't need to exist on screen all the time. Sometimes I like the focus on these interesting events and visuals. If he's part of the story or needs to be in focus for an emotional beat, keep him, otherwise don't have him in.
+
+## 26 December 2026, 17:50: the answer to the four questions before the research
+The four assumptions they answered: (1) Demons: really frightening, people chased and carried off, houses burning, but no gore. (2) The "Aztec God" is the stone giant at 6:17 (s14); he leaves the film completely, and a technological alien being takes his place and offers the Fool a hand. (3) The Fool can become a real 3D version, built from his own scanned artwork. (4) The film can grow from 9:20 to about 11 minutes, with 4:35 to 5:35 mostly replaced.
+> Sounds good to me. Demons should evoke like Medieval European depictions of Hell. Like Hieronymus Bosch paintings and other chaotic hellscapes.
