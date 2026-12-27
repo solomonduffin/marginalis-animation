@@ -17,25 +17,26 @@ def ap(M,p): v=M@np.array([p[0],p[1],1.]); return np.array([v[0],v[1]])
 GY=[-80,300,400,560,690,800,1000,1200,1430,1560]; GZ=[3200,3000,2500,1700,1250,980,610,300,0,-150]
 def zg(y): return float(np.interp(y,GY,GZ))
 # ---------------------------------------------------------------- times (seconds, all on the 8 poses a second)
-from grass22 import RS,BS              # the moments at which a blade starts to go through the grass: the red man, the second man, half a cycle apart
-STAND,WIPE,WAVE,BENT=4.125,4.5,5.25,7.0      # red alone stands up, looks to the woman, wipes his brow, lifts his hand to her; bends down again at BENT; his next stroke is RS[-1]
-W0,W1=1.0,3.375; STOP=-150             # she walks; where she stops, beside the painted place: the flask then hangs in clear sky
-JUG=3.5; W2=5.75                       # she lifts the flask and beckons with it; he has answered, so she comes
-HARE=5.5                               # two ears come up out of the uncut grass between the men; it leaps at 5.875 and runs away to the left
-TOSS=6.5                               # the grey throws up its head
+from grass22 import RS,BS,SX              # the moments at which a blade starts to go through the grass: the red man, the second man, half a cycle apart
+STAND,WIPE,TAKE,DRINK,LOWER,GIVE,BENT=4.,4.375,5.,5.375,6.375,7.25,7.5      # red alone stands up, looks to the woman, wipes his brow, takes the jug, drinks; the hare runs between his legs: he spills, looks after it, gives the jug back, bends to his work again
+W0,W1=1.0,3.25; STOP=-95               # she walks; where she stops: an arm's length from him
+JUG=3.375; REACH=4.625                 # she lifts the jug high; holds it out to him
+HARE=5.5                               # two ears come up out of the uncut grass between the men; it leaps at 6.0 and runs away to the left
+TOSS=6.375                             # the grey throws up its head
+JS=1.2                                 # size of the jug
 FLY=2.0                                # two butterflies where the grass has fallen
 def setup(S):
-    S.o={**json.load(open(D+'parts.json')),**json.load(open(D+'parts3v.json')),**json.load(open(D+'parts4.json'))}
+    S.o={**json.load(open(D+'parts.json')),**json.load(open(D+'parts3v.json')),**json.load(open(D+'parts4.json')),**json.load(open(D+'parts5.json'))}
     for n in('red_scythe','red_blade','blu_scythe','blu_blade'): S.o['raw/'+n]=json.load(open(D+'raw/'+n+'.json'))['origin']
     for k in S.o: S.tex(D+k+'.png')
     S.fw={n:((1006-S.o['fly/w'+n][0])/(w:=cv2.imread(D+'fly/w'+n+'.png').shape)[1],(1052-S.o['fly/w'+n][1])/w[0]) for n in'ab'}
     S.src={}; S.wc={}
-    for n in('woman/armdn','red/armRw','red/armLw','right/armNw','woman/body','hay/bhead','hay/head','raker/all'):
+    for n in('woman/armdn','red/armRw5','red/armLw','right/armNw','woman/body5','hay/bhead','hay/head','raker/all'):
         a=cv2.imread(D+n+'.png',-1).astype(np.float32); a[...,:3]*=a[...,3:]/255; S.src[n]=a
     def part_of(n,m,p,d,r): a=S.src[n]; h,w=a.shape[:2]; X,Y=np.meshgrid(np.arange(w)+S.o[n][0],np.arange(h)+S.o[n][1]); d=np.array(d,float)/np.linalg.norm(d); S.src[m]=(a*np.clip(((X-p[0])*d[0]+(Y-p[1])*d[1])/r+.5,0,1)[...,None]).astype(np.float32); S.o[m]=S.o[n]
-    part_of('red/armLw','red/foreLw',(1608,922),(-93,118),16); part_of('red/armRw','red/handR',(1282,1010),(-56,152),8)
-    for n in('look','leap','reach','land','gath','push'): S.tex(D+'hare4/'+n+'.png')
-    S.land=S.tex(PL+'land3.png'); S.gr=grass22.build()
+    part_of('red/armLw','red/foreLw',(1608,922),(-93,118),16); part_of('red/armRw5','red/handR',(1282,1010),(-56,152),8)
+    for n in('look','leap','reach','land','gath','push'): S.tex(D+'hare5/'+n+'.png')
+    S.tex(D+'woman/jug5.png'); S.land=S.tex(PL+'land3.png'); S.gr=grass22.build()
     ny,nx=34,48; xs=np.linspace(200,3200,nx); ys=np.linspace(-80,1560,ny); S.gx,S.gy=np.meshgrid(xs,ys)
 def put(S,n,M=None,z=0,**fx):
     o=S.o[n]; M=np.eye(3) if M is None else M; S.sprite_m(D+n+'.png',K@M@T(*o),z=z,**fx)
@@ -80,61 +81,77 @@ RW=(-3.5,-14, 1010,1340, 1352,1030, 8,.94, 3, 0); RE=(3.5,14, 1420,1452, 1582,99
 RL=(1.5,-14, 1376,1442, 1534,990, -20,1., 26, 1)      # he stands up and leans on the pole
 RK=cyc(RS[:3],None,RW,(-1,-2, 1150,1432, 1440,1016, -6,1., 0, .25),(2,8, 1300,1458, 1500,1002, -18,1.03, 0, .7),RE,step=(0,0,4,-9,1,-3)); RK=[k for k in RK if k[0]<STAND]; _a=RK[-1][1]
 RK+=[(STAND+.125*i,mix(_a,RL,f),'hold') for i,f in enumerate((.2,.6,1.06,1.))]
-_s=lambda a,dx,up: tuple((a,dx,*RL[2:8],up,1)); RK+=[(6.125,_s(5,10,44),'hold'),(6.25,_s(7,20,52),'hold'),(6.375,_s(5,12,36),'hold'),(6.5,_s(1,-10,28),'hold'),(6.625,_s(-1,-20,24),'hold')]      # the hare runs by at his foot: he starts back
-_n=cyc([RS[3]],None,RW,(-1,-2, 1150,1432, 1440,1016, -6,1., 0, .25),(2,8, 1300,1458, 1500,1002, -18,1.03, 0, .7),RE); RK+=[(BENT+.125*i,mix(RL,RW,f),'hold') for i,f in enumerate((.15,.5,.85))]+[(a,tuple(x+(-18 if j==3 else 0) for j,x in enumerate(b)),c) for a,b,c in _n if a>=BENT+.375]
+_s=lambda a,dx,up: tuple((a,dx,*RL[2:8],up,1)); RK+=[(TAKE,_s(-2.5,-24,28),'hold'),(TAKE+.25,_s(0,-14,28),'hold'),(DRINK,_s(2.5,-10,32),'hold'),(DRINK+.125,_s(4,-8,34),'hold'),(LOWER,_s(5,8,58),'hold'),(LOWER+.125,_s(3,4,40),'hold'),(LOWER+.25,_s(-1,-14,28),'hold'),(GIVE-.125,_s(-1.5,-20,28),'hold'),(GIVE,_s(-2.5,-24,28),'hold')]      # the hare runs between his legs: he starts up
+_w=tuple(x+(-18 if j==3 else 0) for j,x in enumerate(RW)); RK+=[(BENT+.125*i,mix(RL,_w,f),'hold') for i,f in enumerate((.15,.5,.85,1.))]+[(8.125,mix(_w,RL,-.05),'hold'),(8.375,mix(_w,RL,-.09),'hold')]
 # second mower: torso turn, shift x, heel x y, -, -, blade turn, blade length, how far he stands up. The far hand keeps its painted place at the pole
-BK=cyc(BS,None,(-4,-16, 2536,1478, 0,0, 18,.92, 3),(1,-2, 2620,1490, 0,0, 8,1., 0),(4,12, 2690,1474, 0,0, -7,1., 0),(6.5,22, 2736,1450, 0,0, -20,.96, 0),step=(0,0,2,-5,0,0))
+BK=cyc(BS,None,(-7,-24, 2496,1478, 0,0, 24,.90, 5),(0,-4, 2606,1494, 0,0, 9,1., 0),(5,14, 2704,1476, 0,0, -8,1., 0),(9.5,28, 2764,1444, 0,0, -24,.95, 0),step=(0,0,2,-5,0,0))
 def legs(dx,foot,h,up=0): k=1+up/h; return np.array([[1,-dx/h,dx*foot/h],[0,k,foot*(1-k)],[0,0,1.]])   # the feet stand, the hips go along and up
 def nod(p,S0,a,b):
     """the head goes with the blade: a when it is back, b when it is through"""
     u=min([(p-s) for s in S0 if p-s>=-.5] or [9]); return a if u<0 else lerp(a,b,min(1,(u+.125)/.375)) if u<.5 else lerp(b,a,min(1,(u-.5)/.5)) if u<1.2 else a
+HJ,HD,HL=(214,196),(190,132),(112,206)              # where his hand lies on the jug (in the picture of the jug): under it; at its shoulder when he drinks; at its other side when he holds it before him
+def jugm(m,rot,s=JS): return T(*m)@R(rot)@np.diag([s,s,1.])@T(-76,-15)@np.diag([.5,.5,1.])      # the jug with its mouth at m
+def jugpos(p):
+    """mouth and turn of the jug while he has it; None: she has it"""
+    if not TAKE+.25<=p<GIVE+.25: return None
+    g=(0,3,5,2)[int(round(p*8))%4]; J=wjug()
+    return keys(p,[(TAKE+.25,(1446,770,24)),(DRINK,(1486,742,86),'hold'),(DRINK+.125,(1496,742,108+g),'hold'),(LOWER,(1476,766,52),'hold'),(LOWER+.125,(1466,806,18),'hold'),(LOWER+.25,(1462,822,5),'hold'),(LOWER+.5,(1462,818,3),'hold'),(GIVE-.125,(1286,592,5),'hold'),(GIVE,(*J,0),'hold')])
 def red(S,p):
     a,dx,bx,by,gx,gy,bt,bl,up,u=keys(p,RK); n=sum(p>=s+.75 for s in RS[:3]); adv=T(3*n,-5*n); z=zg(1380); Mt=adv@jit(p,'red')@T(dx,-up)@R(a,1480,1080); B0,G0=(1092,1380),(1400,1024); Ms=tool(B0,G0,(bx,by),(gx,gy)); I=np.linalg.inv(Mt)
     hR=ap(Ms,(1262,1052)); hL=ap(Ms,(1515,1036)); hL=hL*(1-u)+(np.array([gx,gy])+[14,-2])*u      # his left hand slips from the grip to the pole
-    st=prog(p,STAND,STAND+.25)*(1-prog(p,BENT,BENT+.375)); hd=lerp(nod(p,RS,3,-3),keys(p,[(0,0),(STAND+.125,8,'hold'),(WIPE+.125,3,'hold'),(WIPE+.25,-5,'hold'),(WIPE+.5,-1,'hold'),(WIPE+.625,-6,'hold'),(WAVE,8,'hold'),(5.875,2,'hold'),(6.,10,'hold'),(6.25,3,'hold'),(6.375,-5,'hold'),(6.5,-11,'hold'),(6.875,-8,'hold')]),st)
-    hx=keys(p,[(0,0),(6.,8,'hold'),(6.25,0,'hold'),(6.5,-9,'hold'),(BENT,-5,'hold')])*st
+    st=prog(p,STAND,STAND+.25)*(1-prog(p,BENT,BENT+.375)); hd=lerp(nod(p,RS[:3],3,-3),keys(p,[(0,0),(STAND+.125,8,'hold'),(WIPE,3,'hold'),(WIPE+.125,-5,'hold'),(WIPE+.25,-1,'hold'),(WIPE+.375,-6,'hold'),(WIPE+.5,4,'hold'),(TAKE,8,'hold'),(TAKE+.25,4,'hold'),(DRINK,-6,'hold'),(DRINK+.125,-9,'hold'),(DRINK+.375,-8,'hold'),(DRINK+.5,-10,'hold'),(DRINK+.75,-8,'hold'),(LOWER,4,'hold'),(LOWER+.125,10,'hold'),(LOWER+.5,8,'hold')]),st)
+    hx=keys(p,[(0,0),(TAKE,-4,'hold'),(DRINK,2,'hold'),(LOWER,0,'hold'),(LOWER+.125,-8,'hold'),(LOWER+.375,-10,'hold'),(BENT,-5,'hold')])*st
     H=Mt@T(hx,0)@R(hd,1520,750)@T(-5*st,0)      # the painter's head and hat, one piece; it only tilts
-    # the free arm: up before the breast, over the brow and back, then out to the side to the woman, and down to the grip. Poses in the frame of the body
-    q=keys(p,[(0,(0,0,0)),(WIPE,(1,1312,968),'hold'),(WIPE+.125,(2,1436,826),'hold'),(WIPE+.25,(2,1470,716),'hold'),(WIPE+.375,(2,1512,708),'hold'),(WIPE+.5,(2,1552,714),'hold'),(WIPE+.625,(2,1500,708),'hold'),(WAVE,(2,1330,700),'hold'),(WAVE+.125,(2,1238,682),'hold'),(WAVE+.25,(2,1220,708),'hold'),(WAVE+.375,(2,1242,680),'hold'),(WAVE+.5,(2,1224,704),'hold'),(WAVE+.625,(2,1222,846),'hold'),(WAVE+.75,(0,0,0),'hold')]); tR=ap(I,hR)
-    if q[0]>0: tR=np.array(q[1:3],float)
-    jL=limb((1628,785),(1608,918),(1515,1036),ap(I,hL),-1,ws=(-45,92),kmin=.80); H2=H@(T(0,-9)@R(-3,1520,690) if q[0]==2 and p<WAVE else np.eye(3))      # the sleeve pushes the hat up a little
-    put(S,'red/torso2',Mt,z); put(S,'red/head4',H,z); putw(S,'red/armLw',jL,Mt,z); up2=lambda: (put(S,'red/armR',U,z),put(S,'red/foreR',F,z))
-    if q[0]==2: U,F=arm((1378,800),(1318,900),(1262,1052),ap(Mt,tR),Mt,-1)
-    else: putw(S,'red/armRw',jR:=limb((1378,800),(1318,900),(1262,1052),tR,1),Mt,z)
-    put(S,'red/hat2',H2,z); q[0]==2 and up2()
+    # the free arm. 0: at the scythe. 1: bent in one piece. 2: over the brow, in the frame of the body. 3: at the jug
+    J=jugpos(p); q=keys(p,[(0,(0,0,0)),(WIPE-.125,(2,1352,712),'hold'),(WIPE,(2,1450,722),'hold'),(WIPE+.125,(2,1504,702),'hold'),(WIPE+.25,(2,1548,706),'hold'),(WIPE+.375,(2,1496,702),'hold'),(WIPE+.5,(2,1356,704),'hold'),(TAKE,(3,0,0),'hold'),(GIVE+.25,(2,1262,940),'hold'),(BENT+.125,(0,0,0),'hold')])
+    if q[0]==3: Q=jugm(J[:2],J[2]) if J else jugm(wjug(),0); tR=ap(I,ap(Q,HD if DRINK<=p<LOWER else HL if J and p<GIVE-.125 else HJ))
+    else: tR=np.array(q[1:3],float) if q[0]>0 else ap(I,hR)
+    jL=limb((1628,785),(1608,918),(1515,1036),ap(I,hL),-1,ws=(-45,92),kmin=.80); push=T(0,-15)@R(-4,1520,690) if WIPE<=p<WIPE+.5 else T(0,-10)@R(-3,1520,690) if DRINK<=p<LOWER else np.eye(3)      # the sleeve, or the jug, pushes the hat up a little
+    put(S,'red/legF',T(3*n,-5*n)@legs(dx,1400,330,up),z); put(S,'red/torso5',Mt,z); put(S,'red/head4',H,z); putw(S,'red/armLw',jL,Mt,z)
+    put(S,'red/hat2',H@push,z)
+    if J: S.sprite_m(D+'woman/jug5.png',K@jugm(J[:2],J[2]),z=z,shadow=.25,shadow_off=(3,5),shadow_blur=6)
+    if q[0]>=2:
+        U,F=arm((1378,800),(1318,900),(1262,1052),ap(Mt,tR),Mt,-1 if WIPE<=p<TAKE+.25 or GIVE-.125<=p<GIVE+.25 or p==WIPE-.125 else 1)      # the elbow stays outside
+        put(S,'red/foreR5',F,z,shadow=.25,shadow_off=(2,5),shadow_blur=6); put(S,'red/armR5',U,z)
     pole(S,'red',Ms,(bx,by),bt,bl,z,(1092,1380)); putw(S,'red/foreLw',jL,Mt,z)
-    if q[0]==0: putw(S,'red/handR',jR,Mt,z)
+    if q[0]==0: jR=limb((1378,800),(1318,900),(1262,1052),tR,1); putw(S,'red/armRw5',jR,Mt,z); putw(S,'red/handR',jR,Mt,z)
+    if LOWER<=p<LOWER+.5: S.gr.drops(S,p-LOWER)
 def redlegs(S,p):
     """behind the grass that still stands: the rear leg goes down into it"""
     dx,up=(lambda k:(k[1],k[8]))(keys(p,RK)); n=sum(p>=s+.75 for s in RS[:3]); z=zg(1380); put(S,'red/legs4',T(3*n,-5*n)@legs(dx,1400,330,up),z); put(S,'grass/leg',z=z); S.gr.shin(S,p)
 def pole(S,n,Ms,B,bt,bl,z,B0):
     put(S,'red/scythe' if n=='red' else 'raw/blu_scythe',Ms,z,shadow=.22,shadow_off=(3,5),shadow_blur=5); put(S,f'raw/{n}_blade',T(*B)@R(bt,0,0,bl,1)@T(-B0[0],-B0[1]),z,shadow=.3,shadow_off=(1,6),shadow_blur=5)
 def second(S,p):
-    a,dx,bx,by,_,_,bt,bl,up=keys(p,BK); n=sum(p>=v+.75 for v in BS); adv=T(2*n,-4*n); z=zg(1430); Mt=adv@jit(p,'sec')@T(dx,-up)@R(a,2330,1000); B0,F0=(2643,1452),(2607,925); Ms=tool(B0,F0,(bx,by),ap(Mt,F0))
+    a,dx,bx,by,_,_,bt,bl,up=keys(p,BK); n=sum(p>=v+.75 for v in BS); Q=T(SX,0); adv=T(2*n,-4*n); z=zg(1430); Mt=adv@jit(p,'sec')@T(dx,-up)@R(a,2330,1000); B0,F0=(2643,1452),(2607,925); Ms=tool(B0,F0,(bx,by),ap(Mt,F0))
     jN=limb((2475,845),(2520,985),(2572,1086),ap(np.linalg.inv(Mt),ap(Ms,(2572,1086))+[34,-2]),1,ws=(-20,60),we=30)      # the fist closes over the pole
-    put(S,'right/legs',adv@legs(dx,1440,360,up),z); put(S,'right/foreF',Mt,z); pole(S,'blu',Ms,(bx,by),bt,bl,z,B0); put(S,'right/torso2',Mt,z)
-    put(S,'right/head',Mt@R(nod(p,BS,-4,5),2400,775),z); putw(S,'right/armNw',jN,Mt,z)
+    put(S,'right/legs',Q@adv@legs(dx,1440,360,up),z); put(S,'right/stub5',Q@Mt,z); put(S,'right/foreF',Q@Mt,z); pole(S,'blu',Q@Ms,(bx+SX,by),bt,bl,z,B0); put(S,'right/thumb5',Q@Mt,z); put(S,'right/torso2',Q@Mt,z)
+    put(S,'right/head',Q@Mt@R(nod(p,BS,-5,6),2400,775),z); putw(S,'right/armNw',jN,Q@Mt,z)
+DR=305.; WK=.00098                     # how far she comes down into the meadow; how much she grows with it
+def wmat(x,y): k=1+WK*y; return T(x,y)@T(1150,735)@np.diag([k,k,1.])@T(-1150,-735)
+def wjug(): r=ap(wmat(STOP,DR)@R(62,1192,400),(1224,309)); return r+np.array([46,-15])*JS      # the mouth of the jug when she holds it out
 def woman(S,p):
-    """along the fence and then down into the meadow, nearer and larger; stops, lifts the flask, beckons; when he has lifted his hand to her she comes on"""
+    """along the fence and down into the meadow to the red man, nearer and larger; lifts the jug, holds it out to him; both arms fly up when the hare jumps; she takes the jug back"""
     if p<W0+.125: return
-    n=int(round((p-W0)*8)); go1=p<W1; go2=p>=W2; go=go1 or go2; N=int(round((W1-W0)*8)); xs=[-640,-600,-566,-532]; x=xs[n] if n<4 else lerp(-532,STOP,(n-3)/(N-3)) if go1 else STOP; y=(165,112,62,22)[n] if n<4 else 0
-    if go2: n=int(round((p-W2)*8))+1; x+=8*n
-    dr=62*smooth(prog(p,1.5,W1))+34*prog(p,W2,DUR); y+=dr; k=1+.0019*dr; z=zg(735+dr); fx=dict(contrast=1.14,sat=1.16,bright=.97)
-    f=(n//2)%2 if go else 0; mid=n%2==1 and go; bob=-11 if mid else 0; rk=(3.2 if f else -2.2)*(1 if go else 0)
-    W=T(x,y)@T(1150,735)@np.diag([k,k,1.])@T(-1150,-735); B=W@T(0,bob)@R(rk,1150,720); sa=W@T((26 if f else -16)*go,-14 if (mid and f) else 0); sb=W@T((-20 if f else 18)*go,-14 if (mid and not f) else 0)
+    n=int(round((p-W0)*8)); go=p<W1; N=int(round((W1-W0)*8)); xs=[-640,-600,-566,-532]; x=xs[n] if n<4 else lerp(-532,STOP,(n-3)/(N-3)) if go else STOP; y=(165,112,62,22)[n] if n<4 else 0
+    dr=DR*smooth(prog(p,1.375,W1)); z=zg(735+dr); fx=dict(contrast=1.14,sat=1.16,bright=.97)
+    f=(n//2)%2 if go else 0; mid=n%2==1 and go; bob=-11 if mid else 0; jump=LOWER<=p<LOWER+.5; bob=(-16,-26,-10,0)[int(round((p-LOWER)*8))] if jump else bob
+    rk=(3.2 if f else -2.2) if go else keys(p,[(W1,0),(JUG,-1.5,'hold'),(JUG+.25,1.,'hold'),(REACH,3.,'hold'),(TAKE+.25,1.,'hold'),(DRINK+.25,-1.2,'hold'),(DRINK+.75,.6,'hold'),(LOWER,-4.,'hold'),(LOWER+.5,-1.,'hold'),(GIVE-.25,2.5,'hold'),(GIVE+.25,.5,'hold'),(GIVE+.75,-1.4,'hold'),(GIVE+1.,.8,'hold')])
+    W=wmat(x,y+dr); B=W@T(0,bob)@R(rk,1150,720); sa=W@T((26 if f else -16)*go,-14 if (mid and f) else 0); sb=W@T((-20 if f else 18)*go,-14 if (mid and not f) else 0)
     put_=lambda nm,M: put(S,nm,M,z,**fx)
-    S.sprite_m(D+'hare/shadow.png',K@W@T(1048,712)@np.diag([.82,.62,1.]),z=z,opacity=.5)
+    S.sprite_m(D+'hare/shadow.png',K@W@T(1165-128*.80,723-32*.5)@np.diag([.80,.5,1.]),z=z,opacity=.6)
     put_('woman/shoeA',sa); put_('woman/shoeB',sb)
-    sw=((-9. if f else 7.)*(.3 if mid else 1)) if go else keys(p,[(W1,-6.),(W1+.125,-4.,'hold'),(W1+.25,2.4,'hold'),(W1+.375,-1.,'hold'),(W1+.5,0,'hold')])      # the skirt swings against the step
-    putw(S,'woman/body',[dict(p=(1145,478),n=(0,1.),c=(0,300),a=sw)],B,z,**fx); FL=lambda h,r: B@T(*h)@R(r)@np.diag([1.22,1.22,1.])@T(-1218,-502)
-    if p<JUG+.25 or p>=W2-.25:      # the arm hangs, goes out to the side; afterwards it comes down the same way
-        out=JUG+.125<=p<JUG+.25 or W2-.25<=p<W2-.125; half=JUG<=p<JUG+.125 or W2-.125<=p<W2; sg=(6 if f else -5)*go; a1,a2=(-34,-26) if out else (8,4) if half else (sg,0); js=[dict(p=(1192,392),n=(.26,.966),c=(-6,16),a=a1),dict(p=(1210,440),n=(.2,.98),c=(-15,15),a=a2)]; h=fwd(np.array([1216.,499.]),js); jr=16 if out else -10 if half else sg*1.6
-        put_('woman/flask',FL(h,jr)); putw(S,'woman/armdn',js,B,z,**fx)
-    else:      # up, and then to and fro: come!
-        r,jr=keys(p,[(JUG+.25,(62,20)),(JUG+.375,(38,14),'hold'),(JUG+.5,(20,6),'hold'),(JUG+.625,(12,-6),'hold'),(JUG+.75,(15,2),'hold')])
-        if p>=JUG+.875: q=int(round((p-JUG-.875)*8))%8; r+=(8,24,34,24,8,-4,-6,0)[q]; jr+=(-10,-16,-6,12,16,6,-8,-4)[q]      # come!
-        if W2-.375<=p: r=62
-        M=R(r,1192,400); h=ap(M,(1224,309)); put_('woman/flask',FL(h,jr)); put_('woman/armup',B@M)
+    sw=((-9. if f else 7.)*(.3 if mid else 1)) if go else keys(p,[(W1,-6.),(W1+.125,-4.,'hold'),(W1+.25,2.4,'hold'),(W1+.375,-1.,'hold'),(W1+.5,0,'hold'),(LOWER,7,'hold'),(LOWER+.25,-5,'hold'),(LOWER+.5,2,'hold'),(LOWER+.75,0,'hold')])+(1.6*math.sin(p*3.1) if p>W1+.5 else 0)      # the skirt swings against the step, then in the wind
+    putw(S,'woman/body5',[dict(p=(1145,478),n=(0,1.),c=(0,300),a=sw)],B,z,**fx); LOWER<=p<LOWER+.75 and put_('woman/oh5',B); k=1+WK*DR; JW=lambda M,h,r: jugw(S,M@T(*h)@R(r)@np.diag([JS/k,JS/k,1.]),z,fx)
+    up=keys(p,[(0,0),(JUG,1,'hold'),(JUG+.125,2,'hold'),(JUG+.25,66,'hold'),(JUG+.375,34,'hold'),(JUG+.5,16,'hold'),(JUG+.625,22,'hold'),(JUG+.875,14,'hold'),(REACH-.125,26,'hold'),(REACH,48,'hold'),(REACH+.125,66,'hold'),(REACH+.25,62,'hold'),(TAKE+.375,74,'hold'),(TAKE+.5,2,'hold'),(TAKE+.625,0,'hold'),(LOWER,48,'hold'),(LOWER+.125,8,'hold'),(LOWER+.25,12,'hold'),(LOWER+.5,40,'hold'),(GIVE-.25,66,'hold'),(GIVE-.125,62,'hold'),(GIVE+.375,70,'hold'),(GIVE+.5,2,'hold'),(GIVE+.625,1,'hold'),(GIVE+.75,0,'hold')]); has=not(TAKE+.25<=p<GIVE+.25)
+    if TAKE-.01<=p<TAKE+.25 or GIVE-.01<=p<GIVE+.25: B=W      # both hold it: exactly the same place for him and for her
+    if up<=2:      # the arm hangs or goes out to the side
+        a1,a2=(-34,-26) if up==2 else (8,4) if up==1 else ((6 if f else -5)*go,0); js=[dict(p=(1192,392),n=(.26,.966),c=(-6,16),a=a1),dict(p=(1210,440),n=(.2,.98),c=(-15,15),a=a2)]; h=fwd(np.array([1216.,499.]),js); jr=(6 if f else -5)*go*1.4+(12 if up==2 else -6 if up==1 else 0)
+        if has: JW(B,h,jr)
+        putw(S,'woman/armdn',js,B,z,**fx)
+    else:
+        M=B@R(up,1192,400); has and jugw(S,T(*ap(M,(1224,309)))@R(0 if up==62 else (up-20)*.25)@np.diag([JS*(1+WK*dr)/k,JS*(1+WK*dr)/k,1.]),z,fx); put_('woman/armup5',M)
+    fx_,fy=ap(W,(1165,735)); p>=W0+.75 and S.gr.feet(S,p,fx_,fy+5)      # grass before her shoes
+def jugw(S,M,z,fx): S.sprite_m(D+'woman/jug5.png',K@M@T(-30,-30)@np.diag([.5,.5,1.]),z=z)
 # ---------------------------------------------------------------- hay goes up: one forkful every 2.5 s, boy and cart together
 CYC=2.5; PH=.5                         # at the first picture the fork is already on its way up
 #      time  arm of the boy, turn of the fork, man's back, man's arms, taken (0 fork, 1 cart), pressed down
@@ -158,7 +175,7 @@ def horses(S,p):
     # the bay lowers its head, shakes it once, looks after the hare
     b=keys(p,[(0,2),(.5,5,'hold'),(.625,8,'hold'),(.875,6,'hold'),(1.125,9,'hold'),(1.75,7,'hold'),(2.,2,'hold'),(2.125,-2,'hold'),(2.75,0,'hold'),(2.875,4,'hold'),(3.375,8,'hold'),(3.5,10,'hold'),(4.,7,'hold'),(4.25,9,'hold'),(4.75,5,'hold'),(4.875,1,'hold'),(5.5,-1,'hold'),(6.5,-4,'hold'),(6.625,-7,'hold'),(7.25,-5,'hold'),(7.5,-1,'hold'),(7.75,4,'hold'),(8.125,7,'hold')])
     # the grey crops the grass in small tugs, throws up its head when the hare goes by, comes down again
-    g=(0,-2.4,-3.6,-1.2,0,1.6,2.4,0,0,-3.2)[int(round(p*8))%10]; g=keys(p,[(TOSS-.125,g),(TOSS,-20,'hold'),(TOSS+.125,-44,'hold'),(TOSS+.25,-52,'hold'),(TOSS+.375,-47,'hold'),(TOSS+.5,-43,'hold'),(TOSS+.625,-32,'hold'),(TOSS+.75,-17,'hold'),(TOSS+.875,-7,'hold'),(TOSS+1.,-2,'hold'),(TOSS+1.125,g,'hold')]) if p>=TOSS else g
+    g=(0,-2.4,-3.6,-1.2,0,1.6,2.4,0,0,-3.2)[int(round(p*8))%10]; g=keys(p,[(TOSS-.125,g),(TOSS,-20,'hold'),(TOSS+.125,-44,'hold'),(TOSS+.25,-52,'hold'),(TOSS+.375,-49,'hold'),(TOSS+.5,-46,'hold'),(TOSS+.625,-48,'hold'),(TOSS+.75,-44,'hold'),(TOSS+.875,-30,'hold'),(TOSS+1.,-15,'hold'),(TOSS+1.125,-6,'hold'),(TOSS+1.25,g,'hold')]) if p>=TOSS else g
     kn=1-.34*max(0,min(1,(-g-6)/40))      # the neck comes towards us when it goes up, so it is drawn shorter
     putw(S,'hay/head',[dict(p=(790,1030),n=(.12,.99),c=(-10,110),a=g*.72,k=kn,ax=(.12,.99),L=210.),dict(p=(815,1190),n=(.1,.99),c=(-40,50),a=g*.14)],None,z)
     putw(S,'hay/bhead',[dict(p=(345,1070),n=(.97,.05),c=(-10,130),a=b*1.05),dict(p=(500,1010),n=(.75,.6),c=(-30,60),a=b*.8)],None,z)
@@ -168,22 +185,23 @@ def raker(S,p):
     js=[dict(p=(2850,720),n=(0,-1.),c=(-60,90),a=a)]; h=fwd(np.array([2722.,650.]),js)-np.array([2722.,650.]); put(S,'raker/rake',T(h[0]*1.15,h[1]*.4+l)@R(-a*.8+l*.4,2722,650)@T(2700,690)@np.diag([.62,.62,1])@T(-2700,-690),z); putw(S,'raker/all',js,None,z)
 # ---------------------------------------------------------------- the hare: three bounds from the uncut grass to under the horses' noses
 #     pose, x and y of its middle in P. It leaves the grass behind the second man, passes before red, before the horses
-HK=[('look',2160,1432),('look',2154,1366),('look',2154,1360),('leap',2050,1290),('reach',1830,1330),('land',1650,1408),('gath',1500,1376),('push',1375,1374),('reach',1190,1356),('land',1015,1408),('gath',870,1376),('push',745,1374),('reach',565,1356),('land',385,1408),('gath',235,1376),('push',95,1374),('reach',-90,1356)]
-LEAP=HARE+.375
+HK=[('look',1990,1432),('look',1982,1380),('look',1984,1370),('look',1984,1372),('leap',1890,1268),('reach',1715,1322),('land',1560,1316),('gath',1430,1300),('push',1300,1306),('reach',1140,1398),('land',945,1392),('gath',800,1372),('push',675,1370),('reach',500,1408),('land',325,1406),('gath',180,1376),('push',40,1374),('reach',-140,1400)]
+LEAP=HARE+.5
+GRD=[-200,900,1300,1560,1900]; GRY=[1500,1490,1420,1408,1410]      # the line on which it runs: behind his front leg, then before the horses
 def harepos(p): i=int(round((p-HARE)*8)); return HK[i] if 0<=i<len(HK) else None
-def hare(S,p,inside):
-    """inside: it still sits in the grass, the nearest row stands before it"""
+def hare(S,p,where):
+    """0: it still sits in the grass, the nearest row stands before it. 1: from there to red, before his rear leg and behind his front leg. 2: before the horses"""
     h=harepos(p)
-    if not h or (h[1]>1900)!=inside: return
-    n,x,y=h; z=zg(1430); k=.80
-    if not inside: w,o,sy=(330,.62,.62) if n in('land','gath','push') else (270,.36,.5); S.sprite_m(D+'hare/shadow.png',K@T(x-w/2,1506-32*sy)@np.diag([w/256,sy,1.]),z=z,opacity=o)
-    S.sprite_m(D+'hare4/'+n+'.png',K@T(x,y)@np.diag([k,k,1.])@T(-355,-395),z=z)
-    if not inside and n!='reach': S.gr.feet(S,p,x,1504)
+    if not h or (0 if h[0]=='look' else 1 if h[1]>1210 else 2)!=where: return
+    n,x,y=h; z=zg(1430); k=lerp(.84,.76,prog(x,900,1500))
+    if where and n!='leap': g=float(np.interp(x,GRD,GRY))-8; w,o=(330,.62) if n in('land','gath','push') else (300,.42); S.sprite_m(D+'hare/shadow.png',K@T(x-w/2,g-14)@np.diag([w/256,.5,1.]),z=z,opacity=o)
+    S.sprite_m(D+'hare5/'+n+'.png',K@T(x,y)@np.diag([k,k,1.])@T(-355,-395),z=z)
+    if where and n not in('reach','leap'): S.gr.feet(S,p,x,g+6)
 def butterflies(S,p):
     """two of them get up out of the mown grass, turn round each other once and sit down on the tips of the grass"""
     if p<FLY: return
     q=p-FLY
-    for i,(ks,n) in enumerate((([(0,(1905,1262)),(.25,(1880,1120)),(.5,(1950,1010)),(.75,(2030,985)),(1.,(2010,1085)),(1.125,(1978,1170)),(1.25,(1962,1196)),(3.625,(1962,1196)),(3.875,(1990,1080)),(4.5,(2070,970)),(4.75,(2110,900)),(5.,(2050,930)),(5.25,(2100,1040)),(5.5,(2150,1130)),(5.625,(2156,1170))],'a'),([(.125,(2010,1272)),(.375,(2030,1115)),(.625,(1935,985)),(.875,(1880,1050)),(1.,(1846,1130)),(1.125,(1828,1196)),(1.25,(1822,1216)),(3.5,(1822,1216)),(3.75,(1860,1090)),(4.375,(1950,1010)),(4.625,(2010,900)),(4.875,(2110,880)),(5.125,(2040,1010)),(5.375,(1990,1120)),(5.5,(1984,1158))],'b'))):
+    for i,(ks,n) in enumerate((([(0,(1905,1262)),(.25,(1880,1120)),(.5,(1950,1010)),(.75,(2030,985)),(1.,(2010,1085)),(1.125,(1978,1170)),(1.25,(1962,1196)),(3.625,(1962,1196)),(3.875,(1990,1080)),(4.5,(2070,970)),(4.75,(2110,900)),(5.,(2050,930)),(5.25,(2040,1040)),(5.5,(2020,1130)),(5.625,(2010,1176))],'a'),([(.125,(2010,1272)),(.375,(2030,1115)),(.625,(1935,985)),(.875,(1880,1050)),(1.,(1846,1130)),(1.125,(1828,1196)),(1.25,(1822,1216)),(3.5,(1822,1216)),(3.75,(1860,1090)),(4.375,(1950,1010)),(4.625,(2010,900)),(4.875,(2110,880)),(5.125,(2040,1010)),(5.375,(1990,1120)),(5.5,(1984,1158))],'b'))):
         if q<ks[0][0]: continue
         x,y=keys(q,ks,ease_io); x1,y1=keys(q+.125,ks,ease_io); land=q>=ks[-1][0] or math.dist((x,y),(x1,y1))<1; k=int(round(p*8))+i; f=(.16,.3)[int(round((q-ks[0][0])*8))] if q-ks[0][0]<.2 else (1.,.42,.86,.28)[k%4] if not land else ((.34,.34,.34,.55,.8,.55)[(k+3*i)%6]); y+=0 if land else (0,-9,2,8)[k%4]
         z=zg(1240); sc=.42 if i else .45; r=((-14,12)[i] if land else max(-50,min(50,(x1-x)*.55))); X,Y=(x-CX)*KS,(y-CY)*KS; t=(1.02,1.01,.97)
@@ -194,16 +212,16 @@ def rows(S,p):
     for w,S0,n in(('r',RS,4),('b',BS,6)):
         yield w,[(i,k) for i in range(n)[::-1] for k in range(3) if p<S0[i]+k/8-1e-6]
 def stand(S,p,w):
-    for i,k in dict(rows(S,p))[w]: put(S,f'grass/{w}{i}_{k}',sway(p,i+k),zg(1330))
+    for i,k in dict(rows(S,p))[w]: put(S,f'grass/{w}{i}_{k}',T(SX if w=='b' else 0,0)@sway(p,i+k),zg(1330))
 def sway(p,k): return np.array([[1,.012*math.sin(p*2.1+k*1.7),-.012*math.sin(p*2.1+k*1.7)*1440],[0,1,0],[0,0,1.]])
 def draw(S,t):
     p=step(t); e=smoother(prog(t,.3,DUR-.3)); S.camera(x=lerp(-4,-13,e),y=lerp(3,7,e),z=lerp(0,36,e))
     ground(S,t); S.gr.flowers(S,p,1.); raker(S,p); woman(S,p); cart(S,p); boy(S,p); horses(S,p)
     S.gr.back(S,p)
     for i in range(4):
-        if i==3: hare(S,p,True)
-        put(S,f'grass/n{i}',sway(p,i+9),zg(1330))
-    if harepos(p) and harepos(p)[1]>1900: S.gr.fringe(S,p//.25,grass22.HX,1446,150,80,(60,112))
-    S.gr.mid(S,p); S.gr.front(S,p,'red','lying'); redlegs(S,p); stand(S,p,'r'); S.gr.front(S,p,'red','up'); red(S,p); S.gr.front(S,p,'red','over')
-    S.gr.front(S,p,'sec','lying'); stand(S,p,'b'); S.gr.front(S,p,'sec','up'); second(S,p); S.gr.front(S,p,'sec','over'); butterflies(S,p); S.gr.burst(S,p,LEAP); hare(S,p,False)
+        if i==3: hare(S,p,0)
+        put(S,f'grass/q{i}',sway(p,i+9),zg(1330))
+    if harepos(p) and harepos(p)[0]=='look': S.gr.fringe(S,p//.25,grass22.HX,1446,150,80,(60,112))
+    S.gr.mid(S,p); S.gr.front(S,p,'red','lying'); redlegs(S,p); stand(S,p,'r'); S.gr.front(S,p,'red','up'); S.gr.burst(S,p,LEAP); hare(S,p,1); red(S,p); S.gr.front(S,p,'red','over')
+    S.gr.front(S,p,'sec','lying'); stand(S,p,'b'); S.gr.front(S,p,'sec','up'); second(S,p); S.gr.front(S,p,'sec','over'); butterflies(S,p); hare(S,p,2)
     S.post.update(bloom=.28,vig=.10,paper=.20,sat=1.05,expo=1.04,gain=(1.095,1.072,1.045))

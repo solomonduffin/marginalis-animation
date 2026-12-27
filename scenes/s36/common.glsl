@@ -10,10 +10,10 @@ float fbm(vec2 p){float a=.5,s=0;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.3;a
 float box(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0))+min(max(q.x,max(q.y,q.z)),0);}
 float box2(vec2 p,vec2 b){vec2 q=abs(p)-b;return length(max(q,0))+min(max(q.x,q.y),0);}
 float rep(float x,float P){return x-P*round(x/P);}
-uniform vec2 DUV; uniform float RF,BAND; // the page spreads in a circle from the pale disc: a sharp ragged edge, like wet ink drawing back
-float pgr(vec2 v){return length(v)+.52*(vn(v*1.5+7.)-.5)+.24*(vn(v*4.7+3.)-.5)+.10*(vn(v*15.)-.5)+.05*(vn(v*47.)-.5);}
-float pgl(vec2 uv,float band){return RF<=-.45?0.:1-smoothstep(RF-band,RF,pgr(uv-DUV));}
-float PGL=0.,PGW=0.; vec2 UV0; // PGL: how much of the page has come here, PGW: how dry it is
+uniform float RF,RR; // the night is a painted sheet and is rolled up like a scroll, from right to left: RF = where the roll lies, RR = its radius (both in half heights of the picture)
+const vec2 RD=vec2(.99504,-.09950);
+float pgs(vec2 uv){return dot(uv,RD)-RF;}
+float PGL=0.; vec2 UV0; // PGL: 1 where the page lies open
 float PIX; // size in the world of one output pixel at distance 1 (or everywhere, if ORTHO)
 float PX(float t){return ORTHO>0?PIX:PIX*t;}
 // ruled lines: u runs across the lines, fw = footprint of one output pixel in u, tone 0..1 = share of light, px = wanted spacing in pixels
@@ -34,7 +34,7 @@ vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*mapd(p+k.xyy*e
 float shadow(vec3 p,vec3 l,float e,float mx){float t=e*4;for(int i=0;i<150;i++){float d=mapd(p+l*t);if(d<e*.5)return 0.;t+=max(d*STEP,e);if(t>mx)break;}return 1.;}
 float ao(vec3 p,vec3 n,float s){float o=0,k=1,w=0;for(int i=1;i<=5;i++){float h=s*float(i)/5.;o+=clamp((h-mapd(p+n*h))/h,0,1)*k;w+=k;k*=.8;}return 1-o/w;}
 //SHADE
-void main(){ vec2 uv=(gl_FragCoord.xy*2-RES)/RES.y; PIX=(ORTHO>0?ORTHO:TAN)*2*SS/RES.y; vec3 ro=RO,rd; UV0=uv; PGL=pgl(uv,BAND); PGW=pgl(uv,.9);
+void main(){ vec2 uv=(gl_FragCoord.xy*2-RES)/RES.y; PIX=(ORTHO>0?ORTHO:TAN)*2*SS/RES.y; vec3 ro=RO,rd; UV0=uv; PGL=step(0.,pgs(uv));
  if(ORTHO>0){ro=RO+(uv.x*Rr+uv.y*U)*ORTHO;rd=F;}else rd=normalize(F+(uv.x*Rr+uv.y*U)*TAN);
  float t=T0,d=0,e=0; int m=-1;
 #ifdef START

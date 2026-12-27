@@ -8,6 +8,9 @@ def near(t,b):
     x=A.act(b)[4][0]; p0,k0=proj(b,(x,0,.6)); p1,k1=proj(t,(x,0,.6)); return k1/k0,p1-p0*(k1/k0)
 def err(n):
     b=n-n%3; t,tb=n/24,b/24; s,o=near(t,tb); x=A.act(tb)[4][0]; return max(np.abs(proj(tb,P)[0]*s+o-proj(t,P)[0]).max() for P in((x+.45,.36,.9),(x-.45,.36,.2),(x,0,.95)))
+def gap(n):
+    """pixels by which the last pose, enlarged and shifted, leaves the edge of the frame bare (scene.py lays it 1.2 % larger underneath)"""
+    s,o=near(n/24,(n-n%3)/24); q=s*1.012; return max(960+o[0]-960*q-0,960-o[0]-960*q,540+o[1]-540*q,540-o[1]-540*q)
 if __name__=='__main__':
-    P=[i for i in range(93,408) if i%3==0]; Q=[i for i in range(93,408) if i%3 and err(i)>1.6]; json.dump(dict(render=[87]+P+Q,poses=[87]+P),open('scenes/s37/plan.json','w')); import os
+    P=[i for i in range(81,408) if i%3==0]; Q=[i for i in range(81,408) if i%3 and(err(i)>2.2 or gap(i)>0)]; json.dump(dict(render=[78]+P+Q,poses=[78]+P),open('scenes/s37/plan.json','w')); import os
     miss=[i for i in P+Q if not os.path.exists(f'out/frames3d/s37/{i:05d}.png')]; print(len(P)+len(Q),'frames; missing',len(miss),'poses',len([i for i in miss if i%3==0])); print(Q)

@@ -5,7 +5,12 @@ A=sys.argv[sys.argv.index('--')+1:]; D=importlib.import_module(A[0]); W='assets/
 still=A[1] in('still','list'); w=int(A[4 if still else 5]) if len(A)>(4 if still else 5) else 9999; spp=int(A[5 if still else 6]) if len(A)>(5 if still else 6) else 99
 from quality import cap; w,h_,spp=cap(min(w,1920),min(w,1920)*9//16,spp); gpu(s,spp,w,h_,adaptive=.03); s.cycles.max_bounces=5; s.cycles.transparent_max_bounces=48; s.render.image_settings.color_mode='RGBA'; s.render.film_transparent=True
 img=lambda f,c='Non-Color':(lambda i:(setattr(i.colorspace_settings,'name',c),i)[1])(bpy.data.images.load(os.path.abspath(f),check_existing=True))
-NX,NY,NP=15,20,13
+NX,NY,NP=15,20,14
+def haze(N,L,sh):
+    "what is far takes the colour of the air: the row stands behind the leaf that acts"
+    cd=N.new('ShaderNodeCameraData'); mr=N.new('ShaderNodeMapRange'); mr.interpolation_type='SMOOTHSTEP'
+    for i,v in((1,36.),(2,96.),(3,0.),(4,.62)): mr.inputs[i].default_value=v
+    L.new(cd.outputs['View Z Depth'],mr.inputs[0]); e=N.new('ShaderNodeEmission'); e.inputs[0].default_value=(.16,.33,.52,1); m=N.new('ShaderNodeMixShader'); L.new(mr.outputs[0],m.inputs[0]); L.new(sh,m.inputs[1]); L.new(e.outputs[0],m.inputs[2]); return m.outputs[0]
 def niello(k):
     m=bpy.data.materials.new('niello'); m.use_nodes=True; N,L=m.node_tree.nodes,m.node_tree.links; b=N['Principled BSDF']
     def M(op,a,b_=None,c=None):
@@ -32,13 +37,13 @@ def niello(k):
     b.inputs['Roughness'].default_value=.34; b.inputs['Specular IOR Level'].default_value=.32; L.new(cr.outputs[0],b.inputs['Base Color'])
     G=N.new('ShaderNodeBsdfPrincipled'); G.inputs['Base Color'].default_value=(.90,.56,.16,1); G.inputs['Metallic'].default_value=1; G.inputs['Roughness'].default_value=.34; G.inputs['Emission Color'].default_value=(.95,.56,.16,1); G.inputs['Emission Strength'].default_value=.22
     a=N.new('ShaderNodeMixShader'); L.new(g,a.inputs[0]); L.new(b.outputs[0],a.inputs[1]); L.new(G.outputs[0],a.inputs[2])
-    op=M('MULTIPLY',shape,M('SUBTRACT',1.,hole)); tr=N.new('ShaderNodeBsdfTransparent'); z=N.new('ShaderNodeMixShader'); L.new(op,z.inputs[0]); L.new(tr.outputs[0],z.inputs[1]); L.new(a.outputs[0],z.inputs[2]); L.new(z.outputs[0],N['Material Output'].inputs[0]); return m
+    op=M('MULTIPLY',shape,M('SUBTRACT',1.,hole)); tr=N.new('ShaderNodeBsdfTransparent'); z=N.new('ShaderNodeMixShader'); L.new(op,z.inputs[0]); L.new(tr.outputs[0],z.inputs[1]); L.new(haze(N,L,a.outputs[0]),z.inputs[2]); L.new(z.outputs[0],N['Material Output'].inputs[0]); return m
 def dmat(k):
     m=niello(k).copy(); N,L=m.node_tree.nodes,m.node_tree.links; ims=[n for n in N if n.type=='TEX_IMAGE']; d=N.new('ShaderNodeTexImage'); d.image=img(W+f'disc{k}.png'); uv=[n for n in N if n.type=='UVMAP'][0]; L.new(uv.outputs[0],d.inputs[0]); sp=N.new('ShaderNodeSeparateColor'); L.new(d.outputs[0],sp.inputs[0]); mix=[n for n in N if n.type=='MIX_SHADER']
     for x in mix: L.new(sp.outputs[1 if any(l.from_node.type=='BSDF_TRANSPARENT' for l in x.inputs[1].links) else 0],x.inputs[0])
     return m
 def goldm():
-    m=bpy.data.materials.new('gold'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.90,.56,.16,1); b.inputs['Metallic'].default_value=1; b.inputs['Roughness'].default_value=.3; b.inputs['Emission Color'].default_value=(.95,.56,.16,1); b.inputs['Emission Strength'].default_value=.35; return m
+    m=bpy.data.materials.new('gold'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.90,.56,.16,1); b.inputs['Metallic'].default_value=1; b.inputs['Roughness'].default_value=.3; b.inputs['Emission Color'].default_value=(.95,.56,.16,1); b.inputs['Emission Strength'].default_value=.35; N,L=m.node_tree.nodes,m.node_tree.links; L.new(haze(N,L,b.outputs[0]),N['Material Output'].inputs[0]); return m
 MAT=[niello(k) for k in(1,2,5)]; GO=goldm()
 hw=lambda v:.5-.050*math.sin(math.pi*v)
 def shape(nu=13,nv=33):
@@ -69,7 +74,7 @@ def dmesh(k,n=128,ri=.22):
     me=bpy.data.meshes.new('disc'); me.from_pydata(V,[],F); me.materials.append(dmat((1,2,5)[k])); me.materials.append(GO); me.polygons.foreach_set('material_index',MI); l=me.uv_layers.new(name='UVMap'); idx=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',idx); l.data.foreach_set('uv',np.array(U)[idx].astype('f4').ravel()); me.update(); return me
 DISC=[dmesh(k) for k in range(3)] if getattr(D,'DISCS',0) else []
 def place(t):
-    Ls=D.leaves(t)
+    Ls=D.leaves(t); x_,y_,z_=D.cam(t) if hasattr(D,'cam') else (0.,0.,1.); c.lens=50*z_; c.shift_x=z_*x_/1920.; c.shift_y=-z_*y_/1920.
     while len(O)<len(Ls): i=len(O); o=bpy.data.objects.new(f'l{i}',FLAT[0]); s.collection.objects.link(o); O.append(o); [o.__setitem__(q,0.) for q in 'abm']
     for i,o in enumerate(O):
         if i>=len(Ls): o.hide_render=True; continue

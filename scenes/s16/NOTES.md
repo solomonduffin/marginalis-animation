@@ -1,36 +1,55 @@
-# s16 THE GEOMETER: 28 s, 672 frames (version 3)
+# s16 THE GEOMETER: 28 s, 672 frames (version 3, round 2 of repairs)
 
-All times are scene seconds. From 14.0 on the scene is version 2 frame by frame: old second = new second + 1.
+All times are scene seconds. From 15.0 on the scene is version 2 on its own clock o: `old(t)` in scene.py gives o, `new(o)` the way back (SEG: the waits run faster, the closing hand, the spark and his smile slower).
 
 ## What happens
-- **0 to 11.25, no Fool on the stage.** 0 the last picture of s40 goes on: its 1200 white rings of light. 0.1 to 1.45 the light becomes plaster: 246 real rings, each through every other one. To 3.3 they turn once through each other. 2.35 to 4.25 they lie down as petals: eighteen feathers, a ball, two thin halos. **4.6 to 5.3 the shut Geometer, made of rings.** 4.15 to 5.75 plaster runs in between them; 5.3 to 6.1 the lens goes in. **6.2 to 6.95 the lids part.** 6.95 to 8.55 it looks at US: still, white, silent.
-- 8.55 to 9.45 we fall into the pupil. In it stands he, tiny, carved, `shock`. **9.4 to 11.2 it sees him from all sides at once:** his parts open round him in a circle, turn once, and close.
-- **11.25 cut, close:** he, carved, before the great eye, `wonder`; behind him a dark sheet of vellum. 11.625 the eye grows bright. **11.75 the light hits: his shadow stands on the vellum**, he starts back, `shock`. 12.375 to 13.0 the wood goes to dust, from the side of the light. 12.75 to 13.375 the golden Compass does not go to dust: it goes from his belt into the hand of the shadow and opens. 12.875 to 13.25 the shadow pales to ink. **13.25 it opens its eyes.** 13.5 to 14.0 the sheet drops away.
-- **14.0 to 28, the giving, as it was:** 14.0 he looks at his empty hand, `sad`; 14.45 to 16 the last grains; **15.75 the Marotte lights up in the pupil**; 16.0 `cry`; 17.5 to 18.25 the third hand; 18.25 he looks at it, 19.25 at the Compass, 20.125 at her; 21.0 holds it out, 22.25 it lies in the palm, 22.625 lets go; 23.5 to 24.375 the hand closes; 24.5 she glows; 24.75 to 25.5 the spark; 25.625 `calm`; 26.25 to 27.25 the eye closes; black from 27.75.
+- **0 to 9.625, no Fool on the stage.** 0 the last picture of s40 goes on: its 1200 white rings of light. **0.06 to 1.1 the light sets into plaster from the dark middle outwards**: 246 real rings, each through every other one, near ones thick and white, far ones thin and dark. To 2.3 they turn once through each other. 1.3 to 3.65 they lie down as petals, one pair after the other: the ball, the upper wings, the long ones, the lower ones. 3.65 to 4.3 the shut Geometer, made of rings. 3.5 to 4.85 plaster runs in between them; 4.3 to 5.15 the lens goes in. **5.25 to 5.95 the lids part. To 7.875 it looks at US**: still, white, silent, nearly two seconds. **7.875 it finds something: the lids go wide, he stands tiny in the pupil**, carved and whole.
+- 8.15 to 8.95 we fall into the pupil. He looks about him; **8.95 he raises his head: he sees what looks at him**, `wonder`.
+- **9.625 cut, close:** he stands before the great eye, alone; the same small man is his reflection in it. 10.0 to 10.5 a sheet of vellum comes down behind him. 10.75 the eye grows bright. **10.875 the light hits: his own shadow stands on the vellum, sharp and black**; he starts back, `shock`. 11.5 to 12.625 the wood goes to dust, grain by grain, from the side of the light; behind the dust (11.8 to 12.7) the shadow takes the drawn man's shape, also in grains; the gold grains of the Compass at his belt fly into its fist. 11.9 to 12.9 the lens goes a little nearer. **To 13.375 the shadow alone, still.** 13.375 to 13.75 it pales to ink, its Compass turns to gold, a dark breath stays round him on the sheet; **its eyes are shut. 13.875 it opens them** (one pose half open, 14.0 wide and white). 14.625 to 15.35 the sheet drops away and the lens goes back.
+- **15.0 to 28, the giving, as it was.** One sleeve and the hand are still painted: he holds them up and looks, `sad`; 15.6 to 16.55 the paint leaves them. **16.5 the Marotte lights up in the pupil**; 17.0 `cry`; **17.875 to 18.625 the third hand comes in from the right, open**; 18.625 he looks at it, 19.375 at the Compass, 20.25 at her; 21.025 holds it out, 21.9 lays it into the palm, 22.65 lets go, the palm gives way a little, 22.96 he takes the empty hand away; 23.35 to 24.4 the hand closes; 24.5 she glows; 24.75 to 25.7 the spark; her light is weaker from then on; **25.8 `calm`, he smiles**; 26.57 to 27.67 the eye closes; black from 27.875.
 
 ## First and last frame
-- **First:** the last picture of s40 (its rings, drawn by its own code: `bake_rings40.py`). If s40 changes its clock or its rings, run that script again and render s16 again.
+- **First:** the last picture of s40 (its rings, drawn by its own code: `bake_rings40.py`). If s40 changes its clock for t >= 13 or its rings, run that script again and render s16 again. (Checked on 27 December against the final of s40 of 04:10: no difference.)
 - **Last:** plain near-black (8,7,12), as before. s17 begins inside the hole.
 
 ## Sound events
-0.1 to 1.45 light turns to plaster, a very high ringing gets a body | 0 to 3.3 the great turning, slow, no beat | 2.35 to 4.25 the rings lie down, one soft touch for every petal, about eighteen | 4.15 to 5.75 plaster closes, a dry breath | **6.2 to 6.95 the lids part** | 6.95 to 8.55 SILENCE | 8.55 to 9.45 the fall into the pupil | 9.4 to 9.95 his wooden parts come apart, fourteen small clicks clockwise | 10.76 to 11.2 they go together again, one last click at 11.2 | 11.25 cut | 11.625 to 11.75 the light grows | **11.75 it hits: one hard bright note; his bells** | 12.375 to 13.0 wood to dust, sand running, to 13.9 | 12.75 to 13.375 the Compass rises, 13.375 a small click: it is in the hand, open | **13.25 the shadow opens its eyes: the paper sound of his faces** | 13.5 to 14.0 the sheet drops, a sail falling | then everything of version 2 minus 1.0: 14.5 last grains | **15.75 her one small bell** | 16.42 one tear | 17.6 to 18.25 the arm | 21.0 one breath | **22.25 the Compass touches the palm** | 22.625 his fingers let go | 23.6 the great hand closes | 24.04 a small click | **24.5 she glows, her bell fuller** | 25.48 the spark in his hand | 27.25 the lids are shut | 27.75 nothing.
-**18.6 to 21: he decides. Do not fill it.**
+0.06 to 1.1 light sets into plaster, a very high ringing gets a body, from the middle outwards | 0 to 2.3 the great turning, slow, no beat | 1.3 to 3.65 the rings lie down: ball 1.3 to 2.2, upper wings from 1.5, long wings from 1.95, lower wings from 2.35 to 3.65, one soft touch for every feather | 3.5 to 4.85 plaster closes, a dry breath | **5.25 to 5.95 the lids part** | 5.95 to 7.875 SILENCE | **7.875 the lids go wide: one tiny click, it has seen him** | 8.15 to 8.95 the fall into the pupil | 8.95 his wooden head clicks up | 9.625 cut | 10.0 to 10.5 the vellum comes down, a cloth sound, stops at 10.5 | 10.75 to 10.875 the light grows | **10.875 it hits: one hard bright note; his bells** | 11.5 to 12.625 wood to dust, sand running, to 13.0 | 12.0 to 12.9 the gold grains, a thin shimmer to the right | **12.9 to 13.375 nothing: the shadow alone** | 13.375 to 13.75 ink, and a small click: gold | **13.875 to 14.0 the shadow opens its eyes: the paper sound of his faces** | 14.625 to 15.35 the sheet drops, a sail falling | 15.6 to 16.55 the paint runs from his sleeve, fine sand | **16.5 her one small bell** | 17.4 one tear | 17.875 to 18.625 the arm | 21.025 one breath | **22.3 the Compass touches the palm** | 22.65 his fingers let go, the palm gives way | 23.35 to 24.4 the great hand closes | 23.75 a small click, the Compass is shut | **24.5 she glows, her bell fuller** | 24.75 to 25.7 the spark flies, 25.7 it is in his hand | 26.57 to 27.67 the lids close | 27.875 nothing.
+**18.6 to 21.0: he decides. Do not fill it.**
 
 ## How it is built
-- `scene.py`: `first` (0 to CUT), `inside` (the pupil), `second` (CUT to HOME), then `close` and everything it calls: version 2 on its own clock o = t + SHIFT. `act.py`: his poses in the old clock; SHADE is the pose of the shadow, the same as P2 in `render_fool.py`.
-- `rings.py`: all numbers of the rings, pure numpy: `hopf` (circles of the 3-sphere, stereographic, turned in the fourth dimension, held in a ball of radius R0, so that they stay linked and never leave the picture for ever), `assign` (which ring is which line of which feather), `lay`, `clock` (new second to the old plaster clock T of `tl.py`), `cam` (with the fall into the pupil).
-- `render_rings.py` (Blender, 1 to 3 s a frame at draft): reads the first part of `render3d.py` (plaster, lights, the being) and adds the rings; the wings are transparent except near a ring line, and that border grows. -> `out/frames3d/s16/v3/`, number = second x 24.
-- `render_fool.py` (Blender, 2 s): `stand` -> `v3s/` (0 to 2 poses, 12 the Compass alone), `open` -> `v3o/`. Rig: `rig/`, a copy of `scenes/s37/rig`; parts in `assets/plates/s37/rig`.
-- The dust is his own rendered picture, released grain by grain (`dustmap`).
-- Close shot and giving: the old frames `hi`, `li2`, `swg`, `arm`, `fing3` in `out/frames3d/s16/`. `scr`, `q` are not shown any more. s18 uses `hi/03055.png`: keep it.
+- `scene.py`: `first` (0 to CUT), `inside` (the pupil), `second` (CUT to HOME), then `close` and everything it calls: version 2 on its own clock o. `act.py`: his poses in the old clock; SHADE is the pose of the shadow.
+- `rings.py`: all numbers of the rings, pure numpy: `hopf` (circles of the 3-sphere, stereographic, turned in the fourth dimension, held in a ball of radius R0), `far` (depth of every point: thickness and tone), `assign` (which ring is which line of which feather), `lay`, `lid`, `clock` (new second to the old plaster clock T of `tl.py`), `cam` (with the fall into the pupil). It sets `tl.V3`: the lower pair of wings is the upper pair in a mirror.
+- `render_rings.py` (Blender, 1 to 3 s a frame at draft): reads the first part of `render3d.py` (plaster, lights, the being) and adds the rings. -> `out/frames3d/s16/v5/`, number = second x 24 (0 to 232). `v4/` is round 1.
+- `front`: the edge that runs outwards when light sets into plaster: a mask for both pictures, so two nets never lie over each other.
+- `render_fool.py mirror` -> `v5p/` (0 looks about, 1 looks up: in the pupil, and 1 also as his reflection). `render_fool.py open` makes `v4s/` (0 to 2 poses, 12 the Compass alone; only the piece BOX of the screen). `v4o/` (the parts in a circle) is not shown any more. Rig: `rig/`, a copy of `scenes/s37/rig`.
+- The shadow (`field`, `shade`) is a distance field: the true outline of the carved man, brought over the drawn man's outline, then exchanged grain by grain with one noise map. At `pal` 1 only the dark breath outside the outline is left.
+- `goldgrains`: the grains of the Compass at the belt, sorted by height, fly to the same height of the Compass in the fist.
+- `PL` is the engraver: the line swells from nothing to nearly black, every second line begins only in the half-shade, a grey half-tone lies under it. Chips and scrapes (`chip`) are switched off.
+- `second` draws the plaster into a layer and moves the lens over it (`lens3`), so the vellum and the drawing stay sharp.
+- `great_hand`: frame `arm/00000` slides in; elbow and shoulder are masked away in `big`, because the bent tube without a shoulder looked like a worm. `swg` is not shown any more.
+- When he reaches out (`ca` > 60) the leg of the Compass runs behind forearm and fist (`ink`: `over`).
+- Close shot and giving: the old frames `hi`, `li2`, `arm`, `fing3` in `out/frames3d/s16/`. s18 uses `hi/03055.png`: keep it.
 - `assets/cut/s16/island_fold.png`, `solid.py`: no longer used by the picture (`render3d.py` still imports solid.py).
 
 ## Learned the hard way
-- **Two old clocks:** the screen of version 2 (o) and the plaster (T, `tl.W_`, 100 plus seconds in the close shot).
-- The eye that opens needs no old frames: new ones cost 2 s each, and the lens can fall into it without a cut.
-- A drawn cone of light burns the sheet out: a weak shader wedge is enough.
+- **Three clocks:** scene second t, version 2 o, plaster T (`tl.W_`, 100 plus seconds in the close shot).
+- His parts opening round him in a circle (rounds 0 and 1) were read as "the eye takes him apart" and had no consequence: thrown out, as the order allows. The time went to the empty look and to the shadow.
+- Turning one distance field into another cuts arms to stumps. Grain by grain works, and it is what the wood does too.
+- Chips and scratches drawn over the plaster looked like dirt.
+- All feathers at once is an unravelling; pair after pair is petals.
+- A drawn cone of light burns the sheet and the wing out: only the core of the lens may be white.
+- The shadow of the drawn figure behind the carved one is seen as wrong at once. It must be his own.
+- A cream drawing on cream vellum disappears: the ground round him must be darker than he is.
+- When the Compass is folded its arc must go (`leg_a`), else it stands alone in the air. The hand folds it first, then turns the single rod.
 - The Compass must not cross his face. He holds it by one leg and lays it flat. He is never mirrored.
-- The being's hand is seen in action only once. The lower right wing has a hard step in its form: it stays in shade (`dk2`).
+- The being's hand is seen in action only once, and its arm is not drawn before.
 
 ## Weak points
-- see the end of this file after the final.
+- The being's arm has no elbow and no shoulder: it is lost in the dark. That is meant, but at the end of the forearm the light fades in a short way.
+- He stands on nothing in the giving, his lower legs are below the picture (as in version 2).
+- While the shadow changes its shape (12.0 to 12.6) both outlines are there in grains. It is behind the dust, but whoever looks only at the shadow sees two arms for a moment.
+- The body of the drawing carries the blots of its scan; it is not hatched.
+- 7.875 to 9.625 he has only two poses in the pupil.
+- What the being wants the Compass for is not told. That the spark is HER light rests on its colour, her smile before, and that she is dimmer after it.
+- The rings of the angels are only two thin circles and a scale round the pupil.
+- `tools/acting.py` says FAIL (11 faces instead of 10): the shut and half-open eyes of the shadow are short on purpose (the drawing wakes up). It does not see the carved Fool.

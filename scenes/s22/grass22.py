@@ -3,11 +3,12 @@ Before his painted edge stand more rows of his own painted grass (bake_v3.py). E
 import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
-RS=[.125,1.625,3.125,7.5]               # the red man's blade starts through the grass; he stands from 4.4 to 7
+RS=[.125,1.625,3.125,3.125]             # the red man's blade starts through the grass; the third stroke takes the last two rows. He stands from 4.0 to 7.5
 BS=[.75,2.25,3.75,5.25,6.75,8.25]      # the second man, half a cycle later, without a stop; the cut falls into the last stroke
 RB=[1462,1426,1390,1354]; BB=[1466,1444,1421,1399,1376,1354]      # where the rows stand (bake_v3.py)
 LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(176,176,116),(162,168,106),(150,160,102),(188,184,130)]
-HX=2170.      # here the hare comes out of the grass
+SX=-100.      # the second man and his grass stand this much nearer to the middle than painted
+HX=2000.      # here the hare comes out of the grass
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
     """tapering stroke: th lean from upright (deg, right positive), curl bends the tip further"""
@@ -34,7 +35,7 @@ class G:
                 T.sort(key=lambda b:(b['y'],{'d':0,'m':1,'l':2}[b['k']]))
                 for b in T: b['t']=S0[i]+math.floor(max(0,min(1,(b['x']-x0)/(x1-x0)))*2.99)/8
                 s.rows.append((who,i,T))
-        s.wall=[dict(x=R.uniform(1876,2690),y=1462+R.uniform(-60,6),L=R.uniform(62,112),th=R.gauss(0,12),cu=R.choice((-1,1))*R.uniform(25,85),w=R.uniform(3.4,4.6),c=R.choice(LIGHT+MID[:1]),fl=(R.choice((PINK,YEL)) if R.random()<.10 else None),r=R.random()) for _ in range(90)]; s.wall.sort(key=lambda e:e['y'])
+        s.wall=[dict(x=R.uniform(1876,2690),y=1462+R.uniform(-60,6),L=R.uniform(62,112),th=R.gauss(0,12),cu=R.choice((-1,1))*R.uniform(25,85),w=R.uniform(3.4,4.6),c=R.choice(LIGHT+MID[:1]),fl=(R.choice((PINK,YEL)) if R.random()<.10 else None),r=R.random()) for _ in range(90)]; s.wall=[e for e in s.wall if e['x']<2585]; s.wall.sort(key=lambda e:e['y'])
         s.edge=[]; x=905.
         while x<3230:   # pale arcs over his painted edge; they only sway
             y=np.interp(x,[905,1020,1120,1250,3230],[1130,1210,1265,1300,1300])+R.uniform(-34,30); 
@@ -47,7 +48,7 @@ class G:
     def hare(s,x,p):
         """the grass shakes where the hare runs under it, from the second man's blade to the place where it breaks out; it swings on for a moment"""
         if not 4.99<=p<6.3: return 0.
-        c=lerp(2560,HX,min(1,(p-5.)/.45)); return 50*math.exp(-((x-c)/95)**2)*(1 if p<5.45 else .55 if p<5.8 else 1.2 if p<5.95 else -.7 if p<6.05 else .4 if p<6.2 else -.2)
+        c=lerp(2440,HX,min(1,(p-5.)/.45)); return 50*math.exp(-((x-c)/95)**2)*(1 if p<5.45 else .55 if p<5.8 else 1.2 if p<5.95 else -.7 if p<6.05 else .4 if p<6.2 else -.2)
     def row(s,c,pt,T,p,what):
         """what: 'lying' the swath, 'up' what stands or is falling (behind the scythe), 'over' the few falling blades that cross it"""
         for b in T:
@@ -62,14 +63,14 @@ class G:
                 if b['k']=='d' and q>=2 and b['r']<.45: continue
                 L=b['L']*(1,1,.92,.88)[q]; ex,ey=blade(c,pt,b['x']+dx,b['y']+dy+10*(b['r']-.5),L,th,(b['cu'] if q<2 else abs(b['cu'])*.35),b['w'],b['c2'] if q>=1 else b['c'],.95 if b['k']=='l' else .72)
             if b['fl'] and (u<2 or b['r']<.6): dab(c,pt,ex,ey,4.2,b['fl'],.85,b['r'])
-    def paint(s,S,p,fn,z=40.,box=(860,1040,3240,1545)):
+    def paint(s,S,p,fn,z=40.,box=(860,1040,3240,1545),dx=0.):
         x0,y0,x1,y1=box; cx,cy=(x0+x1)/2,(y0+y1)/2; pt=skia.Paint(AntiAlias=True)
         r=max(1.,S.ss); w,h=int((x1-x0)*KS*r),int((y1-y0)*KS*r); a=np.zeros((h,w,4),np.uint8); sf=skia.Surface(a); c=sf.getCanvas(); c.translate(w/2,h/2); c.scale(KS*r,KS*r); c.translate(-cx,-cy); fn(c,pt); sf.flushAndSubmit()
         g=s.grain(w,h,r); al=a[...,3].astype(np.float32)*g; rgb=a[...,:3].astype(np.float32)*(al/255)[...,None]*(.90+.14*g)[...,None]; o=np.dstack([np.minimum(rgb,al[...,None]),al])      # dry brush: the grain of his paint breaks the strokes; colours premultiplied
         if hasattr(S,'_gl'):
             if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: o=o[...,[2,1,0,3]]
-            t=S._gl.texture((w,h),4,np.ascontiguousarray(o.astype(np.uint8)).tobytes()); t.repeat_x=t.repeat_y=False; t.build_mipmaps(); S.sprite(t,(cx-CX)*KS,(cy-CY)*KS,scale=1/r,z=z); t.release()
-        else: S.sprite(o,(cx-CX)*KS,(cy-CY)*KS,scale=1/r,z=z)
+            t=S._gl.texture((w,h),4,np.ascontiguousarray(o.astype(np.uint8)).tobytes()); t.repeat_x=t.repeat_y=False; t.build_mipmaps(); S.sprite(t,(cx-CX+dx)*KS,(cy-CY)*KS,scale=1/r,z=z); t.release()
+        else: S.sprite(o,(cx-CX+dx)*KS,(cy-CY)*KS,scale=1/r,z=z)
     def grain(s,w,h,r):
         k=(w,h)
         if k not in s.gc:
@@ -105,7 +106,7 @@ class G:
         R=[(i,T) for w,i,T in s.rows if w==who][::-1]
         def f(c,pt):
             for i,T in R: s.row(c,pt,T,p,what)
-        s.paint(S,p,f,box=(1340,1180,2140,1545) if who=='red' else (2560,1180,3340,1545))
+        s.paint(S,p,f,box=(1340,1180,2140,1545) if who=='red' else (2560,1180,3440,1545),dx=0. if who=='red' else SX)
     def shin(s,S,p):
         """single long blades before red's rear leg, which goes down into the grass"""
         if not hasattr(s,'sh'): R=random.Random(41); s.sh=sorted([dict(x=R.uniform(1500,1712),y=R.uniform(1236,1312),L=R.uniform(50,112),th=R.gauss(0,15),cu=R.choice((-1,1))*R.uniform(20,85),w=R.uniform(3.6,5.6),c=R.choice(LIGHT+LIGHT+MID+DARK),fl=None,r=R.random()) for _ in range(110)],key=lambda e:e['y'])
@@ -117,7 +118,14 @@ class G:
         def f(c,pt):
             R=random.Random(77)
             for i in range(26): vx=R.uniform(-46,26); vy=R.uniform(-62,-22); r0=R.uniform(-60,60); q=n+.6; blade(c,pt,HX-60+R.uniform(-60,60)+vx*q,1340+R.uniform(-20,20)+vy*q+9.5*q*q,R.uniform(26,50),r0+n*R.uniform(-60,60),R.uniform(-40,40),R.uniform(3.4,5.2),R.choice(DRY+LIGHT),.95)
-        s.paint(S,p,f,box=(1740,1020,2440,1545))
+        s.paint(S,p,f,box=(1600,1020,2400,1545))
+    def drops(s,S,q):
+        """what he spills when the hare runs between his legs"""
+        n=int(round(q*8))
+        def f(c,pt):
+            R=random.Random(12)
+            for i in range(20): vx=R.uniform(-34,30); vy=R.uniform(-34,-8); m=n+.7; x=1470+R.uniform(-14,14)+vx*m; y=742+vy*m+13*m*m; r=R.uniform(4.,7.5); a=math.degrees(math.atan2(vy+26*m,vx)); c.save(); c.translate(x,y); c.rotate(a); pt.setColor(skia.Color(58,92,120,235)); c.drawOval(skia.Rect.MakeXYWH(-r*1.7-1,-r*.7-1,r*3.4+2,r*1.4+2),pt); pt.setColor(skia.Color(214,230,232,245)); c.drawOval(skia.Rect.MakeXYWH(-r*1.7,-r*.7,r*3.4,r*1.4),pt); c.restore()
+        s.paint(S,0,f,box=(1200,480,1760,1200))
     def fringe(s,S,p,x,y=1482,half=210,n=84,L=(44,96)):
         """the feet of the grass in front of the hare while it is still in it"""
         def f(c,pt):
@@ -131,5 +139,5 @@ class G:
             for e in s.st:
                 k=1-abs(e['x']-x)/215
                 if k>0: blade(c,pt,e['x'],y+e['y'],e['L']*min(1,k*4),e['th'],e['cu'],e['w'],e['c'],.9)
-        s.paint(S,p,f,box=(int(x)-260,1400,int(x)+260,1545))
+        s.paint(S,p,f,box=(int(x)-260,int(y)-90,int(x)+260,int(y)+30))
 def build(): return G()

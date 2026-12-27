@@ -22,14 +22,14 @@ def _rings():
     for k in np.argsort(np.round(np.mod(be+1e-5,T),4)+10*np.round(eta,4)):
         if free[k]: js=[int(np.argmax(m@R4(0,2,n*T)@m[k])) for n in range(5)]; free[js]=False; orb.append(js)
     orb=np.array(orb); assert orb.shape==(240,5) and free.sum()==0
-    E2=np.zeros(len(m)); B2=np.zeros(len(m)); SH=np.zeros(len(m),int); i=0
+    E2=np.zeros(len(m)); B2=np.zeros(len(m)); SH=np.zeros(len(m),int); PO=np.zeros(len(m)); i=0
     for k,(g,n,pe,wi) in enumerate(SHELL):
         n5,p5=n//5,pe//5; q=n5//p5; G=orb[i:i+n5]; G=G[np.argsort(np.mod(be[G[:,0]],T))]; c=((np.arange(n5)//q)+.5*(k%2)+wi*((np.arange(n5)%q+.5)/q-.5))*T/p5
         base_=c+(be[G[:,0]]-np.mod(be[G[:,0]],T))
         for r_ in range(5): sg=np.round((be[G[:,r_]]-be[G[:,0]])/T); B2[G[:,r_]]=base_+sg*T
-        E2[G]=np.radians(g); SH[G]=k; i+=n5
-    m2=np.stack([np.sin(E2)*np.cos(B2+a2),np.cos(E2)*np.cos(a2),np.sin(E2)*np.sin(B2+a2),np.cos(E2)*np.sin(a2)],1); d2=np.stack([-m2[:,2],-m2[:,3],m2[:,0],m2[:,1]],1); d=np.where(((d*d2).sum(1)<0)[:,None],-d,d); return m,d,m2,d2,half,SH
-RM,RD,RM2,RD2,HALF,RSH=_rings()
+        E2[G]=np.radians(g); SH[G]=k; PO[G]=(np.abs(np.arange(n5)%q-q//2)/(q/2.))[:,None]; i+=n5
+    m2=np.stack([np.sin(E2)*np.cos(B2+a2),np.cos(E2)*np.cos(a2),np.sin(E2)*np.sin(B2+a2),np.cos(E2)*np.sin(a2)],1); d2=np.stack([-m2[:,2],-m2[:,3],m2[:,0],m2[:,1]],1); d=np.where(((d*d2).sum(1)<0)[:,None],-d,d); return m,d,m2,d2,half,SH,PO
+RM,RD,RM2,RD2,HALF,RSH,RPOS=_rings()      # RPOS: 0 the middle ring of its petal, 1 the edge
 def rings(grow,hopf,n):
     """1200 arcs, n points each, before the turn. grow 0: the beams as they are, 1: whole circles. hopf 0: where the beams were, 1: linked rings in shells (one number, or one for each of the four shells)"""
     hopf=np.broadcast_to(np.atleast_1d(np.asarray(hopf,float)),(4,)) if np.size(hopf)==1 else np.asarray(hopf,float); hopf=hopf[RSH][:,None]

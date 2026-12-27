@@ -1,2 +1,16 @@
-"""The clock of the hand (second 0 = HAND0 of scene.py): wrong hand, better at T1, right at T2, the fist closes F0 to F1, its leaves leave from OFF."""
-T1,T2,F0,F1,OFF=1.75,2.95,7.25,8.85,9.95
+"""The clock of the hand (second 0 = HAND0 of the scene): wrong hand, better from T1, right from T2; F0 to F1 it closes and R0 to R1 it rolls until it lies as his own fists do; INS = cut to the two fists side by side, CLOSE = cut to his face, its leaves leave from OFF."""
+HAND0=293/24
+T1,T2,F0,F1,R0,R1,INS,CLOSE,OFF=1.6,2.6,6.17,7.95,6.17,6.95,163/24,208/24,235/24
+GONE=(.22,.52)          # its leaves go one after the other, the arm first: spread, time of each
+CAMI=(-324.,137.,1.5)          # the two fists: middle of the picture (px from the middle of the near view) and how near
+CAMC=(-255.,95.,1.28)          # his face and the fist
+SMALL=.74                      # beside him it has come down nearer to his size
+def cam(h): return CAMC if h>CLOSE-.01 else CAMI if h>INS-.01 else (0.,0.,1.)
+def hand_t(h):
+    "where nothing moves one picture is used again and again"
+    h=round(h*24)/24
+    if h<0: return None
+    return 1.25 if 1.25<h<T1 else 3.5 if 3.5<h<F0 else 8. if 8.<h<CLOSE-.01 else CLOSE if CLOSE-.01<h<OFF else h
+def roll(h):
+    "how far it has rolled, in degrees: palm up -> thumb on top, fingers toward us, as his own fists lie"
+    u=min(1.,max(0.,(h-R0)/(R1-R0))); return 70.*u*u*(3-2*u)

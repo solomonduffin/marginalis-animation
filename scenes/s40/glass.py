@@ -57,25 +57,42 @@ SCH=dict(ruby=[('ruby','flame','gold',('ruby','gold','ruby','flame')),('ruby','g
  sky=[('sky','blue','gold',('sky','blue','sky')),('sky','sky','white',('blue','sky')),('sky','blue','white',('sky','blue','sky'))],
  green=[('green','gold','gold',('green','green','blue')),('green','green','gold',('green','night')),('green','gold','green',('green','night','green'))],
  gold=[('gold','amber','blue',('amber','gold','amber')),('amber','gold','gold',('gold','amber')),('gold','amber','white',('amber','amber','gold'))])
-def skyglass():
-    """the ruby sky is glass too: 90 pieces in lead, on each the scroll-work of a real panel -> skyglass.jpg"""
-    rg=np.random.default_rng(5); W,H=1920,1080; P=rg.uniform((-100,-100),(W+100,H+100),(95,2)); yy,xx=np.mgrid[:H,:W].astype(np.float32); wx=xx+18*np.sin(yy/70.)+9*np.sin(xx/41.+yy/90.); wy=yy+16*np.sin(xx/80.+1)
-    sx,sy=np.meshgrid(np.arange(-100,W+100,12),np.arange(-100,H+100,12)); G=np.stack([sx.ravel(),sy.ravel()],1).astype(float)
-    for _ in range(12): o=np.argmin(((G[:,None]-P[None])**2*(1,1.5)).sum(-1),1); P=np.array([G[o==k].mean(0) if (o==k).any() else P[k] for k in range(len(P))])
-    D1=np.full((H,W),1e9,np.float32); D2=D1.copy(); L=np.zeros((H,W),int)
-    for k,(a,b) in enumerate(P): d=np.sqrt((wx-a)**2+1.5*(wy-b)**2); m=d<D1; D2=np.where(m,D1,np.minimum(D2,d)); L[m]=k; D1=np.where(m,d,D1)
-    e=(D2-D1); A=np.zeros((H,W,3),np.float32)
-    for k,(a,b) in enumerate(P):
-        m=L==k
-        if not m.any(): continue
-        t=rg.uniform(0,6.28); pic=SCR[k%3]; u,v=xx-a,yy-b; z=.95; q=cv2.remap(pic[0],(pic[1]+(u*np.cos(t)+v*np.sin(t))*z).astype(np.float32),(pic[2]+(-u*np.sin(t)+v*np.cos(t))*z).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101); col=np.array((168,8,14) if k%4 else (132,4,14),np.float32)*rg.uniform(.78,1.12); A[m]=(col*(.42+.58*q[...,None]))[m]
-    lead=np.clip((5.5-e)/2,0,1); A*=(1-.55*np.exp(-e/16.))[...,None]; A=A*(1-lead[...,None])+np.array([14,6,6])*lead[...,None]; cv2.imwrite(O+'skyglass.jpg',A.clip(0,255).astype(np.uint8)[...,::-1],[1,95])
+# ---- small beasts, drawn as a glass painter does it: brown brush lines on white glass, a lead round the outline, yellow stain in the light places. All are cut-outs that are in the film already
+BE=dict(finch='s18/finch',bee='s18/bee_eater',goose='gags/_goose',snail='hell3/snail',owl='s03/raw/owl',stag='s03/raw/stag',wing='s05/bird2',dive='s05/bird3',rise='s05/bird5',jay='s05/bird7',swan='s02/swan1',horse='s02/whitehorse')
+def beast(sc,name,tint='white',R0=.66,flip=False):
+    g,pt,ac,bd=sc; P=Panel(); ground(P,g,pent<=1.5,size=.34)
+    for i,a in enumerate(V): u,v=loc(a,.79); P.put(np.hypot(u/.8,v)<.065,TREF[i%2],ac,a,.79,.08)
+    P.plain(r<R0+.05,'gold' if ac!='gold' else 'white'); w=np.mod(th/(2*np.pi)*34,1)-.5; P.A[(r<R0+.05)&(r>R0+.012)&(np.hypot(w*2*np.pi*(R0+.03)/34,r-R0-.031)>.022)]*=.10
+    m=r<R0; ground(P,bd[0],m,size=.26)
+    a=cv2.imread('assets/cut/'+BE[name]+'.png',-1); ys,xs=np.where(a[...,3]>60); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]; a=a[:,::-1] if flip else a; k=1.62*R0*c/np.hypot(*a.shape[:2])*1.06; a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA).astype(np.float32); al=np.zeros((S,S),np.float32); l=np.zeros((S,S),np.float32); y0,x0=S//2-a.shape[0]//2,S//2-a.shape[1]//2
+    al[y0:y0+a.shape[0],x0:x0+a.shape[1]]=a[...,3]/255; q=a[...,:3].mean(-1)*(a[...,3]/255); l[y0:y0+a.shape[0],x0:x0+a.shape[1]]=q; o=al>.5; lo,hi=np.percentile(l[o],6),np.percentile(l[o],88); bl=cv2.GaussianBlur(l,(0,0),9)/np.maximum(cv2.GaussianBlur(al,(0,0),9),.05); d=np.clip(.80+(l-bl)/55.+.38*((l-lo)/(hi-lo)-.55),0.10,1.1)
+    col=np.array(TINT[tint],np.float32)*(d[...,None]**np.array([.9,1.25,1.9])); st_=np.clip((cv2.GaussianBlur(rng.normal(size=(S,S)).astype(np.float32),(0,0),60)*70),0,1)[...,None]; col=col*(1-.75*st_)+col*np.array([1.05,.74,.18])*.75*st_*1.1
+    P.A=np.where(o[...,None],col,P.A).astype(np.float32); P.n+=1; P.L[o]=P.n; border(P,bd,20); return P
+def leafy(sc):
+    """one great vine leaf"""
+    g,pt,ac,bd=sc; P=Panel(); ground(P,g,pent<=1.5,size=.40)
+    for i,a in enumerate(Eg): u,v=loc(a,.60); P.put(np.hypot(u,v)<.095,TREF[i%2],ac,a,.60,.105)
+    lob=.40+.20*np.abs(np.cos(th*2.5))**1.3
+    for i,a in enumerate(V): P.put((r<lob)&(sv==i),LEAF[(i*3)%4],pt,a,.33,.30,gam=.85)
+    P.plain(r<.15,ac); P.put(r<.11,FOUR[0],'white',0,0,.12); border(P,bd,20); return P
+def finish(P,bold):
+    """leads, grime, the brush; bold: the same panel for a small pane, few clear pieces, broad black leads, no fine drawing"""
+    L=P.L; A=P.A.copy()
+    if bold:
+        n=P.n+1; cnt=np.maximum(np.bincount(L.ravel(),minlength=n),1); mean=np.stack([np.bincount(L.ravel(),A[...,k].ravel(),n) for k in range(3)],1)/cnt[:,None]; mean*=1.30; small=cnt<2200; mean[small]*=.25; A=(mean[L]*.8+cv2.GaussianBlur(A,(0,0),9)*.25).astype(np.float32); A[pent>.80]*=.10
+    else: A*=(1-.62*np.clip((pent-.80)/.12,0,1))[...,None]      # the rim of every pane is deep, so that the light sits in the middle
+    A*=np.clip(1.22-.55*r**2,.4,1.3)[...,None]
+    ed=np.zeros((S,S),np.uint8)
+    for ax in(0,1): ed|=(np.roll(L,1,ax)!=L).astype(np.uint8)
+    d=cv2.distanceTransform(1-ed,cv2.DIST_L2,5); w=11. if bold else 6.8; lead=np.clip((w+1.6*nz-d)/1.6,0,1); grime=np.exp(-d/(20. if bold else 15.))*.66; A=A*(1-grime[...,None])*(1+(.02 if bold else .10)*fine+.16*cloud)[...,None]; hl=np.clip(1-np.abs(d-2.2)/2,0,1)*np.clip(nz,0,1)*14; A=A*(1-lead[...,None])+(np.array([7,6,5.])+hl[...,None])*lead[...,None]
+    return A.clip(0,255).astype(np.uint8)[...,::-1]
+CELL=768; COLS=4      # an atlas has 4 x 2 panels: three flowers, one leaf, a second set of flowers or beasts
 if __name__=='__main__':
-    os.makedirs(O,exist_ok=True); sh=[]; nz=cv2.GaussianBlur(rng.normal(size=(S,S)).astype(np.float32),(0,0),10)*20; fine=cv2.GaussianBlur(rng.normal(size=(S,S)).astype(np.float32),(0,0),1.2)*2.6; cloud=cv2.GaussianBlur(rng.normal(size=(S,S)).astype(np.float32),(0,0),45)*110
-    for col,ss in SCH.items():
-        for k,sc in enumerate(ss):
-            P=[rose,wheels,cinq][k](sc); L=P.L; ed=np.zeros((S,S),np.uint8)
-            for ax in(0,1): ed|=(np.roll(L,1,ax)!=L).astype(np.uint8)
-            d=cv2.distanceTransform(1-ed,cv2.DIST_L2,5); lead=np.clip((6.6+1.3*nz-d)/1.6,0,1); grime=np.exp(-d/13.)*.62; A=P.A*(1-grime[...,None])*(1+.10*fine+.16*cloud)[...,None]; hl=np.clip(1-np.abs(d-2.2)/2,0,1)*np.clip(nz,0,1)*22; A=A*(1-lead[...,None])+(np.array([13,11,10.])+hl[...,None])*lead[...,None]
-            A=np.concatenate([A.clip(0,255),255*lead[...,None]],-1).astype(np.uint8); cv2.imwrite(f'{O}glass_{col}{k}.png',A[...,[2,1,0]]); sh.append(cv2.resize(A[...,[2,1,0]],(512,512),interpolation=cv2.INTER_AREA))
-    skyglass(); shutil.copy('out/check/solid/tex/goldworn.jpg',O+'goldworn.jpg'); cv2.imwrite(os.environ.get('SHEET','logs/s40_glass.jpg'),np.concatenate([np.concatenate(sh[k::3],1) for k in range(3)],0),[1,88])
+    os.makedirs(O,exist_ok=True); f_=lambda s_:cv2.GaussianBlur(rng.normal(size=(S,S)).astype(np.float32),(0,0),s_); nz,fine,cloud=f_(10)*20,f_(1.2)*2.6,f_(45)*110; sh=[]
+    B=dict(ruby=[('stag','white'),('jay','white'),('owl','white'),('goose','white')],blue=[('finch','white'),('snail','white'),('wing','white'),('swan','white')],sky=[('dive','white'),('rise','white'),('horse','white'),('owl','white')],green=[('goose','white'),('jay','white'),('stag','white'),('snail','white')],gold=[('owl','white'),('bee','white'),('horse','white'),('stag','white')])
+    for col,sc in SCH.items():
+        gd=dict(ruby=[('ruby','flame','gold',('deep','ruby'))],blue=[('night','sky','gold',('green','night'))],sky=[('blue','sky','gold',('night','blue'))],green=[('green','gold','gold',('blue','green'))],gold=[('amber','gold','blue',('blue','amber'))])[col][0]
+        PS=[rose(sc[0]),wheels(sc[1]),cinq(sc[2]),leafy(sc[1])]+[beast(gd,n_,t_,flip=bool(k%2)) for k,(n_,t_) in enumerate(B[col])]
+        for nm,bold in(('atlas',0),('bold',1)):
+            T=[cv2.resize(finish(P,bold),(CELL,CELL),interpolation=cv2.INTER_AREA) for P in PS]; at=np.concatenate([np.concatenate(T[k:k+COLS],1) for k in(0,4)],0); cv2.imwrite(f'{O}{nm}_{col}.png',at); sh.append(cv2.resize(at,(1000,500),interpolation=cv2.INTER_AREA))
+    cv2.imwrite(os.environ.get('SHEET','logs/s40_glass.jpg'),np.concatenate([np.concatenate(sh[k:k+2],1) for k in range(0,10,2)],0),[1,88])

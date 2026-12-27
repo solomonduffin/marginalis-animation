@@ -3,14 +3,17 @@ they turn once through each other in the fourth direction, lie down as petals an
 clock(t): new screen second -> T, the old plaster clock of tl.py (wings, lids, camera)."""
 import numpy as np, math, tl
 from tl import ramp, s3, sm, cl
+tl.V3[0]=True
 NS=144; KL=12                      # points on a ring, rings in a feather
 GOLD=(-2.,-1.)                     # the gold has gone already in s40: its last picture is white rings of light; here the light becomes plaster
-TURN=(-.45,3.30)                    # once through each other
-LIE=(2.35,4.25)                    # they lie down (every ring takes .95 s of it)
-FILL=(4.15,5.75)                   # plaster runs in between them
-OPEN=(6.20,6.95)                   # the lids part
-PUSH=(8.55,9.45)                   # the lens falls into the pupil
-CK=[(0,18.6),(3.3,18.9),(4.6,19.06),(5.15,19.16),(5.6,19.62),(6.1,20.21),(OPEN[0],20.25),(OPEN[1],20.86),(9.6,21.16)]
+TURN=(-.45,2.30)                    # once through each other
+LIE=(1.30,3.65); LAYT=.80          # they lie down, one pair of wings after the other (every ring takes LAYT of it)
+FILL=(3.50,4.85)                   # plaster runs in between them
+OPEN=(5.25,5.95)                   # the lids part
+FIND=7.875                         # two still seconds later it finds something: the lids go wide, he stands tiny in the pupil
+PUSH=(8.15,8.95)                   # the lens falls into the pupil
+CK=[(0,18.6),(2.5,18.9),(3.7,19.04),(4.25,19.16),(4.70,19.62),(5.15,20.21),(OPEN[0],20.25),(OPEN[1],20.86),(9.4,21.16)]
+def lid(t): return .80*sm((t-OPEN[0])/(OPEN[1]-OPEN[0]))+.20*s3((t-FIND)/.22)      # how far the lids are open
 def clock(t):
     a=np.array([q[0] for q in CK]); b=np.array([q[1] for q in CK]); m=np.diff(b)/np.diff(a); d=np.zeros(len(a)); d[1:-1]=2*m[:-1]*m[1:]/(m[:-1]+m[1:]); d[0],d[-1]=m[0],m[-1]; i=int(np.clip(np.searchsorted(a,t,'right')-1,0,len(m)-1)); h=a[i+1]-a[i]; x=cl((t-a[i])/h); return float((2*x**3-3*x*x+1)*b[i]+(x**3-2*x*x+x)*h*d[i]+(3*x*x-2*x**3)*b[i+1]+(x**3-x*x)*h*d[i+1])      # monotone and smooth
 SH=[(.30,30),(.55,30),(.75,36),(.92,42),(1.06,54),(1.18,54)]       # shells: half angle, number of rings
@@ -79,28 +82,31 @@ def aligned(T):
 _r=np.random.default_rng(4).random(NR)
 def lay(t):
     """how far each ring has lain down: from the long feathers inwards, the eye first"""
-    o=np.zeros(NR); sp=LIE[1]-LIE[0]-.95
-    for n,a in AS.items(): d=(.0+.10*_r[n]) if a[0]=='e' else .25+.2*a[2]+.035*a[4]+.05*[1,0,2][a[1]] if a[0]=='w' else .6; o[n]=sm((t-LIE[0]-sp*min(1,d))/.95)
+    o=np.zeros(NR); sp=LIE[1]-LIE[0]-LAYT
+    for n,a in AS.items(): d=(.0+.10*_r[n]) if a[0]=='e' else .14+.27*a[1]+.11*a[2]+.010*a[4] if a[0]=='w' else .5; o[n]=sm((t-LIE[0]-sp*min(1,d))/LAYT)
     return o
 def rings(t):
     """centre lines NR x NS x 3, thickness per ring, gold per ring (1 gold .. 0 plaster)"""
     T=clock(t); A=-.62*np.pi*(1-ramp(t,*TURN,0,1,lambda u:s3(cl(u)))); k=lay(t)[:,None,None]
-    P=hopf(A,.02*math.sin(t*1.3)); a=.16*(t)+.0; c,s=math.cos(a),math.sin(a); P=np.stack([c*P[...,0]-s*P[...,2],P[...,1],s*P[...,0]+c*P[...,2]],-1)*(1+.04*ramp(t,0,2.5))
+    P=hopf(A,.02*math.sin(t*1.3)); a=.16*(t)+.0; c,s=math.cos(a),math.sin(a); P=np.stack([c*P[...,0]-s*P[...,2],P[...,1],s*P[...,0]+c*P[...,2]],-1)*(1+.04*ramp(t,0,2.0))
     if k.max()>0:
         X=aligned(T); m=np.sin(np.pi*k)*.35; P=P*(1-k)+X*k; P=P-[0,1.,0]*m
-    r=np.full(NR,.0125)*(1+1.2*ramp(t,.8,3.2)); r=r*(1-.0*k[:,0,0]); r=r*(1-ramp(t,FILL[0]+.9,FILL[1]+.10)*np.array([1. if AS[n][0]!='h' else .3 for n in range(NR)])); g=1-np.array([ramp(t,GOLD[0]+.6*_r[n],GOLD[1]-.6+.6*_r[n]) for n in range(NR)]); return P,np.maximum(r,0),g
+    r=np.full(NR,.0125)*(1+1.2*ramp(t,.5,2.4)); r=r*(1-.0*k[:,0,0]); r=r*(1-ramp(t,FILL[0]+.75,FILL[1]+.10)*np.array([1. if AS[n][0]!='h' else .3 for n in range(NR)])); g=1-np.array([ramp(t,GOLD[0]+.6*_r[n],GOLD[1]-.6+.6*_r[n]) for n in range(NR)]); return P,np.maximum(r,0),g
+def far(t,P):
+    """how far away every point is, 0 near us .. 1 at the back: near rings are thick and light, far ones thin and dark (until they lie down)"""
+    C,_,_,f,_=cam(t); d=(P-C)@f; o=(np.array([0,0,0.])-C)@f; e=1-ramp(t,LIE[0]+.5,LIE[1]-.1); return np.clip((d-o)/9.+.5,0,1),e
 NC=6
 def tubes(P,r):
     """vertices of all tubes: NR*NS*NC x 3"""
     T=np.roll(P,-1,1)-np.roll(P,1,1); T/=np.maximum(np.linalg.norm(T,axis=-1,keepdims=True),1e-9); C=P-P.mean(1,keepdims=True); N=C-(C*T).sum(-1,keepdims=True)*T; N/=np.maximum(np.linalg.norm(N,axis=-1,keepdims=True),1e-9); B=np.cross(T,N); a=2*np.pi*np.arange(NC)/NC
-    return (P[:,:,None]+r[:,None,None,None]*(np.cos(a)[None,None,:,None]*N[:,:,None]+np.sin(a)[None,None,:,None]*B[:,:,None])).reshape(-1,3)
+    return (P[:,:,None]+(r[:,:,None,None] if r.ndim==2 else r[:,None,None,None])*(np.cos(a)[None,None,:,None]*N[:,:,None]+np.sin(a)[None,None,:,None]*B[:,:,None])).reshape(-1,3)
 def faces():
     i=np.arange(NR*NS*NC).reshape(NR,NS,NC); j=np.roll(i,-1,1); return np.stack([i,j,np.roll(j,-1,2),np.roll(i,-1,2)],-1).reshape(-1,4)
 # ---- the lens falls into the pupil
 def eye_axis(T): E=tl.root(T); d=tl.ry(tl.tilt(T)*tl.D2R)@(tl.eye_rot(T)@np.array([0,-1.,0])); return E,d
 def cam(t):
     """camera of the new first half: place, right, up, forward, lens (pixels)"""
-    T=clock(t); C,r,u,f,F=tl.cam(max(T,18.6)); F=F*(1+.30*ramp(t,2.4,4.1)*(1-ramp(t,5.25,6.1)))
+    T=clock(t); C,r,u,f,F=tl.cam(max(T,18.6)); F=F*(1+.17*ramp(t,1.6,3.4)*(1-ramp(t,4.35,5.15)))
     if t<=PUSH[0]: return C,r,u,f,F
     E,d=eye_axis(T); P=E+d*.86; k=(t-PUSH[0])/(PUSH[1]-PUSH[0]); k=s3(cl(k)); D0=np.linalg.norm(C-P); D1=2.95; D=D0*(D1/D0)**k; n0=(C-P)/D0; n=n0*(1-k)+d*k; n/=np.linalg.norm(n); C=P+n*D
     a=C+f*D; w=ramp(k,0,.8); q=a*(1-w)+P*w; f=q-C; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); return C,r,np.cross(r,f),f,F

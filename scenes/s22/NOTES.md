@@ -1,72 +1,76 @@
 # s22 July, the hay. 8.5 s, 204 frames
 
-Second of the four calm pictures. The July page of the Spinola Hours: a meadow is mown, hay goes on a cart, a woman brings a drink, a hare runs out of the last grass. Work that never stops.
+Second of the four calm pictures. The July page of the Spinola Hours: a meadow is mown, hay goes on a cart, a woman brings a jug, the fat man in red drinks, a hare runs between his legs. Work that never stops.
 
 ## What happens (scene seconds)
-Everybody works from the first to the last picture. One thing leads at a time:
-- **0 to 3.4 the two mowers in turn.** The blade starts through the grass, red at .125, 1.625, 3.125, 7.5, the second man at .75, 2.25, 3.75, 5.25, 6.75, 8.25; three poses each. Every stroke takes a row of standing grass and lays it down as a pale swath.
-- **1.125 to 3.375 the woman** comes out from behind the hay (basket on her head, flask in her hand), walks out of the background into the meadow and gets larger, stops at 3.375, lifts the flask 3.5 to 4.0, beckons with it from 4.375.
-- **4.125 to 6.0 red alone** straightens up, hat towards her (4.25), wipes his brow with the forearm (on the brow 4.75 to 5.125, the hat is pushed up), **lifts his hand to her (5.25 to 5.75)**. The other mows on.
-- **5.375 to 8.5 she lowers the flask and comes on towards him** (steps from 5.75 to the cut).
-- **5.5 to 7.5 the hare.** The grass shakes from the second man's blade to the left (5.0 to 5.45); two ears and a head come up out of the uncut grass between the men and look back at the blade (5.5 to 5.75), the butterflies get up (5.5 and 5.625), stalks fly, it leaps (5.875), runs past red's foot (6.25; he starts back 6.125 to 6.375, his hat goes from right to left after it until 7.0), under the noses of the horses (6.625 to 7.0) and is out at the left at 7.5. The grey throws up its head (6.5 to 7.25), the bay lifts its nose.
-- 7.0 to 7.25 red bends down, 7.5 he mows again. 8.25 the second man's blade goes into the grass: the cut falls in this stroke.
-- All the time: boy and cart one forkful every 2.5 s (hay reaches the cart at .75, 3.25, 5.75, 8.25; the fork comes up with new hay at 2.0, 4.5, 7.0), the raker one pull every 1.25 s, the grey crops, the bay nods. Two butterflies 2.0 to 3.25 and 5.5 to 7.1. The shadow of one cloud goes over the meadow from left to right.
+Everybody works from the first to the last picture. One thing leads at a time, and from 4.0 to 7.5 it all happens at the same place, on the man in red:
+- **0 to 3.6 the two mowers in turn.** The blade starts through the grass, red at .125, 1.625, 3.125 (this one takes two rows), the second man at .75, 2.25, 3.75, 5.25, 6.75, 8.25; three poses each. Every stroke takes a row of standing grass and lays it down as a pale swath.
+- **1.125 to 3.25 the woman** comes out from behind the hay (basket on her head, a pale stoneware jug in her hand), walks behind the boy down into the meadow and grows, stops an arm's length from red. **3.375 to 4.5 she lifts the jug** high; from 4.625 she holds it out to him.
+- **4.0 red stands up**, hat towards her. **4.25 to 4.875 he wipes his brow** with the sleeve (on the brow 4.375 to 4.75, the hat is pushed up). The other mows on.
+- **4.875 to 5.125 both hold the jug** (contact 5.0 and 5.125). 5.25 he has it before his breast, **5.375 to 6.25 he drinks**, head back, jug tipped up.
+- **5.5 the hare.** The grass shakes from the second man's blade to the left (5.0 to 5.45); two ears and a head come up between the men (5.5 to 5.875), the butterflies get up, it leaps (6.0), runs across the mown swath and **between red's legs** (6.25 to 6.5: before the rear leg, behind the front leg).
+- **6.375 red starts up**, the drink splashes (6.375 to 6.75), he holds the jug at his belly and his hat goes after the hare (to 7.0). The woman throws up her free arm (6.375 to 6.75).
+- The hare goes under the horses' noses (6.625 to 7.0) and out at the left (7.375). The grey throws up its head (6.375 to 7.25), the bay lifts its nose.
+- **7.125 to 7.375 he gives the jug back** (contact 7.25 and 7.375), 7.5 bends down, 7.875 stands with the blade drawn back as at the beginning. 8.25 the second man's blade goes into the grass: the cut falls in this stroke. She lets the jug sink and stays.
+- All the time: boy and cart one forkful every 2.5 s (hay reaches the cart at .75, 3.25, 5.75, 8.25; the fork comes up with new hay at 2.0, 4.5, 7.0), the raker one pull every 1.25 s, the grey crops, the bay nods. Two butterflies 2.0 to 3.25 and 5.5 to 7.6. The shadow of one cloud goes over the meadow from left to right.
 - Camera: almost still, a very small push.
 
 ## First and last frame
-Hard cuts on both sides, nothing to match. First: red with the blade drawn back, all grass still standing, the woman not there yet. Last: both bays are mown down to pale swaths, the grass between them still stands, the second man in his stroke, red drawn back for the next one, the woman walking towards him with the flask in her hand.
+Hard cuts on both sides, nothing to match. First: red with the blade drawn back, all grass still standing, the woman not there yet. Last: both bays are mown down to pale swaths, the grass between them still stands, the second man in his stroke, red drawn back for the next one, the woman beside him with the jug in her hand.
 
 ## Sound events
 - All through: larks, grasshoppers, a light warm wind
-- a long hiss of a scythe through grass, 0.3 s each. Red (middle): .125, 1.625, 3.125, 7.5. Second man (right): .75, 2.25, 3.75, 5.25, 6.75, 8.25 (cut off by the end)
+- a long hiss of a scythe through grass, 0.3 s each. Red (middle): .125, 1.625, 3.125. Second man (right): .75, 2.25, 3.75, 5.25, 6.75, 8.25 (cut off by the end)
 - hay pulled off the fork and pressed down (far left): .75 to 1.1, 3.25 to 3.6, 5.75 to 6.1, 8.25; hay rustles up on the fork: 2.1, 4.6, 7.1
 - the rake, very soft (right, far): every 1.25 s from .4
-- the grey horse crops grass: small tugs about every 0.6 s until 6.4
-- 1.25 to 3.375 and 5.75 to 8.5 her steps in grass, soft, one every 0.25 s; a little water in leather at 3.875, 4.5 and 5.625
-- 4.125 to 4.375 red sets the scythe upright: wood, iron on the ground at 4.375; 4.75 to 5.125 cloth over skin, a breath out; 5.25 a short friendly "hey" would fit, not needed
-- 5.0 to 5.45 a rustle running from right to left; 5.5 it stops, ears up; **5.875 the hare leaps out**, stalks fly; paws land at 6.125, 6.625, 7.125, from the right to the left edge
-- 6.125 red starts back: a grunt, iron ring on the scythe
-- 6.5 to 6.75 the grey throws up its head: snort, harness; 7.4 it is down again
-- 7.0 to 7.25 red bends, picks up the scythe
+- the grey horse crops grass: small tugs about every 0.6 s until 6.2
+- 1.25 to 3.25 her steps in grass, soft, one every 0.25 s; a little water in a jug at 3.625 and 4.75
+- 4.0 to 4.375 red sets the scythe upright: wood, iron on the ground at 4.375; 4.375 to 4.75 cloth over skin, a breath out
+- 5.0 his hand on the stoneware; **5.5 to 6.25 three gulps** (5.5, 5.75, 6.0)
+- 5.0 to 5.45 a rustle running from right to left; 5.5 it stops, ears up; **6.0 the hare leaps out**, stalks fly; paws land at 6.25, 6.75, 7.25, from the middle to the left edge
+- **6.375 red starts up: a splutter, water splashes, iron ring on the scythe**; her short "oh!"
+- 6.375 to 6.625 the grey throws up its head: snort, harness; 7.5 it is down again
+- 7.25 the jug changes hands; 7.5 to 7.875 red bends, picks up the scythe
 
 ## Sound now
-The table `audio/cues/s22.json` still has the times of version 2 (scythes together at 1.0 and 2.25, the flask at 3.5, quiet from 5.5). All of these have moved: see the list above. The lute goes on from s21; its high D fell on the flask, which is up at 4.0 now.
+The table `audio/cues/s22.json` may still have older times (scythes together at 1.0 and 2.25, the flask at 3.5, quiet from 5.5). All of these have moved: see the list above. The lute goes on from s21; its high D fell on the flask; the jug is up at 3.75.
 
 ## How it is built
-- `scene.py` (all times except the strokes), `grass22.py` (RS and BS: the moments of the strokes; standing, falling and lying grass, wind, the shaking where the hare is), `warp22.py` (bends an arm, a neck or a body smoothly as one piece). Nothing else is loaded in a render.
-- Work is a cycle: `cyc()` makes a mower's round of 1.5 s, `CK` the forkful of 2.5 s, `raker()` 1.25 s, the woman's beckoning 1.5 s. Nobody shares a round.
-- Standing grass: his own painted edge, set down again nearer to us in rows (`bake_v3.py` -> `assets/cut/s22/grass/r0..3, b0..5, m0..3`), each row in three pieces. A piece vanishes in the pose in which the blade passes, blades drawn by `grass22.py` tip over there and stay as a swath. The rows m are never cut: they show how high it stood. RB and BB must be the same in `grass22.py` and `bake_v3.py`.
-- **Order of the layers: the scythe always lies BEFORE the grass that still stands** (it cuts the nearest row first), only a few falling blades cross it. `redlegs` (behind the rows) and `red` (before them) are two functions for this reason. Each mower's grass comes in three parts: `front(..., 'lying' | 'up' | 'over')`.
-- The hare: the painted hare of `florilegium_f7_snail_dog_hare` (Cleveland, CC0), taken apart and bent by `pose()` in `bake_hare.py`; `bake_hare4.py` has the six drawings now in use (POSES), makes one clean contour and lays the fur on again in strokes as broad as the page's (`hare4/`). Its way pose by pose: HK in `scene.py`. `HX` in `grass22.py` is the place where it comes out.
-- Red's free arm: at rest one piece bent by `warp22`; for the brow and the greeting two pieces (`red/armR`, `red/foreR`, by `arm()`), elbow outside. Poses in `red()`, table q.
-- `bake_r4.py` (after `bake_v3.py`): `land3.png` (the grey's painted head and the pale scratches before the gate are gone), `hay/horses4`, `red/legs4` (the rear leg goes on down) with `grass/leg` before it, `grass/n0..3` (softer ends), `red/head4`. Corners: `parts4.json`.
-- The bay's head is a layer of its own now, the grass behind the grey's head is filled (`hay/bhead`, `hay/horses3`, by `bake_v3.py`). Corners of the new layers: `parts3v.json`.
-- New bakes in order: `bake_v3.py`, `bake_hare.py`, `bake_r4.py`, `bake_hare4.py` (2 to 5 seconds each, no graphics card).
+- `scene.py` (all times except the strokes), `grass22.py` (RS and BS: the moments of the strokes; standing, falling and lying grass, wind, the shaking where the hare is, splash), `warp22.py` (bends an arm, a neck or a body smoothly as one piece). Nothing else is loaded in a render.
+- Work is a cycle: `cyc()` makes a mower's round of 1.5 s, `CK` the forkful of 2.5 s, `raker()` 1.25 s. Nobody shares a round.
+- **Red's free arm:** at the scythe one piece bent by `warp22` (`red/armRw5`). Else two pieces, `red/foreR5` first and `red/armR5` over it: the puffed upper sleeve ends over the forearm, as painted, and melts into the body at the shoulder (no contour, no pale slit: `red/torso5`). Poses in `red()`, table q; the elbow stays outside (last argument of `arm()`).
+- **The jug** (`woman/jug5`, drawn in `bake_r5.py`): `jugm(mouth, turn)`. `wjug()` is the place of its mouth when she holds it out; there both hands meet, so it does not jump when it changes hands. `jugpos()` is its way while he has it. HJ, HD, HL: where his hand lies on it.
+- The woman: `wmat()` places and scales her; DR is how far she comes down into the meadow.
+- **The hare:** the painted hare of `florilegium_f7_snail_dog_hare` (Cleveland, CC0), taken apart and bent by `pose()` in `bake_hare.py`; `bake_r5.py` has the six drawings in use (`hare5/`) with its own fine fur. Its way pose by pose: HK; its three depths: `hare(S,p,where)`. `HX` in `grass22.py` is the place where it comes out. Red's front leg is a layer of its own (`red/legF`).
+- The second man and his grass stand 100 px nearer to the middle than painted (SX in `grass22.py`), so that his blade and swath are in the frame. The uncut grass between the men ends earlier for this (`grass/q0..3`). `right/stub5`, `right/thumb5`: the handle goes through his far fist.
+- Standing grass: his own painted edge, set down again nearer to us in rows (`bake_v3.py` -> `assets/cut/s22/grass/r0..3, b0..5, m0..3`), each row in three pieces. A piece vanishes in the pose in which the blade passes, blades drawn by `grass22.py` tip over there and stay as a swath. The rows between the men are never cut: they show how high it stood. RB and BB must be the same in `grass22.py` and `bake_v3.py`.
+- **Order of the layers: the scythe always lies BEFORE the grass that still stands** (it cuts the nearest row first), only a few falling blades cross it. `redlegs` (behind the rows), then the hare, then `red`. Each mower's grass comes in three parts: `front(..., 'lying' | 'up' | 'over')`.
+- Bakes of version 3 in order: `bake_v3.py`, `bake_hare.py`, `bake_r4.py`, `bake_r5.py` (2 to 10 seconds each, no graphics card; `SC=folder` gives check sheets of r5). Corners: `parts3v.json`, `parts4.json`, `parts5.json`. `bake_hare4.py` and `hare4/` are no longer used.
 - The canvas is a crop of the scan `research/raw/landscapes/spinola_jul_mowing.jpg`: 3144 x 1633 from (1202, 3918), saved as `assets/plates/s22/P.png` (no script makes it). All coordinates are in this crop; KS .690 brings it to the screen.
-- Live picture files: `assets/plates/s22/land3.png`, from `land2.png` (the empty meadow, widened, with added sky) and the parts in `assets/cut/s22` (`parts.json`, red, right, woman, man, boy, hay, raker, fly).
-- Bakes, in order: `tools_mask.py` (scythes, fork, rake, and the picture without them), `plate.py` (`P_ns2.png`, empty picture, hay), `cut1.py` (figures), `land.py`, `parts.py`, `parts2.py`, `parts3.py`. The first three need the cut server (`tools/cutserver.py`). Trap: `plate.py` needs the masks of `cut1.py` and `cut1.py` needs the `P_ns2.png` of `plate.py`; from nothing, run plate (it stops half way), cut1, plate.
-- Unused parts of a richer version lie in `assets/cut/s22` (other heads, bread, a sitting man).
+- Live picture files: `assets/plates/s22/land3.png`, from `land2.png` (the empty meadow, widened, with added sky) and the parts in `assets/cut/s22`.
+- First bakes, in order: `tools_mask.py`, `plate.py`, `cut1.py`, `land.py`, `parts.py`, `parts2.py`, `parts3.py`. The first three need the cut server (`tools/cutserver.py`). Trap: `plate.py` needs the masks of `cut1.py` and `cut1.py` needs the `P_ns2.png` of `plate.py`; from nothing, run plate (it stops half way), cut1, plate.
 - `cpu.py`: stills without the graphics card, `python scenes/s22/cpu.py out.jpg 0,1.25 --w 1920 --cols 2 [--crop x0,y0,x1,y1]`.
 
 ## Learned the hard way
 - Keep the painted heads and only tilt them (10 degrees at most). Heads from other pages, mirrored or squeezed ones, looked wrong every time.
-- Cause before effect: the flask is up before the first man reacts. When both came together nobody understood it.
-- Arms with a pin at the elbow broke. One-piece limbs that bend (`warp22.py`) hold.
-- The second mower's far hand must stay at its painted place on the pole; the scythe turns about that hand. Else a grey stump shows.
-- Taken out because it was too much: bread, a man sitting down, the horse's tail (every flick looked like a scratch on the film).
+- **A drink is only understood when somebody drinks.** The brown leather flask was read as a sack or a ham, and the woman far away was not understood. A pale jug, near, that goes from hand to mouth, needs no explanation.
+- Two events at the same time in two places: the eye gets one. Now the hare runs between the legs of the man everybody looks at.
+- Arms with a pin at the elbow broke while the forearm lay over the upper arm. Upper sleeve on top, elbow outside.
+- A new brushwork for the hare (`hare4`, broad strokes, bright eye) looked like a sticker; its own fur is better.
+- skia here does not multiply colours by the opacity: multiply before shrinking, or thin strokes glow (UNPRE in `bake_r5.py`).
+- The second mower's far hand must stay at its painted place on the pole; the scythe turns about that hand.
+- Taken out because it was too much: bread, a man sitting down, the horse's tail.
 - The grass that falls must be paint: drawn blades alone looked thin, a second copy of his own painted edge does not.
-- The hare touched the grey's muzzle at first and looked bitten: keep the gap at 6.5 to 6.75. The grey must be down again at 7.375, or red's scythe goes through its muzzle. In the grass it needs blades in front of its feet (`fringe`).
+- The hare must not touch the grey's muzzle (looks bitten): the grey is up before it comes (TOSS). The grey must be down again when red's scythe is drawn back (7.75), or it goes through its muzzle.
 - The grey's neck gets shorter when it goes up (k in `horses`), else he is a giraffe.
 - The rake is shortened to .62, so that it stays clear of the scythe.
 - A picture box of `grass22.paint` that is too narrow cuts the swath off in a straight vertical line.
-- The flask must not come near red's lifted hand: it looks as if he took it out of the air (STOP keeps them apart).
-- The hare may not hold a pose in the run, and no drawing may stand upright: it stutters. It looks best with the grass before it when it comes up.
+- The hare may not hold a pose in the run, and no drawing may stand upright: it stutters.
 - `tools/acting.py` finds nothing to measure here.
 
 ## Weak points
-- The men stay on their spot; they only shift about 4 px into the grass each round, their feet do not step.
-- The second mower turns only a little; his blade still runs out of the frame, so half of his cut is outside. He does not notice the hare.
-- The woman is painted from the front while she goes sideways; her walk is half a slide. She does not arrive: the cut comes first.
-- Red's eyes are under the hat: he answers with hand, hat and body only. When he stands he still looks half kneeling.
-- The arm is one pose long bent like a wing on its way up (4.5).
+- Red mows only three strokes; from 4.0 he is busy with the drink and is drawn back for the next stroke at the cut. The second man mows without a stop.
+- The men stay on their spot; their feet do not step. When red stands he still looks half kneeling. His eyes are under the hat: he acts with arm, hat and body.
+- The woman is painted from the front while she goes sideways, and she is a little softer than the men (his smallest figure, now 1.3 times as large).
+- The second man does not notice the hare.
 - The hare's run is five drawings, seen three times.

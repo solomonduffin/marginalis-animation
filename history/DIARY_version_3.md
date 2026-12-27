@@ -17,3 +17,10 @@
 - **Tools:** kit/flow.py, gags.py, chaosfool.py, paperdevil.py work. Weak poses are named in the orders.
 - Opening, s08 and s09 are through their first or second round. s36 beat its benchmark in both blind pairs.
 - Rule kept: s26 is built alone first as the standard for the other chaos scenes.
+
+## 27 December, 04:50: five new scenes judged
+- **s26 The burst** is accepted as the standard: he is always readable in red before the white heart, the crowd goes in arms, one big creature at a time does something to somebody. The other six chaos scenes copy its numbers.
+- **s16 The Geometer** (new first half): rings lie down and become its wings; the wood goes to dust, only the shadow stays and opens its eyes. Accepted.
+- **s37 The Fool gets a back:** he finds out that he is solid, and that he is hollow behind. Accepted, last repair running.
+- **s40 The rose window**, **s33 The Reader**, **s36 The Stave**: accepted, last repairs running.
+- Given out at 04:45: s27 to s32 side by side; s34 and s15, then s39, s35 and s38. Neighbours agree on one shared still first.

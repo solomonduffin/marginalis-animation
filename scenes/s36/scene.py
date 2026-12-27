@@ -1,8 +1,8 @@
-"""s36 THE STAVE. The pictures are made by scenes/s36/stave.py (a shader of its own) and lie in out/frames3d/s36_r1/0000.png to 0359.png; here they are only played, unchanged: the house look is off, because the frames bring their own paper and their own dark edge."""
+"""s36 THE STAVE. The pictures are made by scenes/s36/stave.py (a shader of its own) and lie in out/frames3d/s36_r2/0000.png to 0359.png; here they are only played, unchanged: the house look is off, because the frames bring their own paper and their own dark edge."""
 from kit import *
 import os,cv2,moderngl,numpy as np
 DUR=15.0
-D=os.environ.get('S36DIR','out/frames3d/s36_r1')
+D=os.environ.get('S36DIR','out/frames3d/s36_r2')
 def setup(S): S.old=[]
 def draw(S,t):
     n=min(359,int(round(t*24)))

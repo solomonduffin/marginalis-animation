@@ -24,7 +24,7 @@ class Pen:
         w=cv2.GaussianBlur(r.normal(0,1,(s.h,s.w,2)).astype(np.float32),(0,0),4); w=w/w.std()*.7; Y,X=np.mgrid[0:s.h,0:s.w].astype(np.float32); b=cv2.GaussianBlur(cv2.remap(b,X+w[...,0],Y+w[...,1],cv2.INTER_LINEAR),(0,0),soft); al=b[...,3:]
         Image.fromarray(np.dstack([np.clip(b[...,:3]*255/np.maximum(al,1),0,255),al[...,0]]).astype(np.uint8)).save(C+name+'.png')
 SK,SKL,SKM,SKD,INK=(204,164,126),(232,202,166),(176,130,98),(134,90,68),(78,46,40)
-PK,PKL,PKD,PKX,GOLD=(184,88,102),(206,134,140),(150,50,72),(106,32,50),(206,172,106)
+PK,PKL,PKD,PKX,GOLD=(182,80,86),(206,126,124),(148,42,58),(104,28,42),(206,172,106)
 # --- forearm and hand, straight up; origin = the elbow (92,212) of a 184 x 230 sheet
 def arm(spread,name):
     p=Pen(184,240,92,215)
@@ -55,11 +55,11 @@ def arm(spread,name):
     # the sleeve in front: a soft bell, its white edge broken by the folds
     B=[(-36,26),(-37,0),(-35,-28),(-31,-56),(-22,-49),(-13,-44),(-4,-46),(6,-41),(16,-45),(24,-49),(31,-54),(33,-30),(29,-4),(26,24),(6,40),(-20,38)]
     p.fill(B,PK); p.clip(B)
-    for i in range(30): x=r.uniform(-34,-4); y=r.uniform(-46,18); p.line([(x,y),(x+r.uniform(-2,3),y+13),(x+r.uniform(-3,4),y+27)],PKL if i%3 else (218,152,154),r.uniform(1.6,3.2),.6)
+    for i in range(30): x=r.uniform(-34,-4); y=r.uniform(-46,18); p.line([(x,y),(x+r.uniform(-2,3),y+13),(x+r.uniform(-3,4),y+27)],PKL if i%3 else (220,150,142),r.uniform(1.6,3.2),.6)
     for i in range(30): x=r.uniform(4,34); y=r.uniform(-50,16); p.line([(x,y),(x-2,y+12),(x-5,y+26)],PKD if i%3 else PKX,r.uniform(1.4,2.8),.55)
     for P,w in (([(-22,-46),(-19,-26),(-24,0),(-18,24)],2.6),([(-4,-43),(-7,-20),(-1,2),(-8,24)],3.),([(15,-43),(10,-22),(13,0),(4,22)],3.2),([(-34,2),(-20,8),(-8,20)],2.6),([(27,-10),(12,2),(-2,14)],2.4)): p.line(P,PKD,w,.85); p.line([V(*q)+V(2.6,1) for q in P],PKX,1.,.6)
-    for i in range(64):        # gold, short and broken, on the light side
-        x=r.uniform(-32,6); y=r.uniform(-42,24); p.line([(x,y),(x+r.uniform(-1,1.6),y+r.uniform(2.5,7))],GOLD,r.uniform(.8,1.5),r.uniform(.5,.95))
+    for i in range(110):        # gold, short and broken, on the light side
+        x=r.uniform(-32,6); y=r.uniform(-42,24); p.line([(x,y),(x+r.uniform(-1,1.6),y+r.uniform(2.5,7))],GOLD,r.uniform(1.,1.9),r.uniform(.6,1.))
     p.c.restore(); p.line([(-37,4),(-35,-28),(-31,-56)],PKX,1.8,.75); p.line([(31,-54),(33,-30),(29,-4),(27,14)],PKX,2.,.8)
     E=[(-31,-57),(-22,-50),(-13,-45),(-4,-47),(6,-42),(16,-46),(24,-50),(31,-55)]
     for a,b,w in((0,3,3.4),(2,5,4.2),(4,6,3.),(5,8,3.8)): p.line([V(*q)+V(0,r.uniform(-.6,.6)) for q in E[a:b]],(206,196,178),w,.92)

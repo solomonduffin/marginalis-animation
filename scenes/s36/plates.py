@@ -48,15 +48,15 @@ for i,(z,hs) in enumerate(NOTES):
 for i in (2,6):
     z,hs=NOTES[i]; a,c,(xa,xb,ya,yb)=ink(*SRC[(i+1)%len(SRC)],24,20,open_=51); R_=min(xb-xa,yb-ya)*.42; yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]].astype('f4'); an=np.arctan2(yy-(ya+yb)/2,xx-(xa+xb)/2); a=a*np.clip(R_*(1+.035*np.sin(3*an+i)+.03*np.sin(5*an+2*i))-np.hypot(xx-(xa+xb)/2,yy-(ya+yb)/2)+.5,0,1); s=9.2*K/R_
     lay(page,a,c,X(z+42)-(xa+xb)/2*s,Y((hs*.5-1.5)*60-16)-(ya+yb)/2*s,s)
-g=cv2.GaussianBlur(ghost[:,::-1]/255,(0,0),5); page*=1-.055*(1-g)
+g=cv2.GaussianBlur(ghost[:,::-1]/255,(0,0),5); page*=1-.0*(1-g)      # the notes of the other side shone through as grey squares; nobody read them as that, so they are switched off
 # ---- clef: small square and two lozenges
 a,c,(xa,xb,ya,yb)=ink(230,393,18,50,th=.66); lay(page,a,c,X(-300),Y(30)-(a.shape[0]*sc)/2,sc)
-# ---- a spray of ivy as in the borders of the film, painted on the skin, cut by the corner of the frame (the initial of the draft could be read as a letter)
-sp=cv2.imread('assets/cut/page/sprig_ivy_a.png',-1).astype('f4'); s=300*K/sp.shape[1]; sp=cv2.resize(sp,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); al=sp[...,3:]/255; r=np.clip(sp[...,:3]/np.array((190,222,243),'f4'),0,1); vine=np.ones((H,W,3),'f4'); mul(vine,1-al*(1-r),X(-392),Y(-128)); cv2.imwrite(O+'vine_plate.png',np.clip(vine*255,0,255).astype('u1'))      # a plate of its own: it grows
 # ---- bar line, a pen stroke
 def bar(img):
     yy=np.arange(int(Y(97)),int(Y(-97))); wob=np.interp(yy,yy[::40],rng.normal(size=len(yy[::40]))*.5).astype('f4'); wd=5.2+np.interp(yy,yy[::25],rng.normal(size=len(yy[::25]))*.45); x=np.arange(W)[None]; m=np.clip(wd[:,None]-abs(x-X(300)-wob[:,None])+.5,0,1); m=m*np.clip((yy-yy[0])/3,0,1)[:,None]*np.clip((yy[-1]-yy)/3,0,1)[:,None]; m*=.90+.08*np.clip(warm(m.shape,7),-1,1); img[yy]=img[yy]*(1-m[...,None])+np.array((26,30,36),'f4')*m[...,None]
 st=rng.bit_generator.state; bar(page); blank=v.copy(); rng.bit_generator.state=st; bar(blank)
+# ---- the third line had a hole right of the bar line, as on its leaf; it looked like a mistake: the piece 105 points further right lies over it
+xs_=np.arange(2040,2136); wx=np.clip(np.minimum(xs_-2040,2135-xs_)/12.,0,1)[None,:,None]; ys_=slice(700,742); page[ys_,2040:2136]=page[ys_,2040:2136]*(1-wx)+wx*blank[ys_,2040:2136]*np.clip(page[ys_,2145:2241]/np.maximum(blank[ys_,2145:2241],1),0,1.05)
 cv2.imwrite(O+'page_plate.png',np.clip(page,0,255).astype('u1')); cv2.imwrite(O+'bar_plate.png',np.clip(blank,0,255).astype('u1'))
 # ---- the small world: the valley that was folded (s15/land.jpg) laid round a ball, longitude and latitude, with the red castle of s02 beside the river
 NW,NH=4096,2048; PX=NW/360.; LON0=690/1600
@@ -84,26 +84,31 @@ def hol(i,a,hh,ww=34,gam=1.,base=2,V0=None):
     B=cv2.resize(A,sz,interpolation=cv2.INTER_AREA); M=cv2.resize(L*A,sz,interpolation=cv2.INTER_AREA)/np.maximum(B,1e-3); lo,hi=np.percentile(M[B>.5],(4,92)); V=np.clip((M-lo)/max(hi-lo,1),0,1)**gam; V=np.clip(V+1.3*(V-cv2.GaussianBlur(V*(B>.46),(0,0),2.2)/np.maximum(cv2.GaussianBlur((B>.46).astype('f4'),(0,0),2.2),.2)),0,1); r=np.where(B>.46,.30+.60*V+.10,0); r=np.where((B>.46)&(V<.10),.24,r)
     if V0 is not None: r=np.where(B>.46,V0(sz),0)
     x=(G-sz[0])//2; y=G-base-sz[1]; at[y:y+sz[1],i*G+x:i*G+x+sz[0]]=(np.clip(r,0,1)*255)
-def castle_tone(sz):
-    """the castle of the great slab, punched by hand over the painting (34 x 33): roofs the widest holes, walls middle, the shaded side of a tower narrow, windows and the gate no hole"""
-    r=np.full((sz[1],sz[0]),.70,'f4')
-    for x0,x1,y0,y1 in ((0,6,12,17),(7,15,0,10),(16,20,0,15),(24,29,16,20),(30,33,17,20),(15,23,25,25)): r[y0:y1+1,x0:x1+1]=1.
-    r[11,7:16]=.32; r[21,24:30]=.32; r[21,30:34]=.32; r[18:,0:7]=.70; r[12:,13:16]=.36; r[22:,29:30]=.36; r[16:,20]=.40; r[24,15:24]=.32
-    for x,y in ((2,20),(2,21),(5,20),(5,21),(2,26),(2,27),(5,26),(5,27),(9,15),(9,16),(11,15),(11,16),(9,21),(9,22),(11,21),(11,22),(10,28),(10,29),(18,18),(18,19),(17,28),(21,28),(26,24),(26,25),(28,24),(28,25),(26,29),(26,30),(32,24),(32,25),(19,29),(19,30),(19,31),(19,32),(20,29),(20,30),(20,31),(20,32)): r[y,x]=0
-    return r
-def punched(i,shapes):
+def punched(i,shapes,G=36,out=None):
     """a picture drawn by hand for the punch: ('p',points) or ('c',x,y,r) with the width of the holes; a later shape lies over the earlier ones, 0 = no hole"""
     q=20; a=np.zeros((G*q,G*q),'f4')
     for v,k,*r in shapes:
         if k=='p': cv2.fillPoly(a,[np.round(np.array(r[0])*q).astype('i4')],v)
         else: cv2.circle(a,(round(r[0]*q),round(r[1]*q)),round(r[2]*q),v,-1)
-    at[:,i*G:i*G+G]=a[q//2::q,q//2::q]*255
+    if out is None: at[:,i*G:i*G+G]=a[q//2::q,q//2::q]*255
+    else: out[:]=a[q//2::q,q//2::q]*255
 R4=lambda x0,y0,x1,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
 TREE=[(.6,'p',[(16,18),(20,18),(20.5,31),(24,34),(12,34),(15.5,31)]),(.6,'p',[(17,24),(9,17),(11,16),(18,21)]),(.6,'p',[(19,24),(27,17),(25,16),(18,21)]),(.55,'c',26,14,6.6),(.55,'c',18,13,8),(1.,'c',10,14,6.6),(1.,'c',16.5,8.5,7.4),(.8,'c',23,9.5,5.6),(0.,'c',18.5,17.5,1.6),(0.,'c',22.5,14.5,1.1),(0.,'c',12.5,11.5,1.1)]
 HOUSE=[(.8,'p',R4(24,3,28,14)),(1.,'p',[(18,3),(34.5,18),(1.5,18)]),(.55,'p',R4(5,19,31,34)),(0.,'p',R4(15,25,21,34)),(0.,'p',R4(8,22,12,26)),(0.,'p',R4(24,22,28,26)),(0.,'c',18,12.5,1.9)]
 BOAT=[(.6,'p',R4(17,2,19,26)),(1.,'p',[(20,4),(33,22),(20,22)]),(.6,'p',[(16,7),(16,22),(5,22)]),(.9,'p',[(1,25),(35,25),(29,33),(8,33)])]
 swan=cutout(C2+'swan1.png'); wheel=cutout(C2+'wheel.png'); horse=cutout(C2+'whitehorse.png'); boat=cutout(T+'boat.png'); cas=cutout(T+'town1.png'); rnd=cutout(C2+'tree_round.png')
-for i,(a,hh) in enumerate([(horse,33),(wheel,31),(horse,33),(boat,30),(cutout(T+'town0.png'),33),(tf,34),(hs,27),(rnd,29),(sh,26),(rnd,29),(cas,30),(wheel,31),(mo,33),(fl(horse),33),(boat,30),(sh,26)]): hol(i,a,hh,V0=castle_tone if i==4 else None)
+for i,(a,hh) in enumerate([(horse,33),(wheel,31),(horse,33),(boat,30),(cutout(T+'town0.png'),33),(tf,34),(hs,27),(rnd,29),(sh,26),(rnd,29),(cas,30),(wheel,31),(mo,33),(fl(horse),33),(boat,30),(sh,26)]): hol(i,a,hh)
 punched(5,TREE); punched(6,HOUSE); punched(3,BOAT); at[:,7*G:8*G]=0; hol(7,fl(horse),33); punched(9,TREE); punched(14,BOAT)
-cv2.imwrite(O+'holes.png',at)
+# the great slab has 48 x 48 holes: the castle of the small world (big tower, thin spire, two low towers), free on all sides, every tower with its roof; windows and gate are no holes
+W_,S_,O_=.62,.36,1.       # wall, shaded side of a tower, roof
+CASTLE=[(S_,'p',[(3,47),(6,44),(14,42),(38,42),(44,44),(47,47)]),
+ (W_,'p',R4(7,29,12.9,44)),(S_,'p',R4(12,29,13.9,44)),(O_,'p',[(10.4,18.5),(15,28.9),(5.9,28.9)]),
+ (W_,'p',R4(26,24,31.9,44)),(S_,'p',R4(31,24,32.9,44)),(O_,'p',[(29.5,2),(30.4,12),(33.9,23.9),(25,23.9),(28.5,12)]),
+ (W_,'p',R4(16,19,24.9,44)),(S_,'p',R4(23,19,25.9,44)),(O_,'p',[(21,5),(27.4,17.9),(14.6,17.9)]),
+ (O_,'p',R4(26,31,37.9,32.9)),(W_,'p',R4(26,34,37.9,44)),
+ (W_,'p',R4(38,29,43.9,44)),(S_,'p',R4(43,29,44.9,44)),(O_,'p',[(41.5,19),(46,28.9),(37,28.9)]),
+ (O_,'p',R4(12.9,33,15.9,34.4)),(W_,'p',R4(12.9,36,15.9,44))]
+for x,y,h in ((9,32,2),(9,38,2),(18,22,3),(21,22,3),(18,29,3),(21,29,3),(19,37,3),(28,27,3),(40,32,2),(40,38,2)): CASTLE.append((0.,'p',R4(x+.1,y+.1,x+.9,y+h-.1)))
+CASTLE+=[(0.,'c',31.9,39.6,2.2),(0.,'p',R4(29.8,39.6,34,44))]
+big=np.zeros((48,48),'u1'); punched(4,CASTLE,48,big); at36=at; at=np.vstack([np.zeros((12,G*16),'u1'),at36]); cv2.imwrite(O+'holes.png',np.hstack([at,big])); at=at36; cv2.imwrite(O+'_castle.png',cv2.resize(big,None,fx=14,fy=14,interpolation=0))
 q=20; pv=np.full((G*q*2,G*q*8),14,'f4'); Y_,X_=np.mgrid[0:G*q,0:G*q*16]; rr=np.hypot((X_%q)-q/2+.5,(Y_%q)-q/2+.5)/q; vv=cv2.resize(at,None,fx=q,fy=q,interpolation=0)/255.*.46; im=np.where((vv>0)&(abs(rr-vv)<.07),230,14); pv=np.vstack([im[:,:G*q*8],im[:,G*q*8:]]); cv2.imwrite(O+'_h.png',cv2.resize(pv.astype('u1'),None,fx=.33,fy=.33,interpolation=cv2.INTER_AREA)); cv2.imwrite(O+'_w.jpg',cv2.resize(np.clip(w,0,255).astype('u1'),(1600,800),interpolation=3))

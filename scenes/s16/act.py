@@ -26,8 +26,8 @@ WOND =dict(L,armL=6,foreL=10,armR=-14,foreR=-30,torso=-7,head=-15,crest=-6)
 GIVEW=dict(L,armL=-66,foreLo=-52,armR=-4,foreR=-14,torso=-6,head=-14,crest=-6)                   # his head goes up, his open hand stays out to it
 SHOCK=dict(armL=78,foreLo=58,armR=-66,foreR=-48,torso=-13,head=-6,crest=-16,legL=7,legR=-19)      # he starts back
 TEE  =dict(armL=88,foreLo=4,armR=-88,foreR=-6,torso=0,head=-4,crest=-4,legL=7,legR=-19)          # held in the lines, arms and legs apart
-OWN  =dict(L,armL=-94,foreLo=-42,armR=16,foreR=4,torso=4,head=17,crest=8)                       # his own hand before his eyes
-OWN2 =dict(L,armL=-94,foreLo=-46,armR=16,foreR=4,torso=5,head=19,crest=9)                      # he turns it over
+OWN  =dict(L,armL=34,foreLo=112,armR=2,foreR=-6,torso=-3,head=8,crest=6)                       # version 3: his own hand, open, out to the left where it stands alone before the dark; his last colour lies in it
+OWN2 =dict(L,armL=30,foreLo=104,armR=2,foreR=-6,torso=-2,head=12,crest=8)                      # it runs out: the hand is empty
 SEES =dict(L,armL=10,foreL=-60,torso=-4,head=-16,crest=-6)                                         # up to her
 TOH  =dict(L,armL=9,foreL=-70,torso=3,head=17,crest=5)
 TOC  =dict(L,armL=9,foreL=-70,torso=-2,head=2,crest=2)
@@ -40,8 +40,8 @@ REST =dict(L,armL=8,foreL=-40,armR=-26,foreRo=-70,torso=-4,head=-15,crest=-4,roo
 UP,DN=dict(eyes='up'),dict(eyes='down')
 SHADE=dict(armL=40,foreLo=22,armR=-30,foreR=-34,torso=-7,head=-8,crest=-14,earL=-10,earR=10,legL=7,legR=-15)      # version 3: how his shadow stands on the vellum (render_fool.py, P2: the same in wood)
 B=[dict(t=0,     pose=SHADE,face='wonder',swap=dict(eyes='right'),look=1,ca=-18,show='openL'),
-   dict(t=GREY,  pose=OWN,  face='sad',swap=DN,look=1,ca=6,mv=4,ant=False,show='openL'),
-   dict(t=TURN,  pose=OWN2, face='sad',swap=DN,look=1,ca=6,mv=2,show='openL'),
+   dict(t=GREY,  pose=OWN,  face='sad',swap=DN,look=-1,ca=6,mv=4,ant=False,show='openL'),
+   dict(t=TURN,  pose=OWN2, face='sad',swap=DN,look=-1,ca=6,mv=2,show='openL'),
    dict(t=CRY,   pose=SEES, face='cry',swap=UP,look=1,ca=4,hand=(-262.,196.),mv=4,show=''),
    dict(t=LOOKH, pose=TOH,  face='sad',swap=DN,look=1,ca=4,hand=(-300.,200.),mv=3,show=''),
    dict(t=LOOKC, pose=TOC,  face='sad',swap=dict(eyes='left'),look=1,ca=6,hand=(-206.,2.),mv=4,show=''),
@@ -50,7 +50,7 @@ B=[dict(t=0,     pose=SHADE,face='wonder',swap=dict(eyes='right'),look=1,ca=-18,
    dict(t=LAY,   pose=LAID, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,hand=(66.,206.),mv=4,show=''),
    dict(t=OFF,   pose=OPEN, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,hand=(54.,168.),mv=2,ant=False,show=''),
    dict(t=AWAY,  pose=FREE, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,mv=4,ant=False,show=''),
-   dict(t=CALM,  pose=REST, face='calm',swap=UP,look=1,ca=102,fl=.48,gy=800.,mv=5,show='')]
+   dict(t=CALM,  pose=REST, face='calm',swap=dict(eyes='up',mouth='smile',brows='up'),look=1,ca=102,fl=.48,gy=800.,mv=5,show='')]
 for _b in B: _b.setdefault('fl',1.); _b.setdefault('gy',540.)      # fl: how flat the Compass lies, gy: how far down its leg he holds it
 def shot(t):
     """which shot: where he stands (feet, height, tilt), is he bare, how wide is his scrap of land"""
@@ -127,9 +127,9 @@ def shut(t):
     u=tl.cl((t-SHUT0)/(SHUT1-SHUT0)); return int(round(24*(.3*u+.7*(.5-math.sin(math.asin(1-2*u)/3)))))
 _lay=[None]
 def laid(t,P):
-    """the Compass in the great palm: it lies flat where he let go of it; the closing hand takes it up by the leg and folds it shut. -> matrix, how far shut"""
+    """the Compass in the great palm: it lies flat where he let go of it; the fingers fold it shut where it lies; then the closing hand takes up the single rod. -> matrix, how far shut"""
     if _lay[0] is None: a=state(OFF-.02,P); M=P.solve(*PLACE,a['pose'],False,0.,1.,0,5,0); _lay[0]=(compass(P,M,a),math.hypot(*M['h_compass'][:2,0]),a['ca'],a['fl'])
-    M,s,ca,fl=_lay[0]; k=tl.ramp(t,SHUT0+.06,SHUT0+.62); g=(M@np.array([GM[0],GM[1],1.]))[:2]; return compass_m((g[0]*(1-k)+GRIPAT[0]*k,g[1]*(1-k)+GRIPAT[1]*k),ca+(GRIPA-ca)*k,s,GM,1,fl+(1-fl)*k),k
+    M,s,ca,fl=_lay[0]; k=tl.ramp(t,SHUT0+.30,SHUT0+.86); fold=tl.ramp(t,SHUT0+.02,SHUT0+.36); g=(M@np.array([GM[0],GM[1],1.]))[:2]; return compass_m(((g[0]+75.*fold)*(1-k)+GRIPAT[0]*k,g[1]*(1-k)+GRIPAT[1]*k),ca+(GRIPA-ca)*k,s,GM,1,fl+(1-fl)*k),fold
 GRIPAT,GRIPA=(182.,226.),-25.  # where the leg lies in the closed hand, and how the Compass then hangs
 # ------------------------------------------------------------------ the Marotte in the eye
 SHE=(6.,470.,680.)             # her foot from the middle of the pupil, her height

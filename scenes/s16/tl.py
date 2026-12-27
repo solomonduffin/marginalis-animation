@@ -159,8 +159,10 @@ def shell(nu,nv,L,r0,r1,phi,bend,a0,spread,twist=0.,notch=.35,flare=2.2,thick=.0
 WINGS=[ # angle, bend, length, radius, a0, spread, twist, y offset, sweep back, notch
  (85,-26,5.4,1.12,1.5,2.5,1.9,.75,.8,.42),(8,16,9.3,1.60,1.35,2.5,2.0,.95,.5,.42),(-76,22,5.4,1.15,1.5,2.5,1.9,.25,-.3,.42)]
 LAY=[(1.,1.,0.,0.),(.79,.88,-11.,-.22),(.58,.76,-23.,-.42)]          # three feathers: length, radius, turn (deg), towards us
+V3=[False]      # version 3, first half (rings.py sets it): the lower pair of wings is the upper pair seen in a mirror, its own form had a step in its edge
 def wing(i,k,side,t,nu,nv,op=1.,g=1.):
     """g: how far it has grown (0..1), op: how far the feathers are spread"""
+    if V3[0] and i==2 and t<90: return wing(0,k,side,t+.9,nu,nv,op,g)*[.96,1.,-1.04]+[0,-.12,0]
     ang,bd,L,r1,a0,spd,tw,y,bk,no=WINGS[i]; ang,bd=(ang,bd) if not(t>90 and t-100<G1) else ((92,-20),(40,-6),(-108,14))[i] if side<0 else ((85,-26),(12,12),(-70,20))[i]; fl,fr,da,dy=LAY[k]; b=math.sin(tp(t)*1.05+i*1.3)*(1+.15*k); sg=[1,1,-1][i]; fan=(da*op-(1-op)*3*k)*sg; A=ang+b*1.8+fan-(1-op)*[6,30,-16][i]; B=bd+b*3.5+(1-op)*[14,20,-30][i]; g=max(g,.02)
     P=shell(nu,nv,L*fl*g**1.15,.055*min(1,g*3),r1*fr*g**1.5*(.45+.55*op),A*D2R,B*D2R,a0+.12*k-(1-op)*.8,spd+(1-op)*1.5,tw+.05*b,back=(bk+dy*1.2)*g,notch=no,flare=1.7); P=P+[.62*g,y+dy*g,0]
     if side<0: P=P*[-1,1,1]

@@ -1,30 +1,32 @@
 """The solid Fool for Blender scripts.   from solidfool import *;  F=Fool(faces=('calm','shock')); F.place(x,y,turn); F.pose(dict(...)); F.face('shock')
 Pose keys -> (plane, swing, twist) in degrees or one number for plane. plane: as in his drawing, positive = clockwise on screen. swing: positive = forward, towards the one he faces (head: nods, torso: bows). twist: round the long axis.
 s37 added: compass=True hangs the Compass at his belt (joint compass); F.swell({joint or part: thickness, 'nose': 0..1}) puffs single parts; torso twist etc. as before.
+s37 round 1: shoulders and elbows are closed: round painted sleeve heads (caps()), forearms are fitted sleeves with a gold cuff, the cap is filled under the crown, the crown sits on the head, both shoes are red. More of these forms: XTRA.
+s37 round 2: real folds are carved into chest, thighs, shins and upper arms (folds()), the shoulder is a gathered sleeve that runs down the arm, a pleated skirt of the doublet (basque) covers waist and hip joint; BALL torso is smaller.
 Joints: hips torso head armL foreL handL armR foreR handR legL shinL footL legR shinR footR crest earL earR tasL tasR tasA tasB tasC tasD. L is the BLUE arm (screen left) and the BLUE leg (screen right), as in docs/cast/FOOL.md."""
 import sys,os; sys.path[:0]=['scenes/s37/rig','kit']; from common3d import *; from quality import cap
 from mathutils import Matrix,Vector
 PT='assets/plates/s37/rig/parts/'; TX='assets/plates/s37/rig/tex/'; PX=1/3130.
 HAND=('open','relaxed','fist','point')
 J=dict(hips=(None,(0,0,0)),torso=('hips',(-.0058,0,.026)),collar=('torso',(.0085,.004,.181)),head=('torso',(.0085,.006,.186)),
- armL=('torso',(-.086,0,.143)),foreL=('armL',(0,0,-.1242)),handL=('foreL',(0,0,-.0735)),armR=('torso',(.106,0,.143)),foreR=('armR',(0,0,-.1024)),handR=('foreR',(0,0,-.0690)),
+ armL=('torso',(-.076,-.002,.146)),foreL=('armL',(0,0,-.1242)),handL=('foreL',(0,0,-.0735)),armR=('torso',(.095,-.002,.146)),foreR=('armR',(0,0,-.1024)),handR=('foreR',(0,0,-.0690)),
  legR=('hips',(-.034,0,-.066)),shinR=('legR',(0,0,-.1716)),footR=('shinR',(0,0,-.2435)),legL=('hips',(.029,0,-.066)),shinL=('legL',(0,0,-.1716)),footL=('shinL',(0,0,-.2435)),
- crown=('head',(0,.007,.0985)),crest=('head',(.012,.012,.104)),earL=('head',(-.043,.004,.083)),earR=('head',(.041,.006,.083)),tasL=('earL',(-.020,0,.022)),tasR=('earR',(.024,0,.018)),
- tasA=('foreL',(-.016,.004,.004)),tasB=('foreR',(.018,.004,.002)),tasC=('hips',(-.075,-.002,-.143)),tasD=('hips',(.092,-.002,-.120)),compass=('hips',(-.058,-.036,.004)))
-SC=dict(head=1.16,tasL=.62,tasR=.62,tasA=.50,tasB=.50,tasC=.72,tasD=.72,crown=1.02)
+ crown=('head',(0,-.010,.0935)),crest=('head',(.012,-.004,.104)),earL=('head',(-.043,.004,.083)),earR=('head',(.041,.006,.083)),tasL=('earL',(-.020,0,.022)),tasR=('earR',(.024,0,.018)),
+ tasA=('foreL',(-.016,.004,.004)),tasB=('foreR',(.018,.004,.002)),tasC=('hips',(-.075,-.002,-.143)),tasD=('hips',(.092,-.002,-.120)),compass=('hips',(-.058,-.052,.004)))
+SC=dict(handL=1.14,handR=1.14,head=1.16,tasL=.62,tasR=.62,tasA=.50,tasB=.50,tasC=.72,tasD=.72,crown=1.02)
 REST=dict(footL=(0,0,14),footR=(0,0,-14),handL=(180,0,90),handR=(180,0,-90))
-BALL=dict(torso=.0275,armL=.0168,armR=.0168,foreL=.0182,foreR=.0174,shinL=.0212,shinR=.0212)
+BALL=dict(torso=.0170,shinL=.0212,shinR=.0212)
 def attr(m,n): a=N(m,'ShaderNodeAttribute'); a.attribute_name=n; return a
 def ramp(m,x,a,b): return rng(m,x,a,b)
 def sr(c): return tuple(((x/255)/12.92 if x/255<=.04045 else (((x/255)+.055)/1.055)**2.4) for x in c)
 def vec(m,scale): tc=N(m,'ShaderNodeTexCoord'); mp=N(m,'ShaderNodeMapping'); link(m,tc.outputs['Object'],mp.inputs[0]); mp.inputs['Scale'].default_value=scale; return mp.outputs[0]
 def woodnodes(m,f='lime.jpg',sx=8.,tone=(1.,1.,1.),off=0.):
     v=vec(m,(sx,sx,sx*.43)); t=img(m,TX+f,'MIRROR',vec=v); t.projection='BOX'; t.projection_blend=.25; g=noise(m,1.,5,.65,vec=vec(m,(420,420,14))); c=mix(m,.55,t.outputs[0],mix(m,rng(m,g,.3,.72),sr((92,58,32)),sr((196,148,98))),'OVERLAY'); return mix(m,1.,c,tone,'MULTIPLY'),g
-def paint_mat(name,tex=None,texb=None,skin=False,crack=1.,gold=False):
+def paint_mat(name,tex=None,texb=None,skin=False,crack=1.,gold=False,worn=0.):
     """egg paint on chalk on limewood: attributes Col, W (front picture), B (bare wood), GL (gold leaf), JW (stones)"""
     m,b=mat(name,.46,.40); col=attr(m,'Col').outputs['Color']; gm=N(m,'ShaderNodeGamma'); gm.inputs[1].default_value=2.2; link(m,col,gm.inputs[0]); cc=gm.outputs[0]
     patch=noise(m,1,7,.72,vec=vec(m,(38,38,30))); big=noise(m,7,3,.5)
-    if not skin and not gold: cc=mix(m,rng(m,patch,.60,.66,0,.80),cc,sr((214,200,170)))                      # thin places on the sides, as in the scan
+    if not skin and not gold: cc=mix(m,rng(m,patch,.60-worn,.66-worn,0,.80),cc,sr((214,200,170)))                      # thin places on the sides, as in the scan
     if not gold: cc=mix(m,.75,cc,mix(m,rng(m,noise(m,1,6,.7,vec=vec(m,(150,150,60))),.3,.7),(.62,.60,.56),(1.2,1.2,1.2)),'MULTIPLY')
     if tex:
         t=img(m,tex,'EXTEND',vec=N(m,'ShaderNodeUVMap').outputs[0]); cc=mix(m,attr(m,'W').outputs['Fac'],cc,t.outputs[0])
@@ -48,6 +50,21 @@ def paint_mat(name,tex=None,texb=None,skin=False,crack=1.,gold=False):
     h=math2(m,'ADD',math2(m,'MULTIPLY',cr,-.45),math2(m,'MULTIPLY',chip,-.8)); h=math2(m,'ADD',h,math2(m,'MULTIPLY',bare,math2(m,'SUBTRACT',math2(m,'SUBTRACT',math2(m,'MULTIPLY',grain,.9),1.1),math2(m,'MULTIPLY',worm,1.5))))
     if tex and not skin: bw=N(m,'ShaderNodeRGBToBW'); link(m,cc,bw.inputs[0]); h=math2(m,'ADD',h,math2(m,'MULTIPLY',bw.outputs[0],.35))
     bump(m,b,h,.45,.0011); return m
+def folds(part,z):
+    """cloth carved into the wood: deep pleats with a sharp valley. chest: they run from the shoulders together to the belt; limbs: creases at the joints, pulling to one side"""
+    if part not in('torso','legL','legR','shinL','shinR','armL','armR'): return z['V']
+    V=z['V'].astype(np.float64); F=z['F']; fn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); n=np.stack([sum(np.bincount(F[:,k],fn[:,c],len(V)) for k in range(3)) for c in range(3)],1); n/=np.linalg.norm(n,axis=1)[:,None]+1e-12
+    x,y,h=V.T; b=lambda q,a,c:np.clip((q-a)/(c-a),0,1)**2*(3-2*np.clip((q-a)/(c-a),0,1)); R=lambda ph,k=.55:np.abs(np.cos(ph))**k          # ridge with a sharp valley
+    if part=='torso':
+        zz=np.arange(0,.19,.01); w=np.interp(h,zz,np.array([.050,.060,.067,.073,.0775,.081,.084,.086,.087,.0875,.087,.086,.084,.080,.077,.076,.074,.068,.055])); u=np.clip((x-.004-.05*np.clip(h-.10,0,1))/w,-1,1); th=np.arcsin(u)          # th: round the chest, so that the pleats close up at the belt
+        ph=th*4.6+.55*np.sin(h*24+1.)+.9*(h-.05)*8*u*np.abs(u); d=(R(ph)-.62)*.0135*b(h,.150,.095)*(.55+.45*b(h,.01,.05))*(.45+.55*np.abs(u)**.7)
+        for sg,x0,z0 in((-1,-.072,.142),(1,.086,.142)):          # and pulls that fan out of the armholes
+            dx,dz=(x-x0)*-sg,h-z0; r=np.hypot(dx,dz); a=np.arctan2(dz,dx); d+=(R(a*6.2+.6,.6)-.62)*.0090*b(r,.012,.028)*b(r,.085,.040)*b(a,.5,.1)
+        f=b(y,.022,-.004)
+    elif part[:3]=='leg': sg=1 if part[3]=='L' else -1; d=(R((h*1.+x*sg*1.1)*75+.8*np.sin(x*90),.5)-.6)*.0040*(b(h,-.075,-.02)+.8*b(h,-.130,-.160)); f=b(y,.016,-.004)
+    elif part[:4]=='shin': sg=1 if part[4]=='L' else -1; d=(R((h-x*sg*.7)*88+.9*np.sin(x*80),.5)-.6)*.0030*(b(h,-.085,-.030)+b(h,-.170,-.215)); f=b(y,.014,-.004)
+    else: sg=1 if part[3]=='L' else -1; d=(R((h+x*sg*1.2)*105+.7*np.sin(x*120),.5)-.6)*.0046*b(h,-.060,-.095); f=b(y,.012,-.002)
+    return (V+n*(d*f)[:,None]).astype(np.float32)
 _MESH={}; _MAT={}; NOSE=(0.,.052,.014,.022,-.041)      # x, z, half width, half height, depth of the face behind the nose (from look at head_calm.npz)
 def pm(key,*a,**k):
     if key not in _MAT: _MAT[key]=paint_mat(key,*a,**k)
@@ -75,12 +92,39 @@ def goldmat():
     if 'compass' not in _MAT:
         m,b=mat('compass',.34,.5); t=img(m,PT+'compass.png','EXTEND',vec=N(m,'ShaderNodeUVMap').outputs[0]); link(m,mix(m,1.,t.outputs[0],(1.75,1.55,1.25),'MULTIPLY'),b.inputs['Base Color']); b.inputs['Metallic'].default_value=.72; bw=N(m,'ShaderNodeRGBToBW'); link(m,t.outputs[0],bw.inputs[0]); bump(m,b,bw.outputs[0],.5,.004); _MAT['compass']=m
     return _MAT['compass']
+BLU,OCH,GLD=[tuple(x/255 for x in c) for c in((24,88,130),(203,158,92),(196,150,64))]
+def lathe(name,prof,col,mats,sq=.92,fold=0,amp=0.,back=.010,cuts=(),half=None,seed=0,gold=None):
+    """a turned and carved form round the z axis. prof: (z,radius) from top to bottom, closed at both ends; sq: depth/width; fold,amp: carved pleats; back: behind this y bare wood; half: (colour) of the right side; gold: z range of leaf"""
+    if name in _MESH: return _MESH[name]
+    z,r=np.array(prof,float).T; q=np.concatenate([[0],np.cumsum(np.hypot(np.diff(z),np.diff(r)))]); u=np.linspace(0,q[-1],72); z=np.interp(u,q,z); r=np.interp(u,q,r); k=np.ones(5)/5; pad=lambda a:np.convolve(np.pad(a,2,'edge'),k,'valid'); zs,rs=pad(z),pad(r); rs[0]=rs[-1]=.0002; n=240 if fold>10 else 96; a=np.arange(n)*2*math.pi/n; Zz=np.repeat(zs[:,None],n,1); f=np.cos(a[None]*fold+3.*np.sin(zs[:,None]*60+seed)) if fold else np.zeros((72,n)); f=np.where(f>0,f*.5,-np.abs(f)**.6); rr=rs[:,None]*(1+amp*f*np.clip(rs[:,None]/max(rs.max(),1e-6),0,1)); fac=.0007*np.sin(a[None]*7+zs[:,None]*130+seed)+.0005*np.sin(a[None]*13-zs[:,None]*230); rr=np.maximum(rr+fac*(rs[:,None]>.004),.0001)
+    V=np.stack([rr*np.cos(a)[None],rr*np.sin(a)[None]*sq,Zz],-1).reshape(-1,3); ii=np.arange(72*n).reshape(72,n); F=np.stack([ii[:-1].ravel(),ii[1:].ravel(),np.roll(ii[1:],-1,1).ravel(),np.roll(ii[:-1],-1,1).ravel()],1)[:,::-1]
+    C=np.tile(np.array(col),(len(V),1)); 
+    if half is not None: C[V[:,0]>.002]=half
+    B=np.clip((V[:,1]-back-.004*np.sin(V[:,2]*170+seed)-.002*np.sin(V[:,0]*390))/.0016+.5,0,1); G=np.zeros(len(V))
+    if gold: G=((V[:,2]<gold[1])&(V[:,2]>gold[0])).astype(float); B=B*(1-G); C[G>0]=GLD
+    o=mesh(name,V,F,np.zeros((len(V),2)),mats,col=C); me=o.data
+    for at,v in(('W',0*B),('B',B),('GL',G),('JW',0*B),('Wb',0*B)): x=me.attributes.new(at,'FLOAT','POINT'); x.data.foreach_set('value',v.astype(np.float32))
+    _MESH[name]=me; bpy.data.objects.remove(o); return me
+def XTRA(j):
+    """the closed forms at the joints: (name, mesh, place)"""
+    P=pm('cloth',worn=.07,crack=1.6); G=pm('clothgold',gold=True); ball=lambda r,h:[(h*math.cos(t),r*math.sin(t)) for t in np.linspace(0,math.pi,24)]
+    puff=lambda r:[(.031,.0),(.030,r*.42),(.024,r*.74),(.012,r*.96),(-.004,r*1.03),(-.020,r*1.01),(-.036,r*.93),(-.050,r*.86),(-.0555,r*.84),(-.0565,r*.92),(-.0625,r*.93),(-.0650,r*.86),(-.0640,.0)]          # a gathered sleeve that runs down the arm to a band
+    if j=='armL': return [('cap',lathe('capL',puff(.0322),BLU,[P],.96,7,.20,.012,seed=1),(.003,0,.000))]
+    if j=='armR': return [('cap',lathe('capR',puff(.0340),OCH,[P],.94,7,.20,.012,seed=2),(-.003,0,.001))]
+    if j=='hips': return [('basque',lathe('basque',[(.052,.0),(.0515,.050),(.047,.0535),(.042,.053),(.034,.0605),(.022,.0725),(.008,.083),(-.004,.0895),(-.0085,.0905),(-.0110,.088),(-.0100,.080),(.004,.060),(.012,.0)],OCH,[G],.46,15,.13,.012,half=BLU,seed=6,gold=(-.02,-.0045)),(-.008,.002,.0))]
+    fore=lambda r:[(.0245,.0),(.0235,.010),(.016,.0200),(.004,r),(-.012,r*.985),(-.030,r*.84),(-.045,r*.74),(-.0455,r*.70),(-.0465,r*.90),(-.0535,r*.93),(-.0560,r*.88),(-.0565,r*.60),(-.0545,.0)]
+    if j=='foreL': return [('sleeve',lathe('slL',fore(.0250),(.14,.40,.56),[G],.94,6,.035,.013,seed=3,gold=(-.06,-.0457)),(0,0,0))]
+    if j=='foreR': return [('sleeve',lathe('slR',fore(.0285),OCH,[G],.92,6,.035,.013,seed=4,gold=(-.06,-.0457)),(0,0,0))]
+    if j=='crown': return [('cap',lathe('hood',[(.034*math.sin(t),.0485*math.cos(t)) for t in np.linspace(math.pi/2,0,20)]+[(-.003,.0485),(-.005,.047),(-.005,.0)],BLU,[P],1.0,0,0,.020,half=OCH,seed=5),(0,0,0))]
+    return []
 class Fool:
     def __init__(s,faces=('calm',),hands=(('relaxed',),('relaxed',)),crown=True,crest=True,name='F',compass=True):
         sc=bpy.context.scene; s.n=name; s.root=bpy.data.objects.new(name+'root',None); sc.collection.objects.link(s.root); s.E={}; s.M={}; s.sw=1.
         def load(part,mats):
             if part in _MESH: o=bpy.data.objects.new(name+part,_MESH[part]); sc.collection.objects.link(o); return o
-            z=np.load(PT+part+'.npz'); o=mesh(name+part,z['V'],z['F'],z['U'],mats,col=z['C']); _MESH[part]=o.data
+            z=dict(np.load(PT+part+'.npz'))
+            if part in('footL','footR'): w_=np.clip((z['V'][:,2]-.001)/.002,0,1)[:,None]; z['C']=(np.array((205,58,34))/255*(1-w_)+np.array((226,208,172))/255*w_).astype(np.float32)          # both shoes are red all round, with a pale lining
+            o=mesh(name+part,folds(part,z),z['F'],z['U'],mats,col=z['C']); _MESH[part]=o.data
             for a in('W','B','GL','JW','Wb'):
                 at=o.data.attributes.new(a,'FLOAT','POINT'); at.data.foreach_set('value',z[a] if a in z else np.zeros(len(z['V']),np.float32))
             return o
@@ -92,11 +136,12 @@ class Fool:
             if j=='head':
                 for f in faces: add(j,f,load('head_'+f,[pm('m_'+f,PT+f'head_{f}.png',skin=True)]))
             elif j in('handL','handR'):
-                for h in hands[j=='handR']: add(j,h,load(f'{j}_{h}',[pm(j+h,PT+f'hand_{h}_p.png',PT+f'hand_{h}_b.png',skin=True)]))
+                for h in hands[j=='handR']: add(j,h,load(f'{j}_{h}',[pm(j+h,PT+f'hand_{h}_p.png',PT+f'hand_{h}_b.png',skin=True,crack=2.2)]))
             elif j=='compass': add(j,'',load(j,[goldmat()])); s.M[j][''].location=(0,0,-.058); c_=cord(); c_.parent=s.E[j]; s.cord=c_
             elif j in('crown',): add(j,'',load(j,[pm(j,gold=True)]))
             elif j in('collar','footL','footR'): add(j,'',load(j,[pm(j)]))
-            else: add(j,'',load(j,[pm(j,PT+j+'.png')]))
+            elif j not in('foreL','foreR'): add(j,'',load(j,[pm(j,PT+j+'.png')]))
+            for k,me,at in XTRA(j): o=bpy.data.objects.new(name+j+k,me); sc.collection.objects.link(o); add(j,k,o); o.location=at; o['at']=at
         
         if 'ball' not in _MAT: wm,wb=mat('ball',.6,.3); W_,g=woodnodes(wm,'lime.jpg',1.0,tone=(.80,.72,.62)); link(wm,W_,wb.inputs['Base Color']); bump(wm,wb,g,.3,.02); _MAT['ball']=wm; z=np.load(PT+'ball.npz'); o=mesh('ball',z['V'],z['F'],None,[wm]); _MESH['ball']=o.data; bpy.data.objects.remove(o)
         for j,r in BALL.items(): o=bpy.data.objects.new(name+'ball'+j,_MESH['ball']); sc.collection.objects.link(o); o.parent=s.E[j]; o.scale=(r,)*3; o.location=(0,.008 if j=='torso' else 0,0); o.rotation_euler=(.3,.4,0)
@@ -108,8 +153,10 @@ class Fool:
             if isinstance(th,tuple): th,wd=th
             th=max(.02,th)
             for o in d.values(): o.scale=(k*wd,k*th,k*(1+(wd-1)*.35))
+            for o in d.values():
+                if 'at' in o: o.location=(o['at'][0]*wd,o['at'][1],o['at'][2])
             if j=='crown':
-                for o in d.values(): o.location=(0,-.014*max(0,1-th),0)
+                for o in d.values(): o.location=(0,-.004*max(0,1-th),o.location[2])
             if j=='head':
                 for o in d.values():
                     if o.data.shape_keys is None:

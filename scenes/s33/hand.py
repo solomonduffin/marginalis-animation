@@ -20,7 +20,8 @@ def fingers(stage):
     for i in range(7):
         a,b=F8[i],F6[M86[i]]; c=F5[M65[M86[i]]]; out.append(M(a,b,sm(stage)) if stage<1 else M(b,c,sm(stage-1)))
     return out
-def pose(stage=2.,close=0.,spread=0.):
+def pose(stage=2.,close=0.,spread=0.,grip=0.):
+    """grip 0 = a fist that is shut, 1 = the same fist round a staff that is not there: a hollow runs through it, as through his own"""
     """-> array of primitives: kind 0 round cone a b ra rb smooth-k ; rows of 10 floats: ax ay az bx by bz ra rb k sign"""
     P=[]; cone=lambda a,b,ra,rb,k=3.,s=1.:P.append([*a,*b,ra,rb,k,s]); V=lambda *q:np.array(q,float)
     wr=sm(stage) if stage<1 else 1.
@@ -32,13 +33,15 @@ def pose(stage=2.,close=0.,spread=0.):
     cl=lambda d:sm((close*1.62-d)/1.); Q=[cl((.42,.28,.14,0.)[M65[M86[i]]]) for i in range(7)]; ct=cl(.62)
     # palm: one long bone to every knuckle
     for f,c in zip(fs,Q):
-        k=V(f['x'],f['y'],f['z']+3.*c); cone(V(f['x']*.62,4.,-1.5),k,7.6,f['r'][0]*1.12,6.5)
+        k=V(f['x'],f['y'],f['z']+3.*c); cone(V(f['x']*.62,4.,-1.5),k,7.6,f['r'][0]*(1.12+.10*(1-min(1.,wr))),6.5)
+        if wr<1: a_=math.radians(f['a']); cone(k,k+V(-math.sin(a_),math.cos(a_),0.)*13.,f['r'][0]*1.22,f['r'][0]*.9,5.*(1-wr)+1.)          # the roots of the wrong fingers grow out of the palm
     c=close
     cone(V(-13.5,12,2.5),V(-15.5,36,2.0),7.2,5.6,7.)                    # the mound under the little finger
     for a,b in zip(fs[:-1],fs[1:]):                                       # cushions between the knuckles, and webs
-        if abs(a['x']-b['x'])>1.: q=V((a['x']+b['x'])/2,(a['y']+b['y'])/2-1.,3.2); cone(q,q+V(0,-3,0),3.6,3.2,4.5)
+        if abs(a['x']-b['x'])>1.: q=V((a['x']+b['x'])/2,(a['y']+b['y'])/2-1.,3.2); s0=1-min(1.,wr); cone(q+V(0,-4.*s0,-2.2*s0),q+V(0,-3-9*s0,-1.2*s0),3.6-1.0*s0,3.2,4.5+2.5*s0)
     # thumb: root, ball, two bones. It reaches out to the side and a little up out of the palm; in the fist it lies across the fingers
     t0=V(12.,9.,2.); o1,o2,o3=[V(*q) for q in((33.,30.,9.),(45.,45.5,13.),(50.,58.,16.))]; f1,f2,f3=[V(*q) for q in((25.,27.,17.),(17.,40.,26.),(5.,43.5,28.))]
+    f1,f2,f3=[a*(1-grip)+V(*b)*grip for a,b in((f1,(31.,24.,14.)),(f2,(31.5,41.,23.)),(f3,(28.,55.,28.5)))]
     arc=math.sin(math.pi*ct); t1,t2,t3=[a*(1-ct)+b*ct+V(2.,-1.,7.)*w*arc for a,b,w in((o1,f1,.3),(o2,f2,.8),(o3,f3,1.3))]
     if stage<1: t1,t2,t3=[a+V(4,-6,-3)*(1-wr)*k for k,a in((.5,t1),(1.4,t2),(2.6,t3))]
     cone(t0,t1,9.2,6.3,7.); cone(V(13.,14.,5.),V(24.,27.,8.5+3*c),8.2,5.6,7.); cone(t1,t2,5.7,5.2,2.6); cone(t2,t3,5.3,3.7,2.)
@@ -47,10 +50,10 @@ def pose(stage=2.,close=0.,spread=0.):
     J=[]
     for f,c in zip(fs,Q):
         a=math.radians(f['a']*(1-c)+0.); p=V(f['x'],f['y'],f['z']+3.*c); d0=V(-math.sin(a),math.cos(a),0); up=V(0,0,1.); th=0.; pts=[p]
-        cu=[f['c'][i]*(1-c)+(78.,98.,62.)[i]*c for i in range(3)]
+        cu=[f['c'][i]*(1-c)+((78.,98.,62.)[i]*(1-grip)+(80.,94.,14.)[i]*grip)*c for i in range(3)]; gx=(1.9,.5,-.7,-1.7)[min(3,max(0,F5.index(min(F5,key=lambda e:abs(e['x']-f['x'])))))]*grip*c; p=p+V(gx,0,0); pts=[p]
         for i in range(3):
-            th+=math.radians(cu[i]); d=d0*math.cos(th)+up*math.sin(th); n=-d0*math.sin(th)+up*math.cos(th); q=p+d*f['L'][i]*(1-.10*c); r0,r1=f['r'][i],f['r'][i+1]
-            cone(p,q,r0,r1,2.2); L=f['L'][i]; cone(p+d*L*.30+n*r0*.30,p+d*L*.72+n*r1*.34,r0*.80,r1*.84,1.6)                # pad on the palm side, between the creases
+            th+=math.radians(cu[i]); d=d0*math.cos(th)+up*math.sin(th); n=-d0*math.sin(th)+up*math.cos(th); q=p+d*f['L'][i]*(1-.10*c); r0,r1=[v*(1+.05*grip*c) for v in(f['r'][i],f['r'][i+1])]
+            cone(p,q,r0,r1,2.2+(3.3*(1-min(1.,wr)) if i==0 else 0.)); L=f['L'][i]; cone(p+d*L*.30+n*r0*.30,p+d*L*.72+n*r1*.34,r0*.80,r1*.84,1.6)                # pad on the palm side, between the creases
             if i==2: cone(p+d*L*.45+n*.6,q+n*.3,r1*1.12,r1*.96,1.5)
             p=q; pts.append(p)
         J.append(np.array(pts))

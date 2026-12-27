@@ -2729,3 +2729,121 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **01:40  s22.** s22: final version 8
 
 [watch the clip](s22/0140_final.mp4)
+
+**01:49  s37.** s37: preview version 1
+
+[watch the clip](s37/0149_preview.mp4)
+
+**01:51  s23.** s23: final version 7
+
+[watch the clip](s23/0151_final.mp4)
+
+**01:53  s21.** s21: final version 10
+
+[watch the clip](s21/0153_final.mp4)
+
+**01:54  s02.** s02: final version 23
+
+[watch the clip](s02/0154_final.mp4)
+
+## 2026-12-27 02:00
+
+**02:01  s37.** s37: final version 2
+
+[watch the clip](s37/0201_final.mp4)
+
+**02:04  s22.** s22: final version 9
+
+[watch the clip](s22/0204_final.mp4)
+
+**02:08  s36.** s36: final version 2
+
+[watch the clip](s36/0208_final.mp4)
+
+**02:15  s26.** s26: preview version 1
+
+[watch the clip](s26/0215_preview.mp4)
+
+**02:18  s33.** s33: final version 1
+
+[watch the clip](s33/0218_final.mp4)
+
+**02:28  s16.** s16: final version 21
+
+[watch the clip](s16/0228_final.mp4)
+
+**02:31  s26.** s26: final version 2
+
+[watch the clip](s26/0231_final.mp4)
+
+**02:59  s40.** s40: final version 1
+
+[watch the clip](s40/0259_final.mp4)
+
+## 2026-12-27 03:00
+
+**03:00  s37.** s37: final version 3
+
+[watch the clip](s37/0300_final.mp4)
+
+**03:05  s26.** s26: final version 3
+
+[watch the clip](s26/0305_final.mp4)
+
+**03:16  s36.** s36: final version 3
+
+[watch the clip](s36/0316_final.mp4)
+
+**03:19  s26.** s26: final version 4
+
+[watch the clip](s26/0319_final.mp4)
+
+**03:19  s37.** s37: final version 4
+
+[watch the clip](s37/0319_final.mp4)
+
+**03:22  s16.** s16: final version 22
+
+[watch the clip](s16/0322_final.mp4)
+
+**03:36  s26.** s26: final version 5
+
+[watch the clip](s26/0336_final.mp4)
+
+**03:43  s16.** s16: final version 23
+
+[watch the clip](s16/0343_final.mp4)
+
+**03:48  s37.** s37: final version 5
+
+[watch the clip](s37/0348_final.mp4)
+
+**03:55  s33.** s33: final version 2
+
+[watch the clip](s33/0355_final.mp4)
+
+## 2026-12-27 04:00
+
+**04:04  s26.** s26: final version 6
+
+[watch the clip](s26/0404_final.mp4)
+
+**04:10  s40.** s40: final version 2
+
+[watch the clip](s40/0410_final.mp4)
+
+**04:14  s16.** s16: final version 24
+
+[watch the clip](s16/0414_final.mp4)
+
+**04:24  s26.** s26: preview version 7
+
+[watch the clip](s26/0424_preview.mp4)
+
+**04:38  s16.** s16: final version 25
+
+[watch the clip](s16/0438_final.mp4)
+
+**04:38  s26.** s26: final version 8
+
+[watch the clip](s26/0438_final.mp4)
