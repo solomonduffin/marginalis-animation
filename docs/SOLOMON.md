@@ -127,3 +127,7 @@ What they answered: the document "The Margin, third pass: options and draft chan
 >
 >
 > Go ahead and do more research for what to do, and what to download. Go ahead and download anything you want, including Garden of Earthly Delights to cut stuff from. You don't need my permission. Come back with your response and suggestions, and we can start.
+
+## 27 December 2026, 00:07: the yes to the final changelist of the third pass
+What they answered: the document "The Margin, third pass: final changelist" (now history/CHANGELIST_version_3.md). Its two questions: (1) may the build start with this changelist; (2) may the running jokes from the chaos end in the mending and on the last page. The build is to start in a new chat.
+> Okay give me a handoff prompt, so make sure all information is ready for the changes and everything. I'm going to clear this chat and start with fresh context. Tell it to definitely use lower render settings until I give the go ahead, and to Read HOW TO WORK from the original prompt to make sure it's running right. Yes to the second question of the running jokes ending on the last page

@@ -6,7 +6,7 @@ trim: {"s05":[in,out]} uses seconds in..out of that scene's file."""
 import json,os,subprocess as sp,sys,argparse,hashlib,concurrent.futures as cf
 import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1),0 if os.environ.get('FILM_FAST') else 0x4000)     # step back behind the scene renders (FILM_FAST=1: normal)
 from PIL import Image,ImageDraw,ImageFont
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); C=json.load(open('edit/film.json')); FPS=C['fps']; W='out/film/seg'; os.makedirs(W,exist_ok=True)
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); C=json.load(open('edit/film.json')); sys.path.insert(0,R); from kit.quality import full; FULL=full(); FPS=C['fps']; W='out/film/seg'; os.makedirs(W,exist_ok=True)
 def scenes():
     t=0; o=[]
     for s,l,n in C['scenes']:
@@ -25,9 +25,9 @@ def best(s):
 def slate(s):
     p=f'{W}/slate_{s["id"]}.png'; im=Image.new('RGB',(1920,1080),(233,221,192)); d=ImageDraw.Draw(im); f=lambda z:ImageFont.truetype('C:/Windows/Fonts/georgia.ttf',z); d.rectangle((60,60,1860,1020),outline=(120,60,40),width=4); d.text((960,460),s['name'],anchor='mm',font=f(84),fill=(70,45,35)); d.text((960,580),f"{s['id']}  {s['len']:.1f} s  (not made yet)",anchor='mm',font=f(38),fill=(120,60,40)); im.save(p); return p
 def seg(s,draft):
-    n=round(s['len']*FPS); src=best(s['id']); key=hashlib.md5(f"{src}{os.path.getmtime(src) if src else 0}{s['a']}{s['b']}{draft}{s['name']}".encode()).hexdigest()[:10]; out=f"{W}/{s['id']}_{key}.mp4"
+    n=round(s['len']*FPS); src=best(s['id']); key=hashlib.md5(f"{src}{os.path.getmtime(src) if src else 0}{s['a']}{s['b']}{draft}{s['name']}{'' if FULL else 'low'}".encode()).hexdigest()[:10]; out=f"{W}/{s['id']}_{key}.mp4"
     if os.path.exists(out) and probe(out)==n: return out,src,n
-    enc=['-c:v','libx264','-preset','veryfast' if draft else 'slow','-crf','23' if draft else '15','-pix_fmt','yuv420p','-g','48','-threads','4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','24000']
+    enc=['-c:v','libx264','-preset','slow' if FULL and not draft else 'veryfast','-crf','23' if draft else '15' if FULL else '18','-pix_fmt','yuv420p','-g','48','-threads','4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','24000']
     inp=['-i',src] if src else ['-loop','1','-framerate','24','-i',slate(s)]
     have=probe(src) if src else 10**6; vf=f"trim=start_frame={round(s['a']*FPS)}:end_frame={round(s['a']*FPS)+n},setpts=PTS-STARTPTS,scale={'960:540' if draft else '1920:1080:flags=lanczos'},tpad=stop_mode=clone:stop={max(0,n+round(s['a']*FPS)-have)},fps=24,format=yuv420p,setsar=1"
     for old in os.listdir(W):

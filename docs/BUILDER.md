@@ -40,6 +40,8 @@ Then look at the present picture and at the ends of your neighbours. The picture
 - If the output ends with THE BRIEF HAS CHANGED, read the last section of DIRECTOR.md again. If it says PAUSE, wait as it tells you.
 - A new final moves the sound. The director runs tools/lengths.py, moves the cues and mixes (docs/SOUND.md). Your part is an exact list of moved times.
 
+- **Low settings until Solomon says go ahead** (`edit/quality.json`, only Solomon changes it): render.py obeys by itself; a Blender script takes its size and samples from `cap()` in `kit/quality.py`, see the first lines there.
+
 ## Craft
 - **Skies:** real painted ones, enlarged at most 1.5 times. To widen a scan overlap different pieces with soft or hill-shaped edges; mirror only where nobody can notice.
 - **Ground:** figures stand ON something cut from scans, with a soft contact shadow under every foot and some grass or earth in front.

@@ -3,6 +3,8 @@ import subprocess,sys,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path.insert(0,R)
 from kit.gpuq import gpu_slot
 B=os.path.join(R,'tools','bin','blender-4.5.18-windows-x64','blender.exe')
+from kit.quality import full
+if not full(): print('quality: DRAFT (edit/quality.json): films from Blender at 1280 x 720 and at most 64 samples, see kit/quality.py. Only Solomon switches to full.',flush=True)
 turn=0
 while True:
     turn+=1

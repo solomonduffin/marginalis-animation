@@ -3,13 +3,17 @@
   python render.py s02 --sheet [--n 12]          contact sheet across the scene -> out/frames/s02_sheet.jpg
   python render.py s02 --strip 3.0 [--n 12]      consecutive poses from 3.0 s (8 fps; --fps 24 for cosmic) -> out/frames/s02_strip_3.0.jpg
   python render.py s02 --preview                 960x540 fast video -> out/preview/s02.mp4   (every second frame, to save GPU time; add --smooth to judge 24 fps motion)
-  python render.py s02 --final                   1080p, supersampled, near-lossless -> out/scenes/s02.mp4
+  python render.py s02 --final                   1080p -> out/scenes/s02.mp4   (edit/quality.json: "draft" = no supersampling, until Solomon says go ahead; "full" = supersampled, near-lossless)
   Options: --t0 --t1 to limit range; --scene path/to/other_version.py ; --tag name to change output names"""
 import argparse,importlib.util,os,sys,time,subprocess
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,R); os.chdir(R)
 a=argparse.ArgumentParser(); a.add_argument('sid'); a.add_argument('--at'); a.add_argument('--sheet',action='store_true'); a.add_argument('--strip',type=float); a.add_argument('--n',type=int,default=12); a.add_argument('--fps',type=float,default=8); a.add_argument('--preview',action='store_true'); a.add_argument('--final',action='store_true'); a.add_argument('--smooth',action='store_true'); a.add_argument('--t0',type=float,default=0); a.add_argument('--t1',type=float); a.add_argument('--scene'); a.add_argument('--tag',default=''); a.add_argument('--ss',type=float); a.add_argument('--out')
 o=a.parse_args()
 from kit.gpuq import gpu_slot
+from kit.quality import full
+LOW=o.final and not full()
+if o.at and not o.ss and not full(): o.ss=1     # stills too; --ss 2 shows one frame as it would be at full quality
+if LOW: o.ss=1; print('quality: DRAFT (edit/quality.json). Only Solomon switches to full.')
 _dn=f'scenes/{o.sid}/DIRECTOR.md'
 if os.path.exists(_dn): print(f'--- note from the director, {_dn} ---\n'+open(_dn,encoding='utf-8').read().strip()+'\n---')
 if os.path.exists(_dn) and time.time()-os.path.getmtime(_dn)<5400:
@@ -46,7 +50,7 @@ with gpu_slot(name+' '+('final' if o.final else 'preview' if o.preview else 'fra
         run(S,ts,lambda i,t,f:later.append((i,t,f.copy()))); p=o.out or (f'{FR}{name}_sheet.jpg' if o.sheet else f'{FR}{name}_strip_{o.strip:.1f}.jpg'); sheet=(put,im,p)
     else:
         n0,n1=round(o.t0*24),round(t1*24); p=o.out or (f'out/scenes/{name}.mp4' if o.final else f'out/preview/{name}.mp4'); tmp=p[:-4]+'.part.mp4'
-        hop=2 if o.preview and not o.smooth else 1; v=['-vf',('fps=24,' if hop==2 else '')+'scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-threads','8']
+        hop=2 if o.preview and not o.smooth else 1; v=['-vf',('fps=24,' if hop==2 else '')+'scale=960:540:flags=area','-c:v','libx264','-preset','superfast','-crf','22','-pix_fmt','yuv420p','-threads','6'] if o.preview else ['-c:v','libx264','-preset','veryfast','-crf','14' if LOW else '9','-pix_fmt','yuv420p','-threads','8']
         f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r',str(24//hop),'-i','-',*v,'-frames:v',str(n1-n0),'-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',tmp],stdin=subprocess.PIPE)
         import queue,threading; qq=queue.Queue(64); bad=[]     # encoding runs beside the drawing and may finish after the GPU is free again
         def feed():
