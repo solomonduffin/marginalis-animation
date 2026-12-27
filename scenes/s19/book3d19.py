@@ -4,7 +4,7 @@
 Writes one .npz per frame: rgb (linear light, half float) and page (u, v, coverage of the hero page), so the painted page can change without rendering again."""
 import bpy,bmesh,sys,os,math,time,argparse,importlib
 import numpy as np
-ROOT=os.getcwd(); sys.path[:0]=[os.path.join(ROOT,'tools'),os.path.join(ROOT,'scenes','s01')]
+ROOT=os.getcwd(); sys.path[:0]=[os.path.join(ROOT,'tools'),os.path.join(ROOT,'scenes','s01')]; sys.path.append(os.path.join(ROOT,'kit'))
 from blend_common import gpu
 import path as PT
 from path import *
@@ -353,7 +353,7 @@ def fn(t):
     c=clock19.clock(t); P=PT.s19(min(c,PT.TEND)); P['film']=t; P['now']=min(c,PT.TEND); h=clock19.hold(t)
     if h>0: P['bend']=(P['bend'][0]+h*(.34*PT.nz(t*1.6,31)+.16*PT.nz(t*4.3,32)),P['bend'][1]+h*.2*PT.nz(t*2.2,33)); P['flame']*=1+(PT.flick(t)-1)*h
     return P
-os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp' if o.which!='s19pull' else f'_tmp{os.getpid()}')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
+os.makedirs(o.out,exist_ok=True); tmp=os.path.abspath(os.path.join(o.out,'_tmp' if o.which not in('s19pull','s19snail') else f'_tmp{os.getpid()}')); os.makedirs(tmp,exist_ok=True); outputs(tmp)
 if o.blend: pose(fn(1.)); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
 def boxes(P):
     ST=straps if not o.snail else []
@@ -411,6 +411,54 @@ elif o.which=='s19pull':
         if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
         if k<KJ: fn=QP.cam; shoot(fn(k/24),d,k+1,k/24)
         else: fn=fn0; v=QP.v1(k/24); shoot(fn(v),d,k+1,v)
+elif o.which=='s19snail':
+    # version 3, round 1: only the living snail, from the edge of the leaf to the join (walk19.py), with the light of the candle and its shadow: a small box round it, once with it (A), once without (B), and what it covers (m). scene.py lays it over the pictures that are there. File: OLD film clock * 24
+    import walk19 as WK, pull19 as QP; from quality import cap as qcap; W0_,H0_,SP_=qcap(1920,1080,int(os.environ.get('SPP','40'))); S.cycles.samples=SP_
+    if os.environ.get('CPUR'): S.cycles.device='CPU'; S.cycles.denoising_use_gpu=False; S.render.threads_mode='FIXED'; S.render.threads=6          # in the line for the processor (kit.gpuq cpu), when the one for the graphics card is long
+    ME_=[SNOB['skin'],*SNOB['shell'],*SNOB['horn'],*[x for e in SNOB['eye'] for x in e],*SNOB['knob'],SNOB['mouth']]; SNOB['trail'].hide_render=True; TBL=bpy.data.objects['table']; REST_=[x for x in S.objects if x.type=='MESH' and x not in ME_ and x is not TBL and x is not SNOB['trail']]; LK=[(L_,E_,next(q for q in S.objects if q.data==L_)) for L_,E_ in SNOB['lights']]; LK=[(a_,e_,q_,np.array(q_.location),q_.rotation_euler.copy()) for a_,e_,q_ in LK]
+    for m_ in {x.data.materials[0] for x in ME_}: n_=m_.node_tree.nodes.new('ShaderNodeOutputAOV'); n_.aov_name='snl'; n_.inputs['Color'].default_value=(1,1,1,1)
+    q=S.view_layers[0].aovs.add(); q.name='snl'; q.type='COLOR'; nt=S.node_tree; fo=next(n for n in nt.nodes if n.type=='OUTPUT_FILE'); rl=next(n for n in nt.nodes if n.type=='R_LAYERS'); fo.file_slots.new('snl_'); nt.links.new(rl.outputs['snl'],fo.inputs[2]); NOW={}; BOX3=[]
+    def posesnail(P):
+        t=NOW['t']; tl=WK.clk(t); q=WK.life(tl); j=PT.sm(PT.pr(tl,9.55,9.95))
+        if j>0:
+            e=snailpose(P.get('film',9.),P.get('now',16.))
+            for k in q: q[k]=(tuple(a_*(1-j)+b_*j for a_,b_ in zip(q[k],e[k])) if isinstance(q[k],tuple) else (q[k] if j<.5 else e[k]) if k=='blink' else q[k]*(1-j)+e[k]*j)
+        f,C,T,sd=WK.spine(tl); s=WK.scale(tl); r=WK.roll(tl); Nu=np.stack([T[:,1],-T[:,0]],1)*sd; cr,sr=math.cos(r),math.sin(r)
+        def raw(V,rigid=None):
+            V=np.asarray(V,float); fw=WK.PXA-(XC-V[...,0]/K_); a=fw if rigid is None else np.full(fw.shape,rigid); i=lambda A:np.stack([np.interp(a,f,A[:,k]) for k in(0,1)],-1); c=i(C); n=i(Nu); n/=np.linalg.norm(n,axis=-1)[...,None]
+            if rigid is not None: c=c+i(T)*((fw-rigid)*K_*s)[...,None]
+            y,z=V[...,1:2]*s,V[...,2:3]*s; return np.concatenate([c+n*(y*cr+z*sr),-y*sr+z*cr],-1)          # to us = -y; its up = z
+        B,Sh=raw(bodyv(q)),raw(shellv(q),WK.PXA-WK.PXS); up=np.array([0,0,max(0.,.0012-min(B[...,2].min(),Sh[...,2].min()))]); w=lambda V:raw(V)+up; setv(SNOB['skin'],B+up); setv(SNOB['shell'][0],Sh+up); setv(SNOB['mouth'],w(tubev(mouthv(q),np.full(14,.0024)*np.sin(np.linspace(.35,np.pi-.35,14)),8)))
+        c,rr_,u,b=[np.array(v) for v in eye(P)]; g=rr_*q['g'][0]+u*q['g'][1]+b*q['g'][2]; rot=mathutils.Vector(g).to_track_quat('Z','Y'); BOX3[:]=[(B+up).reshape(-1,3),(Sh+up).reshape(-1,3)]
+        for i in range(4):
+            Ch,rr=hornv(i,q); tv=w(tubev(Ch,rr)); setv(SNOB['horn'][i],tv); tip=w(Ch[-1:])[0]; BOX3.append(tv.reshape(-1,3))
+            if i<2:
+                for k,o_ in enumerate(SNOB['eye'][i]): o_.location=tuple(tip); o_.rotation_mode='QUATERNION'; o_.rotation_quaternion=rot; h=(q['h1'],q['h2'])[i]; o_.scale=((.55+.45*h)*s,)*3; o_.hide_render=NOW['b'] or (k==3)!=bool(q['blink'] or h<.25)
+            else: SNOB['knob'][i-2].location=tuple(tip); SNOB['knob'][i-2].scale=(s,)*3
+        mid=np.array([*np.median(C[30:120],0),.05]); j=PT.sm(PT.pr(tl,8.8,9.9)); D=np.array([-.62,.66,.80])          # the light comes from the candle's side; at the join it is where the pictures of version 1 have it
+        for (L_,E_,q_,at0,ro0) in LK: at=(mid+D*(1. if L_.name=='snailkey' else .95))*(1-j)+at0*j; to=mid*(1-j)+np.array(tb(SNP[0]+.05,SNP[1],.09))*j; q_.location=tuple(at); q_.rotation_euler=(mathutils.Vector(to)-mathutils.Vector(at)).to_track_quat('-Z','Y').to_euler(); L_.energy=E_*P['flame']*(1.+(float(os.environ.get('KEYK','.9'))-1)*(1-j))
+    def one(P,f,box):
+        S.frame_set(f); pose(P); S.render.use_border=True; S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=box; S.render.filepath=os.path.join(tmp,'x.png'); bpy.ops.render.render(); D={}
+        for k in('rgb','page','snl'):
+            p=os.path.join(tmp,f'{k}_{f:04d}.exr'); i=bpy.data.images.load(p); i.colorspace_settings.name='Non-Color'; iw,ih=i.size; q=np.empty(iw*ih*4,np.float32); i.pixels.foreach_get(q); D[k]=q.reshape(ih,iw,4)[::-1,:,:3].copy(); bpy.data.images.remove(i); os.remove(p)
+        return D
+    for t in (WK.TIMES[::-1] if os.environ.get('REV') else WK.TIMES):
+        k=round(t*24); d=os.path.abspath(os.path.join(o.out,f'{k:05d}'))
+        if os.path.exists(d+'.npz') or (o.t and str(k) not in o.t.split(',')): continue
+        if time.time()-t0>o.chunk: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+        t1=time.time(); NOW.update(t=t,b=False); top=t<QP.TN-1e-6; P=QP.cam(max(t,QP.TN)); W_,H_=(W0_,H0_) if top else (1920,1080); S.render.resolution_x,S.render.resolution_y=W_,H_
+        for x in REST_: x.hide_render=t<8.2 or x.name.startswith('flame'); x.visible_shadow=not(t<float(os.environ.get('NOSH','9.6')))
+        if top:
+            tl=WK.clk(t); P.update(el=math.pi/2,az=0.,lens=220.,target=(0.,0.,0.),fstop=22,focus=2.); P['dist']=3.; P['film']=9.; pose(P); V=np.vstack(BOX3); U=1.5*2320/WK.KT; ML,MR,MT,MB=110,150,190,130; lo,hi=V[:,:2].min(0),V[:,:2].max(0); PXB=U*min(1.,(W_-6)/((hi[0]-lo[0])*U+ML+MR),(H_-6)/((hi[1]-lo[1])*U+MT+MB)); lo=lo-np.array([ML,MB])/U; hi=hi+np.array([MR,MT])/U          # all of the snail and of its shadow, however long it is: the scale gives way
+            P['target']=(float(lo[0]+hi[0])/2,float(lo[1]+hi[1])/2,0.); P['dist']=220/36*W_/PXB; pose(P); q_=PXB/U; V=np.vstack(BOX3); X=W_/2+(V[:,0]-P['target'][0])*PXB; Y=H_/2-(V[:,1]-P['target'][1])*PXB; x0,x1,y0,y1=max(0,int(X.min()-ML*q_)),min(W_,int(X.max()+MR*q_)),max(0,int(Y.min()-MT*q_)),min(H_,int(Y.max()+MB*q_)); e=.01; bx=((x0+e)/W_,(x1-e)/W_,(H_-y1+e)/H_,(H_-y0-e)/H_); gx=lambda v:P['target'][0]+(v-W_/2)/PXB; gy=lambda v:P['target'][1]-(v-H_/2)/PXB; page_box=(gx(x0),gx(x1),gy(y1),gy(y0))
+        else:
+            pose(P); V=np.vstack(BOX3); c,r_,u,b=[np.array(x) for x in eye(P)]; q=V-c; z=-(q@b); F_=P['lens']/36*1920; X=960+F_*(q@r_)/z; Y=540-F_*(q@u)/z; x0,x1,y0,y1=max(0,int(X.min()-110)),min(1920,int(X.max()+190)),max(0,int(Y.min()-60)),min(1080,int(Y.max()+120)); x1-=(x1-x0)%2; y1-=(y1-y0)%2
+            assert (x1-x0)*(y1-y0)<=W0_*H0_,(x0,x1,y0,y1); e=.01; bx=((x0+e)/1920,(x1-e)/1920,(1080-y1+e)/1080,(1080-y0-e)/1080); page_box=(x0,x1,y0,y1)
+        A=one(P,1,bx); NOW['b']=True
+        for x in ME_: x.hide_render=True
+        B=one(P,1,bx)
+        for x in ME_: x.hide_render=False
+        np.savez(d+'.tmp.npz',A=A['rgb'].astype(np.float16),B=B['rgb'].astype(np.float16),m=(A['snl'][...,0].clip(0,1)*255).round().astype(np.uint8),box=np.array(page_box,float),top=top); os.replace(d+'.tmp.npz',d+'.npz'); print('FRAME',k,A['rgb'].shape,round(time.time()-t1,2),flush=True)
 elif o.which=='s19jobs':
     for l in open('scenes/s19/jobs.txt'):
         if not l.strip(): continue

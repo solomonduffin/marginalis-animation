@@ -15,7 +15,7 @@ def mice(S,x,y,h,t,L):
         X=x+i*h*.92-(t-5.2)*h*1.3; Y=y+4*math.sin(i*1.1)*h/60-abs(math.sin(p*9+i))*h*.07; S.sprite('assets/cut/demons3/kk_rat_robe.png',X,Y,h=h,anchor=(.5,1),flip=False,rot=3*math.sin(p*9+i),**{**L,'edge':.9}); S.sprite('assets/plates/s30/flame%d.png'%(i%4),X-h*.30,Y-h*.72,h=h*.62,anchor=(.5,1),tint=(1.3,1.05,.7),emit=.5)
 def eye(S,W,t):
     """R15: what looked like the moon in the ice shuts, and opens: an eye. It lies in the ice (drawn on the ground)"""
-    s,u,r=87.6,2.6,1.55; v=t-7.0; n='shut' if .30<v%1.1<.55 else 'half' if .2<v%1.1<.65 else 'us'; c=[]
+    s,u,r=91.2,-1.2,1.35; v=t-6.75; n='shut' if .30<v%1.1<.55 else 'half' if .2<v%1.1<.65 else 'us'; c=[]
     for ds in(1,-1):
         q=[]
         for du in(-1,1): X,Z=F.at(s+ds*r*1.0,u+du*r); a=W.project((X,float(F.height(np.array(s+ds*r),np.array(u+du*r)))+.03,Z)); q.append(a)
@@ -43,7 +43,6 @@ def TABLE(S,t):
      ('R18',8.4,11.6,128.5+.6*(t-9),8.6-.5*(t-9),1.4+.25*math.sin(t*2),g(G.nest,'ark'),4.2),
      ('R22',8.6,10.6,F.CS(t)+7*(t-9.1)*1.25-2.4,-2.5,.05,g(G.goose,'run'),1.05),
      ('R23',8.4,13.6,F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),0,g(G.cloth,'walk'),1.7),
-     ('R19a',10.6,13.6,150.2,-7.6,0,g(G.official,'let' ),1.5),
     ]
 def near(S,W,t):
     """R19, R20, R21: what hangs on the hollow giant"""
@@ -58,7 +57,7 @@ def actors(S,W,t,scr,go):
         if z<.75 or z>70 or abs(x)>1250+h*W.foc/z: continue
         k=W.foc/z; L=look(t,z,77<s<95.5); o=min(1.,(z-.75)/.08); L=dict(L,opacity=o) if o<1 else L; M.append((z,go(lambda fn=fn,x=x,yy=yy,h=h,k=k,L=L:fn(S,x,yy,h*k,t,L))))
     if 6.0<t<7.9:
-        z=W.project((*[F.at(87.6,2.6)[0]],0,F.at(87.6,2.6)[1]))[2]
+        z=W.project((*[F.at(91.2,-1.2)[0]],0,F.at(91.2,-1.2)[1]))[2]
         if z>1.2: M.append((z+1.4,go(lambda:0))); M.append((z-.2,lambda:(S.camera(0,0,0),eye(S,W,t))))
     # the hollow giant: his plane in the world is s=GIANT, u from -13.4
     if t>10.2:
@@ -68,4 +67,11 @@ def actors(S,W,t,scr,go):
             c=pl(-19.55,1.55); kk=W.foc/c[2]; st='play' if t<11.6 else 'look' if t<12.3 else 'curtain'; G.rabbits(S,c[0],c[1],2.3*kk,t,st,u=min(1.,max(0.,(t-12.3)/.6)) if st=='curtain' else None)
         z=W.project((float(F.at(F.GIANT,-13.4)[0]),2.,float(F.at(F.GIANT,-13.4)[1])))[2]
         if z>2: M.append((z-.3,go(gi)))
+    if t>10.3:      # R19: the same queue as everywhere, in good order, between its ropes, before the mouth of hell; every head follows the statue
+        H=lambda s,u:float(F.height(np.array(float(s)),np.array(float(u)))); L_=[(145.6,-6.6),(144.6,-10.5),(144.2,-14.5),(143.4,-19.5)]
+        q=[scr(s,u,H(s,u)) for s,u in L_]; z=q[1][2]
+        if min(a[2] for a in q)>2.5:
+            def que():
+                k=W.foc/z; L=look(t,z*.4,False); L={**L,'tint':(1.25,1.12,1.05)}; ss,su,sy=F.statue(t); X=scr(ss,su,sy)[0]; G.queue(S,[a[:2] for a in q],1.75*k,t,'stand',look=X,**L); G.official(S,q[0][0]+1.1*k,q[0][1]+.1*k,1.9*k,t,'let' if t>11.5 else 'stop',flip=True,**L)
+            M.append((z,go(que)))
     return M

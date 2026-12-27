@@ -8,7 +8,7 @@ from kit.outsider import outsider
 from kit import tear as TR
 from timing import *
 import jokes18 as JK
-VA=None; CX=2560.; OLD=28.
+VA=SW=None; CX=2560.; OLD=28.
 def clock(t): return t-DUR+OLD          # the people of the land move in a loop of 4 seconds; the last picture is their second 28
 TREE,BROOK,HOUSE,HATS,EYES,POET=CUE
 def ok(p,t0,rows): return pick(p,[(-99,rows[0])]+[(t0+.125*i,v) for i,v in enumerate(rows[1:])])
@@ -67,20 +67,20 @@ def eyes(S,p):
     E='assets/cut/s08/'
     for i,(x,y,w) in enumerate(EYE):
         k=round((p-EYES-.125*i)*8); X=CX+x
-        if k<4:
+        if k<5:
             if k<2: S.sprite(E+'eye_white.png',X,y,w=w); S.sprite(E+'eye_pup.png',X+.05*w*math.sin(step(p)*2.1),y,w=w); S.sprite(E+'eye_lid.png',X,y-(0 if k<0 else -.06*w),w=w)
             else: S.sprite(E+'eye_shut.png',X,y,w=w)
-        else: g=[.55,1.18,.94,1.][min(k-4,3)]; S.draw2d(window,key='s18win',w=80,h=130,x=X,y=y,sx=w/112.*g,sy=w/112.*g,shadow=.3,shadow_off=(2,3),shadow_blur=3)
+        else: g=[.55,1.18,.94,1.][min(k-5,3)]; S.draw2d(window,key='s18win',w=80,h=130,x=X,y=y,sx=w/112.*g,sy=w/112.*g,shadow=.3,shadow_off=(2,3),shadow_blur=3)
 # ================================================================ 6 the golden poet
 def poet(p):
     """k: 0 gold .. 1 flesh; u: how far he bends to his daisy; the spots of blue, picture units; o: how far he has turned to the Fool and holds the daisy out to him"""
-    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear'),(OFFER+.375,'lift2'),(OFFER+.5,'hold'),(SMELL+.625,'lift2'),(SMELL+.75,'hear'),(CUT0,None)]); S_.v2.given=SMELL+.25<=p<CUT0;          # he hears that somebody is there and looks up from his flower; then he holds it out to him
+    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear'),(OFFER+.375,'lift2'),(OFFER+.5,'hold'),(SMELL+.625,'lift2'),(SMELL+.75,'hear')]); S_.v2.given=p>=SMELL+.25;          # he hears that somebody is there and looks up from his flower; then he holds it out to him
     return k,u,[(-118.,52.,float(R))] if R else [],o
 # ================================================================ the picture
 S_=None
 def acts(S,p,vt):
     global S_; S_=S
-    k,u,S.blots,S.offer=poet(p); S.v2.frz=8. if p<CUT0 else None; S.v2.flockx=128. if p<CUT0 else 0.; VA.CARX=85. if p<CUT0 else 0.; a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
+    k,u,S.blots,S.offer=poet(p); S.v2.frz=8. if p<CUT0 else None; S.v2.flockx=50. if p<CUT0 else 0.; VA.CARX=85. if p<CUT0 else 0.; a=VA.acts(S,k,u); st=a['stage']; S.hk=houseup(p)
     a['far']=lambda s,t:(JK.far(s,p,vt),eyes(s,p),hats(s,p,True)); a['field']=lambda s,t:trees(s,p)
     def stage(s,t): brook(s,p); JK.stage(s,p,vt); st(s,t); p>=CUE[0] and VA.at(s,lambda q,_:JK.sitter(q,_),t,1262,-800); hats(s,p,False)
     a['stage']=stage; return a
@@ -92,7 +92,7 @@ def well(S,vt):
     c=S.cc; S.camera(c[0],c[1],0,c[2]); S.layer_sprite(g,0,0,w=1920)
 #      how far the drawing, how far the colour has run from the seam (units)
 def drawn(t): return keys(t,[(PEN,0.),(PEN+1.375,1300.,lambda u:u**1.5)])
-def ran(t): return keys(t,[(WET,0.),(WET+.375,150.,smooth),(CUE[0]-.125,1130.,smooth),(CAMB,1131.),(CAMB+.625,1300.,smooth)])          # it has run over everything we see before the first thing gets well
+def ran(t): return keys(t,[(WET,0.),(WET+.375,130.,smooth),(CUE[0]-.0625,1130.,lambda u:.65*u+.35*u*u),(CAMB,1131.),(CAMB+.625,1300.,smooth)])          # it has run over everything we see before the first thing gets well
 HEALF='''
 uniform sampler2D g; uniform float A,C,ss; 
 float gr(vec2 u){ return dot(textureLod(g,u,0.).rgb,vec3(.3,.59,.11)); }
@@ -110,23 +110,23 @@ def land(S,t,vt):
     c=S.cc; S.camera(c[0],c[1],0,c[2]); S.layer_sprite(g,0,0,w=1920)
 # ================================================================ he stands in the middle of the picture; then he goes down to his friends
 def initial(S,t):
-    S.sprite(S.mg.ini,95.,692.,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8); outsider(S,clock(t),95.,692.+9*math.sin(t*1.7)*0,56,open=1.)
+    S.sprite(S.mg.ini,95.,692.,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8); outsider(S,clock(t),95.,692.+9*math.sin(t*1.7)*0,56,open=1.,opacity=1.-.5*smooth(prog(t,REACH,TAKEH+.25)))          # quieter while the two hands meet beside it
 XF=130.          # where he stands
-P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=3,legR=-5)
+P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=11,legR=-13)
 UPY=536.          # where he stands: in the grass, just inside the frame
-B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=30,foreLo=36,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
- dict(t=EYES-.25,pose=dict(P0,torso=-5,head=-12,armL=34,foreLo=40,armR=-30,foreRo=-26),face='wonder',swap=dict(eyes='left')),
- dict(t=HOUSE+.25,pose=dict(P0,torso=-6,head=-14,armL=34,foreLo=34,armR=-52,foreRo=-46),face='wonder',swap=dict(eyes='up')),
- dict(t=POET,pose=dict(P0,torso=-2,head=2,armL=16,foreLo=16,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
- dict(t=SMELL-.125,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=6,legR=-8),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
- dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=5,legR=-7),face='happy',swap=dict(eyes='left'),mv=2)]          # and smells it
+B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=-4,foreLo=6,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
+ dict(t=TREE+.25,pose=dict(P0,torso=-7,head=-13,armL=62,foreLo=112,armR=-34,foreRo=-40),face='wonder',swap=dict(eyes='left',brows='up',mouth='smile')),          # it is colour, it does not hurt: he smiles
+ dict(t=HOUSE+.25,pose=dict(P0,torso=-6,head=-14,armL=62,foreLo=112,armR=-58,foreRo=-60),face='delight',swap=dict(eyes='up',brows='up',mouth='laugh')),
+ dict(t=POET,pose=dict(P0,torso=-2,head=2,armL=-4,foreLo=6,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
+ dict(t=SMELL-.125,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=12,legR=-13),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
+ dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=12,legR=-13),face='happy',swap=dict(eyes='left'),mv=2)]          # and smells it
 def fool(S,t):
     p=step(t); from pagecast import dm
     a=beats(t,B,seed=11); x,y,h,r,sq=XF,UPY,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
     w=(p-WALK)*8; fl=False
-    if w<7.5:          # he comes from where he stood and pulled, past the seam, to the other side of it; one step a pose
-        if w<0: return
-        i=int(round(w)); x=[-830,-690,-550,-410,-270,-130,5,100][i]; y+=(0,-16)[i%2]; e=(1,-1)[i%2]; fl=i<7; q=dict(P0,torso=6,head=2,legL=30*e,legR=-30*e,shinL=-26*(e<0),shinR=-26*(e>0),armL=10-34*e,armR=-10-34*e)          # long steps, one a pose, his legs in full view
+    if w<0: SW.fool(S,t,p); return          # the page changes under him; he has not moved
+    if w<7.5:          # from where he stood and pulled, past the seam, to the other side of it; one step a pose
+        i=int(round(w)); u=(i+1)/8.; x=[-500,-415,-325,-235,-145,-55,35,100][i]; h=lerp(640.,520.,u); y=lerp(502.,UPY,u); y+=(0,-16)[i%2]; e=(1,-1)[i%2]; fl=i<7; q=dict(P0,torso=6,head=2,legL=30*e,legR=-30*e,shinL=-26*(e<0),shinR=-26*(e>0),armL=10-34*e,armR=-10-34*e)          # long steps, one a pose, his legs in full view
     VA.zonec.ground(S,x-4,y-1,150,11,.42)
     if p>=SMELL-.125: ST.takes(S,t,p,x,y,h,q,f,sw)
     else: S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)

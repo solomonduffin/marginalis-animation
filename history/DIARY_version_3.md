@@ -42,3 +42,11 @@ Nose: s06 and s07 have it too and go through a round of judges.
 - s02: the Fool's straight arm at 22 to 24 s stays, he was to be left as he is.
 - s15 (18 s): story clear, but the wall behind him at the blanket loses the place, and the Marotte appears from nowhere: both in the order now. The trim in edit/film.json is gone.
 - s40 to s16: no visible change at the cut.
+
+## 27 December, 09:45: the six chaos scenes, the visions and the mending have been looked at
+- s27 to s32 went through two rounds (s31 three). Looked at every one on a sheet. Accepted: the corrections of 05:25 are in (the crushed valley no longer gives s15 away, the red devils pull the two paintings apart, the sow runs, solid paper devils, three claps).
+- The blind critic still prefers the old paintings in most pairs. Clearest chaos scene for strangers: s29 (sun as a plug). Least clear: s30, both strangers said NOT clear.
+- tools/chaos.py: s27, s28, s29, s31 pass; s30 and s32 have one point each to look at (s32 is meant to be quiet from 7c on).
+- Flicker: one builder found that kit/tear.py can leave old pictures in reused layers (cured inside s30). A test for flicker over s09, s13, s15, s17, s18, s26 to s32 found nothing except a short spot in s30 at 3.1 s.
+- s34, s35, s15, s18, s19 looked at: accepted as they stand, s34 and s19 are still in their last round. The stranger still calls s15 not clear (whom he reaches for); after that report the Marotte was put larger and at his side.
+- s27 is 12.2 s now, edit/film.json follows.

@@ -2949,3 +2949,255 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **05:34  s32.** s32: final version 3
 
 [watch the clip](s32/0534_final.mp4)
+
+**05:39  s27.** s27: preview version 3
+
+[watch the clip](s27/0539_preview.mp4)
+
+**05:43  s28.** s28: final version 3
+
+[watch the clip](s28/0543_final.mp4)
+
+**05:46  s30.** s30: final version 4
+
+[watch the clip](s30/0546_final.mp4)
+
+**05:48  s31.** s31: final version 3
+
+[watch the clip](s31/0548_final.mp4)
+
+**05:51  s29.** s29: final version 5
+
+[watch the clip](s29/0551_final.mp4)
+
+**05:52  s27.** s27: final version 4
+
+[watch the clip](s27/0552_final.mp4)
+
+**05:56  s30.** s30: final version 5
+
+[watch the clip](s30/0556_final.mp4)
+
+**05:59  s34.** s34: final version 1
+
+[watch the clip](s34/0559_final.mp4)
+
+## 2026-12-27 06:00
+
+**06:02  s28.** s28: final version 4
+
+[watch the clip](s28/0602_final.mp4)
+
+**06:03  s31.** s31: final version 4
+
+[watch the clip](s31/0603_final.mp4)
+
+**06:15  s15.** s15: final version 17
+
+[watch the clip](s15/0615_final.mp4)
+
+**06:16  s27.** s27: preview version 5
+
+[watch the clip](s27/0616_preview.mp4)
+
+**06:18  s18.** s18: final version 20
+
+[watch the clip](s18/0618_final.mp4)
+
+**06:19  s32.** s32: final version 4
+
+[watch the clip](s32/0619_final.mp4)
+
+**06:23  s29.** s29: final version 6
+
+[watch the clip](s29/0623_final.mp4)
+
+**06:26  s34.** s34: final version 2
+
+[watch the clip](s34/0626_final.mp4)
+
+**06:28  s28.** s28: preview version 5
+
+[watch the clip](s28/0628_preview.mp4)
+
+**06:32  s15.** s15: final version 18
+
+[watch the clip](s15/0632_final.mp4)
+
+**06:33  s27.** s27: final version 6
+
+[watch the clip](s27/0633_final.mp4)
+
+**06:39  s34.** s34: final version 3
+
+[watch the clip](s34/0639_final.mp4)
+
+**06:40  s35.** s35: preview version 1
+
+[watch the clip](s35/0640_preview.mp4)
+
+**06:40  s29.** s29: final version 7
+
+[watch the clip](s29/0640_final.mp4)
+
+**06:42  s28.** s28: final version 6
+
+[watch the clip](s28/0642_final.mp4)
+
+**06:44  s32.** s32: preview version 5
+
+[watch the clip](s32/0644_preview.mp4)
+
+**06:45  s30.** s30: final version 6
+
+[watch the clip](s30/0645_final.mp4)
+
+**06:46  s31.** s31: final version 5
+
+[watch the clip](s31/0646_final.mp4)
+
+**06:47  s35.** s35: final version 2
+
+[watch the clip](s35/0647_final.mp4)
+
+**06:48  s27.** s27: final version 7
+
+[watch the clip](s27/0648_final.mp4)
+
+**06:51  s34.** s34: final version 4
+
+[watch the clip](s34/0651_final.mp4)
+
+**06:53  s18.** s18: final version 21
+
+[watch the clip](s18/0653_final.mp4)
+
+**06:54  s19.** s19: final version 20
+
+[watch the clip](s19/0654_final.mp4)
+
+**06:56  s28.** s28: final version 7
+
+[watch the clip](s28/0656_final.mp4)
+
+**06:57  s32.** s32: final version 6
+
+[watch the clip](s32/0657_final.mp4)
+
+## 2026-12-27 07:00
+
+**07:03  s27.** s27: final version 8
+
+[watch the clip](s27/0703_final.mp4)
+
+**07:06  s31.** s31: preview version 6
+
+[watch the clip](s31/0706_preview.mp4)
+
+**07:07  s30.** s30: preview version 7
+
+[watch the clip](s30/0707_preview.mp4)
+
+**07:09  s28.** s28: final version 8
+
+[watch the clip](s28/0709_final.mp4)
+
+**07:10  s32.** s32: final version 7
+
+[watch the clip](s32/0710_final.mp4)
+
+**07:11  s29.** s29: final version 8
+
+[watch the clip](s29/0711_final.mp4)
+
+**07:18  s35.** s35: final version 3
+
+[watch the clip](s35/0718_final.mp4)
+
+**07:22  s15.** s15: final version 19
+
+[watch the clip](s15/0722_final.mp4)
+
+**07:25  s31.** s31: final version 7
+
+[watch the clip](s31/0725_final.mp4)
+
+**07:29  s30.** s30: final version 8
+
+[watch the clip](s30/0729_final.mp4)
+
+**07:31  s18.** s18: final version 22
+
+[watch the clip](s18/0731_final.mp4)
+
+**07:32  s28.** s28: preview version 9
+
+[watch the clip](s28/0732_preview.mp4)
+
+**07:32  s27.** s27: preview version 9
+
+[watch the clip](s27/0732_preview.mp4)
+
+**07:32  s35.** s35: final version 4
+
+[watch the clip](s35/0732_final.mp4)
+
+**07:35  s31.** s31: final version 8
+
+[watch the clip](s31/0735_final.mp4)
+
+## 2026-12-27 08:00
+
+**08:48  s34.** s34: final version 5
+
+[watch the clip](s34/0848_final.mp4)
+
+**08:49  s28.** s28: final version 10
+
+[watch the clip](s28/0849_final.mp4)
+
+**08:59  s18.** s18: final version 23
+
+[watch the clip](s18/0859_final.mp4)
+
+## 2026-12-27 09:00
+
+**09:00  s27.** s27: final version 10
+
+[watch the clip](s27/0900_final.mp4)
+
+**09:02  s35.** s35: preview version 5
+
+[watch the clip](s35/0902_preview.mp4)
+
+**09:08  s28.** s28: final version 11
+
+[watch the clip](s28/0908_final.mp4)
+
+**09:11  s19.** s19: final version 21
+
+[watch the clip](s19/0911_final.mp4)
+
+**09:12  s31.** s31: final version 9
+
+[watch the clip](s31/0912_final.mp4)
+
+**09:17  s35.** s35: final version 6
+
+[watch the clip](s35/0917_final.mp4)
+
+**09:30  s31.** s31: final version 10
+
+[watch the clip](s31/0930_final.mp4)
+
+**09:34  s19.** s19: final version 22
+
+[watch the clip](s19/0934_final.mp4)
+
+**09:35  s31.** s31: final version 11
+
+[watch the clip](s31/0935_final.mp4)
+
+**09:36  s39.** s39: final version 1
+
+[watch the clip](s39/0936_final.mp4)

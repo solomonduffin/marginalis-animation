@@ -1,36 +1,48 @@
-# s32 The brake (version 3, new, 18.0 s)
+# s32 The brake (version 3, 18.0 s)
 
 ## What happens
 | time | what |
 |---|---|
-| 0 to 1.625 | everything has stopped in the last pose of s31 (the whole page, wrapped in devils); only the flames of the hole go on, and five small ones: a gold star falls on the dark table at the right (0.125 to 0.75), the broom devil comes in, looks at it, sweeps left, right, and pushes it under the page (0.75 to 1.625); a goose walks along the lower edge to the left; at the left an egg rolls in, cracks, a chick looks out (0.05 to 1.225); a card falls and lies (1.25). The camera drifts in very slowly |
-| 1.625 | cut, near: he among three rows of devils, all grin (one, the wrong one, does not) |
-| 2.0 | all faces change to fear in one pose and look past him; a small jerk, then nothing moves. 2.25 he looks up too |
-| 2.625 to 3.875 | the chain folds itself up: clap 2.875 (sixty to twenty-four), clap 3.375 (eight), clap 3.875 (one). He comes down on his feet, hands from his head, legs apart. The porter carries his door off, the crowd flows outward past the edges |
-| 3.875 to 5.0 | he stands alone on the tower. The last devil, the one with the wrong smile, sees it too (4.125), steals across and hides behind his gown (4.375 to 4.625). He does not notice; 4.375 he turns and stands with his back to us before the white |
-| 4.875 to 5.25 | dissolve: the same back, now small, far away, on the tower between three hills of sitting creatures |
-| 5.25 to 10 | wide, smooth, slow. Gold behind the land, he black before it. The thousands sit down row after row, their candle flames stand still. 5.9 a blue wheel with gold rays rises, in it the many-headed one, dark at first; from 6.6 he has colour, 7.3 he stands whole; 7.7 to 9.2 all arms open, three rings deep, the last ring runs out of the picture. The hole hangs at the upper right. The green cloth sinks and lies flat at the lower left (7.0 to 9.0; hard to see) |
-| 10 to 13.5 | near him, `wonder`, the Compass held to his chest; 10.625 his hands sink. 11.5 the red gown slips from one shoulder, 11.75 from the other, hangs on his elbows, 12.25 goes down; the motley is under it. The grey child on the battlement looks at him; when the gown has gone past it is no longer there (12.375) |
-| 13.5 to 18 | the floor breaks (13.9 to 14.7), he tips and falls into the starry breast, the giant hands stay behind; from 14.75 a red thread runs from his sleeve to the hole and grows longer; speck 17.0; a star flashes where he was 17.35 to 17.65, the thread breaks and runs back into the hole; blue, stars, the hole |
+| 0 to 1.375 | everything has stopped in the last pose of s31. The flames of the hole burn down to a stop (0 to 0.6), all but him and the hole goes dark by 0.45. ONE thing still moves: a large gold star falls from the top, close past him, to the lower right (in the picture from 0.2, down at 0.75), lies there and glows before the one with the broom (430 high, comes in from the right 0.0 to 0.4); he looks at it, looks left (0.875), sweeps it under the edge of the page (1.0 to 1.375) |
+| 1.375 | cut, near: he stands on their heads, arms up, the open Compass in his fist; three rows look up at him and grin (one, front row at the left, has the smile that hangs down) |
+| 2.125 | all at once: fear, every pair of eyes goes up; golden rays come down from above, BEHIND the rows and him. 2.375 he looks up too. From 2.5 the rows tremble |
+| 2.875 to 3.625 | the page again: page and runners are dark, all paper devils bright green before them, the rays behind them. From 3.25 border and frame fold like a fan and rush down both sides: **clap 3.625**, snippets, the page is bare. He looks down, his arms drop, the heads under him jerk |
+| 3.875 to 4.25 | the great garland before the tower folds to the middle: **clap 4.25**; the shut fan stands for two poses, tips over, is gone (4.75). He looks down at the other side |
+| 4.375 to 4.75 | the five who carry him fold together under his feet, he sways: **clap 4.75**, one is left. He drops, 4.875 lands on spread legs, looks up into the light (from 5.125) |
+| 4.75 to 5.75 | the last devil, the smile hangs down; 5.0 he sees it too, 5.125 fists at his cheeks, 5.25 runs, 5.5 is behind the gown and trembles. Small, at the edges: the goose walks through it all (from 3.75, lower right), an egg cracks on the ledge of the picture and a horned chick looks out (4.25 to 5.25, left), the queue turns round, the door is put down |
+| 5.75 to 6.375 | **no dissolve: we are pulled back from him.** The page with him and the hole shrinks to the small tower in the great land, his feet stay on his feet |
+| 6.0 to 10.0 | wide, smooth. He stands black before the hole; the hole leaves him and floats up to the right (6.0 to 7.45). The thousands sit down row after row. From 6.5 a blue wheel with gold rays rises, in it the many-headed one, dark at first; about 8.0 he stands whole; 8.05 to 9.6 all arms open, three rings deep, two of three far hands hold something. The grey child stands beside him |
+| 10.0 to 11.5 | near him. He comes up from behind his Compass, afraid (sad brows, trembling mouth). 10.375 his hands sink. 10.75 the gown slips from one shoulder, waits, and from 11.25 all of it falls by itself, sleeves and all, over his hands (gone 11.75); 11.0 he looks down at it, mouth open. The grey child looks at him over the wall; as the gown goes down, so does the child (11.375 to 12.0) |
+| 11.75 to 13.5 | he looks up again: `wonder`, quiet closed mouth, brows up; 11.875 to 12.25 one open hand goes up to the great one, a loose red end hangs out of the cuff. **12.375 to 12.9 ALL faces shut their eyes, row after row from the top down**, and stay shut until the cut |
+| 13.5 to 18 | on the tower. From 13.5 the red thread runs out of his sleeve up to the hole (there at 14.25). 13.875 to 14.125 a crack runs from the back edge past his feet through the wall; he looks down, `shock`; 14.25 the piece sags; 14.5 it breaks, 14.75 the right third of the tower goes down and he with it; speck about 17; 16.75 a point of light, 17.4 a star, 17.9 one among the others; 17.45 the thread breaks and runs back into the hole; blue, stars, the hole |
 
-**First frame** = `LP.last` of scenes/s31/lastpage.py, loaded live, the clock of the flames AND the clock of the stage (S.T, from which the flames take their colours) set to the end of s31 (its DUR is read from its scene.py; `early` in scene.py). Without S.T the flames change colour at the cut. None of the five small ones is in the picture at 0.0. Compared with the last frame of the final of s31 (27 December 05:24). If s31 changes its last page, render s32 again. **Last frame** = out/handover/s12_last.png (mean difference 1.2 of 255, no shift in brightness).
+**First frame** = `LP.last` of scenes/s31/lastpage.py, loaded live, the clock of the flames AND the clock of the stage (S.T) set to the end of s31 (its DUR is read from its scene.py). None of the small ones is in the picture at 0.0. If s31 changes its last page, render s32 again. **Last frame** = out/handover/s12_last.png.
 
 ## Sound events
-0.0 everything breaks off (a hum of the hole stays). 0.125 to 0.75 a star falls, thin; **0.75** it lands, ting. 0.875, 1.125 broom; 1.375 to 1.625 sweeps it under. Goose feet 0 to 1.6. Egg 0.4, 0.8 cracks, chick 1.0. 1.25 card lands. **2.0 sixty gasp at once.** **2.875, 3.375, 3.875 clap, clap, clap** (each smaller; on the third he lands on his feet). 4.375 to 4.625 paper feet; 4.375 his gown turns. 5.0 the crowd outside dies away. 5.25 to 7 a rustle, thousands sit down; 5.9 the great one begins to rise, low, no blow; 7.3 he stands; 7.7 to 9.2 the arms open like a fan. 10.625 the Compass sinks. 11.5, 11.75 cloth slips; 12.25 it falls, 12.5 lies. 13.9 crack in the stone, 14.25 crack, 14.6 the floor breaks; 15 to 17 fall, wind; **17.35** the star; 17.45 the thread snaps, a small high tone; then silence.
+0.0 everything breaks off; the hum of the hole sinks away until 0.6. 0.2 to 0.75 the star falls, thin; **0.75** it lands, ting. 1.0 to 1.375 the broom pushes it under. Near silence. **2.125 sixty gasp at once**, a low warm tone begins and grows until 8. 2.5 to 2.875 paper trembles. **3.25 to 3.625, 3.875 to 4.25, 4.375 to 4.75: a fan runs shut and CLAP, three times**, each smaller. 3.75 to 5.75 goose feet, soft. 4.25 egg cracks, 4.9 chick. 4.5 the shut fan falls over. **4.875** he lands on his feet. 5.0 a small gasp; 5.25 to 5.5 paper feet; 5.5 to 6 paper trembles. **5.75 to 6.375 a great pull backwards (one long breath in), the page falls silent behind us.** 6.0 to 7.45 the hole floats up, its hum goes with it, thinner. 6 to 7.75 a rustle, thousands sit down; 6.5 the great one begins to rise, low, no blow; 8.0 he stands; 8.05 to 9.6 the arms open like a fan. 10.375 the Compass sinks. 10.75 cloth slips; 11.25 to 11.75 it falls, 11.85 lies. **12.375, 12.5, 12.625, 12.75 four soft low tones: row after row the eyes shut.** 13.5 to 14.25 the thread runs out, a thin silk sound. 13.875, 14.0, 14.125 the stone cracks; 14.25 it sags, grinding; **14.5** it breaks, 14.75 it falls; 14.75 to 17 fall, wind; 16.75 to 17.4 the star rises, one tone; **17.45** the thread snaps, a small high tone; then silence.
 
 ## How it is built
-`scene.py` only divides the time. `stop.py`: `small7a`, `still`, `faces` (near, own rows of devils before a tear), `folds` (LP.scene with fewer devils each clap), `flee` (the crowd goes on outward). `deep.py`: `rise` (the Form of s12 with its clock through `rot(t)`, a third ring of hands `crown_of_hands`, `land` with three hills, `tower`), `awe` (near; `gown` is one sheet of cloth moved by the table GL, `sleeves` come off the arms one after the other), `fall_` (the fall of s12 through `old(t)`, `heap`, `thread`). `bake.py` makes assets/cut/s32/parapet.png.
+`scene.py` divides the time; `MIX` is the pull back: old and new picture lie on each other, his feet on his feet (F0_, F1_ = their places, GR = how much smaller he is in the wide one).
+`stop.py`: `still` (`small7a` = star and broom), `faces`, `folds` (background from `LP.scene`; the chains are drawn here: `SHUT` the fold pose by pose, `ph(p,c)` how far the chain of clap c is). In `folds` the dark (`hush`), the calmer flames beside him (`quiet`) and the rays (`gold`, painted rays of sun1.png, only some of them, fading outwards) are laid down in `behind=`, that is under the chains, the tower and him. `king` holds the Compass through all of 7b. Two faces are added to the paper devil in the memory of this scene only: `awe`, `leer`.
+`deep.py`: `rise`, `awe`, `edge`, `fall_`: the Form and the fall of scenes/s12, loaded and partly replaced: `heads` (breath, eyes shut), `part`/`arm_at` (the layer deco.png over the stars, gone by 15.5), `halo`, `crown_of_hands`, `far_arm` (the far arms), `gown` + `sleeves` (GL = how far it has slid; the shoulders are drawn once more over the sleeves), `broken`/`PIECE`/`CRACK_`, `thread`, `spark`.
+Pictures, in this order: `bake.py` parapet.png; `bake_form.py` the weapons (aged pewter, dark line, one engraved line), the smooth breast, the two faces of the paper devil (its lid_*.png are no longer used); `bake_deco.py` hair2d/hair3d.png (flowing hair in lighter blue and gold along the painter's own strokes: directions measured in the scan) and deco.png (the small faces, the moon, the bow drawn whole); `bake_lids.py` half_* and shut_* for all heads. All in assets/cut/s32/form/; assets/cut/s12 is untouched.
 
 ## Tried and thrown out
-- The change of faces in the wide view: nobody sees it. Now it has a shot of its own.
-- Fewer devils in the garland that winds round him (`wrap`, from 6 down): they become a stack of giants before his face. In `folds` the garland goes by the same share as the others and he has the pose HEAD.
-- Star, broom and goose on the page: lost in the crowd. They play on the empty table now.
-- A pure white-yellow glow behind the land: he was red and pale before it. A weaker orange one makes him black.
-- A gown that slides as a whole with its sleeves on the arms: looked like a dress being pulled down. One shoulder, then the other.
+- A dissolve into the wide view: two of him and two holes; nobody understood that it is the same place.
+- Goose, egg, star and broom all in the first second: only the star is left there, the others moved into the claps.
+- Rays in front of the paper devils: mud.
+- The change of faces in the wide view: nobody sees it.
+- Fewer devils from pose to pose (`open=`) for the claps: they are simply missing. Now the paper folds.
+- He turns his back to us in 7b: looked as if his face had been taken away.
+- A small piece of floor that breaks: seen too late.
+- The gown taken off sleeve by sleeve: it jumps. Upper sleeves behind the gown: the lower ones float like bottles.
+- `smile` for the wonder: he grins at a holy being. The crowned red face on the breast: right behind his head in the wide view.
+- The green cloth that sinks in the wide view (K10), the falling card (K4).
 
 ## Weak
-- 0 to 1.6 s: the five small ones are small, at the edges, all at once; most people will see one of them.
-- 4.4 to 5.0 s: the light before him is still more white than gold, so "something is coming" is said by the faces more than by the light.
-- 5.3 to 9.9 s: the crowd on the hills is dark; one reads flames and backs, creatures only in the first row. The green cloth is hardly seen.
-- The many-headed one is the figure of s12 (version 2), only with new light, sky, a third ring of hands and a slower rise. He does not breathe in the held part (9.2 to 13.5).
-- 15.4 to 15.9 s his shoes cross the giant fingers without touching them (as in s12).
+- 5.85 to 5.95 s: for two or three frames the upper edge of the old picture lies across the larger hole.
+- 7.7 to 10 s: the lower third is dark; single creatures only in the first row.
+- 11.0 to 11.4 s: the shoulders of the falling gown end in a straight seam over the sleeves.
+- 16.3 to 17.1 s: the strands of the breast, much enlarged, are broad blue and gold streaks beside the small falling man; they are gone only at about 17.4.
+- 15.3 s: his shoes come near the giant fingers, which do not react.
+- The wide figure is still the one of s12 (version 2); his gown lies behind it as a flat heap.

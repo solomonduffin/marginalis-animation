@@ -8,16 +8,19 @@ class Hand:
     def __init__(s):
         z=np.load(F); s.V=z['V'].astype(np.float64); s.T=z['T']; s.W=z['W'].astype(np.float64); s.B=HD.bones('suns'); s.N=z['N']
         E=np.sort(np.concatenate([s.T[:,[0,1]],s.T[:,[1,2]],s.T[:,[2,0]]]),1); key=E[:,0].astype(np.int64)*len(s.V)+E[:,1]; u,inv=np.unique(key,return_inverse=True); s.eu=np.stack([u//len(s.V),u%len(s.V)],1); s.te=inv.reshape(3,-1).T
-    def local(s,t):
+    def local(s,t,pin=True):
         """bent, in the hand's own measure"""
-        V=s.V; out=V*s.W[:,:1]; cu=K.curl(t)
+        V=s.V; out=V*s.W[:,:1]; cu=K.curl(t,pin); sd=K.side(t,pin)
         for i,(n,J,r,Rs) in enumerate(s.B):
-            a,b=cu[i]; ax=Rs[0][:,0]; M1=rot(ax,np.radians(a)); M1=rot((0,1,0),np.radians(K.thumb(t)))@M1 if n=='thumb' else M1; ax2=M1@Rs[1][:,0]; M2=rot(ax2,np.radians(b)); p1=J[0]; j1=p1+M1@(J[1]-p1); M3=rot(ax2,np.radians(b*.55)); 
+            a,b=cu[i]; ax=Rs[0][:,0]; M1=rot(ax,np.radians(a)); M1=rot((0,1,0),np.radians(sd[i]))@M1; ax2=M1@Rs[1][:,0]; M2=rot(ax2,np.radians(b)); p1=J[0]; j1=p1+M1@(J[1]-p1); M3=rot(ax2,np.radians(b*.55)); 
             Q1=(V-p1)@M1.T+p1; Q2=(Q1-j1)@M2.T+j1; j2=(p1+M1@(J[2]-p1)-j1)@M2.T+j1; Q3=(Q2-j2)@M3.T+j2
             out+=s.W[:,1+3*i:2+3*i]*Q1+s.W[:,2+3*i:3+3*i]*Q2+s.W[:,3+3*i:4+3*i]*Q3
         return out
-    def world(s,t):
-        P=s.local(t); lv=K.level(t); a,b=K.sway(t); c=np.array([0,0,.2]); P=(P-c)@(HD.roty(np.radians(a))@HD.rotx(np.radians(b))).T+c
+    def rings(s,t):
+        """the holes in the sheet as the fingers would stand without the pinch: [(x,y,half width,half height)], thumb first"""
+        L=[c for c in s.section(s.world(t,False),0.) if len(c)>12]; R=[((c[:,0].min()+c[:,0].max())/2,(c[:,1].min()+c[:,1].max())/2,(c[:,0].max()-c[:,0].min())/2,(c[:,1].max()-c[:,1].min())/2) for c in L]; return sorted(r for r in R if r[2]>.05)
+    def world(s,t,pin=True):
+        P=s.local(t,pin); lv=K.level(t); a,b=K.sway(t); c=np.array([0,0,.2]); P=(P-c)@(HD.roty(np.radians(a))@HD.rotx(np.radians(b))).T+c
         return P*K.MIR*K.SC@R.T+K.OFF-np.array([0,0,lv*K.SC])
     def section(s,P,z):
         """closed lines of the mesh with the plane z: list of (n,2)"""

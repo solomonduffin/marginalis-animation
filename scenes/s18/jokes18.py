@@ -11,9 +11,9 @@ import layout as LY
 TAU=2*math.pi; Q_='assets/cut/gags/queue/q%02d.png'
 def deepfx(k): return dict(tint=tuple(lerp(1.,v,k) for v in(.62,.44,1.05)),bright=1.-.25*k)
 # ================================================================ the queue
-WHOQ=((5,1.),(1,1.),(16,1.),(7,1.),(3,1.),(9,1.),(2,1.)); HQ=112.; FLOOR=524.; X0=488.; GAPQ=60.
-COME=HELL+.125; SET=BOW1; OFFQ=HELLG-.625; SPEED=300.; HALT=4.25; LOOKQ=4.75; INQ=5.          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
-WAY=np.array([(X0+7*GAPQ+900,FLOOR),(X0,FLOOR),(432,474),(392,392),(352,332),(292,300),(226,268),(150,222),(84,170)],float); WS=np.r_[0,np.cumsum(np.hypot(*np.diff(WAY,axis=0).T))]; LIP=WS[4]; S0=WS[1]
+WHOQ=((5,1.),(1,1.),(16,1.),(7,1.),(3,1.),(9,1.),(2,1.)); HQ=158.; FLOOR=530.; X0=500.; GAPQ=80.
+COME=HELL+.125; SET=BOW1; OFFQ=QGO; SPEED=620.; HALT=QHALT; LOOKQ=QLOOK; INQ=QIN          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
+WAY=np.array([(X0+7*GAPQ+900,FLOOR),(X0,FLOOR),(428,452),(352,360),(330,338),(286,304),(226,268),(150,222),(84,170)],float); WS=np.r_[0,np.cumsum(np.hypot(*np.diff(WAY,axis=0).T))]; LIP=WS[4]; S0=WS[1]
 def onway(s): return float(np.interp(s,WS,WAY[:,0])),float(np.interp(s,WS,WAY[:,1]))
 def queue(S,t,p,ins):
     """ins: behind the torn edge, already in the light"""
@@ -21,24 +21,27 @@ def queue(S,t,p,ins):
     back=460.*(1-smooth(clamp((p-COME)/(SET-COME)))); walk=p<SET or p>=OFFQ; adv=max(0.,p-OFFQ)*SPEED; import json
     Q=S.__dict__.setdefault('_q18',json.load(open('assets/cut/gags/queue/queue.json')))
     if not ins and p<HALT:          # the rope
-        o=clamp((p-COME)/.375); G.rope(S,(X0-34+back,FLOOR+12),(X0+3.1*GAPQ+back,FLOOR+12),52,p,opacity=o); G.rope(S,(X0+3.1*GAPQ+back,FLOOR+12),(X0+6.6*GAPQ+back,FLOOR+12),52,p,posts=(False,True),opacity=o)
+        o=clamp((p-COME)/.375); G.rope(S,(X0-34+back,FLOOR+12),(X0+3.1*GAPQ+back,FLOOR+12),72,p,opacity=o); G.rope(S,(X0+3.1*GAPQ+back,FLOOR+12),(X0+6.6*GAPQ+back,FLOOR+12),72,p,posts=(False,True),opacity=o)
     for i in range(len(WHOQ)-1,-1,-1):
         k,z=WHOQ[i]; s=S0-i*GAPQ-back+adv; d=(s-LIP)/(WS[-1]-LIP)
         if d>=1. or (d>=0)!=ins: continue
-        x,y=onway(s); u=clamp(d); sz=1-.80*u; a=math.sin(p*1.5*TAU+i*1.9) if walk else 0.; hop=abs(a)*6. if walk else (4. if rnd('q18',i,int(p*1.5))<.12 else 0.); fx=dict(shadow=.38,shadow_off=(3,5),shadow_blur=6,edge=.85)
+        x,y=onway(s); u=clamp(d); sz=1-.80*u; a=math.sin(p*1.5*TAU+i*1.9) if walk else 0.; hop=abs(a)*6. if walk else (4. if rnd('q18',i,int(p*1.5))<.12 else 0.); fx=dict(shadow=.38,shadow_off=(3,5),shadow_blur=6,edge=.85,**({} if ins else dict(bright=1.42)))
         if not ins and y>500: S.points([(x,y)],[(46,9)],(.20,.11,.06,.40))
         S.sprite(Q_%k,x,y-hop,h=HQ*Q[k][0]*z*sz,rot=4*a if walk else 1.6*math.sin(p*1.1+i*2.3),anchor=(Q[k][1],.985),flip=True,**{**fx,**(deepfx(u) if ins else {})})
     # the official
     s=S0-len(WHOQ)*GAPQ-back+adv; so=min(s,S0+4.); 
     if p<INQ:
         if ins: return
-        x,y=onway(so); st='walk' if (walk and p<HALT) else 'stop' if p<OFFQ else 'roll' if p<LOOKQ else 'look'; S.points([(x,y)],[(52,10)],(.20,.11,.06,.40)); G.official(S,x,y,HQ*1.22,p,st,u=clamp((p-HALT)/(LOOKQ-HALT)) if st=='roll' else None,flip=st!='look')
+        x,y=onway(so); st='walk' if (walk and p<HALT) else 'stop' if p<OFFQ else 'roll' if p<LOOKQ else 'look'; S.points([(x,y)],[(52,10)],(.20,.11,.06,.40)); G.official(S,x,y,HQ*1.22,p,st,u=clamp((p-HALT)/(LOOKQ-HALT)) if st=='roll' else None,flip=st!='look',bright=1.4)
         if st=='look': coil(S,x,y,HQ*1.22)
-    elif ins: x,y=onway(lerp(S0+90.,WS[-1],clamp((p-INQ)/.25))); G.official(S,x,y,HQ*1.22*(1-1.6*max(0.,p-INQ)),p,'walk',flip=True,**deepfx(clamp((p-INQ)/.25)))
+    else:          # he runs after them
+        s=lerp(S0+4.,WS[-1],clamp((p-INQ+.0625)/.5)); d=(s-LIP)/(WS[-1]-LIP)
+        if d>=1. or (d>=0)!=ins: return
+        x,y=onway(s); G.official(S,x,y,HQ*1.22*(1-.75*clamp(d)),p,'walk',flip=True,**(deepfx(clamp(d)) if ins else dict(bright=1.4)))
 def coil(S,x,y,h):
     a=np.linspace(0,TAU*4,70); r=h*(.05+.006*a/TAU); thread(S,[(float(x+q*.62*math.cos(v)-h*.10),float(y-h*.46+q*math.sin(v))) for v,q in zip(a,r)],width=3.,shadow=.2,fray=False,tint=(.75,.60,.45))
 # ================================================================ the one that was cut wrong
-OUTW=19.0          # when the child has smiled: horns, then a flat face behind its back; it steps out and stays with the child
+OUTW=SMILE+.5          # when the child has smiled: horns, then a flat face behind its back; it steps out and stays with the child
 def dev(S,x,y,h,t,face='wrong',act='stand',flip=False,rot=0.,sh=.38,fold=8.,**k): PD.devil(S,x,y,h,t,act=act,face=face,fold=fold,flip=flip,rot=rot,shadow=sh,shadow_off=(4,7),**k)
 def wrong(S,t,p,h=0.):
     """in the opening. Called just before the child is painted"""
@@ -47,9 +50,9 @@ def wrong(S,t,p,h=0.):
     elif THREAD<=p<SEW: dev(S,-216.,514.,206.,p)
 def wrongsew(S,p,heave):
     """beside the child while they sew; when all lean back he does too, half a step late"""
-    h=heave(p-.25); x=-352-7*h; S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.,172.,p,rot=-6*h)
+    h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.,172.,p,rot=-6*h)
 def wrongfoot(S,p): x=-640.; y=float(LY.by(x))+6; S.points([(x,y)],[(66,11)],(.12,.07,.04,.40)); dev(S,x,y,126.,p,rot=1.2*math.sin(p*1.3))
-TURNED=52.75-DUR          # somebody has turned its smile round
+TURNED=CUT0+.875-DUR          # somebody has turned its smile round
 def wronghome(S,u):
     """on the last page: hand in hand with the red child. u = seconds from the end of this scene (0 = the cut to scene 19)"""
     x=-676.; y=float(LY.by(x))+8; dev(S,x,y,118.,u+60.,face='wrong' if u<TURNED else 'glee',rot=1.2*math.sin(u*TAU/4))
@@ -62,8 +65,8 @@ def far(S,p,vt):
 def stage(S,p,vt):
     """after the brook, the people and the sheep"""
     if p>=CUE[2]-.375:          # goose, three goslings, a very small devil who keeps his place
-        v0=.27+.05*step(min(p,99.)-CUE[2]+.375); v0=min(v0,.47)          # out of the river, down as far as where the sheep drink on the last page
-        for dv,h,k in((.435,34,3),(.335,25,2),(.235,28,1),(.135,31,0),(0.,66,-1)):
+        v0=.18+.05*step(min(p,99.)-CUE[2]+.375); v0=min(v0,.375)          # out of the river, down as far as where the sheep drink on the last page
+        for dv,h,k in((.35,34,3),(.285,25,2),(.20,28,1),(.115,31,0),(0.,66,-1)):
             v=v0-dv
             if v<.015: continue
             x,y=brookat(v); f=.55+.55*v; w=vt+dv*7

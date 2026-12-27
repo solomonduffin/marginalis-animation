@@ -2,7 +2,7 @@
 import sys; sys.path[:0]=['scenes/s30','scenes/s30/flight']
 from kit import *
 import flight, horn
-DUR=20.0; CUT=13.5
+DUR=19.75; CUT=13.5
 def setup(S): flight.setup(S); horn.setup(S)
 def draw(S,t):
     if t<CUT: flight.draw(S,t)

@@ -1,7 +1,8 @@
 """one hand with real proportions, any pose. Local: wrist at the origin, fingers up (+z), palm towards us (-y), thumb at -x (his LEFT hand seen from the palm... mirror x for the other). Unit: palm width about 1, length wrist to middle tip about 2.35."""
 import numpy as np; from geo import *
 # root x,y,z ; lengths ; radius ; natural fan (deg)
-FN=dict(index=((-.36,.0,1.02),(.50,.33,.27),.128,-5.6),middle=((-.115,-.02,1.09),(.56,.37,.28),.134,-1.5),ring=((.125,-.005,1.05),(.52,.34,.27),.126,4),small=((.345,.03,.93),(.40,.25,.23),.108,11))
+FN=dict(index=((-.36,.0,1.02),(.48,.32,.26),.126,-5.6),middle=((-.115,-.02,1.09),(.56,.37,.28),.132,-1.5),ring=((.125,-.005,1.05),(.52,.35,.27),.124,4),small=((.345,.03,.95),(.46,.31,.25),.110,11))
+TAPER=(1.10,1.0,.86,.74)        # thickness of a finger at its root, middle joint, last joint, tip
 def rotx(a): c,s=np.cos(a),np.sin(a); return np.array([[1,0,0],[0,c,-s],[0,s,c]])
 def roty(a): c,s=np.cos(a),np.sin(a); return np.array([[c,0,s],[0,1,0],[-s,0,c]])
 def rotz(a): c,s=np.cos(a),np.sin(a); return np.array([[c,-s,0],[s,c,0],[0,0,1]])
@@ -16,26 +17,30 @@ def bones(pose,only=None):
     for (n,(o,L,r,fan)),cu in zip(FN.items(),q['curl']):
         R=roty(np.radians(fan*q['fan'])); p=np.array(o,float); J=[p]; Rs=[]
         for l,a in zip(L,cu): R=R@rotx(np.radians(a)); Rs.append(R); p=p+R@np.array([0,0,l]); J.append(p)
-        out.append((n,np.array(J),(r*1.10,r*1.0,r*.92,r*.80),Rs))
+        out.append((n,np.array(J),tuple(r*q for q in TAPER),Rs))
     sp_,b1,b2=q['thumb']; R=roty(np.radians(-sp_))@rotz(np.radians(-58))@rotx(np.radians(16)); p=np.array([-.24,-.08,.24+q.get('tup',0)]); J=[p]; Rs=[]; tl=q.get('tlen',1.)
     for l,a in zip((.50*tl,.42*tl,.33*tl),(0,b1,b2)): R=R@rotx(np.radians(a)); Rs.append(R); p=p+R@np.array([0,0,l]); J.append(p)
-    out.append(('thumb',np.array(J),(.20,.158,.148,.125),Rs)); return out
+    out.append(('thumb',np.array(J),(.20,.160,.146,.118),Rs)); return out
 def sdf(P,pose,wrist=.9,detail=1.):
     x,y,z=P; d=None; B=bones(pose)
     for a,b,r1,r2 in(((-.24,.02,.30),(-.35,.03,.98),.17,.150),((-.08,.03,.25),(-.115,.02,1.05),.185,.158),((.09,.03,.25),(.12,.03,1.0),.18,.150),((.22,.03,.28),(.33,.05,.90),.165,.128)): c=cap(P,a,b,r1,r2); d=c if d is None else smin(d,c,.12)
     d=smin(d,cap(P,(.02,.04,.30),(.02,.06,-wrist),.215,.215),.16); d=smin(d,cap(P,(-.10,.05,.10),(-.10,.07,-wrist),.17,.18),.12); d=smin(d,cap(P,(.12,.05,.10),(.12,.07,-wrist),.17,.18),.12)
+    d=smin(d,sph(P,(.17,.16,-.16),.115),.10)                                                                      # the knob of the wrist
+    d=smin(d,cap(P,(0,.06,-1.1),(0,.08,-3.4),.27,.36),.25)                                                      # the forearm swells
     d=smin(d,ell(P,(-.25,-.12,.48),(.19,.15,.33)),.12); d=smin(d,ell(P,(.25,-.09,.45),(.14,.12,.36)),.12)       # the two pads of the palm
     for i,X in enumerate((-.24,0,.23)): d=smin(d,ell(P,(X,-.10,.93),(.14,.085,.11)),.07)                        # pads under the fingers
     d=d+.05*np.exp(-(((x+.01)/.17)**2+((z-.66)/.26)**2))*(y<0)                                                   # the hollow
     if detail:                                                                                                     # tendons and veins on the back
-        for (n,(o,L,r,f)) in FN.items(): t=np.clip((z-.25)/(o[2]-.25),0,1); xx=.02+(o[0]-.02)*t; d=d-.022*detail*np.exp(-((x-xx)/.045)**2)*sm(.02,.12,y)*sm(.25,.6,z)*sm(1.15,1.0,z)
+        for (n,(o,L,r,f)) in FN.items(): t=np.clip((z-.25)/(o[2]-.25),0,1); xx=.02+(o[0]-.02)*t; d=d-.030*detail*np.exp(-((x-xx)/.036)**2)*sm(.02,.12,y)*sm(.25,.6,z)*sm(1.15,1.0,z)
     for n,J,r,Rs in B:
         g=None
-        for k in range(3):
-            a,b=J[k],J[k+1]; c=cap(P,a,b,r[k]*.97,r[k+1]*(1. if k==2 else .95)); g=c if g is None else smin(g,c,.035)
-            pal=Rs[k]@np.array([0,-1,0]); m=(a+b)/2+pal*r[k]*.42; g=smin(g,sph(P,m,r[k]*.70),.06)                 # soft pad of each limb
-            if k: g=smin(g,sph(P,a-pal*r[k]*.10,r[k]*1.03),.05)                                                    # knuckle
-        if n!='thumb': g=smin(g,sph(P,J[0]+np.array([0,.045,0]),r[0]*1.08),.07)
+        for k in range(3):                                                                                         # bones: each limb is a little slimmer in its middle than at its joints
+            a,b=J[k],J[k+1]; u=b-a; L_=float(np.linalg.norm(u)); u=u/L_; w=[P[i]-a[i] for i in range(3)]; tt=np.clip(sum(w[i]*u[i] for i in range(3))/L_,0,1); dd=np.sqrt(sum((w[i]-u[i]*L_*tt)**2 for i in range(3)))
+            c=dd-((r[k]+(r[k+1]-r[k])*tt)*(1-(.055 if k<2 else .0)*np.sin(np.pi*tt)**1.4)); g=c if g is None else smin(g,c,.022)
+            pal=Rs[k]@np.array([0,-1,0]); m=(a+b)/2+pal*r[k]*.46; g=smin(g,sph(P,m,r[k]*.60),.05)                 # soft pad, on the palm side only
+            if k:                                                                                                   # joint: broad, flat, higher on the back
+                R=(Rs[k-1]+Rs[k])/2; q=[sum((P[i]-(a-pal*r[k]*.10)[i])*R[i,j] for i in range(3)) for j in range(3)]; e=(r[k]*1.02,r[k]*1.01,r[k]*.98); h=np.sqrt(sum((q[j]/e[j])**2 for j in range(3))); g=smin(g,(h-1)*r[k],.035)
+        if n!='thumb': g=smin(g,sph(P,J[0]+np.array([0,.060,0]),r[0]*1.10),.05)
         if detail:
             # folds: a groove across the palm side of every joint, small rings on the back
             for k in(1,2):

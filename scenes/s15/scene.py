@@ -1,4 +1,4 @@
-"""s15 THE FOLDED LAND, version 3 (18 s). The land is made in Blender (world3.py; which picture is what: geo3.py; the paper was solved in sim.py) and finished by ink3.py; the Fool, the villagers and the Marotte are paper puppets put into it here. act3.py says what happens when."""
+"""s15 THE FOLDED LAND, version 3, round 2 (18 s). The land is made in Blender (world3.py; which picture is what: geo3.py; the paper was solved in sim.py) and finished by ink3.py; the Fool, the villagers and the Marotte are paper puppets put into it here. act3.py says what happens when."""
 from kit import *
 from kit.hands import fists
 import numpy as np, os, sys, json, math, skia
@@ -10,7 +10,7 @@ from act3 import *; from kit.tear import crack; from hands15 import fingers; cv2
 D3=os.path.join(R,'out/frames3d')
 SUN=np.array([.811,.507,-.292])       # the way the light travels in world.py
 def setup(S):
-    S.ft=None; S.fool=fingers(S,fists(S,Puppet(S,'assets/cut/fool/motley'))); S.near=near_rig(S); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.folk={n:Puppet(S,'assets/cut/cast/'+n) for n in('vil_green','vil_orange','vil_yellow','vil_redhood','vil_redlady')}; S.home=None
+    S.ft=None; S.gho=None; S.fool=fingers(S,fists(S,Puppet(S,'assets/cut/fool/motley'))); S.near=near_rig(S); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.folk={n:Puppet(S,'assets/cut/cast/'+n) for n in('vil_green','vil_orange','vil_yellow','vil_redhood','vil_redlady')}; S.home=None
     for n in('legA','legB','joint'): S.tex(f'assets/cut/fool/compass/{n}.png')
 def frame(S,n):
     """the finished picture; while one is missing the raw one, then the rough one of fake3.py"""
@@ -23,7 +23,39 @@ def shadow(S,g,a,CF):
     c,r,u,f,F=geo.viewc(CF); w=a['world']; n=a['up']; k=c-w; k[2]=0; k/=np.linalg.norm(k); X=np.linspace(a['x']-a['h']*.75,a['x']+a['h']*.75,25); Y=np.linspace(a['y']-a['h']*1.2,a['y']+a['h']*.03,33); gx,gy=np.meshgrid(X,Y)
     d=f[None,None]+gx[...,None]/F*r-gy[...,None]/F*u; q=((w-c)@k)/(d@k); P=c+d*q[...,None]; h=(P-w)@n; Q=P+SUN*(h/max(-(SUN@n),.12))[...,None]; e=Q-c; z=e@f
     if z.min()<.4: return
-    S.mesh(g['tex'],np.stack([F*(e@r)/z,-F*(e@u)/z],-1),uv=np.stack([(gx+960)/1920,1-(gy+540)/1080],-1),tint=(.02,.03,.05),opacity=a.get('sh',.62))
+    S.mesh(g['tex'],np.stack([F*(e@r)/z,-F*(e@u)/z],-1),uv=np.stack([((gx-S.cam[0])*S.cam[3]+960)/1920,1-((gy-S.cam[1])*S.cam[3]+540)/1080],-1),tint=(.02,.03,.05),opacity=a.get('sh',.62))
+def form(S,g,x,h,k=.5):
+    """instead of S.layer(g): he has a side towards the sun (left) and a side away from it, with a clear step between them, on the body and along every limb"""
+    z=S.cam[3]; X=(x-S.cam[0])*z; d=.022*h*z; S.layer(g)
+    with S.group(keep=True) as a: S.layer_sprite(g,-d,-d*.5,w=1920,screen=True)
+    S.layer(g,mask=a['tex'],invert=True,tint=(1-.78*k,1-.74*k,1-.62*k),opacity=.85)
+    with S.group(keep=True) as b: S.draw2d(lambda c:c.drawPath(half(X,h*z),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(1,1,1,1),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,max(.010*h*z,1.)))),key=None,screen=True)
+    S.layer(g,mask=b['tex'],tint=(1-.62*k,1-.58*k,1-.46*k),opacity=.8)
+def half(X,H):
+    p=skia.Path(); p.addPoly([skia.Point(float(X+a*H),float(b)) for a,b in ((.02,-900),(.05,-200),(.035,0),(.06,200),(.05,900),(1.2,900),(1.2,-900))],True); return p
+def marotte(S,t,CF,w,h=2.7,face='calm',eyes='fwd',rot=0.,flip=True,head=0.,big=1.5):
+    """his friend on her stick; she stands where he is, from the first picture to the folding"""
+    b=geo.pxc(np.asarray(w,float),CF); H=geo.viewc(CF)[4]*h/b[2]; x,y=float(b[0]),float(b[1]); a=dict(x=x,y=y,h=H,world=np.asarray(w,float),up=np.array([0,0,1.]),sh=.5)
+    with S.group(keep=True) as g: S.mar.draw(x,y+.03*H,H,t=t,rot=rot,flip=flip,pose=add(dict(head=(head,0,0,big,big)),dangle(t,.4)),face=face,swap={'eyes':eyes},seed=8,jitter=.4,sat=.95,shadow=.3,shadow_off=(2,3),shadow_blur=4,tint=(.98,.94,.88))
+    if w[2]<.05: shadow(S,g,a,CF)
+    contact(S,x,y+.01*H,H*.045,H*.012,.6); S.layer(g)
+def wash(S,sh,col,opacity=1.,blend='over',mask=None):
+    """one colour through a soft gradient (only the alpha of the gradient counts). Colour and shape apart: a half-transparent colour drawn at once comes out as an added light"""
+    with S.group(keep=True) as m: S.draw2d(lambda c:c.drawPaint(skia.Paint(Shader=sh)),key=None,screen=True)
+    with S.group(keep=True) as f: S.draw2d(lambda c:c.drawPaint(skia.Paint(Color4f=skia.Color4f(*col,1.))),key=('fill',col),screen=True)
+    if mask is None: S.layer(f,mask=m['tex'],opacity=opacity,blend=blend); return
+    with S.group(keep=True) as g: S.layer(f,mask=m['tex'])
+    S.layer(g,mask=mask['tex'],opacity=opacity,blend=blend)
+_al=lambda *A:[skia.Color4f(1,1,1,a).toColor() for a in A]
+def violet(S,x,y,rx,ry,a=1.,mask=None,col=(.58,.27,1.)):
+    """the light of the hole on the ground round it, or (mask: a kept group) on a figure near it"""
+    m=skia.Matrix(); m.setScale(1.,ry/rx,x,y); wash(S,skia.GradientShader.MakeRadial(skia.Point(float(x),float(y)),float(rx),_al(1.,.80,.30,.08,0.),[0.,.3,.6,.82,1.],localMatrix=m),col,a,'screen',mask)
+def flatcomp(S,CF,pos,ang,L,z=.02,sh=1,op=.30,tint=(.98,.95,.88)):
+    """the Compass lying on the ground, seen in the perspective of the ground, with its shadow on it"""
+    cam=list(S.cam); S.camera()
+    with S.group(keep=True) as g: legs(S,np.array([0.,-330]),np.array([-330*op,320.]),np.array([330*op,320.]),dict(tint=tint))
+    S.cam=cam; g['tex'].build_mipmaps(); a,b=np.meshgrid(np.linspace(-260,260,7),np.linspace(-420,420,9)); c,s_=math.cos(ang),math.sin(ang); u,v=a*L/660,-b*L/660; o=lambda dx,dy,zz:geo.pxc(np.stack([pos[0]+dx+u*c-v*s_,pos[1]+dy+u*s_+v*c,np.full(u.shape,float(zz))],-1),CF)[...,:2]; uv=np.stack([(a+960)/1920,1-(b+540)/1080],-1)
+    if sh: S.mesh(g['tex'],o(.09,.055,.0),uv=uv,tint=(.02,.02,.03),opacity=.6); S.mesh(g['tex'],o(0,0,z),uv=uv)
 # ---------------------------------------------------------------- the 3D frames on the new clock
 def pic(S,n): im=Image.open(frame(S,n)).convert('RGB'); im=im if im.size==(1920,1080) else im.resize((1920,1080),Image.BICUBIC); return np.asarray(im)
 def put(S,a):
@@ -36,7 +68,7 @@ def contact(S,x,y,w,h,a=.5): S.draw2d(lambda c:c.drawOval(skia.Rect(x-w,y-h,x+w,
 # ---------------------------------------------------------------- H: his face over the little valley. HOME
 HRX=1.7                                 # the still of N1 is rendered so much larger for this shot
 HX,HY,HH=905.,600.,3750.                # the middle of the close view in the picture of N1
-FOLK=[('vil_yellow',(1040,655),1.9,(1,-.25),2),('vil_green',(742,756),2.2,(-1,.12),1),('vil_orange',(822,660),2.05,(-1.,-.2),4)]      # who, where the feet stand in the picture of N1, height in the world, where he steps back to, seed
+FOLK=[('vil_yellow',(1040,655),1.9,(1,-.25),2),('vil_green',(716,756),2.2,(-1,.12),1),('vil_orange',(782,652),2.05,(-1.,-.2),4)]      # who, where the feet stand in the picture of N1, height in the world, where he steps back to, seed
 def ground(CF,x,y):
     """the place on the flat land under a point of the picture"""
     p,r,u,f,F=geo.viewc(CF); d=f+(x-960)/F*r-(y-540)/F*u; return p+d*(-p[2]/d[2])
@@ -50,6 +82,7 @@ def folk(S,t,CF,mode,k=0,pic=None,V=None):
         h=h*sc
         if mode=='home':
             u=min(max(round((p-GREET)*8)+1,0),3)/3. if t<T1 else 1.; pose={j:v*u for j,v in up.items()}; w=[0,9,-9,9,-9,0][min(max(round((p-GREET-.5)*8)//2+1,0),5)] if u>=1 else 0; pose.update({j:pose[j]+w for j in up if 'arm' in j}); pose.update(head=-4*u,torso=2*u); face='happy' if u>0 else 'calm'; hop=.04*(0<u<1)
+            if pic is not None and n=='vil_orange': continue      # she would stand behind the head of his friend
             if k: u=0.; pose={j:0. for j in up}; face='calm'; hop=0.
         else:
             u=1-min(q*2,1.); pose={j:v*u for j,v in up.items()}; pose.update(torso=-9*q,head=6*q); hop=[0,.05,0,.05,0][int(q*4)] if q<1 else 0.; face='scared' if q>0 else 'happy'
@@ -79,6 +112,10 @@ def shotH(S,t):
     q=(t-TH)/(T1-TH); z=1+.02*q; S.camera(); S.sprite(home(S),0,0,w=1970*z,screen=True); CF=geo.camN(100.); K=HRX*z; folk(S,t,CF,'home',pic=lambda x,y:((((x+960)-HX)*K,((y+540)-HY)*K),K))
     B=[dict(t=TH,pose=dict(torso=-8,head=6,armL=8,foreLo=10,armR=-26,foreR=20,earL=4,earR=-3),face='happy',swap=dict(eyes='left'),mv=3),dict(t=T_LAUGH,pose=dict(torso=-8,head=10,armL=30,foreLo=118,armR=-26,foreR=20,earL=4,earR=-3),face='happy',mv=4,fs=2)]
     b=beats(t,B,seed=3); P=S.near; x,y=P.point(P.solve(0,0,HH,pose=dict(torso=-8),rot=-6,jitter=0),'head',573,900)
+    # she stands beside him, alone against the river and the sky: he looks at her first
+    with S.group(keep=True) as gm:
+        H_=2350.; hd=dict(head=([-7,3][int(t>=T_LAUGH+.125)],0,0,1.15,1.15),crest=6); M=S.mar.solve(0,0,H_,pose=hd,flip=True,rot=4); o=S.mar.point(M,'head',299,560); S.mar.draw(-190-o[0],-30-o[1],H_,t=t,rot=4,flip=True,pose=add(hd,dangle(t,.5)),face='happy' if step(t)<T_LAUGH else 'laugh',swap={'eyes':'right'} if step(t)<T_LAUGH else None,seed=8,jitter=.4,sat=.96,shadow=.42,shadow_off=(-14,18),shadow_blur=18,tint=(1.,.96,.90))
+    form(S,gm,-190,600.,.35)
     P.draw(480-x,-70-y,HH,t=t,pose=b['pose'],rot=-6,jitter=.35,seed=3,face=b['face'],swap=b['swap'],show=('crown','openL'),hide=['crest','tasA','handR','foreR'],shadow=.55,shadow_blur=46,shadow_off=(-30,34),tint=(.97,.93,.87))
     S.post.update(bloom=.12,vig=.36,paper=.13,grain=.02,sat=1.0,contrast=1.03,sharpen=.16,vcol=(.34,.36,.40))
 # ---------------------------------------------------------------- N: the crack
@@ -86,19 +123,21 @@ HX_=np.linspace(-1.22,1.22,9); HY_=np.array([.16,.05,-.08,-.02,.09,.04,-.07,-.12
 def hole(S,CF,t,op=1.,run=1.,wd=.27,seed=4,flip=1):
     """the hole of the film, small, in the ground of the valley: kit/tear.py, short and wide"""
     M=np.array([[geo3.HOLEB[0]+x,geo3.HOLEB[1]+y,0.] for x,y in zip(HX_[::flip],HY_[::flip])]); q=geo.pxc(M,CF); w=wd*np.array([.35,.75,1.,1.1,1.05,.95,1.,.7,.35])*geo.viewc(CF)[4]/q[:,2]; r=float(w.max())*3.4; c=q[4,:2]+[-.35*r,-.32*r]
-    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,3.),amb=(.96,.93,.88),seed=seed,jag=.14,r=r,center=c)
+    crack(S,q[:,:2],t,open=op,run=run,width=np.maximum(w,3.),amb=(.96,.93,.88),seed=seed,jag=.14,r=r,center=c,spill=.25,shadow=1.3,lip=.8); return q[4,:2],float(q[-1,0]-q[0,0])/2
 def shotN1(S,t):
     S.fool.parts['palmL']['scale']=.42
-    p=step(t); CF=geo.camN(100.); a=pic(S,2400); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920);
-    if p>=HOLE: n=int(round((p-HOLE)*8)); hole(S,CF,t,[.30,.66,1.10,1.][min(n,3)],[.55,.85,1.,1.][min(n,3)])
-    folk(S,t,CF,'start')
+    p=step(t); CF=geo.camN(100.); put(S,pic(S,2400)); u=float(geo.ss(t,6.75,7.4)); S.camera(205+8*u,112+26*u,0,1.28+.24*u); S.sprite(S.ft,0,0,w=1920)
+    if p>=HOLE: n=int(round((p-HOLE)*8)); vc=geo.pxc(np.array([*geo3.HOLEB,0.]),CF); vr=[.4,.8,1.15,1.][min(n,3)]; violet(S,(vc[0]-S.cam[0])*S.cam[3],(vc[1]-S.cam[1])*S.cam[3],430*vr,120*vr,.55); hole(S,CF,t,[.30,.66,1.10,1.][min(n,3)],[.55,.85,1.,1.][min(n,3)])
+    folk(S,t,CF,'start'); marotte(S,t,CF,geo3.MARP,face='worry' if p>=T_FOLK else 'happy',eyes='left' if p>=T_FOLK else 'right',flip=p<T_FOLK,head=-8 if p>=T_FOLK else 0)
     w=geo.bil(geo.paperN(0),*geo.MAN); q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo.FH/q[2]; b=beats(t,B1,seed=3); A=dict(x=float(q[0]),y=float(q[1]),h=h,world=w,up=np.array([0,0,1.])); pose=scaled(b['pose'],h)
     if b['i']>0:      # his hand goes to his mouth
         SO=lambda e:S.fool.solve(A['x'],A['y'],h,{**pose,**e},jitter=0,seed=3,t=t); M=SO({}); m=np.array(S.fool.point(M,'head',318,901)); a0=np.array(S.fool.point(M,'foreLo',200,640)); u=[.45,.9,1.][min(int(round((p-T_WORRY)*8)),2)]; pose.update(ik(S.fool,SO,a0*(1-u)+(m+[.004*h,.040*h])*u,'L',-1))
-    with S.group(keep=True) as g: S.fool.draw(A['x'],A['y'],h,t=t,pose=pose,face=b['face'],swap=b['swap'],show=CO,seed=3,jitter=.5,sat=.92,contrast=1.02,shadow=.30,shadow_off=(2,3),shadow_blur=4,tint=(.95,.93,.88))
+    with S.group(keep=True) as g: S.fool.draw(A['x'],A['y'],h,t=t,pose=pose,face=b['face'],swap=b['swap'],show=CO,seed=3,jitter=.5,sat=.92,contrast=1.02,shadow=.30,shadow_off=(2,3),shadow_blur=4,tint=(1.,.98,.92))
     shadow(S,g,A,CF); M=S.fool.solve(A['x'],A['y'],h,pose,jitter=0,seed=3,t=t)
     for n in('shinL','shinR'): w_,h_=S.tex(os.path.join(S.fool.dir,S.fool.parts[n]['img'])).size; X,Y=S.fool.point(M,n,w_*.5,h_*.96); contact(S,X-.01*h,max(Y,A['y']-.02*h)+2,h*.055,h*.010)      # one under each foot, where the foot is
-    S.layer(g); finish(S)
+    form(S,g,A['x'],h)
+    if p>=HOLE: violet(S,(vc[0]-S.cam[0])*S.cam[3]+120,(vc[1]-S.cam[1])*S.cam[3]-60,880,520,.30,mask=g)
+    finish(S)
 def legs(S,ap_,pl,pr,fx):
     """the Compass between his fist and two points on the ground"""
     d='assets/cut/fool/compass/'
@@ -139,7 +178,7 @@ def man(S,t,CF,B,T_of,right=None,V=None,k=6,holes=()):
         if not up: P.draw(x,y,h,hide=[n for n in P.parts if n not in('foreRo','palmR')],shadow=.3,shadow_off=(2,3),shadow_blur=4,**kw)      # the open hand lies on it
     if k==geo.KE or k<=geo.K2 or 31<=k<=46: shadow(S,g,A,CF)
     if not up: contact(S,x-.02*h,y+.012*h,h*.17,h*.02)
-    S.layer(g)
+    form(S,g,x,h)
 def arcline(S,CF,a0,a1,al=1.):
     """the arc on the ground: bone-white, like the line of light of the old valley"""
     P=np.array([geo.pxc(onarc(a),CF) for a in np.linspace(a0,a1,max(int(abs(a1-a0)/4),2))]); F=geo.viewc(CF)[4]
@@ -147,11 +186,18 @@ def arcline(S,CF,a0,a1,al=1.):
         for i,k,co in [(i,1.45,(.10,.08,.07,.6)) for i in range(len(P)-1)]+[(i,1.,(1.,.96,.84,1.)) for i in range(len(P)-1)]:
             w=max(F*.04/P[i,2],2.5); dy=w*.4*(k>1); cv.drawLine(float(P[i,0]),float(P[i,1]+dy),float(P[i+1,0]),float(P[i+1,1]+dy),skia.Paint(AntiAlias=True,StrokeWidth=float(w*k),StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(*co[:3],1.) if k==1. else skia.Color4f(*co[:3],.6)))
     S.draw2d(f,key=None,opacity=al,emit=.25)
+def ghost(S,k):
+    """the page he kneels on was his home: a scraped page keeps the ghost of its picture. It lies where the land has not come back yet"""
+    a=pic(S,2400+k)
+    if S.gho is None:
+        v=pic(S,2440).astype(np.float32); e=pic(S,2400+geo.KE).astype(np.float32); d=np.abs(v-e).max(-1); L=v@np.array([.3,.59,.11],np.float32); B=cv2.GaussianBlur(L,(0,0),5); ln=np.clip((B-L)/np.maximum(B,30)*3.2,0,1); body=np.clip((cv2.GaussianBlur(e@np.array([.3,.59,.11],np.float32),(0,0),3)-cv2.GaussianBlur(L,(0,0),2.2))/110,0,1); wash=np.clip(d/40,0,1); S.gho=((.30*ln+.15*body)*wash,e)
+    g,e=S.gho; g=g*(1. if k==geo.KE else {36:.8,37:.55,38:.25,39:0.,40:0.}.get(k,1.)); here=np.clip((26-cv2.GaussianBlur(np.abs(a.astype(np.float32)-e).max(-1),(0,0),2.))/14,0,1) if k!=geo.KE else 1.; m=(g*here)[...,None]; return (a*(1-m*np.array([.62,.78,.95],np.float32))).clip(0,255).astype(np.uint8)
 def shotP(S,t):
-    """he kneels in the foreground, draws one arc, and the valley stands up out of the ground: he has made it"""
-    p=step(t); k=landP(p); CF=geo.camN(100+geo.K2/24.); a=pic(S,2400+k); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920);
+    """he kneels in the foreground, draws one arc, and the valley stands up out of the ground: he has his home back"""
+    p=step(t); k=landP(p); CF=geo.camN(100+geo.K2/24.); put(S,ghost(S,k) if k!=geo.K2 else pic(S,2400+k)); z=1+.62*(1-float(geo.ss(t,1.25,2.625))); S.camera(960*(1-1/z),*(np.array([60.])*(1-1/z)*2.6),0,z); S.sprite(S.ft,0,0,w=1920)
     if DRAW<=p<RUNS: arcline(S,CF,TH0,sweep(p))
     if k!=geo.KE: folk(S,t,CF,'home',k=k if k!=geo.K2 else 40)
+    marotte(S,t,CF,np.array([4.1,-17.5,0.]),2.3,face='sad' if p<T_HAPPY else 'happy',eyes='right')
     man(S,t,CF,BP,toolsP,k=k,holes=lambda p,T:(T[1],) if SET+.125<=p<T_HAPPY-.125 else ()); finish(S)
 def ikR(P,SO,T):
     """the open right hand (openR)"""
@@ -164,89 +210,125 @@ def poly(L,grow=2.):
     return f
 def flapB(k,CF):
     """the outline of what he has lifted"""
-    V=geo3.sheetB(k); q=geo.pxc(V,CF)[...,:2]; m=[i for i in range(len(V)-1) if geo3.BP[i,0,1]-geo3.YE<geo3.WB]; return [(q[i,j],q[i,j+1],q[i+1,j+1],q[i+1,j]) for i in m for j in range(V.shape[1]-1) if abs(q[i,j,0])<1100]
-ARMS=('armL','foreLo','palmL','armR','foreRo','palmR'); PALM=('palmL','palmR')
-def sheetpoly(k,CF):
-    V=geo3.sheetB(k)[::3]; q=geo.pxc(V,CF)[...,:2]; return [(q[i,j],q[i,j+1],q[i+1,j+1],q[i+1,j]) for i in range(len(V)-1) for j in range(V.shape[1]-1) if abs(q[i,j,0])<1000 and q[i,j,1]<600]
+    V=geo3.sheetB(k); q=geo.pxc(V,CF)[...,:2]; m=[i for i in range(len(V)-1) if geo3.BP[i,0,1]-geo3.YE<geo3.WB+.03]; W_=geo3.WB*geo3.wide(); return [(q[i,j],q[i,j+1],q[i+1,j+1],q[i+1,j]) for i in m for j in range(V.shape[1]-1) if abs(q[i,j,0])<1100 and geo3.BP[i,0,1]-geo3.YE<W_[j]]
+def onskin(k,x,s):
+    """where a point of the strip is in state k: x from the middle of the hole, s from the edge; for the pleats: the height of the land over the point x on the ground"""
+    V=geo3.sheetB(k); i=int(np.argmin(np.abs(geo3.BP[:,0,1]-geo3.YE-s))); X=V[i,:,0]; return np.array([np.interp(geo3.HOLEB[0]+x,X,V[i,:,c]) for c in range(3)])
 def layer_plate(S,L):
     with S.group(keep=True) as g: S.sprite(S.ft,0,0,w=1920)
     with S.group(keep=True) as m: S.draw2d(poly(L),key=None)
     S.layer(g,mask=m['tex'])
+def veil(S,y,a=.27):
+    """air before everything that is far: the land behind him steps back, the skin and his hands lead"""
+    wash(S,skia.GradientShader.MakeLinear(points=[skia.Point(0,-540),skia.Point(0,float(y))],colors=_al(1.,.85,0.),positions=[0.,.55,1.]),(.56,.57,.52),a)
+HANDS=('armL','foreL','handL','foreLo','palmL','foreR','handR','foreRo','palmR'); LIE=geo3.LIE; KP_=geo3.KP
+BOW={0:430.,1:400.,2:330.,3:250.,4:215.,5:200.,6:190.,7:180.,8:170.,9:170.,10:215.,11:200.,12:215.,13:190.}      # how far he bows over the edge (pixels of the torso)
 def shotB(S,t):
-    z=1+.13*float(geo.ss(t,9.75,10.875)-geo.ss(t,RUNB,RUNB+.6)); S.camera()      # a little nearer while he pulls; back when it runs away
-    with S.group(keep=True) as G: paintB(S,t)
-    S.layer_sprite(G,60*(z-1),-540*(z-1),w=1920*z); finish(S); S.post.update(sharpen=.10+.35*(z-1))
-def paintB(S,t):
-    p=step(t); k=landB(p); CF=geo3.camB3(); a=(pic(S,2500+k)*np.array([1.07,1.03,.97])).clip(0,255).astype(np.uint8); put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); P=S.fool; b=beats(t,BB,seed=3)
-    if k==0: hole(S,CF,t,wd=.215,flip=-1)
-    u=min(max(round((p-(OVERT+.375))*8)+1,0),4)/4. if p<T_SHOCK else 1.; w=geo3.MANB*(1-u)+geo3.MANB2*u; q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/q[2]; x,y=float(q[0]),float(q[1]); pose=scaled(b['pose'],h); SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=0,jitter=0,seed=3,t=t)
-    M=SO({}); chest=np.array(P.point(M,'head',*P.parts['head']['pivot']))+[.10*h,.14*h]; on=lambda X,Y,z=0.:geo.pxc(np.array([X,Y,z]),CF)[:2]; cx=geo3.HOLEB[0]
-    spot=on(cx-1.75,geo3.YE-.30,.1); knee=on(cx+.42,geo3.YE-.45,.95)
-    def edge(s): e=geo3.edgeB(min(k,6),cx+s*(.62 if s>0 else .46)); return on(*e)+np.array([0,.022*h if 0<k<5 else 0.])
-    pat=lambda s:on(cx+.95+s*.33,geo3.YE+2.1-.1*s,.05); up=np.array([0,-.10*h]); L_=R_=None; mix=lambda A,B,v:A*(1-v)+B*v
-    if p<GRIP-.125: L_=knee; R_=chest if p<LAY else mix(chest,spot,min((p-LAY)*8+1,3)/3.)
-    elif p<OVERT+.25: v=min((p-(GRIP-.125))*8+1,2)/2.; L_=mix(knee,edge(1),v); R_=mix(spot,edge(-1),v)
-    elif p<T_SHOCK: v=min((p-(OVERT+.25))*8+1,3)/3.; z=1. if PAT[0]-.25<=p<PAT[0] or PAT[1]-.25<=p<PAT[1] else 0.; e=edge(1); f=edge(-1); L_=mix(e,pat(1),v)+up*z; R_=mix(f,pat(-1),v)+up*z
-    if L_ is not None: pose.update(ik(P,SO,L_,'L',-1)); pose.update(ikR(P,SO,R_))
-    A=dict(x=x,y=y,h=h,world=w*[1,1,0],up=np.array([0,0,1.])); fx=dict(t=t,pose=pose,face=b['face'],swap=b['swap'],show=('crown','openL','openR'),seed=3,jitter=.5,sat=.92,contrast=1.02,tint=(.97,.94,.88),shadow_blur=6)
-    with S.group(keep=True) as g: P.draw(x,y,h,shadow=.32,shadow_off=(3,5),**fx)
-    shadow(S,g,A,CF); contact(S,x-.02*h,y+.012*h,h*.19,h*.02)
-    # the Compass: in his hand, then laid down beside him on the page
-    c0=chest; c1=spot; v=0. if p<LAY else min((p-LAY)*8+1,3)/3.; hin=mix(c0,c1,v) if p<GRIP-.125 else c1; hang=[hin+[-.075*h,.33*h],hin+[.075*h,.33*h]]; lie=[on(cx-3.15,geo3.YE-.55),on(cx-3.0,geo3.YE-.16)]; T_=(hin,mix(hang[0],lie[0],v),mix(hang[1],lie[1],v)); lay=dict(tint=(.98,.95,.88),shadow=.42,shadow_off=(2,4),shadow_blur=4)
-    if v>=1: legs(S,*T_,lay)
-    P.draw(x,y,h,hide=ARMS if k>4 or k==0 else PALM,shadow=.32,shadow_off=(3,5),**fx)
-    if v<1: legs(S,*T_,lay)
-    if 0<k<7: yc=float(on(cx,geo3.YE+geo3.WB)[1]); layer_plate(S,[[(-970,yc),(970,yc),(970,560),(-970,560)]]); hole(S,CF,t,wd=.215,flip=-1); layer_plate(S,flapB(k,CF))      # the hole is nearer to us than his foot
-    if k>=9: layer_plate(S,sheetpoly(k,CF))
-    ht=[n for n in P.parts if n not in (ARMS if k>4 or k==0 else PALM)]; P.draw(x,y,h,hide=ht,shadow=.38,shadow_off=(4,7),**fx)
+    """he kneels on his land beside the hole; behind him everything he has made. He turns the edge of the land over the hole, pats it, and the light under it goes out. Then it folds on without him and runs away from under his knees"""
+    p=step(t); k=landB(p); n=geo3.picB(round((t-T2)*24)); CF=geo3.state(n)['cam']; put(S,pic(S,n)); S.camera(); S.sprite(S.ft,0,0,w=1920); P=S.fool; P.parts['palmL']['scale']=.42; b=beats(t,BB,seed=3); cx=geo3.HOLEB[0]; YE=geo3.YE; sh_=p>=T_SHOCK; on=lambda X,Y,Z=0.:geo.pxc(np.array([X,Y,Z]),CF)[:2]; mix=lambda A,B,v:np.asarray(A)*(1-v)+np.asarray(B)*v
+    folk(S,t,CF,'afraid' if p<T_GLAD+.25 or sh_ else 'home'); veil(S,on(cx,YE+4.5)[1]+30)
+    marotte(S,t,CF,geo3.MARP,face='shock' if sh_ else 'happy' if p>=T_GLAD+.25 else 'worry',eyes='wide' if sh_ else 'down' if p<T_GLAD+.25 else 'right',flip=p>=T_GLAD+.25 and not sh_)
+    vc=on(cx,geo3.HOLEB[1]); vw=on(cx+1.2,geo3.HOLEB[1])[0]-vc[0]
+    if k<LIE: violet(S,*vc,vw*2.1,vw*.62,.5); hole(S,CF,t,wd=.25)
+    y0=.95+geo3.BACK[min(k,KP_-1)]; z0=0.; rot=0.; gone=False      # how far from the edge he kneels
+    if k>KP_:      # the folds lift him, shake him, and leave him on the page
+        V=geo3.sheetB(k); i=int(np.argmin(np.abs(V[:,int(np.argmin(np.abs(V[0,:,0]-cx-2.05))),1]-YE-y0))); m=np.abs(V[i,:,0]-cx-2.05)<.45; ed=float(np.interp(cx+2.05,V[0,:,0],V[0,:,1]))-YE; gone=ed>y0-.35; z0=0. if gone else .88*float(V[i,m,2].max()); rot=0. if gone else [5,-5,4,-4][(k-KP_)%4]
+    w=geo3.MANB+np.array([0.,y0-.95,z0]); q=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/q[2]; x,y=float(q[0]),float(q[1]); pose=scaled(b['pose'],h); dr_=0. if p<GRIP-.125 or sh_ else 150. if p<GRIP else BOW.get(k,190.); pose['torso']=(pose.get('torso',0.),-dr_*.35,dr_)      # he bows towards us, over the edge
+    SO=lambda e:P.solve(x,y,h,{**pose,**e},rot=rot,jitter=0,seed=3,t=t); M=SO({}); knee=np.array(P.point(M,'legL',90,330)); cpos=np.array([cx+3.0,YE+.45,0.]); spot=on(cpos[0]+.10,cpos[1]+.5,.1); hold=np.array([x+.19*h,y-.31*h]); up=np.array([0,-.10*h]); ks=min(k,KP_)
+    E=[geo.pxc(np.array([onskin(ks,g+d,s) for d,s in((0,0.),(0,.34),(-.12,0.),(.12,0.))]),CF)[:,:2] for g in geo3.GRIPX]; grip=GRIP<=p and k<LIE; Lc=Rc=Lo=Ro=None      # Lc, Rc: closed hands or hands that hold the edge; Lo, Ro: open ones
+    if p<LAY: Lo=knee; Rc=hold
+    elif p<LAY+.5: v=[.3,.7,1.,1.][min(int(round((p-LAY)*8)),3)]; Lo=knee; Rc=mix(hold,spot,v)
+    elif p<GRIP: v=[.4,.8][int(p>=GRIP-.125)]; Lc=mix(knee,E[0][0],v); Rc=mix(spot,E[1][0],v)
+    elif grip: Lc,Rc=E[0][0]+[0,-.012*h],E[1][0]+[0,-.012*h]
+    elif not sh_:
+        pt=on(*onskin(ks,geo3.PATX[0]+(.05 if k==KP_ else 0),geo3.WB-geo3.PATX[1])); Lo=pt+[-.01*h,-.035*h]; Ro=on(*onskin(ks if k<KP_ else 13,1.12,.55))+[0,-.035*h]
+        if k in(9,11) and p>=PAT[0]-.25: Lo=Lo+up*(1.5 if p>=PAT[0]-.125 else .8)      # up between the pats, high before it comes down
+        if k==KP_: Lo=Lo+[0,-.02*h]
+    if not sh_: pose.update(ik(P,SO,Lc,'Lc',-1) if Lc is not None else ik(P,SO,Lo,'L',-1)); pose.update(ik(P,SO,Rc,'R',1) if Rc is not None else ikR(P,SO,Ro))
+    show=('crown',)+(() if Lc is not None else ('openL',))+(() if Rc is not None else ('openR',)); A=dict(x=x,y=y,h=h,world=w*[1,1,0],up=np.array([0,0,1.])); fx=dict(t=t,pose=pose,rot=rot,face=b['face'],swap=b['swap'],show=show,seed=3,jitter=0. if grip else .5,sat=.92,contrast=1.02,tint=(1.,.98,.92),shadow_blur=6); lay=dict(tint=(1.,.97,.90),shadow=.42,shadow_off=(2,4),shadow_blur=4); hd=('handL','handR') if grip else ()
+    v=0. if p<LAY else min((p-LAY)*8+1,4)/4.; M=P.solve(x,y,h,pose,rot=rot,jitter=0,seed=3,t=t); S.hands=(Lc,Rc,Lo,M,x,y,h)
+    if v>=1 and not sh_: flatcomp(S,CF,cpos,math.radians(62),1.6)
+    with S.group(keep=True) as g:
+        P.draw(x,y,h,shadow=.32,shadow_off=(3,5),hide=hd,**fx)
+        if v<1: H_=held(P.point(M,'handR',*P.parts['handR']['pivot']),h); r=[0.,.35,.9][min(int(round((p-LAY)*8)),2)] if p>=LAY else 0.; c,s_=math.cos(r),math.sin(r); R2=np.array([[c,-s_],[s_,c]]); legs(S,H_[0],H_[0]+R2@(H_[1]-H_[0]),H_[0]+R2@(H_[2]-H_[0]),lay); P.draw(x,y,h,hide=[n for n in P.parts if n!='handR'],shadow=.3,shadow_off=(2,3),**fx)
+    if not sh_ or gone: shadow(S,g,A,CF)
+    knees(S,x,y,h)
+    if sh_: flatcomp(S,CF,cpos,math.radians(62-(0 if gone else 7*(k-KP_-1))),1.6,z=.02 if gone or k==KP_ else .5,sh=int(gone or k==KP_))
+    form(S,g,x,h)
+    if k<LIE: violet(S,*vc,vw*2.4,vw*1.5,.34*(1. if k<3 else .5),mask=g)
+    if 0<k<=LIE: W_=geo3.WB*geo3.wide(); c_=[(float(a),float(b)) for a,b,_ in geo.pxc(np.stack([geo3.BX,YE+W_,0*W_],-1)[W_>0],CF)]; layer_plate(S,flapB(k,CF)+([c_+[(c_[-1][0],560.),(c_[0][0],560.)]] if k<=LIE else []))      # what he turns over stands before his knees
+    if grip:      # his fingers come over the edge to our side
+        for i,(f_,e) in enumerate(zip(('grip_L','grip_R'),E)):
+            a_=np.array(P.point(M,'fore'+'LR'[i],*P.parts['hand'+'LR'[i]]['at'])); d=e[1]-e[0]; L=float(np.hypot(*d)); r=math.degrees(math.atan2(d[1],d[0]))-90 if k else 0.; r=max(-28.,min(28.,r)); w_=.062*h; sy=max(min(L/(.080*h),1.),.55); o=a_ if np.hypot(*(a_-e[0]))>.05*h else e[0]
+            S.sprite(f'assets/cut/s15/{f_}.png',float(o[0]),float(o[1]),w=w_,rot=r,sy=sy,anchor=(.5,.16),shadow=.45,shadow_off=(3,5),shadow_blur=5,sat=.92,tint=(1.,.96,.90),edge=.5)
+    elif (Lc is not None or Lo is not None) and not sh_ and p>=LAY+.5:
+        with S.group(keep=True) as g2: P.draw(x,y,h,hide=[n for n in P.parts if n not in HANDS],shadow=.42,shadow_off=(4,7),**fx)
+        form(S,g2,x,h)
+    finish(S)
 # ---------------------------------------------------------------- F: the people fold too, and wave on
 CR=(0.,.27,.50,.71,1.30)      # where the creases are, in heights of the figure from the feet up
-FF=[('vil_redlady',(-690,330),3.3,.75,6),('vil_green',(-235,455),3.5,0.,1),('vil_yellow',(270,395),3.3,.375,2),('vil_redhood',(735,470),3.3,1.125,4)]      # who, where the feet stand in the first picture, height, when he creases, seed
+FF=[('vil_yellow',(200,262),3.1,.75,2),('vil_green',(-300,290),3.4,0.,1),('vil_redlady',(-85,325),3.2,.375,6)]      # who, where the feet stand in the first picture, height, when he creases, seed: the three of the valley, in the same order
+MARF=(405,300)      # the Marotte beside them
 def spots():
     CF=geo3.camF3(0); o=[]
-    for f in FF: g=ground(CF,f[1][0]+960,f[1][1]+540); o.append((float(np.interp(g[1],geo.Y0[:,0],np.arange(geo.NI))),float(np.interp(g[0],geo.X0[0],np.arange(geo.NJ)))))
+    for xy in [f[1] for f in FF]+[MARF]: g=ground(CF,xy[0]+960,xy[1]+540); o.append((float(np.interp(g[1],geo.Y0[:,0],np.arange(geo.NI))),float(np.interp(g[0],geo.X0[0],np.arange(geo.NJ)))))
     return o
 def angle(u):
     """degrees each panel is tilted, u poses after the crease"""
-    return 0. if u<0 else [16,40,48,46,46,46,46,54,60,60,60,60,68,74,74,79,83][min(int(u),16)]
+    return 0. if u<0 else [14,34,50,46,46,46,46,46,50,50,50,50][min(int(u),11)]
+MANF=np.array([4.8,-20.6,0.])      # he has stayed behind on the bare page, in front of it all
 def shotF(S,t):
-    p=step(t); f=min(max(int(round((t-TF)*24)),0),geo3.NF-1); q=geo3.state(2600+f); CF=q['cam']; put(S,pic(S,2600+f)); S.camera(); S.sprite(S.ft,0,0,w=1920); V=geo.fold(geo3.clockF(round((p-TF)*24))); L=[]
-    for (n,_,h,c,sd),(i,j) in zip(FF,spots()):
+    p=step(t); f=min(max(int(round((t-TF)*24)),0),geo3.NF-1); q=geo3.state(2600+f); CF=q['cam']; put(S,pic(S,2600+f)); S.camera(); S.sprite(S.ft,0,0,w=1920); V=geo3.foldF(round((p-TF)*24)); L=[]; sp=spots()
+    for (n,_,h,c,sd),(i,j) in zip(FF,sp):
         v=geo.bil(V,i,j); b=geo.pxc(v,CF); L.append((float(b[2]),n,b,h,c,sd))
+    v=geo.bil(V,*sp[-1]); L.append((float(geo.pxc(v,CF)[2]),None,v,0,0,0))
     for d,n,b,h,c,sd in sorted(L,key=lambda a:-a[0]):
-        H=geo.viewc(CF)[4]*h/d; x,y=float(b[0]),float(b[1])+.02*H; P=S.folk[n]; up=P.rig['up']; w=[0,11,0,-11][int(round(p*8)//2+sd)%4]; pose={**up}; pose.update({j_:up[j_]+w for j_ in up if 'arm' in j_ or 'fore' in j_}); pose.update(head=-4+3*(w>0),torso=2); th=math.radians(angle(round((p-TF-.375-c)*8)))
-        with S.group(keep=True) as gg: P.draw(x,y,H,t=t,pose=pose,face='happy',seed=sd,jitter=.4,sat=.95,contrast=1.,tint=(.97,.93,.86))
-        contact(S,x,y,H*.2,H*.03,.5); S.draw2d(lambda c_,e=geo.pxc(v+np.array([.811,.507,0])*0,CF):None,key=None) if 0 else None
-        card(S,gg,x,y,H,th,sd)
+        if n is None: u=min(max((p-TF)/2.,0),1); marotte(S,t,CF,b,2.9,face='shock' if p>=TF+.375 else 'worry',eyes='wide' if p>=TF+.375 else 'right',flip=False,rot=[0,-7,4,-10,-3,-13][min(int((p-TF)*3),5)]*u*1.4); continue
+        H=geo.viewc(CF)[4]*h/d; x,y=float(b[0]),float(b[1])+.02*H; P=S.folk[n]; up=P.rig['up']; a_=min(max((p-TF)*8,0),2)/2.; w=[0,16,0,-16][int(round(p*8)//2+sd)%4]; J=('armR','foreR') if n=='vil_green' else ('armL','foreL'); pose={j_:up[j_]*a_+w*a_*(1 if 'fore' in j_ else .6) for j_ in J if j_ in up}; pose.update(head=-4+3*(w>0),torso=2); th=math.radians(angle(round((p-TF-.25-c)*8)))      # one arm up: it waves, it does not call for help
+        K=min(960./(1.32*H),2.2); cam=list(S.cam); S.camera()      # drawn large in the middle of its own layer, so that the folded card stays sharp
+        with S.group(keep=True) as gg: P.draw(0,470,H*K,t=t,pose=pose,face='happy',seed=sd,jitter=.4,sat=.95,contrast=1.,tint=(.97,.93,.86))
+        S.cam=cam; contact(S,x,y,H*.2,H*.03,.6); card(S,gg,x,y,H,th,sd,K)
+    w=MANF; b=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/b[2]; x,y=float(b[0]),float(b[1]); B=beats(t,BF,seed=3); P=S.fool; P.parts['palmL']['scale']=.42*1.15; A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.]))
+    with S.group(keep=True) as g: P.draw(x,y,h,t=t,pose=scaled(B['pose'],h),face=B['face'],swap=B['swap'],show=('crown','openL','openR'),seed=3,jitter=.5,sat=.92,contrast=1.02,tint=(1.,.98,.92),shadow=.32,shadow_off=(3,5),shadow_blur=6)
+    shadow(S,g,A,CF); knees(S,x,y,h); flatcomp(S,CF,MANF+[-2.0,-.55,0.],math.radians(96),1.75); form(S,g,x,h); P.parts['palmL']['scale']=.42
     finish(S)
-def card(S,g,x,y,H,th,sd):
-    """a figure as a folding card: panels tilt to us and away by turns; seen a little from the left and from above"""
-    if th<=0: S.layer(g); return
-    g['tex'].build_mipmaps(); c,s_=math.cos(th),math.sin(th); W=.62*H; yy=0.; z=0.; X0,X1=x-W,x+W; sl=.035*H*(1 if sd%2 else -1); uv=lambda a,b:np.array([(a+960)/1920,1-(b+540)/1080]); pr=lambda a,b,z_:np.array([x+(a-x)*(1+z_*.30/H)+z_*.62,y+(b)*(1+z_*.10/H)+z_*.16]); Q=[]
-    for i in range(len(CR)-1):
-        l=(CR[i+1]-CR[i])*H; sg=1 if i%2==0 else -1; z1=z+sg*l*s_; y1=yy-l*c; e0=sl*(0 if i==0 else 1); e1=sl*(0 if i==len(CR)-2 else 1); t0,t1=y-CR[i]*H,y-CR[i+1]*H
-        Q.append((max(z,z1),np.array([[pr(X0,y1-e1*c,z1),pr(X1,y1+e1*c,z1)],[pr(X0,yy-e0*c,z),pr(X1,yy+e0*c,z)]]),np.array([[uv(X0,t1-e1),uv(X1,t1+e1)],[uv(X0,t0-e0),uv(X1,t0+e0)]]),sg)); yy,z=y1,z1
+def card(S,g,x,y,H,th,sd,K):
+    """a figure as a folding card: panels tilt to us and away by turns; seen a little from the left and from above. In its own layer it is K times as large and stands at (0,470)"""
+    g['tex'].build_mipmaps(); c,s_=math.cos(th),math.sin(th); W=.62*H; yy=0.; z=0.; X0,X1=x-W,x+W; sl=.035*H*(1 if sd%2 else -1); uv=lambda a,b:np.array([((a-x)*K+960)/1920,1-((b-y)*K+470+540)/1080]); pr=lambda a,b,z_:np.array([x+(a-x)*(1+z_*.30/H)+z_*.62,y+(b)*(1+z_*.10/H)+z_*.16]); Q=[]; cr=CR if th>0 else (0.,1.30)
+    for i in range(len(cr)-1):
+        l=(cr[i+1]-cr[i])*H; sg=1 if i%2==0 else -1; z1=z+sg*l*s_; y1=yy-l*c; e0=sl*(0 if i==0 else 1); e1=sl*(0 if i==len(cr)-2 else 1); t0,t1=y-cr[i]*H,y-cr[i+1]*H; dn=.05*H if i==0 else 0.      # the lowest panel reaches a little below the feet
+        Q.append((max(z,z1),np.array([[pr(X0,y1-e1*c,z1),pr(X1,y1+e1*c,z1)],[pr(X0,yy-e0*c+dn*c,z),pr(X1,yy+e0*c+dn*c,z)]]),np.array([[uv(X0,t1-e1),uv(X1,t1+e1)],[uv(X0,t0-e0+dn),uv(X1,t0+e0+dn)]]),sg)); yy,z=y1,z1
     for zz,P_,U,sg in Q:
-        k=1.+.14*s_ if sg<0 else 1-.66*s_
-        for dy,co,o in ((5,(.03,.02,.02),.35*s_),(0,(k*1.0,k*.98,k*(1.0 if sg<0 else 1.06)),1.)): S.mesh(g['tex'],P_+[dy*.8,dy],uv=U,tint=co,opacity=o)
+        k=1.+.14*s_ if sg<0 else 1-.60*s_
+        for dy,co,o in ((3,(.03,.02,.02),.30*s_),(0,(k*1.0,k*.98,k*(1.0 if sg<0 else 1.06)),1.)):
+            if o>0: S.mesh(g['tex'],P_+[dy*.8,dy],uv=U,tint=co,opacity=o)
+def knees(S,x,y,h,a=1.):
+    """he kneels: a firm dark line where his knees and shins press the ground, a soft one round it"""
+    contact(S,x-.03*h,y+.010*h,h*.20,h*.022,.55*a); contact(S,x-.03*h,y+.004*h,h*.15,h*.008,.8*a)
 # ---------------------------------------------------------------- R: left behind
 def silR(q):
     X=geo.ap(q['M'],q['V'].reshape(-1,3)); e=geo.pxc(X,q['cam']); return e,[e[t_,:2] for t_ in geo.TR if e[t_,2].min()>.3]
+MHEND=(-700.,-330.)
 def shotR(S,t):
     p=step(t); f=min(max(int(round((t-TR)*24)),0),geo3.FR-1); q=geo3.state(2700+f); CF=q['cam']; a=pic(S,2700+f); lw=float(geo.ss(t,17.75,17.93))
     if lw>0: a=(a*(1-lw)+pic_('out/frames3d/s15_rk/00431.jpg')*lw).astype(np.uint8)      # LASTP: the ball of the last picture of version 2, with which s36 begins
-    put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); d=float(geo.ss(q['t'],15.2,18.9)); fade=float(geo.ss(t,16.95,17.6)); e,T_=silR(q); dk=np.array([1.,1.,1.])*(1-.42*min(d,1.))*(1-fade)+.0; tint=tuple(dk*[.98,.96,.95])
-    c=np.array([(e[:,0].min()+e[:,0].max())/2,(e[:,1].min()+e[:,1].max())/2]); v=e[:,:2]-c; an=np.degrees(np.arctan2(v[:,0],-v[:,1])); ph=72.; r=float(np.hypot(*v.T)[np.abs(an-ph)<9].max()) if (np.abs(an-ph)<9).any() else 200.
-    if p<GO+.5:
-        up=pick(p,[(0,1.),(GO,.80),(GO+.125,.58),(GO+.25,.34),(GO+.375,-.35)]); HH_=700.; hd=224.; dr=np.array([math.sin(math.radians(ph)),-math.cos(math.radians(ph))]); hp=c+dr*(r-20+(up-.42)*hd*1.15); see=p>=T_REACH+.25; M=S.mar.solve(0,0,HH_,flip=True,rot=46); o=S.mar.point(M,'head',*S.mar.parts['head']['pivot'])
-        with S.group(keep=True) as g: S.mar.draw(hp[0]-o[0],hp[1]-o[1],HH_,t=t,rot=46,pose=add(dict(head=4 if see else -12,crest=-10),dangle(t,.5)),face='sad',swap={'eyes':'left'},flip=True,seed=8,jitter=.4,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(tint[0]*1.05,tint[1],tint[2]*.94))
+    put(S,a); S.camera(); S.sprite(S.ft,0,0,w=1920); d=float(geo.ss(q['t'],15.2,18.9)); fade=float(geo.ss(t,17.0,17.4)); e,T_=silR(q); dk=np.array([1.,1.,1.])*(1-.42*min(d,1.))*(1-fade); tint=tuple(dk*[.98,.96,.95])
+    c=np.array([(e[:,0].min()+e[:,0].max())/2,(e[:,1].min()+e[:,1].max())/2]); v=e[:,:2]-c; an=np.degrees(np.arctan2(v[:,0],-v[:,1])); ph=80.-12.*float(geo.ss(t,15.2,16.2)); r=float(np.hypot(*v.T)[np.abs(an-ph)<9].max()) if (np.abs(an-ph)<9).any() else 200.
+    if p<GO+1.0:      # she looks out of the folds at him, large, on the side of his hand; the folds take her away and then draw her in
+        up=pick(p,[(0,1.)]+[(GO+.125*i,v) for i,v in enumerate((.86,.70,.55,.40,.24,.06,-.14,-.4))]); HH_=900.*min(max(r/300.,.92),1.1); hd=224.*HH_/700.; dr=np.array([math.sin(math.radians(ph)),-math.cos(math.radians(ph))]); hp=c+dr*(r-20+(up-.42)*hd*1.15); hp[1]=max(hp[1],-540+1.0*hd); see=p>=T_REACH+.125; ro=60-12*float(geo.ss(t,15.2,16.2)); hd_=(22 if see else 34,0,0,1.18,1.18); M=S.mar.solve(0,0,HH_,flip=True,rot=ro,pose=dict(head=hd_)); o=S.mar.point(M,'head',*S.mar.parts['head']['pivot'])
+        with S.group(keep=True) as g: S.mar.draw(hp[0]-o[0],hp[1]-o[1],HH_,t=t,rot=ro,pose=add(dict(head=hd_,crest=-10),dangle(t,.5)),face='sad',swap={'eyes':'right'},flip=True,seed=8,jitter=.4,shadow=.3,shadow_off=(1.5,2.5),shadow_blur=2,tint=(tint[0]*1.05,tint[1],tint[2]*.94))
         n_=np.array([-dr[1],dr[0]]); half=[c+dr*r*.35+n_*900,c+dr*r*.35-n_*900,c-dr*1500-n_*900,c-dr*1500+n_*900]      # nothing of her stick on the far side
         with S.group(keep=True) as m: S.draw2d(poly(T_+[half],1.),key=None)
-        S.layer(g,mask=m['tex'],invert=True)
-    if fade<.99:
-        w=geo3.MANR; b=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/b[2]; x,y=float(b[0]),float(b[1]); B=beats(t,BR,seed=3); pose=scaled(B['pose'],h); P=S.fool; P.parts['palmL']['scale']=.42*1.35; A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.]),sh=.55*(1-d))
-        with S.group(keep=True) as g: P.draw(x,y,h,t=t,pose=pose,face=B['face'],swap=B['swap'],show=('crown','openL','openR'),seed=3,jitter=.5,sat=.92,contrast=1.02,tint=tint,shadow=.3,shadow_off=(3,5),shadow_blur=6)
-        shadow(S,g,A,CF); contact(S,x-.02*h,y+.012*h,h*.17,h*.02,.5*(1-fade)); on=lambda X,Y:geo.pxc(np.array([X,Y,0.]),CF)[:2]; a0=np.radians(51.5); ri=np.array([math.cos(a0),-math.sin(a0)]); fo=np.array([math.sin(a0),math.cos(a0)]); G=lambda u_,v_:on(*(w[:2]+ri*u_+fo*v_)); legs(S,G(-.55,-.45),G(-1.75,-.75),G(-1.8,-.25),dict(tint=tint,shadow=.4,shadow_off=(2,4),shadow_blur=4)); S.layer(g); P.parts['palmL']['scale']=.42
+        S.layer(g,mask=m['tex'],invert=True); S.mh=hp
+    if t<17.7:      # he goes out like the light: he turns dark, never transparent
+        CF=geo3.camR(min(f,round((17.0-TR)*24))); w=geo3.MANR; b=geo.pxc(w,CF); h=geo.viewc(CF)[4]*geo3.FHB/b[2]; x,y=float(b[0]),float(b[1]); B=beats(t,BR,seed=3); pose=scaled(B['pose'],h); P=S.fool; P.parts['palmL']['scale']=.42*1.35; A=dict(x=x,y=y,h=h,world=w,up=np.array([0,0,1.]),sh=.60*(1-d))
+        aim=S.mh if p<GO+.75 else MHEND; SO=lambda e:P.solve(x,y,h,{**pose,**e},jitter=0,seed=3,t=t); m=np.array(P.point(SO({}),'armL',*P.parts['armL']['pivot'])); u=min(int(round((p-TR)*8))+1,3)/3. if p<T_REACH else 1.; T_=m+(np.asarray(aim)-m)/np.hypot(*(np.asarray(aim)-m))*h*(.24+.07*u if p<T_REACH else .335); pose.update(ik(P,SO,T_,'L',-1))      # his hand goes after her, along the line from his shoulder to her face
+        with S.group(keep=True) as g: P.draw(x,y,h,t=t,pose=pose,face=B['face'],swap=B['swap'],show=('crown','openL','openR'),seed=3,jitter=.5*(fade<.5),sat=.92,contrast=1.02,tint=tint,shadow=.3*(1-fade),shadow_off=(3,5),shadow_blur=6)
+        with S.group(keep=True) as gz:
+            e_=geo.pxc(w+np.array([.811,.507,0.])*5.5,CF)[:2]; S.draw2d(lambda c:c.drawPath(wedge(x-.05*h,y,e_,h*.10),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(0,0,0,float(A['sh'])),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,3.))),key=None); knees(S,x,y,h,1-fade)      # low sun from the left: a long shadow away to the right, like that of the ball
+            if fade<.99: flatcomp(S,CF,geo3.MANR+[-1.75,.35,0.],math.radians(110),1.75,tint=tint)
+            form(S,g,x,h,.5*(1-fade)); P.parts['palmL']['scale']=.42
+        S.layer(gz,opacity=1-float(geo.ss(t,17.5,17.7)))
     finish(S,1.,d)
 
 def draw(S,t):

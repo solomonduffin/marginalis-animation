@@ -1,29 +1,35 @@
-# s34 Five red suns (14.0 s, version 3, new)
+# s34 Five red suns (14.0 s, version 3, repair round 2)
 
-A vision, without the Fool. A ruled page on which a flat village lives. Red suns with gold rims come up in it, the fifth inside a house whose door is barred. The view tips: the page is a thin sheet in a night of gold stars, and the suns are slices of the fingers of a huge engraved hand that feels the cloth. It sinks away. The man in the house pats the place on the floor.
+A vision, without the Fool. A ruled page on which a painted village lives. Red suns with gold rims open in its meadow, the fifth inside a house whose door is barred. The view tips: the page is a thin sheet in a night of gold stars, and the suns were slices of the fingers of a huge engraved hand. Thumb and index close on the cloth and rub it, as one feels a fabric; it stands up in a fold between them. The hand sinks away, the suns go out. The man in the house kneels and feels the boards where it stood.
 
 ## What happens when
-- 0 to .375 the bare ruled page of s33. .375 to 1.8 the village is written on it from left to right: brown ink, then colour (8 poses a second).
-- 1.0 to 2.1 it lives: a man in yellow drinks behind his barred door, the man in green walks into the meadow, others walk and look, sheep, dog, a cock on the roof.
-- 2.1 a red dot in the meadow; it widens to 3.4 (rings like a sawn trunk, gold rim). They look, point, start back; the dog barks.
-- 3.4 two more, left and right; people run. 4.8 the fourth, at the right. 4.5 to 5.75 the view goes to the house.
-- 5.4 the fifth, in the locked room, beside the drinking man. 5.5 he sees it; 5.75 he starts back, the jug falls; 6.0 to 9.2 he is pressed to his door.
-- 6.9 to 8.75 the view tips and draws back. From 7.0 the slices rise off the page and pile up into fingers; below the edge the hand appears, its arm is only gold lines and night.
-- 8.75 to 10.6 the hold: the fingers bend a little, one after the other; the thumb gropes in the room; the view goes round slowly and nearer. People and dog run in front. 9.5 to 10.3 the man reaches out to the thumb.
-- 10.75 to 12.0 the fingers sink back into slices, the view goes up again; about 12.0 five flat red suns from above. 12.2 thumb, 12.3 small finger, 12.75 index and ring, 13.05 the middle one: gone.
-- 12.75 to 14.0 he bends and pats the floor where it was. The others stand and look at the empty meadow.
+- 0 to .1 the bare ruled page of s33. .1 to .8 the village is painted on it from left to right: brown ink, then colour (8 poses a second); the meadow runs out like wet colour.
+- .8 to 2.0 it lives: the dog hunts the pig along the front, the man in green walks into the meadow, the woman in orange comes from the house, three neighbours stand talking at the right, a man in yellow drinks on his stool behind his barred door, the cock flaps.
+- 2.0 the first sun, before the man in green; 2.125 he jumps, everybody turns. 2.6 the second opens behind him, 2.625 he jumps again. 2.875 to 4.5 he runs right round the first sun and away to the others. 3.05 the third opens over the woman in orange; 3.0 she jumps, 3.125 to 4.125 she runs along the front to the others. 3.55 the fourth opens above the neighbours; 3.625, 3.75 they jump. From 4.5 all stand together at the right in front.
+- 4.05 to 4.8 the view goes to the house. 4.625 to 5.5 he drinks, large.
+- 5.3 a dot in the locked room. 5.5 the jug sinks, 5.625 he sees it, 5.875 he is up from the stool, 6.0 in the air, 6.125 against his door; there he stands trembling, the jug still in his hand.
+- 6.6 to 8.3 the view tips and draws back. From 6.7 the slices rise off the page and pile up into fingers; the vellum tears round each of them and turns up in flaps.
+- 8.3 to 10.4 the hold, the view stands still. 8.6 to 9.15 index and thumb close and take the cloth along, a fold rises between them and lifts the wall of the house; 9.1 to 9.95 they rub it (two strokes); 9.95 to 10.4 they let go and it lies flat.
+- 10.45 to 11.5 the fingers sink back into slices, 11.7 the view is straight above. The five go out on the whole page: thumb about 11.85, small 11.95, index 12.05, ring 12.2, middle 12.35.
+- 12.3 to 12.95 the view goes nearer. 12.5 he steps away from the door, 12.625 kneels, pats the boards at 12.875, 13.375 and keeps his hand there; 13.75 he lifts his face. Nobody else is in the picture.
 
 ## First and last frame
 - First: `assets/plates/s33/page.png`, whole, with the same post settings as the last frame of s33.
-- Last: the quiet flat page seen from straight above, nearer (.60 of the distance), the house with the man bent to his floor at the left, three people and the dog at the right. Hard cut to s35.
+- Last: the quiet flat page from straight above, nearer (.595 of the distance): the whole house with the cock on it, the man on his knees with his hand on the floor, the empty meadow and trees at the right. Hard cut to s35.
 
 ## Sound events
-.375 to 1.8 pen and brush, small, running from left to right; 1.0 to 5.4 jug and swallow every 1.75 s (0, 1.75, 3.5, 5.25); 2.1 the dot (one low clean note), growing to 3.4; 2.5 to 3.5 dog barks; 3.45 second and third note; 3.5 man in green jumps, running feet to 4.7; 4.8 fourth note; 5.4 fifth note, indoors; 5.75 the jug falls, 6.2 it lies; 5.6 to 7.2 the cock flaps; 6.9 to 8.75 the great turn: everything small gets far away, a deep breath of cloth; 7.6 the lower edge lifts and the night is there; 8.75 to 10.6 almost silence, vellum creaking under fingers at 8.3, 8.9, 9.5, 10.1; 10.75 to 12.0 it sinks, the breath backwards; 12.2, 12.3, 12.75, 12.8, 13.05 the five notes go out; 12.875, 13.375, 13.875 he pats the boards (dry, small).
+.1 to .8 brush and pen, small, from left to right; .75 to 1.9 dog's feet and pig; 1.1 to 1.5 cock flaps; 2.0 first sun (one low clean note), growing to 2.6; 2.25 to 3.9 dog barks; 2.125 and 2.625 man in green jumps; 2.6 second note; 3.05 third; 3.0 the woman jumps; 3.55 fourth; 3.625 and 3.75 neighbours jump; running feet 2.875 to 4.5; 4.625 to 5.5 swallowing; 5.3 fifth note, indoors; 5.625 breath held; 5.875 he leaps, 6.125 his back hits the door (the jug does NOT fall any more); 5.9 to 7.0 the cock flaps; 6.6 to 8.3 the great turn: everything small gets far away, a deep breath of cloth, 6.8 to 7.7 vellum tears softly five times; 7.2 the edge lifts and the night is there; 8.3 to 8.6 almost silence; 8.6 to 9.15 cloth gathered into a fold; 9.1 to 9.95 rubbed between two fingers, two strokes (.42 s each); 9.95 to 10.4 it falls flat; 10.45 to 11.5 it sinks, the breath backwards; notes go out 11.85, 11.95, 12.05, 12.2, 12.35; 12.875, 13.375 he pats the boards (dry, small).
 
 ## How it is built
-- `clock.py`: every time, the camera (`CAM`), the height of the page on the hand (`LV`), the bend of the fingers, `clip` = the height above which nothing is seen (0 = flat land). Used by Blender, the bake and the engine, so all three fit.
-- `handmesh.py go` builds the hand once (`assets/plates/s34/hand.npz`), bends it with bones and cuts its true section at any height (.1 s). `hand.py`, `geo.py`: copies from out/check/solid.
-- `discs.py` paints a section (red rings, gold rim), on the page and, while the slices rise, as the lid of every finger; and the sky.
-- `bl_hand.py` (Blender, 2.4 s a frame, frames 166 to 299): the hand in white clay, where each spot of it lies (16 bit), and the light on the sheet. `python tools/blend.py "s34" scenes/s34/bl_hand.py out/frames3d/s34/bl 166 300`.
-- `bake_hand.py` (processor, 1 s a frame) paints it at 1920 x 1080: flesh tones, engraved lines that are slices, creases, nails, ink, the arm as night. `python -m kit.gpuq cpu "s34 hand" -- .venv/Scripts/python.exe scenes/s34/bake_hand.py out/frames3d/s34/bl out/frames3d/s34 force`.
-- `scene.py` draws the village live and lays it on the sheet as a mesh, so people and house can be changed WITHOUT new 3D frames. Only camera, hand and light need Blender again. `bake_house.py`: the house (beams, door, bread, pot are cut-outs of the film; shingles and the blue room are drawn).
+- `clock.py`: every time, the camera (`CAM`), the height of the page on the hand (`LV`), `pinch`, `rub`, `side`, `curl` (what the fingers do), `clip` = the height above which nothing is seen (0 = flat land), and `place` = where each spot of the sheet lies: waves, torn collars round the fingers, the fold and how thumb and index drag the cloth along (`DT`, `DI` measured from the true sections). Used by Blender, the bake and the engine, so all fit. Change anything between 6.6 and 11.7 and the 3D frames must be made again.
+- `hand.py` the shape of the hand, `handmesh.py go` builds it once (`assets/plates/s34/hand.npz`, 1 min), bends it with bones, cuts its true section at any height (.1 s); `rings(t)` = the five holes without the pinch. `geo.py`: copy from out/check/solid.
+- `bake_land.py` (10 s): the meadow with high horizon, road, flowers, bare margin; also the dark patch under a foot and the stool. `bake_cast.py` (15 s): villagers, beasts, trees, buildings, jug, cut anew into `assets/plates/s34/cast/`: pale rim off, one ink line round every outline. `bake_house.py`: the house (10 s).
+- `discs.py` paints a section (red rings, gold rim) on the page and, while the slices rise, as the lid of every finger; `torn` the turned-up vellum; and the sky.
+- `bl_hand.py` (Blender, frames 159 to 280): the hand in white clay, where each spot of it lies (16 bit), and the light on the sheet. `python tools/blend.py "s34" scenes/s34/bl_hand.py out/frames3d/s34/bl4 159 281`. An unseen dark plane under the front keeps the great light off the wrist.
+- `bake_hand.py` (processor, .4 s a frame) paints it at 1920 x 1080. `python -m kit.gpuq cpu "s34 hand" -- .venv/Scripts/python.exe scenes/s34/bake_hand.py out/frames3d/s34/bl4 out/frames3d/s34 force`.
+- `scene.py` draws the village live and lays it on the sheet as a mesh, so people and house can be changed WITHOUT new 3D frames. People are larger the nearer they stand (`SIZE`). `S34FR=folder/` takes hand and light from another folder (tests).
+
+## Tried and thrown out
+- Round 1 (`out/versions/s34_v3r2`): figures of one size evenly strewn over bare parchment; fingers bending away from us one after the other (seen from the back of the hand they look like stumps, and the touch is hidden behind them: it read as drumming); the flying jug (nobody saw it, and at the end he seemed to reach for it); dog and woman at the empty place (nobody understood it, and it drew the eye from the man).
+- Round 0 (`out/versions/s34_v3r1`): pale rims and paper shadows; view drifting during the hold.
+- Older: level of the page below 1.3 on the hand (fingers grow together).

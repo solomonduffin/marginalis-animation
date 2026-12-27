@@ -16,45 +16,58 @@ def sm(a,b,x): u=min(1.,max(0.,(x-a)/(b-a))); return u*u*(3-2*u)
 def sm5(a,b,x): u=min(1.,max(0.,(x-a)/(b-a))); return u**3*(u*(6*u-15)+10)
 # --- the hand -------------------------------------------------------------
 SC=1.50; MIR=np.array([1,-1,1.]); TILT=math.radians(-9); OFF=np.array([.26,-.50,0.])
-POSE=dict(curl=[(2,12,10),(-3,8,8),(4,13,12),(10,20,16)],fan=2.35,thumb=(33,-3,-6),tup=.18,tlen=1.25)
-# height of the page in the hand's own measure (z of its rest pose): 2.36 above all finger tips; about 1.30 at the hold
-TIPS=dict(middle=2.356,ring=2.154,index=2.092,small=1.645,thumb=1.543)
-LV=[(2.0,2.44),(2.35,2.33),(3.3,2.20),(3.8,2.03),(4.4,1.78),(4.8,1.66),(5.35,1.615),(5.85,1.52),(6.7,1.42),(8.7,1.37),(11.0,1.37),(11.8,1.47),(12.25,1.66),(12.7,2.06),(12.95,2.30),(13.1,2.44)]
+POSE=dict(curl=[(4,13,10),(-3,8,8),(4,12,11),(8,14,10)],fan=2.35,thumb=(33,-3,-6),tup=.18,tlen=1.25)
+# height of the page in the hand's own measure (z of its rest pose): 2.36 above all finger tips; about 1.36 at the hold
+LV=[(1.9,2.46),(2.0,2.36),(2.6,2.18),(3.05,2.06),(3.55,1.80),(4.0,1.715),(5.1,1.655),(5.3,1.61),(6.0,1.47),(6.5,1.42),(8.25,1.36),(10.4,1.36),(11.4,1.45),(11.75,1.50),(11.9,1.66),(12.05,1.95),(12.2,2.20),(12.35,2.40),(12.45,2.46)]
 def level(t): return ks(t,LV)
-def curl(t):
-    """more or less bend than the rest pose, degrees, for the 5 fingers x 2 (root, middle joint): it feels the cloth, one finger after the other"""
-    on=sm(7.2,8.4,t)*(1-sm(10.6,11.6,t)); o=[]
-    for i,(ph,a,b) in enumerate(((.0,9,15),(.55,8,14),(1.1,10,15),(1.6,12,16),(-.6,5,9))):
-        w=.5-.5*math.cos((t-7.5-ph*.55)*2*math.pi/2.35); o.append((on*(a*w-2),on*(b*w-3)))
-    return o
-def thumb(t):
-    """degrees by which the thumb rights itself in the room"""
-    return 7*sm(6.7,8.4,t)*(1-sm(10.8,11.8,t))+2.5*math.sin((t-8.2)*2.3)*sm(8.2,9.,t)*(1-sm(10.4,11.,t))
-def sway(t): on=sm(7.,9.,t)*(1-sm(10.8,12.,t)); return on*2.2*math.sin((t-7.4)*1.5),on*1.5*math.sin((t-7.)*1.1)     # degrees: lean sideways, forward
+def bump(t,a,b,c,d): return sm(a,b,t)*(1-sm(c,d,t))
+def pinch(t):
+    """0..1: index and thumb close like the fingers of somebody who feels a cloth"""
+    return bump(t,8.6,9.15,9.95,10.4)
+def rub(t): return bump(t,9.1,9.25,9.75,9.95)*math.sin((t-9.1)*2*math.pi/.42)
+def curl(t,pin=True):
+    """more or less bend than the rest pose, degrees, for the 5 fingers x 2 (root, middle joint)"""
+    k,r=(pinch(t),rub(t)) if pin else (0.,0.); w=lambda d: bump(t,8.65+d,9.2+d,9.8+d,10.35)*(1. if pin else 0.); return [(2*k+4.5*r,14*k+5*r),(3*w(.05),9*w(.05)),(4*w(.12),11*w(.12)),(4*w(.2),13*w(.2)),(-3.*r,4*k-4*r)]
+def side(t,pin=True):
+    """degrees by which index, middle, ring, small, thumb lean to the side (towards the small finger is positive)"""
+    k=pinch(t) if pin else 0.; return -15*k,-2.5*k,0.,0.,2.*sm(6.5,8.2,t)*(1-sm(10.4,11.4,t))+10.*k
+def sway(t): on=sm(6.8,8.4,t)*(1-sm(10.4,11.5,t)); return on*.8*math.sin((t-7.)*1.2),on*.8*math.sin((t-6.6)*1.)     # degrees: lean sideways, forward
 # --- the third dimension -------------------------------------------------
 def clip(t):
     """what stands above this height is not seen: 0 = the page is all there is. It rises, and slices pile up into fingers"""
-    if t<9.6: return 0. if t<7.0 else 1.6*sm(7.0,8.75,t)
-    return 1.6*(1-sm(10.75,12.0,t))
+    if t<9.6: return 0. if t<6.7 else 1.7*sm(6.7,8.25,t)
+    return 1.7*(1-sm(10.45,11.5,t))
 # --- the camera: tilt 0 = straight from above ---------------------------------
 FOC=44/36.                                    # focal length / width of the film
 FULL=5.3334*FOC
-T0,T1=6.9,12.5                                  # between them the picture is three-dimensional
+T0,T1=6.6,11.7                                  # between them the picture is three-dimensional
 CAM=dict(
- el=[(6.9,90),(8.75,29),(10.6,32),(12.5,90)],            # height of the camera above the page in degrees
- az=[(6.9,0),(8.9,-7),(10.6,6),(12.5,0)],                # goes round to the right
- dist=[(4.5,FULL),(5.75,FULL*.485),(6.9,FULL*.47),(8.7,FULL*1.20),(10.6,FULL*.99),(12.6,FULL*.635),(14,FULL*.60)],
- tx=[(4.5,0),(5.75,-1.31),(6.9,-1.29),(8.75,-.03),(10.6,-.42),(12.6,-.99),(14,-1.06)],
- ty=[(4.5,0),(5.75,-.02),(6.9,0),(8.75,.0),(10.6,0),(12.6,-.20),(14,-.21)],
- tz=[(6.9,0),(8.75,-.13),(9.7,0),(10.6,.17),(12.5,0)])
+ el=[(6.6,90),(8.3,28),(10.35,29),(11.7,90)],            # height of the camera above the page in degrees
+ az=[(6.6,0),(8.3,-3),(10.35,-1),(11.7,0)],
+ dist=[(4.05,FULL),(4.8,FULL*.455),(6.6,FULL*.445),(8.3,FULL*1.27),(10.35,FULL*1.23),(11.65,FULL),(12.3,FULL),(12.95,FULL*.60),(14,FULL*.595)],
+ tx=[(4.05,0),(4.8,-1.46),(6.6,-1.45),(8.3,-.02),(10.35,-.04),(11.65,0),(12.3,0),(12.95,-1.06),(14,-1.075)],
+ ty=[(4.05,0),(4.8,.175),(6.6,.175),(8.3,.0),(10.35,0),(11.65,0),(12.3,0),(12.95,.52),(14,.52)],
+ tz=[(6.6,0),(8.3,-.27),(10.35,-.25),(11.7,0)])
 def cam(t):
     """eye, right, up, forward"""
-    q={k:ks(t,v) for k,v in CAM.items()}; e,a=math.radians(q['el']),math.radians(q['az']); f=-np.array([math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)]); r=np.array([math.cos(a),math.sin(a),0.]); u=np.cross(r,f); c=np.array([q['tx'],q['ty'],q['tz']])
+    q={k:ks(t,v) for k,v in CAM.items()}
+    if q['el']>89.99:                              # never past the edge of the page
+        w=q['dist']/FULL; q['tx']=min(max(q['tx'],-2.66*(1-w)),2.66*(1-w)) if w<1 else 0.; q['ty']=min(max(q['ty'],-1.49*(1-w)),1.49*(1-w)) if w<1 else 0.
+    e,a=math.radians(q['el']),math.radians(q['az']); f=-np.array([math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)]); r=np.array([math.cos(a),math.sin(a),0.]); u=np.cross(r,f); c=np.array([q['tx'],q['ty'],q['tz']])
     return c-f*q['dist'],r,u,f
 def project(P,t):
     """world -> stage units (1920 x 1080, middle 0,0, y down), depth"""
     e,r,u,f=cam(t); D=np.asarray(P,float)-e; z=D@f; k=1920*FOC/z; return np.stack([D@r*k,-(D@u)*k],-1),z
-def curlpage(X,Y,t):
-    """the sheet is not quite flat, once one sees it from the side"""
-    k=sm(7.,8.6,t)*(1-sm(10.8,12.2,t)); wa=t*1.3
-    return k*(.17*np.clip((abs(X)-1.7)/.97,0,1)**2*(X<0)+.07*np.clip((Y-.9)/.6,0,1)**2+.018*np.sin(X*2.6+Y*1.2+wa)-.10*np.clip((X-1.6)/1.07,0,1)**2+.03*np.clip((-Y-1.)/.5,0,1)**2*np.sin(X*1.7+wa*.8))
+DT,DI=(.26,.02),(-.16,.0)                    # how far thumb and index drag the cloth with them when they close (measured: handmesh.py)
+def place(X,Y,t,C):
+    """where the spot X,Y of the sheet lies in space. C: the holes [(x,y,half width,half height)] in the order thumb, index, middle, ring, small (handmesh rings(t))"""
+    X=np.asarray(X,float); Y=np.asarray(Y,float); k=sm(6.6,8.2,t)*(1-sm(10.3,11.6,t)); wa=t*1.3; q=pinch(t); r=rub(t)
+    Z=k*(.17*np.clip((abs(X)-1.7)/.97,0,1)**2*(X<0)+.07*np.clip((Y-.9)/.6,0,1)**2+.018*np.sin(X*2.6+Y*1.2+wa)-.10*np.clip((X-1.6)/1.07,0,1)**2+.03*np.clip((-Y-1.)/.5,0,1)**2*np.sin(X*1.7+wa*.8))
+    col=sm(6.75,8.1,t)*(1-sm(10.5,11.5,t))
+    for i,(x,y,a,b) in enumerate(C):                       # the vellum is torn and pushed up in petals round every finger
+        e=np.hypot((X-x)/a,(Y-y)/b); d=np.clip(e-1.03,0,9)*(a+b)/2; th=np.arctan2(Y-y,X-x); pet=.62+.38*np.cos(th*(5+i%3)+i*2.1)+.15*np.cos(th*9+i); Z=Z+col*np.where(e<1.03,.03+.03*pet,(.030+.045*pet)*np.exp(-(d/.085)**1.3)); Z=Z-col*.018*np.exp(-((d-.24)/.12)**2)*(e>1.03)
+    U,V=X.copy(),Y.copy()
+    if q>0 and len(C)>1:                                    # thumb and index take the cloth along; between them it stands up in a fold
+        (x0,y0,a0,b0),(x1,y1,a1,b1)=C[:2]; w0=np.exp(-(np.hypot(X-x0,Y-y0)/.44)**4); w1=np.exp(-(np.hypot(X-x1,Y-y1)/.40)**4); U=U+q*(DT[0]*w0+DI[0]*w1); V=V+q*(DT[1]*w0+DI[1]*w1)+r*(.030*w1-.022*w0)
+        cx,cy=(x0+a0+x1-a1)/2,(y0+y1)/2; f=X-cx-.05*(Y-cy)-.035*r*np.sin((Y-cy)*3); g=np.where(Y<cy,np.exp(-((Y-cy)/1.05)**2),np.exp(-((Y-cy)/.80)**2)); Z=Z+q*g*(.27*np.exp(-(f/.135)**2)-.045*np.exp(-((abs(f)-.36)/.15)**2))
+    return U,V,Z

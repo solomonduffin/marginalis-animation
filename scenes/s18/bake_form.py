@@ -1,0 +1,13 @@
+"""the many-armed one for the farewell, more solid than in scene 12 (own copies, that scene keeps its pictures): the night of its breast gets a lit side, a dark side and thin gold strands along the painter's own hair lines; the pink cloth of its lap gets deep red and every arm throws a small shadow on it, so that the lower arms do not look like glass. -> assets/cut/s18/form_body.png, form_breast.png, form_hair.png"""
+import numpy as np, cv2; from PIL import Image
+F='assets/cut/s12/form/'; rd=lambda n:np.asarray(Image.open(F+n).convert('RGBA')).astype(np.float32)/255.; sv=lambda a,n:(Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8)).save('assets/cut/s18/'+n),print(n,a.shape)); ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(np.clip((x-a)/(b-a),0,1))
+def form(h,w,cx,cy,rx,ry):
+    y,x=np.mgrid[:h,:w]; u,v=(x-cx)/rx,(y-cy)/ry; return u,v,-.80*u-.60*v          # l: 1 on the lit upper left, -1 on the side away from the light
+h=rd('hair2.png'); b=rd('breast2.png'); H,W=h.shape[:2]; u,v,l=form(H,W,.50*W,.52*H,.50*W,.62*H); g=b[...,:3].mean(-1); hp=cv2.GaussianBlur(g,(0,0),1.2)-cv2.GaussianBlur(g,(0,0),6); st=ss(.012,.055,hp); lit=ss(-.05,.85,l); dk=ss(.0,.95,-l); rim=ss(.72,1.02,np.hypot(u,v)); m=cv2.GaussianBlur(b[...,:3],(0,0),3.); br=np.sqrt(((m-np.median(m[300:600,700:1000].reshape(-1,3),0))**2).sum(-1)); st=st*cv2.GaussianBlur(cv2.erode((br<.12).astype(np.float32),np.ones((17,17))),(0,0),4)          # only where there is hair
+c=h[...,:3]*(1+.75*lit-.62*dk)[...,None]*(1-.45*rim)[...,None]; c=c+(st*(.10+.62*lit)*(1-.6*rim))[...,None]*np.array([.80,.58,.20]); c=c+(st*dk*.10)[...,None]*np.array([.35,.35,.9]); h[...,:3]=c; sv(h,'form_hair.png')
+def cloth(n,out,K,y0,y1,yl,hl):
+    """K: size of the picture against the scan; y0, y1: where the cloth begins, yl, hl: middle and half height of the lap, scan pixels from the top"""
+    q=rd(n); H,W=q.shape[:2]; y,x=np.mgrid[:H,:W]; s=K/.5; p=np.array([.80,.47,.46]); B=lambda a,r:cv2.GaussianBlur(a,(0,0),r*s); m=B(q[...,:3],2.); d=np.sqrt(((m-p)**2).sum(-1)); bl=B(q[...,:3],3.); c=(1-ss(.20,.30,d))*(1-ss(.09,.15,bl[...,1]-bl[...,2]))*ss(.08,.16,bl[...,0]-bl[...,1])*ss(y0*K,y1*K,y); c=B(c.astype(np.float32),1.5)
+    arm=((1-c)*q[...,3]).astype(np.float32); sh=B(np.roll(np.roll(arm,int(16*s),0),int(10*s),1),9)*c; l=form(H,W,.5*W,yl*K,.52*W,hl*K)[2]; sd=1+.22*ss(0,.8,l)-.50*ss(0,.9,-l)
+    q[...,:3]=q[...,:3]*(1-c[...,None])*(1+.12*ss(0,.8,l)-.30*ss(.2,.9,-l))[...,None]+c[...,None]*q[...,:3]*np.array([.66,.22,.26])*(sd*(1-.62*sh))[...,None]; sv(q,out)
+cloth('body2.png','form_body.png',.5,1719,1813,2208,1577); cloth('breast2.png','form_breast.png',.8,1725,1819,2214,1577)

@@ -21,8 +21,9 @@ def hand(f):
     if len(ys)<50: cv2.imwrite(o,np.zeros((H,W,4),np.uint8)); return
     y0,y1,x0,x1=max(0,ys.min()-6),min(H,ys.max()+7),max(0,xs.min()-6),min(W,xs.max()+7); s=np.s_[y0:y1,x0:x1]; al,L,Q=al[s],L[s],Q[s]; R=Q[...,:3]/np.maximum(Q[...,3:4],.02)*(HI-LO)+LO; x,y,z=R[...,0],R[...,1],R[...,2]
     v=(L@np.array([.42,.44,.14],np.float32)); blue=np.clip((L[...,2]-L[...,0])*1.5,0,1); n0,n1,n2=[samp(n,x*.9+y*.55,z*.9+y*.35) for n in NS]
-    v=np.clip((v-.10)*1.10,0,1.02)+.022*n1+.012*n2; C=np.stack([np.interp(v,RV,RC[:,i]) for i in range(3)],-1).astype(np.float32); C*=(1+.035*n0+.03*n2)[...,None]; C+=(n0*np.clip(v,0,1))[...,None]*np.array([2,-4,-4.])
+    v=np.clip((v-.10)*1.10,0,1.02)**1.55*.97+.022*n1+.012*n2; C=np.stack([np.interp(v,RV,RC[:,i]) for i in range(3)],-1).astype(np.float32); C*=(1+.035*n0+.03*n2)[...,None]; C+=(n0*np.clip(v,0,1))[...,None]*np.array([2,-4,-4.])
     C=C*(1-.62*blue[...,None])+np.array([74,104,190.])*(.25+v)[...,None]*.62*blue[...,None]
+    PD=np.min([np.hypot(np.hypot(x-(a0+(b0-a0)*np.clip((z-.2)/.85,0,1)),y-.03)*1.,0)-.17 for a0,b0 in((-.24,-.35),(-.08,-.115),(.09,.12),(.22,.33))],0)*(z>.15)+0*z; PD=np.where(z<.2,0,PD); PD=PD+np.clip(z-1.0,0,9)*2
     dk=np.zeros_like(v); warm=np.zeros_like(v); nail=np.zeros_like(v); lun=np.zeros_like(v); ne=np.zeros_like(v)
     for n,J,r,Rs in B:
         for k in(1,2,3): warm+=(.5,.6,1.)[k-1]*np.exp(-((x-J[k][0])**2+(y-J[k][1])**2+(z-J[k][2])**2)/(r[k]*1.2)**2)
@@ -33,24 +34,31 @@ def hand(f):
     C+=np.clip(warm,0,1.2)[...,None]*np.array([10,-14,-14.])*np.clip(v*1.4,0,1)[...,None]
     NC=np.array([246,196,168.])*(.34+.72*np.clip(v,0,1))[...,None]; C=C*(1-.75*nail[...,None])+NC*.75*nail[...,None]; C+=lun[...,None]*np.array([12,24,26.])
     gz=lambda p: np.maximum(np.hypot(*np.gradient(p)),1e-4)
-    sp=.0172; ph=(z+.10*y+.012*n0+.0022*n1)/sp; g=gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.5)); px=np.clip(1/g,3.2,30.); dark=(.05+.95*sm(.80,.14,v))*(1-.75*nail); I=line(ph,np.clip(.06+.46*dark,0,.56)*(dark>.02),px)
-    ph2=(z*.62+x*1.0+.35*y+.010*n0)/(.0205); px2=np.clip(1/gz(cv2.GaussianBlur(ph2.astype(np.float32),(0,0),1.5)),3.2,30.); d2=sm(.40,.10,v); I=np.maximum(I,line(ph2,.36*d2,px2)*(d2>.03)*.8)
-    hi=sm(.70,.96,v)*(1-nail); Wt=line(ph+.5,.05+.26*hi,px)*(hi>.03)
+    # the strokes follow each finger: along its bones, slanting across it, only where it is dark; they swell into the shadow and run out into the light
+    SW=np.exp(-np.clip(PD-.01,0,9)/.035)*1.; SS=SW*z; LAT=SW*0.; 
+    for n,J,r,Rs in B:
+        l0=J[0][2]
+        for k in range(3):
+            u=J[k+1]-J[k]; ln_=np.linalg.norm(u); u=u/ln_; w=[x-J[k][0],y-J[k][1],z-J[k][2]]; a_=w[0]*u[0]+w[1]*u[1]+w[2]*u[2]; tt=np.clip(a_/ln_,0,1); d=np.sqrt(sum((w[i]-u[i]*ln_*tt)**2 for i in range(3)))-(r[k]+(r[k+1]-r[k])*tt); sd=Rs[k][:,0]; q=np.exp(-np.clip(d+.02,0,9)/.018)*3; SW+=q; SS+=q*(l0+a_); LAT+=q*((w[0]*sd[0]+w[1]*sd[1]+w[2]*sd[2])/r[k]); l0+=ln_
+    s_=SS/SW; lat=np.clip(LAT/SW,-1.2,1.2); swell=v+.030*n1+.045*n0
+    sp=.0205; ph=(s_-.050*lat-.030*(1-lat**2)+.0035*n0+.0012*n1)/sp; px=np.clip(1/gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.2)),3.0,30.); dark=sm(.66,.10,swell)*(1-.55*nail); I=line(ph,.62*dark**.85,px)*sm(.02,.10,dark)
+    ph2=(s_+.085*lat+.0035*n1)/.0225; px2=np.clip(1/gz(cv2.GaussianBlur(ph2.astype(np.float32),(0,0),1.2)),3.0,30.); d2=sm(.30,.06,swell)*(1-nail); I=np.maximum(I,line(ph2,.40*d2,px2)*(d2>.03)*.85)
+    hi=sm(.80,1.0,v)*(1-nail); Wt=line(ph+.5,.20*hi,px)*(hi>.05)
     disc=np.zeros_like(v); m=(Q[...,3]>.9)
     for c_ in(x,z,y): k=c_.astype(np.float32); disc=np.maximum(disc,cv2.dilate(k,np.ones((3,3)))-cv2.erode(k,np.ones((3,3))))
     disc=np.where(cv2.erode(m.astype(np.uint8),np.ones((5,5)))>0,sm(.10,.20,disc),0); disc=cv2.GaussianBlur(disc.astype(np.float32),(0,0),.8)
     ed=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5); ink=np.clip(3.0+.8*n1-ed,0,1)*(al>.02)
     ik=np.array([58,20,22.]); 
     def lay(C,a,c): a=np.clip(a,0,1)[...,None]; return C*(1-a)+np.asarray(c)*a
-    C=lay(C,dk*.62,(92,36,30)); C=lay(C,ne*.8,(104,44,36)); C=lay(C,I*.80,ik); C=lay(C,Wt*.85,(255,246,226)); C=lay(C,np.maximum(ink*.9,disc*.85),(40,14,20))
+    C=lay(C,dk*.78,(92,36,30)); C=lay(C,ne*.8,(104,44,36)); C=lay(C,I*.80,ik); C=lay(C,Wt*.38,(255,246,226)); C=lay(C,np.maximum(ink*.9,disc*.85),(40,14,20))
     # below the wrist the arm is no longer flesh: night, and the lines of the engraver in gold
-    zz=z+.10*n0+.05*n1; fl=sm(.02,.92,zz); go=sm(-1.5,.35,zz); gold=np.array([236,182,84.]); night=np.array([16,30,86.])*(1+.2*n1)[...,None]; ln=np.clip(np.maximum(line(ph,.16+.30*np.clip(v,0,1),px),ink),0,1); N=lay(night,ln*(.25+.95*np.clip(v*1.2,0,1)),gold); aa=al*np.clip(np.maximum(fl,go*np.maximum(.80*sm(-1.1,.45,zz),ln)),0,1); C=C*fl[...,None]+N*(1-fl[...,None])
+    zz=z+.022*n0+.014*n1; fl=sm(-1.05,-.20,zz); go=sm(-2.3,-.9,zz); gold=np.array([236,182,84.]); night=np.array([16,30,86.])*(1+.2*n1)[...,None]; ln=np.clip(np.maximum(line(ph,.16+.30*np.clip(v,0,1),px),ink),0,1); N=lay(night,ln*(.25+.95*np.clip(v*1.2,0,1)),gold); aa=al*np.clip(np.maximum(fl,go*np.maximum(.80*sm(-1.9,-.6,zz),ln)),0,1); C=C*fl[...,None]+N*(1-fl[...,None])
     O=np.zeros((H,W,4),np.uint8); O[s]=np.dstack([C[...,::-1],aa*255]).clip(0,255).astype(np.uint8); cv2.imwrite(o+'.tmp.png',O,[cv2.IMWRITE_PNG_COMPRESSION,1]); os.replace(o+'.tmp.png',o)
 REF=np.array([1.0,.985,.965])
 def shade(f):
     o=f'{OUT}/shade/{f:05d}.png'
     if os.path.exists(o) and not FORCE: return
-    a=rd(f'{IN}/p{f:05d}.png'); al=a[...,3:4]; pm=up(np.dstack([a[...,:3]*al,al])).clip(0,1); al=pm[...,3:4]; c=pm[...,:3]/np.maximum(al,.02); c=(c/REF)
+    a=rd(f'{IN}/p{f:05d}.png'); al=a[...,3:4]; pm=up(np.dstack([a[...,:3]*al,al])).clip(0,1); al=pm[...,3:4]; c=pm[...,:3]/np.maximum(al,.02); c=(c/REF)*1.10
     if f in(F0,): print('light on the sheet',np.percentile(c[al[...,0]>.9],[5,50,95],axis=0).round(2) if (al>.9).any() else '')
     c=np.clip(c,0,1)**1.12; O=np.dstack([c[...,::-1],al]); cv2.imwrite(o+'.tmp.png',(O*255).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1]); os.replace(o+'.tmp.png',o)
 if __name__=='__main__':

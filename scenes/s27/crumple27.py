@@ -18,13 +18,14 @@ CREST=curve([(0,-1500),(NONE,-1420),(.55,-820),(.95,-150),(1.35,90),(2.0,130),(2
 CAMX=curve([(0,0),(.70,0),(1.05,90),(1.5,430),(2.1,900),(2.65,1270),(3.1,1390),(3.7,1340),(4.5,1280)])
 CAMY=curve([(0,0),(.7,0),(1.2,-95),(1.75,-20),(2.3,-90),(2.9,-15),(3.3,14),(4.5,0)]); ZOOM=curve([(0,1),(.6,1),(1.4,1.13),(2.5,1.12),(3.4,1.03),(4.5,1.0)]); ROLL=curve([(0,0),(.55,0),(1.2,-6),(1.75,-2.6),(2.35,-6),(2.95,-2.2),(3.35,1.2),(4.5,-.8)])
 AMP=curve([(0,.8),(.6,.86),(1.3,1.),(2.7,1.),(3.3,.8),(4.5,.6)])          # how high the crest is
-HELL=curve([(0,-1700),(1.5,-1500),(2.1,-1080),(2.7,-700),(3.2,-430),(3.8,-260),(4.15,-200),(4.5,60),(5.,420)])      # screen x of hell's torn edge
+HELL=curve([(0,-900),(.85,-760),(1.5,-660),(2.1,-560),(2.7,-470),(3.2,-360),(3.8,-230),(4.15,-160),(4.5,60),(5.,420)])      # screen x of hell's torn edge
 PULSE=curve([(0,0),(.9,0),(1.2,1),(3.0,1),(3.6,0),(4.5,0)])          # a second, lower swell runs behind the first: what is broken already heaves once more
 SHOVE=curve([(0,0),(2.9,0),(3.3,60),(3.8,95),(4.2,110),(4.5,190),(5.,300)])          # hell leans on what is left
-FIRE=curve([(0,0),(1.4,0),(2.4,.45),(3.3,1.),(4.5,1.)])
+FIRE=curve([(0,.6),(.85,.7),(2.4,.8),(3.3,1.),(4.5,1.)])
+LAND=None          # when the top of the castle comes down (set by scene.py)
 def shake(t):
     """the blow: the whole picture jumps for three frames, then stands dead still until the wave comes in at 0.4 s. HIT=False if the blow is already in the shot before"""
-    x,y=((0,0),(38,-9),(-24,7),(11,-3))[int(t*24+.01)] if HIT and t*24<3.99 else (0,0); g=ramp(t,.42,.8)*(1-ramp(t,3.0,4.3)); p=int(t*24); return x+g*(rnd(p,1)-.5)*13,y+g*(rnd(p,2)-.5)*17
+    x,y=((0,0),(38,-9),(-24,7),(11,-3))[int(t*24+.01)] if HIT and t*24<3.99 else (0,0); d=t-LAND if LAND else -1; x+=26*math.exp(-d*9)*math.cos(d*46) if d>=0 else 0; y+=14*math.exp(-d*9)*math.sin(d*50) if d>=0 else 0; g=ramp(t,.42,.8)*(1-ramp(t,3.0,4.3)); p=int(t*24); return x+g*(rnd(p,1)-.5)*13,y+g*(rnd(p,2)-.5)*17
 WAVEK=curve([(0,0),(.4,0),(1.1,1.),(3.2,1.),(3.9,.85),(5.,.85)])
 def f0(z): return F/(F+z)
 def front(t,z): return CREST(t)+CAMX(t)*f0(z)-(.055*z if z<3000 else 165+.01*(z-3000))          # the crest in the coordinates of a sheet in depth z; the distance follows a little later
@@ -59,7 +60,7 @@ class Card:
             m=(sh==s_)&(v<yh)
             if np.any(m): b=np.radians(deg)*np.clip(Es[m],0,1.35); L=(yh-v[m]); y2=np.where(m,y2+(yh-v)*(1-math.cos(1)*0-np.cos(np.radians(deg)*np.clip(Es,0,1.35))),y2); out=np.where(m,out+(yh-v)*np.sin(np.radians(deg)*np.clip(Es,0,1.35)),out)
         if c.late and own and t>c.late[1]:          # the top of the keep breaks off, tips over to the right and falls behind the heap
-            m=sh==c.late[0]; f=min(1.,(t-c.late[1])/.75); j=np.where(m)[0][int(np.argmax((x2+.6*y2)[m]))]; X0,Y0=x2[j],y2[j]; b=math.radians(104*f**1.8+(5*math.sin(f*40)*(f<.25))); co,si=math.cos(b),math.sin(b); dx,dy=x2[m]-X0,y2[m]-Y0; x2[m]=X0+co*dx-si*dy+90*f**1.5; y2[m]=Y0+si*dx+co*dy+230*f**2.2
+            y2=np.where(sh==c.late[0],y2+9000,y2)          # from here on it is keepfall() in scene.py
         c.ym=ym; W=c.world(x2,y2,v,out); return W,Ev,Es,lift
     def ready(c,R):
         c.ym=(c.box[1]+c.box[3])/2
@@ -155,7 +156,7 @@ class Crumple:
         c['verge']=card('verge',box=(-1240,418,680,640),panel=180,row=150,shard=620,seed=14,up=.5,H=560,k=.62,ki=.76,rot=14,amp=.6)
         c['near_grass']=card('near_grass',box=(760,436,2824,680),panel=180,row=150,shard=620,seed=15,up=.5,H=560,k=.62,ki=.76,rot=14,amp=.6)
         c['tree']=Card('tree',T(K+'tree_flora3.png'),*(lambda t:(2206-.62*680*t[0]/t[1],394-680,680/t[1]))(T(K+'tree_flora3.png').size),0,box=(2206-.62*680*T(K+'tree_flora3.png').size[0]/T(K+'tree_flora3.png').size[1],-286,2206+.38*680*T(K+'tree_flora3.png').size[0]/T(K+'tree_flora3.png').size[1],394),panel=150,row=170,shard=9999,seed=19,up=.1,H=640,k=.62,ki=.84,rot=0,rb=24,amp=.55)
-        g=c['castle'].g; k_=g.ns//2; g.rnd[:k_]=g.rnd[k_:]; g.sc[:k_,0]=g.sc[k_:,0]; g.sb[:k_]=g.sb[k_:]; c['castle'].late=(0,3.45)          # upper and lower half move as one piece until then
+        g=c['castle'].g; k_=g.ns//2; g.rnd[:k_]=g.rnd[k_:]; g.sc[:k_,0]=g.sc[k_:,0]; g.sb[:k_]=g.sb[k_:]; c['castle'].late=(0,3.95)          # upper and lower half move as one piece until then
         for k_ in c.values(): k_.ready(s.R)
         # what lies flat on the ground at rest goes with it: the furrow and the clods on the field, the flowers on the meadow
         a=s.A['earth']; b=premul_tex(S,a); c['furrow']=Card('furrow',b,-960,-540,1.,c['field'].z,box=c['field'].box,panel=165,row=150,shard=520,seed=12,rake=.9,up=.85,out=.35,H=640,k=.62,ki=.74,rot=12,amp=.55,like=c['field']); c['furrow'].ready(s.R)

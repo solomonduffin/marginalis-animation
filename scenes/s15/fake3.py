@@ -22,10 +22,10 @@ def frame(n):
             if q['kind']=='N' and math.hypot(*(m[:2]-geo.ARC[:2]))>geo.ringN(q['k']): continue
             if nn@(p-m)<0: nn=-nn; cc=np.array([.86,.80,.68])
             A.append((float(Q[t,2].mean()),0,(Q[t,:2]+[960,540],cc*(.35+.9*max(-(nn@SUN),0)*2.2 if abs(nn[2])<.99 else .95))))
-    if q['kind']!='B':
+    if 1:
         for w,M,k_ in geo.place(q['t'],q['tp'],q['V'],CF[0]):
-            if M is None or w.get('name')=='marotte' or q['kind']=='F' and 'path' in w: continue
-            t=w['tex']%k_ if 'path' in w else w['tex']; u0,v0,u1,v1=w.get('crop',(0,0,1,1)); P=np.array([(-w['w']/2,0,0),(w['w']/2,0,0),(w['w']/2,0,w['h']),(-w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3]; e=geo.pxc(P,CF)
+            if M is None or w.get('name')=='marotte' or q['kind'] in 'BF' and 'path' in w: continue
+            M=geo3.carry(q)@M; t=w['tex']%k_ if 'path' in w else w['tex']; u0,v0,u1,v1=w.get('crop',(0,0,1,1)); P=np.array([(-w['w']/2,0,0),(w['w']/2,0,0),(w['w']/2,0,w['h']),(-w['w']/2,0,w['h'])])@M[:3,:3].T+M[:3,3]; e=geo.pxc(P,CF)
             if e[:,2].min()>.3: A.append((float(e[:,2].mean())-.2,1,(t,(u0,v0,u1,v1),e[:,:2]+[960,540])))
     for z,kd,a in sorted(A,key=lambda a:-a[0]):
         if kd==0: pa=skia.Path(); pa.addPoly([skia.Point(float(x),float(y)) for x,y in a[0]],True); c.drawPath(pa,skia.Paint(AntiAlias=True,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=1.,Color4f=K(a[1]*(1-.4*d))))

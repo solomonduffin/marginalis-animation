@@ -6,4 +6,6 @@ for f in range(int(A[3])):
     p=os.path.abspath(f'{A[2]}/{f:05d}.png')
     if os.path.exists(p): continue
     GT=f/24.; build('out/frames3d/s33/slices/00084.npz',3.5); s.render.filepath=p; bpy.ops.render.render(write_still=True); print('FRAME',f)
+if 1:          # in the same turn of the graphics card: the row of leaves
+    print('LEAVES',flush=True); sys.argv=sys.argv[:sys.argv.index('--')+1]+['rd18','list','out/frames3d/s18/leaf',','.join(map(str,range(29))),'1920','64']; exec(compile(open('scenes/s18/bl_reader18.py',encoding='utf-8').read(),'bl_reader18.py','exec'))
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

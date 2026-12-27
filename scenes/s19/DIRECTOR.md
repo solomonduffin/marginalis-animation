@@ -18,4 +18,7 @@ longest length 17 s (limit of round 1; the next brief may change it)
 Built last, in one go with s18. **The running jokes end on the last page** (chaos_plan.md section 3): the scarf wound round the one with the long neck, the knitter's hands in his lap; the umbrella open over the snail's tail under dripping blue paint; the horned one with its chick at the door of a little house in the vine; the green cloth on the washing line, two claws below its hem; the wrong paper devil holds the hand of the red child, its smile turned round; the rider of the sow faces forwards and does not like it; on the real wood beside the page lies one gold star (the broom). Small, each with one hinge at most, in the 4 s loop of 32 poses. Peace stays the one feeling; the snail keeps the acting. First cloth, scarf, nest: the strongest.
 After a new s18: scenes/s19/keep18.py, final of s19, scenes/s19/join.py. Old 3D frames where possible.
 
+## The page of s18 has changed (27 December, 09:45)
+The last picture of s18 is new (the child wears the daisy, the poet's hands are empty). Before your next final: `python scenes/s19/keep18.py`, then the final, then `python scenes/s19/join.py`. The first frame of s19 must equal the last frame of out/scenes/s18.mp4.
+
 longest length 16 s

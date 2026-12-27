@@ -18,10 +18,19 @@ def same(n):
         lo,hi=sorted((int(u0*w_),int(u1*w_))); a=a.copy(); a[:,:lo]=0; a[:,hi:]=0; a=cv2.GaussianBlur(a,(0,0),3); m=np.maximum(m,cv2.warpPerspective(a,cv2.getPerspectiveTransform(np.float32([(u0*w_,h_),(u1*w_,h_),(u1*w_,0),(u0*w_,0)]),((e[:,:2]+[960,540])*s).astype(np.float32)),(1280,720),flags=cv2.INTER_AREA).astype(np.float32)/255)
     old=cv2.resize(rd(f'out/frames3d/s15_r1/{n:05d}.png'),(1280,720),interpolation=cv2.INTER_AREA); new=cv2.resize(rd(f'{A}{n:05d}.png'),(1280,720),interpolation=cv2.INTER_AREA); d=cv2.GaussianBlur(np.abs(cv2.blur(old,(5,5))-cv2.blur(new,(5,5))).max(-1),(0,0),1.5)
     return cv2.GaussianBlur(np.clip((m-.45)*3,0,1),(0,0),.8)*np.clip((34-d)/12,0,1)
+def joints(n,a):
+    """B and F: the castle stands on four strips; seen from here their dark sides show as black bars. They are filled with the wall beside them"""
+    q=geo3.state(n); m=np.zeros((H,W),np.uint8); l=a.mean(-1)
+    for w,M,_ in geo.place(q['t'],q['tp'],q['V'],q['cam'][0]):
+        if M is None or 'castle' not in w['tex']: continue
+        for s in (-1,1):
+            e=geo.pxc(np.array([(s*w['w']/2,0,z) for z in (0.,w['h']*.86)])@M[:3,:3].T+M[:3,3],q['cam'])[:,:2]+[960,540]; r=max(abs(e[0,1]-e[1,1])*.024,4.); cv2.fillPoly(m,[np.int32([e[0]+[-r,0],e[0]+[r,0],e[1]+[r,0],e[1]+[-r,0]])],255)
+    m[l>96]=0; m=cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((9,3),np.uint8)),np.ones((5,7),np.uint8)); return cv2.inpaint(a.clip(0,255).astype(np.uint8),m,5,cv2.INPAINT_TELEA).astype(np.float32) if m.any() else a
 def frame(n):
     a=up(rd(f'{A}{n:05d}.png'),W,H)
+    if 2600<=n<2700 or n>=3000: a=joints(n,a)
     if n in range(2400,2450) and os.path.exists(f'out/frames3d/s15_rk/{n:05d}.jpg'): m=cv2.resize(same(n),(W,H))[...,None]; o=rd(f'out/frames3d/s15_rk/{n:05d}.jpg'); a=grain(a)*(1-m)+o*m
-    elif n<2745: a=grain(a,n//3 if n>=2600 else 0)
+    elif n<2745 or n>=3000: a=grain(a,n//3 if n>=2600 else 0)
     return a
 def home():
     """the close view: 1970 x 1110 out of a picture 3264 wide"""

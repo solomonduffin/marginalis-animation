@@ -20,14 +20,21 @@ def blow(c,amp,sig=62.,lift=0.):
         cx+=(-1,1)[i]*amp*.45; w=np.exp(-((X-cx)**2+(Y-cy)**2)/(2*sig*sig)); dx+=amp*w*(X-cx)/sig*1.0+(-1,1)[i]*amp*w*.55; dy+=amp*w*(Y-cy)/sig*.9
     p=c.copy(); p[...,:3]*=p[...,3:]/255.; m=cv2.remap(p,(xx-dx*K),(yy-dy*K),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)); al=np.clip(m[...,3:],0,255); m[...,:3]=np.clip(m[...,:3]/np.maximum(al/255.,.02),0,255); m[...,3:]=al; return m
 def shade(c,amp,red):
-    """the light on two round cheeks, and the blood that goes to his head"""
-    X,Y=(xx-C0)/K+200,(yy-C0)/K+200; rgb=c[...,:3]
+    """the light on two round cheeks and the blood in his head, cut like the rest of the face: curved lines that swell in the shadow and thin out to dots towards the light. No soft gradients. The red fire lies on his right and lower side, his left upper rim is in shadow"""
+    X,Y=(xx-C0)/K+200,(yy-C0)/K+200; rgb=c[...,:3]; k=min(1.,amp/30.); wob=G(rs.normal(0,1,(N,N)).astype(np.float32),14)*22; dots=G(rs.normal(0,1,(N,N)).astype(np.float32),1.7)*5.2
+    aa=lambda v,w=.22:np.clip(v/w+.5,0,1)
     for i,(cx,cy) in enumerate(CH):
-        cx+=(-1,1)[i]*amp*.75; R=36+amp*.95; d=np.hypot(X-cx,Y-cy)/R; hi=np.exp(-((X-cx+R*.30)**2+(Y-cy+R*.36)**2)/(2*(R*.30)**2)); k=min(1,amp/30.)
-        bl=np.exp(-(d/.80)**4)*(.18+.50*red); rgb=rgb*(1-bl[...,None])+rgb*np.array([1.04,.52,.36])*bl[...,None]
-        sh=np.clip((d-.55)/.45,0,1)*np.clip((1.12-d)/.10,0,1)*np.clip(((X-cx)+(Y-cy)*1.3)/R*.8+.35,0,1); rgb=rgb*(1-.42*k*sh[...,None])
-        rgb=rgb+(np.array([255.,246.,205.])-rgb)*(.75*k*hi)[...,None]
-    face=np.exp(-(np.hypot(X-200,Y-200)/190)**6); rgb=rgb*(1-red*face[...,None]*.55)+rgb*np.array([1.10,.62,.42])*red*face[...,None]*.55; c[...,:3]=np.clip(rgb,0,255); return c
+        cx+=(-1,1)[i]*amp*.75; R=36+amp*.95; u_,v_=(X-cx)/R,(Y-cy)/R; d=np.hypot(u_,v_); z=np.sqrt(np.clip(1-d*d,0,1)); lam=np.clip(-.50*u_-.58*v_+.64*z,-1,1); D=np.clip(.80-lam,0,1)*(d<1)*k; edge=aa(1-d,.03)
+        flush=aa(.62+.10*red-np.hypot(u_-.10,v_-.12)+dots*.10,.05)*(.25+.45*red); rgb=rgb*(1-flush[...,None])+rgb*np.array([1.06,.62,.44])*flush[...,None]          # blood: one flat wash with a dotted border
+        lit=aa(lam-.86+dots*.05,.04)*edge*k*.75; rgb=rgb*(1-lit[...,None])+np.array([255.,232.,168.])*lit[...,None]
+        q=np.hypot(X-(cx-R*.62),Y-(cy-R*.70))+wob*.10; l1=np.abs((q/5.4)%1-.5)*2; ink=aa(D*1.02-l1-.10)*(D>.10)
+        q2=(X-cx)*.86-(Y-cy)*.52+wob*.10+((X-cx)**2+(Y-cy)**2)/(R*3.2); l2=np.abs((q2/5.8)%1-.5)*2; ink=np.maximum(ink,aa((D-.60)*1.9-l2)*(D>.6))
+        st=aa(dots*.9-1.10+D*1.3,.3)*(D>.03)*(D<.42); ink=np.maximum(ink,st*.8)*edge; rgb=rgb*(1-ink[...,None])+np.array(INK)*ink[...,None]
+        o=np.clip((1.16-d)/.03,0,1)*np.clip((d-1.)/.02,0,1)*((u_+v_*1.2)>.35); l3=np.abs(((X+Y*.6)/4.6)%1-.5)*2; o=o*aa(.62*k-l3); rgb=rgb*(1-.85*o[...,None])+np.array(INK)*.85*o[...,None]          # his shadow on the face beside it
+    face=np.exp(-(np.hypot(X-200,Y-200)/190)**6); rgb=rgb*(1-red*face[...,None]*.55)+rgb*np.array([1.08,.66,.44])*red*face[...,None]*.55
+    side=((X-200)*.62+(Y-200)*.78)/200; rr=np.hypot(X-200,Y-200)/200; hot=np.clip(side*1.1,0,1)*red; rgb=rgb*(1-hot[...,None]*.55)+rgb*np.array([1.14,.52,.30])*hot[...,None]*.55
+    dk=np.clip(-side*1.25-.30,0,1)*red*(rr<1.02); l4=np.abs(((X*.62+Y*.78+wob*.12+rr*rr*14)/5.)%1-.5)*2; q=aa(dk*1.05-l4)*(dk>.08); rgb=rgb*(1-(.75*q)[...,None])+np.array((96.,24.,40.))*(.75*q)[...,None]; rgb=rgb*(1-(dk*.35)[...,None])+rgb*np.array([.74,.50,.62])*(dk*.35)[...,None]
+    c[...,:3]=np.clip(rgb,0,255); return c
 def pen(c,fn):
     sf=skia.Surface(N,N); cv=sf.getCanvas(); cv.clear(0); cv.translate(C0,C0); cv.scale(K,K); cv.translate(-200,-200); fn(cv); im=np.array(sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)).astype(np.float32); A=im[...,3:]/255.; g=1+.05*G(rs.normal(0,1,(N,N)).astype(np.float32),1.2)[...,None]*2; al=c[...,3:]/255.
     c[...,:3]=c[...,:3]*(1-A)+np.clip(im[...,:3]*g,0,255)*A; c[...,3:]=255*np.maximum(al,A); return c
@@ -88,4 +95,4 @@ F['c3']=make('sun_c3',58,.85,lambda cv:([tight(cv,x,y-2,30) for x,y in E_],purse
 F['pop']=make('sun_pop',14,.55,lambda cv:(two(cv,look=(0,0),brow=16,tilt=-.7,rx=35,ry=37,pr=8),blast(cv)))
 W=np.zeros((560*2,560*4,3),np.uint8)+np.array([52,82,92],np.uint8)
 for i,(n,c) in enumerate(F.items()): q=cv2.resize(c,(560,560),interpolation=cv2.INTER_AREA); y,x=i//4*560,i%4*560; al=q[...,3:]/255.; W[y:y+560,x:x+560]=W[y:y+560,x:x+560]*(1-al)+q[...,:3]*al
-cv2.imwrite('out/s29w/faces.jpg',W[...,::-1])
+import os; os.makedirs('out/s29w',exist_ok=True); cv2.imwrite('out/s29w/faces.jpg',W[...,::-1])

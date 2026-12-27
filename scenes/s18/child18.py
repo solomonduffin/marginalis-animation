@@ -27,6 +27,10 @@ def red(S,x,y,r,fn):
     """the red comes back from the place that was touched"""
     with S.group(keep=True) as m: S.points([(x,y)]*5,[2.*r]*5,(1.,1.,1.,1.))
     with S.group(mask=m['tex']): fn()
+def over(S,x,y,r,fn):
+    """only what lies within r of x, y: its fingers over the hand it holds"""
+    with S.group(keep=True) as m: S.points([(x,y)]*5,[2.*r]*5,(1.,1.,1.,1.))
+    with S.group(mask=m['tex']): fn()
 # film pose | body, head, lean, tilt, body mirrored, head mirrored, x, y (from its place)
 A=[(4.0,('awe','o',0,0,0,0,0,0)),(4.125,('awe','front',-3,4,0,0,0,-28)),(4.25,('awe','front',4,-5,0,0,0,4)),(4.375,('awe','up',0,0,0,0,0,0)),(4.625,('reach','smile',-3,-4,1,1,0,0)),(5.0,('reach','smile',-1,3,1,0,0,0)),(5.5,('reach','smile',-3,-3,1,1,0,0))]
 P=[(6.75,('awe','hit',14,6,0,0,10,-24)),(6.875,('awe','hit',19,10,0,0,18,-4)),(7.0,('drop','o',-9,-6,0,0,8,0)),(7.125,('drop','front',4,4,0,0,0,0)),(7.375,('reach','smile',-2,3,1,0,0,0)),(8.25,('reach','smile',-2,-3,1,1,0,0)),(8.375,('reach','front',-1,0,1,0,0,0)),(8.625,('reach','wink',-1,0,1,0,0,0)),(8.75,('reach','front',-1,2,1,0,0,0)),(9.0,('reach','smile',-1,5,1,0,0,0))]          # after the pull; q, the old clock
@@ -44,4 +48,5 @@ def home(S,t):
     hd=pick(p,[(-99,'smile'),(-6,'smile'),(-2.25,'up'),(-1.25,'wink'),(-1.125,'up'),(-.375,'smile'),(1.5,'wink'),(1.625,'smile'),(2.5,'o'),(2.875,'smile'),(3.5,'see'),(4.125,'front'),(4.375,'smile'),(5.0,'front'),(5.75,'wink'),(5.875,'front'),(7.,'smile')])
     if 4.375<=p<5.: hf=1          # it, too, sees the hare
     import jokes18 as JK; JK.front(S,t)
+    n=955*H/1000.; a=math.radians(ln); hx,hy=XH+math.sin(a)*n,y-math.cos(a)*n; S.sprite('assets/cut/s08/flower.png',hx+16,hy-38,h=112.,anchor=(372/560,640/960),rot=ln*.5+ti+16,shadow=.35,shadow_off=(4,6),shadow_blur=6,rim=.25)          # the poet's daisy: he has given it to the child, it wears it in its cap
     put(S,XH,y,bo,hd,ln,ti,0,hf)
