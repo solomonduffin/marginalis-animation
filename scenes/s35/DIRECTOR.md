@@ -5,4 +5,9 @@
 **To repair:** the front of the picture was too full: empty the land below, fewer leaves in front of the ground; two rocks on the rim look like posts; look why a frame takes 9 s and make it cheaper (measure first). This scene is the second to be dropped if time runs short: do not let it hold up others.
 **Blender at draft settings only:** `import sys; sys.path.append('kit'); from quality import cap; W,H,SPP=cap(1920,1080,160)`; through `tools/blend.py`, frames as pictures in `out/frames3d/s35/` so that a crash can go on where it stopped; measure one frame first; above 45 minutes for the scene make it simpler. The rig in out/check is the only copy: copy what you need into your scene folder or `assets/plates/s35/`, never change or delete it there.
 
-longest length 12 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **Cut 1.5 s** where the finished wheel only turns (about 5.5 to 7 s and 8.5 to 9.5 s): when the round is woven the leaves turn over, and we go in.
+2. Small as he is, the kneeling Fool on the emptied ground looks up at it, one clear pose of wonder with an open mouth, in light, in a free place. No close view.
+
+longest length 10.5 s

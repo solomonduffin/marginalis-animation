@@ -25,4 +25,15 @@ Solomon said yes: **the running jokes end in the mending and on the last page.**
 **Nothing of this may stand in front of, or at the same moment as, a story beat** (angel's hand, child, sewing, healing, poet and daisy, the step over the frame). Main jokes whole or not at all.
 The length stays 56.75 s. s17 is unchanged; s18 loads its code.
 
-longest length 56.75 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **The thread. Now a black gash with red strands hangs at his throat from the first second, and viewers read a bleeding wound.** Take it away from the throat. Until about 20 s there is nothing to see. Then, when nobody else moves, the child points to his breast: there the seam of the blue jacket is open (a clean tear in PAPER, light edges, two broken stitches, nothing dark, nothing wet) and a loose red end of yarn hangs out of it. A near view, 1.5 s. He looks down, surprised, takes the end and pulls: a long, soft, twisted thread. It is the same open seam in all later pictures.
+2. **The farewell (1 to 12 s) is too long and too even:** the great fish with the row of small pale figures, and the many-headed god go in overlapping, in half the time; minus 3 s. Card hand, winged eye and the angel keep their time.
+3. The child turns red again at his touch (about 19.5 s): 1 s longer, both faces in the picture.
+4. The daisy (about 44 to 46.5 s): 0.75 s longer, nearer, both faces: this answers the raised book at the beginning of the film.
+5. Hats (about 38 to 42 s) sit ON the heads and fit them, before they fly.
+6. The last page (from about 51.75 s): the giant head of the farmyard, the sow with her rider, the lantern and the offended sun must be found by a viewer who looks for them: each about twice as large, in a gap of the foliage, doing one small calm thing. Take the time from point 2.
+7. When the angel, the child and the thread leave (about 34 to 36 s) it must look like a farewell (a look or a hand), not like a fault.
+The last frame may change through point 6; write it down for s19.
+
+longest length 55.5 s

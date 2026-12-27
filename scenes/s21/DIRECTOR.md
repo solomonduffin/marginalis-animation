@@ -23,4 +23,10 @@ longest length 8.5 s (limit of round 1; the next brief may change it)
 4. The swan crosses the front with a wake from 7.0.
 **Frame 0 stays the untouched painting, exactly** (the book of s01 dives into it): compare it with out/handover/s21_first.png pixel by pixel.
 
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. The viewers call this the least alive picture of the film: "five people who mostly sit". **One clear, funny event that moves all of them, between about 1.5 and 5 s:** a goose (or swan) lands heavily on the bow; the boat tips, everybody leans the same way and holds on, the drinker's jug splashes, the player misses a stroke; the goose looks at them; the boat rocks back, they laugh. It must be the largest movement in the picture.
+2. The falconer, hat and hawk stay, but after the event and not at the same time; if there is too little room, make the greeting shorter.
+Same length, same calm water, same painted look.
+
 longest length 8.5 s

@@ -16,4 +16,11 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 ## The director has seen your first preview (27 December, 05:25)
 Beautiful from 5 s on; the crowd with its small lights before the many-headed one is better than the old scene. Keep it. Only: (1) 0 to 2 s: the last page of s31 is being made clearer (fewer, larger, solid garlands): take over the new scenes/s31/lastpage.py before your final. (2) The change of faces from glee to fear must be seen: the near view about half a second earlier and long enough for BOTH faces. (3) The clap, clap, clap of the folding chain needs its three clear steps.
 
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **The robe falls and the tower breaks at the same moment.** Losing the robe is a big step: its own beat of about 0.75 s (it slides off, he looks down at himself, small and in his own clothes) and only then the first crack. Take the time from the standing god at 8 to 9.5 s.
+2. Seen close, the red robe (10 to 11.4 s) is a flat box: shoulders, sleeves, folds.
+3. The last second is almost empty blue. Let his star travel through it and trail a few small stars. The last frame itself stays exactly out/handover/s12_last.png.
+4. If a small grey child stands beside the crown at about 3.5 to 5 s or 9.5 to 11 s without reason, take it out.
+
 longest length 18 s

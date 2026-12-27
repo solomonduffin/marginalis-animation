@@ -6,4 +6,10 @@
 **Settings:** etch.py with --w 1280 --h 720 --ss 2 at most.
 **First frame** = last frame of s15 (the ball). **Last frame:** the bare vellum with only the black bar line standing: in s37 this line is the Fool, seen edge-on. Agree place and height with s37 (out/handover/s36_last.png).
 
-longest length 15 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **Cut 2 s at 4.3 to 6.4 s:** the camera has arrived and an empty panel stands still. The ring of light comes at once and the castle is punched.
+2. During the flight (2.3 to 4 s) one huge part of the machine moves: a block slides along its beam, or a panel turns.
+3. The page with the single bar line at the end: at most 0.4 s without anything else happening. The last frame stays (s37 begins on it).
+
+longest length 13 s

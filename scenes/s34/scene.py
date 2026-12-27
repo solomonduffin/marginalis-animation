@@ -95,7 +95,7 @@ def yellow(S,t):
     pose={**q,**{k:v for k,v in pose.items() if k!='root'}}
     if 'blend' not in b:
         S.sprite(G+'stool.png',XF(-2.045),fl+4,h=.205*U,anchor=(.5,1),**SH)
-        if jug=='stool': S.sprite(G+'jug5.png',XF(-2.055),fl+4-.200*U,h=.165*U,anchor=(.5,1),**SH)
+        if jug=='stool': S.sprite(G+'jug5.png',XF(-2.055),fl+4-.170*U,h=.165*U,anchor=(.5,1),**SH)
         else: M=P.solve(XF(x),fl,H,pose=pose,t=t,seed=4); X,Y=P.point(M,'foreL',*S.yhand); S.sprite(G+'jug5.png',X,Y,h=.175*U,rot=-62 if tip else 4 if how=='sit' else 16,anchor=(.17,.36),**SH)
     P.draw(XF(x),fl,H,t=t,pose=pose,face=face,swap=swap,seed=4,**{**SH,**b})
 PAT=(38,36,-44,4,-10)
@@ -121,7 +121,7 @@ def village(S,t):
         foot(S,XF(-1.66),YF(-.195),2.02*U,b,.8,.28); b={**b,'contrast':.8,'bright':1.7,'opacity':b.get('opacity',1)*.8} if 'blend' in b else b; S.sprite(A+'house.png',XF((-2.62-.72)/2),YF((-.42+1.20)/2),w=1.90*U,**{**SH,**b})
     DI.draw(S,t,0.); DI.torn(S,t)
     cock(S,t); yellow(S,t); g=2*(int(p*2)%2)
-    T('sheep3.png',2.30,-.42,.24,e=.06,fw=.18); T('sheep1.png',2.02,-.30,.17,dy=g,fw=.24)
+    T('sheep3.png',2.36,.02,.21,e=.06,fw=.16); T('sheep1.png',2.08,.10,.15,dy=g,fw=.21)
     T('tree_round.png',-2.36,-.98,.44,flip=True,fw=.4); T('plough.png',-1.98,-1.18,.36,fw=.75)
     # the man in green: sun before him, sun behind him; he runs right round the first, the third stops him, he bolts to the others
     man(S,t,'green',[(0,1.30,-.42,True),(.75,1.30,-.42,True),(1.75,.40,-.33,True),(2.625,.40,-.33,True),(2.75,.40,-.33,False),(2.875,.40,-.33,False),(3.125,.02,-.52),(3.375,-.32,-.12),(3.625,.05,.27),(3.875,.36,-.05),(4.5,.74,-1.17,False),(14,.74,-1.17,True)],[(2.0,'shock'),(4.5,'scared')],acts=[(1.75,'idle'),(2.0,'look'),(4.5,'tremble'),(8.6,'look'),(12.25,'idle')],seed=7,hop=(2.125,2.625))

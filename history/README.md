@@ -3201,3 +3201,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **09:36  s39.** s39: final version 1
 
 [watch the clip](s39/0936_final.mp4)
+
+**09:41  s34.** s34: final version 6
+
+[watch the clip](s34/0941_final.mp4)

@@ -5,4 +5,10 @@
 **The path through the doors is planned: keep it.** Gold with bumps and worn places, glass from real panels: keep. Fine glass shimmers at half size: that is the size, not a fault. Rig: out/check/solid (prep_glass.py, r_rose.py), out/check/dim/c120.npz.
 **Blender at draft settings only:** `import sys; sys.path.append('kit'); from quality import cap; W,H,SPP=cap(1920,1080,160)`; through `tools/blend.py`, frames as pictures in `out/frames3d/s40/` so that a crash can go on where it stopped; measure one frame first; above 45 minutes for the scene make it simpler. The rig in out/check is the only copy: copy what you need into your scene folder or `assets/plates/s40/`, never change or delete it there.
 
-longest length 13 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **Cut 1.75 s:** after the journey through the red room the window comes back and turns a second time. Once is enough: out of the red room straight on into the lines.
+2. 10.4 to 10.7 s: the tangle in which all beams cross: let them grow one ring after another.
+The last picture and its clock stay exactly as they are (s16 begins on it).
+
+longest length 11.25 s

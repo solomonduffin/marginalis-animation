@@ -33,4 +33,11 @@ longest length 29 s (limit of round 1; the next brief may change it)
 Rigs: scenes/s16/render3d.py, tools/mathforms.py, out/check/solid for the wooden Fool. Blender at draft settings: cap() of kit/quality.py; measure first.
 **Decided by the director for s37, s38, s39 and s16:** while he is solid the golden Compass hangs at his belt at his right hip, closed, on a red cord (a small carved and gilded thing, the same in all these scenes; s37 builds it and says in its NOTES.md where it is). In s16 it is in his hand again when he is ink. The crown is on his cap.
 
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. The white arm of the winged eye fades out into the dark at its right end, "a hand without a body" (about 14 to 22 s of the scene, where he gives the Compass). It must come from the being: its lines run on, thinner, to the wings or the ring of the eye.
+2. He dissolves until only his shadow stays (about 7.5 s): hold 0.5 s longer; take it from the eye, which stands still for more than two seconds before he appears.
+3. The drawn face while he gives the Compass away: eyes, brows and mouth a little firmer in line, so that the hesitation can be read.
+Length and all else stay.
+
 longest length 28 s

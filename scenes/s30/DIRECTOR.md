@@ -25,4 +25,13 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 ## The director has seen your first preview (27 December, 05:25)
 Strong. Keep the flight, the night sky and the bull. Only: (1) the brown giant leg at 5.8 s fills the whole picture for several frames as a flat brown surface: further away or quicker, with drawing on it. (2) 11 to 13 s: he comes in from the edge small and unnoticed; his cold rim light must catch the eye.
 
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+All three viewers tire here in the ride (1.4 to 11 s), because every picture is equally full and **he is missing**.
+1. **He runs after his statue.** From about 1.5 to 10.5 s he is in the ride: small red king in the middle distance behind the carriers, crown askew, arms waving STOP; seen clearly in at least four of the places: on the bridge, slipping on the ice in the snow, jumping over the fence, almost touching the plank with one hand before it is pulled away. Always in a clear gap, never covered, lit a little by the gold. At 11 to 12 s he arrives out of breath where the present end begins.
+2. **Air:** in the snow (5.5 to 7.8 s) one third of the picture is empty snow. In one more place thin the crowd likewise.
+3. **Fear:** in one place (best at 8.5 to 10 s) a house in the foreground truly burns, its people run from it towards us, and one is caught and carried off, near and readable. No gore.
+4. The statue sways and tips with the steps of the carriers and changes size a little with the road, so that it does not look pasted on. No upright cone flames on bare grass.
+5. The last lit window (17.7 to 18.6 s) half a second longer before black. If it does not fit into 20 s, shorten the ride.
+
 longest length 20 s

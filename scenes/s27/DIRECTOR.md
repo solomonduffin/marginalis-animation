@@ -24,4 +24,10 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 ## The director has seen your first preview (27 December, 05:25)
 (1) 3.8 to 6.5 s: the great fold that rises is as regular as a fan or a chequered blanket. It looks like computer graphics and it gives away the folded land of s15, which comes later and lives on exactly that order. Here paper is CRUSHED: crooked creases, pieces of very different size, torn ends, no repeating stripes. The first crest of way B (its 0.75 to 1.25 s) had it right. (2) 8.6 to 10.5 s he only stands there with folded arms. He must hold the two paintings by their torn edges, one in each fist, and pull them together with his whole body while they slide apart: legs spread, the gap growing under him. (3) 2.7 s is calm and small; the blow at 3 s needs one shadowed moment before it, then the slab. The end, two paintings in one burning frame, is excellent: keep it.
 
-longest length 13 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **The ploughman being taken is the heart of the scene and is buried** (now about 5 to 6.5 s). Take the headless dancer with the arms up out of the foreground (he may dance far behind) and give the freed second to this: the red winged devil seizes the ploughman, lifts him, we see his frightened face large and clear, and the devil carries him off up out of the picture. Nobody passes in front.
+2. **The king between the two paintings (about 7.6 to 10.1 s) looks like a flat, calm paper doll.** A frightened, straining face (teeth, brows, from the chaos faces), the whole body leans and jerks with each heave of the gangs, the robe tears a little at one seam, his feet slip. No squeezing or widening of the body like rubber.
+3. The flight along the crest stays. Length stays or gets shorter.
+
+longest length 12.25 s

@@ -33,3 +33,14 @@ A vision, without the Fool. A ruled page on which a painted village lives. Red s
 - Round 1 (`out/versions/s34_v3r2`): figures of one size evenly strewn over bare parchment; fingers bending away from us one after the other (seen from the back of the hand they look like stumps, and the touch is hidden behind them: it read as drumming); the flying jug (nobody saw it, and at the end he seemed to reach for it); dog and woman at the empty place (nobody understood it, and it drew the eye from the man).
 - Round 0 (`out/versions/s34_v3r1`): pale rims and paper shadows; view drifting during the hold.
 - Older: level of the page below 1.3 on the hand (fingers grow together).
+
+## Weak points
+- The leap of the man (5.875 to 6.125) is only three poses; it is understood by where he stands afterwards.
+- 3.5 to 3.75 the woman in orange runs past in front of the dog. In the hold the people are small; they only look and point.
+- When index and thumb close, a dark gap opens at the left of the thumb: the cloth does not follow it quite. It reads as a torn hole.
+- 12.5 to 12.625 he goes from standing to kneeling with one pose between, while the view moves; the jug is by then on the stool, nobody sees him put it there.
+- Blender at draft size (1280 x 720, 64 samples): the outline of the hand is a little soft; the painting on it is made at 1920 x 1080.
+
+## Checks
+- `tools/acting.py s34 --who vil_yellow`: PASS (6 faces, none too short, body at rest 83 %). The other villagers were not measured.
+- First frame against `s33_last.png`: mean difference 2.2 of 255 (as before). 336 frames, 14.0 s.

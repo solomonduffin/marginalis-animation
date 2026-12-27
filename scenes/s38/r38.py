@@ -1,0 +1,99 @@
+"""s38 in Blender. python tools/blend.py "s38 frames" scenes/s38/r38.py out/frames3d/s38 [all | 0-60:3 | 1,2,3]     number = film frame. SMALL=640 smaller, SPP=16, CPU=1 on the processor"""
+import sys; sys.path[:0]=['scenes/s38','scenes/s38/rig','kit']; from solidfool import *; import act38 as A, bmesh
+from mathutils.geometry import tessellate_polygon
+a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; W_,H_,SPP=cap(1920,1080,160); AS='assets/plates/s38/'
+if os.environ.get('SMALL'): W_=int(os.environ['SMALL']); H_=round(W_*9/32)*2
+SPP=int(os.environ.get('SPP',SPP)); s=start(W_,H_,SPP); s.cycles.adaptive_threshold=.03
+if os.environ.get('CPU'): s.cycles.device='CPU'; s.cycles.denoising_use_gpu=False; s.render.threads_mode='FIXED'; s.render.threads=10
+DX,DY,LAM=A.DX,A.DY,A.LAM; coll=s.collection
+# ------------------------------------------------ floor: lapis, polished, with fine gold circles let in round both doors; the light runs through them
+m,b=mat('floor',.4,.35); geo=N(m,'ShaderNodeNewGeometry'); V={}
+def val(k): n=N(m,'ShaderNodeValue'); V[k]=n.outputs[0]; return n.outputs[0]
+for k in('f1','f2','tail','ph','px'): val(k)
+def dist(sg): v=N(m,'ShaderNodeVectorMath',operation='DISTANCE'); link(m,geo.outputs['Position'],v.inputs[0]); v.inputs[1].default_value=(sg*DX,DY,0); return v.outputs['Value']
+M=lambda op,x,y=None:math2(m,op,x,y); d1,d2=dist(-1),dist(1); wob=M('MULTIPLY',M('SUBTRACT',noise(m,1.6,4,.6),.5),.03)
+a1=rng(m,M('SUBTRACT',V['f1'],d1),0,.5); a2=M('MULTIPLY',rng(m,M('SUBTRACT',V['f2'],d2),0,.5),rng(m,M('SUBTRACT',d2,V['tail']),0,.5))
+co=M('COSINE',M('MULTIPLY',M('SUBTRACT',d1,d2),2*math.pi/LAM)); I=M('MULTIPLY',M('ADD',M('ADD',M('MULTIPLY',a1,a1),M('MULTIPLY',a2,a2)),M('MULTIPLY',M('MULTIPLY',a1,a2),M('MULTIPLY',co,2.))),.25)          # 1 in the roads, 0 between them, 1/4 with one door
+br=M('POWER',M('MAXIMUM',rng(m,I,.10,1.),0.),.62)
+cd=N(m,'ShaderNodeCameraData').outputs['View Distance']; foot=M('DIVIDE',V['px'],M('MULTIPLY',cd,cd)); fine=rng(m,foot,1.6,4.2)          # how many pixels lie between two lines: far away they melt into a tone
+def ring(d,a_):
+    u=M('DIVIDE',M('ADD',d,wob),LAM); cr=M('ADD',M('MULTIPLY',M('COSINE',M('MULTIPLY',M('SUBTRACT',u,V['ph']),2*math.pi)),.5),.5); cr=M('POWER',cr,1.6)          # the swell that runs
+    q=M('PINGPONG',M('MULTIPLY',u,5.),.5); w=M('ADD',.045,M('MULTIPLY',cr,.33)); ln=rng(m,M('SUBTRACT',w,q),-.035,.035); flat=M('MULTIPLY',w,1.9); return M('MULTIPLY',M('ADD',M('MULTIPLY',ln,fine),M('MULTIPLY',flat,M('SUBTRACT',1.,fine))),a_)
+g=M('MAXIMUM',ring(d1,a1),ring(d2,a2)); worn=rng(m,noise(m,26,5,.7),.36,.46,.45,1.); gold=M('MULTIPLY',M('MULTIPLY',g,worn),br)
+tc=N(m,'ShaderNodeTexCoord'); mp=N(m,'ShaderNodeMapping'); link(m,tc.outputs['Object'],mp.inputs[0]); mp.inputs['Scale'].default_value=(.9,1.6,1); gt=img(m,TX+'goldworn.jpg','MIRROR',vec=mp.outputs[0])
+lap=mix(m,rng(m,noise(m,5,8,.7),.3,.72),(.005,.014,.085),(.014,.045,.24)); lap=mix(m,rng(m,noise(m,40,3,.6),.70,.76),lap,(.30,.22,.08))
+link(m,mix(m,gold,lap,mix(m,.5,sr((244,196,96)),gt.outputs[0])),b.inputs['Base Color']); link(m,M('MULTIPLY',gold,.5),b.inputs['Metallic']); link(m,rng(m,noise(m,9,5,.6),.3,.7,.26,.46),b.inputs['Roughness'])
+em=mix(m,g,(.010,.040,.22),mix(m,rng(m,noise(m,3,4,.6),.35,.65),(1.0,.50,.12),(1.0,.68,.26))); link(m,em,b.inputs['Emission Color']); fall=rng(m,M('MINIMUM',d1,d2),.2,6.5,1.25,.62); link(m,M('MULTIPLY',M('MULTIPLY',fall,br),1.0),b.inputs['Emission Strength']); bump(m,b,M('MULTIPLY',g,-1.),.25,.006)
+mesh('floor',[(-9,-7,0),(9,-7,0),(9,DY+.7,0),(-9,DY+.7,0)],[[0,1,2,3]],None,[m])
+# ------------------------------------------------ wall: the painted night of s39, two pointed doors in gold mouldings with beads
+def arch(w,h,n=22): R=w*2.5; an=np.arccos((R-w)/R); th=np.linspace(0,an,n); L=np.stack([-w+R-R*np.cos(th),h+R*np.sin(th)],1); return np.concatenate([[[-w,0]],L,(L*[-1,1])[::-1][1:],[[w,0]]])
+OUT_=arch(A.W,A.HD); w=A.W
+mw,bw=mat('wall',.75,.15); t=img(mw,AS+'sky.png','MIRROR'); link(mw,mix(mw,1.,t.outputs[0],(.8,.8,.85),'MULTIPLY'),bw.inputs['Base Color']); link(mw,t.outputs[0],bw.inputs['Emission Color']); bw.inputs['Emission Strength'].default_value=.42
+outer=[(-9,0),(-DX-w,0)]+[(x-DX,z) for x,z in OUT_[1:-1]]+[(-DX+w,0),(DX-w,0)]+[(x+DX,z) for x,z in OUT_[1:-1]]+[(DX+w,0),(9,0),(9,7),(-9,7)]
+tri=tessellate_polygon([[Vector((x,z,0)) for x,z in outer]]); mesh('wall',[(x,DY,z) for x,z in outer],[list(q) for q in tri],[((x+3.6)/7.2,z/4.05+.13) for x,z in outer],[mw])
+def goldm(n,met=.9,col=(236,180,84)): mg,bg=mat(n,.32,.5); gt=img(mg,TX+'goldworn.jpg','MIRROR',vec=N(mg,'ShaderNodeTexCoord').outputs['Object']); gt.projection='BOX'; link(mg,mix(mg,.6,sr(col),gt.outputs[0]),bg.inputs['Base Color']); bg.inputs['Metallic'].default_value=met; bump(mg,bg,noise(mg,18,5,.6),.3,.01); return mg
+mg=goldm('gm',.8); mb=goldm('beads',.8,(250,200,110))
+ml,bl=mat('light',1,0); el=N(ml,'ShaderNodeEmission'); gx=N(ml,'ShaderNodeSeparateXYZ'); link(ml,N(ml,'ShaderNodeTexCoord').outputs['Object'],gx.inputs[0]); cz=N(ml,'ShaderNodeCombineXYZ'); link(ml,gx.outputs[0],cz.inputs[0]); link(ml,gx.outputs[2],cz.inputs[1]); gl=img(ml,TX+'goldleaf.jpg','MIRROR',vec=cz.outputs[0]); link(ml,mix(ml,.5,mix(ml,rng(ml,gx.outputs[2],0,1.7),(1,.50,.10),(1,.84,.46)),mix(ml,1.,gl.outputs[0],(1.6,1.25,.7),'MULTIPLY')),el.inputs[0]); el.inputs[1].default_value=1.35; link(ml,el.outputs[0],ml.node_tree.nodes['Material Output'].inputs[0])
+# door wings: the two halves of an old book cover
+mwg,bwg=mat('wing',.5,.35); uvn=N(mwg,'ShaderNodeUVMap').outputs[0]; tw=img(mwg,AS+'wing.jpg','EXTEND',vec=uvn); gi=N(mwg,'ShaderNodeNewGeometry'); at_=attr(mwg,'inner').outputs['Fac']
+gt2=img(mwg,TX+'goldleaf.jpg','MIRROR',vec=uvn); link(mwg,mix(mwg,at_,tw.outputs[0],mix(mwg,1.,gt2.outputs[0],(.95,.62,.30),'MULTIPLY')),bwg.inputs['Base Color']); link(mwg,M_:=math2(mwg,'MULTIPLY',at_,.6),bwg.inputs['Metallic']); bwn=N(mwg,'ShaderNodeRGBToBW'); link(mwg,tw.outputs[0],bwn.inputs[0]); bump(mwg,bwg,bwn.outputs[0],.6,.01)
+link(mwg,tw.outputs[0],bwg.inputs['Emission Color']); link(mwg,rng(mwg,at_,0,1,.30,0),bwg.inputs['Emission Strength'])
+WING={}; LAMP={}
+sph=None
+for sg in(-1,1):
+    mesh('lt',[(sg*DX-.95,DY+.62,0),(sg*DX+.95,DY+.62,0),(sg*DX+.95,DY+.62,2.6),(sg*DX-.95,DY+.62,2.6)],[[0,1,2,3]],None,[ml])
+    # the reveal: the thickness of the wall
+    Q=np.array(OUT_); n=len(Q); RV=np.concatenate([np.c_[Q[:,0]+sg*DX,np.full(n,DY),Q[:,1]],np.c_[Q[:,0]+sg*DX,np.full(n,DY+.16),Q[:,1]]]); mesh('rev',RV,[[i,i+1,n+i+1,n+i] for i in range(n-1)],None,[mg])
+    for k,(off,rad) in enumerate(((.012,.020),(.050,.012),(.115,.026))):
+        cu=bpy.data.curves.new('mo','CURVE'); cu.dimensions='3D'; cu.bevel_depth=rad; cu.bevel_resolution=4; Ar=arch(w+off,A.HD); sp=cu.splines.new('POLY'); sp.points.add(len(Ar)-1)
+        for p,(x,z) in zip(sp.points,Ar): p.co=(x+sg*DX,DY-.01-.02*(k==1),z,1)
+        cu.materials.append(mg); o=bpy.data.objects.new('mo',cu); coll.objects.link(o)
+    Ar=arch(w+.082,A.HD,60); q=np.r_[0,np.cumsum(np.hypot(*np.diff(Ar,axis=0).T))]
+    for l in np.arange(.02,q[-1],.066):
+        if sph is None: bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=.0155); sph=bpy.context.object.data; sph.materials.append(mb); sph.polygons.foreach_set('use_smooth',[True]*len(sph.polygons)); bpy.data.objects.remove(bpy.context.object)
+        o=bpy.data.objects.new('bd',sph); coll.objects.link(o); o.location=(np.interp(l,q,Ar[:,0])+sg*DX,DY-.018,np.interp(l,q,Ar[:,1]))
+    top=A.HD+math.sqrt((w*2.5)**2-(w*1.5)**2)
+    for side in(-1,1):
+        half=[(x,z) for x,z in OUT_ if x*side>=-1e-6]; half=half if side>0 else half; pts=[(x-side*w,z) for x,z in half]+[(-side*w,0.)]          # hinge at x=0
+        if side<0: pts=[(x-side*w,z) for x,z in half]+[(-side*w,0.)]
+        tr=[list(q) for q in tessellate_polygon([[Vector((x,z,0)) for x,z in pts]])]; VV=[(x,0,z) for x,z in pts]+[(x,.022,z) for x,z in pts]; n=len(pts); FF=tr+[[n+c for c in q] for q in tr]; UU=[(1-abs(x+side*w)/w,z/top) for x,z in pts]*2
+        o=mesh('wing',VV,FF,UU,[mwg],smooth=False); at=o.data.attributes.new('inner','FLOAT','POINT'); at.data.foreach_set('value',np.r_[np.zeros(n),np.ones(n)].astype(np.float32)); edge=mesh('we',VV,[[i,(i+1)%n,n+(i+1)%n,n+i] for i in range(n)],None,[mg]); edge.parent=o
+        o.location=(sg*DX+side*w,DY-.03,0); WING[sg,side]=o
+    L=bpy.data.lights.new('door','AREA'); L.shape='RECTANGLE'; L.size=.66; L.size_y=1.5; L.color=(1,.74,.38); o=bpy.data.objects.new('door',L); coll.objects.link(o); aim(o,(sg*DX,DY+.10,.82),(sg*DX*.35,0,.30)); o.visible_camera=False; o.visible_glossy=False; LAMP[sg]=L
+# ------------------------------------------------ figures, lines of light, lamps
+FAT={'torso':(1.30,1.0),'hips':(1.18,1.0)}
+FC=[('look','calm'),('wonder','happy'),('curious','calm'),('look','shock','curious','happy'),('curious','calm','look'),('wonder','happy'),('look','calm')]
+F=[Fool(faces=FC[i],hands=(('open','relaxed'),('open','relaxed')),name=f'D{i}') for i in range(7)]
+for f_ in F: f_.swell(FAT)
+mln,_=mat('line',1,0); e2=N(mln,'ShaderNodeEmission'); e2.inputs[0].default_value=(1,.72,.30,1); e2.inputs[1].default_value=5.; link(mln,e2.outputs[0],mln.node_tree.nodes['Material Output'].inputs[0])
+LN=[]
+for i in range(7): z=[(-.007,-.007),(.007,-.007),(.007,.007),(-.007,.007)]; o=mesh('ln',[(x,y,0) for x,y in z]+[(x*.3,y*.3,1.) for x,y in z],[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],None,[mln],smooth=False); LN.append(o)
+SP=[]
+for i in range(7):
+    x,y=A.SPOT[i]; L=bpy.data.lights.new('sp','SPOT'); L.spot_size=math.radians(15); L.spot_blend=.6; L.shadow_soft_size=.06; L.color=(1,.88,.68); o=bpy.data.objects.new('sp',L); coll.objects.link(o); aim(o,(x-1.5,y-4.4,3.3),(x,y,.55)); o.scale=(.55,1,1); SP.append(L)
+key=area((-2.2,-1.6,3.2),1.2,1,(0,2.55,.5),(.62,.74,1.)); key=key.data; fill=area((1.5,-6.5,3.),3.,1,(0,0,.4),(.55,.66,1.)).data
+world((.05,.08,.18),.35); camo=camera((0,-5,2),(0,0,.5),40); last=[None]
+def setup(f):
+    t=f/24; n=f//3
+    if last[0]!=n:
+        last[0]=n; o,ln=A.act(n)
+        for i,Fi in enumerate(F):
+            q=o.get(i)
+            if q is None: Fi.place(0,0,0,z=-30); continue
+            Fi.face(q['face']); Fi.hand(*q['hands']); Fi.pose(q['pose']); Fi.place(q['x'],q['y'],q['turn'],thick=q['thick'])
+        for i,l in enumerate(LN): l.location=(*ln[i],0) if i<len(ln) else (0,0,-30)
+    c=A.cam(t); aim(camo,c[0],c[1]); camo.data.lens=c[2]
+    L=A.light(t); d=A.doors(t)
+    for k in('f1','f2','tail','ph'): V[k].default_value=L[k]
+    V['px'].default_value=LAM/5*c[0][2]*W_*c[2]/36
+    for sg,op in zip((-1,1),d):
+        LAMP[sg].energy=46*op
+        for side in(-1,1): WING[sg,side].rotation_euler=(0,0,math.radians(side*138*op))
+    for i,sp in enumerate(SP): sp.energy=[300,330,380,470,380,330,300][i]*(min(1,A.level(*A.SPOT[i],t))**.7 if t>4 else 0)*A.ease(t,4.3,5.)
+    key.energy=26*(1-A.ease(t,3.2,4.6)); fill.energy=30*A.ease(t,3.2,4.8)
+def frames_():
+    q=a[1] if len(a)>1 else 'all'
+    if q=='all': return [f for st in(12,3,1) for f in range(0,216,st)]
+    if '-' in q: x,_,st=q.partition(':'); u,v=x.split('-'); return range(int(u),int(v)+1,int(st or 1))
+    return [int(x) for x in q.split(',')]
+loop(0,setup,out,100,only=list(dict.fromkeys(frames_())))

@@ -12,7 +12,7 @@ UX=[(0,-338.),(1.125,-306.),(1.25,-250.),(1.375,-190.),(1.5,-178.)]; UR=[(0,0.),
 CALM=1.75          # it opens its eye; it stays open and still (round 1: nobody knew why it folded up)
 TIP=(-321.,850.); FLOOR=1014.          # the point of the brush while it is up; the branch
 FALL=[0.,4.,18.,44.,80.]          # how deep a drop has fallen, pose by pose
-A_,B_=0.,.75          # the drop that hits the umbrella; the one that grows at the brush and falls when the umbrella has gone
+A_,B_=0.,.625          # the drop that hits the umbrella; the one that grows at the brush and falls when the umbrella has gone
 def drops(S,p):
     """two drops of blue paint from his brush. The first lands on the umbrella; the second falls where it stood a moment ago"""
     def drop(y,k=1.,long=1.): S.points([(TIP[0],y),(TIP[0],y-5*k*long)],[(17*k,18*k),(8*k,20*k*long)],(.13,.30,.68,.97))

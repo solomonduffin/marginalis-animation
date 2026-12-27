@@ -19,4 +19,12 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 ## The director has seen your first preview (27 December, 05:25)
 The story up to 12.5 s is clear and funny. Keep it. **The climax is not there yet:** (1) from 16 s on the paper devils over the hole turn into a grey-green haze: one no longer sees figures, they look transparent. They must be SOLID paper: strong dark outline, full green (never see-through), a shadow under each chain, fewer rows but larger ones, the nearest as high as he is. (2) From 17.5 s on rows run across his gown and face: nobody in front of him, he rides on top of them, red and whole, carried on their heads. (3) The last picture: three or four big readable garlands (round the tower, along the frame, in the border) and not green dust everywhere; one must see from far away that it is the same little man sixty times. Change scenes/s31/lastpage.py for that, tell it in NOTES.md: s32 draws the same picture.
 
-longest length 21 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. **Cut 2.5 s between about 15.5 and 19.5 s:** the rule "each cut makes more" is understood; the garlands run round the page in one go.
+2. The garland figures are copies in one pose and read as a printed pattern: every fourth or fifth does something of its own (scratches, waves to us, looks the wrong way, dances out of step, has lost the hand of its neighbour).
+3. About 0.7 to 1.5 s, while he leans against the hole: his robe looks split into two red pieces, as if there were two bodies. One closed robe.
+4. The proud smile while the hands press through the paper behind him (about 5 to 6 s) is called the best joke of the chaos: half a second longer.
+**The last picture stays exactly the same (scenes/s31/lastpage.py), s32 begins on it.**
+
+longest length 18.5 s

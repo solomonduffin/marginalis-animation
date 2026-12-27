@@ -50,3 +50,16 @@ Nose: s06 and s07 have it too and go through a round of judges.
 - Flicker: one builder found that kit/tear.py can leave old pictures in reused layers (cured inside s30). A test for flicker over s09, s13, s15, s17, s18, s26 to s32 found nothing except a short spot in s30 at 3.1 s.
 - s34, s35, s15, s18, s19 looked at: accepted as they stand, s34 and s19 are still in their last round. The stranger still calls s15 not clear (whom he reaches for); after that report the Marotte was put larger and at his side.
 - s27 is 12.2 s now, edit/film.json follows.
+
+## 27 December, 09:45: third rough cut (10:40), three viewers
+- out/film/v3_rough3.mp4 looked at from 3:56 to 5:46 as one run: works; calm fields and dark breathing places between the blows.
+- s39 (first build, 13 s) looked at: the dragon of all his days is there, younger selves in it. Judges follow.
+- s38 Two doors stays in: it is built beside the last repairs and keeps nothing waiting.
+- The three whole-film viewers (stranger, editor, auditor with Solomon's points) began on the third rough cut; s38 is a stand-in there.
+
+## 27 December, 10:00: three viewers saw the third rough cut; the finishing round
+- The stranger told the whole story correctly, with the wound (the raised book) as its motor. Auditor with Solomon's points: solved 2, 3, 5, 7, 8, 10; partly 1 (the boat), 4 (fear), 6 (top of the scale), 9 (jokes too small on the last page).
+- Editor: "The film is no longer too calm. The problem has moved: it is now 6:33 to 8:32."
+- Orders written into 13 scenes (last section of DIRECTOR.md): boat gets one event; the ploughman's abduction is cleared; he runs after his statue in the ride; garlands shorter; robe gets its own beat; card hand, finger page, loom, stave, days and rose window shorter by about 11 s together; thread out of a clean tear in the jacket instead of a gash at the throat; larger jokes on the last page.
+- My own mistake: the Marotte stood in s15 from the first second (my order of 05:40). Now she is only a drawing there that does not answer.
+- Not followed: shorter opening pictures (Solomon likes their length), angel scene (Solomon: leave its length), shorter Geometer lines (Solomon loves them), the calm farmyard (contrast), the cave s04 (looked again: the grey child is held 2.4 s), the Fool in the finger page (Solomon: he need not always be there).

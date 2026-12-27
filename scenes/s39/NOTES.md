@@ -45,5 +45,8 @@ A vision, he is in it, carved. One take, no cut. **In one line: every step he ev
 - In wide pictures the solid Fool and the front of his own body have the same colours; near he stands out, far they grow together.
 - Pictures from Blender are 1280 wide (draft), enlarged and sharpened. Stars that move fast look scratched instead of streaked (few samples).
 - In the king's stretch the sleeves of the body are blue and ochre, his own are red.
-- `python tools/acting.py s39`: PASS (calm 2.0 s, shock, wonder); it measures only him, not his days.
+- **The end face is meant as `wonder` but reads grave, almost sad:** the corners of the carved mouth go down in profile. The child smiles, he does not. First thing to repair (frames 246 to 311).
+- The mood jumps at the cut from s37: there he ends sad beside his black outline, here he walks smiling. s38 was meant to lie between.
+- Order and picture differ in three things: the page is a globe, not a plain to the horizon; king, jumping boy and crawling child stand on the back instead of leaning out of the side; the front grows by nine arms, not by one hand.
+- `python tools/acting.py s39`: PASS (calm 2.0 s, shock 1.75, wonder 2.75; at rest 40 %, just at the limit). It reads an invisible puppet that scene.py moves with the same clock, only 0 to 3.75 and 10.25 to 13; it sees neither the flight nor his days.
 - `out/frames3d/s39_r1/` are the pictures of the round before (not used).

@@ -36,4 +36,15 @@ The story is right. Laughing face, blanket, people who crease like cards, the ba
 (2) **The Marotte is suddenly there at 15.3 s.** She must be in the valley from the beginning: when it pops up (2.5 to 4 s) she stands planted in the grass beside him, and in his laughing close view he looks at HER first (she is why he is happy). At 13 s she stands among the four people and goes up with the folds. Then everybody knows whom he reaches for.
 (3) The last reach: the eyes and the open hand clearly after her; hold the silence.
 
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+The Marotte: a mistake of the director. A viewer wrote that her standing here "takes the force out of the reunion" in s17, where she comes back for the first time. So **she is here only a drawing he makes for himself**:
+1. 0 to 2 s: she is NOT there. He kneels alone.
+2. When the valley rises out of the arc (2.1 to 3.5 s) she rises with it, like the trees and the people: flat, paler, drawn in the same ink line, with a painted smile that never changes. She never moves by herself.
+3. In the close view (4 to 5.5 s) he turns to her, laughs, nudges her or says something with the hand; she does not answer; for two poses his laugh falters, then he laughs again. So we understand: he has made himself a friend and she is only paper.
+4. At the end she goes up with the folds, with the same painted smile. He reaches for her.
+5. 13 to 15 s: the people crease in the rhythm of the land and stand ON the folds; nobody sinks into the ground. Three are enough, larger.
+6. 8.6 to 8.9 s, when he lies down to the hole: a possible body, the head not through the edge of the hole.
+7. 4 to 5.5 s: hat and crown fully in the picture, the nose a little softer.
+
 longest length 18 s

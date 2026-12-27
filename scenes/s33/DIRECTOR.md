@@ -6,4 +6,10 @@ Acting rules of docs/ACTING.md hold, with "The open hand, staged the same way th
 **He wears** crown and blue-ochre costume as at the end of s13.
 **Blender at draft settings only:** `import sys; sys.path.append('kit'); from quality import cap; W,H,SPP=cap(1920,1080,160)`; through `tools/blend.py`, frames as pictures in `out/frames3d/s33/` so that a crash can go on where it stopped; measure one frame first; above 45 minutes for the scene make it simpler. The rig in out/check is the only copy: copy what you need into your scene folder or `assets/plates/s33/`, never change or delete it there.
 
-longest length 24 s
+## FINISHING ORDER (27 December, 10:00), after three viewers saw the whole film. It outranks everything above it.
+Do only this; everything else in the scene is accepted and stays. First and last frame stay as they are unless a point says otherwise.
+1. The hand made of cards turns over twice before it offers itself (13.2 to 15.8 s). **Cut 1.5 s:** it is there and it offers itself, colder and quicker than the angel. His reaching and drawing back stay.
+2. The elbow of his reaching arm is unclear (16.4 to 17.5 s): the arm comes out of the shoulder, one readable bend.
+3. The empty ruled page at the end: at most 0.25 s after the last card has gone. The last frame stays the same bare page (s34 begins on it).
+
+longest length 22.25 s
