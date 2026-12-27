@@ -1,10 +1,13 @@
 """s22: the grass that moves, drawn blade by blade in the painter's own way: dark upright hatching at the foot, single pale arcs above, dabs of flowers.
-Two extra rows stand before his painted edge; each swing of the scythes lays one down, and at the end the meadow looks as he painted it."""
+Before his painted edge stand more rows of his own painted grass (bake_v3.py). Every stroke of a scythe takes one of them away; the blades drawn here tip over at that moment and stay lying as a swath."""
 import math, random, skia, numpy as np
 from kit import *
 KS,CX,CY=.690,1606.,752.
-SW=[.5,1.75]
+RS=[.125,1.625,3.125,7.5]               # the red man's blade starts through the grass; he stands from 4.4 to 7
+BS=[.75,2.25,3.75,5.25,6.75,8.25]      # the second man, half a cycle later, without a stop; the cut falls into the last stroke
+RB=[1462,1426,1390,1354]; BB=[1466,1444,1421,1399,1376,1354]      # where the rows stand (bake_v3.py)
 LIGHT=[(142,160,108),(130,152,100),(152,166,114),(122,146,96)]; MID=[(72,116,74),(64,108,68),(82,124,80)]; DARK=[(38,80,44),(44,88,50),(34,72,42)]; DRY=[(176,176,116),(162,168,106),(150,160,102),(188,184,130)]
+HX=2170.      # here the hare comes out of the grass
 PINK=(176,86,94); YEL=(214,196,122)
 def blade(c,pt,x,y,L,th,curl,w,col,al):
     """tapering stroke: th lean from upright (deg, right positive), curl bends the tip further"""
@@ -18,18 +21,20 @@ def dab(c,pt,x,y,r,col,al=1.,k=0):
 class G:
     def __init__(s):
         R=random.Random(22); s.rows=[]; s.gc={}
-        for who,spans in (('red',((1392,1700),(1386,1800),(1380,1890))),('sec',((2700,3230),(2668,3230),(2640,3230)))):
-            for i,(xa,xb) in enumerate(spans[:len(SW)]):
-                y0=(1452,1417,1382)[i]; T=[]; x=xa
+        for who,S0,B0,xa,xb,x0,x1 in(('red',RS,RB,1400,1880,1384,1870),('sec',BS,BB,2660,3230,2650,2990)):
+            for i,y0 in enumerate(B0):
+                T=[]; x=xa
+                xb+=R.randint(-26,26)
                 while x<xb:
-                    e=min(1,(x-xa+14)/60,(xb-x+14)/90 if who=='red' else 1); 
-                    for kind,n in(('d',3),('m',1 if R.random()<.8 else 0),('l',1 if R.random()<.44 else 0)):
+                    e=min(1,(x-xa+14)/60,(xb-x+14)/110 if who=='red' else 1)
+                    for kind,n in(('d',2),('m',1 if R.random()<.8 else 0),('l',1 if R.random()<.55 else 0)):
                         for _ in range(n):
-                            y=y0+R.uniform(-9,9); h={'d':R.uniform(42,74),'m':R.uniform(60,92),'l':R.uniform(74,112)}[kind]*(.45+.55*e); T.append(dict(k=kind,x=x+R.uniform(-6,6),y=y,L=h,th=R.gauss(0,11),cu=R.choice((-1,1))*R.uniform(18,75 if kind=='l' else 34),w={'d':5.4,'m':3.8,'l':3.9}[kind]*R.uniform(.8,1.15),c=R.choice({'d':DARK,'m':MID,'l':LIGHT}[kind]),c2=R.choice(DRY if kind!='d' else MID),fl=(R.choice((PINK,YEL,YEL)) if kind=='l' and R.random()<.22 else None),r=R.random(),f=R.uniform(80,104),sq=R.uniform(.75,1.)))
-                    x+=6.4
-                T.sort(key=lambda b:(b['y'],{'d':0,'m':1,'l':2}[b['k']])); x0,x1=(1390,1780) if who=='red' else (2660,3010)
-                for b in T: b['t']=SW[i]+.5+math.floor(max(0,min(1,(b['x']-x0)/(x1-x0)))*2.99)/8
+                            y=y0+R.uniform(-9,9); h={'d':R.uniform(42,74),'m':R.uniform(60,92),'l':R.uniform(74,112)}[kind]*(.45+.55*e); T.append(dict(k=kind,x=x+R.uniform(-6,6),y=y,L=h,th=R.gauss(0,11),cu=R.choice((-1,1))*R.uniform(18,75 if kind=='l' else 34),w={'d':5.4,'m':3.9,'l':4.3}[kind]*R.uniform(.8,1.2),c=R.choice({'d':DARK,'m':MID,'l':LIGHT}[kind]),c2=R.choice(DRY if kind!='d' else MID),fl=(R.choice((PINK,YEL,YEL)) if kind=='l' and R.random()<.22 else None),r=R.random(),f=R.uniform(80,104)))
+                    x+=7.
+                T.sort(key=lambda b:(b['y'],{'d':0,'m':1,'l':2}[b['k']]))
+                for b in T: b['t']=S0[i]+math.floor(max(0,min(1,(b['x']-x0)/(x1-x0)))*2.99)/8
                 s.rows.append((who,i,T))
+        s.wall=[dict(x=R.uniform(1876,2690),y=1462+R.uniform(-60,6),L=R.uniform(62,112),th=R.gauss(0,12),cu=R.choice((-1,1))*R.uniform(25,85),w=R.uniform(3.4,4.6),c=R.choice(LIGHT+MID[:1]),fl=(R.choice((PINK,YEL)) if R.random()<.10 else None),r=R.random()) for _ in range(90)]; s.wall.sort(key=lambda e:e['y'])
         s.edge=[]; x=905.
         while x<3230:   # pale arcs over his painted edge; they only sway
             y=np.interp(x,[905,1020,1120,1250,3230],[1130,1210,1265,1300,1300])+R.uniform(-34,30); 
@@ -38,21 +43,20 @@ class G:
         s.fl=[dict(x=R.uniform(930,3200),y=(lambda u:880+u*u*330)(R.random()),c=R.choice((PINK,PINK,YEL,YEL,YEL,(214,208,178))),r=R.random()) for _ in range(150)]
         s.fl=[f for f in s.fl if not (1230<f['x']<1700 and f['y']<1120) and not (2200<f['x']<2650)]
     def wind(s,x,p,r):
-        g=.6+.5*smooth(prog(p,3.75,5.0)); gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(.1,5.4,7.0)); return g*(6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6))+17*gust+s.cut(x,p)      # a breath of wind runs over the meadow from left to right
-    def cut(s,x,p):
-        """the grass bows where the two blades pass and stands up again; none of it falls"""
-        o=0.
-        for t0 in SW:
-            for x0,x1 in((1300,1560),(2720,2980)):
-                for k,a in((0,.5),(1,.8),(2,1.),(3,.6),(4,.25)):
-                    if abs(p-(t0+.5+k/8))<.01: o+=30*a*math.exp(-((x-lerp(x0,x1,min(1,k/2)))/130)**2)
-        return o
-    def row(s,c,pt,T,p,lying):
+        gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(-.6,1.9,4.2,7.0)); return 6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6)+15*gust+s.hare(x,p)*(1 if r<.5 else -1)      # breaths of wind run over the meadow from left to right
+    def hare(s,x,p):
+        """the grass shakes where the hare runs under it, from the second man's blade to the place where it breaks out; it swings on for a moment"""
+        if not 4.99<=p<6.3: return 0.
+        c=lerp(2560,HX,min(1,(p-5.)/.45)); return 50*math.exp(-((x-c)/95)**2)*(1 if p<5.45 else .55 if p<5.8 else 1.2 if p<5.95 else -.7 if p<6.05 else .4 if p<6.2 else -.2)
+    def row(s,c,pt,T,p,what):
+        """what: 'lying' the swath, 'up' what stands or is falling (behind the scythe), 'over' the few falling blades that cross it"""
         for b in T:
-            u=(p-b['t'])*8
-            if (u>=2)!=lying: continue
+            u=(p-b['t'])*8; few=0<=u<2 and b['r']<.2
+            if ('lying' if u>=2 else 'over' if few else 'up')!=what: continue
             wd=s.wind(b['x'],p,b['r'])
-            if u<0: ex,ey=blade(c,pt,b['x'],b['y'],b['L'],b['th']+wd,b['cu'],b['w'],b['c'],.34 if b['k']=='d' else .5 if b['k']=='m' else .82)
+            if u<0:
+                if b['k']=='d' or (b['k']=='m' and b['r']<.6): continue      # the painted rows stand there
+                ex,ey=blade(c,pt,b['x'],b['y'],b['L'],b['th']+wd,b['cu'],b['w'],b['c'],.72)
             else:   # struck, tipping, down
                 q=min(3,int(u)); th=(34,66,b['f']-6,b['f'])[q]; dx=(10,34,48,52)[q]; dy=(-10,-8,4,8)[q]
                 if b['k']=='d' and q>=2 and b['r']<.45: continue
@@ -84,24 +88,48 @@ class G:
             R=random.Random(seed)
             for i in range(17): X=x+R.uniform(-34,34); blade(c,pt,X,y+R.uniform(-6,8),R.uniform(52,96),R.gauss(0,13)+s.wind(X,p,.5),R.choice((-1,1))*R.uniform(18,60),R.uniform(3.4,5.2),R.choice(LIGHT[:2]+MID+DARK[:1]),.92)
         s.paint(S,p,f,box=(int(x)-140,int(y)-150,int(x)+140,int(y)+30))
-    def cur(s,p): return sum(p>=v+1.0 for v in SW[:-1])
     def flowers(s,S,p,sun):
         def f(c,pt):
             for a in s.fl:
                 sc=lerp(2.6,4.8,(a['y']-880)/330); dx=s.wind(a['x'],p,a['r'])*.35; k=sun*(.45+.55*smooth(prog(p,3.4+a['r']*1.4,4.6+a['r']*1.4))); col=tuple(int(min(255,v*(1+.16*k))) for v in a['c']); dab(c,pt,a['x']+dx,a['y'],sc*(1+.12*k),col,.88,a['r'])
         s.paint(S,p,f,z=430.,box=(900,860,3240,1240))
+    def arcs(s,c,pt,E,p):
+        for e in E:
+            x,y=blade(c,pt,e['x'],e['y'],e['L'],e['th']+s.wind(e['x'],p,e['r']),e['cu'],e['w'],e['c'],.74)
+            if e['fl']: dab(c,pt,x,y,4.,e['fl'],.85,e['r'])
     def back(s,S,p):
-        n=s.cur(p)
+        E=[e for e in s.edge if e['x']<1390]; s.paint(S,p,lambda c,pt:s.arcs(c,pt,E,p),box=(860,1000,1440,1400))
+    def mid(s,S,p): s.paint(S,p,lambda c,pt:s.arcs(c,pt,s.wall,p),box=(1800,1260,2760,1500))
+    def front(s,S,p,who,what):
+        """far rows before near ones. The scythe always lies before the grass that still stands: it cuts the nearest row first"""
+        R=[(i,T) for w,i,T in s.rows if w==who][::-1]
         def f(c,pt):
-            for e in s.edge:
-                if 1535<e['x']<1715: continue
-                x,y=blade(c,pt,e['x'],e['y'],e['L'],e['th']+s.wind(e['x'],p,e['r']),e['cu'],e['w'],e['c'],.74)
-                if e['fl']: dab(c,pt,x,y,4.,e['fl'],.85,e['r'])
-        s.paint(S,p,f)
-    def front(s,S,p):
-        n=s.cur(p)
+            for i,T in R: s.row(c,pt,T,p,what)
+        s.paint(S,p,f,box=(1340,1180,2140,1545) if who=='red' else (2560,1180,3340,1545))
+    def shin(s,S,p):
+        """single long blades before red's rear leg, which goes down into the grass"""
+        if not hasattr(s,'sh'): R=random.Random(41); s.sh=sorted([dict(x=R.uniform(1500,1712),y=R.uniform(1236,1312),L=R.uniform(50,112),th=R.gauss(0,15),cu=R.choice((-1,1))*R.uniform(20,85),w=R.uniform(3.6,5.6),c=R.choice(LIGHT+LIGHT+MID+DARK),fl=None,r=R.random()) for _ in range(110)],key=lambda e:e['y'])
+        s.paint(S,p,lambda c,pt:s.arcs(c,pt,s.sh,p),box=(1400,1080,1820,1320))
+    def burst(s,S,p,t0):
+        """stalks that the hare throws up when it leaps out of the grass"""
+        n=int(round((p-t0)*8))
+        if not 0<=n<5: return
         def f(c,pt):
-            for e in s.edge:
-                if 1535<e['x']<1715: blade(c,pt,e['x'],e['y'],e['L'],e['th']+s.wind(e['x'],p,e['r']),e['cu'],e['w'],e['c'],.74)
-        s.paint(S,p,f,box=(1340,1040,3240,1545))
+            R=random.Random(77)
+            for i in range(26): vx=R.uniform(-46,26); vy=R.uniform(-62,-22); r0=R.uniform(-60,60); q=n+.6; blade(c,pt,HX-60+R.uniform(-60,60)+vx*q,1340+R.uniform(-20,20)+vy*q+9.5*q*q,R.uniform(26,50),r0+n*R.uniform(-60,60),R.uniform(-40,40),R.uniform(3.4,5.2),R.choice(DRY+LIGHT),.95)
+        s.paint(S,p,f,box=(1740,1020,2440,1545))
+    def fringe(s,S,p,x,y=1482,half=210,n=84,L=(44,96)):
+        """the feet of the grass in front of the hare while it is still in it"""
+        def f(c,pt):
+            R=random.Random(int(p*8))
+            for i in range(n): X=x+R.uniform(-half,half); blade(c,pt,X,y+R.uniform(-10,8),R.uniform(*L),R.gauss(0,14)+s.wind(X,p,.3)*.5,R.choice((-1,1))*R.uniform(18,70),R.uniform(3.6,5.6),R.choice(LIGHT+MID+DARK),.9)
+        s.paint(S,p,f,box=(int(x)-260,1340,int(x)+260,1545))
+    def feet(s,S,p,x,y):
+        """short stubble that stands still in the meadow, before the feet of the running hare"""
+        if not hasattr(s,'st'): R=random.Random(91); s.st=[dict(x=R.uniform(-200,2100),y=R.uniform(-8,10),L=R.uniform(16,40),th=R.gauss(0,20),cu=R.choice((-1,1))*R.uniform(20,70),w=R.uniform(3.4,5.),c=R.choice(LIGHT[:2]+MID+DARK)) for _ in range(620)]
+        def f(c,pt):
+            for e in s.st:
+                k=1-abs(e['x']-x)/215
+                if k>0: blade(c,pt,e['x'],y+e['y'],e['L']*min(1,k*4),e['th'],e['cu'],e['w'],e['c'],.9)
+        s.paint(S,p,f,box=(int(x)-260,1400,int(x)+260,1545))
 def build(): return G()

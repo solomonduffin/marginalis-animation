@@ -1,0 +1,2 @@
+# bash scenes/s27/wayA/look.sh DIR f0 f1 step [w h spp]      rough look on the processor
+LOOK=1 timeout 110 .venv/Scripts/python.exe -m kit.gpuq cpu "crumpleA look" -- tools/bin/blender-4.5.18-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 -P scenes/s27/wayA/world.py -- out/frames3d/s27A/$1 ${5:-480} ${6:-270} ${7:-8} $2 $3 $4 85 2>&1 | grep -vE "^Fra|^Saved|^$| Time:|LTS|quit" | tail -${N:-4}

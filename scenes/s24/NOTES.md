@@ -1,59 +1,70 @@
-# s24 Winter, the first snow. 11 s, 264 frames
+# s24 Winter, the first snow. 11 s, 264 frames, one cut (3.625)
 
-Last of the four calm pictures. Two men cut twigs in a winter wood; the first snowflake falls; it gets dark; they go home to a lit window. Painting: "Gathering Twigs" by Simon Bening.
+Last of the four calm pictures. Two men cut twigs in a winter wood; the first snowflake falls into an open hand; it gets dark; one puts the load on the other's back; they go home to a lit window. Painting: "Gathering Twigs" by Simon Bening.
 
 ## What happens (scene seconds)
-- 0 daylight, the painting. 0.375 to 0.625 the older man (left, in front, red coat) hacks at a pole. 0.5 to 2.0 the last leaf falls from the oak. 0.875 to 1.75 the younger man (in blue) ties his bundle.
-- 1.5 the first snowflake appears above the older man's hat and sinks. 1.75 to 2.0 he holds out his open hand.
-- **2.25 the flake lies in his palm. He looks at it until 3.5. This is the event: nothing else falls near his face or hand.**
-- 3.625 to 3.875 he lays the pole down and turns toward home. 4.125 to 5.03 two steps, then he waits.
-- 4.375 to 5.5 the younger man looks up, stoops, takes the bundle on his back, turns.
-- The way home, behind the oak, to the cottage at the right: the younger goes first (5.625 to 7.75), the older follows (5.75 to 8.375).
+**First picture, 0 to 3.625: it leans in on the older man (zoom 1 to 2, 0.2 to 1.95, then almost still)**
+- 0 daylight, the painting. The older man (red coat) chops at the pole twice: 0.625 and 1.25. The blade meets the wood, the pole shakes a little. The billhook stays in the wood. The younger man (blue) hauls at the cord with his whole back, a pull every 0.875 s, until the picture has left him (about 1.3).
+- 0.5 to 2.0 the last leaf falls from the oak.
+- 1.5 the first snowflake comes down; 1.625 he looks up; 1.75 he lets go of the hook; 2.0 his open hand is out, clear of his body.
+- **2.25 the flake lies in his palm, about 65 px wide. He bends his head to it until 3.5. This is the event: alone in the picture, nothing else falls near him.** 3.375 it is half melted, 3.5 gone.
+
+**Second picture, 3.625 to 11: the whole painting, evening begins**
+- 3.625 to 4.375 the older man takes two steps to his friend, who hauls once more. The pole lies far left.
+- 4.25 to 4.375 the younger man turns round (one narrow pose in between), his back to the load.
+- **4.5 the older man stoops to the bundle, 4.625 its thick end comes up to his hand, 4.75 to 5.0 he lifts it, 5.125 it lies on his friend's back**, who gives in the knees and stands again (5.375). 5.25 the cord is over his shoulder.
+- The way home, behind the oak: the younger goes first (5.5 to 7.75), the older lets go of the bundle at 5.5 and follows (5.75 to 8.375).
 - 5.25 to 5.75 the woman at the half door goes in. 6.25 to 6.75 the lamp grows warm in the window. 7.25 the door opens; 7.75 the younger is in, 8.375 the older. 8.625 to 8.75 the door shuts.
 - Lights answer: a lantern in the boat (6.75), the middle cottage (8.625), one far on the hill (8.875).
-- The evening: daylight until 1.5, a rose strip at the horizon about 4.5 to 7, full blue night at 9.1. Snow lies from about 3.6.
-- 8.875 to 11 only snow, smoke and lit windows. Camera: leans in only.
+- The evening: daylight until 1.5, a rose strip at the horizon about 4.5 to 7, full blue night at 9.1. Snow lies from about 3.6, first in broad patches.
+- **3.625 to 8.0 nine far geese**, left to right: in the bare tree only until about 4.3, free against the rose sky 4.4 to 6.0, behind the oak, out over the cottage. Second thing the eye finds.
+- **9.0 to 10.0 one crow** comes in low from the right, brakes at 9.625, stands on the top of the bare tree at 9.75. The twig dips, a clump of snow falls (9.75 to 10.7). Wings folded at 10.0; then he does not move.
+- 10.0 to 11 only snow, smoke and lit windows.
 
 ## First and last frame
-Hard cuts on both sides, nothing to match. The last frame is a blue night with small gold lights; s02 begins with a sunny spring valley. This contrast is wanted (director).
+Hard cuts on both sides, nothing to match. First frame: the painting, as in version 2. Last frame: blue night with small gold lights and the crow on the bare tree at the upper right, as before, only the snow on the ground lies in calmer patches. s02 begins with a sunny spring valley; the contrast is wanted (director).
 
 ## Sound events
-- Place: cold open air, hardly any wind, one far crow in the first 1.5 s; from 4 s on softer and softer, as when snow lies
-- 0.625 billhook on wood, dry
-- 0.9 to 1.6 the cord creaks tight
-- 2.25 the flake: nothing, or one tiny high tone. **2.25 to 3.5 silence**
-- 3.625 to 3.875 the pole goes down in the twigs
-- 4.58, 5.03 two steps of the older man in grass
-- 4.875 twigs rustle, the bundle is lifted; 5.25 to 5.375 again, onto his back
-- 6.05, 6.475, 6.9, 7.325, 7.75 steps of the younger man, the bundle creaks
-- 6.19, 6.625, 7.06, 7.5, 7.94, 8.375 steps of the older man in thin snow, softer and softer
+- Place: cold open air, hardly any wind; from 4 s on softer and softer, as when snow lies
+- **0.625 and 1.25 billhook on wood, dry**; the second one stays stuck
+- 0.375 to 0.6 and 1.25 to 1.5 the cord creaks (soft)
+- 2.25 the flake: nothing, or one tiny high tone. **1.5 to 3.5 silence**
+- 4.0, 4.375 two steps of the older man in grass; 3.75 and 4.0 the cord once more
+- **4.625 twigs rustle, the bundle is taken; 4.75 to 5.0 lifted; 5.125 it lands on his back, a dull bump and a creak**
+- 5.95, 6.4, 6.85, 7.3, 7.75 steps of the younger man, the bundle creaks
+- 6.125, 6.5, 6.875, 7.25, 7.625, 8.0, 8.375 steps of the older man in thin snow, softer and softer
 - 6.25 the lamp: small and warm, grows for half a second
 - 7.25 to 7.375 latch and door; 7.75 and 8.375 a foot on the sill; 8.625 to 8.75 the door shuts, soft
 - 8.625, 8.875 perhaps two very small answers (the other windows)
-- 8.875 to 11 the silence of snow, then the hard cut
+- 3.625 to 8.0 the geese: far calls, thin, wandering from left to right; clearest 4.4 to 6.0
+- 9.0, 9.25, 9.5 soft wing beats from the right; 9.625 he brakes; **9.75 the twig gives, a soft pat of snow**
+- 10.0 to 11 the silence of snow, then the hard cut
 
 ## Sound now
-Table: `audio/cues/s24.json`. One cold wind that holds its breath for the flake (2.25 to 3.4). One tiny high G on the flake. The lute of s21 with the same tune, G A B A G, slower (every 1.31 s: 3.625 to 8.875); its highest note falls on the lamp. The three windows are round soft notes B, D, G. After 8.875 nothing new begins; the lark of s02 is the contrast.
-**The step sounds do not fit the picture:** they still follow an older version in which the older man went first (4.625 to 7.35, the younger 6.62 to 7.97). Use the times above. Nobody has listened to it; checked with meters.
+Table: `audio/cues/s24.json`. One cold wind that holds its breath for the flake (2.25 to 3.4), one tiny high G on the flake, the lute of s21 slower (every 1.31 s: 3.625 to 8.875; its highest note falls on the lamp), three soft notes B, D, G for the windows. The steps in the table follow an older version; the second chop and the bundle are new. Use the times above.
 
 ## How it is built
-- `scene.py`: all times are constants at the top. `Way` makes steps with standing feet, `reach()` the arm, the shader `GRADE` lays the snow and the evening over the picture (`lying(t)`, `dusk(t)`).
-- Coordinates are pixels of the scan `research/raw/landscapes/bening_gathering_twigs.jpg`. The open hand is the baptist's from `bening_baptism.jpg` (same folder).
-- Live pictures: `assets/plates/s24`, `assets/cut/s24/red2_rig` (older man), `blue2_rig` (younger man), `pole2.png`. In the `s2_*.png` plates red is the order in which a spot turns white, green the light on the snow, blue how much it covers.
-- Bakes, in order: `cuts1.json` to `cuts3.json` (jobs for `tools/cut.py`, need the cut server), `bake.py` (masks, fill, mend, trees, figs, house, snow), `bake2.py` (men, small, ground, house, snow, flakes; one word per call), `bake3.py` last. bake3 writes over its own inputs (`s2_oak.png`, `blue2_rig/bundle.png`): run it once, after bake2. The pictures from before it are kept in `assets/cut/_inputs/s24`.
-- `cpu.py`: stills without the graphics card, `python scenes/s24/cpu.py out.jpg 0,3.5,7 [cols] [cell width] [x0,y0,x1,y1]`. It stands on `scenes/s02/cpu.py`.
+- `scene.py`: all times are constants at the top. `near()` is the camera of the first picture: it mostly shifts the finished picture (`S.shake`) and hardly pans, because a real pan at zoom 2 opens the painted-out strip beside the oak. `Way` makes steps with standing feet, `reach()` a leg, `aim()` an arm to a point, `load()` the bundle (one thing on one path: ground, hand, back; it is never swapped), `GRADE` lays snow and evening over the picture (`lying(t)`, `dusk(t)`).
+- Coordinates are pixels of the scan `research/raw/landscapes/bening_gathering_twigs.jpg`. At zoom 2 one pixel of the scan is about one pixel of the screen.
+- Live pictures: `assets/plates/s24`, `assets/cut/s24/red3_rig` (older man), `blue2_rig` (younger man), `pole2.png`. In `s2_*.png` and `s3_bg.png` red is the order in which a spot turns white, green the light on the snow, blue how much it covers.
+- Bakes, in order: `cuts1.json` to `cuts3.json` (tools/cut.py), `bake.py`, `bake2.py`, `bake3.py` (run it once: it writes over its inputs; the pictures from before it are in `assets/cut/_inputs/s24`), then `bake4.py arm` (red3_rig: his own painted left sleeve laid level, with the baptist's open palm from `bening_baptism.jpg`; the hook with a bare handle; the apron cleaned) and `bake4.py snow` (s3_bg: the snow gathered in patches). bake4 writes only new files.
+- Birds: `birds24.py`, `assets/cut/s24/birds/`. Wings are poses at 8 a second, the glide runs at 24.
+- `cpu.py`: stills without the graphics card, `python scenes/s24/cpu.py out.jpg 0,3.5,7 [cols] [cell width] [x0,y0,x1,y1]`. It draws vertical stripes under the crow's tree after 9.75; the real picture has none.
 
 ## Learned the hard way
+- The flake at 20 px in the wide picture was missed by a stranger. Near, on an arm that leaves the body, it needs no explaining.
+- The old open arm lay red on red across his chest and looked like a man wiping his coat. The new one starts at the bulge of his right shoulder.
+- Whatever changes hands or turns round is hidden in the cut or done in the open with a pose in between; whole figures mirrored in one pose read as a jump.
 - 8 s was too short for flake, walk and window. It needs the 11 s.
-- Both men are painted looking left, the house is right. Head alone turned looked broken: each turns as a whole while bent or loaded.
-- The hand goes to where his painted eyes already look, down and left.
-- When both men walked at once they went through each other. One waits.
-- Snow on the walls made the cottage vanish; grey footprints became smudges. Prints only take light.
-- The two riders and tiny men on the hill were painted out: they stood frozen in the night.
+- Snow on the walls made the cottage vanish; grey footprints became smudges.
+- The two riders on the hill were painted out: they stood frozen in the night.
 - An orange flash at the open door and a dark woman before the lamp looked like fire and threat. Both are out.
+- The man at the far hut goes in at 1.0: in the near picture he seemed to grow out of the red shoulder.
 
 ## Weak points
-- The flake is tiny (about 20 px), and the arm that holds it is a short stiff sleeve like a mitten. The event of the scene is easy to miss.
-- The walk home is small and quick (a step in about 0.43 s); the bodies stay bent like puppets. His turn at 3.875 is one jump.
+- `research/pass3/life.py` says FAIL twice: 0.75 s of stillness (2.62 to 3.38) and fewer than two of the cast alive (2.0 to 3.38). Both are the flake, wanted. Its boxes were set for the wide picture and mean nothing before 3.6. `tools/acting.py` only knows the Fool.
+- At 4.5 to 4.625 his hand is just above the bundle; it holds it from 4.75.
+- His face is the painted one and cannot smile; wonder comes from head, hand and stillness only.
+- From 6.0 to 7.1 first one, then the other passes behind the oak; at 7.0 only a strip of the older man is seen.
+- The younger man leans back while he waits for the load; his legs are the crouching legs of the painting.
 - The evening is fast: white ground and night within about five seconds.
-- The step sounds (see above).

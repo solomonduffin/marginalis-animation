@@ -1,11 +1,12 @@
 """s09 THE RITUAL, version 5. Film time: 0-8.125 the wheels of heaven, the point is planted, the great circle; 8.125-9.875 his face, greed (act3.greed); 9.875-12.1 the circle closes, he leans on the point; 12.1-15.625 the point, the hole, the thread of light;
-15.625-19.375 close: the gold goes out of his eyes, terror; 19.375-22.625 something is behind the page; 22.625-25.125 the sky, it bursts; 25.125-26.875 the whole page tears; 26.875-29.5 they wait in the light, and come (act3.py).
+15.625-19.0 close: the gold cracks and falls out of his eyes, terror; 19.0-22.625 something is behind the page; 22.625-24.125 the sky; 24.125-25.0 burst(): the held breath. Clock 25.125 to 29.5 in act3.py is not shown any more.
 shot1 and shot2 run on older clocks: v4(), old1(), oldc(), old2() at the end of this file."""
 from kit import *
 from kit.page import *
 import numpy as np, math, sys, os, skia
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import world as Wd, macro, tear as Te, loose, king as Kg, acts, actor as Ac, star as St, act3
+import importlib.util as _iu; _sp=_iu.spec_from_file_location('s08_nose',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'s08','nose.py')); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); soft_nose=_m.soft_nose          # the softer nose of the possessed king (scenes/s08/NOTES.md); loaded by its path, s08 has files with the same names as this folder
 DUR=act3.DUR
 TM=12.6                                                         # cut to the macro
 TT=16.95                                                        # the clock of the old tearing (tear.py, star.py): burst() runs on it
@@ -20,7 +21,7 @@ def pang(t,p=None):
     for i in range(6): u=clamp((p-1.)/(CLK[i]-1.)); e=TURN[i]*(1-(.35*u+.65*u*u*(3-2*u))); o.append(e+(3.*(1 if TURN[i]<0 else -1) if CLK[i]<=p<CLK[i]+.125 else 0))
     return o
 def setup(S):
-    Wd.load(S); Wd.rodtex(S); Wd.glowtex(S); macro.prep(ROOT); S.hub=S.tex('assets/cut/s09/hub.jpg'); S.vel=S.tex('assets/cut/page/vellum.png'); S.nee=S.tex('assets/cut/s09/needle.png'); S.needs=S.tex('assets/cut/s09/needle_sh.png'); S.table=S.tex('research/raw/book/table_wood_worn.jpg'); S.tear=Te.Tear(S); S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); act3.setup(S)
+    Wd.load(S); Wd.rodtex(S); Wd.glowtex(S); macro.prep(ROOT); S.hub=S.tex('assets/cut/s09/hub.jpg'); S.vel=S.tex('assets/cut/page/vellum.png'); S.nee=S.tex('assets/cut/s09/needle.png'); S.needs=S.tex('assets/cut/s09/needle_sh.png'); S.table=S.tex('research/raw/book/table_wood_worn.jpg'); S.tear=Te.Tear(S); S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); act3.setup(S); soft_nose(S,S.fool,always=True)          # after every puppet is made: the close shots draw 'all parts but the eyes'
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # ------------------------------------------------ the pen
 A0=-90.
@@ -29,6 +30,14 @@ def pen(t):
     """(radius, angle in degrees) of the drawing point round the compass point"""
     if t<SM0: return None
     r=keys(t,[(6.25,228.),(6.45,235.),(7.05,Wd.RB*1.012,ease_io),(7.2,Wd.RB)]); a=keys(t,[(6.25,-27.),(6.45,A0)]); return r,a
+def penxy(t):
+    """the drawing point on the picture. First the free leg swings round the hinge, from the lower right over the right up to the top, as long as it is; then it grows out of the picture"""
+    q=pen(t)
+    if q is None: return None
+    C=Wd.CP
+    if t<7.05:
+        s=Wd.CS*1.08; b=Wd.HA+math.radians(-21.); L=math.hypot(855,2523)*s*Wd.HN; hx,hy=C[0]+L*math.cos(b),C[1]+L*math.sin(b); d0=math.hypot(2502,862)*s*.965; f0=math.degrees(b)+180-42; X,Y=C[0]-hx,C[1]-Wd.RB*1.012-hy; f1,d1=math.degrees(math.atan2(Y,X)),math.hypot(X,Y); f=math.radians(keys(t,[(SM0,f0),(6.45,f1,ease_io)])); d=keys(t,[(6.47,d0),(7.05,d1,ease_in)]); return hx+d*math.cos(f),hy+d*math.sin(f)
+    a=math.radians(q[1]+sweep(t)); return C[0]+q[0]*math.cos(a),C[1]+q[0]*math.sin(a)
 def small_ring(S,t):
     """it springs out of the point when that is planted (two poses), and stays on the floor, thin and gold"""
     if t<5.: return
@@ -52,9 +61,18 @@ def sparks(S,t,t0,t1,rate,pos,grav=130,col=(1.6,1.0,.35),size=5.,life=1.1,seed=1
     if not len(i): return
     b=t0+i/rate; a=t-b; g=np.random.default_rng(seed).random((int((t1-t0)*rate)+2,4))[i]; P=np.array([pos(v) for v in b]); L=life*(.35+.65*g[:,2]); k=np.clip(1-a/L,0,1); P=P+np.stack([(g[:,0]-.5)*spread*a*2,(g[:,1]-.6)*spread*a*2+grav*a*a],1); m=k>0; S.points(P[m],size*(.4+g[m,3]),np.concatenate([np.array(col)[None]*k[m,None]*1.,k[m,None]],1),blend='add')
 # ------------------------------------------------ shot 1: from the wheels to the whole page
+def aligned(S,t,q,p):
+    """the wheels click: each planet flashes as it falls into the line; when the circle closes a thread of gold runs through them all"""
+    if not 11.<=t<12.6: return
+    pa=pang(t,p)
+    for n,rr,r,i in Wd.PLAN:
+        k=clamp(1-(t-CLK[i])/.5) if t>=CLK[i] else 0; k=max(k,clamp(1-(t-12.)/.6) if t>=12 else 0)
+        if k>0: a=math.radians(pa[i]); s=1 if rr>0 else -1; glow_at(S,q[0]+rr*math.cos(a),q[1]+s*0+rr*math.sin(a),r*2.1,(1.5,.95,.35),.75*k)
+    if t>=12:
+        k=clamp(1-(t-12.)/.6); S.draw2d(lambda c:c.drawRect(skia.Rect.MakeXYWH(-960,-4,1920,8),skia.Paint(Color4f=skia.Color4f(1.,.86,.45,1.))),key='s09axis',w=1920,h=16,x=q[0],y=q[1],emit=1.4,opacity=k)
 def world_pic(S,t,dim=1.,silent=0.,fool=True,p=None):
     p=step(t) if p is None else p; w=wheel(p); q=(0.,keys(t,[(0,0.),(1.5,0.),(4.5,-190.)],smoother)); ang=dict(stars=w*1.0,hours=8-w*1.9,sun=w*3.6,band=-w*2.6,dragon=205+w*5.,black=w*.8,face=2.*math.sin(p*1.1) if t<12 else 0.)
-    ecl=.42*smooth(prog(t,3.0,4.6)); Wd.sky(S,t,q,ang,dim=dim,ecl=ecl); Wd.planets(S,t,q,pang(t,p),dim); dy=ramp(t,1.7,4.5,860,0,smoother); Wd.city(S,t,dy*.62,dim); Wd.tower(S,t,dy,dim,'back',0.)
+    ecl=.42*smooth(prog(t,3.0,4.6)); Wd.sky(S,t,q,ang,dim=dim,ecl=ecl); Wd.planets(S,t,q,pang(t,p),dim); aligned(S,t,q,p); dy=ramp(t,1.7,4.5,860,0,smoother); Wd.city(S,t,dy*.62,dim); Wd.tower(S,t,dy,dim,'back',0.)
     return q,dy
 def night(S,t,q,a=1.):
     """evening the light: dark outside, warm behind the Fool"""
@@ -62,7 +80,7 @@ def night(S,t,q,a=1.):
 def lift_(t): return keys(step(t),[(0,34),(3.9,34),(4.35,86),(4.85,92),(5.0,0,ease_in)])
 def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.,tn=None):
     tn=t if tn is None else tn; p=old1(step(tn)); lf=lift_(t); pn=pen(t); lean=-21+keys(p,[(0,-2),(4.0,-2),(4.85,-8),(5.0,0,ease_in)]); C=(Wd.CP[0],Wd.CP[1]+dy+keys(p,[(12.75,0.),(12.875,5.),(13.,5.),(13.125,11.)]))          # he leans, and it goes in
-    a=0. if pn is None else math.radians(pn[1]+sweep(t)); W=None if pn is None else (C[0]+pn[0]*math.cos(a),C[1]+pn[0]*math.sin(a)); behind=t>6.3 and W is not None and math.cos(a)<-.02          # on his side the drawing leg passes behind him, never across his face
+    a=0. if pn is None else math.radians(pn[1]+sweep(t)); W=penxy(t); behind=t>6.3 and W is not None and math.cos(a)<-.02          # on his side the drawing leg passes behind him, never across his face
     q,f,sw,hand=acts.circle_act(p,a if 7.35<p<12. else None); x=q['x']; Wd.contact(S,x-4,113+dy,200,30,.55)
     for d in 'LR': Wd.contact(S,x+q['f'+d][0],115+dy+q['f'+d][1],46,11,.6)
     if lf<2: Wd.contact(S,C[0]+14,C[1]+5,60,12,.6)
@@ -71,7 +89,7 @@ def fool_here(S,t,dy=0,dim=(1.,.95,.88),wind=1.,tn=None):
 def shot1(S,tn):
     t=old1(tn); tc=oldc(tn); ps=oldc(step(tn)); x,y,z=view(tc); hit=math.exp(-(tn-5)*7) if tn>5 else 0; clo=math.exp(-(t-12)*6) if t>12 else 0
     S.shake=(5*hit*math.sin(t*70)*z,7*hit*math.cos(t*61)*z); S.camera(x,y,0,z); full=z<(1.35 if t>12 else .997)
-    pn=pen(t); sw=sweep(t); C=Wd.CP; pp=lambda v:(C[0]+pen(v)[0]*math.cos(math.radians(pen(v)[1]+sweep(v))),C[1]+pen(v)[0]*math.sin(math.radians(pen(v)[1]+sweep(v))))
+    pn=pen(t); sw=sweep(t); C=Wd.CP; pp=penxy
     if pn: X,Y=S.project(*pp(t)); S.sun=(X/1920+.5,Y/1080+.5)
     dim=1.-.05*smooth(prog(t,12.05,12.4)); 
     pd=1-.20*smooth(prog(t,7.5,11.5))
@@ -86,7 +104,7 @@ def shot1(S,tn):
     fool_here(S,t,dy,dim=(1.*dim,.95*dim,.88*dim),tn=tn); Wd.tower(S,t,dy,dim,'front')
     # opening: the light grows out of the ring
     if t<3.4:
-        rv=keys(t,[(0,0.),(.55,0.),(1.25,292.),(1.6,306.),(3.4,1700.,ease_in)]); S.shader('uniform float r,f; uniform vec2 q; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)-q; float d=length(w); float k=smoothstep(r*f-60.*f,r*1.02+4.,d+0.); float m=clamp(k,0.,1.); return vec4(vec3(.004,.002,.003)+vec3(.9,.42,.08)*.25*exp(-abs(d-r)/40.)*step(20.,r)*m,m); }',dict(r=max(rv,.01),f=.82,q=q))
+        rv=keys(t,[(0,0.),(.25,0.),(1.1,292.),(1.6,306.),(3.4,1700.,ease_in)]); S.shader('uniform float r,f; uniform vec2 q; vec4 image(vec2 p){ vec2 w=vec2(p.x*540.,-p.y*540.)-q; float d=length(w); float k=smoothstep(r*f-60.*f,r*1.02+4.,d+0.); float m=clamp(k,0.,1.); return vec4(vec3(.004,.002,.003)+vec3(.9,.42,.08)*.25*exp(-abs(d-r)/40.)*step(20.,r)*m,m); }',dict(r=max(rv,.01),f=.82,q=q))
         Wd.ring(S,np.array(q),300.,-90,270.,5.,ramp(t,1.6,3.2,1.6,.0),ramp(t,1.7,3.2,1,0))
     if 5<tn<5.7: glow_at(S,C[0],C[1],130*(1+hit),(1.3,.75,.25),.9*hit); a=tn-5; g=np.random.default_rng(4).random((46,3)); an=g[:,0]*6.283; d=(1-np.exp(-a*5))*(60+150*g[:,1]); k=clamp(1-a/.65); S.points(np.stack([C[0]+np.cos(an)*d,C[1]+np.sin(an)*d*.32-90*a*g[:,2]+160*a*a],1),4+7*g[:,1],(.62*k,.50*k,.36*k,.8*k))
     if pn:
@@ -131,8 +149,8 @@ def tear_state(t):          # first the peel, then the flames, then the leaves; 
     j=np.arange(Te.NJ); st0=TT+np.array([.50,.34,.10,-.17,-.11,.14,.38,.56]); L=np.array([1000*ease_io(prog(t,a,a+.62),1.6) for a in st0]); L=L*(1+.02*np.sin(j*3)); w=np.array([keys(t,[(a,5.),(a+.5,18.),(a+1.6,48.)]) for a in st0]); g=np.array([330*ease_out(prog(t,a+.55,a+1.5),2) for a in st0]); sH=TT+.62+.72*np.array([1.15,.66,.22,.0,.34,.78,1.35]); H=np.array([1000*ease_io(prog(t,a,a+1.66),1.7) for a in sH]); cu=np.array([.35+.65*smooth(prog(t,a,a+1.4)) for a in sH])
     return dict(lip=1-.45*smooth(prog(t,TT+2.6,TT+4.)),glo=.30+.70*smooth(prog(t,TT+.7,TT+2.2)),L=L,w=w,g=g,H=H,curl=cu,buck=smooth(prog(t,TT+1.4,TT+4.)),amb=.86-.44*smooth(prog(t,TT+.1,TT+3.2)),rift=.42+.44*smooth(prog(t,TT+.5,TT+3.)),r0=keys(t,[(TT,26),(TT+1.4,70),(TT+3,150)]),wr=8+13*prog(t,TT+.8,TT+2.2),flood=smooth(prog(t,22.28,22.80)),pow=keys(t,[(TT,.80),(18.8,.80),(19.7,1.04),(22.2,1.0),(22.7,1.35)]),rr=keys(t,[(TT,470.),(20.4,540.),(22.15,600.),(22.8,2600.,ease_in)]),halo=keys(t,[(TT,0.),(18.2,0.),(19.0,.45),(20.6,.62),(21.4,.90)]))
 def burst(S,T):
-    """the first three quarters of a second: the beam, the first rips, he is thrown back. T: scene time; t: the old clock"""
-    t=T-act3.TB+TT; st=tear_state(t); C=Wd.CP; p=step(t); a=t-TT
+    """the held breath, the last .875 s: the column of light shoots up, he is thrown back, and then nothing gives: the light swells, the thing behind the sky leans harder, the tremor grows from 3 to 6 px. The page still holds; s26 begins with the hit. T: scene time; t: the clock of the rips, which run up in a quarter of a second and then only creep"""
+    a=T-act3.TB; hold=clamp((a-.125)/.75); t=TT+keys(a,[(0,.02),(.25,.25,ease_out),(.875,.36)]); st=tear_state(t); C=Wd.CP; pp=step(T); n=round((pp-act3.TB)*8); p=17.0 if n<2 else 17.125+.125*(n%2)
     if not hasattr(S,'loose'):
         S.camera(0,80,0,Te.VK)
         with S.group(): V=page(S,'ivy',0,0,1.,paper=None)
@@ -147,15 +165,18 @@ def burst(S,T):
         with S.group(keep=True) as g: q,dy=world_pic(S,12.7,1.); night(S,12.7,q,.9)
         S.layer(g,mask=m['tex']); frame(S,0,0,1.,0,1.,.5)
         Wd.tower(S,12.7,0,1.,'front')
-    sh=11*math.exp(-a*2.2)+5*st['buck']*(1-st['flood']); shake=(sh*math.sin(t*67)*math.cos(t*23),sh*math.cos(t*59)*math.sin(t*31)); cam=(cx,cy,z,shake); st['hc']=(-128.-cx,-62.-cy)
+    sh=5*math.exp(-a*9)+3+3*hold**1.5; shake=(sh*math.sin(T*67),sh*math.cos(T*59)); cam=(cx,cy,z,shake); st['hc']=(-128.-cx,-62.-cy)
     S.camera(cx,cy,0,z); S.shake=shake; S.sprite(S.table,0,80,w=5200,bright=.30*(1-.4*st['buck']),tint=(.9,.85,1.))
-    S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake; St.throw(S,t,cam); lb=St.light(t)
-    b_=clamp(1-(p-TT+.0751)/.34)          # what pushed at the sky falls back behind it: two more poses, then the light has everything
-    if b_>.05: S.camera(cx,cy,0,z); S.shake=shake; act3.TR.bulge(S,lambda:act3.pushers(S,act3.TB-.125),b_,height=1.25,crack=1.,wrinkle=.8,hatch=.8,thin=0.,detail=1.4)
+    S.tear.draw(S,pg,cam,st); S.camera(cx,cy,0,z); S.shake=shake; St.throw(S,t,cam,1.-.12*hold); lb=1.
+    gr=clamp((pp-act3.TB)/.75)          # what pushes at the sky does not fall back: it comes nearer, pose by pose
+    S.camera(cx,cy,0,z); S.shake=shake
+    with S.group(keep=True) as gp: act3.pushers(S,pp,grow=gr)
+    with S.group(keep=True) as gi: act3.pushers(S,pp,True,grow=gr)
+    act3.Rl.relief(S,gp,gi,1.,height=1.25+.25*gr,crack=.8+.2*gr,pal=(.78+.10*hold,.55+.06*hold,.66+.09*hold),pale=.60,wrinkle=1.4,detail=.8,strch=.16,bg=(.62,.55,.66),inkc=(.09,.03,.08),few=.66,ctr=.25)
     # what stands on the tower stays in front of the light
     k=smooth(prog(t,TT+.3,TT+2.6)); d=1-.46*k; S.tear.add_rays(S,.05+.17*k); S.camera(cx,cy,0,z); S.shake=shake; 
     with S.group(keep=True) as gb: Wd.tower(S,12.7,0,d*(1-.30*lb),'back',0.,shaft=False,inner=max(.85*k,.75*lb))
-    S.layer(gb); St.floor(S,t,cam,gb); St.beam(S,t,cam)
+    S.layer(gb); St.floor(S,t,cam,gb); St.beam(S,t,cam,26.+20.*math.exp(-a*12)+30.*hold**1.3,lines=1-.55*hold)
     S.loose.fly(S,tl,fl,u,dark=.42*k,clear=(-40.,-60.,330.,260.) if t>18.6 else None,rib=1-smooth(prog(t,19.35,20.3)))
     S.points([[C[0],C[1]]],[[330.,110.]],(.26,.17,.32,1.),blend='add')
     q,kind,fa,sw,wi=acts.tear_act(p); x=q['x']; g_=1-.5*smooth(prog(t,19.,20.6)); Wd.contact(S,x+10,113,210,30,.42*g_)
@@ -163,13 +184,13 @@ def burst(S,T):
         if q['f'+f_][1]>-12: Wd.contact(S,x+q['f'+f_][0],115+min(q['f'+f_][1],3),50,11,.62*g_)
     if 19.125<=p<20.675 and (p-19.125)%.5<.3:             # his heel scrapes over the floor
         g=np.random.default_rng(int(p*8)).random((22,4)); S.points(np.stack([x+q['fL'][0]-10-90*g[:,0],118-26*g[:,1]**2],1),3+6*g[:,2],(.80,.66,.55,.7))
-    lt=1.; up=smooth(prog(t,19.05,20.15)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=(1-.10*k)*(1-.50*lb)
-    act3.lying(S,(10.,111.),-104.,.72)
-    Ac.actor(S,t,x,114.,q,front='L',capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+1.1*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
+    lt=1.; up=smooth(prog(t,19.05,20.15)); L=np.array([.95*(1-up)+.80*up,-.30*(1-up)+.60*up]); L/=np.hypot(*L); d2=1.04-.10*k
+    act3.lying(S,act3.LIE,-104.,act3.LS)
+    Ac.actor(S,t,x,114.,q,front='L',capes=((q['c1'],1.,.90),(q['c2'],.76,.76)),face=fa,swap=sw,wind=wi,wave=wi,eyes=.3,dim=(d2,d2*.95,d2),light=tuple(L),lit=(.55+.75*k)*max(lt,lb)+(.9+.5*hold)*lb,shade=min(.95,.30+.50*k+.50*lb),hot=(1.35,.72,1.30),cool=(.40,.30,.60))
     with S.group(keep=True) as gt: Wd.tower(S,12.7,0,d,'front')
     St.front(S,gt,cam,max(.92*k,.80*lb))
     S.tear.add_rays(S,0.,.45*st['flood'])
-    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38-.18*k+.3*st['flood'],paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.9*math.exp(-a*9))
+    S.post.update(vig=.4*(1-st['flood']),vcol=(.22,.14,.24),bloom=.38+.16*hold**1.5,paper=(.45-.17*k)*(1-st['flood'])*(1-.75*lb),grain=.022*(1-prog(t,22.4,22.8)),fade=smooth(prog(t,22.42,22.87)),fcol=(0xED/255,0xE3/255,1.),sharpen=.12,expo=1+.40*math.exp(-a*10)+.20*hold**1.6)
 # version 5. The clocks: v4() turns film time into the time of version 4, old1() into the older clock of shot1. The point is planted at 5.0; no small circle is drawn any more: the leg grows at once (1.5 s less); G0 to G1 is his face (act3.greed), the great circle waits for it
 G0,G1=8.125,9.875
 JOIN=7.2; CUT2=12.1                                                  # CUT2: the point on the skin
@@ -177,7 +198,7 @@ FAST=1.5
 def v4(t): return t-.25 if t>=G1 else t+1.5
 def _o(t): return t if t<=8. else t+FAST*((t-8.)/2.5)**1.6 if t<10.5 else t+FAST
 _J=_o(JOIN+1.5)
-def old1(t): return t if t<5.375-1e-6 else float(np.interp(t,[5.375,5.5,6.05,6.2,JOIN],[6.25,6.45,7.05,7.35,_J])) if t<JOIN else _o(v4(t))
+def old1(t): return t if t<5.375-1e-6 else float(np.interp(t,[5.375,5.75,6.1,6.2,JOIN],[6.25,6.45,7.05,7.35,_J])) if t<JOIN else _o(v4(t))
 def oldc(t):
     """the same clock for the heavens and the camera, without the jump: they only run faster and faster from 4.5 to JOIN"""
     if t<4.5 or t>=JOIN: return old1(t)

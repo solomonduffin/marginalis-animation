@@ -2,6 +2,22 @@
 
 Every window of the king's city has an eye, and nobody may look at anything but him. One man looks at a daisy and is turned to gold. Then the king wipes his own old face out of the mirror.
 
+**Version 3 (27 December 2026): only the nose of the possessed king is new** (13.75 to 26.9). Shorter, one straight bridge line, a round tip, a clear nostril, a shadow with a few pen strokes under the tip; same ink, same paint, a little less red. Times, poses, sounds, first and last frame are those of version 2. Before: `out/versions/s08_v3_before/` (old hooked nose), `out/versions/s08_v3r1/` (first soft nose, a round blob without structure, with its `nose_soft.png`).
+
+## The soft nose: how to use it (s09, or any other close shot of the king)
+A patch, `assets/cut/s08/nose_soft.png`, hung into the puppet as one more part, `nose`, between head and mouth, eyes, brows. `assets/cut/fool` is not touched.
+
+```python
+sys.path.insert(0,os.path.join(ROOT,'scenes/s08'))   # ROOT = project folder; append instead of insert if your folder has files called scene.py, crop.py, cpu.py
+from nose import soft_nose
+soft_nose(S,S.fool,always=True)                      # once in setup, after the puppet is made
+```
+- `soft_nose(S,P)`: soft only with `face=` cruel, mad, power, blank; every other face keeps the old nose. s08 uses this for the king and for the man in the glass, so the reflection has the king's nose and the old Fool his own.
+- `soft_nose(S,P,always=True)`: soft with every face. **For s09**, where the gold falls out of his eyes (`act3.close`: `mad`, then `shock`): the nose does not jump. Tried with the size and turn of that shot (5300 high, rot 9, `mad` and `shock`): no seam.
+- For one single draw: `swap=dict(nose='soft')` or `swap=dict(nose='none')`; with a `swap` that is already there: `dict(sw or {},nose='soft')`.
+- It fits any puppet with the head of `assets/cut/fool/motley`, also `assets/cut/s09/king` (S.kingP), which uses the same head. Draws that hide all parts but the eyes (`only=[n for n in S.fool.parts if n!='eyes']`) hide the nose too, if the list is made after `soft_nose`.
+- Made by `scenes/s08/bake_nose.py` (3 seconds, no graphics card). The shape is the list `MOVE`: old point, new point, in pixels of `head.png`; the pen lines on top are the list `INKED`, the shadow and the light are the lines above it. Light comes from the side the tip points to, where the mirror is. Name, size and place of the picture never change, so whoever uses it gets a new nose without touching code.
+
 ## What happens (scene seconds)
 **A, the street (0 to 6.125)**
 - 0 the Marotte falls past red-brown streaks. 0.4 to 1.0 the whole city, eyes shut, a small daisy at the lower right. 1.375 she lands on a heap at the left, `shock`.
@@ -42,9 +58,9 @@ Every window of the king's city has an eye, and nobody may look at anything but 
 Table: `audio/cues/s08.json` (44 cues). Music only as the procession (two beats a second, 2.625 to 4.625) and as ONE low note, the note of the ring: 9.0 to 13.25, 15.0 to 18.1, and from 23.75 on; it runs 0.45 s over the cut into s09. A lark sings while the man smells the daisy and stops dead when the eye finds him. Meant silences: 13.36 to 13.75, and almost 18.4 to 21.8. Loudest: 23.75. The point on glass is the sound of the point in s07; the circle is `syn:circle`, the perfect circle of the whole film. Nobody has listened to it; checked with meters.
 
 ## How it is built
-- Render: `scene.py` (A, B, C, D as functions, all times), `eyes_table.py` with `win_auto.json` and `win_small.json` (where the eyes sit in the windows).
+- Render: `scene.py` (A, B, C, D as functions, all times), `nose.py` (the soft nose), `eyes_table.py` with `win_auto.json` and `win_small.json` (where the eyes sit in the windows).
 - Pictures: `assets/cut/s08/` (`bk/`: people as finished poses, `_g` gold, `_r` rim light; `hold/`: the king's hands, Compass legs) and `assets/plates/s08/`.
-- Bakes, in this order: `crop.py` (from `research/raw`), `bake_city.py`, `bake_rest.py SCRATCHDIR`, `bake_r2.py city,window,mirror,lids`, `bake_r3.py`, `bake_r4.py` (daisy), `bake_folk.py poet,crowd,kings,colossus`, `bake_r5.py`, `bake_hold.py`, `bake_robe.py`, `bake_v2.py` (bows, turned backs), `bake_window3.py`, `bake_c1.py away,frame,hands,boots,handle` (creeping, mirror, palm, fist), `bake_c2.py city,roof,legs` (sharp city). c1 and c2 run code of r2, r5 and bake_city: keep all. `boots` and `roof` once only. `bake_rest.py` makes the streaks from `assets/cut/_inputs/s08/s07_18.95.png`.
+- Bakes, in this order: `crop.py` (from `research/raw`), `bake_city.py`, `bake_rest.py SCRATCHDIR`, `bake_r2.py city,window,mirror,lids`, `bake_r3.py`, `bake_r4.py` (daisy), `bake_folk.py poet,crowd,kings,colossus`, `bake_r5.py`, `bake_hold.py`, `bake_robe.py`, `bake_v2.py` (bows, turned backs), `bake_window3.py`, `bake_c1.py away,frame,hands,boots,handle` (creeping, mirror, palm, fist), `bake_c2.py city,roof,legs` (sharp city), `bake_nose.py`. c1 and c2 run code of r2, r5 and bake_city: keep all. `boots` and `roof` once only. `bake_rest.py` makes the streaks from `assets/cut/_inputs/s08/s07_18.95.png`.
 - Borrowed: s02 (window sill, things on the heap), s03 `p_palm8.png`, s13 `fool13/hand_open.png`, cast hats, the shared Fool, Marotte and Compass.
 - Used by others: s07 `streak.png`; s18 (and through it s19) `flower.png`, `bk/poet_*`, `bk_poet.json`; s25 `bk/col_1.png`; s11 a copy of `col_0`. Do not overwrite them.
 - Look without the graphics card: `python scenes/s08/cpu.py 1.5,5,20 .5 name 3` (seconds, scale, name, columns). First set OUT at the top to a folder that exists.
@@ -56,13 +72,19 @@ Table: `audio/cues/s08.json` (44 cues). Music only as the procession (two beats 
 - Raised hands in the crowd look like applause; turned backs and creeping away read as fear.
 - The great eye must be the same eye of the same palace in A, B and C (`GREAT` in scene.py).
 - `cityR.png` is baked at the size of the scan. `city2` was enlarged twice and has soft fat lines.
-- The lettering of the woodcut is painted out. A brimmed hat and an old man with turban and book are out: they could look like mocked Jews. An AI critic also warned of large nose, gold and ring eyes together; that is the Fool's design and could only change in the whole film.
+- The lettering of the woodcut is painted out. A brimmed hat and an old man with turban and book are out: they could look like mocked Jews. An AI critic also warned of large nose, gold and ring eyes together; that is the Fool's design; version 3 softens the nose where he is possessed and near.
+- The bent nose first kept its own grain: squeezed, it looked like hatching. Now the paint is bent without grain and fresh grain from his forehead goes on top. A first tip with a corner at the lower right looked like a snout; it had to be round. A nose that is only bent and squeezed is a blob, and a blind critic preferred the old hook: it needed the bridge drawn again as one straight line, a nostril and a shadow.
 - `setup` loads pictures that are never drawn (low, floor, petal, rope, disc, hole, dtower2, crown): they must exist.
 
 ## Weak points
+- From 18.0 to 23.7 the king's short nose and the longer nose of the old Fool stand side by side. Meant so (the order: only the possessed face), but a sharp eye sees two noses. One word cures it: `soft_nose(S,S.old,always=True)`.
+- In the small and middle shots of s05 to s07 and s09 he still has the long nose.
 - 0.4 to 1.0 the city is seen whole for half a second only.
 - 4.4 to 6.1 the bowing crowd and the man in blue are small; one easily misses that he does not bow.
 - 6.1 to 8.0 the great eye is cut by the upper edge.
+- 21.5 to 25.3 the king's arm is blue (the Fool's own sleeve) and comes from behind the edge of the red robe; in s07 his sleeves are red with fur. Not touched: the order of version 3 changes the nose only. The cure would be the gown of s07 (`assets/cut/s07/king3`).
+- 15.5 to 26 the pale paper rim round his head is strong against the dark room.
+- 15 to 23 a faint grey spot in the picture between his nose and mouth: it stands still on the screen while he moves, so it belongs to the paper texture laid over every scene, not to the face.
 - 14.9 to 15.9 a pale slit in the king's robe at the lower right.
 - 22.1 to 23.7 his fist hides the lower left of the face in the glass.
 - That the man in the glass is his own past is clear only to one who remembers the motley.

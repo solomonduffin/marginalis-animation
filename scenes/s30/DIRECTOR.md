@@ -9,4 +9,17 @@ Solomon: "chaotic and too busy", "WOAH", "tons of demons terrorizing", "a few fu
 **Material:** the flight test in scenes/s30/flight (see "What the test gave" below); bull, stars and wiped sky from scenes/s10.
 **First frame** = last frame of s29. **Last frame:** black, and the hole flickers up at the place where s31 has it.
 
+## What the test gave (judged by the director, 27 December)
+**The flight is accepted** (`scenes/s30/flight/flight.py`, test `research/pass3/img/flight_test.mp4`): `import sys; sys.path.insert(0,'scenes/s30/flight'); import flight; flight.setup(S)`, `flight.draw(S,t)` with t from 0 to 13.5. Steering, table of places, how to add things: top of flight.py and places.py. It is not to be built again, only mended.
+**To mend, in this order:** (1) the start: he has both arms out straight, the pose Solomon must never see again: one large hand reaching past the lens after the statue, the other holding the crown or down, face `horror`; (2) the last 1.5 s are calmer than the rest: the horn of the bull rises into the picture behind him so that 5b is prepared; (3) from 10.5 to 12.3 s hell is evenly red-brown: a dark blue-black sky far off, white-hot fires, and a cold violet rim from the hole on him; (4) the statue hidden by bridge, legs and house: only for an instant each; (5) river devils that keep one place in the frame for a second or more (left side, 3 to 6 s) must pass; (6) then the hidden events that are missing (R6, R7, R12, R15, R18, R19, R20, R21), the starred ones first.
+5b to 5d are new: bull, stars and the wiped sky from `scenes/s10`.
+`assets/plates/s30/cards_*.npy` (1.8 GB) lie on this laptop only.
+
+## The shared tools are ready (27 December)
+Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg, tests research/pass3/img/flow_test.mp4, gags_test.mp4, chaosfool_test.mp4, paperdevil_test.mp4. How to call them: the text at the top of each file in kit/. What the director saw in the tests:
+- kit/flow.py: burst and stream are strong. Take a crew of 100 or more for a burst, or twins show. Figures above about 600 px that must seize something need a real drawing or hinges, the bend of the paper is not enough. In night pictures give every group its own patch of light, or it turns brown on brown.
+- kit/chaosfool.py: use STOP, STOP2, AFTER, SHEARS, HEAD and SPLIT. STAND, BACK and SIT are weak, only for a moment or far away. No figure passes in front of his face or his feet.
+- kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
+- Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
+
 longest length 20 s

@@ -2653,3 +2653,79 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **23:59  s07.** Carriers: eight copies of one man became five kinds of people, and one has seen the gold
 
 ![](s07/2359_s07_d3_7.50.jpg)
+
+## 2026-12-27 00:00
+
+**00:30  s08.** s08: final version 13
+
+[watch the clip](s08/0030_final.mp4)
+
+**00:32  s24.** s24: final version 7
+
+[watch the clip](s24/0032_final.mp4)
+
+**00:38  s22.** s22: preview version 5
+
+[watch the clip](s22/0038_preview.mp4)
+
+**00:49  s21.** s21: final version 7
+
+[watch the clip](s21/0049_final.mp4)
+
+**00:50  s23.** s23: final version 5
+
+[watch the clip](s23/0050_final.mp4)
+
+**00:53  s09.** s09: final version 18
+
+[watch the clip](s09/0053_final.mp4)
+
+**00:54  s08.** s08: final version 14
+
+[watch the clip](s08/0054_final.mp4)
+
+**00:56  s22.** s22: final version 6
+
+[watch the clip](s22/0056_final.mp4)
+
+**00:57  s02.** s02: final version 21
+
+[watch the clip](s02/0057_final.mp4)
+
+## 2026-12-27 01:00
+
+**01:01  s24.** s24: final version 8
+
+[watch the clip](s24/0101_final.mp4)
+
+**01:04  s36.** s36: final version 1
+
+[watch the clip](s36/0104_final.mp4)
+
+**01:06  s21.** s21: final version 8
+
+[watch the clip](s21/0106_final.mp4)
+
+**01:12  s22.** s22: final version 7
+
+[watch the clip](s22/0112_final.mp4)
+
+**01:23  s23.** s23: final version 6
+
+[watch the clip](s23/0123_final.mp4)
+
+**01:23  s09.** s09: final version 19
+
+[watch the clip](s09/0123_final.mp4)
+
+**01:28  s02.** s02: final version 22
+
+[watch the clip](s02/0128_final.mp4)
+
+**01:29  s21.** s21: final version 9
+
+[watch the clip](s21/0129_final.mp4)
+
+**01:40  s22.** s22: final version 8
+
+[watch the clip](s22/0140_final.mp4)

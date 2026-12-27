@@ -38,12 +38,8 @@ OPEN =dict(L,armL=8,foreL=-50,torso=16,head=11,crest=4,root=(0,108,4))          
 FREE =dict(L,armL=8,foreL=-40,armR=-20,foreRo=-62,torso=1,head=12,crest=2,root=(0,-24,0))
 REST =dict(L,armL=8,foreL=-40,armR=-26,foreRo=-70,torso=-4,head=-15,crest=-4,root=(0,-24,0))
 UP,DN=dict(eyes='up'),dict(eyes='down')
-B=[dict(t=0,     pose=SAD0, face='sad',swap=DN,look=-1,ca=4,show=''),
-   dict(t=TOIT,  pose=SADR, face='sad',look=1,ca=0,mv=5,show='openL'),
-   dict(t=WON,   pose=GIVEW,face='wonder',swap=UP,look=1,ca=-6,mv=4,show='openL'),
-   dict(t=WINGS, pose=WOND, face='wonder',swap=UP,look=1,ca=-12,mv=4,show=''),
-   dict(t=SEEN,  pose=SHOCK,face='shock',look=1,ca=-30,mv=2,show='openL'),
-   dict(t=TEE0,  pose=TEE,  face='shock',look=1,ca=-42,mv=3,show='openL'),
+SHADE=dict(armL=40,foreLo=22,armR=-30,foreR=-34,torso=-7,head=-8,crest=-14,earL=-10,earR=10,legL=7,legR=-15)      # version 3: how his shadow stands on the vellum (render_fool.py, P2: the same in wood)
+B=[dict(t=0,     pose=SHADE,face='wonder',swap=dict(eyes='right'),look=1,ca=-18,show='openL'),
    dict(t=GREY,  pose=OWN,  face='sad',swap=DN,look=1,ca=6,mv=4,ant=False,show='openL'),
    dict(t=TURN,  pose=OWN2, face='sad',swap=DN,look=1,ca=6,mv=2,show='openL'),
    dict(t=CRY,   pose=SEES, face='cry',swap=UP,look=1,ca=4,hand=(-262.,196.),mv=4,show=''),

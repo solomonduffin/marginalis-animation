@@ -10,3 +10,10 @@
 - The gauntlet is back as a workflow (edit/workflows/gauntlet.js): a stranger who retells the scene, a blind critic with the benchmark picture and the older version, a repair; at most four rounds.
 - The white pause at the end of the ritual (s09) is cut away; its last picture is the column of light.
 - The bar line that ends the Stave (s36) is the Fool seen edge-on in s37; its place is that of the draft.
+
+## 27 December, 01:50: the risky tests are in
+- **Crumpling valley:** both ways work. Chosen: way B, the paper theatre in our own engine (torn vellum rims, glowing burn line, hits within half a second, sharp). Way A (3D) has the better depth but looks like computer graphics, its hit is weak, and it stays unused. Its best joke comes over: the painter who paints on calmly while the ground carries her past.
+- **Flight along the river:** accepted. The four painted places can be told apart, the statue leads the eye. To mend: his arms at the start, hell at the end too evenly red-brown, the horn rising at the end.
+- **Tools:** kit/flow.py, gags.py, chaosfool.py, paperdevil.py work. Weak poses are named in the orders.
+- Opening, s08 and s09 are through their first or second round. s36 beat its benchmark in both blind pairs.
+- Rule kept: s26 is built alone first as the standard for the other chaos scenes.

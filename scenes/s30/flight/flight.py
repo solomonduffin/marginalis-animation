@@ -1,0 +1,94 @@
+"""s30 shot 5a, THE RIVER OF DEVILS: one unbroken flight, 13.5 s. See the table PLACES below.
+    import sys; sys.path.insert(0,'scenes/s30/flight'); import flight
+    flight.setup(S)              # once, loads assets/plates/s30/cards_*.npy (about 1.7 GB of pictures)
+    flight.draw(S,t)             # t 0..13.5, any order; draws the whole picture and sets S.post
+    c=flight.cam(t)              # dict s,u,y,X,Z,yaw,pitch of the camera; flight.bank(t) its roll; flight.statue(t) -> (s,u,y) of his golden statue
+    flight.put(L,name,s,u,h,...) # a paper card at way s, sideways u, h men high (L: a list of cards)
+Way s and sideways u: s counts along the line of the flight, u to the right of it, y up, all in heights of a man."""
+import os,sys,json,math,numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE]
+from kit import *
+from kit.tear import tear,flames
+import kit.engine as KE
+import w3d; from w3d import World,FOC,SKYF
+O='assets/plates/s30/'; DUR=13.5
+# ---- the places: name, from second, to second, from way s, to way s
+PLACES=[('him and the hole',0.,1.5,0,17),('May, the river (s21)',1.5,4.0,17,49),('July, the hay (s22)',4.0,6.25,49,77),('winter, the wood (s24)',6.25,8.5,77,95.5),('the good valley, folded (s02)',8.5,10.5,95.5,124),('hell, the hollow giant, his tower',10.5,13.5,124,156)]
+B=[-99,17,49,77,95.5,124,999,999]
+MOUTH=157.; GIANT=158.
+# ---- smooth curves through points
+from scipy.interpolate import PchipInterpolator as _P
+def curve(*k): a=np.array(k,float); f=_P(a[:,0],a[:,1]); lo,hi=a[0,0],a[-1,0]; return lambda t:float(f(min(max(t,lo),hi)))
+CS=curve((0,1.15),(.25,1.55),(.7,6.6),(1.5,18),(2.75,35),(4.0,50),(5.1,65),(6.25,78.5),(7.3,87),(8.5,97),(9.5,111),(10.5,126),(11.3,134),(11.75,135.2),(12.5,132.2),(13.5,130.2))
+CU=curve((0,0),(1.5,0),(2.4,.6),(3.4,-.6),(4.4,-.2),(5.2,1.1),(6.2,.2),(7.2,-.6),(8.6,0),(9.6,.8),(10.5,-1.5),(11.3,-7.),(12.3,-12.9),(13.5,-13.9))
+CY=curve((0,4.3),(.7,4.6),(1.5,4.3),(2.25,4.4),(3.0,1.7),(3.6,1.25),(4.2,2.0),(4.9,1.15),(5.7,1.2),(6.1,2.7),(6.7,1.6),(8.0,1.7),(8.8,3.0),(9.7,2.6),(10.5,4.4),(11.4,5.2),(12.4,5.6),(13.5,5.9))
+CP=curve((0,1),(1.2,0),(1.6,-9),(2.3,-13),(3.0,-3),(3.8,0),(4.6,-5),(5.6,-4),(6.1,-8),(6.8,1),(8.1,2),(8.9,-6),(9.8,-1),(10.6,-3),(12.,-2),(13.5,-1))
+YAWX=curve((0,-180),(.45,-178),(.7,-152),(.9,-104),(1.1,-46),(1.35,-12),(1.75,0),(13.5,0))      # he sees his statue go past on the right and turns after it
+LOOKG=curve((0,0),(10.2,0),(11.4,1),(13.5,1))      # 1: the eye turns to the giant
+# ---- the line of the flight
+DS=.25; S0=-160.; _s=np.arange(S0,330,DS)
+def _turn(s):
+    """how sharply the line bends (degrees a unit), + = to the right"""
+    k=lambda a,b,v:v*np.clip((s-a)/6,0,1)*np.clip((b-s)/6,0,1); return k(20,50,1.9)+k(50,82,-2.6)+k(80,104,2.4)+k(104,130,-1.7)
+_h=np.radians(np.cumsum(_turn(_s))*DS); _h-=np.interp(0,_s,_h); _x=np.cumsum(np.sin(_h))*DS; _z=np.cumsum(np.cos(_h))*DS; _x-=np.interp(0,_s,_x); _z-=np.interp(0,_s,_z)
+def head(s): return np.interp(s,_s,_h)
+def at(s,u):
+    """way, sideways -> X,Z"""
+    h=head(s); return np.interp(s,_s,_x)+np.cos(h)*u,np.interp(s,_s,_z)-np.sin(h)*u
+_NEAR=0.
+def su(X,Z):
+    """X,Z -> way, sideways (nearest piece of the line within sight of the camera)"""
+    m=(_s>_NEAR-(150 if _NEAR<24 else 14))&(_s<_NEAR+190); x,z,sv,h=_x[m][::2],_z[m][::2],_s[m][::2],_h[m][::2]; d=(X[...,None]-x)**2+(Z[...,None]-z)**2; i=d.argmin(-1); dx,dz=X-x[i],Z-z[i]; along=dx*np.sin(h[i])+dz*np.cos(h[i]); return sv[i]+np.clip(along,-.6,400 if False else .6),dx*np.cos(h[i])-dz*np.sin(h[i])
+sm=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1))
+tri=lambda x:np.abs(((x)%2)-1)*2-1
+def height(s,u):
+    a=np.abs(u); n=np.sin(s*.31+u*.17)*.5+np.sin(s*.13-u*.37+1.)*.5+.3*np.sin(u*.9+s*.5)
+    c=1.2*np.sin(s*.21); h1=-.35+.40*sm(2.9,3.8,np.abs(u-c))+sm(8,26,a)*(2.6+1.4*n)
+    h2=.12*n+sm(9,30,a)*(2.2+1.6*n); h3=.22*n+sm(4,16,a)*(1.5+1.0*n)
+    wall=sm(2.8,13,a); h4=wall*(np.where(u<0,14.,11.)*(1+.22*tri(s*.23)))+.55*tri(u*.42+s*.13)*sm(2,6,a)+.10*n; h5=.35*n+sm(12,40,a)*(1.5+2.*n)*(u>-40)+.6*tri(u*.21+s*.08)*sm(6,14,a)
+    h0=.3*n+sm(5,18,a)*(1.5+1.5*n); w=[1-sm(B[1]-3,B[1]+3,s)]; 
+    for i in(1,2,3,4): w.append(sm(B[i]-3,B[i]+3,s)*(1-sm(B[i+1]-3,B[i+1]+3,s)))
+    w.append(sm(B[5]-3,B[5]+3,s)); return h0*w[0]+h1*w[1]+h2*w[2]+h3*w[3]+h4*w[4]+h5*w[5]
+def ground(X,Z): s,u=su(X,Z); return height(s,u),s,u
+# ---- camera and statue
+def cam(t):
+    s,u,y=CS(t),CU(t),CY(t); X,Z=at(s,u); a=math.degrees(head(s+5.)); gx,gz=at(GIANT-2,-9.); g=math.degrees(math.atan2(gx-X,gz-Z)); k=LOOKG(t); yaw=a*(1-k)+g*k+YAWX(t)
+    return dict(s=s,u=u,y=y+max(0,float(height(np.array(s),np.array(u)))*.6),X=float(X),Z=float(Z),yaw=yaw,pitch=CP(t))
+def bank(t):
+    d=.12; r=(cam(t+d)['yaw']-cam(t-d)['yaw'])/(2*d); return float(np.clip(r*.16,-6,6))*float(sm(1.5,2.1,t))+3.5*math.sin(min(t,1.6)/1.6*math.pi)
+GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,7.6),(4.,6.8),(5.2,7.2),(6.5,6.6),(8.2,6.2),(9.5,7.2),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
+SU=curve((0,-1.75),(.5,-2.0),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.9,0),(11.9,-3.3),(13.5,-3.3)); SY=curve((0,2.0),(.6,2.3),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.8,1.6),(11.4,2.4),(11.95,1.6))
+def statue(t):
+    s=CS(t)+GAP(t) if t<10.4 else float(np.interp(t,[10.4,11.1,11.95,12.1],[CS(10.4)+GAP(10.4),145,MOUTH-1.,MOUTH+1.5])); u=(.55*math.sin(t*1.1)+CU(t)*.75)*(1-float(sm(9.8,10.8,t)))+SU(t); y=float(height(np.array(s),np.array(u)))+.95+.10*math.sin(t*5)+SY(t)
+    return s,u,y
+# ---- cards
+KEY=('pos','right','up','uv','col','ex','arr')
+def put(L,name,s,u,h,y=0.,flip=False,rot=0.,yaw=None,tint=(1,1,1),a=1.,mode=0,seed=None,cold=0.,lean=0.,sx=1.,dy=0.,w=None):
+    """h = height in men; y above the ground; yaw None = turns to the camera, a number = stands fast at this angle to the line; lean 0..1 follows the slope"""
+    mode=6 if mode==0 and name[:2] in('t_','tu','fl','fg','w_','fe') else mode; L.append((name,s,u,h,y,flip,rot,yaw,tint,a,mode,rnd('sd',len(L)) if seed is None else seed,cold,lean,sx,dy,w))
+class Cards:
+    """a list of put() turned into arrays; the ones that turn to the camera get their direction in frame()"""
+    def __init__(c,W,J,L):
+        n=len(L); c.n=n; g=lambda i,d=None:np.array([l[i] for l in L],float); s,u,h=g(1),g(2),g(3); c.s=s; X,Z=at(s,u); H=height(s,u); a=[J[l[0]] for l in L]; asp=np.array([q['w']/q['h'] for q in a]); c.pos=np.stack([X,H+g(4),Z],1); w=np.array([l[16] if l[16] else 0. for l in L]); c.h=h; c.w=np.where(w>0,w,h*asp)*g(14)*np.where([l[5] for l in L],-1,1); c.rot=np.radians(g(6)); c.fix=np.array([l[7] is not None for l in L]); c.yaw=np.radians(np.array([l[7] or 0. for l in L]))+head(s)
+        c.uv=np.array([q['uv'] for q in a]); c.arr=np.array([q['arr'] for q in a]); c.col=np.concatenate([np.array([l[8] for l in L],float),g(9)[:,None]],1); c.ex=np.stack([np.array([q['layer'] for q in a],float),g(10),g(11),g(12)],1)
+        e=.6; gs=(height(s,u+e)-height(s,u-e))/(2*e); c.tilt=np.arctan(gs)*g(13)
+    def frame(c,r0,f0,sel=None,extra=None):
+        r=np.where(c.fix[:,None],np.stack([np.cos(c.yaw),0*c.yaw,-np.sin(c.yaw)],1),np.array(r0)[None]); up=np.array([0,1.,0])[None]; ro=c.rot+(extra if extra is not None else 0)-c.tilt; co,si=np.cos(ro)[:,None],np.sin(ro)[:,None]; R=(r*co-up*si)*c.w[:,None]; U=(up*co+r*si)*c.h[:,None]
+        return dict(pos=c.pos,right=R,up=U,uv=c.uv,col=c.col,ex=c.ex,arr=c.arr)
+def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
+import places
+def setup(S):
+    J=json.load(open(O+'cards.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_{k}.npy',mmap_mode='r') for k in(0,1)]
+    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.riv=places.River(J); S.fool=Puppet(S,'assets/cut/fool/motley'); S.foolb=Puppet(S,'assets/cut/s12/fool_back'); places.fool_place(S); S.dot=J['flame0']
+    print('cards that stand:',S.fix.n,'in the river:',S.riv.n)
+SKY=SKYF.replace('uniform float T;','')+'''uniform vec3 F,Rr,U; uniform float foc; vec4 image(vec2 p){ vec3 d=normalize(F*foc/540.+Rr*p.x+U*p.y); return vec4(skyat(d,0.),1.); }'''
+def draw(S,t):
+    global _NEAR
+    W=S.W; c=cam(t); _NEAR=c['s'] if t<10.3 else CS(10.3); shake=(0,0); p=step(t); W.look((c['X'],c['y'],c['Z']),c['yaw'],c['pitch'],bank(t)); T=t
+    # one dark sky; over the winter wood it goes blue
+    bl=float(sm(6.0,6.9,t)*(1-sm(8.2,9.,t))); mix=lambda a,b:tuple(float(x*(1-bl)+y*bl) for x,y in zip(a,b)); sky=dict(skyc=mix((1.,.86,.80),(.80,.88,1.)),skyb=bl*.86); S.camera(0,0,0)
+    S.shader(SKY,dict(skyt=W.sky[0],F=tuple(W.F),Rr=tuple(W.R),U=tuple(W.U),foc=float(W.foc),**sky))
+    ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.9,12.05,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,statk=.8*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=mix((.70,.58,.54),(.50,.57,.74)),low=mix((.50,.20,.04),(.10,.10,.12)),**sky)
+    D=[S.fix.frame(W.r0,W.f0,extra=places.sway(S.fix,p)),S.riv.frame(W,t,p,c),places.litter(S,W,t,p,(ss,su_,sy),inn),places.movers(S,W,t,p,c),S.riv.launch(W,t,p),places.sparks(S,W,t,c)]
+    W.frame(T,ground,join(*D),mid=places.actors(S,W,t,p,c),un=un)
+    S.post.update(vig=.45,vcol=mix((.16,.06,.06),(.10,.12,.24)),bloom=.55,paper=.35,sat=1.06,contrast=1.07,expo=1.12)

@@ -1,10 +1,11 @@
-"""The pigeons, drawn after the painter's own (round head, full breast, dark bars on the wing): 7 drawings in 4 plumages, facing right. -> assets/cut/s23/birds/<col>_<pose>.png, 480 x 480, origin = centre."""
+"""The pigeons, drawn after the painter's own (round head, full breast, dark bars on the wing): 9 drawings in 4 plumages, facing right, each with a broken line in its own darker colour (heavier below) and a light upper edge, like his painted ones; an even dark contour looked like a sticker. -> assets/cut/s23/birds3/<col>_<pose>.png, 480 x 480, origin = centre."""
 import skia,numpy as np,math,os
-OUT='assets/cut/s23/birds/'; N=480
+OUT='assets/cut/s23/birds3/'; N=480          # birds/ is the older set without contour; it stays for version 2
 COL=dict(ash=dict(body=(122,122,128),wing=(150,151,156),tip=(84,82,90),hi=(196,198,202),neck=(98,94,106),line=(92,88,94)),
- white=dict(body=(214,208,198),wing=(236,232,224),tip=(178,170,164),hi=(250,247,240),neck=(202,194,184),line=(150,138,128)),
+ white=dict(body=(222,214,202),wing=(238,233,224),tip=(204,194,182),hi=(250,247,240),neck=(214,205,193),line=(118,98,82)),
  umber=dict(body=(88,80,78),wing=(112,102,98),tip=(64,57,58),hi=(158,148,140),neck=(74,66,68),line=(62,55,56)),
  roux=dict(body=(120,92,78),wing=(134,104,90),tip=(88,66,58),hi=(190,168,150),neck=(108,76,64),line=(84,62,54)))
+LINE=dict(ash=(50,46,54),white=(74,60,50),umber=(34,28,30),roux=(52,32,26))
 C=lambda c,a=1.:skia.Color4f(c[0]/255,c[1]/255,c[2]/255,a)
 def smooth(P,close=True):
     P=[np.array(p,float) for p in P]; n=len(P); p=skia.Path(); p.moveTo(*map(float,P[0]))
@@ -66,16 +67,22 @@ def pose(d,n):
         up=0 if n=='sit' else -18; d.tail((-52,40),(-126,74),13); d.feet(16,72); B=[(44,-40+up),(64,-6),(56,34),(18,58),(-30,54),(-66,42),(-52,10),(-18,-16),(12,-44+up)]
         d.body(B,(36,-62+up),(68,-54+up*1.1),21,[[(40,-20),(52,10),(30,44)],[(30,-20),(40,10),(14,46)],[(20,-26),(26,0),(0,40)]])
         p=smooth([(22,-22),(16,20),(-30,46),(-96,62),(-78,34),(-40,2),(-4,-24)]); d.fill(p,d.k['wing'],4.5); d.strokes(p,[[(16,-10+q*9),(-24,6+q*10),(-80,40+q*7)] for q in range(5)],[d.k['hi'],d.k['body'],d.k['tip']],(4,7),(.45,.8)); d.strokes(p,[[(-6,-16),(-2,14),(-22,42)],[(-28,0),(-24,20),(-44,46)]],[d.k['tip']],(8,10),(.8,.95))
+    elif n=='peck':       # on the floor, head down in the straw. Feet at y=+72 as in 'sit'
+        d.tail((-52,18),(-124,8),15); d.feet(6,72); B=[(40,4),(62,34),(44,58),(6,60),(-34,48),(-66,26),(-50,-2),(-14,-18),(18,-14)]
+        d.body(B,(70,46),(92,72),18,[[(36,10),(46,30),(26,48)],[(20,0),(26,24),(0,46)],[(6,-8),(10,18),(-16,40)]])
+        p=smooth([(18,-6),(16,24),(-26,40),(-96,34),(-80,10),(-42,-10),(-6,-14)]); d.fill(p,d.k['wing'],4.5); d.strokes(p,[[(14,-2+q*8),(-24,2+q*8),(-82,14+q*6)] for q in range(5)],[d.k['hi'],d.k['body'],d.k['tip']],(4,7),(.45,.8)); d.strokes(p,[[(-6,-8),(-4,16),(-22,32)],[(-30,-4),(-28,14),(-46,30)]],[d.k['tip']],(8,10),(.8,.95))
     elif n=='open':       # the start: neck long, wings half out
         d.wing((46,-34),(62,-104),(14,-150),(4,-26),True,6); d.tail((-52,34),(-128,52),20); d.feet(14,72); d.body([(56,-44),(66,-6),(50,30),(14,50),(-32,46),(-66,34),(-48,6),(-14,-18),(26,-46)],(60,-72),(92,-70),20,[[(44,-20),(48,10),(26,40)],[(30,-20),(34,10),(8,42)]]); d.wing((22,-26),(-8,-104),(-92,-134),(-34,10),False,6)
 def make():
-    os.makedirs(OUT,exist_ok=True); S=2; sheet=np.zeros((4*240,8*240,3),np.uint8)+np.array([168,186,200],np.uint8)
+    os.makedirs(OUT,exist_ok=True); S=2; sheet=np.zeros((4*240,9*240,3),np.uint8)+np.array([168,186,200],np.uint8)
     for j,(c,k) in enumerate(COL.items()):
-        for i,n in enumerate(('sit','look','open','up','mid','down','bank','land')):
-            a=np.zeros((N*S,N*S,4),np.uint8); su=skia.Surface(a); cv=su.getCanvas(); cv.scale(S,S); cv.translate(N/2,N/2); pose(Draw(cv,k,j*10+i+1),n); su.flushAndSubmit() if hasattr(su,'flushAndSubmit') else None; b=a.astype(np.float32).reshape(N,S,N,S,4).mean((1,3)); al=b[...,3:]
+        for i,n in enumerate(('sit','look','peck','open','up','mid','down','bank','land')):
+            a=np.zeros((N*S,N*S,4),np.uint8); su=skia.Surface(a); cv=su.getCanvas(); cv.scale(S,S); cv.translate(N/2,N/2); pose(Draw(cv,k,j*10+(i if i<3 else i-1)+1),n); su.flushAndSubmit() if hasattr(su,'flushAndSubmit') else None; b=a.astype(np.float32).reshape(N,S,N,S,4).mean((1,3)); al=b[...,3:]
             if skia.kN32_ColorType==skia.kBGRA_8888_ColorType: b=b[...,[2,1,0,3]]
             rgb=b[...,:3]*255/np.maximum(al,1); r=np.random.RandomState(j*31+i); import cv2
-            g=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),1.4); g2=cv2.resize(r.normal(0,1,(40,40)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC); rgb=rgb*(1+.10*g/g.std()*.9+.09*g2)[...,None]; wob=cv2.GaussianBlur(r.normal(0,1,(N,N,2)).astype(np.float32),(0,0),6); wob=wob/wob.std()*2.6; Yg,Xg=np.mgrid[0:N,0:N].astype(np.float32); pm=cv2.remap(np.dstack([rgb*al/255,al]).astype(np.float32),Xg+wob[...,0],Yg+wob[...,1],cv2.INTER_LINEAR); pm=cv2.GaussianBlur(pm,(0,0),1.6); al=pm[...,3:]; rgb=pm[...,:3]*255/np.maximum(al,1)
+            g=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),1.4); g2=cv2.resize(r.normal(0,1,(40,40)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC); rgb=rgb*(1+(.09*g/g.std()+.09*g2)*(.45 if c=='white' else 1.))[...,None]; wob=cv2.GaussianBlur(r.normal(0,1,(N,N,2)).astype(np.float32),(0,0),6); wob=wob/wob.std()*2.6; Yg,Xg=np.mgrid[0:N,0:N].astype(np.float32); pm=cv2.remap(np.dstack([rgb*al/255,al]).astype(np.float32),Xg+wob[...,0],Yg+wob[...,1],cv2.INTER_LINEAR); pm=cv2.GaussianBlur(pm,(0,0),1.6); al=pm[...,3:]; rgb=pm[...,:3]*255/np.maximum(al,1)
+            A=np.clip((al[...,0]/255-.25)/.45,0,1); di=cv2.distanceTransform((A>.5).astype(np.uint8),cv2.DIST_L2,5); top=cv2.warpAffine(di,np.float32([[1,0,4],[0,1,13]]),(N,N)); lit=(np.clip((9-top)/6,0,1)*np.clip((di-5)/4,0,1))[...,None]*.55; rgb=rgb*(1-lit)+np.minimum(255,np.array(k['hi'],np.float32)*1.12)*lit
+            br=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype(np.float32),(0,0),11); br=np.clip(.42+.42*br/br.std(),0,1); under=np.clip(.55+(np.mgrid[0:N,0:N][0]-N/2)/(N*.45),.25,1); lw=.85 if c=='white' else .55; ys_=np.where(A.max(1)>.5)[0]; lo_=np.clip((np.mgrid[0:N,0:N][0]-ys_[0])/max(1.,ys_[-1]-ys_[0]),0,1); lo_=(np.clip(lo_-.45,0,1)*np.clip(1-(di-6)/40.,.35,1)*.62)[...,None]; rgb=rgb*(1-lo_)+rgb*np.array((.66,.56,.50),np.float32)*lo_; ln=(np.clip((6.2-di)/3.4,0,1)*br*under*.85)[...,None]; rgb=rgb*(1-ln)+(np.array(LINE[c],np.float32)*lw+np.array(k['tip'],np.float32)*(1-lw))*ln; al=(A*255)[...,None]          # the contour lies inside the shape
             o=np.dstack([np.clip(rgb,0,255),al[...,0]]).astype(np.uint8); from PIL import Image; Image.fromarray(o).save(OUT+f'{c}_{n}.png'); im=Image.fromarray(o).resize((240,240),Image.LANCZOS); s=Image.fromarray(sheet[j*240:j*240+240,i*240:i*240+240]); s.paste(im,(0,0),im); sheet[j*240:j*240+240,i*240:i*240+240]=np.asarray(s)
-    from PIL import Image; Image.fromarray(sheet).save('out/tmp_s23/birdsheet.png')
+    from PIL import Image; os.makedirs('out/tmp_s23',exist_ok=True); Image.fromarray(sheet).save('out/tmp_s23/birdsheet.png')
 if __name__=='__main__': make()

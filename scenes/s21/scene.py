@@ -4,8 +4,8 @@ import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import json,math,numpy as np,skia,scene0
 DUR=8.5; C='assets/cut/s21/'; L='assets/plates/s21/'; K=.74; CX,CY=1413.,735.; sin,cos=math.sin,math.cos
-# ---- clock (poses, seconds) ----
-PUSH=.625; GLIDE=(.5,3.9); WALK=1.5; TURN=3.75; WAVE=4.25; LOOK=5.0; ANS=5.125; DOWN=6.375; SWAN=(6.5,8.05)      # one thing after the other; frame 0 is the page of the book
+# ---- clock (poses, seconds): version 3. Everybody works in a round of his own and nobody ends in a hold; one thing at a time leads ----
+PUSH=(.375,2.0,3.625,5.25,6.875); STEP=66.; RIDE=.5; HAIL=3.5; ANS=3.875; ONWARD=5.0; FLY=(5.0,6.875); HATS=3.125; LUTE=((.5,3.625),(6.875,99.)); SWAN=6.75
 NEAR=scene0.NEAR
 def T(x,y): return np.array([[1,0,x],[0,1,y],[0,0,1.]])
 def Rt(d,s=1.,sx=1.): r=math.radians(d); return np.array([[cos(r)*s*sx,-sin(r)*s,0],[sin(r)*s*sx,cos(r)*s,0],[0,0,1.]])
@@ -16,6 +16,7 @@ def setup(S):
     for d in(C,L):
         for f in os.listdir(d):
             if f.endswith('.json'): n=f[:-5]; S.J[n]=json.load(open(d+f)); S.I[n]=S.tex(d+n+'.png')
+    S.fal={n:S.tex(C+f'fal2/{n}.png') for n in('sit','throw','up','half','mid','down','stoop','bank','flare')}
     scene0.setup(S); S.I['water8']=S.tex(L+'water8.png'); r=np.random.RandomState(8); S.gl8=[]
     # the painter's own hair-fine ripples, cut from his water: where, how large, when they come and go
     for i in range(34):
@@ -34,26 +35,34 @@ def depth(y): return float(np.interp(y,[790,1290,1490],[300,0,-60]))
 def land(S,p):
     j=S.J['land']; ys=np.unique(np.concatenate([[j['y'],200,330],np.linspace(330,j['y']+j['h'],14)])); plane(S,S.I['land'],ys,[ZL(y) for y in ys],j['x'],j['y'],j['w'],j['h'])
     pc(S,'castle',z=760); pc(S,'barn',z=820)
+    if p>0: S.sprite_m(S.I['cloud'],ROOT@T(-900+410*p,470)@np.diag([3.6,2.7,1.]),z=600,opacity=.30*ramp(p,0,1.5))
+    pc(S,'landfix',z=790,opacity=wake_up(p))
+    # the stork picks in the grass now and then
+    k=0. if p<2.25 else (0,28,70,98,90,98,72,24)[min(7,int(round((p-2.25)*8)))] if p<3.25 else (0,28,70,98,88,98,90,70,24)[min(8,int(round((p-6.875)*8)))] if 6.875<=p<8. else 0.
+    if k: pc(S,'stork_bg',z=ZL(840)); pc(S,'stork',about(2536,860,k),z=ZL(840))
 def leaves(S,p,side,z):
     """handfuls of leaves lift one after the other as the air passes; between two breaths they hang still"""
     pc(S,'crown'+side,z=z)
     for i in range(11):
         j=S.J[f'clump{side}{i}']; cx,cy=j['x']+j['w']/2,j['y']+j['h']/2; q=math.floor((p+rnd(i,side)*.5)*4)/4; u=q*.95-cx/900.+(0 if side=='L' else 1.1); g=max(0.,sin(u*2.1)); k=g*g if q>.3 else 0.
         pc(S,f'clump{side}{i}',about(cx,cy+j['h']*.4,(1.7*k+.35*sin(q*3.1+i)*(q>.3))*(1 if i%2 else .8),3.4*k,1.8*k*(1 if i%3 else -1)),z=z)
+def dashes(S,p):
+    """the bright dashes of frame 0 stay on the water: they open and close, slowly, and only a little paler than at first"""
+    with S.group(opacity=1-.62*ramp(p,0,3.)): scene0.glints(S,step(p*.4))
 def wake_up(p): return ramp(p,0.,2.)
-def old(S,fn):
+def old(S,fn,till=.5):
     """the bright dashes of frame 0 do not vanish at once: they fade while the boat still lies at rest"""
-    o=1-ramp(S.now,0.,.5)
+    o=1-ramp(S.now,0.,till)
     if o>0:
         with S.group(opacity=o): fn()
 def water(S,p):
-    ys=np.concatenate([np.linspace(770,1290,44),np.linspace(1300,1490,18)]); a=np.interp(ys,[770,900,1300,1490],[0,.9,2.6,3.6])*(1. if p>.3 else 1.); dx=a*(np.sin(ys*.071-p*2.3)+.6*np.sin(ys*.163+p*3.7+1.)); [plane(S,S.I[n],ys,[depth(y) for y in ys],0,0,2840,1490,dx=dx,opacity=o) for n,o in(('water',1.),('water8',wake_up(p))) if o>0]
+    ys=np.concatenate([np.linspace(770,1290,44),np.linspace(1300,1490,18)]); a=np.interp(ys,[770,900,1300,1490],[0,.9,2.6,3.6])*(1. if p>.3 else 1.); dx=a*(np.sin(ys*.071-p*2.3)+.6*np.sin(ys*.163+p*3.7+1.)); [plane(S,S.I[n],ys,[depth(y) for y in ys],0,0,2840,1490,dx=dx,opacity=o,tint=c) for n,o,c in(('water',1.,(1,1,1)),('water8',wake_up(p),(1.03,1.075,1.11))) if o>0]
 def glints(S,p,far):
     """soft strokes of silver grey, the painter's: each patch comes in three poses, stays two seconds, goes. Nothing flickers"""
     n=int(round(p*8))
     for f,x,y,sc,ph,per,fl in S.gl8:
         k=(n+ph)%per; o=min(1.,(k+1)/4.,max(0.,(per-6-k)/4.)); j=S.J[f]
-        if o>0 and (f=='ripD')==far: S.sprite_m(S.I[f],ROOT@T(x+k*.9,y)@Rt(0,sc,-1 if fl else 1)@T(-j['w']/2,-j['h']/2),z=depth(y),opacity=.62*o*wake_up(p),emit=.12)
+        if o>0 and (f=='ripD')==far: S.sprite_m(S.I[f],ROOT@T(x+k*2.4,y)@Rt(0,sc,-1 if fl else 1)@T(-j['w']/2,-j['h']/2),z=depth(y),opacity=.42*o*wake_up(p),emit=.06)
 def vec(S,name,fn,**fx):
     """S.draw2d with half-transparent colours that stay what they are (draw2d hands them over unmultiplied: grey at half strength comes out pure white).
     Each drawing is made once per pose and kept until the next pose; only the part of the canvas that holds strokes is converted"""
@@ -72,48 +81,59 @@ def stroke(cv,pts,w,col):
     for a,b in zip(pts[1:-1],pts[2:]): q.quadTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)
     q.lineTo(*pts[-1]); cv.drawPath(q,skia.Paint(AntiAlias=True,Color=skia.Color(*col),Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap))
 GX,GY=35.,122.
+def glide(p):
+    """how far the boat has come (P pixels) and how fast: every push of the pole swells and runs out, and the next comes before it has"""
+    x=v=0.
+    for t in PUSH:
+        a=p-t
+        if a>0: q=a/.40; x+=STEP*(1-(1+q)*math.exp(-q)); v+=STEP*q*math.exp(-q)/.40
+    return x,v
+def since(p): return max([p-t for t in PUSH if p>=t-1e-6],default=-1.)
 def boat_at(p):
-    """(dx,dy,scale,rot) in P pixels: from under the bridge to the painted place"""
-    u=ramp(p,*GLIDE); u=1-(1-u)**1.55*(1+.0*u); on=ramp(p,.6,1.3)*(1-.62*ramp(p,3.6,4.6)); r=.75*sin((p-.9)*2.5)*on; return -262+236*u,-17*(1-u)+2.2*sin((p-.9)*2.5+1.2)*on,.945+.055*u,r
+    """(dx,dy,scale,rot) in P pixels: from under the bridge, and still under way at the cut"""
+    x,v=glide(p); u=min(1.,x/250.); r=sum(1.35*math.exp(-(p-t)*.9)*sin((p-t)*3.6) for t in PUSH if p>t); return -262+x,-17*(1-u)+2.4*sin(p*2.5-1.)*ramp(p,.4,1.2),.945+.055*u,r
 def boat_M(p): dx,dy,s,r=boat_at(p); return about(1560,1330,r,dx,dy,s)
 def wake(S,p):
     """what the hull does to the water: a soft fan behind the stern, the painter's bow wave in front"""
-    at=lambda x,y,m:(lambda q:((q[0]-CX)*K,(q[1]-CY)*K))(m@np.array([x,y,1.])); go_=ramp(p,.75,1.6)*(1-ramp(p,3.6,5.4))
+    at=lambda x,y,m:(lambda q:((q[0]-CX)*K,(q[1]-CY)*K))(m@np.array([x,y,1.])); go_=min(1.,glide(p)[1]/34.)
     def dr(cv):
-        for i in range(6):
-            b=1.0+i*.55; a=p-b
-            if 0<=a<2.6 and b<4.0:
+        for i in range(15):
+            b=.6+i*.55; a=p-b
+            if 0<=a<2.6:
                 x,y=at(948,1318,boat_M(b)); g=math.floor(a*4)/4/2.6; al=int(105*(1-g)*min(1.,.35+a*1.6))
                 for sg in(1,-1): stroke(cv,[(x-30-60*g,y+sg*(3+15*g)+2),(x+4-34*g,y+sg*(6+18*g)*(.6 if sg<0 else 1)),(x+40+8*g,y+sg*(4+9*g)*(.6 if sg<0 else 1)+3)],1.7-.5*g,(206,212,198,al))
     vec(S,'wake',dr)
     if go_>0:
-        for q,(dx,dy) in enumerate(((0,0),(30,-7))): k=(int(p*8)+q*3)%6; o=(.5,.85,1,1,.85,.5)[k]*go_*(1. if q==0 else .5); pc(S,'bowwave',boat_M(p)@T(dx+k*2.,dy),opacity=o*.95)
+        for q,(dx,dy) in enumerate(((0,0),(30,-7))): k=(int(p*8)+q*3)%6; o=(.5,.85,1,1,.85,.5)[k]*go_*(1. if q==0 else .5); pc(S,'bowwave',boat_M(p)@T(dx+k*2.,dy),opacity=o*.62)
 def boat(S,p):
-    M=boat_M(p); on=ramp(p,.75,1.4); w=wake_up(p); pc(S,'refl',M,wave=(3.2,46,math.floor(p*4)*1.3,0),opacity=.50*(1-w)); pc(S,'refl8',M,wave=(2.6,52,math.floor(p*4)*1.1*(p>.3),0),opacity=.94*w)
-    glints(S,p,False); old(S,lambda: scene0.wake(S,0.)); wake(S,p); sway=lambda f,ph=0.: sin(p*f+ph); quiet=1-ramp(p,3.6,4.4)
-    pc(S,'stern',M@about(700,1035,(1.0*sway(1.9)+.6*sway(3.1,1))*on))
-    pu=keys(p,[(0,0),(PUSH,0),(PUSH+.375,-5),(1.75,-5),(2.5,0),(9,0)]); B=M@about(2120,1165,pu)
-    pc(S,'hoops8',M,opacity=w); pc(S,'hedge',M,opacity=w); pc(S,'orange_sh',M,opacity=w); pc(S,'boat',M); pc(S,'oar',M@about(1182,1206,3.2*sway(1.25,.4)*on*quiet))
-    pc(S,'boatman8',B); h=S.J['new_head']; S.sprite_m(S.I['new_head'],ROOT@B@T(2168,892)@Rt(-pu*.5,.80)@T(-88,-(h['h']-52)))
+    M=boat_M(p); on=ramp(p,.4,1.); w=wake_up(p); lag=-.055*glide(p-.125)[1]; pc(S,'refl',M,wave=(3.2,46,math.floor(p*4)*1.3,0),opacity=.50*(1-w)); pc(S,'refl8',M,wave=(2.6,52,math.floor(p*4)*1.1*(p>.3),0),opacity=.94*w,sat=.5,tint=(.80,.82,.88))
+    glints(S,p,False); old(S,lambda: scene0.wake(S,0.)); wake(S,p); sway=lambda f,ph=0.: sin(p*f+ph); n8=int(round(p*8))
+    pc(S,'stern',M@about(700,1035,(1.0*sway(1.9)+.6*sway(3.1,1))*on+lag))
+    # the ferryman: five poses to lean into the pole, eight to come up again; the pole runs through his hands
+    k=since(p); c=int(round(k*8)); pu,sl=((0,0),(1,-10),(4,-24))[min(2,n8)] if k<0 else ((4,-22),(-2,2),(-7,24),(-10,40),(-11,46),(-10,44),(-7,30),(-2,8),(2,-12),(5,-26),(6,-32),(6,-32),(5,-30))[c%13]
+    B=M@about(2130,1092,pu); q=.45*max(0.,-pu)
+    pc(S,'hoops8',M,opacity=w); shake=3.2*math.exp(-(p-5.875)*2.6)*sin((p-5.875)*13+.9) if p>=5.875 else 0.; pc(S,'hedge',M@about(1720,1080,.35*lag+shake),opacity=w); pc(S,'orange_sh',M,opacity=w); pc(S,'pole',B@about(2050,945,q,-.085*sl,sl))
+    nod=4*(n8%8 in(1,2,3))-2.*(n8%8 in(5,6,7)) if n8>=8 else 0.; pc(S,'third_head',M@about(1432,948,nod if not 5.75<=p<6.625 else -8)); pc(S,'boat10',M); pc(S,'hullshade',M,opacity=.8*w); pc(S,'oar',M@about(1182,1206,(5.5*sway(1.9,.4)+.09*glide(p)[1])*on))
+    up=keys(p,[(0,0),(5.375,0),(5.625,15),(6.5,15),(6.875,0),(9,0)]); h=S.J['new_head']; pc(S,'fer_legs',M); pc(S,'fer_top',B); S.sprite_m(S.I['new_head'],ROOT@B@T(2168,892)@Rt(-pu*.6+up,.80)@T(-88,-(h['h']-52)))
     # the flute player sways with his tune: one side, hold, the other side, hold
-    fl=keys(p,[(0,0),(.75,0),(1.25,2.4),(1.875,2.4),(2.5,-1.8),(3.125,-1.8),(3.75,0),(9,0)]); pc(S,'flut',M@about(1540,1290,fl))
-    # he drinks: head, jug and arm go back together, as painted, the spout at his lips; one long pull
-    D=M@about(1150,1015,keys(p,[(0,0),(1.0,0),(1.375,-5),(2.375,-5),(2.875,0),(9,0)])); pc(S,'sleeve',D); pc(S,'blue_head',D); pc(S,'jug',D)
+    fl=0. if n8<6 else (-2.6,-1,1.2,2.6,2.8,2.6,2.6,2.6,2.6,1,-1.2,-2.6,-2.8,-2.6,-2.6,-2.6)[(n8-4)%16]; pc(S,'flut',M@about(1540,1290,fl),opacity=1-w) if w<1 else None; pc(S,'flut2',M@about(1540,1290,fl))
+    # he drinks: head, jug and arm go back together, the spout at his lips; then the jug sinks from his mouth, he breathes, and it comes up again
+    c=int(round((p-1.)*8))%18 if p>=1. else -1; g,low=((-2,0),(-6,0),(-9,0),(-9,0),(-9,0),(-9,0),(-5,3),(-1,12),(2,22),(3,27),(3,27),(3,27),(3,27),(3,27),(3,20),(1,9),(0,0),(0,0),(0,0))[c]
+    D=M@about(1150,1015,g); J=D@about(1196,1046,low); pc(S,'blue_chest',D) if low else None; pc(S,'blue_head',D); pc(S,'sleeve',J); pc(S,'jug',J)
     lady(S,p,M)
-    pc(S,'bow',M@about(2500,1050,(1.2*sway(1.7,.8)+.7*sway(2.9))*on)); bottle(S,p,M); old(S,lambda: scene0.bottle(S,0.,M))
+    pc(S,'bow',M@about(2500,1050,(1.2*sway(1.7,.8)+.7*sway(2.9))*on+.8*lag)); bottle(S,p,M); old(S,lambda: scene0.bottle(S,0.,M))
 def lady(S,p,M):
     """she plays; when the hand up there is seen she stops, lifts her head a little and her own hand from the strings. Her head is the painter's, only tilted"""
-    n=int(round((p-.5)*8)); play=.5<=p<LOOK-.25; ha=((12,-6,0,0,9,-3,0,0)[n%8]) if play else 0; dy=((4,-5,0,0,3,-2,0,0)[n%8]) if play else 0
-    a=keys(p,[(0,-1),(ANS-.001,-1),(ANS,-.35),(ANS+.125,0),(ANS+.25,.45),(ANS+.375,.85),(ANS+.5,1.04),(ANS+.625,1),(DOWN+.125,1),(DOWN+.25,.6),(DOWN+.375,.15),(DOWN+.5,-1),(20,-1)]) if ANS<=p<DOWN+.5 else -1
-    if a<=-1: pc(S,'lady_hand',M@about(1762,1088,ha,0,dy))
-    elif a<0: pc(S,'lady_hand',M@about(1762,1088,-26,-4,-22))
-    hr=keys(p,[(0,0),(1.,0),(1.25,3.),(LOOK-.25,3.),(LOOK,0),(LOOK+.375,-6.5),(20,-6.5)])
-    if hr<-2: pc(S,'lady_sh',M)
-    pc(S,'lady_head',M@about(1832,960,hr,min(0,hr)*.4,min(0,hr)*.4))
-    if a>=0: pc(S,'lady_cuff',M); pc(S,'lady_arm',M@about(1722,1118,62*(1-a)-7))
+    play=any(a<=p<b for a,b in LUTE); n=int(round((p-LUTE[p>=LUTE[1][0]][0])*8)); ha=(13,-7,0,0,10,-4,0,0)[n%8] if play else 0; dy=(4,-6,0,0,3,-3,0,0)[n%8] if play else 0
+    # her hand: from the strings and up, two waves; it sinks a little when the bird is thrown, and goes up again to meet it; then back to the strings. a = how far it leans to the right, degrees
+    n4=int(round((p-ANS)*8)); a=(74,40,8,-6,2,-10,2,-10,-4,6,14,16,16,10,0,-8,-12,-9,-5,4,22,52)[n4] if 0<=n4<22 else None
+    if a is None: pc(S,'lady_hand',M@about(1762,1088,ha,0,dy))
+    look=3.625<=p<6.75; hr=keys(p,[(0,0),(3.5,0),(3.625,8),(5.375,8),(5.625,3),(6.0,3),(6.25,9),(6.625,9),(6.75,0),(20,0)]) if look else (2.8*(n%8 in(0,1,2,3)) if play and n>3 else 0)
+    pc(S,'lady_up2' if look else 'lady_head',M@about(1832,960,hr))
+    if a is not None: S.sprite_m(S.I['lady_fore2' if a>30 or 9<=n4<14 else 'lady_fore'],ROOT@M@T(1743,1096)@Rt(a)@T(-92,-215))
 def bottle(S,p,M):
     """on its string from the gunwale, its foot in the water; the start of the boat sets it swinging"""
-    a=0. if p<.75 else 13*math.exp(-(p-.75)*.42)*sin((p-.75)*3.5); LX,LY=1711,1213; D=30; Q=M@about(LX,LY,a); at=lambda m,x,y:(lambda q:((q[0]-CX)*K,(q[1]-CY)*K))(m@np.array([x,y,1.])); s0,s1=at(M,LX-1,LY-4),at(Q,LX+3,LY+D+6)
+    a=sum(9*math.exp(-(p-t)*.7)*sin((p-t)*3.5) for t in PUSH if p>t); LX,LY=1711,1213; D=30; Q=M@about(LX,LY,a); at=lambda m,x,y:(lambda q:((q[0]-CX)*K,(q[1]-CY)*K))(m@np.array([x,y,1.])); s0,s1=at(M,LX-1,LY-4),at(Q,LX+3,LY+D+6)
     vec(S,'string',lambda cv:(stroke(cv,[s0,((s0[0]+s1[0])/2,(s0[1]+s1[1])/2),s1],3.2,(38,30,26,255)),stroke(cv,[s0,((s0[0]+s1[0])/2,(s0[1]+s1[1])/2),s1],1.3,(196,160,88,255))))
     j=S.J['bottle']; S.sprite_m(S.I['bottle'],ROOT@Q@T(j['x'],j['y']+D),crop=(0,0,1,.86),shadow=.35,shadow_off=(4,3),shadow_blur=4)
     c=at(M,1712-1.3*a,1352)
@@ -125,51 +145,76 @@ def bottle(S,p,M):
         cv.restore()
     vec(S,'ring',ring)
 RAIL=([0,45,100,200,330,430,500,600,690,845,1080,1210],[735,722,702,677,652,640,636,644,628,615,622,630])      # top of the near parapet; riders sink and rise with it
+KA=[(0,176),(.5,176),(.75,166),(3.5,50),(5.0,50),(5.25,42),(6.75,-16),(7.125,-44),(8.5,-236)]      # the white horse's place: in, stands for the greeting, on, out on the left
+def ride(p,k,late=0.): return float(np.interp(p-late,[a for a,_ in k],[b for _,b in k]))
 def riders(S,p):
     z=265; road=lambda x: float(np.interp(x,[0,200,330,430,560,2000],[58,30,8,0,-4,-6]))
-    def go(x0,t0,t1,d,beat=None):
-        """offset, lift, on, step: a walk of d px that ends on a standing pose; the horse goes down on one leg and up on the next"""
-        u=float(np.clip((p-t0)/(t1-t0),0,1)); w=0<u<1; u=u*u*(3-2*u)*.4+u*.6; X=d[1]+(d[0]-d[1])*u; f=(p-(beat or t0))*1.5; return X,road(x0+X)+(-6.5*abs(sin(f*math.pi)) if w else 0),(1 if w else 0),f*math.pi
-    # the two horses keep the painter's distance (the brown one covers the hind part of the white one, which was never painted) and all three end where he painted them
-    A,B,D=go(430,WALK,3.625,(6,176)),go(690,WALK+.125,3.75,(0,170),beat=WALK+.375),go(990,WALK+.25,3.625,(34,142))
+    def go(x0,X,ph,on): f=(176-max(X,-20))/27.+max(0.,-20-X)/54.+ph; return X,road(x0+X)+(-11.*abs(sin(f*math.pi)) if on else 0),(1 if on else 0),f*math.pi      # one step every 27 pixels of road, 54 when they trot off at the end, so the hoofs stop when the horse does
+    mv=lambda k,l=0.: abs(ride(p,k,l)-ride(p-.125,k,l))>.4
+    KB=[(t,x-6 if t else 170) for t,x in KA]; KD=[(0,142),(.75,142),(3.75,54),(5.0,38),(6.75,-6),(8.5,-150)]
+    A,B,D=go(430,ride(p,KA),0.,mv(KA)),go(690,ride(p,KB,.125),.45,mv(KB,.125)),go(990,ride(p,KD),.2,mv(KD))
     def hoof(n,M,px,py,q,on):
         up=max(0.,sin(q))*on; pc(S,n,M@about(px,py,-26*up,-13*up+7*on*sin(q+1.5),-24*up),z=z)
-    M=T(D[0],D[1]*.8+3)@about(990,625,2.4*sin(D[3])*D[2]); pc(S,'footman8',M,z=z)
+    duck=keys(p,[(0,0),(4.99,0),(5.125,-7),(5.5,-7),(5.75,0),(9,0)]) if 5<=p<5.75 else 0      # the man on foot leans back as the bird goes over
+    M=T(D[0],D[1]*.8+3)@about(990,625,2.8*sin(D[3])*D[2]-duck); pc(S,'footman8',M,z=z)
     MA=T(A[0],A[1]+3); MB=T(B[0],B[1]+3)
-    b2=MB@about(690,625,1.3*sin(B[3])*B[2]); nod=(6.*sin(B[3]+.5) if B[2] else 1.5*(sin(p*1.3)>.55)); a1=MA@about(430,625,1.4*sin(A[3])*A[2])
-    hoof('hoof1',MA,346,612,A[3]+.6,A[2]); pc(S,'horse1c',a1,z=z)
+    b2=MB@about(690,625,2.3*sin(B[3])*B[2]); nod=(8.*sin(B[3]+.5) if B[2] else (0,-6,-9,-4,3,5,2,0)[int(p*8)%8]); a1=MA@about(430,625,2.4*sin(A[3])*A[2])
+    if p<RIDE+.125: hoof('hoof1',MA,346,612,A[3]+.6,A[2])
+    pc(S,'horse1d',a1,z=z)
     hoof('hoof2',MB,596,612,B[3]+.6,B[2]); pc(S,'rider2b',b2,z=z); pc(S,'horse2_head',b2@about(568,428,nod),z=z)
-    nod=(6.5*sin(A[3]+.4) if A[2] else 4.*(sin(p*1.1+.9)>.80)); pc(S,'horse1_head',a1@about(290,446,nod),z=z)
-    b=a1@about(450,560,-1.8*sin(A[3]+.6)*A[2]+(2. if p>=TURN+.25 else 0))
-    # the greeting: the hand leaves the reins, passes before the chest and goes up; held; back to the reins
-    g=keys(p,[(0,0),(WAVE-.001,0),(WAVE,1),(WAVE+.125,2),(WAVE+.25,3),(WAVE+.375,4),(WAVE+.5,5),(WAVE+.625,6),(DOWN,6),(DOWN+.125,4),(DOWN+.25,2),(DOWN+.375,1),(DOWN+.5,0),(20,0)]); g=int(round(g))
-    if g>=3:
-        ang={3:58,4:46,5:32,6:39}[g]; 
-        if g==6 and WAVE+.875<=p<WAVE+1.375: ang+=(9 if p<WAVE+1.125 else -5)
-        S.sprite_m(S.I['greet'],ROOT@b@T(478,420)@Rt(ang,1.)@T(-GX,-GY),z=z)
+    nod=(8.*sin(A[3]+.4) if A[2] else ((-9,-14,-8,0,4,2,0,0)[int(round((p-HAIL)*8))%8] if HAIL<=p<ONWARD else 0)); pc(S,'horse1_head',a1@about(290,446,nod),z=z)
+    b=a1@about(450,560,-1.8*sin(A[3]+.6)*A[2]+keys(p,[(0,0),(HAIL-.125,0),(HAIL+.125,7),(4.5,7),(4.75,0),(4.875,-3),(5.25,0),(9,0)]))
+    # the greeting: the hand goes from the reins to the hat, the hat comes off and up, he leans over the wall towards the boat; it goes round once, back on his head, the hand to the reins
+    c=int(round((p-HATS)*8)); g=(('r',26),('r',62),('t',-14),('o',-9,1.04),('o',0,1.18),('o',8,1.3),('o',8,1.3),('o',15,1.3),('o',5,1.3),('o',15,1.3),('o',8,1.3),('o',0,1.18),('o',-9,1.04),('t',-14),('r',62),('r',26))[c] if 0<=c<16 else ('r',0); off=g[0]=='o'
+    if g[0]!='r':
+        G=b@T(478,420)@Rt(g[1],g[2] if off else 1.); S.sprite_m(S.I['greet'],ROOT@G@T(-GX,-GY),z=z)
+        if off: j=S.J['r1_hatoff']; S.sprite_m(S.I['r1_hatoff'],ROOT@G@T(-12,-133)@Rt(8-g[1])@T(-j['w']/2,-j['h']/2),z=z); S.sprite_m(S.I['grip'],ROOT@G@T(1,-109)@Rt(2,.85)@T(-20,-20),z=z)
     pc(S,'rider1b',b,z=z)
-    if g<3: pc(S,'r1_rein',b@about(472,480,(0,26,62)[g]),z=z)
-    fa=b@about(376,404,(2.2*sin(A[3]+1.) if A[2] else 0)); fw=(1,1.3,.85,1.25,.95)[int(p*8)%5] if WAVE+.125<=p<WAVE+.75 else 1.; pc(S,'falcon',fa@np.array([[1,0,0],[0,fw,368*(1-fw)],[0,0,1.]]),z=z); pc(S,'r1_arm',fa,z=z)
-    pc(S,'r1_head',b@about(436,388,keys(p,[(0,0),(TURN,0),(TURN+.375,6),(20,6)])),z=z)
-def swan_x(p): return 92+350*ramp(p,*SWAN)
+    if g[0]=='r': pc(S,'r1_rein',b@about(472,480,g[1]),z=z)
+    fa=b@about(376,404,(2.2*sin(A[3]+1.) if A[2] else 0)+keys(p,[(0,0),(4.75,0),(4.875,-13),(5.0,20),(5.125,17),(5.5,5),(6.375,5),(6.5,12),(6.625,14),(6.75,-8),(6.875,-4),(7.125,0),(9,0)]))
+    S.glove=(fa@np.array([309,374,1.]))[:2]
+    if not FLY[0]<=p<FLY[1]:        # the painter's own small bird gives way to the same bird, sitting, that will fly
+        fw=(1.12,.92,1.08,1.)[int(p*8)%4] if FLY[1]<=p<FLY[1]+.5 or p<1. else 1.+.05*(int(p*8)%11==0); open_=RIDE<=p<RIDE+.25 or 4.875<=p<5. or FLY[1]<=p<7.
+        if p<RIDE: pc(S,'falcon',fa,z=z)      # as the horse starts, it opens its wings to keep its balance and folds them again: from here on it is our bird, without a dissolve
+        else: S.sprite_m(S.fal['throw' if open_ else 'sit'],ROOT@fa@T(309,374)@np.diag([.40 if not open_ else .34,(.40 if not open_ else .34)*fw,1.])@(T(-280,-376) if not open_ else T(-280,-336)),z=z)
+    pc(S,'r1_arm',fa,z=z); pc(S,'r1_bare' if off else 'r1_head',b@about(436,388,keys(p,[(0,0),(3.25,0),(3.5,9),(4.5,9),(4.75,0),(5.0,0),(5.25,-6),(6.5,-6),(6.875,3),(7.5,0),(20,0)])),z=z)
+# ---- the falcon: off the glove, over the river, behind the boughs of the boat, up beside the lady, home ----
+ROAD=[(5.0,None,(6,-30),.30),(5.125,(285,138),0,.36),(5.25,(440,84),0,.42),(5.375,(612,94),0,.45),(5.5,(770,186),0,.46),(5.625,(872,338),0,.47),(5.75,(930,496),0,.48),(5.875,(990,594),0,.48),(6.0,(1084,588),0,.47),(6.125,(1122,490),0,.46),(6.25,(1012,366),0,.45),(6.375,(836,226),0,.43),(6.5,(622,134),0,.40),(6.625,(376,132),0,.35),(6.75,None,(2,-12),.30),(6.875,None,(2,-12),.28)]
+WING=[(5.0,'throw'),(5.0833,'down'),(5.1667,'up'),(5.25,'mid'),(5.3333,'down'),(5.4167,'half'),(5.5,'stoop'),(5.7917,'mid'),(5.9583,'bank'),(6.2083,'down'),(6.2917,'up'),(6.375,'mid'),(6.4583,'down'),(6.5417,'half'),(6.625,'flare')]
+def falcon(S,t):
+    q=math.floor(t*24+1e-6)/24      # a bird this fast moves on every picture, its wings on every second one
+    if not FLY[0]-1e-6<=q or t>=FLY[1]-1e-3: return
+    Q=[np.array(((a[0]-960)/K+CX,(a[1]-540)/K+CY)) if a else S.glove+np.array(b) for _,a,b,_ in ROAD]; ts=[r[0] for r in ROAD]
+    def at(q):
+        i=min(len(Q)-2,max(0,int((q-FLY[0])*8+1e-6))); u=(q-ts[i])*8; a,b,c,d=Q[max(0,i-1)],Q[i],Q[i+1],Q[min(len(Q)-1,i+2)]; return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
+    v=at(min(q+.04,6.70))-at(min(6.62,max(q-.04,5.))); n=pick(math.floor(q*12+1e-6)/12+1e-4,WING); s=float(np.interp(q,ts,[r[3] for r in ROAD])); h=math.degrees(math.atan2(v[1],v[0])); left=v[0]<0; x,y=at(q)
+    k=38 if n=='bank' else 34; rot=0. if n in('throw','flare') else max(-k,min(k,h if not left else -(((h-180)+180)%360-180))); M=T(x,y)@(np.diag([-1.,1.,1.]) if left else np.eye(3))@Rt(rot,s/K)@T(-280,-280)
+    S.sprite_m(S.fal[n],ROOT@M,z=265)
 def swan(S,p):
-    if p<SWAN[0]: return
-    u=ramp(p,*SWAN); x=swan_x(p); y=1304+16*u; sk=.72; n='swanA'
-    X=lambda M,**k: S.sprite_m(S.I[n],ROOT@M@T(-72,-149),z=40,**k)
-    X(T(x,y-2)@Rt(0,sk,-1)@np.diag([1,-.72,1.]),opacity=.34,wave=(3.,34,math.floor(p*4)*1.7,0),tint=(.86,.92,.90)); X(T(x,y)@Rt(0,sk,-1),tint=(1.,1.01,1.02))
+    """across the front, one stroke of the feet after the other, and gone on when we cut"""
+    a=p-SWAN
+    if a<0: return
+    at=lambda a: 38+290*a+9*sin(a*7.5); x=at(a); y=1386+7*a; sk=.92; n='swanA'; bob=1.4*sin(a*7.5)
+    X=lambda M,**k: S.sprite_m(S.I[n],ROOT@M@T(-72,-149),z=0,**k)
+    X(T(x,y-2)@Rt(0,sk,-1)@np.diag([1,-.72,1.]),opacity=.34,wave=(3.,34,math.floor(p*4)*1.7,0),tint=(.86,.92,.90)); X(T(x,y+bob)@Rt(1.6*sin(a*7.5+.8),sk,-1),tint=(1.,1.01,1.02))
     def dr(cv):
-        cx,cy=(x-CX)*K,(y-CY)*K; m=1-ramp(p,7.7,8.4)*.7
-        for a_,b_,c_,w,o in(((-40,-1),(-4,4),(40,-1),2.2,120),((-74,3),(-48,7),(-20,6),1.6,95),((-96,-2),(-70,2),(-44,1),1.4,70)): stroke(cv,[(cx+a_[0],cy+a_[1]),(cx+b_[0],cy+b_[1]),(cx+c_[0],cy+c_[1])],w,(206,212,200,int(o*m)))
-    vec(S,'swan',dr,z=40)
+        cx,cy=(x-CX)*K,(y-CY)*K
+        for i in range(12):                 # the wake: two lines that open behind the bird and go pale
+            b=i*.125; 
+            if a-b<0: break
+            xb=(at(a-b)-CX)*K-34; g=b/1.5; l=19+13*g
+            for sg in(1,-1): yy=cy+3+sg*(5+30*g); stroke(cv,[(xb-l,yy+sg*4),(xb-4,yy+1),(xb+l,yy-sg*4)],2.2-1.1*g,(212,218,206,int(170*(1-g)**1.2)))
+        stroke(cv,[(cx+30,cy+5),(cx+47,cy+3),(cx+56,cy-4)],2.2,(222,228,216,170)); stroke(cv,[(cx-42,cy+1),(cx-4,cy+6),(cx+36,cy+3)],2.2,(206,212,200,130))
+    vec(S,'swan',dr)
 def front(S,p):
     pc(S,'meadow',z=-60)
     for n,x,y,s,f,i in NEAR:
         j=S.J[n]; a=2.6*max(0,sin(p*1.9-x/420.+i*.4))**2+.7*sin(math.floor(p*4)/4*2.7+i)*(p>.3); S.sprite_m(S.I[n],ROOT@T(x,y+4)@Rt(a,s,-1 if f else 1)@T(-j['w']/2,-j['h']+4),z=-60)
 def draw(S,t):
     """frame 0 is the page of the book, exactly as s01 dives into it. What had to be repaired in water and bower comes up slowly in the first two seconds, while the boat begins to move"""
-    p=step(t); u=ramp(t,.4,8.0); S.camera(22*u,3*u,40*u); S.post.update(vig=.16,bloom=.45,paper=.28,gain=(1.20,1.155,1.12),sat=1.07,contrast=1.03)
+    p=step(t); u=ramp(t,.4,8.0); S.camera(4*u,3*u,40*u); S.post.update(vig=.16,bloom=.45,paper=.28,gain=(1.20,1.155,1.12),sat=1.07,contrast=1.03)
     S.now=t
     if t<1/48.: scene0.paint(S); return
-    w=wake_up(p); water(S,p); old(S,lambda: scene0.glints(S,0.)); glints(S,p,True); land(S,p); leaves(S,p,'L',560); pc(S,'crownfix',z=560); pc(S,'crownfix2',z=560,opacity=w); riders(S,p); br=S.J['bridge8']; strip=dict(z=250,crop=(0,0,(191-br['x'])/br['w'],1)); o=S.J['bridge']
-    pc(S,'bridge',z=250); pc(S,'bridge8',z=250,opacity=w); swan(S,p); S.sprite_m(S.I['bridge'],ROOT@T(o['x'],o['y']),z=250,crop=(0,0,(191-o['x'])/o['w'],1)); S.sprite_m(S.I['bridge8'],ROOT@T(br['x'],br['y']),opacity=w,**strip)
-    leaves(S,p,'R',240); boat(S,p); front(S,p)
+    w=wake_up(p); water(S,p); dashes(S,p); glints(S,p,True); land(S,p); leaves(S,p,'L',560); pc(S,'crownfix',z=560); pc(S,'crownfix2',z=560,opacity=w); riders(S,p)
+    pc(S,'bridge',z=250); pc(S,'bridge8',z=250,opacity=w); falcon(S,t)
+    leaves(S,p,'R',240); boat(S,p); swan(S,p); front(S,p)

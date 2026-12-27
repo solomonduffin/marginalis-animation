@@ -10,7 +10,9 @@ class St(c2.CStage):
         if isinstance(i,np.ndarray): a=i.astype(np.float32)/255; a[...,:3]*=a[...,3:]; return T(a)
         return super().tex(i)
     def project(s,x,y,z=0): v=s.cm(z)@np.array([x,y,1.]); return (v[0]-s.W/2)/s.k,(v[1]-s.H/2)/s.k
-    def cm(s,z,screen=False): return np.array([[s.k,0,s.W/2],[0,s.k,s.H/2],[0,0,1.]]) if screen or getattr(s,'scr',False) else super().cm(z)
+    shake=(0.,0.)
+    def shk(s): return np.array([[1,0,s.shake[0]*s.k],[0,1,s.shake[1]*s.k],[0,0,1.]])
+    def cm(s,z,screen=False): return np.array([[s.k,0,s.W/2],[0,s.k,s.H/2],[0,0,1.]]) if screen or getattr(s,'scr',False) else s.shk()@super().cm(z)
     @contextlib.contextmanager
     def group(s,keep=True): o=s.F; s.F=np.zeros((s.H,s.W,3),np.float32); g={}; yield g; g['tex']=s.F; s.F=o
     def mesh(s,img,pts,uv=None,screen=True,**k):

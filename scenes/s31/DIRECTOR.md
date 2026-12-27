@@ -9,4 +9,11 @@ Solomon: "chaotic and too busy", "WOAH", "tons of demons terrorizing", "a few fu
 **Keep the silence** before and after the snip: it is the joke. One link of the chain was cut wrong: its smile hangs down, it is always half a step late (it lives on in s32, s18, s19). The knitter unravels a red thread from his sleeve (P3): this is why a thread hangs there in s18.
 **Material:** kit/paperdevil.py, kit/chaosfool.py; the circle, shut, smile, burst from scenes/s10. **Last frame** = first frame of s32: the whole page, all garlands, in one pose.
 
+## The shared tools are ready (27 December)
+Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg, tests research/pass3/img/flow_test.mp4, gags_test.mp4, chaosfool_test.mp4, paperdevil_test.mp4. How to call them: the text at the top of each file in kit/. What the director saw in the tests:
+- kit/flow.py: burst and stream are strong. Take a crew of 100 or more for a burst, or twins show. Figures above about 600 px that must seize something need a real drawing or hinges, the bend of the paper is not enough. In night pictures give every group its own patch of light, or it turns brown on brown.
+- kit/chaosfool.py: use STOP, STOP2, AFTER, SHEARS, HEAD and SPLIT. STAND, BACK and SIT are weak, only for a moment or far away. No figure passes in front of his face or his feet.
+- kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
+- Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
+
 longest length 21 s

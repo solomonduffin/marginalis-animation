@@ -8,6 +8,7 @@ from kit.engine import Stage
 import scene as s2, valley, zonec, act2
 OUT='assets/plates/s27/wayA_'; W,H=7200,1800; S=Stage(ss=1,w=W,h=H); S.begin(0); s2.setup(S); PARTS={}
 P2=s2.P2; C=s2.C; T0=.125
+OLD=(s2.rdraw,s2.rig,s2.old)
 s2.rdraw=lambda S,n,t,*a,**k:getattr(S,n).draw(*a,t=t,**{**k,'shadow':0}); s2.rig=lambda S,n,t:getattr(S,n)
 s2.old=lambda t:.85
 class Skip:
@@ -40,7 +41,7 @@ def gnd():
     f=PL['field']
     for i in range(4): S.sprite(f[0],-3000+i*1700,-60,scale=.86,anchor=(0,0),z=300,flip=bool(i%2),tint=(.55,.75,.45))      # what lies under hedge and hills
     for dx in(-1700,0,1700,3400): S.sprite(PL['meadow'][0],-3300+dx,-20,scale=.5,anchor=(0,0),tint=(.8,.85,.8))
-    pl('water','bank','bank2'); S.sprite(f[0],-1080,130,scale=.86,flip=False,anchor=(1,0),z=300,sx=-1) 
+    pl('water','bank','bank2'); S.sprite(f[0],-1070,130,scale=.86,anchor=(0,0),z=300,sx=-1) 
     valley.plane(S,S.V,'field',PL)
     with Skip('horse','plough','wheel',points=False,mesh=False):
         s2.rdraw_=s2.rdraw; o=s2.rdraw; s2.rdraw=lambda *a,**k:None; d2=S.draw2d; S.draw2d=lambda *a,**k:None; pt=S.points; S.points=lambda *a,**k:None; s2.team(S,T0); S.points=pt; s2.rdraw=o; S.draw2d=d2
@@ -49,13 +50,20 @@ def gnd():
     for i in range(3): S.sprite(P2+'verge.png',-1240+i*1900,440,scale=.8,anchor=(0,0),z=-90)
 bake('ground',gnd,(-3000,-60,3600,900))
 bake('sky',lambda:pl('sky'))
-bake('far',lambda:pl('far','patmos','clump_far'))
+bake('far',lambda:pl('far')); bake('patmos',lambda:pl('patmos','clump_far'))
 bake('castle',lambda:pl('castle')); bake('cliff',lambda:pl('cliff')); bake('july',lambda:pl('july')); bake('hedge',lambda:pl('hedge'),(-1100,-100,700,360))
 bake('clump_a',lambda:pl('clump_a')); bake('bush_a',lambda:pl('bush_a')); bake('bush_b',lambda:pl('bush_b')); bake('clump_b',lambda:pl('clump_b'))
 def team(): 
     with Skip('earthbank','curl'): s2.team(S,T0)
 sp=lambda im,x,y,**k:S.sprite(im,x,y,anchor=(.5,1),**k)
 bake('man',team,(-1000,-300,-622,500)); bake('plough',team,(-622,-300,-112,500)); bake('horse',team,(-112,-300,400,500))
+def terror(who):
+    """the same puppets in the air, all limbs flung out: one pose each"""
+    k=.375
+    if who=='horse': S.horse.draw(-705+868,334,1386*.29,t=0,pose=dict(foreN=-62,foreF=-38,hindN=34,hindF=52,head=-24,tail=38,torso=-4),seed=2,z=140)
+    if who=='man': S.plough.draw(-705,330,834*k,t=0,pose=dict(legL=48,legR=-42,head=-22,torso=-16),seed=1,z=140)
+    if who=='sower': S.sower.draw(-452,152,196,t=0,pose=dict(legL=50,legR=-40,armL=-120,head=-20,torso=-10),seed=5,z=520)
+bake('horse2',lambda:terror('horse')); bake('man2',lambda:terror('man')); bake('sower2',lambda:terror('sower'))
 def sow():
     with Skip(): s2.sower(S,T0)
 bake('sower',sow)
@@ -68,4 +76,9 @@ bake('house',lambda:S.sprite(P2+'house_done.png',3052,318,scale=.80,anchor=(.5,1
 bake('tree',lambda:S.sprite(C+'tree_flora3.png',2206,394,h=680,anchor=(.62,1)))
 bake('grass',lambda:pl('verge','fg_hedge')); bake('reeds',lambda:valley.reeds(S,0,300))
 bake('boat',lambda:S.sprite(P2+'boat.png',1185,214,scale=.30,anchor=(.5,1),z=430))
+s2.rdraw,s2.rig,s2.old=OLD
+def first(): s2.draw(S,0.)
+S.begin(0)
+with S.group(keep=True) as g: first()
+a=np.frombuffer(g['fbo'].read(components=4,dtype='f2'),np.float16).reshape(H,W,4)[::-1][H//2-540:H//2+540,W//2-960:W//2+960,:3]; Image.fromarray((np.clip(a.astype(np.float32),0,1)*255).astype(np.uint8)).save(OUT+'first.png')      # the first picture of s02 before the grade
 json.dump(PARTS,open(OUT+'parts.json','w'),indent=0)

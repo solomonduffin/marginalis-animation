@@ -31,5 +31,6 @@ longest length 29 s (limit of round 1; the next brief may change it)
 **Make a still of the shut Geometer made of rings, and of the shadow that opens its eyes, before anything moves.** The last eye may show the rings of the angels and the disc of the Stave in its iris, very quietly.
 **First frame** follows the last of s40. **Last frame unchanged** (s17 follows). Circle, triangle and square on him and the bar of light go. scenes/s16/solid.py (copy of the ball of s15) is no longer needed for the opening.
 Rigs: scenes/s16/render3d.py, tools/mathforms.py, out/check/solid for the wooden Fool. Blender at draft settings: cap() of kit/quality.py; measure first.
+**Decided by the director for s37, s38, s39 and s16:** while he is solid the golden Compass hangs at his belt at his right hip, closed, on a red cord (a small carved and gilded thing, the same in all these scenes; s37 builds it and says in its NOTES.md where it is). In s16 it is in his hand again when he is ink. The crown is on his cap.
 
 longest length 28 s

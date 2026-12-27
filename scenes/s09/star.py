@@ -27,12 +27,12 @@ vec4 image(vec2 p){ vec2 w=wpos(p); float B=texture(back,v).a; if(B<.02||w.y>70.
  if(d2>-1.2){ float k=clamp((d2+1.2)/3.,0.,1.); float ln=smoothstep(.30,.55,abs(fract(w.x*.17+.8*vnoise(w*.08))-.5)*2.); vec3 cut=mix(vec3(.16,.075,.075),vec3(.52,.33,.24),ln)*(.55+.45*lite)+lg*.20*lite*ln; float foot=smoothstep(.0,.35,k); o=mix(o,cut,foot); o=mix(o,vec3(.11,.05,.06),smoothstep(.0,.2,k)*(1.-smoothstep(.35,.6,k))); }
  o=mix(vec3(.11,.05,.06),o,smoothstep(0.,1.1,-d)); return vec4(o,B); }'''
 BEAM=HEAD+'''
-uniform float bw,a,top,ss; 
+uniform float bw,a,top,ss,lines; 
 vec4 image(vec2 p){ vec2 w=wpos(p); float up=-w.y; if(bw<.5||abs(w.x)>bw*5.) return vec4(0.); float wid=bw*(.80+max(up,0.)*.00185); float sd=w.x<0.?-1.:1.; float aa=1./(zm*ss);
  float e=1.+.20*(vnoise(vec2(up*.020-T*10.,sd*3.+7.))-.5)+.13*(vnoise(vec2(up*.060-T*17.,sd*5.+2.))-.5); float x=abs(w.x)/wid; float foot=up+10.*sqrt(max(1.-x*x,0.)); if(foot<0.) return vec4(0.);
  float hem=smoothstep(aa/wid,-aa/wid,x-e); if(hem<.002) return vec4(0.);
  float e2=.80+.16*(vnoise(vec2(up*.026-T*12.,sd*9.+1.))-.5)*2.,e3=.56+.14*(vnoise(vec2(up*.034-T*14.,sd*4.+11.))-.5)*2.;
- vec3 c0=sd<0.?vec3(.24,.72,1.05):vec3(1.05,.24,.82), c1=mix(c0,vec3(1.05,.92,1.10),.55); vec3 o=mix(c0,c1,smoothstep(.02,-.02,x-e2)); o=mix(o,vec3(1.42,1.36,1.46),smoothstep(.02,-.02,x-e3)); { float a_=x*sd*15.+.5*vnoise(vec2(up*.010-T*5.,3.)); float cell=floor(a_),fx=abs(fract(a_)-.5)*2.; float ph_=fract(up*.0042-T*2.6+hash11(cell+40.)); float st=smoothstep(0.,.25,ph_)*smoothstep(.75,.30,ph_)*step(.42,hash11(cell+9.)); o=mix(o,mix(c0,vec3(.46,.24,.78),.5),smoothstep(.34*st+.06,.34*st-.10,fx)*step(.05,st)*.62*step(x,e3)); }          // strokes that race upwards
+ vec3 c0=sd<0.?vec3(.24,.72,1.05):vec3(1.05,.24,.82), c1=mix(c0,vec3(1.05,.92,1.10),.55); vec3 o=mix(c0,c1,smoothstep(.02,-.02,x-e2)); o=mix(o,mix(vec3(1.02,.97,1.05),vec3(1.40,1.34,1.44),1.-lines*.9),smoothstep(.02,-.02,x-e3)); { float sx=x*sd; float c1=sx*10.+.35*vnoise(vec2(up*.008-T*4.,5.)); float id=floor(c1); float ph2=fract(up*.0030-T*1.9+hash11(id+17.)); float on=smoothstep(0.,.18,ph2)*smoothstep(.92,.55,ph2)*(.45+.55*hash11(id+3.)); float ww=.34*on*lines; o=mix(o,mix(c0,vec3(.34,.20,.62),.62),smoothstep(ww+.10,ww-.06,abs(fract(c1)-.5)*2.)*step(.03,ww)*step(x,e3)*.9); } { float a_=x*sd*15.+.5*vnoise(vec2(up*.010-T*5.,3.)); float cell=floor(a_),fx=abs(fract(a_)-.5)*2.; float ph_=fract(up*.0042-T*2.6+hash11(cell+40.)); float st=smoothstep(0.,.25,ph_)*smoothstep(.75,.30,ph_)*step(.42,hash11(cell+9.)); o=mix(o,mix(c0,vec3(.46,.24,.78),.5),smoothstep(.34*st+.06,.34*st-.10,fx)*step(.05,st)*.62*step(x,e3)); }          // strokes that race upwards
  float ln=abs(fract(x*13.+.7*vnoise(vec2(up*.012-T*6.,x*4.+sd*2.)))-.5)*2.; float lw=.42*smoothstep(e3-.05,e,x); o=mix(o,o*vec3(.42,.30,.62),smoothstep(lw+.12,lw-.12,ln)*smoothstep(e3-.04,e3+.10,x)*.85);
  o=mix(o,vec3(.10,.03,.20),smoothstep(e-2.6/wid,e-1.2/wid,x)*.92); return vec4(o,hem*a); }'''
 THROW=HEAD+'''
@@ -55,15 +55,15 @@ def lengths(t):
 def beam_w(t): return keys(t,[(TT,50.),(17.08,42.),(17.30,37.),(17.55,26.),(17.85,11.),(18.05,0.)])
 def light(t): return keys(t,[(TT,1.),(17.2,.92),(17.55,.55),(18.0,0.)])
 def cam_u(cam): return dict(c=(cam[0],cam[1]),zm=cam[2],sk=tuple(cam[3]))
-def throw(S,t,cam):
-    e=light(t)
+def throw(S,t,cam,e=None):
+    e=light(t) if e is None else e
     if e>.01: S.shader(THROW,dict(e=e,**cam_u(cam)),blend='mul')
 def floor(S,t,cam,back,pw=1.):
     """back: kept group with the floor and the inner wall"""
     cx,cy,z,sh=cam; X,Y=(0.-cx)*z+sh[0],(80.-cy)*z+sh[1]
     with S.group(keep=True) as lg: S.shader(Te.SKY,dict(c=(X,Y),hr=9e3,r=keys(t,[(TT,118.),(18.6,150.),(20.4,205.),(22.2,225.)])*z,white=0.,pw=pw,side=1.,N=22.,sp=.55,ink=.85,px=1.,hc=(0.,0.),hs=1.,hk=0.))
     S.shader(STAR,dict(drawn=lg['tex'],back=back['tex'],ph=[float(v) for v in PHI],Lf=lengths(t),hole=keys(t,[(TT,26.),(17.4,29.),(19.5,37.),(22.,40.)]),wd=keys(t,[(TT,20.),(17.3,18.),(19.4,23.),(22.,25.)]),th=keys(t,[(TT,6.),(19.,9.)]),lite=.6+.4*light(t),ss=float(S.ss),**cam_u(cam)))
-def beam(S,t,cam):
-    b=beam_w(t)
-    if b>.5: S.shader(BEAM,dict(bw=b,a=1.,top=1.,ss=float(S.ss),**cam_u(cam)))
+def beam(S,t,cam,b=None,lines=0.):
+    b=beam_w(t) if b is None else b
+    if b>.5: S.shader(BEAM,dict(bw=b,a=1.,top=1.,lines=float(lines),ss=float(S.ss),**cam_u(cam)))
 def front(S,g,cam,k): S.shader(FRONT,dict(g=g['tex'],px=(1/S.RW,1/S.RH),k=float(k),rw=4.6*S.ss*max(.6,cam[2]),ss=float(S.ss),**cam_u(cam)))

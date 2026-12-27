@@ -72,9 +72,10 @@ def legA(S,open_):
     if key not in S.legs_:
         a=cv2.imread('assets/cut/fool/compass/legA.png',-1); a=cv2.cvtColor(a,cv2.COLOR_BGRA2RGBA); H,W_=a.shape[:2]; yy,xx=np.mgrid[0:H,0:W_].astype(np.float32); dx,dy=xx-871.,yy-52.; r=np.hypot(dx,dy); an=np.degrees(np.arctan2(dx*2523+dy*855,-dx*855+dy*2523)); cut=np.clip((k+2.2-an)*np.maximum(r,1)*.0175+.5,0,1) if k else np.clip((4.2-an)*np.maximum(r,1)*.0175+.5,0,1); al=np.where(r>420,cut,1.); a[...,3]=(a[...,3]*al).astype(np.uint8); f=a.astype(np.float32); f[...,:3]*=f[...,3:]/255; f=cv2.resize(f,(W_//2,H//2),interpolation=cv2.INTER_AREA); f[...,:3]/=np.maximum(f[...,3:]/255,1e-3); S.legs_[key]=S.tex(np.ascontiguousarray(f.clip(0,255).astype(np.uint8)),key=key)
     return S.legs_[key]
+HN=.958                                                            # the hinge sits a little lower and is a little larger than in the photograph, so that it covers the tops of both legs
 def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=0.,shadow=.45,part='AB'):
     """point: where leg A stands. pen: (x,y) that leg B reaches for (a rod slides out as far as needed). open_: angle between the legs if there is no pen."""
-    s=CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s; hx,hy=point[0]+L*math.cos(HA+r),point[1]-lift+L*math.sin(HA+r); f=dict(gild=.35,glint=gl,shadow=shadow,shadow_off=(5+lift*.3,8+lift*.6),shadow_blur=7+lift*.1,z=z)
+    s=CS*sc; r=math.radians(lean); L=math.hypot(855,2523)*s*HN; hx,hy=point[0]+L*math.cos(HA+r),point[1]-lift+L*math.sin(HA+r); f=dict(gild=.35,glint=gl,shadow=shadow,shadow_off=(5+lift*.3,8+lift*.6),shadow_blur=7+lift*.1,z=z)
     aB=math.atan2(2502,862)                                         # rest direction of leg B
     if pen is not None: ab=math.atan2(pen[1]-hy,pen[0]-hx); D=math.hypot(pen[0]-hx,pen[1]-hy)
     else: ab=HA+r+math.pi-math.radians(open_ if open_ is not None else 37); D=0
@@ -85,7 +86,7 @@ def compass(S,t,point,lean=0.,pen=None,gl=.6,sc=1.,z=0,ext=None,open_=None,lift=
     if 'B' in part: S.sprite(S.c_B,hx,hy,scale=s*(1. if D==0 or D>LB else D/LB),rot=math.degrees(ab-aB),anchor=(78/955,-52/2460),**f)
     if 'A' not in part: return hx,hy
     S.sprite(legA(S,(math.degrees(HA+r+math.pi-ab)+180)%360-180),point[0],point[1]-lift,scale=s*2,rot=lean,anchor=(16/2058,2575/2583),**f)
-    S.sprite(S.c_J,hx,hy,scale=s,rot=lean+math.degrees(ab)*.3,anchor=(.512,.471),**f); return hx,hy
+    S.sprite(S.c_J,hx,hy,scale=s*1.22,rot=lean+math.degrees(ab)*.3,anchor=(.512,.471),**f); return hx,hy
 def rod(S,a,b,w,shadow=.4):
     a,b=np.array(a),np.array(b); L=np.hypot(*(b-a)); 
     if L<2: return

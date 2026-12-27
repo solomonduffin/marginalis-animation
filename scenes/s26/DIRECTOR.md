@@ -10,4 +10,11 @@ Solomon: "chaotic and too busy", "WOAH", "tons of demons terrorizing", "a few fu
 **Kept from s10:** hell's mouth, the black devil with the hook, the great grinning horned head at the lens, the purple portal that Solomon loves, exactly as kit/tear.py draws it.
 This scene is the standard for all the others.
 
+## The shared tools are ready (27 December)
+Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg, tests research/pass3/img/flow_test.mp4, gags_test.mp4, chaosfool_test.mp4, paperdevil_test.mp4. How to call them: the text at the top of each file in kit/. What the director saw in the tests:
+- kit/flow.py: burst and stream are strong. Take a crew of 100 or more for a burst, or twins show. Figures above about 600 px that must seize something need a real drawing or hinges, the bend of the paper is not enough. In night pictures give every group its own patch of light, or it turns brown on brown.
+- kit/chaosfool.py: use STOP, STOP2, AFTER, SHEARS, HEAD and SPLIT. STAND, BACK and SIT are weak, only for a moment or far away. No figure passes in front of his face or his feet.
+- kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
+- Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
+
 longest length 13 s
