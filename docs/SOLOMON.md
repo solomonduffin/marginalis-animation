@@ -83,3 +83,6 @@ The changelist they answered: `history/CHANGELIST_version_2.md`. The changelist 
 ## 26 December 2026, 17:50: the answer to the four questions before the research
 The four assumptions they answered: (1) Demons: really frightening, people chased and carried off, houses burning, but no gore. (2) The "Aztec God" is the stone giant at 6:17 (s14); he leaves the film completely, and a technological alien being takes his place and offers the Fool a hand. (3) The Fool can become a real 3D version, built from his own scanned artwork. (4) The film can grow from 9:20 to about 11 minutes, with 4:35 to 5:35 mostly replaced.
 > Sounds good to me. Demons should evoke like Medieval European depictions of Hell. Like Hieronymus Bosch paintings and other chaotic hellscapes.
+
+## 26 December 2026, 17:51: about the trippy part, while the research was running
+> Also, not every scene in the trippy phase needs to be relevant to the story. In fact its better if they aren't. So the hand scenes are good, the things that progress the story are good, but like for example the Buddhist God currently is just there for a moment and its cool. There can be others like this. Just cool things that happen, that the Fool is witness to like he's just on a psychedelic trip
