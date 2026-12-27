@@ -72,11 +72,11 @@ ribs=mesh('ribs',np.zeros((len(E)*NA*NS,3)),FB,UB,[mg]); knots=mesh('knots',np.z
 def attrset(o,n,v): at=o.data.attributes.get(n) or o.data.attributes.new(n,'FLOAT','POINT'); at.data.foreach_set('value',np.asarray(v,np.float32))
 class Out:
     def __init__(s,o): s.outputs=[o]
-TINTN=[]; KCOL=np.array([k_[:-1] for k_ in key])
+TINTN=[]; SPB=[]; KCOL=np.array([k_[:-1] for k_ in key])
 for k in sorted(set(KCOL)):
     ids=np.where(KCOL==k)[0]; n=len(pts); FF=(tri[None]+np.arange(len(ids))[:,None,None]*n).reshape(-1,3); mm,b=mat('glass'+k,.38,.12); uvm=N(mm,'ShaderNodeUVMap').outputs[0]; far_=mix(mm,attr(mm,'S').outputs['Fac'],img(mm,PL+f'atlas_{k}.png','EXTEND',vec=uvm).outputs[0],img(mm,PL+f'bold_{k}.png','EXTEND',vec=uvm).outputs[0]); T_=N(mm,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); T_.inputs[0].default_value=0; link(mm,far_,T_.inputs[6]); T_.inputs[7].default_value=(1,.40,.32,1); t=T_.outputs[2]
     if k=='ruby':      # the glass that is the sky: every light in it becomes deep ruby, the drawing of the leaves stays, and the stars of the night shine through
-        K_=val(mm,0.); SKYK.append(K_); bw=N(mm,'ShaderNodeRGBToBW'); link(mm,t,bw.inputs[0]); cc_=N(mm,'ShaderNodeCombineColor'); lu=math2(mm,'POWER',bw.outputs[0],.55)
+        K_=val(mm,0.); SKYK.append(K_); SPB.append(b.inputs['Specular IOR Level']); bw=N(mm,'ShaderNodeRGBToBW'); link(mm,t,bw.inputs[0]); cc_=N(mm,'ShaderNodeCombineColor'); lu=math2(mm,'POWER',bw.outputs[0],.55)
         for c_,w_ in enumerate((.62,.008,.022)): link(mm,math2(mm,'MULTIPLY',lu,w_),cc_.inputs[c_])
         t=mix(mm,K_.outputs[0],t,cc_.outputs[0]); st_=math2(mm,'MULTIPLY',stars(mm),K_.outputs[0]); t=mix(mm,st_,t,(1.5,.86,.27,1))
     else: TINTN.append(T_)
@@ -131,17 +131,17 @@ def redpos(Q,q):
     """points of the red room -> (place, 1/(1-w)). First it stands before the window (the turn as it is). Then the window comes in through its last door and the same walls close behind the window: there the turn goes on. No wall is ever changed for another one"""
     m=q['morph']; tw=np.radians(q['tw']); A=None
     if m<1:
-        th0=float(tl.TH(tl.M0)); x_=q['th']-th0; tha=q['th'] if m<=0 else th0+7*(1-np.exp(-x_/7)); a_=Q@turn(np.radians(tha),tw); A=st(a_); ka_=1/(1-a_[...,3]+1e-6)
+        th0=float(tl.TH(tl.M0)); s_=min(1.,m/.46); T_=(float(tl.TH(tl.M0+.01))-th0)*100*.46*(tl.M1-tl.M0); tha=q['th'] if m<=0 else th0+(171.-th0)*s_*s_*(3-2*s_)+T_*s_*(1-s_)**2; a_=Q@turn(np.radians(tha),tw); A=st(a_); ka_=1/(1-a_[...,3]+1e-6)
         if m<=0: return A,ka_
     thb=188+3*np.log1p(np.exp((q['th']-188)/3)) if q['th']<230 else q['th']; b_=Q@SIG@turn(np.radians(thb),tw); B=st(b_); kb_=1/(1-b_[...,3]+1e-6)
     if m>=1: return B,kb_
-    cp=np.array(q['cam'],float); da,db=A-cp,B-cp; la,lb=np.linalg.norm(da,axis=-1,keepdims=True),np.linalg.norm(db,axis=-1,keepdims=True); u=ss(0,.72,m); v=ss(.20,1.,m); n_=da/la*(1-v)+db/lb*v; n_/=np.linalg.norm(n_,axis=-1,keepdims=True); return cp+n_*np.exp(np.log(la)*(1-u)+np.log(lb)*u),np.exp(np.log(ka_)*(1-u)+np.log(kb_)*u)
+    cp=np.array(q['cam'],float); da,db=A-cp,B-cp; la,lb=np.linalg.norm(da,axis=-1,keepdims=True),np.linalg.norm(db,axis=-1,keepdims=True); u=ss(.36,.90,m); v=ss(.44,1.,m); n_=da/la*(1-v)+db/lb*v; n_/=np.linalg.norm(n_,axis=-1,keepdims=True); return cp+n_*np.exp(np.log(la)*(1-u)+np.log(lb)*u),np.exp(np.log(ka_)*(1-u)+np.log(kb_)*u)
 def palpha(q,X,cp):
     """how much glass every pane shows"""
     v=X(V0); fcn=X(FC0); fp=st(fcn); redp=FL==0; fp[redp]=redpos(FC0[redp],q)[0]; m=q['morph']; size=.33/(1-fcn[:,3]); dist=np.linalg.norm(fp-cp,axis=1); fn=np.linalg.norm(fp,axis=1); nr=(fp@vdir(q))/(fn+1e-6); wm=np.where(REDV[F],-1,v[F][...,3]).max(1); back=m>0
     al=ss(-.08,.14,nr); al=np.maximum(al,ss(.34,.20,fn)); al=al*np.where(redp,1,ss(W1,W0,wm)**1.5); al=np.where(redp,1.,al); al=al*ss(.45,1.5,dist/np.maximum(size,1e-3)); al=np.where(door,ss(.05,.30,fp[:,1])*ss(W1,W0,v[F][...,3].max(1))**1.5,al); al=np.where(fn>30,0,al)
     if back:      # all walls stand; the door shuts behind the window; when the room draws together the walls between us and the window open
-        kb=ss(7.35,7.8,q['t']); r_=np.where(door,ss(.55,.95,m),1.); al=np.where(redp,r_*(1-kb)+kb*1.02*ss(-.5,1.5,fp[:,1]),al)
+        kb=ss(7.5,7.9,q['t']); r_=np.where(door,ss(.62,.97,m),1.); al=np.where(redp,r_*(1-kb)+kb*1.02*ss(-.5,1.5,fp[:,1]),al)
     al=ss(.12,.50,al); return np.where(al<.15,0,al),v,fp,dist,redp,back
 def press(Q,q):
     """the window begins as a flat thing: every point slides along its line of sight (seen from the front) into the plane of the rim, so from the front nothing changes"""
@@ -174,6 +174,7 @@ def setup(q,q2=None):
     for n_ in TINTN: n_.inputs[0].default_value=.30*q['lit']
     pole=X(C0)[red][3];  L.energy=float(2.2+2.5*ss(.6,1,pole)); SKS.outputs[0].default_value=.8*(1-q['dark'])
     for n_ in SKYK: n_.outputs[0].default_value=q['sky']
+    for n_ in SPB: n_.default_value=.12*(1-ss(0,.6,q['morph'])*(1-ss(8.2,8.8,q['t'])))
     for n_ in NEARV: n_.inputs['Scale'].default_value=(1/q['near'],1/q['near'],1); n_.inputs['Location'].default_value=(.5-.5/q['near'],.5-.5/q['near'],0)
     for n_ in CAMV:
         for i_ in range(3): n_.inputs[i_].default_value=float(q['cam'][i_])

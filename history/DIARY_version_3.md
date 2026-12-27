@@ -24,3 +24,13 @@
 - **s37 The Fool gets a back:** he finds out that he is solid, and that he is hollow behind. Accepted, last repair running.
 - **s40 The rose window**, **s33 The Reader**, **s36 The Stave**: accepted, last repairs running.
 - Given out at 04:45: s27 to s32 side by side; s34 and s15, then s39, s35 and s38. Neighbours agree on one shared still first.
+
+## 27 December, 05:05: the first six scenes are through
+- **Nose of the king (s08, s09):** looked at old and new side by side at full size: the same crazed person, no caricature. It is still the hooked one in the close views of s06 and s07, so both get the same patch (the accepted list says s03 to s08).
+- **s37** better after its repairs: he turns, finds the hollow back, tries to climb back into his outline and is too thick for it.
+- **s33** has a real temptation now: he holds out his open hand, then clutches the Compass, and the black hand closes.
+- Still open: the Compass lies on the floor at the end of s09 and is in his fist at the start of s26 (finishing round).
+
+## 27 December, 05:25: first previews of the six chaos scenes
+All six hold together as scenes already. Best: the head in the threshing floor (s28), the sun as a cork (s29), the bull and the stars (s30), the crowd of lights before the many-headed one (s32). Corrections written into the orders: s31 (paper devils at the climax thin out to haze, must be solid, larger, fewer), s27 (the great fold is too regular and gives s15 away; he must pull), small ones for the others.
+Nose: s06 and s07 have it too and go through a round of judges.

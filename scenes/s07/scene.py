@@ -8,6 +8,7 @@ from moves import VWALK,WORK,IDLE,LOOKUP
 import importlib.util as _iu
 def _load(n,p): s=_iu.spec_from_file_location(n,p); m=_iu.module_from_spec(s); s.loader.exec_module(m); return m
 dm=_load('dmoves','scenes/t_drolleries/moves.py')
+soft_nose=_load('s08_nose','scenes/s08/nose.py').soft_nose          # the softer nose of the king (scenes/s08/NOTES.md); loaded by its path, s08 has files with the same names as this folder
 from crowd import Crowd
 import valley
 DUR=23.
@@ -62,7 +63,7 @@ def setup(S):
     for n in ('tub','heap','load','pinkhat','layer','redbucket','peek','greyman','jib','hammer','axeman','trowel','mortar','pulley','rope','pole','beam','ladder','wheel','moon','stretcher','basketman','throne','halo','robe','openhand','drop'): setattr(S,'t_'+n,t(C+n+'.png'))
     S.t_train=t(C+'train_r2.png'); S.arms=json.load(open(C+'king3/arms.json')); [t(C+'king3/'+v['img']) for v in S.arms.values()]; [t(C+'king3/'+v['img'][:-4]+'_c.png') for v in S.arms.values()]; S.t_open=t(C+'king2/open_r2.png'); S.t_cushion=t(C+'cushion.png'); S.t_stone=t(CA+'wrk_hod/load.png'); S.t_grip=S.t_gripL=t(C+'king2/fist_r2.png'); S.t_hedge=t(C+'hedge_c1.png'); S.veil=t(PL+'veil_r1.png'); S.streak=t('assets/cut/s08/streak.png'); S.bank=dict(blue=t(PL+'bank_blue.png'),red=t(PL+'bank_red_r1.png'),gold=t(PL+'bank_gold_r1.png')); S.t_basketman=t(C+'basketman_r2.png'); S.t_rim=t(C+'wheel_rim.png'); S.t_blocks=t(C+'blocks.png'); S.t_grey=t(C+'stone_grey.png'); S.t_saw=t(C+'halo_saw.png'); S.long=json.load(open(C+'king3/long.json')); [t(C+'king3/arm_long'+e+'.png') for e in('','_c')]; S.t_throne=t(C+'throne_r1.png'); S.bd={n:{k:t(f'{C}bird_{n}_{k}.png') for k in('wingA','body','wingB')} for n in('black','green')}
     P=lambda n:Puppet(S,CA+n); S.mason=P('wrk_mason'); S.hod=P('wrk_hod'); S.hod.parts['load']['img']='../../s07/stone_grey.png'; S.crank=P('wrk_crank'); S.runner=P('vil_yellow'); S.green=P('vil_green'); S.trp=P('trm_pink'); S.trr=P('trm_red'); S.snail=P('snail'); S.over=P('vil_overseer'); S.redl=P('vil_redhood'); S.lady=P('vil_pilgrim')
-    S.let={k:t(C+f'king2/let_{k}.png') for k in 'abcd'}; S.king=Puppet(S,C+'king2'); S.comp=Puppet(S,C+'compass_r2'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marA=Puppet(S,C+'marotte_c1'); [t(C+'king2/'+n) for n in WRI.values()]; S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
+    S.let={k:t(C+f'king2/let_{k}.png') for k in 'abcd'}; S.king=Puppet(S,C+'king2'); soft_nose(S,S.king,always=True); S.comp=Puppet(S,C+'compass_r2'); S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marA=Puppet(S,C+'marotte_c1'); [t(C+'king2/'+n) for n in WRI.values()]; S.goldline=S.tex(goldline(),'s07gold'); S.crowd=Crowd(S,['kneel_blue','kneel_red','kneel_dark','kneel_green','kneel_beard'],seed=4)
 K=dict(shadow=.38,rim=.10,edge=.85)
 SK=.30; SZ=1600/SK-1600
 # ---------- helpers ----------

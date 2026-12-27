@@ -16,4 +16,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+The joke is understood at once. Keep faces and rhythm. Only: at 0 to 1.0 s the picture is so full that one hardly sees him take the sun: darken or thin the crowd round the sun for this one second.
+
 longest length 5 s

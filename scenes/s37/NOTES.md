@@ -43,4 +43,13 @@ One take, no cut. He forgets that he is a picture: line, paper, wood. From here 
 - Shoulders as balls, trunk as a smooth egg: a toy put together from parts.
 
 ## Weak points
-- WEAK
+- 2.8 to 3.35: page turns into room while he is a line. The floor comes up from below in half a second; it is a wipe, the sheet does not really bend. `TONE` in scene.py brings the room to the colour of the page.
+- 3.875: he bursts out in one pose; the ripping itself is told by the bits of parchment and the sound.
+- 5.0 to 5.4: the camera is still arriving while he strokes his belly.
+- 9.0 to 9.75 and 12.4 to 13.0: in profile the painted eye is flat.
+- 12.75 to 13.25: the camera swings to the side while he walks and turns: the busiest second of the scene.
+- 13.6 to 14.1: his legs are cut by the lower edge; the eye goes to face, belly and hole.
+- The hole is flat black inside; only its lip has depth.
+- `python tools/acting.py s37` measures the paper stand-in with the same clock.
+- The bits of parchment (3.875, 13.375, 14.375) are small and pale: where they fly in front of him they look like specks. Fewer and larger ones would be better (`chips()`).
+- Kept: the pictures of round 1 in `out/frames3d/s37_r1/`, code and film in `out/versions/s37_v3r2/`.

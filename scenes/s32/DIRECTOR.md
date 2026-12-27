@@ -13,4 +13,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+Beautiful from 5 s on; the crowd with its small lights before the many-headed one is better than the old scene. Keep it. Only: (1) 0 to 2 s: the last page of s31 is being made clearer (fewer, larger, solid garlands): take over the new scenes/s31/lastpage.py before your final. (2) The change of faces from glee to fear must be seen: the near view about half a second earlier and long enough for BOTH faces. (3) The clap, clap, clap of the folding chain needs its three clear steps.
+
 longest length 18 s

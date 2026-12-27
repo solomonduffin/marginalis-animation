@@ -16,4 +16,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+The story up to 12.5 s is clear and funny. Keep it. **The climax is not there yet:** (1) from 16 s on the paper devils over the hole turn into a grey-green haze: one no longer sees figures, they look transparent. They must be SOLID paper: strong dark outline, full green (never see-through), a shadow under each chain, fewer rows but larger ones, the nearest as high as he is. (2) From 17.5 s on rows run across his gown and face: nobody in front of him, he rides on top of them, red and whole, carried on their heads. (3) The last picture: three or four big readable garlands (round the tower, along the frame, in the border) and not green dust everywhere; one must see from far away that it is the same little man sixty times. Change scenes/s31/lastpage.py for that, tell it in NOTES.md: s32 draws the same picture.
+
 longest length 21 s

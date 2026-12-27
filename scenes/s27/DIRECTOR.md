@@ -21,4 +21,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+(1) 3.8 to 6.5 s: the great fold that rises is as regular as a fan or a chequered blanket. It looks like computer graphics and it gives away the folded land of s15, which comes later and lives on exactly that order. Here paper is CRUSHED: crooked creases, pieces of very different size, torn ends, no repeating stripes. The first crest of way B (its 0.75 to 1.25 s) had it right. (2) 8.6 to 10.5 s he only stands there with folded arms. He must hold the two paintings by their torn edges, one in each fist, and pull them together with his whole body while they slide apart: legs spread, the gap growing under him. (3) 2.7 s is calm and small; the blow at 3 s needs one shadowed moment before it, then the slab. The end, two paintings in one burning frame, is excellent: keep it.
+
 longest length 13 s

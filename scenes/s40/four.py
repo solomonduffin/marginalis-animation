@@ -29,7 +29,10 @@ def _rings():
         for r_ in range(5): sg=np.round((be[G[:,r_]]-be[G[:,0]])/T); B2[G[:,r_]]=base_+sg*T
         E2[G]=np.radians(g); SH[G]=k; PO[G]=(np.abs(np.arange(n5)%q-q//2)/(q/2.))[:,None]; i+=n5
     m2=np.stack([np.sin(E2)*np.cos(B2+a2),np.cos(E2)*np.cos(a2),np.sin(E2)*np.sin(B2+a2),np.cos(E2)*np.sin(a2)],1); d2=np.stack([-m2[:,2],-m2[:,3],m2[:,0],m2[:,1]],1); d=np.where(((d*d2).sum(1)<0)[:,None],-d,d); return m,d,m2,d2,half,SH,PO
-RM,RD,RM2,RD2,HALF,RSH,RPOS=_rings()      # RPOS: 0 the middle ring of its petal, 1 the edge
+# the order of beams that lie equally far depends on the version of numpy: Blender's chose other rings than ours, and the forty gold rings jumped into forty others. So the table is made once, by our python, and read by both
+_T='assets/plates/s40/rings_table.npz'; import os as _os
+if not _os.path.exists(_T): np.savez(_T,**dict(zip(('RM','RD','RM2','RD2','HALF','RSH','RPOS'),_rings())))
+_z=np.load(_T); RM,RD,RM2,RD2,RSH,RPOS=[_z[k] for k in('RM','RD','RM2','RD2','RSH','RPOS')]; HALF=float(_z['HALF'])      # RPOS: 0 the middle ring of its petal, 1 the edge
 def rings(grow,hopf,n):
     """1200 arcs, n points each, before the turn. grow 0: the beams as they are, 1: whole circles. hopf 0: where the beams were, 1: linked rings in shells (one number, or one for each of the four shells)"""
     hopf=np.broadcast_to(np.atleast_1d(np.asarray(hopf,float)),(4,)) if np.size(hopf)==1 else np.asarray(hopf,float); hopf=hopf[RSH][:,None]

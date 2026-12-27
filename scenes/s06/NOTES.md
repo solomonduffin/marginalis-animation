@@ -1,6 +1,8 @@
 # s06 ORDER: 25.0 s, 600 frames
 
-All times are scene seconds, checked on the final. The film time is 2:20.0 plus the scene time.
+All times are scene seconds, checked on the final.
+
+**Version 3 (27 December 2026): only the king's nose is new**, the softer nose of s08 (`scenes/s08/nose.py`, `soft_nose(..., always=True)`, so it does not jump when his own eyes come back). He has it from 1.125 (first pose in the air of the jump) to the end, and in every painted portrait, smiling and angry. Before 1.125 he keeps the old nose, because the first frame is the last of s05. Times, poses, light, sounds, first and last frame are those of version 2. Before: `out/versions/s06_v3_before/`.
 
 ## What happens
 - **0 to 1.875.** The last picture of s05 stands still. 0.25 a rope jerks: it is a painted cloth. By 1.0 it is pulled up, and behind it lies a crooked green valley (the country of s02). The Fool and the Marotte stay. He jumps towards us, lands 1.375. The camera looks over the valley.
@@ -27,7 +29,7 @@ Temporary, measured, never heard by anybody. One place: air over the valley, sma
 ## How it is built
 - `scene.py`: flat cut-outs, no 3D. **Its constants are action seconds.** `HOLDS` and `inner(t)` add four rests, so later moments come up to 2.5 s later in the film. `acting.py` holds his poses (LAND, LEAP, RAISE, STRIKE, LIFTED are in use).
 - `cpu.py 11.7,12.7 .45` shows the layout without the graphics card; some bakes use it too.
-- Pictures: `assets/cut/s06/`, `assets/plates/s06/` (not in git, only the scripts can remake them). Valley and squares: `bake_hold`, `ground` with `bake_ground`, `bake_order2`, `bake_close`, `bake_trees`. Towns: `bake_town`, then `bake_city`, `bake_block`; `bake_misc`, `bake_maytree`. People and portraits: `bake_faces`, `bake_portrait`, `bake_own`, `bake_flower`, `bake_extra`, then `bake_paint` (reads `assets/cut/s06/old/`: keep that folder), `bake_r1`, and `bake_r2` last. His hand at the flower: `bake_hand`, `bake_sleeve` (they read functions out of `scenes/s07/bake_r1.py` and `lib.py`).
+- Pictures: `assets/cut/s06/`, `assets/plates/s06/` (not in git, only the scripts can remake them). Valley and squares: `bake_hold`, `ground` with `bake_ground`, `bake_order2`, `bake_close`, `bake_trees`. Towns: `bake_town`, then `bake_city`, `bake_block`; `bake_misc`, `bake_maytree`. People and portraits: `bake_faces`, `bake_portrait`, `bake_own`, `bake_flower`, `bake_extra`, then `bake_paint` (reads `assets/cut/s06/old/`: keep that folder), `bake_r1`, `bake_r2`, and `bake_soft` last (the soft nose in the three portraits in use: `port0_soft`, `portal_soft`, `portar_soft`; the old files stay, s11 reads `port0.png`). His hand at the flower: `bake_hand`, `bake_sleeve` (they read functions out of `scenes/s07/bake_r1.py` and `lib.py`).
 - **The cloth:** three steps at the top of `bake_cloth.py` (it uses `s05_empty.py`, `cloth_only.py`, and the outline from `bake_flat.py`). The time written there, 15.958, is old: use 22.458.
 - `bake_faces`, `bake_flower`, `bake_portrait`, `bake_town`, `bake_city` save check sheets to a folder of an old session and stop if it is missing: change `SP` first.
 - Borrowed: valley, trees, animals of s02, the cast, `scenes/t_villagers`. Others use from here: s11 (portrait, smile), s18 (tree), s25 (squares, trees, houses).

@@ -16,4 +16,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+Excellent: the polite beginning, the head, the tower of a woman who goes on feeding it. Keep all of that. Only: (1) 9.3 to 11.7 s the night parade is a heap of single things at the lower edge; it needs a clear line from right to left with the umbrella in front, light on it, and air round it. (2) The sow at 12.2 to 12.8 s comes up out of nothing: she should run, three or four leaps, growing.
+
 longest length 14 s

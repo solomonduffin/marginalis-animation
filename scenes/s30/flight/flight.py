@@ -57,7 +57,7 @@ def cam(t):
 def bank(t):
     d=.12; r=(cam(t+d)['yaw']-cam(t-d)['yaw'])/(2*d); return float(np.clip(r*.16,-6,6))*float(sm(1.5,2.1,t))+3.5*math.sin(min(t,1.6)/1.6*math.pi)
 GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,7.6),(4.,6.8),(5.2,7.2),(6.5,6.6),(8.2,6.2),(9.5,7.2),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
-SU=curve((0,-1.75),(.5,-2.0),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.9,0),(11.9,-3.3),(13.5,-3.3)); SY=curve((0,2.0),(.6,2.3),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.8,1.6),(11.4,2.4),(11.95,1.6))
+SU=curve((0,-1.95),(.5,-2.05),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.9,0),(11.9,-3.3),(13.5,-3.3)); SY=curve((0,2.25),(.6,2.35),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.8,1.6),(11.4,2.4),(11.95,1.6))
 def statue(t):
     s=CS(t)+GAP(t) if t<10.4 else float(np.interp(t,[10.4,11.1,11.95,12.1],[CS(10.4)+GAP(10.4),145,MOUTH-1.,MOUTH+1.5])); u=(.55*math.sin(t*1.1)+CU(t)*.75)*(1-float(sm(9.8,10.8,t)))+SU(t); y=float(height(np.array(s),np.array(u)))+.95+.10*math.sin(t*5)+SY(t)
     return s,u,y
@@ -70,25 +70,33 @@ class Cards:
     """a list of put() turned into arrays; the ones that turn to the camera get their direction in frame()"""
     def __init__(c,W,J,L):
         n=len(L); c.n=n; g=lambda i,d=None:np.array([l[i] for l in L],float); s,u,h=g(1),g(2),g(3); c.s=s; X,Z=at(s,u); H=height(s,u); a=[J[l[0]] for l in L]; asp=np.array([q['w']/q['h'] for q in a]); c.pos=np.stack([X,H+g(4),Z],1); w=np.array([l[16] if l[16] else 0. for l in L]); c.h=h; c.w=np.where(w>0,w,h*asp)*g(14)*np.where([l[5] for l in L],-1,1); c.rot=np.radians(g(6)); c.fix=np.array([l[7] is not None for l in L]); c.yaw=np.radians(np.array([l[7] or 0. for l in L]))+head(s)
-        c.uv=np.array([q['uv'] for q in a]); c.arr=np.array([q['arr'] for q in a]); c.col=np.concatenate([np.array([l[8] for l in L],float),g(9)[:,None]],1); c.ex=np.stack([np.array([q['layer'] for q in a],float),g(10),g(11),g(12)],1)
+        c.que=np.flatnonzero(np.array([l[11] is not None and l[11]==.5 for l in L])); c.look=np.array([-1. if q['face']=='left' else 1. for q in a]); c.uv=np.array([q['uv'] for q in a]); c.arr=np.array([q['arr'] for q in a]); c.col=np.concatenate([np.array([l[8] for l in L],float),g(9)[:,None]],1); c.ex=np.stack([np.array([q['layer'] for q in a],float),g(10),g(11),g(12)],1)
         e=.6; gs=(height(s,u+e)-height(s,u-e))/(2*e); c.tilt=np.arctan(gs)*g(13)
     def frame(c,r0,f0,sel=None,extra=None):
         r=np.where(c.fix[:,None],np.stack([np.cos(c.yaw),0*c.yaw,-np.sin(c.yaw)],1),np.array(r0)[None]); up=np.array([0,1.,0])[None]; ro=c.rot+(extra if extra is not None else 0)-c.tilt; co,si=np.cos(ro)[:,None],np.sin(ro)[:,None]; R=(r*co-up*si)*c.w[:,None]; U=(up*co+r*si)*c.h[:,None]
         return dict(pos=c.pos,right=R,up=U,uv=c.uv,col=c.col,ex=c.ex,arr=c.arr)
 def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
-import places
+import places, jokes
 def setup(S):
-    J=json.load(open(O+'cards.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_{k}.npy',mmap_mode='r') for k in(0,1)]
-    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.riv=places.River(J); S.fool=Puppet(S,'assets/cut/fool/motley'); S.foolb=Puppet(S,'assets/cut/s12/fool_back'); places.fool_place(S); S.dot=J['flame0']
+    J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='r') for k in(0,1)]
+    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); S.dot=J['flame0']
     print('cards that stand:',S.fix.n,'in the river:',S.riv.n)
+STARS=np.array([(360*rnd('sa',i),9+48*rnd('sb',i)**.8,.30+.62*rnd('sc',i)**3,i%14,360*rnd('sd2',i)) for i in range(420)])
 SKY=SKYF.replace('uniform float T;','')+'''uniform vec3 F,Rr,U; uniform float foc; vec4 image(vec2 p){ vec3 d=normalize(F*foc/540.+Rr*p.x+U*p.y); return vec4(skyat(d,0.),1.); }'''
 def draw(S,t):
     global _NEAR
-    W=S.W; c=cam(t); _NEAR=c['s'] if t<10.3 else CS(10.3); shake=(0,0); p=step(t); W.look((c['X'],c['y'],c['Z']),c['yaw'],c['pitch'],bank(t)); T=t
+    W=S.W; c=cam(t); _NEAR=c['s'] if t<10.3 else CS(10.3); shake=(0,0); p=step(t); qk=float(sm(11.95,12.2,t))*(1-.4*float(sm(12.9,13.4,t))); W.look((c['X']+.035*qk*math.sin(p*61),c['y']+.045*qk*math.cos(p*73),c['Z']),c['yaw'],c['pitch'],bank(t)); T=t
     # one dark sky; over the winter wood it goes blue
-    bl=float(sm(6.0,6.9,t)*(1-sm(8.2,9.,t))); mix=lambda a,b:tuple(float(x*(1-bl)+y*bl) for x,y in zip(a,b)); sky=dict(skyc=mix((1.,.86,.80),(.80,.88,1.)),skyb=bl*.86); S.camera(0,0,0)
+    bl=float(sm(6.0,6.9,t)*(1-sm(8.2,9.,t))); mix=lambda a,b:tuple(float(x*(1-bl)+y*bl) for x,y in zip(a,b)); he=float(sm(9.9,10.9,t)); hx=lambda a,b:tuple(float(x*(1-he)+y*he) for x,y in zip(a,b)); sky=dict(skyc=hx(mix((1.,.86,.80),(.80,.88,1.)),(.40,.50,.78)),skyb=max(bl*.86,he*.80),skyg=1.-.9*bl-.15*he); S.camera(0,0,0)
     S.shader(SKY,dict(skyt=W.sky[0],F=tuple(W.F),Rr=tuple(W.R),U=tuple(W.U),foc=float(W.foc),**sky))
-    ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.9,12.05,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,statk=.8*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=mix((.70,.58,.54),(.50,.57,.74)),low=mix((.50,.20,.04),(.10,.10,.12)),**sky)
+    if he>.02:      # hell has the black sky with the gold stars that 5b goes on with
+        a=np.radians(STARS[:,0]); b=np.radians(STARS[:,1]); D=np.stack([np.sin(a)*np.cos(b),np.sin(b),np.cos(a)*np.cos(b)],1); x,y,z=W.project(W.C+D*300.); ok=(z>1)&(np.abs(x)<1100)&(np.abs(y)<700); r=math.radians(W.roll)
+        for n in range(14):
+            i=np.flatnonzero(ok&(STARS[:,3]==n)); k=STARS[i,2:3]
+            if len(i): S.points(np.stack([x[i],y[i]],1),STARS[i,2]*62,np.concatenate([np.repeat(np.array([[1.35,1.12,.78]]),len(i),0),np.full((len(i),1),.95*he)],1),rot=STARS[i,4],img=f'assets/cut/s10/star{n:02d}.png')
+    ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.9,12.05,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,statk=.8*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=hx(mix((.80,.72,.72),(.52,.59,.76)),(.74,.66,.72)),low=mix((.42,.15,.03),(.10,.10,.12)),hotk=.25+.30*he,wide=0.,mayk=1.,**sky)
+    if t>10.:      # R19: every head in the queue turns after the golden statue
+        q=S.fix; i=q.que; side=(q.pos[i]-np.array([X,0,Z]))@W.r0; q.w[i]=np.abs(q.w[i])*np.where(side>0,-1,1)*q.look[i]
     D=[S.fix.frame(W.r0,W.f0,extra=places.sway(S.fix,p)),S.riv.frame(W,t,p,c),places.litter(S,W,t,p,(ss,su_,sy),inn),places.movers(S,W,t,p,c),S.riv.launch(W,t,p),places.sparks(S,W,t,c)]
     W.frame(T,ground,join(*D),mid=places.actors(S,W,t,p,c),un=un)
     S.post.update(vig=.45,vcol=mix((.16,.06,.06),(.10,.12,.24)),bloom=.55,paper=.35,sat=1.06,contrast=1.07,expo=1.12)

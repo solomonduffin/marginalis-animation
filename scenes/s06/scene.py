@@ -4,6 +4,7 @@ import numpy as np, skia, math, valley
 import acting as A_
 from moves import *; from crowd import Crowd,TOWN as FOLK
 from kit.hands import fists; from kit.acting import beats
+import importlib.util as _iu; _sp=_iu.spec_from_file_location('s08_nose',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'s08','nose.py')); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); soft_nose=_m.soft_nose      # the softer nose of the possessed king (scenes/s08/NOTES.md); by its path, s08 has files with the same names as this folder
 from kit.motion import step   # moves.py must not shadow it
 DUR=25.; HOLDS=((13.1,.5),(13.85,.5),(17.25,.75),(20.25,.75)); B=.625; C='assets/cut/s06/'; K2='assets/cut/s02/'; P2='assets/plates/s02/'; P6='assets/plates/s06/'; K='assets/cut/cast/'
 YH,H0,TS,TD=-150.,690.,236.,.262; VZ=700
@@ -38,7 +39,7 @@ def setup(S):
     S.goldline=S.tex(goldline(),'s06gold')
     for n in ('ploughman','poet','builder1','builder2','painter'): setattr(S,n,Puppet(S,('assets/cut/s06/' if n=='builder2' else K)+n+'_rig'))      # the beam carrier in his green jacket, as in scenes 2 and 18
     S.comp=Puppet(S,'assets/cut/fool/compass'); S.crowd=Folk(S,FOLK,seed=5)
-    S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); paintress(S); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
+    S.V={v:S.tex(P6+'v_'+k+'.png') for k,v in VP.items()}; S.mar=Puppet(S,'assets/cut/fool/marotte_short'); S.fool=soft_nose(S,fists(S,Puppet(S,'assets/cut/fool/motley')),always=True); paintress(S); S.G={n:S.tex(P6+n+'.png') for n in ('g0','g0a','g1a','g1','g2a','g2','g3a','g3','order')}
 def paintress(S):
     """the painter for this scene: a neck that goes down into her dress, a glad face, a finger over the brush (bake_r1.py)"""
     P=S.painter; P.parts['head'].update(img='../../s06/pt_head.png',faces={'glad':'../../s06/pt_glad.png','fear':'../../s06/pt_fear.png'}); S.tex(C+'pt_glad.png'); S.tex(C+'pt_fear.png'); P.parts['torso']['img']='../../s06/pt_torso.png'; P.parts['collar']=dict(img='../../s06/pt_collar.png',pivot=[0,0],at=[0,0],parent='torso',z=5.5,fx=dict(shadow=0))
@@ -224,7 +225,7 @@ def cloth(S,p,cap=False):
     if k>0: S.draw2d(lambda c:(c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,30),skia.Paint(Color=0xFF8A5A2E)),c.drawRect(skia.Rect.MakeXYWH(-1010,5,2020,10),skia.Paint(Color=0xFF5A3518)),c.drawRect(skia.Rect.MakeXYWH(-1010,-15,2020,3),skia.Paint(Color=0xFFD09A5A))),key='batten',w=2040,h=40,x=bx,y=by,rot=rot,shadow=.5)
 def fool_wide(S,t,p):
     """scene 5's last pose, on the crest of the hill; one jump down towards us; then raise, strike, hold, three times"""
-    i=int(round((p-LEAP0)*8)); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8),face='power',swap={'mouth':'smirk'},show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)})
+    i=int(round((p-LEAP0)*8)); FX=dict(flip=True,seed=4,rim=.15,shadow=.42,shadow_blur=9,shadow_off=(5,8),face='power',swap={'mouth':'smirk','nose':'soft' if i>0 else 'none'},show=('compass','crown'),parts_fx={'eyes':dict(emit=.3)})
     if i<0:         # exactly as scene 5 leaves him (LAST in its scene.py), compass high in his right hand, fist on the hip
         ground(S,-560,182,130,18,.5)
         S.fool.draw(-560,180,520,t=t,pose=add(dict(armL=30,foreL=-88,armR=-112,foreR=-4,h_compass=44,head=5,torso=-6,crest=8,legL=31,shinL=-30,legR=-13,shinR=4),dangle(15.95+p,.7)),**FX); return None
@@ -345,7 +346,7 @@ def person(S,n,x,t,p):
 QF=1.12
 def easel(S,t,p,x):
     s=.2436; ex,ey=x+10,FY-2096*s; ground(S,x+165,FY+6,220,18,.45); S.sprite(C+'easel.png',ex,ey,edge=.7,scale=s,anchor=(0,0),shadow=.42,shadow_blur=10,shadow_off=(6,8))
-    q=np.array([[[622,146],[1254,150]],[[56,1030],[652,1362]]],float)*s+[ex,ey]; S.mesh(C+('port0.png' if p<EYES else 'portal.png'),q,np.full((2,2),1.02))      # the only picture there is: the king
+    q=np.array([[[622,146],[1254,150]],[[56,1030],[652,1362]]],float)*s+[ex,ey]; S.mesh(C+('port0_soft.png' if p<EYES else 'portal_soft.png'),q,np.full((2,2),1.02))      # the only picture there is: the king
     if p>=CE:
         on_=lambda f,u0,v0,u1,v1:S.mesh(C+f,np.array([[(q[0,0]*(1-u)+q[0,1]*u)*(1-v)+(q[1,0]*(1-u)+q[1,1]*u)*v for u in np.linspace(u0,u1,5)] for v in np.linspace(v0,v1,5)]),np.full((5,5),1.02)); k=play(p)[1]
         if k and k[:3]=='own' or k in('out1','out2','out3','out4','out5'): on_((k if k[:3]=='own' else 'ownflower')+'.png',.115,.335,.115+.20*QF,.335+.24*QF)
@@ -357,7 +358,7 @@ def canvases(S,t,p):
         if i<-2: continue
         if i<0: x+=(820,330)[i+2]; r=(13,7)[i+2]
         if i==0: r=-3; x-=7
-        S.sprite(C+('port0.png' if p<EYES else 'portar.png' if x<540 else 'portal.png'),x,y,w=w*jolt,rot=r,shadow=.5,shadow_blur=9,shadow_off=(5,8),bright=rnds(.93,1.05,j,'b')*(1. if t<CE else lit),sat=rnds(.9,1.05,j,'s')*(1. if t<CE else .80 if p<EYES else .95))      # in her shot the wall steps back
+        S.sprite(C+('port0_soft.png' if p<EYES else 'portar_soft.png' if x<540 else 'portal_soft.png'),x,y,w=w*jolt,rot=r,shadow=.5,shadow_blur=9,shadow_off=(5,8),bright=rnds(.93,1.05,j,'b')*(1. if t<CE else lit),sat=rnds(.9,1.05,j,'s')*(1. if t<CE else .80 if p<EYES else .95))      # in her shot the wall steps back
 def citizens(S,t,p):
     """the same people in the same places before and after: only the work, the face and the hat change"""
     L=[]; u=p-HATS; i=int(math.floor(u*8+1e-4)); hats=[]

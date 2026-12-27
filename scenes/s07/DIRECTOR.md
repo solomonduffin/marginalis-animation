@@ -20,3 +20,11 @@
 - The last frame is a contract with s08, the first with s06.
 
 longest length 23 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026): only the nose
+Solomon: "Yeah, maybe soften the nose in close shots." s08 and s09 have the new nose already; without it here the nose jumps at the cut. It is one patch: `from nose import soft_nose` (scenes/s08 on sys.path), manual at the top of scenes/s08/NOTES.md, pictures assets/cut/s08/nose_soft.png. The heads have the same measurements.
+Here: `S.king` (assets/cut/s07/king2), `always=True`, because his faces change while we are close to him (14 to 20 s).
+**Nothing else changes:** no timing, no pose, no light, first and last frame as they are (compare them with the old final; compare the film every 0.5 s with the old one, only the nose may differ). Read NOTES.md first. Check at full size in every face he makes: no seam, no double line, no old nose looking out beside the new one, also when the head is turned or mirrored. If it does not sit well in some face, leave the old nose there and say so.
+Copy the old version to out/versions/ first. ONE final, draft settings. A line in NOTES.md.
+
+longest length 23 s

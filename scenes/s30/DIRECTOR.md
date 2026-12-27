@@ -22,4 +22,7 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - kit/paperdevil.py: place him well to the side of the row; `fold=20` to `30` where it must read as folded paper.
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
+## The director has seen your first preview (27 December, 05:25)
+Strong. Keep the flight, the night sky and the bull. Only: (1) the brown giant leg at 5.8 s fills the whole picture for several frames as a flat brown surface: further away or quicker, with drawing on it. (2) 11 to 13 s: he comes in from the edge small and unnoticed; his cold rim light must catch the eye.
+
 longest length 20 s

@@ -2,6 +2,8 @@
 
 All times are scene seconds, checked on the final. The film time is 2:45.0 plus the scene time.
 
+**Version 3 (27 December 2026): only the king's nose is new**, the same soft nose as in s08 and s09 (`soft_nose(S,S.king,always=True)` in `setup`, manual at the top of `scenes/s08/NOTES.md`). It is on him in every frame, wide shots too, so it never jumps. It sits without seam in all five poses of the turning head, mirrored and tilted. Times, poses, light, sounds, first and last frame are those of version 2. Before: `out/versions/s07_v3_before/`.
+
 ## What happens
 - **0 to 3.25, it builds itself.** A gold line on black. 0.25 to 0.5 his hand comes in, red sleeve, ermine cuff. 0.5 it sets the point of the Compass on the line. From 0.75 the point runs up, light opens, stones jump out of the line and clap into a tower; his hand has gone by 2.25. Three men carry stones in at the door, one after the other. 3.25 planks land like a lid.
 - **3.4 to 9.5, the rise.** One movement of the camera, never quite still. 4.0 to 6.4 a man in a treadwheel. From 5.6 the hem of a red robe, then nothing but robe. 6.75 to 8.25 two trumpeters. 8.2 to 9.0 up through a gold cloud, and there he sits.

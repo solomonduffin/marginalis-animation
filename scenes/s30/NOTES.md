@@ -1,0 +1,3 @@
+# s30 The river of devils, and the horn (version 3, 20 s)
+## First frame (s29 ends on it): out/handover/s30_first.png
+He stands on the broken tower before the open hole (all of its blaze, his broken gold circle round it), waist up, his middle at x -90, face to the right. `CF.fool(...,REACH,'shock',flip=True,look='right')`, REACH in flight/places.py: a STOP leaning forward; his front hand, larger than his head, reaches past the lens to the right (palm at x 640, y 160), the other holds the crown. Behind the hand six devils run off to the right with his golden statue on a beam. All round hell, brown and orange; devils shoot out of the hole past us. The camera is already going backwards.

@@ -2,7 +2,8 @@
 import math,numpy as np
 from kit import rnd,step,add,dangle
 from kit.tear import tear
-import flight as F
+import flight as F, jokes
+from kit import chaosfool as CF, gags, tear as TR
 R=lambda *k:rnd(*k)
 def hole(t):
     """where his cold light comes from: x,y,z,strength"""
@@ -48,30 +49,30 @@ def build(L,J):
     for i,(n,s,u,h) in enumerate([('trunk0',76.6,1.75,8),('trunk1',78.5,-3.6,7.5),('trunk1',80,4.2,8),('trunk0',81.5,-2.3,8.5),('w_ltree',83,6.6,8),('w_ltree',84.5,-6.2,7.6),('trunk1',86.8,2.8,8.5),('trunk0',88.5,-4.0,7.5),('w_oak',91,-7.5,9.5),('trunk0',92,3.9,7.5),('trunk1',95.,-2.0,8.5),('w_ltree',85,11,9),('w_ltree',89,-11,9),('w_oak',93,10,10),('w_ltree',80,-10,9),('w_ltree',94,15,9),('w_ltree',87,17,9),('w_ltree',83,-16,9)]): P(n,s,u,h,y=-.15,flip=i%3==1,tint=(.62,.66,.82) if n=='w_oak' else (.80,.86,1.02) if n[:2]=='tr' else (.75,.8,1.),cold=1.)
     for i in range(22): u=(6.2+1.7*(i//2)+R('we',i))*(1 if i%2 else -1); P('w_oak' if i%4==0 else 'w_ltree',95.4+1.6*R('wf',i),u,7.5+2.5*R('wg',i),y=-.2,flip=i%3==0,tint=(.55,.60,.78),cold=1.)      # the edge of the wood hides what burns behind it
     P('sq_antler_big',75.2,.5,8.4,y=-.2,tint=(.9,.8,.75)); P('in_dog_dragon',97.5,-3.4,4.4,y=-.1,tint=(.85,.82,.85)); P('w_house',90,7.2,5.4,y=-.3,tint=(.95,.95,1.1),cold=1.); P('w_house',86,-9.5,4.,y=-.3,flip=True,tint=(.8,.85,1.05),cold=1.)
-    P('wred',86.5,-1.9,1.35,cold=1.); P('wblue',87.6,1.5,1.2,cold=1.)
+    P('wblue',87.6,1.5,1.2,cold=1.)
     # ------------------------------------------------ THE GOOD VALLEY, folded: walls of ploughland and meadow stand up, everything on them leans
     P('castle',114,-9.5,10,lean=.55,y=-1.4); burn(L,113.8,-11,5,6.6,3,2.6); P('knoll',119,9.5,9,lean=.5,y=-.8); P('town0',124,-15,9,lean=.4); burn(L,123.8,-15,6,5,3,3); P('town1',121,17,8,lean=.4); burn(L,120.8,17,5,5,3,3)
     for i,(n,s,u,h) in enumerate([('t_flora',99,-4.4,4.8),('t_mayr',101,6.4,4.4),('t_clump',103,-8.,5.),('t_mayr',105,8.,5),('t_flora',107.5,4.7,5.2),('t_flora',109.5,-6.6,4.),('t_bapr',112,8.4,5),('t_flora',115.5,-5.0,5.4),('t_clump',101,11.5,5),('t_mayr',117,6.2,5),('t_round',121,-7,4)]): P(n,s,u,h,lean=.95,flip=i%2==0,y=-.15,tint=(1.05,1.,.85)); burn(L,s,u,h*.5,h*.6,2 if i%3 else 3,h*.34)
-    P('plough',104.,-2.9,1.4,lean=.7); P('painter',108.4,-2.9,1.85); P('easel',108.5,-1.75,2.0); P('d_sitter',109.4,-4.6,1.3,lean=.5)
+    P('plough',104.,-2.9,1.4,lean=.7); pass
     for i,(s,u) in enumerate([(100.5,3.4),(102.4,4.2),(107.,3.2),(112.4,4.0),(106.8,-4.8)]): P(('sheep1','sheep2','lamb1','pig','sheepg')[i],s,u,(.8,.9,.7,.7,1.1)[i],flip=i%2==0,lean=.6,rot=(R('sh',i)-.5)*20)
     events(P)
     # ------------------------------------------------ HELL: the hollow giant, rocks, gallows, the queue
     P('giant',F.GIANT,-13.4,11.5,y=-.7,yaw=0,tint=(1.5,1.4,1.3)); P('tower_toes',150,15,13,y=-.4,tint=(1.3,1.2,1.1)); P('mid_rock',148,20,6.5,y=-.3); P('house_woman',160,17,8.5,y=-.3,tint=(1.2,1.1,1.)); P('near_right',139,14.5,8.5,y=-1.2,tint=(1.2,1.1,1.)); P('gallows',146,-29,6.5); P('tree_man',165,-40,9,y=1.); P('rock_arch',150,-36,6.5); P('mid_rock',156,-46,8,flip=True,y=-.5); P('grasshopper_church',146,8.5,2.2)
-    for i in range(18): s,u=(161+22*R('hf',i),-46+80*R('hg',i)); burn(L,s,u,6,2.+4*R('hh',i),3,3+4*R('hi',i))
-    for i in range(12): smoke(L,166+20*R('s2',i),-50+90*R('s3',i),8+7*R('s4',i),7+10*R('s5',i),rot=(R('s6',i)-.5)*60)
+    for i in range(18): s,u=(161+22*R('hf',i),-46+80*R('hg',i)); burn(L,s,u,6,.5+.9*R('hh',i),3,4.6+4.4*R('hi',i))
+    for i in range(8): smoke(L,166+20*R('s2',i),-62+34*R('s3',i),8+7*R('s4',i),7+10*R('s5',i),rot=(R('s6',i)-.5)*60)
     Q=[n for n in J if J[n]['trad'] and J[n]['px']>300 and J[n]['arr']==0 and any(k in J[n]['pose'] for k in('walk','carr','stand','strid'))]
     for i in range(300):      # the queue winds through the whole land up to the mouth, everybody in good order
         q=i/299.; s=128+(F.MOUTH-129)*q; u=-4+(1-q)*12*math.sin(q*17.)+q*3.; h=.75+.3*R('qh',i); P(Q[int(R('qn',i)*len(Q))],s,u,h,flip=math.cos(q*17.)<0,seed=.5)
 def events(P):
     """small things for sharp eyes (chaos_plan.md, H5). Nothing here may be larger or brighter than the statue"""
     P('fish_walker',31.1,-1.28,.42,y=4.0); P('pink_snout',31.1,-4.55,.40,y=4.35,flip=True)      # R3 on the falconer's glove sits something small and very well behaved
-    P('mortar_tub',44.6,-1.9,.75,y=-.15); P('fish_leg',44.55,-1.85,.55,y=.35)                   # R5 the fish floats off in its bucket
+    pass                   # R5 the fish floats off in its bucket
     P('sq_saw_left',65.6,4.6,1.25,flip=False); P('sq_saw_right',65.6,6.0,1.3); burn_(P,65.5,5.3,.9)      # R8 two of the steppe saw the fire
     P('sq_drinker',68.4,3.5,1.25); [P('smoke2',68.38,3.25+.5*i,.55,y=1.25,rot=-40+80*i,mode=4,tint=(1.5,1.5,1.5)) for i in(0,1)]      # R9 he drinks what the woman brought; smoke comes out of his ears
     for i,(n,a,fl_) in enumerate([('adze_black',.3,0),('claw_black',1.5,1),('kk_black_hare',2.6,0),('div_headstand',3.9,1),('d_div',5.2,0),('sk_walker',5.9,1)]): P(n,89.+2.5*math.cos(a),-.9+2.5*math.sin(a),1.05,flip=bool(fl_),rot=-10+4*i,tint=(.45,.5,.62),cold=1.)      # R11 black skaters round his circle on the ice, nobody inside
-    P('d_neck',92.6,2.9,2.1,rot=3,flip=True,cold=1.); P('d_sewer',92.7,1.75,1.45,cold=1.)      # R13 the knitter measures his scarf on the one that is nearly all neck
-    P('kasa_oneleg_shut',84.2,-2.9,1.05,cold=1.,rot=6)                                          # R14 the umbrella that fears rain: it snows ash
-    P('tub',109.35,-4.6,.6,lean=.5)                                                            # R17 the sitter's tub
+    pass      # R13 the knitter measures his scarf on the one that is nearly all neck
+    pass                                          # R14 the umbrella that fears rain: it snows ash
+    pass                                                            # R17 the sitter's tub
 def burn_(P,s,u,h): P('flame2',s,u,h,mode=1)
 def sway(C,p):
     """static cards: flames flicker by themselves; paper people sway a little on 8 poses a second"""
@@ -79,12 +80,13 @@ def sway(C,p):
 class River:
     """the current: every devil keeps its lane (u, y) and its own speed against the camera; he goes round again when he is out of sight"""
     def __init__(r,J):
-        N=[n for n in J if J[n]['trad'] and n not in('funnel','drum_blue','egg_nest','gallows','house_woman','tower_toes','rock_arch','giant_mouth','mortar_tub','bier_fish','hill_eye','tree_man','grasshopper_church','wing_ship','lantern','ear_arrow','ar_jinn_boar','ar_jinn_hare','ar_jinn_goat','rk_red_seated','d_oni')]; D=[n for n in J if (n[:2]=='d_' or n[:3]=='dv_') and n!='d_oni']
-        eu=[n for n in N if J[n]['trad']=='Europe']; wo=[n for n in N if J[n]['trad']!='Europe']; r.J=J; L=[]; r.n=520
-        pick=lambda i:(lambda v:eu[int(R('e',i)*len(eu))] if v<.26 else D[int(R('d',i)*len(D))] if v<.42 else wo[int(R('w',i)*len(wo))])(R('k',i))
+        N=[n for n in J if J[n].get('crew')]; D=[n for n in J if n[:3]=='dv_']      # whole creatures with a head one finds at once (scenes/s26, WHO): no lumps
+        eu=[n for n in N if J[n]['trad']=='Europe']; wo=[n for n in N if J[n]['trad']!='Europe']; r.J=J; L=[]; r.n=520; nx=[0,0,0]
+        def pick(i):      # in turn, so that a figure comes back as late as possible
+            v=R('k',i); j=0 if v<.30 else 1 if v<.36 else 2; P=(eu,D,wo)[j]; nx[j]+=1; return P[(nx[j]*7+3)%len(P) if len(P)%7 else (nx[j]*5+3)%len(P)]
         a=[]; 
         for i in range(r.n):
-            n=pick(i); far=i>=230; a.append((n,R('ds',i)*(95 if not far else 130),(R('v',i)-.45)*(15 if not far else 6),(R('u',i)-.5)*2,R('y',i),.8+.75*R('h',i)**2 if J[n]['px']>420 else .55+.3*R('h',i),R('p',i)))
+            n=pick(i); far=i>=230; a.append((n,R('ds',i)*(95 if not far else 130),(math.copysign(8.+7.*R('v',i),R('vs',i)-.42) if not far else math.copysign(3.+3.*R('v',i),R('vs',i)-.45)),(R('u',i)-.5)*2,R('y',i),.8+.75*R('h',i)**2 if J[n]['px']>420 else .55+.3*R('h',i),R('p',i)))
         r.name=[q[0] for q in a]; g=np.array([q[1:] for q in a],float); r.ds,r.v,r.u,r.y,r.h,r.ph=g.T; r.far=np.arange(r.n)>=230; r.h=np.where(r.far,r.h*1.25,r.h)
         q=[J[n] for n in r.name]; r.uv=np.array([k['uv'] for k in q]); r.arr=np.array([k['arr'] for k in q]); r.lay=np.array([k['layer'] for k in q],float); r.asp=np.array([k['w']/k['h'] for k in q]); r.face=np.array([dict(right=1,left=-1).get(k['face'],1) for k in q])
     def frame(r,W,t,p,c):
@@ -97,7 +99,7 @@ class River:
         end=np.clip((F.MOUTH-s)/26,0,1); u=u*(.12+.88*end)-0*(1-end); y=y*(.25+.75*end)+(1-end)*.6
         hl=float(F.sm(9.75,10.5,t))      # hell: the current lies down on the ground, a river on the line to the mouth that leaves the giant and the statue free
         if hl>0: fly=r.ph>.90; en=.3+.7*np.clip((F.MOUTH-s)/20,0,1); uh=np.sign(r.u)*np.abs(r.u)**.8*(2.6+.05*np.maximum(0,F.MOUTH-s))*en; fr_=r.far&(r.ph<.75); q_=np.clip((F.MOUTH-s)/38,0,1); uh=np.where(fr_,uh*.6-15.*np.sin(q_*math.pi*1.05)*q_**.35,uh); uh=np.where(fly,np.sign(uh)*(2.4+np.abs(uh)),uh); uh=uh-3.3*(1-np.clip((F.MOUTH-s)/16,0,1)); w2=r.far&(r.ph<.34); v2=np.modf(r.ds/130+t*.045)[0]; s=np.where(w2&(hl>.5),140.+15.5*v2,s); uh=np.where(w2,-44+40*v2+(r.u*2.2),uh); fly=fly&~w2; yh=F.height(s,uh)+np.where(fly,2.2+3.2*r.y,.9*r.y**2*en-.05); u=u*(1-hl)+uh*hl; y=y*(1-hl)+yh*hl
-        X,Z=F.at(s,u); st=int(p*8); wob=np.sin(r.ph*60+st*(1.3+r.ph)); y=y+.10*wob; ro=np.radians(10*wob*(.4+r.ph)+np.where(r.far,30,16)*(r.y-.4)); wi=float(F.sm(5.9,6.8,t)*(1-F.sm(8.0,8.9,t))); a=np.where(r.ph<.62,1-wi,1.)*(np.clip((ds+3.6)/1.2,0,1) if t<10.3 else 1.)*np.clip((F.MOUTH-s)/1.5,0,1)*(1-hl*np.clip((3.2-np.hypot(X-c['X'],Z-c['Z']))/1.0,0,1))*(np.clip((span-4-ds)/8,0,1) if t<10.3 else 1.)
+        X,Z=F.at(s,u); st=int(p*8); wob=np.sin(r.ph*60+st*(1.3+r.ph)); y=y+.10*wob; ro=np.radians(10*wob*(.4+r.ph)+np.where(r.far,30,16)*(r.y-.4)); wi=float(F.sm(5.9,6.8,t)*(1-F.sm(8.0,8.9,t))); a=np.where(r.ph<.62,1-wi,1.)*(np.clip((ds+3.6)/1.2,0,1) if t<10.3 else 1.)*(1. if t>1.8 else np.where(r.far|(ds>12),1.,float(F.sm(.75,1.15,t))))*np.clip((F.MOUTH-s)/1.5,0,1)*(1-hl*np.clip((3.2-np.hypot(X-c['X'],Z-c['Z']))/1.0,0,1))*(np.clip((span-4-ds)/8,0,1) if t<10.3 else 1.)
         dr=np.where(u<c['u'],1,-1)*r.face; w=r.h*r.asp*dr; co,si=np.cos(ro)[:,None],np.sin(ro)[:,None]; ri=np.array(W.r0)[None]; up=np.array([0,1.,0])[None]; ti=.72+.34*r.ph
         return dict(pos=np.stack([X,y,Z],1),right=(ri*co-up*si)*w[:,None],up=(up*co+ri*si)*r.h[:,None],uv=r.uv,col=np.stack([ti*1.05,ti,ti*.95,a],1),ex=np.stack([r.lay,0*a,r.ph,0*a],1),arr=r.arr)
     def launch(r,W,t,p):
@@ -116,21 +118,32 @@ def movers(S,W,t,p,c):
         if abs(t-tm)<4: n='v_'+'orange green bluelady yellow redlady pilgrim rosegown redhood pointer overseer bluelady orange green yellow'.split()[i]; g(n+str((k//2+i)%2),s,u,1.25,y=.10*((k+i)%2),rot=6*((k+i)%2)-3+(-8 if u>0 else 8),flip=u>0)
     if 1.2<t<3.2:      # R1 the dizzy red sun bounces along, two with ladles play it on to each other
         s=F.CS(t)+9.5+1.5*(t-1.2); v=(t*1.6)%2; q=1-abs(v-1); g('sun',s,2.2+2.4*q,.8,y=2.3+1.6*math.sin(math.pi*(v%1)),rot=t*300,tint=(1.5,.55,.35)); g('dish_face',s,1.9,.95,y=1.2+.1*(k%2)); g('crab_pestle',s,5.0,1.05,y=1.2+.1*((k+1)%2))
-    if 4.3<t<6.: s=F.CS(t)+1.8+3.2*(t-4.6); u=F.CU(t)+1.9; b=.08*(k%2); g('pig',s,u,.95,y=.02+b,rot=5*(k%2),tint=(1.1,.9,.85),flip=True); g('red_ape',s-.02,u-.10,.55,y=.80+b,flip=False); g('hat_devil',s-.03,u+.30,.55,y=.78+b)      # R4 the sow has two riders now, both backwards
+    if 0: s=F.CS(t)+1.8+3.2*(t-4.6); u=F.CU(t)+1.9; b=.08*(k%2); g('pig',s,u,.95,y=.02+b,rot=5*(k%2),tint=(1.1,.9,.85),flip=True); g('red_ape',s-.02,u-.10,.55,y=.80+b,flip=False); g('hat_devil',s-.03,u+.30,.55,y=.78+b)      # R4 the sow has two riders now, both backwards
     for i,(n,t0,u0,u1,h,y0) in enumerate((('feather_bird',11.25,-10.5,-5.,1.5,3.4),('wing_ship',11.75,-9.,-1.,2.2,4.6),('white_runner',12.0,-14.6,-6.,1.7,1.2),('kk_drum_fish',12.35,-10.8,-4.,1.5,3.2))):      # late ones shoot past the lens and after the others into the mouth
         q=(t-t0)/1.5
         if 0<=q<1 and n in S.J: g(n,F.CS(t0)+1.+(F.MOUTH-1-F.CS(t0))*q**1.15,u0+(u1-u0)*q,h,y=y0*(1-q)+.9*q+.12*(k%2),rot=9*(k%2)-4,flip=S.J[n]['face']=='left',tint=(.95,.9,.85))
     if t>12.2:      # the end: the Marotte is swept past on the current and looks at us; the Compass falls out of the sky
-        q=(t-12.2)/1.3; g('marotte',139.+14*q,-10.4+7.5*q,2.3,y=1.6+1.6*math.sin(q*3.1),rot=-62+30*math.sin(p*5)+90*q,tint=(1.15,1.1,1.1))
-        q=t-12.25; g('compass',145.,-6.4+1.2*q,3.4,y=7.2-5.0*q*q,rot=-30-150*q,tint=(1.3,1.15,.8))
-    if t>8.4: g('cloth_ghost',F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),1.7,y=.06*(k%2),tint=(.55,.95,.62))      # R23 the green cloth walks and does not fall behind
+        q=t-12.25; g('compass',145.,-6.4+1.2*q,4.0,y=7.2-5.0*q*q,rot=-30-150*q,tint=(2.1,1.8,.9))
+    draught(S,W,t,k,rows)
+    if 0: g('cloth_ghost',F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),1.7,y=.06*(k%2),tint=(.55,.95,.62))      # R23 the green cloth walks and does not fall behind
     if 7.6<t<12:      # the crooked house has lifted its foundation like a skirt and runs
         s=115.5+4.*(t-9.3); u=3.4-1.5*(t-9.); st=(k//1)%4; hop=.22*(k%2)
         for j,(du,ph) in enumerate(((-.75,0),(.55,2))): sw=(30,8,-30,-8)[(k+ph)%4]; g('d_stocking',s+.05,u+du+sw*.012,1.9,y=-.05+(.22 if (k+ph)%4 in(1,) else 0),rot=sw,flip=j==1,uv=(0,.52,1,1.),w=.95)
-        g('house_run',s,u,4.4,y=1.35+hop,rot=(6 if k%2 else -5)+4,tint=(1.15,1.05,.95)); g('porter_block',s-1.6,u-3.0,1.45,y=.1*(k%2),rot=4*(k%2)); g('house_run',s-1.62,u-2.75,1.3,y=.75+.1*(k%2),uv=(.015,.42,.085,.75),w=.62,rot=-12)
+        g('house_run',s,u,4.4,y=1.35+hop,rot=(6 if k%2 else -5)+4,tint=(1.15,1.05,.95))
     if 8.<t<11.5: s=103+9.*(t-8.5); g('whitehorse',s,-3.3,2.5,y=.35*(k%4<2),rot=-14 if k%4<2 else 8,tint=(1.,.95,.92),flip=False)
-    if 8.6<t<10.6: s=F.CS(t)+7*(t-9.1)*1.25-1.; g('lens_us',s,-2.1-.2*(t-9),2.3,y=1.2+.15*(k%2),rot=10*(k%2)-5,tint=(.85,.8,.8)); g('goose',s-1.6,-2.4,.8,y=.9+.2*(k%2),rot=-10)
+    if 8.6<t<10.6: s=F.CS(t)+7*(t-9.1)*1.25-1.; g('lens_us',s,-2.1-.2*(t-9),2.3,y=1.2+.15*(k%2),rot=10*(k%2)-5,tint=(.85,.8,.8))
     return one(S,W,rows) if rows else one(S,W,[('statue',0,-99,0,.1,None,0,False,(1,1,1),0,0)])
+DR=(('kk_drum_fish',10.35,-2.6,-1.3,3.4,1.5),('red_shaggy',10.55,2.7,-1.5,3.4,1.9),('jug_man',10.8,-2.9,-.9,3.6,1.7),('feather_bird',10.95,2.2,1.4,3.3,1.5),('in_dog_dragon',11.2,3.0,-1.3,3.5,2.0),('hood_drinker',11.4,-2.7,-1.6,3.4,1.6),('beak_hood',11.65,2.4,-1.4,3.2,1.7),('white_runner',11.85,-2.4,-1.3,3.4,1.5),('horn_hunter',12.05,3.0,-.7,3.6,1.7),('kk_frog_lamp',12.2,1.4,-1.7,3.2,1.3),('cloth_dragger',12.4,3.1,-1.4,3.4,1.9),('cn_leaner',12.7,3.2,.6,3.6,1.9),('mace_howler',12.85,2.2,-1.7,3.3,1.7),('red_shaggy',13.05,3.2,-1.2,3.5,1.9),('feather_bird',13.2,1.6,-1.8,3.2,1.4))
+def draught(S,W,t,k,rows):
+    """hell: large ones are torn past the lens and into the mouth, first both sides, from 12.4 only the right one, for he stands on the left. The Marotte is the last of them: she turns her face to us, hangs, and is gone"""
+    if not 10.3<t: return
+    C=W.C; X,Z=F.at(F.MOUTH,-3.6); m=np.array([X,1.6,Z]); r,f=W.r0,W.f0
+    def go(n,t0,x,y,z,h,T,e,spin,tint,i,flip=False):
+        q=(t-t0)/T
+        if not 0<=q<1 or n not in S.J: return
+        a=C+np.array(r)*x*(1+.35*(1-min(1.,q*6)))+np.array([0,1.,0])*y+np.array(f)*z; P=a+(m-a)*q**e; P[1]+=1.3*math.sin(math.pi*q)*(.4+.6*(i%3)/2)+.08*(k%2); rows.append((n,P[0],P[1],P[2],h,None,spin(q),flip,tint,min(1.,(1-q)*6),0))
+    for i,(n,t0,x,y,z,h) in enumerate(DR): go(n,t0,x,y,z,h,1.25,1.7,lambda q:(-1 if x>0 else 1)*(20+260*q*q)+(9 if k%2 else -7),(.92,.84,.82),i,S.J[n]['face']=='left' if n in S.J else False)
+    go('marotte',12.5,1.15,-.85,3.3,1.75,1.0,2.6,lambda q:-14+8*(k%2)+150*max(0.,q-.45)**1.3,(1.2,1.2,1.2),0)
 def one(S,W,rows):
     """cards placed directly: name,X,Y,Z,h,w(None),rot,flip,tint,a,mode"""
     n=len(rows); J=S.J; ri,up=np.array(W.r0),np.array([0,1.,0]); o={k:[] for k in F.KEY}
@@ -139,8 +152,8 @@ def one(S,W,rows):
     return {k:np.array(v,float) if k!='arr' else np.array(v) for k,v in o.items()}
 BEAR=['div_akvan_bearer','div_white_lifter','cn_rock_lifter','d_laundry','div_yellow_lifter','kk_pink_oneeye']
 def litter(S,W,t,p,at,inn):
-    s,u,y=at; k=int(p*8); rows=[]; f=1-inn; Z_=1+.65*float(F.sm(10.3,11.2,t)); X,Z=F.at(s,u); c=lambda du,dz:(X+W.r0[0]*du+W.f0[0]*dz,Z+W.r0[2]*du+W.f0[2]*dz); ro=4*math.sin(t*2.1)+3*(1 if k%2 else -1); b=.05*(k%2)
-    x,z=c(0,.5); rows.append(('statue',x,y-1.,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),.34*f,2)); rows.append(('statue',x,y+.2,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),.34*f,2))
+    s,u,y=at; k=int(p*8); rows=[]; f=1-inn; hg=.34*(.35+.65*float(F.sm(1.0,1.6,t))); Z_=1+.65*float(F.sm(10.3,11.2,t)); X,Z=F.at(s,u); c=lambda du,dz:(X+W.r0[0]*du+W.f0[0]*dz,Z+W.r0[2]*du+W.f0[2]*dz); ro=4*math.sin(t*2.1)+3*(1 if k%2 else -1); b=.05*(k%2)
+    x,z=c(0,.5); rows.append(('statue',x,y-1.,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),hg*f,2)); rows.append(('statue',x,y+.2,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),hg*f,2))
     for i,du in enumerate((-.95,-.55,.05,.55,1.0,.25)):
         x,z=c(du*Z_,.18 if i%2 else -.22); n=BEAR[i]; hop=.07*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop,z,1.12*Z_,None,8*((k+i)%2)-4,i%2==1,(.95,.85,.8),f,0))
     x,z=c(0,0); rows.append(('plank_porter' if 'beam' not in S.J else 'beam',x,y-.06+b,z,.16*Z_,2.7*Z_,ro,False,(.75,.5,.3),f,0)); x,z=c(0,-.01); rows.append(('statue',x,y+.04+b,z,2.15*Z_,None,ro*1.2,False,(1,1,1),f,3))
@@ -159,29 +172,37 @@ def actors(S,W,t,p,c):
     def go(fn):
         def f(): S.camera(0,0,0,1,roll); fn(); S.camera(0,0,0)
         return f
+    M+=jokes.actors(S,W,t,scr,go)
+    if t>12.: import horn; M.append((43.,go(lambda:horn.rise(S,W,t,p,scr))))      # the bull stands up behind hell
     if t<1.75:
-        x,y,z=scr(-4.,0,5.0)
-        if z>1: r=3.0*W.foc/z; M.append((z,go(lambda:tear(S,x,y,r,t,glow=1.))))
+        x,y,z=scr(-4.,0,5.0); box={}
+        if z>1:
+            r=3.0*W.foc/z
+            def hole_(): box['T']=tear(S,x,y,r,t,glow=1.)
+            M.append((z,go(hole_)))
         x2,y2,z2=scr(0,0,3.35)
         if z2>.6:
-            k=W.foc/z2; h=1.45*k; w=1.9*k
+            k=W.foc/z2; h=1.36*k; w=1.9*k
             def him():
-                S.sprite('assets/cut/s10/tower_back.png',x2,y2-.28*k,w=w,anchor=(.5,.08),tint=(.75,.62,.72)); po=add(dangle(p,2.4),dict(armL=84,foreLo=6,armR=4,foreRo=-60,torso=-13,head=-4,legL=16,legR=-14))
-                S.fool.draw(x2,y2+.12*k,h,t=p,pose=po,face='shock',show=('crown','openL','openR','robe'),sleeves='front',seed=3,tint=(.98,.9,.96),shadow=.4,flip=True); S.sprite('assets/cut/s10/tower_front.png',x2,y2-.28*k,w=w,anchor=(.5,.08),tint=(.82,.66,.70),shadow=.4,crop=(0,0,1,.8))
+                S.sprite('assets/cut/s10/tower_back.png',x2,y2-.28*k,w=w,anchor=(.5,.08),tint=(.75,.62,.72))
+                f=lambda:CF.fool(S,x2,y2+.10*k,h,t,REACH,'shock',flip=True,look='right',wind=1.,seed=3)
+                if box.get('T') is not None:
+                    with CF.lit_by(S,box['T'],amb=(1.08,1.02,1.06),rim=7.,dark=.12): f()
+                else: f()
+                S.sprite('assets/cut/s10/tower_front.png',x2,y2-.28*k,w=w,anchor=(.5,.08),tint=(.82,.66,.70),shadow=.4,crop=(0,0,1,.8))
             M.append((z2,go(him)))
     if t>10.9:
         x3,y3,z3=(lambda q:(lambda a:(q[0]*math.cos(a)-q[1]*math.sin(a),q[0]*math.sin(a)+q[1]*math.cos(a),q[2]))(math.radians(-roll)))(W.project(S.fp))
         if z3>.7:
             k=W.foc/z3; h=1.5*k; w=2.1*k
             def back():
-                S.sprite('assets/cut/s10/tower_back.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.42,.36,.55)); hands=t>12.5; po=add(dangle(p,2.),(lambda v:dict(armL=v[0]+4*(int(p*8)%2),foreLo=v[1],armR=-v[0]-4*(int(p*8)%2),foreRo=-v[1],head=5*math.sin(p*4)))(HANDS) if hands else dict(armL=60,foreLo=45,armR=-22,foreRo=-10))
-                q=dict(seed=3,tint=(.80,.70,.96),show=('crown','openL','openR')); M3=S.foolb.draw(x3,y3+.12*k,h,t=p,pose=po,shadow=.4,**q); S.sprite_m('assets/cut/s12/fool_back/robe.png',M3['torso']@np.array([[1.22,0,318-628*1.22],[0,1.03,97-90*1.03],[0,0,1.]]),tint=(.80,.62,.80),shadow=.4)      # the red gown hangs from his shoulders, then head and arms once more
-                S.foolb.draw(x3,y3+.12*k,h,t=p,pose=po,hide=[n for n in S.foolb.parts if n in('hips','torso','tasC','tasD') or n[:3] in('leg','shi')],**q)
-                S.foolb.draw(x3,y3+.12*k,h,t=p,pose=po,hide=[n for n in S.foolb.parts if n[:3] not in('arm','for')],**q)      # his hands lie on the hood, not behind it; S.sprite('assets/cut/s10/tower_front.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.40,.34,.52),shadow=.4,crop=(0,0,1,.8))
+                S.sprite('assets/cut/s10/tower_back.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.46,.40,.62))
+                CF.fool(S,x3,y3+.10*k,h*.94,t,[(0,'BACKSTOP'),(12.5,'BACKHEAD',1)],'shock',tint=(.92,.84,1.04),k_light=.9,wind=.9,seed=3)
+                S.sprite('assets/cut/s10/tower_front.png',x3,y3-.28*k,w=w,anchor=(.5,.08),tint=(.42,.36,.56),shadow=.4,crop=(0,0,1,.8))
             M.append((z3,go(back)))
     return M
 
-HANDS=(94,130)      # his arms at the end: upper, lower
+REACH=dict(pose='STOP',lean=-14,head=4,hx=-10,hL=(-200,-236),LH='palm',zL=4.6,aL=-52,hR=(26,-352),RH='back',zR=1.7,aR=-30,eR=1.,sk=-4,c1=44)      # the pose of the very first picture: one hand past the lens after the statue, the other holds the crown
 def fool_place(S):
     """his tower at the end stands where the camera of 13.2 s wants it: left third, his whole back"""
-    c=F.cam(13.2); a=math.radians(c['yaw']); z,x,y=4.5,-1.72,-1.62; S.fp=(c['X']+math.sin(a)*z+math.cos(a)*x,c['y']+y,c['Z']+math.cos(a)*z-math.sin(a)*x)
+    c=F.cam(13.2); a=math.radians(c['yaw']); z,x,y=3.65,-1.52,-1.42; S.fp=(c['X']+math.sin(a)*z+math.cos(a)*x,c['y']+y,c['Z']+math.cos(a)*z-math.sin(a)*x)
