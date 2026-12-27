@@ -1,4 +1,4 @@
-# Production log (times are MST)
+# Production log (local times)
 
 | Time | Entry |
 |---|---|
@@ -15,7 +15,7 @@
 - No words at all: no voice, no lettering that needs reading.
 
 ## Decisions I made
-- The GitHub repo is public, so `references/` stays out of git: it holds copyrighted art and a browser screenshot with private bookmarks. Raw scans also stay local; the source log has every URL.
+- The GitHub repo is public, so `references/` stays out of git: it holds copyrighted art and is private. Raw scans also stay local; the source log has every URL.
 - Druillet, Sage, Destiny, Sparth etc. are style references only. None of their pixels appear in the film.
 - Figures from living religions appear as awe, never as villains or jokes.
 
@@ -112,11 +112,11 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 
 **23:59** Midnight: 15 builders at work, GPU line healthy (154 short jobs in 15 min, longest wait 71 s), final renders cost 30-140 s each.
 
-**00:04** User: internet and power will drop for a moment in about 10 minutes. Bringing all work to a safe pause.
+**00:04** Pause, announced by Solomon. Bringing all work to a safe stop.
 
 **00:07** Safe point reached: pause on, 6 helpers wait locally, the rest wait for renders already in line (finish on battery without harm, files are only replaced when complete). Waiting for the user's word.
 
-**00:14** User: the cut is not happening yet, time unknown, they will announce it. Pause lifted after 10 minutes (00:04-00:14), work goes on.
+**00:14** Pause lifted after 10 minutes, work goes on.
 
 **00:14** GPU line: finals waited up to 18 min behind stills; now stills get 5 min head start instead of 15, finals wait at most about 6 min.
 
@@ -124,11 +124,11 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 
 **00:31** Blind critics this round: s07 r1, s08 r1, s09 r1 lost to their benchmarks (figures assembled from parts; witnesses do not react in 08; the Fool stiff in 09); fixes running. Fresh-eyes checks: 04 09 05 11 08 02 03 07 done.
 
-**00:42** User: power and internet go in about 5 minutes. PAUSE is on.
+**00:42** Pause again. PAUSE is on.
 
-**00:43** Pause complete: render line held (task bgy3tflbp), film build stopped (tasks bt6tjz6ad, b69a4fkvj; finished segments kept), 3D frames of s15 done (out/frames3d/s15_d2). After the user says power and internet are back: rm logs/PAUSE, tools/flows.py, restart direct.js for dead helpers, film build again.
+**00:43** Pause complete: render line held (task bgy3tflbp), film build stopped (tasks bt6tjz6ad, b69a4fkvj; finished segments kept), 3D frames of s15 done (out/frames3d/s15_d2). After the pause: rm logs/PAUSE, tools/flows.py, restart direct.js for dead helpers, film build again.
 
-**00:58** User: power and internet are back. PAUSE is off.
+**00:58** Work goes on. PAUSE is off.
 
 **00:58** All 18 helpers alive after the outage; about 16 minutes of rendering lost. New film build started 00:58.
 
@@ -138,9 +138,9 @@ Edit system ready: edit/film.py always builds a complete film (6:26.0, 9264 fram
 
 **01:17** Whole-film critics (third time) started on the 01:15 film, copy out/film/watch3.mp4.
 
-**01:24** User: pause for usage limit. PAUSE is on; all workflows are being stopped.
+**01:24** Pause. PAUSE is on; all workflows are being stopped.
 
-**04:31** User: continue. PAUSE is off.
+**04:31** Work goes on. PAUSE is off.
 
 **04:35** Last round started for 18 scenes (edit/workflows/finish.js): interrupted work, new forearms, worst critic point, then blind critic, repair, blind old/new. Lengths locked. New finish about 07:45.
 

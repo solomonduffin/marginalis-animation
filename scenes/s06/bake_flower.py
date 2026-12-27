@@ -1,7 +1,7 @@
 """The poppy: Book of Flower Studies, about 1510-15, Metropolitan Museum (CC0). Head, foot with leaves, a straight piece of stem, one petal."""
 import cv2, numpy as np; cv2.setNumThreads(4)
 from PIL import Image, ImageDraw, ImageFilter; Image.MAX_IMAGE_PIXELS=None
-O='assets/cut/s06/'; SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+O='assets/cut/s06/'; SP='out/frames/s06_'
 im=np.asarray(Image.open('research/raw/book/openbook_flowers_poppy.jpg').convert('RGB')).copy(); X=lambda x:int(1900+x*2); Y=lambda y:int(150+y*2)
 def key(b,kind):
     a=im[Y(b[1]):Y(b[3]),X(b[0]):X(b[2])].copy(); h=cv2.cvtColor(a,cv2.COLOR_RGB2HSV).astype(int); L=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(int)

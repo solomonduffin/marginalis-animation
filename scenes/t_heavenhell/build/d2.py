@@ -1,6 +1,6 @@
 from hh import *
 from hf import Face,deye,dbrow,dmouth
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'
+SP='out/frames/'
 def rot(c,x,y,a,fn): c.save(); c.translate(x,y); c.rotate(a); fn(c); c.restore()
 def sewer():
     f=Fig('sewer',out=1.15,add=[[(548,770),(668,770),(655,885),(560,890)]]); handL=f.sam('handL',[(470,720),(520,810),(560,860),(560,820)],[(600,900),(620,800),(400,840)],[430,655,600,892])

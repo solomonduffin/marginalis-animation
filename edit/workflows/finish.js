@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Finish' }],
 }
 // args: { "tag": "c2", "scenes": [ { "id": "s09", "note": "" } ] }   The order itself is the last section of scenes/sNN/DIRECTOR.md.
-const CD = `Work in Bash from: cd "/c/Users/Solomon/Documents/Projects/marginalis-animation". Python: .venv/Scripts/python.exe . Keep every command under 100 seconds (longer ones in the background, then look again). Do not touch git, install nothing, kill only processes you started, put no names or project details into web requests. Nobody can answer questions: decide.`
+const CD = `Work in Bash from the project folder, where you start (it holds render.py; check with ls). Python: .venv/Scripts/python.exe . Keep every command under 100 seconds (longer ones in the background, then look again). Do not touch git, install nothing, kill only processes you started, put no names or project details into web requests. Nobody can answer questions: decide.`
 const BUILT = { type: 'object', required: ['seconds', 'done', 'not_done', 'moved', 'weakest'], properties: {
   seconds: { type: 'number', description: 'measured length of the new final' }, done: { type: 'string', description: 'per point of the order: what is now truly on the screen, with times' },
   not_done: { type: 'array', items: { type: 'string' } }, moved: { type: 'string', description: 'exact time map for the sound: which old times moved to which new times ("0 to 8.0 same; 8.0 to 10.9 is new: glint 9.25, hug 10.0; old 10.9 and later: minus 0.5"), and every new event that should be heard, with its time' },

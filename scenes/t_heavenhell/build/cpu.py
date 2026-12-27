@@ -4,7 +4,7 @@ import numpy as np,cv2
 from PIL import Image
 from kit.puppet import Puppet
 import scenes.t_heavenhell.scene as sc
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'
+SP='out/frames/'
 class St:
     def __init__(s): s.c={}
     def tex(s,p,key=None):

@@ -1,4 +1,4 @@
-"""One arm, one hand, for the close shots (motley2). Run last, after bake_touch, bake_clutch, bake_eyes. Replaces bake_fist.py.
+"""One arm, one hand, for the close shots (motley2). Run last, after bake_touch, bake_clutch, bake_eyes.
 The fist is the card painter's own (Cloisters cards, CC0, the fist that holds the stick on the Fool's card): stains and background out, his brush lines kept, a wrist grown to the cuff.
 The forearm is the one with a gathered cuff that the other arm has too (cut for s13), in the ochre of this sleeve. Group 'grip': foreRh, handRh; stick and compass hang in the fist."""
 from bakelib import *

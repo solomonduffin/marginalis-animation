@@ -33,9 +33,9 @@ Then look at the present picture and at the ends of your neighbours. The picture
 ## Length, first and last frame, finals
 - "longest length N s" in DIRECTOR.md is the limit. render.py refuses a final that is more than 0.5 s over it. Only the director changes it.
 - First and last frame stay as they are unless the order says otherwise. After a final export `out/handover/sNN_first.png` and `sNN_last.png`.
-- Two joins are more than a picture. The first frame of s21 is painted on the book page of s01: if it changes, s01 has to be rendered again. s19 begins on the last page of s18: after a new s18 the director runs `scenes/s19/keep18.py`, then the final of s19, then `scenes/s19/join.py`. Say it in your report.
+- Nine joins are more than a picture; the list is in docs/HANDOFF.md under Traps. If your scene is in it, say so in your report.
 - Only `render.py sNN --final` writes `out/scenes/sNN.mp4`. With many builders at work a final waits about 12 minutes in the line, stills about one. Judge with stills and strips, make one or two finals.
-- s01, s15, s16 and s19 play frames made in Blender (`out/frames3d/`). A new camera or new 3D there costs hours; new figures in front of them do not.
+- s01, s15, s16 and s19 play frames made in Blender (`out/frames3d/`). New figures in front of them cost nothing extra. A new full set of 3D frames takes about 4 minutes of Blender for s01, 6 for s19, 10 for s15 and 50 for s16.
 - render.py reads your code when its turn comes, not when you start it. Keep `scene.py` able to run at all times.
 - If the output ends with THE BRIEF HAS CHANGED, read the last section of DIRECTOR.md again. If it says PAUSE, wait as it tells you.
 - A new final moves the sound. The director runs tools/lengths.py, moves the cues and mixes (docs/SOUND.md). Your part is an exact list of moved times.

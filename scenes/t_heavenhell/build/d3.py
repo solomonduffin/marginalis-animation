@@ -1,7 +1,7 @@
 from hh import *
 from hf import Face,stroke,fill,oval
 import skia
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/'
+SP='out/frames/'
 def circ(x,y,r,n=40): return [(x+r*np.cos(a),y+r*np.sin(a)) for a in np.linspace(0,2*np.pi,n,endpoint=False)]
 INK=(74,52,38); ROSE=(196,92,70)
 def aeye(c,x,y,w,k,look=0,ink=INK,white=(246,240,226)):

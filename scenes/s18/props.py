@@ -37,4 +37,4 @@ Image.open('assets/cut/fool/motley/robe.png').resize((314,642),Image.LANCZOS).cr
 import glob
 fs=sorted(glob.glob(O+'fruit_*.png')+glob.glob(O+'house*.png')+glob.glob(O+'card*.png')+[O+'sheet.png',O+'robe_s.png']); X=Image.new('RGB',(6*250,3*260),(222,208,178))
 for i,f in enumerate(fs): im=Image.open(f).convert('RGBA'); im.thumbnail((240,250)); X.paste(im,((i%6)*250,(i//6)*260),im)
-X.save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/p2.jpg')
+X.save('out/frames/p2.jpg')

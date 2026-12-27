@@ -1,4 +1,4 @@
-# Local only: copyrighted reference images and private screenshots
+# Local only: copyrighted reference images
 references/
 # Big or regenerable
 .venv/

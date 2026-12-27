@@ -34,18 +34,28 @@ It is also an answer to an old question: why are the margins of medieval books f
 ## Continuity
 - The Fool and the Marotte (his puppet on a stick) always come from `assets/cut/fool/`. Nobody redesigns them. docs/cast/FOOL.md.
 - **One tear** in the whole film: `kit/tear.py`, docs/TEAR.md. Same outline, same torn edge, same engraved flames. New creatures come out of IT.
-- The valley of s02 returns in s06 (ruled), s15 (folded) and s18 (healed). Same castle, same river, same crooked house. People and things of the four pictures of the year are seen again in the healed page.
+- The valley of s02 returns in s06 (ruled), s15 (folded) and s18 (healed). Same castle, same river, same crooked house. The healed page shows the valley of s02 only; nothing of the four pictures of the year returns there (it was planned and not built).
 - One tower from s09 on: round, printed, the red wheel on top (`assets/cut/s09/tower.png`). It only gets smaller.
 - His gold circle is always the same thin, perfect ring of light. Gold eyes have a ring pupil. When they are gold and when they are his own: docs/ACTING.md.
-- The crown stays on his cap from s05 until he throws it into the hole in s17. The red robe falls in s12. His colour goes in s16 and comes back in s17.
+- The crown stays on his cap from s05 until he throws it into the hole in s17. The red robe falls in s12. It should be one garment: a closed red gown with full red sleeves and spotted fur cuffs, as in s07, s09 and s10 (`assets/cut/s07/king3`, `assets/cut/s09/king/`, code `scenes/s10/actor10.py`). s08, s25, s11 and s12 still show the shared `robe`, out of which bare blue and ochre arms come. Whoever rebuilds one of these scenes uses the gown. His colour goes in s16 and comes back in s17.
 - Before the tear, borders and margins hold only leaves. The creatures of the margins exist because of what he did.
-- Each scene begins and ends on frames that its neighbours match. They are described at the top of each `scenes/sNN/NOTES.md` and kept as pictures in `out/handover/`.
+- Each scene begins and ends on frames that its neighbours match. They are described at the top of each `scenes/sNN/NOTES.md` and kept as pictures in `out/handover/` (not for s01: its last picture is the first of s21).
+
+## Chains that run through the film
+Change one link only if you know the others.
+- **The Marotte**, his friend and conscience, always follows him: in his hand s02, s03; let go s04; at the edge s05, s06; dropped s07; on the rubbish heap s08; cannot get through the crowd s10; looks up at his tower s11; folded into the ball s15; red in the Geometer's eye s16; comes back s17; pulls the thread s18; sits beside him s19.
+- **The daisy:** the man in blue is turned to gold for it, but it stays white (s08); the hare brings it out of the hole (s17); it goes into the seam (s18).
+- **The red thread:** spool on the table s01; coil round the Marotte's neck; loose end in his torn sleeve, then the seam s18; the scar s19. Scribes really sewed holes in parchment with coloured silk.
+- **The painted child** loses its colour s04; red again s18; its hand on his sleeve s19.
+- **The hats** are put on in s06 and fly off in s11, s25 and s18. Eyes in the walls s08; windows again s18.
+- **The Compass** is in his right hand, unless the scene is about changing hands (wrong today at 2:27.8 and 6:54).
 
 ## Tone
-Affectionate, deadpan, a little mad: stiff paper people having enormous feelings. Violence is slapstick: no blood, no gore. Nothing sexual. **Holy figures of living religions are awe, never jokes or monsters.** After the tear it may be intense and a little scary (Solomon asked for traditional European demonic chaos first, then neutral and beautiful things as well), but never cruel.
+Solomon: act 2 should be "kind of fun and crazy", with "beautiful scenes, bizarre scenes, scary scenes (not too scary or dark or evil)", and "it should make you think". What comes through the portal "should generally be more intense and a little scary", first "traditional old European demonic chaos", then also neutral and beautiful things.
+The director adds: affectionate, deadpan, a little mad: stiff paper people having enormous feelings. Slapstick instead of blood, never cruel, nothing sexual. **Holy figures of living religions are awe, never jokes or monsters.** No figure may look like the caricature of a people: a man in a brimmed hat and an old man with turban and book were taken out of the crowd of s08 for this reason. The king's nose, gold and grin are an open question (docs/HANDOFF.md).
 
 ## No words
-Solomon: "No words at all". No readable words or letters anywhere, not even Latin on a ribbon, a book page or a banner. Use music notes, ornament, ruled lines or scribble too small to read. Two borderline cases are still waiting for Solomon's decision: docs/HANDOFF.md.
+Solomon chose "No words at all": images, music and sound only, no lettering that needs to be read. The director made it stricter: no readable letter anywhere, not even Latin on a ribbon, a book page or a banner. Use music notes, ornament, ruled lines or scribble too small to read. Two borderline cases wait for Solomon's decision: docs/HANDOFF.md.
 
 ## What fails
 Collage soup. Halos of old background round cut-outs. Figures floating. Mixed resolution (one soft thing beside sharp things). Everything moving at once. Generic science-fiction glow. The default 3D look. A cut that jumps for no reason. Big foreground shapes that nobody recognises within half a second. **The Fool standing with both arms straight out and legs together:** it reads as a crucifixion; use an X, a V, one arm up and one down, a lean, a bent knee.
@@ -61,4 +71,4 @@ A big world with small busy people in it. In wide shots people are 25 to 40 perc
 - **s14, the builder-gods:** robed figures made of architecture, four flat inks (dark teal, teal, burnt orange, gold), ink contour, hatching in the shadows, a posterised orange sky with ink cloud lines. It must look drawn, never like default 3D. `scenes/s14/ink3d.py`, `gods.py`.
 - **s15, the folding:** the stillness of Kay Sage: bone, dusty blue, long shadows, matt surfaces. The land is the painting itself, folded by Miura-ori, a rigid origami tiling, so the folding is exact and calm. `scenes/s15/sim.py`.
 - **s16, the Geometer:** a six-winged seraph made of 19th-century plaster models of mathematical surfaces with engraved curvature lines, one perfect ring-lit eye, a black room, one hard light from the upper left. It is what medieval painters were trying to draw when they drew seraphim. `scenes/s16/render3d.py`, `tools/mathforms.py`.
-- **The outsider** (`kit/outsider.py`): the small iridescent star solid that foreshadows them all.
+- **The outsider** (`kit/outsider.py`): the small iridescent star solid. It flashed in s04 in version 1 and was taken out, because no viewer could say what it was. Now it is only the jewel in the initial (s18, s19).

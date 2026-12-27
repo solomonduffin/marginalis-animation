@@ -1,7 +1,7 @@
 """The one permitted picture: the Fool crowned, on gold. Real worn gold leaf (book/gold_worn_luke), frame from the hunting book's page."""
 import sys; sys.path[:0]=['scenes/s06','.']
 import cv2, numpy as np; from PIL import Image, ImageDraw; from cpu import CPU; from kit.puppet import Puppet; Image.MAX_IMAGE_PIXELS=None
-O='assets/cut/s06/'; SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+O='assets/cut/s06/'; SP='out/frames/s06_'
 g=Image.open('research/raw/book/gold_worn_luke.jpg').convert('RGB'); w=g.crop((120,2700,780,3480)); w=np.asarray(w).astype(np.float32); w=np.clip((w-w.mean((0,1)))*1.1+np.array([206,156,58]),0,255)
 def pic(face,seed,name,**k):
     S=CPU(1.); S.begin(0); b=Image.fromarray(w.astype(np.uint8)); S.sprite(b,0,0,w=800); 

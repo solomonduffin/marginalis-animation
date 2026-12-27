@@ -1,4 +1,4 @@
-"""python scenes/s19/frames3d.py   the 3D frames of the film listed in logs/s19_jobs.txt (film frame numbers), two minutes a turn in the GPU line"""
+"""python scenes/s19/frames3d.py   the 3D frames of the film listed in scenes/s19/jobs.txt (film frame numbers), two minutes a turn in the GPU line"""
 import subprocess,sys,time
 B='tools/bin/blender-4.5.18-windows-x64/blender.exe'; c=3
 while c==3:

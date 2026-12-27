@@ -57,7 +57,7 @@ SINK2=P(dy=40,legL=14,shinL=-20,legR=-14,shinR=-20,torso=2,head=-10,armL=144,for
 LEFT1=P(legL=22,shinL=-20,legR=-20,shinR=-16,torso=12,head=-12,armL=104,foreLo=44,armR=-100,foreR=-36,h_compass=60,crest=26)
 LEFT2=P(legL=14,shinL=-14,legR=-14,shinR=-6,torso=-14,head=-10,armL=74,foreLo=20,armR=-22,foreR=10,h_compass=25,crest=-16)
 LEFT3=P(legL=10,shinL=-8,legR=-10,shinR=2,torso=-9,head=-16,armL=26,foreLo=10,armR=-12,foreR=10,h_compass=25,crest=-26)
-A_=[(0,STAND,'calm',C),(1.0,GAZE,'wonder',C),(2.5,SEE,'curious',C),(3.0,BACK,'worry',CO),(3.5,LIFT,'shock',CO),(3.875,LOOK,'wonder',CO)]      # 4.25 to 5.875: wish.py, his face large
+A_=[(0,STAND,'calm',C),(1.0,GAZE,'wonder',C),(2.5,SEE,'curious',C),(3.0,BACK,'worry',CO),(3.5,LIFT,'shock',CO),(3.875,LOOK,'wonder',CO)]      # 4.25 to 5.875: his face large
 RG={'eyes':'gold','brows':'flat','mouth':'flat'}
 B_=[(5.0,THINK,'concentrate',CO),(6.25,WIND,'concentrate',CO),(6.375,AIM1,'concentrate',CO),(6.5,AIM2,'concentrate',CO),(6.75,SET,'concentrate',CO),(7.0,JUMP,'shock',CO),(7.125,SHOCK,'shock',CO),(7.25,SHOC2,'shock',CO),(7.375,SHOCK,'shock',CO),(7.5,SHOC2,'shock',CO),(7.625,AFTER,'worry',CO)]
 RUN0,LEAPT,SEAT,DOWN,OFF=8.5,10.25,10.5,11.875,13.875        # he runs; throws himself down; holds on; sits up and sees what he has done; it leaves the ground

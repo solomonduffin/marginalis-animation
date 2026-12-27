@@ -1,4 +1,4 @@
-import sys,time; sys.path.insert(0,'C:/Users/Solomon/Documents/Projects/marginalis-animation')
+import sys,time,os; sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from kit.page import *
 for st in('ivy','full'):
     t=time.time(); V=page_plan(None,st); print(st,time.time()-t,len(V.arr),len(V.rib),len(V.perches),V.G)

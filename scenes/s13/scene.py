@@ -1,5 +1,5 @@
 """s13 THE BLUE HEAVEN, second round of repairs (24 Dec 15:20). 26 s. He falls, the angels catch him, he is offered a hand, and he cannot let go.
-IN: lapis field with small gold stars. OUT: rings of angels round (0,0), opening radius 300 full of orange light. Before: out/versions/s13_c1r2. Version 1: scenes/s13/v1/scene_v1.py"""
+IN: lapis field with small gold stars. OUT: rings of angels round (0,0), opening radius 300 full of orange light. Version 1: git show version-2:scenes/s13/v1/scene_v1.py"""
 import os,sys,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *

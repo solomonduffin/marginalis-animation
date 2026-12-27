@@ -1,7 +1,7 @@
 """Nuremberg Chronicle 1493: the town that is Damascus on one page and Naples on another, and one gable house from its front row."""
 import cv2, numpy as np; cv2.setNumThreads(4)
 from PIL import Image, ImageDraw; Image.MAX_IMAGE_PIXELS=None
-O='assets/cut/s06/'; SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+O='assets/cut/s06/'; SP='out/frames/s06_'
 A=Image.open('research/raw/architecture/city_schedel_116.jpg').convert('RGB'); a=A.crop((1100,2980,4540,5860)).resize((1720,1440),Image.LANCZOS); im=np.asarray(a).copy(); k=1720/1500
 hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV); H,S,V=[hsv[...,i].astype(int) for i in range(3)]; yy,xx=np.mgrid[:1440,:1720]
 wall=(V<135)|((S>95)&~((H>92)&(H<125)&(yy<215*k)))

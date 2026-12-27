@@ -58,7 +58,7 @@ Table: `audio/cues/s10.json` (109 cues). One place: the draught through the hole
 
 ## Weak points
 - 1.6 to 4.3 and 5.4 to 8.0 his arms hide his face.
-- 10.6 to 12.7 the stars beside the seam are smeared; the gold line looks different before and after 12.0.
+- 10.6 to 12.7 the stars beside the seam are smeared; the gold line looks different before and after 12.0. A cure was made and never used, because 8.0 to 15.7 was locked then: `git show 0a90188:scenes/s10/act1.py` (one gold line from the first stroke to the snap, no smeared stars, his feet inside the rim of the tower). It belongs to a longer version of the scene: take over the drawing, not the times.
 - 15.75 he and the tower jump from the middle to the left edge.
 - 20.875 to 21.375 head, smoke and mouth leave at once, a crowded half second; petals show through the open mouth.
 - 21.5 the road of vellum is suddenly there.

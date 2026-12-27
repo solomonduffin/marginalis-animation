@@ -54,7 +54,7 @@ def slot(q,label,n=1,quiet=False,late=0.):
             if not quiet and time.time()-t0>10 and time.time()-told>60: print(f'[queue] {label}: waiting for {q}, {len(_tickets(q))} in line',file=sys.stderr,flush=True); told=time.time()
             time.sleep(.15)
         t1=time.time(); _prio(0x8000 if q=='gpu' else 0x4000); yield info       # the job that holds the GPU goes before background work, CPU jobs after everything else
-        with open(os.path.join(ROOT,'logs',q+'_jobs.jsonl'),'a') as g: g.write(json.dumps(dict(at=time.strftime('%H:%M:%S'),label=label,wait=round(t1-t0,1),run=round(time.time()-t1,1),**info))+'\n')
+        with open(os.path.join(ROOT,'logs',q+'_jobs.jsonl'),'a') as g: g.write(json.dumps(dict(at=time.strftime('%H:%M:%S'),day=time.strftime('%Y-%m-%d'),label=label,wait=round(t1-t0,1),run=round(time.time()-t1,1),**info))+'\n')
     finally:
         _prio(0x20)
         for x in ([os.path.join(QD,q+'.run')] if own else [])+[p]:

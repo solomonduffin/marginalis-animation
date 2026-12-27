@@ -13,7 +13,7 @@
 6. The empty open hand and the gold stare, for a second longer than is comfortable.
 
 **Not to be lost**
-- Solomon: in this phase, "once we see the tower scene", his eyes should be "yellow and crazed", and it is clear he has been "totally overcome". The eyes are gold in every frame. Never give him his own eyes here.
+- Solomon: in this phase, "once we see the tower scene", his eyes should be "yellow and crazed", and it is clear he has been "totally overcome". The eyes are gold in every frame. Never give him his own eyes here. The blank face is the director's choice; Solomon's word was crazed, and they have not judged this version.
 - The rise in one movement. Her tune, her worry, her fall.
 - The order at the drop: cause, look, deed, stillness.
 - Nothing cruel or gleeful in his face: he does not see her.

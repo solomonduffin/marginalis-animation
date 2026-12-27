@@ -1,4 +1,4 @@
-"""s15: where everything is at time t. numpy only, shared by Blender (world.py) and the quick look (soft.py)."""
+"""s15: where everything is at time t. numpy only, shared by Blender (world.py) and the scene."""
 import numpy as np, math, os, json
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(HERE)); AP=lambda p:os.path.join(R,p)
 ss=lambda x,a=0.,b=1.: (lambda q:q*q*q*(q*(6*q-15)+10))(np.clip((np.asarray(x,float)-a)/(b-a),0,1))

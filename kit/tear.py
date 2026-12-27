@@ -395,7 +395,7 @@ def sew(S,T,k,n=7,width=None,z=0):
         if i<d or f>.02: r=thread(S,q,1. if i<d else f,width=w*(1. if i%2==0 else .72),fray=i>=d,z=z,tint=(1,1,1) if i%2==0 else (.72,.62,.64),shadow=.38 if i%2==0 else .2); end=r
     return end
 # ---------------------------------------------------------------- the page of scenes 17 and 18
-SEAT_Y=372.; WIDE=(0.,80.,.4655)                # the ruled line he sits on; the camera (x, y, zoom) of film 2:28
+SEAT_Y=372.; WIDE=(0.,80.,.4655)                # the ruled line he sits on; the camera (x, y, zoom) of s09 at 26.1 to 26.8 s (film 4:01)
 PG='#version 430\n'+LIB+"""
 in vec2 v; out vec4 o; uniform mat2 iA; uniform vec2 c0; uniform float zoom; uniform sampler2D sheet,plain,bord,fig,und; uniform int hasf; uniform vec4 pool; uniform vec3 dark,warm; uniform float night,relief,rags,frm,circ,gy,shk,soft,heal; uniform vec2 ldir,soff;
 float N2(vec2 w){ return vnoise(w*.0021+vec2(4.5,2.6))+.45*vnoise(w*.0052+vec2(8.2,10.4)); }
@@ -432,7 +432,7 @@ def _border(S):
         al=np.clip(O[...,3:],0,1); rgb=np.clip(O[...,:3]/np.maximum(al,1e-3),0,1); os.makedirs(D,exist_ok=True); Image.fromarray((np.concatenate([rgb,al],-1)*255+.5).astype(np.uint8)).save(q,compress_level=3); S.cam=cam; S.sun=sun
     return S.tex(f)
 def page_after(S,t,fig=None,glow=.25,rags=1.,frame=1.,circle=1.,pool=(-330.,20.,1250.,880.),dark=(.50,.37,.255),warm=(1.06,1.0,.90),night=1.,relief=.9,shk=1.,gy=SEAT_Y,soft=17.,soff=(13.,9.),ldir=(-.62,-.78),table=True,heal=0.,skin=True,**k):
-    """The page after everything (s17, s18): the page of film 2:28 without its picture, with the tear in it. Set the camera first: S.camera(0,80,0,.4655) is the picture of 2:28.
+    """The page after everything (s17, s18): the page of s09 at 26.1 s without its picture, with the tear in it. Set the camera first: S.camera(0,80,0,.4655) is the same picture.
     fig     a kept group with the figures: they throw their shadow on the skin (it is not painted: S.layer(fig) afterwards)
     rags    1 = most of the border torn off, 0 = whole. frame, circle: how broken the frame, how visible the great circle. heal 0..1: the crumbs of paint fade
     pool, dark, warm, night: the lamp as in scenes/s17/world.py (middle x, y, width, height; colour in the dark, in the light; night 0 = plain day)

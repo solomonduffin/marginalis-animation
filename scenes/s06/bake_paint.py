@@ -7,7 +7,7 @@ brush.png, brush2.png  her brush, with hairs
 pat1..3.png  the patch over the poppy, stroke by stroke, orange"""
 import sys; sys.path[:0]=['scenes/s06','.']
 import numpy as np,cv2; from PIL import Image; cv2.setNumThreads(4)
-O='assets/cut/s06/'; K='assets/cut/cast/'; SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+O='assets/cut/s06/'; K='assets/cut/cast/'; SP='out/frames/s06_'
 rgba=lambda f:np.asarray(Image.open(f).convert('RGBA')).astype(np.float32).copy()
 sv=lambda a,n:Image.fromarray(np.clip(a,0,255).round().astype(np.uint8)).save(O+n+'.png')
 def noise(shape,s,seed): n=cv2.GaussianBlur(np.random.RandomState(seed).randn(*shape).astype(np.float32),(0,0),s); return n/max(1e-6,n.std())

@@ -2,7 +2,7 @@
 
 **Everything you hear is temporary.** Solomon: "Don't worry about it now. I want to nail the visuals. For anything you end up changing, just put in some basic temporary sounds. I'll do a sound pass once we've finalized the film."
 
-**Nobody has ever listened to any of it.** It was made by agents who cannot hear, from the times of the finished pictures, and checked by measurement. That shows when a sound comes and how loud it is. It does not show that it is the right sound, or that it is beautiful.
+**No agent can hear it, and Solomon has not said anything about it.** It was made from the times of the finished pictures, and checked by measurement. That shows when a sound comes and how loud it is. It does not show that it is the right sound, or that it is beautiful.
 
 There is one table of sounds per scene, `audio/cues/sNN.json` (**the tables are the truth**, not this page). They use 56 recordings from `audio/raw/` (only on the laptop) and recipes in `audio/synth.py`. `audio/mix.py` mixes them to `out/audio/mix.wav`; `edit/film.py build` puts that under the picture.
 
@@ -57,6 +57,8 @@ Three things to notice everywhere:
 - A recording is refused unless `research/sources/sound.jsonl` lists it with `"use": "film"`. `tools/fetch_audio.py` downloads and lists, and refuses licences that do not fit the film (CC BY-NC-SA 4.0).
 
 ## 3. For whoever makes the real sound
+Solomon: "I'll do a sound pass once we've finalized the film." In the first prompt they also offered to connect ElevenLabs or another tool, or to find sounds, after the animation is finished. Ask then; until then change only what a new picture needs.
+
 ### The ideas
 1. **Home is G, with D above it.** Outside is B flat: the light of the tear slides from G to B flat (3:59.6), and s10, s25 and s11 stay there. The four guests of s12 bring G back. The end is in D, the key of the Fool's tune.
 2. **The Fool's tune is never finished until the end.** It is "Santa Maria, Strela do Dia" (13th century). Cut before its last note, a D: by his fall (1:01.9), the book (1:08.2), the Marotte's falling smile (3:01.3), two paws on the edge of the hole (8:00.1). Finished at 8:55.8, and by the band at 9:00.7.

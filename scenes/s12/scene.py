@@ -1,5 +1,5 @@
 """s12 THE TEN THOUSAND FORMS, version 5 (24 Dec, second repairs after a stranger watched it). 31 s. The strangers of the whole world come out of the tear, one at a time, and look at him; he pushes them away and draws his circle; they turn to blank paper; and then something comes that he cannot send away.
-IN: last picture of s11 (red sun). OUT: lapis field #101F5C full of small gold stars (first frame of s13). Version 1: scenes/s12/v1/, version 2: out/versions/s12_c1r1/"""
+IN: last picture of s11 (red sun). OUT: lapis field #101F5C full of small gold stars (first frame of s13). Version 1: git show version-2:scenes/s12/v1/scene.py"""
 import os,sys,math
 H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_); sys.path.insert(0,os.path.join(H_,'..','t_world'))
 from kit import *

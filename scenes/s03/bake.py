@@ -236,4 +236,4 @@ if __name__=='__main__':
     for n in names: JOBS[n]()
     c=430; r=(len(names)+5)//6; S=Image.new('RGB',(6*c,r*c),(120,132,136))
     for i,n in enumerate(names): im=Image.open(OUT+(n if os.path.exists(OUT+n+'.png') else n+'_body')+'.png'); im.thumbnail((c-10,c-10),Image.LANCZOS); S.paste(im,((i%6)*c+5,(i//6)*c+5),im)
-    S.save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/bake.jpg',quality=90)
+    S.save('out/frames/bake.jpg',quality=90)

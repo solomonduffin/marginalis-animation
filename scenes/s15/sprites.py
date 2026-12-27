@@ -34,7 +34,7 @@ if __name__=='__main__':
             u=k/8.; hop=abs(math.sin(math.pi*u*2)); S=paint(p,p.solve(W/2,H-14-hop*60,H*.62,add({'root':8*math.sin(2*math.pi*u)},{'head':6*math.sin(4*math.pi*u)}),flip=True,jitter=.6,t=u),W,H,face='worry'); save(S,f'{OUT}w_marotte_{k}.png')
             if k==0: sheet.append(np.concatenate([S[...,:3]]*4,1))
     except Exception as e: print('marotte',e)
-    a=np.concatenate(sheet)[::1]; Image.fromarray((np.clip(a,0,1)*255).astype('u1')).resize((a.shape[1]//2,a.shape[0]//2)).save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/walkers.jpg')
+    a=np.concatenate(sheet)[::1]; Image.fromarray((np.clip(a,0,1)*255).astype('u1')).resize((a.shape[1]//2,a.shape[0]//2)).save('out/frames/s15_walkers.jpg')
     # pop-up pieces: trimmed, with the same edge
     def piece(src,dst,box=None,H=900,rim=3,poly=None):
         im=Image.open(src).convert('RGBA'); im=im.crop(box) if box else im
@@ -43,5 +43,5 @@ if __name__=='__main__':
         im=im.crop(im.getbbox()); k=min(1.5,H/im.size[1]); im=im.resize((int(im.size[0]*k),int(im.size[1]*k)),Image.LANCZOS); a=np.asarray(im).astype('f4')/255; a=np.pad(a,((8,0),(8,8),(0,0))); a[...,:3]*=a[...,3:]; save(a,OUT+dst,rim)
     C='assets/cut/s02/'
     for f in('tree_round','tree_flora','moathouse','barn_may','sheep1','sheep2','cow1'): piece(C+f+'.png','p_'+f+'.png')
-    Image.open('assets/plates/s02/castle.png').convert('RGBA').save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/castle.png')
+    Image.open('assets/plates/s02/castle.png').convert('RGBA').save('out/frames/s15_castle.png')
     piece('assets/plates/s02/castle.png','p_castle.png',box=(95,130,948,785),H=1300,poly=[(0,655),(0,470),(8,320),(100,320),(112,510),(180,495),(170,230),(205,125),(310,140),(335,258),(372,258),(368,110),(425,5),(505,130),(512,355),(675,415),(700,290),(775,225),(853,300),(853,655)])

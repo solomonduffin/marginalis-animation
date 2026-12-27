@@ -1,4 +1,4 @@
-"""The giant hand of the near shots as a model (a building one could walk on), and the long nail of the wide shots. The shots themselves are in palm.py. (The version with the finger, the nail and the ring: out/versions/critique1_before/scenes/s14/close.py)"""
+"""The giant hand of the near shots as a model (a building one could walk on), and the long nail of the wide shots. The shots themselves are in palm.py."""
 from kit import *
 from kit.motion import dangle
 from kit.puppet import mat

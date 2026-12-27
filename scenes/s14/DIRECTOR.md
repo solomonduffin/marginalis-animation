@@ -14,7 +14,7 @@
 
 **Not to be lost**
 - Solomon was lost in the first version ("no clue what he's doing here") and had not seen that he refuses a hand. One thing at a time, held.
-- Solomon loves the weirdness of these late worlds, the characters, the colours, the backgrounds. Keep the giants, the burning orange, the teal shadow, the inked paper look.
+- Solomon loves the weirdness toward the end and likes the characters, colours and backgrounds of the whole film; about this scene they only said that they did not understand it. The director wants to keep the giants, the burning orange, the teal shadow, the inked paper look.
 - Same staging as s13 and s16: he left, the hand from the right.
 - The first picture belongs to s13, the last to s15.
 

@@ -45,4 +45,4 @@ if __name__=='__main__':
     fox(); lamp(); S=Image.new('RGB',(1600,1000),(70,96,92))
     b=Image.open(OUT+'p_fox_body.png')
     for i,n in enumerate(('p_fox_open','p_fox_wide','p_fox_shut')): h=Image.open(OUT+n+'.png'); f=Image.new('RGBA',b.size); f.alpha_composite(b); h=h.transpose(Image.FLIP_LEFT_RIGHT); f=Image.new('RGBA',(1760,930)); f.alpha_composite(b); f.alpha_composite(h,(1440-60,40)); f.thumbnail((790,480)); S.paste(f,((i%2)*800,(i//2)*490),f)
-    q=Image.open(OUT+'p_lamp.png'); q=q.resize((q.width*3//4,q.height*3//4)); S.paste(q,(820,600),q); S.save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s03n/fox_bake.png')
+    q=Image.open(OUT+'p_lamp.png'); q=q.resize((q.width*3//4,q.height*3//4)); S.paste(q,(820,600),q); S.save('out/frames/s03n_fox_bake.png')

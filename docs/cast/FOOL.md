@@ -15,7 +15,7 @@ Look at them: `python render.py t01 --at 0.5,1.5,2.5`.
 ## Optional groups (`show=`)
 - `marotte`: held in his right-hand fist, with its own face (`mface=`), red silk coil and loose thread.
 - `compass`: the Compass in the same fist. Turn it with pose `h_compass` (70 hangs it point down when the arm is raised).
-- `robe`: the emperor's red ermine robe. Hides the legs, so he glides or shuffles: move x, rock `rot` by 1-2 degrees.
+- `robe`: the emperor's red ermine robe. Only for small figures: the king's real gown has red sleeves (docs/DIRECTION.md). Hides the legs, so he glides or shuffles: move x, rock `rot` by 1-2 degrees.
 - `crown`: sits on top of the fool's cap. The cap must always show.
 
 ## Joints (pose keys, degrees; positive turns clockwise on screen)
@@ -38,12 +38,12 @@ Resolution holds to about 1500 px figure height; for closer shots frame the head
 - Shoulders: the left sleeve has a rounded head, and both shoulders are held by a brass pin (the joint of the Compass). The right fist comes out of a dark slit in the hanging sleeve.
 - With `show=('robe',...)` his left arm comes from BEHIND the robe, like the right one. If a gesture must be in front of the cloth: `draw(..., sleeves='front')`.
 - The crown stays on his cap from s05 until he throws it away in s17: `show=('compass','crown')`.
-- **THE OPEN HAND.** `show=(...,'openL')` gives his left arm a blue forearm with a gold cuff and an open hand (joint `foreLo`); `show=(...,'openR')` the same in ochre for the right arm (joint `foreRo`; use it only when he holds nothing). They replace foreL/foreR and hang from the same elbows; hanging down = 0 degrees. Both exist in colour (motley) and as a drawing (outline). Reaching to screen left: armL 60, foreLo 38; to screen right: armR -60, foreRo -35. Picture: `history/fool/2158_t_pose_open_1.20.jpg`. Use it for every reaching, giving, refusing or helping gesture: the open hand is the theme of the film.
+- **THE OPEN HAND.** `show=(...,'openL')` gives his left arm a blue forearm with a gold cuff and an open hand (joint `foreLo`); `show=(...,'openR')` the same in ochre for the right arm (joint `foreRo`; use it only when he holds nothing). They replace foreL/foreR and hang from the same elbows; hanging down = 0 degrees. Both exist in colour (motley) and as a drawing (outline). Reaching to screen left: armL 60, foreLo 38; to screen right: armR -60, foreRo -35. Picture: `history/fool/2158_t_pose_open_1.20.jpg`. **Only for small figures.** Larger than about a quarter of the frame it reads as a mitten. There use a painted hand with five fingers: `assets/cut/s04/rh_open.png` (as in `scenes/s14/him.py`), `assets/cut/s03/p_palm8.png` (as in `scenes/s15/hands15.py`) or `assets/cut/s13/fool13/hand_open.png`. The open hand is the theme of the film.
 
 ## Real forearms (in use everywhere, from `rig.json`)
 - Both forearms are fitted sleeves with a gold cuff, and the hand sits at the END of the arm. The left arm has a closed hand (part `handL`; `show='openL'` replaces it by the open hand, as before). The small tassel hangs from the elbow.
 - Find the fist, for every contact (point of the Compass, stick on the ground), with `P.point(M,'foreR',*P.parts['handR']['at'])`, never with fixed numbers (172,184).
-- Pictures: foreR_v3, foreL_v3, handR_v3, handL_v3, armR_v3.png in motley/ and outline/. A scene with its own copy of his arms must use the same drawing, so that he is ONE drawing in the whole film. `rig_v2.json` is the old rig; do not use it.
+- Pictures: foreR_v3, foreL_v3, handR_v3, handL_v3 in motley/ and outline/; armR_v3.png in motley/ only (the outline Fool uses armR.png). A scene with its own copy of his arms must use the same drawing, so that he is ONE drawing in the whole film. `rig_v2.json` is the old rig; do not use it.
 
 ## Closed hands with fingers
 `from kit.hands import fists; S.fool=fists(S,Puppet(S,...))` gives him closed hands with four fingers and a thumb round the shaft (made by `scenes/t_arm/build_fist.py`, drawn with the pen and brush of the emperor of scene 7, grain from the same scan, Getty Ms. Ludwig XV 9, CC0). Opt-in for each scene, because the picture is four times finer than the old one: the middle of the fist is `P.parts['handR']['pivot']`.

@@ -7,7 +7,7 @@ Look at them: `docs/cast/drolleries.jpg` (labelled sheet), `python render.py t_d
 
 **Which way they face.** Everything from Walters W.102 and the three rabbits faces screen RIGHT. The snails, hellmouth, knight, neck, hood and snailman face screen LEFT. `flip=True` turns them round.
 **Joints.** Degrees, clockwise positive. Legs are one stiff piece each (legL = the near leg, legR = the far one): keep them within +-18. Use `dm.beast_walk`, not the kit's `walk` (too wide for them). All poses accept (deg,dx,dy,sx,sy).
-**Faces** (part `eye`, so the original mouth stays): `calm` (the untouched original), `us` (looks straight at us), `shock`, `blink`, `asleep`, `happy`, `angry`, `smug`, `sad`. Faces snap, never blend. The best joke is `calm`, one blink, `us`, hold.
+**Faces** (part `eye`, so the original mouth stays): `calm` (the untouched original), `us` (looks straight at us), `shock`, `blink`, `asleep`, `happy`, `angry`, `smug`, `sad`. Not everyone has all of them: snail and snail_knight have no `angry` or `smug` but have `patient`; the hellmouth has no `asleep`. Faces snap, never blend. The best joke is `calm`, one blink, `us`, hold.
 **Rim.** These cuts have their paper edge painted in, so the kit's `rim` light is switched off inside the rigs (it drew pale arcs over the joints). Passing rim= does nothing; use parts_fx if you want it on one part.
 **Height** in the draw call is the figure's own height without ears or horns that stick out. "Max" is the height at which the scan is still sharp.
 
@@ -64,9 +64,9 @@ Look at them: `docs/cast/drolleries.jpg` (labelled sheet), `python render.py t_d
     S.snailman.draw(x, ground, 300, t=t, pose=dict(armL=10*s, armR=-10*s, head=3*s), shadow=.38, seed=10)   # s = math.sin(p*7)
 
 ## The shell that fills the frame (end of s10, start and end of s25, start of s11)
-`assets/cut/cast/snail_shell.png` is the same shell redrawn at twice the size (3123 x 2693 px, no snail), so the spiral stays pen-sharp when it fills the screen.
+In the film the shell is `assets/cut/s10/shell_big.png` (3123 x 2693 px, made by `scenes/s10/bake_shell.py`), pen-sharp when it fills the screen. Set `dm.SHELL='assets/cut/s10/shell_big.png'` before `shell_fill`, as s10, s25 and s11 do. `assets/cut/cast/snail_shell.png` is an older drawing and only the default.
 
     dm.shell_fill(S, w=3600, rot=0)          # big shell, centre of the spiral exactly at (0,0); 3600 covers the whole frame
     dx,dy = dm.spiral_offset(height)         # where the spiral's centre is, measured from the snail's feet (snail facing left)
 
-To push in on the live snail until it becomes the big shell: draw the snail at (-dx,-dy) with the growing height, and cut to `shell_fill` with w = height*2.03 on a step. The painted strokes are the same shapes but not the same seed grain, so cut on a pose change, do not dissolve.
+To push in on the live snail until it becomes the big shell: draw the snail at (-dx,-dy) with the growing height, and cut to `shell_fill` with w = height*1.022 on a step. The painted strokes are the same shapes but not the same seed grain, so cut on a pose change, do not dissolve.

@@ -14,6 +14,7 @@ Later that evening:
 > One more thing. I'd like you to build a history folder and save significant images and videos as you go, as a historical record so I can see the improvement history over time.
 
 ## 24 December 2026, 11:41: the first critique (of version 1, 6:16, 19 scenes; its times are times in THAT film)
+(docs/STATE.md, named in it, is docs/HANDOFF.md now.)
 > Read docs/STATE.md and docs/DIRECTION.md first. The film is finished; this is my first critique. My notes outrank all earlier critics. Turn them into a changelist by scene and show it to me before you change anything.
 >
 > - First of all, I want you to run a critique on character clarity on the manuscript characters, but especially the Fool. I felt like his motivations and expressions were unclear. It sort of changes too quickly and adhd to get a read on him. The frequency of expression change mainly is intense. The movements are jerky and hard to follow. I like the general motion, low frame rate, all of that, but it just moves too fast to follow. Think about simplification in some ways on the motion.
@@ -56,7 +57,7 @@ Later that evening:
 > If you have any questions, ask now. Make any other decisions on your own as you work. I won't answer anything else until you're done.
 
 ## 24 December 2026, 12:17: the answer to the changelist
-The changelist asked two questions. (1) Is a longer film all right, about 7:20 to 8:00? Suggested: yes, because the clarity comes from longer holds. (2) At the end, do the small creatures stay in the margins, or does everything go back? Suggested: the small ones stay, because it explains why old books have monsters in their margins.
+The changelist they answered: `history/CHANGELIST_version_2.md`. The changelist asked two questions. (1) Is a longer film all right, about 7:20 to 8:00? Suggested: yes, because the clarity comes from longer holds. (2) At the end, do the small creatures stay in the margins, or does everything go back? Suggested: the small ones stay, because it explains why old books have monsters in their margins.
 > This sounds great. For the questions, your suggestions are good. My initial timing limit was for just limiting the initial draft, not something I need to stick to. Go ahead and start
 
 ## 26 December 2026: before the third pass

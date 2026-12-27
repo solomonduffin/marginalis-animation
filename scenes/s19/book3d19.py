@@ -412,7 +412,7 @@ elif o.which=='s19pull':
         if k<KJ: fn=QP.cam; shoot(fn(k/24),d,k+1,k/24)
         else: fn=fn0; v=QP.v1(k/24); shoot(fn(v),d,k+1,v)
 elif o.which=='s19jobs':
-    for l in open('logs/s19_jobs.txt'):
+    for l in open('scenes/s19/jobs.txt'):
         if not l.strip(): continue
         w_=l.split(); bx=tuple(float(v) for v in w_[3].split(',')) if len(w_)>3 else None
         for f in range(int(w_[0]),int(w_[1]),int(w_[2])):

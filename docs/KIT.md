@@ -15,7 +15,7 @@ Units are 1080p pixels, origin at screen centre, x right, **y down**. `z` is dep
 `S.camera(x, y, z, zoom, rot)` once at the top of draw. Panning x by 400 moves z=0 things by 400 and far things less. Raising z flies forward through the layers: this is the multiplane look, use it. Things with z below about camera z - 1500 are behind you. Cover the frame edges: layers must be wide enough for the whole move.
 
 ## Paint calls
-- `S.sprite(img, x, y, h=300, rot=0, anchor=(.5,1), flip=False, z=0, **fx)`: give one of `h`, `w`, `scale`. anchor (.5,1) = stands on its bottom centre.
+- `S.sprite(img, x, y, h=300, rot=0, anchor=(.5,.5), flip=False, z=0, **fx)`: give one of `h`, `w`, `scale`. The default anchor is the middle; (.5,1) = stands on its bottom centre.
 - fx: `opacity tint=(r,g,b) add=(r,g,b) sat bright contrast`, `edge=.85` (ages a pale cut edge to old brown paper; puppets get it by themselves, single cut-out sprites need it; not for hazy scenery or tiny flowers), `shadow=.35 shadow_off=(5,9) shadow_blur=10` (paper shadow on whatever is behind), `rim=.4` (lit paper edge), `gild=0..1` (turns it into gold leaf), `glint=0..1` (only the already-golden parts catch light; great on borders and halos), `emit=1.5` (glow), `flat=0..1 flatcol` (tint towards one colour, for distance haze or silhouettes), `dissolve=0..1 dissolve_col` (burns away), `wave=(amp,wavelength,phase,0|1) wave_pin='top'|'bottom'` (flags, water, smoke), `crop=(u0,v0,u1,v1)`, `blend='over'|'add'|'screen'|'mul'`, `mask=texture`, `screen=True` (ignore the camera).
 - `S.mesh(img, pts, shade)`: warp over a grid (page turns, folding land).
 - `S.points(xy, size, color, rot, img)`: thousands of leaves, sparks, stars. Colours above 1 glow.
@@ -35,6 +35,8 @@ Units are 1080p pixels, origin at screen centre, x right, **y down**. `z` is dep
 `P = Puppet(S, 'assets/cut/.../name_rig')`, then `P.draw(x, y, height, t=t, pose={...}, face='shock', swap={'head':'sad'}, flip=False, z=0, rot=0, squash=1, seed=3, **fx)`. (x,y) is where the feet stand. Pose values are degrees, clockwise positive, or (deg,dx,dy) or (deg,dx,dy,sx,sy). `root` moves the whole body. `M = P.solve(...)`, `P.point(M,'foreR',px,py)` finds where a hand is, to attach a prop. Give every puppet its own seed. The kit adds a little hand-moved jitter each pose.
 
 ## Making cut-outs
+`tools/cut.py` needs the cut server. Start it once in the background with `.venv/Scripts/python.exe tools/cutserver.py` (127.0.0.1:8765) and stop it at the end: it holds memory on the graphics card.
+
 `tools/cut.py` (cuts by box, points or polygon; also patches holes) and `tools/rig.py` (splits into limbs). Read their docstrings. Look at every cut on the check sheet. Source scans and their pixel boxes are listed in `research/*.md`. A bad cut is recut, never hidden.
 - Figures: thin cream paper rim (default). Scenery: `border: 0` or 1-2 px.
 - Never enlarge a scan past about 1.6 times its own pixels on screen. If it looks soft, find a bigger source or show it smaller.
@@ -45,11 +47,11 @@ Units are 1080p pixels, origin at screen centre, x right, **y down**. `z` is dep
 Look at your frames with the Read tool constantly. You are the only one who will notice an ugly edge.
 
 ## The Fool
-Read `docs/cast/FOOL.md`. Rebuild with `tools/fool/build.py`, `faces.py`, `props.py` (cut server running). Optional groups: `show=('marotte','robe','crown','compass')`; the Marotte's face is `mface=`. Tassels: `add(pose, dangle(t))`.
+Read `docs/cast/FOOL.md`. **The Fool in use is finished: do not run `tools/fool/build.py`, `faces.py` or `props.py` over it.** They write `assets/cut/fool/` (not in git) from nothing and lose the shoulder pins (`pins.py`), the open hands (`openhand.py`) and the forearms and fists (`scenes/t_arm/build.py --use`). To try something, set the environment variable FOOL_OUT to another folder. Optional groups: `show=('marotte','robe','crown','compass')`; the Marotte's face is `mface=`. Tassels: `add(pose, dangle(t))`.
 Engine internals start with `_`, so `S.anything` is free for your scene to use.
 
 ## The light behind the page
 `from kit.riftlight import rift; rift(S,x,y,r,white=0,pw=1,side=-1,N=30,sp=.55,ink=.85)`: drawn, engraved tongues in rings that open endlessly towards us; x, y, r in world units. This is only the light INSIDE the hole. **The hole itself is always `kit/tear.py`** (manual: docs/TEAR.md): one outline in every scene from s09 on, so that it is recognised like a face. Do not lay glows over it.
 
 ## Other parts of the kit
-`kit/page.py`: the vellum page with borders that grow (docs/cast/page.md). `kit/hands.py`: `fists`, closed hands with fingers for the Fool (docs/cast/FOOL.md). `kit/outsider.py`: a small glowing thing from outside the page; it moves smoothly and casts light (s04, s18).
+`kit/page.py`: the vellum page with borders that grow (docs/cast/page.md). `kit/hands.py`: `fists`, closed hands with fingers for the Fool (docs/cast/FOOL.md). `kit/outsider.py`: a small glowing thing from outside the page; it moves smoothly and casts light (s18, s19).

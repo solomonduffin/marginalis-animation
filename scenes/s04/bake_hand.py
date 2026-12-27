@@ -45,4 +45,4 @@ wr(P+'hand_c.png',cc,A); wr(P+'hand_a.png',ga,A)
 F=blur(((ID==2)|(ID==3)|(ID==4)|(ID==5)).astype(np.float32),1.6)*A
 wr(P+'handf_c.png',cc,F); wr(P+'handf_a.png',ga,F)
 S=np.zeros((h,2*w+20,3),np.float32)+.25; S[:,:w]=S[:,:w]*(1-A[...,None])+cc*A[...,None]; S[:,w+20:]=S[:,w+20:]*(1-A[...,None])+(ga[...,None]*np.array([1.,.70,.30]))*A[...,None]
-cv2.imwrite('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/hand.jpg',(np.clip(S,0,1)[...,::-1]*255).astype(np.uint8)); cv2.imwrite('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/hand_crop.jpg',(np.clip(S,0,1)[600:1500,200:1100,::-1]*255).astype(np.uint8))
+cv2.imwrite('out/frames/hand.jpg',(np.clip(S,0,1)[...,::-1]*255).astype(np.uint8)); cv2.imwrite('out/frames/hand_crop.jpg',(np.clip(S,0,1)[600:1500,200:1100,::-1]*255).astype(np.uint8))

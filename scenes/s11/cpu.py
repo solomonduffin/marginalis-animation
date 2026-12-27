@@ -3,7 +3,7 @@ import sys,os,time; sys.path.insert(0,'.'); sys.path.insert(0,'scenes/s11')
 import numpy as np,cv2,contextlib,math; cv2.setNumThreads(4)
 from PIL import Image,ImageDraw
 from kit.engine import Stage
-SP=os.environ.get('S11SP','C:/Users/Solomon/AppData/Local/Temp/claude/s/680452973034/scratchpad/'); K=float(os.environ.get('K','.5')); W,H=int(1920*K),int(1080*K)
+SP=os.environ.get('S11SP','out/frames/'); K=float(os.environ.get('K','.5')); W,H=int(1920*K),int(1080*K)
 class T:
     def __init__(s,a): s.a=a; s.size=(a.shape[1],a.shape[0]); s.m={}
     def build_mipmaps(s): pass

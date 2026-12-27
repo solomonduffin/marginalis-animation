@@ -1,4 +1,4 @@
-"""His left arm and hand for the last flower, drawn new (24 Dec, 06:00; replaces bake_arm.py): the pen and brush of scenes/t_arm/build_fist.py, cloth from his own tunic at the size the tunic is shown.
+"""His left arm and hand for the last flower, drawn new (24 Dec, 06:00): the pen and brush of scenes/t_arm/build_fist.py, cloth from his own tunic at the size the tunic is shown.
 hb0..4.png  behind the stem: wrist, palm and every finger that is already open.   hf0..3.png  in front of the stem: the closed fingers and the thumb.
 0 all closed, 1 little finger open, 2 ring finger, 3 middle finger, 4 index and thumb: empty. Frame 860 x 860, two pixels for one on the screen; the stem runs through (340,360), upright; the wrist turns at (628,662).
 sl_fore.png  forearm, elbow at (165,150), wrist 370 further down (at 1.5 px).  sl_up.png  upper arm, shoulder at (165,150), elbow 400 further down."""

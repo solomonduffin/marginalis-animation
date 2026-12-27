@@ -1,4 +1,4 @@
-"""s17, the hug (21.375 to 26.1 s): both arms drawn new, each as ONE arm, in the pen and cloth of the rest of him. Coordinates = the pixels of torso.png (look_peak.py shows them).
+"""s17, the hug (21.375 to 26.1 s): both arms drawn new, each as ONE arm, in the pen and cloth of the rest of him. Coordinates = the pixels of torso.png.
   hugR  the near arm: shoulder, bent elbow, fore-arm, gold band, back of the hand, four separate fingers over the neck of the stick that go round its far edge
   hugT  its thumb, a part of its own: it strokes the little one's hood
   hugL  the far arm: shoulder, bent elbow, fore-arm, gold band (behind the stick)

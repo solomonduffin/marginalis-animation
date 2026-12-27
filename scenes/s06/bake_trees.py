@@ -30,4 +30,4 @@ for k,(cx,cy,rx,ry,tb) in T.items():
     out=np.dstack([c,a*255]).clip(0,255).astype(np.uint8)[Y0:Y1,X0:X1]; Image.fromarray(out).save(O+f'ph_{k}.png'); print(k,out.shape)
 S=Image.new('RGB',(1900,640),(98,128,96)); x=10
 for k in 'abcdefgh': i=Image.open(O+f'ph_{k}.png'); S.paste(i,(x,630-i.height),i); x+=i.width+10
-S.save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/trees.png')
+S.save('out/frames/s06_trees.png')

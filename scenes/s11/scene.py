@@ -1,6 +1,6 @@
 """s11 THE TOWN BESIEGED, version 4 (24 December, critique 1, round 2). The tear over the town; the rabbit that jumps out of it and blows his horn; the painter; and HE, who stops the hole with the sun, and so makes the night.
 Clocks: t the second of the scene as one sees it (all times in NOTES.md); N=t-LATE, the clock on which everything after the opening was timed (S.N, all the constants below); R the second of version 1, used only in the last picture (birds).
-Version 1: scenes/s11/v1/scene.py; version 2: out/versions/s11_c1r1/; version 3: out/versions/s11_c1r2/; version 4, 20 s, without the black hole at the beginning: out/versions/s11_finish/ (there also scene_with_boot_r2.py: this version with the snail and the boot)."""
+Version 1: git show version-2:scenes/s11/v1/scene.py"""
 import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); R_=os.path.dirname(os.path.dirname(H_)); sys.path[:0]=[H_,os.path.join(R_,'scenes','t_drolleries'),R_]
 from kit import *
 from kit.hands import fists

@@ -11,6 +11,6 @@ Everything he broke gets well, by many hands, with his own thread. Then he choos
 5. The child's hand and the step over the gold frame: the open hand, turned round.
 6. The whole living page.
 
-**Must not be lost:** three answers to Solomon: "The original hole and the ending hole that he sews up look different"; "we don't see anything being healed"; "did all of the crazy creatures get sucked back in before he sewed up the hole?" And the hand offering "needs to make sense": here it is paid back. Solomon agreed that the small ones stay in the margins. They like the weird characters and the mathematical figures; keep them on the last page.
+**Must not be lost:** three answers to Solomon: "The original hole and the ending hole that he sews up look different"; "we don't see anything being healed necessarily" ("That doesn't need to happen specifically, but something should"); "did all of the crazy creatures get sucked back in before he sewed up the hole?" And the hand offering "needs to make sense": here it is paid back. Solomon agreed that the small ones stay in the margins. They like the weird characters and the mathematical figures; keep them on the last page.
 
 longest length 58 s (limit of round 1; the next brief may change it)

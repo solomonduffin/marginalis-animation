@@ -7,7 +7,7 @@ export const meta = {
 const V = args.film
 const TAG = args.tag || 'a'
 const GAP = args.gap || ''
-const how = `Project folder: C:/Users/Solomon/Documents/Projects/marginalis-animation (Git Bash; python is .venv/Scripts/python.exe). The film: ${V} (24 fps, no sound to judge; the film has no words on purpose). ${GAP}
+const how = `You start in the project folder (it holds render.py; Git Bash; python is .venv/Scripts/python.exe). The film: ${V} (24 fps, no sound to judge; the film has no words on purpose). ${GAP}
 How to watch: make sheets of frames and look at them with the Read tool, in order from the start to the end:
   .venv/Scripts/python.exe tools/frames.py ${V} --t0 0 --t1 30 --every 0.5 --cols 8 --w 236 -o out/frames/view_${TAG}_NAME_01.jpg
 Take about 30 seconds of film a sheet (60 frames), so about 20 sheets for the whole film. Where a face or an action decides what you understand, look closer: --every 0.125 over one or two seconds with --cols 4 --w 480, or single frames at --w 960. The motion is on purpose 8 poses a second. Use a file name of your own instead of NAME. Do not start any render, do not change any file of the project, do not use the GPU.

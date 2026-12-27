@@ -101,12 +101,12 @@ def fn(t):
 sub("d=os.path.abspath(os.path.join(o.out,f'{f:05d}'))\n        if fresh","d=os.path.abspath(os.path.join(o.out,f'{1000+f:05d}'))\n        if fresh")
 sub("shoot(fn(t),os.path.abspath(os.path.join(o.out,f'{o.which}_{t:.2f}')),1)","shoot(fn(t),os.path.abspath(os.path.join(o.out,f'{1000+round(t*24):05d}')),1)")
 open('scenes/s19/book3d19.py','w',encoding='utf-8').write(s); print('ok',len(s))
-# ---- a list of jobs in one turn: logs/s19_jobs.txt, one a line: first last step [x0,x1,y0,y1] (film frames; the box in parts of the picture, y from the top). OLD_LEAVES=1: the leaves of the older frames
+# ---- a list of jobs in one turn: scenes/s19/jobs.txt, one a line: first last step [x0,x1,y0,y1] (film frames; the box in parts of the picture, y from the top). OLD_LEAVES=1: the leaves of the older frames
 s=open('scenes/s19/book3d19.py',encoding='utf-8').read()
 s=s.replace("adaptive=.04","adaptive=.05")
 s=s.replace("t0=time.time()\nif o.patch:","""t0=time.time()
 if o.which=='s19jobs':
-    for l in open('logs/s19_jobs.txt'):
+    for l in open('scenes/s19/jobs.txt'):
         if not l.strip(): continue
         w_=l.split(); bx=tuple(float(v) for v in w_[3].split(',')) if len(w_)>3 else None
         for f in range(int(w_[0]),int(w_[1]),int(w_[2])):

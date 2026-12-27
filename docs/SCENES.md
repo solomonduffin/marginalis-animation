@@ -144,6 +144,8 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 
 **The Compass or the hand.** The light is the Compass, seen from far away; nobody can know that yet. His open hand goes out to it for the first time. The Marotte warns him with a clear no, so what he does in s04 is his own choice. He has his own eyes, no crown.
 
+**Solomon.** Nothing about this scene itself.
+
 **Weak points we know of**
 - 1:21.6 to 1:22.6 the shut lids are pale almond shapes and can look like blank open eyes.
 - 1:18 to 1:20.3 in the wide view his face is small; only his careful posture says that he is afraid.
@@ -160,6 +162,8 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 **What happens.** 1:31.5 the spark becomes a glint in a ruined vault, where a giant stone hand holds the golden Compass; four painted figures on the wall open their eyes behind his back (1:34.9). The smallest, the acorn child, waves (1:36.3) and he waves back, delighted. Then the Compass lights up (1:38), he climbs the stone fingers towards it (1:39.4), and the child reaches out of the wall and holds his fingers (1:41.1), but he pulls himself free (1:43.8). His hand opens and the frightened Marotte lies on his palm (1:45); she falls (1:46), the palm is empty, then it closes round the gold (1:47.6). She lies on the floor and looks up (1:48.9) while the Compass lifts him and draws a gold ring round him (1:49.5 to 1:50.5). His eyes open as gold rings (1:51.8) and he grins (1:52.9). The ring jumps over the child (1:54.4), it turns grey and its hand is torn from its sister's (1:55.1); at the end both are in the ring, he mad, the child grey (1:56.3 to 1:57.5).
 
 **The Compass or the hand.** The first meeting with the Compass. The hand that wants the light is the hand that holds the Marotte, so he must let her go: his first wrong choice. The child's open hand, left empty at 1:43.8, comes before all the later offered hands. The ring closes for the first time (1:50.5). Gold eyes from 1:51.8: the Compass has him.
+
+**Solomon.** Nothing about this scene itself. About its subject: "Everything he does with the compass is very confusing except for at the very beginning with the bread and the house."
 
 **Weak points we know of**
 - 1:39.4 to 1:40.4 the climb is only three small poses, and his face cannot be read.
@@ -257,7 +261,7 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 
 **The Compass or the hand.** The Compass draws the great circle and pierces the page; from here on it is the thing that did the damage. The gold eyes end here (3:51) and never come back. The tear of the whole film opens here (4:01), along his own circle.
 
-**Solomon.** "I love the look of the purple portal." The opening "should be a huge shift from his power hungry state" to "AHHHH what did I do?????", "Like Mickey Mouse in the Sorcerer's Apprentice". And: it "should show a lot more pushing their way into the book's reality".
+**Solomon.** "The ritual scene at about 2:00. The mirror with his face turning black with a circle in it. I don't understand this." (In version 1 that time was the mirror, s08; whether they also meant the great circle here is not known.) "I love the look of the purple portal." The opening "should be a huge shift from his power hungry state" to "AHHHH what did I do?????", "Like Mickey Mouse in the Sorcerer's Apprentice". And: it "should show a lot more pushing their way into the book's reality".
 
 **Done about it.** A close view of his greed was added, the gold falls out of his eyes and the terror is held for three seconds. Shapes push up under the floor and behind the sky and he tries to press them down before the page bursts; then the later beings wait as dark shapes in the light.
 
@@ -321,6 +325,7 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 **Done about it.** The scene was made new around his try to shut the hole with the Compass and the sun; the order of the town, the shut windows and the gold eyes of version 1 are gone.
 
 **Weak points we know of**
+- 5:11: he has the Compass again, although he let it fall at 4:18 (s10); no picture shows him picking it up. One short look and a grab would also tell why he cannot leave it alone
 - 5:03 to 5:05: the two men on the round tower are cut by the upper edge of the picture
 - 5:00 to 5:05: the three women on the wall share one drawing
 - 5:05 to 5:09: the painter and the devil have nothing to do with him
@@ -336,7 +341,7 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 
 **The Compass or the hand.** The Compass is used in panic, not in pride: he points it at the guest, and its circle wipes everybody blank. He never tries it on the many-headed god. No gold eyes.
 
-**Solomon.** They love "the weirdness that it becomes toward the end with the mathematical structures, the Buddhist god, etc." (probably the many-headed god of this scene). "I like all of the weird characters." "Everything he does with the compass is very confusing."
+**Solomon.** They love "the weirdness that it becomes toward the end with the mathematical structures, the Buddhist god, etc." (probably the many-headed Form of this scene, cut from a Vishvarupa; it answers the first prompt's wish for Krishna's true form before Arjuna). "I like all of the weird characters." "Everything he does with the compass is very confusing."
 
 **Done about it.** The many-headed god stayed and got more time. There are fewer guests, they come one after the other out of the hole, and one sees his panic, the Compass at the guest and the circle that starts there.
 
@@ -375,7 +380,7 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 
 **The Compass or the hand.** Second of the three offered hands (angel 5:51, giant 6:17, Geometer 7:03), staged the same way: he left, the hand from the right. To take it he would have to let go of the Compass; the gold flash at 6:27 is the Compass winning. His own empty hand at 6:32 to 6:35 is the answer that comes too late. The tear hangs small in the sky at the beginning and the end.
 
-**Solomon.** "no clue what he's doing here ... it looks like the Fool and the gods are exchanging some favor, but the viewer is confused." "I had NO idea that he was refusing a hand given from the angel, the giant, and something else." They like "all of the weird characters, the colors, and the backgrounds".
+**Solomon.** "The scene with the giant 3D aztec Gods at 3:55, no clue what he's doing here. Not all the scenes need to "make sense" in this movie, but the problem is that it looks like the Fool and the gods are exchanging some favor, but the viewer is confused. In other scenes, the Fool is confused too so it works." [...] "I had NO idea that he was refusing a hand given from the angel, the giant, and something else." About the whole film they like "all of the weird characters, the colors, and the backgrounds".
 
 **Done about it.** The old gags with the giant are gone. The hand comes once, large, and waits seven seconds. His floor breaks, so that he needs it, and a close view shows him choosing the Compass; the giant's smile falls and the hand closes. This last change was never watched as part of the whole film.
 
@@ -400,6 +405,7 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 **Done about it.** The scene was rebuilt round one want, home: one arc, one hole, one fold over it, and then the land goes on without him. Zip, gold seam, pressing and the long crack are out. This last change was never watched as part of the whole film.
 
 **Weak points we know of**
+- 6:49.4 to 6:50.6: he takes the land, lifts it and lays it over the hole in 1.2 seconds, in half profile, with the Compass in front of his hand. One does not see that he pulls the ground over the hole like a blanket. This is the key action of the scene and needs the most time
 - 6:38 to 6:41: he is only a fifth of the frame, his sadness is only in the bent back
 - 6:49: he stands before the cut and kneels after it
 - 6:50: the lifted strip of land is so pale that it looks like an overlay
@@ -476,9 +482,11 @@ Version 2, 24 December 2026: 9:18 and two seconds of black. Written from the fin
 
 **Why it is there.** Goodnight: the smallest creature of the film shuts the last hole and puts out the light, and the world of the margin turns out to be real.
 
-**What happens.** From the whole mended page we go in to its foot, where a last violet pinhole glows at the end of the seam (9:02). The painted snail creeps to it, looks at it and lays its foot on it, and the light goes out softly (9:05). Then the snail crawls over the edge of the page (9:07) and is no longer paper: wet, golden, alive on a real wooden table. In one movement back we see the book in candlelight while leaves full of apes and beasts turn (9:08 to 9:12). The book closes with a thud and the snail ducks (9:13). It comes up again, lays its nose to the closed book with shut eyes (9:15), draws breath, blows out the candle (9:17), and all is dark (9:18).
+**What happens.** (9:18 to 9:20 is black while the last bell rings out: `tail` in edit/film.json, not part of the scene.) From the whole mended page we go in to its foot, where a last violet pinhole glows at the end of the seam (9:02). The painted snail creeps to it, looks at it and lays its foot on it, and the light goes out softly (9:05). Then the snail crawls over the edge of the page (9:07) and is no longer paper: wet, golden, alive on a real wooden table. In one movement back we see the book in candlelight while leaves full of apes and beasts turn (9:08 to 9:12). The book closes with a thud and the snail ducks (9:13). It comes up again, lays its nose to the closed book with shut eyes (9:15), draws breath, blows out the candle (9:17), and all is dark (9:18).
 
 **The Compass or the hand.** The last pinhole of the one tear is closed here. The Marotte sits at his side and the painted child has its hand on his sleeve.
+
+**Solomon.** Nothing about this scene itself.
 
 **Weak points we know of**
 - 9:08 to 9:11: the painted snail is a flat side view on a table seen from above, like a sticker

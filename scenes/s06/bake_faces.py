@@ -2,7 +2,7 @@
 import sys; sys.path[:0]=['scenes/s06','.']
 import cv2, numpy as np, skia, math; from PIL import Image, ImageDraw
 O='assets/cut/s06/'; K='assets/cut/cast/'
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'
+SP='out/frames/s06_'
 #            mouth centre, size of the smile, tilt, patch radii
 H=dict(ploughman_rig=(153,134,64,10,(26,13)),builder1_rig=(77,150,54,8,(24,17)),builder2_rig=(145,125,48,6,(17,10)),poet_rig=(148,262,104,17,(36,25)),painter_rig=(436,452,98,-7,(38,34)))
 def smile(c,w):

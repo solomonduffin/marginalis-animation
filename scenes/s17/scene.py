@@ -204,7 +204,7 @@ GLOW='uniform vec2 cam; uniform float zoom; uniform vec4 glow; vec4 image(vec2 p
 def pagecam(S,t): cx,cy,zm=camera(t); S.camera(cx-OX,cy-OY,0,zm)          # the same picture, counted in page units
 def owncam(S,t): cx,cy,zm=camera(t); S.camera(cx,cy,0,zm)
 def border(S,u):
-    """the rags of the border. u 0: the leaves are gone where the Marotte hops in (bake_border.py); 1: the common border of kit/tear.py, for the cut to s18; between: a mixture, in one texture that is written again"""
+    """the rags of the border. u 0: the leaves are gone where the Marotte hops in; 1: the common border of kit/tear.py, for the cut to s18; between: a mixture, in one texture that is written again"""
     n=round(u*12)
     if n in(0,12): return S.tex(BORD if n else BORD17)
     if not hasattr(S,'_b17'):

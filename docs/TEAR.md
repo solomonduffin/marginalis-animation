@@ -48,7 +48,7 @@ bulge(S, things, amount=.8, crack=.4)
 - Give it silhouettes with a strong outline: horns, spread fingers, claws, a wing. An arm must run out of the frame or end under something: a straight cut shows. `claw` of cloak_one, `worrier/head`, `oni/head_shock`, `simurgh/wingL` are good.
 
 ## small, crack
-- `small(S,x,y,r,t,...)`: the same tear far off in a sky (s25, s11 to s14), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
+- `small(S,x,y,r,t,...)`: the same tear far off in a sky (s25, s11 in the wide views, s12 to s14), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
 - `crack(S,points,t,open=1,run=1,width=26,...)`: the crack in the valley (s15). points = the way it runs; run 0..1 how far it has got; open 0..1 how wide; width = half its width, one number or one for each point (near wide, far thin).
 
 ## The page: scenes 9, 17, 18

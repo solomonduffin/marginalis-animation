@@ -30,4 +30,4 @@ h=cut((ax,660,762,1296),[(max(ax,x),min(1296,y)) for x,y in P]); w=h.width; gate
 b=T.crop((438,2,522,250)); q=np.asarray(b).astype(np.float32).copy(); q[236:,:,3]*=0; b=Image.fromarray(q.astype(np.uint8)).crop((0,0,84,236)); bell=tall(b,150,234,520); k=1.42; bell=outline(bell.resize((int(84*k),int(520*k)),Image.LANCZOS))
 CW,CH=2*w+150,750; C=Image.new('RGBA',(CW,CH)); 
 C.alpha_composite(bell,(6,CH-bell.height)); C.alpha_composite(bell.transpose(Image.FLIP_LEFT_RIGHT),(CW-6-bell.width,CH-bell.height)); C.alpha_composite(gate,(75,CH-gate.height)); C.save(O+'castle.png'); print('castle',C.size)
-SP='C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s06/'; W=Image.new('RGB',(1900,800),(120,160,205)); i=N.resize((int(N.width*.58),int(N.height*.58)),Image.LANCZOS); W.paste(i,(5,10),i); W.paste(C,(1180,30),C); W.paste(tower,(1690,0),tower); W.save(SP+'city.jpg',quality=90)
+SP='out/frames/s06_'; W=Image.new('RGB',(1900,800),(120,160,205)); i=N.resize((int(N.width*.58),int(N.height*.58)),Image.LANCZOS); W.paste(i,(5,10),i); W.paste(C,(1180,30),C); W.paste(tower,(1690,0),tower); W.save(SP+'city.jpg',quality=90)

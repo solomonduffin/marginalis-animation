@@ -124,7 +124,7 @@ def drawing_compass(t):
 # ---- the Fool ----
 FH=184.
 TOUCH=dict(torso=12,head=-24,armL=154,foreL=15,armR=-34,foreR=-24,legL=3,shinL=0,legR=-24,shinR=52,crest=-16); TSQ=1.11
-HOP=[-88.8,138.5]    # from reach.py: toe on the knuckle, open hand on the compass tip
+HOP=[-88.8,138.5]    # toe on the knuckle, open hand on the compass tip
 SOLE=((95,785),(270,935),(500,893))    # ball, middle, heel of the standing shoe, in shin px (see bake_fool.py)
 def soles(S,pose,flip,x=0.,y=0.,sq=1.):
     M=S.fool.solve(x,y,FH,pose,flip,squash=sq,jitter=0); return [[S.fool.point(M,k,*q) for q in SOLE] for k in('shinLF','shinRF')]

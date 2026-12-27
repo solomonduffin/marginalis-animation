@@ -12,7 +12,7 @@ def noise(n,scale,seed,oct=4):
         k=int(scale*2**o)+3; out+=a*cv2.resize(r.random((k,k)).astype('f4')-.5,(n,n),interpolation=cv2.INTER_CUBIC); a*=.5
     return out
 def quilt(tile,ang,scale,seed,size=S,patch=620):
-    f=f'C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/q{seed}.jpg'
+    f=f'out/frames/s15_q{seed}.jpg'
     if os.path.exists(f): return cv2.imread(f)[...,::-1].astype('f4')
     o=quilt_(tile,ang,scale,seed,size,patch); cv2.imwrite(f,np.clip(o,0,255).astype('u1')[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,95]); return o
 def quilt_(tile,ang,scale,seed,size=S,patch=620):
@@ -76,7 +76,7 @@ if __name__=='__main__':
     # one hand painted it all: gentle light and dark, bone in the lights
     img*=(1+.20*noise(S,3,9)[...,None]); img=grade(img,.86,(1.04,1.,.93),1.02); cv2.imwrite('assets/plates/s15/land.jpg',np.clip(img,0,255).astype('u1')[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,93])
     b=Image.open('research/raw/book/vellum_w75_flyleaf_r.jpg').convert('RGB'); W0,H0=b.size; b=b.crop((int(W0*.08),int(H0*.08),int(W0*.92),int(H0*.92))).resize((4096,4096),Image.LANCZOS); b.save('assets/plates/s15/land_back.jpg',quality=92)
-    Image.fromarray(np.clip(img,0,255).astype('u1')).resize((1400,1400),Image.LANCZOS).save('C:/Users/Solomon/AppData/Local/Temp/claude/s/666295237854/scratchpad/s15/land.jpg'); 
+    Image.fromarray(np.clip(img,0,255).astype('u1')).resize((1400,1400),Image.LANCZOS).save('out/frames/s15_land.jpg'); 
     # worn creases: where the sheet has been folded the paint has gone
     D=np.load('scenes/s15/fold.npz'); uv=D['uv']; Q=D['quads']; K=4096; m=np.zeros((K,K),'f4')
     for q in Q:
