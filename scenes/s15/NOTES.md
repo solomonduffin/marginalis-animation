@@ -25,7 +25,7 @@ Temporary, measured, never heard by anybody. One wide cold wind all through; the
 ## How it is built
 Blender draws the land; `ink.py` draws pen lines over it; the figures in front are puppets.
 - `scene.py`: one function a shot (`A,P,H,N1,N2,C`). `act2.py`: every time and pose, the clock `old(t)` from film to 3D, the states of the land. `geo.py`: where everything is (opens `people.py`). `act.py`: only a few pose helpers are still used. `hands15.py`: his five-fingered hands. `fold12.npz`: the solved paper. `lid.npz`: the cut of the cap. The hole is `kit.tear.crack`.
-- 3D frames in use: `out/frames3d/s15_rk` (all shots), `s15_ink` (first shot, frames 0 to 49), `s15_r1/02400.png` and `s15_r1/hr/t100.00.png` (behind the close view). `s15_nk`, `s15_few`, `s15_ink2`, `s15_d2` give no frame any more.
+- 3D frames in use: `out/frames3d/s15_rk` (all shots), `s15_ink` (first shot, frames 0 to 49), `s15_r1/02400.png` and `s15_r1/hr/t100.00.png` (behind the close view). `s15_nk`, `s15_few`, `s15_ink2`, `s15_d2` gave no frame any more and were deleted on 26 December (the scene was rendered without them: identical).
 - **After a change of times or land:** `need.py` (writes `frames_r1.txt`), `render_r1.sh` (Blender, `world.py`), then `python -m kit.gpuq cpu "s15 ink" -- python scenes/s15/inkr.py`.
 - Paper: `sim.py`, `smooth.py`, `settle.py`, as in `fold_recipe.txt`. Art: `ground.py`, `plain.py`, `etch.py`, `rocks.py`, `sprites.py`, `repair_art.py` (house from s05, `land2.jpg`), `lid.py make`. No script makes `tower_top.png` and `lid_under.png`: do not lose them.
 - Look without the graphics card: `python scenes/s15/cpu.py out.jpg 5,9.5,12 [scale] [columns]` (uses `scenes/s05/cpu.py`).

@@ -1,10 +1,10 @@
 (Written by the director on 24 December 2026, about 12:10, and approved by Solomon: "This sounds great." The film as finished differs in a few points: see docs/HANDOFF.md.)
 
-# Solomon's first critique, 24 December 2026, and what we do about it (agreed with him 12:15)
+# Solomon's first critique, 24 December 2026, and what we do about it (agreed with Solomon 12:15)
 Order: clarity and pacing first (the Fool, the portal, the ending, then all scenes), new scenes only when that holds. Temporary sound only. No final 1080p render needed. Length is free.
 
-His notes in short: the Fool's feelings flip too fast, movements jerky and hard to follow (keep the low frame rate). Mirror at 2:05 not understood. The giant at 3:55 not understood, nobody saw that he refuses a hand. Portal: more things pushing into the book, so that everything later is seen to come from it; the first wave demonic, a little scary; he must be afraid and try to shut it, like Mickey in the Sorcerer's Apprentice; yellow crazed eyes through the whole tower phase. Meeting the Fool is too fast. Longer beginning with more places. The hole at the end does not look like the hole he made; show what is healed. After the bread and the house nothing he does with the Compass is clear.
-He likes: the vibe, the beginning, the angels, the purple portal, the horn that blows the stars off, the mathematics, the many-headed god, the strange characters, the colours, the backgrounds. Lose none of it.
+Solomon's notes in short: the Fool's feelings flip too fast, movements jerky and hard to follow (keep the low frame rate). Mirror at 2:05 not understood. The giant at 3:55 not understood, nobody saw that he refuses a hand. Portal: more things pushing into the book, so that everything later is seen to come from it; the first wave demonic, a little scary; he must be afraid and try to shut it, like Mickey in the Sorcerer's Apprentice; yellow crazed eyes through the whole tower phase. Meeting the Fool is too fast. Longer beginning with more places. The hole at the end does not look like the hole he made; show what is healed. After the bread and the house nothing he does with the Compass is clear.
+Solomon likes: the vibe, the beginning, the angels, the purple portal, the horn that blows the stars off, the mathematics, the many-headed god, the strange characters, the colours, the backgrounds. Lose none of it.
 
 | Scene | He feels | Change | Seconds, about |
 |---|---|---|---|
