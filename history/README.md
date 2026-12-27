@@ -3205,3 +3205,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **09:41  s34.** s34: final version 6
 
 [watch the clip](s34/0941_final.mp4)
+
+**09:48  s34.** s34: final version 7
+
+[watch the clip](s34/0948_final.mp4)

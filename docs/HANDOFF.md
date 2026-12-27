@@ -1,4 +1,6 @@
 # Handoff: start here
+**27 December 2026, 12:40: version 3 is mostly built and paused. Read `docs/RESUME.md` first; where it differs from this file, RESUME.md is newer.**
+
 Written 27 December 2026, 00:30, for an agent who remembers nothing. **The research of the third pass is finished, the changelist is accepted, and nothing of version 3 is built yet. Your job is the build.**
 
 **Read in this order**

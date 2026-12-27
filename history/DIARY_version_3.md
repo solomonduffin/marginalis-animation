@@ -63,3 +63,6 @@ Nose: s06 and s07 have it too and go through a round of judges.
 - Orders written into 13 scenes (last section of DIRECTOR.md): boat gets one event; the ploughman's abduction is cleared; he runs after his statue in the ride; garlands shorter; robe gets its own beat; card hand, finger page, loom, stave, days and rose window shorter by about 11 s together; thread out of a clean tear in the jacket instead of a gash at the throat; larger jokes on the last page.
 - My own mistake: the Marotte stood in s15 from the first second (my order of 05:40). Now she is only a drawing there that does not answer.
 - Not followed: shorter opening pictures (Solomon likes their length), angel scene (Solomon: leave its length), shorter Geometer lines (Solomon loves them), the calm farmyard (contrast), the cave s04 (looked again: the grey child is held 2.4 s), the Fool in the finger page (Solomon: he need not always be there).
+
+## 27 December, 12:40: pause
+Solomon's usage ran out; all agents stopped, nothing lost. State and next steps: docs/RESUME.md.
