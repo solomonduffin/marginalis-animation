@@ -1,0 +1,125 @@
+"""The solid Fool for Blender scripts.   from solidfool import *;  F=Fool(faces=('calm','shock')); F.place(x,y,turn); F.pose(dict(...)); F.face('shock')
+Pose keys -> (plane, swing, twist) in degrees or one number for plane. plane: as in his drawing, positive = clockwise on screen. swing: positive = forward, towards the one he faces (head: nods, torso: bows). twist: round the long axis.
+Joints: hips torso head armL foreL handL armR foreR handR legL shinL footL legR shinR footR crest earL earR tasL tasR tasA tasB tasC tasD. L is the BLUE arm (screen left) and the BLUE leg (screen right), as in docs/cast/FOOL.md."""
+import sys,os; sys.path[:0]=['out/check/dim','out/check/solid']; from common3d import *
+from mathutils import Matrix,Vector
+PT='out/check/solid/parts/'; TX='out/check/solid/tex/'; PX=1/3130.
+HAND=('open','relaxed','fist','point')
+J=dict(hips=(None,(0,0,0)),torso=('hips',(-.0058,0,.026)),collar=('torso',(.0085,.004,.181)),head=('torso',(.0085,.006,.186)),
+ armL=('torso',(-.086,0,.143)),foreL=('armL',(0,0,-.1242)),handL=('foreL',(0,0,-.0735)),armR=('torso',(.106,0,.143)),foreR=('armR',(0,0,-.1024)),handR=('foreR',(0,0,-.0690)),
+ legR=('hips',(-.034,0,-.066)),shinR=('legR',(0,0,-.1716)),footR=('shinR',(0,0,-.2435)),legL=('hips',(.029,0,-.066)),shinL=('legL',(0,0,-.1716)),footL=('shinL',(0,0,-.2435)),
+ crown=('head',(0,.007,.0985)),crest=('head',(.012,.012,.104)),earL=('head',(-.043,.004,.083)),earR=('head',(.041,.006,.083)),tasL=('earL',(-.020,0,.022)),tasR=('earR',(.024,0,.018)),
+ tasA=('foreL',(-.016,.004,.004)),tasB=('foreR',(.018,.004,.002)),tasC=('hips',(-.075,-.002,-.143)),tasD=('hips',(.092,-.002,-.120)))
+SC=dict(head=1.16,tasL=.62,tasR=.62,tasA=.50,tasB=.50,tasC=.72,tasD=.72,crown=1.02)
+REST=dict(footL=(0,0,14),footR=(0,0,-14),handL=(180,0,90),handR=(180,0,-90))
+BALL=dict(torso=.0275,armL=.0168,armR=.0168,foreL=.0182,foreR=.0174,shinL=.0212,shinR=.0212)
+def attr(m,n): a=N(m,'ShaderNodeAttribute'); a.attribute_name=n; return a
+def ramp(m,x,a,b): return rng(m,x,a,b)
+def sr(c): return tuple(((x/255)/12.92 if x/255<=.04045 else (((x/255)+.055)/1.055)**2.4) for x in c)
+def vec(m,scale): tc=N(m,'ShaderNodeTexCoord'); mp=N(m,'ShaderNodeMapping'); link(m,tc.outputs['Object'],mp.inputs[0]); mp.inputs['Scale'].default_value=scale; return mp.outputs[0]
+def woodnodes(m,f='lime.jpg',sx=8.,tone=(1.,1.,1.),off=0.):
+    v=vec(m,(sx,sx,sx*.43)); t=img(m,TX+f,'MIRROR',vec=v); t.projection='BOX'; t.projection_blend=.25; g=noise(m,1.,5,.65,vec=vec(m,(420,420,14))); c=mix(m,.55,t.outputs[0],mix(m,rng(m,g,.3,.72),sr((92,58,32)),sr((196,148,98))),'OVERLAY'); return mix(m,1.,c,tone,'MULTIPLY'),g
+def paint_mat(name,tex=None,texb=None,skin=False,crack=1.,gold=False):
+    """egg paint on chalk on limewood: attributes Col, W (front picture), B (bare wood), GL (gold leaf), JW (stones)"""
+    m,b=mat(name,.46,.40); col=attr(m,'Col').outputs['Color']; gm=N(m,'ShaderNodeGamma'); gm.inputs[1].default_value=2.2; link(m,col,gm.inputs[0]); cc=gm.outputs[0]
+    patch=noise(m,1,7,.72,vec=vec(m,(38,38,30))); big=noise(m,7,3,.5)
+    if not skin and not gold: cc=mix(m,rng(m,patch,.60,.66,0,.80),cc,sr((214,200,170)))                      # thin places on the sides, as in the scan
+    if not gold: cc=mix(m,.75,cc,mix(m,rng(m,noise(m,1,6,.7,vec=vec(m,(150,150,60))),.3,.7),(.62,.60,.56),(1.2,1.2,1.2)),'MULTIPLY')
+    if tex:
+        t=img(m,tex,'EXTEND',vec=N(m,'ShaderNodeUVMap').outputs[0]); cc=mix(m,attr(m,'W').outputs['Fac'],cc,t.outputs[0])
+        if texb: t2=img(m,texb,'EXTEND',vec=N(m,'ShaderNodeUVMap').outputs[0]); cc=mix(m,attr(m,'Wb').outputs['Fac'],cc,t2.outputs[0])
+    geo=N(m,'ShaderNodeNewGeometry'); pt=geo.outputs['Pointiness']; cav=rng(m,pt,.40,.49,1.,0.); edge=rng(m,math2(m,'ADD',pt,math2(m,'MULTIPLY',math2(m,'SUBTRACT',patch,.5),.10)),.545,.575)
+    # craquelure: a net of fine cracks, stronger in some places
+    dv=N(m,'ShaderNodeVectorMath',operation='ADD'); link(m,vec(m,(1,1,.72)),dv.inputs[0]); nn=N(m,'ShaderNodeTexNoise'); nn.inputs['Scale'].default_value=60; link(m,vec(m,(1,1,1)),nn.inputs['Vector']); sv=N(m,'ShaderNodeVectorMath',operation='SCALE'); link(m,nn.outputs['Color'],sv.inputs[0]); sv.inputs['Scale'].default_value=.010; link(m,sv.outputs[0],dv.inputs[1])
+    vo=N(m,'ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value=88; link(m,dv.outputs[0],vo.inputs['Vector']); cr=math2(m,'MULTIPLY',rng(m,vo.outputs['Distance'],.004,.030,1.,0.),rng(m,big,.40,.60,.12,1.))
+    chipn=noise(m,1,8,.70,vec=vec(m,(52,52,40))); chip=math2(m,'MAXIMUM',rng(m,chipn,.655,.662),math2(m,'MULTIPLY',edge,.9)); deep=math2(m,'MAXIMUM',rng(m,chipn,.685,.692),0.)
+    if skin: chip=rng(m,chipn,.690,.697); deep=rng(m,chipn,.72,.727)
+    W_,grain=woodnodes(m); bare=attr(m,'B').outputs['Fac']; W_=mix(m,rng(m,noise(m,1,6,.65,vec=vec(m,(30,30,7))),.35,.68),mix(m,1.,W_,(1.55,1.66,1.60),'MULTIPLY'),mix(m,1.,W_,(.76,.72,.66),'MULTIPLY')); W_=mix(m,math2(m,'MULTIPLY',cav,.75),W_,sr((38,22,14)))
+    wo=N(m,'ShaderNodeTexVoronoi'); wo.inputs['Scale'].default_value=95; link(m,vec(m,(1,1,1)),wo.inputs['Vector']); worm=math2(m,'MULTIPLY',rng(m,wo.outputs['Distance'],.10,.13,1.,0.),rng(m,noise(m,16,3,.5),.56,.60)); W_=mix(m,worm,W_,sr((20,11,7)))
+    pc=mix(m,math2(m,'MULTIPLY',cr,(.42 if skin else .55)*crack),cc,sr((58,36,22))); pc=mix(m,math2(m,'MULTIPLY',cav,.45 if skin else .55),pc,sr((62,34,20))); pc=mix(m,math2(m,'MULTIPLY',rng(m,big,.45,.75),.20),pc,sr((120,88,48)))
+    if gold:                                                                                                 # leaf over red bole, rubbed through on the edges
+        gl=attr(m,'GL').outputs['Fac']; gv=img(m,TX+'goldworn.jpg','MIRROR',vec=vec(m,(14,14,14))); gv.projection='BOX'; gv.projection_blend=.3; wear=rng(m,math2(m,'ADD',noise(m,1,7,.7,vec=vec(m,(60,60,60))),math2(m,'MULTIPLY',edge,.22)),.56,.66)
+        leaf=mix(m,.55,sr((226,170,72)),gv.outputs[0]); leaf=mix(m,math2(m,'MULTIPLY',wear,.85),leaf,sr((124,48,26))); leaf=mix(m,math2(m,'MULTIPLY',cav,.8),leaf,sr((48,24,12))); pc=mix(m,gl,pc,leaf); met=math2(m,'MULTIPLY',gl,rng(m,wear,0,1,.92,.12)); link(m,met,b.inputs['Metallic']); jw=attr(m,'JW').outputs['Fac']; ro=math2(m,'SUBTRACT',rng(m,wear,0,1,.30,.62),math2(m,'MULTIPLY',jw,.16)); link(m,ro,b.inputs['Roughness'])
+    pc=mix(m,chip,pc,sr((222,208,178))); pc=mix(m,deep,pc,W_); C=mix(m,bare,pc,W_)
+    if gold: C=mix(m,bare,pc,W_)
+    link(m,C,b.inputs['Base Color'])
+    if not gold: link(m,rng(m,bare,0,1,.44 if not skin else .40,.72),b.inputs['Roughness'])
+    h=math2(m,'ADD',math2(m,'MULTIPLY',cr,-.45),math2(m,'MULTIPLY',chip,-.8)); h=math2(m,'ADD',h,math2(m,'MULTIPLY',bare,math2(m,'SUBTRACT',math2(m,'SUBTRACT',math2(m,'MULTIPLY',grain,.9),1.1),math2(m,'MULTIPLY',worm,1.5))))
+    if tex and not skin: bw=N(m,'ShaderNodeRGBToBW'); link(m,cc,bw.inputs[0]); h=math2(m,'ADD',h,math2(m,'MULTIPLY',bw.outputs[0],.35))
+    bump(m,b,h,.45,.0011); return m
+_MESH={}; _MAT={}
+def pm(key,*a,**k):
+    if key not in _MAT: _MAT[key]=paint_mat(key,*a,**k)
+    return _MAT[key]
+class Fool:
+    def __init__(s,faces=('calm',),hands=(('relaxed',),('relaxed',)),crown=True,crest=True,name='F'):
+        sc=bpy.context.scene; s.n=name; s.root=bpy.data.objects.new(name+'root',None); sc.collection.objects.link(s.root); s.E={}; s.M={}; s.sw=1.
+        def load(part,mats):
+            if part in _MESH: o=bpy.data.objects.new(name+part,_MESH[part]); sc.collection.objects.link(o); return o
+            z=np.load(PT+part+'.npz'); o=mesh(name+part,z['V'],z['F'],z['U'],mats,col=z['C']); _MESH[part]=o.data
+            for a in('W','B','GL','JW','Wb'):
+                at=o.data.attributes.new(a,'FLOAT','POINT'); at.data.foreach_set('value',z[a] if a in z else np.zeros(len(z['V']),np.float32))
+            return o
+        for j,(p,at) in J.items():
+            if j=='crown' and not crown or j=='crest' and not crest: continue
+            e=bpy.data.objects.new(name+j+'_j',None); sc.collection.objects.link(e); e.parent=s.root if p is None else s.E[p]; s.E[j]=e
+        def add(j,key,o): o.parent=s.E[j]; o.scale=(SC.get(j,1),)*3 if j!='head' else (1,1,1); s.M.setdefault(j,{})[key]=o
+        for j in s.E:
+            if j=='head':
+                for f in faces: add(j,f,load('head_'+f,[pm('m_'+f,PT+f'head_{f}.png',skin=True)]))
+            elif j in('handL','handR'):
+                for h in hands[j=='handR']: add(j,h,load(f'{j}_{h}',[pm(j+h,PT+f'hand_{h}_p.png',PT+f'hand_{h}_b.png',skin=True)]))
+            elif j in('crown',): add(j,'',load(j,[pm(j,gold=True)]))
+            elif j in('collar','footL','footR'): add(j,'',load(j,[pm(j)]))
+            else: add(j,'',load(j,[pm(j,PT+j+'.png')]))
+        
+        if 'ball' not in _MAT: wm,wb=mat('ball',.6,.3); W_,g=woodnodes(wm,'lime.jpg',1.0,tone=(.80,.72,.62)); link(wm,W_,wb.inputs['Base Color']); bump(wm,wb,g,.3,.02); _MAT['ball']=wm; z=np.load(PT+'ball.npz'); o=mesh('ball',z['V'],z['F'],None,[wm]); _MESH['ball']=o.data; bpy.data.objects.remove(o)
+        for j,r in BALL.items(): o=bpy.data.objects.new(name+'ball'+j,_MESH['ball']); sc.collection.objects.link(o); o.parent=s.E[j]; o.scale=(r,)*3; o.location=(0,.008 if j=='torso' else 0,0); o.rotation_euler=(.3,.4,0)
+        s.face(faces[0]); s.hand(hands[0][0],hands[1][0]); s.pose({}); s.place(0,0,0)
+    def _show(s,j,k):
+        for q,o in s.M[j].items(): o.hide_render=q!=k
+    def face(s,f): s._show('head',f)
+    def hand(s,l=None,r=None):
+        if l: s._show('handL',l)
+        if r: s._show('handR',r)
+    def pose(s,P,flat=None):
+        """flat: {joint: thickness 0..1} or one number: how far he has swollen out of the page"""
+        for j,e in s.E.items():
+            v=P.get(j,0); v=tuple(v) if isinstance(v,(tuple,list)) else (v,0,0); v=v+(0,)*(3-len(v)); r=REST.get(j,(0,0,0)); a,b,c=[math.radians(x+y) for x,y in zip(v,r)]
+            if j in('hips','torso','head'): b=-b
+            R=Matrix.Rotation(a,4,'Y')@Matrix.Rotation(-b,4,'X')@Matrix.Rotation(c,4,'Z'); off=Vector(J[j][1]); d=P.get('d_'+j)
+            if d: off=off+Vector(d)
+            e.matrix_parent_inverse=Matrix(); e.matrix_local=Matrix.Translation(off)@R@Matrix.Scale(SC['head'] if j=='head' else 1.,4)
+        bpy.context.view_layer.update()
+        if not P.get('toe'):
+            for j in('footL','footR'):
+                M=s.root.matrix_world.inverted()@s.E[j].matrix_world; f=M.to_3x3()@Vector((0,-1,0)); yaw=math.atan2(f.x,-f.y); loc=M.to_translation(); G=Matrix.Translation(loc)@Matrix.Rotation(yaw,4,'Z')@(Matrix.Rotation(-math.radians(P.get('heel_'+j,0)),4,'X')); s.E[j].matrix_local=(s.root.matrix_world.inverted()@s.E[J[j][0]].matrix_world).inverted()@G
+            bpy.context.view_layer.update()
+    def soles(s):
+        """lowest point of the two shoes, in root space"""
+        inv=s.root.matrix_world.inverted(); lo=9
+        for j in('footL','footR'):
+            M=inv@s.E[j].matrix_world
+            for q in((0,-.078,-.030),(0,-.03,-.0315),(0,.022,-.0315)): lo=min(lo,(M@Vector(q)).z)
+        return lo
+    def place(s,x,y,turn=0,z=None,scale=1.,thick=1.,lean=0):
+        """stands on z=0 with the lower shoe; turn: 0 = faces us, positive = he turns to screen left. thick: 1 = carved, .02 = flat as paper"""
+        s.root.matrix_world=Matrix(); bpy.context.view_layer.update(); lo=s.soles(); s.root.matrix_world=Matrix.Translation((x,y,0 if z is None else z))@Matrix.Rotation(math.radians(-turn),4,'Z')@Matrix.Rotation(math.radians(lean),4,'Y')@Matrix.Diagonal((scale,scale*thick,scale,1))@Matrix.Translation((0,0,-lo)); bpy.context.view_layer.update()
+def walk(p):
+    """p: steps (1 = one step). Six or eight poses a second. Heel, stand, push, swing, like a jointed doll"""
+    s=math.sin(math.pi*p); c=math.cos(math.pi*p); k=lambda q:max(0.,math.sin(math.pi*q))
+    A=24*s; up=max(0,c); un=max(0,-c)
+    return dict(hips=(1.5*s,0,-5*s),torso=(-1.5*s,4,9*s),head=(2*c,-3,-4*s),legL=(0,A+10*up,0),legR=(0,-A+10*un,0),shinL=(0,-(8+34*up),0),shinR=(0,-(8+34*un),0),footL=(0,-A*.25+(14 if up>.5 else 0),0),footR=(0,A*.25+(14 if un>.5 else 0),0),armL=(9,-26*s,0),armR=(-9,26*s,0),foreL=(0,24-10*s,0),foreR=(0,24+10*s,0),crest=(9*c),earL=8*c,earR=-8*c,tasL=(14*c,0,0),tasR=(-14*c,0,0),tasA=(10*s,14*c,0),tasB=(-10*s,14*c,0),tasC=(8*s,-12*s,0),tasD=(8*s,12*s,0))
+
+def loop(n,setup,out,chunk=100,only=None):
+    """frames 0..n-1, setup(i) before each; finished files are kept, after chunk seconds the queue may serve others (exit 3)"""
+    os.makedirs(out,exist_ok=True); t0=time.time(); s=bpy.context.scene; done=0
+    for i in(only if only is not None else range(n)):
+        p=os.path.abspath(f'{out}/{i:05d}.png')
+        if os.path.exists(p): continue
+        if time.time()-t0>chunk and done: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+        t=time.time(); setup(i); t1=time.time(); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); done+=1; print('FRAME',i,'setup',round(t1-t,2),'render',round(time.time()-t1,2)); sys.stdout.flush()
+    print('ALL DONE'); sys.stdout.flush(); os._exit(0)
+def lerp(a,b,t):
+    """between two poses"""
+    v=lambda P,k:(tuple(P[k])+(0,)*3)[:3] if isinstance(P.get(k,0),(tuple,list)) else (P.get(k,0),0,0); return {k:tuple(x+(y-x)*t for x,y in zip(v(a,k),v(b,k))) for k in set(a)|set(b)}

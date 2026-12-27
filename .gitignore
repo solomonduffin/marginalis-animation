@@ -20,3 +20,4 @@ scenes/*/build/*.pkl
 history/film/1080p/
 # Written by the tools while they work
 logs/
+research/pass3/img/*.mp4
