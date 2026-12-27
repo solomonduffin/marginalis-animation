@@ -13,3 +13,13 @@ The poor side of the same good world: cold air, hard work, and still something t
 **Must not be lost:** one action (the blow) and one answer (the wings); everybody else is still. Solomon asked for this kind of picture in the first critique ("more pretty European daily life scenes", "living in them a bit longer"); they have not yet said anything about this one. Rules of the director for all four calm pictures: nobody in danger, no Fool, one small event, rest at both ends, the camera only leans in, painted heads stay.
 
 longest length 8.5 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026). It outranks everything above it.
+**Why:** Solomon: "the people sort of barely move or just stand there", "I want more happening. Not crazy busy and chaotic, just more dynamic", "I love the birds". They like the scenes and the length.
+**What:** the living version in research/pass3/opening.md, section 4, the part about this scene, with its table of times, its known limits and what was already tried and was bad. **The rule:** people work in endless cycles, each with their own rhythm, nobody freezes when his one gesture is done; one leading event; at the cut the work is still going on. Measure with `python research/pass3/life.py s23` (rules in opening.md, section 5), then watch it once without the tool and say what the eye followed. The beauty of the painting stays: nothing pasted on, nothing softer than its surroundings.
+1. The two men in turn as now; the flax woman, the thresher in the barn, the woman with the basket and the hogs work again (older code: `git show 9fb03b0:scenes/s23/scene.py`), small, never on the same pose as the men.
+2. The birds as now (Solomon loves them); only the men stop and look up, the others work on.
+3. From 6.0 the men work again; at the late white pigeon nobody flies up; the cut falls into the work.
+4. The first frames of this scene are used again: s28 starts with exactly this picture, dead still. Keep the layers reusable (a function that draws the yard at a time t) and say in NOTES.md how s28 calls it.
+
+longest length 8.5 s

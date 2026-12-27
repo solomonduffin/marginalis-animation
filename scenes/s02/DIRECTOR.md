@@ -15,3 +15,14 @@ We come to love the crooked, busy valley. Then we meet the Fool and learn the on
 **Must not be lost:** Solomon about the first version: "The beginning is great aside from the length." They found his introduction "very fast": "we don't get a sense of him". So the empty path, the slow entrance and the held hurt face are the answer; do not shorten them again. The director is fond of the plank joke, the book going up and the walk into the dark.
 
 longest length 32 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026). It outranks everything above it.
+**Why:** Solomon: "the people sort of barely move or just stand there", "I want more happening. Not crazy busy and chaotic, just more dynamic", "I love the birds". They like the scenes and the length.
+**What:** the living version in research/pass3/opening.md, section 4, the part about this scene, with its table of times, its known limits and what was already tried and was bad. **The rule:** people work in endless cycles, each with their own rhythm, nobody freezes when his one gesture is done; one leading event; at the cut the work is still going on. Measure with `python research/pass3/life.py s02` (rules in opening.md, section 5), then watch it once without the tool and say what the eye followed. The beauty of the painting stays: nothing pasted on, nothing softer than its surroundings.
+1. **The builders build** (9.0 to 12.9): a man on the roof hammers, a boy climbs the ladder with a bundle of straw, the roof man takes it at 12.0 and lays the first patch of thatch; the lad laughs and GOES ON with his plank; red digs and earth flies.
+2. 12.75 to 13.6: six sparrows leave the hedge and lead the eye along the empty path.
+3. 20.5 to 23.9: roof, spade and pig work on behind the Fool, small. That they do not stop is the snub. Nothing larger than a forearm moves behind him.
+4. Put the roof into `act2.py`, not into `zonec.py` or `valley.py`: s06, s07 and s18 load those. The roof must agree with the later house of s18.
+5. The Fool, the snail, the smile and the last frame stay exactly as they are (the last frame meets s03).
+
+longest length 32 s

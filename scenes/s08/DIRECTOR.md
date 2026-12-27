@@ -14,3 +14,8 @@ Power at its worst. Nobody may look at anything but him; and he wipes out who he
 **Must not be lost:** the order in the glass: first a true reflection, then the old Fool. His hand leads the Compass. The silence round the palm: it is the first of the open hands of the film. Solomon asked for this scene to be made clear: "The mirror with his face turning black with a circle in it. I don't understand this." They have not yet spoken about this version.
 
 longest length 27 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026). It outranks everything above it.
+Only one thing changes: **the nose of the possessed king in the close shots** (about 24 s in the scene to the end and wherever his gold-eyed face is larger than a quarter of the picture). Solomon: "Yeah, maybe soften the nose in close shots". The long hooked drop of the nose, together with ring eyes and gold, can recall hostile caricatures. Make it shorter, straighter and rounder with the same ink line and paint, only on the possessed face; the yellow crazed eyes stay, and he must remain the same person as in the shots around it and as the old Fool in the glass. Build it as an optional nose patch in your scene folder or assets/cut/s08 (not in assets/cut/fool), so that s09 can use the same patch: write in NOTES.md how. Nothing else is touched.
+
+longest length 27 s

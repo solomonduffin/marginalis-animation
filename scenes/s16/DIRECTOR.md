@@ -20,3 +20,16 @@
 - What he gets for the Compass is her light (the director's idea). s17 goes on with it.
 
 longest length 29 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026). It outranks everything above it.
+**A new first half without the Fool; the giving stays as it is.** Solomon: "During the mathematical sequence from 7:00 to 7:11 or so, you added the Fool into the frame, but I don't like him there"; "I still love the mathematical Geometer". Plan: research/pass3/dimensions.md, section 5, "s16".
+1. 0 to 6, no Fool: the thin gold rings of the last picture of s40 become white and countless; each goes through every other one (linked rings, Hopf); they lie down in shells like petals, turn through each other once, and are the wings of the Geometer. Gold has turned to plaster. The eye is shut.
+2. 6 to 9: the eye opens and looks at US. Hold two seconds, still, silent, white. Then it finds something: he, solid and tiny, in the pupil.
+3. 9 to 11: it sees him from all sides at once: his wooden parts open round him in a circle, neatly. (If this does not read in a still, leave it out and give the time to 2 and 4.)
+4. 11 to 14: the light of the eye throws his SHADOW, sharp and flat, on a sheet of vellum; the wood goes to dust, painted grain by grain; the shadow stays, pales to thin ink lines, and OPENS ITS EYES. That is the ink outline of the old scene, his way back to paper.
+5. 14 to 28: from here the old scene from 7:18 of version 2 (15.0 s in the old scene) to its end, unchanged: her red light in the pupil, the third open hand, the giving. Old 3D frames in out/frames3d are used again; do not render them anew (a full set takes 50 minutes).
+**Make a still of the shut Geometer made of rings, and of the shadow that opens its eyes, before anything moves.** The last eye may show the rings of the angels and the disc of the Stave in its iris, very quietly.
+**First frame** follows the last of s40. **Last frame unchanged** (s17 follows). Circle, triangle and square on him and the bar of light go. scenes/s16/solid.py (copy of the ball of s15) is no longer needed for the opening.
+Rigs: scenes/s16/render3d.py, tools/mathforms.py, out/check/solid for the wooden Fool. Blender at draft settings: cap() of kit/quality.py; measure first.
+
+longest length 28 s

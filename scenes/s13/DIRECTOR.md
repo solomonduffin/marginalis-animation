@@ -14,3 +14,8 @@ The first of three open hands (then s14, s16). Here he truly wants to take it. W
 **Must not be lost:** Solomon: "I love the angel sequence, it's beautiful and what I was envisioning." Of the hand in version 1 they said they "had NO idea" that he was refusing it, and that the idea "needs to make sense". So: slow, one thing after the other, her hand still, silence at 3 and 5.
 
 longest length 26 s (limit of round 1; the next brief may change it)
+
+# ORDER FOR VERSION 3 (27 December 2026). It outranks everything above it.
+**Nothing changes in this scene** (Solomon: "Leave the angel scene the length it is for now"; "I don't mind the Fool being in front of the rings"). Do not render it again. It now follows s32 and is followed by s33, whose first picture takes over the paper sun of the last frame.
+
+longest length 26 s

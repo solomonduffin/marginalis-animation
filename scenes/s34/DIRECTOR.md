@@ -1,0 +1,10 @@
+# s34 Five red suns: the order (version 3, new scene)
+**A vision, not story.** Solomon: "Just cool things that happen, that the Fool is witness to like he's just on a psychedelic trip", and "make sure they live up to the quality of the rest". Things from outside move smoothly, 24 pictures a second; paper at 8 poses.
+**The Fool is not in it.** Scale 5: the page is flat, and something comes through it. **The one picture:** the fingertip in the locked house.
+**Beats:** research/pass3/dimensions.md 3A, solid.md 4. 0 to 7 (paper, 8 poses, from straight above): a ruled page with a flat village that LIVES: people, a dog, a house shown cut open, its door barred, a man drinking inside. A red dot in the meadow widens to a disc with a gold rim and rings like a tree trunk. Three more. People run round them. The fifth comes up INSIDE the locked house beside the man. 7 to 11 the camera tips smoothly: the page is a thin sheet in a night of gold stars, and a huge painted hand stands through it; the fingers bend a little, as if feeling the cloth. Hold this picture for two seconds. 11 to 14 it sinks away: five red dots, then nothing; the man in the house pats the floor.
+**The hand is curious, it offers nothing** (never palm up). Flat discs and solid fingers must be the same sections (compute the holes for each pose of the hand from its true section).
+**Material:** out/check/solid (prep_suns.py, r_suns.py), out/check/dim/village.py; the village people must be drawn as well as the rest of the film.
+**First frame** = last frame of s33 (ruled bare page). **Last frame:** the quiet flat page from above; s35 cuts hard to the valley.
+**Blender at draft settings only:** `import sys; sys.path.append('kit'); from quality import cap; W,H,SPP=cap(1920,1080,160)`; through `tools/blend.py`, frames as pictures in `out/frames3d/s34/` so that a crash can go on where it stopped; measure one frame first; above 45 minutes for the scene make it simpler. The rig in out/check is the only copy: copy what you need into your scene folder or `assets/plates/s34/`, never change or delete it there.
+
+longest length 14 s
