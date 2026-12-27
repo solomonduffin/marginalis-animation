@@ -86,3 +86,44 @@ The four assumptions they answered: (1) Demons: really frightening, people chase
 
 ## 26 December 2026, 17:51: about the trippy part, while the research was running
 > Also, not every scene in the trippy phase needs to be relevant to the story. In fact its better if they aren't. So the hand scenes are good, the things that progress the story are good, but like for example the Buddhist God currently is just there for a moment and its cool. There can be others like this. Just cool things that happen, that the Fool is witness to like he's just on a psychedelic trip
+
+## 26 December 2026, 21:36: the answer to the options and the draft changelist of the third pass
+What they answered: the document "The Margin, third pass: options and draft changelist". Its questions: (1) which trippy scenes stay; (2) may the sunny town, the sun as a cork and the strangers of the Japanese scroll go; (3) may the Fool stay solid until the Geometer; (4) may ten paintings be downloaded; (5) soften the nose of the possessed king in close shots; (6) a backup of what exists only on the laptop. "Scenes" 1 to 6 are: the burst, hell lands on the valley, threshing day, the river of devils, the paper devils, the brake.
+> 1.
+> 2. Sun as a cork was kinda fun. You can keep it, but it can be quicker. Some scenes are longer drawn out than they need to be. This is one that could be like 5 seconds somewhere in a sequence. Japanese scroll strangers should be mixed in with the demon sequence. As in, the Japanese Yokai are a cool image, and could come in as a group of demons. They don't all need to be traditional European style demons. I'd prefer them not to be. But instead a mixture of various cultural demon styles.
+>
+> 3. Sure, let's try it.
+>
+> 4. Absolutely. Go ahead and do tons more pre-research, image downloading, etc. for all of the ideas. Not just Bosch images but whatever else you need as well.
+>
+> 5. Yeah, maybe soften the nose in close shots.
+> 6. They are backed up with my own backups.
+>
+> As for what you found:
+> Yes, this is what I mean. All of your findings are valid imo. The Aztec God feels repetitive after the angel in some ways.  The film definitely stops at a 6. 
+>
+> Leave the angel scene the length it is for now.
+>
+>
+> Scenes:
+>
+> 1. Great
+> 2. Love it. Paper tearing, burning chaos, so fun.
+> 3.  Sure. Again, be creative here and in the surrounding scenes. Bring in new styles of demons as well. Multi-cultural. And parts can have some humor as well. Like they don't need to be clear and the center of attention, but during these scenes I want a few funny or interesting or wild things happening around the scene, at different sizes, in different layers, all at once. Someone with a sharp eye or someone who watches multiple times might see new things each time in these chaotic scenes. Demons just doing bizarre things.
+> 4. Love it, could be shorter. I think 30 seconds is too long.
+> 5. LOVE it
+> 6. Great. I like how it transitions to the trippy part. 
+>
+>
+> Although I don't mind painted naked figures in the final product. This is for adults and that sort of art is a big part of ancient European art.
+>
+> Trippy part
+>
+> * I don't mind the Fool being in front of the rings. He's the main part of this, being brought up by the angels and whatnot. I didn't feel anything necessarily wrong here.
+> * Woah I love the reader concept.
+> * I'm down for the hand, loom, and the rest, just make sure they live up to the quality of the rest.
+> * All his days and rose window are very cool, and I still love the mathematical Geometer.
+> * I'd still like something else new though. I want something reminiscent of some of the sci-fi reference photos I sent. Huge imposing alien technological structure with enormous proportions, straight lines, cosmic imagery type of thing. Replace the weakest concept between The loom, two doors, and the world like a glove.
+>
+>
+> Go ahead and do more research for what to do, and what to download. Go ahead and download anything you want, including Garden of Earthly Delights to cut stuff from. You don't need my permission. Come back with your response and suggestions, and we can start.
