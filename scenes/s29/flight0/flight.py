@@ -18,13 +18,15 @@ B=[-99,17,49,77,95.5,124,999,999]
 MOUTH=157.; GIANT=158.
 # ---- smooth curves through points
 from scipy.interpolate import PchipInterpolator as _P
-def curve(*k): a=np.array(k,float); f=_P(a[:,0],a[:,1]); lo,hi=a[0,0],a[-1,0]; return lambda t:float(f(min(max(t,lo),hi)))
-CS=curve((0,1.15),(.25,1.55),(.7,6.6),(1.5,18),(2.75,35),(4.0,50),(5.1,65),(6.25,78.5),(7.3,87),(8.5,97),(9.5,111),(10.5,126),(11.3,134),(11.75,135.2),(12.5,132.2),(13.5,130.2))
-CU=curve((0,0),(1.5,0),(2.4,.6),(3.4,-.6),(4.4,-.2),(5.2,1.1),(6.2,.2),(7.2,-.6),(8.6,0),(9.6,.8),(10.5,-1.5),(11.3,-7.),(12.3,-12.9),(13.5,-13.9))
-CY=curve((0,4.3),(.7,4.6),(1.5,4.3),(2.25,4.4),(3.0,1.7),(3.6,1.25),(4.2,2.0),(4.9,1.15),(5.7,1.2),(6.1,2.7),(6.7,1.6),(8.0,1.7),(8.8,3.0),(9.7,2.6),(10.5,4.4),(11.4,5.2),(12.4,5.6),(13.5,5.9))
+def curve(*k): a=np.array(k,float); f=_P(a[:,0],a[:,1]); lo,hi=a[0,0],a[-1,0]; return lambda t:float(f(min(max(LATE(t),lo),hi)))
+_L=_P([0.,.25,.5,.75,1.,1.25,1.5,1.75],[0.,.10,.22,.42,.73,1.09,1.43,1.75])
+def LATE(t): return float(_L(t)) if 0<t<1.75 else t      # the lens stays with him for a third of a second longer, then it whips after the statue; from 1.75 on everything is on time
+CS=curve((0,1.15),(.25,1.55),(.7,6.6),(1.5,18),(2.75,35),(4.0,50),(5.1,65),(6.25,78.5),(7.3,87),(8.5,97),(9.6,109.6),(10.4,125),(11.05,133.6),(11.45,135.2),(11.95,132.2),(13.5,130.2))
+CU=curve((0,0),(1.5,0),(2.4,.6),(3.4,-.6),(4.4,-.2),(5.2,1.1),(6.2,.2),(7.2,-.6),(8.6,0),(9.6,.8),(10.4,-1.5),(11.05,-7.),(11.75,-12.8),(13.5,-13.9))
+CY=curve((0,4.3),(.7,4.6),(1.5,4.3),(2.25,4.4),(3.0,1.7),(3.6,1.25),(4.2,2.0),(4.9,1.15),(5.7,1.2),(6.1,2.7),(6.7,1.6),(8.0,1.7),(8.8,3.0),(9.7,2.6),(10.4,4.4),(11.15,5.2),(12.0,5.6),(13.5,5.9))
 CP=curve((0,1),(1.2,0),(1.6,-9),(2.3,-13),(3.0,-3),(3.8,0),(4.6,-5),(5.6,-4),(6.1,-8),(6.8,1),(8.1,2),(8.9,-6),(9.8,-1),(10.6,-3),(12.,-2),(13.5,-1))
 YAWX=curve((0,-180),(.45,-178),(.7,-152),(.9,-104),(1.1,-46),(1.35,-12),(1.75,0),(13.5,0))      # he sees his statue go past on the right and turns after it
-LOOKG=curve((0,0),(10.2,0),(11.4,1),(13.5,1))      # 1: the eye turns to the giant
+LOOKG=curve((0,0),(10.1,0),(11.1,1),(13.5,1))      # 1: the eye turns to the giant
 # ---- the line of the flight
 DS=.25; S0=-160.; _s=np.arange(S0,330,DS)
 def _turn(s):
@@ -61,10 +63,11 @@ def cam(t):      # s29: before 0 the blast throws us back from close by
 def bank(t):
     if t<0: return -8.*(min(-t,.83)/.83)**1.3+(2.2*math.exp(t*0-(t+.83)*4.)*math.sin((t+.83)*34) if t>-.83 else 0)*min(1,-t*4)
     d=.12; r=(cam(t+d)['yaw']-cam(t-d)['yaw'])/(2*d); return float(np.clip(r*.16,-6,6))*float(sm(1.5,2.1,t))+3.5*math.sin(min(t,1.6)/1.6*math.pi)
-GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,7.6),(4.,6.8),(5.2,7.2),(6.5,6.6),(8.2,6.2),(9.5,7.2),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
-SU=curve((0,-1.95),(.5,-2.05),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.9,0),(11.9,-3.3),(13.5,-3.3)); SY=curve((0,2.25),(.6,2.35),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.8,1.9),(11.2,2.7),(11.75,2.7),(11.95,1.9))
+GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,8.2),(3.3,6.5),(3.95,7.6),(4.6,6.7),(5.4,7.6),(6.0,8.3),(6.9,6.7),(7.6,7.4),(8.2,6.2),(9.1,6.9),(9.7,8.0),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
+SU=curve((0,-1.95),(.5,-2.05),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.55,0),(11.4,-3.3),(13.5,-3.3)); SY=curve((0,2.25),(.6,2.35),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.6,1.9),(10.95,2.7),(11.35,2.7),(11.5,1.9))
+IN=11.5      # the giant swallows it
 def statue(t):
-    s=CS(t)+GAP(t) if t<10.4 else float(np.interp(t,[10.4,10.85,11.25,11.8,11.95,12.1],[CS(10.4)+GAP(10.4),146,MOUTH-3.6,MOUTH-2.6,MOUTH-1.,MOUTH+1.5])); bu=lambda a,w:math.exp(-((t-a)/w)**2); u=(.55*math.sin(t*1.1)+.55*bu(3.2,.35)-.75*bu(4.75,.35)+.6*bu(7.1,.4)-.5*bu(8.6,.35)+CU(t)*.75)*(1-float(sm(9.8,10.8,t)))+SU(t); y=float(height(np.array(s),np.array(u)))+.95+.10*math.sin(t*5)+SY(t)
+    s=CS(t)+GAP(t) if t<10.4 else float(np.interp(t,[10.4,10.75,11.08,11.38,11.5,11.62],[CS(10.4)+GAP(10.4),146,MOUTH-3.6,MOUTH-2.4,MOUTH-1.,MOUTH+1.5])); bu=lambda a,w:math.exp(-((t-a)/w)**2); u=(.55*math.sin(t*1.1)+.55*bu(3.2,.35)-.75*bu(4.75,.35)+.6*bu(7.1,.4)-.5*bu(8.6,.35)+CU(t)*.75)*(1-float(sm(9.8,10.6,t)))+SU(t); y=float(height(np.array(s),np.array(u)))+.95+.10*math.sin(t*5)+SY(t)
     if t<0: y+=(.10,.30,.52,.62,.60,.42,.20,0.)[7+max(-7,pose_n(t))]*(1 if t<-.01 else 0)      # s29: the porters hoist it
     return s,u,y
 # ---- cards
@@ -86,16 +89,19 @@ class Cards:
         return dict(pos=c.pos if pos is None else pos,right=R,up=U,uv=c.uv,col=c.col,ex=c.ex,arr=c.arr)
 TT=np.linspace(0,13.5,136); RUNNERS={'red','second','raker','woman22','wred','wblue','swan','swan2','sq_saw_left','sq_saw_right','sheep1','sheep2','lamb1','pig','sheepg'}
 def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
-import places, jokes, legs
+import places, jokes, legs, him, take
 def setup(S):
-    J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='rc'[k]) for k in(0,1)]; legs.ink(arr[1][J['sq_antler_big']['layer']])      # c: only in memory
-    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); S.dot=J['flame0']
+    J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='c') for k in(0,1)]; ox=arr[1][J['sq_antler_big']['layer']]; legs.ink(ox); legs.bark(ox,arr[1][J['trunk0']['layer']]); legs.swap(J,arr[0])      # c: only in memory
+    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.fix.pos0=S.fix.pos.copy(); S.mar30=Puppet(S,'assets/cut/fool/marotte'); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); take.setup(S); S.dot=J['flame0']
     print('cards that stand:',S.fix.n,'in the river:',S.riv.n)
 STARS=np.array([(360*rnd('sa',i),9+48*rnd('sb',i)**.8,.30+.62*rnd('sc',i)**3,i%14,360*rnd('sd2',i)) for i in range(420)])
 SKY=SKYF.replace('uniform float T;','')+'''uniform vec3 F,Rr,U; uniform float foc; vec4 image(vec2 p){ vec3 d=normalize(F*foc/540.+Rr*p.x+U*p.y); return vec4(skyat(d,0.),1.); }'''
+def clean(S):
+    """kit/tear.py builds mipmaps on layers that go back into the pool: whoever gets such a layer next and shrinks it even a little sees the hole of an earlier frame (the flicker of 14 to 16 s). After every frame all layers are plain again"""
+    for f in S._pool+S._stack: f.color_attachments[0].filter=(9729,9729)
 def draw(S,t):
     global _NEAR
-    W=S.W; c=cam(t); _NEAR=c['s'] if t<10.3 else CS(10.3); shake=(0,0); p=step(t); qk=float(sm(11.95,12.2,t))*(1-.4*float(sm(12.9,13.4,t))); W.look((c['X']+.035*qk*math.sin(p*61),c['y']+.045*qk*math.cos(p*73),c['Z']),c['yaw'],c['pitch'],bank(t)); T=t
+    W=S.W; c=cam(t); _NEAR=c['s'] if t<10.3 else CS(10.3); shake=(0,0); p=step(t); qk=float(sm(11.5,11.75,t))*(1-.4*float(sm(12.9,13.4,t))); W.look((c['X']+.035*qk*math.sin(p*61),c['y']+.045*qk*math.cos(p*73),c['Z']),c['yaw'],c['pitch'],bank(t)); T=t
     # one dark sky; over the winter wood it goes blue
     bl=float(sm(6.0,6.9,t)*(1-sm(8.2,9.,t))); mix=lambda a,b:tuple(float(x*(1-bl)+y*bl) for x,y in zip(a,b)); he=float(sm(9.9,10.9,t)); hx=lambda a,b:tuple(float(x*(1-he)+y*he) for x,y in zip(a,b)); sky=dict(skyc=hx(mix((1.,.86,.80),(.80,.88,1.)),(.40,.50,.78)),skyb=max(bl*.86,he*.80),skyg=1.-.9*bl-.15*he); S.camera(0,0,0)
     S.shader(SKY,dict(skyt=W.sky[0],F=tuple(W.F),Rr=tuple(W.R),U=tuple(W.U),foc=float(W.foc),**sky))
@@ -104,11 +110,11 @@ def draw(S,t):
         for n in range(14):
             i=np.flatnonzero(ok&(STARS[:,3]==n)); k=STARS[i,2:3]
             if len(i): S.points(np.stack([x[i],y[i]],1),STARS[i,2]*62,np.concatenate([np.repeat(np.array([[1.35,1.12,.78]]),len(i),0),np.full((len(i),1),.95*he)],1),rot=STARS[i,4],img=f'assets/cut/s10/star{n:02d}.png')
-    ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.9,12.05,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,boat=places.boatxz(t),wade=float(sm(17.,18.,ss)*(1-sm(48.,49.,ss))),road=he,statk=(.8+.7*float(sm(10.9,11.4,t)))*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=hx(mix((.80,.72,.72),(.52,.59,.76)),(.74,.66,.72)),low=mix((.42,.15,.03),(.10,.10,.12)),hotk=.25+.30*he,wide=0.,mayk=1.,**sky)
-    S.fix.col[S.fix.leg,3]=float(W.look_d(S.fix.pos[S.fix.leg[0]])>1.75)      # the ox giant: we are through between his legs before they fill the picture
-    gu=0. if t<11.95 else pick(p,[(11.875,0.),(12.,-.10),(12.125,-.13),(12.25,.05),(12.375,-.02),(12.5,0.)]); S.fix.h[S.fix.giant]=11.5*(1+gu)      # he gulps
+    ss,su_,sy=statue(t); X,Z=at(ss,su_); inn=float(sm(11.45,11.6,t)); st=(float(X),sy+.9,float(Z)); un=dict(stat=st,boat=places.boatxz(t),wade=float(sm(17.,18.,ss)*(1-sm(48.,49.,ss))),road=he,statk=(.8+.7*float(sm(10.5,11.,t)))*(1.-inn),B=B,fogd=mix((52.+50.*float(sm(9.6,10.8,t)),),(21.,))[0],hole=places.hole(t),amb=hx(mix((.80,.72,.72),(.52,.59,.76)),(.74,.66,.72)),low=mix((.42,.15,.03),(.10,.10,.12)),hotk=.25+.30*he,wide=0.,mayk=1.,**sky)
+    S.fix.col[S.fix.leg,3]=1.; z_=max(0.,6.4-W.look_d(S.fix.pos0[S.fix.leg[0]])); S.fix.pos[S.fix.leg]=S.fix.pos0[S.fix.leg]+np.array([0,.62*z_**1.45,0]); S.fix.rot[S.fix.leg]=-.05*z_      # the ox giant takes a step over us: his feet go up over the lens before they fill the picture
+    gu=0. if t<11.5 else pick(p,[(11.375,0.),(11.5,-.10),(11.625,-.13),(11.75,.05),(11.875,-.02),(12.,0.)]); S.fix.h[S.fix.giant]=11.5*(1+gu)      # he gulps
     if t>10.:      # R19: every head in the queue turns after the golden statue
         q=S.fix; i=q.que; side=(q.pos[i]-np.array([X,0,Z]))@W.r0; q.w[i]=np.abs(q.w[i])*np.where(side>0,-1,1)*q.look[i]
     fp,fe=S.fix.flee(p); D=[S.fix.frame(W.r0,W.f0,extra=places.sway(S.fix,p)+fe,pos=fp),S.riv.frame(W,t,p,c),places.litter(S,W,t,p,(ss,su_,sy),inn),places.movers(S,W,t,p,c),S.riv.launch(W,t,p),places.sparks(S,W,t,c)]
-    W.frame(T,ground,join(*D),mid=places.actors(S,W,t,p,c),un=un)
+    W.frame(T,ground,take.alone(S,W,t,join(*D)),mid=places.actors(S,W,t,p,c),un=un); clean(S)
     S.post.update(vig=.45,vcol=mix((.16,.06,.06),(.10,.12,.24)),bloom=.55,paper=.35,sat=1.06,contrast=1.07,expo=1.12)

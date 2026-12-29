@@ -1,0 +1,137 @@
+@@ s38 | Two doors | wonder, worry (cannot choose), shock (there are two of him), wonder (me?), worry
+*Last repair of 29 December still running when this was written. The text follows scenes/s38/NOTES.md of 13:53; the finished file out/scenes/s38.mp4 of 13:34 is older and still shows six who bow with an arm out.*
+
+**Why it is there.** A vision with him in it: one thing can be in several places at once. He wants both doors, becomes two, then seven, and is one again.
+
+**What happens.** He stands in the painted night before two shut red doors. The left one opens ({0.4-0.95}) and rings of gold run over the floor; he points at it. The right one opens ({1.1-1.6}), its rings cross the first, and there are bright roads and dark ones. He cannot choose ({1.9}); a second Fool steps out from behind the first ({2.6}), they look at each other, and each runs to his door ({3.4-3.9}). Each becomes a line of light ({4.25}); the two lines run to each other, touch and are seven ({4.65}), and each runs down one bright road. At its end he stands, seven times ({5-5.1}). Six kneel to the one in the middle ({5.9-6.25}); he looks round, then lays a hand on his breast: me? ({6.75}). The right door shuts ({7-7.5}), the six go out ({7.6-7.9}), and he is alone ({8.1}).
+
+**The Compass or the hand.** The Compass hangs closed at his right hip; he does not use it.
+
+**Solomon.** On the list with this scene in it: "Replace the weakest concept between The loom, two doors, and the world like a glove." The world like a glove was replaced, this one stayed. Nothing about the picture yet.
+
+**Done about it.** New in version 3. The three viewers saw only a first build and could not say what he chooses or why the others bow. Since then the splitting, the lines of light and the kneeling were built anew. The changelist names it as the first scene to go if time runs short.
+
+**Weak points we know of**
+- {4.25-5.1}: line, meeting, seven roads and seven men in 0.9 seconds, still quick.
+- {3.4-3.9}: two brown wooden backs, small.
+- {7-7.5}: the door shuts by itself; nobody causes it.
+- {0-9}: that the thing at his hip is the Compass cannot be read here.
+- {9}: his face jumps at the cut: worry here, a calm smile in s39.
+
+@@ s39 | All his days | calm, shock (looks back), wonder
+**Why it is there.** A vision: time as one body. Every step he ever took is still there, and he meets the child he was.
+
+**What happens.** He walks in the night of gold stars, and with every step one more slat of himself stands behind him. Something holds him ({1.75}); he looks back and is shocked ({2-2.4}). We fly back along the long body of slats, round a page that is a globe, against time ({3.4-8.5}): the king in red ({4.4-5.15}), himself dancing with the Marotte ({5.2-6.1}), a boy who bends down to a snail ({6.4-7.2}), a small child that crawls ({7.55-8.25}). At the end of the tail stands the child he was, right before him. He lifts his blue hand, and it stays in every pose: a fan of nine arms ({8.75-9.75}). The child lifts its hand too. Both hold.
+
+**The Compass or the hand.** He holds up his hand to himself as a child; they do not touch. The Compass hangs at his hip.
+
+**Solomon.** On the idea: "All his days and rose window are very cool, and I still love the mathematical Geometer." Nothing about the picture yet.
+
+**Done about it.** New in version 3, shortened from 13 to 11 seconds; two days (a juggler, a jumping boy) went out so that the others stand clear.
+
+**Weak points we know of**
+- {8.5-11}: the end face is meant as wonder but reads grave, almost sad. This is the first thing to repair here.
+- {0-3.4}: one viewer saw only a coloured wall the first time; that it is his whole life came on the second look.
+- {6.1-6.4} and {7.2-7.5}: between two days the lens is fast.
+- {2-3.4}: his face is in profile and small.
+- {8.5-11}: far away, the solid Fool and the front of his body have the same colours and grow together.
+- s37, s38 and this scene are three times "he meets himself" in a row.
+
+@@ s40 | The rose window | no Fool; the mood is wonder, then overwhelming, then silence
+**Why it is there.** A vision, the top of the scale: space itself folds into itself, and out of the silence after it grows the Geometer.
+
+**What happens.** A round window of painted glass hangs in the night, with one small red room in its middle. The flat window swells into a deep one ({0.8-1.8}); the red room comes towards us ({2.8-4.2}), and we are inside, among glass beasts. In the far door is the window again. Then the fall ({5-8}): out of the red room, through a green, a blue, an amber one ({6.1}, {6.8}, {7.2}, {7.55}), then a room every quarter of a second, turning, with flying panes. At {8} black, and nothing. Then forty gold rings grow one after another ({8.35-9.55}), take the colours of the glass and fill to a white weave of 1200 rings ({9.15-10.65}).
+
+**Solomon.** On the idea: "All his days and rose window are very cool". Second critique: "Build an internal scale from trippy to REALLY TRIPPY". Nothing about the picture yet.
+
+**Done about it.** New in version 3. Viewers said the window did the same thing twice and the peak was missing; the second round became the fall. Its walls were dimmed so that it does not flash (1.5 flashes a second in tools/flash.py).
+
+**Weak points we know of**
+- {0-11.25}: with the beginning of s16 there are more than seventeen seconds without any person. The three viewers saw this scene before the fall was built.
+- {7.5-8}: single spots change between light and dark more than three times a second; the whole picture does not.
+- {9.1-9.45}: forty thin gold rings cross in the middle, the busiest picture of the end.
+- {8.6-9.55}: the rings follow each other so fast that one sees a wheel opening, not single rings.
+- The draft glass is a little softer than the drawn rings at the end.
+
+@@ s16 | The Geometer | wonder, shock (the light), sad (empty hand), crying (he sees her), sad (he decides), calm
+**Why it is there.** The third open hand and the turn of the story: everything is taken from him, he sees the one he misses, and he gives the Compass away of his own will.
+
+**What happens.** The white rings turn to plaster ({0.1-0.8}) and lie down as wings round a ball. One great eye opens ({4-4.7}) and looks at us, silent. At {6.1} it finds something: he stands tiny in its pupil, and we fall into it. He raises his head ({7.2}). Close ({7.9}): he stands before the eye, and a sheet of vellum comes down behind him. The light hits him ({9.1}) and throws his shadow on it; the wood of his body blows away as dust ({9.75-10.9}), and only the shadow stands. It pales to an ink drawing with a gold Compass and opens its eyes ({12.6}). The last colour runs from his sleeve ({14.35-15.3}). The Marotte lights up red in the pupil ({15.5}), and he weeps. A white hand comes in, open ({16.25-17}). Close to his face: he looks at the Compass ({17.75}), up at her ({18.5}), and his face lets go ({19.25}). He lays the Compass into the palm ({21.5-22.25}); the hand closes. A spark of her light comes into his empty hand ({24.35-25.3}); he smiles and lays it on his breast, and a seam of his jacket lights up from behind ({26.7-27.4}). The eye closes.
+
+**The Compass or the hand.** Third offered hand, the only one for which he lets go of the Compass ({22.25}). The Marotte in the pupil is the reason. The spark goes in where the thread comes out in s18.
+
+**Solomon.** "I still love the mathematical Geometer." Second critique, on the mathematical sequence: "you added the Fool into the frame, but I don't like him there. He doesn't need to exist on screen all the time." First critique: "If this "hand offering" story beat feels meaningful, and I think it could be cool, it needs to make sense." Nothing about this version yet.
+
+**Done about it.** The first half is new and belongs to the being; the Fool enters only as a reflection in the eye. After the fourth rough cut the near view of his face ({17.75-20.25}) was added, the spark got a clear end, and the rings at the beginning became shorter.
+
+**Weak points we know of**
+- {6.1-7.9}: he has only two poses in the pupil.
+- {10.25-10.85}: while the shadow changes its shape one sees two arms for a moment.
+- {16-16.25}: the hand comes in while his tear is still running.
+- {16.25-28}: the arm of the being has no elbow and bends like a neck; he stands on nothing, his lower legs are below the picture.
+- {21.5-24}: what the being wants the Compass for is not told; that the spark is her light rests on its colour and on her getting dimmer.
+- {26.3-28}: his hand on the breast is a mitten with drawn fingers.
+- Whether a new viewer sees a change of heart in the giving is not tested since the near view is in.
+
+@@ s17 | The blank page | sad (long, still), shock (small), happy, cry that is a smile, calm
+**Why it is there.** The lowest point and the turn: he has the crown and has lost everything, he lets the crown go, and the one who always loved him comes and gives him his colour back.
+
+**What happens.** Out of the dark of the hole we come past its burning edge onto the burst page ({3.25}): bare skin, a few rags of old paint, and the Fool as an ink outline without colour, his back to us. He looks into the tear ({6.6}), takes the stolen crown off his cap ({8.75}) and lets it drop into the hole; it never lands ({11.5-13}). For two seconds nothing at all happens ({14-16}). A bell rings outside the picture ({16}), then the red head of the Marotte leans in at the left edge ({17}); she hops to him, slips and falls flat ({19.6}). He opens his arms, she jumps, he catches her ({22.5}) and holds her cheek to cheek, crying and smiling, while colour soaks into him from her (to {25.5}). The hare climbs out of the tear with a daisy in its mouth and lays it at his knee ({28.4-29.4}), and five more small monsters look over the edge. He sees them, puts his open hand down beside the flower and smiles ({31.1}).
+
+**The Compass or the hand.** The tear is the one tear of the whole film. His colour comes from the Marotte. The hand now does good things: it lets the crown go, is held out to the fallen Marotte, closes round her, and lies open beside the flower.
+
+**Solomon.** First critique: "I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different." Second critique: "the portal itself is a motif that carries over so the ending makes sense." Nothing about this scene by name.
+
+**Done about it.** One tear drawn by one piece of code for the whole film, since version 2. The scene was not changed in version 3. All three viewers named the return of the Marotte among the best moments.
+
+**Weak points we know of**
+- {0.3-1.55}: the hole flashes up bright between two dark pictures; one viewer took it for a fault in the cut. The spark of s16 is not seen here.
+- {3.25-6.6} and {13-16}: two near-still waits. Two viewers wanted less of them; the third called the stillness earned.
+- {7} and {17.4}: his turns are swaps between two drawings. In the side view before {17.4} he has no legs, only a stump like a skirt; then crossed legs are there at once.
+- {14-23}: he is only half the picture high and the left third is empty skin, so his face is small when he hears and sees her.
+- {8.5-13}: his bare ink arms with pin discs look like planks.
+- {28.4-32}: the small monsters are dark violet on dark violet; the ducking at {30.5} is hard to see.
+- {25.1-27.2}: the tear on his cheek is large and smooth, like glass.
+- {3.25-3.75}: the whole empty page stands only half a second.
+
+@@ s18 | The mending | worry, calm, happy, a small "oh" at the thread, happy, calm (goodbye), happy, content
+**Why it is there.** Everything he broke gets well through many hands and his own thread, and then he chooses his place: in the margin with the odd ones, not in the middle of the picture.
+
+**What happens.** The great ones go home into the hole by themselves: the hellmouth with its queue ({0.5-2.75}); the black hand of the Reader, on which he lays his palm ({3.4-5}), and whose leaves keep his print; the white Geometer with the gold Compass ({7.4-9.1}). The little angel holds out her hand and he takes it ({10.25}). Four small monsters climb out over his open hand and stay ({12.4-16}). The grey painted child of the cave takes his hand and turns red ({17-18.9}); a paper devil joins them. The child points at his jacket: a loose red thread hangs from a seam with a warm glow behind it ({20.75}). He draws it out ({23-23.5}), it goes from hand to hand, the Marotte is the needle, and with five stitches all of them pull the hole shut ({25.75-30.9}). One still breath ({31-32}); the child puts a daisy into the seam. They wave and walk down over the lower edge ({33.1-34.5}). A pen draws the ruined land, colour runs out of the seam ({36.25}), and things get well: trees, brook, eyes in the walls that become windows, the flat house, the hats that fly off ({42.25}), the golden poet, who gives him his daisy ({44.5-47}). He sees the child's hand stretched up from the margin, sits down on the gold frame, takes it and steps down to his friends ({48.75-51.1}). A vine runs round the page (to {55.9}), until the whole living page is seen.
+
+**The Compass or the hand.** The open hand is taken here again and again: the Reader's, the angel's, the grey child's, and at last the child's from the margin. The Compass goes home with the Geometer. The one tear is sewn shut.
+
+**Solomon.** First critique: "we don't see anything being healed necessarily. As in.. did all of the crazy creatures get sucked back in before he sewed up the hole? Maybe this should be clear." They agreed that the small ones stay in the margins. Nothing about this version yet.
+
+**Done about it.** In version 3 the Reader's hand comes in place of the giant's, and jokes of the chaos end here. After the fourth rough cut: the many-headed one does not come here any more, the touch of the two hands is longer, the thread is thin wool from a row of stitches (it had looked like an open body), all stand still when the hole is shut, and nobody vanishes: they walk away.
+
+**Weak points we know of**
+- {0.5-2.75}: the hellmouth and its queue are brisk, and its shut jaws still show teeth.
+- {10-14}: at angel and hare his hand is still a mitten; the angel's face never changes.
+- {16.1-20.4}: cat, monk and the worried one are half out of the picture.
+- {24-34}: when he stands and pulls he stands on his toes.
+- {38-43}: goose, bucket and door are small, seen only by those who look for them.
+- {47.6-47.9}: on his way down he passes so closely before the poet that the two blue figures merge.
+- {48.75-51.1}: the turning jewel beside the two hands still draws the eye.
+- {53.25-57.5}: many jokes of the chaos sit in the border of the last page; most are small and coloured like the leaves.
+
+@@ s19 | The book closes | calm (the Fool only watches and bows his head; the acting belongs to the snail)
+**Why it is there.** Goodnight: the smallest creature of the film shuts the last hole and puts out the light, and the world of the margin turns out to be real.
+
+**What happens.** The whole mended page stands and is alive: the giant head chews, the paper lantern swings, the sow lifts her front, the sun opens one eye ({0-2}). We go in to its foot, where a last violet hole glows at the end of the seam. The painted snail creeps to it ({2.5}), looks at it and lays its foot on it ({4.25}); the light goes out step by step ({4.5-5.1}). Then the snail crawls over the edge of the page ({6.4}) and is no longer paper: wet, golden, alive on a real wooden table. It looks up at the Fool, and he bows his head to it ({7.4}). In one movement back we see the book in candlelight while leaves full of apes and beasts turn ({7.5-11.25}). The book closes with a thud and the snail ducks ({12.75}). It comes up again, lays its nose to the closed book with shut eyes ({14.1-14.7}), draws breath, blows out the candle ({15.7-16.3}), and all is dark ({17.4}). After {17.5} come two seconds of black, in which the last bell rings out (`tail` in edit/film.json, not part of the scene).
+
+**The Compass or the hand.** The last hole of the one tear is closed here. The Marotte sits at his side, and the red child and the paper devil are hand in hand.
+
+**Solomon.** Nothing about this scene itself. On the jokes: "Yes to the second question of the running jokes ending on the last page".
+
+**Done about it.** In version 3 the last page stands for a second and a half more, four large jokes act one after another, and the snail on the table is a modelled body instead of a flat picture.
+
+**Weak points we know of**
+- {0-1.75}: the four jokes lie far apart; one viewer sees two or three of them. The small ones are for a second look.
+- {5.5}: the paper snail turns as a thin strip.
+- {6.4-7.1}: the line between paper and flesh can be read as water.
+- {7.1-7.6}: the goodbye is small: he only bows his head.
+- {0-8.5}: the paper devil stands before the stick of the Marotte, so that the stick seems to come out of his head.
+- {9-12.75}: leaves and cover move by themselves, no hand and no wind; {10.2-10.85}: three leaves go too quickly to see their pictures.
+- {13-13.25}: the clasps close at the dark right edge and are hardly noticed.
+- {15.7}: from drawn back to blowing in two pictures, quick.

@@ -1,5 +1,18 @@
 """the ox giant's legs, in memory only: the bare cream paper between ring and foot is painted shut, and the flat brown gets a round shadow and pen strokes. Called once by flight.setup"""
 import numpy as np,cv2
+def swap(J,A):
+    """order of 29 December. Out of the crowd go the bent man with the pale hat, the one with the crutch and the man with the head of a jug; a winged frog, a beaked hound and a devil with a stove on its head have their places in every list (current, draught, wide picture).
+    Their cells, and three that nothing uses, take the six bearers of the statue (bake_bear.py)"""
+    from PIL import Image
+    free=[J[n]['layer'] for n in('mason_hat','pegleg_dancer','jug_man','lantern','ears_knife','army_cauldron')]
+    for o,n in(('mason_hat','hell_hound'),('pegleg_dancer','frog_moth'),('jug_man','stove_cap')): J[o].update({k:J[n][k] for k in('arr','layer','uv','w','h','px','face')})
+    for i,l in enumerate(free):
+        im=Image.open(f'assets/cut/s30/bear/{i}.png').convert('RGBa'); N=A.shape[1]; h=N-16; w=round(im.width*h/im.height); a=np.asarray(im.resize((w,h),Image.LANCZOS)); x,y=(N-w)//2,8; A[l]=0; A[l][y:y+h,x:x+w]=a; J[f'bear{i}']=dict(arr=0,layer=l,uv=[x/N,y/N,(x+w)/N,(y+h)/N],w=w,h=h,px=h,face='left' if i in(1,2,4) else 'right',trad='',pose='')
+def bark(a,b):
+    """a: the ox giant after ink(); b: a trunk of the winter wood (premultiplied). He is a walking tree now: bark instead of skin, everywhere"""
+    H,W=a.shape[:2]; x0,x1=int(b.shape[1]*.42),int(b.shape[1]*.58); t=b[int(b.shape[0]*.12):int(b.shape[0]*.80),x0:x1,:3].astype(np.float32).mean(-1)/255; t=cv2.resize(t,(W//3,H)); t=np.concatenate([t,t[:,::-1],t,t[:,::-1]],1)[:,:W]; t=t/max(t.mean(),1e-3)
+    al=a[...,3:].astype(np.float32)/255; L=(a[...,:3].astype(np.float32).mean(-1)/255/np.maximum(al[...,0],.02)); L=np.clip(L*1.0+.06,0,.8)*np.clip(t,.35,1.9)
+    a[...,:3]=(np.clip(L[...,None]*np.array([.44,.62,.46],np.float32),0,.55)*al*255).astype(np.uint8)
 def ink(a):
     """a: (H,W,4) premultiplied uint8, changed in place"""
     H,W=a.shape[:2]; al=(a[...,3]>120).astype(np.uint8); c=a[...,:3].astype(np.float32)/255; y0=int(H*.62); y,x=np.mgrid[0:H,0:W].astype(np.float32)

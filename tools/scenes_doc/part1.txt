@@ -1,0 +1,271 @@
+@@ s01 | The book opens | no figure; the mood is quiet wonder
+**Why it is there.** It tells the viewer what the film is: a painted old book opens by itself in candle light, and we go into it.
+
+**What happens.** Black; at {0.1} a candle flame and an empty snail shell are the only things in light, until about {0.7}. Then the table comes up: a closed leather book with brass clasps, ink, two dishes of colour, a spool of red thread with a needle. The two clasps spring open ({1.2} and {1.6}). At {2.5} the heavy board rises by itself, falls and lands at {4.25} with a thud and a ring of dust, while three blank leaves turn. From {5.3} the painted page is free: a border of gold ivy with nobody in it, in the middle a river in May. From {6.5} we fall into that picture; at {8.3} it fills the frame and is the first frame of s21.
+
+**Solomon.** First critique: "The beginning is great aside from the length." "I would love a bit longer beginning". Second critique: "The beginning is longer and I like the scenes and the length of the intro." Also: "No words at all".
+
+**Done about it.** Since version 2 the four pictures of the year (s21 to s24) follow the book. Nothing was changed here in version 3.
+
+**Weak points we know of**
+- {5.9-6.5}: the whole page with its plain border is seen for little more than a second and never stands still; the ending needs us to remember it.
+- {1.2-2.1}: the clasps are dark and small, their opening is hard to see.
+- {3.6-8.3}: turning leaves and the fast approach are sharp in every frame; only the falling board has motion blur.
+
+@@ s21 | May, the river | ease; a fright and a laugh (a goose lands in the boat); a greeting
+**Why it is there.** We have gone into the book and find a world where people make music, laugh and greet each other; the viewer has to love it before it is in danger.
+
+**What happens.** The May page of a book of hours comes alive: a boat with music on a river, riders on a bridge. From {0.75} a goose comes in from the upper right and lands on the bow at {1.5}. The bow goes down, everybody is thrown towards it and holds on, the water jumps out of the drinker's jug. Until {2.5} all sit still and the goose looks at them. The boat swings back, the rest of the jug goes into the face of the man in blue ({2.6}), the goose honks ({3-3.5}), and the lady and the man in blue laugh (to {4.4}). At {4.4} the falconer on the bridge takes his hat off to the lady, and she waves back (to {5.25}). At {5.25} he throws his falcon; it dives behind the boughs of the boat and is back on the glove at {7}. The goose sees it and leaves ({6.1}). The lady plays again ({6.9}), a swan crosses in front, the riders go on, and the picture is cut while all this is still moving.
+
+**Solomon.** Second critique: "The boat floats in and sits for a few seconds." "I want more happening. Not crazy busy and chaotic, just more dynamic." "But, I love the birds." Nothing about this version yet.
+
+**Done about it.** In version 3 the boat never stops, everybody has work, one thing leads at a time. The goose is the one big event; the falcon and the swan are new.
+
+**Weak points we know of**
+- {4.1-5.25}: the greeting happens in two places far apart, his in the upper left corner; who watches only the boat sees her answer first. Her painted mouth does not smile.
+- {1.5-4.4}: the splash of the hull is small, and ferryman, flute player and third man laugh only with head and body.
+- {5.25-7}: the falcon is quick and is hidden behind the boughs for a quarter of a second.
+- {0.4}, {5.25}, {6.9}: one never sees the pole touch the water.
+- Two of the three viewers found the four pictures of the year a little long before anybody matters. Not followed, because Solomon likes their length.
+
+@@ s22 | July, the hay | good tiredness; thirst; a start (the hare); back to work
+**Why it is there.** People work together and somebody looks after them; the good world becomes warm and human.
+
+**What happens.** The July page: a hay cart, a meadow, two mowers in front. They mow in turn, and every stroke lays down a row of grass (red at {0.1}, {1.6}, {3.1}; the other at {0.75} and every one and a half seconds to the end). From {1.1} a woman comes out from behind the hay with a jug and holds it up ({3.4-4.5}). At {4} the man in red stands up and wipes his brow, at {5} both hold the jug, from {5.4} he drinks. At {5.5} a hare looks out of the grass, at {6} it leaps and runs between his legs ({6.25-6.5}). He starts up and the drink splashes ({6.4}); the hare goes under the horses' noses and out at the left ({7.4}). He gives the jug back ({7.25}) and bends to his scythe. Boy, cart, raker and horses work all the time.
+
+**Solomon.** Second critique: "The farmers farm for a moment, and then everything gets very still." Nothing about this version yet.
+
+**Done about it.** In version 3 the grass really falls, nobody stops working, somebody drinks, and the hare is new.
+
+**Weak points we know of**
+- {4-8.5}: the man in red mows only three strokes in all; the second man goes on alone and does not notice the hare.
+- {4-7.5}: the men stay on their spot; standing, the man in red still looks half kneeling, and his eyes are under the hat.
+- {1.1-3.4}: the woman is painted from the front while she goes sideways, and she is a little softer than the men.
+- {6-7.4}: the run of the hare is five drawings, seen three times.
+
+@@ s23 | November, the yard | steady work; a start and wonder at the pigeons; back to work
+**Why it is there.** The poor and cold side of the same good world. It also shows the yard that is broken open in s28.
+
+**What happens.** The November page: a farmyard with a dovecote and a bare tree. Two men beat straw in turn (blue at {0.75}, red at {1.5} and so on); a woman strikes flax, a man threshes in the barn, a woman feeds two hogs, pigs run and root. From {1.5} three pigeons, one of them white, come down to the straw beside the man in blue and pick. He strikes hard right beside them ({3.75}), and they go up past his face ({3.9}). Then the whole flock rises ({4.25-5}). The men stop: blue looks up with his mouth open and a hand on his hat, red points with his whole arm (to {5.75}). They work on while the flock lands. The white pigeon comes back alone to the same place in the straw ({7}); blue has his rake in the air, strikes ({7.75}), and it only hops and stays.
+
+**Solomon.** Second critique: "the people sort of barely move or just stand there." "But, I love the birds." Nothing about this version yet.
+
+**Done about it.** In version 3 everybody in the yard works, the pigeons get a cause that is seen, and the work goes on after them.
+
+**Weak points we know of**
+- The two tools look like a spade and a rake; the man in red lifts his only to the knee.
+- {5-6.4}: in front of the roofs the flock is a cloud, not single birds.
+- {7-8.5}: nobody's face reacts to the white pigeon; the joke rests on the raised rake.
+- One front leg of the pig in front is much darker than the pig and looks loose (seen again in s28).
+- {8.5}: s24 begins with a man in red and a man in blue at nearly the same places; for a moment they look like the same two people.
+
+@@ s24 | Winter, first snow | wonder; then being safe
+**Why it is there.** The last quiet picture before the story: a man has time for a snowflake, and there is a lit window to go home to.
+
+**What happens.** A winter wood by daylight. The older man chops twice at a pole ({0.6}, {1.25}), the younger one ties a bundle; the camera leans in on the older one. At {1.5} the first snowflake comes down; he lets go of his hook and holds out his open hand. From {2.25} the flake lies in his palm, large in the picture, and he looks at it until it melts ({3.5}). Cut ({3.6}): the whole wood, evening begins. He goes to his friend, lifts the bundle and lays it on his back ({5.1}). They go home behind the oak, the younger first. A lamp grows in the window ({6.25}), the door opens ({7.25}) and shuts behind them ({8.7}); three far lights answer. Nine geese cross the rose sky (clearest {4.4-6}). A crow comes in, lands on the bare tree and a clump of snow falls ({9.75}). Then only snow, smoke and lit windows until the hard cut into spring.
+
+**The Compass or the hand.** The older man's open hand with the flake is the first open hand of the film that is held for its own sake. No document says that it is meant as part of the open-hand motif.
+
+**Solomon.** Second critique: "I like the Winter scene. It's very pretty. You could have some birds flying or something else interesting there, but keep it mostly quiet like it is." Nothing about this version yet.
+
+**Done about it.** The geese and the crow are new. The flake is seen near now, and one man lays the load on the other's back.
+
+**Weak points we know of**
+- {4.5-4.6}: his hand is just above the bundle, not yet on it.
+- {6-7.1}: first one man, then the other is hidden behind the oak.
+- His painted face cannot smile; the wonder comes only from head, hand and stillness.
+- {3.6-9.1}: white ground and night come within about five seconds.
+- {10-11}: one viewer found the last second of empty snow too long.
+
+@@ s02 | The good valley | delight, shock, happy (kind), delight (waiting to be seen), sad
+**Why it is there.** We come to love the crooked, busy valley, meet the Fool, and learn the one thing he wants: to be seen.
+
+**What happens.** A wide spring valley; a red butterfly and a dog lead us to the right, past a boat with musicians and sheep, to a woman painter ({4}). The butterfly sits on the poet's loose page and the dog takes it ({6.5}); his hand stays empty ({7.5}). At the half-built house a thatcher hammers, a boy climbs with straw, a man in red digs. The dog runs under a lad with a plank ({8.75}); the plank knocks off the red man's cap ({9.5}) and it lands on a pig ({10.75}). The first thatch lies on the roof ({12.25}), and the sparrows fly up. The camera waits on an empty path, then the Fool skips in talking to the Marotte ({13.6}), falls over a snail ({17.1}), kneels and puts it back on its feet ({18.6}). He sees the people ({19.6}), leaps ({21.4}) and stands before them with arms wide ({22}). They go on working. The poet lifts his eyes and looks at him ({22.4}), then raises his red book before his face ({23-23.5}). We go close: the Fool's face falls ({24.5}), still until {26.4}, and he turns slowly to the sad Marotte. He turns his back ({28}), walks away bowed and goes behind the first tree of a dark wood ({30.4-31.2}).
+
+**The Compass or the hand.** No Compass yet. The Marotte is his only friend. He has his own eyes. The raised red book is the hurt the whole story grows from; the poet makes it good in s18 with a daisy.
+
+**Solomon.** First critique: "The Fool's introduction is very fast and we don't get a sense of him." Second critique: "Same with the builders." (they become still) and "The expressions are actually readable". Nothing about this version yet.
+
+**Done about it.** Version 2 made his entrance slow. In version 3 the builders really build (roof, ladder, straw), sparrows fly, the poet is seen walking to the house, and he looks at the Fool before the book goes up. All three viewers named the book and the face as one of the best moments.
+
+**Weak points we know of**
+- {22-23.9}: one straight arm with a closed fist can mean "look there"; the pose is quite still for almost two seconds.
+- {17.4}: lying flat, his shoes rest on the upturned snail.
+- {23}: the poet's small reading book becomes the large red one in one pose.
+- {13.6-14.5}: at his entrance the post of the house stands behind him; {26.7} and {28}: the turning poses are narrow.
+- {12.65-13.2}: the camera hurries from the roof to the path.
+- {20.5-23.9}: the end of the lad's plank stays at the left edge, the lad is out of the picture.
+- The musicians in the boat and the woman painter move little.
+
+@@ s03 | The dark wood | worry, wonder, a kind smile (curious), wonder
+**Why it is there.** From the friendly day into the dark: the light calls him for the first time, and his only friend says no.
+
+**What happens.** Dark trunks slide apart and at {1} the Fool comes out behind one, careful, step by step. One pair of yellow eyes after another opens around him ({1.25-3.1}). He lifts his head and all of them shut at once ({4.6}); for a second nothing moves. Then a gold light begins between the trees and only grows ({5.6}); his face opens in wonder ({6.4}), and even the cock's head on his cap turns to look. The Marotte turns to him and shakes her head: no ({8.25-9.9}); he looks down at her, smiles, and looks at the light again ({11}). He holds out his hand and goes up the hill ({11.75}), stands black against the light ({13.25}), and we fly past him until one gold spark is left on black ({14.1}).
+
+**The Compass or the hand.** The light is the Compass, seen from far away; nobody can know that yet. His open hand goes out to it for the first time. The Marotte warns him with a clear no, so what he does in s04 is his own choice. He has his own eyes, no crown.
+
+**Solomon.** Nothing about this scene itself. The scene is the one of version 2.
+
+**Weak points we know of**
+- {4.6-5.6}: the shut lids are pale almond shapes and can look like blank open eyes.
+- {1-3.3}: in the wide view his face is small; only his careful posture says that he is afraid.
+- {4-5.6}: the pair of eyes far right touches the edge of the picture.
+- {8.5-11.5}: the gold on the grass right behind his open hand can look as if his hand sets fire to it.
+- {13.5-13.75}: the flight past him is very short, and the hills in it are plain strips.
+- His body is drawn differently here (belted coat, ink lines) than in s02 and s04; {13.25}: as a black figure the Marotte is hard to recognise.
+
+@@ s04 | The relic | worry, delight, wonder, worry (one look back), wonder, power (gold eyes), mad (the grin); the child: glad, afraid, grey
+**Why it is there.** Somebody sees him at last, but he lets go of his only friend to take the Compass, and does the first harm.
+
+**What happens.** The spark becomes a glint in a ruined vault, where a giant stone hand holds the golden Compass; four painted figures on the wall open their eyes behind his back ({3.4}). The smallest, the acorn child, waves ({4.75}) and he waves back, delighted. Then the Compass lights up ({6.5}), he climbs the stone fingers towards it ({7.9}), and the child reaches out of the wall and holds his fingers ({9.6}), but he pulls himself free ({12.25}). His hand opens and the frightened Marotte lies on his palm ({13.5}); she falls ({14.5}), the palm is empty, then it closes round the gold ({16.1}). She lies on the floor and looks up ({17.4}) while the Compass lifts him and draws a gold ring round him ({18-19}). His eyes open as gold rings ({20.25}) and he grins ({21.4}). The ring jumps over the child ({22.9}), it turns grey and its hand is torn from its sister's ({23.6}); at the end he hangs in the ring, gold-eyed ({24.75-26}).
+
+**The Compass or the hand.** The first meeting with the Compass. The hand that wants the light is the hand that holds the Marotte, so he must let her go: his first wrong choice. The child's open hand, left empty at {12.25}, comes before all the later offered hands. The ring closes for the first time ({19}). Gold eyes from {20.25}: the Compass has him.
+
+**Solomon.** Nothing about this scene itself. About its subject, in the first critique: "Everything he does with the compass is very confusing except for at the very beginning with the bread and the house."
+
+**Done about it.** Only one thing is new in version 3: where the stone hand was cut so that one upright finger was left, it now shows its other fingers or is not in the picture ({16.5-19} and {24.75-26}).
+
+**Weak points we know of**
+- {7.9-8.9}: the climb is only three small poses, and his face cannot be read.
+- {17.6-19.5}: while the ring is drawn he is about a seventh of the picture high: the ring reads, his face does not.
+- {16}: the half closed hand has fingers like sausages; it lasts one pose.
+- {9.6-12.2}: his own hand is hardly seen in the child's fist.
+- {4.25}, {6.9}, {10.1} and {11.1}: when he turns his head it is one narrow pose, half as wide.
+- {23}: the light of the ring washes out the child's face for two poses, just when it is hit.
+- {26}: he ends with a wide grin and s05 begins with a calmer smile.
+
+@@ s05 | Miracles | delight, wonder, power (gold eyes); the Marotte: joy, then sadness
+**Why it is there.** The Compass gives him power that looks like kindness, people love him and crown him, and the crown takes his eyes: the turning point.
+
+**What happens.** The Fool hangs in a ring of light that turns out to be the rim of a sleeping sun; at {0.5} it opens its eyes, the clouds fly off, he lands on a stump ({1.5}), and at {2.6} his own eyes come back, delighted. He opens the Compass ({3.9}), draws a circle round one loaf, and it becomes a heap that rains down on the hungry people ({6-7.75}). At {8.25} a cloud rains into a broken roof on a man bent under his beam; one circle, the rain is gone, a whole roof hangs in the air and sits down ({10.75}). He leaps on to the stump before a red sun disc ({12.5}), the square kneels, and two men hold up a crown. He looks at it with wonder ({15}) and puts it on ({17}). It is too big and drops over his eyes ({18.25}); when he pushes it up at {19} his eyes are gold and he smirks. The Marotte beams up at him from below ({20.5}), he does not look at her, and her smile falls ({21-21.4}).
+
+**The Compass or the hand.** The Compass draws a circle and something good appears. The gold eyes come from the crown at {19} and mean from here on that the Compass has him. The Marotte is the first to see it.
+
+**Solomon.** On version 1: everything he does with the Compass is "very confusing except for at the very beginning with the bread and the house". So bread and house were clear. Nothing about it since.
+
+**Done about it.** Bread and house were kept and made simpler in version 2. The scene was not changed in version 3.
+
+**Weak points we know of**
+- {14.75-17.75}: the crown is held up by four sleeves that come out of empty blue, and the empty hands stay up after he has taken it.
+- {10.75-12.25}: the roof is mended and the man is grateful at once; one viewer wanted a look between them. At {12.25} there is a jump from the house to the stump.
+- {13-13.75}: the wave of kneeling is small in the picture.
+- {3.4-5.1}: the upper arm in blue shows its round pinned end.
+- {22}: the kneelers in front are larger and rougher than the crowd and hold up empty hands; the same villagers stand on both sides.
+- {5.1-14.5}: bread that multiplies, a sun like a halo and kneeling people can be taken as a parody of Christ. The director knows it and keeps it.
+
+@@ s06 | Order | power, concentration, anger, sadness with his own eyes, blankness; the painter: glad, afraid, crying behind a painted smile
+**Why it is there.** With the crown on he makes the whole world straight and equal, sees for one breath what he has done, and the Compass takes that away as well.
+
+**What happens.** The village square of the scene before is pulled up like a painted cloth ({0.25-1}), and behind it lies the crooked green valley. From a hill he strikes three times with the Compass: the river snaps straight ({2.4}), fields and trees become squares and rows ({4.4}), houses and equal towns stand up and a gate comes down ({6.4-7.25}). Close, with his tongue out, he squeezes a crooked house flat ({9.4}); a man looks out of a hatch and gets a hat ({11.1}). At {12.6} the same hat lands on everybody and the same smile appears on every face, then a wall of his portraits claps in ({13.9}). A painter has added a poppy to her portrait of him; all portraits turn angry ({16}), she paints the flower out ({17}) and a tear runs over the painted smile. At dusk he finds the last crooked poppy, pulls it straight, and it breaks ({20.75}); for two seconds his own eyes are back and sad ({21.25-23}), then gold runs down from the crown over them and he drops the flower. A gold line shoots up out of the cut stem ({24.4}) and leads to the tower.
+
+**The Compass or the hand.** The Compass is the tool of each stroke and squeezes the house. Eyes are gold, except from {21.25} to {23}, the only time between the crown and the hole in the page that his own eyes return.
+
+**Solomon.** Nothing about this scene by name. Asked whether the nose of the possessed king should be softened: "Yeah, maybe soften the nose in close shots."
+
+**Done about it.** In version 3 only the nose is new, on him and in all his painted portraits.
+
+**Weak points we know of**
+- {1.4-7.75}: his face is small, only the body tells what he feels; he seems to hang before the hill; the Marotte is a small forgotten thing at the left edge.
+- {0.25-1}: the cloth is not understood as a cloth.
+- {7.75}: he holds the Compass in the other hand than on the hill, and beside the hut he is suddenly a giant.
+- {11.4}: the smile of the man in the hatch is hidden by his beard.
+- {13.9-15}: ring and rays make the portraits look like pictures of a saint; {15-19}: slits between them show bits of green.
+- {17.5-19.1}: one viewer wanted half a second more on the painter's tear, and half a second more on the fallen poppy at {24.1}.
+- {19.9-24.1}: his forearm ends in a large round elbow with a pin, beside the best face of the scene. At {20.75} the fist hides the break.
+- {24.4}: nothing in the story explains the gold line out of the stem; it serves the next scene.
+
+@@ s07 | The tower | nothing at all, wide golden eyes; the Marotte: hope, joy, worry, terror
+**Why it is there.** He sits as high as one can sit and drops the only one who loves him because the Compass calls; with her fall the story turns downwards.
+
+**What happens.** On a line of gold light his hand sets the Compass ({0.5}), and stones clap together into a tower round the line. The camera rises in one movement past a man in a treadwheel ({4-6.4}), an endless red robe and two trumpeters ({6.75}), up through a gold cloud to the one who wears the robe: the Fool on a throne with a halo like a saw blade ({9.5}). The Marotte stretches up to him with her bells ({11.4}); he turns his head, takes her, and she lays her cheek on his ({13.9}), but his face does not move. He holds her before him, his head tilts, and her smile falls ({16.25}). The Compass in his other hand flares ({17.1}), he turns to it, his arm drifts out over the dark, and the hand opens ({18.6}). The camera stays on his gold stare and the empty open hand until {20}. Then it goes down after her, past cloud, trumpeters, wheel and yard, through the torn edge of the ground ({22.5}) into brown earth.
+
+**The Compass or the hand.** The Compass builds the tower and gives the reason for the drop: it flares, he turns to it, then lets her go. His own empty open hand is held for more than a second; it belongs to the deed, not to an offer. Eyes gold in every frame.
+
+**Solomon.** First critique: his eyes "should be yellow and crazed through this entire phase once we see the tower scene and its clear he's been totally overcome". Third pass: "Yeah, maybe soften the nose in close shots."
+
+**Done about it.** Wide golden ring eyes in every frame and one unmoved face since version 2. In version 3 only the softer nose is new.
+
+**Weak points we know of**
+- {11.4-18.6}: the eyes are gold but the face is quiet, so it reads as cold and absent rather than "crazed".
+- {17.1-17.9}: that the Compass calls him is only half seen: gold glow on a gold disc.
+- {18.6-19.1}: the drop itself lasts half a second, with the camera at its widest and her face small.
+- {15.4-17}: why he tilts his head is not clear. {14-15.1}: her cheek does not quite touch his.
+- {12.25} and {17.4}: the turning head gets as narrow as a card for two poses.
+- {1.2-4.2}: the three stone carriers are one man in different hats.
+- {21}: she covers the trumpeter on the right, and each floor of the fall is seen for only about half a second; {22.5-23}: the stones in the earth are all the same stone.
+
+@@ s08 | The city of eyes | the man in blue: joy at a flower, fear; the king: satisfied power, one second of doubt, no, madness; the old Fool in the glass: sad, begging
+**Why it is there.** It shows what his power has become: nobody may look at anything but him, and in the mirror he wipes out who he was.
+
+**What happens.** The Marotte falls into the king's city ({1.4}); one window opens an eye ({2.1}), then all of them. Trumpeters bring in his golden statue, all eyes turn to it ({3.4}) and everybody bows ({5}), except a man in blue who has seen a daisy. He picks it and smells it; the great eye of the palace finds him ({8.75}), its beam touches his shoes and he slowly turns to gold ({9.75-13.25}), only the daisy stays white. Above him the king looks down from his window and slowly smiles ({15}), then turns to his mirror. The reflection moves with him, then loses robe, crown and golden eyes ({17.6-18.1}): there stands the Fool as he was, with motley and Marotte, and lays his open palm on the glass ({19.9}). The king sets the Compass on the face and draws a circle round it ({21.9-23.75}); the face goes black, the palm slides down, the king grins ({25.1}). We go into the gold ring ({26.1}).
+
+**The Compass or the hand.** His fist leads the Compass all the way round the face: here it is a weapon against himself. The palm on the glass is an open hand held out to him by himself; he refuses it. Gold ring eyes in every frame of the king; the old Fool has his own eyes and still carries the Marotte. The golden man with the daisy comes back in s18.
+
+**Solomon.** On version 1: "The mirror with his face turning black with a circle in it. I don't understand this." Nothing about the new mirror by name since. On the nose: "Yeah, maybe soften the nose in close shots."
+
+**Done about it.** Version 2 made the mirror new. Version 3: the softer nose, and the king's arm at the mirror is a red sleeve with white fur and an elbow (it was a long blue arm that looked stuck on).
+
+**Weak points we know of**
+- {0.4-1}: the city is seen whole for only half a second.
+- {4.4-6.1}: the bowing crowd and the man in blue are small; one easily misses that he does not bow. {6.1-8}: the great eye is cut by the upper edge.
+- {18-23.7}: the king's short nose and the longer nose of the old Fool stand side by side. It is meant so, but it can be noticed.
+- {21.4}: the red arm is there from one pose to the next; its red is a little lighter than the robe.
+- {14.9-15.9}: a pale slit in the king's robe at the lower right.
+- {22.1-23.7}: his fist hides the lower left of the face in the glass.
+- {18}: that the man in the glass is his own past is clear only to one who remembers the motley from the beginning.
+- {1.4-3.1}: the Marotte sees it all and is afraid, but nothing follows from it in this scene.
+
+@@ s09 | The ritual | greed, triumph, shock, panic, fear
+**Why it is there.** The turning point of the film: his greed makes a hole in the page, and greed becomes terror.
+
+**What happens.** Out of the gold ring grow the sun and the paper wheels of heaven, and his tower rises among them (to {4.5}). He plants the Compass ({5}), one leg swings over the top, and it draws a great circle, far beyond the painted frame, round the whole page (from {6.2}). Close on his face: the burning point passes behind him and his grin grows ({8.1-9.9}). The circle closes ({10.75}), he leans on the point and it goes through the painted sun ({14}). A thread of violet light stands up out of the hole ({15.2}). The gold rings of his eyes crack ({16}), break and fall ({16.4-17.8}), and he only stares until {19}. He drops the Compass; a horned face pushes up under the floor, he leaps on it and presses it down, and two small horned heads run off ({21.75}). A huge horned head and two clawed hands lean against the sky from behind ({22.6}). He ducks; the first cracks open ({23.6}). At {24.1} a column of light shoots up out of the hole and throws him back, and everything gets tighter until the cut.
+
+**The Compass or the hand.** The Compass draws the great circle and pierces the page; from here on it is the thing that did the damage. The gold eyes end here ({16.4}) and do not come back. The hole of the whole film opens here; it bursts in s26, along his own circle.
+
+**Solomon.** First critique: the opening of the portal "should be a huge shift from his power hungry state" to "AHHHH what did I do?????". Second critique: "New portal scene is great.", but "it should be even more chaotic. World shaking."
+
+**Done about it.** Version 3 cuts the scene from 29.5 to 25 seconds: it ends on the held breath, and the tearing page is now the first hit of s26. New are the softer nose, the gold that breaks into pieces, and heads and hands behind the page that are drawn like a woodcut.
+
+**Weak points we know of**
+- {23.25-24.1}: he ducks and holds for five poses only, and the cracks open meanwhile. One viewer wanted one more breath on the page before it bursts.
+- {22.6-24.1}: horned head and hands have no body; one viewer saw separate cut-outs beside the tower.
+- {24.1}: the arrival of the light is a small blow of its own less than a second before the great one.
+- From {19} on: in the wide shots his nose is the old, longer one.
+- {15.6-19}: the close view is nearly black, the wide views are orange.
+- What he hopes to get from the hole is not told.
+- {0.25-15}: the wheels carry numerals and signs of planets and stars, an open question about the rule "no words".
+
+@@ s26 | The burst | shock, worry (one climbs over him), shock; palm out: STOP; hands on his head
+**Why it is there.** The page bursts and everything comes in at once: the first blow of the chaos he has let loose.
+
+**What happens.** The last picture of s09 lies as a painting in its page on the dark table; a slit of light runs round along his circle. HIT ({0.6}): the painting flies to pieces, and he is thrown up at us with the torn-off top of his tower. Before the open hole he lands ({2.4}), the tower tips, the Compass slips away and he catches it ({3.25}). Hell's mouth snaps up a white devil ({3.9}); a black devil hooks the tower and pulls ({4.75}); a giant hand stands over the king, does not want him and takes that devil ({5.25}). Near, he thrusts out his arm: STOP. A river of bodies breaks on his palm ({5.6-7.5}); a white one wipes its feet on his sleeve and climbs over his crown ({6.4-7.5}); a great horned head comes up. Then the whole page ({8}): three who come back later each have a moment: the Reader of black and gold leaves ({8-9.25}), the golden angel, who looks at him ({8.75-10.1}), and the winged eye, with the good valley in its pupil ({10.1-11.6}). Silence ({11.6}): from above the valley, a man ploughs, one white feather falls, and the straight edge of a shadow comes in from the top ({12.1}).
+
+**The Compass or the hand.** The Compass is thrown up after him and he catches it; he lets it go to hold his head. His raised palm is the sign for "stop" in all the chaos scenes. He has his own eyes, but still the crown and the red robe.
+
+**Solomon.** On the idea: "Great". Second critique: "I mean he just opened up a dimensional void, and still it's very slow and calm and readable." "The chaos should start the moment the portal opens and everything comes out." Nothing about the picture yet.
+
+**Done about it.** New in version 3, in the place of The flood (s10). The viewers do not call the chaos calm any more. After the fourth rough cut one figure that could be misread and the many-headed one were taken out, and Reader, angel and eye got more time.
+
+**Weak points we know of**
+- {7.25-8}: the horned head is a flat picture; it comes, it does not turn.
+- {8-11.6}: the three great ones still come close together; whether a viewer knows them again later is not tested since the change.
+- {11.6-13}: the meadow at the upper left of the valley repeats itself, and trees and houses are seen from the side though we look down.
+- {1.75-11.6}: many small events are built for a second viewing (a knitter, an umbrella, fish with a bucket). Nobody can follow them the first time.
+
+@@ s27 | Hell lands on the valley | fear with teeth clenched, holding on; the ploughman: looks up, ducks, terror
+**Why it is there.** The disaster reaches somebody we know: hell falls on the first picture of the valley, and the king tries to hold both together with his own hands.
+
+**What happens.** The first picture of s02 under the edge of the shadow. All beasts stop ({0.4}), the ploughman takes off his cap and looks up. Low, from the side ({1.9}): the sky glows, a burning painting comes down and hits ({2.6}); the ground rises and crumples like paper ({3.4}). The ploughman hangs on his plough; a winged red jaw takes him by the shoulders of his coat ({4.75}), lifts him, and we see his face large under the open jaws ({5.75-6.5}) before both go up and out. The top of the castle breaks off and lands ({7.2}); beside it the painter paints on calmly. Then the king ({7.6}): a torn edge of each painting in his fists, a foot on each. He drags both in, two gangs with ropes pull them apart again, four times, and his stance gets wider. From {10.1} the whole page: he goes on hauling while the two burning paintings drift apart, until smoke covers all ({12}).
+
+**The Compass or the hand.** The Compass sticks useless beside his foot. He uses his hands.
+
+**Solomon.** On the idea: "Love it. Paper tearing, burning chaos, so fun." Second critique: "I want to feel the impact of other realms crashing unavoidably and painfully into Earth." Nothing about the picture yet.
+
+**Done about it.** New in version 3, in the place of The demons' hour (s25). The devil that takes the ploughman hovers above him and touches only his coat; an earlier version could be misread. The strips of painting now end in the king's fists and do not cross his body.
+
+**Weak points we know of**
+- {4-4.9}: very full: a nun, a woman in green, a woman in an orange hood, the winged jaw and the team in less than a second.
+- {5.25-6.5}: the ploughman's arms both hang on one side of his body, and his large face is simpler and softer than his coat.
+- {7.6-10.1}: the hell side is brown on brown. One viewer found this picture of STOP over too quickly.
+- {10.1-12.2}: the violet hole is as strong as he is; the small jokes are hardly seen.
+- {6.6-7.6}: the falling castle is a little coarser than its neighbours, and the knitter on it is grey on grey.

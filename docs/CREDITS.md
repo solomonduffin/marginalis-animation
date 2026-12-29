@@ -11,6 +11,7 @@ The film is shared under CC BY-NC-SA 4.0. Every picture and recording that the f
 - The First Knot, Albrecht Durer, c. 1507. Public domain (CC0). <https://www.artic.edu/artworks/2273>
 - The Second Knot, Albrecht Durer, c. 1507. Public domain (CC0). <https://www.artic.edu/artworks/2276>
 - The Fifth Knot, Albrecht Durer, c. 1507. Public domain (CC0). <https://www.artic.edu/artworks/2287>
+- Kanbara: Evening Snow, from the series Fifty-three Stations of the Tokaido, Utagawa Hiroshige, c. 1833/34. CC0. <https://www.artic.edu/artworks/25613>
 - Night Procession of Goblins (Hyakki yagyo no zu), Kawanabe Kyosai
 Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Remains of the so-called Temple of Apollo at Hadrian's Villa, Tivoli, from Views of Rome | 1768 | Giovanni Battista Piranesi. CC0. <https://www.artic.edu/artworks/48195>
@@ -66,6 +67,10 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Cleveland Museum of Art 1957.26
 
 - Mask, Peru, South Coast, Nasca, 100 BCE–700 CE. CC0. <https://clevelandart.org/art/1957.26>
+
+### Cleveland Museum of Art, 1954.145.b
+
+- Leaf from a Gradual: Initial D (verso), Italy, Naples, mid-1300s. CC0. <https://clevelandart.org/art/1954.145.b>
 
 ### Cleveland Museum of Art, 1967.20
 
@@ -214,6 +219,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Metropolitan Museum of Art
 
 - Leaf from a Beatus: the Seventh Angel, Spanish, San Pedro de Cardena, c. 1180. CC0. <https://www.metmuseum.org/art/collection/search/466193>
+- The Temptation of Saint Anthony, Herri met de Bles, ca. 1550-60. CC0. <https://www.metmuseum.org/art/collection/search/435678>
 - Madonna and Child with Angels, Pietro di Domenico da Montepulciano, 1420. CC0. <https://www.metmuseum.org/art/collection/search/437290>
 
 ### Metropolitan Museum of Art, 29.100.599
@@ -226,6 +232,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 
 ### Metropolitan Museum of Art, Cloisters Collection 68.174
 
+- The Cloisters Apocalypse: Second trumpet, burning mountain, Normandy, unknown illuminators, c. 1330. CC0. <https://www.metmuseum.org/art/collection/search/471869>
 - The Cloisters Apocalypse: Angels of the waters; marginal centaur, Normandy, unknown illuminators, c. 1330. CC0. <https://www.metmuseum.org/art/collection/search/471869>
 
 ### Metropolitan Museum of Art, New York, 33.149.42
@@ -250,12 +257,17 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Private collection (via Wikimedia Commons)
 
 - Augsburg Book of Miracles, golden ring round the sun, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_Folio_24?„Goldener_Sonnenring“.jpg>
+- Augsburg Book of Miracles, folio 144, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_Folio_144-_Himmelsfeuer_über_Augsburg_1542.jpg>
 - Augsburg Book of Miracles, folio 165, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_folio_165_—_Sonnenringe_über_Nördlingen_(1549).jpg>
 - Augsburg Book of Miracles, three moons, Unknown Augsburg workshop, c. 1550. Public domain. <https://commons.wikimedia.org/wiki/File:Augsburger_Wunderzeichenbuch_—_Folio_49?_„Drei_Monde“.jpg>
 
 ### Rijksmuseum AK-MAK-930
 
 - The Lantern Ghost Oiwa, from One Hundred Ghost Stories, Katsushika Hokusai, c.1831-32. CC0. <https://commons.wikimedia.org/wiki/File:O-Iwa_het_lantaarn_spook_O-iwa-san_(titel_op_object)_Honderd_verhalen_(serietitel)_Hyaku_monogatari_(serietitel_op_object),_AK-MAK-930.jpg>
+
+### Rijksmuseum, RP-T-1914-17-342
+
+- Alopochen aegyptiacus (Nijlgans), Robert Jacob Gordon and workshop, 1777-1786. Public domain. <https://id.rijksmuseum.nl/200476290>
 
 ### Rijksmuseum, SK-A-3134
 
@@ -278,6 +290,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Hours of Charles the Noble, King of Navarre, 1964.40.112.a: Red fox-beast; pink trumpeter, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.112.a>
 - Hours of Charles the Noble, King of Navarre, 1964.40.123.a: Green dragon with red ears; red hooded blue musician, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.123.a>
 - Hours of Charles the Noble, King of Navarre, 1964.40.24.a: Red and blue hybrid with a triangle; green bird-beast at a blue well, Master of the Brussels Initials and associates, Paris, ca. 1405. CC0. <https://www.clevelandart.org/art/1964.40.24.a>
+- Florilegium (A Book of Flower Studies), 1963.594.7.b: Striped snail; running dog and hare in the border, Anonymous, French, 1608. CC0. <https://www.clevelandart.org/art/1963.594.7.b>
 - Leaf from a Book of Hours: Saint James the Greater, Creator not recorded here; confirm on the museum page before crediting, c. 1440-50. CC0. <https://clevelandart.org/art/2011.59>
 - Hours of Charles the Noble, King of Navarre, f. 3r March, Creator not recorded here; confirm on the museum page before crediting, c. 1405. CC0. <https://clevelandart.org/art/1964.40.3.a>
 - Coronation of the Virgin, Master of the Fröndenberg Altarpiece (German), c. 1410. CC0. <https://clevelandart.org/art/1929.920>
@@ -402,14 +415,17 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 ### Internet Archive (USC optical and tape effects)
 
 - R04-34-Bird Songs, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Animals_Birds>
+- CRWDReac_Horrified crowd reaction; exterior, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
 - G28-05-Low Murmuring Crowd, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - CRWDReac_Crowd reactions; oohs; ahh; cheering; laughing;, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_CROWDS>
 - G30-69-Outdoor Crowd Walla, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
+- G30-78-Several Crowds Screaming, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_28_29_30_Crowds>
 - G55-06-Desolate Wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - G55-03-Wind in Trees, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - G55-10-Slow Howling Wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
 - WINDTonl_Eerie wind; strong whistling; very tonal, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_WIND>
 - G56-17-Howling Voices Wind, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_55_56_Weather-Wind>
+- BELLHand_Glass bell; medium size, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/SSE_Library_BELLS>
 - R04-36-Small Bell, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Bells_Horns_Whistles>
 - G43-09-Low Muffled Rumble, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/GOLD_TAPE_43_Seismic_Effects>
 - R05-03-Chinese Gong Crescendo, USC Cinematic Arts / Sunset Editorial sound effects library. CC0 1.0. <https://archive.org/details/Red_Library_Music>

@@ -3393,3 +3393,9 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **13:47  s15.** s15: final version 21
 
 [watch the clip](s15/1347_final.mp4)
+
+## 2026-12-29 14:00
+
+**14:07  s40.** s40: final version 8
+
+[watch the clip](s40/1407_final.mp4)

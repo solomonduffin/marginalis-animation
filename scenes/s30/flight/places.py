@@ -214,7 +214,7 @@ def litter(S,W,t,p,at,inn):
     lo=float(F.sm(10.3,10.9,t)); wade=.50*float(F.sm(17.5,19.,s)*(1-F.sm(47.5,48.5,s)))
     y=y-wade; x,z=c(0,.5); rows.append(('statue',x,y-1.+up_,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),hg*f*(1+.35*lo),2)); rows.append(('statue',x,y+.2+up_,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),hg*f,2))
     for i,du in enumerate((-.95,-.55,.05,.55,1.0,.25)):
-        x,z=c(du*Z_*(1.35 if up_>.2 else 1.)+(0 if abs(ti)<20 or up_>.2 else -.30*(du<0)),.18 if i%2 else -.22); n=(BEAR if p>=.25 else BEAR0)[i]; hop=(.07+.42*(up_>.2))*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop-(dn if du<.3 else dn*.3),z,1.12*Z_,None,(8+10*(dn>.2 or up_>.2))*((k+i)%2)-4+(22*du if up_>.2 else 0)-(16 if dn>.2 and du<0 else 0),i%2==1,(.95,.85,.8),f,0))
+        x,z=c(du*Z_*(1.35 if up_>.2 else 1.)+(0 if abs(ti)<20 or up_>.2 else -.30*(du<0)),.18 if i%2 else -.22); n=BEAR[i]; hop=(.07+.42*(up_>.2))*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop-(dn if du<.3 else dn*.3),z,1.12*Z_,None,(8+10*(dn>.2 or up_>.2))*((k+i)%2)-4+(22*du if up_>.2 else 0)-(16 if dn>.2 and du<0 else 0),i%2==1,(.95,.85,.8),f,0))
         if wade>.1:      # they wade: water flies from every step
             for m in range(7): q=((t*3.2+R('wq',i,m))%1.); j=int(t*3.2+R('wq',i,m)); a_=(R('wa',i,m,j)-.5)*1.1; xx,zz=c(du+a_*q-.05,-.30); sz=.05+.09*R('wz',i,m,j); rows.append(('statue',xx,y-1.02+wade+(1.5*R('wh',i,m,j)+.5)*q-1.7*q*q,zz,sz,sz,0,False,(1.10,1.0,.72),.9*(1-q),5))
     x,z=c(0,0); rows.append(('beam',x,y-.06+b-dn*.5,z,.16*Z_,2.7*Z_,ro+(ti*.35 if up_<.2 else (-17,12)[k%2]),False,(.75,.5,.3),f,0)); hh=2.15*Z_; a=math.radians(ti); lift=.45*abs(math.sin(a)) if up_<.2 else 0.
