@@ -12,7 +12,7 @@ from kit.acting import beats
 from kit.hands import fists          # his new closed hands: put on once, here; scene 18 must not do it again to this puppet
 import moves as dm, pull19 as QP, walk19 as WK
 # version 2, round 1. Nothing here may change what is drawn at t <= 0: scene 18 ends on it.
-GO=1.; LOOK=1.75; ONTO=2.25; LIFT=2.625; PRESS=3.; DARK=3.875          # the snail sets off; stops before the last hole and looks at it; crawls onto it; lifts its front; lowers its foot on the light; the light is out
+UPAT=1.25; GO=1.; LOOK=1.75; ONTO=2.25; LIFT=2.625; PRESS=3.; DARK=3.875          # the snail sets off; stops before the last hole and looks at it; crawls onto it; lifts its front; lowers its foot on the light; the light is out
 OFF=4.125; TURN=4.5; CRAWL=WK.CRAWL; REST=WK.REST          # it opens its eyes and turns round; has turned; crawls down the page and over the edge (walk19.py); stands whole on the table
 IN=[(0,-205.),(GO,-205.),(1.125,-172.),(1.25,-116.),(1.375,-52.),(1.5,12.),(1.625,62.),(LOOK,86.),(ONTO,86.),(2.375,128.),(2.5,176.),(LIFT,196.),(2.75,206.),(2.875,226.),(PRESS,246.),(TURN,246.),(4.625,228.),(CRAWL,208.)]          # where it is on the branch
 PAINT=[dict(t=0,pose=dict(root=8,torso=0,head=6,armL=72,foreL=43)),dict(t=1.25,pose=dict(root=4,torso=-3,head=7,armL=16,foreL=24),mv=4,ant=False),dict(t=4.875,pose=dict(root=4,torso=-3,head=13,armL=16,foreL=24),mv=3,ant=False),dict(t=6.125,pose=dict(root=8,torso=7,head=33,armL=13,foreL=22),mv=3,ant=False)]          # the shell under his brush sets off: he lets the brush sink into his lap; then he sits and watches it go
@@ -23,10 +23,18 @@ HX,HY=385.,979.                                      # the last pinhole
 IX,IY=95.,692.                                        # the initial
 def by(x): return 1022-20*np.sin((np.asarray(x,float)+500)/330.)+.000045*(np.asarray(x,float))**2      # the branch
 CLIP="""
-uniform sampler2D SN; uniform vec3 C; uniform vec4 E; uniform float SH;
-vec4 image(vec2 p){ vec2 P=C.xy+vec2(p.x,-p.y)*540./C.z; vec2 n=E.zw,g=vec2(-n.y,n.x); vec2 d=P-E.xy; float v=dot(d,g); float y=dot(d,n)+SH-3.*sin(v*.021)-2.*sin(v*.057+1.); vec4 c=texture(SN,vec2(p.x*R.y/R.x,p.y)*.5+.5); return vec4(c.rgb/max(c.a,.001),c.a*(1.-smoothstep(-11.,9.,y))); }
+uniform sampler2D SN; uniform vec3 C; uniform float LIP; uniform float HD;
+vec4 image(vec2 p){ vec2 P=C.xy+vec2(p.x,-p.y)*540./C.z; float y=P.y-LIP+420.*(1.-smoothstep(HD-9.,HD+9.,P.x))-3.*sin(P.x*.021)-2.*sin(P.x*.057+1.); vec4 c=texture(SN,vec2(p.x*R.y/R.x,p.y)*.5+.5); return vec4(c.rgb/max(c.a,.001),c.a*(1.-smoothstep(-11.,9.,y))); }
 """
 DOTS=[(330,560),(470,300),(735,190),(790,400),(1010,250),(1250,420),(1370,590),(1330,760)]
+LIPE=1050.
+def lip(t):
+    """the line where paper turns to flesh: the edge of the leaf; when the snail lies on the wood the light goes on up over its back (smooth, it is light)"""
+    return LIP-(LIP-LIPE)*smooth(max(0.,min(1.,(t-5.55)/.60)))
+def headline(p):
+    """left of this x (page units) it is flesh also above the edge of the leaf: from the moment its head has passed the edge, the head and the horns are alive as a whole"""
+    if p<5.2: return -1e6
+    f,Q,T,sd=WK.spine(p); k=WK.height(p)/1540; i=lambda A,v:np.array([np.interp(v,f,A[:,j]) for j in(0,1)]); fb=WK.PXA-WK.PXS; t_=i(T,fb); t_/=np.hypot(*t_); x=(i(Q,fb)[0]-.7112)*2320/KT+(-300-fb)*k*t_[0]+690*k*t_[1]*sd-905*k; return float(min(x-5.,(np.interp(800.,f,Q[:,0])-.7112)*2320/KT))          # never into the shell
 LKS=[(0,1.),(PRESS+.25,.84),(PRESS+.375,.66),(PRESS+.5,.48),(PRESS+.625,.30),(PRESS+.75,.14),(DARK,0.)]          # one held pose with its foot on the light, then it goes
 PINN,PINR=36,120.          # pinbake.py: how many drawings (the first is t=-.75), radius in their pixels
 class Margin:
@@ -47,39 +55,31 @@ class Margin:
         if k<=0: return
         with S.group(keep=True) as m: S.sprite(s.soft(),-10,897,w=2150,sy=662/2150,opacity=1.)
         with S.group(mask=m['tex'],opacity=k) as g: page(S,'bare',0,0,1.,framed=False,paper=None)
-    def vine(s,t):
-        """the last red piece of the branch turns green while the picture goes in, all at once: red and running into the light it was a fuse"""
-        k=smooth(max(0.,min(1.,(t-.30)/.65)))
-        if k<=0: return
-        X=np.linspace(-520,470,120); P=np.stack([X,by(X)],1); u=np.linspace(0,1,120); w=17.5*np.clip(np.minimum(u,1-u)/.05,.35,1)**.7
-        with s.S.group(opacity=k): _ribbons(s.S,PA+'stem_green.png',[(P,w,0.)],1.)
     def soft(s):
         if not hasattr(s,'_soft'):
             y,x=np.mgrid[-1:1:256j,-1:1:256j]; d=(np.abs(x)**3+np.abs(np.maximum(y,0))**3)**(1/3); a=np.clip((1-d)/.26,0,1); a=a*a*(3-2*a)*np.clip((y+1)/.012,0,1); s._soft=s.S.tex(np.dstack([np.full((256,256,3),255.),a*255]).astype(np.uint8),key='s19soft')
         return s._soft
     def draw(s,t,veil=1.,light=1.):
-        S=s.S; p=step(t); s.veil(veil)
+        S=s.S; p=step(t); s.veil(veil)          # s.lag: how long the whole page has stood (scene.py): the deeds wait for t, what breathes goes on
         if veil>0: X=np.linspace(-880,870,150); P=np.stack([X,by(X)],1); u=np.linspace(0,1,150); w=15*np.clip(np.minimum(u,1-u)/.10,.12,1)**.7; _ribbons(S,PA+'stem_green.png',[(P,w,0.)],1.); leaves(S,s.rows,shadow=.25,off=(3,6),glint=.3)
         else: leaves(S,[q for q in s.rows if -640<q[1]<330 and q[3]>0],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
-        s.vine(t)
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
         # ---- the last hole of the tear, at the end of the seam, and the snail that sits down on it
         lk=light*pick(p,LKS); s.lk=lk          # under its foot the light gets smaller, step by step, and is out
         if p<DARK: s.pin(p,t,lk)
         if p>=PRESS+.25: s.scar(1.)
         if p<CRAWL: s._snail(p,t)
-        elif t<6.3: g=s._layer(p,t,1.,s._bent); c=S.cam; F=WK.front(t); S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),E=tuple(float(v) for v in F[:4]),SH=float(F[4])))          # the paper snail ends where its way crosses the edge of the leaf; the rest is drawn by the living one (walk19.py), which lies exactly on it
+        elif lip(t)>LIPE+15: g=s._layer(p,t,1.,s._bent); c=S.cam; S.shader(CLIP,dict(SN=g,C=(c[0],c[1],c[3]),LIP=lip(t),HD=headline(p)))          # the paper snail ends at the edge of the leaf; the rest is drawn by the living one (walk19.py), which lies exactly on it
         s._fool(p,t); return lk
     def hole(s,p):
         """middle and radius of the last hole: as at the end of scene 18; k: the close view is there"""
-        c=smooth(max(0.,min(1.,(p-.125)/.875))); return HX+(0. if p<PRESS else 10.*(1-getattr(s,'lk',1.))),HY+2*c+(0. if p<PRESS else 17.*(1-getattr(s,'lk',1.))),PR*(1+1.55*c),c          # under the foot it shrinks downwards: one sees it get small
+        c=smooth(max(0.,min(1.,(p-.125)/.875))); return HX+(0. if p<PRESS else 26.*(1-getattr(s,'lk',1.))),HY+6*c+(0. if p<PRESS else 17.*(1-getattr(s,'lk',1.))),PR*(1+.80*c),c          # under the foot it shrinks downwards: one sees it get small
     def pin(s,p,t,lk):
         """the last light of the tear, small, with rays: torn skin, violet and blue tongues, and its colour on the skin round it"""
         if lk<.02: return
-        S=s.S; x,y,r,c=s.hole(p); S.points([(x,y)],[330],(.44,.24,.98,.34*lk*(1-.72*c))); S.points([(x,y)],[150],(.40,.20,1.,.42*lk*(1-.80*c)))
-        k=r/PINR*(1. if p<=0 else .10+.90*lk)
-        if c<1: S.sprite(s._pin(p),x,y,scale=k,shadow=.30*min(1.,lk*1.6),shadow_off=(2,4),shadow_blur=4)
-        if c>0: S.sprite(s._pin(p,'hole'),x,y,scale=k,opacity=min(1.,c*1.6),shadow=.45*min(1.,lk*1.6),shadow_off=(3,6),shadow_blur=6)          # near, one sees what it is: a hole in the skin, torn and black, something violet burns low behind it. No rays: they made a fuse of it
+        S=s.S; x,y,r,c=s.hole(p); S.points([(x,y)],[330],(.44,.24,.98,.34*lk*(1-.40*c))); S.points([(x,y)],[150],(.40,.20,1.,.42*lk*(1-.30*c)))
+        if c>0: s.rays(x,y,p,lk,c,'over',.55)
+        S.sprite(s._pin(p),x,y,scale=r/PINR*(1. if p<=0 else .10+.90*lk),shadow=.30*min(1.,lk*1.6),shadow_off=(2,4),shadow_blur=4)
     def rays(s,x,y,p,lk,c,blend,op):
         """thin violet rays, drawn, they flicker in three drawings and go in with the light"""
         import skia
@@ -90,15 +90,18 @@ class Margin:
                 a=i*2*math.pi/18+rr.uniform(-.07,.07); l=R1*(1. if i%2 else .62)*rr.uniform(.86,1.1); w=(3.8 if i%2 else 2.8)*(.5+.5*q); P=skia.Path(); ca,sa=math.cos(a),math.sin(a); P.moveTo(ca*R0-sa*w,sa*R0+ca*w); P.lineTo(ca*l,sa*l); P.lineTo(ca*R0+sa*w,sa*R0-ca*w); P.close()
                 cv.drawPath(P,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((0,0),l,[0xff7a35ff,0xe08a4dff,0x00a070ff],[0.,.45,1.])))
         s.S.draw2d(f,key=f's19rays{v}_{q}',w=240,h=240,x=x,y=y,opacity=op*c,blend=blend)
-    def _pin(s,p,k='pin'): return f'assets/cut/s19/{k}{max(0,min(PINN-1,int(round((p+.75)*8)))):02d}.png'
+    lag=0.; stands=False          # stands: scene 19 lets the page stand first; there he goes on painting as in scene 18 and lifts the brush at UPAT
+    def _pin(s,p,k=''):
+        """the flames; while the page stands they run back to their first drawing and forth again, so that they meet p = 0 once more"""
+        i=int(round((p+.75)*8)); i=abs(6-int(round(step(s.lag+1e-4)*8))) if p==0 and s.lag>0 else i; return f'assets/cut/s19/pin{k}{max(0,min(PINN-1,i)):02d}.png'
     def _layer(s,p,t,sh,fn=None):
         S=s.S
         if not hasattr(s,'_own'): s._own=S._fbo()          # a layer of its own: the shared ones keep small copies of older pictures
         prev=S._cur; S._cur=s._own; s._own.use(); S._gl.clear(0,0,0,0); (fn or s._snail)(p,t,sh=sh); S._cur=prev; prev.use(); g=s._own.color_attachments[0]; g.build_mipmaps(); g.filter=(9987,9729); return g
     def snailx(s,p): return float(np.interp(p,*zip(*IN)))
     def _snail(s,p,t,only=False,sh=1.):
-        S=s.S; x=s.snailx(p); H=208; mv=GO<=p<LOOK or ONTO<=p<LIFT; flip=True; rate=2.; sq=None
-        pose=dm.snail_crawl(p-GO,rate) if mv else dict(neck=(2*math.sin(p*1.7),0,0),eyeL=6*math.sin(p*2.1),eyeR=-5*math.sin(p*1.6+1),feelL=10*math.sin(p*3),feelR=-9*math.sin(p*2.6))
+        S=s.S; b=p+step(s.lag+1e-4); x=s.snailx(p); H=208; mv=GO<=p<LOOK or ONTO<=p<LIFT; flip=True; rate=2.; sq=None
+        pose=dm.snail_crawl(p-GO,rate) if mv else dict(neck=(2*math.sin(b*1.7),0,0),eyeL=6*math.sin(b*2.1),eyeR=-5*math.sin(b*1.6+1),feelL=10*math.sin(b*3),feelR=-9*math.sin(b*2.6))
         face=pick(p,[(0,'happy'),(GO,'calm'),(LOOK,'down'),(PRESS+.5,"asleep"),(OFF,'calm')])
         y=float(by(x))+7; rt=math.degrees(math.atan2(float(by(x+60)-by(x-60)),120))*.8; a=dict(shadow=.40*sh,shadow_off=(4,7),shadow_blur=9,rim=.35*sh)
         if LOOK<=p<ONTO: pose=dict(neck=(-7,0,16),head=(-10,0,0),eyeL=-12,eyeR=-9,feelL=8*math.sin(p*3),feelR=-7*math.sin(p*2.6))          # it bends down to the light
@@ -133,13 +136,13 @@ class Margin:
         s.S.draw2d(f,key='s19scar',w=120,h=110,x=HX,y=HY+4,opacity=k)
     def _fool(s,p,t):
         """he is content. Three pictures: he paints the shell; the brush stays in the air while the snail goes; when the light is out he lays the brush in his lap and sits"""
-        S=s.S; H=510; a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); q=.25 if p>=1. else 1.; sw=math.sin(p*2.6)*q          # his feet swing while he paints; in the holds they nearly stand still
-        if p<=0: to,AL,FL=(3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)) if p<0 else (0,72,43); rt,hd=8,6+2*math.sin(p*1.9)
+        S=s.S; H=510; b=p+step(s.lag+1e-4); a=dict(shadow=.42,shadow_off=(4,7),shadow_blur=9,rim=.35); q=.25 if p>=1. else 1.; sw=math.sin(b*2.6)*q          # his feet swing while he paints; in the holds they nearly stand still
+        if p<=0: to,AL,FL=(3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)) if p<0 else (3+math.sin(b*2.1),58+2*math.sin(b*2.6),34+3*math.sin(b*3.1)) if s.stands and s.lag<UPAT-1e-3 else (0,72,43); rt,hd=8,6+2*math.sin(b*1.9)
         else: o=beats(t,PAINT,soft=0)['pose']; to,AL,FL,rt,hd=[o[k] for k in('torso','armL','foreL','root','head')]; hd+=.8*math.sin(p*1.6)
-        pose=dict(root=(rt,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*q*math.sin(p*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(hd,0,0),crest=(pick(p,[(0,0),(1.,3)]),0,0))
-        pose=add(pose,dangle(t,.8 if p<1.5 else .35)); face='calm' if p>0 else 'concentrate'; sw=dict(eyes='closed') if p in(1.625,) else dict(eyes='down') if p>=5. else {}          # his eyes follow it down
+        pose=dict(root=(rt,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*q*math.sin(b*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(hd,0,0),crest=(pick(p,[(0,0),(1.,3)]),0,0))
+        pose=add(pose,dangle(t+s.lag,.8 if p<1.5 else .35)); face='calm' if p>0 else 'concentrate'; sw=dict(eyes='closed') if p in(1.625,) else dict(eyes='down') if p>=5. else {}          # his eyes follow it down
         M=s.fool.solve(0,0,H,pose,True,0,1.,1.,11,t); hx,hy=s.fool.point(M,'hips',390,455); x0=-505.; y0=float(by(x0))-2
-        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(p*1.9),0,0),head=(6,0,0),crest=6*math.sin(p*3),earL=8*math.sin(p*2.3),earR=-8*math.sin(p*2.3+1)),face='blink' if p in(1.25,4.75) else 'happy',flip=True,seed=12,**a)
+        m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(b*1.9),0,0),head=(6,0,0),crest=6*math.sin(b*3),earL=8*math.sin(b*2.3),earR=-8*math.sin(b*2.3+1)),face='blink' if p in(1.25,4.75) else 'happy',flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap=sw,flip=True,seed=11,**a)
         hx,hy=s.fool.parts['handL']['at']; S.sprite_m(s.brush,M['foreL']@mat(hx,hy,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
         if 'handL' in M: S.sprite_m(os.path.join(s.fool.dir,s.fool.parts['handL']['img']),M['handL'],edge=.62,shadow=0)          # the fingers lie over the brush
@@ -149,13 +152,11 @@ class Margin:
         S=s.S; lk=getattr(s,'lk',1.)
         if lk>.02:
             with S.group(keep=True) as g: s._snail(step(t),t)
-            X,Y,r,c=s.hole(step(t)); o=lk*k*(1+.05*math.sin(t*3.1))
+            X,Y,r,c=s.hole(step(t)); o=lk*k*(1+.05*math.sin((t+s.lag)*3.1))
             with S.group(mask=g['tex'],invert=True,blend='add'):
                 # what the snail covers it covers; round it one sees the light get less
-                f=r/PINR*(1. if t<=0 else .10+.90*lk)
-                if c<1: S.sprite(s._pin(step(t),'pinf'),X,Y,scale=f,opacity=.55*(1-c)*o)
-                if c>0: S.sprite(s._pin(step(t),'holef'),X,Y,scale=f,opacity=.50*c*o)
-                S.points([(X,Y)],[230+150*c],(.42,.20,1.,.20*o*(1-.35*c))); S.points([(X,Y)],[80],(.55,.36,1.,.34*o*(1-.9*c)))
+                S.sprite(s._pin(step(t),'f'),X,Y,scale=r/PINR*(1. if t<=0 else .10+.90*lk),opacity=(.55-.15*c)*o); S.points([(X,Y)],[230+150*c],(.42,.20,1.,.20*o*(1+.5*c))); S.points([(X,Y)],[80],(.55,.36,1.,.34*o*(1-.25*c)))
+                if c>0: s.rays(X,Y,step(t),lk,c,'over',.16*k)
             if step(t)>=ONTO:          # and through its flesh a little of it shines
                 with S.group(mask=g['tex'],blend='add'): S.points([(X,Y)],[210],(.50,.24,1.,.42*o)); S.points([(X,Y)],[90],(.62,.40,1.,.40*o))
         c=smooth(max(0.,min(1.,(t-.1)/.9))); tq=min(t,.1+.45*(1-math.exp(-max(0.,t-.1)/.45))); outsider(S,tq+3.,IX,IY,56,open=1.-.30*c,opacity=(1.-.45*c)*k)          # it stays, small and still, in its window

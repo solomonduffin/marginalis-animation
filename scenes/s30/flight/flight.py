@@ -83,10 +83,10 @@ class Cards:
         return dict(pos=c.pos if pos is None else pos,right=R,up=U,uv=c.uv,col=c.col,ex=c.ex,arr=c.arr)
 TT=np.linspace(0,13.5,136); RUNNERS={'red','second','raker','woman22','wred','wblue','swan','swan2','sq_saw_left','sq_saw_right','sheep1','sheep2','lamb1','pig','sheepg'}
 def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
-import places, jokes, legs, him
+import places, jokes, legs, him, take
 def setup(S):
     J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='rc'[k]) for k in(0,1)]; legs.ink(arr[1][J['sq_antler_big']['layer']])      # c: only in memory
-    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.fix.pos0=S.fix.pos.copy(); S.mar30=Puppet(S,'assets/cut/fool/marotte'); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); S.dot=J['flame0']
+    sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.fix.pos0=S.fix.pos.copy(); S.mar30=Puppet(S,'assets/cut/fool/marotte'); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); take.setup(S); S.dot=J['flame0']
     print('cards that stand:',S.fix.n,'in the river:',S.riv.n)
 STARS=np.array([(360*rnd('sa',i),9+48*rnd('sb',i)**.8,.30+.62*rnd('sc',i)**3,i%14,360*rnd('sd2',i)) for i in range(420)])
 SKY=SKYF.replace('uniform float T;','')+'''uniform vec3 F,Rr,U; uniform float foc; vec4 image(vec2 p){ vec3 d=normalize(F*foc/540.+Rr*p.x+U*p.y); return vec4(skyat(d,0.),1.); }'''
@@ -110,5 +110,5 @@ def draw(S,t):
     if t>10.:      # R19: every head in the queue turns after the golden statue
         q=S.fix; i=q.que; side=(q.pos[i]-np.array([X,0,Z]))@W.r0; q.w[i]=np.abs(q.w[i])*np.where(side>0,-1,1)*q.look[i]
     fp,fe=S.fix.flee(p); D=[S.fix.frame(W.r0,W.f0,extra=places.sway(S.fix,p)+fe,pos=fp),S.riv.frame(W,t,p,c),places.litter(S,W,t,p,(ss,su_,sy),inn),places.movers(S,W,t,p,c),S.riv.launch(W,t,p),places.sparks(S,W,t,c)]
-    W.frame(T,ground,join(*D),mid=places.actors(S,W,t,p,c),un=un); clean(S)
+    W.frame(T,ground,take.alone(S,W,t,join(*D)),mid=places.actors(S,W,t,p,c),un=un); clean(S)
     S.post.update(vig=.45,vcol=mix((.16,.06,.06),(.10,.12,.24)),bloom=.55,paper=.35,sat=1.06,contrast=1.07,expo=1.12)

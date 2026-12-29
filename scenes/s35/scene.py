@@ -43,7 +43,7 @@ vec4 image(vec2 p){ vec3 d=normalize(Ff*1400.+Rr*p.x*540.+Uu*p.y*540.); float dn
   float nw=128.; float wv=abs(fract(a0/6.28318*nw)-.5)/nw*6.28318*r; float tw=max(px*1.15,.0030); float al=smoothstep(tw+px*.5,tw-px*.5,wv)*step(r,wp)*step(.012,r); vec3 gc=vec3(1.22,.88,.38)*(.78+.30*sqrt(max(0.,1.-pow(wv/tw,2.))))*(.90+.16*sin(a0*37.))*mix(1.,.72+1.05*exp(-max(r-rim,0.)*3.2),lit); o=vec4(mix(o.rgb,gc,al),max(o.a,al)); }
  if(part!=1.&&w>0.){ float n0=48.; float ri=floor(r*n0); float seg=floor(a/6.28318*48.); float e=max((ri+hash12(vec2(seg,ri))*.9)/n0*.985,r-1./n0); float W=w*sc; float dl=1.-smoothstep(W-px,W+px,e); dl*=ma(q,px); float ds=ws>0.?1.-smoothstep(ws-px,ws+px,e):0.; float dn_=max(dl,ds);
   if(dn_>0.){ float L=max(log2(mesh_/max(px,1e-5)/n0),0.),l0=floor(L),k=smoothstep(.25,.75,L-l0); vec4 cw=weave(r,a,n0*exp2(l0),px); if(k>.001) cw=mix(cw,weave(r,a,n0*exp2(l0+1.),px),k); vec3 fine=pic(q,px); vec3 c=mix(cw.rgb,fine*(.12+.92*cw.a),.74);
-   float bl=smoothstep(.02,.16,c.b-c.r)*smoothstep(.60,.52,r/sc); c+=vec3(.20,.23,.22)*bl*smoothstep(.62,.90,vnoise(vec2(a*2.+r/sc*16.-T*1.5,r/sc*46.+a*2.)));          // the river runs
+   float bl=smoothstep(.02,.16,c.b-c.r)*smoothstep(.60,.52,r/sc); c+=vec3(.20,.23,.22)*bl*smoothstep(.62,.90,vnoise(vec2(a*2.+r/sc*16.-T*1.5-2.25,r/sc*46.+a*2.)));          // the river runs
    float W2=ws>0.?ws:W; float fr=exp(-pow((r-W2)*16.,2.))*step(W2,.999)*smoothstep(.88,.80,ws>0.?0.:w); c+=vec3(.55,.40,.16)*fr*.8;
    c*=1.05+.13*dot(z,vec2(-.55,-.75))-.22*smoothstep(.93,1.,r); float rs=r/sc; float st=floor(rs*6.+.35*sin(a*5.))/6.; c*=mix(vec3(1),mix(vec3(1.30,1.18,1.0),vec3(.96,.95,1.02),smoothstep(.0,1.,mix(rs,st,.35))),lit); c*=1.-.30*lit*smoothstep(.61,.65,rs)*(1.-smoothstep(.72,1.,sc))*(1.-ds); float sn=exp(-pow(rs/.11,2.)); c=mix(c,vec3(1.30,1.10,.70)*(.55+.55*dot(c,vec3(.4))),lit*sn*.60); c+=lit*vec3(.26,.16,.045)*exp(-pow(rs/.30,2.));
    o=vec4(mix(o.rgb,c,dn_),max(o.a,dn_)); } }
@@ -154,14 +154,16 @@ def small(S,t,cm):
     if t<5:
         fl=0 if p<.75 else (p-.75)
         for x,y,h,v,i in BIRD: k=(int(p*8)+i)%4; S.sprite(f'assets/plates/s02/crow{(0,1,2,1)[k]}.png',x+v*p-fl*170,y+math.sin(p*2+i)*6-fl*fl*70,h=h,flat=.35,flatcol=(.3,.4,.5),screen=True)
-KN=dict(root=(0,-20,352),hips=2,torso=-14,head=-18,crest=-14,armL=38,foreLo=30,armR=-26,foreR=-10,legL=34,shinL=-127,legR=4,shinR=-97)
+KN=dict(root=(0,-20,352),hips=2,torso=13,head=31,crest=-14,armL=66,foreLo=58,armR=8,foreR=-6,legL=34,shinL=-127,legR=4,shinR=-97,mouth=(0,0,0,1.6,1.7),eyes=(0,0,0,1.15,1.15))          # leans back, head in his neck, mouth open, one open hand up to the light, the Compass forgotten on the ground
+WLK=(4.375,5.0)          # five steps out onto the emptied ground, where nothing stands behind him
 A=[dict(t=0,pose=dict(torso=0,head=-4,armL=-10,armR=8,legL=-9,shinL=3,legR=9,shinR=-3),face='calm'),
    dict(t=1.0,pose=dict(torso=-9,head=-18,armL=-16,armR=12,legL=-10,shinL=3,legR=10,shinR=-3),face='wonder',mv=2),          # something over his head
    dict(t=2.625,pose=dict(torso=-16,head=-14,armL=-34,foreL=-10,armR=34,legL=-28,shinL=14,legR=16,shinR=0),face='shock',mv=2),          # he starts back
-   dict(t=5.0,pose=KN,face='wonder',mv=3)]          # the wheel stands in the night: he goes down on his knees, and stays there
+   dict(t=4.375,pose=dict(torso=4,head=20,armL=14,foreLo=20,armR=6,mouth=(0,0,0,1.6,1.7),eyes=(0,0,0,1.15,1.15)),face='wonder',mv=2,ant=False),          # drawn towards it, head up
+   dict(t=5.0,pose=KN,face='wonder',mv=3,ant=False)]          # the wheel stands in the night: he goes down on his knees, and stays there
 def man(S,t,cm):
     if t>K.T_GO[0]+.9: return
-    x,y,h=MAN; q,z=K.project(np.array([[x,y,0.]]),t,cm); q=q[0]; px=h*FO/z[0]; a=beats(t,A); lt=light(t); fall(S,t,cm,x,y,h,px*.34,q,lt,.85); L0=S.light; toward(S,t,cm,(q[0],q[1]-px*.6),3.2); tn=tuple(np.maximum(lamp(x+8,y,h,lt),.70*lt))
+    x,y,h=MAN; p=step(t); k=min(1,max(0,(p-WLK[0]+.125)/(WLK[1]-WLK[0]))); x,y,h=x+11.5*k,y-9.*k,h*(1+.10*k); q,z=K.project(np.array([[x,y,0.]]),t,cm); q=q[0]; px=h*FO/z[0]; a=beats(t,A); lt=light(t); w={j:v for j,v in walk(p,rate=2.,amp=.9).items() if j in('legL','legR','shinL','shinR')} if 0<k<1 else {}; a['pose']={**a['pose'],**w}; fall(S,t,cm,x,y,h,px*.34,q,lt,.85); L0=S.light; toward(S,t,cm,(q[0],q[1]-px*.6),3.2); tn=tuple(np.maximum(lamp(x+8,y,h,lt),1.18*lt))
     S.sprite(P+'shade.png',q[0]+px*.10*(1-lt),q[1]+1,w=px*.55,h=px*.12,opacity=.95); S.fool.draw(q[0],q[1]+px*.02,px,t=t,pose={**a['pose'],'root':tuple(np.array(a['pose'].get('root',(0,0,0)))*(1,px/1000,px/1000))},face=a['face'],show=('compass','crown','openL'),flip=True,rim=.45+.35*lt,shadow=.3*(1-lt),seed=3,tint=tn); S.light=L0
 CV="""#version 430
 in vec4 p; in vec2 uv; in vec3 wp; in vec4 k; out vec2 v; out vec3 P; out vec4 q; uniform vec2 RS; void main(){ v=uv; P=wp; q=k; gl_Position=p; }"""

@@ -71,3 +71,6 @@ Solomon's usage ran out; all agents stopped, nothing lost. State and next steps:
 - Solomon asked to go on. Seven finishing orders and the gauntlet of s38 started at 10:38, s34 and s16 at 10:41.
 - Compass between s09 and s26: it lies on the floor, the burst throws it up after him, turning over, and he catches it (s26, 0.625 to 1.125). Final of s26 rendered, length the same.
 - 11:45: s21 (goose lands in the boat), s31, s34, s16, s15 and s18 through the finishing round, looked at on sheets, accepted. s27 and s30: chase and king are much better, but in both new abductions the devil held a person from behind in a way that can be read as sexual. Not acceptable in this film: ordered again, the devil hovers above, the person hangs upright below. Rule for every later scene.
+- 12:20: s33 (the hand offers itself at once), s35, s36, s40 shorter, s32 (the robe has its own beat), s19 (the last page stands, four jokes one after another) looked at, accepted. s27: the ploughman hangs in the claws of Bruegel's winged demon, which hovers above him; s30: the woman likewise, upright, from above. Both accepted.
+- s38 Two doors has its first build: clear order of doors, rings, seven of him, six bow. With its judges now.
+- Hidden events (chaos_plan.md): most of the 111 are built, nearly all starred ones. No more are added: the pictures are full.

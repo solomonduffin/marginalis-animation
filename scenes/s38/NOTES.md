@@ -35,3 +35,14 @@ A vision, he is in it, carved. One take, no cut. **In one line: he cannot choose
 - All seven come at once from the middle outwards: nobody could say who is "the one". He comes last.
 - White tubes of light: a sword from another film. Now thin golden spindles.
 - Hesitating with small looks from behind: not seen. He points with the whole arm.
+
+## Weak points
+- The seven stand upright for only 0.6 s (5.25 to 5.875) before six of them bow; the stripes and the seven stay to 7.4. In nine seconds there is no room for more.
+- 0 to 3.25 his face is seen only in profile and small: he tells it with arm and body.
+- 7.4 to 7.9 is the busiest half second: door shut, rings gone, six gone, he turns.
+- Floor and Fool have the same two colours, blue and ochre; light and the dark roads keep them apart, in a small picture they grow together.
+- "Is somebody behind me?" is a turn of a quarter and a bit, not a full look back, so that his face stays in profile.
+- Far from the lens, at the wall, the engraved lines melt into a grey violet tone.
+- The mood jumps at the cut to s39: here `worry`, there he walks smiling.
+- `python tools/acting.py s38`: PASS (look 4.4 s, shock 1.1, curious 1.6, worry 1.1; at rest 64 %). It reads an invisible puppet with the same clock, only the one in the middle.
+- Pictures from Blender are 1280 x 720, 64 samples (draft), about 5 s each, 20 minutes for all without the waiting.

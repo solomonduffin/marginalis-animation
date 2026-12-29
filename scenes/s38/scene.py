@@ -16,4 +16,4 @@ def draw(S,t):
     f=min(215,int(round(t*24))); S.camera(0,0,0,1,0); q=A.act(f//3)[0].get(3)
     if q: S.p.draw(0,500,900,t=t,face=q['face'],pose={k:(sum(v) if isinstance(v,tuple) else v) for k,v in q['pose'].items() if k in S.p.parts and not k.startswith('tas')},opacity=0.)          # not seen: only so that tools/acting.py can measure the wooden Fool
     S.sprite(pic(S,f),0,0,w=1920,screen=True)
-    S.post.update(bloom=.20,vig=.24,paper=.20,sat=1.03,contrast=1.04)
+    S.post.update(bloom=.20,vig=.24,paper=.20,sat=1.03,contrast=1.04,expo=.8,gain=(1.25,1.235,1.22))          # .8 and back: else the grade squeezes everything above .8 and the light of the doors turns olive

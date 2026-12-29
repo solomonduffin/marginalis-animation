@@ -1,4 +1,4 @@
-"""s39 ALL HIS DAYS, 13 s. The dragon of every step he ever took, wound round a page that is a globe. Pictures from Blender (r39.py -> out/frames3d/s39/NNNNN.png, number = film frame), played here and graded like s37 and s40. Clock: act39.py. See NOTES.md"""
+"""s39 ALL HIS DAYS, 11 s. The dragon of every step he ever took, wound round a page that is a globe. Pictures from Blender (r39.py -> out/frames3d/s39/NNNNN.png, number = film frame), played here and graded like s37 and s40. Clock: act39.py. See NOTES.md"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import cv2
 from kit import *
 import numpy as np, act39 as A
@@ -13,8 +13,8 @@ def pic(S,f):
     if S._now: S._now[1].release(); S._texs.pop('f39',None)
     t=S.tex(np.ascontiguousarray(np.dstack([a,np.full(a.shape[:2],255,np.uint8)])),key='f39'); S._now=(g,t); return t
 def draw(S,t):
-    f=min(311,int(round(t*24))); S.camera(0,0,0,1,0); n=f//3
+    f=min(A.N-1,int(round(t*24))); S.camera(0,0,0,1,0); n=f//3
     P,face=A.himself(n)[:2]
-    if not 3.75<t<10.25: S.p.draw(0,500,900,t=t,face=face,pose={k:sum(A._v(P,k)) for k in P if k in S.p.parts and not k.startswith('tas')},opacity=0.)          # not seen: only so that tools/acting.py can measure the wooden Fool
+    if not 3.75<t<A.T_SEE: S.p.draw(0,500,900,t=t,face=face,pose={k:sum(A._v(P,k)) for k in P if k in S.p.parts and not k.startswith('tas')},opacity=0.)          # not seen: only so that tools/acting.py can measure the wooden Fool
     S.sprite(pic(S,f),0,0,w=1920,screen=True)
     S.post.update(bloom=.20,vig=.24,paper=.20,sat=1.03,contrast=1.04)

@@ -2,7 +2,7 @@
 BACK to TN: straight down on the page (the big light picture). TN to TJ: new 3D frames, the same movement goes on and tilts, the painted snail walks round on the table and is always in the picture. From TJ on: the 3D frames of version 1 in the time NV; those from TJ to where version 1 has whole frames (262) are made again with the new set (no trail)."""
 import math
 import path as PT, clock19 as CK
-E_=(-135.,1112.,1.42); BACK=6.25; TN=7.5; TJ=7+73/24; ZN=.50; N_=(-190.,690.)          # where the camera stands when the snail has left the page; when it goes back; first 3D frame; the join with the frames of version 1; scale and middle of the picture at TN (page units)
+E_=(-60.,1130.,1.42); BACK=6.25; TN=7.5; TJ=7+73/24; ZN=.50; N_=(-190.,690.)          # where the camera stands when the snail has left the page; when it goes back; first 3D frame; the join with the frames of version 1; scale and middle of the picture at TN (page units)
 def _nv():
     """film frame (from 7.0 on) -> frame of version 1; used from TJ on. Slow where the snail does something, quick while leaves fly"""
     import numpy as np
@@ -33,7 +33,7 @@ def flat(t):
     """BACK to TN: middle and scale of the picture"""
     z=50/36*1920/(2320.*math.exp(ld(t))); zn=50/36*1920/(2320.*math.exp(ld(TN))); k=(1/z-1/E_[2])/(1/zn-1/E_[2]); return E_[0]+(N_[0]-E_[0])*k,E_[1]+(N_[1]-E_[1])*k,z
 def herm(u,a,b,va,vb): return a*(2*u**3-3*u*u+1)+va*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+vb*(u**3-u*u)
-LEAF=((7.80,1.15),(9.05,.64),(9.20,.64),(9.35,.64))          # the painted page turns slowly, one sees it go; the picture on the next is seen; then three, one after the other
+LEAF=((7.70,.80),(8.95,.62),(9.07,.62),(9.19,.62))          # one leaf turns and the picture on it is seen; then three together
 def leaves(t): return [1.,1.,1.]+[PT.leaf_t(t,a,d) for a,d in LEAF]
 def cam(t):
     """the whole state of the set at film time t (from TN on)"""
@@ -72,15 +72,3 @@ def frame(t):
     k=int(round(t*24)); v=v1(t)
     while k>round(TJ*24) and abs(v1((k-1)/24)-v)<1e-6: k-=1
     return k
-
-# ------------------------------------------------ the two clocks: film frame -> frame of the old clock (broken numbers where new pictures were made for it, or where a picture is held)
-SEG0=174; SEGN=70          # first film frame and number of the new 3D pictures (out/frames3d/s19_q, one for each film frame) of the movement back with its leaves; the old clock runs a little slower there
-def _ot():
-    """left out: a quarter of a second while the snail waits before the light; four pictures while the board stands upright; the slow push after the thud goes quicker (30 pictures in 21). Won: the leaves (61 in 70)"""
-    n=SEGN; b=[PT.sm((i+.5)/n/.2)*PT.sm((1-(i+.5)/n)/.2) for i in range(n)]; a=(n-61)/sum(b); w=[180.]
-    for x in b: w.append(w[-1]+1-a*x)
-    o=list(range(48))+list(range(54,180))+w[:-1]+[x for x in range(241,276) if x not in(259,261,263,265)]
-    for i in range(1,22): v=i/21; o.append(int(round(276+30*(.45*v+.55*(v*v*(3-2*v))))))
-    return o+list(range(307,319))+[318+10*(i+1)/11 for i in range(11)]+list(range(329,529))
-OTF=_ot()
-def seg(k): return SEG0<=k<SEG0+SEGN

@@ -34,9 +34,9 @@ _T='assets/plates/s40/rings_table.npz'; import os as _os
 if not _os.path.exists(_T): np.savez(_T,**dict(zip(('RM','RD','RM2','RD2','HALF','RSH','RPOS'),_rings())))
 _z=np.load(_T); RM,RD,RM2,RD2,RSH,RPOS=[_z[k] for k in('RM','RD','RM2','RD2','RSH','RPOS')]; HALF=float(_z['HALF'])      # RPOS: 0 the middle ring of its petal, 1 the edge
 def rings(grow,hopf,n):
-    """1200 arcs, n points each, before the turn. grow 0: the beams as they are, 1: whole circles. hopf 0: where the beams were, 1: linked rings in shells (one number, or one for each of the four shells)"""
+    """1200 arcs, n points each, before the turn. grow 0: the beams as they are, 1: whole circles. hopf 0: where the beams were, 1: linked rings in shells (one number, or one for each of the four shells). grow: one number or one for each ring"""
     hopf=np.broadcast_to(np.atleast_1d(np.asarray(hopf,float)),(4,)) if np.size(hopf)==1 else np.asarray(hopf,float); hopf=hopf[RSH][:,None]
-    m=RM*(1-hopf)+RM2*hopf; m/=np.linalg.norm(m,axis=1,keepdims=True); d=RD*(1-hopf)+RD2*hopf; d-=(d*m).sum(1,keepdims=True)*m; d/=np.linalg.norm(d,axis=1,keepdims=True); f=(HALF+(np.pi-HALF)*grow)*np.linspace(-1,1,n); return np.cos(f)[None,:,None]*m[:,None]+np.sin(f)[None,:,None]*d[:,None]
+    m=RM*(1-hopf)+RM2*hopf; m/=np.linalg.norm(m,axis=1,keepdims=True); d=RD*(1-hopf)+RD2*hopf; d-=(d*m).sum(1,keepdims=True)*m; d/=np.linalg.norm(d,axis=1,keepdims=True); f=(HALF+(np.pi-HALF)*np.broadcast_to(np.asarray(grow,float),(1200,)))[:,None]*np.linspace(-1,1,n); return np.cos(f)[:,:,None]*m[:,None]+np.sin(f)[:,:,None]*d[:,None]
 if __name__=='__main__':
     # which of the two families of linked rings runs along the beams?  J: x1->x3, x0->+-x2
     a,b=V0[E[:,0]],V0[E[:,1]]; mi=a+b; mi/=np.linalg.norm(mi,axis=1,keepdims=True); d=b-a; d/=np.linalg.norm(d,axis=1,keepdims=True)

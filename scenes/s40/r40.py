@@ -1,6 +1,6 @@
 """s40 the rose window: the exact 120-cell of gold and glass, turned in four dimensions. Made from out/check/solid/r_rose.py.
 python tools/blend.py "s40 look" scenes/s40/r40.py look OUT.png "th=60;th=90;t=3.5" [width] [samples]      a sheet of small pictures
-python tools/blend.py "s40 frames" scenes/s40/r40.py film A B                                              frames A..B -> out/frames3d/s40/
+python tools/blend.py "s40 frames" scenes/s40/r40.py film A B                                              film pictures A..B -> out/frames3d/s40/g2/ (0 to 189 are in g/, made before the cut of 1.75 s)
 THE PATH. Ten rooms stand in a ring through the middle; every one opens into the next by a five-sided door. The turn goes along this ring and the lens stands on its axis, so it always passes through the middle of a door (doors have no glass) and never through a wall."""
 import sys,os; sys.path[:0]=['scenes/s40','out/check/dim','kit','tools']; from common3d import *; from quality import cap; from four import *; import tl
 a=sys.argv[sys.argv.index('--')+1:]; mode=a[0]; W_,H_,SP=cap(1920,1080,160); SP=min(SP,int(os.environ.get('SPP','48')) if SP<=64 else SP); PL='assets/plates/s40/'
@@ -68,7 +68,7 @@ gc=mix(mg,.60,sr((232,176,78)),t1.outputs[0]); gc=mix(mg,rng(mg,noise(mg,1.1,3,.
 EMG=b.inputs['Emission Strength']; b.inputs['Emission Color'].default_value=(1.,.43,.08,1)
 NA2,NS2=121,6; an2=np.arange(NS2)/NS2*2*np.pi; i,j=np.meshgrid(np.arange(NA2-1),np.arange(NS2),indexing='ij'); fa2=np.stack([(i*NS2+j).ravel(),(i*NS2+(j+1)%NS2).ravel(),((i+1)*NS2+(j+1)%NS2).ravel(),((i+1)*NS2+j).ravel()],1); FB2=(fa2[None]+np.arange(1200)[:,None,None]*NA2*NS2).reshape(-1,4); UB2=np.stack(np.broadcast_arrays(np.linspace(0,8,NA2)[None,:,None]+off[:,None,None,0],(np.arange(NS2)/NS2*.55)[None,None,:]+off[:,None,None,1]),-1).reshape(-1,2)
 hoops=mesh('hoops',np.zeros((1200*NA2*NS2,3)),FB2,UB2,[mg]); hoops.hide_render=True
-ribs=mesh('ribs',np.zeros((len(E)*NA*NS,3)),FB,UB,[mg]); knots=mesh('knots',np.zeros((600*len(bv),3)),FK,UK,[mg]); PO={}; FD=8.5; W_FULL=1920; PRND=np.random.default_rng(8).uniform(0,1,720)*.6+.4*np.clip(1.6-ETA/60.,0,1); VAL=np.array([RVAL.get((e,int(round(p_/36.))%2),RVAL.get(e,1.)) for e,p_ in zip(ETA,PH)])
+ribs=mesh('ribs',np.zeros((len(E)*NA*NS,3)),FB,UB,[mg]); knots=mesh('knots',np.zeros((600*len(bv),3)),FK,UK,[mg]); PO={}; FD=8.5; W_FULL=1920; PRND=np.random.default_rng(8).uniform(0,1,720)*.6+.4*np.clip(1.6-ETA/60.,0,1); PRN2=np.random.default_rng(5).uniform(0,1,720); VAL=np.array([RVAL.get((e,int(round(p_/36.))%2),RVAL.get(e,1.)) for e,p_ in zip(ETA,PH)])
 def attrset(o,n,v): at=o.data.attributes.get(n) or o.data.attributes.new(n,'FLOAT','POINT'); at.data.foreach_set('value',np.asarray(v,np.float32))
 class Out:
     def __init__(s,o): s.outputs=[o]
@@ -118,6 +118,9 @@ VE=np.zeros((600,4),int); _c=np.zeros(600,int)
 for i,(a_,b_) in enumerate(E):
     for k in(a_,b_): VE[k,_c[k]]=i; _c[k]+=1
 def beside(al): return ss(.30,.95,al[PV].max(1))      # a beam is seen only as far as there is glass beside it: no empty loops of wire
+def when(t):
+    '''the clock for the glass: 'th' is the turn of the window, 'thr' the turn of the rings (72 degrees more: the same cell, but the beams have the names under which they become rings)'''
+    q=tl.state(t); q['thr']=q['th']; q['th']=q['tha']; return q
 def vdir(q): c=-np.array(q['cam'],float); c/=np.linalg.norm(c); k=.45*float(ss(.4,.8,q['flat'])) if q['t']<4 else 1.; v=np.array([0,1.,0])*(1-k)+c*k; return v/np.linalg.norm(v)
 def before(P,q,M):
     """1 for what stands between the lens and the red room when that comes back from behind: the window opens there first, then the room fills the place"""
@@ -149,17 +152,16 @@ def press(Q,q):
     y=Q[...,1:2]; k=(q['flat']*y+FD)/np.maximum(y+FD,.5); return np.where(np.abs(Q).max(-1,keepdims=True)>40,Q,np.array([0,-FD,0])+(Q-np.array([0,-FD,0]))*k)
 def geo(q,big):
     """all points of one moment: beams (or hoops), knots, panes"""
-    M=turn(np.radians(q['th']),np.radians(q['tw'])); X=lambda Q:Q@M; cp=np.array(q['cam']); thin=1-.86*q['thin']; al_=palpha(q,X,cp)[0]; bes=beside(al_); bes=bes+(1-bes)*ss(0,.45,q['grow']); kbes=bes[VE].max(1)
-    if not big:
-        A=X(ARC); P=st(A); kw=1/(1-A[...,3]); P[REDE],kw[REDE]=redpos(ARC[REDE],q); vis=np.where(REDE,1.,bes); r=np.where(REDE,.0150,.0100)[:,None]*kw*prof[None]; r=np.minimum(r,.24-.08*ss(0,.6,q['morph']))*vis[:,None]*np.where(REDE[:,None],1.,lighter(P,q)*(1-before(P,q,M))); r=np.minimum(r,.022*np.linalg.norm(P-cp,axis=-1)); far=np.where(vis<.02,99,np.linalg.norm(P,axis=-1).max(1)); Q=np.where((far>45)[:,None,None,None],GONE,tubes(P,r,an,sect))
-    else:
-        A=X(rings(q['grow'],q['hopf'],NA2)); P=st(A); lim=W1+.30*ss(0,.6,q['grow']); vis=ss(lim,lim-.12,A[...,3]); fl=(np.linspace(-1,1,NA2)*(HALF+(np.pi-HALF)*q['grow'])/HALF+1)/2; pr=np.interp(fl,tt,prof,1,1); pr=1+(pr-1)*(1-q['thin']); r=np.minimum(np.where(REDE,.0150,.0112)[:,None]/(1-A[...,3]),.10)*pr[None]*vis*np.where(REDE,1,bes)[:,None]*thin*np.where(RPOS<.03,1+.6*q['few'],1-q['few'])[:,None]*np.where(REDE[:,None],1.,lighter(P,q)*(1-before(P,q,M)))*ss(.8,3.,np.linalg.norm(P-cp,axis=-1)); P=np.where(A[...,3:]>.93,P/np.linalg.norm(P,axis=-1,keepdims=True)*5.2,P); Q=tubes(P,r,an2,np.ones(NS2))
-    v=X(V0); p=st(v); kw=1/(1-v[:,3]); p[REDV],kw[REDV]=redpos(V0[REDV],q); kv=np.where(REDV,1.,ss(W1,W0,v[:,3])); rk=np.minimum(np.minimum(np.where(REDV,.030,.0190)*kw,.42-.14*ss(0,.6,q['morph'])),.036*np.linalg.norm(p-cp,axis=1))*kv*max(0.,1-1.25*q['thin'])*np.where(REDV,1.,kbes*lighter(p,q)*(1-before(p,q,M))); fr=(np.linalg.norm(p,axis=1)>45)|(kv<.02); p=np.where(fr[:,None],GONE,p); G={'hoops' if big else 'ribs':Q,'knots':p[:,None]+bv[None]*rk[:,None,None]}
+    M=turn(np.radians(q['th']),np.radians(q['tw'])); X=lambda Q:Q@M; cp=np.array(q['cam']); al_=palpha(q,X,cp)[0]; bes=beside(al_); kbes=bes[VE].max(1)
+    A=X(ARC); P=st(A); kw=1/(1-A[...,3]); P[REDE],kw[REDE]=redpos(ARC[REDE],q); vis=np.where(REDE,1.,bes)*q['bars']; r=np.where(REDE,.0150,.0100)[:,None]*kw*prof[None]; r=np.minimum(r,.24-.08*ss(0,.6,q['morph']))*vis[:,None]*np.where(REDE[:,None],1.,lighter(P,q)*(1-before(P,q,M))); r=np.minimum(r,.022*np.linalg.norm(P-cp,axis=-1)); far=np.where(vis<.02,99,np.linalg.norm(P,axis=-1).max(1)); Q=np.where((far>45)[:,None,None,None],GONE,tubes(P,r,an,sect)); G={'ribs':Q}
+    if big:      # only the forty; each one comes out of its own beam when its time has come
+        g_=np.broadcast_to(q['grow'],(1200,))[tl.MAIN]; A=(rings(q['grow'],q['hopf'],NA2)[tl.MAIN])@turn(np.radians(q['thr']),np.radians(q['tw'])); P=st(A); lim=(W1+.30*ss(0,.6,g_))[:,None]; vis=ss(lim,lim-.12,A[...,3])*ss(0,.10,g_)[:,None]; r=np.minimum(.0112/(1-A[...,3]),.10)*vis*(1-.86*q['thin'])*(1+.6*q['few'])*ss(.8,3.,np.linalg.norm(P-cp,axis=-1)); P=np.where(A[...,3:]>.93,P/np.linalg.norm(P,axis=-1,keepdims=True)*5.2,P); QQ=np.broadcast_to(GONE,(1200,NA2,NS2,3)).copy(); QQ[tl.MAIN]=np.where((g_<=0)[:,None,None,None],GONE,tubes(P,r,an2,np.ones(NS2))); G['hoops']=QQ
+    v=X(V0); p=st(v); kw=1/(1-v[:,3]); p[REDV],kw[REDV]=redpos(V0[REDV],q); kv=np.where(REDV,1.,ss(W1,W0,v[:,3])); rk=np.minimum(np.minimum(np.where(REDV,.030,.0190)*kw,.42-.14*ss(0,.6,q['morph'])),.036*np.linalg.norm(p-cp,axis=1))*kv*q['bars']*np.where(REDV,1.,kbes*lighter(p,q)*(1-before(p,q,M))); fr=(np.linalg.norm(p,axis=1)>45)|(kv<.02); p=np.where(fr[:,None],GONE,p); G['knots']=p[:,None]+bv[None]*rk[:,None,None]
     for k,(ids,o) in PO.items(): Q=redpos(PA[ids],q)[0] if k=='ruby' else st(X(PA[ids])); bad=(np.abs(Q).max((1,2))>(60 if k!='ruby' else 400))|(al_[ids]<=0); G[k]=np.where(bad[:,None,None],GONE,Q)      # an open pane is taken away: a great unseen one would steal the light of the lamps
     return {k:press(Q,q) for k,Q in G.items()}
 def setup(q,q2=None):
     """q2: the state a 24th later; then fast things are blurred by their own speed"""
-    M=turn(np.radians(q['th']),np.radians(q['tw'])); X=lambda Q:Q@M; aim(cam,q['cam'],q['to']); cp=np.array(q['cam']); big=q['grow']>0; ribs.hide_render=big; hoops.hide_render=not big; G=geo(q,big); G2=geo(q2,big) if q2 else None; s.render.use_motion_blur=bool(q2); s.render.motion_blur_shutter=.34 if not 7.4<q['t']<10.2 else .2
+    M=turn(np.radians(q['th']),np.radians(q['tw'])); X=lambda Q:Q@M; aim(cam,q['cam'],q['to']); cp=np.array(q['cam']); big=q['t']>tl.G0; ribs.hide_render=q['bars']<=0; knots.hide_render=q['bars']<=0; hoops.hide_render=not big; G=geo(q,big); G2=geo(q2,big) if q2 else None; s.render.use_motion_blur=bool(q2); s.render.motion_blur_shutter=.34 if not 7.4<q['t']<9.6 else .2
     OB=dict(ribs=ribs,hoops=hoops,knots=knots,**{k:o for k,(_,o) in PO.items()})
     for k,Q in G.items():
         me=OB[k].data; Q=Q.astype(np.float32); me.vertices.foreach_set('co',Q.ravel())
@@ -167,32 +169,32 @@ def setup(q,q2=None):
         elif me.attributes.get('velocity'): me.attributes.remove(me.attributes['velocity'])
         me.update()
     al,v,fp,dist,redp,back=palpha(q,X,cp)
-    go=1-ss(9.98+.42*PRND,10.16+.42*PRND,q['t']); al=al*np.where(redp,q['redglass'],go*q['glass']); al=np.where(redp,al,al*(1-before(fp,q,M)))       # the panes go out one after the other, like lamps
+    go=1-ss(9.74+.34*PRND,9.92+.34*PRND,q['t']); goR=1-ss(9.88+.22*PRN2,10.12+.22*PRN2,q['t']); al=al*np.where(redp,goR,go); al=np.where(redp,al,al*(1-before(fp,q,M)))       # the panes go out one after the other, like lamps
     pn=st(v[F]); pn[redp]=redpos(V0[F[redp]],q)[0]; nn=np.cross(pn[:,1]-pn[:,0],pn[:,2]-pn[:,0]); nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9; vv=fp-cp; vv/=np.linalg.norm(vv,axis=1,keepdims=True); face=np.abs((nn*vv).sum(1)); px=(np.linalg.norm(pn-fp[:,None],axis=-1).mean(1)/np.maximum(dist,.1))*W_FULL*tl.LENS/36*(.35+.65*face)
-    kb=ss(0,1,q['morph']); gl=1.35*VAL*TONE*np.where(redp,1.02*(1-kb)+kb*(.42+.75*face)*(.72+.4*ss(200,240,q['th']))*(1-.40*q['sky']),1.); gl=np.where(redp,gl/VAL,gl); soft=ss(95,45,px); dk=.86*(1-ss(10.05,10.4,q['t'])); attrset(ribs,'D',np.repeat(np.where(REDE,0,dk),NA*NS)); attrset(knots,'D',np.repeat(np.where(REDV,0,.6*dk),len(bv)))
+    kb=ss(0,1,q['morph']); gl=1.35*VAL*TONE*np.where(redp,1.02*(1-kb)+kb*(.42+.75*face)*(.72+.4*ss(200,240,q['th']))*(1-.40*q['sky']),1.); gl=np.where(redp,gl/VAL,gl); soft=ss(95,45,px); dk=.86*(1-ss(9.8,10.2,q['t'])); attrset(ribs,'D',np.repeat(np.where(REDE,0,dk),NA*NS)); attrset(knots,'D',np.repeat(np.where(REDV,0,.6*dk),len(bv)))
     for k,(ids,o) in PO.items(): n=len(pts); attrset(o,'A',np.repeat(al[ids],n)); attrset(o,'G',np.repeat(gl[ids],n)); attrset(o,'S',np.repeat(soft[ids],n))
     for n_ in TINTN: n_.inputs[0].default_value=.30*q['lit']
     pole=X(C0)[red][3];  L.energy=float(2.2+2.5*ss(.6,1,pole)); SKS.outputs[0].default_value=.8*(1-q['dark'])
     for n_ in SKYK: n_.outputs[0].default_value=q['sky']
-    for n_ in SPB: n_.default_value=.12*(1-ss(0,.6,q['morph'])*(1-ss(8.2,8.8,q['t'])))
+    for n_ in SPB: n_.default_value=.12*(1-ss(0,.6,q['morph']))
     for n_ in NEARV: n_.inputs['Scale'].default_value=(1/q['near'],1/q['near'],1); n_.inputs['Location'].default_value=(.5-.5/q['near'],.5-.5/q['near'],0)
     for n_ in CAMV:
         for i_ in range(3): n_.inputs[i_].default_value=float(q['cam'][i_])
     li=q['lit']; bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.42+.35*li,.33-.23*li,.24-.18*li,1)
-    rimset(q); EMG.default_value=.22*float(ss(10.3,10.8,q['t']))      # the gold begins to be light
+    rimset(q); EMG.default_value=.22*float(ss(10.0,10.5,q['t']))      # the gold begins to be light
 if mode=='look':
     L_=[]; tmp=a[1][:-4]+'_%02d.png'
     for n_,sp in enumerate(a[2].split(';')):
-        kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); q=tl.state(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,tl.state(t_+1/24.) if t_ is not None and MB else None); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
+        kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); t_=None if t_ is None else tl.clock(t_); q=when(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,when(t_+1/24.) if t_ is not None and MB else None); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
     sys.stdout.flush(); os._exit(0)
 if mode=='dry':      # no picture, no graphics card: does the program run at every moment?
-    for f in range(0,282,int(a[1])): setup(tl.state(f/24.),tl.state((f+1)/24.) if 3.<f/24.<11.2 else None); print('DRY',f,sys.stdout.flush())
+    for f in range(0,240,int(a[1])): setup(when(tl.clock(f/24.)),when(tl.clock((f+1)/24.)) if 3.<f/24.<9.45 else None); print('DRY',f,sys.stdout.flush())
     os._exit(0)
-A_,B_=int(a[1]),int(a[2]); fd='out/frames3d/s40/g/'; os.makedirs(fd,exist_ok=True); t0=time.time()
-MBT=lambda f:MB and 3.<f/24.<11.2
+A_,B_=int(a[1]),int(a[2]); fd='out/frames3d/s40/g2/'; os.makedirs(fd,exist_ok=True); t0=time.time()
+MBT=lambda f:MB and 3.<f/24.<9.45
 for f in sorted(range(A_,B_),key=lambda f:(f%12!=0,f%4!=0,f)):
     p=os.path.abspath(f'{fd}{f:05d}.png')
     if os.path.exists(p): continue
     if time.time()-t0>120: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
-    t1=time.time(); setup(tl.state(f/24.),tl.state((f+1)/24.) if MBT(f) else None); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-t1,2))
+    t1=time.time(); setup(when(tl.clock(f/24.)),when(tl.clock((f+1)/24.)) if MBT(f) else None); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-t1,2))
 print('ALL DONE'); sys.stdout.flush(); os._exit(0)

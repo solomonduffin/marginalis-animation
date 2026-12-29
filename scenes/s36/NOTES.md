@@ -1,4 +1,4 @@
-# s36 THE STAVE: 15 s, 360 frames (version 3, new scene, a vision; the Fool is not in it)
+# s36 THE STAVE: 12.6 s, 303 frames (version 3, new scene, a vision; the Fool is not in it)
 
 All times are scene seconds.
 
@@ -6,30 +6,32 @@ All times are scene seconds.
 - **0 to 0.1:** the folded ball of s15 alone in the dark.
 - **0.1 to 1.5:** its pleats open one after the other, from right to left, along a sharp zigzag edge: under them lies a small painted world with a red castle. **0.6 to 0.9** a thin red line runs behind it, from the far right to the upper left, much too straight.
 - **1.4 to 3.4:** we draw back. The light comes OUT OF the red line: first its own beam, then the other three and the slabs, then the ruled sky and a pale disc as large as a sun.
-- **3.6 to 6.1:** a slab comes from behind us: gilt edge, then a quiet black plane with small points; the pale sun shines in it. It covers half the picture; the world hangs beside it, 60 pixels wide.
-- **6.1:** it locks. One lurch, the small world bobs and **flares (6.1 to 6.35)** like a struck bell. **6.25 to 7.1 a ring of light leaves it** and grows; where it passes, holes open in the great slab: the castle that stands on our world. Tree 7.1, house 7.3, the rest until 7.8.
-- **7.3 to 8.05 nothing moves but the world: the one picture.**
-- **8.05 to 11.3:** the view swings to the side, the beams straighten. The pictures stay open: **9.7 to 10.0 boat, castle, tree and house stand in a row.** Then they shut one after the other from left to right: boat 9.97, castle 10.1, tree 10.26, house 10.41 (0.38 s each). Empty black squares are left.
-- **10.75 to 11.75:** the night is rolled up like a scroll, from right to left (the heaven that "departed as a scroll"). Under it lies a leaf of old music in real ink, with every line and square in the same place.
-- **11.75 to 12.95:** one line of chant, held. Two other notes have a black dot: the world is the coloured dot of the lowest note.
-- **12.95 to 13.9:** the ink runs into the bar line, drawn out into threads, the nearest first. The world does not go with it: the notes pass behind it.
-- **13.9 to 14.2:** the world alone on the bare page with the line. It draws back a little. **14.2 to 14.55** it rolls to the line and goes in; the line trembles like a string until 14.87. **Then stillness.**
+- **2.6 to 3.4 the gate:** one huge slab above the beam stands square across our way and swings shut round its upright axis, until it lies along the beams like the others. It stops at 3.4 with a small shudder.
+- **3.25 to 4.0:** the great slab comes from behind us: gilt edge, then a quiet black plane with small points; the pale sun shines in it. It covers half the picture; the world hangs beside it, 60 pixels wide.
+- **4.0:** it locks. One lurch, the small world bobs and **flares (4.0 to 4.25)** like a struck bell. **4.15 to 5.0 a ring of light leaves it** and grows; where it passes, holes open in the great slab: the castle that stands on our world. Tree 5.0, house 5.2, the rest until 5.7.
+- **5.2 to 5.95 nothing moves but the world: the one picture.**
+- **5.95 to 9.2:** the view swings to the side, the beams straighten. The pictures stay open: **7.6 to 7.9 boat, castle, tree and house stand in a row.** Then they shut one after the other from left to right: boat 7.87, castle 8.0, tree 8.16, house 8.31 (0.38 s each). Empty black squares are left.
+- **8.65 to 9.65:** the night is rolled up like a scroll, from right to left (the heaven that "departed as a scroll"). Under it lies a leaf of old music in real ink, with every line and square in the same place.
+- **9.65 to 10.85:** one line of chant, held. Two other notes have a black dot: the world is the coloured dot of the lowest note.
+- **10.85 to 11.8:** the ink runs into the bar line, drawn out into threads, the nearest first. The world does not go with it: the notes pass behind it.
+- **11.68 to 11.9:** the world alone on the bare page with the line. It draws back a little. **11.9 to 12.25** it rolls to the line and goes in; the line trembles like a string until 12.57. **The scene ends at once, 12.625.**
 
 ## First and last frame
-- **First** = `out/handover/s15_last.png` (read from there when the frames are made: if that picture changes, delete `out/frames3d/s36_r2/0000` to `0040.png` and make them again).
-- **Last** = bare vellum, bar line at x 1577 to 1585, y 250 to 729. Unchanged to the last bit since round 1; s37 starts from `out/handover/s36_last.png`. The camera does not move after 11.4.
+- **First** = `out/handover/s15_last.png` (read from there when the frames are made: if that picture changes, delete `out/frames3d/s36_r3/0000` to `0040.png` and make them again). Made with the s15_last.png of 29 December, 11:00.
+- **Last** = bare vellum, bar line at x 1577 to 1585, y 250 to 729. Unchanged since round 1; s37 starts from `out/handover/s36_last.png`. The camera does not move after 9.3.
 
 ## Sound events
-0.1 to 1.5 paper opens, pleat after pleat, dry ticks from right to left; a village bell inside the ball | 0.6 a thin line begins, one very thin high tone; at the frame edge 0.9 | 1.4 to 3.4 one very deep tone comes up with the light | 3.6 slow grinding, like a mill, getting nearer | **6.1 the slab locks: one struck note** | **6.15 the small world answers: its bell, clear and large; the ring leaves it 6.25** | **6.45 to 7.1 holes open, a run of small wooden clacks, from right to left**; tree 7.1, house 7.3, the rest until 7.8 | 7.3 to 8.05 stillness | 8.05 the swing begins | notes of the chant, one for each picture that goes shut: **9.97 (boat), 10.1 (castle), 10.26 (tree), 10.41 (house)** | **10.75 to 11.75 the night is rolled up: stiff parchment, one long roll from right to left** | 11.75 to 12.95 the chant, the last note held longer because of the dot | **12.95 to 13.9 the ink is sucked into the line, faster and faster: a note goes in at 13.22, 13.42, 13.58, 13.7 and 13.8** | 13.9 silence, only the small bell | 14.2 the world rolls | **14.53 it goes into the line: one plucked string, dies until 14.87** | 15.0 silence.
+0.1 to 1.5 paper opens, pleat after pleat, dry ticks from right to left; a village bell inside the ball | 0.6 a thin line begins, one very thin high tone; at the frame edge 0.9 | 1.4 to 3.4 one very deep tone comes up with the light | **2.6 to 3.4 NEW: a gate as large as a church swings: a long low creak, fastest at 3.1; 3.4 it stops: one dull heavy knock** | 3.25 slow grinding, like a mill, very near at once | **4.0 the slab locks: one struck note** | **4.05 the small world answers: its bell, clear and large; the ring leaves it 4.15** | **4.35 to 5.0 holes open, a run of small wooden clacks, from right to left**; tree 5.0, house 5.2, the rest until 5.7 | 5.2 to 5.95 stillness | 5.95 the swing begins | notes of the chant, one for each picture that goes shut: **7.87 (boat), 8.0 (castle), 8.16 (tree), 8.31 (house)** | **8.65 to 9.65 the night is rolled up: stiff parchment, one long roll from right to left** | 9.65 to 10.85 the chant, the last note held longer because of the dot | **10.85 to 11.8 the ink is sucked into the line, faster and faster: a note goes in at 11.12, 11.32, 11.48, 11.6 and 11.7** | 11.8 silence, only the small bell | 11.9 the world rolls | **12.23 it goes into the line: one plucked string, dies until 12.57** | 12.625 end.
 
 ## How it is built
 A small renderer of its own, no Blender: exact shapes in a shader, inked like a print.
-- `stave.py`: all times and the camera (`state(t)`), makes the frames. `stave.glsl`: the forms, the colours, the page, the roll. `common.glsl`, `ink.glsl`, `etch.py`: ruling, pen contour, the renderer. `notes_.py`: the melody. `scene.py` only plays the frames, with the house look switched off.
-- In `state`, `a` is an older, slower clock for everything before the lock; its numbers are not scene seconds.
+- `stave.py`: all times and the camera (`state(t)`), makes the frames. `stave.glsl`: the forms, the colours, the page, the roll. `common.glsl`, `ink.glsl`, `etch.py`: ruling, pen contour, the renderer. `notes_.py`: the melody. `scene.py` only plays the frames, with the house look switched off; its `DUR` must be a plain number (render.py reads it from the text).
+- In `state`, `a` is an older, slower clock for everything in the first 4 s; its numbers are not scene seconds. `A` = `clk(t)` is the same clock, but between 2.4 and 4.3 it runs faster and makes up the 2.1 s that were cut: turn, tilt and frame of the camera, everything that must have arrived at the lock (`LOCK`).
+- **The gate:** slab number 5, `GATE` = cos and sin of its turn, `gate()` in stave.glsl, times `G0`, `G1`, start angle `GA`. **The great slab:** `ride(t)`, from `RI` to `LOCK`.
 - `plates.py` makes `assets/plates/s36/`: page, bare page, the small world (`s15/land.jpg` round a ball, castle of s02), the pictures of holes (36 x 36; castle on the great slab 48 x 48; castle, tree, house and boat drawn by hand for the punch). `sky.npy` is a copy from `out/check/colossus/w`. The bar line comes out the same only if nothing before it uses `rng` more or less often.
 - **The pleats:** `pleat()`, `FRO`. **The light:** `EBR`; a beam it has not reached is invisible. **The ring:** `WAV` = its radius round the world, `FL` = the flare. **The holes:** opened by `WAV`, shut by `SHUT`. **The sun in the slab:** `SGL`. **The roll:** `RF` = place, `RR` = radius, `pgs()` in common.glsl and ink.glsl. **The ink:** `SLD`; the source of a point at distance d from the bar is sqrt(d^2 + SLD^2). **The bar trembles:** `PLK`.
-- The pictures of older versions lie in `out/frames3d/s36/` and `s36_r1/` (code in `out/versions/s36_v3r1/` and `s36_v3r2/`); nothing uses them now.
-- **Frames:** `python -m kit.gpuq run "s36 frames" -- python scenes/s36/stave.py out/frames3d/s36_r2 frames 0-360` (existing ones are kept, so delete what must change). About 0.9 s a frame. Then `render.py s36 --final`.
+- The pictures of older versions lie in `out/frames3d/s36/`, `s36_r1/` and `s36_r2/` (code in `out/versions/s36_v3r1/`, `s36_v3r2/` and `s36_v3fin_finish/`, the last one 15 s long); nothing uses them now.
+- **Frames:** `python -m kit.gpuq run "s36 frames" -- python scenes/s36/stave.py out/frames3d/s36_r3 frames 0-303` (existing ones are kept, so delete what must change). About 0.9 s a frame. Then `render.py s36 --final`.
 - Draft settings: 2560 x 1440 points, taken down straight to 1920 x 1080. In full quality `cap()` gives 3840 x 2160.
 
 ## Tried and thrown out
@@ -44,7 +46,8 @@ A small renderer of its own, no Blender: exact shapes in a shader, inked like a 
 - Rows of signs on the slabs: they looked like letters. The swan went too: her neck is a 2 or an S.
 - Pictures of 26 x 26 equal holes: blobs. A castle whose left side was cut off flat: a wall of rings.
 
+- 1.7 s of an empty slab creeping to its place before the lock (finishing order): the great slab now comes in 0.75 s and is punched at once.
+
 ## Weak points
-- 4.5 to 6.1 is one slow move; it lives on size and sound.
 - While the slab passes, the beams run together inside the frame, near the right edge.
 - The world on the page is 57 pixels wide; whoever does not know dotted notes sees a small world beside a square.

@@ -1,8 +1,8 @@
-"""s40 THE ROSE WINDOW. A window that turns through itself. Everything moves at 24: it comes from outside. Glass and gold: r40.py (Blender, out/frames3d/s40/). Rings: rings.py (out/frames3d/s40/ringsd/). One clock: tl.py."""
+"""s40 THE ROSE WINDOW. A window that turns through itself. Everything moves at 24: it comes from outside. Glass and gold: r40.py (Blender, out/frames3d/s40/g/ up to picture 189, then g2/). Rings: rings.py (out/frames3d/s40/ringse/). One clock: tl.py (film second -> tl.clock)."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import cv2
 from kit import *
 import numpy as np, tl
-DUR=tl.DUR; D3='out/frames3d/s40/g/'; NIGHT=(.0040,.0065,.0200)
+DUR=tl.FILM; D3='out/frames3d/s40/g/'; D4='out/frames3d/s40/g2/'; N4=190; NIGHT=(.0040,.0065,.0200)
 def setup(S): S._l3=None; S._lr=None
 def near(d,f):
     for k in range(400):
@@ -19,12 +19,12 @@ def put(S,slot,d,f):
     if last: last[1].release(); S._texs.pop(slot,None)
     t=S.tex(np.ascontiguousarray(np.dstack([a,np.full(a.shape[:2],255,np.uint8)])),key=slot); setattr(S,slot,(g,t)); return t
 def draw(S,t):
-    q=tl.state(t); f=int(round(t*24)); S.camera(0,0,0,1,0); k=ramp(t,11.15,tl.B1-.05,1,0)
+    c=tl.clock(t); q=tl.state(c); f=int(round(t*24)); S.camera(0,0,0,1,0); k=ramp(c,11.15,tl.B1-.05,1,0)
     S.shader('uniform vec3 col; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); return vec4(col*(1.35-.85*smoothstep(.0,1.25,r)),1.); }',dict(col=NIGHT))
     if k>0:
-        x=put(S,'_l3',D3,f)
+        x=put(S,'_l3',D3 if f<N4 else D4,f)
         if x is not None: S.sprite(x,0,0,w=1920,opacity=k,screen=True)
     if q['lines']>0:
-        x=put(S,'_lr','out/frames3d/s40/ringsd/',f)
+        x=put(S,'_lr','out/frames3d/s40/ringse/',f)
         if x is not None: S.sprite(x,0,0,w=1920,opacity=q['lines'],tint=(1.10,1.10,1.10),blend='add',screen=True)
     S.post.update(bloom=.42,vig=.22,paper=.25,sat=1.04,contrast=1.03)

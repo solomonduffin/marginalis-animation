@@ -2,7 +2,7 @@
 import math,numpy as np
 from kit import rnd,step,add,dangle
 from kit.tear import tear
-import flight as F, jokes, him as HE
+import flight as F, jokes, him as HE, take
 from kit import chaosfool as CF, gags, tear as TR
 R=lambda *k:rnd(*k)
 def hole(t):
@@ -71,19 +71,14 @@ def fearhouse(L):
     [smoke(L,s+.5+.2*i,u-1.+i*1.2,4.+i,h*.8+i,rot=20) for i in range(3)]
 FLEE=(('v_orange',8.55,-.6,-1.9),('v_green',8.7,.9,1.1),('v_bluelady',8.8,-1.5,-3.0),('v_yellow',8.95,.2,-.6),('v_redlady',9.1,1.2,.4))      # who, when out of the house, from where, to where beside it
 def fear(S,W,t,p,k,g,rows):
-    """8.55 to 10.4: they run out of the burning house towards us; 9.25 a winged one comes down on the woman in rose, 9.5 he has her, and carries her off, her arms go on beating"""
+    """8.55 to 10.4: they run out of the burning house towards us; the woman in rose is the last; what happens to her is in take.py"""
     if not 8.5<t<10.6: return
     s,u,h=FH
     for i,(n,t0,a,b) in enumerate(FLEE):
         v=t-t0
         if v>0: g(n+str((k//2+i)%2),s-.6-4.2*v,u+a+(b-a)*min(1.,v/.9),1.45,y=.12*((k+i)%2),rot=(9 if (k+i)%2 else -5),flip=b<0,tint=(1.12,1.0,.92))
-    J=S.J; cs=lambda x,y,d:(W.C[0]+W.r0[0]*x+W.f0[0]*d,W.C[2]+W.r0[2]*x+W.f0[2]*d,y); K=((9.125,-3.7,3.2,5.0),(9.25,-2.9,2.0,4.6),(9.375,-2.3,.75,4.3),(9.5,-2.05,.0,4.2),(9.75,-1.95,.05,4.2),(10.,-2.0,.7,4.7),(10.25,-1.9,2.0,6.2),(10.5,-1.6,4.4,9.5),(10.625,-1.4,5.6,12.))
-    I=lambda q,j:float(np.interp(q,[a[0] for a in K],[a[j] for a in K])); bx,by,bd=I(t,1),I(t,2),I(t,3); X,Z,_=cs(bx,0,bd); gy=float(F.ground(np.array(X),np.array(Z))[0]); fly_=.10*(k%2)
-    if t>=9.125: rows.append(('beast_red',X,gy+by+fly_,Z,2.75,None,(-16 if p<9.5 else 6 if k%2 else -4)+(14 if p>=10 else 0),False,(.84,.52,.50),1.,0))
-    n='v_rosegown'+str(k%2)
-    if 8.9<t<9.5: q=(t-8.9)/.6; Xa,Za=F.at(s-.6,u+.4); X1,Z1,_=cs(-1.15,0,4.12); x,z=Xa+(X1-Xa)*q,Za+(Z1-Za)*q; rows.append((n,x,float(F.ground(np.array(x),np.array(z))[0])+.12*(k%2),z,1.5,None,8 if k%2 else -6,True,(1.2,1.08,1.05),1.,0))
-    elif 9.5<=t<10.6:      # she lies across his arms, head to the right, turned round her middle
-        a=math.radians(72+(10 if k%2 else -8)); X,Z,_=cs(bx+.72,0,bd-.06); r_=np.array(W.r0); c=np.array([X,gy+by+fly_+1.42,Z])-(np.array([0,math.cos(a),0])+r_*math.sin(a))*.75; rows.append((n,*c,1.5,None,math.degrees(a),False,(1.2,1.08,1.05),1.,0))
+    n='v_rosegown'+str(k%2); q=(t-8.7)/(take.HER-8.7)      # the woman in rose: out of the house, and then take.py has her
+    if 8.7<t<take.HER: x,z=F.at(s-.6,u+.4); x1,_,z1=take.place(W,t); rows.append((n,x+(x1-x)*q,float(F.ground(np.array(x+(x1-x)*q),np.array(z+(z1-z)*q))[0])+.10*(k%2),z+(z1-z)*q,1.5,None,7 if k%2 else -6,False,(1.2,1.08,1.05),1.,0))
 def events(P):
     """small things for sharp eyes (chaos_plan.md, H5). Nothing here may be larger or brighter than the statue"""
     P('pink_snout',31.1,-5.85,.40,y=4.35,flip=True)      # R3 on the falconer's glove sits something small and very well behaved
@@ -243,7 +238,7 @@ def actors(S,W,t,p,c):
     def go(fn):
         def f(): S.camera(0,0,0,1,roll); fn(); S.camera(0,0,0)
         return f
-    M+=jokes.actors(S,W,t,scr,go); M+=HE.actors(S,W,t,scr,go)
+    M+=jokes.actors(S,W,t,scr,go); M+=HE.actors(S,W,t,scr,go); M+=take.actors(S,W,t,scr,go)
     if t>12.: import horn; M.append((43.,go(lambda:horn.rise(S,W,t,p,scr))))      # the bull stands up behind hell
     if t<1.75:
         x,y,z=scr(-4.,0,5.0); box={}

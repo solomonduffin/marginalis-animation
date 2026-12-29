@@ -34,7 +34,7 @@ def basis(t):
     k=ease((t-T_TIP[0])/(T_TIP[1]-T_TIP[0])); el=math.atan2(C[2]-EH,C[1]); full=90+math.degrees(el)-3.*math.sin(max(0,t-5.2)*.6415)          # it faces our eye, and never stands quite still
     a=math.radians(full*k); u=np.array([0,math.cos(a),math.sin(a)]); n=np.array([0,-math.sin(a),math.cos(a)]); r=np.array([1.,0,0])
     y=math.radians((1-k)*0+9*math.sin((t-4.1)*.62)*ease((t-3.3)/1.5)*(1-ease((t-6.4)/1.6))); cy,sy=math.cos(y),math.sin(y); M=np.array([[cy,-sy,0],[sy,cy,0],[0,0,1]]); return M@r,M@u,M@n
-def ring_angle(k,t): return 2*math.pi*(k+.5)/NL+math.radians(5.*max(0.,t-T_ROW[1])*sm((t-T_ROW[1])/1.))*(1-0.)          # the ring goes the other way round, slowly
+def ring_angle(k,t): return 2*math.pi*(k+.5)/NL+math.radians(5.864*max(0.,t-T_ROW[1])*sm((t-T_ROW[1])/1.))*(1-0.)          # the ring goes the other way round, slowly
 AIM=(0.,.45)          # the place in the round (in its own radius) that we end at
 def cam(t):
     """eye, right, up, forward"""

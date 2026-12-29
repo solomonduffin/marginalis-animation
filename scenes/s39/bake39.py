@@ -1,6 +1,6 @@
 """the body of the dragon: every pose of his life as a carved slat -> assets/plates/s39/body_*.npz.  python -m kit.gpuq cpu "s39 body" -- .venv/Scripts/python.exe scenes/s39/bake39.py [sheet | front | CHUNK...]"""
 import sys,os,numpy as np; sys.path[:0]=['.','scenes/s39']
-from PIL import Image; from scipy import ndimage as nd; from skimage import measure; from kit.puppet import Puppet; from life39 import *; import act39 as G; import cv2; cv2.setNumThreads(4)
+from PIL import Image; from scipy import ndimage as nd; from skimage import measure; from kit.puppet import Puppet; from life39 import *; import cv2; cv2.setNumThreads(4)
 class D:
     def tex(s,*a): pass
 P=Puppet(D(),'assets/cut/fool/motley'); DR='assets/cut/fool/motley/'; H,W=620,520; S0=470./P.h; IM={}; OUT='assets/plates/s39/'
@@ -41,14 +41,6 @@ if __name__=='__main__':
         for k in range(17):
             im=np.asarray(pic(k+.5,4.)).astype(np.uint8); m=nd.binary_erosion(im[...,3]>200,iterations=4); idx=nd.distance_transform_edt(~m[::2,::2],return_distances=False,return_indices=True)*2; y,x=np.mgrid[:im.shape[0],:im.shape[1]]; jy,jx=idx[0][y//2,x//2],idx[1][y//2,x//2]; o=np.where(m[...,None],im[...,:3],im[jy,jx,:3]); Image.fromarray(o).save(OUT+f'face_{k}.jpg',quality=94)
         print('faces'); sys.exit()
-    if a[:1]==['grow']:          # the slats he makes at the end: his hand comes up from one to the next
-        d={}; o=Image.new('RGB',(G.NG*260,310),(90,90,90))
-        for j in range(G.NG):
-            u=(j+1)/G.NG; sg=1 if j%2 else -1; pose=dict(armL=-4+112*u,foreLo=22-6*u,armR=-12,foreR=-14,legL=16*sg*(1-u*.6),legR=-16*sg*(1-u*.6),shinL=8,shinR=8,torso=-2,head=-4,crest=-8,tasL=10,tasR=-6)
-            pic=lambda x,k=1.,pose=pose: comp(pose,'delight',('crown','openL'),0,k)
-            for n,v in carve(j,j+1,1,1).items(): d[f'{n}{j}']=v
-            im=np.asarray(pic(0,4.)).astype(np.uint8); m=nd.binary_erosion(im[...,3]>200,iterations=4); idx=nd.distance_transform_edt(~m[::2,::2],return_distances=False,return_indices=True)*2; y,x=np.mgrid[:im.shape[0],:im.shape[1]]; jy,jx=idx[0][y//2,x//2],idx[1][y//2,x//2]; Image.fromarray(np.where(m[...,None],im[...,:3],im[jy,jx,:3])).save(OUT+f'face_g{j}.jpg',quality=94); im=pic(0); im.thumbnail((260,310)); o.paste(im,(j*260,0),im)
-        np.savez(OUT+'grow.npz',**d); o.save('out/check/s39/grow.jpg'); print('grow'); sys.exit()
     if a[:1]==['front']:
         d={}
         for k in range(FRONT):

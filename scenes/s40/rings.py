@@ -1,14 +1,14 @@
 """the 1200 rings, drawn as exact density (no mesh): pic(t) -> float picture H x W, 0 dark, 1 = one line of full strength (s16 uses pic and tone: keep them).
 colour(t) -> the finished picture of s40: first forty rings alone, broad, in the colours of the glass, one for each petal of each shell; then every petal fills from its middle ring outwards and all turns white.
-python scenes/s40/rings.py A B   -> out/frames3d/s40/ringsd/00000.png ...  (processor only)"""
+python scenes/s40/rings.py A B   (film pictures) -> out/frames3d/s40/ringse/00000.png ...  (processor only)"""
 import sys,os; sys.path[:0]=['scenes/s40']; import numpy as np,cv2; import tl; from four import rings,turn,st,ss,RSH,RPOS
-O='out/frames3d/s40/ringsd/'; MAIN=RPOS<.02
+O='out/frames3d/s40/ringse/'; MAIN=RPOS<.02
 def view(q,P,W=1920):
     c,to=np.array(q['cam'],float),np.array(q['to'],float); f=to-c; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,f); d=P-c; z=d@f; F=W*tl.LENS/36; zz=np.maximum(z,.05); return W/2+F*(d@r)/zz,W*9/32-F*(d@u)/zz,z
 def pic(t,W=1920,n=161,sub=1,shut=.5,wt=None):
     H=W*9//16; out=np.zeros((H+3)*(W+3))
     for s in range(sub):
-        q=tl.state(t+shut/24*(s/sub)); X=rings(q['grow'],q['hopf'],n)@turn(np.radians(q['th']),np.radians(q['tw'])); w4=X[...,3]; x,y,z=view(q,st(X),W); lim=.535+(.985-.535)*ss(.0,.6,q['grow']); a=ss(lim,lim-.35,w4)*np.clip(6.6/np.maximum(z,.4),.25,1.7)**2.0*(z>.5)
+        q=tl.state(t+shut/24*(s/sub)); X=rings(q['grow'],q['hopf'],n)@turn(np.radians(q['th']),np.radians(q['tw'])); w4=X[...,3]; x,y,z=view(q,st(X),W); lim=.535+(.985-.535)*ss(.0,.6,np.broadcast_to(q['grow'],(1200,)))[:,None]; a=ss(lim,lim-.35,w4)*np.clip(6.6/np.maximum(z,.4),.25,1.7)**2.0*(z>.5)
         if wt is not None: k=wt>.004; x,y,z,a=x[k],y[k],z[k],a[k]*wt[k][:,None]
         if not len(x): continue
         dx,dy=np.diff(x,axis=1),np.diff(y,axis=1); L=np.hypot(dx,dy); A=(a[:,1:]+a[:,:-1])/2; on=(A>.004)&(L<900)&(np.maximum(x[:,1:],x[:,:-1])>-2)&(np.minimum(x[:,1:],x[:,:-1])<W+2)&(np.maximum(y[:,1:],y[:,:-1])>-2)&(np.minimum(y[:,1:],y[:,:-1])<H+2)
@@ -29,4 +29,4 @@ def colour(t,W=1920,sub=2):
     return (255*cold((255*tone(tot)).round())*(mixd/np.maximum(tot,1e-4)[...,None])).clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     os.makedirs(O,exist_ok=True); cv2.setNumThreads(4)
-    for f in range(int(sys.argv[1]),int(sys.argv[2])): cv2.imwrite(f'{O}{f:05d}.png',colour(f/24.)[...,::-1])
+    for f in range(int(sys.argv[1]),int(sys.argv[2])): cv2.imwrite(f'{O}{f:05d}.png',colour(tl.clock(f/24.))[...,::-1])

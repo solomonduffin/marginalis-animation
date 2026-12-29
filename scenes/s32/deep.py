@@ -1,6 +1,6 @@
 """s32, 7c to 7e: the many-headed one, awe, the fall. The Form, its rays, the broken floor and the fall come from scenes/s12 (loaded here as X, not copied); its clock is `old`.
 7c  rise()   wide: the hell sky goes, gold light comes up behind the land, he rises, all arms open; the thousands on the hills sit down row after row; every flame stands still
-7d  awe()    near: his arms sink, the closed red gown slides off him; the grey child stands on the parapet
+7d  awe()    near: his arms sink, the closed red gown slides off him; he looks down at himself in his own clothes; then up again
 7e  fall_()  the floor gives way (X.edge_shot, X.falling with the gown as the heap and a red thread out of his sleeve)"""
 import os,sys,math,importlib.util
 HD=os.path.dirname(os.path.abspath(__file__)); P12=os.path.join(HD,'..','s12')
@@ -16,7 +16,7 @@ from scipy.interpolate import PchipInterpolator
 import fall as FA, fool12 as F12
 from form import Form
 KD='assets/cut/s09/king/'; HP='assets/plates/hell3/'; PL=X.PL
-C0,D0,E0,END=5.75,10.,13.5,18.
+C0,D0,E0,END=5.75,9.125,13.25,18.
 NEW='assets/cut/s32/form/'          # cleaner pictures of the Form (bake_form.py)
 NOW=[0.]                             # the clock of this scene, for the parts that only know the clock of s12
 def setup(S):
@@ -24,13 +24,13 @@ def setup(S):
     S.form=Form(S)
     for n in [n for n in S.form.P if n[0]=='h' and n[1].isdigit()]: S.tex(NEW+f'half_{n}.png'); S.tex(NEW+f'shut_{n}.png')
     S.tex(NEW+'deco.png')
-    S.tex(X.A+'form/hair3.png'); S.hug=F12.load(S); S.star=S.tex('assets/cut/s13/parts/star.png'); S.tex('assets/cut/s32/parapet.png'); gags.setup(S,'child')
+    S.tex(X.A+'form/hair3.png'); S.hug=F12.load(S); S.star=S.tex('assets/cut/s13/parts/star.png'); S.tex('assets/cut/s32/parapet.png'); S.tex('assets/cut/s32/slip.png'); S.tex('assets/cut/s32/horn.png')
     S.st=dict(np.load(PL+'stars.npz')); S.stw=dict(xy=np.concatenate([S.st['xy']+np.array([3134.*i,2050.*j]) for i in(-1,0,1) for j in(-3,-2,-1,0,1)]),**{k:np.tile(S.st[k],15) for k in('sz','ph','ro')})
     for f in [PL+f for f in('blue.jpg','sun0.png','sun1.png','dome.png')]+[X.A+f'ftower_{n}.png' for n in('front','back')]+[KD+f'{n}.png' for n in('gown','slU','slF','slU2','slF2')]+[HP+'far.png',HP+'sky.jpg']: S.tex(f)
     names=FL.pickn(None,None,'wild',None,130,4); S.crowd=FL.cast(S,names=[n for n in names if n not in FL.HEADS],size='far'); S.crowdm=FL.cast(S,names='in_pink_asura vigne_wing div_spotted kk_frog_lamp hat_devil cn_table_head moon_bird vigne_hook kk_hat_frog griet nest_owl jp_ibaraki_flying in_green_asura hs_yellow_sitter kk_ringstaff_bird div_orange_skirt strap_head rk_headache tr_jinn_green'.split(),size='near')
     S.flame=S.tex(flame_(),key='s32flame')
 # he breathes; and when the hand goes up to him, all his faces shut their eyes, row after row, from the top down (bake_lids.py: half, shut)
-BLINK=D0+2.375
+BLINK=D0+3.125
 _heads=Form.heads
 def heads(s,x,y,k,u,fx):
     t=NOW[0]; y=y+3.4*math.sin(2*math.pi*(t-8.6)/4.4)*smooth(prog(t,8.,9.4))*(1-smooth(prog(t,14.2,14.7))); S=s.S
@@ -71,13 +71,13 @@ def flame_():
 GOLD=(1.,.72,.30)
 def rot(t):
     """scene time -> the clock of the Form in s12: 13.375 nothing, 17.5 he stands whole, 20.0 to 21.35 the arms"""
-    return float(np.interp(t,[C0+.15,C0+2.25,C0+2.3,C0+3.85,D0],[13.4,17.5,20.0,21.6,21.9]))
-CAMZ=lambda t:lerp(1.30,1.06,smoother(prog(t,C0,C0+3.6)))
+    return float(np.interp(t,[C0+.15,C0+2.25,C0+2.27,C0+3.12,D0],[13.4,17.5,20.0,21.6,21.75]))
+CAMZ=lambda t:lerp(1.30,1.06,smoother(prog(t,C0,C0+3.4)))
 def glow(S,t):
     """the light he brings: behind the land at first, then behind his shoulders"""
     k=lerp(1.,0.,smooth(prog(t,C0+1.4,C0+3.2))); c=S.cam; z=c[3]
     S.points([(0,250)],np.array([[3300.,1500.]]),(1.10,.50,.12,(.30+.26*smooth(prog(t,C0+.4,C0+1.1)))*k),blend='add'); S.points([(0,280)],np.array([[1200.,480.]]),(1.15,.66,.22,.22*k),blend='add')
-    S.points([(0,60)],np.array([1500.]),(1.10,.62,.16,.36*smooth(prog(t,C0+1.6,C0+4.2))),blend='add')
+    S.points([(0,60)],np.array([1500.]),(1.10,.62,.16,.36*smooth(prog(t,C0+1.6,C0+3.3))),blend='add')
 def crown_of_hands(S,t,to):
     """a third, far ring of open hands behind the others: it runs out of the picture"""
     F=S.form; k=X.K0; f=dict(flat=.60,flatcol=(.10,.15,.30),shadow=.3,shadow_off=(3,8),shadow_blur=14); W='R7 H L1 R3 H L8 R4 H H L3 R6 H L7 R8 H L2'.split()
@@ -87,11 +87,11 @@ def crown_of_hands(S,t,to):
             w=prog(to,20.75+i*.05,21.4+i*.05); j=i+8*(sg>0)
             if w>0: u=back_out(w,1.1); far_arm(F,cx,cy,sg,W[j],math.radians(3.+7.4*i+4.*(rnd('ca',j)-.5)-20*(1-u)+.4*math.sin(t*.7-i*.6)),(2500+330*rnd('cr',j)-1300*(1-u))*k,k*(1.02+.2*rnd('ck',j)),**{**f,'tint':TINTS[(i*3+(sg>0))%5]})
 def rise(S,t):
-    NOW[0]=t; p=step(t); z=CAMZ(t); to=rot(t); S.camera(0,lerp(60,0,smoother(prog(t,C0,C0+3.6))),0,z); main=list(S.cam)
+    NOW[0]=t; p=step(t); z=CAMZ(t); to=rot(t); S.camera(0,lerp(60,0,smoother(prog(t,C0,C0+3.4))),0,z); main=list(S.cam)
     S.sprite(HP+'sky.jpg',-560,250,w=3700,bright=.8,sat=.9); glow(S,t)      # hell's sky, the last of its red
     X.formcam=lambda S_,m,t_:S_.camera(0,-34,0,1.12+.5*(z-1.06))
     def between():
-        a=smooth(prog(t,C0+2.6,C0+4.2)); S.sprite(PL+'sun0.png',0,X.HY-60,w=2650,opacity=.75*a,bright=1.7,gild=.8,rot=2.5-(t-7)*.25); c=list(S.cam); S.camera(*main); glow(S,t); S.camera(*c); crown_of_hands(S,t,to)
+        a=smooth(prog(t,C0+2.3,C0+3.3)); S.sprite(PL+'sun0.png',0,X.HY-60,w=2650,opacity=.75*a,bright=1.7,gild=.8,rot=2.5-(t-7)*.25); c=list(S.cam); S.camera(*main); glow(S,t); S.camera(*c); crown_of_hands(S,t,to)
     X.form(S,to,t,hole=between); S.camera(*main)
     a=smoother(prog(t,C0+.2,C0+1.7)); b=math.sin(math.pi*a); hx,hy,hr=lerp(2,790,a),lerp(196,-408,a)-90*b,math.exp(lerp(math.log(168),math.log(84),a)); X.far_hole(S,hx,hy,hr,t-END,.55+.45*a)
     land(S,t,p)
@@ -129,17 +129,16 @@ def tower(S,x,y,s,t,p,him=True):
     with S.group(keep=True) as g:
         S.sprite(X.A+'ftower_back.png',x,yy,w=w,anchor=(393/792,0))
         if him: CF.fool(S,x+6*s,y+26*s,170*s,t,'BACK' ,'wonder',comp='R',wind=.05,shake=.3)
-        if him: gags.child(S,x+66*s,y+22*s,54*s,t,'near',flip=True)
         S.sprite(X.A+'ftower_front.png',x,yy,w=w,anchor=(393/792,0))
     rimmed(S,g,dk)
 # ------------------------------------------------------------------ 7d
 AX_,AY_,AH=-560.,1240.,1500.
 ACAM=(-72.,-26.,0.,1.96)
 SINK,SLIDE=D0+.375,D0+.75          # his hands sink | the gown slips from one shoulder, stays there a moment, then all of it falls by itself
-DOWN,UP,HAND=SLIDE+.25,SLIDE+1.0,SLIDE+1.125          # he looks down at it | up again | one hand goes up to the great one: then all the eyes shut (BLINK)
+DOWN,OFF,UP,HAND=SLIDE+.25,SLIDE+1.0,SLIDE+1.75,SLIDE+1.75          # he looks down at it | it is off: he looks down at himself, in his own old clothes, one hand opens | up again | one hand goes up to the great one: then all the eyes shut (BLINK)
 HEADP=('head','crest','earL','tasL','earR','tasR','eyes','brows','mouth','crown')
 # how far the gown has slid, pose by pose, in the pixels of his chest: (left shoulder, right shoulder, folds). The sleeves hang on it and go down with it, off his arms
-GL=[(0,0,0.),(70,10,.15),(170,60,.4),(180,80,.4),(230,190,.6),(370,350,.8),(600,585,1.),(920,905,1.),(1330,1320,1.),(1820,1815,1.),(2350,2350,1.)]
+GL=[(0,0,0.),(70,10,.15),(200,-95,.4),(215,-85,.4),(250,150,.6),(370,350,.8),(600,585,1.),(920,905,1.),(1330,1320,1.),(1820,1815,1.),(2350,2350,1.)]
 SW=(0,)*len(GL)
 def gown(S,M,F,Mall,v,lum,p,yoke=0):
     """the closed gown of the king on him: a sheet of cloth on his chest and hips, and two empty sleeves on his arms. It slides: one shoulder, the other, goes down. yoke: only so many rows from the top, drawn once more OVER the sleeves, so that they come out from under the shoulders"""
@@ -148,36 +147,54 @@ def gown(S,M,F,Mall,v,lum,p,yoke=0):
     hang=np.clip(vv-.44,0,1); X=X+(u-.5)*hang*(260+520*c)+np.sin(p*5+vv*5)*18*hang; SX=(X-587)*1.03*1.10+328; SY=(Y-51)*1.03+97; x=M[0,0]*SX+M[0,1]*SY+M[0,2]; y=M[1,0]*SX+M[1,1]*SY+M[1,2]
     sh=1.-.55*c*(.5-.5*np.cos(vv*20+u*3.+.7))*np.exp(-vv*1.6)*np.ones_like(u)+.10*np.sin(u*9+2)*hang
     G=np.stack([x,y],-1)
-    if yoke: r=yoke; e=np.linspace(1,0,r)[:,None]; S.mesh(KD+'gown.png',G[:r]+np.array([3.,9.]),shade=np.zeros((r,m)),opacity=.30,uv=np.stack([np.repeat(u,r,0),np.repeat(vv[:r],m,1)],-1)); S.mesh(KD+'gown.png',G[:r],shade=sh[:r],tint=lum,uv=np.stack([np.repeat(u,r,0),np.repeat(vv[:r],m,1)],-1)); return
+    if yoke:          # the breast between the two armholes once more, OVER the sleeves: they come out from under the shoulders; its lower edge melts into the same cloth, the armholes are seams
+        r=yoke; to=lambda P:[(float(M[0,0]*a+M[0,1]*b_+M[0,2]),float(M[1,0]*a+M[1,1]*b_+M[1,2])) for a,b_ in ((a,b+dl*(1-(a+20)/690.)+dr*(a+20)/690.) for a,b in P)]
+        def curve(P,open_=False):
+            q=skia.Path(); P=to(P); q.moveTo(*P[0]); [q.cubicTo(*P[i],*P[i+1],*P[i+2]) for i in range(1,len(P)-2,3)]; return q
+        L=[(62,96),(96,170),(118,250),(96,338)]; R=[(560,338),(536,250),(552,170),(584,96)]
+        def m_(c): q=curve([*L,(200,440),(456,440),*R,(600,-60),(40,-60),L[0]]); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(1,1,1,1),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,3.)))
+        with S.group(keep=True) as h: S.draw2d(m_)
+        with S.group(mask=h['tex']): S.mesh(KD+'gown.png',G[:r],shade=sh[:r],tint=lum,uv=np.stack([np.repeat(u,r,0),np.repeat(vv[:r],m,1)],-1))
+        def seam(c):
+            for P in(L,R): c.drawPath(curve(P),skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=2.6,StrokeCap=skia.Paint.kRound_Cap,Color4f=skia.Color4f(.13,.02,.03,.85)))
+        S.draw2d(seam); S.mesh('assets/cut/s32/horn.png',G+np.array([3.,5.]),shade=np.zeros(G.shape[:2]),opacity=.4); S.mesh('assets/cut/s32/horn.png',G,tint=lum); return
     S.mesh(KD+'gown.png',G+np.array([9.,14.]),shade=np.zeros(G.shape[:2]),opacity=.35); S.mesh(KD+'gown.png',G,shade=sh,tint=lum)
-def sleeves(S,F,Mall,v,lum,s,p):
+SLIP='assets/cut/s32/slip.png'          # the gown hanging from arm to arm (bake_slip.py)
+def slipped(S,M,F,Mall,v,lum,s,p):
+    """it is off his shoulders: the cloth hangs in folds from one arm to the other, the sleeves are pushed together on his arms; then it falls, the empty sleeves with it"""
+    dl,dr,c=GL[max(0,min(v,len(GL)-1))]; n,m=26,17; w,u=np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,m),indexing='ij'); f=clamp((v-4)/4.)
+    X=311+(u*1000-500)*.85*(1+.10*f*w)+10*np.sin(p*7+w*6.)*w; Y=189+(w*1500-120)*(.95-.12*f)+dl*(1-u)+dr*u+f*70*(1-(2*u-1)**2)*np.exp(-w*3); G=np.stack([M[0,0]*X+M[0,1]*Y+M[0,2],M[1,0]*X+M[1,1]*Y+M[1,2]],-1)
+    if v>=5: sleeves(S,F,Mall,v,lum,s,p,'slF')
+    S.mesh(SLIP,G+np.array([9.,14.]),shade=np.zeros(G.shape[:2]),opacity=.35); S.mesh(SLIP,G,tint=lum)
+    if v<5: sleeves(S,F,Mall,0,lum,s,p,'slF')
+def sleeves(S,F,Mall,v,lum,s,p,only=''):
     """on his arms; when the gown falls they fall with it, straight down over his hands."""
     dl,dr,c=GL[max(0,min(v,len(GL)-1))]
     for arm,fore,wr,d,pic,sg in(('armR','foreR',(218.5,405.),dr,'2',-1),('armL','foreL',(201.,405.),dl,'',1)):
         a=np.array(F.point(Mall,arm,*F.parts[arm]['pivot'])); b=np.array(F.point(Mall,fore,*F.parts[fore]['pivot'])); w=np.array(F.point(Mall,fore,*wr)); dn=lambda P,Q:math.degrees(math.atan2((Q-P)[1],(Q-P)[0]))-90
-        kw=dict(tint=lum,shadow=.35,shadow_off=(6,9),shadow_blur=10); L=float(np.hypot(*(b-a))); o=np.array([sg*34.*min(1,d/500.),d*1.03*s*1.03]); f=min(1.,d/700.); ra=dn(a,b)*(1-f)-sg*10*f; rb=dn(b,w)*(1-f)-sg*(14+6*math.sin(p*9))*f          # empty, they hang straight
-        q=math.radians(ra+90); e=a+np.array([math.cos(q),math.sin(q)])*L; S.sprite(KD+f'slF{pic}.png',*(e+o),scale=s*1.12,rot=rb,anchor=(.5,112/460),**kw); S.sprite(KD+f'slU{pic}.png',*(a+o),scale=s*1.10,rot=ra,anchor=(.5,86/550),sy=max(.75,L/(300*s*1.1)),**kw)
-CHX,CHY,CHH=-290.,398.,176.
+        kw=dict(tint=lum,shadow=.35,shadow_off=(6,9),shadow_blur=10); L=float(np.hypot(*(b-a))); short=only and d==0; o=np.array([sg*34.*min(1,d/500.),d*1.03*s*1.03]); f=min(1.,d/700.); ra=dn(a,b)*(1-f)-sg*10*f; rb=dn(b,w)*(1-f)-sg*(14+6*math.sin(p*9))*f          # empty, they hang straight
+        q=math.radians(ra+90); e=a+np.array([math.cos(q),math.sin(q)])*L; S.sprite(KD+f'slF{pic}.png',*(e+o+((w-b)*.34 if short else 0)),scale=s*(.98 if short else 1.12),rot=rb,anchor=(.5,112/460),**{**kw,**(dict(sy=.72) if short else {})})
+        if not only: S.sprite(KD+f'slU{pic}.png',*(a+o),scale=s*1.10,rot=ra,anchor=(.5,86/550),sy=max(.75,L/(300*s*1.1)),**kw)
 FRIGHT=dict(brows='sad',mouth='wobble'); STARE=dict(brows='up',mouth='o'); WONDER=dict(brows='up',mouth='orig')          # fear first; when the gown is off: wonder, and the quiet mouth of the old card
 ARM=('armL','foreL','tasA','handL')
 def awe(S,t):
     NOW[0]=t; p=step(t); S.camera(0,0,0,1); X.form(S,21.45+.05*prog(t,D0,E0),t,cam=ACAM); X.far_hole(S,842,-398,86,t-END); S.camera(0,0,0,1)
-    lum=(1.10,1.02,.94); F=S.hug; v=int(math.floor((p-SLIDE)*8+.01)); dn=DOWN<=p<UP
-    c=(p-SLIDE-.625)*8          # the grey child looks at him over the wall; as the gown goes down, so does the child
-    if c<5: gags.child(S,CHX,CHY+(0 if c<0 else (12,46,96,150,190)[int(c+.01)]),CHH,t,'near',flip=True)
+    lum=(1.10,1.02,.94); F=S.hug; v=int(math.floor((p-SLIDE)*8+.01)); dn=DOWN<=p<UP; own=OFF<=p<UP
     S.sprite('assets/cut/s32/parapet.png',-152,372,w=1230,anchor=(.468,0),tint=(.70,.62,.62),shadow=.5,shadow_off=(0,-6),shadow_blur=26,edge=.6)
     a=min(2,int((p-D0)*8+.01)); u=smooth(prog(p,SINK,SINK+.375)); hu=int(max(0,min(3,round((p-HAND)*8)+1))); q=dict(F12.HUG,torso=lerp((-2,1,4)[a],9,u),head=lerp((0,6,13)[a],19,u),TL=12,KY=lerp(-6,640,u),KX=lerp(520,470,u),KG=lerp(-6,4,u),HT=5*math.sin(p*1.7))          # he comes up from behind his Compass
     if dn: k=int((p-DOWN)*8+.01); q.update(head=(8,-6,-12)[min(k,2)],torso=(7,4,2)[min(k,2)])
+    if own: k=min(2,int((p-OFF)*8+.01)); q.update(head=(-10,-15,-17)[k],torso=(3,6,7)[k],hL=0.,LS=-1,LX=(40,-70,-110)[k],LY=(560,560,540)[k],OH=(100,150,165)[k])          # nothing but his own old clothes: he opens one hand and looks down at himself
     if hu: q.update(hL=0.,LS=-1,LX=(0,-60,-190,-250)[hu],LY=(0,330,60,-90)[hu],OH=(0,190,205,222)[hu],torso=(9,8,6,5)[hu])
     pq=F12.rig(F,q)
-    M=F.solve(AX_,AY_,AH,pose=pq,flip=True,jitter=0.,seed=5,t=t); kw=dict(t=t,swap=dict(STARE if dn else FRIGHT,eyes='down' if dn else 'up') if p<UP else dict(WONDER,eyes='up'),flip=True,pose=pq,robe=False,jitter=0,lum=lum,open_=hu>0); on=v<len(GL)-1; front=HEADP+((COMP+('handR','q_F')) if on else ())
-    if hu:          # the raised arm grows out from behind the shoulder; the loose red end hangs out of its cuff
+    M=F.solve(AX_,AY_,AH,pose=pq,flip=True,jitter=0.,seed=5,t=t); kw=dict(t=t,swap=dict(STARE if dn else FRIGHT,eyes='down' if dn else 'up') if p<UP else dict(WONDER,eyes='up'),flip=True,pose=pq,robe=False,jitter=0,lum=lum,open_=hu>0 or own); on=v<len(GL)-1; front=HEADP+((COMP+('handR','q_F')) if on else ())
+    if hu or own:          # the raised arm grows out from behind the shoulder; the loose red end hangs out of its cuff
         F12.draw(S,F,AX_,AY_,AH,q,'wonder',hide=tuple(n for n in F.parts if n not in ARM),shadow=.4,shadow_off=(10,16),shadow_blur=18,rim=.45,**kw); front=front+ARM
     F12.draw(S,F,AX_,AY_,AH,q,'wonder',hide=front,shadow=.45,shadow_off=(12,18),shadow_blur=22,rim=.45,**kw)
     if hu>1:
         from kit.page import thread as silk
         W=np.array(F.point(M,'foreL',176,385)); L=(0,0,110,190)[hu]; w=np.linspace(0,1,14); sw=math.sin(p*3.1)*.5; silk(S,[(float(W[0]+(10*np.sin(z*6)+34*z*z*sw)),float(W[1]-6+L*z)) for z in w],width=9,shadow=.4)
-    if on: gown(S,M['torso'],F,M,v,lum,p); sleeves(S,F,M,v,lum,AH/3130.,p); gown(S,M['torso'],F,M,v,lum,p,9)
+    if on and v<2: gown(S,M['torso'],F,M,v,lum,p); sleeves(S,F,M,v,lum,AH/3130.,p); gown(S,M['torso'],F,M,v,lum,p,12)
+    elif on: slipped(S,M['torso'],F,M,v,lum,AH/3130.,p)
     F12.draw(S,F,AX_,AY_,AH,q,'wonder',hide=tuple(n for n in F.parts if n not in front or n in ARM),shadow=.35,shadow_off=(6,12),shadow_blur=16,rim=.45,**kw)
 COMP=('k_A','k_B','k_J')
 _heap=X.heap          # moved to the left, off the piece that breaks
@@ -202,23 +219,24 @@ F12.rig=rig
 FA.VX=165.; FA.P0=FA._drop(FA.UF); FA.FACE={}          # he goes down more than sideways; and it is another face than the wonder before
 
 F12.draw=_keep
-BREAK=30.3
-T0_,T1_=E0+.0,E0+.75          # it runs out of the sleeve, up to the hole: while he still stands
+GO,HOME=16.95,17.86          # he is a star and flies | he is in his place among the others
+SNAP=17.12           # the thread breaks
+T0_,T1_=E0+.0,E0+.5          # it runs out of the sleeve, up to the hole: while he still stands
 def thread(S,o,t,p):
     """the loose red end in his sleeve: it runs out, up to the hole, before the floor breaks, and gets longer and longer while he falls. It breaks when the star flashes"""
-    if o>30.85: return
+    if t>SNAP+.45: return
     from kit.page import thread as silk
     F=S.hug; hx,hy,hr=FA.hole(o); E_=np.array([hx-.55*hr,hy+.62*hr])
-    W=np.array(S.wrist) if t<CRK else np.array(F.point(S.lastM,'foreL',201,372)) if o<30.2 else np.array(FA.S1,float)
+    W=np.array(S.wrist) if t<CRK else np.array(F.point(S.lastM,'foreL',201,372)) if t<GO else np.array(flight(t),float)
     k=smooth(prog(t,T0_-.2,T1_)); d=E_-W; L=float(np.hypot(*d)); n=np.array([-d[1],d[0]])/max(L,1); sl=lerp(.24,.055,smooth(prog(o,X.TIPS,29.4))); u=np.linspace(0,1,40)[:,None]
     P=W+d*u+n*(L*sl*np.sin(u*math.pi*2.2+t*1.3)*np.sin(u*math.pi)*1.1)+np.array([0,1.])*(L*sl*.6*np.sin(u*math.pi)); w=lerp(8.5,2.2,smooth(prog(o,X.TIPS,29.6)))
-    if o<BREAK: P=P[:max(3,int(40*k))] if k<1 else P; silk(S,[tuple(q) for q in P],width=w,shadow=.35)
-    else: v=prog(o,BREAK,30.85); i=int(38*smooth(v)); Q=P[i:]; Q=Q+n*(np.sin(np.linspace(0,7,len(Q)))[:,None]*22*(1-np.linspace(0,1,len(Q))[:,None])*min(1,v*4)); silk(S,[tuple(q) for q in Q],width=w,shadow=0.,opacity=1-smooth(prog(v,.7,1.)))
+    if t<SNAP: P=P[:max(3,int(40*k))] if k<1 else P; silk(S,[tuple(q) for q in P],width=w,shadow=.35)
+    else: v=prog(t,SNAP,SNAP+.45); i=int(38*smooth(v)); Q=P[i:]; Q=Q+n*(np.sin(np.linspace(0,7,len(Q)))[:,None]*22*(1-np.linspace(0,1,len(Q))[:,None])*min(1,v*4)); silk(S,[tuple(q) for q in Q],width=w,shadow=0.,opacity=1-smooth(prog(v,.7,1.)))
 # the piece that breaks off: the right third of the floor WITH the wall below it (stage units about the tower), so that he drops through a gap and not across a parapet
 CRACK_=[(62,-26),(53,-12),(57,-3),(43,8),(47,17),(30,27),(37,37),(33,47),(42,58),(38,70),(52,80),(50,92)]
 PIECE=X.ragged(CRACK_+[(66,103),(84,99),(100,112),(122,118),(172,126),(175,20),(150,-60),(90,-60)],seed=9,n=3,a=1.2)
 CX0,CY0=95.,30.; BOX=dict(w=300,h=300,res=5)
-C1,C2,SAG,CRK=E0+.375,E0+.5,E0+.75,E0+1.0          # it cracks from the back edge to his feet, on through the wall; sags; gives way
+C1,C2,SAG,CRK=E0+.625,E0+.75,E0+1.0,E0+1.25          # it cracks from the back edge to his feet, on through the wall; sags; gives way
 def crack_(c,n,w,i0=0):
     """n points of the crack, open: black, with a light lip"""
     P=np.array(CRACK_[:n],float)-np.array([CX0,CY0]); u=np.linspace(0,1,len(P)); W=w*(.45+.55*np.sin(np.pi*np.clip(u*.9+.1,0,1))); P,W=P[i0:],W[i0:]; n-=i0; N=np.gradient(P,axis=0); N=np.stack([-N[:,1],N[:,0]],1)/np.maximum(np.hypot(*N.T),1e-6)[:,None]; A,B=P+N*W[:,None]*.5,P-N*W[:,None]*.5
@@ -248,16 +266,30 @@ def edge(S,t,o,po):
     """he stands and looks up; it cracks at his feet; he looks down; the piece sags, with him on it; it gives way"""
     S.camera(*X.GCAM); X.form(S,X.I_OLD,t,cam=X.GFORM); X.hole_fall(S,o); S.camera(*X.GCAM); lum=(1.08,1.05,1.0); n=step(NOW[0]); see=n>=C2+.125; i=int((n-SAG)*8+.01) if n>=SAG else -1
     q=dict(X.UP1,torso=5,head=15,legL=-9,shinL=4,legR=9,shinR=-4,HT=6*math.sin(po*1.7)) if not see else dict(X.UP1,torso=(-3,8)[i>=0],head=(-8,4)[i>=0],legL=(-14,-22)[i>=0],shinL=(10,14)[i>=0],legR=(14,20)[i>=0],shinR=-8,HT=(18,40)[i>=0])
-    if n<CRK: dx,dy,ro=((0,0,0),(2.2,3.,3.),(4.,7.,7.))[min(i+1,2)]; him=lambda:F12.draw(S,S.hug,X.TX+FA.FEET[0]+dx,X.TY+FA.FEET[1]+dy,X.FH,q,'shock' if see else 'wonder',t,swap=dict(eyes='down') if see else dict(eyes='up',mouth='o'),flip=True,rot=ro,pose={**F12.rig(S.hug,q),**({} if see else X.AWEM)},robe=False,z=X.ZT,lum=lum,seed=13,jitter=.3)
+    if n<CRK: dx,dy,ro=((0,0,0),(2.2,3.,3.),(4.,7.,7.))[min(i+1,2)]; him=lambda:F12.draw(S,S.hug,X.TX+FA.FEET[0]+dx,X.TY+FA.FEET[1]+dy,X.FH,q,'shock' if see else 'wonder',t,swap={} if see else dict(WONDER,eyes='up'),flip=True,rot=ro,pose=F12.rig(S.hug,q),robe=False,z=X.ZT,lum=lum,seed=13,jitter=.3)
     else: him=lambda:None
     broken(S,t,po,him)
     if n<CRK: a=S.hug.point(S.lastM,'foreL',201,372); S.wrist=S.project(a[0],a[1],X.ZT)
     if n>=CRK: S.camera(0,0,0,1); FA.body(S,o,po,lum)
+WAY=np.array([(0,0),(-250,150),(-540,110),(-640,-130),(-430,-330),(-60,-330),(250,-150),(340,90),(190,200),(0,0)],float); _w=np.concatenate([[0],np.cumsum(np.hypot(*np.diff(WAY,axis=0).T))]); _way=PchipInterpolator(_w/_w[-1],WAY+np.array(FA.S1))
+def flight(t): u=prog(t,GO,HOME); return _way(lerp(u,smooth(u),.6))
 def spark(S,t):
-    """he is a point of light, the point is a star: it goes on from him without a gap, flashes, and is one of the others"""
-    a=smooth(prog(t,16.75,17.25))*(1-smooth(prog(t,17.55,17.92)))
+    """he is a point of light, the point is a star: it flies one wide round through the night, leaves a few small stars behind, and is one of the others"""
+    a=smooth(prog(t,16.7,16.98))*(1-smooth(prog(t,HOME-.05,17.945)))
     if a<=.01: return
-    S.camera(0,0,0,1); u=smooth(prog(t,16.9,17.4)); x,y=FA.S1; S.points([(x,y)],np.array([lerp(60,330,u)]),(1.3,.85,.30,.50*a),blend='add'); S.points([(x,y)],np.array([lerp(16,128,u)*(1+.10*math.sin(t*21))]),(2.4,1.9,1.05,a),rot=20*(t-17),img=S.star)
+    S.camera(0,0,0,1); u=smooth(prog(t,16.75,17.1))*(1-.72*smooth(prog(t,HOME-.16,HOME))); x,y=flight(t)
+    for i in range(15):          # the small ones: each left where he was, sinks a little, goes out
+        b=GO+.05+.052*i; v=t-b
+        if v<0: continue
+        q=flight(b); o=min(1,v/.06)*(1-smooth(prog(t,max(b+.30,17.55+.018*i),17.93))); X=q[0]+34*(rnd('sx',i)-.5)+14*(rnd('sv',i)-.5)*v; Y=q[1]+34*(rnd('sy',i)-.5)+46*v; z=34+34*rnd('ss',i)
+        if o>.01: S.points([(X,Y)],np.array([z*2.6]),(1.2,.75,.25,.30*o),blend='add'); S.points([(X,Y)],np.array([z*(.6+.4*o)]),(2.0,1.55,.85,o),rot=360*rnd('sr',i)+40*v,img=S.star)
+    if GO<t: T=[flight(max(GO,t-.008*i)) for i in range(1,16)]; S.points(T,np.array([(78-4.6*i)*(.3+.7*u) for i in range(1,16)]),(1.3,.85,.30,.20*a),blend='add')
+    S.points([(x,y)],np.array([lerp(60,330,u)]),(1.3,.85,.30,.50*a),blend='add'); S.points([(x,y)],np.array([lerp(16,128,u)*(1+.10*math.sin(t*21))]),(2.4,1.9,1.05,a),rot=20*(t-17)+150*prog(t,GO,HOME),img=S.star)
+def _draw(S,T,t,p):
+    """FA.draw without the star that flashes where he goes out: now he flies on. From GO he is only light"""
+    if NOW[0]>=GO+.06: return
+    sh=1-smooth(prog(T,23.2,24.0)); l=smooth(prog(t,FA.I0,FA.I0+.4)); FA.body(S,t,p,tuple(lerp(a_,b_,l) for a_,b_ in zip((1.08,1.05,1.0),(1.12,1.10,1.06))),h=FA.size(T),shadow=.42*sh,shadow_off=(10,20),shadow_blur=12,rim=.4*sh,opacity=1-smooth(prog(NOW[0],GO-.08,GO+.06)))
+FA.draw=_draw
 def fall_(S,t): 
     NOW[0]=t; o=old(t); po=old(step(t))
     if o>=X.I0: X.falling(S,o,po)

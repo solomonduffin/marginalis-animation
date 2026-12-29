@@ -3265,3 +3265,49 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **11:25  s33.** s33: final version 4
 
 [watch the clip](s33/1125_final.mp4)
+
+**11:46  s35.** s35: final version 7
+
+[watch the clip](s35/1146_final.mp4)
+
+**11:53  s19.** s19: final version 23
+
+[watch the clip](s19/1153_final.mp4)
+
+**11:56  s32.** s32: final version 8
+
+[watch the clip](s32/1156_final.mp4)
+
+## 2026-12-29 12:00
+
+**12:00  s36.** s36: final version 4
+
+[watch the clip](s36/1200_final.mp4)
+
+**12:01  s30.** s30: final version 11
+
+[watch the clip](s30/1201_final.mp4)
+
+**12:04  s27.** s27: final version 12
+
+[watch the clip](s27/1204_final.mp4)
+
+**12:07  s19.** s19: final version 24
+
+[watch the clip](s19/1207_final.mp4)
+
+**12:10  s40.** s40: final version 5
+
+[watch the clip](s40/1210_final.mp4)
+
+**12:12  s38.** s38: final version 1
+
+[watch the clip](s38/1212_final.mp4)
+
+**12:12  s30.** s30: final version 12
+
+[watch the clip](s30/1212_final.mp4)
+
+**12:13  s39.** s39: final version 2
+
+[watch the clip](s39/1213_final.mp4)
