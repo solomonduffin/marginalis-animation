@@ -9,7 +9,7 @@ rng=np.random.default_rng(1); NS=[cv2.GaussianBlur(np.pad(rng.normal(size=(1024,
 def samp(n,u,v): return cv2.remap(n,(u*300%1024).astype(np.float32),(v*300%1024).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
 def rd(p): a=cv2.imread(p,cv2.IMREAD_UNCHANGED).astype(np.float32)/65535.; a[...,:3]=a[...,2::-1]; return a
 def up(a,f=cv2.INTER_CUBIC): return cv2.resize(a,(W,H),interpolation=f)
-RV=np.array([0,.16,.34,.54,.74,.90,1.]); RC=np.array([(36,15,34),(88,32,40),(152,64,50),(200,108,74),(224,148,104),(238,182,138),(250,216,178)],np.float32)
+RV=np.array([0,.16,.34,.54,.74,.90,1.]); RC=np.array([(40,24,22),(94,52,36),(152,92,62),(198,138,100),(224,172,132),(238,200,162),(250,228,196)],np.float32)       # browner, as on vellum: less bare pink
 def line(ph,wd,px):
     """dark where the phase is near a whole number; wd = share of the spacing that is ink; px = spacing in pixels"""
     d=abs(ph-np.round(ph))*px; return np.clip(wd*px/2-d+.5,0,1)*np.clip(wd*px*1.6,0,1)
@@ -31,8 +31,8 @@ def hand(f):
             u=J[k]-J[k-1]; u=u/np.linalg.norm(u); D=[x-J[k][0],y-J[k][1],z-J[k][2]]; ss=D[0]*u[0]+D[1]*u[1]+D[2]*u[2]; side=Rs[k][:,0]; w=(D[0]*side[0]+D[1]*side[1]+D[2]*side[2])/r[k]; bk=(Rs[k-1]+Rs[k])@np.array([0,.5,0]); bb=D[0]*bk[0]+D[1]*bk[1]+D[2]*bk[2]; near=(np.sqrt(D[0]**2+D[1]**2+D[2]**2)<r[k]*1.6)&(bb>0)
             for off,am,wd in((0,1.,.80),(.036,.8,.62),(-.038,.8,.66),(.066,.5,.40),(-.072,.5,.45)): e=ss-off*r[k]/.13-(.016*np.sign(off)*(1-w*w))-.006*n1; dk=np.maximum(dk,near*am*np.exp(-(e/.0052)**2)*sm(wd,wd*.55,abs(w)))
         Rn=Rs[2]; tip=J[3]; rn=r[3]; q3=[(x-tip[0])*Rn[0,j]+(y-tip[1])*Rn[1,j]+(z-tip[2])*Rn[2,j] for j in range(3)]; e=np.sqrt((q3[0]/(rn*.70))**2+((q3[2]+rn*.10)/(rn*.98))**2); on=(q3[1]>0)&(abs(q3[2])<rn*1.5); nail=np.maximum(nail,on*sm(1.02,.96,e)); ne=np.maximum(ne,on*np.exp(-((e-1.02)/.045)**2)*sm(.95,.2,q3[2]/rn)); lun=np.maximum(lun,on*sm(.46,.38,np.sqrt((q3[0]/(rn*.70))**2+((q3[2]+rn*1.02)/(rn*.62))**2)*.8)*nail)
-    C+=np.clip(warm,0,1.2)[...,None]*np.array([10,-14,-14.])*np.clip(v*1.4,0,1)[...,None]
-    NC=np.array([246,196,168.])*(.34+.72*np.clip(v,0,1))[...,None]; C=C*(1-.75*nail[...,None])+NC*.75*nail[...,None]; C+=lun[...,None]*np.array([12,24,26.])
+    C+=np.clip(warm,0,1.2)[...,None]*np.array([5,-6,-7.])*np.clip(v*1.4,0,1)[...,None]
+    NC=np.array([242,208,176.])*(.34+.72*np.clip(v,0,1))[...,None]; C=C*(1-.75*nail[...,None])+NC*.75*nail[...,None]; C+=lun[...,None]*np.array([12,24,26.])
     gz=lambda p: np.maximum(np.hypot(*np.gradient(p)),1e-4)
     # the strokes follow each finger: along its bones, slanting across it, only where it is dark; they swell into the shadow and run out into the light
     SW=np.exp(-np.clip(PD-.01,0,9)/.035)*1.; SS=SW*z; LAT=SW*0.; 
@@ -41,16 +41,16 @@ def hand(f):
         for k in range(3):
             u=J[k+1]-J[k]; ln_=np.linalg.norm(u); u=u/ln_; w=[x-J[k][0],y-J[k][1],z-J[k][2]]; a_=w[0]*u[0]+w[1]*u[1]+w[2]*u[2]; tt=np.clip(a_/ln_,0,1); d=np.sqrt(sum((w[i]-u[i]*ln_*tt)**2 for i in range(3)))-(r[k]+(r[k+1]-r[k])*tt); sd=Rs[k][:,0]; q=np.exp(-np.clip(d+.02,0,9)/.018)*3; SW+=q; SS+=q*(l0+a_); LAT+=q*((w[0]*sd[0]+w[1]*sd[1]+w[2]*sd[2])/r[k]); l0+=ln_
     s_=SS/SW; lat=np.clip(LAT/SW,-1.2,1.2); swell=v+.030*n1+.045*n0
-    sp=.0205; ph=(s_-.050*lat-.030*(1-lat**2)+.0035*n0+.0012*n1)/sp; px=np.clip(1/gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.2)),3.0,30.); dark=sm(.66,.10,swell)*(1-.55*nail); I=line(ph,.62*dark**.85,px)*sm(.02,.10,dark)
-    ph2=(s_+.085*lat+.0035*n1)/.0225; px2=np.clip(1/gz(cv2.GaussianBlur(ph2.astype(np.float32),(0,0),1.2)),3.0,30.); d2=sm(.30,.06,swell)*(1-nail); I=np.maximum(I,line(ph2,.40*d2,px2)*(d2>.03)*.85)
+    sp=.0205; ph=(s_-.050*lat-.030*(1-lat**2)+.0035*n0+.0012*n1)/sp; px=np.clip(1/gz(cv2.GaussianBlur(ph.astype(np.float32),(0,0),1.2)),3.0,30.); dark=sm(.74,.10,swell)*(1-.55*nail); I=line(ph,.62*dark**.85,px)*sm(.02,.10,dark)
+    ph2=(s_+.085*lat+.0035*n1)/.0225; px2=np.clip(1/gz(cv2.GaussianBlur(ph2.astype(np.float32),(0,0),1.2)),3.0,30.); d2=sm(.42,.06,swell)*(1-nail); I=np.maximum(I,line(ph2,.40*d2,px2)*(d2>.03)*.85)
     hi=sm(.80,1.0,v)*(1-nail); Wt=line(ph+.5,.20*hi,px)*(hi>.05)
     disc=np.zeros_like(v); m=(Q[...,3]>.9)
     for c_ in(x,z,y): k=c_.astype(np.float32); disc=np.maximum(disc,cv2.dilate(k,np.ones((3,3)))-cv2.erode(k,np.ones((3,3))))
     disc=np.where(cv2.erode(m.astype(np.uint8),np.ones((5,5)))>0,sm(.10,.20,disc),0); disc=cv2.GaussianBlur(disc.astype(np.float32),(0,0),.8)
-    ed=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5); ink=np.clip(3.0+.8*n1-ed,0,1)*(al>.02)
-    ik=np.array([58,20,22.]); 
+    ed=cv2.distanceTransform((al>.5).astype(np.uint8),cv2.DIST_L2,5); ink=np.clip(4.6+1.0*n1-ed,0,1)*(al>.02)
+    ik=np.array([58,32,18.]); 
     def lay(C,a,c): a=np.clip(a,0,1)[...,None]; return C*(1-a)+np.asarray(c)*a
-    C=lay(C,dk*.78,(92,36,30)); C=lay(C,ne*.8,(104,44,36)); C=lay(C,I*.80,ik); C=lay(C,Wt*.38,(255,246,226)); C=lay(C,np.maximum(ink*.9,disc*.85),(40,14,20))
+    C=lay(C,dk*.78,(86,50,28)); C=lay(C,ne*.8,(92,56,34)); C=lay(C,I*.88,ik); C=lay(C,Wt*.38,(255,246,226)); C=lay(C,np.maximum(ink*.9,disc*.85),(46,26,16))
     # below the wrist the arm is no longer flesh: night, and the lines of the engraver in gold
     zz=z+.022*n0+.014*n1; fl=sm(-1.05,-.20,zz); go=sm(-2.3,-.9,zz); gold=np.array([236,182,84.]); night=np.array([16,30,86.])*(1+.2*n1)[...,None]; ln=np.clip(np.maximum(line(ph,.16+.30*np.clip(v,0,1),px),ink),0,1); N=lay(night,ln*(.25+.95*np.clip(v*1.2,0,1)),gold); aa=al*np.clip(np.maximum(fl,go*np.maximum(.80*sm(-1.9,-.6,zz),ln)),0,1); C=C*fl[...,None]+N*(1-fl[...,None])
     O=np.zeros((H,W,4),np.uint8); O[s]=np.dstack([C[...,::-1],aa*255]).clip(0,255).astype(np.uint8); cv2.imwrite(o+'.tmp.png',O,[cv2.IMWRITE_PNG_COMPRESSION,1]); os.replace(o+'.tmp.png',o)

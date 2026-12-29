@@ -305,11 +305,6 @@ HEAVE=[T3+CY*(i+.6) for i in range(4)]
 def fight(t):
     """g = how far they are apart; k: how far he has hauled BOTH sheets in to his breast (1), or his arms are torn wide open (below 0)"""
     p=step(t)-T3+1e-4; i=int(p//CY); n=min(4,int((p-i*CY)*8)); k=(.40,.90,1.10,-.25,-.40)[n]; g=(.42,.68,.94,1.20)[min(i,3)]-.36*max(0,k)+(0,0,0,.12,.26)[n]; return g,k,k,i,n
-def tongue_end(S,left,f,ax,k):
-    """the crumpled end of the strip: it comes out of the fist on the other side and lies on his breast"""
-    n=11; f=np.array(f,float); nr=np.array([-ax[1],ax[0]])*(1 if left else -1); r=np.linspace(-1,1,n); P=[]; Sh=[]
-    for j in range(6): z=j/5; c=f+ax*(6+50*z)*k+np.array([0,16*z*z])*k; P.append(c+r[:,None]*nr[None]*(9+20*z**.8)*k*(1+.14*np.sin(r*9+j))[:,None]); Sh.append(1.0+.34*np.where(np.arange(n)%2==0,1.,-1.)*(.4+.6*z)-.15*(1-z))
-    S.mesh(S.tongL if left else S.tongR,np.stack(P,1),shade=np.clip(np.stack(Sh,1),.4,1.3))
 def tongue_tex(S,file,left):
     """a strip of the painting itself with torn, burning rims above and below: the piece of the sheet that he has in his fist"""
     from PIL import Image; import cv2
@@ -319,11 +314,11 @@ def tongue_tex(S,file,left):
         for w_,c_,o_ in((2,(18,8,4),0),(1,(250,214,150),3)): l=np.zeros((520,520),'f4'); cv2.polylines(l,[np.stack([np.arange(x1,520,26),y+o_+r.normal(0,1.6,len(np.arange(x1,520,26)))],1).round().astype(np.int32)],False,1.,w_,cv2.LINE_AA); l=l[...,None]*np.clip((np.arange(520)-x1)/160.,0,1)[None,:,None]*(.75 if w_==2 else .45); a=a*(1-l)+np.array(c_)*l
     a=a*(1.35 if left else 1.10)*np.clip(.12+d/46.,.12,1)[...,None]; em=np.exp(-abs(d-9)/3.2)[...,None]*np.array([255,120,26.])+np.exp(-abs(d-9)/15.)[...,None]*np.array([150,36,4.]); a=np.clip(a+em*np.clip((x-20)/150.,0,1)[None,:,None],0,255); al=np.clip(d/2.2,0,1)*np.clip((x-8)/34.,0,1)[None]; return S.tex(np.dstack([a,al*255]).astype(np.uint8),key='s27tongue%d'%left)
 def tongue(S,L,left,fist,k,taut,v=(.30,.62),shade=1.):
-    """the torn edge of the sheet L gathered into his fist: it runs together from the sheet to the hand in hard pleats and comes out of the fist again as a crumpled end"""
+    """the torn edge of the sheet L gathered into his fist: it runs together from the sheet to the hand in hard pleats and ends there, never over his body"""
     u0=.77 if left else .23; n=15; m=17; f=np.array(fist,float); B=np.array([L.at(u0,v[0]+(v[1]-v[0])*i/(n-1)) for i in range(n)]); mid=B[n//2]; ax=f-mid; ax/=np.hypot(*ax); nr=np.array([-ax[1],ax[0]])*(1 if left else -1); r=np.linspace(-1,1,n); P=[];Sh=[]
     for j in range(m):
         c=j/(m-1); q=min(1,c/.88); e=1-(1-q)**1.9; tip=f+r[:,None]*nr[None]*(13*k); A=B+(f-mid)*q; w=tip+(f-mid)*(q-1); X=A*(1-e)+w*e
-        if c>.88: z=(c-.88)/.12; X=f+ax*34*k*z+r[:,None]*nr[None]*(13+22*z)*k
+        if c>.88: z=(c-.88)/.12; X=f+ax*7*k*z+r[:,None]*nr[None]*(13-5*z)*k          # it ends inside the fist: nothing of it on his gown
         P.append(X); Sh.append(shade*(1.06+(.06+.34*e)*np.where((np.arange(n)*5//n+(np.arange(n)>7))%2==0,1.,-1.)*(.7+.4*taut)-.06*e))
     P=np.stack(P,1); Sh=np.stack(Sh,1); tx=S.tongL if left else S.tongR; S.mesh(tx,P+np.array([10.,20.])*k,shade=Sh*0,opacity=.42); S.mesh(tx,P,shade=np.clip(Sh,.30,1.16))
 def edge_x(L,u,y):
@@ -335,16 +330,16 @@ def king(S,t,x,FY,HH,a,b,stance,n,rnd_,T,v=(.30,.62),shade=1.,mid=None,sd=1):
     w=45+75*stance; fL,fR=(-w,0),(w,0)
     if sd>0: fR=(w+sl[0],-sl[1])
     else: fL=(-w-sl[0],-sl[1])
-    hL,hR=(((-62,-196),(62,-186)),((-32,-200),(40,-180)),((-26,-204),(34,-180)),((-122,-196+22*sd),(122,-196-22*sd)),((-116,-188+14*sd),(116,-188-14*sd)))[n]
-    if n<3: hL,hR=(hL[0]+cx,hL[1]+.35*lean*sd*0),(hR[0]+cx,hR[1])
+    hL,hR=(((-62,-196),(62,-186)),((-56,-200),(60,-184)),((-52,-202),(56,-182)),((-122,-196+22*sd),(122,-196-22*sd)),((-116,-188+14*sd),(116,-188-14*sd)))[n]
+    if n<3: c_=cx if n==0 else hx+.45*(cx-hx); hL,hR=(hL[0]+c_,hL[1]),(hR[0]+c_,hR[1])          # the fists stay at his two sides: each strip ends in its fist, none crosses his breast
     else: hL,hR=(hL[0]+.45*cx,hL[1]),(hR[0]+.45*cx,hR[1])
-    pose=dict(pose='STAND',lean=lean,hx=hx,hy=hy+22*stance,head=hd,crest=cr,fL=fL,fR=fR,tL=-14*(sl[1]>0 and sd<0),tR=14*(sl[1]>0 and sd>0),hL=hL,hR=hR,LH='fist27',RH='fist27',zL=1.75,zR=1.75,eL=-1.,eR=1.,sk=sk,fw=.26,ls=.86,nocape=1); arg=dict(wind=.7,shake=1.6 if n<3 else .8,swap=dict(eyes='wide',brows='sad',mouth='grit')); H={}; AX={}; o=CF._load(S); g0=o.gown; P_=o.P.parts; old=[(P_[m],dict(P_[m])) for m in('mouth','brows','tasL')]; P_['mouth']['scale']=1.2; P_['mouth']['at']=[334.,901.5]; P_['brows']['at']=[340.5,436.]; P_['tasL']['rest']=26. if hd>0 else 12.; o.gown=([g0]+S.gowns)[min(3,rnd_)]
+    pose=dict(pose='STAND',lean=lean,hx=hx,hy=hy+22*stance,head=hd,crest=cr,fL=fL,fR=fR,tL=-14*(sl[1]>0 and sd<0),tR=14*(sl[1]>0 and sd>0),hL=hL,hR=hR,LH='fist27',RH='fist27',zL=1.75,zR=1.75,eL=-1.,eR=1.,sk=sk,fw=.26,ls=.86,nocape=1); arg=dict(wind=.7,shake=1.6 if n<3 else .8,swap=dict(eyes='wide',brows='sad',mouth='grit')); H={}; o=CF._load(S); g0=o.gown; P_=o.P.parts; old=[(P_[m],dict(P_[m])) for m in('mouth','brows','tasL')]; P_['mouth']['scale']=1.2; P_['mouth']['at']=[334.,901.5]; P_['brows']['at']=[340.5,436.]; P_['tasL']['rest']=26. if hd>0 else 12.; o.gown=([g0]+S.gowns)[min(3,rnd_)]
     with S.group(keep=True): CF.fool(S,x,FY,HH,t,pose,'shock',hold=lambda q:H.update(q),**arg)
     for left,L,m in((1,a,'L'),(0,b,'R')):
-        w=np.array(H[m][:2]); tongue(S,L,left,w,k,1 if n<3 else .5,v,shade); u0=.77 if left else .23; A=np.array(L.at(u0,(v[0]+v[1])/2)); AX[m]=(w,(w-A)/np.hypot(*(w-A)))
+        tongue(S,L,left,np.array(H[m][:2]),k,1 if n<3 else .5,v,shade)
     if mid: mid()
     for f in(fL,fR): S.m.ground(S,x+f[0]*k,FY+4*k,62*k,13*k,.62)
-    with CF.lit_by(S,T): CF.fool(S,x,FY,HH,t,pose,'shock',hold=lambda q:[tongue_end(S,m=='L',*AX[m],k) for m in'LR'],**arg)
+    with CF.lit_by(S,T): CF.fool(S,x,FY,HH,t,pose,'shock',**arg)
     o.gown=g0
     for q,v_ in old: q.clear(); q.update(v_)
 def hook(S,x,y,s,side):

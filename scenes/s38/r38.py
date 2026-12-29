@@ -19,15 +19,15 @@ cd=N(m,'ShaderNodeCameraData').outputs['View Distance']; foot=M('DIVIDE',V['px']
 def ring(d,a_):
     u=M('DIVIDE',M('ADD',d,wob),LAM); cr=M('ADD',M('MULTIPLY',M('COSINE',M('MULTIPLY',M('SUBTRACT',u,V['ph']),2*math.pi)),.5),.5); cr=M('POWER',cr,1.6)          # the swell that runs
     q=M('PINGPONG',M('MULTIPLY',u,5.),.5); w=M('ADD',.045,M('MULTIPLY',cr,.33)); ln=rng(m,M('SUBTRACT',w,q),-.035,.035); flat=M('MULTIPLY',w,1.9); return M('MULTIPLY',M('ADD',M('MULTIPLY',ln,fine),M('MULTIPLY',flat,M('SUBTRACT',1.,fine))),a_)
-g=M('MAXIMUM',ring(d1,a1),ring(d2,a2)); pul=M('MAXIMUM',*[rng(m,M('ABSOLUTE',M('SUBTRACT',d,V['pr'])),.55,.0,0.,1.) for d in(d1,d2)]); worn=rng(m,noise(m,26,5,.7),.36,.46,.45,1.); gold=M('MULTIPLY',M('MULTIPLY',g,worn),br)
+g=M('MAXIMUM',ring(d1,a1),ring(d2,a2)); pul=M('MAXIMUM',*[rng(m,M('ABSOLUTE',M('SUBTRACT',d,V['pr'])),.55,.0,0.,1.) for d in(d1,d2)]); worn=rng(m,noise(m,26,5,.7),.36,.46,.45,1.); gold=M('MULTIPLY',M('MULTIPLY',g,worn),br); gold=M('MULTIPLY',gold,attr(m,'sh').outputs['Fac'])
 tc=N(m,'ShaderNodeTexCoord'); mp=N(m,'ShaderNodeMapping'); link(m,tc.outputs['Object'],mp.inputs[0]); mp.inputs['Scale'].default_value=(.9,1.6,1); gt=img(m,TX+'goldworn.jpg','MIRROR',vec=mp.outputs[0])
 lap=mix(m,rng(m,noise(m,5,8,.7),.3,.72),(.005,.014,.085),(.014,.045,.24)); lap=mix(m,rng(m,noise(m,40,3,.6),.70,.76),lap,(.30,.22,.08))
 link(m,mix(m,gold,lap,mix(m,.5,sr((244,196,96)),gt.outputs[0])),b.inputs['Base Color']); link(m,M('MULTIPLY',gold,.5),b.inputs['Metallic']); link(m,rng(m,noise(m,9,5,.6),.3,.7,.13,.30),b.inputs['Roughness'])
 em=mix(m,g,(.010,.040,.22),mix(m,rng(m,noise(m,3,4,.6),.35,.65),(1.0,.50,.12),(1.0,.68,.26))); link(m,em,b.inputs['Emission Color']); fall=rng(m,M('MINIMUM',d1,d2),.2,6.5,1.25,.62); lit=attr(m,'lit').outputs['Fac']; link(m,M('MULTIPLY',M('MULTIPLY',M('MULTIPLY',M('MULTIPLY',fall,br),lit),V['dim']),M('ADD',.80,M('MULTIPLY',pul,1.5))),b.inputs['Emission Strength']); bump(m,b,M('MULTIPLY',g,-1.),.25,.006)
 GX,GY=np.meshgrid(np.arange(-5.6,5.61,.024),np.arange(-3.9,DY+.75,.024)); _i=np.arange(GX.size).reshape(GX.shape)
-FL=mesh('floor',np.stack([GX,GY,0*GX],-1).reshape(-1,3),np.stack([_i[:-1,:-1],_i[:-1,1:],_i[1:,1:],_i[1:,:-1]],-1).reshape(-1,4),None,[m]); LIT=FL.data.attributes.new('lit','FLOAT','POINT')
+FL=mesh('floor',np.stack([GX,GY,0*GX],-1).reshape(-1,3),np.stack([_i[:-1,:-1],_i[:-1,1:],_i[1:,1:],_i[1:,:-1]],-1).reshape(-1,4),None,[m]); LIT=FL.data.attributes.new('lit','FLOAT','POINT'); FL.data.attributes.new('sh','FLOAT','POINT')
 def swell(t,o):
-    h,q=A.height(GX,GY,t,True); FL.data.vertices.foreach_set('co',np.stack([GX,GY,h],-1).astype(np.float32).ravel()); FL.data.attributes['lit'].data.foreach_set('value',(np.clip(1+2.6*q,.35,2.2)*A.lit(GX,GY,t,o)).astype(np.float32).ravel()); FL.data.update()
+    h,q=A.height(GX,GY,t,True); g_=A.lit(GX,GY,t,o); FL.data.attributes['sh'].data.foreach_set('value',np.clip(g_,.12,1).astype(np.float32).ravel()); FL.data.vertices.foreach_set('co',np.stack([GX,GY,h],-1).astype(np.float32).ravel()); FL.data.attributes['lit'].data.foreach_set('value',(np.clip(1+2.6*q,.35,2.2)*g_).astype(np.float32).ravel()); FL.data.update()
 # ------------------------------------------------ wall: the painted night of s39, two pointed doors in gold mouldings with beads
 def arch(w,h,n=22): R=w*2.5; an=np.arccos((R-w)/R); th=np.linspace(0,an,n); L=np.stack([-w+R-R*np.cos(th),h+R*np.sin(th)],1); return np.concatenate([[[-w,0]],L,(L*[-1,1])[::-1][1:],[[w,0]]])
 OUT_=arch(A.W,A.HD); w=A.W
@@ -71,11 +71,11 @@ for f_ in F: f_.swell(FAT)
 # lines of light: he, seen from the edge. A spindle that glows: core, halo that faces the lens, a lamp that lights the floor
 mln,_=mat('line',1,0); e2=N(mln,'ShaderNodeEmission'); e2.inputs[0].default_value=(1,.72,.30,1); e2.inputs[1].default_value=5.; link(mln,e2.outputs[0],mln.node_tree.nodes['Material Output'].inputs[0])
 mh,_=mat('halo',1,0); uv=N(mh,'ShaderNodeSeparateXYZ'); link(mh,N(mh,'ShaderNodeUVMap').outputs[0],uv.inputs[0]); H=lambda op,x,y=None:math2(mh,op,x,y)
-hx=H('ABSOLUTE',H('SUBTRACT',uv.outputs[0],.5)); hw=H('MAXIMUM',H('SUBTRACT',1.,H('MULTIPLY',hx,2.)),0.); hz=H('MULTIPLY',rng(mh,uv.outputs[1],0,.06),rng(mh,uv.outputs[1],1.,.55)); he=N(mh,'ShaderNodeEmission'); he.inputs[0].default_value=(1,.50,.13,1); link(mh,H('MULTIPLY',H('MULTIPLY',H('POWER',hw,3.2),hz),1.5),he.inputs[1]); ha=N(mh,'ShaderNodeAddShader'); link(mh,he.outputs[0],ha.inputs[0]); link(mh,N(mh,'ShaderNodeBsdfTransparent').outputs[0],ha.inputs[1]); link(mh,ha.outputs[0],mh.node_tree.nodes['Material Output'].inputs[0])
+hx=H('ABSOLUTE',H('SUBTRACT',uv.outputs[0],.5)); hw=H('MAXIMUM',H('SUBTRACT',1.,H('MULTIPLY',hx,2.)),0.); hz=H('MULTIPLY',rng(mh,uv.outputs[1],0,.06),rng(mh,uv.outputs[1],1.,.55)); he=N(mh,'ShaderNodeEmission'); he.inputs[0].default_value=(1,.50,.13,1); link(mh,H('MULTIPLY',H('MULTIPLY',H('POWER',hw,4.5),H('POWER',hz,1.7)),1.25),he.inputs[1]); ha=N(mh,'ShaderNodeAddShader'); link(mh,he.outputs[0],ha.inputs[0]); link(mh,N(mh,'ShaderNodeBsdfTransparent').outputs[0],ha.inputs[1]); link(mh,ha.outputs[0],mh.node_tree.nodes['Material Output'].inputs[0])
 LN=[]
 for i in range(10):
     zz=np.linspace(0,1.06,13); ww=.0105*np.clip((1.06-zz)/1.06+.02,0,1)**.45; V_=[(sx*w_,sy*w_,z_) for z_,w_ in zip(zz,ww) for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))]; o=mesh('ln',V_,[[k*4+j,k*4+(j+1)%4,k*4+4+(j+1)%4,k*4+4+j] for k in range(12) for j in range(4)],None,[mln],smooth=False)
-    h=mesh('hl',[(-.15,0,-.02),(.15,0,-.02),(.15,0,1.2),(-.15,0,1.2)],[[0,1,2,3]],[(0,0),(1,0),(1,1),(0,1)],[mh],smooth=False); h.parent=o; h.visible_diffuse=False; h.visible_shadow=False; h.visible_glossy=False
+    h=mesh('hl',[(-.2,0,-.02),(.2,0,-.02),(.2,0,1.3),(-.2,0,1.3)],[[0,1,2,3]],[(0,0),(1,0),(1,1),(0,1)],[mh],smooth=False); h.parent=o; h.visible_diffuse=False; h.visible_shadow=False; h.visible_glossy=False
     L=bpy.data.lights.new('ll','POINT'); L.shadow_soft_size=.05; L.color=(1,.70,.32); l=bpy.data.objects.new('ll',L); coll.objects.link(l); l.parent=o; l.location=(0,-.05,.22); LN.append((o,L))
 SP=[]
 for i in range(7):
@@ -104,7 +104,7 @@ def setup(f):
     for sg,op in zip((-1,1),d):
         LAMP[sg].energy=46*op*(1+1.5*fl)
         for side in(-1,1): WING[sg,side].rotation_euler=(0,0,math.radians(side*138*op))
-    for i,sp in enumerate(SP): lv=float(A.level(*A.SPOT[i],t))**.6 if t>4 else 0; sp.energy=[1450,1500,1450,1420,1050,900,900][i]*(max(lv,.92*A.ease(t,5.2,5.6)) if i==3 else lv)*A.ease(t,4.3,5.)
+    for i,sp in enumerate(SP): lv=float(A.level(*A.SPOT[i],t))**.6 if t>4 else 0; sp.energy=[1450,1500,1450,1420,1050,900,900][i]*(1.3+.35*A.ease(t,6.1,6.5) if i==3 else 1.35-.35*A.ease(t,6.1,6.6))*(max(lv,.92*A.ease(t,5.2,5.6)) if i==3 else lv)*A.ease(t,4.3,5.)
     HIM.data.energy=520*(1-A.ease(t,3.2,3.9)); BK.data.energy=520*A.ease(t,2.9,3.4)*(1-A.ease(t,3.85,4.1)); key.energy=45*(1-A.ease(t,3.2,4.6)); fill.energy=45*A.ease(t,3.2,4.8)
 def frames_():
     q=a[1] if len(a)>1 else 'all'

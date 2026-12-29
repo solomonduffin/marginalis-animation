@@ -8,7 +8,7 @@ All times are scene seconds, checked on the final.
 
 ## What happens
 - **0 to 1.875.** The last picture of s05 stands still. 0.25 a rope jerks: it is a painted cloth. By 1.0 it is pulled up, and behind it lies a crooked green valley (the country of s02). The Fool and the Marotte stay. He jumps towards us, lands 1.375. The camera looks over the valley.
-- **1.875 to 7.75, three strokes on the hill.** Each time he raises the Compass, strikes, and the land obeys; then quiet.
+- **1.875 to 7.75, three strokes on the hill.** Each time he raises the Compass, strikes, and the land obeys; then quiet. The times of the strikes here are the first pose of the swing (half way down); the blow arrives one pose later: 2.375, 4.25, 6.25.
   - **2.25 strike one.** A gold line runs to the horizon; 2.375, 2.625, 2.875 the river snaps straight.
   - **4.125 strike two.** 4.375 to 5.125 one wave of square fields and equal trees.
   - **6.125 strike three.** 6.375 to 6.75 houses straighten. 6.625 he lifts the Compass to the horizon, the old skyline sinks, towns stand up (all the same print). **7.25 the gate comes down: the strongest.**
@@ -23,10 +23,12 @@ All times are scene seconds, checked on the final.
 - **Last:** a vertical gold line at x = 0 on black, the same drawing (`goldline()`) with which s07 begins. Practically equal.
 
 ## Sound events
-0.25 rope jerks | 0.35 cloth up | 1.375 lands | 1.875, 3.75, 5.75 he raises the Compass | **2.25, 4.125, 6.125 strikes** | 2.375, 2.625, 2.875 river | 4.375 to 5.125 fields | 6.375 to 6.75 houses | 6.75 line, towns, rumble | **7.25 the gate** | 8.125 to 8.875 the house groans, then nothing | **9.375 flat**, straw | 10.375 hatch | 11.125 one hat | 11.875 talk, 12.25 silence | **12.625 all hats, one sound** | 12.875 smiles | 13.875, 14.0, 14.125 portraits | 15.375 one warm note | **16.0 ANGRY, one hard sound** | 17.0, 17.125, 17.25 brush | 17.625 tear | 19.875 hand on the stem | 20.125 to 20.5 creak | **20.75 it breaks** | 21.25 to 23.0 only air | 23.0 thin high note | **23.125 the gold runs down** | 23.625 fingers | 24.125 flower down | 24.42 the line.
+0.25 rope jerks | 0.35 cloth up | 1.375 lands | 1.875, 3.75, 5.75 he raises the Compass | **2.375, 4.25, 6.25 the blows arrive** | 2.375, 2.625, 2.875 river | 4.375 to 5.125 fields | 6.375 to 6.75 houses | 6.75 line, towns, rumble | **7.25 the gate** | 8.125 to 8.875 the house groans, then nothing | **9.375 flat**, straw | 10.375 hatch | 11.125 one hat | 11.875 talk, 12.25 silence | **12.625 all hats, one sound** | 12.875 smiles | 13.875, 14.0, 14.125 portraits | 15.375 one warm note | **16.0 ANGRY, one hard sound** | 17.0, 17.125, 17.25 brush | 17.625 tear | 19.875 hand on the stem | 20.125 to 20.5 creak | **20.75 it breaks** | 21.25 to 23.0 only air | 23.0 thin high note | **23.125 the gold runs down** | 23.625 fingers | 24.125 flower down | 24.42 the line.
 
 ## Sound now
-Temporary, measured, never heard by anybody. One place: air over the valley, smaller each time something is taken away. The dance of s05 comes back only as a few clipped beats at each stroke. From 16.02 to 19.1 the ring very low and beating: fear. Under his own eyes only air. The low chord of the crown (23.125) rings 0.75 s into the dark of s07; a gong played backwards ends on the cut. The rests are meant: do not fill them.
+Temporary, measured, never heard by anybody. Looked through on 29 December 2026: the picture of version 3 has exactly the times of version 2 (compared frame by frame), so the table of 24 December stayed, except the three strikes. They sounded on the pose half way down and now sound where the blow arrives. The three dance beats of the third stroke are the blow (6.25), the towns (6.75) and the gate (7.25). Table before: `out/versions/cues_before_v3b/s06.json`.
+
+One place: air over the valley, smaller each time something is taken away. The dance of s05 comes back only as a few clipped beats at each stroke. From 16.02 to 19.1 the ring very low and beating: fear. Under his own eyes only air. The low chord of the crown (23.125) rings 0.75 s into the dark of s07; a gong played backwards ends on the cut. The rests are meant: do not fill them.
 
 ## How it is built
 - `scene.py`: flat cut-outs, no 3D. **Its constants are action seconds.** `HOLDS` and `inner(t)` add four rests, so later moments come up to 2.5 s later in the film. `acting.py` holds his poses (LAND, LEAP, RAISE, STRIKE, LIFTED are in use).

@@ -75,8 +75,14 @@ Solomon's usage ran out; all agents stopped, nothing lost. State and next steps:
 - s38 Two doors has its first build: clear order of doors, rings, seven of him, six bow. With its judges now.
 - Hidden events (chaos_plan.md): most of the 111 are built, nearly all starred ones. No more are added: the pictures are full.
 
-### 29 December, 12:40: the fourth rough cut (10:27) and its three viewers
+### 29 December, 12:22: the fourth rough cut (10:27) and its three viewers
 
 s39 is accepted (11 s). `out/film/v3_rough4.mp4` was seen by a stranger, an editor and an auditor; their reports are in `research/pass3/viewers_rough4.txt`. The chaos is no longer called calm. What they still name: 6:29 to 8:19 has too little of the Fool; the giving of the Compass has almost no face; and several pictures can be misread. Sixteen scenes got a last small order (last section of their DIRECTOR.md): s04, s08, s15, s16, s18, s26, s27, s28, s30, s31, s32, s33, s34, s36, s37, s40. The many-headed holy figure leaves the two places where it was debris or a joke (s26, s18) and stays only in s32. Not followed: cuts in the opening and in the angel scene, because Solomon has decided those lengths.
 
 Temporary sound now lies under s02, s21 to s24 and s26 to s29. No one has heard it; it is checked by times and levels only.
+
+### 29 December, 13:19: first eight last orders accepted; a check for flashing light
+
+s16, s18, s26, s30, s33, s34, s37 and s40 are done and looked at. The giving of the Compass has a near view of the face now; the thread is thin wool out of a seam; the red cut fingers are gold suns; the bearers of the statue are clearly devils; the many-headed holy figure is no longer among the devils (s26) nor in the farewell (s18).
+
+New tool `tools/flash.py`: measures flashes a second after the rule of WCAG 2.3.1 (limit 3), a little too strictly, and no certificate. My order for s40 had raised that scene from 1.5 to 5, so its rushing walls are being dimmed. Slightly over in light: s01, s27, s29, s30, s32, s35; in red firelight: s27, s28, s29, s30. Not changed: Solomon wanted this chaos. Before a public showing the finished film needs a proper test for photosensitive viewers.

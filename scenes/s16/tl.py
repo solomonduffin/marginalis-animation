@@ -35,7 +35,7 @@ OPEN=8.0                     # the wings are out, the lids part: slowly, and lar
 GO0,GO1=9.85,10.55           # the camera goes to him
 S0=14.625                    # the cut into the last close shot
 SB0,SB1=9.8,11.9             # frames of the closing ball, numbered by the screen of version 2 (out/frames3d/s16/sph): not shown any more
-LID0,LID1=27.25,28.35        # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
+LID0,LID1=28.4,29.5        # the eye closes for good: frames of their own (out/frames3d/s16/lid, 0..NLID)
 NLID=26; LIDK=[None]; LIDT=122.30
 SPIZ=(1.30,400.,-10.)
 WARP=[(0,0),(.3,.85),(1.9,4.3),(2.75,5.5),(4.3,8.7),(C0-1e-4,9.6),(C0,16.7),(C1,17.35),(6.6,18.45),(OPEN,20.25),(8.9,20.85),(9.2,21.7),(GO0,21.8),(GO1,23.1),(GO1+.2,23.15),(S0,23.6)]

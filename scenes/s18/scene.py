@@ -27,7 +27,7 @@ def camera(S,t):
     if t<CLOSE1: return _go(t,[(0,-190,100,1.05),(.5,-190,100,1.05),(1.125,-90,30,.92,smoother),(CLOSE1,-90,30,.92)])
     if t<ANGEL: return _go(t,[(CLOSE1,-318,70,1.45),(HANDG-.5,-318,70,1.45),(GEO+.5,-330,20,1.35,smoother),(ANGEL,-330,20,1.35)])
     if t<HAND: return (-440,104,1.62)
-    if t<CHILD: return _go(t,[(HAND,-400,215,1.5),(REST-.375,-400,215,1.5),(REST+.25,-385,170,1.0,smoother),(CHILD,-385,170,1.0)])          # back, to make room for the four who come together
+    if t<CHILD: return _go(t,[(HAND,-400,215,1.5),(REST,-400,215,1.5),(REST+.625,-385,170,1.0,smoother),(CHILD,-385,170,1.0)])          # back, to make room for the four who come together
     if t<NEARV: return _go(t,[(CHILD,-400,190,1.62),(GRIP+.25,-400,190,1.62),(RED+.375,-452,128,2.02,smoother),(NEARV,-452,128,2.02)])          # his face and the child, both large, while the red runs through it
     if t<SEES: return (-600,180,4.3)          # the open seam on his breast
     if t<SEW: return (-590,128,2.0)
@@ -40,8 +40,8 @@ _fool0=S17.fool; _mar0=S17.marotte; T0=S17.DUR
 CALM=dict(S17.CALM); WORRY=dict(eyes='left',brows='worry',mouth='worry'); HAPPY=dict(eyes='left',brows='delight',mouth='delight'); HAPPYF=dict(eyes='down',brows='delight',mouth='delight')
 FACES=[(0,CALM),(HELL,WORRY),(BOW1+.5,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(NEARV,dict(eyes='down',brows='up',mouth='o')),(KNOWS,HAPPYF)]
 #      time, how the head is turned (degrees, dx, dy); -1 = to the right
-HEADS=[(0,(3,14,2)),(.625,(9,14,6)),(BOW1+.5,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(GO2+.125,(3,14,2)),(CLOSE1,(-2,14,0)),(TIP-.25,(7,14,6)),(LEAF+.375,(-3,13,0)),(LEAF+.375+HOLDL,(13,15,14)),(LEAF+1.375,(4,14,2)),(GEO+.375,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(NEARV,(26,12,18)),(DRAW+.25,(13,13,9))]          # he looks down at his own breast; then along the thread
-WAVE_=[(BOW1+.5,GO2)]          # his open hand goes up: farewell, one for both. To the second he bows, too, the third he touches, before the fourth he bows again
+HEADS=[(0,(3,14,2)),(.625,(9,14,6)),(BOW1+.5,(3,14,2)),(CLOSE1,(-2,14,0)),(TIP-.25,(7,14,6)),(LEAF+.375,(-3,13,0)),(LEAF+.375+HOLDL,(13,15,14)),(LEAF+1.375,(4,14,2)),(GEO+.375,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(NEARV,(26,12,18)),(DRAW+.25,(13,13,9))]          # he looks down at his own breast; then along the thread
+WAVE_=[(BOW1+.375,CLOSE1)]          # his open hand goes up: farewell. The second he touches, before the third he bows
 def freehand(p):
     """where the open hand lies (page units), None = on his knee"""
     for a,b in WAVE_:
@@ -69,7 +69,7 @@ def sitfool(P,_t=None):
     return o
 def sitmar(P):
     m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q)
-    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(.625,-6.),(BOW1+.5,0.),(FORM+.25,8.),(BOW2+.25,-8.),(CLOSE1,0.),(GEO+.375,8.),(SHUTEYE,-4.),(ANGEL,0.),(SEES,9.),(KNOWS+.25,2.)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(.625,'worry'),(BOW1+.5,'calm'),(TAKE+.25,'happy')]),wh
+    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(.625,-6.),(BOW1+.5,0.),(CLOSE1,0.),(GEO+.375,8.),(SHUTEYE,-4.),(ANGEL,0.),(SEES,9.),(KNOWS+.25,2.)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(.625,'worry'),(BOW1+.5,'calm'),(TAKE+.25,'happy')]),wh
 def seated(S,t):
     c=S.cc; S17.camera=lambda _t:(c[0]+O17[0],c[1]+O17[1],c[2]); S17.fool=sitfool; S17.marotte=sitmar; S17.tau=lambda _t:2.; S17.curl=lambda _p:0.
     p=step(t); P=S.F.p['emb','col'].parts['foreRo']; P.setdefault('img0',P['img']); P['img']='../../s18/fore5_lie.png' if CLOSE1+.375<=p<LIFTP else '../../s18/fore5_wave.png' if WAVE_[0][0]<=p<WAVE_[0][1]+.125 or LIFTP<=p<HANDG-.125 else P['img0']          # a hand of five fingers when he waves, lies on the palm of the Reader, and shows beside the leaf
@@ -77,7 +77,7 @@ def seated(S,t):
 def pagecam(S): c=S.cc; S.camera(c[0],c[1],0,c[2])
 # ================================================================ the page with the tear in it
 def glow(t):
-    return keys(t,[(0,.25),(1.,.36),(HELLG-.6,.36),(HELLG,.31),(FORMG-.6,.31),(FORMG,.26),(HANDG-.6,.26),(HANDG,.21),(GEOG-.5,.21),(GEOG,.16),(ANGEL+1.,.24),(SEW,.36),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])          # no flash: with each of the great ones who is home the light is calmer and darker
+    return keys(t,[(0,.25),(1.,.36),(HELLG-.6,.36),(HELLG,.31),(HANDG-.6,.31),(HANDG,.21),(GEOG-.5,.21),(GEOG,.16),(ANGEL+1.,.24),(SEW,.36),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])          # no flash: with each of the great ones who is home the light is calmer and darker
 def fire(u): return S17.ember(u) if u<T0 else glow(u-T0)          # the flames sum the glow up from their first second: with the fire of s17 before T0 they go on where s17 stopped
 _grab0=TR.grab
 def grab(S):
@@ -102,7 +102,7 @@ def opening(S,t,p):
         with S.group(keep=True) as U: SW.crew(S,t,p)
     pagecam(S); SW.left(S17,p)
     def inside():
-        pagecam(S); GR.draw(S,t,p,True)
+        pagecam(S); GR.draw(S,t,p,True); SW.climbing(S,p)
         if not sew: S17.edge_folk(S,T0+p,None,False); pagecam(S); SW.child(S,p,True)
     T=page(S,t,U,inside); pagecam(S)
     if t<CHILD: S.camera(S.cc[0]+O17[0],S.cc[1]+O17[1],0,S.cc[2]); S17.daisy(S,T0+p); pagecam(S)

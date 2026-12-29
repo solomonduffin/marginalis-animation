@@ -14,11 +14,15 @@ def painted(m):
     return m.mix(m.math('MULTIPLY',f,nr),c,lin((.40,.21,.15)))
 '''
 src=src.replace("def painted(m):","def painted_old(m):").replace("mP=Mat('plain',.92,.06)",PAGE+"mP=Mat('plain',.92,.06)").replace("m.mix(.34,t.outputs[0],lin((.60,.56,.48)))","m.mix(.06,t.outputs[0],lin((.60,.56,.48)))")
-src=src.replace("mB.haze(900)","_bt=mB.tex('assets/plates/s15/land2.jpg',mB.N('ShaderNodeUVMap').outputs[0],ext='EXTEND'); mB.color(mB.mix(.30,vellum(mB,1.0,world=False,tint=lin((.88,.80,.66)),k=.8),_bt.outputs[0])); GLOWN(mB); mB.haze(900)",1)      # the painting shows through the skin, as it does in real books: one sees what has been turned over
+src=src.replace("mB.haze(900)","_bt=mB.tex('assets/plates/s15/land2.jpg',mB.N('ShaderNodeUVMap').outputs[0],ext='EXTEND'); mB.color(mB.mix(.30,vellum(mB,1.0,world=False,tint=lin((.88,.80,.66)),k=.8),_bt.outputs[0])); BACKN(mB); GLOWN(mB); mB.haze(900)",1)      # the painting shows through the skin, as it does in real books: one sees what has been turned over
 GLV={}
+def BACKN(m):
+    """only in shot B: the turned side is a page, ruled, with the field of the other side showing through (bake15.py back)"""
+    import geo3
+    u=m.N('ShaderNodeUVMap',uv_map='glow').outputs[0]; v=m.N('ShaderNodeMapping'); bx,by=geo3.BCK; v.inputs['Scale'].default_value=(3.2/(2*bx),geo3.WB/by,1.); v.inputs['Location'].default_value=((bx-1.6)/(2*bx),0.,0.); m.L(u,v.inputs[0]); t=m.tex('assets/plates/s15/back.png',v.outputs[0],ext='CLIP'); f=m.N('ShaderNodeValue'); GLV['page']=f; m.color(m.mix(m.math('MULTIPLY',f.outputs[0],t.outputs[1]),m.b.inputs['Base Color'].links[0].from_socket,t.outputs[0]))
 def GLOWN(m):
     """the light of the hole shines through the skin that is turned over it, coloured by the skin itself; soft while it stands before the hole, sharp when it lies on it"""
-    u=m.N('ShaderNodeUVMap',uv_map='glow').outputs[0]; q=[m.tex(f'assets/plates/s15/glow_{n}.png',u,ext='CLIP').outputs[0] for n in 'ab']; f=m.N('ShaderNodeValue'); g=m.N('ShaderNodeValue'); GLV.update(sharp=f,on=g); m.L(m.mix(f.outputs[0],q[0],q[1]),m.b.inputs['Emission Color']); m.L(g.outputs[0],m.b.inputs['Emission Strength']); bw=m.N('ShaderNodeRGBToBW'); m.L(m.b.inputs['Emission Color'].links[0].from_socket,bw.inputs[0]); m.color(m.mix(m.math('MULTIPLY',m.math('MULTIPLY',g.outputs[0],2.6),bw.outputs[0],True),m.b.inputs['Base Color'].links[0].from_socket,(.20,.055,.42)))      # where the light comes through, the skin itself gives back less
+    u=m.N('ShaderNodeUVMap',uv_map='glow').outputs[0]; q=[m.tex(f'assets/plates/s15/glow_{n}.png',u,ext='CLIP').outputs[0] for n in 'ab']; f=m.N('ShaderNodeValue'); g=m.N('ShaderNodeValue'); GLV.update(sharp=f,on=g); m.L(m.mix(f.outputs[0],q[0],q[1]),m.b.inputs['Emission Color']); m.L(g.outputs[0],m.b.inputs['Emission Strength']); bw=m.N('ShaderNodeRGBToBW'); m.L(m.b.inputs['Emission Color'].links[0].from_socket,bw.inputs[0]); m.color(m.mix(m.math('MULTIPLY',m.math('MULTIPLY',g.outputs[0],2.6),bw.outputs[0],True),m.b.inputs['Base Color'].links[0].from_socket,(.07,.075,.42)))      # where the light comes through, the skin itself gives back less
 exec(src)
 import geo3
 mb=bpy.data.meshes.new('landb'); mb.from_pydata(geo3.BP.reshape(-1,3).tolist(),[],geo3.BT.tolist()); ub=mb.uv_layers.new(name='UVMap'); vb=np.zeros(len(mb.loops),'i4'); mb.loops.foreach_get('vertex_index',vb); ub.data.foreach_set('uv',geo3.BUV.reshape(-1,2)[vb].ravel().astype('f4')); ug=mb.uv_layers.new(name='glow'); ug.data.foreach_set('uv',geo3.BGL.reshape(-1,2)[vb].ravel().astype('f4'))
@@ -39,7 +43,7 @@ def update3(n):
         for x in ns: x.outputs[0].default_value=DV.get(a,0.)
     p,tg,ln=CF; CO.location=p; CO.rotation_euler=(Vector(tg)-Vector(p)).to_track_quat('-Z','Y').to_euler(); C.lens=ln
     land.hide_render=B or k==KE; landb.hide_render=not B; so.thickness=.003 if KE<=k<=KR1 else .05 if t>9.3 else .003+.047*float(ss(t,7.,8.))
-    HL.hide_render=not B
+    HL.hide_render=not B; GLV['page'].outputs[0].default_value=float(B)
     if B:
         mb.vertices.foreach_set('co',geo3.sheetB(k).reshape(-1).astype('f4')); mb.polygons.foreach_set('use_smooth',np.full(len(mb.polygons),k<geo3.KP)); mb.update(); h=k-geo3.KP; on=geo3.GLOW[k] if h<0 else geo3.LEAK[min(h,8)]
         GLV['on'].outputs[0].default_value=(.50 if h<0 else .34)*on; GLV['sharp'].outputs[0].default_value=float(np.clip((k-6)/3.,0,1)); under=k>=geo3.LIE      # before it is covered the hole lights the ground round it, afterwards the page under the folds

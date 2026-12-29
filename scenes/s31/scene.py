@@ -13,7 +13,7 @@ from kit.flow import *
 from kit.page import thread
 from kit import flow as FL, gags, chaosfool as CF, paperdevil as PD, tear as TR
 import numpy as np, skia
-import lastpage as LP
+import lastpage as LP, leaf31 as LF
 DUR = 18.5
 HOLD=.5; CUT=3.          # 6b lasts half a second longer: from 6c on inner clock = film time - HOLD. From 15.0 on the bodies and the flames of the page run by inner clock + CUT (3 s were taken out there)
 """The flames in the last picture stand at 21.0 on their clock, as before the cut. scenes/s32/stop.py looks for the next line and lets them go on from there (F0). It is not the length:
@@ -23,7 +23,7 @@ T1,T2,T4,T5=4.75,6.75,12.75,15.; SHUT=4.125; SNAP=6.5; SNIP=8.5
 H=650.; GY=330.; HX,HY,HR=0.,-70.,300.          # he, the ground, the hole
 HL3='assets/plates/hell3/'
 def setup(S):
-    LP.setup(S); S.floorb=S.tex('assets/cut/s09/floor_big.jpg'); A_=LP.WHO+LP.WHO2; S.crew=[cast(S,names=A_[i::4]) for i in range(4)]; S.aud=S.lpS
+    LP.setup(S); LF.setup(S); S.floorb=S.tex('assets/cut/s09/floor_big.jpg'); A_=LP.WHO+LP.WHO2; S.crew=[cast(S,names=A_[i::4]) for i in range(4)]; S.aud=S.lpS
     for n in('sky.jpg','far.png'): S.tex(HL3+n)
     gags.setup(S,'knitter broom door umbrella cloth goose')
 # ------------------------------------------------ the set: the top of the tower
@@ -71,6 +71,7 @@ def leg3(S,h_,A,B_,s0=.124):
         a0=np.array(tip)-np.array(pv); l0=np.hypot(*a0); u0=a0/l0; n0=np.array([-u0[1],u0[0]]); l=max(np.hypot(*d),1.); u=d/l; n1=np.array([-u[1],u[0]])*sg; M=np.eye(3); M[:2,:2]=np.outer(u,u0)*l/l0+np.outer(n1,n0)*s0; M[:2,2]=h_-M[:2,:2]@np.array(pv); S.sprite_m(f'assets/cut/fool/compass/{n}.png',M,shadow=.4,shadow_off=(4,7),shadow_blur=7,glint=.6,emit=.12,edge=.6)
     S.sprite('assets/cut/fool/compass/joint.png',*h_,scale=s0,anchor=(.51,.47),glint=.6,emit=.12,edge=.6)
 BACKS=dict(pose='LOOK',lean=30,head=-22,hx=34,hy=52,fL=(-92,0),fR=(-44,4),hL=(8,-122),hR=(116,-150),aL=None,aR=None,zL=1.4,zR=1.6,LH='back',RH='back',sk=-20,ls=.86,fw=.14,c1=-24,cl=.74,tL=0,tR=0)          # his back against the edge (drawn with flip: he looks to the right), both heels dug in
+def wide(S): return TR._geo(S,HX,HY,HR,0,1.,0.,.9*.62,0.,1.5,1.,0.)          # where the skin and his circle are when he begins to squeeze: the circle on the leaf keeps this shape
 def alone(S,t):
     """0.125 to 0.5 the hole tears open; 0.625 he throws himself against its edge with his back, heels in the floor, it gives in two jerks; 1.375 with his back still against it one toe reaches for the Compass (1.5), draws it near, 2.0 kicks it up, 2.375 caught; 2.5 to 3.5 the circle, his fist on the knob all the way round; 3.5 to 4.125 he squeezes its legs together and with them the hole"""
     p=step(t); S.camera(keys(t,[(0,0),(1.4,70),(2.4,70),(3.,40),(T1,40)]),keys(t,[(0,-60),(1.2,-40)]),0,keys(t,[(0,1.),(1.,1.02),(T1,1.14)]))
@@ -78,7 +79,10 @@ def alone(S,t):
     sh=pick(p,[(0,0.),(.75,.16),(.875,.13),(1.,.38),(1.125,.35),(1.25,.62),(3.5,.62),(3.625,.69),(3.75,.78),(3.875,.87),(4.,.95),(4.125,1.)]); ring=clamp((p-2.5)) if p>=2.5 else 0.; u_=clamp((sh-.62)/.38); lit=op*(1-sh)**.7
     floor(S,.70*lit+(.36 if p>=SHUT else .2*ring),at=(HX,-120),base=.045*clamp(p/.375),cold=1-.9*(p>=SHUT))
     if ring>0: skin(S,p,.30*ring+.70*u_)
-    T=TR.tear(S,HX,HY,HR,t,open=max(op,.001),shut=sh,ring=ring,snap=0.,ringhot=.8 if 0<ring<1 else .35 if ring>0 else 0.,ringw=.95,amb=tuple(lerp(a,b,u_) for a,b in zip((.30,.24,.26),VEL)),glow=1.,reach=1.5,spill=fl)
+    if 3.<=p<3.5: LF.halves(S,238,bright=pick(p,[(3.,.05),(3.125,.09),(3.25,.13),(3.375,.17)]),rot=5)          # the torn leaf comes out of the dark, while it is still behind the hole
+    T=TR.tear(S,HX,HY,HR,t,open=max(op,.001),shut=sh if p<3.5 or p>=SHUT else pick(p,[(3.5,.62),(3.75,.66),(3.875,.72),(4.,.80)]),flaps=1. if p<3.5 else 0.,band=1. if p<3.5 else .3,ring=ring if p<3.5 else 0.,snap=0.,ringhot=.8 if 0<ring<1 else .35 if ring>0 else 0.,ringw=.95,amb=tuple(lerp(a,b,u_) for a,b in zip((.30,.24,.26),VEL)),glow=1.,reach=1.5,spill=fl)
+    if p>=3.5:          # and its two halves close over the hole: a page, not skin
+        LF.halves(S,pick(p,[(3.5,186),(3.625,142),(3.75,100),(3.875,62),(4.,26),(SHUT,0)]),bright=pick(p,[(3.5,.30),(3.625,.42),(3.75,.55),(3.875,.67),(4.,.77),(SHUT,.86)]),rot=pick(p,[(3.5,5),(3.625,4),(3.75,3),(3.875,2),(4.,1),(SHUT,0)])); LF.ring(S,wide(S),hot=.3 if p<SHUT else 0.)
     star(S,t)
     if p<.375: return post(S)
     l,r=edges(T,-60,130); k=H/372.; hold=None; look=None; flip=False; q={}; XB=310.; CX_=XB+206.; i8=lambda t0,L:L[min(max(int((p-t0)*8+.01),0),len(L)-1)]
@@ -93,14 +97,14 @@ def alone(S,t):
         a=math.radians(-90+360*ring); A=np.array(T.pt(0,0)); B_=np.array(T.pt(TR.RING*math.cos(a),TR.RING*math.sin(a))); h_=A+.4*(B_-A)+np.array([100,-60]); x=h_[0]+i8(2.5,(150,165,168,165,165,172,186,170)); pose='STAND'; look='left'; d=np.hypot(*((B_-A)/np.array([235,372])))
         q=dict(LH='fist',zL=1.6,hL=((h_[0]-x)/k,(h_[1]-GY)/k),aL=0.,lean=i8(2.5,(2,-2,-8,-16,-20,-18,-12,-4)),hy=i8(2.5,(4,8,16,30,34,24,12,4)),head=6,hR=(84,-176),fL=(-44,1),fR=(38,4),**FLAT); hold=lambda f:leg3(S,h_,A,B_); under(S,x,GY,(-40,34))
     elif p<4.25:          # its legs close, and with them the hole: he squeezes with his whole weight
-        h_,dr,o_=two(S,T.pt(-1.12,.45),T.pt(1.12,.45),330.,(0,-1)); x=pick(p,[(3.5,225),(3.625,205),(3.75,190),(3.875,176),(4.,162),(4.125,150)]); pose='STAND'; look='left'
+        G=TR._geo(S,HX,HY,HR,0,1.,0.,.9*sh+.10*smooth(clamp((sh-.86)/.14)),0.,1.5,1.,0.); h_,dr,o_=two(S,G.pt(-1.12,.45),G.pt(1.12,.45),330.,(0,-1)); x=pick(p,[(3.5,225),(3.625,205),(3.75,190),(3.875,176),(4.,162),(4.125,150)]); pose='STAND'; look='left'
         q=dict(LH='fist',zL=1.6,hL=((h_[0]-x)/k,(h_[1]-GY)/k),aL=0.,lean=i8(3.5,(4,-6,-12,-16,-18,-10)),hy=i8(3.5,(4,10,18,26,30,16)),head=6,hR=(80,-168),fL=(-44,1),fR=(40,4),**FLAT); hold=lambda f:CF._shears(S,h_,dr,max(o_,3.),320.); under(S,x,GY,(-40,34))
     else: x=150; pose='STAND'; q=STANDS; hold=grip(S); under(S,x,GY,(-30,28))
     if p<2.: S.points([(CX_-20,GY+26)],[[420,90]],(.42,.30,.12,.5),blend='add'); CF._shears(S,((x+206+4 if p>=1.625 else CX_) if p<1.75 else x-q['fL'][0]*k+8,GY+(16 if p<1.5 else 10)),98,34.,150*k)          # it lies in a glimmer of its own
     with CF.lit_by(S,T,.9 if p<SHUT else .4,amb=(.95,.86,.90) if p<SHUT else (1.02,.84,.62),dark=.22):
         CF.fool(S,x,GY,H,t,pose,[(0,'shock'),(.625,'concentrate'),(4.25,'worry')],q=q,flip=flip,hold=hold,wind=.3,look=look)
     if 2.<=p<2.25: i=int((p-2.)*8+.01); CF._shears(S,((x+(84+16)*k,GY-70),(x+176*k,GY-430))[i],(70,-60)[i],34.,200*k)
-    if 0<ring and p<SHUT: a=math.radians(-90+360*ring); S.points([T.pt(TR.RING*math.cos(a),TR.RING*math.sin(a))],64,(3.,2.2,.8,.9),blend='add')
+    if 0<ring and p<SHUT: a=math.radians(-90+360*ring); S.points([(T if p<3.5 else wide(S)).pt(TR.RING*math.cos(a),TR.RING*math.sin(a))],64,(3.,2.2,.8,.9),blend='add')
     post(S)
 def post(S,**k): S.post.update(**{**dict(vig=.45,vcol=(.05,.02,.05),bloom=.5,paper=.32,contrast=1.06,sat=1.06),**k})
 # ------------------------------------------------ 6b
@@ -139,14 +143,15 @@ def sparks(S,T,p):
     """the golden line gives way beside his ear, before anything else: sparks fly where it breaks"""
     if p<SNAP-.25: return
     i=np.arange(26); a=np.array([rnd('sp',0,int(j)) for j in i])*2*np.pi; v=70+230*np.array([rnd('sp',1,int(j)) for j in i]); u=p-SNAP+.31
-    for f in(-58,-128): x,y=T.pt(TR.RING*math.cos(math.radians(f)),TR.RING*math.sin(math.radians(f))); S.points(np.stack([x+np.cos(a)*v*u,y+np.sin(a)*v*u+260*u*u],1),np.full(len(i),7.),(3.,2.1,.7,1.),blend='add')
+    for f in(-58,-128): x,y=T.fine.pt(TR.RING*math.cos(math.radians(f)),TR.RING*math.sin(math.radians(f))); S.points(np.stack([x+np.cos(a)*v*u,y+np.sin(a)*v*u+260*u*u],1),np.full(len(i),7.),(3.,2.1,.7,1.),blend='add')
 def believes(S,t):
     p=step(t); u=p-SNAP; J=SNAP+.375; z=keys(t,[(T1,1.80),(SNAP,1.88),(J,1.80),(J+.2,1.12,ease_out),(T2+HOLD,1.05)]); S.camera(keys(t,[(T1,60),(J,60),(J+.2,90,ease_out)]),keys(t,[(T1,-178),(J,-186),(J+.2,-60,ease_out)]),0,z,keys(t,[(T1,0),(SNAP,0),(SNAP+.15,-3),(T2+HOLD,1.5)])); shake(S,t,[(SNAP,1.)],trem=6 if u>=0 else 0)
     if u>=0: hellback(S,.6*clamp(u*2),t)
     lit=clamp(u*4) if u>=0 else 0.; floor(S,.36+.6*lit,at=(HX,-120),base=.035,cold=lit)
     skin(S,p,pick(u,[(-9,1.),(.25,.9),(.375,.7),(.5,.45),(.625,.2)]))          # the painted wall stays while it bursts and only then sinks into the dark
-    if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if u<-.25 else .5 if u<-.125 else .9,ringhot=.35 if u<-.25 else 1.,ringw=.62 if u<-.25 else .9,amb=VEL); behindskin(S,p); S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(smoothstep(300.,620.,x)*(1.-smoothstep(1420.,1840.,x))),1.); }',dict(k=1.),blend='mul'); sparks(S,T,p)
+    if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if u<-.25 else .5 if u<-.125 else .9,ringhot=.35 if u<-.25 else 1.,ringw=.62 if u<-.25 else .9,amb=VEL); T.fine=wide(S); LF.halves(S,0,bright=.86); LF.ring(S,T.fine,hot=0. if u<-.25 else 1.); behindskin(S,p); S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(smoothstep(300.,620.,x)*(1.-smoothstep(1420.,1840.,x))),1.); }',dict(k=1.),blend='mul'); sparks(S,T,p)
     else: T=TR.tear(S,HX,HY,HR,t-HOLD+CUT,shut=pick(u,[(0,.62),(.125,.22),(.25,0.)]),grow=pick(u,[(0,0.),(.25,.25),(.375,.62),(.5,.95),(.625,1.12),(.75,1.)]),ring=0.,amb=(.7,.56,.52),white=.05)
+    if 0<=u<.375: i=int(u*8+.01); LF.halves(S,(190,430,800)[i],bright=(.9,.8,.6)[i],rot=(14,30,52)[i],lift=(10,40,60)[i])          # the hit throws the two halves apart
     if 0<=u<.5: S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(mix(1.,smoothstep(20.,260.,x)*(1.-smoothstep(1700.,1900.,x)),k)),1.); }',dict(k=float(clamp(2-4*u))),blend='mul')          # the streaks at the rim of the pulled page stay in the dark
     st=dict(STANDS,pose='STAND'); up={**CF.P['STOP2'],**FLAT,'hL':(-96,-292),'hR':(92,-300)}
     under(S,150,GY)

@@ -33,6 +33,7 @@ BT=[]
 for a in range(len(BI)-1):
     for b in range(len(BJ)-1): q=a*len(BJ)+b; BT+=[(q,q+1,q+len(BJ)+1),(q,q+len(BJ)+1,q+len(BJ))] if BX[b]<HOLEB[0]+.15 else [(q,q+1,q+len(BJ)),(q+1,q+len(BJ)+1,q+len(BJ))]      # the diagonals run along the oblique creases
 BT=np.array(BT)
+BCK=(5.,2.8)      # the picture of the turned side (bake15.py back): from -5 to 5 round the middle of the hole, 2.8 from the edge
 #      angle it has turned (radians), roundness of the bend, how deep the folds of the skin are, how much it hangs beside his hands
 ROLL=[(0.,.3,0.,0.),(.22,.34,.04,.45),(.50,.32,.08,.42),(.85,.30,.125,.36),(1.20,.27,.155,.30),(1.50,.25,.17,.25),(1.90,.23,.16,.20),(2.35,.19,.14,.14),(2.78,.14,.11,.07),(3.00,.105,.085,0.),
       (3.10,.05,.050,0.),(3.05,.08,.065,0.),(3.12,.035,.036,0.),(3.12,.04,.038,0.)]      # 9 it lies on the hole, puffed up; 10 first pat (it gives way), 11 it comes up a little, 12 second pat, 13 it lies
@@ -45,21 +46,19 @@ A9=.90
 def wide_(dx): q=np.clip((FLW[1]-np.abs(dx-.15))/(FLW[1]-FLW[0]),0,1); return q*q*(3-2*q)*.75+q*.25      # a soft shoulder: no corner in the edge
 wide=lambda:wide_(BX-HOLEB[0])
 PULL=(0.,0.,0.,0.,.5,1.3,2.2,3.0,3.6)         # how far the near edge has run away from him
-def drape(dx,t):
-    """folds of the lifted skin: they spread from his two hands down to the bend, narrow at the hands, wide below; a narrow crest, a wide hollow. -1..1"""
-    o=np.zeros(np.broadcast(dx,t).shape); W_=o+1e-6
-    for g,n,ph in ((GRIPX[0],6.4,.5),(GRIPX[1],6.0,2.3)):
-        a=np.arctan2(dx-g,WB+.22-t); r=np.hypot(dx-g,WB+.22-t); w=np.exp(-((dx-g)/.85)**2)+.04; f=(.5+.5*np.cos(n*a+ph+.5*np.sin(2.1*a)))**1.7*2-.75; o=o+w*f*np.clip(r/.75,0,1.15); W_=W_+w
-    return o/W_
+CREASE=(-.55,-1.55,-.16,.42); CREAM=[0.,.05,.13,.22,.29,.33,.31,.25,.19,.15,.10,.11,.05,.05]      # the one fold of the lifted page: it starts in one point of the bend (x from the middle of the hole) and opens towards the edge; left foot, ridge, right foot (x over height). How far the ridge stands out in every state
+def crease(dx,t):
+    """one wide, unequal, angular fold, like a stiff page that is lifted at one side: a broad side to the left, a steep one to the right; flat under his hands. 0.."""
+    a,l,m,r=CREASE; f=lambda x:np.clip(np.minimum((x-l)/(m-l),(r-x)/(r-m)),0,None); return t*sum(f((dx+o-a)/(t+.12)) for o in np.linspace(-.05,.05,7))/7      # the creases are as wide as two columns of the net: no teeth
 def sheetB(k):
     """the land in state k: its near edge turned over once, like the hem of a blanket; from KP on it goes on by itself in pleats that spring up where he patted it and run out to both sides and into the valley, and then it runs away from under him"""
     P=BP.copy(); s=P[...,1]-YE; r0=min(k,KP-1); th,r,fo,ha=ROLL[r0]; dx=P[...,0]-HOLEB[0]; w=wide_(dx); hang=0.
     if ha:      # it hangs from his two hands: a little between them, more on both sides
-        g0,g1=GRIPX; hang=ha*np.where(dx<g0,1-np.exp(-((dx-g0)/1.0)**2),np.where(dx>g1,1-np.exp(-((dx-g1)/.9)**2),.30*np.sin(np.pi*np.clip((dx-g0)/(g1-g0),0,1))**2))
+        hang=ha*np.maximum(np.clip((-.72-dx)/2.0,0,1),np.clip((dx-GRIPX[1]-.15)/1.5,0,1))      # straight between his hands and to the ridge of the fold, then falling off in a straight line
     th=th*(1-hang); u=s-WB*w; t=np.where(u<0,-u,0.); L_=r*th
     yb=np.where(t<L_,r*np.sin(np.minimum(t/r,th)),r*np.sin(th)+(t-L_)*np.cos(th)); zb=np.where(t<L_,r*(1-np.cos(np.minimum(t/r,th))),r*(1-np.cos(th))+(t-L_)*np.sin(th))
     if fo:
-        a=np.minimum(t/r,th); d=fo*drape(dx,t)*np.clip(t/.55,0,1)**.8*np.clip(w*1.6,0,1); up_=float(np.clip((r0-7)/2.,0,1)); d=d*(1-up_)+(np.abs(d)*.7+d*.5)*up_; yb=yb-np.sin(a)*d*(1-up_); zb=zb+np.cos(a)*d*(1-up_)+d*up_
+        a=np.minimum(t/r,th); d=CREAM[r0]*crease(dx,t)*np.clip(w*1.6,0,1); yb=yb+np.sin(a)*d; zb=zb-np.cos(a)*d
         if r0 in (PAT1,PAT2): e=np.exp(-(((dx-PATX[0])/.62)**2+((t-PATX[1])/.40)**2)); zb=zb-(zb-.012)*e*.92; zb=zb+.05*np.exp(-((np.hypot((dx-PATX[0])/.62,(t-PATX[1])/.40)-1.7)/.45)**2)*np.clip(t/.2,0,1)
         zb=np.where(t>0,np.maximum(zb,.012),zb)
     ov=(t>0)&(r0>0); P[...,1]=np.where(ov,YE+WB*w-yb,P[...,1]); P[...,2]=np.where(ov,zb,P[...,2])

@@ -2,8 +2,8 @@
 import sys,os; sys.path[:0]=['scenes/s33','scenes/s14']
 from kit import *; from kit.acting import beats
 import numpy as np,math,him,reader as RD; from reader import ALL,FAST,TREE,SHEEP,quad,CUT; from rrig import ease; from sun import SUN; import pages as PG; from hclock import INS,CLOSE,hand_t,clock; import hclock as HC
-DUR=22.25; P='assets/plates/s33/'; FR=os.environ.get('S33_FR','out/frames3d/s33/')
-PAGE=21.125; TWO=HC.at(INS); NEARER=HC.at(CLOSE)          # when the row comes and turns over with the valley; the cut to the two fists (17.375); the cut to his face (19.25)
+DUR=20.25; P='assets/plates/s33/'; FR=os.environ.get('S33_FR','out/frames3d/s33/')
+PAGE=19.125; TWO=HC.at(INS); NEARER=HC.at(CLOSE)          # when the row comes and turns over with the valley; the cut to the two fists (16.0); the cut to his face (17.875)
 SUNX,SUNY,SUNR=-780.,-392.,68.
 def setup(S):
     S.fool=Puppet(S,'assets/cut/fool/motley'); S.pp={}; him.load(S)
@@ -109,14 +109,14 @@ def wide(S,t):
 LK=dict(cx=600.,cy=64.,ct=4.,cc=8.); HG=dict(cx=535.,cy=-10.,ct=-4.,cc=10.); LF=dict(eyes='left',brows='up')
 B=him.acts([dict(t=0,torso=-2,head=0,LS=1,RS=1,**LK),
    dict(t=11.5,torso=-7,head=12,mv=3),                                                   # it bends to his hand: he draws back and looks at it
-   dict(t=12.625,torso=-9,head=-4,rot=-2,mv=3),                                          # the leaves become a hand
-   dict(t=13.375,torso=2,head=-5,rot=0,mv=3),                                             # it is there, open, for him
-   dict(t=14.125,torso=11,head=-6,rot=2,hR=0.,RX=1105.,RY=60.,OH=-14.,ct=8.,cx=425.,cy=215.,dL=215.,mv=5),      # and he lets go with one hand and holds it out; the Compass goes to his other side, out of the way of the arm
-   dict(t=15.5,torso=6,head=22,rot=0,ct=26.,cy=240.,mv=3),                               # but the Compass, held by one hand only, sinks
-   dict(t=16.25,torso=-7,head=20,rot=-1,mv=4,hR=1.,dL=255.,dR=455.,LS=1,RS=1,**HG),      # he snatches it back: both fists round it, on his breast, eyes shut
-   dict(t=19.25,torso=-5,head=-3,rot=0,mv=1),                                            # he looks up: a fist like his
-   dict(t=20.0,torso=-1,head=24,mv=3)])                                                  # he looks at his own, and does not see it go
-FACE=[(11.,'shock',dict(eyes='downside')),(12.625,'shock',dict(eyes='left')),(13.375,'wonder',dict(eyes='left')),(15.5,'worry',dict(eyes='downside',brows='sad',mouth='flat')),(16.25,'sad',dict(eyes='closed',brows='sad',mouth='frown')),(19.25,'sad',dict(eyes='left',brows='sad',mouth='frown')),(20.0,'sad',dict(eyes='downside',brows='sad',mouth='frown'))]
+   dict(t=12.25,torso=-9,head=-4,rot=-2,mv=3),                                          # the leaves become a hand
+   dict(t=13.0,torso=2,head=-5,rot=0,mv=3),                                             # it is there, open, for him
+   dict(t=13.25,torso=11,head=-6,rot=2,hR=0.,RX=1105.,RY=60.,OH=-14.,ct=8.,cx=425.,cy=215.,dL=215.,mv=4),      # and he lets go with one hand and holds it out; the Compass goes to his other side, out of the way of the arm
+   dict(t=14.25,torso=6,head=22,rot=0,ct=26.,cy=240.,mv=3),                               # but the Compass, held by one hand only, sinks
+   dict(t=15.0,torso=-7,head=20,rot=-1,mv=4,hR=1.,dL=255.,dR=455.,LS=1,RS=1,**HG),      # he snatches it back: both fists round it, on his breast, eyes shut
+   dict(t=17.875,torso=-5,head=-3,rot=0,mv=1),                                            # he looks up: a fist like his
+   dict(t=18.625,torso=-1,head=24,mv=3)])                                                  # he looks at his own, and does not see it go
+FACE=[(11.,'shock',dict(eyes='downside')),(12.25,'shock',dict(eyes='left')),(13.0,'wonder',dict(eyes='left')),(14.25,'worry',dict(eyes='downside',brows='sad',mouth='flat')),(15.0,'sad',dict(eyes='closed',brows='sad',mouth='frown')),(17.875,'sad',dict(eyes='left',brows='sad',mouth='frown')),(18.625,'sad',dict(eyes='downside',brows='sad',mouth='frown'))]
 def fool_near(S,t,x=-640,y=880,H=1500.,**k):
     p=step(t); i=max(k_ for k_,b in enumerate(B) if p>=b['t']); b=B[i]; a0=B[max(0,i-1)]; m=b.get('mv',3); n_=round((p-b['t'])*8)+1; u=1. if i==0 or n_>=m else n_/m; u=u*u*(3-2*u)
     q={n:(a0[n]*(1-u)+b[n]*u if isinstance(b[n],(int,float)) and n in a0 else b[n]) for n in b}; f=[x_ for x_ in FACE if p>=x_[0]][-1]; S.pp['him'].parts['armR']['img']='../../../plates/s33/sleeve.png' if q['hR']<.5 else '../../fool/motley/armR_v3.png'          # the arm he holds out has a round elbow
@@ -142,9 +142,11 @@ def two(S,t):
 def near(S,t):
     if TWO-.01<=t<NEARER-.01: return two(S,t)
     x_,y_,z=HC.cam(clock(t)) if t>=NEARER-.01 else RD.cam(t); S.camera(x=x_,y=y_,zoom=z); ground(S)
-    if t<13.0: pic(S,'reader',t,screen=True,shadow=.34,shadow_off=(18,40),shadow_blur=26)
     h=hand_t(clock(t))
-    if h is not None and h<10.55: pic(S,'hand',h,screen=True,shadow=.42,shadow_off=(16,46),shadow_blur=26)
+    if t<13.0:          # it is whole from the first, but the last leaves stand before it
+        if t>12.3: pic(S,'hand',h,shadow=.42,shadow_off=(16,46),shadow_blur=26)
+        pic(S,'reader',t,screen=True,shadow=.34,shadow_off=(18,40),shadow_blur=26)
+    elif h<10.55: pic(S,'hand',h,screen=True,shadow=.42,shadow_off=(16,46),shadow_blur=26)
     fool_near(S,t); scan(S,t)
 # ---------------------------------------------------------------- the page turns
 def turn(S,t):

@@ -13,7 +13,7 @@ TAU=2*math.pi; Q_='assets/cut/gags/queue/q%02d.png'
 def deepfx(k): return dict(tint=tuple(lerp(1.,v,k) for v in(.62,.44,1.05)),bright=1.-.25*k)
 # ================================================================ the queue
 WHOQ=((5,1.),(1,1.),(16,1.),(7,1.),(3,1.),(9,1.),(2,1.)); HQ=158.; FLOOR=530.; X0=500.; GAPQ=80.
-COME=HELL+.125; SET=BOW1; OFFQ=QGO; SPEED=900.; HALT=QHALT; LOOKQ=QLOOK; INQ=QIN          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
+COME=HELL+.125; SET=BOW1; OFFQ=QGO; SPEED=1050.; HALT=QHALT; LOOKQ=QLOOK; INQ=QIN          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
 WAY=np.array([(X0+7*GAPQ+900,FLOOR),(X0,FLOOR),(428,452),(352,360),(330,338),(286,304),(226,268),(150,222),(84,170)],float); WS=np.r_[0,np.cumsum(np.hypot(*np.diff(WAY,axis=0).T))]; LIP=WS[4]; S0=WS[1]
 def onway(s): return float(np.interp(s,WS,WAY[:,0])),float(np.interp(s,WS,WAY[:,1]))
 def queue(S,t,p,ins):
@@ -49,9 +49,9 @@ def wrong(S,t,p,h=0.):
     if OUTW<=p<THREAD:
         x,r=pick(p,[(OUTW,(-304.,4.)),(OUTW+.125,(-282.,9.)),(OUTW+.25,(-272.,11.)),(OUTW+.375,(-248.,3.)),(OUTW+.5,(-222.,-3.)),(OUTW+.625,(-224.,0.))]); dev(S,x,514.,206.,p,act='stepL' if OUTW+.375<=p<OUTW+.5 else 'stand',rot=r)
     elif THREAD<=p<NEARV or SEES<=p<SEW: dev(S,-216.,514.,206.,p)
-def wrongsew(S,p,heave,o=0.):
+def wrongsew(S,p,heave,o=0.,sw=0):
     """beside the child while they sew; when all lean back he does too, half a step late"""
-    h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; o<=0 and S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.+o,172.,p,rot=-6*h)
+    h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; o<=0 and S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.+o,172.,p,act='stepL' if sw>0 else 'stand',rot=-6*h+4*sw)
 def wrongfoot(S,p): x=-640.; y=float(LY.by(x))+6; S.points([(x,y)],[(66,11)],(.12,.07,.04,.40)); dev(S,x,y,126.,p,rot=1.2*math.sin(p*1.3))
 TURNED=CUT0+.875-DUR          # somebody has turned its smile round
 def wronghome(S,u):

@@ -30,7 +30,8 @@ def setup(S):
     names=FL.pickn(None,None,'wild',None,130,4); S.crowd=FL.cast(S,names=[n for n in names if n not in FL.HEADS],size='far'); S.crowdm=FL.cast(S,names='in_pink_asura vigne_wing div_spotted kk_frog_lamp hat_devil cn_table_head moon_bird vigne_hook kk_hat_frog griet nest_owl jp_ibaraki_flying in_green_asura hs_yellow_sitter kk_ringstaff_bird div_orange_skirt strap_head rk_headache tr_jinn_green'.split(),size='near')
     S.flame=S.tex(flame_(),key='s32flame')
 # he breathes; and when the hand goes up to him, all his faces shut their eyes, row after row, from the top down (bake_lids.py: half, shut)
-BLINK=D0+3.125
+LONG=.5          # the quiet look at himself lasts half a second longer: the clock of awe() runs to E0+LONG, that of the fall begins at E0
+BLINK=D0+3.125+LONG
 _heads=Form.heads
 def heads(s,x,y,k,u,fx):
     t=NOW[0]; y=y+3.4*math.sin(2*math.pi*(t-8.6)/4.4)*smooth(prog(t,8.,9.4))*(1-smooth(prog(t,14.2,14.7))); S=s.S
@@ -135,7 +136,7 @@ def tower(S,x,y,s,t,p,him=True):
 AX_,AY_,AH=-560.,1240.,1500.
 ACAM=(-72.,-26.,0.,1.96)
 SINK,SLIDE=D0+.375,D0+.75          # his hands sink | the gown slips from one shoulder, stays there a moment, then all of it falls by itself
-DOWN,OFF,UP,HAND=SLIDE+.25,SLIDE+1.0,SLIDE+1.75,SLIDE+1.75          # he looks down at it | it is off: he looks down at himself, in his own old clothes, one hand opens | up again | one hand goes up to the great one: then all the eyes shut (BLINK)
+DOWN,OFF,UP,HAND=SLIDE+.25,SLIDE+1.0,SLIDE+1.75+LONG,SLIDE+1.75+LONG          # he looks down at it | it is off: he looks down at himself, in his own old clothes, one hand opens | up again | one hand goes up to the great one: then all the eyes shut (BLINK)
 HEADP=('head','crest','earL','tasL','earR','tasR','eyes','brows','mouth','crown')
 # how far the gown has slid, pose by pose, in the pixels of his chest: (left shoulder, right shoulder, folds). The sleeves hang on it and go down with it, off his arms
 GL=[(0,0,0.),(70,10,.15),(200,-95,.4),(215,-85,.4),(250,150,.6),(370,350,.8),(600,585,1.),(920,905,1.),(1330,1320,1.),(1820,1815,1.),(2350,2350,1.)]
@@ -175,7 +176,7 @@ def sleeves(S,F,Mall,v,lum,s,p,only=''):
         kw=dict(tint=lum,shadow=.35,shadow_off=(6,9),shadow_blur=10); L=float(np.hypot(*(b-a))); short=only and d==0; o=np.array([sg*34.*min(1,d/500.),d*1.03*s*1.03]); f=min(1.,d/700.); ra=dn(a,b)*(1-f)-sg*10*f; rb=dn(b,w)*(1-f)-sg*(14+6*math.sin(p*9))*f          # empty, they hang straight
         q=math.radians(ra+90); e=a+np.array([math.cos(q),math.sin(q)])*L; S.sprite(KD+f'slF{pic}.png',*(e+o+((w-b)*.34 if short else 0)),scale=s*(.98 if short else 1.12),rot=rb,anchor=(.5,112/460),**{**kw,**(dict(sy=.72) if short else {})})
         if not only: S.sprite(KD+f'slU{pic}.png',*(a+o),scale=s*1.10,rot=ra,anchor=(.5,86/550),sy=max(.75,L/(300*s*1.1)),**kw)
-FRIGHT=dict(brows='sad',mouth='wobble'); STARE=dict(brows='up',mouth='o'); WONDER=dict(brows='up',mouth='orig')          # fear first; when the gown is off: wonder, and the quiet mouth of the old card
+FRIGHT=dict(brows='sad',mouth='wobble'); STARE=dict(brows='up',mouth='o'); QUIET=dict(__import__('json').loads(os.environ['QQ'])); WONDER=dict(brows='up',mouth='orig')          # fear first; when the gown is off: wonder, and the quiet mouth of the old card
 ARM=('armL','foreL','tasA','handL')
 def awe(S,t):
     NOW[0]=t; p=step(t); S.camera(0,0,0,1); X.form(S,21.45+.05*prog(t,D0,E0),t,cam=ACAM); X.far_hole(S,842,-398,86,t-END); S.camera(0,0,0,1)
@@ -186,7 +187,7 @@ def awe(S,t):
     if own: k=min(2,int((p-OFF)*8+.01)); q.update(head=(-10,-15,-17)[k],torso=(3,6,7)[k],hL=0.,LS=-1,LX=(40,-70,-110)[k],LY=(560,560,540)[k],OH=(100,150,165)[k])          # nothing but his own old clothes: he opens one hand and looks down at himself
     if hu: q.update(hL=0.,LS=-1,LX=(0,-60,-190,-250)[hu],LY=(0,330,60,-90)[hu],OH=(0,190,205,222)[hu],torso=(9,8,6,5)[hu])
     pq=F12.rig(F,q)
-    M=F.solve(AX_,AY_,AH,pose=pq,flip=True,jitter=0.,seed=5,t=t); kw=dict(t=t,swap=dict(STARE if dn else FRIGHT,eyes='down' if dn else 'up') if p<UP else dict(WONDER,eyes='up'),flip=True,pose=pq,robe=False,jitter=0,lum=lum,open_=hu>0 or own); on=v<len(GL)-1; front=HEADP+((COMP+('handR','q_F')) if on else ())
+    M=F.solve(AX_,AY_,AH,pose=pq,flip=True,jitter=0.,seed=5,t=t); kw=dict(t=t,swap={**(QUIET if own else STARE if dn else FRIGHT),**({} if own else dict(eyes='down' if dn else 'up'))} if p<UP else dict(WONDER,eyes='up'),flip=True,pose=pq,robe=False,jitter=0,lum=lum,open_=hu>0 or own); on=v<len(GL)-1; front=HEADP+((COMP+('handR','q_F')) if on else ())
     if hu or own:          # the raised arm grows out from behind the shoulder; the loose red end hangs out of its cuff
         F12.draw(S,F,AX_,AY_,AH,q,'wonder',hide=tuple(n for n in F.parts if n not in ARM),shadow=.4,shadow_off=(10,16),shadow_blur=18,rim=.45,**kw); front=front+ARM
     F12.draw(S,F,AX_,AY_,AH,q,'wonder',hide=front,shadow=.45,shadow_off=(12,18),shadow_blur=22,rim=.45,**kw)

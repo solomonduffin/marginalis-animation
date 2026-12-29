@@ -3,6 +3,7 @@ Pose keys -> (plane, swing, twist) in degrees or one number for plane. plane: as
 s37 added: compass=True hangs the Compass at his belt (joint compass); F.swell({joint or part: thickness, 'nose': 0..1}) puffs single parts; torso twist etc. as before.
 s37 round 1: shoulders and elbows are closed: round painted sleeve heads (caps()), forearms are fitted sleeves with a gold cuff, the cap is filled under the crown, the crown sits on the head, both shoes are red. More of these forms: XTRA.
 s37 round 2: real folds are carved into chest, thighs, shins and upper arms (folds()), the shoulder is a gathered sleeve that runs down the arm, a pleated skirt of the doublet (basque) covers waist and hip joint; BALL torso is smaller.
+29 December: the hollow of the back is a carved trough with a raised rim (trough()): the old one is cut out of the torso mesh when it is loaded; bb('breech') under the skirt closes his seat from behind (shown by r37.py only while we see his back).
 Joints: hips torso head armL foreL handL armR foreR handR legL shinL footL legR shinR footR crest earL earR tasL tasR tasA tasB tasC tasD. L is the BLUE arm (screen left) and the BLUE leg (screen right), as in docs/cast/FOOL.md."""
 import sys,os; sys.path[:0]=['scenes/s37/rig','kit']; from common3d import *; from quality import cap
 from mathutils import Matrix,Vector
@@ -65,6 +66,44 @@ def folds(part,z):
     elif part[:4]=='shin': sg=1 if part[4]=='L' else -1; d=(R((h-x*sg*.7)*88+.9*np.sin(x*80),.5)-.6)*.0030*(b(h,-.085,-.030)+b(h,-.170,-.215)); f=b(y,.014,-.004)
     else: sg=1 if part[3]=='L' else -1; d=(R((h+x*sg*1.2)*105+.7*np.sin(x*120),.5)-.6)*.0046*b(h,-.060,-.095); f=b(y,.012,-.002)
     return (V+n*(d*f)[:,None]).astype(np.float32)
+CXT,CZT,AT,BT,NT=.012,.079,.044,.081,2.8          # the trough in his back: middle, half width, half height, roundness (torso coordinates)
+def supq(x,z): return (np.abs((x-CXT)/AT)**NT+np.abs((z-CZT)/BT)**NT)**(1/NT)
+def cutback(V,F):
+    """takes the old ragged hollow out of the torso"""
+    k=(supq(V[:,0],V[:,2])<1.10)&(V[:,1]>-.024); return F[~k[F].any(1)]
+def troughmat():
+    """fresh limewood: long fibres, rings, the flat strokes of the gouge"""
+    if 'trough' not in _MAT:
+        m,b=mat('trough',.62,.3); w=noise(m,1,4,.6,vec=vec(m,(210,210,5))); g=noise(m,1,3,.55,vec=vec(m,(520,520,11)))
+        wv=N(m,'ShaderNodeTexWave',wave_type='RINGS',rings_direction='Y'); wv.inputs['Scale'].default_value=1.; wv.inputs['Distortion'].default_value=2.2; wv.inputs['Detail'].default_value=2.; wv.inputs['Detail Scale'].default_value=.8; link(m,vec(m,(46,20,9)),wv.inputs['Vector']); rings=wv.outputs[1]
+        c=mix(m,rng(m,w,.36,.62),sr((146,96,54)),sr((224,184,128))); c=mix(m,math2(m,'MULTIPLY',rng(m,rings,.60,.98),.72),c,sr((112,68,36))); c=mix(m,math2(m,'MULTIPLY',rng(m,g,.60,.72),.42),c,sr((84,50,27)))
+        c=mix(m,rng(m,attr(m,'RIM').outputs['Fac'],0,1,0,.45),c,sr((206,158,98))); c=mix(m,rng(m,attr(m,'CUT').outputs['Fac'],0,1,0,.55),c,sr((82,48,26)))
+        link(m,c,b.inputs['Base Color']); bump(m,b,math2(m,'ADD',math2(m,'MULTIPLY',w,.6),math2(m,'MULTIPLY',g,.4)),.35,.0009); _MAT['trough']=m
+    return _MAT['trough']
+def trough(V0):
+    """a clean carved rim and a trough with rows of gouge strokes; V0: the torso, on whose back the rim lies"""
+    if 'trough' in _MESH: return _MESH['trough']
+    bk=V0[(supq(V0[:,0],V0[:,2])>1.10)&(V0[:,1]>.0)&(supq(V0[:,0],V0[:,2])<1.6)]
+    n=420; a=np.arange(n)*2*math.pi/n; ca,sa=np.cos(a),np.sin(a); R=1/(np.abs(ca)**NT+np.abs(sa)**NT)**(1/NT); q=np.concatenate([[1.20,1.165,1.15,1.135,1.11,1.08,1.05,1.03,1.02,1.01],np.linspace(1.0,.80,14)[0:],np.linspace(.79,.004,70)])
+    X=CXT+AT*q[:,None]*(R*ca)[None]; Z=CZT+BT*q[:,None]*(R*sa)[None]
+    def on(x,z):          # the back beside it, the outermost points near by
+        o=np.zeros(len(x))
+        for i,(p,r) in enumerate(zip(x,z)):
+            d=np.hypot(bk[:,0]-p,bk[:,2]-r); k=d<.007
+            if not k.any(): k=d<d.min()+.004
+            o[i]=np.percentile(bk[k,1],85)
+        return o
+    e=on(X[0],Z[0]); ker=np.exp(-.5*(np.arange(-24,25)/9.)**2); ker/=ker.sum(); e=np.convolve(np.pad(e,24,'wrap'),ker,'valid')          # height of the back round the rim, even
+    P=np.array([(1.20,-.007),(1.165,.0005),(1.15,.0030),(1.135,.0044),(1.11,.0052),(1.08,.0052),(1.05,.0044),(1.03,.0030),(1.02,.0010),(1.01,-.0016),(1.0,-.0050)]); rim=np.interp(-q,-P[:,0],P[:,1])
+    fl=.006; s_=np.clip(q,0,1); dep=1-s_**4.          # steep wall, round bottom
+    Y=np.where(q[:,None]>=1.,e[None]+rim[:,None],(e[None]-.005)*(1-dep[:,None])+fl*dep[:,None]+.0)
+    w=np.clip((.985-q)/.10,0,1)[:,None]; XW=X+.0022*np.sin(Z*61+1.)+.0012*np.sin(Z*140); G_=.0165; col=np.floor(XW/G_); rs=np.random.RandomState(4); off=rs.rand(64)*.06; kk=(col.astype(int)%64); L=.050; zz=(Z+off[kk])/L; u=(XW/G_)%1-.5; v=zz%1          # strokes of a round gouge: narrow troughs side by side, each ends in a little step
+    sc=(u*u*4)*.0015+(v**6)*.0005; hh=rs.rand(64,64)*.0008; sc=sc+hh[kk,np.floor(zz).astype(int)%64]; Y=Y+w*sc
+    ed=np.clip((np.abs(u)-.46)/.04,0,1)*.35; st=np.clip((v-.97)/.03,0,1)*.12; CUT=np.maximum(ed,st)*w; RIM=np.repeat(((q>=1.0)&(q<1.2)).astype(float)[:,None],n,1)
+    m=len(q); V=np.stack([X,Y,Z],-1).reshape(-1,3); ii=np.arange(m*n).reshape(m,n); F=np.stack([ii[:-1].ravel(),ii[1:].ravel(),np.roll(ii[1:],-1,1).ravel(),np.roll(ii[:-1],-1,1).ravel()],1)
+    o=mesh('trough',V,F,np.zeros((len(V),2)),[troughmat()])
+    for at,d in(('RIM',RIM),('CUT',CUT)): x=o.data.attributes.new(at,'FLOAT','POINT'); x.data.foreach_set('value',d.ravel().astype(np.float32))
+    _MESH['trough']=o.data; bpy.data.objects.remove(o); return _MESH['trough']
 _MESH={}; _MAT={}; NOSE=(0.,.052,.014,.022,-.041)      # x, z, half width, half height, depth of the face behind the nose (from look at head_calm.npz)
 def pm(key,*a,**k):
     if key not in _MAT: _MAT[key]=paint_mat(key,*a,**k)
@@ -109,9 +148,11 @@ def XTRA(j):
     """the closed forms at the joints: (name, mesh, place)"""
     P=pm('cloth',worn=.07,crack=1.6); G=pm('clothgold',gold=True); ball=lambda r,h:[(h*math.cos(t),r*math.sin(t)) for t in np.linspace(0,math.pi,24)]
     puff=lambda r:[(.031,.0),(.030,r*.42),(.024,r*.74),(.012,r*.96),(-.004,r*1.03),(-.020,r*1.01),(-.036,r*.93),(-.050,r*.86),(-.0555,r*.84),(-.0565,r*.92),(-.0625,r*.93),(-.0650,r*.86),(-.0640,.0)]          # a gathered sleeve that runs down the arm to a band
+    if j=='torso': return [('trough',_MESH['trough'],(0,0,0))]
     if j=='armL': return [('cap',lathe('capL',puff(.0322),BLU,[P],.96,7,.20,.012,seed=1),(.003,0,.000))]
     if j=='armR': return [('cap',lathe('capR',puff(.0340),OCH,[P],.94,7,.20,.012,seed=2),(-.003,0,.001))]
-    if j=='hips': return [('basque',lathe('basque',[(.052,.0),(.0515,.050),(.047,.0535),(.042,.053),(.034,.0605),(.022,.0725),(.008,.083),(-.004,.0895),(-.0085,.0905),(-.0110,.088),(-.0100,.080),(.004,.060),(.012,.0)],OCH,[G],.46,15,.13,.012,half=BLU,seed=6,gold=(-.02,-.0045)),(-.008,.002,.0))]
+    if j=='hips': return [('basque',lathe('basque',[(.052,.0),(.0515,.050),(.047,.0535),(.042,.053),(.034,.0605),(.022,.0725),(.008,.083),(-.004,.0895),(-.0085,.0905),(-.0110,.088),(-.0100,.080),(.004,.060),(.012,.0)],OCH,[G],.46,15,.13,.012,half=BLU,seed=6,gold=(-.02,-.0045)),(-.008,.002,.0)),
+        ('breech',lathe('breech',[(.012,.0),(.010,.060),(-.010,.072),(-.030,.0775),(-.055,.079),(-.080,.0755),(-.0985,.0695),(-.1000,.0680),(-.1010,.0715),(-.1085,.0720),(-.1110,.0690),(-.1100,.060),(-.1060,.0)],OCH,[G],.50,11,.10,.004,half=BLU,seed=9,gold=(-.115,-.0995)),(.003,.002,.0))]          # short breeches carved in one piece: his seat is whole
     fore=lambda r:[(.0245,.0),(.0235,.010),(.016,.0200),(.004,r),(-.012,r*.985),(-.030,r*.84),(-.045,r*.74),(-.0455,r*.70),(-.0465,r*.90),(-.0535,r*.93),(-.0560,r*.88),(-.0565,r*.60),(-.0545,.0)]
     if j=='foreL': return [('sleeve',lathe('slL',fore(.0250),(.14,.40,.56),[G],.94,6,.035,.013,seed=3,gold=(-.06,-.0457)),(0,0,0))]
     if j=='foreR': return [('sleeve',lathe('slR',fore(.0285),OCH,[G],.92,6,.035,.013,seed=4,gold=(-.06,-.0457)),(0,0,0))]
@@ -124,7 +165,9 @@ class Fool:
             if part in _MESH: o=bpy.data.objects.new(name+part,_MESH[part]); sc.collection.objects.link(o); return o
             z=dict(np.load(PT+part+'.npz'))
             if part in('footL','footR'): w_=np.clip((z['V'][:,2]-.001)/.002,0,1)[:,None]; z['C']=(np.array((205,58,34))/255*(1-w_)+np.array((226,208,172))/255*w_).astype(np.float32)          # both shoes are red all round, with a pale lining
-            o=mesh(name+part,folds(part,z),z['F'],z['U'],mats,col=z['C']); _MESH[part]=o.data
+            V_=folds(part,z)
+            if part=='torso': trough(V_); z['F']=cutback(V_,z['F'])
+            o=mesh(name+part,V_,z['F'],z['U'],mats,col=z['C']); _MESH[part]=o.data
             for a in('W','B','GL','JW','Wb'):
                 at=o.data.attributes.new(a,'FLOAT','POINT'); at.data.foreach_set('value',z[a] if a in z else np.zeros(len(z['V']),np.float32))
             return o

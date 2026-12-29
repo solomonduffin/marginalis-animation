@@ -19,7 +19,13 @@ A vision, he is in it, carved. One take, no cut. **In one line: every step he ev
 - **Last:** the child at the left, he with the fan of hands in the middle, the body sweeping back to the right over the globe, the night above. Then s40: the window in the same night.
 
 ## Sound events
-0.0 to 1.625 a wooden step and a slat that clacks into place **every eighth of a second** (0.0, 0.125, ...) | 1.75 a pull, wood creaks | **1.875 jerk: stop, bells; one hollow knock runs away along the whole body** | 2.0 to 2.375 he turns round, a start | 2.75 to 3.25 the first day steps out, wood on wood | 3.4 the flight begins, wind, slats rush by like a stick along a fence; three gusts, fastest at 4.1, 6.25, 7.35 | 4.1 to 4.6 the king rises; 5.2 he goes by | 5.0 dance, bells; 6.1 she goes by close | 6.4 to 7.1 quiet, a snail; 7.2 goes by | 7.55 to 8.2 small hands on wood, a child; 8.25 goes by | 8.4 round the tail, the wind stops | 8.5 still | **8.75 to 9.75 nine soft wooden notes going up, one each eighth: the hand that stays** | 9.0 to 9.9 the child's hand | 9.9 to 11.0 nothing but the night.
+**Temporary, made without hearing it; the table `audio/cues/s39.json` is the truth.** Compared with the finished picture on 29 December. One place (thin wind of the starry night), one bed (low D, its octave and A, the key of his tune), then the hits.
+- 0.0 to 1.625 a wooden clack every eighth of a second. 1.75 he pulls, a creak. **1.875 jerk:** a knock and his cap bells; the knock runs away to the right along the whole body (2.0 to 2.6). Then nearly nothing.
+- 2.875, 3.0, 3.25 a day steps out, wood on wood (at 2.75 nothing is to be seen yet).
+- **3.4 to 8.4 the flight against time: his tune played backwards**, its last note, the D, left out as always. Slats like a stick along a fence. Gusts at the moments when the picture moves most: 3.7 the lens leaves him, 5.17 the king goes by, 6.04 the dancer, 7.15 the boy, 8.2 the child.
+- 4.375 the king, a small low chord (D and A). 5.25 the dancer's cap bells. 6.04 the Marotte's bell, once. 6.5 the snail. 7.55 the small child laughs.
+- 8.4 tune, slats and wind stop. **8.75 to 9.75 nine soft wooden notes, one for each arm:** overtones 4 to 12 of the low D, ending open on A. 9.75 one high string, the child's hand is up.
+- 9.9 to 11.0 only the bed and the night, gone 0.7 s after the cut. Nothing here needs a sound of s38 or s40.
 
 ## How it is built
 - `life39.py`: his life in slats, counted backwards from the front (one slat = one pose = 1/8 s): pose, clothes, size at every place; the path round the globe (`lat`, `frame`, `put`; `pole` for the lens). `act39.py`: the clock: poses, faces, days (DAYS), lens (CAM: second, q along the body, X from the middle of the page, height, the same for the point it looks at, mm).

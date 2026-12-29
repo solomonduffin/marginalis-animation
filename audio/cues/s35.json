@@ -1,1 +1,23 @@
-[]
+[
+{"t": 0, "s": "sfx_river_gentle", "g": -15, "in": 44, "len": 2.8, "a": 0.12, "r": 0.5, "hp": 140, "bus": "amb", "env": [[0, 0], [1.9, 0], [2.4, -12], [2.8, -24]], "note": "THE VALLEY, one place: its river, from the first picture. It is pulled up as threads and is gone at 2.8, when the boat lies dry"},
+{"t": 0.23, "s": "syn:many", "g": -12, "k": {"kind": "flip", "at": [0.0, 0.076, 0.152, 0.228, 0.304, 0.38, 0.456, 0.532], "seed": 350, "l": 0.7, "r": 0.15}, "rev": 0.1, "sp": "air", "key": "THE LEAVES COME, eight from the right", "at": 0.29},
+{"t": 0.35, "s": "syn:many", "g": -12, "k": {"kind": "flip", "at": [0.0, 0.076, 0.152, 0.228, 0.304, 0.38, 0.456, 0.532], "seed": 360, "l": -0.7, "r": -0.15}, "rev": 0.1, "sp": "air", "key": "eight from the left", "at": 0.42},
+{"t": 1.62, "s": "syn:tock", "g": -15, "k": {"p": 0.6}, "rev": 0.35, "sp": "cosmos", "key": "the ring is closed", "note": "notes say 1.82; in the picture the last leaf has arrived at about 1.6"},
+{"t": 1.7, "s": "drone_aeolian_harp", "g": -13, "in": 58, "len": 9.5, "a": 0.5, "r": 0.9, "rate": 0.489, "bus": "music", "rev": 0.15, "sp": "cosmos", "env": [[0, -8], [2.7, -3], [3.5, 0], [4.2, 0], [5.6, -3], [5.9, -9], [6.4, -8], [7.4, 3], [8.5, 0], [8.8, -6], [9.5, -20]], "note": "THE ONE BED: the wind harp on G at half speed, strings for threads. Grows with the wheel, steps back for the held note (7.45), swells while we go in (fastest at 9.1), 0.7 s over the cut"},
+{"t": 1.96, "s": "syn:pluck", "g": -14, "k": {"f": 392, "d": 2, "seed": 351, "soft": 0.4}, "pan": -0.1, "rev": 0.3, "sp": "cosmos", "key": "BLUE THREADS out of the river", "note": "G"},
+{"t": 2.0, "s": "syn:grains", "g": -16, "k": {"d": 2.3, "seed": 352, "up": true}, "rev": 0.3, "sp": "cosmos", "note": "the threads rise: fine pings that climb over G, until the warp stands"},
+{"t": 2.125, "s": "syn:pluck", "g": -15, "k": {"f": 588, "d": 2, "seed": 353, "soft": 0.4}, "pan": 0.3, "rev": 0.3, "sp": "cosmos", "key": "orange out of the field", "note": "D"},
+{"t": 2.5, "s": "syn:bonk", "g": -20, "k": {"p": 0.45}, "pan": -0.1, "key": "the boat lies dry"},
+{"t": 2.75, "s": "syn:pluck", "g": -15, "k": {"f": 784, "d": 2, "seed": 354, "soft": 0.4}, "pan": 0.45, "rev": 0.3, "sp": "cosmos", "key": "green out of the meadow", "note": "G; he starts back at 2.625, no sound of his own"},
+{"t": 3.1, "s": "sfx_wood_pulley", "g": -20, "in": 6, "len": 1.5, "a": 0.3, "r": 0.5, "rate": 0.6, "lp": 2500, "rev": 0.2, "sp": "cosmos", "note": "the ring tips up and opens like a flower"},
+{"t": 3.75, "s": "syn:shimmer", "g": -18, "k": {"d": 0.65, "seed": 355}, "rev": 0.3, "sp": "cosmos", "key": "the gold warp is strung"},
+{"t": 4.375, "s": "syn:many", "g": -11, "k": {"kind": "tock", "at": [0.0, 0.375, 0.75, 1.125, 1.5, 1.875, 2.25, 2.625], "g": [0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1], "p": 0.75, "dp": -0.25}, "rev": 0.3, "sp": "cosmos", "key": "THE LOOM, first knot", "note": "one beat every 0.375 s, eight beats, each a little lower, to 7.0; the ninth is the cord (7.45)"},
+{"t": 4.375, "s": "syn:thread", "g": -16, "k": {"d": 1.9, "seed": 356}, "pan": [[0, -0.6], [1.9, 0.6]], "note": "houses and trees run off as threads"},
+{"t": 4.375, "s": "syn:many", "g": -19, "k": {"kind": "step", "at": [0, 0.125, 0.25, 0.375, 0.5], "seed": 357}, "pan": -0.5, "note": "he walks out onto the bare ground, five small steps"},
+{"t": 4.66, "s": "syn:whoosh", "g": -7, "k": {"d": 1.35, "seed": 358, "lo": 120, "hi": 3800, "l": 0, "r": 0, "peak": 0.4}, "rev": 0.25, "sp": "cosmos", "key": "NIGHT BURSTS OUT behind the wheel", "at": 5.2, "note": "the largest event; the picture moves most at 5.2"},
+{"t": 5.2, "s": "syn:sub", "g": -9, "k": {"d": 1.8, "f0": 98, "f1": 49, "q": 0.45}, "rev": 0.2, "sp": "cosmos", "note": "its floor, G"},
+{"t": 5.25, "s": "syn:hat", "g": -17, "pan": -0.5, "key": "he is on his knees"},
+{"t": 6.16, "s": "syn:many", "g": -12, "k": {"kind": "flip", "at": [0.0, 0.085, 0.171, 0.256, 0.341, 0.426, 0.512, 0.597, 0.682, 0.768, 0.853, 0.938, 1.024, 1.109, 1.194, 1.28], "seed": 359, "p": 1}, "pan": [[0, 0], [0.32, 0.6], [0.64, 0], [0.96, -0.6], [1.3, 0]], "rev": 0.15, "sp": "cosmos", "key": "ONE WAVE GOES ROUND: the leaves turn over"},
+{"t": 7.45, "s": "syn:bloom", "g": -11, "k": {"d": 1.1, "f": 196}, "len": 2.6, "r": 1.2, "bus": "music", "rev": 0.3, "sp": "cosmos", "key": "THE CORD CLOSES, the world is whole", "note": "G and D, the one held note over the stillness (7.8 to 8.2)"},
+{"t": 8.1, "s": "syn:gust", "g": -15, "k": {"d": 2.4, "seed": 361, "lo": 90, "hi": 1100, "peak": 0.42}, "rev": 0.1, "sp": "cosmos", "key": "WE GO IN", "at": 9.1, "note": "gone at the cut"}
+]

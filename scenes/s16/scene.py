@@ -4,29 +4,35 @@ import cv2
 import numpy as np, skia, os, sys
 sys.path.insert(0,'scenes/s16'); import tl, act, rings as R
 from tl import cl, sm, s3
-DUR=28.0
+DUR=28.5
 # VERSION 3. Three shots. 0 to CUT: no Fool on the stage; rings, wings, the eye, and he tiny in its pupil (plaster: out/frames3d/s16/v4, clock rings.py; he: v4o).
 # CUT to HOME: he, carved, before the great eye; his shadow; dust; the shadow opens its eyes (he: v4s). From HOME on version 2: its clock is o = old(t), everything below called t in close() is o.
-CUT,HOME=9.625,15.0
-SEG=[(15.,1.),(17.25,2.),(18.5,1.),(19.7,2.),(20.2,1.),(21.5,1.25),(22.,1.),(23.75,2.),(24.125,1.),(24.45,.85),(25.4,1.),(25.85,.75),(26.45,1.),(26.8,.8),(27.25,1.)]      # from this old second on the old clock runs so fast: the waits are shorter, the closing hand, the spark and his smile have more time
+CUT,HOME=9.625,15.0      # (inner clock)
+SOON=1.25                # last order: the rings become the wings sooner. From RUN[1] on everything of the first half comes this much earlier
+RUN=(3.25,.40,.60)       # until when the ring clock runs fast, how long it takes to get faster and slower again
+NEAR=(17.75,20.25)       # (scene seconds) the close view of his face, before he gives
+SEG=[(15.,1.),(17.25,5.),(18.5,1.),(19.7,2.),(20.2,1.),(20.25,1.75/2.875),(22.,1.),(23.75,2.),(24.125,1.),(24.45,.85),(25.4,1.),(25.85,.75),(26.45,1.)]      # from this old second on the old clock runs so fast. 20.25 to 22.0 is the close view (near) and three poses of the wide picture after it
 def old(t):
     """scene second -> second of version 2"""
-    if t<HOME: return 15.-(HOME-t)
-    a=HOME
+    if t<HOME-SOON: return t+SOON
+    a=HOME-SOON
     for (o0,r),q in zip(SEG,SEG[1:]+[(99.,1.)]):
         d=(q[0]-o0)/r
         if t<a+d: return o0+(t-a)*r
         a+=d
 def new(o):
     """the other way round, for the notes and the sound"""
-    if o<15.: return HOME-(15.-o)
-    a=HOME
+    if o<15.: return o-SOON
+    a=HOME-SOON
     for (o0,r),q in zip(SEG,SEG[1:]+[(99.,1.)]):
         if o<q[0]: return a+(o-o0)/r
         a+=(q[0]-o0)/r
 STILL,SHAD=(6.25,6.75),(12.625,13.125)
 def early(t):
     """scene second -> the clock of `first` and `second` (all their times below are in it): the waiting eye passes half a second sooner, that half second goes to the shadow, alone and still"""
+    e,a,b=RUN; k=SOON/(e-(a+b)/2)      # how much faster than the screen
+    if t<e: return t+k*(t*t/(2*a) if t<a else t-a/2 if t<e-b else e-(a+b)/2-(e-t)**2/(2*b))      # it starts and ends at the speed of its neighbours: s40 before it, the wings after it
+    t+=SOON
     if t<STILL[0]: return t
     if t<STILL[1]: return STILL[0]+2*(t-STILL[0])
     return t+.5 if t<SHAD[0] else SHAD[1] if t<SHAD[1] else t
@@ -42,6 +48,7 @@ def setup(S):
     for n in('eyes','brows','mouth'):      # his drawn face, firmer in line (firm_face.py)
         q=S.inkf.parts[n]; f=lambda i:'../../s16/firm/'+i
         q['img']=f(q['img']); q['faces']={k:f(v) for k,v in q['faces'].items()}; [S.tex(os.path.join(S.inkf.dir,v)) for v in set(q['faces'].values())]
+    for n,k in(('eyes','ndown'),('eyes','nup'),('eyes','soft'),('brows','let')): q=S.inkf.parts[n]; q['faces'][k]=f(f'{n}_{k}.png'); S.tex(os.path.join(S.inkf.dir,q['faces'][k]))      # the close view (near_face.py)
     S.big={}; S.marE=Puppet(S,'assets/cut/s16/marotte')      # her own copy without the pale border: cut_marotte.py
     S.cp={n:S.tex(f'assets/cut/fool/compass/{n}.png') for n in('legA','legB','joint')}
     S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.hct
@@ -134,7 +141,11 @@ HAND={n:dict(tint=(.979,.933,.822)) for n in('foreL','foreR','foreLo','foreRo')}
 def ink(S,x,y,h,a,t,has,tint=(.93,.90,.83),comp=True,**fx):
     """the drawn Fool; the Compass keeps its gold"""
     kw=dict(t=t,pose=a['pose'],seed=5,jitter=.6); k=dict(face=a['face'],swap=a['swap'],parts_fx={n:dict(tint=tuple(np.array(v['tint'])*np.array(tint)/np.array([.93,.90,.83]))) for n,v in HAND.items()},tint=tint,**fx); sh=('crown',)+a['show']
-    if not has: return S.inkf.draw(x,y,h,show=sh+('openR',),**kw,**k)
+    if S.cam[3]>2: k['parts_fx']['eyes']=dict(tint=(1.16,1.13,1.06))      # near: the whites of his eyes are the lightest thing in his face
+    if not has:
+        M=S.inkf.draw(x,y,h,show=sh+('openR',),**kw,**k)
+        if heart(NOW[0])>0: seamlight(S,NOW[0],M); S.inkf.draw(x,y,h,show=sh+('openR',),hide=set(S.inkf.parts)-{'foreRo'},tint=tint,parts_fx=k['parts_fx'],**kw)      # the light is under the jacket, his hand lies over it
+        return M
     over=('foreR','handR') if comp and a['ca']>60 else ('handR',); M=S.inkf.draw(x,y,h,show=sh,hide=over,**kw,**k)      # reaching out: the leg of the Compass runs behind his forearm, the fist closes over it
     if comp: S.sprite_m(S.hct,act.compass(S.inkf,M,a),glint=.35,emit=.08,shadow=(.35 if a['fl']>.8 else .6) if h>600 else 0.,shadow_off=(4,7) if a['fl']>.8 else (1,6),shadow_blur=7 if a['fl']>.8 else 4)
     S.inkf.draw(x,y,h,hide=set(S.inkf.parts)-set(over),tint=tint,parts_fx=k['parts_fx'],**kw); return M
@@ -226,7 +237,7 @@ def laid(S,t):
     parts(S,M,sh,shadow=.45,shadow_off=(2,6),shadow_blur=5,**fx)      # the great hand folds it shut
 def tears(S,t,M):
     """one tear, drawn with the pen: it stands in the eye, runs down the cheek and leaves its wet line"""
-    p=_kstep(t)-act.CRY-.375
+    p=_kstep(t)-new(act.CRY)-.375      # (scene seconds)
     if p<0: return
     H=M['head']; path=TEAR; u=keys(p,[(0,0.),(.5,.06),(1.5,.78),(2.2,1.)]); q=np.array([[np.interp(v,np.linspace(0,1,len(path)),[a[i] for a in path]) for i in(0,1)]+[1.] for v in np.linspace(0,max(u,.02),12)])@H.T; q=q[:,:2]; c=q[-1]; r=5.2*min(1.,.45+p*1.2)
     def fn(cv):
@@ -234,14 +245,31 @@ def tears(S,t,M):
         cv.drawPath(P,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=4.4,Color=0xFF8FA9B4,StrokeCap=skia.Paint.kRound_Cap)); cv.drawPath(P,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=2.4,Color=0xFFE9F1EE,StrokeCap=skia.Paint.kRound_Cap))
         x,y=c.tolist(); D=skia.Path(); D.moveTo(x,y-2.6*r); D.cubicTo(x+.5*r,y-1.2*r,x+1.15*r,y-.5*r,x+1.1*r,y+.25*r); D.cubicTo(x+1.05*r,y+1.4*r,x-1.05*r,y+1.4*r,x-1.1*r,y+.25*r); D.cubicTo(x-1.15*r,y-.5*r,x-.5*r,y-1.2*r,x,y-2.6*r)
         cv.drawPath(D,skia.Paint(AntiAlias=True,Color=0xFFBFD8E2)); cv.drawPath(D,skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=1.7,Color=0xFF5A4634)); cv.drawCircle(x-.35*r,y+.1*r,.32*r,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF))
-    S.draw2d(fn)
+    S.draw2d(fn,res=S.ss*(3 if S.cam[3]>2 else 1))
 TEAR=[(468,592),(535,660),(578,745),(588,830),(566,930)]      # in the pixels of his head
 def close(S,t,ts):
     """from HOME on: he, the eye, the hand. t: old clock, ts: scene second"""
     T=W(t); plaster(S,T,.86); eye_light(S,t); she(S,t); great_hand(S,t); laid(S,t); great_hand(S,t,'fing')
-    if ts<FALL[1]: sheet(S,ts)
+    if ts+SOON<FALL[1]: sheet(S,ts+SOON)
     a,g=lit(t); k=tl.ramp(t,act.THERE-.05,act.THERE+.4); w=.5*a+.5*g+.45*k; o=1-.35*tl.ramp(t,tl.LID0,tl.LID1);      # her warmth stays on him when the eye is shut
-    A=act.state(t,S.inkf); M=ink(S,*act.PLACE,A,t,act.has(t),tint=(.93+.05*w*o,.90-.03*w*o,.83-.10*w*o)); M=M if M is not None else S.inkf.solve(*act.PLACE,A['pose'],False,0,1.,0,5,t); S.fm=(*act.PLACE,0.,M); tears(S,t,M); last_colour(S,t,M); gift(S,t,M)
+    A=act.state(t,S.inkf); M=ink(S,*act.PLACE,A,t,act.has(t),tint=(.93+.05*w*o,.90-.03*w*o,.83-.10*w*o)); M=M if M is not None else S.inkf.solve(*act.PLACE,A['pose'],False,0,1.,0,5,t); S.fm=(*act.PLACE,0.,M); tears(S,ts,M); last_colour(S,t,M); gift(S,t,M)
+NZ,NC=3.2,(-309.,-17.)          # the close view: how near, what it looks at
+BZ,BP=1.12,(700.,-250.)          # the eye behind him: how large, where its pupil stands on the screen (softer and further away than he is)
+NSOFT="""uniform sampler2D pic; uniform float r; vec4 image(vec2 p){ vec2 uv=p*vec2(540.,540.)/vec2(1920.,1080.)+.5; vec4 c=vec4(0.); for(int i=0;i<40;i++){ float a=float(i)*2.39996,d=sqrt((float(i)+.5)/40.)*r; c+=texture(pic,uv+vec2(cos(a),sin(a))*d/vec2(1920.,1080.)); } return vec4(c.rgb/40.,1.); }"""
+NLIT="""uniform sampler2D pic; uniform float k; vec4 image(vec2 p){ vec2 uv=p*vec2(540.,540.)/vec2(1920.,1080.)+.5; vec4 c=texture(pic,uv); vec3 b=c.rgb/max(c.a,1e-3); float x=p.x*.85+p.y*.35; float l=smoothstep(-1.25,.35,x); vec3 q=mix(vec3(.60,.55,.56),vec3(1.16,1.03,.92),l); q=mix(q,vec3(1.28,.84,.62),smoothstep(-.10,.75,x)*.55*k); float mx=max(b.r,max(b.g,b.b)),mn=min(b.r,min(b.g,b.b)); q*=mix(1.,.66,smoothstep(.50,.72,(mx-mn)/max(mx,.01))); return vec4(b*q,c.a); }"""
+def near(S,o,ts):
+    """close to him, once, before he gives: he looks at the Compass; up at her in the eye; his face lets go. The light of the eye lies on him from the right"""
+    T=W(o)
+    with S.group(keep=True) as bg: plaster(S,T,.86); eye_light(S,o); she(S,o)
+    c=pupil(T).mean(0); S.camera(0,0,0,1)
+    with S.group(keep=True) as b2: S.layer_sprite(bg,BP[0]-c[0]*BZ,BP[1]-c[1]*BZ,1920*BZ)
+    S.shader(NSOFT,dict(pic=b2['tex'],r=7.)); 
+    A=act.state(ts,S.inkf,L=act.NB)
+    S.camera(*NC,0,NZ)
+    F=S.inkf.parts['eyes']['faces']; f0=dict(F); F['down'],F['up']=F['ndown'],F['nup']      # the same eyes, here with whites
+    with S.group(keep=True) as g: M=ink(S,*act.PLACE,A,ts,True,tint=(.96,.90,.81))
+    F.update(f0)
+    S.camera(0,0,0,1); S.shader(NLIT,dict(pic=g['tex'],k=1.)); S.camera(*NC,0,NZ); tears(S,ts,M)
 def last_colour(S,t,M,a0=1.):
     """the last of his colour: one sleeve and the hand are still painted. He holds them up and looks: the paint leaves them grain by grain, from the elbow to the finger tips"""
     if not 14.4<t<act.LIT+.9 or 'foreLo' not in M: return
@@ -256,15 +284,27 @@ def last_colour(S,t,M,a0=1.):
     a=t-d['t']; on=(a>0)&(a<1.1)
     if on.any(): a=a[on]; r=d['r'][:,on]; X=(d['q'][on]@M['foreLo'].T)[:,:2]; X=X+np.stack([-46*a*r[0]+10*np.sin(6*a+7*r[1]),30*a+300*a*a*(.45+.6*r[2])],1); S.points(X,2.8+5.*r[1]**3,np.concatenate([d['c'][on]*1.12,np.clip(1.15-a*(.9+.5*r[2]),0,1)[:,None]],1))
 LC0,LC1=15.60,16.55      # (old clock) the paint begins to leave his sleeve | the finger tips are bare
+SEAM=(330.,330.)      # the middle of the seam in the pixels of his torso: there the thread comes out in s18 (scenes/s18/bake_seam.py, AT)
+def palm(M): return (M['foreRo']@np.array([205.,560.,1.]))[:2]+[4,-16]
 def gift(S,t,M):
-    """what he gets for it: a spark of her light leaves the eye, comes down into his empty open hand and stays there, also when the eye is shut"""
+    """what he gets for it: a spark of her light leaves the eye and comes down into his empty open hand. He looks at it, lays the hand on his breast, and it goes in there: the seam lights up once from behind"""
     if t<act.SPARK or 'foreRo' not in M: return
-    c=(M['foreRo']@np.array([205.,560.,1.]))[:2]+[4,-16]; e=pupil(W(t)).mean(0)+[0,-20]; fl=1+.05*math.sin(_kstep(t)*7.1)
+    c=palm(M); e=pupil(W(t)).mean(0)+[0,-20]; fl=1+.05*math.sin(_kstep(t)*7.1)
     if t<act.THERE:
         f=lambda v:(lambda u:(1-u)**2*e+2*u*(1-u)*np.array([-60.,-120.])+u*u*c)(cl(v)**2*(3-2*cl(v))*.6+cl(v)*.4); D=act.THERE-act.SPARK; on=tl.ramp(t,act.SPARK,act.SPARK+.12); n=46; u=np.array([(t-act.SPARK)/D-.0062*i for i in range(n)]); w=(1-np.arange(n)/n)*on*(u>0); X=np.stack([f(v) for v in u])
         S.points(X,16.+22.*(1-np.arange(n)/n),np.stack([w*0+1.2,w*0+.52,w*0+.20,.26*w**1.5],1),blend='add'); S.points(X[:1],[230],(1.,.32,.12,.30*on),blend='add'); S.points(X[:1],[58],(1.5,.95,.50,.95*on),blend='add')      # the spark and its tail
         return
-    g=1+.8*(1-tl.ramp(t,act.THERE,act.THERE+.5)); S.points([c],[330],(1.,.30,.12,.17*fl*g),blend='add'); S.points([c],[140],(1.,.42,.17,.28*fl*g),blend='add'); S.points([c],[46],(1.1,.76,.42,.50*fl),blend='add')
+    s=(M['torso']@np.array([*SEAM,1.]))[:2]; k=tl.ramp(t,act.IN0,act.IN1); g=(1+.8*(1-tl.ramp(t,act.THERE,act.THERE+.5)))*(1-k); c=c*(1-k)+s*k
+    if g>0: S.points([c],[330],(1.,.30,.12,.17*fl*g),blend='add'); S.points([c],[140],(1.,.42,.17,.28*fl*g),blend='add'); S.points([c],[46],(1.1,.76,.42,.50*fl*(1-k)),blend='add')
+def heart(t):
+    """the light under his jacket: up, a moment, and down to a last ember"""
+    return tl.ramp(t,act.IN0+.05,act.IN1+.05)*(1-.80*tl.ramp(t,act.IN1+.45,act.IN1+1.35))
+def seamlight(S,t,M):
+    a=heart(t)
+    if a<=0: return
+    q=lambda y:(M['torso']@np.array([SEAM[0]+4.7*math.sin(y*.018),SEAM[1]+y,1.]))[:2]; s=q(0.)
+    S.points([s],[300],(1.,.30,.10,.26*a),blend='add'); S.points([s],[150],(1.,.44,.16,.40*a),blend='add')
+    y=np.linspace(-92,92,60); w=np.cos(y/92*np.pi/2)**.7*(.22+.78*np.abs(np.sin(y*np.pi/27.))**.6); S.points(np.stack([q(v) for v in y]),3.+8.*w,np.stack([w*0+1.35,w*0+.74,w*0+.34,.26*w*a],1),blend='add')      # the seam itself: a thin line of light between its stitches
 BLACK=(8/255,7/255,12/255)
 # ================================================================== VERSION 3: the new first half
 VD=D3+'v5/'; _nv=[None]
@@ -438,7 +478,7 @@ def shade(S,t,pal):
 CONE="""uniform vec2 e; uniform float w,k; uniform vec3 cm; vec4 image(vec2 p){ vec2 q=p*vec2(540.,-540.)/cm.z+cm.xy,d=q-e; float a=-d.x; float h=w*.93+max(a,0.)*.40; float y=abs(d.y-max(a,0.)*.16); float i=smoothstep(h,h*.70,y)*smoothstep(w*.5,w*1.6,a)*exp(-max(a,0.)/620.); i*=.86+.14*fbm(vec2(d.y/(h+1.)*5.,1.)); return vec4(vec3(1.,.98,.92)*i*k,1.); }"""
 def lens3(t): k=tl.ramp(t,*IN)*(1-tl.ramp(t,*BACK)); z=ZM[0]**k; w=(1-1/z)/(1-1/ZM[0]); return z,ZM[1]*w,ZM[2]*w
 def second(S,t):
-    o=old(t); NOW[0]=max(o,S0); T=W(NOW[0]); z,cx,cy=lens3(t); S.shader(ROOM,dict(k=1.,c=(0.,.05),n=0.)); e=pupil(T).mean(0); w=np.ptp(pupil(T)[:,0])/2; ls=lit3(t)*(1-.72*tl.ramp(t,*PALE))*(1-tl.ramp(t,14.45,14.85))
+    o=t; NOW[0]=max(o,S0); T=W(NOW[0]); z,cx,cy=lens3(t); S.shader(ROOM,dict(k=1.,c=(0.,.05),n=0.)); e=pupil(T).mean(0); w=np.ptp(pupil(T)[:,0])/2; ls=lit3(t)*(1-.72*tl.ramp(t,*PALE))*(1-tl.ramp(t,14.45,14.85))
     with S.group(keep=True) as bg:
         plaster(S,T,.86); eye_light(S,NOW[0])
         if t<HIT+.5: S.sprite(fig(S,'p1',f'{D3}v5p/00001.png'),*(e+[-.04*w,.04*w]),h=1.55*w,opacity=.80*(1-lit3(t)))      # his reflection, as we have just seen it
@@ -462,12 +502,13 @@ def second(S,t):
     if EYES+.125<=t: S.fool.draw(*act.PLACE,face=A['face'],swap=A['swap'],hide=set(S.fool.parts)-{'eyes'},tint=(1.22,1.21,1.17),t=0.,pose=A['pose'],seed=5,jitter=.6)      # its eyes are the whitest thing on the sheet
     if t<D1+.05: wood(S,t)
     grains(S,t); goldgrains(S,t)
-END=27.875      # from here plain near-black
+END=28.375      # from here plain near-black
 def draw(S,t):
-    o=old(t); NOW[0]=o if t>=HOME else S0; S.camera(0,0,0,1)
+    o=old(t); NOW[0]=o if t>=HOME-SOON else S0; S.camera(0,0,0,1)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
     if t>=END: S.shader('vec4 image(vec2 p){ return vec4(0.,0.,0.,1.); }'); S.post.update(fade=1.); return      # the eye is closed: plain near-black, where scene 17 begins
     if early(t)<CUT: first(S,early(t))
-    elif t<HOME: second(S,early(t))
+    elif t<HOME-SOON: second(S,early(t))
+    elif NEAR[0]-1e-6<=t<NEAR[1]-1e-6: near(S,o,t)
     else: S.shader(ROOM,dict(k=1.,c=(0.,.05),n=0.)); close(S,o,t)
     if t>new(tl.LID1)-.06: S.post.update(fade=tl.ramp(t,new(tl.LID1)-.06,END,0,1,s3))      # the lids close in full light; only then it gets dark

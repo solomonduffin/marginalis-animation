@@ -43,7 +43,7 @@ def TABLE(S,t):
      ('R17',7.6,9.6,108.4,-4.6,0,lambda S,x,y,h,t,L:G.painter(S,x,y,h,t,'chin' if t>8.6 else 'paint',canvas='sitter',sitter=1.05,flip=True,**L),1.6),
      ('R18',8.4,11.6,128.5+.6*(t-9),8.6-.5*(t-9),1.4+.25*math.sin(t*2),g(G.nest,'ark'),4.2),
      ('R22',9.7,11.,F.CS(t)+7*(t-10.)*1.25-2.4,2.9,.05,g(G.goose,'run'),1.05),
-     ('R23',8.4,13.6,F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),0,g(G.cloth,'walk'),1.7),
+     ('R23',8.4,14.1,F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),0,g(G.cloth,'walk'),1.7),
     ]
 def near(S,W,t):
     """R19, R20, R21: what hangs on the hollow giant"""

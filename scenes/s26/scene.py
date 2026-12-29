@@ -2,7 +2,7 @@
   1a 0      the last picture of s09 seen as what it is, a painting on a page on a dark table; a slit runs round along his circle, the skin splits from it; .625 HIT, the painting goes to pieces, he and the torn top of his tower are thrown up at us
   1b 1.75   before the hole: he falls, lands on the tower, slides with it, the Compass slips from him and sticks, he has it for a moment; hell's mouth eats one of its own; the devil with the hook pulls at the tower; the giant hand comes for him and takes the devil instead
   1c 5.625  near: STOP. The river breaks on his palm, goes over and under him and closes behind him; one wipes his feet on his sleeve and stands on his crown; the great horned head
-  1d 8.0    the whole page: the Reader, the golden angel, the many-headed one; he holds his palm out to each; the winged eye
+  1d 8.0    the whole page: the Reader, the golden angel, who looks back at him; he holds his palm out to her; the winged eye
   1e 11.625 silence, straight down: the good valley, a man ploughing, one white feather, the edge of a shadow
 One set of units for 1a, 1b, 1d: those of kit/page.py (page 3300 x 2320, its middle and the hole's middle at (0,80))."""
 import sys,os,json,math,contextlib
@@ -23,12 +23,12 @@ WHO='''in_archer hs_yellow_sitter sk_walker kk_frog_lamp div_spotted feather_bir
 # these come only by name (big ones at the lens, runners, jobs on the page), so that no arm carries a twin of them
 # the thinner arms, the sixth arm and the foreground of 1c have a crew of their own
 EXTRA='''cloth_ghost ball_tumbler horn_hunter frog_cross red_blob hood_drinker tortoise_walker jug_horse kk_cloth_maple face_handstand magpie_fall
- back_walker kasa_oneleg_open jug_man helm_beak official_funnel spoon_bundle crab_riders fish_riders knife_belly round_bird kk_red_blob globe_woman
+ armour_fish kasa_oneleg_open jug_man helm_beak official_funnel spoon_bundle crab_riders fish_riders knife_belly round_bird kk_red_blob globe_woman
  rope_beast white_pilgrim cloth_dragger witch_goat harp_skull tub_head imp_fork donkey_page red_climber flask_crane gryllos_cup barrel_devils
   mirror_kisser hat_bird spoon_bird armour_hounds jug_bird owl_small rat_nurse  shield_knight pot_man'''.split()
 JOBS='mason_red cn_sack_porter duck_pusher div_akvan_bearer mace_howler hat_pusher knife_knight bone_strider cn_rock_lifter bowl_beggar beak_official deer_man fish_ladder pegleg_dancer mason_blue dish_face giantess_barrel adze_black'.split()
 def setup(S):
-    tune.on(); S.C=[cast(S,names=WHO[i::5]) for i in range(5)]; S.wild=cast(S,names=WHO); S.small=cast(S,names=WHO,size='far'); S.jobs=cast(S,names=JOBS); S.crewx=[cast(S,names=EXTRA[i::3]) for i in range(3)]; S.front_=cast(S,names='sq_antler_big owl_small frog_cross back_walker face_handstand ball_tumbler horn_hunter globe_woman gryllos_cup harp_skull'.split()); S.pairx=[cast(S,names=WHO[a::5]+WHO[b::5]) for a,b in((0,3),(2,4))]
+    tune.on(); S.C=[cast(S,names=WHO[i::5]) for i in range(5)]; S.wild=cast(S,names=WHO); S.small=cast(S,names=WHO,size='far'); S.jobs=cast(S,names=JOBS); S.crewx=[cast(S,names=EXTRA[i::3]) for i in range(3)]; S.front_=cast(S,names='sq_antler_big owl_small frog_cross bell_funnel face_handstand ball_tumbler horn_hunter globe_woman gryllos_cup harp_skull'.split()); S.pairx=[cast(S,names=WHO[a::5]+WHO[b::5]) for a,b in((0,3),(2,4))]
     S.page_=S.tex(P_+'page.jpg'); S.table=S.tex('research/raw/book/table_wood_worn.jpg'); S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq')
     Q.setup(S); gags.setup(S,'knitter official queue umbrella cloth child broom fish')
 # ------------------------------------------------ the set
@@ -110,7 +110,7 @@ def near(S,t):
     stream(S,t,S.front_,((-1300,640,60,300),(-300,650,80,330),(500,670,80,350),(1400,650,80,370)),light=L(hz=(1,2,0),nr=(40,340,.62)),rate=2.2,speed=2.0,seed=8,shadow=.6)
     Q.horns(S,t,7.25); post(S)
 # ------------------------------------------------ 1d
-TO_=dict(pose='STOP',hL=(-150,-300),aL=-22,lean=12,fw=.24,sk=16)          # palm out to one after the other: the angel (right), the many-headed one (left). None of them minds
+TO_=dict(pose='STOP',hL=(-150,-300),aL=-22,lean=12,fw=.24,sk=16)          # palm out to one after the other: the angel (right)
 ARMS_D=[Q.arm(TX,TY,a,r=(190.,2350.),h=(38,h1),w=(74,w1),turn=64) for a,h1,w1 in((160,660,500),(212,770,560),(262,660,480),(318,770,560),(10,660,500),(42,540,380))]
 THIN_D=[(Q.arm(TX,TY,a,r=(230.,2350.),h=(46,h1),w=(80,w1),turn=64),c) for a,h1,w1,c in((237,520,300,0),(344,520,300,1))]
 def whole(S,t):
@@ -121,13 +121,16 @@ def whole(S,t):
     for i,(A,c) in enumerate(THIN_D): stream(S,t,S.crewx[c],A,rate=3.6,speed=2.3,air=True,light=L,seed=i+41,part=way,shadow=.6,edge=.2)
     for i in range(5): stream(S,t,S.C[i],ARMS_D[i],rate=6.6,speed=2.3,air=True,light=L,seed=i+3,part=way,shadow=.6,edge=.2)
     islands(S,t,Q.TAB,S.jobs,light=LE); Q.overedge(S,t,LE); Q.ripper(S,t,LE)
-    Q.great(S,t,L); stream(S,t,S.crewx[2],ARMS_D[5],rate=5,speed=2.3,air=True,light=L,seed=26,part=[(40,300,400)],shadow=.6,edge=.2)
+    over=lambda:stream(S,t,S.crewx[2],ARMS_D[5],rate=5,speed=2.3,air=True,light=L,seed=26,part=[(40,300,400)],shadow=.6,edge=.2); an=bool(Q.angel_at(t))      # one arm of the wheel runs in front of the great ones, but nobody runs across the angel
+    if an: over()
+    Q.great(S,t,L)
+    if not an: over()
     for n,tw,an,sz in((Q.RIDE,8.625,30,1300),(Q.BITE,9.5,214,1200),(Q.CARRY,10.625,14,1500)): Q.big(S,t,n,tw,an,L,size=sz,grow=1.3)
-    fx,fy=40.,600.; ro=pick(p,[(0,0.),(8.625,3.),(8.75,1.5),(9.5,-4.),(9.625,-2.),(10.625,3.),(10.75,1.)])
+    fx,fy=40.,600.; ro=pick(p,[(0,0.),(8.625,3.),(8.75,1.5),(9.5,0.),(10.625,3.),(10.75,1.)])
     with CF.lit_by(S,T):
         with Q.turned(S,fx,fy+320,ro):
             Q.tower(S,fx,fy-14,800,'back',.86); Q.stuck(S,fx+236,fy+22,300,0.,lean=-76)
-            CF.fool(S,fx-24,fy,680,t,[(0,'STOP2'),(8.75,TO_,2),(9.5,TO_,2),(10.625,'HEAD',2)],'shock',flip=8.75<=p<9.5,look='up' if p>=10.875 else None,wind=1.1); Q.tower(S,fx,fy-14,800,'front',.86)
+            CF.fool(S,fx-24,fy,680,t,[(0,'STOP2'),(8.75,TO_,2),(10.625,'HEAD',2)],'shock',flip=8.75<=p<10.625,look='up' if p>=10.25 else None,wind=1.1); Q.tower(S,fx,fy-14,800,'front',.86)
     Q.eye_at_lens(S,t); Q.gagswhole(S,t,LE)
     post(S)
 def valley_(S,t): Q.below(S,t-T4)

@@ -1,5 +1,6 @@
 """pictures made once for round 2 (no graphics card):  python scenes/s15/bake15.py
   assets/plates/s15/glow_a.png, glow_b.png   the light of the hole as it shines through the skin: a soft (the skin stands before it), b sharp (it lies on it). x: 3.2 units round the middle of the hole, y: the turned strip, below its edge, above the bend (geo3.BGL)
+  assets/plates/s15/back.png                 the side of the page he turns over: ruled lines and the field showing through (geo3.BCK)
   assets/cut/s15/r_*.png                     trees, house, sheep, castle without their pale cut rim (used by world3.py)
   assets/cut/s15/grip_L.png, grip_R.png      four fingers over an edge, from the painted fist
   assets/cut/s15/mar_drawn.png, head_soft.png    the Marotte as a drawing; his head with a softer nose for the close view. Only some: bake15.py drawn nose"""
@@ -13,13 +14,23 @@ def glow():
     P=np.concatenate([np.stack([x,mid-w+j(0)],1),np.stack([x,mid+w+j(1)],1)[::-1]]); m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.round((P-[-1.6,0])*[W/3.2,H/1.2]*16).astype(np.int32)],255,shift=4); m=m.astype(np.float32)/255
     e=cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5)/(W/3.2)
     a=np.arctan2(Y-.62,(X+.35)*.8); r=np.hypot(Y-.62,(X+.35)*.8); u=((a/(2*np.pi)+.5)*1400).astype(np.float32); v=(r*330).astype(np.float32); st=cv2.remap(cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,(700,1400)).astype(np.float32),(0,0),sigmaX=5,sigmaY=60),u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP); st/=st.std()      # the engraved tongues, seen dimly
-    q=np.clip((X+1.2)/2.4+.05*st,0,1)[...,None]; K=np.array([[.16,.62,1.],[.46,.42,1.],[.80,.26,1.],[.62,.12,.85]]); c=np.stack([np.interp(q[...,0],[0,.3,.62,1.],K[:,i]) for i in range(3)],-1)
-    core=np.exp(-((r)/.55)**2)[...,None]; c=c*(1-.30*core)+np.array([1.,.88,1.])*.30*core
+    q=np.clip((X+1.2)/2.4+.05*st,0,1)[...,None]; K=np.array([[.10,.46,1.],[.17,.33,1.],[.27,.24,1.],[.24,.16,.85]]); c=np.stack([np.interp(q[...,0],[0,.3,.62,1.],K[:,i]) for i in range(3)],-1)
+    core=np.exp(-((r)/.55)**2)[...,None]; c=c*(1-.30*core)+np.array([.80,.88,1.])*.30*core
     vein=1+.10*noise((H,W),3,8)+.12*noise((H,W),14,9); d=(.62+.20*np.clip(st,-1.5,1.5)+.55*core[...,0])*vein
     edge=np.exp(-(e/.022)**2)*(m>.5)      # the torn lip lies thicker on the skin: a darker line inside the sharp edge
     halo=cv2.GaussianBlur(m,(0,0),34)*.24+cv2.GaussianBlur(m,(0,0),90)*.14
-    B=(d*m*(1-.55*edge))[...,None]*c+halo[...,None]*np.array([.72,.42,.95]); s=cv2.GaussianBlur(m*d,(0,0),26); A=(s*.75+cv2.GaussianBlur(m,(0,0),70)*.25)[...,None]*c
+    B=(d*m*(1-.55*edge))[...,None]*c+halo[...,None]*np.array([.34,.36,.95]); s=cv2.GaussianBlur(m*d,(0,0),26); A=(s*.75+cv2.GaussianBlur(m,(0,0),70)*.25)[...,None]*c
     for n,a in(('a',A),('b',B)): cv2.imwrite(f'assets/plates/s15/glow_{n}.png',(np.clip(a[::-1],0,1)**(1/2.2)*255)[...,::-1].astype(np.uint8))      # v runs from the edge (0) to the bend (1): the row at the top of the picture is the bend
+def back():
+    """back.png: the side of the page he turns over, x -5..5 round the middle of the hole, 2.8 from the edge: cool vellum, ruled by a scribe, two margin lines, and the drawn field (furrows, bank, water, meadow) showing through"""
+    import geo3
+    k=320; X=np.linspace(-geo3.BCK[0],geo3.BCK[0],int(2*geo3.BCK[0]*k)); Z=np.linspace(0,geo3.BCK[1],int(geo3.BCK[1]*k)); J,I=np.meshgrid(np.interp(X+geo3.HOLEB[0],geo3.BX,np.arange(len(geo3.BX))),np.interp(Z,geo3.BP[:,0,1]-geo3.YE,np.arange(len(geo3.BP)))); J,I=J.astype(np.float32),I.astype(np.float32); u,v=[cv2.remap(geo3.BUV[...,c].astype(np.float32),J,I,1) for c in(0,1)]
+    a=cv2.imread('assets/plates/s15/land2.jpg'); a=cv2.remap(a,u*a.shape[1],(1-v)*a.shape[0],cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.GaussianBlur(a,(0,0),14); g=(a-m).mean(-1,keepdims=True)
+    c=np.array([188,200,204],np.float32)*(1+.02*noise(a.shape[:2],10,3))[...,None]; c=c*.50+(m*.9+16)*.50+g*1.25      # the lines of the furrows come through more clearly than their colour
+    x,z=np.meshgrid(X,Z); L=np.zeros(x.shape,np.float32); hw=.0065
+    for q in np.arange(.10,2.8,.17): L=np.maximum(L,np.clip((hw+.004-np.abs(z-q))/.004,0,1))
+    for q in (-1.32,-1.22,2.05,2.15): L=np.maximum(L,np.clip((hw+.004-np.abs(x-q))/.004,0,1))
+    L=(L*.62*(1+.10*noise(L.shape,9,5)).clip(.6,1.2))[...,None]; c=c*(1-L)+np.array([52,48,92],np.float32)*L; A=np.clip((2.7-z)/.5,0,1)*np.clip((4.95-np.abs(x))/.9,0,1); cv2.imwrite('assets/plates/s15/back.png',np.dstack([c,A*255]).clip(0,255).astype(np.uint8)[::-1])
 def rims():
     for p in glob.glob('assets/cut/s15/p_*.png'):
         a=cv2.imread(p,cv2.IMREAD_UNCHANGED).astype(np.float32); k=max(a.shape[1]/520.,.6)*(1.9 if 'castle' not in p else 1.); al=a[...,3]; d=cv2.distanceTransform((np.pad(np.pad(al,((0,1),(0,0)),mode='edge'),((1,0),(1,1)))>128).astype(np.uint8),cv2.DIST_L2,5)[1:-1,1:-1]; rim=np.clip((3.6*k-d)/(1.4*k),0,1)*(al>0); L=a[...,:3].mean(-1)
@@ -50,4 +61,4 @@ def nose():
     m=np.clip((1.02-np.hypot((X-cx)/150,(Y-690)/140))/.28,0,1)*(X>112); m=cv2.GaussianBlur(m,(0,0),8)[...,None]; c=b[...,:3]; L=c.mean(-1); S=cv2.GaussianBlur(c,(0,0),26); skin=np.array([112,158,226],np.float32); ln=np.clip((S.mean(-1)-L-14)/34,0,1)[...,None]
     base=c*.42+skin*.58; line=base*(1-.42*ln)+np.array([70,96,140],np.float32)*.42*ln; b[...,:3]=c*(1-m)+line*m; cv2.imwrite('assets/cut/s15/head_soft.png',b.clip(0,255).astype(np.uint8))
 if __name__=='__main__':
-    for f in (sys.argv[1:] or ['glow','rims','grips','drawn','nose']): globals()[f]()
+    for f in (sys.argv[1:] or ['glow','back','rims','grips','drawn','nose']): globals()[f]()

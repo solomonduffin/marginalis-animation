@@ -1,4 +1,4 @@
-"""s34 Five red suns. A ruled page on which a flat village lives; red suns come up in it; the page is seen from the side; the suns were the fingers of a hand.
+"""s34 Five red suns. A ruled page on which a flat village lives; golden suns come up in it; the page is seen from the side; the suns were the fingers of a hand.
 clock.py: every time and place, camera. handmesh.py: the hand and its true sections. Blender (bl_hand.py) gives light and shadow, bake_hand.py paints and engraves the hand. The village is drawn here, live, and laid on the sheet as a mesh."""
 import sys,os,math; sys.path[:0]=[p for p in(os.path.dirname(os.path.abspath(__file__)),'scenes/t_villagers') if p not in sys.path]
 from kit import *
@@ -69,7 +69,7 @@ def dog(S,t):
     x,y,run,fl,_=at(DOG,p); n=int(round(p*8))
     if run: q='g%d'%(n%6)
     elif p<.8: q='crouch'
-    else: fl=False; q='skid' if p<2.25 else ('crouch','alert','leap','alert')[n%4] if p<3.9 and p%1.<.55 else ('alert' if p<4.6 else 'crouch' if p<10.875 else 'lieA' if p<11.125 else 'lieB')
+    else: fl=False; q='skid' if p<2.25 else ('crouch','alert','leap','alert')[n%4] if p<3.9 and p%1.<.55 else ('alert' if p<4.6 else 'crouch' if p<9.875 else 'lieA' if p<10.125 else 'lieB')
     foot(S,XF(x),YF(y)-2,.52*U,b); S.sprite(S.dog[q],XF(x),YF(y)+11,h=.50*U,anchor=(.5,.99),flip=fl,**{**SH,**b})
 FL=-.047                                   # height of his floor on the page
 SIT=dict(legL=(-62,),legR=(-66,),shinL=(66,),shinR=(74,))
@@ -78,15 +78,15 @@ def yellow(S,t):
     p=step(t); P=S.v_yellow; b=born(p,-1.8,.12)
     if b is None: return
     H=.64*U; fl=YF(FL); x=-2.02; jug='hand'; tip=0.; swap={}; face='calm'; how='sit'; rz=(0,0)
-    if p<5.5: d=(p%1.75) if p<4.4 else 1.2 if p<4.625 else 0.; tip=1. if d<1. else 0.; pose=dict(armL=-58 if tip else -26,foreL=-66 if tip else -38,head=-14 if tip else 3,torso=-4 if tip else 0)
-    elif p<5.875: pose=dict(armL=-26,foreL=-38,head=4,torso=5); face='calm' if p<5.625 else 'shock'                       # the jug sinks; he looks
-    elif p<6.0: how='up'; pose=dict(armL=-40,foreL=-50,head=-6,torso=-8); face='shock'
-    elif p<6.125: how='stand'; x=-2.12; rz=(-7,-34); pose=dict(armL=-52,foreL=-62,armR=-70,head=-14,torso=-10,legL=-26,legR=18,shinR=34); face='shock'
-    elif p<6.25: how='stand'; x=-2.18; rz=(-4,-8); pose=dict(armL=-50,foreL=-66,armR=-60,head=-10,torso=-8,legL=-14); face='shock'
-    elif p<11.5: how='stand'; x=-2.19; k=int(p*8)%2; q=K.pinch(t); pose=dict(armL=-20+3*k,foreL=-74-3*k,armR=-34-3*k,head=-4+2*k-6*q,torso=-6+k); rz=(-2,-14*(q>.3)*k); face='shock' if p<7.6 or 8.75<p<9.6 else 'scared'
-    elif p<11.625: how='stand'; x=-2.10; pose=dict(armL=-45,foreL=-45,armR=-20,head=8,torso=6); face='scared'; jug='stool'; swap=dict(foreL='open')
+    if p<4.75: d=(p%1.75) if p<3.5 else 0.; tip=1. if d<1. else 0.; pose=dict(armL=-58 if tip else -26,foreL=-66 if tip else -38,head=-14 if tip else 3,torso=-4 if tip else 0)
+    elif p<5.125: pose=dict(armL=-26,foreL=-38,head=4,torso=5); face='calm' if p<4.875 else 'shock'                       # the jug sinks; he looks
+    elif p<5.25: how='up'; pose=dict(armL=-40,foreL=-50,head=-6,torso=-8); face='shock'
+    elif p<5.375: how='stand'; x=-2.12; rz=(-7,-34); pose=dict(armL=-52,foreL=-62,armR=-70,head=-14,torso=-10,legL=-26,legR=18,shinR=34); face='shock'
+    elif p<5.5: how='stand'; x=-2.18; rz=(-4,-8); pose=dict(armL=-50,foreL=-66,armR=-60,head=-10,torso=-8,legL=-14); face='shock'
+    elif p<10.5: how='stand'; x=-2.19; k=int(p*8)%2; q=K.pinch(t); pose=dict(armL=-20+3*k,foreL=-74-3*k,armR=-34-3*k,head=-4+2*k-6*q,torso=-6+k); rz=(-2,-14*(q>.3)*k); face='shock' if p<6.75 or 7.75<p<8.6 else 'scared'
+    elif p<10.625: how='stand'; x=-2.10; pose=dict(armL=-45,foreL=-45,armR=-20,head=8,torso=6); face='scared'; jug='stool'; swap=dict(foreL='open')
     else:                                                                   # he kneels down and feels the boards where it stood
-        x=-1.80; how='kneel'; jug='stool'; n=int(round((p-11.625)*8)); face='scared' if n<7 else 'shock'; swap=dict(foreL='open'); d=n in(2,3,5,6,7,8); PT=PAT if n<7 else PAT[:4]+(-26,); pose=BOW(*PT) if d else BOW(PT[0]-3,PT[1]-5,PT[2]-16,PT[3]-12,PT[4])
+        x=-1.80; how='kneel'; jug='stool'; n=int(round((p-10.625)*8)); face='scared' if n<7 else 'shock'; swap=dict(foreL='open'); d=n in(2,3,5,6,7,8); PT=PAT if n<7 else PAT[:4]+(-26,); pose=BOW(*PT) if d else BOW(PT[0]-3,PT[1]-5,PT[2]-16,PT[3]-12,PT[4])
     r=pose.pop('root',None)
     if how=='sit': q=dict(legL=-60,legR=-66,shinL=64,shinR=70,root=(0,0,.112*H))
     elif how=='up': q=dict(legL=-34,legR=-38,shinL=44,shinR=50,root=(3,0,.07*H))
@@ -106,7 +106,7 @@ def BOW(hip,to,arm,fore,head):
 def cock(S,t):
     p=step(t); b=born(p,-1.5,.2)
     if b is None: return
-    f=5.9<p<7.0 or 2.7<p<3.3 or 1.1<p<1.5 or 8.9<p<9.7; k=int(p*8)%2; S.cock.draw(XF(-1.95),YF(1.105),.30*U,t=t,pose=dict(wing=(-50 if k else 15),root=(0,0,-14 if k else 0)) if f else dict(head=4*math.sin(p*3)),face='shock' if f or p>5.4 else 'calm',seed=8,**{**SH,**b})
+    f=5.15<p<6.2 or 2.7<p<3.3 or 1.1<p<1.5 or 7.9<p<8.7; k=int(p*8)%2; S.cock.draw(XF(-1.95),YF(1.105),.30*U,t=t,pose=dict(wing=(-50 if k else 15),root=(0,0,-14 if k else 0)) if f else dict(head=4*math.sin(p*3)),face='shock' if f or p>4.65 else 'calm',seed=8,**{**SH,**b})
 def village(S,t):
     """everything on the page, in units of the page x 360: a meadow with a high horizon; house at the left, town on its hill at the right, the middle empty for what comes; the people end as one group in front at the right"""
     p=step(t); PEN[0]=step(t+1/24+1e-4)+.09; S.sprite(S.page,0,0,w=1920)
@@ -125,13 +125,13 @@ def village(S,t):
     T('sheep3.png',2.36,.02,.21,e=.06,fw=.16); T('sheep1.png',2.08,.10,.15,dy=g,fw=.21)
     T('tree_round.png',-2.36,-.98,.44,flip=True,fw=.4); T('plough.png',-1.98,-1.18,.36,fw=.75)
     # the man in green: sun before him, sun behind him; he runs right round the first, the third stops him, he bolts to the others
-    man(S,t,'green',[(0,1.30,-.42,True),(.75,1.30,-.42,True),(1.75,.40,-.33,True),(2.625,.40,-.33,True),(2.75,.40,-.33,False),(2.875,.40,-.33,False),(3.125,.02,-.52),(3.375,-.32,-.12),(3.625,.05,.27),(3.875,.36,-.05),(4.5,.74,-1.17,False),(14,.74,-1.17,True)],[(2.0,'shock'),(4.5,'scared')],acts=[(1.75,'idle'),(2.0,'look'),(4.5,'tremble'),(8.6,'look'),(11.25,'idle')],seed=7,hop=(2.125,2.625))
+    man(S,t,'green',[(0,1.30,-.42,True),(.75,1.30,-.42,True),(1.75,.40,-.33,True),(2.625,.40,-.33,True),(2.75,.40,-.33,False),(2.875,.40,-.33,False),(3.125,.02,-.52),(3.375,-.32,-.12),(3.625,.05,.27),(3.875,.36,-.05),(4.5,.74,-1.17,False),(14,.74,-1.17,True)],[(2.0,'shock'),(4.5,'scared')],acts=[(1.75,'idle'),(2.0,'look'),(4.5,'tremble'),(7.6,'look'),(10.25,'idle')],seed=7,hop=(2.125,2.625))
     man(S,t,'pilgrim',[(0,1.50,-.72,False),(14,1.50,-.72,True)] if p<2.2 else [(0,1.50,-.72,True),(14,1.50,-.72,True)],[(2.25,'shock'),(3.625,'scared')],acts=[(0,'idle'),(2.25,'look'),(3.625,'tremble')],seed=5,hop=(3.625,))
     dog(S,t)
-    man(S,t,'bluelady',[(0,2.12,-.98,True),(14,2.12,-.98,True)],[(2.25,'shock'),(3.75,'scared')],acts=[(0,'idle'),(2.25,'point'),(3.75,'tremble'),(8.6,'point')],seed=11,k=1.02)
+    man(S,t,'bluelady',[(0,2.12,-.98,True),(14,2.12,-.98,True)],[(2.25,'shock'),(3.75,'scared')],acts=[(0,'idle'),(2.25,'point'),(3.75,'tremble'),(7.6,'point')],seed=11,k=1.02)
     man(S,t,'redhood',[(0,1.80,-1.12,False),(14,1.80,-1.12,False)] if p<2.2 else [(0,1.80,-1.12,True),(14,1.80,-1.12,True)],[(2.25,'shock'),(3.75,'scared')],acts=[(0,'idle'),(2.25,'look'),(3.75,'tremble')],seed=13,k=1.06,hop=(3.75,))
     pig(S,t)
-    man(S,t,'redlady',[(0,-1.30,-.86,False),(.75,-1.30,-.86,False),(1.5,-.86,-.80,False),(3.125,-.86,-.80,False),(3.375,-.66,-1.10),(3.75,.25,-1.18),(4.125,1.26,-1.10,False),(14,1.26,-1.10,True)],[(2.25,'shock'),(3.0,'scared')],acts=[(1.5,'idle'),(2.25,'point'),(4.125,'tremble'),(8.6,'point')],seed=9,hop=(3.0,))
+    man(S,t,'redlady',[(0,-1.30,-.86,False),(.75,-1.30,-.86,False),(1.5,-.86,-.80,False),(3.125,-.86,-.80,False),(3.375,-.66,-1.10),(3.75,.25,-1.18),(4.125,1.26,-1.10,False),(14,1.26,-1.10,True)],[(2.25,'shock'),(3.0,'scared')],acts=[(1.5,'idle'),(2.25,'point'),(4.125,'tremble'),(7.6,'point')],seed=9,hop=(3.0,))
 # ---------------------------------------------------------------- one picture
 def window(t):
     """the part of the page that is seen, as a picture 16:9: middle x,y and zoom"""
@@ -146,7 +146,7 @@ def window(t):
     return float((x0+x1)/2),float((y0+y1)/2),5.3334/w
 def sheet(S,t,g,cx,cy,z):
     C=S.H.rings(t); hw,hh=2.6667/z,1.5/z; x=np.linspace(max(-2.6667,cx-hw),min(2.6667,cx+hw),300); y=np.linspace(min(1.5,cy+hh),max(-1.5,cy-hh),180); X,Y=np.meshgrid(x,y); P,_=K.project(np.stack(K.place(X,Y,t,C),-1),t); uv=np.stack([(X-cx)/(2*hw)+.5,(Y-cy)/(2*hh)+.5],-1)
-    if cy-hh<=-1.49 and t>6.9 and t<10.6:       # the cut edge of the vellum
+    if cy-hh<=-1.49 and t>K.T0+.2 and t<9.6:       # the cut edge of the vellum
         x=np.linspace(-2.6667,2.6667,300); E=np.stack(K.place(x,0*x-1.494,t,C),-1); Q,_=K.project(np.stack([E,E-[0,0,.022]]),t); S.mesh('assets/plates/s33/page.png',Q,uv=np.stack(np.meshgrid(np.linspace(0,1,300),[.93,.95]),-1),shade=np.array([[.98]*300,[.62]*300]))
     S.mesh(g['tex'],P,uv=uv)
 def sky(S,t): DI.sky(S,t)
@@ -162,7 +162,7 @@ def draw(S,t):
     else:
         cx,cy,z=window(t); S.camera(cx*U,-cy*U,0,z)
         with S.group(keep=True) as g: village(S,t)
-        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(K.T0,7.6,t)*(1-K.sm(10.0,K.T1-.03,t))
+        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(K.T0,6.7,t)*(1-K.sm(9.0,K.T1-.03,t))
         f=layer(S,'shade',t)
         if f: show(S,f,blend='mul',opacity=w)
         f=layer(S,'hand',t)

@@ -8,7 +8,9 @@ uniform float TMX;
 #define H 60.
 #define SY 430.
 uniform vec4 NT[14]; uniform int NN; uniform vec3 BALL; uniform float BARZ,BR; uniform vec3 L; uniform sampler2D skt,ball,world,holes,page,bare; uniform float EX,EB,ED,ZF,BMIX,FD,CROP,PLATE,PL,ROT,TURN,WAV,PUA,FL,OPF,EBR,EBL,FRO,SLD,SPIN,PLK,SGL; uniform vec3 DOT[2]; uniform float DR; uniform vec2 GATE; // cos and sin of the turn of slab number 5: a gate that swings shut round its upright axis while we fly
-vec3 gate(vec3 s,int i){ if(i==5)s.xz=mat2(GATE.x,-GATE.y,GATE.y,GATE.x)*s.xz; return s; }
+uniform vec4 TR[14]; uniform float GZ; // the answer of the machine: each slab turns its face to us: cos, sin, how far it comes out of its rail, light in its windows. GZ: 0 = the lights look at the small world, 1 = at us
+vec3 gdir(vec3 s,int i){ if(i==5)s.xz=mat2(GATE.x,-GATE.y,GATE.y,GATE.x)*s.xz; s.xz=mat2(TR[i].x,-TR[i].y,TR[i].y,TR[i].x)*s.xz; return s; }
+vec3 gate(vec3 s,int i){ s.x+=TR[i].z; return gdir(s,i); }
 float ebl(vec3 p){float e=length(p.xy-vec2(-8.,-34.5));return (1-smoothstep(EBR*.35,EBR*1.25,e))*smoothstep(1.,3.,EBR);} // the light comes out of the red line: first its own beam, then the others
 float pleat(vec2 b,out float lat){lat=asin(clamp(b.y,-.999,.999));float ph=asin(clamp(b.x/max(cos(lat),.05),-1.,1.));return ph+.30*abs(fract(lat/.66+.5)-.5)*2.;} // number of the pleat, its pole is at the right
 vec2 trn(vec2 q){return mat2(cos(TURN),-sin(TURN),sin(TURN),cos(TURN))*q;}
@@ -23,27 +25,27 @@ float beam(vec3 q,out int m){ // q.y relative to the axis of the beam
  return d;}
 // a slab: quiet black plane in a gilt frame, a seam of small holes along the frame, and a picture made of round holes that go right through
 // 36 x 36 holes, the great slab (number 4) 48 x 48. The ring of light that leaves the small world (WAV = its radius) opens each hole as it passes; NT[].z shuts them
-float cell(vec2 zy,float id,out vec2 lc){ bool big=id==4.; float N=big?48.:36.,P=big?.975:1.30; vec2 g=zy/P+N*.5; vec2 c=floor(g); lc=(g-c-.5)*P; if(c.x<0.||c.y<0.||c.x>=N||c.y>=N)return 0.;
- float v=texelFetch(holes,ivec2((big?576:int(mod(id,16.))*36)+int(c.x),int(c.y)),0).r; float sh=1.,op=OPF;
+float cell(vec2 zy,float id,out vec2 lc){ bool big=id>2.5&&id<6.5; float N=big?48.:36.,P=big?.975:1.30; vec2 g=zy/P+N*.5; vec2 c=floor(g); lc=(g-c-.5)*P; if(c.x<0.||c.y<0.||c.x>=N||c.y>=N)return 0.;
+ float v=texelFetch(holes,ivec2((big?576+48*int(id-3.):int(mod(id,16.))*36)+int(c.x),int(c.y)),0).r; float sh=1.,op=OPF;
  if(id<16.){ vec4 nt=NT[int(min(id,13.))]; sh=1-smoothstep(0.,1.,nt.z*1.3-.3*h21(c)); float ds=length(vec2(nt.x,(nt.y*.5-1.5)*H)+(c-N*.5+.5)*P-BALL.zy); op=smoothstep(0.,8.+.06*WAV,WAV-ds-5.*h21(c+3.)); }
  return v>.02&&op>.02?max(.0,.46*P*v*sh*op*(1.+.5*op*(1.-op))):-1.; } // radius of the hole, -1: only a small point
 float slab(vec3 q,float seed,float id,float ride,out int m){ // half 12 x 30 x 30
  m=2; float d=box(q,vec3(12,30,30)); if(d>6.)return d; float a=abs(q.x),e=max(abs(q.y),abs(q.z));
  d=max(d,-max(10.4-a,e-27.4));
  float fr=max(box(q,vec3(12,30,30)),-(e-28.4)); fr=max(fr,-box(q,vec3(11.,29,40))); fr=max(fr,-box(q,vec3(11.,40,29)));
- if(e<27.){ vec2 lc; float k=cell(q.zy,id,lc); if(k>.05)d=max(d,k-length(lc)); 
+ if(e<27.){ vec2 lc; float k=cell(q.zy,id,lc); if(k>.05)d=max(d,id<14.&&TR[int(id)].w>0.?-max(length(lc)-k,10.1-a):k-length(lc)); 
   vec2 s=abs(q.y)>abs(q.z)?vec2(q.z,abs(q.y)-25.35):vec2(q.y,abs(q.z)-25.35); float shs=id<16.?1-smoothstep(.55,.95,NT[int(min(id,13.))].z):1.; if(abs(s.x)<24.8&&shs>.05)d=max(d,-max(max(abs(rep(s.x,1.2))-.30*shs,abs(s.y)-.42*shs),9.-a)); }
  float gz=abs(rep(q.x,1.15))-.2; d=max(d,-max(max(gz,28.4-e+.9*h11(round(q.x/1.15)+seed)),a-10.4)); // the narrow sides: leaves, like the edge of a closed book
  float sl=ride>.5?max(abs(q.y)-6.2,a-9.6):max(abs(abs(q.y)-30.)-6.2,a-9.6); d=max(d,-sl);
  fr=max(fr,-sl); if(fr<d+.02){d=min(d,fr);m=3;}
  return d;}
-float faceGold(vec2 zy,float id,float px,out float dim){ float e=max(abs(zy.x),abs(zy.y)); float w=max(px*.6,.02); float g=0.; dim=0.; vec2 lc; float k=cell(zy,id,lc); float r=length(lc),qs=id==4.?.75:1.;
+float faceGold(vec2 zy,float id,float px,out float dim){ float e=max(abs(zy.x),abs(zy.y)); float w=max(px*.6,.02); float g=0.; dim=0.; vec2 lc; float k=cell(zy,id,lc); float r=length(lc),qs=id>2.5&&id<6.5?.75:1.;
  if(k>.05)g=(1-smoothstep(.055*qs,.055*qs+w,abs(r-k-.045*qs)))*smoothstep(.05,.2,k); else if(k<-.5)dim=(1-smoothstep(.13*qs-w*.5,.13*qs+w*.5,r))*clamp(.13*qs/w,0.,1.);
  float cl=id<16.?1-smoothstep(.70,1.,NT[int(min(id,13.))].z):1.; dim*=cl; g=max(g,cl*(1-smoothstep(.10,.10+w,abs(e-26.6)))); g=max(g,cl*(1-smoothstep(.16,.16+w,abs(e-24.1)))); return g*clamp(.35/w,0.,1.); }
 Hit map(vec3 p){ Hit h; h.d=1e5;h.m=1; int m;
  float r=clamp(round(p.y/SY),-3.,3.); vec3 q=vec3(p.x,p.y-r*SY,p.z);
  float k=clamp(round(q.y/H+1.5),0.,3.); vec3 b=q; b.y-=(k-1.5)*H; b.z+=k*37.+r*211.; h.d=beam(b,m);h.m=m;
- if(abs(r)<.5){ for(int i=0;i<NN;i++){ vec3 s0=q-vec3(0,(NT[i].y*.5-1.5)*H,NT[i].x),s=gate(s0,i); float o=box(s,vec3(12,30,30)); if(o<h.d+.5){float d=slab(s,NT[i].w,float(i),1.-mod(NT[i].y,2.),m); if(i==5&&GATE.y!=0.)d=max(d,-max(abs(abs(s0.y)-30.)-6.2,abs(s0.x)-9.6)); if(d<h.d){h.d=d;h.m=m;}} } }
+ if(abs(r)<.5){ for(int i=0;i<NN;i++){ vec3 s0=q-vec3(0,(NT[i].y*.5-1.5)*H,NT[i].x),s=gate(s0,i); float o=box(s,vec3(12,30,30)); if(o<h.d+.5){float d=slab(s,NT[i].w,float(i),1.-mod(NT[i].y,2.),m); if((i==5&&GATE.y!=0.)||TR[i].y!=0.)d=max(d,-max(mod(NT[i].y,2.)>.5?abs(abs(s0.y)-30.)-6.2:abs(s0.y)-6.2,abs(s0.x)-9.6)); if(d<h.d){h.d=d;h.m=m;}} } }
  else { float P=170.; float c=floor(q.z/P); float id=h21(vec2(c,r)); vec3 s=q; s.z-=(c+.5)*P;
   if(id>.22){ s.y-=(floor(h11(id*77.)*7.)*.5-1.5)*H; float o=box(s,vec3(12,30,30)); if(o<h.d+.5){float d=slab(s,id*20.,16.+floor(id*97.),1.-mod(floor(h11(id*77.)*7.),2.),m); if(d<h.d){h.d=d;h.m=m;}} } h.d=min(h.d,P*.5+20.-abs(s.z)); }
  if(abs(p.y)<3.*SY) h.d=min(h.d,SY-125.-abs(q.y));
@@ -66,7 +68,7 @@ vec3 sky(vec3 rd,vec2 uv){ if(PGL>.5)return vec3(.93,.84,.66); vec2 a=ll(rd); fl
  c=mix(c,mix(vec3(.72,.90,1.),vec3(1.,.97,.80),FL*.6),min(1.,.75+.25*FL)*exp(-max(db/rb-1.,0.)*7./(1.+5.*FL))*EX);   // air round the small world
  if(PUA>0.&&bz>0.){ float d1=(db-WAV/(bz*TAN)),pw=px/TAN; c=mix(c,vec3(1.,.95,.72),PUA*(d1>0.?1-smoothstep(pw,2.5*pw,d1):.92*exp(d1/(3.*pw))+.30*exp(d1/.16))); } // the ring of light that leaves it
  return c;}
-vec4 shade(vec3 p,vec3 n,vec3 rd,float t,int m){ if(PGL>.5&&m!=5)return vec4(0); float px=PX(t); vec3 an=abs(n); if(GATE.y!=0.&&(m==2||m==3)&&abs(p.y)<30.1&&length(p.xz-vec2(0,NT[5].x))<33.)an=abs(gate(n,5));
+vec4 shade(vec3 p,vec3 n,vec3 rd,float t,int m){ if(PGL>.5&&m!=5)return vec4(0); float px=PX(t); vec3 an=abs(n); int own=-1; vec3 os=vec3(0); if((m==2||m==3)&&abs(p.y)<SY*.5){ float bb=1e9; for(int i=0;i<NN;i++){ vec3 s=gate(p-vec3(0,(NT[i].y*.5-1.5)*H,NT[i].x),i); float e=box(s,vec3(12,30,30)); if(e<bb){bb=e;own=i;os=s;} } an=abs(gdir(n,own)); }
  if(m==5){ vec3 nv=vec3(dot(n,Rr),dot(n,U),-dot(n,F)); vec2 b=nv.xy*.485; vec3 k0=texture(ball,b+.5).rgb; vec3 up=vec3(0,1,0); vec2 uu=normalize(vec2(dot(up,Rr),dot(up,U))); float an_=atan(uu.x,uu.y); mat2 M=mat2(cos(an_),sin(an_),-sin(an_),cos(an_)); vec2 w2=mat2(cos(SPIN),sin(SPIN),-sin(SPIN),cos(SPIN))*M*nv.xy; 
   vec3 q3=normalize(vec3(w2,max(nv.z,.0))); vec2 lo=vec2(atan(q3.x,q3.z),asin(clamp(q3.y,-1.,1.)));
   float lt_; float pn=pleat(trn(nv.xy),lt_); float pl=PL*(1-smoothstep(0.,1.5,pn-FRO)); float st=fract(pn/.17); lo+=pl*vec2(.16,.05)*(st-.5); float pr=mix(1.,mix(1.22,.55,smoothstep(.44,.56,st))*(.7+.3*smoothstep(0.,.10,min(st,1-st))),pl)*(1-.65*PL*exp(-max(pn-FRO,0.)*9.)); // pleats that lie down behind the edge
@@ -83,13 +85,16 @@ k1*=pr; float l=dot(nv,normalize(vec3(-.45,.55,.62))); float sh=smoothstep(-.12,
  else if(m==3){ dk=lit>.5?vec3(.70,.38,.10):vec3(.16,.07,.05); lt=lit>.5?vec3(1.,.87,.48):vec3(.66,.36,.13); }
  if(m==2||m==6) { dk=lit>.5?vec3(.020,.020,.042):vec3(.012,.009,.024); lt=lit>.5?vec3(.070,.080,.150):vec3(.032,.030,.070); }
  float gd=0.; vec3 gc=vec3(0); if(m==2&&an.x>.7&&PGL<.9){ float r=clamp(round(p.y/SY),-3.,3.); vec3 q=vec3(p.x,p.y-r*SY,p.z); vec2 zy=vec2(0); float id=0.; 
-  if(abs(r)<.5){ float bb=1e9; for(int i=0;i<NN;i++){ vec3 s=gate(q-vec3(0,(NT[i].y*.5-1.5)*H,NT[i].x),i); float e=max(abs(s.y),abs(s.z)); if(e<bb){bb=e;zy=s.zy;id=float(i);} } }
+  if(abs(r)<.5){ zy=os.zy;id=float(own); }
   else { float P=170.,c0=floor(q.z/P),i0=h21(vec2(c0,r)); zy=vec2(q.z-(c0+.5)*P,q.y-(floor(h11(i0*77.)*7.)*.5-1.5)*H); id=16.+floor(i0*97.); }
   float dim; gd=faceGold(zy,id,cap,dim); gc=(lit>.5?vec3(1.,.80,.40):vec3(.60,.34,.13)); vec3 gc2=gc*.62; gc=mix(gc2,gc,step(dim,gd)); gd=max(gd,dim*.8);
-  vec3 rf=sky(normalize(reflect(rd,vec3(sign(n.x),0,0))+vec3(0,.010,.010)*(vn(p.zy*.35)-.5)),vec2(99)); float fr=mix(.14,.62,pow(max(1-abs(dot(rd,n)),0.),2.4)); dk+=rf*fr*.8; lt+=rf*fr;
+  vec3 rf=sky(normalize(reflect(rd,own>=0&&TR[max(own,0)].y!=0.?n:vec3(sign(n.x),0,0))+vec3(0,.010,.010)*(vn(p.zy*.35)-.5)),vec2(99)); float fr=mix(.14,.62,pow(max(1-abs(dot(rd,n)),0.),2.4)); dk+=rf*fr*.8; lt+=rf*fr;
   if(id==4.&&SGL>0.){ float ds=length((zy-vec2(36.,-4.))*vec2(1.,.8)),to=SGL*exp(-max(ds-8.,0.)/19.); vec3 g=to*(.25+.75*ruled(ds,foot(ds,cap),clamp(to*1.1,0.,1.),6.))*vec3(.80,.27,.08); dk+=g; lt+=g; } } // the pale sun shines in the polished face of the great slab
  if(PUA>0.){ float dz=length(p-BALL)-WAV; dz/=dz>0.?2.+.03*WAV:9.+.22*WAV; float pu=PUA*exp(-dz*dz); gc=mix(gc,vec3(1.,.97,.80),pu); if(m!=2&&m!=6){ dk=mix(dk,vec3(.80,.26,.08),pu*.7); lt=mix(lt,vec3(1.,.95,.72),pu);} else { dk+=pu*vec3(.05,.045,.05); lt+=pu*vec3(.17,.15,.13); } }
- vec3 c=mix(dk,lt,ln); c=mix(c,gc,gd); float hz=1-exp(-abs(p.z)/3600.); c=mix(c,mix(vec3(.30,.07,.11),vec3(.86,.33,.15),.35+.4*lit),hz*.8); float eb=ebl(p); if(eb<1.)c=mix(mix(vec3(.008,.006,.018),sky(rd,UV0),smoothstep(0.,.06,EX)),c,eb); // a beam the light has not reached yet is not there yet: the sky shows
+ vec3 c=mix(dk,lt,ln); c=mix(c,gc,gd);
+ if(own>=0&&m==2&&an.x>.7&&TR[own].w>0.){ vec2 lc; float k=cell(os.zy,float(own),lc),rl=length(lc); if(k>.05&&rl<k+cap){ // a light behind each round window; in the large ones it has a pupil and looks
+  float q=rl/k,w=cap/k; vec3 la=mix(vec3(1.,.97,.78),vec3(1.,.64,.20),smoothstep(.25,1.,q)); vec2 g=mix(gdir(normalize(BALL-p),own).zy,gdir(normalize(RO-p),own).zy,GZ); la=mix(la,vec3(.05,.03,.10),(1-smoothstep(.40-w*.5,.40+w*.5,length(lc/k-g*.50)))*smoothstep(.42,.22,w)); c=mix(c,la,TR[own].w*(1-smoothstep(1-w*.5,1+w*.5,q))); } }
+ float hz=1-exp(-abs(p.z)/3600.); c=mix(c,mix(vec3(.30,.07,.11),vec3(.86,.33,.15),.35+.4*lit),hz*.8); float eb=ebl(p); if(eb<1.)c=mix(mix(vec3(.008,.006,.018),sky(rd,UV0),smoothstep(0.,.06,EX)),c,eb); // a beam the light has not reached yet is not there yet: the sky shows
  return vec4(c,lit*.4*(1-PGL)*eb);}
 vec3 post(vec3 c,vec3 rd,int m){ if(EBL<1.&&m!=5){ // the edge of one beam, before there is light: a line drawn with a ruler
   vec2 o=vec2(-8.,-34.5)-RO.xy; float l2=dot(rd.xy,rd.xy); float s=dot(o,rd.xy)/l2; vec2 q=o-rd.xy*s; float z=RO.z+rd.z*s; float w=length(q)/(PIX*max(s,1e-3)); if(s>0.) c=max(c,vec3(.98,.33,.17)*(1-smoothstep(.7,1.7,w))*smoothstep(ZF,ZF*1.06+8.,z)*(1-EBL)*step(ZF,5900.)); }

@@ -120,7 +120,9 @@ for i,(a_,b_) in enumerate(E):
 def beside(al): return ss(.30,.95,al[PV].max(1))      # a beam is seen only as far as there is glass beside it: no empty loops of wire
 def when(t):
     '''the clock for the glass: 'th' is the turn of the window, 'thr' the turn of the rings (72 degrees more: the same cell, but the beams have the names under which they become rings)'''
-    q=tl.state(t); q['thr']=q['th']; q['th']=q['tha']; return q
+    q=tl.state(t); q['thr']=q['th']; q['th']=q['tha']
+    if q['dark']: q['bars']=0.; q['rim']=0.; q['glass']=0.      # after the fall there is nothing but black and the forty rings
+    return q
 def vdir(q): c=-np.array(q['cam'],float); c/=np.linalg.norm(c); k=.45*float(ss(.4,.8,q['flat'])) if q['t']<4 else 1.; v=np.array([0,1.,0])*(1-k)+c*k; return v/np.linalg.norm(v)
 def before(P,q,M):
     """1 for what stands between the lens and the red room when that comes back from behind: the window opens there first, then the room fills the place"""
@@ -169,7 +171,7 @@ def setup(q,q2=None):
         elif me.attributes.get('velocity'): me.attributes.remove(me.attributes['velocity'])
         me.update()
     al,v,fp,dist,redp,back=palpha(q,X,cp)
-    go=1-ss(9.74+.34*PRND,9.92+.34*PRND,q['t']); goR=1-ss(9.88+.22*PRN2,10.12+.22*PRN2,q['t']); al=al*np.where(redp,goR,go); al=np.where(redp,al,al*(1-before(fp,q,M)))       # the panes go out one after the other, like lamps
+    go=1-ss(9.74+.34*PRND,9.92+.34*PRND,q['t']); goR=1-ss(9.88+.22*PRN2,10.12+.22*PRN2,q['t']); al=al*np.where(redp,goR,go); al=np.where(redp,al,al*(1-before(fp,q,M)))*(q['glass']>0)       # the panes go out one after the other, like lamps
     pn=st(v[F]); pn[redp]=redpos(V0[F[redp]],q)[0]; nn=np.cross(pn[:,1]-pn[:,0],pn[:,2]-pn[:,0]); nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9; vv=fp-cp; vv/=np.linalg.norm(vv,axis=1,keepdims=True); face=np.abs((nn*vv).sum(1)); px=(np.linalg.norm(pn-fp[:,None],axis=-1).mean(1)/np.maximum(dist,.1))*W_FULL*tl.LENS/36*(.35+.65*face)
     kb=ss(0,1,q['morph']); gl=1.35*VAL*TONE*np.where(redp,1.02*(1-kb)+kb*(.42+.75*face)*(.72+.4*ss(200,240,q['th']))*(1-.40*q['sky']),1.); gl=np.where(redp,gl/VAL,gl); soft=ss(95,45,px); dk=.86*(1-ss(9.8,10.2,q['t'])); attrset(ribs,'D',np.repeat(np.where(REDE,0,dk),NA*NS)); attrset(knots,'D',np.repeat(np.where(REDV,0,.6*dk),len(bv)))
     for k,(ids,o) in PO.items(): n=len(pts); attrset(o,'A',np.repeat(al[ids],n)); attrset(o,'G',np.repeat(gl[ids],n)); attrset(o,'S',np.repeat(soft[ids],n))
@@ -185,12 +187,12 @@ def setup(q,q2=None):
 if mode=='look':
     L_=[]; tmp=a[1][:-4]+'_%02d.png'
     for n_,sp in enumerate(a[2].split(';')):
-        kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); t_=None if t_ is None else tl.clock(t_); q=when(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,when(t_+1/24.) if t_ is not None and MB else None); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
+        kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); t_=None if t_ is None else tl.clock(t_); q=when(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,when(t_+1/24.) if t_ is not None and MB and 'lens' not in kv else None); cam.data.lens=kv.get('lens',tl.LENS); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
     sys.stdout.flush(); os._exit(0)
 if mode=='dry':      # no picture, no graphics card: does the program run at every moment?
     for f in range(0,240,int(a[1])): setup(when(tl.clock(f/24.)),when(tl.clock((f+1)/24.)) if 3.<f/24.<9.45 else None); print('DRY',f,sys.stdout.flush())
     os._exit(0)
-A_,B_=int(a[1]),int(a[2]); fd='out/frames3d/s40/g2/'; os.makedirs(fd,exist_ok=True); t0=time.time()
+A_,B_=int(a[1]),int(a[2]); fd='out/frames3d/s40/g3/'; os.makedirs(fd,exist_ok=True); t0=time.time()
 MBT=lambda f:MB and 3.<f/24.<9.45
 for f in sorted(range(A_,B_),key=lambda f:(f%12!=0,f%4!=0,f)):
     p=os.path.abspath(f'{fd}{f:05d}.png')

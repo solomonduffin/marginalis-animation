@@ -1,33 +1,34 @@
-"""s18: the open seam on the breast of his blue jacket (finishing round of version 3): torn paper with light edges, light lining, two broken pale stitches; nothing dark, nothing wet.
+"""s18: the seam on the breast of his blue jacket (last order of 29 December): a row of stitches of thin red wool, a little open in the middle, light cloth lining and the small warm glow of the spark behind it; nothing dark, nothing torn, nothing wet.
  -> assets/cut/s18/seam_open.png (10 px a unit, for the seated Fool, near view) and torso_seam.png (the shared torso with the same seam in it, for the standing Fool)
- python scenes/s18/bake_seam.py   (2 s, no graphics card)"""
+ python scenes/s18/bake_seam.py [look.jpg]   (2 s, no graphics card)"""
 import os,numpy as np,cv2,skia
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R)
 W,H=560,1240; K=3.                    # K: pixels of this picture for one pixel of the torso
-r=np.random.RandomState(5); n=27; y=np.linspace(-300,290,n); u=np.linspace(0,1,n); half=62*np.sin(np.pi*u)**.75
+r=np.random.RandomState(5); n=27; y=np.linspace(-150,150,n); u=np.linspace(0,1,n); half=23*np.sin(np.pi*u)**.8
 def nz(a,s): v=np.random.RandomState(s).uniform(-a,a,n); v[0]=v[-1]=0; return v
-ax=14*np.sin(y*.006); L=ax-half+nz(6,1); Rr=ax+half+nz(6,2)
+at=lambda v:14*np.sin(np.asarray(v)*.006)          # the line of the seam
+ax=at(y); L=ax-half+nz(1,1); Rr=ax+half+nz(1,2)
 def path(l,rr,g=0): p=skia.Path(); p.moveTo(l[0],y[0]-g); [p.lineTo(a,b) for a,b in zip(l[1:-1],y[1:-1])]; p.lineTo(l[-1],y[-1]+g); [p.lineTo(a,b) for a,b in zip(rr[::-1][1:-1],y[::-1][1:-1])]; p.close(); return p
-P=lambda c,al=255,**k:skia.Paint(AntiAlias=True,Color=skia.Color(*c,al),**k); st=lambda c,w,al=255,**k:P(c,al,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,**k)
+P=lambda c,al=255,**k:skia.Paint(AntiAlias=True,Color=skia.Color(*c,al),**k); st=lambda c,w,al=255,**k:P(c,al,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,**k); blur=lambda v:skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,v)
 s=skia.Surface(W,H); c=s.getCanvas(); c.clear(0); c.translate(W/2,H/2)
-for a,b in((-420,-318),(312,590)):          # the seam that still holds: a fold, and small pale stitches across it
-    q=skia.Path(); q.moveTo(14*np.sin(a*.006),a); [q.lineTo(14*np.sin(v*.006),v) for v in np.linspace(a,b,12)]; c.drawPath(q,st((20,62,92),7,150)); q.offset(5,0); c.drawPath(q,st((150,200,215),3,130))
-    for v in np.arange(a+22,b-6,52): x=14*np.sin(v*.006); c.drawLine(x-17,v-7,x+17,v+7,st((20,50,70),13,90)); c.drawLine(x-18,v-9,x+18,v+5,st((240,222,180),10))
-o=.0; c.drawPath(path(L-24+nz(9,3),Rr+22+nz(9,4),14),P((12,40,60),95,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)))          # a soft shadow round the lifted edge
-c.drawPath(path(L-19+nz(8,3),Rr+18+nz(8,4),10),P((250,238,210)))          # the torn edge of the paper
-c.drawPath(path(L-3+nz(3,7),Rr+3+nz(3,8)),P((214,186,140)))          # the lining
-c.save(); c.clipPath(path(L-3+nz(3,7),Rr+3+nz(3,8)),True); q=path(L-26,L+17); c.drawPath(q,P((150,112,74),120,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)))
-for i in range(150): a,b=r.uniform(-80,80),r.uniform(-290,290); c.drawLine(a,b,a+r.uniform(-14,14),b+r.uniform(8,26),st([(236,214,172),(188,154,108)][i%2],2.2,150))
-c.restore()
-for i in range(1,n-1):          # fibres of the tear
-    for x,d in((L[i]-18,-1),(Rr[i]+17,1)): c.drawLine(x,y[i],x+d*r.uniform(8,20),y[i]+r.uniform(-9,9),st((248,234,204),2.4,220))
-for v,g in((-196,1),(176,-1)):          # two broken stitches: each half still sits in its side, its end is loose
-    x=14*np.sin(v*.006)
-    for d in(-1,1):
-        q=skia.Path(); a=x+d*92; q.moveTo(a,v-10*d); q.quadTo(x+d*52,v-14*d,x+d*(30 if d>0 else 38),v+(30 if d*g>0 else -22)); c.save(); c.translate(3,6); c.drawPath(q,st((60,44,36),13,90)); c.restore(); c.drawPath(q,st((236,212,160),12)); c.drawPath(q,st((190,150,92),3,170)); c.drawCircle(a,v-10*d,8,P((70,74,80),200))
+q=skia.Path(); q.moveTo(at(-430),-430); [q.lineTo(at(v),v) for v in np.linspace(-430,430,40)]; c.drawPath(q,st((14,48,74),9,150)); q.offset(7,0); c.drawPath(q,st((150,200,215),3,130))          # the seam: a fold all the way down
+c.drawPath(path(L-13,Rr+13,8),P((12,40,60),95,MaskFilter=blur(8))); c.drawPath(path(L-7,Rr+7,6),P((120,178,196)))          # a soft shadow, and the hem of the blue cloth turned to the light: cut cloth, not torn skin
+c.drawPath(path(L,Rr),P((240,224,188)))          # light cloth lining
+c.save(); c.clipPath(path(L,Rr),True)
+for v in range(-170,170,9): c.drawLine(-70,v,90,v+5,st((206,182,136),2.,170))
+for v in range(-70,90,9): c.drawLine(v,-170,v+4,170,st((252,240,212),2.,150))
+c.drawCircle(4,6,120,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((4,6),120,[skia.Color(255,214,120,215),skia.Color(255,196,96,120),skia.Color(255,190,90,0)],[0,.45,1.])))          # the spark of scene 16 went in here: it glows through the cloth
+c.drawPath(path(L-26,L+7),P((120,90,60),90,MaskFilter=blur(6))); c.restore()
+#          a row of stitches of the same thin red yarn: sound above and below, loose where the seam is open
+YR=((78,18,18),(158,42,35),(204,92,68))
+def sew(a,b,sag=0.,w=9.):
+    a=np.array(a,float); b=np.array(b,float); m=(a+b)/2+[0,sag*2]; q=skia.Path(); q.moveTo(*a); q.quadTo(*m,*b); c.save(); c.translate(3,5); c.drawPath(q,st((10,34,50),w,110)); c.restore(); [c.drawCircle(*e,6,P((10,34,50),210)) for e in(a,b)]; c.drawPath(q,st(YR[0],w)); c.drawPath(q,st(YR[1],w-2.5)); k=int(np.hypot(*(b-a))/8)
+    for i in range(k): t=(i+.5)/k; z=(1-t)**2*a+2*t*(1-t)*m+t*t*b; d=(b-a)/np.hypot(*(b-a)); nn=np.array([-d[1],d[0]]); c.drawLine(*(z-nn*w*.34-d*2.4),*(z+nn*w*.34+d*2.4),st(YR[2],2.2,220))
+for v in(-404,-352,-300,-248,-196,196,248,300,352,404): x=at(v); sew((x-24,v-8),(x+26,v+6))
+for v,g in((-112,7),(-46,15)): x=at(v); sew((x-46,v-10),(x+48,v+4),g)          # two that still hold on, slack; the third one has come out: its end hangs down (sew18.thread)
 im=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType); al=im[...,3:].astype(float)
-g=cv2.GaussianBlur(np.random.RandomState(9).normal(0,1,(H,W)).astype(np.float32),(0,0),1.6)*3.; q=im[...,:3]*(1+.05*g[...,None]); im=np.dstack([np.clip(q,0,255),al]).astype(np.uint8); Image.fromarray(im).save('assets/cut/s18/seam_open.png'); X=np.arange(W)[None]-W/2; lx=np.interp(np.arange(H)-H/2,y,L-1,left=-999,right=-999)[:,None]; q=im.copy(); q[...,3]=(q[...,3]*np.clip(lx-X,0,1)).astype(np.uint8); Image.fromarray(q).save('assets/cut/s18/seam_lip.png')          # the left lip alone
+g=cv2.GaussianBlur(np.random.RandomState(9).normal(0,1,(H,W)).astype(np.float32),(0,0),1.6)*3.; q=im[...,:3]*(1+.04*g[...,None]); im=np.dstack([np.clip(q,0,255),al]).astype(np.uint8); Image.fromarray(im).save('assets/cut/s18/seam_open.png'); 
 #
 AT=(330,330); T=Image.open('assets/cut/fool/motley/torso.png').convert('RGBA'); a0=np.array(T)[...,3]; m=Image.fromarray(im).resize((round(W/K),round(H/K)),Image.LANCZOS); T.alpha_composite(m,(AT[0]-m.width//2,AT[1]-m.height//2)); t=np.array(T); t[...,3]=a0; Image.fromarray(t).save('assets/cut/s18/torso_seam.png')
 b=Image.new('RGB',(1900,1240),(40,110,150)); b.paste(Image.fromarray(im),(0,0),Image.fromarray(im)); T=T.resize((1178,1240)); b.paste(T,(650,0),T); import sys; len(sys.argv)>1 and b.save(sys.argv[1])

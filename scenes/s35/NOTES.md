@@ -19,7 +19,14 @@ A vision. The leaves of the Reader close to a ring over a quiet valley, draw the
 - Last (the same picture as in the version of 12 s): the woven world fills the picture, castle on top, the river in a spiral, the gold cord in both upper corners. No Fool. Cut to s15: he kneels on the bare page, as he knelt here from 5.0 on.
 
 ## Sound events
-0 quiet air, water | leaves fly over, 16 dry ticks: right .15 to .68 every .076, left .27 to .80 every .076; **1.82 the ring closes** | **1.85 to 2.6 the first threads rise, a high chord that fans out**; goes on to 4.4 | 2.375 the boat falls dry, small knock at 2.625 | 3.0 to 4.65 the ring tips up and opens, low; 3.75 to 4.35 the warp is strung | 4.2 to 6.3 houses and trees run off as threads, light ripping | **4.4 the first knot** | 4.375 to 4.875 five small steps, 5.25 knees on vellum (both very soft) | **4.7 to 5.9 night bursts out, strongest about 5.2 (the largest event)** | 4.4 to 7.45 the loom: steady, getting wider | 6.16 to 7.44 the wave of leaves, a soft click every .085 s | 7.0 to 7.8 the last ends run in, **7.45 the last ring, the cord closes** | **7.8 to 8.2 one held note** | 8.1 to 10.2 we go in, swelling, fastest at 9.1 | 10.5 cut.
+**Temporary, made without hearing it; the table `audio/cues/s35.json` is the truth.** Compared with the finished picture on 29 December. One place (the river), one bed (the wind harp `drone_aeolian_harp` on G at half speed: strings for threads), then the hits.
+- 0 to 2.8 the river; it is pulled up with the blue threads and is gone when the boat lies dry (small knock 2.5).
+- 0.29 to 0.93 the leaves, sixteen dry ticks, right then left; 1.62 the ring is closed, one wooden knock (this file said 1.82 before; in the picture the last leaf has arrived at about 1.6).
+- 1.7 the harp begins. A string for each colour: blue 1.96 (G), orange 2.125 (D), green 2.75 (high G); over them fine pings that climb until 4.3. He starts back at 2.625 without a sound. 3.1 to 4.6 the ring tips up, wood; 3.75 the warp is strung.
+- **4.375 the loom:** eight beats, one every 0.375 s, each a little lower, to 7.0. Under it threads running off, his five steps (very soft), 5.25 his knees.
+- **5.2 night bursts out**, air and a low G: the loudest moment.
+- 6.16 to 7.44 the wave of leaves, sixteen ticks that go round. **7.45 the cord closes:** one held chord, G and D, over the stillness.
+- 8.1 to 10.5 we go in, air and harp swell, strongest at 9.1; the harp is gone 0.7 s after the cut. Nothing here needs a sound of s34 or s15.
 
 ## How it is built
 - No Blender. `loom.py` every time and place: camera (eye 9.6 over the land, 1400 px focal length), ring, leaves (`flight`, `turned`, `leaf`), threads, `rho` (how far the ground is bare), `land`, `size`, `sky` (how far the round is woven). Units: x right, y away, z up. `python scenes/s35/loom.py` prints cameras.

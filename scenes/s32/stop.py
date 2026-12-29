@@ -40,17 +40,17 @@ def scraps(S,x,y,u,n,w,seed,sz=26,up=900):
     r=np.random.default_rng(seed); vx=r.uniform(-1,1,n)*w; vy=-r.uniform(.25,1.,n)*up; X=x+vx*u*1.3; Y=y+vy*u+1500*u*u; q=r.uniform(-900,900,n)*u+r.uniform(0,360,n); f=np.abs(np.cos(r.uniform(0,6,n)+u*r.uniform(8,18,n)))*.8+.2; s=sz*r.uniform(.6,1.4,n); col=np.where((r.random(n)<.6)[:,None],np.array([[.52,.62,.26,1.]]),np.array([[.93,.85,.68,1.]]))*np.array([[1,1,1,1-smooth(prog(u,.8,1.1))]])
     S.points(np.stack([X+4,Y+7],1),np.stack([s,s*f*.72],1),(.04,.02,.03,.45*(1-smooth(prog(u,.6,1.)))),rot=q,img=S.scrap); S.points(np.stack([X,Y],1),np.stack([s,s*f*.72],1),col,rot=q,img=S.scrap)
 # ------------------------------------------------ 7a, the whole page
-BX,BY,BH=858.,330.,430.; SX,SY=BX-.62*BH,BY-.06*BH; HIT=.75
+BX,BY,BH=858.,330.,430.; SX,SY=BX-.62*BH,BY-.06*BH; HIT,SWEEP=.42,.5
 def small7a(S,t,p):
-    """the only things that still move: ONE star falls, large, slowly, across the dark page past him; the one with the broom looks at it, looks round, and sweeps it under the page (chaos_plan K3). Screen places"""
+    """the only things that still move: ONE star falls, large, slowly, across the dark page past him; the one with the broom looks at it and sweeps it under the page (chaos_plan K3). Screen places"""
     S.camera(0,0,0,1); im='assets/cut/s10/star05.png'; d=.34*BH
-    if t>0: gags.broom(S,lerp(1330,BX,smooth(prog(p,0.,.375))),BY,BH,t,pick(p,[(0,'wait'),(.25,'look'),(.875,'left'),(1.0,'under')]),u=clamp((p-1.0)/.375*.98) if p>=1. else None,flip=True,bright=lerp(.55,1.15,smooth(prog(t,.1,.6))))
+    if t>0: gags.broom(S,lerp(1330,BX,smooth(prog(p,0.,.25))),BY,BH,t,pick(p,[(0,'wait'),(.25,'look'),(SWEEP,'under')]),u=clamp((p-SWEEP)/.375*.98) if p>=SWEEP else None,flip=True,bright=lerp(.55,1.15,smooth(prog(t,.05,.4))))
     if t<HIT:
-        at=lambda u:(lerp(-330,SX,u),lerp(-790,SY,max(0,u)**1.3)); u=prog(t,.0,HIT); S.points([at(max(0,u-.016*i)) for i in range(1,30)],np.array([96-3.1*i for i in range(1,30)]),(1.5,.95,.32,.46),blend='add'); S.points([at(u)],np.array([430.]),(1.1,.65,.2,.5),blend='add'); S.sprite(im,*at(u),w=d*1.35,rot=300*u,bright=1.35,emit=.5)
-    elif p<1.0: k=prog(t,HIT,1.); S.points([(SX,SY)],np.array([lerp(620.,300.,k)]),(1.1,.65,.2,.6),blend='add'); S.sprite(im,SX,SY,w=d*1.15,rot=300+pick(p-HIT,[(0,0),(.125,14)]),bright=1.25,emit=.3,shadow=.5)
-    elif (w:=clamp((p-1.0)/.375*.98))<.62: S.sprite(im,lerp(SX+.10*BH,SX-.40*BH,smooth(clamp((w-.2)/.4))),SY,w=d*1.1,rot=305+90*w,bright=1.2,emit=.15,shadow=.5)
+        at=lambda u:(lerp(-330,SX,u),lerp(-790,SY,max(0,u)**1.3)); u=lerp(.16,1.,prog(t,.0,HIT)); S.points([at(max(0,u-.016*i)) for i in range(1,30)],np.array([96-3.1*i for i in range(1,30)]),(1.5,.95,.32,.46),blend='add'); S.points([at(u)],np.array([430.]),(1.1,.65,.2,.5),blend='add'); S.sprite(im,*at(u),w=d*1.35,rot=300*u,bright=1.35,emit=.5)
+    elif p<SWEEP: k=prog(t,HIT,SWEEP); S.points([(SX,SY)],np.array([lerp(620.,300.,k)]),(1.1,.65,.2,.6),blend='add'); S.sprite(im,SX,SY,w=d*1.15,rot=300+pick(p-HIT,[(0,0),(.125,14)]),bright=1.25,emit=.3,shadow=.5)
+    elif (w:=clamp((p-SWEEP)/.375*.98))<.62: S.sprite(im,lerp(SX+.10*BH,SX-.40*BH,smooth(clamp((w-.2)/.4))),SY,w=d*1.1,rot=305+90*w,bright=1.2,emit=.15,shadow=.5)
 def still(S,t):
-    LP.last(S,flame(t)); S.camera(0,0,0,1); hush(S,1.12*smooth(prog(t,.04,.45))); small7a(S,t,step(t))
+    LP.last(S,flame(t)); S.camera(0,0,0,1); hush(S,1.12*smooth(prog(t,.02,.30))); small7a(S,t,step(t))
 # ------------------------------------------------ 7a, near
 def shears(h,op,dr):
     """hold= for CF.fool: the open Compass in his front fist, for the height h"""
@@ -81,7 +81,7 @@ def ph(p,c):
     """how far the chain of clap c has folded: 0 open, 1 2 3 closing, 4 gone"""
     return int(max(0,min(4,round((p-CLAP[c])*8)+4)))
 def cam7b(t): 
-    q=keys(t,[(FOLD,(30.,120.,math.log(.505))),(CLAP[0]+.10,(30.,150.,math.log(.52))),(CLAP[1]-.3,(30.,300.,math.log(.625))),(CLAP[1]+.12,(30.,300.,math.log(.635))),(CLAP[2]-.15,(30.,130.,math.log(.83))),(LAND,(30.,140.,math.log(.84))),(LAND+.5,(20.,255.,math.log(.99))),(6.4,(20.,255.,math.log(1.02)))]); return (q[0],q[1],math.exp(q[2]),0.)
+    q=keys(t,[(CLAP[0],(30.,300.,math.log(.615))),(CLAP[1]+.12,(30.,300.,math.log(.635))),(CLAP[2]-.15,(30.,130.,math.log(.83))),(LAND,(30.,140.,math.log(.84))),(LAND+.5,(20.,255.,math.log(.99))),(6.4,(20.,255.,math.log(1.02)))]); return (q[0],q[1],math.exp(q[2]),0.)
 def quiet(S,t):
     """the flames right beside him a little darker and calmer, so that he is the brightest thing before them; the white heart behind him stays"""
     c=S.cam; z=c[3]; S.shader('uniform vec3 c; uniform float k; vec4 image(vec2 p){ vec2 q=vec2(p.x*540.,-p.y*540.)-c.xy; float d=length(q*vec2(1.,.85))/c.z; float a=k*smoothstep(.55,.95,d)*(1.-smoothstep(1.5,2.6,d)); return vec4(mix(vec3(1.),vec3(.50,.46,.62),a),1.); }',dict(c=(float((LP.HX-c[0])*z),float((LP.HY-40-c[1])*z),float(300*z)),k=.85),blend='mul')

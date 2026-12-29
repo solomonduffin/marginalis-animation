@@ -1,11 +1,11 @@
-"""s36 THE STAVE. The pictures are made by scenes/s36/stave.py (a shader of its own) and lie in out/frames3d/s36_r3/0000.png to 0302.png; here they are only played, unchanged: the house look is off, because the frames bring their own paper and their own dark edge."""
+"""s36 THE STAVE. The pictures are made by scenes/s36/stave.py (a shader of its own) and lie in out/frames3d/s36_r4/0000.png to 0290.png; here they are only played, unchanged: the house look is off, because the frames bring their own paper and their own dark edge."""
 from kit import *
 import os,cv2,moderngl,numpy as np
-DUR=12.625
-D=os.environ.get('S36DIR','out/frames3d/s36_r3')
+DUR=12.125
+D=os.environ.get('S36DIR','out/frames3d/s36_r4')
 def setup(S): S.old=[]
 def draw(S,t):
-    n=min(302,int(round(t*24)))
+    n=min(290,int(round(t*24)))
     while n>0 and not os.path.exists(f'{D}/{n:04d}.png'): n-=1
     a=cv2.imread(f'{D}/{n:04d}.png')[...,::-1].astype('f4')/255
     a=np.where(a>.8,.8-np.log(np.maximum(1-(a-.8)/.2,.012))/3,a)      # the house softens everything above .8; undone here beforehand

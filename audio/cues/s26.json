@@ -49,8 +49,6 @@
 {"t":8.5,"s":"syn:crease","g":-13,"k":{"size":0.8,"seed":280},"in":0.18,"pan":-0.6,"key":"the leaf with the eye claps down"},
 {"t":8.75,"s":"perc_gong_hit","g":-13,"in":0.24,"hit":0.285,"len":1.2,"a":0.004,"r":0.7,"rate":1.96,"pan":0.5,"key":"THE GOLDEN ANGEL","note":"gold: a small gong, B flat, as in s10"},
 {"t":8.75,"s":"vox_alma_redemptoris_plainchant","g":-14,"in":0.7,"len":1.05,"a":0.12,"r":0.3,"rate":1.149,"hp":180,"bus":"music","rev":0.3,"pan":0.4,"note":"one clear voice, on F"},
-{"t":9.5,"s":"syn:hum","g":-12,"k":{"d":6.0,"at":109.5,"seed":1052},"in":1.6,"len":1.2,"a":0.1,"r":0.3,"rate":0.891,"pan":-0.5,"key":"THE MANY-HEADED ONE","at":9.56,"note":"many voices, B flat"},
-{"t":9.52,"s":"sfx_paper_heavy_crumple","g":-13,"in":2.0,"len":0.6,"a":0.04,"r":0.25,"rate":0.7,"pan":-0.5},
 {"t":10.6,"s":"syn:wet","g":-11,"k":{"p":0.8,"seed":281},"at":10.625,"key":"THE WINGED EYE opens"},
 {"t":10.6,"s":"syn:flutter","g":-11,"k":{"d":1.2,"r0":4,"r1":7,"seed":282,"size":2.2},"len":1.02,"r":0.02,"env":[[0,-10],[1.0,2]],"note":"its wings, nearer and nearer"},
 {"t":10.66,"s":"syn:gongrev","g":-11,"k":{"d":0.95,"seed":283,"rate":0.976},"r":0.01,"bus":"music","env":[[0,-8],[0.95,2]],"note":"it comes at us: up to the cut"},

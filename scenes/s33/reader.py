@@ -73,14 +73,15 @@ def wide(t):
         if q: c,B=q; c0,_=track(t-.05,o) or q; v=(c-c0)@B[:,2]/.05; out.append(dict(c=c,B=B,k=i%3,a=i%3,b=o['pic'],m=ease((t-TIME[o['n']][3]+.06)/.2),h=H,th=.034,bend=float(np.clip(-v*.010,-.14,.14)) or .005))
     return out
 # ---- the near view: it bends to his hand and stays, its holes show a hand; then leaf after leaf turns edge-on and goes into the line of the arm
-LEAN,READ,FOLD=.12,.62,.93; BACK=CUT+.80          # seconds after the cut
+LEAN,READ,FOLD=.12,.62,.93; BACK=CUT+.80; OPEN=(1.42,1.30,1.23,1.16,1.09)          # seconds after the cut
 def near(t):
     s=t-CUT; out=[]; ln=ease((s-LEAN)/.36)
     for j in range(17):
         k=ln*(1-min(1,j/6.)); x=905+j*(92-1.5*j)-215*k; y=610-16*j+30*math.sin(j*.35)+20*k; d=16.0+1.45*j
         yaw=-24+2.6*j; roll=13-1.0*j+5*k; e=ease((s-FOLD-.012*(16-j))/.36); u=t-CUT-READ-.02*j; m=max(1e-3,ease(u/.34)) if u>0 else 0.
-        c=world(x,y,d); h=H*.92
-        if e>0:          # it ends no higher than the arm is thick
+        c=world(x,y,d); h=H*.92; e=e if j>4 else ease((s-OPEN[j])/.26)          # the front five stay before the hand until it can be seen whole: they only turn edge-on where they stand, the first one last
+        if j<5: yaw=yaw*(1-e)-90*e
+        if e>0 and j>4:          # it ends no higher than the arm is thick
             q=ease(e); c=c*(1-q)+world(1005+58*j,585+5*j,17.)*q; h=h*(1-q)+.50*q
             yaw=yaw*(1-e)+90*e; roll=roll*(1-q)-9*q
         if e<1: out.append(dict(c=c,B=basis(yaw,roll,-5*(1-e)),k=j%3,a=FOOLPIC,b=HANDPIC,m=m,h=h,th=.034))

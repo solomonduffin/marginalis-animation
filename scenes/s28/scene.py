@@ -3,7 +3,7 @@
   3b 3.25   nearer. Blue beats once more, very politely (3.75). 4.0 the floor cracks and glows, 4.75 HIT
   3c 5.5    the giant head stands in the floor. The man in red comes down on a beam and hits it on the nose, which only makes the nose thicker; the woman feeds it; after the third blow it SNEEZES (8.75)
   3d 9.0    the sneeze blows the barn gate open: a Japanese winter night. The night parade comes out over its own snow; a black div lifts the man in blue by the belt; he goes on threshing, on the div's head
-  3e 12.0   the sow runs for her life, a devil on her back the wrong way round, until we are in her nostril
+  3e 12.0   the sow runs for her life, a devil on her back the wrong way round, right up to us, snout and eyes, until it is black
 set28.py = the things, paint.py + bake_*.py = the pictures (bake_light.py, then bake_r2.py, always last)."""
 import sys,os,importlib.util as iu; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from set28 import *
@@ -30,13 +30,13 @@ RED_A=[(0,'rest'),(.125,'lift2'),(.25,'high'),(.375,'down'),(.5,'hit'),(.625,'re
 BLUE_A=[(0,'high'),(.75,'high2'),(1.,'down'),(1.125,'hit'),(1.25,'rest'),(2.625,'look1')]; HA=(.5,1.125,1.75)
 def eyesdark(S,n,empty=False):
     """in the dark of the barn: one pair of eyes, after every blow two more. empty: the thresher in there is gone, there are only eyes"""
-    L=([(2046,806,1.5),(2110,786,1.2),(2168,814,1.5),(2050,878,1.3),(2112,858,1.8),(2166,900,1.3),(2100,944,1.4)] if empty else [(2040,828,1.5),(2036,904,1.2),(2050,774,1.1),(2168,800,1.5),(2040,970,1.3),(2176,872,1.2),(2110,762,1.)])[:n]
+    L=([(2046,806,1.5),(2110,786,1.2),(2168,814,1.5),(2050,878,1.3),(2112,858,1.8),(2166,900,1.3),(2100,944,1.4)] if empty else [(2056,742,2.),(2151,745,1.6),(2040,794,1.35),(2173,822,1.3),(2037,878,1.3),(2040,931,1.5),(2060,978,1.3)])[:n]          # round the working man, never over him
     def f(c):
         if empty: [c.drawRect(skia.Rect.MakeLTRB(2024-i*3,762-i*3,2190+i*3,994+i*3),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.055,.045,.075,a))) for i,a in((2,.35),(1,.5),(0,.95))]
         for i,(x,y,s) in enumerate(L):
             s*=1.35
-            for d in(-8,8): c.drawOval(skia.Rect.MakeXYWH(x+d*s-5*s,y-4.2*s,10*s,8.4*s),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.98,.82,.36,1))); c.drawOval(skia.Rect.MakeXYWH(x+d*s-1.6*s,y-3.6*s,3.2*s,7.4*s),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.06,.03,.03,1)))
-    Y.ink(S,f,('eyes28',n,empty),(2014,750,2200,1007),860)
+            for d in(-8,8): c.drawOval(skia.Rect.MakeXYWH(x+d*s-5*s,y-4.2*s,10*s,8.4*s),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*((.98,.82,.36,1) if empty else (1.,.92,.46,1))))); c.drawOval(skia.Rect.MakeXYWH(x+d*s-1.6*s,y-3.6*s,3.2*s,7.4*s),skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.06,.03,.03,1)))
+    Y.ink(S,f,('eyes28',n,empty),(2014,750 if empty else 716,2200,1007),860)
 def listener(S,p):
     """one of the pigs does not eat: it lies with its ear flat on the ground"""
     up=p>=ANS; an=nr(p,ANS); x,y,w,h=S.y23.LJ['pigD_h0']; x-=70; y-=30+((130,150,40)[an] if 0<=an<3 else 0); Y.shadow(S,2165,1722,330,.36,20,60)
@@ -331,7 +331,7 @@ def burst_snow(S,p):
     if not 0<=n<9: return
     r=np.random.RandomState(12); m=150; a=r.uniform(-3.3,.2,m); v=r.uniform(120,900,m); T=n/8.+.07; x=GX+np.cos(a)*v*T; y=-40+np.sin(a)*v*T*.6+420*T*T*r.uniform(.4,1.2,m); S.points(np.stack([x,y],1),r.uniform(5,16,m)*(1+T),(.86,.92,1.,max(0.,.95-n*.10)),z=300)
 # ================================================================ 3e
-PX=[(290,150),(330,172),(375,200),(430,245),(490,290),(550,335),(610,395),(680,465),(790,560),(1000,585),(1430,605),(2080,915),(3140,1420),(4750,2160),(9400,4245),(19000,8580)]; ARC=(0,.20,.10); CX,CZ=520.,2.          # height and ground of the sow on the screen, pose by pose: out of the gate, three leaps of three poses, then the snout
+PX=[(290,150),(330,172),(375,200),(430,245),(490,290),(550,335),(610,395),(680,465),(790,560),(1000,585),(1220,683),(1520,817),(1930,1001),(2420,1220),(2900,1434),(3480,1694)]; ARC=(0,.20,.10); CX,CZ=520.,2.          # height and ground of the sow on the screen, pose by pose: out of the gate, three leaps of three poses, then the whole face: snout with both nostrils and the eyes stay in the picture
 def runner(S,x,y,h,k):
     """the sow from in front: x,y = the ground under her, h = the height of her body. He sits on her the wrong way round (we see his back), then he looks over his shoulder"""
     n_=k; k=int(k); j=k%3; lp=k<9; a=-ARC[j]*h if lp else 0; f=(k//3+(j>0))%2; tl=((-7,5,9)[j]*(1 if k//3%2 else -1)) if lp else 1.5 if k>9 else -3; sq=(1.10,.93,.98)[j] if lp else 1.; w=h*.80; q=y+a
@@ -363,12 +363,14 @@ def blades(S,p):
         for i in range(120): x=r.uniform(-1000,1000); l=r.uniform(120,330)*(.6+.7*abs(x)/1000); a=r.uniform(-28,28)+(2 if k else -2); Y.stalk(c,x+math.sin(math.radians(a))*l*.45,560-l*.42,a-90,l,r.randint(4),True,.42)
         for i in range(90): x=r.uniform(-1000,1000); Y.stalk(c,x,r.uniform(500,545),r.uniform(-25,25),r.uniform(120,260),r.randint(4),True,.34)
     S.draw2d(f,key=('blades28',k),screen=True)
+BLACK=13.79          # black at once, to the cut
 def sow(S,t):
+    if t>=BLACK-1e-3: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeLTRB(-1000,-600,1000,600),skia.Paint(Color4f=skia.Color4f(0,0,0,1))),key='black28',screen=True); S.post.update(bloom=0,grain=0,paper=0,expo=0,vig=0); return
     p=step(t); k=min(15,int(round((p-12)*8))); S.camera(CX,0,0,CZ,keys(t,[(T4,2.6),(DUR,-2.4)])); shake(S,t,trem=8); L=hell()
     yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L),dim=(.60,.46,.42)); bats(S,t); upward(S,t,L,.8); smoke(S,t,.7); gate(S,t,1.); pool(S,GX,-60,340,300,(.40,.55,.95),.26,GZ); rubble(S); snowroad(S,1.,.85,(.62,.62,.68)); pool(S,GX,95,260,70,(1.,.62,.28),.28,GZ); pool(S,520,150,330,110,(1.,.56,.22),.26); pit(S); crater(S,'back'); head(S,'right'); crater(S,'front')
-    q=k if t<13.125 else min(15.,(t-12)*8); h,y=[math.exp(np.interp(q,range(16),[math.log(a[i]) for a in PX])) for i in(0,1)]; x=CX+(6*math.sin(k*2.1) if k<9 else 0)+smooth(clamp((t-13.35)/.5))*.0665*h/CZ          # from 13.125 on the rush is smooth, and it ends in one nostril
+    q=k if t<13.125 else min(15.,(t-12)*8); h,y=[math.exp(np.interp(q,range(16),[math.log(a[i]) for a in PX])) for i in(0,1)]; x=CX+(6*math.sin(k*2.1) if k<9 else 0)          # from 13.125 on the rush is smooth; she takes the light away and it is black before a single opening could fill the frame
     LP=hell(nr=(1e4,2e4,0),hz=(1,2,0),key=(1.7,1.3,.95),amb=(.44,.38,.40))          # what she runs from: they pour out of the gate after her, on both sides
     for i,sd in enumerate((-1,1)): stream(S,t,S.hero[1+i],((CX+sd*22,70,20,66),(CX+sd*105,104,40,115),(CX+sd*270,180,60,200),(CX+sd*620,330,80,310)),light=LP,rate=5.5,speed=3.4,start=12.25,seed=11+i)
-    aside(S,t,L); blades(S,p) if k<10 else None; runner(S,x,y/CZ,h/CZ,k); post(S)
+    aside(S,t,L); blades(S,p) if k<10 else None; runner(S,x,y/CZ,h/CZ,k); post(S,expo=1.02*keys(t,[(T4,1.),(13.5,1.),(13.625,.60),(13.75,.13)]))
 def draw(S,t):
     global MT; import set28; set28.MT.clear(); set28.MT.update(FIRE if t>=T2 else {}); OFF[0]=-380. if t>=T3 else 0.; (calm if t<T1 else near if t<T2 else wide if t<T3 else parade if t<T4 else sow)(S,t)

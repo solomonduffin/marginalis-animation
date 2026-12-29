@@ -18,7 +18,8 @@ HIN,HARR=18.5,19.25            # the being's arm lifts its open hand, it stands 
 LOOKH,LOOKC,LOOKM=19.25,20.25,21.125
 OUT,LAY,OFF,AWAY=22.0,22.875,23.625,24.125       # holds it out | lays it in | opens his fingers: the hand lies open over it, held | takes the empty hand away
 SHUT0,SHUT1=24.5,25.375        # the great hand closes
-GLOW=25.5; SPARK,THERE=25.75,26.5; CALM=26.625       # she glows and smiles | a spark of her light goes to his empty hand | calm
+GLOW=25.5; SPARK,THERE=25.75,26.5; CALM=26.625       # she glows and smiles | a spark of her light goes to his empty hand | calm: he looks at it in his palm
+BREAST=27.5; IN0,IN1=27.875,28.125                       # he lays the hand on his breast | the spark goes in: the seam of the jacket lights up from behind (last order)
 L=dict(legL=11,shinL=-4,legR=-9,shinR=4)
 SAD0 =dict(L,armL=3,foreL=6,armR=-3,foreR=-10,torso=5,head=21,crest=10)                          # everything hangs
 SADR=dict(L,armL=-64,foreLo=-34,armR=6,foreR=0,torso=8,head=10,crest=8)                        # an open hand goes out to it
@@ -37,21 +38,27 @@ LAID =dict(L,armL=8,foreL=-50,torso=17,head=10,crest=4,root=(0,112,4))
 OPEN =dict(L,armL=8,foreL=-50,torso=16,head=11,crest=4,root=(0,108,4))                               # his fingers are open, the hand still over it
 FREE =dict(L,armL=8,foreL=-40,armR=-20,foreRo=-62,torso=1,head=12,crest=2,root=(0,-24,0))
 REST =dict(L,armL=8,foreL=-40,armR=-26,foreRo=-70,torso=-4,head=-15,crest=-4,root=(0,-24,0))
-UP,DN=dict(eyes='up'),dict(eyes='down')
+GOT  =dict(L,armL=8,foreL=-40,armR=-22,foreRo=-72,torso=3,head=14,crest=4,root=(0,-24,0))            # he looks at what he has got
+HEART=dict(L,armL=8,foreL=-40,armR=-20,foreRo=60,torso=-1,head=13,crest=2,root=(0,-24,0))             # the hand on his breast (palm: where, in the pixels of his torso)
+UP,DN=dict(eyes='up'),dict(eyes='down'); GO=dict(eyes='soft',brows='let',mouth='flat'); GD={**GO,'eyes':'down'}      # near_face.py: his face has let go | the same, eyes down
 SHADE=dict(armL=40,foreLo=22,armR=-30,foreR=-34,torso=-7,head=-8,crest=-14,earL=-10,earR=10,legL=7,legR=-15)      # version 3: how his shadow stands on the vellum (render_fool.py, P2: the same in wood)
 B=[dict(t=0,     pose=SHADE,face='wonder',swap=dict(eyes='right'),look=1,ca=-18,show='openL'),
    dict(t=GREY,  pose=OWN,  face='sad',swap=DN,look=-1,ca=6,mv=4,ant=False,show='openL'),
    dict(t=TURN,  pose=OWN2, face='sad',swap=DN,look=-1,ca=6,mv=2,show='openL'),
    dict(t=CRY,   pose=SEES, face='cry',swap=UP,look=1,ca=4,hand=(-262.,196.),mv=4,show=''),
    dict(t=LOOKH, pose=TOH,  face='sad',swap=DN,look=1,ca=4,hand=(-300.,200.),mv=3,show=''),
-   dict(t=LOOKC, pose=TOC,  face='sad',swap=dict(eyes='left'),look=1,ca=6,hand=(-206.,2.),mv=4,show=''),
-   dict(t=LOOKM, pose=TOM,  face='sad',swap=UP,look=1,ca=4,hand=(-262.,196.),mv=4,show=''),
-   dict(t=OUT,   pose=HOLD, face='sad',swap=DN,look=1,ca=80,gy=800.,hand=(20.,70.),mv=5,show=''),
-   dict(t=LAY,   pose=LAID, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,hand=(66.,206.),mv=4,show=''),
-   dict(t=OFF,   pose=OPEN, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,hand=(54.,168.),mv=2,ant=False,show=''),
-   dict(t=AWAY,  pose=FREE, face='sad',swap=DN,look=1,ca=102,fl=.48,gy=800.,mv=4,ant=False,show=''),
-   dict(t=CALM,  pose=REST, face='calm',swap=dict(eyes='up',mouth='smile',brows='up'),look=1,ca=102,fl=.48,gy=800.,mv=5,show='')]
-for _b in B: _b.setdefault('fl',1.); _b.setdefault('gy',540.)      # fl: how flat the Compass lies, gy: how far down its leg he holds it
+   dict(t=LOOKC, pose=TOM,  face='sad',swap=GO,look=1,ca=4,hand=(-262.,150.),mv=4,show=''),      # (not seen before the close view is over: NB)
+   dict(t=OUT,   pose=HOLD, face='sad',swap=GD,look=1,ca=80,gy=800.,hand=(20.,70.),mv=5,show=''),
+   dict(t=LAY,   pose=LAID, face='sad',swap=GD,look=1,ca=102,fl=.48,gy=800.,hand=(66.,206.),mv=4,show=''),
+   dict(t=OFF,   pose=OPEN, face='sad',swap=GD,look=1,ca=102,fl=.48,gy=800.,hand=(54.,168.),mv=2,ant=False,show=''),
+   dict(t=AWAY,  pose=FREE, face='sad',swap=GD,look=1,ca=102,fl=.48,gy=800.,mv=4,ant=False,show=''),
+   dict(t=CALM,  pose=GOT,  face='calm',swap=dict(eyes='down',mouth='smile',brows='up'),look=1,ca=102,fl=.48,gy=800.,mv=3,show=''),
+   dict(t=BREAST,pose=HEART,face='calm',swap=dict(eyes='down',mouth='smile',brows='up'),look=1,ca=102,fl=.48,gy=800.,palm=(372.,400.),mv=4,ant=False,show='')]
+# THE CLOSE VIEW (scene.near), in scene seconds: at the Compass | up at her | his face lets go: brows down, eyes soft
+NB=[dict(t=0.,    pose={**TOC,'head':8},face='sad',swap=dict(eyes='down'),look=1,ca=8,hand=(-262.,122.),show=''),
+    dict(t=18.5,  pose={**TOM,'head':-13,'torso':-3},face='sad',swap=dict(eyes='up'),look=1,ca=8,hand=(-262.,122.),mv=3,show=''),
+    dict(t=19.25, pose={**TOM,'head':-7,'torso':-2},face='sad',swap=GO,look=1,ca=8,hand=(-262.,126.),mv=3,ant=False,show='')]
+for _b in B+NB: _b.setdefault('fl',1.); _b.setdefault('gy',540.)      # fl: how flat the Compass lies, gy: how far down its leg he holds it
 def shot(t):
     """which shot: where he stands (feet, height, tilt), is he bare, how wide is his scrap of land"""
     if t>=S0: return dict(name='G',place=(*PLACE,0.),bare=True)
@@ -96,25 +103,34 @@ def ik(P,pose,target):
         q=np.array([min(20,max(-125,q[0])),min(10,max(-150,q[1]))])
         if np.hypot(*e)<.3: break
     return dict(armR=float(q[0]),foreR=float(q[1])),float(np.hypot(*f(q)))
+def ikp(P,pose,at):
+    """the same for his open hand: the palm to a place on his own torso"""
+    q=np.array([-20.,70.])
+    def f(q): M=P.solve(*PLACE,{**pose,'armR':q[0],'foreRo':(q[1],0,0,-1,1)},False,0,1.,0,5,0); return ((M['foreRo']@np.array([205.,560.,1.]))-(M['torso']@np.array([*at,1.])))[:2]
+    for _ in range(80):
+        e=f(q); J=np.stack([(f(q+d)-e)/1. for d in(np.array([1.,0]),np.array([0,1.]))],1); q=q+np.clip(np.linalg.solve(J.T@J+2.*np.eye(2),-J.T@e),-12,12); q[0]=min(40,max(-90,q[0]))
+        if np.hypot(*e)<.3: break
+    return dict(armR=float(q[0]),foreRo=float(q[1])),float(np.hypot(*f(q)))
 READY=[False]
 def ready(P):
     if READY[0]: return
     READY[0]=True
-    for b in B:
+    for b in B+NB:
+        if 'palm' in b: a,e=ikp(P,b['pose'],b.pop('palm')); a['foreRo']-=360.; b['pose']={**b['pose'],**a}; b['err']=e      # minus a full turn: the hand goes UP and over to the breast, never down past his lap
         if 'hand' in b: a,e=ik(P,b['pose'],b['hand']); b['pose']={**b['pose'],**a,'foreRo':a['foreR']-10.}; b['err']=e; del b['hand']
-def state(t,P,place=PLACE,rot=0.):
+def state(t,P,place=PLACE,rot=0.,L=None):
     """pose, face, swap, what is shown, the angle of the Compass"""
-    ready(P); p=math.floor(t*8+1e-6)/8; a=beats(t,B,blink=False); pose=dict(a['pose']); lk=a_look(t); h=pose.get('head',0.); pose['head']=((h[0] if isinstance(h,tuple) else h),0,0,-lk,1)
+    ready(P); p=math.floor(t*8+1e-6)/8; L=L or B; a=beats(t,L,blink=False); pose=dict(a['pose']); lk=a_look(t,L); h=pose.get('head',0.); pose['head']=((h[0] if isinstance(h,tuple) else h),0,0,-lk,1)
     for n in('foreLo','foreRo'):
-        if n in pose and a_look(t)==1 and not(n=='foreLo' and (SEEN<=p<GREY or p>=TURN+.125)): f=pose[n]; pose[n]=((f[0] if isinstance(f,tuple) else f),0,0,-1,1)      # thumb up
+        if n in pose and lk==1 and not(n=='foreLo' and (SEEN<=p<GREY or p>=TURN+.125)): f=pose[n]; pose[n]=((f[0] if isinstance(f,tuple) else f),0,0,-1,1)      # thumb up
     M=P.solve(*place,pose,False,rot,1.,0,5,t); w=a['ca']+(19.4 if p>=S0-1e-6 else -19.8)-rotation(M['handR']); w=(w+90)%180-90; pose['handR']=pose.get('handR',0.)+max(-55,min(55,w))      # the fist lies round the leg, its fingers across it
     sw=dict(a['swap'])
     if any(abs(p-b)<.01 for b in BLINK): sw['eyes']='closed'
     return dict(pose=pose,face=a['face'],swap=sw,show=(a['show'],) if a['show'] else (),i=a['i'],ca=a['ca'],fl=a['fl'],gy=a['gy'],g=p>=S0-1e-6)
-BLINK=(4.875,7.5,21.75)
-def a_look(t):
+BLINK=()
+def a_look(t,L=None):
     p=math.floor(t*8+1e-6)/8; v=1
-    for b in B:
+    for b in L or B:
         if p>=b['t']+.125-1e-6 or b['t']==0: v=b['look']
     return v
 def has(t): return math.floor(t*8+1e-6)/8<OFF      # he still holds it

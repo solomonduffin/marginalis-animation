@@ -1,4 +1,4 @@
-"""the red suns: true sections of the hand, painted like a sawn trunk with a gold rim; and the night"""
+"""the golden suns: true sections of the hand, painted as burnished gold leaf with engraved rings and rays; and the night"""
 import math,numpy as np,cv2
 from kit import *
 import clock as K
@@ -9,30 +9,36 @@ def noise(h,w):
         r=np.random.default_rng(3); f=lambda s: (lambda a:a/a.std())(cv2.GaussianBlur(r.normal(size=(h,w)).astype(np.float32),(0,0),s)); _n['n']=f(11.)*.6+f(3.)*.4; _n['w']=f(16.); _n['f']=f(1.1)
     return _n['n'],_n['w'],_n['f']
 def paint(L):
-    """RGBA picture of the closed lines L (page units)"""
-    w,h=round((BX[1]-BX[0])*PPU),round((BX[3]-BX[2])*PPU); m=np.zeros((h*2,w*2),np.uint8)
-    for c in L: cv2.fillPoly(m,[np.int32(np.stack([(c[:,0]-BX[0])*PPU*2,(BX[3]-c[:,1])*PPU*2],1)*16)],255,cv2.LINE_AA,4)
-    a=cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA)/255.; m2=(m>127).astype(np.uint8); d=cv2.resize(cv2.distanceTransform(m2,cv2.DIST_L2,5)-cv2.distanceTransform(1-m2,cv2.DIST_L2,5),(w,h),interpolation=cv2.INTER_AREA)/2.      # px inside
-    n,wv,fi=noise(h,w); D=d+wv*1.1+n*.7; o=np.zeros((h,w,4),np.float32); near=d>-26
-    if not near.any(): return None
-    ys,xs=np.where(near); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; s=np.s_[y0:y1,x0:x1]; d,D,n,fi=d[s],D[s],n[s],fi[s]
-    sp=9.4; q=(D-12)/sp; i=np.floor(q); fr=q-i; j=(np.sin(i*12.9898)*43758.5453)%1; red=np.array([186,34,22.])*(1+.09*n+.05*fi)[...,None]*(.90+.22*j)[...,None]; red+=np.clip(D/90,0,1)[...,None]*np.array([26,8,-2.])
-    ring=np.clip(1-abs(fr-.5)*2/(.30+.22*j),0,1); red=red*(1-.50*ring[...,None]); hi=np.clip(1-abs(fr-.12)*9,0,1); red+=hi[...,None]*np.array([26,14,8.])
-    c=red; band=lambda a,b: (np.clip(D-a+.5,0,1)*np.clip(b-D+.5,0,1))[...,None]
-    k=band(8.2,11.5); c=c*(1-k)+np.array([70,14,10.])*k; g=np.array([226,172,62.])*(1+.16*fi+.10*n)[...,None]+np.clip(1-abs(D-5.6)/1.6,0,1)[...,None]*np.array([30,40,60.]); k=np.clip(8.4-D,0,1)[...,None]; c=c*(1-k)+g*k; k=np.clip(1.9-D,0,1)[...,None]; c=c*(1-k)+np.array([66,34,14.])*k
-    al=np.clip(D+1.,0,1); gl=.30*np.exp(-np.clip(-d,0,99)/7.)*(d<1); A=np.maximum(al,gl); cc=np.where((al>gl)[...,None],c,np.array([120,34,16.])); return np.dstack([cc.clip(0,255),A*255]).astype(np.uint8),(x0,y0)
+    """RGBA picture of the closed lines L (page units): suns of burnished gold leaf, engraved with fine rings and rays, dark blue outline"""
+    w,h=round((BX[1]-BX[0])*PPU),round((BX[3]-BX[2])*PPU); O=np.zeros((h,w,4),np.float32); n,wv,fi=noise(h,w); any_=False
+    for l in L:
+        q=np.stack([(l[:,0]-BX[0])*PPU,(BX[3]-l[:,1])*PPU],1); x0,y0=np.maximum(np.floor(q.min(0)).astype(int)-8,0); x1,y1=np.minimum(np.ceil(q.max(0)).astype(int)+9,(w,h))
+        if x1-x0<4 or y1-y0<4: continue
+        any_=True; m=np.zeros(((y1-y0)*2,(x1-x0)*2),np.uint8); cv2.fillPoly(m,[np.int32((q-[x0,y0])*32)],255,cv2.LINE_AA,4); m2=(m>127).astype(np.uint8); d=cv2.resize(cv2.distanceTransform(m2,cv2.DIST_L2,5)-cv2.distanceTransform(1-m2,cv2.DIST_L2,5),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA)/2.
+        M=cv2.moments(m); c=np.array([M['m10'],M['m01']])/max(M['m00'],1)/2; yy,xx=np.mgrid[:y1-y0,:x1-x0].astype(np.float32); r=np.hypot(xx-c[0],yy-c[1]); th=np.arctan2(yy-c[1],xx-c[0]); R=np.maximum(r+np.maximum(d,0),1); rho=r/R; S_=float(np.sqrt(max(M['m00'],1)/4/255/np.pi)); s=np.s_[y0:y1,x0:x1]; f_=fi[s]; n_=n[s]     # rho: 0 middle, 1 rim, follows the outline
+        sheen=.5+.5*np.cos(((xx-c[0])*.8+(yy-c[1])*1.0)/max(S_,8)*1.9+.75); g=np.array([222,160,38.])+sheen[...,None]*np.array([33,66,92.])+f_[...,None]*3.; g*=(1+.030*n_)[...,None]; pj=((xx-c[0])*.62+(yy-c[1])*.78)/max(S_,4); g+=(np.exp(-((pj+.42)/.20)**2)+.45*np.exp(-((pj-.50)/.10)**2))[...,None]*np.array([26,44,74.])      # the glint of burnished leaf
+        inner=.40; outer=.84; band=(rho>inner)&(rho<outer); u=(rho-inner)/(outer-inner); k=16; ph=th/(2*np.pi)*k; tri=abs(ph-np.floor(ph)-.5)*2     # 16 rays, 0 on the axis of a ray, 1 between two
+        edge=(1-u)*.98; px=2*np.pi*r/k/2; e=(tri-edge)*px; gap=np.clip(e+.5,0,1)*band                                                          # the ground between the rays is a deeper gold with fine rings
+        g=g*(1-gap[...,None]*np.array([.20,.30,.52])); rl=np.clip(1.05-abs((r%5.2)-2.6)*1.0,0,1)*gap*.5; ln_=np.maximum(rl,np.clip(1.5-abs(e),0,1)*band*(S_>16)); ln_=np.maximum(ln_,np.clip(.95-abs(tri*px),0,1)*band*(u<.8)*.55*(S_>30))
+        for a_,wd in((inner,1.5),(inner*.86,.9),(outer,1.5),(outer+.045,.9)): ln_=np.maximum(ln_,np.clip(wd-abs(rho-a_)*R,0,1)*(S_>12))
+        ln_=np.maximum(ln_,np.clip(1.-abs((r%6.)-3.),0,1)*(rho<inner*.8)*.45*(S_>30)); g=g*(1-.72*ln_[...,None])+np.array([112,66,16.])*.72*ln_[...,None]
+        ow=min(4.6,1.2+S_*.09); o=np.clip(ow-d-.0+.5+.5*n_,0,1)[...,None]; g=g*(1-o)+np.array([16,25,68.])*o; al=np.clip(d+1.2,0,1); P=O[s]; al3=al[...,None]; P[...,:3]=P[...,:3]*(1-al3)+g*al3; P[...,3]=np.maximum(P[...,3],al)
+    if not any_: return None
+    ys,xs=np.where(O[...,3]>0)
+    if not len(ys): return None
+    y0,y1,x0,x1=max(ys.min()-1,0),ys.max()+2,max(xs.min()-1,0),xs.max()+2; Z=O[y0:y1,x0:x1].copy(); Z[...,3]*=255; Z[...,:3]/=np.maximum(Z[...,3:]/255,.02); return Z.clip(0,255).astype(np.uint8),(x0,y0)
 _c={}
 def tex(S,t,z):
     P=S.H.world(t,z>0); L=S.H.section(P,z); return paint(L) if L else None
 def draw(S,t,z=0.):
     """on the page"""
-    if K.level(t)>2.37 or 8.<t<9.75: return
+    if K.level(t)>2.37 or K.C1<t<8.7: return
     r=tex(S,t,z)
     if r is None: return
     im,(x0,y0)=r; T=S.tex(im,key=('L','disc')); S.junk.append(('L','disc')); X=BX[0]+x0/PPU; Y=BX[3]-y0/PPU; S.sprite(T,X*360,-Y*360,scale=360/PPU,anchor=(0,0))
 def torn(S,t):
     """while the fingers stand in the sheet: the vellum torn and turned up round each of them, dark where it touches"""
-    k=K.sm(6.75,7.7,t)*(1-K.sm(10.0,10.55,t))
+    k=K.sm(K.C0,6.85,t)*(1-K.sm(8.95,9.2,t))
     if k<.01: return
     L=S.H.section(S.H.world(t,False),0.); w,h=round((BX[1]-BX[0])*PPU),round((BX[3]-BX[2])*PPU); m=np.zeros((h,w),np.uint8); q=[np.stack([(c[:,0]-BX[0])*PPU,(BX[3]-c[:,1])*PPU],1) for c in L]
     for c in q: cv2.fillPoly(m,[np.int32(c*16)],255,cv2.LINE_AA,4)
@@ -44,8 +50,8 @@ def torn(S,t):
         near=np.hypot(xx-o[0],yy-o[1])<R*1.9; W=np.where(near,(5+36*saw*hp[j])*min(1.,R/90)*(.35+.65*k)*(1+.10*n),W)      # torn flaps of unequal width, straight-edged
         for a_ in q_[:-1]+g[-1]:                                             # the tears run on into the picture between the flaps
             l=R*r.uniform(1.18,1.6); P=[o+np.array([np.cos(a_+e),np.sin(a_+e)])*f for f,e in((R*1.02,0),(R*1.14,r.normal()*.05),(l,r.normal()*.10))]; [cv2.line(I,tuple(int(v*8) for v in P[j_]),tuple(int(v*8) for v in P[j_+1]),1.,3-j_,cv2.LINE_AA,3) for j_ in(0,1)]
-    e=W+n*1.6-d; lip=np.clip(e+.5,0,1)*(d>0); D=np.clip(-e,0,99); f=np.clip(d/np.maximum(W,1),0,1); c=np.array([244,228,190.])*(.62+.40*f+.03*n+.03*fi)[...,None]; ink=np.clip(2.2-abs(e),0,1)*(d>0); c=c*(1-ink[...,None])+np.array([62,40,22.])*ink[...,None]; ct=np.exp(-d/4.5); c=c*(1-.8*ct[...,None])+np.array([40,20,14.])*.8*ct[...,None]
-    al=np.maximum(np.maximum(lip,ink),0); sh=.62*np.exp(-D/17.)*(e<=0); a2=np.maximum(sh,I*.85); A_=np.maximum(al,a2); c=np.where((al>=a2)[...,None],c,np.array([26,26,16.])); ins=np.clip(1-d,0,1); c=np.where((m>0)[...,None],np.array([34,16,14.]),c); A_=np.where(m>0,.92,A_)*k
+    e=W+n*1.6-d; lip=np.clip(e+.5,0,1)*(d>0); D=np.clip(-e,0,99); f=np.clip(d/np.maximum(W,1),0,1); c=np.array([244,228,190.])*(.62+.40*f+.03*n+.03*fi)[...,None]; ink=np.clip(2.2-abs(e),0,1)*(d>0); c=c*(1-ink[...,None])+np.array([62,40,22.])*ink[...,None]; ct=np.exp(-d/4.5); c=c*(1-.8*ct[...,None])+np.array([30,26,24.])*.8*ct[...,None]
+    al=np.maximum(np.maximum(lip,ink),0); sh=.62*np.exp(-D/17.)*(e<=0); a2=np.maximum(sh,I*.85); A_=np.maximum(al,a2); c=np.where((al>=a2)[...,None],c,np.array([26,26,16.])); ins=np.clip(1-d,0,1); c=np.where((m>0)[...,None],np.array([20,22,34.]),c); A_=np.where(m>0,.92,A_)*k
     T=S.tex(np.dstack([c.clip(0,255),A_*255]).astype(np.uint8),key=('L','torn')); S.junk.append(('L','torn')); S.sprite(T,BX[0]*360,-BX[3]*360,scale=360/PPU,anchor=(0,0))
 def cap(S,t):
     """the slice at the height above which nothing is seen yet"""

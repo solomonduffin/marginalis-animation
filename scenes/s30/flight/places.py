@@ -48,7 +48,7 @@ def build(L,J):
     # ------------------------------------------------ WINTER: trunks, snow, the lit house
     for i,(n,s,u,h) in enumerate([('trunk0',76.6,1.75,8),('trunk1',78.5,-6.4,7.5),('trunk1',80,4.2,8),('w_ltree',83,6.6,8),('w_ltree',84.5,-8.8,7.6),('trunk1',86.8,2.8,8.5),('trunk0',90.5,-7.4,7.5),('w_oak',91,-7.5,9.5),('trunk0',92,3.9,7.5),('trunk1',95.,-6.6,8.5),('w_ltree',85,11,9),('w_ltree',89,-11,9),('w_oak',93,10,10),('w_ltree',80,-10,9),('w_ltree',94,15,9),('w_ltree',87,17,9),('w_ltree',83,-16,9)]): P(n,s,u,h,y=-.15,flip=i%3==1,tint=(.62,.66,.82) if n=='w_oak' else (.80,.86,1.02) if n[:2]=='tr' else (.75,.8,1.),cold=1.)
     for i in range(22): u=(6.2+1.7*(i//2)+R('we',i))*(1 if i%2 else -1); P('w_oak' if i%4==0 else 'w_ltree',95.4+1.6*R('wf',i),u,7.5+2.5*R('wg',i),y=-.2,flip=i%3==0,tint=(.55,.60,.78),cold=1.)      # the edge of the wood hides what burns behind it
-    P('sq_antler_big',75.2,.62,9.6,y=-.25,tint=(1.25,1.08,.98)); [P(('tuft0','tuft1','tuft2')[i%3],75.1-.12*(i%2),-1.7+.30*i+.1*R('lt',i),.34+.22*R('lh',i),tint=(1.0,.88,.5),lean=1.) for i in range(18)]; P('in_dog_dragon',97.5,-3.4,4.4,y=-.1,tint=(.85,.82,.85)); P('w_house',90,7.2,5.4,y=-.3,tint=(.95,.95,1.1),cold=1.); pass
+    P('sq_antler_big',75.2,4.7,9.6,y=-.25,tint=(1.25,1.08,.98)); [P(('tuft0','tuft1','tuft2')[i%3],75.1-.12*(i%2),2.4+.30*i+.1*R('lt',i),.34+.22*R('lh',i),tint=(1.0,.88,.5),lean=1.) for i in range(18)]; P('in_dog_dragon',97.5,-3.4,4.4,y=-.1,tint=(.85,.82,.85)); P('w_house',90,7.2,5.4,y=-.3,tint=(.95,.95,1.1),cold=1.); pass
     P('wblue',87.6,1.5,1.2,cold=1.)
     # ------------------------------------------------ THE GOOD VALLEY, folded: walls of ploughland and meadow stand up, everything on them leans
     P('castle',114,-9.5,10,lean=.55,y=-1.4); burn(L,113.8,-11,5,6.6,3,2.6); P('knoll',119,9.5,9,lean=.5,y=-.8); P('town0',124,-15,9,lean=.4); burn(L,123.8,-15,6,5,3,3); P('town1',121,17,8,lean=.4); burn(L,120.8,17,5,5,3,3)
@@ -163,7 +163,7 @@ def movers(S,W,t,p,c):
     if 8.<t<11.5: s=103+9.*(t-8.5); g('whitehorse',s,-3.3+1.9*math.exp(-((t-8.2)/.28)**2)-9.*max(0.,t-8.6)**1.3,2.5,y=.35*(k%4<2),rot=-14 if k%4<2 else 8,tint=(1.,.95,.92),flip=False)
     if 9.7<t<11.: s=F.CS(t)+7*(t-10.)*1.25-1.; g('lens_us',s,2.5+.2*(t-10),2.3,y=1.2+.15*(k%2),rot=10*(k%2)-5,tint=(.85,.8,.8))
     return one(S,W,rows) if rows else one(S,W,[('statue',0,-99,0,.1,None,0,False,(1,1,1),0,0)])
-DR=(('kk_drum_fish',9.95,-2.6,-1.3,3.4,1.5,'m'),('red_shaggy',10.1,2.7,-1.5,3.4,1.9,'m'),('jug_man',10.35,-2.9,-.9,3.6,1.7,'o'),('in_dog_dragon',10.65,-3.0,1.2,3.5,2.0,'o'),('hood_drinker',10.95,-2.6,-.2,3.4,1.6,'o'),('white_runner',11.1,-3.1,1.5,3.4,1.6,'o'),('horn_hunter',11.55,3.0,-1.1,3.6,1.7,'m'),('beak_hood',11.8,3.4,.6,3.4,1.6,'m'),('feather_bird',12.1,3.0,1.0,3.4,1.5,'m'),('cn_leaner',12.5,3.7,1.3,3.6,1.9,'m'),('red_shaggy',13.0,3.5,-1.0,3.5,1.9,'m'))
+DR=(('kk_drum_fish',9.95,-2.6,-1.3,3.4,1.5,'m'),('red_shaggy',10.1,2.7,-1.5,3.4,1.9,'m'),('jug_man',10.35,-2.9,-.9,3.6,1.7,'o'),('in_dog_dragon',10.65,-3.0,1.2,3.5,2.0,'o'),('hood_drinker',10.95,-2.6,-.2,3.4,1.6,'o'),('white_runner',11.1,-3.1,1.5,3.4,1.6,'o'),('horn_hunter',11.55,3.0,-1.1,3.6,1.7,'m'),('beak_hood',11.8,3.4,.6,3.4,1.6,'m'),('feather_bird',12.1,3.0,1.0,3.4,1.5,'m'),('kk_frog_lamp',12.5,3.7,1.3,3.6,1.9,'m'),('red_shaggy',13.0,3.5,-1.0,3.5,1.9,'m'))
 def draught(S,W,t,k,rows):
     """hell: large ones are torn past the lens. Until the statue is in ('o') they fly on the left and over the roof of the giant, so that nothing covers the mouth; then into the mouth ('m'), from the right, for he stands on the left.
     11.9 to 12.5 the Compass falls, gold, before the dark sky, and stands in the ground; 12.6 the Marotte comes, alone in the middle: she turns her face to us, hangs, and is gone"""
@@ -186,10 +186,10 @@ def draught(S,W,t,k,rows):
 def marotte(S,W,t):
     """she is torn out past him by the current, tumbles over the crowd, turns her face to us (12.875 to 13.125), and is gone into the mouth. Gives (depth, function) or nothing"""
     p=step(t)
-    if not 12.625<=p<13.5: return None
-    x,y,z,h,ro=[keys_(p,[(12.625,(-.62,.30,5.2,3.6,-120)),(12.75,(-.10,.50,4.0,3.8,-62)),(12.875,(.16,.42,3.0,4.,-27)),(13.,(.36,.20,2.7,4.,-11)),(13.125,(.56,.14,2.6,4.,3)),(13.25,(.86,.24,2.8,4.,19)),(13.375,(1.55,.9,5.,4.,105))],j) for j in range(5)]
+    if not 12.625<=p<14.: return None
+    x,y,z,h,ro=[keys_(p,[(12.625,(-.62,.30,5.2,3.6,-120)),(12.75,(-.10,.50,3.6,3.8,-62)),(12.875,(.16,.24,2.3,4.,-24)),(13.,(.22,.12,1.95,4.,-10)),(13.125,(.24,.10,1.9,4.,-7)),(13.25,(.25,.13,1.88,4.,-10)),(13.375,(.27,.11,1.86,4.,-6)),(13.5,(.29,.14,1.86,4.,-9)),(13.625,(.34,.12,1.9,4.,-4)),(13.75,(.80,.24,2.5,4.,19)),(13.875,(1.55,.9,5.,4.,105))],j) for j in range(5)]
     P=W.C+np.array(W.r0)*x+np.array(W.f0)*z; P[1]=W.C[1]+y; q=W.project(P); a=math.radians(-W.roll); X,Y=q[0]*math.cos(a)-q[1]*math.sin(a),q[0]*math.sin(a)+q[1]*math.cos(a); s=h*W.foc/q[2]; b=math.radians(ro)      # x,y: her FACE
-    return z,lambda:S.mar30.draw(X-math.sin(b)*s*.86,Y+math.cos(b)*s*.86,s,t=t,rot=ro,face='shock',seed=5,tint=(1.12,1.02,1.0),shadow=.4,rim=.3)
+    return z,lambda:S.mar30.draw(X-math.sin(b)*s*.86,Y+math.cos(b)*s*.86,s,t=t,rot=ro,face='shock',swap={'eyes':'left'},seed=5,tint=(1.12,1.02,1.0),shadow=.4,rim=.3)
 def keys_(p,K,j): return [v[j] for a,v in K if p>=a-1e-6][-1]
 def one(S,W,rows):
     """cards placed directly: name,X,Y,Z,h,w(None),rot,flip,tint,a,mode"""
@@ -197,7 +197,8 @@ def one(S,W,rows):
     for row in rows:
         nme,x,y,z,h,w,rot,flip,tint,a,mode=row[:11]; q=J[nme]; cu=row[11] if len(row)>11 else None; U=q['uv']; uv=U if cu is None else [U[0]+(U[2]-U[0])*cu[0],U[1]+(U[3]-U[1])*cu[1],U[0]+(U[2]-U[0])*cu[2],U[1]+(U[3]-U[1])*cu[3]]; w=(w if w else h*q['w']/q['h'])*(-1 if flip else 1); c,s=math.cos(math.radians(rot)),math.sin(math.radians(rot)); o['pos'].append((x,y,z)); o['right'].append((ri*c-up*s)*w); o['up'].append((up*c+ri*s)*h); o['uv'].append(uv); o['col'].append((*tint,a)); o['ex'].append((q['layer'],mode,.3,0)); o['arr'].append(q['arr'])
     return {k:np.array(v,float) if k!='arr' else np.array(v) for k,v in o.items()}
-BEAR=['div_akvan_bearer','div_white_lifter','cn_rock_lifter','d_laundry','div_yellow_lifter','kk_pink_oneeye']
+BEAR=['bear0','bear3','bear1','bear5','bear4','bear2']      # devils of the old vignettes, arms up under the beam (bake_bear.py)
+BEAR0=['div_akvan_bearer','div_white_lifter','cn_rock_lifter','d_laundry','div_yellow_lifter','kk_pink_oneeye']
 def house(t):
     """the crooked house runs beside us on its two legs, as fast as we fly, in the right third; then it turns off"""
     d=float(np.interp(t,[7.6,8.4,8.9,9.3,9.8,10.2,12.],[24,15,10.5,8.4,7.8,9.5,24])); return F.CS(t)+d,F.CU(t)+float(np.interp(t,[7.6,8.6,9.1,9.7,10.0,10.3,12.],[4.6,4.2,4.2,4.0,5.2,8.9,30.]))
@@ -213,7 +214,7 @@ def litter(S,W,t,p,at,inn):
     lo=float(F.sm(10.3,10.9,t)); wade=.50*float(F.sm(17.5,19.,s)*(1-F.sm(47.5,48.5,s)))
     y=y-wade; x,z=c(0,.5); rows.append(('statue',x,y-1.+up_,z,6.6*Z_,6.6*Z_,0,False,(1.0,.42,.08),hg*f*(1+.35*lo),2)); rows.append(('statue',x,y+.2+up_,z,3.2*Z_,3.2*Z_,0,False,(1.2,.62,.18),hg*f,2))
     for i,du in enumerate((-.95,-.55,.05,.55,1.0,.25)):
-        x,z=c(du*Z_*(1.35 if up_>.2 else 1.)+(0 if abs(ti)<20 or up_>.2 else -.30*(du<0)),.18 if i%2 else -.22); n=BEAR[i]; hop=(.07+.42*(up_>.2))*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop-(dn if du<.3 else dn*.3),z,1.12*Z_,None,(8+10*(dn>.2 or up_>.2))*((k+i)%2)-4+(22*du if up_>.2 else 0)-(16 if dn>.2 and du<0 else 0),i%2==1,(.95,.85,.8),f,0))
+        x,z=c(du*Z_*(1.35 if up_>.2 else 1.)+(0 if abs(ti)<20 or up_>.2 else -.30*(du<0)),.18 if i%2 else -.22); n=(BEAR if p>=.25 else BEAR0)[i]; hop=(.07+.42*(up_>.2))*((k+i)%2); rows.append((n,x,y-1.02*Z_+hop-(dn if du<.3 else dn*.3),z,1.12*Z_,None,(8+10*(dn>.2 or up_>.2))*((k+i)%2)-4+(22*du if up_>.2 else 0)-(16 if dn>.2 and du<0 else 0),i%2==1,(.95,.85,.8),f,0))
         if wade>.1:      # they wade: water flies from every step
             for m in range(7): q=((t*3.2+R('wq',i,m))%1.); j=int(t*3.2+R('wq',i,m)); a_=(R('wa',i,m,j)-.5)*1.1; xx,zz=c(du+a_*q-.05,-.30); sz=.05+.09*R('wz',i,m,j); rows.append(('statue',xx,y-1.02+wade+(1.5*R('wh',i,m,j)+.5)*q-1.7*q*q,zz,sz,sz,0,False,(1.10,1.0,.72),.9*(1-q),5))
     x,z=c(0,0); rows.append(('beam',x,y-.06+b-dn*.5,z,.16*Z_,2.7*Z_,ro+(ti*.35 if up_<.2 else (-17,12)[k%2]),False,(.75,.5,.3),f,0)); hh=2.15*Z_; a=math.radians(ti); lift=.45*abs(math.sin(a)) if up_<.2 else 0.

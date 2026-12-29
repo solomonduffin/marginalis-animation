@@ -8,13 +8,12 @@ import numpy as np
 import kit.page as KP
 from timing import *
 import jokes18 as JK
-sys.path.insert(0,'scenes/s12'); sys.path.insert(0,'scenes/s13')
+sys.path.insert(0,'scenes/s13')
 A='assets/cut/s18/'; VIO=(.62,.44,1.05)
 def setup(S):
-    from form import Form
     from angels import Angels
     import importlib.util; sp=importlib.util.spec_from_file_location('dm18g','scenes/t_drolleries/moves.py'); S.dm=importlib.util.module_from_spec(sp); sp.loader.exec_module(S.dm)
-    S.form=Form(S); S.form.im.update(body=A+'form_body.png',breast=A+'form_breast.png',hair=A+'form_hair.png'); [S.tex(v) for v in S.form.im.values()]; S.an=Angels(S); S.hellp=np.load('assets/cut/s10/hell_paths.npy',allow_pickle=True).item(); [S.tex('assets/cut/s10/hell_'+n+'.png') for n in('up','low','devil_body','devil_leg')]; S.tex(A+'hide.png'); S.tex(A+'geometer.png'); [S.tex(A+f'reader/{n}.png') for n in[f'hand{i:02d}' for i in range(15)]+[f'leaf{i:02d}' for i in range(29)]]; [S.tex(CL+f'cloud{i}.png') for i in range(3)]; S.comp18=Puppet(S,'assets/cut/fool/compass')
+    S.an=Angels(S); S.hellp=np.load('assets/cut/s10/hell_paths.npy',allow_pickle=True).item(); [S.tex('assets/cut/s10/hell_'+n+'.png') for n in('up','low','devil_body','devil_leg')]; S.tex(A+'hide.png'); S.tex(A+'geometer.png'); [S.tex(A+f'reader/{n}.png') for n in[f'hand{i:02d}' for i in range(15)]+[f'leaf{i:02d}' for i in range(29)]]; [S.tex(CL+f'cloud{i}.png') for i in range(3)]; S.comp18=Puppet(S,'assets/cut/fool/compass')
 def row(p,R):
     """the last row that has begun: R=[(time, values...)]; None before the first"""
     q=[r for r in R if p>=r[0]-1e-6]; return q[-1][1:] if q else None
@@ -48,7 +47,7 @@ SH=dict(shadow=.42,shadow_off=(26,44),shadow_blur=26)
 SHUT_=(-46,37); H_=HELL; B_=BOW1; C10='assets/cut/s10/'; HI=np.array([1100.,640.])
 #   it comes with open jaws, fire and devils, and STOPS at the edge; shuts its mouth: the fire is out; lowers its head to him, and stays so; then it goes in by itself, low, like a dog
 HM=[(H_,1300,60,.50,0,-10,5,1,-1),(H_+.125,1140,52,.50,0,-7,3,1,-1),(H_+.25,1010,60,.50,0,-10,5,1,-1),(H_+.375,905,52,.50,0,-7,3,1,-1),(H_+.5,830,60,.50,0,-5,2,1,-1),(H_+.625,800,60,.50,0,0,0,1,-1),
-    (B_,800,60,.50,0,-13,9,1,-1),(B_+.125,800,60,.50,0,-26,20,1,-1),(B_+.25,800,62,.50,0,*SHUT_,0,-1),(B_+.375,792,78,.50,-6,*SHUT_,0,-1),(B_+.5,782,104,.50,-14,*SHUT_,0,-1),(B_+.625,778,112,.50,-17,*SHUT_,0,-1)]+[(B_+.75+.125*i,*v) for i,v in enumerate([(690,100,.46,-12,*SHUT_,0,-1),(560,92,.40,-8,*SHUT_,0,-1),(420,84,.33,-5,*SHUT_,0,-1),(290,80,.25,-3,*SHUT_,0,-1),(180,80,.175,0,*SHUT_,0,.35),(90,82,.10,0,*SHUT_,0,.7)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
+    (B_,800,60,.50,0,-13,9,1,-1),(B_+.125,800,60,.50,0,-26,20,1,-1),(B_+.25,800,62,.50,0,*SHUT_,0,-1),(B_+.375,792,78,.50,-6,*SHUT_,0,-1),(B_+.5,782,104,.50,-14,*SHUT_,0,-1),(B_+.625,778,112,.50,-17,*SHUT_,0,-1)]+[(B_+.875+.125*i,*v) for i,v in enumerate([(690,100,.46,-12,*SHUT_,0,-1),(560,92,.40,-8,*SHUT_,0,-1),(420,84,.33,-5,*SHUT_,0,-1),(290,80,.25,-3,*SHUT_,0,-1),(180,80,.175,0,*SHUT_,0,.35),(90,82,.10,0,*SHUT_,0,.7)])]+[(HELLG,0,0,0,0,0,0,0,2.)]
 RED='''uniform sampler2D g; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 c=texture(g,v); float l=clamp(dot(c.rgb,vec3(.42,.42,.16))*1.15,0.,1.3); float h=smoothstep(.0,.5,c.b-c.r); vec3 k=mix(vec3(.09,.012,.02),vec3(.66,.055,.025),smoothstep(.02,.34,l)); k=mix(k,vec3(1.0,.30,.05),smoothstep(.30,.66,l)*(1.-.45*h)); k=mix(k,vec3(1.08,.72,.26),smoothstep(.68,1.0,l)); return vec4(k,c.a); }'''
 def _turn(q,a): r=math.radians(a); c,s=math.cos(r),math.sin(r); q=np.asarray(q,float); return np.stack([q[...,0]*c-q[...,1]*s,q[...,0]*s+q[...,1]*c],-1)
 def beast(S,v,p,t):
@@ -96,36 +95,6 @@ def hell(S,p,ins,t,T=None):
     with S.group(keep=True) as g: beast(S,v,p,t)
     if not ins: g=shaped(S,g,k=.9,rad=90*v[2]/.5)
     flat(S,g,**(deep(v[7]) if ins else SH))
-# ---------------------------------------------------------------- the Form: x, y of the heart, stage units per scan pixel, arms open 0..1, deep
-F_=FORM
-FO=[(F_,0,-700,.162,1.,-1),(F_+.125,0,-440,.162,1.,-1),(F_+.25,0,-230,.162,1.,-1),(F_+.375,0,-90,.162,1.,-1),(F_+.5,0,-50,.162,1.,-1)]+[(GO2+.125*i,*v) for i,v in enumerate([(0,-10,.130,1.,-1),(0,40,.088,1.,.2),(0,76,.046,1.,.6)])]+[(FORMG,0,130,0,0,2.)]
-NODF=[(0,0.),(BOW2,.30),(BOW2+.125,.80),(BOW2+.25,1.06),(BOW2+.375,1.)]          # it bows its heads down to him, and stays bowed until it is home
-SEATC=[(2,-150,20,300,-6),(1,150,24,320,5),(0,0,52,330,0)]          # the clouds he sits on (the scan ends there in a straight line)
-def bent(S,F,x,y,k,n,fx):
-    """the tower of heads bows like a neck: tier by tier, each a little more than the one below it. n 0..1"""
-    Y=y-F.YH*k; M=np.eye(3); c=S.cam; hd=lambda d:dict(shadow=.45,shadow_off=(5,20),shadow_blur=12)
-    def tier(r):
-        if r<0:
-            for j in sorted(range(13),key=lambda j:-abs(j-6)): F.part(f'c{j}',x,Y,k,**fx)
-            return
-        L,Rr,C=F.rows()[r]
-        for side in(L,Rr): [F.part(m,x,Y,k,**fx) for m in reversed(side)]
-        F.part(C,x,Y,k,**fx)
-    for r,base in((3,2202),(2,1852),(1,1514),(0,1200),(-1,860)):
-        a=math.radians(-4.6*n); px,py=x,Y+base*k; q,s=math.cos(a),math.sin(a); M=M@np.array([[q,-s,px-q*px+s*py-3*n],[s,q,py-s*px-q*py+3*n],[0,0,1.]])
-        with S.group(keep=True) as g: tier(r)
-        t=g['tex']; z=1920/c[3]/t.size[0]; S.sprite_m(t,M@np.array([[z,0,c[0]-960/c[3]],[0,-z,c[1]+z*t.size[1]/2],[0,0,1.]]),**hd(r))
-def form(S,p,ins):
-    v=row(p,FO)
-    if p>=CLOSE1 or not v or v[4]>=2 or (v[4]>=0)!=ins: return
-    x,y,k,o,d=v; F=S.form; fx=deep(d) if d>=0 else {}
-    with S.group(keep=True) as g:
-        if o>0: F.wheel(x,y,k,o*1.2,0.,.08,.55,{**dict(bright=1.12,sat=1.15),**fx},dict(bright=1.02*fx.get('bright',1.)))
-        F.body(x,y,k,**fx); F.part('breast',x,y-F.YH*k,k,**fx); n=pick(p,NODF); q_=k/.162
-        F.part('hair',x,y-F.YH*k,k,**fx)
-        bent(S,F,x,y,k,n,fx); bank(S,SEATC,x,y+318*k/.162,k/.162,**({**fx,'tint':tuple(a*b for a,b in zip(fx['tint'],(1.1,1.02,.92)))} if fx else {}))
-    if d<0: g=shaped(S,g,k=.62,rad=26*k/.162,e0=(x,y+420*k,1190*k,1700*k),e1=(x-60*k*n,y-1645*k,1330*k,1150*k),hatch=.35)
-    flat(S,g,**(SH if d<0 else {}))
 # ---------------------------------------------------------------- the Reader (scene 33) in the place of the giant: the hand it has learned, right from the first, five fingers, palm up. There it copied his fist; here he lays his palm on it, and it keeps the print; it comes apart into leaves, the front one shows his open hand and tips once; the row runs home. It is no puppet: 24 pictures a second, no jitter
 RD='assets/cut/s18/reader/'; WH=700.; TOUCH=(-392.,198.); XH=TOUCH[0]-.080*WH; YH=TOUCH[1]-.030*WH          # width and middle of the picture of the hand (bake_reader.py): its fingers lie under his palm
 PRINT="""
@@ -157,7 +126,7 @@ def reader(S,t):
         u=clamp((t-CLOSE1+.10)/.46); u=1-(1-u)**3; k=lerp(.42,1.,u); x,y=lerp(60.,XH,u),lerp(96.,YH,u); dip=5*smooth(clamp((t-TIP+.03)/.09))*(1-smooth(clamp((t-LIFTP)/.2)))
         S.sprite(RD+f'hand{min(14,max(0,f)):02d}.png',x,y+dip,w=WH*k,shadow=.42,shadow_off=(14,30),shadow_blur=20)
         # rows of small lights run over his palm while it lies there; when he takes it away they stay: his open hand
-        a=np.array([[.135,.034],[-.020,.056]])*WH; P=np.array([x+.080*WH,y+dip+.030*WH])+CELLS@a; lie=clamp((t-TIP)/.45)
+        a=np.array([[.135,.034],[-.020,.056]])*WH; P=np.array([x+.080*WH,y+dip+.030*WH])+CELLS@a; lie=clamp((t-TIP-.125)/1.05)
         if TIP<=t<LEAF+.21: g=np.exp(-((CELLS[:,0]-1.15+2.5*lie)/.24)**2)*.9 if t<LIFTP else np.clip((t-LIFTP)*6-(1-CELLS[:,0])*.35,0,1)*(1-clamp((t-LEAF-.06)/.15)); q=np.stack([np.full(len(P),1.7),np.full(len(P),1.18),np.full(len(P),.46),g],1); S.points(P,np.tile([8.6,6.6],(len(P),1)),q,blend='add')
 # HOLDL (timing.py): so long the front leaf stands and shows his hand before it nods
 def tail(S,t):
@@ -197,7 +166,7 @@ def geometer(S,p,ins):
     x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); eye(S,x,y,w,p,fx); q=w/1060.; S.comp18.draw(x-106*q,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
 def draw(S,t,p,ins,T=None):
     if p<HELL or p>=max(ANGEL,GEOG): return
-    JK.queue(S,t,p,ins) if ins else None; hell(S,p,ins,t); JK.queue(S,t,p,ins) if not ins else None; form(S,p,ins)
+    JK.queue(S,t,p,ins) if ins else None; hell(S,p,ins,t); JK.queue(S,t,p,ins) if not ins else None
     if not ins: readerleaves(S,t)
     geometer(S,p,ins)
 # ---------------------------------------------------------------- the wind dies: the last leaves of the old border come loose and sink to the ground. Nothing flies into the hole

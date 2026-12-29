@@ -18,6 +18,7 @@ def setup(S):
     S.skyt=S.tex('assets/plates/s08/sky.png'); S.T_=np.array(table()+small()); S.T_[3]=(1858,969,.01); S.T_[4]=GREAT; S.nb=len(table()); S.beam=S.tex('assets/cut/s02/beam.png'); S.hats=[S.tex(CAST+f'hat_{n}.png') for n in('straw','mauve','grey')]+[S.tex('assets/cut/s02/cap_purple.png'),S.tex('assets/cut/s02/hat_pink.png')]; S.easel=S.tex('assets/cut/s02/easel_2.png'); S.book=S.tex('assets/cut/s02/book.png'); S.pot=S.tex('assets/cut/s02/pot.png'); S.basket=S.tex(CAST+'basket.png')
     S.mar=Puppet(S,'assets/cut/fool/marotte'); S.marS=Puppet(S,'assets/cut/fool/marotte_short'); S.king=Puppet(S,'assets/cut/fool/motley'); S.HJ=json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/hold.json'))); S.king.parts['foreLo'].update(img='../../s08/hold/foreLo.png',pivot=[400.,140.],scale=.5); S.king.parts['eyes']['faces']['golddn']='../../s08/hold/eyes_golddn.png'; [S.king.parts[p_]['faces'].update(v_) for p_,v_ in json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/face.json'))).items()]; [S.tex(os.path.join(S.king.dir,f_)) for p_ in('eyes','brows','mouth') for f_ in S.king.parts[p_]['faces'].values()]; S.tex('assets/cut/s08/hold/eyes_golddn.png'); S.J={}; [S.J.update(json.load(open(os.path.join(ROOT,BK,f'bk_{n}.json')))) for n in('poet','crowd','colossus','v2','c1')]; S.king.parts['robe']['img']='../../s08/hold/robe_open.png'; S.king.rig['hides']['robe']=[]; S.tex('assets/cut/s08/hold/robe_open.png'); fists(S,S.king); soft_nose(S,S.king); S.palm=S.tex(K+'hold/palm_c1.png')
     S.old=fists(S,Puppet(S,'assets/cut/fool/motley')); soft_nose(S,S.old); [S.old.parts[p_]['faces'].update(v_) for p_,v_ in json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/face.json'))).items()]
+    S.KJ=json.load(open(os.path.join(ROOT,'assets/cut/s08/karm/karm.json'))); [S.tex(f'assets/cut/s08/karm/{n_}.png') for n_ in sorted(set(S.KJ.values()))]
     S.sq=S.tex(np.full((8,8,4),255,np.uint8),key='sq'); y=np.linspace(-1,1,64); a=np.exp(-(np.abs(y)*2.6)**1.3)-math.exp(-2.6**1.3); im=np.zeros((64,8,4),np.uint8); im[...,:3]=255; im[...,3]=(a.clip(0,1)*255)[:,None]; S.glowt=S.tex(im,key='glowt'); w=np.full((16,8,4),255,np.uint8); w[0,:,3]=w[-1,:,3]=0; w[1,:,3]=w[-2,:,3]=130; S.white_=S.tex(w,key='wht'); yy,xx=np.mgrid[-1:1:96j,-1:1:96j]; mi=np.zeros((96,96,4),np.uint8); mi[...,:3]=255; mi[...,3]=(np.clip(1.12-np.hypot(xx,yy)*1.15+.10*np.sin(np.arctan2(yy,xx)*5+1)+.06*np.sin(np.arctan2(yy,xx)*9),0,1)**.8*255); S.mist=S.tex(mi,key='mist')
 # ------------------------------------------------ small tools
 def line(S,tex,a,b,w,z=0,**fx):
@@ -334,15 +335,24 @@ def leg(S,n,h,d,w=.30,img=None,**k):
     """one leg of the Compass from the hinge h to the point d; its length follows, as when it turns towards us"""
     J=S.HJ[n]; v=(d[0]-h[0],d[1]-h[1]); L=math.hypot(*v); S.sprite_m(HO+(img or n)+'.png',mat(h[0],h[1],math.degrees(math.atan2(-v[0],v[1])),w,L/J['len'])@mat(0,0,-J['ang'],1,1,*J['pivot']),**k)
 A0=math.radians(212)                                                                # where the drawing point starts on the ring
+KA,CX,CY=.76,-520.,0.                                                               # the pictures of his arm (bake_kingarm.py): size of one pixel, place of the left upper corner
+_F=json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/hold.json')))['fist']
+def grip(p):
+    """where the Compass and the fist are: middle point, drawing direction, hinge, lean, matrix of the fist, wrist"""
+    lift=np.array(pick(p,[(0,(-330,470)),(SET+.125,(-210,250)),(SET+.25,(-80,60)),(SET+.375,(-22,14)),(SET+.5,(0,0)),(MAD,(-60,90)),(MAD+.125,(-190,300)),(MAD+.25,(-330,520))]),float); c=np.array([QX,QY])+lift
+    ph=A0+2*math.pi*drawn(p); u=np.array([math.cos(ph),math.sin(ph)]); h=c+np.array([-138.,128.])+u*np.array([62.,50.]); lean=52+13*math.cos(ph-math.radians(315)); Mf=mat(h[0],h[1],lean,-KS,KS,*_F['hinge']); return c,u,h,lean,Mf,(Mf@np.array([*_F['wrist'],1.]))[:2]
+def king_arm(p):
+    """top of the shoulder, elbow, end of the cuff. The upper arm hangs from the shoulder, the elbow is low, the forearm goes up to the hand"""
+    w=grip(p)[5]; S0=np.array([-300.,226.]); L1,L2=285.,392.; d=w-S0; n=float(np.hypot(*d)); a=math.acos(min(1.,max(-1.,(L1*L1+n*n-L2*L2)/(2*L1*n)))) if n<L1+L2 else 0.; b=math.atan2(d[1],d[0])+a; E=S0+L1*np.array([math.cos(b),math.sin(b)])
+    if w[1]>240: E=np.array([w[0]-190.,w[1]+190.])                                  # the hand is still low: the elbow is below the picture
+    v=(w-E)/np.hypot(*(w-E)); return S0,E,w+v*16
 def compass(S,t,dk):
     """he holds it in his fist from first to last. One point stands in the middle of the face; the hinge leans out towards us, over his hand; hand, arm and the other point go round together, a pose at a time: HE draws. The ring closes, and the face goes out"""
     p=step(t)
     if p<SET or p>=MAD+.375: return
-    lift=np.array(pick(p,[(0,(-330,470)),(SET+.125,(-210,250)),(SET+.25,(-80,60)),(SET+.375,(-22,14)),(SET+.5,(0,0)),(MAD,(-60,90)),(MAD+.125,(-190,300)),(MAD+.25,(-330,520))]),float); c=np.array([QX,QY])+lift; k=dict(tint=(dk,dk*.95,dk*.88)); gd=dict(edge=0.,contrast=1.12,shadow=.5,shadow_off=(8,14),shadow_blur=12,glint=.12*dk,**k)
-    ph=A0+2*math.pi*drawn(p); u=np.array([math.cos(ph),math.sin(ph)]); h=c+np.array([-138.,128.])+u*np.array([62.,50.]); B_=c+R1*u; lean=52+13*math.cos(ph-math.radians(315)); F=S.HJ['fist']; Mf=mat(h[0],h[1],lean,-KS,KS,*F['hinge'])
-    w=(Mf@np.array([*F['wrist'],1.]))[:2]; el=np.array([-470.,430.]); d=el-w; ln=float(np.hypot(*d))
-    leg(S,'legB',h,B_,**gd); leg(S,'legA',h,c,img='legA_c2',**gd); S.sprite_m(HO+'fist_c1.png',Mf,edge=.85,shadow=.45,shadow_off=(-7,13),shadow_blur=15,**k)
-    S.sprite_m(HO+'sleeveL.png',mat(w[0],w[1],math.degrees(math.atan2(d[1],d[0]))-180,-max(.66,ln/752),.44,*S.HJ['sleeveL']['cuff']),edge=.85,shadow=.5,shadow_off=(-4,16),shadow_blur=18,**k)
+    c,u,h,lean,Mf,w=grip(p); k=dict(tint=(dk,dk*.95,dk*.88)); gd=dict(edge=0.,contrast=1.12,shadow=.5,shadow_off=(8,14),shadow_blur=12,glint=.12*dk,**k)
+    leg(S,'legB',h,c+R1*u,**gd); leg(S,'legA',h,c,img='legA_c2',**gd); S.sprite_m(HO+'fist_c1.png',Mf,edge=.85,shadow=.45,shadow_off=(-7,13),shadow_blur=15,**k)
+    S.sprite_m('assets/cut/s08/karm/'+S.KJ[str(round(p*8))]+'.png',mat(CX,CY,0,KA,KA,0,0),shadow=.5,shadow_off=(-4,16),shadow_blur=18,**k)      # his own red sleeve with the white fur
     S.sprite_m('assets/cut/fool/compass/joint.png',mat(h[0],h[1],lean,-.35,.35,144,129),**gd)
 def drawn(p): return min(1.,max(0.,(p-DRAW+.125)/(OUT_-DRAW))) if p>=DRAW else 0.
 def mirror(S,t):
@@ -371,8 +381,8 @@ def mirror(S,t):
         ring(S,P,R_,wd,1.6*fl,1.,a0=a0,a1=a0+360*fr); S.camera(X,Y,0,Z)
     if dk>0:
         a=beats(t,KB,soft=.4,seed=3); q=a['pose']; q['tasL']=q['tasR']=4+2*math.sin(p*5); lit=.35*fr+.65*(1-lamp)
-        with S.group(keep=True) as gk: kingAt(S,(a['x'],a['y']),HK,q,True,t,.3,face=a['face'],swap=a['swap'],tint=(dk*1.0,dk*.95,dk*.88),rim=.2*dk,parts_fx=dict(eyes=dict(emit=1.)))
-        compass(S,t,dk); dot(S,-250,330,170,420,(.02,.006,.008),.55*dk if SET+.125<=p<MAD+.25 else 0.); S.layer(gk)      # the arm comes out from under the robe
+        with S.group(keep=True) as gk: kingAt(S,(a['x'],a['y']),HK,q,True,t,.3,face=a['face'],swap=a['swap'],tint=(dk*1.0,dk*.95,dk*.88),rim=.2*dk,parts_fx=dict(eyes=dict(emit=1.))); compass(S,t,dk)
+        S.layer(gk)      # his arm lies in front of the robe and gets the same light
         if lit>0:
             with S.group(mask=gk['tex'],blend='add'): dot(S,a['x']+430,QY+30,1000,1150,(1.,.62,.20),.24*lit*dk)      # the light of the ring on him
     v=smooth(prog(t,IN_-.45,IN_)); S.post.update(vig=.62-.20*v,vcol=(.24+.06*v,.13+.07*v,.13+.07*v),bloom=.5-.08*v,sat=1.02)

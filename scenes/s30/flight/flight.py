@@ -85,7 +85,7 @@ TT=np.linspace(0,13.5,136); RUNNERS={'red','second','raker','woman22','wred','wb
 def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
 import places, jokes, legs, him, take
 def setup(S):
-    J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='rc'[k]) for k in(0,1)]; legs.ink(arr[1][J['sq_antler_big']['layer']])      # c: only in memory
+    J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='c') for k in(0,1)]; ox=arr[1][J['sq_antler_big']['layer']]; legs.ink(ox); legs.bark(ox,arr[1][J['trunk0']['layer']]); legs.swap(J,arr[0])      # c: only in memory
     sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.fix.pos0=S.fix.pos.copy(); S.mar30=Puppet(S,'assets/cut/fool/marotte'); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); take.setup(S); S.dot=J['flame0']
     print('cards that stand:',S.fix.n,'in the river:',S.riv.n)
 STARS=np.array([(360*rnd('sa',i),9+48*rnd('sb',i)**.8,.30+.62*rnd('sc',i)**3,i%14,360*rnd('sd2',i)) for i in range(420)])

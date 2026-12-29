@@ -203,7 +203,8 @@ def stage(S,t,actor=True):
         S.points([[-490,474],[-520,462]],[[1000,250],[620,120]],[(.105*kc,.180*kc,.164*kc,1),(.075*kc,.125*kc,.112*kc,1)],blend='add')      # daylight from the roof lies on the floor where he walks
     lit(S,'col1',-556,424,kc*1.3,kg*.8,m1,z=230,anchor=(.5,1),scale=.40,shadow=.5,shadow_blur=20,shadow_off=(-8,8)); shade(S,-556,424,130,14,.7,z=230)
     shade(S,560,443,190,18,.8,z=60); lit(S,'col2',560,446,kc*1.3,kg*.8,m1,z=60,anchor=(.5,1),scale=.46,shadow=.5,shadow_blur=20)
-    shade(S,20,446,470,26,.85); hs=1. if t<8.9 else .42 if getattr(S,'floor',0) else ramp(t,8.9,9.9,1.,.07) if t<17 else .30; hand_c(S,kc*(.22+.78*hs),kg*hs,m1)
+    shade(S,20,446,470,26,.85); hs=1. if t<8.9 else .80 if getattr(S,'floor',0) else ramp(t,8.9,9.9,1.,.07) if t<17 else .30; 0 if getattr(S,'last',0) else hand_c(S,kc*(.22+.78*hs)*(FLIT if getattr(S,'floor',0) else 1),kg*hs,m1)      # last shot: the hand has sunk into the dark, one finger alone at the edge was misread
+    if getattr(S,'floor',0): S.sprite(S.hand_c,-192.9,-214.1,anchor=(0,0),scale=.28,sharp=SOFT,tint=tuple(NAILS*c for c in (1.,.98,.86)),blend='add',mask=lamp(S,15,325,150,pw=1.8))      # a pool of light on the folded fingers and their nails
     # compass in the stone hand, until it lets go
     if t<8.5:
         cx,cy=CJ; r=CROT; compass(S,cx,cy,CL,r,t,op=0,opacity=ramp(t,.04,.5,0,1),tint=tuple(a*ramp(t,.08,1.1,.05,1) for a in (.98,.88,.66)),contrast=1.2,emit=.12,shadow=.5)
@@ -363,7 +364,7 @@ def touch(S,t):
     far(); S.sprite(S.inner_c,-1013.8,-653.3,z=1400,tint=(.92,1.02,1.0),**wall); near(); ml=lamp(S,tx,ty,reach,pw=1.1); far(); S.sprite(S.inner_a,-1013.8,-653.3,z=1400,tint=tuple(.62*kg*g for g in GOLD),blend='add',mask=ml,**wall); near()
     S.shader('uniform float K; vec4 image(vec2 p){ float d=smoothstep(-.45,.45,p.x)*(.72+.14*smoothstep(.5,-.9,p.y)); d=max(d,smoothstep(-.55,-1.15,p.y)*.8); return vec4(.004,.012,.016,clamp(d*K,0.,.95)); }',dict(K=1.))
     far(); S.sprite(S.inner_a,-1013.8,-653.3,z=1400,tint=(.085,.135,.128),blend='add',mask=lamp(S,230,-60,620,z=1400,pw=1.5),**wall); near(); S.sprite(S.right_c,460,-20,scale=1.02,anchor=(2090/3070,860/1992),tint=(.30,.40,.38),blend='add',mask=lamp(S,430,-30,330,pw=2.),sharp=SOFT)
-    hk=dict(anchor=(0,0),scale=1.12); hx0,hy0=HANDP[0]+215+OFF,HANDP[1]-20; S.sprite(S.hand_c,hx0,hy0,tint=(.22,.27,.27),**hk); S.sprite(S.hand_a,hx0,hy0,tint=tuple(.55*kg*g for g in GOLD),blend='add',mask=lamp(S,tx,ty,reach*.8,pw=1.2),**hk)
+    # the stone hand is outside this frame: only a slice of one finger would show
     S.points([[tx,ty],[tx,ty]],[[760+500*hot]*2,[250+130*hot]*2],[(.10+.20*hot,.06+.12*hot,.02+.04*hot,1),(.13+.34*hot,.085+.22*hot,.03+.09*hot,1)],blend='add')
     # his pose, the wrist, and with it the child
     pose,face,sw,X,W,hd_=tpose(p); pose,fa=reach_to(F,X,TY_,TH,pose,W); held=GRAB<=p<FREE; pose['handLh']=(hd_-fa+233.4,12,6,-1,1) if p<FREE else (-100,0,0,-1,1)      # hd_: where his hand points; it hangs from the wrist
@@ -383,7 +384,7 @@ def touch(S,t):
     bone((sx,sy),el); child(); bone(el,hw)      # the upper arm comes out from behind its shoulder
     if held: two(S.c2['palm'],*G,.5,scale=sc*1.12,anchor=(.5,146/280),rot=hr)
     else: two(S.c2['open'],*hw,sh,scale=sc*(.80 if p<GRAB-.5 else 1.),anchor=(70/280,.5),rot=rh)
-    relic(S,jx,jy,r,CLR,(ex,ey),lamp(S,tx,ty,230+90*hot,pw=1.2)); S.sprite(S.handf_c,hx0,hy0,tint=(.22,.27,.27),shadow=.5,shadow_blur=24,**hk); S.sprite(S.handf_a,hx0,hy0,tint=tuple(.55*kg*g for g in GOLD),blend='add',mask=lamp(S,tx,ty,reach*.8,pw=1.2),**hk)
+    relic(S,jx,jy,r,CLR,(ex,ey),lamp(S,tx,ty,230+90*hot,pw=1.2));
     F.draw(X,TY_,TH,parts_fx={'handLh':dict(tint=(.80,.76,.66))},tint=(.44,.59,.61),sat=.9,shadow=.6,shadow_blur=30,shadow_off=(-20,14),rim=.0,**kw); solid(S,lamp(S,tx-110,ty+60,reach*1.15,pw=1.1),lambda:F.draw(X,TY_,TH,tint=tuple(min(1.05,.90*kg+.14)*g for g in (1.,.70,.36)),**kw))
     if held: two(S.c2['fing'],*G,.6,scale=sc*1.12,anchor=(.5,124/240),rot=hr)
     S.points([[tx,ty],[tx,ty]],[[90+16*sin(q*4)+100*hot]*2,[24+34*hot]*2],[(.55+.5*hot,.36+.36*hot,.13+.14*hot,1),(1.5+.8*hot,1.2+.7*hot,.7+.5*hot,1)],blend='add'); motes_touch(S,q)
@@ -431,8 +432,9 @@ def ringpose(S):
             for tip in((8.,1160.),(752.,1160.)): x,y=S.fool.point(M,'h_compass',*tip); e=abs(math.hypot(x-RC[0],y-RC[1])-RR)+.25*abs(hc-50); best=min(best or (9e9,),(e,hc,tip,x,y))
         S.RP=best
     return S.RP
+FLIT,NAILS=1.1,1.35      # cold light on the stone hand in this shot: all its fingers and nails must be seen, never one finger alone
 def floor_shot(S,t):
-    p=step(t); s=keys(t,[(CF_,8.85),(LIFT,8.875),(RING1,10.3),(CG_,11.2)],ease=lambda u:u); S.camera(x=-262,y=-6,z=760); S.G=ALL('still','look')
+    p=step(t); s=keys(t,[(CF_,8.85),(LIFT,8.875),(RING1,10.3),(CG_,11.2)],ease=lambda u:u); S.camera(x=-236,y=57,z=612); S.G=ALL('still','look')
     _,hc,tip,bx,by=ringpose(S); u=pick(p,[(CF_,0.),(LIFT+.125,.35),(LIFT+.25,.8),(RING0,1.)]); n=int(clamp(round((p-RING0)*8),0,8)); S.PR=0. if p<RING0 else n/8.; S.A0=math.atan2(-(by-RC[1]),bx-RC[0]); ph=0. if n>=8 else 45.*n
     stand=dict(torso=3,head=6,armL=20,foreL=20,armR=-112,foreR=-12,legL=6,legR=-8,h_compass=50,crest=-6); up=dict(FLOAT,h_compass=hc); cy=RC[1]+.52*FH
     if p<LIFT+.125: S.ST=dict(x=-88,y=143,flip=False,flat=True,pose=stand if p<LIFT else dict(up,torso=-3,legL=6,legR=-8,shinL=0,shinR=0),show=('compass','openS'),face='wonder')
@@ -443,7 +445,7 @@ def floor_shot(S,t):
     S.floor=1; S.lift=keys(t,[(LIFT,1.),(RING0,1.55),(RING1-.1,1.55),(RING1+.15,1.12)]); stage(S,s); S.floor=0; S.lift=1.
     fx_,fy_=S.fool.point(S.FM,'h_compass',*tip); k=pick(p,[(CF_,.35),(LIFT,1.1),(RING0,1.5),(RING1,.9),(RING1+.125,.45)]); star(S,fx_,fy_,13+9*k,k)
     S.camera(); S.points([[-20,520],[-140,505]],[[1500,120],[900,60]],[(0,.01,.01,.8),(0,.01,.01,.8)],screen=True)
-    S.shader('vec4 image(vec2 p){ float n=fbm(p*vec2(5.,3.)+2.); float a=smoothstep(-1.38,-1.66,p.x+(n-.5)*.30)*.97; float b=smoothstep(.95,1.45,p.x+(n-.5)*.25)*smoothstep(-.42,-.72,p.y+(n-.5)*.2)*.93; return vec4(.004,.010,.012,max(a,b)); }',{})
+    S.shader('vec4 image(vec2 p){ float n=fbm(p*vec2(5.,3.)+2.); float a=smoothstep(-1.38,-1.66,p.x+(n-.5)*.30)*.97; float b=smoothstep(.95,1.45,p.x+(n-.5)*.25)*smoothstep(-.42,-.72,p.y+(n-.5)*.2)*.45; return vec4(.004,.010,.012,max(a,b)); }',{})
     w_=ramp(t,RING0+.5,RING1+.1)      # the stone in front belongs to the cold room; the ring turns it gold
     for im_,c_,b_ in((S.block_c,(.42+.10*w_,.52-.04*w_,.50-.16*w_),'over'),(S.block_a,(.90*w_,.56*w_,.22*w_),'add')): S.sprite(im_,-420,628,w=560,rot=-5,anchor=(.5,1),tint=c_,blend=b_,screen=True)
     if p<DROP: return

@@ -1,10 +1,10 @@
-"""s37 THE FOOL HAS A BACK, 17 s. See NOTES.md
+"""s37 THE FOOL HAS A BACK, 15.5 s. See NOTES.md
 0 to 3.75 he is paper: the puppet of the kit, turned about its own upright axis. From 3.375 on he is wood: pictures from Blender (r37.py), played here. act37.py is the clock of the wooden part."""
 from kit import *
 import numpy as np, skia, os, sys, math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import act37 as A, plan as PLAN
 from kit.motion import smoother
-DUR=17.0
+DUR=15.5
 TONE=(1.03,1.045,1.085)          # brings the room to the colour of the page before it
 PL='assets/plates/s37/'; F3=os.environ.get('S37F','out/frames3d/s37')+'/'
 BX,BT,BB=621.,-290.,189.          # the bar line: x, top, bottom (stage units of the first picture)
@@ -59,7 +59,7 @@ def bar(S):
 def proj(t,P):
     """a point of the wooden world (x, y away from us, z up) on the 1080p stage"""
     e,to=A.cam(t); e,to,P=np.array(e),np.array(to),np.array(P); f=to-e; f/=np.linalg.norm(f); r=np.cross(f,(0,0,1.)); r/=np.linalg.norm(r); u=np.cross(r,f); d=P-e; z=d@f; k=64/36*1920/z; return d@r*k,-(d@u)*k,k
-BURST=[(3.875,(1.27,.30,.60),16,.34,1),(5.5,(A.XA-.05,A.YA-.10,.60),12,.30,0),(6.0,(A.XA-.03,A.YA-.10,.86),8,.24,0),(7.125,(A.XA-.02,A.YA-.13,.64),6,.13,0),(7.5,(A.XA-.02,A.YA-.13,.64),7,.15,0),(13.375,(1.30,.24,.60),10,.18,1),(14.375,(1.30,.30,.50),12,.24,1)]          # when, where, how many, how fast, 1 = bits of parchment: they jump off when the page tears, he fills, is knocked on, bumps
+BURST=[(3.875,(1.27,.30,.60),16,.34,1),(5.5,(A.XA-.05,A.YA-.10,.60),12,.30,0),(6.0,(A.XA-.03,A.YA-.10,.86),8,.24,0),(7.125,(A.XA-.02,A.YA-.13,.64),6,.13,0),(7.5,(A.XA-.02,A.YA-.13,.64),7,.15,0),(13.0,(1.30,.24,.60),10,.18,1)]          # when, where, how many, how fast, 1 = bits of parchment: they jump off when the page tears, he fills, is knocked on, bumps
 def chips(S,t):
     p=step(t)
     for j,(t0,P,n,v,pg) in enumerate(BURST):
@@ -77,8 +77,9 @@ def draw(S,t):
         r=smoother(min(1,max(0,(t-2.8)/.56))); S.post.update(vig=.17*r)          # the light of the room comes while he is a line
         if r>0: room(S,r)
         paper(S,t,r); return
+    if t>=A.JOIN: S.T=t+A.CUT          # the grain too is that of the version before: the last picture is the same to the pixel
     P,f=A.act(t)[:2]; S.p.draw(0,500,900,t=t,face=f,pose={k:(v[0] if isinstance(v,tuple) else v)+(v[2] if isinstance(v,tuple) and len(v)>2 else 0)+(v[1] if isinstance(v,tuple) and len(v)>1 else 0) for k,v in P.items() if k in S.p.parts and not k.startswith('tas')},opacity=0.)          # not seen: only so that tools/acting.py can measure the wooden Fool too
-    n=min(407,round(t*24)); T=pic(S,n); b=S.shown; q,o=(1.,(0.,0.)) if b==n else PLAN.near(n/24,b/24)          # between two poses the camera only drifts: the last picture, enlarged and shifted
+    n=min(371,round(t*24)); T=pic(S,n); b=S.shown; q,o=(1.,(0.,0.)) if b==n else PLAN.near(n/24,b/24)          # between two poses the camera only drifts: the last picture, enlarged and shifted
     S.camera()
     if q!=1: k=1920/T.size[0]*q*1.012; S.sprite_m(T,np.array([[k,0,o[0]-960.*q*1.012],[0,k,o[1]-540.*q*1.012],[0,0,1.]]),tint=TONE)          # nothing black at the edge
     k=1920/T.size[0]*q; S.sprite_m(T,np.array([[k,0,o[0]-960.*q],[0,k,o[1]-540.*q],[0,0,1.]]),tint=TONE); S.post.update(vig=.17,sharpen=.20)

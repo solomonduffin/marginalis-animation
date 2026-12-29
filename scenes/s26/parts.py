@@ -8,8 +8,8 @@ def setup(S):
     S_[0]=S
     S.SH=json.load(open(C_+'shards.json')); [S.tex(f'{C_}s{k}_{i:02d}.png') for i in range(len(S.SH)) for k in 'hb']
     S.tex(C_+'six_wing2.png'); S.tex(C_+'s09end.png')
-    for n in('tower_back','tower_front','hell_up','hell_low_cut','six_wing','six_eye_us','six_eye_him','six_eye_half','six_eye_shut','six_form','six_armsL','six_armsR'): S.tex(C10+n+'.png')
-    S.hellp=np.load(C10+'hell_paths.npy',allow_pickle=True).item(); S.tex(C_+'claw.png'); S.tex(C_+'s09end.png'); S.golden=Puppet(S,CAST+'golden'); S.oni=Puppet(S,CAST+'oni'); S.simurgh=Puppet(S,CAST+'simurgh'); S.land=S.tex('assets/plates/s26/below.jpg') if os.path.exists('assets/plates/s26/below.jpg') else None
+    for n in('tower_back','tower_front','hell_up','hell_low_cut','six_wing','six_eye_us','six_eye_him','six_eye_half','six_eye_shut'): S.tex(C10+n+'.png')
+    S.hellp=np.load(C10+'hell_paths.npy',allow_pickle=True).item(); S.tex(C_+'claw.png'); S.tex(C_+'s09end.png'); S.golden=Puppet(S,C_+'angel'); S.oni=Puppet(S,CAST+'oni'); S.simurgh=Puppet(S,CAST+'simurgh'); S.land=S.tex('assets/plates/s26/below.jpg') if os.path.exists('assets/plates/s26/below.jpg') else None
     S.pman=Puppet(S,CAST+'ploughman_rig'); S.phorse=Puppet(S,CAST+'ploughhorse_rig')
 @contextlib.contextmanager
 def turned(S,x,y,ro):
@@ -217,22 +217,18 @@ def horns(S,t,t0):
     if q: S.sprite(C10+'lens_us_grin.png',q[0]+22,q[1]+34,h=q[2]*1.02,rot=q[3],anchor=(.5,.62),tint=(0,0,0),opacity=.55); inked(S,lambda:S.sprite(C10+q[4]+'.png',q[0],q[1],h=q[2],rot=q[3],anchor=(.5,.62),edge=1.,tint=(1.36,1.18,1.12),contrast=1.2),w=4.5,mul=(1.,.96,.94))
 # ------------------------------------------------ 1d: the great ones. They pass INSIDE the stream: the crowd makes way for them (great_at -> part=) and one arm of the wheel runs in front of them
 def win(t,a,d=.9): u=(t-a)/d; return None if u<0 or u>1 else u
-G0,G1,G2,G3,GE=8.,8.75,9.5,10.375,11.625
+G0,G1,G3,GE=8.,8.75,10.125,11.625; GO=10.375          # GO: the eye moves from here on as it always did; before that it hangs there shut
 def swell(u): return .16+.84*min(1,(u*3.4))**.8          # they come out of the light fast and are then large and clear
 def reader_at(t):
-    u=win(t,G0,1.)
+    u=win(t,G0,1.25)
     if u is None: return
-    e=swell(u); out=max(0,(u-.80)/.20)**2; return TX-40*e-900*out,TY-250*e-200*out,2300*e*(1+.35*out),u
+    e=swell(u*1.25); out=max(0,(u-.84)/.16)**2; return TX-40*e-900*out,TY-250*e-200*out,2300*e*(1+.35*out),u
 def angel_at(t):
-    u=win(t,G1,1.)
+    u=win(t,G1,1.375)
     if u is None: return
-    e=swell(u); out=max(0,(u-.76)/.24)**2; return TX+880*e+560*out,TY-270*e-640*out,(260+1240*e)*(1+1.0*out),u
-def many_at(t):
-    u=win(t,G2,1.125)
-    if u is None: return
-    e=swell(u); out=max(0,(u-.82)/.18)**2; return TX-1290*e-500*out,TY-90*e+160*out,1900*e*(1+.9*out),u
+    e=swell(u*1.375); out=max(0,(u-.80)/.20)**2; return TX+880*e+1750*out,TY-270*e+60*out,(260+1240*e)*(1+.12*out),u          # she goes sideways: her head stays in the picture as long as she does
 def makeway(t):
-    o=[]; q=reader_at(t); o+=[(q[0]-q[2]*.60,q[1]+q[2]*.22,q[2]*.26)] if q else []; q=angel_at(t); o+=[(q[0],q[1],q[2]*.52)] if q else []; q=many_at(t); o+=[(q[0],q[1],q[2]*.40)] if q else []; return o
+    o=[]; q=reader_at(t); o+=[(q[0]-q[2]*.60,q[1]+q[2]*.22,q[2]*.26)] if q else []; q=angel_at(t); o+=[(q[0],q[1],q[2]*.52)] if q else []; return o
 VICT=(-1490.,960.,400.)
 def taken(S,t,L):
     """the one the Reader reads: he stands there and shouts; the leaf comes down on him; when it lifts he is only a drawing on the page"""
@@ -240,27 +236,6 @@ def taken(S,t,L):
     if not 0<=p-G0<3.6: return
     if u<.62: one(S,t,'kk_pink_oneeye',*VICT,face=1,gait='cheer',rate=3.,light=L(amb=(.7,.64,.7),nr=(1e4,2e4,0),hz=(1,2,0)),amp=1.5,seed=2)
     else: S.sprite(FL.index()['kk_pink_oneeye']['src'],VICT[0],VICT[1],h=VICT[2],anchor=(.5,1.),flip=False,shadow=0,sat=0.,contrast=1.5,tint=(.80,.62,.50),blend='mul')
-def arm_pt(x,y,h,s,rot,u,v):
-    """a point (u,v) of the picture of the left arms, after the arms were turned; s=-1 the right arms"""
-    a=math.radians(rot); dx,dy=(u-.5)*h*1959/1512,(v-1130/1420)*h; dx*=1 if s>0 else -1; return x+dx*math.cos(a)-dy*math.sin(a),y+h*.30+dx*math.sin(a)+dy*math.cos(a)
-ROWS=(0.,.173,.267,.357,.452,.545)
-def many(S,t,q,L):
-    """rows of heads, each row turning against the next; the arms open and shut and have already caught three"""
-    x,y,h,u=q; p=step(t); op=min(1,max(0,u-.05)*2.6); sw=16*math.sin(p*5.2); lean=7+3*math.sin(p*4)
-    def fn():
-        with turned(S,x,y+h*.30,lean):
-            for n,s in(('armsL',1),('armsR',-1)):
-                r=s*(44*(1-op)+sw*.7-4); S.sprite(C10+f'six_{n}.png',x,y+h*.30,h=h,rot=r,anchor=(.5,1130/1420),shadow=.6,tint=(.86,.74,.78),contrast=1.2)
-            if op>.5:
-                for n,s,pu,pv,hh,sd in(('kk_hat_frog',1,.19,.34,.25,1),('hat_devil',1,.09,.56,.22,2)):
-                    r=s*(44*(1-op)+sw*.7-4); X,Y=arm_pt(x,y,h,s,r,pu,pv); one(S,t,n,X,Y+h*.05,h*hh,rot=20*math.sin(p*9+sd),face=s,gait='fall',rate=3.4,anchor='mid',light=L(nr=(1e4,2e4,0),hz=(1,2,0),amb=(.6,.52,.58)),amp=1.8,seed=sd)
-            top=y+h*.30-h*1130/1420
-            S.sprite(C10+'six_form.png',x,y+h*.30,h=h,anchor=(.5,1130/1420),shadow=.7,shadow_off=(22,40),shadow_blur=34,tint=(.98,.84,.86),contrast=1.2)
-            for i in range(1,5):
-                a,b=ROWS[i],ROWS[i+1]; o=h*.013*math.sin(p*7+i*2.1); S.sprite(C10+'six_form.png',x+o,top+a*h,h=(b-a)*h,anchor=(.5,0.),crop=(0,a,1,b),shadow=0,tint=(.98,.84,.86),contrast=1.2)
-    with S.group(keep=True) as g: fn()
-    S.shader("""uniform sampler2D g; uniform vec2 c; uniform float r; vec4 image(vec2 p){ vec2 v=(p/vec2(R.x/R.y,1.)+1.)*.5; vec4 k=texture(g,v); if(k.a<.004) return vec4(0.); vec2 d=vec2(2.4,2.4)/R; vec2 to=normalize(c-p); float e=0.,s=0.; for(int i=1;i<=7;i++){ vec2 o=to*float(i)*d*1.8/vec2(R.x/R.y,1.)*vec2(1.,1.)*R.y/R.y; e+=1.-texture(g,v+o).a; s+=1.-texture(g,v-o*2.6).a; } e/=7.; s/=7.; vec3 q=k.rgb/k.a; float f=clamp(length(c-p)/r,0.,1.); float l=dot(q,vec3(.3,.59,.11)); q=mix(q,vec3(l),.12*f); q*=mix(1.35,.62,smoothstep(.10,1.,f)); q*=1.-.45*s; q+=vec3(1.5,1.2,1.5)*pow(e,1.6)*(.18+l)*(1.-.4*f); return vec4(q*k.a,k.a); }""",dict(g=g['tex'],c=light_at(S),r=1.5))
-    for j,dx,dy,r_ in((16,-.27,.30,.10),(19,.25,.33,-.12),(15,-.02,.40,.0)): scrap(S,j,x+dx*h,y+(dy+.12)*h,h*.46/S.SH[j]['w'],r_,back=False,an=.35,bend=.9)
 def light_at(S):
     """the heart of the hole in the units of a shader: y up, -1 to 1"""
     v=S.project(TX,TY,0); return (float(v[0])/540.,-float(v[1])/540.)
@@ -279,19 +254,16 @@ def reader(S,t,x,y,w,u):
 def great(S,t,L):
     p=step(t); q=reader_at(t); taken(S,t,L)
     if q:          # the Reader: a being made of a row of gilt leaves; the first leaf is its face, the round window its eye. A leaf comes down on a devil, and he is gone
-        x,y,w,u=q; reader(S,t,x,y,w,u)
+        x,y,w,u=q; reader(S,t,x,y,w,u*1.25)
     q=angel_at(t)
     if q:
-        x,y,h,u=q; ao=keys(step(t)-G1,[(0,-34),(.25,-34),(.5,34,ease_out),(1.,26)]); glow(S,x,y-h*.05,h*(.95+.25*(ao>0)),(1.0,.62,.18),.42+.16*(ao>0)); S.golden.draw(x,y+h*.45,h,t=t,pose=dict(armL=ao,armR=-ao,wingL=30*math.sin(t*8),wingR=-30*math.sin(t*8)),face='smile',gild=1.,glint=.8,shadow=.8,shadow_off=(20,36),shadow_blur=34,rot=24*u-10,emit=.06,contrast=1.3)
-    q=many_at(t)
-    if q: many(S,t,q,L)
+        x,y,h,u=q; ao=keys(step(t)-G1,[(0,-34),(.25,-34),(.5,34,ease_out),(1.,26)]); glow(S,x,y-h*.05,h*(.95+.25*(ao>0)),(1.0,.62,.18),.42+.16*(ao>0)); S.golden.draw(x,y+h*.45,h,t=t,flip=True,jitter=.4,parts_fx=dict(skin=dict(gild=.34,shadow=0,glint=0,emit=.04,tint=(1.,.90,.76))),pose=dict(armL=ao,armR=-ao,wingL=30*math.sin(t*8),wingR=-30*math.sin(t*8)),gild=1.,glint=.8,shadow=.8,shadow_off=(20,36),shadow_blur=34,rot=6-12*min(1.,u*1.3),emit=.06,contrast=1.3)
 def eye_at_lens(S,t):
     """opens over his head, looks at him, then at us, and comes at us until the eye alone is as high as the picture. At the end the good valley lies in its pupil: that is where they are going"""
-    u=win(t,G3,GE-G3)
-    if u is None: return
-    e=u**2.4; w=(300+520*min(1,u*7))+7400*e; x,y=TX+90*math.sin(u*2.4)*(1-u),TY-40-440*(1-u**3); glow(S,x,y,w*.42,(.75,.72,1.1),.55*(1-e)); S.sprite(C_+'six_wing2.png',x,y,w=w,anchor=(.497,.416),shadow=.75,shadow_off=(18,36),shadow_blur=36,rot=-8+14*u,bright=1.12); r=w*.118
+    if not G3<=t<=GE: return
+    u=max(0.,(t-GO)/(GE-GO)); e=u**2.4; w=820.*(ease_out((t-G3)/.375) if t<G3+.375 else 1.)+90*max(0.,1-(t-G3)/.375)+7400*e; x,y=TX+90*math.sin(u*2.4)*(1-u),TY-40-440*(1-u**3); glow(S,x,y,w*.42,(.75,.72,1.1),.55*(1-e)); S.sprite(C_+'six_wing2.png',x,y,w=w,anchor=(.497,.416),shadow=.75,shadow_off=(18,36),shadow_blur=36,rot=-8+14*u-16*max(0.,1-(t-G3)/.375)**2,bright=1.12); r=w*.118
     S.sprite(C10+('six_eye_shut' if u<.15 else 'six_eye_half' if u<.23 else 'six_eye_him' if u<.48 else 'six_eye_us')+'.png',x,y,h=r)
-    k=pick(step(t)-G3,[(-9,0),(.875,.30),(1.,.40),(1.125,.47)])
+    k=pick(step(t)-GO,[(-9,0),(.875,.30),(1.,.40),(1.125,.47)])
     if k: S.sprite(C_+'pupil.png',x,y,h=r*k,shadow=0)
 # ---- what they do to the page while they are at it: large, on the bare border, each with a beginning and an end
 def ripper(S,t,L):

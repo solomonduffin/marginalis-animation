@@ -20,17 +20,13 @@ KHIT={**KUP,'torso':(-6,2,-2),'armL':(28,34,54),'foreL':(0,128,0),'head':(-11,18
 JOY=dict(hips=(4,0,-2),torso=(6,-6,2),head=(8,-8,2),armL=(56,18,0),foreL=(92,16,0),handL=(0,-6,-90),armR=(-50,18,0),foreR=(-98,16,0),handR=(0,-6,90),legL=(-13,16,0),shinL=(4,-26,0),legR=(5,4,0),shinR=(-3,-10,0),crest=-10,tasL=(22,0,0),tasR=(18,0,0),tasC=-12,tasD=12)
 JOY2={**JOY,'hips':(-4,0,2),'torso':(-6,-6,2),'head':(-7,-8,2),'armL':(66,18,0),'foreL':(72,16,0),'armR':(-60,18,0),'foreR':(-78,16,0),'legL':(-5,4,0),'shinL':(3,-10,0),'legR':(13,16,0),'shinR':(-4,-26,0),'crest':8}
 OVB=dict(hips=(-3,0,-10),torso=(4,-3,-20),head=(2,10,-42),armR=(-26,-36,0),foreR=(-8,-6,0),armL=(34,10,0),foreL=(20,40,0),crest=-6,tasL=(-8,0,0),tasR=(6,0,0),legL=(-3,0,0),shinL=(2,-3,0),legR=(13,10,0),shinR=(-4,-18,0))          # over his left shoulder: something is there
-BACK=dict(hips=(3,0,-6),torso=(-5,-2,-14),head=(4,8,-150),armL=(36,-20,0),foreL=(20,18,0),armR=(-44,-22,0),foreR=(-18,22,0),crest=4,tasL=(6,0,0),tasR=(-6,0,0),tasA=-6,tasB=8,tasC=4,tasD=-6,legL=(-10,4,0),shinL=(4,-10,0),legR=(3,0,0),shinR=(-2,-3,0))          # three quarters from behind, the hollow free, his face over the shoulder
-FRIGHT={**BACK,'torso':(-8,-10,-12),'head':(-2,12,-152),'armL':(66,-14,0),'foreL':(44,20,0),'armR':(-74,-16,0),'foreR':(-46,24,0),'crest':-14,'tasL':(26,0,0),'tasR':(-26,0,0)}
-FRIG2={**FRIGHT,'head':(2,18,-156),'torso':(-6,-4,-14),'armL':(56,-16,0),'armR':(-64,-18,0),'crest':-2}
+BACK=dict(hips=(3,0,-6),torso=(-5,-2,-14),head=(2,14,-90),armL=(36,-20,0),foreL=(20,18,0),armR=(-44,-22,0),foreR=(-18,22,0),crest=4,tasL=(6,0,0),tasR=(-6,0,0),tasA=-6,tasB=8,tasC=4,tasD=-6,legL=(-10,4,0),shinL=(4,-10,0),legR=(3,0,0),shinR=(-2,-3,0))          # three quarters from behind, the hollow free, his face over the shoulder
+FRIGHT={**BACK,'torso':(-8,-10,-12),'head':(-3,4,-94),'armL':(66,-14,0),'foreL':(44,20,0),'armR':(-74,-16,0),'foreR':(-46,24,0),'crest':-14,'tasL':(26,0,0),'tasR':(-26,0,0)}
+FRIG2={**FRIGHT,'head':(1,8,-94),'torso':(-6,-4,-14),'armL':(56,-16,0),'armR':(-64,-18,0),'crest':-2}
 SEEH=dict(hips=(3,0,-4),torso=(-4,0,-10),head=(0,-2,24),armL=(30,14,0),foreL=(16,40,0),armR=(-62,26,0),foreR=(-22,14,0),handR=(0,0,0),crest=-8,tasL=(10,0,0),tasR=(-10,0,0),**ST)          # there! he points at it
 IN={**OUTL,'torso':(-4,-5,0),'head':(-6,-6,-16),'footL':0,'footR':0}
-BUMP={**IN,'torso':(-3,16,0),'head':(-4,12,-30),'crest':20,'armL':(80,26,0),'foreL':(60,24,0),'armR':(-60,20,0),'foreR':(-40,24,0),'legL':(-10,16,0),'shinL':(4,-26,0),'legR':(10,18,0),'shinR':(-4,-28,0)}
-BELLY=dict(hips=(0,-4,0),torso=(0,-6,0),head=(0,18,-52),armL=(52,-26,0),foreL=(14,-4,0),handL=(0,0,0),armR=(-22,29,-73),foreR=(0,110,0),handR=(0,0,0),legL=(-8,2,0),shinL=(3,-5,0),legR=(8,2,0),shinR=(-3,-5,0),crest=14,tasL=(-4,0,0),tasR=(4,0,0))          # both hands on the round belly, that is what is in the way
-WIND=dict(hips=(0,16,0),torso=(0,30,0),head=(0,-16,-34),armL=(20,60,0),foreL=(6,40,0),armR=(-20,60,0),foreR=(-6,40,0),legL=(-9,44,0),shinL=(4,-70,0),legR=(9,44,0),shinR=(-4,-70,0),crest=16,tasL=(-10,0,0),tasR=(-10,0,0))
-JAM=dict(hips=(0,-6,0),torso=(0,38,0),head=(0,-26,-38),armL=(44,84,0),foreL=(16,30,0),armR=(-44,84,0),foreR=(-16,30,0),legL=(-13,86,0),shinL=(4,-26,0),legR=(13,74,0),shinR=(-4,-44,0),footL=(0,20,0),footR=(0,20,0),crest=-22,tasL=(34,0,0),tasR=(-34,0,0),tasC=(0,40,0),tasD=(0,40,0))          # stuck with his seat in the hole, the legs in the air
-JAM2={**JAM,'legL':(-13,72,0),'shinL':(4,-50,0),'legR':(13,88,0),'shinR':(-4,-22,0),'torso':(3,44,0),'head':(4,-28,-38),'armL':(56,70,0),'armR':(-34,96,0),'crest':-4}
-LAND=dict(hips=(0,10,0),torso=(0,22,0),head=(0,-10,-20),armL=(46,40,0),foreL=(10,30,0),armR=(-46,40,0),foreR=(-10,30,0),legL=(-10,34,0),shinL=(4,-54,0),legR=(10,34,0),shinR=(-4,-54,0),crest=18,tasL=(-20,0,0),tasR=(20,0,0))
+BUMP={**IN,'torso':(-3,16,0),'head':(-4,12,-30),'crest':20,'armL':(80,6,0),'foreL':(66,0,0),'armR':(-52,20,0),'foreR':(-40,24,0),'legL':(-10,16,0),'shinL':(4,-26,0),'legR':(10,18,0),'shinR':(-4,-28,0)}
+BELLY=dict(hips=(0,-4,0),torso=(0,-6,0),head=(0,18,-52),armL=(37,15,42),foreL=(0,121,0),handL=(0,0,0),armR=(-40,13,-46),foreR=(0,108,0),handR=(0,0,0),legL=(-8,2,0),shinL=(3,-5,0),legR=(8,2,0),shinR=(-3,-5,0),crest=14,tasL=(-4,0,0),tasR=(4,0,0))          # both hands on the round belly, that is what is in the way
 SAD0=dict(hips=(4,0,6),torso=(-7,6,10),head=(-6,8,-18),armR=(-18,8,0),foreR=(-6,18,0),armL=(50,-20,0),foreL=(20,20,0),crest=-10,tasL=(4,0,0),tasR=(4,0,0),**ST)
 SADT=dict(hips=(4,0,4),torso=(-9,5,5),head=(-12,9,-20),armR=(-14,4,0),foreR=(-2,16,0),handR=(0,14,0),armL=(70,-42,0),foreL=(14,6,0),handL=(0,0,60),crest=-18,tasL=(8,0,0),tasR=(8,0,0),tasC=3,tasD=3,**ST)
 def walk(p):
@@ -66,37 +62,29 @@ B=[(3.25 ,OUTL,'look','open','open',(HX,.10,90),1),
    (8.5  ,JOY,'delight','open','open',(XA,YA-.04,6),2),
    (8.75 ,JOY2,'delight','open','open',(XA,YA-.04,0),1),
    (8.875,OVB,'curious','open','relaxed',(XA,YA-.05,4),2)]
-SPIN=(9.375,10.0); TURN0,TURN1=4,-158          # he goes after his own back, and stops when it is half towards us
+SPIN=(9.375,10.0); TURN0,TURN1=4,-164          # he goes after his own back, and stops when it is half towards us
 B2=[(10.0,BACK,'curious','open','open',(XA,YA-.05,TURN1),1),
     (10.25,FRIGHT,'shock','open','open',(XA,YA-.05,TURN1),2),
     (10.75,FRIG2,'shock','open','open',(XA,YA-.05,TURN1),2),
     (11.125,BACK,'shock','open','open',(XA,YA-.05,TURN1),2),
-    (11.625,SEEH,'happy','relaxed','point',(XA,YA-.05,-30),3),
-    (12.375,W_(1.),'happy','relaxed','relaxed',(.52,-.16,-62),1),
-    (12.5 ,W_(2.),'happy','relaxed','relaxed',(.70,-.08,-68),1),
-    (12.625,W_(3.),'happy','relaxed','relaxed',(.88,0.,-68),1),
-    (12.75,W_(4.),'happy','relaxed','relaxed',(1.05,.06,-66),1),
-    (12.875,W_(5.),'happy','relaxed','relaxed',(1.20,.10,-50),1),
-    (13.0 ,W_(6.),'happy','relaxed','relaxed',(HX-.02,.12,-22),1),
-    (13.125,IN,'happy','open','open',(HX,.12,0),1),
-    (13.375,BUMP,'worry','open','open',(HX,YB,0),1),
-    (13.625,BELLY,'worry','open','relaxed',(HX+.02,YB-.06,-22),2),
-    (14.125,WIND,'worry','open','open',(HX,.06,0),2),
-    (14.375,JAM,'worry','open','open',(HX,WY-.012,0),1),
-    (14.625,JAM2,'worry','open','open',(HX,WY-.012,0),1),
-    (14.75,JAM,'worry','open','open',(HX,WY-.012,0),1),
-    (14.875,JAM2,'worry','open','open',(HX,WY-.012,0),1),
-    (15.0 ,LAND,'worry','open','open',(1.36,.06,0),1),
-    (15.125,W_(1.),'worry','relaxed','relaxed',(1.44,.08,-40),1),
-    (15.25,W_(2.),'worry','relaxed','relaxed',(1.55,.14,-30),1),
-    (15.375,SAD0,'sad','relaxed','relaxed',(XS,YS,4),1),
+    (11.5,SEEH,'happy','relaxed','point',(XA,YA-.05,-30),3),
+    (12.25,W_(1.),'happy','relaxed','relaxed',(.545,-.16,-62),1),
+    (12.375,W_(2.),'happy','relaxed','relaxed',(.73,-.08,-68),1),
+    (12.5,W_(3.),'happy','relaxed','relaxed',(.915,0.,-66),1),
+    (12.625,W_(4.),'happy','relaxed','relaxed',(1.10,.06,-50),1),
+    (12.75,W_(6.),'happy','relaxed','relaxed',(HX-.02,.12,-22),1),
+    (12.875,IN,'happy','open','open',(HX,.17,0),1),
+    (13.0 ,IN,'happy','open','open',(HX,YB,0),1),
+    (13.125,BUMP,'sad','open','open',(HX,YB,0),1),
+    (13.375,BELLY,'sad','relaxed','relaxed',(HX+.02,YB-.05,8),2),
+    (13.875,W_(2.),'sad','relaxed','relaxed',(1.46,.17,-34),1),
+    (14.0 ,SAD0,'sad','relaxed','relaxed',(XS,YS,4),1)]
+# from here on exactly the pictures of the version before, CUT seconds later there: the last picture stays what it was
+JOIN,CUT=14.125,1.5
+B3=[(15.375,SAD0,'sad','relaxed','relaxed',(XS,YS,4),1),
     (15.5 ,SADT,'sad','relaxed','relaxed',(XS,YS,12),2)]
-HIPZ=[(14.375,.50),(15.0,None)]          # as long as he is stuck his hips hang at the height of the hole's
-def hipz(t):
-    t=math.floor(t*8+1e-4)/8.; v=None
-    for a,b in HIPZ:
-        if t>=a-1e-6: v=b
-    return v
+BREECH=(9.625,11.625)          # as long as we see him from behind his seat is closed by breeches of one piece
+def hipz(t): return None
 def _seg(t,L):
     i=max([k for k,b in enumerate(L) if t>=b[0]-1e-6] or [0]); b=L[i]; a=L[i-1] if i else b; n=b[6]; k=round((t-b[0])*8)+1; u=1. if i==0 or k>=n else k/n; e=u*u*(3-2*u) if u<1 else 1.
     P=lerp(a[1],b[1],e); held=max(0,k-n)
@@ -110,9 +98,10 @@ def swing(P,A,Bp,k):
 def act(t):
     """-> pose, face, handL, handR, (x,y,turn), swell"""
     t=math.floor(t*8+1e-4)/8.
-    if t<SPIN[0]: P,f,l,r,pl,h=_seg(t,B)
+    if t>=JOIN: P,f,l,r,pl,h=_seg(t+CUT,B3)
+    elif t<SPIN[0]: P,f,l,r,pl,h=_seg(t,B)
     elif t<SPIN[1]:
-        n=round((SPIN[1]-SPIN[0])*8); k=round((t-SPIN[0])*8)+1; u=k/(n+1); w=walk(k*.5); tn=TURN0+(TURN1-TURN0)*u; P={**w,**{j:OVB[j] for j in('torso','armR','foreR','armL','foreL')}}; P['hips']=(0,0,-8); P['head']=(2,10,max(-150,-42-30*k)); f='curious'; l,r='open','relaxed'; pl=(XA,YA-.05,tn); h=0          # the head leads until the neck stops it, the back runs away from it
+        n=round((SPIN[1]-SPIN[0])*8); k=round((t-SPIN[0])*8)+1; u=k/(n+1); w=walk(k*.5); tn=TURN0+(TURN1-TURN0)*u; P={**w,**{j:OVB[j] for j in('torso','armR','foreR','armL','foreL')}}; P['hips']=(0,0,-8); P['head']=(2,10,max(-88,-42-15*k)); f='curious'; l,r='open','relaxed'; pl=(XA,YA-.05,tn); h=0          # the head leads until the neck stops it, the back runs away from it
     else: P,f,l,r,pl,h=_seg(t,B2)
     P=dict(P); q=_v(P,'compass'); hp=_v(P,'hips'); P['compass']=(q[0]*.5-hp[0],q[1]-hp[1]*-1.,q[2])          # it hangs straight down
     if hipz(t): P['toe']=1
@@ -137,7 +126,7 @@ Z1,CX,CY=1.6,330.,-24.          # where the paper camera of scene.py stands when
 CA=((CX/478,-DA/Z1,ZA-CY/478),(CX/478,0,ZA-CY/478))
 SIDE=((-1.15,-1.15,.72),(1.32,.27,.58))          # from the left along the page: his thickness against the thin sheet
 C=[(0,)+CA,(4.55,)+CA,(5.4,(.27,-2.12,.74),(.295,0,.70)),(6.8,(.24,-2.02,.76),(.265,0,.72)),(7.2,(.25,-1.86,.79),(.27,0,.75)),(8.85,(.25,-1.80,.79),(.27,0,.75)),
-   (9.4,(.24,-2.35,.69),(.25,0,.645)),(10.0,(.24,-2.3,.69),(.25,0,.645)),(10.6,(.26,-1.98,.74),(.27,0,.70)),(11.4,(.26,-1.94,.74),(.27,0,.70)),(12.0,(.62,-3.75,.62),(.84,0,.50)),(12.5,(.62,-3.75,.62),(.86,0,.50)),(13.25,)+SIDE,(14.95,(-1.08,-1.11,.72),(1.34,.27,.58)),(15.7,(1.38,-3.45,.60),(1.45,0,.51)),(17.2,(1.42,-2.55,.72),(1.47,0,.63))]
+   (9.4,(.24,-2.35,.69),(.25,0,.645)),(10.0,(.24,-2.3,.69),(.25,0,.645)),(10.6,(.26,-1.98,.74),(.27,0,.70)),(11.3,(.26,-1.94,.74),(.27,0,.70)),(11.9,(.62,-3.75,.62),(.84,0,.50)),(12.3,(.62,-3.75,.62),(.86,0,.50)),(13.0,)+SIDE,(13.5,(-1.08,-1.11,.72),(1.34,.27,.58)),(14.2,(1.38,-3.45,.60),(1.45,0,.51)),(15.7,(1.42,-2.55,.72),(1.47,0,.63))]
 def cam(t):
     i=max(k for k,c in enumerate(C) if t>=c[0]); a=C[i]; b=C[min(i+1,len(C)-1)]; u=0 if b is a else (t-a[0])/(b[0]-a[0]); u=u*u*u*(u*(6*u-15)+10)
     f=lambda p,q:tuple(x+(y-x)*u for x,y in zip(p,q)); ea,eb=a[1],b[1]

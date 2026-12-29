@@ -1,4 +1,4 @@
-"""s37 in Blender: python tools/blend.py "s37 solid" scenes/s37/r37.py out/frames3d/s37 [first-last[:step] | list of frames]   film frames 0..407 (24 a second); a frame that shows the same as the one before is not rendered but noted in same.json (made by plan.py)
+"""s37 in Blender: python tools/blend.py "s37 solid" scenes/s37/r37.py out/frames3d/s37 [first-last[:step] | list of frames]   film frames 0..371 (24 a second); a frame that shows the same as the one before is not rendered but noted in same.json (made by plan.py)
 TEST=1: a quarter of the pixels, 24 samples"""
 import sys; sys.path[:0]=['scenes/s37','scenes/s37/rig','kit']; from solidfool import *; import act37 as A
 from page37c import *
@@ -42,10 +42,11 @@ def setup(i):
         for k,o in d.items():
             if empty: o.hide_render=True
             elif j not in('head','handL','handR'): o.hide_render=False
+    F.M['hips']['breech'].hide_render=empty or not A.BREECH[0]<=t<A.BREECH[1]
     for j in BALL: bpy.data.objects['Fball'+j].hide_render=empty
 L=None
 if len(a)>1:
     if '-' in a[1]: q,_,st=a[1].partition(':'); lo,hi=map(int,q.split('-')); L=list(range(lo,hi+1,int(st or 1)))
     elif a[1] in('render','poses'): import json; L=json.load(open('scenes/s37/plan.json'))[a[1]]
     else: L=[int(x) for x in a[1].split(',')]
-loop(408,setup,out,115,L)
+loop(372,setup,out,115,L)
