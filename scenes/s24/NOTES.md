@@ -41,7 +41,12 @@ Hard cuts on both sides, nothing to match. First frame: the painting, as in vers
 - 10.0 to 11 the silence of snow, then the hard cut
 
 ## Sound now
-Table: `audio/cues/s24.json`. One cold wind that holds its breath for the flake (2.25 to 3.4), one tiny high G on the flake, the lute of s21 slower (every 1.31 s: 3.625 to 8.875; its highest note falls on the lamp), three soft notes B, D, G for the windows. The steps in the table follow an older version; the second chop and the bundle are new. Use the times above.
+`audio/cues/s24.json`, rewritten 29 December 2026 for this picture (the old table: `out/versions/cues_before_v3/s24.json`). Temporary, and nobody has heard it.
+- One cold wind. It dies down 1.4 to 2.2, holds its breath for the flake, comes back at the cut and gets darker and softer with the snow. It ends with the scene; s02 begins with a lark.
+- Two chops (0.625, 1.25), one creak of the cord (0.35). **One tiny high G on the flake (2.25), then nothing to 3.625.**
+- The lute of s21, slower, a note every 1.31 s: G 3.625, A 4.94, **B on the lamp 6.25**, A 7.56, low G 8.875. Three soft notes for the windows: B 6.25, D 8.625, G 8.875.
+- Two steps (4.0, 4.375), twigs (4.625), the bump on his back (5.125) and a creak; far geese 4.4 to 6.0; steps in snow 5.95 to 8.0; latch 7.25, sill 7.75 and 8.375, door shut 8.75; the crow's wings 9.1 to 9.75, a pat of snow 9.75. Then only wind and the last string, gone at 10.9.
+- **Left out on purpose:** the lantern in the boat, the last leaf, the second and third pull of the cord. The far crow of the old table at 1.15 is out: it spoilt the silence before the flake.
 
 ## How it is built
 - `scene.py`: all times are constants at the top. `near()` is the camera of the first picture: it mostly shifts the finished picture (`S.shake`) and hardly pans, because a real pan at zoom 2 opens the painted-out strip beside the oak. `Way` makes steps with standing feet, `reach()` a leg, `aim()` an arm to a point, `load()` the bundle (one thing on one path: ground, hand, back; it is never swapped), `GRADE` lays snow and evening over the picture (`lying(t)`, `dusk(t)`).

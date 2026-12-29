@@ -48,3 +48,11 @@ The Marotte: a mistake of the director. A viewer wrote that her standing here "t
 7. 4 to 5.5 s: hat and crown fully in the picture, the nose a little softer.
 
 longest length 18 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **9.1 to 10.2 s:** the paper he lifts over the hole bulges in two round, skin-coloured, pink-lit mounds under his hands and can be misread. It must look like a PAGE: one wide, unequal, angular fold with ruled lines and the drawn field running over it, the light through it colder and more violet-blue, no pair of round shapes. His hands not on top of mounds. No new times.
+Last picture (the ball) stays to the pixel (out/handover/s15_last.png; do not export it anew if it is the same).
+
+longest length 18 s

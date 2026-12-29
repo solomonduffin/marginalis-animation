@@ -33,7 +33,11 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - 7.25 the jug changes hands; 7.5 to 7.875 red bends, picks up the scythe
 
 ## Sound now
-The table `audio/cues/s22.json` may still have older times (scythes together at 1.0 and 2.25, the flask at 3.5, quiet from 5.5). All of these have moved: see the list above. The lute goes on from s21; its high D fell on the flask; the jug is up at 3.75.
+`audio/cues/s22.json`, 36 cues, made for this picture (version 3). Temporary, checked by measurement, heard by nobody. The table of version 2: `out/versions/cues_before_v3/s22.json`.
+- Warm wind, one lark, grasshoppers all through.
+- Lute: **0.375 the last G of the tune of home that began at 6.875 of s21**, then one chord a second: B 1.375, A 2.375, B 3.375, high D 3.875 (the jug is up), D 4.375, home on G 5.375 (he drinks). No string for the hare. 7.375 G and D (the jug goes back), rings over the cut into s23.
+- Every scythe stroke of the list above; hay on the cart .75, 3.25, 5.75; her steps 1.25 to 3.25; water in the jug 3.625; scythe upright 4.375, a breath out 4.45; hand on the jug 5.0, rustle 5.0 to 5.5, three gulps 5.5, 5.75, 6.0; hare 6.0, paws 6.25, 6.75, 7.25; 6.375 splutter, splash and her "oh!"; the grey snorts 6.66; jug 7.25; scythe 7.8.
+- Left out: rake, hay on the fork, cropping, iron ring, harness (small bells belong to the Marotte). Voices, cough, snort and scythes are synthetic.
 
 ## How it is built
 - `scene.py` (all times except the strokes), `grass22.py` (RS and BS: the moments of the strokes; standing, falling and lying grass, wind, the shaking where the hare is, splash), `warp22.py` (bends an arm, a neck or a body smoothly as one piece). Nothing else is loaded in a render.

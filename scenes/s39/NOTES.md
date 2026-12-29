@@ -15,7 +15,7 @@ A vision, he is in it, carved. One take, no cut. **In one line: every step he ev
 - **8.5 to 11, back at the front.** Before him stands the child he was, at the end of the tail. `wonder`, he looks at him. **8.75 to 9.75 he lifts his blue hand, and it stays in every pose: a fan of nine arms, like the ruff of a dragon.** From 9.0 the child lifts his hand too. 9.75 to 11.0 both hold.
 
 ## First and last frame
-- **First:** he near, left of the middle, smiling, the front slats behind him, lapis night. From s37 (vellum) or s38 a clean cut. s38 did not exist when this was made; if it is built, it should end with ONE of him, crown on, Compass at the belt.
+- **First:** he near, left of the middle, smiling, the front slats behind him, lapis night. Hard cut from s38, which ends with one of him, crown on, Compass at the belt, in the same night.
 - **Last:** the child at the left, he with the fan of hands in the middle, the body sweeping back to the right over the globe, the night above. Then s40: the window in the same night.
 
 ## Sound events

@@ -41,3 +41,11 @@ The big change of this morning is good (one event, large, dark behind, face held
 Look at EVERY pose from 4.0 to 7.0 s at full size as a stranger would. Everything else stays, length too.
 
 longest length 12.25 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. About 8.0 to 10.1 s the stretched strip of green land runs across the FRONT of his robe, so that his body looks cut open with a landscape in it. The strips end in his fists or run behind him, never over the body.
+No time moves.
+
+longest length 12.25 s

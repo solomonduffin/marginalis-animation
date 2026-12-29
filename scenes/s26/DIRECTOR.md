@@ -18,3 +18,13 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 - Read scenes/s26 (NOTES.md and its final) as soon as it is there: it is the standard for density, light and size of the figures.
 
 longest length 13 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **6.1 to 7.0 s, lower edge beside the king:** a purple figure lies on its back with raised, spread knees and a face between them; it reads as sexual. Take that cut out of this scene completely (every place), put another creature there.
+2. **The many-headed one (about 10.1 to 11 s) flies out among devils like debris.** It is a holy figure of a living religion: take it out of this scene. Its time goes to the other three who come back later: black cards, golden angel, winged eye, each about 0.25 s longer and with a moment of its own.
+3. **The golden angel** looks beheaded (head and halo sit apart from the body, the neck ends in a flat cut): head on the neck, dignified, unhurt, she looks back at him.
+No other time moves (the sound is being made at this moment).
+
+longest length 13 s

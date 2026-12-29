@@ -28,3 +28,11 @@ Do only this; everything else in the scene is accepted and stays. First and last
 **The last picture stays exactly the same (scenes/s31/lastpage.py), s32 begins on it.**
 
 longest length 18.5 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **3.5 to 6 s:** the closing hole is a tall upright slit between smooth skin-coloured flaps and can be misread. Make the flaps read as a PAGE: ruled lines, pieces of the painted vine and gold border on them, torn light edges, and the seam a jagged zigzag that is crooked and leans, not an upright slit. The hands that press through stay.
+No time moves. The last picture stays exactly the same.
+
+longest length 18.5 s

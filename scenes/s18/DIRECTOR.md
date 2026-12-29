@@ -37,3 +37,17 @@ Do only this; everything else in the scene is accepted and stays. First and last
 The last frame may change through point 6; write it down for s19.
 
 longest length 55.5 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **The many-headed one does not come here any more.** It is a holy figure of a living religion, and the exit on a small tipping cloud beside the hellmouth is a gag. Out, completely. The hellmouth with its queue goes in alone, clear, in 1.5 s, a face we can read; he waves.
+2. **The card hand touches his hand:** 1 s longer, it answers a refusal.
+3. **The small ones come out (about 11.5 to 14.5 s):** one sees them climb over his hand and out, not only standing in a row: 0.75 s more.
+4. **The thread (19 to 23 s): all three viewers thought of guts or a worm.** Thick, wet, curled, red out of a slit in the breast. Now: a THIN red wool yarn (a quarter of the thickness, clearly twisted from two strands, dull, with small fibres), one end hanging from a row of loose stitches at the edge of the breast POCKET or seam of the jacket; the seam is only a little open, light cloth lining, a small warm glow behind it (the spark of s16 went in there). The close view 1 s, not longer. No loop, no thick end, nothing that hangs out like a cord. The same thin yarn in all later pictures (sewing: three strands together are allowed to be thicker).
+5. **The seam is shut (30.6 to 32.75 s):** one breath: the whole company looks at it together, still, 1 s. Then the goodbye so that a viewer at normal speed sees it: child, angel, small ones and Marotte WALK down over the lower edge one after the other, the child last, he waves; 1.25 s. Nobody vanishes between two pictures.
+6. **The daisy:** 0.75 s more on the Fool's face when he has it.
+7. The four large jokes on the last page stay.
+Pay with point 1 and with steps nobody needs. The last frame may stay as it is; if it changes write it into the handover note, s19 is made again after you.
+
+longest length 57.5 s

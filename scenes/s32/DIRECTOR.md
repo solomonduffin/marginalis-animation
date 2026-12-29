@@ -24,3 +24,12 @@ Do only this; everything else in the scene is accepted and stays. First and last
 4. If a small grey child stands beside the crown at about 3.5 to 5 s or 9.5 to 11 s without reason, take it out.
 
 longest length 18 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **Cut 1.25 s at the beginning:** the ranked page from far (0 to 1.4) and from far again (3.0 to 3.5) say the same. The star that falls and the one with the broom stay; from the close row of paper devils go straight to the rays.
+2. **0.5 s more for him without the robe** (10.9 to 11.6): the quiet look at himself, before he looks up.
+First picture still takes over the last one of s31; last frame exactly out/handover/s12_last.png.
+
+longest length 17.25 s

@@ -13,3 +13,11 @@ Do only this; everything else in the scene is accepted and stays. First and last
 3. The empty ruled page at the end: at most 0.25 s after the last card has gone. The last frame stays the same bare page (s34 begins on it).
 
 longest length 22.25 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. The second refused hand has the same staging as the angel's 20 seconds before it. **Cut 2 s:** after the hand stands (13.0) he reaches at once, once, short; the Compass sinks, he snatches it back, the hand closes, the two fists (hold 0.75 s), it leaves. No second wait after the fist. Colder and quicker than the angel.
+2. 12.5 to 12.75: the half-formed hand looks like a beak for some frames: let the last leaf hide it until it is a hand.
+
+longest length 20.25 s

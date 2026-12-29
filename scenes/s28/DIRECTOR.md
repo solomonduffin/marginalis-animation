@@ -20,3 +20,11 @@ Pictures: docs/cast/gags.jpg, docs/cast/chaosfool.jpg, docs/cast/paperdevil.jpg,
 Excellent: the polite beginning, the head, the tower of a woman who goes on feeding it. Keep all of that. Only: (1) 9.3 to 11.7 s the night parade is a heap of single things at the lower edge; it needs a clear line from right to left with the umbrella in front, light on it, and air round it. (2) The sow at 12.2 to 12.8 s comes up out of nothing: she should run, three or four leaps, growing.
 
 longest length 14 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **The dive into the pig's nostril (last 0.5 s)** ends with one dark oval in pink hairy flesh, full frame, and can be misread. The whole snout with BOTH nostrils and the eyes stays in the picture until it is almost black; then black at once. No single opening ever fills the frame. The cut to s29 stays at the same time.
+2. If it is easy: the pairs of eyes in the barn door at the calm beginning (0.5 to 3 s) a little larger and brighter and not over the working man, so that the first pair is noticed.
+
+longest length 14 s

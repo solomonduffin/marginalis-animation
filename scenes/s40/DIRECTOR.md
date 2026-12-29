@@ -12,3 +12,13 @@ Do only this; everything else in the scene is accepted and stays. First and last
 The last picture and its clock stay exactly as they are (s16 begins on it).
 
 longest length 11.25 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+The trip needs its peak here, and viewers say the window does its trick twice at the same speed. **So the second round becomes a fall.**
+1. 0 to about 5 s as it is: one turn, the first entry through the red room. From then on the window falls into itself again and again, **each time faster and larger** (window, red room, window, green room, window, blue room ...: 1 s, 0.6, 0.35, 0.2, 0.12 ...), turning, the colours filling the whole frame, until at the end it is a storm of coloured glass and light, about 3 s in all: the most overwhelming moment of the trippy part. Then in one frame: black, silence, and the first gold ring grows. It can be made of pictures that exist: window and red room rendered large are nested into each other endlessly in 2D (scale and turn), other rooms by colour. No strobe: no hard change between light and dark more than three times a second over the whole picture; the change is movement and colour, not flashing.
+2. The gold rings, colours and white weave stay as they are from there on; shorten the gold and coloured rings together by about 0.75 s if you need the time.
+The last picture and its clock stay exactly (s16 begins on it).
+
+longest length 11.25 s

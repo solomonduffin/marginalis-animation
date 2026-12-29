@@ -30,7 +30,12 @@ First: the picture on the page in s01. s01 reads `out/handover/s21_first.png`: t
 - 6.9 to 8.5 the swan: a soft wash, a stroke about every 0.84 s
 
 ## Sound now
-`audio/cues/s21.json` still belongs to version 2 (greeting 5.0, boat stops at 3.9, last hooves 3.75, falcon 4.4 only). The lute kept its beat of half a second, so the tune still fits up to 1.5 and from 6.9 on. The flute is missing (no recording). This lute tune comes back in s24.
+`audio/cues/s21.json`, 45 cues, made for this picture (version 3). Temporary, checked by measurement, heard by nobody. The table of version 2: `out/versions/cues_before_v3/s21.json`.
+- River and light wind all through, a little lower while everybody sits still (1.9 to 2.45).
+- Lute: G chord 0.5, D 1.0, **1.5 it breaks off on two short strings that do not fit (C sharp and G)**. Then no music until she plays again. **6.875, 7.375, 7.875, 8.375: G A B A, the tune of home; its last G is the first string of s22 (0.375).** If one side moves, move the other.
+- Goose: wings from 0.75, short honk 1.1, landing 1.5 (wood, hull, two "oh!"), bow on the water 1.625, jug 1.75, drops 1.9; creak 2.5, stern 2.625, jug in his face 2.75, honk in two halves 3.0 and 3.17, three laughs from 3.375; hiss 6.0, off 6.125 to the right.
+- Hooves on the bridge at 1.26, 3.29, 3.71, 5.52, 6.16, 6.79, 7.24 and every 0.387 after (worked out from `KA`). Snort 4.25, one bird 4.55, falcon 5.25, dive 5.72, on the glove 7.0, swan from 6.9.
+- Missing: the flute (no recording), the pushes of the pole at 5.25 and 6.875, the small slaps at 3.375 and 3.875, the hat, the leaves at 6.125, the bridle (real harness has small bells, and the small bell belongs to the Marotte). Goose, voices, laughter and snort are synthetic.
 
 ## How it is built
 - `scene.py` draws frame 1 to the end. `scene0.py` is an older version and still live: it draws frame 0 and lends some parts. The repaired water and trees fade in over it in the first 2 s.

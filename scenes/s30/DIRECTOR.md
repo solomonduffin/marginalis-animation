@@ -43,3 +43,14 @@ The chase is a great gain: he runs, slips, leaps, and the ride has a person now.
 Look at every pose from 8.75 to 10.5 s at full size as a stranger would. First and last frame, length and all sound times stay.
 
 longest length 20 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **The bearers of the statue** (brown and yellow half-naked men in loincloths, one with a straw hat or a topknot) read as an old caricature of foreign porters. Make them clearly devils: horns, tails, animal heads or beaks, from the project's own cuts, European ones; same places, same steps.
+2. **4.3 to 5.2 s:** behind the statue stand two giant skin-coloured naked legs, lit exactly at the fork. Bark, scales or fur instead of skin, and never with the statue before the fork: move them aside.
+3. Out of this scene: the bald man with the crutch and the wooden leg (about 4.7 s), the bent dark-skinned man in the loincloth with the pale round hat under the bridge (1.5 to 2.2 s), the large naked orange figure that hangs head down at the upper left (10 to 11 s, rump towards us). Other creatures in their places.
+4. **The Marotte (12.5 to 13.1 s)** half a second longer, near, her frightened look at him: she is what he lost. Take the time from the wide picture after 13.25, before the horn.
+No other time moves.
+
+longest length 20 s

@@ -26,7 +26,13 @@ Hard cuts on both sides, nothing to match. First: the painting (tools on and ove
 - Wings: three single birds come down 1.5 to 2.75 (feet at 2.5, 2.625, 2.75), a little cooing and picking to 3.75
 - Wings: **3.875 three birds, near and loud, beside the blow**; the flock from 4.25, thicker to 5.0; in front 5.0 to 5.9; thinner to 6.3. Landings on the roofs 6.25 to 6.875. The white one alone 6.0 to 7.0; two wing beats at 7.875 when it hops
 - Pigs: the upper large one grunts 0.625, trots 0.875 to 2.25, a step every 0.125; rustles in the straw from 2.25 (half a second on, half a second off). The two small ones trip 0 to 1.0 and a few steps 4.0 to 5.25, middle left, far; one squeal at 4.0
-- `audio/cues/s23.json` is still the table of version 2: the rest without music from 3.875 to 7.5 no longer fits, the work starts again at 5.75, the first blow is 6.25
+
+## Sound now
+`audio/cues/s23.json`, rewritten 29 December 2026 for this picture (the old table: `out/versions/cues_before_v3/s23.json`). Temporary, and nobody has heard it.
+- One cold yard wind; it takes over from s22 and is taken over by s24. The lute has no tune, only a low string under each blow of the men: G for blue, D for red.
+- Blows with straw: 0.75, 1.5, 2.25, 3.0, **the hard one 3.75 (three sounds, loudest of the scene)**, 6.25, 7.0, 7.75. The last one rings G and D over the cut, gone 1.45 s into s24.
+- Pigeons: one coos at 0.12; three come down 2.4 to 2.85; one coos at 3.22 under the raised rake; three go up at 3.875; the flock 4.2 to 7.0, thickest 5.0 to 5.9; the roofs 6.45; the white one 6.72 to 7.0, its hop 7.875, its coo 8.1. No string from 3.75 to 6.25.
+- Small: the flax woman (all six strokes), one grunt of the large pig at 0.625. **Left out on purpose:** the thresher in the barn, the trough and basket, the running small pigs and their squeal, trotting, rustling in the sheaf.
 
 ## How another scene uses the yard (s28)
 `scenes/s23/yard.py` is the whole picture as a set; it needs nothing from scene.py.

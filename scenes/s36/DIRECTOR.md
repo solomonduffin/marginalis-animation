@@ -13,3 +13,13 @@ Do only this; everything else in the scene is accepted and stays. First and last
 3. The page with the single bar line at the end: at most 0.4 s without anything else happening. The last frame stays (s37 begins on it).
 
 longest length 13 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+Two viewers find the still panel too long, the third calls the machine one of the finest pictures of the film but says "nothing in it looks at us". So:
+1. **Make it notice.** When the castle is punched (5.0 s) the machine answers: the panels along the beam swing round one after the other, far to near, until the whole row faces us, and in the round windows a light goes on: for a moment it looks at the small world, and at us. No still picture between 5.2 and 6.5. Same length for this part.
+2. The three small icons (house, tree, boat) look like telephone symbols beside the castle: punched with the same fine dots and drawing as the castle.
+3. The finished line of music stands 0.5 s shorter.
+
+longest length 12.25 s

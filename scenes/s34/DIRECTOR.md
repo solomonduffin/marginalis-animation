@@ -15,3 +15,13 @@ Do only this; everything else in the scene is accepted and stays. First and last
 Nothing else.
 
 longest length 12.75 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+1. **The red discs look like cut meat, and when the page tilts they are severed finger stumps with raw flesh.** Every viewer said so. The cut faces become GOLD LEAF: flat burnished gold with fine engraved rings and rays, like the painted suns of old manuscripts, thin blue or dark outline, no red, no pink rim; discs on the page and cut faces of the fingers alike. Five golden suns come up in the meadow, that is even better for the story.
+2. The gold cut faces close to whole fingertips quickly, and **the hand under the page is seen earlier**, before the fingers stand up high: at no moment does one single pink upright finger stand alone without the hand.
+3. Skin of the hand a little more like a painting (brown contour, hatching), less bare pink.
+4. **Cut 1 s** where the man in the house sits near before the thumb comes (about 4.75 to 5.4 s).
+
+longest length 11.75 s

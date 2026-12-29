@@ -74,3 +74,9 @@ Solomon's usage ran out; all agents stopped, nothing lost. State and next steps:
 - 12:20: s33 (the hand offers itself at once), s35, s36, s40 shorter, s32 (the robe has its own beat), s19 (the last page stands, four jokes one after another) looked at, accepted. s27: the ploughman hangs in the claws of Bruegel's winged demon, which hovers above him; s30: the woman likewise, upright, from above. Both accepted.
 - s38 Two doors has its first build: clear order of doors, rings, seven of him, six bow. With its judges now.
 - Hidden events (chaos_plan.md): most of the 111 are built, nearly all starred ones. No more are added: the pictures are full.
+
+### 29 December, 12:40: the fourth rough cut (10:27) and its three viewers
+
+s39 is accepted (11 s). `out/film/v3_rough4.mp4` was seen by a stranger, an editor and an auditor; their reports are in `research/pass3/viewers_rough4.txt`. The chaos is no longer called calm. What they still name: 6:29 to 8:19 has too little of the Fool; the giving of the Compass has almost no face; and several pictures can be misread. Sixteen scenes got a last small order (last section of their DIRECTOR.md): s04, s08, s15, s16, s18, s26, s27, s28, s30, s31, s32, s33, s34, s36, s37, s40. The many-headed holy figure leaves the two places where it was debris or a joke (s26, s18) and stays only in s32. Not followed: cuts in the opening and in the angel scene, because Solomon has decided those lengths.
+
+Temporary sound now lies under s02, s21 to s24 and s26 to s29. No one has heard it; it is checked by times and levels only.

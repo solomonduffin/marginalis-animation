@@ -41,3 +41,14 @@ Do only this; everything else in the scene is accepted and stays. First and last
 Length and all else stay.
 
 longest length 28 s
+
+
+## LAST ORDER (29 December, 12:35), after three viewers saw the fourth rough cut. It outranks everything above it.
+Do only this; everything else is accepted and stays. First and last frame stay unless a point says otherwise. Check every changed pose at full size with this question: could a stranger read it as sexual, as gore, or as mocking a living religion or a people?
+**The most important decision of the film has almost no face:** a small pale drawing in profile at the left edge beside a huge glowing eye.
+1. **Come close to him, once, before he gives (about 19.4 to 21.5 s):** a near view, his drawn face large, three quarters to us, the Compass in his hand and the glow of the eye on him. He looks at the Compass; looks up at the Marotte in the eye (we see her small, reflected, or he looks where we know she is); his face lets go: brows down, eyes soft. Three held poses, about 2 to 2.5 s in all. Then back to the picture we have: he lays it into the hand.
+2. **The spark (25 to 27 s) 0.75 s longer:** he looks at what he has got in his palm, then lays the hand on his breast, and the spark goes in there; a small warm light glows once under the drawn jacket at the place where in s18 the thread comes out of the seam (left breast, see scenes/s18/NOTES.md). So nothing is lost at the cut, and the thread has a beginning. Then the lid shuts.
+3. **Pay for it:** the wire rings at the beginning (0 to about 4.5 s) 1 to 1.5 s shorter, they become the wings sooner (use the frames that exist, a faster clock); the slab of waiting before the hand comes (17 to 17.9 s) shorter.
+Last frame as before (joins s17).
+
+longest length 28.5 s
