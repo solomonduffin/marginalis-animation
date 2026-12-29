@@ -1,6 +1,6 @@
 # How the film was made
 
-Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies. The two finished films: [version 1](film/1041_the_margin_small.mp4) (6:16) and [version 2](film/2137_the_margin_v2.mp4) (9:20). Diaries of the work: [version 1](DIARY_version_1.md), [version 2](DIARY_version_2.md).
+Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies. The three films: [version 1](film/1041_the_margin_small.mp4) (6:16), [version 2](film/2137_the_margin_v2.mp4) (9:20) and [version 3](film/1431_the_margin_v3.mp4) (10:24, draft settings). Diaries of the work: [version 1](DIARY_version_1.md), [version 2](DIARY_version_2.md), [version 3](DIARY_version_3.md).
 
 ## 2026-12-23 18:00
 
@@ -3411,3 +3411,11 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **14:20  s30.** The great flight at draft settings: through every picture of the film with the statue on the devils' shoulders.
 
 [watch the clip](s30/1420_final.mp4)
+
+**14:31  film.** VERSION 3, 10:24, 34 scenes, draft settings, temporary sound. A livelier opening, chaos from the moment the hole opens, then a climb from 2D to 3D to 4D.
+
+[watch the clip](film/1431_the_margin_v3.mp4)
+
+**14:31  film.** Version 3 in twenty-four pictures, in the order of the film.
+
+![](film/1431_version_3_in_24_pictures.jpg)

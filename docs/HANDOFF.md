@@ -11,7 +11,7 @@ Written 29 December 2026, for an agent who remembers nothing. **Version 3 is bui
 
 ## What is wanted next
 - **When Solomon's critique of version 3 comes:** save it word for word in docs/SOLOMON.md, make a changelist, show it, build only after their yes. "Changes accepted" is not "go ahead with full quality".
-- **When Solomon gives the go ahead for full quality:** set `edit/quality.json` to "full". The new Blender scenes are slow at full size (seconds a frame below); measure one frame each first. Everything scenes nest in one another as pictures (s19 in s18, s40's fall from its own frames) must be rendered in the order of the joins below.
+- **When Solomon gives the go ahead for full quality:** set `edit/quality.json` to "full". The new Blender scenes are slow at full size (seconds a frame below); measure one frame each first. Scenes that lie inside one another as pictures (s19 in s18, s40's fall from its own frames) must be rendered in the order of the joins below.
 - **Before a public showing:** a proper test for people with photosensitive epilepsy (PEAT or Harding). `tools/flash.py` finds these scenes slightly over the limit of 3 flashes a second: in light s01, s19, s27, s29, s30, s35, in red firelight s27, s28, s29, s30.
 
 **Open questions, asked with version 3:** may the signs on the disc in the ritual (s09) and the O-shaped initial at the end stay; is the licence CC BY-NC-SA 4.0 right; shall new commits use GitHub's no-reply address instead of the e-mail address.

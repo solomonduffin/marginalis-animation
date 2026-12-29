@@ -94,3 +94,7 @@ s04, s08, s15, s27, s28, s31, s32 and s36 are done and looked at, and s19 was ma
 ### 29 December, 14:30: the picture of version 3 is complete
 
 s38 came back from its second repair and is accepted: the floor swells like water, he becomes two, two lines of light meet and are seven, and six of him kneel to the seventh, who does not know why. s29 and s30 were made again, so that devils carry the golden king from the first picture on. All 33 cuts and a sheet of the whole film (a picture every 2 seconds) were looked at: no gap and no stand-in is left. `tools/joins.py` had still counted the scenes that left the film; repaired. In s33 a creak had been taken from the spoken part of its recording; another stretch is used now. No fresh viewer has seen the scenes as they are after the fourth rough cut.
+
+### 29 December, 14:31: version 3 is built
+
+`out/film/the_margin_v3.mp4`, 10:24, 34 scenes, draft settings, 1920 x 1080. s38 has its temporary sound (one door gives one tone, two doors two tones that beat). Full mix: 1342 cues, none failed, no hole, no spoken announcement; the burst is the loudest moment, but only by 0.1 dB before the gold ring in s04. The film decodes without errors and picture and sound are equally long. Now it waits for Solomon.
