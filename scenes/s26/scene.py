@@ -60,7 +60,9 @@ def burst(S,t):
         tx,ty,w,tr=((0,112,630,-2),(50,95,660,8),(150,70,690,18),(260,70,770,29),(390,90,860,41),(540,130,960,54),(710,190,1070,68),(890,260,1190,82),(1080,340,1300,96),(1270,420,1420,110))[i]
         with CF.lit_by(S,T):
             with Q.turned(S,tx,ty,tr): Q.torn_top(S,tx,ty,w,lambda:[Q.tower(S,tx,ty,w,q,.95) for q in('back','front')])
-            a_=math.radians(r); CF.fool(S,cx-h*.5*math.sin(a_),cy+h*.5*math.cos(a_),h,t,'STOP2' if i else 'STOP','shock',flip=True,rot=r,wind=1.,hold=None if i<2 else Q.inhand(-120+14*i,L=.72*h))
+            a_=math.radians(r); CF.fool(S,cx-h*.5*math.sin(a_),cy+h*.5*math.cos(a_),h,t,'STOP2' if i else 'STOP','shock',flip=True,rot=r,wind=1.,hold=None if i<4 else Q.inhand(-120+14*i,L=.72*h))
+            # in s09 it lay on the floor: the blow throws it up after him, turning over, and he catches it
+            if i<4: kx,ky,kd,ko=((95,62,84,4),(200,-150,28,9),(200,-330,-28,13),(130,-440,-62,15))[i]; Q.inked(S,lambda:CF._shears(S,(kx,ky),kd,ko,(300,390,480,560)[i]))
     u=(t-1.36)/.39
     if u>0: Q.cover(S,u)
     post(S,expo=1+(.16*math.exp(-u_*5) if u_>=0 else 0))

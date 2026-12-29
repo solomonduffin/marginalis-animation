@@ -47,7 +47,7 @@ Baked, in this order: `bake_page.py page` (graphics card) assets/plates/s26/page
 CF._shears: its angle is 0 = up, so a direction of a degrees (0 right, 90 down) is `a+90`; pointing from the hinge to the points. `Q.inhand()` puts the Compass into his fist in any size (`hold=` of CF.fool).
 
 ## Weak points
-- In the last picture of s09 the Compass lies on the floor; here he has it in his fist from 0.875 on.
+- In the last picture of s09 the Compass lies on the floor; the burst throws it up after him (0.625 to 1.0, turning over) and he catches it at 1.125 (29 December).
 - The horned head and the many-headed one are flat pictures; they come, they do not turn.
 - The devils in the hands of the many-headed one are small.
 - The meadow at the upper left of the valley repeats itself (from the land of s15).

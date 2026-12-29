@@ -33,16 +33,16 @@ def TABLE(S,t):
     g=lambda f,*a,**k:(lambda S,x,y,h,t,L:f(S,x,y,h,t,*a,**{**k,**L}))
     return [
      ('R4',4.3,6.0,F.CS(t)+1.8+3.2*(t-4.6),F.CU(t)+1.9,0,g(G.sow,'run',riders=2,flip=True),.95),
-     ('R5',2.2,4.1,44.6,-2.1,.05,lambda S,x,y,h,t,L:G.fish(S,x,y,h,t,'toe' if t<2.85 else 'pour' if t<3.2 else 'sit',u=min(1.,max(0.,(t-2.85)/.35)) if 2.85<=t<3.2 else None,**L),1.0),
+     ('R5',2.2,4.1,44.6,-4.3,.05,lambda S,x,y,h,t,L:G.fish(S,x,y,h,t,'toe' if t<2.85 else 'pour' if t<3.2 else 'sit',u=min(1.,max(0.,(t-2.85)/.35)) if 2.85<=t<3.2 else None,**L),1.0),
      ('R7',4.2,6.0,63.5,-2.2,0,mice,.34),
-     ('R12',5.9,7.7,87.4,-2.1,0,ash,1.55),
+     ('R12',5.9,7.7,87.4,2.3,0,ash,1.55),
      ('R13a',6.2,8.2,92.6,3.3,0,lambda S,x,y,h,t,L:G.longneck(S,x,y,h,t,'shiver',scarf=.33,flip=True,**L),2.2),
      ('R13b',6.2,8.2,92.7,2.0,0,g(G.knitter,'hold',rows=22),1.45),
-     ('R14',6.0,7.6,85.6,-3.6,0,g(G.umbrella,'under'),1.25),
-     ('R16',8.1,10.4,P.house(t)[0]-1.3,P.house(t)[1]-2.05,0,lambda S,x,y,h,t,L:G.door(S,x,y,h,t,L_door(t),flip=False,**L),1.3),
-     ('R17',7.6,9.6,108.4,-3.1,0,lambda S,x,y,h,t,L:G.painter(S,x,y,h,t,'chin' if t>8.6 else 'paint',canvas='sitter',sitter=1.05,flip=True,**L),1.6),
+     ('R14',6.0,7.6,85.6,5.2,0,g(G.umbrella,'under'),1.25),
+     ('R16',8.1,10.4,P.house(t)[0]-1.3+2.2*sm(8.8,9.2,t),P.house(t)[1]-2.05+1.8*sm(8.8,9.3,t),0,lambda S,x,y,h,t,L:G.door(S,x,y,h,t,L_door(t),flip=False,**L),1.3),
+     ('R17',7.6,9.6,108.4,-4.6,0,lambda S,x,y,h,t,L:G.painter(S,x,y,h,t,'chin' if t>8.6 else 'paint',canvas='sitter',sitter=1.05,flip=True,**L),1.6),
      ('R18',8.4,11.6,128.5+.6*(t-9),8.6-.5*(t-9),1.4+.25*math.sin(t*2),g(G.nest,'ark'),4.2),
-     ('R22',8.6,10.6,F.CS(t)+7*(t-9.1)*1.25-2.4,-2.5,.05,g(G.goose,'run'),1.05),
+     ('R22',9.7,11.,F.CS(t)+7*(t-10.)*1.25-2.4,2.9,.05,g(G.goose,'run'),1.05),
      ('R23',8.4,13.6,F.CS(min(t,10.6))+13.+1.1*max(0,t-10.6),-6.2-1.2*max(0,t-10.6),0,g(G.cloth,'walk'),1.7),
     ]
 def near(S,W,t):

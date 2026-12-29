@@ -22,3 +22,12 @@ After a new s18: scenes/s19/keep18.py, final of s19, scenes/s19/join.py. Old 3D 
 The last picture of s18 is new (the child wears the daisy, the poet's hands are empty). Before your next final: `python scenes/s19/keep18.py`, then the final, then `python scenes/s19/join.py`. The first frame of s19 must equal the last frame of out/scenes/s18.mp4.
 
 longest length 16 s
+
+## FINISHING ORDER (29 December, 11:40). It outranks everything above it.
+Three viewers saw the scene in the film: the ending works, "cut nothing", the snail and the candle are among the best moments. So only this:
+1. **The page of s18 is new again** (giant head upper left, sow with rider and paper lantern upper right, a larger sun on its nail; child, seam and daisies as in the last frame of out/scenes/s18.mp4; its NOTES.md says where). `python scenes/s19/keep18.py`, fit your own drawing of the page to it, final, then `python scenes/s19/join.py`. The first frame of s19 must equal the last frame of s18.
+2. **Time to look:** viewers did not find the running jokes, because the view moves on at once. The whole page stands about 1.5 s longer at the start, alive: each joke does its one small calm thing once (the giant head chews, the lantern swings, the sow's rider holds on, the sun opens one eye), one after another, not all at the same time. Then the way in to the foot of the page as before.
+3. **Half finished code:** a repair was cut off on 27 December. The code of the present final is in out/versions/s19_v3r2/; the files in scenes/s19/ are newer (book19, book3d19, jokes19, margin, pinbake, pull19, scene, snailgeo, walk19). Compare. Keep what is finished and better on the screen; where it is broken or half done, go back to the version of out/versions/s19_v3r2. Do not begin new things. Never lose the last 8 s as they are in the present final.
+Draft settings, old 3D frames where possible.
+
+longest length 17.5 s

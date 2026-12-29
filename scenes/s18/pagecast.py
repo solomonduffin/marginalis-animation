@@ -33,7 +33,7 @@ WHO=dict(
  giant=('giant',936,1012,262,1,('hop',-300,-150,4)), sewer=('sewer',776,1062,208,1,('hop',-220,-60,3)), stocking=('stocking',640,1046,208,0,('hop',-160,-40,3)))
 ORDER=['sun','green','halo','angel','cock','laundry','cat','oni','sulker','dog','sknight','worrier','whome','rabbitA','rabbitB','sewer','stocking','giant']
 HEART=[]                       # curls where nobody lives have a flower in the middle, so that the eye can rest
-BIRDS=((-1310,-588,96,0,0,0),)          # version 3: the three flowers and the second bird have given their curls to the running jokes (jokes18.py)
+BIRDS=()          # the last bird's curl belongs to the giant head, the sulker's to the paper lantern; version 3: the three flowers and the second bird have given their curls to the running jokes (jokes18.py)
 def heart(S):
     import cv2
     b=[int(v) for v in json.load(open(PA+'atlas.json'))['items']['orangeflower']['box']]; q=cv2.imread(PA+'atlas.png',-1)[b[1]:b[1]+b[3],b[0]:b[0]+b[2]]; return S.tex(cv2.cvtColor(q,cv2.COLOR_BGRA2RGBA),key='s18heart')
@@ -152,7 +152,7 @@ class Cast:
         if g>0:
             for i,(x,y,z,r) in enumerate(HEART): S.sprite(s.heart,x,y,h=z*g,rot=r+2*L(p,1,i*.3),anchor=(.5,.5),sat=.86,shadow=.25,shadow_off=(2,4),shadow_blur=5)
         for k in ORDER:
-            if k in skip or k not in s.P: continue
+            if k in skip or k not in s.P or k=='sulker': continue
             if k=='rabbitA': s.cards(S,t,p)
             o=s.one(S,k,t,p)
             if o is None: continue

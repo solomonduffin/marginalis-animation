@@ -1,7 +1,8 @@
 """pictures made once for round 2 (no graphics card):  python scenes/s15/bake15.py
   assets/plates/s15/glow_a.png, glow_b.png   the light of the hole as it shines through the skin: a soft (the skin stands before it), b sharp (it lies on it). x: 3.2 units round the middle of the hole, y: the turned strip, below its edge, above the bend (geo3.BGL)
   assets/cut/s15/r_*.png                     trees, house, sheep, castle without their pale cut rim (used by world3.py)
-  assets/cut/s15/grip_L.png, grip_R.png      four fingers over an edge, from the painted fist"""
+  assets/cut/s15/grip_L.png, grip_R.png      four fingers over an edge, from the painted fist
+  assets/cut/s15/mar_drawn.png, head_soft.png    the Marotte as a drawing; his head with a softer nose for the close view. Only some: bake15.py drawn nose"""
 import sys,glob,os; sys.path[:0]=['scenes/s15','.']
 import numpy as np,cv2
 cv2.setNumThreads(4); W,H=1600,600; HX=np.linspace(-1.22,1.22,9); HY=np.array([.16,.05,-.08,-.02,.09,.04,-.07,-.12,-.02]); R=np.random.default_rng(7)
@@ -29,4 +30,24 @@ def grips():
         f=f.astype(np.float32); h,w=f.shape[:2]; m=np.zeros((h,w),np.uint8); cv2.rectangle(m,(44,6),(w-40-(i==3)*0,h-7),0,-1); r=h//2-3; right=[790-120-30,790-120-30,770-120,735-120][i]; right=min(right,w-4); cv2.rectangle(m,(8+r,3),(right-r,h-4),255,-1); cv2.circle(m,(8+r,h//2),r,255,-1); cv2.circle(m,(right-r,h//2),r,255,-1); m=cv2.GaussianBlur(m,(0,0),1.4).astype(np.float32)/255*(f[...,3]/255); ed=cv2.morphologyEx((m>.5).astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((7,7),np.uint8)).astype(np.float32); ed=cv2.GaussianBlur(ed,(0,0),1.)[...,None]; f[...,:3]=f[...,:3]*(1-ed*.8)+np.array([40,52,84],np.float32)*ed*.8
         X=30+dx+26; s=o[y:y+h,X:X+w]; k=m[:s.shape[0],:s.shape[1],None]; f=f[:s.shape[0],:s.shape[1]]; s[...,:3]=s[...,:3]*(1-k)+f[...,:3]*k; s[...,3:]=np.maximum(s[...,3:],k*255); y+=h-14
     o=o[:y+14]; o=cv2.rotate(o.clip(0,255).astype(np.uint8),cv2.ROTATE_90_CLOCKWISE); cv2.imwrite('assets/cut/s15/grip_L.png',o); cv2.imwrite('assets/cut/s15/grip_R.png',o[:,::-1]); print('grip',o.shape)
-if __name__=='__main__': glow(); rims(); grips()
+def drawn():
+    """mar_drawn.png: the Marotte as he draws her for himself: one flat piece, no joints, pale paint in the ink line of the valley, a painted smile"""
+    from kit.puppet import Puppet
+    class D:
+        def tex(s,*a,**k): pass
+    P=Puppet(D(),'assets/cut/fool/marotte'); k=1.25; h_=int(P.h*k)+440; w_=1300; M=P.solve(w_/2,h_-40,P.h*k,pose=dict(head=(0,0,0,1.4,1.4),crest=4),jitter=0); o=np.zeros((h_,w_,4),np.float32); F=dict(eyes='fwd',brows='up',mouth='smile')
+    for n in sorted(P.parts,key=lambda n:P.parts[n]['z']):
+        if n=='thread': continue
+        q=P.parts[n]; f=q.get('faces',{}).get(F.get(n),q['img']); a=cv2.imread('assets/cut/fool/marotte/'+f,cv2.IMREAD_UNCHANGED).astype(np.float32)/255; a[...,:3]*=a[...,3:]; m=M[n]; sc=float(np.hypot(m[0,0],m[1,0]))
+        if sc<.9: a=cv2.GaussianBlur(a,(0,0),.42/sc)
+        b=cv2.warpAffine(a,m[:2],(w_,h_),flags=cv2.INTER_CUBIC).clip(0,1); o=o*(1-b[...,3:])+b
+    A=o[...,3:]; c=o[...,:3]/np.maximum(A,1e-3); L=c@np.array([.11,.59,.30],np.float32); B=cv2.GaussianBlur(L*A[...,0],(0,0),16)/np.maximum(cv2.GaussianBlur(A[...,0],(0,0),16),1e-3); ink=np.clip((B-L-.05)/.22,0,1)*(A[...,0]>.5)
+    soft=cv2.bilateralFilter(c,9,.12,7); vel=np.array([.72,.85,.92],np.float32); c=soft*.46+vel*.54*(.55+.45*np.clip(B/.6,0,1))[...,None]+0.; m=(A[...,0]>.5).astype(np.uint8); d=cv2.distanceTransform(m,cv2.DIST_L2,5); rim=np.clip((6.5-d)/1.5,0,1)*np.clip((d-1.),0,1); ln=np.clip(ink*.85+rim*.9,0,1)[...,None]
+    c=c*(1-ln)+np.array([.10,.15,.24],np.float32)*ln; cv2.imwrite('assets/cut/s15/mar_drawn.png',(np.dstack([c,A]).clip(0,1)*255).astype(np.uint8)); print('foot',w_/2,h_-40,'height',P.h*k,'head',P.point(M,'head',299,560),'coil',P.point(M,'coil',122,121))
+def nose():
+    """head_soft.png: his head for the close view, the nose smaller, its line thinner, its red like his cheek"""
+    p='assets/cut/fool/motley/head.png'; a=cv2.imread(p,cv2.IMREAD_UNCHANGED).astype(np.float32); h,w=a.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); cx,cy=250.,700.; r=np.hypot((X-cx)/190,(Y-cy)/185); g=np.clip(1-r,0,1); g=g*g*(3-2*g); z=1+.42*g; b=cv2.remap(a,cx+(X-cx)*z,cy-60+(Y-cy+60)*z,cv2.INTER_CUBIC)      # drawn together, towards its root
+    m=np.clip((1.02-np.hypot((X-cx)/150,(Y-690)/140))/.28,0,1)*(X>112); m=cv2.GaussianBlur(m,(0,0),8)[...,None]; c=b[...,:3]; L=c.mean(-1); S=cv2.GaussianBlur(c,(0,0),26); skin=np.array([112,158,226],np.float32); ln=np.clip((S.mean(-1)-L-14)/34,0,1)[...,None]
+    base=c*.42+skin*.58; line=base*(1-.42*ln)+np.array([70,96,140],np.float32)*.42*ln; b[...,:3]=c*(1-m)+line*m; cv2.imwrite('assets/cut/s15/head_soft.png',b.clip(0,255).astype(np.uint8))
+if __name__=='__main__':
+    for f in (sys.argv[1:] or ['glow','rims','grips','drawn','nose']): globals()[f]()

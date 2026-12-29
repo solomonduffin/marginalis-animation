@@ -20,7 +20,8 @@ def setup(S):
     S.who=W; S.wild=cast(S,names=W); S.small=cast(S,names=W,size='far'); W2=[n for n in W if n not in SURF]; S.C=[cast(S,names=W2[i::4]) for i in range(4)]; S.fly=cast(S,names=fl); Q=[n for n in W if n not in GANG and n not in JUMP]; S.onland=Q[:42]; S.C2=[cast(S,names=(Q[42:]+fl)[i::4]) for i in range(4)];          # 2d: those on the sheets, those in the air and those who jump are different people
     S.flyn=fl
     S.cr=crumple27.Crumple(S); S.m=S.cr.m; S.R3=S.cr.R; R=S.R3; S.wv=wave27.Wave(S,R); S.cr.wave=S.wv
-    S.ph=Puppet(S,R27)
+    S.ph=Puppet(S,R27); S.phb=Puppet(S,R27); q=S.phb.parts['head']; q.update(pivot=[4*v for v in q['pivot']],scale=.25,img='../man_near.png',faces={}); S.phb.parts['legL']['img']='../legL.png'; S.phb.parts['torso']['img']='../torso.png'          # phb: his face four times finer, for the near view
+    S.gowns=[S.tex(R27.replace('ploughman',f'gown{i}.png')) for i in(1,2,3)]; f_=S.tex(R27.replace('ploughman','fist.png')); CF.HANDS['fist27']=(R27.replace('ploughman','fist.png'),(.5,.66),17.*f_.size[1]/f_.size[0])
     for n in('yellow','green','bluelady','pointer','redhood','orange'): setattr(S,'v_'+n,Puppet(S,CAST+'vil_'+n))
     S.hell=Land(S,R,O+'panel_hell.png',2380,31,panel=250,row=230,tint=(1.10,1.04,.98)); S.val=Land(S,R,O+'panel_val.png',2100,33,panel=230,row=210)
     S.hell2=Land(S,R,O+'panel_hell.png',2380,37,panel=150,row=150,tint=(1.12,1.06,1.)); S.val2=Land(S,R,O+'panel_val.png',2300,39,panel=130,row=130)          # the same two sheets after the crash: smaller creases
@@ -191,8 +192,8 @@ def sky_of_hell(S,t,L):
 def ride(t,K):
     """camera-fixed place: keys (time, x, y, rot)"""
     return tuple(keys(t,[(k[0],k[i]) for k in K]) for i in(1,2,3))
-TB=5.25          # the crest breaks: horse and plough shoot over it, the ploughman is thrown back into hell's arms
-CATCH=6.05; TF,TL=6.40,7.05          # he is caught; the top of the castle breaks off, comes down
+TB=5.25          # the crest breaks: horse and plough shoot over it, the red one has the ploughman round the waist
+UP=6.625; TF,TL=6.60,7.20          # he flies up out of the picture with him; behind them the top of the castle breaks off, comes down
 CT=crumple27.curve([(T2,1.),(TB,2.45),(5.95,3.35),(T3,4.95)])
 def crease(S,t):
     c=CT(t); p=step(t); cr=S.cr; h=t-HITB; R=S.R3; sx=float(np.interp(c,[1.,2.35,3.],[0,700,760]))          # the burning slab goes on through the land and drives the wave before it
@@ -221,23 +222,29 @@ def crease(S,t):
             pull=0 if t<4.875 else 14*(int(p*8)%2); one(S,t,'beast_red',g[0]-175-95*(1-u)-pull,g[1]+338-150*(1-u)+12*math.sin(p*9),440+80*u,rot=12+7*math.sin(p*7)-pull*.5,face=1,gait='run',rate=2.4,light=lt(key=(1.75,1.3,1.0)),seed=2,amp=1.3,tint=RED)
         else:          # the crest breaks under them
             ploughteam(S,t,x+500*pq,y+30-(980*pq-1500*pq*pq),400,-8,(1.18,1.08,.98),'ride',man=False,pl=(-260*pq,-150*pq+900*pq*pq,-20-260*pq),hrot=-34+92*pq)
-            one(S,t,'beast_red',x-880+330*q,y+395-(760*pq-1700*pq*pq),520,rot=-24+90*pq,face=1,gait='run',rate=2.4,light=lt(key=(1.75,1.3,1.0)),seed=2,amp=1.4,tint=RED)
             R.begin(); wv.saddle(t,60,1.,loose=q); R.end(.9)
-    woman(S,t); painter_by(S,t,c); caught(S,t,lt); keepfall(S,t)
+    woman(S,t); painter_by(S,t,c); keepfall(S,t)
     if t>TB: S.camera(0,0,0,1.); r=np.random.RandomState(9); a=r.rand(90,6); z=6+34*a[:,3]**3; S.points(np.stack([60+(a[:,0]-.45)*1500*q-140+280*a[:,4],-40-1300*a[:,1]*q+1500*q*q+200*a[:,5]],1),np.stack([z,z*(.4+.6*abs(np.sin(q*9+a[:,2]*9)))],1),np.concatenate([np.array([(.36,.44,.18),(.40,.25,.14),(.30,.50,.60),(.78,.66,.46)])[(a[:,2]*4).astype(int)],np.ones((90,1))],1),rot=a[:,2]*360+q*500*(a[:,0]-.5),img=S.cr.chip)          # the crest flies to pieces
+    taken(S,t)
     w=1-ramp(c,1.,1.8); S.post.update(vcol=(.12,.04,.04),gain=(1.03-.08*w,.99-.16*w,.93-.12*w))
 def woman(S,t):
-    """right before the lens she runs from all of it"""
-    q=t-4.25
-    if not 0<=q<1.2: return
+    """right before the lens she runs from all of it; she is gone before the red one seizes the ploughman"""
+    q=t-T2+.10
+    if not 0<=q<1.05: return
     p=step(t); s=math.sin(p*16); S.camera(0,0,0,1.); S.v_redhood.draw(-1180+2100*q,1000+24*abs(s),740,t=t,pose=dict(torso=14,head=-10,legL=46*s,legR=-46*s,shinL=26*max(0,-s),shinR=26*max(0,s),armR=-120+18*s,armL=-96-18*s,foreL=-30),face='scared',seed=5,tint=(1.10,.92,.80),shadow=.5,shadow_off=(14,24),shadow_blur=22)
-def caught(S,t,lt):
-    """the ploughman flies over the whole picture and lands on the raised hands of a spotted div, who turns round and carries him off to hell"""
-    if t<TB: return
-    p=step(t); S.camera(0,0,0,1.); q=p-TB; T=CATCH-TB; dx=keys(p,[(5.5,-1250),(5.875,-420),(CATCH,-300),(6.25,-300),(7.375,-1330)]); fw=p<6.25; u=clamp(q/T); GYD=500.; H=600.; hands=GYD-H*1.0
-    if p>=5.5: S.m.ground(S,dx,GYD-4,330,30,.55); one(S,t,'div_akvan_bearer',dx,GYD+6*abs(math.sin(p*9))+(16 if CATCH<=p<CATCH+.13 else 0),H,face=1 if fw else -1,gait='run' if not CATCH<=p<6.25 else 'still',rate=1.9,light=lt(key=(1.6,1.2,.95)),seed=2,amp=1.2)
-    if u<1: k=p*15; x=-230+(dx+230 if p>=5.5 else -190)*0+(-300+230)*u; y=20+(hands-60-20)*u-4*335*u*(1-u); hh=390+150*4*u*(1-u); a=60-446*u; ar=math.radians(a); S.ph.draw(x-.5*hh*math.sin(ar),y+.5*hh*math.cos(ar),hh,t=t,pose=dict(up=118+16*math.sin(k),fore=-26,legL=50,legR=-46,head=-12),face='fright',rot=a,seed=1,tint=(1.34,1.16,1.02),shadow=.5,shadow_off=(8,16),shadow_blur=12)
-    else: k=p*15; X=dx+(190 if fw else -190); S.ph.draw(X,hands-22+(14 if p<CATCH+.13 else 0)+5*math.sin(p*9),410,t=t,pose=dict(up=128+20*math.sin(k),fore=-30,legL=34+34*math.sin(k),legR=-22-34*math.sin(k),head=-14),face='fright',rot=(-86 if fw else 86)+5*math.sin(p*9),flip=not fw,seed=1,tint=(1.38,1.18,1.02),shadow=.45,shadow_off=(6,12),shadow_blur=10)
+TAKE=[(5.25,-150,120,.66,.50,8,66),(5.375,-170,85,.82,.80,2,52),(5.5,-160,80,1.10,1.32,-4,38),(5.625,-125,128,1.30,1.74,-3,30),(5.75,-120,116,1.31,1.76,-3,31),(6.375,-110,84,1.36,1.84,-5,33),(6.5,-110,170,1.36,1.84,3,27),(UP,-80,-300,1.34,1.82,-10,40),(UP+.125,-40,-940,1.32,1.80,-13,46),(UP+.25,0,-1750,1.3,1.76,-14,50)]          # time, the grip on the screen, size of the red one, size of the man, how far each is turned
+def taken(S,t):
+    """THE HEART OF THE SCENE. The winged red one has the ploughman round the waist, lifts him, comes near to us with him (his face large, nobody in front), and flies up out of the picture"""
+    p=step(t)
+    if p<TB or p>UP+.26: return
+    gx,gy,d,k,rd,rm=(keys(p,[(q[0],q[i]) for q in TAKE],ease=lambda v:v) for i in range(1,7)); held=5.625<=p<=6.375; b=int(round(p*8)); gy+=(0,-13)[b%2]*held; hv=ramp(p,5.25,5.625)*(1-ramp(p,UP,UP+.25)); S.camera(0,0,0,1.)
+    veil_(S,60,-20,700,col=(.115,.045,.040),k=.80*hv,asp=.70,a=.0,b=.9)
+    beat=pick(p,[(0,20),(5.375,-30),(5.5,26),(5.625,4),(5.875,-14),(6.125,4),(6.25,-14),(6.375,6),(6.5,44),(UP,-46),(UP+.125,20)]); a=math.radians(rd); GR=(735.,408.); at=lambda u,v:(gx+d*((u-GR[0])*math.cos(a)-(v-GR[1])*math.sin(a)),gy+d*((u-GR[0])*math.sin(a)+(v-GR[1])*math.cos(a))); an=(GR[0]/879,GR[1]/972); fx=dict(contrast=1.10,sat=1.12,shadow=.5,shadow_off=(12*d,20*d),shadow_blur=16*d); RT=(1.80,.68,.55)
+    W=lambda u,v,r,sc,tn:S.sprite('assets/cut/s27/red_wing.png',*at(u,v),scale=d*sc,rot=rd+r,anchor=(432/480,250/345),tint=tn,**fx)
+    W(505,250,beat+34,1.30,(1.05,.52,.50)); W(452,262,beat,1.45,(1.75,.74,.66)); S.sprite('assets/cut/s27/red_body.png',gx,gy,scale=d,rot=rd,anchor=an,tint=RT,**fx)
+    mh=834*k; w=math.sin(p*17); u_,f_=pick(p,[(0,(-20,40)),(5.75,(-12,52)),(5.875,(-24,30)),(6.0,(-12,52)),(6.125,(-24,30)),(6.25,(-12,52)),(6.5,(-30,20)),(UP,(-84,-30))]); ps=dict(up=u_,fore=f_,head=(-14+5*(b//2%2),6,14),legL=30+26*w,legR=-26-26*w); M=S.phb.solve(0,0,mh,ps,False,rm,1.,0.); q=S.phb.point(M,'torso',176,420); man=lambda hide:S.phb.draw(gx+42*d-q[0],gy-q[1],mh,t=t,pose=ps,hide=hide,rot=rm,jitter=0.,seed=1,tint=(1.36,1.17,1.02),contrast=1.05,shadow=.5,shadow_off=(5*k,9*k),shadow_blur=9*k); man(('up','fore'))
+    S.sprite('assets/cut/s27/red_arm.png',gx,gy,scale=d,rot=rd,anchor=an,tint=RT,**{**fx,'shadow_off':(4*d,9*d),'shadow_blur':8*d})          # his forearm lies in front of the man's belly
+    man(('torso','head','legL','legR'))          # and the man's hand tears at it
 def keepfall(S,t):
     """the top of the castle breaks off, tips over, comes down towards us and stops a hand's breadth from the painter's back. She does not look round"""
     if t<TF: return
@@ -263,8 +270,8 @@ def rampage(S,t,c,CAM,lt):
     if c>2.6: stream(S,t,S.fly,((-1300,-180,160,120),(-300,-260,200,150),(500,-330,200,170),(1300,-420,220,180)),rate=6,speed=2.2,air=True,light=lt,start=T2+1.3,seed=7)
 def painter_by(S,t,c):
     """she has not moved from her easel. On her panel the valley burns before it does"""
-    if c<1.75: return
-    x,y,r=ride(c,[(1.75,-1300,410,-10),(2.4,-620,380,5),(3.1,60,396,-6),(3.8,520,376,5),(4.4,690,392,-4),(5.,800,380,3)]); p=step(t); S.camera(0,0,0,1.); R=S.R3; y-=30*math.sin(clamp((t-TL)/.25)*math.pi)
+    if c<3.4: return
+    x,y,r=ride(c,[(3.4,1420,400,6),(3.85,1180,388,-5),(4.2,860,380,4),(4.6,700,392,-4),(5.,700,382,3)]); p=step(t); S.camera(0,0,0,1.); R=S.R3; y-=30*math.sin(clamp((t-TL)/.25)*math.pi)
     with turned(S,x,y,r+2*math.sin(p*5)):
         g=S.shard_=getattr(S,'shard_',None) or mkshard(S); W=np.stack([x+g.V[:,0],y+g.V[:,1]*.62,-30-g.sig*24],1); R.begin(); R.draw(S.tex('assets/plates/s02/meadow2.png'),g,W,g.UV,hgt=60+g.sig*10,op=1.,dm=g.dm,k=1.2,rimk=1.5,crack=.7,vell=(.92,.82,.64),shmin=.5); R.end(.9)
         gags.painter(S,x-70,y+34,300,t,'paint','fire')
@@ -300,16 +307,24 @@ def tongue(S,L,left,fist,k,taut,v=(.30,.62),shade=1.):
 def edge_x(L,u,y):
     """where the edge u of a sheet crosses the height y"""
     v=np.linspace(0,1,60); Q=np.array([L.at(u,a) for a in v]); return float(np.interp(y,Q[:,1],Q[:,0]))
-def king(S,t,x,FY,HH,a,b,g,kl,kr,T,face='worry',v=(.30,.62),shade=1.,mid=None,sd=1):
-    """he holds the two paintings together: a torn edge in each fist, a foot on each. He hauls both in to his breast with his whole body, then they tear his arms open again"""
-    k=HH/372.; q=max(kl,kr); q1=max(0,q); q0=max(0,-q); out=88+22*g; X=out-(46+14*g)*q1+16*q0; Y=-(206-26*g)+10*q1-22*q0; pose=dict(hL=(-X,Y),hR=(X,Y),lean=-sd*(13*q1-4*q0),head=sd*(12*q1-6*q0),hx=-sd*(9*q1),zL=1.75,zR=1.75,crest=-sd*18*q,eL=-1.,eR=1.)
-    arg=dict(gap=g,wind=.9,shake=1.1,hands=('fist','fist'),q=pose,look='right' if sd>0 else 'left',swap=dict(mouth='grit')); H={}; AX={}
-    with S.group(keep=True): CF.fool(S,x,FY,HH,t,'SPLIT',face,hold=lambda q:H.update(q),**arg)
-    for left,L,n in((1,a,'L'),(0,b,'R')):
-        w=np.array(H[n][:2])+np.array([(-9. if left else 9.)*k,2*k]); tongue(S,L,left,w,k,1 if q>0 else .5,v,shade); u0=.77 if left else .23; A=np.array(L.at(u0,(v[0]+v[1])/2)); AX[n]=(w,(w-A)/np.hypot(*(w-A)))
+def king(S,t,x,FY,HH,a,b,stance,n,rnd_,T,v=(.30,.62),shade=1.,mid=None,sd=1):
+    """he holds the two paintings together: a torn edge in each fist, a foot on each. n = the pose of the round: 0 1 2 he throws his whole weight to one side and drags both in to his breast; 3 4 the gangs heave: he is jerked over to the other side, his feet slip. His gown keeps its size, only the seam at the waist gives way (rnd_ = how many heaves it has borne)"""
+    k=HH/372.; lean,hx,hy,hd,sk,cr=((9,3,16,4,8,8),(20,8,24,9,18,20),(23,10,27,12,16,14),(-19,-2,4,-20,-36,-40),(-13,-2,12,-9,-28,-20))[n]; lean,hx,hd,sk,cr=(-sd*q for q in(lean,hx,hd,sk,cr)); cx=hx+105*math.sin(math.radians(lean)); sl=((0,0),(0,0),(0,0),(16,9),(12,0))[n]          # a foot flies out sideways at the heave and does not come back
+    w=45+75*stance; fL,fR=(-w,0),(w,0)
+    if sd>0: fR=(w+sl[0],-sl[1])
+    else: fL=(-w-sl[0],-sl[1])
+    hL,hR=(((-62,-196),(62,-186)),((-32,-200),(40,-180)),((-26,-204),(34,-180)),((-122,-196+22*sd),(122,-196-22*sd)),((-116,-188+14*sd),(116,-188-14*sd)))[n]
+    if n<3: hL,hR=(hL[0]+cx,hL[1]+.35*lean*sd*0),(hR[0]+cx,hR[1])
+    else: hL,hR=(hL[0]+.45*cx,hL[1]),(hR[0]+.45*cx,hR[1])
+    pose=dict(pose='STAND',lean=lean,hx=hx,hy=hy+22*stance,head=hd,crest=cr,fL=fL,fR=fR,tL=-14*(sl[1]>0 and sd<0),tR=14*(sl[1]>0 and sd>0),hL=hL,hR=hR,LH='fist27',RH='fist27',zL=1.75,zR=1.75,eL=-1.,eR=1.,sk=sk,fw=.26,ls=.86,nocape=1); arg=dict(wind=.7,shake=1.6 if n<3 else .8,swap=dict(eyes='wide',brows='sad',mouth='grit')); H={}; AX={}; o=CF._load(S); g0=o.gown; P_=o.P.parts; old=[(P_[m],dict(P_[m])) for m in('mouth','brows','tasL')]; P_['mouth']['scale']=1.2; P_['mouth']['at']=[334.,901.5]; P_['brows']['at']=[340.5,436.]; P_['tasL']['rest']=26. if hd>0 else 12.; o.gown=([g0]+S.gowns)[min(3,rnd_)]
+    with S.group(keep=True): CF.fool(S,x,FY,HH,t,pose,'shock',hold=lambda q:H.update(q),**arg)
+    for left,L,m in((1,a,'L'),(0,b,'R')):
+        w=np.array(H[m][:2]); tongue(S,L,left,w,k,1 if n<3 else .5,v,shade); u0=.77 if left else .23; A=np.array(L.at(u0,(v[0]+v[1])/2)); AX[m]=(w,(w-A)/np.hypot(*(w-A)))
     if mid: mid()
-    for d in(-1,1): S.m.ground(S,x+d*(45+75*g)*k+d*6*k,FY+4*k,62*k,13*k,.62)
-    with CF.lit_by(S,T): CF.fool(S,x,FY,HH,t,'SPLIT',face,hold=lambda q:[tongue_end(S,n=='L',*AX[n],k) for n in'LR'],**arg)
+    for f in(fL,fR): S.m.ground(S,x+f[0]*k,FY+4*k,62*k,13*k,.62)
+    with CF.lit_by(S,T): CF.fool(S,x,FY,HH,t,pose,'shock',hold=lambda q:[tongue_end(S,m=='L',*AX[m],k) for m in'LR'],**arg)
+    o.gown=g0
+    for q,v_ in old: q.clear(); q.update(v_)
 def hook(S,x,y,s,side):
     """the iron hook of a rope, through a hole in the sheet"""
     d=side; p=skia.Path(); p.moveTo(-d*26,-16); p.lineTo(-d*4,-9); p.lineTo(d*10,-20); p.lineTo(d*6,0); p.lineTo(d*12,17); p.lineTo(-d*5,10); p.lineTo(-d*30,14); p.close(); hk=skia.Path(); hk.moveTo(d*62,0); hk.lineTo(d*14,0); hk.cubicTo(-d*26,0,-d*26,-34,d*2,-32)
@@ -325,7 +340,7 @@ def gang(S,t,names,hk,x0,dx,y,h,lt,side,hv,sd):
     for q in H[::-1]: _,_,X,Y,n,fc,le,hh_,i=q; one(S,t,n,X,Y,h*hh_,rot=side*(le*(.35+.65*hv))+4*math.sin(p*13+i),tint={'beast_red':RED,'cn_leaner':(.52,.60,.74)}.get(n,(1,1,1)),face=fc,gait='run' if hv<.5 else 'walk',rate=2.6,amp=1.5,light=lt,seed=sd+i)
     hook(S,hk[0],hk[1],1.5,side); hawser(S,[(hk[0]+side*84,hk[1])]+[q[:2] for q in H]+[(H[-1][0]+side*260,H[-1][1]+50)],20,hv)
 def split(S,t):
-    p=step(t); g,kl,kr,i_,n_=fight(t); hv=1. if n_>=3 else 0.; u=(t-T3)/(T4-T3); S.camera(18*math.sin(t*3.),keys(t,[(T3,-26),(T4,-14)]),0,keys(t,[(T3,1.13),(T4,.99)]),1.6*math.sin(t*2.6)); shake(S,t,[(h,.36) for h in HEAVE],trem=6); lt=clear(warm()); FY=424.; HH=760.; k=HH/372.
+    p=step(t); g,kl,kr,i_,n_=fight(t); hv=1. if n_>=3 else 0.; u=(t-T3)/(T4-T3); S.camera(18*math.sin(t*3.),keys(t,[(T3,-26),(8.75,-26),(9.125,-128,smooth),(T4,-134)]),0,keys(t,[(T3,1.10),(8.75,1.12),(9.125,1.54,smooth),(T4,1.60)]),1.6*math.sin(t*2.6)); shake(S,t,[(h,.36) for h in HEAVE],trem=6); lt=clear(warm()); FY=424.; HH=760.; k=HH/372.
     S.sprite(S.page_,0,-40,w=3300*1.35,tint=(.42,.30,.30),sat=.7); T=TR.tear(S,0,-150,480,t,grow=.45+.4*u,reach=2.2,ring=0.,arc=0.,amb=(.7,.55,.48)); veil_(S,0,-190,350,col=(.13,.075,.21),k=.74,asp=1.,a=.55,b=1.25); cold_=night(at=(0,-150),amb=(.30,.26,.36),key=(1.5,1.36,1.28),rim=(3.4,2.7,3.3),fog=(.66,.54,.66)); cold_['hz']=(20,150,.5); cold_['nr']=(200,600,.6)
     rings(S,t,S.small,0,-150,rate=60,life=1.5,h=(9,80),black=(0,1),light=cold_,seed=4,keep=(0,-190,215))
     for i,(x,y) in enumerate(((-560,-560),(560,-600),(-200,-760),(240,-740))): stream(S,t,S.C2[i%4],((0,-150,30,20),(x*.45,y*.45-60,70,90),(x,y,160,200),(x*1.9,y*1.35,260,320)),rate=5,speed=2.2,air=True,light=cold_,seed=i+11,part=[(0,-250,190)])
@@ -339,7 +354,7 @@ def split(S,t):
         if 230<abs(X): one(S,t,JUMP[(int(t*.95+i/6)*7+i)%len(JUMP)],X,Y,180,rot=-30+70*c,face=1,gait='run',rate=2.6,anchor='mid',light=lt,seed=i)
     big=lt(key=(1.5,1.15,.9))
     def teams(): gang(S,t,GANGL,a.at(.885,.655),-600,290,506,400,big,-1,hv,40); gang(S,t,GANGR,b.at(.115,.685),620,270,506,400,big,1,hv,50); stuck(S,-ft-104,FY+66,270,-104)
-    king(S,t,0,FY,HH,a,b,g,kl,kr,T,mid=teams,sd=1 if i_%2 else -1)
+    king(S,t,0,FY,HH,a,b,.50+.13*i_,n_,i_+(n_>=3),T,mid=teams,sd=1 if i_%2 else -1)
     if n_>=3:          # at every heave scraps fly off the edges he holds
         r=np.random.RandomState(i_); A=r.rand(60,5); q=(step(t)-HEAVE[i_])+.06; s_=np.where(A[:,0]<.5,-1,1); S.points(np.stack([s_*(ft*.8+60)+(A[:,1]-.5)*900*q,-40-700*A[:,2]*q+900*q*q-200*A[:,3]],1),5+22*A[:,4]**3,np.concatenate([np.where(A[:,:1]<.5,[[1.3,.42,.10]],[[.55,.60,.34]]),np.ones((60,1))],1),rot=A[:,1]*700*(1+q),img=S.cr.chip)
     sparks(S,t,-960,960,-300,540,240,5); post(S)
@@ -366,7 +381,7 @@ def whole(S,t):
     for L_,sd in((a,1),(b,2)): far(S,t,S.small,[L_.at(u_,.50) for u_ in(.05,.35,.65,.93)],n=300,h=(20,44),rows=5,depth=110,z=0,light=lt,seed=sd)
     # at work: the ones on the left feed a kettle, the ones on the right haul the plough away; large enough to be read
     islands(S,t,[dict(id='w1',job='feed',x=a.at(.52,.86)[0],y=a.at(.52,.86)[1],h=210,n=6,seed=3),dict(id='w2',job='haul',x=b.at(.38,.84)[0],y=b.at(.38,.84)[1],h=190,n=6,face=1,seed=8)],S.wild,light=lt)
-    FY=330.; HH=470.; k=HH/372.; xl,xr=edge_x(a,.97,FY),edge_x(b,.028,FY); g=max(.15,((xr-xl)/2/k+22-45)/75); king(S,t,(xl+xr)/2,FY,HH,a,b,min(1.6,g),kl,kr,T,face='worry',v=(.24,.50),sd=1 if r_%2 else -1)
+    FY=330.; HH=470.; k=HH/372.; xl,xr=edge_x(a,.97,FY),edge_x(b,.028,FY); g=max(.15,((xr-xl)/2/k+22-45)/75); king(S,t,(xl+xr)/2,FY,HH,a,b,min(1.25,g),n,3,T,v=(.24,.50),sd=1 if r_%2 else -1)
     x_,y_=b.at(.16+.10*u,.935); gags.door(S,x_,y_,215,t,'run',rot=b.rot,tint=(2.1,1.8,1.5))          # he has found a door. He takes it with him
     sparks(S,t,-1700,1700,-700,900,320,8,up=900.)
     close(S,t); post(S)

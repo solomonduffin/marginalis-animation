@@ -35,3 +35,11 @@ All three viewers tire here in the ride (1.4 to 11 s), because every picture is 
 5. The last lit window (17.7 to 18.6 s) half a second longer before black. If it does not fit into 20 s, shorten the ride.
 
 longest length 20 s
+
+## REPAIR OF THE ABDUCTION (29 December, 11:40). It outranks everything above it.
+The chase is a great gain: he runs, slips, leaps, and the ride has a person now. Everything stays except one thing: **from 9.25 to 10.4 s the red devil holds the woman bent forward from behind against its belly, and that reads as sexual. Nothing in this film may read so, not for one pose.**
+1. New hold: the devil comes down from above and stays ABOVE her in the air, wings wide; it lifts her by the back of her gown (or by both wrists) with stretched arms; she hangs upright below its feet, turned to us, arms thrown up or reaching back to her people, clear air between the two bodies. It carries her off over the heads into hell. At no time does its body touch hers, nobody is bent over.
+2. The devil's face: frightening (open jaws, teeth, a glowing eye), not a mild horse. s27 is getting the same repair at the same time; the two devils need not be the same one.
+Look at every pose from 8.75 to 10.5 s at full size as a stranger would. First and last frame, length and all sound times stay.
+
+longest length 20 s

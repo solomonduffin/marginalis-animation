@@ -21,7 +21,7 @@ from scipy.interpolate import PchipInterpolator as _P
 def curve(*k): a=np.array(k,float); f=_P(a[:,0],a[:,1]); lo,hi=a[0,0],a[-1,0]; return lambda t:float(f(min(max(LATE(t),lo),hi)))
 _L=_P([0.,.25,.5,.75,1.,1.25,1.5,1.75],[0.,.10,.22,.42,.73,1.09,1.43,1.75])
 def LATE(t): return float(_L(t)) if 0<t<1.75 else t      # the lens stays with him for a third of a second longer, then it whips after the statue; from 1.75 on everything is on time
-CS=curve((0,1.15),(.25,1.55),(.7,6.6),(1.5,18),(2.75,35),(4.0,50),(5.1,65),(6.25,78.5),(7.3,87),(8.5,97),(9.5,111),(10.4,125),(11.05,133.6),(11.45,135.2),(11.95,132.2),(13.5,130.2))
+CS=curve((0,1.15),(.25,1.55),(.7,6.6),(1.5,18),(2.75,35),(4.0,50),(5.1,65),(6.25,78.5),(7.3,87),(8.5,97),(9.6,109.6),(10.4,125),(11.05,133.6),(11.45,135.2),(11.95,132.2),(13.5,130.2))
 CU=curve((0,0),(1.5,0),(2.4,.6),(3.4,-.6),(4.4,-.2),(5.2,1.1),(6.2,.2),(7.2,-.6),(8.6,0),(9.6,.8),(10.4,-1.5),(11.05,-7.),(11.75,-12.8),(13.5,-13.9))
 CY=curve((0,4.3),(.7,4.6),(1.5,4.3),(2.25,4.4),(3.0,1.7),(3.6,1.25),(4.2,2.0),(4.9,1.15),(5.7,1.2),(6.1,2.7),(6.7,1.6),(8.0,1.7),(8.8,3.0),(9.7,2.6),(10.4,4.4),(11.15,5.2),(12.0,5.6),(13.5,5.9))
 CP=curve((0,1),(1.2,0),(1.6,-9),(2.3,-13),(3.0,-3),(3.8,0),(4.6,-5),(5.6,-4),(6.1,-8),(6.8,1),(8.1,2),(8.9,-6),(9.8,-1),(10.6,-3),(12.,-2),(13.5,-1))
@@ -58,7 +58,7 @@ def cam(t):
     return dict(s=s,u=u,y=y+max(0,float(height(np.array(s),np.array(u)))*.6),X=float(X),Z=float(Z),yaw=yaw,pitch=CP(t))
 def bank(t):
     d=.12; r=(cam(t+d)['yaw']-cam(t-d)['yaw'])/(2*d); return float(np.clip(r*.16,-6,6))*float(sm(1.5,2.1,t))+3.5*math.sin(min(t,1.6)/1.6*math.pi)
-GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,7.6),(4.,6.8),(5.2,7.2),(6.5,6.6),(8.2,6.2),(9.5,7.2),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
+GAP=curve((0,-4.2),(.3,-3.8),(.62,-2.7),(.92,.0),(1.2,4.2),(1.6,7.8),(2.6,8.2),(3.3,6.5),(3.95,7.6),(4.6,6.7),(5.4,7.6),(6.0,8.3),(6.9,6.7),(7.6,7.4),(8.2,6.2),(9.1,6.9),(9.7,8.0),(10.4,9.),(13.5,40))      # how far the statue is ahead; at .9 s it overtakes us
 SU=curve((0,-1.95),(.5,-2.05),(.9,-1.9),(1.3,-1.1),(1.8,0),(10.55,0),(11.4,-3.3),(13.5,-3.3)); SY=curve((0,2.25),(.6,2.35),(1.,2.3),(1.6,.5),(2.0,.0),(2.8,0),(5.7,0),(6.1,.8),(6.6,0),(9.,.2),(10.,.8),(10.6,1.9),(10.95,2.7),(11.35,2.7),(11.5,1.9))
 IN=11.5      # the giant swallows it
 def statue(t):
@@ -83,7 +83,7 @@ class Cards:
         return dict(pos=c.pos if pos is None else pos,right=R,up=U,uv=c.uv,col=c.col,ex=c.ex,arr=c.arr)
 TT=np.linspace(0,13.5,136); RUNNERS={'red','second','raker','woman22','wred','wblue','swan','swan2','sq_saw_left','sq_saw_right','sheep1','sheep2','lamb1','pig','sheepg'}
 def join(*D): return {k:np.concatenate([d[k] for d in D]) for k in KEY}
-import places, jokes, legs
+import places, jokes, legs, him
 def setup(S):
     J=json.load(open(O+'cards_r.json')); S.J=J; g=np.load(O+'ground.npy'); arr=[np.load(O+f'cards_r{k}.npy',mmap_mode='rc'[k]) for k in(0,1)]; legs.ink(arr[1][J['sq_antler_big']['layer']])      # c: only in memory
     sk=S.tex('assets/plates/hell3/sky.jpg'); S.W=World(S,KE.LIB,arr,g,(sk,)); S.W.may=S.tex(O+'may.jpg'); L=[]; places.build(L,J); S.fix=Cards(S.W,J,L); S.fix.pos0=S.fix.pos.copy(); S.mar30=Puppet(S,'assets/cut/fool/marotte'); S.riv=places.River(J); places.fool_place(S); jokes.setup(S); S.dot=J['flame0']

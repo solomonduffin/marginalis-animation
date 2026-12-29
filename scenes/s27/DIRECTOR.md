@@ -31,3 +31,13 @@ Do only this; everything else in the scene is accepted and stays. First and last
 3. The flight along the crest stays. Length stays or gets shorter.
 
 longest length 12.25 s
+
+## REPAIR OF THE ABDUCTION (29 December, 11:40). It outranks everything above it.
+The big change of this morning is good (one event, large, dark behind, face held), and the king is much better. One thing must go: **from 5.25 to 6.75 s the devil holds the bent man from behind against its belly, and that reads as sexual. Nothing in this film may read so, not for one pose.**
+1. New hold: **the devil is ABOVE him, in the air, wings wide.** It has him by the scruff of his coat (or by both wrists) with stretched arms; he hangs upright below its feet, turned to us, clear air or land between the two bodies. His legs kick, his arms reach down for the plough, the same frightened face (wide eyes, open mouth), a quarter of the frame high, held about 1 s. Then up and out of the picture. At no time does its body touch his, nobody is bent over, nobody sits or stands behind him.
+2. 4.5 to 5.25 likewise: it catches his boot or his collar from above or from the side, never from behind at his hips.
+3. The devil is a flat drawing with a mild, almost smiling face: give it a frightening one (open jaws with teeth, a glowing eye, from the project's own cut demons or the chaos kit) and some shading, so that it stands beside the painted man. If another winged demon in assets/cut/hell3 or demons3 does this better, take that one, as long as the red ones who pull at the king still fit.
+4. The man's legs and coat in the near view: no pale paper rim that is thicker than elsewhere, not softer than his face.
+Look at EVERY pose from 4.0 to 7.0 s at full size as a stranger would. Everything else stays, length too.
+
+longest length 12.25 s

@@ -24,24 +24,24 @@ GLOW=S17.GLOW; O17=(S17.OX,S17.OY)
 def _go(t,rows): return V1._go(t,rows)
 MELT=.625; LIN=lambda u:u; NEAR=(-215.,138.,1.27)
 def camera(S,t):
-    if t<CLOSE1: return _go(t,[(0,-190,100,1.05),(.75,-190,100,1.05),(1.5,-90,30,.92,smoother),(QGO-.125,-90,30,.92),(QGO+.5,16,122,1.17,smoother),(QIN+.0625,16,122,1.17),(FORM+.5,-90,30,.92,smoother),(CLOSE1,-90,30,.92)])          # nearer for the queue: it is alone now
+    if t<CLOSE1: return _go(t,[(0,-190,100,1.05),(.5,-190,100,1.05),(1.125,-90,30,.92,smoother),(CLOSE1,-90,30,.92)])
     if t<ANGEL: return _go(t,[(CLOSE1,-318,70,1.45),(HANDG-.5,-318,70,1.45),(GEO+.5,-330,20,1.35,smoother),(ANGEL,-330,20,1.35)])
     if t<HAND: return (-440,104,1.62)
     if t<CHILD: return _go(t,[(HAND,-400,215,1.5),(REST-.375,-400,215,1.5),(REST+.25,-385,170,1.0,smoother),(CHILD,-385,170,1.0)])          # back, to make room for the four who come together
-    if t<THREAD: return (-330,212,1.55)          # his face, the child, and at the left the angel and the small ones: nobody vanishes at the cut
+    if t<NEARV: return _go(t,[(CHILD,-400,190,1.62),(GRIP+.25,-400,190,1.62),(RED+.375,-452,128,2.02,smoother),(NEARV,-452,128,2.02)])          # his face and the child, both large, while the red runs through it
+    if t<SEES: return (-600,180,4.3)          # the open seam on his breast
     if t<SEW: return (-590,128,2.0)
     if t<CLOSE2: return (-400,52,.96)
-    if t<HEAL: return _go(t,[(CLOSE2,*NEAR),(HEAL-.75,*NEAR),(HEAL,-172,112,1.42,smoother)])          # they all look at the seam: the camera goes to it
-    if t<CUT0: return _go(t,[(HEAL,-172,112,1.42),(HEAL+.25,-172,112,1.42),(HEAL+1.5,-250,104,1.22,smoother),(CAMA,-250,104,1.22),(CAMA+.5,-440,-40,1.60,smoother),(CAMB,-440,-40,1.60),(CAMB+.625,190,20,1.06,smoother),(CAMC,190,20,1.06),(CAMC+.625,-20,176,2.05,smoother),(GO,-20,176,2.05),(STAND,-240,318,1.47,smoother),(REACH-.125,-240,318,1.47),(REACH+.375,-225,470,1.12,smoother),(TAKEH,-225,470,1.12),(TAKEH+.5,-215,596,1.62,smoother),(STEPD+.125,-215,600,1.64,LIN),(STEPD+.875,-205,640,1.36,smoother),(CUT0,-205,642,1.37,LIN)])
+    if t<HEAL: return NEAR          # it does not move while they say goodbye
+    if t<CUT0: return _go(t,[(HEAL,*NEAR),(HEAL+.25,*NEAR),(HEAL+1.5,-250,104,1.22,smoother),(CAMA,-250,104,1.22),(CAMA+.5,-440,-40,1.60,smoother),(CAMB,-440,-40,1.60),(CAMB+.625,190,20,1.06,smoother),(CAMC,190,20,1.06),(CAMC+.625,-20,176,2.05,smoother),(OFFER-.625,-20,176,2.05),(OFFER,-8,112,2.75,smoother),(GO-.25,-8,112,2.75),(STAND,-240,318,1.47,smoother),(REACH-.125,-240,318,1.47),(REACH+.375,-225,470,1.12,smoother),(TAKEH,-225,470,1.12),(TAKEH+.5,-215,596,1.62,smoother),(STEPD+.125,-215,600,1.64,LIN),(STEPD+.875,-205,640,1.36,smoother),(CUT0,-205,642,1.37,LIN)])
     return _go(t,[(CUT0,-690,842,1.34),(BACK,-716,836,1.38,LIN),(WIDE,0,80,.4655,smoother),(DUR+9,0,80,.4655)])
 # ================================================================ the seated Fool of scene 17 goes on: same rig, new faces and one free hand
 _fool0=S17.fool; _mar0=S17.marotte; T0=S17.DUR
 CALM=dict(S17.CALM); WORRY=dict(eyes='left',brows='worry',mouth='worry'); HAPPY=dict(eyes='left',brows='delight',mouth='delight'); HAPPYF=dict(eyes='down',brows='delight',mouth='delight')
-FACES=[(0,CALM),(.625,WORRY),(BOW1+.375,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(TORN+.125,dict(eyes='dl',brows='up',mouth='smirk')),(SEES,dict(eyes='left',brows='up',mouth='o')),(KNOWS,HAPPY)]
+FACES=[(0,CALM),(HELL,WORRY),(BOW1+.5,CALM),(TAKE+.125,HAPPY),(CHILD,HAPPYF),(NEARV,dict(eyes='down',brows='up',mouth='o')),(KNOWS,HAPPYF)]
 #      time, how the head is turned (degrees, dx, dy); -1 = to the right
-HEADS=[(0,(3,14,2)),(.875,(9,14,6)),(BOW1+.375,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(GO2+.125,(3,14,2)),(CLOSE1,(-2,14,0)),(TIP-.25,(7,14,6)),(LEAF+.375,(-3,13,0)),(LEAF+.375+HOLDL,(13,15,14)),(LEAF+1.375,(4,14,2)),(GEO+.375,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(THREAD,(2,14,2)),(TORN,(19,12,14)),(SEES,(4,-4,4)),(KNOWS,(-3,14,0))]
-LEFT=(SEES,KNOWS)          # then he looks over his shoulder at the thread
-WAVE_=[(BOW1+.5,HELLG-.25)]          # his open hand goes up: farewell. To the second he bows, the third he touches, before the fourth he bows again
+HEADS=[(0,(3,14,2)),(.625,(9,14,6)),(BOW1+.5,(3,14,2)),(FORM+.25,(-9,12,-2)),(BOW2+.25,(17,16,20)),(GO2+.125,(3,14,2)),(CLOSE1,(-2,14,0)),(TIP-.25,(7,14,6)),(LEAF+.375,(-3,13,0)),(LEAF+.375+HOLDL,(13,15,14)),(LEAF+1.375,(4,14,2)),(GEO+.375,(-9,12,-2)),(SHUTEYE,(12,14,12)),(ANGEL+.25,(-4,14,0)),(HAND+.25,(8,14,6)),(NEARV,(26,12,18)),(DRAW+.25,(13,13,9))]          # he looks down at his own breast; then along the thread
+WAVE_=[(BOW1+.5,GO2)]          # his open hand goes up: farewell, one for both. To the second he bows, too, the third he touches, before the fourth he bows again
 def freehand(p):
     """where the open hand lies (page units), None = on his knee"""
     for a,b in WAVE_:
@@ -51,25 +51,25 @@ def freehand(p):
     if p<ANGEL+.75: return None
     if p<HAND: return S17.go(p,[(0,(-520.,300.)),(ANGEL+.75,(-508.,196.),2),(TAKE-.25,GR.PALM,3),(PASS+.125,(-484.,214.),1),(PASS+.25,(-505.,285.),2)])          # half way he waits; then their hands meet
     if p<CHILD: h=S17.go(p,[(0,(-505.,285.)),(HAND+.125,SW.PALM,2)]); return (h[0],h[1]+SW.palmdip(p))
-    if p<THREAD: return S17.go(p,[(0,SW.CPALM),(GRIP,(-402.,206.),1)])
-    if DRAW-.25<=p<SEW: return SW.DRAWP(p)
+    if p<SEES: return S17.go(p,[(0,SW.CPALM),(GRIP,(-402.,206.),1),(THREAD+.25,(-436.,338.),2)]) if p<THREAD+.25 else None          # and back on his knee: nothing lies before the seam
+    if p<SEW: return SW.DRAWP(p) if p>=PLUCK-.25 else None
     return None
-def fist(p): return GRIP+.125<=p<THREAD or DRAW-.25<=p<SEW          # his hand is closed: round the hand of the child; round the thread
+def fist(p): return GRIP+.125<=p<THREAD or PLUCK<=p<SEW          # his hand is closed: round the hand of the child; round the thread
 def gripfist(S):
     """his closed hand once more, over what it holds"""
     p=step(S.now)
     if not fist(p): return
     P=S.F.p['emb','col']; c=S.cc; S.camera(c[0]+O17[0],c[1]+O17[1],0,c[2]); S.sprite_m(os.path.join(P.dir,P.parts['handR']['img']),S.F.M['handR'],edge=.62,shadow=.35,shadow_off=(3,5),shadow_blur=5,tint=(1.04,.985,.945)); pagecam(S)
 def sitfool(P,_t=None):
-    p=P-T0; o=_fool0(max(P,T0),max(P,T0)); q=o['pose']; a,dx,dy=S17.go(p,HEADS); q['neck']=(a+.7*math.sin(p*1.5),dx,dy,*((1,1) if LEFT[0]<=p<LEFT[1] else (-1,1))); o['swap']=dict(pick(p,FACES)); w=windk(p)
+    p=P-T0; o=_fool0(max(P,T0),max(P,T0)); q=o['pose']; a,dx,dy=S17.go(p,HEADS); q['neck']=(a+.7*math.sin(p*1.5),dx,dy,-1,1); o['swap']=dict(pick(p,FACES)); w=windk(p)
     if w: q['earL']=q.get('earL',0)-16*w+6*w*math.sin(p*9); q['earR']=q.get('earR',0)-16*w+6*w*math.sin(p*9+1); o['lag']=.35*w
     h=freehand(p)
     if h is not None and fist(p): o['arms']=tuple(a for a in o['arms'] if a!='foreRo')+('foreR','handR'); S17._F.reach(q,P,'foreR',(h[0]+O17[0],h[1]+O17[1]))
-    elif h is not None: S17._F.reach(q,P,'foreRo',(h[0]+O17[0],h[1]+O17[1]))
+    elif h is not None: S17._F.reach(q,P,'foreRo',(h[0]+O17[0],h[1]+O17[1]),**(dict(side=1) if SEES<=p<SEW else {}))
     return o
 def sitmar(P):
-    m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q); r+=S17.go(p,[(0,0.),(PLUCK-.375,21.,3),(PLUCK+.125,-7.,4)])          # she bends over to the torn sleeve, takes the end of the thread, comes up with it
-    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(.875,-6.),(BOW1+.375,0.),(FORM+.25,8.),(BOW2+.25,-8.),(CLOSE1,0.),(GEO+.375,8.),(SHUTEYE,-4.),(ANGEL,0.),(PLUCK-.375,10.,3),(PLUCK+.125,-6.,3)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(.875,'worry'),(BOW1+.375,'calm'),(TAKE+.25,'happy'),(THREAD,'concentrate'),(SEES-.125,'happy')]),wh
+    m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q)
+    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(.625,-6.),(BOW1+.5,0.),(FORM+.25,8.),(BOW2+.25,-8.),(CLOSE1,0.),(GEO+.375,8.),(SHUTEYE,-4.),(ANGEL,0.),(SEES,9.),(KNOWS+.25,2.)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(.625,'worry'),(BOW1+.5,'calm'),(TAKE+.25,'happy')]),wh
 def seated(S,t):
     c=S.cc; S17.camera=lambda _t:(c[0]+O17[0],c[1]+O17[1],c[2]); S17.fool=sitfool; S17.marotte=sitmar; S17.tau=lambda _t:2.; S17.curl=lambda _p:0.
     p=step(t); P=S.F.p['emb','col'].parts['foreRo']; P.setdefault('img0',P['img']); P['img']='../../s18/fore5_lie.png' if CLOSE1+.375<=p<LIFTP else '../../s18/fore5_wave.png' if WAVE_[0][0]<=p<WAVE_[0][1]+.125 or LIFTP<=p<HANDG-.125 else P['img0']          # a hand of five fingers when he waves, lies on the palm of the Reader, and shows beside the leaf
@@ -77,7 +77,7 @@ def seated(S,t):
 def pagecam(S): c=S.cc; S.camera(c[0],c[1],0,c[2])
 # ================================================================ the page with the tear in it
 def glow(t):
-    return keys(t,[(0,.25),(1.25,.36),(HELLG-.6,.36),(HELLG,.31),(FORMG-.6,.31),(FORMG,.26),(HANDG-.6,.26),(HANDG,.21),(GEOG-.5,.21),(GEOG,.16),(ANGEL+1.,.24),(SEW,.36),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])          # no flash: with each of the great ones who is home the light is calmer and darker
+    return keys(t,[(0,.25),(1.,.36),(HELLG-.6,.36),(HELLG,.31),(FORMG-.6,.31),(FORMG,.26),(HANDG-.6,.26),(HANDG,.21),(GEOG-.5,.21),(GEOG,.16),(ANGEL+1.,.24),(SEW,.36),(LASTPULL,.62),(SHUTT-.15,.72),(SHUTT+.12,0.),(99,0.)])          # no flash: with each of the great ones who is home the light is calmer and darker
 def fire(u): return S17.ember(u) if u<T0 else glow(u-T0)          # the flames sum the glow up from their first second: with the fire of s17 before T0 they go on where s17 stopped
 _grab0=TR.grab
 def grab(S):
@@ -110,9 +110,9 @@ def opening(S,t,p):
     elif HAND<=t<SEW: SW.behind(S,t,p)
     if sew: SW.seam(S,T,t,p); pagecam(S)
     if not sew: GR.reader(S,t)          # under his hand
-    k=smooth(prog(t,.25,1.25))*(1-smooth(prog(t,HEAL-.6,HEAL))); GR.model(S,U,k=.75*k,hatch=.4 if not sew else .7,rad=34. if not sew else 24.,tint=tint) if k>0 else S.layer(U,tint=tint)          # the light of the page: warm from the left, dark and hatched towards the hole
+    k=smooth(prog(t,.25,1.25))*(1-smooth(prog(t,HEAL-.5,HEAL))); GR.model(S,U,k=.75*k,hatch=.4 if not sew else .7,rad=34. if not sew else 24.,tint=tint) if k>0 else S.layer(U,tint=tint)          # the light of the page: warm from the left, dark and hatched towards the hole
     if sew: SW.front(S,T,t,p); return
-    if t>=HELL: SW.thread(S,S17,t,p)          # his own seam is a little open from the first pictures on
+    if t>=THREAD: SW.thread(S,S17,t,p)          # his own seam: nothing to see before the child points at it
     S17.edge_folk(S,T0+p,T,True); pagecam(S); SW.taking(S,t,p); SW.child(S,p,False); GR.wind(S,t,p); GR.draw(S,t,p,False,T)
     if ANGEL<=t<HAND: GR.angel(S,t,p,True)
 # ================================================================ second part: the land gets well, the vine, the seats. scene_v1.later(), with a page that is whole again
@@ -188,7 +188,7 @@ def scar(S,T,prick=True):
     SW.stitched(S,T,prick); q=T.pt(0.,1.06); SW.small(S,[(q[0]+2,q[1]-4),(112,526),(232,590),(300,700),(334,840),(385,979)]); V=S.V; KP.thread(S,[(385,979),(392,1006),(424,1020),(452,1008)]+[tuple(v) for v in V.stem[3:10]],width=9.5,shadow=.42,fray=False)
 # ================================================================
 def setup(S):
-    S17.setup(S); N=S.N=V1.NS(S); N.M=Puppet(S,S17.A+'marotte'); S.C=Still(); CH.setup(S); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.V.S=S; S.V.P=V1.PC_pagekit(S); S.cast=PC.Cast(S); V1.timing(S); S.v2=VA.setup(S)
+    S17.setup(S); N=S.N=V1.NS(S); N.M=Puppet(S,S17.A+'marotte'); S.C=Still(); CH.setup(S); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.mgfool.parts['torso']['img']='../../s18/torso_seam.png'; S.V.S=S; S.V.P=V1.PC_pagekit(S); S.cast=PC.Cast(S); V1.timing(S); S.v2=VA.setup(S)
     S.vel=S.tex(KP.A+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); GR.setup(S); JK.setup(S); SW.setup(S); HE.setup(S)
 def cleanpool(S):
     """kit/tear.py builds mipmaps in the shared layers of the stage; a layer that is used again keeps the old ones and shows them when it is drawn smaller (a violet veil over the land, only in some frames). So: plain filtering again at the start of every frame"""

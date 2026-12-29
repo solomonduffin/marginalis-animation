@@ -1,10 +1,11 @@
-"""s31 THE PAPER DEVILS. 21.0 s. The comedy of the apprentice: hope, near pride, horror.
+"""s31 THE PAPER DEVILS. 18.5 s. The comedy of the apprentice: hope, near pride, horror.
   6a 0      the light of the last scene tears open; 0.625 he throws his back against its edge, heels dug in; one toe fetches the Compass, 2.375 it is in his fist; 2.5 to 3.5 the golden circle, 3.5 to 4.125 he squeezes the legs together and the hole with them: SHUT
-  6b 4.75   near: he believes it. 6.0 the gold line snaps, HIT
+  6b 4.75   near: he believes it. 6.5 the gold line snaps, HIT
+  From 7.25 on (6c) the numbers here and in the functions are the scene's inner clock: time in the film = number + 0.5 (HOLD)
   6c 6.75   out of the enormous hole comes: one devil, not very big, busy. SNIP 8.5. Two halves of paper. 9.5 he is nearly proud
   6d 10.0   the halves twitch, rise, unfold: two (11.5), four, eight, hand in hand (12.5)
   6e 12.75  he does it again: SNIP to the left (13.0), SNIP to the right (14.0); 14.375 STOP; 14.625 the one with the wrong smile, late; 15.0 to 15.17 one pull back turns the floor of the tower into the tower on the page
-  6f 15.75  they lift him, run with him, throw him; SNIP in the air 17.5 and 19.5, garlands along frame and border; 20.875 all stand still in one pose = the first picture of s32
+  6f 15.75  they lift him and throw him at once, 16.0; one SNIP in the air 16.5: out of it run the garland of the frame and that of the border, in one go; 17.125 caught, they run with him; 17.875 all stand still in one pose = the first picture of s32
 Two sets: the floor of the tower (units: he is 650 high) and the whole page (lastpage.py, from 15.0 on)."""
 import math
 from kit import *
@@ -13,8 +14,12 @@ from kit.page import thread
 from kit import flow as FL, gags, chaosfool as CF, paperdevil as PD, tear as TR
 import numpy as np, skia
 import lastpage as LP
-DUR=21.
-T1,T2,T4,T5=4.75,6.75,12.75,15.; SHUT=4.125; SNAP=6.; SNIP=8.5
+DUR = 18.5
+HOLD=.5; CUT=3.          # 6b lasts half a second longer: from 6c on inner clock = film time - HOLD. From 15.0 on the bodies and the flames of the page run by inner clock + CUT (3 s were taken out there)
+"""The flames in the last picture stand at 21.0 on their clock, as before the cut. scenes/s32/stop.py looks for the next line and lets them go on from there (F0). It is not the length:
+DUR=21.0
+"""
+T1,T2,T4,T5=4.75,6.75,12.75,15.; SHUT=4.125; SNAP=6.5; SNIP=8.5
 H=650.; GY=330.; HX,HY,HR=0.,-70.,300.          # he, the ground, the hole
 HL3='assets/plates/hell3/'
 def setup(S):
@@ -65,7 +70,7 @@ def leg3(S,h_,A,B_,s0=.124):
     for n,pv,tip,d,sg in(('legA',(871.,52.),(16.,2575.),da,side),('legB',(78.,-52.),(933.,2471.),db,side)):
         a0=np.array(tip)-np.array(pv); l0=np.hypot(*a0); u0=a0/l0; n0=np.array([-u0[1],u0[0]]); l=max(np.hypot(*d),1.); u=d/l; n1=np.array([-u[1],u[0]])*sg; M=np.eye(3); M[:2,:2]=np.outer(u,u0)*l/l0+np.outer(n1,n0)*s0; M[:2,2]=h_-M[:2,:2]@np.array(pv); S.sprite_m(f'assets/cut/fool/compass/{n}.png',M,shadow=.4,shadow_off=(4,7),shadow_blur=7,glint=.6,emit=.12,edge=.6)
     S.sprite('assets/cut/fool/compass/joint.png',*h_,scale=s0,anchor=(.51,.47),glint=.6,emit=.12,edge=.6)
-BACKS=dict(pose='LOOK',lean=30,head=-22,hx=34,hy=52,fL=(-92,0),fR=(-44,4),hL=(8,-122),hR=(116,-150),aL=None,aR=None,zL=1.4,zR=1.6,LH='back',RH='back',sk=-20,ls=.86,fw=.14,c1=6,cl=.8,tL=0,tR=0)          # his back against the edge (drawn with flip: he looks to the right), both heels dug in
+BACKS=dict(pose='LOOK',lean=30,head=-22,hx=34,hy=52,fL=(-92,0),fR=(-44,4),hL=(8,-122),hR=(116,-150),aL=None,aR=None,zL=1.4,zR=1.6,LH='back',RH='back',sk=-20,ls=.86,fw=.14,c1=-24,cl=.74,tL=0,tR=0)          # his back against the edge (drawn with flip: he looks to the right), both heels dug in
 def alone(S,t):
     """0.125 to 0.5 the hole tears open; 0.625 he throws himself against its edge with his back, heels in the floor, it gives in two jerks; 1.375 with his back still against it one toe reaches for the Compass (1.5), draws it near, 2.0 kicks it up, 2.375 caught; 2.5 to 3.5 the circle, his fist on the knob all the way round; 3.5 to 4.125 he squeezes its legs together and with them the hole"""
     p=step(t); S.camera(keys(t,[(0,0),(1.4,70),(2.4,70),(3.,40),(T1,40)]),keys(t,[(0,-60),(1.2,-40)]),0,keys(t,[(0,1.),(1.,1.02),(T1,1.14)]))
@@ -80,9 +85,9 @@ def alone(S,t):
     if p<.625: pose='LOOK'; x=330; look='left'; under(S,x,GY,(-26,24)); q=dict(lean=16,hL=(-92,-226))
     elif p<1.5: pose=BACKS; flip=True; j=p in(.75,1.,1.25); x=r+(150 if j else 158); q=dict(lean=34 if j else 26,hy=58 if j else 46); under(S,x-70*k*-1,GY,(-20,22))
     elif p<2.:          # with his back still against the hole: one toe on the Compass, he draws it near
-        u=i8(1.5,(0.,0.,.45,1.)); pose='TOE'; flip=True; x=r+118; q={**CF.toe_pull(u),'hR':(80,-226),'aR':None,'hL':(30,-150),'aL':None,'head':-14}; under(S,x,GY,(-34,)); look='down'
+        u=i8(1.5,(0.,0.,.45,1.)); pose='TOE'; flip=True; x=r+118; q={**CF.toe_pull(u),'hR':(80,-226),'aR':None,'hL':(30,-150),'aL':None,'head':-14,'c1':-14,'cl':.78}; under(S,x,GY,(-34,)); look='down'
     elif p<2.5:          # up it goes, and into his fist
-        pose='TOE'; flip=True; x=r+118; i=int((p-2.)*8+.01); q=dict(CF.toe_pull(1.),fL=((-84,-34),(-92,-92),(-60,-26),(-40,0))[i],tL=(-30,-10,10,10)[i],lean=(22,24,12,6)[i],hy=(20,16,10,8)[i],hL=((-60,-190),(-86,-262),(-104,-300),(-100,-262))[i],aL=0. if i>1 else None,LH='back' if i<2 else 'fist',zL=1.6,hR=(80,-200),aR=None,head=6); look='down' if i==0 else 'up' if i==1 else None; under(S,x,GY,(-34,))
+        pose='TOE'; flip=True; x=r+118; i=int((p-2.)*8+.01); q=dict(CF.toe_pull(1.),fL=((-84,-34),(-92,-92),(-60,-26),(-40,0))[i],tL=(-30,-10,10,10)[i],lean=(22,24,12,6)[i],hy=(20,16,10,8)[i],hL=((-60,-190),(-86,-262),(-104,-300),(-100,-262))[i],aL=0. if i>1 else None,LH='back' if i<2 else 'fist',zL=1.6,hR=(80,-200),aR=None,head=6,c1=-14,cl=.78); look='down' if i==0 else 'up' if i==1 else None; under(S,x,GY,(-34,))
         if i>=2: hold=lambda f:CF._shears(S,(f['L'][0]+4,f['L'][1]-6),(20,6)[i-2],34.,215*k)
     elif p<3.5:
         a=math.radians(-90+360*ring); A=np.array(T.pt(0,0)); B_=np.array(T.pt(TR.RING*math.cos(a),TR.RING*math.sin(a))); h_=A+.4*(B_-A)+np.array([100,-60]); x=h_[0]+i8(2.5,(150,165,168,165,165,172,186,170)); pose='STAND'; look='left'; d=np.hypot(*((B_-A)/np.array([235,372])))
@@ -102,7 +107,7 @@ def post(S,**k): S.post.update(**{**dict(vig=.45,vcol=(.05,.02,.05),bloom=.5,pap
 PALMS=((-58,-250,122,-14,5.),(50,-190,112,10,5.125),(-62,-90,116,-22,5.25),(4,-330,100,4,5.25),(62,-40,120,16,5.375),(-56,50,118,-10,5.5),(14,60,104,6,5.5),(58,140,112,18,5.625),(-46,190,108,-12,5.625))
 def skin(S,p,k=1.):
     """the hole is a hole in a PAGE: its painted wall stands behind him in a pool of his own light, k = how much of it one sees. It is painted before the tear, and the tear pulls it together: a mended page with a seam. From 5.25 light comes through"""
-    g=clamp((p-4.875)/.9)*k*(p<SNAP); c=S.project(HX,HY,0); z=S.cam[3]; w=300/370.*3300
+    g=clamp((p-4.875)/1.4)*k*(p<SNAP); c=S.project(HX,HY,0); z=S.cam[3]; w=300/370.*3300
     with S.group(keep=True) as G_: S.sprite('assets/plates/s26/page.jpg',HX,HY-80*300/370.,w=w,sat=.85)
     S.shader("""uniform sampler2D g; uniform vec2 c; uniform vec4 q; vec4 image(vec2 p){ vec2 u=vec2(p.x*540.-c.x,-p.y*540.-c.y)/q.x; vec3 k=texture(g,vec2(p.x*R.y/R.x,p.y)*.5+.5).rgb; float d=length(u*vec2(.92,1.)); float s=length(u)-372.;
       float n=fbm(u*.012); vec3 vel=vec3(.80,.62,.44)*(.72+.5*n); float ins=smoothstep(4.,-4.,s)*(1.-q.w); k=mix(k,vel,.62*ins); k*=vec3(1.02,.80,.58);
@@ -136,12 +141,12 @@ def sparks(S,T,p):
     i=np.arange(26); a=np.array([rnd('sp',0,int(j)) for j in i])*2*np.pi; v=70+230*np.array([rnd('sp',1,int(j)) for j in i]); u=p-SNAP+.31
     for f in(-58,-128): x,y=T.pt(TR.RING*math.cos(math.radians(f)),TR.RING*math.sin(math.radians(f))); S.points(np.stack([x+np.cos(a)*v*u,y+np.sin(a)*v*u+260*u*u],1),np.full(len(i),7.),(3.,2.1,.7,1.),blend='add')
 def believes(S,t):
-    p=step(t); u=p-SNAP; J=SNAP+.375; z=keys(t,[(T1,1.80),(SNAP,1.88),(J,1.80),(J+.2,1.12,ease_out),(T2,1.05)]); S.camera(keys(t,[(T1,60),(J,60),(J+.2,90,ease_out)]),keys(t,[(T1,-178),(J,-186),(J+.2,-60,ease_out)]),0,z,keys(t,[(T1,0),(SNAP,0),(SNAP+.15,-3),(T2,1.5)])); shake(S,t,[(SNAP,1.)],trem=6 if u>=0 else 0)
+    p=step(t); u=p-SNAP; J=SNAP+.375; z=keys(t,[(T1,1.80),(SNAP,1.88),(J,1.80),(J+.2,1.12,ease_out),(T2+HOLD,1.05)]); S.camera(keys(t,[(T1,60),(J,60),(J+.2,90,ease_out)]),keys(t,[(T1,-178),(J,-186),(J+.2,-60,ease_out)]),0,z,keys(t,[(T1,0),(SNAP,0),(SNAP+.15,-3),(T2+HOLD,1.5)])); shake(S,t,[(SNAP,1.)],trem=6 if u>=0 else 0)
     if u>=0: hellback(S,.6*clamp(u*2),t)
     lit=clamp(u*4) if u>=0 else 0.; floor(S,.36+.6*lit,at=(HX,-120),base=.035,cold=lit)
     skin(S,p,pick(u,[(-9,1.),(.25,.9),(.375,.7),(.5,.45),(.625,.2)]))          # the painted wall stays while it bursts and only then sinks into the dark
     if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if u<-.25 else .5 if u<-.125 else .9,ringhot=.35 if u<-.25 else 1.,ringw=.62 if u<-.25 else .9,amb=VEL); behindskin(S,p); S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(smoothstep(300.,620.,x)*(1.-smoothstep(1420.,1840.,x))),1.); }',dict(k=1.),blend='mul'); sparks(S,T,p)
-    else: T=TR.tear(S,HX,HY,HR,t,shut=pick(u,[(0,.62),(.125,.22),(.25,0.)]),grow=pick(u,[(0,0.),(.25,.25),(.375,.62),(.5,.95),(.625,1.12),(.75,1.)]),ring=0.,amb=(.7,.56,.52),white=.05)
+    else: T=TR.tear(S,HX,HY,HR,t-HOLD+CUT,shut=pick(u,[(0,.62),(.125,.22),(.25,0.)]),grow=pick(u,[(0,0.),(.25,.25),(.375,.62),(.5,.95),(.625,1.12),(.75,1.)]),ring=0.,amb=(.7,.56,.52),white=.05)
     if 0<=u<.5: S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(mix(1.,smoothstep(20.,260.,x)*(1.-smoothstep(1700.,1900.,x)),k)),1.); }',dict(k=float(clamp(2-4*u))),blend='mul')          # the streaks at the rim of the pulled page stay in the dark
     st=dict(STANDS,pose='STAND'); up={**CF.P['STOP2'],**FLAT,'hL':(-96,-292),'hR':(92,-300)}
     under(S,150,GY)
@@ -150,7 +155,7 @@ def believes(S,t):
     if u>=0: i=min(int(u*8+.01),5); CF._shears(S,((40,-60),(-10,60),(60,230),(250,GY-30),(330,GY+30),(330,GY+16))[i],(-120,-40,40,-60,-104,-98)[i],30.,215)          # it flies out of his hand and falls
     k=H/372.; cuff=(150+92*k,GY-206*k)
     if u<0:
-        S.sprite('assets/cut/s10/tower_back.png',440,16,w=300,crop=(0,.02,.20,.26),anchor=(.5,.0),bright=.55,tint=(1.1,.9,.7)); jerk=(p*2)%1<.25; gags.knitter(S,446,26,205,t,'pull',rows=5+int((p-T1)*12),to=cuff,flip=True,bright=1.12,tint=(1.1,.94,.80))
+        S.sprite('assets/cut/s10/tower_back.png',440,16,w=300,crop=(0,.02,.20,.26),anchor=(.5,.0),bright=.55,tint=(1.1,.9,.7)); jerk=(p*2)%1<.25; gags.knitter(S,446,26,205,t,'pull',rows=5+int((p-T1)*8.6),to=cuff,flip=True,bright=1.12,tint=(1.1,.94,.80))
         n_=(446-60,26-118); thread(S,[(cuff[0]-26,cuff[1]+(-4 if jerk else 6)),(cuff[0]+34,cuff[1]+(4 if jerk else 34)),((cuff[0]+n_[0])/2+14,cuff[1]+(-6 if jerk else 46)),n_],width=9,shadow=.4,fray=False,tint=(1.25,1.1,1.1))          # out of his sleeve and into the knitting: thick enough to be seen
     elif u<.75: gags.knitter(S,470+950*u,-40-560*u+900*u*u,205,t,'fly',rows=17,flip=True,rot=int(u*8)*38,bright=1.15,tint=(1.1,.94,.86))          # the blast takes him along, knitting
     if u>=0:
@@ -189,7 +194,7 @@ def snip_(S,t):
     floor(S,.85,at=(150,-150),base=.16,cold=.8)
     def climbs():          # still behind the torn lip: he comes up out of the light, his feet hidden by it
         if p<7.125: i=int((p-T2)*8+.01); LP.solid(S,lambda **l:PD.devil(S,(335,395,447)[i],(425,390,364)[i],(230,285,325)[i],t,act='walk',face='busy',rate=1.6,**{**SOL,**l}),2.4)
-    T=TR.tear(S,HX,HY,HR,t,grow=1.,ring=0.,amb=(.62,.50,.48),between=climbs)
+    T=TR.tear(S,HX,HY,HR,t+CUT,grow=1.,ring=0.,amb=(.62,.50,.48),between=climbs)
     bk=pick(p,[(0,0),(10.125,0),(10.875,45),(11.,105),(11.125,150),(11.75,200),(12.125,260),(12.25,300)]); fy=FY0+pick(p,[(0,0),(10.875,20),(11.,48),(11.125,60)]); fx=FX+bk
     def him():
         prd=9.5<=p<10.125
@@ -215,7 +220,7 @@ def snip_(S,t):
     else:          # two, four, eight: every new one unfolds before our eyes; the last at the right keeps his place, so the row grows away from him
         o=pick(p,[(11.625,2.5),(11.75,3.2),(11.875,4.),(12.,4.),(12.125,5.),(12.25,6.2),(12.375,7.2),(12.5,8.)]); hw=PD.halfwidth(HD)*.974; xm=X0+hw*2-o*hw; pt=[(x,GY-46*((x-250)/800)**2) for x in np.linspace(-1100,1100,45)]
         n=int(o); [foot(S,xm+(i-(n-1)/2)*2*hw,GY+4-46*((xm+(i-(n-1)/2)*2*hw-250)/800)**2,190,.8) for i in range(n)]
-        LP.solid(S,lambda **l:PD.chain(S,pt,8,HD,t,open=o,side='both',anchor=(xm+1100)/2200.,act='stand' if p<12.5 else 'march',face='glee',pad=0,**{**SOL,**l}),3.)
+        with LP.odd(p,0,on=p>=12.5): LP.solid(S,lambda **l:PD.chain(S,pt,8,HD,t,open=o,side='both',anchor=(xm+1100)/2200.,act='stand' if p<12.5 else 'march',face='glee',pad=0,**{**SOL,**l}),3.)
     if p>=10.875: him()          # he steps back, but he stands in front of them
     # snippets fall from the shears and lie still; when the halves twitch, each creeps back to the half it came from
     if 0<=u and p<11.:
@@ -238,7 +243,7 @@ def camC(t):
 def chains(S,t):
     p=step(t); S.camera(*camC(t)); shake(S,t,[(s,.4) for s in SN],trem=4)
     hellback(S,.6,t); L=LP.hell(at=(HX,HY),nr=(420,1100,.45)); floor(S,.95,at=(0,-150),base=.34,cold=.8)
-    T=TR.tear(S,HX,HY,HR,t,grow=1.,ring=0.,amb=(.66,.54,.52))
+    T=TR.tear(S,HX,HY,HR,t+CUT,grow=1.,ring=0.,amb=(.66,.54,.52))
     for j,(c,pts) in enumerate(((S.crew[0],((0,-60,50,30),(-430,-300,150,170),(-1300,-330,340,480))),(S.crew[1],((0,-60,50,30),(440,-300,150,170),(1300,-340,340,480))),(S.crew[2],((0,-60,50,30),(-560,60,120,150),(-1450,150,240,340))),(S.crew[3],((0,-60,50,30),(560,60,120,150),(1450,140,240,340))))): stream(S,t,c,pts,rate=(10,10,0.01,.01)[j],speed=3.2,air=True,light=L,seed=j+4,part=[(0,20,300)],shadow=.5)
     # the rows behind him: the eight of before; from 14.5 rank behind rank, unfolding from the middle to both sides
     w=lambda h:2*PD.halfwidth(h)*.974; kw=dict(face='glee',side='both',anchor=.5,pad=0)
@@ -246,7 +251,7 @@ def chains(S,t):
     for y,h,n,t0,br,am,wd in((452,262,18,14.375,.9,(.50,.60,1.0),1.6),(552,322,8,0.,.95,(.80,.90,1.04),2.4)):
         if p<t0: continue
         m=n if t0==0 else min(n,pick(p-t0,[(0,n//2-(n//2)%2),(.125,n-2),(.25,n)])); [foot(S,(a-(m-1)/2)*w(h),y+2,h*.5,.7) for a in range(m) if t0==0]
-        with lit_(.9,am,4.,.30): LP.solid(S,lambda **l:PD.chain(S,[(x,y-40*(x/1000)**2) for x in np.linspace(-1500,1500,41)],n,h,t,open=m,act='march',**{**SOL,'bright':br,**l},**kw),wd)
+        with lit_(.9,am,4.,.30),LP.odd(p,0 if n==8 else 2): LP.solid(S,lambda **l:PD.chain(S,[(x,y-40*(x/1000)**2) for x in np.linspace(-1500,1500,41)],n,h,t,open=m,act='march',**{**SOL,'bright':br,**l},**kw),wd)
     def run(sd,s0,wrong=None):
         """from the cut on: two, three, four ... they push each other out of the cut towards us, he keeps the last one between his shears"""
         P=LEFT if sd<0 else RIGHT; x=sd*CX
@@ -261,7 +266,7 @@ def chains(S,t):
         o=pick(p-s0,[(.25,3),(.375,4),(.5,5),(.625,7),(.75,8),(.875,9)]); W=o*w(DH); g=PD._Path(P)
         for a in range(o): c=(g.L-W+(a+.5)*w(DH)) if sd<0 else (a+.5)*w(DH); q=g.at(np.array([c]))[0]; m=1/(1+q[2]/2600.); foot(S,q[0]*m,q[1]*m+6,200*m,.75)
         new=clamp(1-(p-s0-.25)/.625)          # fresh from the cut they shine; then the shadow takes them
-        with lit_(.9,tuple(lerp(a,b,new) for a,b in zip((1.18,1.18,1.04),(1.34,1.30,1.12))),4.,.12): LP.solid(S,lambda **l:PD.chain(S,g,o,DH,t,act='march',face='glee',anchor=0.,shift=g.L-W if sd<0 else 0.,pad=0,**{**SOL,'bright':1.26,**l}),4.)
+        with lit_(.9,tuple(lerp(a,b,new) for a,b in zip((1.18,1.18,1.04),(1.34,1.30,1.12))),4.,.12),LP.odd(p,2 if sd<0 else 0,rev=sd<0): LP.solid(S,lambda **l:PD.chain(S,g,o,DH,t,act='march',face='glee',anchor=0.,shift=g.L-W if sd<0 else 0.,pad=0,**{**SOL,'bright':1.26,**l}),4.)
     late=p>=14.375          # now they stand behind him, nobody in front of his gown
     if late: run(-1,SN[0]); run(1,SN[1])
     fl=13.5<=p<14.375; sh=pick(p,[(0,1.),(12.875,1.08),(13.,0.),(13.5,.5),(13.625,.9),(13.75,1.),(13.875,1.08),(14.,0.)]); SD=dict(pose='SNIPDOWN',fR=(52,2),tL=20,tR=20)
@@ -279,19 +284,18 @@ def chains(S,t):
     snipimg(S); snippets(S,t,13.,n=90,sz=26); post(S)
 STOPS={**CF.P['STOP2'],**FLAT,'lean':10,'LH':'fist','zL':1.7,'aL':-10,'hL':(-112,-282),'hR':(112,-262),'zR':4.2,'aR':10}          # STOP, and the open Compass still in the other fist
 # ------------------------------------------------ 6e second half and 6f: the whole page
-"""14.875 to 15.125 the floor of the tower turns into the tower on the page while the camera goes on pulling back from him. 15.25 five climb up behind him, 15.75 on their knees under his feet, 16.0 heave him up, 16.375 run with him to the left, to the right.
-17.125 thrown: one of them jumps up between the open blades over his head. 17.5 SNIP: two, they leap apart onto the frame, and from there the garland runs round it. 17.75 he falls, 18.0 on his back in their hands, 18.25 thrown on: once head over heels, 18.75 on his feet.
-19.0 thrown twice as high, again one between the blades, 19.5 SNIP: two leap onto the border, the garland runs round the page. 20.125 caught, and they run with him once more, he snips at the air. 20.875 all still."""
-LYDY=0.; CUTF,CUTB=17.5,19.5; KF=LP.FH/372.; HB_=.45*LP.FH
-SQ=((0,1.),(15.75,.46),(15.875,.42),(16.,.62),(16.125,.88),(16.25,1.10),(16.375,1.),(16.875,.80),(17.,.55),(17.125,1.16),(17.25,1.10),(17.375,1.),(17.875,.9),(18.,.60),(18.125,.50),(18.25,1.14),(18.375,1.08),(18.5,1.),(18.75,.72),(18.875,.50),(19.,1.16),(19.125,1.12),(19.25,1.),(20.,.9),(20.125,.60),(20.25,.72),(20.375,1.06),(20.5,1.))
-TOSS=((0,0),(17.125,34),(17.25,66),(17.375,84),(17.5,92),(17.625,92),(19.,30),(19.125,110),(19.25,175),(19.375,215),(19.5,232),(19.625,232),(19.75,205),(19.875,140),(20.,55),(20.125,0))
-SWAY=((0,0),(16.375,-60),(16.5,-130),(16.625,-170),(16.75,-60),(16.875,60),(17.,60),(17.125,30),(17.25,0),(18.,30),(18.125,-30),(18.25,-10),(18.375,30),(18.5,50),(18.625,40),(18.75,10),(18.875,0),(20.25,-70),(20.375,-150),(20.5,-90),(20.625,80),(20.75,90),(20.875,0))
-TUMBLE=((17.75,24,-52),(17.875,62,60),(18.,96,350),(18.125,101,372),(18.25,128,170),(18.375,186,-10),(18.5,248,-40),(18.625,312,40),(18.75,352,None),(18.875,360,None))          # time, degrees, height of the middle of his body (None: he stands): once head over heels
-GROWF=((0,0),(17.75,3),(17.875,6),(18.,10),(18.125,15),(18.25,21),(18.375,28),(18.5,36),(18.625,44),(18.75,52),(18.875,60),(19.,67),(19.125,LP.NF)); GROWB=((0,0),(19.75,3),(19.875,10),(20.,24),(20.125,40),(20.25,56),(20.375,72),(20.5,84),(20.625,LP.NB))
+"""14.875 to 15.125 the floor of the tower turns into the tower on the page while the camera goes on pulling back from him. 15.25 five climb up behind him, 15.75 on their knees under his feet, 16.0 they throw him, one of them jumps up between the open blades over his head.
+16.5 SNIP, HIT: two. One leaps onto the frame, the other onto the border, and from there the two garlands run round the page, in one go. 17.125 caught, they run with him, he snips at the air. 17.875 all still.
+The tables below have the clock of the bodies: these numbers + CUT."""
+CUTB=19.5; KF=LP.FH/372.
+SQ=((0,1.),(18.75,.46),(18.875,.42),(19.,1.16),(19.125,1.12),(19.25,1.),(20.,.9),(20.125,.60),(20.25,.72),(20.375,1.06),(20.5,1.))
+TOSS=((0,0),(19.,30),(19.125,110),(19.25,175),(19.375,215),(19.5,232),(19.625,232),(19.75,205),(19.875,140),(20.,55),(20.125,0))
+SWAY=((0,0),(20.25,-70),(20.375,-150),(20.5,-90),(20.625,80),(20.75,90),(20.875,0))
+GROWF=((0,0),(19.75,4),(19.875,10),(20.,19),(20.125,30),(20.25,42),(20.375,54),(20.5,64),(20.625,LP.NF)); GROWB=((0,0),(19.75,3),(19.875,10),(20.,24),(20.125,40),(20.25,56),(20.375,72),(20.5,84),(20.625,LP.NB))
 AIR=dict(fL=(-88,-34),fR=(84,-22),ls=.9,fw=.36,head=-2,crest=34)
-MF,MB=LP.nearest('frame',-165,-592,CUTF),LP.nearest('border',-165,-1040,CUTB)
-def leaper(S,p,tc,w_,M,fist,h):
-    """the one who jumps up between his open blades, is cut in two, and the two who leap apart onto the line where the garland begins"""
+MF,MB=LP.nearest('frame',-330,-592,CUTB),LP.nearest('border',430,-1040,CUTB)
+def leaper(S,p,tc,fist,h):
+    """the one who jumps up between his open blades, is cut in two, and the two: one leaps down onto the frame, the other up onto the border, where the garlands begin"""
     i=round((p-tc)*8)
     if not -3<=i<=1: return
     g=lambda x,y,hh,rot,act,face:LP.solid(S,lambda **l:PD.devil(S,x,y,hh,p,act=act,face=face,rot=rot,**{**dict(tint=LP.GREEN,bright=1.16,shadow=.7,shadow_off=(12,16)),**l}),6.)
@@ -300,50 +304,47 @@ def leaper(S,p,tc,w_,M,fist,h):
     elif i==0:
         for e in(-1,1): g(X+e*h*.27,Y-12,h,e*10,'stand','glee')
     else:
-        x,y=LP.crease(w_,M,p); up=w_=='border'
-        for e in(-1,1): g(x+e*h*.42,lerp(Y,y,.72)-(0 if not up else h*.3),h*.82,e*(28 if not up else 100),'stop','glee')
+        for w_,M,e in(('frame',MF,-1),('border',MB,1)): x,y=LP.crease(w_,M,p); up=w_=='border'; g(x,Y-70 if up else lerp(Y,y,.8),h*.82,e*(28 if not up else 40),'stop','glee')
 def ranks(S,p):
     """the rows that stood behind him run off to the left and to the right over the page, hand in hand"""
     if p>=16.5: return
     d=pick(p,[(0,0.),(15.125,20),(15.25,70),(15.375,150)]) if p<15.5 else 150+(p-15.375)*1150
     for y,h,n,br in((560,330,7,.80),):
         w=2*PD.halfwidth(h)*.974
-        for sd in(-1,1): LP.solid(S,lambda **l:PD.chain(S,[(LP.TX_+sd*(250+d+i*220),y+.035*(d+i*220)) for i in range(16)][::sd],n,h,p,open=n,anchor=0. if sd>0 else 1.,shift=0. if sd>0 else -n*w,act='march',face='glee',rate=1.5,**{**SOL,'bright':br,'tint':(.62,.80,.92),'shadow':.7,**l}),3.5)
+        with LP.odd(p,1):
+         for sd in(-1,1): LP.solid(S,lambda **l:PD.chain(S,[(LP.TX_+sd*(250+d+i*220),y+.035*(d+i*220)) for i in range(16)][::sd],n,h,p,open=n,anchor=0. if sd>0 else 1.,shift=0. if sd>0 else -n*w,act='march',face='glee',rate=1.5,**{**SOL,'bright':br,'tint':(.62,.80,.92),'shadow':.7,**l}),3.5)
 def camP(t):
     if t<15.5: x,y,_,z,r=camC(t); return (LP.TX_+x*LP.FH/MH,LP.FY-(MY-y)*LP.FH/MH,z*MH/LP.FH,r)          # his feet and his size as on the floor of the tower
     y0=LP.FY-(MY-420)*LP.FH/MH
-    return (keys(t,[(15.5,30),(20.2,30),(20.75,0,smooth)]),keys(t,[(15.5,y0),(16.3,80,smooth),(17.05,-130,smooth),(17.7,-140,smooth),(18.1,40,smooth),(18.8,30,smooth),(19.4,-60,smooth),(19.7,-60),(20.2,60,smooth),(20.75,80,smooth)]),keys(t,[(15.5,.606),(16.3,.74,smooth),(17.05,.70,smooth),(17.7,.71),(18.1,.72,smooth),(18.8,.69,smooth),(19.4,.52,smooth),(19.7,.51),(20.75,.4655,smooth)]),keys(t,[(15.5,5),(16.6,-4,smooth),(17.4,2,smooth),(18.3,-4,smooth),(19.4,3,smooth),(20.2,-2,smooth),(20.75,0,smooth)]))
+    return (keys(t,[(15.5,30),(17.2,30),(17.75,0,smooth)]),keys(t,[(15.5,y0),(16.4,-60,smooth),(16.7,-60),(17.2,60,smooth),(17.75,80,smooth)]),keys(t,[(15.5,.606),(15.8,.64,smooth),(16.4,.52,smooth),(16.7,.51),(17.75,.4655,smooth)]),keys(t,[(15.5,5),(16.4,3,smooth),(17.2,-2,smooth),(17.75,0,smooth)]))
 def page(S,t):
-    p=step(t); snipimg(S)
-    if p>=LP.END: LP.last(S,t); return
-    sq=pick(p,SQ); ts=pick(p,TOSS); sw=pick(p,SWAY); i8=lambda t0,L:L[min(max(int((p-t0)*8+.01),0),len(L)-1)]; fdx=0.; base=LP.FY-LP.LH*sq*.865
+    p=step(t); c=t+CUT; b=step(c); snipimg(S)          # c, b: the clock of the bodies and the flames
+    if b>=LP.END: LP.last(S,c); return
+    sq=pick(b,SQ); ts=pick(b,TOSS); sw=pick(b,SWAY); i8=lambda t0,L:L[min(max(int((b-t0)*8+.01),0),len(L)-1)]; base=LP.FY-LP.LH*sq*.865
     H_=LP.HELD
     if p<15.5: f=dict(pose=STOPS,face='shock',hold=LP.shears_in(S,46.,-30.))
     elif p<16.: f=dict(pose=dict(pose='HEAD',hL=(-96,-238),LH='fist',zL=1.7,eL=1.,aL=-10,head=12,**FLAT),face='worry',look='down',hold=LP.shears_in(S,40.,-46.),wind=.5)          # what is that at his feet? one hand to his head
-    elif p<17.125: f=dict(pose='WRAPPED',face='shock',q=dict(lean=i8(16.,(16,10,-6,16,20,14,-8,-14,2)),head=i8(16.,(14,10,2,2,-2,2,14,16,6)),hL=i8(16.,((-120,-300),(-122,-290),(-112,-330),(-122,-250),(-126,-230),(-120,-270),(-100,-338),(-96,-340),(-104,-320))),hR=i8(16.,((118,-250),(122,-240),(110,-300),(92,-350),(84,-352),(98,-340),(124,-250),(126,-236),(112,-300))),fL=i8(16.,((-70,-14),)*3+((-60,-10),(-78,-46),(-60,-10),(-66,-4),(-66,-4),(-60,-4))),fR=i8(16.,((62,-2),)*3+((56,0),(56,0),(56,0),(88,-50),(60,-6),(56,0)))),rot=i8(16.,(8,4,-6,9,13,6,-9,-12,-2)),hold=LP.shears_in(S,i8(16.,(44,44,44,60,20,60,20,60,50)),-40.))          # they run with him to the left, to the right; he fights for his balance
-    elif p<17.75 or 19.<=p<20.125:          # in the air, both arms up, his face free: the old picture, and one of them between the blades
-        t0,tc=(17.125,CUTF) if p<18.5 else (19.,CUTB); i=round((p-tc)*8)
+    elif b<20.125:          # in the air, both arms up, his face free, and one of them between the blades
+        i=round((b-CUTB)*8)
         f=dict(pose='WRAPPED',face='shock',q={**H_,**AIR,'lean':6,'hL':(-104,-318),'hR':(100,-346),'zR':3.0,**(dict(fL=(-60,-52),fR=(98,-46)) if i in(-2,2,4) else {})},rot=pick(i,[(-9,0),(2,-7),(3,-15),(4,-6)]),hold=LP.shears_in(S,pick(i,[(-9,50),(-2,64),(0,4),(1,26),(2,44)]),pick(i,[(-9,-16),(-2,0),(2,-20)]),k=240.))
-    elif p<19.:          # caught on his back, thrown on, once head over heels, on his feet
-        ro,cy=[(a,c) for tt,a,c in TUMBLE if p>=tt][-1]; a=math.radians(ro); lie=18.<=p<18.25
-        f=dict(pose='WRAPPED',face='cry' if p<18.75 else 'shock',q={**H_,**AIR,'lean':4,'hL':i8(17.75,((-112,-300),(-116,-280),(-104,-316),(-112,-290),(-120,-250),(-116,-270),(-104,-310),(-116,-280),(-110,-300),(-104,-320))),'hR':i8(17.75,((112,-300),(118,-270),(98,-330),(110,-300),(120,-240),(118,-260),(104,-320),(118,-270),(112,-290),(100,-340))),'zR':2.7,'fL':i8(17.75,((-88,-40),(-92,-60),(-70,-86),(-60,-60),(-84,-96),(-74,-110),(-88,-80),(-92,-40),(-66,0),(-66,0))),'fR':i8(17.75,((90,-30),(96,-40),(40,-30),(70,-64),(66,-90),(92,-60),(66,-100),(90,-40),(58,0),(58,0))),**(dict(hy=44,ls=.82) if p>=18.75 else {})},rot=ro,hold=LP.shears_in(S,i8(17.75,(40,56,30,60,24,60,24,60,40,50)),-14.),wind=.9)
-        if cy is not None: fdx=-math.sin(a)*HB_; ts=base-(cy+math.cos(a)*HB_)
-        else: ts=.01
-    else: f=dict(pose='WRAPPED',face='shock',q=dict(lean=9-sw*.14,head=7+sw*.10,fL=(-62,-8) if sw>=0 else (-80,-46),fR=(52,0) if sw<=0 else (84,-46),hy=4+(26 if p<20.25 else 0)),rot=-sw*.09,hold=LP.shears_in(S,i8(20.125,(48,62,8,62,8,56)),-30.))          # caught; they run with him once more, he snips at the air
-    F_=(LP.TX_+sw+fdx,base-max(ts,0.)); fist=(F_[0]+(-104-1.)*KF,F_[1]-318*KF)
-    calm=keys(t,[(14.9,.35),(15.6,.75,smooth),(16.4,.82,smooth),(19.6,.82),(20.7,0.,smooth)]); run_=16.375<=p<20.75
-    def ex(L): snippets(S,t,15.,n=160,spread=1700,y0=-1250,y1=1350,sz=34,seed=3); ranks(S,p); [leaper(S,p,tc,w_,M,fist,h_) for tc,w_,M,h_ in((CUTF,'frame',MF,300.),(CUTB,'border',MB,390.))]
-    env=smooth(prog(t,16.,16.6))*(1-smooth(prog(t,20.,20.75)))
-    LP.scene(S,t,t,cam=camP(t),tower_=LP.NT,frame=pick(p,GROWF),border=pick(p,GROWB),near=1.,frame_mid=MF,border_mid=MB,hits=((16.25,.3),(CUTF,.5),(18.25,.3),(CUTB,1.)),nr=lerp(.18,.72,smooth(prog(t,19.7,20.75))),lift=float(p>=15.75),come=clamp((p-15.125)/.5) if 15.25<=p<15.75 else None,sq=sq,fool=f,toss=ts,sway=sw,trem=6,lens=0.,arms_stop=16.9,dim=keys(t,[(T5-.2,.55),(T5+.7,1.,smooth)]),frame_k=1-smooth(prog(t,19.7,20.75)),extra=ex,fool_dx=fdx,run=p>=17.125,calm=calm,keep_r=lerp(520,330,smooth(prog(t,19.7,20.75))),big=300,garland=dict(shift=26*math.sin(step(t)*2.4)*(1-env)+env*170*math.sin((step(t)-16.)*3.1),bounce=1+2.2*env))
-    for tc,h_ in((CUTF,300.),(CUTB,390.)):          # the light along the cut, and what flies out of it
-        if tc<=p<tc+.25:
-            x,y=fist[0]+4,fist[1]-62-h_*.5; n_=np.arange(34); a_=np.array([rnd('fl',tc,int(j)) for j in n_])*2*np.pi; v_=(.35+np.array([rnd('fv',tc,int(j)) for j in n_]))*(190 if p<tc+.125 else 420); S.points([(x,y)],[[46 if p<tc+.125 else 26,h_*1.7]],(3.6,3.1,1.8,1.)); S.points(np.stack([x+np.cos(a_)*v_,y+np.sin(a_)*v_],1),np.full(34,16.),(3.,2.3,.9,1.),blend='add')
+    else: f=dict(pose='WRAPPED',face='shock',q=dict(lean=9-sw*.14,head=7+sw*.10,fL=(-62,-8) if sw>=0 else (-80,-46),fR=(52,0) if sw<=0 else (84,-46),hy=4+(26 if b<20.25 else 0)),rot=-sw*.09,hold=LP.shears_in(S,i8(20.125,(48,62,8,62,8,56)),-30.))          # caught; they run with him once more, he snips at the air
+    F_=(LP.TX_+sw,base-max(ts,0.)); fist=(F_[0]+(-104-1.)*KF,F_[1]-318*KF); h_=390.; j=keys(b,[(18.,15.),(19.6,17.,lambda u:u),(20.5,18.6,lambda u:u),(20.875,20.875,lambda u:u)])          # j: the running gags have less time than before
+    calm=keys(t,[(14.9,.35),(15.6,.75,smooth),(16.4,.82,smooth),(16.6,.82),(17.7,0.,smooth)]); end=smooth(prog(t,16.7,17.75)); env=smooth(prog(t,16.,16.6))*(1-smooth(prog(t,17.,17.75)))
+    def ex(L): snippets(S,t,15.,n=160,spread=1700,y0=-1250,y1=1350,sz=34,seed=3); ranks(S,p); leaper(S,b,CUTB,fist,h_)
+    LP.scene(S,c,c,cam=camP(t),tower_=LP.NT,frame=pick(b,GROWF),border=pick(b,GROWB),near=1.,frame_mid=MF,border_mid=MB,hits=((19.,.3),(CUTB,1.)),nr=lerp(.18,.72,end),lift=float(p>=15.75),come=clamp((p-15.125)/.5) if 15.25<=p<15.75 else None,sq=sq,fool=f,toss=ts,sway=sw,trem=6,lens=0.,arms_stop=16.9,dim=keys(t,[(T5-.2,.55),(T5+.7,1.,smooth)]),frame_k=1-end,extra=ex,calm=calm,keep_r=lerp(520,330,end),big=300,garland=dict(shift=26*math.sin(b*2.4)*(1-env)+env*170*math.sin((b-19.)*3.1),bounce=1+2.2*env),odds=True,joke=j)
+    if CUTB<=b<CUTB+.25:          # the light along the cut, and what flies out of it
+        x,y=fist[0]+4,fist[1]-62-h_*.5; n_=np.arange(34); a_=np.array([rnd('fl',CUTB,int(j)) for j in n_])*2*np.pi; v_=(.35+np.array([rnd('fv',CUTB,int(j)) for j in n_]))*(190 if b<CUTB+.125 else 420); S.points([(x,y)],[[46 if b<CUTB+.125 else 26,h_*1.7]],(3.6,3.1,1.8,1.)); S.points(np.stack([x+np.cos(a_)*v_,y+np.sin(a_)*v_],1),np.full(34,16.),(3.,2.3,.9,1.),blend='add')
 J0,J1=T5,T5+4/24
 def draw(S,t):
+    """from the burst on the clock of the stage goes 2.5 s ahead: the colours of the flames hang on it, and in the last picture they must be those with which s32 begins"""
+    T=S.T; S.T=t+(CUT-HOLD if t>=SNAP else 0.); show(S,t); S.T=T
+def show(S,t):
+    if t<T2+HOLD: (alone if t<T1 else believes)(S,t); return
+    t-=HOLD
     if J0<=t<J1:          # one pull back: the floor of the tower becomes the tower on the page, he stays where he is and as large as he is
         q=dict(S.post)
         with S.group(keep=True) as a: chains(S,t)
         S.post.clear(); S.post.update(q); S.shake=(0.,0.)
         with S.group(keep=True) as b: page(S,t)
         S.layer(a); S.layer(b,opacity=smooth(prog(t,J0-.04,J1))); return
-    (alone if t<T1 else believes if t<T2 else snip_ if t<T4 else chains if t<T5 else page)(S,t)
+    (snip_ if t<T4 else chains if t<T5 else page)(S,t)

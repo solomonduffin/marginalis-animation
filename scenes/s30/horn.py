@@ -9,7 +9,7 @@ from kit import *
 from kit import gags, chaosfool as CF, tear as TR
 import flight as F, places as PL
 R=lambda *k:rnd(*k)
-HIT=2.5; DARK=5.5; BACK=5.75; sm=lambda a,b,x:float(F.sm(a,b,x))
+HIT=2.5; DARK=6.; BACK=6.25; sm=lambda a,b,x:float(F.sm(a,b,x))
 BB=[-99.,-10.5,-4.2,2.2,8.4,15.5,999.,999.]          # the borders of the pictures on the ground: hell | May | July | winter | the valley | hell
 CAM=(0.,6.4,-6.); BULL=(17.2,27.,19.6)             # the bull: X, Z, height in men
 _A,_B=(-46,-17,-7,1.5,9.5,18,40),(-40,-10.5,-4.2,2.2,8.4,15.5,40)
@@ -116,7 +116,7 @@ def stars(S,u,p,hx,hy,hz,front):
             if not front: continue
             dx,dy=(x-hx)/max(d,1),(y-hy)/max(d,1); sp=1500+1500*R('v1',i); vx=sp*dx-380; vy=sp*.62*dy-260*R('v2',i); gy=150+360*R('gy',i)**1.3; G=1500.; A=G/2; dd=vy*vy+4*A*(gy-y); tl=(-vy+math.sqrt(dd))/(2*A); land=i%5!=0; w=min(v,tl) if land else v
             X=x+vx*(1-math.exp(-w*1.9))/1.9; Y=y+vy*w+A*w*w; ro=r-w*520; sq=1.; tw=1.15
-            if land and v>=tl: q=v-tl; bo=abs(math.sin(q*9))*math.exp(-q*5)*60; Y=gy-bo; X-=90*min(q,.35); sq=.42 if bo<8 else .85; ro=r%24-12; tw=(1.05+.35*math.sin(p*5+i))*(1-sm(DARK-.62,DARK-.22,u+.25*R('go',i))); s=max(s,.34)*(.7+.75*(gy-150)/360)
+            if land and v>=tl: q=v-tl; bo=abs(math.sin(q*9))*math.exp(-q*5)*60; Y=gy-bo; X-=90*min(q,.35); sq=.42 if bo<8 else .85; ro=r%24-12; tw=(1.05+.35*math.sin(p*5+i))*(1-sm(DARK-1.12,DARK-.72,u+.25*R('go',i))); s=max(s,.34)*(.7+.75*(gy-150)/360)
         if tw>.02: B.setdefault((n,sq),[]).append((X,Y,s*104,ro,tw))
     for (n,sq),v in B.items():
         t=S.tex(f'assets/cut/s10/star{n:02d}.png'); a=np.array(v,float); asp=t.size[1]/t.size[0]; k=a[:,4:5]; S.points(a[:,:2],np.stack([a[:,2]*.62,a[:,2]*.62*sq],1),np.concatenate([np.repeat(k,1,1)*1.45,k*1.22,k*.85,np.ones_like(k)],1),rot=a[:,3],img=t)
@@ -247,8 +247,8 @@ def loose(S,W,u,p,H):
     return PL.one(S,W,rows) if rows else PL.one(S,W,[('statue',0,-99,0,.1,None,0,False,(1,1,1),0,0)])
 def window(S,u,p):
     a=1. if p>=3.875 else .55
-    if p<3.75 or p>=5.375: return
-    x,y,h=-150,-250,158; W_='assets/cut/gags/window/'; K=h/760.; lean=-60 if p>=5.25 else -30 if p>=5.125 else 6*math.sin(p*9); lit=1. if p<5.25 else .45
+    if p<3.75 or p>=5.875: return
+    x,y,h=-150,-250,158; W_='assets/cut/gags/window/'; K=h/760.; lean=-60 if p>=5.75 else -30 if p>=5.625 else 6*math.sin(p*9); lit=1. if p<5.75 else .45
     S.points([(x,y-h*.5)],[(640,520)],(.75,.36,.10,.30*a*lit),blend='add'); S.sprite(W_+'back.png',x,y,h=h,anchor=(.5,.98),bright=1.25*lit,opacity=a)
     S.windowman.draw(x+15,y-2,h*.60,t=p,pose=dict(head=-10 if p>=5.0 else 0),flip=False,face='calm',tint=(.42*lit,.24*lit,.20*lit),opacity=a,hide=[n for n in S.windowman.parts if n[:3] in('leg','shi')])
     S.sprite(W_+'candle.png',x-24,y-h*.07,h=h*.30,anchor=(.5,1),opacity=a,bright=lit); S.sprite(W_+'flame.png',x-24,y-h*.36,h=h*.19,anchor=(.5,.95),rot=lean,emit=1.6*a,opacity=a)

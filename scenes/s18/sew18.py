@@ -60,38 +60,29 @@ def child(S,p,back):
     H=150*CK; px,py=CPALM; X,Y=px+57*CK+14,py+178*CK
     if p<GRIP:
         i=round((p-CHILD)*8); y=Y+pick(p,[(0,170),(CHILD+.25,60),(CHILD+.375,22),(CHILD+.5,30)]); CH.put(S,X+74,y,'still','fear' if p<CHILD+.625 else 'up',4,-6 if p<CHILD+.625 else 5,0,1,c='g',h=H,shadow=0); return
-    if p>=THREAD: CH.put(S,X+8,Y,'still','up' if p<KNOWS else 'smile',0,3,0,1,h=H); return          # it stays beside him and looks up at him
+    if THREAD<=p<SEES: j=min(3,round((p-THREAD)*8)); CH.put(S,X+(0,-34,-66,-62)[j],Y,'reach','up',(6,14,24,22)[j],(0,-10,-22,-20)[j],1,1,h=H); return          # it lets go, comes closer and points up to his breast
+    if p>=SEES: CH.put(S,X+8,Y,'still','up' if p<KNOWS else 'smile',0,3,0,1,h=H); return          # it stays beside him and looks up at him
     j=round((p-GRIP)*8); ln,ti=[(7,-6),(-6,5),(4,-3),(0,2)][min(j,3)]; k=dict(lean=ln,tilt=ti,flip=1,hf=1,h=H); hd='o' if p<RED else 'see' if p<RED+.5 else 'up' if p<SMILE else 'smile'
-    R=[34,58,84,112,142,176,220,280,420][min(8,round((p-RED)*8))] if p>=RED else 0
+    R=[30,46,62,80,98,118,138,160,184,210,250,300,420][min(12,round((p-RED)*8))] if p>=RED else 0
     if R<400: CH.put(S,X,Y,'hang',hd,c='g',**k)
     if R: (CH.red(S,X-50*CK,Y-172*CK,R,lambda:CH.put(S,X,Y,'hang',hd,**k,shadow=0)) if R<400 else CH.put(S,X,Y,'hang',hd,**k))
     S17_.gripfist(S)          # his fingers close over its hand
     CH.over(S,X-56*CK,Y-180*CK,17.,lambda:CH.put(S,X,Y,'hang',hd,c='g' if p<RED+.25 else 'r',**k,shadow=0))          # and the tips of its fingers lie over his
 def behind(S,t,p):
     """the little angel stands behind him, her hand on his back, and looks where he looks"""
-    x0=-880. if p<THREAD else -905.; GR.turned(S,x0,lambda X:S.an.draw(X,62+3*math.sin(p*1.6),420.,-2,look=0,hl=(X-130,140),hr=(X+34,200),head=8,wing=2*math.sin(p*2),shadow=.3))
-# ================================================================ where the thread comes from: out of his own torn sleeve
-NICK=(-577.,92.)          # the torn seam between his coat and his sleeve, page units
-def DRAWP(p): return pick(p,[(0,(-544.,134.)),(DRAW+.125,(-538.,140.)),(DRAW+.25,(-520.,156.)),(DRAW+.375,(-496.,180.)),(DRAW+.5,(-470.,196.))])
-def rip(S,p):
-    """the seam of his sleeve is torn, too: a dark slit with a pale frayed edge, two broken stitches. From the angel's coming on, so that it is there before it is needed"""
-    import skia
-    def f(c):
-        P=lambda *a,**k:skia.Paint(AntiAlias=True,Color=skia.Color(*a),**k); g=skia.Path(); L=[(-1,-46),(3,-36),(1,-26),(6,-16),(3,-6),(8,4),(5,14),(9,24),(5,34),(6,46)]; R=[(4,34),(1,25),(2,14),(-3,4),(-1,-7),(-5,-17),(-3,-27),(-4,-36)]
-        g.moveTo(*L[0]); [g.lineTo(*q) for q in L[1:]+R]; g.close(); c.save(); c.scale(1.7,1.03); c.drawPath(g,P(222,190,140)); c.restore(); c.drawPath(g,P(52,28,24)); s=P(110,74,46,Style=skia.Paint.kStroke_Style,StrokeWidth=1.3)
-        for i,(x,y) in enumerate(L[1:-1]): c.drawLine(x,y,x+9+3*(i%2),y+4-7*(i%3),s)
-        for i,(x,y) in enumerate(R[:-1]): c.drawLine(x,y,x-8-3*(i%2),y-3+6*(i%3),s)
-        r=P(196,40,30,Style=skia.Paint.kStroke_Style,StrokeWidth=3.4,StrokeCap=skia.Paint.kRound_Cap)          # what is left of the old red stitches, broken
-        for x0,y0,x1,y1 in((-13,-41,-3,-38),(4,-37,13,-34),(-12,-21,-5,-19),(7,-15,15,-12),(-9,19,-1,21),(9,23,17,26)): c.drawLine(x0,y0,x1,y1,r)
-    S.draw2d(f,key='s18rip2',w=60,h=110,x=NICK[0],y=NICK[1],rot=3,res=3)
+    x0=-880. if p<NEARV else -905.; GR.turned(S,x0,lambda X:S.an.draw(X,62+3*math.sin(p*1.6),420.,-2,look=0,hl=(X-130,140),hr=(X+34,200),head=8,wing=2*math.sin(p*2),shadow=.3))
+# ================================================================ where the thread comes from: out of the open seam on his own breast (bake_seam.py: seam_open.png; the standing Fool wears the same seam in torso_seam.png)
+SEAMAT=(330.,330.); SM=(-611.,164.)          # the middle of the open seam in the pixels of his torso; about where that is on the page
+def DRAWP(p): return pick(p,[(0,(-505.,285.)),(PLUCK-.25,(-512.,276.)),(PLUCK-.125,(-574.,240.)),(DRAW,(-572.,232.)),(DRAW+.125,(-546.,224.)),(DRAW+.25,(-514.,214.)),(DRAW+.375,(-486.,204.)),(DRAW+.5,(-468.,198.))])
 def thread(S,S17,t,p):
-    """a red end hangs out of the torn seam; the Marotte takes it, pulls it out and holds it up; he looks at it"""
-    a=np.array(NICK); rip(S,p); tail=[(0,0),(12,14),(18,40),(8,66),(12,88)]
-    if p<PLUCK+.125: P=[tuple(a+np.array(v)*1.) for v in tail]
-    elif p>=DRAW+.125:          # he takes it between his fingers and draws it out of his own sleeve, longer and longer, until its last end slips out
-        q=S.M.point(S.mM,'mouth',154,150); b=np.array([q[0]-S17.OX,q[1]-S17.OY]); f=np.array(DRAWP(p)); out=p>=DRAW+.5; L=[tuple(b+[-24,44]),tuple(b+[-20,16]),tuple(b),tuple(b*.55+f*.45+[0,46]),tuple(f)]; P=L+([tuple(f+[14,22]),tuple(f+[10,58]),tuple(f+[20,92])] if out else [tuple(a*.5+f*.5+[0,10]),tuple(a)]); KP.thread(S,P,width=11.,shadow=.40,fray=True); S17_.gripfist(S); return
-    else: q=S.M.point(S.mM,'mouth',154,150); b=np.array([q[0]-S17.OX,q[1]-S17.OY]); L=np.hypot(*(b-a)); s=.12*L if p<PLUCK+.5 else .05*L; P=[tuple(a),tuple(a*.75+b*.25+[0,s]),tuple(a*.35+b*.65+[0,s]),tuple(b),(b[0]-20,b[1]+16),(b[0]-24,b[1]+44)]
-    KP.thread(S,P,width=11.,shadow=.40,fray=True)
+    """the seam of the blue jacket is open: torn paper, light edges, two broken stitches; a loose red end of yarn hangs out of it. He takes it between his fingers and draws it out, longer and longer"""
+    M=S.F.M['torso']; P=S.F.p['emb','col']; O=np.array([S17.OX,S17.OY]); a=(M@np.array([*SEAMAT,1.]))[:2]-O; c=S.cc
+    def part(n): S.camera(c[0]+O[0],c[1]+O[1],0,c[2]); S.sprite_m(f'assets/cut/s18/{n}.png',M@np.array([[1/3.,0,SEAMAT[0]-560/6.],[0,1/3.,SEAMAT[1]-1240/6.],[0,0,1.]]),shadow=0,edge=0); S.camera(c[0],c[1],0,c[2])
+    lip=lambda:part('seam_lip'); part('seam_open')          # its left lip lies over the thread: that is how the thread comes OUT of it
+    w=2.2*math.sin(p*2.6)
+    if p<PLUCK: q=[(-9,-11),(1,-1),(12,12),(15+w*.4,30),(4+w*.6,40),(-7+w*.6,32),(-1+w*.6,21),(11+w*.7,28),(19+w,44),(17+w*1.4,62),(24+w*1.8,78)]; KP.thread(S,[tuple(a+np.array(v)) for v in q],width=9.,shadow=.40,fray=True); lip(); return
+    f=np.array(DRAWP(p)); k=pick(p,[(0,.16),(DRAW,.35),(DRAW+.125,.55),(DRAW+.25,.75),(DRAW+.375,.9),(DRAW+.5,1.)]); L=np.hypot(*(f-a)); m=a*.5+f*.5+[0,.20*L]
+    KP.thread(S,[tuple(a+[-9,-11]),tuple(a+[4,1]),tuple(m),tuple(f),tuple(f+np.array([13,34])*k),tuple(f+np.array([4+w,84])*k),tuple(f+np.array([-16+w,132])*k),tuple(f+np.array([-4+2*w,178])*k),tuple(f+np.array([20+2*w,206])*k)],width=9.,shadow=.40,fray=True); lip(); S17_.gripfist(S)
 # ================================================================ the sewing. Stitch i: prick left at ST0+i*GAP, through and over to the right by +.375, everybody pulls at +PULL
 def T_(i): return ST0+i*GAP
 def done(p):
@@ -110,6 +101,9 @@ def heave(p):
     if i==N-1 and u>=PULL: return pick(p,[(0,.6),(LASTPULL+.125,.9),(LASTPULL+.375,1.1),(SHUTT,.6),(SHUTT+.125,.2),(SHUTT+.25,0.)])
     return pick(u,[(0,.15),(PULL-.25,-.25),(PULL-.125,.3),(PULL,.75),(PULL+.125,1.),(PULL+.25,1.1),(PULL+.375,1.),(PULL+.5,.5)])
 def after(p): return p>=SHUTT+.25          # they stand quite still and look at the seam
+def off(p,d=0.):
+    """the farewell is over: they go down over the edge of the picture, to the margin, where we find them again. How far (page units)"""
+    return pick(p-d,[(0,0.),(LEAVE,-22.),(LEAVE+.125,60.),(LEAVE+.25,260.),(LEAVE+.375,560.),(LEAVE+.5,2000.)])
 def has(p): return sum(p>=g for g in GIVE)          # how many of them have the thread: angel, demon, cat, monk, hare
 FX_,FYG,FH=-560.,502.,640.; FLOOR_=512.
 SEWF=[dict(t=0,pose=dict(torso=6,head=6,armL=62,foreL=30,armR=48,foreR=44,legL=6,legR=-8),face='concentrate')]
@@ -117,6 +111,8 @@ def fool(S,t,p):
     h=heave(p); e=after(p); q=dict(torso=5-9*h,head=4+7*h,armL=66-6*h,foreL=26+16*h,armR=50-6*h,foreR=36+18*h,legL=10+16*max(0,h),shinL=-6*max(0,h),legR=-12-8*max(0,h),shinR=-10*max(0,h),crest=-8*h)
     f='concentrate' if p>=ST0+.25 else 'happy'          # the smile lasts until the first stitch is through
     if e: q=dict(torso=3,head=4,armL=40,foreL=34,armR=30,foreR=30,legL=4,legR=-7); f='happy'          # he still has the thread in his hands
+    bye=p>=BYE+.125
+    if bye: q.update(head=9 if p<LEAVE+.25 else 14,torso=5); q.pop('foreL'); q.update(armL=pick(p,[(0,56.),(BYE+.25,64.),(LEAVE+.375,48.),(LEAVE+.5,34.)]),foreLo=pick(p,[(0,70.),(BYE+.25,104.),(BYE+.375,84.),(BYE+.5,104.),(LEAVE+.375,60.),(LEAVE+.5,20.)]))          # they look at each other: his open hand goes up
     if p<LIFT_: q=dict(torso=-5,head=(-8,0,0,-1,1),armL=66,foreL=26,armR=-46,foreR=-62,legL=8,legR=-10) if p<GIVE[0]-.125 else {**q,'torso':1,'head':(-5,0,0,-1,1)}; f='happy'          # he looks round, holds the end out behind him; then he watches it go from hand to hand
     S.fx_=FX_-26*h; pull=max(0.,h); ft=((FX_+48+44*min(1.,pull*1.6),FYG),(FX_-52-16*min(1.,pull*1.6),FYG))          # both feet stand on the ground, also when he leans back with his whole weight: the front one braces
     up=pick(p,[(0,0.),(SEW+.0,190.),(SEW+.125,176.),(SEW+.25,96.),(SEW+.375,30.),(SEW+.5,0.)])          # he gets up from where he sat: three poses
@@ -129,7 +125,7 @@ def fool(S,t,p):
         q=add(q,dangle(t,.6)); q.update(legL=20.,shinL=-24.,legR=6.,shinR=-26.)
         for sd,g in zip('LR',ft): q=ST.ik(S.mgfool,S.fx_,FYG+5+9*pull,FH,q,True,-7*h,1.,sd,False,g,t,True)
     S.points([(ft[0][0]+8,FYG+3),(ft[1][0]+4,FYG+3),(FX_-10,FYG+2)],[(92,17),(92,17),(210,24)],np.array([(.20,.11,.06,.55),(.20,.11,.06,.55),(.20,.11,.06,.25)]))
-    M=S.mgfool.draw(S.fx_,FYG+(5+9*pull if p>=LIFT_ else up),FH,t=t,pose=add(q,dangle(t,.6)) if p<LIFT_ else q,face=f,swap=dict(eyes='left'),flip=True,rot=-7*h,seed=11,shadow=.40,shadow_off=(7,12),shadow_blur=12,rim=.3); P=S.mgfool; S.fM=M; q=[P.point(M,n,*P.parts[n]['pivot']) for n in('handL','handR')]; S.fist=sorted(q); return M
+    M=S.mgfool.draw(S.fx_,FYG+(5+9*pull if p>=LIFT_ else up),FH,t=t,pose=add(q,dangle(t,.6)) if p<LIFT_ else q,face=f,swap=dict(eyes='left'),show=('openL',) if bye else (),flip=True,rot=-7*h,seed=11,shadow=.40,shadow_off=(7,12),shadow_blur=12,rim=.3); P=S.mgfool; S.fM=M; q=[P.point(M,n,*P.parts[n]['pivot']) for n in('handL','handR')]; S.fist=sorted(q) if not bye else [q[1],(q[1][0]+12,q[1][1]+5)]; S.bye=bye; return M
 # who pulls, behind him: name, x, y of the feet, height; the dog plays the pipes, the cock crows the time
 ROW1=[('worrier',-880,524,262),('cat',-1000,526,262),('oni',-1118,520,268),('rabbit',-1236,528,262)]
 SMILE_=dict(rabbit='happy',cat='happy',oni='happy',worrier='relief')
@@ -151,23 +147,24 @@ def paws(S,p):
     h=heave(p); R=rope(p)
     k_=has(p)
     if getattr(S,'anH',None): GR.turned(S,S.anH[0],lambda X:[S.an.part(n,M,**k) for n,M,k in S.anH[1]])          # her hands lie over the thread, too
-    for i,(n,x,y,hh) in enumerate(ROW1[:max(0,k_-1)]): im,an,k,r=PAW[n]; q=R[3+i]; S.sprite(im,q[0],q[1],h=k,rot=r-6*h,anchor=an,edge=.8,shadow=.35,shadow_off=(3,5),shadow_blur=5)
-    P=S.mgfool; [S.sprite_m(os.path.join(P.dir,P.parts[n]['img']),S.fM[n],edge=.62,shadow=0) for n in('handL','handR')]
+    for i,(n,x,y,hh) in enumerate(ROW1[:max(0,k_-1)]): im,an,k,r=PAW[n]; q=R[3+i]; S.sprite(im,q[0],q[1]+off(p),h=k,rot=r-6*h,anchor=an,edge=.8,shadow=.35,shadow_off=(3,5),shadow_blur=5)
+    P=S.mgfool; [S.sprite_m(os.path.join(P.dir,P.parts[n]['img']),S.fM[n],edge=.62,shadow=0) for n in(('handR',) if S.bye else ('handL','handR'))]
 def crew(S,t,p):
     """everybody in one line behind him, the thread in their hands; they lean back together. The angel, too, has it in both hands"""
     global S_; S_=S; h=heave(p); e=after(p); F=SMILE_ if e else WORK
-    S.points([(-774-34*h,508.)],[(120,16)],(.20,.11,.06,.30)); S.points([(x-6*h,y-2) for n,x,y,hh in ROW1],[(150,22)]*4,(.20,.11,.06,.40))
+    o=off(p)
+    if o<=0: S.points([(-774-34*h,508.)],[(120,16)],(.20,.11,.06,.30)); S.points([(x-6*h,y-2) for n,x,y,hh in ROW1],[(150,22)]*4,(.20,.11,.06,.40))
     S.fist=S.fist if hasattr(S,'fist') else [(-600.,260.)]*2
-    x,y=-774-34*h,120.; a=-9*h; k=has(p); S.anH=None
+    x,y=-774-34*h,120.+1.25*o; a=-9*h; k=has(p); S.anH=None
     def lady(X):
-        H=S.an.draw(X,y,430.,-a,look=0,hl=(X-34,266) if k else (X-60,300) if p<GIVE[0]-.125 else (X-60,262),hr=(X+30,300) if k else (X+34,310),head=4,wing=3*h,shadow=.3,late=k<1)
+        H=S.an.draw(X,y,430.,-a,look=0,hl=(X-34,266+1.25*o) if k else (X-60,300) if p<GIVE[0]-.125 else (X-60,262),hr=(X+30,300+1.25*o) if k else (X+34,310),head=4,wing=3*h+(14 if o>0 else 0),shadow=.3,late=k<1)
         if k: [S.an.part(n,M,**q) for n,M,q in H]; S.anH=(x,H)
     GR.turned(S,x,lady)
     fool(S,t,p)
     lo=p<LIFT_
-    for i,(n,x,y,hh) in enumerate(ROW1): mine=k>=i+2; now=mine and p<GIVE[i+1]+.125; nxt=not mine and p>=GIVE[i+1]-.125; S.folk[n].draw(x-10*h,y,hh,t=p,face=F[n] if not lo else SMILE_[n],flip=True,rot=-15*h+(9 if nxt else -4 if now else 0),squash=.94 if now else 1.04 if nxt else 1.,seed=len(n)*7,jitter=.6,hide=HIDE[n] if mine else (),**SHF)
-    dx=-70*shut(p); S.points([(400+dx,558),(520+dx,554)],[(130,18)]*2,(.20,.11,.06,.40)); S.folk['dog'].draw(400+dx,560,250,t=p,face='happy' if e or lo else 'calm',flip=False,seed=21,jitter=.6,**SHF); S.folk['cock'].draw(520+dx,556,230,t=p,face='happy' if e or lo else 'calm',flip=False,seed=28,jitter=.6,**SHF)          # these two look on from the other side
-    JK.wrongsew(S,p,heave)
+    for i,(n,x,y,hh) in enumerate(ROW1): mine=k>=i+2; now=mine and p<GIVE[i+1]+.125; nxt=not mine and p>=GIVE[i+1]-.125; S.folk[n].draw(x-10*h,y+o,hh,t=p,face=F[n] if not lo else SMILE_[n],flip=True,rot=-15*h+(9 if nxt else -4 if now else 0),squash=.94 if now else 1.04 if nxt else 1.,seed=len(n)*7,jitter=.6,hide=HIDE[n] if mine else (),**SHF)
+    dx=-70*shut(p); o<=0 and S.points([(400+dx,558),(520+dx,554)],[(130,18)]*2,(.20,.11,.06,.40)); S.folk['dog'].draw(400+dx,560+o,250,t=p,face='happy' if e or lo else 'calm',flip=False,seed=21,jitter=.6,**SHF); S.folk['cock'].draw(520+dx,556+o,230,t=p,face='happy' if e or lo else 'calm',flip=False,seed=28,jitter=.6,**SHF)          # these two look on from the other side
+    JK.wrongsew(S,p,heave,o)
     if p<CLOSE2: flag(S,p)          # at the last stitch it walks in front of the thread: see front()
 KW=dict(h=247.)
 def kid(p):
@@ -179,7 +176,9 @@ def kid(p):
 def handof(x,y,ln): a=math.radians(ln); X,Y=57*1.647,-176*1.647; return x+X*math.cos(a)-Y*math.sin(a),y+X*math.sin(a)+Y*math.cos(a)
 def ksq(p): return pick(p,[(0,1.),(PUT-.125,.86),(PUT,.76),(PUT+.25,.84),(PUT+.375,1.)])
 def flag(S,p):
-    x,y,ln,hd=kid(p); S.points([(x,FLOOR_-2)],[(84,14)],(.20,.11,.06,.40)); CH.put(S,x,y,'hang',hd,ln,-3,0,0,sq=ksq(p),**KW)
+    x,y,ln,hd=kid(p); o=off(p); o<=0 and S.points([(x,FLOOR_-2)],[(84,14)],(.20,.11,.06,.40))
+    if p>=BYE: CH.put(S,x,y+o,'hang','up',pick(p,[(0,0.),(BYE+.125,-5.),(BYE+.25,5.),(BYE+.375,-5.),(BYE+.5,-3.)]),-4,1,1,sq=1.05 if o<0 else 1.,**KW); return          # it turns to him and lifts its hand
+    CH.put(S,x,y,'hang',hd,ln,-3,0,0,sq=ksq(p),**KW)
 def daisyat(p,T):
     """the poet's daisy: in the child's hand; then in the seam"""
     if p<PUT+.001: x,y,ln,_=kid(p); q=handof(x,y,ln); q=(q[0],y+(q[1]-y)*ksq(p)); return q[0],q[1]-30,-12+2*math.sin(p*2),.72
@@ -198,10 +197,10 @@ def front(S,T,t,p):
     i=int((p-ST0)/GAP+1e-6) if p>=ST0 else -1; u=p-T_(min(max(i,0),N-1)); nx,ny,na=S.needle or (0,0,0); taut=PULL-.13<u and (u<PULL+.5 or p>=LASTPULL) and i>=0
     if p<ST0: v=clamp((p-LIFT_)/.375); b=TR.stitch(T,0,N)[0]; mx,my=lerp(f2[0]+50,b[0],v),lerp(f2[1]+70,b[1],v)-90*hopy(v); mr=lerp(-10,24,v); sq=1.05
     else: side=1 if .3<u<GAP-.3 or p>=LASTPULL else -1; mx,my=nx,ny+6; mr=24*side*(1 if not taut else .6); sq=.90 if u<.125 or .375<=u<.5 else 1.04
-    if True: Q=[(mx,my-20),((mx+f2[0])/2,(my+f2[1])/2+(74 if e else 0 if taut else 60)),f2,((f1[0]+f2[0])/2,(f1[1]+f2[1])/2+4),f1]+rope(p); KP.thread(S,Q,width=13.,shadow=.42,fray=True); paws(S,p)
+    if True: Q=[(mx,my-20),((mx+f2[0])/2,(my+f2[1])/2+(74 if e else 0 if taut else 60)),f2,((f1[0]+f2[0])/2,(f1[1]+f2[1])/2+4),f1]+rope(p); Q=[(a,b+off(p)) for a,b in Q]; KP.thread(S,Q,width=13.,shadow=.42,fray=True); paws(S,p)
     if p>=CLOSE2: flag(S,p)
     flower(S,p,T); flower(S,p,T,True) if p>=PUT else None
-    S.N.M.draw(mx,my,310,t=t,pose=dangle(t,.8,1.6),face='concentrate' if not e else 'happy',flip=True,rot=mr,squash=sq,seed=11,shadow=.36,shadow_off=(6,10),shadow_blur=10,rim=.3)
+    S.N.M.draw(mx,my+off(p),310,t=t,pose=dangle(t,.8,1.6),face='concentrate' if not e else 'happy',flip=True,rot=mr,squash=sq,seed=11,shadow=.36,shadow_off=(6,10),shadow_blur=10,rim=.3)
 FLV=.60          # where the daisy sits in the seam: low, so that later the poet's flower is given above it and nobody mixes them up
 def bars(S,T,u,prick=True):
     """the last pull draws the zigzag tight: what is left are five short red bars across the closed line. u 0..1"""

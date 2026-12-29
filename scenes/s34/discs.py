@@ -26,13 +26,13 @@ def tex(S,t,z):
     P=S.H.world(t,z>0); L=S.H.section(P,z); return paint(L) if L else None
 def draw(S,t,z=0.):
     """on the page"""
-    if K.level(t)>2.37 or 8.<t<10.6: return
+    if K.level(t)>2.37 or 8.<t<9.75: return
     r=tex(S,t,z)
     if r is None: return
     im,(x0,y0)=r; T=S.tex(im,key=('L','disc')); S.junk.append(('L','disc')); X=BX[0]+x0/PPU; Y=BX[3]-y0/PPU; S.sprite(T,X*360,-Y*360,scale=360/PPU,anchor=(0,0))
 def torn(S,t):
     """while the fingers stand in the sheet: the vellum torn and turned up round each of them, dark where it touches"""
-    k=K.sm(6.75,7.7,t)*(1-K.sm(10.9,11.5,t))
+    k=K.sm(6.75,7.7,t)*(1-K.sm(10.0,10.55,t))
     if k<.01: return
     L=S.H.section(S.H.world(t,False),0.); w,h=round((BX[1]-BX[0])*PPU),round((BX[3]-BX[2])*PPU); m=np.zeros((h,w),np.uint8); q=[np.stack([(c[:,0]-BX[0])*PPU,(BX[3]-c[:,1])*PPU],1) for c in L]
     for c in q: cv2.fillPoly(m,[np.int32(c*16)],255,cv2.LINE_AA,4)

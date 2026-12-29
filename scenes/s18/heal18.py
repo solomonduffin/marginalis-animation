@@ -46,11 +46,11 @@ def houseup(p): return ok(p,HOUSE,[.13,.08,.08,.24,.42,.60,.82,1.16,.92,1.05,1.]
 def house0(S,t): k=S.hk; S_=S if k==1 else Squash(S,k,318.); HOUSE0(S_,t)
 HOUSE0=None
 # ================================================================ 4 the red hats fly off, all together, like birds: place, width, lean, direction
-HAT=[(372,-268,220,-14,1),(43,-236,190,3,-1),(-666,-428,120,0,-1),(-452,-292,130,4,-1),(-872,-2,112,-8,-1),(392,12,118,4,1),(700,2,118,-4,1),(-222,-98,92,0,-1)]
+HAT=[(372,-268,220,-14,1),(43,-236,190,3,-1),(-666,-428,120,0,-1),(-452,-292,130,4,-1),(-872,24,124,-8,-1),(392,40,150,4,1),(700,12,138,-4,1),(-222,-80,92,0,-1)]
 def hats(S,p,far):
     for i,(x,y,w,r,d) in enumerate(HAT):
-        if far!=(i in(2,3)): continue
-        if i==5 and p<CUT0: x,y=S.v2.b2head[0],S.v2.b2head[1]          # it sits on the head of the man with the beam
+        if i==0 or far!=(i in(2,3)): continue          # (the one on the roof is gone: over the flat house it hung before the legs of the man with the beam)
+        if i==5 and p<CUT0: x,y=S.v2.b2head[0],S.v2.b2head[1]+22.          # it sits on the head of the man with the beam
         k=round((p-HATS)*8)-2; y=318.+(y-318.)*S.hk if i==0 else y          # the one on the roof goes down and up with the roof
         if k>=11: continue
         if -2<=k<0: x,y,r,sq=x,y+7,r,(.84,.74)[k+2]          # all together they duck

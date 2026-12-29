@@ -14,3 +14,6 @@ for i in range(26): x=r.uniform(50,170); h=r.uniform(50,135); q=np.zeros_like(k)
 t[...,:3]=src*sh[...,None]; t[...,3]=k*np.clip((158-np.arange(160))/26.,0,1)[:,None]; sv(t,'tuft')
 yy,xx=np.mgrid[-1:1:256j,-1:1:256j]; g=np.clip(1-np.hypot(xx,yy),0,1); g=g*g*(3-2*g); sv(np.dstack([g*0+1]*3+[g]),'glow')
 Image.open('assets/plates/s01/vel_a.jpg').convert('RGB').resize((3840,2160),Image.LANCZOS).save(P+'vellum.png')
+# sleeve.png: the upper part of the arm he holds out, with a round end at the elbow (the cut end of armR_v3 stood out behind the forearm like a second elbow)
+A=np.asarray(Image.open('assets/cut/fool/motley/armR_v3.png').convert('RGBA')).astype('f4')/255; H_,W_=A.shape[:2]; yy,xx=np.mgrid[:H_,:W_].astype('f4'); s0,s1=np.array([82.,71]),np.array([189.,373]); d=s1-s0; u=np.clip(((xx-s0[0])*d[0]+(yy-s0[1])*d[1])/(d@d),0,1); di=(98-24*u)-np.hypot(xx-s0[0]-u*d[0],yy-s0[1]-u*d[1])          # how far inside a form that runs from the shoulder to the elbow
+own=cv2.distanceTransform((A[...,3]>.5).astype('u1'),cv2.DIST_L2,5); a=A.copy(); a[...,3]*=np.clip(di+.5,0,1); line=np.exp(-((di-7)/3.)**2)*.75*(own>6); a[...,:3]=a[...,:3]*(1-line[...,None])+np.array([.24,.13,.08])*line[...,None]; sv(a,'sleeve')

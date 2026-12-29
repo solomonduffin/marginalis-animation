@@ -1,5 +1,4 @@
-"""Cuts the hand (hand.py) into leaves. slices.py OUT a b : one npz a frame (24 a second), or slices.py OUT still T.
-Wrong hand, six, five: the change runs through the leaves as a wave from the wrist to the finger tips."""
+"""Cuts the hand (hand.py) into leaves. slices.py OUT a b : one npz a frame (24 a second), or slices.py OUT still T. 84 is the open hand, also while it arrives."""
 import sys,os,math,numpy as np; sys.path.insert(0,'scenes/s33'); from hand import *; from hclock import *; from skimage.measure import find_contours,approximate_polygon
 n=np.array([-math.sin(math.radians(33)),math.cos(math.radians(33)),.12]); n/=np.linalg.norm(n); e1=np.cross(n,[0,0,1.]); e1/=np.linalg.norm(e1); e2=np.cross(e1,n)     # e1 ~ across, e2 ~ up out of the palm
 D=[]; q=99.
@@ -7,9 +6,9 @@ while q>-190: D.append(q); q-=1.42 if q>-8 else 1.42+.030*(-8-q)**1.12
 D=np.array(D); K=len(D); U=(D[0]-D)/(D[0]-D[-1])
 def ease(u): u=min(1.,max(0.,u)); return u*u*(3-2*u)
 def stage(t,u):
-    """u 0 finger tip, 1 far end of the arm: the wave starts at the wrist (u .45) and ends at the tips"""
-    d=max(0.,(.50-u))/.50; return ease((t-T1-.30*d)/.42)+ease((t-T2-.30*d)/.42)
-def closed(t): return round((.06*(1-ease((t-T2-.15)/.75)) if t<F0 else ease((t-F0)/(F1-F0)))*200)/200.          # it opens as it gets it right; from F0 on the fist
+    "it is right from the first (0 wrong with seven fingers, 1 six, 2 right: hand.py)"
+    return 2.
+def closed(t): return round((0. if t<F0 else ease((t-F0)/(F1-F0)))*200)/200.          # open; from F0 on the fist
 AX=np.array([1.5,0,8.])          # the line it rolls about: through the hollow
 def cut(t):
     res=.55; a=np.arange(-52,70,res); b=np.arange(-34,62,res); A,B=np.meshgrid(a,b); out=[]; cache={}
@@ -46,6 +45,6 @@ if __name__=='__main__':
     else:
         for f in range(int(sys.argv[2]),int(sys.argv[3])):
             p=f'{sys.argv[1]}/{f:05d}.npz'
-            h=f/24.; q=T1 if T1<0 else h
-            if not os.path.exists(p) and not any(a<h<b for a,b in((.0,T1-.05),(3.55,F0),(max(F1,R1)+.02,99))): save(p,h)
+            h=f/24.
+            if not os.path.exists(p) and any(a<h<b for a,b in((3.45,3.55),(F0,max(F1,R1)+.02))): save(p,h)
     print('leaves',K)

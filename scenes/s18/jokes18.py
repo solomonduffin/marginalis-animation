@@ -8,11 +8,12 @@ from kit.page import thread
 import numpy as np
 from timing import *
 import layout as LY
+HATS_=CUE[3]
 TAU=2*math.pi; Q_='assets/cut/gags/queue/q%02d.png'
 def deepfx(k): return dict(tint=tuple(lerp(1.,v,k) for v in(.62,.44,1.05)),bright=1.-.25*k)
 # ================================================================ the queue
 WHOQ=((5,1.),(1,1.),(16,1.),(7,1.),(3,1.),(9,1.),(2,1.)); HQ=158.; FLOOR=530.; X0=500.; GAPQ=80.
-COME=HELL+.125; SET=BOW1; OFFQ=QGO; SPEED=620.; HALT=QHALT; LOOKQ=QLOOK; INQ=QIN          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
+COME=HELL+.125; SET=BOW1; OFFQ=QGO; SPEED=900.; HALT=QHALT; LOOKQ=QLOOK; INQ=QIN          # they come in beside it; stand; set off when it goes in; the official stops at the edge and rolls up his rope; looks round once; goes in, the last
 WAY=np.array([(X0+7*GAPQ+900,FLOOR),(X0,FLOOR),(428,452),(352,360),(330,338),(286,304),(226,268),(150,222),(84,170)],float); WS=np.r_[0,np.cumsum(np.hypot(*np.diff(WAY,axis=0).T))]; LIP=WS[4]; S0=WS[1]
 def onway(s): return float(np.interp(s,WS,WAY[:,0])),float(np.interp(s,WS,WAY[:,1]))
 def queue(S,t,p,ins):
@@ -41,16 +42,16 @@ def queue(S,t,p,ins):
 def coil(S,x,y,h):
     a=np.linspace(0,TAU*4,70); r=h*(.05+.006*a/TAU); thread(S,[(float(x+q*.62*math.cos(v)-h*.10),float(y-h*.46+q*math.sin(v))) for v,q in zip(a,r)],width=3.,shadow=.2,fray=False,tint=(.75,.60,.45))
 # ================================================================ the one that was cut wrong
-OUTW=SMILE+.5          # when the child has smiled: horns, then a flat face behind its back; it steps out and stays with the child
+OUTW=WRONG          # when the child has smiled: horns, then a flat face behind its back; it steps out and stays with the child
 def dev(S,x,y,h,t,face='wrong',act='stand',flip=False,rot=0.,sh=.38,fold=8.,**k): PD.devil(S,x,y,h,t,act=act,face=face,fold=fold,flip=flip,rot=rot,shadow=sh,shadow_off=(4,7),**k)
 def wrong(S,t,p,h=0.):
     """in the opening. Called just before the child is painted"""
     if OUTW<=p<THREAD:
-        x,r=pick(p,[(OUTW,(-304.,4.)),(OUTW+.125,(-282.,9.)),(OUTW+.25,(-272.,11.)),(OUTW+.75,(-248.,3.)),(OUTW+.875,(-222.,-3.)),(OUTW+1.,(-224.,0.))]); dev(S,x,514.,206.,p,act='stepL' if OUTW+.75<=p<OUTW+.875 else 'stand',rot=r)
-    elif THREAD<=p<SEW: dev(S,-216.,514.,206.,p)
-def wrongsew(S,p,heave):
+        x,r=pick(p,[(OUTW,(-304.,4.)),(OUTW+.125,(-282.,9.)),(OUTW+.25,(-272.,11.)),(OUTW+.375,(-248.,3.)),(OUTW+.5,(-222.,-3.)),(OUTW+.625,(-224.,0.))]); dev(S,x,514.,206.,p,act='stepL' if OUTW+.375<=p<OUTW+.5 else 'stand',rot=r)
+    elif THREAD<=p<NEARV or SEES<=p<SEW: dev(S,-216.,514.,206.,p)
+def wrongsew(S,p,heave,o=0.):
     """beside the child while they sew; when all lean back he does too, half a step late"""
-    h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.,172.,p,rot=-6*h)
+    h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; o<=0 and S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.+o,172.,p,rot=-6*h)
 def wrongfoot(S,p): x=-640.; y=float(LY.by(x))+6; S.points([(x,y)],[(66,11)],(.12,.07,.04,.40)); dev(S,x,y,126.,p,rot=1.2*math.sin(p*1.3))
 TURNED=CUT0+.875-DUR          # somebody has turned its smile round
 def wronghome(S,u):
@@ -61,7 +62,7 @@ CX=2560.
 def brookat(v): v=np.asarray(v,float); return -520-30*v+52*np.sin(v*6.6+.3)*(.35+.9*v)+26*v,206+352*v
 def far(S,p,vt):
     if p<CUE[0]: return
-    G.sun(S,CX+206.,-352.,84.,vt,'crooked')
+    offended(S,CX+212.,-392.,150.,vt)
 def stage(S,p,vt):
     """after the brook, the people and the sheep"""
     if p>=CUE[2]-.375:          # goose, three goslings, a very small devil who keeps his place
@@ -79,12 +80,12 @@ def stage(S,p,vt):
         if d<.375: G.door(S,CX+lerp(1030.,886.,clamp(step(d)/.375)),304.,128.,vt,'carry',flip=True)
         elif d<.75: G.door(S,CX+886.,304.,128.,vt,'down',u=clamp((d-.375)/.25),flip=True)
         else: G.doorpiece(S,CX+886.,304.,144.,vt,rot=-9 if d>=.875 else -4)
-WATER=(.40,.60,.76); DOOR_=41.75
+WATER=(.40,.60,.76); DOOR_=HATS_+.125
 def sitter(S,t):
     """drawn with the camera of the painter (scenes/s02/scene.py, painter())"""
     y=334; H=386; q=H/430.; s=H/2135; S.sprite('assets/cut/s18/panel_sitter.png',1262+(1188-180-966)*s,y-2060*s+(140-176)*s,scale=2*s,anchor=(0,0),edge=0)
 # ================================================================ in the border: name -> place that the vine must have reached
-PLACES=dict(cloth=(-1347,0),nest=(1206,-242),scarf=(1290,820),rider=(724,-752))
+PLACES=dict(cloth=(-1347,0),nest=(1206,-242),scarf=(1290,820),rider=(724,-752),head=(-1310,-588),lantern=(1341,-560))
 def front(S,u):
     """called by child18.home(): before the child, in front of the Marotte's stick"""
     wronghome(S,u); p=u+60.; drops(S,p); G.umbrella(S,-338,1004,112,p,'hold')
@@ -93,7 +94,20 @@ def page(S,p,skip=()):
     if on('cloth'): a,b=(-1470,-84),(-1226,-96); thread(S,[a,(-1347,-74+1.5*math.sin(p*TAU/4)),b],width=5.,shadow=.3); G.cloth(S,-1347,-78+1.5*math.sin(p*TAU/4),168,p,'line')
     if on('nest'): thread(S,[(1209,-352),(1207,-335),(1206,-312)],width=4.5,shadow=.25); G.nest(S,1206,-318,152,p,'house')
     if on('scarf'): G.longneck(S,1322,912,196,p,'warm',scarf=1.,flip=True); G.knitter(S,1226,872,92,p,'lap')
-    if on('rider'): G.rider(S,724,-716,92,p,'vine')
+    if on('rider'): G.sow(S,722,-650,190,p,'stand',flip=True,bright=1.12)          # she stands in her curl, he sits on her the wrong way round
+    if on('head'): bighead(S,-1310,-600,p)
+    if on('lantern'): lantern(S,1349,-486,p)
+TAU4=TAU/4
+def offended(S,x,y,h,t):
+    """the sun on its nail, crooked: it was used as a cork. It keeps its eyes shut; once in 4 seconds it opens them for a moment"""
+    p=step(t); r=11+1.8*math.sin(p*TAU4); q=math.radians(r); nx,ny=x,y-h*.66; x,y=nx-math.sin(q)*h*.60,ny+math.cos(q)*h*.60; F=dict(shadow=.35,shadow_off=(4,6),shadow_blur=8); B='assets/cut/s05/'
+    S.sprite(B+'sun2_rays.png',x,y,w=h*1.60,rot=r,**F); S.sprite(B+('sun2_awake.png' if 1.<=p%4<2. else 'sun2_asleep.png'),x,y,h=h*.98,rot=r,**F); S.sprite('assets/cut/gags/sun/nail.png',nx,ny,h=h*.18,anchor=(.4,.4),**F)
+def bighead(S,x,y,p):
+    """the giant head of the farmyard looks out of a curl of the vine and chews, quite calm"""
+    u=p%4; n='chewL' if u<.5 or 1.<=u<1.5 else 'chewR' if u<2. else 'shut'; S.sprite(f'assets/cut/s28/lit/head_{n}.png',x,y,w=232.,anchor=(.5,.8),rot=1.2*math.sin(p*TAU4),shadow=.42,shadow_off=(5,8),shadow_blur=9,bright=1.25,contrast=.8)
+def lantern(S,x,y,p):
+    """the paper lantern hangs in its curl and swings a little; its light breathes"""
+    g=.95+.07*math.sin(p*TAU4*2); r=3.5*math.sin(p*TAU4); h=236.; X,Y=x,y-h; S.points([(x,y-h*.52)],[(h*1.0,h*1.0)],(1.,.55,.16,.20*g)); thread(S,[(x+2,Y-26),(x,Y+4)],width=4.,shadow=.2,fray=False); S.sprite('assets/cut/s28/lit/lantern_1.png',X,Y,h=h,anchor=(.5,.015),rot=r,tint=(1.2*g,1.12*g,g),shadow=.4,shadow_off=(5,8),shadow_blur=8)
 def drops(S,p):
     """blue paint drips from his brush"""
     for i in range(2):

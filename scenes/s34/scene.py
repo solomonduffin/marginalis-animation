@@ -14,11 +14,12 @@ def setup(S):
     S.edge=0.                              # bake_cast.py has taken the pale rims away and drawn one ink line round everything
     for n in('green','redlady','yellow','redhood','pilgrim','bluelady'): setattr(S,'v_'+n,Puppet(S,G+'vil_'+n))
     S.yhand=(372,236); S.cock=Puppet(S,G+'cock'); S.H=HM.Hand(); S.page=S.tex('assets/plates/s33/page.png')
-    S.dog={n:S.tex(G+f'{n}.png') for n in('alert','crouch','skid','leap',*('g%d'%i for i in range(6)))}
+    S.dog={n:S.tex(G+f'{n}.png') for n in('alert','crouch','lieA','lieB','skid','leap',*('g%d'%i for i in range(6)))}
 SH=dict(shadow=0.)                         # they are painted on the page, not lying on it: the only shadow in this land is that of the hand
 # ---------------------------------------------------------------- how a thing is written on the page: brown ink, then colour
+PEN=[0.]                                   # the clock of the pen: the first line stands on the page at .083 s (picture 2)
 def born(p,x,extra=0.):
-    k=(p-(.10+.21*(x+2.67)/2.67+extra*.5))*8
+    k=(PEN[0]-(.10+.21*(x+2.67)/2.67+extra*.5))*8
     ink=dict(blend='mul',sat=0.,contrast=1.25,bright=1.12,tint=(.98,.84,.68)); return None if k<0 else dict(ink,opacity=.55) if k<1 else ink if k<2 else dict(sat=.45,opacity=.85) if k<3 else {}
 def foot(S,x,y,w,b,o=.75,sy=1.):
     """the small dark patch under whatever stands on the grass"""
@@ -62,13 +63,13 @@ def pig(S,t):
     if b is None: return
     x,y,run,_,_=at(PIG,p); n=int(round(p*8)); foot(S,XF(x),YF(y),.30*U,b); S.sprite(G+'pig.png',XF(x),YF(y)-(9 if run and n%2 else 0),h=.27*U,rot=(6 if n%2 else -5) if run else 0,anchor=(.5,1),flip=False,**{**SH,**b})
 def dog(S,t):
-    """hunts the pig, stops dead when the ground opens, barks at it, and later lies flat and watches"""
+    """hunts the pig, stops dead when the ground opens, barks at it, crouches and watches; when the hand is gone it lies down quietly, head on its paws, before the man moves"""
     p=step(t); b=born(p,-1.6,.1)
     if b is None: return
     x,y,run,fl,_=at(DOG,p); n=int(round(p*8))
     if run: q='g%d'%(n%6)
     elif p<.8: q='crouch'
-    else: fl=False; q='skid' if p<2.25 else ('crouch','alert','leap','alert')[n%4] if p<3.9 and p%1.<.55 else ('alert' if p<4.6 else 'crouch')
+    else: fl=False; q='skid' if p<2.25 else ('crouch','alert','leap','alert')[n%4] if p<3.9 and p%1.<.55 else ('alert' if p<4.6 else 'crouch' if p<10.875 else 'lieA' if p<11.125 else 'lieB')
     foot(S,XF(x),YF(y)-2,.52*U,b); S.sprite(S.dog[q],XF(x),YF(y)+11,h=.50*U,anchor=(.5,.99),flip=fl,**{**SH,**b})
 FL=-.047                                   # height of his floor on the page
 SIT=dict(legL=(-62,),legR=(-66,),shinL=(66,),shinR=(74,))
@@ -82,10 +83,10 @@ def yellow(S,t):
     elif p<6.0: how='up'; pose=dict(armL=-40,foreL=-50,head=-6,torso=-8); face='shock'
     elif p<6.125: how='stand'; x=-2.12; rz=(-7,-34); pose=dict(armL=-52,foreL=-62,armR=-70,head=-14,torso=-10,legL=-26,legR=18,shinR=34); face='shock'
     elif p<6.25: how='stand'; x=-2.18; rz=(-4,-8); pose=dict(armL=-50,foreL=-66,armR=-60,head=-10,torso=-8,legL=-14); face='shock'
-    elif p<12.5: how='stand'; x=-2.19; k=int(p*8)%2; q=K.pinch(t); pose=dict(armL=-20+3*k,foreL=-74-3*k,armR=-34-3*k,head=-4+2*k-6*q,torso=-6+k); rz=(-2,-14*(q>.3)*k); face='shock' if p<7.6 or 8.75<p<10.25 else 'scared'
-    elif p<12.625: how='stand'; x=-2.10; pose=dict(armL=-45,foreL=-45,armR=-20,head=8,torso=6); face='scared'; jug='stool'; swap=dict(foreL='open')
+    elif p<11.5: how='stand'; x=-2.19; k=int(p*8)%2; q=K.pinch(t); pose=dict(armL=-20+3*k,foreL=-74-3*k,armR=-34-3*k,head=-4+2*k-6*q,torso=-6+k); rz=(-2,-14*(q>.3)*k); face='shock' if p<7.6 or 8.75<p<9.6 else 'scared'
+    elif p<11.625: how='stand'; x=-2.10; pose=dict(armL=-45,foreL=-45,armR=-20,head=8,torso=6); face='scared'; jug='stool'; swap=dict(foreL='open')
     else:                                                                   # he kneels down and feels the boards where it stood
-        x=-1.80; how='kneel'; jug='stool'; n=int(round((p-12.625)*8)); face='scared' if n<9 else 'shock'; swap=dict(foreL='open'); d=n in(2,3,6,7,8,9,10,11); PT=PAT if n<9 else PAT[:4]+(-26,); pose=BOW(*PT) if d else BOW(PT[0]-3,PT[1]-5,PT[2]-16,PT[3]-12,PT[4])
+        x=-1.80; how='kneel'; jug='stool'; n=int(round((p-11.625)*8)); face='scared' if n<7 else 'shock'; swap=dict(foreL='open'); d=n in(2,3,5,6,7,8); PT=PAT if n<7 else PAT[:4]+(-26,); pose=BOW(*PT) if d else BOW(PT[0]-3,PT[1]-5,PT[2]-16,PT[3]-12,PT[4])
     r=pose.pop('root',None)
     if how=='sit': q=dict(legL=-60,legR=-66,shinL=64,shinR=70,root=(0,0,.112*H))
     elif how=='up': q=dict(legL=-34,legR=-38,shinL=44,shinR=50,root=(3,0,.07*H))
@@ -105,10 +106,10 @@ def BOW(hip,to,arm,fore,head):
 def cock(S,t):
     p=step(t); b=born(p,-1.5,.2)
     if b is None: return
-    f=5.9<p<7.0 or 2.7<p<3.3 or 1.1<p<1.5 or 8.9<p<10.2; k=int(p*8)%2; S.cock.draw(XF(-1.95),YF(1.105),.30*U,t=t,pose=dict(wing=(-50 if k else 15),root=(0,0,-14 if k else 0)) if f else dict(head=4*math.sin(p*3)),face='shock' if f or p>5.4 else 'calm',seed=8,**{**SH,**b})
+    f=5.9<p<7.0 or 2.7<p<3.3 or 1.1<p<1.5 or 8.9<p<9.7; k=int(p*8)%2; S.cock.draw(XF(-1.95),YF(1.105),.30*U,t=t,pose=dict(wing=(-50 if k else 15),root=(0,0,-14 if k else 0)) if f else dict(head=4*math.sin(p*3)),face='shock' if f or p>5.4 else 'calm',seed=8,**{**SH,**b})
 def village(S,t):
     """everything on the page, in units of the page x 360: a meadow with a high horizon; house at the left, town on its hill at the right, the middle empty for what comes; the people end as one group in front at the right"""
-    p=step(t); S.sprite(S.page,0,0,w=1920)
+    p=step(t); PEN[0]=step(t+1/24+1e-4)+.09; S.sprite(S.page,0,0,w=1920)
     T=lambda *a,**k: thing(S,p,*a,**k)
     if t>1.2: S.sprite(G+'land.png',0,0,w=1920,**SH)
     else:
@@ -124,7 +125,7 @@ def village(S,t):
     T('sheep3.png',2.36,.02,.21,e=.06,fw=.16); T('sheep1.png',2.08,.10,.15,dy=g,fw=.21)
     T('tree_round.png',-2.36,-.98,.44,flip=True,fw=.4); T('plough.png',-1.98,-1.18,.36,fw=.75)
     # the man in green: sun before him, sun behind him; he runs right round the first, the third stops him, he bolts to the others
-    man(S,t,'green',[(0,1.30,-.42,True),(.75,1.30,-.42,True),(1.75,.40,-.33,True),(2.625,.40,-.33,True),(2.75,.40,-.33,False),(2.875,.40,-.33,False),(3.125,.02,-.52),(3.375,-.32,-.12),(3.625,.05,.27),(3.875,.36,-.05),(4.5,.74,-1.17,False),(14,.74,-1.17,True)],[(2.0,'shock'),(4.5,'scared')],acts=[(1.75,'idle'),(2.0,'look'),(4.5,'tremble'),(8.6,'look'),(12.25,'idle')],seed=7,hop=(2.125,2.625))
+    man(S,t,'green',[(0,1.30,-.42,True),(.75,1.30,-.42,True),(1.75,.40,-.33,True),(2.625,.40,-.33,True),(2.75,.40,-.33,False),(2.875,.40,-.33,False),(3.125,.02,-.52),(3.375,-.32,-.12),(3.625,.05,.27),(3.875,.36,-.05),(4.5,.74,-1.17,False),(14,.74,-1.17,True)],[(2.0,'shock'),(4.5,'scared')],acts=[(1.75,'idle'),(2.0,'look'),(4.5,'tremble'),(8.6,'look'),(11.25,'idle')],seed=7,hop=(2.125,2.625))
     man(S,t,'pilgrim',[(0,1.50,-.72,False),(14,1.50,-.72,True)] if p<2.2 else [(0,1.50,-.72,True),(14,1.50,-.72,True)],[(2.25,'shock'),(3.625,'scared')],acts=[(0,'idle'),(2.25,'look'),(3.625,'tremble')],seed=5,hop=(3.625,))
     dog(S,t)
     man(S,t,'bluelady',[(0,2.12,-.98,True),(14,2.12,-.98,True)],[(2.25,'shock'),(3.75,'scared')],acts=[(0,'idle'),(2.25,'point'),(3.75,'tremble'),(8.6,'point')],seed=11,k=1.02)
@@ -145,7 +146,7 @@ def window(t):
     return float((x0+x1)/2),float((y0+y1)/2),5.3334/w
 def sheet(S,t,g,cx,cy,z):
     C=S.H.rings(t); hw,hh=2.6667/z,1.5/z; x=np.linspace(max(-2.6667,cx-hw),min(2.6667,cx+hw),300); y=np.linspace(min(1.5,cy+hh),max(-1.5,cy-hh),180); X,Y=np.meshgrid(x,y); P,_=K.project(np.stack(K.place(X,Y,t,C),-1),t); uv=np.stack([(X-cx)/(2*hw)+.5,(Y-cy)/(2*hh)+.5],-1)
-    if cy-hh<=-1.49 and t>6.9 and t<11.5:       # the cut edge of the vellum
+    if cy-hh<=-1.49 and t>6.9 and t<10.6:       # the cut edge of the vellum
         x=np.linspace(-2.6667,2.6667,300); E=np.stack(K.place(x,0*x-1.494,t,C),-1); Q,_=K.project(np.stack([E,E-[0,0,.022]]),t); S.mesh('assets/plates/s33/page.png',Q,uv=np.stack(np.meshgrid(np.linspace(0,1,300),[.93,.95]),-1),shade=np.array([[.98]*300,[.62]*300]))
     S.mesh(g['tex'],P,uv=uv)
 def sky(S,t): DI.sky(S,t)
@@ -161,7 +162,7 @@ def draw(S,t):
     else:
         cx,cy,z=window(t); S.camera(cx*U,-cy*U,0,z)
         with S.group(keep=True) as g: village(S,t)
-        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(K.T0,7.6,t)*(1-K.sm(10.9,K.T1-.03,t))
+        S.camera(); sky(S,t); sheet(S,t,g,cx,cy,z); w=K.sm(K.T0,7.6,t)*(1-K.sm(10.0,K.T1-.03,t))
         f=layer(S,'shade',t)
         if f: show(S,f,blend='mul',opacity=w)
         f=layer(S,'hand',t)

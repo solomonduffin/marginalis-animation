@@ -66,3 +66,8 @@ Nose: s06 and s07 have it too and go through a round of judges.
 
 ## 27 December, 12:40: pause
 Solomon's usage ran out; all agents stopped, nothing lost. State and next steps: docs/RESUME.md.
+
+## 29 December, 10:45: the build goes on
+- Solomon asked to go on. Seven finishing orders and the gauntlet of s38 started at 10:38, s34 and s16 at 10:41.
+- Compass between s09 and s26: it lies on the floor, the burst throws it up after him, turning over, and he catches it (s26, 0.625 to 1.125). Final of s26 rendered, length the same.
+- 11:45: s21 (goose lands in the boat), s31, s34, s16, s15 and s18 through the finishing round, looked at on sheets, accepted. s27 and s30: chase and king are much better, but in both new abductions the devil held a person from behind in a way that can be read as sexual. Not acceptable in this film: ordered again, the devil hovers above, the person hangs upright below. Rule for every later scene.

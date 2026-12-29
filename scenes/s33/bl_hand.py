@@ -28,15 +28,15 @@ def build(f,t):
     Z=np.load(f); pts,idx,o,e1,e2,n,U,D=[Z[k].astype(float) for k in('pts','idx','o','e1','e2','n','U','D')]; idx=idx.astype(int); V=[];F=[];M=[]; nv=0; p0=0
     for k,m in idx:
         p=pts[p0:p0+m]; p0+=m; u=U[k]; d=max(0.,.50-u)/.50; far=max(0.,(-D[k]-30)/160.); g=max(0.,(-D[k]-62)/128.); p=p*(1+1.5*g**1.5)
-        arr=t<T1; ta=.10+(.62-u)*.75 if u>.34 else .34+(.34-u)*1.55; e=1. if u>.62 else eo((t-ta)/.26); gone=min(1.,max(0.,(t-OFF-GONE[0]*(1-u))/GONE[1]))**2.2 if t>OFF else 0.
+        arr=t<=ARR; ta=.10+(.62-u)*.75 if u>.34 else .31+(.34-u)*1.25; e=1. if u>.62 else eo((t-ta)/.24); gone=min(1.,max(0.,(t-OFF-GONE[0]*(1-u))/GONE[1]))**2.2 if t>OFF else 0.
         if arr and (t<ta if u<=.62 else t<.08): continue
         if gone>=1: continue
-        q0=p.mean(0) if u<.5 else np.zeros(2); p=q0+(p-q0)*(.45+.55*e)          # a leaf comes edge-on, turns and grows to its size: the arm first, then the hand, from the wrist to the finger tips
-        pu=sum(math.exp(-((t-T-.30*d-.20)/.13)**2) for T in(T1,T2)) if u<.72 else 0.
+        q0=p.mean(0) if u<.5 else np.zeros(2); p=q0+(p-q0)*(.82+.18*e)          # a leaf comes edge-on, turns and grows to its size: the arm first, then the hand, from the wrist to the finger tips
+        pu=0.
         th=.50+.45*far; grow=1.; c0=o[k]
         for i,h in enumerate((-th/2,th/2)):
             # a bevel would be lost at this size: the gilt edge is the rim itself
-            X=p[:,:1]*e1+p[:,1:]*e2+h*n; ax=np.array([0,0,1.]); a=(1-e)*1.45+gone*.55+pu*.75; mid=(q0[0]*e1+q0[1]*e2) if arr else np.zeros(3); a_=a; X=(X-mid)@rz(a).T+mid; X=X+c0; Y=place_(X,t,u,gone,k,pu)
+            X=p[:,:1]*e1+p[:,1:]*e2+h*n; ax=np.array([0,0,1.]); a=(1-e)*.55+gone*.55+pu*.75; mid=(q0[0]*e1+q0[1]*e2) if arr else np.zeros(3); a_=a; X=(X-mid)@rz(a).T+mid; X=X+c0; Y=place_(X,t,u,gone,k,pu)
             V.append(Y)
         a=np.arange(m)+nv; b=a+m; F.append(a[::-1].tolist()); F.append(b.tolist()); M+=[0,0]
         for i in range(m): j=(i+1)%m; F.append((int(a[i]),int(a[j]),int(b[j]),int(b[i]))); M.append(1)
@@ -59,8 +59,8 @@ sun((-.75,-.75,.75),6.2,(1,.90,.74)); sun((.7,-.6,.2),.8,(.7,.8,1.))
 l_=bpy.data.lights.new('palm','AREA'); l_.energy=110; l_.size=1.1; l_.color=(1,.80,.52); lo_=bpy.data.objects.new('palm',l_); s.collection.objects.link(lo_); lo_.location=(-2.1,1.7,3.6); lo_.rotation_euler=(mathutils.Vector((-1.75,0,.2))-lo_.location).to_track_quat('-Z','Y').to_euler()
 SL='out/frames3d/s33/slices'
 def src(f):
-    h=f/24.; g=f if h>=T1-.05 else 1
-    while not os.path.exists(f'{SL}/{g:05d}.npz'): g=g-1 if h>T1 else g+1      # where the form does not change there is no new cut
+    g=f if f/24.>=F0 else 84
+    while not os.path.exists(f'{SL}/{g:05d}.npz'): g-=1      # where the form does not change there is no new cut
     return f'{SL}/{g:05d}.npz'
 if A[0]=='list':
     os.makedirs(A[1],exist_ok=True)

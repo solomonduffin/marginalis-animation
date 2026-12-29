@@ -3,7 +3,7 @@ import sys,os; sys.path[:0]=['scenes/s35']
 from kit import *; from kit.acting import beats
 import numpy as np,math,cv2,moderngl,skia; from PIL import Image
 import loom as K; from loom import ease,sm
-DUR=12.0; P='assets/plates/s35/'; FO=K.FOC
+DUR=10.5; P='assets/plates/s35/'; FO=K.FOC
 # ---------------------------------------------------------------- sky and ground
 WORLD='''
 uniform vec3 E,Rr,Uu,Ff,CC; uniform float rh,nf,shd,lt,ln,dg; uniform sampler2D land,lbare,far,fbare,day,night;
@@ -94,7 +94,7 @@ def threads(S,t,low,cm):
         hd=smv((t-K.T_FAR-.05-J[:,2]*.5)/.7); tl=np.clip((t-K.T_OFF[0]-J[:,3]*.30)/.55,0,1)**1.6; strands(S,t,cm,np.stack([K.FARX,np.full(K.NT,K.FAR-1.),K.FARZ],-1),o,tl,hd,8,lambda v:color(S,np.full_like(v,99.)),.10,.80,lo,1.)
     else:
         w=K.edge(t); hd=np.clip((t-K.T_IN[0]-J[:,3]*.12)/(K.T_IN[1]-K.T_IN[0]-.12),0,1)**1.3; tl=np.clip((t-K.T_OFF[0]-.45-J[:,3]*.12)/.38,0,1)**1.5
-        lr=O-K.C; aa=np.arctan2(lr@u,lr@r)[K.KK]+K.FAN*(.62+.36*sm((t-6.9)/.9)); re=K.R*w; En=K.C+re*(np.cos(aa)[:,None]*r+np.sin(aa)[:,None]*u)+n*.06; strands(S,t,cm,o,En,tl,hd,5,lambda v:np.clip(color(S,np.maximum(t-.9-v*.25,K.T_UP[0]+.02))*1.08,0,1.2),.10,.96,1-.12*lt,hi)
+        lr=O-K.C; aa=np.arctan2(lr@u,lr@r)[K.KK]+K.FAN*(.62+.36*sm((t-6.2)/.9)); re=K.R*w; En=K.C+re*(np.cos(aa)[:,None]*r+np.sin(aa)[:,None]*u)+n*.06; strands(S,t,cm,o,En,tl,hd,5,lambda v:np.clip(color(S,np.maximum(t-.9-v*.25,K.T_UP[0]+.02))*1.08,0,1.2),.10,.96,1-.12*lt,hi)
 def t_at(x,y): d=math.hypot((x-K.G0[0])/.82,(y-K.G0[1])/.78)-2; return next((i/96. for i in range(170,900) if K.rho(i/96.)>d),9.)
 def bare_at(x,y,t): return min(1.,max(0.,(t-T0[(x,y)])/.75))          # how far it is unravelled, from the top down
 def prepare(S):
@@ -211,7 +211,7 @@ def lamp(x,y,z,lt):
 def draw(S,t):
     cm=K.cam(t); e,r,u,f=cm; V=lambda v:tuple(float(x) for x in v); U=dict(E=V(e),Rr=V(r),Uu=V(u),Ff=V(f),CC=V(K.C)); rr,ru,rn=K.basis(t)
     lt=light(t); go=ease((t-K.T_GO[0]-.2)/1.5)
-    nf=-350+2450*sm((t-K.T_SUN[0]+.30)/(K.T_SUN[1]-K.T_SUN[0]+.75))+4000*(t>8.5)
+    nf=-350+2450*sm((t-K.T_SUN[0]+.30)/(K.T_SUN[1]-K.T_SUN[0]+.75))+4000*(t>7.)
     S.shader(WORLD,{**U,'rh':K.rho(t),'nf':nf,'lt':lt,'ln':lt*(1-go),'shd':.16*sm((t-1.)/1.2),'dg':daylight(t),'land':P+'land.jpg','lbare':P+'land_bare.jpg','far':P+'far.png','fbare':P+'far_bare.png','day':P+'day.jpg','night':P+'night.jpg'})
     if t<K.T_GO[1]-.6: ground_shadows(S,t,cm,lt); things(S,t,cm); small(S,t,cm)
     threads(S,t,True,cm); man(S,t,cm)          # he stands in front of the threads

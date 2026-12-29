@@ -24,6 +24,12 @@ def new(o):
     for (o0,r),q in zip(SEG,SEG[1:]+[(99.,1.)]):
         if o<q[0]: return a+(o-o0)/r
         a+=(q[0]-o0)/r
+STILL,SHAD=(6.25,6.75),(12.625,13.125)
+def early(t):
+    """scene second -> the clock of `first` and `second` (all their times below are in it): the waiting eye passes half a second sooner, that half second goes to the shadow, alone and still"""
+    if t<STILL[0]: return t
+    if t<STILL[1]: return STILL[0]+2*(t-STILL[0])
+    return t+.5 if t<SHAD[0] else SHAD[1] if t<SHAD[1] else t
 NOW=[0.]      # clock of version 2 for this frame
 INK=14.75     # (old clock) his picture stands in the pupil as ink
 CHIP=[0.]
@@ -33,6 +39,9 @@ ROOM='''uniform float k,n; uniform vec2 c; vec4 image(vec2 p){ float r=length((p
 from kit.hands import fists
 def setup(S):
     d='assets/cut/fool/'; S.fool=fists(S,Puppet(S,d+'motley')); S.inkf=fists(S,Puppet(S,d+'outline'),'outline'); S.shd=None
+    for n in('eyes','brows','mouth'):      # his drawn face, firmer in line (firm_face.py)
+        q=S.inkf.parts[n]; f=lambda i:'../../s16/firm/'+i
+        q['img']=f(q['img']); q['faces']={k:f(v) for k,v in q['faces'].items()}; [S.tex(os.path.join(S.inkf.dir,v)) for v in set(q['faces'].values())]
     S.big={}; S.marE=Puppet(S,'assets/cut/s16/marotte')      # her own copy without the pale border: cut_marotte.py
     S.cp={n:S.tex(f'assets/cut/fool/compass/{n}.png') for n in('legA','legB','joint')}
     S.hc=S.fool.parts['h_compass']; S.hct=S.tex(d+'motley/'+S.hc['img']); S.hcp=S.hct
@@ -174,11 +183,19 @@ def big(S,d,i):
     if k not in S.big:
         p=f'{D3}{d}/{i:05d}.png'
         if not os.path.exists(p): S.big[k]=None; return None
-        a=np.asarray(Image_open(p).convert('RGBA')).copy(); y,x=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32)*1920./a.shape[1]; q=np.clip((np.hypot(x-1815,y-745)-130)/190,0,1)*(lambda v:v*v*(3-2*v))(np.clip((1770-x)/360,0,1)); a[...,3]=(a[...,3]*q*q*(3-2*q)).astype(np.uint8); S.big[k]=S.tex(np.ascontiguousarray(a),key=f'big{d}{i}')      # elbow and shoulder stay in the dark: what we see is a forearm and a hand
+        a=np.asarray(Image_open(p).convert('RGBA')).copy(); y,x=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32)*1920./a.shape[1]; q=(lambda v:v*v*(3-2*v))(np.clip((1580-x)/100,0,1)); a[...,3]=(a[...,3]*q).astype(np.uint8); S.big[k]=S.tex(np.ascontiguousarray(a),key=f'big{d}{i}')      # the old elbow is cut off: from the wrist on the arm is `sleeve`
     return S.big[k]
 def DIP(t):
     """the weight of the Compass: the palm gives way when he lets go"""
     a=t-act.LAY-.30; return 0. if a<0 else 11.*math.exp(-3.2*a)*math.sin(min(a*7.5,60.))*(1 if a<3 else 0)
+ARMDK=(900.,40.,330.,.55)      # the arm goes into the shade towards its root
+def sleeve(S,t,dy):
+    """the arm from the wrist on: grooved like the wings, thinner and thinner, and behind the ball of the eye (render_sleeve.py). Its root stays there while the hand comes in"""
+    n=min(18,int(round((t-act.HIN)*24))); k=('slv',n)
+    if k not in S.big: S.big[k]=S.tex(np.ascontiguousarray(np.asarray(Image_open(f'{D3}slv/{n:05d}.png').convert('RGBA').resize((1920,1080),3))),key=f'slv{n}')
+    T=W(t); o=tl.root(T)-tl.CB; src=PL.replace('PRE','c.rgb/max(c.a,1e-3)').replace('return vec4(mix(b,e,hk),a*op);','''vec3 rd=normalize(vec3(p.x*540.,FB_,p.y*540.)); float bb=dot(ec,rd),rr=sqrt(max(0.,dot(ec,ec)-bb*bb)),lim=mix(.55,1.075,smoothstep(1590.,1700.,p.x*540.+960.)); return vec4(mix(b,e,hk)*.90*mix(.30,1.,smoothstep(lim,lim+.17,rr)),a*op*smoothstep(lim-.003,lim+.003,rr));''')
+    with S.group(keep=True) as g: S.shader('uniform vec3 ec; uniform float FB_;\n'+src,dict(ec=tuple(float(v) for v in o),FB_=float(tl.FB),pic=S.big[k],z=1.,chip=.0,anc=(tl.HAT[0],tl.HAT[1]+dy),off=(0.,dy),op=1.,ct=1.10,dk=ARMDK,dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=.72))
+    S.layer_sprite(g)
 def great_hand(S,t,part='hand'):
     if t<act.HIN: return
     u=tl.cl((t-act.HIN)/(act.HARR-act.HIN)); u=1-(1-u)**3; d,i=('arm',0) if t<act.HARR else act.arm_at(t)      # it comes in from the right, hand first, already open, in one long move
@@ -186,8 +203,8 @@ def great_hand(S,t,part='hand'):
     q=big(S,'fing3' if part=='fing' else d,i)
     if q is None: return
     dx=1130.*(1-u); dy=DIP(t)+70.*(1-u)**2; lm=.90; op_=1.; sh_=0.
-    if part=='hand': S.sprite(q,dx,dy,w=1920,anchor=(.5,.5),shadow=.62,shadow_off=(-16,40),shadow_blur=46,shadow_col=(.0,.0,.004))
-    T=W(t); S.shader('uniform float LM;\n'+PL.replace('PRE','c.rgb/max(c.a,1e-3)').replace('mix(b,e,hk),a*op','mix(b,e,hk)*LM,a*op'),dict(LM=float(lm),pic=q,z=1.,chip=.0,anc=(tl.HAT[0]+dx,tl.HAT[1]+dy),off=(dx,dy),op=float(op_),ct=1.10,dk=(float(780.+dx),float(250.+dy),340.,.86),dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=.72))
+    if part=='hand': sleeve(S,t,dy); S.sprite(q,dx,dy,w=1920,anchor=(.5,.5),shadow=.62,shadow_off=(-16,40),shadow_blur=46,shadow_col=(.0,.0,.004))
+    T=W(t); S.shader('uniform float LM;\n'+PL.replace('PRE','c.rgb/max(c.a,1e-3)').replace('mix(b,e,hk),a*op','mix(b,e,hk)*LM,a*op'),dict(LM=float(lm),pic=q,z=1.,chip=.0,anc=(tl.HAT[0]+dx,tl.HAT[1]+dy),off=(dx,dy),op=float(op_),ct=1.10,dk=ARMDK,dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=.72))
 def leg_a(S,sh):
     """the leg with the arc; of the arc only what lies between the legs while they close"""
     k=int(round(cl(sh)*10)); c=S.__dict__.setdefault('_la',{})
@@ -450,7 +467,7 @@ def draw(S,t):
     o=old(t); NOW[0]=o if t>=HOME else S0; S.camera(0,0,0,1)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
     if t>=END: S.shader('vec4 image(vec2 p){ return vec4(0.,0.,0.,1.); }'); S.post.update(fade=1.); return      # the eye is closed: plain near-black, where scene 17 begins
-    if t<CUT: first(S,t)
-    elif t<HOME: second(S,t)
+    if early(t)<CUT: first(S,early(t))
+    elif t<HOME: second(S,early(t))
     else: S.shader(ROOM,dict(k=1.,c=(0.,.05),n=0.)); close(S,o,t)
     if t>new(tl.LID1)-.06: S.post.update(fade=tl.ramp(t,new(tl.LID1)-.06,END,0,1,s3))      # the lids close in full light; only then it gets dark
