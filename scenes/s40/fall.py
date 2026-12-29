@@ -37,7 +37,7 @@ vec4 image(vec2 p){ float jj=hsh(p)-.5; p=rot(p,om*jj)*exp(-vv*jj); float r0=len
   col+=left*vec3(1.,.8,.5);
   float g=glow*(.9*exp(-r0*r0/.05)+.5*exp(-r0*1.9)); col*=gain;
   // no flashing (tools/flash.py): white beasts and gold bars that rush past may not light a whole region up and out again; their light is capped, the colours stay
-  float L=pow(max(dot(col,vec3(.2126,.7152,.0722)),1e-4),2.2),cap=.13; col*=mix(1.,pow(cap*(1.-exp(-L/cap))/L,1./2.2),calm); col+=vec3(1.,.86,.62)*g;
+  float L=pow(max(dot(col,vec3(.2126,.7152,.0722)),1e-4),2.2),cap=.25,hi=max(col.r,max(col.g,col.b)),pale=1.-(hi-min(col.r,min(col.g,col.b)))/max(hi,.02); col*=mix(1.,pow(cap*(1.-exp(-L/cap))/L,1./2.2),calm); col*=mix(vec3(1.),vec3(1.12,.95,.62),calm*pale*smoothstep(.10,.35,L)); col+=vec3(1.,.86,.62)*g;
   return vec4(col,1.); }
 '''
 def load(S):

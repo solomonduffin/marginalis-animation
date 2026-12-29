@@ -1,55 +1,50 @@
 # s38 TWO DOORS: 9 s, 216 frames
 
-A vision, he is in it, carved. One take, no cut. **In one line: he cannot choose between two doors, wants both and comes apart; what went in at the doors comes back out as lines of light, and where the waves strengthen each other there he stands, seven times; six bow to the last one, who does not know why; a door shuts, and there is one of him.** He acts at 8 poses; doors, waves, lines of light and lens at 24.
+A vision, he is in it, carved. One take, no cut. **In one line: he cannot choose between two doors, wants both and becomes two; each goes into his door and is a line of light; the two lines run to each other, touch, and are seven; each runs down one bright road of the crossing waves, and at its end he stands, seven times; six kneel to the last one, who does not know why; a door shuts, and there is one of him.** He acts at 8 poses; doors, waves, lines of light and lens at 24.
 
 ## What happens
-- **0 to 0.125** the painted night as a wall, two red doors (two book covers) shut, he near before them, facing us, from cap to thigh, `wonder`.
-- **0.12 to 0.70 the left door opens.** 0.375 he turns to it and points, held to 1.25. From 0.3 plain rings of gold run out of it over the dark lapis.
-- **1.0 to 1.5 the right door opens.** 1.25 he points at that one, held to 1.75. From 1.15 its rings run and cross the first: bright roads and black ones.
-- **1.75 to 2.5 he cannot choose**, `worry`: leans to the left door (1.875), to the right door (2.25), a hand at his breast. **2.5 both!** Both arms up in a V, one finger to each door, legs wide; 2.75 it pulls.
-- **2.875 the second steps out from behind the first**, 3.125 each points at his own door. **3.25 to 3.875 each runs to his door**, long leaps, the lens goes back. **3.875 to 4.25 they stand black in the two gold doorways.**
-- **4.25 each is a line of light** in his door (he, seen from the edge: as in s37). 4.2 to 4.45 both doors flash, a great swell goes out. **4.28 to 4.875 the lines rush out of the doors** over the floor, three from each door to the sides, and one from each for the middle, where the two become one. Where a line stops his road flares up; it turns and is he: 4.625 the outer pair, 4.75 the other four, **4.875 the middle one, last.**
-- **5.0 to 5.5** the six look at their neighbours, he looks at us, `shock`. 5.5 all six look at him. **5.875 to 6.0 the six bow**, faces up to him, arms swept wide, and stay down. The light goes a little from them to him.
-- **6.25 to 7.375 me?** `curious`, his hand on his breast.
-- **7.18 to 7.40 the right door slams.** 7.375 he looks at it, `worry`. **7.5 to 8.0 the end of its rings runs away from it** over the floor, and as it passes the six turn thin, are lines and go out, from the door outwards: 7.625, 7.75 (two), 7.875 (two), 8.0.
-- **8.125 to 9.0** he turns back to us: nobody. `worry`, both hands open, plain rings of one door under him, the lens comes near.
+- **0 to 0.42** the painted night as a wall, two red doors (two book covers) shut, he near before them, facing us, `wonder`.
+- **0.42 to 0.95 the left door opens**; 0.625 he turns to it and points, held to 1.375. From 0.6 plain rings of gold run out of it.
+- **1.10 to 1.60 the right door opens**; 1.375 he points at it, held to 1.875. From 1.25 its rings cross the first: bright roads and dark ones.
+- **1.875 to 2.625 he cannot choose**, `worry`: both arms up, a finger to each door; he leans and looks to the left one, 2.25 to the right one.
+- **2.625 the second steps out from behind the first**, each with one arm to his own door; **to 3.25 they look at each other**, `shock`. 3.25 each turns, 3.375 to 3.875 runs to his door, the lens goes back. 3.875 to 4.125 dark in the gold doorways, 4.125 edge-on.
+- **4.25 each is a line of light; the gold of the doors goes into the lines** (the doors dim to amber, 4.14 to 4.27). **4.35 to 4.65 the lines run to each other** along the foot of the wall. **4.65 they touch and are seven.** 4.65 to 5.0 each runs down one bright road, which lights up behind it; the floor between is dark. The doors are gold again by 4.95.
+- **5.0 six of him, 5.125 the one in the middle**, each in front of the last of his light. To 5.875: the outer pairs look at each other hand to hand, the inner two look at him, he looks at us, `shock`.
+- **5.875 to 6.25 the six go down on one knee before him**, from the outside inwards, and stay so.
+- **6.375** he looks over his shoulder: whom do they mean? `wonder`. **6.75** his hand on his breast: me?
+- **6.98 to 7.50 the right door shuts**, half a second, his shadow and the light on the floor move with it; 7.375 he looks at it, `worry`. From 7.5 the end of its rings runs away from it, and as it passes the six are lines of light and go out: 7.625 (two), 7.75, 7.875 (three).
+- **8.125 to 9.0** he turns back to us, alone, `worry`, both hands open, plain rings of one door under him, the lens comes near.
 
 ## First and last frame
-- **First (new):** two shut red doors in the night, he between them, facing us, cap to thigh. Before it: s37 ends on him, facing us, on pale parchment. Clean cut.
-- **Last (as before):** he alone, crown on, Compass at his right hip, the open door left, the shut red door right behind him. s39 begins in the same night, he near, from the waist up.
+- **First (as before):** two shut red doors in the night, he between them, facing us. Before it: s37 ends on him, facing us, on pale parchment. Clean cut.
+- **Last (as before):** he alone, crown on, Compass at his right hip, the open door left, the shut red door right behind him. s39 begins in the same night, he near.
 
 ## Sound events
-0.12 a heavy door creaks, light comes out (open 0.70) | 0.3 rings run over the floor: a low humming tone, pulses 2.6 times a second to the end | 0.375 wooden arm goes out, bells | 1.0 second door (open 1.50), 1.15 the second tone, a little against the first: they beat | 1.25 arm out to the other side | 1.75, 2.125 he sways, bells, wood | 2.5 both arms up | 2.75 wood creaks | **2.875 wood parts from wood: one becomes two** | 3.25 to 3.875 running steps, one every eighth, doubled | 3.875 both stand | **4.25 each becomes a line, both doors flash; a great soft wave goes out** | **4.28 to 4.875 the lines rush out and hiss over the floor** | 4.625 (two), 4.75 (four), **4.875 (two meet, the last)**: a bright tone each, then paper turns, wood | 5.5 six heads turn | 5.875 bells: six bow | 6.25 a hand on wood | **7.40 the door slams**, the second tone is cut | 7.375 he turns, bells | 7.625, 7.75, 7.875, 8.0 the six go out, a tone each | 8.125 he turns back; then only the one tone.
+0.42 a heavy door creaks, light comes out (open 0.95) | 0.6 rings run over the floor: a low humming tone, pulses 2.3 times a second to the end | 0.625 wooden arm goes out, bells | 1.10 second door (open 1.60), 1.25 the second tone, a little against the first: they beat | 1.375 arm out to the other side | 1.875 both arms up, bells, 2.25 he sways, wood | **2.625 wood parts from wood: one becomes two** | 2.875 both catch their breath | 3.25 both turn, 3.375 to 3.875 running steps, one every eighth, doubled | 3.875 both stand | 4.125 wood turns | **4.25 each becomes a line, the doors' tone is sucked in** | 4.35 to 4.65 two lines rush together | **4.65 they touch: a great bright stroke, a wave goes out** | 4.65 to 5.0 seven hiss over the floor | **5.0 (six) and 5.125 (the last)** a bright tone each, wood, bells | **5.875, 6.0, 6.125 (two each, down by 6.25)** wooden knees on the floor, bells | 6.375 he turns | 6.75 a hand on wood | 6.98 the door creaks, **7.50 it slams**, the second tone is cut | 7.375 he turns, bells | 7.625, 7.75, 7.875 the six go out | 8.125 he turns back; then only the one tone.
 
 ## How it is built
-- `act38.py`: ONE clock and the mathematics: `SPOT` (the places of the seven are computed: bright roads -3 to 3), `light`, `level`, `height` (the floor is a real relief: two waves added), `lines(t)` (the lines of light, smooth), `lit()` (the seven roads flare up and the rest steps back; two shadows from each foot, one for each open door; quieter behind him at the start), `cam`, `hero`, `act(n)` -> figures.
-- Signs: `turn` + is to screen left, but the twist of hips, torso and head + is to screen RIGHT. Where the head looks = turn minus the twists.
-- `r38.py`: Blender. `python tools/blend.py "s38 frames" scenes/s38/r38.py out/frames3d/s38 all`; number = film frame; finished pictures are kept, so move away what must be new (round 0 is in out/frames3d/s38_v3r1). Small looks on the processor: `CPU=1 SMALL=640 SPP=10 python -m kit.gpuq cpu "s38 poses" -- BLENDER -b --factory-startup -P scenes/s38/r38.py -- OUT 72,135`.
-- The floor is a net of points, moved for each frame; attribute `lit` for its glow, `sh` for its gold. The engraved lines stand still and swell, so nothing flickers.
-- A line of light: spindle, a halo that faces the lens, a small lamp that lights the floor.
-- `sky38.py` makes the wall (`night.jpg`) from the night of s39; `bake38.py` the door wings from a real binding (LJS 300, public domain). `assets/plates/s38/`, not in git.
-- `rig/`: copy of scenes/s37/rig (only the first import line differs); belly as at the end of s37.
-- `scene.py` plays the pictures, graded as s39.
+- `act38.py`: ONE clock and the mathematics: `LAM` (length of a wave, .46), `SPOT` and `ROAD` (places of the seven and the bright roads, computed), `light`, `quiet` (how far the engraved net melts into one tone), `calm` (how strongly the floor glows), `gather` (the gold leaves the doors), `level`, `height` (the floor is a real relief), `lines(t)`, `lit()` (the seven roads; ONE long shadow from each figure, away from the doors, the nearer door counts more), `cam`, `hero`, `act(n)` -> figures.
+- Signs: `turn` + is to screen left, but the twist of hips, torso and head + is to screen RIGHT.
+- `r38.py`: Blender. `python tools/blend.py "s38 frames" scenes/s38/r38.py out/frames3d/s38 all`; number = film frame; finished pictures are kept, so move away what must be new (round 1 of repairs is in out/frames3d/s38_v3r2, round 0 in s38_v3r1). 5 to 7 s a picture, about 25 minutes.
+- Lamps `sp`, `him`, `backs`, `rim` light only the figures (light linking to the collection `figs`), so they throw no second shadow on the floor. `rim` is the gold of the doors on their edges.
+- A line of light: spindle (core), a halo that faces the lens, a small lamp that lights the floor. When he arrives or goes, the halo alone stands behind him and covers the change: no thin figures any more.
+- `kneel()`: thigh 122 forward, shin back 122; other shin 86 back; the rig stands on its lowest shoe, so the knee lands on the floor.
+- `sky38.py` makes the wall (`night.jpg`), `bake38.py` the door wings from a real binding (LJS 300, public domain). `assets/plates/s38/`, not in git. `rig/`: copy of scenes/s37/rig. `scene.py` plays the pictures, graded as s39.
 
 ## Tried and thrown out
-- Round 0: he stood far off with his back to us. Nobody saw that he cannot choose, only two gestures and a trick. Now his face is near and he sways.
-- Round 0: two bodies out of one pair of hips: a head with two noses. Now the second comes out from behind the first.
-- Round 0: gold slits that opened on the empty floor: nobody connected them with the two who went in. Now they come out of the doors.
-- Round 0: he turned right round to look behind him: a side view that said nothing.
-- Turned fully to the doors he shows only nose and hides the arm: turn 32 is enough.
-- Both arms level: looks like a cross. Now a V with wide legs.
-- Bows with the head down: brown lumps. Now the faces look up.
-- Door wings of gold leaf inside: brown beside his brown back. Now red leather inside too.
-- Flat floor: a tiled pattern, clever and dead. As water it runs.
-- All seven come at once from the middle outwards: nobody could say who is "the one".
+- He far off with his back to us; two bodies out of one pair of hips; gold slits in the empty floor; turning right round to look behind him; both arms level (a cross); wings of gold leaf; a flat floor.
+- Leaning left, right, then both arms: five gestures of a quarter second. Now two poses with both arms up.
+- Lines straight out of the doors to seven places: nobody saw why seven. Now two touch and are seven, each in its own bright road.
+- A courtier's bow with an arm flung out: read as actors before their public. Now they kneel to him.
+- Thin turned cards for coming and going: grey and squashed.
+- The floor as a loud net under everything: the figures looked pasted on. Net melted with blue into one tone: mauve mud; the tone must be gold.
+- No glow of the floor at all: beautiful and dark, but the seven roads were gone.
 
 ## Weak points
-- 4.25 to 5.25 is quick: line, rush, seven. The way out of the doors is seen, that two lines meet for the middle one is a detail for a second viewing.
-- 5.0 to 5.5 "they look at each other": 0.5 s and small faces; 5.5 to 5.875 all at him. In nine seconds there is no room for more.
-- 7.75: the six are flat, darker cards for one pose (0.125 s) before they are lines.
-- 3.25 to 3.6: two brown wooden backs before red door leaves and gold; they are lit now, but busy for four poses.
-- The floor is loud. Behind him it is dimmed at the start (`lit`), under the seven only a little.
+- 4.25 to 5.125 is still quick: line, meeting, seven roads, seven men in 0.9 s.
+- 3.375 to 3.875: two brown wooden backs, small.
+- The door shuts by itself; one sees it now, but nobody causes it.
+- That the closed Compass is a compass cannot be read here (order: it hangs there).
 - The mood jumps at the cut to s39: here `worry`, there he walks smiling.
-- `python tools/acting.py s38`: PASS (wonder 1.75 s, worry 2.5, shock 1.25, curious 1.1, worry 1.6; at rest 53 %). It reads an invisible puppet with the same clock, only the one in the middle (at the split the left one).
-- A face that is not in the list `FC` of r38.py for that figure gives a Fool without a head front. Check it when a face is changed.
-- Pictures from Blender are 1280 x 720, 64 samples (draft), 5 s each, 20 minutes for all without the waiting.
+- `tools/acting.py s38`: FAIL only by 6 faces in 8.1 s (0.74 a second, limit 0.70); none too short, half over 1.37 s, at rest 48 %. Each belongs to one beat of the order. It reads an invisible puppet with the same clock (at the split the left one).
+- A face that is not in the list `FC` of r38.py for that figure gives a Fool without a head front.

@@ -106,7 +106,7 @@ def setup(f):
         Fi.place(q['x'],q['y'],q['turn'],z=float(A.height(q['x'],q['y'],t))-.003,thick=q['thick'])          # he stands on the swell like a cork
     ln=A.lines(t)
     for i,(l,lp) in enumerate(LN):
-        if i<len(ln): x,y,v,wd,core=ln[i]; l.location=(x,y,float(A.height(x,y,t))); l.scale=(wd,1,max(.05,v)); l.hide_render=not core; lp.energy=9*v*min(1,wd) if y<DY-.2 else 0
+        if i<len(ln): x,y,v,wd,core=ln[i]; l.location=(x,y,float(A.height(x,y,t))); l.scale=(wd,1,max(.01,v)); l.hide_render=not core; lp.energy=9*v*min(1,wd) if y<DY-.2 else 0
         else: l.location=(0,0,-30); lp.energy=0
     last[0]=n; swell(t,o)
     c=A.cam(t); aim(camo,c[0],c[1]); camo.data.lens=c[2]

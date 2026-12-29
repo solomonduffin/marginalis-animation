@@ -17,7 +17,7 @@ def light(t):
     """front of the rings of each door, the end that runs after them when the right door shuts, the great swell"""
     return dict(f1=max(-.4,(t-.55)*4.2-.2),f2=max(-.4,(t-1.20)*4.6-.2),tail=float(np.interp(t,*SWEEP)),ph=t*SPEED/LAM,pr=float(np.interp(t,*PULSE)))
 def quiet(t): return .25+.30*ease(t,2.9,3.4)+.30*ease(t,4.35,4.8)-.60*ease(t,7.6,8.2)          # 1: the engraved net melts into one tone, so that the figures are louder than their floor
-def calm(t): return .72-.20*ease(t,1.5,2.0)-.10*ease(t,2.9,3.4)+.75*ease(t,4.5,4.9)-.52*ease(t,7.6,8.2)          # how strongly the floor glows: in the seven roads most
+def calm(t): return .72-.28*ease(t,1.5,2.0)-.12*ease(t,2.9,3.4)+.68*ease(t,4.5,4.9)-.40*ease(t,7.6,8.2)          # how strongly the floor glows: in the seven roads most
 def gather(t): return ease(t,4.14,4.27)*(1-.94*ease(t,4.45,4.95))          # the gold of the doors goes into the two lines and comes back
 def flash(t): return ease(t,MEET-.06,MEET+.05)*(1-ease(t,MEET+.10,MEET+.55))
 st=lambda q:np.clip(q/.5,0,1)
@@ -72,7 +72,7 @@ def kneel(lean,nod,armL,foreL,armR,foreR,far):
     u,d=('L','R') if far else ('R','L'); return {**P(hips=(0,0,0),torso=(0,lean,0),head=(0,nod,0),armL=armL,foreL=foreL,armR=armR,foreR=foreR,crest=12,tasL=8,tasR=8),'leg'+u:(0,122,0),'shin'+u:(0,-122,0),'leg'+d:(0,-4,0),'shin'+d:(0,-86,0)}
 BOW=[kneel(20,8,(8,44,-20),(-30,98,0),(-20,-34,0),(-6,16,0),True),kneel(26,-2,(20,-36,0),(6,14,0),(-14,50,-40),(4,98,0),True),kneel(16,14,(8,44,-20),(-30,98,0),(-14,40,0),(0,40,0),True)]
 STARE=P(hips=(-2,0,0),torso=(2,-7,0),head=(-3,-6,4),armL=(38,16,0),foreL=(24,46,0),armR=(-34,24,0),foreR=(-10,64,0),legL=(-8,6,0),shinL=(0,-10,0),legR=(8,-2,0),tasL=18,tasR=-18,crest=-8)
-ME=P(hips=(2,0,-2),torso=(-3,3,-4),head=(9,8,-6),armL=(30,14,0),foreL=(24,46,0),armR=(-18,58,-50),foreR=(0,100,0),handR=(0,0,0),legL=(-6,0,0),legR=(6,4,0),tasL=-8,tasR=-10,crest=10)          # me? his hand lies on his breast (scenes/s37/reach37.py)
+ME=P(hips=(2,0,-2),torso=(-3,3,-4),head=(7,1,-6),armL=(30,14,0),foreL=(24,46,0),armR=(-18,58,-50),foreR=(0,100,0),handR=(0,0,0),legL=(-6,0,0),legR=(6,4,0),tasL=-8,tasR=-10,crest=10)          # me? his hand lies on his breast (scenes/s37/reach37.py)
 MEB=P(hips=(-2,0,3),torso=(3,-2,6),head=(-7,2,22),armL=(26,14,0),foreL=(18,40,0),armR=(-34,18,0),foreR=(74,96,0),legL=(-6,0,0),legR=(6,4,0),tasL=8,tasR=10,crest=-10)
 HIS=P(hips=(0,8,0),torso=(0,58,0),head=(0,18,0),armL=(34,-30,0),foreL=(14,8,0),armR=(-10,16,0),foreR=(46,86,0),legL=(-6,18,0),legR=(6,-10,0),shinR=(0,-12,0),crest=16,tasL=10,tasR=10)
 ALONE=P(hips=(1,0,1),torso=(-2,2,2),head=(-9,1,4),armL=(34,22,0),foreL=(26,62,0),armR=(-30,18,0),foreR=(-22,58,0),legL=(-6,0,0),legR=(6,3,0),tasL=8,tasR=8,crest=-8)
@@ -91,9 +91,9 @@ def lines(t):
         for sg in(-1,1): o.append((sg*DX*(1-u),DY-.12-.33*min(1,u/.12),1.,1.+.8*(1-ease(t,4.25,4.4))+.8*u**4,1))
     for i,(x,y) in enumerate(SPOT):
         if MEET-e<=t<COME[i]-e: yy=front(i,t); o.append((float(np.interp(yy,*ROAD[i]))*min(1,(t-MEET+.02)/.15)**.6,yy,1.,1.+1.2*ease(t,COME[i]-.1,COME[i]),1))
-        elif COME[i]-e<=t<COME[i]+.24: k=1-ease(t,COME[i],COME[i]+.24); o.append((x,y+.16,1.05,2.4*k+.02,0))          # his light stays behind him for a moment
+        elif COME[i]-e<=t<COME[i]+.24: k=1-ease(t,COME[i],COME[i]+.24); o.append((x,y+.16,1.05*k+.01,2.4,0))          # his light stays behind him for a moment and sinks into the floor
         if GO[i]:
-            if GO[i]-.13<t<GO[i]-e: o.append((x,y+.16,.74,2.4*ease(t,GO[i]-.13,GO[i]),0))
+            if GO[i]-.13<t<GO[i]-e: o.append((x,y+.16,.76*ease(t,GO[i]-.13,GO[i])+.01,2.2,0))
             elif GO[i]-e<=t<GO[i]+.20: k=1-(t-GO[i])/.21; o.append((x,y,max(.05,.8*k),.4+1.2*k,1))
     return o
 def lit(X,Y,t,o):
@@ -113,11 +113,11 @@ def lit(X,Y,t,o):
         x,y,th=q['x'],q['y'],min(1,q['thick']+.2); kn=1. if q.get('low') else 0.          # one long shadow from each, away from the doors; the nearer door counts more
         if t<4.2: g=g*(1-.45*np.exp(-(((X-x)/.5)**2+((Y-y)/.6)**2)))          # quieter round the two who run
         if y>DY-.3: continue
-        sx,sy=(.17,.13) if kn else (.115,.085); g=g*(1-.88*th*np.exp(-(((X-x)/sx)**2+((Y-y)/sy)**2)**1.4))
+        sx,sy=(.19,.13) if kn else (.155,.095); g=g*(1-.88*th*np.exp(-(((X-x)/sx)**2+((Y-y)/sy)**2)**1.4))
         w_=[k/((x-sg*DX)**2+(y-DY)**2) for sg,k in zip((-1,1),D)]; W2=sum(w_)
         if W2<1e-4: continue
         vx,vy=x-DX*(w_[1]-w_[0])/W2,y-DY; l=math.hypot(vx,vy); vx/=l; vy/=l; a=(X-x)*vx+(Y-y)*vy; b=(X-x)*-vy+(Y-y)*vx; L_=.75 if kn else 1.25
-        w=(.075+.05*kn+.045*np.clip(a,0,1.3)); g=g*(1-.86*max(D)*th*np.exp(-(b/w)**4)*np.clip((a+.04)/.06,0,1)*np.clip((L_-a)/(.55*L_),0,1)**.7)
+        w=(.092+.05*kn+.045*np.clip(a,0,1.3)); g=g*(1-.86*max(D)*th*np.exp(-(b/w)**4)*np.clip((a+.04)/.06,0,1)*np.clip((L_-a)/(.55*L_),0,1)**.7)
     return g
 def lerp(a,b,u):
     v=lambda Q,k:(tuple(Q[k])+(0,)*3)[:3] if isinstance(Q.get(k,0),tuple) else (Q.get(k,0),0,0); return {k:tuple(x+(y-x)*u for x,y in zip(v(a,k),v(b,k))) for k in set(a)|set(b)}
@@ -148,8 +148,8 @@ def act(n):
         g=n-21; u=[0,0,0,0,0,.05,.23,.45,.67,.87,1.,1.,1.][g]          # 2.625 the second steps out from behind the first, 2.875 they look at each other, 3.25 each turns and runs to his door, 3.875 in the door, 4.125 he turns edge-on
         for i,sg in((3,-1),(4,1)):
             if g<5: w=(.15,.29,.37,.37,.37)[g]; q=half(sg); q=lerp(both(1),q,.55) if g==0 else q; o[i]=dict(x=sg*w*(.8 if sg<0 and g==0 else 1.),y=START[1]+((.17 if sg>0 else -.03) if g<2 else .04),turn=0,thick=1,pose=q,face='worry' if g<1 else 'shock',hands=HN[1 if sg<0 else 2])
-            elif g<10: o[i]=dict(x=sg*(.37+(DX-.37)*min(1,u*1.08)),y=START[1]+(DY-START[1])*u,turn=-sg*(92 if g==5 else 142),thick=1,pose=run(g+(sg>0)) if g>5 else TURN if sg<0 else mir(TURN),face='worry',hands=('open','open'))
-            else: o[i]=dict(x=sg*DX,y=DY+.04,turn=-sg*(172 if g<12 else 97),thick=1 if g<12 else .5,pose=P(armL=(26,0,0),armR=(-26,0,0),legL=(-9,0,0),legR=(9,0,0),head=(-sg*4,-6,0)) if g<12 else P(armL=(4,0,0),armR=(-4,0,0)),face='worry',hands=('open','open'))
+            elif g<10: o[i]=dict(x=sg*(.37+(DX-.37)*min(1,u*1.08)),y=START[1]+(DY-START[1])*u,turn=-sg*(92 if g==5 else 142),thick=1,pose=run(g+(sg>0)) if g>5 else TURN if sg<0 else mir(TURN),face='shock',hands=('open','open'))
+            else: o[i]=dict(x=sg*DX,y=DY+.04,turn=-sg*(172 if g<12 else 97),thick=1 if g<12 else .5,pose=P(armL=(26,0,0),armR=(-26,0,0),legL=(-9,0,0),legR=(9,0,0),head=(-sg*4,-6,0)) if g<12 else P(armL=(4,0,0),armR=(-4,0,0)),face='shock',hands=('open','open'))
     if t>=5.0:
         for i in range(7):
             k=i-3; x,y=SPOT[i]; a=n-round(COME[i]*8); b=None if GO[i] is None else n-round(GO[i]*8)
