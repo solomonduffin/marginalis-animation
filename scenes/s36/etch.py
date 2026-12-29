@@ -25,7 +25,7 @@ class Etch:
     def set(s,p,**k):
         for a,v in k.items():
             if a in p: p[a]=v if np.ndim(v)==0 else ([float(x) for x in v] if a=='OP' else tuple(float(x) for x in v)) if np.ndim(v)==1 else [tuple(map(float,x)) for x in v]
-    def frame(s,cam,ink={},**u):
+    def frame(s,cam,ink={},glow=0.,**u):
         f,r,up=cam['f'],cam['r'],cam['u']; s.set(s.p,RO=cam['pos'],F=f,Rr=r,U=up,TAN=cam.get('tan',.5),ORTHO=cam.get('ortho',0.),RES=(s.W,s.H),SS=float(s.ss),**u)
         for n,(unit) in ((k,v) for k,v in zip(s.tx,range(99))): pass
         s.fb.use(); s.g.disable(moderngl.BLEND); n=s.tiles
@@ -35,7 +35,11 @@ class Etch:
         s.fb.scissor=None; s.fo.use(); s.c.use(14); s.n.use(15); s.set(s.p2,C=14,N=15,RES=(s.W,s.H),SS=float(s.ss),**ink); s.va2.render(moderngl.TRIANGLE_STRIP)
         a=np.frombuffer(s.fo.read(components=3,dtype='f2'),'f2').reshape(s.H,s.W,3)[::-1].astype('f4'); b=~np.isfinite(a).all(2)
         if b.any(): print('points without a value:',int(b.sum()),np.argwhere(b)[:3].tolist(),flush=True); a=a.copy(); a[b]=cv2.medianBlur(np.where(b[...,None],0,a).astype('f4'),5)[b]
-        a=cv2.resize(np.clip(a,0,4),(s.w,s.h),interpolation=cv2.INTER_AREA); return a
+        a=cv2.resize(np.clip(a,0,4),(s.w,s.h),interpolation=cv2.INTER_AREA)
+        if glow>0: # air round the lights in the windows (marked .98 in the fourth channel)
+            s.fb.use(); m=np.frombuffer(s.fb.read(components=4,dtype='f2'),'f2').reshape(s.H,s.W,4)[::-1,:,3].astype('f4'); m=((m%1>.93)&(m>2)&(m<3)).astype('f4'); m=cv2.resize(m,(s.w,s.h),interpolation=cv2.INTER_AREA); k=s.w/1920.
+            g=.55*cv2.GaussianBlur(m,(0,0),7*k)+.75*cv2.GaussianBlur(m,(0,0),34*k); g=np.clip(g*glow,0,1)[...,None]*(1-m[...,None]); a=1-(1-np.clip(a,0,1))*(1-g*np.array((1.,.66,.27),'f4'))
+        return a
 def finish(a,grain=.05,seed=0,plate=None):
     """print colours are written as they shall look (sRGB); paper tooth, slight misregistration"""
     h,w=a.shape[:2]; a=np.clip(a,0,1)

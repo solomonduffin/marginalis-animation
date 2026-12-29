@@ -2,6 +2,8 @@
 
 Every window of the king's city has an eye, and nobody may look at anything but him. One man looks at a daisy and is turned to gold. Then the king wipes his own old face out of the mirror.
 
+**Last change (29 December 2026): only the king's arm at the mirror is new** (21.375 to 25.4). It was the blue sleeve without elbow; now it is the red sleeve of his robe with the white fur cuff of s07: out of the shoulder, bent at the elbow, in front of the robe. Hand, Compass, poses, times, sounds, first and last frame are the same. Before: `out/versions/s08_r4_finish/`.
+
 **Version 3 (27 December 2026): only the nose of the possessed king is new** (13.75 to 26.9). Shorter, one straight bridge line, a round tip, a clear nostril, a shadow with a few pen strokes under the tip; same ink, same paint, a little less red. Times, poses, sounds, first and last frame are those of version 2. Before: `out/versions/s08_v3_before/` (old hooked nose), `out/versions/s08_v3r1/` (first soft nose, a round blob without structure, with its `nose_soft.png`).
 
 ## The soft nose: how to use it (s09, or any other close shot of the king)
@@ -36,7 +38,7 @@ soft_nose(S,S.fool,always=True)                      # once in setup, after the 
 **D, the mirror (16.5 to 27)**
 - King left, mirror right, both faces large. 16.875 to 17.25 both lean in: it is his reflection. 17.625 to 18.125 robe, crown and gold go out of the glass. The Fool as he was is left: motley, Marotte, own eyes, `sad`. The king's smile dies.
 - 19.5 to 19.875 the old Fool lays his open palm on the glass, `worry`. 20.5 the king looks down at it. 21.25 his head comes up: no.
-- 21.875 he sets the Compass point in the middle of the face. 22.125 to 23.75 his fist leads it round, 13 poses. 23.75 the face goes black. 24.0 to 25.0 the palm slides down and leaves tracks. 25.125 the king grins, `mad`.
+- 21.875 he sets the Compass point in the middle of the face. 22.125 to 23.75 his fist leads it round, 13 poses; the red arm bends at the elbow with it. 23.75 the face goes black. 24.0 to 25.0 the palm slides down and leaves tracks. 25.125 the king grins, `mad`.
 - 26.125 to 26.875 into the ring. The ring alone on black to 27.0.
 
 ## First and last frame
@@ -51,14 +53,14 @@ soft_nose(S,S.fool,always=True)                      # once in setup, after the 
 - 9.75 to 13.125 rising shimmer (gold leaf), waits 11.875 to 12.75; 10.5 to 11.5 bells and feet, they creep away; 13.25 small clink (the eyes), then silence
 - 13.75 empty street, wind; 14.375 to 15.125 wind thinner, going up; 15.0 one low held note (the smile); 16.0 cloth, he turns
 - 16.5 the room: no room tone; 16.875 cloth (both lean in); 17.625 to 18.125 a breath off glass; 18.0 the held note breaks off; 19.875 a palm touches glass, very soft
-- 21.375 cloth, the arm; 21.875 metal point on glass: tick; 22.125 to 23.75 a point scratching round, thirteen small steps, the ring's note grows out of it; 23.75 the note full, a lamp blown out
+- 21.375 cloth, the arm (a heavy red sleeve with fur, was thin); 21.875 metal point on glass: tick; 22.125 to 23.75 a point scratching round, thirteen small steps, the ring's note grows out of it; 23.75 the note full, a lamp blown out
 - 24.0 to 25.0 skin sliding down glass, alone; 25.125 bells shiver once; 26.125 to 27.0 the note alone, into s09
 
 ## Sound now
 Table: `audio/cues/s08.json` (44 cues). Music only as the procession (two beats a second, 2.625 to 4.625) and as ONE low note, the note of the ring: 9.0 to 13.25, 15.0 to 18.1, and from 23.75 on; it runs 0.45 s over the cut into s09. A lark sings while the man smells the daisy and stops dead when the eye finds him. Meant silences: 13.36 to 13.75, and almost 18.4 to 21.8. Loudest: 23.75. The point on glass is the sound of the point in s07; the circle is `syn:circle`, the perfect circle of the whole film. Nobody has listened to it; checked with meters.
 
 ## How it is built
-- Render: `scene.py` (A, B, C, D as functions, all times), `nose.py` (the soft nose), `eyes_table.py` with `win_auto.json` and `win_small.json` (where the eyes sit in the windows).
+- Render: `scene.py` (A, B, C, D as functions, all times), `nose.py` (the soft nose), `bake_kingarm.py` (the red arm: one picture for every pose, `assets/cut/s08/karm/a_NN.png`, `karm.json` says which; run it again after any change of `grip`, `king_arm`, `SET`, `MAD` or the times of the circle; 1 minute, no graphics card; it uses the brush of `scenes/s07/bake_r2.py`), `eyes_table.py` with `win_auto.json` and `win_small.json` (where the eyes sit in the windows).
 - Pictures: `assets/cut/s08/` (`bk/`: people as finished poses, `_g` gold, `_r` rim light; `hold/`: the king's hands, Compass legs) and `assets/plates/s08/`.
 - Bakes, in this order: `crop.py` (from `research/raw`), `bake_city.py`, `bake_rest.py SCRATCHDIR`, `bake_r2.py city,window,mirror,lids`, `bake_r3.py`, `bake_r4.py` (daisy), `bake_folk.py poet,crowd,kings,colossus`, `bake_r5.py`, `bake_hold.py`, `bake_robe.py`, `bake_v2.py` (bows, turned backs), `bake_window3.py`, `bake_c1.py away,frame,hands,boots,handle` (creeping, mirror, palm, fist), `bake_c2.py city,roof,legs` (sharp city), `bake_nose.py`. c1 and c2 run code of r2, r5 and bake_city: keep all. `boots` and `roof` once only. `bake_rest.py` makes the streaks from `assets/cut/_inputs/s08/s07_18.95.png`.
 - Borrowed: s02 (window sill, things on the heap), s03 `p_palm8.png`, s13 `fool13/hand_open.png`, cast hats, the shared Fool, Marotte and Compass.
@@ -82,7 +84,8 @@ Table: `audio/cues/s08.json` (44 cues). Music only as the procession (two beats 
 - 0.4 to 1.0 the city is seen whole for half a second only.
 - 4.4 to 6.1 the bowing crowd and the man in blue are small; one easily misses that he does not bow.
 - 6.1 to 8.0 the great eye is cut by the upper edge.
-- 21.5 to 25.3 the king's arm is blue (the Fool's own sleeve) and comes from behind the edge of the red robe; in s07 his sleeves are red with fur. Not touched: the order of version 3 changes the nose only. The cure would be the gown of s07 (`assets/cut/s07/king3`).
+- 21.375 the arm is there from one pose to the next; before that he keeps it under the robe (no sleeve is seen from 13.75 to 21.25).
+- 21.4 to 25.4 the red of the sleeve is a little lighter than the robe, and it covers the upper end of his gold horn.
 - 15.5 to 26 the pale paper rim round his head is strong against the dark room.
 - 15 to 23 a faint grey spot in the picture between his nose and mouth: it stands still on the screen while he moves, so it belongs to the paper texture laid over every scene, not to the face.
 - 14.9 to 15.9 a pale slit in the king's robe at the lower right.

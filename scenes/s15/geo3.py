@@ -46,7 +46,7 @@ A9=.90
 def wide_(dx): q=np.clip((FLW[1]-np.abs(dx-.15))/(FLW[1]-FLW[0]),0,1); return q*q*(3-2*q)*.75+q*.25      # a soft shoulder: no corner in the edge
 wide=lambda:wide_(BX-HOLEB[0])
 PULL=(0.,0.,0.,0.,.5,1.3,2.2,3.0,3.6)         # how far the near edge has run away from him
-CREASE=(-.55,-1.55,-.16,.42); CREAM=[0.,.05,.13,.22,.29,.33,.31,.25,.19,.15,.10,.11,.05,.05]      # the one fold of the lifted page: it starts in one point of the bend (x from the middle of the hole) and opens towards the edge; left foot, ridge, right foot (x over height). How far the ridge stands out in every state
+CREASE=(-.62,-1.60,-.10,.42); CREAM=[0.,.07,.18,.32,.44,.50,.48,.42,.34,.26,.13,.14,.05,.05]      # the one fold of the lifted page: it starts in one point of the bend (x from the middle of the hole) and opens towards the edge; left foot, ridge, right foot (x over height). How far the ridge stands out in every state
 def crease(dx,t):
     """one wide, unequal, angular fold, like a stiff page that is lifted at one side: a broad side to the left, a steep one to the right; flat under his hands. 0.."""
     a,l,m,r=CREASE; f=lambda x:np.clip(np.minimum((x-l)/(m-l),(r-x)/(r-m)),0,None); return t*sum(f((dx+o-a)/(t+.12)) for o in np.linspace(-.05,.05,7))/7      # the creases are as wide as two columns of the net: no teeth

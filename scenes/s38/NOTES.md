@@ -43,3 +43,13 @@ A vision, he is in it, carved. One take, no cut. **In one line: he cannot choose
 - Flat floor: a tiled pattern, clever and dead. As water it runs.
 - All seven come at once from the middle outwards: nobody could say who is "the one".
 
+## Weak points
+- 4.25 to 5.25 is quick: line, rush, seven. The way out of the doors is seen, that two lines meet for the middle one is a detail for a second viewing.
+- 5.0 to 5.5 "they look at each other": 0.5 s and small faces; 5.5 to 5.875 all at him. In nine seconds there is no room for more.
+- 7.75: the six are flat, darker cards for one pose (0.125 s) before they are lines.
+- 3.25 to 3.6: two brown wooden backs before red door leaves and gold; they are lit now, but busy for four poses.
+- The floor is loud. Behind him it is dimmed at the start (`lit`), under the seven only a little.
+- The mood jumps at the cut to s39: here `worry`, there he walks smiling.
+- `python tools/acting.py s38`: PASS (wonder 1.75 s, worry 2.5, shock 1.25, curious 1.1, worry 1.6; at rest 53 %). It reads an invisible puppet with the same clock, only the one in the middle (at the split the left one).
+- A face that is not in the list `FC` of r38.py for that figure gives a Fool without a head front. Check it when a face is changed.
+- Pictures from Blender are 1280 x 720, 64 samples (draft), 5 s each, 20 minutes for all without the waiting.

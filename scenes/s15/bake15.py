@@ -26,9 +26,10 @@ def back():
     import geo3
     k=320; X=np.linspace(-geo3.BCK[0],geo3.BCK[0],int(2*geo3.BCK[0]*k)); Z=np.linspace(0,geo3.BCK[1],int(geo3.BCK[1]*k)); J,I=np.meshgrid(np.interp(X+geo3.HOLEB[0],geo3.BX,np.arange(len(geo3.BX))),np.interp(Z,geo3.BP[:,0,1]-geo3.YE,np.arange(len(geo3.BP)))); J,I=J.astype(np.float32),I.astype(np.float32); u,v=[cv2.remap(geo3.BUV[...,c].astype(np.float32),J,I,1) for c in(0,1)]
     a=cv2.imread('assets/plates/s15/land2.jpg'); a=cv2.remap(a,u*a.shape[1],(1-v)*a.shape[0],cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); m=cv2.GaussianBlur(a,(0,0),14); g=(a-m).mean(-1,keepdims=True)
-    c=np.array([188,200,204],np.float32)*(1+.02*noise(a.shape[:2],10,3))[...,None]; c=c*.50+(m*.9+16)*.50+g*1.25      # the lines of the furrows come through more clearly than their colour
-    x,z=np.meshgrid(X,Z); L=np.zeros(x.shape,np.float32); hw=.0065
-    for q in np.arange(.10,2.8,.17): L=np.maximum(L,np.clip((hw+.004-np.abs(z-q))/.004,0,1))
+    c=np.array([206,221,227],np.float32)*(1+.02*noise(a.shape[:2],10,3))[...,None]; ms=m.mean(-1,keepdims=True); c=(c*.58+(ms+(m-ms)*1.35+22).clip(0,255)*.42+g*.8)*np.array([1.,1.05,.95],np.float32)      # the lines of the furrows come through more clearly than their colour
+    x,z=np.meshgrid(X,Z); hsv=m[...,2]-m[...,1]; fld=np.clip((hsv-14)/14,0,1)*np.clip((m[...,2]-m[...,0]-18)/14,0,1); e=x-.80*z+.012*noise(x.shape,40,11); q=np.abs((e/.082)%1.-.5)*.082; pen=np.clip((.0052+.0015*noise(x.shape,24,12)-q)/.005,0,1)*fld*(.50+.30*noise(x.shape,22,13)).clip(.0,.85)*.62; c=c*(1-pen[...,None])+np.array([44,74,78],np.float32)*pen[...,None]      # the furrows, drawn with the pen
+    L=np.zeros(x.shape,np.float32); hw=.0065
+    for q in np.arange(.12,2.8,.235): L=np.maximum(L,np.clip((hw+.004-np.abs(z-q))/.004,0,1))
     for q in (-1.32,-1.22,2.05,2.15): L=np.maximum(L,np.clip((hw+.004-np.abs(x-q))/.004,0,1))
     L=(L*.62*(1+.10*noise(L.shape,9,5)).clip(.6,1.2))[...,None]; c=c*(1-L)+np.array([52,48,92],np.float32)*L; A=np.clip((2.7-z)/.5,0,1)*np.clip((4.95-np.abs(x))/.9,0,1); cv2.imwrite('assets/plates/s15/back.png',np.dstack([c,A*255]).clip(0,255).astype(np.uint8)[::-1])
 def rims():

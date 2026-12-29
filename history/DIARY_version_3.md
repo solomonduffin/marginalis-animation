@@ -86,3 +86,7 @@ Temporary sound now lies under s02, s21 to s24 and s26 to s29. No one has heard 
 s16, s18, s26, s30, s33, s34, s37 and s40 are done and looked at. The giving of the Compass has a near view of the face now; the thread is thin wool out of a seam; the red cut fingers are gold suns; the bearers of the statue are clearly devils; the many-headed holy figure is no longer among the devils (s26) nor in the farewell (s18).
 
 New tool `tools/flash.py`: measures flashes a second after the rule of WCAG 2.3.1 (limit 3), a little too strictly, and no certificate. My order for s40 had raised that scene from 1.5 to 5, so its rushing walls are being dimmed. Slightly over in light: s01, s27, s29, s30, s32, s35; in red firelight: s27, s28, s29, s30. Not changed: Solomon wanted this chaos. Before a public showing the finished film needs a proper test for photosensitive viewers.
+
+### 29 December, 13:51: the other eight last orders accepted
+
+s04, s08, s15, s27, s28, s31, s32 and s36 are done and looked at, and s19 was made again on the new last page. The king's arm at the mirror is a red sleeve with fur and an elbow; the hole is shut by a torn leaf; the machine in space turns its panels and looks at us. s40 is back at 1.5 flashes a second. Still at work: the second round of s38, and the temporary sound of s15, s31, s32, s36 and s40.

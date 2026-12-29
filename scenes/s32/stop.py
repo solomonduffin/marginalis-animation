@@ -45,6 +45,7 @@ def small7a(S,t,p):
     """the only things that still move: ONE star falls, large, slowly, across the dark page past him; the one with the broom looks at it and sweeps it under the page (chaos_plan K3). Screen places"""
     S.camera(0,0,0,1); im='assets/cut/s10/star05.png'; d=.34*BH
     if t>0: gags.broom(S,lerp(1330,BX,smooth(prog(p,0.,.25))),BY,BH,t,pick(p,[(0,'wait'),(.25,'look'),(SWEEP,'under')]),u=clamp((p-SWEEP)/.375*.98) if p>=SWEEP else None,flip=True,bright=lerp(.55,1.15,smooth(prog(t,.05,.4))))
+    if t<=0: return          # the first picture is exactly the last one of s31
     if t<HIT:
         at=lambda u:(lerp(-330,SX,u),lerp(-790,SY,max(0,u)**1.3)); u=lerp(.16,1.,prog(t,.0,HIT)); S.points([at(max(0,u-.016*i)) for i in range(1,30)],np.array([96-3.1*i for i in range(1,30)]),(1.5,.95,.32,.46),blend='add'); S.points([at(u)],np.array([430.]),(1.1,.65,.2,.5),blend='add'); S.sprite(im,*at(u),w=d*1.35,rot=300*u,bright=1.35,emit=.5)
     elif p<SWEEP: k=prog(t,HIT,SWEEP); S.points([(SX,SY)],np.array([lerp(620.,300.,k)]),(1.1,.65,.2,.6),blend='add'); S.sprite(im,SX,SY,w=d*1.15,rot=300+pick(p-HIT,[(0,0),(.125,14)]),bright=1.25,emit=.3,shadow=.5)
@@ -89,8 +90,9 @@ def king(S,t,p):
     """on their heads, the open Compass in his fist, until the last clap; then he drops, lands on spread legs, and looks up"""
     x,h=LP.TX_,LP.FH; top=LP.FY-LP.LH*.865; k=ph(p,2); H_=LP.HELD; q,y,ro,op,dr={**H_,'head':12},top,0.,52,-30
     if p<CLAP[2]:          # he hears it below him: looks down at one side, at the other, and at every clap the floor of heads jerks under him
-        a=min(int((p-FOLD)*8+.01),14); lk='up' if a<3 else 'down'; ro=(0,6,-8,9,0)[k] or (0,0,0,-3,-5,-5,7,3,2,5,5,-8,-4,-4,0)[a]; y=top+(0,2,4,10,0)[k]
-        if a>=3: q={**H_,'head':-14 if a<8 else -9,'hL':(-112,-330) if a<8 else (-124,-292),'hR':(106,-206) if a<8 else (92,-352),'lean':-3 if a<8 else 12,'tL':0}
+        a=min(int((p-FOLD)*8+.01),14); lk='up' if a<8 else 'down'          # until the garland begins to fold he goes on looking up into the rays, as in the near view
+        ro=(0,6,-8,9,0)[k] or (0,0,0,-3,-5,-5,7,3,2,5,5,-8,-4,-4,0)[a]; y=top+(0,2,4,10,0)[k]
+        if a>=8: q={**H_,'head':-9,'hL':(-124,-292),'hR':(92,-352),'lean':12,'tL':0}
         if a in(6,11): q={**q,'hL':(-128,-300),'hR':(122,-196),'hy':30,'ls':.88,'fL':(-84,0),'fR':(78,-4)}; y+=6; op=34
     elif p<LAND: q={**H_,'fL':(-80,-20),'fR':(76,-26),'hL':(-104,-338),'hR':(104,-340),'ls':.9,'fw':.34,'head':-6}; y=lerp(top,LP.FY,.45); ro=-5
     elif p<LAND+.125: q={**H_,'fL':(-92,0),'fR':(88,0),'hy':56,'ls':.78,'fw':.36,'hL':(-116,-296),'hR':(112,-176),'lean':5,'head':-8,'tL':0}; y=LP.FY; op=40; dr=-34
@@ -122,6 +124,6 @@ def folds(S,t):
     elif p<CLAP[1]+.5:          # the shut fan stands for a moment, tips over, is gone
         i=int((p-CLAP[1])*8+.01); LP.solid(S,lambda **l:PD.devil(S,x0+(0,0,70,230)[i],990+(0,0,30,170)[i],(560,540,540,540)[i],LP.END,**{**dict(act='stop',face='awe',fold=(66,76,78,80)[i],rot=(0,0,34,80)[i],shadow=.7,thick=3.,tint=LP.GREEN),**l}),7.)
     if k0<4: LP.solid(S,lambda **l:PD.chain(S,LP.NEAR,LP.NN,LP.HN,LP.END,side='both',anchor=.5,act='stop',face='awe',**{**dict(fold=SHUT[k0],shadow=.8,shadow_off=(16,24),bright=.92,tint=LP.GREEN),**l}),9.)
-    scraps(S,x0,1000,p-CLAP[0],70,1700,3,40,1300); scraps(S,x0,860,p-CLAP[1],46,760,4,32,1000); scraps(S,x0,600,p-CLAP[2],34,560,5,24,760)
+    scraps(S,x0,1250,p-CLAP[0],70,1700,3,40,1500); scraps(S,x0,860,p-CLAP[1],46,760,4,32,1000); scraps(S,x0,600,p-CLAP[2],34,560,5,24,760)
     e=[pick(p-c,[(-9,0),(0,1.),(.125,-.55),(.25,.25),(.375,0.)])*a for c,a in zip((*CLAP,LAND),(30.,22.,0.,17.))]; s=sum(e); S.shake=(s,s*.35)
 X_=6.3

@@ -235,7 +235,7 @@ def veil(S,y,a=.27):
     wash(S,skia.GradientShader.MakeLinear(points=[skia.Point(0,-540),skia.Point(0,float(y))],colors=_al(1.,.85,0.),positions=[0.,.55,1.]),(.56,.57,.52),a)
 HANDS=('armL','foreL','handL','foreLo','palmL','foreR','handR','foreRo','palmR'); LIE=geo3.LIE; KP_=geo3.KP
 LOWX=.07
-BOW={3:250.,4:215.,5:200.,6:190.,7:180.,8:170.,9:170.,10:215.,11:200.,12:215.,13:190.}      # how far he bows over the edge (pixels of the torso)
+BOW={3:250.,4:215.,5:200.,6:190.,7:180.,8:320.,9:170.,10:215.,11:200.,12:215.,13:190.}      # how far he bows over the edge (pixels of the torso)
 def shotB(S,t):
     """he kneels on his land beside the hole; behind him everything he has made. He turns the edge of the land over the hole, pats it, and the light under it goes out. Then it folds on without him and runs away from under his knees"""
     p=step(t); k=landB(p); n=geo3.picB(round((t-T2)*24)); CF=geo3.state(n)['cam']; put(S,pic(S,n)); S.camera(); S.sprite(S.ft,0,0,w=1920); P=S.fool; P.parts['palmL']['scale']=.42; b=beats(t,BB,seed=3); cx=geo3.HOLEB[0]; YE=geo3.YE; sh_=p>=T_SHOCK; on=lambda X,Y,Z=0.:geo.pxc(np.array([X,Y,Z]),CF)[:2]; mix=lambda A,B,v:np.asarray(A)*(1-v)+np.asarray(B)*v

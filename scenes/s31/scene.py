@@ -79,7 +79,7 @@ def alone(S,t):
     sh=pick(p,[(0,0.),(.75,.16),(.875,.13),(1.,.38),(1.125,.35),(1.25,.62),(3.5,.62),(3.625,.69),(3.75,.78),(3.875,.87),(4.,.95),(4.125,1.)]); ring=clamp((p-2.5)) if p>=2.5 else 0.; u_=clamp((sh-.62)/.38); lit=op*(1-sh)**.7
     floor(S,.70*lit+(.36 if p>=SHUT else .2*ring),at=(HX,-120),base=.045*clamp(p/.375),cold=1-.9*(p>=SHUT))
     if ring>0: skin(S,p,.30*ring+.70*u_)
-    if 3.<=p<3.5: LF.halves(S,238,bright=pick(p,[(3.,.05),(3.125,.09),(3.25,.13),(3.375,.17)]),rot=5)          # the torn leaf comes out of the dark, while it is still behind the hole
+    if 3.125<=p<3.5: LF.halves(S,238,bright=pick(p,[(3.125,.09),(3.25,.13),(3.375,.17)]),rot=5)          # the torn leaf comes out of the dark, while it is still behind the hole
     T=TR.tear(S,HX,HY,HR,t,open=max(op,.001),shut=sh if p<3.5 or p>=SHUT else pick(p,[(3.5,.62),(3.75,.66),(3.875,.72),(4.,.80)]),flaps=1. if p<3.5 else 0.,band=1. if p<3.5 else .3,ring=ring if p<3.5 else 0.,snap=0.,ringhot=.8 if 0<ring<1 else .35 if ring>0 else 0.,ringw=.95,amb=tuple(lerp(a,b,u_) for a,b in zip((.30,.24,.26),VEL)),glow=1.,reach=1.5,spill=fl)
     if p>=3.5:          # and its two halves close over the hole: a page, not skin
         LF.halves(S,pick(p,[(3.5,186),(3.625,142),(3.75,100),(3.875,62),(4.,26),(SHUT,0)]),bright=pick(p,[(3.5,.30),(3.625,.42),(3.75,.55),(3.875,.67),(4.,.77),(SHUT,.86)]),rot=pick(p,[(3.5,5),(3.625,4),(3.75,3),(3.875,2),(4.,1),(SHUT,0)])); LF.ring(S,wide(S),hot=.3 if p<SHUT else 0.)
@@ -149,10 +149,10 @@ def believes(S,t):
     if u>=0: hellback(S,.6*clamp(u*2),t)
     lit=clamp(u*4) if u>=0 else 0.; floor(S,.36+.6*lit,at=(HX,-120),base=.035,cold=lit)
     skin(S,p,pick(u,[(-9,1.),(.25,.9),(.375,.7),(.5,.45),(.625,.2)]))          # the painted wall stays while it bursts and only then sinks into the dark
-    if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if u<-.25 else .5 if u<-.125 else .9,ringhot=.35 if u<-.25 else 1.,ringw=.62 if u<-.25 else .9,amb=VEL); T.fine=wide(S); LF.halves(S,0,bright=.86); LF.ring(S,T.fine,hot=0. if u<-.25 else 1.); behindskin(S,p); S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(smoothstep(300.,620.,x)*(1.-smoothstep(1420.,1840.,x))),1.); }',dict(k=1.),blend='mul'); sparks(S,T,p)
+    if u<0: T=TR.tear(S,HX,HY,HR,t,shut=1.,ring=1.,snap=0. if u<-.25 else .5 if u<-.125 else .9,ringhot=.35 if u<-.25 else 1.,ringw=.62 if u<-.25 else .9,amb=VEL); T.fine=wide(S); S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(smoothstep(300.,620.,x)*(1.-smoothstep(1420.,1840.,x))),1.); }',dict(k=1.),blend='mul'); LF.halves(S,0,bright=.86); LF.ring(S,T.fine,hot=0. if u<-.25 else 1.); behindskin(S,p); sparks(S,T,p)
     else: T=TR.tear(S,HX,HY,HR,t-HOLD+CUT,shut=pick(u,[(0,.62),(.125,.22),(.25,0.)]),grow=pick(u,[(0,0.),(.25,.25),(.375,.62),(.5,.95),(.625,1.12),(.75,1.)]),ring=0.,amb=(.7,.56,.52),white=.05)
-    if 0<=u<.375: i=int(u*8+.01); LF.halves(S,(190,430,800)[i],bright=(.9,.8,.6)[i],rot=(14,30,52)[i],lift=(10,40,60)[i])          # the hit throws the two halves apart
     if 0<=u<.5: S.shader('uniform float k; vec4 image(vec2 p){ float x=p.x*540.+960.; return vec4(vec3(mix(1.,smoothstep(20.,260.,x)*(1.-smoothstep(1700.,1900.,x)),k)),1.); }',dict(k=float(clamp(2-4*u))),blend='mul')          # the streaks at the rim of the pulled page stay in the dark
+    if 0<=u<.375: i=int(u*8+.01); LF.halves(S,(190,430,800)[i],bright=(.9,.8,.6)[i],rot=(14,30,52)[i],lift=(10,40,60)[i])          # the hit throws the two halves apart
     st=dict(STANDS,pose='STAND'); up={**CF.P['STOP2'],**FLAT,'hL':(-96,-292),'hR':(92,-300)}
     under(S,150,GY)
     with CF.lit_by(S,T,.4 if u<0 else 1.,amb=(1.06,.90,.70) if u<0 else (1.08,1.04,1.05),dark=.22):

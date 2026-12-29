@@ -47,7 +47,7 @@ def update3(n):
     if B:
         mb.vertices.foreach_set('co',geo3.sheetB(k).reshape(-1).astype('f4')); mb.polygons.foreach_set('use_smooth',np.full(len(mb.polygons),k<geo3.KP)); mb.update(); h=k-geo3.KP; on=geo3.GLOW[k] if h<0 else geo3.LEAK[min(h,8)]
         GLV['on'].outputs[0].default_value=(.50 if h<0 else .34)*on; GLV['sharp'].outputs[0].default_value=float(np.clip((k-6)/3.,0,1)); under=k>=geo3.LIE      # before it is covered the hole lights the ground round it, afterwards the page under the folds
-        _h.energy=(0. if k in (12,13) else 45.*on if h>=0 else 0. if under or k>=6 else 60.); HL.location=(geo3.HOLEB[0],geo3.HOLEB[1],.62 if not under else .30); HL.rotation_euler=(0,0,0)
+        _h.color=(.62,.34,1.) if k<3 else (.36,.36,1.); _h.energy=(0. if k in (12,13) else 45.*on if h>=0 else 0. if under or k>=6 else 60.); HL.location=(geo3.HOLEB[0],geo3.HOLEB[1],.62 if not under else .30); HL.rotation_euler=(0,0,0)
     props(t,q['tp'],V,CF[0])
     if q['kind']=='R':
         D_=Matrix(geo3.carry(q).tolist())

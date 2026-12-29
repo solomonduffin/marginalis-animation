@@ -335,7 +335,7 @@ def leg(S,n,h,d,w=.30,img=None,**k):
     """one leg of the Compass from the hinge h to the point d; its length follows, as when it turns towards us"""
     J=S.HJ[n]; v=(d[0]-h[0],d[1]-h[1]); L=math.hypot(*v); S.sprite_m(HO+(img or n)+'.png',mat(h[0],h[1],math.degrees(math.atan2(-v[0],v[1])),w,L/J['len'])@mat(0,0,-J['ang'],1,1,*J['pivot']),**k)
 A0=math.radians(212)                                                                # where the drawing point starts on the ring
-KA,CX,CY=.76,-520.,0.                                                               # the pictures of his arm (bake_kingarm.py): size of one pixel, place of the left upper corner
+KA,CX,CY=.76,-520.,-110.                                                               # the pictures of his arm (bake_kingarm.py): size of one pixel, place of the left upper corner
 _F=json.load(open(os.path.join(ROOT,'assets/cut/s08/hold/hold.json')))['fist']
 def grip(p):
     """where the Compass and the fist are: middle point, drawing direction, hinge, lean, matrix of the fist, wrist"""
@@ -343,7 +343,7 @@ def grip(p):
     ph=A0+2*math.pi*drawn(p); u=np.array([math.cos(ph),math.sin(ph)]); h=c+np.array([-138.,128.])+u*np.array([62.,50.]); lean=52+13*math.cos(ph-math.radians(315)); Mf=mat(h[0],h[1],lean,-KS,KS,*_F['hinge']); return c,u,h,lean,Mf,(Mf@np.array([*_F['wrist'],1.]))[:2]
 def king_arm(p):
     """top of the shoulder, elbow, end of the cuff. The upper arm hangs from the shoulder, the elbow is low, the forearm goes up to the hand"""
-    w=grip(p)[5]; S0=np.array([-300.,226.]); L1,L2=285.,392.; d=w-S0; n=float(np.hypot(*d)); a=math.acos(min(1.,max(-1.,(L1*L1+n*n-L2*L2)/(2*L1*n)))) if n<L1+L2 else 0.; b=math.atan2(d[1],d[0])+a; E=S0+L1*np.array([math.cos(b),math.sin(b)])
+    w=grip(p)[5]; S0=np.array([-332.,256.]); L1,L2=272.,392.; d=w-S0; n=float(np.hypot(*d)); a=math.acos(min(1.,max(-1.,(L1*L1+n*n-L2*L2)/(2*L1*n)))) if n<L1+L2 else 0.; b=math.atan2(d[1],d[0])+a; E=S0+L1*np.array([math.cos(b),math.sin(b)])
     if w[1]>240: E=np.array([w[0]-190.,w[1]+190.])                                  # the hand is still low: the elbow is below the picture
     v=(w-E)/np.hypot(*(w-E)); return S0,E,w+v*16
 def compass(S,t,dk):

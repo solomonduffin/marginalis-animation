@@ -33,14 +33,14 @@ def _paint():
     for sd in(-1,1):
         cut=np.clip(((xs+j)[:,None]-X)*-sd+.5+(24 if sd<0 else 0),0,1)          # the left half reaches a little over the right one
         im=Image.fromarray((cut*255).astype(np.uint8)); g1=np.asarray(im.filter(ImageFilter.GaussianBlur(13))).astype(np.float32)/255.; n2=np.asarray(Image.fromarray((r.random((h//6+1,w//6+1))*255).astype(np.uint8)).resize((w,h),Image.BICUBIC)).astype(np.float32)/255.
-        core=np.clip((.86+.16*(n2-.5)-g1)*14,0,1)[...,None]; c=a*(1-core)+np.array((1.,.965,.87))*(.90+.10*n2[...,None])*core; brk=np.exp(-((g1-.87)/.030)**2)[...,None]; c=c*(1-.34*brk)
+        core=np.clip((.86+.16*(n2-.5)-g1)*14,0,1)[...,None]; c=a*np.array((.90,.75,.52))*(1-core)+np.array((1.,.91,.71))*(.90+.10*n2[...,None])*core; brk=np.exp(-((g1-.87)/.030)**2)[...,None]; c=c*(1-.34*brk)
         H.append((np.concatenate([np.clip(c,0,1),(cut*body)[...,None]],-1)*255+.5).astype(np.uint8))
     return H
 def setup(S): S.leaf31=[S.tex(a,key=f's31leaf{i}') for i,a in enumerate(_paint())]
-def halves(S,gap=0.,bright=1.,rot=0.,lift=0.,tint=(.90,.75,.52)):
+def halves(S,gap=0.,bright=1.,rot=0.,lift=0.):
     """gap: how far each half still is from the seam. rot: how far they lean apart. The right half was put on a little too low and askew"""
     for i,sd in((1,1),(0,-1)):
-        S.sprite(S.leaf31[i],X0+sd*gap+(5 if i else 0),Y0+(6 if i else 0)-lift,scale=1/PX,rot=sd*rot+(1.6 if i else -.5),bright=bright,tint=tint,shadow=.75,shadow_off=(7,9),shadow_blur=11,edge=.5)
+        S.sprite(S.leaf31[i],X0+sd*gap+(5 if i else 0),Y0+(6 if i else 0)-lift,scale=1/PX,rot=sd*rot+(1.6 if i else -.5),bright=bright,shadow=.75,shadow_off=(7,9),shadow_blur=11,edge=.5)
 def ring(S,T,k=1.,hot=0.):
     """the golden circle, whole, drawn on the leaf"""
     import skia

@@ -12,18 +12,18 @@ def se(t,a,b): x=min(max((t-a)/(b-a),0),1); return .5*x*x*(3-2*x)+.5*x*x*x*(x*(6
 def ss(t,a,b): x=min(max((t-a)/(b-a),0),1); return x*x*(3-2*x)
 def mix(a,b,x): return a+(b-a)*x
 def dirv(y,q): y,q=np.radians(y),np.radians(q); return np.array((np.sin(y)*np.cos(q),np.sin(q),np.cos(y)*np.cos(q)))
-LOCK=4.0; S0,S1=5.3,9.2           # the slab locks; the swing to the side
+LOCK=4.0; S0,S1=5.15,9.2           # the slab locks; the swing to the side
 SHUT={2:7.78,3:7.87,4:8.0,5:8.16,6:8.31,7:8.42}; SHL=.38   # the pictures go shut one after the other, as they are sung
 R0,R1=8.55,9.9                  # the night is rolled up like a scroll, from right to left
 F0,F1=10.35,11.35                  # the ink runs into the bar line
 W0,W1,W2=11.18,11.4,11.75          # the small world, alone: draws back a little, rolls, goes in
 VP=dirv(33.,16.)
 # the machine answers: the slabs turn their faces to us, far to near, a light goes on in each; it looks at the small world, then at us (GZ); the slabs keep facing us while the view swings, until they lie along the beams again
-TURNS={11:5.10,10:5.18,9:5.28,8:5.38,7:5.50,6:5.64,5:5.80,4:6.02}; TL=.42; TE0,TE1=7.0,8.0; GZ0,GZ1=6.62,6.80
+TURNS={11:5.02,10:5.08,9:5.16,8:5.25,7:5.36,6:5.50,5:5.66,4:5.88}; TL=.42; TE0,TE1=7.0,8.0; GLOW=1.35; BL=7.0; GZ0,GZ1=6.50,6.68
 def answer(t,nt,pos):
     o=np.zeros((14,4)); o[:,0]=1
     for i in range(14):
-        t0=TURNS.get(i,5.1 if i>11 else 5.6); x=(t-t0)/TL
+        t0=TURNS.get(i,5.0 if i>11 else 5.6); x=(t-t0)/TL
         if x<=0: continue
         k=x*x*(3-2*x) if x<1 else 1+.05*np.exp(-(t-t0-TL)*9)*np.sin((t-t0-TL)*26)
         d=pos-np.array((-12,(nt[i,1]*.5-1.5)*60,nt[i,0])); a=np.clip(np.degrees(np.arctan2(-d[2],-d[0])),-78,78); a=np.radians(a*k*(1-ss(t,TE0,TE1))); s=abs(np.sin(a))
@@ -56,7 +56,7 @@ def state(t):
     x=min(max((t-G0)/(G1-G0),0),1); g=np.radians(GA*(1-(x*x*(3-2*x)*.6+.4*x**3))+(2.2*np.exp(-(t-G1)*9)*np.sin((t-G1)*26) if t>G1 else 0)); gate=(np.cos(g),np.sin(g)) if t<G1+.5 else (1.,0.)
     p10=mix(2.4,9.2,p); dots=[(-20,(nt[i,1]*.5-1.5)*60-16,nt[i,0]+42) for i in (2,6)]
     rot=mix(62.,10.,1-(1-min(max((a-.4)/4.6,0),1))**2.2)-1.8*max(A-3.,0)
-    return dict(pos=pos,f=f,r=r,u=u,tan=tan),D,dict(TR=answer(t,nt,pos),GZ=float(ss(t,GZ0,GZ1)),NT=nt,NN=14,BALL=ball,BR=mix(2.4*mix(.955,1.,ss(a,.5,2.0)),11.3,p),BARZ=300.,ROT=float(np.radians(rot)),PL=1-ss(a,1.7,2.7),TURN=.22*ss(a,.25,3.2),L=LG,RF=float(rf),RR=float(rr),VP=VP,SR=mix(.20,.26,ex),TMX=float(D+9000.),EX=ex,ED=sm(a,2.7,5.0),ZF=float(np.exp(mix(np.log(6000.),np.log(5.),se(a,.6,1.9)))-60.),
+    return dict(pos=pos,f=f,r=r,u=u,tan=tan),D,dict(TR=answer(t,nt,pos),GZ=float(ss(t,GZ0,GZ1)),LID=float(ss(t,BL,BL+.09)*(1-ss(t,BL+.13,BL+.25))),NT=nt,NN=14,BALL=ball,BR=mix(2.4*mix(.955,1.,ss(a,.5,2.0)),11.3,p),BARZ=300.,ROT=float(np.radians(rot)),PL=1-ss(a,1.7,2.7),TURN=.22*ss(a,.25,3.2),L=LG,RF=float(rf),RR=float(rr),VP=VP,SR=mix(.20,.26,ex),TMX=float(D+9000.),EX=ex,ED=sm(a,2.7,5.0),ZF=float(np.exp(mix(np.log(6000.),np.log(5.),se(a,.6,1.9)))-60.),
         FRO=float(mix(2.,-2.,min(max((a-.35)/1.65,0),1))),EBR=float(np.exp(mix(np.log(1.),np.log(9000.),min(max((a-1.9)/2.3,0),1)))),EBL=ss(a,2.2,2.9),SLD=float(sld),SPIN=float(-dz/11.3*.3),PLK=float(plk),SGL=float(ss(A,4.3,5.6)*(1-.5*ss(h,.1,.9))*(1-ss(t,S0,S0+1.2))),DOT=dots,GATE=gate,DR=float(p10),
         WAV=float(wav),PUA=float(ss(h,.10,.2)*(1-ss(h,1.25,1.7))),FL=float(ss(h,0,.12)*(1-ss(h,.25,1.0))+.45*ss(t,5.95,6.4)*(1-ss(t,6.8,7.4))),OPF=ss(h,1.2,1.7))
 def load(E):
@@ -65,7 +65,7 @@ def load(E):
     t=E.g.texture(a.shape[1::-1],2,np.ascontiguousarray(a).tobytes(),dtype='f2'); t.build_mipmaps(); t.filter=(moderngl.LINEAR_MIPMAP_LINEAR,moderngl.LINEAR); t.anisotropy=8; t.use(6); E.p['skt']=6; E.tx['skt']=t
     for n in ('page','bare','skt','ball','world'): E.tx[n].repeat_x=E.tx[n].repeat_y=False
 def shot(E,t,W):
-    cam,D,u=state(t); a_=.25+t*CL; a=E.frame(cam,ink=dict(INKW=1.5*W/1920+.35,RF=u['RF'],RR=u['RR'],FARD=max(90.,D*1.2),TMAXI=float(D+9000),INK=tuple(np.array((.008,.006,.018))*(1-u['EBL'])+np.array((.03,.015,.05))*u['EBL']),FDI=0.,EI=1-sm(a_,2.1,3.9),BX=1-ss(a_,1.7,2.2)),**u); g=.05*min(1,.35+u['EX']); return finish(a,grain=g)
+    cam,D,u=state(t); a_=.25+t*CL; a=E.frame(cam,glow=GLOW*(5.3<t<8.8),ink=dict(INKW=1.5*W/1920+.35,RF=u['RF'],RR=u['RR'],FARD=max(90.,D*1.2),TMAXI=float(D+9000),INK=tuple(np.array((.008,.006,.018))*(1-u['EBL'])+np.array((.03,.015,.05))*u['EBL']),FDI=0.,EI=1-sm(a_,2.1,3.9),BX=1-ss(a_,1.7,2.2)),**u); g=.05*min(1,.35+u['EX']); return finish(a,grain=g)
 def engine(k=1.):
     w,h,_=cap(1920,1080,64); W=round(1920*k/2)*2; H=round(1080*k/2)*2; E=Etch('stave',W,H,2*w/1920); load(E); return E,W      # the same number of points as w x h with 2 x 2 samples
 if __name__=='__main__':

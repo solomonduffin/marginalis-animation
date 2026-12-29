@@ -176,7 +176,7 @@ def sleeves(S,F,Mall,v,lum,s,p,only=''):
         kw=dict(tint=lum,shadow=.35,shadow_off=(6,9),shadow_blur=10); L=float(np.hypot(*(b-a))); short=only and d==0; o=np.array([sg*34.*min(1,d/500.),d*1.03*s*1.03]); f=min(1.,d/700.); ra=dn(a,b)*(1-f)-sg*10*f; rb=dn(b,w)*(1-f)-sg*(14+6*math.sin(p*9))*f          # empty, they hang straight
         q=math.radians(ra+90); e=a+np.array([math.cos(q),math.sin(q)])*L; S.sprite(KD+f'slF{pic}.png',*(e+o+((w-b)*.34 if short else 0)),scale=s*(.98 if short else 1.12),rot=rb,anchor=(.5,112/460),**{**kw,**(dict(sy=.72) if short else {})})
         if not only: S.sprite(KD+f'slU{pic}.png',*(a+o),scale=s*1.10,rot=ra,anchor=(.5,86/550),sy=max(.75,L/(300*s*1.1)),**kw)
-FRIGHT=dict(brows='sad',mouth='wobble'); STARE=dict(brows='up',mouth='o'); QUIET=dict(__import__('json').loads(os.environ['QQ'])); WONDER=dict(brows='up',mouth='orig')          # fear first; when the gown is off: wonder, and the quiet mouth of the old card
+FRIGHT=dict(brows='sad',mouth='wobble'); STARE=dict(brows='up',mouth='o'); QUIET=dict(brows='sad',mouth='flat',eyes='half'); WONDER=dict(brows='up',mouth='orig')          # fear first; when the gown is off: first the QUIET look at himself (lids low, mouth shut), then wonder with the mouth of the old card
 ARM=('armL','foreL','tasA','handL')
 def awe(S,t):
     NOW[0]=t; p=step(t); S.camera(0,0,0,1); X.form(S,21.45+.05*prog(t,D0,E0),t,cam=ACAM); X.far_hole(S,842,-398,86,t-END); S.camera(0,0,0,1)
