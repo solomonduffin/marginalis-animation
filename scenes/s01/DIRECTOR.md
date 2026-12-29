@@ -12,3 +12,6 @@ It says what the film is: an old painted book, by candle light, opens by itself,
 **Must not be lost:** Solomon about the first version: "The beginning is great aside from the length." They asked for a longer beginning with a few cuts between beautiful places "rather than one quick pan"; that is what s21 to s24 are for, behind this scene. No letters on the brass or anywhere else (Solomon: "No words at all"). The last frame is the first frame of s21.
 
 longest length 8.5 s (limit of round 1; the next brief may change it)
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the scene may lose a little (about 0.75 s); see the report before touching its 3D frames. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

@@ -51,3 +51,6 @@ Do only this; everything else is accepted and stays. First and last frame stay u
 Pay with point 1 and with steps nobody needs. The last frame may stay as it is; if it changes write it into the handover note, s19 is made again after you.
 
 longest length 57.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "Stay clear and slow" above is void as far as slow goes. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

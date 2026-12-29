@@ -1,4 +1,4 @@
 # Resume here
-29 December 2026: nothing is cut off in the middle. The changelist of version 3 is built, at draft settings, with temporary sound. **Everything you need is in `docs/HANDOFF.md`.** Start there.
+29 December 2026, 16:40: nothing is cut off in the middle. Version 3 is built and Solomon has answered with seven points. Version 4 is not begun. **Everything you need is in `docs/HANDOFF.md`.** Start there.
 
-This page is used only when work stops halfway. The pause of 27 December is `git show 3277e71:docs/RESUME.md`.
+This page is used only when work stops halfway.

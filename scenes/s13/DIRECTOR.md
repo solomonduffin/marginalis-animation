@@ -19,3 +19,6 @@ longest length 26 s (limit of round 1; the next brief may change it)
 **Nothing changes in this scene** (Solomon: "Leave the angel scene the length it is for now"; "I don't mind the Fool being in front of the rings"). Do not render it again. It now follows s32 and is followed by s33, whose first picture takes over the paper sun of the last frame.
 
 longest length 26 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the hole is not seen in this scene any more. Nothing else changes, also not the length. "Do not render it again" above is void for this one change. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

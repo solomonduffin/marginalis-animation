@@ -28,3 +28,6 @@ Do only this; everything else is accepted and stays. First and last frame stay u
 2. If it is easy: the pairs of eyes in the barn door at the calm beginning (0.5 to 3 s) a little larger and brighter and not over the working man, so that the first pair is noticed.
 
 longest length 14 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the sow that runs at the lens (12.0 to 14.0 s) GOES; the parade of the yokai is liked and stays. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

@@ -52,3 +52,6 @@ Do only this; everything else is accepted and stays. First and last frame stay u
 Last frame as before (joins s17).
 
 longest length 28.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: about 15 s of mathematical transformations without the Fool before the eye opens, from versions 1 and 3 together. The length limit above is void. Facts and ways: research/pass4/geometer.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

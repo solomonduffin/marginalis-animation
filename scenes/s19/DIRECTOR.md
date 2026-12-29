@@ -31,3 +31,6 @@ Three viewers saw the scene in the film: the ending works, "cut nothing", the sn
 Draft settings, old 3D frames where possible.
 
 longest length 17.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "The last page stands 1.5 s longer" is void. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

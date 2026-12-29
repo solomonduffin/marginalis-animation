@@ -30,3 +30,6 @@ Do only this; everything else in the scene is accepted and stays. First and last
 Same length, same calm water, same painted look.
 
 longest length 8.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the goose on the boat, the frightened faces and the laughter GO. Every order above that asks for them is void. **Never export out/handover/s21_first.png from a draft final, whatever a workflow says: s01 shows it; only s21_last.png.** Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

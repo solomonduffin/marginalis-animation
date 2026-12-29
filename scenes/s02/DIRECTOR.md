@@ -26,3 +26,6 @@ longest length 32 s (limit of round 1; the next brief may change it)
 5. The Fool, the snail, the smile and the last frame stay exactly as they are (the last frame meets s03).
 
 longest length 32 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the introduction of the Fool is rewritten and shorter: no fall over the snail, no long sorrow. "Do not shorten them again" and "stay exactly as they are" above are void. Facts and ways: research/pass4/fool_intro.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

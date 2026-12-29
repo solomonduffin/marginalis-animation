@@ -131,3 +131,22 @@ What they answered: the document "The Margin, third pass: options and draft chan
 ## 27 December 2026, 00:07: the yes to the final changelist of the third pass
 What they answered: the document "The Margin, third pass: final changelist" (now history/CHANGELIST_version_3.md). Its two questions: (1) may the build start with this changelist; (2) may the running jokes from the chaos end in the mending and on the last page. The build is to start in a new chat.
 > Okay give me a handoff prompt, so make sure all information is ready for the changes and everything. I'm going to clear this chat and start with fresh context. Tell it to definitely use lower render settings until I give the go ahead, and to Read HOW TO WORK from the original prompt to make sure it's running right. Yes to the second question of the running jokes ending on the last page
+
+## 29 December 2026, afternoon: third critique, of version 3 (out/film/the_margin_v3.mp4, 10:24, draft settings)
+What they answered: my report that version 3 is built, with the question what works, what drags and what they would change. The times they name are film times of that file. The other three questions (signs on the disc and O-shaped initial, licence, no-reply address) were not answered. No go ahead for full quality.
+> Okay some notes:
+>
+> - I don't like the pig transition during 4:37 where it runs at the screen. It's too silly kid vibes. I do like the Yokai that run through before that though.
+> - The beginning drags just a tad. The scenes could each be shortened slightly. The intro of the fool could be a bit faster. It also is a bad intro. He trips on a snail and then is sad when people don't look at him? Can we rewrite this a bit?
+> -  Also in the beginning, I don't like the scenes here where the bird lands on the boat and they laugh, and where they point and look at the birds during the farming. I do like the man drinking water, and the birds flying around in the farm scene, just not the reaction.
+>
+>  - Bring the portal out of view during the angel sequence.
+>
+> - during the rose window sequence, there was an intermediate period during the pause where it was cooler. It was like a fractal where it almost was an optical illusion and it looked really cool. Unfinished, but cooler. Now it just speeds through them. I'd prefer it to be more like that cool fractalized optical illusion type thing.
+>
+> - The geometer sequence is very cool, but I want it to be longer. That's one of my favorite parts is just the mathematical transformations. I liked aspects of it in v1 too. Combine them, build it up, do like 15 seconds of weird void mathematical transformations with no Fool in frame.
+>
+> - and finally, speed up the end. It takes too long. Just find a natural way to move things along to wrap it up quicker.
+>
+>
+> Don't do this work yourself. Write me a prompt, saving my words, and also giving a good handoff to the next agent so it can start this off working well.

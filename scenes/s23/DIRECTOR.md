@@ -23,3 +23,6 @@ longest length 8.5 s (limit of round 1; the next brief may change it)
 4. The first frames of this scene are used again: s28 starts with exactly this picture, dead still. Keep the layers reusable (a function that draws the yard at a time t) and say in NOTES.md how s28 calls it.
 
 longest length 8.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: nobody looks up or points at the birds any more; the men go on working. The birds stay. Orders above that ask for the reaction are void. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

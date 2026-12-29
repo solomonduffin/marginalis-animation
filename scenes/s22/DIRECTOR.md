@@ -24,3 +24,6 @@ longest length 8.5 s (limit of round 1; the next brief may change it)
 5. The cut falls in the middle of a stroke.
 
 longest length 8.5 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: a little shorter; the drinking man keeps his full length. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

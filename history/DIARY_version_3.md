@@ -98,3 +98,7 @@ s38 came back from its second repair and is accepted: the floor swells like wate
 ### 29 December, 14:31: version 3 is built
 
 `out/film/the_margin_v3.mp4`, 10:24, 34 scenes, draft settings, 1920 x 1080. s38 has its temporary sound (one door gives one tone, two doors two tones that beat). Full mix: 1342 cues, none failed, no hole, no spoken announcement; the burst is the loudest moment, but only by 0.1 dB before the gold ring in s04. The film decodes without errors and picture and sound are equally long. Now it waits for Solomon.
+
+### 29 December, 16:07: Solomon's third critique
+
+Solomon watched version 3 and sent seven points (docs/SOLOMON.md, last section): the sow that runs at the lens goes, the yokai stay; the beginning a little shorter; a new introduction for the Fool; no laughing at the bird on the boat and no pointing at the flock; the portal out of the angel scene; the rose window as the slow optical illusion it was in the film of the pause; about 15 seconds of mathematics without the Fool; a quicker end. Nothing was built: six readers gathered the facts for each point (research/pass4/), two fresh readers tested the handoff. Version 4 begins in a new chat with docs/NEXT_PROMPT.md.

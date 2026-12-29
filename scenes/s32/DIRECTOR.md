@@ -33,3 +33,6 @@ Do only this; everything else is accepted and stays. First and last frame stay u
 First picture still takes over the last one of s31; last frame exactly out/handover/s12_last.png.
 
 longest length 17.25 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the hole leaves the picture before the end of the fall; the last frame is stars only. "Last frame exactly s12_last.png" above is void. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

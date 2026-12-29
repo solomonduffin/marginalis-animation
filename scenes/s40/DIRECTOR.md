@@ -22,3 +22,6 @@ The trip needs its peak here, and viewers say the window does its trick twice at
 The last picture and its clock stay exactly (s16 begins on it).
 
 longest length 11.25 s
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: no fall that gets faster, no whirl, no storm: the slow optical illusion of the pause version (history/s40/0531_final.mp4) comes back and is finished. The last picture and its clock stay. The length limit above is void. Facts and ways: research/pass4/rose.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**

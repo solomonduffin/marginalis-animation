@@ -14,3 +14,6 @@ The lowest point and the turn. He got the crown and lost everything. The one who
 **Must not be lost:** Solomon about the first version: "I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different." One tear for the whole film (`kit/tear.py`) is the answer; never draw another one here. Solomon also found the faces too quick, so the holds stay. The hug was liked by the AI viewers and is loved by the director; Solomon has not spoken about it.
 
 longest length 33.25 s (limit of round 1; the next brief may change it)
+
+## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
+Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "So the holds stay" above is void. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
