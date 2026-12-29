@@ -116,7 +116,7 @@ Run from the project folder in Git Bash. Python is `.venv/Scripts/python.exe`.
   5. s31 to s32: s32 draws the last picture of s31 live (`scenes/s31/lastpage.py`); the comment line `DUR=21.0` in scenes/s31/scene.py is read by `scenes/s32/stop.py` and must stay.
   6. s32 to s13: the stars at the end of s32 are made from the sky of s13. s13 to s33: s33 begins on the paper sun at the end of s13.
   7. s15 to s36: if `out/handover/s15_last.png` changes, delete `out/frames3d/s36_r4/0000` to `0040.png` and make them again.
-  8. s36 to s37: the last bar line of the music is the Fool seen edge-on. s37 to s38: s38 begins on the last picture of s37.
+  8. s36 to s37: the last bar line of the music is the Fool seen edge-on. s37 to s38 is a clean cut.
   9. s40 to s16: the rings are one clock through the cut (`out/frames3d/s40/g/` is needed by both; do not delete it).
   10. s16 to s18: the spark goes into his breast at torso pixel (330,330), where s18 has the open seam. If one moves, move the other.
   11. s17 to s18: s18 loads the code of s17. If s17 changes, render s18 again.

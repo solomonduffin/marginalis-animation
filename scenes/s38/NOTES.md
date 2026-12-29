@@ -46,5 +46,5 @@ A vision, he is in it, carved. One take, no cut. **In one line: he cannot choose
 - The door shuts by itself; one sees it now, but nobody causes it.
 - That the closed Compass is a compass cannot be read here (order: it hangs there).
 - The mood jumps at the cut to s39: here `worry`, there he walks smiling.
-- `tools/acting.py s38`: FAIL only by 6 faces in 8.1 s (0.74 a second, limit 0.70); none too short, half over 1.37 s, at rest 48 %. Each belongs to one beat of the order. It reads an invisible puppet with the same clock (at the split the left one).
+- `tools/acting.py s38`: FAIL only by the number of faces: 6 in 8.1 s (0.74 a second, limit 0.70); none too short, half over 1.37 s, at rest 48 %. Each belongs to one beat of the order. It reads an invisible puppet with the same clock (at the split the left one).
 - A face that is not in the list `FC` of r38.py for that figure gives a Fool without a head front.

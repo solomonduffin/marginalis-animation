@@ -1,6 +1,4 @@
 @@ s38 | Two doors | wonder, worry (cannot choose), shock (there are two of him), wonder (me?), worry
-*Last repair of 29 December still running when this was written. The text follows scenes/s38/NOTES.md of 13:53; the finished file out/scenes/s38.mp4 of 13:34 is older and still shows six who bow with an arm out.*
-
 **Why it is there.** A vision with him in it: one thing can be in several places at once. He wants both doors, becomes two, then seven, and is one again.
 
 **What happens.** He stands in the painted night before two shut red doors. The left one opens ({0.4-0.95}) and rings of gold run over the floor; he points at it. The right one opens ({1.1-1.6}), its rings cross the first, and there are bright roads and dark ones. He cannot choose ({1.9}); a second Fool steps out from behind the first ({2.6}), they look at each other, and each runs to his door ({3.4-3.9}). Each becomes a line of light ({4.25}); the two lines run to each other, touch and are seven ({4.65}), and each runs down one bright road. At its end he stands, seven times ({5-5.1}). Six kneel to the one in the middle ({5.9-6.25}); he looks round, then lays a hand on his breast: me? ({6.75}). The right door shuts ({7-7.5}), the six go out ({7.6-7.9}), and he is alone ({8.1}).
@@ -12,6 +10,7 @@
 **Done about it.** New in version 3. The three viewers saw only a first build and could not say what he chooses or why the others bow. Since then the splitting, the lines of light and the kneeling were built anew. The changelist names it as the first scene to go if time runs short.
 
 **Weak points we know of**
+- Nobody new has seen the last version, so it is not tested whether one understands that two lines meet and are seven.
 - {4.25-5.1}: line, meeting, seven roads and seven men in 0.9 seconds, still quick.
 - {3.4-3.9}: two brown wooden backs, small.
 - {7-7.5}: the door shuts by itself; nobody causes it.

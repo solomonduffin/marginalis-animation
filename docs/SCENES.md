@@ -558,8 +558,6 @@ Version 3, 29 December 2026: 34 scenes, 10:22.08 and two seconds of black, 10:24
 
 ## 7:34.08  Two doors (s38)
 
-*Last repair of 29 December still running when this was written. The text follows scenes/s38/NOTES.md of 13:53; the finished file out/scenes/s38.mp4 of 13:34 is older and still shows six who bow with an arm out.*
-
 **Why it is there.** A vision with him in it: one thing can be in several places at once. He wants both doors, becomes two, then seven, and is one again.
 
 **What happens.** He stands in the painted night before two shut red doors. The left one opens (7:34.5 to 7:35) and rings of gold run over the floor; he points at it. The right one opens (7:35.2 to 7:35.7), its rings cross the first, and there are bright roads and dark ones. He cannot choose (7:36); a second Fool steps out from behind the first (7:36.7), they look at each other, and each runs to his door (7:37.5 to 7:38). Each becomes a line of light (7:38.3); the two lines run to each other, touch and are seven (7:38.7), and each runs down one bright road. At its end he stands, seven times (7:39.1 to 7:39.2). Six kneel to the one in the middle (7:40 to 7:40.3); he looks round, then lays a hand on his breast: me? (7:40.8). The right door shuts (7:41.1 to 7:41.6), the six go out (7:41.7 to 7:42), and he is alone (7:42.2).
@@ -571,6 +569,7 @@ Version 3, 29 December 2026: 34 scenes, 10:22.08 and two seconds of black, 10:24
 **Done about it.** New in version 3. The three viewers saw only a first build and could not say what he chooses or why the others bow. Since then the splitting, the lines of light and the kneeling were built anew. The changelist names it as the first scene to go if time runs short.
 
 **Weak points we know of**
+- Nobody new has seen the last version, so it is not tested whether one understands that two lines meet and are seven.
 - 7:38.3 to 7:39.2: line, meeting, seven roads and seven men in 0.9 seconds, still quick.
 - 7:37.5 to 7:38: two brown wooden backs, small.
 - 7:41.1 to 7:41.6: the door shuts by itself; nobody causes it.

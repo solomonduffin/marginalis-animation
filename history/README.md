@@ -3399,3 +3399,15 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **14:07  s40.** s40: final version 8
 
 [watch the clip](s40/1407_final.mp4)
+
+**14:19  s29.** The flight begins: the hole tears his tower open, and devils carry off the golden king.
+
+[watch the clip](s29/1419_final.mp4)
+
+**14:20  s38.** Two doors, last repair: two lines of light meet and are seven; six of him kneel to the seventh.
+
+[watch the clip](s38/1420_final.mp4)
+
+**14:20  s30.** The great flight at draft settings: through every picture of the film with the statue on the devils' shoulders.
+
+[watch the clip](s30/1420_final.mp4)

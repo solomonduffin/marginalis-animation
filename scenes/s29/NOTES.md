@@ -54,4 +54,4 @@ The devil on the roof hangs out washing, feels the sheet when the sun is gone (1
 - His last two poses (from 4.83) have the old sleeves and hands again, because s30 begins with them.
 - The flood here is much denser than in the first half second of s30.
 ## Checked
-tools/chaos.py s29 on the final of 07:11: PASS (half of all poses change more than 49 % of the picture, 2 light-dark changes a second, one full-frame flash at 4.08, one large hit at 3.88, 57 figures in the middle ground). The thrown bodies must stay darker than the flames of the hole: brighter ones gave 5 light-dark changes a second (flick.py shows where).
+29 December, 14:19: final made again, because the statue is carried by the six devils of s30 now (flight0 copied with sync30.py). tools/chaos.py s29 on the final of 07:11: PASS (half of all poses change more than 49 % of the picture, 2 light-dark changes a second, one full-frame flash at 4.08, one large hit at 3.88, 57 figures in the middle ground). The thrown bodies must stay darker than the flames of the hole: brighter ones gave 5 light-dark changes a second (flick.py shows where).

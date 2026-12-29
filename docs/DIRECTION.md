@@ -6,7 +6,7 @@ Solomon's own words (docs/SOLOMON.md, docs/PROMPT.md) outrank this file. docs/AC
 1. **He wants to be seen** (s02). That is why the light tempts him.
 2. **The Compass gives him that, and takes him** (s04 to s08). Gold eyes mean: it has him. In the mirror he wipes out who he was.
 3. **He breaks the page** (s09), wakes up, and spends the middle of the film trying to shut what he opened. Every try makes it worse.
-4. **Three times a hand is held out to him** (s13 angel, s14 giant, s16 Geometer). To take it he must let go of the Compass. Twice he cannot. The third time he does.
+4. **Three times a hand is held out to him** (s13 angel, s33 the Reader, s16 Geometer). To take it he must let go of the Compass. Twice he cannot. The third time he does.
 5. **What magic could not close, a thread, a friend and many hands do** (s17, s18). The great ones go home through the hole, the small ones stay in the margin (Solomon agreed to that). The scar stays visible. He steps out of the picture into the margin.
 
 It is also an answer to an old question: why are the margins of medieval books full of snails, rabbit knights and impossible beasts?

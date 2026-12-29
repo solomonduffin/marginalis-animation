@@ -4,8 +4,9 @@ from PIL import Image,ImageDraw
 from concurrent.futures import ThreadPoolExecutor
 a=sys.argv[1:]; out=a[a.index('-o')+1] if '-o' in a else 'out/frames/joins.jpg'; v=a[0] if a and a[0].endswith('.mp4') else 'out/film/film_draft.mp4'
 F=json.load(open('edit/film.json',encoding='utf-8')); q=F['scenes'] if 'scenes' in F else F; L=[(x['id'],x.get('dur') or x.get('len')) if isinstance(x,dict) else tuple(x[:2]) for x in (q if isinstance(q,list) else [dict(id=k,**w) for k,w in q.items()])]
+L=[x for x in L if x[0] not in F.get('skip',[])]
 t=0; J=[]
-for i,(s,d) in enumerate(L[:-1]): t+=float(d); J.append((s,L[i+1][0],round(t*24)))
+for i,(s,d) in enumerate(L[:-1]): t+=round(float(d)*24); J.append((s,L[i+1][0],t))
 def g(n): r=subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,n/24-.001)),'-i',v,'-frames:v','1','-vf','scale=480:270','-f','image2pipe','-c:v','png','-'],capture_output=True); return Image.open(io.BytesIO(r.stdout)).convert('RGB')
 with ThreadPoolExecutor(4) as ex: P=list(ex.map(g,[n+k for *_,n in J for k in(-6,-1,0,6)]))
 h=(len(J)+1)//2; im=Image.new('RGB',(3872,h*292),'#111'); d=ImageDraw.Draw(im)

@@ -90,3 +90,7 @@ New tool `tools/flash.py`: measures flashes a second after the rule of WCAG 2.3.
 ### 29 December, 13:51: the other eight last orders accepted
 
 s04, s08, s15, s27, s28, s31, s32 and s36 are done and looked at, and s19 was made again on the new last page. The king's arm at the mirror is a red sleeve with fur and an elbow; the hole is shut by a torn leaf; the machine in space turns its panels and looks at us. s40 is back at 1.5 flashes a second. Still at work: the second round of s38, and the temporary sound of s15, s31, s32, s36 and s40.
+
+### 29 December, 14:30: the picture of version 3 is complete
+
+s38 came back from its second repair and is accepted: the floor swells like water, he becomes two, two lines of light meet and are seven, and six of him kneel to the seventh, who does not know why. s29 and s30 were made again, so that devils carry the golden king from the first picture on. All 33 cuts and a sheet of the whole film (a picture every 2 seconds) were looked at: no gap and no stand-in is left. `tools/joins.py` had still counted the scenes that left the film; repaired. In s33 a creak had been taken from the spoken part of its recording; another stretch is used now. No fresh viewer has seen the scenes as they are after the fourth rough cut.
