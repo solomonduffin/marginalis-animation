@@ -31,7 +31,7 @@ def flat(t):
     z=50/36*1920/(2320.*math.exp(ld(t)))
     if t<=SL0: k=(1/z-1/E_[2])/(1/W_0[2]-1/E_[2]); return PT.mix(E_[0],W_0[0],k),PT.mix(E_[1],W_0[1],k),z
     k=(1/z-1/W_0[2])/(1/W_1[2]-1/W_0[2]); return PT.mix(W_0[0],W_1[0],k),PT.mix(W_0[1],W_1[1],k),z
-LEAF=((8.875,.75),(9.27,.62),(9.35,.62),(9.42,.62))          # one leaf turns, and with it goes the living picture; three together after it
+LEAF=((8.875,.75),(9.31,.69),(9.335,.69),(9.36,.68))          # one leaf turns, and with it goes the living picture; three together after it
 def leaves(t): return [1.,1.,1.]+[PT.leaf_t(t,a,d) for a,d in LEAF]
 def cam(t):
     """the whole state of the set at film time t (from TN on)"""
