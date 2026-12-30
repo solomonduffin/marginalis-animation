@@ -2,7 +2,7 @@
 # ---------------------------------------------------------------- the small ones come out, the great ones go home
 HAND=0.; HARE=.125; CATT=.5; WORR=.25; REST=.25; MONK=.5          # hare and cat climb out over his open hand; the worried one, the dog, the cock and (behind those two) the gong monk jump over the edge by themselves
 PALMS=CATT+1.          # his hand has carried the last one
-HELL=1.625; BOW1=HELL+.5; HELLG=HELL+2.25          # the hellmouth comes and stops at the edge, its jaws go shut and the fire goes out, it lowers its head to him and goes in: one movement; is home
+HELL=1.625; BOW1=HELL+.5; HELLG=HELL+2.375          # the hellmouth comes and stops at the edge, its jaws go shut and the fire goes out, it lowers its head to him and goes in: one movement; is home
 CLOSE1=3.375; TIP=3.875; LIFTP=4.5; LEAF=4.625; HANDG=LEAF+.5          # the learned hand of the Reader; his palm lies on it; he takes it away, the print of his hand shines in it, and it sinks back into the light with it; it is home
 GEO=3.5; SHUTEYE=GEO+.875; GEOG=GEO+1.5          # meanwhile the white one, small, far behind the hand; the lid comes down; it is home
 GONE=(HELLG,HANDG,GEOG)

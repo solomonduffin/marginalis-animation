@@ -61,7 +61,7 @@ def sitfool(P,_t=None):
     p=P-T0; o=_fool0(max(P,T0),max(P,T0)); q=o['pose']; a,dx,dy=S17.go(p,HEADS); q['neck']=(a+.7*math.sin(p*1.5),dx,dy,-1,1); o['swap']=dict(pick(p,FACES)); w=windk(p)
     if w: q['earL']=q.get('earL',0)-16*w+6*w*math.sin(p*9); q['earR']=q.get('earR',0)-16*w+6*w*math.sin(p*9+1); o['lag']=.35*w
     h=freehand(p)
-    if h is not None and fist(p): o['arms']=tuple(a for a in o['arms'] if a!='foreRo')+('foreRh','handRh'); S17._F.reach(q,P,'foreRh',(h[0]+O17[0],h[1]+O17[1]))
+    if h is not None and fist(p): o['arms']=tuple(a for a in o['arms'] if a!='foreRo')+('foreRh','handRh'); S17._F.reach(q,P,'foreRh',(h[0]+O17[0],h[1]+O17[1]),side=1)
     elif h is not None: S17._F.reach(q,P,'foreRo',(h[0]+O17[0],h[1]+O17[1]),**(dict(side=1) if SEES<=p<SEW else {}))
     return o
 def sitmar(P):

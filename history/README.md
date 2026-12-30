@@ -3653,3 +3653,33 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:29  s17.** s17: final version 23
 
 [watch the clip](s17/1929_final.mp4)
+
+**19:29  s17.** Version 4, second round. 21.6 s, the Marotte simply comes to him, no pratfall
+
+[watch the clip](s17/1929_s17.mp4)
+
+**19:57  s18.** s18: final version 31
+
+[watch the clip](s18/1957_final.mp4)
+
+## 2026-12-29 20:00
+
+**20:18  s19.** s19: final version 32
+
+[watch the clip](s19/2018_final.mp4)
+
+**20:18  s19.** Version 4, second round. 10.4 s, the snail leads straight out of the book
+
+[watch the clip](s19/2018_s19.mp4)
+
+**20:19  s18.** s18: final version 32
+
+[watch the clip](s18/2019_final.mp4)
+
+**20:19  s18.** Version 4, second round. 34.1 s, the daisy really passes from hand to hand, the thread is drawn out of his own breast
+
+[watch the clip](s18/2019_s18.mp4)
+
+**20:23  s16.** s16: final version 31
+
+[watch the clip](s16/2023_final.mp4)

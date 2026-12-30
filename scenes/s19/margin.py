@@ -115,12 +115,14 @@ class Margin:
         if p<=0: to,AL,FL=(3+math.sin(p*2.1),58+2*math.sin(p*2.6),34+3*math.sin(p*3.1)) if p<0 else (3+math.sin(b*2.1),58+2*math.sin(b*2.6),34+3*math.sin(b*3.1)) if s.stands and s.lag<UPAT-1e-3 else (0,72,43); rt,hd=8,6+2*math.sin(b*1.9)
         else: o=beats(t,PAINT,soft=0)['pose']; to,AL,FL,rt,hd=[o[k] for k in('torso','armL','foreL','root','head')]; hd+=.8*math.sin(p*1.6)
         pose=dict(root=(rt,0,0),torso=(to,0,0),legL=(64+3*sw,0,0),shinL=(-58+12*sw,0,0),legR=(52-3*sw,0,0),shinR=(-50-13*q*math.sin(b*2.6+.9),0,0),armL=(AL,0,0),foreL=(FL,0,0),armR=(22,0,0),foreR=(24,0,0),head=(hd,0,0),crest=(pick(p,[(0,0),(1.,3)]),0,0))
-        pose=add(pose,dangle(t+s.lag,.8 if p<1.5 else .35)); face='calm' if p>0 else 'concentrate'; sw=dict(eyes='closed') if p in(1.625,) else dict(eyes='down') if p>=5. else {}          # his eyes follow it down
+        pose=add(pose,dangle(t+s.lag,.8 if p<1.5 else .35)); face='calm' if p>0 else 'concentrate'; sw=dict(eyes='down') if p>=5. else {}          # his eyes follow it down
         M=s.fool.solve(0,0,H,pose,True,0,1.,1.,11,t); hx,hy=s.fool.point(M,'hips',390,455); x0=-505.; y0=float(by(x0))-2
         m=s.mar.draw(-690,float(by(-690))+16,270,t=t,pose=dict(stick=(7+3*math.sin(b*1.9),0,0),head=(6,0,0),crest=6*math.sin(b*3),earL=8*math.sin(b*2.3),earR=-8*math.sin(b*2.3+1)),face='blink' if p in(1.25,4.75) else 'happy',flip=True,seed=12,**a)
         M=s.fool.draw(x0-hx,y0-hy,H,t=t,pose=pose,face=face,swap=sw,flip=True,seed=11,**a)
         hx,hy=s.fool.parts['handL']['at']; S.sprite_m(s.brush,M['foreL']@mat(hx,hy,-76,1.02,1.02,400,45),shadow=.3,shadow_off=(3,5),shadow_blur=6)
         if 'handL' in M: S.sprite_m(os.path.join(s.fool.dir,s.fool.parts['handL']['img']),M['handL'],edge=.62,shadow=0)          # the fingers lie over the brush
+        q=M['foreR']@np.array([254.9,248.4,1.]); S.sprite('assets/cut/s08/flower.png',float(q[0]),float(q[1]),h=140,anchor=(372/560,640/960),rot=14+1.2*math.sin(b*1.7),shadow=.35,shadow_off=(4,6),shadow_blur=7,rim=.25)          # in his other hand he still has the daisy of the man in blue
+        if 'handR' in M: S.sprite_m(os.path.join(s.fool.dir,s.fool.parts['handR']['img']),M['handR'],edge=.62,shadow=0)
         s.F=M
     def glow(s,t,k=1.):
         """what comes from outside: drawn after the candlelight, because it needs none"""

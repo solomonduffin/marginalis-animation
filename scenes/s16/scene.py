@@ -5,7 +5,7 @@ import numpy as np, skia, os, sys
 sys.path.insert(0,'scenes/s16'); import tl, act, rings as R, void as V
 from tl import cl, sm, s3
 DUR=40.0
-# VERSION 4. 0 to V.LOOSE1 (12.8): the void, 15 seconds of mathematics without the Fool (void below, void.py, render_void.py). From there on the scene is version 3, moved by SHIFT once, in draw(): every other number in this file is still a second of version 3.
+# VERSION 4. 0 to V.LOOSE1 (12.8): the void, 15 seconds of mathematics without the Fool (void below, void.py, render_void.py). To V.END6 (15.4) the pictures are still new (the being out of the net); from there on the scene is version 3, moved by SHIFT once, in draw(): every other number in this file is still a second of version 3.
 SHIFT=11.5
 # VERSION 3. Three shots. 0 to CUT: no Fool on the stage; rings, wings, the eye, and he tiny in its pupil (plaster: out/frames3d/s16/v4, clock rings.py; he: v4o).
 # CUT to HOME: he, carved, before the great eye; his shadow; dust; the shadow opens its eyes (he: v4s). From HOME on version 2: its clock is o = old(t), everything below called t in close() is o.
@@ -323,11 +323,12 @@ def fig(S,key,p):
         while len(c)>7: k=next(iter(c)); c.pop(k).release(); S._texs.pop('fig'+k,None)
         c[key]=S.tex(Image_open(p).convert('RGBA'),key='fig'+key)
     return c[key]
+PIC=[None]      # version 4: another picture than v5 for this moment (v6)
 def first(S,t):
     """0 to CUT. Nobody but the rings, the being and its eye"""
     S.shader(ROOM,dict(k=float(.35+.65*tl.ramp(t,2.4,5.)),c=(0.,.05),n=0.)); q=1-tl.ramp(t,0,.95)
     if q>0: S.shader('uniform vec3 col; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); return vec4(col*(1.35-.85*smoothstep(.0,1.25,r)),1.); }',dict(col=(.0040,.0065,.0200)),opacity=float(q)); S.post.update(paper=.25*q,sat=1+.04*q,contrast=1+.03*q)      # the night of s40
-    T=R.clock(t); p=v3(round(t*24)); key=(p,None,0)
+    T=R.clock(t); p=PIC[0] or v3(round(t*24)); key=(p,None,0)
     if S._last and S._last[0]!=key: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(key,S.tex(np.asarray(Image_open(p).convert('RGBA')),key='plaster'))
     anc=R.project(tl.root(T),t); hk=.78*tl.ramp(t,*HK); CHIP[0]=0.; z_=R.cam(t)[4]/3116.
@@ -537,9 +538,10 @@ END=28.375      # from here plain near-black
 def draw(S,t):
     if t<V.LOOSE1-1e-6:
         S.camera(0,0,0,1); S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
-        if t<V.RG-1e-6: NOW[0]=S0; first(S,t)      # the light sets into plaster, the rings turn: at normal speed
+        if t<V.RG-1e-6: NOW[0]=S0; PIC[0]=f'{V6}{round(t*24):05d}.png'; first(S,t); PIC[0]=None      # the light sets into plaster, the rings turn: at normal speed
         else: void(S,t)
         return
+    PIC[0]=f'{V6}{round(t*24):05d}.png' if t<V.END6-1e-6 else None      # the threads lie down as the being, all wings together
     t-=SHIFT; o=old(t); NOW[0]=o if t>=HOME-SOON else S0; S.camera(0,0,0,1)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
     if t>=END: S.shader('vec4 image(vec2 p){ return vec4(0.,0.,0.,1.); }'); S.post.update(fade=1.); return      # the eye is closed: plain near-black, where scene 17 begins

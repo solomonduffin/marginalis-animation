@@ -48,3 +48,8 @@ longest length 13 s
 Order B is built: 23 + 35 (36) + 12.5 s. The small ones climb out first, straight after the hare's daisy; then the great ones go home; one ending and one camera trip fewer. Hug from cheek to cheek at least 3.25 s, silence 1 s, grey child at least 2 s, his face with the daisy at least 1.5 s. No gesture is played faster.
 Here: the scene begins in the close view in which s18 ends, one unbroken movement across the cut. The whole living page is seen ONCE, on the way back: about 2 s near its slowest, never a stop, all running jokes alive and at their clearest just then; the time comes from the leaves or the dark. New 3D pictures go into a new folder.
 longest length 13 s
+
+## SECOND ROUND (29 December, night), after the director and a fresh viewer had watched the three together. It outranks everything above it where they differ.
+The line is clear, the joins are clean, the hug with the colour moved most and stays as it is. The end still had about 6 s too much in places nobody misses, and the moments that count were hurried or broken. Together about 66 s instead of 72. Fewer beats, never faster gestures.
+Here: there is no last hole. The snail turns and goes, the camera goes with it over the edge of the paper. After the clasps half a second less, but the snail touching the book stays readable and the candle goes out as before. flash.py is at its limit of 3.
+longest length 10.5 s

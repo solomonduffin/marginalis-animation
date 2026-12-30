@@ -24,10 +24,10 @@ def bloom(S,P,M,side,rot,h=150.):
 STEM_=(-47.,128.)          # the stem under the hand of the poet (val18.bloom, 'hold')
 def takes(S,t,p,x,y,h,q,f,sw):
     """his open hand comes and closes round the stem, under the hand of the poet; for a moment both hold it; the poet lets go, he draws the flower to him and smells it, and looks up"""
-    P=S.mgfool; x+=pick(p,[(0,0.),(BOTH-.125,-14.),(SMELL+.125,0.),(SMELL+.25,24.),(SMELL+.375,46.)])          # he leans to it; with his flower he goes half a step back: it is clear of the one in the seam
-    if p<BOTH: g=pick(p,[(0,(46.,196.)),(HANDC+.125,(8.,158.)),(HANDC+.25,(-24.,134.))]); q=ik(P,x,y,h,q,False,0,1.,'L',True,g,t); P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openL','openR'),**LOOK); return
-    if p<SMELL: q=ik(P,x,y,h,q,False,0,1.,'L',False,STEM_,t); P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openR',),**LOOK); return
-    n=P.solve(x,y,h,q,False,0,1.,1.,11,t)['head']@np.array([200.,760.,1.]); near=(n[0]-40,n[1]+98); g,r=pick(p,[(0,((STEM_[0]+22,STEM_[1]+4),-6)),(SMELL+.125,((STEM_[0]+58,STEM_[1]+12),-2)),(SMELL+.25,((near[0]-22,near[1]+18),2)),(SMELL+.375,(near,8)),(SMELL+1.,((near[0]+2,near[1]+34),2))]); q=ik(P,x,y,h,q,False,0,1.,'L',False,g,t); M=P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openR',),**LOOK); bloom(S,P,M,'L',r)
+    P=S.mgfool; x+=pick(p,[(0,0.),(HANDC+.125,-10.),(BOTH-.125,-24.),(BOTH,-40.),(SMELL+.125,-14.),(SMELL+.25,24.),(SMELL+.375,46.)])          # he leans to it; with his flower he goes half a step back: it is clear of the one in the seam
+    if p<BOTH: g=pick(p,[(0,(46.,196.)),(HANDC+.125,(8.,158.)),(HANDC+.25,(-24.,134.))]); q=ik(P,x,y,h,{**q,'armL':14,'foreLo':84},False,0,1.,'L',True,g,t); P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openL','openR'),**LOOK); return
+    if p<SMELL: q=ik(P,x,y,h,{**q,'armL':14,'foreL':84},False,0,1.,'L',False,STEM_,t); P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openR',),**LOOK); return
+    n=P.solve(x,y,h,q,False,0,1.,1.,11,t)['head']@np.array([200.,760.,1.]); near=(n[0]-40,n[1]+98); g,r=pick(p,[(0,((STEM_[0]+22,STEM_[1]+4),-6)),(SMELL+.125,((STEM_[0]+58,STEM_[1]+12),-2)),(SMELL+.25,((near[0]-22,near[1]+18),2)),(SMELL+.375,(near,8)),(SMELL+1.,((near[0]+2,near[1]+34),2))]); q=ik(P,x,y,h,{**q,'armL':14,'foreL':84},False,0,1.,'L',False,g,t); M=P.draw(x,y,h,t=t,pose=q,face=f,swap=sw,show=('openR',),**LOOK); bloom(S,P,M,'L',r)
 # ---------------------------------------------------------------- the child on the shell of the snail
 KX,KY,KH=-140.,862.,222.
 HANDK=(KX-57*KH/150,KY-176*KH/150-18)          # its hand, when it stands on tiptoe
@@ -63,7 +63,7 @@ def stance(S,p,t):
 def fool(S,t):
     p=step(t); P=S.mgfool; w=int(round((p-GO)*8))
     if p<STAND:          # to the edge of the picture, before them all, the flower in his hand
-        i=min(w,4); x=[96,14,-68,-150,-228][i]; e=(1,-1)[i%2]; y=542+.7*i-(0,12)[i%2]; q=dict(torso=-6,head=0,legL=26*e,legR=-26*e,shinL=-24*(e<0),shinR=-24*(e>0),armL=34,foreL=70,armR=-10+22*e,foreRo=-14); VA.zonec.ground(S,x,y,150,11,.42)
+        i=min(w,4); x=[96,14,-68,-150,-228][i]; e=(1,-1)[i%2]; gy=542+.7*i; y=gy+26-(0,10)[i%2]; q=dict(torso=-6,head=0,legL=26*e,legR=-26*e,shinL=-24*(e<0),shinR=-24*(e>0),armL=34,foreL=70,armR=-10+22*e,foreRo=-14); VA.zonec.ground(S,x,gy,190,11,.42)
         M=P.draw(x,y,FH,t=t,pose=q,swap=CONTENT,show=('openR',),**LOOK); bloom(S,P,M,'L',-12); return
     x,y,sq,q,sw=stance(S,p,t)
     if p<TAKEH+.125: S.points([(XE+4,YE)],[(120,16)],(.10,.09,.04,.42))

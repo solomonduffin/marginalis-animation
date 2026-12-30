@@ -93,8 +93,8 @@ def sewn(S,pts,k=1.,width=12.,z=0,shadow=.38,lift=1.,fray=True,smoothing=True,v0
     return yarn(S,pts,width,True,shadow,fray,k,v0,tint,lift)
 # ================================================================ where it comes from: out of the seam on his own breast (bake_seam.py: seam_open.png; the standing Fool wears the same seam in torso_seam.png)
 SEAMAT=(330.,330.); SM=(-611.,164.)          # the middle of the open seam in the pixels of his torso; about where that is on the page
-NEEDLE=(-672.,214.)          # the stick of the Marotte in his lap, above his other hand
-def DRAWP(p): return pick(p,[(0,(-505.,285.)),(PLUCK-.25,(-512.,276.)),(PLUCK-.125,(-574.,240.)),(DRAW,(-572.,232.)),(DRAW+.125,(-552.,226.)),(DRAW+.25,(-528.,217.)),(DRAW+.375,(-500.,207.)),(DRAW+.5,(-472.,197.)),(DRAW+.625,(-452.,190.)),(TIE-.125,(-500.,150.)),(TIE,(-574.,150.)),(TIE+.125,(NEEDLE[0]+26,NEEDLE[1]-14))])          # out of the seam, as long as his arm; then over to her
+NEEDLE=(-724.,184.)          # the stick of the Marotte in his lap, above his other hand
+def DRAWP(p): return pick(p,[(0,(-505.,285.)),(PLUCK-.25,(-512.,276.)),(PLUCK-.125,(-574.,240.)),(DRAW,(-572.,232.)),(DRAW+.125,(-550.,236.)),(DRAW+.25,(-522.,242.)),(DRAW+.375,(-486.,244.)),(DRAW+.5,(-446.,240.)),(DRAW+.625,(-414.,232.)),(TIE-.125,(-470.,240.)),(TIE,(-560.,226.)),(TIE+.125,(NEEDLE[0]+58,NEEDLE[1]+8))])          # out of the seam, as long as his arm; then over to her
 def thread(S,S17,t,p):
     """the seam of the blue jacket is a little open: a row of stitches of red wool, two of them slack, and of the third the thin end hangs down. He takes it between his fingers and draws it out, longer and longer"""
     M=S.F.M['torso']; O=np.array([S17.OX,S17.OY]); at=lambda x,y:(M@np.array([SEAMAT[0]+x/3.,SEAMAT[1]+y/3.,1.]))[:2]-O; c=S.cc          # at: the pixels of seam_open.png, from its middle
@@ -103,7 +103,7 @@ def thread(S,S17,t,p):
     w=1.6*math.sin(p*2.6); a,b=at(-34,22),at(30,44)          # it comes up through its hole, goes over the open seam once, slack, and from there it hangs
     if p<PLUCK: q=[a,at(0,46),b+[1,2],b+[4.5,12],b+[3.5+w*.3,26],b+[6+w*.6,42],b+[4+w,57]]; yarn(S,[tuple(v) for v in q],2.9); return
     f=np.array(DRAWP(p)); k=pick(p,[(0,.16),(DRAW,.35),(DRAW+.125,.55),(DRAW+.25,.75),(DRAW+.375,.9),(DRAW+.5,1.)]); L=np.hypot(*(f-b)); m=b*.5+f*.5+[0,.14*L]
-    e=[(9,34),(4+w,84),(-3+w,132),(2+2*w,178)] if p<TIE+.125 else [(-24,26),(-44,16),(-46,2),(-22,6),(-14,30),(-20+w,70)]          # at the end it goes once round her stick
+    n=np.array(NEEDLE)-f; e=[(9,34),(4+w,84),(-3+w,132),(2+2*w,178)] if p<TIE+.125 else [n+[14,-7],n+[-12,-4],n+[-13,5],n+[13,3],n+[14,11],n+[-11,14],n+[-12,22],n+[8,24],n+[20+w,52]]          # at the end it goes once round her stick
     yarn(S,[tuple(a),tuple(at(0,42)),tuple(b),tuple(m),tuple(f)]+[tuple(f+np.array(z)*k) for z in e],3.4); S17_.gripfist(S)
 # ================================================================ the sewing. Stitch i: prick left at ST0+i*GAP, through and over to the right by +.375, everybody pulls at +PULL
 def T_(i): return ST0+i*GAP
@@ -222,8 +222,8 @@ def seam(S,T,t,p):
             try: S.needle=TR.sew(S,T,done(p),N,width=11.)
             finally: KP.thread=t0
 def falls(p,Q):
-    """the thread when they go: each end goes with the one who holds it, the middle slips out of his hand"""
-    d=dropped(p); W=['needle',None,None,None,None,None,'angel','angel']+[r[0] for r in ROW1]+['rabbit']*9; return [(a,b+min(600.,d if w is None else max(d,off(p,w)) if w!='needle' else off(p,w))) for (a,b),w in zip(Q,W)]
+    """the thread when they go: each end goes with the one who holds it. He has opened his hand: between the Marotte and the angel it hangs at once in one slack bow, lies down on the ground and slides away after them; nothing holds it up at his leg"""
+    W=['angel','angel']+[r[0] for r in ROW1]+['rabbit']*9; R=[(a,b+min(600.,off(p,w))) for (a,b),w in zip(Q[6:],W)]; A=np.array([Q[0][0],Q[0][1]+min(600.,off(p,'needle'))]); B=np.array(R[0]); old=np.array(Q[:7],float); g=np.r_[0,np.cumsum(np.hypot(*np.diff(old,axis=0).T))]; u=np.linspace(0,1,12); o=np.stack([np.interp(u*g[-1],g,old[:,k]) for k in(0,1)],1); w=pick(p,[(0,0.),(LEAVE,.45),(LEAVE+.125,.85),(LEAVE+.25,1.)]); n=A+(B-A)*u[:,None]; n[:,1]=np.minimum(n[:,1]+300*4*u*(1-u),np.maximum(512+min(off(p,'needle'),off(p,'angel')),n[:,1])); q=o*(1-w)+n*w; return [A]+[tuple(v) for v in q[1:-1]]+R
 def front(S,T,t,p):
     """the thread through all the hands, the daisy, and the Marotte, who is the needle"""
     h=heave(p); e=after(p); f1,f2=S.fist
