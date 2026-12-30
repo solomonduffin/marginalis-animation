@@ -39,6 +39,8 @@ Do not repair these unasked; they are here so that you do not make them worse.
 - s18: hell-mouth, the Reader's hand and the Geometer go home within 2.5 s, the Geometer is easily missed; at 13.5 one does not see him get up.
 - s02: his shoes come close to the snail when he goes behind it (24.5 to 25.3). s23: one front leg of the front pig is dark and looks loose.
 - s06: one oval shadow between his feet (1.4 to 7.75 s), leaf jumps at 20.75 s. s07: the glow that calls him is weak on gold.
+- **A stranger who saw the whole film (29 December, 20:50; film times)** understood the Fool from beginning to end. Their points, all in scenes Solomon has not named: the sun with puffed cheeks that screams (4:27 to 4:30) is the most childish moment left; the paper devils (4:58 to 5:14) are one joke too long; the chase (4:32 to 4:42) is small and crowded; in s15 people change places at 6:48.4, and at 6:43.1 a step is missing; the brush in his hand at 9:35.7 comes from nowhere.
+- **Can be misread:** the many-headed god (5:15) comes straight after the devils; the dotted signs on the Reader's banners look faintly like Hebrew letters when small, and the white sketch face of the Fool (8:47 to 8:58) has a stronger nose than his painted one. To be decided before a public showing.
 - A small brown sow with two riders still runs through s30: another drawing than the pig Solomon threw out; leave her until Solomon says something.
 
 **When Solomon gives the go ahead for full quality:** `edit/quality.json` to "full"; measure one frame of each Blender scene first; scenes that lie inside one another as pictures must be rendered in the order of the joins below.
