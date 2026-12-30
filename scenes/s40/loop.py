@@ -30,8 +30,8 @@ vec3 lev(vec2 w,float d,float rp){ vec2 u=vec2(w.y/(2.*PI),(w.x-lr)/L); float l=
   float k=.55*textureLod(pid,u,max(0.,l-2.)).r+.45*(1.-min(rp/1.9,1.)); return mix(o,textureLod(gold,u,l).rgb*1.4,smoothstep(k,k+.16,ou*1.16)); }
 vec3 one(vec2 p){ float a=L/(2.*PI); vec2 m=cl(vec2(1.,0.)-dv(p,c)); vec2 w=cl(p)+a*vec2(m.y,-m.x)-vec2(Z0,0.); vec2 d=dv(vec2(1.,0.),p)+a*vec2(dv(vec2(1.,0.),p-c).y,-dv(vec2(1.,0.),p-c).x); float D=length(d);
   if(intro<.5) return lev(w,D,length(p));
-  float r=exp(w.x); vec2 e=vec2(cos(w.y),sin(w.y)),q=r*e; float ro=textureLod(rho,vec2(w.y/(2.*PI),.5),0.).r,R=.93,h=ro*g0,rg=ro*g;      // the panes round the hub make way: what was between hub and rim is now between room and rim
-  float rs=r<R?h+max(r-rg,0.)*(R-h)/(R-rg):r; vec2 u=rs*e/pu*.5+.5; float el=(R-h)/(R-rg);
+  float r=exp(w.x); vec2 e=vec2(cos(w.y),sin(w.y)),q=r*e; float ro=textureLod(rho,vec2(w.y/(2.*PI),.5),0.).r,R=.93,h=ro*g0,rg=ro*g;      // the panes round the hub make way: half of them slip behind the gold front, the others are pushed towards the rim
+  h+=.5*(rg-h); float rs=r<R?h+max(r-rg,0.)*(R-h)/(R-rg):r; vec2 u=rs*e/pu*.5+.5; float el=(R-h)/(R-rg);
   vec3 o=textureLod(plate,vec2(u.x,1.-u.y),max(0.,log2(float(textureSize(plate,0).y)*.5/pu.y*D*r*px*(r<R?mix(1.,el,.5):1.)))).rgb;
   o*=1.-.6*smoothstep(g0,g0*1.6,g)*exp(-max(r-rg,0.)/(.02+.10*g));
   vec2 s=q/g/su*.5+.5; float k=max(abs(s.x-.5),abs(s.y-.5))>.499?0.:textureLod(sil,vec2(s.x,1.-s.y),max(0.,log2(float(textureSize(sil,0).y)*.5/su.y*D*r/g*px))).r;
@@ -45,7 +45,7 @@ def setup(S):
     def rep(f): t=S.tex(cv2.cvtColor(cv2.imread(PL+f),cv2.COLOR_BGR2RGBA),key='s40'+f); t.repeat_x=t.repeat_y=True; return t
     S._lt=rep('level.png'); S._lg=rep('level_gold.png'); S._li=rep('pane_id.png'); S._lpl=S.tex(PL+'pause.png'); S._lsi=S.tex(PL+'sil.png')
     a=cv2.imread(PL+'sil.png',0); n=len(a); R=S._lp['sil'][0]; th=(np.arange(720)+.5)/720*2*np.pi; rr=np.linspace(0,.995,1500); v=a[((1-rr[:,None]*np.sin(th))*n/2).astype(int).clip(0,n-1),((1+rr[:,None]*np.cos(th))*n/2).astype(int).clip(0,n-1)]>127; ro=rr[1499-np.argmax(v[::-1],0)]*R; _RHO=float(ro.mean())
-    b=np.full((4,720,4),255,np.uint8); b[...,:3]=np.round(ro*255).clip(0,255)[None,:,None]; t=S.tex(b,key='s40rho')      # alpha full: tex() multiplies by it; t.repeat_x=True; S._lr1=t
+    k=np.exp(-(np.arange(-12,13)/5.)**2); ro=np.convolve(np.concatenate([ro[-12:],ro,ro[:12]]),k/k.sum(),'valid'); b=np.ones((2,720,4),'f4'); b[...,:3]=ro[None,:,None]; t=S._gl.texture((720,2),4,b.tobytes(),dtype='f4'); t.repeat_x=True; S._lr1=t
 def draw(S,t,base,**kw):
     """base: the texture of the filmed window while it still moves (t < TF), else None"""
     q=S._lp; z=Z(t); ip=1. if z<1.75 else 0.

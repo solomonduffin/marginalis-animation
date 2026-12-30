@@ -246,7 +246,7 @@ def fool(S,t):
         ST=dict(root=(0,0,0),torso=-6,head=-12,legL=10,shinL=-4,legR=-10,shinR=-4,armL=14,foreLo=10,armR=-34,foreR=-52,crest=-6)
         A=beats(t,[dict(t=SNAIL,pose=ST,face='happy',mface='calm',swap={'eyes':'downleft','m_eyes':'left'},T=-2,grip=240),
             dict(t=BOW,pose=dict(root=(-6,0,0),torso=-40,head=2,legL=16,shinL=-4,legR=-8,shinR=-6,armL=40,foreLo=-104,armR=-70,foreR=-40,crest=-26),face='happy',mface='happy',swap={'eyes':'downleft','m_eyes':'left'},T=-52,grip=420,mv=2,ant=False),
-            dict(t=BREATH,pose=dict(SHOULD,torso=-4,head=4),face='happy',mface='happy',swap={'eyes':'left','m_eyes':'left'},T=SHT,grip=SHG,mv=2,ant=False),
+            dict(t=BREATH,pose=dict(SHOULD,torso=-4,head=4),face='happy',mface='happy',swap={'eyes':'downleft','m_eyes':'left'},T=SHT,grip=SHG,mv=2,ant=False),
             dict(t=NOTICE,pose=dict(SHOULD,torso=6,head=-10,armL=50,foreLo=-147,crest=16),face='curious',mface='happy',swap=dict(eyes='left',brows='up',m_eyes='left'),T=SHT,grip=SHG,mv=3,ant=False)],soft=.4)      # up goes his head: somebody looks at him!
         put(TX+20,A['pose'],T=A['T'],grip=A['grip'],arm='openL',flip=True,face=A['face'],swap=A['swap'],mface=A['mface']); return
     # upright, with a spring in it, the Marotte on his shoulder: over the grass behind the snail and in behind the first trunk. She looks back
@@ -410,8 +410,8 @@ def eyes(S,t):
     """ONE pair opens in the dark and looks at him (the first pair of scene 03: bake_eyes.py). That is why he goes in. It shuts before he is there"""
     p=step(t); n=int(round((p-EYES)*8)); m=int(round((p-SHUTS)*8))
     if n<0 or m>4: return
-    o=1. if m<3 else (.6,.25)[m-3]; k='half' if n==0 or m==0 else 'shut' if m>0 else 'open'; S.points([[EX,EY],[EX,EY]],[[150,96],[90,60]],[(.02,.05,.05,.55*o),(.02,.05,.05,.45*o)]); S.sprite(C+f'eyes_{k}.png',EX,EY,scale=EK*(1.12 if n==1 else 1.),opacity=o)
-EK=.30
+    o=1. if m<3 else (.6,.25)[m-3]; k='half' if n==0 or m==0 else 'shut' if m>0 else 'open'; S.points([[EX,EY],[EX,EY]],[[150,96],[90,60]],[(.02,.05,.05,.55*o),(.02,.05,.05,.45*o)]); S.sprite(C+f'eyes_{k}.png',EX,EY,scale=EK*(1.12 if n==1 else 1.),opacity=o,tint=(1.14,1.10,1.))
+EK=.34
 def closing(S,t):
     """the old trunk of the hand-over, in its old place"""
     if t<DUR-.32: return

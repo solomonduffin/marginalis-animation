@@ -22,7 +22,7 @@ def frame(t):
     if t<V.DV+.3:
         P,w,v,K,g,fa=V.dive(t); SK.hide_render=True; camera(K); lit=np.repeat(v[:,None],V.NT,1); w=w*(1+(1-g)*(1.25*(1-fa)**2.2-.62*fa)); gr=.96*np.clip((fa-.22)/.55,0,1)**.8*(1-g)*(1-lit); KEY.data.energy=4300*1.9*(1-.45*g); BNC.data.energy=46; RIM.data.energy=500; SUN.data.energy=FI2.data.energy=0; RO.hide_render=False
     else:
-        X,gone,P,w,fil,m,K=V.form(t); camera(K); q=V.ramp(t,V.LOOSE0+.3,V.LOOSE1); d=(P-K[0])@K[3]; o0=float(-K[0]@K[3]); fa=np.clip((d-o0)/9.+.5,0,1); gr=q*.96*np.clip((fa-.22)/.55,0,1)**.8; w=w*(1+q*(1.25*(1-fa)**2.2-.62*fa)); lit=np.zeros_like(w); SUN.data.energy=5.0*(1-q); FI2.data.energy=(.10+.50*V.ramp(t,9.7,10.1)*(1-V.ramp(t,10.6,10.9)))*(1-q); KEY.data.energy=4300*1.9*q; BNC.data.energy=46*q; RIM.data.energy=500*q
+        X,gone,P,w,fil,m,K=V.form(t); camera(K); q=V.ramp(t,V.LOOSE0+.3,V.LOOSE1); d=(P-K[0])@K[3]; o0=float(-K[0]@K[3]); fa=np.clip((d-o0)/9.+.5,0,1); gr=q*.96*np.clip((fa-.22)/.55,0,1)**.8; w=w*(1+q*(1.25*(1-fa)**2.2-.62*fa)); lit=np.zeros_like(w); SUN.data.energy=5.0*(1-q); FI2.data.energy=(.10+.85*V.ramp(t,9.6,10.1)*(1-V.ramp(t,10.75,11.1)))*(1-q); KEY.data.energy=4300*1.9*q; BNC.data.energy=46*q; RIM.data.energy=500*q
         SK.hide_render=bool(gone.min()>.5)
         if not SK.hide_render: set_grid(sk,X); fv.outputs[0].default_value=fil[0]*1.01; f3.outputs[0].default_value=fil[1]*1.01; ag.data.foreach_set('value',gone.astype(np.float32).ravel()); sk.update()
         RO.hide_render=False

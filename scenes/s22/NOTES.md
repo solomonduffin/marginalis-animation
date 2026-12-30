@@ -73,6 +73,7 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - `tools/acting.py` finds nothing to measure here.
 
 ## Weak points
+- At full size, since version 3: a square edge at red's right shoulder while he holds the jug at his belly (6.375, 6.5), and a pale scrap of cloth at the right rim of the woman's basket.
 - Red mows only three strokes; from 3.5 he is busy with the drink and bends to his scythe at the cut.
 - She raises the jug while he is still in his last stroke: two movements side by side for half a second. The second man mows without a stop.
 - The men stay on their spot; their feet do not step. When red stands he still looks half kneeling. His eyes are under the hat: he acts with arm, hat and body.

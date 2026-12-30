@@ -65,7 +65,7 @@ First: the wide valley, after a hard cut from the blue winter evening of s24. It
 - AI viewers misread: a white butterfly on the white page, a closed book as a brown box, the back of a bald head as a helmet, two men turning away at once. A somersault was a knot of limbs. An exit of half a second was not seen; it needs three.
 
 ## Weak points
-- MEASURED
+- Measured on the final of 18:51: acting.py PASS (9 faces, 0 too short), flash.py ok (2.5 a second at 14.9 s). No stranger has seen the second round (eyes, new throw, page into the book), nobody has heard its sound.
 - The dog cannot turn its head: "she is a stick" is told with nose up, hop and crouch.
 - While it crouches the page lies close to its paws.
 - The man in blue turns round in one pose (17.0), and his small book becomes the large red one in one pose (18.25).

@@ -527,8 +527,8 @@ def void(S,t):
     """RG to LOOSE1: the hole, the waves, the net of 246 threads"""
     S.shader(ROOM,dict(k=.35,c=(0.,.05),n=0.)); w=tl.ramp(t,V.DV-.32,V.DV)*(1-tl.ramp(t,*V.WAVEOUT))
     if w>0: waves(S,t,w)
-    op=1-tl.ramp(t,V.DV-.16,V.DV+.16) if t<4.5 else 1.
-    if op<=0 or 4.5<t<V.RISE[0]-1e-6: return
+    op=1-tl.ramp(t,V.DV-.16,V.DV+.16) if t<4.2 else 1.
+    if op<=0 or 4<t<V.RISE[0]-1e-6: return
     p=f'{V6}{round(t*24):05d}.png'; key=(p,None,0)
     if S._last and S._last[0]!=key: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
     if not S._last: S._last=(key,S.tex(np.asarray(Image_open(p).convert('RGBA')),key='plaster'))

@@ -3571,3 +3571,35 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **18:28  s32.** Version 4: the hole leaves the picture, he falls through pure stars
 
 [watch the clip](s32/1828_s32.mp4)
+
+**18:28  s21.** Version 4, second round: The falcon flies wide round, no pointing arm
+
+[watch the clip](s21/1828_s21.mp4)
+
+**18:35  s02.** s02: final version 27
+
+[watch the clip](s02/1835_final.mp4)
+
+**18:37  s22.** s22: final version 12
+
+[watch the clip](s22/1837_final.mp4)
+
+**18:37  s22.** Version 4, second round: He drinks in peace while the hare runs through
+
+[watch the clip](s22/1837_s22.mp4)
+
+**18:49  s40.** s40: final version 11
+
+[watch the clip](s40/1849_final.mp4)
+
+**18:49  s24.** s24: final version 11
+
+[watch the clip](s24/1849_final.mp4)
+
+**18:49  s24.** Version 4, second round: Snow, ends quietly, 9.4 s
+
+[watch the clip](s24/1849_s24.mp4)
+
+**18:51  s02.** s02: final version 28
+
+[watch the clip](s02/1851_final.mp4)
