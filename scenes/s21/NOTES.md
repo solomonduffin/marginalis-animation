@@ -5,7 +5,7 @@ First of the four pictures (s21 to s24) before the story begins. The May page of
 ## What happens (scene seconds)
 - 0.0 the untouched painting. From frame 1 the water moves; 0.25 the ferryman lifts his pole, 0.375 a push; lute, flute, the riders walk from 0.5. At 0.5 the painter's bird on the glove opens its wings and becomes ours, 0.75 folded. 1.0 the stork picks in the grass, the man in blue drinks.
 - **The greeting, 1.625 to 3.25.** 1.625 hand from the reins, 2.0 the white horse stops, 1.875 hat off, held high 2.25 to 2.875, 3.25 on again. Her answer: 2.125 she lifts her head, 2.375 the hand leaves the strings, up and one wave, 3.5 down again.
-- **The falcon, 3.5 to 5.375.** 3.375 opens its wings, 3.5 thrown, before the blue trees 3.9, over the fields 4.1, low above the boughs of the boat 4.25 to 4.6 (never down to it; leaves shake 4.375), up and home, 5.25 on the glove, wings open until 5.5. **She plays again from 3.625**, the others never stop.
+- **The falcon, 3.5 to 5.375.** 3.375 opens its wings, 3.5 thrown, before the blue trees 3.9, one wide round high over barn and meadow, farthest at 4.5 before the castle (always far above the boat), home, 5.25 on the glove, wings open until 5.5. **His arm sinks after the throw (3.75 to 4.0), the hand rests in the horse's mane, and comes up again from 4.875** (held out all the time it read as pointing). **She plays again from 3.625**, the others never stop.
 - **The swan, from 5.1**: crosses the front from the left with an open wake. The riders walk on from 3.5 and are still in the picture at the cut.
 - Pushes of the ferryman: 0.375 and every 1.5 s, five of them; the boat goes 70 px of the painting with each. The man in blue drinks at 1.0, 3.25, 5.5. Stork again 5.125.
 - The shadow of a cloud wanders over the far meadow. Camera: one slow push, 0.4 to 6.4, straight ahead.
@@ -21,15 +21,15 @@ First: the picture on the page in s01. s01 reads `out/handover/s21_first.png`: t
 - hooves on stone, walking, 0.75 to 2.0 and from 3.5; both horses stand 2.0 to 3.5
 - 0.5 small flutter on the glove until 0.75
 - 2.0 bridle, short snort; 1.875 felt hat off, 3.125 on again
-- 3.375 falcon opens its wings, 3.5 thrown; strong wing beats 3.5 to 4.0; 4.0 to 4.25 rush of the dive; 4.375 leaves rustle; 4.7 to 5.1 wing beats; 5.25 lands on leather, ruffles until 5.75. No bell
+- 3.375 falcon opens its wings, 3.5 thrown; strong wing beats 3.5 to 4.0; 4.0 to 4.7 a soft glide, far off; 4.7 to 5.1 wing beats; 5.25 lands on leather, ruffles until 5.75. No bell
 - 5.1 to 6.75 the swan: a soft wash, a stroke about every 0.84 s
 
 ## Sound now
 `audio/cues/s21.json`, 36 cues, made for this picture (version 4). Temporary, heard by nobody, not yet mixed by the builder. The table with the goose: `out/versions/s21_v4_before/cues_s21.json`.
 - River and light wind all through, a little lower during the greeting.
 - Lute: G chord 0.5, D 1.0, G 1.5, D 2.0, rest, G chord 3.625, D 4.125, G 4.625. **5.125, 5.625, 6.125, 6.625: G A B A, the tune of home; its last G is the first string of s22 (0.375).** These four stand 1.625, 1.125, 0.625 and 0.125 s before the cut: if one side moves, move the other.
-- Pushes of the pole, hooves (worked out from `KA`), snort 2.0, one bird 2.5, falcon 3.5, dive 3.95, on the glove 5.25, swan from 5.15.
-- Missing: the flute (no recording), the hat, the leaves at 4.375, the bridle (real harness has small bells, and the small bell belongs to the Marotte). The snort is synthetic.
+- Pushes of the pole, hooves (worked out from `KA`), snort 2.0, one bird 2.5, falcon 3.5, glide 4.05 (soft), on the glove 5.25, swan from 5.15.
+- Missing: the flute (no recording), the hat, the bridle (real harness has small bells, and the small bell belongs to the Marotte). The snort is synthetic.
 
 ## How it is built
 - `scene.py` draws frame 1 to the end. `scene0.py` is an older version and still live: it draws frame 0 and lends some parts. The repaired water and trees fade in over it in the first 2 s.
@@ -48,7 +48,7 @@ First: the picture on the page in s01. s01 reads `out/handover/s21_first.png`: t
 - The brown horse must always cover the hind part of the white one: keep their distance within about 10 P pixels. The man on foot hides the end of the roadway.
 - Falcon, first path: low over riders and bridge. Dark bird on dark ground, nobody would have seen it. Now it crosses blue trees, pale field and sky.
 - The falconer must still be in the picture when the bird comes home: so the riders stop early (`KA` 108) and never hurry.
-- The falcon first dived behind the hoops of the boat: beside the heads of the men it looked for a moment like a bird that lands on the boat. Its lowest point is now above the hoops.
+- The falcon first dived behind the hoops of the boat: beside the heads of the men it looked for a moment like a bird that lands on the boat. Then it passed above the hoops: still too near the lady's hat. Now it never leaves the sky and the far meadow.
 - Built and bad: turned, mirrored, smiling heads, the jug going down to the lap (it now sinks only a hand's breadth), flags, a bending swan.
 - Her raised arm with the whole sleeve exchanged for a narrow one, a patch on her lap and a round cuff: read as a stamp with a bracelet. Leave the painted sleeve alone and draw only what comes out of it.
 - Painted bird dissolving into ours: a ghost. Exchange it inside a movement (wings open).

@@ -1,25 +1,25 @@
-# s40 THE ROSE WINDOW: 21 s, 504 frames
+# s40 THE ROSE WINDOW: 21.375 s, 513 frames
 
-A vision, no Fool. The exact 120-cell (120 rooms, 720 panes, 1200 beams), built of gold and glass, turned in the fourth dimension, in a round gold rim. **The idea in one line: the room you stand in is inside the window you look at; then that goes on without an end, and bends until window and room are one spiral; then black, and gold rings grow.** Everything moves at 24. (Version 4, 29 December: Solomon missed the optical illusion of the version they saw during the pause. The fall that got faster, the whirl and the flying panes are out. That version: `out/versions/s40_v4_before/`.)
+A vision, no Fool. The exact 120-cell (120 rooms, 720 panes, 1200 beams), built of gold and glass, turned in the fourth dimension, in a round gold rim. **The idea in one line: the room you stand in is inside the window you look at; then that goes on without an end, and bends until window and room are one spiral; then the glass goes out, the gold leads stay, and the gold rings grow out of them.** Everything moves at 24. (Version 4, 29 December: Solomon missed the optical illusion of the version they saw during the pause. The fall that got faster, the whirl and the flying panes are out. That version: `out/versions/s40_v4_before/`.)
 
 ## What happens (scene seconds)
 - **0 to 0.35** a round window hangs in the lapis night: gold rim with beads, a rose of painted glass in black lead, brightest in the middle; one small red room in the middle. In the outer panes small beasts (goose, stag, birds, snail, owl).
 - **0.35 to 2.8** the lens steps 34 degrees aside; from 0.8 to 1.8 the flat window swells into a deep one, the red room comes forward as a box. Back to the front.
 - **2.8 to 4.2** the red room grows out of the window towards us. **4.0 to 4.25** its gold front frame passes the lens.
 - **4.25 to 6.0** inside: red glass on every side, an owl, a goose, a heron, a stag in white glass; the window is a small blue flower in the far door and grows.
-- **6.0 to 7.1** the window stands free in the door, rim and all, blue night round it. **7.1 to 8.1 THE IMPOSSIBLE MOMENT, slowed:** the walls of the room we are in draw together BEHIND the window. **8.1 to 8.9** it hangs still in front of the ruby glass.
-- **8.9 to 10.65** in the middle of the window the red room opens, and in its far door is the window. **11.55** its gold front leaves the picture: we are in it, for the second time.
-- **From about 11 to 17.75 THE ENDLESS LOOP** (`loop.py`): window, room, window, one level in a little under three seconds, always the same speed, always sharp. From about 13 the picture bends: a second middle comes in from the right, rim and room open and flow into the window that holds them; from about 14.5 one spiral.
-- **17.75** in one picture black. **To 18.1** nothing at all.
-- **18.1 to 19.3** forty gold rings grow, one after another, each out of its own beam in .38 s, five round ones in the middle first, always once round like a clock hand; alone on black.
-- **18.9 to 19.6** they take the colours of the glass. **19.45 to 20.4** the petals fill with rings, all turns white. **From 20.4** the white weave alone. The lens rises.
+- **6.0 to 6.8** the window stands free in the door, rim and all, blue night round it. **6.8 to 7.7 THE IMPOSSIBLE MOMENT, slowed:** the walls of the room we are in draw together BEHIND the window. **7.7 to 8.3** it hangs still in front of the ruby glass.
+- **8.3 to 10.65** the middle pane of the window opens like a door: behind it is the red room. It grows, and the panes round it make way. In its far door is the window. **11.6** its gold front leaves the picture: we are in it, for the second time.
+- **To 16.6 THE ENDLESS LOOP** (`loop.py`): window, room, window, one level in a little over three seconds, always sharp. **From 12.9** a second middle comes in from above, rim and room open and flow into the window that holds them; **from about 14** one spiral, which slowly comes to rest from 17.
+- **16.6 to 17.9** the panes go out one after the other, the outer ones first. What stays is the gold: beams, leads, beaded rim, one spiral. **17.8 to 19.1** it draws back into the middle.
+- **18.5 to 19.7** out of it forty gold rings grow, one after another, each out of its own beam in .38 s, five round ones in the middle first, always once round like a clock hand.
+- **19.3 to 20** they take the colours of the glass. **19.8 to 20.8** the petals fill with rings, all turns white. **From 20.8** the white weave alone. The lens rises.
 
 ## First and last frame
 - **First:** the window, straight from the front, in the night of s39 (`out/check/dim/s13bg.png`), darker towards the corners.
 - **Last:** 1200 white rings on black-blue, the same picture as in the rounds before (the drawn rings of the last 12 pictures are the same to the last bit).
 
 ## The rings, for s16 (it goes on from them)
-- **Two times.** `scenes/s40/tl.py`, `state(t)`: the only CLOCK. It still runs to 13 (`tl.DUR = 13`, s16 counts from it) and goes on after it. The FILM is `tl.FILM` = 11.25 s: `tl.clock(film second)` is the same up to 7.875 and 1.75 more after it. `tl.FILM` seconds are NOT scene seconds any more: from the black on the scene is later by `LATE` = `loop.T1` - 8 = 9.75 s (`scene.py`). The frames in `ringse/` and `g3/` are counted in film seconds, without `LATE`.
+- **Two times.** `scenes/s40/tl.py`, `state(t)`: the only CLOCK. It still runs to 13 (`tl.DUR = 13`, s16 counts from it) and goes on after it. The FILM is `tl.FILM` = 11.25 s: `tl.clock(film second)` is the same up to 7.875 and 1.75 more after it. `tl.FILM` seconds are NOT scene seconds any more: from `loop.T1` on the scene is later by `LATE` = `loop.T1` - 8 = 10.125 s (`scene.py`). The frames in `ringse/` and `g3/` are counted in film seconds, without `LATE`.
 - `rings.pic(t)` and `rings.tone()` are what s16 bakes (`scenes/s16/bake_rings40.py`, clock); `rings.colour(t)` is the finished picture for s40 only.
 - **What the rings are at clock t >= 12.5 has not changed (checked at 13, 13.25, 13.5, 14.6, and `pic(13)` is equal), so the bake of s16 is still right.** Whoever changes it there, or `four.rings`, `rings.pic`, `rings.tone`, runs that again.
 - They are Hopf circles: x = (sin e cos(b+a), cos e cos a, sin e sin(b+a), cos e sin a), a from 0 to 360; axes x right, y away from us, z up, w. Four shells: e = 20, 38, 56, 74 degrees, with 200, 300, 300, 400 rings; b in 10 petals each, a petal .42, .50, .50, .60 of its place wide, the petals of the second and fourth shell half a place further. `RSH` says which shell a ring is in, `RPOS` where in its petal (0 middle, 1 edge).
@@ -27,13 +27,16 @@ A vision, no Fool. The exact 120-cell (120 rooms, 720 panes, 1200 beams), built 
 - Ground: colour (.0040,.0065,.0200) as in `scene.py`.
 
 ## Sound events
-Written by `out/tmp/s40_cues.py` from `loop.T1` and `loop.Z`: run it again if the times change. 0.0 night, the window hums, glass | 0.8 to 1.8 the flat window swells into rooms | 2.8 to 4.0 the red room comes, very low | **4.17 the gold frame of the red room goes past, we are in** | 7.1 to 8.1 the room closes behind the window | **11.55, 13.02, 14.4, 15.88 a gold frame goes past** (room, window, room, rim) | **17.75 everything stops in one picture** | 18.15 the first ring is seen, the next ones faster, the last begins at 18.9 | 19.95 to 20.4 one shell of rings after the other is in place | 21.0 goes on in s16 without a cut in the sound.
+Written by `scenes/s40/cues40.py` from `loop.T1` and `loop.Z`: run it again if the times change. 0.0 night, the window hums, glass | 0.8 to 1.8 the flat window swells into rooms | 2.8 to 4.0 the red room comes, very low | **4.17 the gold frame of the red room goes past, we are in** | 6.8 to 7.7 the room closes behind the window | 8.3 the middle opens | **11.58, 13.26, 14.84, 16.52 a gold frame goes past** (room, window, room, rim) | **16.6 to 17.9 the panes go out** | 18.4 nearly silent | 18.53 the first ring is seen, the next ones faster | 20.3 to 20.8 one shell of rings after the other is in place | 21.375 goes on in s16 without a cut in the sound.
 The tone that rises for ever and is never any higher (`syn:outsider`) runs slowly through the whole loop: it is the same illusion for the ear. Temporary, nobody has heard it.
 
 ## How it is built
 - **`loop.py` the endless loop**, a shader over one still picture. Its first lines explain the mathematics: one level (window with rim, room, far door) is a tile in the plane of log(z), periodic both ways; the point shown is log p - i a log(1 - p/c) - Z. With c far away it is plain nesting; as c moves into the middle it becomes Escher's Print Gallery. It is moving c, not a, that keeps it free of a seam at every moment.
-- `r40.py tiles` renders the still pictures (`out/frames3d/s40/loop/`), `loopbake.py` makes `assets/plates/s40/loop/` of them (`level.png`, 6144 wide, one level is 10.41 times as large as the next). `r40.py slow A B` renders the slowed passage 6.0 to 9.6 (`out/frames3d/s40/g4/`, frames 144 to 230, clock `loop.moment`).
-- What to turn: `V` speed, `_c` when and how far it bends, `size()` how the red room opens, `T1` the black.
+- **Where it bends there is always ONE place that is stretched** (just beside the second middle). `U0` (when) and the angle in `C()` (from where) are chosen so that this place runs over sky, beads and small panes. If the speed or the times change, look at 12.9 to 14 picture by picture, or run `scenes/s40/pinch.py` again.
+- `r40.py tiles` renders the still pictures (`out/frames3d/s40/loop/`; the sets with `_g` are the gold alone), `loopbake.py` makes `assets/plates/s40/loop/` of them: `level.png` (6144 wide, one level is 10.41 times as large as the next), `level_gold.png`, `pane_id.png` (every pane its own grey, for the order in which they go out), `sil.png`, `pause.png`. `r40.py slow A B` renders 5.4 to 9.0 again (`out/frames3d/s40/g4/`, frames 130 to 216, clock `loop.moment`).
+- **`hold` in `r40.py`:** from 5.6 on no pane in the middle of the window opens any more. Without it four orange panes broke open at 5.8 to 6.3 and the middle went white.
+- What to turn: `V` speed, `_c` when and how far it bends, `size()` how the red room grows, `TG` the panes go out, `T1` the rings.
+- The first round of version 4 (black instead of the gold spiral, the room laid over the middle pane): `out/versions/s40_v4_first/`.
 - Not used any more, kept for the older version: `fall.py`, `shards.py`, `roomgeo.py`, `assets/plates/s40/fall/`.
 - `four.py` the 120-cell (reads `out/check/dim/c120.npz`), the turn, the 1200 rings. `tl.py` the clock. Both numpy only.
 - `glass.py` makes `assets/plates/s40/atlas_<colour>.png` and `bold_<colour>.png`: 4 x 2 five-sided panels for each of five colours out of real pieces of glass (`research/raw/solid3/glass_d, e, g`, Cleveland, CC0): three flowers, one leaf, four beasts. The beasts are cut-outs that are in the film already, turned into brush drawing on white glass. `bold` is the same panel with few plain pieces and broad black leads: small panes use it, so that they are sharp and do not glitter. No letter. (`glass_*`, `soft_*`, `skyglass.jpg` are of the rounds before, not used.)
@@ -61,6 +64,6 @@ The tone that rises for ever and is never any higher (`syn:outsider`) runs slowl
 - `out/frames3d/s40/v1/`, `v2/`, `ringsd/`, the frames directly in the folder, `ringsc/`, `rings/`, `look1` to `look3`: rounds before, not used.
 
 ## Weak points
-- From about 13 the same red flowers and birds come by again on every level: that is the idea, but the glass has only two pictures of beasts there.
-- 18.35 to 19.3: the first rings follow each other so fast that one sees a wheel opening, not forty single rings; at the end of it many thin ones cross in the middle.
-- The Blender pictures to 9.6 are 1280 wide (draft) and enlarged with some sharpening; the loop is made of a sharper still, so it is a little crisper than what comes before.
+- About 13.3 to 13.7 the one stretched place passes over the picture; it is short, but whoever stops the film there sees it.
+- 18.85 to 19.6: the first rings follow each other so fast that one sees a wheel opening, not forty single rings; at the end of it many thin ones cross in the middle.
+- The Blender pictures to 9.0 are 1280 wide (draft) and enlarged with some sharpening; the loop is made of a sharper still.

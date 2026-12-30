@@ -3539,3 +3539,35 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **18:11  s02.** s02: final version 26
 
 [watch the clip](s02/1811_final.mp4)
+
+**18:14  s18.** s18: final version 28
+
+[watch the clip](s18/1814_final.mp4)
+
+**18:18  s19.** s19: preview version 26
+
+[watch the clip](s19/1818_preview.mp4)
+
+**18:19  s28.** s28: final version 14
+
+[watch the clip](s28/1819_final.mp4)
+
+**18:19  s28.** Version 4: no pig; the parade fills the barn, the giant mouth snaps shut, cut
+
+[watch the clip](s28/1819_s28.mp4)
+
+**18:27  s19.** s19: preview version 27
+
+[watch the clip](s19/1827_preview.mp4)
+
+**18:28  s32.** s32: final version 11
+
+[watch the clip](s32/1828_final.mp4)
+
+**18:28  s21.** s21: final version 16
+
+[watch the clip](s21/1828_final.mp4)
+
+**18:28  s32.** Version 4: the hole leaves the picture, he falls through pure stars
+
+[watch the clip](s32/1828_s32.mp4)

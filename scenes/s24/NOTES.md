@@ -1,4 +1,4 @@
-# s24 Winter, the first snow. 9.75 s, 234 frames, one cut (3.625)
+# s24 Winter, the first snow. 9.375 s, 225 frames, one cut (3.625)
 
 Last of the four calm pictures. Two men cut twigs in a winter wood; the first snowflake falls into an open hand; it gets dark; one puts the load on the other's back; they go home to a lit window. Painting: "Gathering Twigs" by Simon Bening.
 
@@ -9,7 +9,7 @@ Last of the four calm pictures. Two men cut twigs in a winter wood; the first sn
 - 1.5 the first snowflake comes down; 1.625 he looks up; 1.75 he lets go of the hook; 2.0 his open hand is out, clear of his body.
 - **2.25 the flake lies in his palm, about 65 px wide. He bends his head to it until 3.5. This is the event: alone in the picture, nothing else falls near him.** 3.375 it is half melted, 3.5 gone.
 
-**Second picture, 3.625 to 9.75: the whole painting, evening begins**
+**Second picture, 3.625 to 9.375: the whole painting, evening begins**
 - 3.625 to 4.375 the older man takes two steps to his friend, who hauls once more. The pole lies far left.
 - 4.25 to 4.375 the younger man turns round (one narrow pose in between), his back to the load.
 - **4.5 the older man stoops to the bundle, 4.625 its thick end comes up to his hand, 4.75 to 5.0 he lifts it, 5.125 it lies on his friend's back**, who gives in the knees and stands again (5.375). 5.25 the cord is over his shoulder.
@@ -18,11 +18,11 @@ Last of the four calm pictures. Two men cut twigs in a winter wood; the first sn
 - Lights answer: a lantern in the boat (6.75), the middle cottage (8.625), one far on the hill (8.875).
 - The evening: daylight until 1.5, a rose strip at the horizon about 4.5 to 7, full blue night at 9.1. Snow lies from about 3.6, first in broad patches.
 - **3.625 to 8.0 nine far geese**, left to right: in the bare tree only until about 4.3, free against the rose sky 4.4 to 6.0, behind the oak, out over the cottage. Second thing the eye finds.
-- **8.5 to 9.5 one crow** (half a second earlier in version 4) comes in low from the right, brakes at 9.125, stands on the top of the bare tree at 9.25. The twig dips, a clump of snow falls (from 9.25). Wings folded at 9.5; then he does not move.
-- 9.5 to 9.75 only snow, smoke and lit windows, then the cut.
+- **The crow of version 3 is out**: it landed and the cut came before it had settled. Its code stays (`CROW=PERCH=99.`).
+- 8.875 to 9.375 only snow, smoke and lit windows, then the cut.
 
 ## First and last frame
-Hard cuts on both sides, nothing to match. First frame: the painting, as in version 2. Last frame: blue night with small gold lights and the crow on the bare tree at the upper right, as before, only the snow on the ground lies in calmer patches. s02 begins with a sunny spring valley; the contrast is wanted (director).
+Hard cuts on both sides, nothing to match. First frame: the painting, as in version 2. Last frame: blue night with small gold lights, the bare tree at the upper right empty (the crow is out), only the snow on the ground lies in calmer patches. s02 begins with a sunny spring valley; the contrast is wanted (director).
 
 ## Sound events
 - Place: cold open air, hardly any wind; from 4 s on softer and softer, as when snow lies
@@ -37,15 +37,14 @@ Hard cuts on both sides, nothing to match. First frame: the painting, as in vers
 - 7.25 to 7.375 latch and door; 7.75 and 8.375 a foot on the sill; 8.625 to 8.75 the door shuts, soft
 - 8.625, 8.875 perhaps two very small answers (the other windows)
 - 3.625 to 8.0 the geese: far calls, thin, wandering from left to right; clearest 4.4 to 6.0
-- 8.5, 8.75, 9.0 soft wing beats from the right; 9.125 he brakes; **9.25 the twig gives, a soft pat of snow**
-- 9.5 to 9.75 the silence of snow, then the hard cut
+- 8.875 to 9.375 the silence of snow, then the hard cut
 
 ## Sound now
 `audio/cues/s24.json`, version 4 (the table of version 3: `out/versions/s24_v4_before/cues_s24.json`). Temporary, and nobody has heard it.
 - One cold wind. It dies down 1.4 to 2.2, holds its breath for the flake, comes back at the cut and gets darker and softer with the snow. It ends with the scene; s02 begins with a lark.
 - Two chops (0.625, 1.25), one creak of the cord (0.35). **One tiny high G on the flake (2.25), then nothing to 3.625.**
 - The lute of s21, slower, a note every 1.31 s: G 3.625, A 4.94, **B on the lamp 6.25**, A 7.56, low G 8.875. Three soft notes for the windows: B 6.25, D 8.625, G 8.875.
-- Two steps (4.0, 4.375), twigs (4.625), the bump on his back (5.125) and a creak; far geese 4.4 to 6.0; steps in snow 5.95 to 8.0; latch 7.25, sill 7.75 and 8.375, door shut 8.75; the crow's wings 8.6 to 9.25, a pat of snow 9.25. The strings of the last two windows are shorter now: all is gone before the cut, which carries nothing on purpose.
+- Two steps (4.0, 4.375), twigs (4.625), the bump on his back (5.125) and a creak; far geese 4.4 to 6.0; steps in snow 5.95 to 8.0; latch 7.25, sill 7.75 and 8.375, door shut 8.75. The strings of the last two windows are shorter now: all is gone before the cut, which carries nothing on purpose.
 - **Left out on purpose:** the lantern in the boat, the last leaf, the second and third pull of the cord. The far crow of the old table at 1.15 is out: it spoilt the silence before the flake.
 
 ## How it is built
@@ -60,7 +59,7 @@ Hard cuts on both sides, nothing to match. First frame: the painting, as in vers
 - The flake at 20 px in the wide picture was missed by a stranger. Near, on an arm that leaves the body, it needs no explaining.
 - The old open arm lay red on red across his chest and looked like a man wiping his coat. The new one starts at the bulge of his right shoulder.
 - Whatever changes hands or turns round is hidden in the cut or done in the open with a pose in between; whole figures mirrored in one pose read as a jump.
-- 8 s was too short for flake, walk and window: these keep their time (to 8.75). Only the crow and the empty snow at the end were shortened (11 to 9.75 s).
+- 8 s was too short for flake, walk and window: these keep their time (to 8.75). Only the end was shortened (11 to 9.375 s).
 - The flakes are drawn by lot up to 11 s (`while t<11.`): with another number every flake of the scene would fall elsewhere.
 - Snow on the walls made the cottage vanish; grey footprints became smudges.
 - The two riders on the hill were painted out: they stood frozen in the night.
@@ -73,5 +72,5 @@ Hard cuts on both sides, nothing to match. First frame: the painting, as in vers
 - His face is the painted one and cannot smile; wonder comes from head, hand and stillness only.
 - From 6.0 to 7.1 first one, then the other passes behind the oak; at 7.0 only a strip of the older man is seen.
 - The younger man leans back while he waits for the load; his legs are the crouching legs of the painting.
-- Door, two far windows and the crow come close together (8.5 to 9.25).
+- Door and two far windows come close together (8.625 to 8.875), then half a second of quiet.
 - The evening is fast: white ground and night within about five seconds.

@@ -16,7 +16,7 @@
 {"t":3.5,"s":"sfx_wings_cloth","g":-10,"in":6.77,"hit":6.87,"rate":0.8,"len":0.6,"a":0.02,"r":0.2,"hp":350,"pan":[[0,-0.7],[0.6,-0.4]],"rev":0.1,"sp":"air","key":"the falcon is thrown","note":"two beats. No bell on it: the only small bell in this film is the Marotte"},
 {"t":3.625,"s":"syn:pluck","g":-16,"k":{"f":196,"d":2.4,"seed":61,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","key":"she plays again","note":"back to the lute as the falcon flies: G, D, G, then the tune of home"},
 {"t":3.8125,"s":"sfx_horse_gallop_bridle","g":-19,"in":7.29,"hit":7.33,"len":0.13,"r":0.06,"hp":170,"pan":-0.65,"rev":0.12,"sp":"stone","note":"hoof of the white horse on the bridge, one step every 27 px of its road (KA)"},
-{"t":3.95,"s":"syn:whoosh","g":-14,"k":{"d":0.5,"lo":500,"hi":5000,"l":-0.35,"r":-0.05,"peak":0.7,"seed":2113},"note":"the dive"},
+{"t":4.05,"s":"syn:whoosh","g":-20,"k":{"d":0.7,"lo":400,"hi":3000,"l":-0.15,"r":0.3,"peak":0.5,"seed":2113},"note":"a long soft glide, far off over the meadow: no dive any more"},
 {"t":4.125,"s":"syn:pluck","g":-17,"k":{"f":294,"d":1.6,"seed":43,"soft":0.6},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"single string: D"},
 {"t":4.375,"s":"sfx_horse_gallop_bridle","g":-19,"in":7.29,"hit":7.33,"len":0.13,"r":0.06,"hp":170,"pan":-0.65,"rev":0.12,"sp":"stone","note":"hoof of the white horse on the bridge, one step every 27 px of its road (KA)"},
 {"t":4.625,"s":"syn:pluck","g":-16,"k":{"f":196,"d":2.0,"seed":64,"soft":0.65},"pan":0.12,"bus":"music","rev":0.2,"sp":"air","note":"bass G"},

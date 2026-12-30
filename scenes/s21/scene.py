@@ -112,7 +112,7 @@ def boat(S,p):
     # the ferryman: five poses to lean into the pole, eight to come up again; the pole runs through his hands
     k=since(p); c=int(round(k*8)); pu,sl=((0,0),(1,-10),(4,-24))[min(2,n8)] if k<0 else ((4,-22),(-2,2),(-7,24),(-10,40),(-11,46),(-10,44),(-7,30),(-2,8),(2,-12),(5,-26),(6,-32),(6,-32),(5,-30))[c%13]
     B=M@about(2130,1092,pu); q=.45*max(0.,-pu)
-    pc(S,'hoops8',M,opacity=w); sh=FLY[0]+.875; shake=3.2*math.exp(-(p-sh)*2.6)*sin((p-sh)*13+.9) if p>=sh else 0.; pc(S,'hedge',M@about(1720,1080,.35*lag+shake),opacity=w); pc(S,'orange_sh',M,opacity=w); pc(S,'pole',B@about(2050,945,q,-.085*sl,sl))
+    pc(S,'hoops8',M,opacity=w); pc(S,'hedge',M@about(1720,1080,.35*lag),opacity=w); pc(S,'orange_sh',M,opacity=w); pc(S,'pole',B@about(2050,945,q,-.085*sl,sl))
     nod=4*(n8%8 in(1,2,3))-2.*(n8%8 in(5,6,7)) if n8>=8 else 0.; pc(S,'third_head',M@about(1432,948,nod)); pc(S,'boat10',M); pc(S,'hullshade',M,opacity=.8*w); pc(S,'oar',M@about(1182,1206,(5.5*sway(1.9,.4)+.09*glide(p)[1])*on))
     h=S.J['new_head']; pc(S,'fer_legs',M); pc(S,'fer_top',B); S.sprite_m(S.I['new_head'],ROOT@B@T(2168,892)@Rt(-pu*.6,.80)@T(-88,-(h['h']-52)))
     # the flute player sways with his tune: one side, hold, the other side, hold
@@ -170,15 +170,15 @@ def riders(S,p):
         if off: j=S.J['r1_hatoff']; S.sprite_m(S.I['r1_hatoff'],ROOT@G@T(-12,-133)@Rt(8-g[1])@T(-j['w']/2,-j['h']/2),z=z); S.sprite_m(S.I['grip'],ROOT@G@T(1,-109)@Rt(2,.85)@T(-20,-20),z=z)
     pc(S,'rider1b',b,z=z)
     if g[0]=='r': pc(S,'r1_rein',b@about(472,480,g[1]),z=z)
-    fa=b@about(376,404,(2.2*sin(A[3]+1.) if A[2] else 0)+keys(p,[(0,0),(3.25,0),(3.375,-13),(3.5,20),(3.625,17),(4.0,5),(4.875,5),(5.0,12),(5.125,14),(5.25,-8),(5.375,-4),(5.625,0),(9,0)]))
+    fa=b@about(376,404,(2.2*sin(A[3]+1.) if A[2] else 0)+keys(p,[(0,0),(3.25,0),(3.375,-13),(3.5,20),(3.625,14),(3.75,-10),(3.875,-32),(4.0,-54),(4.125,-66),(4.25,-63),(4.75,-64),(4.875,-42),(5.0,-6),(5.125,13),(5.25,-8),(5.375,-4),(5.625,0),(9,0)]))
     S.glove=(fa@np.array([309,374,1.]))[:2]
     if not FLY[0]<=p<FLY[1]:        # the painter's own small bird gives way to the same bird, sitting, that will fly
         fw=(1.12,.92,1.08,1.)[int(p*8)%4] if FLY[1]<=p<FLY[1]+.5 or p<1. else 1.+.05*(int(p*8)%11==0); open_=RIDE<=p<RIDE+.25 or FLY[0]-.125<=p<FLY[0] or FLY[1]<=p<FLY[1]+.125
         if p<RIDE: pc(S,'falcon',fa,z=z)      # as the horse starts, it opens its wings to keep its balance and folds them again: from here on it is our bird, without a dissolve
         else: S.sprite_m(S.fal['throw' if open_ else 'sit'],ROOT@fa@T(309,374)@np.diag([.40 if not open_ else .34,(.40 if not open_ else .34)*fw,1.])@(T(-280,-376) if not open_ else T(-280,-336)),z=z)
     pc(S,'r1_arm',fa,z=z); pc(S,'r1_bare' if off else 'r1_head',b@about(436,388,keys(p,[(0,0),(1.75,0),(2.0,9),(3.0,9),(3.25,0),(20,0)])),z=z)
-# ---- the falcon: off the glove, over the river, low above the boughs of the boat (never down to it: no bird comes to the boat), up and home ----
-ROAD=[(t-1.5,*q) for t,*q in ((5.0,None,(6,-30),.30),(5.125,(322,138),0,.36),(5.25,(462,84),0,.42),(5.375,(612,94),0,.45),(5.5,(770,180),0,.46),(5.625,(880,300),0,.47),(5.75,(958,408),0,.48),(5.875,(1050,470),0,.48),(6.0,(1150,455),0,.47),(6.125,(1172,372),0,.46),(6.25,(1050,280),0,.45),(6.375,(850,196),0,.43),(6.5,(622,134),0,.40),(6.625,(412,132),0,.35),(6.75,None,(2,-12),.30),(6.875,None,(2,-12),.28))]
+# ---- the falcon: off the glove, a wide round high over the meadow before the castle, and home. It never comes near the boat: no bird may look as if it lands there ----
+ROAD=[(t-1.5,*q) for t,*q in ((5.0,None,(6,-30),.30),(5.125,(322,138),0,.36),(5.25,(462,112),0,.42),(5.375,(612,104),0,.44),(5.5,(766,116),0,.44),(5.625,(914,150),0,.43),(5.75,(1050,196),0,.42),(5.875,(1172,226),0,.41),(6.0,(1258,216),0,.41),(6.125,(1238,160),0,.41),(6.25,(1096,130),0,.42),(6.375,(872,136),0,.42),(6.5,(622,134),0,.40),(6.625,(412,132),0,.35),(6.75,None,(2,-12),.30),(6.875,None,(2,-12),.28))]
 WING=[(t-1.5,n) for t,n in ((5.0,'throw'),(5.0833,'down'),(5.1667,'up'),(5.25,'mid'),(5.3333,'down'),(5.4167,'half'),(5.5,'stoop'),(5.7917,'mid'),(5.9583,'bank'),(6.2083,'down'),(6.2917,'up'),(6.375,'mid'),(6.4583,'down'),(6.5417,'half'),(6.625,'flare'))]
 def falcon(S,t):
     q=math.floor(t*24+1e-6)/24      # a bird this fast moves on every picture, its wings on every second one

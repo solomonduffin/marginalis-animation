@@ -4,7 +4,7 @@ import json,math
 from kit import *
 from kit.puppet import mat
 import numpy as np, skia, cv2
-DUR=9.75; P='assets/plates/s24/'; C='assets/cut/s24/'; K=1920/4150.; CX,CY=2415.,1451.; F=1600.
+DUR=9.375; P='assets/plates/s24/'; C='assets/cut/s24/'; K=1920/4150.; CX,CY=2415.,1451.; F=1600.
 X0,Y0,X1,Y1=290,268,4552,2640
 sx=lambda X:(X-CX)*K
 sy=lambda Y:(Y-CY)*K
@@ -13,7 +13,7 @@ def zy(Y): return float(np.interp(Y,[a for a,_ in _Z],[b for _,b in _Z]))      #
 # ---- when (seconds)
 UP=.25; HIT=.625; UP2=.875; HIT2=1.25; LEAF=.5; FIRST=1.5; HAND=1.75; LAND=2.25; CLOSE=3.5; CUT=3.625      # the near picture leans in on him until CUT; there the wide one begins
 AT=4.375; TURNB=4.25; GRIP=4.5; UPB=4.75; ONB=5.125; GOB=5.5; GOR=5.75; WIN=5.25
-MANIN=1.; LAMP=6.25; OPEN=7.375; INB=7.75; INR=8.375; SHUT=8.625; FAR2=8.625; FAR3=8.875; BOAT=6.75; GEESE=3.5; CROW=8.5; PERCH=9.25      # the two additions of version 3
+MANIN=1.; LAMP=6.25; OPEN=7.375; INB=7.75; INR=8.375; SHUT=8.625; FAR2=8.625; FAR3=8.875; BOAT=6.75; GEESE=3.5; CROW=PERCH=99.      # the crow of version 3 is out (version 4): the scene ends on snow and lit windows. To bring it back: CROW=8.5; PERCH=9.25; DUR=9.75
 def lin(u): return u
 def lampa(p): return [.26,.46,.66,.84,1.][min(4,int(round((p-LAMP)*8)))] if p>=LAMP else 0.      # the wick catches and grows, half a second
 def dusk(p): return keys(p,[(0,0.),(1.5,0.),(3.4,.13),(5.6,.46),(7.5,.82),(9.1,1.)],ease=lin)      # the snow cloud takes the light first, then the evening comes; a little with every pose

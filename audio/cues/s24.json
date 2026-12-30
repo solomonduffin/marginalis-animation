@@ -1,5 +1,5 @@
 [
-{"t":-0.3,"s":"amb_wind_desolate","g":-16,"in":29.4,"len":10.05,"a":0.8,"r":0.25,"hp":120,"lp":[[0,5200],[3.6,5200],[5.0,2600],[7.0,1300],[9.2,950],[11.3,900]],"bus":"amb","env":[[0,-3],[1.0,-3],[1.7,-2],[2.5,-10],[3.7,-10],[4.4,-2],[5.6,-2],[7.2,-2],[9.2,-1],[10.05,-1]],"note":"ONE PLACE: cold open air. It dies down as the flake falls (1.5 to 2.2), holds its breath while he looks, comes back once and is then wrapped up by the snow: darker and softer to the cut. Nothing of it runs into s02"},
+{"t":-0.3,"s":"amb_wind_desolate","g":-16,"in":29.4,"len":9.675,"a":0.8,"r":0.25,"hp":120,"lp":[[0,5200],[3.6,5200],[5.0,2600],[7.0,1300],[9.2,950],[11.3,900]],"bus":"amb","env":[[0,-3],[1.0,-3],[1.7,-2],[2.5,-10],[3.7,-10],[4.4,-2],[5.6,-2],[7.2,-2],[9.2,-1],[9.675,-1]],"note":"ONE PLACE: cold open air. It dies down as the flake falls (1.5 to 2.2), holds its breath while he looks, comes back once and is then wrapped up by the snow: darker and softer to the cut. Nothing of it runs into s02"},
 {"t":0.35,"s":"sfx_wood_creaks_light","g":-20,"in":15.05,"hit":15.1,"len":0.4,"rate":0.7,"a":0.03,"r":0.15,"hp":200,"lp":3000,"pan":0.15,"note":"the younger man draws his cord tight"},
 {"t":0.625,"s":"sfx_chop_wood","g":-8,"in":3.55,"hit":3.61,"len":0.4,"rate":1.12,"r":0.2,"hp":150,"pan":-0.3,"rev":0.15,"sp":"air","key":"the billhook comes down on the pole","note":"dry"},
 {"t":0.625,"s":"syn:many","g":-15,"k":{"kind":"tock","at":[0,0.625],"g":[1.0,0.9],"p":0.62,"dp":-0.08},"lp":2800,"pan":-0.22,"rev":0.12,"sp":"air","note":"the body of the wood under both chops, 0.625 and 1.25"},
@@ -24,10 +24,8 @@
 {"t":7.5625,"s":"syn:pluck","g":-18,"k":{"f":441,"d":2.4,"seed":93,"soft":0.8},"pan":0.12,"bus":"music","rev":0.35,"sp":"air","note":"tune: A"},
 {"t":7.625,"s":"sfx_paper_heavy_crumple","g":-23,"in":8.38,"hit":8.46,"len":0.24,"a":0.03,"r":0.12,"hp":180,"lp":1600,"pan":0.48,"rep":2,"every":0.375,"note":"7.625 and 8.0, softer: the snow gets deeper"},
 {"t":7.75,"s":"syn:hat","g":-18,"k":{"seed":94},"lp":900,"pan":0.5,"rev":0.2,"sp":"room","rep":2,"every":0.625,"key":"a foot on the sill","note":"first the younger man, then the older one (8.375)"},
-{"t":8.6,"s":"syn:flutter","g":-24,"k":{"d":0.65,"r0":4,"r1":5,"seed":2411,"size":1.4},"a":0.05,"r":0.1,"hp":200,"lp":1800,"pan":[[0,0.8],[0.65,0.6]],"rev":0.2,"sp":"air","note":"the crow comes in, a few soft beats"},
-{"t":8.625,"s":"syn:pluck","g":-21,"k":{"f":294,"d":3.0,"seed":96,"soft":1.0,"damp_":0.998},"len":1.1,"a":0.03,"r":0.4,"lp":1000,"pan":0.0,"bus":"music","rev":0.8,"sp":"air","key":"the window of the middle cottage","note":"WINDOW 2: D, farther off"},
+{"t":8.625,"s":"syn:pluck","g":-21,"k":{"f":294,"d":3.0,"seed":96,"soft":1.0,"damp_":0.998},"len":0.75,"a":0.03,"r":0.35,"lp":1000,"pan":0.0,"bus":"music","rev":0.8,"sp":"air","key":"the window of the middle cottage","note":"WINDOW 2: D, farther off"},
 {"t":8.75,"s":"syn:hat","g":-18,"k":{"seed":97},"lp":600,"pan":0.5,"rev":0.2,"sp":"room","key":"the door is shut","note":"soft, felt more than heard"},
-{"t":8.875,"s":"syn:pluck","g":-22.5,"k":{"f":392,"d":3.0,"seed":98,"soft":1.0,"damp_":0.998},"len":0.85,"a":0.03,"r":0.4,"lp":1200,"pan":-0.35,"bus":"music","rev":1.0,"sp":"air","key":"the window on the far hill","note":"WINDOW 3: G, very far"},
-{"t":8.875,"s":"syn:pluck","g":-21,"k":{"f":196,"d":3.0,"seed":99,"soft":0.8},"len":0.85,"r":0.4,"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"the lute comes home on a low G; gone before the cut"},
-{"t":9.25,"s":"syn:hat","g":-23,"k":{"seed":2412},"rate":0.9,"lp":700,"pan":0.6,"rev":0.2,"sp":"air","key":"the twig dips, snow falls off it","note":"a soft pat. Then half a second of snow, until the lark of s02"}
+{"t":8.875,"s":"syn:pluck","g":-22.5,"k":{"f":392,"d":3.0,"seed":98,"soft":1.0,"damp_":0.998},"len":0.5,"a":0.03,"r":0.3,"lp":1200,"pan":-0.35,"bus":"music","rev":1.0,"sp":"air","key":"the window on the far hill","note":"WINDOW 3: G, very far"},
+{"t":8.875,"s":"syn:pluck","g":-21,"k":{"f":196,"d":3.0,"seed":99,"soft":0.8},"len":0.5,"r":0.3,"pan":0.12,"bus":"music","rev":0.3,"sp":"air","note":"the lute comes home on a low G; gone before the cut"}
 ]

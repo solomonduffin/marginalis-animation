@@ -36,6 +36,6 @@ if __name__=='__main__':
         return i
     for e,f in((lab[0],lab[-1]),(lab[:,0],lab[:,-1])):
         for i,j in {(i,j) for i,j in zip(e,f) if i and j}: P[max(root(i),root(j))]=min(root(i),root(j))
-    P=np.array([root(i) for i in range(n)]); rnd_=np.random.default_rng(5).uniform(0,1,n)[P]; im=(rnd_[lab]*255).astype(np.uint8); im=cv2.dilate(np.where(beam>0,0,im).astype(np.uint8),np.ones((9,9),np.uint8)); cv2.imwrite(O+'pane_id.png',cv2.cvtColor(im[::2,::2],cv2.COLOR_GRAY2BGR)); print('panes',n)
+    P=np.array([root(i) for i in range(n)]); rnd_=np.random.default_rng(5).uniform(0,1,n)[P]; im=(rnd_[lab]*255).astype(np.uint8); im=cv2.dilate(np.where(beam>0,0,im).astype(np.uint8),np.ones((9,9),np.uint8)); cv2.imwrite(O+'pane_id.png',cv2.cvtColor(cv2.medianBlur(im[::2,::2],21),cv2.COLOR_GRAY2BGR)); print('panes',n)
     mp=mosaic('pause'); cv2.imwrite(O+'pause.png',mp[0]); n=1024; R=1.6*A; g=(np.arange(n)+.5)/n*2-1; X,Y=np.meshgrid(g*R/A,-g*R/A); cv2.imwrite(O+'sil.png',cv2.cvtColor((mask(hull,X,Y,1.6)[...,0]*255).astype(np.uint8),cv2.COLOR_GRAY2BGR))
     json.dump(dict(L=L,lr=lr,N=N,sil=[R,R],pause=[mp[2],mp[3]]),open(O+'level.json','w'))

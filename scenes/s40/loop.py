@@ -14,7 +14,7 @@ def ss(a,b,x): u=min(1.,max(0.,(x-a)/(b-a))); return u*u*(3-2*u)
 V=.72       # how fast: a level (2.34) in a little over three seconds; at the end it comes nearly to rest
 _t=np.arange(0,16,.001); _e=lambda a,b:(lambda u:u*u*(3-2*u))(np.clip((_t-a)/(b-a),0,1)); _v=V*_e(.3,2.4)*(1-.65*_e(8.6,10.6)); _Z=np.concatenate([[0],np.cumsum((_v[1:]+_v[:-1])/2*.001)])
 def Z(t): return float(np.interp(t-T0,_t,_Z))
-# the second point comes in from above. Where it melts into the picture there is one place that is stretched; time (U0) and side (2.0) are chosen (research: out/tmp/pinch.py) so that this place runs over sky, beads and small panes, not over plain red glass
+# the second point comes in from above. Where it melts into the picture there is one place that is stretched; time (U0) and side (2.0) are chosen (research: scenes/s40/pinch.py) so that this place runs over sky, beads and small panes, not over plain red glass
 U0=4.6
 _c=tl.spl([(0,6.),(U0-1.4,2.9),(U0,1.),(U0+.5,-.25),(U0+1.,-1.5),(U0+2.6,-3.2),(12.,-5.4)])
 def C(t):
@@ -27,7 +27,7 @@ uniform sampler2D tile,gold,pid,plate,sil,rho; uniform float L,Z0,g,g0,open_,int
 vec2 cl(vec2 z){ return vec2(.5*log(max(dot(z,z),1e-14)),atan(z.y,z.x)); }
 vec2 dv(vec2 a,vec2 b){ return vec2(a.x*b.x+a.y*b.y,a.y*b.x-a.x*b.y)/max(dot(b,b),1e-12); }
 vec3 lev(vec2 w,float d,float rp){ vec2 u=vec2(w.y/(2.*PI),(w.x-lr)/L); float l=max(0.,log2(N/(2.*PI)*d*px)-.25); vec3 o=textureLod(tile,u,l).rgb; if(ou<=0.) return o;
-  float k=.55*textureLod(pid,u,max(0.,l-2.)).r+.45*(1.-min(rp/1.9,1.)); return mix(o,textureLod(gold,u,l).rgb,smoothstep(k,k+.16,ou*1.16)); }
+  float k=.55*textureLod(pid,u,max(0.,l-2.)).r+.45*(1.-min(rp/1.9,1.)); return mix(o,textureLod(gold,u,l).rgb*1.4,smoothstep(k,k+.16,ou*1.16)); }
 vec3 one(vec2 p){ float a=L/(2.*PI); vec2 m=cl(vec2(1.,0.)-dv(p,c)); vec2 w=cl(p)+a*vec2(m.y,-m.x)-vec2(Z0,0.); vec2 d=dv(vec2(1.,0.),p)+a*vec2(dv(vec2(1.,0.),p-c).y,-dv(vec2(1.,0.),p-c).x); float D=length(d);
   if(intro<.5) return lev(w,D,length(p));
   float r=exp(w.x); vec2 e=vec2(cos(w.y),sin(w.y)),q=r*e; float ro=textureLod(rho,vec2(w.y/(2.*PI),.5),0.).r,R=.93,h=ro*g0,rg=ro*g;      // the panes round the hub make way: what was between hub and rim is now between room and rim
@@ -42,10 +42,10 @@ vec4 image(vec2 p){ vec3 o=vec3(0.); for(int i=0;i<4;i++){ vec2 j=vec2(i==0?.125
 def setup(S):
     global _RHO
     S._lp=json.load(open(PL+'level.json'))
-    def rep(f): t=S.tex(cv2.cvtColor(cv2.imread(PL+f),cv2.COLOR_BGR2RGBA)); t.repeat_x=t.repeat_y=True; return t
+    def rep(f): t=S.tex(cv2.cvtColor(cv2.imread(PL+f),cv2.COLOR_BGR2RGBA),key='s40'+f); t.repeat_x=t.repeat_y=True; return t
     S._lt=rep('level.png'); S._lg=rep('level_gold.png'); S._li=rep('pane_id.png'); S._lpl=S.tex(PL+'pause.png'); S._lsi=S.tex(PL+'sil.png')
     a=cv2.imread(PL+'sil.png',0); n=len(a); R=S._lp['sil'][0]; th=(np.arange(720)+.5)/720*2*np.pi; rr=np.linspace(0,.995,1500); v=a[((1-rr[:,None]*np.sin(th))*n/2).astype(int).clip(0,n-1),((1+rr[:,None]*np.cos(th))*n/2).astype(int).clip(0,n-1)]>127; ro=rr[1499-np.argmax(v[::-1],0)]*R; _RHO=float(ro.mean())
-    t=S.tex(np.ascontiguousarray(np.repeat(np.round(ro*255).clip(0,255).astype(np.uint8)[None,:,None],4,2).repeat(4,0))); t.repeat_x=True; S._lr1=t
+    b=np.full((4,720,4),255,np.uint8); b[...,:3]=np.round(ro*255).clip(0,255)[None,:,None]; t=S.tex(b,key='s40rho')      # alpha full: tex() multiplies by it; t.repeat_x=True; S._lr1=t
 def draw(S,t,base,**kw):
     """base: the texture of the filmed window while it still moves (t < TF), else None"""
     q=S._lp; z=Z(t); ip=1. if z<1.75 else 0.

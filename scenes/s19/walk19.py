@@ -9,7 +9,7 @@ def tab(a): return np.array([(a[0]-.7112)*2320/KT,40.+(.0172414-a[1])*2320/KT])
 by=lambda x:1022-20*math.sin((x+500)/330.)+.000045*x*x
 PG=[(560,by(560)+4),(430,by(430)+4),(320,by(320)+4),(205,1019),(122,1027),(54,1057),(8,1112),(-24,1182),(-58,1256),(-108,1326),(-182,1372),(-275,1390),(-372,1395)]          # along the branch, down the foot of the page, over the edge, level on the wood
 _e=np.array([math.cos(math.radians(31)),math.sin(math.radians(31))]); END=np.array([.55-1.10*_e[0]+.80*_e[1],-1.10*_e[1]-.80*_e[0]])+.0291*_e          # where the modelled snail stands (book3d19.SNP)
-WX=[(W0,.6265),(7.25,.545),(8.,.405),(8.6,.27),(9.,.17),(9.375,.075),(9.75,.035),(TJ-.04,float(END[0]))]; WY=[(W0,-.6025),(7.25,-.630),(8.,-.652),(8.6,-.662),(9.,-.695),(9.375,-.80),(9.75,-1.05),(TJ-.04,float(END[1]))]          # where it stands and when: always in the picture of the moving camera (pull19.py)
+WX=[(W0,.6265),(7.25,.545),(8.,.405),(8.6,.27),(9.,.17),(9.375,.075),(9.75,.035),(TJ-.04,float(END[0]))]; WY=[(W0,-.6025),(7.25,-.630),(8.,-.652),(8.6,-.652),(9.,-.668),(9.375,-.765),(9.75,-1.035),(TJ-.04,float(END[1]))]          # where it stands and when: always in the picture of the moving camera (pull19.py)
 def _spl(Q,n=40):
     P=np.array(Q,float); q=[P[0]*2-P[1],*P,P[-1]*2-P[-2]]; o=[]
     for i in range(len(P)-1):

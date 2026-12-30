@@ -7,9 +7,9 @@ Everybody works from the first to the last picture. One thing leads at a time, a
 - **0 to 3.4 the two mowers in turn.** The blade starts through the grass, red at .125, 1.625, 3.125 (this one takes two rows), the second man at .75, 2.25, 3.75, 5.25, 6.75; three poses each. Every stroke takes a row of standing grass and lays it down as a pale swath.
 - **0.625 to 2.75 the woman** comes out from behind the hay (basket on her head, a pale stoneware jug in her hand), walks behind the boy down into the meadow and grows, stops an arm's length from red. **2.875 to 4.0 she lifts the jug** high while he makes his last stroke; from 4.125 she holds it out to him.
 - **3.5 red stands up**, hat towards her. **3.75 to 4.375 he wipes his brow** with the sleeve (on the brow 3.875 to 4.25, the hat is pushed up). The other mows on.
-- **4.375 to 4.625 both hold the jug** (contact 4.5 and 4.625). 4.75 he has it before his breast, **4.875 to 5.75 he drinks**, head back, jug tipped up (as long as before: Solomon likes it).
+- **4.375 to 4.625 both hold the jug** (contact 4.5 and 4.625). 4.75 he has it before his breast, **4.875 to 6.125 he drinks**, head back, jug tipped up, and lets nothing disturb him (Solomon likes the drinking).
 - **5.0 the hare.** The grass shakes from the second man's blade to the left (4.5 to 4.95); two ears and a head come up between the men (5.0 to 5.375), the butterflies get up, it leaps (5.5), runs across the mown swath and **between red's legs** (5.75 to 6.0: before the rear leg, behind the front leg).
-- **5.875 red starts up**, the drink splashes (5.875 to 6.25), he holds the jug at his belly and his hat goes after the hare (to 6.5). The woman throws up her free arm (5.875 to 6.25).
+- **He drinks on while it runs through under him**; 6.25 the jug sinks to his belly. **The woman only turns her head after the hare**: to the right 5.625 to 6.0, to the left 6.375 to 6.625, one hand on the basket, the other hanging, mouth shut. Nothing is spilled. (Splash, thrown-up arm and round mouth of version 3 are out: Solomon wants no exaggerated reactions.)
 - The hare goes under the horses' noses (6.125 to 6.5) and out at the left (6.875). The grey throws up its head (5.875 to 6.75), the bay lifts its nose.
 - **6.625 to 6.875 he gives the jug back** (contact 6.75 and 6.875), 7.0 bends down to his scythe: the cut falls into this. 6.75 the second man's blade goes through the grass.
 - All the time: boy and cart one forkful every 2.5 s (hay reaches the cart at .75, 3.25, 5.75; the fork comes up with new hay at 2.0, 4.5, 7.0), the raker one pull every 1.25 s, the grey crops, the bay nods. Two butterflies 1.5 to 2.75 and 5.0 to 7.1. The shadow of one cloud goes over the meadow from left to right.
@@ -26,18 +26,17 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - the grey horse crops grass: small tugs about every 0.6 s until 5.7
 - 0.75 to 2.75 her steps in grass, soft, one every 0.25 s; a little water in a jug at 3.125 and 4.25
 - 3.5 to 3.875 red sets the scythe upright: wood, iron on the ground at 3.875; 3.875 to 4.25 cloth over skin, a breath out
-- 4.5 his hand on the stoneware; **5.0 to 5.75 three gulps** (5.0, 5.25, 5.5)
+- 4.5 his hand on the stoneware; **5.0 to 6.0 five gulps**, one every 0.25 s; 6.3 he breathes out
 - 4.5 to 4.95 a rustle running from right to left; 5.0 it stops, ears up; **5.5 the hare leaps out**, stalks fly; paws land at 5.75, 6.25, 6.75, from the middle to the left edge
-- **5.875 red starts up: a splutter, water splashes, iron ring on the scythe**; her short "oh!"
 - 5.875 to 6.125 the grey throws up its head: snort, harness; 7.0 it is down again
 - 6.75 the jug changes hands; 7.0 red bends to the scythe
 
 ## Sound now
-`audio/cues/s22.json`, 35 cues, for version 4 (the table of version 3: `out/versions/s22_v4_before/cues_s22.json`). Temporary, heard by nobody.
+`audio/cues/s22.json`, 33 cues, for version 4 (the table of version 3: `out/versions/s22_v4_before/cues_s22.json`). Temporary, heard by nobody.
 - Warm wind, one lark, grasshoppers all through.
 - Lute: **0.375 the last G of the tune of home that began at 5.125 of s21**, then B 1.375, A 2.375, B 2.875, high D 3.375 (the jug is up), D 3.875, home on G 4.875 (he drinks). No string for the hare. 6.75 G and D (the jug goes back), rings 1.45 s into s23.
-- Every scythe stroke of the list above; hay on the cart .75, 3.25, 5.75; her steps 0.75 to 2.75; water in the jug 3.125; scythe upright 3.875, a breath out 3.95; hand on the jug 4.5, rustle 4.5 to 5.0, three gulps 5.0, 5.25, 5.5; hare 5.5, paws 5.75, 6.25, 6.75; 5.875 splutter, splash and her "oh!"; the grey snorts 6.16; jug 6.75; scythe 7.1.
-- Left out: rake, hay on the fork, cropping, iron ring, harness (small bells belong to the Marotte). Voices, cough, snort and scythes are synthetic.
+- Every scythe stroke of the list above; hay on the cart .75, 3.25, 5.75; her steps 0.75 to 2.75; water in the jug 3.125; scythe upright 3.875, a breath out 3.95; hand on the jug 4.5, rustle 4.5 to 5.0, five gulps 5.0 to 6.0, a breath out 6.3; hare 5.5, paws 5.75, 6.25, 6.75; the grey snorts 6.16; jug 6.75; scythe 7.1.
+- Left out: rake, hay on the fork, cropping, iron ring, harness (small bells belong to the Marotte). Snort, breath and scythes are synthetic.
 
 ## How it is built
 - `scene.py` (all times except the strokes), `grass22.py` (RS and BS: the moments of the strokes; standing, falling and lying grass, wind, the shaking where the hare is, splash), `warp22.py` (bends an arm, a neck or a body smoothly as one piece). Nothing else is loaded in a render.
@@ -53,6 +52,7 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - The canvas is a crop of the scan `research/raw/landscapes/spinola_jul_mowing.jpg`: 3144 x 1633 from (1202, 3918), saved as `assets/plates/s22/P.png` (no script makes it). All coordinates are in this crop; KS .690 brings it to the screen.
 - Live picture files: `assets/plates/s22/land3.png`, from `land2.png` (the empty meadow, widened, with added sky) and the parts in `assets/cut/s22`.
 - First bakes, in order: `tools_mask.py`, `plate.py`, `cut1.py`, `land.py`, `parts.py`, `parts2.py`, `parts3.py`. The first three need the cut server (`tools/cutserver.py`). Trap: `plate.py` needs the masks of `cut1.py` and `cut1.py` needs the `P_ns2.png` of `plate.py`; from nothing, run plate (it stops half way), cut1, plate.
+- `bake_turn.py`: `woman/body6_l`, `body6_r` = her body with the painted face turned a little to the left or right edge (features moved round the head, outline unchanged). `woman/oh5` and `drops()` in `grass22.py` are no longer used.
 - `cpu.py`: stills without the graphics card, `python scenes/s22/cpu.py out.jpg 0,1.25 --w 1920 --cols 2 [--crop x0,y0,x1,y1]`.
 
 ## Learned the hard way
