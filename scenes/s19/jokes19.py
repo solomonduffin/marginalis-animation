@@ -39,7 +39,7 @@ def star3(S,P,t,size=88.):
     if g>.02: S.points([c]*2,[(s*1.3,s*1.3),(s*3.2,s*3.2)],[(1.,.72,.36,.35*g),(1.,.62,.28,.14*g)],blend='add')
 GLINT=8.62
 # while the whole page stands each of the four large jokes does its one small thing, one after another (seconds after SHOW)
-SHOW=5.125          # version 4: the second of the film at which the camera has the whole page and the four begin
+SHOW=5.25          # version 4: the second of the film at which the camera has the whole page and the four begin
 SWING,GRIP,PEEP=.75,1.125,1.5; CHEW=('chewL','half','half','chewR','half','half','chewL'); WINK='assets/cut/s19/sun_wink.png'
 SWG=(9.,16.,8.,-9.,-13.,-4.,4.); JOLT=((-8.,3.),(-15.,14.),(-15.,17.),(-6.,10.),(0.,3.))          # the lantern, pose by pose; the sow lifts her front, he bends down on her and holds on
 def looks(X):

@@ -2,9 +2,11 @@
 from kit import *
 import cv2
 import numpy as np, skia, os, sys
-sys.path.insert(0,'scenes/s16'); import tl, act, rings as R
+sys.path.insert(0,'scenes/s16'); import tl, act, rings as R, void as V
 from tl import cl, sm, s3
-DUR=28.5
+DUR=40.0
+# VERSION 4. 0 to V.LOOSE1 (12.8): the void, 15 seconds of mathematics without the Fool (void below, void.py, render_void.py). From there on the scene is version 3, moved by SHIFT once, in draw(): every other number in this file is still a second of version 3.
+SHIFT=11.5
 # VERSION 3. Three shots. 0 to CUT: no Fool on the stage; rings, wings, the eye, and he tiny in its pupil (plaster: out/frames3d/s16/v4, clock rings.py; he: v4o).
 # CUT to HOME: he, carved, before the great eye; his shadow; dust; the shadow opens its eyes (he: v4s). From HOME on version 2: its clock is o = old(t), everything below called t in close() is o.
 CUT,HOME=9.625,15.0      # (inner clock)
@@ -502,9 +504,43 @@ def second(S,t):
     if EYES+.125<=t: S.fool.draw(*act.PLACE,face=A['face'],swap=A['swap'],hide=set(S.fool.parts)-{'eyes'},tint=(1.22,1.21,1.17),t=0.,pose=A['pose'],seed=5,jitter=.6)      # its eyes are the whitest thing on the sheet
     if t<D1+.05: wood(S,t)
     grains(S,t); goldgrains(S,t)
+# ================================================================== VERSION 4: the void
+SPEC=np.array([(1.,.10,.06),(1.,.42,.05),(.85,.80,.08),(.18,.95,.22),(.06,.75,.85),(.12,.35,1.),(.50,.10,.95)]); SPEC=SPEC/SPEC.sum(0)
+WAVE='''
+uniform vec3 C,rt,up,fw,ex,ey,ez; uniform float FF,wt,LAM,ring,cont,amp,lvl,only,fr; uniform vec2 s0,s1,s2; uniform vec3 AA; uniform vec3 sp[7];
+float hh(vec2 q){ float h=0.; vec2 S[3]=vec2[3](s0,s1,s2); for(int j=0;j<3;j++){ vec2 d=q-S[j]; float r=sqrt(dot(d,d)+.0025); h+=AA[j]*sin(6.2831853*r/LAM-wt)/(1.+1.5*r);} return h; }
+vec4 image(vec2 p){
+ vec3 d=fw+(rt*p.x+up*p.y)*540./FF; float cn=dot(C,ez),dn=dot(d,ez); float s=-cn/dn; vec3 P=C+d*s; vec2 q=vec2(dot(P,ex),dot(P,ey));
+ for(int i=0;i<5;i++){ float h=amp*hh(q); s=(h-cn)/dn; P=C+d*s; q=vec2(dot(P,ex),dot(P,ey)); }
+ vec2 S[3]=vec2[3](s0,s1,s2); vec3 o=vec3(0); float W=R.y/1080.; float asum=AA.x+AA.y+AA.z; float px=length(vec2(length(dFdx(q)),length(dFdy(q))))*.7071*W;   // world units per 1080p pixel
+ for(int i=0;i<7;i++){ float k=float(3-i); float lam=LAM*(1.+(.0062-.0030*cont)*k); float psi=0.; float L=0.;
+  for(int j=0;j<3;j++){ float r=length(q-S[j]); float ph=r/lam-wt/6.2831853; psi+=AA[j]*sin(6.2831853*ph); float w=max(1.25,.0062*r/max(px,1e-6)*.62); float e=abs(fract(ph-.25+.5)-.5)*lam/max(px,1e-6)/w; L+=AA[j]*exp(-e*e)*pow(1.25/w,.62)/(1.+.05*r)*smoothstep(fr,fr-.30,r); }
+  psi/=max(asum,1e-3); float fw_=max(length(vec2(dFdx(psi),dFdy(psi))),1e-4)*W; float cell=clamp((psi-lvl)/fw_*.8+.5,0.,1.); cell*=.34+.66*smoothstep(lvl,1.,psi);
+  o+=sp[i]*(L*ring+cell*cont); }
+ float far=exp(-pow(length(q)/5.2,4.)); float disc=mix(1.,smoothstep(2.02+.02,2.02-.02,length(q)),only); return vec4(o*far*disc,1.); }'''
+def waves(S,t,op):
+    """the shader of version 1: one, two, three sources of light on a plane that faces us"""
+    T=V.Tw(t); C=V.CAM0; r,u,f=V.basis(np.array([0,1.,0])); M=tl.rx(90*tl.D2R); (a,b,c),A=tl.sources(T); k=tl.ramp(T,6.5,8.0)
+    S.shader(WAVE.replace('uniform vec3 sp[7];','const vec3 sp[7]=vec3[7](%s);'%','.join('vec3(%.4f,%.4f,%.4f)'%tuple(x) for x in SPEC)),dict(C=tuple(C),rt=tuple(r),up=tuple(u),fw=tuple(f),ex=tuple(M[:,0]),ey=tuple(M[:,1]),ez=tuple(M[:,2]),FF=float(V.F0),wt=tl.OM*T,LAM=tl.LAM,s0=a,s1=b,s2=c,AA=tuple(A),ring=float(tl.ramp(T,5.3,6.0)*(1.05-.80*k)*(1+.8*(1-tl.ramp(T,6.4,7.4)))),cont=float(.92*tl.ramp(T,6.2,7.0)*(1+.5*(1-tl.ramp(T,6.4,7.4)))),lvl=float(.965-.20*k),fr=1e3,only=0.,amp=0.),opacity=float(op),blend='add')
+V6=D3+'v6/'
+def void(S,t):
+    """RG to LOOSE1: the hole, the waves, the net of 246 threads"""
+    S.shader(ROOM,dict(k=.35,c=(0.,.05),n=0.)); w=tl.ramp(t,V.DV-.32,V.DV)*(1-tl.ramp(t,*V.WAVEOUT))
+    if w>0: waves(S,t,w)
+    op=1-tl.ramp(t,V.DV-.16,V.DV+.16) if t<4.5 else 1.
+    if op<=0 or 4.5<t<V.RISE[0]-1e-6: return
+    p=f'{V6}{round(t*24):05d}.png'; key=(p,None,0)
+    if S._last and S._last[0]!=key: S._last[1].release(); S._texs.pop('plaster',None); S._last=None
+    if not S._last: S._last=(key,S.tex(np.asarray(Image_open(p).convert('RGBA')),key='plaster'))
+    S.shader(PL.replace('PRE','c.rgb/max(c.a,1e-3)'),dict(pic=S._last[1],z=1.,chip=0.,anc=(0.,0.),off=(0.,0.),op=float(op),ct=1.10,dk=(0.,0.,1.,0.),dk2=(0.,0.,1.,0.),mr=-1.,on=0.,oc=(0.,9.,0.),gz=(0.,-1.,0.),FF=1.,hk=0.))
 END=28.375      # from here plain near-black
 def draw(S,t):
-    o=old(t); NOW[0]=o if t>=HOME-SOON else S0; S.camera(0,0,0,1)
+    if t<V.LOOSE1-1e-6:
+        S.camera(0,0,0,1); S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
+        if t<V.RG-1e-6: NOW[0]=S0; first(S,t)      # the light sets into plaster, the rings turn: at normal speed
+        else: void(S,t)
+        return
+    t-=SHIFT; o=old(t); NOW[0]=o if t>=HOME-SOON else S0; S.camera(0,0,0,1)
     S.post.update(paper=0.,vig=.22,vcol=(.5,.5,.55),bloom=.36,thresh=.96,grain=.020,contrast=1.,sharpen=.12,fade=0.,fcol=BLACK)
     if t>=END: S.shader('vec4 image(vec2 p){ return vec4(0.,0.,0.,1.); }'); S.post.update(fade=1.); return      # the eye is closed: plain near-black, where scene 17 begins
     if early(t)<CUT: first(S,early(t))

@@ -141,13 +141,19 @@ def redpos(Q,q):
     thb=188+3*np.log1p(np.exp((q['th']-188)/3)) if q['th']<230 else q['th']; b_=Q@SIG@turn(np.radians(thb),tw); B=st(b_); kb_=1/(1-b_[...,3]+1e-6)
     if m>=1: return B,kb_
     cp=np.array(q['cam'],float); da,db=A-cp,B-cp; la,lb=np.linalg.norm(da,axis=-1,keepdims=True),np.linalg.norm(db,axis=-1,keepdims=True); u=ss(.36,.90,m); v=ss(.44,1.,m); n_=da/la*(1-v)+db/lb*v; n_/=np.linalg.norm(n_,axis=-1,keepdims=True); return cp+n_*np.exp(np.log(la)*(1-u)+np.log(lb)*u),np.exp(np.log(ka_)*(1-u)+np.log(kb_)*u)
+HT,HR,_HA=5.6,float(os.environ.get('HR','.62')),None
 def palpha(q,X,cp):
     """how much glass every pane shows"""
     v=X(V0); fcn=X(FC0); fp=st(fcn); redp=FL==0; fp[redp]=redpos(FC0[redp],q)[0]; m=q['morph']; size=.33/(1-fcn[:,3]); dist=np.linalg.norm(fp-cp,axis=1); fn=np.linalg.norm(fp,axis=1); nr=(fp@vdir(q))/(fn+1e-6); wm=np.where(REDV[F],-1,v[F][...,3]).max(1); back=m>0
     al=ss(-.08,.14,nr); al=np.maximum(al,ss(.34,.20,fn)); al=al*np.where(redp,1,ss(W1,W0,wm)**1.5); al=np.where(redp,1.,al); al=al*ss(.45,1.5,dist/np.maximum(size,1e-3)); al=np.where(door,ss(.05,.30,fp[:,1])*ss(W1,W0,v[F][...,3].max(1))**1.5,al); al=np.where(fn>30,0,al)
     if back:      # all walls stand; the door shuts behind the window; when the room draws together the walls between us and the window open
         kb=ss(7.5,7.9,q['t']); r_=np.where(door,ss(.62,.97,m),1.); al=np.where(redp,r_*(1-kb)+kb*1.02*ss(-.5,1.5,fp[:,1]),al)
-    al=ss(.12,.50,al); return np.where(al<.15,0,al),v,fp,dist,redp,back
+    al=ss(.12,.50,al); al=np.where(al<.15,0,al)
+    if q.get('hold'):      # the glass in the middle of the window that stood there at HT stays: no pane opens there while we look (it was seen as breaking)
+        global _HA
+        if _HA is None: q0=when(HT); M0_=turn(np.radians(q0['th']),np.radians(q0['tw'])); _HA=palpha(q0,lambda Q:Q@M0_,np.array(q0['cam']))[0]
+        rad=np.hypot(fp[:,0],fp[:,2])/np.maximum(fp[:,1]-cp[1],.1)*tl.LENS/36*1280/360; al=np.where(redp,al,np.maximum(al,q['hold']*_HA*ss(HR+.12,HR,rad)))
+    return al,v,fp,dist,redp,back
 def press(Q,q):
     """the window begins as a flat thing: every point slides along its line of sight (seen from the front) into the plane of the rim, so from the front nothing changes"""
     if q['flat']>.999: return Q
@@ -190,9 +196,9 @@ if mode=='look':
         kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); t_=None if t_ is None else tl.clock(t_); q=when(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,when(t_+1/24.) if t_ is not None and MB and 'lens' not in kv else None); cam.data.lens=kv.get('lens',tl.LENS); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
     sys.stdout.flush(); os._exit(0)
 if mode=='tiles':      # sharp still plates for the endless loop (loop.py): python tools/blend.py "s40 tiles" scenes/s40/r40.py tiles SET ; a plate is a mosaic of pictures of draft size, each with a longer lens and a shifted middle. Units: half heights of the picture at 45 mm
-    SETS=dict(room1=(92/24.,135,3,4,1.12,.64),room2=(92/24.,405,3,4,.37,.21),room3=(92/24.,900,3,4,.17,.096),win=(6.5,135,3,5,1.12,.64),pause=(7.75,90,2,2,1.7,.97)); od='out/frames3d/s40/loop/'; os.makedirs(od,exist_ok=True); t0=time.time()
+    SETS=dict(room1=(92/24.,135,3,4,1.12,.64),room2=(92/24.,405,3,4,.37,.21),room3=(92/24.,900,3,4,.17,.096),win=(6.5,135,3,5,1.12,.64),pause=(7.75,90,2,2,1.7,.97)); SETS.update({k+'_g':v for k,v in SETS.items() if k!='pause'}); od='out/frames3d/s40/loop/'; os.makedirs(od,exist_ok=True); t0=time.time()
     for nm in a[1].split(','):
-        t_,ln,nx,ny,dx_,dy_=SETS[nm]; setup(when(tl.clock(t_)),None); cam.data.lens=ln; wu=3.5555556*45/ln
+        t_,ln,nx,ny,dx_,dy_=SETS[nm]; q=when(tl.clock(t_)); q.update(dict(glass=0.,dark=1.) if nm.endswith('_g') else dict(hold=1.) if nm=='pause' else {}); setup(q,None); cam.data.lens=ln; wu=3.5555556*45/ln
         for i in range(nx):
             for j in range(ny):
                 p=os.path.abspath(f'{od}{nm}_{i}_{j}.png')
@@ -206,7 +212,7 @@ if mode=='slow':      # the room closes behind the window, slowly: python tools/
         p=os.path.abspath(f'{od}{f:05d}.png')
         if os.path.exists(p): continue
         if time.time()-t0>95: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
-        t1=time.time(); q=when(loop.moment(f/24.)); q2=when(loop.moment(f/24.)+1/24.); setup(q,q2); s.render.motion_blur_shutter=.34*max(.1,(loop.moment((f+1)/24.)-loop.moment(f/24.))*24); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-t1,2))
+        t1=time.time(); q=when(loop.moment(f/24.)); q2=when(loop.moment(f/24.)+1/24.); q['hold']=q2['hold']=1.; setup(q,q2); s.render.motion_blur_shutter=.34*max(.1,(loop.moment((f+1)/24.)-loop.moment(f/24.))*24); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-t1,2))
     print('ALL DONE'); sys.stdout.flush(); os._exit(0)
 if mode=='dry':      # no picture, no graphics card: does the program run at every moment?
     for f in range(0,240,int(a[1])): setup(when(tl.clock(f/24.)),when(tl.clock((f+1)/24.)) if 3.<f/24.<9.45 else None); print('DRY',f,sys.stdout.flush())

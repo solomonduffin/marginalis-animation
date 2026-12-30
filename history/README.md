@@ -3426,6 +3426,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s13/1738_final.mp4)
 
+**17:38  s13.** Version 4: The angel scene without the hole
+
+[watch the clip](s13/1738_s13.mp4)
+
 **17:39  s21.** s21: final version 13
 
 [watch the clip](s21/1739_final.mp4)
@@ -3454,6 +3458,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 ![](s02/1743_s02_idea_cap.jpg)
 
+**17:43  s23.** Version 4: Threshing, the flock flies, nobody looks up or points, 7.25 s
+
+[watch the clip](s23/1743_s23.mp4)
+
 **17:46  s28.** s28: final version 13
 
 [watch the clip](s28/1746_final.mp4)
@@ -3462,9 +3470,17 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s21/1747_final.mp4)
 
+**17:47  s21.** Version 4: Boats without the goose and the laughing, 6.75 s
+
+[watch the clip](s21/1747_s21.mp4)
+
 **17:49  s22.** s22: final version 10
 
 [watch the clip](s22/1749_final.mp4)
+
+**17:49  s22.** Version 4: The man drinks, scene shorter, 7.25 s
+
+[watch the clip](s22/1749_s22.mp4)
 
 **17:50  s40.** Version 4: the rose window becomes an endless loop, window in room in window, and bends into a spiral without a seam
 
@@ -3481,6 +3497,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **17:56  s24.** s24: final version 9
 
 [watch the clip](s24/1756_final.mp4)
+
+**17:56  s24.** Version 4: Snow, shorter, 9.75 s
+
+[watch the clip](s24/1756_s24.mp4)
 
 **17:58  s02.** s02: final version 24
 
@@ -3503,3 +3523,19 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **18:01  s40.** Version 4: the rose window: the room closes behind the window, slowly; then window in room in window without an end, bending into one spiral
 
 [watch the clip](s40/1801_s40.mp4)
+
+**18:04  s02.** s02: final version 25
+
+[watch the clip](s02/1804_final.mp4)
+
+**18:06  s01.** s01: final version 6
+
+[watch the clip](s01/1806_final.mp4)
+
+**18:06  s01.** Version 4: The book opens a little sooner, shorter
+
+[watch the clip](s01/1806_s01.mp4)
+
+**18:11  s02.** s02: final version 26
+
+[watch the clip](s02/1811_final.mp4)

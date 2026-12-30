@@ -227,18 +227,18 @@ FA.VX=165.; FA.P0=FA._drop(FA.UF); FA.FACE={}          # he goes down more than 
 
 F12.draw=_keep
 GO,HOME=16.95,17.86          # he is a star and flies | he is in his place among the others
-SNAP=17.12           # the thread breaks
+SNAP,RUN=16.64,.29           # the thread slips out of his sleeve, just after the hole has gone, and is gone too before he becomes the star
 T0_,T1_=E0+.0,E0+.5          # it runs out of the sleeve, up to the hole: while he still stands
 def thread(S,o,t,p):
-    """the loose red end in his sleeve: it runs out, up to the hole, before the floor breaks, and gets longer and longer while he falls. It breaks when the star flashes"""
-    if t>SNAP+.45: return
+    """the loose red end in his sleeve: it runs out, up to the hole, before the floor breaks, and gets longer and longer while he falls. When the hole has left the picture it slips from him and runs up after it"""
+    if t>SNAP+RUN: return
     from kit.page import thread as silk
     F=S.hug; hx,hy,hr=FA.hole(o); E_=np.array([hx-.55*hr,hy+.62*hr])
     W=np.array(S.wrist) if t<CRK else np.array(F.point(S.lastM,'foreL',201,372)) if t<GO else np.array(flight(t),float)
     k=smooth(prog(t,T0_-.2,T1_)); d=E_-W; L=float(np.hypot(*d)); n=np.array([-d[1],d[0]])/max(L,1); sl=lerp(.24,.055,smooth(prog(o,X.TIPS,29.4))); u=np.linspace(0,1,40)[:,None]
     P=W+d*u+n*(L*sl*np.sin(u*math.pi*2.2+t*1.3)*np.sin(u*math.pi)*1.1)+np.array([0,1.])*(L*sl*.6*np.sin(u*math.pi)); w=lerp(8.5,2.2,smooth(prog(o,X.TIPS,29.6)))
     if t<SNAP: P=P[:max(3,int(40*k))] if k<1 else P; silk(S,[tuple(q) for q in P],width=w,shadow=.35)
-    else: v=prog(t,SNAP,SNAP+.45); i=int(38*smooth(v)); Q=P[i:]; Q=Q+n*(np.sin(np.linspace(0,7,len(Q)))[:,None]*22*(1-np.linspace(0,1,len(Q))[:,None])*min(1,v*4)); silk(S,[tuple(q) for q in Q],width=w,shadow=0.,opacity=1-smooth(prog(v,.7,1.)))
+    else: v=prog(t,SNAP,SNAP+RUN); i=int(38*v**1.6); Q=P[i:]; Q=Q+n*(np.sin(np.linspace(0,7,len(Q)))[:,None]*9*(1-np.linspace(0,1,len(Q))[:,None])*min(1,v*4)); silk(S,[tuple(q) for q in Q],width=w,shadow=0.,opacity=1.)
 # the piece that breaks off: the right third of the floor WITH the wall below it (stage units about the tower), so that he drops through a gap and not across a parapet
 CRACK_=[(62,-26),(53,-12),(57,-3),(43,8),(47,17),(30,27),(37,37),(33,47),(42,58),(38,70),(52,80),(50,92)]
 PIECE=X.ragged(CRACK_+[(66,103),(84,99),(100,112),(122,118),(172,126),(175,20),(150,-60),(90,-60)],seed=9,n=3,a=1.2)

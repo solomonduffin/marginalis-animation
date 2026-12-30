@@ -15,7 +15,7 @@ CLOSE2=ST0+4*GAP-.125; LASTPULL=ST0+4*GAP+PULL; SHUTT=LASTPULL+1.          # the
 PUT=SHUTT+1.875          # for one breath they all stand still and look at the seam; then the child puts the daisy into it
 BYE=PUT+.25; LEAVE=BYE+.125; LAST=LEAVE+.25          # the farewell: the child turns to him and lifts its hand, he lifts his; one after the other they walk down over the edge to the margin (sew18.off); the child is the last to set off
 # ---------------------------------------------------------------- the land gets well
-HEAL=LAST+.75; PEN=HEAL+.125; WALK=HEAL+.5; WET=HEAL+1.25          # the drawing begins while the child is still going down; he walks into it; the colour begins to run
+HEAL=LAST+.75; PEN=HEAL+.125; WALK=HEAL+.625; WET=HEAL+1.25          # the drawing begins while the child is still going down; he walks into it; the colour begins to run
 WAVE=WET+1.375          # colour runs out of the seam and nothing else happens; then all that was ill gets well, in two waves
 CUE=[WAVE,WAVE+.125,WAVE+.625,WAVE+.875,WAVE+.25,WAVE+1.125]          # trees, brook, house, hats, eyes, poet (first wave: trees, brook, eyes; second: house, hats, poet)
 CAMA=WAVE-.375; CAMC=CUE[5]+.25          # one slow movement from the seam over the whole land; to the poet

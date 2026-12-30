@@ -1,6 +1,6 @@
 """python -m kit.gpuq cpu "s40 loop" -- .venv/Scripts/python.exe scenes/s40/loopbake.py : the tiles of out/frames3d/s40/loop/ (r40.py tiles) -> assets/plates/s40/loop/: level.png (one level of the endless picture, log-polar: across = angle, down = log of the distance), sil.png (outline of the red room), pause.png (the window before its own room)"""
 import sys,os; sys.path[:0]=['scenes/s40']; import numpy as np,cv2,json,tl; from four import *; cv2.setNumThreads(4)
-SETS=dict(room1=(135,3,4,1.12,.64),room2=(405,3,4,.37,.21),room3=(900,3,4,.17,.096),win=(135,3,5,1.12,.64),pause=(90,2,2,1.7,.97)); D='out/frames3d/s40/loop/'; O='assets/plates/s40/loop/'; os.makedirs(O,exist_ok=True)
+SETS=dict(room1=(135,3,4,1.12,.64),room2=(405,3,4,.37,.21),room3=(900,3,4,.17,.096),win=(135,3,5,1.12,.64),pause=(90,2,2,1.7,.97)); SETS.update({k+'_g':v for k,v in SETS.items() if k!='pause'}); D='out/frames3d/s40/loop/'; O='assets/plates/s40/loop/'; os.makedirs(O,exist_ok=True)
 def mosaic(nm):
     ln,nx,ny,dx,dy=SETS[nm]; k=1280/(3.5555556*45/ln); hw=(nx-1)/2*dx+640/k; hh=(ny-1)/2*dy+360/k; M=np.zeros((int(2*hh*k),int(2*hw*k),3),np.uint8)
     for i in range(nx):
@@ -22,12 +22,20 @@ pts=np.concatenate([p[0]+p[0]/np.linalg.norm(p[0],axis=1,keepdims=True)*p[2][:,N
 def mask(poly,x,y,R): n=4096; m=np.zeros((n,n),np.uint8); cv2.fillPoly(m,[np.round(np.stack([(poly[:,0]/R*.5+.5)*n,(.5-poly[:,1]/R*.5)*n],1)*16).astype(np.int32)],255,cv2.LINE_AA,4); return cv2.remap(m,((x/R*.5+.5)*n-.5).astype(np.float32),((.5-y/R*.5)*n-.5).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)[...,None]/255.
 RIM=371/360.; FR=np.linalg.norm(near[0],axis=1).mean(); HI=np.linalg.norm(hole,axis=1).min(); A=.50/FR; B=HI/(RIM*1.045); S=1/(A*B); L=float(np.log(S)); lr=float(np.log(RIM/S*1.0)); N=6144; M=int(round(N*L/2/np.pi)); print('front',FR,'hole',HI,'one level',S,'L',L,'tile',M,N)
 if __name__=='__main__':
-    m={k:mosaic(k) for k in SETS}; cv2.imwrite(O+'pause.png',m['pause'][0])
     v,u=np.meshgrid((np.arange(M)+.5)/M,(np.arange(N)+.5)/N,indexing='ij'); r=np.exp(lr+v*L); x=(r*np.cos(u*2*np.pi)).astype(np.float32); y=(r*np.sin(u*2*np.pi)).astype(np.float32); del u,v
     def band(e0,e1,z): z=np.clip((z-e0)/(e1-e0),0,1); return (z*z*(3-2*z))[...,None]
-    xr,yr=x/A,y/A; rr=r/A; mx=np.maximum(np.abs(xr)/.55,np.abs(yr)/.41); my=np.maximum(np.abs(xr)/.25,np.abs(yr)/.186)
-    room=rd(m['room1'],xr,yr); k=band(.9,1.,mx); room=room*k+rd(m['room2'],xr,yr)*(1-k); k=band(.9,1.,my); room=room*k+rd(m['room3'],xr,yr)*(1-k)
-    win=rd(m['win'],x,y); ins=rd(m['win'],xr/B,yr/B)      # the next window, seen in the door
-    a=mask(hull,xr,yr,1.6); h=mask(hole.astype(np.float32),xr,yr,1.6); lv=(room*(1-h)+ins*h)*a+win*(1-a)
-    cv2.imwrite(O+'level.png',lv.clip(0,255).astype(np.uint8)); n=1024; R=1.6*A; g=(np.arange(n)+.5)/n*2-1; X,Y=np.meshgrid(g*R/A,-g*R/A); cv2.imwrite(O+'sil.png',cv2.cvtColor((mask(hull,X,Y,1.6)[...,0]*255).astype(np.uint8),cv2.COLOR_GRAY2BGR))
-    json.dump(dict(L=L,lr=lr,N=N,sil=[R,R],pause=[m['pause'][2],m['pause'][3]]),open(O+'level.json','w'))
+    xr,yr=x/A,y/A; mx=np.maximum(np.abs(xr)/.55,np.abs(yr)/.41); my=np.maximum(np.abs(xr)/.25,np.abs(yr)/.186); a=mask(hull,xr,yr,1.6); h=mask(hole.astype(np.float32),xr,yr,1.6)
+    def level(z):      # z: '' the glass, '_g' the gold alone (the panes out, no sky)
+        m={k:mosaic(k+z) for k in('room1','room2','room3','win')}; room=rd(m['room1'],xr,yr); k=band(.9,1.,mx); room=room*k+rd(m['room2'],xr,yr)*(1-k); k=band(.9,1.,my); room=room*k+rd(m['room3'],xr,yr)*(1-k)
+        win=rd(m['win'],x,y); ins=rd(m['win'],xr/B,yr/B); lv=((room*(1-h)+ins*h)*a+win*(1-a)).clip(0,255).astype(np.uint8); cv2.imwrite(O+('level_gold.png' if z else 'level.png'),lv); return lv
+    lv=level(''); go=level('_g')
+    # every pane its own number, for when they go out one after the other: what is not a beam that looks the same with and without glass
+    d=np.abs(lv.astype(int)-go).sum(2); beam=((go.max(2)>38)&(d<60)).astype(np.uint8); beam=cv2.morphologyEx(beam,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)); n,lab=cv2.connectedComponents(1-beam,connectivity=4); P=np.arange(n)
+    def root(i):
+        while P[i]!=i: i=P[i]
+        return i
+    for e,f in((lab[0],lab[-1]),(lab[:,0],lab[:,-1])):
+        for i,j in {(i,j) for i,j in zip(e,f) if i and j}: P[max(root(i),root(j))]=min(root(i),root(j))
+    P=np.array([root(i) for i in range(n)]); rnd_=np.random.default_rng(5).uniform(0,1,n)[P]; im=(rnd_[lab]*255).astype(np.uint8); im=cv2.dilate(np.where(beam>0,0,im).astype(np.uint8),np.ones((9,9),np.uint8)); cv2.imwrite(O+'pane_id.png',cv2.cvtColor(im[::2,::2],cv2.COLOR_GRAY2BGR)); print('panes',n)
+    mp=mosaic('pause'); cv2.imwrite(O+'pause.png',mp[0]); n=1024; R=1.6*A; g=(np.arange(n)+.5)/n*2-1; X,Y=np.meshgrid(g*R/A,-g*R/A); cv2.imwrite(O+'sil.png',cv2.cvtColor((mask(hull,X,Y,1.6)[...,0]*255).astype(np.uint8),cv2.COLOR_GRAY2BGR))
+    json.dump(dict(L=L,lr=lr,N=N,sil=[R,R],pause=[mp[2],mp[3]]),open(O+'level.json','w'))

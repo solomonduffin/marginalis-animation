@@ -3,7 +3,7 @@ BACK to TN: straight down on the page (the big light picture). TN to TJ: new 3D 
 import math
 import path as PT, clock19 as CK
 E_=(-60.,1130.,1.42); BACK=6.; TN=7.5; TJ=7+73/24          # where the camera stands when the snail has left the page; when it goes back; first 3D frame; the join with the way of the book of version 1
-SL0,SL1=7.25,9.; W_0=(-70.,300.,.432); W_1=(-90.,290.,.385)          # version 4: between SL0 and SL1 the camera is almost, never quite, at rest: the whole living page is in the picture, with the table and the snail below it; middle and scale at both ends
+SL0,SL1=7.25,9.; W_0=(-70.,250.,.405); W_1=(-90.,290.,.370)          # version 4: between SL0 and SL1 the camera is almost, never quite, at rest: the whole living page is in the picture, with the table and the snail below it; middle and scale at both ends
 def _nv():
     """film frame (from 7.0 of the old clock on) -> frame of version 1; used from TJ on. Slow where the snail does something, quick while the book shuts"""
     import numpy as np

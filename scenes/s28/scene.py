@@ -135,6 +135,7 @@ def redon(S,t,L,face='open',dy=0.):
         if n==2 and p<9.: d,r,dx=('look1',2,30)
     if 8.375<=p<SNZ: d,r,dx=('look1',-4-3*nr(p,8.375),6-10*nr(p,8.375))          # he sees what is coming
     elif SNZ<=p<9.: d,r,dx,up=('look3',-34-12*nr(p,SNZ),-70-60*nr(p,SNZ),26)
+    if p>=SNAP: d,r,dx,up=(('look3',-10,10,56),('look3',-15,0,92),('look1',2,30,0))[max(0,min(2,nr(p,SNAP)))]
     man(S,'red_'+d,x+dx,y+6+j-up,.80,rot=r,foot=up<=0)
     for b in BLOW:
         n=nr(p,b)
@@ -198,16 +199,17 @@ def ground(S,t,L):
     g1,g2=S.gr[:2]; stream(S,t,g1,((-560,400,50,110),(-760,440,60,150),(-1010,540,80,230),(-1300,700,100,340)),rate=2.4,speed=1.6,light=L,seed=3); stream(S,t,g2,((470,300,60,100),(660,310,100,150),(900,370,130,215),(1320,500,180,320)),rate=3.1,speed=1.6,light=L,seed=4)
 def behind(S,t,L):
     far(S,t,S.small,('swarm',-60,-330,900,190),n=420,h=(16,54),z=2400,light=L); far(S,t,S.small,[(-400,-40),(-200,-60),(60,-50)],n=220,h=(24,44),rows=5,depth=70,z=1500,light=L,move='march')
-def small_life(S,t,L):
+def small_life(S,t,L,dy=0.):
     """on and round the head: for the second viewing"""
-    p=step(t); q=hv(180,560); one(S,t,'horn_hunter',q[0]-10,q[1]+30,120,face=1,gait='still',light=L,seed=3)
-    b=hv(1245,470); one(S,t,'owl_small',b[0],b[1]+34,96,gait='still',light=L,seed=1); one(S,t,'adze_black',hv(1290,380)[0],hv(1290,380)[1]+4,130,face=-1,gait='cheer',light=L,seed=6)
-def tooth(S,t,L):
+    p=step(t); q=hv(180,560); one(S,t,'horn_hunter',q[0]-10,q[1]+30+dy,120,face=1,gait='still',light=L,seed=3)
+    b=hv(1245,470); one(S,t,'owl_small',b[0],b[1]+34+dy,96,gait='still',light=L,seed=1); one(S,t,'adze_black',hv(1290,380)[0],hv(1290,380)[1]+4+dy,130,face=-1,gait='cheer',light=L,seed=6)
+def tooth(S,t,L,n=-1):
     """three of them have a rope round one of its teeth"""
     p=step(t); a=hv(538,985); j=(0,6,12,4)[int(p*4)%4]; x,y=-590+OFF[0],405
     X0,Y0=min(a[0],x)-20,min(a[1],y)-90; W_,H_=abs(a[0]-x)+40,170
     def f(c): c.translate(-(X0+W_/2),-(Y0+H_/2)); [c.drawLine(a[0]+4,a[1],x-j,y-52,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*k),StrokeWidth=w)) for w,k in((9,(.14,.08,.05,1)),(5,(.80,.62,.36,1)))]; c.drawOval(skia.Rect.MakeXYWH(a[0]-24,a[1]-8,52,18),skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=6,Color4f=skia.Color4f(.80,.62,.36,1)))
-    S.draw2d(f,key=('rope28',j,OFF[0]),w=W_,h=H_,x=X0+W_/2,y=Y0+H_/2)
+    if n>=0: x-=26+22*min(n,2); j=20+12*min(n,2)          # the mouth is shut, the rope is gone: they fall over backwards
+    else: S.draw2d(f,key=('rope28',j,OFF[0]),w=W_,h=H_,x=X0+W_/2,y=Y0+H_/2)
     for i,(n,h) in enumerate((('hat_pusher',120),('kk_pink_oneeye',128),('pegleg_dancer',134))): one(S,t,n,x-10-i*78-j,y+16+i*10,h,rot=-20-j*.8,face=1,gait='still' if j<6 else 'walk',light=L,seed=i)
 def white(S,p,x,y):
     """the pigeons go up as in November and come down as bats; one stays white and sits down on a pearl"""
@@ -246,15 +248,34 @@ def flaxdevil(S,t,L):
     """Y8: she beats her flax as every day; a small devil has laid his tail on the board. At every stroke he jumps"""
     p=step(t); k=nr(p,4.75)%10; h=(0,0,0,58,30,52,20,0,0,0)[k]; one(S,t,'kk_ear_dog',-690,228-h,112,rot=(-16 if h else 0),face=-1,gait='still',light=L,seed=2)
 # ================================================================ 3d
+SNAP=12.625          # the closing event: red's last blow (12.5), the mouth snaps shut on it, and everybody on and near the head is thrown off the ground, once
+def shock(p): return (.62,1.,0.)[max(0,min(2,nr(p,SNAP)))] if p>=SNAP else 0.          # how high they are: up, top, down again (and stand to the end)
+def halt(p): return min(p,SNAP-.125)          # from the snap on nobody walks any further
+PUSH=dict(lantern=-40,kk_frog_lamp=-235,oni=175,kk_drum_fish=205,kk_flag_goblin=80)          # those in front of the mouth are thrown apart, so that one sees it shut
+def snap(S,p):
+    """the mouth goes shut: strokes of the pen at both its corners, straw leaps out of the heap"""
+    n=nr(p,SNAP)
+    if p<SNAP: return
+    def f(c):
+        r=np.random.RandomState(40+n)
+        if n<2:
+            for sd,x in((-1,-292),(1,300)):
+                for i,a in enumerate((-.75,-.38,0.,.38,.75)):
+                    r0=26+n*30; r1=r0+(84,62)[n]*(1. if i%2 else 1.35); pt=lambda d,o:skia.Point(x+sd*math.cos(a)*d-math.sin(a)*o,-8+math.sin(a)*d+sd*math.cos(a)*o)
+                    for w,col in((10,(.16,.07,.04,.9)),(6,(1.,.86,.50,1))): q=skia.Path(); q.addPoly([pt(r0,-w*.3),pt(r0+(r1-r0)*.6,-w*.7),pt(r1,0),pt(r0+(r1-r0)*.6,w*.7),pt(r0,w*.3)],True); c.drawPath(q,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(*col)))
+        r=np.random.RandomState(44)
+        for i in range(170): x=r.uniform(-620,620); v=r.uniform(.35,1.); hy=(105,170,60)[n]*v; Y.stalk(c,x*(1+.05*n),235-hy+r.uniform(-14,14),r.uniform(0,360)+n*40,r.uniform(26,64),r.randint(4),False,.95)
+    X,Y_=hv(745,870); S.draw2d(f,key=('snap28',n),w=1500,h=700,x=X,y=Y_)
 ORDER=[('umbrella',1.18),('lantern',1.0),('kk_frog_lamp',.98),('oni',1.14),('kk_drum_fish',1.0),('kk_flag_goblin',1.08),('kk_mallet',1.12),('cloth',.80),('kk_lute',1.12)]; GAP=.86          # one behind the other, with air between them
 TOOLS=[('basket',9.75,330,500,165),('sheaf',9.875,440,512,200),('rake',10.,905,500,225),('shovel',10.125,985,516,220)]; JOIN=11.
 W_=dict(tint=(1.30,1.14,.94),sat=1.15)
-def marcher(S,t,n,x,y,h,L,i,z=0,k=1.):
+def marcher(S,t,n,x,y,h,L,i,z=0,k=1.,jump=0.):
     """they hop: up and forward on one beat, down on the next, each on its own foot"""
     p=step(t); v=(int(p*8)+i*2)%4; up=(0,.62,1.,.45)[v]*k; sd=1 if (int(p*8)+i*2)//4%2 else -1; sq=(.90,1.06,1.02,1.)[v]; sh=dict(shadow=.45); by=y-up*h*.13; ro=sd*(7 if v in(1,2) else 2)*k
+    if p>=SNAP: v=2 if jump else 0; by=y-jump*h*.30; ro=(9 if i%2 else -9)*jump; sq=1.05 if jump else .88
     if n=='umbrella':
         op=0. if p<10.375 else .5 if p<10.5 else 1.; st='feel' if 10.<=p<10.375 else 'open' if op else 'hop'; gags.umbrella(S,x,by,h*(1.+.18*op),t,st,u=op if op else None,flip=not 10.25<=p<10.375,rot=ro if op else 0,z=z,**W_,**sh)
-    elif n=='cloth': gags.cloth(S,x+30,y,h,t,'walk',flip=True,z=z,**W_,**sh)
+    elif n=='cloth': gags.cloth(S,x+30,by,h,t,'walk',flip=True,z=z,**W_,**sh)
     elif n=='oni': S.P[n].draw(x,by,h,t=t,pose=dict(root=(ro,0,0),legL=26*sd,legR=-26*sd,head=-ro*1.4,jaw=10 if v in(0,3) else 0,hand=(-26,0,0) if v in(1,2) else (8,0,0),sleeve=12*sd),face=('down','shock')[int(p*2)%2],flip=True,seed=i,squash=sq,z=z,edge=1.,**W_,**sh)
     elif n=='lantern':          # a paper lantern on two thin legs, lit from inside, its tongue out: the brightest warm thing on the cold road
         fl=.95+.10*math.sin(p*17); pool(S,x,y-h*.55,h*.95,h*.95,(1.,.40,.08),.34*fl,z); S.sprite(LIT+f'lantern_{0 if v in(1,2) else 1}.png',x,by,h=h*1.12,anchor=(.5,.93),rot=ro*1.3,flip=False,sy=sq,z=z,tint=(1.18*fl,1.08*fl,.95*fl),**sh); pool(S,x,y+4,h*.8,h*.16,(1.,.46,.12),.30*fl,z)
@@ -270,13 +291,13 @@ def beat28(S,x,y,h,z):
     S.draw2d(f,key='beat28',w=260,h=260,x=x,y=y,z=z,sx=h/300,sy=h/300)
 def goes(S,t,L,near_=None):
     """one line from right to left. The umbrella is in front, stops, feels for rain, those behind push it, and it goes on open"""
-    p=step(t); s=(p-9.5)*2.12+.10; LP=hell(nr=(1e4,2e4,0),hz=(1,2,0),key=(1.95,1.62,1.22),amb=(.58,.50,.48))
+    p=step(t); s=(halt(p)-9.5)*2.12+.10; LP=hell(nr=(1e4,2e4,0),hz=(1,2,0),key=(1.95,1.62,1.22),amb=(.58,.50,.48))
     for i,(n,k) in reversed(list(enumerate(ORDER))):
         st=max(0,min(.375,p-10.)); u=s-i*GAP-(.25 if i else 0)-st*(2.12 if i==0 else 1.75 if i<3 else 1.2)
         if u<0 or u>WAYU[-1]-.02: continue
-        x,y,h,z=way(u)
+        x,y,h,z=way(u); x+=PUSH.get(n,0)*(.45,.88,1.)[min(2,nr(p,SNAP))] if p>=SNAP else 0
         if near_ is not None and (z<30)!=near_: continue
-        S.points([[x,y-3],[x+h*.12,y+h*.02]],[[h*.70,h*.12],[h*1.25,h*.20]],[(.03,.03,.09,.74),(.05,.05,.14,.42)],z=z); marcher(S,t,n,x,y,h*k,LP,i,z,1. if u>.5 else .3)
+        S.points([[x,y-3],[x+h*.12,y+h*.02]],[[h*.70,h*.12],[h*1.25,h*.20]],[(.03,.03,.09,.74),(.05,.05,.14,.42)],z=z); marcher(S,t,n,x,y,h*k,LP,i,z,1. if u>.5 else .3,shock(p))
 def lane(S,t,k=1.,part=0):
     """the light of the open gate falls along their road; everything else stands back in the dark"""
     fl=k*(.9+.1*math.sin(step(t)*11)); [pool(S,x,y,w,h,c,a*fl,z) for x,y,w,h,a,c,z in((GX,30,150,130,.42,(.55,.72,1.),GZ),(372,150,170,90,.55,(1.,.66,.32),560),(396,240,210,90,.50,(1.,.60,.24),260),(270,360,300,100,.46,(1.,.58,.22),60),(-20,450,430,100,.42,(1.,.56,.20),0),(-430,515,460,95,.36,(1.,.56,.20),0)) if (z<30)==bool(part)]
@@ -284,14 +305,14 @@ def join(S,t):
     """the tools of the yard lie about; one after the other opens its eye, jumps to its feet, and they hop after the parade"""
     p=step(t)
     for i,(n,t0,x,y,h) in enumerate(TOOLS):
-        k=nr(p,t0); ro=(84,70,20,-9,6)[max(0,min(4,k+1))]; hop=(0,34,120,60,0)[max(0,min(4,k+1))] if k<4 else (0,.6,1.,.4)[(int(p*8)+i)%4]*(26 if p<JOIN else 64); g=max(0,p-JOIN-.09*i)*330; X=x-g; Y_=y+min(52,g*.16); lie=-h*.10 if k<0 else 0
+        k=nr(p,t0); ro=(84,70,20,-9,6)[max(0,min(4,k+1))]; hop=(0,34,120,60,0)[max(0,min(4,k+1))] if k<4 else (0,.6,1.,.4)[(int(p*8)+i)%4]*(26 if p<JOIN else 64); g=max(0,halt(p)-JOIN-.09*i)*330; hop=hop if p<SNAP else shock(p)*(74+14*(i%2)); X=x-g; Y_=y+min(52,g*.16); lie=-h*.10 if k<0 else 0
         S.points([[X,Y_-3]],[[h*.55*(1-hop/300.),h*.10]],[(.05,.02,.02,.55)]); tool(S,n,X+(h*.36 if k<0 else 0),Y_-hop+lie,h,t if k>2 else 0,i,rot=ro+(-9 if g>0 else 0),tint=(1.15,1.05,.92),sat=1.15)
-FACE_D=[(0,'open'),(9.125,'right'),(9.5,'hit'),(9.75,'right'),(10.25,'hit'),(10.5,'right'),(11.,'hit'),(11.25,'open'),(11.625,'look'),(11.75,'hit'),(11.875,'look'),(12.5,'hit'),(12.75,'look')]
-HANDS=[(0,900),(10.,330),(10.125,250),(10.25,222),(10.5,190),(10.625,96),(10.75,4),(10.875,-66),(11.,-40)]
+FACE_D=[(0,'open'),(9.125,'right'),(9.5,'hit'),(9.75,'right'),(10.25,'hit'),(10.5,'right'),(11.,'hit'),(11.25,'open'),(11.625,'look'),(11.75,'hit'),(11.875,'look'),(12.5,'hit'),(12.625,'swallow')]
+HANDS=[(0,900),(10.,330),(10.125,250),(10.25,222),(10.5,182),(10.625,72),(10.75,-30),(10.875,-106),(11.,-80)]
 LEAN=[(0,0),(10.5,-10),(10.625,-26),(10.75,-44),(10.875,-62),(11.,-56)]
 def lifted(S,t):
     """10.0 two black fists come up out of the broken floor, 10.25 they close on his belt (held for two poses), 10.5 to 11.0 up he goes: he hangs over them by the belt, head left, legs right. He goes on threshing, and what he threshes now is the head of the one who holds him"""
-    p=step(t); hy=pick(p,HANDS); k=.82; x=700.; st=p>=11.; b=int(p*8)%4; bob=(0,-12,0,-7)[b] if st else 0; sw=(3,0,-3,0)[b] if st else 0; r=pick(p,LEAN)+sw; hy+=bob
+    p=step(t); hy=pick(p,HANDS); k=.82; x=700.; st=p>=11.; b=int(p*8)%4; bob=(0,-12,0,-7)[b] if st else 0; sw=(3,0,-3,0)[b] if st else 0; r=pick(p,LEAN)+sw; hy+=bob-46*shock(p)
     def blue(d,ro,ox=0): a=math.radians(ro); u,v=22*k*K*1.,-318*k*K; man(S,'blue_'+d,x+22+ox-(u*math.cos(a)-v*math.sin(a)),hy+22-(u*math.sin(a)+v*math.cos(a)),k,flip=True,rot=ro,foot=False)          # his belt lies in the fists
     pool(S,700,120,330,360,(1.,.46,.16),.34 if hy<700 else .16)
     if p<10.25: man(S,'blue_'+(bluebeat(p,6.75) if p<10. else 'look1'),700-22,430,k,flip=True)
@@ -321,10 +342,10 @@ def blown(S,p,L):
         u=p-T3-t0
         if 0<=u<.55: one(S,p,m,-260+v*u,y-240*u+330*u*u,h,rot=800*u+40*i,face=1,gait='run',anchor='mid',light=L(nr=(1e4,2e4,0)),seed=i,rate=3.,amp=1.8)
 def parade(S,t):
-    p=step(t); S.camera(keys(t,[(T3,110),(9.22,400,ease_out),(9.6,392),(T4,10,smooth),(12.9,-78,smooth)]),keys(t,[(T3,60),(9.22,52),(T4,84),(12.9,44)]),0,keys(t,[(T3,1.20),(9.22,1.40,ease_out),(9.7,1.32),(T4,1.06,smooth),(12.9,.985,smooth)]),keys(t,[(T3,-2.),(9.22,1.8),(T4,-1.4),(12.9,-.4)])); shake(S,t,[(9.25,.45),(10.5,.25)],trem=7 if p<9.25 else 5); L=hell(); op=pick(p,OPEN); sn=clamp((p-9.25)/.625)
+    p=step(t); S.camera(keys(t,[(T3,110),(9.22,400,ease_out),(9.6,392),(T4,10,smooth),(12.6,-78,smooth)]),keys(t,[(T3,60),(9.22,52),(T4,84),(12.6,44)]),0,keys(t,[(T3,1.20),(9.22,1.40,ease_out),(9.7,1.32),(T4,1.06,smooth),(12.6,.985,smooth)]),keys(t,[(T3,-2.),(9.22,1.8),(T4,-1.4),(12.6,-.4)])); shake(S,t,[(9.25,.45),(10.5,.25),(SNAP,.35)],trem=7 if p<9.25 else 5); L=hell(); op=pick(p,OPEN); sn=clamp((p-9.25)/.625)
     yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L),dim=(.58,.44,.41)); bats(S,t); gags.nest(S,628,-392,58,t,'eggs',z=330); patchglow(S,HX+OFF[0],HY-160,900,420,(.30,.11,.03),1.); upward(S,t,L,.8); smoke(S,t,.9)
     gate(S,t,op,(0 if op else (-9,8)[int(p*8)%2])); pool(S,GX,-60,340,300,(.40,.55,.95),.40*op,GZ); pool(S,900,150,420,330,(.80,.30,.09),.34); rubble(S); snowroad(S,sn); lane(S,t,max(.55,op)); burst_snow(S,p); goes(S,t,L,False); pit(S); crater(S,'back'); lane(S,t,op,1)
-    n=pick(p,FACE_D); head(S,n); nose(S,n,swollen(p)); small_life(S,t,L); w=hv(800,40); white(S,p,*w) if p>=9.5 else None; crater(S,'front'); redon(S,t,L,n); tooth(S,t,L); fx=-214-max(0,p-9.)*560
+    n=pick(p,FACE_D); q=(HJ['box'][n][1]-84)/HF; ju=26*shock(p); head(S,n,y=HY-ju); nose(S,n,swollen(p),y=HY-ju,dy=q if p>=SNAP else 0.); small_life(S,t,L,q*HK-60*shock(p) if p>=SNAP else 0.); w=hv(800,40+(q if p>=SNAP else 0.)); white(S,p,*w) if p>=9.5 else None; crater(S,'front'); redon(S,t,L,n); tooth(S,t,L,nr(p,SNAP) if p>=SNAP else -1); snap(S,p); fx=-214-max(0,p-9.)*560
     if fx>-1100: man(S,'fed_0',fx,440-(12 if int(p*8)%2 else 0),1.0,rot=4 if int(p*8)%2 else -4)
     blown(S,p,L); lifted(S,t); goes(S,t,L,True); join(S,t); gale(S,p); post(S)
 def burst_snow(S,p):

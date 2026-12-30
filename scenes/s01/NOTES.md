@@ -45,9 +45,12 @@ Table: `audio/cues/s01.json` (25 cues). Room and candle, clasps, wood, leaves, t
 - The shell must stay where it is (`SHELL` in scene.py, `tb` in book3d.py): in s19 a living snail is in it, and the film ends on it. The light on it at the start is there for that.
 - If a file `logs/s01_samples` exists, `book3d.py` silently takes its number of samples from it.
 - A pause on the whole page needs new 3D frames from about 5.7 on. Cheaper: from 6.3 the camera looks straight down, and s19 shows how one big 3D still with the live page over it can carry such a view (`plate`, `flat19` in `path.py`).
+- **A mix of two 3D frames in the dive showed the edge of the page and the clasps twice.** Now, from frame 156 of the 3D clock on (camera straight down), one whole frame is enlarged by what the camera has fallen since (`zf` in `book2d.py`). The mix is used only while the closed book lies still (0.6 to 0.95 and 1.9 to 2.1 s of the film).
+- Without supersampling (draft) the small painting on the page was clearly softer than in the fine final of 24 December. `gb` in `book2d.py` takes finer texture levels in draft only; at full quality it is 1.
 - Only the falling board has motion blur. `book2d.py` can mix two neighbour frames, but a mix shows a moving leaf twice: whole frames only while leaves are in the air.
 
 ## Weak points
+- `tools/flash.py` counts 3.5 changes of light a second where the board lands (3.8 s; limit 3): the pale leaves lit and shaded by the falling board. The same in versions 2 and 3.
 - The whole page with its plain border is seen for little more than one second and always moves. The ending needs us to remember this border (there it is full of creatures). The director asked for half a second of stillness; it was never done.
 - The clasps are dark and small: their opening is hard to see and lives from its sound.
 - Turning leaves and the fast approach at the end are sharp in every frame.

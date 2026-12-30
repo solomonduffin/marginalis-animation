@@ -6,32 +6,47 @@ try: import cv2
 except ImportError: pass      # Blender needs only moment()
 import tl
 PL='assets/plates/s40/loop/'; G4='out/frames3d/s40/g4/'
-S0=6.0      # from here the filmed part is the slowed one (g4/)
-T0,TF,T1=8.9,9.6,17.75      # the red room begins to open in the window; the filmed window has come to rest; black
-moment=tl.spl([(5.,5.),(6.,6.),(6.5,6.36),(8.1,7.25),(8.8,7.55),(TF,7.75)])
+S0=5.4      # from here the filmed part is rendered again (g4/): the glass in the middle of the window stays (r40.py hold), the closing room is slowed
+T0,TF=8.3,9.0      # the hub of the window opens; the filmed window has come to rest
+TG,TH_,T1=16.6,17.8,18.125      # the panes go out one after the other; the gold draws back into the middle; the clock of the rings begins (first ring .35 later)
+moment=tl.spl([(5.,5.),(6.,6.),(6.5,6.36),(7.7,7.15),(8.3,7.5),(TF,7.75)])
 def ss(a,b,x): u=min(1.,max(0.,(x-a)/(b-a))); return u*u*(3-2*u)
-V=.82       # how fast: a level (2.34) in a little under three seconds
-_t=np.arange(0,16,.001); _v=V*np.clip((_t-0.)/1.9,0,1)**2*(3-2*np.clip(_t/1.9,0,1)); _Z=np.concatenate([[0],np.cumsum((_v[1:]+_v[:-1])/2*.001)])
+V=.72       # how fast: a level (2.34) in a little over three seconds; at the end it comes nearly to rest
+_t=np.arange(0,16,.001); _e=lambda a,b:(lambda u:u*u*(3-2*u))(np.clip((_t-a)/(b-a),0,1)); _v=V*_e(.3,2.4)*(1-.65*_e(8.6,10.6)); _Z=np.concatenate([[0],np.cumsum((_v[1:]+_v[:-1])/2*.001)])
 def Z(t): return float(np.interp(t-T0,_t,_Z))
-_c=tl.spl([(0,6.),(3.4,2.6),(4.7,.75),(6.9,-1.6),(9.,-3.3),(13.,-4.6)])
+# the second point comes in from above. Where it melts into the picture there is one place that is stretched; time (U0) and side (2.0) are chosen (research: out/tmp/pinch.py) so that this place runs over sky, beads and small panes, not over plain red glass
+U0=4.6
+_c=tl.spl([(0,6.),(U0-1.4,2.9),(U0,1.),(U0+.5,-.25),(U0+1.,-1.5),(U0+2.6,-3.2),(12.,-5.4)])
 def C(t):
-    u=t-T0; r=math.exp(_c(u)); a=-.55-.16*u; return r*math.cos(a),r*math.sin(a)
-def size(t): return math.exp(-4.4*(1-ss(0.,1.75,t-T0)**.8)) if t>T0 else 1e-6      # the red room opens out of nothing in the middle of the window
+    u=t-T0; r=math.exp(_c(u)); a=2.0-.16*(u-U0); return r*math.cos(a),r*math.sin(a)
+HUB=.066      # radius of the middle pane of the resting window
+def size(t): return math.exp(math.log(HUB/_RHO)*(1-ss(.35,2.35,t-T0)))
+_RHO=.5
 SRC='''
-uniform sampler2D tile,plate,sil; uniform float L,Z0,g,intro,px,N,lr; uniform vec2 c,pu,su; const float PI=3.14159265;
+uniform sampler2D tile,gold,pid,plate,sil,rho; uniform float L,Z0,g,g0,open_,intro,px,N,lr,soft,ou,back; uniform vec2 c,pu,su; const float PI=3.14159265;
 vec2 cl(vec2 z){ return vec2(.5*log(max(dot(z,z),1e-14)),atan(z.y,z.x)); }
 vec2 dv(vec2 a,vec2 b){ return vec2(a.x*b.x+a.y*b.y,a.y*b.x-a.x*b.y)/max(dot(b,b),1e-12); }
-vec3 lev(vec2 w,float d){ return textureLod(tile,vec2(w.y/(2.*PI),(w.x-lr)/L),max(0.,log2(N/(2.*PI)*d*px)-.25)).rgb; }
+vec3 lev(vec2 w,float d,float rp){ vec2 u=vec2(w.y/(2.*PI),(w.x-lr)/L); float l=max(0.,log2(N/(2.*PI)*d*px)-.25); vec3 o=textureLod(tile,u,l).rgb; if(ou<=0.) return o;
+  float k=.55*textureLod(pid,u,max(0.,l-2.)).r+.45*(1.-min(rp/1.9,1.)); return mix(o,textureLod(gold,u,l).rgb,smoothstep(k,k+.16,ou*1.16)); }
 vec3 one(vec2 p){ float a=L/(2.*PI); vec2 m=cl(vec2(1.,0.)-dv(p,c)); vec2 w=cl(p)+a*vec2(m.y,-m.x)-vec2(Z0,0.); vec2 d=dv(vec2(1.,0.),p)+a*vec2(dv(vec2(1.,0.),p-c).y,-dv(vec2(1.,0.),p-c).x); float D=length(d);
-  if(intro<.5) return lev(w,D);
-  vec2 q=exp(w.x)*vec2(cos(w.y),sin(w.y)); vec2 u=q/pu*.5+.5; vec3 o=textureLod(plate,vec2(u.x,1.-u.y),max(0.,log2(float(textureSize(plate,0).y)*.5/pu.y*D*length(q)*px))).rgb;
-  vec2 s=q/g/su*.5+.5; float k=max(abs(s.x-.5),abs(s.y-.5))>.499?0.:textureLod(sil,vec2(s.x,1.-s.y),max(0.,log2(float(textureSize(sil,0).y)*.5/su.y*D*length(q)/g*px))).r;
-  return mix(o,lev(w-vec2(log(g),0.),D),k); }
-vec4 image(vec2 p){ vec3 o=vec3(0.); for(int i=0;i<4;i++){ vec2 j=vec2(i==0?.125:i==1?-.375:i==2?.375:-.125,i==0?.375:i==1?.125:i==2?-.125:-.375); vec3 x=one(p+j*px); o+=x*x; } return vec4(sqrt(o*.25),1.); }
+  if(intro<.5) return lev(w,D,length(p));
+  float r=exp(w.x); vec2 e=vec2(cos(w.y),sin(w.y)),q=r*e; float ro=textureLod(rho,vec2(w.y/(2.*PI),.5),0.).r,R=.93,h=ro*g0,rg=ro*g;      // the panes round the hub make way: what was between hub and rim is now between room and rim
+  float rs=r<R?h+max(r-rg,0.)*(R-h)/(R-rg):r; vec2 u=rs*e/pu*.5+.5; float el=(R-h)/(R-rg);
+  vec3 o=textureLod(plate,vec2(u.x,1.-u.y),max(0.,log2(float(textureSize(plate,0).y)*.5/pu.y*D*r*px*(r<R?mix(1.,el,.5):1.)))).rgb;
+  o*=1.-.6*smoothstep(g0,g0*1.6,g)*exp(-max(r-rg,0.)/(.02+.10*g));
+  vec2 s=q/g/su*.5+.5; float k=max(abs(s.x-.5),abs(s.y-.5))>.499?0.:textureLod(sil,vec2(s.x,1.-s.y),max(0.,log2(float(textureSize(sil,0).y)*.5/su.y*D*r/g*px))).r;
+  k*=1.-smoothstep(open_-.18,open_,r/rg); return mix(o,lev(w-vec2(log(g),0.),D,0.),k); }
+vec4 image(vec2 p){ vec3 o=vec3(0.); for(int i=0;i<4;i++){ vec2 j=vec2(i==0?.125:i==1?-.375:i==2?.375:-.125,i==0?.375:i==1?.125:i==2?-.125:-.375); vec3 x=one(p+j*px*soft); o+=x*x; }
+  return vec4(sqrt(o*.25)*(1.-smoothstep(back*.45,back,length(p))),1.); }
 '''
 def setup(S):
-    S._lp=json.load(open(PL+'level.json')); t=S.tex(cv2.cvtColor(cv2.imread(PL+'level.png'),cv2.COLOR_BGR2RGBA)); t.repeat_x=t.repeat_y=True; S._lt=t; S._lpl=S.tex(PL+'pause.png'); S._lsi=S.tex(PL+'sil.png')
-def draw(S,t,base):
+    global _RHO
+    S._lp=json.load(open(PL+'level.json'))
+    def rep(f): t=S.tex(cv2.cvtColor(cv2.imread(PL+f),cv2.COLOR_BGR2RGBA)); t.repeat_x=t.repeat_y=True; return t
+    S._lt=rep('level.png'); S._lg=rep('level_gold.png'); S._li=rep('pane_id.png'); S._lpl=S.tex(PL+'pause.png'); S._lsi=S.tex(PL+'sil.png')
+    a=cv2.imread(PL+'sil.png',0); n=len(a); R=S._lp['sil'][0]; th=(np.arange(720)+.5)/720*2*np.pi; rr=np.linspace(0,.995,1500); v=a[((1-rr[:,None]*np.sin(th))*n/2).astype(int).clip(0,n-1),((1+rr[:,None]*np.cos(th))*n/2).astype(int).clip(0,n-1)]>127; ro=rr[1499-np.argmax(v[::-1],0)]*R; _RHO=float(ro.mean())
+    t=S.tex(np.ascontiguousarray(np.repeat(np.round(ro*255).clip(0,255).astype(np.uint8)[None,:,None],4,2).repeat(4,0))); t.repeat_x=True; S._lr1=t
+def draw(S,t,base,**kw):
     """base: the texture of the filmed window while it still moves (t < TF), else None"""
     q=S._lp; z=Z(t); ip=1. if z<1.75 else 0.
-    S.shader(SRC,dict(tile=S._lt,plate=base or S._lpl,sil=S._lsi,L=q['L'],lr=q['lr'],N=float(q['N']),Z0=z,g=size(t) if ip else 1.,intro=ip,px=2./S.RH,c=C(t),pu=(16/9.,1.) if base else tuple(q['pause']),su=tuple(q['sil'])))
+    S.shader(SRC,dict(tile=S._lt,gold=S._lg,pid=S._li,plate=base or S._lpl,sil=S._lsi,rho=S._lr1,L=q['L'],lr=q['lr'],N=float(q['N']),Z0=z,g=size(t) if ip else 1.,g0=HUB/_RHO,open_=1.2*ss(0.,.75,t-T0),intro=ip,px=2./S.RH,soft=ss(0,.12,z) if ip else 1.,ou=ss(TG,TG+1.5,t)*.999 if t>TG else 0.,back=5.*(1-ss(TH_,TH_+1.3,t))+1e-3,c=C(t),pu=(16/9.,1.) if base else tuple(q['pause']),su=tuple(q['sil'])),**kw)

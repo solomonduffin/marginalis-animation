@@ -11,7 +11,7 @@ OFF=[0.]          # in 3d and 3e the head stands further to the left (a cheat of
 hv=lambda x,y,k=HK:(HX+OFF[0]+(x-735)*k,HY+(y-1060)*k)          # a point of the face on the stage
 def setup(S):
     Y.setup(S); Y.DOWN.clear(); Y.LAST=-1; [S.tex(LIT+f'head_{n}.png') for n in HJ['box']]; [S.tex(PL+n) for n in('sky.jpg','glow.png','heap_back.png','heap_front.png','pit.png')]; [S.tex(PL+f'slab_{i:02d}.png') for i in range(22)]; [S.tex(PL+f'clod_{i}.png') for i in range(5)]; [S.tex(LIT+f'plank_{i}.png') for i in range(4)]; [S.tex(C+f'flame{i}.png') for i in range(6)]
-    [S.tex(LIT+f'tool_{n}_{i}.png') for n in('basket','shovel','rake','sheaf') for i in(0,1)]; [S.tex(LIT+f'{n}_{i}.png') for n in('front','rider','riderface','sowhead','lantern') for i in(0,1)]; S.tex(LIT+'snowroad.png'); S.men28=json.load(open(LIT+'men28.json')); [S.tex(LIT+n+'_a.png') for n in S.men28]; [S.tex(LIT+n+'.png') for n in('gate','leaf','div28','div28_fists')]
+    [S.tex(LIT+f'tool_{n}_{i}.png') for n in('basket','shovel','rake','sheaf') for i in(0,1)]; [S.tex(LIT+f'{n}_{i}.png') for n in('front','rider','riderface','sowhead','lantern') for i in(0,1)]; S.tex(LIT+'snowroad.png'); S.men28=json.load(open(LIT+'men28.json')); [S.tex(LIT+n+'_a.png') for n in S.men28]; [S.tex(LIT+n+'.png') for n in('gate','leaf','div4','div4_fists')]; S.tex(PL+'right.png')
     S.lit={n:S.tex(f) for f in glob.glob(LIT+'*_[ab].png') for n in[os.path.basename(f)[:-4]]}
     CA='assets/cut/cast/'; S.P={'oni':Puppet(S,LIT+'oni')}
     for n in('open','half','shut','leg','arm'): S._texs[os.path.normpath(os.path.abspath(f'assets/cut/gags/umbrella/{n}.png'))]=S.tex(LIT+f'umb_{n}.png')          # the umbrella of kit/gags.py in this light, without the pale rim (only in this process)
@@ -30,6 +30,7 @@ def yard(S,t,q,mid=None,dim=(.80,.62,.54),flax=True,fl=1.,skytint=1.):
     p=step(t); Q=S.y23; dr=14*t; Y.plate(S,S.tex(PL+'sky.jpg'),-260-dr*.8,-330,3700,1430,2600,24,10,tint=(skytint,)*3)
     if mid: mid()
     with S.group(tint=dim):
+        if OFF[0]: Y.plate(S,S.tex(PL+'right.png'),3158,0,420,1880,Y.depth,14,60)          # 3d looks past the right edge of the yard: the edge once more, mirrored
         Y.plate(S,Q.mid,0,0,3160,1880,Y.depth,80,60)
         if flax: Y.patch(S,'flax_'+q.get('flax','up'))
         if q.get('barn','up')!='up': Y.patch(S,'barn_'+q['barn'])
@@ -107,6 +108,7 @@ def gate(S,t,op,jolt=0.):
     S.sprite(LIT+'plank_1.png',GX,GY+7,w=330,sy=1.15,z=GZ,tint=(.80,.70,.66),shadow=.6,shadow_off=(0,9),shadow_blur=8)          # the sill: here the wall ends and the ground begins
     if op==0:          # cold light in the chinks
         S.draw2d(lambda c:[c.drawLine(q,-172,q+1,172,skia.Paint(AntiAlias=True,Color4f=skia.Color4f(.62,.74,.95,.80),StrokeWidth=k)) for q,k in((0,3.5),(-47,1.4),(49,1.4))],key='chink28',w=240,h=370,x=x,y=GY-198,z=GZ)
+DIVK=(1411+112)/1411          # his picture is higher than it was by the longer forearms (EX in bake_v4.py); h stays the size of his body
 def divl(S,hx,hy,h,rot=0.,flip=False,sq=1.,fists=False,shadow=.5):
-    """the black div of the Persian book, both fists together over his head; hx,hy = the fists"""
-    S.sprite(LIT+('div28_fists.png' if fists else 'div28.png'),hx,hy,h=h,anchor=(.50,.045),rot=rot,flip=flip,sy=sq,tint=(1.32,1.2,1.16),shadow=shadow,shadow_off=(10,16),shadow_blur=16)
+    """the yellow div of the Persian book (bake_v4.py), both fists together over his head; hx,hy = the fists"""
+    S.sprite(LIT+('div4_fists.png' if fists else 'div4.png'),hx,hy,h=h*DIVK,anchor=(.50,.045/DIVK),rot=rot,flip=flip,sy=sq,tint=(1.02,.96,.92),shadow=shadow,shadow_off=(10,16),shadow_blur=16)

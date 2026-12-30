@@ -216,7 +216,7 @@ def fool(S,t):
         fd(S,t,x,q,'stand',T=(10,6,5)[m],grip=330,**dict(k,mface='shock' if m<1 else 'laugh',swap={'eyes':'left','m_eyes':'left'})); return
     f=dict(face='delight',mface='happy',**L)
     if p<HAS:                                              # down to the page
-        m=int(round((p-PICK)*8)); X=PGX+(118,112)[m]; ground(S,X,Y+3,210,20,.5); _,M=fd(S,t,X,(dict(root=(-4,0,0),torso=-34,head=10,armL=60,foreLo=14,armR=-26,foreR=-20,crest=-14),dict(root=(-6,0,0),torso=-64,head=26,armL=88,foreLo=6,armR=-10,foreR=-16,crest=-6))[m],'crouch',T=8,plant=True,swap={'eyes':'downleft'},**f); hand_(M); return
+        m=int(round((p-PICK)*8)); X=PGX+(118,112)[m]; ground(S,X,Y+3,210,20,.5); _,M=fd(S,t,X,(dict(root=(-4,0,0),torso=-34,head=10,armL=60,foreLo=14,armR=-26,foreR=-20,crest=-14),dict(root=(-6,0,0),torso=-64,head=26,armL=88,foreLo=6,armR=-10,foreR=-16,crest=-6))[m],'crouch',T=8,plant=True,swap=UP_,**f); hand_(M); return
     if p<CROU: ground(S,3905,Y+2,200,18,.5); _,M=fd(S,t,3905,dict(root=(-2,0,0),torso=-4,head=-3,armL=74,foreLo=22,armR=-30,foreR=-30,legL=10,legR=-12,shinR=-4,crest=12),'stand',T=-6,grip=300,swap=UP_,**f); hand_(M); return
     if p<LEAP: ground(S,3890,Y+2,190,18,.5); _,M=fd(S,t,3890,dict(torso=-14,head=6,armL=40,foreLo=10,armR=-52,foreR=-20,crest=-20),'crouch',T=20,**f,swap=UP_); hand_(M); return
     if p<DOWN:

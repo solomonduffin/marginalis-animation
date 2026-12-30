@@ -35,7 +35,7 @@ def vines(S,V,k,x=None):
         P=V.stem[:n]; u=np.arange(n)*6./red; w=9.3*np.clip((1.-u)/.45,0,1)**.7*1.12*np.clip((g-np.arange(n)*6.)/40.,.3,1)*np.clip(.42+np.arange(n)*6./150.,0,1)
         if x is not None: thin=np.clip((x-P[:,0])/110.,0,1); w=np.minimum(w,3.1)*(1-thin)+w*thin          # before the tip only the thread
         _ribbons(S,_P(S)['soft'],[(P,w*1.9,0.)],1.,0,.30,(.16,.05,.05),off=(2.2,4.5)); _ribbons(S,PA+'silk.png',[(P,w*1.45,0.)],1.)
-    if x is not None and x>X0+1: shoot(S,x)
+    if x is None or x>X0+1: shoot(S,END_ if x is None else x)
 def shoot(S,x):
     """the growing end: a young green shoot that winds along the thread and rolls up at its tip like a fern; it unrolls as it goes. When it has arrived it is a small curl over the branch, and stays: scene 19 has it, too"""
     y=lambda v:float(LY.by(v)); n=46; a=np.linspace(0,1,n); L=min(150.,x-X0+14.); xs=x-L*(1-a); w=np.stack([xs,[y(v)+4-9.*math.sin((x-v)*.052)*min(1.,(x-v)/40.) for v in xs]],1)

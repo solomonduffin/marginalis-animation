@@ -1,4 +1,4 @@
-"""s40 THE ROSE WINDOW. A window that turns through itself. Everything moves at 24: it comes from outside. 0 to 6 filmed glass (r40.py, out/frames3d/s40/g/); 6 to 9.6 the room closes behind the window, slowed (g4/, clock loop.moment); from 8.9 the endless loop (loop.py): window, room, window, and it bends into a spiral; at loop.T1 black, then the rings alone: rings.py (out/frames3d/s40/ringse/). The rings run on the old clock, late by LATE: tl.py (tl.clock)."""
+"""s40 THE ROSE WINDOW. A window that turns through itself. Everything moves at 24: it comes from outside. 0 to loop.S0 filmed glass (r40.py, out/frames3d/s40/g/); to loop.TF filmed again (g4/): the room closes behind the window, slowed (clock loop.moment); from loop.T0 the endless loop (loop.py): the hub opens, window, room, window, and it bends into a spiral; from loop.TG the panes go out, the gold stays and draws back into the middle, and out of it grow the rings, alone: rings.py (out/frames3d/s40/ringse/). The rings run on the old clock, late by LATE: tl.py (tl.clock)."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import cv2
 from kit import *
 import numpy as np, tl, loop
@@ -25,12 +25,13 @@ def draw(S,t):
         if t<loop.T0: S.sprite(x,0,0,w=1920,screen=True)
         else: loop.draw(S,t,x)
     else:
-        t=t-LATE; c=tl.clock(t); q=tl.state(c); f=int(round(t*24)); k=ramp(c,11.15,tl.B1-.05,1,0)
-        S.shader('uniform vec3 col; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); return vec4(col*(1.35-.85*smoothstep(.0,1.25,r)),1.); }',dict(col=NIGHT))
+        t0=t; t=t-LATE; c=tl.clock(t); q=tl.state(c); f=int(round(t*24)); k=ramp(c,11.15,tl.B1-.05,1,0)
+        S.shader('uniform vec3 col; vec4 image(vec2 p){ float r=length(p*vec2(.62,1.)); return vec4(col*(1.35-.85*smoothstep(.0,1.25,r)),1.); }',dict(col=tuple(v*ramp(t0,loop.T1,loop.T1+.9,0,1) for v in NIGHT)))
         if k>0:
             x=put(S,'_l3',D4,max(200,f))
             if x is not None: S.sprite(x,0,0,w=1920,opacity=k,screen=True)
         if q['lines']>0:
             x=put(S,'_lr','out/frames3d/s40/ringse/',f)
             if x is not None: S.sprite(x,0,0,w=1920,opacity=q['lines'],tint=(1.10,1.10,1.10),blend='add',screen=True)
+        if t0<loop.TH_+1.3: loop.draw(S,t0,None,blend='add')
     S.post.update(bloom=.42,vig=.22,paper=.25,sat=1.04,contrast=1.03)

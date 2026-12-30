@@ -11,10 +11,11 @@ WAVEOUT=(5.45,6.0)              # the light goes out in it
 SHRINK=(6.25,7.05); RAD0,RAD1=4.75,2.25      # the plane tips away, its rim draws in
 SADDLE=(6.70,7.25); BEND=(7.40,8.45)         # it closes to the saddle; the saddle opens and bends into the spiral without stretching
 ENN=(8.72,9.22); BOY=(10.00,10.62)           # Enneper; then, ring for ring, the knot (both are pictures of the same disc)
-LOOSE0,LOOSE1=11.25,12.80; TAU=1.62          # the lines come loose, and are the rings of v5 at its inner second TAU
+LOOSE0,LOOSE1=11.25,12.80; TAU,TRATE=1.80,1.4545      # the lines come loose, and are the rings of v5 at its inner second TAU, at the speed they have there (early() in scene.py)
 # pose of the net: tilt x, lean y, turn round its own axis z (degrees), size, place on the screen (1080p units, at the depth of the axis)
-POSE=[(5.0,90,0,0,1.,0,0),(6.0,90,0,0,1.,0,0),(6.55,68,-3,4,1.,0,10),(7.1,34,-9,14,1.62,0,10),(7.6,24,-11,34,1.86,0,20),(8.3,13,8,78,2.05,0,10),(8.8,12,14,122,2.12,0,0),(9.3,34,-6,168,2.05,0,0),(9.7,40,-16,196,2.25,0,0),(10.05,46,-14,222,3.1,0,0),(10.4,56,0,246,5.0,0,0),(10.8,58,12,268,6.3,0,0),(11.3,58,12,288,6.9,0,0),(12.1,60,12,322,7.4,0,0),(12.9,60,12,350,7.4,0,0)]
-FULL=[(5.,1.),(6.4,.92),(7.2,.72),(8.6,.60),(9.6,.46),(10.2,.26),(10.7,.0)]      # how much plaster there is between the lines
+POSE=[(5.0,90,0,0,1.,0,0),(6.0,90,0,0,1.,0,0),(6.55,68,-4,6,1.,0,10),(7.1,34,-12,24,2.1,0,10),(7.6,24,-14,50,2.2,0,10),(8.3,13,-10,104,2.35,0,0),(8.8,16,-24,146,2.42,0,0),(9.25,38,-52,180,2.45,0,0),(9.7,40,-55,216,2.65,30,0),(10.0,42,-52,245,3.4,190,-10),(10.35,50,-26,285,5.0,360,-130),(10.7,58,6,318,5.7,60,-215),(11.25,58,12,334,6.3,10,-255),(12.0,60,14,352,7.2,0,-280),(12.9,60,14,366,7.6,0,-280)]
+FULL=[(5.,1.),(9.9,1.),(10.3,.45),(10.7,.0)]      # how much plaster there is between ALL the lines ..
+CUT3=[(5.9,1.),(6.6,.45),(7.4,.18),(9.9,.0)]        # .. and between every third pair: these are the engraver's grooves on the forms before that
 def hermite(K,t):
     """monotone and smooth"""
     a=np.array([q[0] for q in K],float); b=np.array([q[1] for q in K],float); m=np.diff(b)/np.diff(a); d=np.zeros(len(a)); mm=m[:-1]*m[1:]; d[1:-1]=np.where(mm>0,2*mm/np.where(mm>0,m[:-1]+m[1:],1.),0.); d[0],d[-1]=m[0],m[-1]
@@ -28,7 +29,7 @@ def up2(P):
     M=(9*(P+np.roll(P,-1,1))-np.roll(P,1,1)-np.roll(P,-2,1))/16; return np.stack([P,M],2).reshape(P.shape[0],-1,3)
 # ------------------------------------------------------------------ the way into the hole
 END=-.62      # how far the lens goes: just before the narrowest place of the hole
-CIRC=22; soft=lambda d:.18*np.log1p(np.exp(np.clip(d/.18,-40,60)))
+CIRC=22; soft=lambda d:.18*np.logaddexp(0.,d/.18)
 _rk=[None]
 def rank():
     """order of the rings by their size on the screen at the end of the way"""
@@ -55,7 +56,7 @@ def psi(x,y,t):
     return h/sum(A)
 def disc(t,nu,v):
     """plane relief, NU x NV x 3 in the plane x,y; and psi for the rising"""
-    u=np.linspace(0,1,nu)[:,None]; a=2*np.pi*(u+tl.SEAM); Rm=RAD0+(RAD1-RAD0)*ramp(t,*SHRINK); r=.02+(Rm-.02)*v[None]; x,y=r*np.cos(a),r*np.sin(a); h=psi(x,y,t); e=1-np.clip((r-Rm+.30)/.30,0,1)**2; return np.stack([x,y,.080*h*e/(1+.10*r)*(1-.6*ramp(t,*SHRINK))],-1),h
+    u=np.linspace(0,1,nu)[:,None]; a=2*np.pi*(u+tl.SEAM); Rm=RAD0+(RAD1-RAD0)*ramp(t,*SHRINK); r=.02+(Rm-.02)*v[None]; x,y=r*np.cos(a),r*np.sin(a); h=psi(x,y,t); e=1-np.clip((r-Rm+.30)/.30,0,1)**2; return np.stack([x,y,.080*h*e/(1+.10*r)*(1-.25*ramp(t,*SHRINK))],-1),h
 _fc={}
 def unit(n,nu,nv=420):
     k=(n,nu)
@@ -82,7 +83,7 @@ CAM0=np.array([0,-12.,0]); F0=3200.
 def shift(t): return np.array([hermite([(q[0],q[5]) for q in POSE],t)*12/F0,0.,-hermite([(q[0],q[6]) for q in POSE],t)*12/F0])
 def cam(t):
     """still until the lines come loose, then it goes over into the camera of the rings"""
-    C1,_,_,f1,F1=R.cam(max(TAU-(LOOSE1-t),1.0)); g=ramp(t,LOOSE0-.1,LOOSE0+.75); r,u,f=basis(np.array([0,1.,0])*(1-g)+f1*g); return CAM0*(1-g)+C1*g,r,u,f,math.exp(math.log(F0)*(1-g)+math.log(F1)*g)
+    C1,_,_,f1,F1=R.cam(max(TAU-TRATE*(LOOSE1-t),.6)); g=ramp(t,LOOSE0+.25,LOOSE1-.12); r,u,f=basis(np.array([0,1.,0])*(1-g)+f1*g); return CAM0*(1-g)+C1*g,r,u,f,math.exp(math.log(F0)*(1-g)+math.log(F1)*g)
 def skin(t,nu=NU+1,sub=SUB): P,h=net(t,nu,sub); return P@pose(t).T+shift(t),h
 LAG=np.random.default_rng(4).random(246)*.06+.94*np.arange(246)[::-1]/246
 def loose(t): return np.array([sm((t-LOOSE0-.42*(LOOSE1-LOOSE0)*q)/(.58*(LOOSE1-LOOSE0))) for q in LAG])
@@ -90,7 +91,7 @@ _a=[None]
 def al(Q):
     """the rings numbered so that the net opens like one cloth: one direction for all, neighbours begin at neighbouring points. Q: NR x NT x 3"""
     if _a[0] is None:
-        t=LOOSE0+.35; P,_=skin(t,NS+1,1); P=(P[:-1,:-1]+P[:-1,1:]).transpose(1,0,2)/2; P=(P-P.mean((0,1)))/hermite([(q[0],q[4]) for q in POSE],t)*6.; q0,_,_=R.rings(TAU-.6); E=np.array([[[((np.roll(q0[n][::d],s,0)-P[n])**2).sum() for s in range(0,NS,6)] for d in(1,-1)] for n in range(246)]); d=int(E.min(2).sum(0).argmin()); k=NS//6; o=np.zeros(246,int)
+        t=LOOSE0+.35; P,_=skin(t,NS+1,1); P=(P[:-1,:-1]+P[:-1,1:]).transpose(1,0,2)/2; P=(P-P.mean((0,1)))/hermite([(q[0],q[4]) for q in POSE],t)*6.; q0,_,_=R.rings(TAU-.9); E=np.array([[[((np.roll(q0[n][::d],s,0)-P[n])**2).sum() for s in range(0,NS,6)] for d in(1,-1)] for n in range(246)]); d=int(E.min(2).sum(0).argmin()); k=NS//6; o=np.zeros(246,int)
         J=np.minimum(np.abs(np.arange(k)[:,None]-np.arange(k)[None]),k-np.abs(np.arange(k)[:,None]-np.arange(k)[None]))**2*E.mean()*.03; c=E[0,d]; bk=[]
         for n in range(1,246): m=c[None]+J; bk.append(m.argmin(1)); c=m.min(1)+E[n,d]
         o[-1]=c.argmin()
@@ -102,5 +103,5 @@ def form(t):
     """skin P NU+1 x n x 3, what of it is not there (0..1, cut at .5), threads B NR x NT x 3, thickness NR x NT, fill between the lines, how loose per thread, camera"""
     P,h=skin(t); st=NU//NT; B=(P[:-1:st,:-1:SUB]+P[:-1:st,1::SUB])/2 if SUB==1 else P[:-1:st,1::SUB]; B=B.transpose(1,0,2).copy(); mo=loose(t); gone=np.zeros(P.shape[:2]) if h is None else np.clip((thr(t)-h)*2+.5,0,1); on=1-gone[:-1:st,1::SUB].T if h is not None else np.ones(B.shape[:2])
     gap=np.linalg.norm(P[::st*4,SUB::SUB]-P[::st*4,:-SUB:SUB],axis=-1).mean(0); w=np.minimum(.26*gap,.024)[:,None]*np.clip(on*2-1,0,1)
-    if t>LOOSE0: tau=TAU-(LOOSE1-t); Q,_,_=R.rings(tau); m=mo[:,None,None]; B=B*(1-m)+al(up2(Q))*m; w1=.0125*(1+1.2*ramp(tau,.5,2.4)); w=w*(1-m[...,0])+w1*m[...,0]; gone=np.maximum(gone,np.repeat(np.append(mo,mo[-1]),SUB)[:P.shape[1]][None]>.012)
-    seg=np.linalg.norm(np.roll(B,-1,1)-B,axis=-1); far=seg>6*np.median(seg,axis=1)[:,None]; far=far|np.roll(far,1,1); w=np.where(far,0.,w); return P,gone,B,w,float(np.clip(hermite(FULL,t),0,1)),mo,cam(t)      # an open form: no thread runs across the gap
+    if t>LOOSE0: tau=TAU-TRATE*(LOOSE1-t); Q,_,_=R.rings(tau); m=mo[:,None,None]; B=B*(1-m)+al(up2(Q))*m; w1=.0125*(1+1.2*ramp(tau,.5,2.4)); w=w*(1-m[...,0])+w1*m[...,0]; gone=np.maximum(gone,np.repeat(np.append(LAG,0.),SUB)[:P.shape[1]][None]*.34+.02<t-LOOSE0)      # the dark skin goes from line to line, a little before they move
+    seg=np.linalg.norm(np.roll(B,-1,1)-B,axis=-1); far=seg>6*np.median(seg,axis=1)[:,None]; far=far|np.roll(far,1,1); w=np.where(far,0.,w); return P,gone,B,w,(float(np.clip(hermite(FULL,t),0,1)),float(np.clip(hermite(CUT3,t),0,1))),mo,cam(t)      # an open form: no thread runs across the gap

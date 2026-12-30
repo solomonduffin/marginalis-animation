@@ -1,28 +1,24 @@
-# s17 The blank page. 33.25 s, 798 frames
+# s17 The blank page. 23 s, 552 frames
 
-He comes back out of the hole. The page is empty, he has no colour. He gives up; his jester's stick, the Marotte, finds him. 2D. Times are scene seconds (film time = + 7:32).
+He comes back out of the hole. The page is empty, he has no colour. He gives up; his jester's stick, the Marotte, finds him. 2D. Times are scene seconds; all moments have names at the top of `scene.py`. Version 4 (after the third critique, "speed up the end"): 23 s instead of 33.25. Fewer waits and beats, the same gestures. Out: her second hop, the small ones ducking and coming up again. The version before: `out/versions/s17_v4_before/`.
 
 ## What happens
-- 0.0 near black, inside the hole. 0.3 to 1.05 the white heart of the tear burns up, 1.0 we pass the torn edge, by 1.55 the heart is out; low violet flames stay.
-- 3.25 to 3.75 the whole page on the dark table: tear, broken gold circle, frame, bare skin, a few rags of old paint (half a gold face, roofs). He sits left of the tear, an ink outline, back to us, one hand on the torn edge. 5.0 the camera is near him; nothing moves to 6.6.
-- 6.625 looks over his shoulder into the tear (`sad`), 7.0 to 7.375 turns to it. 7.5 to 8.25 the camera goes close.
-- 8.25 hand up, 8.5 on the crown, 8.75 it is off. 9.1 to 10.5 he looks at it, 10.5 to 11.5 holds it over the tear. 11.5 the hand opens; the crown drops and gets small, gone 13.0.
-- 12.625 the hand sinks, 13.0 a sigh, the light goes almost out, the camera draws back. 14.0 to 16.0 nothing at all.
-- 16.0 a bell we do not see. 16.125 the cock on his cap springs up, 16.625 small `shock`. 17.0 her red head leans in at the left edge. 17.375 he turns to her.
-- 17.875 to 19.125 she hops in twice, the light comes back. 19.25 her foot slips, 19.625 flat on her back. 19.875 he holds out his hand. 20.5 to 20.875 she gets up.
-- 21.0 `happy`, arms open. 21.875 she jumps, 22.5 his hand closes round the stick, 23.0 draws her in, 23.25 cheek to cheek.
-- 23.35 to 25.5 colour soaks into him from where he holds her. 23.75 to 30.1 `cry` that is a smile: squeeze, breath, squeeze. One tear 25.125 to 27.2.
-- 27.25 to 28.125 the camera draws back. 28.125 two paws over the edge of the tear, 28.375 the hare with the daisy in its mouth, 28.875 to 29.375 lays it at his knee. 29.5 to 29.75 cat, horned worrier, gong monk, dog, cock.
-- 30.125 he turns and sees (`calm`). 30.5 they duck. 31.0 his open hand goes down beside the flower, 31.125 he smiles, 31.5 they come up again. 31.8 to 32.5 camera back. 32.625 he looks at them all, held to the end.
+- 0.0 near black, inside the hole. 0.3 to 1.05 the white heart of the tear burns up, 1.0 we pass the torn edge, by 1.55 the heart is out; low violet flames stay. 2.25 to 2.5 the whole page on the dark table; 3.75 the camera is near him: ink outline, his back to us, left of the tear.
+- 4.125 looks over his shoulder into the tear (`sad`), 4.5 to it. 4.625 to 5.125 camera close.
+- 5.125 hand up, 5.375 on the crown, 5.625 it is off, he looks at it and holds it over the tear. 6.75 the hand opens; the crown drops. 7.5 the hand sinks, 8.625 a sigh, the light goes almost out.
+- **9.375 to 10.375 nothing at all** (one second).
+- 10.375 a bell we do not see; the cock on his cap springs up, small `shock`. 11.125 her red head leans in at the left edge. 11.5 he turns to her. 11.875 to 12.5 she hops in, once; the light comes back. 12.75 her foot slips, 13.125 flat on her back. 13.375 he holds out his hand, 13.75 she gets up.
+- 14.25 `happy`, arms open. 14.875 she jumps, 15.5 his hand closes round the stick, 15.875 draws her in, **16.125 cheek to cheek**, colour soaks into him from where he holds her, one tear from 17.875. The hug stands alone until 19.125, cheek to cheek until 20.6.
+- 19.125 the camera draws back. 19.5 two paws over the edge of the tear, 19.75 the hare with the daisy in its mouth, 20.25 to 20.875 lays it at his knee. 21.0 the others come up: cat, horned worrier, gong monk, dog, cock; he looks at them, 21.5 smiles.
 
 ## First and last frame
-First: nearly black, after s16 which ends nearly black. Last: s18 goes on from it without a cut to be seen (mean difference 4 of 255). s18 loads `scene.py` live and calls its functions, so **if s17 changes, render s18 again.** The contract, in page units: camera (-190, 100, 0, 1.05); tear at (0, 80), radius 370, glow .25; he sits at x -640, ground y 372, 450 high, in colour, `calm` smile, left fist round her stick, right hand open on his knee; the Marotte 358 high in his lap; daisy head at (-376, 354); six small ones on the lower edge: hare, cat, worrier, monk, dog, cock (`FOLK` in scene.py).
+First: nearly black, after s16 which ends nearly black. Last: s18 goes on from it without a cut to be seen (mean difference 4 of 255). s18 loads `scene.py` live and calls its functions, so **if s17 changes, render s18 again.** The contract, in page units: camera (-190, 100, 0, 1.05); tear at (0, 80), radius 370, glow .25; he sits at x -640, ground y 372, 450 high, in colour, `calm` smile (the small ones have calm faces already, too), left fist round her stick, right hand open on his knee; the Marotte 358 high in his lap; daisy head at (-376, 354); six small ones on the lower edge: hare, cat, worrier, monk, dog, cock (`FOLK` in scene.py).
 
 ## Sound events
-0.0 deep, almost nothing | 0.3 to 1.05 fire of the tear, muffled, rising | 1.0 torn edge passes: dry breath | 1.05 to 1.55 roar falls to an ember hum | 1.0 to 3.25 air widens | 3.25 to 6.6 only embers | 6.625, 7.0 dry paper, head, turn | 8.25 sleeve | 8.5 fist on crown, tick | 8.75 crown off | 10.5 sleeve | 11.5 hand opens | 11.75 crown brushes the edge (tick); it never lands | 12.0 to 14.0 embers sink | 12.625 hand on knee | 13.0 one sigh | 14.0 to 16.0 SILENCE | 16.0 BELL, small, from the left, out of the picture | 16.125 to 16.5 cock creaks up | 17.0 bell, five quick shakes to 17.5 | 17.375 cloth | 17.875 jump, 18.5 land, 19.125 land: wood on skin, bell | 19.25 scrape | 19.625 falls flat: wood, jangle; bounce 19.75 | 19.875 sleeve | 20.5 to 20.875 scrabbles up | 21.0 sleeves | 21.875 jump | 22.5 hand closes on wood | 23.0 drawn in | 23.25 they touch | 23.35 to 25.5 colour: a warm chord opens | 23.75, 25.75, 26.6 squeeze, breath, squeeze | 25.0, 26.4 thumb strokes | 28.125, 28.25 paws grip | 28.375 hare shuffles | 29.375 flower laid down | 29.5 to 30.125 more paws, held breath | 30.125 head turns, one little bell | 30.5 they duck, tiny gasp | 31.0 sleeve | 31.5 up again | quiet to the end.
+0.0 deep, almost nothing | 0.3 to 1.05 fire of the tear, muffled, rising | 1.0 torn edge passes | 1.05 to 1.55 roar falls to an ember hum | 4.125, 4.5 dry paper, head, turn | 5.375 fist on crown | 5.625 crown off | 6.75 hand opens | 7.0 crown brushes the edge; it never lands | 7.5 hand on knee | 8.625 one sigh | 9.375 to 10.35 SILENCE | 10.375 BELL, small, from the left, out of the picture; cock creaks up | 11.125 bell, five quick shakes | 11.5 cloth | 11.875 jump, 12.5 land: wood on skin, bell | 12.75 scrape | 13.125 falls flat: wood, jangle | 13.375 sleeve | 13.75 to 14.125 scrabbles up | 14.25 sleeves | 14.875 jump | 15.5 hand closes on wood | 16.125 they touch | to 18.4 colour: a warm chord | 19.5 paws | 20.75 the flower is laid down | 21.0 the others.
 
 ## Sound now
-Temporary (`audio/cues/s17.json`). The draught of the hole breathes from the start and runs 1.3 s into s18; at 1.0 the ghost of the tear sound of s09. Real silence 14.0 to 15.95, no music before 23.1. Then a warm chord on G and from 23.5 her tune (the string of s07), seven notes; the last note is left out on purpose at 28.1 and comes in s18. Loudest: his hand closing round her, 22.5.
+Temporary (`audio/cues/s17.json`, 31 lines), moved to the new times on 29 December, not heard and not mixed. The draught breathes from the start and runs 1.4 s into s18. Real silence 9.375 to 10.35, no music before 16.0. Then the warm chord on G and from 16.375 her tune, seven notes; the last note is left out on purpose and comes in s18. Loudest: his hand closing round her, 15.5.
 
 ## How it is built
 - `scene.py` times (constants at the top), camera, light, page, acting, small ones. `fig17.py` the Fool (three views; ink, colour, and a map of when the colour arrives; `reach()` puts a hand on a point). `poses.py` rest poses, the cock crest.
@@ -35,7 +31,7 @@ Temporary (`audio/cues/s17.json`). The draught of the hole breathes from the sta
 ## Learned the hard way
 - Never call `page_after()` twice in one picture, also not in a cross-fade: the flames at the left edge flicker on every second frame. Stills do not show it.
 - s18 adds up the flame speed of this scene. Keep `ember()` at .25 at the end, or s18 starts with a jump.
-- The border of leaves changes at 28.125, when it is out of view. Change nothing in view.
+- The border of leaves changes at 20.0 (CAMIN), when it is out of view. Change nothing in view.
 - Colour: a full red first wash read as blood or a devil. Gold first, then blue; the face blushes.
 - A picture that crumbles while we look read as "the world is being lost now". So the rags stand still.
 - A daisy rising out of the hole alone was not understood. The hare brings it.
@@ -45,9 +41,9 @@ Temporary (`audio/cues/s17.json`). The draught of the hole breathes from the sta
 - No holy figures among the small monsters. No zigzag that looks like letters.
 
 ## Weak points
-- 7.0 and 17.4: the turns are swaps between two drawings with one narrow pose between.
-- 14 to 23: he is half the picture high and the left third is empty skin; his face is small when he hears her.
-- 8.5 to 13: his bare ink arms with pin discs look like planks.
-- 28.4 to 32: small ones dark violet on dark violet; the dog is nearly hidden, the ducking hard to see.
-- 25.1 to 27.2: the tear drop is large and smooth, like glass.
-- 3.25 to 3.75: the whole page stands only half a second.
+- 4.5 and 11.5: the turns are swaps between two drawings with one narrow pose between.
+- He is half the picture high when he hears her and the left third is empty skin.
+- 5.4 to 8.5: his bare ink arms with pin discs look like planks.
+- 21 to 23: small ones dark violet on dark violet; the dog is nearly hidden.
+- 17.9 to 19.5: the tear drop is large and smooth, like glass.
+- 2.25 to 2.5: the whole page stands only a moment.

@@ -49,6 +49,6 @@
 {"t":14.0,"s":"amb_wind_desolate","g":-15,"in":22.25,"len":3.65,"a":1.4,"r":0.8,"hp":350,"lp":4500,"bus":"amb","note":"THE AIR OF HIS FALL: the same wind and the same seconds of it as in s13; the two cross at the cut without a seam"},
 {"t":16.2,"s":"syn:tink","g":-15,"k":{"f":1568,"q":0.45},"rev":0.5,"sp":"cosmos","key":"HE IS A STAR"},
 {"t":16.25,"s":"syn:stars","g":-19,"k":{"d":0.78,"n":13,"seed":3217,"lo":16,"line_":1.0},"rev":0.45,"sp":"cosmos","pan":[[0,-0.1],[0.25,-0.7],[0.5,0.1],[0.65,0.6],[0.85,0.1]],"note":"one round through the night, small stars behind it"},
-{"t":16.37,"s":"syn:pluck","g":-20,"k":{"f":1568,"d":0.3,"seed":3218,"soft":0.0},"len":0.25,"r":0.1,"pan":0.35,"key":"the thread snaps"},
+{"t":15.89,"s":"syn:pluck","g":-20,"k":{"f":1568,"d":0.3,"seed":3218,"soft":0.0},"len":0.25,"r":0.1,"pan":0.35,"key":"the thread slips from him and runs up after the hole"},
 {"t":17.11,"s":"syn:tink","g":-19,"k":{"f":2352,"q":0.4},"rev":0.5,"sp":"cosmos","key":"in his place, one among the others","note":"the last sound; s13 begins with the fall of a small man"}
 ]
