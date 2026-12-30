@@ -101,10 +101,11 @@ def al(Q):
         for n in range(244,-1,-1): o[n]=bk[n][o[n+1]]
         _a[0]=[(int(x)*6*(NT//NS),(1,-1)[d]) for x in o]
     return np.stack([np.roll(Q[n][::d],s,0) for n,(s,d) in enumerate(_a[0])])
+def see(t): return ramp(t,LOOSE0-.15,LOOSE0+.50,0,1,even)      # the dark skin turns to glass: the lines of the far side shine through, one layer after the other
 def thr(t): return 1.0-2.05*ramp(t,*RISE,0,1,lambda u:cl(u)**.9)      # so high must a point lie to be plaster already
 def form(t):
     """skin P NU+1 x n x 3, what of it is not there (0..1, cut at .5), threads B NR x NT x 3, thickness NR x NT, fill between the lines, how loose per thread, camera"""
     P,h=skin(t); st=NU//NT; B=(P[:-1:st,:-1:SUB]+P[:-1:st,1::SUB])/2 if SUB==1 else P[:-1:st,1::SUB]; B=B.transpose(1,0,2).copy(); mo=loose(t); gone=np.zeros(P.shape[:2]) if h is None else np.clip((thr(t)-h)*2+.5,0,1); on=1-gone[:-1:st,1::SUB].T if h is not None else np.ones(B.shape[:2])
     gap=np.linalg.norm(P[::st*4,SUB::SUB]-P[::st*4,:-SUB:SUB],axis=-1).mean(0); w=np.minimum(.26*gap,.024)[:,None]*np.clip(on*2-1,0,1)
-    if t>LOOSE0: tau=TAU-TRATE*(LOOSE1-t); Q,_,_=R.rings(tau); m=mo[:,None,None]; B=B*(1-m)+al(up2(Q))*m; w1=.0125*(1+1.2*ramp(tau,.5,2.4)); w=w*(1-m[...,0])+w1*m[...,0]; K=cam(t); d=P-K[0]; xs=(d@K[1])/np.maximum(d@K[3],.1)*K[4]; ys=(d@K[2])/np.maximum(d@K[3],.1)*K[4]; gone=np.maximum(gone,((xs-.45*ys)>1240-2480*even((t-LOOSE0)/.60)).astype(float))      # the dark skin draws back over the frame like a tide, from the right to the left; behind it stand the lines of the far side
+    if t>LOOSE0-.15: tau=TAU-TRATE*(LOOSE1-t); Q,_,_=R.rings(tau); m=mo[:,None,None]; B=B*(1-m)+al(up2(Q))*m; w1=.0125*(1+1.2*ramp(tau,.5,2.4)); w=w*(1-m[...,0])+w1*m[...,0]; C=cam(t)[0]; P=C+(P-C)*(1+.05*ramp(t,LOOSE0-.15,LOOSE0+.25))      # the skin steps back along the line of sight, so that no thread sinks into it
     seg=np.linalg.norm(np.roll(B,-1,1)-B,axis=-1); far=seg>6*np.median(seg,axis=1)[:,None]; far=far|np.roll(far,1,1); w=np.where(far,0.,w); return P,gone,B,w,(float(np.clip(hermite(FULL,t),0,1)),float(np.clip(hermite(CUT3,t),0,1))),mo,cam(t)      # an open form: no thread runs across the gap

@@ -3615,3 +3615,21 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **18:57  s40.** Version 4, second round: the middle pane opens like a door, the loop bends into a spiral, the glass goes out pane by pane, the gold becomes the first rings
 
 [watch the clip](s40/1857_s40.mp4)
+
+## 2026-12-29 19:00
+
+**19:01  s18.** s18: final version 29
+
+[watch the clip](s18/1901_final.mp4)
+
+**19:06  s19.** s19: final version 29
+
+[watch the clip](s19/1906_final.mp4)
+
+**19:12  s16.** s16: final version 29
+
+[watch the clip](s16/1912_final.mp4)
+
+**19:14  s19.** s19: final version 30
+
+[watch the clip](s19/1914_final.mp4)

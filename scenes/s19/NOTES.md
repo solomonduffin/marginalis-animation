@@ -8,15 +8,15 @@ The painted snail puts out the last light, crawls over the edge of the page and 
 - **0 the camera is still under way**: it comes out of s18 after the new branch and arrives at the snail and the last hole at 1.25 (`margin.slide`, one function for both scenes). Daylight turns to candlelight meanwhile. The snail has set off in s18, stops, looks at the light, 0.5 on, 0.875 lifts its front high: the hole lies free. **1.25 the foot comes down on it**, 1.5 to 2.125 the light goes, step by step. Whole skin there, one last red stitch.
 - 2.375 to 2.75 it turns round, 3.0 crawls down. 3.4 the head passes the edge of the leaf: **paper above the line, living flesh below it**. 3.8 to 4.4 the line of light goes up over the shell.
 - 4.05 to 5.0 it lifts its head and looks up at the Fool; he bows his head to it. That is the goodbye.
-- 4.25 the camera goes back, one single movement. **5.4 to 7.25 the whole living page**, almost at rest, never quite (scale .405 to .37), then the eye comes down. In that time the four large jokes act one after another: 5.25 the giant head chews, 6.0 the lantern swings, 6.4 the sow jolts her rider, 6.75 the sun opens one eye. The snail goes left along the foot of the book.
-- 7.125 the painted page turns, 7.5 to 8.3 three leaves together; the snail turns round to the book. 8.3 to 9.5 the board closes; **9.5 thud**. 9.7 and 9.875 the clasps.
-- 9.7 to 10.1 it comes up again. 10.4 nose at the book, eyes shut to 11.1: the kiss. 11.375 it draws breath, 11.67 blows, **11.875 the candle goes out**. Smoke, ember. 12.3 to 12.8 to black, black to 13.0.
+- 4.25 the camera goes back, one single movement. **5.4 to 7.1 the whole living page**, almost at rest, never quite (scale .405 to .37), then the eye comes down. In that time the four large jokes act one after another: 5.25 the giant head chews, 6.0 the lantern swings, 6.4 the sow jolts her rider, 6.75 the sun opens one eye. The snail goes left along the foot of the book.
+- 7.04 the painted page turns (seen from 7.25), 7.6 to 8.1 three leaves as one; the snail turns round to the book. 8.3 to 9.5 the board closes; **9.5 thud**. 9.7 and 9.875 the clasps.
+- 9.7 to 10.1 it comes up again. 10.4 nose at the book, eyes shut to 11.1: the kiss. 11.375 it draws breath, 11.67 blows, **11.9 to 12.1 the candle goes out**. Smoke, ember. 12.3 to 12.8 to black, black to 13.0.
 
 ## First and last frame
 First = last picture of s18 one frame on, in a moving close view. Last: pure black. **The page is drawn from a kept copy of scene 18's code, `out/versions/s19_s18page4`. It is live although it lies in `out/versions` and is not in git: do not delete it.** After a new s18, s02 or s13: `python scenes/s19/keep18.py`, render s19, `python scenes/s19/join.py`. No new 3D frames are needed. The red child, the paper devil and the umbrella are now drawn by s18's own `child18.home()`.
 
 ## Sound events
-0 to 2.0 thin high tone of the tear, near from 0.2 | 0.5 to 0.88 slow wet slide | 0.9 small wet sound, the front lifts | **1.25 foot on the light, soft** | 1.4 to 2.0 the tone gets thinner in five steps, then gone | 2.03 to 2.35 SILENCE | 2.4 it turns | 3.0, 3.46 slides | 3.4 the sound becomes real: wood 3.87 | 4.375 the Fool bows | 4.3 the room opens | 4.8 to 7 slides, further away | 6.0 lantern | 7.13 one slow leaf | 7.5 to 8.3 three leaves, a rush | 8.3 board | **9.5 THUD** | 9.7, 9.875 clasps | 10.0 small step | 10.42 nose at the book, then quiet | 11.375 breath in | **11.67 blows** | **11.875 candle out** | 12.4 one small bell in the dark
+0 to 2.0 thin high tone of the tear, near from 0.2 | 0.5 to 0.88 slow wet slide | 0.9 small wet sound, the front lifts | **1.25 foot on the light, soft** | 1.4 to 2.0 the tone gets thinner in five steps, then gone | 2.03 to 2.35 SILENCE | 2.4 it turns | 3.0, 3.46 slides | 3.4 the sound becomes real: wood 3.87 | 4.375 the Fool bows | 4.3 the room opens | 4.8 to 7 slides, further away | 6.0 lantern | 7.1 one slow leaf | 7.6 to 8.1 three leaves, a rush | 8.3 board | **9.5 THUD** | 9.7, 9.875 clasps | 10.0 small step | 10.42 nose at the book, then quiet | 11.375 breath in | **11.67 blows** | **11.875 candle out** | 12.4 one small bell in the dark
 
 ## Sound now
 Temporary (`audio/cues/s19.json`, 39 lines), laid anew on 29 December at the times above, not heard and not mixed yet. The hum of the pinhole begins 0.6 s before the cut, out of the band of s18; the last D of the band and of the lute falls at 0.875. The drops of paint and the umbrella have no sound. From 3.4 everything is real and has a room.
@@ -32,6 +32,7 @@ Temporary (`audio/cues/s19.json`, 39 lines), laid anew on 29 December at the tim
 - The apes and beasts on the leaves come from the Ghent Psalter (Bodleian, Douce 5); see `docs/CREDITS.md`.
 
 ## Learned the hard way
+- Leaves flap light and dark over a third of the picture: three leaves .07 s apart right after the first made 4 flashes a second (limit 3). They go as one now, and the board lifts more than a second after the first shadow. After any change of LEAF or NV run `tools/flash.py`.
 - The flat painted snail on the table read as a sticker, and its turn as a thin strip. No shader cured that; the modelled one did.
 - Two Blender runs into one folder need different `_tmp` folders, or they take each other's pictures.
 - The box round the living snail must be large enough for its horns and its shadow (book3d19 now fits the scale to it); once it was not, and the shell had a flat top.
