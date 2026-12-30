@@ -2,13 +2,14 @@
 BACK to TN: straight down on the page (the big light picture). TN to TJ: new 3D frames, the same movement goes on and tilts, the painted snail walks round on the table and is always in the picture. From TJ on: the 3D frames of version 1 in the time NV; those from TJ to where version 1 has whole frames (262) are made again with the new set (no trail)."""
 import math
 import path as PT, clock19 as CK
-E_=(-60.,1130.,1.42); BACK=6.25; TN=7.5; TJ=7+73/24; ZN=.50; N_=(-190.,690.)          # where the camera stands when the snail has left the page; when it goes back; first 3D frame; the join with the frames of version 1; scale and middle of the picture at TN (page units)
+E_=(-60.,1130.,1.42); BACK=6.; TN=7.5; TJ=7+73/24          # where the camera stands when the snail has left the page; when it goes back; first 3D frame; the join with the way of the book of version 1
+SL0,SL1=7.25,9.; W_0=(-70.,300.,.432); W_1=(-90.,290.,.385)          # version 4: between SL0 and SL1 the camera is almost, never quite, at rest: the whole living page is in the picture, with the table and the snail below it; middle and scale at both ends
 def _nv():
-    """film frame (from 7.0 on) -> frame of version 1; used from TJ on. Slow where the snail does something, quick while leaves fly"""
+    """film frame (from 7.0 of the old clock on) -> frame of version 1; used from TJ on. Slow where the snail does something, quick while the book shuts"""
     import numpy as np
     V=[149.]
     def to(v,n,w=None): w=np.ones(n) if w is None else np.interp(np.linspace(0,1,n),*zip(*w)); V.extend(V[-1]+(v-V[-1])*np.cumsum(w)/w.sum())
-    to(161,12); to(180,17); to(184,16,[(0,2.2),(.25,.5),(.75,.5),(1,3.)]); to(214,16); to(221,12,[(0,1.4),(1,1.)]); to(239,11); to(264,24); to(300,29); to(312,8); to(318,7); V.extend([318.]*6); to(321,3); to(330,7); to(336,7); V.extend([336.]*5); to(339,4); V.extend([339.]*5); to(351,13); V+= [351.]*60; return V
+    to(221,73); to(239,9,[(0,.85),(1,1.15)]); to(264,20); to(300,15,[(0,1.3),(.7,1.1),(1,.6)]); to(312,7,[(0,1.),(1,.5)]); to(318,6); V.extend([318.]*4); to(321,3); to(330,7); to(336,7); V.extend([336.]); to(339,4); V.extend([339.]); to(351,13); V+= [351.]*60; return V
 NV=_nv()
 def v1(t):
     """film time -> time of version 1"""
@@ -18,30 +19,28 @@ def v1(t):
 def old(t): c=min(CK.clock(v1(t)),PT.TEND); return PT.s19(c)
 def _state(P): return [P['el'],P['az'],math.log(P['dist']),*P['target']]
 _J=_state(old(TJ)); _J1=_state(old(TJ+3/24)); VJ=[(b-a)*8 for a,b in zip(_J,_J1)]          # where the join is and how fast the camera of version 1 moves there
-LE=math.log(PT.zd(E_[2])); LN=math.log(PT.zd(ZN)); LJ=_J[2]
-def _prof():
-    """distance (log) from BACK to TJ: it starts softly, is quickest at once after that, then runs out into the speed at the join"""
-    n=2000; T=TJ-BACK; v=[]
-    for i in range(n):
-        u=(i+.5)/n; v.append(PT.sm(u/.25)*((1-u)**PW))
-    a=sum(v)*T/n; k=(LJ-LE-VJ[2]*T*.5)/a; o=[LE]
-    for i in range(n): u=(i+.5)/n; o.append(o[-1]+(k*v[i]+VJ[2]*u)*T/n)
-    return o
-PW=2.6; _P=_prof()
-def ld(t): x=PT.pr(t,BACK,TJ)*(len(_P)-1); i=min(int(x),len(_P)-2); return _P[i]+(_P[i+1]-_P[i])*(x-i)
-def flat(t):
-    """BACK to TN: middle and scale of the picture"""
-    z=50/36*1920/(2320.*math.exp(ld(t))); zn=50/36*1920/(2320.*math.exp(ld(TN))); k=(1/z-1/E_[2])/(1/zn-1/E_[2]); return E_[0]+(N_[0]-E_[0])*k,E_[1]+(N_[1]-E_[1])*k,z
+LE,L0,L1=[math.log(PT.zd(v[2])) for v in(E_,W_0,W_1)]; LJ=_J[2]; SLOW=(L1-L0)/(SL1-SL0)
 def herm(u,a,b,va,vb): return a*(2*u**3-3*u*u+1)+va*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+vb*(u**3-u*u)
-LEAF=((7.70,.80),(8.95,.62),(9.07,.62),(9.19,.62))          # one leaf turns and the picture on it is seen; then three together
+def ld(t):
+    """distance (log): away from the snail in one breath, softly begun and ended; on, very slowly; and into the speed at the join"""
+    if t<=SL0: u=PT.pr(t,BACK,SL0); w=.45*u*u*(3-2*u)+.55*PT.smr(u); T=SL0-BACK; return LE+(L0-LE-SLOW*T*.5)*w+SLOW*T*.5*u*u
+    if t<=SL1: return L0+SLOW*(t-SL0)
+    T=TJ-SL1; return herm(PT.pr(t,SL1,TJ),L1,LJ,SLOW*T,VJ[2]*T)
+def flat(t):
+    """BACK to SL1: middle and scale of the picture, looking straight down"""
+    z=50/36*1920/(2320.*math.exp(ld(t)))
+    if t<=SL0: k=(1/z-1/E_[2])/(1/W_0[2]-1/E_[2]); return PT.mix(E_[0],W_0[0],k),PT.mix(E_[1],W_0[1],k),z
+    k=(1/z-1/W_0[2])/(1/W_1[2]-1/W_0[2]); return PT.mix(W_0[0],W_1[0],k),PT.mix(W_0[1],W_1[1],k),z
+LEAF=((8.875,.75),(9.27,.62),(9.35,.62),(9.42,.62))          # one leaf turns, and with it goes the living picture; three together after it
 def leaves(t): return [1.,1.,1.]+[PT.leaf_t(t,a,d) for a,d in LEAF]
 def cam(t):
     """the whole state of the set at film time t (from TN on)"""
     if t>=TJ-1e-6: v=v1(t); c=min(CK.clock(v),PT.TEND); P=PT.s19(c); P['film']=v; P['now']=c; return P
-    o=CK.clock(v1(TJ))-(TJ-t); P=PT.s19(o); T=TJ-TN; u=PT.pr(t,TN,TJ); a,b=flat(TN-1/48),flat(TN); q0=(*PT.pg(b[0],b[1]),PT.H); q1=(*PT.pg(a[0],a[1]),PT.H); vq=[(x-y)*48 for x,y in zip(q0,q1)]
-    P['el']=herm(u,math.pi/2,_J[0],0.,VJ[0]*T); P['az']=herm(u,0.,_J[1],0.,VJ[1]*T); P['dist']=math.exp(ld(t)); P['target']=tuple(herm(u,q0[i],_J[3+i],vq[i]*T*.8,VJ[3+i]*T) for i in range(3)); w=PT.sm(u); P['target']=(P['target'][0],P['target'][1]-LOW*PT.sm(u/.75)*PT.sm((1-u)/.34),P['target'][2])
-    P.update(fstop=PT.mix(22,old(TJ)['fstop'],w),focus=P['dist']*.94,leaves=leaves(t),theta=PT.TMAX,close=0.,film=v1(TJ),now=o,snail=0); return P
-LOW=.17          # the picture hangs a little lower on the way, so that the snail is always in it
+    o=CK.clock(v1(TJ))-(TJ-t); P=PT.s19(o); g=lambda q:(*PT.pg(q[0],q[1]),PT.H); T=TJ-SL1; TS=SL1-TN; u=PT.pr(t,SL1,TJ); m=[.0,.0,None]
+    if t<=SL1: k=PT.pr(t,TN,SL1); P['el']=math.pi/2-TILT*k*k; P['az']=0.; P['target']=g(flat(t))          # the eye begins to come down while the page still lies whole in the picture
+    else: P['el']=herm(u,math.pi/2-TILT,_J[0],-2*TILT/TS*T,VJ[0]*T); P['az']=herm(u,0.,_J[1],0.,VJ[1]*T); a,b=g(flat(SL1-1/24)),g(flat(SL1)); P['target']=tuple(herm(u,b[i],_J[3+i],(b[i]-a[i])*24*T,VJ[3+i]*T) for i in range(3)); P['target']=(P['target'][0],P['target'][1]-LOW*math.sin(math.pi*u)**2,P['target'][2])
+    P['dist']=math.exp(ld(t)); w=PT.sm(PT.pr(t,TN,TJ)); P.update(fstop=PT.mix(22,old(TJ)['fstop'],w),focus=P['dist']*.94,leaves=leaves(t),theta=PT.TMAX,close=0.,film=v1(TJ),now=o,snail=0); return P
+TILT=math.radians(12.); LOW=.06
 # ------------------------------------------------ the way of the snail on the table, in book units, and when it is where
 WAYB=[(.7205,-.6269),(.600,-.640),(.42,-.658),(.22,-.690),(.05,-.760),(-.08,-.880),(-.155,-1.02),(-.165,-1.13),(-.08,-1.215),(.058,-1.229)]
 def _spl(Q,n=40):

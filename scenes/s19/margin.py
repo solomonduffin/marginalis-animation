@@ -15,7 +15,7 @@ import moves as dm, pull19 as QP, walk19 as WK
 UPAT=1.25; GO=1.; LOOK=1.75; ONTO=2.25; LIFT=2.625; PRESS=3.; DARK=3.875          # the snail sets off; stops before the last hole and looks at it; crawls onto it; lifts its front; lowers its foot on the light; the light is out
 OFF=4.125; TURN=4.5; CRAWL=WK.CRAWL; REST=WK.REST          # it opens its eyes and turns round; has turned; crawls down the page and over the edge (walk19.py); stands whole on the table
 IN=[(0,-205.),(GO,-205.),(1.125,-172.),(1.25,-116.),(1.375,-52.),(1.5,12.),(1.625,62.),(LOOK,86.),(ONTO,86.),(2.375,128.),(2.5,176.),(LIFT,196.),(2.75,206.),(2.875,226.),(PRESS,246.),(TURN,246.),(4.625,228.),(CRAWL,208.)]          # where it is on the branch
-PAINT=[dict(t=0,pose=dict(root=8,torso=0,head=6,armL=72,foreL=43)),dict(t=1.25,pose=dict(root=4,torso=-3,head=7,armL=16,foreL=24),mv=4,ant=False),dict(t=4.875,pose=dict(root=4,torso=-3,head=13,armL=16,foreL=24),mv=3,ant=False),dict(t=6.125,pose=dict(root=8,torso=7,head=33,armL=13,foreL=22),mv=3,ant=False)]          # the shell under his brush sets off: he lets the brush sink into his lap; then he sits and watches it go
+PAINT=[dict(t=0,pose=dict(root=8,torso=9,head=6,armL=40,foreL=30)),dict(t=.125,pose=dict(root=4,torso=-3,head=7,armL=16,foreL=24),mv=4,ant=False),dict(t=4.875,pose=dict(root=4,torso=-3,head=13,armL=16,foreL=24),mv=3,ant=False),dict(t=6.125,pose=dict(root=8,torso=7,head=33,armL=13,foreL=22),mv=3,ant=False)]          # the shell under his brush sets off: he lets the brush sink into his lap; then he sits and watches it go
 PR=24.                       # radius of the last hole (page units), the same from scene 18 on. It is the tear itself: 36 drawings made from kit/tear.py (pinbake.py)
 LIP=1240.          # the edge of the leaf
 KT=1.079779          # the table lies lower than the page: book units per page unit as the big light picture sees it
@@ -37,6 +37,10 @@ def headline(p):
     f,Q,T,sd=WK.spine(p); k=WK.height(p)/1540; i=lambda A,v:np.array([np.interp(v,f,A[:,j]) for j in(0,1)]); fb=WK.PXA-WK.PXS; t_=i(T,fb); t_/=np.hypot(*t_); x=(i(Q,fb)[0]-.7112)*2320/KT+(-300-fb)*k*t_[0]+690*k*t_[1]*sd-905*k; return float(min(x-5.,(np.interp(800.,f,Q[:,0])-.7112)*2320/KT))          # never into the shell
 LKS=[(0,1.),(PRESS+.25,.84),(PRESS+.375,.66),(PRESS+.5,.48),(PRESS+.625,.30),(PRESS+.75,.14),(DARK,0.)]          # one held pose with its foot on the light, then it goes
 PINN,PINR=36,120.          # pinbake.py: how many drawings (the first is t=-.75), radius in their pixels
+SL0,SL1=-.875,2.75          # the camera follows the new branch from the painter to the last hole, across the cut from scene 18 to scene 19
+def slide(m):
+    """middle and scale of the picture; m: the clock of the margin, going on evenly (it does not skip as OT does)"""
+    u=max(0.,min(1.,(m-SL0)/(SL1-SL0))); k=.6*u*u*(3-2*u)+.4*u*u*u*(u*(6*u-15)+10); a=(-575.,892.,1.66); b=(208.,896.,1.66); return a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,math.exp(math.log(a[2])+(math.log(b[2])-math.log(a[2]))*k)
 class Margin:
     def __init__(s,S):
         s.S=S; s.fool=fists(S,Puppet(S,'assets/cut/fool/motley')); s.mar=Puppet(S,'assets/cut/fool/marotte'); s.snail=Puppet(S,'assets/cut/cast/snail'); s.brush=S.tex('assets/cut/s19/brush.png'); s.dab=[S.tex(f'assets/cut/s19/dab{i}.png') for i in range(4)]; s.ini=S.tex('assets/cut/s19/initial.png')
@@ -62,7 +66,7 @@ class Margin:
     def draw(s,t,veil=1.,light=1.):
         S=s.S; p=step(t); s.veil(veil)          # s.lag: how long the whole page has stood (scene.py): the deeds wait for t, what breathes goes on
         if veil>0: X=np.linspace(-880,870,150); P=np.stack([X,by(X)],1); u=np.linspace(0,1,150); w=15*np.clip(np.minimum(u,1-u)/.10,.12,1)**.7; _ribbons(S,PA+'stem_green.png',[(P,w,0.)],1.); leaves(S,s.rows,shadow=.25,off=(3,6),glint=.3)
-        else: leaves(S,[q for q in s.rows if -640<q[1]<330 and q[3]>0],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
+        else: x=1e6 if s.tip is None else s.tip; k=lambda q:1. if s.tip is None else max(0.,min(1.,(x-q[1])/60.)); leaves(S,[(*q[:4],q[4]*k(q),*q[5:]) for q in s.rows if -640<q[1]<330 and q[3]>0 and k(q)>.05],shadow=.25,off=(3,6),glint=.3)          # on the finished page the branch is s18's own: the red thread that turned green
         S.sprite(s.ini,IX,IY,w=248,shadow=.35,shadow_off=(3,5),shadow_blur=8)
         # ---- the last hole of the tear, at the end of the seam, and the snail that sits down on it
         lk=light*pick(p,LKS); s.lk=lk          # under its foot the light gets smaller, step by step, and is out
@@ -90,6 +94,7 @@ class Margin:
                 a=i*2*math.pi/18+rr.uniform(-.07,.07); l=R1*(1. if i%2 else .62)*rr.uniform(.86,1.1); w=(3.8 if i%2 else 2.8)*(.5+.5*q); P=skia.Path(); ca,sa=math.cos(a),math.sin(a); P.moveTo(ca*R0-sa*w,sa*R0+ca*w); P.lineTo(ca*l,sa*l); P.lineTo(ca*R0+sa*w,sa*R0-ca*w); P.close()
                 cv.drawPath(P,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((0,0),l,[0xff7a35ff,0xe08a4dff,0x00a070ff],[0.,.45,1.])))
         s.S.draw2d(f,key=f's19rays{v}_{q}',w=240,h=240,x=x,y=y,opacity=op*c,blend=blend)
+    tip=None          # scene 18: how far the branch has grown (grow18.py); None = all of it
     lag=0.; stands=False          # stands: scene 19 lets the page stand first; there he goes on painting as in scene 18 and lifts the brush at UPAT
     def _pin(s,p,k=''):
         """the flames; while the page stands they run back to their first drawing and forth again, so that they meet p = 0 once more"""

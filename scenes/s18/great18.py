@@ -140,8 +140,8 @@ def readerleaves(S,t):
         a=np.array([[.135,.034],[-.020,.056]])*WH; A_=np.array([XH+.080*WH,YH+.030*WH])+CELLS@a; ji=CELLS*[10.,7.5]; j=9.5-ji[:,0]; i=ji[:,1]+7.; B_2=np.stack([-272.+(517.+6.*i-.95*j-640.)*1.111,8.+(374.2+.5*i+6.6*j-360.)*1.111],1); v=np.clip((u-.04-.10*(1-CELLS[:,0])*.5)/.30,0,1); v=(v*v*(3-2*v))[:,None]; P=A_+(B_2-A_)*v+np.stack([0*v[:,0],-60*(v*(1-v))[:,0]*4*.4],1); g=np.full(len(P),(.85+.35*math.sin(clamp((u-.34)/.4)*math.pi))*(1-clamp((u-.33-HOLDL)/.1)))
         S.points(P,np.tile([7.4,6.4],(len(P),1)),np.stack([np.full(len(P),1.7),np.full(len(P),1.16),np.full(len(P),.44),g],1),blend='add')
 # ---------------------------------------------------------------- the white Geometer with the Compass, last
-G_=GEO; IMGW,IMGH=Image.open(A+'geometer.png').size; EYE=(830.,478.)          # the middle of its one eye in the picture
-GE=[(G_,-10,-760,900,-1),(G_+.125,-10,-480,900,-1),(G_+.25,-10,-270,900,-1),(G_+.375,-10,-130,900,-1),(G_+.5,-10,-90,900,-1)]+[(SHUTEYE+.25+.125*i,*v) for i,v in enumerate([(-6,-54,740,-1),(0,0,540,-1),(0,44,340,.25),(0,74,180,.6)])]+[(GEOG,0,0,0,2.)]
+G_=GEO+.125; IMGW,IMGH=Image.open(A+'geometer.png').size; EYE=(830.,478.)          # the middle of its one eye in the picture
+GE=[(G_,96,-420,560,.12),(G_+.125,96,-250,560,.12),(G_+.25,96,-120,560,.12),(G_+.375,96,-66,560,.12),(G_+.5,96,-76,560,.12)]+[(SHUTEYE+.25+.125*i,*v) for i,v in enumerate([(84,-52,470,.2),(56,-8,340,.35),(26,36,210,.55)])]          # smaller and deeper than the hand and the leaves, which pass before it+[(GEOG,0,0,0,2.)]
 def eye(S,x,y,w,p,fx):
     """its one eye: it looks at him (left and down), then the lid comes down"""
     import skia
@@ -165,7 +165,7 @@ def geometer(S,p,ins):
     if not v or v[3]>=2 or (v[3]>=0)!=ins: return
     x,y,w,d=v; fx=deep(d*.7) if d>=0 else SH; S.sprite(A+'geometer.png',x,y,w=w,**fx); eye(S,x,y,w,p,fx); q=w/1060.; S.comp18.draw(x-106*q,y+392*q,330*q,t=p,pose=dict(root=0,legB=-14),jitter=0,**{**fx,'tint':tuple(a*b for a,b in zip(fx.get('tint',(1,1,1)),(1.2,1.08,.9)))})          # the gold Compass between its two hands
 def draw(S,t,p,ins,T=None):
-    if p<HELL or p>=max(ANGEL,GEOG): return
+    if p<HELL or p>=max(HANDG,GEOG): return
     JK.queue(S,t,p,ins) if ins else None; hell(S,p,ins,t); JK.queue(S,t,p,ins) if not ins else None
     if not ins: readerleaves(S,t)
     geometer(S,p,ins)
@@ -173,7 +173,7 @@ def draw(S,t,p,ins,T=None):
 R_=np.random.RandomState(8); LV=[(.125+.05*i,x,y,R_.uniform(74,112),int(R_.randint(0,5)),bool(R_.rand()<.5),R_.uniform(-1,1)) for i,(x,y) in enumerate(((-820,-330),(560,-360),(-420,-420),(760,-250),(-700,-120),(480,-120),(-930,60),(660,40),(-500,-300),(880,-60),(410,180)))]
 IVY=('ivy_gold','ivy_red','ivy_blue','ivy_gold','ivy_red')
 def wind(S,t,p):
-    if p>2.5: return
+    if p>2.5 or p<0: return
     rows=[]
     for i,(t0,x,y,L,k,fl,sw) in enumerate(LV):
         u=p-t0

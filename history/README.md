@@ -3469,3 +3469,37 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **17:50  s40.** Version 4: the rose window becomes an endless loop, window in room in window, and bends into a spiral without a seam
 
 ![](s40/1750_v4_rose_stills.jpg)
+
+**17:52  s18.** s18: preview version 26
+
+[watch the clip](s18/1752_preview.mp4)
+
+**17:56  s17.** s17: final version 21
+
+[watch the clip](s17/1756_final.mp4)
+
+**17:56  s24.** s24: final version 9
+
+[watch the clip](s24/1756_final.mp4)
+
+**17:58  s02.** s02: final version 24
+
+[watch the clip](s02/1758_final.mp4)
+
+**17:58  s01.** s01: final version 5
+
+[watch the clip](s01/1758_final.mp4)
+
+## 2026-12-29 18:00
+
+**18:00  s18.** s18: final version 27
+
+[watch the clip](s18/1800_final.mp4)
+
+**18:01  s40.** s40: final version 9
+
+[watch the clip](s40/1801_final.mp4)
+
+**18:01  s40.** Version 4: the rose window: the room closes behind the window, slowly; then window in room in window without an end, bending into one spiral
+
+[watch the clip](s40/1801_s40.mp4)

@@ -11,8 +11,8 @@ hopy=lambda u:4*u*(1-u)
 SHF=dict(shadow=.36,shadow_off=(6,10),shadow_blur=10,rim=.25)
 # ================================================================ taken in. name: start, spring from, over his palm?, the places where it comes down, height. At the end each stands where it will pull (ROW1); dog and cock stay on the other side
 STANDS=dict(rabbit=3,oni=3,cat=1,worrier=1)          # so many poses each stands on his palm
-PLAN=dict(rabbit=(HARE,(-300,250),True,[(-640,540),(-940,534),(-1236,528)],262),oni=(MONK,(-170,330),True,[(-600,545),(-860,536),(-1118,520)],268),
- cat=(CATT,(-300,400),True,[(-430,552),(-715,545),(-1000,526)],262),worrier=(WORR,(-230,430),True,[(-350,556),(-615,550),(-880,524)],262),dog=(REST,(130,360),False,[(400,560)],250),cock=(REST,(270,330),False,[(520,556)],230))
+PLAN=dict(rabbit=(HARE,(-300,250),True,[(-640,548),(-880,546),(-1112,540)],262),oni=(MONK,(-170,330),True,[(-600,552),(-810,548),(-1008,536)],268),
+ cat=(CATT,(-300,400),True,[(-430,556),(-670,552),(-906,540)],262),worrier=(WORR,(-230,430),True,[(-350,560),(-580,556),(-802,542)],262),dog=(REST,(130,360),False,[(400,560)],250),cock=(REST,(270,330),False,[(520,556)],230))
 def palmdip(p):
     """his hand gives a little when somebody lands on it"""
     d=0.
@@ -23,7 +23,7 @@ _LIMB=dict(rabbit='rabbit/',cat='cat/',worrier='worrier/',oni='oni/',cock='claw.
 def left(S17,p):
     """who still hangs on to the edge"""
     if not hasattr(S17,'_folk0'): S17._folk0=list(S17.FOLK); S17._limb0=list(S17.LIMBS)
-    g=gone(p); calm=p>=HAND+.375; ease=p>=.5; duck=CLOSE1<=p<HAND; F=[]
+    g=gone(p); calm=p>=HAND+.375; ease=True; duck=False; F=[]
     for r in S17._folk0:
         n=r[0]; q=list(r)
         if n in g or p>=CHILD: q[4]=q[4]+4000
@@ -123,7 +123,7 @@ def heave(p):
     return pick(u,[(0,.15),(PULL-.25,-.25),(PULL-.125,.3),(PULL,.75),(PULL+.125,1.),(PULL+.25,1.1),(PULL+.375,1.),(PULL+.5,.5)])
 def after(p): return p>=SHUTT+.25          # they stand quite still and look at the seam
 STEPS_=(0.,-16.,34.,78.,124.,170.,216.,264.,2000.)          # a small step up on to the edge of the picture, then down, step by step
-SETS=dict(dog=0.,worrier=0.,cat=0.,oni=0.,rabbit=0.,cock=.125,angel=.125,devil=.125,needle=.25,child=LAST-LEAVE)          # one after the other; the child is the last
+SETS=dict(dog=0.,worrier=0.,cat=0.,oni=0.,rabbit=0.,cock=.125,angel=.125,devil=.125,needle=.125,child=LAST-LEAVE)          # one after the other; the child is the last
 def off(p,who='child'):
     """the farewell is over: they walk down over the edge of the picture, to the margin, where we find them again. How far (page units)"""
     i=int(math.floor((p-LEAVE-SETS[who])*8+1e-6))+1; o=STEPS_[min(max(i,0),8)]; return o*1.9 if who=='angel' and o>0 else o*1.15 if who=='needle' and o>0 else o

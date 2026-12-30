@@ -49,7 +49,7 @@ YB=557.; SITY=832.          # the gold bar; when he sits on it (hips on the bar,
 R=[(STAND,XE,YE,.95,dict(torso=0,head=-2,armL=8,foreLo=8,legL=10,legR=-11),CONTENT),(STAND+.125,XE,YE,1.02,dict(torso=3,head=3,armL=10,foreLo=10,legL=10,legR=-11),CONTENT),(STAND+.25,XE,YE,1.,dict(torso=2,head=7,armL=10,foreLo=12,legL=10,legR=-11),CONTENT),
  (SEEIT,XE,YE,1.,dict(torso=-3,head=-6,armL=14,foreLo=12,legL=10,legR=-11),OPEN_),(SEEIT+.125,XE,YE,1.,dict(torso=-8,head=-16,armL=16,foreLo=10,legL=10,legR=-12),OPEN_),
  (TAKEH,XE+4,YE+34,1.,dict(torso=-12,head=-8,armL=30,foreLo=10),OPEN_,(XE+62,YB+44),(XE-14,YE)),(TAKEH+.125,XE+2,SITY-70,1.,dict(torso=-18,head=-4,armL=40,foreLo=8),OPEN_,(XE+82,YB+150),(XE+46,YB+70)),
- (TAKEH+.25,XE,SITY+8,1.,dict(torso=-34,head=8,armL=40,foreLo=8),OPEN_,(XE+78,YB+232),(XE+34,YB+240),1),(TAKEH+.375,XE,SITY,1.,dict(torso=-28,head=4,armL=40,foreLo=8),OPEN_,(XE+72,YB+236),(XE+28,YB+240),1),(TAKEH+.75,XE,SITY,1.,dict(torso=-28,head=6,armL=40,foreLo=8),OPEN_,(XE+84,YB+228),(XE+18,YB+242),1),
+ (TAKEH+.25,XE,SITY+8,1.,dict(torso=-34,head=8,armL=40,foreLo=8),OPEN_,(XE+78,YB+232),(XE+34,YB+240),1),(TAKEH+.375,XE,SITY,1.,dict(torso=-28,head=4,armL=40,foreLo=8),OPEN_,(XE+72,YB+236),(XE+28,YB+240),1),(TAKEH+.625,XE,SITY,1.,dict(torso=-28,head=6,armL=40,foreLo=8),OPEN_,(XE+84,YB+228),(XE+18,YB+242),1),
  (STEPD,XS-8,YS+34,1.,dict(torso=-26,head=4,armL=36,foreLo=8),OPEN_,(XS+26,YS),(XS-20,YS),1),(STEPD+.125,XS-4,YS+22,1.,dict(torso=-18,head=0,armL=30,foreLo=8),OPEN_,(XS+22,YS),(XS-22,YS),1),(STEPD+.25,XS,YS,1.02,dict(torso=-4,head=-8,armL=16,foreLo=10,legL=9,legR=-10),OPEN_,None,None,1),(STEPD+.375,XS,YS,1.,dict(torso=-7,head=-9,armL=16,foreLo=10,legL=9,legR=-10),OPEN_,None,None,1)]
 def stance(S,p,t):
     """where and how he is: x, y, squash, pose, face"""
@@ -61,8 +61,8 @@ def stance(S,p,t):
 def fool(S,t):
     p=step(t); P=S.mgfool; w=int(round((p-GO)*8))
     if p<STAND:          # to the edge of the picture, before them all, the flower in his hand
-        i=min(w,6); x=[74,10,-54,-118,-182,-244,XE][i]; e=(1,-1)[i%2]; y=536+1.4*i-(0,12)[i%2]; q=dict(torso=-6,head=0,legL=26*e,legR=-26*e,shinL=-24*(e<0),shinR=-24*(e>0),armL=34,foreL=70,armR=-10+22*e,foreRo=-14); VA.zonec.ground(S,x,y,150,11,.42)
-        M=P.draw(x,y,FH,t=t,pose=q,face='happy',swap=dict(eyes='left'),show=('openR',),**LOOK); bloom(S,P,M,'L',-12); return
+        i=min(w,2); x=[-206,-258,XE][i]; e=(1,-1)[i%2]; y=542+1.4*i-(0,12)[i%2]; q=dict(torso=-6,head=0,legL=26*e,legR=-26*e,shinL=-24*(e<0),shinR=-24*(e>0),armL=34,foreL=70,armR=-10+22*e,foreRo=-14); VA.zonec.ground(S,x,y,150,11,.42)
+        M=P.draw(x,y,FH,t=t,pose=q,swap=CONTENT,show=('openR',),**LOOK); bloom(S,P,M,'L',-12); return
     x,y,sq,q,sw=stance(S,p,t)
     if p<TAKEH+.125: S.points([(XE+4,YE)],[(120,16)],(.10,.09,.04,.42))
     elif p<STEPD: S.points([(XE,YB-4)],[(130,18)],(.10,.08,.04,.55))

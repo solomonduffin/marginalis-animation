@@ -1,6 +1,7 @@
-"""s19 THE BOOK CLOSES, version 3, finishing round. First the whole page stands for STAND s and its jokes play one after another (jokes19.py); then everything as before, STAND s later: "film time" in the notes below is counted from there (tf). Two clocks: tf is the film; OT(tf) is the OLD clock (version 2), in which all events, the kept 3D pictures and the notes in the code are counted.
-0 to TN (old clock): the live page, lit through one big 3D still (the 'plate'). Then 3D frames made for the one movement back (pull19.py, out/frames3d/s19_p) with the live page laid in; from TJ on the pictures of version 1 in the time NV.
-The snail: paper up to the edge of the leaf (margin.py), living from there on (3D, book3d19.py mode s19snail, out/frames3d/s19_sn); both lie on the same line (walk19.py). From TJ on it is in the 3D pictures themselves."""
+"""s19 THE BOOK CLOSES, version 4 (after the third critique: 13 s instead of 17.5). It begins in the close view: the camera comes out of scene 18 after the new branch and goes on to the snail and the last hole without a stop. Light out, out of the page, one movement back that almost rests on the whole living page, book shut, kiss, candle out.
+Two clocks: film = seconds of this scene; OT(film) = the OLD clock (version 2), in which all events, the kept 3D pictures and the notes in the code are counted. The scene begins at M1 of the old clock.
+Old clock to TN: the live page, lit through one big 3D still (the 'plate'). Then 3D frames made for the one movement back (pull19.py, out/frames3d/s19_p4) with the live page laid in; from TJ on the book shuts as in version 1, in the time NV.
+The snail: paper up to the edge of the leaf (margin.py), living from there on (3D, book3d19.py mode s19snail, out/frames3d/s19_sn4); both lie on the same line (walk19.py). From TJ on it is in the 3D pictures themselves."""
 import os,sys,math; H_=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H_,os.path.join(os.path.dirname(H_),'s01')]
 from kit import *
 import numpy as np
@@ -8,38 +9,30 @@ import path as PT, pull19 as QP, jokes19 as JO, walk19 as WK, margin as MG
 from pull19 import NV,v1,BACK,TN,TJ
 from book19 import Book
 from margin import Margin,LIP,CRAWL
-STAND=1.5; DUR=16.0+STAND
-SN='out/frames3d/s19_sn'
-def _ot():
-    """film frame -> frame of the old clock (broken numbers only while it kisses the book and the 3D picture is held). Left out: a quarter of a second while the snail waits before the light; and the slow push after the thud goes quicker (30 pictures in 21). What is won: the kiss is held 6 frames longer, the rest stands at the end"""
-    o=list(range(48))+list(range(54,276)); u=np.linspace(0,1,22)[1:]; o+=[int(round(276+30*(.45*v+.55*(v*v*(3-2*v))))) for v in u]; o+=list(range(o[-1]+1,319)); o+=[318+10*(i+1)/16 for i in range(16)]; return o+list(range(329,329+200))
-_OT=_ot()
-def OT(t): k=t*24; n=int(math.floor(k+1e-6)); return (_OT[max(n,0)]+(k-n))/24 if n>=0 else t
-BK_=QP.BACK-6/24          # film time at which the movement back begins
+DUR=13.; M1=1.5          # M1 as in scenes/s18/timing.py
+SN='out/frames3d/s19_sn4'
+_OT=list(range(36,48))+list(range(54,700))          # film frame -> frame of the old clock. Left out: a quarter of a second while the snail waits before the light
+def OT(t): k=t*24; n=int(math.floor(k+1e-6)); return (_OT[max(n,0)]+(k-n))/24 if n>=0 else t+M1
 import clock19 as CK
 from clock19 import clock
-F3='out/frames3d/s19_f'; FP='out/frames3d/s19_p'          # version 1 (1000 + number of ITS film frame); round 2 (1000 + number of the film frame)
+F3='out/frames3d/s19_f'; FP='out/frames3d/s19_p4'          # version 1 (1000 + number of ITS film frame); round 2 (1000 + number of the film frame)
 OUT=PT.film(PT.OUTAT)+CK.WAIT          # the candle is out, in the time of version 1: 14.17
 def FILM(n): return next(7.+k/24 for k,v in enumerate(NV) if v>=n-1e-6)          # when frame n of version 1 is first seen
 OUTF=FILM(OUT*24); BLOW=FILM(337.)          # the candle is out; the snail blows
-FOOT=(-92.,893.,1.42); NEAR=(208.,896.,1.66); EDGE=QP.E_; IN0,IN1=.25,1.40; PU0,PU1=.95,2.75; DN0,DN1=3.85,5.35          # film time. Fool, snail and the last hole; on and closer, slowly: the snail and the hole alone; then down with the snail: the foot of the page, the Fool, the table
-def view(t):
-    """middle and scale of the picture (page units), t: film time: the whole page of scene 18; in to its foot and, slower, on to the last hole; down with the snail; then the one movement back (pull19.py), which goes on without a stop in the 3D frames"""
-    if t>=BK_: return QP.flat(OT(t))
-    a,b,n,e=(0.,80.,.4655),FOOT,NEAR,EDGE; l0,l1,l2,l3=[math.log(v[2]) for v in(a,b,n,e)]; q=PT.pr(t,IN0,IN1); u=PT.smr(q)*.35+PT.sm(q)*.65; w=PT.smr(PT.pr(t,PU0,PU1))*.5+PT.sm(PT.pr(t,PU0,PU1))*.5; d=PT.smr(PT.pr(t,DN0,DN1)); z0=math.exp(PT.mix(l0,l1,u)); k=(1/z0-1/a[2])/(1/b[2]-1/a[2]); z=math.exp(PT.mix(math.log(z0)+(l2-l1)*w,l3,d))
-    return PT.mix(PT.mix(a[0],b[0],k)+(n[0]-b[0])*w,e[0],d),PT.mix(PT.mix(a[1],b[1],k)+(n[1]-b[1])*w,e[1],d),z
-def flat19(t):
-    x,y,z=view(t); P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(z),target=(*PT.pg(x,y),PT.H)); return P
+EDGE=QP.E_; DN0,DN1=4.1,5.6          # old clock: down with the snail to the foot of the page, the Fool, the table
+def view(film):
+    """middle and scale of the picture (page units): on after the branch (margin.slide, the same movement as in scene 18) to the snail and the last hole; down with the snail; then the one movement back (pull19.py), which goes on without a stop in the 3D frames"""
+    t=OT(film)
+    if t>=BACK: return QP.flat(t)
+    x,y,z=MG.slide(film+M1); d=PT.smr(PT.pr(t,DN0,DN1)); return PT.mix(x,EDGE[0],d),PT.mix(y,EDGE[1],d),math.exp(PT.mix(math.log(z),math.log(EDGE[2]),d))
+def flat19(film):
+    x,y,z=view(film); P=PT.s19(PT.T3); P.update(el=math.pi/2,az=0.,dist=PT.zd(z),target=(*PT.pg(x,y),PT.H)); return P
 def lower(t):
     """the table lies lower than the page: while the camera goes away the two shrink differently. 1 until BACK, right at TN, so that nothing jumps at the first 3D frame"""
     d,D=PT.zd(QP.flat(TN-1e-4)[2]),PT.zd(PT.ZP); return 1+((D/(D+PT.H))/(d/(d+PT.H))-1)*PT.sm(PT.pr(OT(t),BACK,TN))
 def hare(p):
     """the hare beside him stands and looks out of the page"""
     return dict(armR=-4,head=1.5*math.sin(p*math.pi/2),earL=3*math.sin(p*math.pi/2+.4),earR=-3*math.sin(p*math.pi/2+1.4)),'front',dict(hide=('horn',))
-def child(S,t):
-    """the child of scene 4 stands behind him with its hand on his sleeve: it smiles, and blinks now and then. (scenes/s18/child18.py home() has more faces than one can read here)"""
-    JO.front(S,S.X,t); c=S.X.CH; e=step(t+1e-4); p=e+step(S.lag+1e-4); y=float(c.LY.by(c.XH))+5; ln=1+.8*math.sin(p*1.3+.6); r=math.radians(ln); n=955*c.H/1000.; S.sprite('assets/cut/s08/flower.png',c.XH+math.sin(r)*n+16,y-math.cos(r)*n-38,h=112.,anchor=(372/560,640/960),rot=ln*.5+2*math.sin(p*1.6)+16,shadow=.35,shadow_off=(4,6),shadow_blur=6,rim=.25)          # the poet's daisy in its cap, as in child18.home()
-    c.put(S,c.XH,y,'reach','wink' if e in(1.375,4.75) else 'smile',1+.8*math.sin(p*1.3+.6),2*math.sin(p*1.6),0,0)
 PAGE=next(p for p in('assets/plates/s19/page_s18.png','assets/plates/s19/page_standin.png','assets/plates/s01/page_ivy.png') if os.path.exists(p)); REAL='s18' in PAGE     # page_s18.png is made by pagebake.py from scene 18 itself
 PLATE='assets/plates/s19/plate.npz'
 def cream(m):
@@ -96,14 +89,14 @@ def cam2(S,P):
     C=((P['target'][0]-PT.FC[0])*2320,-(P['target'][1]-PT.FC[1])*2320,50/36*1920/P['dist']/2320); S.camera(C[0],C[1],0,C[2]); return C
 def live(S,t,C):
     """C: page point in the middle of the picture, and the scale"""
-    g=1+.0085*PT.sm(PT.pr(t,.1,1.65))          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
+    g=1+.0085*PT.sm(PT.pr(S.film,.05,1.4))          # a hair larger, so that the torn edge of the painting falls on the real edge of the leaf
     S.camera(C[0],C[1],0,C[2]); S.mg.desk(); JO.star(S)
-    if S.X: S.sprite(S.vel,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30); S.X.fullpage(S,S.X.DUR+t+S.lag,margin=False,c=(C[0]/g,80+(C[1]-80)/g,C[2]*g)); S.camera(C[0],C[1],0,C[2])
+    if S.X: S.sprite(S.vel,0,80,w=3300*g,shadow=.55 if S.film<1.25 else 0,shadow_off=(10,18),shadow_blur=30); S.X.fullpage(S,S.X.DUR+S.film,margin=False,c=(C[0]/g,80+(C[1]-80)/g,C[2]*g)); S.camera(C[0],C[1],0,C[2])
     else:
-        S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if t<3 else 0,shadow_off=(10,18),shadow_blur=30)
+        S.sprite(S.pt,0,80,w=3300*g,shadow=.55 if S.film<1.25 else 0,shadow_off=(10,18),shadow_blur=30)
         if S.cast: S.cast.draw(S,30.+t,p=step(30.+t))
     S.mg.draw(t,veil=0. if REAL or S.X else 1.)
-    if S.X and hasattr(S.X,'CH'): child(S,t)
+    if S.X and hasattr(S.X,'CH'): S.X.CH.home(S,S.film)
 def flesh(S,tp):
     """the living snail at old time tp: texture (its light, and how much of the ground stays) and where it lies; from the two pictures Blender made (with it, without it)"""
     if tp<WK.TIMES[0]-1e-6 or tp>=TJ-1e-6: return None
@@ -141,29 +134,29 @@ def breath(S,d,P):
     q=A+D*u[:,None]+N*(off+bow)[:,None]; al=env*(.55+.45*np.sin(u*17-d*21+r.uniform(0,1.5,n)))*k; S.points(q,11.+w*1.5,np.stack([np.full(n,.95),np.full(n,.89),np.full(n,.78),(.34-.18*u)*al],1))
     m=90; v=np.linspace(0,.42,m); e=np.clip((head-v)/.1,0,1)*np.clip((v-tail)/.1,0,1)*(1-v/.42)
     for c in(-1,0,1): S.points(A+D*v[:,None]+N*(c*(2+22*v)-34*np.sin(math.pi*v)*(1-.35*v)+(1+8*v)*np.sin(v*9-d*13+c))[:,None],4.5+9*v,np.stack([np.full(m,.95),np.full(m,.87),np.full(m,.72),(.58*e*k)],1))          # the first bit, just out of its mouth, is densest
-BR=np.array([33.,54.]); FADE=OT(15.37)
+BR=np.array([33.,54.]); FADE=OUTF+.45
 def draw(S,t):
-    sm,pr=PT.sm,PT.pr; film=t; tf=max(0.,t-STAND); t=OT(tf); S.t19=t; S.film=film; S.lag=S.mg.lag=min(film,STAND); S.mg.stands=True
+    sm,pr=PT.sm,PT.pr; film=t; t=OT(film); S.t19=S.film=film; S.lag=S.mg.lag=film+M1-t          # what breathes does not notice the quarter of a second that is left out
     S.T=(S.X.DUR if S.X else 30.)+film          # the shaders (rays of the pinhole, glints of the gold) go on from the end of scene 18 without a jump
     if t<TN-1e-6:
-        P=flat19(tf); C=cam2(S,P)
+        P=flat19(film); C=cam2(S,P)
         with S.group(keep=True) as g: live(S,t,C)
         if S.plate is None: S.layer(g); S.mg.glow(t); return
         L=PT.plate(); k=P['dist']/L['dist']; f=2666.667/L['dist']; win=(.5+(P['target'][0]-L['target'][0])*f/1920,.5-(P['target'][1]-L['target'][1])*f/1080,k)
-        bk=1-sm(pr(t,BACK,TN)); flat=1-sm(pr(tf,.05,1.15)); near=sm(pr(tf,.6,1.8))*bk; fl=1+(.06*math.sin(tf*5.1)*math.sin(tf*1.9)+.025*math.sin(tf*13.))*bk; wk=lower(tf); one_=sm(pr(tf,1.2,2.6))*(1-sm(pr(tf,3.9,5.2)))
-        S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near-.26*one_),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat),wk=wk,wood=S.woodc if tf>.6 else None,pool=(.56,.50,.40,.75*one_),poolc=(1.,.93,.80),sn=over(S,t,(C[0],C[1],C[2]/wk)) if t>=WK.TIMES[0]-1e-6 else None,sng=SNG/(1+.48*near-.26*one_)); cam2(S,P)
+        bk=1-sm(pr(t,BACK,TN)); flat=1-sm(pr(film,.05,1.3)); near=sm(pr(film,.1,1.4))*bk; fl=1+(.06*math.sin(film*5.1)*math.sin(film*1.9)+.025*math.sin(film*13.))*bk; wk=lower(film); one_=sm(pr(film,.2,1.5))*(1-sm(pr(film,2.4,3.7)))
+        S.book.draw(t,P,f=S.plate,page=g['tex'],mini=False,ex=EX*fl*(1+.48*near-.26*one_),flat=flat+(1-flat)*(.10+.06*near),ana=1.,win=win,scr=1.,gold=.7*(1-flat),dust=.8*(1-flat),wk=wk,wood=S.woodc if film>.6 else None,pool=(.56,.50,.40,.75*one_),poolc=(1.,.93,.80),sn=over(S,t,(C[0],C[1],C[2]/wk)) if t>=WK.TIMES[0]-1e-6 else None,sng=SNG/(1+.48*near-.26*one_)); cam2(S,P)
         S.mg.glow(t)
         mx=lambda u,v:u+(v-u)*flat; S.post.update(paper=mx(0.,.18),bloom=mx(.45,.55),vig=mx(.25,.35),grain=mx(.020,.022),sharpen=mx(.10,.12),vcol=(mx(.30,.42),mx(.24,.30),mx(.20,.22))); return
     tp=t; P=QP.cam(tp); o=P['now']; t=v1(tp); v=t*24          # tp: the time of the film and of the live page; o: the clock of the 3D set; t, v: the time and frame of version 1 (from TJ on)
     pg=None; hold=1. if 300<v<=336 else 0.; f=pic(S,tp)
-    if tp<QP.LEAF[1][0]:
+    if tp<sum(QP.LEAF[0])+1/24:
         with S.group(keep=True) as g: live(S,tp,(0,80,.4655)); S.mg.glow(tp,.8)
         pg=g['tex']; pg.build_mipmaps(); pg.filter=(9987,9729)
     # the last light: the board is shut -> a warm pool on the snail; the candle goes out -> the ember still finds it; it is the last thing we see
     late=sm(pr(o,16.8,18.4)); gone=sm(pr(tp,OUTF-.06,OUTF+.30)); q=PT.project(P,SNP) if late>0 else None; px=2666.7/q[2] if q else 1.; sx,sy=(q[0]/1920+.5,q[1]/1080+.5) if q else (0,0)
     fl=PT.flick(tp) if hold>0 else 1.; P['flame']*=1+(fl-1)*hold; B=S.book
-    dim=1-sm(pr(tp,FADE,FADE+.55)); after=1-.30*sm(pr(tp,OUTF+.10,OUTF+.45)); spot=(sx,sy,.44*px/1000,sm(pr(tp,OUTF-.1,OUTF+.1))); pool=(sx,sy,.62*px/1080,late*(.40+2.6*gone)); poolc=(1.,.72-.10*gone,.42-.14*gone)          # the candle is out: the snail stays in the glow of the ember until it lies, then black
-    if tp<11.: a=PT.project(P,(PT.PW*.52,-.05,PT.H)); k=sm(pr(tp,9.35,9.9))*(1-sm(pr(tp,10.1,10.7))); pool=(a[0]/1920+.5,a[1]/1080+.5,.42,1.0*k); poolc=(1.,.80,.52)          # the last opened page, a crowd in the margin: the candle finds it
+    dim=1-sm(pr(tp,FADE,FADE+.5)); after=1-.30*sm(pr(tp,OUTF+.10,OUTF+.45)); spot=(sx,sy,.44*px/1000,sm(pr(tp,OUTF-.1,OUTF+.1))); pool=(sx,sy,.62*px/1080,late*(.40+2.6*gone)); poolc=(1.,.72-.10*gone,.42-.14*gone)          # the candle is out: the snail stays in the glow of the ember until it lies, then black
+    if tp<11.: a=PT.project(P,(PT.PW*.52,-.05,PT.H)); k=sm(pr(tp,9.6,10.))*(1-sm(pr(tp,10.2,10.7))); pool=(a[0]/1920+.5,a[1]/1080+.5,.42,1.0*k); poolc=(1.,.80,.52)          # the last opened page, a crowd in the margin: the candle finds it
     S.camera(); B.draw(o,P,f=f,page=pg,mini=False,ex=(EX+(1.35-EX)*sm(pr(tp,TN,TN+1.9)))*(1+.55*(fl-1)*hold)*(1+1.1*sm(pr(tp,OUTF+.1,OUTF+.5))),flat=.10*(1-sm(pr(tp,TN,TN+.9))),night=after,gold=.7,thud=PT.THUD19+.02 if o>16 else None,sn=over(S,tp) if tp<TJ-1e-6 else None,sng=SNG,grp=1.,dust=1.,side=1.,spot=spot,pool=pool,poolc=poolc,emb=1.)
     S.camera(); JO.star3(S,P,tp)
     if 0<=tp-BLOW<.75: breath(S,tp-BLOW,P)

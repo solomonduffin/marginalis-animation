@@ -92,7 +92,7 @@ def well(S,vt):
     c=S.cc; S.camera(c[0],c[1],0,c[2]); S.layer_sprite(g,0,0,w=1920)
 #      how far the drawing, how far the colour has run from the seam (units)
 def drawn(t): return keys(t,[(PEN,0.),(PEN+1.375,1300.,lambda u:u**1.5)])
-def ran(t): return keys(t,[(WET,0.),(WET+.375,130.,smooth),(CUE[0]-.0625,1130.,lambda u:.65*u+.35*u*u),(CAMB,1131.),(CAMB+.625,1300.,smooth)])          # it has run over everything we see before the first thing gets well
+def ran(t): return keys(t,[(WET,0.),(WET+.375,130.,smooth),(CUE[0]-.0625,1130.,lambda u:.65*u+.35*u*u),(CUE[0],1131.),(CUE[0]+.5,1300.,smooth)])          # it has run over everything we see before the first thing gets well
 HEALF='''
 uniform sampler2D g; uniform float A,C,ss; 
 float gr(vec2 u){ return dot(textureLod(g,u,0.).rgb,vec3(.3,.59,.11)); }
@@ -115,9 +115,8 @@ XF=130.          # where he stands
 P0=dict(torso=0,head=0,armL=10,armR=-10,foreLo=8,foreRo=-8,legL=11,legR=-13)
 UPY=536.          # where he stands: in the grass, just inside the frame
 B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=-4,foreLo=6,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
- dict(t=TREE+.25,pose=dict(P0,torso=-7,head=-13,armL=62,foreLo=112,armR=-34,foreRo=-40),face='wonder',swap=dict(eyes='left',brows='up',mouth='smile')),          # it is colour, it does not hurt: he smiles
- dict(t=HOUSE+.25,pose=dict(P0,torso=-6,head=-14,armL=62,foreLo=112,armR=-58,foreRo=-60),face='delight',swap=dict(eyes='up',brows='up',mouth='laugh')),
- dict(t=POET,pose=dict(P0,torso=-2,head=2,armL=-4,foreLo=6,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
+ dict(t=WET+.625,pose=dict(P0,torso=-7,head=-13,armL=62,foreLo=112,armR=-34,foreRo=-40),face='wonder',swap=dict(eyes='left',brows='up',mouth='smile')),          # it is colour, it does not hurt: he smiles
+ dict(t=POET+.125,pose=dict(P0,torso=-2,head=2,armL=-4,foreLo=6,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
  dict(t=SMELL-.125,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=12,legR=-13),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
  dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=12,legR=-13),face='happy',swap=dict(eyes='left'),mv=2)]          # and smells it
 def fool(S,t):

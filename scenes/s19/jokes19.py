@@ -38,15 +38,16 @@ def star3(S,P,t,size=88.):
     S.mesh(GAL,G+np.array([2.6,3.4]),tint=(.02,.01,.01),opacity=.55); S.mesh(GAL,G+np.array([1.2,1.6]),tint=(.10,.06,.03)); S.mesh(GAL,G,tint=(.50+1.1*g,.35+.90*g,.19+.55*g),shade=np.linspace(1.35,.62,16).reshape(4,4))          # metal in the same low light as the wood: bright towards the candle, dark away from it
     if g>.02: S.points([c]*2,[(s*1.3,s*1.3),(s*3.2,s*3.2)],[(1.,.72,.36,.35*g),(1.,.62,.28,.14*g)],blend='add')
 GLINT=8.62
-# while the whole page stands each of the four large jokes does its one small thing, one after another (film seconds)
+# while the whole page stands each of the four large jokes does its one small thing, one after another (seconds after SHOW)
+SHOW=5.125          # version 4: the second of the film at which the camera has the whole page and the four begin
 SWING,GRIP,PEEP=.75,1.125,1.5; CHEW=('chewL','half','half','chewR','half','half','chewL'); WINK='assets/cut/s19/sun_wink.png'
 SWG=(9.,16.,8.,-9.,-13.,-4.,4.); JOLT=((-8.,3.),(-15.,14.),(-15.,17.),(-6.,10.),(0.,3.))          # the lantern, pose by pose; the sow lifts her front, he bends down on her and holds on
 def looks(X):
     """head: chews three times, its jaw goes down and up, then its mouth stays shut. Lantern: one wide swing that runs out. Sow: a jolt. Sun: opens one eye, looks, shuts it. Later in the scene they go on in their 4 s as scene 18 has them"""
-    J=X.JK; he,la,su=J.bighead,J.lantern,J.offended; F=lambda S:step(getattr(S,'film',99.)+1e-4); at=lambda f,a,q,z:q[int(round((f-a)*8))] if 0<=round((f-a)*8)<len(q) else z
+    J=X.JK; he,la,su=J.bighead,J.lantern,J.offended; F=lambda S:step(getattr(S,'film',99.)-SHOW+1e-4); at=lambda f,a,q,z:q[int(round((f-a)*8))] if 0<=round((f-a)*8)<len(q) else z
     def head(S,x,y,p):
         f=F(S); n=at(f,0.,CHEW,'shut')
-        if f>=2.: return he(S,x,y,p)
+        if not 0<=f<2.: return he(S,x,y,p)
         o=S.sprite; S.sprite=lambda im,*a,**k:o(f'assets/cut/s28/lit/head_{n}.png',*a,**{**k,'anchor':(.5,.8*1454/1527 if n=='half' else .8)})          # the open picture is taller: its jaw hangs lower
         try: he(S,x,y,p)
         finally: del S.sprite
@@ -58,7 +59,7 @@ def looks(X):
         finally: del S.sprite
     def sun(S,x,y,h,t):
         f=F(S)
-        if f>=2.5: return su(S,x,y,h,t)
+        if not 0<=f<2.5: return su(S,x,y,h,t)
         o=S.sprite; S.sprite=lambda im,*a,**k:o(im if 'sun2_a' not in str(im) else WINK if PEEP<=f<PEEP+.5 else 'assets/cut/s05/sun2_asleep.png',*a,**k)
         try: su(S,x,y,h,t)
         finally: del S.sprite

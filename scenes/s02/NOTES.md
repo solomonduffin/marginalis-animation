@@ -1,36 +1,33 @@
-# s02 The good valley. 32 s, 768 frames
+# s02 The good valley. 26.875 s, 645 frames
 
-One long travelling shot to the right through a painted spring valley. 2D. Times are scene seconds (film time = + 45 s).
+One long travelling shot to the right through a painted spring valley. 2D. Version 4 (29 December 2026): the Fool has a new story, THE PAGE BROUGHT BACK. Times are scene seconds.
 
 ## What happens
 - 0.0 wide valley, plough team, sower. 0.125 a red butterfly, 0.625 a dog after it; the camera sinks and runs along. 1.5 to 4 a boat with musicians. 2.9 to 3.5 the dog runs through the sheep.
-- 3.75 the butterfly sits on the easel of a woman painter, the dog stops. Camera near and still 4.0 to 5.0. 4.875 on.
-- 5.5 the butterfly sits on the loose page in the poet's hand. 6.5 the dog bites the page, 6.75 pulls, 7.0 has it. 7.125 the poet: oh! 7.5 his empty hand, still.
-- 8.0 the dog bolts, the camera goes with it and rests from 8.85 on lad, man in red and house; it does not move again until 11.4. 8.75 the dog runs into the shins of the lad with the plank: he jumps, both feet over its back (four poses, to 9.25), and teeters. On the roof a thatcher hammers (8.625, 9.0, 10.375), a boy climbs the ladder with straw, six rungs (8.5 to 11.125), the man in red digs, six sparrows sit on the ridge. 9.5 the plank hits his cap, 9.875 it flies, high over the boy, for seven poses, 10.75 sits on the pig, 10.875 he pats his bald head, 11.25 he sees it.
-- 11.125 to 12.8 **the poet walks in from the left**, reading, behind the lad: so we see how he gets to the house.
-- 11.25 the lad laughs, 11.5 he goes on with his plank (205 px a second, the camera lets him pass), behind the man in red, who digs again from 11.875. 11.4 to 11.9 the camera comes nearer and up to the roof. 11.625 the boy lifts the bundle, 11.875 both hold it, 12.125 it swings over, 12.25 it lies on the rafters, 12.375 opened out: **the first thatch is on the house**, seen until 12.8.
-- 12.375 to 12.75 the sparrows go up from the ridge (the bundle startled them) and fly ahead of the camera through the open sky, one low along the empty path. The camera leaves at 12.65 and stands at 13.2. The low one sits on the path 13.375, pecks, and makes room for the Fool at 13.75.
-- 13.625 the Fool skips in, the Marotte held before his face (`delight`). 14.3 a snail creeps out of the grass. 15.375 to 16.375 he stops and tells her something, she laughs.
-- 16.625 toe on the shell, 17.125 flat (`shock`), the snail on its back. 18.0 he kneels, 18.25 `happy`, 18.625 turns it over, 18.875 it stands, 19.0 looks up at him.
-- 19.625 he looks up, arm out: people! (`delight`). 20.0 to 20.5 camera to the workers. 21.375 leap, 22.0 THERE HE STANDS, held to 23.875.
-- 20.0 to 20.5 the camera swings back: everybody is where we left him (the end of the lad's plank at the left, the man in red, the pig in its cap); the second row of thatch is up. The poet comes up reading; his last steps end at 21.0, between the builders and the Fool.
-- 20.5 to 23.9 thatcher (two blows, a rest), boy, spade and pig work on, small. Nobody of them looks up: that is the snub. 22.375 **the poet lifts his eyes and looks at the Fool**, with a small start, held; 23.0 his open red book goes up from the breast, 23.25 he looks over its edge, 23.5 it is before his face and stays there, also behind the Fool's hurt face and until he is gone.
-- 23.875 the camera goes in. 24.5 his face falls (`sad`), dead still 24.875 to 26.375. To 27.0 one slow turn to the Marotte, held to 27.875.
-- 28.0 he turns his back: narrow, upright, then the back sinks. 28.375 walks away bowed, past the snail. 30.4 to 31.2 behind the first trunk. 31.8 a trunk fills the picture.
+- 3.75 the butterfly sits on the easel of a woman painter, the dog stops. Camera near and still 4.0 to 4.5. 4.375 on.
+- 5.0 the butterfly sits on the loose page in the poet's hand. 5.875 the dog bites the page, 6.125 pulls, 6.375 has it. 6.5 the poet: oh! 6.875 his empty hand, still.
+- 7.25 the dog bolts, the camera goes with it and rests from 8.1 on lad, man in red and house. 8.0 the lad jumps over the dog. 8.875 the dog stops beyond the pig, the page in its mouth, and looks back; it stands there until 11.6.
+- 8.75 the plank hits the cap, 9.125 it flies, 10.0 it sits on the pig, 10.125 the man pats his bald head, 10.5 the lad laughs, 10.75 goes on.
+- 10.0 the poet comes in from the left behind the lad, STILL LOOKING FOR HIS PAGE, the empty hand before him.
+- 10.6 to 11.0 camera nearer and up to the roof. 10.75 to 11.5 the bundle goes from boy to thatcher and lies on the rafters. 11.5 it startles the sparrows and the dog.
+- 11.625 the dog runs on with the page, the camera with it. 11.875 **the Fool kneels on the path before it**, his open hand out: give it to me? Still from 12.25.
+- 12.75 he holds the Marotte before its nose: a stick (he `smug`, she `worry`). Its nose goes up. 13.5 up with her, the dog hops. 13.75 down, it crouches.
+- 14.125 he stands and draws back his arm, held 14.375 to 14.6. 14.625 THROWN: his empty hand flies out to the right, she is behind his back. 14.75 the dog runs past him to the wood, the page falls (15.0).
+- 15.125 she peeps out, 15.25 to 15.75 the two look at each other (`delight`, she `laugh`). 15.75 he bends for the page, 16.0 has it and looks to the house. The camera goes there 16.0 to 17.0.
+- 16.375 one leap. 16.875 **he lays the page into the poet's empty hand**; both hold it to 17.5. 17.5 the poet holds it up, glad; 17.875 it is in his book.
+- 17.625 the Fool stands and waits, his open hand on his breast (`happy`, brows up), to 19.4. 18.25 the poet lifts his eyes and looks at him, held; 18.875 his red book goes up, 19.25 it is before his face and stays there.
+- 19.375 the camera goes in, 19.875 stands. He still smiles. 20.375 his face falls (`sad`). 21.5 one look to the Marotte, she is sad too. 22.375 the camera goes out.
+- 22.75 he turns: the snail has come after him and looks up. 23.25 he bows to it (`happy`). 23.875 he straightens up, the Marotte in his arm, 24.125 walks upright into the wood (seen from the side, not from behind). 25.7 to 26.0 only her head still looks out from behind the trunk. 26.7 the trunk fills the picture.
 
 ## First and last frame
 First: the wide valley, after a hard cut from the blue winter evening of s24. It need not match anything (the pale rims and the dark hedge at the lower left, left over from the old join with s01, are gone). Last: dark green bark, the first frame of s03 (`out/handover/s02_last.png`). If it changes, run `scenes/s03/fit_in.py`.
 
-## Sound events
-0.0 plough, harness | 0.125 flutter | 0.625 dog running, to 3.75 | 3.0 to 4.5 sheep scatter | 3.75 dog stops; butterfly on easel | 4.0, 4.625 soft brush stroke | 4.875 flutter, dog runs, to 5.75 | 5.5 butterfly on paper | 6.5 snap on paper | 6.75 paper stretched, small growl | 7.0 page comes free | 7.125 small "oh" | 7.5 to 8.0 quiet | 8.0 to 8.75 paws fast, again 9.125 to 9.75 | 8.75 dog against the lad's shins, he yelps and jumps | 9.25 he lands on one foot, grunt, teeters | 8.625, 9.0 mallet on wood, 10.375 softer | 8.0, 9.0, 12.375 spade throws earth, clods fall | 9.5 plank on cap | 9.875 cap flies | 10.75 cap on pig | 11.125 pat on bald head (the hand starts at 10.875) | 11.125 slow steps of the poet, to 12.8 | 11.25 the lad laughs, to 11.5 | 11.5 his steps again; 11.875 straw rustles from hand to hand | 12.25 the bundle lands on the rafters: soft thump | 12.375 straw spread; the first sparrow, to 12.75 the rest: small wings, chirps, to 13.8 on the right | 13.2 to 13.625 wind; 13.375 one sparrow lands and pecks | 13.75 it flies up | 13.625 bells near; hops land 14.125, 14.75, 15.375 | 15.625 to 16.375 he chatters, 15.75 she laughs | 16.375 hop | 16.625 toe on shell | 16.875 whoop | 17.125 thud | 17.25 to 17.875 silence | 17.875 hands and knees | 18.0 stick on ground | 18.5 hand on shell | 18.625 shell scrapes | 18.875 snail set down | 19.0 its eyes come out | 19.625 bright bell ("people!") | 20.5 to 24.0 the poet's last steps to 21.0; far work, never stops: mallet 20.0, 20.5, 21.5, 22.0, 23.0, 23.5; spade: blade in at .75, earth flies on every full second | 20.5 gets up | 21.125 breath in | 21.375 leap, bells | 21.875 lands | 22.0 one proud jingle, then NOTHING | 22.375 nothing: he looks | 23.0 to 23.5 book goes up: leather, leaves, dry | 24.0 last soft bell, his arm sinks | 24.875 to 26.375 only wind | 26.875 very small bell of the Marotte | 28.0 cloth, he turns | 28.375 slow steps, about one every 0.8 s, stick dragging; far away the spade | 30.4 to 31.2 a rustle | 30.9 to 32.0 dark whoosh of the trees
-
 ## Sound now
-`audio/cues/s02.json` (56 cues, made for the picture of version 3; the table before it is `out/versions/cues_before_v3/s02.json`). Temporary. Nobody has heard it: times and levels are measured only.
-- Bed: one spring wind; plough and harness to 3.6; a lark at 0.05, 7.52, 17.56. Drone and beat of the song without its tune, 2.0 to 11.5, softer than before because more happens over it.
-- Hits, first half: dog runs 0.625, flock 3.0, brush 4.0, dog runs on 4.875, bite 6.5, page free 7.0, "oh" 7.125, dog off 8.125 (still under the lad 8.75 to 9.0, out 9.125 to 9.625), lad yelps 8.75, lands 9.25, plank on cap 9.5, cap flies 9.875, cap on pig 10.75, hand on the bald head 11.125, laugh 11.25, straw lands 12.25, sparrows 12.42.
-- **The tune comes twice and its last note is missing both times**, as before: 13.55 (merry band), cut at 16.88 by his fall, flat at 17.125; 19.65 (one gut string), cut at 23.23 by the book, which claps at 23.25 on its way up.
-- The spade in the second half now follows the picture: blade in at 20.75, 21.75, 22.75, 23.75, earth on the full second. 24.75, 27.75, 28.75, 29.75 farther each time. Between them only wind (hold 25.35 to 26.25) and the Marotte at 26.875. 28.0 cloth, steps 28.79, 29.59, 30.39, trees 30.7 to 31.5.
-- Left out on purpose: butterfly, growl, mallet, steps of the lad and of the poet, sparrow on the path. For a composer: the tune may not return after 23.25.
+`audio/cues/s02.json` (57 cues, made for version 4 of the picture; the table before it is `out/versions/s02_v4_before/cues_s02.json`). Temporary. Nobody has heard it.
+- Bed: one spring wind, plough and harness to 3.6, a lark. Drone of the song without its tune 2.0 to 11.0.
+- **The tune still comes twice and its last note is missing both times.** 11.02 the merry band runs off with the dog to him, cut at 14.4; the last note would fall on 14.64: there he throws, and his hand is empty. 15.525 one gut string, only for the gift, cut at 19.1; its last note would fall on 19.125: there the book covers the poet's mouth. For a composer: the tune may not return after that.
+- The first sound of the Marotte's voice (bell) is at 15.25, when she comes out from behind his back; the second, small, at 21.875.
+- The spade: blade in at a quarter (17.25, 18.25, 20.25 ...), earth flies on the half second.
 
 ## How it is built
 - `scene.py`: camera, far planes, plough team, sheep, painter, boat, drawing order. `act2.py`: all events, times as constants at the top. `zonec.py`: house, wood, builders, pig; `fd()` draws the Fool. `dog.py`: dog, butterfly. `valley.py`: the painted set in planes. The wood is drawn by `act2.wood`, no longer by zonec: from the meadow it is greyer and softer (`shade`), and turns into the dark wood of s03 between 30.5 and 31.5. The poet with the raised book: `book_arms` turns both forearms at the elbow until the hands hold the book. The roof, the straw, the sparrows and the flying earth of version 3 are `roof()`, `sparrows()`, `earth()` in act2.py, so that s06, s07 and s18 do not change.
@@ -40,9 +37,13 @@ First: the wide valley, after a hard cut from the blue winter evening of s24. It
 - Order of the bakes: 1, 2, 3, cast, patch4, 4, patch5, 5, 6, horse, rim, patch6, cut6, cut7, 7, 8, dog, rig1 to rig4, strokes, 9, fool2, r2 to r8, touch, c1, c2, c3. Version 3: `cut_roof.json` (cut server), then `bake_roof.py`: thatcher and boy are the two reapers of `people/spinola_reaping.jpg` (Getty, CC0; the same book as the other builders), vest and apron repainted; the straw is the sheaf of the same picture. `thatch0.png` and `thatch2.png` lie in the pixels of `house_half4.png` and can be drawn over the house in any scene (`act2.roof`, first lines). Then `bake_r9.py` (round 1 of repairs): timber, beam, cap, sparrows and the laughing face without their even black outline and pale rim, the poet's head with open eyes, the far towns sinking into mist, the strokes of grass on the lawn; new files `*_v3.png` only. Then `bake_r10.py` (round 2): the poet's sleeves, forearms with hands, and his robe without the white point of the cape (upL, upR, lowL, lowR, torso_book). Run it again after bake_c3, which rebuilds the old arms (`armBR`, `armBL`, no longer shown). (cut*, patch*, rig*.json are job lists for the cutting tools.)
 
 ## Learned the hard way
-- Two clocks. act2.py is in story time: same as scene time to 4.0, stands until 5.0, then scene time - 1. zonec.py, dog.py and the sheep keep an older clock because s18 plays them. Do not change them.
+- Two clocks. act2.py is in story time: same as scene time to 4.0, stands until 4.5, then scene time - .5; the dog and the butterfly have a third one until 4.5 (scene.py: runclock). zonec.py, dog.py and the sheep keep an older clock because s18 plays them. Do not change them.
 - bake_c1 builds cast6/poet anew: run c2 and c3 after it. bake9 starts from copies in `assets/plates/s02/_before9`: delete the matching copy after an earlier bake. bake_r5 starts from `assets/cut/_inputs/s02`.
 - The wood stands at x 4210 and moves to 3898 while his face fills the picture.
+- The page in the mouth of the dog is drawn by `dog2`, after its release by `page2`, in the hands by the points S.fhand and S.phand: village() must be drawn before fool(), and both before page2().
+- The man in blue is mirrored from the moment he looks for the page until it is in his book, so that his empty hand is on the side of the Fool. He turns in one pose at 17.875.
+- The Marotte behind his back: the Fool is drawn twice, the second time without her and without the arm that holds her.
+- An empty hand flung out with the stick still visible is no throw; a straight arm with a fist is "look there"; a hand at the belt is no breast.
 - In the close view he is drawn at depth -800 and the camera moves in; `near()` keeps his place.
 - The figures of s07 (hammer, blueman) proposed for the roof have thick black outlines and did not suit this painter. Straw tied with one long rod read as a yellow crate, narrow sheaves as bottles: it must be a mat with a ragged edge. A mallet that swings near the boy looks as if it hits him: he stands a rung lower while the man hammers.
 - The sparrows were to leave a hedge; there is none here. They sit on the ridge and the bundle startles them: a cause one sees.
@@ -58,10 +59,10 @@ First: the wide valley, after a hard cut from the blue winter evening of s24. It
 - AI viewers misread: a white butterfly on the white page, a closed book as a brown box, the back of a bald head as a helmet, two men turning away at once. A somersault was a knot of limbs. An exit of half a second was not seen; it needs three.
 
 ## Weak points
-- The order says the Fool, the snail and the smile stay exactly as they are, so his poses were not touched. The first stranger named these things in him; they wait for the director: one straight arm with a closed fist (22 to 23.9) can mean "look there"; that pose is quite still for almost two seconds; his front foot is hidden by the shell at 16.9; flat on the ground (17.4) his shoes rest on the upturned snail; his steps shuffle at 29 to 30.2. Repaired in round 2, because it was broken: his turn at 28.1, his shadow under each sole, and he grows dark slowly in the shade of the wood. A critic wants an elbow in the straight arm: not done, the order keeps the pose.
-- The boy on the ladder is seen from behind and has the straw across his back.
-- The poet's small reading book becomes the large red one in one pose (23.0).
-- The end of the lad's plank at the left edge (20.5 to 23.9) is only half explained: the lad himself is out of the picture.
-- His entrance (13.6 to 14.5) is in front of the post of the house. Turning poses (26.7, 28.0) are narrow.
-- The camera still hurries from roof to path (12.65 to 13.2). While it is up at the roof the feet of the others are cut by the lower edge.
+- The dog cannot turn its head: "she is a stick" is told with nose up, hop and crouch.
+- While it crouches the page lies close to its paws. When it runs it passes between his legs.
+- The man in blue turns round in one pose (17.875), and his small book becomes the large red one in one pose (18.875).
+- The Fool is small in the wide pictures; his face is large only from 19.875 to 22.4.
+- The wood stands farther right before the close view than after it.
+- The boy on the ladder is seen from behind and has the straw across his back. The end of the lad's plank at the left edge (16.5 to 19.9) is only half explained.
 - The musicians in the boat and the woman painter move little.

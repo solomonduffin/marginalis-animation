@@ -18,8 +18,9 @@ HAND='out/handover/s21_first.png' if os.path.exists('out/handover/s21_first.png'
 DIRS=[d for d in os.environ.get('S01DIR','out/frames3d/s01,out/frames3d/s01_rough').split(',')]
 def setup(S): S.book=Book(S,DIRS,'assets/plates/s01/page_ivy.png',HAND)
 def draw(S,t):
-    t=clock(t); P=PT.s01(t); f=min(203.,round(t*24,3)); k=PT.smr(PT.pr(t,6.35,8.15)); night=PT.sm(PT.pr(t,.40,1.38))**1.4
+    t=clock(t); P=PT.s01(t); f=min(203.,round(t*24,3)); zf=1.; k=PT.smr(PT.pr(t,6.35,8.15)); night=PT.sm(PT.pr(t,.40,1.38))**1.4
+    if f>156 and f%1: zf=P['dist']/PT.s01(int(f)/24)['dist']; f=int(f)      # the camera looks straight down now: one 3D frame, enlarged by what the camera has fallen since
     # the light comes to the empty shell first and stays there alone for half a second: at the end of the film somebody lives in it
     q=PT.project(P,SHELL); on=PT.sm(PT.pr(t,.04,.30))*(1-PT.sm(PT.pr(t,.85,1.25))); spot=(q[0]/1920+.5,q[1]/1080+.5,.098,on)
-    S.book.draw(t,P,f=f,ex=1.25+.5*PT.sm(PT.pr(t,4.6,6.2)),flat=k,ana=PT.sm(PT.pr(t,7.2,8.2)),night=night,dust=1-PT.sm(PT.pr(t,6.4,7.6)),thud=PT.THUD,glow=1.,spot=spot)
+    S.book.draw(t,P,f=f,zf=zf,ex=1.25+.5*PT.sm(PT.pr(t,4.6,6.2)),flat=k,ana=PT.sm(PT.pr(t,7.2,8.2)),night=night,dust=1-PT.sm(PT.pr(t,6.4,7.6)),thud=PT.THUD,glow=1.,spot=spot)
     q=1-PT.sm(PT.pr(t,7.2,8.3)); S.post.update(vig=.25*q,bloom=.45*q,grain=.022*q,sharpen=.10*q)

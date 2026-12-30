@@ -18,7 +18,7 @@ WAY=np.array([(X0+7*GAPQ+900,FLOOR),(X0,FLOOR),(428,452),(352,360),(330,338),(28
 def onway(s): return float(np.interp(s,WS,WAY[:,0])),float(np.interp(s,WS,WAY[:,1]))
 def queue(S,t,p,ins):
     """ins: behind the torn edge, already in the light"""
-    if not COME<=p<CLOSE1: return
+    if not COME<=p<HELLG+.125: return
     back=460.*(1-smooth(clamp((p-COME)/(SET-COME)))); walk=p<SET or p>=OFFQ; adv=max(0.,p-OFFQ)*SPEED; import json
     Q=S.__dict__.setdefault('_q18',json.load(open('assets/cut/gags/queue/queue.json')))
     if not ins and p<HALT:          # the rope
@@ -47,8 +47,9 @@ def dev(S,x,y,h,t,face='wrong',act='stand',flip=False,rot=0.,sh=.38,fold=8.,**k)
 def wrong(S,t,p,h=0.):
     """in the opening. Called just before the child is painted"""
     if OUTW<=p<THREAD:
+        return          # he is simply there after the near view
         x,r=pick(p,[(OUTW,(-304.,4.)),(OUTW+.125,(-282.,9.)),(OUTW+.25,(-272.,11.)),(OUTW+.375,(-248.,3.)),(OUTW+.5,(-222.,-3.)),(OUTW+.625,(-224.,0.))]); dev(S,x,514.,206.,p,act='stepL' if OUTW+.375<=p<OUTW+.5 else 'stand',rot=r)
-    elif THREAD<=p<NEARV or SEES<=p<SEW: dev(S,-216.,514.,206.,p)
+    elif SEES<=p<SEW: dev(S,-216.,514.,206.,p)
 def wrongsew(S,p,heave,o=0.,sw=0):
     """beside the child while they sew; when all lean back he does too, half a step late"""
     h=heave(p-.25); x=(-352 if p<CLOSE2 else -418)-7*h; o<=0 and S.points([(x,532)],[(74,12)],(.20,.11,.06,.40)); dev(S,x,532.+o,172.,p,act='stepL' if sw>0 else 'stand',rot=-6*h+4*sw)
@@ -86,9 +87,10 @@ def sitter(S,t):
     y=334; H=386; q=H/430.; s=H/2135; S.sprite('assets/cut/s18/panel_sitter.png',1262+(1188-180-966)*s,y-2060*s+(140-176)*s,scale=2*s,anchor=(0,0),edge=0)
 # ================================================================ in the border: name -> place that the vine must have reached
 PLACES=dict(cloth=(-1347,0),nest=(1206,-242),scarf=(1290,820),rider=(724,-752),head=(-1310,-588),lantern=(1341,-560))
+UX_=[(-99,-338.),(1.125,-306.),(1.25,-250.),(1.375,-190.),(1.5,-178.)]; UR_=[(-99,0.),(1.125,-7.),(1.25,-5.),(1.375,-7.),(1.5,8.),(1.625,0.)]
 def front(S,u):
     """called by child18.home(): before the child, in front of the Marotte's stick"""
-    wronghome(S,u); p=u+60.; drops(S,p); G.umbrella(S,-338,1004,112,p,'hold')
+    wronghome(S,u); m=step(u+M1+1e-4); x=float(pick(m,UX_)); r=float(pick(m,UR_)); q=8.+m%2; G.umbrella(S,x,1004,112,q,'hold',rot=r); a=math.radians(r); S.points([(x+5-math.sin(a)*66,937),(x+13-math.sin(a)*62,942)],[(17,7),(5,11)],(.13,.27,.60,.92))          # it stands on the tail of the snail and rides off with it (scenes/s19/jokes19.py goes on); it has caught some of his paint
 def page(S,p,skip=()):
     on=lambda k:k not in skip
     if on('cloth'): a,b=(-1470,-84),(-1226,-96); thread(S,[a,(-1347,-74+1.5*math.sin(p*TAU/4)),b],width=5.,shadow=.3); G.cloth(S,-1347,-78+1.5*math.sin(p*TAU/4),168,p,'line')

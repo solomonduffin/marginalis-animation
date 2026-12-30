@@ -15,7 +15,7 @@ import timing as TI
 from timing import *
 import grow18 as GW, jokes18 as JK, great18 as GR, sew18 as SW, heal18 as HE, step18 as ST
 VA,CH,PC,AC,LY,MG=V1.VA,V1.CH,V1.PC,V1.AC,V1.LY,V1.MG; drawcrowd=V1.drawcrowd; marotte=V1.marotte          # scene 19 asks for these
-HE.SW=SW; SW.S17_=type("Hands",(),dict(gripfist=staticmethod(lambda S:gripfist(S)))); SW.PC=PC; SW.CH=CH; SW.GR=GR; HE.VA=VA; HE.ST=ST; ST.CH=CH; ST.VA=VA
+GW.V1=V1; GW.SW=SW; HE.SW=SW; SW.S17_=type("Hands",(),dict(gripfist=staticmethod(lambda S:gripfist(S)))); SW.PC=PC; SW.CH=CH; SW.GR=GR; HE.VA=VA; HE.ST=ST; ST.CH=CH; ST.VA=VA
 # the rags of the border are torn off by the wind: one more number for the page of kit/tear.py (gone 0..1)
 _a='float kk=mix(1.,mix(kp,kf,onf),rags);'; assert _a in TR.PG and 'uniform vec4 pool;' in TR.PG
 TR.PG=TR.PG.replace('uniform vec4 pool;','uniform vec4 pool; uniform float gone;',1).replace(_a,_a+' kk*=mix(smoothstep(-.02,.02,.10+.80*vnoise(w*.0045+31.)-gone*1.02),1.,onf);',1)
@@ -139,8 +139,7 @@ def vineclock(t):
     """how far the vine has come (0..1). It grows with the hares; behind the back of the camera it runs round the page, and its other end comes in from the right just when the new branch arrives at the last hole"""
     a=V1.grow(V1.warp(18.49),True); m=margin_(t)
     if t<CUT0: return V1.grow(V1.warp(step(oldtime(t))),True)
-    return keys(step(m+1e-4),[(M1-(DUR-CUT0),K0*a),(-.625,a),(-.25,.935),(1.,1.,lambda u:u*(2-u)*.6+u*.4)])
-K0=.62
+    return keys(step(m+1e-4),[(-1.,a),(-.25,.935),(1.,1.,lambda u:u*(2-u)*.6+u*.4)])
 def reached(S,k):
     """has the vine come to the place of this one?"""
     if k in('rabbitA','rabbitB'): return True          # they are at their cards from the cut on
@@ -169,7 +168,7 @@ def later(S,t,man=True):
         if man: (HE if step(t)<GO else ST).fool(S,t)
         ST.kidhand(S,step(t))
     else:
-        S.mg.fool=Strokes(S.mgfool,m_); S.mg.mar=S.mgmar; S.mg.tip=S.tip; S.mg.draw(m_,veil=0.,light=smooth(prog(m_,-.5,.25))); S.mg.tip=None; GW.shoot(S,m_,S.tip); S.mg.glow(m_); CH.home(S,t-DUR)
+        S.mg.fool=Strokes(S.mgfool,m_); S.mg.mar=S.mgmar; S.mg.tip=S.tip; S.mg.draw(m_,veil=0.,light=smooth(prog(m_,-.5,.25))); S.mg.tip=None; S.mg.glow(m_); CH.home(S,t-DUR)
     if not seatd: m=V1.marotte(S,S.tv,step(S.tv),1.); m=m and (m[0],m[1],m[2]+10,1.,'delight') if r<V1.LEAP else m; V1.drawmar(S,S.tv,step(S.tv),m) if m else None
     pagecam(S); d=smoother(prog(t,HEAL+.1,HEAL+2.2))
     if d<1: S.shader(DAY,dict(d=float(d)),blend='mul')

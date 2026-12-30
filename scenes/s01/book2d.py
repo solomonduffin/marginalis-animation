@@ -5,13 +5,13 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import path as PT
 from kit import *
 SRC='''
-uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP; uniform vec3 win; uniform float scr; uniform float grp; uniform vec4 spot;
+uniform sampler2D RGB; uniform sampler2D PG; uniform sampler2D PGT; uniform sampler2D MIN; uniform vec4 minr; uniform float hasmin; uniform float EX; uniform float flat_; uniform float flatm; uniform vec4 ana; uniform vec4 flamep; uniform float night; uniform vec3 candle; uniform vec3 eyep; uniform float gold; uniform float KP; uniform vec3 win; uniform float scr; uniform float grp; uniform vec4 spot; uniform float zf; uniform float gb;
 vec3 toL(vec3 c){ return pow(max(c,0.),vec3(2.2)); }
 vec3 curve(vec3 L){ L*=EX; L*=vec3(.93,1.01,1.10); float l=dot(L,vec3(.3,.6,.1)); vec3 c=1.-exp(-L*1.55); c=pow(c,vec3(1./2.2)); float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.97); c=mix(c,c*c*(3.-2.*c),.42); return c; }
 vec3 unclip(vec3 c){ return mix(c,.8-log(max(1.-(min(c,.9985)-.8)/.2,.002))/3.,step(vec3(.8),c)); }
 vec4 pageat(vec2 q,vec2 gx,vec2 gy){ vec2 u=vec2(q.x,1.-q.y); vec4 c=grp>.5?textureGrad(PGT,vec2(.5+(u.x-.5)*.8,1.-u.y),gx*.8,gy*vec2(1.,-1.)):textureGrad(PGT,u,gx,gy); vec2 m=(u-minr.xy)/(minr.zw-minr.xy); if(hasmin>.5&&abs(m.x-.5)<.5016&&abs(m.y-.5)<.5028){ m=clamp(m,.0008,.9992); vec2 k=1./(minr.zw-minr.xy); vec4 z=textureGrad(MIN,m,gx*k,gy*k); c=z; } return c; }
-vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); if(scr>.5) u=win.xy+(u-.5)*win.z; vec3 L=texture(RGB,u).rgb; vec3 h=texture(PG,u).rgb; vec3 disp;
- vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx,-lim,lim); gy=clamp(gy,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
+vec4 image(vec2 p){ vec2 s=p/vec2(R.x/R.y,1.)*.5+.5; vec2 u=vec2(s.x,1.-s.y); if(scr>.5) u=win.xy+(u-.5)*win.z; u=.5+(u-.5)*zf; vec3 L=texture(RGB,u).rgb; vec3 h=texture(PG,u).rgb; vec3 disp;
+ vec2 qa=ana.xy+p*ana.zw; vec2 q=h.b>.004?h.rg/h.b:vec2(.5); q=mix(q,qa,KP); vec2 gx=dFdx(q),gy=dFdy(q); float lim=.02; gx=clamp(gx*gb,-lim,lim); gy=clamp(gy*gb,-lim,lim); if(h.b<.98){ gx=vec2(.0008,0.); gy=vec2(0.,.0011);} 
  if(h.b>.004){ vec4 pc=scr>.5?texture(PGT,s):pageat(q,gx,gy); pc.rgb/=max(pc.a,.01); vec3 pl=toL(pc.rgb); vec3 S=L/.75;
   if(gold>0.){ float gm=smoothstep(.33,.50,pc.r-pc.b)*smoothstep(.50,.66,pc.g/max(pc.r,.01))*smoothstep(.34,.55,pc.g); if(gm>.01){ vec3 P=vec3(q.x*1.4224,q.y-.5,.262); vec2 w=q*vec2(1.4224,1.)*38.; vec2 e=vec2(.4,0.); vec2 n=vec2(fbm(w+e.xy)-fbm(w-e.xy),fbm(w+e.yx)-fbm(w-e.yx)); vec3 N=normalize(vec3(n*1.5,1.)); vec3 V=normalize(eyep-P),l=normalize(candle-P); float sp=pow(max(dot(N,normalize(V+l)),0.),26.); pl+=gm*gold*vec3(1.,.74,.34)*sp*3.2; } }
   vec3 lit=curve(mix(L,S*pl,h.b)); vec3 raw=pc.rgb; disp=mix(lit,raw,flat_*h.b); } else { disp=curve(L); if(scr>.5&&flat_>.002){ vec4 o=texture(PGT,s); disp=mix(disp,o.rgb/max(o.a,.01),flat_); } }
@@ -63,11 +63,11 @@ class Book:
         if k<.02: return
         r=np.random.default_rng(3); F=np.array(PT.flame_pos(P)); M=np.array(m); u=np.clip(d/.17,0,1.15)*r.uniform(.15,1.,90)**.6; Q=M+(F-M)*u[:,None]+r.normal(0,1,(90,3))*(.012+.05*u)[:,None]; q=[PT.project(P,tuple(v)) for v in Q]; px=2666.7/np.array([v[2] for v in q]); S=b.S
         S.points(np.array([(v[0],v[1]) for v in q]),(.05+.10*u)*px,np.stack([np.full(90,.62),np.full(90,.50),np.full(90,.36),.05*k*(1.1-.6*u)],1),blend='add')
-    def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.,spot=(0.,0.,.1,0.)):
-        """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page."""
+    def draw(b,t,P,f=None,page=None,mini=True,ex=1.,flat=0.,ana=0.,night=1.,gold=.8,dust=1.,thud=None,glow=1.,win=None,scr=0.,grp=0.,side=0.,spot=(0.,0.,.1,0.),zf=1.):
+        """t: smooth time. P: the pose from path.py. page: a texture that replaces the painted page. zf: the 3D frame is seen this much enlarged (1/zf) round its middle: a moment between two frames while the camera falls straight down (a mix of two frames would show the edge of the page twice)"""
         S=b.S; rgb,pg=f if isinstance(f,tuple) else b.frame(int(round(t*24)) if f is None else f); fp=PT.flame_pos(P); q=PT.project(P,(fp[0],fp[1],fp[2]-.01)); fx,fy=(q[0]/1920+.5,q[1]/1080+.5) if q else (-9,-9); ins=1. if q and -.1<fx<1.1 and -.15<fy<1.1 else 0.
         sc=P['dist']/(P['lens']/36*1920)*540; T=P['target']; an=(T[0]/PT.PW,T[1]+.5,sc/PT.PW,sc); m0=(PT.FC[0]-PT.FW/2)/PT.PW; m1=.5-PT.FC[1]-1080/2320/2; c=PT.eye(P)[0]; pt=page if page is not None else b.page
-        S.shader(SRC,dict(RGB=rgb,PG=pg,PGT=pt,MIN=b.mini if b.mini else pt,minr=(m0,m1,1-m0,m1+1080/2320),hasmin=1. if (mini and b.mini) else 0.,EX=ex,flat_=flat,ana=an,KP=ana,flamep=(fx,fy,P['flame']*glow*min(1.5,(4.6/P['dist'])),ins),night=night,win=win or (.5,.5,1.),scr=scr,grp=grp if page is not None else 0.,candle=fp,eyep=c,gold=gold,spot=tuple(float(v) for v in spot)))
+        S.shader(SRC,dict(RGB=rgb,PG=pg,PGT=pt,MIN=b.mini if b.mini else pt,minr=(m0,m1,1-m0,m1+1080/2320),hasmin=1. if (mini and b.mini) else 0.,EX=ex,flat_=flat,ana=an,KP=ana,flamep=(fx,fy,P['flame']*glow*min(1.5,(4.6/P['dist'])),ins),night=night,win=win or (.5,.5,1.),scr=scr,grp=grp if page is not None else 0.,candle=fp,eyep=c,gold=gold,zf=zf,gb=1. if S.ss>1.5 else .62,spot=tuple(float(v) for v in spot)))
         if dust>0: b.dust(t,P,fp,dust*ex*night,thud)
         S.post.update(paper=0.,bloom=.45,vig=.25,grain=.020,sharpen=.10,thresh=1.02,vcol=(.30,.24,.20))
     def dust(b,t,P,fp,k,thud):
