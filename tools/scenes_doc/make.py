@@ -31,7 +31,7 @@ Version 4, 29 December 2026: {len(O)} scenes, {head(end)} and two seconds of bla
 
 **Solomon has seen version 3 and answered it; version 4 they have not seen yet.** What stands under "Solomon." was said about version 1 (first critique), about version 2 (second critique), about the ideas for version 3 (third pass) or about the finished version 3 (third critique). Times inside their words are times of the version they saw. "Not named in the third critique" means that they have seen the scene in version 3 and said nothing about it.
 
-**What is new in version 4:** s01, s21 to s24 and s02 (shorter, no goose, nobody points, a new story for the Fool), s28 (no sow at the end), s32 and s13 (no hole in the angel scene), s40 (a slow endless window), s16 (longer mathematics), s17 to s19 (a shorter end). All other scenes are those of version 3.
+**What is new in version 4:** s01, s21 to s24 and s02 (shorter, no goose, nobody points, a new story for the Fool), s28 (no sow at the end), s32 and s13 (no hole in the angel scene), s40 (a slow endless window), s16 (longer mathematics), s17 to s19 (a much shorter end, without a last hole). All other scenes are those of version 3.
 
 "The viewers" are three AI viewers (a stranger, an editor, an auditor) of a rough cut of version 3, the fourth one, of 29 December, before its last repairs; the times in their reports (`research/pass3/viewers_rough4.txt`) belong to that cut, not to this page. What they said about scenes that are new in version 4 is left out where it is no longer true.
 

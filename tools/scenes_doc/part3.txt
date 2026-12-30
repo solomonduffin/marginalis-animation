@@ -63,38 +63,65 @@
 **Weak points we know of**
 - TEXT FOLLOWS.
 
-@@ s17 | The blank page | sad (long, still), shock (small), happy, cry that is a smile, calm
+@@ s17 | The blank page | sad (still), shock (small), happy, crying while he smiles, calm
 **Why it is there.** The lowest point and the turn: he has the crown and has lost everything, he lets the crown go, and the one who always loved him comes and gives him his colour back.
 
-**What happens.** TEXT FOLLOWS: this scene is still being repaired for version 4. The text about version 3 stands in git (`git show b3d1599:tools/scenes_doc/part3.txt`).
+**What happens.** Out of the dark of the hole we come past its burning edge ({1}) onto the burst page, seen whole on the dark table ({2.25-2.5}): bare skin, a few rags of old paint, and the Fool as an ink outline without colour, his back to us. Near, he looks over his shoulder into the tear ({4.1}), takes the crown off his cap ({5.6}), holds it out over the hole and lets it fall; it gets small in the dark and never lands ({7.6-8.75}). He sinks together, the light goes almost out, and for one second nothing at all happens ({9.4-10.4}). A bell rings outside the picture ({10.4}) and the cock on his cap springs up. The red Marotte stands at the left edge ({11.4}); he turns round and sees her ({11.5}). She comes in two hops ({12.1}, {12.6}), the light comes back, and he opens his arms. She jumps ({13.5}), his hand closes round her ({14.1}), and he holds her cheek to cheek ({14.75}) while colour soaks into him from her and one tear runs down his cheek (from {16.5}). The hare climbs up out of the tear with a daisy in its mouth ({18.4}) and lays it at his knee ({19.4}), and five more small monsters look over the edge ({19.6}). He sees them and smiles.
 
-**Solomon.** First critique: "I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different." Second critique: "the portal itself is a motif that carries over so the ending makes sense." Nothing about this scene by name.
+**The Compass or the hand.** The tear is the one tear of the whole film. His colour comes from the Marotte. The hand now does good things: it lets the crown go, is held out to her, closes round her, and lies open beside the flower.
 
-**Done about it.** TEXT FOLLOWS.
+**Solomon.** First critique: "I don't think the hole is clear in the ending. The original hole and the ending hole that he sews up look different." Second critique: "the portal itself is a motif that carries over so the ending makes sense." Third critique, on the whole end: "speed up the end. It takes too long. Just find a natural way to move things along to wrap it up quicker."
+
+**Done about it.** One tear drawn by one piece of code for the whole film, since version 2. Version 4 is 21.6 seconds long instead of 33.25: the waits are shorter, the gestures are the same. Out are her slip and fall on the way to him, and the small monsters that ducked and came up again. All three viewers of version 3 named the return of the Marotte among the best moments.
 
 **Weak points we know of**
-- TEXT FOLLOWS.
+- {0.3-1.5}: the hole flashes up bright between two dark pictures; one viewer of version 3 took it for a fault in the cut.
+- {2.25-2.5}: the whole empty page stands only a quarter of a second.
+- {4.5} and {11.5}: his turns are swaps between two drawings. In the side view before {11.5} he has no legs, only a stump like a skirt; then crossed legs are there at once.
+- {9.25-13}: he is only half the picture high and the left third is empty skin, so his face is small when he hears and sees her.
+- {5.4-8.5}: his bare ink arms with pin discs look like planks.
+- {16.5-19.5}: the tear on his cheek is large and smooth, like glass.
+- {19.6-21.6}: the small monsters are dark violet on dark violet; the dog is nearly hidden.
 
-@@ s18 | The mending | worry, calm, happy, a small "oh" at the thread, happy, calm (goodbye), happy, content
+@@ s18 | The mending | calm, happy, a small "oh" at the thread, happy, calm (goodbye), surprise, happy, content
 **Why it is there.** Everything he broke gets well through many hands and his own thread, and then he chooses his place: in the margin with the odd ones, not in the middle of the picture.
 
-**What happens.** TEXT FOLLOWS: this scene is still being repaired for version 4. The text about version 3 stands in git (`git show b3d1599:tools/scenes_doc/part3.txt`).
+**What happens.** The small monsters climb out of the hole first, hare and cat over his open hand ({0.1-2.25}). Then the great ones go home. The hellmouth comes from the right, its fire goes out, it lowers its head to him, he waves, and it goes in ({1.6-4}). The black hand of the Reader reaches out, he lays his palm on it ({3.9-4.5}), and it takes the shining print of his hand with it. Far behind it the white Geometer with the gold Compass looks at him once and shuts its eye ({3.75-5}). The little angel flies out, he takes her hand ({6-6.75}), and she stays at his shoulder. The grey painted child of the cave lays its hand in his ({7.5}), turns red again and smiles ({9.1}). It points at his jacket: in a seam a red thread hangs loose ({10.6-11.4}). He draws it out ({12-12.75}) and winds it round the Marotte: she is the needle. All of them take hold of it, and with five stitches (from {14.6}) and one last pull ({18.1-19.1}) the hole is shut. One breath, nobody moves ({19.1-20.4}); the child puts the daisy into the seam. They wave and walk down over the lower edge (to {21.75}). A pen draws the ruined land in grey and he walks into it ({22.4}); then colour runs out of the seam ({23-24.4}), and at once things get well: the brook, the eyes in the walls that become windows, the house, the hats that fly off, the golden poet who turns blue ({24.5-25.6}). The poet has shut his red book and holds out his daisy ({26.25}); for half a second both hands are on the stem ({26.75-27.4}). The Fool smells it and looks up at him, and the poet nods ({28.5}). Below, in the margin, the child's hand is stretched up. He walks to the edge, sits down on the gold frame, takes the hand ({30.1}) and steps down onto the shell of the snail ({31.25}). Near ({31.6}): he sits on the vine among his friends, his brush touches the red thread, and a green shoot grows out from under it along the thread ({32-33.6}). We go with it to the snail and on, without a stop, into the last scene.
 
-**Solomon.** First critique: "we don't see anything being healed necessarily. As in.. did all of the crazy creatures get sucked back in before he sewed up the hole? Maybe this should be clear." They agreed that the small ones stay in the margins.
+**The Compass or the hand.** The open hand is taken here again and again: the Reader's, the angel's, the grey child's, and at last the child's from the margin. The Compass goes home with the Geometer. The one tear is sewn shut, and no hole is left. The daisy answers the red book of s02.
 
-**Done about it.** TEXT FOLLOWS.
+**Solomon.** First critique: "we don't see anything being healed necessarily. As in.. did all of the crazy creatures get sucked back in before he sewed up the hole? Maybe this should be clear." They agreed that the small ones stay in the margins. Third critique: "speed up the end. It takes too long. Just find a natural way to move things along to wrap it up quicker."
 
-**Weak points we know of**
-- TEXT FOLLOWS.
-
-@@ s19 | The book closes | calm (the Fool only watches and bows his head; the acting belongs to the snail)
-**Why it is there.** Goodnight: the smallest creature of the film shuts the last hole and puts out the light, and the world of the margin turns out to be real.
-
-**What happens.** TEXT FOLLOWS: this scene is still being repaired for version 4. The text about version 3 stands in git (`git show b3d1599:tools/scenes_doc/part3.txt`).
-
-**Solomon.** Nothing about this scene itself. On the jokes: "Yes to the second question of the running jokes ending on the last page".
-
-**Done about it.** TEXT FOLLOWS.
+**Done about it.** Version 4 is 34.1 seconds long instead of 57.5. The small ones come out first, the great ones go in while the next one is already there, the thread is found and sewn faster, the land heals in one go, and one stroke of his brush leads to the snail. Out are the queue behind the hellmouth, the row of leaves of the Reader, and the glowing last hole at the end of the branch: it was a third ending. New are his five-fingered open hands, the smile and nod of the poet, and the shut red book. That all stand still when the hole is shut, and that nobody vanishes but walks away, is from version 3.
 
 **Weak points we know of**
-- TEXT FOLLOWS.
+- {2.5-4.5}: hellmouth, hand and Geometer are three great ones in two seconds; the Geometer is small and easy to miss.
+- {7.5-13.4}: the small ones at the lower left are cut by the edge of the picture.
+- {13.5}: a cut from sitting to standing; one does not see him get up.
+- {14.6-18.1}: the small ones at the left edge pull a thread that is hardly thicker than a line there.
+- {24.5-25.6}: brook, eyes, house, hats and poet get well within about a second; nobody sees all of it the first time.
+- {26-27.5}: the Fool's face stays wide open with surprise while the poet's softens, and his hand on the stem is a closed fist. A second daisy, the one in the seam, stands right below.
+- {29.2-29.9}: he passes in front of the poet, and for two poses the two blue figures merge.
+- {29.25-31.5}: the turning jewel beside the two hands draws the eye.
+- {31.6-33.5}: the paper devil stands right before the stick of the Marotte, so that the stick seems to come out of his head.
+
+@@ s19 | The book closes | calm (the Fool only bows his head; the acting belongs to the snail)
+**Why it is there.** Goodnight: the smallest creature of the film puts out the light, and the world of the margin turns out to be real.
+
+**What happens.** We are still moving with the new branch and go on with the painted snail, while daylight turns into candlelight. It turns round ({0.25-0.6}), crawls down over the edge of the page ({1.3}), and below that line it is no longer paper: wet, golden, alive on a real wooden table ({1.3-2.3}). It lifts its head and looks up at the Fool, and he bows his head to it ({2.25}): goodbye. In one movement back we see the whole living page in its book ({3.3-5}): the giant head chews, the paper lantern swings, the sow jolts her rider, the sun opens one eye. The leaves turn ({5.1-6}), the board falls, and the book shuts with a thud ({7.4}); the two clasps close. The snail lays its nose to the closed book with shut eyes ({8.3-8.8}), draws breath, blows ({9.2}), and the candle goes out ({9.4-9.7}). Smoke, an ember, black ({10.3}). After {10.375} come two seconds of black, in which the last bell rings out (`tail` in edit/film.json, not part of the scene).
+
+**The Compass or the hand.** No Compass and no hole any more. He sits in the margin with the brush in his hand and the daisy at his breast, the Marotte and the red child beside him.
+
+**Solomon.** Nothing about this scene by name. On the jokes: "Yes to the second question of the running jokes ending on the last page". Third critique, on the whole end: "speed up the end. It takes too long. Just find a natural way to move things along to wrap it up quicker."
+
+**Done about it.** Version 4 is 10.4 seconds long instead of 17.5. The last glowing hole, and the snail that put its foot on it, are out. The scene begins in the movement of the one before, and the whole page is now seen on the way back, once, not at the beginning and again. The four large jokes act there one after another. New is the painted snail that becomes flesh along one line at the edge of the page. End of the film (s17 to s19) together: 66 seconds instead of 108.
+
+**Weak points we know of**
+- {0.4}: the paper snail turns as a thin strip.
+- {1.3-2}: the line between paper and flesh is almost level and can be read as water.
+- {2.25}: the goodbye is small: he only bows his head.
+- {3.1-5}: the four jokes come within two seconds and are small in the picture; most viewers will see one or two.
+- {5-7.4}: leaves and cover move by themselves, no hand and no wind; three leaves go too quickly to see their pictures, and the snail slides sideways round to the book meanwhile.
+- {5.3}: the turning leaves change the light three times a second in tools/flash.py, exactly at the limit.
+- {7.6-7.75}: the clasps close at the dark right edge and are hardly noticed.
+- {9.2}: from drawn back to blowing in two pictures, quick.

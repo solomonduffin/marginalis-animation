@@ -66,7 +66,7 @@ def dive(t):
     rk=rank(); kk=np.floor(rk/246*CIRC)-6; r0=np.maximum(tl.LAM*(kk+.25+tl.OM*Tw(t)/(2*np.pi))*266.7,.4); rr=np.sqrt(r0**2+(HOLE*(1-ramp(t,2.30,3.38)))**2)      # crest number kk of the first wave, 1080p units
     v=np.array([sm((t-1.98-.72*k/246.)/.62) for k in rk])[:,None]; rad=rad*(1-v)+np.log(rr)[:,None]*v; tw=np.unwrap(th,axis=1); full=np.sign(tw[:,-1]-tw[:,0])[:,None]; reg=tw[:,:1]+full*np.arange(NT)/NT*2*np.pi; th=tw*(1-v)+reg*v      # a thread keeps its angle round the axis: it never crosses the middle
     rho=np.exp(rad); dn=np.maximum(dd*(1-v)+4.*v,.05); X=C+(rho*np.cos(th)*dn/F)[...,None]*r+(rho*np.sin(th)*dn/F)[...,None]*up+dn[...,None]*f
-    w=.0125*(1+1.2*ramp(t,.5,2.4)); q_=.5+.5*ramp(t,RG,RG+.42); w=w*(1-q_)+.0052*q_; w=w*(1-v)+v*(.95*4./F); fa=np.clip((q@f-float(-C@f))/9.+.5,0,1); return X,np.repeat(w,NT,1) if w.shape[1]==1 else w,v[:,0],(C,r,up,f,F),g,fa
+    w=.0125*(1+1.2*ramp(t,.5,2.4)); q_=.5+.5*ramp(t,RG,RG+.42); w=w*(1-q_)+.0052*q_; w=np.minimum(w,1.75*dd/F); w=w*(1-v)+v*(.95*4./F); fa=np.clip((q@f-float(-C@f))/9.+.5,0,1); return X,np.repeat(w,NT,1) if w.shape[1]==1 else w,v[:,0],(C,r,up,f,F),g,fa
 # ------------------------------------------------------------------ the net
 _vb=[None]
 def vboy():
@@ -150,7 +150,7 @@ def form(t):
     """skin P NU+1 x n x 3, what of it is not there (0..1, cut at .5), threads B NR x NT x 3, thickness NR x NT, fill between the lines, how loose per thread, camera"""
     P,h=skin(t); st=NU//NT; B=(P[:-1:st,:-1:SUB]+P[:-1:st,1::SUB])/2 if SUB==1 else P[:-1:st,1::SUB]; B=B.transpose(1,0,2).copy(); mo=loose(t); gone=np.zeros(P.shape[:2]) if h is None else np.clip((thr(t)-h)*2+.5,0,1); on=1-gone[:-1:st,1::SUB].T if h is not None else np.ones(B.shape[:2])
     gap=np.linalg.norm(P[::st*4,SUB::SUB]-P[::st*4,:-SUB:SUB],axis=-1).mean(0); w=np.minimum(.26*gap,.024)[:,None]*np.clip(on*2-1,0,1)
-    if 8.45<t<9.48: a=glass(t); w=w*np.where(np.arange(NR)%4==2,1+.9*a,1-ramp(a,.25,1.))[:,None]*np.clip((np.arange(NR)/246.-.34*ramp(t,8.82,8.96)*(1-ramp(t,9.16,9.36)))/.06+.5,0,1)[:,None]      # 246 lines so close together still are a skin: every fourth stays, there is air between them; the innermost stay away while the middle closes (no small hole)
+    if 8.45<t<9.48: a=glass(t); w=w*np.where(np.arange(NR)%4==2,1+.9*a,1-ramp(a,.25,1.))[:,None]*np.clip((np.arange(NR)/246.-.68*ramp(t,8.80,8.97)*(1-ramp(t,9.09,9.27)))/.06+.5,0,1)[:,None]      # 246 lines so close together still are a skin: every fourth stays, there is air between them; two thirds, the inner ones, stay away while the middle closes, until the front sheet covers it (no small hole)
     if t>LOOSE0-.15:
         u=slow(t); tau=TAU-TRATE*(LOOSE1-u); Q,_,_=R.rings(tau); m=mo[:,None,None]; B=B*(1-m)+al(up(Q,NT))*m; w1=.0125*(1+1.2*ramp(tau,.5,2.4)); w=w*(1-m[...,0])+w1*m[...,0]
         if P is not None: C=cam(t)[0]; P=C+(P-C)*(1+.05*ramp(t,LOOSE0-.15,LOOSE0+.25))      # the skin steps back along the line of sight, so that no thread sinks into it
