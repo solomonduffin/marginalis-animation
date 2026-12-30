@@ -1,106 +1,110 @@
 @@ s01 | The book opens | no figure; the mood is quiet wonder
 **Why it is there.** It tells the viewer what the film is: a painted old book opens by itself in candle light, and we go into it.
 
-**What happens.** Black; at {0.1} a candle flame and an empty snail shell are the only things in light, until about {0.7}. Then the table comes up: a closed leather book with brass clasps, ink, two dishes of colour, a spool of red thread with a needle. The two clasps spring open ({1.2} and {1.6}). At {2.5} the heavy board rises by itself, falls and lands at {4.25} with a thud and a ring of dust, while three blank leaves turn. From {5.3} the painted page is free: a border of gold ivy with nobody in it, in the middle a river in May. From {6.5} we fall into that picture; at {8.3} it fills the frame and is the first frame of s21.
+**What happens.** Black; at {0.1} a candle flame and an empty snail shell are the only things in light, until about {0.65}. Then the table comes up: a closed leather book with brass clasps, ink, two dishes of colour, a spool of red thread with a needle. The two clasps spring open ({0.95} and {1.35}). At {2.1} the heavy board rises by itself, falls and lands at {3.8} with a thud and a ring of dust, while three blank leaves turn. From {4.9} the painted page is free: a border of gold ivy with nobody in it, in the middle a river in May. From {6.1} we fall into that picture; at {7.6} it fills the frame and is the first frame of s21.
 
-**Solomon.** First critique: "The beginning is great aside from the length." "I would love a bit longer beginning". Second critique: "The beginning is longer and I like the scenes and the length of the intro." Also: "No words at all".
+**Solomon.** First critique: "The beginning is great aside from the length." "I would love a bit longer beginning". Second critique: "The beginning is longer and I like the scenes and the length of the intro." Third critique: "The beginning drags just a tad. The scenes could each be shortened slightly." Also: "No words at all".
 
-**Done about it.** Since version 2 the four pictures of the year (s21 to s24) follow the book. Nothing was changed here in version 3.
-
-**Weak points we know of**
-- {5.9-6.5}: the whole page with its plain border is seen for little more than a second and never stands still; the ending needs us to remember it.
-- {1.2-2.1}: the clasps are dark and small, their opening is hard to see.
-- {3.6-8.3}: turning leaves and the fast approach are sharp in every frame; only the falling board has motion blur.
-
-@@ s21 | May, the river | ease; a fright and a laugh (a goose lands in the boat); a greeting
-**Why it is there.** We have gone into the book and find a world where people make music, laugh and greet each other; the viewer has to love it before it is in danger.
-
-**What happens.** The May page of a book of hours comes alive: a boat with music on a river, riders on a bridge. From {0.75} a goose comes in from the upper right and lands on the bow at {1.5}. The bow goes down, everybody is thrown towards it and holds on, the water jumps out of the drinker's jug. Until {2.5} all sit still and the goose looks at them. The boat swings back, the rest of the jug goes into the face of the man in blue ({2.6}), the goose honks ({3-3.5}), and the lady and the man in blue laugh (to {4.4}). At {4.4} the falconer on the bridge takes his hat off to the lady, and she waves back (to {5.25}). At {5.25} he throws his falcon; it dives behind the boughs of the boat and is back on the glove at {7}. The goose sees it and leaves ({6.1}). The lady plays again ({6.9}), a swan crosses in front, the riders go on, and the picture is cut while all this is still moving.
-
-**Solomon.** Second critique: "The boat floats in and sits for a few seconds." "I want more happening. Not crazy busy and chaotic, just more dynamic." "But, I love the birds." Nothing about this version yet.
-
-**Done about it.** In version 3 the boat never stops, everybody has work, one thing leads at a time. The goose is the one big event; the falcon and the swan are new.
+**Done about it.** Since version 2 the four pictures of the year (s21 to s24) follow the book. Version 4 is 0.75 seconds shorter: only the closed book and the fall into the page go quicker; board, leaves and the whole page keep their speed.
 
 **Weak points we know of**
-- {4.1-5.25}: the greeting happens in two places far apart, his in the upper left corner; who watches only the boat sees her answer first. Her painted mouth does not smile.
-- {1.5-4.4}: the splash of the hull is small, and ferryman, flute player and third man laugh only with head and body.
-- {5.25-7}: the falcon is quick and is hidden behind the boughs for a quarter of a second.
-- {0.4}, {5.25}, {6.9}: one never sees the pole touch the water.
-- Two of the three viewers found the four pictures of the year a little long before anybody matters. Not followed, because Solomon likes their length.
+- {5.5-6.1}: the whole page with its plain border is seen for little more than a second and never stands still; the ending needs us to remember it.
+- {0.95-1.9}: the clasps are dark and small, their opening is hard to see.
+- {3.2-7.6}: turning leaves and the fast approach are sharp in every frame; only the falling board has motion blur.
+- {3.8}: where the board lands the light changes 3.5 times a second in tools/flash.py (limit 3).
+- The picture is made at draft settings now; the one in version 3 was still the fine one of version 2.
 
-@@ s22 | July, the hay | good tiredness; thirst; a start (the hare); back to work
+@@ s21 | May, the river | ease; a greeting; a falcon flies and comes home
+**Why it is there.** We have gone into the book and find a world where people make music and greet each other; the viewer has to love it before it is in danger.
+
+**What happens.** The May page of a book of hours comes alive: a boat with music on a river, riders on a bridge. The ferryman pushes with his pole ({0.4} and every one and a half seconds), the lady plays the lute, the man in blue drinks. At {1.6} the falconer on the bridge takes his hat off to the lady and his white horse stops ({2}); she lifts her head, takes her hand from the strings and waves ({2.4-3.5}). At {3.5} he throws his falcon, and she plays again. The bird flies one wide round high over barn and meadow, is farthest away at {4.5} before the castle, and is back on the glove at {5.25}. The riders go on, from {5.1} a swan crosses in front, and the picture is cut while all this is still moving.
+
+**Solomon.** Second critique: "The boat floats in and sits for a few seconds." "I want more happening. Not crazy busy and chaotic, just more dynamic." "But, I love the birds." Third critique: "Also in the beginning, I don't like the scenes here where the bird lands on the boat and they laugh, and where they point and look at the birds during the farming." And: "The beginning drags just a tad."
+
+**Done about it.** Since version 3 the boat never stops, everybody has work, one thing leads at a time. In version 4 the goose of version 3 is out, with the tilting boat, the splashes and the laughter. Nobody looks after a bird. The greeting and the falcon come earlier, the falcon stays far above the boat, and the scene is 1.75 seconds shorter.
+
+**Weak points we know of**
+- {1.6-3.5}: the greeting happens in two places far apart, his in the upper left corner; who watches only the boat sees her answer first. Her painted mouth does not smile.
+- {0.75-1.6}: only work and water, no event.
+- {5.1-6.75}: the swan has come only a sixth of the way across at the cut.
+- {0.4}, {1.9}, {3.4}: one never sees the pole touch the water.
+- {2-3.1}: his hair without the hat looks a little like a brown hood.
+
+@@ s22 | July, the hay | good tiredness; thirst; he drinks and nothing disturbs him; back to work
 **Why it is there.** People work together and somebody looks after them; the good world becomes warm and human.
 
-**What happens.** The July page: a hay cart, a meadow, two mowers in front. They mow in turn, and every stroke lays down a row of grass (red at {0.1}, {1.6}, {3.1}; the other at {0.75} and every one and a half seconds to the end). From {1.1} a woman comes out from behind the hay with a jug and holds it up ({3.4-4.5}). At {4} the man in red stands up and wipes his brow, at {5} both hold the jug, from {5.4} he drinks. At {5.5} a hare looks out of the grass, at {6} it leaps and runs between his legs ({6.25-6.5}). He starts up and the drink splashes ({6.4}); the hare goes under the horses' noses and out at the left ({7.4}). He gives the jug back ({7.25}) and bends to his scythe. Boy, cart, raker and horses work all the time.
+**What happens.** The July page: a hay cart, a meadow, two mowers in front. They mow in turn, and every stroke lays down a row of grass (red at {0.1}, {1.6}, {3.1}; the other at {0.75} and every one and a half seconds to the end). From {0.6} a woman comes out from behind the hay with a jug, walks down to the man in red and lifts it ({2.9-4}). At {3.5} he stands up and wipes his brow, at {4.5} both hold the jug, from {4.9} to {6.1} he drinks. At {5} a hare looks out of the grass, at {5.5} it leaps and runs between his legs ({5.75-6}); he drinks on, only the woman turns her head after it. The hare goes under the horses' noses and out at the left ({6.9}). He gives the jug back ({6.75}) and bends to his scythe. Boy, cart, raker and horses work all the time.
 
-**Solomon.** Second critique: "The farmers farm for a moment, and then everything gets very still." Nothing about this version yet.
+**Solomon.** Second critique: "The farmers farm for a moment, and then everything gets very still." Third critique: "I do like the man drinking water, and the birds flying around in the farm scene, just not the reaction." And: "The scenes could each be shortened slightly."
 
-**Done about it.** In version 3 the grass really falls, nobody stops working, somebody drinks, and the hare is new.
+**Done about it.** Since version 3 the grass really falls, nobody stops working, somebody drinks, and the hare is new. In version 4 the drinking keeps its length, but he no longer starts up and spills when the hare comes. The scene is 1.25 seconds shorter.
 
 **Weak points we know of**
-- {4-8.5}: the man in red mows only three strokes in all; the second man goes on alone and does not notice the hare.
-- {4-7.5}: the men stay on their spot; standing, the man in red still looks half kneeling, and his eyes are under the hat.
-- {1.1-3.4}: the woman is painted from the front while she goes sideways, and she is a little softer than the men.
-- {6-7.4}: the run of the hare is five drawings, seen three times.
+- {3.5-7.25}: the man in red mows only three strokes in all; the second man goes on alone and does not notice the hare.
+- {3.5-7}: the men stay on their spot; standing, the man in red still looks half kneeling, and his eyes are under the hat.
+- {0.6-2.75}: the woman is painted from the front while she goes sideways, and she is a little softer than the men.
+- {2.9-3.4}: she lifts the jug while he is still in his last stroke: two movements side by side.
+- {5.5-6.9}: the run of the hare is five drawings, seen three times.
+- {6.4-6.5}: a square edge at his shoulder while he holds the jug before his belly, seen only at full size.
 
-@@ s23 | November, the yard | steady work; a start and wonder at the pigeons; back to work
+@@ s23 | November, the yard | steady work; wings over it that stop nobody
 **Why it is there.** The poor and cold side of the same good world. It also shows the yard that is broken open in s28.
 
-**What happens.** The November page: a farmyard with a dovecote and a bare tree. Two men beat straw in turn (blue at {0.75}, red at {1.5} and so on); a woman strikes flax, a man threshes in the barn, a woman feeds two hogs, pigs run and root. From {1.5} three pigeons, one of them white, come down to the straw beside the man in blue and pick. He strikes hard right beside them ({3.75}), and they go up past his face ({3.9}). Then the whole flock rises ({4.25-5}). The men stop: blue looks up with his mouth open and a hand on his hat, red points with his whole arm (to {5.75}). They work on while the flock lands. The white pigeon comes back alone to the same place in the straw ({7}); blue has his rake in the air, strikes ({7.75}), and it only hops and stays.
+**What happens.** The November page: a farmyard with a dovecote and a bare tree. Two men beat straw in turn (blue at {0.75}, red at {1.5} and so on); a woman strikes flax, a man threshes in the barn, a woman feeds two hogs, pigs run and root. From {1.5} three pigeons, one of them white, come down to the straw beside the man in blue and pick. He strikes hard right beside them ({3.75}), and they go up past his face ({3.9}). Then the whole flock rises ({4.25-5}) and flies round the yard. Nobody looks up: the men strike on in the same turn ({4.5}, {5.25}, {6}). The pigeons land on the roofs ({6.25-6.9}), and the white one comes back alone to the same place in the straw ({7}). Cut into the work.
 
-**Solomon.** Second critique: "the people sort of barely move or just stand there." "But, I love the birds." Nothing about this version yet.
+**Solomon.** Second critique: "the people sort of barely move or just stand there." "But, I love the birds." Third critique: "I don't like the scenes here where the bird lands on the boat and they laugh, and where they point and look at the birds during the farming. I do like the man drinking water, and the birds flying around in the farm scene, just not the reaction."
 
-**Done about it.** In version 3 everybody in the yard works, the pigeons get a cause that is seen, and the work goes on after them.
+**Done about it.** Since version 3 everybody in the yard works, and the pigeons get a cause that is seen. In version 4 the men no longer stop, look up and point; they work on from the first to the last picture. The birds are as they were. The scene is 1.25 seconds shorter.
 
 **Weak points we know of**
 - The two tools look like a spade and a rake; the man in red lifts his only to the knee.
 - {5-6.4}: in front of the roofs the flock is a cloud, not single birds.
-- {7-8.5}: nobody's face reacts to the white pigeon; the joke rests on the raised rake.
-- One front leg of the pig in front is much darker than the pig and looks loose (seen again in s28).
-- {8.5}: s24 begins with a man in red and a man in blue at nearly the same places; for a moment they look like the same two people.
+- {7-7.25}: the white pigeon stands for only a quarter of a second before the cut.
+- One front leg of the pig in front is much darker than the pig and looks loose.
+- {7.25}: s24 begins with a man in red and a man in blue at nearly the same places; for a moment they look like the same two people.
 
 @@ s24 | Winter, first snow | wonder; then being safe
 **Why it is there.** The last quiet picture before the story: a man has time for a snowflake, and there is a lit window to go home to.
 
-**What happens.** A winter wood by daylight. The older man chops twice at a pole ({0.6}, {1.25}), the younger one ties a bundle; the camera leans in on the older one. At {1.5} the first snowflake comes down; he lets go of his hook and holds out his open hand. From {2.25} the flake lies in his palm, large in the picture, and he looks at it until it melts ({3.5}). Cut ({3.6}): the whole wood, evening begins. He goes to his friend, lifts the bundle and lays it on his back ({5.1}). They go home behind the oak, the younger first. A lamp grows in the window ({6.25}), the door opens ({7.25}) and shuts behind them ({8.7}); three far lights answer. Nine geese cross the rose sky (clearest {4.4-6}). A crow comes in, lands on the bare tree and a clump of snow falls ({9.75}). Then only snow, smoke and lit windows until the hard cut into spring.
+**What happens.** A winter wood by daylight. The older man chops twice at a pole ({0.6}, {1.25}), the younger one ties a bundle; the camera leans in on the older one. At {1.5} the first snowflake comes down; he lets go of his hook and holds out his open hand. From {2.25} the flake lies in his palm, large in the picture, and he looks at it until it melts ({3.5}). Cut ({3.6}): the whole wood, evening begins. He goes to his friend, lifts the bundle and lays it on his back ({5.1}). They go home behind the oak, the younger first. A lamp grows in the window ({6.25}), the door opens ({7.25}) and shuts behind them ({8.7}); far lights answer ({8.6}, {8.9}). Nine geese cross the rose sky (clearest {4.4-6}). Then only snow, smoke and lit windows for half a second, and the hard cut into spring.
 
 **The Compass or the hand.** The older man's open hand with the flake is the first open hand of the film that is held for its own sake. No document says that it is meant as part of the open-hand motif.
 
-**Solomon.** Second critique: "I like the Winter scene. It's very pretty. You could have some birds flying or something else interesting there, but keep it mostly quiet like it is." Nothing about this version yet.
+**Solomon.** Second critique: "I like the Winter scene. It's very pretty. You could have some birds flying or something else interesting there, but keep it mostly quiet like it is." Third critique, on the whole beginning: "The scenes could each be shortened slightly."
 
-**Done about it.** The geese and the crow are new. The flake is seen near now, and one man lays the load on the other's back.
+**Done about it.** Since version 3 geese cross the sky, the flake is seen near, and one man lays the load on the other's back. Version 4 is 1.6 seconds shorter, all of it at the end; the crow that landed there is out, because the cut came before it had settled. Snowflake and way home are untouched.
 
 **Weak points we know of**
 - {4.5-4.6}: his hand is just above the bundle, not yet on it.
 - {6-7.1}: first one man, then the other is hidden behind the oak.
 - His painted face cannot smile; the wonder comes only from head, hand and stillness.
 - {3.6-9.1}: white ground and night come within about five seconds.
-- {10-11}: one viewer found the last second of empty snow too long.
+- {8.6-8.9}: the door and two far windows come close together.
 
-@@ s02 | The good valley | delight, shock, happy (kind), delight (waiting to be seen), sad
-**Why it is there.** We come to love the crooked, busy valley, meet the Fool, and learn the one thing he wants: to be seen.
+@@ s02 | The good valley | sly and playful, delight, happy (waiting for a thank-you), sad, happy (to the snail), curious (me?)
+**Why it is there.** We come to love the crooked, busy valley, meet the Fool, clever, playful and kind, and learn the one thing he wants: to be seen. Nobody sees him but two eyes in the dark wood, and to them he goes.
 
-**What happens.** A wide spring valley; a red butterfly and a dog lead us to the right, past a boat with musicians and sheep, to a woman painter ({4}). The butterfly sits on the poet's loose page and the dog takes it ({6.5}); his hand stays empty ({7.5}). At the half-built house a thatcher hammers, a boy climbs with straw, a man in red digs. The dog runs under a lad with a plank ({8.75}); the plank knocks off the red man's cap ({9.5}) and it lands on a pig ({10.75}). The first thatch lies on the roof ({12.25}), and the sparrows fly up. The camera waits on an empty path, then the Fool skips in talking to the Marotte ({13.6}), falls over a snail ({17.1}), kneels and puts it back on its feet ({18.6}). He sees the people ({19.6}), leaps ({21.4}) and stands before them with arms wide ({22}). They go on working. The poet lifts his eyes and looks at him ({22.4}), then raises his red book before his face ({23-23.5}). We go close: the Fool's face falls ({24.5}), still until {26.4}, and he turns slowly to the sad Marotte. He turns his back ({28}), walks away bowed and goes behind the first tree of a dark wood ({30.4-31.2}).
+**What happens.** A wide spring valley; a red butterfly and a dog lead us to the right, past a boat with musicians and sheep, to a woman painter ({3.75}). The butterfly sits on the poet's loose page and the dog takes it ({5.9-6.4}); his hand stays empty ({6.9}). At the half-built house the dog runs across the feet of a lad with a plank ({8}); the plank knocks off the red man's cap ({8.75}) and it lands on a pig ({9.75}). The poet comes after, still looking for his page ({9.1}). Straw goes up to the roof and the sparrows fly up ({10.75}). The dog runs on with the page, and there the Fool kneels before it on the path, his open hand out ({11.1}). He plays that the Marotte is a stick: before its nose, up, down ({11.9-13.25}); he winds up and throws ({13.75}), but his hand is empty. The dog runs after nothing into the wood and drops the page ({14.1}); the Marotte comes out from behind his back, and the two laugh ({14.4}). With one leap he is at the house and lays the page into the poet's empty hand ({16}). The poet is glad, puts it into his little book ({17-17.25}) and looks at the Fool, who waits with his hand on his breast ({17.4}); then he raises his red book before his face ({18.25-18.6}). We go close: the Fool still smiles, then his face falls ({19.75}); one look to the sad Marotte ({20.9}). He turns, and the snail has come after him; he bows to it ({22.6}). In the dark beside the first trunk a pair of eyes opens and looks at him ({23.25}). He lays his hand on his breast: me? ({23.75}). He goes to them, head up, and is gone behind the tree ({25.9}).
 
-**The Compass or the hand.** No Compass yet. The Marotte is his only friend. He has his own eyes. The raised red book is the hurt the whole story grows from; the poet makes it good in s18 with a daisy.
+**The Compass or the hand.** No Compass yet. The Marotte is his only friend. He has his own eyes. His hands ask, trick, give and wait here. The raised red book is the hurt the whole story grows from; the poet makes it good in s18 with a daisy.
 
-**Solomon.** First critique: "The Fool's introduction is very fast and we don't get a sense of him." Second critique: "Same with the builders." (they become still) and "The expressions are actually readable". Nothing about this version yet.
+**Solomon.** First critique: "The Fool's introduction is very fast and we don't get a sense of him." Second critique: "Same with the builders." (they become still) and "The expressions are actually readable". Third critique: "The intro of the fool could be a bit faster. It also is a bad intro. He trips on a snail and then is sad when people don't look at him? Can we rewrite this a bit?"
 
-**Done about it.** Version 2 made his entrance slow. In version 3 the builders really build (roof, ladder, straw), sparrows fly, the poet is seen walking to the house, and he looks at the Fool before the book goes up. All three viewers named the book and the face as one of the best moments.
+**Done about it.** Version 4 has a new story for him, the page brought back: he does something kind and clever, and the hurt has a cause. The fall over the snail, his waving at people who do not look, and the long walk away are out. The scene is 5.4 seconds shorter. The eyes were added after a new viewer did not understand why he goes into the wood.
 
 **Weak points we know of**
-- {22-23.9}: one straight arm with a closed fist can mean "look there"; the pose is quite still for almost two seconds.
-- {17.4}: lying flat, his shoes rest on the upturned snail.
-- {23}: the poet's small reading book becomes the large red one in one pose.
-- {13.6-14.5}: at his entrance the post of the house stands behind him; {26.7} and {28}: the turning poses are narrow.
-- {12.65-13.2}: the camera hurries from the roof to the path.
-- {20.5-23.9}: the end of the lad's plank stays at the left edge, the lad is out of the picture.
+- Nobody new has seen the last version with the eyes, the new throw and the page going into the book.
+- {11.9-13.75}: the dog cannot turn its head; that it takes the Marotte for a stick is told only by nose, hop and crouch.
+- {17} and {18.25}: the poet turns round in one pose, and his small book becomes the large red one in one pose.
+- {11-19}: the Fool is small in the wide pictures; his face is large only from {19.25} to {21.75}.
+- {24.5-25.3}: he goes close behind the snail, and for a few poses his shoes stand right at its back.
+- {15.6-19.2}: the end of the lad's plank stays at the left edge, the lad is out of the picture.
 - The musicians in the boat and the woman painter move little.
 
 @@ s03 | The dark wood | worry, wonder, a kind smile (curious), wonder
 **Why it is there.** From the friendly day into the dark: the light calls him for the first time, and his only friend says no.
 
-**What happens.** Dark trunks slide apart and at {1} the Fool comes out behind one, careful, step by step. One pair of yellow eyes after another opens around him ({1.25-3.1}). He lifts his head and all of them shut at once ({4.6}); for a second nothing moves. Then a gold light begins between the trees and only grows ({5.6}); his face opens in wonder ({6.4}), and even the cock's head on his cap turns to look. The Marotte turns to him and shakes her head: no ({8.25-9.9}); he looks down at her, smiles, and looks at the light again ({11}). He holds out his hand and goes up the hill ({11.75}), stands black against the light ({13.25}), and we fly past him until one gold spark is left on black ({14.1}).
+**What happens.** Dark trunks slide apart and at {1} the Fool comes out behind one, careful, step by step. One pair of yellow eyes after another opens around him ({1.25-3.1}); a pair like these has called him in at the end of s02. He lifts his head and all of them shut at once ({4.6}); for a second nothing moves. Then a gold light begins between the trees and only grows ({5.6}); his face opens in wonder ({6.4}), and even the cock's head on his cap turns to look. The Marotte turns to him and shakes her head: no ({8.25-9.9}); he looks down at her, smiles, and looks at the light again ({11}). He holds out his hand and goes up the hill ({11.75}), stands black against the light ({13.25}), and we fly past him until one gold spark is left on black ({14.1}).
 
 **The Compass or the hand.** The light is the Compass, seen from far away; nobody can know that yet. His open hand goes out to it for the first time. The Marotte warns him with a clear no, so what he does in s04 is his own choice. He has his own eyes, no crown.
 
@@ -242,7 +246,7 @@
 
 **The Compass or the hand.** The Compass is thrown up after him and he catches it; he lets it go to hold his head. His raised palm is the sign for "stop" in all the chaos scenes. He has his own eyes, but still the crown and the red robe.
 
-**Solomon.** On the idea: "Great". Second critique: "I mean he just opened up a dimensional void, and still it's very slow and calm and readable." "The chaos should start the moment the portal opens and everything comes out." Nothing about the picture yet.
+**Solomon.** On the idea: "Great". Second critique: "I mean he just opened up a dimensional void, and still it's very slow and calm and readable." "The chaos should start the moment the portal opens and everything comes out." Not named in the third critique.
 
 **Done about it.** New in version 3, in the place of The flood (s10). The viewers do not call the chaos calm any more. After the fourth rough cut one figure that could be misread and the many-headed one were taken out, and Reader, angel and eye got more time.
 
@@ -259,7 +263,7 @@
 
 **The Compass or the hand.** The Compass sticks useless beside his foot. He uses his hands.
 
-**Solomon.** On the idea: "Love it. Paper tearing, burning chaos, so fun." Second critique: "I want to feel the impact of other realms crashing unavoidably and painfully into Earth." Nothing about the picture yet.
+**Solomon.** On the idea: "Love it. Paper tearing, burning chaos, so fun." Second critique: "I want to feel the impact of other realms crashing unavoidably and painfully into Earth." Not named in the third critique.
 
 **Done about it.** New in version 3, in the place of The demons' hour (s25). The devil that takes the ploughman hovers above him and touches only his coat; an earlier version could be misread. The strips of painting now end in the king's fists and do not cross his body.
 

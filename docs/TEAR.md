@@ -48,13 +48,13 @@ bulge(S, things, amount=.8, crack=.4)
 - Give it silhouettes with a strong outline: horns, spread fingers, claws, a wing. An arm must run out of the frame or end under something: a straight cut shows. `claw` of cloak_one, `worrier/head`, `oni/head_shock`, `simurgh/wingL` are good.
 
 ## small, crack
-- `small(S,x,y,r,t,...)`: the same tear far off in a sky (s25, s11 in the wide views, s12 to s14), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
+- `small(S,x,y,r,t,...)`: the same tear far off in a sky (in the film now only in s32, where it floats up and out over the top edge; since version 4 there is no hole in the heaven of s13), r 25 to 160. Fewer, larger tongues. Takes everything tear() takes.
 - `crack(S,points,t,open=1,run=1,width=26,...)`: the crack in the valley (s15). points = the way it runs; run 0..1 how far it has got; open 0..1 how wide; width = half its width, one number or one for each point (near wide, far thin).
 
 ## The page: scenes 9, 17, 18
 Units of `kit/page.py`: (0,0) = middle of the picture frame, frame 1920 x 1080, page 3300 x 2320, y down.
 - **The middle of the tear: `PAGE_XY` = (0, 80). Its radius: `PAGE_R` = 370.** The opening is then about 830 wide and 805 high: x -425 to 405, y -320 to 487 (raw skin and flaps reach about 60 further, the great flap 170). The great circle of s09 has the same middle, `CIRCLE_R` = 1000.
-- **The wide picture of the torn page is the same in s09 (26.1 to 26.8 s) and s17 (about 3.5 s): `S.camera(0,80,0,.4655)`.** In s09 it is `tear(S,0,80,370,t,reach=2.7,arc=1,open=...)` over the painted page. The two pictures must stay the same: this is how one knows the hole again.
+- **The wide picture of the torn page is the same in s26 (the page bursts, from 0.6 s) and s17 (2.25 to 2.5 s): `S.camera(0,80,0,.4655)`.** In s26 it is `tear(S,0,80,370,t,reach=2.7,arc=1,open=...)` over the painted page. The two pictures must stay the same: this is how one knows the hole again.
 - **He sits** left of it on the ruled line `SEAT_Y` = 372, his middle at x = -640, 450 units high. The tear is 1.8 times as high as he is. Free floor for others: x 480 to 930 on the right, -930 to -860 at the far left, and the margins.
 - Close: `S.camera(-190,70,0,1.12)` shows him and the whole tear. Zoom up to about 2 stays crisp.
 

@@ -41,7 +41,7 @@ A hand comes in from the RIGHT, palm up, and waits: at least 1.5 s of stillness,
 - s13, the little angel: he almost does. The Compass slips; he snatches it back and hugs it with both arms. Her hand stays open and empty, then closes.
 - s14, the giant: the tower breaks under him while the palm waits. He looks at the palm, he looks at the Compass, he presses the Compass to his breast. The hand closes and goes. He stretches his own hand after it, too late.
 - s16, the Geometer: he lays the Compass into the hand, and his own hand is open and empty.
-- s18: the little angel holds out her hand once more and now he takes it (8:15). After that his own open hand stays out for the small strangers and the painted child of s04.
+- s18: the little angel holds out her hand once more and now he takes it. After that his own open hand stays out for the small strangers and the painted child of s04.
 
 ## The tear
-One tear in the whole film, `kit/tear.py`, docs/TEAR.md: same outline, same thick torn vellum edge, same engraved purple and blue flames, the broken gold circle round it. Big in s09, s10, s12, s17, s18; small in the sky of s25, s11 (large in its near shot, 5:09.5 to 5:17.8), s13, s14; in the ground of the valley in s15. New creatures come out of IT.
+One tear in the whole film, `kit/tear.py`, docs/TEAR.md: same outline, same thick torn vellum edge, same engraved purple and blue flames, the broken gold circle round it. Big in s26, s27, s29 to s31, s17 and s18; in s32 it gets small, floats up and leaves the picture over the top edge; not in the heaven of s13 (Solomon: "Bring the portal out of view during the angel sequence."); in the ground of the valley in s15. (s10, s11, s12, s14 and s25 left the film with version 3.) New creatures come out of IT.

@@ -7,11 +7,11 @@ from kit.motion import clamp
 from kit.page import _ribbons,_P,resample,A as PA
 import layout as LY
 V1=SW=None
-NONE=-1e6; SPOT=(-436.,1012.); DOWNB=-1.; UPB=.125          # nothing has grown yet; where his brush touches the thread; when; when he lifts it
-X0,X1=-452.,462.; END_=338.          # the stretch; where the branch stops, close before the last hole
+NONE=-1e6; SPOT=(-436.,1012.); DOWNB=1.75; UPB=2.875          # nothing has grown yet; where his brush touches the thread; when; when he lifts it
+X0,X1=-452.,462.; END_=418.          # the stretch; where the branch stops: before the head of the snail, where the thread of the seam goes over into the vine
 def tip(m):
     """how far the new branch has come"""
-    return keys(step(m+1e-4),[(DOWNB,X0),(DOWNB+.125,X0+26.),(1.25,END_,lambda u:u*u*(3-2*u)*.55+u*.45)]) if m<1.25 else END_
+    return keys(step(m+1e-4),[(DOWNB,X0),(DOWNB+.125,X0+26.),(3.625,END_,lambda u:u*u*(3-2*u)*.55+u*.45)]) if m<3.625 else END_
 def vines(S,V,k,x=None):
     K_=V1.PC_pagekit(S); old=K_['atlas']; K_['atlas']=S.tex('assets/cut/s18/atlas18.png'); g=k*V.G; rib,ig=V.rib,V.ig; near=lambda q:(q[:,0]>X0)&(q[:,0]<X1)&(q[:,1]>990)&(q[:,1]<1080)
     if x is not None:

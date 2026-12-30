@@ -1,9 +1,13 @@
 import json,sys; sys.path[:0]=['scenes/s40']; import loop
-old=json.load(open('scenes/s40/cues_v3.json',encoding='utf-8')); T1=loop.T1; D=T1-8.0; at=lambda z:next(t/1000 for t in range(8300,20000) if loop.Z(t/1000)>=z); L=2.343; TG,E=loop.TG,loop.T1+.3
+old=json.load(open('scenes/s40/cues_v3.json',encoding='utf-8')); T1=loop.T1; D=T1-8.0; at=lambda z:next(t/1000 for t in range(8300,20000) if loop.Z(t/1000)>=z); L=2.343; TG,E=loop.TG,18.75   # E: the dark has closed round the gold (18.5 to 18.95)
 o=[]
 for c in old:
     if c['t']<4.5 and c['s'] not in('amb_wind_slow_howl','syn:flat','syn:swell'): o.append(c)
-    if c['t']>=8.0: c=dict(c); c['t']=round(c['t']+D,3); o.append(c)
+    if c['t']>=8.0:
+        c=dict(c); t=c['t']+D
+        if c['s'] in('mute','hold'): continue                    # version 3 cut to black here; now the dark closes slowly
+        if t<18.8: t=18.72+(t-18.525)*.75                         # the first rings are seen from 18.72 on
+        c['t']=round(t,3); o.append(c)
 G=lambda t,rate,g,key,pan=0,l=2.0: {"t":round(t,2),"s":"bell_glass","g":g,"hit":.163,"in":.13,"len":l,"rate":rate,"r":.6,"pan":pan,"rev":.2,"key":key,"note":"large glass bell"}
 o+= [{"t":-.1,"s":"amb_wind_slow_howl","g":-20,"in":20.23,"len":round(E+.1,2),"a":.7,"r":.3,"rate":.7,"lp":1400,"bus":"amb","env":[[0,-3],[2.9,-2],[4.1,2],[4.4,-6],[7.6,-4],[8.4,-8],[11,-3],[TG,-2],[E,-24]],"note":"ONE PLACE: the night air of s39 blows on, the same recording from the same second. Softer inside the red room, nearly still while the window hangs"},
  {"t":-.4,"s":"syn:flat","g":-21,"k":{"d":round(E+.4,2),"f":98.,"g":[1,.5,.45]},"len":round(E+.4,2),"a":.8,"r":.3,"bus":"music","env":[[0,0],[1.5,1],[3.2,2],[4.4,-1],[9,0],[TG,0],[E,-24]],"note":"the window hums: low G with its octave and D"},

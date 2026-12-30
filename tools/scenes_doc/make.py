@@ -25,11 +25,15 @@ assert set(S)==set(ST),set(S)^set(ST)
 end=t; tail=round(C['tail']*24)
 o=f"""# The film, scene by scene
 
-Version 3, 29 December 2026: {len(O)} scenes, {head(end)} and two seconds of black, {head(end+tail)} in all. Written from the scene notes and, where they were unclear, from the finished pictures. All times are film times unless "in the scene" is said. This is the page to use when Solomon names a time or a moment.
+Version 4, 29 December 2026: {len(O)} scenes, {head(end)} and two seconds of black, {head(end+tail)} in all. Written from the scene notes and, where they were unclear, from the finished pictures. All times are film times unless "in the scene" is said. This is the page to use when Solomon names a time or a moment.
 
 **Scene numbers are not the order of the film.** To get the second inside a scene, take away the start of the scene. Starts and lengths come from `edit/film.json` (`.venv/Scripts/python.exe edit/film.py times`); in the text times are rounded to a tenth of a second. If a length changes, every later time on this page is wrong.
 
-**Solomon has not seen version 3 yet.** What stands under "Solomon." was said about version 1 (first critique), about version 2 (second critique) or about the ideas for version 3 (third pass). "The viewers" are three AI viewers (a stranger, an editor, an auditor) of the fourth rough cut of 29 December, before the last repairs; the times in their reports (`research/pass3/viewers_rough4.txt`) belong to that cut, not to this page.
+**Solomon has seen version 3 and answered it; version 4 they have not seen yet.** What stands under "Solomon." was said about version 1 (first critique), about version 2 (second critique), about the ideas for version 3 (third pass) or about the finished version 3 (third critique). Times inside their words are times of the version they saw. "Not named in the third critique" means that they have seen the scene in version 3 and said nothing about it.
+
+**What is new in version 4:** s01, s21 to s24 and s02 (shorter, no goose, nobody points, a new story for the Fool), s28 (no sow at the end), s32 and s13 (no hole in the angel scene), s40 (a slow endless window), s16 (longer mathematics), s17 to s19 (a shorter end). All other scenes are those of version 3.
+
+"The viewers" are three AI viewers (a stranger, an editor, an auditor) of a rough cut of version 3, the fourth one, of 29 December, before its last repairs; the times in their reports (`research/pass3/viewers_rough4.txt`) belong to that cut, not to this page. What they said about scenes that are new in version 4 is left out where it is no longer true.
 
 | Film time | Scene | Name | Seconds | What he feels |
 |---|---|---|---|---|
@@ -50,10 +54,10 @@ These five were in version 2. Their folders stay, because other scenes load file
 
 ## Weak in the whole film
 
-- s34 to s40 are visions in a row. Two of the three viewers named this stretch as the one that tires, because the Fool is often absent or wants nothing in it. Solomon asked for such scenes ("Just cool things that happen"). The scenes were shortened, and the last repairs were not seen by viewers.
+- s34 to s40 are visions in a row. Two of the three viewers of version 3 named this stretch as the one that tires, because the Fool is often absent or wants nothing in it. Solomon asked for such scenes ("Just cool things that happen") and did not name it as a fault in the third critique. In version 4 it is longer, because the rose window is.
 - The new 3D scenes are made at low settings and are a little soft. This stays so until Solomon gives the go ahead.
-- All sound is temporary. Nobody has listened to it; it was only measured.
-- Flashing light (`tools/flash.py`): s01, s27, s28, s29, s30, s32 and s35 are slightly over the limit. Before a public showing the film needs a proper test for photosensitive viewers.
+- All sound is temporary. Solomon has said nothing about the sound of version 3; the sound of version 4 has been heard by nobody and was only measured.
+- Flashing light (`tools/flash.py`, limit 3 a second): s01, s27, s29, s30 and s35 reach 3.5 to 4 in light; in red light s28 has 4, s29 5, s30 5.5 and s27 6.5, clearly over the limit. Before a public showing the film needs a proper test for photosensitive viewers.
 """
 open('docs/SCENES.md','w',encoding='utf-8',newline='\n').write(o)
 # ---- checks on the written file

@@ -44,7 +44,7 @@ _J=json.load(open('assets/cut/s08/bk/bk_poet.json')); STEM=dict(hear=(8,133),lif
 def holdout(S,x,y,H,n):
     """the poet of scene 8 in his own later drawings (scenes/s08/bake_folk.py): he looks up; he holds the daisy out to the right"""
     from PIL import Image
-    q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; hx,hy=q['p']['hand']; sz=lambda m:S.tex(f'assets/cut/s08/bk/poet_{m}.png').size; w,h=sz(n); S.sprite(f'assets/cut/s08/bk/poet_{n}.png',x,y,scale=k,anchor=(f[0]/w,f[1]/h),shadow=.42,shadow_blur=10,shadow_off=(5,8))
+    f_=f'assets/cut/s18/poet/{n}.png'; w,h=S.tex(f_).size; n=n.split('_')[0]; q=_J['poet_'+n]; k=H/q['h']; f=q['p']['foot']; S.sprite(f_,x,y,scale=k,anchor=((f[0]+150)/w,f[1]/h),shadow=.42,shadow_blur=10,shadow_off=(5,8))          # bake_smile.py: the red book shut in his other hand; _b as he was, _s he smiles, _t with his head bent to the Fool, _n he nods
     if n!='hold' and not getattr(S,'given',False): bloom(S,x,y,H,n)
 def bloom(S,x,y,H,n):
     """the daisy in his hand, and his fingers over the stem. Held out, it is drawn after the Fool (scene.py): his nose is behind it"""

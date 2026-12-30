@@ -1,4 +1,4 @@
-"""s17 THE BLANK PAGE, version 5 (after the third critique: 23 s instead of 33.25; overlaps and fewer beats, the same gestures). Out of the hole; the page is empty; he is alone; the bell. See NOTES.md
+"""s17 THE BLANK PAGE, version 6 (after the third critique: 21.625 s instead of 33.25; overlaps and fewer beats, the same gestures). Out of the hole; the page is empty; he is alone; the bell. See NOTES.md
  Inside this file everything counts in the old s17 units (the Fool sits at x=-470 on the line y=212). page units (kit/page.py, docs/TEAR.md) = these + (-170,+160).
  Beyond the end draw(S,t) goes on holding the last picture: s18 may start from it."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -7,13 +7,13 @@ from fig17 import A,K,KM,FX,GY
 from kit.motion import clamp,smooth,smoother
 from kit import tear as TR
 import kit.puppet as _kp, kit.engine as _ke
-DUR=23.0; OX,OY=170.,-160.          # page (0,0) in s17 units
+DUR=21.625; OX,OY=170.,-160.          # page (0,0) in s17 units
 TX,TY,RT=OX+0.,OY+80.,370.           # the tear
 # ================================================================ timing
 WIDE=2.25; STAY=2.5; ARR=3.75; HEADT=4.125; SEE=4.5; PUSH=4.625; CR=5.125; ONIT=5.375; LIFT=5.625; OUT=6.75; LET=7.5; BACKHAND=8.375; SIGH=8.625; STILL=9.375          # his hand goes up to the crown while the camera still comes; the camera goes back during the sigh
-BELL1=10.375; HEAR=10.875; BELL2=11.125; ROUND=11.5; HOP1=11.875; FALL=12.75; FLAT=13.125; REACH=13.375; RISE=13.75; HAPPY=14.25; LEAP=14.875; MEET=15.125; CATCH=15.5; PULL=15.875; TOUCH=16.125; CRY=16.625          # STILL to BELL1: one second of nothing. She hops once
-BACKC=19.125; PAWS=19.5; HEADS=19.75; GIFT=20.25; REST=20.875; LOOK=21.0; SMILE=21.5; ALL=22.125          # the camera goes back and the hare comes during the last squeeze; the others come up, he turns and sees them, smiles; nobody ducks
-CAMIN=BACKC+.875; CAMOUT=21.5; CAMEND=22.375          # it has arrived at the picture with the whole tear; it goes back to the last picture
+BELL1=10.375; HEAR=10.75; BELL2=11.; ROUND=11.375; HOP1=12.125; HOP2=12.625; HAPPY=12.625; LEAP=13.5; MEET=13.75; CATCH=14.125; PULL=14.5; TOUCH=14.75; CRY=15.25          # STILL to BELL1: one second of nothing. She hops in and stands there; he sees her; two hops, and the leap into his hand
+BACKC=17.75; PAWS=18.125; HEADS=18.375; GIFT=18.875; REST=19.5; LOOK=19.625; SMILE=20.125; ALL=20.75          # the camera goes back and the hare comes during the last squeeze; the others come up, he turns and sees them, smiles; nobody ducks
+CAMIN=BACKC+.875; CAMOUT=20.125; CAMEND=21.          # it has arrived at the picture with the whole tear; it goes back to the last picture
 TEARS=TOUCH+1.75          # one tear runs, for 2.1 s; he is quite in colour by then
 D_=TOUCH-23.875          # the hug keeps its poses of version 2: time there + D_
 def P_(x,y,z): return (x+OX,y+OY,math.log(z))
@@ -25,10 +25,10 @@ def camera(t):
 def near(t): return smooth((camera(t)[2]-1.02)/.62)
 def ember(t): return keys(t,[(0,.25),(1.1,.17),(WIDE,.10),(LET+.5,.085),(STILL,.03),(HOP1,.03),(TOUCH+1.5,.12),(PAWS-.5,.15),(HEADS+1.,.25),(90,.25)])          # the tear burns low; nearly out when the crown is gone; it lights up the small ones from below. Never above .25 (s18 sums it up)
 def heat(t): return keys(t,[(0,0.),(.3,0.),(.75,.80),(1.05,.80),(1.55,0.),(90,0.)])          # the white heart that everybody knows from scenes 9 and 10 still burns when we come out through the hole, and then it goes out before our eyes: it has burnt out
-def gloom(t): return ramp(t,LET+.75,STILL)-ramp(t,HOP1-.25,HAPPY)          # the light that goes when the crown is gone and comes with the Marotte
+def gloom(t): return ramp(t,LET+.75,STILL)-ramp(t,HOP1-.5,LEAP)          # the light that goes when the crown is gone and comes with the Marotte
 def mood(t):
     """evening light. It gets darker for the white flower and much darker when the crown is gone; the warmth comes back with the Marotte"""
-    w=ramp(t,HOP1,TOUCH+.4); g=ramp(t,TOUCH-.25,TOUCH+2.2); d=.25*(ramp(t,STAY,ARR)-ramp(t,HOP1-.25,HAPPY))+1.05*gloom(t); far=1-ramp(t,STAY,ARR)
+    w=ramp(t,HOP1,TOUCH+.4); g=ramp(t,TOUCH-.25,TOUCH+2.2); d=.25*(ramp(t,STAY,ARR)-ramp(t,HOP1-.5,LEAP))+1.05*gloom(t); far=1-ramp(t,STAY,ARR)
     return dict(dark=(.46-.13*d+.03*w+.10*far,.340-.097*d+.02*w+.12*far,.215-.055*d+.13*far),warm=(1.21-.33*d+.05*w,1.03-.285*d,.86-.28*d),pool=(-360+30*d-20*w+420*far,-60-30*far,930-130*d+60*w+700*far,600-80*d+20*w+420*far),glow=(-480,20,430,.55*g*(1-.62*near(t))))
 def wind(t): return .6*math.sin(t*1.25)+.4*noise1(t*1.9,4)
 # ================================================================ poses: move, arrive, hold
@@ -85,9 +85,9 @@ def fool(p,t):
         return o
     q=dict({k:v for k,v in SIT0.items() if k[:3] not in('arm','for')}); hug=p>=TOUCH; got=CATCH<=p<TOUCH; done=p>=LOOK; swap=SHOCK if p<HAPPY else JOY if p<CRY else CRYS if p<LOOK else CALM1 if p<ALL else CALM
     o=dict(view='emb',head='front',c=1.,lag=0.,cflip=False,crown=False,worn=False,held=False,zo={},up=False,flip=False,swap=dict(swap),pose=q)
-    q['torso']=pick(p,[(0,7),(ROUND+.25,3),(ROUND+.375,-3)]) if p<HOP1 else go(p,[(0,-3.),(REACH,-9.,3),(HAPPY,4.,3),(CATCH,-5.,1),(CATCH+.125,-3.,2),(PULL,3.,2),(TOUCH,8.,1),(TOUCH+.125,12.,1),(TOUCH+.25,-7.,1),(TOUCH+.375,-5.,1),(LOOK,-1.,3)]); q['torso']+=.5*br
+    q['torso']=pick(p,[(0,7),(ROUND+.25,3),(ROUND+.375,-3)]) if p<HOP1 else go(p,[(0,-3.),(HAPPY,4.,3),(CATCH,-5.,1),(CATCH+.125,-3.,2),(PULL,3.,2),(TOUCH,8.,1),(TOUCH+.125,12.,1),(TOUCH+.25,-7.,1),(TOUCH+.375,-5.,1),(LOOK,-1.,3)]); q['torso']+=.5*br
     if p<ROUND+.5: q['seat']=pick(p,[(0,(0,0,-7,.72,1.02)),(ROUND+.25,(0,0,-2,.86,1.)),(ROUND+.375,(0,0,2,1.02,.985))])          # he comes round: narrow first, then broad
-    q['neck']=pick(p,[(0,(4,3,6)),(ROUND+.25,(0,0,5)),(ROUND+.375,(-6,-5,5))]) if p<HOP1 else go(p,[(0,(-6.,-5.,5.)),(REACH,(-16.,-16.,14.),3),(HAPPY,(1.,0.,-1.),3),(LEAP+.125,(-7.,-6.,1.),2),(CATCH,(-3.,-4.,3.),2),(TOUCH,(7.,6.,-4.),1),(TOUCH+.125,(4.,2.,2.),1),(TOUCH+.25,(-14.,-28.,28.),2),(TOUCH+1.375,(-17.,-37.,35.),4),(TOUCH+2.125,(-13.,-30.,30.),4),(TOUCH+2.75,(-17.,-36.,34.),5),(TOUCH+3.75,(-13.,-30.,29.),5),(LOOK-.375,(-4.,-8.,12.),3)])
+    q['neck']=pick(p,[(0,(4,3,6)),(ROUND+.25,(0,0,5)),(ROUND+.375,(-6,-5,5))]) if p<HOP1 else go(p,[(0,(-6.,-5.,5.)),(HAPPY,(1.,0.,-1.),3),(LEAP+.125,(-7.,-6.,1.),2),(CATCH,(-3.,-4.,3.),2),(TOUCH,(7.,6.,-4.),1),(TOUCH+.125,(4.,2.,2.),1),(TOUCH+.25,(-14.,-28.,28.),2),(TOUCH+1.375,(-17.,-37.,35.),4),(TOUCH+2.125,(-13.,-30.,30.),4),(TOUCH+2.75,(-17.,-36.,34.),5),(TOUCH+3.75,(-13.,-30.,29.),5),(LOOK-.375,(-4.,-8.,12.),3)])
     if done: q['neck']=pick(p,[(0,(0,6,9,-.72,1)),(LOOK+.125,(9,14,6,-1,1)),(LOOK+.25,(13,15,8,-1,1)),(ALL,(8,14,5,-1,1)),(ALL+.125,(3,14,2,-1,1))]); o['cflip']=True          # he turns his head to the tear
     b=ROUND+.125; o['c'],o['lag']=pick(p,[(0,(.72,.4)),(b,(1.2,-.25)),(b+.125,(1.1,.1)),(b+.25,(1.,0)),(HAPPY+.125,(1.12,-.1)),(HAPPY+.375,(1.,0)),(CATCH,(1.15,.2)),(CATCH+.125,(1.,0)),(TOUCH,(1.25,.3)),(TOUCH+.125,(.8,-.3)),(TOUCH+.375,(.95,0)),(LOOK,(.8,.2)),(LOOK+.125,(1.15,-.2)),(LOOK+.25,(1.,0))])
     # the arms last, when chest and seat are known
@@ -98,8 +98,7 @@ def fool(p,t):
         o['arms']=('armL','foreLo','armR','foreRo','flank')
         if p<HAPPY:
             _F.reach(q,p,'foreRo',at(q,p,'seat',(1676,1838)))
-            if p<REACH: _F.reach(q,p,'foreLo',at(q,p,'seat',(612,1846)))
-            else: _F.reach(q,p,'foreLo',at(q,p,'torso',go(p,[(0,(520,1640)),(REACH,(300,1500),2)])))          # she lies there: he leans over and puts out his hand to her
+            _F.reach(q,p,'foreLo',at(q,p,'seat',(612,1846)))
         else:
             L=[(236,1300),(262,1010),(256,850)] if p<MEET else [(236,1000),(CAT[0]-GRIP*.1045,CAT[1]-GRIP*.9945)]; Rr=[(2030,1290),(2016,1010),(2010,850)] if p<MEET else [WIDE_R]; i=round((p-(HAPPY if p<MEET else MEET))*8)          # he sits with open arms; the hand comes down to meet her
             _F.reach(q,p,'foreLo',at(q,p,'torso',L[min(i,len(L)-1)])); _F.reach(q,p,'foreRo',at(q,p,'torso',Rr[min(i,len(Rr)-1)]))
@@ -113,50 +112,22 @@ CALM0=dict(eyes='dl',brows='up',mouth='flat'); CALM1=dict(eyes='dl',brows='up',m
 def marotte(p):
     """x,y,rot,squash,pose,face,where. One feeling: she has come for him"""
     if p<BELL1: return None
-    x=y=r=0.; sq=1.; q={}; f='worry'; wh='ground'; X0,X1,X2,XF,XS=-1250.,-1115.,-965.,-862.,-1010.          # where the foot of her stick is: in the door, where the jump lands, where she slips to, where she stands again
+    x=y=r=0.; sq=1.; q={}; f='worry'; wh='ground'; X0,X1,XS=-1240.,-1120.,-1005.          # where the foot of her stick is: where she stands at first, after the first hop, before him
     def hop(t0,x0,x1,h,r0=-9,n=4,ra=-7):
         i=round((p-t0)*8)
         if i<=0: return x0,0,r0,.86
-        if i<=n: v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(ra,9,v),1.07
+        if i<=n: v=(i-.35)/n; return lerp(x0,x1,v),-h*hopy(v),lerp(ra,9,v),1.05
         return x1,0,(6 if i==n+1 else 2),(.84 if i==n+1 else 1.)
     if p<BELL2: return None                                # the first bell is only heard: the cock on his cap lifts its head
-    if p<HOP1:                                             # her head comes in at the edge of the picture; she rings
-        i=round((p-BELL2)*8); x=X0-[30][i] if i<1 else X0; r=27.; r+=ring(p,(-7,7,-6,4,-2)); q=dict(head=ring(p,(20,-20,16,-12,4)),earL=ring(p,(-26,26,-20,14,-6)),earR=ring(p,(26,-26,20,-14,6)))
-    elif p<FALL: x,y,r,sq=hop(HOP1,X0,X2,118,18,n=5,ra=20)          # one jump, right over the gold bar
-    elif p<HAPPY:                                          # her foot slips away under her: she goes over backwards, lies on her back, scrambles up
-        i=round((p-FALL)*8); j=round((p-RISE)*8); r=[-16,-42,-72,-94,-84,-90][min(i,5)]; x=[-930,-895,-870,XF,XF,XF][min(i,5)]; y=[0,-6,-8,0,-14,0][min(i,5)]; q=dict(head=[14,20,14,-10,10,0][min(i,5)],earL=[20,30,30,-20,10,0][min(i,5)],earR=[20,30,30,-20,10,0][min(i,5)]); f='shock'
-        if j>=0: r=[-74,-46,-18,9][min(j,3)]; x=[-890,-935,-985,XS][min(j,3)]; y=[-6,-14,-10,0][min(j,3)]; q=dict(head=[-12,-14,-8,6][min(j,3)])
+    if p<HOP1:                                             # she hops in at the edge of the picture and stands there, her head a little to one side: is it you?
+        x,y,r,sq=hop(BELL2,-1490.,X0,70,n=3); q=dict(head=pick(p,[(0,0),(BELL2+.5,6),(BELL2+.625,2),(BELL2+.875,-7),(BELL2+1.,-10)]),earL=pick(p,[(0,0),(BELL2+.5,-16),(BELL2+.625,8),(BELL2+.75,0)]),earR=pick(p,[(0,0),(BELL2+.5,16),(BELL2+.625,-8),(BELL2+.75,0)]))
+    elif p<HOP2: x,y,r,sq=hop(HOP1,X0,X1,62,n=3)
+    elif p<HAPPY+.625: x,y,r,sq=hop(HOP2,X1,XS,62,n=3); f='delight' if p>=HOP2+.375 else 'worry'
     elif p<LEAP: x=XS; f='delight'; c_=p>=LEAP-.25; r=-12 if c_ else 0; sq=.80 if c_ else 1.; q=dict(head=-8)
     elif p<CATCH: i=min(4,round((p-LEAP)*8)); u=[.14,.35,.56,.76,.92][i]; X,Y,_=hold(CATCH); x=lerp(XS,X,u); y=lerp(0,Y-GY,u)-120*hopy(u); r=[20,16,8,0,-5][i]; sq=[1.12,1.06,1.,1.,1.02][i]; q=dict(head=[-12,-10,-2,6,12][i]); f='delight'
     else:
         wh='lap'; x,Y,r=hold(p); y=Y-GY; f=('delight' if p<TOUCH else 'happy') if p<LOOK else 'calm'; q=dict(head=pick(p,[(0,14),(CATCH+.125,2),(TOUCH,-14),(TOUCH+.125,10),(TOUCH+.25,4),(LOOK,8)]))
     return x,y+GY,r,sq,q,f,wh
-RINGS=(BELL2,)
-def ring(p,a):
-    """she shakes her bells: five poses"""
-    for t0 in RINGS:
-        j=round((p-t0)*8)
-        if 0<=j<5: return a[j]
-    return 0.
-def bellmarks(S,p,m):
-    """the ring of the bells, drawn as a scribe would: a few pen strokes round her head, on the first three poses of each shake"""
-    for t0 in RINGS:
-        j=round((p-t0)*8)
-        if 0<=j<5:
-            x,y,r,*_=m; a=math.radians(r); hx,hy=x+math.sin(a)*292,y-math.cos(a)*292; k=[1.,1.18,1.36,1.50,1.60][j]; w=[10.,9.,8.,6.5,4.5][j]
-            def fn(c):
-                import skia
-                pa=skia.Paint(AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,Color=skia.Color(66,22,12,int(255*[1,1,1,.9,.7][j])))
-                for n,g in enumerate((-64,-38,-12,14,40,66)):
-                    g_=math.radians(g+rnds(-3,3,n,p,'bell')); d0=84*k; d1=d0+(46 if n%2 else 32); u=(math.cos(g_),math.sin(g_)); c.drawLine(u[0]*d0,u[1]*d0,u[0]*d1,u[1]*d1,pa)
-            S.draw2d(fn,w=480,h=480,x=hx,y=hy)
-XF_=-862.
-def crumbs(S,p):
-    """where she falls a few crumbs of old paint jump up"""
-    j=round((p-FLAT)*8)
-    if not 0<=j<6: return
-    g=np.random.default_rng(171).random((26,5)); u=(j+.7)/8; x=XF_-340+320*g[:,0]+(g[:,1]-.5)*240*u; y=GY-6-(150+230*g[:,2])*u+620*u*u*(.6+.5*g[:,2]); y=np.minimum(y,GY+10*g[:,3]); C=np.array([(.52,.20,.12),(.18,.20,.34),(.55,.36,.12),(.30,.17,.10)])[(g[:,4]*4).astype(int)]
-    S.points(np.stack([x,y],1),5+8*g[:,3],np.concatenate([C,np.full((26,1),.95)],1))
 # ================================================================ the crown falls; the daisy
 def crownfall(p):
     """dx,dy,turn,size,shade from where his hand let it go: it drops away under the open hand, tips over the torn edge and gets small, slowly, in the middle of the dark"""
@@ -274,8 +245,6 @@ def draw(S,t):
     T=skin(S,t,U); daisy(S,p) if not GIFT<p<GIFT+.875 else None
     if U is not None:
         mt=ramp(t,TOUCH,TOUCH+2.9); tint=tuple(lerp(a,b,mt)*(1-.10*gloom(t)) for a,b in zip((1.05,.945,.895),(1.04,.985,.945))); S.layer(U,tint=tint)
-    if t>=BELL2:
-        m=marotte(p); bellmarks(S,p,m) if p<HOP1 else None; crumbs(S,p)
     falling(S,p)
     if p>=PAWS: pagecam(S,t); edge_folk(S,p,T,True); owncam(S,t)
     if GIFT<p<GIFT+.875: daisy(S,p)          # while his paw lays it down the flower is on top

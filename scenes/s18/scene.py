@@ -1,4 +1,4 @@
-"""s18 THE MENDING, version 4 (after the third critique). See NOTES.md
+"""s18 THE MENDING, version 4, second round (after the third critique). See NOTES.md
  The small ones are taken in, the great ones go home, the hole is sewn up, the land gets well, everybody finds a seat.
  Everything counts in PAGE units (kit/page.py): the middle of the picture frame = 0,0; the tear = (0,80), radius 370. scene_v1.py is the first version: the vine, the cast in the margin and the last seconds are still its work."""
 import sys,os,math,importlib.util
@@ -37,38 +37,39 @@ _fool0=S17.fool; _mar0=S17.marotte; T0=S17.DUR
 CALM=dict(S17.CALM); WORRY=dict(eyes='left',brows='worry',mouth='worry'); HAPPY=dict(eyes='left',brows='delight',mouth='delight'); HAPPYF=dict(eyes='down',brows='delight',mouth='delight')
 FACES=[(0,CALM),(.25,HAPPYF),(BOW1+.25,CALM),(TAKE+.125,HAPPY),(CHILD+.25,HAPPYF),(NEARV,dict(eyes='down',brows='up',mouth='o')),(KNOWS,HAPPYF)]
 #      time, how the head is turned (degrees, dx, dy); -1 = to the right
-HEADS=[(0,(3,14,2)),(HAND+.25,(8,14,6)),(BOW1+.25,(3,14,2)),(TIP-.25,(7,14,6)),(LEAF+.375,(-3,13,0)),(LEAF+.375+HOLDL,(13,15,14)),(LEAF+1.25,(4,14,2)),(ANGEL+.25,(-4,14,0)),(CHILD+.375,(8,14,6)),(NEARV,(26,12,18)),(DRAW+.25,(13,13,9))]          # with one nod he answers the leaf and the eye; he looks down at his own breast; then along the thread
-WAVE_=[(WORR+.875,CLOSE1)]          # his open hand goes up: farewell. The second he touches, before the third he bows
+HEADS=[(0,(3,14,2)),(HAND+.25,(8,14,6)),(BOW1+.25,(3,14,2)),(TIP-.25,(7,14,6)),(LIFTP+.125,(13,15,14)),(ANGEL+.25,(-4,14,0)),(CHILD+.375,(8,14,6)),(NEARV,(26,12,18)),(DRAW+.25,(13,13,9)),(TIE-.25,(2,12,8))]          # he nods to the hand when it goes; he looks down at his own breast; then along the thread
+WAVE_=[(BOW1+.25,CLOSE1)]          # his open hand goes up: farewell. The second he touches, before the third he bows
 def freehand(p):
     """where the open hand lies (page units), None = on his knee"""
     for a,b in WAVE_:
         if a<=p<b+.25: k=round((p-a)*8); return S17.go(p,[(0,(-520.,300.)),(a,(-470.,64.),3),(b,(-520.,300.),3)]) if k<3 or p>=b else (-470.+[0,18,18,0,-14,-14,0,0,0,0][k-3 if k-3<9 else 9],64.)
-    if p<WORR+.875: h=S17.go(p,[(0,(-505.,285.)),(HAND+.125,SW.PALM,3)]); return (h[0],h[1]+SW.palmdip(p))          # the small ones climb out over it
-    if p<GEOG: return S17.go(p,[(0,(-520.,300.)),(CLOSE1+.25,(-452.,130.),2),(TIP-.125,(GR.TOUCH[0]-4,GR.TOUCH[1]-6),2),(LIFTP,(-478.,60.),2),(LEAF+1.25,(-520.,300.),3)])          # the learned hand: this time he lays his palm on it
+    if p<PALMS: h=S17.go(p,[(0,(-505.,285.)),(HAND+.125,SW.PALM,3)]); return (h[0],h[1]+SW.palmdip(p))          # the small ones climb out over it
+    if p<GEOG: return S17.go(p,[(0,(-520.,300.)),(CLOSE1+.25,(-452.,130.),2),(TIP-.125,(GR.TOUCH[0]-4,GR.TOUCH[1]-6),2),(LIFTP,(-478.,60.),2),(ANGEL,(-520.,300.),3)])          # the learned hand: this time he lays his palm on it; when it goes he shows it his own
     if p<ANGEL+.625: return None
     if p<PASS+.125: return S17.go(p,[(0,(-520.,300.)),(ANGEL+.625,(-508.,196.),2),(TAKE-.25,GR.PALM,3)])          # half way he waits; then their hands meet
     if p<SEES: return S17.go(p,[(0,(-484.,176.)),(PASS+.125,SW.CPALM,3),(GRIP,(-402.,206.),1),(THREAD+.25,(-436.,338.),2)]) if p<THREAD+.25 else None          # his open hand goes straight on to the child; and back on his knee: nothing lies before the seam
     if p<SEW: return SW.DRAWP(p) if p>=PLUCK-.25 else None
     return None
-def fist(p): return GRIP+.125<=p<THREAD or PLUCK<=p<SEW          # his hand is closed: round the hand of the child; round the thread
+def fist(p): return PLUCK<=p<SEW          # his hand is closed round the thread
 def gripfist(S):
-    """his closed hand once more, over what it holds"""
+    """over what he holds: his closed hand once more; his thumb, when the hand of the child lies in his open one"""
     p=step(S.now)
+    if GRIP<=p<THREAD: c=S.cc; S.camera(c[0]+O17[0],c[1]+O17[1],0,c[2]); S.sprite_m('assets/cut/s18/grip_thumb.png',S.F.M['foreRo'],edge=0,shadow=.35,shadow_off=(2,4),shadow_blur=4,tint=(1.04,.985,.945)); pagecam(S); return
     if not fist(p): return
-    P=S.F.p['emb','col']; c=S.cc; S.camera(c[0]+O17[0],c[1]+O17[1],0,c[2]); S.sprite_m(os.path.join(P.dir,P.parts['handR']['img']),S.F.M['handR'],edge=.62,shadow=.35,shadow_off=(3,5),shadow_blur=5,tint=(1.04,.985,.945)); pagecam(S)
+    P=S.F.p['emb','col']; c=S.cc; S.camera(c[0]+O17[0],c[1]+O17[1],0,c[2]); S.sprite_m(os.path.join(P.dir,P.parts['handRh']['img']),S.F.M['handRh'],edge=.62,shadow=.35,shadow_off=(3,5),shadow_blur=5,tint=(1.04,.985,.945)); pagecam(S)
 def sitfool(P,_t=None):
     p=P-T0; o=_fool0(max(P,T0),max(P,T0)); q=o['pose']; a,dx,dy=S17.go(p,HEADS); q['neck']=(a+.7*math.sin(p*1.5),dx,dy,-1,1); o['swap']=dict(pick(p,FACES)); w=windk(p)
     if w: q['earL']=q.get('earL',0)-16*w+6*w*math.sin(p*9); q['earR']=q.get('earR',0)-16*w+6*w*math.sin(p*9+1); o['lag']=.35*w
     h=freehand(p)
-    if h is not None and fist(p): o['arms']=tuple(a for a in o['arms'] if a!='foreRo')+('foreR','handR'); S17._F.reach(q,P,'foreR',(h[0]+O17[0],h[1]+O17[1]))
+    if h is not None and fist(p): o['arms']=tuple(a for a in o['arms'] if a!='foreRo')+('foreRh','handRh'); S17._F.reach(q,P,'foreRh',(h[0]+O17[0],h[1]+O17[1]))
     elif h is not None: S17._F.reach(q,P,'foreRo',(h[0]+O17[0],h[1]+O17[1]),**(dict(side=1) if SEES<=p<SEW else {}))
     return o
 def sitmar(P):
     m=_mar0(max(P,T0)); x,y,r,sq,q,f,wh=m; p=P-T0; q=dict(q)
-    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(HELL+.25,-6.),(BOW1+.5,0.),(GEO+.625,8.),(SHUTEYE,-4.),(ANGEL+.25,0.),(SEES,9.),(KNOWS+.25,2.)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(TAKE+.25,'happy')]),wh
+    q['head']=q.get('head',0)+S17.go(p,[(0,0.),(HELL+.375,-6.),(CLOSE1,0.),(LIFTP+.125,-4.),(ANGEL+.25,0.),(SEES,9.),(KNOWS+.25,2.)]); return x,y,r,sq,q,pick(p,[(0,'calm'),(TAKE+.25,'happy')]),wh
 def seated(S,t):
     c=S.cc; S17.camera=lambda _t:(c[0]+O17[0],c[1]+O17[1],c[2]); S17.fool=sitfool; S17.marotte=sitmar; S17.tau=lambda _t:2.; S17.curl=lambda _p:0.
-    p=step(t); P=S.F.p['emb','col'].parts['foreRo']; P.setdefault('img0',P['img']); P['img']='../../s18/fore5_lie.png' if CLOSE1+.375<=p<LIFTP else '../../s18/fore5_wave.png' if WAVE_[0][0]<=p<WAVE_[0][1]+.125 or LIFTP<=p<HANDG-.125 else P['img0']          # a hand of five fingers when he waves, lies on the palm of the Reader, and shows beside the leaf
+    p=step(t); P=S.F.p['emb','col'].parts['foreRo']; P.setdefault('img0',P['img']); P['img']='../../s18/fore5_grip.png' if TAKE<=p<THREAD+.25 else '../../s18/fore5_lie.png' if CLOSE1+.375<=p<LIFTP else '../../s18/fore5_wave.png' if WAVE_[0][0]<=p<WAVE_[0][1]+.125 or LIFTP<=p<HANDG-.125 else P['img0']          # a hand of five fingers when he waves, lies on the palm of the Reader, and shows beside the leaf
     S.camera(c[0]+O17[0],c[1]+O17[1],0,c[2]); U=S17.people(S,T0+t,step(T0+t)); pagecam(S); return U
 def pagecam(S): c=S.cc; S.camera(c[0],c[1],0,c[2])
 # ================================================================ the page with the tear in it
@@ -139,7 +140,7 @@ def vineclock(t):
     """how far the vine has come (0..1). It grows with the hares; behind the back of the camera it runs round the page, and its other end comes in from the right just when the new branch arrives at the last hole"""
     a=V1.grow(V1.warp(18.49),True); m=margin_(t)
     if t<CUT0: return V1.grow(V1.warp(step(oldtime(t))),True)
-    return keys(step(m+1e-4),[(-1.,a),(-.25,.935),(1.,1.,lambda u:u*(2-u)*.6+u*.4)])
+    return keys(step(m+1e-4),[(1.75,a),(2.5,.935),(3.5,1.,lambda u:u*(2-u)*.6+u*.4)])
 def reached(S,k):
     """has the vine come to the place of this one?"""
     if k in('rabbitA','rabbitB'): return True          # they are at their cards from the cut on
@@ -164,11 +165,11 @@ def later(S,t,man=True):
         HE.initial(S,t)
         S.an.draw(470.,786.+2*math.sin(step(t)*1.6),330.,0,look=0,hl=(474,900),hr=(494,896),head=-6,wing=2*math.sin(step(t)*2),shadow=.3)          # the little angel is with them
         ST.kid(S,step(t))
-        if OFFER+.5<=step(t)<SMELL+.25: VA.bloom(S,VA.FX,VA.FY,VA.FH,'hold')          # the flower the poet holds out
+        if OFFER+.5<=step(t)<SMELL: VA.bloom(S,VA.FX,VA.FY,VA.FH,'hold')          # the flower the poet holds out
         if man: (HE if step(t)<GO else ST).fool(S,t)
         ST.kidhand(S,step(t))
     else:
-        S.mg.fool=Strokes(S.mgfool,m_); S.mg.mar=S.mgmar; S.mg.tip=S.tip; S.mg.draw(m_,veil=0.,light=smooth(prog(m_,-.5,.25))); S.mg.tip=None; S.mg.glow(m_); CH.home(S,t-DUR)
+        S.mg.fool=Strokes(S.mgfool,m_); S.mg.mar=S.mgmar; S.mg.tip=S.tip; S.mg.draw(m_,veil=0.); S.mg.tip=None; S.mg.glow(m_); CH.home(S,t-DUR)
     if not seatd: m=V1.marotte(S,S.tv,step(S.tv),1.); m=m and (m[0],m[1],m[2]+10,1.,'delight') if r<V1.LEAP else m; V1.drawmar(S,S.tv,step(S.tv),m) if m else None
     pagecam(S); d=smoother(prog(t,HEAL+.1,HEAL+2.2))
     if d<1: S.shader(DAY,dict(d=float(d)),blend='mul')
@@ -177,7 +178,7 @@ def scar(S,T,prick=True):
     SW.stitched(S,T,prick); q=T.pt(0.,1.06); SW.small(S,[(q[0]+2,q[1]-4),(112,526),(232,590),(300,700),(334,840),(385,979)]); V=S.V; KP.thread(S,[(385,979),(392,1006),(424,1020),(452,1008)]+[tuple(v) for v in V.stem[3:10]],width=9.5,shadow=.42,fray=False)
 # ================================================================
 def setup(S):
-    S17.setup(S); N=S.N=V1.NS(S); N.M=Puppet(S,S17.A+'marotte'); S.C=Still(); CH.setup(S); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.mgfool.parts['torso']['img']='../../s18/torso_seam.png'; S.V.S=S; S.V.P=V1.PC_pagekit(S); S.cast=PC.Cast(S); V1.timing(S); S.v2=VA.setup(S)
+    S17.setup(S); N=S.N=V1.NS(S); N.M=Puppet(S,S17.A+'marotte'); S.C=Still(); CH.setup(S); S.V=LY.border(S); S.mg=MG.Margin(S); S.mgmar=S.mg.mar; S.mgfool=S.mg.fool; S.mgfool.parts['torso']['img']='../../s18/torso_seam.png'; [S.mgfool.parts['fore'+a+'o'].update(img=f'../../s18/open5_{a}.png') for a in 'LR']; S.V.S=S; S.V.P=V1.PC_pagekit(S); S.cast=PC.Cast(S); V1.timing(S); S.v2=VA.setup(S)
     S.vel=S.tex(KP.A+'vellum.png'); S.wood=S.tex('assets/plates/s18/wood.jpg'); GR.setup(S); JK.setup(S); SW.setup(S); HE.setup(S)
 def cleanpool(S):
     """kit/tear.py builds mipmaps in the shared layers of the stage; a layer that is used again keeps the old ones and shows them when it is drawn smaller (a violet veil over the land, only in some frames). So: plain filtering again at the start of every frame"""

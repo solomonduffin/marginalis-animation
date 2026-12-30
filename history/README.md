@@ -3649,3 +3649,7 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **19:14  s19.** Version 4, first round. The end, shorter: his brush leads to the snail, 13 s
 
 [watch the clip](s19/1914_s19.mp4)
+
+**19:29  s17.** s17: final version 23
+
+[watch the clip](s17/1929_final.mp4)

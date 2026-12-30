@@ -45,8 +45,7 @@ def line(S,p,q,h=0.):
     put(S,x,y,bo,hd,**k)
 def home(S,t):
     p=step(t+1e-4); y=float(LY.by(XH))+5; bo='reach'; hf=0; ti=2*math.sin(p*1.6); ln=1+.8*math.sin(p*1.3+.6)
-    hd=pick(p,[(-99,'smile'),(-6,'smile'),(-2.25,'up'),(-1.25,'wink'),(-1.125,'up'),(-.375,'smile'),(1.5,'wink'),(1.625,'smile'),(2.5,'o'),(2.875,'smile'),(3.5,'see'),(4.125,'front'),(4.375,'smile'),(5.0,'front'),(5.75,'wink'),(5.875,'front'),(7.,'smile')])
-    if 4.375<=p<5.: hf=1          # it, too, sees the hare
+    hd=pick(p,[(-99,'smile'),(-1.75,'up'),(-1.,'smile'),(.375,'o'),(.75,'smile'),(1.375,'see'),(2.,'front'),(2.25,'smile'),(2.875,'front'),(3.625,'wink'),(3.75,'front'),(4.875,'smile')])
+    if 2.25<=p<2.875: hf=1          # it, too, sees the hare
     import jokes18 as JK; JK.front(S,t)
-    n=955*H/1000.; a=math.radians(ln); hx,hy=XH+math.sin(a)*n,y-math.cos(a)*n; S.sprite('assets/cut/s08/flower.png',hx+16,hy-38,h=112.,anchor=(372/560,640/960),rot=ln*.5+ti+16,shadow=.35,shadow_off=(4,6),shadow_blur=6,rim=.25)          # the poet's daisy: he has given it to the child, it wears it in its cap
     put(S,XH,y,bo,hd,ln,ti,0,hf)

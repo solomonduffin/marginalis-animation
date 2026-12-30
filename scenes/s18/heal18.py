@@ -74,7 +74,7 @@ def eyes(S,p):
 # ================================================================ 6 the golden poet
 def poet(p):
     """k: 0 gold .. 1 flesh; u: how far he bends to his daisy; the spots of blue, picture units; o: how far he has turned to the Fool and holds the daisy out to him"""
-    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<POET+.75 else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear'),(OFFER+.375,'lift2'),(OFFER+.5,'hold'),(SMELL+.625,'lift2'),(SMELL+.75,'hear')]); S_.v2.given=p>=SMELL+.25;          # he hears that somebody is there and looks up from his flower; then he holds it out to him
+    R=ok(p,POET,[0,26,64,118,186,262,350,470]); k=0. if p<OFFER else 1.; u=0.; o=pick(p,[(0,None),(OFFER,'hear_b'),(OFFER+.375,'lift2_b'),(OFFER+.5,'hold_b'),(BOTH+.125,'hold_s'),(BOTH+.375,'hold_t'),(SMELL+.25,'lift2_t'),(SMELL+.375,'hear_t'),(SMELL+1.125,'hear_n'),(SMELL+1.375,'hear_t')]); S_.v2.given=p>=SMELL;          # he hears that somebody is there and looks up from his flower; then he holds it out to him
     return k,u,[(-118.,52.,float(R))] if R else [],o
 # ================================================================ the picture
 S_=None
@@ -117,8 +117,9 @@ UPY=536.          # where he stands: in the grass, just inside the frame
 B=[dict(t=HEAL,pose=dict(P0,torso=-3,head=-4,armL=-4,foreLo=6,armR=-16,foreRo=-12),face='wonder',swap=dict(eyes='left')),
  dict(t=WET+.625,pose=dict(P0,torso=-7,head=-13,armL=62,foreLo=112,armR=-34,foreRo=-40),face='wonder',swap=dict(eyes='left',brows='up',mouth='smile')),          # it is colour, it does not hurt: he smiles
  dict(t=POET+.125,pose=dict(P0,torso=-2,head=2,armL=-4,foreLo=6,armR=-22,foreRo=-16),face='wonder',swap=dict(eyes='left')),
- dict(t=SMELL-.125,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=12,legR=-13),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
- dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=12,legR=-13),face='happy',swap=dict(eyes='left'),mv=2)]          # and smells it
+ dict(t=HANDC,pose=dict(P0,torso=-9,head=-6,armL=40,foreL=40,armR=-24,foreRo=-20,legL=12,legR=-13),face='wonder',swap=dict(eyes='left'),mv=2),          # somebody looks at him and gives him something: he takes the flower
+ dict(t=SMELL+.375,pose=dict(P0,torso=-5,head=-12,armL=40,foreL=70,armR=-24,foreRo=-20,legL=12,legR=-13),face='happy',swap=dict(eyes='left'),mv=2),          # and smells it
+ dict(t=SMELL+1.,pose=dict(P0,torso=-7,head=4,armL=40,foreL=70,armR=-24,foreRo=-20,legL=12,legR=-13),face='happy',swap=dict(eyes='left',brows='up',mouth='smile'),mv=2)]          # and looks up at the one who gave it
 def fool(S,t):
     p=step(t); from pagecast import dm
     a=beats(t,B,seed=11); x,y,h,r,sq=XF,UPY,520.,0,1.; q,f,sw=a['pose'],a['face'],a['swap']
@@ -127,7 +128,7 @@ def fool(S,t):
     if w<7.5:          # from where he stood and pulled, past the seam, to the other side of it; one step a pose
         i=int(round(w)); u=(i+1)/8.; x=[-500,-415,-325,-235,-145,-55,35,100][i]; h=lerp(640.,520.,u); y=lerp(502.,UPY,u); y+=(0,-16)[i%2]; e=(1,-1)[i%2]; fl=i<7; q=dict(P0,torso=6,head=2,legL=30*e,legR=-30*e,shinL=-26*(e<0),shinR=-26*(e>0),armL=10-34*e,armR=-10-34*e)          # long steps, one a pose, his legs in full view
     VA.zonec.ground(S,x-4,y-1,150,11,.42)
-    if p>=SMELL-.125: ST.takes(S,t,p,x,y,h,q,f,sw)
+    if p>=HANDC: ST.takes(S,t,p,x,y,h,q,f,sw)
     else: S.mgfool.draw(x,y,h,t=t,pose=q,face=f,swap=sw,flip=fl,show=('openL','openR'),seed=11,rot=r,squash=sq,shadow=.42,shadow_off=(5,8),shadow_blur=10,rim=.35)
     if WET+.375<=p<GO:          # he stands IN the grass: blades before his shoes
         for i,(dx,k) in enumerate(((-44,.40),(-8,.46),(34,.40),(66,.34))): S.sprite(f'assets/plates/s02/tuft{i%3}.png',x+dx,y+9,scale=k,anchor=(.5,.86),flip=bool(i%2),tint=(1.06,1.02,.88))

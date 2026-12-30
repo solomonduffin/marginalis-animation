@@ -10,7 +10,7 @@ A vision, no Fool. The exact 120-cell (120 rooms, 720 panes, 1200 beams), built 
 - **6.0 to 6.8** the window stands free in the door, rim and all, blue night round it. **6.8 to 7.7 THE IMPOSSIBLE MOMENT, slowed:** the walls of the room we are in draw together BEHIND the window. **7.7 to 8.3** it hangs still in front of the ruby glass.
 - **8.3 to 10.65** the middle pane of the window opens like a door: behind it is the red room. It grows, and the panes round it make way. In its far door is the window. **11.6** its gold front leaves the picture: we are in it, for the second time.
 - **To 16.6 THE ENDLESS LOOP** (`loop.py`): window, room, window, one level in a little over three seconds, always sharp. **From 12.9** a second middle comes in from above, rim and room open and flow into the window that holds them; **from about 14** one spiral, which slowly comes to rest from 17.
-- **16.6 to 17.9** the panes go out one after the other, the outer ones first. What stays is the gold: beams, leads, beaded rim, one spiral. **17.8 to 19.1** it draws back into the middle.
+- **16.6 to 17.9** the panes go out one after the other, the outer ones first. What stays is the gold: beams, leads, beaded rim, one spiral. **18.5 to 18.95** the dark closes round it from the edges; the first rings are seen from 18.72 on, coming out of its middle.
 - **18.5 to 19.7** out of it forty gold rings grow, one after another, each out of its own beam in .38 s, five round ones in the middle first, always once round like a clock hand.
 - **19.3 to 20** they take the colours of the glass. **19.8 to 20.8** the petals fill with rings, all turns white. **From 20.8** the white weave alone. The lens rises.
 
