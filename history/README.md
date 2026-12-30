@@ -3502,6 +3502,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s24/1756_s24.mp4)
 
+**17:56  s17.** Version 4, first round. The end, shorter: 23 s
+
+[watch the clip](s17/1756_s17.mp4)
+
 **17:58  s02.** s02: final version 24
 
 [watch the clip](s02/1758_final.mp4)
@@ -3622,6 +3626,10 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s18/1901_final.mp4)
 
+**19:01  s18.** Version 4, first round. The end, shorter: the small ones climb out first, 36 s
+
+[watch the clip](s18/1901_s18.mp4)
+
 **19:06  s19.** s19: final version 29
 
 [watch the clip](s19/1906_final.mp4)
@@ -3630,6 +3638,14 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 
 [watch the clip](s16/1912_final.mp4)
 
+**19:12  s16.** Version 4, first round. The mathematics: fifteen seconds of void from rings through waves, relief, saddle, spiral and linked rings to the eye
+
+[watch the clip](s16/1912_s16.mp4)
+
 **19:14  s19.** s19: final version 30
 
 [watch the clip](s19/1914_final.mp4)
+
+**19:14  s19.** Version 4, first round. The end, shorter: his brush leads to the snail, 13 s
+
+[watch the clip](s19/1914_s19.mp4)

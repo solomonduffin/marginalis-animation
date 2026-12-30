@@ -8,19 +8,25 @@ The idea: **the same 246 threads run through everything.** Rings, then the circl
 - **1.3 to 3.45 the hole** (`V.dive`): the lens sinks into the hole of the ring torus. Each ring turns flat round the axis and becomes a crest of the first wave, the innermost first, while the outer threads still rush past.
 - **3.3 to 5.5 the waves of version 1** (`waves`, shader): one source, two, three; the crossings are a field of dots.
 - **5.05 to 5.95 the relief** rises in place, full frame, out of the dots: plaster is wherever the wave is higher than `V.thr`, first the summits. 6.0 to 6.6 the plane tips away, we see that it is a disc, its rim draws in.
-- **6.7 to 7.25 saddle, 7.4 to 8.45 it opens and bends into the spiral** without stretching. **8.7 to 9.2 Enneper**, held, turning, to 10.0.
-- **10.0 to 10.6 Enneper becomes the knot, ring for ring**, while we are already so near that it is a landscape of lines; the plaster runs out from between the lines. **10.6 to 11.25 black and white lines over the whole frame.**
-- **11.25 to 12.8** the dark skin goes, the lines of the far side shine through, the net opens like a cloth and gathers into the linked rings, exactly on `v5` at its inner second 1.80, at its speed (1.45).
+- **6.7 to 7.25 saddle, 7.4 to 8.45 it opens and bends into the spiral** without stretching. **8.7 to 9.2 Enneper**, held, turning, to 9.9.
+- **9.9 to 11.2 Enneper becomes the knot, ring for ring** (even speed, `even`: the skin passes through itself 10.5 to 10.9), while we are already so near that it is a landscape of lines; the plaster runs out from between the lines. **10.85 to 11.35 black and white lines over the whole frame, the lens goes on in.**
+- **11.1 to 11.75** the dark skin turns to glass (`V.see`), the lines of the far side shine through, one layer after the other; **11.5 to 12.8** the net opens like a cloth and gathers into the linked rings, exactly on `v5` at its inner second 1.80, at its speed (1.45).
 
 ### How the void is built
 - `void.py`: all numbers, pure numpy, in scene seconds. `POSE` tilt, turn, size, place; `FULL` and `CUT3` how much plaster lies between the lines (all of them / every third gap: the engraver's grooves). `render_void.py` (Blender): `at 9.6,10.1` stills into `v6at/`, `run a b` into `v6/` (number = scene second x 24). 3 to 6 s a picture. `void_sketch.py scan`: quick look at the forms from many sides on the processor.
-- `v6/` skips pictures that exist: move old ones away before you render changed numbers.
+- `v6/` skips pictures that exist: move old ones away before you render changed numbers (`v6_old1/`, `v6_old2/`: earlier tries, not used). `run a b` does not make b. scene.py needs 32 to 86 and 122 to 307.
 ### Learned
 - **The knot (Boy's surface) seen whole, or two of its lobes with the cleft between, looks like a body; so do Kuen from behind and an Enneper arch that stands upright.** Only one lobe may fill the frame; `POSE` keeps it there.
 - The disc has less damping than in version 1, so that the relief is as strong at the edge of the frame as in the middle.
 - In `dive` the depth must stay true (`soft`): squashed depth looks right to the lens but puts everything in its own shadow.
+- The dark skin may not go line by line (over in two pictures: a flash), nor with an edge that moves over the frame (a wipe, and the loosening lines sink into it). It must become transparent everywhere, and stand a little behind the lines.
+- Turning a form round its own axis moves its lines along themselves: on the landscape that is standing still. Only the lens moves it.
 - Neighbouring threads must begin at neighbouring points (`al`), else the opening net is a tangle.
 - The sketches and the first code: `out/versions/s16_v4_before/`.
+
+### Measured (the final of 29 December, evening)
+- `tools/flash.py`: worst 2.5 a second at 11.6 s, 2.0 at 1.9 s (limit 3). From 13.4 s on every picture is the old one of 11.5 s earlier (difference is grain only).
+- Weak: about 10.2 to 10.5 is the greyest and slowest place; 8.8 to 9.1, spiral to Enneper, the skin cuts through itself for some pictures; 12.8 to 13.4 plays `v5` at 1.45 times its speed, so one or two pictures at a time (as in version 3).
 
 ## Clocks of version 3
 **Clocks.** `early(t)` in scene.py turns the scene second into the inner clock of `first` and `second` (0 to 15): until 3.25 it runs up to 1.45 times as fast (`RUN`, `SOON`), from there on it is 1.25 s ahead; the waiting eye still passes twice as fast (5.0 to 5.5 s) and the shadow alone still stands (11.375 to 11.875). All constants of the first half in scene.py (CUT, HIT, D0, PALE ...) and in rings.py are in that inner clock. From 13.75 on the scene is version 2 on its own clock o: `old(t)` gives o, `new(o)` the way back. The close view of his face (17.75 to 20.25) has its own list of poses in scene seconds: `act.NB`.
