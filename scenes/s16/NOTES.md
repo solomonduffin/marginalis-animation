@@ -4,13 +4,13 @@
 
 ## The void (scene seconds of today; no Fool)
 The idea: **the same 246 threads run through everything.** Rings, then the circles of the first wave, then the engraved lines of every form, then rings again, then wings.
-- **0 to 1.1** the 1200 rings of light of s40 set into plaster (`first`, `v3r`), but the plaster rings under them are new: the ring torus is already open (`OP0`) and turns.
-- **1.1 to 1.95 it opens wide round its axis** (`hopf_open`, `OA`, `OS`: every shell is wide, one round the other). From 0.8 the hole is large, at 1.95 it is 44 % of the picture height, seen exactly on its axis. **No small dark hole with threads running into it at any moment: it was read as an anus** (`TURN` keeps away from the other axis of the torus, where the hole is small).
+- **0 to 1.1** the 1200 rings of light of s40 set into plaster (`first`, `v3r`), but the plaster rings under them are new: the ring torus stands wide open from the first picture (`OP0`), seen nearly along its axis (`TURN`, `_open`).
+- **1.1 to 1.95 we come right onto the axis** (`hopf_open`, `OA`, `OS`: every shell is wide, one round the other). The hole is about 28 % of the picture height at the beginning and 44 % at 1.95. **No small dark hole with threads running into it at any moment: it was read as an anus.** The other axis of the torus, where the hole is small, is never shown. A thread is at most 1.75 units thick on the screen, however near it is.
 - **2.0 to 3.3 the threads lie down one by one** as flat circles, the innermost first, and the circles close the empty middle: the first wave.
 - **3.3 to 5.5 the waves of version 1** (`waves`, shader): one source, two, three; the crossings are a field of dots.
 - **5.05 to 5.95 the relief** rises in place, full frame, out of the dots. 5.8 to 6.4 the plane tips away and is a disc; **6.4 to 7.3 the middle opens: disc, hole, funnel, saddle.**
 - **7.4 to 8.45 the saddle opens into the spiral**, which climbs and turns evenly (about 180 degrees a second) all the time.
-- **8.45 to 9.5 the plaster draws back into the threads** (`glass`), every fourth stays; as threads the spiral swings over into Enneper (a skin would cut through itself), and the plaster runs in again. Enneper is held, turning, to 9.9.
+- **8.45 to 9.5 the plaster draws back into the threads** (`glass`), every fourth stays; as threads the spiral swings over into Enneper (a skin would cut through itself); the inner two thirds of them are away from 8.97 to 9.1, so that no small hole closes there; and the plaster runs in again. Enneper is held, turning, to 9.9.
 - **9.9 to 11.2 Enneper becomes the knot, ring for ring**, so near that it is a landscape of lines. 10.85 to 11.35 black and white lines, the lens goes on in.
 - **11.1 to 11.75** the dark skin turns to glass (`see`), the far lines shine through. **11.4 to 13.1 THE CLIMAX: the net opens slowly over the whole frame** (`SLOW`, `GROW`).
 - **12.5 to 13.88 every thread flies to its place in the being** (`lines`, `folded`), eye first, all wings together; the lens draws back only while they land. There is no ring torus and no being with few wings any more: the wings have their own clock (`WK`, `wings`). **13.97 to 15.1** plaster runs in (`R.FILL`). 15.4: over to `v5`.
@@ -29,7 +29,15 @@ The idea: **the same 246 threads run through everything.** Rings, then the circl
 - The sketches and the first code: `out/versions/s16_v4_before/`.
 
 ### Measured
-MEASURED_HERE
+The final of 29 December, 20:38 (draft settings).
+- flash.py: 2.5 flashes a second at worst, at 7.8 s (the saddle turning), red 1.0; under the limit of 3. The slow climax alone: 1.5.
+- chaos.py 0 to 15.5: half of the poses change more than 54 % of the picture. LOOK: no rest in 15.5 s (on purpose), 4 light-dark changes at 2.8 s (the circles lying down).
+- Mean light: 1.9 to 3.4 s at most 83, climax 11.3 to 13.2 at most 115; the pale disc at 6.4 is 137, the brightest picture of the void.
+- acting.py says FAIL as in version 3 (two short shadow faces, on purpose).
+- From 15.5 on equal to the first round (difference at most 0.41, grain). Cut from s40: difference 7.3, its own last steps are 7.2 to 7.4.
+- The cues were only checked by adding up their loudness (steady rise from 2.5 s, loudest at 12.5 to 13.0); nobody has listened to them.
+- Weak: the spiral swings into Enneper in about 0.3 s (8.85 to 9.15), at 8.92 it is small and thin; 13.1 to 13.35 is a ball of threads for a quarter of a second; from 13.6 to 14.8 the being is nearly still while the plaster runs in.
+- The state of the first round: `out/versions/s16_v4_first/`.
 
 ## Clocks of version 3
 **Clocks.** `early(t)` in scene.py turns the scene second into the inner clock of `first` and `second` (0 to 15): until 3.25 it runs up to 1.45 times as fast (`RUN`, `SOON`), from there on it is 1.25 s ahead; the waiting eye still passes twice as fast (5.0 to 5.5 s) and the shadow alone still stands (11.375 to 11.875). All constants of the first half in scene.py (CUT, HIT, D0, PALE ...) and in rings.py are in that inner clock. From 13.75 on the scene is version 2 on its own clock o: `old(t)` gives o, `new(o)` the way back. The close view of his face (17.75 to 20.25) has its own list of poses in scene seconds: `act.NB`.

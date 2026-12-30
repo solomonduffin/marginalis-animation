@@ -4,19 +4,19 @@
 
 **Nobody has heard the sound of version 4.** No agent can hear. Solomon has seen version 3 and said nothing about its sound. It was made from the times of the finished pictures and checked by measurement. That shows when a sound comes and how loud it is. It does not show that it is the right sound, or that it is beautiful.
 
-This page describes version 4: 34 scenes, 9:50.6 with two seconds of black at the end. Its numbers come from the first full mix of version 4, 29 December 2026, 19:17. Every scene has sound. After that mix the tables of s40, s17, s18 and s19 were changed (a shorter end), so the levels given here for these four are old. **s16 is still being repaired:** its row says TEXT FOLLOWS, and its times are provisional; if its length changes, so does every film time after 8:42.5.
+This page describes version 4: 34 scenes, 9:50.6 with two seconds of black at the end. Its numbers come from the full mix of the finished pictures of version 4, 29 December 2026, 20:41. Every scene has sound.
 
 There is one table of sounds per scene, `audio/cues/sNN.json` (**the tables are the truth**, not this page). They use 55 recordings from `audio/raw/` (only on the laptop) and recipes in `audio/synth.py`. `audio/mix.py` mixes them to `out/audio/mix.wav`; `edit/film.py build` puts that under the picture.
 
 ## 1. For Solomon: ten places to listen to first
-Film times of version 4, most important first. Those of s16 are provisional: this scene is still being repaired.
+Film times of version 4, most important first.
 
 | Film time | Scene, second | What happens | Question |
 |---|---|---|---|
 | 3:48.6 | s26 at 0.625 | Before it: silence with three dry cracks (3:46.6), the light, kept low, a tenth of a second of nothing. Then the page bursts | It should be the biggest sound of the film. Is it? By the meter it is only 0.3 dB louder than the next one |
 | 8:29.5 | s16 at 27.08 | The Marotte's small bell in the great eye. Almost nothing while he decides (8:31.1 to 8:34.6). At 8:38.1 her bell again, fuller | Do you feel why he gives the Compass away? |
 | 9:32.1 | s18 at 28.01 | The Fool's tune on one string. Its last note, always cut off before, comes at 9:35.3 with both his feet in the margin. Then the band, over the cut into s19 | Do you notice that the tune is whole at last? |
-| 8:49.5 | s17 at 7.0 | The crown brushes the edge of the hole and never lands. At 8:52.8 one small bell | Does the silence hurt, and does it sound meant, not broken? |
+| 8:50.1 | s17 at 7.625 | The crown brushes the edge of the hole and never lands. At 8:52.8 one small bell | Does the silence hurt, and does it sound meant, not broken? |
 | 7:49.8 | s40 at 8.7 | The endless window: a tone that rises for nearly ten seconds and is never any higher, with a glass bell at every gold frame (from 7:52.7). Then only the gold spiral is left, and at 7:59.8 the first gold ring comes, alone | Does it draw you in, or does it only get on your nerves? |
 | 4:46.7 | s30 at 15.54 | A hole of nothing, the great horn (4:47), its echo, then true silence (4:49.5): one lit window. A tiny breath puts it out (4:50.1) | Is the horn huge, and is the quiet after it frightening? |
 | 4:06.4 | s27 at 5.38 | The ploughman is carried off with one long cry. At 4:22 (s28) a giant head sneezes | Machine voices again. Fear, or a cartoon? |
@@ -47,19 +47,19 @@ Four things to notice everywhere:
 8. `python edit/film.py build --name NAME` (about 2 minutes with `--draft`, 16 at full quality; unchanged scenes are reused). Draft settings only, until Solomon says go ahead.
 9. If recordings came or went: `python audio/mix.py --credits` (list at the end of this page) and `python tools/credits.py` (docs/CREDITS.md).
 
-**Still to do:** the table of s16 has to be compared with the last picture when its repair is done; then the full mix. Two things in the table of s18: the steps at 29.125 fail (three times in `at`, only two volumes in `g`), and the band begins too late for its last note to fall on the cut into s19. It comes about 1.35 s later, while the lute plays that note at the cut. In s17 the hand that opens and the crown that brushes the edge (6.75 and 7.0) sound more than half a second before one sees them (about 7.5 to 7.75). Solomon makes a sound pass when the film is final.
+**Still to do:** nothing for the temporary sound. Solomon makes a sound pass when the film is final.
 
 **Traps**
 - Times count from the start of the scene. If a scene gets longer, the sounds of all later scenes move by themselves.
 - `retime.py` moves the start of a sound and never its length. Long beds need a new `len` by hand. Curves (`env`, `hp`, `lp`, `pan`) count from the start of their sound and must be stretched by hand too.
 - Some lines hold many hits: `rep`/`every`, and `syn:many`, `folds`, `flips`, `walk`, `drums`, `grid`, `march`. They move as one block. Change the times in their `k`.
 - `mute` and `hold` lines protect silences and must move too; `--from ... --by` does it.
-- Most cuts have sound lying over them. Longest, without echo: the lute from s21, s22 and s23 into the next picture (1.4 s, 1.4, 1.1), the band of s18 into s19 (1.8), the last ring of s40 into s16 (1.3), the draught of s17 into s18 (1.2), the May river of s01 into s21 (1.1), the last glass note of s32 into s13 (1.1). The wood of s03 begins 1.5 s before its cut. If one side changes, read the neighbour's table. `--patch` reaches only about 1 s over a cut; for longer tails run the full mix.
+- Most cuts have sound lying over them. Longest, without echo: the lute from s21, s22 and s23 into the next picture (1.4 s, 1.4, 1.1), the last chord and the band of s18 into s19 (1.1, with echo about 1.4), the last ring of s40 into s16 (1.3), the draught of s17 into s18 (1.2), the May river of s01 into s21 (1.1), the last glass note of s32 into s13 (1.1). The wood of s03 begins 1.5 s before its cut. If one side changes, read the neighbour's table. `--patch` reaches only about 1 s over a cut; for longer tails run the full mix.
 - **Some cuts are sewn with one sound on both sides**, at the same second of the recording or at the same pitch: s08 to s09 (the hum of the ring), s09 to s26 (a hum on B flat), s29 to s30 (the hole and the devils), s31 to s32 and s17 to s18 (the draught), s32 to s13 (the wind of his fall), s38 to s39 and s39 to s40 (the night air). Change both sides or none. The tune of home also runs over a cut: its last note is the first string of s22.
 - Some cuts carry nothing, on purpose: s24 to s02 (snow, then a lark), s27 to s28 and s28 to s29 (hard cuts), s30 to s31 and s16 to s17 (through black).
 - The mix is brought to -16 LUFS as a whole. A louder scene makes all others softer.
 - One mix at a time: memory is short. The full mix also rewrites "Measurements" below.
-- `sync.py` always lists misses. Now: 653 named hits, 587 found, 520 within 60 ms. The others are breaths, whooshes and pages that start softly or early, and tones that repeat. Look only for new ones.
+- `sync.py` always lists misses. Now: 650 named hits, 586 found, 516 within 60 ms. The others are breaths, whooshes and pages that start softly or early, and tones that repeat. Look only for new ones.
 - Tables of s10, s11, s12, s14 and s25 are still in `audio/cues/`. Those scenes left the film; nothing plays them. Some notes in other tables still name them, or say that the great tear belongs to s09. It is in s26 now.
 - Earlier tables of version 3 are in `out/versions/cues_before_v3*/`; for most scenes changed in version 4 the last one of version 3 is in `out/versions/sNN_v4_before/`, for all of them in git.
 - `audio/raw/.cache/` only grows (now 3 GB, it has been over 10). It may be deleted at any time; the next mix is then slower.
@@ -70,7 +70,7 @@ Solomon: "I'll do a sound pass once we've finalized the film." In the first prom
 
 ### The ideas
 1. **Home is G, with D above it.** Outside is B flat: the light of the tear slides from G to B flat (3:47.1), and s26 to s31 stay there. The low G of the many-headed one (5:11.4) brings home back. s36, s37 and s39 stand on D, s40, s16 and s17 on G. The end is in D, the key of the Fool's tune.
-2. **The Fool's tune is never finished until the end.** It is "Santa Maria, Strela do Dia" (13th century). Cut before its last note, a D: by his empty throw (0:52), by the book (0:56.9), the Marotte's falling smile (2:49.3), two paws on the edge of the hole (9:00.6). In s39 it runs backwards (7:33.5 to 7:38.5), also without its D. Finished at 9:35.3, and once more by the band, whose last note falls just after the cut into s19.
+2. **The Fool's tune is never finished until the end.** It is "Santa Maria, Strela do Dia" (13th century). Cut before its last note, a D: by his empty throw (0:52), by the book (0:56.9), the Marotte's falling smile (2:49.3), two paws on the edge of the hole (9:00.6). In s39 it runs backwards (7:33.5 to 7:38.5), also without its D. Finished at 9:35.3, and once more by the band, whose last note falls exactly on the cut into s19.
 3. **The tune of home** is five notes on a lute, G A B A G. In May she plays its first note and rests for the greeting (0:09.8); then it is whole, from 0:12.9 over the cut to 0:14.9. Slow in the snow (0:32.6), its last note an octave lower. Cut before its last note when the hole tears into his home (6:41.7). Whole once more when the world heals (9:27.1 to 9:31.5).
 4. **The Marotte's bell** (`syn:bell`) is that missing D. Always the same bell, never another pitch or length. First at 0:52.8, when she comes out from behind his back, last in the dark at 9:48.1. In s15 the drawn Marotte has it once, far away (6:52.5). Do not give a small bell to anything else. Three things come near it now: see weak spots.
 5. **The perfect circle** (`syn:circle`): four gliding tones that lock into an exact fifth. It is the Compass: 1:38.5, 3:19.8, 3:33.8, 4:54.7, and twice small in s05. In s16 it turns out to be the Geometer's eye (8:18.4); it looks at him once more in s18 (9:08.6). The closed ring hums on (`syn:ringtone`); out of tune, the same hum is the hole.
@@ -115,45 +115,45 @@ Numbers in brackets are seconds inside the scene. Pulses: lute 0.5 s in s21, the
 | 7:21.1 | s38 Two doors | Night air. The left door creaks open (0.42) and gives a low D that swells with every ring of gold; the right door (1.1) a second tone a little higher, and the two beat. A crack: he is two (2.63). Two runners on wood (3.38). The tones are breathed in (4.25), a bright stroke on D and A: they touch and are seven (4.66). Knees on the floor in three pairs (6.0), a hollow knock on his breast (6.75). The door slams (7.48) and only the first tone is left |
 | 7:30.1 | s39 All his days | Night air, a low D. A wooden slat with every pose, until it holds him (1.88). His tune backwards (3.4) while his days fly past; her bell once (6.04), a child laughs (7.55). Nine wooden notes for nine arms (8.75), one high string (9.75) |
 | 7:41.1 | s40 The rose window | The same night air. One large glass bell (0.04), a hum on G. The gold frame of the red room goes past, the bell again (4.17); metal that sounds backwards as the room closes behind the window (5.8), bell (7.7). A tone that rises for ever and never gets higher (8.7 to 18.7), a bell at every gold frame (11.58, 13.26, 14.84, 16.52), the organ from 12.6. The panes go out (16.6), the tone sinks away with the gold spiral. One soft ring (18.72), then more and more, a chord of overtones, four notes down to G (20.78) |
-| 8:02.5 | s16 The Geometer | TEXT FOLLOWS: the scene is still being repaired for version 4; its table is `audio/cues/s16.json` |
-| 8:42.5 | s17 The blank page | The hole breathes; the ghost of the tear (1.0). The crown is let go (7.0), one sigh (8.62), silence (9.38), a bell out of the picture (10.38), a second one (11.0). Two hops, she jumps, his hand closes round her (14.12): a warm chord (14.6), and her tune without its last note (15.0). Paws on the edge (18.12), the flower is laid down (19.38) |
-| 9:04.1 | s18 The mending | Small feet. The mouth of hell breathes out, tired (2.45). Palm on palm with a warm hum (3.88), the Geometer's circle very small (4.1). The angel's glass note (6.0). The child gets its red (7.88) and its voice back (9.12). He draws the thread out (12.0). One stitch, one pull (14.62 to 17.62), the last pull (18.12), true silence (19.38). The daisy in the seam, one bright D (20.38), a hum for the goodbye. The pen (21.88); the lute heals the land, once (23.0 to 27.38), with lark and brook. Her tune (28.01), its last note (31.25), the band (31.88), the branch grows (32.38) |
+| 8:02.5 | s16 The Geometer | One very low G under all of it. The high ringing of s40 turns to plaster. The void: small high touches as the threads lie down (2.05), a tone for each source of waves (3.3, 3.85, 4.6), one great moving chord for all the forms (from 5.05), short swells that end when a form is there (7.32, 8.45, 9.3), one long rise to the open net (9.9 to 13.0, the loudest moment). The threads land (13.1). The eye opens with the circle (15.96). Silence (16.22). One tiny click: it has seen him (17.62). One hard bright note, the light (20.62). Dust, silence (22.77). Her bell (27.08), almost nothing (28.6), the Compass lies in the palm (33.4), her bell (35.62). The spark goes into his breast, low and warm (38.22) |
+| 8:42.5 | s17 The blank page | The hole breathes; the ghost of the tear (1.0). The crown is let go (7.5) and brushes the edge (7.62), one sigh (8.62), silence (9.38), a bell out of the picture (10.38), a second one (11.0). Two hops, she jumps, his hand closes round her (14.12): a warm chord (14.6), and her tune without its last note (15.0). Paws on the edge (18.12), the flower is laid down (19.38) |
+| 9:04.1 | s18 The mending | Small feet. The mouth of hell breathes out, tired (2.45). Palm on palm with a warm hum (3.88), the Geometer's circle very small (4.1). The angel's glass note (6.0). The child gets its red (7.88) and its voice back (9.12). He draws the thread out (12.0). One stitch, one pull (14.62 to 17.62), the last pull (18.12), true silence (19.38). The daisy in the seam, one bright D (20.38), a hum for the goodbye. The pen (21.88); the lute heals the land, once (23.0 to 27.38), with lark and brook. Her tune (28.01), its last note (31.25), the band (31.88), whose last note is the cut, the branch grows (32.38) |
 | 9:38.2 | s19 The book closes | The last note of the tune on the lute (0). The snail turns and goes, over the edge of the paper: from here on it is real, wood and candle (1.3). His cap, hardly more than a breath (2.25). The lantern swings (3.88), leaves turn (5.18), the board lifts (6.18), the book shuts (7.38), two clasps. Its nose at the book, only the candle (8.3). The snail blows it out (9.2 to 9.4). In the dark, one bell (9.93) |
 
 ### The planned silences
-From the `hold` lines of the tables. "Left" is what is still heard, with its measured level (RMS). The report marks four as TOO LOUD (*), by less than 1 dB: harmless. The lines of s16 are provisional; s17 and s18 have been moved since the last full mix and must be measured again.
+From the `hold` lines of the tables. "Left" is what is still heard, with its measured level (RMS). The report marks four as TOO LOUD (*), two in s04 and two in s15, by less than 1 dB: harmless.
 
 | Film time | Scene, second | Length | What we see | Left |
 |---|---|---|---|---|
 | 0:31.7 | s24 at 2.7 | 0.75 | a snowflake in an open hand | -36 dB |
 | 0:58.5 | s02 at 20.1 | 0.38 | his hurt face | wind, -26 dB |
 | 1:09.9 | s03 at 4.9 | 0.65 | every eye in the wood is shut | nothing |
-| 1:33.4 | s04 at 13.9 | 0.55 | the Marotte has taken fright | cave air, -36 dB * |
-| 1:34.8 | s04 at 15.25 | 0.75 | his empty hand | cave air, -43 dB |
+| 1:33.4 | s04 at 13.9 | 0.55 | the Marotte has taken fright | cave air, -37 dB * |
+| 1:34.8 | s04 at 15.25 | 0.75 | his empty hand | cave air, -44 dB |
 | 1:43.4 | s04 at 23.85 | 0.85 | the child is grey | cave air, -41 dB * |
 | 2:29.3 | s06 at 21.3 | 1.65 | his own eyes, after the flower | air, -42 dB |
-| 2:49.3 | s07 at 16.3 | 0.75 | the Marotte's smile falls | the ratchet, -28 dB |
+| 2:49.3 | s07 at 16.3 | 0.75 | the Marotte's smile falls | the ratchet, -29 dB |
 | 3:09.4 | s08 at 13.4 | 0.33 | the poet is a statue | nothing |
 | 3:37.2 | s09 at 14.21 | 0.26 | a hole in the page | nothing |
 | 3:40.9 | s09 at 17.85 | 1.2 | terror | one thin tone, -34 dB |
 | 3:47 | s09 at 24.02 | 0.09 | after the last crack, before the light stands up | nothing |
-| 3:59.7 | s26 at 11.7 | 0.45 | the quiet valley from high above | light wind, -32 dB |
+| 3:59.7 | s26 at 11.7 | 0.45 | the quiet valley from high above | light wind, -33 dB |
 | 4:46.7 | s30 at 15.54 | 0.18 | the bull holds his breath before the horn | nothing |
 | 4:49.5 | s30 at 18.3 | 0.5 | one lit window in the dark | nothing |
 | 4:50.4 | s30 at 19.15 | 0.33 | black | nothing |
 | 4:55.6 | s31 at 4.4 | 0.31 | the torn leaf is shut, he listens | nothing |
 | 5:00 | s31 at 8.77 | 0.18 | the shears are open | nothing |
 | 5:00.5 | s31 at 9.27 | 0.44 | two halves of a paper devil stand there | nothing |
-| 5:01.4 | s31 at 10.2 | 0.27 | nearly proud, nothing moves | the draught, very low, -35 dB |
-| 5:10.8 | s32 at 1.1 | 0.45 | everything has stopped | the draught, a trace, -40 dB |
+| 5:01.4 | s31 at 10.2 | 0.27 | nearly proud, nothing moves | the draught, very low, -36 dB |
+| 5:10.8 | s32 at 1.1 | 0.45 | everything has stopped | the draught, a trace, -41 dB |
 | 5:19.7 | s32 at 10 | 0.85 | he looks down at himself without the robe | the hum, far back, -33 dB |
 | 5:42 | s13 at 15.05 | 1.7 | two hands, a finger's breadth apart | a trace of air, -52 dB |
 | 5:46.3 | s13 at 19.3 | 0.75 | her hand is still open | air, -41 dB |
 | 6:03.9 | s33 at 10.95 | 0.4 | all cards have turned to him | air, -42 dB |
 | 6:06.7 | s33 at 13.7 | 0.42 | two open hands | air, -41 dB |
 | 6:10.3 | s33 at 17.35 | 0.7 | two fists, equally large | air, -42 dB |
-| 6:46.5 | s15 at 11 | 0.22 | the hole is covered: relief | air, -33 dB * |
-| 6:53.1 | s15 at 17.6 | 0.4 | the folded ball, alone | air, -41 dB * |
+| 6:46.5 | s15 at 11 | 0.22 | the hole is covered: relief | air, -34 dB * |
+| 6:53.1 | s15 at 17.6 | 0.4 | the folded ball, alone | air, -42 dB * |
 | 8:18.7 | s16 at 16.22 | 1.38 | the eye looks at us | nothing |
 | 8:25.2 | s16 at 22.77 | 0.84 | the shadow alone | nothing |
 | 8:31.1 | s16 at 28.6 | 3.5 | he decides | one thin D, -47 dB |
@@ -167,7 +167,7 @@ Beside these there are very short holes before a hit (`mute` lines, 0.06 to 0.34
 - s38: the two tones that beat (7:22.2 to 7:28.6) may sound sour instead of strange. The touch of the lines (4.66) measures a little louder than the slam of the door (7.48).
 - **Spoken announcements:** many recordings begin with a voice. One had slipped into s33 at 14.14 and was replaced on 29 December. The mix names such places ("SLATE?"); it names none now.
 - Steps, needle, snail, breaths, scythes, flails, rain and nearly all throats, animal and human, are synthetic. Real ones would be better. Most doubtful: cries, laughs, grunts, gulps, sneeze.
-- **The film is loud too often.** The burst (-10.1 LUFS) is the loudest moment, but the horn at 4:47.4 (-10.4), the gold ring at 1:38.8 and 1:44.9 (-10.5) and the throne at 2:43.1 (-10.5) are almost as loud. It may not feel big.
+- **The film is loud too often.** The burst (-10.0 LUFS) is the loudest moment, but the gold ring at 1:38.8 and the horn at 4:47.4 (-10.3), the throne at 2:43.1 (-10.4) and the dance at 1:46.3 (-10.6) are almost as loud. It may not feel big.
 - **From 3:48 to 5:09.7 there is little rest**, and five of six scenes have the same drone. If it is noise, take out the drone first (`inst_shawm_handmade`), then the slowed crowds.
 - The limiter holds the hardest knocks down by up to 18 dB: the snip at 5:08.2 (18), the pop at 4:30.1 (16), the two fists at 5:45 (15). `report.txt` lists all places. Lower the knock, not the ceiling.
 - **Near the Marotte's bell.** The glass bell of s40 rings at every gold frame, twice on D (7:52.7, 7:57.6). Small glass notes at the very pitch of her bell: the Compass in the palm (8:35.9), between her two bells, and the star (5:26.8). The harness of the plough horse has small real bells (0:38.4, 4:01), though they were left out of s21 and s22 for her sake.
@@ -185,11 +185,11 @@ Written by the last full mix; the long version is out/audio/report.txt.
 | | |
 |---|---|
 | Loudness of the whole film | -16.1 LUFS |
-| True peak | -3.09 dBTP, and -2.88 dBTP after AAC encoding |
-| Music, while sounding | -18.1 LUFS |
-| Effects, while sounding | -16.5 LUFS |
-| Beds, while sounding | -24.8 LUFS |
-| Cues | 1317, none failed |
+| True peak | -2.87 dBTP, and -2.32 dBTP after AAC encoding |
+| Music, while sounding | -18.2 LUFS |
+| Effects, while sounding | -16.6 LUFS |
+| Beds, while sounding | -24.9 LUFS |
+| Cues | 1312, none failed |
 | Unplanned holes | none |
 <!-- measured end -->
 

@@ -625,16 +625,27 @@ Version 4, 29 December 2026: 34 scenes, 9:48.58 and two seconds of black, 9:50.5
 
 ## 8:02.46  The Geometer (s16)
 
-**Why it is there.** The third open hand and the turn of the story: everything is taken from him, he sees the one he misses, and he gives the Compass away of his own will.
+**Why it is there.** The third open hand and the turn of the story: everything is taken from him, he sees the one he misses, and he gives the Compass away of his own will. Before that, fifteen seconds of pure mathematics: the strangest place of the film, and it turns out to be somebody.
 
-**What happens.** TEXT FOLLOWS: this scene is still being repaired for version 4. The text about version 3 stands in git (`git show b3d1599:tools/scenes_doc/part3.txt`).
+**What happens.** First the void, with nobody in it. One set of 246 threads runs through every form. The white rings of the window turn to plaster (8:02.6 to 8:03.6) and open round a wide hole; the threads lie down as flat circles (8:04.5 to 8:05.8); waves run out from one source, then two, then three, and where they cross stands a field of dots (8:05.8 to 8:08). The dots rise as a relief (8:07.5 to 8:08.5); it tips away, is a disc, and its middle opens to a funnel and a saddle (8:08.9 to 8:09.9). The saddle opens into a spiral that climbs and turns (8:09.9 to 8:11); it comes apart into threads, and out of them a new curved form closes (8:11 to 8:12.4). We go so near that it is a landscape of lines (8:12.4 to 8:13.8); its skin turns to glass, and the net opens slowly over the whole picture (8:13.9 to 8:15.6). Then every thread flies to its place: a ball with many wings (8:15 to 8:16.4), and plaster runs in between them (8:16.5 to 8:17.6). One great eye opens (8:18 to 8:18.7) and looks at us, silent. At 8:20.1 it finds something: he stands tiny in its pupil, of wood, and we fall into it. He raises his head (8:21.2). Close (8:21.9): he stands before the eye, and a sheet of vellum comes down behind him. The light hits him (8:23.1) and throws his shadow on it; the wood of his body blows away as dust (8:23.7 to 8:24.9), and only the shadow stands (8:25.1 to 8:26.1). It pales to an ink drawing with a gold Compass and opens its eyes (8:26.6). The last colour runs from his sleeve (8:28.3 to 8:29.3). The Marotte lights up red in the pupil (8:29.5), and he weeps. A white hand comes in, open (8:30.2 to 8:31). Close to his face (8:31.7): he looks at the Compass, up at her (8:32.5), and his face lets go (8:33.2). He lays the Compass into the palm (8:35.5 to 8:36.2); the hand closes. A spark of her light comes into his empty hand (8:38.3 to 8:39.3); he smiles and lays it on his breast, and a seam of his jacket lights up from behind (8:40.7 to 8:41.4). The eye closes (8:42.2).
 
-**Solomon.** "I still love the mathematical Geometer." Second critique, on the mathematical sequence: "you added the Fool into the frame, but I don't like him there. He doesn't need to exist on screen all the time." First critique: "If this "hand offering" story beat feels meaningful, and I think it could be cool, it needs to make sense."
+**The Compass or the hand.** Third offered hand, the only one for which he lets go of the Compass (8:36.2). The Marotte in the pupil is the reason. The spark goes in where the thread comes out in s18.
 
-**Done about it.** TEXT FOLLOWS.
+**Solomon.** "I still love the mathematical Geometer." Second critique, on the mathematical sequence: "you added the Fool into the frame, but I don't like him there. He doesn't need to exist on screen all the time." First critique: "If this "hand offering" story beat feels meaningful, and I think it could be cool, it needs to make sense." Third critique: "The geometer sequence is very cool, but I want it to be longer. That's one of my favorite parts is just the mathematical transformations. I liked aspects of it in v1 too. Combine them, build it up, do like 15 seconds of weird void mathematical transformations with no Fool in frame."
+
+**Done about it.** The void is new in version 4: fifteen seconds without the Fool, where version 3 had four. Waves, dots, relief and curved forms come from version 1, the rings from version 3; they are built anew as one chain, in which each form grows out of the one before, up to the open net. From 8:17.9 on the scene is that of version 3, unchanged: the eye, the shadow, the giving. The scene is 40 seconds long instead of 28.5.
 
 **Weak points we know of**
-- TEXT FOLLOWS.
+- Which form follows on which is our choice, not Solomon's words; whether it is "weird" enough only they can say.
+- 8:11.3 to 8:11.6: the spiral becomes the next form in about 0.3 seconds, and for a moment it is small and thin.
+- 8:15.6 to 8:15.8: for a quarter of a second the threads are only a ball of threads; 8:16.1 to 8:17.3: then the being stands nearly still while the plaster runs in.
+- 8:20.1 to 8:21.9: he has only two poses in the pupil.
+- 8:24.2 to 8:24.8: while the shadow changes its shape one sees two arms for a moment.
+- 8:30 to 8:30.2: the hand comes in while his tear is still running.
+- 8:30.2 to 8:42: the arm of the being has no elbow and bends like a neck; he stands on nothing, his lower legs are below the picture.
+- 8:35.5 to 8:38: what the being wants the Compass for is not told; that the spark is her light rests on its colour and on her getting dimmer.
+- 8:40.3 to 8:42: his hand on the breast is a mitten with drawn fingers.
+- Whether a new viewer sees a change of heart in the giving has not been tested since the near view of his face is in.
 
 ## 8:42.46  The blank page (s17)
 

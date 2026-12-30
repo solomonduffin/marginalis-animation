@@ -303,6 +303,7 @@ Japanese, 1831-1889, c.1865. CC0. <https://www.artic.edu/artworks/20624>
 - Vertical Panel with Candelabrum, Fish and Rosettes, Heinrich Aldegrever, 16th c.. CC0. <https://www.metmuseum.org/art/collection/search/422539>
 - Vertical Panel with Candelabrum Grotesques, Heinrich Aldegrever, 16th c.. CC0. <https://www.metmuseum.org/art/collection/search/422500>
 - Frieze with Tendrils and a Satyr, Heinrich Aldegrever, 16th c.. CC0. <https://www.metmuseum.org/art/collection/search/422526>
+- Kyosai's Pictures of One Hundred Demons (Kyosai hyakki gadan), opening 23, Kawanabe Kyosai, 1890. CC0. <https://www.metmuseum.org/art/collection/search/78669>
 - Chimneypiece in the Egyptian style, Diverse Maniere, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/360369>
 - Chimneypiece in the Egyptian style: Giant figures supporting the lintel, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/407229>
 - Egyptian decoration of the Caffe degli Inglesi, Giovanni Battista Piranesi, 1769. CC0. <https://www.metmuseum.org/art/collection/search/360371>

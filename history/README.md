@@ -1,6 +1,6 @@
 # How the film was made
 
-Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies. The three films: [version 1](film/1041_the_margin_small.mp4) (6:16), [version 2](film/2137_the_margin_v2.mp4) (9:20) and [version 3](film/1431_the_margin_v3.mp4) (10:24, draft settings). Diaries of the work: [version 1](DIARY_version_1.md), [version 2](DIARY_version_2.md), [version 3](DIARY_version_3.md).
+Pictures and clips saved during production, oldest first. Times are local (HHMM). Videos are small copies. The four films: [version 1](film/1041_the_margin_small.mp4) (6:16), [version 2](film/2137_the_margin_v2.mp4) (9:20) [version 3](film/1431_the_margin_v3.mp4) (10:24, draft settings) and [version 4](film/2042_the_margin_v4.mp4) (9:51, draft settings). Diaries of the work: [version 1](DIARY_version_1.md), [version 2](DIARY_version_2.md), [version 3](DIARY_version_3.md), [version 4](DIARY_version_4.md).
 
 ## 2026-12-23 18:00
 
@@ -3683,3 +3683,15 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **20:23  s16.** s16: final version 31
 
 [watch the clip](s16/2023_final.mp4)
+
+**20:38  s16.** s16: final version 32
+
+[watch the clip](s16/2038_final.mp4)
+
+**20:38  s16.** Version 4, second round: fifteen seconds of void, the climax opens slowly over the whole picture and every thread flies to its place in the being
+
+[watch the clip](s16/2038_s16.mp4)
+
+**20:42  film.** Version 4, the whole film, 9:51, draft settings
+
+[watch the clip](film/2042_the_margin_v4.mp4)
