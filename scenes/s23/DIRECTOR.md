@@ -26,3 +26,10 @@ longest length 8.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: nobody looks up or points at the birds any more; the men go on working. The birds stay. Orders above that ask for the reaction are void. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/opening.md. Rules for this pass: research/pass4/BRIEF.md.
+**The two men never look up and never point.** They go on beating the straw, each in his own round, while the pigeons come down, the hard blow scares them up and the whole flock flies round the yard: the birds are the event and stay exactly as they are. The men must not stand still either (that was the fault of version 2). Mend the rhythm of the flax woman and the thresher as the report says. Do not change yard.py (s28 uses it) and delete no drawing.
+longest length 7.25 s

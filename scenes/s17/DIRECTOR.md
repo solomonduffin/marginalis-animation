@@ -17,3 +17,17 @@ longest length 33.25 s (limit of round 1; the next brief may change it)
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "So the holds stay" above is void. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/ending.md. Rules for this pass: research/pass4/BRIEF.md.
+The end takes too long: 108 s become about 75 (24 + 38 + 13), option 1 of the report. **Fewer beats, overlaps and less waiting; no gesture is played faster.** ACTING.md rules 4 and 5 do not hold between two different figures or between a figure and the camera: beats may overlap. Rules 2 and 3 stay (a face at least 1 s; move, arrive, hold). Nothing of the heart goes: the silence after the crown, the hug and the colour, the grey child turning red, the sewing and its breath, colour running out of the seam, the daisy and his face, the step into the margin on the last note, the snail leaving the page, the candle. One must still see that the great creatures go home BEFORE the hole is sewn. The running jokes on the last page stay; they act while vine and camera move.
+Here: no still second at his back, his hand goes up to the crown while the camera comes, a real silence of 1 s after the fall, the hug and the soaking colour at least 3.25 s, the hare comes while the camera goes back, the small ones come up at once, he sees them and smiles, no ducking. The last picture keeps its contract with s18 (NOTES, first and last frame).
+longest length 24 s
+
+
+## DECISION OF THE DIRECTOR (29 December, evening), after the two rough cuts (out/frames/v4/end_rough_a.mp4, _b.mp4). It outranks the order above where they differ.
+Order B is built: 23 + 35 (36) + 12.5 s. The small ones climb out first, straight after the hare's daisy; then the great ones go home; one ending and one camera trip fewer. Hug from cheek to cheek at least 3.25 s, silence 1 s, grey child at least 2 s, his face with the daisy at least 1.5 s. No gesture is played faster.
+Here: the last picture keeps its contract with s18 (hare and five heads on the edge); one hop of the Marotte less; the others do not duck.
+longest length 23.5 s

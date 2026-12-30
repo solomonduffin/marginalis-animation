@@ -25,3 +25,10 @@ longest length 11 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: a little shorter (about 1.25 s); it stays quiet. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/opening.md. Rules for this pass: research/pass4/BRIEF.md.
+A little shorter: the crow about 0.5 s earlier, end about half a second after it has landed. Snowflake, silence and way home untouched. "Very pretty, keep it mostly quiet."
+longest length 9.75 s

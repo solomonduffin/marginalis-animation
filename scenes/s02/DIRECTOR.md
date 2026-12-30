@@ -29,3 +29,12 @@ longest length 32 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the introduction of the Fool is rewritten and shorter: no fall over the snail, no long sorrow. "Do not shorten them again" and "stay exactly as they are" above are void. Facts and ways: research/pass4/fool_intro.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/fool_intro.md. Rules for this pass: research/pass4/BRIEF.md.
+**A new small story for the Fool, in the same place with the same people. First only stills: two ideas side by side, THE PAGE BROUGHT BACK and THE CAP (report, options 1 and 2), then wait for the director's choice.**
+For whichever is chosen: no fall over the snail, no long walk of sorrow, no empty path before he comes. In the first five seconds we see who he is: clever, playful, kind, with the Marotte as his companion who has a face of her own. He DOES something for somebody; the hurt has a cause; it is short (one readable close view, at least 2.5 s) and he goes on with his head up. The man in blue stays the one who raises the red book (s18 answers it with the daisy). The snail stays a friend: one friendly gesture. Nobody laughs or points to tell us what is funny. Clear before quick: fewer beats, not faster gestures.
+The valley before him (0 to 12.65 s) also loses 1 to 1.5 s, without losing a figure Solomon has seen. Last picture: the same bark as now. New code goes into act2.py; names in scene.py and the picture at second 0 stay (s18, s19 and s27 run this code).
+longest length 27 s

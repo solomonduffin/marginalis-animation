@@ -31,3 +31,10 @@ longest length 14 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the sow that runs at the lens (12.0 to 14.0 s) GOES; the parade of the yokai is liked and stays. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/pig_and_portal.md, part A. Rules for this pass: research/pass4/BRIEF.md.
+**The sow is out: the whole last shot (12.0 to 14.0 s) with rider, crowd and black.** Solomon: "too silly kid vibes". "I do like the Yokai that run through before that": the parade itself ends the scene. Shot 3d runs on beyond 12.0 with the walkers that already exist in the code and were never seen (flag goblin, mallet, cloth ghost); the camera keys up to 12.0 stay as they are, new ones come after them. End between 12.5 and 13.0, on the fullest and clearest picture of the parade, chosen by looking, on a drum or gong beat; hard cut into the light of s29. Nothing runs at the lens, no new joke. Everything before 12.0 stays.
+longest length 13 s

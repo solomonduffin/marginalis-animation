@@ -54,3 +54,18 @@ longest length 57.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "Stay clear and slow" above is void as far as slow goes. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/ending.md. Rules for this pass: research/pass4/BRIEF.md.
+The end takes too long: 108 s become about 75 (24 + 38 + 13), option 1 of the report. **Fewer beats, overlaps and less waiting; no gesture is played faster.** ACTING.md rules 4 and 5 do not hold between two different figures or between a figure and the camera: beats may overlap. Rules 2 and 3 stay (a face at least 1 s; move, arrive, hold). Nothing of the heart goes: the silence after the crown, the hug and the colour, the grey child turning red, the sewing and its breath, colour running out of the seam, the daisy and his face, the step into the margin on the last note, the snail leaving the page, the candle. One must still see that the great creatures go home BEFORE the hole is sewn. The running jokes on the last page stay; they act while vine and camera move.
+Here: the farewells at once in one wide shot, yet each stops, looks at him and goes in by itself (never a pull with flashes: that read as being eaten); angel and hare overlap; the small ones follow close; grey child at least 2 s for hand, red and smile; five stitches 0.75 s apart, a last pull, one breath; the pen draws the land while they walk away (they must be SEEN to walk away); trees, brook, castle, house as two waves in one slow camera movement; the poet's daisy and his face at least 1.5 s; the walk past the poet without the two blue figures merging; step over the gold bar on the last note; painting short; vine and camera at once.
+The final only after s17, s02 and s13 have their new finals: keep18.py copies their code.
+longest length 38 s
+
+
+## DECISION OF THE DIRECTOR (29 December, evening), after the two rough cuts (out/frames/v4/end_rough_a.mp4, _b.mp4). It outranks the order above where they differ.
+Order B is built: 23 + 35 (36) + 12.5 s. The small ones climb out first, straight after the hare's daisy; then the great ones go home; one ending and one camera trip fewer. Hug from cheek to cheek at least 3.25 s, silence 1 s, grey child at least 2 s, his face with the daisy at least 1.5 s. No gesture is played faster.
+Here: (1) the vine does not run round the whole page any more, but the idea stays: when he paints, his brush lets the branch GROW and the camera follows the growing tip to the snail and the last hole, no page view there. (2) Colour running out of the seam at least 1.25 s clearly on screen, before trees, house, hats and poet follow. (3) The great ones go home BEFORE the hole is sewn, each stops and looks at him; the small ones who are out sit visibly at the left. (4) The join with s19 is a close view, one unbroken movement across the cut.
+longest length 36 s

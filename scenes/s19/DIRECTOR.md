@@ -34,3 +34,17 @@ longest length 17.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the end becomes clearly shorter by overlapping, not by faster gestures. "The last page stands 1.5 s longer" is void. Facts and ways: research/pass4/ending.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/ending.md. Rules for this pass: research/pass4/BRIEF.md.
+The end takes too long: 108 s become about 75 (24 + 38 + 13), option 1 of the report. **Fewer beats, overlaps and less waiting; no gesture is played faster.** ACTING.md rules 4 and 5 do not hold between two different figures or between a figure and the camera: beats may overlap. Rules 2 and 3 stay (a face at least 1 s; move, arrive, hold). Nothing of the heart goes: the silence after the crown, the hug and the colour, the grey child turning red, the sewing and its breath, colour running out of the seam, the daisy and his face, the step into the margin on the last note, the snail leaving the page, the candle. One must still see that the great creatures go home BEFORE the hole is sewn. The running jokes on the last page stay; they act while vine and camera move.
+Here: the whole page does not stand twice; then snail, last hole, over the edge, the nod, one movement back, the book, kiss, candle, dark. Leave out whole old pictures only where nothing moves; every extra stop in the way back was seen as a jerk. After the last final of s18: keep18.py, final, join.py. Test tools/flash.py.
+longest length 13 s
+
+
+## DECISION OF THE DIRECTOR (29 December, evening), after the two rough cuts (out/frames/v4/end_rough_a.mp4, _b.mp4). It outranks the order above where they differ.
+Order B is built: 23 + 35 (36) + 12.5 s. The small ones climb out first, straight after the hare's daisy; then the great ones go home; one ending and one camera trip fewer. Hug from cheek to cheek at least 3.25 s, silence 1 s, grey child at least 2 s, his face with the daisy at least 1.5 s. No gesture is played faster.
+Here: the scene begins in the close view in which s18 ends, one unbroken movement across the cut. The whole living page is seen ONCE, on the way back: about 2 s near its slowest, never a stop, all running jokes alive and at their clearest just then; the time comes from the leaves or the dark. New 3D pictures go into a new folder.
+longest length 13 s

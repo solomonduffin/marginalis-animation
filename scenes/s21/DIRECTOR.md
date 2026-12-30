@@ -33,3 +33,11 @@ longest length 8.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the goose on the boat, the frightened faces and the laughter GO. Every order above that asks for them is void. **Never export out/handover/s21_first.png from a draft final, whatever a workflow says: s01 shows it; only s21_last.png.** Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/opening.md. Rules for this pass: research/pass4/BRIEF.md.
+**The goose is out: no bird lands on the boat, nobody laughs.** Start from out/versions/s21_v3fin_finish/scene.py (take only that file). The boat scene itself stays, livelier than quiet: the greeting, the falcon and the swan come about 1.5 s earlier so that the slow stretch of 1.0 to 3.1 s disappears; the riders stop further right so that they need not hurry. The lady greets the rider and goes back to the lute when the falcon flies: nobody looks after a bird or points at one. No new joke. Falcon and boat may be a little larger or livelier if it feels empty.
+Frame 0 stays the untouched painting. NEVER export out/handover/s21_first.png.
+longest length 6.75 s

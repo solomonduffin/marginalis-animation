@@ -1,0 +1,16 @@
+# Rules for every builder of version 4 (29 December 2026, evening)
+"The Margin": a wordless animated film of paper puppets cut from real medieval art. Version 3 exists and is good. Solomon, whose film it is, has given seven notes (docs/SOLOMON.md, the section of 29 December). **Change only what the notes and your order ask for. What they do not mention works: do not lose it, do not polish it.**
+
+**Read:** the last section of `scenes/sNN/DIRECTOR.md` of your scenes (your order), the report it names, docs/SOLOMON.md (last two sections, and what the report quotes), docs/BUILDER.md, docs/ACTING.md, NOTES.md and the code of your scenes. Then LOOK at the present picture (tools/frames.py) before you change a line. The picture is the truth; notes and DIRECTOR sections above the last one are partly out of date.
+
+**The machine.** Bash from the project folder; python is `.venv/Scripts/python.exe`. Graphics jobs only through render.py, tools/blend.py or `python -m kit.gpuq run "label" -- ...` (one at a time, they queue). Heavy processor work through `python -m kit.gpuq cpu "label" -- ...`. Keep commands under 100 s, longer ones in the background; run independent slow parts side by side in one call, within those queues; a script that only checks something should finish in about a minute. edit/quality.json says draft and stays so; Blender scripts take size and samples from cap() in kit/quality.py; measure one Blender frame before you render the rest. Keep scene.py able to run at all times.
+
+**Never:** delete anything you did not make (much exists only on this laptop); touch git; install anything; kill programs you did not start; overwrite out/versions/v2_finals, out/frames3d folders that exist, or out/handover/s21_first.png; put names or project details into web requests; edit kit/, edit/, docs/ or a scene that is not yours.
+
+**Before you change a scene** copy its code and present final to `out/versions/sNN_v4_before/`.
+
+**While you work** look at the pictures at full size and as strips (`--every 0.125` over each action). Shorter means fewer beats and less waiting, never faster gestures. Figures 8 poses a second, beings from outside smooth 24. No words, no gore, nothing that can be read as sexual or as mocking a religion or a people. Test viewers of version 3 praised the goose, the pointing men, the sow and the fall in the rose window: Solomon does not want them, do not follow.
+
+**Hand in per scene:** the final (`render.py sNN --final`), looked at from first to last; tools/acting.py (chaos scenes: tools/chaos.py) and tools/flash.py (limit 3 a second); first and last frame against the neighbours; out/handover/sNN_first.png and sNN_last.png (not for s21_first); NOTES.md brought up to date in place. **Sound:** you also bring `audio/cues/sNN.json` of your own scenes up to date (simple temporary sound, docs/SOUND.md; audio/retime.py moves cues): sounds of things that are gone go out. Do not run tools/lengths.py, audio/mix.py or edit/film.py: the director does.
+
+**Your report** (short): length; second by second what is truly on screen; old times to new times; results of the measurements; what is still weak, honestly; what a neighbour must know. A fresh viewer who knows nothing judges the scene next, and the director looks at the pictures; "done" is not proof.

@@ -189,6 +189,25 @@ if mode=='look':
     for n_,sp in enumerate(a[2].split(';')):
         kv={x.split('=')[0]:float(x.split('=')[1]) for x in sp.split(',')}; t_=kv.pop('t',None); t_=None if t_ is None else tl.clock(t_); q=when(t_ or 0.); q['tw']=.3*kv['th'] if 'th' in kv else q['tw']; q.update(kv); setup(q,when(t_+1/24.) if t_ is not None and MB and 'lens' not in kv else None); cam.data.lens=kv.get('lens',tl.LENS); s.render.filepath=os.path.abspath(tmp%n_); t0=time.time(); bpy.ops.render.render(write_still=True); print('LOOK',sp,round(time.time()-t0,2))
     sys.stdout.flush(); os._exit(0)
+if mode=='tiles':      # sharp still plates for the endless loop (loop.py): python tools/blend.py "s40 tiles" scenes/s40/r40.py tiles SET ; a plate is a mosaic of pictures of draft size, each with a longer lens and a shifted middle. Units: half heights of the picture at 45 mm
+    SETS=dict(room1=(92/24.,135,3,4,1.12,.64),room2=(92/24.,405,3,4,.37,.21),room3=(92/24.,900,3,4,.17,.096),win=(6.5,135,3,5,1.12,.64),pause=(7.75,90,2,2,1.7,.97)); od='out/frames3d/s40/loop/'; os.makedirs(od,exist_ok=True); t0=time.time()
+    for nm in a[1].split(','):
+        t_,ln,nx,ny,dx_,dy_=SETS[nm]; setup(when(tl.clock(t_)),None); cam.data.lens=ln; wu=3.5555556*45/ln
+        for i in range(nx):
+            for j in range(ny):
+                p=os.path.abspath(f'{od}{nm}_{i}_{j}.png')
+                if os.path.exists(p): continue
+                if time.time()-t0>95: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+                t1=time.time(); cam.data.shift_x=(i-(nx-1)/2)*dx_/wu; cam.data.shift_y=(j-(ny-1)/2)*dy_/wu; s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('TILE',nm,i,j,round(time.time()-t1,2))
+    print('ALL DONE'); sys.stdout.flush(); os._exit(0)
+if mode=='slow':      # the room closes behind the window, slowly: python tools/blend.py "s40 slow" scenes/s40/r40.py slow A B ; film pictures A..B at the moments loop.moment(f/24) of the clock
+    import loop; od='out/frames3d/s40/g4/'; os.makedirs(od,exist_ok=True); t0=time.time()
+    for f in sorted(range(int(a[1]),int(a[2])),key=lambda f:(f%8!=0,f%4!=0,f)):
+        p=os.path.abspath(f'{od}{f:05d}.png')
+        if os.path.exists(p): continue
+        if time.time()-t0>95: print('CHUNK DONE'); sys.stdout.flush(); os._exit(3)
+        t1=time.time(); q=when(loop.moment(f/24.)); q2=when(loop.moment(f/24.)+1/24.); setup(q,q2); s.render.motion_blur_shutter=.34*max(.1,(loop.moment((f+1)/24.)-loop.moment(f/24.))*24); s.render.filepath=p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png',p); print('FRAME',f,round(time.time()-t1,2))
+    print('ALL DONE'); sys.stdout.flush(); os._exit(0)
 if mode=='dry':      # no picture, no graphics card: does the program run at every moment?
     for f in range(0,240,int(a[1])): setup(when(tl.clock(f/24.)),when(tl.clock((f+1)/24.)) if 3.<f/24.<9.45 else None); print('DRY',f,sys.stdout.flush())
     os._exit(0)

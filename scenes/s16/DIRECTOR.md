@@ -55,3 +55,12 @@ longest length 28.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: about 15 s of mathematical transformations without the Fool before the eye opens, from versions 1 and 3 together. The length limit above is void. Facts and ways: research/pass4/geometer.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/geometer.md. Rules for this pass: research/pass4/BRIEF.md.
+**About 15 s of weird mathematical transformations in a black void, without the Fool, before the lids part.** "One of my favorite parts is just the mathematical transformations. I liked aspects of it in v1 too. Combine them, build it up." Option A of the report: rings of light become plaster and turn through each other; we sink into the hole of the ring torus; the wave sources of version 1 (one, two, three: circles cross and are a field of dots); the dots are a rippled disc; saddle; spiral; faster through Enneper, Kuen, Dini; the knot comes over us and leaves the frame on all sides; its engraved lines come loose as linked rings; petals, wings; then everything stops, and the eye opens.
+One thing CHANGES INTO the next, it is never a slide show and never a cross-fade between two finished pictures: every passage has something that carries the eye over. The build-up comes from tempo, nearness and one unbroken movement; hold at least two forms long enough to be loved. White on near-black, the engraver's lines, a breath of spectrum only at the edges of the waves. No Fool, no scrap, no stars.
+**First a silent low sketch from pictures that exist (option C) for order and tempo; hand that in and wait for the director.** Everything from the lids on stays exactly as it is and only moves (one clean offset, a multiple of 0.125 s). The first picture is the last of s40 (clock 13, frames v3r): the director works on s40 and will not touch it. Never render into hi/, v5/ or v3r/.
+longest length 40 s

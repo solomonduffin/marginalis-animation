@@ -7,7 +7,6 @@ from kit.acting import beats
 import numpy as np
 from sky import Sky
 from angels import Angels,T,R,Z,ap
-from kit import tear as TR
 LAP=(.05,.10,.34)
 DK=.4415; JO=(871*DK,52*DK); LEAN=18.9 # the Compass with real legs (build/divider.py): its joint, and how far each leg leans from upright (degrees)
 # ------------------------------------------------------------------ the beats, in seconds
@@ -248,9 +247,6 @@ def spheres(t,p,z,hinge):
     r=[ring_state(i,t,p) for i in range(3)]; top=lambda q:q[0]-q[1]*.285; hem=lambda q:q[0]+q[1]*.70
     return (((hem(r[2])+top(r[1]))/2*z,13*z**.6,a),((hem(r[1])+top(r[0]))/2*z,17*z**.6,a),((hem(r[0])+26)*z,20*z**.6,a*.9))
 _r=np.random.RandomState(4); FS=dict(x=_r.uniform(-1000,1000,34),y=_r.uniform(0,1,34),k=_r.uniform(.8,1.7,34),s=_r.uniform(16,40,34),r=_r.uniform(-25,25,34))
-def hole(S,t,cam): # THE HOLE he fell out of, far up in the lapis at the upper right: he falls away from it, it gets smaller, and the rings hide it
-    if t>DOWN+1.: return
-    x,y,z=cam; k=z**.35; sx,sy=(640-x*.35)*k,(-262-62*fallen(t)-y*.35)*k; r=keys(t,[(0,66),(CATCH,44,lambda u:1-(1-u)**1.6),(6.375,24)]); TR.small(S,x+sx/z,y+sy/z,r/z,t,amb=(.80,.72,.74),white=.22)
 def falling_stars(S,t): # he falls: near stars go up past him, fast and steady, and stop when he is caught
     a=smooth(prog(t,.2,.7))*(1-smooth(prog(t,CATCH+.5,CATCH+1.25)))
     if a<=0: return
@@ -267,7 +263,7 @@ def draw(S,t):
     p=step(t); cam=camera(t); x,y,z=cam; S.tip=None; S.camera(x,y,0,z); warm=1-(1-smooth(prog(t,E_(18.8),E_(21.4))))*(1-.45*shine(t)); ox,oy=heart(t); wake=smooth(prog(t,.1,2.0)); hinge=smooth(prog(t,DOWN+.3,DOWN+1.625))*(1-smooth(prog(t,C_(22.5),C_(23.9))))
     calm=(lerp(0,-120,hinge),lerp(0,-30,hinge),lerp(420,760,hinge),lerp(.55*smooth(prog(t,4,8)),.92,hinge)); down=290*fallen(t)-12*max(0,t-6.)
     S.sky.draw(skyclock(t),wake,cam=(x*.35,y*.35+down),zoom=z**.35,calm=calm,warm=warm*.9,wc=((ox-x)*z,(oy-y)*z),t=t,rings=spheres(t,p,z,hinge))
-    hole(S,t,cam); sun(S,t,cam); call(S,t,cam)
+    sun(S,t,cam); call(S,t,cam)
     draw_far_ring(S,2,t,p,warm); draw_far_ring(S,1,t,p,warm*.7)
     S.sky.near(skyclock(t)*1.25,wake*(1-.6*warm),cam=(x*.5,y*.5+down*1.5),zoom=z**.42,calm=calm,t=t); falling_stars(S,t); drawn_stars(S,t,cam)
     behind=p>=DRIFT+.75 or p<DOWN # he falls in behind their arms, so that they hold him and nobody's face is covered

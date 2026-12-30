@@ -150,3 +150,9 @@ What they answered: my report that version 3 is built, with the question what wo
 >
 >
 > Don't do this work yourself. Write me a prompt, saving my words, and also giving a good handoff to the next agent so it can start this off working well.
+
+## 29 December 2026, 17:30: the start of the fourth pass
+Solomon sent the same notes again as the start of the work, with a plan written by an agent, and about it only this:
+> Only the notes between the quotation marks are my own words. The plan below was written by the agent before you and I agree with it; where it and my notes differ, my notes win.
+
+(The plan they agree with: build at once what the notes settle; quick silent tests of the four matters of taste, with a judgement call by the director on each; then build the rest without stopping, watch the whole film, and say honestly what is still weak. Low render settings until they say otherwise.)

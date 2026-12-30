@@ -22,3 +22,10 @@ longest length 26 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the hole is not seen in this scene any more. Nothing else changes, also not the length. "Do not render it again" above is void for this one change. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/pig_and_portal.md, part B. Rules for this pass: research/pass4/BRIEF.md.
+**The hole is never seen in this scene.** Take out the one call of hole() in draw(); nothing else changes, also not the length ("I love the angel sequence", "Leave the angel scene the length it is for now"). Compare frames at 3.25, 8.0, 15.5, 21.0 and 25.9 with out/versions/v2_finals/s13.mp4: only the hole may be different (and the draft settings).
+longest length 26 s

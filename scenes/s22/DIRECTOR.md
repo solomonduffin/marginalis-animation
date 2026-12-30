@@ -27,3 +27,10 @@ longest length 8.5 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: a little shorter; the drinking man keeps his full length. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/opening.md. Rules for this pass: research/pass4/BRIEF.md.
+A little shorter: the woman and all that follows about 0.5 s earlier, about 0.75 s off the tail. **The drinking of the man in red keeps its cause (thirst, jug) and its full present length: Solomon likes it.** The hare stays as it is, not bigger. Nothing else changes.
+longest length 7.25 s

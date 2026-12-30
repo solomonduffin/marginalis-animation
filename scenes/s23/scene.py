@@ -1,24 +1,20 @@
-"""s23 November, the yard. The November page of the Spinola Hours, alive for eight and a half seconds.
-Everybody works in his own rhythm. One event: three pigeons come down to pick in the straw beside the man in blue; his next blow is a hard one and falls right beside them: up they go, and all the others with them, once round the yard and home. Only the two men stop and look. Then they strike on; the white pigeon is in the straw again, and this time it stays.
+"""s23 November, the yard. The November page of the Spinola Hours, alive for seven and a quarter seconds.
+Everybody works in his own rhythm. One event: three pigeons come down to pick in the straw beside the man in blue; his next blow is a hard one and falls right beside them: up they go, and all the others with them, once round the yard and home. Nobody stops, looks up or points (Solomon, version 4): the men strike on in turn under the flock, and the white pigeon comes down to the straw again.
 This file is the timing; the picture itself is yard.py (s28 uses it too). What is heard is in NOTES.md."""
 import os,math,importlib.util as iu
 from kit import *
 _s=iu.spec_from_file_location('yard23',os.path.join(os.path.dirname(os.path.abspath(__file__)),'yard.py')); Y=iu.module_from_spec(_s); _s.loader.exec_module(Y); nr=Y.nr
-DUR=8.5; HARD=3.75
-HITS=[(.75,'blue'),(1.5,'red'),(2.25,'blue'),(3.0,'red'),(3.75,'blue'),(6.25,'blue'),(7.0,'red'),(7.75,'blue')]
-FLAX=[.375,1.625,2.875,5.125,6.375,7.625]; BARN=[1.0,2.75,4.5,6.125,8.0]; FEED=[1.125,4.875,7.375]          # her strokes, his strokes, when the basket goes over
+DUR=7.25; HARD=3.75
+HITS=[(.75,'blue'),(1.5,'red'),(2.25,'blue'),(3.0,'red'),(3.75,'blue'),(4.5,'red'),(5.25,'blue'),(6.0,'red'),(6.75,'blue')]          # each man every 1.5 s, half a round apart, from the first to the last picture
+FLAX=[.375,1.625,2.875,4.125,5.375,6.625]; BARN=[1.0,2.75,4.375,6.125]; FEED=[1.125,4.875]          # her strokes, his strokes, when the basket goes over
 def setup(S): Y.setup(S)
 CYC=('hit','rest','rest','rest','lift1','lift2','high','high','high','high2','high2','down')          # twelve poses: down, held; up, held
 def drawing(p,who):
-    if who=='blue':
-        if p>=6.25: return CYC[nr(p,6.25)%12]
-        if p>=5.75: return ('lift2','high','high2','down')[nr(p,5.75)]          # he has seen enough
-        if p>=HARD: m=nr(p,HARD); return 'hitH' if m<3 else 'look1' if m<4 else 'look2' if m<6 else 'look3'          # the hard one: held; then his face goes up after them, one hand on his hat
-        if p>=3.125: return 'down' if nr(p,HARD)==-1 else 'up'          # he takes a longer breath and goes up on his toes
-        n=nr(p,.75); return 'high' if n<-2 else 'high2' if n==-2 else CYC[n%12]
-    if p>=6.25: return CYC[nr(p,7.0)%12]
-    if p>=HARD+.1: m=nr(p,HARD); return 'high' if m<3 else 'down' if m<4 else 'look1' if m<5 else 'look2' if m<6 else 'look3' if m<17 else ('look1','lift1','lift2')[m-17]          # it catches him with the tool in the air; then he shows them to the other: there!
-    n=nr(p,1.5); return 'rest' if n<-8 else CYC[n%12]
+    if who=='red': n=nr(p,1.5); return 'rest' if n<-8 else CYC[n%12]
+    m=nr(p,HARD)
+    if 0<=m<3: return 'hitH'          # the hard one: held, then on in the same round
+    if -5<=m<0: return 'down' if m==-1 else 'up'          # he takes a longer breath and goes up on his toes
+    n=nr(p,.75); return 'high' if n<-2 else 'high2' if n==-2 else CYC[n%12]
 def stroke(p,H,seq,rest):
     """seq: {poses from the blow: drawing}"""
     for h in H:

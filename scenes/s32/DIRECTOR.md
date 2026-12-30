@@ -36,3 +36,10 @@ longest length 17.25 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the hole leaves the picture before the end of the fall; the last frame is stars only. "Last frame exactly s12_last.png" above is void. Facts and ways: research/pass4/pig_and_portal.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/pig_and_portal.md, part B. Rules for this pass: research/pass4/BRIEF.md.
+**The hole leaves the picture while he falls.** From the many-headed one up to the start of the fall nothing changes. During the fall the hole slides up and out over the top edge (he falls away from it), wholly gone when the thread snaps (about 16.4 s) or a moment after; the broken thread runs up after it; his stretched hand still aims at it while it is there. It must not shrink away or fade: it stays open, somewhere above. The star flies its round through a pure star sky; the last frame is the same star field as now, without the hole, and must match the first of s13. Override FA.hole in scenes/s32/deep.py; never edit scenes/s12. Same length.
+longest length 17.25 s

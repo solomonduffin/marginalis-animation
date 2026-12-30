@@ -3419,3 +3419,53 @@ Pictures and clips saved during production, oldest first. Times are local (HHMM)
 **14:31  film.** Version 3 in twenty-four pictures, in the order of the film.
 
 ![](film/1431_version_3_in_24_pictures.jpg)
+
+## 2026-12-29 17:00
+
+**17:38  s13.** s13: final version 18
+
+[watch the clip](s13/1738_final.mp4)
+
+**17:39  s21.** s21: final version 13
+
+[watch the clip](s21/1739_final.mp4)
+
+**17:41  s17.** s17: preview version 19
+
+[watch the clip](s17/1741_preview.mp4)
+
+**17:42  s32.** s32: final version 10
+
+[watch the clip](s32/1742_final.mp4)
+
+**17:42  s02.** Version 4: the new introduction of the Fool, first stills: The Page Brought Back (chosen)
+
+![](s02/1742_s02_idea_page.jpg)
+
+**17:43  s23.** s23: final version 8
+
+[watch the clip](s23/1743_final.mp4)
+
+**17:43  s17.** s17: final version 20
+
+[watch the clip](s17/1743_final.mp4)
+
+**17:43  s02.** Version 4: the other idea for his introduction: The Cap (not chosen)
+
+![](s02/1743_s02_idea_cap.jpg)
+
+**17:46  s28.** s28: final version 13
+
+[watch the clip](s28/1746_final.mp4)
+
+**17:47  s21.** s21: final version 14
+
+[watch the clip](s21/1747_final.mp4)
+
+**17:49  s22.** s22: final version 10
+
+[watch the clip](s22/1749_final.mp4)
+
+**17:50  s40.** Version 4: the rose window becomes an endless loop, window in room in window, and bends into a spiral without a seam
+
+![](s40/1750_v4_rose_stills.jpg)

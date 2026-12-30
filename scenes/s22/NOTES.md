@@ -1,42 +1,42 @@
-# s22 July, the hay. 8.5 s, 204 frames
+# s22 July, the hay. 7.25 s, 174 frames (version 4: the woman and all that follows half a second earlier, the tail shorter)
 
 Second of the four calm pictures. The July page of the Spinola Hours: a meadow is mown, hay goes on a cart, a woman brings a jug, the fat man in red drinks, a hare runs between his legs. Work that never stops.
 
 ## What happens (scene seconds)
-Everybody works from the first to the last picture. One thing leads at a time, and from 4.0 to 7.5 it all happens at the same place, on the man in red:
-- **0 to 3.6 the two mowers in turn.** The blade starts through the grass, red at .125, 1.625, 3.125 (this one takes two rows), the second man at .75, 2.25, 3.75, 5.25, 6.75, 8.25; three poses each. Every stroke takes a row of standing grass and lays it down as a pale swath.
-- **1.125 to 3.25 the woman** comes out from behind the hay (basket on her head, a pale stoneware jug in her hand), walks behind the boy down into the meadow and grows, stops an arm's length from red. **3.375 to 4.5 she lifts the jug** high; from 4.625 she holds it out to him.
-- **4.0 red stands up**, hat towards her. **4.25 to 4.875 he wipes his brow** with the sleeve (on the brow 4.375 to 4.75, the hat is pushed up). The other mows on.
-- **4.875 to 5.125 both hold the jug** (contact 5.0 and 5.125). 5.25 he has it before his breast, **5.375 to 6.25 he drinks**, head back, jug tipped up.
-- **5.5 the hare.** The grass shakes from the second man's blade to the left (5.0 to 5.45); two ears and a head come up between the men (5.5 to 5.875), the butterflies get up, it leaps (6.0), runs across the mown swath and **between red's legs** (6.25 to 6.5: before the rear leg, behind the front leg).
-- **6.375 red starts up**, the drink splashes (6.375 to 6.75), he holds the jug at his belly and his hat goes after the hare (to 7.0). The woman throws up her free arm (6.375 to 6.75).
-- The hare goes under the horses' noses (6.625 to 7.0) and out at the left (7.375). The grey throws up its head (6.375 to 7.25), the bay lifts its nose.
-- **7.125 to 7.375 he gives the jug back** (contact 7.25 and 7.375), 7.5 bends down, 7.875 stands with the blade drawn back as at the beginning. 8.25 the second man's blade goes into the grass: the cut falls in this stroke. She lets the jug sink and stays.
-- All the time: boy and cart one forkful every 2.5 s (hay reaches the cart at .75, 3.25, 5.75, 8.25; the fork comes up with new hay at 2.0, 4.5, 7.0), the raker one pull every 1.25 s, the grey crops, the bay nods. Two butterflies 2.0 to 3.25 and 5.5 to 7.6. The shadow of one cloud goes over the meadow from left to right.
+Everybody works from the first to the last picture. One thing leads at a time, and from 3.5 to 7.0 it all happens at the same place, on the man in red:
+- **0 to 3.4 the two mowers in turn.** The blade starts through the grass, red at .125, 1.625, 3.125 (this one takes two rows), the second man at .75, 2.25, 3.75, 5.25, 6.75; three poses each. Every stroke takes a row of standing grass and lays it down as a pale swath.
+- **0.625 to 2.75 the woman** comes out from behind the hay (basket on her head, a pale stoneware jug in her hand), walks behind the boy down into the meadow and grows, stops an arm's length from red. **2.875 to 4.0 she lifts the jug** high while he makes his last stroke; from 4.125 she holds it out to him.
+- **3.5 red stands up**, hat towards her. **3.75 to 4.375 he wipes his brow** with the sleeve (on the brow 3.875 to 4.25, the hat is pushed up). The other mows on.
+- **4.375 to 4.625 both hold the jug** (contact 4.5 and 4.625). 4.75 he has it before his breast, **4.875 to 5.75 he drinks**, head back, jug tipped up (as long as before: Solomon likes it).
+- **5.0 the hare.** The grass shakes from the second man's blade to the left (4.5 to 4.95); two ears and a head come up between the men (5.0 to 5.375), the butterflies get up, it leaps (5.5), runs across the mown swath and **between red's legs** (5.75 to 6.0: before the rear leg, behind the front leg).
+- **5.875 red starts up**, the drink splashes (5.875 to 6.25), he holds the jug at his belly and his hat goes after the hare (to 6.5). The woman throws up her free arm (5.875 to 6.25).
+- The hare goes under the horses' noses (6.125 to 6.5) and out at the left (6.875). The grey throws up its head (5.875 to 6.75), the bay lifts its nose.
+- **6.625 to 6.875 he gives the jug back** (contact 6.75 and 6.875), 7.0 bends down to his scythe: the cut falls into this. 6.75 the second man's blade goes through the grass.
+- All the time: boy and cart one forkful every 2.5 s (hay reaches the cart at .75, 3.25, 5.75; the fork comes up with new hay at 2.0, 4.5, 7.0), the raker one pull every 1.25 s, the grey crops, the bay nods. Two butterflies 1.5 to 2.75 and 5.0 to 7.1. The shadow of one cloud goes over the meadow from left to right.
 - Camera: almost still, a very small push.
 
 ## First and last frame
-Hard cuts on both sides, nothing to match. First: red with the blade drawn back, all grass still standing, the woman not there yet. Last: both bays are mown down to pale swaths, the grass between them still stands, the second man in his stroke, red drawn back for the next one, the woman beside him with the jug in her hand.
+Hard cuts on both sides, nothing to match. First: red with the blade drawn back, all grass still standing, the woman not there yet. Last: both bays are mown down to pale swaths, the grass between them still stands, the second man is through his stroke, red bends down to his scythe, the woman beside him has the jug again.
 
 ## Sound events
 - All through: larks, grasshoppers, a light warm wind
-- a long hiss of a scythe through grass, 0.3 s each. Red (middle): .125, 1.625, 3.125. Second man (right): .75, 2.25, 3.75, 5.25, 6.75, 8.25 (cut off by the end)
-- hay pulled off the fork and pressed down (far left): .75 to 1.1, 3.25 to 3.6, 5.75 to 6.1, 8.25; hay rustles up on the fork: 2.1, 4.6, 7.1
+- a long hiss of a scythe through grass, 0.3 s each. Red (middle): .125, 1.625, 3.125. Second man (right): .75, 2.25, 3.75, 5.25, 6.75
+- hay pulled off the fork and pressed down (far left): .75 to 1.1, 3.25 to 3.6, 5.75 to 6.1; hay rustles up on the fork: 2.1, 4.6, 7.1
 - the rake, very soft (right, far): every 1.25 s from .4
-- the grey horse crops grass: small tugs about every 0.6 s until 6.2
-- 1.25 to 3.25 her steps in grass, soft, one every 0.25 s; a little water in a jug at 3.625 and 4.75
-- 4.0 to 4.375 red sets the scythe upright: wood, iron on the ground at 4.375; 4.375 to 4.75 cloth over skin, a breath out
-- 5.0 his hand on the stoneware; **5.5 to 6.25 three gulps** (5.5, 5.75, 6.0)
-- 5.0 to 5.45 a rustle running from right to left; 5.5 it stops, ears up; **6.0 the hare leaps out**, stalks fly; paws land at 6.25, 6.75, 7.25, from the middle to the left edge
-- **6.375 red starts up: a splutter, water splashes, iron ring on the scythe**; her short "oh!"
-- 6.375 to 6.625 the grey throws up its head: snort, harness; 7.5 it is down again
-- 7.25 the jug changes hands; 7.5 to 7.875 red bends, picks up the scythe
+- the grey horse crops grass: small tugs about every 0.6 s until 5.7
+- 0.75 to 2.75 her steps in grass, soft, one every 0.25 s; a little water in a jug at 3.125 and 4.25
+- 3.5 to 3.875 red sets the scythe upright: wood, iron on the ground at 3.875; 3.875 to 4.25 cloth over skin, a breath out
+- 4.5 his hand on the stoneware; **5.0 to 5.75 three gulps** (5.0, 5.25, 5.5)
+- 4.5 to 4.95 a rustle running from right to left; 5.0 it stops, ears up; **5.5 the hare leaps out**, stalks fly; paws land at 5.75, 6.25, 6.75, from the middle to the left edge
+- **5.875 red starts up: a splutter, water splashes, iron ring on the scythe**; her short "oh!"
+- 5.875 to 6.125 the grey throws up its head: snort, harness; 7.0 it is down again
+- 6.75 the jug changes hands; 7.0 red bends to the scythe
 
 ## Sound now
-`audio/cues/s22.json`, 36 cues, made for this picture (version 3). Temporary, checked by measurement, heard by nobody. The table of version 2: `out/versions/cues_before_v3/s22.json`.
+`audio/cues/s22.json`, 35 cues, for version 4 (the table of version 3: `out/versions/s22_v4_before/cues_s22.json`). Temporary, heard by nobody.
 - Warm wind, one lark, grasshoppers all through.
-- Lute: **0.375 the last G of the tune of home that began at 6.875 of s21**, then one chord a second: B 1.375, A 2.375, B 3.375, high D 3.875 (the jug is up), D 4.375, home on G 5.375 (he drinks). No string for the hare. 7.375 G and D (the jug goes back), rings over the cut into s23.
-- Every scythe stroke of the list above; hay on the cart .75, 3.25, 5.75; her steps 1.25 to 3.25; water in the jug 3.625; scythe upright 4.375, a breath out 4.45; hand on the jug 5.0, rustle 5.0 to 5.5, three gulps 5.5, 5.75, 6.0; hare 6.0, paws 6.25, 6.75, 7.25; 6.375 splutter, splash and her "oh!"; the grey snorts 6.66; jug 7.25; scythe 7.8.
+- Lute: **0.375 the last G of the tune of home that began at 5.125 of s21**, then B 1.375, A 2.375, B 2.875, high D 3.375 (the jug is up), D 3.875, home on G 4.875 (he drinks). No string for the hare. 6.75 G and D (the jug goes back), rings 1.45 s into s23.
+- Every scythe stroke of the list above; hay on the cart .75, 3.25, 5.75; her steps 0.75 to 2.75; water in the jug 3.125; scythe upright 3.875, a breath out 3.95; hand on the jug 4.5, rustle 4.5 to 5.0, three gulps 5.0, 5.25, 5.5; hare 5.5, paws 5.75, 6.25, 6.75; 5.875 splutter, splash and her "oh!"; the grey snorts 6.16; jug 6.75; scythe 7.1.
 - Left out: rake, hay on the fork, cropping, iron ring, harness (small bells belong to the Marotte). Voices, cough, snort and scythes are synthetic.
 
 ## How it is built
@@ -65,7 +65,7 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - The second mower's far hand must stay at its painted place on the pole; the scythe turns about that hand.
 - Taken out because it was too much: bread, a man sitting down, the horse's tail.
 - The grass that falls must be paint: drawn blades alone looked thin, a second copy of his own painted edge does not.
-- The hare must not touch the grey's muzzle (looks bitten): the grey is up before it comes (TOSS). The grey must be down again when red's scythe is drawn back (7.75), or it goes through its muzzle.
+- The hare must not touch the grey's muzzle (looks bitten): the grey is up before it comes (TOSS). The grey must be down again when red's scythe is drawn back (BENT + .25), or it goes through its muzzle.
 - The grey's neck gets shorter when it goes up (k in `horses`), else he is a giraffe.
 - The rake is shortened to .62, so that it stays clear of the scythe.
 - A picture box of `grass22.paint` that is too narrow cuts the swath off in a straight vertical line.
@@ -73,7 +73,8 @@ Hard cuts on both sides, nothing to match. First: red with the blade drawn back,
 - `tools/acting.py` finds nothing to measure here.
 
 ## Weak points
-- Red mows only three strokes; from 4.0 he is busy with the drink and is drawn back for the next stroke at the cut. The second man mows without a stop.
+- Red mows only three strokes; from 3.5 he is busy with the drink and bends to his scythe at the cut.
+- She raises the jug while he is still in his last stroke: two movements side by side for half a second. The second man mows without a stop.
 - The men stay on their spot; their feet do not step. When red stands he still looks half kneeling. His eyes are under the hat: he acts with arm, hat and body.
 - The woman is painted from the front while she goes sideways, and she is a little softer than the men (his smallest figure, now 1.3 times as large).
 - The second man does not notice the hare.

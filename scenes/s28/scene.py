@@ -1,16 +1,16 @@
-"""s28 THRESHING DAY AND THE NIGHT PARADE (version 3, round 2). 14.0 s. Times and sounds: NOTES.md
+"""s28 THRESHING DAY AND THE NIGHT PARADE (version 3, round 2). 13.0 s. Times and sounds: NOTES.md
   3a 0      the November yard of s23. Red beats .5, blue 1.125, red 1.75; at 2.125 something knocks from below. They look at each other
   3b 3.25   nearer. Blue beats once more, very politely (3.75). 4.0 the floor cracks and glows, 4.75 HIT
   3c 5.5    the giant head stands in the floor. The man in red comes down on a beam and hits it on the nose, which only makes the nose thicker; the woman feeds it; after the third blow it SNEEZES (8.75)
   3d 9.0    the sneeze blows the barn gate open: a Japanese winter night. The night parade comes out over its own snow; a black div lifts the man in blue by the belt; he goes on threshing, on the div's head
-  3e 12.0   the sow runs for her life, a devil on her back the wrong way round, right up to us, snout and eyes, until it is black
+     12.0   (version 4) the camera draws back a little and the rest of the parade comes out: flag goblin, mallet, cloth ghost. It ends on the fullest picture, the fish strikes his drum; hard cut at 13.0
 set28.py = the things, paint.py + bake_*.py = the pictures (bake_light.py, then bake_r2.py, always last)."""
 import sys,os,importlib.util as iu; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from set28 import *
 from set28 import _s as _y
 from kit import flow as FL
 _t=iu.spec_from_file_location('tune26','scenes/s26/tune.py'); tune=iu.module_from_spec(_t); _t.loader.exec_module(tune)
-DUR=14.; T1,T2,T3,T4=3.25,5.5,9.,12.; HITT=4.75; ANS=2.125; SNZ=8.75          # the answer from below; the sneeze
+DUR=13.; T1,T2,T3,T4=3.25,5.5,9.,12.; HITT=4.75; ANS=2.125; SNZ=8.75          # the answer from below; the sneeze
 AIR='''moth_lady fish_fly jp_ibaraki_flying feather_bird fish_bat sword_fish mouse_moth fish_flying trumpet_knight bird_goose magpie_fall spoon_bird sk_walker kk_black_hare helmet_acrobat rk_headache frog_belly div_headstand
  tr_jinn_mauve helmet_red cock_runner lizard_fall fish_yellow in_archer flame_bowl kk_frog_lamp globe_woman hat_bird vigne_wing moon_bird div_spotted lute_walker hat_devil claw_black fish_dancer nose_plank cn_leaner red_climber mirror_fan ball_tumbler beast_blue'''.split()
 GROUND='''in_pink_asura hs_orange_sifter kk_ear_dog helm_beak strap_head deer_man kk_flag_goblin tr_jinn_green pegleg_dancer griet beast_red kk_hat_frog cn_guard_snake mason_hat div_white_lifter knife_hat_crawler sk_leaf_dancer kk_rake_lifter witch_goat hood_grin
@@ -112,7 +112,7 @@ def near(S,t):
         ay=(0,105,165,185,165,105)[min(i,5)]; debris(S,u+.05,front=True,seed=5,n=22,v=1.25); man(S,'red_look3',-455-38*i,250-ay,rot=-14-13*i,z=0); man(S,'blue_look3',465+38*i,245-ay,rot=14+13*i,flip=True); lens_straw(S,max(0,(u+.03))*2.6); lens_cover(S,(t-T2)/.17)
 # ================================================================ 3c
 FACE=[(0,'open'),(5.875,'look'),(6.25,'hit'),(6.5,'cross'),(6.75,'hit'),(7.,'look'),(7.125,'right'),(7.625,'half'),(7.75,'shut'),(7.875,'tasteR'),(8.,'tasteL'),(8.125,'swallow'),(8.25,'hit'),(8.375,'inhale'),(8.75,'open')]
-BLOW=(6.25,6.75,8.25,9.5,10.25,11.,11.75)
+BLOW=(6.25,6.75,8.25,9.5,10.25,11.,11.75,12.5)
 def swollen(p):
     """how thick his nose is: flat under the mallet, then thicker after every blow; before the sneeze it grows, after it, it is red for good"""
     n=max((b for b in BLOW if p>=b),default=None)
@@ -259,6 +259,8 @@ def marcher(S,t,n,x,y,h,L,i,z=0,k=1.):
     elif n=='lantern':          # a paper lantern on two thin legs, lit from inside, its tongue out: the brightest warm thing on the cold road
         fl=.95+.10*math.sin(p*17); pool(S,x,y-h*.55,h*.95,h*.95,(1.,.40,.08),.34*fl,z); S.sprite(LIT+f'lantern_{0 if v in(1,2) else 1}.png',x,by,h=h*1.12,anchor=(.5,.93),rot=ro*1.3,flip=False,sy=sq,z=z,tint=(1.18*fl,1.08*fl,.95*fl),**sh); pool(S,x,y+4,h*.8,h*.16,(1.,.46,.12),.30*fl,z)
     else: one(S,t,n,x,by,h,rot=ro,face=-1,gait='walk',light=L,seed=i,rate=2.2,amp=1.5,z=z,shadow=0)
+    if n=='kk_flag_goblin':          # his red pole goes on above his shoulder and carries its ribbon, as in the print (bake_pennant.py)
+        s=h/1521; a=math.radians(ro); dx,dy=12*s,-1732*s; kw=dict(z=z,edge=1.,tint=(1.15,1.0,.86),shadow=.35); S.sprite(LIT+'pennant.png',x+dx*math.cos(a)-dy*math.sin(a),by+dx*math.sin(a)+dy*math.cos(a),w=560*s,anchor=(28/560,235/315),rot=ro+(6,12,2,-3)[v],sy=(1.,.8,1.1,.92)[v],**kw); S.sprite(LIT+'poletop.png',x,by,h=525*s,anchor=(54/110,1912/525),rot=ro,**kw)
     if n in('oni','kk_drum_fish') and v==3: beat28(S,x-h*(.02 if n=='oni' else .16),by-h*(.47 if n=='oni' else .78),h,z)
 def beat28(S,x,y,h,z):
     """gong and drum are struck: three strokes of the pen on either side"""
@@ -284,7 +286,7 @@ def join(S,t):
     for i,(n,t0,x,y,h) in enumerate(TOOLS):
         k=nr(p,t0); ro=(84,70,20,-9,6)[max(0,min(4,k+1))]; hop=(0,34,120,60,0)[max(0,min(4,k+1))] if k<4 else (0,.6,1.,.4)[(int(p*8)+i)%4]*(26 if p<JOIN else 64); g=max(0,p-JOIN-.09*i)*330; X=x-g; Y_=y+min(52,g*.16); lie=-h*.10 if k<0 else 0
         S.points([[X,Y_-3]],[[h*.55*(1-hop/300.),h*.10]],[(.05,.02,.02,.55)]); tool(S,n,X+(h*.36 if k<0 else 0),Y_-hop+lie,h,t if k>2 else 0,i,rot=ro+(-9 if g>0 else 0),tint=(1.15,1.05,.92),sat=1.15)
-FACE_D=[(0,'open'),(9.125,'right'),(9.5,'hit'),(9.75,'right'),(10.25,'hit'),(10.5,'right'),(11.,'hit'),(11.25,'open'),(11.625,'look'),(11.75,'hit'),(11.875,'look')]
+FACE_D=[(0,'open'),(9.125,'right'),(9.5,'hit'),(9.75,'right'),(10.25,'hit'),(10.5,'right'),(11.,'hit'),(11.25,'open'),(11.625,'look'),(11.75,'hit'),(11.875,'look'),(12.5,'hit'),(12.75,'look')]
 HANDS=[(0,900),(10.,330),(10.125,250),(10.25,222),(10.5,190),(10.625,96),(10.75,4),(10.875,-66),(11.,-40)]
 LEAN=[(0,0),(10.5,-10),(10.625,-26),(10.75,-44),(10.875,-62),(11.,-56)]
 def lifted(S,t):
@@ -319,7 +321,7 @@ def blown(S,p,L):
         u=p-T3-t0
         if 0<=u<.55: one(S,p,m,-260+v*u,y-240*u+330*u*u,h,rot=800*u+40*i,face=1,gait='run',anchor='mid',light=L(nr=(1e4,2e4,0)),seed=i,rate=3.,amp=1.8)
 def parade(S,t):
-    p=step(t); S.camera(keys(t,[(T3,110),(9.22,400,ease_out),(9.6,392),(T4,10,smooth)]),keys(t,[(T3,60),(9.22,52),(T4,84)]),0,keys(t,[(T3,1.20),(9.22,1.40,ease_out),(9.7,1.32),(T4,1.06,smooth)]),keys(t,[(T3,-2.),(9.22,1.8),(T4,-1.4)])); shake(S,t,[(9.25,.45),(10.5,.25)],trem=7 if p<9.25 else 5); L=hell(); op=pick(p,OPEN); sn=clamp((p-9.25)/.625)
+    p=step(t); S.camera(keys(t,[(T3,110),(9.22,400,ease_out),(9.6,392),(T4,10,smooth),(12.9,-78,smooth)]),keys(t,[(T3,60),(9.22,52),(T4,84),(12.9,44)]),0,keys(t,[(T3,1.20),(9.22,1.40,ease_out),(9.7,1.32),(T4,1.06,smooth),(12.9,.985,smooth)]),keys(t,[(T3,-2.),(9.22,1.8),(T4,-1.4),(12.9,-.4)])); shake(S,t,[(9.25,.45),(10.5,.25)],trem=7 if p<9.25 else 5); L=hell(); op=pick(p,OPEN); sn=clamp((p-9.25)/.625)
     yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L),dim=(.58,.44,.41)); bats(S,t); gags.nest(S,628,-392,58,t,'eggs',z=330); patchglow(S,HX+OFF[0],HY-160,900,420,(.30,.11,.03),1.); upward(S,t,L,.8); smoke(S,t,.9)
     gate(S,t,op,(0 if op else (-9,8)[int(p*8)%2])); pool(S,GX,-60,340,300,(.40,.55,.95),.40*op,GZ); pool(S,900,150,420,330,(.80,.30,.09),.34); rubble(S); snowroad(S,sn); lane(S,t,max(.55,op)); burst_snow(S,p); goes(S,t,L,False); pit(S); crater(S,'back'); lane(S,t,op,1)
     n=pick(p,FACE_D); head(S,n); nose(S,n,swollen(p)); small_life(S,t,L); w=hv(800,40); white(S,p,*w) if p>=9.5 else None; crater(S,'front'); redon(S,t,L,n); tooth(S,t,L); fx=-214-max(0,p-9.)*560
@@ -330,47 +332,5 @@ def burst_snow(S,p):
     n=nr(p,9.25)
     if not 0<=n<9: return
     r=np.random.RandomState(12); m=150; a=r.uniform(-3.3,.2,m); v=r.uniform(120,900,m); T=n/8.+.07; x=GX+np.cos(a)*v*T; y=-40+np.sin(a)*v*T*.6+420*T*T*r.uniform(.4,1.2,m); S.points(np.stack([x,y],1),r.uniform(5,16,m)*(1+T),(.86,.92,1.,max(0.,.95-n*.10)),z=300)
-# ================================================================ 3e
-PX=[(290,150),(330,172),(375,200),(430,245),(490,290),(550,335),(610,395),(680,465),(790,560),(1000,585),(1220,683),(1520,817),(1930,1001),(2420,1220),(2900,1434),(3480,1694)]; ARC=(0,.20,.10); CX,CZ=520.,2.          # height and ground of the sow on the screen, pose by pose: out of the gate, three leaps of three poses, then the whole face: snout with both nostrils and the eyes stay in the picture
-def runner(S,x,y,h,k):
-    """the sow from in front: x,y = the ground under her, h = the height of her body. He sits on her the wrong way round (we see his back), then he looks over his shoulder"""
-    n_=k; k=int(k); j=k%3; lp=k<9; a=-ARC[j]*h if lp else 0; f=(k//3+(j>0))%2; tl=((-7,5,9)[j]*(1 if k//3%2 else -1)) if lp else 1.5 if k>9 else -3; sq=(1.10,.93,.98)[j] if lp else 1.; w=h*.80; q=y+a
-    if lp: S.points([[x,y-3]],[[h*(1.2 if j==0 else .85),h*.17]],[(.05,.02,.02,.66 if j==0 else .45)])
-    lt=float(np.interp(k,(7,13),(1.,.78))); lt=(lt,lt*float(np.interp(k,(7,11),(1.,.90))),lt*float(np.interp(k,(7,11),(1.,.90))))          # near us she stands in her own shadow; also the limit for light-dark changes (tools/chaos.py)
-    rn='riderface' if k>=3 else 'rider'; S.sprite(LIT+f'{rn}_{f}.png',x+tl*h*.004,q-h*(.73 if j!=1 else .78)/sq**.5,h=h*.62,anchor=(.5,1.),rot=-tl*1.6,shadow=.4,tint=lt); S.sprite(LIT+f'front_{f}.png',x,q,h=h,sx=sq,sy=1/sq,anchor=(.5,.985),rot=tl*.7,shadow=.4,shadow_off=(0,h*.02),shadow_blur=h*.03,tint=lt)
-    S.sprite(LIT+f'sowhead_{k%2 if k<10 else 0}.png',x-tl*h*.004,q-h*.52/sq,w=w,rot=tl,shadow=.5,shadow_off=(0,h*.03),shadow_blur=h*.04,tint=lt)
-    if lp and j<2:          # she lands: straw and clods fly up
-        r=np.random.RandomState(k//3); u=j+.6
-        def fn(c):
-            for i in range(60): an=r.uniform(-3.0,-.14); d=r.uniform(.25,1.)*h*.6*u; Y.stalk(c,math.cos(an)*d*1.3,math.sin(an)*d*.62+h*.10*u*u,math.degrees(an)+r.uniform(-50,50),h*r.uniform(.07,.16),r.randint(4),False,.95)
-        S.draw2d(fn,key=('land28',k),w=h*3,h=h*2,x=x,y=y)
-        for i in range(8): an=(-r.uniform(.2,1.0) if i%2 else -math.pi+r.uniform(.2,1.0)); d=h*r.uniform(.4,.9)*u; S.sprite(PL+f'clod_{i%5}.png',x+math.cos(an)*d,y+math.sin(an)*d*.7+h*.12*u*u,h=h*r.uniform(.05,.13),rot=i*50+k*40,shadow=.3)
-ASIDE=[('cloth',-1,432,146,118,12.),('oni',-1,352,206,270,12.25),('lantern',1,745,200,200,12.25),('kk_drum_fish',1,865,268,330,12.5),('kk_frog_lamp',-1,158,280,350,12.5)]
-def aside(S,t,L):
-    """the end of the parade throws itself out of her way, left and right"""
-    p=step(t); LP=hell(nr=(1e4,2e4,0),hz=(1,2,0),key=(1.75,1.42,1.05),amb=(.50,.42,.42))
-    for i,(n,sd,x,y,h,tj) in enumerate(ASIDE):
-        u=max(0.,p-tj); X=x+sd*(620*u+260*u*u); Y_=y-max(0.,900*u-1500*u*u)*(h/300.); ro=sd*(150*u); kw=dict(shadow=.45); S.points([[X,y-3]],[[h*.6,h*.10]],[(.05,.02,.02,.5)])
-        if n=='cloth': gags.cloth(S,X,Y_,h,t,'walk',flip=sd<0,rot=ro,**W_,**kw)
-        elif n=='lantern': pool(S,X,Y_-h*.5,h*.9,h*.9,(1.,.40,.08),.30); S.sprite(LIT+f'lantern_{int(p*8)%2}.png',X,Y_,h=h*1.12,anchor=(.5,.93),rot=ro,**kw)
-        elif n in S.P: S.P[n].draw(X,Y_,h,t=t,pose=dict(root=(ro,0,0),legL=34,legR=-34,jaw=22),face='shock',flip=sd>0,seed=i,edge=1.,**W_,**kw)
-        else: one(S,t,n,X,Y_,h,rot=ro,face=sd,gait='run',light=LP,seed=i,rate=2.6,amp=1.7)
-def blades(S,p):
-    """straw close to the lens: we lie as low as a pig"""
-    k=int(p*8)%2
-    def f(c):
-        r=np.random.RandomState(2)
-        for i in range(120): x=r.uniform(-1000,1000); l=r.uniform(120,330)*(.6+.7*abs(x)/1000); a=r.uniform(-28,28)+(2 if k else -2); Y.stalk(c,x+math.sin(math.radians(a))*l*.45,560-l*.42,a-90,l,r.randint(4),True,.42)
-        for i in range(90): x=r.uniform(-1000,1000); Y.stalk(c,x,r.uniform(500,545),r.uniform(-25,25),r.uniform(120,260),r.randint(4),True,.34)
-    S.draw2d(f,key=('blades28',k),screen=True)
-BLACK=13.79          # black at once, to the cut
-def sow(S,t):
-    if t>=BLACK-1e-3: S.draw2d(lambda c:c.drawRect(skia.Rect.MakeLTRB(-1000,-600,1000,600),skia.Paint(Color4f=skia.Color4f(0,0,0,1))),key='black28',screen=True); S.post.update(bloom=0,grain=0,paper=0,expo=0,vig=0); return
-    p=step(t); k=min(15,int(round((p-12)*8))); S.camera(CX,0,0,CZ,keys(t,[(T4,2.6),(DUR,-2.4)])); shake(S,t,trem=8); L=hell()
-    yard(S,t,dict(flax=flax_(p)),lambda:behind(S,t,L),dim=(.60,.46,.42)); bats(S,t); upward(S,t,L,.8); smoke(S,t,.7); gate(S,t,1.); pool(S,GX,-60,340,300,(.40,.55,.95),.26,GZ); rubble(S); snowroad(S,1.,.85,(.62,.62,.68)); pool(S,GX,95,260,70,(1.,.62,.28),.28,GZ); pool(S,520,150,330,110,(1.,.56,.22),.26); pit(S); crater(S,'back'); head(S,'right'); crater(S,'front')
-    q=k if t<13.125 else min(15.,(t-12)*8); h,y=[math.exp(np.interp(q,range(16),[math.log(a[i]) for a in PX])) for i in(0,1)]; x=CX+(6*math.sin(k*2.1) if k<9 else 0)          # from 13.125 on the rush is smooth; she takes the light away and it is black before a single opening could fill the frame
-    LP=hell(nr=(1e4,2e4,0),hz=(1,2,0),key=(1.7,1.3,.95),amb=(.44,.38,.40))          # what she runs from: they pour out of the gate after her, on both sides
-    for i,sd in enumerate((-1,1)): stream(S,t,S.hero[1+i],((CX+sd*22,70,20,66),(CX+sd*105,104,40,115),(CX+sd*270,180,60,200),(CX+sd*620,330,80,310)),light=LP,rate=5.5,speed=3.4,start=12.25,seed=11+i)
-    aside(S,t,L); blades(S,p) if k<10 else None; runner(S,x,y/CZ,h/CZ,k); post(S,expo=1.02*keys(t,[(T4,1.),(13.5,1.),(13.625,.60),(13.75,.13)]))
 def draw(S,t):
-    global MT; import set28; set28.MT.clear(); set28.MT.update(FIRE if t>=T2 else {}); OFF[0]=-380. if t>=T3 else 0.; (calm if t<T1 else near if t<T2 else wide if t<T3 else parade if t<T4 else sow)(S,t)
+    global MT; import set28; set28.MT.clear(); set28.MT.update(FIRE if t>=T2 else {}); OFF[0]=-380. if t>=T3 else 0.; (calm if t<T1 else near if t<T2 else wide if t<T3 else parade)(S,t)

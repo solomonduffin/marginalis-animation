@@ -217,6 +217,12 @@ def rig(F,q):
     if q.get('hL')==0.: o['armL']=(o['armL'],*((62.,26.) if NOW[0]>=CRK else (30.,8.)))          # the raised arm comes out of the shoulder, not from beside it
     return o
 F12.rig=rig
+HGONE=30.0          # here (clock of s12; film about 16.2) the hole is wholly over the top edge
+def _hole(o):
+    """version 4: he falls away from it. It stays open and nearly as large as it was, slides up, faster and faster, and out over the top edge; s13 never shows it. His hand and the thread go on aiming at it"""
+    s=max(0.,(o-FA.TIPS)/(HGONE-FA.TIPS)); return 520.+20*s,-330.-540*s**1.85,math.exp(lerp(math.log(192),math.log(150),smooth(min(1.,s))))
+FA.hole=_hole; _hf=X.hole_fall
+X.hole_fall=lambda S,o: _hf(S,o) if o<HGONE+.35 else None
 FA.VX=165.; FA.P0=FA._drop(FA.UF); FA.FACE={}          # he goes down more than sideways; and it is another face than the wonder before
 
 F12.draw=_keep

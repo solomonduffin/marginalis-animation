@@ -25,3 +25,10 @@ longest length 11.25 s
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: no fall that gets faster, no whirl, no storm: the slow optical illusion of the pause version (history/s40/0531_final.mp4) comes back and is finished. The last picture and its clock stay. The length limit above is void. Facts and ways: research/pass4/rose.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/rose.md. Rules for this pass: research/pass4/BRIEF.md.
+Builder: the director. **The slow optical illusion of the pause comes back and is finished; the fall that gets faster, the blur, the whirl, the flying panes and the glow go out.** 0 to 5 s as it is. Then the pictures of the pause (out/frames3d/s40/g): the window stands free in the door of the red room, the walls of the room we were in close behind it, and it hangs there, sharp and still. Then the endless loop: in the window the red room, in the door of the room the window with its gold rim, in the window the room; an even, slow zoom; it bends until the rim is a spiral and the room flows into the window that holds it. Sharp all the time, one thing always stands still for the eye. Then black, rings and white weave as now. The last picture and its clock (13) stay exactly: s16 begins on it. The rising tone that never gets higher fits: keep it, slower.
+longest length 21 s

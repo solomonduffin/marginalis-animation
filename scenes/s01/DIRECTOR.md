@@ -15,3 +15,10 @@ longest length 8.5 s (limit of round 1; the next brief may change it)
 
 ## NOTICE (29 December, 16:40), after Solomon's third critique. This is not yet an order.
 Because of Solomon's third critique (their own words: docs/SOLOMON.md, last section) the coordinator reads for this scene: the scene may lose a little (about 0.75 s); see the report before touching its 3D frames. Facts and ways: research/pass4/opening.md. **Before anybody builds here, the coordinator writes the new order below this notice, with a new last line for the longest length.**
+
+
+## ORDER OF VERSION 4 (29 December, evening), after Solomon's third critique. It outranks everything above it, also the notice.
+
+Solomon's words: docs/SOLOMON.md, last sections. Facts, code places and traps: research/pass4/opening.md. Rules for this pass: research/pass4/BRIEF.md.
+A little shorter, at most 0.75 s: only the closed book before the clasps and the dive; board, leaves and the whole page at their old speed. The final in out/scenes is the fine one of 24 December: make the shorter one LAST, compare it with the fine one at full size, and if it is visibly softer say so; the shorter one is used only if the picture stands. Never overwrite out/versions/v2_finals.
+longest length 7.75 s

@@ -47,6 +47,7 @@ class G:
         gust=sum(math.exp(-((x-(700+(p-t0)*1500))/330)**2) for t0 in(-.6,1.9,4.2,7.0)); return 6.0*math.sin(x*.0052-p*2.1)+2.2*math.sin(x*.017-p*3.1+r*6)+15*gust+s.hare(x,p)*(1 if r<.5 else -1)      # breaths of wind run over the meadow from left to right
     def hare(s,x,p):
         """the grass shakes where the hare runs under it, from the second man's blade to the place where it breaks out; it swings on for a moment"""
+        p+=.5      # version 4: hare and grass come half a second earlier
         if not 4.99<=p<6.3: return 0.
         c=lerp(2440,HX,min(1,(p-5.)/.45)); return 50*math.exp(-((x-c)/95)**2)*(1 if p<5.45 else .55 if p<5.8 else 1.2 if p<5.95 else -.7 if p<6.05 else .4 if p<6.2 else -.2)
     def row(s,c,pt,T,p,what):
